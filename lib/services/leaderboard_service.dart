@@ -8,7 +8,7 @@
 // =====================================================================
 
 import 'package:flutter/foundation.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'achievement_service.dart';
 import 'supabase_service.dart';
 
 // =====================================================================
@@ -59,26 +59,17 @@ class LeaderboardEntry {
         isCurrentUser: json['isCurrentUser'] as bool? ?? false,
       );
 
-  factory LeaderboardEntry.fromProfile(
-    Map<String, dynamic> profile,
-    int rank,
-    String currentUserId,
-  ) {
-    final xp = (profile['xp'] as int?) ?? (profile['total_xp'] as int?) ?? 0;
-    final lvl = (profile['level'] as int?) ?? (xp ~/ 1000 + 1);
-    return LeaderboardEntry(
-      userId: profile['id'] as String? ?? '',
-      username: profile['username'] as String? ??
-          profile['display_name'] as String? ??
-          'Anonym',
-      totalXp: xp,
-      level: lvl,
-      achievementCount: (profile['achievement_count'] as int?) ?? 0,
-      rank: rank,
-      avatarUrl: profile['avatar_url'] as String?,
-      isCurrentUser: profile['id'] == currentUserId,
-    );
-  }
+  factory LeaderboardEntry.fromRow(Map<String, dynamic> row) =>
+      LeaderboardEntry(
+        userId: row['id'] as String,
+        username: row['name'] as String,
+        totalXp: row['points'] as int,
+        level: UserLevel.of(row['total'] as int).level,
+        achievementCount: row['achievements'] as int,
+        rank: row['place'] as int,
+        avatarUrl: row['avatar_url'] as String?,
+        isCurrentUser: row['me'] as bool,
+      );
 }
 
 // =====================================================================
@@ -96,7 +87,7 @@ extension LeaderboardTypeExtension on LeaderboardType {
   String get label {
     switch (this) {
       case LeaderboardType.allTime:
-        return 'All-Time';
+        return 'Gesamt';
       case LeaderboardType.weekly:
         return 'Woche';
       case LeaderboardType.monthly:
@@ -131,10 +122,7 @@ class LeaderboardService {
 
   final Map<LeaderboardType, List<LeaderboardEntry>> _cachedLeaderboards = {};
   final Map<LeaderboardType, DateTime> _cacheTime = {};
-  static const _cacheDuration = Duration(minutes: 5);
-
-  String get _currentUserId =>
-      Supabase.instance.client.auth.currentUser?.id ?? '';
+  static const _cacheDuration = Duration(minutes: 1);
 
   // =====================================================================
   // INITIALIZATION
@@ -158,72 +146,22 @@ class LeaderboardService {
   // REAL DATA FROM SUPABASE
   // =====================================================================
 
+  /// Errors reach the screen, so that it can offer to try again.
   Future<List<LeaderboardEntry>> _fetchFromSupabase(
     LeaderboardType type,
   ) async {
-    try {
-      final currentId = _currentUserId;
-
-      // Query profiles sorted by xp (or level)
-      var query = supabase
-          .from('profiles')
-          .select(
-              'id, username, display_name, avatar_url, xp, level, achievement_count')
-          .order('xp', ascending: false)
-          .limit(50);
-
-      // For weekly/monthly, try to use a date filter on updated_at
-      if (type == LeaderboardType.weekly) {
-        final since = DateTime.now().subtract(const Duration(days: 7));
-        query = supabase
-            .from('profiles')
-            .select(
-                'id, username, display_name, avatar_url, xp, level, achievement_count')
-            .gte('updated_at', since.toIso8601String())
-            .order('xp', ascending: false)
-            .limit(50);
-      } else if (type == LeaderboardType.monthly) {
-        final since = DateTime.now().subtract(const Duration(days: 30));
-        query = supabase
-            .from('profiles')
-            .select(
-                'id, username, display_name, avatar_url, xp, level, achievement_count')
-            .gte('updated_at', since.toIso8601String())
-            .order('xp', ascending: false)
-            .limit(50);
-      }
-
-      final data = await query;
-
-      final entries = <LeaderboardEntry>[];
-      for (int i = 0; i < data.length; i++) {
-        entries.add(LeaderboardEntry.fromProfile(data[i], i + 1, currentId));
-      }
-
-      // Ensure current user is in list even if not in top 50
-      if (currentId.isNotEmpty && !entries.any((e) => e.userId == currentId)) {
-        try {
-          final myProfile = await supabase
-              .from('profiles')
-              .select(
-                  'id, username, display_name, avatar_url, xp, level, achievement_count')
-              .eq('id', currentId)
-              .single();
-          entries.add(LeaderboardEntry.fromProfile(
-            myProfile,
-            entries.length + 1,
-            currentId,
-          ));
-        } catch (e) {
-          if (kDebugMode) debugPrint('leaderboard_service: silent catch -> $e');
-        }
-      }
-
-      return entries;
-    } catch (e) {
-      if (kDebugMode) debugPrint('⚠️ [Leaderboard] Supabase fetch failed: $e');
-      return [];
-    }
+    final rows = await supabase.rpc('points_board', params: {
+      'p_days': switch (type) {
+        LeaderboardType.weekly => 7,
+        LeaderboardType.monthly => 30,
+        _ => null,
+      },
+      'p_followed': type == LeaderboardType.friends,
+    }).timeout(const Duration(seconds: 15));
+    return [
+      for (final row in rows as List)
+        LeaderboardEntry.fromRow(Map<String, dynamic>.from(row as Map)),
+    ];
   }
 
   bool _isCacheValid(LeaderboardType type) {
@@ -237,11 +175,6 @@ class LeaderboardService {
   // =====================================================================
 
   Future<List<LeaderboardEntry>> getLeaderboard(LeaderboardType type) async {
-    // Friends leaderboard: same as allTime but filtered
-    if (type == LeaderboardType.friends) {
-      return getLeaderboard(LeaderboardType.allTime);
-    }
-
     if (_isCacheValid(type) && _cachedLeaderboards.containsKey(type)) {
       return _cachedLeaderboards[type]!;
     }
@@ -274,6 +207,12 @@ class LeaderboardService {
   }) async {
     final leaderboard = await getLeaderboard(type);
     return leaderboard.take(limit).toList();
+  }
+
+  @visibleForTesting
+  void showForTest(LeaderboardType type, List<LeaderboardEntry> entries) {
+    _cachedLeaderboards[type] = entries;
+    _cacheTime[type] = DateTime.now();
   }
 
   /// Force refresh cache

@@ -16,6 +16,7 @@ import '../models/app_data.dart';
 import '../core/exceptions/exception_guard.dart';
 import 'cloud_tool_data_service.dart';
 import 'sqlite_storage_service.dart';
+import 'points_service.dart';
 
 /// Lokaler Storage Service (SQLite via SqliteStorageService)
 /// Für offline-first Funktionalität
@@ -577,6 +578,10 @@ class StorageService {
   }
 
   Future<void> addPoints(int points, String activity) async {
+    PointsService.instance
+        .add('activity', activity, points,
+            world: activity == 'tool_cross_reference' ? 'materie' : 'energie')
+        .ignore();
     final progress = getSpiritProgress();
     final newTotalPoints = progress.totalPoints + points;
     final newLevel = (newTotalPoints / 100).floor() + 1;

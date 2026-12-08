@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'achievement_service.dart'; // 🏆 Achievement System
 
 /// Daily Knowledge Drop Service
 /// Manages daily featured narratives and user engagement streaks
@@ -156,7 +155,6 @@ class DailyKnowledgeService {
     await _prefs?.setInt(_totalVisitsKey, totalVisits + 1);
 
     // 🏆 Achievement Trigger: Streak
-    _trackStreakAchievements(newStreak);
   }
 
   /// Reset streak
@@ -253,24 +251,6 @@ class DailyKnowledgeService {
 
     if (kDebugMode) {
       debugPrint('✅ Daily Knowledge data reset');
-    }
-  }
-
-  /// 🏆 Achievement Tracking Helper
-  void _trackStreakAchievements(int streak) {
-    try {
-      if (streak >= 3) {
-        AchievementService()
-            .incrementProgress('streak_beginner', amount: streak);
-      }
-      if (streak >= 7) {
-        AchievementService().incrementProgress('streak_keeper', amount: streak);
-      }
-      if (streak >= 30) {
-        AchievementService().incrementProgress('streak_legend', amount: streak);
-      }
-    } catch (e) {
-      if (kDebugMode) debugPrint('⚠️ Achievement tracking error: $e');
     }
   }
 }

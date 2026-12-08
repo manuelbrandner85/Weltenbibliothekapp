@@ -11,6 +11,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/achievement_service.dart';
+import '../../services/streak_tracking_service.dart';
 import '../../services/gamification_service.dart';
 import '../../services/unified_knowledge_service.dart';
 import '../../services/user_service.dart';
@@ -77,25 +78,20 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
   @override
   Widget build(BuildContext context) {
     final username = UserService.getCurrentUsername();
-    final totalXp = _gam.totalXpAllWorlds;
-    final globalLevel = _gam.globalLevel;
+    final level = _ach.currentLevel;
+    final totalXp = level.totalXP;
+    final globalLevel = level.level;
     final unlocked = _ach.unlockedAchievements.length;
     final totalAch = _ach.allAchievements.length;
 
-    // Hoechster Streak ueber alle Welten.
-    var bestStreak = 0;
+    var bestStreak = StreakTrackingService().currentStreak;
     for (final w in GamificationService.allWorlds) {
       final s = _gam.getProgress(w).streakDays;
       if (s > bestStreak) bestStreak = s;
     }
 
-    // Globaler XP-Fortschritt zum naechsten globalen Level (gleiche Formel:
-    // level = sqrt(totalXp / 100)).
-    final xpForLevel = globalLevel * globalLevel * 100;
-    final xpForNext = (globalLevel + 1) * (globalLevel + 1) * 100;
-    final globalProgress = (xpForNext - xpForLevel) <= 0
-        ? 1.0
-        : ((totalXp - xpForLevel) / (xpForNext - xpForLevel)).clamp(0.0, 1.0);
+    final globalProgress = level.progressToNextLevel;
+    final xpForNext = totalXp - level.currentXP + level.xpForNextLevel;
 
     return WBScaffold(
       backgroundColor: const Color(0xFF080606),

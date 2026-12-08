@@ -129,7 +129,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
     return WBScaffold(
       backgroundColor: const Color(0xFF000004),
       appBar: WBGlassAppBar(
-        title: 'Achievements',
+        title: 'Erfolge',
         world: WBWorld.neutral,
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(46),
@@ -277,7 +277,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          '${userLevel.currentXP} / ${userLevel.xpForNextLevel} XP',
+                          '${userLevel.currentXP} / ${userLevel.xpForNextLevel} Punkte',
                           style: const TextStyle(
                             color: Colors.amber,
                             fontSize: 14,
@@ -343,7 +343,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          '$unlockedCount / $totalCount Achievements',
+                          '$unlockedCount / $totalCount Erfolge',
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 14,
@@ -388,7 +388,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
     if (achievements.isEmpty) {
       return Center(
         child: Text(
-          'Keine Achievements in dieser Kategorie',
+          'Keine Erfolge in dieser Kategorie',
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.5),
             fontSize: 16,
@@ -551,7 +551,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
-                  '+${achievement.xpReward} XP',
+                  '+${achievement.xpReward} Punkte',
                   style: const TextStyle(
                     color: Colors.amber,
                     fontSize: 14,

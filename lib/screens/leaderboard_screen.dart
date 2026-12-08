@@ -35,6 +35,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
   List<LeaderboardEntry> _entries = [];
   LeaderboardEntry? _currentUserEntry;
   bool _isLoading = true;
+  bool _failed = false;
 
   @override
   void initState() {
@@ -65,14 +66,19 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
       final entries = await _leaderboardService.getLeaderboard(_currentType);
       final currentUser =
           await _leaderboardService.getCurrentUserEntry(_currentType);
-
+      if (!mounted) return;
       setState(() {
+        _failed = false;
         _entries = entries;
         _currentUserEntry = currentUser;
         _isLoading = false;
       });
     } catch (e) {
-      setState(() => _isLoading = false);
+      if (!mounted) return;
+      setState(() {
+        _isLoading = false;
+        _failed = true;
+      });
     }
   }
 
@@ -119,7 +125,11 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
             ),
           ),
           const Positioned.fill(child: IgnorePointer(child: WBVignette())),
-          _isLoading ? const WBLoading() : _buildLeaderboardView(),
+          _isLoading
+              ? const WBLoading()
+              : _failed || _entries.isEmpty
+                  ? _buildNothing()
+                  : _buildLeaderboardView(),
         ],
       ),
     );
@@ -128,6 +138,37 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
   // =====================================================================
   // LEADERBOARD VIEW
   // =====================================================================
+
+  Widget _buildNothing() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              _failed
+                  ? 'Die Bestenliste ist gerade nicht erreichbar.'
+                  : _currentType == LeaderboardType.friends
+                      ? 'Folge anderen Mitgliedern, dann siehst du sie hier.'
+                      : 'Noch keine Punkte in diesem Zeitraum. '
+                          'Punkte gibt es fürs Lesen, Üben und Mitreden.',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white70, fontSize: 16),
+            ),
+            if (_failed)
+              TextButton(
+                onPressed: () {
+                  setState(() => _isLoading = true);
+                  _loadLeaderboard();
+                },
+                child: const Text('Noch einmal versuchen'),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 
   Widget _buildLeaderboardView() {
     return CustomScrollView(
@@ -149,7 +190,10 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
           sliver: SliverList(
             delegate: SliverChildBuilderDelegate(
               (context, index) {
-                if (index < 3) return const SizedBox.shrink(); // Skip top 3
+                // The first three stand on the podium, if there are three.
+                if (index < 3 && _entries.length >= 3) {
+                  return const SizedBox.shrink();
+                }
                 return _buildLeaderboardTile(_entries[index], index);
               },
               childCount: _entries.length,
@@ -211,7 +255,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
                   children: [
                     _buildStatChip('Level ${entry.level}', Icons.military_tech),
                     const SizedBox(width: 8),
-                    _buildStatChip('${entry.totalXp} XP', Icons.stars),
+                    _buildStatChip('${entry.totalXp} Punkte', Icons.stars),
                   ],
                 ),
               ],
@@ -323,7 +367,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
 
           // XP
           Text(
-            '${entry.totalXp} XP',
+            '${entry.totalXp} Punkte',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.7),
               fontSize: 14,
@@ -436,7 +480,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Level ${entry.level} • ${entry.achievementCount} Achievements',
+                    'Level ${entry.level} • ${entry.achievementCount} Erfolge',
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.6),
                       fontSize: 14,
@@ -454,7 +498,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
-                '${entry.totalXp} XP',
+                '${entry.totalXp} Punkte',
                 style: const TextStyle(
                   color: Colors.amber,
                   fontSize: 14,

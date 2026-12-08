@@ -10,6 +10,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_text.dart' show loadWBSymbols;
 import 'package:weltenbibliothek/screens/energie/crystal_library_screen.dart';
+import 'package:weltenbibliothek/screens/leaderboard_screen.dart';
+import 'package:weltenbibliothek/screens/settings/push_preferences_screen.dart';
+import 'package:weltenbibliothek/services/leaderboard_service.dart';
 import 'package:weltenbibliothek/services/server_status.dart';
 import 'package:weltenbibliothek/widgets/wb_offline_banner.dart';
 
@@ -38,10 +41,32 @@ void main() {
     await _shot(tester, 'server', online: true);
     ServerStatus.reset();
   });
+
+  testWidgets('ranking', (tester) async {
+    LeaderboardService().showForTest(LeaderboardType.allTime, [
+      for (final (i, name) in ['Anna', 'Cem', 'Mira', 'Jonas', 'Lea'].indexed)
+        LeaderboardEntry(
+          userId: '$i',
+          username: name,
+          totalXp: 900 - i * 170,
+          level: 4 - i ~/ 2,
+          achievementCount: 9 - i,
+          rank: i + 1,
+          isCurrentUser: i == 3,
+        ),
+    ]);
+    await _shot(tester, 'ranking',
+        online: true, home: const LeaderboardScreen());
+  });
+
+  testWidgets(
+      'notifications',
+      (tester) => _shot(tester, 'notifications',
+          online: true, home: const PushPreferencesScreen()));
 }
 
 Future<void> _shot(WidgetTester tester, String name,
-    {required bool online}) async {
+    {required bool online, Widget home = const CrystalLibraryScreen()}) async {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.75;
     tester.view.padding = const FakeViewPadding(top: 88);
@@ -57,7 +82,7 @@ Future<void> _shot(WidgetTester tester, String name,
           online: Stream.value(online),
           child: child!,
         ),
-        home: const CrystalLibraryScreen(),
+        home: home,
       ),
     ));
     // Real time for requests and image decoding, test time for animations.

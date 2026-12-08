@@ -9,6 +9,7 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_adaptive_backdrop.dart';
 
 import '../onboarding/world_onboarding_screen.dart';
+import '../../services/points_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
@@ -60,7 +61,10 @@ class _UrsprungWorldWrapperState extends State<UrsprungWorldWrapper> {
 
   Future<void> _trackWorldVisit() async {
     try {
-      await AchievementService().incrementProgress('world_traveler');
+      PointsService.instance
+          .add('activity', 'visit_ursprung', 2, world: 'ursprung')
+          .ignore();
+      await AchievementService().countDifferent('world_explorer', 'ursprung');
     } catch (e) {
       if (kDebugMode) debugPrint('ursprung_world_wrapper: silent catch -> $e');
     }

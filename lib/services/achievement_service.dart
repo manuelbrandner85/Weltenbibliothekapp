@@ -4,7 +4,9 @@ library;
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'push_notification_helper.dart';
+import 'gamification_service.dart';
+import 'points_service.dart';
+import 'storage_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:convert';
 
@@ -130,6 +132,17 @@ class UserLevel {
     this.totalXP = 0,
   });
 
+  /// Level 1 to 2 takes 100 points, 2 to 3 takes 200, and so on.
+  factory UserLevel.of(int total) {
+    var level = 1;
+    var left = total < 0 ? 0 : total;
+    while (left >= level * 100) {
+      left -= level * 100;
+      level++;
+    }
+    return UserLevel(level: level, currentXP: left, totalXP: total);
+  }
+
   int get xpForNextLevel => level * 100;
 
   /// Fortschritt 0.0–1.0 bis zum nächsten Level
@@ -160,7 +173,6 @@ class AchievementService {
   AchievementService._internal();
 
   static const String _kProgress = 'ach_progress';
-  static const String _kLevel = 'ach_level';
 
   final Map<String, Achievement> _achievements = {};
   final Map<String, AchievementProgress> _progress = {};
@@ -174,6 +186,7 @@ class AchievementService {
     try {
       _defineAchievements();
       await _loadProgress();
+      await _startPoints();
 
       if (kDebugMode) {
         debugPrint('✅ AchievementService initialized');
@@ -189,6 +202,51 @@ class AchievementService {
   }
 
   /// Define all achievements
+  /// Connects to the shared points total and brings back achievements that
+  /// were unlocked on another phone.
+  Future<void> _startPoints() async {
+    final points = PointsService.instance;
+    await points.init({
+      'app': StorageService().getSpiritProgress().totalPoints,
+      'materie': GamificationService().getProgress('materie').totalXp,
+      'energie': GamificationService().getProgress('energie').totalXp,
+    });
+    _userLevel = UserLevel.of(points.total.value);
+    points.total.addListener(_onPoints);
+    _syncPoints().ignore();
+  }
+
+  Future<void> _syncPoints() async {
+    final points = PointsService.instance;
+    final known = await points.restore();
+    if (known == null) return;
+    for (final a in unlockedAchievements) {
+      if (!known.contains(a.id)) {
+        await points.add('achievement', a.id, a.xpReward);
+      }
+    }
+    for (final id in known) {
+      final a = _achievements[id];
+      final p = _progress[id];
+      if (a == null || p == null || p.isUnlocked) continue;
+      p.isUnlocked = true;
+      p.isViewed = true;
+      p.currentProgress = a.maxProgress;
+    }
+    await _saveProgress();
+    await points.flush();
+  }
+
+  void _onPoints() {
+    final before = _userLevel;
+    _userLevel = UserLevel.of(PointsService.instance.total.value);
+    // From 0 the total is only being loaded, that is no new level.
+    if (before.totalXP == 0 || _userLevel.level <= before.level) return;
+    for (final listener in _levelUpListeners) {
+      listener(_userLevel);
+    }
+  }
+
   void _defineAchievements() {
     final achievements = [
       // 🔍 RESEARCHER ACHIEVEMENTS
@@ -295,7 +353,7 @@ class AchievementService {
       Achievement(
         id: 'first_post',
         name: 'Stimme der Gemeinschaft',
-        description: 'Erstelle deinen ersten Beitrag',
+        description: 'Schreibe deine erste Nachricht im Chat',
         icon: '✍️',
         category: AchievementCategory.community,
         rarity: AchievementRarity.common,
@@ -314,7 +372,7 @@ class AchievementService {
       Achievement(
         id: 'commenter',
         name: 'Diskutant',
-        description: 'Schreibe 20 Kommentare',
+        description: 'Schreibe 20 Nachrichten im Chat',
         icon: '💬',
         category: AchievementCategory.community,
         rarity: AchievementRarity.uncommon,
@@ -346,12 +404,12 @@ class AchievementService {
       Achievement(
         id: 'world_explorer',
         name: 'Weltenwanderer',
-        description: 'Besuche beide Welten',
+        description: 'Besuche alle vier Welten',
         icon: '🌍',
         category: AchievementCategory.explorer,
         rarity: AchievementRarity.common,
         xpReward: 30,
-        maxProgress: 2,
+        maxProgress: 4,
       ),
       Achievement(
         id: 'tool_master',
@@ -365,9 +423,89 @@ class AchievementService {
       ),
       // ⭐ SPECIAL ACHIEVEMENTS
       Achievement(
+        id: 'profile_complete',
+        name: 'Das bin ich',
+        description: 'Bearbeite dein Profil',
+        icon: '👤',
+        category: AchievementCategory.community,
+        rarity: AchievementRarity.common,
+        xpReward: 20,
+      ),
+
+      Achievement(
+        id: 'early_bird',
+        name: 'Frühaufsteher',
+        description: 'Öffne die App vor 6 Uhr',
+        icon: '🌅',
+        category: AchievementCategory.streak,
+        rarity: AchievementRarity.uncommon,
+        xpReward: 20,
+      ),
+
+      Achievement(
+        id: 'night_owl',
+        name: 'Nachteule',
+        description: 'Öffne die App nach 23 Uhr',
+        icon: '🦉',
+        category: AchievementCategory.streak,
+        rarity: AchievementRarity.uncommon,
+        xpReward: 20,
+      ),
+
+      Achievement(
+        id: 'portal_entdecker',
+        name: 'Portal-Entdecker',
+        description: 'Tippe zehnmal auf das Portal',
+        icon: '🌀',
+        category: AchievementCategory.master,
+        rarity: AchievementRarity.common,
+        xpReward: 10,
+      ),
+
+      Achievement(
+        id: 'farb_meister',
+        name: 'Farb-Meister',
+        description: 'Probiere alle Portalfarben aus',
+        icon: '🎨',
+        category: AchievementCategory.master,
+        rarity: AchievementRarity.uncommon,
+        xpReward: 25,
+      ),
+
+      Achievement(
+        id: 'welten_reisender',
+        name: 'Welten-Reisender',
+        description: 'Wechsle zehnmal die Welt',
+        icon: '🌍',
+        category: AchievementCategory.master,
+        rarity: AchievementRarity.common,
+        xpReward: 15,
+      ),
+
+      Achievement(
+        id: 'golden_portal',
+        name: 'Goldenes Portal',
+        description: 'Tippe fünfzigmal auf das Portal',
+        icon: '👑',
+        category: AchievementCategory.master,
+        rarity: AchievementRarity.rare,
+        xpReward: 50,
+      ),
+
+      Achievement(
+        id: 'hidden_facts_scholar',
+        name: 'Fakten-Gelehrter',
+        description: 'Lies alle versteckten Fakten',
+        icon: '📚',
+        category: AchievementCategory.master,
+        rarity: AchievementRarity.uncommon,
+        xpReward: 20,
+      ),
+
+      Achievement(
         id: 'perfectionist',
         name: 'Perfektionist',
-        description: 'Schalte fast alle Achievements frei',
+        description: 'Schalte alle anderen Erfolge frei',
         icon: '🏆',
         category: AchievementCategory.master,
         rarity: AchievementRarity.legendary,
@@ -524,12 +662,6 @@ class AchievementService {
         }
       }
 
-      final levelData = prefs.getString(_kLevel);
-      if (levelData != null) {
-        _userLevel =
-            UserLevel.fromJson(jsonDecode(levelData) as Map<String, dynamic>);
-      }
-
       for (final achievementId in _achievements.keys) {
         if (!_progress.containsKey(achievementId)) {
           _progress[achievementId] =
@@ -547,7 +679,6 @@ class AchievementService {
       final prefs = await SharedPreferences.getInstance();
       final progressList = _progress.values.map((p) => p.toJson()).toList();
       await prefs.setString(_kProgress, jsonEncode(progressList));
-      await prefs.setString(_kLevel, jsonEncode(_userLevel.toJson()));
     } catch (e) {
       if (kDebugMode) debugPrint('❌ Error saving progress: $e');
     }
@@ -574,6 +705,25 @@ class AchievementService {
     }
   }
 
+  /// For achievements that count different things, such as four worlds: the
+  /// same [item] counts only once.
+  Future<void> countDifferent(String achievementId, String item) async {
+    final prefs = await SharedPreferences.getInstance();
+    final key = 'ach_seen_$achievementId';
+    final seen = prefs.getStringList(key) ?? [];
+    if (seen.contains(item)) return;
+    await prefs.setStringList(key, [...seen, item]);
+    await setProgress(achievementId, seen.length + 1);
+  }
+
+  /// For achievements that follow a number counted elsewhere.
+  Future<void> setProgress(String achievementId, int value) async {
+    final have = _progress[achievementId]?.currentProgress ?? 0;
+    if (value > have) {
+      await incrementProgress(achievementId, amount: value - have);
+    }
+  }
+
   /// Unlock achievement (local + Supabase sync + FCM push)
   Future<bool> _unlockAchievement(String achievementId) async {
     final achievement = _achievements[achievementId];
@@ -589,34 +739,13 @@ class AchievementService {
     progress.unlockedAt = DateTime.now();
     _progress[achievementId] = progress;
 
-    await _addXP(achievement.xpReward);
     await _saveProgress();
+    PointsService.instance
+        .add('achievement', achievement.id, achievement.xpReward)
+        .ignore();
 
     // Sync to Supabase — fires DB notification + FCM push via fn_unlock_achievement RPC
     _syncUnlockToSupabase(achievement).ignore();
-
-    // v103 (3.1): Direkt-Push via Worker als Fallback, falls Supabase-RPC
-    // ausfaellt oder der User keine Supabase-Session hat (InvisibleAuth).
-    Future(() async {
-      try {
-        final prefs = await SharedPreferences.getInstance();
-        final userId = prefs.getString('auth_user_id');
-        if (userId == null) return;
-        await PushNotificationHelper.instance.sendToUser(
-          targetUserId: userId,
-          type: 'achievement',
-          title: '🏆 Achievement: ${achievement.name}',
-          body:
-              '${achievement.icon} ${achievement.description} (+${achievement.xpReward} XP)',
-          data: {
-            'achievement_id': achievement.id,
-            'xp': achievement.xpReward,
-          },
-        );
-      } catch (e) {
-        if (kDebugMode) debugPrint('achievement_service: silent catch -> $e');
-      }
-    });
 
     for (final listener in _unlockListeners) {
       listener(achievement, progress);
@@ -647,47 +776,6 @@ class AchievementService {
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Achievement sync to Supabase failed: $e');
     }
-  }
-
-  /// Add XP and check for level up
-  Future<void> _addXP(int xp) async {
-    _userLevel.currentXP += xp;
-    _userLevel.totalXP += xp;
-
-    while (_userLevel.currentXP >= _userLevel.xpForNextLevel) {
-      _userLevel.currentXP -= _userLevel.xpForNextLevel;
-      _userLevel.level++;
-
-      for (final listener in _levelUpListeners) {
-        listener(_userLevel);
-      }
-
-      if (kDebugMode) {
-        debugPrint('⬆️ LEVEL UP! Level ${_userLevel.level}');
-      }
-
-      // v103 (3.2): Push fuer jeden Level-Up. Fire-and-forget.
-      final newLevel = _userLevel.level;
-      Future(() async {
-        try {
-          final prefs = await SharedPreferences.getInstance();
-          final userId = prefs.getString('auth_user_id');
-          if (userId == null) return;
-          await PushNotificationHelper.instance.sendToUser(
-            targetUserId: userId,
-            type: 'level_up',
-            title: '⬆️ Level Up!',
-            body:
-                'Herzlichen Glückwunsch! Du hast Level $newLevel erreicht! 🎉',
-            data: {'new_level': newLevel},
-          );
-        } catch (e) {
-          if (kDebugMode) debugPrint('achievement_service: silent catch -> $e');
-        }
-      });
-    }
-
-    await _saveProgress();
   }
 
   void _checkPerfectionist() {

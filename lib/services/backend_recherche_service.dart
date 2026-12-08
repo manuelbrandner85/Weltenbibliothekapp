@@ -1,4 +1,5 @@
 import '../config/api_config.dart';
+import 'points_service.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -327,8 +328,12 @@ class TimeoutException extends RechercheException {
 void _trackSearchAchievement() {
   try {
     AchievementService().incrementProgress('first_search');
-    AchievementService().incrementProgress('search_veteran');
-    AchievementService().incrementProgress('search_master');
+    for (final id in ['researcher_10', 'researcher_50', 'researcher_100']) {
+      AchievementService().incrementProgress(id);
+    }
+    PointsService.instance
+        .add('activity', 'search_${DateTime.now().hour}', 3, world: 'materie')
+        .ignore();
 
     // 🎯 Daily Challenge Tracking
     DailyChallengesService().incrementProgress(

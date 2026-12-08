@@ -5,10 +5,10 @@
 
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'achievement_service.dart';
 import 'spirit_diary.dart';
 import 'spirit_store.dart';
+import 'points_service.dart';
 
 class SpiritReading {
   final String id;
@@ -54,7 +54,6 @@ class SpiritReadingService {
   SpiritReadingService._();
   static final instance = SpiritReadingService._();
 
-  SupabaseClient get _s => Supabase.instance.client;
   SpiritStore get _store => SpiritStore.of('spirit_readings');
 
   Future<SpiritReading?> save({
@@ -71,50 +70,15 @@ class SpiritReadingService {
         'summary': summary,
         'result': result,
       });
-      // Fire-and-forget XP-Award (10 XP pro Reading). Schoent das Konto
-      // gegenueber Spam (1 Reading/Tool/Tag waere ideal, aber Idempotenz
-      // braucht Datenbank-Logik. Hier nur einfacher Award.)
-      _awardXp(userId, tool);
+      PointsService.instance
+          .add('activity', 'reading_$tool', 10, world: 'energie')
+          .ignore();
       // v5.44.4: Achievement-Tracking fire-and-forget
       _trackAchievements(tool);
       return SpiritReading.fromJson(res);
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Reading save: $e');
       return null;
-    }
-  }
-
-  /// Vergibt 10 XP pro gespeichertem Reading. Nutzt die add_user_xp RPC
-  /// wenn verfuegbar, sonst direkter profiles.xp-Increment (nur wenn RLS
-  /// das zulaesst - sonst no-op). Niemals throw - Reading-Save bleibt
-  /// auch ohne XP-Award erfolgreich.
-  Future<void> _awardXp(String userId, String tool) async {
-    try {
-      await _s.rpc('add_user_xp', params: {
-        'p_user_id': userId,
-        'p_amount': 10,
-        'p_reason': 'spirit:$tool',
-      });
-    } catch (e) {
-      if (kDebugMode) {
-        debugPrint(
-            'XP-Award via RPC fehlgeschlagen ($e), versuche Direct-Update');
-      }
-      try {
-        // Fallback: SELECT current XP, dann UPDATE +10
-        final profile = await _s
-            .from('profiles')
-            .select('xp')
-            .eq('id', userId)
-            .maybeSingle();
-        if (profile == null) return;
-        final current = (profile['xp'] as num?)?.toInt() ?? 0;
-        await _s.from('profiles').update({'xp': current + 10}).eq('id', userId);
-      } catch (e2) {
-        if (kDebugMode) {
-          debugPrint('XP-Award Fallback auch fehlgeschlagen: $e2');
-        }
-      }
     }
   }
 

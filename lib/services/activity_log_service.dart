@@ -21,6 +21,7 @@ import '../config/api_config.dart';
 import 'achievement_service.dart';
 import 'streak_tracking_service.dart';
 import 'unified_profile_service.dart';
+import 'points_service.dart';
 
 enum ActivityKind {
   toolOpen,
@@ -124,8 +125,7 @@ class ActivityLogService {
       label: 'article:$articleId',
       metadata: {'article_id': articleId},
     );
-    await _dispatch(evt, xp: 3, achievementsToBump: const ['reader']);
-    await StreakTrackingService().trackArticleRead(articleId);
+    await _dispatch(evt, xp: 3, achievementsToBump: const ['first_read', 'reader_25', 'reader_100']);
   }
 
   /// Quiz-Frage richtig beantwortet.
@@ -204,10 +204,19 @@ class ActivityLogService {
     // 3) Backend-Sync fire-and-forget. Worker schreibt in
     //    user_activity_log + addiert XP serverseitig. Quota-schonend,
     //    weil wir nur bei tatsaechlichen Aktionen senden.
-    unawaited(_syncToBackend(evt, xp: xp));
+    unawaited(_syncToBackend(evt));
+    if (xp > 0) {
+      // Chat counts once an hour, everything else once a day.
+      final ref = evt.kind == ActivityKind.chatMessage
+          ? 'chat_${evt.timestamp.hour}'
+          : evt.label;
+      unawaited(PointsService.instance
+          .add('activity', ref, xp, world: evt.world)
+          .catchError((_) {}));
+    }
   }
 
-  Future<void> _syncToBackend(ActivityEvent evt, {required int xp}) async {
+  Future<void> _syncToBackend(ActivityEvent evt) async {
     final userId = UnifiedProfileService.instance.userId;
     final username = UnifiedProfileService.instance.username;
     if ((userId == null || userId.isEmpty) &&
@@ -226,7 +235,7 @@ class ActivityLogService {
                 'world': evt.world,
                 'label': evt.label,
                 'metadata': evt.metadata,
-                'xp': xp,
+                'xp': 0, // counted by PointsService
                 'ts': evt.timestamp.toIso8601String(),
               }))
           .timeout(const Duration(seconds: 4));

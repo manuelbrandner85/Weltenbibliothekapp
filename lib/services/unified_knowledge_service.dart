@@ -12,6 +12,7 @@ import '../data/materie_books_curated.dart';
 import '../data/energie_books_curated.dart';
 import '../data/vorhang_books_curated.dart';
 import '../data/ursprung_books_curated.dart';
+import 'activity_log_service.dart';
 
 /// ============================================
 /// UNIFIED KNOWLEDGE SERVICE
@@ -424,6 +425,15 @@ class UnifiedKnowledgeService {
       }
 
       await db.put(_progressBox, knowledgeId, progress.toJson());
+      final wasRead = existingData is Map &&
+          ReadingProgress.fromJson(Map<String, dynamic>.from(existingData))
+              .isRead;
+      if (progress.isRead && !wasRead) {
+        await ActivityLogService.instance.logArticleRead(
+          articleId: knowledgeId,
+          world: (await getEntry(knowledgeId))?.world ?? 'meta',
+        );
+      }
     } catch (e) {
       debugPrint('❌ updateProgress error: $e');
     }

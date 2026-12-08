@@ -506,7 +506,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
       if (result != null) {
         // XP für Freischaltung/Upgrade
         await _gs.addXp(widget.world, isUnlocked ? 10 : 25,
-            reason: isUnlocked ? 'skill_upgrade' : 'skill_unlock');
+            reason: 'skill_${def.key}_${result.level}');
         _loadData();
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(

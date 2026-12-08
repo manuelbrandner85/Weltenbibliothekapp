@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import '../services/storage_service.dart';
+import 'achievement_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async';
 
@@ -185,8 +186,8 @@ class StreakTrackingService {
       }
     }
 
-    // Achievement-Check
-    // await AchievementService().checkAchievements();
+    await AchievementService().setProgress('streak_7', _currentStreak);
+    await AchievementService().setProgress('streak_30', _currentStreak);
 
     if (kDebugMode) {
       debugPrint('🔥 Streak: Täglicher Login getrackt (+10 Punkte)');
@@ -198,6 +199,7 @@ class StreakTrackingService {
   Future<void> trackToolUsage(String toolName) async {
     // Tool-Nutzung = 5 Punkte
     await StorageService().addPoints(5, 'tool_$toolName');
+    await AchievementService().countDifferent('tool_master', toolName);
 
     if (kDebugMode) {
       debugPrint('🔥 Streak: Tool-Nutzung getrackt: $toolName (+5 Punkte)');

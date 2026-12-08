@@ -12,7 +12,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
-import 'achievement_service.dart';
+import 'points_service.dart';
 
 // =====================================================================
 // CHALLENGE MODEL
@@ -288,8 +288,10 @@ class DailyChallengesService {
             await _prefs?.setInt(_completedTodayKey, _completedToday);
 
             // Bonus XP vergeben
-            await AchievementService().incrementProgress(
-                'first_search'); // Trigger achievement als Belohnung
+            PointsService.instance
+                .add('activity', 'challenge_${_todaysChallenges[i].id}',
+                    _todaysChallenges[i].bonusXp)
+                .ignore();
 
             if (kDebugMode) {
               debugPrint(

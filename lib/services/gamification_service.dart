@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../config/api_config.dart';
 import 'haptic_service.dart';
 import 'sqlite_storage_service.dart';
+import 'points_service.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 🎮 OCTALYSIS GAMIFICATION SERVICE
@@ -941,8 +942,10 @@ class GamificationService {
     }
 
     // Server-Sync (fire & forget)
-    if (syncServer && _userId != null) {
-      _syncXpToServer(world, amount, reason);
+    if (syncServer) {
+      PointsService.instance
+          .add('once', '${world}_${reason ?? 'activity'}', amount)
+          .ignore();
     }
 
     return updated;
@@ -973,28 +976,6 @@ class GamificationService {
     };
     final ranks = {5: 'Adept', 10: 'Experte', 20: 'Meister', 50: 'Großmeister'};
     return '${ranks[level] ?? "Stufe $level"} der ${worldNames[world] ?? world}';
-  }
-
-  /// Server-Sync für XP (async, kein await im Hauptfluss).
-  void _syncXpToServer(String world, int amount, String? reason) {
-    () async {
-      try {
-        await _client
-            .post(
-              Uri.parse('$_baseUrl/api/gamification/add-xp'),
-              headers: _headers,
-              body: jsonEncode({
-                'world': world,
-                'amount': amount,
-                'reason': reason ?? 'activity',
-                'userId': _userId,
-              }),
-            )
-            .timeout(const Duration(seconds: 10));
-      } catch (e) {
-        if (kDebugMode) debugPrint('⚠️ XP-Sync fehlgeschlagen: $e');
-      }
-    }();
   }
 
   // ═══════════════════════════════════════════════════════════

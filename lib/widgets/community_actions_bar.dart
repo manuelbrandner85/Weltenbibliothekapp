@@ -10,6 +10,7 @@ import '../utils/wb_toast.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import 'wb_empty_text.dart';
+import '../services/achievement_service.dart';
 
 class CommunityActionsBar extends StatefulWidget {
   final CommunityPost post;
@@ -58,6 +59,10 @@ class _CommunityActionsBarState extends State<CommunityActionsBar> {
     _flip();
     try {
       await _service.setLiked(widget.post.id, liked: _liked);
+      if (_liked) {
+        await AchievementService()
+            .countDifferent('social_butterfly', widget.post.id);
+      }
     } catch (e) {
       if (mounted) {
         _flip();
