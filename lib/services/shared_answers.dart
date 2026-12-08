@@ -101,7 +101,7 @@ class SharedAnswers extends ChangeNotifier {
     if (_me == null) return false;
     try {
       await _db.from('shared_answers').upsert(
-        {'topic': topic, 'name': memberName(), 'answer': answer},
+        {'topic': topic, 'answer': answer},
         onConflict: 'topic,user_id',
       );
     } catch (e) {

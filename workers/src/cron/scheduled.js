@@ -1,7 +1,7 @@
 import { runAutoScanCron } from './auto-scan.js';
 import { runGodmodeWeeklyReport } from './godmode-report.js';
 import { dispatchDailyNumerology } from './numerology.js';
-import { enqueuePush, logAudit } from '../lib/admin-helpers.js';
+import { enqueuePush, getActiveRestrictionScopes, logAudit } from '../lib/admin-helpers.js';
 import { SUPABASE_URL } from '../lib/http.js';
 import { DAILY_WISDOM, dispatchPushQueue, sendPushToTopic } from '../lib/push.js';
 
@@ -12,11 +12,15 @@ export async function queueLiveReminders(pushAuth, now = Date.now()) {
   const iso = (ms) => new Date(now + ms).toISOString();
   // Marked first: a talk is never announced twice.
   const res = await fetch(
-    `${rest}/live_schedules?reminded=eq.false&starts_at=gte.${iso(-5 * 60e3)}&starts_at=lte.${iso(12 * 60e3)}&select=id,world,topic,starts_at`,
+    `${rest}/live_schedules?reminded=eq.false&starts_at=gte.${iso(-5 * 60e3)}&starts_at=lte.${iso(12 * 60e3)}&select=id,world,topic,created_by,name`,
     { method: 'PATCH', headers: { ...json, Prefer: 'return=representation' }, body: '{"reminded":true}' },
   );
   if (!res.ok) throw new Error(`live_schedules ${res.status}`);
   for (const talk of await res.json()) {
+    const host = await fetch(`${rest}/profiles?id=eq.${talk.created_by}&select=is_banned`, { headers: pushAuth });
+    const [profile] = host.ok ? await host.json() : [];
+    const scopes = await getActiveRestrictionScopes(pushAuth, { userId: talk.created_by, username: talk.name });
+    if (profile?.is_banned || scopes.some((s) => ['all', 'chat', 'shadow_mute', 'livestream'].includes(s))) continue;
     const who = await fetch(
       `${rest}/shared_answers?topic=eq.${encodeURIComponent(`live:${talk.id}`)}&select=user_id`,
       { headers: pushAuth },

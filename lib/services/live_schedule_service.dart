@@ -2,8 +2,6 @@
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'shared_answers.dart';
-
 class LiveSchedule {
   const LiveSchedule({
     required this.id,
@@ -34,7 +32,7 @@ class LiveScheduleService {
     final from = DateTime.now().toUtc().subtract(const Duration(hours: 1));
     final rows = await _db
         .from('live_schedules')
-        .select('id,topic,starts_at,created_by,created_name')
+        .select('id,topic,starts_at,created_by,name')
         .eq('world', world)
         .gte('starts_at', from.toIso8601String())
         .order('starts_at')
@@ -46,7 +44,7 @@ class LiveScheduleService {
           id: '${r['id']}',
           when: DateTime.parse('${r['starts_at']}').toLocal(),
           topic: '${r['topic']}',
-          by: '${r['created_name']}',
+          by: '${r['name']}',
           mine: me != null && r['created_by'] == me,
         ),
     ];
@@ -57,7 +55,6 @@ class LiveScheduleService {
         'world': world,
         'topic': topic,
         'starts_at': when.toUtc().toIso8601String(),
-        'created_name': memberName(),
       });
 
   Future<void> remove(String id) =>
