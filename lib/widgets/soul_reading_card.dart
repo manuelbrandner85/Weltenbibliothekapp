@@ -6,6 +6,7 @@ import '../data/soul_reading.dart';
 import '../models/energie_profile.dart';
 import '../services/storage_service.dart';
 import 'text_sections.dart';
+import 'wb/wb_box_decoration.dart';
 import 'wb/wb_panel.dart';
 
 class SoulReadingCard extends StatefulWidget {
