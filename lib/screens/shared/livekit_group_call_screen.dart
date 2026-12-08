@@ -626,7 +626,6 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
         );
     }
   }
-
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

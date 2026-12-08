@@ -45,75 +45,75 @@ class _PwaInstallHintState extends State<PwaInstallHint> {
   }
 
   void _explain() {
-      showDialog<void>(
-        context: context,
-        builder: (context) => WBAlertDialog(
-          backgroundColor: const Color(0xFF201B18),
-          shape: WBSlabShape(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          title: const Row(
-            children: [
-              Icon(Icons.install_mobile, color: Colors.white),
-              SizedBox(width: 12),
-              Text(
-                'App installieren',
-                style: TextStyle(color: Colors.white),
-              ),
-            ],
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'So installierst du die Weltenbibliothek:',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 16),
-
-              // Chrome/Android
-              _buildInstructionItem(
-                icon: Icons.android,
-                title: 'Chrome (Android)',
-                steps: [
-                  'Tippe auf Menü (⋮)',
-                  'Wähle "App installieren"',
-                  'Bestätige die Installation',
-                ],
-              ),
-
-              const SizedBox(height: 16),
-
-              // Safari/iOS
-              _buildInstructionItem(
-                icon: Icons.apple,
-                title: 'Safari (iOS)',
-                steps: [
-                  'Tippe auf Teilen-Icon (□↑)',
-                  'Scrolle zu "Zum Home-Bildschirm"',
-                  'Tippe auf "Hinzufügen"',
-                ],
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-                _dismiss();
-              },
-              child: const Text(
-                'Verstanden',
-                style: TextStyle(color: Colors.white),
-              ),
+    showDialog<void>(
+      context: context,
+      builder: (context) => WBAlertDialog(
+        backgroundColor: const Color(0xFF201B18),
+        shape: WBSlabShape(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        title: const Row(
+          children: [
+            Icon(Icons.install_mobile, color: Colors.white),
+            SizedBox(width: 12),
+            Text(
+              'App installieren',
+              style: TextStyle(color: Colors.white),
             ),
           ],
         ),
-      );
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'So installierst du die Weltenbibliothek:',
+              style: TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 16),
+
+            // Chrome/Android
+            _buildInstructionItem(
+              icon: Icons.android,
+              title: 'Chrome (Android)',
+              steps: [
+                'Tippe auf Menü (⋮)',
+                'Wähle "App installieren"',
+                'Bestätige die Installation',
+              ],
+            ),
+
+            const SizedBox(height: 16),
+
+            // Safari/iOS
+            _buildInstructionItem(
+              icon: Icons.apple,
+              title: 'Safari (iOS)',
+              steps: [
+                'Tippe auf Teilen-Icon (□↑)',
+                'Scrolle zu "Zum Home-Bildschirm"',
+                'Tippe auf "Hinzufügen"',
+              ],
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              _dismiss();
+            },
+            child: const Text(
+              'Verstanden',
+              style: TextStyle(color: Colors.white),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _buildInstructionItem({

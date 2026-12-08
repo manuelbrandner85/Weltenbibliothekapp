@@ -257,7 +257,6 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     // als "von anderen" zählten. Jetzt synchron mit Supabase-Session.
     _userId = supabase.auth.currentUser?.id ?? UserService.getCurrentUserId();
 
-
     // 🎥 Voice-Service: WebRTC → LiveKit Migration läuft. Init geschieht
     // jetzt via LiveKitCallService.joinRoom() beim User-Klick auf Voice-Button.
 
@@ -680,7 +679,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                         worldColor: Colors.red,
                       ),
                       if (!hideHeaders)
-                        const LiveCard(world: 'materie', accent: Color(0xFF2979FF)),
+                        const LiveCard(
+                            world: 'materie', accent: Color(0xFF2979FF)),
                       // 🚩 v5.44.2 Phase 2 (Beta): neuer PinsPollsHeader hinter Flag.
                       if (FeatureFlags.instance
                           .getSync(FeatureFlag.newPinsHeader))
@@ -2101,14 +2101,14 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                     else
                       // Regular Text Message (Markdown-Light + klickbare Links)
                       chatToolCard(msg, 'materie', const Color(0xFF2979FF)) ??
-                      ChatMarkdownText(
-                        msg['message']?.toString() ?? '',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          height: 1.35,
-                        ),
-                      ),
+                          ChatMarkdownText(
+                            msg['message']?.toString() ?? '',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              height: 1.35,
+                            ),
+                          ),
 
                     const SizedBox(height: 4),
 

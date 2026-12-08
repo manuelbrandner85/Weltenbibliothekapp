@@ -269,7 +269,6 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
     // 🔥 Initialize User ID from UserService
     _userId = UserService.getCurrentUserId();
 
-
     // 🎥 Voice-Service: WebRTC → LiveKit Migration läuft. Init geschieht
     // jetzt via LiveKitCallService.joinRoom() beim User-Klick auf Voice-Button.
 
@@ -781,7 +780,8 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                         worldColor: const Color(0xFF9B51E0),
                       ),
                       if (!hideHeaders)
-                        const LiveCard(world: 'energie', accent: Color(0xFF9B51E0)),
+                        const LiveCard(
+                            world: 'energie', accent: Color(0xFF9B51E0)),
                       // 🚩 v5.44.2 Phase 2 (Beta): neuer PinsPollsHeader hinter Flag.
                       // Default OFF -> kein Effekt. Toggle via SharedPreferences-Key
                       // feature_flag_newPinsHeader_v1=true wenn beta-fertig.
@@ -854,220 +854,205 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                         // Messages List — Feature #21: swipe left/right between rooms
                         Expanded(
                           child: _errorMessage != null && _messages.isEmpty
-                                ? ErrorDisplayWidget(
-                                    error: _errorMessage!,
-                                    onRetry: _loadMessages,
-                                  )
-                                : _isLoading && _messages.isEmpty
-                                    ? const LoadingStateWidget(
-                                        message: 'Lade Nachrichten...',
-                                      )
-                                    : _messages.isEmpty
-                                        ? const _EmptyChat()
-                                        : AnimatedBuilder(
-                                            animation:
-                                                UserBlockService.instance,
-                                            builder: (_, __) {
-                                              final visible = UserBlockService
-                                                  .instance
-                                                  .filterMessages(_messages)
-                                                  .toList(growable: false);
-                                              // Feature #10/#11: pre-compute flat items with grouping + separators
-                                              final chatItems =
-                                                  <Map<String, dynamic>>[];
-                                              final lastSeen =
-                                                  UnreadTrackerService.instance
-                                                              .countForSync(
-                                                                  _fullRoomId) >
-                                                          0
-                                                      ? _unreadSeparatorTime
-                                                      : null;
-                                              bool unreadSeparatorInserted =
-                                                  false;
-                                              {
-                                                DateTime? prevDate;
-                                                String? prevSender;
-                                                DateTime? prevTs;
-                                                for (final msg in visible) {
-                                                  final ts =
-                                                      _parseMessageTimestamp(
-                                                          msg['timestamp'] ??
-                                                              msg['created_at']);
-                                                  final msgDay = ts != null
-                                                      ? DateTime(ts.year,
-                                                          ts.month, ts.day)
-                                                      : null;
-                                                  if (msgDay != null &&
-                                                      msgDay != prevDate) {
-                                                    chatItems.add({
-                                                      'type': 'separator',
-                                                      'date': ts
-                                                    });
-                                                    prevDate = msgDay;
-                                                    prevSender = null;
-                                                    prevTs = null;
-                                                  }
-                                                  // Ungelesen-Trennlinie einfügen vor der ersten ungelesenen Nachricht
-                                                  if (!unreadSeparatorInserted &&
-                                                      lastSeen != null &&
-                                                      ts != null &&
-                                                      ts.isAfter(lastSeen)) {
-                                                    final isOwnMsg = (msg[
-                                                                    'username']
-                                                                ?.toString() ==
-                                                            _username) ||
-                                                        (msg['user_id']
-                                                                ?.toString() ==
-                                                            _userId);
-                                                    if (!isOwnMsg) {
-                                                      chatItems.add({
-                                                        'type':
-                                                            'unread_separator'
-                                                      });
-                                                      unreadSeparatorInserted =
-                                                          true;
-                                                    }
-                                                  }
-                                                  final isGrouped =
-                                                      prevSender != null &&
-                                                          prevSender ==
-                                                              msg['username']
-                                                                  ?.toString() &&
-                                                          ts != null &&
-                                                          prevTs != null &&
-                                                          ts
-                                                                  .difference(
-                                                                      prevTs)
-                                                                  .inSeconds
-                                                                  .abs() <=
-                                                              120;
+                              ? ErrorDisplayWidget(
+                                  error: _errorMessage!,
+                                  onRetry: _loadMessages,
+                                )
+                              : _isLoading && _messages.isEmpty
+                                  ? const LoadingStateWidget(
+                                      message: 'Lade Nachrichten...',
+                                    )
+                                  : _messages.isEmpty
+                                      ? const _EmptyChat()
+                                      : AnimatedBuilder(
+                                          animation: UserBlockService.instance,
+                                          builder: (_, __) {
+                                            final visible = UserBlockService
+                                                .instance
+                                                .filterMessages(_messages)
+                                                .toList(growable: false);
+                                            // Feature #10/#11: pre-compute flat items with grouping + separators
+                                            final chatItems =
+                                                <Map<String, dynamic>>[];
+                                            final lastSeen =
+                                                UnreadTrackerService.instance
+                                                            .countForSync(
+                                                                _fullRoomId) >
+                                                        0
+                                                    ? _unreadSeparatorTime
+                                                    : null;
+                                            bool unreadSeparatorInserted =
+                                                false;
+                                            {
+                                              DateTime? prevDate;
+                                              String? prevSender;
+                                              DateTime? prevTs;
+                                              for (final msg in visible) {
+                                                final ts =
+                                                    _parseMessageTimestamp(
+                                                        msg['timestamp'] ??
+                                                            msg['created_at']);
+                                                final msgDay = ts != null
+                                                    ? DateTime(ts.year,
+                                                        ts.month, ts.day)
+                                                    : null;
+                                                if (msgDay != null &&
+                                                    msgDay != prevDate) {
                                                   chatItems.add({
-                                                    'type': 'message',
-                                                    'msg': Map<String,
-                                                        dynamic>.from(msg)
-                                                      ..['_isGrouped'] =
-                                                          isGrouped
+                                                    'type': 'separator',
+                                                    'date': ts
                                                   });
-                                                  prevSender = msg['username']
-                                                      ?.toString();
-                                                  prevTs = ts;
+                                                  prevDate = msgDay;
+                                                  prevSender = null;
+                                                  prevTs = null;
                                                 }
+                                                // Ungelesen-Trennlinie einfügen vor der ersten ungelesenen Nachricht
+                                                if (!unreadSeparatorInserted &&
+                                                    lastSeen != null &&
+                                                    ts != null &&
+                                                    ts.isAfter(lastSeen)) {
+                                                  final isOwnMsg = (msg[
+                                                                  'username']
+                                                              ?.toString() ==
+                                                          _username) ||
+                                                      (msg['user_id']
+                                                              ?.toString() ==
+                                                          _userId);
+                                                  if (!isOwnMsg) {
+                                                    chatItems.add({
+                                                      'type': 'unread_separator'
+                                                    });
+                                                    unreadSeparatorInserted =
+                                                        true;
+                                                  }
+                                                }
+                                                final isGrouped = prevSender !=
+                                                        null &&
+                                                    prevSender ==
+                                                        msg['username']
+                                                            ?.toString() &&
+                                                    ts != null &&
+                                                    prevTs != null &&
+                                                    ts
+                                                            .difference(prevTs)
+                                                            .inSeconds
+                                                            .abs() <=
+                                                        120;
+                                                chatItems.add({
+                                                  'type': 'message',
+                                                  'msg':
+                                                      Map<String, dynamic>.from(
+                                                          msg)
+                                                        ..['_isGrouped'] =
+                                                            isGrouped
+                                                });
+                                                prevSender =
+                                                    msg['username']?.toString();
+                                                prevTs = ts;
                                               }
-                                              return ListView.builder(
-                                                reverse: false,
-                                                controller: _scrollController,
-                                                padding:
-                                                    const EdgeInsets.all(16),
-                                                itemCount: chatItems.length +
-                                                    (_loadingOlder ? 1 : 0),
-                                                cacheExtent: 500,
-                                                addAutomaticKeepAlives: false,
-                                                addRepaintBoundaries: true,
-                                                itemBuilder: (context, index) {
-                                                  if (_loadingOlder &&
-                                                      index == 0) {
-                                                    return const Padding(
-                                                      padding:
-                                                          EdgeInsets.all(12),
-                                                      child: Center(
-                                                        child: SizedBox(
-                                                          height: 20,
-                                                          width: 20,
-                                                          child:
-                                                              CircularProgressIndicator(
-                                                            strokeWidth: 2,
-                                                            color: Color(
-                                                                0xFF9B51E0),
-                                                          ),
+                                            }
+                                            return ListView.builder(
+                                              reverse: false,
+                                              controller: _scrollController,
+                                              padding: const EdgeInsets.all(16),
+                                              itemCount: chatItems.length +
+                                                  (_loadingOlder ? 1 : 0),
+                                              cacheExtent: 500,
+                                              addAutomaticKeepAlives: false,
+                                              addRepaintBoundaries: true,
+                                              itemBuilder: (context, index) {
+                                                if (_loadingOlder &&
+                                                    index == 0) {
+                                                  return const Padding(
+                                                    padding: EdgeInsets.all(12),
+                                                    child: Center(
+                                                      child: SizedBox(
+                                                        height: 20,
+                                                        width: 20,
+                                                        child:
+                                                            CircularProgressIndicator(
+                                                          strokeWidth: 2,
+                                                          color:
+                                                              Color(0xFF9B51E0),
                                                         ),
                                                       ),
-                                                    );
-                                                  }
-                                                  final item = chatItems[index -
-                                                      (_loadingOlder ? 1 : 0)];
-                                                  if (item['type'] ==
-                                                      'separator') {
-                                                    return _buildDateSeparator(
-                                                        item['date']
-                                                            as DateTime,
-                                                        const Color(
-                                                            0xFF9B51E0));
-                                                  }
-                                                  if (item['type'] ==
-                                                      'unread_separator') {
-                                                    return Container(
-                                                      margin: const EdgeInsets
-                                                          .symmetric(
-                                                          vertical: 8),
-                                                      child: Row(children: [
-                                                        const Expanded(
-                                                            child: Divider(
-                                                                color: Color(
-                                                                    0xFF9B51E0),
-                                                                thickness:
-                                                                    0.5)),
-                                                        const SizedBox(
-                                                            width: 8),
-                                                        Container(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                  .symmetric(
-                                                                  horizontal:
-                                                                      10,
-                                                                  vertical: 3),
-                                                          decoration:
-                                                              WBBoxDecoration(
-                                                            world:
-                                                                WBWorld.energie,
-                                                            color: const Color(
-                                                                    0xFF9B51E0)
-                                                                .withValues(
-                                                                    alpha:
-                                                                        0.15),
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .circular(
-                                                                        20),
-                                                            border: Border.all(
-                                                                color: const Color(
-                                                                    0xFF9B51E0),
-                                                                width: 0.5),
-                                                          ),
-                                                          child: const Text(
-                                                              'Neue Nachrichten',
-                                                              style: TextStyle(
-                                                                  color: Color(
-                                                                      0xFF9B51E0),
-                                                                  fontSize: 14,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600)),
-                                                        ),
-                                                        const SizedBox(
-                                                            width: 8),
-                                                        const Expanded(
-                                                            child: Divider(
-                                                                color: Color(
-                                                                    0xFF9B51E0),
-                                                                thickness:
-                                                                    0.5)),
-                                                      ]),
-                                                    );
-                                                  }
-                                                  final msg = item['msg']
-                                                      as Map<String, dynamic>;
-                                                  return RepaintBoundary(
-                                                    key: ValueKey(
-                                                        msg['message_id'] ??
-                                                            msg['id']),
-                                                    child:
-                                                        _buildSwipeableMessage(
-                                                            msg),
+                                                    ),
                                                   );
-                                                },
-                                              );
-                                            },
-                                          ),
+                                                }
+                                                final item = chatItems[index -
+                                                    (_loadingOlder ? 1 : 0)];
+                                                if (item['type'] ==
+                                                    'separator') {
+                                                  return _buildDateSeparator(
+                                                      item['date'] as DateTime,
+                                                      const Color(0xFF9B51E0));
+                                                }
+                                                if (item['type'] ==
+                                                    'unread_separator') {
+                                                  return Container(
+                                                    margin: const EdgeInsets
+                                                        .symmetric(vertical: 8),
+                                                    child: Row(children: [
+                                                      const Expanded(
+                                                          child: Divider(
+                                                              color: Color(
+                                                                  0xFF9B51E0),
+                                                              thickness: 0.5)),
+                                                      const SizedBox(width: 8),
+                                                      Container(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .symmetric(
+                                                                horizontal: 10,
+                                                                vertical: 3),
+                                                        decoration:
+                                                            WBBoxDecoration(
+                                                          world:
+                                                              WBWorld.energie,
+                                                          color: const Color(
+                                                                  0xFF9B51E0)
+                                                              .withValues(
+                                                                  alpha: 0.15),
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(20),
+                                                          border: Border.all(
+                                                              color: const Color(
+                                                                  0xFF9B51E0),
+                                                              width: 0.5),
+                                                        ),
+                                                        child: const Text(
+                                                            'Neue Nachrichten',
+                                                            style: TextStyle(
+                                                                color: Color(
+                                                                    0xFF9B51E0),
+                                                                fontSize: 14,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600)),
+                                                      ),
+                                                      const SizedBox(width: 8),
+                                                      const Expanded(
+                                                          child: Divider(
+                                                              color: Color(
+                                                                  0xFF9B51E0),
+                                                              thickness: 0.5)),
+                                                    ]),
+                                                  );
+                                                }
+                                                final msg = item['msg']
+                                                    as Map<String, dynamic>;
+                                                return RepaintBoundary(
+                                                  key: ValueKey(
+                                                      msg['message_id'] ??
+                                                          msg['id']),
+                                                  child: _buildSwipeableMessage(
+                                                      msg),
+                                                );
+                                              },
+                                            );
+                                          },
+                                        ),
                         ), // Expanded
 
                         // 🗳️ ACTIVE POLLS
@@ -1230,11 +1215,13 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                     ),
 
                                     IconButton(
-                                      icon: const Icon(Icons.build, color: Color(0xFF9B51E0), size: 22),
+                                      icon: const Icon(Icons.build,
+                                          color: Color(0xFF9B51E0), size: 22),
                                       onPressed: _useTool,
                                       tooltip: 'Werkzeuge',
                                       padding: EdgeInsets.zero,
-                                      constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+                                      constraints: const BoxConstraints(
+                                          minWidth: 40, minHeight: 40),
                                     ),
 
                                     // ✨ EMOJI-PICKER (inline)
@@ -2555,14 +2542,14 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                     else
                       // Regular Text Message (Markdown-Light + klickbare Links)
                       chatToolCard(msg, 'energie', const Color(0xFF9B51E0)) ??
-                      ChatMarkdownText(
-                        msg['message']?.toString() ?? '',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          height: 1.35,
-                        ),
-                      ),
+                          ChatMarkdownText(
+                            msg['message']?.toString() ?? '',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              height: 1.35,
+                            ),
+                          ),
 
                     const SizedBox(height: 4),
 

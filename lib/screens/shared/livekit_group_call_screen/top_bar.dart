@@ -395,8 +395,7 @@ class _TopBar extends StatelessWidget {
                           return _MoreOptionTile(
                             icon: theme.icon,
                             title: 'Hintergrund: ${theme.label}',
-                            subtitle:
-                                'Hintergrund wählen',
+                            subtitle: 'Hintergrund wählen',
                             active: theme != RoomTheme.standard,
                             accent: accent,
                             onTap: () {
@@ -413,9 +412,8 @@ class _TopBar extends StatelessWidget {
                                 ? Icons.surround_sound_rounded
                                 : Icons.surround_sound_outlined,
                             title: 'Wer spricht, wird hervorgehoben',
-                            subtitle: spatialOn
-                                ? 'Eingeschaltet'
-                                : 'Ausgeschaltet',
+                            subtitle:
+                                spatialOn ? 'Eingeschaltet' : 'Ausgeschaltet',
                             active: spatialOn,
                             accent: accent,
                             onTap: () {

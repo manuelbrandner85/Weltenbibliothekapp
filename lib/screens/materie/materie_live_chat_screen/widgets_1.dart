@@ -124,8 +124,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
                 MentionNotificationService.containsMention(text, _username)) {
               MentionNotificationService.instance.notifyMention(
                 fromUsername: (newMsg['username'] ?? 'Unbekannt').toString(),
-                roomLabel:
-                    'Materie',
+                roomLabel: 'Materie',
                 snippet: text.length > 80 ? '${text.substring(0, 77)}…' : text,
               );
             }
@@ -215,7 +214,8 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
 
   /// Sends a chat tool and keeps what is typed so far.
   Future<void> _useTool() async {
-    final text = await pickChatTool(context, 'materie', const Color(0xFF2979FF));
+    final text =
+        await pickChatTool(context, 'materie', const Color(0xFF2979FF));
     if (text == null || !mounted || _isSending) return;
     final draft = _messageController.text;
     _messageController.text = text;

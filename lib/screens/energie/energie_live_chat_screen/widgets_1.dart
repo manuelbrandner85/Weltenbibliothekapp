@@ -95,7 +95,8 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
 
   /// Sends a chat tool and keeps what is typed so far.
   Future<void> _useTool() async {
-    final text = await pickChatTool(context, 'energie', const Color(0xFF9B51E0));
+    final text =
+        await pickChatTool(context, 'energie', const Color(0xFF9B51E0));
     if (text == null || !mounted || _isSending) return;
     final draft = _messageController.text;
     _messageController.text = text;

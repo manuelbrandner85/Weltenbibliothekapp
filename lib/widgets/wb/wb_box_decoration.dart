@@ -643,14 +643,15 @@ class WBScaffold extends Scaffold {
               : backgroundColor == Colors.transparent
                   ? WbColumn(fullWidth: fullWidth, child: body)
                   : SizedBox.expand(
-                  child: DecoratedBox(
-                    decoration: WBPageDecoration(world),
-                    child: WbColumn(
-                      fullWidth: fullWidth,
-                      child: world == null ? body : _WorldColors(world, body),
+                      child: DecoratedBox(
+                        decoration: WBPageDecoration(world),
+                        child: WbColumn(
+                          fullWidth: fullWidth,
+                          child:
+                              world == null ? body : _WorldColors(world, body),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
         );
 }
 
