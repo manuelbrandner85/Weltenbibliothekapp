@@ -416,7 +416,32 @@ class _GhostHourScreenState extends State<GhostHourScreen> {
 }
 
 const _small = {
-  'aber', 'auch', 'bei', 'das', 'dass', 'dem', 'den', 'denn', 'der', 'dich', 'die', 'ein', 'für', 'ich', 'ihr', 'ist', 'mir', 'mit', 'sie', 'war', 'wir', 'wo', 'eine', 'einen', 'einer', 'gibt', //
+  'aber',
+  'auch',
+  'bei',
+  'das',
+  'dass',
+  'dem',
+  'den',
+  'denn',
+  'der',
+  'dich',
+  'die',
+  'ein',
+  'für',
+  'ich',
+  'ihr',
+  'ist',
+  'mir',
+  'mit',
+  'sie',
+  'war',
+  'wir',
+  'wo',
+  'eine',
+  'einen',
+  'einer',
+  'gibt', //
   'haben', 'kann', 'man', 'mich', 'nach', 'nicht', 'oder', 'sich', 'sind',
   'und', 'über', 'von', 'warum', 'was', 'welche', 'wenn', 'wer', 'wie', 'wird',
 };
