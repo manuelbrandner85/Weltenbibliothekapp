@@ -3,6 +3,7 @@ import difflib, json, os, re, subprocess, sys, time
 
 import soundfile as sf
 import torch
+import torchaudio
 from faster_whisper import WhisperModel
 from qwen_tts import Qwen3TTSModel
 
@@ -18,7 +19,9 @@ os.makedirs('out', exist_ok=True)
 
 
 def heard(path, text):
-    said = ' '.join(s.text for s in ear.transcribe(path, language='de')[0])
+    wave, rate = sf.read(path, dtype='float32')
+    wave = torchaudio.functional.resample(torch.from_numpy(wave), rate, 16000).numpy()
+    said = ' '.join(s.text for s in ear.transcribe(wave, language='de')[0])
     return difflib.SequenceMatcher(None, letters(said), letters(text), autojunk=False).ratio()
 
 
