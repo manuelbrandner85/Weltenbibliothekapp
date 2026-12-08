@@ -1,6 +1,7 @@
 /// Recherche zu einem Thema: Startseite, Ladeansicht und Ergebnis.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -1793,42 +1794,16 @@ class _RingPainter extends CustomPainter {
   final double rotation;
   final Color color;
 
-  const _RingPainter({
+  _RingPainter({
     required this.progress,
     required this.rotation,
     required this.color,
-  });
+  }) : super(repaint: WBCraftParts.ready);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final center = size.center(Offset.zero);
-    final radius = size.width / 2 - 8;
-
-    // Track ring (dim)
-    canvas.drawCircle(
-      center,
-      radius,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 6
-        ..color = const Color(0xB3000000),
-    );
-
-    // Progress arc
-    if (progress > 0) {
-      final rect = Rect.fromCircle(center: center, radius: radius);
-      canvas.drawArc(
-        rect,
-        -math.pi / 2,
-        progress * 2 * math.pi,
-        false,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 6
-          ..strokeCap = StrokeCap.round
-          ..color = const Color(0xFFE2C48A),
-      );
-    }
+    craftArc(canvas, size.center(Offset.zero), size.width / 2 - 8, 7, progress,
+        color);
   }
 
   @override

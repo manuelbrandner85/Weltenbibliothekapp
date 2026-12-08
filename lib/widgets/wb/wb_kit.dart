@@ -214,7 +214,7 @@ class WBToolTile extends StatelessWidget {
   }
 }
 
-/// Cinematic loading state: breathing world-colored orb + optional label.
+/// Cinematic loading state: breathing stone ball in the world's colour + optional label.
 /// Use for full-area loading instead of a bare CircularProgressIndicator.
 class WBLoading extends StatefulWidget {
   const WBLoading({
@@ -251,28 +251,7 @@ class _WBLoadingState extends State<WBLoading>
     final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     final s = widget.size;
 
-    Widget orb(double t) => Container(
-          width: s,
-          height: s,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: RadialGradient(
-              colors: [
-                palette.highlight.withValues(alpha: 0.9),
-                palette.primary.withValues(alpha: 0.7),
-                palette.deep.withValues(alpha: 0.0),
-              ],
-              stops: const [0.0, 0.45, 1.0],
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: palette.primary.withValues(alpha: 0.25 + 0.3 * t),
-                blurRadius: 18 + 18 * t,
-                spreadRadius: 2 + 4 * t,
-              ),
-            ],
-          ),
-        );
+    Widget orb(double t) => WBStoneBall(color: palette.primary, size: s);
 
     return Semantics(
       liveRegion: true,

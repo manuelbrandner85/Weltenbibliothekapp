@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -279,26 +280,9 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
                     builder: (_, __) {
                       final scale =
                           _running ? (0.55 + 0.45 * _scaleCtrl.value) : 0.7;
-                      return Container(
-                        width: 240 * scale,
-                        height: 240 * scale,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: RadialGradient(
-                            colors: [
-                              pattern.color.withValues(alpha: 0.45),
-                              pattern.color.withValues(alpha: 0.10),
-                              Colors.transparent,
-                            ],
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: pattern.color.withValues(alpha: 0.4),
-                              blurRadius: 60,
-                              spreadRadius: 6,
-                            ),
-                          ],
-                        ),
+                      return WBStoneBall(
+                        size: 240 * scale,
+                        color: pattern.color,
                         child: Center(
                           child: Column(
                             mainAxisSize: MainAxisSize.min,

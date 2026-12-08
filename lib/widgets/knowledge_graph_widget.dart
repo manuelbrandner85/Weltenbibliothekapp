@@ -730,12 +730,7 @@ class _MiniGraphPainter extends CustomPainter {
     final w = size.width - pad * 2;
     final h = size.height - pad * 2;
 
-    // Kanten
-    final edgePaint = Paint()
-      ..color = accentColor.withValues(alpha: 0.25)
-      ..strokeWidth = 1.0
-      ..style = PaintingStyle.stroke;
-
+    final rods = Path();
     for (final edge in edges) {
       final si = nodes.indexWhere((n) => n.id == edge.sourceId);
       final ti = nodes.indexWhere((n) => n.id == edge.targetId);
@@ -748,8 +743,11 @@ class _MiniGraphPainter extends CustomPainter {
         pad + positions[ti].dx * w,
         pad + positions[ti].dy * h,
       );
-      canvas.drawLine(sp, tp, edgePaint);
+      rods
+        ..moveTo(sp.dx, sp.dy)
+        ..lineTo(tp.dx, tp.dy);
     }
+    craftRod(canvas, rods, 2, bright: false, step: 16);
 
     // Knoten
     for (int i = 0; i < nodes.length; i++) {
@@ -760,22 +758,11 @@ class _MiniGraphPainter extends CustomPainter {
       );
       final radius = 6.0 + kn.weight * 0.8;
 
-      // Glow
-      final pulseFactor =
-          0.5 + 0.5 * math.sin(animValue * 2 * math.pi + i * 0.7);
-      canvas.drawCircle(
-        pos,
-        radius + 3,
-        Paint()
-          ..color = kn.color.withValues(alpha: 0.15 * pulseFactor)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
-      );
-
-      // Füllung
-      canvas.drawCircle(
-        pos,
-        radius,
-        Paint()..color = kn.color.withValues(alpha: 0.8),
+      craftPlate(
+        canvas,
+        Path()..addOval(Rect.fromCircle(center: pos, radius: radius + 2)),
+        'plate_round',
+        kn.color,
       );
     }
   }

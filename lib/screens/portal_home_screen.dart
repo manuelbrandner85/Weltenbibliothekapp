@@ -1487,17 +1487,6 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                         ),
                       ),
                     ),
-                    // Grid texture
-                    Positioned.fill(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(18),
-                        child: CustomPaint(
-                          painter: _GridLinePainter(
-                            primaryColor.withValues(alpha: 0.04),
-                          ),
-                        ),
-                      ),
-                    ),
                     // Content
                     Padding(
                       padding: const EdgeInsets.all(14),
@@ -2166,29 +2155,6 @@ class Particle {
     offset = random.nextDouble();
     brightness = 0.4 + random.nextDouble() * 0.6;
   }
-}
-
-/// Subtle grid-line texture for world cards.
-class _GridLinePainter extends CustomPainter {
-  final Color color;
-  _GridLinePainter(this.color);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 0.6;
-    const step = 28.0;
-    for (double x = 0; x < size.width; x += step) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
-    }
-    for (double y = 0; y < size.height; y += step) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_GridLinePainter old) => old.color != color;
 }
 
 // Data holder for quick-access bar items.

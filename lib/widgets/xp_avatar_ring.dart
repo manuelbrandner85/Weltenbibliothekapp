@@ -14,8 +14,8 @@
 //     child: CircleAvatar(...),
 //   )
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'dart:math' as math;
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
@@ -155,40 +155,12 @@ class _RingPainter extends CustomPainter {
     required this.progress,
     required this.accent,
     required this.strokeWidth,
-  });
+  }) : super(repaint: WBCraftParts.ready);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final radius = (size.width - strokeWidth) / 2;
-
-    // Track (background ring).
-    final trackPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round
-      ..color = Colors.white.withValues(alpha: 0.10);
-    canvas.drawCircle(center, radius, trackPaint);
-
-    // Progress arc.
-    if (progress > 0) {
-      final progressPaint = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = strokeWidth
-        ..strokeCap = StrokeCap.round
-        ..shader = SweepGradient(
-          startAngle: -math.pi / 2,
-          endAngle: 3 * math.pi / 2,
-          colors: [accent.withValues(alpha: 0.7), accent],
-        ).createShader(Rect.fromCircle(center: center, radius: radius));
-      canvas.drawArc(
-        Rect.fromCircle(center: center, radius: radius),
-        -math.pi / 2, // start at top
-        2 * math.pi * progress,
-        false,
-        progressPaint,
-      );
-    }
+    craftArc(canvas, size.center(Offset.zero), (size.width - strokeWidth) / 2,
+        strokeWidth, progress, accent);
   }
 
   @override

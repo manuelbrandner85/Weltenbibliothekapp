@@ -204,8 +204,9 @@ class _MentorTourScreenState extends State<MentorTourScreen> {
             ),
           ),
           const Spacer(),
-          SizedBox(
+          Container(
             height: 54,
+            alignment: Alignment.center,
             child: ElevatedButton.icon(
               onPressed: () => setState(() => _page = 1),
               icon: const Icon(Icons.arrow_forward_rounded),
@@ -220,6 +221,7 @@ class _MentorTourScreenState extends State<MentorTourScreen> {
                   borderRadius: BorderRadius.circular(14),
                 ),
                 elevation: 4,
+                fixedSize: const Size(460, 54),
               ),
             ),
           ),

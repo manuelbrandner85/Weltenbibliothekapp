@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -192,22 +193,10 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
               const SizedBox(height: 24),
               GestureDetector(
                 onTap: _toggle,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 250),
-                  height: 220,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(
-                      colors: [
-                        _cyan.withValues(alpha: _running ? 0.35 : 0.18),
-                        _surface,
-                      ],
-                    ),
-                    border: Border.all(
-                      color: _cyan.withValues(alpha: _running ? 0.9 : 0.4),
-                      width: 2,
-                    ),
-                  ),
+                child: Center(
+                    child: WBStoneBall(
+                  size: 230,
+                  color: _running ? _cyan : Color.lerp(_cyan, Colors.black, 0.45)!,
                   child: Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -227,7 +216,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
                               ? 'TIPPEN ZUM STOPPEN'
                               : 'TIPPEN ZUM STARTEN',
                           style: TextStyle(
-                            color: _cyan.withValues(alpha: 0.9),
+                            color: Colors.white.withValues(alpha: 0.95),
                             fontSize: 14,
                             letterSpacing: 0,
                             fontWeight: FontWeight.w600,
@@ -236,7 +225,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
                       ],
                     ),
                   ),
-                ),
+                )),
               ),
               const SizedBox(height: 28),
               Row(

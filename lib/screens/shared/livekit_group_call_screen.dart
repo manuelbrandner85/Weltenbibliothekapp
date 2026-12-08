@@ -359,12 +359,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
               children: [
                 // 🎨 B10.6: Raumstimmung — Hintergrund wechselt je nach Theme
                 RepaintBoundary(
-                  child: _AnimatedBackground(
-                    world: widget.world,
-                    animation: _bgAnimation,
-                    accent: accent,
-                    theme: theme,
-                  ),
+                  child: _RoomBackground(world: widget.world, theme: theme),
                 ),
                 child!,
                 // 💖 Bundle 4: Floating-Reactions-Overlay liegt ÜBER allem

@@ -17,19 +17,19 @@ enum RoomTheme {
   /// Foto des Live-Raums.
   standard,
 
-  /// Muster der Welt.
+  /// Alte Eichentür.
   muster,
 
-  /// Materie: pulsierendes Netzwerk-Geflecht + blaue Datenpunkte
+  /// Alte Telefonzentrale.
   netzwerk,
 
-  /// Materie: Weltraum-Nebel mit roten Gaswolken + Sternfeld
+  /// Milchstraße über einem Bergsee.
   kosmos,
 
-  /// Energie: rotierendes Mandala-Muster
+  /// Sandmandala.
   mandala,
 
-  /// Energie: schwebende Kristall-Scherben mit Prisma-Licht
+  /// Amethysthöhle.
   kristall,
 }
 
@@ -39,7 +39,7 @@ extension RoomThemeInfo on RoomTheme {
       case RoomTheme.standard:
         return 'Raum';
       case RoomTheme.muster:
-        return 'Muster';
+        return 'Holz';
       case RoomTheme.netzwerk:
         return 'Netzwerk';
       case RoomTheme.kosmos:
@@ -56,15 +56,15 @@ extension RoomThemeInfo on RoomTheme {
       case RoomTheme.standard:
         return 'Foto des Live-Raums';
       case RoomTheme.muster:
-        return 'Ruhiges Muster deiner Welt';
+        return 'Alte Eichentür';
       case RoomTheme.netzwerk:
-        return 'Pulsierendes Datennetz mit Knotenpunkten';
+        return 'Alte Telefonzentrale mit vielen Kabeln';
       case RoomTheme.kosmos:
-        return 'Weltraum-Nebel mit roten Gaswolken';
+        return 'Milchstraße über einem Bergsee';
       case RoomTheme.mandala:
-        return 'Rotierendes Bewusstseins-Mandala';
+        return 'Mandala aus farbigem Sand';
       case RoomTheme.kristall:
-        return 'Schwebende Licht-Kristalle';
+        return 'Höhle mit Amethysten';
     }
   }
 

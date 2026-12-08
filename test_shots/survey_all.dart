@@ -518,7 +518,8 @@ void main() {
         'tarot_oracle', 'ursprung_chat_tab', 'world_news', 'world_learn',
         'kaninchenbau', 'profile_settings', 'nature_places', 'see_through',
         'materie_karte_tab_pro', 'crystal_library', 'recherche',
-        'world_today', 'achievements',
+        'world_today', 'achievements', 'planetary_transit', 'hermetic_calculator',
+        'chakra_hub', 'destiny_card', 'mentor_tour',
       }.contains(name)) {
         tester.view.physicalSize = const Size(1440, 900);
         tester.view.devicePixelRatio = 1;

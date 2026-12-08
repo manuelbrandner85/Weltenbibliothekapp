@@ -5,6 +5,7 @@
 /// (z.B. „Mitglied", „Vorsitz", „Ehepartner").
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -737,10 +738,7 @@ class _LabeledEdgePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final centerOff = Offset(centerX, centerY);
-    final paint = Paint()
-      ..color = KbDesign.neonRed.withValues(alpha: 0.32)
-      ..strokeWidth = 1.4
-      ..style = PaintingStyle.stroke;
+    final rods = Path();
 
     // Group by toId um doppelte Linien zu vermeiden (eine Edge pro Knoten)
     final drawn = <String, NetworkEdge>{};
@@ -752,17 +750,11 @@ class _LabeledEdgePainter extends CustomPainter {
       final pos = positions[entry.key];
       if (pos == null) continue;
 
-      // Glow-Linie
-      final glowPaint = Paint()
-        ..color = KbDesign.neonRed.withValues(alpha: 0.12)
-        ..strokeWidth = 4
-        ..style = PaintingStyle.stroke
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4);
-      canvas.drawLine(centerOff, pos, glowPaint);
-
-      // Haupt-Linie
-      canvas.drawLine(centerOff, pos, paint);
+      rods
+        ..moveTo(centerOff.dx, centerOff.dy)
+        ..lineTo(pos.dx, pos.dy);
     }
+    craftRod(canvas, rods, 3, metal: WBMetal.kupfer, step: 16);
   }
 
   @override

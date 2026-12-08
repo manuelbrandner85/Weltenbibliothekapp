@@ -839,17 +839,28 @@ class _BodyGraphPainter extends CustomPainter {
 
       final up = key == 'head' || key == 'ajna';
       final down = key == 'heart' || key == 'spleen' || key == 'solar_plexus';
-      craftPlate(
-        canvas,
-        up || down
-            ? _triangle(pos, s, up: up)
-            : key == 'g'
-                ? _diamond(pos, s)
-                : (Path()
-                  ..addRect(
-                      Rect.fromCenter(center: pos, width: s, height: s * 0.65))),
-        isDefined ? color : null,
-      );
+      final form = up || down
+          ? _triangle(pos, s, up: up)
+          : key == 'g'
+              ? _diamond(pos, s)
+              : (Path()
+                ..addRect(
+                    Rect.fromCenter(center: pos, width: s, height: s * 0.65)));
+      if (isDefined) {
+        craftPlate(
+            canvas,
+            form,
+            up
+                ? 'plate_up'
+                : down
+                    ? 'plate_down'
+                    : key == 'g'
+                        ? 'plate_diamond'
+                        : 'plate_wide',
+            color);
+      } else {
+        craftRod(canvas, form, 4);
+      }
       craftText(
         canvas,
         _centerLabels[key] ?? key,

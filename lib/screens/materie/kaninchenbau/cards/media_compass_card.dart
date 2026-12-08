@@ -5,6 +5,7 @@
 /// Hervorgehoben = Medium kommt im Nachrichten-Abruf zum Thema vor
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:flutter/foundation.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../models/thread.dart';
@@ -114,7 +115,8 @@ class MediaCompassCard extends StatelessWidget {
 class _CompassPainter extends CustomPainter {
   final List<MediaCompassPoint> points;
   final Set<String> mentioned;
-  _CompassPainter({required this.points, required this.mentioned});
+  _CompassPainter({required this.points, required this.mentioned})
+      : super(repaint: WBCraftParts.ready);
 
   bool _isMentioned(String name) =>
       mentioned.any((m) => m.startsWith(name) || name.startsWith(m));
@@ -126,21 +128,21 @@ class _CompassPainter extends CustomPainter {
     const pad = 16.0;
     final maxR = (size.width / 2) - pad;
 
-    // Grid background
-    final gridPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.06)
-      ..strokeWidth = 0.5
-      ..style = PaintingStyle.stroke;
-    // Konzentrische Ringe
+    final rings = Path();
     for (var i = 1; i <= 3; i++) {
-      canvas.drawCircle(Offset(cx, cy), maxR * (i / 3), gridPaint);
+      rings.addOval(
+          Rect.fromCircle(center: Offset(cx, cy), radius: maxR * (i / 3)));
     }
-    // Achsen
-    final axisPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.18)
-      ..strokeWidth = 1;
-    canvas.drawLine(Offset(pad, cy), Offset(size.width - pad, cy), axisPaint);
-    canvas.drawLine(Offset(cx, pad), Offset(cx, size.height - pad), axisPaint);
+    craftRod(canvas, rings, 1.6, bright: false);
+    craftRod(
+      canvas,
+      Path()
+        ..moveTo(pad, cy)
+        ..lineTo(size.width - pad, cy)
+        ..moveTo(cx, pad)
+        ..lineTo(cx, size.height - pad),
+      2.4,
+    );
 
     // Quadranten-Tint
     final quadrants = [
@@ -176,24 +178,13 @@ class _CompassPainter extends CustomPainter {
       final radius = active ? 10.0 : 7.0;
       final color = active ? KbDesign.credGold : KbDesign.credSilver;
 
-      // Glow
-      canvas.drawCircle(
-        Offset(px, py),
-        radius + 4,
-        Paint()..color = color.withValues(alpha: 0.25),
-      );
-      canvas.drawCircle(
-        Offset(px, py),
-        radius,
-        Paint()..color = color.withValues(alpha: 0.95),
-      );
-      canvas.drawCircle(
-        Offset(px, py),
-        radius,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1
-          ..color = Colors.white.withValues(alpha: 0.7),
+      craftPlate(
+        canvas,
+        Path()
+          ..addOval(
+              Rect.fromCircle(center: Offset(px, py), radius: radius + 1)),
+        'plate_round',
+        color,
       );
 
       // Label

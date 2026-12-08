@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 // OpenClaw v2.0
@@ -1045,11 +1046,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                   Expanded(
                     child: Stack(
                       children: [
-                        // Grid background
-                        CustomPaint(
-                          size: Size.infinite,
-                          painter: GridPainter(),
-                        ),
+                        const Positioned.fill(child: WBBoard.slate()),
 
                         // CRITICAL FIX: InteractiveViewer für echten Pinch-Zoom
                         InteractiveViewer(
@@ -1068,12 +1065,12 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                               height: 1200,
                               color: Colors.transparent,
                               child: CustomPaint(
+                                isComplex: true,
                                 size: const Size(1400, 1200),
                                 painter: NetworkPainter(
                                   nodes: _filteredNodes,
                                   connections: _allConnections,
                                   selectedNodeId: _selectedNodeId,
-                                  pulseValue: _pulseController.value,
                                 ),
                               ),
                             ),
@@ -1490,46 +1487,25 @@ class NetworkConnection {
   NetworkConnection(this.from, this.to, this.type);
 }
 
-class GridPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.05)
-      ..strokeWidth = 1;
-
-    for (double x = 0; x < size.width; x += 50) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
-    }
-    for (double y = 0; y < size.height; y += 50) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
 class NetworkPainter extends CustomPainter {
   final List<NetworkNode> nodes;
   final List<NetworkConnection> connections;
   final String? selectedNodeId;
-  final double pulseValue;
 
   NetworkPainter({
     required this.nodes,
     required this.connections,
     this.selectedNodeId,
-    required this.pulseValue,
-  });
+  }) : super(repaint: WBCraftParts.ready);
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
 
     // Draw connections
-    final connectionPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
+    final rods = Path();
+    final chosen = Path();
+    final labels = <(String, Offset)>[];
 
     for (final conn in connections) {
       final fromNode = nodes
@@ -1547,74 +1523,27 @@ class NetworkPainter extends CustomPainter {
       final isSelected =
           selectedNodeId == conn.from || selectedNodeId == conn.to;
 
-      connectionPaint.color = isSelected
-          ? Colors.white.withValues(alpha: 0.5)
-          : Colors.white.withValues(alpha: 0.15);
-
-      canvas.drawLine(from, to, connectionPaint);
-
-      // Label for selected
-      if (isSelected && selectedNodeId != null) {
-        final midPoint = Offset((from.dx + to.dx) / 2, (from.dy + to.dy) / 2);
-        final textPainter = TextPainter(
-          text: TextSpan(
-            text: conn.type,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 8,
-              backgroundColor: Color(0xAA000000),
-            ),
-          ),
-          textDirection: TextDirection.ltr,
-        );
-        textPainter.layout();
-        textPainter.paint(
-          canvas,
-          midPoint - Offset(textPainter.width / 2, textPainter.height / 2),
-        );
-      }
+      (isSelected ? chosen : rods)
+        ..moveTo(from.dx, from.dy)
+        ..lineTo(to.dx, to.dy);
+      if (isSelected) labels.add((conn.type, (from + to) / 2));
     }
+    craftRod(canvas, rods, 2, bright: false, step: 40);
+    craftRod(canvas, chosen, 4, step: 20);
 
     // Draw nodes
     for (final node in nodes) {
       final pos = center + node.position;
       final isSelected = selectedNodeId == node.id;
 
-      // Glow for selected
-      if (isSelected) {
-        final glowRadius = 30 + (pulseValue * 8);
-        final glowPaint = Paint()
-          ..color = node.color.withValues(alpha: 0.3 * (1 - pulseValue))
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8);
-        canvas.drawCircle(pos, glowRadius, glowPaint);
-      }
-
-      final nodeRadius = isSelected ? 22.0 : 16.0;
-
-      // Shadow
-      final shadowPaint = Paint()
-        ..color = Colors.black.withValues(alpha: 0.5)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
-      canvas.drawCircle(pos + const Offset(0, 1), nodeRadius, shadowPaint);
-
-      // Circle
-      final circlePaint = Paint()..color = node.color;
-      canvas.drawCircle(pos, nodeRadius, circlePaint);
-
-      // Border
-      final borderPaint = Paint()
-        ..color = Colors.white
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = isSelected ? 2.5 : 1.5;
-      canvas.drawCircle(pos, nodeRadius, borderPaint);
-
-      // Influence ring
-      final influencePaint = Paint()
-        ..color = Colors.white.withValues(alpha: 0.4)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1;
-      canvas.drawCircle(
-          pos, nodeRadius + 3 + (node.influence / 15), influencePaint);
+      // The more influence, the larger the plate.
+      final nodeRadius = (isSelected ? 24.0 : 16.0) + node.influence / 20;
+      craftPlate(
+        canvas,
+        Path()..addOval(Rect.fromCircle(center: pos, radius: nodeRadius)),
+        'plate_round',
+        node.color,
+      );
 
       // Label
       final textPainter = TextPainter(
@@ -1622,7 +1551,7 @@ class NetworkPainter extends CustomPainter {
           text: node.name,
           style: TextStyle(
             color: Colors.white,
-            fontSize: isSelected ? 11 : 9,
+            fontSize: isSelected ? 13 : 11,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
             shadows: const [Shadow(color: Colors.black, blurRadius: 3)],
           ),
@@ -1636,12 +1565,16 @@ class NetworkPainter extends CustomPainter {
         Offset(pos.dx - (textPainter.width / 2), pos.dy + nodeRadius + 6),
       );
     }
+    for (final (text, at) in labels) {
+      craftText(canvas, text, at,
+          size: 11, color: const Color(0xFFF1DCA8), shadow: true);
+    }
   }
 
   @override
   bool shouldRepaint(covariant NetworkPainter oldDelegate) {
     return oldDelegate.selectedNodeId != selectedNodeId ||
-        oldDelegate.pulseValue != pulseValue;
+        !identical(oldDelegate.nodes, nodes);
   }
 }
 

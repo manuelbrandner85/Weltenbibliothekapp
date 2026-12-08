@@ -93,7 +93,8 @@ class _CoachmarksDialog extends StatelessWidget {
         side: BorderSide(color: accent.withValues(alpha: 0.35)),
       ),
       insetPadding: const EdgeInsets.symmetric(horizontal: 28, vertical: 40),
-      child: Padding(
+      child: Container(
+        constraints: const BoxConstraints(maxWidth: 480),
         padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
         child: Column(
           mainAxisSize: MainAxisSize.min,

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/utils/wb_error_text.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
@@ -220,26 +221,9 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                     builder: (_, __) {
                       final t = _pulseController.value;
                       final size = 140.0 + 40.0 * t;
-                      return Container(
-                        width: size,
-                        height: size,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: RadialGradient(
-                            colors: [
-                              level.color.withValues(alpha: 0.45),
-                              level.color.withValues(alpha: 0.10),
-                              Colors.transparent,
-                            ],
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: level.color.withValues(alpha: 0.5),
-                              blurRadius: 60,
-                              spreadRadius: 8,
-                            ),
-                          ],
-                        ),
+                      return WBStoneBall(
+                        size: size,
+                        color: level.color,
                         child: Center(
                           child: Text(
                             '${level.frequencyHz.toStringAsFixed(2)} Hz',

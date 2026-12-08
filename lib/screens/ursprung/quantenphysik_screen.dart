@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 
@@ -843,16 +844,9 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
         ),
       );
 
-  Widget _buildCanvas(CustomPainter painter) => Container(
-        height: 200,
-        decoration: WBBoxDecoration(
-          world: WBWorld.ursprung,
-          borderRadius: BorderRadius.circular(16),
-          color: const Color(0xFF070604),
-          border: Border.all(color: _cyan.withValues(alpha: 0.3)),
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(16),
+  Widget _buildCanvas(CustomPainter painter) => SizedBox(
+        height: 220,
+        child: WBBoard.scope(
           child: CustomPaint(painter: painter, child: const SizedBox.expand()),
         ),
       );
@@ -1022,14 +1016,7 @@ class _DoppelspaltPainter extends CustomPainter {
     canvas.drawPath(fill, Paint()..color = _cyan.withValues(alpha: 0.15));
 
     // Curve stroke
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = _cyan
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.0
-        ..strokeCap = StrokeCap.round,
-    );
+    craftTrace(canvas, path, _cyan);
 
     _drawLabel(canvas, 'Intensität vs. Schirmposition', _cyan);
   }
@@ -1150,14 +1137,7 @@ class _WellenfunktionPainter extends CustomPainter {
     canvas.drawPath(fill, Paint()..color = curveColor.withValues(alpha: 0.15));
 
     // Curve stroke
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = curveColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.0
-        ..strokeCap = StrokeCap.round,
-    );
+    craftTrace(canvas, path, curveColor);
 
     // Energy-level label (n)
     final labelTxt = showProbability
@@ -1272,14 +1252,7 @@ class _TunnelingPainter extends CustomPainter {
       }
     }
 
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = _cyan
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.0
-        ..strokeCap = StrokeCap.round,
-    );
+    craftTrace(canvas, path, _cyan);
 
     // Labels V / E
     _paintSmallText(
@@ -1412,14 +1385,7 @@ class _UnschaerfePainter extends CustomPainter {
     canvas.drawPath(fill, Paint()..color = color.withValues(alpha: 0.18));
 
     // Stroke
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.0
-        ..strokeCap = StrokeCap.round,
-    );
+    craftTrace(canvas, path, color);
 
     // Label
     final tp = TextPainter(

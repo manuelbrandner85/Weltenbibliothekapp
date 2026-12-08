@@ -261,6 +261,7 @@ ThemeData wbPolishTheme(ThemeData base) {
       overlayColor: accent.withValues(alpha: 0.14),
       trackHeight: 5,
       thumbShape: const WBKnobShape(),
+      trackShape: const WBRodTrackShape(),
     ),
     progressIndicatorTheme: ProgressIndicatorThemeData(
       color: accent,

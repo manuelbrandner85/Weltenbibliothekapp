@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -139,8 +140,9 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                     ),
                     const SizedBox(height: 16),
                     SizedBox(
-                      height: 60,
-                      child: AnimatedBuilder(
+                      height: 120,
+                      child: WBBoard.scope(
+                          child: AnimatedBuilder(
                         animation: _waveCtrl,
                         builder: (_, __) => CustomPaint(
                           painter: _WavePainter(
@@ -148,9 +150,9 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                             frequency: _frequency,
                             color: _cyan,
                           ),
-                          size: const Size(double.infinity, 60),
+                          size: const Size(double.infinity, 120),
                         ),
-                      ),
+                      )),
                     ),
                   ],
                 ),
@@ -297,24 +299,16 @@ class _WavePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 2
-      ..style = PaintingStyle.stroke;
     final path = Path();
     final h = size.height / 2;
-    // Render at most ~40 cycles to keep visual readable.
+    // At most 40 waves, so that they can be told apart.
     final cycles = frequency.clamp(1.0, 40.0);
     for (double x = 0; x <= size.width; x += 1) {
       final t = (x / size.width) * cycles * 2 * math.pi + phase * 2 * math.pi;
-      final y = h + h * 0.8 * math.sin(t);
-      if (x == 0) {
-        path.moveTo(x, y);
-      } else {
-        path.lineTo(x, y);
-      }
+      final y = h + h * 0.6 * math.sin(t);
+      x == 0 ? path.moveTo(x, y) : path.lineTo(x, y);
     }
-    canvas.drawPath(path, paint);
+    craftTrace(canvas, path, color);
   }
 
   @override

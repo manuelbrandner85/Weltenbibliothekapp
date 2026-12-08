@@ -112,6 +112,7 @@ class WBSolarSystem extends StatelessWidget {
     bodies.sort((a, b) => a.$1.compareTo(b.$1));
     return Stack(
       children: [
+        const Positioned.fill(child: _Stars()),
         Positioned.fill(
           child: CustomPaint(
             painter: _OrbitsPainter([
@@ -124,6 +125,36 @@ class WBSolarSystem extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Photographed stars that fade out towards the page.
+class _Stars extends StatelessWidget {
+  const _Stars();
+
+  @override
+  Widget build(BuildContext context) => ShaderMask(
+        blendMode: BlendMode.dstIn,
+        shaderCallback: (r) => const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.transparent,
+            Colors.white,
+            Colors.white,
+            Colors.transparent,
+          ],
+          stops: [0, 0.25, 0.75, 1],
+        ).createShader(r),
+        child: LayoutBuilder(
+          builder: (_, box) => WBRemotePicture(
+            'assets/craft/stars.webp',
+            width: box.maxWidth,
+            height: box.maxHeight,
+            fit: BoxFit.cover,
+            fallback: const SizedBox.shrink(),
+          ),
+        ),
+      );
 }
 
 class _Picture extends StatelessWidget {
@@ -153,7 +184,7 @@ class _OrbitsPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final line = Paint()
       ..style = PaintingStyle.stroke
-      ..color = const Color(0x40FFFFFF);
+      ..color = const Color(0x2EFFFFFF);
     for (final o in orbits) {
       canvas.drawOval(
         Rect.fromCenter(

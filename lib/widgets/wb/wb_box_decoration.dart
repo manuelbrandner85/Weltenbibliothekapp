@@ -6,6 +6,7 @@
 // keeps its colour. Strong fills are raised keys. Everything else (light
 // theme, circles, scrims, bright fills with dark text) is painted as before.
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -830,37 +831,47 @@ class WBKnobShape extends SliderComponentShape {
     required double textScaleFactor,
     required Size sizeWithOverflow,
   }) {
-    final rect = Rect.fromCircle(center: center, radius: 11);
-    context.canvas
-      ..drawCircle(
-        center + const Offset(0, 2),
-        11,
-        Paint()
-          ..color = const Color(0x99000000)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
-      )
-      ..drawCircle(
-        center,
-        11,
-        Paint()
-          ..shader = const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFFF1EFEA), Color(0xFF77746F), Color(0xFFB9B6B0)],
-          ).createShader(rect),
-      )
-      ..drawCircle(
-        center,
-        7.5,
-        Paint()
-          ..shader = const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF6B6964), Color(0xFFD9D6D0)],
-          ).createShader(rect),
-      )
-      ..drawCircle(
-          center, 2.5, Paint()..color = sliderTheme.thumbColor ?? Colors.white);
+    craftPlate(
+      context.canvas,
+      Path()..addOval(Rect.fromCircle(center: center, radius: 12)),
+      'plate_round',
+      sliderTheme.thumbColor ?? Colors.white,
+    );
+  }
+}
+
+/// Coloured metal rod on an iron one.
+class WBRodTrackShape extends SliderTrackShape with BaseSliderTrackShape {
+  const WBRodTrackShape();
+
+  @override
+  void paint(
+    PaintingContext context,
+    Offset offset, {
+    required RenderBox parentBox,
+    required SliderThemeData sliderTheme,
+    required Animation<double> enableAnimation,
+    required Offset thumbCenter,
+    Offset? secondaryOffset,
+    bool isEnabled = false,
+    bool isDiscrete = false,
+    required TextDirection textDirection,
+  }) {
+    final rect = getPreferredRect(
+      parentBox: parentBox,
+      offset: offset,
+      sliderTheme: sliderTheme,
+      isEnabled: isEnabled,
+      isDiscrete: isDiscrete,
+    );
+    Path rod(double to) => Path()
+      ..moveTo(rect.left, rect.center.dy)
+      ..lineTo(to, rect.center.dy);
+    craftRod(context.canvas, rod(rect.right), 4, bright: false);
+    if (thumbCenter.dx > rect.left + 1) {
+      craftRod(context.canvas, rod(thumbCenter.dx), 6,
+          tint: sliderTheme.activeTrackColor ?? Colors.white);
+    }
   }
 }
 

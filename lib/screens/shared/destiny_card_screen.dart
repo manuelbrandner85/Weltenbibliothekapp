@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_remote_picture.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math';
 
@@ -130,84 +131,28 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
   }
 
   Widget _buildCardBack() {
-    return Container(
-      width: 260,
-      height: 380,
-      decoration: WBBoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF201B18),
-            Color(0xFF25201C),
-            Color(0xFF0F3460),
+    return Semantics(
+      button: true,
+      label: 'Schicksalskarte ziehen',
+      child: Container(
+        width: 260,
+        height: 380,
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: const Color(0xFF14203A),
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: const [
+            BoxShadow(
+                color: Color(0xCC000000), blurRadius: 16, offset: Offset(4, 9)),
           ],
         ),
-        border: Border.all(
-          color: const Color(0xFFFFD700).withValues(alpha: 0.4),
-          width: 2,
+        child: const WBRemotePicture(
+          'assets/craft/card_back.webp',
+          width: 260,
+          height: 380,
+          fit: BoxFit.cover,
+          fallback: SizedBox.shrink(),
         ),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFFFFD700).withValues(alpha: 0.15),
-            blurRadius: 24,
-            spreadRadius: 2,
-          ),
-        ],
-      ),
-      child: Stack(
-        children: [
-          // Pattern Background
-          Positioned.fill(
-            child: CustomPaint(painter: _CardPatternPainter()),
-          ),
-          // Center Symbol
-          Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 80,
-                  height: 80,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(
-                      colors: [
-                        const Color(0xFFFFD700).withValues(alpha: 0.3),
-                        const Color(0xFFFFD700).withValues(alpha: 0.05),
-                      ],
-                    ),
-                    border: Border.all(
-                      color: const Color(0xFFFFD700).withValues(alpha: 0.5),
-                    ),
-                  ),
-                  child: const Center(
-                    child: Text('🔮', style: TextStyle(fontSize: 36)),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  'Schicksal',
-                  style: TextStyle(
-                    color: const Color(0xFFFFD700).withValues(alpha: 0.7),
-                    fontSize: 16,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 0,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Tippe zum Ziehen',
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.4),
-                    fontSize: 14,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -516,57 +461,3 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
 }
 
 /// Custom painter for the card back pattern.
-class _CardPatternPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = const Color(0xFFFFD700).withValues(alpha: 0.06)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1;
-
-    // Draw concentric circles
-    final center = Offset(size.width / 2, size.height / 2);
-    for (var i = 1; i <= 6; i++) {
-      canvas.drawCircle(center, i * 30.0, paint);
-    }
-
-    // Draw diagonal lines
-    for (var i = 0; i < 8; i++) {
-      final angle = i * pi / 4;
-      final dx = cos(angle) * size.width;
-      final dy = sin(angle) * size.height;
-      canvas.drawLine(center, Offset(center.dx + dx, center.dy + dy), paint);
-    }
-
-    // Corner ornaments
-    final cornerPaint = Paint()
-      ..color = const Color(0xFFFFD700).withValues(alpha: 0.15)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
-
-    const m = 12.0; // margin
-    const l = 30.0; // length
-
-    // Top-left
-    canvas.drawLine(const Offset(m, m + l), const Offset(m, m), cornerPaint);
-    canvas.drawLine(const Offset(m, m), const Offset(m + l, m), cornerPaint);
-    // Top-right
-    canvas.drawLine(
-        Offset(size.width - m, m + l), Offset(size.width - m, m), cornerPaint);
-    canvas.drawLine(
-        Offset(size.width - m, m), Offset(size.width - m - l, m), cornerPaint);
-    // Bottom-left
-    canvas.drawLine(Offset(m, size.height - m - l), Offset(m, size.height - m),
-        cornerPaint);
-    canvas.drawLine(Offset(m, size.height - m), Offset(m + l, size.height - m),
-        cornerPaint);
-    // Bottom-right
-    canvas.drawLine(Offset(size.width - m, size.height - m - l),
-        Offset(size.width - m, size.height - m), cornerPaint);
-    canvas.drawLine(Offset(size.width - m, size.height - m),
-        Offset(size.width - m - l, size.height - m), cornerPaint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}

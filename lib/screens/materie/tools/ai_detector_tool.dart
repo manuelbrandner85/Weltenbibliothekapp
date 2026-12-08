@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -312,43 +313,13 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
 class _GaugePainter extends CustomPainter {
   final double score;
   final Color color;
-  const _GaugePainter({required this.score, required this.color});
+  _GaugePainter({required this.score, required this.color}) : super(repaint: WBCraftParts.ready);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final cx = size.width / 2;
-    final cy = size.height / 2;
-    final radius = math.min(cx, cy) - 10;
-
-    // Background arc
-    final bgPaint = Paint()
-      ..color = color.withValues(alpha: 0.15)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 10
-      ..strokeCap = StrokeCap.round;
-    canvas.drawArc(
-      Rect.fromCircle(center: Offset(cx, cy), radius: radius),
-      math.pi * 0.75,
-      math.pi * 1.5,
-      false,
-      bgPaint,
-    );
-
-    // Score arc
-    if (score > 0) {
-      final fgPaint = Paint()
-        ..color = color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 10
-        ..strokeCap = StrokeCap.round;
-      canvas.drawArc(
-        Rect.fromCircle(center: Offset(cx, cy), radius: radius),
-        math.pi * 0.75,
-        math.pi * 1.5 * score,
-        false,
-        fgPaint,
-      );
-    }
+    craftArc(canvas, size.center(Offset.zero), size.shortestSide / 2 - 10, 10,
+        score, color,
+        start: math.pi * 0.75, sweep: math.pi * 1.5);
   }
 
   @override

@@ -1,6 +1,7 @@
 // Graphics made of real materials: photographed paper, slate, brass and
-// stones, with lines drawn as brass rods or ink on top.
+// stones, with rods and plates cut from photographed metal on top.
 
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -19,6 +20,11 @@ class WBBoard extends StatelessWidget {
   const WBBoard.slate({super.key, this.child})
       : asset = 'assets/craft/slate.webp',
         _base = const Color(0xFF24252A);
+
+  /// Screen of an old measuring device, for moving curves.
+  const WBBoard.scope({super.key, this.child})
+      : asset = 'assets/craft/scope.webp',
+        _base = const Color(0xFF0C1A14);
   const WBBoard.paper({super.key, this.child})
       : asset = 'assets/craft/paper.webp',
         _base = const Color(0xFFC4AC84);
@@ -67,7 +73,7 @@ class WBBoard extends StatelessWidget {
                   ),
                 ),
               ),
-              if (child != null) child!,
+              if (child != null) WBCraftReady(child: child!),
             ],
           ),
         ),
@@ -118,7 +124,7 @@ class WBBrassWheel extends StatelessWidget {
         ),
         Padding(
           padding: padding,
-          child: RepaintBoundary(
+          child: WBCraftReady(
             child: AnimatedBuilder(
               animation: turn,
               builder: (_, child) => CustomPaint(
@@ -231,67 +237,205 @@ class WBGem extends StatelessWidget {
       );
 }
 
-/// Round brass rod that follows [path].
-void craftRod(Canvas canvas, Path path, double width, {bool bright = true}) {
-  Paint line(Color color, double w) => Paint()
-    ..style = PaintingStyle.stroke
-    ..strokeCap = StrokeCap.round
-    ..strokeJoin = StrokeJoin.round
-    ..strokeWidth = w
-    ..color = color;
-  canvas.drawPath(
-    path.shift(_shadow),
-    line(const Color(0xB3000000), width * 1.2)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.6),
-  );
-  canvas.drawPath(
-      path, line(bright ? const Color(0xFF5C431B) : const Color(0xFF2B2A2C), width));
-  canvas.drawPath(
-      path, line(bright ? const Color(0xFFB8924E) : const Color(0xFF55534F), width * 0.66));
-  canvas.drawPath(
-    path.shift(Offset(-width * 0.12, -width * 0.14)),
-    line(bright ? const Color(0xCCF6E2B0) : const Color(0x668E8B84), width * 0.2),
-  );
+/// Metal of a [craftRod]; the order is the order of rows in rods.webp.
+enum WBMetal { messing, eisen, silber, kupfer }
+
+/// The photographed parts: metal seen from every side, enamel plates.
+class WBCraftParts {
+  const WBCraftParts._();
+
+  static const _names = [
+    'rods',
+    'plate_round',
+    'plate_wide',
+    'plate_diamond',
+    'plate_up',
+    'plate_down',
+    'ball',
+  ];
+
+  static final Map<String, ui.Image> _images = {};
+  static bool _loading = false;
+
+  /// True once the parts are here, or cannot be loaded right now.
+  static final ValueNotifier<bool> ready = ValueNotifier(false);
+
+  static ui.Image? get(String name) {
+    load();
+    return _images[name];
+  }
+
+  static Future<void> load() async {
+    if (_loading || _images.length == _names.length) return;
+    _loading = true;
+    try {
+      for (final name in _names) {
+        if (_images.containsKey(name)) continue;
+        final bytes = await WBRemoteAsset.bytes('assets/craft/$name.webp');
+        final codec = await ui.instantiateImageCodec(bytes);
+        _images[name] = (await codec.getNextFrame()).image;
+      }
+      _loading = false;
+    } catch (_) {
+      // Plain metal colour until the next try in a minute.
+      Timer(const Duration(minutes: 1), () => _loading = false);
+    }
+    ready.value = true;
+  }
 }
 
-/// Brass plate in the form of [path]; [enamel] fills it with baked colour,
-/// without it the plate is an open frame.
-void craftPlate(Canvas canvas, Path path, Color? enamel) {
-  final box = path.getBounds();
-  if (enamel != null) {
-    canvas.drawPath(
-      path.shift(_shadow * 1.4),
-      Paint()
-        ..color = const Color(0xB3000000)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
+/// Keeps [child] back until the photographed parts are loaded.
+class WBCraftReady extends StatelessWidget {
+  const WBCraftReady({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    WBCraftParts.load();
+    return ValueListenableBuilder<bool>(
+      valueListenable: WBCraftParts.ready,
+      builder: (_, ready, child) => Opacity(
+        opacity: ready ? 1 : 0,
+        alwaysIncludeSemantics: true,
+        child: child,
+      ),
+      child: child,
     );
+  }
+}
+
+/// Round metal rod that follows [path]. The metal is a photographed ring:
+/// each piece of the path shows the part of the ring that points the same
+/// way, so the light is right everywhere. [tint] colours the metal like
+/// anodised aluminium. Straight lines may take longer pieces: [step].
+void craftRod(Canvas canvas, Path path, double width,
+    {bool bright = true, WBMetal? metal, Color? tint, double step = 4}) {
+  final kind = tint != null
+      ? WBMetal.silber
+      : metal ?? (bright ? WBMetal.messing : WBMetal.eisen);
+  canvas.drawPath(
+    path.shift(_shadow),
+    Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..strokeWidth = width * 1.2
+      ..color = const Color(0xB3000000)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.6),
+  );
+  final photo = WBCraftParts.get('rods');
+  if (photo == null) {
     canvas.drawPath(
       path,
       Paint()
-        ..shader = RadialGradient(
-          center: const Alignment(-0.35, -0.5),
-          radius: 1.1,
-          colors: [
-            Color.lerp(enamel, Colors.white, 0.12)!,
-            Color.lerp(enamel, Colors.black, 0.3)!,
-            Color.lerp(enamel, Colors.black, 0.62)!,
-          ],
-          stops: const [0, 0.5, 1],
-        ).createShader(box),
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = width
+        ..color = tint ?? const [
+          Color(0xFF8A6C38),
+          Color(0xFF3A3836),
+          Color(0xFF9A9894),
+          Color(0xFF7E4630),
+        ][kind.index],
     );
-    // Window light on the glassy surface.
-    canvas.save();
-    canvas.clipPath(path);
-    canvas.drawOval(
-      Rect.fromLTWH(box.left - box.width * 0.1, box.top - box.height * 0.5,
-          box.width * 0.95, box.height * 0.95),
-      Paint()
-        ..color = const Color(0x2EFFFFFF)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
-    );
-    canvas.restore();
+    return;
   }
-  craftRod(canvas, path, 4);
+  final row = photo.height / WBMetal.values.length;
+  final top = row * kind.index + 1;
+  final bottom = row * (kind.index + 1) - 1;
+  final points = <Offset>[];
+  final parts = <Offset>[];
+  for (final line in path.computeMetrics()) {
+    final steps = math.max(1, (line.length / step).ceil());
+    ui.Tangent? last;
+    var lastTurn = 0.0;
+    for (var i = 0; i <= steps; i++) {
+      final at = line.length * i / steps;
+      final here = line.getTangentForOffset(at);
+      if (here == null) continue;
+      final dir = math.atan2(here.vector.dy, here.vector.dx);
+      var turn = dir;
+      if (last != null) {
+        turn = lastTurn +
+            math.atan2(math.sin(dir - lastTurn), math.cos(dir - lastTurn));
+        // Corner: both rods run on a little and cross.
+        final corner = (turn - lastTurn).abs() > 0.5;
+        final from = last.position;
+        var to = here.position;
+        var side = here.vector;
+        if (corner) {
+          side = last.vector;
+          to = from + side * ((to - from).distance + width * 0.3);
+        }
+        Offset out(Offset v) => Offset(v.dy, -v.dx) * (width / 2);
+        // A straight rod is never quite even: the reflection wanders.
+        double column(double t, double s) =>
+            (t - math.pi / 2 + 0.1 * math.sin(s / 19)) /
+            (2 * math.pi) *
+            photo.width;
+        final a = from + out(last.vector), b = from - out(last.vector);
+        final c = to + out(side), d = to - out(side);
+        final u0 = column(lastTurn, at - line.length / steps);
+        final u1 = column(corner ? lastTurn : turn, at);
+        points.addAll([a, b, c, b, d, c]);
+        parts.addAll([
+          Offset(u0, top), Offset(u0, bottom), Offset(u1, top), //
+          Offset(u0, bottom), Offset(u1, bottom), Offset(u1, top),
+        ]);
+      }
+      last = here;
+      lastTurn = turn;
+    }
+  }
+  if (points.isEmpty) return;
+  canvas.drawVertices(
+    ui.Vertices(VertexMode.triangles, points, textureCoordinates: parts),
+    BlendMode.srcOver,
+    Paint()
+      ..colorFilter = tint == null
+          ? null
+          : ColorFilter.mode(tint.withValues(alpha: 1), BlendMode.modulate)
+      ..shader = ImageShader(photo, TileMode.repeated, TileMode.clamp,
+          Matrix4.identity().storage,
+          filterQuality: FilterQuality.medium),
+  );
+}
+
+/// Photographed enamel plate with a brass frame, laid into [box].
+/// [enamel] is the baked colour.
+void craftPlate(Canvas canvas, Path path, String part, Color enamel) {
+  final box = path.getBounds();
+  canvas.drawPath(
+    path.shift(_shadow * 1.4),
+    Paint()
+      ..color = const Color(0xB3000000)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
+  );
+  final photo = WBCraftParts.get(part);
+  final solid = enamel.withValues(alpha: 1);
+  if (photo == null) {
+    canvas.drawPath(path, Paint()..color = Color.lerp(solid, Colors.black, 0.4)!);
+    return;
+  }
+  canvas.drawImageRect(
+    photo,
+    Rect.fromLTWH(0, 0, photo.width.toDouble(), photo.height.toDouble()),
+    box,
+    Paint()..filterQuality = FilterQuality.medium,
+  );
+  // The colour lies inside the frame, highlights stay white.
+  final c = box.center;
+  final inside = path
+      .shift(-c)
+      .transform(Matrix4.diagonal3Values(0.86, 0.86, 1).storage)
+      .shift(c);
+  canvas.drawPath(
+    inside,
+    Paint()
+      ..blendMode = BlendMode.multiply
+      ..color = Color.lerp(Colors.black, solid, 0.85)!,
+  );
 }
 
 /// Ink line on paper: soaks in, so it is a little uneven and see-through.
@@ -344,28 +488,6 @@ class WBCoinDecoration extends Decoration {
   /// Colour for the sign on the coin.
   static const ink = Color(0xFFF8EFDC);
 
-  static ui.Image? _disc;
-  static bool _loading = false;
-  static final Set<VoidCallback> _waiting = {};
-
-  static void _load() {
-    if (_disc != null || _loading) return;
-    _loading = true;
-    WBRemoteAsset.bytes('assets/craft/disc.webp')
-        .then(ui.instantiateImageCodec)
-        .then((codec) => codec.getNextFrame())
-        .then((frame) {
-      _disc = frame.image;
-      for (final repaint in _waiting.toList()) {
-        repaint();
-      }
-      _waiting.clear();
-    }).catchError((Object _) {
-      // The drawn coin stays; the next page tries again.
-      _loading = false;
-    });
-  }
-
   @override
   bool hitTest(Size size, Offset position, {TextDirection? textDirection}) =>
       (position - size.center(Offset.zero)).distance <= size.shortestSide / 2;
@@ -399,60 +521,110 @@ class _CoinPainter extends BoxPainter {
     if (r <= 0) return;
     final c = offset + size.center(Offset.zero);
     final box = Rect.fromCircle(center: c, radius: r);
-    canvas.drawCircle(
-      c + Offset(r * 0.06, r * 0.13),
-      r * 0.97,
-      Paint()
-        ..color = const Color(0xB3000000)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.12),
-    );
-    final disc = WBCoinDecoration._disc;
-    if (disc != null) {
-      canvas.drawImageRect(
-        disc,
-        Rect.fromLTWH(0, 0, disc.width.toDouble(), disc.height.toDouble()),
-        box,
-        Paint()..filterQuality = FilterQuality.medium,
-      );
-    } else {
-      if (onChanged != null) WBCoinDecoration._waiting.add(onChanged!);
-      WBCoinDecoration._load();
-      canvas.drawCircle(c, r, Paint()..color = const Color(0xFF7D6738));
+    if (onChanged != null && !WBCraftParts.ready.value && !_waits) {
+      _waits = true;
+      WBCraftParts.ready.addListener(onChanged!);
     }
+    craftPlate(canvas, Path()..addOval(box), 'plate_round', color);
+  }
+
+  bool _waits = false;
+
+  @override
+  void dispose() {
+    if (_waits) WBCraftParts.ready.removeListener(onChanged!);
+    super.dispose();
+  }
+}
+
+/// Progress as a coloured metal ring on an iron one. Angles in radians.
+void craftArc(Canvas canvas, Offset center, double radius, double width,
+    double progress, Color color,
+    {double start = -math.pi / 2, double sweep = 2 * math.pi}) {
+  if (radius <= 0) return;
+  final box = Rect.fromCircle(center: center, radius: radius);
+  Path arc(double part) => sweep * part >= 2 * math.pi - 0.001
+      ? (Path()..addOval(box))
+      : (Path()..addArc(box, start, sweep * part));
+  craftRod(canvas, arc(1), width * 0.7, bright: false);
+  if (progress > 0) {
+    craftRod(canvas, arc(math.min(1, progress)), width, tint: color);
+  }
+}
+
+/// Glowing trace on a [WBBoard.scope].
+void craftTrace(Canvas canvas, Path path, Color color) {
+  Paint line(double alpha, double width, double blur) => Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeJoin = StrokeJoin.round
+    ..strokeWidth = width
+    ..blendMode = BlendMode.plus
+    ..color = color.withValues(alpha: alpha)
+    ..maskFilter = blur == 0 ? null : MaskFilter.blur(BlurStyle.normal, blur);
+  canvas
+    ..drawPath(path, line(0.35, 7, 5))
+    ..drawPath(path, line(0.6, 2.6, 1.2))
+    ..drawPath(
+        path, line(0.9, 1, 0)..color = Color.lerp(color, Colors.white, 0.6)!);
+}
+
+/// Polished ball of coloured stone, for breathing and counting.
+class WBStoneBall extends StatelessWidget {
+  const WBStoneBall(
+      {super.key, required this.color, required this.size, this.child});
+
+  final Color color;
+  final double size;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+        dimension: size,
+        child: WBCraftReady(
+          child: CustomPaint(
+            painter: _BallPainter(color),
+            child: child == null ? null : Center(child: child),
+          ),
+        ),
+      );
+}
+
+class _BallPainter extends CustomPainter {
+  const _BallPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final box = Offset.zero & size;
+    // Contact shadow of a ball that lies on the page.
+    canvas.drawOval(
+      Rect.fromCircle(
+          center: box.center + Offset(size.width * 0.04, size.width * 0.07),
+          radius: size.width * 0.49),
+      Paint()
+        ..color = const Color(0xCC000000)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, size.width * 0.06),
+    );
+    final photo = WBCraftParts.get('ball');
     final solid = color.withValues(alpha: 1);
-    canvas.drawCircle(
-      c,
-      r * 0.85,
+    if (photo == null) {
+      canvas.drawOval(
+          box, Paint()..color = Color.lerp(solid, Colors.black, 0.5)!);
+      return;
+    }
+    canvas.drawImageRect(
+      photo,
+      Rect.fromLTWH(0, 0, photo.width.toDouble(), photo.height.toDouble()),
+      box,
       Paint()
-        ..blendMode = BlendMode.multiply
-        ..color = Color.lerp(Colors.black, solid, 0.72)!,
-    );
-    canvas.drawCircle(
-        c, r * 0.85, Paint()..color = solid.withValues(alpha: 0.14));
-    canvas.drawCircle(
-      c,
-      r * 0.85,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = r * 0.05
-        ..color = const Color(0x80000000),
-    );
-    // Window light on the glassy colour.
-    canvas.drawCircle(
-      c,
-      r * 0.82,
-      Paint()
-        ..shader = const RadialGradient(
-          center: Alignment(-0.45, -0.6),
-          radius: 0.75,
-          colors: [Color(0x52FFFFFF), Color(0x00FFFFFF)],
-        ).createShader(box),
+        ..filterQuality = FilterQuality.medium
+        ..colorFilter = ColorFilter.mode(
+            Color.lerp(solid, const Color(0xFF8A8A8A), 0.3)!,
+            BlendMode.modulate),
     );
   }
 
   @override
-  void dispose() {
-    WBCoinDecoration._waiting.remove(onChanged);
-    super.dispose();
-  }
+  bool shouldRepaint(_BallPainter old) => old.color != color;
 }

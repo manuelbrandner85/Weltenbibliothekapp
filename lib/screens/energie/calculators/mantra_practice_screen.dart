@@ -1,4 +1,5 @@
 // Mantra practice: pronunciation, 108 bead counter and the days practised.
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 
@@ -592,28 +593,9 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                 animation: _pulseCtrl,
                 builder: (_, __) => GestureDetector(
                   onTap: _tapBead,
-                  child: Container(
-                    width: 160,
-                    height: 160,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(colors: [
-                        _primary.withValues(
-                            alpha: 0.55 + _pulseCtrl.value * 0.15),
-                        _accent.withValues(alpha: 0.25),
-                        Colors.transparent,
-                      ]),
-                      border: Border.all(color: _primary, width: 2),
-                      boxShadow: [
-                        BoxShadow(
-                          color: _primary.withValues(
-                              alpha: 0.45 + _pulseCtrl.value * 0.2),
-                          blurRadius: 28 + _pulseCtrl.value * 8,
-                          spreadRadius: 2,
-                        ),
-                      ],
-                    ),
+                  child: WBStoneBall(
+                    size: 168 + _pulseCtrl.value * 8,
+                    color: _primary,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

@@ -383,14 +383,10 @@ class _MindmapPainter extends CustomPainter {
     this.selectedId,
     required this.getColor,
     required this.getSize,
-  });
+  }) : super(repaint: WBCraftParts.ready);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..strokeWidth = 2
-      ..style = PaintingStyle.stroke;
-
     // Zeichne Verbindungslinien
     for (final knotenItem in knoten) {
       for (final unterId in knotenItem.unterKnoten) {
@@ -402,10 +398,15 @@ class _MindmapPainter extends CustomPainter {
         final von = _calculatePosition(knotenItem, size);
         final zu = _calculatePosition(unterKnoten, size);
 
-        paint.color = (knotenItem.customColor ?? getColor(knotenItem.tiefe))
-            .withValues(alpha: 0.5);
-
-        canvas.drawLine(von, zu, paint);
+        craftRod(
+          canvas,
+          Path()
+            ..moveTo(von.dx, von.dy)
+            ..lineTo(zu.dx, zu.dy),
+          4,
+          tint: knotenItem.customColor ?? getColor(knotenItem.tiefe),
+          step: 20,
+        );
       }
     }
   }

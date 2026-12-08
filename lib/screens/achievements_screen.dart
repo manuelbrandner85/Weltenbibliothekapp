@@ -123,7 +123,8 @@ class _AchievementsScreenState extends State<AchievementsScreen>
     final userLevel = _achievementService.getUserLevel();
     final unlockedCount = _achievementService.getUnlockedCount();
     final totalCount = _achievementService.getTotalCount();
-    final completionPercent = (unlockedCount / totalCount * 100).round();
+    final completionPercent =
+        totalCount == 0 ? 0 : (unlockedCount / totalCount * 100).round();
 
     return WBScaffold(
       backgroundColor: const Color(0xFF000004),
