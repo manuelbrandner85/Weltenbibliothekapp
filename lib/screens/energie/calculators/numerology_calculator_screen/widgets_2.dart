@@ -626,7 +626,8 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: WBCoinDecoration(color),
-                  child: Icon(Icons.fitness_center, color: WBCoinDecoration.ink, size: 24),
+                  child: Icon(Icons.fitness_center,
+                      color: WBCoinDecoration.ink, size: 24),
                 ),
                 const SizedBox(width: 14),
                 Expanded(

@@ -161,8 +161,7 @@ class _WheelPainter extends CustomPainter {
     }
     // The path turns, not the canvas: the light stays where it is.
     craftRod(canvas, inner.shift(c), 3);
-    craftRod(
-        canvas, Path()..addOval(Rect.fromCircle(center: c, radius: r)), 6);
+    craftRod(canvas, Path()..addOval(Rect.fromCircle(center: c, radius: r)), 6);
   }
 
   @override
@@ -244,13 +243,16 @@ void craftRod(Canvas canvas, Path path, double width, {bool bright = true}) {
     line(const Color(0xB3000000), width * 1.2)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.6),
   );
+  canvas.drawPath(path,
+      line(bright ? const Color(0xFF5C431B) : const Color(0xFF2B2A2C), width));
   canvas.drawPath(
-      path, line(bright ? const Color(0xFF5C431B) : const Color(0xFF2B2A2C), width));
-  canvas.drawPath(
-      path, line(bright ? const Color(0xFFB8924E) : const Color(0xFF55534F), width * 0.66));
+      path,
+      line(bright ? const Color(0xFFB8924E) : const Color(0xFF55534F),
+          width * 0.66));
   canvas.drawPath(
     path.shift(Offset(-width * 0.12, -width * 0.14)),
-    line(bright ? const Color(0xCCF6E2B0) : const Color(0x668E8B84), width * 0.2),
+    line(bright ? const Color(0xCCF6E2B0) : const Color(0x668E8B84),
+        width * 0.2),
   );
 }
 

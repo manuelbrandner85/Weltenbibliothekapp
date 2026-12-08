@@ -846,8 +846,8 @@ class _BodyGraphPainter extends CustomPainter {
             : key == 'g'
                 ? _diamond(pos, s)
                 : (Path()
-                  ..addRect(
-                      Rect.fromCenter(center: pos, width: s, height: s * 0.65))),
+                  ..addRect(Rect.fromCenter(
+                      center: pos, width: s, height: s * 0.65))),
         isDefined ? color : null,
       );
       craftText(

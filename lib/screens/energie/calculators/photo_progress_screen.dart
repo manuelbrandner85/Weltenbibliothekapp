@@ -729,7 +729,8 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                   height: 80,
                   decoration: WBCoinDecoration(_accent),
                   child: const Center(
-                      child: Icon(Icons.auto_awesome, color: WBCoinDecoration.ink, size: 36)),
+                      child: Icon(Icons.auto_awesome,
+                          color: WBCoinDecoration.ink, size: 36)),
                 ),
               ),
               const SizedBox(height: 10),

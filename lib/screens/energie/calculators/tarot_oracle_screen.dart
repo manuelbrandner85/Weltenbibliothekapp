@@ -671,8 +671,8 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                       height: 60,
                       decoration: WBCoinDecoration(_primary),
                       child: const Center(
-                          child:
-                              Icon(Icons.auto_awesome, color: WBCoinDecoration.ink, size: 28)),
+                          child: Icon(Icons.auto_awesome,
+                              color: WBCoinDecoration.ink, size: 28)),
                     ),
                   ),
                   const SizedBox(height: 10),

@@ -403,45 +403,45 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
               child: Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () => Navigator.pop(context),
-                        child: Container(
-                          width: 36,
-                          height: 36,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.white.withValues(alpha: 0.08),
-                            border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.15),
-                            ),
-                          ),
-                          child: const Icon(
-                            Icons.arrow_back_ios_new,
-                            color: Colors.white70,
-                            size: 16,
-                          ),
+                children: [
+                  GestureDetector(
+                    onTap: () => Navigator.pop(context),
+                    child: Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.white.withValues(alpha: 0.08),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.15),
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              'Planeten & Transite',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            _buildDateBadge(),
-                          ],
-                        ),
+                      child: const Icon(
+                        Icons.arrow_back_ios_new,
+                        color: Colors.white70,
+                        size: 16,
                       ),
-                    ],
+                    ),
                   ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Planeten & Transite',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        _buildDateBadge(),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
             Expanded(
               child: WBSolarSystem(day: DateTime.now(), clock: _orbitCtrl),
@@ -1081,8 +1081,16 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       child: Row(
         children: [
           Text(
-            const ['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘']
-                [(phase * 8).round() % 8],
+            const [
+              '🌑',
+              '🌒',
+              '🌓',
+              '🌔',
+              '🌕',
+              '🌖',
+              '🌗',
+              '🌘'
+            ][(phase * 8).round() % 8],
             style: const TextStyle(fontSize: 46),
           ),
           const SizedBox(width: 16),

@@ -874,8 +874,7 @@ class _BiorhythmChartPainter extends CustomPainter {
         final v1 = _wave(birthDate, c.length, dayOffset);
         if ((v0 >= 0) != (v1 >= 0)) {
           final x = padX + (i / windowDays) * plotW;
-          canvas.drawCircle(
-              Offset(x, centerY), 3, Paint()..color = wbInk);
+          canvas.drawCircle(Offset(x, centerY), 3, Paint()..color = wbInk);
         }
       }
     }

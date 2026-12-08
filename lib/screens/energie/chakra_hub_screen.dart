@@ -466,8 +466,8 @@ class _ChakraRod extends StatelessWidget {
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: c.color
-                                  .withValues(alpha: 0.15 + pulse * 0.4),
+                              color:
+                                  c.color.withValues(alpha: 0.15 + pulse * 0.4),
                               blurRadius: 14,
                             ),
                           ],
