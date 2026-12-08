@@ -69,15 +69,51 @@ const _path = [
 
 /// Phases of life: short name, now, next.
 const _phase = [
-  ('Selbstständigkeit', 'Du stehst in einer Zeit, in der du dich selbst neu findest. Alte Rollen passen nicht mehr. Du spürst, dass eine Entscheidung ansteht, die dir niemand abnimmt.', 'Dann rückst du selbst in den Mittelpunkt. Du wirst dich trauen, etwas Eigenes anzufangen, das du heute noch für zu groß hältst.'),
-  ('Nähe und Geduld', 'Du stehst in einer Zeit der Beziehungen. Vieles wächst langsam und unter der Oberfläche. Du merkst gerade sehr genau, wer dir guttut und wer dich Kraft kostet.', 'Dann werden Menschen wichtiger als Pläne. Eine Verbindung kann tiefer werden, und du lernst, dich anzulehnen.'),
-  ('Ausdruck und Freude', 'Du stehst in einer Zeit, in der etwas aus dir heraus will. Wenn du dich leer fühlst, dann oft, weil du zu lange nur funktioniert hast.', 'Dann wird es leichter. Freude, Freunde und etwas Schöpferisches bekommen wieder Platz, und ein vergessenes Talent kann zurückkommen.'),
-  ('Arbeit und Aufbau', 'Du stehst in einer Zeit des Aufbauens. Es ist anstrengend, und der Lohn lässt sich Zeit. Was du jetzt sorgfältig legst, trägt dich viele Jahre.', 'Dann baust du etwas, das bleibt: ein Zuhause, einen Beruf oder eine sichere Grundlage. Es kostet Mühe, und es hält.'),
-  ('Wandel und Freiheit', 'Du stehst in einer Zeit des Wandels. Etwas in dir ist schon aufgebrochen, auch wenn außen noch alles gleich aussieht. Die Unruhe, die du spürst, hat einen Grund.', 'Dann kommt Bewegung: neue Orte, neue Menschen oder ein anderer Alltag. Was dich heute festhält, wird sich lockern.'),
-  ('Familie und Verantwortung', 'Du stehst in einer Zeit, in der andere dich brauchen. Zuhause, Familie und Verpflichtungen nehmen viel Raum ein. Du trägst gerade mehr, als du erzählst.', 'Dann geht es um dein Zuhause und die Menschen, die dazugehören. Altes in der Familie kann heilen, wenn du den ersten Schritt machst.'),
-  ('Rückzug und Suche', 'Du stehst in einer Zeit der Suche. Manches, was früher wichtig war, lässt dich kalt. Du stellst dir Fragen, die du kaum jemandem erzählst.', 'Dann wirst du ruhiger und klarer. Du wirst weniger Menschen brauchen und die richtigen behalten.'),
-  ('Kraft und Erfolg', 'Du stehst in einer Zeit, in der es um Kraft und Geld, Einfluss und Entscheidungen geht. Du kannst jetzt viel bewegen. Achte darauf, dass du dabei nicht hart wirst, vor allem gegen dich.', 'Dann kannst du ernten, wofür du lange gearbeitet hast. Man wird dir mehr zutrauen, und du dir auch.'),
-  ('Abschluss und Loslassen', 'Du stehst in einer Zeit des Loslassens. Etwas geht zu Ende, ein Abschnitt, eine Rolle oder eine Hoffnung. Es tut weh, und es macht Platz.', 'Dann schließt sich ein Kreis. Du wirst etwas verabschieden, das dich lange beschwert hat, und danach freier atmen.'),
+  (
+    'Selbstständigkeit',
+    'Du stehst in einer Zeit, in der du dich selbst neu findest. Alte Rollen passen nicht mehr. Du spürst, dass eine Entscheidung ansteht, die dir niemand abnimmt.',
+    'Dann rückst du selbst in den Mittelpunkt. Du wirst dich trauen, etwas Eigenes anzufangen, das du heute noch für zu groß hältst.'
+  ),
+  (
+    'Nähe und Geduld',
+    'Du stehst in einer Zeit der Beziehungen. Vieles wächst langsam und unter der Oberfläche. Du merkst gerade sehr genau, wer dir guttut und wer dich Kraft kostet.',
+    'Dann werden Menschen wichtiger als Pläne. Eine Verbindung kann tiefer werden, und du lernst, dich anzulehnen.'
+  ),
+  (
+    'Ausdruck und Freude',
+    'Du stehst in einer Zeit, in der etwas aus dir heraus will. Wenn du dich leer fühlst, dann oft, weil du zu lange nur funktioniert hast.',
+    'Dann wird es leichter. Freude, Freunde und etwas Schöpferisches bekommen wieder Platz, und ein vergessenes Talent kann zurückkommen.'
+  ),
+  (
+    'Arbeit und Aufbau',
+    'Du stehst in einer Zeit des Aufbauens. Es ist anstrengend, und der Lohn lässt sich Zeit. Was du jetzt sorgfältig legst, trägt dich viele Jahre.',
+    'Dann baust du etwas, das bleibt: ein Zuhause, einen Beruf oder eine sichere Grundlage. Es kostet Mühe, und es hält.'
+  ),
+  (
+    'Wandel und Freiheit',
+    'Du stehst in einer Zeit des Wandels. Etwas in dir ist schon aufgebrochen, auch wenn außen noch alles gleich aussieht. Die Unruhe, die du spürst, hat einen Grund.',
+    'Dann kommt Bewegung: neue Orte, neue Menschen oder ein anderer Alltag. Was dich heute festhält, wird sich lockern.'
+  ),
+  (
+    'Familie und Verantwortung',
+    'Du stehst in einer Zeit, in der andere dich brauchen. Zuhause, Familie und Verpflichtungen nehmen viel Raum ein. Du trägst gerade mehr, als du erzählst.',
+    'Dann geht es um dein Zuhause und die Menschen, die dazugehören. Altes in der Familie kann heilen, wenn du den ersten Schritt machst.'
+  ),
+  (
+    'Rückzug und Suche',
+    'Du stehst in einer Zeit der Suche. Manches, was früher wichtig war, lässt dich kalt. Du stellst dir Fragen, die du kaum jemandem erzählst.',
+    'Dann wirst du ruhiger und klarer. Du wirst weniger Menschen brauchen und die richtigen behalten.'
+  ),
+  (
+    'Kraft und Erfolg',
+    'Du stehst in einer Zeit, in der es um Kraft und Geld, Einfluss und Entscheidungen geht. Du kannst jetzt viel bewegen. Achte darauf, dass du dabei nicht hart wirst, vor allem gegen dich.',
+    'Dann kannst du ernten, wofür du lange gearbeitet hast. Man wird dir mehr zutrauen, und du dir auch.'
+  ),
+  (
+    'Abschluss und Loslassen',
+    'Du stehst in einer Zeit des Loslassens. Etwas geht zu Ende, ein Abschnitt, eine Rolle oder eine Hoffnung. Es tut weh, und es macht Platz.',
+    'Dann schließt sich ein Kreis. Du wirst etwas verabschieden, das dich lange beschwert hat, und danach freier atmen.'
+  ),
 ];
 
 /// The personal year, from January to December.
@@ -117,16 +153,18 @@ List<(String, String)> soulReading({
   (String, String, String) phase(int i) =>
       _phase[(phases[i]['number'] as int) - 1];
   int start(int i) => phases[i]['startAge'] as int;
-  final wound = NumerologyEngine.calculateChallenges(birthDate)
-      .first['number'] as int;
-  final thisYear =
-      one(NumerologyEngine.calculatePersonalYear(birthDate, now));
+  final wound =
+      NumerologyEngine.calculateChallenges(birthDate).first['number'] as int;
+  final thisYear = one(NumerologyEngine.calculatePersonalYear(birthDate, now));
   final hello = first.isEmpty ? '' : '$first, ';
 
   return [
     if (soul > 0)
-      ('Was du selten zeigst', '${hello}hier geht es um dich, so wie du bist, '
-          'wenn niemand zusieht. ${_secret[soul - 1]}'),
+      (
+        'Was du selten zeigst',
+        '${hello}hier geht es um dich, so wie du bist, '
+            'wenn niemand zusieht. ${_secret[soul - 1]}'
+      ),
     if (mask > 0) ('Was andere sehen', _mask[mask - 1]),
     (
       'Deine Vergangenheit',

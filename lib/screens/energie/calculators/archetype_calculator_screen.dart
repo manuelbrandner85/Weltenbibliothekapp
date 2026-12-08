@@ -688,11 +688,14 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                         ),
                       ),
                       const SizedBox(height: 16),
-                      _buildDetailedInfoRow('Was dich antreibt',
-                          archetypeDrive(_profile?.firstName ?? 'Du', archetypeName)),
+                      _buildDetailedInfoRow(
+                          'Was dich antreibt',
+                          archetypeDrive(
+                              _profile?.firstName ?? 'Du', archetypeName)),
                       _buildDetailedInfoRow(
                           'Das kannst du gut',
-                          archetypeStrength(_profile?.firstName ?? 'Du', archetypeName)),
+                          archetypeStrength(
+                              _profile?.firstName ?? 'Du', archetypeName)),
                       _buildDetailedInfoRow('Was du fürchtest',
                           _getPersonalizedFear(archetypeName)),
                       _buildDetailedInfoRow('Achte darauf',

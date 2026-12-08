@@ -92,7 +92,10 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             sections: [
               ...lifePathSections(lifePath),
               if (lifePath > 0)
-                ('Ganz persönlich', lifePathStory(_profile?.firstName ?? 'Du', lifePath)),
+                (
+                  'Ganz persönlich',
+                  lifePathStory(_profile?.firstName ?? 'Du', lifePath)
+                ),
             ],
             calculation: 'Tag, Monat und Jahr werden einzeln zusammengezählt, '
                 'dann alles zusammen. 11, 22 und 33 bleiben stehen.\n\n'
@@ -108,7 +111,10 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             sections: [
               ...soulSections(soul),
               if (soul > 0)
-                ('Ganz persönlich', soulStory(_profile?.firstName ?? 'Du', soul)),
+                (
+                  'Ganz persönlich',
+                  soulStory(_profile?.firstName ?? 'Du', soul)
+                ),
             ],
             calculation: _method(
               'Gezählt werden nur die Vokale deines Namens.',
@@ -129,7 +135,10 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             sections: [
               ...expressionSections(expression),
               if (expression > 0)
-                ('Ganz persönlich', expressionStory(_profile?.firstName ?? 'Du', expression)),
+                (
+                  'Ganz persönlich',
+                  expressionStory(_profile?.firstName ?? 'Du', expression)
+                ),
             ],
             calculation: _method(
               'Gezählt werden alle Buchstaben deines Namens.',
@@ -150,7 +159,10 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             sections: [
               ...personalitySections(personality),
               if (personality > 0)
-                ('Ganz persönlich', personalityStory(_profile?.firstName ?? 'Du', personality)),
+                (
+                  'Ganz persönlich',
+                  personalityStory(_profile?.firstName ?? 'Du', personality)
+                ),
             ],
             calculation: _method(
               'Gezählt werden nur die Konsonanten deines Namens.',

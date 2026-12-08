@@ -126,7 +126,6 @@ String personalityStory(String name, int number) {
 }
 
 String archetypeDrive(String name, String archetypeName) {
-
   switch (archetypeName) {
     case 'Der Unschuldige':
       return '$name, tief in dir brennt die Sehnsucht nach einer reinen, einfachen Welt, in der Ehrlichkeit und Güte die Norm sind. Du möchtest an das Gute glauben und Sicherheit finden, denn dein Herz ist voller Hoffnung, dass das Leben im Kern gut ist. Du suchst nach Vertrauen und Geborgenheit in einer komplexen Welt, und diese Hoffnung treibt dich an, selbst nach Enttäuschungen wieder aufzustehen. Du möchtest eine Welt schaffen, in der Menschen einander mit Respekt begegnen und Vertrauen nicht enttäuscht wird. Jede Begegnung ist für dich eine Chance, Reinheit und Güte zu bewahren und anderen zu zeigen, dass Optimismus keine Naivität ist, sondern eine bewusste Entscheidung für das Licht. Du bist der Hüter der Hoffnung, und dein tiefster Wunsch ist es, zu beweisen, dass Liebe und Vertrauen stärker sind als Angst und Misstrauen.';
@@ -158,7 +157,6 @@ String archetypeDrive(String name, String archetypeName) {
 }
 
 String archetypeStrength(String name, String archetypeName) {
-
   switch (archetypeName) {
     case 'Der Unschuldige':
       return '$name, deine größte Superkraft ist dein unerschütterlich reines Herz und deine außergewöhnliche Fähigkeit, trotz aller Enttäuschungen wieder zu vertrauen! Du siehst das Gute in Menschen, selbst wenn sie es selbst nicht mehr sehen können, und du kannst Hoffnung schenken und Licht bringen, wenn andere in tiefster Verzweiflung sind. Deine Ehrlichkeit und Offenheit sind erfrischend wie ein klarer Bergquell in einer Welt voller Täuschung und Manipulation. Du hast die seltene Gabe, Menschen daran zu erinnern, dass Güte und Reinheit existieren und dass es sich lohnt, an das Gute zu glauben. Dein Optimismus ist keine Naivität, sondern eine bewusste Wahl und eine Form von Mut. Du bist ein Leuchtturm der Hoffnung in stürmischen Zeiten und deine Präsenz allein kann Menschen helfen, ihren Glauben an die Menschheit wiederzufinden.';
