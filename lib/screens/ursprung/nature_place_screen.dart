@@ -151,12 +151,11 @@ class _NaturePlaceScreenState extends State<NaturePlaceScreen> {
                   child: Padding(
                     padding: const EdgeInsets.all(8),
                     child: IconButton.filled(
-                      style: IconButton.styleFrom(
-                          backgroundColor: Colors.black54),
+                      style:
+                          IconButton.styleFrom(backgroundColor: Colors.black54),
                       tooltip: 'Zurück',
                       onPressed: () => Navigator.of(context).pop(),
-                      icon:
-                          const Icon(Icons.arrow_back, color: Colors.white),
+                      icon: const Icon(Icons.arrow_back, color: Colors.white),
                     ),
                   ),
                 ),
@@ -175,8 +174,7 @@ class _NaturePlaceScreenState extends State<NaturePlaceScreen> {
                           ? 'Das Geräusch lädt nicht. Bitte prüf dein Internet.'
                           : widget.place.name,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                          color: Colors.white, fontSize: 18),
+                      style: const TextStyle(color: Colors.white, fontSize: 18),
                     ),
                     const SizedBox(height: 8),
                     Wrap(

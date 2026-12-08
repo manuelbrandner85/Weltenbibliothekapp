@@ -92,7 +92,8 @@ class _LiveCardState extends State<LiveCard> {
       context: context,
       isScrollControlled: true,
       backgroundColor: const Color(0xFF14100E),
-      builder: (_) => LiveDatesSheet(world: widget.world, accent: widget.accent),
+      builder: (_) =>
+          LiveDatesSheet(world: widget.world, accent: widget.accent),
     );
     _load();
   }
@@ -145,8 +146,8 @@ class _LiveCardState extends State<LiveCard> {
                         minimumSize: const Size(48, 48),
                       ),
                       onPressed: () => openLive(context, widget.world),
-                      child: Text(
-                          _present.isEmpty ? 'Live starten' : 'Beitreten'),
+                      child:
+                          Text(_present.isEmpty ? 'Live starten' : 'Beitreten'),
                     ),
                   ],
                 ),
@@ -243,8 +244,8 @@ class _LiveDatesSheetState extends State<LiveDatesSheet> {
       initialTime: const TimeOfDay(hour: 20, minute: 0),
     );
     if (time == null || !mounted) return;
-    setState(() => _when =
-        DateTime(day.year, day.month, day.day, time.hour, time.minute));
+    setState(() =>
+        _when = DateTime(day.year, day.month, day.day, time.hour, time.minute));
   }
 
   Future<void> _change(Future<void> Function() action) async {
@@ -276,8 +277,7 @@ class _LiveDatesSheetState extends State<LiveDatesSheet> {
       setState(() => _error = problem);
       return;
     }
-    _change(
-        () => LiveScheduleService.instance.add(widget.world, topic, when!));
+    _change(() => LiveScheduleService.instance.add(widget.world, topic, when!));
   }
 
   @override
@@ -436,8 +436,7 @@ class _DateRowState extends State<_DateRow> {
                 ),
                 OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                      foregroundColor:
-                          coming ? widget.accent : Colors.white,
+                      foregroundColor: coming ? widget.accent : Colors.white,
                       minimumSize: const Size(48, 48)),
                   onPressed: () => _toggle(coming),
                   child: Text(coming ? 'Wird erinnert' : 'Erinnern'),

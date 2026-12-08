@@ -90,8 +90,7 @@ class _LiveKitPreJoinScreenState extends State<LiveKitPreJoinScreen> {
                       child: IconButton(
                         tooltip: 'Zurück',
                         onPressed: () => Navigator.of(context).pop(),
-                        icon: const Icon(Icons.arrow_back,
-                            color: Colors.white),
+                        icon: const Icon(Icons.arrow_back, color: Colors.white),
                       ),
                     ),
                     const Spacer(),
@@ -147,8 +146,7 @@ class _LiveKitPreJoinScreenState extends State<LiveKitPreJoinScreen> {
                                   'Ohne Kamerabilder. Spart Akku und Daten.',
                                   style: sub),
                               value: _audioOnly,
-                              onChanged: (v) =>
-                                  setState(() => _audioOnly = v),
+                              onChanged: (v) => setState(() => _audioOnly = v),
                             ),
                             const SizedBox(height: 12),
                             FilledButton(

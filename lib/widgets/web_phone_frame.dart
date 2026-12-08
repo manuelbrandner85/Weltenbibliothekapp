@@ -22,8 +22,7 @@ class WebPhoneFrame extends StatelessWidget {
       children: [
         if (wide)
           const Positioned.fill(
-            child: LivePicture('assets/live/library.webp',
-                shade: 0.7),
+            child: LivePicture('assets/live/library.webp', shade: 0.7),
           ),
         Center(
           key: const ValueKey('app'),

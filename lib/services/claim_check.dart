@@ -59,7 +59,9 @@ Future<ClaimCheck> checkClaim(String input) async {
       .where((c) => (c.url ?? '').startsWith('http') && c.verdict.isNotEmpty)
       .take(8)
       .toList();
-  List<FactCheck> side(int s) =>
-      [for (final c in found) if (verdictSide(c.verdict) == s) c];
+  List<FactCheck> side(int s) => [
+        for (final c in found)
+          if (verdictSide(c.verdict) == s) c
+      ];
   return ClaimCheck(words, side(1), side(-1), side(0));
 }

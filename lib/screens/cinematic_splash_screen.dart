@@ -66,9 +66,7 @@ class _CinematicSplashScreenState extends State<CinematicSplashScreen>
           : await WBRemoteAsset.videoIfOnDevice(_filmAsset)
               .timeout(const Duration(seconds: 2));
       // The intro sound is a separate player: the film must not stop it.
-      await film
-          ?.initialize()
-          .timeout(const Duration(seconds: kIsWeb ? 8 : 2));
+      await film?.initialize().timeout(const Duration(seconds: kIsWeb ? 8 : 2));
       await film?.setVolume(0);
     } catch (_) {
       film?.dispose();
