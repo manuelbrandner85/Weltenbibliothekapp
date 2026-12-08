@@ -1,7 +1,8 @@
 /// 🔢 NUMEROLOGIE-BERECHNUNGS-ENGINE
 ///
-/// Basiert auf historischen pythagoräischen Methoden
-/// Quellen: Pythagoras, Chaldean Numerology, Modern Western Numerology
+/// Western numerology of the early 20th century (L. Dow Balliett and
+/// followers, named after Pythagoras) and the "Chaldean" values from the books
+/// of Cheiro.
 ///
 /// Berechnungsmethoden:
 /// - Lebenszahl (Life Path): Geburtsdatum reduziert
@@ -56,9 +57,7 @@ class NumerologyEngine {
     'R': 9,
   };
 
-  /// Chaldean Letter Values (ca. 4000 v.Chr., Babylonien).
-  /// WICHTIG: Die 9 ist heilig und keinem Buchstaben zugeordnet.
-  /// Basiert auf Klangschwingungen, nicht auf Reihenfolge.
+  /// "Chaldean" letter values as printed by Cheiro. No letter counts 9.
   static const Map<String, int> _chaldeanValues = {
     'A': 1, 'I': 1, 'J': 1, 'Q': 1, 'Y': 1,
     'B': 2, 'K': 2, 'R': 2,
@@ -68,7 +67,6 @@ class NumerologyEngine {
     'U': 6, 'V': 6, 'W': 6,
     'O': 7, 'Z': 7,
     'F': 8, 'P': 8,
-    // 9 wird KEINEM Buchstaben zugeordnet (heilig).
   };
 
   static const List<String> _vowels = ['A', 'E', 'I', 'O', 'U'];
@@ -193,21 +191,18 @@ class NumerologyEngine {
         'number': month,
         'startAge': 0,
         'endAge': 28,
-        'theme': _getCycleTheme(month),
       },
       {
         'cycle': 2,
         'number': day,
         'startAge': 28,
         'endAge': 56,
-        'theme': _getCycleTheme(day),
       },
       {
         'cycle': 3,
         'number': year,
         'startAge': 56,
         'endAge': 100,
-        'theme': _getCycleTheme(year),
       },
     ];
   }
@@ -238,28 +233,24 @@ class NumerologyEngine {
         'number': pinnacle1,
         'startAge': 0,
         'duration': firstDuration,
-        'theme': _getPinnacleTheme(pinnacle1),
       },
       {
         'pinnacle': 2,
         'number': pinnacle2,
         'startAge': firstDuration,
         'duration': 9,
-        'theme': _getPinnacleTheme(pinnacle2),
       },
       {
         'pinnacle': 3,
         'number': pinnacle3,
         'startAge': firstDuration + 9,
         'duration': 9,
-        'theme': _getPinnacleTheme(pinnacle3),
       },
       {
         'pinnacle': 4,
         'number': pinnacle4,
         'startAge': firstDuration + 18,
         'duration': 100,
-        'theme': _getPinnacleTheme(pinnacle4),
       },
     ];
   }
@@ -283,22 +274,18 @@ class NumerologyEngine {
       {
         'challenge': 1,
         'number': challenge1,
-        'theme': _getChallengeTheme(challenge1),
       },
       {
         'challenge': 2,
         'number': challenge2,
-        'theme': _getChallengeTheme(challenge2),
       },
       {
         'challenge': 3,
         'number': challenge3,
-        'theme': _getChallengeTheme(challenge3),
       },
       {
         'challenge': 4,
         'number': challenge4,
-        'theme': _getChallengeTheme(challenge4),
       },
     ];
   }
@@ -429,12 +416,18 @@ class NumerologyEngine {
     return _reduceToSingleDigit(sum, keepMaster: true);
   }
 
-  /// Wichtige Quellen-Notiz fuer UI.
+  static const String pythagoreanSystemInfo =
+      'Diese Rechenart ist nach Pythagoras benannt. Von ihm selbst ist sie '
+      'nicht überliefert. So, wie wir sie hier benutzen, ist sie gut hundert '
+      'Jahre alt und wurde in den USA durch die Bücher von L. Dow Balliett '
+      'bekannt.';
+
   static const String chaldeanSystemInfo =
-      'Das Chaldäische System (ca. 4000 v.Chr., Babylonien) gilt als '
-      'das ältere System. Es basiert auf Klangschwingungen statt '
-      'alphabetischer Reihenfolge. Die 9 wird als heilig betrachtet und '
-      'keinem Buchstaben zugeordnet.';
+      'Diese Rechenart ist nach den Chaldäern benannt, einem Volk im alten '
+      'Babylonien. Ein Fund von dort, der sie belegt, ist nicht bekannt. '
+      'Verbreitet wurde sie vor rund hundert Jahren durch die Bücher von '
+      'Cheiro. Kein Buchstabe zählt hier 9. Deine Lebenszahl bleibt gleich, '
+      'weil sie aus dem Geburtsdatum kommt.';
 
   // ════════════════════════════════════════════════════════════════════
   // 👰 GEBURTSNAME VS. AKTUELLER NAME (Verbesserung 2)
@@ -500,28 +493,22 @@ class NumerologyEngine {
     int currentSoul,
   ) {
     if (birthExp == currentExp && birthSoul == currentSoul) {
-      return 'Deine Schwingung ist unverändert geblieben - du lebst auch '
-          'mit dem neuen Namen deine ursprüngliche Mission.';
+      return 'Beide Namen ergeben dieselben Zahlen. An deinen Talenten und '
+          'Wünschen ändert der neue Name hier nichts.';
     }
     if (birthExp == currentExp) {
-      return 'Die Hauptschwingung deines Namens ist erhalten - nur die '
-          'innere Sehnsucht (Seele) hat sich verschoben.';
+      return 'Dein Talent ist gleich geblieben, deine Seelenzahl hat sich '
+          'geändert. Frag dich: Was wünsche ich mir heute, das mir früher '
+          'nicht wichtig war?';
     }
     if (birthSoul == currentSoul) {
-      return 'Deine Seele schwingt unverändert, aber deine äußere '
-          'Ausdrucksform hat eine neue Resonanz angenommen.';
+      return 'Dein innerer Wunsch ist gleich geblieben, deine Ausdruckszahl hat '
+          'sich geändert. Frag dich: Was kann ich heute, das ich mir früher '
+          'nicht zugetraut habe?';
     }
-    final delta = (birthExp - currentExp).abs();
-    if (delta <= 1) {
-      return 'Eine sanfte Verschiebung - dein neuer Name liegt nahe an der '
-          'Geburtsschwingung. Du bist gewachsen, ohne dich zu verlieren.';
-    }
-    if (delta >= 5) {
-      return 'Eine große Schwingungsverschiebung - der neue Name öffnet '
-          'völlig neue Energiebereiche. Tiefe Transformation.';
-    }
-    return 'Mittlere Verschiebung - der neue Name bringt frische Themen '
-        'in dein Leben, ohne deine Wurzeln zu kappen.';
+    return 'Mit dem neuen Namen haben sich beide Zahlen geändert. Lies sie als '
+        'zwei Seiten von dir: Der Geburtsname steht für das, was du mitbringst, '
+        'der heutige für das, was dazugekommen ist.';
   }
 
   // ════════════════════════════════════════════════════════════════════
@@ -555,7 +542,7 @@ class NumerologyEngine {
     String labelB,
     int b,
   ) {
-    final bridge = (a - b).abs();
+    final bridge = (reduceMaster(a) - reduceMaster(b)).abs();
     return {
       'labelA': labelA,
       'numberA': a,
@@ -566,30 +553,17 @@ class NumerologyEngine {
     };
   }
 
-  static String _getBridgeInterpretation(int bridge) {
-    switch (bridge) {
-      case 0:
-        return 'Perfekte Harmonie zwischen diesen Aspekten - sie verstärken sich gegenseitig.';
-      case 1:
-        return 'Mehr Eigeninitiative und Selbstvertrauen verbindet diese Energien.';
-      case 2:
-        return 'Diplomatisches Feingefühl und Kooperation schließen die Brücke.';
-      case 3:
-        return 'Kreativer Selbstausdruck und Kommunikation sind der Schlüssel.';
-      case 4:
-        return 'Praktische Disziplin und Struktur bauen die Verbindung.';
-      case 5:
-        return 'Flexibilität und Offenheit für Veränderung heilen die Lücke.';
-      case 6:
-        return 'Mehr Verantwortung und liebevolle Fürsorge harmonisieren.';
-      case 7:
-        return 'Meditation, Stille und innere Einkehr überbrücken die Differenz.';
-      case 8:
-        return 'Materielles Engagement und Führungskraft verbinden die Kräfte.';
-      default:
-        return 'Außergewöhnliche Spanne - braucht bewusste Integration.';
-    }
-  }
+  static String _getBridgeInterpretation(int bridge) => const [
+        'Beide Seiten ziehen in dieselbe Richtung. Hier musst du nichts tun.',
+        'Es hilft, öfter selbst zu entscheiden.',
+        'Es hilft, mit jemandem darüber zu reden.',
+        'Es hilft, zu zeigen oder aufzuschreiben, was in dir vorgeht.',
+        'Es hilft eine feste Gewohnheit, zum Beispiel jeden Tag zur selben Zeit.',
+        'Es hilft, etwas Neues auszuprobieren, statt es zu erzwingen.',
+        'Es hilft, dich um jemanden zu kümmern, auch um dich selbst.',
+        'Es hilft Ruhe. Schlaf darüber, bevor du handelst.',
+        'Es hilft ein klares Ziel mit einem Termin.',
+      ][bridge];
 
   // ════════════════════════════════════════════════════════════════════
   // 🗺️ INCLUSION CHART (Verbesserung 4)
@@ -617,16 +591,18 @@ class NumerologyEngine {
       if (c >= 3) dominant.add(n);
     });
 
-    final missingInterpretations = <int, String>{
-      1: 'Karmische Lektion: Selbstvertrauen und Unabhängigkeit entwickeln.',
-      2: 'Karmische Lektion: Geduld, Kooperation und Feingefühl lernen.',
-      3: 'Karmische Lektion: Kreativen Selbstausdruck und Freude kultivieren.',
-      4: 'Karmische Lektion: Disziplin, Ordnung und Durchhaltevermögen aufbauen.',
-      5: 'Karmische Lektion: Anpassungsfähigkeit und Freiheit zulassen.',
-      6: 'Karmische Lektion: Verantwortung und bedingungslose Liebe üben.',
-      7: 'Karmische Lektion: Vertrauen in Intuition und spirituelle Tiefe.',
-      8: 'Karmische Lektion: Materiellen Erfolg und Macht annehmen.',
-      9: 'Karmische Lektion: Mitgefühl, Loslassen und Universalität.',
+    const missingInterpretations = <int, String>{
+      1: 'Thema Eigenständigkeit. Übung: Triff heute eine Entscheidung, ohne '
+          'jemanden zu fragen.',
+      2: 'Thema Geduld. Übung: Lass heute jemanden ganz ausreden.',
+      3: 'Thema Ausdruck. Übung: Erzähl heute von etwas, das dich freut.',
+      4: 'Thema Ordnung. Übung: Räum heute eine Schublade auf.',
+      5: 'Thema Veränderung. Übung: Geh heute einen anderen Weg als sonst.',
+      6: 'Thema Fürsorge. Übung: Frag heute jemanden, wie es ihm wirklich geht.',
+      7: 'Thema Stille. Übung: Setz dich zehn Minuten ohne Handy hin.',
+      8: 'Thema Geld und Ziele. Übung: Schreib ein Ziel mit einem Datum auf.',
+      9: 'Thema Großzügigkeit. Übung: Gib heute etwas weg, das du nicht mehr '
+          'brauchst.',
     };
 
     return {
@@ -658,8 +634,7 @@ class NumerologyEngine {
   /// Textuelle Beschreibung pro Paar.
   static String getCompatibilityDescription(int a, int b) {
     return _compatibilityDescriptions[_pairKey(a, b)] ??
-        'Eine einzigartige Konstellation - betrachte beide Energien als '
-            'Ergänzung statt als Gegensatz.';
+        'Schaut, was der eine gut kann und der andere braucht.';
   }
 
   static const Map<String, int> _compatibilityMatrix = {
@@ -712,88 +687,95 @@ class NumerologyEngine {
 
   static const Map<String, String> _compatibilityDescriptions = {
     '1-1':
-        'Zwei Pioniere - feurig und ambitioniert. Beide wollen führen, das kann Reibung erzeugen, aber auch enorme Power.',
+        'Ihr wollt beide vorangehen. Klärt, wer bei was das letzte Wort hat.',
     '1-2':
-        'Pionier trifft Diplomat. Die 1 führt, die 2 unterstützt sanft. Funktioniert wenn beide ihre Rollen ehren.',
+        'Einer geht los, der andere achtet auf die Stimmung. Fragt euch gegenseitig, bevor ihr entscheidet.',
     '1-3':
-        'Pionier + Künstler. Sehr inspirierend und kreativ. Beide lieben Aufmerksamkeit, können sich gegenseitig bestärken.',
+        'Mut trifft Ideen. Das macht Spaß, solange ihr euch auch gegenseitig zuhört.',
     '1-4':
-        'Pionier + Baumeister. Tempo trifft Geduld. Herausfordernd, aber die 4 erdet die 1, wenn beide nachgeben.',
+        'Tempo trifft Sorgfalt. Vereinbart, wann es schnell gehen darf und wann nicht.',
     '1-5':
-        'Eine elektrische, aufregende Verbindung! Beide lieben Freiheit und Abenteuer. Pionier (1) und Freigeist (5) inspirieren sich gegenseitig.',
+        'Ihr mögt beide Bewegung. Plant auch ruhige Zeiten zusammen.',
     '1-6':
-        'Pionier + Nährender. Die 6 fordert Familienzeit, die 1 will durchstarten - Kompromisse nötig.',
+        'Einer will los, der andere will alle dabeihaben. Feste Zeiten zu zweit helfen.',
     '1-7':
-        'Pionier + Mystiker. Komplementär: 7 bringt Tiefe, 1 bringt Aktion. Brauchen Verständnis für beide Welten.',
+        'Einer handelt, der andere denkt erst nach. Zusammen trefft ihr gute Entscheidungen, wenn ihr euch Zeit gebt.',
     '1-8':
-        'Zwei Alphas auf demselben Feld. Machtkampf vorprogrammiert, sofern keine klare Rollenverteilung.',
+        'Ihr habt beide einen starken Willen. Teilt die Aufgaben klar auf.',
     '1-9':
-        'Pionier + Humanist. 9 zähmt 1, 1 mobilisiert 9. Sehr fruchtbar wenn beide ihre Egos zügeln.',
+        'Einer denkt an das Ziel, der andere an die Menschen. Das ergänzt sich.',
     '2-2':
-        'Doppelte Harmonie - sanft, liebevoll, einfühlsam. Risiko: Entscheidungsschwäche.',
+        'Ihr geht behutsam miteinander um. Sagt trotzdem offen, was ihr wollt.',
     '2-3':
-        'Harmonisch und kreativ. 3 bringt Leichtigkeit, 2 bringt Tiefe. Schöne Balance.',
+        'Leichtigkeit trifft Feingefühl. Nehmt euch auch Zeit für ernste Gespräche.',
     '2-4':
-        'Sehr stabile Verbindung. 2 sorgt für Frieden, 4 für Struktur. Klassisches Erfolgsteam.',
+        'Ihr gebt euch Halt. Baut ab und zu etwas Unerwartetes ein.',
     '2-5':
-        'Schwierig: 2 will Sicherheit, 5 will Freiheit. Nur bei viel Reife tragfähig.',
+        'Nähe trifft Freiheitsdrang. Sagt euch, wann ihr zusammen und wann ihr allein sein wollt.',
     '2-6':
-        'Top-Match. Beide werte-orientiert, fürsorglich und partnerschaftlich. Sehr nahrhaft.',
+        'Ihr kümmert euch beide gern. Achtet darauf, dass keiner zu kurz kommt.',
     '2-7':
-        'Subtil und tief. 7 braucht Rückzug, 2 sehnt sich nach Nähe - kann ungleich wirken.',
+        'Einer sucht Nähe, der andere Ruhe. Kündigt eure Auszeiten an.',
     '2-8':
-        'Klassisches Klassikerpaar: 8 führt, 2 unterstützt. Funktioniert wenn 8 die 2 wertschätzt.',
-    '2-9': 'Beide humanitär veranlagt, gemeinsame Mission möglich. Sehr warm.',
+        'Einer treibt an, der andere gleicht aus. Bedankt euch öfter beieinander.',
+    '2-9':
+        'Ihr habt beide ein offenes Ohr. Haltet euch Zeit frei, die nur euch gehört.',
     '3-3':
-        'Doppelte Kreativität - viel Spaß, aber auch viel Drama. Beide brauchen Bühne.',
+        'Mit euch wird es lustig und laut. Einer muss ab und zu aufräumen.',
     '3-4':
-        'Herausfordernd: 3 liebt Spontanität, 4 will Planung. Kann sich aber wunderbar ergänzen.',
+        'Einfälle treffen Pläne. Sammelt Ideen und legt dann eine davon fest.',
     '3-5':
-        'Lebhaft, freiheitsliebend, abenteuerlustig. Sehr inspirierend, kann flüchtig sein.',
+        'Ihr steckt euch gegenseitig an. Bringt auch etwas zusammen zu Ende.',
     '3-6':
-        'Warmes Künstler-Paar. 6 erdet die 3, 3 bringt Lebendigkeit in das 6er-Heim.',
+        'Freude trifft Wärme. Ladet Menschen ein, das könnt ihr gut.',
     '3-7':
-        'Künstler + Mystiker. Tief und kreativ - aber 7 braucht mehr Ruhe als 3 verstehen kann.',
+        'Einer redet gern, der andere braucht Stille. Beides darf sein.',
     '3-8':
-        'Außen vs. Innen: 8 will Erfolg, 3 will Ausdruck. Kann sich ergänzen, oft konträr.',
+        'Spaß trifft Ehrgeiz. Plant beides fest ein.',
     '3-9':
-        'Beide kreativ und expressiv, mit Tiefe. Sehr inspirierend und farbig.',
-    '4-4': 'Stabil, vorhersehbar, sicher. Risiko: zu wenig Funken, Routine.',
+        'Ihr begeistert euch beide schnell. Sucht euch ein gemeinsames Vorhaben.',
+    '4-4':
+        'Ihr könnt euch aufeinander verlassen. Probiert einmal im Monat etwas Neues.',
     '4-5':
-        'Herausforderndste Kombi: Stabilität trifft Freiheit. Großes Wachstumspotenzial bei Kompromissbereitschaft.',
+        'Feste Abläufe treffen Abwechslung. Legt fest, was bleibt und was offen ist.',
     '4-6':
-        'Solide Familien-Verbindung. Beide bauen, beide tragen Verantwortung.',
+        'Ihr übernehmt beide Verantwortung. Gönnt euch auch freie Tage.',
     '4-7':
-        'Strukturiert + introspektiv. Funktioniert leise, beide schätzen Tiefe.',
+        'Ihr mögt es beide ruhig und gründlich. Redet auch über Gefühle.',
     '4-8':
-        'Power-Duo: Disziplin + Erfolg. Sehr kraftvolle Verbindung, sehr ergebnisorientiert.',
+        'Ihr bekommt viel geschafft. Macht rechtzeitig Feierabend.',
     '4-9':
-        'Pragmatiker + Idealist. 9 sieht das große Ganze, 4 die Details - braucht Geduld.',
+        'Einer sieht die Einzelheiten, der andere das Ganze. Fragt nach, statt euch zu ärgern.',
     '5-5':
-        'Doppelte Freiheit, dauerhafte Abwechslung. Schwer für Bindung, leicht für Erlebnisse.',
+        'Mit euch ist immer etwas los. Ein festes Ritual hält euch zusammen.',
     '5-6':
-        'Freigeist + Familienseele. Zugkräfte in entgegengesetzte Richtungen.',
-    '5-7': 'Beide unabhängig und tief, geben sich Raum - sehr respektvoll.',
+        'Einer will hinaus, der andere will ein Zuhause. Kleine Ausflüge verbinden beides.',
+    '5-7':
+        'Ihr lasst euch Raum. Verabredet euch trotzdem fest.',
     '5-8':
-        'Ehrgeiz + Freiheit. 8 will Stabilität im Erfolg, 5 will offene Türen.',
+        'Freiheit trifft klare Ziele. Einigt euch auf das Ziel und lasst den Weg offen.',
     '5-9':
-        'Universell und abenteuerlustig - beide wollen die Welt sehen und verändern.',
-    '6-6': 'Warmes, fürsorgliches Paar. Familienzentriert, harmonisch.',
+        'Ihr seid beide neugierig auf die Welt. Plant etwas, das ihr noch nie gemacht habt.',
+    '6-6':
+        'Ihr sorgt gern füreinander. Lasst euch auch einmal umsorgen.',
     '6-7':
-        'Nährer + Denker. 7 zieht sich zurück, 6 will Nähe - sanfte Reibung.',
-    '6-8': 'Solide, fokussiert - 6 schafft das Zuhause, 8 schafft den Erfolg.',
+        'Einer sucht Gemeinschaft, der andere Ruhe. Wechselt euch ab.',
+    '6-8':
+        'Zuhause und Arbeit wollen beide Zeit. Legt gemeinsame Abende fest.',
     '6-9':
-        'Bedingungslose Liebe meets universelle Liebe - sehr selten und kostbar.',
-    '7-7': 'Tiefe, philosophische Verbindung. Beide brauchen viel Allein-Zeit.',
+        'Helfen liegt euch beiden. Vergesst dabei euch zwei nicht.',
+    '7-7':
+        'Ihr versteht euch auch ohne Worte. Sagt trotzdem ab und zu, was euch wichtig ist.',
     '7-8':
-        'Innenwelt + Aussenwelt - selten an einem Strang, aber komplementär wenn ja.',
-    '7-9': 'Mystiker + Humanist. Tief, weise, oft spirituell ausgerichtet.',
+        'Einer schaut nach innen, der andere nach vorn. Erzählt euch abends vom Tag.',
+    '7-9':
+        'Ihr sprecht gern über große Fragen. Lacht auch zusammen.',
     '8-8':
-        'Doppelte Power - oft Geschäftspartner und Liebhaber zugleich. Klare Spielregeln nötig.',
+        'Ihr wollt beide viel erreichen. Arbeitet am selben Ziel, nicht gegeneinander.',
     '8-9':
-        'Ehrgeiz + Mitgefühl. 9 erdet das Materielle der 8 im Sinn für das Höhere.',
+        'Einer denkt an das Ergebnis, der andere an die Menschen. Zusammen wird es gut.',
     '9-9':
-        'Doppelter Idealismus - kann sich gegenseitig hochziehen oder gemeinsam erschöpfen.',
+        'Ihr wollt beide die Welt besser machen. Fangt bei euch zu Hause an.',
   };
 
   /// Gewichteter Gesamt-Score fuer Synastrie:
@@ -884,94 +866,12 @@ class NumerologyEngine {
     return 'Fahrten mit diesem Kennzeichen stehen symbolisch für $trait.';
   }
 
+  /// Symbolische Deutung einer Hausnummer.
   static String getAddressNumberMeaning(int number) {
-    switch (number) {
-      case 1:
-        return 'Haus der Unabhängigkeit - fördert Eigenständigkeit und neue Anfänge.';
-      case 2:
-        return 'Haus der Partnerschaft - ideal für Paare und harmonisches Zusammenleben.';
-      case 3:
-        return 'Haus der Kreativität - inspiriert künstlerischen Ausdruck und Geselligkeit.';
-      case 4:
-        return 'Haus der Stabilität - fördert harte Arbeit, Ordnung und Sicherheit.';
-      case 5:
-        return 'Haus der Veränderung - dynamisch, aufregend, ideal für Freigeister.';
-      case 6:
-        return 'Haus der Familie - warm, nährend, perfekt für Familien.';
-      case 7:
-        return 'Haus der Stille - ideal für Denker, Meditierende und Suchende.';
-      case 8:
-        return 'Haus des Wohlstands - fördert finanziellen Erfolg und Ambitionen.';
-      case 9:
-        return 'Haus der Vollendung - humanitär, weltoffen, spirituell.';
-      default:
-        return 'Keine Ziffern erkannt - bitte Adresse prüfen.';
-    }
+    final trait = _numberTraits[number];
+    if (trait == null) return 'Keine Ziffern erkannt. Bitte Adresse prüfen.';
+    return 'Dieses Zuhause steht symbolisch für $trait.';
   }
-
-  // ════════════════════════════════════════════════════════════════════
-  // 📅 TAGES-ENERGIE-TEXTE (Verbesserung 5 -- App-seitig fuer Fallback)
-  // ════════════════════════════════════════════════════════════════════
-
-  /// 3 Varianten pro Tagesenergie 1..9. Selektion deterministisch pro Datum.
-  static String getDailyEnergyText(int personalDay, {DateTime? seed}) {
-    final variants = _dailyEnergyTexts[personalDay] ??
-        const [
-          'Heute trägt deine einzigartige Schwingung. Höre auf dein Inneres.',
-        ];
-    if (variants.isEmpty) return '';
-    final date = seed ?? DateTime.now();
-    final idx = (date.day + date.month) % variants.length;
-    return variants[idx];
-  }
-
-  static const Map<int, List<String>> _dailyEnergyTexts = {
-    1: [
-      'Heute strahlt Pionierenergie! Starte etwas Neues.',
-      'Tag der Initiative - geh voran!',
-      'Die 1 ruft: Sei mutig und eigenständig!',
-    ],
-    2: [
-      'Harmonie-Tag: Pflege deine Beziehungen.',
-      'Diplomatie und Feingefühl sind heute deine Stärken.',
-      'Die 2 flüstert: Höre zu und vermittle.',
-    ],
-    3: [
-      'Kreativitäts-Explosion! Drücke dich aus.',
-      'Freude und Ausdruck stehen heute im Fokus.',
-      'Die 3 singt: Erschaffe etwas Schönes!',
-    ],
-    4: [
-      'Strukturtag: Ordne und organisiere.',
-      'Heute lohnt sich fleissige Arbeit doppelt.',
-      'Die 4 spricht: Baue solide Fundamente.',
-    ],
-    5: [
-      'Abenteuer-Tag! Sei offen für Neues.',
-      'Veränderung liegt in der Luft - umarme sie!',
-      'Die 5 ruft: Brich aus der Routine aus!',
-    ],
-    6: [
-      'Familien- und Liebestag.',
-      'Fürsorge und Verantwortung tragen heute Früchte.',
-      'Die 6 wärmt: Gib und empfange Liebe.',
-    ],
-    7: [
-      'Tag der inneren Einkehr und Analyse.',
-      'Meditation und Stille bringen heute Klarheit.',
-      'Die 7 schweigt: Höre nach innen.',
-    ],
-    8: [
-      'Manifestations-Tag! Denke groß.',
-      'Materieller Fokus bringt heute Ergebnisse.',
-      'Die 8 manifestiert: Dein Erfolg wartet.',
-    ],
-    9: [
-      'Tag des Loslassens und der Vollendung.',
-      'Mitgefühl und Dienst am Nächsten erfüllen heute.',
-      'Die 9 vollendet: Lass los, was nicht mehr dient.',
-    ],
-  };
 
   // ════════════════════════════════════════════════════════════════════
   // 🔍 BERECHNUNGSWEG-ERKLAERUNG (Transparenz: "So wird gerechnet")
@@ -979,11 +879,11 @@ class NumerologyEngine {
   // ════════════════════════════════════════════════════════════════════
 
   /// Reduziert [number] und liefert die einzelnen Quersummen-Schritte als
-  /// lesbaren String, z.B. "23 -> 2+3 = 5". Meisterzahlen stoppen frueh.
+  /// lesbaren String, z.B. "2+3 = 5". Meisterzahlen stoppen frueh.
   static String _explainReduce(int number, {bool keepMaster = true}) {
     if (number <= 9) return '$number';
     if (keepMaster && _masterNumbers.contains(number)) {
-      return '$number (Meisterzahl, bleibt erhalten)';
+      return '$number (Meisterzahl, bleibt stehen)';
     }
     final steps = <String>[];
     while (number > 9) {
@@ -992,10 +892,10 @@ class NumerologyEngine {
       steps.add('${digits.join('+')} = $sum');
       number = sum;
       if (keepMaster && _masterNumbers.contains(number)) {
-        return '${steps.join(' -> ')} (Meisterzahl)';
+        return '${steps.join(', dann ')} (Meisterzahl)';
       }
     }
-    return steps.join(' -> ');
+    return steps.join(', dann ');
   }
 
   /// Erklaert die Lebenszahl-Berechnung Schritt fuer Schritt.
@@ -1010,13 +910,13 @@ class NumerologyEngine {
       'Geburtsdatum: '
       '${birthDate.day}.${birthDate.month}.${birthDate.year}',
     );
-    buf.writeln('Tag ${birthDate.day} -> ${_explainReduce(birthDate.day)}');
+    buf.writeln('Tag ${birthDate.day}: ${_explainReduce(birthDate.day)}');
     buf.writeln(
-      'Monat ${birthDate.month} -> ${_explainReduce(birthDate.month)}',
+      'Monat ${birthDate.month}: ${_explainReduce(birthDate.month)}',
     );
-    buf.writeln('Jahr ${birthDate.year} -> ${_explainReduce(birthDate.year)}');
+    buf.writeln('Jahr ${birthDate.year}: ${_explainReduce(birthDate.year)}');
     buf.writeln('Summe: $d + $m + $y = $sum');
-    if (sum != result) buf.writeln('Reduktion: ${_explainReduce(sum)}');
+    if (sum != result) buf.writeln('Quersumme: ${_explainReduce(sum)}');
     buf.write('Lebenszahl = $result');
     return buf.toString();
   }
@@ -1028,17 +928,19 @@ class NumerologyEngine {
     String lastName, {
     bool? vowelsOnly,
     required String label,
+    bool chaldean = false,
   }) {
+    final values = chaldean ? _chaldeanValues : _pythagoreanValues;
     final fullName = _normName('$firstName $lastName');
     final parts = <String>[];
     int sum = 0;
     for (int i = 0; i < fullName.length; i++) {
       final char = fullName[i];
-      if (!_pythagoreanValues.containsKey(char)) continue;
+      if (!values.containsKey(char)) continue;
       final isVowel = _vowels.contains(char);
       if (vowelsOnly == true && !isVowel) continue;
       if (vowelsOnly == false && isVowel) continue;
-      final v = _pythagoreanValues[char]!;
+      final v = values[char]!;
       parts.add('$char=$v');
       sum += v;
     }
@@ -1052,7 +954,7 @@ class NumerologyEngine {
     buf.writeln('$label ($scope von "$firstName $lastName")');
     buf.writeln(parts.join(' + '));
     buf.writeln('Summe = $sum');
-    if (sum != result) buf.writeln('Reduktion: ${_explainReduce(sum)}');
+    if (sum != result) buf.writeln('Quersumme: ${_explainReduce(sum)}');
     buf.write('$label = $result');
     return buf.toString();
   }
@@ -1082,224 +984,5 @@ class NumerologyEngine {
     }
 
     return number;
-  }
-
-  /// Themen-Beschreibungen für Zyklen
-  static String _getCycleTheme(int number) {
-    switch (number) {
-      case 1:
-        return 'Unabhängigkeit, Führung, Neuanfang';
-      case 2:
-        return 'Partnerschaft, Diplomatie, Balance';
-      case 3:
-        return 'Kreativität, Ausdruck, Freude';
-      case 4:
-        return 'Stabilität, Ordnung, Arbeit';
-      case 5:
-        return 'Freiheit, Veränderung, Abenteuer';
-      case 6:
-        return 'Verantwortung, Familie, Dienst';
-      case 7:
-        return 'Spiritualität, Analyse, Weisheit';
-      case 8:
-        return 'Macht, Erfolg, Manifestation';
-      case 9:
-        return 'Vollendung, Humanität, Loslassen';
-      default:
-        return 'Unbekannt';
-    }
-  }
-
-  /// Themen-Beschreibungen für Pinnacles
-  static String _getPinnacleTheme(int number) {
-    return _getCycleTheme(number); // Verwende gleiche Themen
-  }
-
-  /// Themen-Beschreibungen für Herausforderungen
-  static String _getChallengeTheme(int number) {
-    switch (number) {
-      case 0:
-        return 'Alle Lektionen gemeistert';
-      case 1:
-        return 'Lernen, selbstständig zu sein';
-      case 2:
-        return 'Lernen, mit anderen zusammenzuarbeiten';
-      case 3:
-        return 'Lernen, sich auszudrücken';
-      case 4:
-        return 'Lernen, diszipliniert zu sein';
-      case 5:
-        return 'Lernen, Veränderung anzunehmen';
-      case 6:
-        return 'Lernen, Verantwortung zu übernehmen';
-      case 7:
-        return 'Lernen, Vertrauen zu entwickeln';
-      case 8:
-        return 'Lernen, Macht weise einzusetzen';
-      default:
-        return 'Spezielle Herausforderung';
-    }
-  }
-
-  /// 🆕 Generiere AUSFÜHRLICHE Numerologie-Analyse
-  static String generateDetailedNumerologyAnalysis(
-    int lifePathNumber,
-    int expressionNumber,
-    int soulNumber,
-    int personalityNumber,
-    int personalYear,
-  ) {
-    return '''
-🔢 AUSFÜHRLICHE NUMEROLOGIE-ANALYSE
-
-═══════════════════════════════════════════════════════
-
-📍 DEINE LEBENSZAHL: $lifePathNumber
-${_getLifePathMeaning(lifePathNumber)}
-
-Die Lebenszahl ist der wichtigste numerologische Wert. Sie repräsentiert deinen Lebensweg, deine Mission und die Lektionen, die du in diesem Leben meistern sollst. Diese Zahl begleitet dich von der Geburt bis zum Tod und zeigt die fundamentale Richtung deiner Seele.
-
-🎯 DEINE LEBENSAUFGABE:
-${_getLifePathPurpose(lifePathNumber)}
-
-Deine Lebenszahl zeigt nicht nur, wer du bist, sondern auch, wer du werden sollst. Sie ist wie ein Kompass, der dich zu deiner höchsten Erfüllung führt. Je mehr du in Harmonie mit deiner Lebenszahl lebst, desto mehr Fluss und Synchronizität erlebst du.
-
-═══════════════════════════════════════════════════════
-
-💫 DEINE SCHICKSALSZAHL (Expression): $expressionNumber
-
-Die Schicksalszahl zeigt deine natürlichen Talente, Fähigkeiten und wie du dich in der Welt ausdrückst. Sie wird aus deinem vollständigen Geburtsnamen berechnet und repräsentiert das Potenzial, das dir mitgegeben wurde.
-
-🌟 DEINE TALENTE & GABEN:
-${_getExpressionTalents(expressionNumber)}
-
-Diese Fähigkeiten sind nicht zufällig - sie sind Werkzeuge, die deine Seele gewählt hat, um ihre Mission zu erfüllen. Kultiviere diese Talente bewusst, denn sie sind der Schlüssel zu deinem Erfolg und deiner Erfüllung.
-
-═══════════════════════════════════════════════════════
-
-❤️ DEINE SEELENZAHL (Soul Urge): $soulNumber
-
-Die Seelenzahl offenbart deine innersten Wünsche, Motivationen und was dein Herz wirklich begehrt. Sie zeigt, was dich auf tiefster Ebene antreibt und erfüllt.
-
-💎 DEINE HERZENS-WÜNSCHE:
-${_getSoulDesires(soulNumber)}
-
-Diese Sehnsüchte sind authentische Impulse deiner Seele. Sie zu ignorieren führt zu Unzufriedenheit, sie zu ehren führt zu tiefer Erfüllung. Deine Seelenzahl erinnert dich daran, was wirklich wichtig ist.
-
-═══════════════════════════════════════════════════════
-
-🎭 DEINE PERSÖNLICHKEITSZAHL: $personalityNumber
-
-Die Persönlichkeitszahl zeigt, wie andere dich wahrnehmen und welchen ersten Eindruck du hinterlässt. Sie ist wie die Maske, die du der Welt präsentierst - nicht falsch, aber auch nicht vollständig.
-
-👤 WIE ANDERE DICH SEHEN:
-${_getPersonalityImpression(personalityNumber)}
-
-Der Unterschied zwischen deiner Persönlichkeitszahl und Seelenzahl zeigt, wie sehr dein äußeres Bild mit deinem inneren Wesen übereinstimmt. Je größer die Harmonie, desto authentischer lebst du.
-
-═══════════════════════════════════════════════════════
-
-⚡ DEIN PERSÖNLICHES JAHR: $personalYear
-
-Das persönliche Jahr zeigt die aktuelle Energie und die Themen, die in diesem Jahr besonders präsent sind. Jedes Jahr bringt neue Lektionen und Möglichkeiten.
-
-🌈 THEMEN DIESES JAHRES:
-${_getPersonalYearThemes(personalYear)}
-
-Nutze die Energie deines persönlichen Jahres bewusst. Schwimme mit dem Strom statt dagegen. Die Numerologie zeigt dir, wann du säen, wann du ernten und wann du ruhen solltest.
-
-═══════════════════════════════════════════════════════
-
-🎯 ZAHLEN-HARMONIE & SYNERGIE:
-
-${_getNumberHarmony(lifePathNumber, expressionNumber, soulNumber)}
-
-═══════════════════════════════════════════════════════
-
-💫 PRAKTISCHE NUMEROLOGIE-ANWENDUNG:
-
-📅 TÄGLICHE PRAXIS:
-• Morgens: Meditiere über deine Lebenszahl
-• Wichtige Entscheidungen: Konsultiere dein persönliches Jahr
-• Beziehungen: Vergleiche Lebenszahlen für Kompatibilität
-• Karriere: Nutze deine Schicksalszahl als Wegweiser
-
-🔮 VERTIEFENDE ÜBUNGEN:
-• Beobachte, welche Zahlen dir wiederholt begegnen
-• Führe ein Numerologie-Tagebuch
-• Berechne die Zahlen wichtiger Daten in deinem Leben
-• Studiere die Zahlen deiner Familienmitglieder
-
-═══════════════════════════════════════════════════════
-
-🌟 AFFIRMATIONEN FÜR LEBENSZAHL $lifePathNumber:
-${_getNumerologyAffirmations(lifePathNumber)}
-
-═══════════════════════════════════════════════════════
-''';
-  }
-
-  static String _getLifePathMeaning(int number) {
-    final meanings = {
-      1: 'Du bist ein geborener Pionier und Anführer. Dein Weg ist es, Unabhängigkeit zu entwickeln, neue Wege zu beschreiten und andere durch dein Beispiel zu inspirieren.',
-      2: 'Deine Seele sucht nach Harmonie und Partnerschaft. Du bist der Diplomat, der Vermittler, der Brückenbauer zwischen Gegensätzen.',
-      3: 'Kreativität ist deine Essenz. Du bist hier, um Freude zu verbreiten, dich auszudrücken und andere durch deine Kunst zu inspirieren.',
-      4: 'Stabilität und Ordnung sind deine Gaben. Du bist der Baumeister, der feste Fundamente für eine bessere Zukunft schafft.',
-      5: 'Freiheit ist dein höchstes Gut. Deine Seele sehnt sich nach Abenteuer, Veränderung und der Erfahrung aller Facetten des Lebens.',
-      6: 'Du bist der Nährende, der Heiler, der Beschützer. Verantwortung für andere zu übernehmen ist nicht Last, sondern Berufung.',
-      7: 'Spirituelle Wahrheit ist dein Ziel. Du bist der Mystiker, der Philosoph, der Sucher nach tieferer Bedeutung.',
-      8: 'Manifestation und materieller Erfolg sind deine Domäne. Du verstehst die Gesetze von Ursache und Wirkung auf materielle Ebene.',
-      9: 'Vollendung und Humanität definieren deinen Weg. Du bist hier, um zu heilen, zu dienen und die Welt zu einem besseren Ort zu machen.',
-      11: 'Als Meisterzahl trägst du eine besondere spirituelle Mission. Du bist der Erleuchtete, der Inspirator, der Visionär.',
-      22: 'Die Meisterzahl 22 macht dich zum Master Builder. Du kannst Träume in greifbare Realität verwandeln.',
-      33: 'Die höchste Meisterzahl - du bist der Master Teacher. Bedingungslose Liebe und universelles Dienen sind deine Berufung.',
-    };
-    return meanings[number] ?? 'Eine einzigartige Lebensreise wartet auf dich.';
-  }
-
-  static String _getLifePathPurpose(int number) {
-    return 'Lerne ${_getCycleTheme(reduceMaster(number))} zu meistern und verkörpere diese Qualitäten in jedem Aspekt deines Lebens. Deine größte Erfüllung findest du, wenn du diese Energie großzügig mit der Welt teilst.';
-  }
-
-  static String _getExpressionTalents(int number) {
-    return 'Deine natürlichen Fähigkeiten liegen in ${_getCycleTheme(reduceMaster(number))}. Diese Talente sind nicht nur Geschenke, sondern auch Verantwortung. Je mehr du sie entwickelst und einsetzt, desto mehr erfüllst du deine Lebensaufgabe.';
-  }
-
-  static String _getSoulDesires(int number) {
-    return 'Im Kern deines Wesens sehnst du dich nach ${_getCycleTheme(reduceMaster(number))}. Dies ist keine Schwäche, sondern die Stimme deiner Seele. Höre auf sie.';
-  }
-
-  static String _getPersonalityImpression(int number) {
-    return 'Menschen nehmen dich als jemanden wahr, der ${_getCycleTheme(reduceMaster(number))} verkörpert. Dies ist deine natürliche Ausstrahlung, die Art, wie deine Energie in die Welt fließt.';
-  }
-
-  static String _getPersonalYearThemes(int number) {
-    return 'Dieses Jahr dreht sich um ${_getCycleTheme(reduceMaster(number))}. Jedes persönliche Jahr ist ein Kapitel in einem 9-jährigen Zyklus. Verstehe die Lektion dieses Jahres, um optimal zu wachsen.';
-  }
-
-  static String _getNumberHarmony(int lifePath, int expression, int soul) {
-    if (lifePath == expression && expression == soul) {
-      return 'Alle deine Hauptzahlen sind identisch - dies zeigt außergewöhnliche Fokussierung und Klarheit in deiner Lebensrichtung. Du bist vollkommen auf deine Mission ausgerichtet.';
-    } else if ((lifePath - expression).abs() <= 1) {
-      return 'Deine Lebenszahl und Schicksalszahl harmonieren wunderbar. Was du tun sollst und was du kannst, sind in perfekter Übereinstimmung.';
-    } else {
-      return 'Deine verschiedenen Zahlen zeigen die Vielschichtigkeit deiner Persönlichkeit. Integration aller Aspekte führt zu Ganzheit.';
-    }
-  }
-
-  static String _getNumerologyAffirmations(int number) {
-    final affirmations = {
-      1: '• "Ich bin der Schöpfer meiner Realität"\n• "Ich führe mit Mut und Integrität"\n• "Meine Unabhängigkeit ist meine Stärke"\n• "Ich wage Neues mit Vertrauen"\n• "Ich bin ein Pionier meines Lebens"',
-      2: '• "Ich schaffe Harmonie wo ich gehe"\n• "Meine Sensibilität ist eine Gabe"\n• "Ich bin Brückenbauer und Friedensstifter"\n• "Balance ist meine natürliche Natur"\n• "Partnerschaft bereichert mein Leben"',
-      3: '• "Meine Kreativität fließt mühelos"\n• "Freude ist mein Geburtsrecht"\n• "Ich drücke mich authentisch aus"\n• "Meine Kunst inspiriert andere"\n• "Leben ist ein kreatives Spiel"',
-      4: '• "Ich schaffe stabile Fundamente"\n• "Disziplin führt mich zum Erfolg"\n• "Ich bin zuverlässig und vertrauenswürdig"\n• "Ordnung bringt Frieden in mein Leben"\n• "Ich baue nachhaltige Strukturen"',
-      5: '• "Ich umarme Veränderung mit Freude"\n• "Freiheit ist meine Essenz"\n• "Jedes Abenteuer bringt Wachstum"\n• "Ich lebe im Moment"\n• "Flexibilität ist meine Superkraft"',
-      6: '• "Ich gebe und empfange Liebe großzügig"\n• "Verantwortung erfüllt mich"\n• "Ich schaffe harmonische Beziehungen"\n• "Dienst an anderen ist Dienst an mir"\n• "Familie und Gemeinschaft nähren mich"',
-      7: '• "Ich vertraue meiner inneren Weisheit"\n• "Stille offenbart tiefe Wahrheiten"\n• "Ich bin spirituell erwacht"\n• "Analyse führt zu Klarheit"\n• "Ich bin mit göttlicher Quelle verbunden"',
-      8: '• "Ich manifestiere Fülle mühelos"\n• "Erfolg ist mein natürlicher Zustand"\n• "Ich nutze Macht weise und mitfühlend"\n• "Materieller und spiritueller Wohlstand vereinen sich"\n• "Ich bin Meister meiner Realität"',
-      9: '• "Ich diene dem höchsten Wohl aller"\n• "Loslassen bringt Erneuerung"\n• "Mein Mitgefühl heilt die Welt"\n• "Vollendung ist Neuanfang"\n• "Ich bin ein Licht für andere"',
-    };
-    return affirmations[reduceMaster(number)] ??
-        '• "Ich ehre meine einzigartige Zahlen-Signatur"';
   }
 }

@@ -97,7 +97,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '$theme • Energie $energy',
+                  theme,
                   style: TextStyle(
                     fontSize: 14,
                     color: _getEnergyColor(energy).withValues(alpha: 0.8),
@@ -339,7 +339,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
         builder: (context, setDialogState) => WBAlertDialog(
           backgroundColor: const Color(0xFF2A2A2A),
           title: const Text(
-            'Journal-Eintrag',
+            'Tagebuch-Eintrag',
             style: TextStyle(color: Color(0xFFA855F7)),
           ),
           content: Column(

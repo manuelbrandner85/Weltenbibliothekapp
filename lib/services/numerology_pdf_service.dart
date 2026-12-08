@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../data/numerology_texts.dart';
 import '../models/energie_profile.dart';
 
 class NumerologyPdfService {
@@ -156,17 +157,6 @@ class NumerologyPdfService {
                     'Erstellt am ${_formatToday()}',
                     style: pw.TextStyle(fontSize: 12, color: dark),
                   ),
-                  pw.SizedBox(height: 40),
-                  pw.Text(
-                    '"Die Zahlen sind die Sprache, in der das Universum '
-                    'spricht."',
-                    textAlign: pw.TextAlign.center,
-                    style: pw.TextStyle(
-                      fontSize: 11,
-                      fontStyle: pw.FontStyle.italic,
-                      color: gold,
-                    ),
-                  ),
                 ],
               ),
             ),
@@ -199,11 +189,23 @@ class NumerologyPdfService {
             ],
           ),
           pw.SizedBox(height: 22),
+          ..._sections('Lebenszahl $lifePath', lifePathSections(lifePath),
+              purple, dark),
+          ..._sections('Seelenzahl $soul', soulSections(soul), purple, dark),
+          ..._sections('Ausdruckszahl $expression',
+              expressionSections(expression), purple, dark),
+          ..._sections('Persönlichkeitszahl $personality',
+              personalitySections(personality), purple, dark),
+          ..._sections(
+              'Deine Zahlen zusammen',
+              togetherSections(lifePath, soul, expression, personality),
+              gold,
+              dark),
           if (masterNumbers.isNotEmpty)
             _infoBox(
               title: 'Meisterzahlen',
-              body: 'Du trägst die Meisterzahlen ${masterNumbers.join(", ")} '
-                  '- besondere spirituelle Aufgaben.',
+              body: 'In deinen Zahlen steckt ${masterNumbers.join(", ")}. '
+                  '11, 22 und 33 gelten als verstärkte Zahlen.',
               accent: gold,
               dark: dark,
             ),
@@ -229,17 +231,15 @@ class NumerologyPdfService {
         footer: pageFooter,
         build: (ctx) => [
           pw.SizedBox(height: 12),
-          pw.Text('Zeitzyklen',
+          pw.Text('Dein Jahr',
               style: pw.TextStyle(
                   fontSize: 20, fontWeight: pw.FontWeight.bold, color: dark)),
           pw.SizedBox(height: 14),
-          _infoBox(
-            title: 'Persönliches Jahr: $personalYear',
-            body: 'Dein aktuelles Jahr im 9-Jahres-Zyklus. '
-                'Die Themen entfalten sich rund um diese Schwingung.',
-            accent: purple,
-            dark: dark,
-          ),
+          ..._sections(
+              'Persönliches Jahr $personalYear: ${yearTitle(personalYear)}',
+              yearSections(personalYear),
+              purple,
+              dark),
         ],
       ),
     );
@@ -262,7 +262,7 @@ class NumerologyPdfService {
         footer: pageFooter,
         build: (ctx) => [
           pw.SizedBox(height: 12),
-          pw.Text('Inclusion Chart',
+          pw.Text('Die Zahlen in deinem Namen',
               style: pw.TextStyle(
                   fontSize: 20, fontWeight: pw.FontWeight.bold, color: dark)),
           pw.SizedBox(height: 6),
@@ -280,8 +280,8 @@ class NumerologyPdfService {
               PdfColor bg = softBg;
               PdfColor fg = dark;
               if (c == 0) {
-                bg = PdfColor.fromInt(0xFFFFE5E5);
-                fg = PdfColor.fromInt(0xFFB71C1C);
+                bg = PdfColors.white;
+                fg = purple;
               } else if (c >= 3) {
                 bg = PdfColor.fromInt(0xFFFFF6CC);
                 fg = PdfColor.fromInt(0xFF8D6E00);
@@ -318,7 +318,7 @@ class NumerologyPdfService {
           if (dominant.isNotEmpty) ...[
             pw.SizedBox(height: 16),
             _infoBox(
-              title: 'Deine Stärken (dominante Zahlen)',
+              title: 'Diese Zahlen kommen oft vor',
               body: dominant.map((n) => 'Zahl $n').join(', '),
               accent: gold,
               dark: dark,
@@ -326,14 +326,14 @@ class NumerologyPdfService {
           ],
           if (missing.isNotEmpty) ...[
             pw.SizedBox(height: 10),
-            pw.Text('Karmische Lektionen',
+            pw.Text('Diese Zahlen fehlen',
                 style: pw.TextStyle(
                     fontSize: 14, fontWeight: pw.FontWeight.bold, color: dark)),
             pw.SizedBox(height: 6),
             ...missing.map((n) => _infoBox(
                   title: 'Zahl $n fehlt',
                   body: missingTexts[n] ?? '',
-                  accent: PdfColor.fromInt(0xFFB71C1C),
+                  accent: purple,
                   dark: dark,
                 )),
           ],
@@ -355,15 +355,15 @@ class NumerologyPdfService {
                   fontSize: 20, fontWeight: pw.FontWeight.bold, color: dark)),
           pw.SizedBox(height: 6),
           pw.Text(
-            'Die Brücke zwischen zwei Kernzahlen zeigt, welche Energie '
-            'sie verbindet.',
+            'Der Abstand zwischen zwei deiner Zahlen. Er zeigt, was beide '
+            'Seiten verbindet.',
             style: pw.TextStyle(fontSize: 11, color: dark),
           ),
           pw.SizedBox(height: 14),
           ...bridgeNumbers.map(
             (b) => _infoBox(
               title:
-                  '${b['labelA']} (${b['numberA']}) <-> ${b['labelB']} (${b['numberB']})  ·  Brücke ${b['bridge']}',
+                  '${b['labelA']} (${b['numberA']}) und ${b['labelB']} (${b['numberB']})  ·  Brücke ${b['bridge']}',
               body: (b['interpretation'] as String?) ?? '',
               accent: purple,
               dark: dark,
@@ -383,7 +383,7 @@ class NumerologyPdfService {
           footer: pageFooter,
           build: (ctx) => [
             pw.SizedBox(height: 12),
-            pw.Text('Affirmationen für Lebenszahl $lifePath',
+            pw.Text('Sätze für jeden Tag',
                 style: pw.TextStyle(
                     fontSize: 20, fontWeight: pw.FontWeight.bold, color: dark)),
             pw.SizedBox(height: 14),
@@ -415,6 +415,27 @@ class NumerologyPdfService {
 
     return doc.save();
   }
+
+  /// A heading with one box per section. The PDF font knows Latin-1 only, so
+  /// German quotes become straight ones.
+  static List<pw.Widget> _sections(
+          String title, NumberSections sections, PdfColor accent, PdfColor dark) =>
+      [
+        if (sections.isNotEmpty) ...[
+          pw.Text(title,
+              style: pw.TextStyle(
+                  fontSize: 14, fontWeight: pw.FontWeight.bold, color: dark)),
+          pw.SizedBox(height: 6),
+          for (final (label, text) in sections)
+            _infoBox(
+              title: label,
+              body: text.replaceAll(RegExp('[„“”]'), '"'),
+              accent: accent,
+              dark: dark,
+            ),
+          pw.SizedBox(height: 8),
+        ],
+      ];
 
   static pw.Widget _infoBox({
     required String title,

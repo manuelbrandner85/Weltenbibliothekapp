@@ -135,6 +135,15 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
     );
   }
 
+  Widget _buildIntro(String text) => Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: Text(
+          text,
+          style: const TextStyle(
+              color: Colors.white70, fontSize: 14, height: 1.45),
+        ),
+      );
+
   // 🆕 JAHRESPROGNOSE-TIMELINE
   Widget _buildYearForecastTimeline() {
     final currentYear = DateTime.now().year;
@@ -182,7 +191,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      'Jahresprognose',
+                      'Monat für Monat',
                       style: TextStyle(
                         color: Colors.white70,
                         fontSize: 14,
@@ -192,7 +201,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Deine 12-Monats-Timeline $currentYear',
+                      'Dein Jahr $currentYear',
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 20,
@@ -210,7 +219,8 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
           ...List.generate(12, (index) {
             final month = index + 1;
             final monthName = _getMonthName(month);
-            final personalMonth = _calculatePersonalMonthForYear(month);
+            final personalMonth = NumerologyEngine.calculatePersonalMonth(
+                _profile!.birthDate, DateTime(currentYear, month));
             final isCurrentMonth = month == currentMonth;
             final isPastMonth = month < currentMonth;
 
@@ -235,7 +245,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
     bool isCurrentMonth,
     bool isPastMonth,
   ) {
-    final monthData = _getMonthThemeAndEnergy(personalMonth);
+    final (theme, step) = monthTexts(personalMonth);
     final Color backgroundColor = isCurrentMonth
         ? Color(0xFFC79AFF)
         : isPastMonth
@@ -339,7 +349,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  monthData['theme']!,
+                  theme,
                   style: TextStyle(
                     color: textColor.withValues(alpha: 0.9),
                     fontSize: 14,
@@ -348,7 +358,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  monthData['energy']!,
+                  step,
                   style: TextStyle(
                     color: textColor.withValues(alpha: 0.7),
                     fontSize: 14,
@@ -447,7 +457,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                 backgroundColor: const Color(0xFFC79AFF),
                 foregroundColor: Colors.black,
               ),
-              child: const Text('Journey laden'),
+              child: const Text('Noch einmal laden'),
             ),
           ],
         ),
@@ -503,7 +513,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Personal Year: $personalYear',
+                  'Jahr $personalYear',
                   style: const TextStyle(
                     fontSize: 48,
                     fontWeight: FontWeight.bold,
@@ -512,12 +522,14 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  _getYearThemeDescription(personalYear),
+                  yearTitle(personalYear),
                   style: const TextStyle(
-                    fontSize: 16,
-                    color: Colors.white70,
+                    fontSize: 20,
+                    color: Colors.white,
                   ),
                 ),
+                const SizedBox(height: 14),
+                TextSections(yearSections(personalYear).skip(1).toList()),
               ],
             ),
           ),
@@ -525,7 +537,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
           const SizedBox(height: 24),
 
           // Monatliche Energien
-          _buildSectionTitle('Monatliche Energien'),
+          _buildSectionTitle('Deine zwölf Monate'),
           const SizedBox(height: 16),
 
           ...monthlyEnergies.map(_buildMonthEnergyCard),
@@ -546,7 +558,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
               ),
               child: const Center(
                 child: Text(
-                  'Noch keine Meilensteine erfasst',
+                  'Was war in diesem Jahr wichtig? Halte es hier fest.',
                   style: TextStyle(color: Colors.white60),
                 ),
               ),
@@ -557,7 +569,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
           const SizedBox(height: 24),
 
           // Journal Einträge
-          _buildSectionTitle('Journal'),
+          _buildSectionTitle('Tagebuch'),
           const SizedBox(height: 16),
 
           if (_journalEntries.isEmpty)
@@ -570,7 +582,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
               ),
               child: const Center(
                 child: Text(
-                  'Noch keine Journal-Einträge',
+                  'Noch keine Einträge',
                   style: TextStyle(color: Colors.white60),
                 ),
               ),

@@ -6,7 +6,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
   // ── INCLUSION CHART (Verbesserung 4) ─────────────────────────────────
   Widget _buildInclusionChartSection() {
     if (_profile == null) {
-      return _buildEmptyCard('Inclusion-Chart erscheint nach Profil-Load.',
+      return _buildEmptyCard('Dafür brauchen wir deinen Namen im Profil.',
           Icons.hourglass_empty_rounded);
     }
     final chart = NumerologyEngine.calculateInclusionChart(
@@ -17,7 +17,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
         (chart['missingInterpretations'] as Map).cast<int, String>();
 
     Color cellColor(int c) {
-      if (c == 0) return Colors.redAccent;
+      if (c == 0) return const Color(0xFFC79AFF);
       if (c >= 3) return const Color(0xFFFFD54F);
       if (c >= 2) return Colors.lightGreenAccent;
       return Colors.white54;
@@ -78,9 +78,9 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
         ),
         if (missing.isNotEmpty) ...[
           const SizedBox(height: 14),
-          const Text('Karmische Lektionen',
+          const Text('Diese Zahlen fehlen',
               style: TextStyle(
-                  color: Colors.redAccent,
+                  color: Color(0xFFC79AFF),
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0)),
@@ -91,10 +91,10 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                   padding: const EdgeInsets.all(10),
                   decoration: WBBoxDecoration(
                     world: WBWorld.energie,
-                    color: Colors.red.withValues(alpha: 0.08),
+                    color: const Color(0xFFC79AFF).withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                        color: Colors.redAccent.withValues(alpha: 0.3)),
+                        color: const Color(0xFFC79AFF).withValues(alpha: 0.3)),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,11 +105,11 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.redAccent.withValues(alpha: 0.2),
+                          color: const Color(0xFFC79AFF).withValues(alpha: 0.2),
                         ),
                         child: Text('$n',
                             style: const TextStyle(
-                                color: Colors.redAccent,
+                                color: Color(0xFFC79AFF),
                                 fontWeight: FontWeight.w800)),
                       ),
                       const SizedBox(width: 10),
@@ -129,70 +129,9 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
     );
   }
 
-  // ignore: unused_element
-  Widget _buildProfileCard() {
-    return HoverGlowCard(
-      glowColor: const Color(0xFFA855F7),
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: WBBoxDecoration(
-          world: WBWorld.energie,
-          gradient: LinearGradient(
-            colors: [
-              const Color(0xFFA855F7).withValues(alpha: 0.3),
-              const Color(0xFF1E1E1E),
-            ],
-          ),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: const Color(0xFFA855F7).withValues(alpha: 0.4),
-          ),
-        ),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFFA855F7), Color(0xFFC79AFF)],
-                ),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(Icons.person, color: Colors.white, size: 32),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${_profile!.firstName} ${_profile!.lastName}',
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Geboren: ${_profile!.birthDate.day}.${_profile!.birthDate.month}.${_profile!.birthDate.year}',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.white.withValues(alpha: 0.7),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _buildNumberCard(
       String title, int number, String description, Color color, IconData icon,
-      {String? calculation}) {
+      {required NumberSections sections, String? calculation}) {
     return HoverGlowCard(
       glowColor: color,
       child: ClipRRect(
@@ -313,36 +252,18 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: WBBoxDecoration(
-                    world: WBWorld.energie,
-                    color: Colors.black.withValues(alpha: 0.45),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: color.withValues(alpha: 0.18),
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        // v95: Wenn description vom Caller gesetzt ist (z.B.
-                        // CORE-Tab mit System-Prefix), nutze die. Sonst
-                        // fallback auf die personalisierte Standard-Variante.
-                        description.isNotEmpty
-                            ? '$description\n\n${_getPersonalizedNumberText(title, number)}'
-                            : _getPersonalizedNumberText(title, number),
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Colors.white.withValues(alpha: 0.94),
-                          height: 1.6,
-                        ),
-                      ),
-                    ],
-                  ),
+                const SizedBox(height: 14),
+                Text(
+                  number == 0
+                      ? 'Dafür brauchen wir einen Namen in lateinischen '
+                          'Buchstaben.'
+                      : description,
+                  style: const TextStyle(color: Colors.white70, fontSize: 14),
                 ),
+                if (sections.isNotEmpty) ...[
+                  const SizedBox(height: 14),
+                  TextSections(sections),
+                ],
                 if (calculation != null && calculation.isNotEmpty)
                   _buildCalculationExpander(calculation, color),
               ],
@@ -354,7 +275,8 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
   }
 
   // E1: Aufklappbarer "So wird gerechnet"-Block fuer Transparenz.
-  Widget _buildCalculationExpander(String calculation, Color color) {
+  Widget _buildCalculationExpander(String calculation, Color color,
+      {String title = 'So wird gerechnet'}) {
     return Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
@@ -369,7 +291,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
             const SizedBox(width: 8),
             Expanded(
                 child: Text(
-              'So wird gerechnet',
+              title,
               style: TextStyle(
                 fontSize: 14,
                 color: color.withValues(alpha: 0.85),
@@ -394,7 +316,6 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
               style: const TextStyle(
                 fontSize: 14,
                 height: 1.5,
-                fontFamily: 'monospace',
                 color: Colors.white70,
               ),
             ),
@@ -426,7 +347,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                 Icon(Icons.repeat, color: Color(0xFFA855F7), size: 24),
                 SizedBox(width: 12),
                 Text(
-                  '9-Jahres-Zyklus',
+                  'Deine Neun-Jahres-Runde',
                   style: TextStyle(
                     fontSize: 14,
                     color: Color(0xFFC79AFF),
@@ -473,7 +394,8 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
             ),
             const SizedBox(height: 16),
             Text(
-              'Du befindest dich im Jahr $year von 9',
+              'Alle neun Jahre beginnt eine neue Runde. Du bist im Jahr $year: '
+              '${yearTitle(year)}.',
               style: const TextStyle(
                 fontSize: 14,
                 color: Colors.white,
@@ -493,7 +415,9 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
       const Color(0xFFA855F7),
     ];
     final color = colors[cycle['cycle'] - 1];
-    final cycleNames = ['JUGEND', 'REIFE', 'WEISHEIT'];
+    final start = cycle['startAge'] as int;
+    final end = cycle['cycle'] == 3 ? null : cycle['endAge'] as int;
+    final cycleNames = ['Jugend', 'Mitte des Lebens', 'Reife Jahre'];
 
     return HoverGlowCard(
       glowColor: color,
@@ -537,7 +461,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    '${cycle['startAge']}-${cycle['endAge']} Jahre',
+                    end == null ? 'Ab $start' : '$start bis $end',
                     style: TextStyle(
                       fontSize: 14,
                       color: color,
@@ -572,7 +496,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        cycle['theme'],
+                        cycleTitle(cycle['number'] as int),
                         style: const TextStyle(
                           fontSize: 14,
                           color: Colors.white,
@@ -587,12 +511,8 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                           color: const Color(0xFF0D0D0D).withValues(alpha: 0.5),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: _FormattedNumerologyText(
-                          text: _getCyclePersonalizedText(cycle['cycle'],
-                              cycle['number'], _profile?.firstName ?? 'Du'),
-                          accent: color,
-                          baseFontSize: 13.5,
-                        ),
+                        child: TextSections(cycleSections(
+                            cycle['number'] as int, start, end, _age)),
                       ),
                     ],
                   ),
@@ -607,7 +527,10 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
 
   Widget _buildPinnacleCard(Map<String, dynamic> pinnacle) {
     const color = Color(0xFFC79AFF);
-    final name = _profile?.firstName ?? 'Du';
+    final start = pinnacle['startAge'] as int;
+    final end = pinnacle['pinnacle'] == 4
+        ? null
+        : start + (pinnacle['duration'] as int);
 
     return HoverGlowCard(
       glowColor: color,
@@ -632,7 +555,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                     const Icon(Icons.star, color: Color(0xFFC79AFF), size: 24),
                     const SizedBox(width: 8),
                     Text(
-                      'GIPFELPUNKT ${pinnacle['pinnacle']}',
+                      'Gipfel ${pinnacle['pinnacle']}',
                       style: const TextStyle(
                         fontSize: 14,
                         color: Color(0xFFC79AFF),
@@ -652,7 +575,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                     border: Border.all(color: color.withValues(alpha: 0.5)),
                   ),
                   child: Text(
-                    'Ab ${pinnacle['startAge']} Jahren',
+                    end == null ? 'Ab $start' : '$start bis $end',
                     style: const TextStyle(
                       fontSize: 14,
                       color: Color(0xFFC79AFF),
@@ -692,7 +615,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        pinnacle['theme'],
+                        pinnacleTitle(pinnacle['number'] as int),
                         style: const TextStyle(
                           fontSize: 14,
                           color: Colors.white,
@@ -707,15 +630,8 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                           color: const Color(0xFF0D0D0D).withValues(alpha: 0.5),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: _FormattedNumerologyText(
-                          text: _getPinnaclePersonalText(
-                              pinnacle['pinnacle'] as int,
-                              pinnacle['number'] as int,
-                              pinnacle['startAge'] as int,
-                              name),
-                          accent: color,
-                          baseFontSize: 13.5,
-                        ),
+                        child: TextSections(pinnacleSections(
+                            pinnacle['number'] as int, start, end, _age)),
                       ),
                     ],
                   ),
@@ -730,7 +646,6 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
 
   Widget _buildChallengeCard(Map<String, dynamic> challenge) {
     const color = Color(0xFFA855F7);
-    final name = _profile?.firstName ?? 'Du';
     final challengeNum = challenge['challenge'] as int;
     final number = challenge['number'] as int;
     final stage = _challengeStageLabel(challengeNum);
@@ -766,7 +681,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Herausforderung $challengeNum · $stage',
+                        stage,
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
@@ -790,7 +705,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              challenge['theme'] as String,
+                              challengeTitle(number),
                               style: const TextStyle(
                                 fontSize: 14,
                                 color: Colors.white,
@@ -813,11 +728,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                 color: const Color(0xFF0D0D0D).withValues(alpha: 0.55),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: _FormattedNumerologyText(
-                text: _getChallengePersonalText(challengeNum, number, name),
-                accent: color,
-                baseFontSize: 13.5,
-              ),
+              child: TextSections(challengeSections(number)),
             ),
           ],
         ),
@@ -826,8 +737,6 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
   }
 
   Widget _buildMasterNumberCard(int number) {
-    final name = _profile?.firstName ?? 'Du';
-
     return HoverGlowCard(
       glowColor: const Color(0xFFC79AFF),
       child: Container(
@@ -861,7 +770,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                     color: Color(0xFFC79AFF), size: 32),
                 const SizedBox(width: 12),
                 const Text(
-                  'Meisterzahl entdeckt!',
+                  'Du hast eine Meisterzahl',
                   style: TextStyle(
                     fontSize: 14,
                     color: Color(0xFFC79AFF),
@@ -907,7 +816,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    _getMasterNumberTitle(number),
+                    masterTitle(number),
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -915,11 +824,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  _FormattedNumerologyText(
-                    text: _getMasterNumberPersonalText(number, name),
-                    accent: const Color(0xFFC79AFF),
-                    baseFontSize: 14,
-                  ),
+                  TextSections(masterSections(number)),
                 ],
               ),
             ),

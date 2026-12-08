@@ -64,7 +64,10 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
         ? NumerologyEngine.calculateChaldeanPersonality(
             _profile!.firstName, _profile!.lastName)
         : (_personality ?? 0);
-    final path = lifePathTexts(_lifePath ?? 0);
+    final lifePath = _lifePath ?? 0;
+    final path = lifePathTexts(lifePath);
+    final together =
+        togetherSections(lifePath, soul, expression, personality);
 
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, _topInset(context), 20, _bottomInset()),
@@ -78,112 +81,94 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
           _buildSystemToggle(),
           const SizedBox(height: 16),
           _buildSectionTitle(_chaldeanMode
-              ? 'CHALDÄISCH (ca. 4000 v. Chr.)'
-              : 'PYTHAGOREISCH'),
+              ? 'Chaldäisch gerechnet'
+              : 'Pythagoreisch gerechnet'),
           const SizedBox(height: 16),
           _buildNumberCard(
             'Lebenszahl',
-            _lifePath ?? 0,
-            _systemPrefixedDescription(
-              _getLifePathDescription(_lifePath ?? 0),
-              kind: 'life',
-              number: _lifePath ?? 0,
-            ),
+            lifePath,
+            'Dein Weg, aus deinem Geburtsdatum',
             const Color(0xFFA855F7),
             Icons.my_location,
-            calculation: _profile != null
-                ? NumerologyEngine.explainLifePath(_profile!.birthDate)
-                : null,
+            sections: lifePathSections(lifePath),
+            calculation: 'Tag, Monat und Jahr werden einzeln zusammengezählt, '
+                'dann alles zusammen. 11, 22 und 33 bleiben stehen.\n\n'
+                '${NumerologyEngine.explainLifePath(_profile!.birthDate)}',
           ),
           const SizedBox(height: 12),
-          if (path != null) ...[
-            SpiritForYou(
-              meaning: 'Mit der Lebenszahl $_lifePath brauchst du vor allem '
-                  '${path.$1}. Achte darauf, dass dafür im Alltag Platz ist.',
-              today: path.$2,
-              question: path.$3,
-              source: 'Numerologie',
-            ),
-            const SizedBox(height: 12),
-          ],
           _buildNumberCard(
             'Seelenzahl',
             soul,
-            _systemPrefixedDescription(
-              _getSoulDescription(soul),
-              kind: 'soul',
-              number: soul,
-            ),
+            'Was du dir wünschst, aus den Vokalen deines Namens',
             const Color(0xFFA855F7),
             Icons.favorite,
-            calculation: _profile != null
-                ? NumerologyEngine.explainNameNumber(
-                    _profile!.firstName, _profile!.lastName,
-                    vowelsOnly: true, label: 'Seelenzahl')
-                : null,
+            sections: soulSections(soul),
+            calculation: _method(
+              'Gezählt werden nur die Vokale deines Namens.',
+              NumerologyEngine.explainNameNumber(
+                  _profile!.firstName, _profile!.lastName,
+                  vowelsOnly: true, label: 'Seelenzahl', chaldean: _chaldeanMode),
+            ),
           ),
           const SizedBox(height: 12),
           _buildNumberCard(
             'Ausdruckszahl',
             expression,
-            _systemPrefixedDescription(
-              _getExpressionDescription(expression),
-              kind: 'expression',
-              number: expression,
-            ),
+            'Was du gut kannst, aus allen Buchstaben',
             const Color(0xFFA855F7),
             Icons.stars,
-            calculation: _profile != null
-                ? NumerologyEngine.explainNameNumber(
-                    _profile!.firstName, _profile!.lastName,
-                    vowelsOnly: null, label: 'Ausdruckszahl')
-                : null,
+            sections: expressionSections(expression),
+            calculation: _method(
+              'Gezählt werden alle Buchstaben deines Namens.',
+              NumerologyEngine.explainNameNumber(
+                  _profile!.firstName, _profile!.lastName,
+                  vowelsOnly: null, label: 'Ausdruckszahl', chaldean: _chaldeanMode),
+            ),
           ),
           const SizedBox(height: 12),
           _buildNumberCard(
             'Persönlichkeitszahl',
             personality,
-            _systemPrefixedDescription(
-              _getPersonalityDescription(personality),
-              kind: 'personality',
-              number: personality,
-            ),
+            'Wie du auf andere wirkst, aus den Konsonanten',
             const Color(0xFF7B1FA2),
             Icons.person,
-            calculation: _profile != null
-                ? NumerologyEngine.explainNameNumber(
-                    _profile!.firstName, _profile!.lastName,
-                    vowelsOnly: false, label: 'Persönlichkeitszahl')
-                : null,
+            sections: personalitySections(personality),
+            calculation: _method(
+              'Gezählt werden nur die Konsonanten deines Namens.',
+              NumerologyEngine.explainNameNumber(
+                  _profile!.firstName, _profile!.lastName,
+                  vowelsOnly: false, label: 'Persönlichkeitszahl', chaldean: _chaldeanMode),
+            ),
           ),
-          if (_chaldeanMode) ...[
+          const SizedBox(height: 12),
+          if (together.isNotEmpty) ...[
             const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: WBBoxDecoration(
-                world: WBWorld.energie,
-                color: const Color(0xFFC9A84C).withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                    color: const Color(0xFFC9A84C).withValues(alpha: 0.4)),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Icon(Icons.history_edu_rounded,
-                      color: Color(0xFFC9A84C), size: 18),
-                  const SizedBox(width: 8),
-                  const Expanded(
-                    child: Text(
-                      NumerologyEngine.chaldeanSystemInfo,
-                      style: TextStyle(
-                          color: Colors.white, fontSize: 14, height: 1.45),
-                    ),
-                  ),
-                ],
+            _buildSectionTitle('Deine Zahlen zusammen'),
+            const SizedBox(height: 12),
+            WBPanel(
+              world: WBWorld.energie,
+              child: SizedBox(
+                width: double.infinity,
+                child: TextSections(together),
               ),
             ),
+            const SizedBox(height: 12),
           ],
+          if (path != null)
+            SpiritForYou(
+              meaning: 'Mit der Lebenszahl $lifePath brauchst du vor allem '
+                  '${path.$1}. Achte darauf, dass dafür im Alltag Platz ist.',
+              today: path.$2,
+              question: path.$3,
+              source: 'Numerologie',
+            ),
+          _buildCalculationExpander(
+            _chaldeanMode
+                ? NumerologyEngine.chaldeanSystemInfo
+                : NumerologyEngine.pythagoreanSystemInfo,
+            const Color(0xFFC79AFF),
+            title: 'Woher kommt diese Rechenart?',
+          ),
           // Vergleichskarte: Geburtsname vs. aktueller Name (Verbesserung 2)
           if (_profile?.hasDifferentBirthName ?? false) ...[
             const SizedBox(height: 24),
@@ -397,7 +382,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   Icon(Icons.compare_arrows_rounded,
                       color: Color(0xFFC9A84C), size: 20),
                   SizedBox(width: 8),
-                  Text('Geburts-Schwingung vs. Aktuell',
+                  Text('Geburtsname und heutiger Name',
                       style: TextStyle(
                           color: Color(0xFFC9A84C),
                           fontSize: 14,
@@ -410,7 +395,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                 children: [
                   Expanded(
                       child: _comparisonColumn(
-                          'Geburt',
+                          'Geburtsname',
                           cmp['birthExpression'] as int,
                           cmp['birthSoul'] as int)),
                   Container(
@@ -420,7 +405,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   ),
                   Expanded(
                       child: _comparisonColumn(
-                          'Aktuell',
+                          'Heute',
                           cmp['currentExpression'] as int,
                           cmp['currentSoul'] as int)),
                 ],
@@ -434,7 +419,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   color: const Color(0xFFC9A84C).withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: Text('Schwingungs-Shift: $shift',
+                child: Text('Unterschied: $shift',
                     style: const TextStyle(
                         color: Color(0xFFC9A84C),
                         fontSize: 14,
@@ -474,41 +459,50 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
 
   Widget _buildTimeNumbersTab() {
     final day = _personalDay ?? 0;
+    final month = monthTexts(_personalMonth ?? 0);
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, _topInset(context), 20, _bottomInset()),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('Deine aktuellen Zeitzyklen'),
+          _buildSectionTitle('Dein Jahr, dein Monat, dein Tag'),
           const SizedBox(height: 16),
           _buildNumberCard(
             'Persönliches Jahr ${DateTime.now().year}',
             _personalYear ?? 0,
-            '',
+            'Das Thema des ganzen Jahres',
             const Color(0xFFA855F7),
             Icons.calendar_today,
+            sections: yearSections(_personalYear ?? 0),
           ),
           const SizedBox(height: 12),
           _buildNumberCard(
             'Persönlicher Monat',
             _personalMonth ?? 0,
-            '',
+            'Das passt in den nächsten Wochen',
             const Color(0xFFA855F7),
             Icons.event,
+            sections: [
+              ('Thema', '${month.$1}.'),
+              ('Diesen Monat', month.$2),
+            ],
           ),
           const SizedBox(height: 12),
           _buildNumberCard(
             'Persönlicher Tag',
-            _personalDay ?? 0,
-            '',
+            day,
+            'Nur für heute',
             const Color(0xFFC79AFF),
             Icons.today,
+            sections: [
+              if (day >= 1 && day <= 9) ('Heute', spiritDayTexts[day - 1]),
+            ],
           ),
           if (day >= 1 && day <= 9) ...[
             const SizedBox(height: 12),
             SpiritForYou(
               meaning: '${spiritDayTexts[day - 1]} Dein Thema in diesem Monat: '
-                  '${_getMonthThemeAndEnergy(_personalMonth ?? 0)['theme']}.',
+                  '${month.$1}.',
               today: spiritDaySteps[day - 1],
               source: 'Numerologie',
             ),
@@ -528,7 +522,9 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('Lebenszyklen'),
+          _buildSectionTitle('Drei große Abschnitte'),
+          _buildIntro('Dein Leben in drei Teilen, jeder mit einem Grundton. '
+              'Gerechnet aus Geburtsmonat, Tag und Jahr.'),
           const SizedBox(height: 16),
           if (_lifeCycles != null)
             ..._lifeCycles!.map((cycle) => Padding(
@@ -536,7 +532,9 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   child: _buildCycleCard(cycle),
                 )),
           const SizedBox(height: 24),
-          _buildSectionTitle('PINNACLE-ZYKLEN (Höhepunkte)'),
+          _buildSectionTitle('Vier Gipfel'),
+          _buildIntro('Vier Zeiten, in denen eine Aufgabe besonders wichtig '
+              'ist. In Büchern heißen sie „Pinnacles“.'),
           const SizedBox(height: 16),
           if (_pinnacles != null)
             ..._pinnacles!.map((pinnacle) => Padding(
@@ -544,7 +542,9 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   child: _buildPinnacleCard(pinnacle),
                 )),
           const SizedBox(height: 24),
-          _buildSectionTitle('Herausforderungen'),
+          _buildSectionTitle('Vier Übungsfelder'),
+          _buildIntro('Was dir schwerer fallen kann, und eine kleine Übung '
+              'dazu.'),
           const SizedBox(height: 16),
           if (_challenges != null)
             ..._challenges!.map((challenge) => Padding(
@@ -561,7 +561,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
     final lp = _lifePath ?? 0;
     if (lp == 0) {
       return _buildEmptyCard(
-          'Kosmische Verbindungen erscheinen nach Profil-Load.',
+          'Dafür brauchen wir dein Geburtsdatum im Profil.',
           Icons.public_rounded);
     }
     final kab = CrossSystemEngine.getKabbalisticCorrespondence(lp);
@@ -576,10 +576,10 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('Kosmisches Netz für Lebenszahl $lp'),
+          _buildSectionTitle('Die $lp in anderen Überlieferungen'),
           const SizedBox(height: 6),
           const Text(
-            'Deine Lebenszahl resoniert mit folgenden Systemen.',
+            'Andere Lehren verbinden mit derselben Zahl eigene Bilder.',
             style: TextStyle(color: Colors.white60, fontSize: 14, height: 1.4),
           ),
           const SizedBox(height: 16),
@@ -614,7 +614,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             icon: Icons.public_rounded,
             iconLabel: planet['symbol'] as String,
             title: 'Planet · ${planet['planet']}',
-            subtitle: 'Planetarische Zuordnung',
+            subtitle: 'So ordnet die Astrologie ihn zu',
             body: planet['description'] as String,
             accent: const Color(0xFF4FC3F7),
           ),
@@ -734,6 +734,8 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildSectionTitle('Meisterzahlen'),
+          _buildIntro('11, 22 und 33 gelten als verstärkte Zahlen und werden '
+              'nicht weiter zusammengezählt.'),
           const SizedBox(height: 16),
           if (_masterNumbers != null && _masterNumbers!.isNotEmpty)
             ..._masterNumbers!.map((numItem) => Padding(
@@ -741,7 +743,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   child: _buildMasterNumberCard(numItem),
                 ))
           else
-            _buildEmptyCard('Keine Meisterzahlen gefunden', Icons.info_outline),
+            _buildEmptyCard('Du hast keine Meisterzahl. Das geht den meisten so.', Icons.info_outline),
           const SizedBox(height: 24),
           _buildSectionTitle('Karma-Zahlen'),
           const SizedBox(height: 16),
@@ -755,11 +757,16 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                 'Keine Karma-Zahlen gefunden', Icons.check_circle_outline),
           const SizedBox(height: 24),
           _buildSectionTitle('Brückenzahlen'),
-          const SizedBox(height: 8),
+          _buildIntro('Der Abstand zwischen zwei deiner Zahlen. Er zeigt, was '
+              'beide Seiten verbindet. 11, 22 und 33 zählen hier als 2, 4 und '
+              '6.'),
+          const SizedBox(height: 12),
           _buildBridgeNumbersSection(),
           const SizedBox(height: 24),
-          _buildSectionTitle('Inclusion Chart'),
-          const SizedBox(height: 8),
+          _buildSectionTitle('Die Zahlen in deinem Namen'),
+          _buildIntro('So oft steckt jede Zahl in den Buchstaben deines '
+              'Namens.'),
+          const SizedBox(height: 12),
           _buildInclusionChartSection(),
         ],
       ),
@@ -842,7 +849,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
         _expression == null ||
         _soul == null ||
         _personality == null) {
-      return _buildEmptyCard('Brückenzahlen erscheinen nach Profil-Load.',
+      return _buildEmptyCard('Dafür brauchen wir deinen Namen im Profil.',
           Icons.hourglass_empty_rounded);
     }
     final bridges = NumerologyEngine.calculateBridgeNumbers(
@@ -902,7 +909,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          '${b['labelA']} <-> ${b['labelB']}',
+                          '${b['labelA']} und ${b['labelB']}',
                           style: const TextStyle(
                               color: Colors.white70,
                               fontSize: 14,

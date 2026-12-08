@@ -14,84 +14,84 @@ class CrossSystemEngine {
         'sephiraName': 'Krone',
         'symbol': 'כתר',
         'description':
-            'Deine Lebenszahl 1 resoniert mit Kether, der göttlichen Quelle. Du trägst Schöpferenergie.',
+            'Kether heißt Krone und steht ganz oben im Lebensbaum, für den Anfang von allem. Das Bild dazu: Du darfst den ersten Schritt machen.',
       },
       2: {
         'sephira': 'Chokmah',
         'sephiraName': 'Weisheit',
         'symbol': 'חכמה',
         'description':
-            'Die 2 verbindet dich mit Chokmah, der dynamischen Weisheit und dem ersten Impuls.',
+            'Chokmah heißt Weisheit und steht für den ersten Einfall. Das Bild dazu: Nimm deine spontanen Gedanken ernst.',
       },
       3: {
         'sephira': 'Binah',
         'sephiraName': 'Verständnis',
         'symbol': 'בינה',
         'description':
-            'Die 3 führt zu Binah, der empfangenden Intelligenz und dem Formgeben.',
+            'Binah heißt Verständnis und gibt dem Einfall eine Form. Das Bild dazu: Mach aus einer Idee etwas Fertiges.',
       },
       4: {
         'sephira': 'Chesed',
         'sephiraName': 'Gnade',
         'symbol': 'חסד',
         'description':
-            'Die 4 resoniert mit Chesed, der expansiven Güte und dem Aufbauen.',
+            'Chesed heißt Güte. Das Bild dazu: Was du aufbaust, darf auch anderen guttun.',
       },
       5: {
         'sephira': 'Geburah',
         'sephiraName': 'Stärke',
         'symbol': 'גבורה',
         'description':
-            'Die 5 verbindet mit Geburah, der Kraft der Begrenzung und Transformation.',
+            'Geburah heißt Stärke und steht für klare Grenzen. Das Bild dazu: Ein ehrliches Nein gehört dazu.',
       },
       6: {
         'sephira': 'Tiphareth',
         'sephiraName': 'Schönheit',
         'symbol': 'תפארת',
         'description':
-            'Die 6 ist Tiphareth, das harmonische Herzzentrum des Lebensbaums.',
+            'Tiphareth heißt Schönheit und liegt in der Mitte des Lebensbaums. Das Bild dazu: Du bringst Gegensätze zusammen.',
       },
       7: {
         'sephira': 'Netzach',
         'sephiraName': 'Sieg',
         'symbol': 'נצח',
         'description':
-            'Die 7 resoniert mit Netzach, der Ausdauer und emotionalen Kraft.',
+            'Netzach heißt Sieg oder Ausdauer. Das Bild dazu: Bleib bei dem, was dir am Herzen liegt.',
       },
       8: {
         'sephira': 'Hod',
         'sephiraName': 'Glanz',
         'symbol': 'הוד',
         'description':
-            'Die 8 verbindet mit Hod, dem analytischen Verstand und der Kommunikation.',
+            'Hod heißt Glanz und steht für Verstand und Sprache. Das Bild dazu: Sag klar, was du meinst.',
       },
       9: {
         'sephira': 'Yesod',
         'sephiraName': 'Fundament',
         'symbol': 'יסוד',
         'description':
-            'Die 9 führt zu Yesod, dem Fundament der astralen Welt und dem Unterbewusstsein.',
+            'Yesod heißt Fundament und steht für Träume und Erinnerungen. Das Bild dazu: Achte auf das, was dir nachts durch den Kopf geht.',
       },
       11: {
         'sephira': 'Kether/Chokmah',
         'sephiraName': 'Brücke Krone-Weisheit',
         'symbol': 'כתר-חכמה',
         'description':
-            'Die Meisterzahl 11 überbrückt Kether und Chokmah - direkte Inspiration aus der Quelle.',
+            'Die 11 wird hier zwischen Krone und Weisheit gesehen. Das Bild dazu: Schreib Einfälle sofort auf.',
       },
       22: {
         'sephira': 'Alle Sephiroth',
         'sephiraName': 'Gesamter Lebensbaum',
         'symbol': 'עץ החיים',
         'description':
-            'Die Meisterzahl 22 umfasst den gesamten Lebensbaum - Master-Builder-Energie.',
+            'Der Lebensbaum hat 22 Wege, so viele wie das hebräische Alphabet Buchstaben. Das Bild dazu: Du siehst, wie alles zusammenhängt.',
       },
       33: {
         'sephira': 'Tiphareth+',
         'sephiraName': 'Erleuchtetes Herz',
         'symbol': 'תפארת',
         'description':
-            'Die Meisterzahl 33 verkörpert das erleuchtete Herzzentrum - bedingungslose Liebe.',
+            'Die 33 wird hier der Mitte des Lebensbaums zugeordnet. Das Bild dazu: Hilf mit dem Herzen und vergiss dich selbst nicht.',
       },
     };
     return map[lifePathNumber] ??
@@ -106,7 +106,7 @@ class CrossSystemEngine {
         'symbol': 'א',
         'element': 'Luft',
         'tarot': '0 - Der Narr',
-        'description': 'Die Quelle, der erste Atem, unendliches Potenzial.',
+        'description': 'Der Name heißt Ochse. Der Buchstabe selbst ist fast stumm, wie ein Atemzug vor dem Sprechen.',
       },
       2: {
         'letter': 'Beth',
@@ -114,7 +114,7 @@ class CrossSystemEngine {
         'element': 'Merkur',
         'tarot': 'I - Der Magier',
         'description':
-            'Das Haus, der Behälter, der erste Akt der Manifestation.',
+            'Der Name heißt Haus. Er steht für alles, was Schutz gibt.',
       },
       3: {
         'letter': 'Gimel',
@@ -122,63 +122,63 @@ class CrossSystemEngine {
         'element': 'Mond',
         'tarot': 'II - Die Hohepriesterin',
         'description':
-            'Das Kamel, Brücke zwischen Bewusstsein und Unbewusstem.',
+            'Der Name wird meist als Kamel gelesen. Er steht für den langen Weg, den man schafft.',
       },
       4: {
         'letter': 'Daleth',
         'symbol': 'ד',
         'element': 'Venus',
         'tarot': 'III - Die Herrscherin',
-        'description': 'Die Tür, der Eingang in fruchtbare Schöpfung.',
+        'description': 'Der Name heißt Tür. Er steht für einen neuen Eingang.',
       },
       5: {
         'letter': 'Heh',
         'symbol': 'ה',
         'element': 'Widder',
         'tarot': 'IV - Der Herrscher',
-        'description': 'Das Fenster, Erleuchtung durch Offenbarung.',
+        'description': 'Der Buchstabe klingt wie ein Ausatmen. Oft wird er als Fenster gedeutet, das Licht hereinlässt.',
       },
       6: {
         'letter': 'Vav',
         'symbol': 'ו',
         'element': 'Stier',
         'tarot': 'V - Der Hierophant',
-        'description': 'Der Nagel, Verbindung von Himmel und Erde.',
+        'description': 'Der Name heißt Haken oder Nagel. Im Hebräischen bedeutet der Buchstabe auch „und“: Er verbindet.',
       },
       7: {
         'letter': 'Zayin',
         'symbol': 'ז',
         'element': 'Zwillinge',
         'tarot': 'VI - Die Liebenden',
-        'description': 'Das Schwert, Entscheidung und Trennung des Wahren.',
+        'description': 'Der Name heißt Waffe. Er steht für eine klare Entscheidung.',
       },
       8: {
         'letter': 'Cheth',
         'symbol': 'ח',
         'element': 'Krebs',
         'tarot': 'VII - Der Wagen',
-        'description': 'Der Zaun, schützender Raum für Wachstum.',
+        'description': 'Der Name wird meist als Zaun gelesen. Er steht für einen geschützten Platz.',
       },
       9: {
         'letter': 'Teth',
         'symbol': 'ט',
         'element': 'Löwe',
         'tarot': 'VIII - Die Kraft',
-        'description': 'Die Schlange, gezähmte instinktive Kraft.',
+        'description': 'Woher der Name kommt, ist nicht sicher. Oft wird er als Schlange gedeutet, also als Kraft, die man lenken lernt.',
       },
       11: {
         'letter': 'Kaph',
         'symbol': 'כ',
         'element': 'Jupiter',
         'tarot': 'X - Das Rad des Schicksals',
-        'description': 'Die Handfläche, die das Schicksal greift.',
+        'description': 'Der Name heißt Handfläche. Er steht für das, was man in die Hand nimmt.',
       },
       22: {
         'letter': 'Tav',
         'symbol': 'ת',
         'element': 'Saturn',
         'tarot': 'XXI - Die Welt',
-        'description': 'Das Zeichen, Vollendung und Siegel.',
+        'description': 'Der Name heißt Zeichen. Es ist der letzte Buchstabe und steht für das Fertige.',
       },
     };
     return map[number] ?? map[number % 9 == 0 ? 9 : number % 9]!;
@@ -191,59 +191,59 @@ class CrossSystemEngine {
         'card': 'Der Magier',
         'roman': 'I',
         'description':
-            'Manifestationskraft - du verbindest Himmel und Erde durch deinen Willen.',
+            'Alles, was du brauchst, liegt schon auf dem Tisch. Fang an.',
       },
       2: {
         'card': 'Die Hohepriesterin',
         'roman': 'II',
         'description':
-            'Intuitive Weisheit - das verborgene Wissen offenbart sich.',
+            'Hör auf dein Gefühl, bevor du antwortest.',
       },
       3: {
         'card': 'Die Herrscherin',
         'roman': 'III',
-        'description': 'Schöpferische Fülle und nährende Energie.',
+        'description': 'Etwas darf wachsen. Gib ihm Zeit und Pflege.',
       },
       4: {
         'card': 'Der Herrscher',
         'roman': 'IV',
-        'description': 'Struktur, Autorität und stabile Fundamente.',
+        'description': 'Ordnung hilft. Leg fest, was gilt.',
       },
       5: {
         'card': 'Der Hierophant',
         'roman': 'V',
-        'description': 'Traditioneller Lehrer, Weisheit der Ahnen.',
+        'description': 'Du musst nicht alles selbst herausfinden. Frag jemanden mit Erfahrung.',
       },
       6: {
         'card': 'Die Liebenden',
         'roman': 'VI',
-        'description': 'Werte-orientierte Entscheidungen und tiefe Bindung.',
+        'description': 'Eine Entscheidung, bei der dein Herz mitreden darf.',
       },
       7: {
         'card': 'Der Wagen',
         'roman': 'VII',
         'description':
-            'Triumph durch fokussierten Willen und Selbstbeherrschung.',
+            'Du hältst die Zügel. Wähl eine Richtung.',
       },
       8: {
         'card': 'Die Kraft',
         'roman': 'VIII',
-        'description': 'Sanfte Stärke zähmt rohe Energie - innere Macht.',
+        'description': 'Mit Ruhe erreichst du mehr als mit Druck.',
       },
       9: {
         'card': 'Der Eremit',
         'roman': 'IX',
-        'description': 'Inneres Licht, Rückzug für höhere Weisheit.',
+        'description': 'Zeit für dich allein bringt Klarheit.',
       },
       11: {
         'card': 'Gerechtigkeit',
         'roman': 'XI',
-        'description': 'Wahrheit, Ausgleich, karmische Balance.',
+        'description': 'Schau dir beide Seiten an, bevor du urteilst.',
       },
       22: {
         'card': 'Die Welt',
         'roman': 'XXI',
-        'description': 'Vollendung des Zyklus, Ganzheit und Erfüllung.',
+        'description': 'Etwas ist rund geworden. Feier das.',
       },
     };
     return map[number] ?? map[number % 9 == 0 ? 9 : number % 9]!;
@@ -255,48 +255,48 @@ class CrossSystemEngine {
       1: {
         'planet': 'Sonne',
         'symbol': '☉',
-        'description': 'Lebenskraft, Wille, Ego, Selbstausdruck.',
+        'description': 'Steht für Lebenskraft und den eigenen Willen.',
       },
       2: {
         'planet': 'Mond',
         'symbol': '☽',
-        'description': 'Gefühle, Intuition, Reflexion, Empfindsamkeit.',
+        'description': 'Steht für Gefühle und für das, was dich beruhigt.',
       },
       3: {
         'planet': 'Jupiter',
         'symbol': '♃',
-        'description': 'Expansion, Weisheit, Glück, Überfluss.',
+        'description': 'Steht für Zuversicht und Wachsen.',
       },
       4: {
         'planet': 'Uranus / Rahu',
         'symbol': '♅',
         'description':
-            'Disziplin, plötzliche Erkenntnis, technische Präzision.',
+            'Steht für neue Ideen und plötzliche Änderungen.',
       },
       5: {
         'planet': 'Merkur',
         'symbol': '☿',
-        'description': 'Kommunikation, Reise, Lernen, Vielseitigkeit.',
+        'description': 'Steht für Reden, Lernen und Unterwegssein.',
       },
       6: {
         'planet': 'Venus',
         'symbol': '♀',
-        'description': 'Liebe, Harmonie, Ästhetik, Beziehungen.',
+        'description': 'Steht für Liebe und für schöne Dinge.',
       },
       7: {
         'planet': 'Neptun / Ketu',
         'symbol': '♆',
-        'description': 'Mystik, Traum, Auflösung, spirituelle Tiefe.',
+        'description': 'Steht für Träume und Fantasie.',
       },
       8: {
         'planet': 'Saturn',
         'symbol': '♄',
-        'description': 'Karma, Verantwortung, Meisterschaft, Zeit.',
+        'description': 'Steht für Geduld und Verantwortung.',
       },
       9: {
         'planet': 'Mars',
         'symbol': '♂',
-        'description': 'Aktion, Mut, Vollendung, gerechter Kampf.',
+        'description': 'Steht für Mut und Tatkraft.',
       },
     };
     return map[number] ?? map[number % 9 == 0 ? 9 : number % 9]!;
