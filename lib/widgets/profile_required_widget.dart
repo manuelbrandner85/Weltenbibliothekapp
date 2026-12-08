@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../screens/shared/profile_editor_screen.dart';
@@ -58,17 +59,10 @@ class ProfileRequiredWidget extends StatelessWidget {
             Container(
               width: 80,
               height: 80,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: isMaterie
-                      ? [const Color(0xFF2196F3), const Color(0xFF00BCD4)]
-                      : [const Color(0xFF9C27B0), const Color(0xFF673AB7)],
-                ),
-                shape: BoxShape.circle,
-              ),
+              decoration: WBCoinDecoration(Color(0xFF00BCD4)),
               child: const Center(
                 child: Icon(Icons.person_add_outlined,
-                    size: 40, color: Colors.white),
+                    size: 40, color: WBCoinDecoration.ink),
               ),
             ),
             const SizedBox(height: 20),

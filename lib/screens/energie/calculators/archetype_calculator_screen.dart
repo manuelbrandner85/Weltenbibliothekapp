@@ -1,5 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'dart:math' as math;
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../data/archetype_texts.dart';
 import '../../../models/energie_profile.dart';
@@ -154,7 +154,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         ),
       ),
       body: AnimatedBuilder(
-        animation: Listenable.merge([_bgCtrl, _mandalaCtrl]),
+        animation: _bgCtrl,
         builder: (context, child) {
           return Stack(
             children: [
@@ -223,61 +223,22 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
     );
   }
 
-  /// Animierter Mandala-Header (200px hoch)
-  Widget _buildMandalaHeader() {
-    const primaryColor = Color(0xFFA855F7);
-
-    return SizedBox(
-      height: 200,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          // Hintergrund-Gradient
-          Container(
-            decoration: WBBoxDecoration(
-              world: WBWorld.energie,
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  primaryColor.withValues(alpha: 0.25),
-                  const Color(0xFF070608).withValues(alpha: 0.0),
-                ],
-              ),
-            ),
-          ),
-          // Rotierendes Mandala
-          CustomPaint(
-            size: const Size(180, 180),
-            painter: _MandalaPainter(
-              rotation: _mandalaCtrl.value * 2 * math.pi,
-              color: primaryColor,
-            ),
-          ),
-          // Inneres Glow
-          Container(
+  /// Messingrad mit zwölf Blättern, dreht sich langsam.
+  Widget _buildMandalaHeader() => SizedBox(
+        height: 200,
+        child: WBBrassWheel(
+          turn: _mandalaCtrl,
+          petals: true,
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          centre: Container(
             width: 64,
             height: 64,
-            decoration: WBBoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(
-                colors: [
-                  primaryColor.withValues(alpha: 0.5),
-                  primaryColor.withValues(alpha: 0.0),
-                ],
-              ),
-            ),
+            alignment: Alignment.center,
+            decoration: const WBCoinDecoration(Color(0xFF7A4FB5)),
+            child: const Text('🎭', style: TextStyle(fontSize: 28)),
           ),
-          // Archetyp-Icon in der Mitte
-          if (_primaryArchetype != null)
-            Text(
-              '🎭',
-              style: const TextStyle(fontSize: 28),
-            ),
-        ],
-      ),
-    );
-  }
+        ),
+      );
 
   Widget _buildNoProfileView() => ListView(
         padding: const EdgeInsets.all(20),
@@ -370,19 +331,8 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         children: [
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFFA855F7), Color(0xFF4A148C)],
-              ),
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFFA855F7).withValues(alpha: 0.4),
-                  blurRadius: 12,
-                ),
-              ],
-            ),
-            child: const Icon(Icons.person, color: Colors.white, size: 28),
+            decoration: WBCoinDecoration(Color(0xFFA855F7)),
+            child: const Icon(Icons.person, color: WBCoinDecoration.ink, size: 28),
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -541,26 +491,12 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                       Container(
                         width: 40,
                         height: 40,
-                        decoration: BoxDecoration(
-                          gradient: RadialGradient(
-                            colors: [
-                              archetypeColor.withValues(alpha: 0.8),
-                              archetypeColor.withValues(alpha: 0.4),
-                            ],
-                          ),
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: archetypeColor.withValues(alpha: 0.35),
-                              blurRadius: 8,
-                            ),
-                          ],
-                        ),
+                        decoration: WBCoinDecoration(archetypeColor),
                         child: Center(
                           child: Text(
                             '${entry.key}',
                             style: const TextStyle(
-                              color: Colors.white,
+                              color: WBCoinDecoration.ink,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -1093,54 +1029,6 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
 }
 
 // ─── Mandala CustomPainter ────────────────────────────────────────────────────
-
-class _MandalaPainter extends CustomPainter {
-  final double rotation;
-  final Color color;
-  _MandalaPainter({required this.rotation, required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final paint = Paint()
-      ..color = color.withValues(alpha: 0.3)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.0;
-
-    canvas.save();
-    canvas.translate(center.dx, center.dy);
-    canvas.rotate(rotation);
-
-    for (int i = 0; i < 12; i++) {
-      final angle = i * math.pi / 6;
-      canvas.save();
-      canvas.rotate(angle);
-      canvas.drawOval(
-        Rect.fromCenter(
-          center: Offset(0, -size.width * 0.2),
-          width: size.width * 0.15,
-          height: size.width * 0.3,
-        ),
-        paint..color = color.withValues(alpha: 0.3),
-      );
-      canvas.restore();
-    }
-    // Innere Kreise
-    for (int r = 1; r <= 3; r++) {
-      final alpha = math.max(0.02, 0.15 - r * 0.03);
-      canvas.drawCircle(
-        Offset.zero,
-        size.width * 0.1 * r,
-        paint..color = color.withValues(alpha: alpha),
-      );
-    }
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_MandalaPainter old) =>
-      old.rotation != rotation || old.color != color;
-}
 
 // ─── Cinematic Orb Widget ─────────────────────────────────────────────────────
 

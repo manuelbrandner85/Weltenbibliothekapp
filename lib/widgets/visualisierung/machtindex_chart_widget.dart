@@ -4,6 +4,7 @@
 /// Zeigt Machtindex-Analysen mit Charts und Statistiken
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -371,15 +372,12 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
                 Container(
                   width: 40,
                   height: 40,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: _getKategorieColor(eintrag.kategorie),
-                  ),
+                  decoration: WBCoinDecoration(Color(0xFF8A6A2E)),
                   child: Center(
                     child: Text(
                       '${index + 1}',
                       style: const TextStyle(
-                        color: Colors.white,
+                        color: WBCoinDecoration.ink,
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
                       ),
@@ -483,15 +481,12 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
               Container(
                 width: 50,
                 height: 50,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: _getKategorieColor(eintrag.kategorie),
-                ),
+                decoration: WBCoinDecoration(Color(0xFF8A6A2E)),
                 child: Center(
                   child: Text(
                     eintrag.index.toStringAsFixed(0),
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: WBCoinDecoration.ink,
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                     ),

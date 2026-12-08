@@ -10,6 +10,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
@@ -606,7 +607,8 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
                   child: LayoutBuilder(
                     builder: (_, box) {
                       _graphSize = box.biggest;
-                      return CustomPaint(
+                      return WBBoard.slate(
+                          child: CustomPaint(
                         size: box.biggest,
                         painter: _BodyGraphPainter(
                           defined: _hd!.definedCenters,
@@ -616,7 +618,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
                           gold: _gold,
                           accent: _accent,
                         ),
-                      );
+                      ));
                     },
                   ),
                 ),
@@ -790,26 +792,7 @@ class _BodyGraphPainter extends CustomPainter {
       } else {
         path.lineTo(p2.dx, p2.dy);
       }
-      // Leuchten auf aktiven Kanälen.
-      if (active) {
-        canvas.drawPath(
-          path,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..color = gold.withValues(alpha: 0.4 * reveal)
-            ..strokeWidth = 8
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
-        );
-      }
-      canvas.drawPath(
-        path,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..color = active
-              ? gold.withValues(alpha: 0.95 * reveal)
-              : Colors.white.withValues(alpha: 0.2 * reveal)
-          ..strokeWidth = active ? 3.0 : 1.0,
-      );
+      craftRod(canvas, path, active ? 7 * reveal : 2.5, bright: active);
     }
 
     // v95 Gate-Dots: kleine Punkte fuer aktive Gates pro Center.
@@ -821,29 +804,15 @@ class _BodyGraphPainter extends CustomPainter {
       final centerPos = positions[centerKey]!;
       final radius = (sizes[centerKey] ?? 50) / 2 + 10;
       for (int i = 0; i < active.length; i++) {
-        final angle = (2 * math.pi * i / active.length) - math.pi / 2;
+        final angle = 2 * math.pi * (i + 0.5) / active.length - math.pi / 2;
         final dotPos = Offset(
           centerPos.dx + math.cos(angle) * radius,
           centerPos.dy + math.sin(angle) * radius,
         );
-        canvas.drawCircle(
-          dotPos,
-          3.2,
-          Paint()
-            ..color = gold.withValues(alpha: reveal)
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.5),
-        );
-        // Kleine Gate-Nummer
-        final tp = TextPainter(
-          text: TextSpan(
-              text: '${active[i]}',
-              style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.95 * reveal),
-                  fontSize: 7,
-                  fontWeight: FontWeight.w800)),
-          textDirection: TextDirection.ltr,
-        )..layout();
-        tp.paint(canvas, dotPos.translate(-tp.width / 2, -tp.height / 2));
+        craftText(canvas, '${active[i]}', dotPos,
+            size: 11,
+            color: const Color(0xFFF1DCA8).withValues(alpha: reveal),
+            shadow: true);
       }
     }
 
@@ -868,67 +837,27 @@ class _BodyGraphPainter extends CustomPainter {
       final isDefined = defined.contains(key);
       final color = _centerColors[key] ?? Colors.white;
 
-      _drawCenter(canvas, pos, s, key, isDefined, color);
-
-      // Label
-      final tp = TextPainter(
-        text: TextSpan(
-          text: _centerLabels[key] ?? key,
-          style: TextStyle(
-            color: Colors.white.withValues(alpha: 0.9 * reveal),
-            fontSize: 9,
-            fontWeight: FontWeight.w600,
-            shadows: [Shadow(color: Colors.black, blurRadius: 2)],
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      tp.paint(canvas, Offset(pos.dx - tp.width / 2, pos.dy - tp.height / 2));
-    }
-  }
-
-  void _drawCenter(Canvas canvas, Offset pos, double s, String key,
-      bool isDefined, Color color) {
-    final fillPaint = Paint()
-      ..style = PaintingStyle.fill
-      ..color = isDefined
-          ? color.withValues(alpha: 0.7 * reveal)
-          : Colors.black.withValues(alpha: 0.4 * reveal);
-    final strokePaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = isDefined ? 2 : 1.5
-      ..color = color.withValues(alpha: reveal);
-    final glowPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 6
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6)
-      ..color = color.withValues(alpha: (isDefined ? 0.4 : 0.15) * reveal);
-
-    // Form je nach Center
-    if (key == 'head' || key == 'ajna') {
-      // Dreieck nach oben
-      final path = _triangle(pos, s, up: true);
-      canvas.drawPath(path, glowPaint);
-      canvas.drawPath(path, fillPaint);
-      canvas.drawPath(path, strokePaint);
-    } else if (key == 'heart' || key == 'spleen' || key == 'solar_plexus') {
-      // Dreieck nach unten
-      final path = _triangle(pos, s, up: false);
-      canvas.drawPath(path, glowPaint);
-      canvas.drawPath(path, fillPaint);
-      canvas.drawPath(path, strokePaint);
-    } else if (key == 'g') {
-      // Raute
-      final path = _diamond(pos, s);
-      canvas.drawPath(path, glowPaint);
-      canvas.drawPath(path, fillPaint);
-      canvas.drawPath(path, strokePaint);
-    } else {
-      // Quadrat (throat, sacral, root)
-      final rect = Rect.fromCenter(center: pos, width: s, height: s * 0.65);
-      canvas.drawRect(rect, glowPaint);
-      canvas.drawRect(rect, fillPaint);
-      canvas.drawRect(rect, strokePaint);
+      final up = key == 'head' || key == 'ajna';
+      final down = key == 'heart' || key == 'spleen' || key == 'solar_plexus';
+      craftPlate(
+        canvas,
+        up || down
+            ? _triangle(pos, s, up: up)
+            : key == 'g'
+                ? _diamond(pos, s)
+                : (Path()
+                  ..addRect(
+                      Rect.fromCenter(center: pos, width: s, height: s * 0.65))),
+        isDefined ? color : null,
+      );
+      craftText(
+        canvas,
+        _centerLabels[key] ?? key,
+        pos + Offset(0, up ? 9 : (down ? -9 : 0)),
+        size: 11,
+        color: Colors.white.withValues(alpha: reveal),
+        shadow: true,
+      );
     }
   }
 

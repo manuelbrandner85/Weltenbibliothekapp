@@ -12,6 +12,7 @@
 // Quellen (unveraendert): Wikidata P361/P463/P108/P39/P127/P749/P159,
 //   LittleSis, DBpedia. Hard cap: 50 Nodes.
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -1042,12 +1043,8 @@ class _ListCard extends StatelessWidget {
                 Container(
                   width: 30,
                   height: 30,
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.15),
-                    shape: BoxShape.circle,
-                    border: Border.all(color: color, width: 1.2),
-                  ),
-                  child: Icon(Icons.hub, color: color, size: 14),
+                  decoration: WBCoinDecoration(color),
+                  child: Icon(Icons.hub, color: WBCoinDecoration.ink, size: 14),
                 ),
                 const Spacer(),
                 if (degree > 0)
@@ -1131,11 +1128,8 @@ class _GroupedListTile extends StatelessWidget {
             Container(
               width: 28,
               height: 28,
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.15),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(Icons.hub, color: color, size: 13),
+              decoration: WBCoinDecoration(color),
+              child: Icon(Icons.hub, color: WBCoinDecoration.ink, size: 13),
             ),
             const SizedBox(width: 10),
             Expanded(
@@ -1602,12 +1596,8 @@ class _NodeDetailSheet extends StatelessWidget {
               Container(
                 width: 42,
                 height: 42,
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
-                  border: Border.all(color: color, width: 1.5),
-                ),
-                child: Icon(Icons.hub, color: color, size: 20),
+                decoration: WBCoinDecoration(color),
+                child: Icon(Icons.hub, color: WBCoinDecoration.ink, size: 20),
               ),
               const SizedBox(width: 12),
               Expanded(

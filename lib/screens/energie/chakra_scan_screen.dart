@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -751,6 +752,21 @@ class _ChakraWheel extends StatelessWidget {
         height: 220,
         child: CustomPaint(
           painter: _WheelPainter(scores: scores, pulse: pulseCtrl.value),
+          child: Stack(
+            children: [
+              for (var i = 0; i < scores.length; i++)
+                Positioned.fromRect(
+                  rect: Rect.fromCircle(
+                    center: _WheelPainter.end(scores, i, const Size(220, 220),
+                        pulseCtrl.value),
+                    radius: 14,
+                  ),
+                  child: WBGem(
+                      WBStone.chakraNamed(scores[i].chakra['name'] as String),
+                      size: 28),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -763,38 +779,24 @@ class _WheelPainter extends CustomPainter {
 
   const _WheelPainter({required this.scores, required this.pulse});
 
+  static Offset end(List<_ChakraScore> scores, int i, Size size, double pulse) =>
+      size.center(Offset.zero) +
+      Offset.fromDirection(
+        i / scores.length * 2 * math.pi - math.pi / 2,
+        (size.width / 2 - 14) * scores[i].score * (0.95 + pulse * 0.05),
+      );
+
   @override
   void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final maxR = size.width / 2 - 10;
-
+    final c = size.center(Offset.zero);
+    final arms = Path();
     for (int i = 0; i < scores.length; i++) {
-      final s = scores[i];
-      final color = s.chakra['color'] as Color;
-      final angle = (i / scores.length) * 2 * math.pi - math.pi / 2;
-      final r = maxR * s.score * (0.95 + pulse * 0.05);
-      final x = center.dx + r * math.cos(angle);
-      final y = center.dy + r * math.sin(angle);
-
-      // Linie
-      final paint = Paint()
-        ..color = color.withValues(alpha: 0.5)
-        ..strokeWidth = 2
-        ..style = PaintingStyle.stroke;
-      canvas.drawLine(center, Offset(x, y), paint);
-
-      // Dot
-      final dotPaint = Paint()
-        ..color = color
-        ..style = PaintingStyle.fill;
-      canvas.drawCircle(Offset(x, y), 8, dotPaint);
-      canvas.drawCircle(
-          Offset(x, y),
-          4,
-          Paint()
-            ..color = Colors.white
-            ..style = PaintingStyle.fill);
+      final to = end(scores, i, size, pulse);
+      arms
+        ..moveTo(c.dx, c.dy)
+        ..lineTo(to.dx, to.dy);
     }
+    craftRod(canvas, arms, 4);
   }
 
   @override

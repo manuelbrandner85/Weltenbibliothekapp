@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 // OpenClaw v2.0
@@ -338,21 +339,11 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
                   child: Container(
                     width: 120,
                     height: 120,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.2),
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.3),
-                          blurRadius: 20,
-                          spreadRadius: 5,
-                        ),
-                      ],
-                    ),
+                    decoration: WBCoinDecoration(Color(0xFF8A6A2E)),
                     child: Icon(
                       page.icon,
                       size: 60,
-                      color: Colors.white,
+                      color: WBCoinDecoration.ink,
                     ),
                   ),
                 ),

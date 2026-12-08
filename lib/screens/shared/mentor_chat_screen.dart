@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
@@ -669,20 +670,8 @@ class _MentorChatScreenState extends State<MentorChatScreen>
             Container(
               width: 40,
               height: 40,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  colors: [
-                    _primaryColor.withValues(alpha: 0.3),
-                    _primaryColor.withValues(alpha: 0.1),
-                  ],
-                ),
-                border: Border.all(
-                  color: _primaryColor.withValues(alpha: 0.5),
-                  width: 1.5,
-                ),
-              ),
-              child: Icon(_mentorIcon, color: _primaryColor, size: 22),
+              decoration: WBCoinDecoration(_primaryColor),
+              child: Icon(_mentorIcon, color: WBCoinDecoration.ink, size: 22),
             ),
             const SizedBox(width: 12),
             Column(
@@ -885,15 +874,8 @@ class _MentorChatScreenState extends State<MentorChatScreen>
             Container(
               width: 80,
               height: 80,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: _primaryColor.withValues(alpha: 0.1),
-                border: Border.all(
-                  color: _primaryColor.withValues(alpha: 0.3),
-                  width: 2,
-                ),
-              ),
-              child: Icon(_mentorIcon, color: _primaryColor, size: 40),
+              decoration: WBCoinDecoration(_primaryColor),
+              child: Icon(_mentorIcon, color: WBCoinDecoration.ink, size: 40),
             ),
             const SizedBox(height: 20),
             Text(

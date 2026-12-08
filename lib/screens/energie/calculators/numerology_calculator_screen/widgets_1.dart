@@ -674,22 +674,12 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               Container(
                 width: 64,
                 height: 64,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      accent.withValues(alpha: 0.6),
-                      accent.withValues(alpha: 0.15),
-                    ],
-                  ),
-                  border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.6), width: 1.2),
-                ),
+                decoration: WBCoinDecoration(accent),
                 alignment: Alignment.center,
                 child: Text(
                   iconLabel,
                   style: const TextStyle(
-                      color: Colors.white,
+                      color: WBCoinDecoration.ink,
                       fontSize: 20,
                       fontWeight: FontWeight.w900),
                 ),
@@ -943,15 +933,11 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
     return Container(
       width: 36,
       height: 36,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: outline ? Colors.transparent : c.withValues(alpha: 0.25),
-        border: Border.all(color: c, width: outline ? 1.6 : 1),
-      ),
+      decoration: WBCoinDecoration(c),
       alignment: Alignment.center,
       child: Text(
         '$n',
-        style: TextStyle(color: c, fontWeight: FontWeight.w900, fontSize: 14),
+        style: TextStyle(color: WBCoinDecoration.ink, fontWeight: FontWeight.w900, fontSize: 14),
       ),
     );
   }

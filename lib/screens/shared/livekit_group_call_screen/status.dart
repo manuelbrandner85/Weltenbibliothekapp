@@ -31,15 +31,8 @@ class _StatusView extends StatelessWidget {
             Container(
               width: 88,
               height: 88,
-              decoration: BoxDecoration(
-                color: accent.withValues(alpha: 0.08),
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: accent.withValues(alpha: 0.25),
-                  width: 1.5,
-                ),
-              ),
-              child: Icon(icon, color: accent, size: 40),
+              decoration: WBCoinDecoration(accent),
+              child: Icon(icon, color: WBCoinDecoration.ink, size: 40),
             ),
             const SizedBox(height: 24),
             Text(

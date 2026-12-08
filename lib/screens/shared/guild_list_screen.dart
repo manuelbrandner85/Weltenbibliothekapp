@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
@@ -471,20 +472,10 @@ class _GuildCard extends StatelessWidget {
               Container(
                 width: 52,
                 height: 52,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      emblemColor.withOpacity(0.6),
-                      emblemColor.withOpacity(0.2),
-                    ],
-                  ),
-                  border:
-                      Border.all(color: emblemColor.withOpacity(0.7), width: 2),
-                ),
+                decoration: WBCoinDecoration(Color(0xFF8A6A2E)),
                 child: Icon(
                   _emblemIcon(emblemIcon),
-                  color: Colors.white,
+                  color: WBCoinDecoration.ink,
                   size: 26,
                 ),
               ),

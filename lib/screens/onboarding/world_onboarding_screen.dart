@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -282,21 +283,12 @@ class _WorldOnboardingScreenState extends State<WorldOnboardingScreen>
             builder: (_, __) => Container(
               width: 140,
               height: 140,
-              decoration: WBBoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    widget.accent.withValues(alpha: 0.4 + _glow.value * 0.2),
-                    widget.accent.withValues(alpha: 0.1),
-                    Colors.transparent,
-                  ],
-                ),
-              ),
+              decoration: WBCoinDecoration(widget.accent),
               child: Center(
                 child: Icon(
                   slide.icon,
                   size: 64,
-                  color: widget.accentLight,
+                  color: WBCoinDecoration.ink,
                 ),
               ),
             ),

@@ -1,6 +1,7 @@
 // Tarot spreads with all 78 cards. Every reading is saved by itself; the card
 // of the day is the one of the Spirit start page. The AI reading is an extra.
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_oracle_clip.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
@@ -668,17 +669,10 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                     builder: (_, __) => Container(
                       width: 60,
                       height: 60,
-                      decoration: WBBoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: RadialGradient(colors: [
-                          _primary.withValues(
-                              alpha: 0.5 + 0.3 * _glowCtrl.value),
-                          Colors.transparent,
-                        ]),
-                      ),
+                      decoration: WBCoinDecoration(_primary),
                       child: const Center(
                           child:
-                              Icon(Icons.auto_awesome, color: _gold, size: 28)),
+                              Icon(Icons.auto_awesome, color: WBCoinDecoration.ink, size: 28)),
                     ),
                   ),
                   const SizedBox(height: 10),

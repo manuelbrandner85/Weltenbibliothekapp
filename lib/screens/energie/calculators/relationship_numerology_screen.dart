@@ -1,6 +1,7 @@
 // Beziehungs-Numerologie: Lebenszahl, Seelenzahl und Ausdruckszahl von zwei
 // Menschen, je mit einer Frage an beide.
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -357,14 +358,10 @@ class _RelationshipNumerologyScreenState
           width: 38,
           height: 38,
           alignment: Alignment.center,
-          decoration: WBBoxDecoration(
-            shape: BoxShape.circle,
-            gradient: RadialGradient(
-                colors: [_accent, _accent.withValues(alpha: 0.4)]),
-          ),
+          decoration: WBCoinDecoration(_accent),
           child: Text('$n',
               style: const TextStyle(
-                  color: Colors.white,
+                  color: WBCoinDecoration.ink,
                   fontSize: 16,
                   fontWeight: FontWeight.bold)),
         ),

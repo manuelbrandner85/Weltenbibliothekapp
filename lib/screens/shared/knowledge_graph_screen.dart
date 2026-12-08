@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -773,14 +774,7 @@ class _NodeListTile extends StatelessWidget {
         leading: Container(
           width: 44,
           height: 44,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: node.color.withValues(alpha: 0.2),
-            border: Border.all(
-              color: node.color.withValues(alpha: 0.5),
-              width: 1.5,
-            ),
-          ),
+          decoration: WBCoinDecoration(node.color),
           child: Center(
             child: WBEmojiIcon(node.iconEmoji, size: 20),
           ),

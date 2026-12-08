@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -566,14 +567,8 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
                 Container(
                   width: 44,
                   height: 44,
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: read ? 0.08 : 0.15),
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: color.withValues(alpha: read ? 0.15 : 0.3),
-                    ),
-                  ),
-                  child: Icon(icon, color: color, size: 20),
+                  decoration: WBCoinDecoration(color),
+                  child: Icon(icon, color: WBCoinDecoration.ink, size: 20),
                 ),
                 const SizedBox(width: 12),
                 Expanded(

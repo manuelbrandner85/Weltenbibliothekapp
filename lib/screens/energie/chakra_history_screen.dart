@@ -2,6 +2,7 @@
 // 'chakra_scans_v1' und zeigt Liste + Trend-Chart + Vergleichs-Modus.
 // Bereich E2 -- erweitert chakra_scan_screen.dart.
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 
@@ -329,14 +330,17 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
           const SizedBox(height: 12),
           SizedBox(
             height: 160,
-            child: CustomPaint(
+            child: WBBoard.paper(
+                child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: CustomPaint(
               size: Size.infinite,
               painter: _TrendChartPainter(
                 scans: _scans.take(20).toList().reversed.toList(),
                 chakraOrder: _chakraOrder,
                 colors: _chakraColors,
               ),
-            ),
+            ))),
           ),
           const SizedBox(height: 8),
           Wrap(
@@ -585,7 +589,7 @@ class _TrendChartPainter extends CustomPainter {
       final tp = TextPainter(
         text: const TextSpan(
           text: 'Mindestens 2 Scans nötig.',
-          style: TextStyle(color: Colors.white38, fontSize: 12),
+          style: TextStyle(color: wbInk, fontSize: 14),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
@@ -595,7 +599,7 @@ class _TrendChartPainter extends CustomPainter {
     }
     // Grid
     final gridPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.08)
+      ..color = wbInk.withValues(alpha: 0.2)
       ..strokeWidth = 0.6;
     for (int i = 0; i <= 4; i++) {
       final y = size.height * i / 4;
@@ -605,10 +609,6 @@ class _TrendChartPainter extends CustomPainter {
     final dx = scans.length > 1 ? size.width / (scans.length - 1) : 0.0;
     for (final c in chakraOrder) {
       final color = colors[c] ?? Colors.white;
-      final paint = Paint()
-        ..color = color.withValues(alpha: 0.9)
-        ..strokeWidth = 1.8
-        ..style = PaintingStyle.stroke;
       final path = Path();
       for (int i = 0; i < scans.length; i++) {
         final v = scans[i].scores[c] ?? 0.5;
@@ -619,14 +619,8 @@ class _TrendChartPainter extends CustomPainter {
         } else {
           path.lineTo(x, y);
         }
-        // Dot
-        canvas.drawCircle(
-          Offset(x, y),
-          1.8,
-          Paint()..color = color,
-        );
       }
-      canvas.drawPath(path, paint);
+      craftInk(canvas, path, color, 2.6);
     }
   }
 

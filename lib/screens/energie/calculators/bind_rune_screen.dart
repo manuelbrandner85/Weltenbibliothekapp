@@ -3,6 +3,7 @@
 // Rune zentral ueberlagert (gleicher Stav-Punkt), ohne komplexe Linien-
 // Union-Algorithmen.
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'dart:convert';
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -363,6 +364,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
           : Stack(
               alignment: Alignment.center,
               children: [
+                const Positioned.fill(child: WBBoard.slate()),
                 CustomPaint(
                   size: Size.infinite,
                   painter: _BindRunePainter(selected: selected),
@@ -532,8 +534,6 @@ class _BindRunePainter extends CustomPainter {
   final List<_BindRune> selected;
   _BindRunePainter({required this.selected});
 
-  static const _gold = Color(0xFFC9A84C);
-
   @override
   void paint(Canvas canvas, Size size) {
     final centerX = size.width / 2;
@@ -541,17 +541,13 @@ class _BindRunePainter extends CustomPainter {
     final bottomY = size.height * 0.72;
 
     // Stav (Mittellinie)
-    final stavPaint = Paint()
-      ..color = _gold.withValues(alpha: 0.85)
-      ..strokeWidth = 3.5
-      ..strokeCap = StrokeCap.round;
-    final stavGlow = Paint()
-      ..color = _gold.withValues(alpha: 0.35)
-      ..strokeWidth = 12
-      ..strokeCap = StrokeCap.round
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
-    canvas.drawLine(Offset(centerX, topY), Offset(centerX, bottomY), stavGlow);
-    canvas.drawLine(Offset(centerX, topY), Offset(centerX, bottomY), stavPaint);
+    craftRod(
+      canvas,
+      Path()
+        ..moveTo(centerX, topY)
+        ..lineTo(centerX, bottomY),
+      7,
+    );
 
     // Runen ueberlagert auf dem Stav -- groesster TextPainter, semi-trans.
     for (int i = 0; i < selected.length; i++) {
@@ -566,11 +562,13 @@ class _BindRunePainter extends CustomPainter {
           style: TextStyle(
             fontFamily: kWBSymbolFamily,
             fontSize: 130,
-            color: Colors.white.withValues(alpha: opacity.clamp(0.3, 1.0)),
+            color: Color.lerp(const Color(0xFF8A6A34), const Color(0xFFE2C383),
+                opacity.clamp(0.3, 1.0)),
             fontWeight: FontWeight.w700,
-            shadows: [
-              Shadow(color: _gold.withValues(alpha: 0.7), blurRadius: 18),
-              Shadow(color: _gold.withValues(alpha: 0.35), blurRadius: 40),
+            shadows: const [
+              Shadow(color: Color(0xFF4A3614), offset: Offset(1, 1.5)),
+              Shadow(
+                  color: Color(0xE6000000), offset: Offset(2, 4), blurRadius: 5),
             ],
           ),
         ),

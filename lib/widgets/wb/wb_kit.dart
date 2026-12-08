@@ -6,6 +6,7 @@
 // and the world palette, so a screen only says WHICH world it belongs to,
 // never which hex color to use.
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -155,15 +156,11 @@ class WBToolTile extends StatelessWidget {
             width: badge,
             height: badge,
             alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: color.withValues(alpha: 0.18),
-              border: Border.all(color: color.withValues(alpha: 0.45)),
-            ),
+            decoration: WBCoinDecoration(color),
             child: emoji != null
                 ? WBEmojiIcon(emoji!, size: badge * 0.48)
                 : Icon(icon ?? Icons.auto_awesome,
-                    color: color, size: badge * 0.5),
+                    color: WBCoinDecoration.ink, size: badge * 0.5),
           ),
           const SizedBox(width: WBSpace.md),
           Expanded(

@@ -1,4 +1,5 @@
 // Daily check-in for five areas of life (1 to 10) with course over 30 days.
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -457,13 +458,15 @@ class _TransformationJourneyScreenState
               aspectRatio: 1.8,
               child: AnimatedBuilder(
                 animation: _drawCtrl,
-                builder: (_, __) => CustomPaint(
+                builder: (_, __) => WBBoard.paper(
+                    child: CustomPaint(
+                  size: Size.infinite,
                   painter: _TransformChartPainter(
                     snaps: _snaps.take(30).toList().reversed.toList(),
                     dims: _dims,
                     reveal: _drawCtrl.value,
                   ),
-                ),
+                )),
               ),
             ),
             const SizedBox(height: 8),
@@ -609,7 +612,7 @@ class _TransformChartPainter extends CustomPainter {
 
     // Achsen
     final axisColor = Paint()
-      ..color = Colors.white.withValues(alpha: 0.15)
+      ..color = wbInk.withValues(alpha: 0.6)
       ..strokeWidth = 1;
     canvas.drawLine(Offset(padX, padY + plotH),
         Offset(padX + plotW, padY + plotH), axisColor);
@@ -617,13 +620,12 @@ class _TransformChartPainter extends CustomPainter {
     canvas.drawLine(
         Offset(padX, padY + plotH / 2),
         Offset(padX + plotW, padY + plotH / 2),
-        Paint()..color = Colors.white.withValues(alpha: 0.07));
+        Paint()..color = wbInk.withValues(alpha: 0.2));
 
     final maxVisible = (snaps.length * reveal).ceil().clamp(2, snaps.length);
 
     for (final d in dims) {
       final path = Path();
-      final glowPath = Path();
       for (int i = 0; i < maxVisible; i++) {
         final v = snaps[i].values[d.code]?.toDouble() ?? 5;
         final x = padX +
@@ -631,25 +633,11 @@ class _TransformChartPainter extends CustomPainter {
         final y = padY + plotH - ((v - 1) / 9) * plotH;
         if (i == 0) {
           path.moveTo(x, y);
-          glowPath.moveTo(x, y);
         } else {
           path.lineTo(x, y);
-          glowPath.lineTo(x, y);
         }
       }
-      canvas.drawPath(
-          glowPath,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 5
-            ..color = d.color.withValues(alpha: 0.3)
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4));
-      canvas.drawPath(
-          path,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1.8
-            ..color = d.color);
+      craftInk(canvas, path, d.color, 2.6);
     }
   }
 

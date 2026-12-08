@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -1817,12 +1818,11 @@ class _RitualDetailSheet extends StatelessWidget {
                             Container(
                               width: 26,
                               height: 26,
-                              decoration: const BoxDecoration(
-                                  color: _kAmber, shape: BoxShape.circle),
+                              decoration: const WBCoinDecoration(Color(0xFF7A4FB5)),
                               alignment: Alignment.center,
                               child: Text('${i + 1}',
                                   style: const TextStyle(
-                                      color: Colors.black,
+                                      color: WBCoinDecoration.ink,
                                       fontSize: 14,
                                       fontWeight: FontWeight.bold)),
                             ),

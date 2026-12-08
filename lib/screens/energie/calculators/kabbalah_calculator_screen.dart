@@ -1,4 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/sephira_texts.dart';
@@ -20,7 +21,6 @@ class KabbalahCalculatorScreen extends StatefulWidget {
 
 class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
     with TickerProviderStateMixin {
-  late final AnimationController _treeCtrl;
   late final TabController _tabCtrl;
 
   int? _selectedSephira; // null = keiner ausgewählt
@@ -31,10 +31,6 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
   @override
   void initState() {
     super.initState();
-    _treeCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 4),
-    )..repeat(reverse: true);
 
     _tabCtrl = TabController(length: 4, vsync: this);
     _load();
@@ -51,7 +47,6 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
 
   @override
   void dispose() {
-    _treeCtrl.dispose();
     _tabCtrl.dispose();
     super.dispose();
   }
@@ -216,39 +211,42 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
 
   // ── Tab 1: Interaktiver Lebensbaum ───────────────────────────────────────
 
+  Widget _stone(int i, Size size, double width) {
+    final at = _TreeOfLifePainter.sephirothPos[i];
+    return Positioned(
+      left: at.dx * size.width - width / 2,
+      top: at.dy * size.height - width / 2,
+      child: WBGem(WBStone.values[i], size: width),
+    );
+  }
+
   Widget _buildTreeTab() {
     return Column(
       children: [
         // Tree of Life Canvas
         Expanded(
           flex: 3,
-          child: Container(
-            margin: const EdgeInsets.all(16),
-            decoration: WBBoxDecoration(
-              world: WBWorld.energie,
-              color: Colors.white.withValues(alpha: 0.04),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: const Color(0xFF00BCD4).withValues(alpha: 0.15),
-              ),
-            ),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final size = Size(constraints.maxWidth, constraints.maxHeight);
-                return GestureDetector(
-                  onTapDown: (d) => _onTreeTap(d, size),
-                  child: AnimatedBuilder(
-                    animation: _treeCtrl,
-                    builder: (context, child) => CustomPaint(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: WBBoard.slate(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final size = constraints.biggest;
+                  return GestureDetector(
+                    onTapDown: (d) => _onTreeTap(d, size),
+                    child: CustomPaint(
                       size: size,
-                      painter: _TreeOfLifePainter(
-                        animValue: _treeCtrl.value,
-                        selectedSephira: _selectedSephira,
+                      painter: _TreeOfLifePainter(_selectedSephira),
+                      child: Stack(
+                        children: [
+                          for (var i = 0; i < 10; i++)
+                            _stone(i, size, _selectedSephira == i ? 46.0 : 34.0),
+                        ],
                       ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
           ),
         ),
@@ -297,16 +295,12 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
               Container(
                 width: 44,
                 height: 44,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: color.withValues(alpha: 0.2),
-                  border: Border.all(color: color.withValues(alpha: 0.6)),
-                ),
+                decoration: WBCoinDecoration(color),
                 child: Center(
                   child: Text(
                     '${index + 1}',
                     style: TextStyle(
-                      color: color,
+                      color: WBCoinDecoration.ink,
                       fontWeight: FontWeight.bold,
                       fontSize: 16,
                     ),
@@ -398,16 +392,12 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                   Container(
                     width: 44,
                     height: 44,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: color.withValues(alpha: 0.2),
-                      border: Border.all(color: color.withValues(alpha: 0.6)),
-                    ),
+                    decoration: WBCoinDecoration(color),
                     child: Center(
                       child: Text(
                         '${i + 1}',
                         style: TextStyle(
-                          color: color,
+                          color: WBCoinDecoration.ink,
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
                         ),
@@ -552,17 +542,12 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
               Container(
                 width: 40,
                 height: 40,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: const Color(0xFFC79AFF).withValues(alpha: 0.1),
-                  border: Border.all(
-                      color: const Color(0xFFC79AFF).withValues(alpha: 0.3)),
-                ),
+                decoration: WBCoinDecoration(Color(0xFFC79AFF)),
                 child: Center(
                   child: Text(
                     '${i + 11}',
                     style: const TextStyle(
-                      color: Color(0xFFC79AFF),
+                      color: WBCoinDecoration.ink,
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
@@ -624,10 +609,9 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
 // ── Tree of Life Painter ─────────────────────────────────────────────────────
 
 class _TreeOfLifePainter extends CustomPainter {
-  final double animValue;
   final int? selectedSephira;
 
-  _TreeOfLifePainter({required this.animValue, required this.selectedSephira});
+  const _TreeOfLifePainter(this.selectedSephira);
 
   // 10 Sephiroth Positionen (normalisiert 0-1)
   static const sephirothPos = [
@@ -641,19 +625,6 @@ class _TreeOfLifePainter extends CustomPainter {
     Offset(0.25, 0.64), // 8 Hod
     Offset(0.5, 0.75), // 9 Yesod
     Offset(0.5, 0.90), // 10 Malkuth
-  ];
-
-  static const _sephirothColors = [
-    Color(0xFFFFFFFF), // Kether
-    Color(0xFFB0BEC5), // Chokmah
-    Color(0xFF424242), // Binah
-    Color(0xFF42A5F5), // Chesed
-    Color(0xFFEF5350), // Geburah
-    Color(0xFFFFEE58), // Tiphareth
-    Color(0xFF66BB6A), // Netzach
-    Color(0xFFFF7043), // Hod
-    Color(0xFF7E57C2), // Yesod
-    Color(0xFF795548), // Malkuth
   ];
 
   // 22 Pfade
@@ -684,82 +655,30 @@ class _TreeOfLifePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // Pfade zeichnen (zuerst)
-    for (final path in _paths) {
-      final start = Offset(
-        sephirothPos[path[0]].dx * size.width,
-        sephirothPos[path[0]].dy * size.height,
-      );
-      final end = Offset(
-        sephirothPos[path[1]].dx * size.width,
-        sephirothPos[path[1]].dy * size.height,
-      );
-
-      final pathPaint = Paint()
-        ..color = Colors.white.withValues(alpha: 0.18 + animValue * 0.08)
-        ..strokeWidth = 1.0
-        ..style = PaintingStyle.stroke;
-      canvas.drawLine(start, end, pathPaint);
+    Offset at(int i) => Offset(sephirothPos[i].dx * size.width,
+        sephirothPos[i].dy * size.height);
+    final rods = Path(), chosen = Path();
+    for (final p in _paths) {
+      (p.contains(selectedSephira) ? chosen : rods)
+        ..moveTo(at(p[0]).dx, at(p[0]).dy)
+        ..lineTo(at(p[1]).dx, at(p[1]).dy);
     }
-
-    // Sephiroth zeichnen
-    for (int i = 0; i < 10; i++) {
-      final pos = Offset(
-        sephirothPos[i].dx * size.width,
-        sephirothPos[i].dy * size.height,
-      );
-      final color = _sephirothColors[i];
-      final isSelected = selectedSephira == i;
-      final radius = isSelected ? 20.0 : 14.0;
-
-      // Glow
-      final glowPaint = Paint()
-        ..color = color.withValues(
-            alpha: (0.25 + animValue * 0.2) * (isSelected ? 2.0 : 1.0))
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10);
-      canvas.drawCircle(pos, radius + 8, glowPaint);
-
-      // Fill
-      canvas.drawCircle(
-        pos,
-        radius,
-        Paint()..color = color.withValues(alpha: 0.85),
-      );
-
-      // Border
-      canvas.drawCircle(
-        pos,
-        radius,
-        Paint()
-          ..color = Colors.white.withValues(alpha: 0.6)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = isSelected ? 2.5 : 1.2,
-      );
-
-      // Nummer
-      final textPainter = TextPainter(
-        text: TextSpan(
-          text: '${i + 1}',
-          style: TextStyle(
-            color: i == 1 || i == 2
-                ? Colors.black87
-                : Colors.black.withValues(alpha: 0.8),
-            fontSize: 10,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      textPainter.paint(
+    craftRod(canvas, rods, 3);
+    craftRod(canvas, chosen, 6);
+    for (var i = 0; i < 10; i++) {
+      craftText(
         canvas,
-        pos - Offset(textPainter.width / 2, textPainter.height / 2),
+        '${i + 1} ${_kSephiroth[i]['name']}',
+        at(i) + Offset(0, selectedSephira == i ? 33 : 27),
+        color: const Color(0xFFF3ECE0),
+        shadow: true,
       );
     }
   }
 
   @override
   bool shouldRepaint(_TreeOfLifePainter old) =>
-      old.animValue != animValue || old.selectedSephira != selectedSephira;
+      old.selectedSephira != selectedSephira;
 }
 
 // ── Daten ─────────────────────────────────────────────────────────────────────

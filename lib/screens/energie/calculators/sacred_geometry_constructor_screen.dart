@@ -1,5 +1,6 @@
 // Sacred geometry in six steps that build on each other. Tap moves the centre,
 // drag changes the size, long press turns by 30 degrees.
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -506,27 +507,8 @@ class _SacredGeometryConstructorScreenState
                                 child: ColoredBox(
                                   color: _bg(context),
                                   child: Stack(children: [
-                                    // Glassmorpher Hintergrund des Canvases
-                                    Container(
-                                      decoration: WBBoxDecoration(
-                                        world: WBWorld.energie,
-                                        color: Colors.black
-                                            .withValues(alpha: 0.35),
-                                        borderRadius: BorderRadius.circular(20),
-                                        border: Border.all(
-                                            color:
-                                                _primary.withValues(alpha: 0.3),
-                                            width: 1.5),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color:
-                                                _accent.withValues(alpha: 0.18),
-                                            blurRadius: 30,
-                                            spreadRadius: 2,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
+                                    const Positioned.fill(
+                                        child: WBBoard.slate()),
                                     // Geometrie selbst
                                     AnimatedBuilder(
                                       animation: Listenable.merge(
@@ -750,30 +732,16 @@ class _SacredGeometryPainter extends CustomPainter {
     // Sammle alle Zentren für die aktuelle Stufe
     final centers = _collectCenters(c, r);
 
-    // Painter-Settings
-    final glowAlpha = (0.5 + 0.5 * glow).clamp(0.0, 1.0);
-    final basePaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5
-      ..color = primary.withValues(alpha: 0.85 * glowAlpha);
-    final glowPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 6
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8)
-      ..color = accent.withValues(alpha: 0.35 * glowAlpha);
-
     // Berechne wie viele Kreise gerade gemalt werden sollen (Stroke-Reveal-Animation)
     final visibleCount = (centers.length * reveal).ceil();
 
-    canvas.save();
-    canvas.translate(c.dx, c.dy);
-    canvas.rotate(rotation);
-    canvas.translate(-c.dx, -c.dy);
-
-    // Stage 0..4: Kreise zeichnen
+    Path turned(Path p) => p
+        .shift(-c)
+        .transform(Matrix4.rotationZ(rotation).storage)
+        .shift(c);
+    final rings = Path();
     for (int i = 0; i < visibleCount && i < centers.length; i++) {
-      canvas.drawCircle(centers[i], r, glowPaint);
-      canvas.drawCircle(centers[i], r, basePaint);
+      rings.addOval(Rect.fromCircle(center: centers[i], radius: r));
     }
 
     // Stage 5: Metatron's Cube — Linien zwischen allen Zentren
@@ -787,34 +755,26 @@ class _SacredGeometryPainter extends CustomPainter {
         }
       }
       final lineCount = (connections.length / 2 * lineProgress).floor() * 2;
-      final linePaint = Paint()
-        ..strokeWidth = 1.0
-        ..color = gold.withValues(alpha: 0.45 * glowAlpha);
-      final lineGlow = Paint()
-        ..strokeWidth = 3.5
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4)
-        ..color = gold.withValues(alpha: 0.22 * glowAlpha);
-      for (int i = 0; i < lineCount; i += 2) {
-        if (i + 1 < connections.length) {
-          canvas.drawLine(connections[i], connections[i + 1], lineGlow);
-          canvas.drawLine(connections[i], connections[i + 1], linePaint);
-        }
+      final lines = Path();
+      for (int i = 0; i + 1 < connections.length && i < lineCount; i += 2) {
+        lines
+          ..moveTo(connections[i].dx, connections[i].dy)
+          ..lineTo(connections[i + 1].dx, connections[i + 1].dy);
       }
+      craftRod(canvas, turned(lines), 2);
     }
+    craftRod(canvas, turned(rings), 3.5);
 
-    // Zentrale Punkte als kleine Glow-Dots
+    // Brass pins in the middle of each ring.
     if (!meditation) {
-      final dotPaint = Paint()..color = gold.withValues(alpha: 0.9 * glowAlpha);
-      final dotGlow = Paint()
-        ..color = gold.withValues(alpha: 0.4)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
+      final pins = Path();
       for (int i = 0; i < visibleCount && i < centers.length; i++) {
-        canvas.drawCircle(centers[i], 3, dotGlow);
-        canvas.drawCircle(centers[i], 2, dotPaint);
+        pins
+          ..moveTo(centers[i].dx, centers[i].dy)
+          ..lineTo(centers[i].dx + 0.1, centers[i].dy);
       }
+      craftRod(canvas, turned(pins), 7);
     }
-
-    canvas.restore();
   }
 
   // Liefert die Zentren aller Kreise für die aktuelle Stufe.

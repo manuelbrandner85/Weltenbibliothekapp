@@ -2,6 +2,7 @@
 // Interactive curated catalog of nonverbal signals with categories, search,
 // and a context-based interpretation helper.
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -432,11 +433,7 @@ class _KoerperspracheDecoderScreenState
             width: 44,
             height: 44,
             alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: _kGold.withValues(alpha: 0.15),
-              border: Border.all(color: _kGold.withValues(alpha: 0.45)),
-            ),
+            decoration: WBCoinDecoration(Color(0xFF8A6A2E)),
             child: const Text('\u{1F9E0}', style: TextStyle(fontSize: 20)),
           ),
           const SizedBox(width: 12),
@@ -584,11 +581,7 @@ class _KoerperspracheDecoderScreenState
                 width: 48,
                 height: 48,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: _kGold.withValues(alpha: 0.12),
-                  border: Border.all(color: _kGold.withValues(alpha: 0.35)),
-                ),
+                decoration: WBCoinDecoration(Color(0xFF8A6A2E)),
                 child: WBEmojiIcon(s.emoji, size: 22),
               ),
               const SizedBox(width: 14),
@@ -694,11 +687,7 @@ class _SignalDetailSheet extends StatelessWidget {
                   width: 58,
                   height: 58,
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: _kGold.withValues(alpha: 0.12),
-                    border: Border.all(color: _kGold.withValues(alpha: 0.4)),
-                  ),
+                  decoration: WBCoinDecoration(Color(0xFF8A6A2E)),
                   child: WBEmojiIcon(signal.emoji, size: 28),
                 ),
                 const SizedBox(width: 16),

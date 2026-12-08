@@ -1,5 +1,6 @@
 // Dated photos with notes, an own goal, the date of the next photo and a
 // comparison of two photos. Photos stay on the device.
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:io' if (dart.library.html) '../../../stubs/dart_io_stub.dart';
@@ -726,15 +727,9 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                 builder: (_, __) => Container(
                   width: 80,
                   height: 80,
-                  decoration: WBBoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(colors: [
-                      _accent.withValues(alpha: 0.5 + 0.3 * _glowCtrl.value),
-                      Colors.transparent,
-                    ]),
-                  ),
+                  decoration: WBCoinDecoration(_accent),
                   child: const Center(
-                      child: Icon(Icons.auto_awesome, color: _gold, size: 36)),
+                      child: Icon(Icons.auto_awesome, color: WBCoinDecoration.ink, size: 36)),
                 ),
               ),
               const SizedBox(height: 10),

@@ -4,6 +4,7 @@
 /// Zeigt Themen, Konzepte und deren Verbindungen als interaktive Mindmap
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'dart:math' as math;
 
@@ -233,30 +234,7 @@ class _MindmapWidgetState extends State<MindmapWidget> {
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: color,
-        border: Border.all(
-          color:
-              isSelected ? Colors.yellow : Colors.white.withValues(alpha: 0.5),
-          width: isSelected ? 3 : 2,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: color.withValues(alpha: 0.5),
-            blurRadius: isSelected
-                ? 15
-                : isExpanded
-                    ? 10
-                    : 5,
-            spreadRadius: isSelected
-                ? 3
-                : isExpanded
-                    ? 2
-                    : 1,
-          ),
-        ],
-      ),
+      decoration: WBCoinDecoration(color),
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(8.0),
@@ -264,7 +242,7 @@ class _MindmapWidgetState extends State<MindmapWidget> {
             knoten.titel,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: Colors.white,
+              color: WBCoinDecoration.ink,
               fontSize: knoten.tiefe == 0 ? 14 : 11,
               fontWeight:
                   knoten.tiefe == 0 ? FontWeight.bold : FontWeight.normal,
@@ -302,15 +280,12 @@ class _MindmapWidgetState extends State<MindmapWidget> {
               Container(
                 width: 40,
                 height: 40,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: knoten.customColor ?? _getKnotenColor(knoten.tiefe),
-                ),
+                decoration: WBCoinDecoration(Color(0xFF8A6A2E)),
                 child: Center(
                   child: Text(
                     knoten.tiefe.toString(),
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: WBCoinDecoration.ink,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/utils/wb_error_text.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
@@ -639,17 +640,8 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
           leading: Container(
             width: 44,
             height: 44,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(
-                colors: [
-                  _gold.withValues(alpha: 0.3),
-                  _gold.withValues(alpha: 0.08),
-                ],
-              ),
-              border: Border.all(color: _gold.withValues(alpha: 0.45)),
-            ),
-            child: Icon(icon, color: _gold, size: 22),
+            decoration: WBCoinDecoration(_gold),
+            child: Icon(icon, color: WBCoinDecoration.ink, size: 22),
           ),
           title: Text(
             branchName,

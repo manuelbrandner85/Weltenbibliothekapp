@@ -2,6 +2,7 @@
 // 5/10/20 XP pro Frage. Korrekte Antworten via NumerologyEngine berechnet
 // (Level 3) -- nie hardgecoded.
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 
@@ -250,14 +251,11 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
                             width: 28,
                             height: 28,
                             alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: border.withValues(alpha: 0.3),
-                            ),
+                            decoration: WBCoinDecoration(Color(0xFF7A4FB5)),
                             child: Text(
                               String.fromCharCode(65 + i),
                               style: const TextStyle(
-                                color: Colors.white,
+                                color: WBCoinDecoration.ink,
                                 fontWeight: FontWeight.w800,
                                 fontSize: 14,
                               ),
@@ -458,23 +456,11 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
           child: Container(
             width: 140,
             height: 140,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(colors: [
-                const Color(0xFF7C4DFF).withValues(alpha: 0.65),
-                const Color(0xFF7C4DFF).withValues(alpha: 0.15),
-              ]),
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFF7C4DFF).withValues(alpha: 0.5),
-                  blurRadius: 30,
-                ),
-              ],
-            ),
+            decoration: WBCoinDecoration(Color(0xFF7C4DFF)),
             alignment: Alignment.center,
             child: Text('$_score / $total',
                 style: const TextStyle(
-                    color: Colors.white,
+                    color: WBCoinDecoration.ink,
                     fontSize: 30,
                     fontWeight: FontWeight.w900)),
           ),

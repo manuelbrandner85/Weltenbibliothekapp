@@ -11,6 +11,7 @@
 ///   - `_StatusView` — Connecting / Error / Disconnected State
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:math' as math;

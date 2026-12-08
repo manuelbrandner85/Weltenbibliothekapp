@@ -78,11 +78,8 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
             Container(
               width: 56,
               height: 56,
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.15),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, color: color, size: 28),
+              decoration: WBCoinDecoration(color),
+              child: Icon(icon, color: WBCoinDecoration.ink, size: 28),
             ),
             const SizedBox(height: 8),
             Text(

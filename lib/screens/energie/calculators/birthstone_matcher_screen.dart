@@ -1,6 +1,7 @@
 // Birthstone-Matcher: Kristall-Empfehlungen aus Geburtsmonat,
 // Sternzeichen UND Lebenszahl. Bereich K4.
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 
@@ -272,16 +273,10 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
                     width: 32,
                     height: 32,
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: _accent.withValues(alpha: 0.6),
-                      border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.6),
-                          width: 1.2),
-                    ),
+                    decoration: WBCoinDecoration(_accent),
                     child: Text('$rank',
                         style: const TextStyle(
-                            color: Colors.white,
+                            color: WBCoinDecoration.ink,
                             fontSize: 14,
                             fontWeight: FontWeight.w900)),
                   ),

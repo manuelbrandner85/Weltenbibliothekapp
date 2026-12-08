@@ -47,16 +47,13 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
               children: [
                 Container(
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFA855F7).withValues(alpha: 0.2),
-                    shape: BoxShape.circle,
-                  ),
+                  decoration: WBCoinDecoration(Color(0xFFA855F7)),
                   child: Text(
                     number.toString(),
                     style: const TextStyle(
                       fontSize: 36,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFFA855F7),
+                      color: WBCoinDecoration.ink,
                     ),
                   ),
                 ),
@@ -275,19 +272,12 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
               Container(
                 width: 40,
                 height: 40,
-                decoration: BoxDecoration(
-                  color: accentColor,
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: Colors.white,
-                    width: 2,
-                  ),
-                ),
+                decoration: WBCoinDecoration(accentColor),
                 child: Center(
                   child: Text(
                     '$personalMonth',
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: WBCoinDecoration.ink,
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                     ),

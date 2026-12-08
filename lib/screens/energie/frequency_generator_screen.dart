@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -347,17 +348,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
               return Container(
                 width: 48,
                 height: 48,
-                decoration: WBBoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      _getCategoryColor(_selectedCategory).withValues(
-                          alpha: 0.6 + _pulseController.value * 0.4),
-                      _getCategoryColor(_selectedCategory)
-                          .withValues(alpha: 0.0),
-                    ],
-                  ),
-                ),
+                decoration: WBCoinDecoration(Color(0xFF7A4FB5)),
                 child: Center(
                   child: Icon(
                     _isPlaying ? Icons.music_note : Icons.music_off,
@@ -504,11 +495,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
               Container(
                 width: 60,
                 height: 60,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: _getCategoryColor(_selectedCategory)
-                      .withValues(alpha: 0.2),
-                ),
+                decoration: WBCoinDecoration(Color(0xFF7A4FB5)),
                 child: Center(
                   child: WBEmojiIcon(_activePreset!.icon, size: 30),
                 ),
@@ -654,11 +641,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
             Container(
               width: 50,
               height: 50,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color:
-                    _getCategoryColor(preset.category).withValues(alpha: 0.2),
-              ),
+              decoration: WBCoinDecoration(Color(0xFF7A4FB5)),
               child: Center(
                 child: WBEmojiIcon(preset.icon, size: 24),
               ),

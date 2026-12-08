@@ -4,6 +4,7 @@
 // und I-Ging (64 Hexagramm-Tage). Jeder Eintrag = 1 Tag mit Symbol,
 // Bedeutung, Reflexionsfrage. Fortschritt persistiert via SharedPreferences.
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -225,15 +226,10 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
                       width: 38,
                       height: 38,
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: widget.accent.withValues(alpha: 0.15),
-                        border: Border.all(
-                            color: widget.accent.withValues(alpha: 0.4)),
-                      ),
+                      decoration: WBCoinDecoration(widget.accent),
                       child: Text('${i + 1}',
                           style: TextStyle(
-                            color: widget.accent,
+                            color: WBCoinDecoration.ink,
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
                           )),

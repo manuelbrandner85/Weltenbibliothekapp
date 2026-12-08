@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -472,14 +473,7 @@ class NodeDetailSheet extends StatelessWidget {
                 Container(
                   width: 48,
                   height: 48,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: node.color.withValues(alpha: 0.25),
-                    border: Border.all(
-                      color: node.color.withValues(alpha: 0.6),
-                      width: 1.5,
-                    ),
-                  ),
+                  decoration: WBCoinDecoration(node.color),
                   child: Center(
                     child: WBEmojiIcon(node.iconEmoji, size: 22),
                   ),

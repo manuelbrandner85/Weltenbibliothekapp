@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/cinematic/wb_turntable.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -243,19 +244,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         children: [
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFFA855F7), Color(0xFFA855F7)],
-              ),
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFFA855F7).withValues(alpha: 0.4),
-                  blurRadius: 12,
-                ),
-              ],
-            ),
-            child: const Icon(Icons.spa, color: Colors.white, size: 28),
+            decoration: WBCoinDecoration(Color(0xFFA855F7)),
+            child: const Icon(Icons.spa, color: WBCoinDecoration.ink, size: 28),
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -378,26 +368,12 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                     Container(
                       width: 50,
                       height: 50,
-                      decoration: BoxDecoration(
-                        gradient: RadialGradient(
-                          colors: [
-                            chakraColor.withValues(alpha: 0.85),
-                            chakraColor.withValues(alpha: 0.4),
-                          ],
-                        ),
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: chakraColor.withValues(alpha: 0.45),
-                            blurRadius: 10,
-                          ),
-                        ],
-                      ),
+                      decoration: WBCoinDecoration(chakraColor),
                       child: Center(
                         child: Text(
                           '${entry.key}',
                           style: const TextStyle(
-                            color: Colors.white,
+                            color: WBCoinDecoration.ink,
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
                           ),
@@ -679,26 +655,12 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                       Container(
                         width: 40,
                         height: 40,
-                        decoration: BoxDecoration(
-                          gradient: RadialGradient(
-                            colors: [
-                              chakraColor.withValues(alpha: 0.85),
-                              chakraColor.withValues(alpha: 0.4),
-                            ],
-                          ),
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: chakraColor.withValues(alpha: 0.4),
-                              blurRadius: 8,
-                            ),
-                          ],
-                        ),
+                        decoration: WBCoinDecoration(chakraColor),
                         child: Center(
                           child: Text(
                             '${entry.key}',
                             style: const TextStyle(
-                                color: Colors.white,
+                                color: WBCoinDecoration.ink,
                                 fontWeight: FontWeight.bold),
                           ),
                         ),

@@ -36,22 +36,14 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
           Container(
             width: 48,
             height: 48,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(
-                colors: [
-                  _getEnergyColor(energy),
-                  _getEnergyColor(energy).withValues(alpha: 0.5),
-                ],
-              ),
-            ),
+            decoration: WBCoinDecoration(Color(0xFF7A4FB5)),
             child: Center(
               child: Text(
                 month.toString().padLeft(2, '0'),
                 style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Colors.white,
+                  color: WBCoinDecoration.ink,
                 ),
               ),
             ),
@@ -111,14 +103,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
           Container(
             width: 40,
             height: 40,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: _getEnergyColor(energy).withValues(alpha: 0.3),
-              border: Border.all(
-                color: _getEnergyColor(energy),
-                width: 2,
-              ),
-            ),
+            decoration: WBCoinDecoration(Color(0xFF7A4FB5)),
             child: Center(
               child: Text(
                 energy.toString(),

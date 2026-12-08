@@ -1,4 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
@@ -379,16 +380,9 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
             ),
           ),
           const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Vertical chakra column
-              _BodyDiagramColumn(chakras: _chakras, pulse: _pulseCtrl.value),
-              const SizedBox(width: 20),
-              // Label column
-              _BodyDiagramLabels(chakras: _chakras),
-            ],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: _ChakraRod(chakras: _chakras, pulse: _pulseCtrl.value),
           ),
         ],
       ),
@@ -444,132 +438,89 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
   }
 }
 
-// Vertical dots column representing the body's chakra centers (crown at top)
-class _BodyDiagramColumn extends StatelessWidget {
+/// Seven stones on a brass rod, the crown on top.
+class _ChakraRod extends StatelessWidget {
+  const _ChakraRod({required this.chakras, required this.pulse});
+
   final List<_ChakraInfo> chakras;
   final double pulse;
 
-  const _BodyDiagramColumn({required this.chakras, required this.pulse});
+  static const _row = 58.0;
 
   @override
   Widget build(BuildContext context) {
-    // Display crown (index 6) at top, root (index 0) at bottom
-    final reversed = chakras.reversed.toList();
-    return Column(
-      children: [
-        for (int i = 0; i < reversed.length; i++) ...[
-          _ChakraDot(
-            color: reversed[i].color,
-            isHighlighted: i == 0 || i == reversed.length - 1,
-            pulse: pulse,
-          ),
-          if (i < reversed.length - 1)
-            Container(
-              width: 2,
-              height: 22,
-              decoration: WBBoxDecoration(
-                world: WBWorld.energie,
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    reversed[i].color.withValues(alpha: 0.5),
-                    reversed[i + 1].color.withValues(alpha: 0.5),
-                  ],
+    return WBBoard.slate(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(22, 14, 16, 14),
+        child: CustomPaint(
+          painter: const _RodPainter(),
+          child: Column(
+            children: [
+              for (final c in chakras.reversed)
+                SizedBox(
+                  height: _row,
+                  child: Row(
+                    children: [
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: c.color
+                                  .withValues(alpha: 0.15 + pulse * 0.4),
+                              blurRadius: 14,
+                            ),
+                          ],
+                        ),
+                        child: WBGem(WBStone.chakra(c.index), size: 46),
+                      ),
+                      const SizedBox(width: 18),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              c.name,
+                              style: TextStyle(
+                                color: wbReadable(c.color),
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            Text(
+                              c.sanskrit,
+                              style: const TextStyle(
+                                  color: Colors.white70, fontSize: 14),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ),
-        ],
-      ],
-    );
-  }
-}
-
-class _ChakraDot extends StatelessWidget {
-  final Color color;
-  final bool isHighlighted;
-  final double pulse;
-
-  const _ChakraDot({
-    required this.color,
-    required this.isHighlighted,
-    required this.pulse,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final size = isHighlighted ? 22.0 : 16.0;
-    return Container(
-      width: size + 8,
-      height: size + 8,
-      alignment: Alignment.center,
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: color,
-          boxShadow: [
-            BoxShadow(
-              color: color.withValues(alpha: 0.4 + pulse * 0.3),
-              blurRadius: isHighlighted ? 16 : 8,
-              spreadRadius: isHighlighted ? 2 : 0,
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-// Label column next to the body diagram
-class _BodyDiagramLabels extends StatelessWidget {
-  final List<_ChakraInfo> chakras;
-
-  const _BodyDiagramLabels({required this.chakras});
+class _RodPainter extends CustomPainter {
+  const _RodPainter();
 
   @override
-  Widget build(BuildContext context) {
-    final reversed = chakras.reversed.toList();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (int i = 0; i < reversed.length; i++) ...[
-          SizedBox(
-            height: 40,
-            child: Row(
-              children: [
-                WBEmojiIcon(reversed[i].emoji, size: 14),
-                const SizedBox(width: 6),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      reversed[i].name,
-                      style: TextStyle(
-                        color: reversed[i].color,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    Text(
-                      reversed[i].sanskrit,
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          if (i < reversed.length - 1) const SizedBox(height: 12),
-        ],
-      ],
-    );
-  }
+  void paint(Canvas canvas, Size size) => craftRod(
+        canvas,
+        Path()
+          ..moveTo(23, _ChakraRod._row / 2)
+          ..lineTo(23, size.height - _ChakraRod._row / 2),
+        6,
+      );
+
+  @override
+  bool shouldRepaint(_RodPainter old) => false;
 }
 
 class _QuickActionButton extends StatelessWidget {
@@ -699,29 +650,7 @@ class _ChakraCard extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    // Colored circle with emoji
-                    Container(
-                      width: 44,
-                      height: 44,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: info.color.withValues(alpha: 0.2),
-                        border: Border.all(
-                          color: info.color.withValues(alpha: 0.5),
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: info.color.withValues(
-                              alpha: 0.2 + pulse * 0.15,
-                            ),
-                            blurRadius: 10,
-                          ),
-                        ],
-                      ),
-                      child: Center(
-                        child: WBEmojiIcon(info.emoji, size: 20),
-                      ),
-                    ),
+                    WBGem(WBStone.chakra(info.index), size: 46),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(

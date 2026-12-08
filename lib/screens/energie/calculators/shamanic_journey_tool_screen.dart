@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'dart:async';
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -1777,12 +1778,11 @@ class _GuideDetailSheet extends StatelessWidget {
                           Container(
                             width: 26,
                             height: 26,
-                            decoration: const BoxDecoration(
-                                color: _kDeep, shape: BoxShape.circle),
+                            decoration: const WBCoinDecoration(Color(0xFF7A4FB5)),
                             alignment: Alignment.center,
                             child: Text('${i + 1}',
                                 style: const TextStyle(
-                                    color: Colors.white,
+                                    color: WBCoinDecoration.ink,
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold)),
                           ),

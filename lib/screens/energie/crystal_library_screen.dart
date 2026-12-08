@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -705,21 +706,8 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                       Container(
                         width: 48,
                         height: 48,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFFA855F7), Color(0xFFA855F7)],
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: const Color(0xFFA855F7).withValues(
-                                  alpha: 0.3 + _shimmerCtrl.value * 0.2),
-                              blurRadius: 10,
-                              spreadRadius: 1,
-                            ),
-                          ],
-                        ),
-                        child: const Icon(Icons.diamond, color: Colors.white),
+                        decoration: WBCoinDecoration(Color(0xFFA855F7)),
+                        child: const Icon(Icons.diamond, color: WBCoinDecoration.ink),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -1327,13 +1315,8 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                     Container(
                       width: 48,
                       height: 48,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFFA855F7), Color(0xFFA855F7)],
-                        ),
-                      ),
-                      child: const Icon(Icons.diamond, color: Colors.white),
+                      decoration: WBCoinDecoration(Color(0xFFA855F7)),
+                      child: const Icon(Icons.diamond, color: WBCoinDecoration.ink),
                     ),
                     const SizedBox(width: 12),
                     const Expanded(
@@ -1574,14 +1557,9 @@ class _CrystalDetailsDialog extends StatelessWidget {
                   Container(
                     width: 64,
                     height: 64,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFFA855F7), Color(0xFFA855F7)],
-                      ),
-                    ),
+                    decoration: WBCoinDecoration(Color(0xFFA855F7)),
                     child: const Icon(Icons.diamond,
-                        color: Colors.white, size: 32),
+                        color: WBCoinDecoration.ink, size: 32),
                   ),
                   const SizedBox(width: 16),
                   Expanded(

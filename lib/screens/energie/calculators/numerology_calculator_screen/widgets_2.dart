@@ -103,13 +103,10 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                         width: 28,
                         height: 28,
                         alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: const Color(0xFFC79AFF).withValues(alpha: 0.2),
-                        ),
+                        decoration: WBCoinDecoration(Color(0xFFC79AFF)),
                         child: Text('$n',
                             style: const TextStyle(
-                                color: Color(0xFFC79AFF),
+                                color: WBCoinDecoration.ink,
                                 fontWeight: FontWeight.w800)),
                       ),
                       const SizedBox(width: 10),
@@ -182,27 +179,8 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                     // Glowing-Ring-Icon mit Doppel-Layer
                     Container(
                       padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: RadialGradient(
-                          colors: [
-                            color.withValues(alpha: 0.55),
-                            color.withValues(alpha: 0.10),
-                          ],
-                        ),
-                        border: Border.all(
-                          color: color.withValues(alpha: 0.7),
-                          width: 1.2,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: color.withValues(alpha: 0.55),
-                            blurRadius: 18,
-                            spreadRadius: 1,
-                          ),
-                        ],
-                      ),
-                      child: Icon(icon, color: Colors.white, size: 26),
+                      decoration: WBCoinDecoration(color),
+                      child: Icon(icon, color: WBCoinDecoration.ink, size: 26),
                     ),
                     const SizedBox(width: 16),
                     Expanded(
@@ -366,18 +344,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                 return Container(
                   width: 32,
                   height: 32,
-                  decoration: BoxDecoration(
-                    color: isActive
-                        ? const Color(0xFFA855F7)
-                        : const Color(0xFFA855F7).withValues(alpha: 0.3),
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: isActive
-                          ? const Color(0xFFC79AFF)
-                          : const Color(0xFFA855F7).withValues(alpha: 0.5),
-                      width: isActive ? 2 : 1,
-                    ),
-                  ),
+                  decoration: WBCoinDecoration(Color(0xFFA855F7)),
                   child: Center(
                     child: Text(
                       yearNum.toString(),
@@ -477,16 +444,13 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
               children: [
                 Container(
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.2),
-                    shape: BoxShape.circle,
-                  ),
+                  decoration: WBCoinDecoration(color),
                   child: Text(
                     cycle['number'].toString(),
                     style: TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.bold,
-                      color: color,
+                      color: WBCoinDecoration.ink,
                     ),
                   ),
                 ),
@@ -591,21 +555,13 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
               children: [
                 Container(
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        color.withValues(alpha: 0.3),
-                        color.withValues(alpha: 0.1)
-                      ],
-                    ),
-                    shape: BoxShape.circle,
-                  ),
+                  decoration: WBCoinDecoration(color),
                   child: Text(
                     pinnacle['number'].toString(),
                     style: const TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFFC79AFF),
+                      color: WBCoinDecoration.ink,
                     ),
                   ),
                 ),
@@ -669,11 +625,8 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
               children: [
                 Container(
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.2),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(Icons.fitness_center, color: color, size: 24),
+                  decoration: WBCoinDecoration(color),
+                  child: Icon(Icons.fitness_center, color: WBCoinDecoration.ink, size: 24),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -784,22 +737,13 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
             Center(
               child: Container(
                 padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: const Color(0xFFC79AFF), width: 3),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFFC79AFF).withValues(alpha: 0.5),
-                      blurRadius: 20,
-                    ),
-                  ],
-                ),
+                decoration: WBCoinDecoration(Color(0xFFC79AFF)),
                 child: Text(
                   number.toString(),
                   style: const TextStyle(
                     fontSize: 48,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFFC79AFF),
+                    color: WBCoinDecoration.ink,
                   ),
                 ),
               ),

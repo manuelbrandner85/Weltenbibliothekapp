@@ -1,6 +1,7 @@
 // Crystal-Finder: 3-Fragen-Wizard liefert Top-3 Kristall-Empfehlungen.
 // Bereich K2.
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 
@@ -481,13 +482,10 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                     width: 28,
                     height: 28,
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: c.displayColor.withValues(alpha: 0.4),
-                    ),
+                    decoration: WBCoinDecoration(c.displayColor),
                     child: Text('$rank',
                         style: const TextStyle(
-                            color: Colors.white,
+                            color: WBCoinDecoration.ink,
                             fontSize: 14,
                             fontWeight: FontWeight.w900)),
                   ),

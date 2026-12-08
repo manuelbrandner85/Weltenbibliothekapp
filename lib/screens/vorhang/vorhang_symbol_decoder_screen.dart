@@ -4,6 +4,7 @@
 // capture/pick a photo as a visual reference to compare against the catalog
 // (no on-device recognition -- the match is done by the user, honestly framed).
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:typed_data';
 
@@ -380,11 +381,7 @@ class _VorhangSymbolDecoderScreenState
                 width: 48,
                 height: 48,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: _gold.withValues(alpha: 0.12),
-                  border: Border.all(color: _gold.withValues(alpha: 0.35)),
-                ),
+                decoration: WBCoinDecoration(_gold),
                 child: WBEmojiIcon(s.emoji ?? '🔎', size: 22),
               ),
               const SizedBox(width: 14),
@@ -507,11 +504,7 @@ class _SymbolDetailSheet extends StatelessWidget {
                   width: 60,
                   height: 60,
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: _gold.withValues(alpha: 0.12),
-                    border: Border.all(color: _gold.withValues(alpha: 0.4)),
-                  ),
+                  decoration: WBCoinDecoration(_gold),
                   child: WBEmojiIcon(symbol.emoji ?? '🔎', size: 30),
                 ),
                 const SizedBox(width: 16),

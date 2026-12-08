@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_satellite_map.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -273,13 +274,8 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                 Container(
                   width: 56,
                   height: 56,
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.15),
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                        color: color.withValues(alpha: 0.6), width: 2),
-                  ),
-                  child: Icon(Icons.warning_rounded, color: color, size: 28),
+                  decoration: WBCoinDecoration(color),
+                  child: Icon(Icons.warning_rounded, color: WBCoinDecoration.ink, size: 28),
                 ),
                 const SizedBox(width: 14),
                 Expanded(

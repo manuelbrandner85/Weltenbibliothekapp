@@ -2,6 +2,7 @@
 // Indikatoren (GDELT/USGS/NOAA/Guardian), Community-Voting
 // (prediction_votes-Tabelle), Archiv (prediction_outcomes verifiziert).
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/foundation.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -920,13 +921,10 @@ class _CommunityVotingTabState extends State<_CommunityVotingTab> {
                   width: 30,
                   height: 30,
                   alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFF2196F3),
-                    shape: BoxShape.circle,
-                  ),
+                  decoration: const WBCoinDecoration(Color(0xFF2196F3)),
                   child: Text('${i + 1}',
                       style: const TextStyle(
-                          color: Colors.white,
+                          color: WBCoinDecoration.ink,
                           fontWeight: FontWeight.bold,
                           fontSize: 14)),
                 ),

@@ -3,6 +3,7 @@
 // tools/blender) shown as drag-to-spin turntables, incl. the five
 // platonic solids which only exist in 3D.
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -154,7 +155,8 @@ class _AnimatedSacredGeometryScreenState
                         child: AnimatedBuilder(
                           animation: Listenable.merge([_draw, _rotate]),
                           builder: (_, __) {
-                            return CustomPaint(
+                            return WBBoard.slate(
+                                child: CustomPaint(
                               size: Size.infinite,
                               painter: _GeometryPainter(
                                 pattern: _current,
@@ -165,7 +167,7 @@ class _AnimatedSacredGeometryScreenState
                                         : 0),
                                 color: _accent,
                               ),
-                            );
+                            ));
                           },
                         ),
                       ),
@@ -406,23 +408,7 @@ class _GeometryPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
     final radius = math.min(size.width, size.height) / 3.2;
-    canvas.save();
-    canvas.translate(center.dx, center.dy);
-    canvas.rotate(rotation);
-    canvas.translate(-center.dx, -center.dy);
-
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5
-      ..strokeCap = StrokeCap.round;
-    final glowPaint = Paint()
-      ..color = color.withValues(alpha: 0.25)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 5
-      ..strokeCap = StrokeCap.round
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4);
-
+    final wire = Path();
     switch (pattern) {
       case _Pattern.tetrahedron:
       case _Pattern.hexahedron:
@@ -431,48 +417,55 @@ class _GeometryPainter extends CustomPainter {
       case _Pattern.dodecahedron:
         break; // 3D-only, rendered by WBTurntable
       case _Pattern.flowerOfLife:
-        _drawFlowerOfLife(canvas, center, radius / 2, paint, glowPaint);
+        _drawFlowerOfLife(wire, center, radius / 2);
         break;
       case _Pattern.vesicaPiscis:
-        _drawVesicaPiscis(canvas, center, radius, paint, glowPaint);
+        _drawVesicaPiscis(wire, center, radius);
         break;
       case _Pattern.metatronCube:
-        _drawMetatronCube(canvas, center, radius, paint, glowPaint);
+        _drawMetatronCube(wire, center, radius);
         break;
       case _Pattern.sriYantra:
-        _drawSriYantra(canvas, center, radius, paint, glowPaint);
+        _drawSriYantra(wire, center, radius);
         break;
       case _Pattern.merkaba:
-        _drawMerkaba(canvas, center, radius, paint, glowPaint);
+        _drawMerkaba(wire, center, radius);
         break;
       case _Pattern.torus:
-        _drawTorus(canvas, center, radius, paint, glowPaint);
+        _drawTorus(wire, center, radius);
         break;
       case _Pattern.goldenSpiral:
-        _drawGoldenSpiral(canvas, center, radius, paint, glowPaint);
+        _drawGoldenSpiral(wire, center, radius);
         break;
       case _Pattern.hexagram:
-        _drawHexagram(canvas, center, radius, paint, glowPaint);
+        _drawHexagram(wire, center, radius);
         break;
     }
-    canvas.restore();
+    // The path turns, not the canvas: the light stays where it is.
+    craftRod(
+      canvas,
+      wire
+          .shift(-center)
+          .transform(Matrix4.rotationZ(rotation).storage)
+          .shift(center),
+      pattern == _Pattern.metatronCube || pattern == _Pattern.torus ? 2 : 3.5,
+    );
   }
 
-  void _drawArcPart(Canvas canvas, Offset c, double r, Paint p, Paint g,
+  void _drawArcPart(Path wire, Offset c, double r,
       double startAngle, double sweepAngle, double prog) {
     final actualSweep = sweepAngle * prog.clamp(0.0, 1.0);
     if (actualSweep <= 0) return;
     final rect = Rect.fromCircle(center: c, radius: r);
-    canvas.drawArc(rect, startAngle, actualSweep, false, g);
-    canvas.drawArc(rect, startAngle, actualSweep, false, p);
+    wire.addArc(rect, startAngle, actualSweep);
   }
 
   void _drawCircle(
-      Canvas canvas, Offset c, double r, Paint p, Paint g, double prog) {
-    _drawArcPart(canvas, c, r, p, g, -math.pi / 2, 2 * math.pi, prog);
+      Path wire, Offset c, double r, double prog) {
+    _drawArcPart(wire, c, r, -math.pi / 2, 2 * math.pi, prog);
   }
 
-  void _drawFlowerOfLife(Canvas canvas, Offset c, double r, Paint p, Paint g) {
+  void _drawFlowerOfLife(Path wire, Offset c, double r) {
     // 19 circles: centre, first ring of 6, outer ring of 12.
     final circles = <Offset>[
       c,
@@ -486,19 +479,19 @@ class _GeometryPainter extends CustomPainter {
     for (var i = 0; i < circles.length; i++) {
       final localProg = ((progress - i * perCircleProgress) / perCircleProgress)
           .clamp(0.0, 1.0);
-      _drawCircle(canvas, circles[i], r, p, g, localProg);
+      _drawCircle(wire, circles[i], r, localProg);
     }
   }
 
-  void _drawVesicaPiscis(Canvas canvas, Offset c, double r, Paint p, Paint g) {
+  void _drawVesicaPiscis(Path wire, Offset c, double r) {
     final left = Offset(c.dx - r / 2, c.dy);
     final right = Offset(c.dx + r / 2, c.dy);
-    _drawCircle(canvas, left, r, p, g, math.min(1.0, progress * 2));
-    _drawCircle(canvas, right, r, p, g,
+    _drawCircle(wire, left, r, math.min(1.0, progress * 2));
+    _drawCircle(wire, right, r,
         math.max(0, math.min(1.0, (progress - 0.5) * 2)));
   }
 
-  void _drawMetatronCube(Canvas canvas, Offset c, double r, Paint p, Paint g) {
+  void _drawMetatronCube(Path wire, Offset c, double r) {
     final points = <Offset>[];
     points.add(c);
     for (var i = 0; i < 6; i++) {
@@ -525,12 +518,13 @@ class _GeometryPainter extends CustomPainter {
       final to = points[lines[i].$2];
       final endX = from.dx + (to.dx - from.dx) * lp;
       final endY = from.dy + (to.dy - from.dy) * lp;
-      canvas.drawLine(from, Offset(endX, endY), g);
-      canvas.drawLine(from, Offset(endX, endY), p);
+      wire
+        ..moveTo(from.dx, from.dy)
+        ..lineTo(endX, endY);
     }
   }
 
-  void _drawSriYantra(Canvas canvas, Offset c, double r, Paint p, Paint g) {
+  void _drawSriYantra(Path wire, Offset c, double r) {
     // Vereinfacht: 4 Aufwärts + 5 Abwärts-Dreiecke um zentralen Punkt.
     const triangles = 9;
     const perTri = 1.0 / triangles;
@@ -555,13 +549,12 @@ class _GeometryPainter extends CustomPainter {
       final metrics = path.computeMetrics();
       for (final m in metrics) {
         final extract = m.extractPath(0, m.length * tp);
-        canvas.drawPath(extract, g);
-        canvas.drawPath(extract, p);
+        wire.addPath(extract, Offset.zero);
       }
     }
   }
 
-  void _drawMerkaba(Canvas canvas, Offset c, double r, Paint p, Paint g) {
+  void _drawMerkaba(Path wire, Offset c, double r) {
     // 2 verschränkte Dreiecke
     final ups = ['up', 'down'];
     for (var i = 0; i < 2; i++) {
@@ -583,31 +576,28 @@ class _GeometryPainter extends CustomPainter {
       final metrics = path.computeMetrics();
       for (final m in metrics) {
         final extract = m.extractPath(0, m.length * tp);
-        canvas.drawPath(extract, g);
-        canvas.drawPath(extract, p);
+        wire.addPath(extract, Offset.zero);
       }
     }
   }
 
-  void _drawTorus(Canvas canvas, Offset c, double r, Paint p, Paint g) {
+  void _drawTorus(Path wire, Offset c, double r) {
     // Mehrere konzentrische Ellipsen aus verschiedenen Winkeln
     const ringCount = 16;
     const perRing = 1.0 / ringCount;
     for (var i = 0; i < ringCount; i++) {
       final rp = ((progress - i * perRing) / perRing).clamp(0.0, 1.0);
       if (rp <= 0) continue;
-      canvas.save();
-      canvas.translate(c.dx, c.dy);
-      canvas.rotate(i * math.pi / ringCount);
-      canvas.translate(-c.dx, -c.dy);
-      final rect = Rect.fromCenter(center: c, width: r * 2, height: r * 0.6);
-      canvas.drawArc(rect, 0, 2 * math.pi * rp, false, g);
-      canvas.drawArc(rect, 0, 2 * math.pi * rp, false, p);
-      canvas.restore();
+      final rect = Rect.fromCenter(center: Offset.zero, width: r * 2, height: r * 0.6);
+      wire.addPath(
+        (Path()..addArc(rect, 0, 2 * math.pi * rp))
+            .transform(Matrix4.rotationZ(i * math.pi / ringCount).storage),
+        c,
+      );
     }
   }
 
-  void _drawGoldenSpiral(Canvas canvas, Offset c, double r, Paint p, Paint g) {
+  void _drawGoldenSpiral(Path wire, Offset c, double r) {
     final phi = (1 + math.sqrt(5)) / 2;
     final path = Path();
     const maxT = 4 * math.pi;
@@ -620,11 +610,10 @@ class _GeometryPainter extends CustomPainter {
       final y = c.dy + rr * math.sin(i);
       path.lineTo(x, y);
     }
-    canvas.drawPath(path, g);
-    canvas.drawPath(path, p);
+    wire.addPath(path, Offset.zero);
   }
 
-  void _drawHexagram(Canvas canvas, Offset c, double r, Paint p, Paint g) {
+  void _drawHexagram(Path wire, Offset c, double r) {
     const triangles = 2;
     for (var i = 0; i < triangles; i++) {
       final tp = ((progress - i * 0.5) / 0.5).clamp(0.0, 1.0);
@@ -645,8 +634,7 @@ class _GeometryPainter extends CustomPainter {
       final metrics = path.computeMetrics();
       for (final m in metrics) {
         final extract = m.extractPath(0, m.length * tp);
-        canvas.drawPath(extract, g);
-        canvas.drawPath(extract, p);
+        wire.addPath(extract, Offset.zero);
       }
     }
   }

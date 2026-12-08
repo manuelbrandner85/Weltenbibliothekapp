@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -1056,14 +1057,7 @@ class _InfoTab extends StatelessWidget {
                 Container(
                   width: 44,
                   height: 44,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(colors: [
-                      color.withValues(alpha: 0.4),
-                      const Color(0xFF070608)
-                    ]),
-                    shape: BoxShape.circle,
-                    border: Border.all(color: color),
-                  ),
+                  decoration: WBCoinDecoration(color),
                   alignment: Alignment.center,
                   child: WBEmojiIcon(c['emoji'] as String, size: 22),
                 ),

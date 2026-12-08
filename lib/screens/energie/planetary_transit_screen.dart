@@ -1,7 +1,9 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/services/moon_calculator.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 
+import 'package:weltenbibliothek/widgets/wb/wb_solar_system.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/transit_interpretations.dart';
@@ -392,41 +394,15 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
   // ── Header ───────────────────────────────────────────────────────────────
   Widget _buildHeader() {
     return SizedBox(
-      height: 200,
-      child: Stack(
-        children: [
-          // Orbital-Animation
-          AnimatedBuilder(
-            animation: _orbitCtrl,
-            builder: (_, __) => CustomPaint(
-              painter: _OrbitalPainter(
-                progress: _orbitCtrl.value,
-                pulseProgress: _pulseCtrl.value,
-              ),
-              child: const SizedBox.expand(),
-            ),
-          ),
-          // Gradient-Fade unten
-          Container(
-            decoration: WBBoxDecoration(
-              world: WBWorld.energie,
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Colors.transparent, _bg],
-                stops: const [0.5, 1.0],
-              ),
-            ),
-          ),
-          // Text-Inhalt
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-            child: FadeTransition(
-              opacity: _entryAnim,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+      height: 262,
+      child: FadeTransition(
+        opacity: _entryAnim,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+              child: Row(
                     children: [
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
@@ -448,28 +424,38 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                         ),
                       ),
                       const SizedBox(width: 12),
-                      const Text(
-                        'Planeten & Transite',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Planeten & Transite',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            _buildDateBadge(),
+                          ],
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 12),
-                  _buildDateBadge(),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Kosmische Einflüsse — heute',
-                    style: TextStyle(color: Colors.white54, fontSize: 14),
-                  ),
-                ],
+            ),
+            Expanded(
+              child: WBSolarSystem(day: DateTime.now(), clock: _orbitCtrl),
+            ),
+            const Padding(
+              padding: EdgeInsets.fromLTRB(20, 0, 20, 10),
+              child: Text(
+                'Start: so stehen die Planeten heute. Dann im Zeitraffer.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.white70, fontSize: 14),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -501,22 +487,9 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     final weekday = days[_today.weekday - 1];
     final label =
         '$weekday, ${_today.day}. ${months[_today.month - 1]} ${_today.year}';
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-      decoration: WBBoxDecoration(
-        world: WBWorld.energie,
-        color: _purple.withValues(alpha: 0.18),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: _purple.withValues(alpha: 0.4)),
-      ),
-      child: Text(
-        label,
-        style: const TextStyle(
-          color: Colors.white70,
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
+    return Text(
+      label,
+      style: const TextStyle(color: Colors.white70, fontSize: 14),
     );
   }
 
@@ -960,18 +933,8 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                   Container(
                     width: 48,
                     height: 48,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        colors: [
-                          color.withValues(alpha: 0.4),
-                          color.withValues(alpha: 0.08),
-                        ],
-                      ),
-                      border: Border.all(color: color.withValues(alpha: 0.5)),
-                    ),
                     child: Center(
-                      child: WBEmojiIcon(emoji, size: 22),
+                      child: WBEmojiIcon(emoji, size: 34),
                     ),
                   ),
                   const SizedBox(width: 14),
@@ -1117,39 +1080,10 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       ),
       child: Row(
         children: [
-          AnimatedBuilder(
-            animation: _pulseCtrl,
-            builder: (_, __) => Container(
-              width: 60,
-              height: 60,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    const Color(0xFFE0E0E0)
-                        .withValues(alpha: 0.4 + _pulseCtrl.value * 0.15),
-                    const Color(0xFFE0E0E0).withValues(alpha: 0.05),
-                  ],
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFFE0E0E0)
-                        .withValues(alpha: 0.2 + _pulseCtrl.value * 0.1),
-                    blurRadius: 16,
-                  ),
-                ],
-              ),
-              child: Center(
-                child: Text(
-                  phase < 0.03 || phase > 0.97
-                      ? '🌑'
-                      : phase < 0.5
-                          ? '🌙'
-                          : '🌕',
-                  style: const TextStyle(fontSize: 30),
-                ),
-              ),
-            ),
+          Text(
+            const ['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘']
+                [(phase * 8).round() % 8],
+            style: const TextStyle(fontSize: 46),
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -1204,16 +1138,12 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
           Container(
             width: 36,
             height: 36,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: aspect.color.withValues(alpha: 0.18),
-              border: Border.all(color: aspect.color.withValues(alpha: 0.5)),
-            ),
+            decoration: WBCoinDecoration(aspect.color),
             child: Center(
               child: Text(
                 aspect.symbol,
                 style: TextStyle(
-                  color: aspect.color,
+                  color: WBCoinDecoration.ink,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
@@ -1676,106 +1606,3 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
 // ═══════════════════════════════════════════════════════════════════════════
 // ORBITAL PAINTER — animierter Planeten-Header
 // ═══════════════════════════════════════════════════════════════════════════
-class _OrbitalPainter extends CustomPainter {
-  final double progress;
-  final double pulseProgress;
-
-  _OrbitalPainter({required this.progress, required this.pulseProgress});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final cx = size.width * 0.5;
-    final cy = size.height * 0.5;
-
-    final orbits = [
-      _OrbitConfig(
-        radius: 55,
-        speed: 1.0,
-        color: const Color(0xFFFFD54F),
-        size: 6,
-      ),
-      _OrbitConfig(
-        radius: 80,
-        speed: 0.6,
-        color: const Color(0xFFAB47BC),
-        size: 5,
-      ),
-      _OrbitConfig(
-        radius: 108,
-        speed: 0.35,
-        color: const Color(0xFF26C6DA),
-        size: 4.5,
-      ),
-      _OrbitConfig(
-        radius: 140,
-        speed: 0.2,
-        color: const Color(0xFFEC407A),
-        size: 4,
-      ),
-    ];
-
-    // Orbitlinien
-    for (final o in orbits) {
-      canvas.drawCircle(
-        Offset(cx, cy),
-        o.radius,
-        Paint()
-          ..color = Colors.white.withValues(alpha: 0.06)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.8,
-      );
-    }
-
-    // Zentrum-Sonne
-    final sunPulse = 14.0 + pulseProgress * 4;
-    canvas.drawCircle(
-      Offset(cx, cy),
-      sunPulse + 6,
-      Paint()
-        ..color = const Color(0xFFFFD54F)
-            .withValues(alpha: 0.12 + pulseProgress * 0.06),
-    );
-    canvas.drawCircle(
-      Offset(cx, cy),
-      sunPulse,
-      Paint()..color = const Color(0xFFFFD54F).withValues(alpha: 0.35),
-    );
-    canvas.drawCircle(
-      Offset(cx, cy),
-      sunPulse - 5,
-      Paint()..color = const Color(0xFFFFE082),
-    );
-
-    // Planeten auf Orbits
-    for (final o in orbits) {
-      final angle = progress * math.pi * 2 * o.speed;
-      final px = cx + math.cos(angle) * o.radius;
-      final py = cy + math.sin(angle) * o.radius * 0.6;
-
-      // Glow
-      canvas.drawCircle(
-        Offset(px, py),
-        o.size + 4,
-        Paint()..color = o.color.withValues(alpha: 0.2),
-      );
-      // Planet
-      canvas.drawCircle(Offset(px, py), o.size, Paint()..color = o.color);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_OrbitalPainter old) => true;
-}
-
-class _OrbitConfig {
-  final double radius;
-  final double speed;
-  final Color color;
-  final double size;
-  const _OrbitConfig({
-    required this.radius,
-    required this.speed,
-    required this.color,
-    required this.size,
-  });
-}

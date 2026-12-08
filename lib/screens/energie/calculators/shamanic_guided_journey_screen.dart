@@ -12,6 +12,7 @@
 //
 // Safety: "Zurück ins Hier"-Button immer sichtbar.
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -622,16 +623,7 @@ class _ShamanicGuidedJourneyScreenState
               child: Container(
                 width: 120,
                 height: 120,
-                decoration: WBBoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      _world.color.withValues(alpha: 0.5),
-                      _world.color.withValues(alpha: 0.1),
-                      Colors.transparent,
-                    ],
-                  ),
-                ),
+                decoration: WBCoinDecoration(_world.color),
                 child: Center(
                   child: WBEmojiIcon(_world.emoji, size: 56),
                 ),
@@ -765,15 +757,7 @@ class _ShamanicGuidedJourneyScreenState
             builder: (_, __) => Container(
               width: 100,
               height: 100,
-              decoration: WBBoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(colors: [
-                  _gold.withValues(
-                      alpha: 0.4 +
-                          0.2 * math.sin(_ambientCtrl.value * 2 * math.pi)),
-                  Colors.transparent,
-                ]),
-              ),
+              decoration: WBCoinDecoration(_gold),
               child: const Center(
                   child: Text('🌅', style: TextStyle(fontSize: 50))),
             ),

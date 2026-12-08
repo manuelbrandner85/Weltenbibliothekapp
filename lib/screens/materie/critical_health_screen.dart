@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -585,15 +586,12 @@ class _FdaReactionCard extends StatelessWidget {
               Container(
                 width: 26,
                 height: 26,
-                decoration: BoxDecoration(
-                  color: severityColor.withAlpha(30),
-                  shape: BoxShape.circle,
-                ),
+                decoration: WBCoinDecoration(severityColor),
                 alignment: Alignment.center,
                 child: Text(
                   '${index + 1}',
                   style: TextStyle(
-                    color: severityColor,
+                    color: WBCoinDecoration.ink,
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),

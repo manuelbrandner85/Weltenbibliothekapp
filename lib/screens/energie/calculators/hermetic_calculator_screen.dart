@@ -1,6 +1,6 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
-import 'dart:math' as math;
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -109,7 +109,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
         headerSliverBuilder: (context, innerBoxIsScrolled) => [
           SliverAppBar(
             backgroundColor: const Color(0xFF070608),
-            expandedHeight: 260,
+            expandedHeight: 300,
             pinned: true,
             leading: IconButton(
               tooltip: 'Zurück',
@@ -158,62 +158,23 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
     );
   }
 
-  // ── Animierter Header mit Metatron's Cube ────────────────────────────────
+  // ── Kopf: Messingrad auf Schiefer ─────────────────────────────────────────
 
-  Widget _buildAnimatedHeader() {
-    return Container(
-      decoration: const WBBoxDecoration(
-        world: WBWorld.energie,
-        gradient: LinearGradient(
-          colors: [Color(0xFF161319), Color(0xFF070608)],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
+  Widget _buildAnimatedHeader() => WBBrassWheel(
+        turn: _geoCtrl,
+        padding: EdgeInsets.fromLTRB(
+            0, MediaQuery.paddingOf(context).top + 52, 0, 58),
+        centre: Container(
+          width: 56,
+          height: 56,
+          alignment: Alignment.center,
+          decoration: const WBCoinDecoration(Color(0xFF7A4FB5)),
+          child: const Text(
+            '∞',
+            style: TextStyle(fontSize: 34, color: WBCoinDecoration.ink),
+          ),
         ),
-      ),
-      child: AnimatedBuilder(
-        animation: Listenable.merge([_geoCtrl, _glowCtrl]),
-        builder: (context, child) {
-          final rotation = _geoCtrl.value * 2 * math.pi;
-          final opacity = 0.5 + _glowCtrl.value * 0.5;
-          return Stack(
-            alignment: Alignment.center,
-            children: [
-              CustomPaint(
-                size: const Size(double.infinity, 260),
-                painter: _SacredGeometryPainter(
-                  rotation: rotation,
-                  opacity: opacity,
-                ),
-              ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const SizedBox(height: 20),
-                  Text(
-                    '∞',
-                    style: TextStyle(
-                      fontSize: 48,
-                      color: const Color(0xFFC79AFF)
-                          .withValues(alpha: 0.6 + _glowCtrl.value * 0.4),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Kybalion',
-                    style: TextStyle(
-                      fontSize: 14,
-                      letterSpacing: 0,
-                      color: Colors.white.withValues(alpha: 0.5),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          );
-        },
-      ),
-    );
-  }
+      );
 
   Widget _buildTodayTab() {
     final law = hermeticLawOfTheDay(DateTime.now());
@@ -319,31 +280,12 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                     child: Container(
                       width: 120,
                       height: 120,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: RadialGradient(
-                          colors: [
-                            const Color(0xFFC79AFF)
-                                .withValues(alpha: 0.8 * scale),
-                            const Color(0xFFA855F7)
-                                .withValues(alpha: 0.4 * scale),
-                            Colors.transparent,
-                          ],
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: const Color(0xFFC79AFF)
-                                .withValues(alpha: 0.3 * _breathCtrl.value),
-                            blurRadius: 30,
-                            spreadRadius: 10,
-                          ),
-                        ],
-                      ),
+                      decoration: WBCoinDecoration(Color(0xFF7A4FB5)),
                       child: Center(
                         child: Text(
                           _breathCtrl.value > 0.5 ? 'Einatmen' : 'Ausatmen',
                           style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.8),
+                            color: WBCoinDecoration.ink,
                             fontSize: 14,
                           ),
                         ),
@@ -531,64 +473,6 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
 
 // ── Sacred Geometry Painter ───────────────────────────────────────────────────
 
-class _SacredGeometryPainter extends CustomPainter {
-  final double rotation;
-  final double opacity;
-
-  _SacredGeometryPainter({required this.rotation, required this.opacity});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final paint = Paint()
-      ..color = const Color(0xFFC79AFF).withValues(alpha: opacity * 0.4)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.8;
-
-    canvas.save();
-    canvas.translate(center.dx, center.dy);
-    canvas.rotate(rotation);
-
-    // Äußerer Kreis
-    canvas.drawCircle(Offset.zero, size.width * 0.45, paint);
-
-    // 6 Blüten (Flower of Life)
-    final r = size.width * 0.22;
-    for (int i = 0; i < 6; i++) {
-      final angle = i * math.pi / 3;
-      final cx = r * math.cos(angle);
-      final cy = r * math.sin(angle);
-      canvas.drawCircle(Offset(cx, cy), r, paint);
-    }
-
-    // Metatron's Cube Verbindungslinien
-    final innerPaint = Paint()
-      ..color = const Color(0xFFA855F7).withValues(alpha: opacity * 0.25)
-      ..strokeWidth = 0.5
-      ..style = PaintingStyle.stroke;
-
-    final points = List.generate(13, (i) {
-      if (i == 0) return Offset.zero;
-      final double angle =
-          ((i - 1) * math.pi / 3) + (i > 6 ? math.pi / 6 : 0.0);
-      final double radius = i <= 6 ? r : r * 1.73;
-      return Offset(radius * math.cos(angle), radius * math.sin(angle));
-    });
-
-    for (int a = 0; a < points.length; a++) {
-      for (int b = a + 1; b < points.length; b++) {
-        canvas.drawLine(points[a], points[b], innerPaint);
-      }
-    }
-
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_SacredGeometryPainter old) =>
-      old.rotation != rotation || old.opacity != opacity;
-}
-
 // ── Law Card Widget ───────────────────────────────────────────────────────────
 
 class _LawCard extends StatefulWidget {
@@ -629,16 +513,12 @@ class _LawCardState extends State<_LawCard> {
                   Container(
                     width: 48,
                     height: 48,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: color.withValues(alpha: 0.15),
-                      border: Border.all(color: color.withValues(alpha: 0.5)),
-                    ),
+                    decoration: WBCoinDecoration(color),
                     child: Center(
                       child: Text(
                         widget.law.number,
                         style: TextStyle(
-                          color: wbReadable(color),
+                          color: WBCoinDecoration.ink,
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                         ),
@@ -811,16 +691,12 @@ class _AlchemyCard extends StatelessWidget {
               Container(
                 width: 44,
                 height: 44,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: color.withValues(alpha: 0.15),
-                  border: Border.all(color: color.withValues(alpha: 0.4)),
-                ),
+                decoration: WBCoinDecoration(color),
                 child: Center(
                   child: Text(
                     symbol['glyph'] as String,
                     style: TextStyle(
-                      color: wbReadable(color),
+                      color: WBCoinDecoration.ink,
                       fontSize: 20,
                     ),
                   ),

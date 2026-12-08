@@ -10,12 +10,12 @@
 // Oben der heutige Stand mit einem Tipp je Welle.
 // Mond-Phase als zusätzliches Overlay (subtile Welle).
 
-import 'package:google_fonts/google_fonts.dart';
 import 'package:weltenbibliothek/services/moon_calculator.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
@@ -624,7 +624,9 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                   aspectRatio: 1.7,
                   child: AnimatedBuilder(
                     animation: _drawCtrl,
-                    builder: (_, __) => CustomPaint(
+                    builder: (_, __) => WBBoard.paper(
+                        child: CustomPaint(
+                      size: Size.infinite,
                       painter: _BiorhythmChartPainter(
                         birthDate: _birthDate!,
                         cycles: _cycles
@@ -635,7 +637,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                         reveal: _drawCtrl.value,
                         gold: _gold,
                       ),
-                    ),
+                    )),
                   ),
                 ),
               ),
@@ -810,7 +812,7 @@ class _BiorhythmChartPainter extends CustomPainter {
 
     // Achsen
     final axisPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.15)
+      ..color = wbInk.withValues(alpha: 0.6)
       ..strokeWidth = 1;
     canvas.drawLine(
       Offset(padX, centerY),
@@ -821,12 +823,12 @@ class _BiorhythmChartPainter extends CustomPainter {
     canvas.drawLine(
       Offset(padX, padY + plotH * 0.25),
       Offset(padX + plotW, padY + plotH * 0.25),
-      Paint()..color = Colors.white.withValues(alpha: 0.07),
+      Paint()..color = wbInk.withValues(alpha: 0.18),
     );
     canvas.drawLine(
       Offset(padX, padY + plotH * 0.75),
       Offset(padX + plotW, padY + plotH * 0.75),
-      Paint()..color = Colors.white.withValues(alpha: 0.07),
+      Paint()..color = wbInk.withValues(alpha: 0.18),
     );
 
     // Heute-Linie (Mitte des Fensters)
@@ -840,37 +842,18 @@ class _BiorhythmChartPainter extends CustomPainter {
       Offset(todayX, padY),
       Offset(todayX, padY + plotH),
       Paint()
-        ..color = gold.withValues(alpha: 0.5)
+        ..color = wbInk.withValues(alpha: 0.8)
         ..strokeWidth = 1.5,
     );
 
     // Heute-Label
-    final tp = TextPainter(
-      text: TextSpan(
-        text: 'heute',
-        style: GoogleFonts.inter(
-            color: gold, fontSize: 9, fontWeight: FontWeight.bold),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    tp.paint(canvas, Offset(todayX - tp.width / 2, padY - 14));
+    craftText(canvas, 'heute', Offset(todayX, padY - 9));
 
     // Linien für jeden Zyklus
     final visiblePoints = (windowDays + 1).clamp(2, 600);
     final maxVisible = (visiblePoints * reveal).ceil();
     for (final c in cycles) {
       final path = Path();
-      final glowPath = Path();
-      final paint = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2
-        ..color = c.color;
-      final glowPaint = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 6
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5)
-        ..color = c.color.withValues(alpha: 0.4);
-
       for (int i = 0; i < maxVisible && i <= windowDays; i++) {
         final dayOffset = startOffset + i;
         final v = _wave(birthDate, c.length, dayOffset);
@@ -878,14 +861,11 @@ class _BiorhythmChartPainter extends CustomPainter {
         final y = centerY - (v * plotH / 2 * 0.9);
         if (i == 0) {
           path.moveTo(x, y);
-          glowPath.moveTo(x, y);
         } else {
           path.lineTo(x, y);
-          glowPath.lineTo(x, y);
         }
       }
-      canvas.drawPath(glowPath, glowPaint);
-      canvas.drawPath(path, paint);
+      craftInk(canvas, path, c.color, 2.6);
 
       // Critical-Days (Null-Durchgänge) als kleine Punkte
       for (int i = 1; i < maxVisible && i <= windowDays; i++) {
@@ -894,33 +874,20 @@ class _BiorhythmChartPainter extends CustomPainter {
         final v1 = _wave(birthDate, c.length, dayOffset);
         if ((v0 >= 0) != (v1 >= 0)) {
           final x = padX + (i / windowDays) * plotW;
-          canvas.drawCircle(Offset(x, centerY), 3, Paint()..color = gold);
           canvas.drawCircle(
-            Offset(x, centerY),
-            6,
-            Paint()
-              ..color = gold.withValues(alpha: 0.3)
-              ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
-          );
+              Offset(x, centerY), 3, Paint()..color = wbInk);
         }
       }
     }
 
     // Skala-Labels (-100, 0, +100)
-    _drawScaleLabel(canvas, '+100%', padY);
+    _drawScaleLabel(canvas, '+', padY);
     _drawScaleLabel(canvas, '0', centerY);
-    _drawScaleLabel(canvas, '-100%', padY + plotH);
+    _drawScaleLabel(canvas, '−', padY + plotH);
   }
 
   void _drawScaleLabel(Canvas canvas, String text, double y) {
-    final ltp = TextPainter(
-      text: TextSpan(
-        text: text,
-        style: GoogleFonts.inter(color: Colors.white38, fontSize: 8),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    ltp.paint(canvas, Offset(2, y - ltp.height / 2));
+    craftText(canvas, text, Offset(8, y), size: 14);
   }
 
   @override

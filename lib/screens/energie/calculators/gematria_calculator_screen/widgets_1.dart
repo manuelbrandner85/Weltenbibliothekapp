@@ -522,25 +522,14 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
         Container(
           width: 80,
           height: 80,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: LinearGradient(
-              colors: [color, color.withValues(alpha: 0.6)],
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: color.withValues(alpha: 0.5),
-                blurRadius: 15,
-              ),
-            ],
-          ),
+          decoration: WBCoinDecoration(color),
           child: Center(
             child: Text(
               '$number',
               style: const TextStyle(
                 fontSize: 36,
                 fontWeight: FontWeight.bold,
-                color: Colors.white,
+                color: WBCoinDecoration.ink,
               ),
             ),
           ),

@@ -6,6 +6,7 @@
 // opens it with its own layer active by default; the others can be toggled on
 // to compare across worlds.
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_satellite_map.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -304,12 +305,8 @@ class _MarkerDetailSheet extends StatelessWidget {
                 width: 44,
                 height: 44,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: layer.color.withValues(alpha: 0.15),
-                  border: Border.all(color: layer.color.withValues(alpha: 0.5)),
-                ),
-                child: Icon(layer.icon, color: layer.color, size: 20),
+                decoration: WBCoinDecoration(layer.color),
+                child: Icon(layer.icon, color: WBCoinDecoration.ink, size: 20),
               ),
               const SizedBox(width: 14),
               Expanded(

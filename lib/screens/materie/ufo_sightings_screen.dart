@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 
@@ -1092,11 +1093,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
           Container(
             width: 40,
             height: 40,
-            decoration: BoxDecoration(
-              color: _kAccent.withAlpha(20),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(Icons.flight, color: Color(0xFF3B82F6), size: 20),
+            decoration: WBCoinDecoration(Color(0xFF2F6FB5)),
+            child: const Icon(Icons.flight, color: WBCoinDecoration.ink, size: 20),
           ),
           const SizedBox(width: 12),
           Expanded(

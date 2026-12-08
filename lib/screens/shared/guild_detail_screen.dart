@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -730,19 +731,8 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
               Container(
                 width: 80,
                 height: 80,
-                decoration: BoxDecoration(
-                  color: emblemColor.withAlpha(40),
-                  shape: BoxShape.circle,
-                  border: Border.all(color: emblemColor, width: 2.5),
-                  boxShadow: [
-                    BoxShadow(
-                      color: emblemColor.withAlpha(80),
-                      blurRadius: 20,
-                      spreadRadius: 2,
-                    ),
-                  ],
-                ),
-                child: Icon(emblemIcon, color: emblemColor, size: 38),
+                decoration: WBCoinDecoration(emblemColor),
+                child: Icon(emblemIcon, color: WBCoinDecoration.ink, size: 38),
               ),
               const SizedBox(width: 18),
               // Gilden-Info

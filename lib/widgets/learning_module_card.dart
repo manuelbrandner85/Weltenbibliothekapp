@@ -5,6 +5,7 @@
 // affordance. Used in both the narrow (list) and wide (grid) layouts of
 // LernreihenIndexScreen, so it stays self-contained and fits a bounded cell.
 
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
@@ -135,16 +136,7 @@ class _Avatar extends StatelessWidget {
       width: 48,
       height: 48,
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(
-          colors: [
-            accent.withValues(alpha: 0.45),
-            accent.withValues(alpha: 0.1),
-          ],
-        ),
-        border: Border.all(color: accent.withValues(alpha: 0.5)),
-      ),
+      decoration: WBCoinDecoration(accent),
       child: WBEmojiIcon(emoji, size: 22),
     );
   }
