@@ -1,6 +1,8 @@
 -- Laeuft in GitHub Actions gegen eine leere Test-Datenbank.
 \set ON_ERROR_STOP on
-CREATE ROLE anon; CREATE ROLE authenticated;
+-- Roles belong to the whole server, an earlier test may have made them.
+DO $$ BEGIN CREATE ROLE anon; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN CREATE ROLE authenticated; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 CREATE SCHEMA auth;
 GRANT USAGE ON SCHEMA auth TO authenticated;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS
