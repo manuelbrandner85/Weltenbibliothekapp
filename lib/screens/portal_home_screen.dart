@@ -99,6 +99,25 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
   void initState() {
     super.initState();
 
+    // Needed by the very first frame.
+    // v5.40 - Tap Pulse Animation (1.3)
+    _tapPulseController = AnimationController(
+      duration: const Duration(milliseconds: 200),
+      vsync: this,
+    );
+
+    // v5.40 - Progress Ring Animation (1.1)
+    _progressRingController = AnimationController(
+      duration: const Duration(milliseconds: 300),
+      vsync: this,
+    );
+
+    // Wordmark letter-by-letter reveal
+    _wordmarkController = AnimationController(
+      duration: const Duration(milliseconds: 2400),
+      vsync: this,
+    )..forward();
+
     // ✅ DELAYED INITIALIZATION für smooth display
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initializePortal();
@@ -112,24 +131,6 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
   /// ✅ LAZY PORTAL INITIALIZATION - nicht blockierend
   Future<void> _initializePortal() async {
     try {
-      // v5.40 - Tap Pulse Animation (1.3)
-      _tapPulseController = AnimationController(
-        duration: const Duration(milliseconds: 200),
-        vsync: this,
-      );
-
-      // v5.40 - Progress Ring Animation (1.1)
-      _progressRingController = AnimationController(
-        duration: const Duration(milliseconds: 300),
-        vsync: this,
-      );
-
-      // Wordmark letter-by-letter reveal
-      _wordmarkController = AnimationController(
-        duration: const Duration(milliseconds: 2400),
-        vsync: this,
-      )..forward();
-
       // Check if tutorial should be shown (v5.37 - Improvement 5.5)
       _checkTutorial();
 

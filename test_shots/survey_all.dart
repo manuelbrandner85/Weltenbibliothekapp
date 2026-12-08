@@ -6,7 +6,12 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:weltenbibliothek/data/unseen.dart';
+import 'package:weltenbibliothek/data/unseen_archive.dart';
+import 'package:weltenbibliothek/data/unseen_world.dart';
+import 'package:weltenbibliothek/screens/vorhang/unseen/unseen_archive_screen.dart';
 import 'package:weltenbibliothek/screens/vorhang/unseen/unseen_checker_screen.dart';
+import 'package:weltenbibliothek/screens/vorhang/unseen/unseen_people_screen.dart';
+import 'package:weltenbibliothek/screens/vorhang/unseen/unseen_world_screen.dart';
 import 'package:weltenbibliothek/screens/vorhang/unseen/unseen_screen.dart';
 import 'package:weltenbibliothek/services/sqlite_storage_service_io.dart';
 import 'package:flutter/material.dart';
@@ -217,6 +222,20 @@ void main() {
     'unseen_being': () => UnseenEntryScreen(entry: unseenBeings.first),
     'unseen_case': () => UnseenEntryScreen(entry: unseenCases.first),
     'unseen_checker': () => const UnseenCheckerScreen(),
+    'unseen_archive': () => const UnseenArchiveScreen(),
+    'unseen_pictures': () => ArchivePicturesScreen(title: 'Alte Aufnahmen', pictures: archivePictures),
+    'unseen_picture': () => ArchivePictureScreen(picture: archivePictures[11]),
+    'unseen_quiz': () => const ArchiveQuizScreen(),
+    'unseen_listen': () => ArchiveListenScreen(item: archiveAudiobooks.first),
+    'unseen_files': () => const ArchiveItemsScreen(title: 'Geheimakten', items: archiveFiles),
+    'unseen_legends': () => const LegendsScreen(),
+    'unseen_same': () => SameBeingScreen(group: sameBeings.first),
+    'unseen_world': () => const HauntedWorldScreen(),
+    'unseen_today': () => const EarthTodayScreen(),
+    'unseen_magnet': () => const MagnetScreen(),
+    'unseen_stories': () => const UnseenStoriesScreen(),
+    'unseen_hour': () => const GhostHourScreen(),
+    'unseen_ask': () => const AskArchiveScreen(),
     'see_through': () => const SeeThroughScreen(),
     'achievements': () => const s0.AchievementsScreen(),
     'cloudflare_notification_settings': () => const s2.CloudflareNotificationSettingsScreen(),

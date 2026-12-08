@@ -178,6 +178,7 @@ flutter:
     - assets/yoga/ # Yoga-Haltungen
     - assets/live/ # Live-Raeume, Naturorte, Alltagsszenen
     - assets/ghosts/ # Nachgestellte Bilder im Bereich Uebernatuerliches
+    - assets/archive/ # Echte Archivbilder
     - assets/craft/ # Papier, Schiefer, Edelsteine und Messing fuer Grafiken
     - assets/backdrops/ # 🌌 Cinematische Welt-Hintergruende (immersive)
     - assets/worlds/  # Welten-Uebergaenge (tools/video/world_transitions.py)

@@ -9,17 +9,22 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/unseen.dart';
+import '../../../data/unseen_world.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/live/live_picture.dart';
 import '../../../widgets/wb/wb_photo_tile.dart';
 import '../../../widgets/wb/wb_satellite_map.dart';
 import '../../../widgets/wb/wb_world_home.dart';
+import 'unseen_archive_screen.dart';
 import 'unseen_checker_screen.dart';
+import 'unseen_people_screen.dart';
+import 'unseen_world_screen.dart';
 
 const _text = TextStyle(color: Colors.white, fontSize: 16, height: 1.45);
 const _quiet = TextStyle(color: Colors.white70, fontSize: 14, height: 1.4);
 
-const _proofText = {
+/// How sure an entry is, in words.
+const proofText = {
   Proof.belegt: 'Belegt',
   Proof.berichtet: 'Berichtet, nicht bewiesen',
   Proof.offen: 'Offen, bis heute ungeklärt',
@@ -39,6 +44,7 @@ List<UnseenEntry> findUnseen(String words, [List<UnseenEntry>? entries]) {
         ...unseenPlaces,
         ...unseenCases,
         ...unseenBeings,
+        ...unseenLegends,
         ...unseenNearDeath,
         ...unseenMore,
         ...unseenCalm,
@@ -63,6 +69,20 @@ class _UnseenScreenState extends State<UnseenScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Widget way(
+      String photo,
+      IconData icon,
+      String label,
+      String sub,
+      Widget screen,
+    ) =>
+        WBPhotoRow(
+          photo: 'assets/ghosts/$photo.webp',
+          icon: icon,
+          label: label,
+          sub: sub,
+          onTap: () => _go(context, screen),
+        );
     Widget list(
       String photo,
       IconData icon,
@@ -70,14 +90,13 @@ class _UnseenScreenState extends State<UnseenScreen> {
       String sub,
       List<UnseenEntry> entries,
     ) =>
-        WBPhotoRow(
-          photo: 'assets/ghosts/$photo.webp',
-          icon: icon,
-          label: label,
-          sub: sub,
-          onTap: () => _go(
-            context,
-            UnseenListScreen(title: label, entries: entries),
+        way(photo, icon, label, sub,
+            UnseenListScreen(title: label, entries: entries));
+    Widget head(String title) => Padding(
+          padding: const EdgeInsets.only(top: 16, bottom: 4),
+          child: Text(
+            title,
+            style: const TextStyle(color: Color(0xFFE8D6A0), fontSize: 16),
           ),
         );
     return WBSubPage(
@@ -104,27 +123,49 @@ class _UnseenScreenState extends State<UnseenScreen> {
         ),
         const SizedBox(height: 12),
         if (_words.trim().length > 1)
-          ..._rows(context, findUnseen(_words))
+          ...unseenRows(context, findUnseen(_words))
         else ...[
-          list('weissefrau', Icons.place, 'Spukorte',
-              '${unseenPlaces.length} Orte mit Karte', unseenPlaces),
+          head('Nachschlagen'),
+          list('yurei', Icons.public, 'Lexikon der Wesen',
+              '${unseenBeings.length} Wesen aus aller Welt', unseenBeings),
+          way('banshee', Icons.hub, 'Wesen im Vergleich',
+              'Ferne Völker, dieselbe Gestalt', const SameBeingsScreen()),
           list('poltergeist', Icons.history_edu, 'Berühmte Fälle',
               'Was geschah, was dafür und dagegen spricht', unseenCases),
-          list('yurei', Icons.public, 'Geister der Völker',
-              '${unseenBeings.length} Wesen aus aller Welt', unseenBeings),
           list('irrlicht', Icons.nights_stay, 'Nahtod',
               'Berichte und große Studien', unseenNearDeath),
           list('lemuren', Icons.explore, 'Sind wir mehr?',
               'Energie des Menschen und starke Hinweise', unseenMore),
-          WBPhotoRow(
-            photo: 'assets/ghosts/kopfloser.webp',
-            icon: Icons.help_outline,
-            label: 'Spuk-Prüfer',
-            sub: 'Etwas erlebt? Mögliche Ursachen finden',
-            onTap: () => _go(context, const UnseenCheckerScreen()),
-          ),
+          way('greyfriar', Icons.forum, 'Frag das Archiv',
+              'Antworten nur aus dieser Sammlung', const AskArchiveScreen()),
+          head('Originale'),
+          way('gespensterschiff', Icons.photo_library, 'Bilder, Filme, Akten',
+              'Echte Aufnahmen mit Herkunft', const UnseenArchiveScreen()),
+          head('Orte'),
+          list('weissefrau', Icons.place, 'Spukorte',
+              '${unseenPlaces.length} Orte mit Geschichte', unseenPlaces),
+          way('wildejagd', Icons.map, 'Sagen aus deiner Gegend',
+              'Mit Karte und Entfernung', const LegendsScreen()),
+          way('llorona', Icons.public, 'Weltkarte der Spukorte',
+              '${hauntedPins.length} Orte', const HauntedWorldScreen()),
+          head('Selbst prüfen'),
+          way(
+              'kopfloser',
+              Icons.help_outline,
+              'Spuk-Prüfer',
+              'Etwas erlebt? Mögliche Ursachen finden',
+              const UnseenCheckerScreen()),
+          way('blackdog', Icons.sensors, 'Magnetfeld messen',
+              'Mit dem Sensor im Handy', const MagnetScreen()),
+          way('rusalka', Icons.brightness_3, 'Energie der Erde heute',
+              'Magnetfeld, Mond und Tagebuch', const EarthTodayScreen()),
           list('domovoi', Icons.shield, 'Schutz und Ruhe',
               'Bräuche und Hilfe bei Angst in der Nacht', unseenCalm),
+          head('Gemeinsam'),
+          way('zashiki', Icons.forum, 'Eigene Erlebnisse',
+              'Erzählen, auch ohne Namen', const UnseenStoriesScreen()),
+          way('klabautermann', Icons.nights_stay, 'Geisterstunde',
+              'Jeden Freitag um 22 Uhr live', const GhostHourScreen()),
         ],
       ],
     );
@@ -155,7 +196,8 @@ class _SearchField extends StatelessWidget {
       );
 }
 
-List<Widget> _rows(BuildContext context, List<UnseenEntry> entries) => [
+/// Entries as rows that open their page.
+List<Widget> unseenRows(BuildContext context, List<UnseenEntry> entries) => [
       if (entries.isEmpty)
         const Text('Dazu ist hier noch nichts gesammelt.', style: _text),
       for (final e in entries)
@@ -171,7 +213,7 @@ List<Widget> _rows(BuildContext context, List<UnseenEntry> entries) => [
           ListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(e.title, style: _text),
-            subtitle: Text('${e.sub}\n${_proofText[e.proof]}', style: _quiet),
+            subtitle: Text('${e.sub}\n${proofText[e.proof]}', style: _quiet),
             isThreeLine: true,
             trailing: const Icon(Icons.chevron_right, color: Colors.white38),
             onTap: () => _go(context, UnseenEntryScreen(entry: e)),
@@ -206,7 +248,7 @@ class _UnseenListScreenState extends State<UnseenListScreen> {
               borderRadius: BorderRadius.circular(12),
               child: SizedBox(
                 height: 440,
-                child: _PlaceMap(entries: widget.entries),
+                child: UnseenMap(entries: widget.entries),
               ),
             ),
             const SizedBox(height: 12),
@@ -218,13 +260,14 @@ class _UnseenListScreenState extends State<UnseenListScreen> {
             ),
             const SizedBox(height: 8),
           ],
-          ..._rows(context, findUnseen(_words, widget.entries)),
+          ...unseenRows(context, findUnseen(_words, widget.entries)),
         ],
       );
 }
 
-class _PlaceMap extends StatelessWidget {
-  const _PlaceMap({required this.entries});
+/// Entries with a place as pins.
+class UnseenMap extends StatelessWidget {
+  const UnseenMap({super.key, required this.entries});
 
   final List<UnseenEntry> entries;
 
@@ -300,7 +343,7 @@ class UnseenEntryScreen extends StatelessWidget {
         ],
         if (e.wiki != null) _WikiPicture(article: e.wiki!),
         const SizedBox(height: 12),
-        Text('${e.sub}. ${_proofText[e.proof]}.', style: _quiet),
+        Text('${e.sub}. ${proofText[e.proof]}.', style: _quiet),
         ...part('Was erzählt wird', e.told),
         if (e.pro != null) ...[
           ...part('Was dafür spricht', e.pro!),

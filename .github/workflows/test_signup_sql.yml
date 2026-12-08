@@ -24,6 +24,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          psql -h localhost -U postgres -f supabase/tests/signup.sql > out.txt 2>&1 || {
-            echo "::error::$(grep -m1 -E 'ERROR|FATAL' out.txt)"; cat out.txt; exit 1; }
-          cat out.txt
+          for t in signup unseen_stories; do
+            psql -h localhost -U postgres -c "CREATE DATABASE $t"
+            psql -h localhost -U postgres -d $t -f supabase/tests/$t.sql > out.txt 2>&1 || {
+              echo "::error::$(grep -m1 -E 'ERROR|FATAL' out.txt)"; cat out.txt; exit 1; }
+            cat out.txt
+          done
