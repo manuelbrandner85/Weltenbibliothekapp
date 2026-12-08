@@ -106,7 +106,8 @@ class CrossSystemEngine {
         'symbol': 'א',
         'element': 'Luft',
         'tarot': '0 - Der Narr',
-        'description': 'Der Name heißt Ochse. Der Buchstabe selbst ist fast stumm, wie ein Atemzug vor dem Sprechen.',
+        'description':
+            'Der Name heißt Ochse. Der Buchstabe selbst ist fast stumm, wie ein Atemzug vor dem Sprechen.',
       },
       2: {
         'letter': 'Beth',
@@ -136,49 +137,56 @@ class CrossSystemEngine {
         'symbol': 'ה',
         'element': 'Widder',
         'tarot': 'IV - Der Herrscher',
-        'description': 'Der Buchstabe klingt wie ein Ausatmen. Oft wird er als Fenster gedeutet, das Licht hereinlässt.',
+        'description':
+            'Der Buchstabe klingt wie ein Ausatmen. Oft wird er als Fenster gedeutet, das Licht hereinlässt.',
       },
       6: {
         'letter': 'Vav',
         'symbol': 'ו',
         'element': 'Stier',
         'tarot': 'V - Der Hierophant',
-        'description': 'Der Name heißt Haken oder Nagel. Im Hebräischen bedeutet der Buchstabe auch „und“: Er verbindet.',
+        'description':
+            'Der Name heißt Haken oder Nagel. Im Hebräischen bedeutet der Buchstabe auch „und“: Er verbindet.',
       },
       7: {
         'letter': 'Zayin',
         'symbol': 'ז',
         'element': 'Zwillinge',
         'tarot': 'VI - Die Liebenden',
-        'description': 'Der Name heißt Waffe. Er steht für eine klare Entscheidung.',
+        'description':
+            'Der Name heißt Waffe. Er steht für eine klare Entscheidung.',
       },
       8: {
         'letter': 'Cheth',
         'symbol': 'ח',
         'element': 'Krebs',
         'tarot': 'VII - Der Wagen',
-        'description': 'Der Name wird meist als Zaun gelesen. Er steht für einen geschützten Platz.',
+        'description':
+            'Der Name wird meist als Zaun gelesen. Er steht für einen geschützten Platz.',
       },
       9: {
         'letter': 'Teth',
         'symbol': 'ט',
         'element': 'Löwe',
         'tarot': 'VIII - Die Kraft',
-        'description': 'Woher der Name kommt, ist nicht sicher. Oft wird er als Schlange gedeutet, also als Kraft, die man lenken lernt.',
+        'description':
+            'Woher der Name kommt, ist nicht sicher. Oft wird er als Schlange gedeutet, also als Kraft, die man lenken lernt.',
       },
       11: {
         'letter': 'Kaph',
         'symbol': 'כ',
         'element': 'Jupiter',
         'tarot': 'X - Das Rad des Schicksals',
-        'description': 'Der Name heißt Handfläche. Er steht für das, was man in die Hand nimmt.',
+        'description':
+            'Der Name heißt Handfläche. Er steht für das, was man in die Hand nimmt.',
       },
       22: {
         'letter': 'Tav',
         'symbol': 'ת',
         'element': 'Saturn',
         'tarot': 'XXI - Die Welt',
-        'description': 'Der Name heißt Zeichen. Es ist der letzte Buchstabe und steht für das Fertige.',
+        'description':
+            'Der Name heißt Zeichen. Es ist der letzte Buchstabe und steht für das Fertige.',
       },
     };
     return map[number] ?? map[number % 9 == 0 ? 9 : number % 9]!;
@@ -196,8 +204,7 @@ class CrossSystemEngine {
       2: {
         'card': 'Die Hohepriesterin',
         'roman': 'II',
-        'description':
-            'Hör auf dein Gefühl, bevor du antwortest.',
+        'description': 'Hör auf dein Gefühl, bevor du antwortest.',
       },
       3: {
         'card': 'Die Herrscherin',
@@ -212,7 +219,8 @@ class CrossSystemEngine {
       5: {
         'card': 'Der Hierophant',
         'roman': 'V',
-        'description': 'Du musst nicht alles selbst herausfinden. Frag jemanden mit Erfahrung.',
+        'description':
+            'Du musst nicht alles selbst herausfinden. Frag jemanden mit Erfahrung.',
       },
       6: {
         'card': 'Die Liebenden',
@@ -222,8 +230,7 @@ class CrossSystemEngine {
       7: {
         'card': 'Der Wagen',
         'roman': 'VII',
-        'description':
-            'Du hältst die Zügel. Wähl eine Richtung.',
+        'description': 'Du hältst die Zügel. Wähl eine Richtung.',
       },
       8: {
         'card': 'Die Kraft',
@@ -270,8 +277,7 @@ class CrossSystemEngine {
       4: {
         'planet': 'Uranus / Rahu',
         'symbol': '♅',
-        'description':
-            'Steht für neue Ideen und plötzliche Änderungen.',
+        'description': 'Steht für neue Ideen und plötzliche Änderungen.',
       },
       5: {
         'planet': 'Merkur',

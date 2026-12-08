@@ -66,8 +66,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
         : (_personality ?? 0);
     final lifePath = _lifePath ?? 0;
     final path = lifePathTexts(lifePath);
-    final together =
-        togetherSections(lifePath, soul, expression, personality);
+    final together = togetherSections(lifePath, soul, expression, personality);
 
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, _topInset(context), 20, _bottomInset()),
@@ -107,7 +106,9 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               'Gezählt werden nur die Vokale deines Namens.',
               NumerologyEngine.explainNameNumber(
                   _profile!.firstName, _profile!.lastName,
-                  vowelsOnly: true, label: 'Seelenzahl', chaldean: _chaldeanMode),
+                  vowelsOnly: true,
+                  label: 'Seelenzahl',
+                  chaldean: _chaldeanMode),
             ),
           ),
           const SizedBox(height: 12),
@@ -122,7 +123,9 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               'Gezählt werden alle Buchstaben deines Namens.',
               NumerologyEngine.explainNameNumber(
                   _profile!.firstName, _profile!.lastName,
-                  vowelsOnly: null, label: 'Ausdruckszahl', chaldean: _chaldeanMode),
+                  vowelsOnly: null,
+                  label: 'Ausdruckszahl',
+                  chaldean: _chaldeanMode),
             ),
           ),
           const SizedBox(height: 12),
@@ -137,7 +140,9 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               'Gezählt werden nur die Konsonanten deines Namens.',
               NumerologyEngine.explainNameNumber(
                   _profile!.firstName, _profile!.lastName,
-                  vowelsOnly: false, label: 'Persönlichkeitszahl', chaldean: _chaldeanMode),
+                  vowelsOnly: false,
+                  label: 'Persönlichkeitszahl',
+                  chaldean: _chaldeanMode),
             ),
           ),
           const SizedBox(height: 12),
@@ -560,8 +565,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
   Widget _buildKosmosTab() {
     final lp = _lifePath ?? 0;
     if (lp == 0) {
-      return _buildEmptyCard(
-          'Dafür brauchen wir dein Geburtsdatum im Profil.',
+      return _buildEmptyCard('Dafür brauchen wir dein Geburtsdatum im Profil.',
           Icons.public_rounded);
     }
     final kab = CrossSystemEngine.getKabbalisticCorrespondence(lp);
@@ -743,7 +747,9 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   child: _buildMasterNumberCard(numItem),
                 ))
           else
-            _buildEmptyCard('Du hast keine Meisterzahl. Das geht den meisten so.', Icons.info_outline),
+            _buildEmptyCard(
+                'Du hast keine Meisterzahl. Das geht den meisten so.',
+                Icons.info_outline),
           const SizedBox(height: 24),
           _buildSectionTitle('Karma-Zahlen'),
           const SizedBox(height: 16),
