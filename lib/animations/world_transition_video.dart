@@ -42,8 +42,7 @@ class WorldTransitionVideo extends StatefulWidget {
   /// The portal shows the library hall, so its files are called "halle".
   static String _file(String place) => place == 'portal' ? 'halle' : place;
 
-  static String still(String world) =>
-      'assets/worlds/wt_${_file(world)}.webp';
+  static String still(String world) => 'assets/worlds/wt_${_file(world)}.webp';
 
   static String clip(String from, String to) =>
       'assets/worlds/wt_${_file(from)}_$to.mp4';
