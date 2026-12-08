@@ -27,7 +27,8 @@ class ChakraEngine {
       'frequency': 396.0, // Hz
       'theme': 'Sicherheit, Überleben, Erdung',
       'qualities': ['Stabilität', 'Sicherheit', 'Vertrauen', 'Erdung'],
-      'balanced': 'Du fühlst dich sicher und stehst mit beiden Füßen im Leben. Veränderungen werfen dich nicht so schnell um.',
+      'balanced':
+          'Du fühlst dich sicher und stehst mit beiden Füßen im Leben. Veränderungen werfen dich nicht so schnell um.',
       'blocked':
           'Quälende Existenzängste, tiefes Misstrauen gegenüber dem Leben und anderen Menschen, chronische finanzielle Sorgen, konstante Überlebensangst! Wenn dein Wurzel-Chakra blockiert oder unteraktiv ist, fühlst du dich unsicher, ungestützt, entwurzelt und im Leben nicht wirklich angekommen. Du kämpfst mit Geldsorgen, Existenzängsten und dem Gefühl, nicht genug zu haben oder nicht genug zu sein. Vertrauen fällt dir schwer - sowohl in andere Menschen als auch ins Leben selbst. Du könntest unter Fluchttendenz oder dem Wunsch nach totaler Kontrolle leiden. Körperlich zeigt sich das oft durch Probleme mit den Beinen, Füßen, Knochen oder dem Dickdarm sowie chronische Müdigkeit.',
       'affirmation': 'Ich bin sicher und geerdet',
@@ -43,7 +44,8 @@ class ChakraEngine {
       'frequency': 417.0,
       'theme': 'Kreativität, Sexualität, Emotionen',
       'qualities': ['Kreativität', 'Freude', 'Sinnlichkeit', 'Lebensfreude'],
-      'balanced': 'Du spürst Freude, hast Einfälle und lässt Gefühle zu. Genießen fällt dir leicht.',
+      'balanced':
+          'Du spürst Freude, hast Einfälle und lässt Gefühle zu. Genießen fällt dir leicht.',
       'blocked':
           'Emotionale Blockaden, die deine Lebendigkeit ersticken, Kreativitätsmangel oder vollständige kreative Sterilisation, sexuelle Probleme oder völlige sexuelle Repression! Wenn dein Sakral-Chakra blockiert ist, fühlst du dich emotional taub, kreativ leer und sexuell abgeschnitten oder unterdrückt. Freude und Vergnügen fühlen sich schuldbehaftet oder unerreichbar an. Du könntest unter emotionaler Instabilität, Suchtverhalten oder Schwierigkeiten leiden, dich in Beziehungen zu öffnen. Oft zeigt sich das auch durch Probleme mit den Fortpflanzungsorganen, Nieren oder Blase sowie hormonelle Ungleichgewichte.',
       'affirmation': 'Ich fließe mit dem Leben',
@@ -64,7 +66,8 @@ class ChakraEngine {
         'Durchsetzung',
         'Transformation'
       ],
-      'balanced': 'Du kennst deinen Wert, setzt Grenzen und bringst zu Ende, was du dir vornimmst.',
+      'balanced':
+          'Du kennst deinen Wert, setzt Grenzen und bringst zu Ende, was du dir vornimmst.',
       'blocked':
           'Zwanghafter Kontrollzwang oder völlige Machtlosigkeit und Hilflosigkeit, extrem geringes Selbstwertgefühl oder pathologischer Narzissmus! Wenn dein Solarplexus-Chakra blockiert ist, kämpfst du entweder mit dem Bedürfnis nach totaler Kontrolle oder fühlst dich völlig machtlos und handlungsunfähig. Dein Selbstwertgefühl ist niedrig, du zweifelst ständig an dir und kannst dich nicht durchsetzen. Oder das Gegenteil: Du bist dominant, aggressiv und kompensierst innere Schwäche durch äußere Macht. Körperlich zeigt sich das oft durch Magenprobleme, Verdauungsstörungen oder Leberbeschwerden.',
       'affirmation': 'Ich bin kraftvoll und selbstbewusst',
@@ -80,7 +83,8 @@ class ChakraEngine {
       'frequency': 639.0,
       'theme': 'Liebe, Mitgefühl, Heilung',
       'qualities': ['Liebe', 'Mitgefühl', 'Vergebung', 'Heilung'],
-      'balanced': 'Du kannst Liebe geben und annehmen. Verzeihen fällt dir leichter, auch dir selbst.',
+      'balanced':
+          'Du kannst Liebe geben und annehmen. Verzeihen fällt dir leichter, auch dir selbst.',
       'blocked':
           'Intensiver Herzschmerz und emotionale Wunden, völlige Unfähigkeit zu lieben oder Liebe anzunehmen, tiefe Verbitterung und emotionale Panzerung! Wenn dein Herz-Chakra blockiert ist, fühlst du dich emotional verschlossen, lieblos oder liebensunwürdig. Du kämpfst mit Einsamkeit, ködigung oder der Unfähigkeit, Vertrauen aufzubauen. Alte Herzwunden sind ungeheilt und du schützt dein Herz durch emotionale Mauern. Vergebung fällt dir extrem schwer. Körperlich zeigt sich das oft durch Herzprobleme, Lungenerkrankungen, Asthma oder Schulter- und Armschmerzen.',
       'affirmation': 'Ich liebe bedingungslos',
@@ -96,7 +100,8 @@ class ChakraEngine {
       'frequency': 741.0,
       'theme': 'Kommunikation, Ausdruck, Wahrheit',
       'qualities': ['Kommunikation', 'Wahrheit', 'Ausdruck', 'Authentizität'],
-      'balanced': 'Du sagst, was du meinst, und hörst gut zu. Andere verstehen dich.',
+      'balanced':
+          'Du sagst, was du meinst, und hörst gut zu. Andere verstehen dich.',
       'blocked':
           'Schwere Kommunikationsprobleme oder völliges Schweigen, zwanghaftes Lügen oder Wahrheitsunterdrückung, lähmende Angst vor authentischem Ausdruck! Wenn dein Hals-Chakra blockiert ist, fällt es dir schwer, dich auszudrücken, deine Wahrheit zu sagen oder für dich einzustehen. Du könntest stottern, deine Stimme ist schwach oder du schweigst komplett. Oder das Gegenteil: Du redest ununterbrochen ohne wirklich zu kommunizieren. Wahrheit fällt dir schwer, du verstellst dich oder lügst. Körperlich zeigt sich das oft durch Halsschmerzen, Schilddrüsenprobleme, Nackenverspannungen oder Zähneknirschen.',
       'affirmation': 'Ich spreche meine Wahrheit',
@@ -112,7 +117,8 @@ class ChakraEngine {
       'frequency': 852.0,
       'theme': 'Intuition, Weisheit, Vorstellungskraft',
       'qualities': ['Intuition', 'Weisheit', 'Vision', 'Klarheit'],
-      'balanced': 'Du vertraust deinem Gefühl und denkst trotzdem klar. Du erkennst, was wichtig ist.',
+      'balanced':
+          'Du vertraust deinem Gefühl und denkst trotzdem klar. Du erkennst, was wichtig ist.',
       'blocked':
           'Geistige Verwirrung und mentales Chaos, hartnäckige Illusionen und Selbsttäuschung, völliger Mangel an Vorstellungskraft oder Vision! Wenn dein Stirn-Chakra blockiert ist, bist du von deiner Intuition abgeschnitten, vertraust nur dem rationalen Verstand und hast keinen Zugang zu deiner inneren Führung. Du fühlst dich verwirrt, orientierungslos und unfai zu unterscheiden, was wahr ist. Illusionen und Selbsttäuschung dominieren. Deine Träume sind chaotisch oder du erinnerst dich nicht. Körperlich zeigt sich das oft durch Kopfschmerzen, Migräne, Augenpro bleme, Seh störungen oder Schlafstörungen.',
       'affirmation': 'Ich vertraue meiner Intuition',
@@ -128,7 +134,8 @@ class ChakraEngine {
       'frequency': 963.0,
       'theme': 'Spiritualität, Einheit, Erleuchtung',
       'qualities': ['Spiritualität', 'Einheit', 'Erleuchtung', 'Bewusstsein'],
-      'balanced': 'Du fühlst dich verbunden mit etwas, das größer ist als du. Das gibt dir Ruhe und Sinn.',
+      'balanced':
+          'Du fühlst dich verbunden mit etwas, das größer ist als du. Das gibt dir Ruhe und Sinn.',
       'blocked':
           'Spirituelle Disconnection und völlige Abgetrenntheit vom Größeren, rein materialistisches Weltbild ohne Transzendenz, tiefe existenzielle Sinnlosigkeit und innere Leere! Wenn dein Kronen-Chakra blockiert ist, fühlst du dich spirituell leer, von etwas Größerem abgetrennt und existenziell verloren. Das Leben erscheint sinnlos, materialistisch und oberflächlich. Du glaubst nur, was du sehen und anfassen kannst und hast keinen Zugang zu spirituellen Erfahrungen. Oder das Gegenteil: Du bist so abgehoben und erd-entrückt, dass du dich nicht mehr in der physischen Realität verankern kannst. Körperlich zeigt sich das oft durch Kopfschmerzen, Depressionen, Desorientiertheit oder neurologische Störungen.',
       'affirmation': 'Ich bin eins mit dem Universum',

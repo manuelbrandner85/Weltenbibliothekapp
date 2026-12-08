@@ -47,8 +47,10 @@ const hermeticLaws = [
     latin: 'Mens Omnia',
     color: Color(0xFFFFD54F),
     summary: 'Das All ist Geist; das Universum ist mental.',
-    explanation: 'Für das Kybalion beginnt alles im Geist. Im Alltag heißt das: Wie du über etwas denkst, färbt, wie du es erlebst.',
-    practice: 'Achte heute auf einen Gedanken, der immer wiederkommt. Frag dich, ob er stimmt.',
+    explanation:
+        'Für das Kybalion beginnt alles im Geist. Im Alltag heißt das: Wie du über etwas denkst, färbt, wie du es erlebst.',
+    practice:
+        'Achte heute auf einen Gedanken, der immer wiederkommt. Frag dich, ob er stimmt.',
     affirmation: 'Ich wähle, welchem Gedanken ich glaube.',
     plain: 'Was du oft denkst, bestimmt mit, wie du etwas erlebst.',
     task:
@@ -72,8 +74,10 @@ const hermeticLaws = [
     latin: 'Analogia',
     color: Color(0xFFAB47BC),
     summary: 'Wie oben, so unten; wie innen, so außen.',
-    explanation: 'Im Kleinen zeigen sich oft dieselben Muster wie im Großen. Wer innen unruhig ist, hat es außen oft auch unruhig.',
-    practice: 'Räum eine kleine Ecke auf und schau, ob dir das auch innen guttut.',
+    explanation:
+        'Im Kleinen zeigen sich oft dieselben Muster wie im Großen. Wer innen unruhig ist, hat es außen oft auch unruhig.',
+    practice:
+        'Räum eine kleine Ecke auf und schau, ob dir das auch innen guttut.',
     affirmation: 'Was ich im Kleinen ordne, wirkt weiter.',
     plain:
         'Was dich außen stört, hat oft mit etwas in dir zu tun. Das ist ein Hinweis, kein Vorwurf.',
@@ -99,8 +103,10 @@ const hermeticLaws = [
     latin: 'Vibratio',
     color: Color(0xFF26C6DA),
     summary: 'Nichts ruht; alles bewegt sich; alles schwingt.',
-    explanation: 'Nichts steht still, auch Stimmungen nicht. Sie kommen, verändern sich und gehen.',
-    practice: 'Tu etwas, das dich in Bewegung bringt: Musik, frische Luft, ein gutes Gespräch.',
+    explanation:
+        'Nichts steht still, auch Stimmungen nicht. Sie kommen, verändern sich und gehen.',
+    practice:
+        'Tu etwas, das dich in Bewegung bringt: Musik, frische Luft, ein gutes Gespräch.',
     affirmation: 'Meine Stimmung darf sich ändern.',
     plain: 'Deine Stimmung ist nicht fest. Du kannst sie ein Stück bewegen.',
     task:
@@ -125,8 +131,10 @@ const hermeticLaws = [
     latin: 'Polaritas',
     color: Color(0xFFEC407A),
     summary: 'Alles ist dual; alles hat zwei Pole; Gegensätze sind identisch.',
-    explanation: 'Heiß und kalt sind beides Temperaturen. So liegen auch Angst und Mut auf derselben Linie, mit vielen Stufen dazwischen.',
-    practice: 'Such nicht das Gegenteil, sondern nur die nächste Stufe: von Ärger zu Nachfragen, von Angst zu einem kleinen Schritt.',
+    explanation:
+        'Heiß und kalt sind beides Temperaturen. So liegen auch Angst und Mut auf derselben Linie, mit vielen Stufen dazwischen.',
+    practice:
+        'Such nicht das Gegenteil, sondern nur die nächste Stufe: von Ärger zu Nachfragen, von Angst zu einem kleinen Schritt.',
     affirmation: 'Ein kleiner Schritt in die andere Richtung genügt.',
     plain:
         'Zwei Gegensätze sind die beiden Enden derselben Sache. Dazwischen liegen viele Schritte.',
@@ -154,7 +162,8 @@ const hermeticLaws = [
     latin: 'Rhythmus',
     color: Color(0xFF66BB6A),
     summary: 'Alles fließt aus und ein; alles hat seine Gezeiten.',
-    explanation: 'Auf viel Kraft folgt Müdigkeit, auf eine schwere Zeit wieder eine leichtere. Das Pendel schwingt zurück.',
+    explanation:
+        'Auf viel Kraft folgt Müdigkeit, auf eine schwere Zeit wieder eine leichtere. Das Pendel schwingt zurück.',
     practice: 'Nutz gute Tage zum Anpacken und stille Tage zum Nachdenken.',
     affirmation: 'Alles hat seine Zeit.',
     plain: 'Auf jede Ebbe folgt wieder Flut. Nichts bleibt, wie es gerade ist.',
@@ -184,7 +193,8 @@ const hermeticLaws = [
     latin: 'Causa et Effectus',
     color: Color(0xFFFF7043),
     summary: 'Jede Ursache hat ihre Wirkung; jede Wirkung ihre Ursache.',
-    explanation: 'Was du tust, hat Folgen. Nicht alles liegt in deiner Hand, aber ein Teil schon.',
+    explanation:
+        'Was du tust, hat Folgen. Nicht alles liegt in deiner Hand, aber ein Teil schon.',
     practice: 'Frag dich: Welchen Teil davon kann ich selbst ändern?',
     affirmation: 'Ich kümmere mich um meinen Teil.',
     plain:
@@ -214,8 +224,10 @@ const hermeticLaws = [
     color: Color(0xFF7E57C2),
     summary:
         'Geschlecht ist in allem; alles hat sein maskulines und feminines Prinzip.',
-    explanation: 'Das Kybalion nennt es männlich und weiblich. Gemeint sind zwei Kräfte, die jeder Mensch hat: anpacken und geschehen lassen.',
-    practice: 'Schau, welche der beiden gerade zu kurz kommt, und gib ihr heute Raum.',
+    explanation:
+        'Das Kybalion nennt es männlich und weiblich. Gemeint sind zwei Kräfte, die jeder Mensch hat: anpacken und geschehen lassen.',
+    practice:
+        'Schau, welche der beiden gerade zu kurz kommt, und gib ihr heute Raum.',
     affirmation: 'Ich darf handeln, und ich darf warten.',
     plain:
         'Zum Leben gehören Tun und Geschehenlassen. Eins von beiden kommt gerade zu kurz.',

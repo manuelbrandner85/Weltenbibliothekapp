@@ -406,7 +406,9 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                   Text(
                     offset == 0
                         ? 'Heute'
-                        : (offset > 0 ? 'In $offset Tagen' : 'Vor ${-offset} Tagen'),
+                        : (offset > 0
+                            ? 'In $offset Tagen'
+                            : 'Vor ${-offset} Tagen'),
                     style: const TextStyle(
                       color: _gold,
                       fontSize: 12,
@@ -737,7 +739,9 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                           ),
                         ),
                         Text(
-                          cd.daysFromNow == 1 ? 'morgen' : 'in ${cd.daysFromNow} Tagen',
+                          cd.daysFromNow == 1
+                              ? 'morgen'
+                              : 'in ${cd.daysFromNow} Tagen',
                           style: const TextStyle(
                             color: Colors.white54,
                             fontSize: 14,

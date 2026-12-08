@@ -775,7 +775,8 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'archangel': 'Metatron',
     'body': 'Scheitel',
     'planet': 'Keiner, der Ursprung der Bewegung',
-    'lesson': 'Ganz oben im Baum. Hier ist noch alles eins, bevor etwas beginnt.',
+    'lesson':
+        'Ganz oben im Baum. Hier ist noch alles eins, bevor etwas beginnt.',
     'themes': ['Einheit', 'Anfang', 'Stille'],
   },
   {
@@ -788,7 +789,8 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'archangel': 'Ratziel',
     'body': 'Linke Kopfhälfte',
     'planet': 'Tierkreis / Fixsterne',
-    'lesson': 'Der erste Einfall, noch ohne Plan. In den alten Schriften der Vater.',
+    'lesson':
+        'Der erste Einfall, noch ohne Plan. In den alten Schriften der Vater.',
     'themes': ['Weisheit', 'Einfall', 'Antrieb'],
   },
   {
@@ -801,7 +803,8 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'archangel': 'Tzaphkiel',
     'body': 'Rechte Kopfhälfte',
     'planet': 'Saturn',
-    'lesson': 'Hier bekommt der Einfall eine Form. In den alten Schriften die Mutter.',
+    'lesson':
+        'Hier bekommt der Einfall eine Form. In den alten Schriften die Mutter.',
     'themes': ['Verstehen', 'Form', 'Zeit'],
   },
   {
@@ -840,7 +843,8 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'archangel': 'Raphael',
     'body': 'Herz',
     'planet': 'Sonne',
-    'lesson': 'Die Mitte des Baums. Hier kommen Güte und Strenge ins Gleichgewicht.',
+    'lesson':
+        'Die Mitte des Baums. Hier kommen Güte und Strenge ins Gleichgewicht.',
     'themes': ['Mitte', 'Schönheit', 'Ausgleich'],
   },
   {
@@ -853,7 +857,8 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'archangel': 'Haniel',
     'body': 'Linkes Bein',
     'planet': 'Venus',
-    'lesson': 'Gefühl, Kunst und Natur. Und die Ausdauer, an etwas dranzubleiben.',
+    'lesson':
+        'Gefühl, Kunst und Natur. Und die Ausdauer, an etwas dranzubleiben.',
     'themes': ['Gefühl', 'Natur', 'Ausdauer'],
   },
   {
@@ -879,7 +884,8 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'archangel': 'Gabriel',
     'body': 'Becken',
     'planet': 'Mond',
-    'lesson': 'Träume und Erinnerungen. Hier sammelt sich alles, bevor es wirklich wird.',
+    'lesson':
+        'Träume und Erinnerungen. Hier sammelt sich alles, bevor es wirklich wird.',
     'themes': ['Träume', 'Mond', 'Erinnerung'],
   },
   {
@@ -892,7 +898,8 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'archangel': 'Sandalphon',
     'body': 'Füße',
     'planet': 'Erde',
-    'lesson': 'Die Erde, dein Körper, dein Alltag. Hier wird aus allem darüber etwas Echtes.',
+    'lesson':
+        'Die Erde, dein Körper, dein Alltag. Hier wird aus allem darüber etwas Echtes.',
     'themes': ['Erde', 'Körper', 'Alltag'],
   },
 ];

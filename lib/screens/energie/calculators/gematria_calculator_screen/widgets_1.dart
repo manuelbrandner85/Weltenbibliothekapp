@@ -326,7 +326,8 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
             const Text(
               'Im Hebräischen ist jeder Buchstabe auch eine Zahl, und sein '
               'Name hat oft eine eigene Bedeutung. So liest sich dein Vorname:',
-              style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.45),
+              style:
+                  TextStyle(color: Colors.white70, fontSize: 14, height: 1.45),
             ),
             const SizedBox(height: 14),
             TextSections(saga),

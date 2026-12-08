@@ -1651,13 +1651,15 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
           Row(
             children: [
               _buildStatItem('Durchschnitt', '$avgBalance%', Icons.analytics),
-              _buildStatItem('Höchster Wert', '$maxBalance%', Icons.arrow_upward),
+              _buildStatItem(
+                  'Höchster Wert', '$maxBalance%', Icons.arrow_upward),
             ],
           ),
           const SizedBox(height: 16),
           Row(
             children: [
-              _buildStatItem('Niedrigster Wert', '$minBalance%', Icons.arrow_downward),
+              _buildStatItem(
+                  'Niedrigster Wert', '$minBalance%', Icons.arrow_downward),
               _buildStatItem('Tage erfasst', totalDays.toString(), Icons.event),
             ],
           ),

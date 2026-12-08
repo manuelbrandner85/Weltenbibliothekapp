@@ -407,7 +407,8 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('Tag, Monat und Jahr', 'Welche Zahl in einem Datum steckt'),
+          _buildSectionTitle(
+              'Tag, Monat und Jahr', 'Welche Zahl in einem Datum steckt'),
           const SizedBox(height: 20),
 
           // Date Picker Card
@@ -491,17 +492,13 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
 
           const SizedBox(height: 24),
 
-          _buildTimeCard(
-              'Der Tag',
-              '$day.$month.$year',
-              todayValue,
-              '📅',
+          _buildTimeCard('Der Tag', '$day.$month.$year', todayValue, '📅',
               'Summe: $day + $month + $year = ${day + month + year} → $todayValue'),
           const SizedBox(height: 12),
           _dayForYou(_digit(todayValue)),
           const SizedBox(height: 12),
-          _buildTimeCard('Der Monat', 'Monat $month / $year', monthValue,
-              '🌙', 'Summe: $month + $year = ${month + year} → $monthValue'),
+          _buildTimeCard('Der Monat', 'Monat $month / $year', monthValue, '🌙',
+              'Summe: $month + $year = ${month + year} → $monthValue'),
           const SizedBox(height: 12),
           _buildTimeCard('Das Jahr', '$year', yearValue, '🌟',
               'Quersumme: ${yearDigits.join(' + ')} = ${yearDigits.reduce((a, b) => a + b)} → $yearValue'),
@@ -615,8 +612,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle(
-              'Geheimschrift', 'Mach aus Worten Zahlen'),
+          _buildSectionTitle('Geheimschrift', 'Mach aus Worten Zahlen'),
           const SizedBox(height: 8),
           const Text(
             'Jedes Wort wird zu seinem lateinischen Wert. $_latinMethod Zurück '
@@ -847,8 +843,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle(
-              'Tagebuch', 'Halte deinen Tag fest'),
+          _buildSectionTitle('Tagebuch', 'Halte deinen Tag fest'),
           const SizedBox(height: 12),
 
           Text(

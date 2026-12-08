@@ -16,7 +16,8 @@ void main() {
   });
 
   test('every Latin letter leads to a letter we can explain', () {
-    final all = GematriaEngine.hebrewLetters('ABCDEFGHIJKLMNOPQRSTUVWXYZ Sascha');
+    final all =
+        GematriaEngine.hebrewLetters('ABCDEFGHIJKLMNOPQRSTUVWXYZ Sascha');
     expect(all.length, greaterThan(26));
     expect(all.every((l) => hebrewLetterTexts.containsKey(l.$2)), isTrue);
     expect(hebrewLetterTexts, hasLength(22));

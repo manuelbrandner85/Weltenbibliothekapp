@@ -713,7 +713,8 @@ class _LawCardState extends State<_LawCard> {
                         _infoSection(
                             'Erklärung', widget.law.explanation, color),
                         const SizedBox(height: 14),
-                        _infoSection('So geht es im Alltag', widget.law.practice, color),
+                        _infoSection(
+                            'So geht es im Alltag', widget.law.practice, color),
                         const SizedBox(height: 14),
                         Container(
                           padding: const EdgeInsets.all(14),
@@ -895,7 +896,8 @@ const List<Map<String, dynamic>> _kAlchemySymbols = [
     'name': 'Feuer',
     'element': 'Eines der vier Elemente',
     'color': Color(0xFFFF5722),
-    'meaning': 'Feuer verwandelt, was es berührt. In der Alchemie steht es für den Willen.',
+    'meaning':
+        'Feuer verwandelt, was es berührt. In der Alchemie steht es für den Willen.',
     'spiritual': 'Wille · Mut',
   },
   {
@@ -911,7 +913,8 @@ const List<Map<String, dynamic>> _kAlchemySymbols = [
     'name': 'Erde',
     'element': 'Eines der vier Elemente',
     'color': Color(0xFF795548),
-    'meaning': 'Erde trägt und hält. Sie steht für den Körper und das Greifbare.',
+    'meaning':
+        'Erde trägt und hält. Sie steht für den Körper und das Greifbare.',
     'spiritual': 'Körper · Halt',
   },
   {
@@ -919,7 +922,8 @@ const List<Map<String, dynamic>> _kAlchemySymbols = [
     'name': 'Luft',
     'element': 'Eines der vier Elemente',
     'color': Color(0xFF90CAF9),
-    'meaning': 'Luft ist überall und doch unsichtbar. Sie steht für Gedanken und Sprache.',
+    'meaning':
+        'Luft ist überall und doch unsichtbar. Sie steht für Gedanken und Sprache.',
     'spiritual': 'Denken · Freiheit',
   },
   {
@@ -935,7 +939,8 @@ const List<Map<String, dynamic>> _kAlchemySymbols = [
     'name': 'Quecksilber',
     'element': 'Grundstoff: der Geist',
     'color': Color(0xFFB0BEC5),
-    'meaning': 'Ein Metall, das bei Zimmertemperatur flüssig ist. Es steht für den beweglichen Geist.',
+    'meaning':
+        'Ein Metall, das bei Zimmertemperatur flüssig ist. Es steht für den beweglichen Geist.',
     'spiritual': 'Geist · Beweglichkeit',
   },
   {
@@ -943,7 +948,8 @@ const List<Map<String, dynamic>> _kAlchemySymbols = [
     'name': 'Salz',
     'element': 'Grundstoff: der Körper',
     'color': Color(0xFFECEFF1),
-    'meaning': 'Salz bleibt übrig, wenn das Wasser verdunstet. Es steht für das Beständige.',
+    'meaning':
+        'Salz bleibt übrig, wenn das Wasser verdunstet. Es steht für das Beständige.',
     'spiritual': 'Körper · Beständigkeit',
   },
   {
@@ -951,7 +957,8 @@ const List<Map<String, dynamic>> _kAlchemySymbols = [
     'name': 'Gold',
     'element': 'Metall der Sonne',
     'color': Color(0xFFFFD54F),
-    'meaning': 'Gold rostet nicht. Für die Alchemisten war es das vollendete Metall.',
+    'meaning':
+        'Gold rostet nicht. Für die Alchemisten war es das vollendete Metall.',
     'spiritual': 'Licht · Vollendung',
   },
   {
@@ -967,7 +974,8 @@ const List<Map<String, dynamic>> _kAlchemySymbols = [
     'name': 'Eisen',
     'element': 'Metall des Mars',
     'color': Color(0xFFEF5350),
-    'meaning': 'Eisen wird im Feuer geschmiedet. Es steht für Kraft und Ausdauer.',
+    'meaning':
+        'Eisen wird im Feuer geschmiedet. Es steht für Kraft und Ausdauer.',
     'spiritual': 'Stärke · Ausdauer',
   },
   {
@@ -975,7 +983,8 @@ const List<Map<String, dynamic>> _kAlchemySymbols = [
     'name': 'Stein der Weisen',
     'element': 'Das große Ziel',
     'color': Color(0xFFAB47BC),
-    'meaning': 'Er sollte Blei in Gold verwandeln. Gefunden hat ihn niemand. Viele lasen ihn als Bild dafür, selbst zu reifen.',
+    'meaning':
+        'Er sollte Blei in Gold verwandeln. Gefunden hat ihn niemand. Viele lasen ihn als Bild dafür, selbst zu reifen.',
     'spiritual': 'Reifen · Vollendung',
   },
   {
@@ -983,7 +992,8 @@ const List<Map<String, dynamic>> _kAlchemySymbols = [
     'name': 'Elixier',
     'element': 'Der fünfte Stoff',
     'color': Color(0xFF26C6DA),
-    'meaning': 'Ein sagenhafter Trank, der gesund und jung halten sollte. Heute ein Bild für das, was dir neue Kraft gibt.',
+    'meaning':
+        'Ein sagenhafter Trank, der gesund und jung halten sollte. Heute ein Bild für das, was dir neue Kraft gibt.',
     'spiritual': 'Leben · Kraft',
   },
 ];

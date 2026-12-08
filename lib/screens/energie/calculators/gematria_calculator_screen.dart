@@ -1001,8 +1001,8 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle(
-              'Formen deines Namens', 'Jede Schreibweise hat einen eigenen Wert'),
+          _buildSectionTitle('Formen deines Namens',
+              'Jede Schreibweise hat einen eigenen Wert'),
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(16),
@@ -1114,12 +1114,12 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
         'meaning': 'Harmonie, Familie, Verantwortung',
         'icon': '6️⃣'
       },
+      {'number': 7, 'meaning': 'Ruhe, Wissen, Nachdenken', 'icon': '7️⃣'},
       {
-        'number': 7,
-        'meaning': 'Ruhe, Wissen, Nachdenken',
-        'icon': '7️⃣'
+        'number': 8,
+        'meaning': 'Tatkraft, Erfolg, Verantwortung',
+        'icon': '8️⃣'
       },
-      {'number': 8, 'meaning': 'Tatkraft, Erfolg, Verantwortung', 'icon': '8️⃣'},
       {
         'number': 9,
         'meaning': 'Vollendung, Mitgefühl, Weitblick',
@@ -1135,7 +1135,11 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
         'meaning': 'Meisterzahl: Großes Schritt für Schritt bauen',
         'icon': '🏗️'
       },
-      {'number': 33, 'meaning': 'Meisterzahl: Wissen mit Herz weitergeben', 'icon': '📚'},
+      {
+        'number': 33,
+        'meaning': 'Meisterzahl: Wissen mit Herz weitergeben',
+        'icon': '📚'
+      },
     ];
 
     return SingleChildScrollView(
@@ -1187,7 +1191,8 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('Buchstaben', 'Wie oft jeder in deinem Namen vorkommt'),
+          _buildSectionTitle(
+              'Buchstaben', 'Wie oft jeder in deinem Namen vorkommt'),
           const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.all(20),

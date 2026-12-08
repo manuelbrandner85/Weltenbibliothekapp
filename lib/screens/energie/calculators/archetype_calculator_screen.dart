@@ -456,8 +456,8 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
           _buildArchetypeCard(_primaryArchetype!, 'Nach deiner Lebenszahl',
               isPrimary: true),
           const SizedBox(height: 20),
-          _buildArchetypeCard(_activationArchetype!,
-              'Dein Thema ${DateTime.now().year}',
+          _buildArchetypeCard(
+              _activationArchetype!, 'Dein Thema ${DateTime.now().year}',
               isActivation: true),
         ],
       ),

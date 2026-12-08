@@ -534,7 +534,8 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
       if (kIsWeb) {
         // Web: nur Hinweis, share_plus + path_provider sind dort eingeschraenkt
         messenger.showSnackBar(const SnackBar(
-          content: Text('Das Bild kannst du nur in der App auf dem Handy erstellen.'),
+          content: Text(
+              'Das Bild kannst du nur in der App auf dem Handy erstellen.'),
         ));
         return;
       }
@@ -549,7 +550,8 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
     } catch (e) {
       if (kDebugMode) debugPrint('Gematria-Export-Fehler: $e');
       messenger.showSnackBar(SnackBar(
-        content: Text('Das Bild konnte nicht erstellt werden. Bitte versuch es noch einmal.'),
+        content: Text(
+            'Das Bild konnte nicht erstellt werden. Bitte versuch es noch einmal.'),
       ));
     }
   }
