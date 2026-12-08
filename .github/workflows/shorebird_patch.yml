@@ -30,6 +30,7 @@ on:
       - 'assets/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'
+      - '.github/workflows/shorebird_patch.yml'
 
 permissions:
   contents: read
