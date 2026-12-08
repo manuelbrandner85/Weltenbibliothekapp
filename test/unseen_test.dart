@@ -4,7 +4,8 @@ import 'package:weltenbibliothek/screens/vorhang/unseen/unseen_screen.dart';
 
 void main() {
   test('search finds places, beings and reports', () {
-    expect(findUnseen('untersberg').map((e) => e.title), contains('Untersberg'));
+    expect(
+        findUnseen('untersberg').map((e) => e.title), contains('Untersberg'));
     expect(findUnseen('Banshee').first.photo, 'assets/ghosts/banshee.webp');
     expect(findUnseen('gibtesnicht'), isEmpty);
   });
