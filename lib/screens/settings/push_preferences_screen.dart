@@ -43,10 +43,9 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
 
   /// The daily reminder is planned on the device, so it has to follow both its
   /// own switch and the main switch.
-  Future<void> _planDailyTarot() =>
-      _prefs.isMasterEnabled && _prefs.dailyTarot
-          ? PushNotificationManager.instance.scheduleDailyTarot()
-          : PushNotificationManager.instance.cancelDailyTarot();
+  Future<void> _planDailyTarot() => _prefs.isMasterEnabled && _prefs.dailyTarot
+      ? PushNotificationManager.instance.scheduleDailyTarot()
+      : PushNotificationManager.instance.cancelDailyTarot();
 
   Future<void> _toggleAndRefresh(Future<void> Function() action) async {
     await action();

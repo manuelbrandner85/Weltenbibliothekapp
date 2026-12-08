@@ -563,8 +563,7 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
             '/global_bookmarks': (context) =>
                 const GlobalBookmarksScreen(), // 📚 Welten-Lesezeichen
 
-            '/notifications': (context) =>
-                const PushPreferencesScreen(),
+            '/notifications': (context) => const PushPreferencesScreen(),
             '/notification_center': (context) =>
                 const NotificationCenterScreen(world: 'energie'),
             'tarot_daily': (context) => const TarotDailyDrawScreen(),
