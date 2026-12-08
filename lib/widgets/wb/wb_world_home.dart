@@ -1,6 +1,7 @@
 // Start page shared by the four worlds: the photo of the world only at the top,
 // one card for today and the four ways into the world.
 
+import 'package:weltenbibliothek/widgets/wb/wb_wide.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../screens/materie/kaninchenbau/kaninchenbau_screen.dart';
@@ -134,6 +135,7 @@ class _WBWorldHomeState extends State<WBWorldHome> {
   Widget build(BuildContext context) {
     final accent = context.wb.palette(widget.world).primary;
     final ways = widget.ways;
+    final perRow = wbIsWide(context) ? 4 : 2;
     return Material(
       color: wbPageTone(widget.world),
       child: RefreshIndicator(
@@ -147,7 +149,8 @@ class _WBWorldHomeState extends State<WBWorldHome> {
           children: [
             _header(accent),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: kWBMargin),
+              padding:
+                  EdgeInsets.symmetric(horizontal: wbSide(context, kWBMargin)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -164,13 +167,15 @@ class _WBWorldHomeState extends State<WBWorldHome> {
                     ),
                   _today(accent),
                   const SizedBox(height: 28),
-                  for (var i = 0; i < ways.length; i += 2) ...[
+                  // Two per row, on a wide window all four.
+                  for (var i = 0; i < ways.length; i += perRow) ...[
                     if (i > 0) const SizedBox(height: 14),
                     Row(
                       children: [
-                        Expanded(child: _tile(ways[i])),
-                        const SizedBox(width: 14),
-                        Expanded(child: _tile(ways[i + 1])),
+                        for (var k = i; k < i + perRow; k++) ...[
+                          if (k > i) const SizedBox(width: 14),
+                          Expanded(child: _tile(ways[k])),
+                        ],
                       ],
                     ),
                   ],
@@ -184,7 +189,7 @@ class _WBWorldHomeState extends State<WBWorldHome> {
   }
 
   Widget _tile(WBWay w) => SizedBox(
-        height: 172,
+        height: wbIsWide(context) ? 220 : 172,
         child: WBPhotoTile(
           photo: w.photo,
           world: widget.world,
@@ -199,7 +204,7 @@ class _WBWorldHomeState extends State<WBWorldHome> {
     final name = widget.world.name;
     final tone = wbPageTone(widget.world);
     return SizedBox(
-      height: 300,
+      height: wbIsWide(context) ? 420 : 300,
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -221,7 +226,12 @@ class _WBWorldHomeState extends State<WBWorldHome> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(kWBMargin, 0, kWBMargin, 24),
+            padding: EdgeInsets.fromLTRB(
+              wbSide(context, kWBMargin),
+              0,
+              wbSide(context, kWBMargin),
+              24,
+            ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.end,
               crossAxisAlignment: CrossAxisAlignment.start,

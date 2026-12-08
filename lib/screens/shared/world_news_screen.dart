@@ -4,33 +4,15 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../models/favorite.dart';
-import '../../services/chat/recent_rooms_service.dart';
 import '../../services/openclaw_dashboard_service.dart';
 import '../../services/world_subscription_service.dart';
 import '../../widgets/favorite_button.dart';
-import '../../widgets/trending_rooms_section.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb_section_header.dart';
 import '../energie/energie_live_chat_screen.dart';
 import '../materie/kaninchenbau/kaninchenbau_screen.dart';
 import '../materie/materie_live_chat_screen.dart';
-
-const _roomNames = {
-  'politik': 'Politik',
-  'geschichte': 'Geschichte',
-  'ufo': 'UFOs',
-  'verschwoerungen': 'Verschwörungen',
-  'wissenschaft': 'Wissenschaft',
-  'heilung': 'Heilung',
-  'forschung': 'Forschung',
-  'meditation': 'Meditation',
-  'astralreisen': 'Astralreisen',
-  'chakren': 'Chakren',
-  'spiritualitaet': 'Spiritualität',
-  'tarot': 'Tarot',
-  'astrologie': 'Astrologie',
-};
 
 const _topics = {
   WBWorld.materie: [
@@ -69,7 +51,6 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
   bool _subscribed = false;
   List<Map<String, dynamic>> _articles = [];
   List<String> _trending = [];
-  List<String> _rooms = [];
 
   String get _realm => widget.world.name;
 
@@ -85,7 +66,6 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
   Future<void> _load() async {
     final articles = await _dash.getRecentArticles(realm: _realm, limit: 10);
     final trending = await _dash.getTrendingTopics(realm: _realm, limit: 8);
-    final rooms = await RecentRoomsService.instance.get(_realm);
     if (!mounted) return;
     setState(() {
       _articles = articles;
@@ -94,7 +74,6 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
           if ('${t['topic'] ?? t['title'] ?? ''}'.trim().isNotEmpty)
             '${t['topic'] ?? t['title']}'.trim(),
       ];
-      _rooms = rooms;
       _loading = false;
     });
   }
@@ -117,23 +96,11 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
   void _go(Widget screen) =>
       Navigator.push<void>(context, MaterialPageRoute(builder: (_) => screen));
 
-  String _room(String id) =>
-      id.startsWith('$_realm-') ? id.substring(_realm.length + 1) : id;
-
-  String _roomName(String id) {
-    final room = _room(id);
-    return _roomNames[room] ??
-        (room.isEmpty ? id : room[0].toUpperCase() + room.substring(1));
-  }
-
-  void _openRoom(String id) {
-    final room = _room(id);
-    _go(
-      widget.world == WBWorld.materie
-          ? MaterieLiveChatScreen(initialRoom: room)
-          : EnergieLiveChatScreen(initialRoom: room),
-    );
-  }
+  void _openChat() => _go(
+        widget.world == WBWorld.materie
+            ? const MaterieLiveChatScreen()
+            : const EnergieLiveChatScreen(),
+      );
 
   void _openTopic(String topic) => _go(KaninchenbauScreen(initialTopic: topic));
 
@@ -259,22 +226,10 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
         const WbSectionHeader(label: 'Themen zum Nachforschen'),
         const SizedBox(height: 12),
         _chips({for (final t in topics) t: () => _openTopic(t)}),
-        if (_rooms.isNotEmpty) ...[
-          const SizedBox(height: 28),
-          const WbSectionHeader(label: 'Zuletzt besuchte Räume'),
-          const SizedBox(height: 12),
-          _chips({
-            for (final r in _rooms) _roomName(r): () => _openRoom(r),
-          }),
-        ],
         const SizedBox(height: 28),
-        TrendingRoomsSection(
-          realm: _realm,
-          accent: accent,
-          title: 'Gerade besprochen',
-          roomName: _roomName,
-          onRoomTap: _openRoom,
-        ),
+        const WbSectionHeader(label: 'Mit anderen reden'),
+        const SizedBox(height: 12),
+        _chips({'Chat öffnen': _openChat}),
       ],
     );
   }

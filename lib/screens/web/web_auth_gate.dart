@@ -96,7 +96,7 @@ class _LoadingScreen extends StatelessWidget {
               width: 32,
               height: 32,
               child: CircularProgressIndicator(
-                color: Color(0xFFC9A84C),
+                color: Color(0xFF7DA7FF),
                 strokeWidth: 2.5,
               ),
             ),

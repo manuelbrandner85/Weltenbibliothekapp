@@ -194,6 +194,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
+      fullWidth: true,
       world: WBWorld.materie,
       backgroundColor: const Color(0xFF070808),
       body: Stack(

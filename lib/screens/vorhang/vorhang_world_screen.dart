@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_wide.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/foundation.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -20,7 +21,6 @@ import '../profile_settings_screen.dart';
 import '../shared/world_map_tab.dart';
 import '../../widgets/global_search_sheet.dart';
 import '../../widgets/notification_center_button.dart';
-import '../../widgets/responsive_web_container.dart';
 import '../../widgets/onboarding/world_coachmarks.dart';
 import '../../config/wb_design.dart'; // 🎨 Welt-Theme (Feature B)
 import '../../config/day_phase.dart';
@@ -101,6 +101,7 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
       data: WbDesign.themeFor(context, 'vorhang'),
       child: WBScaffold(
         world: WBWorld.vorhang,
+        fullWidth: true,
         extendBody: true,
         appBar: WBGlassAppBar(
           world: WBWorld.vorhang,
@@ -135,7 +136,11 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
                   Expanded(
                     child: WBTabSwitcher(
                       index: _currentIndex,
-                      child: ResponsiveWebContainer(child: tabs[_currentIndex]),
+                      child: WbColumn(
+                        // Start page and map use the whole window.
+                        fullWidth: _currentIndex == 0 || _currentIndex == 3,
+                        child: tabs[_currentIndex],
+                      ),
                     ),
                   ),
                 ],

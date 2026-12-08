@@ -15,6 +15,7 @@ class _AnimatedBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (theme == RoomTheme.standard) return LivePicture.room(world);
     final t = animation.value;
     CustomPainter painter;
 
@@ -28,6 +29,7 @@ class _AnimatedBackground extends StatelessWidget {
       case RoomTheme.kristall:
         painter = _KristallPainter(t, accent);
       case RoomTheme.standard:
+      case RoomTheme.muster:
         if (world == 'materie') {
           painter = _MateriePainter(t, accent);
         } else if (world == 'vorhang') {

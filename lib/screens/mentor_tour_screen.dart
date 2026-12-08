@@ -88,6 +88,7 @@ class _MentorTourScreenState extends State<MentorTourScreen> {
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
+      fullWidth: true,
       backgroundColor: const Color(0xFF080706),
       body: SafeArea(
         child: Stack(

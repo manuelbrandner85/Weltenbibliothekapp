@@ -170,6 +170,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
+      fullWidth: true,
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF070608),
       body: Stack(

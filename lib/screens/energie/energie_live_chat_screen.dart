@@ -74,7 +74,6 @@ import '../../services/chat/chat_rate_limit_service.dart';
 import '../../services/haptic_feedback_service.dart';
 import '../../services/chat/chat_word_filter_service.dart';
 import '../../services/chat/chat_draft_service.dart';
-import '../../services/chat/recent_rooms_service.dart';
 import '../../services/chat/mention_notification_service.dart';
 import '../../services/chat/user_block_service.dart';
 import '../../services/chat/unread_tracker_service.dart';
@@ -270,7 +269,6 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
     // 🔥 Initialize User ID from UserService
     _userId = UserService.getCurrentUserId();
 
-    RecentRoomsService.instance.touch('energie', _room);
 
     // 🎥 Voice-Service: WebRTC → LiveKit Migration läuft. Init geschieht
     // jetzt via LiveKitCallService.joinRoom() beim User-Klick auf Voice-Button.

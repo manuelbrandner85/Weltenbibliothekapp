@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_wide.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 // OpenClaw v2.0
@@ -31,8 +32,7 @@ import 'profile_settings_screen.dart';
 // 🎨 NEW: Animation System
 // 🎨 NEW: Enhanced Themes
 import '../widgets/tutorial_overlay.dart';
-import '../widgets/pwa_install_prompt.dart'; // 📱 PWA INSTALL PROMPT (NEW Phase 3)
-import '../widgets/web_admin_fab.dart'; // 👑 WEB ADMIN FAB
+import '../widgets/web_admin_button.dart'; // 👑 WEB ADMIN FAB
 import '../widgets/web_logout_button.dart'; // 🚪 WEB LOGOUT BUTTON
 import 'package:flutter/foundation.dart' show kIsWeb;
 import '../data/hidden_facts.dart';
@@ -668,6 +668,9 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
       );
     }
 
+    final wide = wbIsWide(context);
+    Widget part(Widget row) => wide ? Expanded(child: row) : row;
+
     return Stack(
       children: [
         Scaffold(
@@ -806,7 +809,8 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                   // ConstrainedBox(minHeight) + IntrinsicHeight behält das
                   // luftige Layout auf hohen Screens und scrollt sonst.
                   SafeArea(
-                    child: LayoutBuilder(
+                    child: WbColumn(
+                        child: LayoutBuilder(
                       builder: (context, constraints) {
                         return SingleChildScrollView(
                           physics: const BouncingScrollPhysics(
@@ -906,6 +910,11 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                 ),
                                               );
                                             }),
+                                            if (kIsWeb) ...const [
+                                              WebAdminButton(),
+                                              SizedBox(width: 8),
+                                              WebLogoutButton(),
+                                            ],
                                           ],
                                         ),
                                       ],
@@ -1067,16 +1076,19 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                   Center(
                                     child: ConstrainedBox(
                                       constraints: const BoxConstraints(
-                                        maxWidth: 800,
+                                        maxWidth: kWbColumn,
                                       ),
                                       child: Padding(
                                         padding: const EdgeInsets.symmetric(
                                           horizontal: 16,
                                         ),
-                                        child: Column(
+                                        // On a wide window all four in a row.
+                                        child: Flex(
+                                          direction: wide
+                                              ? Axis.horizontal
+                                              : Axis.vertical,
                                           children: [
-                                            // Zeile 1: Materie + Energie
-                                            Row(
+                                            part(Row(
                                               children: [
                                                 Expanded(
                                                   child: _buildQuadWorldCard(
@@ -1126,10 +1138,9 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                   ),
                                                 ),
                                               ],
-                                            ),
-                                            const SizedBox(height: 10),
-                                            // Zeile 2: Vorhang + Ursprung
-                                            Row(
+                                            )),
+                                            const SizedBox(width: 10, height: 10),
+                                            part(Row(
                                               children: [
                                                 Expanded(
                                                   child: _buildQuadWorldCard(
@@ -1179,7 +1190,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                   ),
                                                 ),
                                               ],
-                                            ),
+                                            )),
                                           ],
                                         ),
                                       ),
@@ -1193,7 +1204,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                           ),
                         );
                       },
-                    ),
+                    )),
                   ),
                 ],
               ),
@@ -1212,16 +1223,6 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
             },
           ),
 
-        // 📱 PWA INSTALL PROMPT (NEW Phase 3)
-        const PWAInstallPrompt(),
-
-        // 👑 WEB ADMIN FAB (nur auf Web für Admins sichtbar)
-        if (kIsWeb)
-          const Positioned(bottom: 20, right: 20, child: WebAdminFab()),
-
-        // 🚪 WEB LOGOUT (nur auf Web sichtbar)
-        if (kIsWeb)
-          const Positioned(top: 40, right: 16, child: WebLogoutButton()),
       ],
     );
   }

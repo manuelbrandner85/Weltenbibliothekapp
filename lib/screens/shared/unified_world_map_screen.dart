@@ -99,6 +99,7 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
+      fullWidth: true,
       backgroundColor: const Color(0xFF070605),
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(),

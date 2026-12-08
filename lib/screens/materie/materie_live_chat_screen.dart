@@ -86,7 +86,6 @@ import '../../services/haptic_feedback_service.dart';
 import '../../services/offline_sync_service.dart';
 import '../../services/chat/chat_word_filter_service.dart';
 import '../../services/chat/chat_draft_service.dart';
-import '../../services/chat/recent_rooms_service.dart';
 import '../../services/chat/mention_notification_service.dart';
 import '../../services/chat/user_block_service.dart';
 import '../../services/chat/unread_tracker_service.dart';
@@ -258,7 +257,6 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     // als "von anderen" zählten. Jetzt synchron mit Supabase-Session.
     _userId = supabase.auth.currentUser?.id ?? UserService.getCurrentUserId();
 
-    RecentRoomsService.instance.touch('materie', _room);
 
     // 🎥 Voice-Service: WebRTC → LiveKit Migration läuft. Init geschieht
     // jetzt via LiveKitCallService.joinRoom() beim User-Klick auf Voice-Button.

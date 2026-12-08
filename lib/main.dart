@@ -20,13 +20,11 @@ import 'core/responsive.dart'; // 📐 Global text-scale clamp
 import 'screens/shared/wb_3d_showcase_screen.dart'; // 🧊 3D-Schaufenster
 import 'screens/cinematic_splash_screen.dart'; // 🎬 Cinematic Splash (Mobile only)
 import 'screens/portal_home_screen.dart'; // 🌀 Portal (NACH Tutorial)
-import 'widgets/web_phone_frame.dart';
+import 'services/live_room.dart';
 import 'screens/web/web_auth_gate.dart'; // 🌐 Web Auth Gate
 import 'screens/web/web_admin_panel.dart'; // 👑 Web Admin Panel
 import 'widgets/livekit_floating_button.dart'; // 🎈 Schwebender Zurück-zum-Call-Button
 import 'core/app_navigator_key.dart'; // 🔑 Globaler Navigator-Key (geteilt)
-import 'screens/shared/livekit_group_call_screen.dart'; // 🎥 Live-Call-Screen (Deep-Link)
-import 'services/storage_service.dart'; // 👤 Profil für Deep-Link-Join
 import 'screens/energie_world_screen.dart'; // ✅ FIXED: Correct path
 import 'screens/achievements_screen.dart';
 import 'screens/daily_challenges_screen.dart'; // 🎯 Daily Challenges
@@ -174,14 +172,9 @@ Future<void> _startApp() async {
 
         switch (type) {
           case 'livekit_invite':
-            // Live-Call-Einladung: direkt in den Raum springen.
-            final inviteRoom = data['room_name']?.toString() ??
-                data['roomName']?.toString() ??
-                '';
-            final inviteWorld = data['world']?.toString() ?? 'materie';
-            if (inviteRoom.isNotEmpty) {
-              _joinLiveFromDeepLink(nav, inviteRoom, inviteWorld);
-            }
+          case 'live_reminder':
+            final world = data['world']?.toString() ?? '';
+            if (worldNames.containsKey(world)) openLive(nav.context, world);
             break;
           case 'chat_message':
           case 'mention':
@@ -360,7 +353,6 @@ class _WebScrollBehavior extends MaterialScrollBehavior {
       };
 }
 
-/// Joins a LiveKit live-call room from a push-notification deep link.
 /// Top-level references keep the AppLinks instance and its stream subscription
 /// alive for the whole app lifetime (prevents GC of the deep-link listener).
 AppLinks? _appLinks;
@@ -369,9 +361,8 @@ StreamSubscription<Uri>? _linkSub;
 /// Parses an incoming weltenbibliothek:// deep link and joins a live room.
 void _handleIncomingUri(Uri uri) {
   if (uri.scheme != 'weltenbibliothek' || uri.host != 'live') return;
-  final room = uri.queryParameters['room'] ?? '';
   final world = uri.queryParameters['world'] ?? 'materie';
-  if (room.isEmpty) return;
+  if (!worldNames.containsKey(world)) return;
   void go() {
     final nav = appNavigatorKey.currentState;
     if (nav == null) {
@@ -379,46 +370,10 @@ void _handleIncomingUri(Uri uri) {
       WidgetsBinding.instance.addPostFrameCallback((_) => go());
       return;
     }
-    _joinLiveFromDeepLink(nav, room, world);
+    openLive(nav.context, world);
   }
 
   go();
-}
-
-/// Pulls the local display name + avatar from the stored profile so the
-/// invited user appears with their identity.
-void _joinLiveFromDeepLink(
-  NavigatorState nav,
-  String roomName,
-  String world,
-) {
-  String displayName = 'Mitglied';
-  String? avatarUrl;
-  try {
-    final storage = StorageService();
-    final m = storage.getMaterieProfile();
-    final e = storage.getEnergieProfile();
-    if (m != null && m.username.isNotEmpty) {
-      displayName = m.username;
-      avatarUrl = m.avatarUrl;
-    } else if (e != null && e.username.isNotEmpty) {
-      displayName = e.username;
-      avatarUrl = e.avatarUrl;
-    }
-  } catch (_) {
-    // Profile not loadable -> join as anonymous member.
-  }
-  nav.push(
-    MaterialPageRoute(
-      fullscreenDialog: true,
-      builder: (_) => LiveKitGroupCallScreen(
-        roomName: roomName,
-        world: world,
-        displayName: displayName,
-        avatarUrl: avatarUrl,
-      ),
-    ),
-  );
 }
 
 class WeltenbibliothekApp extends StatefulWidget {
@@ -587,9 +542,7 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
             );
             // Clamp oversized OS font settings app-wide so huge accessibility
             // text sizes can't break layouts.
-            final app =
-                clampTextScale(context, WBOfflineBanner(child: content));
-            return kIsWeb ? WebPhoneFrame(child: app) : app;
+            return clampTextScale(context, WBOfflineBanner(child: content));
           },
           // Film, dann Web: Anmeldung, Handy: UpdateGate fuer OTA-Patches
           home: const _EntryGate(),

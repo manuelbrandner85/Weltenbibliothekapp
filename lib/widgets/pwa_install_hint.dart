@@ -1,13 +1,6 @@
 // PWA-Install-Hint — Web-only Banner mit Tipp zur Installation.
 //
-// Erscheint nur auf Flutter Web. Mobile-App ignoriert. Einmal pro Session
-// verworfen (SharedPreferences mit Session-Token gespeichert). Zeigt
-// die Browser-spezifischen Schritte nicht — verlässt sich auf den
-// Browser-Install-Button im Menü.
-//
-// Bewusst kein dart:js_interop / beforeinstallprompt — minimaler
-// Aufwand bei maximalem Hinweis-Wert. Kann in einer Iteration später
-// auf programmatischen Prompt aufgerüstet werden.
+// Erscheint nur im Browser, bis er geschlossen wird.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, kDebugMode, debugPrint;
@@ -51,6 +44,125 @@ class _PwaInstallHintState extends State<PwaInstallHint> {
     }
   }
 
+  void _explain() {
+      showDialog<void>(
+        context: context,
+        builder: (context) => WBAlertDialog(
+          backgroundColor: const Color(0xFF201B18),
+          shape: WBSlabShape(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          title: const Row(
+            children: [
+              Icon(Icons.install_mobile, color: Colors.white),
+              SizedBox(width: 12),
+              Text(
+                'App installieren',
+                style: TextStyle(color: Colors.white),
+              ),
+            ],
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'So installierst du die Weltenbibliothek:',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Chrome/Android
+              _buildInstructionItem(
+                icon: Icons.android,
+                title: 'Chrome (Android)',
+                steps: [
+                  'Tippe auf Menü (⋮)',
+                  'Wähle "App installieren"',
+                  'Bestätige die Installation',
+                ],
+              ),
+
+              const SizedBox(height: 16),
+
+              // Safari/iOS
+              _buildInstructionItem(
+                icon: Icons.apple,
+                title: 'Safari (iOS)',
+                steps: [
+                  'Tippe auf Teilen-Icon (□↑)',
+                  'Scrolle zu "Zum Home-Bildschirm"',
+                  'Tippe auf "Hinzufügen"',
+                ],
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+                _dismiss();
+              },
+              child: const Text(
+                'Verstanden',
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
+          ],
+        ),
+      );
+  }
+
+  Widget _buildInstructionItem({
+    required IconData icon,
+    required String title,
+    required List<String> steps,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(icon, color: Colors.white70, size: 20),
+            const SizedBox(width: 8),
+            Text(
+              title,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        ...steps.map((step) => Padding(
+              padding: const EdgeInsets.only(left: 28, bottom: 4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    '• ',
+                    style: TextStyle(color: Colors.white60),
+                  ),
+                  Expanded(
+                    child: Text(
+                      step,
+                      style: const TextStyle(
+                        color: Colors.white60,
+                        fontSize: 14,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            )),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (!kIsWeb || !_show) return const SizedBox.shrink();
@@ -61,25 +173,16 @@ class _PwaInstallHintState extends State<PwaInstallHint> {
         padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
         decoration: WBBoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          gradient: LinearGradient(
-            colors: [
-              const Color(0xFF00D4AA).withValues(alpha: 0.16),
-              const Color(0xFF00D4AA).withValues(alpha: 0.04),
-            ],
-          ),
-          border: Border.all(
-            color: const Color(0xFF00D4AA).withValues(alpha: 0.4),
-          ),
+          color: const Color(0xFF1F1F23),
         ),
         child: Row(
           children: [
             const Icon(Icons.install_mobile_rounded,
-                color: Color(0xFF00D4AA), size: 18),
+                color: Colors.white70, size: 18),
             const SizedBox(width: 10),
             const Expanded(
               child: Text(
-                'Tipp: Im Browser-Menü kannst du die App installieren — '
-                'läuft dann wie eine native App.',
+                'Du kannst die Weltenbibliothek wie eine App installieren.',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 14,
@@ -87,6 +190,7 @@ class _PwaInstallHintState extends State<PwaInstallHint> {
                 ),
               ),
             ),
+            TextButton(onPressed: _explain, child: const Text('So geht es')),
             IconButton(
               tooltip: 'Schließen',
               padding: EdgeInsets.zero,

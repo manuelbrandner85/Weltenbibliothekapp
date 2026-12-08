@@ -28,6 +28,7 @@ import '../../services/cowatch_service.dart';
 import '../../services/incall_chat_service.dart';
 import '../../services/livekit_call_service.dart';
 import '../../services/live_caption_service.dart';
+import '../../services/live_room.dart';
 import '../../services/livekit_moderation_service.dart';
 import '../../services/pip_service.dart';
 import '../../services/recording_service.dart';
@@ -37,6 +38,7 @@ import '../../services/storage_service.dart';
 import '../../widgets/cowatch_panel.dart';
 import '../../widgets/incall_chat_panel.dart';
 import '../../widgets/live_caption_overlay.dart';
+import '../../widgets/live/live_picture.dart';
 import '../../widgets/livekit_invite_sheet.dart';
 import '../../widgets/livekit_mini_bar.dart';
 import '../../widgets/livekit_reactions_overlay.dart';
@@ -476,30 +478,6 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
                     world: widget.world,
                     roomName: widget.roomName,
                     service: svc,
-                    onCoWatch: () async {
-                      final url =
-                          await showCoWatchInputDialog(context, widget.world);
-                      if (url == null || !mounted) return;
-                      await CoWatchService.instance.loadVideo(url);
-                      final vid = CoWatchService.instance.currentVideoId;
-                      if (vid == null) {
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                  'Video konnte nicht erkannt werden. Bitte gültigen YouTube-Link verwenden.'),
-                              behavior: SnackBarBehavior.floating,
-                            ),
-                          );
-                        }
-                        return;
-                      }
-                      setState(() {
-                        _coWatchVideoId = vid;
-                        _coWatchVisible = true;
-                        _coWatchIsHost = true;
-                      });
-                    },
                     onToggleChat: () {
                       setState(() {
                         _chatVisible = !_chatVisible;
@@ -541,7 +519,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
         return _StatusView(
           icon: Icons.cell_tower_rounded,
           title: title,
-          subtitle: 'Raum: ${_roomDisplayName(widget.roomName)}',
+          subtitle: liveRoomLabel(widget.world),
           accent: accent,
           showSpinner: true,
         );
@@ -566,7 +544,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
           return _StatusView(
             icon: Icons.cell_tower_rounded,
             title: 'Verbinde …',
-            subtitle: 'Raum: ${_roomDisplayName(widget.roomName)}',
+            subtitle: liveRoomLabel(widget.world),
             accent: accent,
             showSpinner: true,
           );
@@ -649,16 +627,6 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
     }
   }
 
-  String _roomDisplayName(String r) {
-    final parts = r.split('-');
-    if (parts.length >= 3) {
-      final last = parts.skip(2).join(' ');
-      return last.isNotEmpty
-          ? '${last[0].toUpperCase()}${last.substring(1)}'
-          : r;
-    }
-    return r;
-  }
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

@@ -453,6 +453,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
+      fullWidth: true,
       world: WBWorld.materie,
       backgroundColor: _bgDark,
       appBar: _buildAppBar(),

@@ -458,7 +458,7 @@ void _showParticipantSheet(
                     TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
               ),
               subtitle: Text(
-                'Audio-Track wird serverseitig gemutet',
+                'Das Mikrofon wird für alle ausgeschaltet',
                 style: TextStyle(color: Colors.white.withValues(alpha: 0.55)),
               ),
               onTap: () => runModeration(
@@ -493,7 +493,7 @@ void _showParticipantSheet(
                     color: Color(0xFFE53935), fontWeight: FontWeight.bold),
               ),
               subtitle: Text(
-                'Teilnehmer wird disconnected',
+                'Die Person verlässt das Gespräch',
                 style: TextStyle(color: Colors.white.withValues(alpha: 0.55)),
               ),
               onTap: () =>

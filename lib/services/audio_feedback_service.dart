@@ -14,8 +14,11 @@ import 'package:livekit_client/livekit_client.dart' as lk;
 // ─── Raum-Themes (B10.6) ────────────────────────────────────────────────────
 
 enum RoomTheme {
-  /// Standard — Welt-spezifischer Painter (bisheriges Aussehen)
+  /// Foto des Live-Raums.
   standard,
+
+  /// Muster der Welt.
+  muster,
 
   /// Materie: pulsierendes Netzwerk-Geflecht + blaue Datenpunkte
   netzwerk,
@@ -34,7 +37,9 @@ extension RoomThemeInfo on RoomTheme {
   String get label {
     switch (this) {
       case RoomTheme.standard:
-        return 'Standard';
+        return 'Raum';
+      case RoomTheme.muster:
+        return 'Muster';
       case RoomTheme.netzwerk:
         return 'Netzwerk';
       case RoomTheme.kosmos:
@@ -49,7 +54,9 @@ extension RoomThemeInfo on RoomTheme {
   String get description {
     switch (this) {
       case RoomTheme.standard:
-        return 'Welt-spezifisches Standard-Design';
+        return 'Foto des Live-Raums';
+      case RoomTheme.muster:
+        return 'Ruhiges Muster deiner Welt';
       case RoomTheme.netzwerk:
         return 'Pulsierendes Datennetz mit Knotenpunkten';
       case RoomTheme.kosmos:
@@ -64,6 +71,7 @@ extension RoomThemeInfo on RoomTheme {
   IconData get icon {
     switch (this) {
       case RoomTheme.standard:
+      case RoomTheme.muster:
         return Icons.palette_outlined;
       case RoomTheme.netzwerk:
         return Icons.account_tree_rounded;
@@ -80,6 +88,7 @@ extension RoomThemeInfo on RoomTheme {
   bool availableFor(String world) {
     switch (this) {
       case RoomTheme.standard:
+      case RoomTheme.muster:
         return true;
       case RoomTheme.netzwerk:
       case RoomTheme.kosmos:

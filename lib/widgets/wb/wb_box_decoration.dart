@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/wb_cinematic_tokens.dart';
 import '../cinematic/wb_remote_asset.dart';
+import 'wb_wide.dart';
 
 export '../../theme/wb_cinematic_tokens.dart' show WBWorld, WBCinematicContext;
 
@@ -599,7 +600,10 @@ class WBScaffold extends Scaffold {
   WBScaffold({
     super.key,
     WBWorld? world,
-    super.appBar,
+
+    /// The body uses the whole width of a PC window.
+    bool fullWidth = false,
+    PreferredSizeWidget? appBar,
     Widget? body,
     Widget? floatingActionButton,
     super.floatingActionButtonLocation,
@@ -619,18 +623,30 @@ class WBScaffold extends Scaffold {
     super.extendBody,
     super.drawerEnableOpenDragGesture,
     super.endDrawerEnableOpenDragGesture,
-    super.extendBodyBehindAppBar,
+    bool extendBodyBehindAppBar = false,
   }) : super(
+          extendBodyBehindAppBar: extendBodyBehindAppBar,
+          appBar: appBar == null || fullWidth
+              ? appBar
+              : WbColumnBar(
+                  bar: appBar,
+                  wall: extendBodyBehindAppBar ||
+                          backgroundColor == Colors.transparent
+                      ? null
+                      : WBPageDecoration(world),
+                ),
           floatingActionButton: floatingActionButton == null || world == null
               ? floatingActionButton
               : _WorldColors(world, floatingActionButton),
-          body: body == null || backgroundColor == Colors.transparent
-              ? body
-              : SizedBox.expand(
+          body: body == null
+              ? null
+              : backgroundColor == Colors.transparent
+                  ? WbColumn(fullWidth: fullWidth, child: body)
+                  : SizedBox.expand(
                   child: DecoratedBox(
                     decoration: WBPageDecoration(world),
-                    child: Align(
-                      alignment: Alignment.topLeft,
+                    child: WbColumn(
+                      fullWidth: fullWidth,
                       child: world == null ? body : _WorldColors(world, body),
                     ),
                   ),

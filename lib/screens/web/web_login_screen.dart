@@ -9,15 +9,16 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart' show kIsWeb, kDebugMode, debugPrint;
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../config/api_config.dart';
 
-import '../../widgets/live/live_picture.dart';
+import '../../widgets/cinematic/wb_adaptive_backdrop.dart';
 
 class WebLoginScreen extends StatefulWidget {
   final VoidCallback? onLoginSuccess;
@@ -50,8 +51,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
   // via env.ROOT_ADMIN_PASSWORD. Client schickt PW an /api/profile/materie,
   // Worker antwortet 200 (OK) oder 403 (Falsches PW).
 
-  static const Color _gold = Color(0xFFC9A84C);
-  static const Color _goldLight = Color(0xFFE0C872);
+  static const Color _accent = Color(0xFF7DA7FF);
   static const Color _surface = Color(0xFF141414);
   static const Color _border = Color(0xFF2A2A2A);
 
@@ -338,13 +338,15 @@ class _WebLoginScreenState extends State<WebLoginScreen>
 
   @override
   Widget build(BuildContext context) {
-    assert(kIsWeb, 'WebLoginScreen ist nur für Web.');
-
     return WBScaffold(
+      fullWidth: true,
       backgroundColor: Colors.black,
-      body: LivePicture(
-        'assets/live/library.webp',
-        shade: 0.6,
+      // The same moving picture as behind the portal.
+      body: WbAdaptiveBackdrop(
+        videoAsset: 'assets/videos/portal_ambient_loop.mp4',
+        fallbackImage: 'assets/images/portal_ambient_fallback.webp',
+        forceVideo: true,
+        overlayColor: Colors.black.withValues(alpha: 0.45),
         child: Center(
           child: SingleChildScrollView(
             child: Container(
@@ -355,27 +357,37 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text(
-                    'Weltenbibliothek',
+                  Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: 'Welten\n',
+                          style: GoogleFonts.inter(fontWeight: FontWeight.w200),
+                        ),
+                        TextSpan(
+                          text: 'Bibliothek',
+                          style: GoogleFonts.inter(
+                            fontWeight: FontWeight.w300,
+                            color: const Color(0xFF5B8DEF),
+                          ),
+                        ),
+                      ],
+                    ),
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 30,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 38,
+                      height: 1.1,
                       letterSpacing: 0,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 12),
                   const Text(
                     'Vier Welten voller Wissen',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 16,
-                      letterSpacing: 0,
-                    ),
+                    style: TextStyle(color: Colors.white70, fontSize: 16),
                   ),
-                  const SizedBox(height: 48),
+                  const SizedBox(height: 36),
                   Container(
                     padding: const EdgeInsets.all(28),
                     decoration: WBBoxDecoration(
@@ -405,7 +417,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                             child: Text(
                               'Admin-Zugang erkannt',
                               style: TextStyle(
-                                color: _gold,
+                                color: _accent,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -521,7 +533,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                               width: 28,
                               height: 28,
                               child: CircularProgressIndicator(
-                                color: _gold,
+                                color: _accent,
                                 strokeWidth: 2.5,
                               ),
                             ),
@@ -533,7 +545,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                               ElevatedButton(
                                 onPressed: _login,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: _gold,
+                                  backgroundColor: _accent,
                                   foregroundColor: Colors.black,
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 14),
@@ -553,9 +565,9 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                                 OutlinedButton(
                                   onPressed: _requestAccess,
                                   style: OutlinedButton.styleFrom(
-                                    foregroundColor: _goldLight,
+                                    foregroundColor: _accent,
                                     side: const BorderSide(
-                                        color: _gold, width: 1),
+                                        color: _accent, width: 1),
                                     padding: const EdgeInsets.symmetric(
                                         vertical: 14),
                                     shape: WBSlabShape(
@@ -644,7 +656,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
           ),
           focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: _gold, width: 1.5),
+            borderSide: const BorderSide(color: _accent, width: 1.5),
           ),
         ),
       );

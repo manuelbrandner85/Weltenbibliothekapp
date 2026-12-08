@@ -182,6 +182,15 @@ import 'package:weltenbibliothek/screens/vorhang/vorhang_research_tab.dart' as s
 import 'package:weltenbibliothek/screens/vorhang/vorhang_symbol_decoder_screen.dart' as s162;
 import 'package:weltenbibliothek/screens/vorhang_modul_screen.dart' as s163;
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:weltenbibliothek/screens/energie_world_screen.dart';
+import 'package:weltenbibliothek/screens/materie/claim_check_screen.dart';
+import 'package:weltenbibliothek/screens/materie/world_today_screen.dart';
+import 'package:weltenbibliothek/screens/ursprung/nature_place_screen.dart';
+import 'package:weltenbibliothek/screens/vorhang/see_through_screen.dart';
+import 'package:weltenbibliothek/screens/vorhang/vorhang_world_screen.dart';
+import 'package:weltenbibliothek/screens/web/web_login_screen.dart';
+
 import 'memory_database.dart';
 
 Future<void> _font(String family, String file) async {
@@ -194,6 +203,13 @@ Future<void> _font(String family, String file) async {
 
 void main() {
   final screens = <String, Widget Function()>{
+    'web_login': () => const WebLoginScreen(),
+    'world_vorhang': () => const ProviderScope(child: VorhangWorldScreen()),
+    'world_energie': () => const ProviderScope(child: EnergieWorldScreen()),
+    'claim_check': () => const ClaimCheckScreen(),
+    'world_today': () => const WorldTodayScreen(),
+    'nature_places': () => const NaturePlacesScreen(),
+    'see_through': () => const SeeThroughScreen(),
     'achievements': () => const s0.AchievementsScreen(),
     'cloudflare_notification_settings': () => const s2.CloudflareNotificationSettingsScreen(),
     'daily_challenges': () => const s3.DailyChallengesScreen(),
@@ -494,6 +510,33 @@ void main() {
           File('build/shots/tall_$name.png')
               .writeAsBytesSync(png!.buffer.asUint8List());
         });
+      }
+      // The same page in a browser window on a PC.
+      if (const {
+        'web_login', 'portal_home', 'world_vorhang', 'world_energie',
+        'spirit_tab_modern', 'numerology_calculator', 'birth_chart_360',
+        'tarot_oracle', 'ursprung_chat_tab', 'world_news', 'world_learn',
+        'kaninchenbau', 'profile_settings', 'nature_places', 'see_through',
+        'materie_karte_tab_pro', 'crystal_library', 'recherche',
+        'world_today', 'achievements',
+      }.contains(name)) {
+        tester.view.physicalSize = const Size(1440, 900);
+        tester.view.devicePixelRatio = 1;
+        tester.view.padding = FakeViewPadding.zero;
+        for (var i = 0; i < 4; i++) {
+          await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 250)));
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        await tester.runAsync(() async {
+          final box =
+              key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+          final png = await (await box.toImage())
+              .toByteData(format: ui.ImageByteFormat.png);
+          File('build/shots/wide_$name.png')
+              .writeAsBytesSync(png!.buffer.asUint8List());
+        });
+        tester.view.devicePixelRatio = 2.75;
       }
       // Lays out what lies below the fold to find texts that do not fit.
       tester.view.physicalSize = const Size(1080, 12000);

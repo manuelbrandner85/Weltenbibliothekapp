@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_wide.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/foundation.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -103,6 +104,7 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
       data: WbDesign.themeFor(context, 'materie'),
       child: WBScaffold(
         world: WBWorld.materie,
+        fullWidth: true,
         extendBody: true,
         appBar: WBGlassAppBar(
           world: WBWorld.materie,
@@ -143,7 +145,7 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
                           child: TickerMode(
                             enabled: _currentIndex == 1,
                             child: _researchOpened
-                                ? const RechercheScreen()
+                                ? const WbColumn(child: RechercheScreen())
                                 : const SizedBox.shrink(),
                           ),
                         ),
@@ -151,7 +153,11 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
                           ignoring: _currentIndex == 1,
                           child: WBTabSwitcher(
                             index: _currentIndex,
-                            child: tabs[_currentIndex],
+                            child: WbColumn(
+                        // Start page and map use the whole window.
+                        fullWidth: _currentIndex == 0 || _currentIndex == 3,
+                        child: tabs[_currentIndex],
+                      ),
                           ),
                         ),
                       ],

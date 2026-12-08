@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_wide.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -44,7 +45,9 @@ class WBFloatingNav extends StatelessWidget {
       top: false,
       minimum: const EdgeInsets.only(bottom: 16),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: WBSpace.xl),
+        padding: EdgeInsets.symmetric(
+          horizontal: wbSide(context, WBSpace.xl, width: 680),
+        ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(WBRadius.xl),
           child: BackdropFilter(

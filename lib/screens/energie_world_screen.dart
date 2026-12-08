@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_wide.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/foundation.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -125,6 +126,7 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
       data: WbDesign.themeFor(context, 'energie'),
       child: WBScaffold(
         world: WBWorld.energie,
+        fullWidth: true,
         extendBody: true,
         appBar: WBGlassAppBar(
           world: WBWorld.energie,
@@ -159,7 +161,11 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
                   Expanded(
                     child: WBTabSwitcher(
                       index: activeIndex,
-                      child: tabs[activeIndex],
+                      child: WbColumn(
+                        // Start page and map use the whole window.
+                        fullWidth: activeIndex == 0 || activeIndex == 3,
+                        child: tabs[activeIndex],
+                      ),
                     ),
                   ),
                 ],

@@ -1,6 +1,5 @@
 part of '../livekit_group_call_screen.dart';
 
-/// Globaler ValueNotifier für Spatial-Audio-Toggle (UI-State, kein setState im Screen).
 // Pulsierender roter Punkt für REC-Indikator
 class _BlinkingDot extends StatefulWidget {
   const _BlinkingDot();
@@ -138,17 +137,6 @@ class _TopBar extends StatelessWidget {
     }
   }
 
-  String _roomDisplayName(String r) {
-    final parts = r.split('-');
-    if (parts.length >= 3) {
-      final last = parts.skip(2).join(' ');
-      return last.isNotEmpty
-          ? '${last[0].toUpperCase()}${last.substring(1)}'
-          : r;
-    }
-    return r;
-  }
-
   void _showMoreOptions(BuildContext context) {
     final accent = WbDesign.accent(world);
     showModalBottomSheet<void>(
@@ -192,7 +180,7 @@ class _TopBar extends StatelessWidget {
                       Icon(Icons.tune_rounded, color: accent, size: 20),
                       const SizedBox(width: 10),
                       Text(
-                        'Weitere Optionen',
+                        'Mehr',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 16,
@@ -215,7 +203,7 @@ class _TopBar extends StatelessWidget {
                         _MoreOptionTile(
                           icon: Icons.person_add_alt_1_rounded,
                           title: 'Einladen',
-                          subtitle: 'Andere in diesen Live-Call holen',
+                          subtitle: 'Andere in dieses Gespräch holen',
                           active: false,
                           accent: accent,
                           onTap: () {
@@ -266,10 +254,10 @@ class _TopBar extends StatelessWidget {
                         // Co-Watch
                         _MoreOptionTile(
                           icon: Icons.tv_rounded,
-                          title: 'Co-Watch',
+                          title: 'Zusammen Video schauen',
                           subtitle: CoWatchService.instance.active
                               ? 'YouTube-Video läuft — Tippen zum Verwalten'
-                              : 'YouTube-Video gemeinsam anschauen',
+                              : 'Ein YouTube-Video für alle gleichzeitig',
                           active: CoWatchService.instance.active,
                           accent: accent,
                           onTap: () {
@@ -297,7 +285,7 @@ class _TopBar extends StatelessWidget {
                                   ? 'Laufende Aufnahme beenden'
                                   : isBusy
                                       ? 'Bitte warten…'
-                                      : 'Gesprächsaufnahme starten (MP4)',
+                                      : 'Das Gespräch als Video aufnehmen',
                               active: isRec,
                               accent: const Color(0xFFFF1744),
                               onTap: () {
@@ -354,7 +342,7 @@ class _TopBar extends StatelessWidget {
                           icon: audioOnly
                               ? Icons.headset_rounded
                               : Icons.headset_outlined,
-                          title: 'Nur Audio',
+                          title: 'Nur Ton',
                           subtitle: audioOnly
                               ? 'Kamera deaktiviert — spart Akku und Daten'
                               : 'Kamera ausschalten für mehr Akku-Laufzeit',
@@ -366,16 +354,16 @@ class _TopBar extends StatelessWidget {
                           },
                         ),
                         // ── Audio ─────────────────────────────────────────
-                        const _MoreSectionHeader('Audio'),
+                        const _MoreSectionHeader('Ton und Hintergrund'),
                         // Atmosphäre (Hintergrund-Sound)
                         _MoreOptionTile(
                           icon: soundscapeEnabled
                               ? Icons.graphic_eq_rounded
                               : Icons.music_note_rounded,
-                          title: 'Atmosphäre',
+                          title: 'Hintergrundklang',
                           subtitle: soundscapeEnabled
-                              ? 'Hintergrund-Sound läuft — Tippen zum Stoppen'
-                              : 'Beruhigender Hintergrund-Sound für den Call',
+                              ? 'Läuft. Tippen zum Ausschalten.'
+                              : 'Ruhiges Geräusch im Hintergrund',
                           active: soundscapeEnabled,
                           accent: accent,
                           onTap: () {
@@ -406,9 +394,9 @@ class _TopBar extends StatelessWidget {
                               AudioFeedbackService.instance.currentTheme;
                           return _MoreOptionTile(
                             icon: theme.icon,
-                            title: 'Raumstimmung: ${theme.label}',
+                            title: 'Hintergrund: ${theme.label}',
                             subtitle:
-                                'Hintergrund-Atmosphäre des Anrufs anpassen',
+                                'Hintergrund wählen',
                             active: theme != RoomTheme.standard,
                             accent: accent,
                             onTap: () {
@@ -424,10 +412,10 @@ class _TopBar extends StatelessWidget {
                             icon: spatialOn
                                 ? Icons.surround_sound_rounded
                                 : Icons.surround_sound_outlined,
-                            title: 'Spatial Audio',
+                            title: 'Wer spricht, wird hervorgehoben',
                             subtitle: spatialOn
-                                ? 'Aktiv — Sprecher im Fokus, andere leiser'
-                                : 'Aktiver Sprecher wird hervorgehoben',
+                                ? 'Eingeschaltet'
+                                : 'Ausgeschaltet',
                             active: spatialOn,
                             accent: accent,
                             onTap: () {
@@ -494,7 +482,7 @@ class _TopBar extends StatelessWidget {
                         Icon(Icons.palette_outlined, color: accent, size: 20),
                         const SizedBox(width: 10),
                         Text(
-                          'Raumstimmung',
+                          'Hintergrund wählen',
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 16,
@@ -820,7 +808,7 @@ class _TopBar extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            _roomDisplayName(roomName),
+                            liveRoomLabel(world),
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 16,
