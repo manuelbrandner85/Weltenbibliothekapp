@@ -214,8 +214,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
 
   /// Sends a chat tool and keeps what is typed so far.
   Future<void> _useTool() async {
-    final text =
-        await pickChatTool(context, _w, _blue);
+    final text = await pickChatTool(context, _w, _blue);
     if (text == null || !mounted || _isSending) return;
     final draft = _messageController.text;
     _messageController.text = text;

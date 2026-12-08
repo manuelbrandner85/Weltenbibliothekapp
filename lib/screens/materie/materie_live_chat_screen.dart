@@ -122,8 +122,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
   String get _w => widget.world.name;
   String get _label => '${_w[0].toUpperCase()}${_w.substring(1)}';
   bool get _isMaterie => widget.world == WBWorld.materie;
-  Color get _blue =>
-      _isMaterie ? const Color(0xFF2979FF) : WbDesign.accent(_w);
+  Color get _blue => _isMaterie ? const Color(0xFF2979FF) : WbDesign.accent(_w);
   Color get _red => _isMaterie ? const Color(0xFFE53935) : WbDesign.accent(_w);
 
   Color _shade(double by) => _isMaterie
@@ -402,12 +401,13 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       // Sync into user_data box so AdminStateNotifier can find it
       try {
         final unified = UnifiedStorageService();
-        if (_isMaterie) await unified.saveProfile('materie', {
-          'username': profile.username,
-          'role': profile.role ?? 'user',
-          'avatar_emoji': profile.avatarEmoji,
-          'avatar_url': profile.avatarUrl,
-        });
+        if (_isMaterie)
+          await unified.saveProfile('materie', {
+            'username': profile.username,
+            'role': profile.role ?? 'user',
+            'avatar_emoji': profile.avatarEmoji,
+            'avatar_url': profile.avatarUrl,
+          });
       } catch (e) {
         if (kDebugMode)
           debugPrint('materie_live_chat_screen: silent catch -> $e');
@@ -704,9 +704,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                         reconnecting: _reconnecting,
                         worldColor: _red,
                       ),
-                      if (!hideHeaders)
-                        LiveCard(
-                            world: _w, accent: _blue),
+                      if (!hideHeaders) LiveCard(world: _w, accent: _blue),
                       // 🚩 v5.44.2 Phase 2 (Beta): neuer PinsPollsHeader hinter Flag.
                       if (FeatureFlags.instance
                           .getSync(FeatureFlag.newPinsHeader))
@@ -944,15 +942,13 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
             }
             final item = chatItems[index - (_loadingOlder ? 1 : 0)];
             if (item['type'] == 'separator') {
-              return _buildDateSeparator(
-                  item['date'] as DateTime, _red);
+              return _buildDateSeparator(item['date'] as DateTime, _red);
             }
             if (item['type'] == 'unread_separator') {
               return Container(
                 margin: const EdgeInsets.symmetric(vertical: 8),
                 child: Row(children: [
-                  Expanded(
-                      child: Divider(color: _red, thickness: 0.5)),
+                  Expanded(child: Divider(color: _red, thickness: 0.5)),
                   const SizedBox(width: 8),
                   Container(
                     padding:
@@ -961,8 +957,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                       world: widget.world,
                       color: _red.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                          color: _red, width: 0.5),
+                      border: Border.all(color: _red, width: 0.5),
                     ),
                     child: Text('Neue Nachrichten',
                         style: TextStyle(
@@ -971,8 +966,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                             fontWeight: FontWeight.w600)),
                   ),
                   const SizedBox(width: 8),
-                  Expanded(
-                      child: Divider(color: _red, thickness: 0.5)),
+                  Expanded(child: Divider(color: _red, thickness: 0.5)),
                 ]),
               );
             }
@@ -1415,8 +1409,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
               // ADMIN: Pin/Unpin Message (E2)
               ListTile(
-                leading: Icon(Icons.push_pin_rounded,
-                    color: _blue),
+                leading: Icon(Icons.push_pin_rounded, color: _blue),
                 title: Text('Nachricht anpinnen $adminBadge',
                     style: TextStyle(color: _blue)),
                 onTap: () async {
@@ -1845,17 +1838,14 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                                 horizontal: 16, vertical: 10),
                             decoration: WBBoxDecoration(
                               world: widget.world,
-                              color: _red
-                                  .withValues(alpha: 0.15),
+                              color: _red.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
-                                  color: _red
-                                      .withValues(alpha: 0.4)),
+                                  color: _red.withValues(alpha: 0.4)),
                             ),
                             child: Text(labels[i],
                                 style: TextStyle(
-                                    color: _red,
-                                    fontWeight: FontWeight.w600)),
+                                    color: _red, fontWeight: FontWeight.w600)),
                           ),
                         )),
               ),

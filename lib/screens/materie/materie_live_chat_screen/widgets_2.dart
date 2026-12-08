@@ -129,8 +129,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
               children: [
                 // ➕ ATTACH-BUTTON (öffnet BottomSheet mit Bild/Mood/Avatar)
                 IconButton(
-                  icon: Icon(Icons.add_circle_outline,
-                      color: _blue, size: 28),
+                  icon: Icon(Icons.add_circle_outline, color: _blue, size: 28),
                   onPressed: _showAttachmentSheet,
                   tooltip: 'Anhänge & Profil',
                   padding: EdgeInsets.zero,
@@ -139,8 +138,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                 ),
 
                 IconButton(
-                  icon: Icon(Icons.build,
-                      color: _blue, size: 22),
+                  icon: Icon(Icons.build, color: _blue, size: 22),
                   onPressed: _useTool,
                   tooltip: 'Werkzeuge',
                   padding: EdgeInsets.zero,
@@ -417,8 +415,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
                 children: [
-                  Icon(Icons.alternate_email,
-                      color: _red, size: 20),
+                  Icon(Icons.alternate_email, color: _red, size: 20),
                   const SizedBox(width: 8),
                   Text('Erwähnungen (${mentions.length})',
                       style: const TextStyle(
@@ -451,12 +448,10 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                           padding: const EdgeInsets.all(12),
                           decoration: WBBoxDecoration(
                             world: widget.world,
-                            color:
-                                _red.withValues(alpha: 0.1),
+                            color: _red.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                                color: _red
-                                    .withValues(alpha: 0.3)),
+                            border:
+                                Border.all(color: _red.withValues(alpha: 0.3)),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -730,8 +725,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: RadialGradient(colors: [
-                            _blue
-                                .withValues(alpha: isMe ? 0.9 : 0.5),
+                            _blue.withValues(alpha: isMe ? 0.9 : 0.5),
                             const Color(0xFF1565C0)
                                 .withValues(alpha: isMe ? 0.7 : 0.3),
                           ]),
@@ -762,8 +756,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                               ? '${m.username.substring(0, 5)}…'
                               : m.username,
                       style: TextStyle(
-                        color:
-                            isMe ? _blue : Colors.grey[400],
+                        color: isMe ? _blue : Colors.grey[400],
                         fontSize: 12,
                         fontWeight: isMe ? FontWeight.bold : FontWeight.normal,
                       ),
