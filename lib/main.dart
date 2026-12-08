@@ -10,7 +10,6 @@ import 'core/device/wb_quality.dart'; // 🎚️ Adaptive Qualitaet (Phase 5)
 import 'widgets/cinematic/cinematic_settings.dart'; // 🎚️ Cinema-Settings-Store
 import 'package:app_links/app_links.dart'; // 🔗 Native Deep-Links
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'providers/app_providers.dart'; // 🆕 RIVERPOD für Admin-System
 import 'services/sqlite_storage_service.dart'; // 🗄️ SQLITE LOCAL STORAGE (Mobile)
 // 💾 SHARED PREFERENCES
 // Firebase DEAKTIVIERT - Jetzt Cloudflare
@@ -489,15 +488,15 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
   Widget build(BuildContext context) {
     return Consumer(
       builder: (context, ref, child) {
-        final themeService = ref.watch(themeServiceProvider);
         return MaterialApp(
           title: 'Weltenbibliothek',
           debugShowCheckedModeBanner: false,
           navigatorKey: appNavigatorKey,
 
-          // 🌗 THEME: Dark/Light via ThemeService (Toggle in Profil-Settings)
-          themeMode: themeService.themeMode,
-          theme: EnhancedAppThemes.lightTheme,
+          // Always dark, whatever the phone is set to: every screen is drawn
+          // for a dark background.
+          themeMode: ThemeMode.dark,
+          theme: EnhancedAppThemes.darkTheme,
           darkTheme: EnhancedAppThemes.darkTheme,
 
           // ═══════════════════════════════════════════════════════════

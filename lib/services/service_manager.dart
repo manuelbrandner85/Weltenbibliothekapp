@@ -3,7 +3,6 @@ import '../services/storage_service.dart';
 import 'dart:async';
 
 // Service imports (static imports required in Dart)
-import 'theme_service.dart';
 import 'local_chat_storage_service.dart'; // 💬 Local Chat Storage
 import 'invisible_auth_service.dart'; // 🔐 PHASE 1: AUTHENTICATION
 import 'sound_service.dart'; // ✅ PRODUCTION-READY: Real audio system
@@ -99,16 +98,6 @@ class ServiceManager {
         critical: true,
         timeout:
             const Duration(seconds: 5), // ✅ Erhöht von 2s auf 5s für Android
-      );
-
-      // ThemeService - Required for app theming
-      await _initializeService(
-        'ThemeService',
-        () async {
-          await ThemeService().init();
-        },
-        critical: true,
-        timeout: const Duration(seconds: 1),
       );
 
       // 💬 LocalChatStorageService - Offline-First Chat (NEW)

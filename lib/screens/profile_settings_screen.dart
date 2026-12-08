@@ -21,7 +21,6 @@ import '../services/haptic_feedback_service.dart'; // 📳 NEW: Haptic Feedback
 import '../services/privacy_mode_service.dart'; // 🛡️ D3
 import '../services/account_service.dart'; // ⚠️ v117 Konto-Verwaltung
 import '../services/unified_profile_service.dart'; // v117 Identitaet
-import '../widgets/theme_toggle_widget.dart';
 import 'shared/profile_editor_screen.dart'; // 🆕 NEW EDITOR
 import 'shared/secret_library_screen.dart'; // 📚 Geheime Bibliothek
 import '../services/gamification_service.dart';
@@ -340,13 +339,6 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
                         // DATENSCHUTZ-HINWEIS
                         _buildPrivacyNotice(),
-
-                        const SizedBox(height: 32),
-
-                        // DESIGN-EINSTELLUNGEN
-                        _buildSectionHeader('Design', Colors.teal),
-                        const SizedBox(height: 12),
-                        const ThemeToggleWidget(),
 
                         const SizedBox(height: 32),
 

@@ -97,6 +97,7 @@ class AppErrorWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData.dark(),
       home: WBScaffold(
         backgroundColor: const Color(0xFF0A0A0A),
         body: Center(
