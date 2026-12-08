@@ -306,8 +306,7 @@ jobs:
             else
               echo "⚠️ $v - Patch fehlgeschlagen (Release nicht registriert?)"
               # Shown on the run page, so the cause is visible without the log.
-              echo "::error::$v: $(sed 's/\[[0-9;]*m//g' /tmp/patch.log | grep -v -- '--dart-define' | grep -iE 'error|exception|fail|✗|limit|not ' | head -6 | cut -c1-240 | tr '
-' '|')"
+              echo "::error::$v: $(grep -v -- '--dart-define' /tmp/patch.log | grep -iE 'error|exception|fail|limit|not ' | head -6 | cut -c1-240 | tr -cd '[:print:][:space:]' | paste -sd '|')"
               FAIL_COUNT=$((FAIL_COUNT+1))
               FAILED_VERSIONS="$FAILED_VERSIONS $v"
             fi
