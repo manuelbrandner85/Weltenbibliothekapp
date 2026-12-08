@@ -568,7 +568,9 @@ class _BindRunePainter extends CustomPainter {
             shadows: const [
               Shadow(color: Color(0xFF4A3614), offset: Offset(1, 1.5)),
               Shadow(
-                  color: Color(0xE6000000), offset: Offset(2, 4), blurRadius: 5),
+                  color: Color(0xE6000000),
+                  offset: Offset(2, 4),
+                  blurRadius: 5),
             ],
           ),
         ),

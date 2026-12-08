@@ -1094,7 +1094,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
             width: 40,
             height: 40,
             decoration: WBCoinDecoration(Color(0xFF2F6FB5)),
-            child: const Icon(Icons.flight, color: WBCoinDecoration.ink, size: 20),
+            child:
+                const Icon(Icons.flight, color: WBCoinDecoration.ink, size: 20),
           ),
           const SizedBox(width: 12),
           Expanded(

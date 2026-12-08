@@ -707,7 +707,8 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                         width: 48,
                         height: 48,
                         decoration: WBCoinDecoration(Color(0xFFA855F7)),
-                        child: const Icon(Icons.diamond, color: WBCoinDecoration.ink),
+                        child: const Icon(Icons.diamond,
+                            color: WBCoinDecoration.ink),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -1316,7 +1317,8 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                       width: 48,
                       height: 48,
                       decoration: WBCoinDecoration(Color(0xFFA855F7)),
-                      child: const Icon(Icons.diamond, color: WBCoinDecoration.ink),
+                      child: const Icon(Icons.diamond,
+                          color: WBCoinDecoration.ink),
                     ),
                     const SizedBox(width: 12),
                     const Expanded(

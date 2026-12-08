@@ -452,16 +452,15 @@ class _GeometryPainter extends CustomPainter {
     );
   }
 
-  void _drawArcPart(Path wire, Offset c, double r,
-      double startAngle, double sweepAngle, double prog) {
+  void _drawArcPart(Path wire, Offset c, double r, double startAngle,
+      double sweepAngle, double prog) {
     final actualSweep = sweepAngle * prog.clamp(0.0, 1.0);
     if (actualSweep <= 0) return;
     final rect = Rect.fromCircle(center: c, radius: r);
     wire.addArc(rect, startAngle, actualSweep);
   }
 
-  void _drawCircle(
-      Path wire, Offset c, double r, double prog) {
+  void _drawCircle(Path wire, Offset c, double r, double prog) {
     _drawArcPart(wire, c, r, -math.pi / 2, 2 * math.pi, prog);
   }
 
@@ -487,8 +486,8 @@ class _GeometryPainter extends CustomPainter {
     final left = Offset(c.dx - r / 2, c.dy);
     final right = Offset(c.dx + r / 2, c.dy);
     _drawCircle(wire, left, r, math.min(1.0, progress * 2));
-    _drawCircle(wire, right, r,
-        math.max(0, math.min(1.0, (progress - 0.5) * 2)));
+    _drawCircle(
+        wire, right, r, math.max(0, math.min(1.0, (progress - 0.5) * 2)));
   }
 
   void _drawMetatronCube(Path wire, Offset c, double r) {
@@ -588,7 +587,8 @@ class _GeometryPainter extends CustomPainter {
     for (var i = 0; i < ringCount; i++) {
       final rp = ((progress - i * perRing) / perRing).clamp(0.0, 1.0);
       if (rp <= 0) continue;
-      final rect = Rect.fromCenter(center: Offset.zero, width: r * 2, height: r * 0.6);
+      final rect =
+          Rect.fromCenter(center: Offset.zero, width: r * 2, height: r * 0.6);
       wire.addPath(
         (Path()..addArc(rect, 0, 2 * math.pi * rp))
             .transform(Matrix4.rotationZ(i * math.pi / ringCount).storage),

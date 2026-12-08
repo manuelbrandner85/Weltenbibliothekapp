@@ -332,15 +332,15 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
             height: 160,
             child: WBBoard.paper(
                 child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: CustomPaint(
-              size: Size.infinite,
-              painter: _TrendChartPainter(
-                scans: _scans.take(20).toList().reversed.toList(),
-                chakraOrder: _chakraOrder,
-                colors: _chakraColors,
-              ),
-            ))),
+                    padding: const EdgeInsets.all(14),
+                    child: CustomPaint(
+                      size: Size.infinite,
+                      painter: _TrendChartPainter(
+                        scans: _scans.take(20).toList().reversed.toList(),
+                        chakraOrder: _chakraOrder,
+                        colors: _chakraColors,
+                      ),
+                    ))),
           ),
           const SizedBox(height: 8),
           Wrap(

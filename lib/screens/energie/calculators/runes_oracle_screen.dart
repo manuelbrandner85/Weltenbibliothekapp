@@ -614,8 +614,8 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                       height: 60,
                       decoration: WBCoinDecoration(_accent),
                       child: const Center(
-                          child:
-                              Icon(Icons.auto_awesome, color: WBCoinDecoration.ink, size: 26)),
+                          child: Icon(Icons.auto_awesome,
+                              color: WBCoinDecoration.ink, size: 26)),
                     ),
                   ),
                   const SizedBox(height: 10),

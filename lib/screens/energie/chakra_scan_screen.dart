@@ -757,8 +757,8 @@ class _ChakraWheel extends StatelessWidget {
               for (var i = 0; i < scores.length; i++)
                 Positioned.fromRect(
                   rect: Rect.fromCircle(
-                    center: _WheelPainter.end(scores, i, const Size(220, 220),
-                        pulseCtrl.value),
+                    center: _WheelPainter.end(
+                        scores, i, const Size(220, 220), pulseCtrl.value),
                     radius: 14,
                   ),
                   child: WBGem(
@@ -779,7 +779,8 @@ class _WheelPainter extends CustomPainter {
 
   const _WheelPainter({required this.scores, required this.pulse});
 
-  static Offset end(List<_ChakraScore> scores, int i, Size size, double pulse) =>
+  static Offset end(
+          List<_ChakraScore> scores, int i, Size size, double pulse) =>
       size.center(Offset.zero) +
       Offset.fromDirection(
         i / scores.length * 2 * math.pi - math.pi / 2,

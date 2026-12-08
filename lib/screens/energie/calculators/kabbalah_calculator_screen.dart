@@ -240,7 +240,8 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                       child: Stack(
                         children: [
                           for (var i = 0; i < 10; i++)
-                            _stone(i, size, _selectedSephira == i ? 46.0 : 34.0),
+                            _stone(
+                                i, size, _selectedSephira == i ? 46.0 : 34.0),
                         ],
                       ),
                     ),
@@ -655,8 +656,8 @@ class _TreeOfLifePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    Offset at(int i) => Offset(sephirothPos[i].dx * size.width,
-        sephirothPos[i].dy * size.height);
+    Offset at(int i) => Offset(
+        sephirothPos[i].dx * size.width, sephirothPos[i].dy * size.height);
     final rods = Path(), chosen = Path();
     for (final p in _paths) {
       (p.contains(selectedSephira) ? chosen : rods)

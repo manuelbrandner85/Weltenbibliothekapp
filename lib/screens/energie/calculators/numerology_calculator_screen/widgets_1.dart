@@ -937,7 +937,10 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
       alignment: Alignment.center,
       child: Text(
         '$n',
-        style: TextStyle(color: WBCoinDecoration.ink, fontWeight: FontWeight.w900, fontSize: 14),
+        style: TextStyle(
+            color: WBCoinDecoration.ink,
+            fontWeight: FontWeight.w900,
+            fontSize: 14),
       ),
     );
   }

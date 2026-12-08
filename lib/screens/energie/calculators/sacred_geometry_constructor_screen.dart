@@ -735,10 +735,8 @@ class _SacredGeometryPainter extends CustomPainter {
     // Berechne wie viele Kreise gerade gemalt werden sollen (Stroke-Reveal-Animation)
     final visibleCount = (centers.length * reveal).ceil();
 
-    Path turned(Path p) => p
-        .shift(-c)
-        .transform(Matrix4.rotationZ(rotation).storage)
-        .shift(c);
+    Path turned(Path p) =>
+        p.shift(-c).transform(Matrix4.rotationZ(rotation).storage).shift(c);
     final rings = Path();
     for (int i = 0; i < visibleCount && i < centers.length; i++) {
       rings.addOval(Rect.fromCircle(center: centers[i], radius: r));

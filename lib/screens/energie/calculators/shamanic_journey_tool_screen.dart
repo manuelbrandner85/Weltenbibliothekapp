@@ -1778,7 +1778,8 @@ class _GuideDetailSheet extends StatelessWidget {
                           Container(
                             width: 26,
                             height: 26,
-                            decoration: const WBCoinDecoration(Color(0xFF7A4FB5)),
+                            decoration:
+                                const WBCoinDecoration(Color(0xFF7A4FB5)),
                             alignment: Alignment.center,
                             child: Text('${i + 1}',
                                 style: const TextStyle(

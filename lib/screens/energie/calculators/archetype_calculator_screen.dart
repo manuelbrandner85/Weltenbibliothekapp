@@ -332,7 +332,8 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
           Container(
             padding: const EdgeInsets.all(12),
             decoration: WBCoinDecoration(Color(0xFFA855F7)),
-            child: const Icon(Icons.person, color: WBCoinDecoration.ink, size: 28),
+            child:
+                const Icon(Icons.person, color: WBCoinDecoration.ink, size: 28),
           ),
           const SizedBox(width: 16),
           Expanded(

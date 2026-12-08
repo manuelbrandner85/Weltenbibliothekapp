@@ -275,7 +275,8 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                   width: 56,
                   height: 56,
                   decoration: WBCoinDecoration(color),
-                  child: Icon(Icons.warning_rounded, color: WBCoinDecoration.ink, size: 28),
+                  child: Icon(Icons.warning_rounded,
+                      color: WBCoinDecoration.ink, size: 28),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
