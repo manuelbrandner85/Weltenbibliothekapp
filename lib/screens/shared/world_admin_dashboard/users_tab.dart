@@ -31,7 +31,6 @@ class _UsersTabState extends State<_UsersTab> {
   DateTime? _lastLoadedAt;
   String _search = '';
   String _roleFilter = 'all';
-  String _sourceFilter = 'all'; // 'all' | 'web' | 'app'
   String _sortMode =
       'role'; // 'role' | 'newest' | 'oldest' | 'az' | 'online' | 'bot'
   bool _hideGhosts = true; // hide auto-generated user_* accounts
@@ -154,9 +153,6 @@ class _UsersTabState extends State<_UsersTab> {
       list = list.where((u) => u.isSuspended).toList();
     } else if (_roleFilter != 'all') {
       list = list.where((u) => u.role == _roleFilter).toList();
-    }
-    if (_sourceFilter != 'all') {
-      list = list.where((u) => u.source == _sourceFilter).toList();
     }
     if (_search.isNotEmpty) {
       final q = _search.toLowerCase();
@@ -824,7 +820,7 @@ class _UsersTabState extends State<_UsersTab> {
 
     final buf = StringBuffer();
     buf.writeln(
-        'username,display_name,role,banned,warnings,source,created_at,last_seen');
+        'username,display_name,role,banned,warnings,created_at,last_seen');
     for (final u in rows) {
       buf.writeln([
         esc(u.username),
@@ -832,7 +828,6 @@ class _UsersTabState extends State<_UsersTab> {
         esc(u.role),
         esc(u.isSuspended ? 'ja' : 'nein'),
         esc('${u.warningCount}'),
-        esc(u.source),
         esc(u.createdAt),
         esc(u.lastSeenAt ?? ''),
       ].join(','));
@@ -1477,25 +1472,6 @@ class _UsersTabState extends State<_UsersTab> {
                             fontWeight: FontWeight.w600),
                       ),
                     ),
-                    const SizedBox(width: 6),
-                    // Quellen-Aufschluesselung
-                    Tooltip(
-                      message: 'Web-Profile (via Anmeldung)',
-                      child: _MiniPill(
-                        label:
-                            '🌐 ${_all.where((u) => u.source == 'web').length}',
-                        color: const Color(0xFF4FC3F7),
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    Tooltip(
-                      message: 'App-Profile (InvisibleAuth)',
-                      child: _MiniPill(
-                        label:
-                            '📱 ${_all.where((u) => u.source == 'app').length}',
-                        color: const Color(0xFF81C784),
-                      ),
-                    ),
                     const Spacer(),
                     if (_lastLoadedAt != null)
                       Text(
@@ -1688,7 +1664,7 @@ class _UsersTabState extends State<_UsersTab> {
                           width: 1.5),
                     ),
                     child: Text(
-                      _hideGhosts ? '👥 Echte Profile' : '👻 Alle inkl. Ghosts',
+                      _hideGhosts ? 'Mit Namen' : 'Alle, auch ohne Namen',
                       style: TextStyle(
                           color: _hideGhosts
                               ? Colors.orange.shade200
@@ -1743,7 +1719,7 @@ class _UsersTabState extends State<_UsersTab> {
 
           // ── Ghost-Bereinigung (root_admin only, nur wenn Ghosts vorhanden) ──
           Builder(builder: (ctx) {
-            final ghosts = _all.where((u) => u.isGhostUser).toList();
+            final ghosts = _all.where((u) => u.isAbandoned).toList();
             if (!widget.admin.isRootAdmin || ghosts.isEmpty) {
               return const SizedBox.shrink();
             }
@@ -2226,11 +2202,6 @@ class _UsersTabState extends State<_UsersTab> {
   }
 
   Future<void> _viewDetail(WorldUser u) async {
-    if (u.isWebOnly) {
-      _snack('Noch kein vollständiges Profil -- Detail nicht verfügbar.',
-          color: Colors.orange);
-      return;
-    }
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,

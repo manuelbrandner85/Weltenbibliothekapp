@@ -197,7 +197,6 @@ import 'package:weltenbibliothek/screens/materie/world_today_screen.dart';
 import 'package:weltenbibliothek/screens/ursprung/nature_place_screen.dart';
 import 'package:weltenbibliothek/screens/vorhang/see_through_screen.dart';
 import 'package:weltenbibliothek/screens/vorhang/vorhang_world_screen.dart';
-import 'package:weltenbibliothek/screens/web/web_login_screen.dart';
 
 import 'memory_database.dart';
 
@@ -211,7 +210,6 @@ Future<void> _font(String family, String file) async {
 
 void main() {
   final screens = <String, Widget Function()>{
-    'web_login': () => const WebLoginScreen(),
     'world_vorhang': () => const ProviderScope(child: VorhangWorldScreen()),
     'world_energie': () => const ProviderScope(child: EnergieWorldScreen()),
     'claim_check': () => const ClaimCheckScreen(),

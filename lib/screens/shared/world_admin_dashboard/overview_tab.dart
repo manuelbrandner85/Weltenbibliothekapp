@@ -348,15 +348,7 @@ class _OverviewTabState extends State<_OverviewTab> {
           const SizedBox(height: 10),
           // 2026-06-07: Diagnose-Button raus -- lebt jetzt unter
           // System > Wartung.
-          // Web-User-Verwaltung (für alle Admins sichtbar)
           if (widget.admin.isAdmin) ...[
-            _QuickActionBtn(
-              icon: Icons.manage_accounts_rounded,
-              label: 'Web-User verwalten',
-              color: const Color(0xFFC9A84C),
-              onTap: () => Navigator.of(context).pushNamed('/admin/web-users'),
-            ),
-            const SizedBox(height: 10),
             // 🚨 M3: Moderation-Queue
             _QuickActionBtn(
               icon: Icons.flag_rounded,

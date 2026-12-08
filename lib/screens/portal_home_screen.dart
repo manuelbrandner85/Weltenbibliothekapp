@@ -30,9 +30,6 @@ import 'profile_settings_screen.dart';
 // 🎨 NEW: Animation System
 // 🎨 NEW: Enhanced Themes
 import '../widgets/tutorial_overlay.dart';
-import '../widgets/web_admin_button.dart'; // 👑 WEB ADMIN FAB
-import '../widgets/web_logout_button.dart'; // 🚪 WEB LOGOUT BUTTON
-import 'package:flutter/foundation.dart' show kIsWeb;
 import '../data/hidden_facts.dart';
 import '../data/achievement_data.dart';
 import '../services/achievement_service.dart';
@@ -768,11 +765,6 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                               ),
                                             );
                                           }),
-                                          if (kIsWeb) ...const [
-                                            WebAdminButton(),
-                                            SizedBox(width: 8),
-                                            WebLogoutButton(),
-                                          ],
                                         ],
                                       ),
                                     ],

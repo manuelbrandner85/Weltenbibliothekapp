@@ -25,35 +25,15 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
   bool _loadingMsgs = false;
   bool _loadingRooms = true;
   bool _autoRefresh = true;
-  bool _usingFallback = false;
   final _api = CloudflareApiService();
   Timer? _pollTimer;
 
-  // Fallback-Raeume falls DB nicht erreichbar.
-  static const List<String> _fallbackRooms = [
-    'materie-politik',
-    'materie-geschichte',
-    'materie-ufo',
-    'materie-verschwoerung',
-    'materie-wissenschaft',
-    'materie-tech',
-    'materie-gesundheit',
-    'materie-medien',
-    'materie-finanzen',
-    'energie-meditation',
-    'energie-chakra',
-    'energie-bewusstsein',
-    'energie-heilung',
-    'energie-kristalle',
-    'energie-astrologie',
-    'energie-traumdeutung',
-    'vorhang-strategie',
-    'vorhang-macht',
-    'vorhang-medien',
-    'vorhang-geopolitik',
-    'ursprung-bewusstsein',
-    'ursprung-quanten',
-    'ursprung-realitaet',
+  /// One room per world.
+  static const List<String> _worldRooms = [
+    'materie-allgemein',
+    'energie-allgemein',
+    'ursprung-allgemein',
+    'vorhang-allgemein',
   ];
 
   @override
@@ -73,46 +53,15 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
     }
   }
 
-  Future<void> _loadRooms() async {
-    if (!mounted) return;
-    setState(() => _loadingRooms = true);
-    try {
-      final res = await http
-          .get(Uri.parse('${ApiConfig.workerUrl}/api/chat/rooms'))
-          .timeout(const Duration(seconds: 8));
-      if (res.statusCode == 200) {
-        final data = jsonDecode(res.body);
-        final list = (data is List)
-            ? data
-            : (data is Map ? (data['rooms'] ?? data['data'] ?? []) : []);
-        final names = (list as List)
-            .map((r) => (r['id'] ?? r['room_id'] ?? r['name'] ?? '').toString())
-            .where((s) => s.isNotEmpty)
-            .toList();
-        if (names.isNotEmpty && mounted) {
-          setState(() {
-            _rooms = names;
-            _selectedRoom = names.first;
-            _loadingRooms = false;
-            _usingFallback = false;
-          });
-          _loadMessages();
-          return;
-        }
-      }
-    } catch (e) {
-      if (kDebugMode) debugPrint('chat_moderation_tab: silent catch -> $e');
-    }
-    // Fallback to hardcoded list
-    if (mounted) {
-      setState(() {
-        _rooms = _fallbackRooms;
-        _selectedRoom = _fallbackRooms.first;
-        _loadingRooms = false;
-        _usingFallback = true;
-      });
-      _loadMessages();
-    }
+  void _loadRooms() {
+    final own = '${widget.world}-allgemein';
+    setState(() {
+      _rooms = _worldRooms;
+      _selectedRoom =
+          _worldRooms.contains(own) ? own : _worldRooms.first;
+      _loadingRooms = false;
+    });
+    _loadMessages();
   }
 
   @override
@@ -356,25 +305,6 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
         ]),
       ),
 
-      // ── Offline-Cache Banner ─────────────────────────────────────
-      if (_usingFallback)
-        Container(
-          padding: const EdgeInsets.all(10),
-          color: Colors.orange.withValues(alpha: 0.15),
-          child: const Row(
-            children: [
-              Icon(Icons.wifi_off, color: Colors.orange, size: 16),
-              SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  'Offline-Cache: Raumliste aus der Fallback-Liste.',
-                  style: TextStyle(color: Colors.orange, fontSize: 12),
-                ),
-              ),
-            ],
-          ),
-        ),
-
       // ── Raum-Auswahl ─────────────────────────────────────────────
       Container(
         color: const Color(0xFF100E0C),
@@ -385,7 +315,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
           itemCount: _rooms.length,
           itemBuilder: (ctx, i) {
             final r = _rooms[i];
-            final rawLabel = r.split('-').last;
+            final rawLabel = r.split('-').first;
             final cap = rawLabel[0].toUpperCase() + rawLabel.substring(1);
             final sel = r == _selectedRoom;
             return GestureDetector(

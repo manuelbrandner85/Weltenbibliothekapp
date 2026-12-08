@@ -94,8 +94,15 @@ jobs:
             "--dart-define=SUPABASE_URL=$_SUPA_URL" \
             "--dart-define=SUPABASE_ANON_KEY=$_SUPA_ANON" \
             "--dart-define=CLOUDFLARE_WORKER_URL=https://weltenbibliothek-api.brandy13062.workers.dev" \
-            "--dart-define=ADMIN_AUTH_SECRET=${{ secrets.ADMIN_AUTH_SECRET }}" \
             "--dart-define=APP_VERSION=web-$(date +%Y%m%d%H%M)"
+
+      # There is no web version any more. The address only serves the pictures
+      # and sounds that the Android app loads later.
+      - name: 🖼️ Nur Dateien fuer die Android-App behalten
+        run: |
+          find build/web -mindepth 1 -maxdepth 1 ! -name assets -exec rm -rf {} +
+          cp web_off/* build/web/
+          test -d build/web/assets/assets
 
       - name: 🔍 Verify build output
         run: |

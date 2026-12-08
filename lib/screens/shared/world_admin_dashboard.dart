@@ -226,6 +226,12 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
     _tabsLen = length;
   }
 
+  /// True when the server accepted this admin: at sign-in or with any of the
+  /// latest calls.
+  bool _serverAnswers(AdminState admin) =>
+      admin.backendVerified ||
+      AdminApiClient.instance.diagLog.any((c) => c.statusCode == 200);
+
   /// Fallback: pick highest role from backend state + local profile cache.
   /// Role-based only -- no username override (that would allow privilege
   /// escalation by setting a local username to a known admin name).
@@ -373,32 +379,32 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
             margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: WBBoxDecoration(
-              color: admin.backendVerified
+              color: _serverAnswers(admin)
                   ? Colors.green.withValues(alpha: 0.15)
                   : Colors.orange.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: admin.backendVerified
+                color: _serverAnswers(admin)
                     ? Colors.green.withValues(alpha: 0.5)
                     : Colors.orange.withValues(alpha: 0.5),
               ),
             ),
             child: Row(children: [
               Icon(
-                admin.backendVerified
+                _serverAnswers(admin)
                     ? Icons.verified_rounded
                     : Icons.sync_rounded,
                 size: 11,
-                color: admin.backendVerified ? Colors.green : Colors.orange,
+                color: _serverAnswers(admin) ? Colors.green : Colors.orange,
               ),
               const SizedBox(width: 3),
               Text(
-                admin.backendVerified ? 'Live' : 'Offline',
+                _serverAnswers(admin) ? 'Live' : 'Offline',
                 style: TextStyle(
                     fontSize: 9,
                     fontWeight: FontWeight.bold,
                     color:
-                        admin.backendVerified ? Colors.green : Colors.orange),
+                        _serverAnswers(admin) ? Colors.green : Colors.orange),
               ),
             ]),
           ),

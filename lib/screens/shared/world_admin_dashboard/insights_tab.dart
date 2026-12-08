@@ -20,7 +20,6 @@ class _InsightsTabState extends State<_InsightsTab> {
   // v124 2026-06-07: Analytics aus dem Uebersicht-Tab nach hier verschoben.
   Map<String, dynamic> _analytics = {};
   // Realtime online-counter channel.
-  RealtimeChannel? _channel;
   int _onlineNow = 0;
   final List<String> _activeWorlds = [];
   Timer? _refreshTimer;
@@ -29,7 +28,6 @@ class _InsightsTabState extends State<_InsightsTab> {
   void initState() {
     super.initState();
     _load();
-    _subscribeOnline();
     // Refresh every 60s to keep charts current.
     _refreshTimer = Timer.periodic(const Duration(seconds: 60), (_) {
       if (mounted) _load();
@@ -38,7 +36,6 @@ class _InsightsTabState extends State<_InsightsTab> {
 
   @override
   void dispose() {
-    _channel?.unsubscribe();
     _refreshTimer?.cancel();
     super.dispose();
   }
@@ -58,54 +55,16 @@ class _InsightsTabState extends State<_InsightsTab> {
       if (!mounted) return;
       setState(() {
         _data = data;
+        _onlineNow = (data['online_now'] as num?)?.toInt() ?? 0;
+        _activeWorlds
+          ..clear()
+          ..addAll(((data['online_worlds'] as List?) ?? const [])
+              .map((w) => w.toString()));
         _analytics = analytics;
         _loading = false;
       });
     } catch (e) {
       if (mounted) setState(() => _loading = false);
-    }
-  }
-
-  void _subscribeOnline() {
-    try {
-      final fiveMinAgo =
-          DateTime.now().toUtc().subtract(const Duration(minutes: 5));
-      _channel = supabase
-          .channel(
-              'admin-insights-online-${DateTime.now().millisecondsSinceEpoch}')
-          .onPostgresChanges(
-            event: PostgresChangeEvent.all,
-            schema: 'public',
-            table: 'profiles',
-            callback: (payload) async {
-              if (!mounted) return;
-              // Count rows with last_seen_at > 5 min ago.
-              try {
-                final res = await supabase
-                    .from('profiles')
-                    .select('world')
-                    .gte('last_seen_at', fiveMinAgo.toIso8601String());
-                if (!mounted) return;
-                final rows = res as List? ?? [];
-                final worlds = rows
-                    .map((r) => r['world']?.toString() ?? '')
-                    .where((w) => w.isNotEmpty)
-                    .toSet()
-                    .toList();
-                setState(() {
-                  _onlineNow = rows.length;
-                  _activeWorlds
-                    ..clear()
-                    ..addAll(worlds);
-                });
-              } catch (e) {
-                if (kDebugMode) debugPrint('insights_tab: silent catch -> $e');
-              }
-            },
-          )
-          .subscribe();
-    } catch (e) {
-      if (kDebugMode) debugPrint('insights_tab: silent catch -> $e');
     }
   }
 
@@ -564,7 +523,7 @@ class _TopContentSection extends StatelessWidget {
         const SizedBox(height: 12),
       ],
       if (topVideos.isNotEmpty) ...[
-        Text('Beliebteste Videos',
+        Text('Neueste Videos',
             style: TextStyle(
                 color: accent, fontSize: 11, fontWeight: FontWeight.w600)),
         const SizedBox(height: 6),
@@ -572,7 +531,7 @@ class _TopContentSection extends StatelessWidget {
           final m = v as Map;
           return _TopItem(
             label: m['title']?.toString() ?? '–',
-            count: (m['plays'] as num?)?.toInt() ?? 0,
+            count: (m['plays'] as num?)?.toInt(),
             unit: 'Plays',
             accent: accent,
           );
@@ -662,7 +621,7 @@ class _InsightCard extends StatelessWidget {
 
 class _TopItem extends StatelessWidget {
   final String label;
-  final int count;
+  final int? count;
   final String unit;
   final Color accent;
   const _TopItem(
@@ -684,9 +643,10 @@ class _TopItem extends StatelessWidget {
               child: Text(label,
                   style: const TextStyle(color: Colors.white70, fontSize: 12),
                   overflow: TextOverflow.ellipsis)),
-          Text('$count $unit',
-              style: TextStyle(
-                  color: accent, fontSize: 11, fontWeight: FontWeight.w600)),
+          if (count != null)
+            Text('$count $unit',
+                style: TextStyle(
+                    color: accent, fontSize: 11, fontWeight: FontWeight.w600)),
         ]),
       );
 }

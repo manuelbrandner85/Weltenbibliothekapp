@@ -471,26 +471,6 @@ class _UserTile extends StatelessWidget {
                   tooltip:
                       user.world == 'materie' ? 'Materie-Welt' : 'Energie-Welt',
                 ),
-              // 🔑 Herkunfts-Badge: Web (Supabase-Auth) vs. App (InvisibleAuth)
-              if (user.isWebOnly)
-                const _MiniPill(
-                  label: '🌐 Web-Antrag',
-                  color: Color(0xFFC9A84C),
-                  tooltip: 'Web-Zugang genehmigt, noch kein vollständiges '
-                      'Profil. User-Aktionen greifen hier nicht.',
-                )
-              else if (user.source == 'web')
-                const _MiniPill(
-                  label: '🌐 Web',
-                  color: Color(0xFF4FC3F7),
-                  tooltip: 'Profil über Web-Anmeldung erstellt',
-                )
-              else if (user.source == 'app')
-                const _MiniPill(
-                  label: '📱 App',
-                  color: Color(0xFF81C784),
-                  tooltip: 'Profil über die Flutter-App erstellt',
-                ),
               // v115: Gesperrt-Badge
               if (user.isSuspended)
                 const _MiniPill(
@@ -532,7 +512,7 @@ class _UserTile extends StatelessWidget {
             ],
           ),
           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-            if (onChangeRole != null && !user.isWebOnly)
+            if (onChangeRole != null)
               PopupMenuButton<String>(
                 tooltip: 'Rolle ändern',
                 color: const Color(0xFF161311),
@@ -612,16 +592,6 @@ class _UserTile extends StatelessWidget {
                 _InfoRow(Icons.fingerprint_rounded,
                     'ID: ${user.userId.isEmpty ? "Unbekannt" : user.userId}'),
                 const SizedBox(height: 12),
-                if (user.isWebOnly)
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 8),
-                    child: Text(
-                      'Web-Zugangs-Antrag -- noch kein vollständiges Profil erstellt.\nAktionen sind nicht verfügbar.',
-                      style: TextStyle(color: Colors.white38, fontSize: 12),
-                      textAlign: TextAlign.center,
-                    ),
-                  )
-                else
                   Wrap(spacing: 8, runSpacing: 8, children: [
                     // v100: Promote/Demote nur fuer Admin+ (canPromoteDemote).
                     if (AppRoles.canPromoteDemote(actorRole) && !user.isAdmin)

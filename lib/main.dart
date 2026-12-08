@@ -20,8 +20,6 @@ import 'screens/shared/wb_3d_showcase_screen.dart'; // 🧊 3D-Schaufenster
 import 'screens/cinematic_splash_screen.dart'; // 🎬 Cinematic Splash (Mobile only)
 import 'screens/portal_home_screen.dart'; // 🌀 Portal (NACH Tutorial)
 import 'services/live_room.dart';
-import 'screens/web/web_auth_gate.dart'; // 🌐 Web Auth Gate
-import 'screens/web/web_admin_panel.dart'; // 👑 Web Admin Panel
 import 'widgets/livekit_floating_button.dart'; // 🎈 Schwebender Zurück-zum-Call-Button
 import 'core/app_navigator_key.dart'; // 🔑 Globaler Navigator-Key (geteilt)
 import 'screens/energie_world_screen.dart'; // ✅ FIXED: Correct path
@@ -598,7 +596,6 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
             '/event-predictor': (context) => const EventPredictorScreen(),
             '/research-hub': (context) => const ResearchHubScreen(),
             // 🌐 WEB-ADMIN (Web-Zugänge verwalten)
-            '/admin/web-users': (context) => const WebAdminPanel(),
           },
         );
       },
@@ -620,9 +617,7 @@ class _EntryGateState extends State<_EntryGate> {
   @override
   Widget build(BuildContext context) {
     if (_splashDone) {
-      return kIsWeb
-          ? const WebAuthGate()
-          : const UpdateGate(child: PortalHomeScreen());
+      return const UpdateGate(child: PortalHomeScreen());
     }
     return CinematicSplashScreen(
       onComplete: () {

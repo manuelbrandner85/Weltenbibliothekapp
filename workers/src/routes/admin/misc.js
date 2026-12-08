@@ -294,38 +294,39 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
       if (method === 'GET' && path === '/api/admin/insights') {
         try {
           // Parallel fetch for all insights data.
-          const now = new Date();
-          const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString();
-          const weekAgo = new Date(Date.now() - 7 * 86400000).toISOString();
-          const [usersRes, todayRes, weekRes, activityRes, videosRes] = await Promise.allSettled([
-            fetch(`${SUPABASE_URL}/rest/v1/profiles?select=count&head=true`, { headers: svcHeaders }),
-            fetch(`${SUPABASE_URL}/rest/v1/profiles?select=count&created_at=gte.${todayStart}&head=true`, { headers: svcHeaders }),
-            fetch(`${SUPABASE_URL}/rest/v1/profiles?select=count&created_at=gte.${weekAgo}&head=true`, { headers: svcHeaders }),
-            fetch(`${SUPABASE_URL}/rest/v1/user_activity_log?select=world,created_at&created_at=gte.${weekAgo}&limit=5000`, { headers: svcHeaders }),
-            fetch(`${SUPABASE_URL}/rest/v1/archive_videos?select=youtube_title,worlds&status=eq.confirmed&order=created_at.desc&limit=5`, { headers: svcHeaders }),
-          ]);
-
-          const totalUsers = usersRes.status === 'fulfilled' && usersRes.value.ok
-            ? parseInt(usersRes.value.headers.get('content-range')?.split('/')[1] || '0')
-            : 0;
-          const usersToday = todayRes.status === 'fulfilled' && todayRes.value.ok
-            ? parseInt(todayRes.value.headers.get('content-range')?.split('/')[1] || '0')
-            : 0;
-          const usersWeek = weekRes.status === 'fulfilled' && weekRes.value.ok
-            ? parseInt(weekRes.value.headers.get('content-range')?.split('/')[1] || '0')
-            : 0;
-
-          // World comparison from activity log
-          const activityRows = activityRes.status === 'fulfilled' && activityRes.value.ok
-            ? await activityRes.value.json() : [];
-          const worldCounts = {};
-          for (const row of activityRows) {
-            const w = row.world || 'unknown';
-            worldCounts[w] = (worldCounts[w] || 0) + 1;
+          // People with a profile of their own, as in the user list.
+          const DAY = 86400000;
+          const berlinDay = (ms) => new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
+          const today = berlinDay(Date.now());
+          const weekAgo = new Date(Date.now() - 7 * DAY).toISOString();
+          const [people, activityRows, videos] = await Promise.all([
+            `profiles?select=id,username,display_name,world,created_at,last_seen_at&or=(username.not.is.null,display_name.not.is.null)&order=created_at.desc&limit=1000`,
+            `user_activity_log?select=world,created_at&created_at=gte.${weekAgo}&order=created_at.desc&limit=1000`,
+            `archive_videos?select=youtube_title,worlds&status=eq.confirmed&order=created_at.desc&limit=5`,
+          ].map(async (q, i) => {
+            const r = await fetch(`${SUPABASE_URL}/rest/v1/${q}`, { headers: svcHeaders });
+            if (r.ok) return r.json();
+            if (i === 0) throw new Error(`Supabase ${r.status}`);
+            return [];
+          }));
+          const auto = /^user_([0-9]+|[0-9a-f]{32})$/;
+          const named = people.filter((p) => !p.id.startsWith('00000000-') &&
+            [p.username, p.display_name].some((n) => n && !auto.test(n)));
+          const seen = (p) => (p.last_seen_at ? Date.parse(p.last_seen_at) : 0);
+          const online = named.filter((p) => Date.now() - seen(p) < 5 * 60000);
+          const daily = [];
+          for (let d = 6; d >= 0; d--) {
+            const day = berlinDay(Date.now() - d * DAY);
+            daily.push({
+              date: day,
+              count: named.filter((p) => berlinDay(Date.parse(p.created_at)) === day).length,
+            });
           }
           const worlds = {};
-          for (const [w, count] of Object.entries(worldCounts)) {
-            worlds[w] = { users: 0, active_today: count };
+          for (const p of named) {
+            const w = worlds[p.world || 'materie'] ||= { users: 0, active_today: 0 };
+            w.users++;
+            if (seen(p) && berlinDay(seen(p)) === today) w.active_today++;
           }
 
           // Heatmap from activity log (hour x weekday)
@@ -345,19 +346,18 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
             heatmap.push({ weekday: wd, hour: h, count });
           }
 
-          // Top videos
-          const topVideos = videosRes.status === 'fulfilled' && videosRes.value.ok
-            ? (await videosRes.value.json()).map(v => ({ title: v.youtube_title, plays: 0 }))
-            : [];
+          const topVideos = videos.map((v) => ({ title: v.youtube_title }));
 
           return jsonResponse({
             success: true,
             growth: {
-              total_users: totalUsers,
-              users_today: usersToday,
-              users_week: usersWeek,
-              daily_new: [],
+              total_users: named.length,
+              users_today: daily[6].count,
+              users_week: daily.reduce((n, d) => n + d.count, 0),
+              daily_new: daily,
             },
+            online_now: online.length,
+            online_worlds: [...new Set(online.map((p) => p.world).filter(Boolean))],
             heatmap,
             worlds,
             top_articles: [],

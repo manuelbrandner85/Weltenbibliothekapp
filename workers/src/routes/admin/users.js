@@ -103,8 +103,6 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
           // v5.44.7 KEINE Filterung mehr nach role='system' weil das echte
           // User mit administrativen Rollen ausschloss. NUR System-Profile
           // (id 00000000-...) bleiben gefiltert.
-          // Profile gelten als App-Profile. 'web' sind nur die Eintraege aus
-          // web_access_requests weiter unten.
           const filtered = list
             .filter(u => !(u.id || '').startsWith('00000000-'))
             // Angemeldete Geraete ohne eigenes Profil sind keine Nutzer.
@@ -136,59 +134,12 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
               })(),
             }));
 
-          // v117: Genehmigte Web-Zugangs-Antraege (web_access_requests) als
-          // Web-User mit anzeigen. Diese registrieren sich ueber die Web-App
-          // und haben (noch) keine profiles-Zeile -> tauchten bisher gar
-          // nicht im Dashboard auf. is_web_only=true markiert sie, damit die
-          // UI weiss dass User-Aktionen (Ban/Delete) hier nicht greifen.
-          let webUsers = [];
-          try {
-            const profileUsernames = new Set(
-              list.map(u => (u.username || '').toLowerCase()).filter(Boolean));
-            const webRes = await fetch(
-              `${SUPABASE_URL}/rest/v1/web_access_requests?status=eq.approved` +
-                `&select=id,display_name,requested_at,last_login_at&order=requested_at.desc&limit=1000`,
-              { headers: { 'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}` } });
-            if (webRes.ok) {
-              const webRows = await webRes.json().catch(() => []);
-              webUsers = (Array.isArray(webRows) ? webRows : [])
-                // Wer schon ein echtes Profil mit gleichem Namen hat, nicht doppeln.
-                .filter(w => !profileUsernames.has((w.display_name || '').toLowerCase()))
-                .map(w => ({
-                  profile_id: w.id,
-                  user_id: w.id,
-                  legacy_user_id: null,
-                  username: w.display_name || '(Web-User)',
-                  display_name: w.display_name || '',
-                  role: 'user',
-                  is_banned: false,
-                  avatar_url: null,
-                  avatar_emoji: null,
-                  created_at: w.requested_at || '',
-                  world: null,
-                  last_seen_at: w.last_login_at || null,
-                  xp: 0,
-                  full_name: null,
-                  warning_count: 0,
-                  source: 'web',
-                  is_web_only: true,
-                }));
-            }
-          } catch (_) { /* best-effort */ }
-
-          const merged = [...filtered, ...webUsers];
           return jsonResponse({
             success: true,
-            users: merged,
-            total: merged.length,
+            users: filtered,
+            total: filtered.length,
             total_in_db: totalHeader,
-            debug: {
-              loaded: list.length,
-              profiles: filtered.length,
-              web_only: webUsers.length,
-              app: filtered.filter(u => u.source === 'app').length,
-              web: filtered.filter(u => u.source === 'web').length,
-            },
+            debug: { loaded: list.length, profiles: filtered.length },
           });
         } catch (e) { return errorResponse(`Users-Fehler: ${e.message}`); }
       }

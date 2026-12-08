@@ -294,7 +294,12 @@ class WorldAdminService {
             .whereType<String>()
             .map((s) => s.trim())
             .firstWhere((s) => s.isNotEmpty, orElse: () => '(ohne Namen)');
-        return WorldUser.fromJson({...u, 'username': name});
+        final shown = (u['display_name'] as String?)?.trim() ?? '';
+        return WorldUser.fromJson({
+          ...u,
+          'username': name,
+          'display_name': shown.isEmpty ? null : shown,
+        });
       }).toList();
 
       const order = {
@@ -578,9 +583,7 @@ class WorldUser {
   // v117: Herkunft direkt vom Worker ('app'|'web'). Authoritative -- der
   // frueher client-seitig geratene Wert war fuer alle 'web' (profiles.id
   // ist immer UUID). null wenn Worker (noch) kein source liefert.
-  final String? sourceFromServer;
   // v117: Web-Zugangs-Antrag ohne echtes Profil -- User-Aktionen greifen nicht.
-  final bool isWebOnly;
   // v123: Shadow-ban (root_admin only). Content visible to sender, hidden to others.
   final bool isShadowBanned;
   // v123: Chat-Mute until this timestamp. null = not muted.
@@ -605,8 +608,6 @@ class WorldUser {
     this.lastSeenAt,
     this.legacyUserId,
     this.warningCount = 0,
-    this.sourceFromServer,
-    this.isWebOnly = false,
     this.isShadowBanned = false,
     this.mutedUntil,
     this.isBotSuspect = false,
@@ -644,8 +645,6 @@ class WorldUser {
           json['last_seen_at'] as String? ?? json['lastSeenAt'] as String?,
       legacyUserId: legacy,
       warningCount: (json['warning_count'] as num?)?.toInt() ?? 0,
-      sourceFromServer: json['source'] as String?,
-      isWebOnly: json['is_web_only'] as bool? ?? false,
       isShadowBanned: json['shadow_banned'] as bool? ??
           json['isShadowBanned'] as bool? ??
           false,
@@ -671,16 +670,10 @@ class WorldUser {
 
   static final _autoName = RegExp(r'^user_(\d+|[0-9a-f]{32})$');
 
-  /// Herkunft des Profils: 'app' (InvisibleAuth, hat legacy_user_id) oder
-  /// 'web' (Supabase-Auth/Web-Login). v117: Worker liefert 'source'
-  /// authoritative; Fallback auf legacy_user_id (NICHT mehr auf die id-Form,
-  /// da profiles.id immer eine UUID ist -> sonst war alles faelschlich 'web').
-  String get source {
-    if (sourceFromServer == 'app' || sourceFromServer == 'web') {
-      return sourceFromServer!;
-    }
-    return isWebOnly ? 'web' : 'app';
-  }
+  /// Old automatic name without any sign of a real person. Devices that are
+  /// still waiting for their own name are never offered for deletion.
+  bool get isAbandoned =>
+      isGhostUser && RegExp(r'^user_\d+$').hasMatch(username);
 
   /// World label for display (v103: alle 4 Welten unterstuetzt).
   String get worldLabel {
