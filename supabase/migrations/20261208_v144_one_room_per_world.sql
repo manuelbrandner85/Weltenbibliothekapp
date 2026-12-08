@@ -39,26 +39,38 @@ GRANT SELECT, DELETE ON public.shared_answers TO authenticated;
 GRANT INSERT (topic, answer), UPDATE (topic, answer) ON public.shared_answers TO authenticated;
 GRANT ALL ON public.live_schedules, public.shared_answers TO service_role;
 
+-- True when a member may not write here at the moment.
+CREATE OR REPLACE FUNCTION public.member_blocked(member uuid, live boolean) RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+  WITH me AS (
+    SELECT member::text AS key, NULL::text AS username, false AS banned
+    UNION ALL
+    SELECT COALESCE(p.legacy_user_id, member::text), p.username, COALESCE(p.is_banned, false)
+    FROM public.profiles p WHERE p.id = member
+  )
+  SELECT EXISTS (SELECT 1 FROM me WHERE banned)
+    OR EXISTS (
+      SELECT 1 FROM public.admin_bans b JOIN me ON b.user_id = me.key OR b.username = me.username
+      WHERE b.is_permanent OR b.expires_at IS NULL OR b.expires_at > now())
+    OR EXISTS (
+      SELECT 1 FROM public.user_restrictions r JOIN me ON r.user_id = me.key OR r.username = me.username
+      WHERE (r.scope IN ('all', 'chat', 'shadow_mute') OR (live AND r.scope = 'livestream'))
+        AND (r.is_permanent OR r.expires_at IS NULL OR r.expires_at > now()));
+$$;
+REVOKE ALL ON FUNCTION public.member_blocked(uuid, boolean) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.member_blocked(uuid, boolean) TO service_role;
+
 -- The name comes from the profile, and blocked members cannot write.
 CREATE OR REPLACE FUNCTION public.stamp_member_row() RETURNS trigger
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
-DECLARE
-  me public.profiles%ROWTYPE;
 BEGIN
   IF auth.uid() IS NULL THEN
     RETURN NEW; -- service role
   END IF;
-  SELECT * INTO me FROM public.profiles WHERE id = auth.uid();
-  IF COALESCE(me.is_banned, false) OR EXISTS (
-    SELECT 1 FROM public.user_restrictions r
-    WHERE (r.user_id IN (auth.uid()::text, me.legacy_user_id) OR r.username = me.username)
-      AND (r.scope IN ('all', 'chat', 'shadow_mute')
-           OR (r.scope = 'livestream' AND TG_TABLE_NAME = 'live_schedules'))
-      AND (r.is_permanent OR r.expires_at IS NULL OR r.expires_at > now())
-  ) THEN
+  IF public.member_blocked(auth.uid(), TG_TABLE_NAME = 'live_schedules') THEN
     RAISE EXCEPTION 'member is restricted' USING ERRCODE = '42501';
   END IF;
-  NEW.name := left(COALESCE(me.username, ''), 60);
+  NEW.name := COALESCE((SELECT left(p.username, 60) FROM public.profiles p WHERE p.id = auth.uid()), '');
   RETURN NEW;
 END $$;
 REVOKE ALL ON FUNCTION public.stamp_member_row() FROM PUBLIC, anon, authenticated;

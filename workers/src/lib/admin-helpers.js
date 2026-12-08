@@ -65,9 +65,10 @@ export async function resolveProfileUuid(userId, svcHeaders) {
  * Gibt ein Set-aehnliches Array eindeutiger scope-Strings zurueck.
  */
 export async function getActiveRestrictionScopes(svcHeaders, { userId, username } = {}) {
+  const quoted = (v) => encodeURIComponent(JSON.stringify(String(v)));
   const ors = [];
-  if (userId) ors.push(`user_id.eq.${encodeURIComponent(userId)}`);
-  if (username) ors.push(`username.eq.${encodeURIComponent(username)}`);
+  if (userId) ors.push(`user_id.eq.${quoted(userId)}`);
+  if (username) ors.push(`username.eq.${quoted(username)}`);
   if (ors.length === 0) return [];
   try {
     const nowIso = new Date().toISOString();
