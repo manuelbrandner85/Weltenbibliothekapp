@@ -70,6 +70,5 @@ class _FadenPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_FadenPainter old) =>
-      old.scrollFraction != scrollFraction;
+  bool shouldRepaint(_FadenPainter old) => old.scrollFraction != scrollFraction;
 }

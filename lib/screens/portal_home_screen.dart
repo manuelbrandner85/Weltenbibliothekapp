@@ -637,436 +637,429 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
       children: [
         Scaffold(
           body: Container(
-              width: double.infinity,
-              height: double.infinity,
-              decoration: const WBBoxDecoration(
-                gradient: RadialGradient(
-                  center: Alignment(0, 0.3),
-                  radius: 1.4,
-                  colors: [
-                    Color(0xFF0E0C0B),
-                    Color(0xFF080706),
-                    Color(0xFF000004),
-                  ],
-                ),
+            width: double.infinity,
+            height: double.infinity,
+            decoration: const WBBoxDecoration(
+              gradient: RadialGradient(
+                center: Alignment(0, 0.3),
+                radius: 1.4,
+                colors: [
+                  Color(0xFF0E0C0B),
+                  Color(0xFF080706),
+                  Color(0xFF000004),
+                ],
               ),
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: RepaintBoundary(
-                      child: WbHallBackdrop(
-                        overlayColor: Colors.black.withValues(alpha: 0.10),
-                      ),
+            ),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: RepaintBoundary(
+                    child: WbHallBackdrop(
+                      overlayColor: Colors.black.withValues(alpha: 0.10),
                     ),
                   ),
+                ),
 
-                  // MAIN CONTENT — Cinematic Portal Design
-                  // Scroll-safe: auf kleinen Geräten würde die Column mit den
-                  // Spacern + Portal (280px) + Bannern + 2x2-Welt-Grid sonst
-                  // vertikal überlaufen ("abgeschnitten"). LayoutBuilder +
-                  // ConstrainedBox(minHeight) + IntrinsicHeight behält das
-                  // luftige Layout auf hohen Screens und scrollt sonst.
-                  SafeArea(
-                    child: WbColumn(child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        return SingleChildScrollView(
-                          physics: const BouncingScrollPhysics(
-                            parent: AlwaysScrollableScrollPhysics(),
+                // MAIN CONTENT — Cinematic Portal Design
+                // Scroll-safe: auf kleinen Geräten würde die Column mit den
+                // Spacern + Portal (280px) + Bannern + 2x2-Welt-Grid sonst
+                // vertikal überlaufen ("abgeschnitten"). LayoutBuilder +
+                // ConstrainedBox(minHeight) + IntrinsicHeight behält das
+                // luftige Layout auf hohen Screens und scrollt sonst.
+                SafeArea(
+                  child: WbColumn(child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      return SingleChildScrollView(
+                        physics: const BouncingScrollPhysics(
+                          parent: AlwaysScrollableScrollPhysics(),
+                        ),
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: constraints.maxHeight,
                           ),
-                          child: ConstrainedBox(
-                            constraints: BoxConstraints(
-                              minHeight: constraints.maxHeight,
-                            ),
-                            child: IntrinsicHeight(
-                              child: Column(
-                                children: [
-                                  // ── Top bar ──
-                                  Padding(
-                                    padding: const EdgeInsets.fromLTRB(
-                                      24,
-                                      16,
-                                      24,
-                                      0,
-                                    ),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Row(
-                                              children: [
-                                                Text(
-                                                  'Anno MMXXVI',
-                                                  style: TextStyle(
-                                                    fontSize: 12,
-                                                    letterSpacing: 0,
-                                                    color:
-                                                        Colors.white.withValues(
-                                                      alpha: 0.42,
-                                                    ),
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
-                                                ),
-                                                Container(
-                                                  width: 5,
-                                                  height: 5,
-                                                  margin: const EdgeInsets
-                                                      .symmetric(
-                                                    horizontal: 8,
-                                                  ),
-                                                  decoration: BoxDecoration(
-                                                    shape: BoxShape.circle,
-                                                    color: Colors.white
-                                                        .withValues(alpha: 0.5),
-                                                  ),
-                                                ),
-                                                Text(
-                                                  'Vol. V',
-                                                  style: TextStyle(
-                                                    fontSize: 12,
-                                                    letterSpacing: 0,
-                                                    color:
-                                                        Colors.white.withValues(
-                                                      alpha: 0.42,
-                                                    ),
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            const SizedBox(height: 4),
-                                            Text(
-                                              'Willkommen, Reisender',
-                                              style: TextStyle(
-                                                fontSize: 14,
-                                                color: Colors.white.withValues(
-                                                  alpha: 0.78,
-                                                ),
-                                                fontWeight: FontWeight.w300,
-                                                letterSpacing: 0.2,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                        Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            const DailyStreakIndicator(),
-                                            _buildIconBtn(Icons.settings, () {
-                                              HapticService.lightImpact();
-                                              Navigator.push(
-                                                context,
-                                                MaterialPageRoute(
-                                                  builder: (_) =>
-                                                      const ProfileSettingsScreen(),
-                                                ),
-                                              );
-                                            }),
-                                            if (kIsWeb) ...const [
-                                              WebAdminButton(),
-                                              SizedBox(width: 8),
-                                              WebLogoutButton(),
-                                            ],
-                                          ],
-                                        ),
-                                      ],
-                                    ),
+                          child: IntrinsicHeight(
+                            child: Column(
+                              children: [
+                                // ── Top bar ──
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    24,
+                                    16,
+                                    24,
+                                    0,
                                   ),
-
-                                  // ── Schnellzugriff (kompakt, oben statt unten
-                                  // -- haelt den unteren Bereich frei fuer den
-                                  // Ambient-Loop). ──
-                                  _buildTopQuickAccess(),
-
-                                  const Spacer(),
-
-                                  // ── Wordmark ──
-                                  // Also the hidden easter-egg trigger now that
-                                  // the portal visual is gone: 10 taps = easter
-                                  // egg, long-press = direct. The ambient video
-                                  // loop plays behind it.
-                                  GestureDetector(
-                                    behavior: HitTestBehavior.opaque,
-                                    onTap: _handlePortalTap,
-                                    onLongPress: () {
-                                      HapticService.heavyImpact();
-                                      SoundService.playUnlockSound();
-                                      _showEasterEgg();
-                                    },
-                                    child: AnimatedBuilder(
-                                      animation: Listenable.merge([
-                                        _wordmarkController,
-                                        _tapPulseController,
-                                      ]),
-                                      builder: (context, child) {
-                                        final tapScale = 1.0 +
-                                            _tapPulseController.value * 0.06;
-                                        return Transform.scale(
-                                          scale: tapScale,
-                                          child: Column(
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
                                             children: [
-                                              _buildWordmarkRow(
-                                                'Welten',
-                                                _wordmarkController.value,
-                                                0.0,
-                                                isGradient: false,
-                                              ),
-                                              const SizedBox(height: 2),
-                                              _buildWordmarkRow(
-                                                'Bibliothek',
-                                                _wordmarkController.value,
-                                                0.12,
-                                                isGradient: true,
-                                              ),
-                                              const SizedBox(height: 18),
-                                              Opacity(
-                                                opacity: ((_wordmarkController
-                                                                .value -
-                                                            0.7) /
-                                                        0.3)
-                                                    .clamp(0.0, 1.0),
-                                                child: Text(
-                                                  'Wähle deine Welt · vier Pfade, ein Ursprung',
-                                                  style: TextStyle(
-                                                    fontStyle: FontStyle.italic,
-                                                    fontSize: 14,
-                                                    color: Colors.white
-                                                        .withValues(
-                                                            alpha: 0.46),
-                                                    letterSpacing: 0,
-                                                    fontWeight: FontWeight.w300,
+                                              Text(
+                                                'Anno MMXXVI',
+                                                style: TextStyle(
+                                                  fontSize: 12,
+                                                  letterSpacing: 0,
+                                                  color:
+                                                      Colors.white.withValues(
+                                                    alpha: 0.42,
                                                   ),
-                                                  textAlign: TextAlign.center,
+                                                  fontWeight: FontWeight.w500,
                                                 ),
                                               ),
-                                              // Easter-egg tap progress (3+ taps).
-                                              AnimatedOpacity(
-                                                opacity: _portalTapCount >= 3
-                                                    ? 1.0
-                                                    : 0.0,
-                                                duration: const Duration(
-                                                    milliseconds: 200),
-                                                child: Padding(
-                                                  padding:
-                                                      const EdgeInsets.only(
-                                                          top: 14),
-                                                  child: Row(
-                                                    mainAxisSize:
-                                                        MainAxisSize.min,
-                                                    children: List.generate(
-                                                      10,
-                                                      (i) => Container(
-                                                        width: 5,
-                                                        height: 5,
-                                                        margin: const EdgeInsets
-                                                            .symmetric(
-                                                            horizontal: 2.5),
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          shape:
-                                                              BoxShape.circle,
-                                                          color: i <
-                                                                  _portalTapCount
-                                                              ? const Color(
-                                                                  0xFFFFD479)
-                                                              : Colors.white
-                                                                  .withValues(
-                                                                      alpha:
-                                                                          0.15),
-                                                          boxShadow:
-                                                              i < _portalTapCount
-                                                                  ? [
-                                                                      const BoxShadow(
-                                                                        color: Color(
-                                                                            0xFFFFD479),
-                                                                        blurRadius:
-                                                                            8,
-                                                                      ),
-                                                                    ]
-                                                                  : null,
-                                                        ),
+                                              Container(
+                                                width: 5,
+                                                height: 5,
+                                                margin:
+                                                    const EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                ),
+                                                decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  color: Colors.white
+                                                      .withValues(alpha: 0.5),
+                                                ),
+                                              ),
+                                              Text(
+                                                'Vol. V',
+                                                style: TextStyle(
+                                                  fontSize: 12,
+                                                  letterSpacing: 0,
+                                                  color:
+                                                      Colors.white.withValues(
+                                                    alpha: 0.42,
+                                                  ),
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            'Willkommen, Reisender',
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                              color: Colors.white.withValues(
+                                                alpha: 0.78,
+                                              ),
+                                              fontWeight: FontWeight.w300,
+                                              letterSpacing: 0.2,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          const DailyStreakIndicator(),
+                                          _buildIconBtn(Icons.settings, () {
+                                            HapticService.lightImpact();
+                                            Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (_) =>
+                                                    const ProfileSettingsScreen(),
+                                              ),
+                                            );
+                                          }),
+                                          if (kIsWeb) ...const [
+                                            WebAdminButton(),
+                                            SizedBox(width: 8),
+                                            WebLogoutButton(),
+                                          ],
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                // ── Schnellzugriff (kompakt, oben statt unten
+                                // -- haelt den unteren Bereich frei fuer den
+                                // Ambient-Loop). ──
+                                _buildTopQuickAccess(),
+
+                                const Spacer(),
+
+                                // ── Wordmark ──
+                                // Also the hidden easter-egg trigger now that
+                                // the portal visual is gone: 10 taps = easter
+                                // egg, long-press = direct. The ambient video
+                                // loop plays behind it.
+                                GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: _handlePortalTap,
+                                  onLongPress: () {
+                                    HapticService.heavyImpact();
+                                    SoundService.playUnlockSound();
+                                    _showEasterEgg();
+                                  },
+                                  child: AnimatedBuilder(
+                                    animation: Listenable.merge([
+                                      _wordmarkController,
+                                      _tapPulseController,
+                                    ]),
+                                    builder: (context, child) {
+                                      final tapScale = 1.0 +
+                                          _tapPulseController.value * 0.06;
+                                      return Transform.scale(
+                                        scale: tapScale,
+                                        child: Column(
+                                          children: [
+                                            _buildWordmarkRow(
+                                              'Welten',
+                                              _wordmarkController.value,
+                                              0.0,
+                                              isGradient: false,
+                                            ),
+                                            const SizedBox(height: 2),
+                                            _buildWordmarkRow(
+                                              'Bibliothek',
+                                              _wordmarkController.value,
+                                              0.12,
+                                              isGradient: true,
+                                            ),
+                                            const SizedBox(height: 18),
+                                            Opacity(
+                                              opacity:
+                                                  ((_wordmarkController.value -
+                                                              0.7) /
+                                                          0.3)
+                                                      .clamp(0.0, 1.0),
+                                              child: Text(
+                                                'Wähle deine Welt · vier Pfade, ein Ursprung',
+                                                style: TextStyle(
+                                                  fontStyle: FontStyle.italic,
+                                                  fontSize: 14,
+                                                  color: Colors.white
+                                                      .withValues(alpha: 0.46),
+                                                  letterSpacing: 0,
+                                                  fontWeight: FontWeight.w300,
+                                                ),
+                                                textAlign: TextAlign.center,
+                                              ),
+                                            ),
+                                            // Easter-egg tap progress (3+ taps).
+                                            AnimatedOpacity(
+                                              opacity: _portalTapCount >= 3
+                                                  ? 1.0
+                                                  : 0.0,
+                                              duration: const Duration(
+                                                  milliseconds: 200),
+                                              child: Padding(
+                                                padding: const EdgeInsets.only(
+                                                    top: 14),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  children: List.generate(
+                                                    10,
+                                                    (i) => Container(
+                                                      width: 5,
+                                                      height: 5,
+                                                      margin: const EdgeInsets
+                                                          .symmetric(
+                                                          horizontal: 2.5),
+                                                      decoration: BoxDecoration(
+                                                        shape: BoxShape.circle,
+                                                        color: i <
+                                                                _portalTapCount
+                                                            ? const Color(
+                                                                0xFFFFD479)
+                                                            : Colors.white
+                                                                .withValues(
+                                                                    alpha:
+                                                                        0.15),
+                                                        boxShadow: i <
+                                                                _portalTapCount
+                                                            ? [
+                                                                const BoxShadow(
+                                                                  color: Color(
+                                                                      0xFFFFD479),
+                                                                  blurRadius: 8,
+                                                                ),
+                                                              ]
+                                                            : null,
                                                       ),
                                                     ),
                                                   ),
                                                 ),
                                               ),
-                                            ],
-                                          ),
-                                        );
-                                      },
-                                    ),
-                                  ),
-
-                                  const Spacer(),
-
-                                  // PWA-Tipp (nur Web, einmal pro User dismissbar).
-                                  const PwaInstallHint(),
-                                  // Profile-Quest-Banner — versteckt sich automatisch wenn
-                                  // bereits ein Profil existiert (Materie/Energie).
-                                  const ProfileQuestBanner(),
-                                  // ⚔️ K2: Tages-Challenges (versteckt sich wenn keine
-                                  // Challenges für heute angelegt).
-                                  const DailyChallengesBanner(),
-
-                                  // CINEMA-MODE v6: Heute entdecken — daily feature card.
-                                  TodayForYouPanel(
-                                    onOpenWorld: (i) =>
-                                        _navigateWithCinematicTransition(
-                                      const [
-                                        MaterieWorldWrapper(),
-                                        EnergieWorldWrapper(),
-                                        VorhangWorldWrapper(),
-                                        UrsprungWorldWrapper(),
-                                      ][i],
-                                    ),
-                                  ),
-                                  const SizedBox(height: 12),
-
-                                  // ── World cards (2×2 Quad-Portal Grid) ──
-                                  // Auf PC: max 800px breit damit Kacheln nicht riesig werden.
-                                  // Mobile (Container.maxWidth ≤ 600) bleibt voll-breit.
-                                  Center(
-                                    child: ConstrainedBox(
-                                      constraints: const BoxConstraints(
-                                        maxWidth: kWbColumn,
-                                      ),
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 16,
-                                        ),
-                                        // On a wide window all four in a row.
-                                        child: Flex(
-                                          direction: wide
-                                              ? Axis.horizontal
-                                              : Axis.vertical,
-                                          children: [
-                                            part(Row(
-                                              children: [
-                                                Expanded(
-                                                  child: _buildQuadWorldCard(
-                                                    cardKey: _materieButtonKey,
-                                                    index: 0,
-                                                    eyebrow: 'Welt I',
-                                                    title: 'MATERIE',
-                                                    subtitle: 'Wissen · Fakten',
-                                                    primaryColor: const Color(
-                                                      0xFF3B82F6,
-                                                    ),
-                                                    deepColor: const Color(
-                                                      0xFF040D1F,
-                                                    ),
-                                                    labelColor: const Color(
-                                                      0xFF7DA7FF,
-                                                    ),
-                                                    icon: Icons.public,
-                                                    onTap: () =>
-                                                        _navigateWithCinematicTransition(
-                                                      const MaterieWorldWrapper(),
-                                                    ),
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 10),
-                                                Expanded(
-                                                  child: _buildQuadWorldCard(
-                                                    cardKey: _energieButtonKey,
-                                                    index: 1,
-                                                    eyebrow: 'Welt II',
-                                                    title: 'Energie',
-                                                    subtitle: 'Spirit · Mystik',
-                                                    primaryColor: const Color(
-                                                      0xFFA855F7,
-                                                    ),
-                                                    deepColor: const Color(
-                                                      0xFF0C0318,
-                                                    ),
-                                                    labelColor: const Color(
-                                                      0xFFC79AFF,
-                                                    ),
-                                                    icon: Icons.auto_awesome,
-                                                    onTap: () =>
-                                                        _navigateWithCinematicTransition(
-                                                      const EnergieWorldWrapper(),
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
-                                            )),
-                                            const SizedBox(
-                                                width: 10, height: 10),
-                                            part(Row(
-                                              children: [
-                                                Expanded(
-                                                  child: _buildQuadWorldCard(
-                                                    index: 2,
-                                                    eyebrow: 'Welt III',
-                                                    title: 'Vorhang',
-                                                    subtitle:
-                                                        'Psychologie · Macht',
-                                                    primaryColor: const Color(
-                                                      0xFFC9A84C,
-                                                    ),
-                                                    deepColor: const Color(
-                                                      0xFF0D0B00,
-                                                    ),
-                                                    labelColor: const Color(
-                                                      0xFFE0C872,
-                                                    ),
-                                                    icon: Icons.psychology,
-                                                    onTap: () =>
-                                                        _navigateWithCinematicTransition(
-                                                      const VorhangWorldWrapper(),
-                                                    ),
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 10),
-                                                Expanded(
-                                                  child: _buildQuadWorldCard(
-                                                    index: 3,
-                                                    eyebrow: 'Welt IV',
-                                                    title: 'Ursprung',
-                                                    subtitle:
-                                                        'Bewusstsein · CIA',
-                                                    primaryColor: const Color(
-                                                      0xFF00D4AA,
-                                                    ),
-                                                    deepColor: const Color(
-                                                      0xFF050510,
-                                                    ),
-                                                    labelColor: const Color(
-                                                      0xFF40E8C0,
-                                                    ),
-                                                    icon: Icons.all_inclusive,
-                                                    onTap: () =>
-                                                        _navigateWithCinematicTransition(
-                                                      const UrsprungWorldWrapper(),
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
-                                            )),
+                                            ),
                                           ],
                                         ),
-                                      ),
-                                    ), // ConstrainedBox close
-                                  ), // Center close
+                                      );
+                                    },
+                                  ),
+                                ),
 
-                                  const SizedBox(height: 24),
-                                ],
-                              ),
+                                const Spacer(),
+
+                                // PWA-Tipp (nur Web, einmal pro User dismissbar).
+                                const PwaInstallHint(),
+                                // Profile-Quest-Banner — versteckt sich automatisch wenn
+                                // bereits ein Profil existiert (Materie/Energie).
+                                const ProfileQuestBanner(),
+                                // ⚔️ K2: Tages-Challenges (versteckt sich wenn keine
+                                // Challenges für heute angelegt).
+                                const DailyChallengesBanner(),
+
+                                // CINEMA-MODE v6: Heute entdecken — daily feature card.
+                                TodayForYouPanel(
+                                  onOpenWorld: (i) =>
+                                      _navigateWithCinematicTransition(
+                                    const [
+                                      MaterieWorldWrapper(),
+                                      EnergieWorldWrapper(),
+                                      VorhangWorldWrapper(),
+                                      UrsprungWorldWrapper(),
+                                    ][i],
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+
+                                // ── World cards (2×2 Quad-Portal Grid) ──
+                                // Auf PC: max 800px breit damit Kacheln nicht riesig werden.
+                                // Mobile (Container.maxWidth ≤ 600) bleibt voll-breit.
+                                Center(
+                                  child: ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      maxWidth: kWbColumn,
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                      ),
+                                      // On a wide window all four in a row.
+                                      child: Flex(
+                                        direction: wide
+                                            ? Axis.horizontal
+                                            : Axis.vertical,
+                                        children: [
+                                          part(Row(
+                                            children: [
+                                              Expanded(
+                                                child: _buildQuadWorldCard(
+                                                  cardKey: _materieButtonKey,
+                                                  index: 0,
+                                                  eyebrow: 'Welt I',
+                                                  title: 'MATERIE',
+                                                  subtitle: 'Wissen · Fakten',
+                                                  primaryColor: const Color(
+                                                    0xFF3B82F6,
+                                                  ),
+                                                  deepColor: const Color(
+                                                    0xFF040D1F,
+                                                  ),
+                                                  labelColor: const Color(
+                                                    0xFF7DA7FF,
+                                                  ),
+                                                  icon: Icons.public,
+                                                  onTap: () =>
+                                                      _navigateWithCinematicTransition(
+                                                    const MaterieWorldWrapper(),
+                                                  ),
+                                                ),
+                                              ),
+                                              const SizedBox(width: 10),
+                                              Expanded(
+                                                child: _buildQuadWorldCard(
+                                                  cardKey: _energieButtonKey,
+                                                  index: 1,
+                                                  eyebrow: 'Welt II',
+                                                  title: 'Energie',
+                                                  subtitle: 'Spirit · Mystik',
+                                                  primaryColor: const Color(
+                                                    0xFFA855F7,
+                                                  ),
+                                                  deepColor: const Color(
+                                                    0xFF0C0318,
+                                                  ),
+                                                  labelColor: const Color(
+                                                    0xFFC79AFF,
+                                                  ),
+                                                  icon: Icons.auto_awesome,
+                                                  onTap: () =>
+                                                      _navigateWithCinematicTransition(
+                                                    const EnergieWorldWrapper(),
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          )),
+                                          const SizedBox(width: 10, height: 10),
+                                          part(Row(
+                                            children: [
+                                              Expanded(
+                                                child: _buildQuadWorldCard(
+                                                  index: 2,
+                                                  eyebrow: 'Welt III',
+                                                  title: 'Vorhang',
+                                                  subtitle:
+                                                      'Psychologie · Macht',
+                                                  primaryColor: const Color(
+                                                    0xFFC9A84C,
+                                                  ),
+                                                  deepColor: const Color(
+                                                    0xFF0D0B00,
+                                                  ),
+                                                  labelColor: const Color(
+                                                    0xFFE0C872,
+                                                  ),
+                                                  icon: Icons.psychology,
+                                                  onTap: () =>
+                                                      _navigateWithCinematicTransition(
+                                                    const VorhangWorldWrapper(),
+                                                  ),
+                                                ),
+                                              ),
+                                              const SizedBox(width: 10),
+                                              Expanded(
+                                                child: _buildQuadWorldCard(
+                                                  index: 3,
+                                                  eyebrow: 'Welt IV',
+                                                  title: 'Ursprung',
+                                                  subtitle: 'Bewusstsein · CIA',
+                                                  primaryColor: const Color(
+                                                    0xFF00D4AA,
+                                                  ),
+                                                  deepColor: const Color(
+                                                    0xFF050510,
+                                                  ),
+                                                  labelColor: const Color(
+                                                    0xFF40E8C0,
+                                                  ),
+                                                  icon: Icons.all_inclusive,
+                                                  onTap: () =>
+                                                      _navigateWithCinematicTransition(
+                                                    const UrsprungWorldWrapper(),
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          )),
+                                        ],
+                                      ),
+                                    ),
+                                  ), // ConstrainedBox close
+                                ), // Center close
+
+                                const SizedBox(height: 24),
+                              ],
                             ),
                           ),
-                        );
-                      },
-                    )),
-                  ),
-                ],
-              ),
-            ), // GestureDetector closing
+                        ),
+                      );
+                    },
+                  )),
+                ),
+              ],
+            ),
+          ), // GestureDetector closing
         ), // Scaffold closing
         // TUTORIAL OVERLAY (v5.37 - Improvement 5.5)
         if (_showTutorial)

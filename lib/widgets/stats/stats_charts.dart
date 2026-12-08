@@ -148,7 +148,6 @@ class PieChartPainter extends CustomPainter {
 
       startAngle += sweepAngle;
     });
-
   }
 
   @override
@@ -343,8 +342,8 @@ class LineChartPainter extends CustomPainter {
     for (int i = 0; i < points.length; i++) {
       final currentProgress = progress * points.length;
       if (i <= currentProgress) {
-        craftBall(canvas, Rect.fromCircle(center: points[i], radius: 6),
-            lineColor);
+        craftBall(
+            canvas, Rect.fromCircle(center: points[i], radius: 6), lineColor);
       }
     }
 
