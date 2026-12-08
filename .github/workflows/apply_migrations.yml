@@ -517,6 +517,9 @@ jobs:
           run_sql "v148 Punkte, Erfolge, Bestenliste" \
             supabase/migrations/20261208_v148_points.sql
 
+          run_sql "v149 Werke der Geheimen Bibliothek" \
+            supabase/migrations/20261208_v149_library_books.sql
+
           echo ""
           if [ "$MIGRATION_FAILED" = "1" ]; then
             echo "⚠️  Einige frühe Migrationen schlugen fehl (siehe Warnungen oben)."
