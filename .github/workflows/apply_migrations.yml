@@ -502,6 +502,18 @@ jobs:
           run_sql "v143 Profil bei Anmeldung" \
             supabase/migrations/20261207_v143_signup_profile.sql
 
+          run_sql "v144 Ein Chatraum je Welt, Termine, Antworten" \
+            supabase/migrations/20261208_v144_one_room_per_world.sql
+
+          run_sql "v145 Verwaltete Profilspalten" \
+            supabase/migrations/20261208_v145_profile_managed_columns.sql
+
+          run_sql "v146 Erlebnisse der Mitglieder" \
+            supabase/migrations/20261208_v146_unseen_stories.sql
+
+          run_sql "v147 Eigener Name statt Ersatzname" \
+            supabase/migrations/20261208_v147_replace_automatic_name.sql
+
           echo ""
           if [ "$MIGRATION_FAILED" = "1" ]; then
             echo "⚠️  Einige frühe Migrationen schlugen fehl (siehe Warnungen oben)."

@@ -40,18 +40,21 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
           // Versuche zuerst mit allen Spalten, droppe optional bei 42703.
           let cols = [...baseCols, ...optionalCols];
           let res;
-          // v5.44.7: Pagination via Range-Header, weil Supabase REST per
-          // Default max 1000 Rows liefert - 'limit' alleine reicht nicht.
-          // Wir holen bis zu 5000 Rows in einer Anfrage.
+          // Supabase REST answers with at most 1000 rows, so read page by page.
+          // Devices without a profile of their own are left out here already,
+          // otherwise they push real people off the list.
+          const PAGE = 1000;
+          const pageUrl = (offset) =>
+            `${SUPABASE_URL}/rest/v1/profiles?select=${cols.join(',')}` +
+            '&or=(username.not.is.null,display_name.not.is.null,legacy_user_id.not.is.null)' +
+            `&order=created_at.desc,id&limit=${PAGE}&offset=${offset}`;
           for (let attempt = 0; attempt < optionalCols.length + 2; attempt++) {
             res = await fetch(
-              `${SUPABASE_URL}/rest/v1/profiles?select=${cols.join(',')}&order=created_at.desc&limit=5000`,
+              pageUrl(0),
               { headers: {
                   'Content-Type': 'application/json',
                   'apikey': serviceKey,
                   'Authorization': `Bearer ${serviceKey}`,
-                  'Range-Unit': 'items',
-                  'Range': '0-4999',
                   'Prefer': 'count=exact',
                 } }
             );
@@ -71,6 +74,15 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
           const totalHeader = res.headers.get('Content-Range') || '';
           const all = await res.json().catch(() => []);
           const list = Array.isArray(all) ? all : [];
+          for (let got = list.length; got === PAGE && list.length < 20000;) {
+            const next = await fetch(pageUrl(list.length), {
+              headers: { 'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}` },
+            });
+            if (!next.ok) return errorResponse(`Supabase ${next.status}: Nutzerliste unvollstaendig`);
+            const rows = await next.json();
+            got = rows.length;
+            list.push(...rows);
+          }
 
           // v115 (Feature B): Verwarnungs-Counts pro User aggregieren --
           // eine einzige Query statt N. Wird ins User-Tile als Badge gezeigt.
@@ -91,10 +103,8 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
           // v5.44.7 KEINE Filterung mehr nach role='system' weil das echte
           // User mit administrativen Rollen ausschloss. NUR System-Profile
           // (id 00000000-...) bleiben gefiltert.
-          // v117: 'source' wird server-seitig bestimmt -- legacy_user_id
-          // vorhanden = App (InvisibleAuth), sonst = Web (Supabase-Auth).
-          // Frueher riet der Client anhand der id-Form, aber profiles.id ist
-          // IMMER eine UUID -> dadurch wurde JEDER als 'web' angezeigt.
+          // Profile gelten als App-Profile. 'web' sind nur die Eintraege aus
+          // web_access_requests weiter unten.
           const filtered = list
             .filter(u => !(u.id || '').startsWith('00000000-'))
             // Angemeldete Geraete ohne eigenes Profil sind keine Nutzer.
@@ -103,7 +113,7 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
               profile_id: u.id,
               user_id: u.id,
               legacy_user_id: u.legacy_user_id || null,
-              username: u.username || '(ohne Username)',
+              username: u.username || u.display_name || u.full_name || '(ohne Namen)',
               display_name: u.display_name || u.full_name || '',
               role: u.role || 'user',
               is_banned: u.is_banned || false,
@@ -115,8 +125,7 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
               xp: u.xp || 0,
               full_name: u.full_name || null,
               warning_count: warnCounts[u.id] || 0,
-              source: (u.legacy_user_id && String(u.legacy_user_id).length > 0)
-                ? 'app' : 'web',
+              source: 'app',
               shadow_banned: u.shadow_banned || false,
               muted_until: u.muted_until || null,
               // v123: Bot-suspect heuristic: account < 24h AND warning_count > 0

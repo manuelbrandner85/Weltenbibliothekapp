@@ -15,7 +15,7 @@ import 'profile_sync_service.dart';
 import 'storage_service.dart';
 
 class ProfileMigrationService {
-  static const String _migrationFlag = 'profiles_migrated_v1';
+  static const String _migrationFlag = 'profiles_migrated_v2';
 
   /// Runs once per device on app start. Safe: ensure_legacy_profile is an
   /// upsert and the Worker save-Endpoint is idempotent -- repeated runs
@@ -82,7 +82,7 @@ class ProfileMigrationService {
                   : materie;
           final supaOk = await SupabaseProfileSync.instance
               .syncMaterieProfile(profileWithId);
-          if (supaOk) synced = true;
+          synced = supaOk;
           if (kDebugMode) {
             debugPrint('   Supabase-Sync: ${supaOk ? "✅" : "⚠️"}');
           }
@@ -93,7 +93,7 @@ class ProfileMigrationService {
                   : energie;
           final supaOk = await SupabaseProfileSync.instance
               .syncEnergieProfile(profileWithId);
-          if (supaOk) synced = true;
+          synced = supaOk;
           if (kDebugMode) {
             debugPrint('   Supabase-Sync: ${supaOk ? "✅" : "⚠️"}');
           }

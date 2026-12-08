@@ -466,16 +466,26 @@ class SupabaseProfileSync {
       final supa = Supabase.instance.client;
       final auth = supa.auth.currentUser;
       if (auth != null) {
-        await supa.from('profiles').upsert({
+        final row = <String, dynamic>{
           'id': auth.id,
           'username': username,
-          'display_name': displayName,
+          'display_name':
+              displayName.trim().isEmpty ? username : displayName.trim(),
           if (avatarEmoji != null && avatarEmoji.isNotEmpty)
             'avatar_emoji': avatarEmoji,
           if (avatarUrl != null && avatarUrl.isNotEmpty)
             'avatar_url': avatarUrl,
           'last_seen_at': DateTime.now().toUtc().toIso8601String(),
-        }, onConflict: 'id');
+        };
+        try {
+          await supa.from('profiles').upsert(row, onConflict: 'id');
+        } on PostgrestException {
+          // Name taken or fixed: save the rest, so the person stays visible.
+          row
+            ..remove('username')
+            ..remove('id');
+          await supa.from('profiles').update(row).eq('id', auth.id);
+        }
         return true;
       }
       // v103 Ghost-User-Fix: Wenn legacyId aus dem Profil-Objekt null ist

@@ -105,6 +105,7 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
             // INSERT-Branch setzt role='user' explizit; bestehende Profile
             // behalten ihre Rolle (PATCH ohne role).
             delete body.role;
+            delete body.is_banned;
           }
 
           const anonKey = env.SUPABASE_ANON_KEY || '';
@@ -144,9 +145,13 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
             if (existing) body.username = existing.username;
           }
 
+          // Device sign-in creates a row without a name of its own.
+          const unnamed = !!existing &&
+            (!existing.username || /^user_([0-9]+|[0-9a-f]{32})$/.test(existing.username));
+
           // v117: Neu-Registrierung gegen die Loesch-Blacklist pruefen.
           // Nur bei echtem INSERT (kein existing) und nicht fuer den Root-Admin.
-          if (!existing && body.username &&
+          if ((!existing || unnamed) && body.username &&
               body.username.toLowerCase() !== ADMIN_USERNAME) {
             const blHeaders = { 'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}` };
             const hit = await findBlacklistedIdentity(blHeaders, {
@@ -176,10 +181,10 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
             const isRootAdmin = (existing.role || '').toLowerCase().replace('-', '_') === 'root_admin';
             const patchBody = { ...body };
             if (!isRootAdmin) {
-              delete patchBody.username;
+              if (!unnamed || !patchBody.username) delete patchBody.username;
               delete patchBody.legacy_user_id; // legacy_user_id ist auch immutable
             }
-            res = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${existing.id}`, {
+            const patch = () => fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${existing.id}`, {
               method: 'PATCH',
               headers: {
                 'Content-Type': 'application/json',
@@ -189,6 +194,13 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
               },
               body: JSON.stringify(patchBody),
             });
+            res = await patch();
+            if (res.status === 409 && patchBody.username) {
+              // Name taken: keep the rest, show it as the display name.
+              patchBody.display_name = patchBody.display_name || patchBody.username;
+              delete patchBody.username;
+              res = await patch();
+            }
           } else {
             // INSERT: neuer User, alles inkl. username erlaubt.
             const insertBody = { ...body };

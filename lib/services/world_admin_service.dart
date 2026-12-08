@@ -274,79 +274,13 @@ class WorldAdminService {
     // Client-seitige Direkt-Queries auf profiles sehen wegen RLS nur die
     // eigene Zeile — auch Admins. Worker nutzt service_role + filtert
     // System-Profile + liefert last_seen_at/world.
-    Map<String, dynamic>? raw;
-    bool hasLastSeen = true;
-    // PHASE-1 FIX: AdminApiClient haengt HMAC-Header automatisch dran.
-    // Vorher fehlten die Headers -> Worker antwortete 403 -> Fallback
-    // auf Supabase RLS-Query lieferte 0 Rows -> "Keine Nutzer geladen".
-    try {
-      final data = await AdminApiClient.instance.getJson('/api/admin/users');
-      final users = (data['users'] as List?) ?? const [];
-      raw = {'rows': users};
-      if (kDebugMode) debugPrint('✅ Loaded ${users.length} users via Worker');
-    } on AdminApiException catch (e) {
-      if (kDebugMode) {
-        debugPrint(
-            '⚠️ Worker /api/admin/users ${e.statusCode}: ${e.bodySnippet} -- Fallback Supabase');
-      }
-      raw = null;
-    } catch (e) {
-      if (kDebugMode) {
-        debugPrint(
-            '⚠️ Worker /api/admin/users failed: $e -- Fallback Supabase');
-      }
-      raw = null;
-    }
-
-    // FALLBACK: direkt Supabase (funktioniert nur wenn RLS auf profiles
-    // breit genug ist oder der eingeloggte User SELECT-Recht auf alle Rows hat).
-    // v5.45+ avatar_emoji + legacy_user_id mit drin, damit Web- und
-    // InvisibleAuth-User identisch dargestellt werden.
-    if (raw == null) {
-      try {
-        raw = {
-          'rows': await supabase
-              .from('profiles')
-              .select(
-                  'id,username,display_name,full_name,role,is_banned,avatar_url,avatar_emoji,created_at,world,world_preference,last_seen_at,legacy_user_id')
-              .order('created_at', ascending: false)
-              .limit(5000)
-        };
-      } on PostgrestException catch (e) {
-        if (e.code == '42703' ||
-            e.message.contains('last_seen_at') ||
-            e.message.contains('legacy_user_id') ||
-            e.message.contains('avatar_emoji')) {
-          if (kDebugMode) {
-            debugPrint('⚠️ Optional-Spalte fehlt — minimaler Fallback');
-          }
-          hasLastSeen = false;
-          try {
-            raw = {
-              'rows': await supabase
-                  .from('profiles')
-                  .select(
-                      'id,username,display_name,role,is_banned,avatar_url,created_at,world,world_preference')
-                  .order('created_at', ascending: false)
-                  .limit(5000)
-            };
-          } catch (e2) {
-            if (kDebugMode) debugPrint('❌ getAllUsers Fallback-Fehler: $e2');
-            return const [];
-          }
-        } else {
-          if (kDebugMode) debugPrint('❌ getAllUsers Postgrest: ${e.message}');
-          return const [];
-        }
-      } catch (e) {
-        if (kDebugMode) debugPrint('❌ getAllUsers Fehler: $e');
-        return const [];
-      }
-    }
+    // Errors reach the caller: a short list from another source would look
+    // like missing people.
+    final data = await AdminApiClient.instance.getJson('/api/admin/users');
+    final rows = (data['users'] as List?) ?? const [];
 
     try {
-      final result = raw['rows'] as List<dynamic>;
-      final users = result
+      final users = rows
           .map((u) => Map<String, dynamic>.from(u as Map))
           // System-Profile (00000000-...) ausfiltern. KEINE Filterung mehr
           // nach role='system' weil das echte User mit administrativen Rollen
@@ -356,30 +290,11 @@ class WorldAdminService {
             (u['id'] as String?) ?? (u['profile_id'] as String?) ?? '';
         return !rawId.startsWith('00000000-');
       }).map((u) {
-        // Worker response uses 'profile_id'; Supabase direct uses 'id'.
-        final id = (u['id'] as String?) ?? (u['profile_id'] as String?) ?? '';
-        final legacy = u['legacy_user_id'] as String?;
-        final username = (u['username'] as String?)?.trim().isNotEmpty == true
-            ? u['username'] as String
-            : '(ohne Username)';
-        return WorldUser(
-          profileId: id,
-          // Aktionen brauchen einen nicht-leeren userId. Bevorzuge UUID,
-          // sonst legacy_user_id (InvisibleAuth). Sonst Profile-ID.
-          userId: id.isNotEmpty ? id : (legacy ?? ''),
-          username: username,
-          displayName:
-              (u['display_name'] as String?) ?? (u['full_name'] as String?),
-          role: u['role'] as String? ?? 'user',
-          avatarUrl: u['avatar_url'] as String?,
-          avatarEmoji: u['avatar_emoji'] as String?,
-          createdAt: u['created_at'] as String? ?? '',
-          lastSeenAt: hasLastSeen ? u['last_seen_at'] as String? : null,
-          legacyUserId: legacy,
-          isSuspended: u['is_banned'] as bool? ?? false,
-          warningCount: (u['warning_count'] as num?)?.toInt() ?? 0,
-        )..world =
-            (u['world'] as String?) ?? (u['world_preference'] as String?);
+        final name = [u['username'], u['display_name'], u['full_name']]
+            .whereType<String>()
+            .map((s) => s.trim())
+            .firstWhere((s) => s.isNotEmpty, orElse: () => '(ohne Namen)');
+        return WorldUser.fromJson({...u, 'username': name});
       }).toList();
 
       const order = {
@@ -750,7 +665,11 @@ class WorldUser {
   /// True for auto-generated InvisibleAuth accounts that never set a real
   /// username (pattern: 'user_' followed only by digits).
   bool get isGhostUser =>
-      username.startsWith('user_') && RegExp(r'^user_\d+$').hasMatch(username);
+      _autoName.hasMatch(username) &&
+      ((displayName ?? '').trim().isEmpty ||
+          _autoName.hasMatch(displayName!.trim()));
+
+  static final _autoName = RegExp(r'^user_(\d+|[0-9a-f]{32})$');
 
   /// Herkunft des Profils: 'app' (InvisibleAuth, hat legacy_user_id) oder
   /// 'web' (Supabase-Auth/Web-Login). v117: Worker liefert 'source'
@@ -760,10 +679,7 @@ class WorldUser {
     if (sourceFromServer == 'app' || sourceFromServer == 'web') {
       return sourceFromServer!;
     }
-    if ((legacyUserId ?? '').isNotEmpty || profileId.startsWith('user_')) {
-      return 'app';
-    }
-    return 'web';
+    return isWebOnly ? 'web' : 'app';
   }
 
   /// World label for display (v103: alle 4 Welten unterstuetzt).

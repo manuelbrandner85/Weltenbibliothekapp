@@ -34,6 +34,23 @@ DO $$ BEGIN
   ASSERT (SELECT username FROM profiles WHERE id::text LIKE '%b1') LIKE 'user_%', 'Ersatzname';
 END $$;
 
+-- Eigener Name ersetzt den Ersatznamen, danach ist er fest
+CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT NULL::uuid $$;
+CREATE TABLE public.username_change_requests (
+  profile_id uuid, requested_username text, status text, decided_at timestamptz);
+\ir ../migrations/20261208_v147_replace_automatic_name.sql
+CREATE TRIGGER profiles_username_immutable BEFORE UPDATE OF username ON public.profiles
+  FOR EACH ROW EXECUTE FUNCTION public.enforce_username_immutability();
+UPDATE profiles SET username = 'clara' WHERE id::text LIKE '%b1';
+DO $$ BEGIN
+  ASSERT (SELECT username FROM profiles WHERE id::text LIKE '%b1') = 'clara', 'eigener Name';
+  BEGIN
+    UPDATE profiles SET username = 'dora' WHERE username = 'clara';
+    RAISE EXCEPTION 'Name war aenderbar' USING ERRCODE = 'XX000';
+  EXCEPTION WHEN raise_exception THEN NULL;
+  END;
+END $$;
+
 -- Aufrufe aus der App
 SET request.jwt.claim.role = 'authenticated';
 INSERT INTO profiles (username, role) VALUES ('ben', 'admin');
