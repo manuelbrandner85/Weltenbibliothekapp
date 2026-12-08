@@ -387,7 +387,13 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Colors.white70, fontSize: 16),
                   ),
-                  const SizedBox(height: 36),
+                  // On phones the four worlds stay visible above the field.
+                  SizedBox(
+                    height: MediaQuery.sizeOf(context).width >= 600
+                        ? 36
+                        : (MediaQuery.sizeOf(context).height - 600)
+                            .clamp(36.0, 260.0),
+                  ),
                   Container(
                     padding: const EdgeInsets.all(28),
                     decoration: WBBoxDecoration(
