@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../data/archetype_texts.dart';
+
 /// 🎭 ARCHETYPEN-ENGINE
 ///
 /// Basiert auf C.G. Jung's Archetypen-Theorie
@@ -20,7 +22,7 @@ class ArchetypeEngine {
     1: {
       'name': 'Der Unschuldige',
       'englishName': 'The Innocent',
-      'description': 'Sucht nach Glück, Optimismus und Reinheit',
+      'description': 'Glaubt an das Gute und hofft',
       'motivation': 'Paradies finden und Glück erleben',
       'fear': 'Bestrafung für Fehler, Schuld',
       'strength': 'Vertrauen, Optimismus, Treue',
@@ -32,7 +34,7 @@ class ArchetypeEngine {
     2: {
       'name': 'Der Weise',
       'englishName': 'The Sage',
-      'description': 'Sucht nach Wahrheit und Erkenntnis',
+      'description': 'Will verstehen und die Wahrheit finden',
       'motivation': 'Die Wahrheit verstehen und teilen',
       'fear': 'Unwissenheit, Täuschung',
       'strength': 'Weisheit, Intelligenz, Analyse',
@@ -44,7 +46,7 @@ class ArchetypeEngine {
     3: {
       'name': 'Der Entdecker',
       'englishName': 'The Explorer',
-      'description': 'Strebt nach Freiheit und Abenteuer',
+      'description': 'Will frei sein und Neues sehen',
       'motivation': 'Die Welt erkunden, Authentizität finden',
       'fear': 'Gefangen sein, Konformität',
       'strength': 'Mut, Autonomie, Pioniergeist',
@@ -56,7 +58,7 @@ class ArchetypeEngine {
     4: {
       'name': 'Der Rebell',
       'englishName': 'The Outlaw',
-      'description': 'Kämpft gegen Ungerechtigkeit und Unterdrückung',
+      'description': 'Will ändern, was nicht gerecht ist',
       'motivation': 'Revolution, Zerstörung des Dysfunktionalen',
       'fear': 'Machtlosigkeit, Bedeutungslosigkeit',
       'strength': 'Mut, Radikalität, Befreiung',
@@ -68,7 +70,7 @@ class ArchetypeEngine {
     5: {
       'name': 'Der Magier',
       'englishName': 'The Magician',
-      'description': 'Transformiert Realität durch Wissen und Macht',
+      'description': 'Macht aus Ideen etwas Echtes',
       'motivation': 'Träume in Realität verwandeln',
       'fear': 'Unbeabsichtigte negative Konsequenzen',
       'strength': 'Transformation, Vision, Macht',
@@ -80,7 +82,7 @@ class ArchetypeEngine {
     6: {
       'name': 'Der Held',
       'englishName': 'The Hero',
-      'description': 'Kämpft für Gerechtigkeit und Erfolg',
+      'description': 'Meistert Aufgaben und gibt nicht auf',
       'motivation': 'Mut beweisen, die Welt verbessern',
       'fear': 'Schwäche, Verletzlichkeit',
       'strength': 'Mut, Disziplin, Durchhaltevermögen',
@@ -92,7 +94,7 @@ class ArchetypeEngine {
     7: {
       'name': 'Der Liebende',
       'englishName': 'The Lover',
-      'description': 'Sucht nach Intimität und Verbindung',
+      'description': 'Sucht Nähe und Verbindung',
       'motivation': 'Liebe geben und empfangen, Leidenschaft',
       'fear': 'Einsamkeit, Ungeliebt-sein',
       'strength': 'Leidenschaft, Hingabe, Empathie',
@@ -116,7 +118,7 @@ class ArchetypeEngine {
     9: {
       'name': 'Der Jedermann',
       'englishName': 'The Everyman',
-      'description': 'Sucht nach Zugehörigkeit und Verbundenheit',
+      'description': 'Will dazugehören, auf Augenhöhe',
       'motivation': 'Dazugehören, sich verbinden',
       'fear': 'Ausgeschlossen sein, auffallen',
       'strength': 'Empathie, Realismus, Bodenständigkeit',
@@ -128,7 +130,7 @@ class ArchetypeEngine {
     10: {
       'name': 'Der Fürsorger',
       'englishName': 'The Caregiver',
-      'description': 'Schützt und kümmert sich um andere',
+      'description': 'Hilft und passt auf andere auf',
       'motivation': 'Anderen helfen und dienen',
       'fear': 'Egoismus, Undankbarkeit',
       'strength': 'Mitgefühl, Großzügigkeit, Fürsorge',
@@ -140,7 +142,7 @@ class ArchetypeEngine {
     11: {
       'name': 'Der Herrscher',
       'englishName': 'The Ruler',
-      'description': 'Schafft Ordnung und Kontrolle',
+      'description': 'Schafft Ordnung und übernimmt Verantwortung',
       'motivation': 'Macht und Kontrolle ausüben, Wohlstand schaffen',
       'fear': 'Chaos, Machtverlust',
       'strength': 'Führung, Verantwortung, Autorität',
@@ -152,7 +154,7 @@ class ArchetypeEngine {
     12: {
       'name': 'Der Schöpfer',
       'englishName': 'The Creator',
-      'description': 'Erschafft bleibende Werte und Innovation',
+      'description': 'Schafft etwas Eigenes, das bleibt',
       'motivation': 'Etwas Bedeutungsvolles erschaffen',
       'fear': 'Mittelmäßigkeit, Unkreativität',
       'strength': 'Kreativität, Imagination, Innovation',
@@ -263,11 +265,9 @@ class ArchetypeEngine {
     Map<String, dynamic> shadow,
   ) {
     return [
-      '🎭 Integriere die Stärken deines Primär-Archetyps: ${primary['strength']}',
-      '⚠️ Achte auf die Schwächen: ${primary['weakness']}',
-      '🌑 Schattenarbeit: Erkenne und akzeptiere die Qualitäten von ${shadow['name']}',
-      '💪 Entwicklungsaufgabe: Überwindung der Angst vor ${primary['fear']}',
-      '🎯 Motivation: ${primary['motivation']}',
+      archetypeTexts[primary['name']]!.step,
+      'Deine stille Seite ist ${shadow['name']}. Probier aus: '
+          '${archetypeTexts[shadow['name']]!.step}',
     ];
   }
 

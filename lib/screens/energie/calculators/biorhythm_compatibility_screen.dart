@@ -181,9 +181,8 @@ class _BiorhythmCompatibilityScreenState
             border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
           ),
           child: const Text(
-            'Biorhythmus ist ein historisches Modell (Wilhelm Fliess, 1897). '
-            'Wissenschaftlich nicht gestützt. Nützlich als Spiegel zur Selbst-Beobachtung — '
-            'nicht als deterministisches System.',
+            'Die Idee stammt von Wilhelm Fließ, um 1900. Wissenschaftlich '
+            'belegt ist sie nicht. Nimm sie als Anlass, auf euch zu achten.',
             style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
           ),
         ),

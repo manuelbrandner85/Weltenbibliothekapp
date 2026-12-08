@@ -73,17 +73,17 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
   late final AnimationController _drawCtrl;
 
   static const List<_Cycle> _cycles = [
-    _Cycle('physical', 'Physisch', 23, Color(0xFFE53935), '💪', [
+    _Cycle('physical', 'Körper', 23, Color(0xFFE53935), '💪', [
       'Dein Körper hat Kraft. Gut für Sport und Erledigungen.',
       'Dein Körper will Pause. Geh früher schlafen.',
       'Dein Körper stellt sich um. Lass es langsam angehen.',
     ]),
-    _Cycle('emotional', 'Emotional', 28, Color(0xFFEC407A), '💖', [
+    _Cycle('emotional', 'Gefühl', 28, Color(0xFFEC407A), '💖', [
       'Du bist offen. Gut für Gespräche und Nähe.',
       'Du bist empfindlicher. Sei sanft mit dir.',
       'Deine Stimmung kann wechseln. Schlaf vor einer Antwort eine Nacht darüber.',
     ]),
-    _Cycle('intellectual', 'Intellektuell', 33, Color(0xFF42A5F5), '🧠', [
+    _Cycle('intellectual', 'Geist', 33, Color(0xFF42A5F5), '🧠', [
       'Dein Kopf ist klar. Gut zum Lernen und Planen.',
       'Denken kostet mehr Mühe. Mach eins nach dem anderen.',
       'Deine Gedanken springen. Schreib Wichtiges auf.',
@@ -93,12 +93,12 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
       'Dein Bauchgefühl ist leise. Verlass dich mehr auf Fakten.',
       'Dein Bauchgefühl schwankt. Warte noch ab.',
     ]),
-    _Cycle('aesthetic', 'Ästhetisch', 43, Color(0xFFFFB74D), '🎨', [
+    _Cycle('aesthetic', 'Sinn für Schönes', 43, Color(0xFFFFB74D), '🎨', [
       'Du hast ein gutes Auge. Mach etwas Schönes.',
       'Schönes kommt nicht auf Druck. Schau dir einfach etwas an.',
       'Dein Geschmack ändert sich. Probier eine Kleinigkeit aus.',
     ]),
-    _Cycle('spiritual', 'Spirituell', 53, Color(0xFF66BB6A), '✨', [
+    _Cycle('spiritual', 'Innere Ruhe', 53, Color(0xFF66BB6A), '✨', [
       'Stille fällt dir leicht. Gut für eine Meditation.',
       'Halt es einfach: drei ruhige Atemzüge reichen.',
       'Neue Fragen tauchen auf. Schreib eine davon auf.',
@@ -405,8 +405,8 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                 children: [
                   Text(
                     offset == 0
-                        ? 'HEUTE'
-                        : (offset > 0 ? '+$offset TAGE' : '$offset TAGE'),
+                        ? 'Heute'
+                        : (offset > 0 ? 'In $offset Tagen' : 'Vor ${-offset} Tagen'),
                     style: const TextStyle(
                       color: _gold,
                       fontSize: 12,
@@ -536,7 +536,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                     ),
                     const SizedBox(width: 3),
                     Text(
-                      '${c.length}d',
+                      '${c.length} Tage',
                       style: const TextStyle(
                         color: Colors.white38,
                         fontSize: 12,
@@ -639,7 +639,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
               ),
               const SizedBox(height: 4),
               Text(
-                'Wisch links/rechts um zu navigieren · Heute = Mitte',
+                'Wisch nach links oder rechts. In der Mitte ist heute.',
                 style: const TextStyle(
                   color: Colors.white38,
                   fontSize: 12,
@@ -653,7 +653,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
     );
   }
 
-  static const _kChartTitle = 'VERLAUF';
+  static const _kChartTitle = 'Verlauf';
   static const _windowOptions = [30, 90, 180];
 
   Widget _criticalDaysCard() {
@@ -686,7 +686,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Kritische Tage · Nächste 30 Tage',
+                'Wechseltage in den nächsten 30 Tagen',
                 style: TextStyle(
                   color: _gold,
                   fontSize: 12,
@@ -696,13 +696,13 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
               ),
               const SizedBox(height: 4),
               const Text(
-                'Null-Durchgänge der Zyklen = volatil. Wichtige Entscheidungen lieber drum-herum.',
+                'An diesen Tagen wechselt eine Welle zwischen stark und schwach. Nimm dir da etwas mehr Zeit.',
                 style: TextStyle(color: Colors.white54, fontSize: 12),
               ),
               const SizedBox(height: 8),
               if (top.isEmpty)
                 const Text(
-                  'Keine kritischen Tage in den nächsten 30 Tagen.',
+                  'In den nächsten 30 Tagen gibt es keinen Wechsel.',
                   style: TextStyle(color: Colors.white60, fontSize: 14),
                 )
               else
@@ -737,7 +737,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                           ),
                         ),
                         Text(
-                          'in ${cd.daysFromNow}d',
+                          cd.daysFromNow == 1 ? 'morgen' : 'in ${cd.daysFromNow} Tagen',
                           style: const TextStyle(
                             color: Colors.white54,
                             fontSize: 14,

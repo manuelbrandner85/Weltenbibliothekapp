@@ -442,17 +442,12 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Setze dich bequem. Schließe die Augen. Atme dreimal tief ein und aus.\n\n'
-                  'Stelle dir vor, wie du in einem dunklen, stillen Kosmos schwebst. '
-                  'Sterne umgeben dich — unzählige Lichtpunkte im Unendlichen.\n\n'
-                  'Beobachte nun deinen Herzschlag. Spüre, wie er pulsiert — genauso wie '
-                  'die Sterne pulsieren. Wie dein Atem sich ausdehnt und zieht, so dehnt '
-                  'sich das Universum aus und zieht sich zurück.\n\n'
-                  'Du bist nicht getrennt vom Kosmos. Du BIST der Kosmos, der sich selbst '
-                  'betrachtet. Jede Zelle in dir ist ein Universum. Das Universum ist '
-                  'eine Zelle in einem größeren Sein.\n\n'
-                  'Wie oben, so unten. Wie innen, so außen. Wie im Großen, so im Kleinen.\n\n'
-                  'Bleibe in dieser Stille. Du bist zuhause.',
+                  'Setz dich bequem hin. Schließ die Augen. Atme dreimal ruhig ein und aus.\n\n'
+                  'Stell dir den Himmel in einer klaren Nacht vor. Über dir stehen unzählige Sterne.\n\n'
+                  'Spür jetzt deinen Herzschlag. Und deinen Atem, wie er kommt und geht, wie Ebbe und Flut.\n\n'
+                  'Auch du bist ein Teil dieser großen Welt. Die Stoffe in deinem Körper sind zum großen Teil einmal in Sternen entstanden.\n\n'
+                  'Wie oben, so unten. Wie innen, so außen.\n\n'
+                  'Bleib noch einen Moment in dieser Stille.',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.75),
                     fontSize: 14,
@@ -718,7 +713,7 @@ class _LawCardState extends State<_LawCard> {
                         _infoSection(
                             'Erklärung', widget.law.explanation, color),
                         const SizedBox(height: 14),
-                        _infoSection('Praxis', widget.law.practice, color),
+                        _infoSection('So geht es im Alltag', widget.law.practice, color),
                         const SizedBox(height: 14),
                         Container(
                           padding: const EdgeInsets.all(14),
@@ -898,110 +893,98 @@ const List<Map<String, dynamic>> _kAlchemySymbols = [
   {
     'glyph': '🔥',
     'name': 'Feuer',
-    'element': 'Primärelement · Aktiv',
+    'element': 'Eines der vier Elemente',
     'color': Color(0xFFFF5722),
-    'meaning':
-        'Transformation, Reinigung, Willensstärke. Das aufsteigende Dreieck symbolisiert das Streben nach Oben.',
-    'spiritual': 'Wille · Mut · Transformation',
+    'meaning': 'Feuer verwandelt, was es berührt. In der Alchemie steht es für den Willen.',
+    'spiritual': 'Wille · Mut',
   },
   {
     'glyph': '💧',
     'name': 'Wasser',
-    'element': 'Primärelement · Passiv',
+    'element': 'Eines der vier Elemente',
     'color': Color(0xFF2196F3),
-    'meaning':
-        'Gefühle, Unterbewusstsein, Fließen. Das absteigende Dreieck symbolisiert Empfang und Tiefe.',
-    'spiritual': 'Intuition · Emotion · Reinigung',
+    'meaning': 'Wasser findet immer einen Weg. Es steht für Gefühle.',
+    'spiritual': 'Gefühl · Reinigung',
   },
   {
     'glyph': '◼',
     'name': 'Erde',
-    'element': 'Primärelement · Fest',
+    'element': 'Eines der vier Elemente',
     'color': Color(0xFF795548),
-    'meaning':
-        'Materie, Stabilität, Manifestation. Absteigendes Dreieck mit Linie symbolisiert Grundierung.',
-    'spiritual': 'Körper · Erdung · Manifestation',
+    'meaning': 'Erde trägt und hält. Sie steht für den Körper und das Greifbare.',
+    'spiritual': 'Körper · Halt',
   },
   {
     'glyph': '💨',
     'name': 'Luft',
-    'element': 'Primärelement · Beweglich',
+    'element': 'Eines der vier Elemente',
     'color': Color(0xFF90CAF9),
-    'meaning':
-        'Geist, Denken, Kommunikation. Aufsteigendes Dreieck mit Linie symbolisiert das Aufsteigende.',
-    'spiritual': 'Intellekt · Freiheit · Kommunikation',
+    'meaning': 'Luft ist überall und doch unsichtbar. Sie steht für Gedanken und Sprache.',
+    'spiritual': 'Denken · Freiheit',
   },
   {
     'glyph': 'S',
     'name': 'Schwefel',
-    'element': 'Tria Prima · Seele',
+    'element': 'Grundstoff: die Seele',
     'color': Color(0xFFFFD54F),
-    'meaning':
-        'Einer der drei alchemistischen Grundprinzipien. Steht für die aktive, feurige Seele.',
-    'spiritual': 'Seele · Leidenschaft · Aktivität',
+    'meaning': 'Schwefel brennt leicht. Er steht für das, wofür du brennst.',
+    'spiritual': 'Seele · Leidenschaft',
   },
   {
     'glyph': 'Hg',
     'name': 'Quecksilber',
-    'element': 'Tria Prima · Geist',
+    'element': 'Grundstoff: der Geist',
     'color': Color(0xFFB0BEC5),
-    'meaning':
-        'Flüssiges Metall als Symbol für den flüchtigen Geist. Verbindet Materie und Geist.',
-    'spiritual': 'Geist · Beweglichkeit · Transformation',
+    'meaning': 'Ein Metall, das bei Zimmertemperatur flüssig ist. Es steht für den beweglichen Geist.',
+    'spiritual': 'Geist · Beweglichkeit',
   },
   {
     'glyph': 'NaCl',
     'name': 'Salz',
-    'element': 'Tria Prima · Körper',
+    'element': 'Grundstoff: der Körper',
     'color': Color(0xFFECEFF1),
-    'meaning':
-        'Das dritte Grundprinzip. Kristallstruktur symbolisiert Stabilität und körperliche Manifestation.',
-    'spiritual': 'Körper · Stabilität · Reinheit',
+    'meaning': 'Salz bleibt übrig, wenn das Wasser verdunstet. Es steht für das Beständige.',
+    'spiritual': 'Körper · Beständigkeit',
   },
   {
     'glyph': '☉',
     'name': 'Gold',
-    'element': 'Planetenmetall · Sonne',
+    'element': 'Metall der Sonne',
     'color': Color(0xFFFFD54F),
-    'meaning':
-        'Perfektion der Materie. Ziel des alchemistischen Werks: Transformation des Unreinen zum Vollkommenen.',
-    'spiritual': 'Perfektion · Licht · Bewusstsein',
+    'meaning': 'Gold rostet nicht. Für die Alchemisten war es das vollendete Metall.',
+    'spiritual': 'Licht · Vollendung',
   },
   {
     'glyph': '☽',
     'name': 'Silber',
-    'element': 'Planetenmetall · Mond',
+    'element': 'Metall des Mondes',
     'color': Color(0xFFCFD8DC),
-    'meaning':
-        'Reinheit und Reflexion. Das silberne Metall spiegelt das Licht und steht für das weibliche Prinzip.',
-    'spiritual': 'Intuition · Weiblichkeit · Reflexion',
+    'meaning': 'Silber spiegelt das Licht. Es steht für Nachdenken und Gefühl.',
+    'spiritual': 'Gespür · Nachdenken',
   },
   {
     'glyph': '♂',
     'name': 'Eisen',
-    'element': 'Planetenmetall · Mars',
+    'element': 'Metall des Mars',
     'color': Color(0xFFEF5350),
-    'meaning':
-        'Kraft, Ausdauer und Tapferkeit. Eisen tempert den Willen und stärkt den Mut im spirituellen Kampf.',
-    'spiritual': 'Stärke · Mut · Willenskraft',
+    'meaning': 'Eisen wird im Feuer geschmiedet. Es steht für Kraft und Ausdauer.',
+    'spiritual': 'Stärke · Ausdauer',
   },
   {
     'glyph': '⚗',
     'name': 'Stein der Weisen',
-    'element': 'Opus Magnum · Ziel',
+    'element': 'Das große Ziel',
     'color': Color(0xFFAB47BC),
-    'meaning':
-        'Das ultimative alchemistische Ziel. Transmutiert unedlen Stoff in Gold und verleiht Unsterblichkeit.',
-    'spiritual': 'Erleuchtung · Vollendung · Unsterblichkeit',
+    'meaning': 'Er sollte Blei in Gold verwandeln. Gefunden hat ihn niemand. Viele lasen ihn als Bild dafür, selbst zu reifen.',
+    'spiritual': 'Reifen · Vollendung',
   },
   {
     'glyph': '✶',
     'name': 'Elixier',
-    'element': 'Quinta Essentia',
+    'element': 'Der fünfte Stoff',
     'color': Color(0xFF26C6DA),
-    'meaning':
-        'Die Quintessenz aller Elemente. Das Lebenselixier, das den Körper verjüngt und den Geist erhebt.',
-    'spiritual': 'Leben · Gesundheit · Transzendenz',
+    'meaning': 'Ein sagenhafter Trank, der gesund und jung halten sollte. Heute ein Bild für das, was dir neue Kraft gibt.',
+    'spiritual': 'Leben · Kraft',
   },
 ];
 

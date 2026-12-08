@@ -23,13 +23,11 @@ class KabbalahEngine {
     1: {
       'name': 'Kether',
       'germanName': 'Krone',
-      'meaning': 'Göttliche Einheit, Ursprung',
-      'description':
-          'Die allererhöchste, transzendenteste Sephira im gesamten kabbalistischen Baum des Lebens - Kether ist die reine, unmanifestierte Quelle allen Seins, allen Lebens und aller Existenz! Sie repräsentiert die göttliche Krone, den absoluten Ursprung, die undifferenzierte Einheit vor aller Schöpfung und das höchste göttliche Bewusstsein. Hier existiert noch keine Trennung, keine Dualität, kein "Ich" und "Du" - nur reine, absolute Einheit mit dem göttlichen Urgrund. Kether ist das Ziel der spirituellen Reise zurück zur Quelle, zur Rückkehr in die göttliche Einheit. Menschen, die stark mit Kether verbunden sind, erfahren tiefe spirituelle Erleuchtung, kosmisches Bewusstsein und Momente der absoluten Einheit mit allem was ist.',
+      'meaning': 'Einheit und Anfang',
       'attribute': 'Einheit, Transzendenz',
       'color': Color(0xFFFFFFFF),
       'planet': 'Primum Mobile',
-      'virtue': 'Vollendung des Großen Werkes',
+      'virtue': 'Das Ganze sehen',
       'vice': 'Keine (höchste Ebene)',
       'bodyPart': 'Scheitel des Kopfes',
       'keywords': ['Einheit', 'Ursprung', 'Krone', 'Transzendenz'],
@@ -39,9 +37,7 @@ class KabbalahEngine {
     2: {
       'name': 'Chokmah',
       'germanName': 'Weisheit',
-      'meaning': 'Dynamische, schöpferische Energie',
-      'description':
-          'Chokmah repräsentiert die erste aktive, dynamische, uranfängliche männliche, schaffende Kraft im Universum - die reine, ungezügelte Schöpferenergie! Sie ist der erste Impuls zur Manifestation, die explosive, expandierende Yang-Energie, die alles in Bewegung setzt. Chokmah ist reines Sein ohne Form, die visionäre Kraft, die neue Realitäten erträumt und initiiert. Sie repräsentiert den göttlichen Vater, die zeugende Urkraft und den Funken göttlicher Inspiration. Menschen mit starker Chokmah-Verbindung sind hochgradig kreativ, visionär, initiierend, explosiv in ihrer Schöpferkraft und haben Zugang zu reiner Inspiration und uranfänglicher Weisheit, die aus der Quelle selbst kommt.',
+      'meaning': 'Einfall und Antrieb',
       'attribute': 'Weisheit, Dynamik',
       'color': Color(0xFF808080),
       'planet': 'Zodiak',
@@ -55,9 +51,7 @@ class KabbalahEngine {
     3: {
       'name': 'Binah',
       'germanName': 'Verständnis',
-      'meaning': 'Formende, empfangende Energie',
-      'description':
-          'Binah ist die göttliche Mutter, die formende, empfangende, strukturierende, weibliche Urkraft des Universums! Sie nimmt die chaotische, ungezügelte Energie von Chokmah auf und formt daraus strukturierte, manifeste Realität. Binah repräsentiert Verständnis, tiefe Einsicht, die Fähigkeit zu begreifen und zu strukturieren. Sie ist die Gebärmutter der Form, aus der alle Manifestation entsteht. Binah ist auch das Prinzip der Begrenzung, der Grenzen, der Zeit - alles was der reinen Energie Form gibt. Menschen mit starker Binah-Verbindung haben tiefes Verständnis für Strukturen, Muster und Zusammenhänge, sind fähig, chaos zu ordnen und besitzen eine reife, mütterliche Weisheit.',
+      'meaning': 'Verstehen und Form geben',
       'attribute': 'Verständnis, Form',
       'color': Color(0xFF000000),
       'planet': 'Saturn',
@@ -71,13 +65,11 @@ class KabbalahEngine {
     4: {
       'name': 'Chesed',
       'germanName': 'Gnade',
-      'meaning': 'Liebe, Großzügigkeit, Fülle',
-      'description':
-          'Chesed repräsentiert bedingungslose göttliche Liebe, grenzenlose Großzügigkeit, unendliche Barmherzigkeit und expandierende Fülle! Sie ist die Sephira des bedingungslosen Gebens, der Gnade, der Vergebung und des grenzenlosen Mitgefühls. Chesed möchte sich ausbreiten, wachsen, alles umarmen und jedem geben ohne Grenzen oder Bedingungen. Sie repräsentiert den barmherzigen, liebevollen Aspekt des Göttlichen - den Teil, der niemals richtet, immer vergibt und bedingungslos liebt. Menschen mit starker Chesed-Verbindung sind außergewöhnlich großzügig, liebevoll, gnädig, vergebend und haben Zugang zu tiefer, bedingungsloser Liebe. Ohne Balance kann Chesed zu Grenzlosigkeit, Co-Abhängigkeit oder blinder Güte führen.',
+      'meaning': 'Güte und Großzügigkeit',
       'attribute': 'Gnade, Liebe',
       'color': Color(0xFF0000FF),
       'planet': 'Jupiter',
-      'virtue': 'Gehorsam',
+      'virtue': 'Geben können',
       'vice': 'Bigotterie, Völlerei',
       'bodyPart': 'Linker Arm',
       'keywords': ['Liebe', 'Gnade', 'Fülle', 'Expansion'],
@@ -87,13 +79,11 @@ class KabbalahEngine {
     5: {
       'name': 'Geburah',
       'germanName': 'Stärke',
-      'meaning': 'Macht, Gerechtigkeit, Disziplin',
-      'description':
-          'Geburah repräsentiert göttliche Gerechtigkeit, notwendige Strenge, disziplinierende Kraft und die Fähigkeit, Grenzen zu setzen! Sie ist der Gegenpol zu Chesed - wo Chesed grenzenlos gibt, setzt Geburah notwendige Grenzen. Sie ist die Sephira der Gerechtigkeit, der Macht, der Disziplin und der Fähigkeit "Nein" zu sagen. Geburah schneidet weg, was nicht mehr dient, zerstört Altes, um Platz für Neues zu schaffen und setzt klare, feste Grenzen. Sie repräsentiert den gerechten, aber strengen Aspekt des Göttlichen. Menschen mit starker Geburah-Verbindung haben starken Willen, klare Grenzen, Fähigkeit zur Disziplin und Gerechtigkeit. Ohne Balance kann Geburah zu Grausamkeit, Zerstörungswut oder rigider Stränge führen.',
+      'meaning': 'Kraft und klare Grenzen',
       'attribute': 'Stärke, Gerechtigkeit',
       'color': Color(0xFFFF0000),
       'planet': 'Mars',
-      'virtue': 'Energie, Mut',
+      'virtue': 'Mut',
       'vice': 'Grausamkeit, Zerstörung',
       'bodyPart': 'Rechter Arm',
       'keywords': ['Stärke', 'Gerechtigkeit', 'Macht', 'Grenzen'],
@@ -103,13 +93,11 @@ class KabbalahEngine {
     6: {
       'name': 'Tiphereth',
       'germanName': 'Schönheit',
-      'meaning': 'Harmonie, Herz, Balance',
-      'description':
-          'Tiphereth ist das strahlende, goldene Herzzentrum des gesamten kabbalistischen Baumes - die harmonische Mitte, die perfekte Balance zwischen allen Gegensätzen! Sie repräsentiert Schönheit, Harmonie, Ausgeglichenheit und die Fähigkeit, alle widerstreitenden Kräfte in harmonische Balance zu bringen. Tiphereth ist das höhere Selbst, das Christus-Bewusstsein, der erleuchtete Zustand, in dem alle Gegensätze versöhnt werden. Sie ist das spirituelle Herz, das sowohl mit dem Göttlichen oben als auch mit der materiellen Welt unten verbunden ist. Menschen mit starker Tiphereth-Verbindung sind ausgewogen, harmonisch, schön im Inneren und Äußeren und haben die Fähigkeit, Frieden zu stiften und Gegensatze zu integrieren.',
+      'meaning': 'Mitte, Herz und Ausgleich',
       'attribute': 'Schönheit, Harmonie',
       'color': Color(0xFFFFD700),
       'planet': 'Sonne',
-      'virtue': 'Hingabe zum Großen Werk',
+      'virtue': 'Vermitteln',
       'vice': 'Stolz',
       'bodyPart': 'Herz',
       'keywords': ['Schönheit', 'Harmonie', 'Herz', 'Balance'],
@@ -119,9 +107,7 @@ class KabbalahEngine {
     7: {
       'name': 'Netzach',
       'germanName': 'Sieg',
-      'meaning': 'Ausdauer, Emotionen, Natur',
-      'description':
-          'Netzach repräsentiert die emotionale Ebene, natürliche Triebe, Instinkte, Leidenschaft und die Kraft der Ausdauer! Sie ist die Sephira der Emotionen, der Liebe, der Lust, der Kreativität und aller natürlichen, instinktiven Kräfte. Netzach ist die Energie, die uns trotz aller Hindernisse weitermachen lässt, die uns Ausdauer, Durchhaltevermögen und emotionale Resilienz gibt. Sie repräsentiert die Venus-Energie - Liebe, Schönheit, Sinnlichkeit, Künstlerisches und alles, was uns Menschen emotional berührt. Menschen mit starker Netzach-Verbindung sind emotional lebendig, leidenschaftlich, kreativ, ausdauernd und haben Zugang zu tiefen Gefühlen. Ohne Balance kann Netzach zu emotionaler Überwältigung, Wollust oder unkontrollierten Trieben führen.',
+      'meaning': 'Gefühl und Ausdauer',
       'attribute': 'Sieg, Emotionen',
       'color': Color(0xFF00FF00),
       'planet': 'Venus',
@@ -135,9 +121,7 @@ class KabbalahEngine {
     8: {
       'name': 'Hod',
       'germanName': 'Glorie',
-      'meaning': 'Intellekt, Kommunikation, Form',
-      'description':
-          'Hod repräsentiert die intellektuelle Ebene, Sprache, Kommunikation, logisches Denken und die Magie des Verstandes! Sie ist die Sephira des Intellekts, der Analyse, der Strukturierung von Gedanken und der Fähigkeit, Ideen in Worte, Sätze und Konzepte zu fassen. Hod ist die Merkur-Energie - schnelles Denken, clevere Kommunikation, analytische Fähigkeiten und die Magie der Sprache. Sie repräsentiert alles, was mit Denken, Lernen, Verstehen und intellektueller Durchdringung zu tun hat. Menschen mit starker Hod-Verbindung sind hochintelligent, analytisch, kommunikativ, sprachbegabt und haben die Fähigkeit, komplexe Ideen klar zu vermitteln. Ohne Balance kann Hod zu Überintellektualisierung, Falschheit oder kalter Logik ohne Gefühl führen.',
+      'meaning': 'Verstand und Sprache',
       'attribute': 'Glorie, Intellekt',
       'color': Color(0xFFFF8C00),
       'planet': 'Merkur',
@@ -151,9 +135,7 @@ class KabbalahEngine {
     9: {
       'name': 'Yesod',
       'germanName': 'Fundament',
-      'meaning': 'Unterbewusstsein, Träume, Astralwelt',
-      'description':
-          'Yesod ist das Fundament der Manifestation, die astrale Ebene, die Welt der Träume, Bilder und des Unterbewusstseins! Sie ist die Sephira, die zwischen dem Spirituellen und dem Materiellen vermittelt - alles muss durch Yesod, bevor es in Malkuth manifest werden kann. Yesod repräsentiert die Mond-Energie - das Unterbewusstsein, Träume, Instinkte, die astrale Welt und alle nicht-physischen Realitäten. Sie ist das Fundament, auf dem die physische Welt steht, und der Zugang zur Traumwelt, zum kollektiven Unbewussten und zur astralen Ebene. Menschen mit starker Yesod-Verbindung haben lebendige Träume, starke Intuition, Zugang zum Unterbewusstsein und die Fähigkeit, zwischen Welten zu reisen.',
+      'meaning': 'Träume und Erinnerung',
       'attribute': 'Fundament, Astral',
       'color': Color(0xFF9370DB),
       'planet': 'Mond',
@@ -167,13 +149,11 @@ class KabbalahEngine {
     10: {
       'name': 'Malkuth',
       'germanName': 'Königreich',
-      'meaning': 'Physische Welt, Manifestation',
-      'description':
-          'Malkuth ist das Königreich - die vollständig manifestierte, physische, materielle Welt, die wir mit unseren fünf Sinnen wahrnehmen! Sie ist die letzte Sephira im Baum, die Endstation der Emanation, wo alles Spirituelle schlussendlich physisch greifbar wird. Malkuth repräsentiert die Erd-Energie - Stabilität, Materie, den physischen Körper, die Natur und alles Greifbare. Sie ist sowohl das Ende als auch der Anfang - das Ende der Emanation von oben nach unten, aber auch der Startpunkt für die spirituelle Reise zurück nach oben. Menschen mit starker Malkuth-Verbindung sind geerdet, praktisch, mit der Natur verbunden und haben eine gesunde Beziehung zur physischen Realität. Malkuth zu ehren bedeutet, die Materie zu heiligen!',
+      'meaning': 'Körper, Erde und Alltag',
       'attribute': 'Königreich, Materie',
       'color': Color(0xFF8B4513),
       'planet': 'Erde',
-      'virtue': 'Unterscheidungsvermögen',
+      'virtue': 'Unterscheiden können',
       'vice': 'Habsucht, Trägheit',
       'bodyPart': 'Füße',
       'keywords': ['Königreich', 'Materie', 'Erde', 'Manifestation'],

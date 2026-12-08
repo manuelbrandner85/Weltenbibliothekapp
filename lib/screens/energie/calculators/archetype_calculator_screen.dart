@@ -1,6 +1,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+import '../../../data/archetype_texts.dart';
 import '../../../models/energie_profile.dart';
 import '../../../services/spirit_self.dart';
 import '../../../services/storage_service.dart';
@@ -145,7 +146,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: 'Archetypen-Analyse',
+        title: 'Archetypen',
         leading: IconButton(
           tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back, color: Colors.white),
@@ -431,9 +432,9 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         unselectedLabelColor: Colors.white.withValues(alpha: 0.45),
         labelStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
         tabs: const [
-          Tab(text: 'Primär'),
+          Tab(text: 'Dein Typ'),
           Tab(text: 'Schatten'),
-          Tab(text: 'Integration'),
+          Tab(text: 'Zusammen'),
           Tab(text: 'Alle 12'),
         ],
       ),
@@ -452,11 +453,11 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildQuizResult(),
-          _buildArchetypeCard(_primaryArchetype!, 'NACH DEINER LEBENSZAHL',
+          _buildArchetypeCard(_primaryArchetype!, 'Nach deiner Lebenszahl',
               isPrimary: true),
           const SizedBox(height: 20),
           _buildArchetypeCard(_activationArchetype!,
-              'AKTIVIERUNGS-ARCHETYP (${DateTime.now().year})',
+              'Dein Thema ${DateTime.now().year}',
               isActivation: true),
         ],
       ),
@@ -474,9 +475,9 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildArchetypeCard(_secondaryArchetype!, 'SEKUNDÄR-ARCHETYP'),
+          _buildArchetypeCard(_secondaryArchetype!, 'Nach deinem Namen'),
           const SizedBox(height: 20),
-          _buildArchetypeCard(_shadowArchetype!, 'SCHATTEN-ARCHETYP',
+          _buildArchetypeCard(_shadowArchetype!, 'Deine stille Seite',
               isShadow: true),
         ],
       ),
@@ -612,7 +613,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
     const archetypeColor = Color(0xFFC79AFF);
     final archetypeName = archetype['name'] as String;
 
-    final chipLabels = _extractStrengthChips(archetypeName);
+    final texts = archetypeTexts[archetypeName]!;
 
     return Container(
       decoration: WBBoxDecoration(
@@ -685,22 +686,13 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                     letterSpacing: 0.5,
                   ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  archetype['englishName'] as String,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.white.withValues(alpha: 0.55),
-                    letterSpacing: 0.5,
-                  ),
-                ),
                 const SizedBox(height: 16),
                 // Stärken-Chips
                 Wrap(
                   spacing: 8,
                   runSpacing: 6,
                   alignment: WrapAlignment.center,
-                  children: chipLabels
+                  children: texts.chips
                       .map((chip) => Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 5),
@@ -755,20 +747,16 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                         ),
                       ),
                       const SizedBox(height: 16),
+                      _buildDetailedInfoRow('Was dich antreibt', texts.drive),
                       _buildDetailedInfoRow(
-                          'Was dich antreibt',
-                          _firstSentences(
-                              _getPersonalizedMotivation(archetypeName))),
+                          'Das kannst du gut', texts.strength),
                       _buildDetailedInfoRow('Was du fürchtest',
                           _getPersonalizedFear(archetypeName)),
-                      _buildDetailedInfoRow(
-                          'Deine Superkraft',
-                          _firstSentences(
-                              _getPersonalizedStrength(archetypeName))),
-                      _buildDetailedInfoRow('Deine Falle',
+                      _buildDetailedInfoRow('Achte darauf',
                           _getPersonalizedWeakness(archetypeName)),
                       _buildDetailedInfoRow(
-                          'Dein Element', '${archetype['element']}'),
+                          'Element', '${archetype['element']}'),
+                      _buildDetailedInfoRow('Heute', texts.step),
                     ],
                   ),
                 ),
@@ -778,29 +766,6 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         ],
       ),
     );
-  }
-
-  /// Die langen Texte werden nach zwei Sätzen beendet.
-  String _firstSentences(String text) =>
-      text.split(RegExp(r'(?<=[.!?]) ')).take(2).join(' ');
-
-  /// Ableitung von 3 Stärken-Chips anhand des Archetyp-Namens
-  List<String> _extractStrengthChips(String archetypeName) {
-    const chipMap = <String, List<String>>{
-      'Der Unschuldige': ['Reinheit', 'Hoffnung', 'Vertrauen'],
-      'Der Weise': ['Klarheit', 'Analyse', 'Wahrheit'],
-      'Der Entdecker': ['Freiheit', 'Neugier', 'Mut'],
-      'Der Held': ['Tapferkeit', 'Disziplin', 'Stärke'],
-      'Der Magier': ['Transformation', 'Vision', 'Manifest'],
-      'Der Rebell': ['Wandel', 'Rebellion', 'Gerechtigkeit'],
-      'Der Liebende': ['Intimität', 'Passion', 'Verbindung'],
-      'Der Schöpfer': ['Kreativität', 'Originalität', 'Vision'],
-      'Der Narr': ['Freude', 'Spontan', 'Leichtigkeit'],
-      'Der Jedermann': ['Zugehörigkeit', 'Ehrlichkeit', 'Bodenhaftung'],
-      'Der Fürsorger': ['Mitgefühl', 'Fürsorge', 'Schutz'],
-      'Der Herrscher': ['Führung', 'Struktur', 'Stabilität'],
-    };
-    return chipMap[archetypeName] ?? ['Kraft', 'Weisheit', 'Wachstum'];
   }
 
   Widget _buildDetailedInfoRow(String label, String value) {
@@ -847,39 +812,6 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
     }
   }
 
-  String _getPersonalizedMotivation(String archetypeName) {
-    final name = _profile?.firstName ?? 'Du';
-
-    switch (archetypeName) {
-      case 'Der Unschuldige':
-        return '$name, tief in dir brennt die Sehnsucht nach einer reinen, einfachen Welt, in der Ehrlichkeit und Güte die Norm sind. Du möchtest an das Gute glauben und Sicherheit finden, denn dein Herz ist voller Hoffnung, dass das Leben im Kern gut ist. Du suchst nach Vertrauen und Geborgenheit in einer komplexen Welt, und diese Hoffnung treibt dich an, selbst nach Enttäuschungen wieder aufzustehen. Du möchtest eine Welt schaffen, in der Menschen einander mit Respekt begegnen und Vertrauen nicht enttäuscht wird. Jede Begegnung ist für dich eine Chance, Reinheit und Güte zu bewahren und anderen zu zeigen, dass Optimismus keine Naivität ist, sondern eine bewusste Entscheidung für das Licht. Du bist der Hüter der Hoffnung, und dein tiefster Wunsch ist es, zu beweisen, dass Liebe und Vertrauen stärker sind als Angst und Misstrauen.';
-      case 'Der Weise':
-        return '$name, du wirst von unstillbarem Wissensdurst angetrieben, der niemals zur Ruhe kommt. Die Wahrheit zu verstehen und Wissen zu teilen ist für dich wichtiger als Komfort oder Bequemlichkeit, denn jede Frage, jedes Mysterium ruft dich und fordert dich heraus. Du suchst nach dem tieferen Sinn hinter allem - nicht oberflächlich, sondern in der tiefsten Essenz der Realität. Dein Geist ist ständig aktiv, analysiert, vergleicht, sucht nach Mustern und Zusammenhängen, die anderen verborgen bleiben. Du glaubst fest daran, dass Wissen befreit und dass Verständnis der Schlüssel zu einem erfüllten Leben ist. Für dich ist Bildung heilig und Unwissenheit eine vermeidbare Tragödie, die du mit all deiner Kraft bekämpfen möchtest. Deine Mission ist es, Licht in die Dunkelheit zu bringen und anderen zu zeigen, wie sie selbst Wahrheit von Illusion unterscheiden können.';
-      case 'Der Entdecker':
-        return '$name, Freiheit ist dein höchstes Gut - frei von Zwängen, Erwartungen und gesellschaftlichen Grenzen! Du möchtest die Welt in all ihrer Vielfalt erkunden, neue Orte entdecken, neue Kulturen kennenlernen und neue Erfahrungen sammeln, die deine Seele nähren. Du sehnst dich danach, Grenzen zu sprengen und authentisch zu leben, jenseits von Rollen und Masken, die dir die Gesellschaft aufzwingen möchte. Routine ist für dich wie ein goldener Käfig - schön anzusehen, aber erstickend für deinen freien Geist. Jeder Tag ist für dich eine Gelegenheit für ein Abenteuer, sei es physisch, geistig oder emotional. Du glaubst fest daran, dass das Leben draußen wartet und dass Sicherheit oft nur eine Illusion ist. Deine Mission ist es, andere zu inspirieren, ihre eigenen Grenzen zu überschreiten!';
-      case 'Der Held':
-        return '$name, du möchtest Herausforderungen meistern und dir selbst sowie der Welt beweisen, dass du stark genug bist für alles, was das Leben dir entgegenwirft! Disziplin, Mut und Entschlossenheit sind deine Leitwerte, und du glaubst fest daran, dass jede Herausforderung eine Chance ist, zu wachsen und deine innere Stärke zu entdecken. Herausforderungen zu meistern und die Welt zu verbessern, gibt deinem Leben wahren Sinn und Zweck. Du willst über dich hinauswachsen, deine eigenen Grenzen sprengen und anderen zeigen, was wirklich in ihnen steckt, wenn sie nur den Mut haben, den ersten Schritt zu wagen. Für dich ist das Leben ein Wettkampf - nicht gegen andere, sondern gegen deine eigenen Zweifel und Ängste. Du möchtest am Ende deines Lebens zurückblicken können und sagen: "Ich habe gekämpft, ich habe gewonnen, ich habe Mut bewiesen." Du willst etwas Bedeutsames bewirken!';
-      case 'Der Magier':
-        return '$name, du träumst davon, Träume in greifbare Realität zu verwandeln und die verborgenen Gesetze des Universums zu meistern! Transformation fasziniert dich auf tiefster Ebene - du möchtest das scheinbar Unmögliche möglich machen und andere durch deine Vision und Macht verzaubern und inspirieren. Du glaubst fest an die Kraft des Bewusstseins, der gezielten Absicht und der kreativen Visualisierung. Für dich ist die Welt voller verborgener Kräfte und magischer Möglichkeiten, die darauf warten, entdeckt und aktiviert zu werden. Du bist fasziniert von dem, was geschehen kann, wenn man die richtigen Prinzipien versteht und anwendet - die Alchemie der Transformation von Blei zu Gold, von Dunkelheit zu Licht, von Begrenzung zu Freiheit. Deine Mission ist es, Menschen zu helfen, ihr eigenes magisches Potenzial zu erkennen und zu aktivieren!';
-      case 'Der Rebell':
-        return '$name, du willst das System grundlegend verändern und Strukturen aufbrechen, die nicht mehr funktionieren! Status quo zu akzeptieren, ist für dich absolut keine Option, denn du siehst Ungerechtigkeit überall und kannst einfach nicht schweigen. Du kämpfst leidenschaftlich für Revolution, soziale Gerechtigkeit und echte, nachhaltige Veränderung, die Generationen überdauert. Dein Herz rebelliert gegen Unterdrückung, Heuchelei und blinde Konformität, die Menschen davon abhält, sie selbst zu sein. Für dich ist Bequemlichkeit der größte Feind des Fortschritts, und du bist bereit, Risiken einzugehen, dich unbeliebt zu machen und gegen den Strom zu schwimmen. Deine Vision ist eine Welt, in der Authentizität mehr zählt als Anpassung und in der jeder Mensch frei sein kann. Du möchtest beweisen, dass Einzelne die Welt verändern können!';
-      case 'Der Liebende':
-        return '$name, Liebe und tiefe menschliche Verbindung sind dein absolutes Lebenselixier und der Sinn deiner Existenz! Du sehnst dich nach tiefer Intimität, Leidenschaft und echter Nähe und möchtest geliebt und wertgeschätzt werden für das, was du wirklich bist - nicht für eine Maske oder Rolle. Beziehungen sind dir heilig, denn du glaubst fest daran, dass das Leben erst durch Begegnungen mit anderen wirklich lebendig und bedeutsam wird. Du möchtest jeden Moment voll auskosten, mit allen Sinnen erleben und nichts von der Schönheit verpassen, die uns umgibt. Für dich ist Schönheit überall: in der Natur, in Kunst, in liebevollen Gesten zwischen Menschen, in ehrlichen Blicken. Deine Mission ist es, Liebe zu geben und zu empfangen ohne Wenn und Aber. Du weißt, dass wahre Erfüllung durch Teilen kommt, nicht durch Besitzen!';
-      case 'Der Schöpfer':
-        return '$name, du musst erschaffen - es ist kein Wunsch, sondern eine existenzielle Notwendigkeit deiner Seele! Etwas wahrhaft Bleibendes zu schaffen, das deine einzigartige Vision klar ausdrückt, ist deine tiefste Motivation und dein Lebensantrieb. Deine Kreativität will sich unbedingt manifestieren und in der physischen Welt Gestalt annehmen, sonst fühlst du dich innerlich zerrissen und unvollständig. Du glaubst fest daran, dass jeder Mensch das gottgleiche Potenzial hat, etwas wahrhaft Einzigartiges und Originelles zu schaffen, das die Welt bereichert. Für dich ist Kreativität nicht nur ein Hobby, sondern heilig - sie ist der reinste Ausdruck menschlicher Göttlichkeit und schöpferischer Urkraft. Du möchtest eine bleibende Spur hinterlassen, ein Vermächtnis, das auch nach dir weiterlebt und kommende Generationen inspiriert und bewegt!';
-      case 'Der Narr':
-        return '$name, du möchtest das Leben in vollen Zügen genießen! Spaß, Spontaneität und lebendige Momente sind dir wichtiger als Sicherheit. Du willst wirklich LEBEN.';
-      case 'Der Jedermann':
-        return '$name, dazuzugehören und mit anderen auf Augenhöhe zu leben, treibt dich an. Du schätzt Ehrlichkeit, Verlässlichkeit und ein gutes Miteinander mehr als Glanz und Status.';
-      case 'Der Fürsorger':
-        return '$name, anderen zu helfen, erfüllt dich tief. Du möchtest beschützen, nähren und Leid lindern. Das Wohlergehen anderer ist dir oft wichtiger als dein eigenes.';
-      case 'Der Herrscher':
-        return '$name, du willst Ordnung aus Chaos schaffen, klare Strukturen etablieren und verantwortungsvolle Führung übernehmen, wo sie gebraucht wird! Kontrolle im positiven Sinne und langfristige Stabilität zu gewährleisten, gibt dir das tiefe Gefühl, deinen wichtigsten Beitrag zur Gesellschaft zu leisten und ein dauerhaftes Erbe zu hinterlassen. Du möchtest Verantwortung tragen - nicht aus Machtgier, sondern aus der tiefen Überzeugung, dass starke, weise Führung absolut notwendig ist, damit eine Gemeinschaft wirklich prosperieren kann. Du siehst Chaos als Herausforderung, die nach einer starken, gerechten Hand ruft, die Ordnung schafft ohne zu unterdrücken. Du glaubst an klare Regeln, faire Hierarchien und nachhaltige Systeme, die Generationen überdauern. Deine Vision ist eine Welt, in der Ressourcen weise genutzt werden, Gerechtigkeit herrscht und jeder seinen Platz kennt und wertschätzt!';
-      default:
-        return 'Deine tiefste Motivation prägt alle deine Entscheidungen.';
-    }
-  }
-
   String _getPersonalizedFear(String archetypeName) {
     final name = _profile?.firstName ?? 'Du';
 
@@ -910,39 +842,6 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         return '$name, Chaos und Kontrollverlust sind deine größten Ängste. Du fürchtest, dass ohne deine Führung alles zusammenbricht. Schwäche zu zeigen, fällt dir schwer.';
       default:
         return 'Diese Angst treibt viele deiner Entscheidungen unterbewusst an.';
-    }
-  }
-
-  String _getPersonalizedStrength(String archetypeName) {
-    final name = _profile?.firstName ?? 'Du';
-
-    switch (archetypeName) {
-      case 'Der Unschuldige':
-        return '$name, deine größte Superkraft ist dein unerschütterlich reines Herz und deine außergewöhnliche Fähigkeit, trotz aller Enttäuschungen wieder zu vertrauen! Du siehst das Gute in Menschen, selbst wenn sie es selbst nicht mehr sehen können, und du kannst Hoffnung schenken und Licht bringen, wenn andere in tiefster Verzweiflung sind. Deine Ehrlichkeit und Offenheit sind erfrischend wie ein klarer Bergquell in einer Welt voller Täuschung und Manipulation. Du hast die seltene Gabe, Menschen daran zu erinnern, dass Güte und Reinheit existieren und dass es sich lohnt, an das Gute zu glauben. Dein Optimismus ist keine Naivität, sondern eine bewusste Wahl und eine Form von Mut. Du bist ein Leuchtturm der Hoffnung in stürmischen Zeiten und deine Präsenz allein kann Menschen helfen, ihren Glauben an die Menschheit wiederzufinden.';
-      case 'Der Weise':
-        return '$name, dein brillanter, scharfer Geist und deine außergewöhnliche intellektuelle Klarheit sind deine größten Stärken! Du durchschaust komplexe Illusionen und Täuschungen mühelos, erkennst verborgene Muster und Zusammenhänge, die anderen verborgen bleiben, und findest Wahrheiten in scheinbar widersprüchlichen Informationen. Deine Weisheit und dein tiefes Verständnis können andere nicht nur führen und inspirieren, sondern wahrhaft erleuchten und ihr Bewusstsein erweitern. Du hast die seltene Fähigkeit, komplexe Konzepte einfach zu erklären und Menschen zu helfen, die Welt klarer zu sehen. Dein analytischer Verstand kombiniert mit intuitivem Wissen macht dich zu einem außergewöhnlichen Lehrer, Berater und Wegweiser. Du bist ein Licht der Erkenntnis in der Dunkelheit der Unwissenheit!';
-      case 'Der Entdecker':
-        return '$name, dein unerschütterlicher Mut, deine unstillbare Neugier und dein unbezähmbarer Freiheitsdrang sind absolut unschlagbar! Du wagst Dinge, die andere nicht einmal zu träumen wagen, und entdeckst dabei völlig neue Wege, Möglichkeiten und Perspektiven, die das Leben bereichern. Deine radikale Authentizität und dein Mut, du selbst zu sein - ohne Masken, ohne Kompromisse, ohne Angst vor Ablehnung - inspiriert andere Menschen zutiefst, ebenfalls authentischer und freier zu leben. Du zeigst durch dein Beispiel, dass ein Leben voller Abenteuer und Selbstbestimmung nicht nur möglich, sondern erfüllend ist. Deine Fähigkeit, loszulassen und ins Unbekannte zu springen, ist eine Kunst, die nur wenige beherrschen. Du bist ein lebendiges Beispiel dafür, dass Freiheit mehr wert ist als Sicherheit!';
-      case 'Der Held':
-        return '$name, deine außergewöhnliche Tapferkeit, deine eiserne Willenskraft und deine unerschütterliche Entschlossenheit sind absolut legendär und inspirieren alle um dich herum! Du gibst niemals auf, selbst wenn es schwierig, schmerzhaft oder scheinbar aussichtslos wird - du kämpfst weiter mit einer Ausdauer, die andere staunen lässt. Deine bemerkenswerte Fähigkeit, selbst die härtesten Herausforderungen nicht nur zu überstehen, sondern zu meistern und dabei zu wachsen, motiviert und inspiriert andere zutiefst, ebenfalls nicht aufzugeben. Du zeigst durch dein Beispiel, dass menschliche Willenskraft fast unbegrenzt ist, wenn sie richtig fokussiert wird. Deine Disziplin und dein Mut sind ein Vorbild für alle, die zweifeln, ob sie stark genug sind. Du beweist täglich, dass Helden real sind - und dass jeder einer sein kann!';
-      case 'Der Magier':
-        return '$name, du kannst wirklich manifestieren! Deine Vorstellungskraft und dein Verständnis von Energie ermöglichen echte Transformation. Du siehst Möglichkeiten, wo andere Grenzen sehen.';
-      case 'Der Rebell':
-        return '$name, dein unbändiger Mut zu rebellieren und Systeme grundlegend zu verändern ist eine seltene und wertvolle Gabe! Du sagst mutig und kompromisslos, was andere nur insgeheim denken aber nie auszusprechen wagen, und du kämpfst mit ganzer Leidenschaft für Gerechtigkeit, Gleichheit und echte gesellschaftliche Veränderung. Deine rebellische Energie, dein unermüdlicher Einsatz und deine Fähigkeit, Menschen zu mobilisieren und zu inspirieren, kann tatsächlich Revolutionen starten und überfälligen Wandel herbeiführen. Du hast die seltene Gabe, den Status quo in Frage zu stellen und Menschen aus ihrer Komfortzone zu reißen. Deine Authentizität und dein Mut, gegen den Strom zu schwimmen, sind inspirierend für alle, die sich ebenfalls unterdrückt fühlen. Du bist ein Katalysator für notwendige Veränderungen und ein Leuchtfeuer der Hoffnung für die Unterdrückten!';
-      case 'Der Liebende':
-        return '$name, deine außergewöhnliche Fähigkeit zu lieben - bedingungslos, tief und wahrhaftig - ist ein seltenes und kostbares Geschenk! Du schaffst mühelos tiefe, bedeutungsvolle Verbindungen zu Menschen und siehst die verborgene Schönheit in allem und jedem - selbst in dem, was andere als gewöhnlich oder unwichtig abtun. Deine vollkommene Hingabe, deine Fähigkeit, präsent zu sein und dein offenes Herz heilen emotionale Wunden und inspirieren andere, ebenfalls ihr Herz zu öffnen. Du zeigst durch dein Beispiel, dass wahre Liebe nicht besitzt, sondern befreit, nicht fordert, sondern schenkt. Deine Präsenz allein kann Räume mit Wärme, Intimität und echter menschlicher Verbindung füllen. Du erinnerst Menschen daran, dass das Leben nur durch Liebe und Verbindung wirklich lebenswert wird!';
-      case 'Der Schöpfer':
-        return '$name, deine grenzenlose Kreativität und deine Fähigkeit, aus dem absoluten Nichts wahre Schönheit, Bedeutung und Inspiration zu erschaffen, sind außergewöhnlich! Du kannst durch deine künstlerischen, visionellen Schöpfungen Menschen tief berühren, ihr Bewusstsein erweitern und die Welt nachhaltig bereichern. Deine einzigartigen Visionen und Ideen sind nicht nur originell, sondern zeitlos - sie überdauern Generationen und bleiben bestehen als Vermächtnis deines schöpferischen Geistes. Du hast die seltene Gabe, Unsichtbares sichtbar zu machen, Gefühltes ausdrückbar zu machen und Träume in greifbare Realität zu verwandeln. Deine Kreativität ist nicht nur ein Talent, sondern eine Form von Magie und ein Geschenk an die Menschheit, das die Welt reicher, bunter und bedeutungsvoller macht!';
-      case 'Der Narr':
-        return '$name, deine ansteckende, ungezügelte Lebensfreude und deine Fähigkeit, das Leben spielerisch und leicht zu nehmen, sind ein kostbares Geschenk für alle um dich herum! Du erinnerst andere auf charmante, humorvolle Weise daran, wirklich zu leben - mit vollem Herzen, im Moment präsent, voller Freude und Spontaneität - statt nur pflichtbewusst zu existieren und Tage abzuhaken. Deine erfrischende Spontaneität, dein Humor und deine Fähigkeit, dich nicht zu ernst zu nehmen, bringen heilende Leichtigkeit, befreiende Perspektivenwechsel und echtes Lachen in ernste, verkrampfte Situationen. Du zeigst durch dein Beispiel, dass wahre Weisheit oft in der Leichtigkeit liegt, nicht in der Schwere, und dass Verspieltheit keine Unreife, sondern eine Form von Meisterschaft ist. Du bist ein Leuchtfeuer der Freude in einer zu ernsten Welt!';
-      case 'Der Jedermann':
-        return '$name, deine Bodenständigkeit und dein Gespür für Menschen sind deine Stärke. Du hörst zu, urteilst nicht vorschnell und gibst anderen das Gefühl, willkommen zu sein.';
-      case 'Der Fürsorger':
-        return '$name, dein unendlich tiefes Mitgefühl und deine Fähigkeit, bedingungslos für andere da zu sein, kennen absolut keine Grenzen! Du spürst intuitiv und treffsicher, was andere Menschen wirklich brauchen - oft bevor sie es selbst wissen - und kannst auf eine Weise wirklich, nachhaltig und heilsam helfen, die weit über oberflächliche Gesten hinausgeht. Deine tiefe, selbstlose Fürsorge, deine liebevolle Aufmerksamkeit und deine Fähigkeit, einen sicheren Raum zu schaffen, heilen emotionale Wunden, die andere kaum sehen können. Du gibst ohne zu zögern, liebst ohne Bedingungen und hilfst ohne eine Gegenleistung zu erwarten. Deine Präsenz allein kann Menschen das Gefühl geben, wertgeschätzt, gesehen und geliebt zu sein. Du bist ein Engel auf Erden und ein lebendiges Beispiel dafür, was bedingungslose Liebe bedeutet!';
-      case 'Der Herrscher':
-        return '$name, deine natürliche Führungsqualität und deine Fähigkeit, selbst im größten Chaos klare Ordnung, Struktur und Stabilität zu schaffen, sind bemerkenswert! Menschen vertrauen instinktiv deiner inneren Stärke, deiner Zuverlässigkeit und der Stabilität, die von dir ausstrahlt - sie wissen, dass du für sie da bist und dass du Verantwortung übernimmst, wenn es darauf ankommt. Du kannst selbst große, komplexe Projekte souverän leiten, langfristige Visionen entwickeln und umsetzen und dabei alle Beteiligten koordinieren und motivieren. Deine Fähigkeit, den Überblick zu behalten, kluge Entscheidungen zu treffen und gleichzeitig fair und gerecht zu führen, macht dich zu einem wahren Anführer. Du schöpfst nicht nur Strukturen, sondern schaffst Rahmenbedingungen, in denen andere wachsen und gedeihen können!';
-      default:
-        return 'Diese außergewöhnliche Stärke ist dein größtes, wertvollstes Geschenk an die Welt und an alle Menschen, die das Glück haben, dich zu kennen! Sie ist nicht nur ein Talent oder eine Fähigkeit, sondern ein fundamentaler Teil deines Wesens, der die Welt bereichert, Menschen inspiriert und einen echten, nachhaltigen Unterschied macht. Diese Stärke ist einzigartig, unverwechselbar dein und niemand anders kann sie auf genau diese Weise in die Welt bringen. Je mehr du diese Stärke annimmst, kultivierst und großzügig teilst, desto mehr erfüllst du deinen wahren Lebenszweck und trägst dazu bei, die Welt zu einem besseren Ort zu machen. Verstehe, schätze und nutze diese Gabe weise - sie ist deine persönliche Form von Magie!';
     }
   }
 
@@ -999,7 +898,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Element-Harmonie',
+            'Wie gut passt das zusammen?',
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
@@ -1075,7 +974,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Element-Verteilung',
+            'Deine Elemente',
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
@@ -1157,7 +1056,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Entwicklungs-Empfehlungen',
+            'Das kannst du tun',
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,

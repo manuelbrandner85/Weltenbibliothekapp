@@ -43,16 +43,13 @@ class HermeticLaw {
 const hermeticLaws = [
   HermeticLaw(
     number: 'I',
-    name: 'Das Mentalismus-Gesetz',
+    name: 'Gesetz des Geistes',
     latin: 'Mens Omnia',
     color: Color(0xFFFFD54F),
     summary: 'Das All ist Geist; das Universum ist mental.',
-    explanation:
-        'Alles, was existiert, ist eine Manifestation des universellen Geistes. Gedanken sind real und schöpferisch. Die physische Welt ist eine Projektion des Bewusstseins.',
-    practice:
-        'Beobachte deine dominierenden Gedanken. Was du konstant denkst, manifestiert sich in deiner Realität. Wähle bewusst.',
-    affirmation:
-        'Mein Geist ist schöpferisch. Ich gestalte meine Realität durch meine Gedanken.',
+    explanation: 'Für das Kybalion beginnt alles im Geist. Im Alltag heißt das: Wie du über etwas denkst, färbt, wie du es erlebst.',
+    practice: 'Achte heute auf einen Gedanken, der immer wiederkommt. Frag dich, ob er stimmt.',
+    affirmation: 'Ich wähle, welchem Gedanken ich glaube.',
     plain: 'Was du oft denkst, bestimmt mit, wie du etwas erlebst.',
     task:
         'Schreib den Gedanken auf, der {} am häufigsten kommt. Frag dich: Weiß ich das, oder denke ich das nur?',
@@ -71,15 +68,13 @@ const hermeticLaws = [
   ),
   HermeticLaw(
     number: 'II',
-    name: 'Das Entsprechungs-Gesetz',
+    name: 'Gesetz der Entsprechung',
     latin: 'Analogia',
     color: Color(0xFFAB47BC),
     summary: 'Wie oben, so unten; wie innen, so außen.',
-    explanation:
-        'Was im Kleinen gilt, gilt auch im Großen. Das Mikrokosmos spiegelt den Makrokosmos. Dein innerer Zustand zeigt sich in deiner äußeren Welt.',
-    practice:
-        'Betrachte Probleme auf verschiedenen Ebenen: körperlich, emotional, mental, spirituell. Heilung auf einer Ebene heilt alle.',
-    affirmation: 'Was ich in mir heile, heile ich in meiner Welt.',
+    explanation: 'Im Kleinen zeigen sich oft dieselben Muster wie im Großen. Wer innen unruhig ist, hat es außen oft auch unruhig.',
+    practice: 'Räum eine kleine Ecke auf und schau, ob dir das auch innen guttut.',
+    affirmation: 'Was ich im Kleinen ordne, wirkt weiter.',
     plain:
         'Was dich außen stört, hat oft mit etwas in dir zu tun. Das ist ein Hinweis, kein Vorwurf.',
     task:
@@ -100,15 +95,13 @@ const hermeticLaws = [
   ),
   HermeticLaw(
     number: 'III',
-    name: 'Das Schwingungsgesetz',
+    name: 'Gesetz der Bewegung',
     latin: 'Vibratio',
     color: Color(0xFF26C6DA),
     summary: 'Nichts ruht; alles bewegt sich; alles schwingt.',
-    explanation:
-        'Jedes Atom, jeder Gedanke, jede Emotion schwingt mit einer bestimmten Frequenz. Höhere Schwingung entspricht höherem Bewusstsein.',
-    practice:
-        'Hebe deine Schwingung durch: Dankbarkeit, Freude, Liebe, Natur, Musik, Meditation.',
-    affirmation: 'Ich erhöhe bewusst meine Frequenz durch Freude und Liebe.',
+    explanation: 'Nichts steht still, auch Stimmungen nicht. Sie kommen, verändern sich und gehen.',
+    practice: 'Tu etwas, das dich in Bewegung bringt: Musik, frische Luft, ein gutes Gespräch.',
+    affirmation: 'Meine Stimmung darf sich ändern.',
     plain: 'Deine Stimmung ist nicht fest. Du kannst sie ein Stück bewegen.',
     task:
         'Hör ein Lied, das dir guttut, und geh dabei fünf Minuten. Schau danach neu auf das, was {} los ist.',
@@ -128,16 +121,13 @@ const hermeticLaws = [
   ),
   HermeticLaw(
     number: 'IV',
-    name: 'Das Polaritätsgesetz',
+    name: 'Gesetz der Gegensätze',
     latin: 'Polaritas',
     color: Color(0xFFEC407A),
     summary: 'Alles ist dual; alles hat zwei Pole; Gegensätze sind identisch.',
-    explanation:
-        'Heiß und kalt, Licht und Dunkel, Liebe und Hass sind nur verschiedene Grade derselben Qualität. Durch mentale Transmutation kannst du Pole verschieben.',
-    practice:
-        'Bei negativen Gedanken: Verschiebe bewusst zum positiven Pol. Ärger → Verständnis. Angst → Mut.',
-    affirmation:
-        'Ich transmutiere das Negative in seiner eigenen Qualität in Positives.',
+    explanation: 'Heiß und kalt sind beides Temperaturen. So liegen auch Angst und Mut auf derselben Linie, mit vielen Stufen dazwischen.',
+    practice: 'Such nicht das Gegenteil, sondern nur die nächste Stufe: von Ärger zu Nachfragen, von Angst zu einem kleinen Schritt.',
+    affirmation: 'Ein kleiner Schritt in die andere Richtung genügt.',
     plain:
         'Zwei Gegensätze sind die beiden Enden derselben Sache. Dazwischen liegen viele Schritte.',
     task:
@@ -160,15 +150,13 @@ const hermeticLaws = [
   ),
   HermeticLaw(
     number: 'V',
-    name: 'Das Rhythmusgesetz',
+    name: 'Gesetz des Rhythmus',
     latin: 'Rhythmus',
     color: Color(0xFF66BB6A),
     summary: 'Alles fließt aus und ein; alles hat seine Gezeiten.',
-    explanation:
-        'Wie das Pendel schwingt, so pendelt alles im Leben. Auf Expansion folgt Kontraktion, auf Freude Herausforderung. Widerstand gegen den Rhythmus erzeugt Leiden.',
-    practice:
-        'Erkenne die Zyklen in deinem Leben. Nutze die Ebbe zum Reflektieren, die Flut zum Handeln.',
-    affirmation: 'Ich vertraue den Zyklen des Lebens. Alles hat seine Zeit.',
+    explanation: 'Auf viel Kraft folgt Müdigkeit, auf eine schwere Zeit wieder eine leichtere. Das Pendel schwingt zurück.',
+    practice: 'Nutz gute Tage zum Anpacken und stille Tage zum Nachdenken.',
+    affirmation: 'Alles hat seine Zeit.',
     plain: 'Auf jede Ebbe folgt wieder Flut. Nichts bleibt, wie es gerade ist.',
     task:
         'Entscheide für heute: handeln oder ausruhen. Beides ist {} erlaubt, nur eins davon musst du nicht erzwingen.',
@@ -192,15 +180,13 @@ const hermeticLaws = [
   ),
   HermeticLaw(
     number: 'VI',
-    name: 'Das Kausalitätsgesetz',
+    name: 'Gesetz von Ursache und Wirkung',
     latin: 'Causa et Effectus',
     color: Color(0xFFFF7043),
     summary: 'Jede Ursache hat ihre Wirkung; jede Wirkung ihre Ursache.',
-    explanation:
-        'Es gibt keine Zufälle. Jedes Ereignis ist das Ergebnis einer Ursache. Indem du die Ursachen (Gedanken, Emotionen, Handlungen) gestaltest, gestaltest du die Wirkungen.',
-    practice:
-        'Frage bei jeder Situation: Was habe ich durch meine Gedanken und Handlungen gesät?',
-    affirmation: 'Ich säe bewusst, was ich ernten möchte.',
+    explanation: 'Was du tust, hat Folgen. Nicht alles liegt in deiner Hand, aber ein Teil schon.',
+    practice: 'Frag dich: Welchen Teil davon kann ich selbst ändern?',
+    affirmation: 'Ich kümmere mich um meinen Teil.',
     plain:
         'Kleine Schritte von heute haben später Folgen. Es geht nicht um Schuld, sondern um den nächsten Schritt.',
     task:
@@ -223,16 +209,14 @@ const hermeticLaws = [
   ),
   HermeticLaw(
     number: 'VII',
-    name: 'Das Geschlechtergesetz',
+    name: 'Gesetz von Tun und Empfangen',
     latin: 'Genus',
     color: Color(0xFF7E57C2),
     summary:
         'Geschlecht ist in allem; alles hat sein maskulines und feminines Prinzip.',
-    explanation:
-        'Das maskuline Prinzip (Initiierung, Aktivität, Wille) und das feminine Prinzip (Empfang, Kreativität, Intuition) existieren in allem — in der Natur, im Menschen, im Kosmos.',
-    practice:
-        'Kultiviere beide Prinzipien in dir. Wann bist du zu sehr im Tun (maskulin)? Wann zu sehr im Warten (feminin)?',
-    affirmation: 'Ich integriere Aktion und Empfangen in harmonischer Balance.',
+    explanation: 'Das Kybalion nennt es männlich und weiblich. Gemeint sind zwei Kräfte, die jeder Mensch hat: anpacken und geschehen lassen.',
+    practice: 'Schau, welche der beiden gerade zu kurz kommt, und gib ihr heute Raum.',
+    affirmation: 'Ich darf handeln, und ich darf warten.',
     plain:
         'Zum Leben gehören Tun und Geschehenlassen. Eins von beiden kommt gerade zu kurz.',
     task:

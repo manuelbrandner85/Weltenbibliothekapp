@@ -104,7 +104,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
               tabs: const [
                 Tab(text: 'Deine Sephira'),
                 Tab(text: 'Lebensbaum'),
-                Tab(text: 'Die 10 Sephiroth'),
+                Tab(text: 'Die 10 Kreise'),
                 Tab(text: 'Die 22 Pfade'),
               ],
             ),
@@ -169,7 +169,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                       fontSize: 22,
                       fontWeight: FontWeight.w600)),
               const SizedBox(height: 8),
-              Text('${sephira['meaning']}. Tugend: ${sephira['virtue']}.',
+              Text('${sephira['meaning']}. Stärke: ${sephira['virtue']}.',
                   style: text),
             ],
           ),
@@ -263,7 +263,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
               : Container(
                   padding: const EdgeInsets.all(16),
                   child: Text(
-                    'Tippe auf eine Sephira um Details zu sehen',
+                    'Tippe auf einen Kreis, dann steht hier, was er bedeutet.',
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.4),
                       fontSize: 14,
@@ -456,8 +456,8 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
               const SizedBox(height: 10),
 
               // Info rows
-              _detailRow('Gott-Name', s['godName'] as String, color),
-              _detailRow('Erz-Engel', s['archangel'] as String, color),
+              _detailRow('Gottesname', s['godName'] as String, color),
+              _detailRow('Erzengel', s['archangel'] as String, color),
               _detailRow('Körper', s['body'] as String, color),
               _detailRow('Planet', s['planet'] as String, color),
 
@@ -773,11 +773,10 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'color': Color(0xFFFFFFFF),
     'godName': 'Ehyeh (Ich bin)',
     'archangel': 'Metatron',
-    'body': 'Kronenchakra / Pinealdrüse',
-    'planet': 'Erstes Schwirren',
-    'lesson':
-        'Die höchste Einheit. Ursprung alles Seins. Hier ist kein Unterschied, nur reines Bewusstsein.',
-    'themes': ['Einheit', 'Göttlicher Wille', 'Ursprung', 'Stille'],
+    'body': 'Scheitel',
+    'planet': 'Keiner, der Ursprung der Bewegung',
+    'lesson': 'Ganz oben im Baum. Hier ist noch alles eins, bevor etwas beginnt.',
+    'themes': ['Einheit', 'Anfang', 'Stille'],
   },
   {
     'name': 'Chokmah',
@@ -787,11 +786,10 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'color': Color(0xFFB0BEC5),
     'godName': 'Jah',
     'archangel': 'Ratziel',
-    'body': 'Linke Hirnhälfte / Linkes Auge',
+    'body': 'Linke Kopfhälfte',
     'planet': 'Tierkreis / Fixsterne',
-    'lesson':
-        'Dynamische Weisheit. Erster Impuls des Schöpfers in die Existenz. Maskulines Prinzip.',
-    'themes': ['Weisheit', 'Maskulinität', 'Inspiration', 'Urimpuls'],
+    'lesson': 'Der erste Einfall, noch ohne Plan. In den alten Schriften der Vater.',
+    'themes': ['Weisheit', 'Einfall', 'Antrieb'],
   },
   {
     'name': 'Binah',
@@ -801,11 +799,10 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'color': Color(0xFF424242),
     'godName': 'Elohim',
     'archangel': 'Tzaphkiel',
-    'body': 'Rechte Hirnhälfte / Rechtes Auge',
+    'body': 'Rechte Kopfhälfte',
     'planet': 'Saturn',
-    'lesson':
-        'Empfangende Intelligenz. Form und Begrenzung. Feminines Prinzip. Große Mutter.',
-    'themes': ['Verständnis', 'Form', 'Feminines Prinzip', 'Zeit'],
+    'lesson': 'Hier bekommt der Einfall eine Form. In den alten Schriften die Mutter.',
+    'themes': ['Verstehen', 'Form', 'Zeit'],
   },
   {
     'name': 'Chesed',
@@ -815,11 +812,10 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'color': Color(0xFF42A5F5),
     'godName': 'El',
     'archangel': 'Tzadkiel',
-    'body': 'Linker Arm / Linke Schulter',
+    'body': 'Linker Arm',
     'planet': 'Jupiter',
-    'lesson':
-        'Göttliche Gnade und Barmherzigkeit. Ausdehnung und Fülle. Königliche Großzügigkeit.',
-    'themes': ['Gnade', 'Güte', 'Fülle', 'Liebe'],
+    'lesson': 'Geben, ohne zu rechnen. Güte, die sich ausbreitet.',
+    'themes': ['Güte', 'Großzügigkeit', 'Liebe'],
   },
   {
     'name': 'Geburah',
@@ -829,11 +825,10 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'color': Color(0xFFEF5350),
     'godName': 'Elohim Gibor',
     'archangel': 'Kamael',
-    'body': 'Rechter Arm / Rechte Schulter',
+    'body': 'Rechter Arm',
     'planet': 'Mars',
-    'lesson':
-        'Göttliches Gericht und Stärke. Beschränkung des Übermaßes. Spirituelle Disziplin.',
-    'themes': ['Stärke', 'Mut', 'Gericht', 'Reinigung'],
+    'lesson': 'Grenzen setzen und Nein sagen. Das Gegenstück zur Güte.',
+    'themes': ['Stärke', 'Mut', 'Grenzen'],
   },
   {
     'name': 'Tiphareth',
@@ -843,11 +838,10 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'color': Color(0xFFFFEE58),
     'godName': 'YHVH Aloah ve-Daath',
     'archangel': 'Raphael',
-    'body': 'Herz / Brust',
+    'body': 'Herz',
     'planet': 'Sonne',
-    'lesson':
-        'Zentrum des Lebensbaums. Harmonie aller Kräfte. Sitz des höheren Selbst.',
-    'themes': ['Harmonie', 'Schönheit', 'Christusbewusstsein', 'Heilung'],
+    'lesson': 'Die Mitte des Baums. Hier kommen Güte und Strenge ins Gleichgewicht.',
+    'themes': ['Mitte', 'Schönheit', 'Ausgleich'],
   },
   {
     'name': 'Netzach',
@@ -857,11 +851,10 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'color': Color(0xFF66BB6A),
     'godName': 'YHVH Tzabaoth',
     'archangel': 'Haniel',
-    'body': 'Linke Hüfte / Linkes Bein',
+    'body': 'Linkes Bein',
     'planet': 'Venus',
-    'lesson':
-        'Natürliche Welt, Emotion und Begehren. Sieg durch Ausdauer. Kreativität und Kunst.',
-    'themes': ['Natur', 'Emotion', 'Kreativität', 'Liebe'],
+    'lesson': 'Gefühl, Kunst und Natur. Und die Ausdauer, an etwas dranzubleiben.',
+    'themes': ['Gefühl', 'Natur', 'Ausdauer'],
   },
   {
     'name': 'Hod',
@@ -871,11 +864,10 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'color': Color(0xFFFF7043),
     'godName': 'Elohim Tzabaoth',
     'archangel': 'Michael',
-    'body': 'Rechte Hüfte / Rechtes Bein',
+    'body': 'Rechtes Bein',
     'planet': 'Merkur',
-    'lesson':
-        'Intellekt in Aktion. Sprache, Kommunikation, Magie. Splendor des göttlichen Lichts.',
-    'themes': ['Intellekt', 'Sprache', 'Magie', 'Kommunikation'],
+    'lesson': 'Denken, Sprechen, Lernen. Hier finden Gefühle ihre Worte.',
+    'themes': ['Verstand', 'Sprache', 'Lernen'],
   },
   {
     'name': 'Yesod',
@@ -885,11 +877,10 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'color': Color(0xFF7E57C2),
     'godName': 'Shaddai El Chai',
     'archangel': 'Gabriel',
-    'body': 'Reproduktionsorgane / Sakralchakra',
+    'body': 'Becken',
     'planet': 'Mond',
-    'lesson':
-        'Astrale Welt. Unbewusstes. Verbindung zwischen dem Göttlichen und der Manifestation.',
-    'themes': ['Unterbewusstsein', 'Mond', 'Träume', 'Astral'],
+    'lesson': 'Träume und Erinnerungen. Hier sammelt sich alles, bevor es wirklich wird.',
+    'themes': ['Träume', 'Mond', 'Erinnerung'],
   },
   {
     'name': 'Malkuth',
@@ -899,11 +890,10 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'color': Color(0xFF795548),
     'godName': 'Adonai ha-Aretz',
     'archangel': 'Sandalphon',
-    'body': 'Füße / Wurzelchakra',
+    'body': 'Füße',
     'planet': 'Erde',
-    'lesson':
-        'Physische Manifestation. Erde als heiliger Ort. Das Ziel aller spirituellen Energien.',
-    'themes': ['Erdung', 'Materie', 'Manifestation', 'Königreich'],
+    'lesson': 'Die Erde, dein Körper, dein Alltag. Hier wird aus allem darüber etwas Echtes.',
+    'themes': ['Erde', 'Körper', 'Alltag'],
   },
 ];
 
@@ -913,56 +903,56 @@ const List<Map<String, String>> _kPaths = [
     'to': 'Chokmah',
     'letter': 'Aleph א',
     'tarot': 'Der Narr (0)',
-    'meaning': 'Reiner Geist, göttliche Torheit'
+    'meaning': 'Unbeschwert losgehen'
   },
   {
     'from': 'Kether',
     'to': 'Binah',
     'letter': 'Beth ב',
     'tarot': 'Der Magier (I)',
-    'meaning': 'Schöpferischer Wille'
+    'meaning': 'Etwas wollen und anfangen'
   },
   {
     'from': 'Kether',
     'to': 'Tiphareth',
     'letter': 'Gimel ג',
     'tarot': 'Die Hohepriesterin (II)',
-    'meaning': 'Intuition, verborgenes Wissen'
+    'meaning': 'Auf das Gefühl hören'
   },
   {
     'from': 'Chokmah',
     'to': 'Binah',
     'letter': 'Daleth ד',
     'tarot': 'Die Kaiserin (III)',
-    'meaning': 'Fruchtbarkeit, Natur'
+    'meaning': 'Wachsen lassen'
   },
   {
     'from': 'Chokmah',
     'to': 'Tiphareth',
     'letter': 'Vau ו',
     'tarot': 'Der Hierophant (V)',
-    'meaning': 'Spirituelle Führung'
+    'meaning': 'Von anderen lernen'
   },
   {
     'from': 'Chokmah',
     'to': 'Chesed',
     'letter': 'Heh ה',
     'tarot': 'Der Kaiser (IV)',
-    'meaning': 'Autorität, Struktur'
+    'meaning': 'Ordnung schaffen'
   },
   {
     'from': 'Binah',
     'to': 'Tiphareth',
     'letter': 'Zayin ז',
     'tarot': 'Die Liebenden (VI)',
-    'meaning': 'Wahl, Verbindung'
+    'meaning': 'Sich entscheiden'
   },
   {
     'from': 'Binah',
     'to': 'Geburah',
     'letter': 'Cheth ח',
     'tarot': 'Der Wagen (VII)',
-    'meaning': 'Triumph durch Kontrolle'
+    'meaning': 'Die Richtung halten'
   },
   {
     'from': 'Chesed',
@@ -976,42 +966,42 @@ const List<Map<String, String>> _kPaths = [
     'to': 'Tiphareth',
     'letter': 'Yod י',
     'tarot': 'Der Eremit (IX)',
-    'meaning': 'Innere Weisheit, Einsamkeit'
+    'meaning': 'Zeit für sich'
   },
   {
     'from': 'Chesed',
     'to': 'Netzach',
     'letter': 'Kaph כ',
     'tarot': 'Das Rad des Schicksals (X)',
-    'meaning': 'Zyklus, Karma'
+    'meaning': 'Auf und Ab annehmen'
   },
   {
     'from': 'Geburah',
     'to': 'Tiphareth',
     'letter': 'Lamed ל',
     'tarot': 'Die Gerechtigkeit (XI)',
-    'meaning': 'Kausalität, Balance'
+    'meaning': 'Beide Seiten sehen'
   },
   {
     'from': 'Geburah',
     'to': 'Hod',
     'letter': 'Mem מ',
     'tarot': 'Der Gehängte (XII)',
-    'meaning': 'Hingabe, neues Blickfeld'
+    'meaning': 'Anders hinschauen'
   },
   {
     'from': 'Tiphareth',
     'to': 'Netzach',
     'letter': 'Nun נ',
     'tarot': 'Der Tod (XIII)',
-    'meaning': 'Transformation, Übergang'
+    'meaning': 'Altes beenden'
   },
   {
     'from': 'Tiphareth',
     'to': 'Hod',
     'letter': 'Samekh ס',
     'tarot': 'Die Mäßigkeit (XIV)',
-    'meaning': 'Integration, Balance'
+    'meaning': 'Das rechte Maß'
   },
   {
     'from': 'Tiphareth',
@@ -1039,27 +1029,27 @@ const List<Map<String, String>> _kPaths = [
     'to': 'Yesod',
     'letter': 'Qoph ק',
     'tarot': 'Der Mond (XVIII)',
-    'meaning': 'Illusion, Unterbewusstsein'
+    'meaning': 'Träume und Zweifel'
   },
   {
     'from': 'Netzach',
     'to': 'Malkuth',
     'letter': 'Resh ר',
     'tarot': 'Die Sonne (XIX)',
-    'meaning': 'Erleuchtung, Freude'
+    'meaning': 'Freude und Klarheit'
   },
   {
     'from': 'Hod',
     'to': 'Malkuth',
     'letter': 'Shin ש',
     'tarot': 'Das Gericht (XX)',
-    'meaning': 'Erwachen, Neugeburt'
+    'meaning': 'Neu anfangen'
   },
   {
     'from': 'Yesod',
     'to': 'Malkuth',
     'letter': 'Tav ת',
     'tarot': 'Die Welt (XXI)',
-    'meaning': 'Vollendung, Ganzheit'
+    'meaning': 'Etwas ist fertig'
   },
 ];
