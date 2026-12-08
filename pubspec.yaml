@@ -183,7 +183,7 @@ flutter:
     # ✅ WELTEN-ÜBERGANGSVIDEOS AKTIVIERT
     - assets/videos/oracle/  # Karte, Runen, Münzen (tools/blender/oracle_motion.py)
     - assets/videos/intro_library.mp4  # Intro-Film (tools/video/intro.py)
-    - assets/videos/portal_ambient_loop.mp4  # Phase-1 cinematic ambient loop
+    - assets/hall/  # Bibliothek mit vier Durchgaengen (Portal, Anmeldung)
     - assets/videos/world_materie_loop.mp4   # 🌌 Welt-Ambient-Loops
     - assets/videos/world_energie_loop.mp4
     - assets/videos/world_vorhang_loop.mp4

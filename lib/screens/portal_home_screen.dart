@@ -2,7 +2,6 @@ import 'package:weltenbibliothek/widgets/wb/wb_wide.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 // OpenClaw v2.0
-import 'dart:math' as math;
 import 'dart:ui';
 import 'dart:async';
 import 'package:sensors_plus/sensors_plus.dart';
@@ -24,7 +23,6 @@ import '../widgets/animations/wb_animated_entrance.dart';
 import '../theme/wb_cinematic_tokens.dart';
 import '../widgets/cinematic/wb_adaptive_backdrop.dart';
 import '../widgets/cinematic/wb_turntable.dart';
-import '../core/device/wb_quality.dart';
 import '../widgets/profile_quest_banner.dart';
 import '../widgets/pwa_install_hint.dart';
 import 'mentor_tour_screen.dart';
@@ -43,7 +41,7 @@ import 'easter_egg/easter_egg_sheet.dart';
 import '../widgets/portal/today_for_you_panel.dart';
 import '../widgets/wb/wb_emoji_icon.dart';
 
-/// CINEMA-QUALITY Portal mit Nebula-Effekt und Advanced Particle System
+/// Portal: old library with a doorway to each of the four worlds.
 class PortalHomeScreen extends StatefulWidget {
   const PortalHomeScreen({super.key});
 
@@ -53,15 +51,11 @@ class PortalHomeScreen extends StatefulWidget {
 
 class _PortalHomeScreenState extends State<PortalHomeScreen>
     with TickerProviderStateMixin {
-  late AnimationController _particleController;
-  late List<Particle> _particles;
-
   // Easter Egg: 10x tap counter
   int _portalTapCount = 0;
   DateTime? _lastTapTime;
 
   // Touch position for interactive particles
-  Offset? _touchPosition;
 
   // GlobalKeys for button positions (v5.37 - for energy beams)
   final GlobalKey _materieButtonKey = GlobalKey();
@@ -118,12 +112,6 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
   /// ✅ LAZY PORTAL INITIALIZATION - nicht blockierend
   Future<void> _initializePortal() async {
     try {
-      // Particle Animation
-      _particleController = AnimationController(
-        duration: const Duration(seconds: 20),
-        vsync: this,
-      )..repeat();
-
       // v5.40 - Tap Pulse Animation (1.3)
       _tapPulseController = AnimationController(
         duration: const Duration(milliseconds: 200),
@@ -141,11 +129,6 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
         duration: const Duration(milliseconds: 2400),
         vsync: this,
       )..forward();
-
-      // Phase 5: adaptive particle budget (device tier x user quality).
-      // full=80, balanced=40, minimal=0 -> weak devices stay light.
-      _particles =
-          List.generate(_adaptiveParticleCount(), (i) => Particle(index: i));
 
       // Check if tutorial should be shown (v5.37 - Improvement 5.5)
       _checkTutorial();
@@ -202,26 +185,8 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
     }
   }
 
-  /// Phase 5: particle budget scaled to the effective quality level
-  /// (device tier x user CinematicQuality). Keeps weak devices light.
-  int _adaptiveParticleCount() {
-    switch (WbQuality.level) {
-      case WbQualityLevel.full:
-        return 40;
-      case WbQualityLevel.balanced:
-        return 20;
-      case WbQualityLevel.minimal:
-        return 0;
-    }
-  }
-
-  /// OS "reduce motion" -- skip the animated particle layer when set.
-  bool get _reduceMotion =>
-      MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-
   @override
   void dispose() {
-    _particleController.dispose();
     _tapPulseController.dispose();
     _progressRingController.dispose();
     _wordmarkController.dispose();
@@ -607,9 +572,6 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-    // 📱 NEW: Use context extension for responsive values
-
     // ✅ SMOOTH LOADING: Zeige Loader bis Portal bereit
     if (!_portalReady) {
       return Scaffold(
@@ -674,19 +636,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
     return Stack(
       children: [
         Scaffold(
-          body: GestureDetector(
-            // Touch-Interactive Particles (v5.37 - Improvement 1.2)
-            onPanUpdate: (details) {
-              setState(() {
-                _touchPosition = details.localPosition;
-              });
-            },
-            onPanEnd: (_) {
-              setState(() {
-                _touchPosition = null;
-              });
-            },
-            child: Container(
+          body: Container(
               width: double.infinity,
               height: double.infinity,
               decoration: const WBBoxDecoration(
@@ -702,105 +652,13 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
               ),
               child: Stack(
                 children: [
-                  // CINEMATIC AMBIENT BACKDROP (Phase 1): adaptive, muted,
-                  // seamless video loop with a still fallback. Degrades to the
-                  // still on weak devices / reduce-motion / battery-saver / load
-                  // error (handled inside WbAdaptiveBackdrop). Replaces the
-                  // former Nebula + Starfield procedural painters.
                   Positioned.fill(
                     child: RepaintBoundary(
-                      child: WbAdaptiveBackdrop(
-                        videoAsset: 'assets/videos/portal_ambient_loop.mp4',
-                        fallbackImage:
-                            'assets/images/portal_ambient_fallback.webp',
-                        fit: BoxFit.cover,
-                        // Portal-Home: always try the loop (the portal visual is
-                        // gone, the video IS the centerpiece). Reduce-motion /
-                        // load error / sustained jank still fall back to the
-                        // still inside WbAdaptiveBackdrop.
-                        forceVideo: true,
-                        // Light scrim so text stays legible while the loop
-                        // remains clearly visible.
+                      child: WbHallBackdrop(
                         overlayColor: Colors.black.withValues(alpha: 0.10),
                       ),
                     ),
                   ),
-
-                  // ADVANCED PARTICLE SYSTEM (Phase 5: adaptive count via
-                  // _adaptiveParticleCount(); whole layer skipped under OS
-                  // reduce-motion).
-                  if (!_reduceMotion)
-                    ...List.generate(_particles.length, (index) {
-                      return AnimatedBuilder(
-                        animation: _particleController,
-                        builder: (context, child) {
-                          final particle = _particles[index];
-                          final progress =
-                              (_particleController.value + particle.offset) %
-                                  1.0;
-
-                          // Orbital movement around portal center
-                          final angle =
-                              progress * 2 * math.pi + particle.angleOffset;
-                          final radius =
-                              particle.orbitRadius * (0.3 + progress * 0.7);
-                          var x = size.width / 2 + math.cos(angle) * radius;
-                          var y = size.height / 2 + math.sin(angle) * radius;
-
-                          // Touch-Interactive Particles (v5.37 - Improvement 1.2)
-                          if (_touchPosition != null) {
-                            final dx = x - _touchPosition!.dx;
-                            final dy = y - _touchPosition!.dy;
-                            final distance = math.sqrt(dx * dx + dy * dy);
-                            const pushRadius =
-                                150.0; // Particles flee within 150px
-
-                            if (distance < pushRadius) {
-                              final pushStrength =
-                                  (1.0 - distance / pushRadius) * 60.0;
-                              x += (dx / distance) * pushStrength;
-                              y += (dy / distance) * pushStrength;
-                            }
-                          }
-
-                          // Depth-based opacity and size
-                          final depth = math.sin(progress * math.pi);
-                          final opacity =
-                              (0.2 + depth * 0.8) * particle.brightness;
-                          final particleSize =
-                              particle.size * (0.5 + depth * 1.5);
-
-                          return Positioned(
-                            left: x - particleSize / 2,
-                            top: y - particleSize / 2,
-                            child: Opacity(
-                              opacity: opacity.clamp(0.0, 1.0),
-                              child: Container(
-                                width: particleSize,
-                                height: particleSize,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  gradient: RadialGradient(
-                                    colors: [
-                                      particle.color.withValues(alpha: 0.9),
-                                      particle.color.withValues(alpha: 0.0),
-                                    ],
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: particle.color.withValues(
-                                        alpha: 0.6,
-                                      ),
-                                      blurRadius: particleSize * 2,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          );
-                        },
-                      );
-                    }),
 
                   // MAIN CONTENT — Cinematic Portal Design
                   // Scroll-safe: auf kleinen Geräten würde die Column mit den
@@ -1208,8 +1066,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                   ),
                 ],
               ),
-            ),
-          ), // GestureDetector closing
+            ), // GestureDetector closing
         ), // Scaffold closing
         // TUTORIAL OVERLAY (v5.37 - Improvement 5.5)
         if (_showTutorial)
@@ -2123,37 +1980,6 @@ ${_goldenPortalUnlocked ? '• 👑 Goldenes Portal FREIGESCHALTET!' : ''}
         );
       }
     }
-  }
-}
-
-/// Particle Data Class
-class Particle {
-  final int index;
-  late final double size;
-  late final Color color;
-  late final double orbitRadius;
-  late final double angleOffset;
-  late final double offset;
-  late final double brightness;
-
-  Particle({required this.index}) {
-    final random = math.Random(index);
-    size = 2 + random.nextDouble() * 4;
-
-    // Color variety
-    final colorType = random.nextInt(4);
-    color = colorType == 0
-        ? const Color(0xFF2196F3) // Blue
-        : colorType == 1
-            ? const Color(0xFF9C27B0) // Purple
-            : colorType == 2
-                ? const Color(0xFFFFD700) // Gold
-                : const Color(0xFF64B5F6); // Light Blue
-
-    orbitRadius = 100 + random.nextDouble() * 200;
-    angleOffset = random.nextDouble() * 2 * math.pi;
-    offset = random.nextDouble();
-    brightness = 0.4 + random.nextDouble() * 0.6;
   }
 }
 

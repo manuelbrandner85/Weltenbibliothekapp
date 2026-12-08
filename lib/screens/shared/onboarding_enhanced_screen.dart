@@ -140,8 +140,8 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
           // The per-page gradients are translucent so it shows through subtly.
           const Positioned.fill(
             child: WbAdaptiveBackdrop(
-              fallbackImage: 'assets/images/onboarding_mood.webp',
-              remoteStill: 'assets/worlds/wt_portal.webp',
+              fallbackImage: 'assets/hall/tall.webp',
+              remoteStill: 'assets/hall/tall.webp',
               fit: BoxFit.cover,
             ),
           ),

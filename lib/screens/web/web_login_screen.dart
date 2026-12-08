@@ -342,11 +342,8 @@ class _WebLoginScreenState extends State<WebLoginScreen>
       fullWidth: true,
       backgroundColor: Colors.black,
       // The same moving picture as behind the portal.
-      body: WbAdaptiveBackdrop(
-        videoAsset: 'assets/videos/portal_ambient_loop.mp4',
-        fallbackImage: 'assets/images/portal_ambient_fallback.webp',
-        forceVideo: true,
-        overlayColor: Colors.black.withValues(alpha: 0.45),
+      body: WbHallBackdrop(
+        overlayColor: Colors.black.withValues(alpha: 0.3),
         child: Center(
           child: SingleChildScrollView(
             child: Container(

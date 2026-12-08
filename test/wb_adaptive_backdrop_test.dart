@@ -55,7 +55,7 @@ void main() {
           child: MaterialApp(
             home: WbAdaptiveBackdrop(
               fallbackImage: 'assets/images/does_not_exist.webp',
-              videoAsset: 'assets/videos/portal_ambient_loop.mp4',
+              videoAsset: 'assets/hall/tall.mp4',
             ),
           ),
         ),

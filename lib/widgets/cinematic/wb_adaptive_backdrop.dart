@@ -29,7 +29,7 @@ import 'cinematic_settings.dart';
 import 'wb_remote_asset.dart';
 
 class WbAdaptiveBackdrop extends StatefulWidget {
-  /// Asset path to a muted, seamless loop (e.g. assets/videos/portal_ambient_loop.mp4).
+  /// Asset path to a muted, seamless loop (e.g. assets/hall/tall.mp4).
   /// If null, the still is shown.
   final String? videoAsset;
 
@@ -301,6 +301,30 @@ class _WbAdaptiveBackdropState extends State<WbAdaptiveBackdrop>
 
         if (widget.child != null) widget.child!,
       ],
+    );
+  }
+}
+
+/// Old library hall with a doorway to each of the four worlds, behind the
+/// portal and the login. Upright on phones, wide on PCs.
+class WbHallBackdrop extends StatelessWidget {
+  const WbHallBackdrop({super.key, this.overlayColor, this.child});
+
+  final Color? overlayColor;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final name = size.width > size.height ? 'wide' : 'tall';
+    return WbAdaptiveBackdrop(
+      key: ValueKey(name),
+      videoAsset: 'assets/hall/$name.mp4',
+      fallbackImage: 'assets/hall/$name.webp',
+      remoteStill: 'assets/hall/$name.webp',
+      forceVideo: true,
+      overlayColor: overlayColor,
+      child: child,
     );
   }
 }

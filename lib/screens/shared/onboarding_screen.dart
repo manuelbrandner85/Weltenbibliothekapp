@@ -36,7 +36,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       icon: Icons.auto_stories,
       gradient: const [Color(0xFF080706), Color(0xFF0E0C0B)],
       world: WBWorld.neutral,
-      backdrop: 'assets/worlds/wt_portal.webp',
+      backdrop: 'assets/hall/tall.webp',
     ),
     OnboardingPage(
       title: 'Materie — Fakten\n& Recherche',
@@ -63,7 +63,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       icon: Icons.people,
       gradient: const [Color(0xFF080706), Color(0xFF201B18)],
       world: WBWorld.neutral,
-      backdrop: 'assets/worlds/wt_portal.webp',
+      backdrop: 'assets/hall/tall.webp',
     ),
   ];
 
