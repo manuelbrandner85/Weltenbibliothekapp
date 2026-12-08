@@ -172,7 +172,9 @@ class _WBWorldHomeState extends State<WBWorldHome> {
                     if (i > 0) const SizedBox(height: 14),
                     Row(
                       children: [
-                        for (var k = i; k < i + perRow && k < ways.length; k++) ...[
+                        for (var k = i;
+                            k < i + perRow && k < ways.length;
+                            k++) ...[
                           if (k > i) const SizedBox(width: 14),
                           Expanded(child: _tile(ways[k])),
                         ],
