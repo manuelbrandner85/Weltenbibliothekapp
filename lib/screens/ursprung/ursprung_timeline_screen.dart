@@ -3,6 +3,7 @@
 // questions. Tap an entry for details and cross-world references.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -186,15 +187,9 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
           // Timeline rail: node dot + connecting line.
           Column(
             children: [
-              Container(
-                width: 16,
-                height: 16,
-                margin: const EdgeInsets.only(top: 6),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: color.withValues(alpha: 0.25),
-                  border: Border.all(color: color, width: 2),
-                ),
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: WBStoneBall(color: color, size: 18),
               ),
               if (!isLast)
                 Expanded(

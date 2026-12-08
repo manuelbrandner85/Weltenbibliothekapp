@@ -1,5 +1,6 @@
 import 'package:weltenbibliothek/theme/wb_cinematic_tokens.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'dart:math' as math;
 
@@ -122,7 +123,7 @@ class PieChartPainter extends CustomPainter {
     required this.data,
     required this.colors,
     required this.progress,
-  });
+  }) : super(repaint: WBCraftParts.ready);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -136,41 +137,18 @@ class PieChartPainter extends CustomPainter {
       final sweepAngle = (value / total) * 2 * math.pi * progress;
       final color = colors[label] ?? Colors.grey;
 
-      final paint = Paint()
-        ..color = color
-        ..style = PaintingStyle.fill;
-
-      canvas.drawArc(
-        Rect.fromCircle(center: center, radius: radius),
-        startAngle,
-        sweepAngle,
-        true,
-        paint,
-      );
-
-      // White border between segments
-      final borderPaint = Paint()
-        ..color = Colors.white
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2;
-
-      canvas.drawArc(
-        Rect.fromCircle(center: center, radius: radius),
-        startAngle,
-        sweepAngle,
-        true,
-        borderPaint,
-      );
+      // Coloured metal, one piece per part.
+      craftRod(
+          canvas,
+          Path()
+            ..addArc(Rect.fromCircle(center: center, radius: radius * 0.78),
+                startAngle + 0.02, math.max(0.01, sweepAngle - 0.04)),
+          radius * 0.36,
+          tint: color);
 
       startAngle += sweepAngle;
     });
 
-    // Center white circle (donut effect)
-    final centerPaint = Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.fill;
-
-    canvas.drawCircle(center, radius * 0.5, centerPaint);
   }
 
   @override
@@ -290,7 +268,7 @@ class LineChartPainter extends CustomPainter {
     required this.lineColor,
     required this.progress,
     required this.isDark,
-  });
+  }) : super(repaint: WBCraftParts.ready);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -359,30 +337,14 @@ class LineChartPainter extends CustomPainter {
       }
     }
 
-    final linePaint = Paint()
-      ..color = lineColor
-      ..strokeWidth = 3
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-
-    canvas.drawPath(linePath, linePaint);
+    craftRod(canvas, linePath, 4, tint: lineColor);
 
     // Draw points
     for (int i = 0; i < points.length; i++) {
       final currentProgress = progress * points.length;
       if (i <= currentProgress) {
-        final pointPaint = Paint()
-          ..color = lineColor
-          ..style = PaintingStyle.fill;
-
-        canvas.drawCircle(points[i], 4, pointPaint);
-
-        final borderPaint = Paint()
-          ..color = isDark ? Colors.grey[900]! : Colors.white
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2;
-
-        canvas.drawCircle(points[i], 4, borderPaint);
+        craftBall(canvas, Rect.fromCircle(center: points[i], radius: 6),
+            lineColor);
       }
     }
 

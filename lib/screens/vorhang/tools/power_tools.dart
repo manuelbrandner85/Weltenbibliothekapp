@@ -1,3 +1,5 @@
+import 'package:weltenbibliothek/widgets/wb/wb_remote_picture.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
@@ -284,6 +286,7 @@ class _CuratedListScreen extends StatelessWidget {
           collapsedIconColor: _kGold,
           tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          leading: _symbolPicture(e.title),
           title: Text(e.title,
               style: const TextStyle(
                   color: Colors.white,
@@ -309,4 +312,54 @@ class _CuratedListScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Photo or object for a symbol; null for entries without one.
+Widget? _symbolPicture(String title) {
+  if (title == 'Zirkel & Winkel') {
+    return const SizedBox.square(
+      dimension: 48,
+      child: CustomPaint(painter: _SquareAndCompasses()),
+    );
+  }
+  final asset = switch (title) {
+    'Auge der Vorsehung' => 'assets/images/icons3d/eye.webp',
+    'Pyramide / Obelisk' => 'assets/images/icons3d/cab_pyramid.webp',
+    'Eule' => 'assets/images/icons3d/cab_owl.webp',
+    'Pentagramm' => 'assets/images/icons3d/pentagram.webp',
+    'Doppeladler' => 'assets/live/symbol_adler.webp',
+    'Ouroboros' => 'assets/live/symbol_ouro.webp',
+    'Hexagramm' => 'assets/images/icons3d/hexagram.webp',
+    _ => null,
+  };
+  if (asset == null) return null;
+  return ClipRRect(
+    borderRadius: BorderRadius.circular(8),
+    child: WBRemotePicture(
+      asset,
+      width: 48,
+      height: 48,
+      fit: BoxFit.cover,
+      fallback: const SizedBox.square(dimension: 48),
+    ),
+  );
+}
+
+/// Laid out of brass rods.
+class _SquareAndCompasses extends CustomPainter {
+  const _SquareAndCompasses();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    Path line(List<double> p) => Path()
+      ..moveTo(p[0] * size.width, p[1] * size.height)
+      ..lineTo(p[2] * size.width, p[3] * size.height)
+      ..lineTo(p[4] * size.width, p[5] * size.height);
+    craftRod(canvas, line([0.08, 0.42, 0.5, 0.92, 0.92, 0.42]), 5,
+        metal: WBMetal.silber);
+    craftRod(canvas, line([0.18, 0.88, 0.5, 0.08, 0.82, 0.88]), 5);
+  }
+
+  @override
+  bool shouldRepaint(_SquareAndCompasses old) => false;
 }

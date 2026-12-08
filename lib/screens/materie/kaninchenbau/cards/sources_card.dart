@@ -130,7 +130,6 @@ class _SourcesCardState extends State<SourcesCard> {
           SliderTheme(
             data: SliderTheme.of(context).copyWith(
               trackHeight: 3,
-              thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
               activeTrackColor: KbDesign.lensCritical,
               inactiveTrackColor: KbDesign.lensOfficial.withValues(alpha: 0.5),
               thumbColor: Colors.white,

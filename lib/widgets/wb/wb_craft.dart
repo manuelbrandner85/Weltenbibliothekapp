@@ -251,6 +251,7 @@ class WBCraftParts {
     'plate_up',
     'plate_down',
     'ball',
+    'yarn',
   ];
 
   static final Map<String, ui.Image> _images = {};
@@ -569,6 +570,70 @@ void craftTrace(Canvas canvas, Path path, Color color) {
         path, line(0.9, 1, 0)..color = Color.lerp(color, Colors.white, 0.6)!);
 }
 
+/// Twisted red wool from [a] to [b].
+void craftYarn(Canvas canvas, Offset a, Offset b, double width,
+    {bool shadow = true}) {
+  final length = (b - a).distance;
+  if (length < 1) return;
+  if (shadow) {
+    canvas.drawLine(
+      a + const Offset(2, 4),
+      b + const Offset(2, 4),
+      Paint()
+        ..color = const Color(0x80000000)
+        ..strokeWidth = width
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.5),
+    );
+  }
+  final photo = WBCraftParts.get('yarn');
+  if (photo == null) {
+    canvas.drawLine(
+        a,
+        b,
+        Paint()
+          ..color = const Color(0xFFA3201B)
+          ..strokeWidth = width * 0.7);
+    return;
+  }
+  // Loose fibres stand out, the thread itself fills three quarters.
+  final scale = width / 0.75 / photo.height;
+  canvas
+    ..save()
+    ..translate(a.dx, a.dy)
+    ..rotate((b - a).direction)
+    ..scale(scale)
+    ..translate(0, -photo.height / 2)
+    ..drawRect(
+      Rect.fromLTWH(0, 0, length / scale, photo.height.toDouble()),
+      Paint()
+        ..shader = ImageShader(photo, TileMode.repeated, TileMode.clamp,
+            Matrix4.identity().storage,
+            filterQuality: FilterQuality.medium),
+    )
+    ..restore();
+}
+
+/// Ball of coloured stone inside [box]. [light] 0 is dark, 1 is full light.
+void craftBall(Canvas canvas, Rect box, Color color, {double light = 1}) {
+  final solid = Color.lerp(Colors.black, color.withValues(alpha: 1), light)!;
+  final photo = WBCraftParts.get('ball');
+  if (photo == null) {
+    canvas.drawOval(
+        box, Paint()..color = Color.lerp(solid, Colors.black, 0.5)!);
+    return;
+  }
+  canvas.drawImageRect(
+    photo,
+    Rect.fromLTWH(0, 0, photo.width.toDouble(), photo.height.toDouble()),
+    box,
+    Paint()
+      ..filterQuality = FilterQuality.medium
+      ..colorFilter = ColorFilter.mode(
+          Color.lerp(solid, Color.lerp(Colors.black, const Color(0xFF8A8A8A), light)!, 0.3)!,
+          BlendMode.modulate),
+  );
+}
+
 /// Polished ball of coloured stone, for breathing and counting.
 class WBStoneBall extends StatelessWidget {
   const WBStoneBall(
@@ -607,23 +672,7 @@ class _BallPainter extends CustomPainter {
         ..color = const Color(0xCC000000)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, size.width * 0.06),
     );
-    final photo = WBCraftParts.get('ball');
-    final solid = color.withValues(alpha: 1);
-    if (photo == null) {
-      canvas.drawOval(
-          box, Paint()..color = Color.lerp(solid, Colors.black, 0.5)!);
-      return;
-    }
-    canvas.drawImageRect(
-      photo,
-      Rect.fromLTWH(0, 0, photo.width.toDouble(), photo.height.toDouble()),
-      box,
-      Paint()
-        ..filterQuality = FilterQuality.medium
-        ..colorFilter = ColorFilter.mode(
-            Color.lerp(solid, const Color(0xFF8A8A8A), 0.3)!,
-            BlendMode.modulate),
-    );
+    craftBall(canvas, box, color);
   }
 
   @override

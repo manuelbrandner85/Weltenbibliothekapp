@@ -280,7 +280,7 @@ class _FrequencyAudioPlayerState extends State<FrequencyAudioPlayer>
                   color: widget.accentColor.withValues(alpha: 0.7), size: 20),
               Expanded(
                 child: SliderTheme(
-                  data: SliderThemeData(
+                  data: SliderTheme.of(context).copyWith(
                     activeTrackColor: widget.accentColor,
                     inactiveTrackColor:
                         widget.accentColor.withValues(alpha: 0.2),

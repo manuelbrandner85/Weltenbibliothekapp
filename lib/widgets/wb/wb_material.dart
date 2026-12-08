@@ -3,10 +3,15 @@
 
 export 'package:flutter/material.dart'
     hide
+        Icon,
         Text,
         SelectableText,
         CircularProgressIndicator,
-        LinearProgressIndicator;
+        LinearProgressIndicator,
+        Switch,
+        SwitchListTile;
 
+export 'wb_icon.dart' show Icon, wbIconArt;
 export 'wb_progress.dart';
+export 'wb_switch.dart';
 export 'wb_text.dart';

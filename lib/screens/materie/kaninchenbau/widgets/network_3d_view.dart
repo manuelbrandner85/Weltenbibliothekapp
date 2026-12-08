@@ -6,6 +6,7 @@
 library;
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -135,6 +136,7 @@ class _Network3DViewState extends State<Network3DView>
       body: SafeArea(
         child: Stack(
           children: [
+            const Positioned.fill(child: WBBoard.slate()),
             AnimatedBuilder(
               animation: _orbit,
               builder: (_, __) {
@@ -368,22 +370,10 @@ class _Graph3DPainter extends CustomPainter {
     required this.zoom,
     required this.imageCache,
     this.dofStrength = 0.0,
-  });
+  }) : super(repaint: WBCraftParts.ready);
 
   @override
   void paint(Canvas canvas, Size size) {
-    // Sternfeld-Hintergrund
-    final rng = math.Random(42);
-    final starPaint = Paint();
-    for (var i = 0; i < 200; i++) {
-      final x = rng.nextDouble() * size.width;
-      final y = rng.nextDouble() * size.height;
-      final r = rng.nextDouble() * 1.4 + 0.3;
-      final alpha = rng.nextDouble() * 0.6 + 0.15;
-      starPaint.color = Colors.white.withValues(alpha: alpha);
-      canvas.drawCircle(Offset(x, y), r, starPaint);
-    }
-
     final positions = _projectAll(
       nodes: nodes,
       size: size,
@@ -404,44 +394,27 @@ class _Graph3DPainter extends CustomPainter {
 
     final centerPos = positions[0];
 
-    // Center→Outer Sternlinien
-    final edgePaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.8;
+    // Wool from the centre to every ball, thinner further back.
+    double near(double depth) =>
+        (1.0 - depth / (size.shortestSide * 0.5)).clamp(0.3, 1.6);
     for (var i = 1; i < positions.length; i++) {
       final p = positions[i];
-      final depthFade = ((1.0 - (p.depth / (size.shortestSide * 0.5))) * 0.5)
-          .clamp(0.05, 0.45);
-      edgePaint.color = KbDesign.neonRed.withValues(alpha: depthFade);
-      canvas.drawLine(
-        Offset(centerPos.x, centerPos.y),
-        Offset(p.x, p.y),
-        edgePaint,
-      );
+      craftYarn(canvas, Offset(centerPos.x, centerPos.y), Offset(p.x, p.y),
+          2.6 * near(p.depth),
+          shadow: false);
     }
-
-    // Cross-Edges zwischen beliebigen Knoten (aus dem edges-Parameter)
-    if (edges.isNotEmpty) {
-      final crossPaint = Paint()..style = PaintingStyle.stroke;
-      for (final edge in edges) {
-        final fromIdx = idToIndex[edge.fromId];
-        final toIdx = idToIndex[edge.toId];
-        if (fromIdx == null || toIdx == null) continue;
-        if (fromIdx == toIdx) continue;
-        final pFrom = positions[fromIdx];
-        final pTo = positions[toIdx];
-        final avgDepth = (pFrom.depth + pTo.depth) / 2;
-        final depthFade = ((1.0 - (avgDepth / (size.shortestSide * 0.5))) * 0.5)
-            .clamp(0.05, 0.5);
-        crossPaint
-          ..strokeWidth = (1.0 + edge.strength * 3.0).clamp(1.0, 4.0)
-          ..color = KbDesign.neonRed.withValues(alpha: depthFade);
-        canvas.drawLine(
-          Offset(pFrom.x, pFrom.y),
-          Offset(pTo.x, pTo.y),
-          crossPaint,
-        );
-      }
+    for (final edge in edges) {
+      final fromIdx = idToIndex[edge.fromId];
+      final toIdx = idToIndex[edge.toId];
+      if (fromIdx == null || toIdx == null || fromIdx == toIdx) continue;
+      final a = positions[fromIdx], b = positions[toIdx];
+      craftYarn(
+          canvas,
+          Offset(a.x, a.y),
+          Offset(b.x, b.y),
+          (1.6 + edge.strength * 3).clamp(1.6, 4.6) *
+              near((a.depth + b.depth) / 2),
+          shadow: false);
     }
 
     // Knoten (Tiefenreihenfolge)
@@ -473,13 +446,8 @@ class _Graph3DPainter extends CustomPainter {
         );
       }
 
-      // Glow (immer, außerhalb jedes clipPath)
-      canvas.drawCircle(
-        Offset(pos.x, pos.y),
-        pos.radius + 6,
-        Paint()..color = color.withValues(alpha: 0.25 * depthFactor),
-      );
-
+      final disc =
+          Rect.fromCircle(center: Offset(pos.x, pos.y), radius: pos.radius);
       final imgUrl = node.imageUrl;
       final hasImage =
           imgUrl != null && imgUrl.isNotEmpty && imageCache[imgUrl] != null;
@@ -499,31 +467,12 @@ class _Graph3DPainter extends CustomPainter {
             img, src, dst, Paint()..filterQuality = FilterQuality.medium);
         canvas.restore();
       } else {
-        // Farbkreis-Fallback (RadialGradient wie bisher)
-        canvas.drawCircle(
-          Offset(pos.x, pos.y),
-          pos.radius,
-          Paint()
-            ..shader = RadialGradient(
-              colors: [
-                color.withValues(alpha: 0.95 * depthFactor),
-                color.withValues(alpha: 0.4 * depthFactor),
-              ],
-            ).createShader(Rect.fromCircle(
-                center: Offset(pos.x, pos.y), radius: pos.radius)),
-        );
+        craftBall(canvas, disc, color, light: depthFactor);
       }
-
-      // Border (immer)
-      canvas.drawCircle(
-        Offset(pos.x, pos.y),
-        pos.radius,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = isCenter ? 1.8 : 1.0
-          ..color = Colors.white
-              .withValues(alpha: (isCenter ? 0.85 : 0.45) * depthFactor),
-      );
+      if (hasImage) {
+        // Photo in a brass ring.
+        craftRod(canvas, Path()..addOval(disc), isCenter ? 4 : 3);
+      }
 
       if (useDof)
         canvas.restore(); // DoF-Layer schliessen -> Label bleibt scharf

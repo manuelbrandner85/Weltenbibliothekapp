@@ -412,8 +412,9 @@ class _ResearchCard extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
+                // Big enough to show the object instead of a flat sign.
                 Icon(item.icon ?? Icons.article_outlined,
-                    color: accent, size: 22),
+                    color: accent, size: 44),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(

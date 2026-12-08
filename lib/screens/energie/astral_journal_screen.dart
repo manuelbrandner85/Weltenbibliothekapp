@@ -726,7 +726,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
                   ],
                 ),
                 SliderTheme(
-                  data: SliderThemeData(
+                  data: SliderTheme.of(context).copyWith(
                     activeTrackColor: _purple,
                     inactiveTrackColor: _purple.withValues(alpha: 0.2),
                     thumbColor: _purpleLight,
@@ -761,7 +761,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
                   ],
                 ),
                 SliderTheme(
-                  data: SliderThemeData(
+                  data: SliderTheme.of(context).copyWith(
                     activeTrackColor: _teal,
                     inactiveTrackColor: _teal.withValues(alpha: 0.2),
                     thumbColor: _teal,

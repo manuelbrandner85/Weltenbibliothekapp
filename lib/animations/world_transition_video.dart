@@ -1,11 +1,11 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:video_player/video_player.dart';
 
 import '../widgets/cinematic/wb_remote_asset.dart';
+import '../widgets/live/live_picture.dart';
 import '../widgets/wb/wb_remote_picture.dart';
 
 /// 🎬 Übergang von jeder Welt in jede andere.
@@ -317,12 +317,8 @@ class _WorldTransitionVideoState extends State<WorldTransitionVideo>
 // PROGRAMMATISCHE CINEMATIC TRANSITION
 // ═══════════════════════════════════════════════════════════════════════════
 
-/// Cinematic Portal-Animation die ein Video ersetzt:
-///
-/// Phase 1 (0.0–0.3): Schwarzer Screen → Vortex-Glow entsteht in der Mitte
-/// Phase 2 (0.3–0.6): Vortex expandiert, Partikel-Ringe rotieren, Welt-Name blendet ein
-/// Phase 3 (0.6–0.9): Flash-Explosion in der Welt-Farbe, Screen wird hell
-/// Phase 4 (0.9–1.0): Fade-out zu schwarz → Target-Screen kommt per PageRoute-Fade
+/// Ersetzt den Clip, wenn er nicht laeuft.
+/// Titelbild der Ziel-Welt blendet ein, Name erscheint, dann Schwarz.
 class _ProceduralTransition extends StatelessWidget {
   final Animation<double> animation;
   final _WorldColors colors;
@@ -351,23 +347,13 @@ class _ProceduralTransition extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-    final center = Offset(size.width / 2, size.height / 2);
-    final maxRadius =
-        math.sqrt(size.width * size.width + size.height * size.height) / 2;
-
     return AnimatedBuilder(
       animation: animation,
       builder: (context, child) {
         final t = animation.value;
 
         // Phase-Berechnungen
-        final vortexGrow = (t / 0.6).clamp(0.0, 1.0); // 0→1 über Phase 1+2
-        final flashIntensity = t < 0.6
-            ? 0.0
-            : t < 0.85
-                ? ((t - 0.6) / 0.25).clamp(0.0, 1.0) // Aufblenden
-                : 1.0 - ((t - 0.85) / 0.15).clamp(0.0, 1.0); // Abblenden
+        final appear = (t / 0.6).clamp(0.0, 1.0); // 0→1 über Phase 1+2
         final nameOpacity = t < 0.25
             ? 0.0
             : t < 0.7
@@ -381,38 +367,19 @@ class _ProceduralTransition extends StatelessWidget {
             // Hintergrund: Deep-Color der Ziel-Welt
             Container(color: colors.deep),
 
-            // Vortex-Glow (radial expandierend)
-            if (vortexGrow > 0)
-              Positioned.fill(
-                child: CustomPaint(
-                  painter: _VortexPainter(
-                    center: center,
-                    progress: vortexGrow,
-                    maxRadius: maxRadius,
-                    primaryColor: colors.primary,
-                    secondaryColor: colors.secondary,
+            // Titelbild der Ziel-Welt, kommt langsam naeher.
+            Positioned.fill(
+              child: Opacity(
+                opacity: appear,
+                child: Transform.scale(
+                  scale: 1 + t * 0.08,
+                  child: LivePicture(
+                    'assets/backdrops/world_$worldName.webp',
+                    shade: 0.2,
                   ),
                 ),
               ),
-
-            // Rotierende Partikel-Ringe
-            if (t > 0.1 && t < 0.9)
-              Positioned.fill(
-                child: CustomPaint(
-                  painter: _ParticleRingPainter(
-                    center: center,
-                    progress: t,
-                    color: colors.primary,
-                    secondaryColor: colors.secondary,
-                  ),
-                ),
-              ),
-
-            // Flash-Explosion
-            if (flashIntensity > 0)
-              Container(
-                color: colors.primary.withValues(alpha: flashIntensity * 0.7),
-              ),
+            ),
 
             // Welt-Name
             if (nameOpacity > 0)
@@ -420,35 +387,10 @@ class _ProceduralTransition extends StatelessWidget {
                 child: Opacity(
                   opacity: nameOpacity.clamp(0.0, 1.0),
                   child: Transform.scale(
-                    scale: 0.8 + vortexGrow * 0.4,
+                    scale: 0.8 + appear * 0.4,
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        // Welt-Icon-Ring
-                        Container(
-                          width: 80,
-                          height: 80,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: colors.primary.withValues(alpha: 0.6),
-                              width: 2,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: colors.primary.withValues(alpha: 0.4),
-                                blurRadius: 40,
-                                spreadRadius: 10,
-                              ),
-                            ],
-                          ),
-                          child: Icon(
-                            _worldIcon,
-                            color: colors.primary,
-                            size: 36,
-                          ),
-                        ),
-                        const SizedBox(height: 20),
                         Text(
                           _worldDisplayName,
                           style: TextStyle(
@@ -485,154 +427,6 @@ class _ProceduralTransition extends StatelessWidget {
     );
   }
 
-  IconData get _worldIcon {
-    switch (worldName) {
-      case 'materie':
-        return Icons.public;
-      case 'energie':
-        return Icons.auto_awesome;
-      case 'vorhang':
-        return Icons.psychology;
-      case 'ursprung':
-        return Icons.all_inclusive;
-      default:
-        return Icons.explore;
-    }
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════════════════
-// CUSTOM PAINTERS
-// ═══════════════════════════════════════════════════════════════════════════
-
-/// Expandierender Vortex-Glow — wie ein Portal das sich öffnet.
-class _VortexPainter extends CustomPainter {
-  final Offset center;
-  final double progress;
-  final double maxRadius;
-  final Color primaryColor;
-  final Color secondaryColor;
-
-  _VortexPainter({
-    required this.center,
-    required this.progress,
-    required this.maxRadius,
-    required this.primaryColor,
-    required this.secondaryColor,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    // Äußerer Glow-Ring
-    final outerRadius = maxRadius * progress * 0.8;
-    final paint = Paint()
-      ..shader = RadialGradient(
-        colors: [
-          primaryColor.withValues(alpha: 0.0),
-          primaryColor.withValues(alpha: 0.15 * progress),
-          secondaryColor.withValues(alpha: 0.25 * progress),
-          primaryColor.withValues(alpha: 0.4 * progress),
-          Colors.white.withValues(alpha: 0.6 * progress),
-        ],
-        stops: const [0.0, 0.35, 0.55, 0.8, 1.0],
-      ).createShader(Rect.fromCircle(
-          center: center, radius: outerRadius.clamp(1.0, double.infinity)));
-
-    canvas.drawCircle(center, outerRadius, paint);
-
-    // Innerer heller Kern
-    final coreRadius = 30 + 50 * progress;
-    final corePaint = Paint()
-      ..shader = RadialGradient(
-        colors: [
-          Colors.white.withValues(alpha: 0.9 * progress),
-          primaryColor.withValues(alpha: 0.5 * progress),
-          Colors.transparent,
-        ],
-        stops: const [0.0, 0.4, 1.0],
-      ).createShader(Rect.fromCircle(center: center, radius: coreRadius));
-
-    canvas.drawCircle(center, coreRadius, corePaint);
-
-    // Rotierender Spiral-Ring
-    final spiralPaint = Paint()
-      ..color = secondaryColor.withValues(alpha: 0.3 * progress)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.0;
-
-    for (var i = 0; i < 3; i++) {
-      final angle = progress * math.pi * 4 + i * (math.pi * 2 / 3);
-      final r = coreRadius + 20 + i * 15;
-      final path = Path();
-      for (var a = 0.0; a < math.pi * 1.5; a += 0.1) {
-        final x = center.dx + math.cos(angle + a) * (r + a * 8);
-        final y = center.dy + math.sin(angle + a) * (r + a * 8);
-        if (a == 0) {
-          path.moveTo(x, y);
-        } else {
-          path.lineTo(x, y);
-        }
-      }
-      canvas.drawPath(path, spiralPaint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_VortexPainter old) => old.progress != progress;
-}
-
-/// Rotierende Partikel-Ringe — Lichtpunkte die um das Portal kreisen.
-class _ParticleRingPainter extends CustomPainter {
-  final Offset center;
-  final double progress;
-  final Color color;
-  final Color secondaryColor;
-
-  _ParticleRingPainter({
-    required this.center,
-    required this.progress,
-    required this.color,
-    required this.secondaryColor,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final rng = math.Random(42); // Deterministisch für konsistente Partikel
-    const particleCount = 60;
-    final ringProgress = ((progress - 0.1) / 0.7).clamp(0.0, 1.0);
-    final fade =
-        progress > 0.8 ? 1.0 - ((progress - 0.8) / 0.1).clamp(0.0, 1.0) : 1.0;
-
-    for (var i = 0; i < particleCount; i++) {
-      final baseAngle = rng.nextDouble() * math.pi * 2;
-      final baseRadius = 60 + rng.nextDouble() * 200;
-      final speed = 0.5 + rng.nextDouble() * 2.0;
-      final particleSize = 1.5 + rng.nextDouble() * 3.0;
-
-      final angle = baseAngle + progress * speed * math.pi * 2;
-      final radius = baseRadius * ringProgress;
-
-      final x = center.dx + math.cos(angle) * radius;
-      final y = center.dy + math.sin(angle) * radius;
-
-      final isSecondary = i % 3 == 0;
-      final c = isSecondary ? secondaryColor : color;
-      final alpha = (0.3 + rng.nextDouble() * 0.7) * fade;
-
-      final paint = Paint()..color = c.withValues(alpha: alpha.clamp(0.0, 1.0));
-
-      canvas.drawCircle(Offset(x, y), particleSize, paint);
-
-      // Glow um jeden Partikel
-      final glowPaint = Paint()
-        ..color = c.withValues(alpha: (alpha * 0.3).clamp(0.0, 1.0))
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
-      canvas.drawCircle(Offset(x, y), particleSize * 2.5, glowPaint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_ParticleRingPainter old) => old.progress != progress;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

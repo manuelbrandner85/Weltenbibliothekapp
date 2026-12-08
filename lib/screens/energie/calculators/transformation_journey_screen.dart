@@ -360,15 +360,13 @@ class _TransformationJourneyScreenState
                         ),
                       ]),
                       SliderTheme(
-                        data: SliderThemeData(
+                        data: SliderTheme.of(context).copyWith(
                           activeTrackColor: d.color,
                           inactiveTrackColor:
                               Colors.white.withValues(alpha: 0.1),
                           thumbColor: d.color,
                           overlayColor: d.color.withValues(alpha: 0.2),
                           trackHeight: 4,
-                          thumbShape: const RoundSliderThumbShape(
-                              enabledThumbRadius: 8),
                         ),
                         child: Slider(
                           value: v.toDouble(),

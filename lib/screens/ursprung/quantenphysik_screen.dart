@@ -885,7 +885,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
           ],
         ),
         SliderTheme(
-          data: SliderThemeData(
+          data: SliderTheme.of(context).copyWith(
             activeTrackColor: _cyan,
             thumbColor: _cyanAccent,
             inactiveTrackColor: _cyan.withValues(alpha: 0.2),

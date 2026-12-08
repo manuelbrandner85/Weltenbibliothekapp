@@ -1515,13 +1515,12 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
 
           // SLIDER
           SliderTheme(
-            data: SliderThemeData(
+            data: SliderTheme.of(context).copyWith(
               activeTrackColor: const Color(0xFF2979FF),
               inactiveTrackColor: Colors.white.withValues(alpha: 0.15),
               thumbColor: const Color(0xFF2979FF),
               overlayColor: const Color(0xFF2979FF).withValues(alpha: 0.2),
               trackHeight: 6,
-              thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 12),
             ),
             child: Slider(
               value: _selectedYear,

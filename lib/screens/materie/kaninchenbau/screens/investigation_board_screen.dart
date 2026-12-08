@@ -3,6 +3,7 @@
 // Persistenz ueber investigation_boards (JSONB items + connections).
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_photo_tile.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_remote_picture.dart';
 import 'dart:async';
@@ -942,18 +943,11 @@ class _ConnectionsPainter extends CustomPainter {
   final List<_BoardItem> items;
   final List<_BoardConnection> connections;
 
-  _ConnectionsPainter({required this.items, required this.connections});
+  _ConnectionsPainter({required this.items, required this.connections})
+      : super(repaint: WBCraftParts.ready);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = const Color(0xFFA3201B)
-      ..strokeWidth = 2
-      ..style = PaintingStyle.stroke;
-    final shadow = Paint()
-      ..color = const Color(0x80000000)
-      ..strokeWidth = 2.4
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.5);
     for (final c in connections) {
       final from = items.firstWhere(
         (i) => i.id == c.fromId,
@@ -976,10 +970,9 @@ class _ConnectionsPainter extends CustomPainter {
       if (from.id.isEmpty || to.id.isEmpty) continue;
       final a = from.position + _Pin.offset;
       final b = to.position + _Pin.offset;
-      canvas.drawLine(a + const Offset(2, 4), b + const Offset(2, 4), shadow);
-      canvas.drawLine(a, b, paint);
+      craftYarn(canvas, a, b, 4);
       // Arrow head
-      _drawArrowHead(canvas, a, b, paint);
+      _drawArrowHead(canvas, a, b);
       if (c.label != null && c.label!.isNotEmpty) {
         final mid = (a + b) / 2;
         final tp = TextPainter(
@@ -1000,7 +993,7 @@ class _ConnectionsPainter extends CustomPainter {
     }
   }
 
-  void _drawArrowHead(Canvas canvas, Offset from, Offset to, Paint paint) {
+  void _drawArrowHead(Canvas canvas, Offset from, Offset to) {
     final dir = (to - from);
     final len = dir.distance;
     if (len < 1) return;
