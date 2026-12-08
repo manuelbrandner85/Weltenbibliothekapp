@@ -1784,7 +1784,10 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
         padding: const EdgeInsets.all(16),
         decoration: WBBoxDecoration(
           gradient: LinearGradient(
-            colors: [gold.withValues(alpha: 0.25), gold.withValues(alpha: 0.08)],
+            colors: [
+              gold.withValues(alpha: 0.25),
+              gold.withValues(alpha: 0.08)
+            ],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
