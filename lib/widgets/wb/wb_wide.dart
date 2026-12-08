@@ -48,8 +48,7 @@ class _WbColumnState extends State<WbColumn> {
     final wide = !widget.fullWidth && media.size.width > 900;
     // The same tree for both sizes, so resizing keeps the open page.
     return Listener(
-      behavior:
-          wide ? HitTestBehavior.opaque : HitTestBehavior.deferToChild,
+      behavior: wide ? HitTestBehavior.opaque : HitTestBehavior.deferToChild,
       onPointerSignal: wide ? _scroll : null,
       child: Align(
         alignment: Alignment.topCenter,

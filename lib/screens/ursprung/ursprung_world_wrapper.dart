@@ -70,7 +70,7 @@ class _UrsprungWorldWrapperState extends State<UrsprungWorldWrapper> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return WBScaffold(
-      fullWidth: true,
+        fullWidth: true,
         world: WBWorld.ursprung,
         backgroundColor: const Color(0xFF090705),
         appBar: WBGlassAppBar(

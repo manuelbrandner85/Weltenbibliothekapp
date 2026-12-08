@@ -809,8 +809,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                   // ConstrainedBox(minHeight) + IntrinsicHeight behält das
                   // luftige Layout auf hohen Screens und scrollt sonst.
                   SafeArea(
-                    child: WbColumn(
-                        child: LayoutBuilder(
+                    child: WbColumn(child: LayoutBuilder(
                       builder: (context, constraints) {
                         return SingleChildScrollView(
                           physics: const BouncingScrollPhysics(
@@ -1139,7 +1138,8 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                 ),
                                               ],
                                             )),
-                                            const SizedBox(width: 10, height: 10),
+                                            const SizedBox(
+                                                width: 10, height: 10),
                                             part(Row(
                                               children: [
                                                 Expanded(
@@ -1222,7 +1222,6 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
               }
             },
           ),
-
       ],
     );
   }

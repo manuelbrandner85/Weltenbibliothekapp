@@ -56,7 +56,7 @@ class _EnergieWorldWrapperState extends State<EnergieWorldWrapper> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return WBScaffold(
-      fullWidth: true,
+        fullWidth: true,
         world: WBWorld.energie,
         backgroundColor: const Color(0xFF070608),
         appBar: WBGlassAppBar(

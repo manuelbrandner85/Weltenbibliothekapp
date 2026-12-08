@@ -139,11 +139,13 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                 ),
 
                 IconButton(
-                  icon: const Icon(Icons.build, color: Color(0xFF2979FF), size: 22),
+                  icon: const Icon(Icons.build,
+                      color: Color(0xFF2979FF), size: 22),
                   onPressed: _useTool,
                   tooltip: 'Werkzeuge',
                   padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+                  constraints:
+                      const BoxConstraints(minWidth: 40, minHeight: 40),
                 ),
 
                 // ✨ EMOJI-PICKER (inline)

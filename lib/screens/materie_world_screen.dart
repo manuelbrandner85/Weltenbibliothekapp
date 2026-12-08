@@ -154,10 +154,11 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
                           child: WBTabSwitcher(
                             index: _currentIndex,
                             child: WbColumn(
-                        // Start page and map use the whole window.
-                        fullWidth: _currentIndex == 0 || _currentIndex == 3,
-                        child: tabs[_currentIndex],
-                      ),
+                              // Start page and map use the whole window.
+                              fullWidth:
+                                  _currentIndex == 0 || _currentIndex == 3,
+                              child: tabs[_currentIndex],
+                            ),
                           ),
                         ),
                       ],
