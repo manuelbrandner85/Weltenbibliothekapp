@@ -1,5 +1,7 @@
-// Texts of the guided meditations. The recordings in assets/audio/guided
-// (<key>_<step>.mp3) speak exactly these sentences.
+// Texts of the guided meditations. The recordings (voice_lines.dart)
+// speak exactly these sentences.
+
+import 'voice_lines.dart';
 
 class GuidedStep {
   const GuidedStep(this.title, this.text);
@@ -24,8 +26,7 @@ class GuidedSession {
 
   int get minutes => (steps.length * stepSeconds / 60).round();
 
-  String recording(int step) =>
-      'assets/audio/guided/${key}_${(step + 1).toString().padLeft(2, '0')}.mp3';
+  String recording(int step) => voiceFile(steps[step].text);
 }
 
 const List<GuidedSession> guidedMeditations = [

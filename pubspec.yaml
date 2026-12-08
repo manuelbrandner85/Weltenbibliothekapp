@@ -169,7 +169,7 @@ flutter:
     - assets/images/tarot/  # Tarotkarten (tools/blender/tarot.py)
     - assets/images/avatars3d/  # Anruf-Avatare (tools/blender/avatar.py)
     - assets/sounds/  # ✅ PRODUCTION-READY: Real audio assets
-    - assets/audio/guided/  # Gesprochene Meditationen (lib/data/guided_sessions.dart)
+    - assets/audio/voice/  # Gesprochene Texte (lib/data/voice_lines.dart)
     - assets/audio/ambient/  # Echte Klaenge (lib/widgets/wb/wb_ambient.dart)
     - assets/audio/   # 🎵 FREQUENCY AUDIO FILES (432Hz, 528Hz)
     - assets/models/turntables/  # 🧊 Blender-Turntables (tools/blender) fuer WBTurntable

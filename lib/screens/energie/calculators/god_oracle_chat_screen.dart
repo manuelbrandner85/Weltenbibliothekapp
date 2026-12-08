@@ -11,6 +11,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../config/api_config.dart';
 import '../../../data/deity_questions.dart';
+import '../../../data/voice_lines.dart';
+import '../../../services/spirit_sound.dart';
+import '../../../utils/wb_toast.dart';
 import '../../../widgets/god_aura_avatar.dart';
 import '../../../widgets/spirit_for_you.dart';
 
@@ -757,7 +760,30 @@ class _GodChatViewState extends State<_GodChatView> {
   final List<_ChatMsg> _messages = [];
   bool _loading = false;
 
+  final SpiritSound _sound = SpiritSound();
+  int _line = 0;
+
+  /// What the deity is saying aloud right now.
+  String? _said;
+
   late final _key = 'god_chat_${godAssetSlug(widget.god.name)}';
+
+  Future<void> _speak() async {
+    if (_said != null) {
+      setState(() => _said = null);
+      return _sound.stop();
+    }
+    final lines = deityLines[widget.god.name]!;
+    final text = lines[_line++ % lines.length];
+    setState(() => _said = text);
+    void done() {
+      if (mounted && _said == text) setState(() => _said = null);
+    }
+
+    if (await _sound.recorded(text, onDone: done) || !mounted) return;
+    done();
+    WBToast.info(context, 'Die Stimme ist gerade nicht erreichbar.');
+  }
 
   @override
   void initState() {
@@ -919,6 +945,11 @@ class _GodChatViewState extends State<_GodChatView> {
           ),
         ]),
         actions: [
+          IconButton(
+            tooltip: _said == null ? '${widget.god.name} hören' : 'Stopp',
+            icon: Icon(_said == null ? Icons.volume_up : Icons.stop),
+            onPressed: _speak,
+          ),
           if (_messages.isNotEmpty && !_loading)
             IconButton(
               tooltip: 'Gespräch löschen',
@@ -929,6 +960,14 @@ class _GodChatViewState extends State<_GodChatView> {
       ),
       body: Column(
         children: [
+          if (_said != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
+              child: Text('„$_said“',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      color: Color(0xFFF3ECE0), fontSize: 18, height: 1.4)),
+            ),
           Expanded(
             child: _messages.isEmpty
                 ? _buildEmpty()
@@ -1093,6 +1132,7 @@ class _GodChatViewState extends State<_GodChatView> {
 
   @override
   void dispose() {
+    _sound.dispose();
     _inputCtrl.dispose();
     _scrollCtrl.dispose();
     super.dispose();

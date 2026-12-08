@@ -7,11 +7,14 @@ import 'package:audioplayers/audioplayers.dart' as ap;
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:just_audio/just_audio.dart';
 
+import '../data/voice_lines.dart';
 import '../widgets/wb/wb_ambient.dart';
 
 class SpiritSound {
   final AudioPlayer _bell = AudioPlayer();
   final FlutterTts _tts = FlutterTts();
+  AudioPlayer? _reader;
+  int _turn = 0;
   ap.AudioPlayer? _awake;
 
   /// Strikes once. False if the recording cannot be loaded.
@@ -27,10 +30,33 @@ class SpiritSound {
     }
   }
 
-  /// Reads [text] aloud with the voice of the device. False without a voice.
+  /// Plays the recording of [text]. False if there is none or it cannot be
+  /// loaded. [onDone] is called when it has been spoken to the end.
+  Future<bool> recorded(String text, {void Function()? onDone}) async {
+    if (!hasVoice(text)) return false;
+    final turn = ++_turn;
+    final player = _reader ??= AudioPlayer();
+    try {
+      await player.stop();
+      await wbSetAudio(player, voiceFile(text))
+          .timeout(const Duration(seconds: 6));
+      if (turn != _turn) return true;
+      player.play().then((_) {
+        if (turn == _turn) onDone?.call();
+      }).ignore();
+      return true;
+    } catch (_) {
+      return turn != _turn;
+    }
+  }
+
+  /// Reads [text] aloud: the recording if there is one, otherwise the voice of
+  /// the device. False without a voice.
   Future<bool> speak(String text, {double rate = 0.42}) async {
     try {
       await _tts.stop();
+      if (await recorded(text)) return true;
+      await _reader?.stop();
       await _tts.setLanguage('de-DE');
       await _tts.setSpeechRate(rate);
       return await _tts.speak(text) == 1;
@@ -66,7 +92,9 @@ class SpiritSound {
   }
 
   Future<void> stop() async {
+    _turn++;
     try {
+      await _reader?.stop();
       await _tts.stop();
       await _bell.stop();
     } catch (_) {
@@ -75,6 +103,8 @@ class SpiritSound {
   }
 
   void dispose() {
+    _turn++;
+    _reader?.dispose().ignore();
     sleep().ignore();
     _tts.stop().ignore();
     _bell.dispose().ignore();

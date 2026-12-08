@@ -6,6 +6,7 @@ import 'dart:ui';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:weltenbibliothek/services/spirit_sound.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../data/mantras_extended.dart';
@@ -46,6 +47,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
   static const int _dayGoal = 9;
 
   late final FlutterTts _tts;
+  final SpiritSound _sound = SpiritSound();
   late final AnimationController _bgCtrl;
   late final AnimationController _pulseCtrl;
 
@@ -200,11 +202,17 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
     if (_selected == null) return;
     if (_speaking) {
       await _tts.stop();
+      await _sound.stop();
       if (mounted) setState(() => _speaking = false);
       return;
     }
     setState(() => _speaking = true);
-    await _tts.speak(_selected!.ttsText);
+    final text = _selected!.ttsText;
+    final recorded = await _sound.recorded(text, onDone: () {
+      if (mounted) setState(() => _speaking = false);
+    });
+    if (recorded || !mounted || !_speaking) return;
+    await _tts.speak(text);
   }
 
   Future<void> _tapBead() async {
@@ -240,6 +248,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
   @override
   void dispose() {
     _tts.stop();
+    _sound.dispose();
     _bgCtrl.dispose();
     _pulseCtrl.dispose();
     super.dispose();
