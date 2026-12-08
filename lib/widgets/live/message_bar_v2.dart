@@ -13,6 +13,7 @@
 //   * dart2js-safe (kein Record-Pattern, keine const-Maps mit Records)
 //   * Keine externen Pakete ausser Material + dart:ui + services
 
+import 'package:weltenbibliothek/config/wb_design.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -48,6 +49,12 @@ class _WorldTokens {
         return const _WorldTokens(
           primary: Color(0xFF7C4DFF),
           surface: Color(0xFF120F0E),
+        );
+      case 'ursprung':
+      case 'vorhang':
+        return _WorldTokens(
+          primary: WbDesign.accent(world),
+          surface: const Color(0xFF191613),
         );
       case 'materie':
       default:

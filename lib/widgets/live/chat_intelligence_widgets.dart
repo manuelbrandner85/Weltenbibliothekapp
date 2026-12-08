@@ -21,6 +21,7 @@ import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../config/api_config.dart';
+import '../../config/wb_design.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 🎨 SHARED HELPERS
@@ -31,6 +32,9 @@ Color _worldColor(String world) {
   switch (world) {
     case 'energie':
       return const Color(0xFF7C4DFF);
+    case 'ursprung':
+    case 'vorhang':
+      return WbDesign.accent(world);
     case 'materie':
     default:
       return const Color(0xFF2196F3);

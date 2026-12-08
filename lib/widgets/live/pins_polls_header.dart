@@ -5,6 +5,7 @@
 // Liste angezeigt. Spart einen ganzen Navigation-Layer und macht den Live-
 // Kontext sofort sichtbar.
 
+import 'package:weltenbibliothek/config/wb_design.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -87,13 +88,17 @@ class _PinsPollsHeaderState extends State<PinsPollsHeader>
   late bool _expanded;
   late final AnimationController _animCtrl;
 
-  Color get _primary => widget.world == 'materie'
-      ? const Color(0xFF2196F3)
-      : const Color(0xFF7C4DFF);
+  Color get _primary => switch (widget.world) {
+        'materie' => const Color(0xFF2196F3),
+        'energie' => const Color(0xFF7C4DFF),
+        _ => WbDesign.accent(widget.world),
+      };
 
-  Color get _accent => widget.world == 'materie'
-      ? const Color(0xFF64B5F6)
-      : const Color(0xFFB39DDB);
+  Color get _accent => switch (widget.world) {
+        'materie' => const Color(0xFF64B5F6),
+        'energie' => const Color(0xFFB39DDB),
+        _ => WbDesign.accent(widget.world),
+      };
 
   @override
   void initState() {

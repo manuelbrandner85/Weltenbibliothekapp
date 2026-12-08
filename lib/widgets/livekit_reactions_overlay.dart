@@ -43,6 +43,13 @@ const List<String> kMaterieReactions = [
   '🌍',
 ];
 
+const Map<String, List<String>> liveReactions = {
+  'materie': kMaterieReactions,
+  'energie': kEnergieReactions,
+  'ursprung': ['🌿', '🌳', '☀️', '🌊', '🔥', '🪨', '🌍', '🙏'],
+  'vorhang': ['🌙', '👁️', '🕯️', '🗝️', '👻', '🦉', '⭐', '🙏'],
+};
+
 class LiveKitReactionsOverlay extends StatefulWidget {
   final Stream<ReactionEvent> reactions;
 

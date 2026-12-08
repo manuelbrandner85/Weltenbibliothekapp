@@ -92,7 +92,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
           // ✨ MOOD PICKER
           if (_showMoodPicker) _buildMoodPickerRow(),
           // Feature #17: Smart replies
-          _buildSmartRepliesRow(const Color(0xFFE53935)),
+          _buildSmartRepliesRow(_red),
           // 🆕 REPLY PREVIEW
           _buildReplyPreview(),
           // 🆕 MENTION AUTO-COMPLETE
@@ -100,13 +100,13 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
             MentionAutoComplete(
               suggestions: _mentionSuggestions,
               onSelectUser: _selectMention,
-              accentColor: const Color(0xFF2196F3),
+              accentColor: _blue,
             ),
 
           // 🚩 v5.44.4 Phase 2: MessageBarV2 hinter FeatureFlag (default OFF)
           if (FeatureFlags.instance.getSync(FeatureFlag.newMessageBar))
             MessageBarV2(
-              world: 'materie',
+              world: _w,
               controller: _messageController,
               focusNode: _inputFocusNode,
               onSendText: _sendMessage,
@@ -129,8 +129,8 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
               children: [
                 // ➕ ATTACH-BUTTON (öffnet BottomSheet mit Bild/Mood/Avatar)
                 IconButton(
-                  icon: const Icon(Icons.add_circle_outline,
-                      color: Color(0xFF2979FF), size: 28),
+                  icon: Icon(Icons.add_circle_outline,
+                      color: _blue, size: 28),
                   onPressed: _showAttachmentSheet,
                   tooltip: 'Anhänge & Profil',
                   padding: EdgeInsets.zero,
@@ -139,8 +139,8 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                 ),
 
                 IconButton(
-                  icon: const Icon(Icons.build,
-                      color: Color(0xFF2979FF), size: 22),
+                  icon: Icon(Icons.build,
+                      color: _blue, size: 22),
                   onPressed: _useTool,
                   tooltip: 'Werkzeuge',
                   padding: EdgeInsets.zero,
@@ -197,10 +197,10 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                 // ➤ SEND / MIC BUTTON (swap bei Text-Eingabe)
                 Container(
                   decoration: WBBoxDecoration(
-                    world: WBWorld.materie,
+                    world: widget.world,
                     gradient: LinearGradient(
                       colors: _hasText
-                          ? [Colors.red, const Color(0xFFE53935)]
+                          ? [Colors.red, _red]
                           : [const Color(0xFF1A5BC4), const Color(0xFF1246A0)],
                     ),
                     borderRadius: BorderRadius.circular(20),
@@ -253,7 +253,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                   _attachOption(
                     icon: Icons.image,
                     label: 'Bild',
-                    color: const Color(0xFF2979FF),
+                    color: _blue,
                     onTap: () {
                       Navigator.pop(ctx);
                       _pickAndUploadImage();
@@ -273,7 +273,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                   _attachOption(
                     icon: Icons.face,
                     label: 'Avatar',
-                    color: const Color(0xFFE53935),
+                    color: _red,
                     onTap: () {
                       Navigator.pop(ctx);
                       _showAvatarPicker();
@@ -409,7 +409,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                 width: 40,
                 height: 4,
                 decoration: WBBoxDecoration(
-                    world: WBWorld.materie,
+                    world: widget.world,
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2))),
             const SizedBox(height: 12),
@@ -417,8 +417,8 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
                 children: [
-                  const Icon(Icons.alternate_email,
-                      color: Color(0xFFE53935), size: 20),
+                  Icon(Icons.alternate_email,
+                      color: _red, size: 20),
                   const SizedBox(width: 8),
                   Text('Erwähnungen (${mentions.length})',
                       style: const TextStyle(
@@ -450,12 +450,12 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                           margin: const EdgeInsets.only(bottom: 8),
                           padding: const EdgeInsets.all(12),
                           decoration: WBBoxDecoration(
-                            world: WBWorld.materie,
+                            world: widget.world,
                             color:
-                                const Color(0xFFE53935).withValues(alpha: 0.1),
+                                _red.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                                color: const Color(0xFFE53935)
+                                color: _red
                                     .withValues(alpha: 0.3)),
                           ),
                           child: Column(
@@ -463,8 +463,8 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                             children: [
                               Row(children: [
                                 PlainText(sender,
-                                    style: const TextStyle(
-                                        color: Color(0xFFE53935),
+                                    style: TextStyle(
+                                        color: _red,
                                         fontWeight: FontWeight.bold,
                                         fontSize: 14)),
                                 const Spacer(),
@@ -513,7 +513,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 7),
                         decoration: WBBoxDecoration(
-                          world: WBWorld.materie,
+                          world: widget.world,
                           color: accentColor.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
@@ -540,7 +540,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
       padding: const EdgeInsets.all(12),
       margin: const EdgeInsets.only(bottom: 8, left: 16, right: 16),
       decoration: WBBoxDecoration(
-        world: WBWorld.materie,
+        world: widget.world,
         color: Colors.grey[850],
         borderRadius: BorderRadius.circular(12),
         border: const Border(
@@ -603,7 +603,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.fromLTRB(8, 5, 8, 5),
       decoration: WBBoxDecoration(
-        world: WBWorld.materie,
+        world: widget.world,
         color: Colors.black.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(8),
         border: Border(left: BorderSide(color: color, width: 3)),
@@ -668,7 +668,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             decoration: WBBoxDecoration(
-              world: WBWorld.materie,
+              world: widget.world,
               color: color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: color.withValues(alpha: 0.3)),
@@ -730,19 +730,19 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: RadialGradient(colors: [
-                            const Color(0xFF2979FF)
+                            _blue
                                 .withValues(alpha: isMe ? 0.9 : 0.5),
                             const Color(0xFF1565C0)
                                 .withValues(alpha: isMe ? 0.7 : 0.3),
                           ]),
                           border: Border.all(
-                            color: const Color(0xFF2979FF).withValues(
+                            color: _blue.withValues(
                                 alpha: 0.5 + _headerAuraCtrl.value * 0.4),
                             width: isMe ? 2.0 : 1.5,
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF2979FF).withValues(
+                              color: _blue.withValues(
                                   alpha: 0.3 + _headerAuraCtrl.value * 0.2),
                               blurRadius: 6,
                             )
@@ -763,7 +763,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                               : m.username,
                       style: TextStyle(
                         color:
-                            isMe ? const Color(0xFF2979FF) : Colors.grey[400],
+                            isMe ? _blue : Colors.grey[400],
                         fontSize: 12,
                         fontWeight: isMe ? FontWeight.bold : FontWeight.normal,
                       ),
@@ -825,7 +825,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
               height: 32,
               margin: const EdgeInsets.only(right: 6),
               decoration: WBBoxDecoration(
-                world: WBWorld.materie,
+                world: widget.world,
                 color: const Color(0xFF0F1011),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
@@ -844,14 +844,14 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                   height: 32,
                   margin: const EdgeInsets.only(right: 6),
                   decoration: WBBoxDecoration(
-                    world: WBWorld.materie,
+                    world: widget.world,
                     color: _myMood == e
                         ? const Color(0xFF1A2A4A)
                         : const Color(0xFF0F1011),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: _myMood == e
-                          ? const Color(0xFF2979FF)
+                          ? _blue
                           : Colors.grey.withValues(alpha: 0.2),
                     ),
                   ),

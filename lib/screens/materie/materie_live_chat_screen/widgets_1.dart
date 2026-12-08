@@ -27,10 +27,10 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
   void _showRoomInfoSheet() {
     ChatRoomInfoSheet.show(
       context,
-      roomName: 'Materie',
+      roomName: _label,
       roomIcon: '💬',
-      description: 'Ein Chat und ein Live-Raum für alle in Materie.',
-      worldColor: Colors.red,
+      description: 'Ein Chat und ein Live-Raum für alle in $_label.',
+      worldColor: _red,
     );
   }
 
@@ -124,7 +124,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
                 MentionNotificationService.containsMention(text, _username)) {
               MentionNotificationService.instance.notifyMention(
                 fromUsername: (newMsg['username'] ?? 'Unbekannt').toString(),
-                roomLabel: 'Materie',
+                roomLabel: _label,
                 snippet: text.length > 80 ? '${text.substring(0, 77)}…' : text,
               );
             }
@@ -215,7 +215,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
   /// Sends a chat tool and keeps what is typed so far.
   Future<void> _useTool() async {
     final text =
-        await pickChatTool(context, 'materie', const Color(0xFF2979FF));
+        await pickChatTool(context, _w, _blue);
     if (text == null || !mounted || _isSending) return;
     final draft = _messageController.text;
     _messageController.text = text;
@@ -246,7 +246,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
             content: Text(
               'Nachricht enthält ein blockiertes Wort: "${badWord.trim()}"',
             ),
-            backgroundColor: const Color(0xFFE53935),
+            backgroundColor: _red,
             duration: const Duration(seconds: 3),
           ),
         );
@@ -262,7 +262,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
             content: Text(
               ChatRateLimitService.instance.cooldownMessage(_fullRoomId),
             ),
-            backgroundColor: const Color(0xFFE53935),
+            backgroundColor: _red,
             duration: const Duration(seconds: 2),
           ),
         );
@@ -275,7 +275,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
 
     // v95 Activity-Log fuer Echtzeit-XP + UI-Stream.
     ActivityLogService.instance.logChatMessage(
-      world: 'materie',
+      world: _w,
       roomId: _room,
       messageLength: text.length,
     );
@@ -288,7 +288,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
         type: OfflineActionType.sendMessage,
         data: {
           'roomId': _fullRoomId,
-          'realm': 'materie',
+          'realm': _w,
           'userId': _userId,
           'username': _username,
           'message': text,
@@ -328,7 +328,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
       final replyData = _replyingTo;
       final serverMsg = await _api.sendChatMessage(
         roomId: _fullRoomId,
-        realm: 'materie',
+        realm: _w,
         userId: _userId,
         username: _username,
         message: text,
@@ -396,7 +396,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
       // Send voice message with media_type
       final serverMsg = await _api.sendChatMessage(
         roomId: _fullRoomId,
-        realm: 'materie',
+        realm: _w,
         userId: _userId,
         username: _username,
         message: '🎤 Sprachnachricht (${duration.inSeconds}s)',
@@ -455,8 +455,8 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
             // Show uploading indicator
             if (mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Row(
+                SnackBar(
+                  content: const Row(
                     children: [
                       SizedBox(
                         width: 20,
@@ -470,8 +470,8 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
                       Text('Sprachnachricht wird hochgeladen...'),
                     ],
                   ),
-                  backgroundColor: Color(0xFF2196F3),
-                  duration: Duration(seconds: 30),
+                  backgroundColor: _blue,
+                  duration: const Duration(seconds: 30),
                 ),
               );
             }
@@ -481,7 +481,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
               filePath: audioPath,
               userId: _userId,
               roomId: _fullRoomId,
-              realm: 'materie',
+              realm: _w,
             );
 
             if (kDebugMode) {
@@ -627,7 +627,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
         // hochgeladene Profilbilder auch bei Bild-Posts erscheinen.
         await _api.sendChatMessage(
           roomId: _fullRoomId,
-          realm: 'materie',
+          realm: _w,
           userId: _userId,
           username: _username,
           message: '📷 Bild',

@@ -328,8 +328,8 @@ class _ParticipantTileState extends State<_ParticipantTile>
 
     // Always same Stack tree -> VideoTrackRenderer stays mounted when
     // isActiveSpeaker changes (prevents blank-frame flicker on speaking start).
-    final c1 = isMaterie ? const Color(0xFFE53935) : const Color(0xFF7C4DFF);
-    final c2 = isMaterie ? const Color(0xFF2979FF) : const Color(0xFF00E5FF);
+    final c1 = liveColors(widget.world).first;
+    final c2 = liveColors(widget.world).last;
     final result = Stack(
       clipBehavior: Clip.none,
       children: [
@@ -784,3 +784,10 @@ class _ParticipantTileState extends State<_ParticipantTile>
 // ═══════════════════════════════════════════════════════════════════════════
 // CONTROL BAR
 // ═══════════════════════════════════════════════════════════════════════════
+
+/// Ring around somebody who is speaking.
+List<Color> liveColors(String world) => switch (world) {
+      'materie' => const [Color(0xFFE53935), Color(0xFF2979FF)],
+      'energie' => const [Color(0xFF7C4DFF), Color(0xFF00E5FF)],
+      _ => [WbDesign.accent(world), WbDesign.surface(world)],
+    };

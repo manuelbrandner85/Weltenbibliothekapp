@@ -201,7 +201,7 @@ class _ControlBar extends StatelessWidget {
 /// Emoji-Set (Energie eher esoterisch, Materie eher kraftvoll).
 void _showReactionsPicker(
     BuildContext context, String world, LiveKitCallService service) {
-  final emojis = world == 'energie' ? kEnergieReactions : kMaterieReactions;
+  final emojis = liveReactions[world] ?? kMaterieReactions;
   final accent = WbDesign.accent(world);
   showModalBottomSheet(
     context: context,
