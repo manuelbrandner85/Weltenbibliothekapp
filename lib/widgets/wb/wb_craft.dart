@@ -629,7 +629,8 @@ void craftBall(Canvas canvas, Rect box, Color color, {double light = 1}) {
     Paint()
       ..filterQuality = FilterQuality.medium
       ..colorFilter = ColorFilter.mode(
-          Color.lerp(solid, Color.lerp(Colors.black, const Color(0xFF8A8A8A), light)!, 0.3)!,
+          Color.lerp(solid,
+              Color.lerp(Colors.black, const Color(0xFF8A8A8A), light)!, 0.3)!,
           BlendMode.modulate),
   );
 }

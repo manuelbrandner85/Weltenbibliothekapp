@@ -430,7 +430,6 @@ class _ProceduralTransition extends StatelessWidget {
       },
     );
   }
-
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
