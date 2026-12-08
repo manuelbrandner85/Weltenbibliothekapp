@@ -12,6 +12,7 @@ import '../shared/world_saved_screen.dart';
 import '../ursprung/mentor_session_screen.dart';
 import 'calculators/audio_meditation_screen.dart';
 import 'chakra_hub_screen.dart';
+import 'energie_live_chat_screen.dart';
 import 'energie_day_screen.dart';
 import 'spirit_tab_modern.dart';
 
@@ -59,6 +60,12 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5> {
           label: 'Neues',
           sub: 'Artikel, Themen und Gespräche',
           onTap: () => _go(const WorldNewsScreen(world: WBWorld.energie)),
+        ),
+        WBTodayLink(
+          icon: Icons.self_improvement_rounded,
+          label: 'Zusammen meditieren',
+          sub: 'Im Chat starten, andere machen mit',
+          onTap: () => _go(const EnergieLiveChatScreen()),
         ),
         WBTodayLink(
           icon: Icons.forum_outlined,

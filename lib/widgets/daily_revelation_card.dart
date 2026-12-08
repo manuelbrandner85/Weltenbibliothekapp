@@ -32,15 +32,15 @@ class DailyRevelationCard extends StatelessWidget {
   /// Bewusstseins-/Quanten-Impulse fuer die Ursprung-Welt.
   static const List<Principle> ursprungInsights = [
     Principle(
-      title: 'Beobachtung formt Realität',
-      body: 'In der Quantenphysik kollabiert die Wellenfunktion erst durch '
-          'Messung. Deine Aufmerksamkeit ist kein passiver Akt: sie '
-          'gestaltet mit.',
+      title: 'Worauf du achtest',
+      body: 'Messen verändert kleinste Teilchen. Mit Gedanken hat das nichts '
+          'zu tun. Aber worauf du achtest, bestimmt, was du vom Tag '
+          'mitbekommst.',
     ),
     Principle(
-      title: 'Focus 10: Körper schläft, Geist wach',
-      body: 'Der erste Gateway-Zustand: tiefe körperliche Entspannung bei '
-          'voll wachem Bewusstsein. Das Tor zu allen weiteren Ebenen.',
+      title: 'Stufe 10: Kopf wach, Körper schläft',
+      body: 'Dein Körper wird schwer und ruhig, dein Kopf bleibt wach. Damit '
+          'beginnt jede tiefere Übung.',
     ),
     Principle(
       title: 'Resonanz',

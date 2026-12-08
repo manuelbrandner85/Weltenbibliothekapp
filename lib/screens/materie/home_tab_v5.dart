@@ -11,6 +11,8 @@ import '../shared/world_saved_screen.dart';
 import '../ursprung/mentor_session_screen.dart';
 import 'kaninchenbau/kaninchenbau_screen.dart';
 import 'tools/osint_tools_hub.dart';
+import 'claim_check_screen.dart';
+import 'world_today_screen.dart';
 
 /// Start page of the world Materie.
 class MaterieHomeTabV5 extends StatefulWidget {
@@ -71,6 +73,18 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
               children: [DailyPathWidget(world: WBWorld.materie)],
             ),
           ),
+        ),
+        WBTodayLink(
+          icon: Icons.public,
+          label: 'Die Welt heute',
+          sub: 'Was gerade auf der Erde passiert',
+          onTap: () => _go(const WorldTodayScreen()),
+        ),
+        WBTodayLink(
+          icon: Icons.fact_check,
+          label: 'Stimmt das?',
+          sub: 'Eine Behauptung prüfen',
+          onTap: () => _go(const ClaimCheckScreen()),
         ),
         WBTodayLink(
           icon: Icons.article_outlined,

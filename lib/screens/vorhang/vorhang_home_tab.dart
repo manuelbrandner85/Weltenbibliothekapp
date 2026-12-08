@@ -10,6 +10,7 @@ import '../shared/world_learn_home.dart';
 import 'tools/koerpersprache_decoder_screen.dart';
 import 'tools/power_tools.dart';
 import 'vorhang_symbol_decoder_screen.dart';
+import 'see_through_screen.dart';
 
 /// Start page of the world Vorhang.
 class VorhangHomeTab extends StatelessWidget {
@@ -51,12 +52,19 @@ class VorhangHomeTab extends StatelessWidget {
           photo: wbToolPhoto('vorhang_werkzeuge'),
           icon: Icons.manage_search_rounded,
           label: 'Werkzeuge',
-          sub: 'Einfluss und Enthüllungen',
+          sub: 'Tricks erkennen, Einfluss prüfen',
           onTap: () => go(
             WBWayList(
               world: WBWorld.vorhang,
               title: 'Werkzeuge',
               ways: (_) => [
+                WBWay(
+                  photo: 'assets/live/scene_zeitdruck.webp',
+                  icon: Icons.quiz,
+                  label: 'Durchschaut?',
+                  sub: 'Tricks aus dem Alltag erkennen',
+                  onTap: () => go(const SeeThroughScreen()),
+                ),
                 WBWay(
                   photo: wbToolPhoto('vorhang_lobby'),
                   icon: Icons.account_balance_outlined,

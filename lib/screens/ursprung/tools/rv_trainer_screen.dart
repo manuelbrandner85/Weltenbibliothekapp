@@ -225,7 +225,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
             ),
             const SizedBox(height: 16),
             const Text(
-              'Statistik & Verlauf',
+              'Dein Verlauf',
               style: TextStyle(
                 color: _cyan,
                 fontSize: 14,
@@ -241,7 +241,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               )
             else if (count == 0)
               WBEmptyText(
-                'Noch keine RV-Sessions. Schliesse einen Durchgang ab, '
+                'Noch keine Übung. Schließ einen Durchgang ab, '
                 'um deine Trefferquote zu verfolgen.',
                 style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.6), height: 1.5),
@@ -249,7 +249,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
             else ...[
               Row(
                 children: [
-                  _statTile('$count', 'Sessions'),
+                  _statTile('$count', 'Übungen'),
                   const SizedBox(width: 10),
                   _statTile('$avg%', 'Ø Trefferquote'),
                   const SizedBox(width: 10),
@@ -373,12 +373,12 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
         title: const Text(
-          'RV Trainer · CRV',
+          'Fernwahrnehmung üben',
           style: TextStyle(color: _cyan, letterSpacing: 0, fontSize: 16),
         ),
         actions: [
           IconButton(
-            tooltip: 'Statistik & Verlauf',
+            tooltip: 'Dein Verlauf',
             icon: const Icon(Icons.insights_rounded, color: _cyan),
             onPressed: _showStats,
           ),
@@ -402,11 +402,10 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
           child: _loading
               ? const WBLoading(world: WBWorld.ursprung)
               : _error != null
-                  ? Center(
-                      child: Text(
-                        _error!,
-                        style: const TextStyle(color: Colors.redAccent),
-                      ),
+                  ? WBErrorState(
+                      world: WBWorld.ursprung,
+                      message: _error!,
+                      onRetry: _loadTarget,
                     )
                   : _buildStage(),
         ),
@@ -436,7 +435,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Target',
+                  'Verstecktes Bild Nummer',
                   style: TextStyle(
                     color: _cyan.withValues(alpha: 0.7),
                     letterSpacing: 0,
@@ -456,8 +455,8 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Blinde Zufalls-ID. Du weißt nichts über das Ziel. '
-                  'Lass die Eindrücke kommen — nicht denken.',
+                  'Hinter der Nummer steckt ein Bild, das du noch nicht siehst. '
+                  'Schreib auf, was dir als Erstes einfällt.',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.6),
                     fontSize: 14,
@@ -479,7 +478,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Controlled Remote Viewing\n6-Stage-Protokoll · Ingo Swann',
+                  'Drei Schritte nach Ingo Swann.\nDann siehst du das Bild.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.7),
@@ -500,7 +499,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               ),
             ),
             child: const Text(
-              'Session starten',
+              'Starten',
               style: TextStyle(fontWeight: FontWeight.w700, letterSpacing: 0),
             ),
           ),
@@ -533,7 +532,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               child: Column(
                 children: [
                   Text(
-                    'Score',
+                    'Treffer',
                     style: TextStyle(
                       color: _cyan.withValues(alpha: 0.7),
                       letterSpacing: 0,
@@ -598,9 +597,9 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               ),
             ),
             const SizedBox(height: 20),
-            _summary('Stufe 1 · Gestalt', _gestaltCtrl.text),
-            _summary('Stufe 2 · Sensorisch', _sensoryCtrl.text),
-            _summary('Stufe 3 · Skizze / Notiz', _sketchCtrl.text),
+            _summary('Schritt 1: Form', _gestaltCtrl.text),
+            _summary('Schritt 2: Sinne', _sensoryCtrl.text),
+            _summary('Schritt 3: Einzelheiten', _sketchCtrl.text),
           ],
         ),
       );
@@ -608,18 +607,18 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
 
     final stageInfo = {
       1: const _StageInfo(
-        'Stufe 1 · Ideogramm + Gestalt',
-        'Erste spontane Eindrücke. Form, Größe, Material — kurze Worte.',
+        'Schritt 1: Form',
+        'Was kommt zuerst? Form, Größe, Material. Kurze Wörter reichen.',
         'z.B. „groß, hart, vertikal, hell"',
       ),
       2: const _StageInfo(
-        'Stufe 2 · Sensorisch',
-        'Farben, Texturen, Temperatur, Geräusche, Gerüche.',
+        'Schritt 2: Sinne',
+        'Farben, Oberfläche, warm oder kalt, Geräusche, Gerüche.',
         'z.B. „warm, beige, sandig, leise, trocken"',
       ),
       3: const _StageInfo(
-        'Stufe 3 · Skizze / Detail',
-        'Beschreibe konkrete Details oder skizziere mit Worten.',
+        'Schritt 3: Einzelheiten',
+        'Beschreib, was du genauer siehst.',
         'z.B. „dreieckige Form, drei in einer Reihe, Wüstenboden"',
       ),
     }[_stage]!;
@@ -691,7 +690,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
             ),
           ),
           child: Text(
-            _stage < 3 ? 'NÄCHSTE STUFE' : 'TARGET ENTHÜLLEN',
+            _stage < 3 ? 'Weiter' : 'Bild zeigen',
             style: const TextStyle(
               fontWeight: FontWeight.w700,
               letterSpacing: 0,

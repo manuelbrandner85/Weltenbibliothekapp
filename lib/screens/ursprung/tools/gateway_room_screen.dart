@@ -28,30 +28,30 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
 
   final List<_FocusLevel> _levels = const [
     _FocusLevel(
-      'Focus 10',
-      'Mind Awake / Body Asleep',
-      'Tiefe körperliche Entspannung bei wachem Geist. Tor zur erweiterten Wahrnehmung.',
+      'Stufe 10',
+      'Kopf wach, Körper schläft',
+      'Dein Körper wird schwer und ruhig, dein Kopf bleibt wach. Gut für den Anfang.',
       4.0,
       Color(0xFF8A2BE2),
     ),
     _FocusLevel(
-      'Focus 12',
-      'Expanded Awareness',
-      'Erweiterung über physische Sinne hinaus. Frequenz-Programmierung wird möglich.',
+      'Stufe 12',
+      'Wach im Kopf, Körper ruht',
+      'Du achtest nur noch nach innen. Bilder und Gedanken dürfen kommen.',
       7.83,
       Color(0xFF00D4AA),
     ),
     _FocusLevel(
-      'Focus 15',
-      'No Time',
-      'Zustand jenseits der Zeit. Zugang zu Vergangenheit und Zukunft.',
+      'Stufe 15',
+      'Zeit vergessen',
+      'So tief entspannt, dass du nicht mehr merkst, wie viel Zeit vergeht.',
       6.0,
       Color(0xFFFFD700),
     ),
     _FocusLevel(
-      'Focus 21',
-      'Other Energy Systems',
-      'Brücke zu nicht-physischen Bewusstseinsdimensionen.',
+      'Stufe 21',
+      'Ganz tiefe Ruhe',
+      'Robert Monroe beschrieb sie als Grenze zu anderen Welten. Erst mit Übung.',
       4.5,
       Color(0xFFFF4081),
     ),
@@ -69,13 +69,13 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
 
   // U4: zeitgesteuerte Anleitungstexte waehrend der Session.
   static const List<_GuidePrompt> _guidePrompts = [
-    _GuidePrompt(0, 'Schliesse die Augen. Atme ruhig und tief.'),
+    _GuidePrompt(0, 'Schließ die Augen. Atme ruhig und tief.'),
     _GuidePrompt(20, 'Spüre, wie dein Körper schwer und entspannt wird.'),
     _GuidePrompt(
         50, 'Lass jeden Gedanken vorbeiziehen, ohne ihn festzuhalten.'),
-    _GuidePrompt(90, 'Richte deine Aufmerksamkeit auf die Frequenz.'),
+    _GuidePrompt(90, 'Achte nur auf den Ton.'),
     _GuidePrompt(140, 'Dein Geist ist wach, dein Körper ruht vollkommen.'),
-    _GuidePrompt(200, 'Öffne dich für die erweiterte Wahrnehmung.'),
+    _GuidePrompt(200, 'Achte darauf, was von selbst kommt.'),
   ];
 
   String _currentPrompt() {
@@ -168,7 +168,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
       SnackBar(
         backgroundColor: _cyan.withValues(alpha: 0.9),
         content: Text(
-          'Gateway-Session abgeschlossen: ${level.name} · $actualMinutes min',
+          'Geschafft: ${level.name}, $actualMinutes Minuten',
         ),
       ),
     );
@@ -195,7 +195,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
         actions: [
           // U2: Session-Verlauf
           IconButton(
-            tooltip: 'Session-Verlauf',
+            tooltip: 'Verlauf',
             icon: const Icon(Icons.history_rounded, color: _cyan),
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(
@@ -286,7 +286,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
               const SizedBox(height: 24),
 
               if (!_isRunning) ...[
-                _sectionLabel('Focus Level'),
+                _sectionLabel('Stufe'),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -396,7 +396,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Geführter Modus',
+                                'Mit Anleitung',
                                 style: TextStyle(
                                   color: _guidedMode ? _cyan : Colors.white70,
                                   fontWeight: FontWeight.w600,
@@ -404,7 +404,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                                 ),
                               ),
                               Text(
-                                'Sanfte Text-Anleitung während der Session',
+                                'Kurze Sätze führen dich durch die Übung',
                                 style: TextStyle(
                                   color: Colors.white.withValues(alpha: 0.45),
                                   fontSize: 14,
@@ -434,7 +434,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                     ),
                   ),
                   child: const Text(
-                    'GATEWAY ÖFFNEN',
+                    'Starten',
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0,
@@ -506,7 +506,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                           color: _cyan,
                         ),
                         label: Text(
-                          _audioOn ? 'Audio AN' : 'Audio AUS',
+                          _audioOn ? 'Ton an' : 'Ton aus',
                           style: const TextStyle(color: _cyan),
                         ),
                         style: OutlinedButton.styleFrom(
@@ -522,7 +522,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                       child: ElevatedButton.icon(
                         onPressed: _stop,
                         icon: const Icon(Icons.stop),
-                        label: const Text('Stop'),
+                        label: const Text('Beenden'),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.redAccent.withValues(
                             alpha: 0.8,
@@ -686,8 +686,8 @@ class _GatewayHistoryScreenState extends State<_GatewayHistoryScreen> {
                                 color: _cyan.withValues(alpha: 0.5), size: 56),
                             const SizedBox(height: 16),
                             WBEmptyText(
-                              'Noch keine Gateway-Sessions.\n'
-                              'Öffne dein erstes Gateway, um den Verlauf zu starten.',
+                              'Noch keine Übung.\n'
+                              'Nach der ersten siehst du sie hier.',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.6),

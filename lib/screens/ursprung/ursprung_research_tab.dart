@@ -152,12 +152,12 @@ const List<UrsprungTopic> _fallbackTopics = [
     summary:
         'Das CIA-Programm zur Erforschung veränderter Bewusstseinszustände.',
     detailMarkdown:
-        'Das Monroe Institute entwickelte in den 1970ern die "Gateway Experience" - ein systematisches Trainingsprogramm zur Erreichung veränderter Bewusstseinszustände durch Hemi-Sync-Audiotechnik.\n\n'
-        '1983 beauftragte die CIA Major Wayne McDonnell mit einer wissenschaftlichen Analyse. Sein 29-seitiger Bericht (declassifiziert 2003) beschreibt das Bewusstsein als "holographische Energiematrix" und die Focus-Levels als reproduzierbare Bewusstseinszustände:\n\n'
-        '- Focus 10 - Körper schläft, Geist wach\n'
-        '- Focus 12 - Erweitertes Bewusstsein\n'
-        '- Focus 15 - Keine Zeit, keine Lokalität\n'
-        '- Focus 21 - Rand zwischen physischer Existenz und anderen Energiesystemen',
+        'Das Monroe Institute entwickelte in den 1970ern die "Gateway Experience" - ein Übungsprogramm, das mit zwei leicht verschiedenen Tönen auf den Ohren in tiefe Ruhe führt.\n\n'
+        '1983 schrieb Major Wayne McDonnell für die US-Armee einen Bericht von 29 Seiten darüber. Seit 2003 ist er frei lesbar. Er beschreibt vier Stufen (im Original "Focus"):\n\n'
+        '- Stufe 10: Kopf wach, Körper schläft\n'
+        '- Stufe 12: Wach im Kopf, Körper ruht\n'
+        '- Stufe 15: Zeit vergessen\n'
+        '- Stufe 21: Ganz tiefe Ruhe, laut Bericht die Grenze zu anderen Welten',
     sourceLabel: 'CIA-Dokument öffnen',
     sourceUrl:
         'https://www.cia.gov/readingroom/document/cia-rdp96-00788r001700210016-5',

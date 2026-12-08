@@ -753,7 +753,7 @@ Das **Kybalion** (1908) ist eine Einführung in die hermetische Philosophie, bas
 - Ägyptische Mysterien-Schulen
 
 ### Moderne Physik
-- Quantenphysik bestätigt Mentalismus (Beobachter-Effekt)
+- Messen verändert kleinste Teilchen. Mit Gedanken hat das nichts zu tun.
 - Stringtheorie = Alles ist Vibration
 - Fraktale = Entsprechungsprinzip
 

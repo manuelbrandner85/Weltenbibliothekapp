@@ -17,6 +17,7 @@ import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_tarot_card.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import 'calculators/tarot_lexicon_screen.dart';
+import 'month_screen.dart';
 import 'spirit_diary_screen.dart';
 
 const _world = WBWorld.energie;
@@ -119,6 +120,15 @@ class _EnergieDayScreenState extends State<EnergieDayScreen> {
             label: 'Dein Tagebuch',
             sub: 'Deine letzten Legungen und Berechnungen',
             onTap: () => _go(const SpiritDiaryScreen()),
+          ),
+        ),
+        WBLinkRow(
+          accent: accent,
+          link: WBTodayLink(
+            icon: Icons.event,
+            label: 'Dein Monat',
+            sub: 'Rückblick aus deinem Tagebuch',
+            onTap: () => _go(const MonthScreen()),
           ),
         ),
       ],

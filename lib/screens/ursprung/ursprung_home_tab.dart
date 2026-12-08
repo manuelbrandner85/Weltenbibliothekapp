@@ -18,6 +18,7 @@ import 'tools/origin_tools.dart';
 import 'tools/reality_architect_screen.dart';
 import 'tools/rv_trainer_screen.dart';
 import 'ursprung_timeline_screen.dart';
+import 'nature_place_screen.dart';
 
 /// Start page of the world Ursprung.
 class UrsprungHomeTab extends StatelessWidget {
@@ -51,6 +52,13 @@ class UrsprungHomeTab extends StatelessWidget {
           label: 'Übungen',
           sub: 'Atem, Klang, Wahrnehmung',
           onTap: () => list('Übungen', [
+            WBWay(
+              photo: 'assets/live/nature_wald.webp',
+              icon: Icons.forest,
+              label: 'Naturorte',
+              sub: 'Wald, Meer, Regen und Bergsee hören',
+              onTap: () => go(const NaturePlacesScreen()),
+            ),
             WBWay(
               photo: wbToolPhoto('ursprung_gateway'),
               icon: Icons.door_sliding_outlined,
