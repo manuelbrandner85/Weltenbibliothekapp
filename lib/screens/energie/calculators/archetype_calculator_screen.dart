@@ -412,6 +412,8 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
           _buildArchetypeCard(
               _activationArchetype!, 'Dein Thema ${DateTime.now().year}',
               isActivation: true),
+          const SizedBox(height: 20),
+          const SoulReadingCard(),
         ],
       ),
     );
