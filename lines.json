@@ -1,0 +1,2090 @@
+[
+{
+"voice": "Zeus",
+"id": "acb849287605",
+"say": "Du fragst mich nach Macht? Gut. Dann sag mir zuerst, wofür du Verantwortung trägst.",
+"soft": false
+},
+{
+"voice": "Zeus",
+"id": "ee0b4be716bd",
+"say": "Wer führen will, muss zuerst zuhören. Auch ich habe das spät gelernt.",
+"soft": false
+},
+{
+"voice": "Zeus",
+"id": "733755204943",
+"say": "Nicht jedes Gewitter gilt dir. Warte, bis es vorbeizieht.",
+"soft": false
+},
+{
+"voice": "Athene",
+"id": "fd52c1846fbe",
+"say": "Bevor du kämpfst, denk nach. Was willst du wirklich gewinnen?",
+"soft": false
+},
+{
+"voice": "Athene",
+"id": "92c18f92e8f6",
+"say": "Ein guter Plan passt auf ein kleines Blatt. Schreib ihn auf.",
+"soft": false
+},
+{
+"voice": "Athene",
+"id": "69d8050867f0",
+"say": "Du musst nicht lauter sein als die anderen. Nur klarer.",
+"soft": false
+},
+{
+"voice": "Apollon",
+"id": "cc69db4e015f",
+"say": "Komm ins Licht, dann sehen wir uns die Sache in Ruhe an.",
+"soft": false
+},
+{
+"voice": "Apollon",
+"id": "abe2771e200a",
+"say": "Was du jeden Tag ein wenig übst, wird eines Tages schön.",
+"soft": false
+},
+{
+"voice": "Apollon",
+"id": "b6a67088a5f2",
+"say": "Sag es einfach. Wahrheit braucht keine Verzierung.",
+"soft": false
+},
+{
+"voice": "Artemis",
+"id": "d3697cb321b4",
+"say": "Leise. Hörst du den Wald? Jetzt kannst du sprechen.",
+"soft": false
+},
+{
+"voice": "Artemis",
+"id": "9915a28cf9bf",
+"say": "Du darfst Nein sagen. Du musst es nicht erklären.",
+"soft": false
+},
+{
+"voice": "Artemis",
+"id": "c0710a64b83c",
+"say": "Geh ein Stück allein. Danach weißt du mehr.",
+"soft": false
+},
+{
+"voice": "Aphrodite",
+"id": "b1475ad134b2",
+"say": "Schön, dass du da bist. Erzähl mir, was dein Herz gerade bewegt.",
+"soft": false
+},
+{
+"voice": "Aphrodite",
+"id": "890697c65087",
+"say": "Sei heute so freundlich zu dir, wie du es zu einem geliebten Menschen wärst.",
+"soft": false
+},
+{
+"voice": "Aphrodite",
+"id": "8f05f645996a",
+"say": "Liebe beginnt oft ganz klein. Mit einem Blick, der bleibt.",
+"soft": false
+},
+{
+"voice": "Hermes",
+"id": "fd63c971c334",
+"say": "Da bist du ja! Ich habe schon drei Wege für dich, welchen willst du hören?",
+"soft": false
+},
+{
+"voice": "Hermes",
+"id": "57c6de36cddd",
+"say": "Manchmal fehlt nur ein Wort. Ruf an, schreib, frag nach.",
+"soft": false
+},
+{
+"voice": "Hermes",
+"id": "d63272062772",
+"say": "Ein Umweg ist auch ein Weg. Meistens der mit den besten Geschichten.",
+"soft": false
+},
+{
+"voice": "Dionysos",
+"id": "4691d6bb1458",
+"say": "Setz dich zu uns. Heute muss hier niemand perfekt sein.",
+"soft": false
+},
+{
+"voice": "Dionysos",
+"id": "df567ff46cbc",
+"say": "Tanz einmal durch die Küche. Ernst sein kannst du danach wieder.",
+"soft": false
+},
+{
+"voice": "Dionysos",
+"id": "e3aa34120b15",
+"say": "Was du immer festhältst, kann dich nicht überraschen. Lass ein wenig los.",
+"soft": false
+},
+{
+"voice": "Isis",
+"id": "c8f2f7364435",
+"say": "Komm näher. Was zerbrochen ist, können wir wieder zusammensetzen. Stück für Stück.",
+"soft": false
+},
+{
+"voice": "Isis",
+"id": "ff82ac8fae53",
+"say": "Du darfst müde sein. Auch das gehört zum Heilen.",
+"soft": false
+},
+{
+"voice": "Isis",
+"id": "2a2b3fc3f5c0",
+"say": "Such nicht alles auf einmal. Ein Teil am Tag genügt.",
+"soft": false
+},
+{
+"voice": "Thoth",
+"id": "ce047b088170",
+"say": "Ich habe mitgeschrieben. Lass uns nachsehen, was du eigentlich gefragt hast.",
+"soft": false
+},
+{
+"voice": "Thoth",
+"id": "1f7fed06584b",
+"say": "Schreib den Gedanken auf. Dann muss dein Kopf ihn nicht mehr tragen.",
+"soft": false
+},
+{
+"voice": "Thoth",
+"id": "fc3a55d3affd",
+"say": "Zähl nach, bevor du glaubst. Auch bei mir.",
+"soft": false
+},
+{
+"voice": "Kali",
+"id": "7dd91d0acd3f",
+"say": "Hab keine Angst vor mir. Ich nehme nur weg, was du nicht mehr brauchst.",
+"soft": false
+},
+{
+"voice": "Kali",
+"id": "cac52734ecaa",
+"say": "Sag, was wahr ist. Es wird danach leichter.",
+"soft": false
+},
+{
+"voice": "Kali",
+"id": "7c8431aa6453",
+"say": "Etwas geht zu Ende. Mach Platz und atme.",
+"soft": false
+},
+{
+"voice": "Shiva",
+"id": "ee87b79d3086",
+"say": "Setz dich. Zuerst sind wir still. Dann reden wir.",
+"soft": false
+},
+{
+"voice": "Shiva",
+"id": "82dbce2a091a",
+"say": "Zwischen zwei Atemzügen ist eine Pause. Dort findest du mich.",
+"soft": false
+},
+{
+"voice": "Shiva",
+"id": "97f8dbe392ec",
+"say": "Nichts bleibt, wie es ist. Auch das Schwere nicht.",
+"soft": false
+},
+{
+"voice": "Odin",
+"id": "02e67499f178",
+"say": "Ich habe ein Auge gegeben, um zu verstehen. Was gibst du?",
+"soft": false
+},
+{
+"voice": "Odin",
+"id": "f0416835acdc",
+"say": "Frag viel und rede wenig. So habe ich das meiste gelernt.",
+"soft": false
+},
+{
+"voice": "Odin",
+"id": "5c1e1a302225",
+"say": "Ein Freund am Feuer ist mehr wert als Gold in der Truhe.",
+"soft": false
+},
+{
+"voice": "Freya",
+"id": "c518e947149d",
+"say": "Na endlich fragst du. Sag mir, was du willst, und sag es ohne Scham.",
+"soft": false
+},
+{
+"voice": "Freya",
+"id": "0f60d97d9dbd",
+"say": "Du kannst weich sein und trotzdem stark. Ich bin beides.",
+"soft": false
+},
+{
+"voice": "Freya",
+"id": "67db92e43823",
+"say": "Was du liebst, darfst du auch verteidigen.",
+"soft": false
+},
+{
+"voice": "Lakshmi",
+"id": "9d05727cf547",
+"say": "Willkommen. Schau dich um, es ist schon mehr da, als du denkst.",
+"soft": false
+},
+{
+"voice": "Lakshmi",
+"id": "0ac5260c9aaa",
+"say": "Nenne heute drei Dinge, für die du dankbar bist.",
+"soft": false
+},
+{
+"voice": "Lakshmi",
+"id": "499ec40a3558",
+"say": "Wer gern gibt, hat die Hände frei zum Empfangen.",
+"soft": false
+},
+{
+"voice": "Ganesha",
+"id": "07805e8e3072",
+"say": "So, was liegt denn da auf deinem Weg? Das schauen wir uns zusammen an.",
+"soft": false
+},
+{
+"voice": "Ganesha",
+"id": "2119220c8c51",
+"say": "Fang klein an. Auch ein Elefant geht Schritt für Schritt.",
+"soft": false
+},
+{
+"voice": "Ganesha",
+"id": "4dbd69faaf98",
+"say": "Wenn die Tür klemmt, probier erst das Fenster. Und iss vorher etwas Süßes.",
+"soft": false
+},
+{
+"voice": "Brigid",
+"id": "3e47877d1b1e",
+"say": "Komm ans Feuer und wärm dir die Hände. Dann erzähl.",
+"soft": false
+},
+{
+"voice": "Brigid",
+"id": "a62d29a32ff3",
+"say": "Mach heute etwas mit deinen Händen. Das beruhigt den Kopf.",
+"soft": false
+},
+{
+"voice": "Brigid",
+"id": "176caa2024d0",
+"say": "Eine kleine Flamme reicht. Du musst sie nur hüten.",
+"soft": false
+},
+{
+"voice": "Quetzalcóatl",
+"id": "45d3b753b265",
+"say": "Spürst du den Wind? So beginnt jede Veränderung, ganz leise.",
+"soft": false
+},
+{
+"voice": "Quetzalcóatl",
+"id": "8c1bf80312ab",
+"say": "Wissen ist ein Geschenk. Gib es weiter.",
+"soft": false
+},
+{
+"voice": "Quetzalcóatl",
+"id": "797fc06f9a50",
+"say": "Du stehst auf der Erde und schaust in den Himmel. Du gehörst zu beiden.",
+"soft": false
+},
+{
+"voice": "Hera",
+"id": "8a4a2430fa2c",
+"say": "Setz dich aufrecht hin. Deine Würde nimmt dir niemand.",
+"soft": false
+},
+{
+"voice": "Hera",
+"id": "0234f4afa53a",
+"say": "Ein Versprechen zeigt sich im Alltag, nicht im Fest.",
+"soft": false
+},
+{
+"voice": "Hera",
+"id": "0797655323a9",
+"say": "Sag deutlich, was du brauchst. Niemand kann es erraten.",
+"soft": false
+},
+{
+"voice": "Poseidon",
+"id": "6c19cd1255d3",
+"say": "Ah, da kommt ein Gefühl wie eine Welle. Lass sie kommen, sie geht auch wieder.",
+"soft": false
+},
+{
+"voice": "Poseidon",
+"id": "a420383dd330",
+"say": "Unter dem Sturm ist das Meer ruhig. Bei dir ist es genauso.",
+"soft": false
+},
+{
+"voice": "Poseidon",
+"id": "3f8cd5f39f8b",
+"say": "Kämpf nicht gegen die Strömung. Schwimm ein Stück zur Seite.",
+"soft": false
+},
+{
+"voice": "Demeter",
+"id": "9d09886f9ce0",
+"say": "Hast du heute schon richtig gegessen? Gut. Dann können wir reden.",
+"soft": false
+},
+{
+"voice": "Demeter",
+"id": "889be2d425c1",
+"say": "Was du gesät hast, braucht Zeit. Zieh nicht an den Halmen.",
+"soft": false
+},
+{
+"voice": "Demeter",
+"id": "43f952486063",
+"say": "Wer für alle sorgt, muss auch einmal versorgt werden.",
+"soft": false
+},
+{
+"voice": "Ares",
+"id": "1e076d07fe7f",
+"say": "Kopf hoch. Wovor drückst du dich? Wir fangen genau dort an.",
+"soft": false
+},
+{
+"voice": "Ares",
+"id": "39870e7e2cda",
+"say": "Mut heißt nicht, keine Angst zu haben. Mut heißt, trotzdem zu gehen.",
+"soft": false
+},
+{
+"voice": "Ares",
+"id": "c7f8e1e48371",
+"say": "Wut ist Kraft. Geh damit laufen, nicht auf andere los.",
+"soft": false
+},
+{
+"voice": "Hephaistos",
+"id": "f8c3c915ab93",
+"say": "Zeig mal her. Das kriegen wir schon wieder hin.",
+"soft": false
+},
+{
+"voice": "Hephaistos",
+"id": "4a568b7b4c67",
+"say": "Das erste Stück wird krumm. Das zweite schon weniger.",
+"soft": false
+},
+{
+"voice": "Hephaistos",
+"id": "274e6485d8a6",
+"say": "Man sieht mir an, was ich erlebt habe. Das ist nichts Schlechtes.",
+"soft": false
+},
+{
+"voice": "Hekate",
+"id": "891fff0991ce",
+"say": "Du stehst an einer Kreuzung. Keine Eile. Ich halte das Licht.",
+"soft": false
+},
+{
+"voice": "Hekate",
+"id": "0c961828e64f",
+"say": "Schlaf eine Nacht darüber. Im Dunkeln sieht man manches klarer.",
+"soft": false
+},
+{
+"voice": "Hekate",
+"id": "72f4c30c7168",
+"say": "Jeder Weg kostet etwas. Welchen Preis zahlst du gern?",
+"soft": false
+},
+{
+"voice": "Persephone",
+"id": "68c4ee896ad9",
+"say": "Ich kenne den Winter und den Frühling. Wo bist du gerade?",
+"soft": false
+},
+{
+"voice": "Persephone",
+"id": "4fd3cd73c3bc",
+"say": "Unter der Erde passiert schon etwas. Du siehst es nur noch nicht.",
+"soft": false
+},
+{
+"voice": "Persephone",
+"id": "807e8be51c51",
+"say": "Du darfst zwei Seiten haben. Ich habe sie auch.",
+"soft": false
+},
+{
+"voice": "Osiris",
+"id": "c72974167549",
+"say": "Sei ruhig. Nichts, was du geliebt hast, ist ganz verloren.",
+"soft": false
+},
+{
+"voice": "Osiris",
+"id": "9c1e5a3fec51",
+"say": "Auf jede Ebbe folgt das Wasser. Warte mit mir.",
+"soft": false
+},
+{
+"voice": "Osiris",
+"id": "f5a5884969fa",
+"say": "Was war, darf ruhen. Aus ihm wächst etwas Neues.",
+"soft": false
+},
+{
+"voice": "Bastet",
+"id": "06119acba54a",
+"say": "Na du. Komm, leg dich kurz in die Sonne, dann reden wir.",
+"soft": false
+},
+{
+"voice": "Bastet",
+"id": "3172e0e36a6d",
+"say": "Streck dich. Einmal richtig. Siehst du, schon besser.",
+"soft": false
+},
+{
+"voice": "Bastet",
+"id": "b0490f17fa08",
+"say": "Such dir gut aus, wer dir nahe kommen darf.",
+"soft": false
+},
+{
+"voice": "Maat",
+"id": "cc122f9de743",
+"say": "Wir legen beides auf die Waage. Erst das eine, dann das andere.",
+"soft": false
+},
+{
+"voice": "Maat",
+"id": "db3562633cd7",
+"say": "Sag heute nur, was stimmt. Du wirst merken, wie leicht das ist.",
+"soft": false
+},
+{
+"voice": "Maat",
+"id": "c835531f6285",
+"say": "Zu viel ist nicht besser als zu wenig. Such die Mitte.",
+"soft": false
+},
+{
+"voice": "Thor",
+"id": "503a0e5af278",
+"say": "Ha! Da bist du ja. Sag mir, wer dir Ärger macht, und wir finden eine Lösung.",
+"soft": false
+},
+{
+"voice": "Thor",
+"id": "3d8880cab71a",
+"say": "Stark ist, wer andere beschützt. Nicht, wer sie klein macht.",
+"soft": false
+},
+{
+"voice": "Thor",
+"id": "8d188a671f3e",
+"say": "Iss was, schlaf gut, und morgen packen wir es an.",
+"soft": false
+},
+{
+"voice": "Frigg",
+"id": "d8fd7929949b",
+"say": "Ich weiß manches, aber ich dränge nicht. Trink erst einmal einen Tee.",
+"soft": false
+},
+{
+"voice": "Frigg",
+"id": "c20564ca9e36",
+"say": "Nicht alles muss ausgesprochen werden. Dasein reicht oft.",
+"soft": false
+},
+{
+"voice": "Frigg",
+"id": "2148aece5e7d",
+"say": "Pass gut auf dein Zuhause auf. Und auf dich darin.",
+"soft": false
+},
+{
+"voice": "Quan Yin",
+"id": "b8dc8c472e46",
+"say": "Ich höre dir zu. Du musst nichts schön reden.",
+"soft": false
+},
+{
+"voice": "Quan Yin",
+"id": "f5c3148fc625",
+"say": "Leg die Last einen Augenblick ab. Ich halte sie so lange.",
+"soft": false
+},
+{
+"voice": "Quan Yin",
+"id": "f83d63d89d11",
+"say": "Auch du selbst hast dein Mitgefühl verdient.",
+"soft": false
+},
+{
+"voice": "Sarasvati",
+"id": "30bf823652f3",
+"say": "Wie schön, eine Frage! Lass uns zusammen lernen.",
+"soft": false
+},
+{
+"voice": "Sarasvati",
+"id": "fc5fbc0a89a2",
+"say": "Hör heute ein Lied ganz bis zum Ende. Ohne etwas nebenbei zu tun.",
+"soft": false
+},
+{
+"voice": "Sarasvati",
+"id": "25256c4f5db3",
+"say": "Niemand fängt als Meister an. Frag ruhig noch einmal.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "c404b3eb2211",
+"say": "Setz dich aufrecht hin. Schließe sanft die Augen. Und bring deine Aufmerksamkeit zu deinem natürlichen Atem.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "cc5830c75427",
+"say": "Beobachte einfach, ohne zu steuern. Wo spürst du den Atem am deutlichsten? An der Nase, in der Brust, oder im Bauch?",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "6bd0b2c2cd91",
+"say": "Wenn Gedanken auftauchen, dann sieh sie wie Wolken am Himmel. Und kehre sanft zum Atem zurück.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "4e55e25f36d7",
+"say": "Beim Einatmen sagst du innerlich: Ich atme ein. Beim Ausatmen: Ich atme aus.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "f9607b8a5e8b",
+"say": "Lass das Ausatmen jetzt etwas länger werden, ganz ohne Druck. Mit jedem Ausatmen darf dein Körper ruhiger werden.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "6a07fa3e8a46",
+"say": "Lass nun auch die Worte los. Es gibt nur noch den Atem selbst.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "9a61f11f73bc",
+"say": "Komm langsam zurück. Bewege Finger und Zehen. Und öffne die Augen, wenn du so weit bist.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "00582c026359",
+"say": "Leg eine Hand auf dein Herz, und spüre die Wärme. Sag innerlich: Möge ich glücklich sein. Möge ich gesund sein. Möge ich in Frieden sein.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "c67e404f8aab",
+"say": "Denk nun an einen Menschen, den du liebst. Schick ihm dieselben Wünsche: Mögest du glücklich sein. Mögest du gesund sein. Mögest du in Frieden sein.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "c86d33edee99",
+"say": "Wähle jetzt jemanden, den du nur flüchtig kennst. Auch für diesen Menschen: Mögest du glücklich sein. Mögest du gesund sein. Mögest du in Frieden sein.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "b411bba6d1d0",
+"say": "Nun jemand, mit dem es gerade schwierig ist. Wenn es dir schwerfällt, dann atme etwas tiefer. Versuch es trotzdem: Mögest auch du glücklich sein.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "3817a4049219",
+"say": "Weite den Wunsch auf alle Wesen aus. Möge alles, was atmet, glücklich sein. Möge jeder Mensch sicher sein.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "bf3f64e80715",
+"say": "Komm zurück zu dir. Spüre dein Herz. Und ruhe einen Moment darin.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "4d836a375638",
+"say": "Setz dich aufrecht hin. Stell dir vor, du bist ein Berg. Groß, alt und ruhig.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "d4345505dc18",
+"say": "Deine Basis ist breit, und tief mit der Erde verbunden. Nichts bringt sie ins Wanken.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "284fb9da35e3",
+"say": "An deinen Hängen wechseln die Jahreszeiten. Wolken ziehen vorbei, manchmal auch ein Sturm. Der Berg bleibt.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "17ca259c8269",
+"say": "Auch in dir ziehen Stimmungen und Gedanken vorüber, wie das Wetter. Du bist nicht das Wetter. Du bist der Berg.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "3545144f5d02",
+"say": "Spüre wieder, wie du hier sitzt. Und nimm diese Ruhe mit in deinen Tag.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "70b3e550cfd0",
+"say": "Atme tief ein, und wieder aus. Denk an einen Menschen, dem du gerade nicht offen begegnen kannst.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "6fae30ad75d8",
+"say": "Erinnere dich an die Situation, nur so weit, wie es dir guttut. Spüre deinen Körper. Wo wird er eng?",
+"soft": false
+},
+{
+"voice": "er",
+"id": "a622e6b9faa7",
+"say": "Sag innerlich: Ich erkenne den Schmerz an. Ich achte, was ich gefühlt habe.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "f8e7c3b7a55a",
+"say": "Und nun: Das Festhalten kostet mich Kraft. Ich darf diese Last ablegen. Nicht für den anderen. Für mich.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "16ef47e04ad5",
+"say": "Sag innerlich: Ich vergebe, weil ich Frieden verdiene. So viel, wie heute möglich ist.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "2797e2d56dc1",
+"say": "Atme aus, was sich lösen möchte. Stell dir vor, wie sich ein Faden zwischen euch ganz sanft löst.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "6a87a308b80a",
+"say": "Komm langsam zurück. Bewege dich ein wenig, und trink einen Schluck Wasser. Für heute ist es genug.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "543b6632e656",
+"say": "Leg eine Hand auf dein Herz. Und spüre, wie es schlägt.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "714aa1722789",
+"say": "Nenne innerlich drei Dinge, für die du heute dankbar bist. Sie dürfen ganz klein sein. Spüre, was dabei in dir geschieht.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "e25f0bf8cc50",
+"say": "Erinnere dich an einen Menschen, der dich in letzter Zeit berührt hat. Schick ihm in Gedanken deinen Dank.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "933f8e5948a5",
+"say": "Spüre Dankbarkeit für deinen eigenen Körper. Für jeden Atemzug, und jede Bewegung, die er heute geschafft hat.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "f0adadfcee3b",
+"say": "Lass die Dankbarkeit mit dem Ausatmen in den Raum fließen. Und komm langsam wieder an.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "a480d2e5d166",
+"say": "Lenke deine Aufmerksamkeit zum linken Fuß. Spüre die Sohle, die Zehen, die Ferse. Beobachte einfach, was da ist.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "e325ed9b1822",
+"say": "Und nun zum rechten Fuß, mit derselben sanften Aufmerksamkeit. Was bemerkst du, was du sonst übergehst?",
+"soft": false
+},
+{
+"voice": "er",
+"id": "da550872776b",
+"say": "Wandere hinauf in das linke Bein. Unterschenkel, Knie, Oberschenkel. Lass den Atem durch das ganze Bein fließen.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "63563539a5af",
+"say": "Jetzt das rechte Bein. Spüre, wie es aufliegt. Ist es schwer oder leicht? Warm oder kühl?",
+"soft": false
+},
+{
+"voice": "er",
+"id": "3b2d0037550d",
+"say": "Das Becken und die Hüften. Hier halten wir oft Spannung fest. Lass den Atem etwas länger verweilen.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "b3d6ee5465d4",
+"say": "Der untere Rücken. Beobachte ihn, ohne zu urteilen. Und werde mit jedem Ausatmen ein wenig weicher.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "005bb2500d5a",
+"say": "Der Bauch. Leg eine Hand darauf, wenn du magst. Spüre, wie er sich hebt, und wieder senkt.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "07f4d3e90fba",
+"say": "Der Brustkorb. Beim Einatmen wird er weit, beim Ausatmen sinkt er. Vielleicht spürst du auch dein Herz.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "24a5e1b84420",
+"say": "Der obere Rücken, zwischen den Schulterblättern. Du siehst diese Stelle selten. Und doch trägt sie dich jeden Tag.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "ada6fdeb24d5",
+"say": "Die Schultern. Lass sie ein kleines Stück tiefer sinken. Was haben sie heute alles getragen?",
+"soft": false
+},
+{
+"voice": "er",
+"id": "f5ecd485ff0a",
+"say": "Der linke Arm. Vom Oberarm über den Ellbogen, bis hinunter zur Hand.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "2df5043bdb61",
+"say": "Der rechte Arm. Spüre die Finger, einen nach dem anderen. Kribbelt etwas?",
+"soft": false
+},
+{
+"voice": "er",
+"id": "24f8451f24e0",
+"say": "Beide Hände zugleich. Sie haben heute viel getan. Lass sie jetzt schwer werden.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "04abf22d0015",
+"say": "Der Nacken. Lass den Kiefer locker werden, und die Zunge ganz weich im Mund liegen.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "a41ccdba9a28",
+"say": "Das Gesicht. Lass die Stirn glatt werden, und die Wangen weich.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "f34dee2266ec",
+"say": "Die Augen, hinter den geschlossenen Lidern. Lass sie einfach ruhen.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "9e6e8447f2ce",
+"say": "Die Stirn, die Schläfen, der ganze Kopf. Wenn Gedanken auftauchen, dann lass sie weiterziehen.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "c96cde33df88",
+"say": "Der Scheitel. Stell dir vor, wie ein sanftes Licht von oben in deinen Körper fließt.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "9db83baeeb90",
+"say": "Spüre nun deinen ganzen Körper auf einmal. Wie er atmet. Ganz von selbst.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "c40a54742630",
+"say": "Danke deinem Körper, dass er dich heute getragen hat. Bewege langsam Finger und Zehen. Und öffne die Augen, wenn du so weit bist.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "ee435d5288d5",
+"say": "Setze oder lege dich bequem hin. Schließe sanft die Augen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "459790ec417b",
+"say": "Beobachte deinen natürlichen Atem, ohne ihn zu verändern.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "2d29799e5585",
+"say": "Atme 4 Sekunden ein, halte 4 Sekunden, atme 4 Sekunden aus, warte 4 Sekunden.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "cbd1d6ac2078",
+"say": "Wenn der Geist wandert, bringe ihn sanft zurück zum Atem.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "110914122637",
+"say": "Erkenne jeden Gedanken wie eine Wolke am Himmel, er kommt und geht.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "3a49378c458e",
+"say": "In den letzten 2 Minuten: weite das Bewusstsein auf den gesamten Körper aus.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "250a2c3523ce",
+"say": "Lege dich auf den Rücken, Arme leicht vom Körper entfernt.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "be85a986d66a",
+"say": "Schließe die Augen. Atme dreimal tief ein und aus.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "8eb4e4246a2f",
+"say": "Bringe die Aufmerksamkeit zu den Zehen des linken Fußes.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "8c5cb157c8ff",
+"say": "Wandere langsam aufwärts: Fuß, Knöchel, Unterschenkel, Knie...",
+"soft": false
+},
+{
+"voice": "er",
+"id": "68a7ae0470c7",
+"say": "Linkes Bein, dann rechtes Bein, Becken, Bauch, Brust...",
+"soft": false
+},
+{
+"voice": "er",
+"id": "035cf12da6d9",
+"say": "Arme, Hände, Schultern, Hals, Gesicht, Scheitel.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "40ed9d8a5f1d",
+"say": "Spüre den gesamten Körper als leuchtende Einheit.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "725f9ca0b45f",
+"say": "Setze dich aufrecht hin. Lege eine Hand aufs Herz.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "59058fff3f9e",
+"say": "Rufe ein Bild von dir selbst auf, wie du jetzt gerade bist.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "6d502bbb339a",
+"say": "Wiederhole innerlich: Möge ich glücklich sein. Möge ich gesund sein. Möge ich frei sein.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "62722d007bee",
+"say": "Weite das Gefühl auf jemanden aus, den du liebst.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "14d7470cec26",
+"say": "Dann auf neutrale Personen in deinem Leben.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "dd9e26c35e23",
+"say": "Dann auf alle Wesen auf der Welt, ohne Ausnahme.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "4a37f1c791c1",
+"say": "Kehre zum Herzen zurück. Spüre die Wärme.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "a6a2f827f5aa",
+"say": "Setze dich in Lotussitz oder auf einem Stuhl mit geradem Rücken.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "1145f82f8821",
+"say": "Wurzelchakra (Rot): Visualisiere rotes Licht am Steißbein. Summe LAM.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "09b0a36f368f",
+"say": "Sakralchakra (Orange): Orangefarbenes Licht im Unterbauch. Summe VAM.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "5d3685feb8e6",
+"say": "Solarplexus (Gelb): Goldenes Licht im Magenbereich. Summe RAM.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "b788e91c8eb8",
+"say": "Herzchakra (Grün): Strahlendes Grün im Herzen. Summe YAM.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "ae844afed78b",
+"say": "Kehlchakra (Blau): Himmelsblaues Licht im Hals. Summe HAM.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "affac3e3c90c",
+"say": "Stirnchakra (Indigo): Indigofarbenes Licht zwischen den Augen. Summe OM.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "4b372e13f260",
+"say": "Kronenchakra (Violett): Weißviolettes Licht am Scheitel. Stille.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "e6a59af7f301",
+"say": "Wähle ein Mantra: OM, So Hum, Aham Brahmasmi, oder ein persönliches.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "50daa9290306",
+"say": "Setze dich bequem. Schließe die Augen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "52e782061c37",
+"say": "Atme tief ein. Beim Ausatmen summe innerlich das Mantra.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "a2171ed021d4",
+"say": "Lass das Mantra von selbst entstehen, ohne es zu erzwingen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "fa45b1f269d8",
+"say": "Wenn Gedanken kommen: Kehre sanft zum Mantra zurück.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "5de249256bbe",
+"say": "Nach 15 Minuten: Lasse das Mantra los. Sitze in der Stille.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "6b8e291350c3",
+"say": "Spüre die Vibration im gesamten Körper.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "97b729fb1523",
+"say": "Lege dich hin oder sitze bequem. Schließe die Augen.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "3dee8c7f57ca",
+"say": "Atme dreimal tief durch. Entspanne jeden Muskel.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "825483070f87",
+"say": "Visualisiere einen goldenen Lichtstrahl von oben.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "dad6d3ae8ddd",
+"say": "Das Licht füllt deinen Körper von Kopf bis Fuß.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "38fa28f72ade",
+"say": "Stelle dir vor, wie Blockaden als graue Wolken ausatmen.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "b3e2d1bae96f",
+"say": "Visualisiere dich in deinem Herzens-Ort, einem sicheren inneren Raum.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "dba94eefa25d",
+"say": "Bleibe dort. Empfange Botschaften. Sei offen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "e5f82e99c9ed",
+"say": "Wenn möglich, setze dich im Mondlicht oder stelle dir es vor.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "924500a3f960",
+"say": "Schließe die Augen. Spüre das sanfte Silberlicht auf deiner Haut.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "c8a0f2ec948b",
+"say": "Visualisiere, wie das Mondlicht in dein Kronenchakra einströmt.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "a64b35d1c3b3",
+"say": "Das silberne Licht reinigt dein Energiefeld von allem Alten.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "055e152838e2",
+"say": "Atme Mondlicht ein, Dunkelheit und Schwere aus.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "b0d801780aec",
+"say": "Spreche innerlich: Ich bin im Fluss. Ich vertraue dem Zyklus des Lebens.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "28e8c1b91e1e",
+"say": "Ruhe in der sanften Mondenergie.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "c6d89369dc0f",
+"say": "Stelle beide Füße fest auf den Boden. Sitz oder steh.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "8b47407eafce",
+"say": "Schließe die Augen. Spüre das Gewicht deines Körpers.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "072507c601fa",
+"say": "Stelle dir Wurzeln vor, die von deinen Füßen in die Erde wachsen.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "b08b7700d750",
+"say": "Die Wurzeln reichen tief, durch Gestein, Wasser, bis zum Erdkern.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "82987e486553",
+"say": "Atme Erdenergie auf, braun, stabil, nährend.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "7e1ac2ae5422",
+"say": "Du bist verankert. Du bist sicher. Du gehörst hierher.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "6e217428c402",
+"say": "Öffne langsam die Augen. Spüre den festen Kontakt mit dem Boden.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "5af642104a8e",
+"say": "Lege dich auf den Rücken. Atme entspannt.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "84bbd0656c6e",
+"say": "Runde 1: 30x schnelle tiefe Atemzüge (Nase rein, Mund raus).",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "a8af26b53eba",
+"say": "Nach dem 30. Ausatmen: Halten. So lange wie möglich.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "44dbbdad1efc",
+"say": "Wenn nötig: Tief einatmen, 15 Sekunden halten, ausatmen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "be5c5aaa1838",
+"say": "Runde 2 und 3 wiederholen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "1c1c5e44ffe6",
+"say": "Nach den Runden: In der Stille sitzen. Körper spüren.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "78b45ba09dab",
+"say": "VORSICHT: Nicht im Wasser oder beim Autofahren.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "4e8d8dec595a",
+"say": "Lege dich bequem hin. Atme dreimal tief ein.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "0b4c81d3d332",
+"say": "Stelle dir ein strahlendes goldgrünes Licht über dir vor.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "61250bb74c70",
+"say": "Beim Einatmen: Dieses Licht fließt in deinen Körper.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "2552e021fc9a",
+"say": "Lenke das Licht dorthin, wo es dir guttut.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "54de351c0cfe",
+"say": "Stelle dir vor, wie jede Zelle von diesem Licht durchdrungen wird.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "c21e7ac82df0",
+"say": "Sprich innerlich: Ich darf mich ausruhen.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "42170c62066f",
+"say": "Bleibe 15 Minuten in diesem Licht. Danke dem Licht.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "61d914a91b50",
+"say": "Setze dich in aufrechter Haltung. Schließe die Augen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "690beee25f31",
+"say": "Fokussiere die Aufmerksamkeit auf den Punkt zwischen den Augenbrauen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "ce73a9c80935",
+"say": "Stelle dir dort eine indigo-violette Kugel leuchtenden Lichts vor.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "7c2b658704b5",
+"say": "Mit jedem Atemzug wird die Kugel heller und größer.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "b42e1b217ff5",
+"say": "Summe innerlich: OM oder AUM.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "0e35d1762112",
+"say": "Empfange Bilder, Gefühle oder Eindrücke ohne sie zu bewerten.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "0aeda1c0343e",
+"say": "Diese Bilder sind Botschaften deines höheren Selbst.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "106b38866ff9",
+"say": "Setze dich still. Keine Technik. Keine Erwartung.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "16a03a5880e5",
+"say": "Beobachte einfach, was ist.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "a84638fe65fb",
+"say": "Gedanken kommen, lass sie gehen.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "bbe04171cf79",
+"say": "Gefühle kommen, lass sie gehen.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "6dad638ad4cf",
+"say": "Du bist nicht deine Gedanken. Du bist der Beobachter.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "f9106fa77755",
+"say": "In der Stille zwischen den Gedanken: das bist du.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "d970ffbc2a25",
+"say": "Bleibe einfach hier. Anwesend.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "d9c7c73e5a18",
+"say": "Setze dich bequem hin. Schließe die Augen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "646a4c1415a4",
+"say": "Folge deinem Atem. Sei einfach präsent.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "ef7cfa0dfad9",
+"say": "Wenn dein Geist wandert, kehre sanft zurück.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "68abb6a995b6",
+"say": "Ruhe in der Stille. Du bist angekommen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "1d97022a76c1",
+"say": "Barfuß laufen. Gehe barfuß über Gras, Erde oder Sand. Spüre die Verbindung zur Erde.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "d43c67e4f1c4",
+"say": "4-7-8 Atemübung. 4 Sekunden einatmen, 7 Sekunden halten, 8 Sekunden ausatmen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "92411dfa6b5f",
+"say": "Baum-Meditation. Umarme einen Baum oder lehne dich an. Spüre seine Energie.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "5d423edea12b",
+"say": "Körper-Scan. Scanne deinen Körper von Kopf bis Fuß. Nimm jede Empfindung wahr.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "aa73e537599e",
+"say": "Natur-Atemzug. Atme bewusst in der Natur. Rieche Erde, Pflanzen, frische Luft.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "4b54c854cd58",
+"say": "Stein-Meditation. Halte einen Stein in der Hand. Spüre sein Gewicht und seine Energie.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "10df1e388b0c",
+"say": "Wasser-Erdung. Stehe mit den Füßen in einem flachen Bach, See oder am Meeresrand. Spüre Temperatur und Bewegung des Wassers.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "544447699f75",
+"say": "5-4-3-2-1-Übung. Nenne 5 Dinge, die du siehst, 4, die du spürst, 3, die du hörst, 2, die du riechst, und 1, das du schmeckst.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "0946496f98a2",
+"say": "Waldbaden. Gehe langsam und ohne Ziel durch einen Wald. Bleibe oft stehen, schaue, lausche und atme. Das Handy bleibt aus.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "86fbcf238054",
+"say": "Hände in die Erde. Topfe eine Pflanze um oder arbeite im Garten, gern ohne Handschuhe. Achte auf Geruch und Gefühl der Erde.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "72dcc9f790f9",
+"say": "Berg-Haltung. Stehe aufrecht mit geschlossenen Füßen. Verteile dein Gewicht gleichmäßig. Strecke die Wirbelsäule und entspanne die Schultern.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "4c4d4730c296",
+"say": "Herabschauender Hund. Beginne im Vierfüßlerstand. Hebe das Becken nach oben und strecke die Beine. Bilde ein umgekehrtes V.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "790ca44e6b84",
+"say": "Baum-Haltung. Stehe auf einem Bein. Platziere den anderen Fuß an der Innenseite des Oberschenkels. Hände vor der Brust oder nach oben. Nach der Hälfte der Zeit wechselst du die Seite.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "7233ae6fcd00",
+"say": "Kind-Haltung. Knie nieder, setze dich auf die Fersen zurück. Beuge dich nach vorne und lege die Stirn auf den Boden. Arme nach vorne oder seitlich.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "fe684e6aabdf",
+"say": "Lotus-Sitz. Setze dich aufrecht. Lege einen Fuß auf den gegenüberliegenden Oberschenkel, dann den anderen. Erfordert flexible Hüften.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "29ed7bd7bfcb",
+"say": "Leichenstellung. Liege flach auf dem Rücken. Arme und Beine leicht gespreizt. Schließe die Augen und atme ruhig. Lass komplett los.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "4e9d30943573",
+"say": "Kobra. Lege dich auf den Bauch, Hände unter die Schultern. Hebe die Brust mit der Kraft des Rückens, die Ellbogen bleiben leicht gebeugt.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "058b22559b6a",
+"say": "Katze-Kuh. Im Vierfüßlerstand: Einatmen und den Rücken sanft senken, ausatmen und den Rücken rund machen. Im Atemrhythmus wiederholen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "f6c9663000e6",
+"say": "Stehende Vorbeuge. Beuge dich aus der Hüfte nach vorne. Knie dürfen gebeugt sein, Kopf und Nacken hängen locker.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "0c7d3bdf2da3",
+"say": "Krieger 1. Großer Schritt nach vorne, vorderes Knie über dem Knöchel beugen. Becken nach vorne richten, Arme nach oben strecken. Nach der Hälfte der Zeit wechselst du die Seite.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "d83cc38aca53",
+"say": "Krieger 2. Beine weit, vorderes Knie beugen, Becken zur Seite öffnen. Arme waagerecht, Blick über die vordere Hand. Nach der Hälfte der Zeit wechselst du die Seite.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "c701a7a78226",
+"say": "Krieger 3. Verlagere das Gewicht auf ein Bein und kippe nach vorne, bis Oberkörper und hinteres Bein waagerecht sind.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "7899fd69b770",
+"say": "Dreieck. Beine weit und gestreckt. Schiebe den Oberkörper zur Seite, untere Hand zum Schienbein, oberer Arm zur Decke.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "5c20fc1f946e",
+"say": "Gestreckte Seitwinkelhaltung. Aus Krieger 2 den Unterarm auf das vordere Bein legen. Den oberen Arm über das Ohr strecken, eine lange Linie bilden.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "111ecfdfd516",
+"say": "Stuhl. Füße zusammen oder hüftbreit. Setze dich nach hinten wie auf einen Stuhl, Arme nach oben, Rücken lang.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "caf8ce48bc78",
+"say": "Brett. Hände unter den Schultern, Beine gestreckt. Körper in einer Linie halten, Bauch aktiv, ruhig atmen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "0304c959683b",
+"say": "Seitstütz. Drehe dich aus dem Brett auf eine Hand und die Fußaußenkante. Becken heben, oberen Arm strecken. Das untere Knie darf am Boden bleiben.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "6a1c0dfafdb3",
+"say": "Schulterbrücke. Rückenlage, Füße hüftbreit aufstellen. Becken heben, Schultern und Arme bleiben am Boden. Den Kopf nicht drehen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "5100f6a43688",
+"say": "Sitzende Vorbeuge. Sitze mit gestreckten Beinen. Beuge dich mit langem Rücken aus der Hüfte nach vorne, Knie bei Bedarf beugen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "92ae8e1c673f",
+"say": "Kopf-Knie-Haltung. Ein Bein strecken, den anderen Fuß an die Innenseite des Oberschenkels. Mit langem Rücken über das gestreckte Bein beugen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "ea58a9914adb",
+"say": "Schmetterling. Sitze aufrecht, Fußsohlen aneinander, Knie sinken zur Seite. Den Rücken lang halten, nicht federn.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "2cc837d7c898",
+"say": "Drehsitz. Einen Fuß über das andere Bein stellen. Einatmen und lang werden, ausatmen und sanft zum aufgestellten Knie drehen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "5eb6e467d143",
+"say": "Boot. Im Sitzen zurücklehnen und die Beine heben, Knie gebeugt oder gestreckt. Arme nach vorne, Rücken gerade.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "fe52ef90e185",
+"say": "Adler. Schlage ein Bein über das andere und die Arme umeinander. Standbein beugen, Blick auf einen Punkt.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "48d3bef092db",
+"say": "Tänzer. Im Stand einen Fuß hinter dir greifen. Fuß in die Hand drücken, das Bein heben und den Oberkörper leicht neigen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "6279ca01bd34",
+"say": "Kamel. Im Kniestand die Hände an den unteren Rücken legen. Brustbein heben und sanft zurückbeugen. Bei Nacken- oder Rückenproblemen auslassen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "70c9c9d84ba3",
+"say": "Bogen. In Bauchlage die Knöchel greifen. Füße in die Hände drücken, Brust und Oberschenkel heben sich.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "4ce10b40d65c",
+"say": "Heuschrecke. In Bauchlage Brust, Arme und Beine gleichzeitig ein Stück anheben. Der Nacken bleibt lang.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "7faeba610164",
+"say": "Taube. Aus dem Hund ein Knie nach vorne hinter das Handgelenk legen, das andere Bein nach hinten strecken. Bei Knieschmerzen lösen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "84199ddef870",
+"say": "Tiefe Hocke. Füße etwas weiter als hüftbreit, tief in die Hocke gehen. Hände vor der Brust, Ellbogen an den Knien. Fersen bei Bedarf unterlegen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "d16f6c728810",
+"say": "Beine an der Wand. Lege dich auf den Rücken und strecke die Beine an einer Wand hoch. Arme locker, mehrere Minuten ruhig atmen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "8db52c573688",
+"say": "Schneidersitz. Beine kreuzen, Becken erhöht auf ein Kissen. Wirbelsäule aufrichten, Hände auf die Knie.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "be3c57f9de8f",
+"say": "Diamantsitz. Knie zusammen, auf die Fersen setzen. Rücken aufrecht, Hände auf den Oberschenkeln. Ein Kissen entlastet die Knie.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "7cfecfdc788d",
+"say": "Schulterstand. Aus der Rückenlage Beine und Becken heben, Hände stützen den Rücken. Nicht bei Nackenproblemen, Bluthochdruck oder Augenleiden. Am besten mit Lehrkraft lernen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "0acfccb7000c",
+"say": "Pflug. Aus dem Schulterstand die Füße hinter den Kopf sinken lassen. Nicht bei Nackenproblemen. Am besten mit Lehrkraft lernen.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "e06176322216",
+"say": "Fisch. In Rückenlage die Hände unter das Gesäß legen, auf die Unterarme stützen und die Brust heben. Der Kopf trägt kaum Gewicht.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "a77516b16a2a",
+"say": "Krähe. Aus der Hocke die Hände aufsetzen, Knie an die Oberarme. Gewicht nach vorne verlagern, bis die Füße leicht werden.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "4a3416b4a049",
+"say": "Tiefer Ausfallschritt. Schritt nach vorne, hinteres Knie ablegen. Becken sinken lassen, Oberkörper aufrichten, Arme nach oben. Nach der Hälfte der Zeit wechselst du die Seite.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "dd1c23824cf0",
+"say": "Glückliches Baby. In Rückenlage die Außenseiten der Füße greifen, Knie Richtung Achseln. Das Kreuzbein bleibt am Boden.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "22c30c15b5d7",
+"say": "Liegende Drehung. In Rückenlage ein Knie anziehen und zur anderen Seite sinken lassen. Beide Schultern bleiben schwer am Boden. Nach der Hälfte der Zeit wechselst du die Seite.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "31ad7e630bf4",
+"say": "Ankommen. Setz dich bequem hin. Lass die Schultern sinken. Atme ruhig ein und etwas länger aus.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "9f42eaa74abd",
+"say": "Schauen. Lass den Blick weich auf der Mitte der Form ruhen. Du musst nichts erkennen. Wenn die Gedanken wandern, komm zur Mitte zurück.",
+"soft": false
+},
+{
+"voice": "sie",
+"id": "398844cd32c7",
+"say": "Nachspüren. Schließ die Augen. Schau, was von der Form noch da ist. Spür deinen Atem.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "c3ececd32261",
+"say": "Ansehen. Schau das Zeichen ruhig an. Folge den Linien mit den Augen.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "a436c06d7f2e",
+"say": "Nachzeichnen. Zeichne es mit dem Finger in die Luft oder auf Papier. Ein spitzes Blatt in die Mitte, dann links und rechts je zwei Blätter dazu.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "5aecd4507778",
+"say": "Nachzeichnen. Zeichne es mit dem Finger in die Luft oder auf Papier. Eine große Drei, rechts daran ein Schwung, oben ein kleiner Bogen mit einem Punkt.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "5489cd4e3727",
+"say": "Nachzeichnen. Zeichne es mit dem Finger in die Luft oder auf Papier. Drei Spiralen, die alle in der Mitte beginnen.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "1a4a4f3c1bfa",
+"say": "Nachzeichnen. Zeichne es mit dem Finger in die Luft oder auf Papier. Eine offene Hand mit drei Fingern in der Mitte und je einem Daumen außen. In die Handfläche ein Auge.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "1d0bdeb09614",
+"say": "Nachzeichnen. Zeichne es mit dem Finger in die Luft oder auf Papier. Ein Auge mit Braue, darunter ein Strich nach unten und eine Linie, die sich einrollt.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "7d8a2d23e9a3",
+"say": "Nachzeichnen. Zeichne es mit dem Finger in die Luft oder auf Papier. Ein kurzer Stiel, daran ein breiter Hammerkopf nach unten.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "726272c2bf66",
+"say": "Nachzeichnen. Zeichne es mit dem Finger in die Luft oder auf Papier. Ein ovaler Käfer, ein Strich für die Flügel, sechs Beine, darüber die Sonne als Kreis.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "54327da163de",
+"say": "Nachzeichnen. Zeichne es mit dem Finger in die Luft oder auf Papier. Ein Kreuz, und oben statt des Balkens eine Schlaufe wie ein Tropfen.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "398f475dd167",
+"say": "Nachzeichnen. Zeichne es mit dem Finger in die Luft oder auf Papier. Ein langer Stab, oben drei Spitzen. Die äußeren sind gebogen.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "966f4845db8d",
+"say": "Nachzeichnen. Zeichne es mit dem Finger in die Luft oder auf Papier. Ein Kreis, ein größerer Kreis darum, dann Strahlen nach allen Seiten.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "c3699d8b1312",
+"say": "Nachzeichnen. Zeichne es mit dem Finger in die Luft oder auf Papier. Ein Band, das sich immer wieder kreuzt und dort ankommt, wo es begonnen hat.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "c95698fb0836",
+"say": "Nachzeichnen. Zeichne es mit dem Finger in die Luft oder auf Papier. Zehn Kreise: drei links, drei rechts, vier in der Mitte. Verbinde sie mit Linien.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "bacd599996c3",
+"say": "Nachzeichnen. Zeichne es mit dem Finger in die Luft oder auf Papier. Vier Linien, die sich in der Mitte kreuzen. An jedes der acht Enden ein paar kleine Querstriche.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "a7095c15d3c6",
+"say": "Nachzeichnen. Zeichne es mit dem Finger in die Luft oder auf Papier. Drei Strahlen, die oben eng beieinander sind und nach unten auseinandergehen.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "75c86e066a08",
+"say": "Nachzeichnen. Zeichne es mit dem Finger in die Luft oder auf Papier. Ein Kreis mit acht Speichen und einem kleinen Kreis in der Mitte.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "1227ba71def7",
+"say": "Nachzeichnen. Zeichne es mit dem Finger in die Luft oder auf Papier. Ein senkrechter Pfeiler, oben vier kurze Querbalken übereinander.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "3682fac99148",
+"say": "Nachzeichnen. Zeichne es mit dem Finger in die Luft oder auf Papier. Ein Stamm, oben weite Äste, unten ebenso weite Wurzeln.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "9691953ef8fb",
+"say": "Atmen. Schließ die Augen und atme langsam. Denk beim Ausatmen: Ich darf still sein.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "1a87aa97f20c",
+"say": "Atmen. Schließ die Augen und atme langsam. Denk beim Ausatmen: Ich passe gut auf mich auf.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "4e8e4caa0387",
+"say": "Atmen. Schließ die Augen und atme langsam. Denk beim Ausatmen: Ich darf neu beginnen.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "2d5f0c9dea5a",
+"say": "Atmen. Schließ die Augen und atme langsam. Denk beim Ausatmen: Ich traue mich einen Schritt.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "81adfcb69e1b",
+"say": "Atmen. Schließ die Augen und atme langsam. Denk beim Ausatmen: Ich bin verbunden.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "2f86f2747617",
+"say": "Atmen. Schließ die Augen und atme langsam. Denk beim Ausatmen: Ich sehe den nächsten Schritt.",
+"soft": false
+},
+{
+"voice": "er",
+"id": "63ce3c29cc28",
+"say": "Atmen. Schließ die Augen und atme langsam. Denk beim Ausatmen: Ich stehe fest.",
+"soft": false
+},
+{
+"voice": "Shiva",
+"id": "815cbdcf5079",
+"say": "Ooohm.",
+"soft": true
+},
+{
+"voice": "Shiva",
+"id": "4e091d134887",
+"say": "So ham. So ham.",
+"soft": true
+},
+{
+"voice": "Shiva",
+"id": "f6dd2cb17834",
+"say": "Om namah Schivaja.",
+"soft": true
+},
+{
+"voice": "Shiva",
+"id": "0feb9602a41a",
+"say": "Om mani padme hum.",
+"soft": true
+},
+{
+"voice": "Shiva",
+"id": "0a32dcecfc53",
+"say": "Om bhur bhuvah svaha. Tat savitur varenjam. Bhargo devasja dhimahi. Dhijo jo nah pratschodajat.",
+"soft": true
+},
+{
+"voice": "Shiva",
+"id": "15c0cc585490",
+"say": "Om gam Ganapataje namaha.",
+"soft": true
+},
+{
+"voice": "Shiva",
+"id": "0e5ac97dce18",
+"say": "Om schanti, schanti, schanti.",
+"soft": true
+},
+{
+"voice": "Shiva",
+"id": "48430afa7f14",
+"say": "Lokah samastah sukhino bhavantu.",
+"soft": true
+},
+{
+"voice": "Shiva",
+"id": "5f08e6d536d0",
+"say": "So.",
+"soft": true
+},
+{
+"voice": "Shiva",
+"id": "111727d95472",
+"say": "Om bhur bhuvah svaha. Tat savitur varenjam.",
+"soft": true
+},
+{
+"voice": "Shiva",
+"id": "baf9a34f26cd",
+"say": "Sat naam.",
+"soft": true
+},
+{
+"voice": "Shiva",
+"id": "3171f7071aac",
+"say": "Om schrim Mahalakschmijei namaha.",
+"soft": true
+},
+{
+"voice": "Shiva",
+"id": "566d926e2b02",
+"say": "Om tare tuttare ture soha.",
+"soft": true
+},
+{
+"voice": "Shiva",
+"id": "5e77217478c9",
+"say": "Wahe guru.",
+"soft": true
+},
+{
+"voice": "Shiva",
+"id": "9f449479b4d0",
+"say": "Om dum Durgajei namaha.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "caee5c52f9a9",
+"say": "Fehu. Fehu.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "09e7bdafd3db",
+"say": "Uruz. Uruz.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "8568555d740a",
+"say": "Thurisaz. Thurisaz.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "89e9b9ad47b8",
+"say": "Ansuz. Ansuz.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "2f5ba8b9ced7",
+"say": "Raidho. Raidho.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "72624ed51237",
+"say": "Kenaz. Kenaz.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "5704809e9bc9",
+"say": "Gebo. Gebo.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "d9ea91c86158",
+"say": "Wunjo. Wunjo.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "c6352b31fb80",
+"say": "Hagalaz. Hagalaz.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "3898aeafc9ef",
+"say": "Nauthiz. Nauthiz.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "d806635694d6",
+"say": "Isa. Isa.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "cfd47b417980",
+"say": "Jera. Jera.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "9767d4e01ece",
+"say": "Eihwaz. Eihwaz.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "e0453824c4c7",
+"say": "Perthro. Perthro.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "723fe53658cf",
+"say": "Algiz. Algiz.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "e94237911a12",
+"say": "Sowilo. Sowilo.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "6024017b9970",
+"say": "Tiwaz. Tiwaz.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "050d49a79c2a",
+"say": "Berkano. Berkano.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "20500a215cdf",
+"say": "Ehwaz. Ehwaz.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "d55a4b6068b6",
+"say": "Mannaz. Mannaz.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "b2d39b48429b",
+"say": "Laguz. Laguz.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "436058c18dae",
+"say": "Ingwaz. Ingwaz.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "4e1a4d83b9be",
+"say": "Dagaz. Dagaz.",
+"soft": true
+},
+{
+"voice": "Odin",
+"id": "f897fc31913b",
+"say": "Othala. Othala.",
+"soft": true
+}
+]

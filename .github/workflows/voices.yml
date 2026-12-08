@@ -1,0 +1,68 @@
+name: Stimmen
+on:
+  push:
+    branches: [voices]
+permissions:
+  contents: write
+jobs:
+  ref:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0, 1, 2, 3]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg sox
+          pip install -q torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1 faster-whisper soundfile
+      - run: python make.py ${{ matrix.shard }} 4 ref
+      - uses: actions/upload-artifact@v4
+        with: {name: 'ref-${{ matrix.shard }}', path: out}
+  save:
+    needs: ref
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: out, merge-multiple: true}
+      - run: |
+          cd out && git init -q -b voices-ref && git add -A
+          git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Stimmen"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voices-ref
+  lines:
+    needs: save
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch -q --depth 1 origin voices-ref && git archive FETCH_HEAD | tar -x -C ref
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg sox
+          pip install -q torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1 faster-whisper soundfile
+      - run: python make.py ${{ matrix.shard }} 16 lines
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'lines-${{ matrix.shard }}', path: out}
+  finish:
+    needs: lines
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: out, pattern: lines-*, merge-multiple: true}
+      - run: |
+          cd out && rm -f *.wav && git init -q -b voices-out && git add -A
+          git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Stimmen"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voices-out
