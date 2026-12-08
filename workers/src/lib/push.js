@@ -112,6 +112,20 @@ export async function dispatchPushQueue(env, pushAuth) {
     console.warn('FCM nicht konfiguriert, Cron überspringt Queue:', e.message);
     return { drained: 0, sent: 0, failed: 0, fcmEnabled: false, skipped: true };
   }
+  // Without the secret there is no token: leave the queue untouched.
+  if (!fcm) return { drained: 0, sent: 0, failed: 0, fcmEnabled: false, skipped: true };
+
+  // A run that was cut off leaves its row on 'processing'. Give it back
+  // after 15 minutes, it counts as one attempt.
+  const staleIso = new Date(Date.now() - 15 * 60000).toISOString();
+  await fetch(
+    `${SUPABASE_URL}/rest/v1/notification_queue?status=eq.processing&or=(processed_at.is.null,processed_at.lt.${staleIso})`,
+    {
+      method: 'PATCH',
+      headers: { ...pushAuth, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ status: 'failed' }),
+    }
+  ).catch((e) => console.warn('push stale reset:', e.message));
 
   // 2. Pending-Zeilen laden (bis 100 pro Lauf) + retrybare Failed-Items (attempts < 3)
   // v96: legacy_user_id mitselectieren -- InvisibleAuth-User haben user_id NULL.
@@ -147,7 +161,11 @@ export async function dispatchPushQueue(env, pushAuth) {
       {
         method: 'PATCH',
         headers: { ...pushAuth, 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
-        body: JSON.stringify({ status: 'processing' }),
+        body: JSON.stringify({
+          status: 'processing',
+          processed_at: new Date().toISOString(),
+          attempts: (row.attempts || 0) + 1,
+        }),
       }
     );
     const claimed = claimRes.ok ? await claimRes.json().catch(() => []) : [];

@@ -3,6 +3,18 @@ import { requireAdmin } from '../lib/auth.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { dispatchPushQueue } from '../lib/push.js';
+import { getFcmAccessToken } from '../lib/fcm.js';
+
+// Checked at most every ten minutes per isolate, the endpoint is public.
+let fcmCheck = { at: 0, ok: false };
+async function fcmWorks(env) {
+  if (Date.now() - fcmCheck.at > 600000) {
+    let ok = false;
+    try { ok = !!(await getFcmAccessToken(env)); } catch (e) { console.warn('FCM:', e.message); }
+    fcmCheck = { at: Date.now(), ok };
+  }
+  return fcmCheck.ok;
+}
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -564,14 +576,12 @@ export async function handlePushRoutes(request, env, ctx, url, path, method) {
       if (method === 'GET' && path.endsWith('/debug')) {
         const userId = url.searchParams.get('user_id');
         const fcmConfigured = !!env.FCM_SERVICE_ACCOUNT;
-        if (!userId) return jsonResponse({ fcm_configured: fcmConfigured });
+        if (!userId) {
+          return jsonResponse({ fcm_configured: fcmConfigured, fcm_works: await fcmWorks(env) });
+        }
         try {
-          const [subsRes, queueRes] = await Promise.all([
-            fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?user_id=eq.${encodeURIComponent(userId)}&select=is_active,fcm_token,platform,updated_at`, { headers: pushAuth }),
-            fetch(`${SUPABASE_URL}/rest/v1/notification_queue?user_id=eq.${encodeURIComponent(userId)}&select=id,title,status,attempts,created_at&order=created_at.desc&limit=10`, { headers: pushAuth }),
-          ]);
+          const subsRes = await fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?user_id=eq.${encodeURIComponent(userId)}&select=is_active,fcm_token,platform,updated_at`, { headers: pushAuth });
           const subs = await subsRes.json().catch(() => []);
-          const queue = await queueRes.json().catch(() => []);
           const safeSubs = Array.isArray(subs) ? subs : [];
           return jsonResponse({
             fcm_configured: fcmConfigured,
@@ -581,7 +591,6 @@ export async function handlePushRoutes(request, env, ctx, url, path, method) {
               platform: s.platform,
               updated_at: s.updated_at,
             })),
-            recent_queue: Array.isArray(queue) ? queue : [],
           });
         } catch (e) {
           return errorResponse(`Debug failed: ${e.message}`);
