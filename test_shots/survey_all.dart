@@ -5,6 +5,9 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:weltenbibliothek/data/unseen.dart';
+import 'package:weltenbibliothek/screens/vorhang/unseen/unseen_checker_screen.dart';
+import 'package:weltenbibliothek/screens/vorhang/unseen/unseen_screen.dart';
 import 'package:weltenbibliothek/services/sqlite_storage_service_io.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -209,6 +212,11 @@ void main() {
     'claim_check': () => const ClaimCheckScreen(),
     'world_today': () => const WorldTodayScreen(),
     'nature_places': () => const NaturePlacesScreen(),
+    'unseen': () => const UnseenScreen(),
+    'unseen_places': () => const UnseenListScreen(title: 'Spukorte', entries: unseenPlaces),
+    'unseen_being': () => UnseenEntryScreen(entry: unseenBeings.first),
+    'unseen_case': () => UnseenEntryScreen(entry: unseenCases.first),
+    'unseen_checker': () => const UnseenCheckerScreen(),
     'see_through': () => const SeeThroughScreen(),
     'achievements': () => const s0.AchievementsScreen(),
     'cloudflare_notification_settings': () => const s2.CloudflareNotificationSettingsScreen(),

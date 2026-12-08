@@ -11,6 +11,7 @@ import 'tools/koerpersprache_decoder_screen.dart';
 import 'tools/power_tools.dart';
 import 'vorhang_symbol_decoder_screen.dart';
 import 'see_through_screen.dart';
+import 'unseen/unseen_screen.dart';
 
 /// Start page of the world Vorhang.
 class VorhangHomeTab extends StatelessWidget {
@@ -96,6 +97,13 @@ class VorhangHomeTab extends StatelessWidget {
               ],
             ),
           ),
+        ),
+        WBWay(
+          photo: 'assets/ghosts/oben.webp',
+          icon: Icons.nights_stay,
+          label: 'Übernatürliches',
+          sub: 'Spukorte, Nahtod, Geister der Völker',
+          onTap: () => go(const UnseenScreen()),
         ),
       ],
     );
