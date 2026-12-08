@@ -189,8 +189,8 @@ class NumerologyPdfService {
             ],
           ),
           pw.SizedBox(height: 22),
-          ..._sections('Lebenszahl $lifePath', lifePathSections(lifePath),
-              purple, dark),
+          ..._sections(
+              'Lebenszahl $lifePath', lifePathSections(lifePath), purple, dark),
           ..._sections('Seelenzahl $soul', soulSections(soul), purple, dark),
           ..._sections('Ausdruckszahl $expression',
               expressionSections(expression), purple, dark),
@@ -418,8 +418,8 @@ class NumerologyPdfService {
 
   /// A heading with one box per section. The PDF font knows Latin-1 only, so
   /// German quotes become straight ones.
-  static List<pw.Widget> _sections(
-          String title, NumberSections sections, PdfColor accent, PdfColor dark) =>
+  static List<pw.Widget> _sections(String title, NumberSections sections,
+          PdfColor accent, PdfColor dark) =>
       [
         if (sections.isNotEmpty) ...[
           pw.Text(title,

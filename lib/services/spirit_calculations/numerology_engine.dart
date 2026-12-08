@@ -59,14 +59,32 @@ class NumerologyEngine {
 
   /// "Chaldean" letter values as printed by Cheiro. No letter counts 9.
   static const Map<String, int> _chaldeanValues = {
-    'A': 1, 'I': 1, 'J': 1, 'Q': 1, 'Y': 1,
-    'B': 2, 'K': 2, 'R': 2,
-    'C': 3, 'G': 3, 'L': 3, 'S': 3,
-    'D': 4, 'M': 4, 'T': 4,
-    'E': 5, 'H': 5, 'N': 5, 'X': 5,
-    'U': 6, 'V': 6, 'W': 6,
-    'O': 7, 'Z': 7,
-    'F': 8, 'P': 8,
+    'A': 1,
+    'I': 1,
+    'J': 1,
+    'Q': 1,
+    'Y': 1,
+    'B': 2,
+    'K': 2,
+    'R': 2,
+    'C': 3,
+    'G': 3,
+    'L': 3,
+    'S': 3,
+    'D': 4,
+    'M': 4,
+    'T': 4,
+    'E': 5,
+    'H': 5,
+    'N': 5,
+    'X': 5,
+    'U': 6,
+    'V': 6,
+    'W': 6,
+    'O': 7,
+    'Z': 7,
+    'F': 8,
+    'P': 8,
   };
 
   static const List<String> _vowels = ['A', 'E', 'I', 'O', 'U'];
@@ -694,82 +712,65 @@ class NumerologyEngine {
         'Mut trifft Ideen. Das macht Spaß, solange ihr euch auch gegenseitig zuhört.',
     '1-4':
         'Tempo trifft Sorgfalt. Vereinbart, wann es schnell gehen darf und wann nicht.',
-    '1-5':
-        'Ihr mögt beide Bewegung. Plant auch ruhige Zeiten zusammen.',
+    '1-5': 'Ihr mögt beide Bewegung. Plant auch ruhige Zeiten zusammen.',
     '1-6':
         'Einer will los, der andere will alle dabeihaben. Feste Zeiten zu zweit helfen.',
     '1-7':
         'Einer handelt, der andere denkt erst nach. Zusammen trefft ihr gute Entscheidungen, wenn ihr euch Zeit gebt.',
-    '1-8':
-        'Ihr habt beide einen starken Willen. Teilt die Aufgaben klar auf.',
+    '1-8': 'Ihr habt beide einen starken Willen. Teilt die Aufgaben klar auf.',
     '1-9':
         'Einer denkt an das Ziel, der andere an die Menschen. Das ergänzt sich.',
     '2-2':
         'Ihr geht behutsam miteinander um. Sagt trotzdem offen, was ihr wollt.',
     '2-3':
         'Leichtigkeit trifft Feingefühl. Nehmt euch auch Zeit für ernste Gespräche.',
-    '2-4':
-        'Ihr gebt euch Halt. Baut ab und zu etwas Unerwartetes ein.',
+    '2-4': 'Ihr gebt euch Halt. Baut ab und zu etwas Unerwartetes ein.',
     '2-5':
         'Nähe trifft Freiheitsdrang. Sagt euch, wann ihr zusammen und wann ihr allein sein wollt.',
     '2-6':
         'Ihr kümmert euch beide gern. Achtet darauf, dass keiner zu kurz kommt.',
-    '2-7':
-        'Einer sucht Nähe, der andere Ruhe. Kündigt eure Auszeiten an.',
+    '2-7': 'Einer sucht Nähe, der andere Ruhe. Kündigt eure Auszeiten an.',
     '2-8':
         'Einer treibt an, der andere gleicht aus. Bedankt euch öfter beieinander.',
     '2-9':
         'Ihr habt beide ein offenes Ohr. Haltet euch Zeit frei, die nur euch gehört.',
-    '3-3':
-        'Mit euch wird es lustig und laut. Einer muss ab und zu aufräumen.',
+    '3-3': 'Mit euch wird es lustig und laut. Einer muss ab und zu aufräumen.',
     '3-4':
         'Einfälle treffen Pläne. Sammelt Ideen und legt dann eine davon fest.',
     '3-5':
         'Ihr steckt euch gegenseitig an. Bringt auch etwas zusammen zu Ende.',
-    '3-6':
-        'Freude trifft Wärme. Ladet Menschen ein, das könnt ihr gut.',
-    '3-7':
-        'Einer redet gern, der andere braucht Stille. Beides darf sein.',
-    '3-8':
-        'Spaß trifft Ehrgeiz. Plant beides fest ein.',
+    '3-6': 'Freude trifft Wärme. Ladet Menschen ein, das könnt ihr gut.',
+    '3-7': 'Einer redet gern, der andere braucht Stille. Beides darf sein.',
+    '3-8': 'Spaß trifft Ehrgeiz. Plant beides fest ein.',
     '3-9':
         'Ihr begeistert euch beide schnell. Sucht euch ein gemeinsames Vorhaben.',
     '4-4':
         'Ihr könnt euch aufeinander verlassen. Probiert einmal im Monat etwas Neues.',
     '4-5':
         'Feste Abläufe treffen Abwechslung. Legt fest, was bleibt und was offen ist.',
-    '4-6':
-        'Ihr übernehmt beide Verantwortung. Gönnt euch auch freie Tage.',
-    '4-7':
-        'Ihr mögt es beide ruhig und gründlich. Redet auch über Gefühle.',
-    '4-8':
-        'Ihr bekommt viel geschafft. Macht rechtzeitig Feierabend.',
+    '4-6': 'Ihr übernehmt beide Verantwortung. Gönnt euch auch freie Tage.',
+    '4-7': 'Ihr mögt es beide ruhig und gründlich. Redet auch über Gefühle.',
+    '4-8': 'Ihr bekommt viel geschafft. Macht rechtzeitig Feierabend.',
     '4-9':
         'Einer sieht die Einzelheiten, der andere das Ganze. Fragt nach, statt euch zu ärgern.',
     '5-5':
         'Mit euch ist immer etwas los. Ein festes Ritual hält euch zusammen.',
     '5-6':
         'Einer will hinaus, der andere will ein Zuhause. Kleine Ausflüge verbinden beides.',
-    '5-7':
-        'Ihr lasst euch Raum. Verabredet euch trotzdem fest.',
+    '5-7': 'Ihr lasst euch Raum. Verabredet euch trotzdem fest.',
     '5-8':
         'Freiheit trifft klare Ziele. Einigt euch auf das Ziel und lasst den Weg offen.',
     '5-9':
         'Ihr seid beide neugierig auf die Welt. Plant etwas, das ihr noch nie gemacht habt.',
-    '6-6':
-        'Ihr sorgt gern füreinander. Lasst euch auch einmal umsorgen.',
-    '6-7':
-        'Einer sucht Gemeinschaft, der andere Ruhe. Wechselt euch ab.',
-    '6-8':
-        'Zuhause und Arbeit wollen beide Zeit. Legt gemeinsame Abende fest.',
-    '6-9':
-        'Helfen liegt euch beiden. Vergesst dabei euch zwei nicht.',
+    '6-6': 'Ihr sorgt gern füreinander. Lasst euch auch einmal umsorgen.',
+    '6-7': 'Einer sucht Gemeinschaft, der andere Ruhe. Wechselt euch ab.',
+    '6-8': 'Zuhause und Arbeit wollen beide Zeit. Legt gemeinsame Abende fest.',
+    '6-9': 'Helfen liegt euch beiden. Vergesst dabei euch zwei nicht.',
     '7-7':
         'Ihr versteht euch auch ohne Worte. Sagt trotzdem ab und zu, was euch wichtig ist.',
     '7-8':
         'Einer schaut nach innen, der andere nach vorn. Erzählt euch abends vom Tag.',
-    '7-9':
-        'Ihr sprecht gern über große Fragen. Lacht auch zusammen.',
+    '7-9': 'Ihr sprecht gern über große Fragen. Lacht auch zusammen.',
     '8-8':
         'Ihr wollt beide viel erreichen. Arbeitet am selben Ziel, nicht gegeneinander.',
     '8-9':

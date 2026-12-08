@@ -416,7 +416,10 @@ const _months = [
   ('Kreativ sein', 'Mach etwas, das Spaß macht, und lad andere dazu ein.'),
   ('Ordnen', 'Räum einen Bereich auf: Schrank, Papiere oder Kalender.'),
   ('Abwechslung', 'Plan einen Ausflug oder ändere eine Gewohnheit.'),
-  ('Zuhause', 'Kümmere dich um dein Zuhause und um Menschen, die dir nah sind.'),
+  (
+    'Zuhause',
+    'Kümmere dich um dein Zuhause und um Menschen, die dir nah sind.'
+  ),
   ('Ruhe', 'Sag eine Verabredung weniger zu und lies oder lerne etwas.'),
   ('Arbeit und Geld', 'Kläre eine Geldfrage oder zeig, was du geleistet hast.'),
   ('Abschließen', 'Bring Angefangenes zu Ende, bevor du Neues beginnst.'),
