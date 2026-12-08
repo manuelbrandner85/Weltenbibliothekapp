@@ -9,13 +9,16 @@ import '../../../widgets/intel/intel_list_screen.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Vorhang tools. Lobby radar & leaks search (open feeds, key-free) plus two curated
+// Tools for Materie and Vorhang. Lobby radar & leaks search (open feeds, key-free) plus two curated
 // knowledge tools: power networks and a symbol database.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const Color _kGold = Color(0xFFE0C872);
 const Color _kVoSurface = Color(0xFF1A0E10);
 const Color _kVoBg = Color(0xFF0B0607);
+const Color _kBlue = Color(0xFF7FB0FF);
+const Color _kMaSurface = Color(0xFF0F1011);
+const Color _kMaBg = Color(0xFF070808);
 
 /// Lobby-Radar — Einfluss von Konzernen/Lobbys auf Politik.
 class LobbyRadarScreen extends StatelessWidget {
@@ -26,10 +29,10 @@ class LobbyRadarScreen extends StatelessWidget {
     return IntelListScreen(
       title: 'Lobby-Radar',
       icon: Icons.account_balance_rounded,
-      accent: _kGold,
-      world: WBWorld.vorhang,
-      surface: _kVoSurface,
-      background: _kVoBg,
+      accent: _kBlue,
+      world: WBWorld.materie,
+      surface: _kMaSurface,
+      background: _kMaBg,
       endpoint: '/api/intel/lobby',
       sourceText: 'Aktuelle Berichte zu Lobbyismus, Parteispenden und '
           'Interessenkonflikten aus offenen Feeds von Redaktionen und Vereinen.',
@@ -46,7 +49,7 @@ class LobbyRadarScreen extends StatelessWidget {
           (e['date'] ?? '').toString(),
         ].where((s) => s.isNotEmpty).join('  -  '),
         icon: Icons.account_balance_rounded,
-        badgeColor: _kGold,
+        badgeColor: _kBlue,
         url: (e['url'] ?? '').toString(),
       ),
     );
@@ -62,10 +65,10 @@ class LeaksSearchScreen extends StatelessWidget {
     return IntelListScreen(
       title: 'Leaks-Suche',
       icon: Icons.lock_open_rounded,
-      accent: _kGold,
-      world: WBWorld.vorhang,
-      surface: _kVoSurface,
-      background: _kVoBg,
+      accent: _kBlue,
+      world: WBWorld.materie,
+      surface: _kMaSurface,
+      background: _kMaBg,
       endpoint: '/api/intel/leaks',
       sourceText: 'Aktuelle Berichte zu Leaks, Hinweisgebern und enthüllten '
           'Dokumenten. ICIJ schreibt auf Englisch. Zum Aktualisieren nach '
@@ -84,7 +87,7 @@ class LeaksSearchScreen extends StatelessWidget {
           (e['date'] ?? '').toString(),
         ].where((s) => s.isNotEmpty).join('  -  '),
         icon: Icons.lock_open_rounded,
-        badgeColor: _kGold,
+        badgeColor: _kBlue,
         url: (e['url'] ?? '').toString(),
       ),
     );
@@ -202,6 +205,7 @@ class PowerNetworksScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _CuratedListScreen(
+      world: WBWorld.materie,
       title: 'Macht-Netzwerke',
       icon: Icons.hub_rounded,
       entries: _powerNetworks,
@@ -220,6 +224,7 @@ class SymbolDatabaseScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _CuratedListScreen(
+      world: WBWorld.vorhang,
       title: 'Symbol-Datenbank',
       icon: Icons.auto_awesome_rounded,
       entries: _symbols,
@@ -234,26 +239,31 @@ class SymbolDatabaseScreen extends StatelessWidget {
 /// Shared expandable curated-knowledge list for Vorhang.
 class _CuratedListScreen extends StatelessWidget {
   const _CuratedListScreen({
+    required this.world,
     required this.title,
     required this.icon,
     required this.entries,
     required this.banner,
   });
 
+  final WBWorld world;
   final String title;
   final IconData icon;
   final List<_Entry> entries;
   final String banner;
 
+  bool get _materie => world == WBWorld.materie;
+  Color get _accent => _materie ? _kBlue : _kGold;
+
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
-      world: WBWorld.vorhang,
-      backgroundColor: _kVoBg,
+      world: world,
+      backgroundColor: _materie ? _kMaBg : _kVoBg,
       appBar: WBGlassAppBar(
-        world: WBWorld.vorhang,
+        world: world,
         titleWidget: Row(children: [
-          Icon(icon, color: _kGold, size: 22),
+          Icon(icon, color: _accent, size: 22),
           const SizedBox(width: 8),
           Text(title,
               style: const TextStyle(
@@ -263,7 +273,7 @@ class _CuratedListScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          OsintSourceBanner(source: banner, accent: _kGold, isDemo: true),
+          OsintSourceBanner(source: banner, accent: _accent, isDemo: true),
           ...entries.map(_card),
         ],
       ),
@@ -274,16 +284,16 @@ class _CuratedListScreen extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: WBBoxDecoration(
-        world: WBWorld.vorhang,
-        color: _kVoSurface,
+        world: world,
+        color: _materie ? _kMaSurface : _kVoSurface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: _kGold.withValues(alpha: 0.25)),
+        border: Border.all(color: _accent.withValues(alpha: 0.25)),
       ),
       child: Theme(
         data: ThemeData.dark().copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
-          iconColor: _kGold,
-          collapsedIconColor: _kGold,
+          iconColor: _accent,
+          collapsedIconColor: _accent,
           tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           leading: _symbolPicture(e.title),
@@ -296,7 +306,7 @@ class _CuratedListScreen extends StatelessWidget {
             padding: const EdgeInsets.only(top: 2),
             child: Text(e.tag,
                 style: TextStyle(
-                    color: _kGold.withValues(alpha: 0.8), fontSize: 14)),
+                    color: _accent.withValues(alpha: 0.8), fontSize: 14)),
           ),
           children: [
             Align(

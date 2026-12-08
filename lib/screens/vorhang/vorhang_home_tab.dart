@@ -53,7 +53,7 @@ class VorhangHomeTab extends StatelessWidget {
           photo: wbToolPhoto('vorhang_werkzeuge'),
           icon: Icons.manage_search_rounded,
           label: 'Werkzeuge',
-          sub: 'Tricks erkennen, Einfluss prüfen',
+          sub: 'Tricks erkennen, Symbole nachschlagen',
           onTap: () => go(
             WBWayList(
               world: WBWorld.vorhang,
@@ -65,27 +65,6 @@ class VorhangHomeTab extends StatelessWidget {
                   label: 'Durchschaut?',
                   sub: 'Tricks aus dem Alltag erkennen',
                   onTap: () => go(const SeeThroughScreen()),
-                ),
-                WBWay(
-                  photo: wbToolPhoto('vorhang_lobby'),
-                  icon: Icons.account_balance_outlined,
-                  label: 'Lobby-Radar',
-                  sub: 'Einfluss von Konzernen auf die Politik',
-                  onTap: () => go(const LobbyRadarScreen()),
-                ),
-                WBWay(
-                  photo: wbToolPhoto('vorhang_leaks'),
-                  icon: Icons.lock_open,
-                  label: 'Leaks-Suche',
-                  sub: 'Enthüllungen und Whistleblower weltweit',
-                  onTap: () => go(const LeaksSearchScreen()),
-                ),
-                WBWay(
-                  photo: wbToolPhoto('vorhang_netzwerke'),
-                  icon: Icons.hub_outlined,
-                  label: 'Macht-Netzwerke',
-                  sub: 'Wer in einflussreichen Kreisen sitzt',
-                  onTap: () => go(const PowerNetworksScreen()),
                 ),
                 WBWay(
                   photo: wbToolPhoto('vorhang_symbole'),

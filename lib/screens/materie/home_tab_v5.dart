@@ -9,6 +9,7 @@ import '../../widgets/wb/wb_world_home.dart';
 import '../shared/world_news_screen.dart';
 import '../shared/world_saved_screen.dart';
 import '../ursprung/mentor_session_screen.dart';
+import '../vorhang/tools/power_tools.dart';
 import 'kaninchenbau/kaninchenbau_screen.dart';
 import 'tools/osint_tools_hub.dart';
 import 'claim_check_screen.dart';
@@ -116,8 +117,43 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
           photo: wbToolPhoto('materie_netz'),
           icon: Icons.hub_rounded,
           label: 'Verflechtungen',
-          sub: 'Wer gehört zu wem?',
-          onTap: () => openMaterieTool(context, 'netz'),
+          sub: 'Firmen, Lobby, Leaks',
+          onTap: () => _go(
+            WBWayList(
+              world: WBWorld.materie,
+              title: 'Verflechtungen',
+              ways: (context) => [
+                WBWay(
+                  photo: wbToolPhoto('materie_netz'),
+                  icon: Icons.hub_rounded,
+                  label: 'Wer gehört zu wem?',
+                  sub: 'Personen und Firmen im Netz',
+                  onTap: () => openMaterieTool(context, 'netz'),
+                ),
+                WBWay(
+                  photo: wbToolPhoto('vorhang_lobby'),
+                  icon: Icons.account_balance_outlined,
+                  label: 'Lobby-Radar',
+                  sub: 'Einfluss von Konzernen auf die Politik',
+                  onTap: () => _go(const LobbyRadarScreen()),
+                ),
+                WBWay(
+                  photo: wbToolPhoto('vorhang_leaks'),
+                  icon: Icons.lock_open,
+                  label: 'Leaks-Suche',
+                  sub: 'Enthüllungen und Whistleblower weltweit',
+                  onTap: () => _go(const LeaksSearchScreen()),
+                ),
+                WBWay(
+                  photo: wbToolPhoto('vorhang_netzwerke'),
+                  icon: Icons.hub_outlined,
+                  label: 'Macht-Netzwerke',
+                  sub: 'Wer in einflussreichen Kreisen sitzt',
+                  onTap: () => _go(const PowerNetworksScreen()),
+                ),
+              ],
+            ),
+          ),
         ),
         WBWay(
           photo: wbToolPhoto('materie_werkzeuge'),
