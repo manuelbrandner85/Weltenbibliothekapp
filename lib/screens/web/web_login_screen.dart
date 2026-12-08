@@ -151,7 +151,8 @@ class _WebLoginScreenState extends State<WebLoginScreen>
         if (res.statusCode != 200 || data['success'] != true) {
           final msg = res.statusCode == 503
               ? 'Auf dem Server ist noch kein Admin-Passwort hinterlegt.'
-              : (data['error'] as String?) ?? 'Falsches Passwort.';
+              : (data['error'] as String?) ??
+                  'Die Anmeldung ging gerade nicht. Bitte versuche es noch einmal.';
           setState(() {
             _errorMessage = msg;
             _loading = false;

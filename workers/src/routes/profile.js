@@ -133,6 +133,17 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
             if (Array.isArray(arr) && arr.length > 0) existing = arr[0];
           }
 
+          // The main account signs in without an id. Its password is checked above.
+          if (!existing && body.username && body.username.toLowerCase() === ADMIN_USERNAME) {
+            const lookup = await fetch(
+              `${SUPABASE_URL}/rest/v1/profiles?select=id,username,role,legacy_user_id&username=ilike.${ADMIN_USERNAME}&limit=10`,
+              { headers: { 'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}` } }
+            );
+            const arr = await lookup.json().catch(() => []);
+            if (Array.isArray(arr)) existing = arr.find((p) => p.role === 'root_admin') || arr[0] || null;
+            if (existing) body.username = existing.username;
+          }
+
           // v117: Neu-Registrierung gegen die Loesch-Blacklist pruefen.
           // Nur bei echtem INSERT (kein existing) und nicht fuer den Root-Admin.
           if (!existing && body.username &&
