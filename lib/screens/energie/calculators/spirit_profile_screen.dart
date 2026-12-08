@@ -2,6 +2,7 @@
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../../widgets/soul_reading_card.dart';
 import '../../../models/energie_profile.dart';
 import '../../../services/meditation_stats.dart';
 import '../../../services/mentor_service.dart';

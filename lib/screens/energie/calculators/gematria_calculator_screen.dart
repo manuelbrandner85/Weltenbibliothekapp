@@ -1,5 +1,6 @@
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import '../../../widgets/soul_reading_card.dart';
 import '../../../data/hebrew_letters.dart';
 import 'dart:io' if (dart.library.html) '../../../stubs/dart_io_stub.dart';
 import '../../../widgets/text_sections.dart';

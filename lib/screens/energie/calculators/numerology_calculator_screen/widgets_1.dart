@@ -89,7 +89,11 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             'Dein Weg, aus deinem Geburtsdatum',
             const Color(0xFFA855F7),
             Icons.my_location,
-            sections: lifePathSections(lifePath),
+            sections: [
+              ...lifePathSections(lifePath),
+              if (lifePath > 0)
+                ('Ganz persönlich', lifePathStory(_profile?.firstName ?? 'Du', lifePath)),
+            ],
             calculation: 'Tag, Monat und Jahr werden einzeln zusammengezählt, '
                 'dann alles zusammen. 11, 22 und 33 bleiben stehen.\n\n'
                 '${NumerologyEngine.explainLifePath(_profile!.birthDate)}',
@@ -101,7 +105,11 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             'Was du dir wünschst, aus den Vokalen deines Namens',
             const Color(0xFFA855F7),
             Icons.favorite,
-            sections: soulSections(soul),
+            sections: [
+              ...soulSections(soul),
+              if (soul > 0)
+                ('Ganz persönlich', soulStory(_profile?.firstName ?? 'Du', soul)),
+            ],
             calculation: _method(
               'Gezählt werden nur die Vokale deines Namens.',
               NumerologyEngine.explainNameNumber(
@@ -118,7 +126,11 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             'Was du gut kannst, aus allen Buchstaben',
             const Color(0xFFA855F7),
             Icons.stars,
-            sections: expressionSections(expression),
+            sections: [
+              ...expressionSections(expression),
+              if (expression > 0)
+                ('Ganz persönlich', expressionStory(_profile?.firstName ?? 'Du', expression)),
+            ],
             calculation: _method(
               'Gezählt werden alle Buchstaben deines Namens.',
               NumerologyEngine.explainNameNumber(
@@ -135,7 +147,11 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             'Wie du auf andere wirkst, aus den Konsonanten',
             const Color(0xFF7B1FA2),
             Icons.person,
-            sections: personalitySections(personality),
+            sections: [
+              ...personalitySections(personality),
+              if (personality > 0)
+                ('Ganz persönlich', personalityStory(_profile?.firstName ?? 'Du', personality)),
+            ],
             calculation: _method(
               'Gezählt werden nur die Konsonanten deines Namens.',
               NumerologyEngine.explainNameNumber(

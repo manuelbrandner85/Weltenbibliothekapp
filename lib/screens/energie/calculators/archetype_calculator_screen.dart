@@ -1,6 +1,8 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+import '../../../data/long_texts.dart';
+import '../../../widgets/soul_reading_card.dart';
 import '../../../data/archetype_texts.dart';
 import '../../../models/energie_profile.dart';
 import '../../../services/spirit_self.dart';
@@ -684,9 +686,11 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                         ),
                       ),
                       const SizedBox(height: 16),
-                      _buildDetailedInfoRow('Was dich antreibt', texts.drive),
+                      _buildDetailedInfoRow('Was dich antreibt',
+                          archetypeDrive(_profile?.firstName ?? 'Du', archetypeName)),
                       _buildDetailedInfoRow(
-                          'Das kannst du gut', texts.strength),
+                          'Das kannst du gut',
+                          archetypeStrength(_profile?.firstName ?? 'Du', archetypeName)),
                       _buildDetailedInfoRow('Was du fürchtest',
                           _getPersonalizedFear(archetypeName)),
                       _buildDetailedInfoRow('Achte darauf',

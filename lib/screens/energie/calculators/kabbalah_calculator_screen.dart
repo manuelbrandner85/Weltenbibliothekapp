@@ -2,6 +2,8 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../../data/long_texts.dart';
+import '../../../widgets/soul_reading_card.dart';
 import '../../../data/sephira_texts.dart';
 import '../../../services/spirit_calculations/kabbalah_engine.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';

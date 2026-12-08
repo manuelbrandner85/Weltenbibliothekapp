@@ -3,6 +3,7 @@ import 'package:weltenbibliothek/widgets/cinematic/wb_turntable.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
+import '../../../data/long_texts.dart';
 import '../../../models/energie_profile.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/spirit_calculations/chakra_engine.dart';
@@ -499,7 +500,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
     final weak = all[scan.weakest]!;
     final mantra = scan.help.mantra;
     return [
-      'Am stärksten, ${strong['name']}: ${strong['balanced']}',
+      'Am stärksten, ${strong['name']}: ${strong['balanced']} '
+          '${chakraStories[strong['name']] ?? ''}',
       if (scan.weakest != scan.strongest)
         'Am schwächsten, ${weak['name']}: ${weak['blocked']}',
       mantra == null
