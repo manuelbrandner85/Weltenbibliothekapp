@@ -167,8 +167,7 @@ class _WheelPainter extends CustomPainter {
     }
     // The path turns, not the canvas: the light stays where it is.
     craftRod(canvas, inner.shift(c), 3);
-    craftRod(
-        canvas, Path()..addOval(Rect.fromCircle(center: c, radius: r)), 6);
+    craftRod(canvas, Path()..addOval(Rect.fromCircle(center: c, radius: r)), 6);
   }
 
   @override
@@ -332,12 +331,13 @@ void craftRod(Canvas canvas, Path path, double width,
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round
         ..strokeWidth = width
-        ..color = tint ?? const [
-          Color(0xFF8A6C38),
-          Color(0xFF3A3836),
-          Color(0xFF9A9894),
-          Color(0xFF7E4630),
-        ][kind.index],
+        ..color = tint ??
+            const [
+              Color(0xFF8A6C38),
+              Color(0xFF3A3836),
+              Color(0xFF9A9894),
+              Color(0xFF7E4630),
+            ][kind.index],
     );
     return;
   }
@@ -396,8 +396,8 @@ void craftRod(Canvas canvas, Path path, double width,
       ..colorFilter = tint == null
           ? null
           : ColorFilter.mode(tint.withValues(alpha: 1), BlendMode.modulate)
-      ..shader = ImageShader(photo, TileMode.repeated, TileMode.clamp,
-          Matrix4.identity().storage,
+      ..shader = ImageShader(
+          photo, TileMode.repeated, TileMode.clamp, Matrix4.identity().storage,
           filterQuality: FilterQuality.medium),
   );
 }
@@ -415,7 +415,8 @@ void craftPlate(Canvas canvas, Path path, String part, Color enamel) {
   final photo = WBCraftParts.get(part);
   final solid = enamel.withValues(alpha: 1);
   if (photo == null) {
-    canvas.drawPath(path, Paint()..color = Color.lerp(solid, Colors.black, 0.4)!);
+    canvas.drawPath(
+        path, Paint()..color = Color.lerp(solid, Colors.black, 0.4)!);
     return;
   }
   canvas.drawImageRect(
