@@ -2,10 +2,12 @@ import { fetchNewsRss } from '../lib/ai.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 import {
-  fetchSource, getEnglishTopic, normalizeTopicForSearch, parseAbgeordnete, parseArchive, parseCrossref,
-  parseCuria, parseDocumentCloud, parseEuVotes, parseFec, parseGdelt, parseGleif, parseHudoc,
+  asWebAddress, fetchSource, getEnglishTopic, normalizeTopicForSearch, parseAbgeordnete, parseArchive, parseAwSidejobs,
+  parseAwVotes, parseCore, parseCrossref, parseCuria, parseDestatisFind, parseDocumentCloud, parseEpMeps, parseEurostatToc,
+  parseEuVotes, parseFec, parseGdelt, parseGleif, parseGleifRelations, parseHudoc,
   parseLittleSisEntities, parseLittleSisRelations, parseLobbyRegister, parseOffshore, parseOpenAlex,
-  parseEuropePmc, parsePubmed, parseSemanticScholar, parseTagesschau, parseUsaSpending, parseWikiSearch, parseWorldBank, pickEntity,
+  parseEuropePmc, parsePubmed, parseSemanticScholar, parseTagesschau, parseTed, parseUsaSpending, parseWaybackCdx,
+  parseWikidataNetwork, parseWikiSearch, parseWorldBank, pickEntity, pickPolitician,
   safePhrase, searchUnSanctions,
 } from '../lib/research.js';
 import { translateItems } from '../lib/translate.js';
@@ -64,9 +66,12 @@ async function littleSisRelations(topic, pageNo, category) {
   return { ...parseLittleSisRelations(d), entity: { id: entity.id, name: entity.name, url: entity.url } };
 }
 
-const openAlex = async ({ topic, start, size, pageNo }, sort) => parseOpenAlex(await fetchSource(
+// OpenAlex: a free key raises the daily budget; without it the shared budget applies.
+const openAlexKey = (env) => (env?.OPENALEX_API_KEY ? `&api_key=${enc(env.OPENALEX_API_KEY)}` : '');
+
+const openAlex = async ({ topic, start, size, pageNo, env }, sort) => parseOpenAlex(await fetchSource(
   `https://api.openalex.org/works?filter=title_and_abstract.search:${enc(safePhrase(topic).replace(/[,|:!]/g, ' '))}&per_page=${size}&page=${pageNo}${sort ? `&sort=${sort}` : ''}`
-  + '&select=id,title,doi,publication_year,cited_by_count,authorships,open_access',
+  + `&select=id,title,doi,publication_year,cited_by_count,authorships,open_access${openAlexKey(env)}`,
 ), start, size);
 
 const crossref = async ({ topic, start, size }, sort) => parseCrossref(await fetchSource(
@@ -108,14 +113,37 @@ const worldBank = async ({ q, start, size }) => parseWorldBank(await fetchSource
   { timeout: 15000 },
 ), start, size);
 
-const lobbyRegister = async ({ topic, start, size }) => parseLobbyRegister(await fetchSource(
+const lobbyRegisterV1 = async ({ topic, start, size }) => parseLobbyRegister(await fetchSource(
   `https://www.lobbyregister.bundestag.de/sucheJson?q=${enc(topic)}`,
   { timeout: 15000, ttl: 6 * HOUR },
 ), start, size);
 
+// API V2 of the register pages with a cursor; it is only used when the
+// LOBBYREGISTER_API_KEY secret is set. Same record shape as the search download.
+async function lobbyRegisterV2({ topic, start, size, env }) {
+  const base = `https://api.lobbyregister.bundestag.de/rest/v2/registerentries?q=${enc(topic)}&format=json`;
+  const headers = { Authorization: `ApiKey ${env.LOBBYREGISTER_API_KEY}` };
+  const results = [];
+  let cursor = '';
+  let total = null;
+  for (let i = 0; i < 4 && results.length < start + size; i++) {
+    const d = await fetchSource(`${base}${cursor ? `&cursor=${enc(cursor)}` : ''}`, { timeout: 15000, ttl: 6 * HOUR, headers });
+    results.push(...(Array.isArray(d.results) ? d.results : []));
+    total = d.totalResultCount ?? total;
+    if (!d.cursor || d.cursor === cursor || !d.results?.length) { cursor = ''; break; }
+    cursor = d.cursor;
+  }
+  const r = parseLobbyRegister({ results, totalResultCount: total ?? results.length }, start, size);
+  return { ...r, hasMore: r.hasMore || (!!cursor && results.length >= start + size) };
+}
+
+const lobbyRegister = (p) => (p.env?.LOBBYREGISTER_API_KEY
+  ? firstOf(() => lobbyRegisterV2(p), () => lobbyRegisterV1(p))
+  : lobbyRegisterV1(p));
+
 // Money flows: only amounts that a named source documents, each with a link.
-async function moneyFlows({ topic, q }) {
-  const part = { topic, q, start: 0, size: 20, pageNo: 1 };
+async function moneyFlows({ topic, q, env }) {
+  const part = { topic, q, start: 0, size: 20, pageNo: 1, env };
   const loaders = {
     LittleSis: async () => {
       const donations = await littleSisRelations(topic, 1, 5);
@@ -148,8 +176,8 @@ async function moneyFlows({ topic, q }) {
   return { items, total: items.length, hasMore: false, failedSources };
 }
 
-const wikidataQuery = (sparql) => fetchSource(`https://query.wikidata.org/sparql?format=json&query=${enc(sparql)}`, {
-  timeout: 20000, headers: { Accept: 'application/sparql-results+json' },
+const wikidataQuery = (sparql, opts = {}) => fetchSource(`https://query.wikidata.org/sparql?format=json&query=${enc(sparql)}`, {
+  timeout: 20000, headers: { Accept: 'application/sparql-results+json' }, ...opts,
 });
 
 async function politicians({ q, start, size }) {
@@ -243,6 +271,152 @@ async function keyPersons({ topic }) {
   return { items, total: items.length, hasMore: false, entityId };
 }
 
+// ── Network edges from Wikidata ──
+// Outgoing: board members, owners, holdings, party, offices, employers.
+// Incoming: holdings and boards that point at the entity, companies it owns,
+// people it employs. Each branch has its own limit so the query stays fast.
+async function wikidataNetwork(topic) {
+  const entityId = await resolveEntity(topic);
+  if (!entityId) return { entityId: null, name: '', leis: [], items: [] };
+  const e = `wd:${entityId}`;
+  const d = await wikidataQuery(`SELECT ?dir ?prop ?other ?otherLabel ?lei ?self ?selfLabel WHERE {
+ { SELECT ?dir ?prop ?other WHERE { VALUES ?prop { wdt:P3320 wdt:P127 wdt:P1830 wdt:P102 wdt:P39 wdt:P108 } ${e} ?prop ?other. FILTER(isIRI(?other)) BIND("out" AS ?dir) } LIMIT 150 }
+ UNION { SELECT ?dir ?prop ?other WHERE { VALUES ?prop { wdt:P3320 wdt:P1830 } ?other ?prop ${e}. BIND("in" AS ?dir) } LIMIT 80 }
+ UNION { SELECT ?dir ?prop ?other WHERE { ?other wdt:P127 ${e}. FILTER(EXISTS { ?other wdt:P159 [] } || EXISTS { ?other wdt:P1454 [] } || EXISTS { ?other wdt:P452 [] }) BIND(wdt:P127 AS ?prop) BIND("in" AS ?dir) } LIMIT 80 }
+ UNION { SELECT ?dir ?prop ?other WHERE { ?other wdt:P108 ${e}. ?other wdt:P31 wd:Q5. BIND(wdt:P108 AS ?prop) BIND("in" AS ?dir) } LIMIT 40 }
+ UNION { ${e} wdt:P1278 ?lei. }
+ UNION { BIND(${e} AS ?self) }
+ SERVICE wikibase:label { bd:serviceParam wikibase:language "de,mul,en". }
+}`, { ttl: 6 * HOUR });
+  return parseWikidataNetwork(d, entityId, normalizeTopicForSearch(topic));
+}
+
+// ── GLEIF level 2: parents and children of one LEI ──
+const gleif = (path, opts = {}) => fetchSource(`https://api.gleif.org/api/v1/${path}`, {
+  headers: { Accept: 'application/vnd.api+json' }, ttl: 6 * HOUR, ...opts,
+});
+const unless404 = (p) => p.catch((e) => { if (e.message === 'HTTP 404') return null; throw e; });
+
+async function gleifRelations(self) {
+  const [directParent, ultimateParent, children] = await Promise.all([
+    unless404(gleif(`lei-records/${self.lei}/direct-parent`)),
+    unless404(gleif(`lei-records/${self.lei}/ultimate-parent`)),
+    unless404(gleif(`lei-records/${self.lei}/direct-children?page%5Bsize%5D=50`)),
+  ]);
+  return parseGleifRelations(self, { directParent, ultimateParent, children });
+}
+
+// The LEI comes from Wikidata (P1278) and otherwise from a GLEIF record
+// whose legal name is the topic itself.
+async function gleifSelf(topic, network) {
+  const lei = network?.leis?.[0];
+  if (lei) return { lei, name: network.name || normalizeTopicForSearch(topic) };
+  const q = normalizeTopicForSearch(topic);
+  const found = parseGleif(await gleif(`lei-records?filter%5Bfulltext%5D=${enc(q)}&page%5Bsize%5D=50`));
+  const hit = pickEntity(found.items.filter((c) => c.status === 'ACTIVE'), q) || pickEntity(found.items, q);
+  return hit ? { lei: hit.lei, name: hit.name } : null;
+}
+
+// ── abgeordnetenwatch.de: side jobs and votes of one politician (CC0, 30 requests a minute) ──
+const AW = 'https://api.abgeordnetenwatch.de/api/v2';
+const AW_LICENSE = { license: 'CC0 1.0', attribution: 'abgeordnetenwatch.de' };
+
+async function awPolitician(topic) {
+  const name = normalizeTopicForSearch(topic);
+  const politician = pickPolitician(await fetchSource(`${AW}/politicians?label%5Bcn%5D=${enc(name)}&range_end=10`, { ttl: HOUR }), name);
+  if (!politician) return null;
+  const m = await fetchSource(
+    `${AW}/candidacies-mandates?politician=${politician.id}&type=mandate&sort_by=id&sort_direction=desc&range_end=5`, { ttl: HOUR },
+  );
+  return { ...politician, mandates: (Array.isArray(m.data) ? m.data : []).map((x) => ({ id: x.id, label: x.label || '' })) };
+}
+
+async function awSidejobs({ topic, start, size }) {
+  const politician = await awPolitician(topic);
+  if (!politician?.mandates.length) return { items: [], total: 0, hasMore: false, politician, ...AW_LICENSE };
+  const ids = politician.mandates.map((m) => m.id).join(',');
+  const d = await fetchSource(`${AW}/sidejobs?mandates%5Bin%5D=%5B${ids}%5D&range_start=${start}&range_end=${size}`);
+  return { ...parseAwSidejobs(d, start, size, politician.url), politician, ...AW_LICENSE };
+}
+
+async function awVotes({ topic, start, size }) {
+  const politician = await awPolitician(topic);
+  const mandate = politician?.mandates[0];
+  if (!mandate) return { items: [], total: 0, hasMore: false, politician, ...AW_LICENSE };
+  const d = await fetchSource(`${AW}/votes?mandate=${mandate.id}&range_start=${start}&range_end=${size}&sort_by=id&sort_direction=desc`);
+  return { ...parseAwVotes(d, start, size), politician, mandate: mandate.label, ...AW_LICENSE };
+}
+
+// ── European Parliament: current MEPs, filtered here (no name search in the API) ──
+const europarlMeps = async ({ q, start, size }) => ({
+  ...parseEpMeps(await fetchSource(
+    'https://data.europarl.europa.eu/api/v2/meps/show-current?format=application%2Fld%2Bjson&offset=0&limit=1000',
+    { timeout: 20000, ttl: 24 * HOUR, headers: { Accept: 'application/ld+json' } },
+  ), q, start, size),
+  license: 'CC BY 4.0',
+  attribution: 'Europäisches Parlament, Open Data Portal',
+});
+
+// ── TED: EU public procurement notices where the topic won or bought ──
+async function tedNotices({ q, pageNo, size }) {
+  const name = safePhrase(q);
+  const d = await fetchSource('https://api.ted.europa.eu/v3/notices/search', {
+    method: 'POST',
+    timeout: 20000,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      query: `(winner-name~"${name}" OR buyer-name~"${name}") SORT BY publication-date DESC`,
+      fields: ['publication-number', 'notice-title', 'publication-date', 'buyer-name', 'winner-name', 'notice-type'],
+      limit: size,
+      page: pageNo,
+    }),
+  });
+  return { ...parseTed(d, pageNo, size), attribution: 'TED – Tenders Electronic Daily, Amt für Veröffentlichungen der EU' };
+}
+
+// ── Official statistics: table codes and titles only, no data pulls ──
+async function statisticsTables({ topic, q }) {
+  const loaders = {
+    Destatis: async () => parseDestatisFind(await fetchSource('https://genesis.destatis.de/genesisWS/rest/2020/find/find', {
+      method: 'POST',
+      timeout: 15000,
+      ttl: 24 * HOUR,
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `term=${enc(normalizeTopicForSearch(topic))}&category=tables&pagelength=20&language=de`,
+    })).items,
+    Eurostat: async () => parseEurostatToc(await fetchSource(
+      'https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=de',
+      { as: 'text', timeout: 20000, ttl: 24 * HOUR },
+    ), normalizeTopicForSearch(topic)).items,
+  };
+  const names = Object.keys(loaders);
+  const results = await Promise.allSettled(names.map((n) => loaders[n]()));
+  const failedSources = names.filter((_, i) => results[i].status === 'rejected');
+  if (failedSources.length === names.length) throw results[0].reason;
+  const items = results.flatMap((r) => r.value || []);
+  return { items, total: items.length, hasMore: false, failedSources, query: q };
+}
+
+// ── Wayback Machine: snapshot dates of a web address ──
+async function waybackSnapshots({ topic, start, size }) {
+  const address = asWebAddress(topic);
+  if (!address) {
+    return { items: [], total: 0, hasMore: false, note: 'Die Archivsuche braucht eine Webadresse, zum Beispiel bundestag.de.' };
+  }
+  const rows = await fetchSource(
+    `https://web.archive.org/cdx/search/cdx?url=${enc(address)}&output=json&limit=-300&collapse=digest`
+    + '&filter=statuscode:200&fl=timestamp,original,statuscode',
+    { timeout: 20000, ttl: HOUR },
+  );
+  return { ...parseWaybackCdx(rows, start, size), address };
+}
+
+// ── CORE: open access full texts (without key 5 requests in 10 s) ──
+const corePapers = async ({ topic, start, size, env }) => parseCore(await fetchSource(
+  `https://api.core.ac.uk/v3/search/works/?q=${enc(safePhrase(topic))}&limit=${size}&offset=${start}`,
+  { timeout: 20000, retries: 1, headers: env?.CORE_API_KEY ? { Authorization: `Bearer ${env.CORE_API_KEY}` } : {} },
+), start, size);
+
 async function scandals({ topic, size, pageNo }) {
   const tagesschau = async () => ({
     ...parseTagesschau(await fetchSource(
@@ -294,7 +468,7 @@ export const SOURCES = {
   abgeordnete: {
     list: 'politicians',
     load: async ({ topic, start, size }) => parseAbgeordnete(await fetchSource(
-      `https://www.abgeordnetenwatch.de/api/v2/politicians?label%5Bcn%5D=${enc(topic)}&range_start=${start}&range_end=${size}`,
+      `${AW}/politicians?label%5Bcn%5D=${enc(topic)}&range_start=${start}&range_end=${size}`,
     ), start, size),
     searchUrl: (q) => `https://www.abgeordnetenwatch.de/profile?politician_search_keys=${enc(q)}`,
   },
@@ -404,25 +578,62 @@ export const SOURCES = {
   },
   moneyflows: { list: 'items', load: moneyFlows },
   // Owners and subsidiaries as documented by LittleSis.
+  // Owners and subsidiaries as edges: LittleSis, GLEIF level 2 and Wikidata.
+  // GLEIF and Wikidata answer in full on the first page.
   openownership: {
     list: 'items',
     load: async ({ topic, pageNo }) => {
-      const parts = [await littleSisRelations(topic, pageNo, 10), await littleSisRelations(topic, pageNo, 11)];
-      const own = String(parts[0].entity?.id ?? '');
-      const items = parts.flatMap((p) => p.items).map((r) => ({
-        id: r.id,
-        name: r.entity1Id === own ? r.entity2 : r.entity1,
-        type: r.relationType,
-        country: '',
-        jurisdiction: r.share ? `${r.share} %` : '',
-        controlChain: r.description,
-        source: 'LittleSis',
-        url: r.url,
-      }));
-      const hasMore = parts.some((p) => p.hasMore);
-      return { items, total: hasMore || pageNo > 1 ? null : items.length, hasMore };
+      const network = pageNo === 1 ? wikidataNetwork(topic) : null;
+      const loaders = {
+        LittleSis: async () => {
+          const parts = [await littleSisRelations(topic, pageNo, 10), await littleSisRelations(topic, pageNo, 11)];
+          const own = String(parts[0].entity?.id ?? '');
+          const items = parts.flatMap((p) => p.items).map((r) => ({
+            id: r.id,
+            name: r.entity1Id === own ? r.entity2 : r.entity1,
+            type: r.relationType,
+            country: '',
+            jurisdiction: r.share ? `${r.share} %` : '',
+            controlChain: r.description,
+            from: r.entity1,
+            to: r.entity2,
+            relation: r.relationType,
+            source: 'LittleSis',
+            url: r.url,
+          }));
+          return { items, hasMore: parts.some((p) => p.hasMore) };
+        },
+      };
+      if (network) {
+        loaders.GLEIF = async () => {
+          const self = await gleifSelf(topic, await network.catch(() => null));
+          return { items: self ? (await gleifRelations(self)).items : [], hasMore: false };
+        };
+        loaders.Wikidata = async () => ({
+          items: (await network).items.filter((e) => e.property === 'P127' || e.property === 'P1830').map((e) => ({
+            ...e, type: e.relation, country: '', jurisdiction: '', controlChain: `${e.from} ${e.relation} ${e.to}`,
+          })),
+          hasMore: false,
+        });
+      }
+      const names = Object.keys(loaders);
+      const results = await Promise.allSettled(names.map((n) => loaders[n]()));
+      const failedSources = names.filter((_, i) => results[i].status === 'rejected');
+      if (failedSources.length === names.length) throw results[0].reason;
+      const items = results.flatMap((r) => r.value?.items || []);
+      const hasMore = results.some((r) => r.value?.hasMore);
+      return { items, total: hasMore || pageNo > 1 ? null : items.length, hasMore, failedSources };
     },
     searchUrl: (q) => `https://littlesis.org/search?q=${enc(q)}`,
+  },
+  // Board seats, owners, holdings, party, offices and employers from Wikidata.
+  'wikidata-network': {
+    list: 'items',
+    load: async ({ topic }) => {
+      const r = await wikidataNetwork(topic);
+      return { ...r, total: r.items.length, hasMore: false, license: 'CC0 1.0', attribution: 'Wikidata' };
+    },
+    searchUrl: (q) => `https://www.wikidata.org/w/index.php?search=${enc(q)}`,
   },
   // Positions in companies and boards as documented by LittleSis.
   'oc-network': {
@@ -505,6 +716,45 @@ export const SOURCES = {
     list: 'items',
     load: politicians,
     searchUrl: (q) => `https://www.wikidata.org/w/index.php?search=${enc(`${q} haswbstatement:P106=Q82955`)}`,
+  },
+
+  nebentaetigkeiten: {
+    list: 'sidejobs',
+    load: awSidejobs,
+    searchUrl: (q) => `https://www.abgeordnetenwatch.de/profile?politician_search_keys=${enc(q)}`,
+  },
+  abstimmungen: {
+    list: 'votes',
+    load: awVotes,
+    searchUrl: (q) => `https://www.abgeordnetenwatch.de/profile?politician_search_keys=${enc(q)}`,
+  },
+  'eu-abgeordnete': {
+    list: 'meps',
+    load: europarlMeps,
+    searchUrl: (q) => `https://www.europarl.europa.eu/meps/de/search/advanced?name=${enc(q)}`,
+  },
+  ted: {
+    list: 'items',
+    load: tedNotices,
+    searchUrl: (q) => `https://ted.europa.eu/de/search/result?FT=${enc(q)}`,
+  },
+  statistik: {
+    list: 'items',
+    ttl: 24 * HOUR,
+    load: statisticsTables,
+    searchUrl: () => 'https://genesis.destatis.de/datenbank/online/',
+  },
+  wayback: {
+    list: 'items',
+    ttl: HOUR,
+    load: waybackSnapshots,
+    searchUrl: (q) => (asWebAddress(q) ? `https://web.archive.org/web/*/${asWebAddress(q)}` : `https://web.archive.org/search?query=${enc(q)}`),
+  },
+  core: {
+    list: 'papers',
+    size: 10,
+    load: async (p) => translateTitles(await corePapers(p), ['title'], p.env),
+    searchUrl: (q) => `https://core.ac.uk/search?q=${enc(q)}`,
   },
 
   // ── No open data without a key: honest search links ──

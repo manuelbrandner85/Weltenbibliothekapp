@@ -238,7 +238,7 @@ export function parseLobbyRegister(d, start, size) {
         || `https://www.lobbyregister.bundestag.de/suche/${r.registerNumber}`,
     };
   }).filter((e) => e.name);
-  return page(all.slice(start, start + size), d.resultCount ?? all.length, start + size < all.length);
+  return page(all.slice(start, start + size), d.totalResultCount ?? d.resultCount ?? all.length, start + size < all.length);
 }
 
 export function parseArchive(d, start, size, extra = {}) {
@@ -641,4 +641,257 @@ export function parseIodaEvents(d) {
       eventType: 'outage',
     };
   }).sort((a, b) => b.start - a.start);
+}
+
+// ── abgeordnetenwatch.de (CC0) ─────────────────────────────────────────────
+const awWeb = (u) => String(u || '').replace('://api.abgeordnetenwatch.de', '://www.abgeordnetenwatch.de');
+
+// Only a politician whose name is the search term, or the single hit.
+export function pickPolitician(d, name) {
+  const all = list(d.data).filter((p) => p && p.id);
+  const want = String(name).trim().toLowerCase();
+  const p = all.find((x) => String(x.label || '').trim().toLowerCase() === want)
+    || (all.length === 1 && (d.meta?.result?.total ?? 1) === 1 ? all[0] : null);
+  if (!p) return null;
+  return { id: p.id, name: p.label || '', party: p.party?.label || '', url: awWeb(p.abgeordnetenwatch_url) };
+}
+
+export function parseAwSidejobs(d, start, size, profileUrl = '') {
+  const total = d.meta?.result?.total ?? 0;
+  return page(list(d.data).map((s) => ({
+    id: s.id,
+    title: s.label || '',
+    organization: s.sidejob_organization?.label || '',
+    category: s.category || '',
+    income: typeof s.income === 'number' ? s.income : null,
+    incomeLevel: s.income_level ?? null,
+    interval: s.interval ?? null,
+    city: s.field_city?.label || '',
+    country: s.field_country?.label || '',
+    topics: list(s.field_topics).map((t) => t.label).filter(Boolean),
+    date: String(s.data_change_date || '').slice(0, 10),
+    url: profileUrl || awWeb(s.api_url),
+    source: 'abgeordnetenwatch.de',
+  })).filter((s) => s.title), total, start + size < total);
+}
+
+const AW_VOTES = { yes: 'Ja', no: 'Nein', abstain: 'Enthaltung', no_show: 'Nicht abgestimmt' };
+
+export function parseAwVotes(d, start, size) {
+  const total = d.meta?.result?.total ?? 0;
+  return page(list(d.data).map((v) => ({
+    id: v.id,
+    title: String(v.poll?.label || '').trim(),
+    vote: AW_VOTES[v.vote] || v.vote || '',
+    voteRaw: v.vote || '',
+    fraction: v.fraction?.label || '',
+    mandate: v.mandate?.label || '',
+    url: awWeb(v.poll?.abgeordnetenwatch_url),
+    source: 'abgeordnetenwatch.de',
+  })).filter((v) => v.title), total, start + size < total);
+}
+
+// ── European Parliament Open Data (CC BY 4.0) ──────────────────────────────
+const fold = (s) => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+// The API has no name filter: every word of the query must occur in the name.
+export function parseEpMeps(d, query, start, size) {
+  const words = fold(query).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1);
+  if (!words.length) return page([], 0, false);
+  const all = list(d.data).map((m) => ({
+    id: String(m.identifier || String(m.id || '').split('/').pop()),
+    name: [m.givenName, m.familyName].filter(Boolean).join(' ') || m.label || '',
+    country: m['api:country-of-representation'] || '',
+    group: m['api:political-group'] || '',
+    source: 'Europäisches Parlament',
+  })).filter((m) => m.name && words.every((w) => fold(m.name).split(/[^\p{L}\p{N}]+/u).includes(w)))
+    .map((m) => ({ ...m, url: `https://www.europarl.europa.eu/meps/de/${m.id}` }));
+  return page(all.slice(start, start + size), all.length, start + size < all.length);
+}
+
+// ── GLEIF level 2: parents and children as edges ───────────────────────────
+function gleifNode(r) {
+  const e = r?.attributes?.entity || {};
+  const lei = r?.attributes?.lei || r?.id || '';
+  return {
+    lei,
+    name: e.legalName?.name || '',
+    country: e.headquartersAddress?.country || e.legalAddress?.country || '',
+    jurisdiction: e.jurisdiction || '',
+  };
+}
+
+// self: { lei, name }. Each relation is { data } of the GLEIF answer or null.
+export function parseGleifRelations(self, { directParent, ultimateParent, children }) {
+  const edges = [];
+  const add = (node, type, parentIsOther) => {
+    if (!node.name || !node.lei || node.lei === self.lei) return;
+    const from = parentIsOther ? node.name : self.name;
+    const to = parentIsOther ? self.name : node.name;
+    edges.push({
+      id: `gleif-${type}-${node.lei}`,
+      name: node.name,
+      type: { direct: 'Direkte Muttergesellschaft', ultimate: 'Oberste Muttergesellschaft', child: 'Tochtergesellschaft' }[type],
+      country: node.country,
+      jurisdiction: node.jurisdiction,
+      controlChain: `${from} → ${to}`,
+      from, to, fromLei: parentIsOther ? node.lei : self.lei, toLei: parentIsOther ? self.lei : node.lei,
+      relation: 'kontrolliert (Konsolidierung laut GLEIF)',
+      lei: node.lei,
+      source: 'GLEIF',
+      url: `https://search.gleif.org/#/record/${node.lei}`,
+    });
+  };
+  const direct = directParent?.data ? gleifNode(directParent.data) : null;
+  const ultimate = ultimateParent?.data ? gleifNode(ultimateParent.data) : null;
+  if (direct) add(direct, 'direct', true);
+  if (ultimate && ultimate.lei !== direct?.lei) add(ultimate, 'ultimate', true);
+  for (const c of list(children?.data)) add(gleifNode(c), 'child', false);
+  const p = children?.meta?.pagination || {};
+  return { items: edges, childrenTotal: p.total ?? list(children?.data).length };
+}
+
+// ── Wikidata network edges ─────────────────────────────────────────────────
+export const WIKIDATA_RELATIONS = {
+  P3320: 'hat im Leitungsgremium',
+  P127: 'gehört (teilweise) zu',
+  P1830: 'besitzt',
+  P102: 'Mitglied der Partei',
+  P39: 'hat/hatte das Amt',
+  P108: 'arbeitet/arbeitete für',
+};
+
+export function parseWikidataNetwork(d, entityId, fallbackName = '') {
+  const rows = list(d.results?.bindings);
+  const qid = (v) => String(v || '').split('/').pop();
+  const label = (b, k) => {
+    const s = b[`${k}Label`]?.value || '';
+    return /^Q\d+$/.test(s) ? '' : s;
+  };
+  const selfRow = rows.find((b) => b.self);
+  const selfName = (selfRow && label(selfRow, 'self')) || fallbackName;
+  const leis = [...new Set(rows.map((b) => b.lei?.value).filter(Boolean))];
+  const seen = new Set();
+  const edges = rows.filter((b) => b.prop && b.other).map((b) => {
+    const property = qid(b.prop.value);
+    const otherId = qid(b.other.value);
+    const otherName = label(b, 'other');
+    const out = b.dir?.value !== 'in';
+    return {
+      id: `wd-${out ? entityId : otherId}-${property}-${out ? otherId : entityId}`,
+      from: out ? selfName : otherName,
+      fromId: out ? entityId : otherId,
+      to: out ? otherName : selfName,
+      toId: out ? otherId : entityId,
+      property,
+      relation: WIKIDATA_RELATIONS[property] || property,
+      name: otherName,
+      url: `https://www.wikidata.org/wiki/${otherId}`,
+      source: 'Wikidata',
+    };
+  }).filter((e) => e.from && e.to && !seen.has(e.id) && seen.add(e.id));
+  return { entityId, name: selfName, leis, items: edges };
+}
+
+// ── TED – Tenders Electronic Daily ─────────────────────────────────────────
+// Multilingual fields: { deu: [...], eng: [...] } -> German, English or first.
+function tedText(v) {
+  if (!v) return '';
+  if (typeof v === 'string') return v;
+  if (Array.isArray(v)) return v.filter(Boolean).join(', ');
+  const pick = v.deu ?? v.DEU ?? v.eng ?? v.ENG ?? Object.values(v)[0];
+  return Array.isArray(pick) ? [...new Set(pick.filter(Boolean))].join(', ') : String(pick ?? '');
+}
+
+export function parseTed(d, pageNo, size) {
+  const total = Number(d.totalNoticeCount) || 0;
+  return page(list(d.notices).map((n) => {
+    const id = n['publication-number'] || '';
+    return {
+      id,
+      title: tedText(n['notice-title']),
+      buyer: tedText(n['buyer-name']),
+      winner: tedText(n['winner-name']),
+      date: String(n['publication-date'] || '').slice(0, 10),
+      type: n['notice-type'] || '',
+      url: `https://ted.europa.eu/de/notice/-/detail/${id}`,
+      source: 'TED',
+    };
+  }).filter((n) => n.id && n.title), total, pageNo * size < total);
+}
+
+// ── Official statistics: table search only ─────────────────────────────────
+export function parseDestatisFind(d) {
+  return page(list(d.Tables).map((t) => ({
+    code: t.Code || '',
+    title: String(t.Content || '').replace(/\s+/g, ' ').trim(),
+    period: t.Time || '',
+    url: `https://genesis.destatis.de/datenbank/online/table/${t.Code}`,
+    source: 'Destatis (GENESIS-Online)',
+    license: 'Datenlizenz Deutschland – Namensnennung – Version 2.0',
+  })).filter((t) => t.code && t.title));
+}
+
+// Eurostat table of contents as tab separated text, one row per table.
+export function parseEurostatToc(text, query, max = 20) {
+  const words = fold(query).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2);
+  if (!words.length) return page([]);
+  const seen = new Set();
+  const items = [];
+  for (const line of String(text).split('\n')) {
+    if (items.length >= max) break;
+    const [title, code, type, updated, , from, to] = line.split('\t').map((c) => c.replace(/^"|"$/g, '').trim());
+    if (!code || (type !== 'dataset' && type !== 'table') || seen.has(code)) continue;
+    const t = fold(title);
+    if (!words.every((w) => t.includes(w))) continue;
+    seen.add(code);
+    items.push({
+      code,
+      title,
+      period: from && to ? `${from}–${to}` : '',
+      updated: updated || '',
+      url: `https://ec.europa.eu/eurostat/databrowser/view/${code}/default/table?lang=de`,
+      source: 'Eurostat',
+      license: 'CC BY 4.0',
+    });
+  }
+  return page(items);
+}
+
+// ── Wayback Machine CDX ────────────────────────────────────────────────────
+// "spiegel.de" or "https://www.spiegel.de/x" -> "spiegel.de/x", else null.
+export function asWebAddress(topic) {
+  const s = String(topic || '').trim();
+  const m = s.match(/^(?:https?:\/\/)?((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63})(\/[^\s]*)?$/i);
+  return m ? `${m[1].toLowerCase()}${m[2] || ''}` : null;
+}
+
+// CDX rows with a header row; newest first.
+export function parseWaybackCdx(rows, start, size) {
+  const [head, ...data] = list(rows);
+  const col = (name) => list(head).indexOf(name);
+  const [ts, orig, status] = [col('timestamp'), col('original'), col('statuscode')];
+  if (ts < 0 || orig < 0) return page([], 0, false);
+  const all = data.filter((r) => Array.isArray(r) && /^\d{8,14}$/.test(r[ts] || '')).map((r) => ({
+    timestamp: r[ts],
+    date: `${r[ts].slice(0, 4)}-${r[ts].slice(4, 6)}-${r[ts].slice(6, 8)}`,
+    url: r[orig],
+    archiveUrl: `https://web.archive.org/web/${r[ts]}/${r[orig]}`,
+    statusCode: Number(r[status]) || 200,
+    source: 'Internet Archive Wayback Machine',
+  })).sort((a, b) => b.timestamp.localeCompare(a.timestamp));
+  return page(all.slice(start, start + size), all.length, start + size < all.length);
+}
+
+// ── CORE: open access full texts ───────────────────────────────────────────
+export function parseCore(d, start, size) {
+  const total = Number(d.totalHits) || 0;
+  return page(list(d.results).map((w) => paper({
+    id: w.id, title: w.title, year: w.yearPublished,
+    authors: list(w.authors).map((a) => a?.name), citations: w.citationCount,
+    doi: w.doi, abstract: w.abstract,
+    openAccess: w.downloadUrl || list(w.sourceFulltextUrls)[0] || null,
+    url: list(w.links).find((l) => l?.type === 'display')?.url || `https://core.ac.uk/works/${w.id}`,
+    source: 'CORE',
+  })).filter((p) => p.title), total, start + size < total);
 }
