@@ -19,6 +19,7 @@ import 'tools/reality_architect_screen.dart';
 import 'tools/rv_trainer_screen.dart';
 import 'ursprung_timeline_screen.dart';
 import 'nature_place_screen.dart';
+import '../shared/lehre_screens.dart';
 
 /// Start page of the world Ursprung.
 class UrsprungHomeTab extends StatelessWidget {
@@ -46,6 +47,19 @@ class UrsprungHomeTab extends StatelessWidget {
       learnSub: 'Alle Module, frei zu öffnen',
       learnFooter: const _Sources(),
       ways: [
+        WBWay(
+          photo: 'assets/hall/wide.webp',
+          icon: Icons.menu_book_rounded,
+          label: 'Bibliothek',
+          sub: 'Verborgenes Wissen als Lehre',
+          onTap: () => Navigator.push<void>(
+            context,
+            MaterialPageRoute(
+              builder: (_) =>
+                  const LehreBibliothekScreen(world: WBWorld.ursprung),
+            ),
+          ),
+        ),
         WBWay(
           photo: wbToolPhoto('ursprung_uebungen'),
           icon: Icons.self_improvement_rounded,

@@ -14,6 +14,7 @@ import 'kaninchenbau/kaninchenbau_screen.dart';
 import 'tools/osint_tools_hub.dart';
 import 'claim_check_screen.dart';
 import 'world_today_screen.dart';
+import '../shared/lehre_screens.dart';
 
 /// Start page of the world Materie.
 class MaterieHomeTabV5 extends StatefulWidget {
@@ -106,6 +107,19 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
         ),
       ],
       ways: [
+        WBWay(
+          photo: 'assets/hall/wide.webp',
+          icon: Icons.menu_book_rounded,
+          label: 'Bibliothek',
+          sub: 'Verborgenes Wissen als Lehre',
+          onTap: () => Navigator.push<void>(
+            context,
+            MaterialPageRoute(
+              builder: (_) =>
+                  const LehreBibliothekScreen(world: WBWorld.materie),
+            ),
+          ),
+        ),
         WBWay(
           photo: wbToolPhoto('materie_recherche'),
           icon: Icons.auto_stories_rounded,

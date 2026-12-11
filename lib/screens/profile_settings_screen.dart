@@ -22,7 +22,6 @@ import '../services/privacy_mode_service.dart'; // 🛡️ D3
 import '../services/account_service.dart'; // ⚠️ v117 Konto-Verwaltung
 import '../services/unified_profile_service.dart'; // v117 Identitaet
 import 'shared/profile_editor_screen.dart'; // 🆕 NEW EDITOR
-import 'shared/secret_library_screen.dart'; // 📚 Geheime Bibliothek
 import '../widgets/cross_world_overview_card.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
@@ -348,13 +347,6 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
                         const SizedBox(height: 32),
 
-                        // 📚 GEHEIME BIBLIOTHEK
-                        _buildSectionHeader(
-                            'Geheime Bibliothek', const Color(0xFFC9A84C)),
-                        const SizedBox(height: 12),
-                        _buildSecretLibraryCard(),
-
-                        const SizedBox(height: 32),
 
                         // 🛡️ D3 Privacy-Mode für OSINT-Tools
                         _buildSectionHeader(
@@ -1760,84 +1752,6 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
               ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  /// 📚 Geheime Bibliothek — Card.
-  Widget _buildSecretLibraryCard() {
-    const gold = Color(0xFFC9A84C);
-    const goldLight = Color(0xFFE0C872);
-
-    return InkWell(
-      borderRadius: BorderRadius.circular(14),
-      onTap: () {
-        HapticService.lightImpact();
-        Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const SecretLibraryScreen()),
-        );
-      },
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              gold.withValues(alpha: 0.25),
-              gold.withValues(alpha: 0.08)
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: gold.withValues(alpha: 0.6),
-            width: 1.4,
-          ),
-        ),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: WBBoxDecoration(
-                color: gold.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Icon(
-                Icons.menu_book,
-                color: goldLight,
-                size: 22,
-              ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Die Geheime Bibliothek',
-                    style: TextStyle(
-                      color: goldLight,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'Originalquellen · 6 Kategorien',
-                    style: TextStyle(
-                      color: goldLight.withValues(alpha: 0.75),
-                      fontSize: 14,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Icon(
-              Icons.chevron_right,
-              color: goldLight,
             ),
           ],
         ),

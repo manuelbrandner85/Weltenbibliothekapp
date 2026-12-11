@@ -16,7 +16,10 @@ import 'book_detail_screen.dart';
 import '../../widgets/wb_empty_text.dart';
 
 class SecretLibraryScreen extends StatefulWidget {
-  const SecretLibraryScreen({super.key});
+  const SecretLibraryScreen({super.key, this.only});
+
+  /// Category keys to show (for example the ones of one world). All if null.
+  final List<String>? only;
 
   @override
   State<SecretLibraryScreen> createState() => _SecretLibraryScreenState();
@@ -25,7 +28,7 @@ class SecretLibraryScreen extends StatefulWidget {
 class _SecretLibraryScreenState extends State<SecretLibraryScreen>
     with TickerProviderStateMixin {
   // dart2js stolpert über const List<Record> → final Liste umgangen.
-  static final List<(String, String)> _categories = <(String, String)>[
+  static final List<(String, String)> _all = <(String, String)>[
     ('CIA', 'cia'),
     ('Hermetik', 'hermetik'),
     ('Alchemie', 'alchemie'),
@@ -33,6 +36,10 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
     ('Philosophie', 'philosophie'),
     ('Mystik', 'mystik'),
   ];
+
+  late final List<(String, String)> _categories = widget.only == null
+      ? _all
+      : _all.where((c) => widget.only!.contains(c.$2)).toList();
 
   late final AnimationController _candleCtrl;
   late final TabController _tabCtrl;

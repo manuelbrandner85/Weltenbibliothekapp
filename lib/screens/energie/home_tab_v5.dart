@@ -15,6 +15,7 @@ import 'chakra_hub_screen.dart';
 import 'energie_live_chat_screen.dart';
 import 'energie_day_screen.dart';
 import 'spirit_tab_modern.dart';
+import '../shared/lehre_screens.dart';
 
 /// Start page of the world Energie.
 class EnergieHomeTabV5 extends StatefulWidget {
@@ -80,6 +81,19 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5> {
         ),
       ],
       ways: [
+        WBWay(
+          photo: 'assets/hall/wide.webp',
+          icon: Icons.menu_book_rounded,
+          label: 'Bibliothek',
+          sub: 'Verborgenes Wissen als Lehre',
+          onTap: () => Navigator.push<void>(
+            context,
+            MaterialPageRoute(
+              builder: (_) =>
+                  const LehreBibliothekScreen(world: WBWorld.energie),
+            ),
+          ),
+        ),
         WBWay(
           photo: 'assets/images/spirit/tarot.webp',
           icon: Icons.auto_awesome_rounded,

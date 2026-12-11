@@ -12,6 +12,7 @@ import 'tools/power_tools.dart';
 import 'vorhang_symbol_decoder_screen.dart';
 import 'see_through_screen.dart';
 import 'unseen/unseen_screen.dart';
+import '../shared/lehre_screens.dart';
 
 /// Start page of the world Vorhang.
 class VorhangHomeTab extends StatelessWidget {
@@ -35,6 +36,19 @@ class VorhangHomeTab extends StatelessWidget {
       learnPhoto: wbToolPhoto('vorhang_lernen'),
       learnSub: 'Macht und Manipulation verstehen',
       ways: [
+        WBWay(
+          photo: 'assets/hall/wide.webp',
+          icon: Icons.menu_book_rounded,
+          label: 'Bibliothek',
+          sub: 'Verborgenes Wissen als Lehre',
+          onTap: () => Navigator.push<void>(
+            context,
+            MaterialPageRoute(
+              builder: (_) =>
+                  const LehreBibliothekScreen(world: WBWorld.vorhang),
+            ),
+          ),
+        ),
         WBWay(
           photo: wbToolPhoto('vorhang_decoder'),
           icon: Icons.visibility_outlined,

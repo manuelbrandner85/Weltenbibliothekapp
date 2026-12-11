@@ -15,7 +15,7 @@ import '../services/kaninchenbau_service.dart';
 import '../widgets/kb_design.dart';
 import '../widgets/kb_result_list.dart';
 import '../widgets/network_3d_view.dart';
-import '../../../../utils/wb_network_image.dart';
+import '../../../../widgets/visualisierung/wb_photo_network.dart';
 import '../../../../widgets/wb_empty_text.dart';
 
 class NetworkCard extends StatefulWidget {
@@ -47,10 +47,7 @@ class NetworkCard extends StatefulWidget {
   State<NetworkCard> createState() => _NetworkCardState();
 }
 
-class _NetworkCardState extends State<NetworkCard>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _breath;
-
+class _NetworkCardState extends State<NetworkCard> {
   // 2026-06-07: Quellen-Modus. 'wd' (Wikidata, default), 'kg' (eigene
   // Notizen), 'st' (Saved-Threads), 'all' (zusammengefuehrt).
   String _sourceMode = 'wd';
@@ -119,23 +116,6 @@ class _NetworkCardState extends State<NetworkCard>
     });
   }
 
-  @override
-  void initState() {
-    super.initState();
-    _breath = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 8),
-    )..repeat();
-  }
-
-  @override
-  void dispose() {
-    _breath.dispose();
-    super.dispose();
-  }
-
-  /// Gruppiert Outer-Nodes nach Beziehungs-Label (basierend auf edges).
-  /// Returnt: { 'Mitglied': [n1, n3], 'Vorsitz': [n2], … }
   Map<String, List<NetworkNode>> _clusterByRelation(List<NetworkNode> nodes) {
     final clusters = <String, List<NetworkNode>>{};
     final edgeByTo = <String, NetworkEdge>{};
@@ -247,9 +227,30 @@ class _NetworkCardState extends State<NetworkCard>
                 ? _buildLoading()
                 : _effectiveNodes.length <= 1
                     ? _buildEmpty()
-                    : AnimatedBuilder(
-                        animation: _breath,
-                        builder: (_, __) => _buildGraph(_breath.value),
+                    : ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: WBPhotoNetwork(
+                          nodes: [
+                            for (final n in _drawnNodes)
+                              WBNetNode(
+                                id: n.id,
+                                label: n.label,
+                                color: _networkTypeColor(n.type),
+                                fallbackPhoto: _networkTypePhoto(n.type),
+                                imageUrl: n.imageUrl,
+                                weight: n.id == 'center' ? 1 : n.weight,
+                              ),
+                          ],
+                          edges: [
+                            for (final e in _effectiveEdges)
+                              WBNetEdge(e.fromId, e.toId, label: e.label),
+                          ],
+                          onTap: (id) {
+                            for (final n in _drawnNodes) {
+                              if (n.id == id) widget.onTapNode(n.label);
+                            }
+                          },
+                        ),
                       ),
           ),
           if (!widget.loading &&
@@ -386,138 +387,6 @@ class _NetworkCardState extends State<NetworkCard>
     ]);
   }
 
-  Widget _buildGraph(double t) {
-    return LayoutBuilder(
-      builder: (_, c) {
-        final w = c.maxWidth;
-        final h = c.maxHeight;
-        final centerX = w / 2;
-        final centerY = h / 2;
-
-        final renderNodes = _drawnNodes;
-        final renderEdges = _effectiveEdges;
-        final center = renderNodes.firstWhere(
-          (n) => n.id == 'center',
-          orElse: () => renderNodes.first,
-        );
-
-        // Cluster nach Beziehungstyp
-        final clusters = _clusterByRelation(renderNodes);
-        final clusterKeys = clusters.keys.toList();
-        final radius = math.min(w, h) * 0.36;
-
-        // Berechne Position für jeden Knoten basierend auf Cluster
-        // Jeder Cluster bekommt einen Sektor des Kreises (z.B. 90°)
-        final positions = <String, Offset>{}; // nodeId → pos
-        final positionAngles = <String, double>{};
-        var nodeCounter = 0;
-        final totalOuter = renderNodes.length - 1;
-
-        for (var ci = 0; ci < clusterKeys.length; ci++) {
-          final key = clusterKeys[ci];
-          final clusterNodes = clusters[key]!;
-          // Sektor-Mitte: ci/clusterKeys * 2π
-          final sectorCenter =
-              (ci / clusterKeys.length) * 2 * math.pi + t * math.pi * 0.05;
-          // Spreize Knoten innerhalb des Sektors
-          final sectorWidth = (2 * math.pi / clusterKeys.length) *
-              0.7; // 70% des Sektors nutzen
-          for (var ni = 0; ni < clusterNodes.length; ni++) {
-            final n = clusterNodes[ni];
-            final innerOffset = clusterNodes.length == 1
-                ? 0.0
-                : (ni / (clusterNodes.length - 1) - 0.5) * sectorWidth;
-            final angle = sectorCenter + innerOffset;
-            final wobble = 3 * math.sin((t * 2 * math.pi) + nodeCounter);
-            final r = radius + wobble;
-            positions[n.id] = Offset(
-              centerX + r * math.cos(angle),
-              centerY + r * math.sin(angle),
-            );
-            positionAngles[n.id] = angle;
-            nodeCounter++;
-          }
-        }
-
-        return Stack(
-          clipBehavior: Clip.hardEdge,
-          children: [
-            // Edges mit Labels
-            CustomPaint(
-              painter: _LabeledEdgePainter(
-                centerX: centerX,
-                centerY: centerY,
-                positions: positions,
-                edges: renderEdges,
-                breath: t,
-              ),
-              size: Size(w, h),
-            ),
-            // Center
-            Positioned(
-              left: centerX - 38,
-              top: centerY - 38,
-              child: _NodeBadge(
-                label: center.label,
-                type: center.type,
-                imageUrl: center.imageUrl,
-                isCenter: true,
-                onTap: () {
-                  HapticFeedback.mediumImpact();
-                  widget.onTapNode(center.label);
-                },
-              ),
-            ),
-            // Outer nodes
-            for (final n in renderNodes.where((n) => n.id != 'center'))
-              if (positions[n.id] != null)
-                Positioned(
-                  left: positions[n.id]!.dx - 32,
-                  top: positions[n.id]!.dy - 32,
-                  child: _NodeBadge(
-                    label: n.label,
-                    type: n.type,
-                    imageUrl: n.imageUrl,
-                    isCenter: false,
-                    onTap: () {
-                      HapticFeedback.mediumImpact();
-                      widget.onTapNode(n.label);
-                    },
-                  ),
-                ),
-            // Cluster-Sektor-Beschriftungen am Rand
-            for (var ci = 0; ci < clusterKeys.length; ci++)
-              if (totalOuter > 0)
-                Builder(builder: (_) {
-                  final angle = (ci / clusterKeys.length) * 2 * math.pi +
-                      t * math.pi * 0.05;
-                  final labelRadius = radius + 38;
-                  final lx = centerX + labelRadius * math.cos(angle);
-                  final ly = centerY + labelRadius * math.sin(angle);
-                  return Positioned(
-                    left: lx - 50,
-                    top: ly - 9,
-                    child: SizedBox(
-                      width: 100,
-                      child: Text(
-                        clusterKeys[ci],
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: KbDesign.neonRedSoft.withValues(alpha: 0.85),
-                          fontSize: 12,
-                          letterSpacing: 0,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  );
-                }),
-          ],
-        );
-      },
-    );
-  }
-
   Widget _buildLegend() {
     final clusters = _clusterByRelation(_effectiveNodes);
     return Wrap(
@@ -560,204 +429,18 @@ class _NetworkCardState extends State<NetworkCard>
   }
 }
 
-class _NodeBadge extends StatelessWidget {
-  final String label;
-  final String type;
-  // 2026-06-07: optional Wikidata-P18-Bild (Commons-Thumb). Wenn null,
-  // wird ein Twemoji-Type-Icon vom jsdelivr-CDN gezogen.
-  final String? imageUrl;
-  final bool isCenter;
-  final VoidCallback onTap;
+Color _networkTypeColor(String type) => switch (type) {
+      'person' => const Color(0xFFEC407A),
+      'company' => const Color(0xFF42A5F5),
+      'org' => const Color(0xFFFFB74D),
+      'place' => const Color(0xFF66BB6A),
+      _ => const Color(0xFFAB47BC),
+    };
 
-  const _NodeBadge({
-    required this.label,
-    required this.type,
-    required this.isCenter,
-    required this.onTap,
-    this.imageUrl,
-  });
-
-  // Twemoji-CDN fuer Typ-Icons (free, github.com/twitter/twemoji via jsdelivr).
-  // Codepoints sind Unicode-Hex ohne "U+".
-  String _twemojiForType(String type) {
-    String cp;
-    switch (type) {
-      case 'person':
-        cp = '1f464'; // 👤
-        break;
-      case 'company':
-        cp = '1f3e2'; // 🏢
-        break;
-      case 'org':
-        cp = '1f3db'; // 🏛
-        break;
-      case 'place':
-        cp = '1f5fa'; // 🗺
-        break;
-      default:
-        cp = '1f4ad'; // 💭
-    }
-    return 'https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/$cp.png';
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final size = isCenter ? 76.0 : 64.0;
-    final color = _typeColor(type);
-    // Foto bevorzugen, sonst Twemoji-Typ-Icon.
-    final pictureUrl = imageUrl ?? _twemojiForType(type);
-    final isPhoto = imageUrl != null;
-
-    return GestureDetector(
-      onTap: onTap,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: size,
-            height: size,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(
-                colors: [
-                  color.withValues(alpha: 0.9),
-                  color.withValues(alpha: 0.4),
-                ],
-              ),
-              border: Border.all(
-                color: isCenter
-                    ? Colors.white.withValues(alpha: 0.85)
-                    : color.withValues(alpha: 0.7),
-                width: isCenter ? 2.5 : 1.5,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: color.withValues(alpha: 0.5),
-                  blurRadius: isCenter ? 24 : 14,
-                  spreadRadius: isCenter ? 2 : 0,
-                ),
-              ],
-            ),
-            child: ClipOval(
-              child: Padding(
-                // Foto fuellt den Kreis; Twemoji bleibt mit Inset zentriert.
-                padding: EdgeInsets.all(isPhoto ? 0 : (isCenter ? 14 : 12)),
-                child: Image(
-                  image: wbNetworkImage(pictureUrl),
-                  fit: isPhoto ? BoxFit.cover : BoxFit.contain,
-                  errorBuilder: (_, __, ___) => Center(
-                    child: Text(
-                      label.isEmpty ? '?' : label.characters.first,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                  loadingBuilder: (_, child, p) {
-                    if (p == null) return child;
-                    return Center(
-                      child: SizedBox(
-                        width: 14,
-                        height: 14,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 1.5,
-                          color: Colors.white.withValues(alpha: 0.7),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 4),
-          // Label als Pille unter dem Kreis -- vorher war es im Kreis ueber
-          // dem Bild und wurde unleserlich, sobald wir Fotos zeigen.
-          Container(
-            constraints: BoxConstraints(maxWidth: size + 14),
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: WBBoxDecoration(
-              world: WBWorld.materie,
-              color: Colors.black.withValues(alpha: 0.55),
-              borderRadius: BorderRadius.circular(8),
-              border:
-                  Border.all(color: color.withValues(alpha: 0.5), width: 0.8),
-            ),
-            child: Text(
-              label,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: isCenter ? 10 : 9,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Color _typeColor(String type) {
-    switch (type) {
-      case 'person':
-        return const Color(0xFFEC407A);
-      case 'company':
-        return const Color(0xFF42A5F5);
-      case 'org':
-        return const Color(0xFFFFB74D);
-      case 'place':
-        return const Color(0xFF66BB6A);
-      default:
-        return const Color(0xFFAB47BC);
-    }
-  }
-}
-
-/// Zeichnet Kanten zwischen Center und outer Nodes.
-/// Jede Kante hat einen Beziehungs-Label-Hintergrund auf der Mitte.
-class _LabeledEdgePainter extends CustomPainter {
-  final double centerX;
-  final double centerY;
-  final Map<String, Offset> positions;
-  final List<NetworkEdge> edges;
-  final double breath;
-
-  _LabeledEdgePainter({
-    required this.centerX,
-    required this.centerY,
-    required this.positions,
-    required this.edges,
-    required this.breath,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final centerOff = Offset(centerX, centerY);
-    final rods = Path();
-
-    // Group by toId um doppelte Linien zu vermeiden (eine Edge pro Knoten)
-    final drawn = <String, NetworkEdge>{};
-    for (final e in edges) {
-      drawn[e.toId] = e;
-    }
-
-    for (final entry in drawn.entries) {
-      final pos = positions[entry.key];
-      if (pos == null) continue;
-
-      rods
-        ..moveTo(centerOff.dx, centerOff.dy)
-        ..lineTo(pos.dx, pos.dy);
-    }
-    craftRod(canvas, rods, 3, metal: WBMetal.kupfer, step: 16);
-  }
-
-  @override
-  bool shouldRepaint(covariant _LabeledEdgePainter old) =>
-      old.breath != breath || old.edges != edges || old.positions != positions;
-}
+String _networkTypePhoto(String type) => switch (type) {
+      'person' => 'assets/images/tools/materie_personen.webp',
+      'company' => 'assets/images/tools/materie_wirtschaft.webp',
+      'org' => 'assets/images/tools/materie_netz.webp',
+      'place' => 'assets/images/tools/materie_laender.webp',
+      _ => 'assets/images/tools/materie_studien.webp',
+    };
