@@ -186,7 +186,7 @@ def wikisource_text(page):
                                 "redirects": 1, "disablelimitreport": 1})
     data = json.loads(get("https://de.wikisource.org/w/api.php?" + q))
     soup = BeautifulSoup(data["parse"]["text"]["*"], "html.parser")
-    for sel in ["#Textdaten", "table", ".ws-noexport", ".noprint", ".pagenum", ".ws-pagenum",
+    for sel in ["#Textdaten", "table", ".ws-noexport", ".noprint", ".pagenum", ".ws-pagenum", ".PageNumber",
                 "sup.reference", ".mw-editsection", "style", "script", ".references"]:
         for t in soup.select(sel):
             t.decompose()
@@ -197,10 +197,11 @@ def wikisource_text(page):
     for br in soup.find_all("br"):
         br.replace_with("\n")
     blocks = []
-    for el in soup.find_all(["h2", "h3", "h4", "p", "dd", "div"], recursive=True):
-        if el.name == "div" and el.find(["p", "div", "h2", "h3"]):
+    for el in soup.find_all(["h2", "h3", "h4", "p", "dd", "li", "div"], recursive=True):
+        if el.name in ("div", "li") and el.find(["p", "div", "h2", "h3", "li"]):
             continue
-        t = re.sub(r"[ \t]+", " ", el.get_text(" ")).strip()
+        # no separator: links inside words must not get a space ("Maxwell s")
+        t = re.sub(r"\s+", " ", el.get_text("")).strip()
         t = re.sub(r"\[\s*\d+\s*\]", "", t).strip()
         if t:
             blocks.append(("h" if el.name in ("h2", "h3", "h4") else "p", t))
