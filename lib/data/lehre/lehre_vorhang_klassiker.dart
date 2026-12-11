@@ -251,7 +251,7 @@ const List<Lehre> lehrenVorhangKlassiker = [
     author: "Niccolò Machiavelli",
     year: "1532",
     textAsset: "assets/bibliothek/machiavelli_fuerst.json",
-    source: "Alte deutsche Übersetzung, gemeinfrei",
+    source: "Übersetzung von A. W. Rehberg, gemeinfrei",
     intro:
         "Niccolò Machiavelli war Beamter und Diplomat der Republik Florenz. Nachdem die Medici 1512 zurückkehrten, verlor er sein Amt und schrieb um 1513 den Fürsten, gewidmet Lorenzo de’ Medici; gedruckt wurde das Buch erst 1532, nach seinem Tod. Er beschreibt nüchtern, wie Macht in einem zerrissenen Italien gewonnen und gehalten wurde, nicht wie sie gehalten werden sollte. Wer das Buch kennt, erkennt Machttaktiken in Politik, Firmen und Familien. Hier lernst du, sie zu durchschauen, ohne sie gegen andere zu richten.",
     lessons: [

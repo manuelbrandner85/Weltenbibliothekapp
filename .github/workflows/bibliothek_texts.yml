@@ -1,0 +1,44 @@
+name: 📚 Bibliothek-Originaltexte holen
+
+# Fetches the public-domain original texts (tools/bibliothek/fetch_texts.py)
+# into assets/bibliothek/ and commits them to the same branch. Runs when the
+# script changes, or by hand.
+on:
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'tools/bibliothek/**'
+      - '.github/workflows/bibliothek_texts.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: bibliothek-texts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Abhaengigkeit
+        run: pip install --quiet 'beautifulsoup4==4.12.3'
+      - name: Texte holen
+        run: python tools/bibliothek/fetch_texts.py assets/bibliothek
+      - name: Committen
+        run: |
+          git add assets/bibliothek
+          if git diff --cached --quiet; then echo "Keine Aenderung"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "chore(bibliothek): original texts" -- assets/bibliothek
+          for i in 1 2 3; do
+            git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1

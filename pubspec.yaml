@@ -180,6 +180,7 @@ flutter:
     - assets/ghosts/ # Nachgestellte Bilder im Bereich Uebernatuerliches
     - assets/archive/ # Echte Archivbilder
     - assets/craft/ # Papier, Schiefer, Edelsteine und Messing fuer Grafiken
+    - assets/bibliothek/ # Originaltexte der Lehren (tools/bibliothek/fetch_texts.py)
     - assets/backdrops/ # 🌌 Cinematische Welt-Hintergruende (immersive)
     - assets/worlds/  # Welten-Uebergaenge (tools/video/world_transitions.py)
     # ✅ WELTEN-ÜBERGANGSVIDEOS AKTIVIERT

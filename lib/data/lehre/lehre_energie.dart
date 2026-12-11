@@ -309,7 +309,7 @@ const List<Lehre> lehrenEnergie = [
     author: "Angelus Silesius (Johann Scheffler)",
     year: "1675",
     textAsset: "assets/bibliothek/angelus_silesius.json",
-    source: "Deutsches Original, gemeinfrei",
+    source: "Deutsches Original, Auswahl des Insel-Verlags, gemeinfrei",
     intro:
         "Angelus Silesius, der schlesische Bote, war der Dichtername des Arztes Johann Scheffler aus Breslau, der von 1624 bis 1677 lebte. Seine kurzen Zweizeiler erschienen zuerst 1657, die erweiterte Ausgabe mit dem Titel Cherubinischer Wandersmann 1675. Jeder Vers ist ein kleiner Gedanke über Gott, Zeit und das innere Leben, oft verblüffend kurz und widersprüchlich. Die Verse stehen in der christlichen Mystik, besonders in der Nachfolge von Meister Eckhart. Man kann sie gut als Meditation lesen: einen Vers wählen, langsam wiederholen und wirken lassen.",
     lessons: [
