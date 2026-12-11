@@ -238,8 +238,7 @@ class _WBPhotoNetworkState extends State<WBPhotoNetwork> {
                     ),
                   ),
                   for (final e in _pos.entries)
-                    if (byId[e.key] != null)
-                      _placed(byId[e.key]!, e.value),
+                    if (byId[e.key] != null) _placed(byId[e.key]!, e.value),
                 ]),
               ),
             ),
@@ -353,7 +352,11 @@ class _PhotoDisc extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Color(0x22FFFFFF), Color(0x00000000), Color(0x55000000)],
+                colors: [
+                  Color(0x22FFFFFF),
+                  Color(0x00000000),
+                  Color(0x55000000)
+                ],
               ),
             ),
           ),

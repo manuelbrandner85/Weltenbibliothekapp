@@ -295,17 +295,17 @@ class _WorldLearnScreenState extends State<WorldLearnScreen> {
           const SizedBox(height: 20),
         ]
       else ...[
-      const WbSectionHeader(label: 'Zweige'),
-      for (final b in _vorhang)
-        WBLinkRow(
-          accent: accent,
-          link: WBTodayLink(
-            icon: b.icon,
-            label: b.title,
-            sub: _count(modules._byBranch[b.id] ?? const []),
-            onTap: _openAll,
+        const WbSectionHeader(label: 'Zweige'),
+        for (final b in _vorhang)
+          WBLinkRow(
+            accent: accent,
+            link: WBTodayLink(
+              icon: b.icon,
+              label: b.title,
+              sub: _count(modules._byBranch[b.id] ?? const []),
+              onTap: _openAll,
+            ),
           ),
-        ),
       ],
       const SizedBox(height: 12),
       OutlinedButton(
