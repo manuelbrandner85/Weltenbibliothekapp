@@ -1372,8 +1372,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                       items: s.usaSpending, loading: s.usaSpendingLoading),
                   items: s.usaSpending,
                   loading: s.usaSpendingLoading),
-              KbSource('EU-Aufträge',
-                  TedCard(items: s.ted, loading: s.tedLoading),
+              KbSource(
+                  'EU-Aufträge', TedCard(items: s.ted, loading: s.tedLoading),
                   items: s.ted, loading: s.tedLoading),
               KbSource(
                   'Weltbank',
@@ -1420,8 +1420,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
               KbSource(
                   'EU-Abgeordnete',
                   EuAbgeordneteCard(
-                      items: s.euAbgeordnete,
-                      loading: s.euAbgeordneteLoading),
+                      items: s.euAbgeordnete, loading: s.euAbgeordneteLoading),
                   items: s.euAbgeordnete,
                   loading: s.euAbgeordneteLoading),
               KbSource('EU-Abstimmungen',

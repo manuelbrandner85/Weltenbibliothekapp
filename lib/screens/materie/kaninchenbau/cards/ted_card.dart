@@ -15,7 +15,8 @@ class TedCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => KbSourceCard<TedNotice>(
         title: 'EU-Aufträge (TED)',
-        caption: 'Öffentliche Ausschreibungen in der EU: wer kauft, wer liefert',
+        caption:
+            'Öffentliche Ausschreibungen in der EU: wer kauft, wer liefert',
         icon: Icons.gavel_outlined,
         accent: const Color(0xFFFFB74D),
         items: items,

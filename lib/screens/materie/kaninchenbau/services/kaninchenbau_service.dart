@@ -1362,8 +1362,8 @@ LIMIT 1000
     final nodes = [...base.nodes];
     final center = nodes.where((n) => n.id == 'center').firstOrNull;
     if (center == null) {
-      final start = NetworkNode(
-          id: 'center', label: topic, type: 'concept', weight: 1.0);
+      final start =
+          NetworkNode(id: 'center', label: topic, type: 'concept', weight: 1.0);
       nodes.insert(0, start);
     }
     final centerNames = {

@@ -46,8 +46,8 @@ void main() {
       expect(s.income, isNull);
       expect(s.topics, isEmpty);
       expect(s.meta, isEmpty);
-      expect(AwSidejob.fromJson(const {'topics': 'kein Array'}).topics,
-          isEmpty);
+      expect(
+          AwSidejob.fromJson(const {'topics': 'kein Array'}).topics, isEmpty);
     });
 
     test('ein gemeinsames Profil steht einmal als Link da', () {
@@ -75,7 +75,8 @@ void main() {
       'voteRaw': 'no_show',
       'fraction': 'SPD',
       'mandate': 'Bundestag 2025 - 2029',
-      'url': 'https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/reform',
+      'url':
+          'https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/reform',
     });
     expect(v.meta, 'Stimme: Nicht abgestimmt · SPD · Bundestag 2025 - 2029');
     expect(AwVote.fromJson(const {}).title, isEmpty);
@@ -244,26 +245,29 @@ void main() {
         'Mitarbeiter',
       ]);
       expect(g.edges.every((e) => e.fromId == 'center'), isTrue);
-      expect(g.nodes.firstWhere((n) => n.label == 'Anna Beispiel').type,
-          'person');
+      expect(
+          g.nodes.firstWhere((n) => n.label == 'Anna Beispiel').type, 'person');
     });
 
     test('ein ausgefallenes Netzwerk zeigt die neuen Kanten', () {
       const failed = NetworkGraph(nodes: [], edges: [], failed: true);
-      final g = KaninchenbauService.withEdges(failed, [
-        OpenOwnershipEntity.fromJson(const {
-          'name': 'Holding GmbH',
-          'type': 'Oberste Muttergesellschaft',
-          'from': 'Holding GmbH',
-          'to': 'Muster AG',
-          'source': 'GLEIF',
-        }),
-      ], 'Muster AG');
+      final g = KaninchenbauService.withEdges(
+          failed,
+          [
+            OpenOwnershipEntity.fromJson(const {
+              'name': 'Holding GmbH',
+              'type': 'Oberste Muttergesellschaft',
+              'from': 'Holding GmbH',
+              'to': 'Muster AG',
+              'source': 'GLEIF',
+            }),
+          ],
+          'Muster AG');
       expect(g.failed, isFalse);
       expect(g.nodes.first.id, 'center');
       expect(g.nodes, hasLength(2));
-      expect(KaninchenbauService.withEdges(failed, const [], 'X').failed,
-          isTrue);
+      expect(
+          KaninchenbauService.withEdges(failed, const [], 'X').failed, isTrue);
     });
   });
 }
