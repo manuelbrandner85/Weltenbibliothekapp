@@ -197,6 +197,12 @@ import 'package:weltenbibliothek/screens/vorhang/see_through_screen.dart';
 import 'package:weltenbibliothek/screens/vorhang/vorhang_world_screen.dart';
 
 import 'memory_database.dart';
+import 'package:flutter/material.dart' as lm;
+import 'package:weltenbibliothek/data/lehre/lehre_48_gesetze.dart' as l48;
+import 'package:weltenbibliothek/screens/shared/lehre_screens.dart' as ls;
+import 'package:weltenbibliothek/screens/materie/home_tab_v5.dart' as mh;
+import 'package:weltenbibliothek/theme/wb_cinematic_tokens.dart' as lt;
+import 'package:weltenbibliothek/widgets/visualisierung/wb_photo_network.dart' as pn;
 
 Future<void> _font(String family, String file) async {
   final bytes = File('${Platform.environment['FLUTTER_ROOT']}'
@@ -326,6 +332,40 @@ void main() {
     'event_predictor': () => const s80.EventPredictorScreen(),
     'image_forensics': () => const s81.ImageForensicsScreen(),
     'kaninchenbau': () => const s82.KaninchenbauScreen(),
+    'lehre_bibliothek_vorhang': () =>
+        const ls.LehreBibliothekScreen(world: lt.WBWorld.vorhang),
+    'lehre_48_gesetze': () =>
+        const ls.LehreScreen(world: lt.WBWorld.vorhang, lehre: l48.lehre48Gesetze),
+    'lehre_lektion_1': () => const ls.LektionScreen(
+        world: lt.WBWorld.vorhang, lehre: l48.lehre48Gesetze, index: 0),
+    'materie_home': () => const mh.MaterieHomeTabV5(),
+    'photo_network_demo': () => lm.Scaffold(
+          body: pn.WBPhotoNetwork(
+            nodes: [
+              for (var i = 0; i < 14; i++)
+                pn.WBNetNode(
+                  id: 'n$i',
+                  label: const ['Bundesbank', 'EZB', 'Blackrock', 'Siemens AG',
+                    'Deutsche Bank', 'Allianz', 'Bundestag', 'Lobbyverband',
+                    'Ministerium', 'Stiftung', 'Holding GmbH', 'Vorstand',
+                    'Aufsichtsrat', 'Beratung'][i],
+                  color: const [lm.Color(0xFFEC407A), lm.Color(0xFF42A5F5),
+                    lm.Color(0xFFFFB74D)][i % 3],
+                  fallbackPhoto: const [
+                    'assets/images/tools/materie_personen.webp',
+                    'assets/images/tools/materie_wirtschaft.webp',
+                    'assets/images/tools/materie_netz.webp'][i % 3],
+                  weight: i == 0 ? 1 : (i % 4) / 4,
+                ),
+            ],
+            edges: [
+              for (var i = 1; i < 14; i++) pn.WBNetEdge('n${i ~/ 3}', 'n$i'),
+              pn.WBNetEdge('n2', 'n7'),
+              pn.WBNetEdge('n5', 'n11'),
+            ],
+            onTap: (_) {},
+          ),
+        ),
     'investigation_board': () => const s83.InvestigationBoardScreen(),
     'my_investigations': () => const s84.MyInvestigationsScreen(),
     'materie_karte_tab_pro': () => const s85.MaterieKarteTabPro(),
