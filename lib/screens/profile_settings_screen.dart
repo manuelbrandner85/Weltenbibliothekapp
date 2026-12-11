@@ -1868,7 +1868,8 @@ class _GenderCardState extends State<_GenderCard> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Konnte nicht gespeichert werden. Bitte erneut wählen.')));
+          content:
+              Text('Konnte nicht gespeichert werden. Bitte erneut wählen.')));
     }
   }
 
