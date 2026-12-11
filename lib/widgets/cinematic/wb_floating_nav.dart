@@ -150,7 +150,7 @@ class _NavTab extends StatelessWidget {
                 duration: const Duration(milliseconds: 220),
                 opacity: active ? 1 : 0.55,
                 child: Icon(
-                  item.icon,
+                  _navIcon(item.icon),
                   size: 24,
                   color: active
                       ? palette.highlight
@@ -185,4 +185,17 @@ class _NavTab extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The play-circle glyph doubles as the round play button, which stays a
+/// clear control below 36 px. As a tab it means "Videos", so it shows the
+/// photographed film reel instead.
+IconData _navIcon(IconData icon) {
+  if (icon == Icons.play_circle_outline ||
+      icon == Icons.play_circle_outline_rounded ||
+      icon == Icons.play_circle ||
+      icon == Icons.play_circle_fill) {
+    return Icons.movie;
+  }
+  return icon;
 }
