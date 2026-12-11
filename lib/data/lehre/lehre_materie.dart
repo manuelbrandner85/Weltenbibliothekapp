@@ -10,7 +10,8 @@ const List<Lehre> lehrenMaterie = [
     author: "Carl von Clausewitz",
     year: "1832",
     textAsset: "assets/bibliothek/clausewitz_vom_kriege.json",
-    source: "Deutsches Original, Auswahl \"Grundgedanken über Krieg und Kriegführung\" (1915), gemeinfrei",
+    source:
+        "Deutsches Original, Auswahl \"Grundgedanken über Krieg und Kriegführung\" (1915), gemeinfrei",
     intro:
         "Carl von Clausewitz war preußischer Offizier und hat sein Leben lang darüber nachgedacht, wie Kriege wirklich ablaufen. Sein Buch erschien nach seinem Tod und gilt bis heute als Grundwerk des strategischen Denkens. Es ist kein Rezeptbuch, sondern eine Schule des Urteilens. Hier nehmen wir seine Gedanken aus dem Krieg heraus und wenden sie auf Arbeit, Projekte und das eigene Leben an. Es geht um Ziele, Kräfte, Zufälle und den Mut, trotz Unsicherheit zu handeln.",
     lessons: [
