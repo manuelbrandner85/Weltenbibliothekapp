@@ -1,0 +1,6 @@
+mark_aurel: 13 Kapitel, 251513 Zeichen
+angelus_silesius: 4 Kapitel, 32095 Zeichen
+machiavelli_fuerst: 28 Kapitel, 230800 Zeichen
+clausewitz_vom_kriege: 10 Kapitel, 138866 Zeichen
+einstein_planck: 2 Kapitel, 62949 Zeichen
+tabula_smaragdina: FEHLER ValueError: tabula_smaragdina: only 154 characters
