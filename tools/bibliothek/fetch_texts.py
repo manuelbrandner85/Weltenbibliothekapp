@@ -270,7 +270,7 @@ def main():
     out = sys.argv[1]
     want = sys.argv[2].split(",") if len(sys.argv) > 2 and sys.argv[2] else list(TEXTS)
     os.makedirs(out, exist_ok=True)
-    failed = []
+    failed, report = [], []
     for tid in want:
         try:
             doc = TEXTS[tid]()
@@ -278,13 +278,19 @@ def main():
             total = check(doc, tid)
             with open(os.path.join(out, tid + ".json"), "w", encoding="utf-8") as f:
                 json.dump(doc, f, ensure_ascii=False, indent=0)
-            print(f"{tid}: {len(doc['chapters'])} Kapitel, {total} Zeichen", flush=True)
+            report.append(f"{tid}: {len(doc['chapters'])} Kapitel, {total} Zeichen")
+            print(report[-1], flush=True)
         except Exception as e:  # noqa: BLE001 - report every text, fail at the end
             failed.append(tid)
-            print(f"{tid}: FEHLER {e}", flush=True)
+            report.append(f"{tid}: FEHLER {type(e).__name__}: {str(e)[:200]}")
+            print(report[-1], flush=True)
         time.sleep(1)
-    if failed:
-        sys.exit(f"nicht geholt: {', '.join(failed)}")
+    # Keep what worked; the list shows what is missing (button stays hidden
+    # in the app for those). Fail only when nothing at all came through.
+    with open(os.path.join(out, "_status.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(report) + "\n")
+    if len(failed) == len(want):
+        sys.exit("kein Text geholt")
 
 
 if __name__ == "__main__":
