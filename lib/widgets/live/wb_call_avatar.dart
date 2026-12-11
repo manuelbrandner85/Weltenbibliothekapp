@@ -53,6 +53,19 @@ int wbCallAvatarIndex(String key, [WbGender gender = WbGender.none]) {
   return group[key.isEmpty ? 0 : wbStableHash(key) % group.length];
 }
 
+/// Figure number sent to the other participants instead of the gender:
+/// 1..16, or null when [raw] is not a valid number.
+int? wbParseFigure(String? raw) {
+  final n = int.tryParse(raw ?? '');
+  return (n != null && n >= 1 && n <= 16) ? n : null;
+}
+
+/// Asset path of figure number [figure] in [world].
+String wbCallFigureAsset(String world, int figure) {
+  final w = _worlds.contains(world) ? world : 'materie';
+  return 'assets/images/avatars3d/avatar_${w}_${figure.toString().padLeft(2, '0')}.webp';
+}
+
 /// Asset path of the figure for [key] in [world].
 String wbCallAvatarAsset(String world, String key,
     [WbGender gender = WbGender.none]) {

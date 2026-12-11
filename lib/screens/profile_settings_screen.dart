@@ -840,6 +840,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     if (confirmed == true) {
       await _storageService.deleteEnergieProfile();
       await _storageService.deleteMaterieProfile();
+      await WbGenderStore.clear();
       await _loadProfiles();
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -1843,7 +1844,8 @@ class _PrivacyModeCardState extends State<_PrivacyModeCard> {
 }
 
 /// Gender for the statue figure people see in live rooms when there is no
-/// profile picture. Stays on this phone.
+/// profile picture. The gender stays on this phone; the room gets only the
+/// figure number.
 class _GenderCard extends StatefulWidget {
   const _GenderCard();
   @override
@@ -1900,8 +1902,9 @@ class _GenderCardState extends State<_GenderCard> {
               const SizedBox(width: 14),
               Expanded(
                 child: Text(
-                  'Ohne Profilbild zeigt der Livestream eine Steinfigur. '
-                  'Sie passt zu deiner Angabe und bleibt immer dieselbe.',
+                  'Ohne Profilbild zeigt der Livestream eine Steinfigur, '
+                  'passend zu deiner Wahl. Die anderen sehen nur die Figur, '
+                  'deine Angabe bleibt auf diesem Handy.',
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.7),
                       fontSize: 14,

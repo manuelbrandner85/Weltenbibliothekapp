@@ -18,6 +18,7 @@ import 'sqlite_storage_service.dart';
 import 'push_notification_manager.dart';
 import 'unified_profile_service.dart';
 import 'account_service.dart';
+import 'wb_gender_store.dart';
 import '../config/api_config.dart';
 
 // ──────────────────────────────────────────────────────────────
@@ -168,6 +169,7 @@ class SupabaseAuthService {
 
   /// Löscht alle lokalen Auth- und Profil-Caches nach Logout.
   Future<void> _clearLocalData() async {
+    await WbGenderStore.clear();
     final db = SqliteStorageService.instance;
     for (final boxName in [
       'user_data',

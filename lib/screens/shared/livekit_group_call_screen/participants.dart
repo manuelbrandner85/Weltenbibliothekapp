@@ -241,16 +241,19 @@ class _ParticipantTile extends StatefulWidget {
 
 class _ParticipantTileState extends State<_ParticipantTile>
     with SingleTickerProviderStateMixin {
-  /// Gender for the statue figure, from the call service. Read here so the
-  /// tile needs no extra plumbing; the service rebuilds the grid on changes.
-  WbGender _gender(BuildContext context) {
+  /// Statue figure asset, number from the call service (read here so the
+  /// tile needs no extra plumbing; the service rebuilds the grid on changes).
+  /// Without a shared number a neutral figure is picked.
+  String _figureAsset(BuildContext context) {
+    int? n;
     try {
-      return ProviderScope.containerOf(context, listen: false)
+      n = ProviderScope.containerOf(context, listen: false)
           .read(livekitCallServiceProvider)
-          .genderOf(widget.avatarKey);
-    } catch (_) {
-      return WbGender.none;
-    }
+          .figureOf(widget.avatarKey);
+    } catch (_) {}
+    return n != null
+        ? wbCallFigureAsset(widget.world, n)
+        : wbCallAvatarAsset(widget.world, widget.avatarKey);
   }
 
   late final AnimationController _pulseCtrl;
@@ -522,8 +525,7 @@ class _ParticipantTileState extends State<_ParticipantTile>
                               duration: const Duration(milliseconds: 250),
                               opacity: widget.isActiveSpeaker ? 1 : 0.82,
                               child: WBRemotePicture(
-                                wbCallAvatarAsset(widget.world,
-                                    widget.avatarKey, _gender(context)),
+                                _figureAsset(context),
                                 width: avatarSize,
                                 height: avatarSize,
                                 fallback: Center(

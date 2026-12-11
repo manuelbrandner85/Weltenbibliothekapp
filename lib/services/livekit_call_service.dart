@@ -171,8 +171,8 @@ class LiveKitCallService extends ChangeNotifier {
 
   String? _localDisplayName;
 
-  /// Gender from the profile; sent as attribute so others see the matching
-  /// statue figure (lib/widgets/live/wb_call_avatar.dart).
+  /// Gender from the profile. It never leaves the phone: only the chosen
+  /// figure number is shared, and only without a profile picture.
   WbGender _localGender = WbGender.none;
 
   // ── Getters ────────────────────────────────────────────────────────────────
@@ -656,14 +656,20 @@ class LiveKitCallService extends ChangeNotifier {
       // async Operationen. Sonst sehen Remote-Teilnehmer den lokalen User
       // bis zu mehrere Sekunden ohne Avatar (Race mit FG-Service-Init).
       final hasAvatar = avatarUrl != null && avatarUrl.isNotEmpty;
-      if (hasAvatar || _localGender != WbGender.none) {
+      final lpId = room.localParticipant?.identity ?? '';
+      // Without a picture others see a statue: share its number, never the
+      // gender itself.
+      final figure = (!hasAvatar && _localGender != WbGender.none)
+          ? wbCallAvatarIndex(lpId, _localGender)
+          : null;
+      if (hasAvatar || figure != null) {
         try {
           final lp = room.localParticipant;
           if (lp != null) {
             lp.setAttributes({
               ...lp.attributes,
               if (hasAvatar) 'avatarUrl': avatarUrl,
-              if (_localGender != WbGender.none) 'gender': _localGender.code,
+              if (figure != null) 'figure': '$figure',
             });
           }
           if (kDebugMode) {
@@ -1100,6 +1106,7 @@ class LiveKitCallService extends ChangeNotifier {
     _remoteVolumes.clear();
     _localDisplayName = null;
     _localAvatarUrl = null;
+    _localGender = WbGender.none;
     notifyListeners();
   }
 
@@ -1512,16 +1519,20 @@ class LiveKitCallService extends ChangeNotifier {
     return (url != null && url.isNotEmpty) ? url : null;
   }
 
-  /// Gender of a participant for the statue figure: own from the profile,
-  /// others from their attribute. Unknown means neutral.
-  WbGender genderOf(String identity) {
+  /// Statue figure number of a participant: own from the profile gender,
+  /// others from the number they shared. Null: pick a neutral one.
+  int? figureOf(String identity) {
     final r = _room;
-    if (r == null || identity.isEmpty) return WbGender.none;
-    if (r.localParticipant?.identity == identity) return _localGender;
+    if (r == null || identity.isEmpty) return null;
+    if (r.localParticipant?.identity == identity) {
+      return _localGender == WbGender.none
+          ? null
+          : wbCallAvatarIndex(identity, _localGender);
+    }
     final p = r.remoteParticipants.values
         .where((p) => p.identity == identity)
         .firstOrNull;
-    return WbGender.fromCode(p?.attributes['gender']);
+    return wbParseFigure(p?.attributes['figure']);
   }
 
   // ── Active-Speaker + Lautstärke + Pin ──────────────────────────────────

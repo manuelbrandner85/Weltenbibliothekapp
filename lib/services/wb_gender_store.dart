@@ -3,7 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../widgets/live/wb_call_avatar.dart';
 
 /// Gender from the profile, kept on this phone. It only picks the matching
-/// statue figure in live rooms; nothing else uses it.
+/// statue figure in live rooms; others get the figure's number, never this.
 class WbGenderStore {
   WbGenderStore._();
 
@@ -16,6 +16,14 @@ class WbGenderStore {
     } catch (_) {
       return WbGender.none;
     }
+  }
+
+  /// Removes the choice (profile deleted, logout).
+  static Future<void> clear() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.remove(_key);
+    } catch (_) {}
   }
 
   static Future<void> save(WbGender gender) async {

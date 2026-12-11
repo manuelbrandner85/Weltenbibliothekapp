@@ -38,4 +38,14 @@ void main() {
     expect(wbCallAvatarAsset('irgendwas', 'x'),
         startsWith('assets/images/avatars3d/avatar_materie_'));
   });
+
+  test('shared figure number is checked', () {
+    expect(wbParseFigure('7'), 7);
+    expect(wbParseFigure('0'), isNull);
+    expect(wbParseFigure('17'), isNull);
+    expect(wbParseFigure('m'), isNull);
+    expect(wbParseFigure(null), isNull);
+    expect(wbCallFigureAsset('ursprung', 4),
+        'assets/images/avatars3d/avatar_ursprung_04.webp');
+  });
 }
