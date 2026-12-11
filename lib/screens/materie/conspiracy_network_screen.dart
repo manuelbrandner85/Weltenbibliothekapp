@@ -21,6 +21,7 @@ import 'package:graphview/GraphView.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../services/free_api_service.dart';
+import '../../widgets/visualisierung/wb_photo_network.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
@@ -72,7 +73,6 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
   final Map<int, String> _nodeIdToWikidataId = {};
   int _nextNodeId = 0;
   final Graph _graph = Graph()..isTree = false;
-  final _algorithm = FruchtermanReingoldAlgorithm(iterations: 250);
 
   static const _seeds = [
     'Illuminati',
@@ -440,6 +440,19 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
     }
   }
 
+  String _photoOf(_EntityType t) {
+    switch (t) {
+      case _EntityType.person:
+        return 'assets/images/tools/materie_personen.webp';
+      case _EntityType.organisation:
+        return 'assets/images/tools/materie_wirtschaft.webp';
+      case _EntityType.location:
+        return 'assets/images/tools/materie_laender.webp';
+      case _EntityType.concept:
+        return 'assets/images/tools/materie_studien.webp';
+    }
+  }
+
   String _typeLabel(_EntityType t) {
     switch (t) {
       case _EntityType.person:
@@ -786,34 +799,26 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
   Widget _buildGraphView() {
     final degrees = _computeDegrees(_displayRelations);
     final maxDeg = degrees.values.fold(1, (a, b) => a > b ? a : b).toDouble();
-    return InteractiveViewer(
-      constrained: false,
-      boundaryMargin: const EdgeInsets.all(240),
-      minScale: 0.15,
-      maxScale: 3.0,
-      child: GraphView(
-        graph: _graph,
-        algorithm: _algorithm,
-        paint: Paint()
-          ..color = _kAccent.withValues(alpha: 0.45)
-          ..strokeWidth = 1.1
-          ..style = PaintingStyle.stroke,
-        builder: (Node node) {
-          final id = node.key!.value as int;
-          final wikidataId = _nodeIdToWikidataId[id];
-          final entry = wikidataId == null ? null : _displayEntries[wikidataId];
-          if (entry == null) return const SizedBox.shrink();
-          final color = _colorOf(_typeOf(entry));
-          final deg = degrees[entry.id] ?? 0;
-          final ratio = (deg / maxDeg).clamp(0.0, 1.0);
-          return _GraphNode(
-            entry: entry,
-            color: color,
-            sizeRatio: ratio,
-            onTap: () => _showNodeDetail(entry),
-          );
-        },
-      ),
+    return WBPhotoNetwork(
+      nodes: [
+        for (final entry in _displayEntries.values)
+          WBNetNode(
+            id: entry.id,
+            label: entry.label,
+            color: _colorOf(_typeOf(entry)),
+            fallbackPhoto: _photoOf(_typeOf(entry)),
+            imageUrl: FreeApiService.wikidataImages[entry.id],
+            weight: ((degrees[entry.id] ?? 0) / maxDeg).clamp(0.0, 1.0),
+          ),
+      ],
+      edges: [
+        for (final r in _displayRelations)
+          WBNetEdge(r.sourceId, r.targetId, label: r.propertyLabel),
+      ],
+      onTap: (id) {
+        final entry = _displayEntries[id];
+        if (entry != null) _showNodeDetail(entry);
+      },
     );
   }
 

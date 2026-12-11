@@ -43,7 +43,7 @@ class UrsprungHomeTab extends StatelessWidget {
       mentorLabel: 'Alchemist fragen',
       mentorSub: 'KI-Mentor für Bewusstsein und Wandel',
       learnPhoto: wbToolPhoto('ursprung_lernen'),
-      learnSub: 'Bewusstsein Schritt für Schritt',
+      learnSub: 'Alle Module, frei zu öffnen',
       learnFooter: const _Sources(),
       ways: [
         WBWay(

@@ -269,8 +269,34 @@ class _WorldLearnScreenState extends State<WorldLearnScreen> {
         ),
         const SizedBox(height: 28),
       ],
+      if (widget.world == WBWorld.ursprung)
+        for (final b in _ursprung) ...[
+          WbSectionHeader(label: b.title),
+          for (final m in modules._byBranch[b.id] ?? const <WorldModule>[])
+            WBLinkRow(
+              accent: accent,
+              link: WBTodayLink(
+                icon: m['is_completed'] == true
+                    ? Icons.check_circle_outline_rounded
+                    : m['is_unlocked'] == false
+                        ? Icons.lock_outline_rounded
+                        : b.icon,
+                label: moduleTitle(m),
+                sub: m['is_completed'] == true
+                    ? 'Geschafft, noch einmal ansehen'
+                    : '${m['subtitle'] ?? ''}'.isNotEmpty
+                        ? '${m['subtitle']}'
+                        : 'Öffnen',
+                onTap: () {
+                  if (m['is_unlocked'] != false) _openLesson(m);
+                },
+              ),
+            ),
+          const SizedBox(height: 20),
+        ]
+      else ...[
       const WbSectionHeader(label: 'Zweige'),
-      for (final b in widget.world == WBWorld.vorhang ? _vorhang : _ursprung)
+      for (final b in _vorhang)
         WBLinkRow(
           accent: accent,
           link: WBTodayLink(
@@ -280,10 +306,13 @@ class _WorldLearnScreenState extends State<WorldLearnScreen> {
             onTap: _openAll,
           ),
         ),
+      ],
       const SizedBox(height: 12),
       OutlinedButton(
         onPressed: _openAll,
-        child: const Text('Alle Module ansehen'),
+        child: Text(widget.world == WBWorld.ursprung
+            ? 'Als Lernpfad ansehen'
+            : 'Alle Module ansehen'),
       ),
       if (done.isNotEmpty) ...[
         const SizedBox(height: 28),

@@ -315,6 +315,7 @@ class FreeApiService {
         final entities = data['entities'] as Map<String, dynamic>? ?? {};
         entities.forEach((id, raw) {
           final claims = (raw as Map<String, dynamic>)['claims'] as Map?;
+          _rememberImage(id, claims?['P18']);
           final p31 = claims?['P31'] as List?;
           if (p31 == null) {
             out[id] = 'concept';
@@ -340,6 +341,24 @@ class FreeApiService {
       }
     }
     return out;
+  }
+
+  /// Photo of a Wikidata entry (P18), filled while classifying.
+  /// Value is a small Commons thumbnail URL.
+  static final Map<String, String> wikidataImages = {};
+
+  static void _rememberImage(String id, Object? p18) {
+    if (p18 is! List || p18.isEmpty) return;
+    try {
+      final file = (p18.first as Map)['mainsnak']?['datavalue']?['value'];
+      if (file is String && file.isNotEmpty) {
+        wikidataImages[id] =
+            'https://commons.wikimedia.org/wiki/Special:FilePath/'
+            '${Uri.encodeComponent(file.replaceAll(' ', '_'))}?width=200';
+      }
+    } catch (_) {
+      // No usable photo, the node keeps its fallback picture.
+    }
   }
 
   /// Mappt Wikidata-Klassen-Q-IDs auf unsere 4 Entity-Typen.

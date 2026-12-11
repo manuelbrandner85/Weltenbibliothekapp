@@ -167,12 +167,10 @@ class UrsprungService {
             ? prereqsRaw.whereType<String>().where((c) => c != code).toList()
             : const <String>[];
 
-        // Admin-Override hat Vorrang vor normaler Prerequisite-Logik
-        if (adminOverrides.containsKey(code)) {
-          m['is_unlocked'] = adminOverrides[code];
-        } else {
-          m['is_unlocked'] = prereqs.every(completedCodes.contains);
-        }
+        // Every module of Ursprung is open. Only an admin can close one.
+        // The prerequisites stay as the suggested order.
+        m['is_unlocked'] = adminOverrides[code] ?? true;
+        m['prerequisites_done'] = prereqs.every(completedCodes.contains);
         m['is_completed'] = progressMap[code]?['completed_at'] != null;
         if (m['is_completed'] == true) completedCount++;
       }
