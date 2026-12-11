@@ -99,6 +99,7 @@ class _ParticipantGrid extends StatelessWidget {
           videoTrack: info.video,
           handRaised: info.hand,
           avatarUrl: info.avatar,
+          avatarKey: id.isNotEmpty ? id : allNames[0],
           isActiveSpeaker: id.isNotEmpty && activeSpeakers.contains(id),
           quality:
               id.isEmpty ? LiveKitParticipantQuality.unknown : qualityFor(id),
@@ -163,6 +164,7 @@ class _ParticipantGrid extends StatelessWidget {
           videoTrack: info.video,
           handRaised: info.hand,
           avatarUrl: info.avatar,
+          avatarKey: id.isNotEmpty ? id : name,
           isActiveSpeaker: id.isNotEmpty && activeSpeakers.contains(id),
           quality:
               id.isEmpty ? LiveKitParticipantQuality.unknown : qualityFor(id),
@@ -205,6 +207,8 @@ class _ParticipantTile extends StatefulWidget {
   final lk.VideoTrack? videoTrack;
   final bool handRaised;
   final String? avatarUrl;
+  // Who this is (identity, else name): picks the same figure every time.
+  final String avatarKey;
   // 📶 B2: Verbindungs-Qualität (für farbigen Punkt oben rechts)
   final LiveKitParticipantQuality quality;
   // 🌌 B3: aktiver Sprecher → animierte Aura um's Tile
@@ -224,6 +228,7 @@ class _ParticipantTile extends StatefulWidget {
     this.videoTrack,
     this.handRaised = false,
     this.avatarUrl,
+    this.avatarKey = '',
     this.quality = LiveKitParticipantQuality.unknown,
     this.isActiveSpeaker = false,
     this.onLongPress,
@@ -236,6 +241,18 @@ class _ParticipantTile extends StatefulWidget {
 
 class _ParticipantTileState extends State<_ParticipantTile>
     with SingleTickerProviderStateMixin {
+  /// Gender for the statue figure, from the call service. Read here so the
+  /// tile needs no extra plumbing; the service rebuilds the grid on changes.
+  WbGender _gender(BuildContext context) {
+    try {
+      return ProviderScope.containerOf(context, listen: false)
+          .read(livekitCallServiceProvider)
+          .genderOf(widget.avatarKey);
+    } catch (_) {
+      return WbGender.none;
+    }
+  }
+
   late final AnimationController _pulseCtrl;
   late final Animation<double> _pulseAnim;
 
@@ -498,13 +515,15 @@ class _ParticipantTileState extends State<_ParticipantTile>
                                 ),
                               ),
                             )
-                          // Kein Profilbild: gerenderte Statue der Welt. Der
-                          // Lichtring geht an, wenn die Person spricht.
-                          : AnimatedSwitcher(
+                          // Kein Profilbild: eine von zwoelf fotografierten
+                          // Statuen der Welt, fest je Person. Beim Sprechen
+                          // wird sie heller, der Lichtring kommt von aussen.
+                          : AnimatedOpacity(
                               duration: const Duration(milliseconds: 250),
+                              opacity: widget.isActiveSpeaker ? 1 : 0.82,
                               child: WBRemotePicture(
-                                'assets/images/avatars3d/${widget.world}_${widget.isActiveSpeaker ? 'talk' : 'idle'}.webp',
-                                key: ValueKey(widget.isActiveSpeaker),
+                                wbCallAvatarAsset(widget.world,
+                                    widget.avatarKey, _gender(context)),
                                 width: avatarSize,
                                 height: avatarSize,
                                 fallback: Center(

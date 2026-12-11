@@ -26,6 +26,9 @@ import '../widgets/cross_world_overview_card.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../widgets/wb/wb_emoji_icon.dart';
+import '../services/wb_gender_store.dart';
+import '../widgets/live/wb_call_avatar.dart';
+import '../widgets/wb/wb_remote_picture.dart';
 
 /// **PROFIL-EINSTELLUNGEN**
 ///
@@ -303,6 +306,14 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                             worldColor: const Color(0xFF7C4DFF),
                             onCreateTap: _editEnergieProfile,
                           ),
+
+                        const SizedBox(height: 32),
+
+                        // Figur im Livestream passend zum Geschlecht
+                        _buildSectionHeader(
+                            'Figur im Livestream', const Color(0xFFFFB84A)),
+                        const SizedBox(height: 12),
+                        const _GenderCard(),
 
                         const SizedBox(height: 32),
 
@@ -1826,6 +1837,99 @@ class _PrivacyModeCardState extends State<_PrivacyModeCard> {
           enabled ? Icons.privacy_tip : Icons.privacy_tip_outlined,
           color: enabled ? const Color(0xFF00D4AA) : Colors.white38,
         ),
+      ),
+    );
+  }
+}
+
+/// Gender for the statue figure people see in live rooms when there is no
+/// profile picture. Stays on this phone.
+class _GenderCard extends StatefulWidget {
+  const _GenderCard();
+  @override
+  State<_GenderCard> createState() => _GenderCardState();
+}
+
+class _GenderCardState extends State<_GenderCard> {
+  WbGender? _gender;
+
+  @override
+  void initState() {
+    super.initState();
+    WbGenderStore.load().then((g) {
+      if (mounted) setState(() => _gender = g);
+    });
+  }
+
+  Future<void> _set(WbGender g) async {
+    setState(() => _gender = g);
+    try {
+      await WbGenderStore.save(g);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Konnte nicht gespeichert werden. Bitte erneut wählen.')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final g = _gender;
+    if (g == null) return const SizedBox(height: 70);
+    return Container(
+      decoration: WBBoxDecoration(
+        color: const Color(0xFF161311),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0x33FFB84A)),
+      ),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              ClipOval(
+                child: WBRemotePicture(
+                  wbCallAvatarAsset('vorhang', '', g),
+                  width: 64,
+                  height: 64,
+                  fallback: const SizedBox(width: 64, height: 64),
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  'Ohne Profilbild zeigt der Livestream eine Steinfigur. '
+                  'Sie passt zu deiner Angabe und bleibt immer dieselbe.',
+                  style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.7),
+                      fontSize: 14,
+                      height: 1.35),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          for (final option in WbGender.values)
+            RadioListTile<WbGender>(
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              value: option,
+              groupValue: g,
+              activeColor: const Color(0xFFFFB84A),
+              title: Text(option.label,
+                  style: const TextStyle(color: Colors.white, fontSize: 15)),
+              subtitle: option == WbGender.diverse
+                  ? Text('Figur mit Zügen von beiden',
+                      style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.55),
+                          fontSize: 13))
+                  : null,
+              onChanged: (v) {
+                if (v != null) _set(v);
+              },
+            ),
+        ],
       ),
     );
   }

@@ -48,6 +48,7 @@ import '../../widgets/wb_cached_image.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_remote_picture.dart';
+import '../../widgets/live/wb_call_avatar.dart';
 
 part 'livekit_group_call_screen/backgrounds.dart';
 part 'livekit_group_call_screen/top_bar.dart';

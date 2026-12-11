@@ -606,6 +606,7 @@ class _SpeakerView extends StatelessWidget {
               videoTrack: mainVideo,
               handRaised: mainHand,
               avatarUrl: mainAvatar,
+              avatarKey: mainId.isNotEmpty ? mainId : mainName,
               isActiveSpeaker:
                   mainId.isNotEmpty && activeSpeakers.contains(mainId),
               quality: mainId.isEmpty
@@ -673,6 +674,7 @@ class _SpeakerView extends StatelessWidget {
                       videoTrack: video,
                       handRaised: hand,
                       avatarUrl: avatar,
+                      avatarKey: id.isNotEmpty ? id : name,
                       isActiveSpeaker:
                           id.isNotEmpty && activeSpeakers.contains(id),
                       quality: id.isEmpty

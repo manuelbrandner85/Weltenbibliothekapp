@@ -36,6 +36,8 @@ import 'audio_feedback_service.dart';
 import 'cowatch_service.dart';
 import 'incall_chat_service.dart';
 import 'live_caption_service.dart';
+import 'wb_gender_store.dart';
+import '../widgets/live/wb_call_avatar.dart';
 import 'voice_session_service.dart';
 
 /// Verbindungs-Phasen — granular damit die UI passende Indicator zeigen kann.
@@ -168,6 +170,10 @@ class LiveKitCallService extends ChangeNotifier {
   String? get localAvatarUrl => _localAvatarUrl;
 
   String? _localDisplayName;
+
+  /// Gender from the profile; sent as attribute so others see the matching
+  /// statue figure (lib/widgets/live/wb_call_avatar.dart).
+  WbGender _localGender = WbGender.none;
 
   // ── Getters ────────────────────────────────────────────────────────────────
 
@@ -340,6 +346,7 @@ class LiveKitCallService extends ChangeNotifier {
     // Avatar-URL + Display-Name für später (Mini-Bar & Re-Open)
     _localAvatarUrl = avatarUrl;
     _localDisplayName = displayName;
+    _localGender = await WbGenderStore.load();
     _audioOnlyMode = audioOnly;
     if (!ApiConfig.isLivekitEnabled) {
       throw Exception(
@@ -648,13 +655,15 @@ class LiveKitCallService extends ChangeNotifier {
       // Avatar-URL als Attribut SOFORT nach connect setzen — vor allen anderen
       // async Operationen. Sonst sehen Remote-Teilnehmer den lokalen User
       // bis zu mehrere Sekunden ohne Avatar (Race mit FG-Service-Init).
-      if (avatarUrl != null && avatarUrl.isNotEmpty) {
+      final hasAvatar = avatarUrl != null && avatarUrl.isNotEmpty;
+      if (hasAvatar || _localGender != WbGender.none) {
         try {
           final lp = room.localParticipant;
           if (lp != null) {
             lp.setAttributes({
               ...lp.attributes,
-              'avatarUrl': avatarUrl,
+              if (hasAvatar) 'avatarUrl': avatarUrl,
+              if (_localGender != WbGender.none) 'gender': _localGender.code,
             });
           }
           if (kDebugMode) {
@@ -1501,6 +1510,18 @@ class LiveKitCallService extends ChangeNotifier {
     if (p == null) return null;
     final url = p.attributes['avatarUrl'];
     return (url != null && url.isNotEmpty) ? url : null;
+  }
+
+  /// Gender of a participant for the statue figure: own from the profile,
+  /// others from their attribute. Unknown means neutral.
+  WbGender genderOf(String identity) {
+    final r = _room;
+    if (r == null || identity.isEmpty) return WbGender.none;
+    if (r.localParticipant?.identity == identity) return _localGender;
+    final p = r.remoteParticipants.values
+        .where((p) => p.identity == identity)
+        .firstOrNull;
+    return WbGender.fromCode(p?.attributes['gender']);
   }
 
   // ── Active-Speaker + Lautstärke + Pin ──────────────────────────────────
