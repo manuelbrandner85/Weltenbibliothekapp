@@ -16,7 +16,7 @@ class NebentaetigkeitenCard extends StatelessWidget {
   Widget build(BuildContext context) => KbSourceCard<AwSidejob>(
         title: 'Nebentätigkeiten',
         caption: 'Was Abgeordnete neben dem Mandat tun und angeben',
-        icon: Icons.work_outline,
+        icon: Icons.business_center,
         accent: const Color(0xFF26A69A),
         items: items,
         loading: loading,
