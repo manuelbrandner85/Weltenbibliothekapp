@@ -347,7 +347,6 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
                         const SizedBox(height: 32),
 
-
                         // 🛡️ D3 Privacy-Mode für OSINT-Tools
                         _buildSectionHeader(
                             'Privatsphäre', const Color(0xFF00D4AA)),

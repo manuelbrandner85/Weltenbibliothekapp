@@ -249,15 +249,13 @@ const List<Lehre> lehrenEnergie = [
         ],
         beispiel:
             "Ein Mann erklärt Freunden gern gesunde Ernährung, isst aber selbst meist unterwegs. Er beschließt, eine Woche lang nichts mehr darüber zu sagen und stattdessen jeden Tag selbst zu kochen.",
-        uebung:
-            "Tu heute eine Sache, über die du sonst nur redest.",
+        uebung: "Tu heute eine Sache, über die du sonst nur redest.",
         schutz:
             "Mehrere heutige Vereinigungen nennen sich Rosenkreuzer und bieten bezahlte Lehrbriefe oder Grade an. Keine von ihnen kann eine Verbindung zu einem Orden des 17. Jahrhunderts belegen, denn ein solcher Orden ist nicht nachgewiesen. Prüfe nüchtern, was du für dein Geld bekommst, und lass dich nicht mit Stufen und Geheimnissen an eine Gruppe binden.",
       ),
       Lektion(
         title: "Rose und Kreuz",
-        kern:
-            "Das Zeichen der Bruderschaft verbindet die Rose mit dem Kreuz.",
+        kern: "Das Zeichen der Bruderschaft verbindet die Rose mit dem Kreuz.",
         erklaerung:
             "Die Bedeutung des Zeichens wurde nie eindeutig festgelegt. Viele lesen das Kreuz als Bild für Leid, Pflicht und das Feste, die Rose als Bild für Liebe, Schönheit und Aufblühen. Zusammen sagen sie: Das Schöne wächst nicht neben dem Schweren, sondern mitten darin. Auch das Wappen Andreaes zeigte ein Andreaskreuz mit vier Rosen, was viele für den Ursprung des Namens halten. Für dich kann das Zeichen eine Frage sein: Was blüht in dem, was gerade schwer ist?",
         schritte: [
@@ -267,8 +265,7 @@ const List<Lehre> lehrenEnergie = [
         ],
         beispiel:
             "Eine Tochter pflegt ihren kranken Vater und ist oft erschöpft. Gleichzeitig sind sich die beiden so nah wie nie zuvor. Sie hält beides fest, ohne das eine gegen das andere aufzurechnen.",
-        uebung:
-            "Schreibe heute eine Last und eine Rose darin auf.",
+        uebung: "Schreibe heute eine Last und eine Rose darin auf.",
       ),
       Lektion(
         title: "Die verbotene Neugier",
@@ -345,8 +342,7 @@ const List<Lehre> lehrenEnergie = [
         ],
         beispiel:
             "Eine Frau plant ständig den nächsten Urlaub, um endlich zur Ruhe zu kommen. An einem gewöhnlichen Dienstag bleibt sie auf dem Weg zur Arbeit an einem Baum stehen und merkt, dass Ruhe auch hier möglich ist.",
-        uebung:
-            "Halte heute drei Mal kurz an und sprich den Vers innerlich.",
+        uebung: "Halte heute drei Mal kurz an und sprich den Vers innerlich.",
       ),
       Lektion(
         title: "Geburt in dir",
@@ -447,8 +443,7 @@ const List<Lehre> lehrenEnergie = [
         ],
         beispiel:
             "Eine Frau findet Stille anfangs unangenehm, ihr Kopf ist voll. Nach einigen Wochen mit täglich fünf Minuten merkt sie, dass die Stille sie trägt statt bedrängt.",
-        uebung:
-            "Sitze heute fünf Minuten in Stille, ohne Musik, ohne Handy.",
+        uebung: "Sitze heute fünf Minuten in Stille, ohne Musik, ohne Handy.",
         schutz:
             "Wenn dich Stille sehr aufwühlt, alte Erinnerungen hochkommen oder du dich danach schlechter fühlst, höre auf. Öffne die Augen, bewege dich und sprich mit einem vertrauten Menschen. Stille ersetzt keine Hilfe bei seelischen Krisen.",
       ),
@@ -564,13 +559,11 @@ const List<Lehre> lehrenEnergie = [
         ],
         beispiel:
             "Ein Mann schläft schlecht. Er schreibt auf: spät Kaffee, Handy im Bett, Sorgen um die Arbeit. Er beginnt mit dem Kaffee und trinkt nach 14 Uhr keinen mehr.",
-        uebung:
-            "Ändere heute eine kleine Ursache für etwas, das dich stört.",
+        uebung: "Ändere heute eine kleine Ursache für etwas, das dich stört.",
       ),
       Lektion(
         title: "Geschlecht",
-        kern:
-            "Alles hat ein männliches und ein weibliches Prinzip in sich.",
+        kern: "Alles hat ein männliches und ein weibliches Prinzip in sich.",
         erklaerung:
             "Das Wort Geschlecht ist hier missverständlich. Das Kybalion meint nicht Männer und Frauen, sondern zwei Kräfte in jedem Menschen. Die eine ist aktiv, gerichtet und setzt Dinge in Gang. Die andere ist aufnehmend, nährend und lässt Dinge reifen. Jeder Mensch braucht beide, egal welchen Geschlechts. Wer nur eine lebt, gerät aus dem Gleichgewicht.",
         schritte: [
@@ -608,8 +601,7 @@ const List<Lehre> lehrenEnergie = [
         ],
         beispiel:
             "Eine Verkäuferin weiß, dass samstags ungeduldige Kunden kommen. Sie nimmt sich morgens vor, freundlich und klar zu bleiben. Als ein Kunde laut wird, ist sie nicht überrascht und bleibt ruhig.",
-        uebung:
-            "Bereite morgen früh in zwei Minuten den Tag so vor.",
+        uebung: "Bereite morgen früh in zwei Minuten den Tag so vor.",
       ),
       Lektion(
         title: "Was in meiner Macht steht",
@@ -625,8 +617,7 @@ const List<Lehre> lehrenEnergie = [
         ],
         beispiel:
             "Ein Mann wartet auf das Ergebnis einer Bewerbung. Die Entscheidung der Firma liegt nicht bei ihm. Bei ihm liegt, sich gut vorzubereiten und weitere Bewerbungen zu schreiben. Das tut er, und das Warten wird leichter.",
-        uebung:
-            "Mache heute zu einer Sorge die Zwei-Spalten-Liste.",
+        uebung: "Mache heute zu einer Sorge die Zwei-Spalten-Liste.",
       ),
       Lektion(
         title: "Das Schlimmste vorausdenken",
@@ -681,8 +672,7 @@ const List<Lehre> lehrenEnergie = [
         ],
         beispiel:
             "Eine Lehrerin merkt bei der Rückschau, dass sie einen Schüler unfair angefahren hat. Sie nimmt sich vor, ihm morgen ein freundliches Wort zu sagen, und schläft danach ruhiger.",
-        uebung:
-            "Mache heute Abend die Rückschau mit den beiden Fragen.",
+        uebung: "Mache heute Abend die Rückschau mit den beiden Fragen.",
       ),
       Lektion(
         title: "Freiwilliger Verzicht",
@@ -820,8 +810,7 @@ const List<Lehre> lehrenEnergie = [
         ],
         beispiel:
             "Ein Lehrer ist abends voller Gedanken über die Schule. Er wählt das Wort Friede und hält es zehn Minuten. Die Gedanken kommen weiter, aber sie haben weniger Griff.",
-        uebung:
-            "Halte heute zehn Minuten ein einziges Wort im Herzen.",
+        uebung: "Halte heute zehn Minuten ein einziges Wort im Herzen.",
       ),
       Lektion(
         title: "Kurzes Zen-Sitzen",
@@ -838,8 +827,7 @@ const List<Lehre> lehrenEnergie = [
         ],
         beispiel:
             "Eine Studentin kommt anfangs kaum bis drei, ohne abzuschweifen. Nach zwei Wochen gelingen ihr öfter die zehn. Wichtiger ist ihr aber, dass sie ruhiger in den Tag startet.",
-        uebung:
-            "Sitze heute zehn Minuten und zähle deine Atemzüge.",
+        uebung: "Sitze heute zehn Minuten und zähle deine Atemzüge.",
       ),
       Lektion(
         title: "Atembeobachtung",
@@ -855,8 +843,7 @@ const List<Lehre> lehrenEnergie = [
         ],
         beispiel:
             "Ein Mann ist vor einem Arztgespräch nervös. Im Wartezimmer beobachtet er fünf Minuten seinen Atem. Sein Herzschlag beruhigt sich, und er kann im Gespräch klarer fragen.",
-        uebung:
-            "Beobachte heute an einem Wartepunkt fünf Minuten deinen Atem.",
+        uebung: "Beobachte heute an einem Wartepunkt fünf Minuten deinen Atem.",
         schutz:
             "Manche Menschen werden unruhig, wenn sie auf den Atem achten, etwa bei Asthma, Panik oder nach belastenden Erlebnissen. Dann richte die Aufmerksamkeit lieber auf die Füße am Boden oder auf Geräusche, oder brich die Übung ab.",
       ),
@@ -874,8 +861,7 @@ const List<Lehre> lehrenEnergie = [
         ],
         beispiel:
             "Eine Mutter hatte einen anstrengenden Tag. Abends findet sie trotzdem drei Dinge: das Lachen ihrer Tochter, ein warmes Essen und eine freundliche Nachbarin. Sie schläft danach leichter ein.",
-        uebung:
-            "Schreibe heute Abend drei Dinge auf, für die du dankbar bist.",
+        uebung: "Schreibe heute Abend drei Dinge auf, für die du dankbar bist.",
       ),
       Lektion(
         title: "Mitgefühl",

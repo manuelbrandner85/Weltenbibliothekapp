@@ -189,8 +189,7 @@ class _LehreScreenState extends State<LehreScreen> {
           style: TextStyle(color: accent, fontSize: 14),
         ),
         const SizedBox(height: 10),
-        Text(l.intro,
-            style: TextStyle(color: soft, fontSize: 16, height: 1.5)),
+        Text(l.intro, style: TextStyle(color: soft, fontSize: 16, height: 1.5)),
         const SizedBox(height: 16),
         LinearProgressIndicator(
           value: l.lessons.isEmpty ? 0 : n / l.lessons.length,
@@ -314,7 +313,9 @@ class _LektionScreenState extends State<LektionScreen> {
     final l = widget.lehre.lessons[widget.index];
     final accent = context.wb.palette(widget.world).primary;
     final text = TextStyle(
-        color: Colors.white.withValues(alpha: 0.86), fontSize: 16, height: 1.55);
+        color: Colors.white.withValues(alpha: 0.86),
+        fontSize: 16,
+        height: 1.55);
     Widget part(String label, Widget child) => Padding(
           padding: const EdgeInsets.only(bottom: 18),
           child: Column(

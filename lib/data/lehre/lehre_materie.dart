@@ -16,7 +16,8 @@ const List<Lehre> lehrenMaterie = [
     lessons: [
       Lektion(
         title: "Krieg als Fortsetzung der Politik",
-        kern: "Der Krieg ist eine bloße Fortsetzung der Politik mit andern Mitteln.",
+        kern:
+            "Der Krieg ist eine bloße Fortsetzung der Politik mit andern Mitteln.",
         erklaerung:
             "Clausewitz meint damit: Kampf ist nie Selbstzweck. Er dient immer einem Zweck, der außerhalb von ihm liegt. Wer das vergisst, gewinnt Gefechte und verliert die Sache. Im Alltag heißt das: Jede Anstrengung braucht einen klaren Grund, der über sie hinausweist. Ein Streit, ein Projekt oder eine Verhandlung ist nur ein Werkzeug für etwas Größeres. Wenn du das Größere aus den Augen verlierst, wird das Werkzeug zum Ziel.",
         schritte: [
@@ -34,7 +35,8 @@ const List<Lehre> lehrenMaterie = [
       ),
       Lektion(
         title: "Friktion",
-        kern: "Es ist alles im Kriege sehr einfach, aber das Einfachste ist schwierig.",
+        kern:
+            "Es ist alles im Kriege sehr einfach, aber das Einfachste ist schwierig.",
         erklaerung:
             "Clausewitz nennt Friktion alles, was den Plan auf dem Papier von der Wirklichkeit trennt. Kleine Störungen häufen sich: Wetter, Missverständnisse, Müdigkeit, ein fehlendes Teil. Jede für sich ist harmlos, zusammen bremsen sie alles. Wer keine Erfahrung hat, unterschätzt diese Reibung. Wer sie kennt, plant Puffer ein und bleibt ruhig, wenn es hakt. Friktion ist kein Versagen, sondern der Normalzustand.",
         schritte: [
@@ -169,8 +171,7 @@ const List<Lehre> lehrenMaterie = [
         ],
         beispiel:
             "Ein Projekt läuft zäh, das Team ist erschöpft. Der Leiter nimmt sich Zeit, zeigt, was schon geschafft ist, und nimmt eine lästige Aufgabe selbst. Die Stimmung dreht sich spürbar.",
-        uebung:
-            "Sag heute einem Menschen konkret, was er gut gemacht hat.",
+        uebung: "Sag heute einem Menschen konkret, was er gut gemacht hat.",
         schutz:
             "Wer dich systematisch entmutigt, schwächt deine stärkste Kraft. Achte darauf, wer dir regelmäßig den Mut nimmt, und halte Abstand.",
       ),
@@ -274,8 +275,7 @@ const List<Lehre> lehrenMaterie = [
       ),
       Lektion(
         title: "Energie und Masse",
-        kern:
-            "Gibt ein Körper Energie ab, wird er ein wenig leichter.",
+        kern: "Gibt ein Körper Energie ab, wird er ein wenig leichter.",
         erklaerung:
             "Im Herbst 1905 schrieb Einstein eine kurze Nachfolgearbeit mit der Frage, ob die Trägheit eines Körpers von seinem Energieinhalt abhängt. Er zeigte: Wenn ein Körper Energie als Strahlung abgibt, nimmt seine Masse ab. Masse und Energie sind zwei Seiten derselben Sache. Heute schreibt man das als E gleich m mal c Quadrat. Weil c, die Lichtgeschwindigkeit, so groß ist, steckt in wenig Masse sehr viel Energie. Einstein selbst schlug vor, die Idee an radioaktiven Stoffen zu prüfen.",
         schritte: [
@@ -458,8 +458,7 @@ const List<Lehre> lehrenMaterie = [
       ),
       Lektion(
         title: "Dank an die Lehrer",
-        kern:
-            "Halte fest, was du von wem gelernt hast, und sei dankbar dafür.",
+        kern: "Halte fest, was du von wem gelernt hast, und sei dankbar dafür.",
         erklaerung:
             "Das erste Buch der Selbstbetrachtungen ist eine lange Liste des Dankes. Mark Aurel nennt Großvater, Mutter, Lehrer und Freunde und schreibt, was er von jedem gelernt hat. Von dem einen Bescheidenheit, von der anderen Großzügigkeit, von einem Lehrer Fleiß. Diese Liste zeigt Demut: Er sieht sich als Ergebnis vieler Einflüsse. Dankbarkeit macht klarer, welche Eigenschaften man pflegen will.",
         schritte: [
@@ -558,8 +557,7 @@ const List<Lehre> lehrenMaterie = [
       ),
       Lektion(
         title: "Genau beobachten",
-        kern:
-            "Erkenntnis beginnt mit genauem, geduldigem Hinschauen.",
+        kern: "Erkenntnis beginnt mit genauem, geduldigem Hinschauen.",
         erklaerung:
             "Humboldt notierte auf seiner Amerikareise von 1799 bis 1804 unzählige Beobachtungen. Er beschrieb Pflanzen, Tiere, Gesteine und Himmelserscheinungen sehr genau. Viele seiner Einsichten entstanden, weil er Dinge bemerkte, an denen andere vorbeigingen. Beobachten ist eine Übung, die man lernen kann. Wer genau hinschaut, sieht Muster, bevor andere sie bemerken.",
         schritte: [
@@ -970,8 +968,7 @@ const List<Lehre> lehrenMaterie = [
       ),
       Lektion(
         title: "Schlaf",
-        kern:
-            "Im Schlaf festigt das Gehirn, was du am Tag gelernt hast.",
+        kern: "Im Schlaf festigt das Gehirn, was du am Tag gelernt hast.",
         erklaerung:
             "Die Schlafforschung zeigt, dass das Gehirn während des Schlafs Erlebtes und Gelerntes ordnet und festigt. Wer nach dem Lernen gut schläft, behält mehr. Wer sich die Nacht um die Ohren schlägt, lernt schlechter, auch wenn er länger gebüffelt hat. Regelmäßige Schlafzeiten helfen. Auch ein kurzes Wiederholen vor dem Schlafengehen kann nützlich sein. Schlaf ist keine verlorene Zeit, sondern Teil des Lernens.",
         schritte: [
@@ -997,8 +994,7 @@ const List<Lehre> lehrenMaterie = [
     lessons: [
       Lektion(
         title: "Bestätigungsfehler",
-        kern:
-            "Wir suchen und glauben bevorzugt, was unsere Meinung bestätigt.",
+        kern: "Wir suchen und glauben bevorzugt, was unsere Meinung bestätigt.",
         erklaerung:
             "Hat man eine Meinung, fallen einem passende Belege auf, widersprechende übersieht man. Man liest eher Quellen, die einem recht geben. So fühlt man sich immer sicherer, ohne dass die Meinung besser geprüft ist. Das passiert jedem, auch klugen Menschen. Der beste Gegenschritt ist, gezielt nach Gegenbeweisen zu suchen. Soziale Netzwerke verstärken den Effekt, weil sie zeigen, was uns gefällt.",
         schritte: [
@@ -1073,8 +1069,7 @@ const List<Lehre> lehrenMaterie = [
       ),
       Lektion(
         title: "Verfügbarkeitsfehler",
-        kern:
-            "Was uns leicht einfällt, halten wir für häufiger, als es ist.",
+        kern: "Was uns leicht einfällt, halten wir für häufiger, als es ist.",
         erklaerung:
             "Wir schätzen Häufigkeiten danach, wie schnell uns Beispiele einfallen. Dramatische Ereignisse, die oft in den Nachrichten sind, wirken deshalb häufiger als sie sind. Alltägliche Gefahren werden unterschätzt, weil sie wenig berichtet werden. So fürchten viele Menschen seltene Gefahren mehr als häufige. Zahlen und Statistiken helfen, das Bild zurechtzurücken.",
         schritte: [
@@ -1092,8 +1087,7 @@ const List<Lehre> lehrenMaterie = [
       ),
       Lektion(
         title: "Rückschaufehler",
-        kern:
-            "Hinterher glauben wir, wir hätten es von Anfang an gewusst.",
+        kern: "Hinterher glauben wir, wir hätten es von Anfang an gewusst.",
         erklaerung:
             "Wenn wir das Ergebnis kennen, erscheint der Weg dorthin logisch und vorhersehbar. Wir vergessen, wie unsicher es vorher aussah. Das führt dazu, dass wir uns oder andere zu hart beurteilen. Es verhindert auch echtes Lernen, weil wir glauben, alles verstanden zu haben. Ein Entscheidungstagebuch hilft, sich ehrlich an die damalige Lage zu erinnern.",
         schritte: [
@@ -1211,8 +1205,7 @@ const List<Lehre> lehrenMaterie = [
       ),
       Lektion(
         title: "Das Pre-Mortem",
-        kern:
-            "Stell dir vor, dein Plan ist gescheitert, und frag, warum.",
+        kern: "Stell dir vor, dein Plan ist gescheitert, und frag, warum.",
         erklaerung:
             "Der Psychologe Gary Klein hat diese Methode bekannt gemacht. Vor dem Start eines Vorhabens stellt man sich vor, es sei bereits gründlich misslungen. Dann schreibt jeder auf, was die Gründe gewesen sein könnten. Dieser Blickwinkel macht es leichter, Zweifel auszusprechen. Er deckt Risiken auf, die bei normaler Planung übersehen werden. Danach kann man den Plan gezielt verbessern.",
         schritte: [

@@ -9,8 +9,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
     world: "vorhang",
     title: "Die sechs Hebel der Überzeugung",
     author: "Weltenbibliothek nach der Forschung von Robert Cialdini",
-    intro:
-        "Menschen entscheiden selten nur mit dem Verstand. Oft folgen wir "
+    intro: "Menschen entscheiden selten nur mit dem Verstand. Oft folgen wir "
         "kurzen inneren Regeln, die uns im Alltag Zeit sparen. Der "
         "Sozialpsychologe Robert Cialdini hat diese Regeln untersucht und "
         "zuerst sechs, später sieben Hebel beschrieben. Wer sie kennt, kann "
@@ -35,12 +34,10 @@ const List<Lehre> lehrenVorhangEinfluss = [
           "Verlange nichts im selben Atemzug zurück.",
           "Nimm Dank an, ohne die Gabe kleinzureden.",
         ],
-        beispiel:
-            "Eine Kollegin hilft dir ungefragt beim Bericht. Eine Woche "
+        beispiel: "Eine Kollegin hilft dir ungefragt beim Bericht. Eine Woche "
             "später bittet sie dich, ihre Schicht zu übernehmen. Du sagst "
             "fast automatisch ja, obwohl es dir schlecht passt.",
-        uebung:
-            "Tu heute einer Person einen kleinen Gefallen, ohne etwas zu "
+        uebung: "Tu heute einer Person einen kleinen Gefallen, ohne etwas zu "
             "erwarten, und achte darauf, wie sie reagiert.",
         schutz:
             "Frag dich bei einem Geschenk: Ist das eine echte Gabe oder ein "
@@ -69,11 +66,9 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "sagst ja. Später heißt es: „Dann wollen Sie sicher das teure "
             "Paket.“ Ein Nein fühlt sich plötzlich wie Widerspruch zu dir "
             "selbst an.",
-        uebung:
-            "Schreib heute ein kleines Ziel auf und zeig es einer Person, "
+        uebung: "Schreib heute ein kleines Ziel auf und zeig es einer Person, "
             "der du vertraust.",
-        schutz:
-            "Achte auf ein ungutes Gefühl im Bauch, wenn du nur noch "
+        schutz: "Achte auf ein ungutes Gefühl im Bauch, wenn du nur noch "
             "zustimmst, um konsequent zu wirken. Frag dich: Würde ich mich "
             "heute mit meinem jetzigen Wissen wieder so entscheiden? Wenn "
             "nicht, darfst du deine Meinung ändern.",
@@ -99,11 +94,9 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "Ein Video hat Tausende Likes, also teilst du es. Später stellt "
             "sich heraus, dass die Aussage falsch war. Die vielen Likes haben "
             "dein eigenes Prüfen ersetzt.",
-        uebung:
-            "Prüf heute bei einer Bewertung oder einem Trend, wer genau "
+        uebung: "Prüf heute bei einer Bewertung oder einem Trend, wer genau "
             "dahintersteht und ob das echt sein kann.",
-        schutz:
-            "Viele Menschen können sich gemeinsam irren. Achte auf "
+        schutz: "Viele Menschen können sich gemeinsam irren. Achte auf "
             "Bewertungen, die alle gleich klingen oder plötzlich auftauchen. "
             "Frag dich: Würde ich das auch tun, wenn niemand sonst es täte?",
       ),
@@ -128,8 +121,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "über dieselben Dinge wie du. Nach zehn Minuten fühlt sich ein "
             "Vertragsabschluss wie ein Gefallen unter Freunden an.",
         uebung: "Sag heute einer Person ein ehrliches, konkretes Lob.",
-        schutz:
-            "Wenn du jemanden ungewöhnlich schnell magst, trenn die Person "
+        schutz: "Wenn du jemanden ungewöhnlich schnell magst, trenn die Person "
             "vom Angebot. Frag dich: Würde ich das auch von einem Fremden "
             "kaufen, den ich nicht mag? Nur das Angebot zählt.",
       ),
@@ -148,12 +140,10 @@ const List<Lehre> lehrenVorhangEinfluss = [
           "Nenne Quellen, die andere selbst prüfen können.",
           "Gib offen zu, wo dein Wissen endet.",
         ],
-        beispiel:
-            "Eine Nachricht kommt angeblich von der Bank, mit Logo und "
+        beispiel: "Eine Nachricht kommt angeblich von der Bank, mit Logo und "
             "strengem Ton. Sie fordert dich auf, sofort Daten zu bestätigen. "
             "Der amtliche Eindruck ersetzt die Frage, ob sie echt ist.",
-        uebung:
-            "Prüf heute bei einem „Experten“ in deinem Feed, welche echte "
+        uebung: "Prüf heute bei einem „Experten“ in deinem Feed, welche echte "
             "Ausbildung oder Erfahrung er hat.",
         schutz:
             "Stell zwei Fragen: Ist diese Person wirklich Fachmann auf genau "
@@ -179,8 +169,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
         beispiel:
             "Im Onlineshop tickt eine Uhr: noch zehn Minuten zum Sonderpreis. "
             "Du lädst die Seite neu, und die Uhr beginnt wieder von vorn.",
-        uebung:
-            "Wenn dir heute ein „nur noch kurz“ begegnet, warte bewusst "
+        uebung: "Wenn dir heute ein „nur noch kurz“ begegnet, warte bewusst "
             "eine Stunde, bevor du entscheidest.",
         schutz:
             "Spürst du Eile, ist das ein Warnsignal, kein Grund zum Kaufen. "
@@ -202,12 +191,10 @@ const List<Lehre> lehrenVorhangEinfluss = [
           "Lade andere ein, gemeinsam etwas zu schaffen.",
           "Lass Kritik innerhalb der Gruppe ausdrücklich zu.",
         ],
-        beispiel:
-            "Eine Gruppe im Netz nennt sich „die Aufgewachten“. Wer eine "
+        beispiel: "Eine Gruppe im Netz nennt sich „die Aufgewachten“. Wer eine "
             "Frage stellt, gilt sofort als Gegner. Das Wir-Gefühl ersetzt "
             "jede Prüfung.",
-        uebung:
-            "Überleg heute, zu welchem Wir du gehörst, und ob dort Zweifel "
+        uebung: "Überleg heute, zu welchem Wir du gehörst, und ob dort Zweifel "
             "erlaubt sind.",
         schutz:
             "Ein echtes Wir hält Fragen aus. Wenn Zweifel als Verrat gelten, "
@@ -231,15 +218,13 @@ const List<Lehre> lehrenVorhangEinfluss = [
           "Trenn den Hebel von der eigentlichen Sache.",
           "Entscheide nur nach der Sache, mit Zeit und mit Abstand.",
         ],
-        beispiel:
-            "Ein freundlicher Berater schenkt dir eine Beratung, zeigt "
+        beispiel: "Ein freundlicher Berater schenkt dir eine Beratung, zeigt "
             "Kundenstimmen und sagt, das Angebot gelte nur bis Freitag. Du "
             "zählst still drei Hebel und bittest um die Unterlagen zum "
             "Nachlesen.",
         uebung:
             "Nimm heute eine Werbung und finde darin mindestens zwei Hebel.",
-        schutz:
-            "Ein guter Satz für jede Lage lautet: „Ich schlafe eine Nacht "
+        schutz: "Ein guter Satz für jede Lage lautet: „Ich schlafe eine Nacht "
             "darüber.“ Wer das nicht akzeptiert, hat dir etwas verraten. "
             "Ehrliche Angebote halten Bedenkzeit aus.",
       ),
@@ -277,18 +262,15 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "Statt „Du bist immer unzuverlässig“ sagst du: „Die Lieferung "
             "kam zweimal zu spät, und das bringt mich bei meinem Kunden in "
             "Not. Wie lösen wir das?“",
-        uebung:
-            "Formuliere heute einen Vorwurf in einen Satz über das Problem "
+        uebung: "Formuliere heute einen Vorwurf in einen Satz über das Problem "
             "um.",
-        schutz:
-            "Wird es persönlich, nimm es als Taktik oder als Stress des "
+        schutz: "Wird es persönlich, nimm es als Taktik oder als Stress des "
             "anderen, nicht als Wahrheit über dich. Hol das Gespräch ruhig "
             "zur Sache zurück. Du musst auf Angriffe nicht eingehen.",
       ),
       Lektion(
         title: "Interessen statt Positionen",
-        kern:
-            "Hinter jeder Forderung steckt ein Grund, und dort liegt die "
+        kern: "Hinter jeder Forderung steckt ein Grund, und dort liegt die "
             "Lösung.",
         erklaerung:
             "Eine Position ist das, was jemand fordert. Ein Interesse ist "
@@ -309,8 +291,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
         uebung:
             "Frag heute bei einer Meinungsverschiedenheit einmal ruhig nach "
             "dem Warum.",
-        schutz:
-            "Manche verstecken ihre Interessen und beharren nur auf "
+        schutz: "Manche verstecken ihre Interessen und beharren nur auf "
             "Positionen. Dann frag weiter nach oder nenne deine Vermutung "
             "offen. Gib selbst nicht alle Interessen preis, bevor du dem "
             "anderen vertraust.",
@@ -335,8 +316,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "Eine Firma kann kein höheres Gehalt zahlen. Im Gespräch kommen "
             "ein Tag Homeoffice, eine Weiterbildung und ein späterer "
             "Gehaltstermin auf den Tisch. Am Ende sind beide zufrieden.",
-        uebung:
-            "Schreib für ein offenes Problem heute fünf mögliche Lösungen "
+        uebung: "Schreib für ein offenes Problem heute fünf mögliche Lösungen "
             "auf, auch verrückte.",
         schutz:
             "Wer dir nur „Nimm es oder lass es“ anbietet, verengt künstlich. "
@@ -362,11 +342,9 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "Beim Gebrauchtwagenkauf streitet ihr über den Preis. Ihr schaut "
             "gemeinsam auf mehrere vergleichbare Angebote im Netz. Der Preis "
             "ergibt sich fast von selbst.",
-        uebung:
-            "Such heute für eine anstehende Entscheidung einen neutralen "
+        uebung: "Such heute für eine anstehende Entscheidung einen neutralen "
             "Vergleichswert.",
-        schutz:
-            "Manche bringen scheinbar neutrale Zahlen, die sie selbst "
+        schutz: "Manche bringen scheinbar neutrale Zahlen, die sie selbst "
             "ausgesucht haben. Frag nach der Quelle und such eigene "
             "Vergleiche. Ein Maßstab ist nur fair, wenn beide ihn prüfen "
             "können.",
@@ -421,8 +399,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
         uebung:
             "Überleg heute, welche erste Zahl du bei einer Preisfrage nennen "
             "würdest und warum.",
-        schutz:
-            "Nimm einen extremen Anker nicht als Ausgangspunkt. Sag ruhig, "
+        schutz: "Nimm einen extremen Anker nicht als Ausgangspunkt. Sag ruhig, "
             "dass die Zahl weit weg von jedem Vergleich liegt, und kehr zu "
             "deinen eigenen Werten zurück. Notiere dir deine Zahlen vorher.",
       ),
@@ -446,11 +423,9 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "Du nennst deinen Preis und schweigst. Nach einer Pause sagt der "
             "Kunde, er habe vor allem Sorge wegen der Lieferzeit. Jetzt weißt "
             "du, worum es wirklich geht.",
-        uebung:
-            "Lass heute in einem Gespräch eine Pause bewusst stehen, statt "
+        uebung: "Lass heute in einem Gespräch eine Pause bewusst stehen, statt "
             "sie zu füllen.",
-        schutz:
-            "Wenn dein Gegenüber schweigt, musst du nicht nachgeben. Warte "
+        schutz: "Wenn dein Gegenüber schweigt, musst du nicht nachgeben. Warte "
             "ebenfalls oder frag ruhig: „Was denkst du?“ Stille ist kein "
             "Nein.",
       ),
@@ -472,8 +447,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
           "Halte Ergebnisse schriftlich fest, damit nichts nachgeschoben "
               "wird.",
         ],
-        beispiel:
-            "Beim Autokauf ist alles besprochen. Dann kommen noch "
+        beispiel: "Beim Autokauf ist alles besprochen. Dann kommen noch "
             "Überführung, Zulassung und eine Pauschale dazu, Stück für "
             "Stück. Du fragst nach dem Endpreis für alles und schreibst ihn "
             "auf.",
@@ -493,8 +467,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
     title: "Rhetorik nach Aristoteles",
     author: "Weltenbibliothek nach Aristoteles",
     year: "um 340 v. Chr.",
-    intro:
-        "Aristoteles beschrieb in seiner Schrift über die Rhetorik, wie "
+    intro: "Aristoteles beschrieb in seiner Schrift über die Rhetorik, wie "
         "Menschen durch Rede überzeugt werden. Er sah sie als Handwerk, das "
         "man lernen kann. Seine drei Mittel Ethos, Pathos und Logos werden "
         "bis heute gelehrt. Hier lernst du sie mit kurzen Sprechübungen und "
@@ -502,8 +475,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
     lessons: [
       Lektion(
         title: "Ethos: Glaubwürdigkeit",
-        kern:
-            "Wir glauben eher dem, der uns kundig, gut und wohlwollend "
+        kern: "Wir glauben eher dem, der uns kundig, gut und wohlwollend "
             "erscheint.",
         erklaerung:
             "Aristoteles nennt drei Dinge, die einen Redner glaubwürdig "
@@ -521,8 +493,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "Bei der Elternversammlung sagt ein Vater: „Ich bin kein Lehrer, "
             "aber ich fahre die Strecke jeden Morgen.“ Dann schildert er "
             "ruhig, was er sieht. Man hört ihm zu.",
-        uebung:
-            "Sprich heute laut einen Satz, der in zehn Sekunden sagt, "
+        uebung: "Sprich heute laut einen Satz, der in zehn Sekunden sagt, "
             "warum du bei einem Thema mitreden kannst.",
         schutz:
             "Glaubwürdigkeit lässt sich vorspielen. Prüf, ob die Person auf "
@@ -532,8 +503,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
       ),
       Lektion(
         title: "Pathos: Gefühl",
-        kern:
-            "Ein Urteil fällt anders aus, je nachdem, in welcher Stimmung "
+        kern: "Ein Urteil fällt anders aus, je nachdem, in welcher Stimmung "
             "wir sind.",
         erklaerung:
             "Aristoteles wusste, dass Zorn, Angst, Mitleid oder Freude unser "
@@ -554,16 +524,14 @@ const List<Lehre> lehrenVorhangEinfluss = [
         uebung:
             "Erzähl heute einer Person in drei Sätzen ein kleines Erlebnis, "
             "das dir wichtig war.",
-        schutz:
-            "Wenn du plötzlich sehr wütend oder ängstlich wirst, frag: Wer "
+        schutz: "Wenn du plötzlich sehr wütend oder ängstlich wirst, frag: Wer "
             "hat dieses Gefühl gerade ausgelöst, und warum? Starke Gefühle "
             "sind ein guter Moment für eine Pause, nicht für eine "
             "Entscheidung.",
       ),
       Lektion(
         title: "Logos: Begründung",
-        kern:
-            "Überzeugen heißt auch, zu zeigen, dass etwas wahr ist oder "
+        kern: "Überzeugen heißt auch, zu zeigen, dass etwas wahr ist oder "
             "wahr scheint.",
         erklaerung:
             "Logos ist der Beweis in der Rede selbst. Dazu gehören Gründe, "
@@ -592,11 +560,9 @@ const List<Lehre> lehrenVorhangEinfluss = [
       ),
       Lektion(
         title: "Kairos: der richtige Moment",
-        kern:
-            "Dieselben Worte wirken zur rechten Zeit stark und zur falschen "
+        kern: "Dieselben Worte wirken zur rechten Zeit stark und zur falschen "
             "schwach.",
-        erklaerung:
-            "Kairos ist ein altgriechisches Wort für den passenden "
+        erklaerung: "Kairos ist ein altgriechisches Wort für den passenden "
             "Augenblick. Es war in der griechischen Rhetorik weit verbreitet "
             "und passt gut zu Aristoteles, der stets das Angemessene "
             "betonte. Wer die Stimmung, den Ort und die Lage beachtet, "
@@ -615,18 +581,15 @@ const List<Lehre> lehrenVorhangEinfluss = [
         uebung:
             "Such heute bewusst den passenden Moment für eine Bitte, die du "
             "schon länger aufschiebst.",
-        schutz:
-            "Andere wählen den Moment auch bewusst, etwa wenn du müde, "
+        schutz: "Andere wählen den Moment auch bewusst, etwa wenn du müde, "
             "abgelenkt oder in Eile bist. Merkst du das, sag: „Lass uns das "
             "später besprechen.“ Du bestimmst deinen Zeitpunkt mit.",
       ),
       Lektion(
         title: "Aufbau einer Rede",
-        kern:
-            "Eine gute Rede hat einen Anfang, eine klare Sache, Beweise und "
+        kern: "Eine gute Rede hat einen Anfang, eine klare Sache, Beweise und "
             "einen Schluss.",
-        erklaerung:
-            "Aristoteles hielt nur wenige Teile für nötig: die Sache "
+        erklaerung: "Aristoteles hielt nur wenige Teile für nötig: die Sache "
             "darlegen und sie beweisen. Einleitung und Schluss kommen hinzu, "
             "um Aufmerksamkeit zu gewinnen und das Gesagte zu festigen. Die "
             "Einleitung macht neugierig und zeigt das Ziel. Im Schluss fasst "
@@ -642,8 +605,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "Ein Vereinsvorstand beginnt mit einer Frage, sagt dann, dass das "
             "Dach undicht ist, zeigt Fotos und Kosten und endet mit der Bitte "
             "um einen Beschluss heute Abend.",
-        uebung:
-            "Halte heute eine Ein-Minuten-Rede zu einem Thema deiner Wahl, "
+        uebung: "Halte heute eine Ein-Minuten-Rede zu einem Thema deiner Wahl, "
             "mit allen vier Teilen.",
         schutz:
             "Achte darauf, ob eine Rede die Darlegung überspringt und gleich "
@@ -653,8 +615,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
       ),
       Lektion(
         title: "Beispiel und Enthymem",
-        kern:
-            "Man überzeugt durch Beispiele und durch kurze Schlüsse, die "
+        kern: "Man überzeugt durch Beispiele und durch kurze Schlüsse, die "
             "das Publikum selbst ergänzt.",
         erklaerung:
             "Aristoteles nennt zwei Hauptwege des Beweises in der Rede. Das "
@@ -673,19 +634,16 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "„Er hat schon zweimal gelogen, also wird er auch jetzt lügen.“ "
             "Die stille Annahme lautet: Wer früher gelogen hat, lügt immer. "
             "Das kann stimmen, muss es aber nicht.",
-        uebung:
-            "Finde heute in einer Schlagzeile oder Werbung die "
+        uebung: "Finde heute in einer Schlagzeile oder Werbung die "
             "unausgesprochene Annahme.",
-        schutz:
-            "Frag bei knappen Schlüssen: Was muss ich glauben, damit das "
+        schutz: "Frag bei knappen Schlüssen: Was muss ich glauben, damit das "
             "stimmt? Oft liegt dort der Trick. Prüf auch, ob ein Beispiel "
             "wirklich passt oder nur ein Einzelfall ist.",
       ),
       Lektion(
         title: "Stimme und Pausen",
         kern: "Wie etwas gesagt wird, entscheidet mit darüber, ob es ankommt.",
-        erklaerung:
-            "Aristoteles behandelt auch den Vortrag, also Lautstärke, "
+        erklaerung: "Aristoteles behandelt auch den Vortrag, also Lautstärke, "
             "Tonhöhe und Rhythmus. Eine ruhige, klare Stimme wirkt sicher. "
             "Pausen geben den Worten Gewicht und den Zuhörern Zeit. Zu "
             "schnelles Sprechen wirkt nervös, monotones Sprechen ermüdet. "
@@ -701,11 +659,9 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "Eine Kollegin sagt im Meeting nur einen Satz, macht danach eine "
             "Pause und schaut in die Runde. Alle merken sich gerade diesen "
             "Satz.",
-        uebung:
-            "Lies heute einen kurzen Absatz laut vor und mach nach jedem "
+        uebung: "Lies heute einen kurzen Absatz laut vor und mach nach jedem "
             "Satz eine bewusste Pause.",
-        schutz:
-            "Eine schöne, ruhige Stimme macht eine Aussage nicht wahrer. "
+        schutz: "Eine schöne, ruhige Stimme macht eine Aussage nicht wahrer. "
             "Schreib dir bei überzeugenden Rednern den Kern auf und lies ihn "
             "später ohne Stimme. Dann siehst du, was übrig bleibt.",
       ),
@@ -730,11 +686,9 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "In einer Talkshow sagt jemand: „Wer gegen dieses Gesetz ist, "
             "will offenbar, dass Kinder leiden.“ Das ist eine falsche Wahl "
             "und eine Unterstellung zugleich.",
-        uebung:
-            "Schau heute einen kurzen Ausschnitt einer Debatte und notiere "
+        uebung: "Schau heute einen kurzen Ausschnitt einer Debatte und notiere "
             "einen Trick, den du erkennst.",
-        schutz:
-            "Ein ruhiger Satz hilft: „Das habe ich so nicht gesagt. Ich "
+        schutz: "Ein ruhiger Satz hilft: „Das habe ich so nicht gesagt. Ich "
             "meine …“ Bleib bei der Sache und lass dich nicht auf "
             "Nebenschauplätze ziehen. Wer Tricks braucht, hat oft wenig "
             "Gründe.",
@@ -747,8 +701,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
     title: "Sunzi: Die Kunst des Krieges",
     author: "Sunzi",
     year: "um 500 v. Chr.",
-    intro:
-        "Die Kunst des Krieges ist ein altes chinesisches Werk über "
+    intro: "Die Kunst des Krieges ist ein altes chinesisches Werk über "
         "Strategie in dreizehn Kapiteln. Sie wird dem General Sunzi "
         "zugeschrieben, wobei Forscher die genaue Entstehung diskutieren. "
         "Ihr Kern ist überraschend friedlich: Der beste Sieg ist der, für den "
@@ -757,8 +710,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
     lessons: [
       Lektion(
         title: "Planung",
-        kern:
-            "Wer vorher gründlich rechnet, gewinnt öfter als der, der wenig "
+        kern: "Wer vorher gründlich rechnet, gewinnt öfter als der, der wenig "
             "rechnet.",
         erklaerung:
             "Sunzi beginnt mit der Abwägung vor jedem Handeln. Er prüft "
@@ -778,11 +730,9 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "Bevor du ein neues Projekt im Team vorschlägst, sprichst du mit "
             "den wichtigsten Kollegen einzeln. In der Besprechung ist die "
             "Zustimmung dann fast sicher.",
-        uebung:
-            "Mach heute für ein Vorhaben eine kurze Liste mit Stärken und "
+        uebung: "Mach heute für ein Vorhaben eine kurze Liste mit Stärken und "
             "Schwächen auf beiden Seiten.",
-        schutz:
-            "Sunzi sagt auch, dass Kriegsführung auf Täuschung beruht. Wer "
+        schutz: "Sunzi sagt auch, dass Kriegsführung auf Täuschung beruht. Wer "
             "sehr schwach oder sehr stark wirkt, ist es vielleicht nicht. "
             "Prüf, was du wirklich weißt, und nicht nur, was man dir zeigt.",
       ),
@@ -805,19 +755,16 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "Ein Nachbarstreit um eine Hecke zieht sich seit Monaten. Beide "
             "zahlen Anwälte und schlafen schlecht. Ein Gespräch mit "
             "Schlichter hätte nach einer Stunde gereicht.",
-        uebung:
-            "Überleg heute bei einem laufenden Streit, was er dich schon "
+        uebung: "Überleg heute bei einem laufenden Streit, was er dich schon "
             "gekostet hat.",
-        schutz:
-            "Manche ziehen Konflikte bewusst in die Länge, um dich zu "
+        schutz: "Manche ziehen Konflikte bewusst in die Länge, um dich zu "
             "zermürben. Erkenne das und setz eine Grenze oder hol dir "
             "Hilfe. Du musst nicht jede Runde mitspielen.",
       ),
       Lektion(
         title: "Strategie des Angriffs",
         kern: "Die höchste Kunst ist, den Widerstand ohne Kampf zu brechen.",
-        erklaerung:
-            "Für Sunzi ist es am besten, die Pläne des Gegners zu "
+        erklaerung: "Für Sunzi ist es am besten, die Pläne des Gegners zu "
             "durchkreuzen, dann seine Bündnisse, erst danach sein Heer. Am "
             "schlechtesten ist der Angriff auf befestigte Städte. Berühmt "
             "ist auch sein Gedanke: Wer sich selbst und den Gegner kennt, "
@@ -830,15 +777,12 @@ const List<Lehre> lehrenVorhangEinfluss = [
           "Gewinne Verbündete, statt allein zu kämpfen.",
           "Greif nie den stärksten Punkt direkt an.",
         ],
-        beispiel:
-            "Ein Kunde droht mit Kündigung. Statt zu streiten, fragst du "
+        beispiel: "Ein Kunde droht mit Kündigung. Statt zu streiten, fragst du "
             "nach dem eigentlichen Ärger und löst ihn. Der Kunde bleibt und "
             "empfiehlt dich weiter.",
-        uebung:
-            "Schreib heute auf, was du über dich selbst und über dein "
+        uebung: "Schreib heute auf, was du über dich selbst und über dein "
             "Gegenüber in einem Konflikt wirklich weißt.",
-        schutz:
-            "Auch andere versuchen, deine Bündnisse zu lösen, etwa durch "
+        schutz: "Auch andere versuchen, deine Bündnisse zu lösen, etwa durch "
             "Gerüchte oder Spaltung im Team. Sprich offen mit deinen "
             "Verbündeten. Wer gut verbunden ist, lässt sich schwer "
             "isolieren.",
@@ -859,25 +803,20 @@ const List<Lehre> lehrenVorhangEinfluss = [
           "Warte geduldig auf eine gute Gelegenheit.",
           "Handle dann entschlossen.",
         ],
-        beispiel:
-            "Bevor du dich selbstständig machst, baust du Rücklagen für "
+        beispiel: "Bevor du dich selbstständig machst, baust du Rücklagen für "
             "sechs Monate auf und gewinnst zwei feste Kunden. Der Start wird "
             "ruhig statt riskant.",
-        uebung:
-            "Benenne heute deine größte Schwachstelle in einem Projekt und "
+        uebung: "Benenne heute deine größte Schwachstelle in einem Projekt und "
             "einen ersten Schritt, sie zu schließen.",
-        schutz:
-            "Wer dich drängt, ohne Absicherung zu handeln, will vielleicht "
+        schutz: "Wer dich drängt, ohne Absicherung zu handeln, will vielleicht "
             "deine Schwäche nutzen. Lass dich nicht aus einer sicheren Lage "
             "locken. Geduld ist auch eine Stärke.",
       ),
       Lektion(
         title: "Energie",
-        kern:
-            "Gute Führung nutzt den Schwung der Lage, statt nur Kraft "
+        kern: "Gute Führung nutzt den Schwung der Lage, statt nur Kraft "
             "aufzuwenden.",
-        erklaerung:
-            "Sunzi vergleicht Energie mit einem Wildbach, der Steine "
+        erklaerung: "Sunzi vergleicht Energie mit einem Wildbach, der Steine "
             "mitreißt, oder mit einer gespannten Armbrust. Er verbindet das "
             "Gewohnte mit dem Überraschenden, so wie wenige Grundtöne "
             "unzählige Melodien ergeben. Für uns heißt das: Zeitpunkt und "
@@ -921,11 +860,9 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "Ein kleines Geschäft kann nicht mit dem Preis der großen Ketten "
             "mithalten. Es setzt auf persönliche Beratung und schnelle "
             "Reparatur. Dort sind die Großen schwach.",
-        uebung:
-            "Such heute in einer festgefahrenen Aufgabe den Punkt, der am "
+        uebung: "Such heute in einer festgefahrenen Aufgabe den Punkt, der am "
             "leichtesten nachgibt.",
-        schutz:
-            "Andere suchen auch deine schwachen Punkte, etwa Müdigkeit, "
+        schutz: "Andere suchen auch deine schwachen Punkte, etwa Müdigkeit, "
             "Eitelkeit oder Angst. Kenne sie und plane dafür. Wer seine "
             "Schwäche kennt, ist schwerer zu treffen.",
       ),
@@ -949,18 +886,15 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "Statt eine Entscheidung im großen Meeting zu erzwingen, holst "
             "du erst die Meinung der Betroffenen ein. Es dauert zwei Tage "
             "länger, aber danach gibt es keinen Widerstand.",
-        uebung:
-            "Such heute für ein Ziel einen klugen Umweg, der weniger "
+        uebung: "Such heute für ein Ziel einen klugen Umweg, der weniger "
             "Widerstand erzeugt.",
-        schutz:
-            "Ein Gegenüber kann dich mit einem scheinbar leichten Vorteil "
+        schutz: "Ein Gegenüber kann dich mit einem scheinbar leichten Vorteil "
             "locken, damit du dich verausgabst. Frag dich: Warum liegt das "
             "so offen da? Nicht jeder Köder ist ein Geschenk.",
       ),
       Lektion(
         title: "Neun Varianten",
-        kern:
-            "Nicht jeder Weg muss gegangen und nicht jeder Befehl befolgt "
+        kern: "Nicht jeder Weg muss gegangen und nicht jeder Befehl befolgt "
             "werden.",
         erklaerung:
             "In diesem Kapitel betont Sunzi die Anpassung. Es gibt Wege, die "
@@ -983,8 +917,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
         uebung:
             "Überleg heute, welche deiner Eigenschaften andere am leichtesten "
             "gegen dich nutzen könnten.",
-        schutz:
-            "Wer dich reizt, will oft, dass du Fehler machst. Bemerke die "
+        schutz: "Wer dich reizt, will oft, dass du Fehler machst. Bemerke die "
             "Provokation, atme durch und antworte später. Du musst nicht "
             "jede Einladung zum Streit annehmen.",
       ),
@@ -1011,8 +944,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
         uebung:
             "Achte heute in einem Gespräch auf ein Zeichen, das nicht zu den "
             "Worten passt.",
-        schutz:
-            "Plötzliche Freundlichkeit, plötzliche Eile oder plötzliches "
+        schutz: "Plötzliche Freundlichkeit, plötzliche Eile oder plötzliches "
             "Schweigen sind Signale. Deute sie nicht vorschnell, aber nimm "
             "sie ernst. Frag nach, statt zu raten.",
       ),
@@ -1040,8 +972,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
         uebung:
             "Zeichne heute eine kleine Skizze deines Arbeitsumfelds: Wer hat "
             "Einfluss, wer hängt von wem ab?",
-        schutz:
-            "Wer neu ist, wird manchmal bewusst falsch über das Gelände "
+        schutz: "Wer neu ist, wird manchmal bewusst falsch über das Gelände "
             "informiert. Hör mehreren Menschen zu, bevor du dir ein Bild "
             "machst. Prüf, wer von deiner Unkenntnis profitiert.",
       ),
@@ -1069,16 +1000,14 @@ const List<Lehre> lehrenVorhangEinfluss = [
         uebung:
             "Benenne heute für eine Herausforderung deine Lage in einem Wort "
             "und das passende Verhalten.",
-        schutz:
-            "Manche erzeugen künstlich das Gefühl einer ausweglosen Lage, "
+        schutz: "Manche erzeugen künstlich das Gefühl einer ausweglosen Lage, "
             "damit du alles mitmachst. Prüf nüchtern, ob es wirklich keinen "
             "Ausweg gibt. Echte Not sieht man an Fakten, nicht an Parolen.",
       ),
       Lektion(
         title: "Feuer",
         kern: "Handle nie aus Zorn, denn Zorn vergeht, Schaden bleibt.",
-        erklaerung:
-            "In diesem Kapitel geht es um Angriffe mit Feuer, also um "
+        erklaerung: "In diesem Kapitel geht es um Angriffe mit Feuer, also um "
             "zerstörerische Mittel. Sunzi warnt, dass ein Herrscher nicht aus "
             "Wut handeln soll. Zorn kann sich in Freude verwandeln, aber "
             "Zerstörtes lässt sich nicht wiederherstellen. Für uns heißt das: "
@@ -1094,8 +1023,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "Du schreibst wütend eine Mail an deinen Chef. Du speicherst sie "
             "als Entwurf und liest sie am nächsten Morgen. Dann schickst du "
             "eine ruhige Fassung, die wirklich etwas bewirkt.",
-        uebung:
-            "Wenn dich heute etwas ärgert, warte mindestens eine Stunde, "
+        uebung: "Wenn dich heute etwas ärgert, warte mindestens eine Stunde, "
             "bevor du antwortest.",
         schutz:
             "Wer dich wütend machen will, will, dass du unüberlegt handelst. "
@@ -1104,8 +1032,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
       ),
       Lektion(
         title: "Spione",
-        kern:
-            "Gute Entscheidungen beruhen auf echtem Wissen, nicht auf "
+        kern: "Gute Entscheidungen beruhen auf echtem Wissen, nicht auf "
             "Vermutungen.",
         erklaerung:
             "Sunzi schließt mit dem Thema Information. Er sagt sinngemäß, "
@@ -1124,11 +1051,9 @@ const List<Lehre> lehrenVorhangEinfluss = [
             "Bevor du dich bei einer Firma bewirbst, sprichst du mit zwei "
             "früheren Mitarbeitern. Du erfährst mehr als aus jeder "
             "Stellenanzeige und gehst gut vorbereitet ins Gespräch.",
-        uebung:
-            "Prüf heute eine Nachricht, die du glauben möchtest, an einer "
+        uebung: "Prüf heute eine Nachricht, die du glauben möchtest, an einer "
             "zweiten unabhängigen Quelle.",
-        schutz:
-            "Auch du bist eine Quelle für andere. Achte darauf, was du in "
+        schutz: "Auch du bist eine Quelle für andere. Achte darauf, was du in "
             "sozialen Netzen und Gesprächen preisgibst. Und rechne damit, "
             "dass man dir gezielt falsche Informationen zuspielt.",
       ),

@@ -725,8 +725,7 @@ const List<Lehre> lehrenUrsprung = [
         ],
         beispiel:
             "Eine Familie wirft jede Woche Brot weg. Sie kauft nun kleinere Mengen und friert Reste ein. Nach einem Monat bleibt fast nichts mehr übrig.",
-        uebung:
-            "Wirf heute nichts Essbares weg und verwerte alle Reste.",
+        uebung: "Wirf heute nichts Essbares weg und verwerte alle Reste.",
       ),
       Lektion(
         title: "Stille und Zuhören",
