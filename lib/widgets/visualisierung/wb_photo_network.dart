@@ -166,8 +166,10 @@ class _WBPhotoNetworkState extends State<WBPhotoNetwork> {
     if (sig == _signature) return;
     _signature = sig;
     final n = widget.nodes.length;
-    final side = math.max(900.0, math.sqrt(n) * 230);
-    _canvas = Size(side, side * 0.8);
+    // Small enough that names stay readable when the whole net is fitted
+    // to a phone, big enough that nodes keep their distance.
+    final side = math.max(480.0, math.sqrt(n) * 150);
+    _canvas = Size(side, side * 1.25);
     _pos = wbNetworkLayout(
       widget.nodes.map((e) => e.id).toList(),
       widget.edges,
