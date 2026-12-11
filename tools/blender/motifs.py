@@ -38,6 +38,8 @@ ANIMALS = {
     "crow_feather": ("🪶", "single brown eagle feather, upright"),
 }
 THINGS = {
+    "community": ("👥", "three small carved walnut wood figurines standing close together side by side, simple rounded heads, smooth bodies"),
+    "person": ("👤", "one small carved walnut wood figurine standing, simple rounded head and shoulders, smooth body"),
     "hamsa": ("🪬", "hand of fatima, flat symmetrical open silver hand ornament, three long fingers upright and two curled thumbs at the sides, blue evil eye in the palm, wall ornament"),
     "masks": ("🎭", "two venetian theatre masks, one smiling, one sad, gold and ivory"),
     "wand": ("🪄", "carved wooden magic wand with a glowing tip, diagonal"), "crown": ("👑", "royal gold crown with red velvet and jewels"),

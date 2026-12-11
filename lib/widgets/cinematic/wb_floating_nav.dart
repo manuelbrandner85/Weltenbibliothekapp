@@ -144,12 +144,18 @@ class _NavTab extends StatelessWidget {
               scale: active ? 1.08 : 1.0,
               duration: const Duration(milliseconds: 220),
               curve: Curves.easeOutBack,
-              child: Icon(
-                item.icon,
-                size: 20,
-                color: active
-                    ? palette.highlight
-                    : Colors.white.withValues(alpha: 0.45),
+              // Photographed object (wb_icon.dart); the inactive ones step
+              // back so the chosen tab stays obvious.
+              child: AnimatedOpacity(
+                duration: const Duration(milliseconds: 220),
+                opacity: active ? 1 : 0.55,
+                child: Icon(
+                  item.icon,
+                  size: 24,
+                  color: active
+                      ? palette.highlight
+                      : Colors.white.withValues(alpha: 0.45),
+                ),
               ),
             ),
             // Label always visible: active = bold+accent, inactive = small+dim.
