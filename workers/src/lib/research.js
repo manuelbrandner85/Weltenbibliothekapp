@@ -8,7 +8,12 @@ export const USER_AGENT = 'WeltenbibliothekApp/1.0 (+https://weltenbibliothek-we
 // can never look like an empty result.
 export async function fetchSource(target, { timeout = 12000, as = 'json', headers = {}, ttl = 0, retries = 0, ...init } = {}) {
   const cache = ttl > 0 && typeof caches !== 'undefined' ? caches.default : null;
-  const hit = cache ? await cache.match(target).catch(() => null) : null;
+  // A request body (POST search) belongs to the cache key, so different
+  // searches never share one cached answer.
+  const cacheKey = init.body == null
+    ? target
+    : `${target}${target.includes('?') ? '&' : '?'}__body=${encodeURIComponent(String(init.body))}`;
+  const hit = cache ? await cache.match(cacheKey).catch(() => null) : null;
   if (hit) return as === 'json' ? hit.json() : hit.text();
   const request = () => fetch(target, {
     ...init,
@@ -24,7 +29,7 @@ export async function fetchSource(target, { timeout = 12000, as = 'json', header
   const body = await r.text();
   const parsed = as === 'json' ? JSON.parse(body) : body;
   if (cache) {
-    await cache.put(target, new Response(body, { headers: { 'Cache-Control': `max-age=${ttl}` } })).catch(() => {});
+    await cache.put(cacheKey, new Response(body, { headers: { 'Cache-Control': `max-age=${ttl}` } })).catch(() => {});
   }
   return parsed;
 }

@@ -265,15 +265,19 @@ class _TodayCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
-              Text(
-                title,
-                maxLines: titleMaxLines,
-                overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.inter(
-                  fontSize: 14,
-                  height: 1.25,
-                  fontWeight: FontWeight.w700,
-                  color: context.onBg,
+              // Flexible: a long mantra shortens instead of overflowing.
+              Flexible(
+                flex: 4,
+                child: Text(
+                  title,
+                  maxLines: titleMaxLines,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.inter(
+                    fontSize: 14,
+                    height: 1.25,
+                    fontWeight: FontWeight.w700,
+                    color: context.onBg,
+                  ),
                 ),
               ),
               const Spacer(),

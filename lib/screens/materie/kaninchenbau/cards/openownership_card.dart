@@ -41,7 +41,7 @@ class OpenOwnershipCard extends StatelessWidget {
                     color: Colors.white.withValues(alpha: 0.5), fontSize: 14)),
         ]),
         const SizedBox(height: 4),
-        Text('LittleSis · Eigentümer und Beteiligungen',
+        Text('LittleSis, GLEIF und Wikidata · Eigentümer und Beteiligungen',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
         const SizedBox(height: 14),
@@ -67,6 +67,15 @@ class OpenOwnershipCard extends StatelessWidget {
       ]),
     );
   }
+
+  /// Art der Verbindung, Land und Rechtsraum. LittleSis nennt die Art
+  /// schon in der Kette darunter.
+  String _meta(OpenOwnershipEntity e) => [
+        if (e.source != 'LittleSis' && e.type.isNotEmpty) e.type,
+        if (e.country.isNotEmpty) e.country,
+        if (e.jurisdiction.isNotEmpty && e.jurisdiction != e.country)
+          e.jurisdiction,
+      ].join(' · ');
 
   Widget _buildItem(OpenOwnershipEntity e) {
     final iconData =
@@ -103,9 +112,9 @@ class OpenOwnershipCard extends StatelessWidget {
                           fontSize: 14,
                           fontWeight: FontWeight.w600))),
             ]),
-            if (e.jurisdiction.isNotEmpty) ...[
+            if (_meta(e).isNotEmpty) ...[
               const SizedBox(height: 6),
-              Text(e.jurisdiction,
+              Text(_meta(e),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.55),
                       fontSize: 12)),
@@ -118,6 +127,12 @@ class OpenOwnershipCard extends StatelessWidget {
                       fontSize: 14,
                       height: 1.4),
                   maxLines: 3),
+            ],
+            if (e.source.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Text('Quelle: ${e.source}',
+                  style: TextStyle(
+                      color: _accent.withValues(alpha: 0.85), fontSize: 12)),
             ],
           ]),
         ),

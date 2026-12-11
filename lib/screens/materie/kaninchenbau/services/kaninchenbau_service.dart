@@ -10,6 +10,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../config/api_config.dart';
 import '../../../../services/free_api_service.dart';
+import '../models/kb_sources.dart';
 import '../models/thread.dart';
 import 'kb_result.dart';
 import 'saved_threads_service.dart';
@@ -1281,6 +1282,172 @@ LIMIT 1000
 
   Future<List<CorpWatchArticle>> fetchCorpWatch(String topic) =>
       loadKb('corpwatch', topic, CorpWatchArticle.fromJson);
+
+  // ── Quellen vom 11.12.2026 ────────────────────────────────────────────────
+
+  /// Nebentätigkeiten eines Abgeordneten (abgeordnetenwatch.de, CC0).
+  Future<List<AwSidejob>> fetchNebentaetigkeiten(String topic) async =>
+      awProfileLink(await loadKb(
+        'nebentaetigkeiten',
+        topic,
+        AwSidejob.fromJson,
+        list: 'sidejobs',
+      ));
+
+  /// Namentliche Abstimmungen eines Abgeordneten (abgeordnetenwatch.de).
+  /// Jede Abstimmung hat ihren eigenen Link; die Profilsuche steht schon
+  /// bei "Abgeordnete".
+  Future<List<AwVote>> fetchAbstimmungen(String topic) async {
+    final r =
+        await loadKb('abstimmungen', topic, AwVote.fromJson, list: 'votes');
+    return r.failed ? r : r.withLinks(const []);
+  }
+
+  /// Heutige Mitglieder des Europäischen Parlaments (CC BY 4.0).
+  Future<List<EuAbgeordneter>> fetchEuAbgeordnete(String topic) =>
+      loadKb('eu-abgeordnete', topic, EuAbgeordneter.fromJson, list: 'meps');
+
+  /// Öffentliche Aufträge in der EU (TED).
+  Future<List<TedNotice>> fetchTed(String topic) =>
+      loadKb('ted', topic, TedNotice.fromJson);
+
+  /// Tabellen von Destatis und Eurostat, nur Titel und Code.
+  Future<List<StatTable>> fetchStatistik(String topic) =>
+      loadKb('statistik', topic, StatTable.fromJson);
+
+  /// Gespeicherte Fassungen einer Webadresse. Ohne Webadresse im Thema gibt
+  /// es nichts zu fragen.
+  Future<List<WaybackSnapshot>> fetchArchivVerlauf(String topic) async {
+    if (kbWebAddress(topic) == null) {
+      return KbResult<WaybackSnapshot>(const []);
+    }
+    return loadKb('wayback', topic, waybackFromJson);
+  }
+
+  /// Offene Studien aus CORE.
+  Future<List<CorePaper>> fetchCore(String topic) =>
+      loadKb('core', topic, CorePaper.fromJson, list: 'papers');
+
+  /// Leitungsgremien, Eigentümer, Beteiligungen, Partei, Ämter und
+  /// Arbeitgeber aus Wikidata als Kanten, auch eingehende.
+  Future<List<OpenOwnershipEntity>> fetchWikidataNetwork(String topic) =>
+      loadKb('wikidata-network', topic, OpenOwnershipEntity.fromJson);
+
+  /// Führen alle Nebentätigkeiten zum selben Profil, steht dieses Profil
+  /// einmal als Link unter der Liste statt der allgemeinen Suche.
+  @visibleForTesting
+  static KbResult<AwSidejob> awProfileLink(KbResult<AwSidejob> r) {
+    if (r.failed) return r;
+    final urls = {
+      for (final s in r)
+        if (s.url.isNotEmpty) s.url
+    };
+    if (urls.length != 1) return r.withLinks(const []);
+    return r.withLinks([
+      KbLink('Ganzes Profil bei abgeordnetenwatch.de', urls.single),
+    ]);
+  }
+
+  /// Fügt dem Netzwerk Kanten aus GLEIF und Wikidata hinzu: Mutter- und
+  /// Tochterfirmen, Eigentümer, Leitungsgremien, Arbeitgeber. Ein Name, der
+  /// schon im Netzwerk steht, bekommt keinen zweiten Knoten. LittleSis-
+  /// Einträge bleiben in ihrer eigenen Karte.
+  @visibleForTesting
+  static NetworkGraph withEdges(
+    NetworkGraph base,
+    Iterable<OpenOwnershipEntity> extra,
+    String topic, {
+    int maxNew = 40,
+  }) {
+    final nodes = [...base.nodes];
+    final center = nodes.where((n) => n.id == 'center').firstOrNull;
+    if (center == null) {
+      final start = NetworkNode(
+          id: 'center', label: topic, type: 'concept', weight: 1.0);
+      nodes.insert(0, start);
+    }
+    final centerNames = {
+      topic.trim().toLowerCase(),
+      if (center != null) center.label.trim().toLowerCase(),
+    };
+    final edges = [...base.edges];
+    final idByName = {
+      for (final n in nodes)
+        if (n.id != 'center') n.label.trim().toLowerCase(): n.id
+    };
+    final keys = {for (final e in edges) '${e.toId}|${e.label}'};
+    var added = 0;
+    for (final e in extra) {
+      final other = e.name.trim();
+      final key = other.toLowerCase();
+      if (other.isEmpty || e.from.isEmpty || e.to.isEmpty || e.from == e.to) {
+        continue;
+      }
+      if (centerNames.contains(key)) continue;
+      final incoming = e.from.trim() == other;
+      final label = _edgeLabel(e, incoming);
+      if (label == null) continue;
+      var id = idByName[key];
+      if (id == null) {
+        if (added >= maxNew) continue;
+        id = 'own${nodes.length}';
+        nodes.add(NetworkNode(
+          id: id,
+          label: other,
+          type: _edgeNodeType(e, incoming),
+          weight: 0.6,
+        ));
+        idByName[key] = id;
+        added++;
+      }
+      if (keys.add('$id|$label')) {
+        edges.add(NetworkEdge(
+            fromId: 'center', toId: id, label: label, strength: 0.7));
+      }
+    }
+    return NetworkGraph(
+      nodes: nodes,
+      edges: edges,
+      failed: base.failed && edges.isEmpty,
+    );
+  }
+
+  /// Beschriftung aus Sicht des Themas, gleich wie im Wikidata-Netzwerk.
+  static String? _edgeLabel(OpenOwnershipEntity e, bool incoming) {
+    if (e.source == 'GLEIF') return e.type.isEmpty ? null : e.type;
+    if (e.source != 'Wikidata') return null;
+    switch (e.property) {
+      case 'P127':
+        return incoming ? 'besitzt' : 'Eigentümer';
+      case 'P1830':
+        return incoming ? 'Eigentümer' : 'besitzt';
+      case 'P3320':
+        return incoming ? 'im Leitungsgremium von' : 'Leitungsgremium';
+      case 'P108':
+        return incoming ? 'Mitarbeiter' : 'arbeitet bei';
+      case 'P102':
+        return incoming ? null : 'Partei';
+      case 'P39':
+        return incoming ? null : 'Position';
+    }
+    return null;
+  }
+
+  static String _edgeNodeType(OpenOwnershipEntity e, bool incoming) {
+    if (e.source == 'GLEIF') return 'company';
+    switch (e.property) {
+      case 'P102':
+        return 'org';
+      case 'P39':
+        return 'concept';
+      case 'P108':
+        return incoming ? 'person' : 'org';
+      case 'P3320':
+        return incoming ? 'company' : 'person';
+      default:
+        return 'company';
+    }
+  }
 
   /// 2026-06-07 Phase C: Eigener Knowledge-Graph aus Supabase
   /// (knowledge_graph_nodes + knowledge_graph_edges). Liefert Knoten,

@@ -343,7 +343,7 @@ class _NetworkCardState extends State<NetworkCard> {
       case 'all':
         return 'Alles vereint (Wikidata + Notizen + Threads)';
       default:
-        return 'Echte Wikidata-Beziehungen';
+        return 'Belegte Beziehungen aus Wikidata und dem Firmenregister GLEIF';
     }
   }
 

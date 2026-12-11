@@ -685,26 +685,49 @@ class WorldBankProject {
       );
 }
 
+/// Eigentum, Beteiligung oder andere Verbindung als Kante: von [from] zu
+/// [to]. [name] ist immer die andere Seite, nicht das gesuchte Thema.
 class OpenOwnershipEntity {
   final String name;
   final String jurisdiction;
   final String type;
   final String controlChain;
   final String url;
+
+  /// Kante: wer kontrolliert oder besitzt (from) wen (to).
+  final String from;
+  final String to;
+
+  /// LittleSis, GLEIF oder Wikidata.
+  final String source;
+
+  /// Wikidata-Eigenschaft wie P127, sonst leer.
+  final String property;
+  final String country;
   const OpenOwnershipEntity({
     required this.name,
     required this.jurisdiction,
     required this.type,
     required this.controlChain,
     required this.url,
+    this.from = '',
+    this.to = '',
+    this.source = '',
+    this.property = '',
+    this.country = '',
   });
   factory OpenOwnershipEntity.fromJson(Map<String, dynamic> j) =>
       OpenOwnershipEntity(
         name: (j['name'] ?? '').toString(),
         jurisdiction: (j['jurisdiction'] ?? '').toString(),
-        type: (j['type'] ?? '').toString(),
+        type: (j['type'] ?? j['relation'] ?? '').toString(),
         controlChain: (j['controlChain'] ?? '').toString(),
         url: (j['url'] ?? '').toString(),
+        from: (j['from'] ?? '').toString(),
+        to: (j['to'] ?? '').toString(),
+        source: (j['source'] ?? '').toString(),
+        property: (j['property'] ?? '').toString(),
+        country: (j['country'] ?? '').toString(),
       );
 }
 

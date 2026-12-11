@@ -13,13 +13,17 @@ import '../tools/osint_tools_hub.dart';
 import '../tools/power_network_explorer_screen.dart';
 import '../tools/study_analyst_screen.dart';
 import 'cards/abgeordnete_card.dart';
+import 'cards/abstimmungen_card.dart';
 import 'cards/academic_card.dart';
 import 'cards/ai_insight_card.dart';
 import 'cards/aleph_card.dart';
 import 'cards/annotations_card.dart';
+import 'cards/archiv_verlauf_card.dart';
 import 'cards/companies_card.dart';
+import 'cards/core_card.dart';
 import 'cards/deep_research_card.dart';
 import 'cards/documents_card.dart';
+import 'cards/eu_abgeordnete_card.dart';
 import 'cards/eu_votes_card.dart';
 import 'cards/fact_check_card.dart';
 import 'cards/global_impact_card.dart';
@@ -28,6 +32,7 @@ import 'cards/key_persons_card.dart';
 import 'cards/lobbying_card.dart';
 import 'cards/media_compass_card.dart';
 import 'cards/money_flow_card.dart';
+import 'cards/nebentaetigkeiten_card.dart';
 import 'cards/network_card.dart';
 import 'cards/offshore_card.dart';
 import 'cards/power_relations_card.dart';
@@ -41,6 +46,8 @@ import 'cards/semantic_papers_card.dart';
 import 'cards/sherlock_card.dart';
 import 'cards/skandale_card.dart';
 import 'cards/sources_card.dart';
+import 'cards/statistik_card.dart';
+import 'cards/ted_card.dart';
 import 'cards/timeline_card.dart';
 import 'cards/wayback_card.dart';
 // ── Mindblow-Tier (18 Tiefenquellen) ──
@@ -65,6 +72,7 @@ import 'cards/corpwatch_card.dart';
 import 'services/kb_history_service.dart';
 import 'services/osint_apis.dart';
 import 'services/saved_threads_service.dart';
+import 'models/kb_sources.dart';
 import 'models/thread.dart';
 import 'services/kaninchenbau_service.dart';
 import 'services/kb_result.dart';
@@ -179,11 +187,25 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
     final graph = await _service.fetchNetworkGraph(s.topic);
     if (!mounted || s.disposed) return;
     setState(() {
-      s.networkNodes = graph.nodes;
-      s.networkEdges = graph.edges;
-      s.networkFailed = graph.failed;
+      s.networkBase = graph;
+      _applyNetworkEdges(s);
       s.networkLoading = false;
     });
+  }
+
+  /// Wikidata-Netzwerk vom Server und Beteiligungen laut GLEIF und Wikidata
+  /// kommen zum Netzwerk dazu, sobald sie da sind. Aufruf in setState.
+  void _applyNetworkEdges(_ThreadState s) {
+    final base = s.networkBase;
+    if (base == null) return;
+    final graph = KaninchenbauService.withEdges(
+      base,
+      [...s.wikidataEdges, ...s.openOwnership],
+      s.topic,
+    );
+    s.networkNodes = graph.nodes;
+    s.networkEdges = graph.edges;
+    s.networkFailed = graph.failed;
   }
 
   void _retryNetwork(_ThreadState s) {
@@ -455,6 +477,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
       setState(() {
         s.openOwnership = items;
         s.openOwnershipLoading = false;
+        _applyNetworkEdges(s);
         s.loadedApiCount++;
       });
     });
@@ -578,6 +601,73 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
         s.loadedApiCount++;
       });
     });
+
+    // ── Quellen vom 11.12.2026 ─────────────────────────────────────────────
+    _service.fetchWikidataNetwork(s.topic).then((edges) {
+      if (!mounted || s.disposed) return;
+      setState(() {
+        s.wikidataEdges = edges;
+        _applyNetworkEdges(s);
+      });
+    });
+    _service.fetchNebentaetigkeiten(s.topic).then((items) {
+      if (!mounted || s.disposed) return;
+      setState(() {
+        s.nebentaetigkeiten = items;
+        s.nebentaetigkeitenLoading = false;
+        s.loadedApiCount++;
+      });
+    });
+    _service.fetchAbstimmungen(s.topic).then((items) {
+      if (!mounted || s.disposed) return;
+      setState(() {
+        s.abstimmungen = items;
+        s.abstimmungenLoading = false;
+        s.loadedApiCount++;
+      });
+    });
+    _service.fetchEuAbgeordnete(s.topic).then((items) {
+      if (!mounted || s.disposed) return;
+      setState(() {
+        s.euAbgeordnete = items;
+        s.euAbgeordneteLoading = false;
+        s.loadedApiCount++;
+      });
+    });
+    _service.fetchTed(s.topic).then((items) {
+      if (!mounted || s.disposed) return;
+      setState(() {
+        s.ted = items;
+        s.tedLoading = false;
+        s.loadedApiCount++;
+      });
+    });
+    _service.fetchStatistik(s.topic).then((items) {
+      if (!mounted || s.disposed) return;
+      setState(() {
+        s.statistik = items;
+        s.statistikLoading = false;
+        s.loadedApiCount++;
+      });
+    });
+    _service.fetchCore(s.topic).then((items) {
+      if (!mounted || s.disposed) return;
+      setState(() {
+        s.corePapers = items;
+        s.coreLoading = false;
+        s.loadedApiCount++;
+      });
+    });
+    if (s.isWebAddress) {
+      _service.fetchArchivVerlauf(s.topic).then((items) {
+        if (!mounted || s.disposed) return;
+        setState(() {
+          s.archivVerlauf = items;
+          s.archivVerlaufLoading = false;
+          s.loadedApiCount++;
+        });
+      });
+    }
 
     // NOTE: Die Geldfluss-/Medien-/Dokument-/Impact- und OSINT-Layer-Fetches
     // werden bereits im oberen Block (mit loadedApiCount-Tracking) angestossen.
@@ -783,7 +873,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                         key: const ValueKey('loading'),
                         topic: s.topic,
                         loadedCount: s.loadedApiCount,
-                        totalCount: 44,
+                        totalCount: s.isWebAddress ? 51 : 50,
                       )
                     : CinematicPostProcess(
                         key: const ValueKey('content'),
@@ -967,7 +1057,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
         'Studien',
         s.academicPapers.length +
             s.pubmedPapers.length +
-            s.semanticPapers.length,
+            s.semanticPapers.length +
+            s.corePapers.length,
         Icons.biotech_rounded,
       ),
     ].where((e) => e.count > 0).toList();
@@ -1281,6 +1372,9 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                       items: s.usaSpending, loading: s.usaSpendingLoading),
                   items: s.usaSpending,
                   loading: s.usaSpendingLoading),
+              KbSource('EU-Aufträge',
+                  TedCard(items: s.ted, loading: s.tedLoading),
+                  items: s.ted, loading: s.tedLoading),
               KbSource(
                   'Weltbank',
                   WorldBankCard(
@@ -1310,6 +1404,26 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                       entries: s.lobbyEntries, loading: s.lobbyLoading),
                   items: s.lobbyEntries,
                   loading: s.lobbyLoading),
+              KbSource(
+                  'Nebentätigkeiten',
+                  NebentaetigkeitenCard(
+                      items: s.nebentaetigkeiten,
+                      loading: s.nebentaetigkeitenLoading),
+                  items: s.nebentaetigkeiten,
+                  loading: s.nebentaetigkeitenLoading),
+              KbSource(
+                  'Abstimmungen',
+                  AbstimmungenCard(
+                      items: s.abstimmungen, loading: s.abstimmungenLoading),
+                  items: s.abstimmungen,
+                  loading: s.abstimmungenLoading),
+              KbSource(
+                  'EU-Abgeordnete',
+                  EuAbgeordneteCard(
+                      items: s.euAbgeordnete,
+                      loading: s.euAbgeordneteLoading),
+                  items: s.euAbgeordnete,
+                  loading: s.euAbgeordneteLoading),
               KbSource('EU-Abstimmungen',
                   EuVotesCard(votes: s.euVotes, loading: s.euVotesLoading),
                   items: s.euVotes, loading: s.euVotesLoading),
@@ -1385,9 +1499,18 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                       papers: s.semanticPapers, loading: s.semanticLoading),
                   items: s.semanticPapers,
                   loading: s.semanticLoading),
+              KbSource('Offene Studien',
+                  CoreCard(items: s.corePapers, loading: s.coreLoading),
+                  items: s.corePapers, loading: s.coreLoading),
               KbSource('Guardian und CrossRef',
                   SourcesCard(sources: s.sources, loading: s.sourcesLoading),
                   items: s.sources, loading: s.sourcesLoading),
+              KbSource(
+                  'Amtliche Zahlen',
+                  StatistikCard(
+                      items: s.statistik, loading: s.statistikLoading),
+                  items: s.statistik,
+                  loading: s.statistikLoading),
             ]),
         KbSourceGroup(
             key: ValueKey('${s.topic} Akten und Urteile'),
@@ -1438,6 +1561,14 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                       snapshots: s.waybackSnapshots, loading: s.waybackLoading),
                   items: s.waybackSnapshots,
                   loading: s.waybackLoading),
+              if (s.isWebAddress)
+                KbSource(
+                    'Archiv-Verlauf',
+                    ArchivVerlaufCard(
+                        items: s.archivVerlauf,
+                        loading: s.archivVerlaufLoading),
+                    items: s.archivVerlauf,
+                    loading: s.archivVerlaufLoading),
             ]),
         KbSourceGroup(
             key: ValueKey('${s.topic} Weiterforschen'),
@@ -1513,11 +1644,19 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
 
   /// Sources without open data, once, as links to their own search.
   Widget _buildLinks(List<KbSourceGroup> groups) {
+    // Links, die schon in einer Karte stehen, kommen hier nicht noch einmal.
+    final shown = <String>{
+      for (final g in groups)
+        for (final source in g.sources)
+          if (!source.linksOnly && source.items is KbResult)
+            for (final l in (source.items! as KbResult).links) l.url,
+    };
     final links = <String, KbLink>{
       for (final g in groups)
         for (final source in g.sources)
           if (source.linksOnly)
-            for (final l in (source.items! as KbResult).links) l.url: l,
+            for (final l in (source.items! as KbResult).links)
+              if (!shown.contains(l.url)) l.url: l,
     };
     if (links.isEmpty) return const SizedBox.shrink();
     return Padding(
@@ -1970,6 +2109,34 @@ class _ThreadState {
 
   List<EuVote> euVotes = const [];
   bool euVotesLoading = true;
+
+  // ── Quellen vom 11.12.2026 ─────────────────────────────────────────────
+  /// Netzwerk aus Wikidata ohne die nachgeladenen Kanten.
+  NetworkGraph? networkBase;
+  List<OpenOwnershipEntity> wikidataEdges = const [];
+
+  List<AwSidejob> nebentaetigkeiten = const [];
+  bool nebentaetigkeitenLoading = true;
+
+  List<AwVote> abstimmungen = const [];
+  bool abstimmungenLoading = true;
+
+  List<EuAbgeordneter> euAbgeordnete = const [];
+  bool euAbgeordneteLoading = true;
+
+  List<TedNotice> ted = const [];
+  bool tedLoading = true;
+
+  List<StatTable> statistik = const [];
+  bool statistikLoading = true;
+
+  List<CorePaper> corePapers = const [];
+  bool coreLoading = true;
+
+  /// Den Archiv-Verlauf gibt es nur für Themen wie "bundestag.de".
+  late final bool isWebAddress = kbWebAddress(topic) != null;
+  List<WaybackSnapshot> archivVerlauf = const [];
+  bool archivVerlaufLoading = true;
 
   _ThreadState({required this.topic});
 }
