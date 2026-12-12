@@ -34,7 +34,8 @@ void main() {
   });
 
   test('a single "immer" is normal, many absolutes are a sign', () {
-    expect(ids('Ich gehe immer dienstags schwimmen.'), isNot(contains('schwarzweiss')));
+    expect(ids('Ich gehe immer dienstags schwimmen.'),
+        isNot(contains('schwarzweiss')));
     expect(
       ids('Die immer gleichen Leute lügen immer. Niemand sagt die Wahrheit, '
           'keiner traut sich, und das ist 100 % sicher.'),
@@ -123,7 +124,8 @@ void main() {
     expect(z.hits, hasLength(1));
     expect(z.fromAi, isFalse);
     expect(z.reason, 'Eile');
-    expect(merged.findings.any((f) => f.technique.id == 'verdrehen' && f.fromAi),
+    expect(
+        merged.findings.any((f) => f.technique.id == 'verdrehen' && f.fromAi),
         isTrue);
   });
 

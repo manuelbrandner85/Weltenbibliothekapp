@@ -18,7 +18,8 @@ class DetectorNetError implements Exception {
 }
 
 class ManipulationAiService {
-  ManipulationAiService({http.Client? client}) : _client = client ?? http.Client();
+  ManipulationAiService({http.Client? client})
+      : _client = client ?? http.Client();
 
   final http.Client _client;
 
@@ -36,7 +37,8 @@ class ManipulationAiService {
     return (data['text'] as String? ?? '').trim();
   }
 
-  Future<Map<String, dynamic>> _post(String path, Map<String, dynamic> body) async {
+  Future<Map<String, dynamic>> _post(
+      String path, Map<String, dynamic> body) async {
     final http.Response res;
     try {
       res = await _client

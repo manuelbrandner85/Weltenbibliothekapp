@@ -129,7 +129,9 @@ class DetectorResult {
 }
 
 List<Finding> _ordered(Iterable<Finding> found) {
-  final order = {for (var i = 0; i < techniques.length; i++) techniques[i].id: i};
+  final order = {
+    for (var i = 0; i < techniques.length; i++) techniques[i].id: i
+  };
   return found.toList()
     ..sort((a, b) {
       final c = b.hits.length.compareTo(a.hits.length);
@@ -147,14 +149,15 @@ const maxDetectorText = 6000;
 
 /// Finds the techniques in [input]. Pure and fast, no network.
 DetectorResult detectManipulation(String input) {
-  final text =
-      input.length > maxDetectorText ? input.substring(0, maxDetectorText) : input;
+  final text = input.length > maxDetectorText
+      ? input.substring(0, maxDetectorText)
+      : input;
   final found = <Finding>[];
   for (final t in techniques) {
     final hits = <Hit>[];
     for (final p in t.patterns) {
-      final re = RegExp('$_wordStart(?:$p)',
-          caseSensitive: false, unicode: true);
+      final re =
+          RegExp('$_wordStart(?:$p)', caseSensitive: false, unicode: true);
       for (final m in re.allMatches(text)) {
         if (m.end == m.start) continue;
         if (hits.any((h) => h.start < m.end && m.start < h.end)) continue;
@@ -173,13 +176,61 @@ DetectorResult detectManipulation(String input) {
 
 // Common words that repeat in every text and say nothing.
 const _plain = {
-  'nicht', 'diese', 'dieser', 'dieses', 'einen', 'einem', 'einer', 'eines',
-  'haben', 'werden', 'wurde', 'wurden', 'sind', 'auch', 'aber', 'oder',
-  'schon', 'noch', 'mehr', 'immer', 'sein', 'ihre', 'ihren', 'unser',
-  'unsere', 'deine', 'deinen', 'meine', 'meinen', 'wenn', 'dann', 'denn',
-  'weil', 'damit', 'durch', 'heute', 'jetzt', 'alles', 'allen', 'alle',
-  'können', 'kannst', 'müssen', 'sollte', 'sollen', 'wollen', 'würde',
-  'wieder', 'gegen', 'zwischen', 'unter', 'über', 'nach', 'ohne', 'sehr',
+  'nicht',
+  'diese',
+  'dieser',
+  'dieses',
+  'einen',
+  'einem',
+  'einer',
+  'eines',
+  'haben',
+  'werden',
+  'wurde',
+  'wurden',
+  'sind',
+  'auch',
+  'aber',
+  'oder',
+  'schon',
+  'noch',
+  'mehr',
+  'immer',
+  'sein',
+  'ihre',
+  'ihren',
+  'unser',
+  'unsere',
+  'deine',
+  'deinen',
+  'meine',
+  'meinen',
+  'wenn',
+  'dann',
+  'denn',
+  'weil',
+  'damit',
+  'durch',
+  'heute',
+  'jetzt',
+  'alles',
+  'allen',
+  'alle',
+  'können',
+  'kannst',
+  'müssen',
+  'sollte',
+  'sollen',
+  'wollen',
+  'würde',
+  'wieder',
+  'gegen',
+  'zwischen',
+  'unter',
+  'über',
+  'nach',
+  'ohne',
+  'sehr',
 };
 
 /// The same long word three times or more: the message is hammered in.
@@ -679,7 +730,8 @@ List<Finding> aiFindings(String text, List<dynamic> raw) {
   }
   return [
     for (final e in byId.entries)
-      Finding(techniqueById(e.key)!, e.value..sort((a, b) => a.start.compareTo(b.start)),
+      Finding(techniqueById(e.key)!,
+          e.value..sort((a, b) => a.start.compareTo(b.start)),
           fromAi: true, reason: reasons[e.key]),
   ];
 }

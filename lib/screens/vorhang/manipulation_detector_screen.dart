@@ -26,7 +26,8 @@ const _markColors = [
   Color(0xFFE08AB4), // rose
 ];
 
-Color colorOf(Technique t) => _markColors[techniques.indexOf(t) % _markColors.length];
+Color colorOf(Technique t) =>
+    _markColors[techniques.indexOf(t) % _markColors.length];
 
 /// Text the "Beispiel" button fills in, so the tool can be tried at once.
 const detectorExample =
@@ -48,7 +49,8 @@ class ManipulationDetectorScreen extends StatefulWidget {
       _ManipulationDetectorScreenState();
 }
 
-class _ManipulationDetectorScreenState extends State<ManipulationDetectorScreen> {
+class _ManipulationDetectorScreenState
+    extends State<ManipulationDetectorScreen> {
   final _input = TextEditingController();
   late final ManipulationAiService _ai =
       widget.service ?? ManipulationAiService();
@@ -105,8 +107,8 @@ class _ManipulationDetectorScreenState extends State<ManipulationDetectorScreen>
   Future<void> _screenshot() async {
     final XFile? pick;
     try {
-      pick = await ImagePicker()
-          .pickImage(source: ImageSource.gallery, maxWidth: 1600, imageQuality: 85);
+      pick = await ImagePicker().pickImage(
+          source: ImageSource.gallery, maxWidth: 1600, imageQuality: 85);
     } catch (_) {
       setState(() => _message = 'Die Bilder konnten nicht geöffnet werden.');
       return;
@@ -164,7 +166,8 @@ class _ManipulationDetectorScreenState extends State<ManipulationDetectorScreen>
     Navigator.push<void>(
       context,
       MaterialPageRoute(
-        builder: (_) => LektionScreen(world: world, lehre: lehre, index: l.index),
+        builder: (_) =>
+            LektionScreen(world: world, lehre: lehre, index: l.index),
       ),
     );
   }
@@ -187,7 +190,8 @@ class _ManipulationDetectorScreenState extends State<ManipulationDetectorScreen>
           minLines: 5,
           maxLines: 12,
           maxLength: maxDetectorText,
-          style: const TextStyle(color: Colors.white, fontSize: 16, height: 1.4),
+          style:
+              const TextStyle(color: Colors.white, fontSize: 16, height: 1.4),
           decoration: InputDecoration(
             hintText: 'Text hier einfügen …',
             hintStyle: const TextStyle(color: Colors.white38),
@@ -280,7 +284,8 @@ class _ManipulationDetectorScreenState extends State<ManipulationDetectorScreen>
             const Text(
               'Für den Zweitblick geht der Text einmal an unseren Server. '
               'Er wird dort nicht gespeichert.',
-              style: TextStyle(color: Colors.white38, fontSize: 13, height: 1.4),
+              style:
+                  TextStyle(color: Colors.white38, fontSize: 13, height: 1.4),
             ),
           ],
           const SizedBox(height: 18),
@@ -390,7 +395,8 @@ class _MarkedText extends StatelessWidget {
     final spans = <TextSpan>[];
     var at = 0;
     for (final m in result.marks) {
-      if (m.hit.start > at) spans.add(TextSpan(text: text.substring(at, m.hit.start)));
+      if (m.hit.start > at)
+        spans.add(TextSpan(text: text.substring(at, m.hit.start)));
       final c = colorOf(m.technique);
       spans.add(TextSpan(
         text: text.substring(m.hit.start, m.hit.end),
@@ -411,7 +417,8 @@ class _MarkedText extends StatelessWidget {
       world: WBWorld.vorhang,
       child: Text.rich(
         TextSpan(
-          style: const TextStyle(color: Colors.white70, fontSize: 16, height: 1.6),
+          style:
+              const TextStyle(color: Colors.white70, fontSize: 16, height: 1.6),
           children: spans,
         ),
       ),
@@ -432,7 +439,8 @@ class _FindingCard extends StatelessWidget {
     final c = colorOf(t);
     final n = finding.hits.length;
     final quotes = {
-      for (final h in finding.hits.take(4)) text.substring(h.start, h.end).trim(),
+      for (final h in finding.hits.take(4))
+        text.substring(h.start, h.end).trim(),
     };
     const body = TextStyle(color: Colors.white70, fontSize: 15, height: 1.45);
     return WBPanel(
@@ -457,7 +465,8 @@ class _FindingCard extends StatelessWidget {
               ),
               if (finding.fromAi)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
                     border: Border.all(color: _gold),
                     borderRadius: BorderRadius.circular(8),
@@ -467,7 +476,8 @@ class _FindingCard extends StatelessWidget {
                 )
               else
                 Text(n == 1 ? '1 Stelle' : '$n Stellen',
-                    style: const TextStyle(color: Colors.white54, fontSize: 13)),
+                    style:
+                        const TextStyle(color: Colors.white54, fontSize: 13)),
             ],
           ),
           const SizedBox(height: 10),
@@ -477,14 +487,16 @@ class _FindingCard extends StatelessWidget {
             children: [
               for (final q in quotes)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   decoration: BoxDecoration(
                     color: c.withValues(alpha: 0.16),
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(color: c.withValues(alpha: 0.5)),
                   ),
                   child: Text('„$q“',
-                      style: const TextStyle(color: Colors.white, fontSize: 14)),
+                      style:
+                          const TextStyle(color: Colors.white, fontSize: 14)),
                 ),
             ],
           ),
