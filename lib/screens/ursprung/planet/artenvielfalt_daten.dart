@@ -232,7 +232,8 @@ class ArtTaxon {
         final name = _s(a['name']);
         final sci = _s(a['sciName']);
         if (name.isEmpty && sci.isEmpty) continue;
-        ancestors.add(ArtVorfahr(rank: _s(a['rank']), name: name, sciName: sci));
+        ancestors
+            .add(ArtVorfahr(rank: _s(a['rank']), name: name, sciName: sci));
       }
     }
     ArtGefaehrdung? cons;

@@ -296,8 +296,7 @@ const List<Volk> kVoelker = [
     lon: 22.11,
     glottocode: 'nort2671',
     wikiTitel: 'Samen (Volk)',
-    weltbild:
-        'Die traditionelle samische Religion sah Landschaft, Tiere und '
+    weltbild: 'Die traditionelle samische Religion sah Landschaft, Tiere und '
         'Wetter als beseelt; besondere Felsen und Berge (sieidi) waren '
         'Opferstätten. Der Gesang Joik gilt als Weg, einen Menschen, ein Tier '
         'oder einen Ort zu vergegenwärtigen, statt ihn nur zu beschreiben.',
@@ -328,8 +327,7 @@ const List<Volk> kVoelker = [
     sprachfamilie: 'Uralisch (Samojedisch)',
     sprecher: 'ca. 38.000 (Volkszählung 2020, alle Nenzischen Sprachen)',
     gefaehrdung: VolkGefaehrdung.starkBedroht,
-    lebensweise:
-        'Viele Familien ziehen mit großen Rentierherden jährlich über '
+    lebensweise: 'Viele Familien ziehen mit großen Rentierherden jährlich über '
         'hunderte Kilometer zwischen Sommer- und Winterweiden; sie wohnen '
         'in Stangenzelten (Tschum).',
     lat: 66.18,
@@ -393,8 +391,7 @@ const List<Volk> kVoelker = [
     lon: 170.05,
     glottocode: 'chuk1273',
     wikiTitel: 'Tschuktschen',
-    weltbild:
-        'Die Überlieferung kennt viele Wesen in Himmel, Meer und Tundra, '
+    weltbild: 'Die Überlieferung kennt viele Wesen in Himmel, Meer und Tundra, '
         'denen Opfer und Rituale galten, etwa beim Schlachten von Rentieren '
         'oder zu Beginn der Jagdsaison.',
     naturwissen:
@@ -420,8 +417,7 @@ const List<Volk> kVoelker = [
     lon: 140.68,
     glottocode: 'gily1242',
     wikiTitel: 'Niwchen',
-    weltbild:
-        'Der Bär hatte eine besondere Stellung: Beim Bärenfest wurde ein '
+    weltbild: 'Der Bär hatte eine besondere Stellung: Beim Bärenfest wurde ein '
         'Bär rituell geehrt und als Bote zu den Herren der Berge und Wälder '
         'zurückgeschickt.',
     naturwissen:
@@ -448,8 +444,7 @@ const List<Volk> kVoelker = [
     lon: 142.46,
     glottocode: 'ainu1240',
     wikiTitel: 'Ainu',
-    weltbild:
-        'Kamuy sind Wesen, die in Tieren, Pflanzen, Feuer und Werkzeugen '
+    weltbild: 'Kamuy sind Wesen, die in Tieren, Pflanzen, Feuer und Werkzeugen '
         'wohnen und den Menschen Gaben bringen. Beim Iyomante wird der Geist '
         'eines Bären mit Dank in seine Welt zurückgeschickt.',
     naturwissen:
@@ -619,8 +614,7 @@ const List<Volk> kVoelker = [
     lon: 35.05,
     glottocode: 'hadz1240',
     wikiTitel: 'Hadza',
-    weltbild:
-        'Die Gemeinschaft legt großen Wert auf Teilen und Gleichheit; '
+    weltbild: 'Die Gemeinschaft legt großen Wert auf Teilen und Gleichheit; '
         'Besitz wird kaum angehäuft. Erzählungen berichten von Ahnen und der '
         'Herkunft der Menschen.',
     naturwissen:
@@ -646,8 +640,7 @@ const List<Volk> kVoelker = [
     lon: 36.46,
     glottocode: 'masa1300',
     wikiTitel: 'Massai',
-    weltbild:
-        'Der Gott Enkai (Engai) wird mit Regen, Himmel und Fruchtbarkeit '
+    weltbild: 'Der Gott Enkai (Engai) wird mit Regen, Himmel und Fruchtbarkeit '
         'verbunden. Rituelle Experten (Laibon) beraten bei wichtigen '
         'Entscheidungen.',
     naturwissen:
@@ -666,8 +659,7 @@ const List<Volk> kVoelker = [
     sprachfamilie: 'Atlantik-Kongo (Bantu)',
     sprecher: 'ca. 249.000 (2015–2018, Herero gesamt)',
     gefaehrdung: VolkGefaehrdung.bedroht,
-    lebensweise:
-        'Halbnomadische Rinder- und Ziegenhalter in einer trockenen '
+    lebensweise: 'Halbnomadische Rinder- und Ziegenhalter in einer trockenen '
         'Berglandschaft; Gehöfte sind um einen Viehkral angeordnet.',
     lat: -21.02,
     lon: 20.57,
@@ -699,8 +691,7 @@ const List<Volk> kVoelker = [
     lon: -2.41,
     glottocode: 'tama1365',
     wikiTitel: 'Tuareg',
-    weltbild:
-        'Heute überwiegend Muslime, mit älteren eigenen Bräuchen. Frauen '
+    weltbild: 'Heute überwiegend Muslime, mit älteren eigenen Bräuchen. Frauen '
         'haben eine starke Stellung; Abstammung und Besitz werden oft über '
         'die mütterliche Linie weitergegeben.',
     naturwissen:
@@ -853,8 +844,7 @@ const List<Volk> kVoelker = [
     lon: -155.43,
     glottocode: 'hawa1245',
     wikiTitel: 'Hawaiier',
-    weltbild:
-        'Der Schöpfungsgesang Kumulipo erzählt, wie das Leben aus der '
+    weltbild: 'Der Schöpfungsgesang Kumulipo erzählt, wie das Leben aus der '
         'Dunkelheit entsteht – von Korallen über Fische und Vögel bis zum '
         'Menschen. Land (ʻāina) gilt als Verwandter, der versorgt und '
         'versorgt werden will.',
@@ -893,8 +883,7 @@ const List<Volk> kVoelker = [
         'Die Moai stellen nach der Überlieferung vergöttlichte Ahnen dar, '
         'deren mana die Gemeinschaft schützte. Später stand der Vogelmann-'
         'Kult um den Gott Makemake im Mittelpunkt.',
-    naturwissen:
-        'Die Insel wurde von polynesischen Seefahrern besiedelt, die '
+    naturwissen: 'Die Insel wurde von polynesischen Seefahrern besiedelt, die '
         'Tausende Kilometer offenen Ozean ohne Instrumente überquerten.',
     quellen: '$_qGlotWiki, Wikipedia (en)',
   ),
@@ -909,8 +898,7 @@ const List<Volk> kVoelker = [
     sprachfamilie: 'Trans-Neuguinea',
     sprecher: 'ca. 3.500 (2007)',
     gefaehrdung: VolkGefaehrdung.starkBedroht,
-    lebensweise:
-        'Familien leben verstreut im Wald, teils in hoch gebauten '
+    lebensweise: 'Familien leben verstreut im Wald, teils in hoch gebauten '
         'Baumhäusern; Sagopalmen liefern das Grundnahrungsmittel.',
     lat: -5.27,
     lon: 140.05,
@@ -942,8 +930,7 @@ const List<Volk> kVoelker = [
     lon: 138.99,
     glottocode: 'lowe1415',
     wikiTitel: 'Dani',
-    weltbild:
-        'Ahnen und Geister begleiten das Leben der Gemeinschaft; große '
+    weltbild: 'Ahnen und Geister begleiten das Leben der Gemeinschaft; große '
         'Schweinefeste festigen Bündnisse und erinnern an die Verstorbenen.',
     naturwissen:
         'Gräben entwässern die Felder, ihr Schlamm düngt die Beete – eine '
@@ -1028,8 +1015,7 @@ const List<Volk> kVoelker = [
     sprachfamilie: 'Na-Dené (Athapaskisch)',
     sprecher: 'ca. 169.000 (2011)',
     gefaehrdung: VolkGefaehrdung.nichtBedroht,
-    lebensweise:
-        'Größtes Reservat der USA mit eigener Regierung; Schafzucht, '
+    lebensweise: 'Größtes Reservat der USA mit eigener Regierung; Schafzucht, '
         'Weberei und Silberschmiedekunst neben moderner Arbeit.',
     lat: 36.33,
     lon: -109.38,
@@ -1140,8 +1126,7 @@ const List<Volk> kVoelker = [
     lon: -110.54,
     glottocode: 'hopi1249',
     wikiTitel: 'Hopi',
-    weltbild:
-        'Die Hopi erzählen von der Wanderung ihrer Clans durch frühere '
+    weltbild: 'Die Hopi erzählen von der Wanderung ihrer Clans durch frühere '
         'Welten in die heutige. Katsinam, Geistwesen, bringen Regen und '
         'Segen; ihre Tänze bestimmen den Jahreslauf.',
     naturwissen:
@@ -1196,8 +1181,7 @@ const List<Volk> kVoelker = [
     sprachfamilie: 'Algisch (Algonkin)',
     sprecher: 'ca. 48.000 (Volkszählungen 1990–2016)',
     gefaehrdung: VolkGefaehrdung.starkBedroht,
-    lebensweise:
-        'Früher Fischfang, Jagd, Ahornzucker und Wildreisernte in '
+    lebensweise: 'Früher Fischfang, Jagd, Ahornzucker und Wildreisernte in '
         'Jahreszeitenlagern; heute in Reservaten, First Nations und Städten.',
     lat: 47.35,
     lon: -94.27,
@@ -1231,8 +1215,7 @@ const List<Volk> kVoelker = [
     sprachfamilie: 'Haida (isolierte Sprache)',
     sprecher: 'ca. 100 (Volkszählung Kanada 2021, Haida gesamt)',
     gefaehrdung: VolkGefaehrdung.fastErloschen,
-    lebensweise:
-        'Seefahrer, Fischer und Holzkünstler der Nordwestküste; Clans '
+    lebensweise: 'Seefahrer, Fischer und Holzkünstler der Nordwestküste; Clans '
         'gehören zu den Hälften Rabe und Adler.',
     lat: 54.0,
     lon: -132.08,
@@ -1264,8 +1247,7 @@ const List<Volk> kVoelker = [
     lon: -97.91,
     glottocode: 'east2538',
     wikiTitel: 'Nahua',
-    weltbild:
-        'Die Azteken (Mexica) sprachen Nahuatl. Nach ihrer Überlieferung '
+    weltbild: 'Die Azteken (Mexica) sprachen Nahuatl. Nach ihrer Überlieferung '
         'gingen der heutigen Welt mehrere Zeitalter („Sonnen“) voraus. '
         'Heutige Gemeinden verbinden katholische Feste mit älteren Bräuchen '
         'um Mais und Regen.',
@@ -1330,8 +1312,7 @@ const List<Volk> kVoelker = [
     sprachfamilie: 'Quechua',
     sprecher: 'ca. 1,5 Mio. (1989)',
     gefaehrdung: VolkGefaehrdung.bedroht,
-    lebensweise:
-        'Bauern und Hirten in Andendörfern (Kartoffeln, Mais, Lamas, '
+    lebensweise: 'Bauern und Hirten in Andendörfern (Kartoffeln, Mais, Lamas, '
         'Alpakas); gemeinschaftliche Arbeit (ayni, minka) ist weit verbreitet. '
         'Quechua war Verwaltungssprache des Inka-Reichs, ist aber älter.',
     lat: -14.09,
@@ -1403,8 +1384,7 @@ const List<Volk> kVoelker = [
         'Gesänge und Gebete im Gebetshaus (opy) verbinden die Gemeinschaft '
         'mit den Gottheiten. Überlieferungen sprechen von einem Land ohne '
         'Übel (yvy marã eỹ), das die Ahnen suchten.',
-    naturwissen:
-        'Ihr Wissen über Pflanzen des Atlantischen Regenwalds umfasst '
+    naturwissen: 'Ihr Wissen über Pflanzen des Atlantischen Regenwalds umfasst '
         'Nahrung, Heilmittel und Baustoffe.',
     quellen: _qGlotWiki,
   ),
@@ -1427,8 +1407,7 @@ const List<Volk> kVoelker = [
     lon: -64.88,
     glottocode: 'yano1261',
     wikiTitel: 'Yanomami',
-    weltbild:
-        'Schamanen (in Brasilien xapiri thëpë genannt) stehen mit den '
+    weltbild: 'Schamanen (in Brasilien xapiri thëpë genannt) stehen mit den '
         'Geistern des Waldes in Verbindung. Der Wald, urihi, gilt als '
         'lebendig und schutzbedürftig.',
     naturwissen:
@@ -1454,8 +1433,7 @@ const List<Volk> kVoelker = [
     lon: -51.67,
     glottocode: 'kaya1330',
     wikiTitel: 'Kayapo',
-    weltbild:
-        'Nach ihrer Überlieferung stammen die Menschen vom Himmel und '
+    weltbild: 'Nach ihrer Überlieferung stammen die Menschen vom Himmel und '
         'gelangten an einem Seil auf die Erde. Körperbemalung und '
         'Federschmuck zeigen Alter, Stellung und Anlass.',
     naturwissen:
@@ -1481,8 +1459,7 @@ const List<Volk> kVoelker = [
     lon: -61.82,
     glottocode: 'pira1253',
     wikiTitel: 'Pirahã',
-    weltbild:
-        'Berichte heben hervor, dass Erzählungen sich stark auf selbst '
+    weltbild: 'Berichte heben hervor, dass Erzählungen sich stark auf selbst '
         'Erlebtes und Bezeugtes stützen. Geister werden als Teil der '
         'erfahrbaren Welt beschrieben.',
     naturwissen:
@@ -1536,8 +1513,7 @@ const List<Volk> kVoelker = [
     lon: -71.28,
     glottocode: 'mapu1245',
     wikiTitel: 'Mapuche',
-    weltbild:
-        'Die Machi, meist Frauen, sind Heilerinnen und spirituelle '
+    weltbild: 'Die Machi, meist Frauen, sind Heilerinnen und spirituelle '
         'Mittlerinnen; der Ritualpfahl rewe verbindet Erde und Himmel. Beim '
         'Ngillatun bittet die Gemeinschaft um Fruchtbarkeit und Ausgleich.',
     naturwissen:

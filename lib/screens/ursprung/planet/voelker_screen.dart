@@ -246,8 +246,8 @@ class _IndigenousLanguagesScreenState extends State<IndigenousLanguagesScreen> {
             _chip(
                 g.label,
                 _gefaehrdung == g,
-                () => setState(
-                    () => _gefaehrdung = _gefaehrdung == g ? null : g),
+                () =>
+                    setState(() => _gefaehrdung = _gefaehrdung == g ? null : g),
                 farbe: volkGefaehrdungFarbe(g)),
         ]),
       ],
@@ -348,8 +348,8 @@ class _IndigenousLanguagesScreenState extends State<IndigenousLanguagesScreen> {
                       color: farbe.withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Icon(Icons.translate_rounded,
-                        color: farbe, size: 20),
+                    child:
+                        Icon(Icons.translate_rounded, color: farbe, size: 20),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -420,40 +420,40 @@ class _IndigenousLanguagesScreenState extends State<IndigenousLanguagesScreen> {
 
   Widget _kartenFlaeche(List<Volk> liste) {
     return Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Stack(
-                children: [
-                  FlutterMap(
-                    options: MapOptions(
-                      initialCenter: const LatLng(15, 10),
-                      initialZoom: 1.6,
-                      minZoom: 1.2,
-                      maxZoom: 12,
-                      backgroundColor: _kBg,
-                    ),
-                    children: [
-                      ...wbSatelliteLayers(context),
-                      MapClusteringHelper.createClusterLayer(
-                        markers: [
-                          for (final v in liste) _marker(v),
-                        ],
-                        clusterColor: _kCyan.withValues(alpha: 0.85),
-                        maxClusterRadius: 45,
-                        showPopup: false,
-                      ),
-                    ],
-                  ),
-                  Positioned(
-                    left: 8,
-                    bottom: 8,
-                    child: _legende(),
-                  ),
-                ],
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: Stack(
+          children: [
+            FlutterMap(
+              options: MapOptions(
+                initialCenter: const LatLng(15, 10),
+                initialZoom: 1.6,
+                minZoom: 1.2,
+                maxZoom: 12,
+                backgroundColor: _kBg,
               ),
+              children: [
+                ...wbSatelliteLayers(context),
+                MapClusteringHelper.createClusterLayer(
+                  markers: [
+                    for (final v in liste) _marker(v),
+                  ],
+                  clusterColor: _kCyan.withValues(alpha: 0.85),
+                  maxClusterRadius: 45,
+                  showPopup: false,
+                ),
+              ],
             ),
-          );
+            Positioned(
+              left: 8,
+              bottom: 8,
+              child: _legende(),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Marker _marker(Volk v) {

@@ -156,10 +156,10 @@ class _VolkDetailScreenState extends State<VolkDetailScreen> {
           _kopf(v),
           _steckbrief(v),
           if (v.gruss != null || v.woerter.isNotEmpty) _woerter(v),
-          _textAbschnitt(Icons.auto_stories_rounded, 'Weltbild und Überlieferung',
-              v.weltbild),
-          _textAbschnitt(Icons.eco_rounded, 'Naturwissen und Besonderes',
-              v.naturwissen),
+          _textAbschnitt(Icons.auto_stories_rounded,
+              'Weltbild und Überlieferung', v.weltbild),
+          _textAbschnitt(
+              Icons.eco_rounded, 'Naturwissen und Besonderes', v.naturwissen),
           _liveAbschnitt(v),
           _herkunft(v),
         ],
@@ -220,8 +220,7 @@ class _VolkDetailScreenState extends State<VolkDetailScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label,
-                  style: const TextStyle(color: _kMuted, fontSize: 14)),
+              Text(label, style: const TextStyle(color: _kMuted, fontSize: 14)),
               const SizedBox(height: 2),
               Text(wert,
                   style: const TextStyle(
@@ -249,7 +248,8 @@ class _VolkDetailScreenState extends State<VolkDetailScreen> {
           ),
           const SizedBox(height: 4),
           Text('Eigenbezeichnung: ${v.eigenbezeichnung}',
-              style: const TextStyle(color: _kMuted, fontSize: 15, height: 1.4)),
+              style:
+                  const TextStyle(color: _kMuted, fontSize: 15, height: 1.4)),
           const SizedBox(height: 10),
           Wrap(spacing: 8, runSpacing: 8, children: [
             _marke(v.kontinent.label, _kCyan),
@@ -288,7 +288,8 @@ class _VolkDetailScreenState extends State<VolkDetailScreen> {
 
   Widget _wortKarte(VolkWort w, {bool gruss = false}) {
     return Semantics(
-      label: '${w.wort}, bedeutet ${w.bedeutung}, gesprochen etwa ${w.aussprache}',
+      label:
+          '${w.wort}, bedeutet ${w.bedeutung}, gesprochen etwa ${w.aussprache}',
       excludeSemantics: true,
       child: Container(
         width: double.infinity,
@@ -325,8 +326,7 @@ class _VolkDetailScreenState extends State<VolkDetailScreen> {
         children: [
           _titel(Icons.record_voice_over_rounded, 'Gruß und Wörter'),
           if (v.gruss != null) ...[
-            const Text('Gruß',
-                style: TextStyle(color: _kMuted, fontSize: 14)),
+            const Text('Gruß', style: TextStyle(color: _kMuted, fontSize: 14)),
             const SizedBox(height: 6),
             _wortKarte(v.gruss!, gruss: true),
             const SizedBox(height: 4),
@@ -363,7 +363,8 @@ class _VolkDetailScreenState extends State<VolkDetailScreen> {
         children: [
           _titel(icon, titel),
           Text(text,
-              style: const TextStyle(color: _kText, fontSize: 15, height: 1.55)),
+              style:
+                  const TextStyle(color: _kText, fontSize: 15, height: 1.55)),
         ],
       ),
     );
@@ -509,7 +510,8 @@ class _VolkDetailScreenState extends State<VolkDetailScreen> {
         children: [
           _titel(Icons.public_rounded, 'Herkunft der Angaben'),
           Text(v.quellen,
-              style: const TextStyle(color: _kText, fontSize: 14, height: 1.45)),
+              style:
+                  const TextStyle(color: _kText, fontSize: 14, height: 1.45)),
           const SizedBox(height: 6),
           const Text(
               'Sprecherzahlen sind Schätzungen aus Volkszählungen und '

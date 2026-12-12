@@ -306,9 +306,7 @@ class NatureEventDetailScreen extends StatelessWidget {
     final last = event.last ?? event.start;
     final pos = event.hasPosition
         ? LatLng(event.lat!, event.lon!)
-        : (points.isNotEmpty
-            ? LatLng(points.last.lat, points.last.lon)
-            : null);
+        : (points.isNotEmpty ? LatLng(points.last.lat, points.last.lon) : null);
 
     return WBScaffold(
       world: WBWorld.ursprung,
@@ -339,9 +337,8 @@ class NatureEventDetailScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Wrap(spacing: 8, runSpacing: 8, children: [
             _Tag(
-                text: event.categoryDe.isNotEmpty
-                    ? event.categoryDe
-                    : kind.label,
+                text:
+                    event.categoryDe.isNotEmpty ? event.categoryDe : kind.label,
                 color: kind.color),
             if (event.magnitudeText.isNotEmpty)
               _Tag(text: event.magnitudeText, color: kNpCyan),
@@ -544,8 +541,8 @@ class NatureEventDetailScreen extends StatelessWidget {
                         width: 92,
                         child: Text(
                             p.date != null ? npFormatDate(p.date!) : '-',
-                            style: const TextStyle(
-                                color: kNpMuted, fontSize: 14)),
+                            style:
+                                const TextStyle(color: kNpMuted, fontSize: 14)),
                       ),
                       Expanded(
                         child: Text(

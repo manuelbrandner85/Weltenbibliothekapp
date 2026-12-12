@@ -1,7 +1,6 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
-
 // ─────────────────────────────────────────────────────────────────────────────
 // Naturphaenomene - curated knowledge (N4) and the shared look per kind.
 // Works fully offline: every text here is bundled with the app.
@@ -98,8 +97,7 @@ const PhenomenonKind kKindDrought = PhenomenonKind(
   icon: Icons.wb_sunny_rounded,
   color: Color(0xFFD9B45F),
   measure: 'Niederschlagsdefizit, Bodenfeuchte, Dürre-Indizes',
-  explanation:
-      'Eine Dürre ist eine über Wochen bis Jahre andauernde Phase mit '
+  explanation: 'Eine Dürre ist eine über Wochen bis Jahre andauernde Phase mit '
       'deutlich weniger Niederschlag als üblich. Hohe Temperaturen und Wind '
       'verstärken sie, weil mehr Wasser verdunstet. Man unterscheidet '
       'meteorologische (zu wenig Regen), landwirtschaftliche (zu trockene '
@@ -148,8 +146,7 @@ const PhenomenonKind kKindLandslide = PhenomenonKind(
   icon: Icons.landslide,
   color: Color(0xFFB0906A),
   measure: 'betroffene Fläche, Volumen',
-  explanation:
-      'Bei einem Erdrutsch gleiten Boden, Geröll oder Fels einen Hang '
+  explanation: 'Bei einem Erdrutsch gleiten Boden, Geröll oder Fels einen Hang '
       'hinab, wenn die Schwerkraft die Haltekraft des Untergrunds '
       'übersteigt. Auslöser sind meist starke oder lange Regenfälle, '
       'Schneeschmelze, Erdbeben oder Eingriffe in den Hang. Erfasst werden '
@@ -404,8 +401,7 @@ Future<void> showPhenomenonInfo(BuildContext context, PhenomenonKind kind) {
                 const SizedBox(height: 6),
                 Text('Gemessen: ${kind.measure}',
                     style: TextStyle(
-                        color: kNpCyan.withValues(alpha: 0.85),
-                        fontSize: 14)),
+                        color: kNpCyan.withValues(alpha: 0.85), fontSize: 14)),
               ],
               const SizedBox(height: 12),
               Text(kind.explanation,
