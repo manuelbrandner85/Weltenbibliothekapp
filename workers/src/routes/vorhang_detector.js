@@ -3,9 +3,10 @@
 // (lib/services/manipulation_detector.dart); this route only adds what the
 // rules cannot see. Nothing is stored.
 
-import { aiJson, runWorkersAiVision, AI_BUSY_MSG } from '../lib/ai.js';
+import { extractAiText, extractJson, runWorkersAiVision, AI_BUSY_MSG } from '../lib/ai.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
+import { rateLimitKey } from '../../media.mjs';
 
 // Same ids as `techniques` in manipulation_detector.dart (a Dart test checks).
 export const TECHNIQUES = {
@@ -30,22 +31,60 @@ export const TECHNIQUES = {
 };
 
 export const MAX_TEXT = 6000;
-const MAX_IMAGE_B64 = 6 * 1024 * 1024;
+// Body sizes, checked before anything is parsed.
+const MAX_TEXT_BODY = 64 * 1024;
+const MAX_IMAGE_BODY = 6.5 * 1024 * 1024;
 const MAX_FINDINGS = 12;
 
-// Per address and minute; protects the free AI quota.
-const PER_MINUTE = 12;
-const recent = new Map();
-export function allowed(key, now = Date.now()) {
-  const list = (recent.get(key) || []).filter((t) => now - t < 60000);
-  if (list.length >= PER_MINUTE) {
-    recent.set(key, list);
-    return false;
+class TooBig extends Error {}
+
+/// Reads at most [limit] bytes of the body and stops as soon as there are
+/// more, whatever Content-Length claims.
+export async function readBounded(request, limit) {
+  const claimed = Number(request.headers.get('Content-Length'));
+  if (claimed && claimed > limit) throw new TooBig();
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const parts = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > limit) {
+      await reader.cancel().catch(() => {});
+      throw new TooBig();
+    }
+    parts.push(value);
   }
-  list.push(now);
-  recent.set(key, list);
-  if (recent.size > 5000) recent.clear();
-  return true;
+  const all = new Uint8Array(size);
+  let at = 0;
+  for (const p of parts) {
+    all.set(p, at);
+    at += p.byteLength;
+  }
+  return new TextDecoder().decode(all);
+}
+
+// Only Cloudflare's own models: the text never leaves our provider.
+const TEXT_MODELS = [
+  '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+  '@cf/google/gemma-4-26b-a4b-it',
+];
+
+async function workersAiJson(env, system, user) {
+  for (const model of TEXT_MODELS) {
+    try {
+      const input = {
+        messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+        max_tokens: 900,
+      };
+      if (model.includes('gemma-4')) input.chat_template_kwargs = { enable_thinking: false };
+      const parsed = extractJson(extractAiText(await env.AI.run(model, input)));
+      if (parsed) return parsed;
+    } catch (_) { /* next model */ }
+  }
+  return null;
 }
 
 const norm = (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
@@ -88,22 +127,26 @@ export async function handleVorhangDetectorRoutes(request, env, ctx, url, path, 
     return NO_MATCH;
   }
   if (method !== 'POST') return errorResponse('Nur POST', 405);
-  const who = request.headers.get('CF-Connecting-IP') || 'anon';
-  if (!allowed(who)) {
+  // Fails closed: without the limiter the free AI quota would be open.
+  if (!env.DETECTOR_LIMITER || !env.AI) return errorResponse(AI_BUSY_MSG, 503);
+  const key = rateLimitKey(request.headers.get('CF-Connecting-IP') || 'unknown');
+  if (!(await env.DETECTOR_LIMITER.limit({ key })).success) {
     return errorResponse('Zu viele Prüfungen in kurzer Zeit. Bitte warte eine Minute.', 429, 'RATE_LIMITED');
   }
+  const image = path === '/api/vorhang/screenshot-text';
   let body;
   try {
-    body = await request.json();
-  } catch (_) {
+    body = JSON.parse(await readBounded(request, image ? MAX_IMAGE_BODY : MAX_TEXT_BODY));
+  } catch (e) {
+    if (e instanceof TooBig) {
+      return errorResponse(image ? 'Das Bild ist zu groß.' : 'Der Text ist zu lang.', 413);
+    }
     return errorResponse('Ungültige Anfrage', 400);
   }
 
-  if (path === '/api/vorhang/screenshot-text') {
-    if (!env.AI) return errorResponse(AI_BUSY_MSG, 503);
+  if (image) {
     const b64 = String(body?.imageBase64 || '').replace(/^data:[^,]*,/, '');
     if (!b64) return errorResponse('Kein Bild', 400);
-    if (b64.length > MAX_IMAGE_B64) return errorResponse('Das Bild ist zu groß.', 413);
     try {
       const raw = await runWorkersAiVision(env, b64, 'image/jpeg',
         'Schreib den gesamten lesbaren Text dieses Bildschirmfotos genau ab, in der '
@@ -119,12 +162,8 @@ export async function handleVorhangDetectorRoutes(request, env, ctx, url, path, 
   const text = String(body?.text || '').trim().slice(0, MAX_TEXT);
   if (text.length < 10) return errorResponse('Der Text ist zu kurz.', 400);
   try {
-    const raw = await aiJson(env, SYSTEM, `Text:\n"""\n${text}\n"""`, 900);
-    let parsed = raw;
-    if (typeof raw === 'string') {
-      const m = raw.match(/\{[\s\S]*\}|\[[\s\S]*\]/);
-      parsed = m ? JSON.parse(m[0]) : [];
-    }
+    const parsed = await workersAiJson(env, SYSTEM, `Text:\n"""\n${text}\n"""`);
+    if (parsed == null) return errorResponse(AI_BUSY_MSG, 503);
     return jsonResponse({ findings: cleanFindings(text, parsed) });
   } catch (_) {
     return errorResponse(AI_BUSY_MSG, 503);

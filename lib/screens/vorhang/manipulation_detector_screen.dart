@@ -26,8 +26,7 @@ const _markColors = [
   Color(0xFFE08AB4), // rose
 ];
 
-Color colorOf(Technique t) =>
-    _markColors[techniques.indexOf(t) % _markColors.length];
+Color colorOf(Technique t) => _markColors[techniques.indexOf(t) % _markColors.length];
 
 /// Text the "Beispiel" button fills in, so the tool can be tried at once.
 const detectorExample =
@@ -49,8 +48,7 @@ class ManipulationDetectorScreen extends StatefulWidget {
       _ManipulationDetectorScreenState();
 }
 
-class _ManipulationDetectorScreenState
-    extends State<ManipulationDetectorScreen> {
+class _ManipulationDetectorScreenState extends State<ManipulationDetectorScreen> {
   final _input = TextEditingController();
   late final ManipulationAiService _ai =
       widget.service ?? ManipulationAiService();
@@ -59,6 +57,45 @@ class _ManipulationDetectorScreenState
   bool _aiDone = false;
   bool _ocrBusy = false;
   String? _message;
+
+  /// Something left the phone during this visit (screenshot or AI look).
+  bool _sent = false;
+
+  /// The reader agreed to send this visit; asked once.
+  bool _agreed = false;
+
+  Future<bool> _askToSend(String what) async {
+    if (_agreed) return true;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        backgroundColor: const Color(0xFF1B1C21),
+        title: const Text('Einmal an unseren Server senden?',
+            style: TextStyle(color: Colors.white)),
+        content: Text(
+          '$what geht einmal an unseren Server bei Cloudflare und wird dort '
+          'von Cloudflares eigener KI gelesen. Andere Anbieter bekommen '
+          'nichts, gespeichert wird nichts. Schick keine Passwörter, '
+          'Kontonummern oder Gesundheitsdaten mit.',
+          style: const TextStyle(color: Colors.white70, height: 1.45),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: const Text('Abbrechen'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+                backgroundColor: _gold, foregroundColor: Colors.black),
+            onPressed: () => Navigator.pop(c, true),
+            child: const Text('Senden'),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) _agreed = true;
+    return ok == true;
+  }
 
   @override
   void initState() {
@@ -107,14 +144,16 @@ class _ManipulationDetectorScreenState
   Future<void> _screenshot() async {
     final XFile? pick;
     try {
-      pick = await ImagePicker().pickImage(
-          source: ImageSource.gallery, maxWidth: 1600, imageQuality: 85);
+      pick = await ImagePicker()
+          .pickImage(source: ImageSource.gallery, maxWidth: 1600, imageQuality: 85);
     } catch (_) {
       setState(() => _message = 'Die Bilder konnten nicht geöffnet werden.');
       return;
     }
-    if (pick == null) return;
+    if (pick == null || !mounted) return;
+    if (!await _askToSend('Das Bild')) return;
     setState(() {
+      _sent = true;
       _ocrBusy = true;
       _message = null;
     });
@@ -137,7 +176,9 @@ class _ManipulationDetectorScreenState
   Future<void> _secondLook() async {
     final r = _result;
     if (r == null) return;
+    if (!await _askToSend('Der Text')) return;
     setState(() {
+      _sent = true;
       _aiBusy = true;
       _message = null;
     });
@@ -166,8 +207,7 @@ class _ManipulationDetectorScreenState
     Navigator.push<void>(
       context,
       MaterialPageRoute(
-        builder: (_) =>
-            LektionScreen(world: world, lehre: lehre, index: l.index),
+        builder: (_) => LektionScreen(world: world, lehre: lehre, index: l.index),
       ),
     );
   }
@@ -190,8 +230,7 @@ class _ManipulationDetectorScreenState
           minLines: 5,
           maxLines: 12,
           maxLength: maxDetectorText,
-          style:
-              const TextStyle(color: Colors.white, fontSize: 16, height: 1.4),
+          style: const TextStyle(color: Colors.white, fontSize: 16, height: 1.4),
           decoration: InputDecoration(
             hintText: 'Text hier einfügen …',
             hintStyle: const TextStyle(color: Colors.white38),
@@ -282,18 +321,18 @@ class _ManipulationDetectorScreenState
           if (!_aiDone) ...[
             const SizedBox(height: 6),
             const Text(
-              'Für den Zweitblick geht der Text einmal an unseren Server. '
-              'Er wird dort nicht gespeichert.',
-              style:
-                  TextStyle(color: Colors.white38, fontSize: 13, height: 1.4),
+              'Für den Zweitblick geht der Text einmal an unseren Server bei '
+              'Cloudflare. Vorher fragen wir dich.',
+              style: TextStyle(color: Colors.white38, fontSize: 13, height: 1.4),
             ),
           ],
           const SizedBox(height: 18),
-          const Text(
+          Text(
             'Ein Treffer ist ein Hinweis, kein Beweis. Auch ehrliche Menschen '
             'sagen „sofort“ oder „Experten“. Entscheidend ist, ob du dich '
-            'gedrängt fühlst. Der Text bleibt auf deinem Handy.',
-            style: TextStyle(color: Colors.white54, fontSize: 13, height: 1.45),
+            'gedrängt fühlst. '
+            '${_sent ? 'Gesendetes wurde nur gelesen, nicht gespeichert.' : 'Die Prüfung lief nur auf deinem Handy.'}',
+            style: const TextStyle(color: Colors.white54, fontSize: 13, height: 1.45),
           ),
         ],
       ],
@@ -395,8 +434,7 @@ class _MarkedText extends StatelessWidget {
     final spans = <TextSpan>[];
     var at = 0;
     for (final m in result.marks) {
-      if (m.hit.start > at)
-        spans.add(TextSpan(text: text.substring(at, m.hit.start)));
+      if (m.hit.start > at) spans.add(TextSpan(text: text.substring(at, m.hit.start)));
       final c = colorOf(m.technique);
       spans.add(TextSpan(
         text: text.substring(m.hit.start, m.hit.end),
@@ -417,8 +455,7 @@ class _MarkedText extends StatelessWidget {
       world: WBWorld.vorhang,
       child: Text.rich(
         TextSpan(
-          style:
-              const TextStyle(color: Colors.white70, fontSize: 16, height: 1.6),
+          style: const TextStyle(color: Colors.white70, fontSize: 16, height: 1.6),
           children: spans,
         ),
       ),
@@ -439,8 +476,7 @@ class _FindingCard extends StatelessWidget {
     final c = colorOf(t);
     final n = finding.hits.length;
     final quotes = {
-      for (final h in finding.hits.take(4))
-        text.substring(h.start, h.end).trim(),
+      for (final h in finding.hits.take(4)) text.substring(h.start, h.end).trim(),
     };
     const body = TextStyle(color: Colors.white70, fontSize: 15, height: 1.45);
     return WBPanel(
@@ -465,8 +501,7 @@ class _FindingCard extends StatelessWidget {
               ),
               if (finding.fromAi)
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
                     border: Border.all(color: _gold),
                     borderRadius: BorderRadius.circular(8),
@@ -476,8 +511,7 @@ class _FindingCard extends StatelessWidget {
                 )
               else
                 Text(n == 1 ? '1 Stelle' : '$n Stellen',
-                    style:
-                        const TextStyle(color: Colors.white54, fontSize: 13)),
+                    style: const TextStyle(color: Colors.white54, fontSize: 13)),
             ],
           ),
           const SizedBox(height: 10),
@@ -487,16 +521,14 @@ class _FindingCard extends StatelessWidget {
             children: [
               for (final q in quotes)
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   decoration: BoxDecoration(
                     color: c.withValues(alpha: 0.16),
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(color: c.withValues(alpha: 0.5)),
                   ),
                   child: Text('„$q“',
-                      style:
-                          const TextStyle(color: Colors.white, fontSize: 14)),
+                      style: const TextStyle(color: Colors.white, fontSize: 14)),
                 ),
             ],
           ),

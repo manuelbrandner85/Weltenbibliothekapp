@@ -53,6 +53,13 @@ type         = "ratelimit"
 namespace_id = "1001"
 simple       = { limit = 10, period = 60 }
 
+# Manipulations-Detektor: AI checks per IP address (/64 for IPv6) and minute.
+[[unsafe.bindings]]
+name         = "DETECTOR_LIMITER"
+type         = "ratelimit"
+namespace_id = "1002"
+simple       = { limit = 10, period = 60 }
+
 # ⏰ Cron Trigger — Dispatcher drained notification_queue alle 5 Min an FCM.
 # Frequenz: */5 statt jede Minute → 288/Tag statt 1440/Tag, schont Workers
 # Free-Plan-Quota (100k/Tag). Notification-Latenz: Worst Case 5 Min,

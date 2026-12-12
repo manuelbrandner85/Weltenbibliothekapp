@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
 import worker from './api-worker.js';
-import { allowed, cleanFindings, TECHNIQUES } from './src/routes/vorhang_detector.js';
+import { cleanFindings, readBounded, TECHNIQUES } from './src/routes/vorhang_detector.js';
 
 const realFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = realFetch; });
@@ -36,36 +36,66 @@ test('garbage from the AI gives no findings', () => {
   assert.deepEqual(cleanFindings(TEXT, 'Hallo'), []);
 });
 
-test('rate limit per address and minute', () => {
-  const t = 1_000_000;
-  for (let i = 0; i < 12; i++) assert.equal(allowed('k', t + i), true);
-  assert.equal(allowed('k', t + 20), false);
-  assert.equal(allowed('k', t + 61_000), true);
+test('reading stops at the limit, whatever the length header says', async () => {
+  const req = (body, len) => new Request('https://x/', {
+    method: 'POST', body, headers: len ? { 'Content-Length': String(len) } : {},
+  });
+  assert.equal(await readBounded(req('hallo'), 10), 'hallo');
+  await assert.rejects(readBounded(req('x'.repeat(50)), 10));
+  await assert.rejects(readBounded(req('x', 999999), 10));
 });
 
 test('eighteen techniques', () => {
   assert.equal(Object.keys(TECHNIQUES).length, 18);
 });
 
-const post = async (path, body, ip = '10.0.0.1') => {
+const limiter = (ok = true) => ({ calls: 0, async limit() { this.calls++; return { success: ok }; } });
+const fakeAi = (answer) => ({ async run() { return { response: answer }; } });
+
+const post = async (path, body, env) => {
   const r = await worker.fetch(new Request(`https://api.example${path}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': ip },
-    body: JSON.stringify(body),
-  }), {}, { waitUntil() {} });
+    headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '2001:db8:1:2:3:4:5:6' },
+    body: typeof body === 'string' ? body : JSON.stringify(body),
+  }), env, { waitUntil() {} });
   return { status: r.status, body: await r.json() };
 };
 
-test('short text is refused before any AI call', async () => {
-  globalThis.fetch = async () => { throw new Error('no network in this test'); };
-  const r = await post('/api/vorhang/manipulation', { text: 'kurz' }, '10.0.0.2');
-  assert.equal(r.status, 400);
+test('without limiter or AI the route stays closed', async () => {
+  assert.equal((await post('/api/vorhang/manipulation', { text: TEXT }, {})).status, 503);
+  assert.equal((await post('/api/vorhang/manipulation', { text: TEXT },
+    { AI: fakeAi('{}') })).status, 503);
 });
 
-test('without any AI the route says it is busy', async () => {
-  globalThis.fetch = async () => { throw new Error('no network in this test'); };
-  const r = await post('/api/vorhang/manipulation', { text: TEXT }, '10.0.0.3');
-  assert.equal(r.status, 503);
-  const s = await post('/api/vorhang/screenshot-text', { imageBase64: 'AAAA' }, '10.0.0.3');
-  assert.equal(s.status, 503);
+test('the limiter can refuse', async () => {
+  const r = await post('/api/vorhang/manipulation', { text: TEXT },
+    { DETECTOR_LIMITER: limiter(false), AI: fakeAi('{}') });
+  assert.equal(r.status, 429);
+});
+
+test('short and oversized texts are refused', async () => {
+  const env = { DETECTOR_LIMITER: limiter(), AI: fakeAi('{}') };
+  assert.equal((await post('/api/vorhang/manipulation', { text: 'kurz' }, env)).status, 400);
+  assert.equal((await post('/api/vorhang/manipulation', { text: 'x'.repeat(70000) }, env)).status, 413);
+  assert.equal((await post('/api/vorhang/manipulation', 'kein json', env)).status, 400);
+});
+
+test('AI answer is cleaned before it goes out', async () => {
+  const env = {
+    DETECTOR_LIMITER: limiter(),
+    AI: fakeAi(JSON.stringify({ findings: [
+      { id: 'zeitdruck', quote: 'Nur noch heute', reason: 'Eile' },
+      { id: 'angst', quote: 'erfunden', reason: 'x' },
+    ] })),
+  };
+  const r = await post('/api/vorhang/manipulation', { text: TEXT }, env);
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.body.findings.map((f) => f.id), ['zeitdruck']);
+});
+
+test('screenshot text comes back trimmed', async () => {
+  const env = { DETECTOR_LIMITER: limiter(), AI: fakeAi('  Nur noch heute!  ') };
+  const r = await post('/api/vorhang/screenshot-text', { imageBase64: 'AAAA' }, env);
+  assert.equal(r.status, 200);
+  assert.equal(r.body.text, 'Nur noch heute!');
 });
