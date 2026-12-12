@@ -20,4 +20,7 @@ final navigator = _Navigator();
 /// Screen capture permission is an Android thing; the web asks in getDisplayMedia.
 class Helper {
   static Future<bool> requestCapturePermission() async => true;
+
+  /// The web build is only checked, never shipped: volume stays as it is.
+  static Future<void> setVolume(double volume, Object? track) async {}
 }

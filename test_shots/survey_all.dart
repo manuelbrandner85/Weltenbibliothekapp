@@ -233,6 +233,10 @@ import 'tief_fixture.dart';
 import 'package:weltenbibliothek/screens/onboarding/welcome_tour_screen.dart' as tour;
 import 'package:weltenbibliothek/screens/onboarding/whats_new_screen.dart' as wnew;
 import 'package:weltenbibliothek/screens/onboarding/world_intro.dart' as wintro;
+import 'package:weltenbibliothek/services/live_tools.dart' as lv;
+import 'package:weltenbibliothek/services/live_tools_service.dart' as lvs;
+import 'package:weltenbibliothek/widgets/live/live_picture.dart' as lvp;
+import 'package:weltenbibliothek/widgets/live/live_tools_panels.dart' as lvt;
 import 'package:http/http.dart' as wh;
 import 'package:http/testing.dart' as wht;
 import 'package:weltenbibliothek/screens/energie/home_tab_v5.dart' as eh;
@@ -297,6 +301,7 @@ wsvc.WissenService _wissenFake() => wsvc.WissenService(
         );
       }),
     );
+
 
 Future<void> _font(String family, String file) async {
   final bytes = File('${Platform.environment['FLUTTER_ROOT']}'
@@ -546,6 +551,12 @@ void main() {
           session: rt_live.RtLiveSession('Mindestlohn 2026', DateTime(2026, 12, 12, 20)),
           initial: rt_svc.RtLive.fromJson(jsonDecode(tiefLiveJson) as Map<String, dynamic>),
         ),
+
+    // Shared live tools, as they float over the room.
+    'live_tafel_materie': () => _liveShot('materie', 'board'),
+    'live_pruefen_vorhang': () => _liveShot('vorhang', 'check'),
+    'live_lesen_ursprung': () => _liveShot('ursprung', 'read'),
+    'live_leute': () => _liveShot('materie', 'people'),
     'photo_network_demo': () => lm.Scaffold(
           body: pn.WBPhotoNetwork(
             nodes: [
@@ -1018,4 +1029,146 @@ class _TiefShotStore implements rt_abo.RechercheAboStore {
   Future<void> setInterests(bool optedIn, List<String> topics) async {}
   @override
   Future<List<rt_abo.RtPartner>> partners() async => const [];
+
+}
+
+// ── Shared live tools with a sample room ─────────────────────────────────────
+
+const _liveT0 = 1765500000000;
+
+lv.LivePerson _livePerson(String id, String name, int sec,
+        {bool hand = false, int? handAt}) =>
+    lv.LivePerson(
+        identity: id,
+        name: name,
+        joinedAtMs: _liveT0 + sec * 1000,
+        handUp: hand,
+        handAtMs: handAt);
+
+Widget _liveShot(String world, String kind) {
+  final tools = lvs.LiveToolsService.detached()
+    ..preview(
+      me: 'u1',
+      people: [
+        _livePerson('u1', 'Mira', 0),
+        _livePerson('u2', 'Jonas', 40, hand: true, handAt: _liveT0 + 90000),
+        _livePerson('u3', 'Selin', 70, hand: true, handAt: _liveT0 + 80000),
+        _livePerson('u4', 'Tom', 95),
+      ],
+      turn: kind == 'people' ? 'u4' : null,
+      packets: [
+        if (kind == 'board') ...[
+          {
+            '_from': 'u2',
+            'kind': 'source',
+            'id': 's1',
+            'title': 'Lobbyregister des Bundestages: Eintrag und Ausgaben',
+            'url': 'https://www.lobbyregister.bundestag.de/',
+            'strength': 'belegt',
+          },
+          {
+            '_from': 'u3',
+            'kind': 'source',
+            'id': 's2',
+            'title': 'Zeitungsbericht über das Treffen im März',
+            'url': 'https://www.tagesschau.de/',
+            'strength': 'berichtet',
+          },
+          {
+            '_from': 'u4',
+            'kind': 'source',
+            'id': 's3',
+            'title': 'Blogbeitrag mit Gegenthese',
+            'url': 'https://example.org/blog',
+            'strength': 'umstritten',
+          },
+          {
+            '_from': 'u2',
+            'kind': 'poll',
+            'id': 'p1',
+            'q': 'Reichen die Belege für einen Artikel?',
+            'options': ['Ja, reicht', 'Noch eine Quelle', 'Nein'],
+            'closed': false,
+          },
+        ],
+        if (kind == 'check')
+          {
+            '_from': 'u2',
+            'kind': 'check',
+            'id': 'c1',
+            'text': 'Nur noch heute! Alle Experten sind sich einig: Wer jetzt '
+                'nicht handelt, verliert alles. Die Medien verschweigen es.',
+          },
+        if (kind == 'read')
+          {
+            '_from': 'u1',
+            'kind': 'reading',
+            'lehre': 'tao_te_king',
+            'ch': 0,
+            'p': 0,
+          },
+      ],
+    );
+  if (kind == 'board') {
+    tools
+      ..previewVote('u1', 'u2', 'p1', 0)
+      ..previewVote('u3', 'u2', 'p1', 1)
+      ..previewVote('u4', 'u2', 'p1', 0);
+  }
+  Future<List<(String, String)>?> sample(String _) async => const [
+        (
+          'Erstes Kapitel',
+          'Das Tao, das sich sagen lässt, ist nicht das ewige Tao.\n\n'
+              'Der Name, der sich nennen lässt, ist nicht der ewige Name.\n\n'
+              'Namenlos ist es der Anfang von Himmel und Erde.'
+        ),
+      ];
+  final (icon, title, child) = switch (kind) {
+    'board' => (
+        Icons.how_to_vote_outlined,
+        'Recherche-Tafel',
+        lvt.LiveBoardPanel(tools: tools, world: world) as Widget
+      ),
+    'check' => (
+        Icons.shield_outlined,
+        'Gemeinsam prüfen',
+        lvt.LiveCheckPanel(tools: tools, world: world) as Widget
+      ),
+    'read' => (
+        Icons.menu_book_rounded,
+        'Gemeinsam lesen',
+        lvt.LiveReadingPanel(tools: tools, world: world, loader: sample)
+            as Widget
+      ),
+    _ => (
+        Icons.people_rounded,
+        'Leute und Handzeichen',
+        lvt.LivePeopleList(
+          tools: tools,
+          world: world,
+          volumeOf: (id) => id == 'u2' ? 1.5 : 1.0,
+          onVolume: (_, __) {},
+          qualityWeak: (id) => id == 'u4',
+        ) as Widget
+      ),
+  };
+  return Stack(
+    fit: StackFit.expand,
+    children: [
+      lvp.LivePicture.room(world),
+      Positioned(
+        left: 12,
+        right: 12,
+        top: 120,
+        bottom: 100,
+        child: lvt.LivePanelFrame(
+          world: world,
+          icon: icon,
+          title: title,
+          onClose: () {},
+          child: child,
+        ),
+      ),
+    ],
+  );
 }

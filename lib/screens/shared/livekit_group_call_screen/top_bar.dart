@@ -42,11 +42,6 @@ class _BlinkingDotState extends State<_BlinkingDot>
       );
 }
 
-class _SpatialNotifier extends ValueNotifier<bool> {
-  _SpatialNotifier._() : super(AudioFeedbackService.instance.spatialEnabled);
-  static final instance = _SpatialNotifier._();
-}
-
 // ═══════════════════════════════════════════════════════════════════════════
 // TOP BAR
 // ═══════════════════════════════════════════════════════════════════════════
@@ -67,12 +62,17 @@ class _TopBar extends StatelessWidget {
   final VoidCallback onToggleCaptions;
   // 🎵 B10.1: Soundscape-Atmosphäre
   final bool soundscapeEnabled;
-  final VoidCallback onToggleSoundscape;
+  final Future<void> Function() onToggleSoundscape;
   // 🎵 B10.2: Heilfrequenz (Energie-Welt)
   final bool heilEnabled;
   final int heilHz;
-  final VoidCallback onToggleHeil;
-  final void Function(int hz) onSelectHeilHz;
+  final Future<void> Function() onToggleHeil;
+  final Future<void> Function(int hz) onSelectHeilHz;
+  // People, raised hands in order, volume per person.
+  final VoidCallback onPeople;
+  // Shared tools of this world: 'board' (Materie), 'check' (Vorhang),
+  // 'read' (Ursprung). Null in worlds without one.
+  final void Function(String tool) onTool;
   // 🎛️ Konsolidiertes Optionen-Sheet — Service + Co-Watch nötig für sekundäre Aktionen
   final LiveKitCallService service;
   final VoidCallback onCoWatch;
@@ -97,6 +97,8 @@ class _TopBar extends StatelessWidget {
     required this.onSelectHeilHz,
     required this.service,
     required this.onCoWatch,
+    required this.onPeople,
+    required this.onTool,
   });
 
   static String _formatDuration(int s) {
@@ -198,6 +200,21 @@ class _TopBar extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         // ── Teilen ────────────────────────────────────────
+                        // ── Gemeinsam (per world) ─────────────────────────
+                        if (_worldTool() != null) ...[
+                          const _MoreSectionHeader('Gemeinsam'),
+                          _MoreOptionTile(
+                            icon: _worldTool()!.$2,
+                            title: _worldTool()!.$3,
+                            subtitle: _worldTool()!.$4,
+                            active: false,
+                            accent: accent,
+                            onTap: () {
+                              Navigator.pop(ctx);
+                              onTool(_worldTool()!.$1);
+                            },
+                          ),
+                        ],
                         const _MoreSectionHeader('Teilen'),
                         // Einladen (Live-Call-Invite: Push + Link)
                         _MoreOptionTile(
@@ -215,6 +232,19 @@ class _TopBar extends StatelessWidget {
                               fromName: service.localDisplayName ?? 'Jemand',
                               accent: accent,
                             );
+                          },
+                        ),
+                        // People and raised hands
+                        _MoreOptionTile(
+                          icon: Icons.people_rounded,
+                          title: 'Leute und Handzeichen',
+                          subtitle:
+                              'Reihenfolge, Lautstärke je Person, Leitung',
+                          active: false,
+                          accent: accent,
+                          onTap: () {
+                            Navigator.pop(ctx);
+                            onPeople();
                           },
                         ),
                         // Reaktion senden
@@ -353,76 +383,23 @@ class _TopBar extends StatelessWidget {
                             onToggleAudioOnly();
                           },
                         ),
-                        // ── Audio ─────────────────────────────────────────
-                        const _MoreSectionHeader('Ton und Hintergrund'),
-                        // Atmosphäre (Hintergrund-Sound)
+                        // ── Klang ─────────────────────────────────────────
+                        // One entry: background sound and, in Energie, the
+                        // healing frequency. Who speaks is always highlighted;
+                        // every world has its own fixed background picture.
+                        const _MoreSectionHeader('Klang'),
                         _MoreOptionTile(
-                          icon: soundscapeEnabled
+                          icon: soundscapeEnabled || heilEnabled
                               ? Icons.graphic_eq_rounded
                               : Icons.music_note_rounded,
-                          title: 'Hintergrundklang',
-                          subtitle: soundscapeEnabled
-                              ? 'Läuft. Tippen zum Ausschalten.'
-                              : 'Ruhiges Geräusch im Hintergrund',
-                          active: soundscapeEnabled,
+                          title: 'Klang',
+                          subtitle: _klangLabel(),
+                          active: soundscapeEnabled || heilEnabled,
                           accent: accent,
                           onTap: () {
                             Navigator.pop(ctx);
-                            onToggleSoundscape();
+                            _showKlangSheet(context);
                           },
-                        ),
-                        // Heilfrequenz (nur Energie-Welt)
-                        if (world == 'energie')
-                          _MoreOptionTile(
-                            icon: Icons.self_improvement_rounded,
-                            title: heilEnabled
-                                ? 'Heilfrequenz: $heilHz Hz'
-                                : 'Heilfrequenz',
-                            subtitle: heilEnabled
-                                ? 'Frequenz läuft — Tippen zum Wechseln oder Stoppen'
-                                : 'Solfeggio-Frequenzen (174–963 Hz) zur Stimmung',
-                            active: heilEnabled,
-                            accent: accent,
-                            onTap: () {
-                              Navigator.pop(ctx);
-                              _showHeilfrequenzPicker(context);
-                            },
-                          ),
-                        // 🎨 B10.6: Raumstimmung
-                        Builder(builder: (ctx2) {
-                          final theme =
-                              AudioFeedbackService.instance.currentTheme;
-                          return _MoreOptionTile(
-                            icon: theme.icon,
-                            title: 'Hintergrund: ${theme.label}',
-                            subtitle: 'Hintergrund wählen',
-                            active: theme != RoomTheme.standard,
-                            accent: accent,
-                            onTap: () {
-                              Navigator.pop(ctx);
-                              _showRaumstimmungPicker(context);
-                            },
-                          );
-                        }),
-                        // 🔊 B10.8: Spatial Audio (Sprecher-Ducking)
-                        ValueListenableBuilder<bool>(
-                          valueListenable: _SpatialNotifier.instance,
-                          builder: (_, spatialOn, __) => _MoreOptionTile(
-                            icon: spatialOn
-                                ? Icons.surround_sound_rounded
-                                : Icons.surround_sound_outlined,
-                            title: 'Wer spricht, wird hervorgehoben',
-                            subtitle:
-                                spatialOn ? 'Eingeschaltet' : 'Ausgeschaltet',
-                            active: spatialOn,
-                            accent: accent,
-                            onTap: () {
-                              Navigator.pop(ctx);
-                              AudioFeedbackService.instance.toggleSpatial();
-                              _SpatialNotifier.instance.value =
-                                  AudioFeedbackService.instance.spatialEnabled;
-                            },
-                          ),
                         ),
                       ],
                     ),
@@ -437,278 +414,216 @@ class _TopBar extends StatelessWidget {
     );
   }
 
-  void _showRaumstimmungPicker(BuildContext context) {
-    final accent = WbDesign.accent(world);
-    final themes =
-        RoomTheme.values.where((th) => th.availableFor(world)).toList();
-
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setModalState) => ClipRRect(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-            child: Container(
-              decoration: WBBoxDecoration(
-                color: WbDesign.surface(world).withValues(alpha: 0.96),
-                borderRadius:
-                    const BorderRadius.vertical(top: Radius.circular(20)),
-                border: Border(
-                  top: BorderSide(
-                      color: accent.withValues(alpha: 0.25), width: 1),
-                ),
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const SizedBox(height: 12),
-                  Container(
-                    width: 40,
-                    height: 4,
-                    decoration: WBBoxDecoration(
-                      color: WbDesign.textTertiary.withValues(alpha: 0.4),
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Row(
-                      children: [
-                        Icon(Icons.palette_outlined, color: accent, size: 20),
-                        const SizedBox(width: 10),
-                        Text(
-                          'Hintergrund wählen',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  ...themes.map((theme) {
-                    final isCurrent =
-                        AudioFeedbackService.instance.currentTheme == theme;
-                    return InkWell(
-                      onTap: () {
-                        AudioFeedbackService.instance.setTheme(theme);
-                        setModalState(() {});
-                        Navigator.pop(ctx);
-                      },
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        margin: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 3),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 12),
-                        decoration: WBBoxDecoration(
-                          color: isCurrent
-                              ? accent.withValues(alpha: 0.18)
-                              : Colors.transparent,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: isCurrent
-                                ? accent.withValues(alpha: 0.40)
-                                : Colors.transparent,
-                          ),
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 40,
-                              height: 40,
-                              decoration: WBBoxDecoration(
-                                color: isCurrent
-                                    ? accent.withValues(alpha: 0.20)
-                                    : Colors.white.withValues(alpha: 0.07),
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Icon(theme.icon,
-                                  color: isCurrent
-                                      ? accent
-                                      : WbDesign.textTertiary,
-                                  size: 20),
-                            ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    theme.label,
-                                    style: TextStyle(
-                                      color: isCurrent ? accent : Colors.white,
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    theme.description,
-                                    style: TextStyle(
-                                      color: WbDesign.textSecondary,
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            if (isCurrent)
-                              Icon(Icons.check_circle_rounded,
-                                  color: accent, size: 18),
-                          ],
-                        ),
-                      ),
-                    );
-                  }),
-                  SizedBox(height: MediaQuery.of(ctx).padding.bottom + 16),
-                ],
-              ),
-            ),
+  /// (tool, icon, title, subtitle) of the shared tool of this world.
+  (String, IconData, String, String)? _worldTool() => switch (world) {
+        'materie' => (
+            'board',
+            Icons.how_to_vote_outlined,
+            'Recherche-Tafel und Abstimmung',
+            'Quellen mit Beleg-Stärke teilen, kurz abstimmen'
           ),
-        ),
-      ),
-    );
+        'vorhang' => (
+            'check',
+            Icons.shield_outlined,
+            'Gemeinsam prüfen',
+            'Einen Text auf Druckmittel prüfen, alle sehen das Ergebnis'
+          ),
+        'ursprung' => (
+            'read',
+            Icons.menu_book_rounded,
+            'Gemeinsam lesen',
+            'Einer liest vor, alle sehen dieselbe Stelle'
+          ),
+        _ => null,
+      };
+
+  String _klangLabel() {
+    final parts = [
+      if (soundscapeEnabled) 'Hintergrundklang',
+      if (heilEnabled) 'Heil-Frequenz $heilHz Hz',
+    ];
+    if (parts.isNotEmpty) return '${parts.join(' und ')} läuft';
+    return world == 'energie'
+        ? 'Hintergrundklang oder Heil-Frequenz'
+        : 'Ruhiges Geräusch im Hintergrund';
   }
 
-  void _showHeilfrequenzPicker(BuildContext context) {
+  /// One sheet for all sound: background sound in every world, and in
+  /// Energie the healing frequency. Both can run, each can be switched off.
+  void _showKlangSheet(BuildContext context) {
     final accent = WbDesign.accent(world);
+    final sound = SoundscapeService.instance;
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: Colors.transparent,
-      builder: (ctx) => ClipRRect(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-          child: Container(
-            decoration: WBBoxDecoration(
-              color: WbDesign.surface(world).withValues(alpha: 0.95),
-              borderRadius:
-                  const BorderRadius.vertical(top: Radius.circular(20)),
-              border: Border(
-                top:
-                    BorderSide(color: accent.withValues(alpha: 0.25), width: 1),
-              ),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const SizedBox(height: 12),
-                Container(
-                  width: 40,
-                  height: 4,
-                  decoration: WBBoxDecoration(
-                    color: WbDesign.textTertiary.withValues(alpha: 0.4),
-                    borderRadius: BorderRadius.circular(2),
+      isScrollControlled: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) {
+          final bgOn = sound.soundscapeEnabled;
+          final heilOn = sound.heilEnabled;
+          final hz = sound.heilHz;
+          return ClipRRect(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+              child: Container(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.of(context).size.height * 0.8,
+                ),
+                decoration: WBBoxDecoration(
+                  color: WbDesign.surface(world).withValues(alpha: 0.96),
+                  borderRadius:
+                      const BorderRadius.vertical(top: Radius.circular(20)),
+                  border: Border(
+                    top: BorderSide(
+                        color: accent.withValues(alpha: 0.25), width: 1),
                   ),
                 ),
-                const SizedBox(height: 16),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Row(
-                    children: [
-                      Icon(Icons.self_improvement_rounded,
-                          color: accent, size: 20),
-                      const SizedBox(width: 10),
-                      Text(
-                        'Heilfrequenz wählen',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const SizedBox(height: 12),
+                    Container(
+                      width: 40,
+                      height: 4,
+                      decoration: WBBoxDecoration(
+                        color: WbDesign.textTertiary.withValues(alpha: 0.4),
+                        borderRadius: BorderRadius.circular(2),
                       ),
-                      const Spacer(),
-                      if (heilEnabled)
-                        TextButton(
-                          onPressed: () {
-                            Navigator.pop(ctx);
-                            onToggleHeil();
-                          },
-                          child: Text('Aus',
-                              style: TextStyle(
-                                  color: WbDesign.textTertiary, fontSize: 14)),
-                        ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 8),
-                SizedBox(
-                  height: 300,
-                  child: ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    itemCount: kHeilfrequenzen.length,
-                    itemBuilder: (_, i) {
-                      final entry = kHeilfrequenzen[i];
-                      final isSelected = heilEnabled && entry.hz == heilHz;
-                      return InkWell(
-                        onTap: () {
-                          Navigator.pop(ctx);
-                          onSelectHeilHz(entry.hz);
-                        },
-                        borderRadius: BorderRadius.circular(12),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          margin: const EdgeInsets.symmetric(vertical: 3),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 12),
-                          decoration: WBBoxDecoration(
-                            color: isSelected
-                                ? accent.withValues(alpha: 0.18)
-                                : Colors.transparent,
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: isSelected
-                                  ? accent.withValues(alpha: 0.40)
-                                  : WbDesign.borderMedium
-                                      .withValues(alpha: 0.0),
-                              width: isSelected ? 1 : 0,
+                    ),
+                    const SizedBox(height: 16),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Row(
+                        children: [
+                          Icon(Icons.graphic_eq_rounded,
+                              color: accent, size: 20),
+                          const SizedBox(width: 10),
+                          const Text(
+                            'Klang',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 52,
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  entry.label,
-                                  style: TextStyle(
-                                    color: isSelected ? accent : Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 14,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Text(
-                                  entry.description,
-                                  style: TextStyle(
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Flexible(
+                      child: ListView(
+                        shrinkWrap: true,
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        children: [
+                          SwitchListTile(
+                            value: bgOn,
+                            activeColor: accent,
+                            title: const Text('Hintergrundklang',
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w600)),
+                            subtitle: Text(
+                                'Ruhiges Geräusch, passend zur Welt. '
+                                'Nur du hörst es.',
+                                style: TextStyle(
                                     color: WbDesign.textSecondary,
-                                    fontSize: 14,
+                                    fontSize: 14)),
+                            onChanged: (_) async {
+                              await onToggleSoundscape();
+                              setSheet(() {});
+                            },
+                          ),
+                          if (world == 'energie') ...[
+                            const SizedBox(height: 8),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    heilOn
+                                        ? 'Heil-Frequenz: $hz Hz'
+                                        : 'Heil-Frequenz',
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                                if (heilOn)
+                                  TextButton(
+                                    onPressed: () async {
+                                      await onToggleHeil();
+                                      setSheet(() {});
+                                    },
+                                    child: Text('Aus',
+                                        style: TextStyle(
+                                            color: WbDesign.textTertiary,
+                                            fontSize: 14)),
+                                  ),
+                              ],
+                            ),
+                            for (final entry in kHeilfrequenzen)
+                              InkWell(
+                                onTap: () async {
+                                  await onSelectHeilHz(entry.hz);
+                                  setSheet(() {});
+                                },
+                                borderRadius: BorderRadius.circular(12),
+                                child: Container(
+                                  margin:
+                                      const EdgeInsets.symmetric(vertical: 3),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 16, vertical: 12),
+                                  decoration: WBBoxDecoration(
+                                    color: heilOn && entry.hz == hz
+                                        ? accent.withValues(alpha: 0.18)
+                                        : Colors.transparent,
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      SizedBox(
+                                        width: 60,
+                                        child: Text(
+                                          entry.label,
+                                          style: TextStyle(
+                                            color: heilOn && entry.hz == hz
+                                                ? accent
+                                                : Colors.white,
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 14,
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Expanded(
+                                        child: Text(
+                                          entry.description,
+                                          style: TextStyle(
+                                            color: WbDesign.textSecondary,
+                                            fontSize: 14,
+                                          ),
+                                        ),
+                                      ),
+                                      if (heilOn && entry.hz == hz)
+                                        Icon(Icons.volume_up_rounded,
+                                            color: accent, size: 16),
+                                    ],
                                   ),
                                 ),
                               ),
-                              if (isSelected)
-                                Icon(Icons.volume_up_rounded,
-                                    color: accent, size: 16),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: MediaQuery.of(ctx).padding.bottom + 12),
+                  ],
                 ),
-                SizedBox(height: MediaQuery.of(ctx).padding.bottom + 12),
-              ],
+              ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
@@ -921,33 +836,36 @@ class _TopBar extends StatelessWidget {
                   );
                 },
               ),
-              // Teilnehmer-Badge
+              // Teilnehmer-Badge: opens people and raised hands.
               if (participantCount > 0)
-                Container(
-                  margin: const EdgeInsets.only(right: 4),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
-                  decoration: WBBoxDecoration(
-                    color: accent.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(WbDesign.radiusPill),
-                    border: Border.all(color: accent.withValues(alpha: 0.25)),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.people_rounded, size: 13, color: accent),
-                      const SizedBox(width: 4),
-                      Text(
-                        '$participantCount',
-                        style: TextStyle(
-                          color: accent,
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
+                GestureDetector(
+                  onTap: onPeople,
+                  child: Container(
+                    margin: const EdgeInsets.only(right: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5,
+                    ),
+                    decoration: WBBoxDecoration(
+                      color: accent.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(WbDesign.radiusPill),
+                      border: Border.all(color: accent.withValues(alpha: 0.25)),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.people_rounded, size: 13, color: accent),
+                        const SizedBox(width: 4),
+                        Text(
+                          '$participantCount',
+                          style: TextStyle(
+                            color: accent,
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               // ⋮ Alle sekundären Optionen (Ansicht, Hand, Bildschirm, Aufnahme,

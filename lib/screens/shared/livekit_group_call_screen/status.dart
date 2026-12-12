@@ -394,106 +394,119 @@ void _showParticipantSheet(
     shape: const WBSlabShape(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
-    builder: (_) => Padding(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 36,
-            height: 4,
-            decoration: WBBoxDecoration(
-              color: Colors.white.withValues(alpha: 0.3),
-              borderRadius: BorderRadius.circular(2),
+    isScrollControlled: true,
+    builder: (_) => SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 36,
+              height: 4,
+              decoration: WBBoxDecoration(
+                color: Colors.white.withValues(alpha: 0.3),
+                borderRadius: BorderRadius.circular(2),
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-          Padding(
-            padding: const EdgeInsets.only(top: 8, bottom: 4),
-            child: Text(name,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                )),
-          ),
-          const SizedBox(height: 8),
-          if (onSpotlight != null)
-            ListTile(
-              leading: CircleAvatar(
-                backgroundColor: accent.withValues(alpha: 0.15),
-                child: Icon(Icons.push_pin_rounded, color: accent),
-              ),
-              title: const Text(
-                'Für alle pinnen',
-                style:
-                    TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-              ),
-              subtitle: Text(
-                'Wird für alle Teilnehmer hervorgehoben',
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.55)),
-              ),
-              onTap: () {
-                Navigator.pop(context);
-                onSpotlight(identity);
-              },
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 4),
+              child: Text(name,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  )),
             ),
-          if (isModerator && roomName != null && roomName.isNotEmpty) ...[
-            const Divider(color: Colors.white12, height: 1),
-            ListTile(
-              leading: const CircleAvatar(
-                backgroundColor: Color(0x33FF8A00),
-                child: Icon(Icons.mic_off_rounded, color: Color(0xFFFF8A00)),
-              ),
-              title: const Text(
-                'Mikrofon stummschalten',
-                style:
-                    TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-              ),
-              subtitle: Text(
-                'Das Mikrofon wird für alle ausgeschaltet',
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.55)),
-              ),
-              onTap: () => runModeration(
-                  LiveKitModerationAction.mute, 'Stummgeschaltet'),
+            const SizedBox(height: 8),
+            // Volume of this voice, only on this phone.
+            _VolumeRow(identity: identity, accent: accent),
+            // Leading actions, checked again by the worker.
+            _LeadActions(
+              name: name,
+              identity: identity,
+              // Admins and moderators keep their own buttons below.
+              withModeration:
+                  !(isModerator && roomName != null && roomName.isNotEmpty),
             ),
-            ListTile(
-              leading: const CircleAvatar(
-                backgroundColor: Color(0x3300C896),
-                child: Icon(Icons.mic_rounded, color: Color(0xFF00C896)),
+            if (onSpotlight != null)
+              ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: accent.withValues(alpha: 0.15),
+                  child: Icon(Icons.push_pin_rounded, color: accent),
+                ),
+                title: const Text(
+                  'Für alle pinnen',
+                  style: TextStyle(
+                      color: Colors.white, fontWeight: FontWeight.bold),
+                ),
+                subtitle: Text(
+                  'Wird für alle Teilnehmer hervorgehoben',
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.55)),
+                ),
+                onTap: () {
+                  Navigator.pop(context);
+                  onSpotlight(identity);
+                },
               ),
-              title: const Text(
-                'Stummschaltung aufheben',
-                style:
-                    TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            if (isModerator && roomName != null && roomName.isNotEmpty) ...[
+              const Divider(color: Colors.white12, height: 1),
+              ListTile(
+                leading: const CircleAvatar(
+                  backgroundColor: Color(0x33FF8A00),
+                  child: Icon(Icons.mic_off_rounded, color: Color(0xFFFF8A00)),
+                ),
+                title: const Text(
+                  'Mikrofon stummschalten',
+                  style: TextStyle(
+                      color: Colors.white, fontWeight: FontWeight.bold),
+                ),
+                subtitle: Text(
+                  'Das Mikrofon wird für alle ausgeschaltet',
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.55)),
+                ),
+                onTap: () => runModeration(
+                    LiveKitModerationAction.mute, 'Stummgeschaltet'),
               ),
-              subtitle: Text(
-                'User muss ggf. selbst wieder publishen',
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.55)),
+              ListTile(
+                leading: const CircleAvatar(
+                  backgroundColor: Color(0x3300C896),
+                  child: Icon(Icons.mic_rounded, color: Color(0xFF00C896)),
+                ),
+                title: const Text(
+                  'Stummschaltung aufheben',
+                  style: TextStyle(
+                      color: Colors.white, fontWeight: FontWeight.bold),
+                ),
+                subtitle: Text(
+                  'User muss ggf. selbst wieder publishen',
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.55)),
+                ),
+                onTap: () =>
+                    runModeration(LiveKitModerationAction.unmute, 'Aufgehoben'),
               ),
-              onTap: () =>
-                  runModeration(LiveKitModerationAction.unmute, 'Aufgehoben'),
-            ),
-            ListTile(
-              leading: const CircleAvatar(
-                backgroundColor: Color(0x33E53935),
-                child:
-                    Icon(Icons.person_remove_rounded, color: Color(0xFFE53935)),
+              ListTile(
+                leading: const CircleAvatar(
+                  backgroundColor: Color(0x33E53935),
+                  child: Icon(Icons.person_remove_rounded,
+                      color: Color(0xFFE53935)),
+                ),
+                title: const Text(
+                  'Aus Raum entfernen',
+                  style: TextStyle(
+                      color: Color(0xFFE53935), fontWeight: FontWeight.bold),
+                ),
+                subtitle: Text(
+                  'Die Person verlässt das Gespräch',
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.55)),
+                ),
+                onTap: () =>
+                    runModeration(LiveKitModerationAction.kick, 'Entfernt'),
               ),
-              title: const Text(
-                'Aus Raum entfernen',
-                style: TextStyle(
-                    color: Color(0xFFE53935), fontWeight: FontWeight.bold),
-              ),
-              subtitle: Text(
-                'Die Person verlässt das Gespräch',
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.55)),
-              ),
-              onTap: () =>
-                  runModeration(LiveKitModerationAction.kick, 'Entfernt'),
-            ),
+            ],
           ],
-        ],
+        ),
       ),
     ),
   );
@@ -647,10 +660,8 @@ class _SpeakerView extends StatelessWidget {
                     avatar = remoteAvatarUrl(id);
                     video = remoteVideoTracks[id];
                   }
-                  final spotlight = (!isLocal &&
-                          id.isNotEmpty &&
-                          (onSpotlight != null ||
-                              (isModerator && roomName != null)))
+                  // Everyone may open it: volume per person is for all.
+                  final spotlight = (!isLocal && id.isNotEmpty)
                       ? () => _showParticipantSheet(
                             context,
                             name: name,
@@ -688,6 +699,108 @@ class _SpeakerView extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Slider for how loud one person sounds on this phone (0 to 200 %).
+class _VolumeRow extends ConsumerWidget {
+  const _VolumeRow({required this.identity, required this.accent});
+
+  final String identity;
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final svc = ref.watch(livekitCallProvider);
+    final v = svc.remoteVolumeOf(identity);
+    return Row(
+      children: [
+        Icon(v <= 0 ? Icons.volume_off_rounded : Icons.volume_up_rounded,
+            color: Colors.white70, size: 20),
+        Expanded(
+          child: Slider(
+            value: v.clamp(0.0, 2.0).toDouble(),
+            max: 2,
+            divisions: 8,
+            activeColor: accent,
+            label: '${(v * 100).round()} %',
+            semanticFormatterCallback: (x) =>
+                'Lautstärke ${(x * 100).round()} Prozent',
+            onChanged: (x) => svc.setRemoteVolume(identity, x),
+          ),
+        ),
+        SizedBox(
+          width: 52,
+          child: Text('${(v * 100).round()} %',
+              textAlign: TextAlign.right,
+              style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.7), fontSize: 13)),
+        ),
+      ],
+    );
+  }
+}
+
+/// "Your turn", mute, remove and report for whoever leads the live.
+class _LeadActions extends StatelessWidget {
+  const _LeadActions({
+    required this.name,
+    required this.identity,
+    required this.withModeration,
+  });
+
+  final String name;
+  final String identity;
+  final bool withModeration;
+
+  @override
+  Widget build(BuildContext context) {
+    final tools = LiveToolsService.instance;
+    if (!tools.canLead) return const SizedBox.shrink();
+    const gold = Color(0xFFC9A84C);
+    Future<void> run(LeadAction a, String done) async {
+      final messenger = ScaffoldMessenger.of(context);
+      var reason = '';
+      if (a == LeadAction.kick || a == LeadAction.report) {
+        final r = await showLeadConfirm(context, name, a);
+        if (r == null) return;
+        reason = r;
+      }
+      if (context.mounted) Navigator.pop(context);
+      final err = await tools.lead(a, identity, reason: reason);
+      messenger.showSnackBar(SnackBar(
+        content: Text(err ?? done),
+        behavior: SnackBarBehavior.floating,
+      ));
+    }
+
+    Widget tile(IconData icon, String title, VoidCallback onTap) => ListTile(
+          dense: true,
+          leading: Icon(icon, color: gold),
+          title: Text(title,
+              style: const TextStyle(color: Colors.white, fontSize: 15)),
+          onTap: onTap,
+        );
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Divider(color: Colors.white12, height: 1),
+        tile(Icons.record_voice_over_rounded, 'Du bist dran',
+            () => run(LeadAction.turn, '$name ist jetzt dran.')),
+        if (withModeration) ...[
+          tile(Icons.mic_off_rounded, 'Stummschalten',
+              () => run(LeadAction.mute, '$name ist stummgeschaltet.')),
+          tile(Icons.mic_rounded, 'Stummschaltung aufheben',
+              () => run(LeadAction.unmute, '$name darf wieder sprechen.')),
+          tile(Icons.person_remove_rounded, 'Aus dem Live entfernen',
+              () => run(LeadAction.kick, '$name wurde entfernt.')),
+        ],
+        tile(Icons.flag_outlined, 'Melden',
+            () => run(LeadAction.report, 'Danke, die Meldung ist angekommen.')),
+        const Divider(color: Colors.white12, height: 1),
+      ],
     );
   }
 }

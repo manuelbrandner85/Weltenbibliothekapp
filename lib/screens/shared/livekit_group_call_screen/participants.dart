@@ -129,9 +129,8 @@ class _ParticipantGrid extends StatelessWidget {
           : (i - 1 < identitiesSorted.length ? identitiesSorted[i - 1] : '');
       final name = allNames[i];
       // 🔦 B11: Long-Press nur für Remote-Teilnehmer (lokaler pinnt sich nicht selbst)
-      final spotlight = (!isLocal &&
-              id.isNotEmpty &&
-              (onSpotlight != null || (isModerator && roomName != null)))
+      // Everyone may open it: volume per person is for all.
+      final spotlight = (!isLocal && id.isNotEmpty)
           ? () => _showParticipantSheet(
                 context,
                 name: name,

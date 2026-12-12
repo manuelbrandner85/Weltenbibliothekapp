@@ -5,8 +5,8 @@
 ///
 /// **Token-Flow:**
 ///   1. Client holt Supabase-Access-Token aus aktueller Session
-///   2. POST /functions/v1/livekit-token mit { roomName, displayName }
-///   3. Supabase Edge Function antwortet mit { token, url }
+///   2. POST ${workerUrl}/api/livekit/token mit { roomName, displayName }
+///   3. Der Worker antwortet mit { token, url } (kurzlebig, die App erneuert)
 ///   4. Room.connect(url, token) → live
 ///
 /// **Track-Flow** (Phase 2):
@@ -39,6 +39,8 @@ import '../widgets/live/wb_call_avatar.dart';
 import 'voice_session_service.dart';
 import 'live_audio_state.dart';
 import 'live_foreground.dart';
+import 'live_tools.dart';
+import 'live_tools_service.dart';
 
 /// Verbindungs-Phasen — granular damit die UI passende Indicator zeigen kann.
 enum LiveKitConnectionState {
@@ -111,6 +113,28 @@ class LiveKitCallService extends ChangeNotifier {
   final ValueNotifier<int> durationNotifier = ValueNotifier<int>(0);
   final ValueNotifier<Set<String>> speakersNotifier =
       ValueNotifier<Set<String>>(const <String>{});
+
+  /// Current LiveKit token. The worker reads it to know who leads.
+  String _currentToken = '';
+  String get currentToken => _currentToken;
+
+  // Connection watch: weak for a while -> sound only, with a way back.
+  final NetWatch _netWatch = NetWatch();
+  bool _autoAudioOnly = false;
+  bool _netRecovered = false;
+
+  /// This phone's connection is weak right now.
+  bool get netWeak => _netWatch.grade == NetGrade.weak;
+
+  /// Sound only was switched on because of the connection.
+  bool get autoAudioOnly => _autoAudioOnly;
+
+  /// The connection is good again since a while (offer the picture back).
+  bool get netRecovered => _netRecovered;
+
+  /// Removed from the room by the leader (no automatic return).
+  bool _removedByLeader = false;
+  bool get removedByLeader => _removedByLeader;
 
   /// Letzte Connect-Parameter — gebraucht für Token-Refresh + Reconnect.
   String? _activeWorld;
@@ -520,6 +544,8 @@ class LiveKitCallService extends ChangeNotifier {
       if (token == null || token.isEmpty) {
         throw Exception('Server lieferte kein gültiges Token.');
       }
+      _currentToken = token;
+      _removedByLeader = false;
       if (livekitUrl.isEmpty) {
         throw Exception('Keine LiveKit-Server-URL verfügbar.');
       }
@@ -735,6 +761,12 @@ class LiveKitCallService extends ChangeNotifier {
         );
         // 🔊 B10.8: AudioFeedback-Service anhängen (Spatial Ducking)
         AudioFeedbackService.instance.attachRoom(room);
+        // Hand queue, board, votes, checking and reading together.
+        LiveToolsService.instance.attachRoom(
+          room,
+          lp2.identity,
+          token: () => _currentToken,
+        );
       }
 
       // 🔁 Bundle 3.1: Token-Refresh-Loop starten — verhindert Auth-Verlust
@@ -790,6 +822,11 @@ class LiveKitCallService extends ChangeNotifier {
       }
       _stopDurationTimer();
       final reasonStr = event.reason?.toString() ?? '';
+      // Removed by the leader: say so, and do not come back on our own.
+      if (reasonStr.contains('participantRemoved')) {
+        _removedByLeader = true;
+        _errorMessage = 'Die Leitung hat dich aus diesem Live entfernt.';
+      }
       if (_connectionState == LiveKitConnectionState.connecting ||
           _connectionState == LiveKitConnectionState.reconnecting) {
         if (reasonStr.contains('iceFailure') ||
@@ -810,6 +847,8 @@ class LiveKitCallService extends ChangeNotifier {
           !reasonStr.contains('duplicateIdentity') &&
           !reasonStr.contains('rejected') &&
           !reasonStr.contains('clientInitiated') &&
+          !reasonStr.contains('participantRemoved') &&
+          !reasonStr.contains('roomDeleted') &&
           _roomName != null;
       if (shouldRetry) {
         _scheduleAutoReconnect();
@@ -820,6 +859,7 @@ class LiveKitCallService extends ChangeNotifier {
         debugPrint('👤 LiveKit: participant joined — '
             '${event.participant.identity} (${event.participant.name})');
       }
+      LiveToolsService.instance.onParticipantJoined(event.participant.identity);
       notifyListeners();
     });
     listener.on<ParticipantDisconnectedEvent>((event) {
@@ -827,6 +867,7 @@ class LiveKitCallService extends ChangeNotifier {
         debugPrint(
             '👤 LiveKit: participant left — ${event.participant.identity}');
       }
+      LiveToolsService.instance.onParticipantLeft(event.participant.identity);
       notifyListeners();
     });
     // Track-Events damit UI auf Cam-On/Off + Audio reagiert
@@ -834,6 +875,15 @@ class LiveKitCallService extends ChangeNotifier {
       if (kDebugMode) {
         debugPrint('🎵 LiveKit: subscribed track '
             '${event.publication.kind} from ${event.participant.identity}');
+      }
+      // Sound only: do not receive new pictures either.
+      if (_audioOnlyMode && event.track is VideoTrack) {
+        _pauseVideo(event.publication, true);
+      }
+      // Keep the volume the listener chose for this person.
+      final v = _remoteVolumes[event.participant.identity];
+      if (v != null && event.track is RemoteAudioTrack) {
+        _applyTrackVolume(event.track as RemoteAudioTrack, v);
       }
       notifyListeners();
     });
@@ -932,6 +982,11 @@ class LiveKitCallService extends ChangeNotifier {
           CoWatchService.instance.handleIncomingData(data, event.participant);
           return;
         }
+        // Hand queue, board, votes, checking and reading together.
+        if (type == liveToolType) {
+          LiveToolsService.instance.handleIncomingData(data, event.participant);
+          return;
+        }
         // 💬 In-Call-Chat-Event
         if (type == 'incall_chat') {
           InCallChatService.instance
@@ -954,6 +1009,32 @@ class LiveKitCallService extends ChangeNotifier {
       } catch (e) {
         if (kDebugMode) debugPrint('⚠️ [LiveKit] Chat-Nachricht-Parse: $e');
       }
+    });
+
+    // "Your turn" lives in the room metadata, which only the server writes.
+    listener.on<RoomMetadataChangedEvent>((event) {
+      final tools = LiveToolsService.instance;
+      tools.onRoomMetadata(event.metadata);
+      final me = _room?.localParticipant?.identity;
+      if (me != null && tools.turn == me && _handRaised) {
+        toggleHandRaised();
+      }
+      notifyListeners();
+    });
+    // Own connection grade: shown in the room, weak for long -> sound only.
+    listener.on<ParticipantConnectionQualityUpdatedEvent>((event) {
+      final me = _room?.localParticipant?.identity;
+      if (me != null && event.participant.identity == me) {
+        final q = event.connectionQuality;
+        final grade = (q == ConnectionQuality.poor ||
+                q == ConnectionQuality.lost)
+            ? NetGrade.weak
+            : (q == ConnectionQuality.good || q == ConnectionQuality.excellent)
+                ? NetGrade.good
+                : NetGrade.unknown;
+        _netWatch.update(grade, DateTime.now());
+      }
+      notifyListeners();
     });
 
     // Hand-Heben-Sync: andere User ändern Attribute → UI muss neu zeichnen.
@@ -1041,6 +1122,7 @@ class LiveKitCallService extends ChangeNotifier {
     CoWatchService.instance.detachRoom();
     // 💬 In-Call-Chat vom Raum trennen
     InCallChatService.instance.detachRoom();
+    LiveToolsService.instance.detachRoom();
     // 🔊 B10.8: AudioFeedback-Service trennen
     AudioFeedbackService.instance.detachRoom();
     // 🎤 Voice-Session beenden (Live-Banner + Push)
@@ -1074,6 +1156,11 @@ class LiveKitCallService extends ChangeNotifier {
     _screenShareEnabled = false;
     _handRaised = false;
     _audioOnlyMode = false; // Reset für nächsten Join
+    _autoAudioOnly = false;
+    _netRecovered = false;
+    _netWatch.reset();
+    _netWatch.update(NetGrade.unknown, DateTime.now());
+    _currentToken = '';
     _cameraIndex = 0; // 🔄 Bundle 3.4: Index für nächsten Join resetten
     _activeSpeakers = {};
     speakersNotifier.value = const <String>{};
@@ -1092,10 +1179,16 @@ class LiveKitCallService extends ChangeNotifier {
   Future<void> toggleAudioOnlyMode() async {
     final target = !_audioOnlyMode;
     _audioOnlyMode = target;
+    // A choice of the person ends the automatic switch.
+    _autoAudioOnly = false;
+    _netRecovered = false;
+    _netWatch.reset();
     if (target && _cameraEnabled) {
       // Wenn Kamera aktiv ist beim Aktivieren von Audio-Only → ausschalten
       await toggleCamera();
     }
+    // Sound only also stops receiving pictures: that is what saves data.
+    _setRemoteVideoPaused(target);
     notifyListeners();
     if (kDebugMode) {
       debugPrint('🎧 Audio-Only-Modus: ${target ? "AN" : "AUS"}');
@@ -1116,6 +1209,14 @@ class LiveKitCallService extends ChangeNotifier {
     _micToggleInFlight = true;
     final target = !_micEnabled;
     try {
+      // Listening only (muted by the leader, or a guest in a room with
+      // rules): say how to get the word instead of a technical error.
+      if (target && !lp.permissions.canPublish) {
+        _errorMessage = 'Du hörst gerade nur zu. Heb die Hand, dann kann '
+            'die Leitung dich sprechen lassen.';
+        notifyListeners();
+        return;
+      }
       if (target) {
         final status = await Permission.microphone.request();
         if (!status.isGranted) {
@@ -1446,6 +1547,8 @@ class LiveKitCallService extends ChangeNotifier {
       lp.setAttributes({
         ...lp.attributes,
         'handRaised': target ? 'true' : 'false',
+        // Order of the queue: when the hand went up.
+        'handAt': target ? '${DateTime.now().millisecondsSinceEpoch}' : '',
       });
       _handRaised = target;
       if (kDebugMode) {
@@ -1509,77 +1612,41 @@ class LiveKitCallService extends ChangeNotifier {
 
   bool isActiveSpeaker(String identity) => _activeSpeakers.contains(identity);
 
-  /// Lokal: pro Remote-Identity ein Multiplier 0.0..1.5 für Wiedergabe-Lautstärke.
-  /// Wert 0.0 = stumm, 1.0 = normal (default), 1.5 = lauter.
-  /// Wird NICHT gebroadcastet — rein lokal beim Hörer.
+  /// Volume per person, only on this phone (never sent anywhere).
+  /// 0.0 = silent, 1.0 = as it comes, 2.0 = twice as loud.
   final Map<String, double> _remoteVolumes = {};
+
+  static const double maxRemoteVolume = 2.0;
 
   double remoteVolumeOf(String identity) => _remoteVolumes[identity] ?? 1.0;
 
-  /// Setzt lokal die Wiedergabe-Lautstärke für einen Remote-User.
-  /// volume: 0.0 (stumm) bis 1.5 (laut), 1.0 = original.
-  ///
-  /// Implementierung in livekit_client 2.4:
-  /// - 0.0 → Audio-Track unsubscribe (User hört diesen Remote nicht mehr)
-  /// - > 0.0 → Audio-Track subscribe (default)
-  /// Volume-Slider zwischen 0..1.5 ist UI-State, echte stufenlose
-  /// Lautstärke-API ist in 2.4 nicht direkt exponiert.
+  /// Sets how loud [identity] sounds on this phone.
   Future<void> setRemoteVolume(String identity, double volume) async {
-    final v = volume.clamp(0.0, 1.5);
-    _remoteVolumes[identity] = v;
-    final r = _room;
-    if (r == null) {
-      notifyListeners();
-      return;
+    final v = volume.clamp(0.0, maxRemoteVolume).toDouble();
+    if (v == 1.0) {
+      _remoteVolumes.remove(identity);
+    } else {
+      _remoteVolumes[identity] = v;
     }
-    final p = r.remoteParticipants.values
+    final p = _room?.remoteParticipants.values
         .where((p) => p.identity == identity)
         .firstOrNull;
-    if (p == null) {
-      notifyListeners();
-      return;
-    }
-    for (final pub in p.audioTrackPublications) {
-      try {
-        // Bundle 7.1: API-defensiv — versuche zuerst die offizielle
-        // `subscribed`-Setter-API von livekit_client 2.x; fallback auf die
-        // dynamische unsubscribe()/subscribe()-Methode.
-        final wantSubscribed = v > 0.0;
-        if (pub.subscribed != wantSubscribed) {
-          var ok = false;
-          try {
-            // ignore: avoid_dynamic_calls
-            (pub as dynamic).subscribed = wantSubscribed;
-            ok = true;
-          } catch (e) {
-            if (kDebugMode)
-              debugPrint('livekit_call_service: silent catch -> $e');
-          } // ignore: dynamic API nicht verfügbar → Fallback
-          if (!ok) {
-            try {
-              if (wantSubscribed) {
-                // ignore: avoid_dynamic_calls
-                await (pub as dynamic).subscribe();
-              } else {
-                // ignore: avoid_dynamic_calls
-                await (pub as dynamic).unsubscribe();
-              }
-            } catch (e2) {
-              if (kDebugMode) {
-                debugPrint('⚠️ setRemoteVolume($identity, $v) — '
-                    'beide APIs fehlgeschlagen: $e2');
-              }
-            }
-          }
-        }
-      } catch (e) {
-        if (kDebugMode) {
-          debugPrint('⚠️ setRemoteVolume($identity, $v) failed: $e');
-        }
+    if (p != null) {
+      for (final pub in p.audioTrackPublications) {
+        final t = pub.track;
+        if (t != null) await _applyTrackVolume(t, v);
       }
     }
-    if (kDebugMode) debugPrint('🔊 Volume($identity) → $v');
     notifyListeners();
+  }
+
+  /// Gain of one received audio track through WebRTC.
+  Future<void> _applyTrackVolume(RemoteAudioTrack track, double v) async {
+    try {
+      await rtc.Helper.setVolume(v, track.mediaStreamTrack);
+    } catch (e) {
+      if (kDebugMode) debugPrint('⚠️ setVolume failed: $e');
+    }
   }
 
   /// Toggle: 0.0 ↔ 1.0
@@ -1644,7 +1711,67 @@ class LiveKitCallService extends ChangeNotifier {
       _callDurationSeconds++;
       // Nur den Duration-Notifier feuern → kein voller Screen-Rebuild mehr.
       durationNotifier.value = _callDurationSeconds;
+      _netTick();
     });
+  }
+
+  /// Once a second: weak for long enough -> sound only; good again -> offer
+  /// the picture back. Rebuilds only when something changes.
+  void _netTick() {
+    final now = DateTime.now();
+    // Already sound only by choice: nothing to switch, nothing to undo.
+    if (!_audioOnlyMode && _netWatch.shouldSwitch(now)) {
+      _netWatch.markSwitched();
+      _audioOnlyMode = true;
+      _autoAudioOnly = true;
+      _netRecovered = false;
+      if (_cameraEnabled) toggleCamera();
+      _setRemoteVideoPaused(true);
+      notifyListeners();
+      return;
+    }
+    final rec = _autoAudioOnly && _netWatch.recovered(now);
+    if (rec != _netRecovered) {
+      _netRecovered = rec;
+      notifyListeners();
+    }
+  }
+
+  /// Way back from the automatic sound only: picture allowed again.
+  Future<void> leaveAutoAudioOnly() async {
+    if (!_autoAudioOnly) return;
+    _autoAudioOnly = false;
+    _netRecovered = false;
+    _audioOnlyMode = false;
+    _netWatch.reset(now: DateTime.now());
+    _setRemoteVideoPaused(false);
+    notifyListeners();
+  }
+
+  /// Stops or resumes receiving the pictures of everybody else.
+  void _setRemoteVideoPaused(bool paused) {
+    final r = _room;
+    if (r == null) return;
+    for (final p in r.remoteParticipants.values) {
+      for (final pub in p.videoTrackPublications) {
+        _pauseVideo(pub, paused);
+      }
+    }
+  }
+
+  void _pauseVideo(RemoteTrackPublication pub, bool paused) {
+    final f = paused ? pub.disable() : pub.enable();
+    f.catchError((Object e) {
+      if (kDebugMode) debugPrint('⚠️ video pause failed: $e');
+    });
+  }
+
+  /// Keep sound only, hide the notice.
+  void keepAudioOnly() {
+    _autoAudioOnly = false;
+    _netRecovered = false;
+    _netWatch.reset(now: DateTime.now());
+    notifyListeners();
   }
 
   void _stopDurationTimer() {
@@ -1823,6 +1950,7 @@ class LiveKitCallService extends ChangeNotifier {
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final newToken = data['token'] as String?;
       if (newToken == null || newToken.isEmpty) return;
+      _currentToken = newToken;
 
       // Versuch: LiveKit-Client `Room.updateToken(...)` ist seit 2.x verfügbar
       // (in Pre-2.5 hieß es teilweise anders). Fallback: stilles Re-Schedule.
