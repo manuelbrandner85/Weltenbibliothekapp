@@ -11,6 +11,7 @@ import 'tools/koerpersprache_decoder_screen.dart';
 import 'tools/power_tools.dart';
 import 'vorhang_symbol_decoder_screen.dart';
 import 'see_through_screen.dart';
+import 'manipulation_detector_screen.dart';
 import 'unseen/unseen_screen.dart';
 import '../shared/lehre_screens.dart';
 
@@ -48,6 +49,13 @@ class VorhangHomeTab extends StatelessWidget {
                   const LehreBibliothekScreen(world: WBWorld.vorhang),
             ),
           ),
+        ),
+        WBWay(
+          photo: wbToolPhoto('vorhang_detektor'),
+          icon: Icons.manage_search_rounded,
+          label: 'Manipulations-Detektor',
+          sub: 'Text prüfen, Druckmittel erkennen',
+          onTap: () => go(const ManipulationDetectorScreen()),
         ),
         WBWay(
           photo: wbToolPhoto('vorhang_decoder'),

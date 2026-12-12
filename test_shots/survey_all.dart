@@ -203,6 +203,7 @@ import 'package:weltenbibliothek/screens/shared/lehre_screens.dart' as ls;
 import 'package:weltenbibliothek/screens/materie/home_tab_v5.dart' as mh;
 import 'package:weltenbibliothek/theme/wb_cinematic_tokens.dart' as lt;
 import 'package:weltenbibliothek/widgets/visualisierung/wb_photo_network.dart' as pn;
+import 'package:weltenbibliothek/screens/vorhang/manipulation_detector_screen.dart' as mdet;
 
 Future<void> _font(String family, String file) async {
   final bytes = File('${Platform.environment['FLUTTER_ROOT']}'
@@ -339,6 +340,9 @@ void main() {
     'lehre_lektion_1': () => const ls.LektionScreen(
         world: lt.WBWorld.vorhang, lehre: l48.lehre48Gesetze, index: 0),
     'materie_home': () => const mh.MaterieHomeTabV5(),
+    'detektor_leer': () => const mdet.ManipulationDetectorScreen(),
+    'detektor_beispiel': () => const mdet.ManipulationDetectorScreen(
+        initialText: mdet.detectorExample),
     'photo_network_demo': () => lm.Scaffold(
           body: pn.WBPhotoNetwork(
             nodes: [
@@ -563,7 +567,7 @@ void main() {
           ..writeAsBytesSync(png!.buffer.asUint8List());
       });
       if (const {
-        'pair', 'spirit_profile', 'birth_chart_360', 'planetary_transit',
+        'pair', 'detektor_beispiel', 'spirit_profile', 'birth_chart_360', 'planetary_transit',
         'human_design_bodygraph', 'biorhythm_chart', 'numerology_calculator',
         'gematria_calculator', 'chakra_calculator', 'kabbalah_calculator',
         'archetype_calculator', 'hermetic_calculator', 'energie_day',

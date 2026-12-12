@@ -82,6 +82,7 @@ PHOTOS = {
     "ursprung_sprachen": "A hand-carved wooden talking drum lying on its side with a carved stick beside it.",
     "vorhang_lernen": "A stack of three old leather-bound books lying flat, reading glasses lying on top.",
     "vorhang_decoder": "A round brass cipher disk with engraved plain marks lying flat beside a brass magnifier lying flat.",
+    "vorhang_detektor": "A printed paper advertisement flyer lying flat on the table, several lines underlined with a red pencil, the red pencil and a round brass magnifier lying flat on the flyer.",
     "vorhang_werkzeuge": "An open flat leather roll lying on the table with old brass lock picks and a small magnifier in its pockets.",
     "ursprung_lernen": "Two old clothbound field books lying flat on the moss, a dried fern leaf lying on top.",
     "ursprung_uebungen": "A wide flat horizontal slate slab lying on the forest floor, a hand-hammered bronze singing bowl standing on its flat base in the middle of the slab, a wooden striker lying flat on the slab beside it.",
