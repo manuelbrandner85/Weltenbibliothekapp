@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { callerLevel, canonicalUserId, checkOutranks, roleLevel } from './src/lib/admin-helpers.js';
 import { handlePushRoutes, isAdminPushPath } from './src/routes/push.js';
+import { _hmacSha256Hex } from './src/lib/auth.js';
 import { ARTICLE_FEATURE, ARTICLE_ITEM, ARTICLE_LIST, ARTICLE_VERIFY } from './src/routes/admin/content.js';
 import { buildAuditLogQuery, moduleProgressRow, parseMuteMinutes } from './src/routes/admin/misc.js';
 import { ANNOUNCEMENTS_SINCE, dueAnnouncementsFilter, queueScheduledAnnouncements } from './src/cron/announcements.js';
@@ -84,6 +85,54 @@ test('push test routes need admin auth', async () => {
     const res = await handlePushRoutes(req, {}, {}, new URL(req.url), '/api/push/test', 'POST');
     assert.equal(res.status, 403);
     assert.equal(fetched, 0);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('topic push: admins only, no fallback to everyone, audited', async () => {
+  const realFetch = globalThis.fetch;
+  const calls = [];
+  let role = 'moderator';
+  let subscribers = [];
+  try {
+    globalThis.fetch = async (u, init = {}) => {
+      const url = String(u);
+      calls.push({ url, method: init.method || 'GET', body: init.body });
+      if (url.includes('/profiles?username=')) {
+        return new Response(JSON.stringify([{ id: 'aaaaaaaa-0000-0000-0000-000000000009', role, username: 'chef' }]));
+      }
+      if (url.includes('/push_subscriptions?')) return new Response(JSON.stringify(subscribers));
+      return new Response('[]', { status: 201 });
+    };
+    const env = {
+      ADMIN_AUTH_SECRET: 's', SUPABASE_SERVICE_ROLE_KEY: 'k', SUPABASE_URL: 'https://db.example',
+    };
+    const token = await _hmacSha256Hex('s', 'chef');
+    const send = async (topic) => {
+      const req = new Request('https://w.example/api/push/send-to-topic', {
+        method: 'POST',
+        body: JSON.stringify({ topic, title: 'T', body: 'B' }),
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Username': 'chef', 'X-Admin-Token': token },
+      });
+      return handlePushRoutes(req, env, {}, new URL(req.url), '/api/push/send-to-topic', 'POST');
+    };
+    assert.equal((await send('news')).status, 403);
+    role = 'admin';
+    calls.length = 0;
+    const none = await (await send('news')).json();
+    assert.equal(none.sent, 0);
+    const subQueries = calls.filter((c) => c.url.includes('/push_subscriptions?'));
+    assert.equal(subQueries.length, 1);
+    assert.match(subQueries[0].url, /device_info->topics=cs\./);
+    assert.equal((await send('a"]&x=1')).status, 400);
+    subscribers = [{ user_id: 'u1' }];
+    calls.length = 0;
+    const sent = await (await send('news')).json();
+    assert.equal(sent.sent, 1);
+    const audit = calls.find((c) => c.url.includes('admin_audit_log'));
+    assert.ok(audit, 'audit entry written');
+    assert.match(audit.body, /push_topic/);
   } finally {
     globalThis.fetch = realFetch;
   }
