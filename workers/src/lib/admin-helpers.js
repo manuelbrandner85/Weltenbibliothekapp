@@ -31,9 +31,16 @@ export function logAudit(svcHeaders, fields) {
         world: fields.world || null,
         room_name: fields.room_name || null,
         details: fields.details || {},
+        // Needed by POST /api/admin/audit-log/:id/undo.
+        ...(fields.undo_payload != null ? { undo_payload: parseUndo(fields.undo_payload) } : {}),
       }),
     }).catch(() => {});
   } catch (_) { /* never throw from audit logging */ }
+}
+
+function parseUndo(value) {
+  if (typeof value !== 'string') return value;
+  try { return JSON.parse(value); } catch (_) { return null; }
 }
 
 /**
@@ -180,4 +187,51 @@ export async function enqueuePush(pushAuth, userId, type, title, body, data = {}
       method: 'POST', headers: h, body: JSON.stringify(queueRow),
     }).catch(() => {}),
   ]);
+}
+
+/** Rank of a role: root_admin 3, admin 2, moderator/content_editor 1, else 0. */
+export function roleLevel(role) {
+  switch (String(role || '')) {
+    case 'root_admin': return 3;
+    case 'admin': return 2;
+    case 'moderator':
+    case 'content_editor': return 1;
+    default: return 0;
+  }
+}
+
+/** Rank of the calling admin (see verifyAdminCaller). */
+export function callerLevel(caller) {
+  if (!caller) return 0;
+  return caller.isRootAdmin ? 3 : roleLevel(caller.role);
+}
+
+/**
+ * Loads the target's role and checks that the caller outranks it.
+ * Returns null when allowed, otherwise { status, message } for the response.
+ * An unknown target (e.g. a guest without profile) counts as a normal user.
+ */
+export async function checkOutranks(caller, targetId, svcHeaders) {
+  if (!targetId) return { status: 400, message: 'userId fehlt' };
+  if (String(targetId) === String(caller?.userId)) {
+    return { status: 403, message: 'Das geht nicht bei dir selbst' };
+  }
+  let role = 'user';
+  try {
+    const raw = String(targetId);
+    // profiles.id is a UUID; guest IDs ('user_...') live in legacy_user_id.
+    const column = /^[0-9a-f-]{36}$/i.test(raw) ? 'id' : 'legacy_user_id';
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/profiles?${column}=eq.${encodeURIComponent(raw)}&select=role&limit=1`,
+      { headers: svcHeaders });
+    if (!res.ok) return { status: 503, message: 'Rolle konnte nicht geprüft werden' };
+    const rows = await res.json().catch(() => []);
+    role = rows[0]?.role || 'user';
+  } catch (_) {
+    return { status: 503, message: 'Rolle konnte nicht geprüft werden' };
+  }
+  if (roleLevel(role) >= callerLevel(caller)) {
+    return { status: 403, message: `Kein Recht gegenüber '${role}'` };
+  }
+  return null;
 }

@@ -3,6 +3,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:audioplayers/audioplayers.dart';
+import '../../../services/tone_wav.dart';
 
 /// 🎵 Frequenz-Generator — Brainwave Entrainment Tool
 ///
@@ -57,13 +58,34 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
   Future<void> _toggle() async {
     if (_playing) {
       await _player.stop();
-      setState(() => _playing = false);
+      if (mounted) setState(() => _playing = false);
     } else {
-      // The tone audio asset would be selected based on the frequency;
-      // we use the audioplayers API surface so the plugin is exercised.
-      await _player.setReleaseMode(ReleaseMode.loop);
-      setState(() => _playing = true);
+      await _start();
     }
+  }
+
+  // Before, "Play" only set the loop mode and never played a sound.
+  // Brainwave range (1-40 Hz): binaural beat on a 200 Hz carrier, needs
+  // headphones. Solfeggio (528 Hz): plain tone.
+  Future<void> _start() async {
+    final f = _frequency;
+    final wav = f > 100 ? binauralWav(0, base: f) : binauralWav(f);
+    try {
+      await _player.setReleaseMode(ReleaseMode.loop);
+      await _player.play(BytesSource(wav, mimeType: 'audio/wav'));
+      if (mounted) setState(() => _playing = true);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _playing = false);
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Ton lässt sich nicht abspielen. Versuche es nochmal.')));
+    }
+  }
+
+  /// A new frequency while playing: play the new tone.
+  void _setFrequency(double f) {
+    setState(() => _frequency = f);
+    if (_playing) _start();
   }
 
   String _waveName(double f) {
@@ -174,6 +196,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                   max: 40.0,
                   divisions: 390,
                   onChanged: (v) => setState(() => _frequency = v),
+                  onChangeEnd: (v) => _setFrequency(v),
                 ),
               ),
               const SizedBox(height: 8),
@@ -185,7 +208,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                 children: _presets.map((p) {
                   final isSel = (_frequency - p.hz).abs() < 0.05;
                   return GestureDetector(
-                    onTap: () => setState(() => _frequency = p.hz),
+                    onTap: () => _setFrequency(p.hz),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12,

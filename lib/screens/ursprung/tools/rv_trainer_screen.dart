@@ -63,12 +63,14 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
       final list = (res as List).cast<Map<String, dynamic>>();
       if (list.isEmpty) throw 'Keine RV-Targets in der Datenbank';
       list.shuffle();
+      if (!mounted) return;
       setState(() {
         _target = list.first;
         _stage = 0;
         _loading = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _error = wbErrorText(e);
         _loading = false;
@@ -110,6 +112,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
       final pct =
           all.isEmpty ? 0 : ((hits / all.length) * 100).clamp(0, 100).round();
 
+      if (!mounted) return;
       setState(() {
         _revealed = t;
         _score = pct;
@@ -136,6 +139,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
         }
       } catch (_) {/* non-fatal */}
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _error = wbErrorText(e);
         _loading = false;

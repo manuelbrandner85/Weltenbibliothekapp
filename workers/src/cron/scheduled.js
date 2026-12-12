@@ -1,3 +1,4 @@
+import { queueScheduledAnnouncements } from './announcements.js';
 import { runAutoScanCron } from './auto-scan.js';
 import { runGodmodeWeeklyReport } from './godmode-report.js';
 import { dispatchDailyNumerology } from './numerology.js';
@@ -58,6 +59,11 @@ export async function runScheduled(event, env, ctx) {
       await queueLiveReminders(pushAuth);
     } catch (e) {
       console.error('cron live-reminder failed:', e.message);
+    }
+    try {
+      await queueScheduledAnnouncements(pushAuth);
+    } catch (e) {
+      console.error('cron announcements failed:', e.message);
     }
     try {
       const result = await dispatchPushQueue(env, pushAuth);

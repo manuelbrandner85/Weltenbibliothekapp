@@ -158,6 +158,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
             .map((e) => e.cast<String, dynamic>())
             .toList();
       }
+      if (!mounted) return;
       setState(() {
         _branches = mapped;
         _totalCount = (data['total'] as num?)?.toInt() ?? 0;
@@ -166,6 +167,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
       });
       await _detectNewUnlocks(mapped);
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _error = wbErrorText(e);
         _loading = false;

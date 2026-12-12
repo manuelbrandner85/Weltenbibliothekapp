@@ -445,8 +445,8 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-                'Upload fehlgeschlagen: ${e.toString().substring(0, 50)}...'),
+            // substring(0, 50) threw a RangeError for short errors.
+            content: Text('Upload fehlgeschlagen. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
             duration: const Duration(seconds: 3),
           ),

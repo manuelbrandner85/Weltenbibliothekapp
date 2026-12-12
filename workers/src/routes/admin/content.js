@@ -7,6 +7,13 @@ import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
 // with the next group in the original order.
+// Article routes. Matched exactly, because loose includes() checks caught
+// other admin routes such as /feature-flags/:key and /content/rows.
+export const ARTICLE_LIST = /^\/api\/admin\/content\/(?!(?:tables|rows|row)$)[\w-]+$/;
+export const ARTICLE_ITEM = /^\/api\/admin\/content\/[\w-]+\/[^/]+$/;
+export const ARTICLE_FEATURE = /^\/api\/admin\/content\/[\w-]+\/[^/]+\/feature$/;
+export const ARTICLE_VERIFY = /^\/api\/admin\/content\/[\w-]+\/[^/]+\/verify$/;
+
 export async function handleAdminContent(request, env, ctx, url, path, method, caller, svcKey, svcHeaders, pushNotif) {
 
       // ── GET /api/admin/articles  (globale Artikel-Liste fuer Admin) ──
@@ -256,7 +263,9 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
       }
 
       // ── GET /api/admin/content/:world ───────────────────────
-      if (method === 'GET' && path.includes('/content/')) {
+      // Exact patterns: /content/tables, /content/rows and /content/row
+      // belong to tools.js and must not land here.
+      if (method === 'GET' && ARTICLE_LIST.test(path)) {
         try {
           const world = path.split('/')[4];
           const limit = url.searchParams.get('limit') || '50';
@@ -278,7 +287,7 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
       }
 
       // ── POST/PATCH /api/admin/content/:world/:id/feature ────
-      if (method === 'POST' && path.includes('/feature')) {
+      if (method === 'POST' && ARTICLE_FEATURE.test(path)) {
         try {
           const parts = path.split('/');
           const contentId = parts[parts.length - 2];
@@ -295,7 +304,7 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
       }
 
       // ── POST /api/admin/content/:world/:id/verify ───────────
-      if (method === 'POST' && path.includes('/verify')) {
+      if (method === 'POST' && ARTICLE_VERIFY.test(path)) {
         try {
           const parts = path.split('/');
           const contentId = parts[parts.length - 2];
@@ -311,7 +320,7 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
       }
 
       // ── DELETE /api/admin/content/:world/:id ────────────────
-      if (method === 'DELETE' && path.includes('/content/')) {
+      if (method === 'DELETE' && ARTICLE_ITEM.test(path)) {
         try {
           const parts = path.split('/');
           const contentId = parts[parts.length - 1];
@@ -337,6 +346,10 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
           const msgBody = (body.body || '').toString().trim();
           const deeplink = (body.deeplink || '').toString();
           if (!title || !msgBody) return errorResponse('title und body sind pflicht', 400);
+          // Same rule as /api/push/broadcast: only admins reach many users.
+          if (target !== 'user' && !caller.isHighPrivilege) {
+            return errorResponse('Nur Admins dürfen an viele Nutzer senden', 403, 'insufficient_privilege');
+          }
 
           // Empfänger-Liste aus profiles holen.
           // world_preference-Spalte existiert nicht -> nur world filtern.
@@ -392,6 +405,11 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
             const txt = await insRes.text().catch(() => '');
             return errorResponse(`Enqueue ${insRes.status}: ${txt.substring(0, 200)}`);
           }
+          logAudit(svcHeaders, {
+            admin_username: caller.username,
+            action: 'push_broadcast',
+            details: { target, title, recipients: userIds.length },
+          });
           return jsonResponse({ success: true, enqueued: userIds.length, target });
         } catch (e) { return errorResponse(`Broadcast-Fehler: ${e.message}`); }
       }

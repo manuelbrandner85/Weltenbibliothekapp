@@ -137,7 +137,7 @@ export async function handlePushRoutes(request, env, ctx, url, path, method) {
       // POST /api/push/test → legt Test-Notification für user_id in notification_queue
       // Body: { user_id, type?, title?, body? }
       if (method === 'POST' && path.endsWith('/test')) {
-        const testReqBody = await request.json().catch(() => ({}));
+        const testReqBody = body; // body was already read above
         const userId = testReqBody?.user_id;
         if (!userId) return errorResponse('user_id required', 400);
         if (!serviceKey) return errorResponse('SERVICE_ROLE_KEY required', 500);
@@ -201,7 +201,7 @@ export async function handlePushRoutes(request, env, ctx, url, path, method) {
       // Body: { user_id: "<uuid oder user_<ts>_<rand>>" }
       // v103: Push-Test-Suite -- nach erfolgreicher Verifikation entfernbar.
       if (method === 'POST' && path.endsWith('/test-suite')) {
-        const suiteBody = await request.json().catch(() => ({}));
+        const suiteBody = body; // body was already read above
         const userId = suiteBody?.user_id;
         if (!userId) return errorResponse('user_id required', 400);
         if (!serviceKey) return errorResponse('SERVICE_ROLE_KEY required', 500);

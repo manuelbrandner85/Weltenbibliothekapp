@@ -1,4 +1,4 @@
-import { identityHash, logAudit, resolveProfileUuid } from '../../lib/admin-helpers.js';
+import { checkOutranks, identityHash, logAudit, resolveProfileUuid } from '../../lib/admin-helpers.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 
@@ -50,6 +50,8 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
           if (String(userId) === String(caller.userId)) {
             return errorResponse('Selbst-Sperre ist nicht erlaubt', 403);
           }
+          const denied = await checkOutranks(caller, userId, svcHeaders);
+          if (denied) return errorResponse(denied.message, denied.status, 'insufficient_privilege');
           let body = {};
           try { body = await request.clone().json(); } catch (_) {}
           let scopes = Array.isArray(body?.scopes) ? body.scopes : [];
@@ -653,26 +655,23 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
             return errorResponse(`Request bereits ${reqRow.status}`, 400);
           }
 
-          // Update status
-          await fetch(
+          const setStatus = (status, decisionNote) => fetch(
             `${SUPABASE_URL}/rest/v1/username_change_requests?id=eq.${reqId}`,
             {
               method: 'PATCH',
               headers: { ...svcH, 'Prefer': 'return=minimal' },
               body: JSON.stringify({
-                status: decision,
+                status,
                 decided_by_username: adminUsername,
                 decided_at: new Date().toISOString(),
-                decision_note: note || null,
+                decision_note: decisionNote || null,
               }),
             }
           );
 
-          // Bei Approval: Username direkt aendern (Trigger laesst durch wegen
-          // approved Request <7 Tage alt). Aber sicherheitshalber selber als
-          // Service-Role machen.
+          // Check the name BEFORE marking the request approved; otherwise a
+          // taken name left an "approved" request without a name change.
           if (decision === 'approved' && reqRow.profile_id) {
-            // Pruefe ob neuer Name noch frei (race condition)
             const taken = await fetch(
               `${SUPABASE_URL}/rest/v1/profiles?select=id&username=eq.${encodeURIComponent(reqRow.requested_username)}&limit=1`,
               { headers: svcH }
@@ -680,11 +679,23 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
             const takenArr = await taken.json().catch(() => []);
             if (Array.isArray(takenArr) && takenArr.length > 0
                 && takenArr[0].id !== reqRow.profile_id) {
+              await setStatus('rejected', 'Name ist schon vergeben').catch(() => null);
               return errorResponse(
                 'Username ist mittlerweile vergeben - Request abgelehnt', 409
               );
             }
-            await fetch(
+          }
+
+          // The profile trigger only lets the rename through with an
+          // approved request, so the status goes first.
+          const statusRes = await setStatus(decision, note);
+          if (!statusRes.ok) {
+            const t = await statusRes.text().catch(() => '');
+            return errorResponse(`Status konnte nicht gespeichert werden: ${statusRes.status} ${t.slice(0, 200)}`, 502);
+          }
+
+          if (decision === 'approved' && reqRow.profile_id) {
+            const renameRes = await fetch(
               `${SUPABASE_URL}/rest/v1/profiles?id=eq.${reqRow.profile_id}`,
               {
                 method: 'PATCH',
@@ -692,6 +703,10 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
                 body: JSON.stringify({ username: reqRow.requested_username }),
               }
             );
+            if (!renameRes.ok) {
+              const t = await renameRes.text().catch(() => '');
+              return errorResponse(`Name konnte nicht geändert werden: ${renameRes.status} ${t.slice(0, 200)}`, 502);
+            }
           }
 
           return jsonResponse({

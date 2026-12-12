@@ -1,4 +1,4 @@
-import { identityHash, logAudit, resolveProfileUuid } from '../../lib/admin-helpers.js';
+import { checkOutranks, identityHash, logAudit, resolveProfileUuid } from '../../lib/admin-helpers.js';
 import { checkAdminRateLimit } from '../../lib/auth.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
@@ -259,6 +259,13 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
           if (String(userId) === String(caller.userId)) {
             return errorResponse('Selbst-Loeschung ist nicht erlaubt', 403, 'self_delete_forbidden');
           }
+          // Hard delete is final: admins only, and never against an equal or
+          // higher role.
+          if (!caller.isHighPrivilege) {
+            return errorResponse('Nur Admins dürfen Konten löschen', 403, 'insufficient_privilege');
+          }
+          const denied = await checkOutranks(caller, userId, svcHeaders);
+          if (denied) return errorResponse(denied.message, denied.status, 'insufficient_privilege');
           const delReason = url.searchParams.get('reason') || null;
 
           // v117: Vor dem Loeschen Identitaet auf die Blacklist (deleted_identities)
@@ -447,10 +454,14 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
       }
 
       // ── DELETE /api/admin/delete/:world/:userId  (Legacy soft-delete) ──
-      if (method === 'DELETE' && path.includes('/delete')) {
+      // Exact pattern: a loose includes('/delete') also caught
+      // DELETE /api/admin/deleted-identities/:id.
+      if (method === 'DELETE' && /^\/api\/admin\/delete\/[^/]+\/[^/]+$/.test(path)) {
         try {
           const parts = path.split('/');
           const userId = parts[parts.length - 1];
+          const denied = await checkOutranks(caller, userId, svcHeaders);
+          if (denied) return errorResponse(denied.message, denied.status, 'insufficient_privilege');
           // Soft-delete: mark as banned + set role to deleted
           const res = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${userId}`, {
             method: 'PATCH', headers: svcHeaders,
@@ -621,6 +632,8 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
           if (String(userId) === String(caller.userId)) {
             return errorResponse('Selbst-Mute ist nicht erlaubt', 403);
           }
+          const denied = await checkOutranks(caller, userId, svcHeaders);
+          if (denied) return errorResponse(denied.message, denied.status, 'insufficient_privilege');
           let body = {};
           try { body = await request.clone().json(); } catch (_) {}
           const reason = String(body?.reason || 'Chat-Mute').slice(0, 500);

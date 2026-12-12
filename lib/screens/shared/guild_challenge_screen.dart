@@ -1,5 +1,6 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+import '../../utils/attach_profiles.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
@@ -141,11 +142,11 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
       // Fortschritt aller Mitglieder laden (inkl. Profil via join)
       final progressRes = await _supabase
           .from('guild_challenge_progress')
-          .select(
-              'challenge_id, user_id, current_value, completed, profiles(username, avatar_url)')
+          .select('challenge_id, user_id, current_value, completed')
           .eq('challenge_id', widget.challengeId);
 
-      final progressList = List<Map<String, dynamic>>.from(progressRes as List);
+      final progressList = await attachProfiles(
+          _supabase, List<Map<String, dynamic>>.from(progressRes as List));
 
       // Eigenen Fortschritt herausfiltern
       Map<String, dynamic>? myProgress;

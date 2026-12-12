@@ -228,28 +228,8 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body) as Map<String, dynamic>;
         final enq = data['enqueued'] ?? 0;
-        // v103 (5.1): Zusaetzlicher Broadcast ueber den neuen Endpoint --
-        // schreibt admin_audit_log mit Admin-Username und sendet via
-        // sendPushToUser direkt an alle aktiven Subscriptions.
-        // Fire-and-forget, blockiert die UI nicht.
-        if (_target == 'all') {
-          // 2026-06-07: Ein-Profil-Migration -- vorher wurden getMaterieProfile()
-          // UND getEnergieProfile() abgefragt; beide projizieren auf denselben
-          // Unified-Store. Einmal getProfile() reicht.
-          final adminName = StorageService().getProfile()?.username ??
-              supabase.auth.currentUser?.email ??
-              'admin';
-          PushNotificationHelper.instance
-              .sendBroadcast(
-                title: _title.text.trim(),
-                body: _body.text.trim(),
-                adminUsername: adminName,
-                data: _deeplink.text.trim().isEmpty
-                    ? null
-                    : {'deeplink': _deeplink.text.trim()},
-              )
-              .ignore();
-        }
+        // The worker already queues the push for every recipient and writes
+        // the audit log. A second broadcast here sent everything twice.
         if (mounted) {
           if (enq == 0) {
             ScaffoldMessenger.of(context).showSnackBar(const SnackBar(

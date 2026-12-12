@@ -337,6 +337,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
         );
         _sessionId = null;
       }
+      if (!mounted) return;
       setState(() => _liveKitModeEnabled = false);
       return;
     }
@@ -347,6 +348,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
         personality: widget.personality,
         livekitRoom: _liveKitService.currentRoomName,
       );
+      if (!mounted) return;
       setState(() => _liveKitModeEnabled = true);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

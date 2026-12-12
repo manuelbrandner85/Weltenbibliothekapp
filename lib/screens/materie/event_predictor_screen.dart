@@ -983,7 +983,9 @@ class _ArchivTabState extends State<_ArchivTab> {
       final res = await client
           .from('prediction_outcomes')
           .select()
-          .order('resolved_at', ascending: false)
+          // Columns per v97: outcome, evidence_text, evidence_url,
+          // verified_at. resolved_at/was_correct/notes never existed.
+          .order('created_at', ascending: false)
           .limit(50);
       if (!mounted) return;
       setState(() {
@@ -1038,8 +1040,18 @@ class _ArchivTabState extends State<_ArchivTab> {
         itemCount: _outcomes.length,
         itemBuilder: (_, i) {
           final o = _outcomes[i];
-          final correct = o['was_correct'] == true;
-          final color = correct ? Colors.green : Colors.red;
+          final outcome = o['outcome']?.toString() ?? 'offen';
+          final correct = outcome == 'eingetreten';
+          final color = switch (outcome) {
+            'eingetreten' => Colors.green,
+            'nicht_eingetreten' => Colors.red,
+            'teilweise' => Colors.amber,
+            _ => Colors.blueGrey,
+          };
+          final date = DateTime.tryParse(
+              (o['verified_at'] ?? o['created_at'] ?? '').toString());
+          final evidence = o['evidence_text']?.toString();
+          final source = o['evidence_url']?.toString();
           return Container(
             margin: const EdgeInsets.only(bottom: 10),
             padding: const EdgeInsets.all(14),
@@ -1054,8 +1066,16 @@ class _ArchivTabState extends State<_ArchivTab> {
               children: [
                 Row(
                   children: [
-                    Icon(correct ? Icons.check_circle : Icons.cancel,
-                        color: color, size: 18),
+                    Icon(
+                        correct
+                            ? Icons.check_circle
+                            : outcome == 'nicht_eingetreten'
+                                ? Icons.cancel
+                                : outcome == 'teilweise'
+                                    ? Icons.remove_circle_outline
+                                    : Icons.help_outline,
+                        color: color,
+                        size: 18),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -1066,16 +1086,46 @@ class _ArchivTabState extends State<_ArchivTab> {
                             fontWeight: FontWeight.bold),
                       ),
                     ),
-                    Text(o['resolved_at']?.toString().substring(0, 10) ?? '',
+                    Text(
+                        date == null
+                            ? ''
+                            : '${date.day.toString().padLeft(2, '0')}.'
+                                '${date.month.toString().padLeft(2, '0')}.'
+                                '${date.year}',
                         style: const TextStyle(
                             color: Colors.white54, fontSize: 14)),
                   ],
                 ),
-                if (o['notes'] != null) ...[
+                const SizedBox(height: 4),
+                Text(
+                    switch (outcome) {
+                      'eingetreten' => 'Eingetreten',
+                      'nicht_eingetreten' => 'Nicht eingetreten',
+                      'teilweise' => 'Teilweise eingetreten',
+                      _ => 'Noch offen',
+                    },
+                    style: TextStyle(color: color, fontSize: 13)),
+                if (evidence != null && evidence.isNotEmpty) ...[
                   const SizedBox(height: 6),
-                  Text(o['notes'].toString(),
+                  Text(evidence,
                       style:
                           const TextStyle(color: Colors.white70, fontSize: 14)),
+                ],
+                if (source != null && source.startsWith('http')) ...[
+                  const SizedBox(height: 6),
+                  InkWell(
+                    onTap: () => launchUrl(Uri.parse(source),
+                        mode: LaunchMode.externalApplication),
+                    child: Row(children: [
+                      const Icon(Icons.link, color: Colors.white54, size: 16),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text('Quelle: ${Uri.tryParse(source)?.host ?? source}',
+                            style: const TextStyle(
+                                color: Colors.white54, fontSize: 13)),
+                      ),
+                    ]),
+                  ),
                 ],
               ],
             ),
