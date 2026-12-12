@@ -3,6 +3,7 @@ import { runAutoScanCron } from './auto-scan.js';
 import { runGodmodeWeeklyReport } from './godmode-report.js';
 import { runWissenIndex } from '../lib/wissen.js';
 import { dispatchDailyNumerology } from './numerology.js';
+import { runResearchWatches } from './watch.js';
 import { enqueuePush, logAudit } from '../lib/admin-helpers.js';
 import { SUPABASE_URL } from '../lib/http.js';
 import { DAILY_WISDOM, dispatchPushQueue, sendPushToTopic } from '../lib/push.js';
@@ -60,6 +61,13 @@ export async function runScheduled(event, env, ctx) {
       await queueLiveReminders(pushAuth);
     } catch (e) {
       console.error('cron live-reminder failed:', e.message);
+    }
+    // Beobachten (v154): a few watched persons and topics per tick.
+    try {
+      const res = await runResearchWatches(env, pushAuth);
+      if (res.checked) console.log('cron research-watch:', JSON.stringify(res));
+    } catch (e) {
+      console.error('cron research-watch failed:', e.message);
     }
     try {
       await queueScheduledAnnouncements(pushAuth);

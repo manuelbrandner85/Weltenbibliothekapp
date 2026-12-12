@@ -8,6 +8,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../recherche_tief/aenderungen_screen.dart';
 import '../models/thread.dart';
 import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
@@ -72,6 +73,18 @@ class WaybackCard extends StatelessWidget {
               builder: (s) => _buildSnapshot(context, s),
               empty: _buildEmpty(),
             ),
+          if (!loading && snapshots.length > 1) ...[
+            const SizedBox(height: 6),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => _compare(context),
+                icon: const Icon(Icons.compare_arrows,
+                    size: 18, color: Color(0xFF7E57C2)),
+                label: const Text('Zwei Stände vergleichen'),
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -150,6 +163,22 @@ class WaybackCard extends StatelessWidget {
                 size: 14, color: Colors.white.withValues(alpha: 0.5)),
           ],
         ),
+      ),
+    );
+  }
+
+  /// Sentence-by-sentence comparison of two versions of the same page.
+  void _compare(BuildContext context) {
+    final url = snapshots.first.url;
+    final versions = [
+      for (final s in snapshots)
+        if (s.url == url && s.timestamp.length == 14)
+          RtVersion(s.timestamp, s.date),
+    ];
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => AenderungenScreen(url: url, versions: versions),
       ),
     );
   }

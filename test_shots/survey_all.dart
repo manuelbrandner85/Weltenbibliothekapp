@@ -207,6 +207,16 @@ import 'package:weltenbibliothek/screens/vorhang/manipulation_detector_screen.da
 import 'package:weltenbibliothek/screens/materie/spurensuche_screen.dart' as spur;
 import 'package:weltenbibliothek/services/spurensuche_service.dart' as spur_svc;
 import 'spur_fixture.dart';
+import 'package:weltenbibliothek/screens/materie/recherche_tief/aenderungen_screen.dart' as rt_diff;
+import 'package:weltenbibliothek/screens/materie/recherche_tief/beobachten_screen.dart' as rt_watch;
+import 'package:weltenbibliothek/screens/materie/recherche_tief/live_rueckblick_screen.dart' as rt_live;
+import 'package:weltenbibliothek/screens/materie/recherche_tief/partner_screen.dart' as rt_partner;
+import 'package:weltenbibliothek/screens/materie/recherche_tief/tiefer_graben_screen.dart' as rt_tief;
+import 'package:weltenbibliothek/screens/materie/recherche_tief/video_kapitel_screen.dart' as rt_video;
+import 'package:weltenbibliothek/services/recherche_abo_service.dart' as rt_abo;
+import 'package:weltenbibliothek/services/recherche_tief_service.dart' as rt_svc;
+import 'package:weltenbibliothek/services/youtube_service.dart' as rt_yt;
+import 'tief_fixture.dart';
 import 'package:weltenbibliothek/screens/onboarding/welcome_tour_screen.dart' as tour;
 import 'package:weltenbibliothek/screens/onboarding/whats_new_screen.dart' as wnew;
 import 'package:weltenbibliothek/screens/onboarding/world_intro.dart' as wintro;
@@ -470,6 +480,59 @@ void main() {
             jsonDecode(spurFixtureJson) as Map<String, dynamic>)),
     'detektor_beispiel': () => const mdet.ManipulationDetectorScreen(
         initialText: mdet.detectorExample),
+    'tief_mindestlohn': () {
+      final f = jsonDecode(tiefFixtureJson) as Map<String, dynamic>;
+      return rt_tief.TieferGrabenScreen(
+        store: _TiefShotStore(),
+        initial: rt_tief.RtInitial(
+          evidence: rt_svc.RtEvidence.fromJson(f['evidence'] as Map<String, dynamic>),
+          conflicts: [
+            for (final c in f['conflicts'] as List)
+              rt_svc.RtConflict.fromJson(c as Map<String, dynamic>),
+          ],
+          counter: rt_svc.RtCounter.fromJson(f['counter'] as Map<String, dynamic>),
+          leads: [
+            for (final l in f['leads'] as List)
+              rt_svc.RtLead.fromJson(l as Map<String, dynamic>),
+          ],
+          chain: rt_svc.RtChain.fromJson(f['chain'] as Map<String, dynamic>),
+        ),
+      );
+    },
+    'tief_leer': () => rt_tief.TieferGrabenScreen(store: _TiefShotStore()),
+    'tief_beobachten': () => rt_watch.BeobachtenScreen(
+          store: _TiefShotStore(),
+          initial: [
+            rt_abo.RtWatch(id: '1', topic: 'Mindestlohn', person: false,
+                since: DateTime(2026, 11, 2), lastHit: DateTime(2026, 12, 10)),
+            rt_abo.RtWatch(id: '2', topic: 'Olaf Scholz', person: true,
+                since: DateTime(2026, 12, 1), lastHit: null),
+          ],
+        ),
+    'tief_partner': () => rt_partner.PartnerScreen(
+          store: _TiefShotStore(),
+          initialInterests: const rt_abo.RtInterests(true, ['Mindestlohn', 'Volkswagen']),
+          initialPartners: const [rt_abo.RtPartner('mira', ['Mindestlohn'])],
+        ),
+    'tief_aenderungen': () => rt_diff.AenderungenScreen(
+          url: 'de.wikipedia.org/wiki/Mindestlohn',
+          versions: [
+            rt_diff.RtVersion('20261204083642', DateTime(2026, 12, 4)),
+            rt_diff.RtVersion('20250426124009', DateTime(2025, 4, 26)),
+          ],
+          initial: rt_svc.RtDiff.fromJson(jsonDecode(tiefDiffJson) as Map<String, dynamic>),
+        ),
+    'tief_video': () => rt_video.VideoKapitelScreen(
+          player: false,
+          video: const rt_yt.YoutubeVideo(videoId: 'aaaaaaaaaaa', title: 'Die Schwebebahn',
+              channel: '', thumbnail: '', published: '', description: ''),
+          initial: rt_svc.RtVideo.fromJson(jsonDecode(tiefVideoJson) as Map<String, dynamic>),
+        ),
+    'tief_live': () => rt_live.LiveRueckblickScreen(
+          world: 'materie',
+          session: rt_live.RtLiveSession('Mindestlohn 2026', DateTime(2026, 12, 12, 20)),
+          initial: rt_svc.RtLive.fromJson(jsonDecode(tiefLiveJson) as Map<String, dynamic>),
+        ),
     'photo_network_demo': () => lm.Scaffold(
           body: pn.WBPhotoNetwork(
             nodes: [
@@ -721,7 +784,7 @@ void main() {
           ..writeAsBytesSync(png!.buffer.asUint8List());
       });
       if (const {
-        'pair', 'detektor_beispiel', 'spur_scholz', 'neu_update', 'intro_vorhang', 'spirit_profile', 'birth_chart_360', 'planetary_transit',
+        'pair', 'detektor_beispiel', 'spur_scholz', 'tief_mindestlohn', 'tief_aenderungen', 'tief_video', 'neu_update', 'intro_vorhang', 'spirit_profile', 'birth_chart_360', 'planetary_transit',
         'human_design_bodygraph', 'biorhythm_chart', 'numerology_calculator',
         'gematria_calculator', 'chakra_calculator', 'kabbalah_calculator',
         'archetype_calculator', 'hermetic_calculator', 'energie_day',
@@ -777,4 +840,22 @@ void main() {
       FlutterError.onError = report;
     }, timeout: const Timeout(Duration(seconds: 40)));
   });
+}
+
+/// Watches in memory, so the pictures need no account.
+class _TiefShotStore implements rt_abo.RechercheAboStore {
+  @override
+  bool get signedIn => true;
+  @override
+  Future<List<rt_abo.RtWatch>> watches() async => const [];
+  @override
+  Future<void> addWatch(String topic, {required bool person}) async {}
+  @override
+  Future<void> removeWatch(String id) async {}
+  @override
+  Future<rt_abo.RtInterests> interests() async => const rt_abo.RtInterests(false, []);
+  @override
+  Future<void> setInterests(bool optedIn, List<String> topics) async {}
+  @override
+  Future<List<rt_abo.RtPartner>> partners() async => const [];
 }
