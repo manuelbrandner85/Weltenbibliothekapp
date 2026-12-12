@@ -164,8 +164,8 @@ void main() {
       expect(find.text('75 %'), findsOneWidget);
       expect(jsonDecode(sent.last.body),
           {'fall': 'loewen_plakat', 'antwort': 'zufall'});
-      expect(sent.last.headers['X-Device-ID'],
-          matches(RegExp(r'^[a-z0-9]{32}$')));
+      expect(
+          sent.last.headers['X-Device-ID'], matches(RegExp(r'^[a-z0-9]{32}$')));
       expect(tester.takeException(), isNull);
     });
 
@@ -174,8 +174,7 @@ void main() {
           client: MockClient((_) async => throw Exception('offline')));
       await _show(tester, BotschaftFallScreen(fall: fall, service: service));
       expect(find.text('Was behauptet wird'), findsOneWidget);
-      expect(
-          find.text('Was Disney und die Beteiligten sagen'), findsOneWidget);
+      expect(find.text('Was Disney und die Beteiligten sagen'), findsOneWidget);
       expect(find.textContaining('Keine Verbindung'), findsOneWidget);
       expect(find.text('Noch einmal'), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -205,9 +204,7 @@ void main() {
       await _show(
           tester,
           BotschaftFallScreen(
-              key: ValueKey(f.id),
-              fall: f,
-              initial: const BotschaftStimmen()));
+              key: ValueKey(f.id), fall: f, initial: const BotschaftStimmen()));
       expect(tester.takeException(), isNull, reason: f.id);
     }
   });
