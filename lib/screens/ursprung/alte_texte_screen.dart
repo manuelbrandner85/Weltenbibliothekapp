@@ -106,21 +106,21 @@ class AltTextScreen extends StatefulWidget {
 
 class _AltTextScreenState extends State<AltTextScreen> {
   late final WeltenWissenService _svc = widget.service ?? WeltenWissenService();
-  AltText? _text;
+  AltText? _alt;
   String? _error;
 
   @override
   void initState() {
     super.initState();
-    _text = widget.initial;
-    if (_text == null) _load();
+    _alt = widget.initial;
+    if (_alt == null) _load();
   }
 
   Future<void> _load() async {
     setState(() => _error = null);
     try {
       final t = await _svc.text(widget.info.id);
-      if (mounted) setState(() => _text = t);
+      if (mounted) setState(() => _alt = t);
     } on WissenNetError catch (e) {
       if (mounted) setState(() => _error = e.message);
     }
@@ -141,7 +141,7 @@ class _AltTextScreenState extends State<AltTextScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = _text;
+    final t = _alt;
     final accent = context.wb.palette(WBWorld.ursprung).primary;
     final rtl = widget.info.rechtsNachLinks;
     return WBSubPage(
