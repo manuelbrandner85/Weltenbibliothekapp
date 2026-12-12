@@ -1,0 +1,47 @@
+name: 📖 Bücher-Volltexte holen
+
+# Fetches the complete public-domain books (tools/buecher/fetch_books.py) into
+# pages_extra/buecher/ and commits them to the same branch. Runs by
+# hand only. Needs only the Python standard library.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: buecher-texte-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Zerlegung testen
+        run: python tools/buecher/test_fetch_books.py
+      - name: Buecher holen
+        id: holen
+        continue-on-error: true  # keep the books that worked, fail below
+        run: python tools/buecher/fetch_books.py
+      - name: Committen
+        run: |
+          git add pages_extra/buecher
+          if git diff --cached --quiet; then echo "Keine Aenderung"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "chore(buecher): complete public-domain texts"
+          for i in 1 2 3; do
+            git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: Vollstaendigkeit pruefen
+        if: steps.holen.outcome != 'success'
+        run: |
+          cat pages_extra/buecher/status.json
+          echo "::error::Mindestens ein Buch fehlt oder ist zu kurz, siehe status.json"
+          exit 1

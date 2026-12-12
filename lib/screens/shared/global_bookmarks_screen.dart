@@ -10,9 +10,13 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../config/wb_design.dart';
+import '../../data/buecher/buch_katalog.dart';
 import '../../models/knowledge_extended_models.dart';
+import '../../services/buecher_service.dart';
 import '../../services/unified_knowledge_service.dart';
 import 'knowledge_reader_mode.dart';
+import '../wissen/buecher/buchseite.dart';
+import '../wissen/buecher/einband.dart';
 import '../wissen/cinematic_book_reader_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
@@ -31,6 +35,8 @@ class _GlobalBookmarksScreenState extends State<GlobalBookmarksScreen>
 
   List<KnowledgeEntry> _favorites = const [];
   List<KnowledgeEntry> _history = const [];
+  List<Buch> _savedBooks = const [];
+  List<BuchStand> _readBooks = const [];
   bool _loading = true;
 
   @override
@@ -51,10 +57,14 @@ class _GlobalBookmarksScreenState extends State<GlobalBookmarksScreen>
       // world == null -> across all 4 worlds.
       final favs = await _svc.getFavorites();
       final hist = await _svc.getReadEntries();
+      final savedBooks = await BuecherService.instance.gemerkt();
+      final readBooks = await BuecherService.instance.zuletzt();
       if (!mounted) return;
       setState(() {
         _favorites = favs;
         _history = hist;
+        _savedBooks = savedBooks;
+        _readBooks = readBooks;
         _loading = false;
       });
     } catch (_) {
@@ -101,12 +111,18 @@ class _GlobalBookmarksScreenState extends State<GlobalBookmarksScreen>
               children: [
                 _buildList(
                   _favorites,
+                  books: [for (final b in _savedBooks) _bookCard(b, b.autor)],
                   emptyIcon: Icons.bookmark_border_rounded,
                   emptyText: 'Noch keine gespeicherten Inhalte.\n'
                       'Tippe im Wissens-Tab auf das Lesezeichen-Symbol.',
                 ),
                 _buildList(
                   _history,
+                  books: [
+                    for (final s in _readBooks)
+                      if (buchMitId(s.id) case final Buch b)
+                        _bookCard(b, '${s.prozent} gelesen'),
+                  ],
                   emptyIcon: Icons.history_rounded,
                   emptyText: 'Noch nichts gelesen.\n'
                       'Geöffnete Inhalte erscheinen hier.',
@@ -118,10 +134,11 @@ class _GlobalBookmarksScreenState extends State<GlobalBookmarksScreen>
 
   Widget _buildList(
     List<KnowledgeEntry> items, {
+    required List<Widget> books,
     required IconData emptyIcon,
     required String emptyText,
   }) {
-    if (items.isEmpty) {
+    if (items.isEmpty && books.isEmpty) {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(32),
@@ -142,11 +159,67 @@ class _GlobalBookmarksScreenState extends State<GlobalBookmarksScreen>
     }
     return ListView.separated(
       padding: const EdgeInsets.all(16),
-      itemCount: items.length,
+      itemCount: books.length + items.length,
       separatorBuilder: (_, __) => const SizedBox(height: 10),
-      itemBuilder: (_, i) => _EntryCard(
-        entry: items[i],
-        onTap: () => _openEntry(items[i]),
+      itemBuilder: (_, i) {
+        if (i < books.length) return books[i];
+        final entry = items[i - books.length];
+        return _EntryCard(entry: entry, onTap: () => _openEntry(entry));
+      },
+    );
+  }
+
+  Widget _bookCard(Buch b, String note) {
+    return MergeSemantics(
+      child: InkWell(
+        onTap: () async {
+          await Navigator.push<void>(
+            context,
+            MaterialPageRoute(builder: (_) => BuchAnsicht(b)),
+          );
+          await _load();
+        },
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: WBBoxDecoration(
+            color: WbDesign.surface(b.welt),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: WbDesign.accent(b.welt).withValues(alpha: 0.25),
+            ),
+          ),
+          child: Row(
+            children: [
+              Einband(b, breite: 44),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      b.titel,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Buch, $note',
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 14,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right_rounded, color: Colors.white24),
+            ],
+          ),
+        ),
       ),
     );
   }

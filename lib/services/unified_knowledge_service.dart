@@ -7,11 +7,6 @@ import '../data/materie_knowledge_data.dart';
 import '../data/energie_knowledge_data.dart';
 import '../data/materie_knowledge_complete.dart';
 import '../data/energie_knowledge_complete.dart';
-// v5.44.5 - kuratierte Buecher-Bibliothek (15 pro Welt, hyper-professionell)
-import '../data/materie_books_curated.dart';
-import '../data/energie_books_curated.dart';
-import '../data/vorhang_books_curated.dart';
-import '../data/ursprung_books_curated.dart';
 import 'activity_log_service.dart';
 
 /// ============================================
@@ -46,6 +41,7 @@ class UnifiedKnowledgeService {
     if (_initialized) return;
 
     try {
+      await _removeBookSummaries();
       // Load initial data if empty
       await _loadInitialData();
       await _importBookFavorites();
@@ -57,11 +53,35 @@ class UnifiedKnowledgeService {
     }
   }
 
+  /// Summaries of modern books, replaced by complete ones (BuecherService).
+  static final RegExp _bookSummary = RegExp(r'^(mat|ene|vor|urs)_book_\d+$');
+
+  /// Clears them from devices that already stored them, with the bookmarks,
+  /// the reading state and the view counters that would lead nowhere. Notes a
+  /// person wrote stay untouched; nothing lists them without their entry.
+  Future<void> _removeBookSummaries() async {
+    final db = SqliteStorageService.instance;
+    for (final box in const [_knowledgeBox, _favoritesBox, _progressBox]) {
+      for (final id in await db.getKeys(box)) {
+        if (_bookSummary.hasMatch(id)) await db.delete(box, id);
+      }
+    }
+    const views = 'wissen_views_';
+    final prefs = await SharedPreferences.getInstance();
+    for (final key in prefs.getKeys().toList()) {
+      if (key.startsWith(views) &&
+          _bookSummary.hasMatch(key.substring(views.length))) {
+        await prefs.remove(key);
+      }
+    }
+  }
+
   /// Books used to keep their bookmarks in a list of their own.
   Future<void> _importBookFavorites() async {
     const key = 'wissen_favs_v1';
     final prefs = await SharedPreferences.getInstance();
     for (final id in prefs.getStringList(key) ?? const <String>[]) {
+      if (_bookSummary.hasMatch(id)) continue;
       await SqliteStorageService.instance.put(
         _favoritesBox,
         id,
@@ -75,8 +95,6 @@ class UnifiedKnowledgeService {
   Future<void> _loadInitialData() async {
     final db = SqliteStorageService.instance;
 
-    // v5.44.5: getrennte Migrationen damit Bestandsuser die neuen
-    // kuratierten Buecher bekommen ohne die DB komplett zu loeschen.
     final hasAny = await db.count(_knowledgeBox) > 0;
 
     // Nur einmal: alte Database + Komplett-Liste laden (Box leer)
@@ -97,30 +115,6 @@ class UnifiedKnowledgeService {
       }
 
       debugPrint('✅ Loaded ${await db.count(_knowledgeBox)} knowledge entries');
-    }
-
-    // v5.44.5 - kuratierte Buecher (idempotent: pruefe ob ID schon da)
-    // Laeuft auch bei Bestandsusern, damit die neuen Welten endlich Inhalte bekommen.
-    await _ensureBooks('mat_book_001', materieBooksCurated, db);
-    await _ensureBooks('ene_book_001', energieBooksCurated, db);
-    await _ensureBooks('vor_book_001', vorhangBooksCurated, db);
-    await _ensureBooks('urs_book_001', ursprungBooksCurated, db);
-  }
-
-  /// Idempotent insert: nur wenn der probe-id NICHT existiert wird die
-  /// gesamte Liste eingefuegt. So muessen Bestandsuser nicht ihre Box
-  /// loeschen um die neuen Inhalte zu sehen.
-  Future<void> _ensureBooks(
-    String probeId,
-    List<KnowledgeEntry> books,
-    SqliteStorageService db,
-  ) async {
-    final existing = await db.get(_knowledgeBox, probeId);
-    if (existing != null) return;
-    debugPrint(
-        '📚 Migrating curated books: $probeId+ (${books.length} entries)');
-    for (final entry in books) {
-      await db.put(_knowledgeBox, entry.id, entry.toJson());
     }
   }
 

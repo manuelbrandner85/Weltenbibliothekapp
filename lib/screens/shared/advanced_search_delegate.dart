@@ -2,9 +2,12 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 // OpenClaw v2.0
+import '../../data/buecher/buch_katalog.dart';
 import '../../models/knowledge_extended_models.dart';
 import '../../services/unified_knowledge_service.dart';
 // ⚡ PERFORMANCE HELPER
+import '../wissen/buecher/buchseite.dart';
+import '../wissen/buecher/einband.dart';
 import 'knowledge_reader_mode.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
@@ -196,7 +199,12 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
 
         final results = snapshot.data ?? [];
 
-        if (results.isEmpty) {
+        // Complete books match by title, author and subject.
+        final books = query.trim().isEmpty || _selectedCategories.isNotEmpty
+            ? const <Buch>[]
+            : buecherDerWelt(world).where((b) => b.passtZu(query)).toList();
+
+        if (results.isEmpty && books.isEmpty) {
           return _buildEmptyState(
             context,
             query.isNotEmpty
@@ -217,7 +225,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '${results.length} Ergebnisse',
+                    '${results.length + books.length} Ergebnisse',
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -250,9 +258,13 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
             // Results list
             Expanded(
               child: ListView.builder(
-                itemCount: results.length,
+                itemCount: books.length + results.length,
                 itemBuilder: (context, index) {
-                  return _buildResultTile(context, results[index]);
+                  if (index < books.length) {
+                    return _buildBookTile(context, books[index]);
+                  }
+                  return _buildResultTile(
+                      context, results[index - books.length]);
                 },
               ),
             ),
@@ -315,6 +327,27 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
     }
 
     return entries;
+  }
+
+  Widget _buildBookTile(BuildContext context, Buch buch) {
+    return ListTile(
+      leading: SizedBox(
+        width: 40,
+        child: Center(child: Einband(buch, breite: 36)),
+      ),
+      title: Text(
+        buch.titel,
+        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+      ),
+      subtitle: Text(
+        'Ganzes Buch von ${buch.autor}',
+        style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+      ),
+      onTap: () => Navigator.push<void>(
+        context,
+        MaterialPageRoute(builder: (_) => BuchAnsicht(buch)),
+      ),
+    );
   }
 
   Widget _buildResultTile(BuildContext context, KnowledgeEntry entry) {

@@ -3,8 +3,10 @@ import 'dart:math' as math;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
+import '../../data/buecher/buch_katalog.dart';
 import '../../models/knowledge_extended_models.dart';
 import '../../services/archive_video_service.dart';
+import '../../services/buecher_service.dart';
 import '../../services/cross_world_topics_service.dart';
 import '../../services/unified_knowledge_service.dart';
 import '../../utils/wb_network_image.dart';
@@ -12,7 +14,9 @@ import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_tabs.dart';
-import '../../widgets/wissen/bookshelf_3d_view.dart';
+import '../wissen/buecher/buchseite.dart';
+import '../wissen/buecher/einband.dart';
+import '../wissen/buecher/regal.dart';
 import '../wissen/cinematic_book_reader_screen.dart';
 import '../wissen/wissen_screen.dart';
 import 'advanced_search_delegate.dart';
@@ -28,7 +32,7 @@ const _heading = TextStyle(
 const _body = TextStyle(color: Colors.white, fontSize: 16, height: 1.3);
 const _note = TextStyle(color: Colors.white60, fontSize: 14, height: 1.3);
 
-/// Books, articles and practices of a world.
+/// Complete books, articles and practices of a world.
 class UnifiedKnowledgeTab extends StatefulWidget {
   final String world;
   const UnifiedKnowledgeTab({super.key, required this.world});
@@ -42,6 +46,9 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
   static const _all = 'Alle';
   static const _books = 'Bücher';
 
+  /// Entries about a book, not the book itself.
+  static const _reviews = 'Buchvorstellungen';
+
   final _svc = UnifiedKnowledgeService();
 
   List<KnowledgeEntry> _entries = [];
@@ -53,7 +60,10 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
   bool _loading = true;
   String _category = _all;
   int _tab = 0;
-  bool _shelf = false;
+  List<Buch> _savedBooks = const [];
+  List<BuchStand> _readBooks = const [];
+
+  late final int _bookCount = buecherDerWelt(widget.world).length;
 
   late final AnimationController _ambient = AnimationController(
     vsync: this,
@@ -87,12 +97,18 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
       final saved = await _svc.getFavorites(world: widget.world);
       final read = await _svc.getReadEntries(world: widget.world);
       final forYou = await _svc.getRecommendations(widget.world, limit: 12);
+      final savedBooks =
+          await BuecherService.instance.gemerkt(welt: widget.world);
+      final readBooks =
+          await BuecherService.instance.zuletzt(welt: widget.world);
       if (!mounted) return;
       setState(() {
         _entries = entries;
         _saved = saved;
         _read = read;
         _forYou = forYou;
+        _savedBooks = savedBooks;
+        _readBooks = readBooks;
       });
     } catch (e) {
       debugPrint('knowledge: $e');
@@ -122,7 +138,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
     final count = <String, int>{};
     for (final e in _entries) {
       final label = _categoryLabel(e.category);
-      if (label != _books) count[label] = (count[label] ?? 0) + 1;
+      if (label != _reviews) count[label] = (count[label] ?? 0) + 1;
     }
     final labels = count.keys.toList()
       ..sort((a, b) {
@@ -131,17 +147,19 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
       });
     return [
       _all,
-      if (_entries.any(_isBook)) _books,
+      if (_bookCount > 0) _books,
       ...labels,
+      if (_entries.any(_isReview)) _reviews,
     ];
   }
 
-  static bool _isBook(KnowledgeEntry e) =>
-      e.type == 'book' || _categoryLabel(e.category) == _books;
+  static bool _isReview(KnowledgeEntry e) =>
+      e.type == 'book' || _categoryLabel(e.category) == _reviews;
 
   List<KnowledgeEntry> get _filtered => switch (_category) {
         _all => _entries,
-        _books => _entries.where(_isBook).toList(),
+        _books => const [],
+        _reviews => _entries.where(_isReview).toList(),
         _ => _entries
             .where((e) => _categoryLabel(e.category) == _category)
             .toList(),
@@ -195,7 +213,13 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: WBTabs(
               world: _world,
-              labels: const ['Entdecken', 'Gespeichert', 'Verlauf', 'Für dich'],
+              labels: [
+                'Entdecken',
+                'Gespeichert',
+                'Verlauf',
+                // Recommendations are made from the entries of a world.
+                if (_entries.isNotEmpty) 'Für dich',
+              ],
               selected: _tab,
               onSelected: (i) => setState(() => _tab = i),
             ),
@@ -205,15 +229,22 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
               0 => _explore(),
               1 => _list(
                   _saved,
+                  [for (final b in _savedBooks) _bookRow(b, b.autor)],
                   'Noch nichts gespeichert. Tippe bei einem Eintrag auf das '
                   'Lesezeichen.',
                 ),
               2 => _list(
                   _read,
+                  [
+                    for (final s in _readBooks)
+                      if (buchMitId(s.id) case final Buch b)
+                        _bookRow(b, '${s.prozent} gelesen'),
+                  ],
                   'Noch nichts gelesen. Was du liest, steht dann hier.',
                 ),
               _ => _list(
                   _forYou,
+                  const [],
                   'Noch keine Empfehlungen. Sie kommen, sobald du ein paar '
                   'Einträge gelesen hast.',
                 ),
@@ -238,8 +269,12 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                   const Text('Wissen', style: _heading),
                   const SizedBox(height: 2),
                   Text(
-                    '${_entries.length} Einträge, ${_read.length} gelesen, '
-                    '${_saved.length} gespeichert',
+                    [
+                      if (_bookCount > 0) '$_bookCount Bücher',
+                      if (_entries.isNotEmpty) '${_entries.length} Einträge',
+                      '${_read.length + _readBooks.length} gelesen',
+                      '${_saved.length + _savedBooks.length} gespeichert',
+                    ].join(', '),
                     style: _note,
                   ),
                 ],
@@ -334,34 +369,6 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
 
   Widget _explore() {
     final items = _filtered;
-    final books = items.where((e) => e.type == 'book').toList();
-    final viewChoice = books.length < 3
-        ? null
-        : Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _choice('Liste', !_shelf, () => setState(() => _shelf = false)),
-              _choice('Regal', _shelf, () => setState(() => _shelf = true)),
-            ],
-          );
-
-    if (_shelf && viewChoice != null) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _filters(),
-          _section('${books.length} Bücher', trailing: viewChoice),
-          Expanded(
-            child: Bookshelf3DView(
-              books: books,
-              world: widget.world,
-              onTap: _open,
-            ),
-          ),
-        ],
-      );
-    }
-
     final start = _category == _all;
     final best = start
         ? _entries.where((e) => e.rating >= 4).take(3).toList()
@@ -371,7 +378,12 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
-          SliverToBoxAdapter(child: _filters()),
+          // A world with nothing but books needs no choice.
+          if (_categories.length > 2) SliverToBoxAdapter(child: _filters()),
+          if (_bookCount > 0 && (start || _category == _books))
+            SliverToBoxAdapter(
+              child: BuecherBereich(welt: widget.world, onZurueck: _load),
+            ),
           if (best.isNotEmpty) ...[
             SliverToBoxAdapter(child: _section('Empfohlen')),
             SliverList.list(children: best.map(_row).toList()),
@@ -398,13 +410,11 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
             ),
             SliverToBoxAdapter(child: _videoRow()),
           ],
-          SliverToBoxAdapter(
-            child: _section(
-              start ? 'Alle Einträge' : _category,
-              trailing: viewChoice,
+          if (items.isNotEmpty)
+            SliverToBoxAdapter(
+              child: _section(start ? 'Alle Einträge' : _category),
             ),
-          ),
-          if (items.isEmpty)
+          if (items.isEmpty && _bookCount == 0)
             const SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20),
@@ -518,8 +528,8 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
     );
   }
 
-  Widget _list(List<KnowledgeEntry> items, String empty) {
-    if (items.isEmpty) {
+  Widget _list(List<KnowledgeEntry> items, List<Widget> books, String empty) {
+    if (items.isEmpty && books.isEmpty) {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(32),
@@ -529,10 +539,39 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
     }
     return ListView.builder(
       padding: const EdgeInsets.only(top: 8, bottom: 40),
-      itemCount: items.length,
-      itemBuilder: (_, i) => _row(items[i]),
+      itemCount: books.length + items.length,
+      itemBuilder: (_, i) =>
+          i < books.length ? books[i] : _row(items[i - books.length]),
     );
   }
+
+  Widget _bookRow(Buch b, String note) => MergeSemantics(
+        child: InkWell(
+          onTap: () async {
+            await _push(BuchAnsicht(b));
+            if (mounted) await _load();
+          },
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
+            child: Row(
+              children: [
+                Einband(b, breite: 44),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(b.titel, style: _body),
+                      const SizedBox(height: 2),
+                      Text('Buch, $note', style: _note),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
 
   Widget _row(KnowledgeEntry e) {
     final saved = _saved.any((s) => s.id == e.id);
@@ -553,7 +592,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                   Text(
                     [
                       type,
-                      if (category != _books) category,
+                      if (category != _reviews) category,
                       if (e.readingTimeMinutes > 0)
                         '${e.readingTimeMinutes} Min.',
                     ].join(', '),
@@ -610,12 +649,12 @@ class _AmbientPainter extends CustomPainter {
   bool shouldRepaint(_AmbientPainter old) => old.color != color;
 }
 
-/// The data uses both spellings; the books already carry German names.
+/// The data uses both spellings.
 String _categoryLabel(String category) => switch (category) {
       'conspiracy' => 'Verschwörung',
       'ancientWisdom' || 'ancient_wisdom' => 'Alte Weisheit',
       'forbiddenKnowledge' || 'forbidden_knowledge' => 'Verbotenes Wissen',
-      'books' => 'Bücher',
+      'books' => 'Buchvorstellungen',
       'research' => 'Forschung',
       'meditation' => 'Meditation',
       'astrology' => 'Astrologie',
@@ -633,7 +672,7 @@ String _categoryLabel(String category) => switch (category) {
     };
 
 String _typeLabel(String type) => switch (type) {
-      'book' => 'Buch',
+      'book' => 'Buchvorstellung',
       'article' => 'Artikel',
       'video' => 'Video',
       'practice' => 'Übung',

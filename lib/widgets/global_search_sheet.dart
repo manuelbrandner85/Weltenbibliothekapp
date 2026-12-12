@@ -16,9 +16,11 @@ import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../data/buecher/buch_katalog.dart';
 import '../models/knowledge_extended_models.dart';
 import '../services/unified_knowledge_service.dart';
 import '../screens/shared/knowledge_reader_mode.dart';
+import '../screens/wissen/buecher/buchseite.dart';
 import '../screens/wissen/cinematic_book_reader_screen.dart';
 import 'user_quick_profile_sheet.dart';
 
@@ -165,6 +167,19 @@ class _GlobalSearchViewState extends State<_GlobalSearchView> {
             .toList())
         .onError((_, __) => <_Hit>[]);
 
+    // Complete books, also without network.
+    final books = query.trim().isEmpty
+        ? const <_Hit>[]
+        : [
+            for (final b in buchKatalog.where((b) => b.passtZu(query)).take(8))
+              _Hit(
+                title: b.titel,
+                subtitle: '${_worldLabel(b.welt)} · Buch von ${b.autor}',
+                category: _HitCategory.knowledge,
+                data: {'buch': b},
+              ),
+          ];
+
     try {
       final results = await Future.wait(
               [profilesFut, messagesFut, modulesFut, knowledgeFut])
@@ -174,12 +189,17 @@ class _GlobalSearchViewState extends State<_GlobalSearchView> {
         _profiles = results[0];
         _messages = results[1];
         _modules = results[2];
-        _knowledge = results[3];
+        _knowledge = [...books, ...results[3]];
         _loading = false;
       });
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ GlobalSearch error: $e');
-      if (mounted) setState(() => _loading = false);
+      if (mounted) {
+        setState(() {
+          _knowledge = books;
+          _loading = false;
+        });
+      }
     }
   }
 
@@ -416,7 +436,11 @@ class _HitTile extends StatelessWidget {
     switch (hit.category) {
       case _HitCategory.knowledge:
         final entry = hit.data['entry'];
-        if (entry is KnowledgeEntry) {
+        final book = hit.data['buch'];
+        if (book is Buch) {
+          nav.pop();
+          nav.push(MaterialPageRoute<void>(builder: (_) => BuchAnsicht(book)));
+        } else if (entry is KnowledgeEntry) {
           nav.pop();
           nav.push(MaterialPageRoute(
             builder: (_) => entry.type == 'book'

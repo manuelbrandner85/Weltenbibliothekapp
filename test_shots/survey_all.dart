@@ -234,6 +234,15 @@ import 'package:weltenbibliothek/services/recherche_abo_service.dart' as rt_abo;
 import 'package:weltenbibliothek/services/recherche_tief_service.dart' as rt_svc;
 import 'package:weltenbibliothek/services/youtube_service.dart' as rt_yt;
 import 'tief_fixture.dart';
+import 'buecher_fixture.dart';
+import 'package:weltenbibliothek/data/buecher/buch_katalog.dart' as bk;
+import 'package:weltenbibliothek/screens/shared/unified_knowledge_tab.dart' as bwt;
+import 'package:weltenbibliothek/screens/wissen/buecher/buchseite.dart' as bs;
+import 'package:weltenbibliothek/screens/wissen/buecher/leser.dart' as bl;
+import 'package:weltenbibliothek/screens/wissen/buecher/leser_blaetter.dart' as blb;
+import 'package:weltenbibliothek/screens/wissen/buecher/papier.dart' as bp;
+import 'package:weltenbibliothek/screens/wissen/buecher/regal.dart' as br;
+import 'package:weltenbibliothek/services/buecher_service.dart' as bsv;
 import 'package:weltenbibliothek/screens/onboarding/welcome_tour_screen.dart' as tour;
 import 'package:weltenbibliothek/screens/onboarding/whats_new_screen.dart' as wnew;
 import 'package:weltenbibliothek/screens/onboarding/world_intro.dart' as wintro;
@@ -314,6 +323,20 @@ Future<void> _font(String family, String file) async {
   await (FontLoader(family)..addFont(Future.value(ByteData.sublistView(bytes))))
       .load();
 }
+
+/// Puts the sample book in place before a page of the library is built.
+Widget _buecher(Widget Function() seite, [String papier = 'hell']) {
+  bsv.BuecherService.instance = BeispielBuecher(papier);
+  return seite();
+}
+
+Widget _regal(String welt, {bool liste = false}) => _buecher(() => Material(
+      color: const Color(0xFF15110D),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.only(top: 32),
+        child: br.BuecherBereich(welt: welt, liste: liste),
+      ),
+    ));
 
 void main() {
   final screens = <String, Widget Function()>{
@@ -851,6 +874,51 @@ void main() {
     'vorhang_research_tab': () => const s161.VorhangResearchTab(),
     'vorhang_symbol_decoder': () => const s162.VorhangSymbolDecoderScreen(),
     'vorhang_modul': () => const s163.VorhangModulScreen(),
+    for (final welt in const ['materie', 'energie', 'vorhang', 'ursprung'])
+      'buecher_regal_$welt': () => _regal(welt),
+    'buecher_liste': () => _regal('ursprung', liste: true),
+    'buecher_wissen_tab': () =>
+        _buecher(() => const bwt.UnifiedKnowledgeTab(world: 'vorhang')),
+    for (final id in const [
+      'golther_mythologie',
+      'nietzsche_zarathustra',
+      'darwin_arten',
+    ])
+      'buecher_buch_$id': () =>
+          _buecher(() => bs.BuchAnsicht(bk.buchMitId(id)!)),
+    'buecher_titelseite': () =>
+        _buecher(() => bl.Leser(bk.buchMitId('golther_mythologie')!)),
+    'buecher_inhalt': () => _buecher(() {
+          final buch = bk.buchMitId('golther_mythologie')!;
+          return blb.InhaltSeite(
+            buch: buch,
+            inhalt: beispielBuch(buch),
+            aktuell: 2,
+            farben: bp.Lesefarben.hell,
+          );
+        }),
+    for (final papier in const ['hell', 'sepia', 'nacht'])
+      'buecher_lesen_$papier': () => _buecher(
+            () => bl.Leser(
+              bk.buchMitId('golther_mythologie')!,
+              start: const bsv.BuchStelle(2, 0),
+            ),
+            papier,
+          ),
+    'buecher_lesen_mitte': () => _buecher(
+          () => bl.Leser(
+            bk.buchMitId('golther_mythologie')!,
+            start: const bsv.BuchStelle(2, 1500),
+            leisten: true,
+          ),
+        ),
+    'buecher_suche': () => _buecher(
+          () => blb.SuchSeite(
+            inhalt: beispielBuch(bk.buchMitId('golther_mythologie')!),
+            farben: bp.Lesefarben.hell,
+            frage: 'meer',
+          ),
+        ),
   };
 
   setUpAll(() async {
@@ -917,6 +985,17 @@ void main() {
       for (var w = 100; w < 1000; w += 100) 'Inter_$w',
     ]) {
       await _font(family, 'Roboto-Regular.ttf');
+    }
+    // Book pages in a real serif where the machine has one.
+    final serif = File(
+        '/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf');
+    if (serif.existsSync()) {
+      await (FontLoader('serif')
+            ..addFont(Future.value(
+                ByteData.sublistView(serif.readAsBytesSync()))))
+          .load();
+    } else {
+      await _font('serif', 'Roboto-Regular.ttf');
     }
     await _font('MaterialIcons', 'MaterialIcons-Regular.otf');
     await loadWBSymbols();
@@ -993,6 +1072,8 @@ void main() {
         'archetype_calculator', 'hermetic_calculator', 'energie_day',
         'deine_muster', 'uebung_tag', 'god_chat_isis', 'symbol_ursprung',
         'alt_text', 'wortlinie', 'draussen', 'wissenskarte',
+        'buecher_regal_materie', 'buecher_regal_energie',
+        'buecher_regal_vorhang', 'buecher_regal_ursprung', 'buecher_liste',
         'botschaften', 'botschaften_logen', 'botschaft_reise',
         'botschaft_bernard_bianca', 'botschaft_arielle_cover',
         'botschaft_loewen_staub', 'botschaft_sehtafel', 'botschaft_club_33',
@@ -1015,6 +1096,7 @@ void main() {
       }
       // The same page in a browser window on a PC.
       if (const {
+        'buecher_regal_ursprung', 'buecher_lesen_hell',
         'web_login', 'portal_home', 'world_vorhang', 'world_energie',
         'spirit_tab_modern', 'numerology_calculator', 'birth_chart_360',
         'tarot_oracle', 'ursprung_chat_tab', 'world_news', 'world_learn',

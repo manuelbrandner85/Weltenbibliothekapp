@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../models/community_post.dart';
 import '../../models/favorite.dart';
 import '../../models/knowledge_extended_models.dart';
+import '../../services/buecher_service.dart';
 import '../../services/community_service.dart';
 import '../../services/favorites_service.dart';
 import '../../services/unified_knowledge_service.dart';
@@ -16,6 +17,7 @@ import '../../widgets/wb/wb_tabs.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../materie/kaninchenbau/kaninchenbau_screen.dart';
 import '../materie/kaninchenbau/screens/my_investigations_screen.dart';
+import '../wissen/buecher/buchseite.dart';
 import '../wissen/cinematic_book_reader_screen.dart';
 import 'knowledge_reader_mode.dart';
 
@@ -121,7 +123,18 @@ class WorldSavedScreen extends StatelessWidget {
   Future<List<_Saved>> _knowledge() async {
     final service = UnifiedKnowledgeService();
     final list = await service.getFavorites(world: world.name);
+    final books = await BuecherService.instance.gemerkt(welt: world.name);
     return [
+      for (final b in books)
+        _Saved(
+          title: b.titel,
+          sub: 'Buch von ${b.autor}',
+          open: (context) => Navigator.push<void>(
+            context,
+            MaterialPageRoute(builder: (_) => BuchAnsicht(b)),
+          ),
+          remove: () => BuecherService.instance.setzeGemerkt(b.id, false),
+        ),
       for (final KnowledgeEntry e in list)
         _Saved(
           title: e.title,
