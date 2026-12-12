@@ -19,6 +19,9 @@ import 'tools/reality_architect_screen.dart';
 import 'tools/rv_trainer_screen.dart';
 import 'ursprung_timeline_screen.dart';
 import 'nature_place_screen.dart';
+import 'alte_texte_screen.dart';
+import 'draussen_screen.dart';
+import 'wortlinie_screen.dart';
 import '../shared/lehre_screens.dart';
 
 /// Start page of the world Ursprung.
@@ -72,6 +75,13 @@ class UrsprungHomeTab extends StatelessWidget {
               label: 'Naturorte',
               sub: 'Wald, Meer, Regen und Bergsee hören',
               onTap: () => go(const NaturePlacesScreen()),
+            ),
+            WBWay(
+              photo: 'assets/live/nature_bergsee.webp',
+              icon: Icons.place_outlined,
+              label: 'Draußen, jetzt',
+              sub: 'Wetter, Himmel und Arten bei dir',
+              onTap: () => go(const DraussenScreen()),
             ),
             WBWay(
               photo: wbToolPhoto('ursprung_gateway'),
@@ -165,6 +175,20 @@ class UrsprungHomeTab extends StatelessWidget {
               label: 'Zeitleiste',
               sub: 'Die Ursprünge der Menschheit',
               onTap: () => go(const UrsprungTimelineScreen()),
+            ),
+            WBWay(
+              photo: 'assets/hall/wide.webp',
+              icon: Icons.history_edu,
+              label: 'Alte Texte im Original',
+              sub: 'Urtext und Übersetzung, Wort für Wort',
+              onTap: () => go(const AlteTexteScreen()),
+            ),
+            WBWay(
+              photo: wbToolPhoto('ursprung_sprachen'),
+              icon: Icons.account_tree_outlined,
+              label: 'Ursprungs-Linie',
+              sub: 'Woher ein Wort kommt',
+              onTap: () => go(const WortlinieScreen()),
             ),
             WBWay(
               photo: wbToolPhoto('ursprung_quanten'),

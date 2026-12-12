@@ -5,7 +5,7 @@
 -- technique ids. No text, no user id, no IP.
 -- A source is shown only with at least three different contributors, and
 -- only if it is on the worker's fixed list of media and parties or an admin
--- released it. Everything here is read and written by the worker with the
+-- released it (freigegeben_at). Everything here is read and written by the worker with the
 -- service role only.
 
 CREATE TABLE IF NOT EXISTS public.vorhang_quelle (
@@ -14,6 +14,13 @@ CREATE TABLE IF NOT EXISTS public.vorhang_quelle (
   art         text        NOT NULL DEFAULT 'sonstiges',
   -- On the fixed list: may be shown without review.
   frei        boolean     NOT NULL DEFAULT false,
+  -- Review by an admin for sources not on the list. Written only by the
+  -- worker with the service role, the decision only via an admin route.
+  pruefen_seit    timestamptz,
+  freigegeben_at  timestamptz,
+  freigegeben_von text,
+  abgelehnt_at    timestamptz,
+  abgelehnt_von   text,
   created_at  timestamptz NOT NULL DEFAULT now(),
   CHECK (length(quelle_key) BETWEEN 2 AND 60)
 );
@@ -73,15 +80,19 @@ $$;
 
 -- Sources with at least p_min contributors.
 CREATE OR REPLACE FUNCTION public.vorhang_quelle_liste(p_min integer)
-RETURNS TABLE (quelle_key text, quelle_name text, art text, frei boolean, beitraege bigint)
+RETURNS TABLE (quelle_key text, quelle_name text, art text, frei boolean,
+               freigegeben boolean, abgelehnt boolean, beitraege bigint)
 LANGUAGE sql
 STABLE
 SET search_path = public
 AS $$
-  SELECT q.quelle_key, q.quelle_name, q.art, q.frei, count(b.beitrag) AS beitraege
+  SELECT q.quelle_key, q.quelle_name, q.art, q.frei,
+         q.freigegeben_at IS NOT NULL AS freigegeben,
+         q.abgelehnt_at IS NOT NULL AS abgelehnt,
+         count(b.beitrag) AS beitraege
     FROM public.vorhang_quelle q
     JOIN public.vorhang_quelle_beitrag b ON b.quelle_key = q.quelle_key
-   GROUP BY q.quelle_key, q.quelle_name, q.art, q.frei
+   GROUP BY q.quelle_key, q.quelle_name, q.art, q.frei, q.freigegeben_at, q.abgelehnt_at
   HAVING count(b.beitrag) >= p_min
    ORDER BY beitraege DESC
    LIMIT 200;

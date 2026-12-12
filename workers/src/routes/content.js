@@ -41,6 +41,10 @@ export async function handleContentRoutes(request, env, ctx, url, path, method) 
         }
         const title = String(body.title || '').trim().slice(0, 200);
         if (!title) return errorResponse('title pflicht', 400);
+        // Reserved for the worker's own moderation of source patterns.
+        if (String(body.target_id || '').trim().toLowerCase().startsWith('quelle_muster:')) {
+          return errorResponse('target_id nicht erlaubt', 400);
+        }
         const payload = {
           user_id: body.user_id ? String(body.user_id).slice(0, 200) : null,
           username: body.username ? String(body.username).slice(0, 80) : null,

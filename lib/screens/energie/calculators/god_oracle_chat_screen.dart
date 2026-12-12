@@ -1073,9 +1073,9 @@ class _GodChatViewState extends State<_GodChatView> {
         'kontext': kontext,
       });
       if (r.antwort.isEmpty) return false;
-      final personal = kontext.containsKey('profil') ||
-          kontext.containsKey('berechnungen') ||
-          kontext.containsKey('anliegen');
+      // With consent question and answer always count as personal: the
+      // context or the history sent along may hold profile values.
+      final personal = consent;
       if (personal && _messages.isNotEmpty) _messages.last.mitProfil = true;
       if (consent && (art == 'persoenlich' || art == 'uebung')) {
         await GoetterGedaechtnis.merken(name, text);

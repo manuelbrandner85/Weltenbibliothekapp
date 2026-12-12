@@ -209,34 +209,36 @@ test('the same reader counts once per source', async () => {
   assert.equal(r.body.schonGezaehlt, true);
 });
 
-test('a free-typed name or a person goes to the admin at three contributors', async () => {
+test('a free-typed name or a person waits for an admin at three contributors', async () => {
   const sent = [];
   globalThis.fetch = async (u, init) => {
     sent.push({ u: String(u), method: init?.method || 'GET', body: init?.body ? JSON.parse(init.body) : null });
     if (String(u).includes('rpc/')) return new Response('3');
-    if (String(u).includes('user_reports?select=id')) return new Response('[]');
     return new Response('');
   };
   const r = await post(await jwt({ sub: 'u3' }), { quelle: 'Max Mustermann', art: 'person', techniken: ['angst'] });
   assert.equal(r.body.frei, false);
   const rpc = sent.find((x) => x.u.includes('rpc/vorhang_quelle_beitragen'));
   assert.equal(rpc.body.p_frei, false);
-  const report = sent.find((x) => x.method === 'POST' && /\/user_reports$/.test(x.u));
-  assert.equal(report.body.target_id, 'quelle_muster:max mustermann');
-  assert.equal(report.body.status, 'open');
+  const mark = sent.find((x) => x.method === 'PATCH');
+  assert.match(mark.u, /\/vorhang_quelle\?quelle_key=eq\.max%20mustermann&pruefen_seit=is\.null$/);
+  assert.ok(mark.body.pruefen_seit);
+  assert.ok(!sent.some((x) => x.u.includes('user_reports')), 'no user-writable table involved');
 });
 
-test('only listed or released sources with three contributors are shown', async () => {
+test('only listed or released, not rejected sources with three contributors are shown', async () => {
+  const urls = [];
   globalThis.fetch = async (u) => {
     const s = String(u);
+    urls.push(s);
     if (s.includes('rpc/vorhang_quelle_liste')) {
       return new Response(JSON.stringify([
-        { quelle_key: 'zdf', quelle_name: 'ZDF', art: 'sender', frei: true, beitraege: 5 },
-        { quelle_key: 'max mustermann', quelle_name: 'Max Mustermann', art: 'person', frei: false, beitraege: 9 },
-        { quelle_key: 'marke a', quelle_name: 'Marke A', art: 'marke', frei: false, beitraege: 4 },
+        { quelle_key: 'zdf', quelle_name: 'ZDF', art: 'sender', frei: true, freigegeben: false, abgelehnt: false, beitraege: 5 },
+        { quelle_key: 'max mustermann', quelle_name: 'Max Mustermann', art: 'person', frei: false, freigegeben: false, abgelehnt: false, beitraege: 9 },
+        { quelle_key: 'marke a', quelle_name: 'Marke A', art: 'marke', frei: false, freigegeben: true, abgelehnt: false, beitraege: 4 },
+        { quelle_key: 'marke b', quelle_name: 'Marke B', art: 'marke', frei: false, freigegeben: false, abgelehnt: true, beitraege: 4 },
       ]));
     }
-    if (s.includes('user_reports')) return new Response(JSON.stringify([{ target_id: 'quelle_muster:marke a' }]));
     if (s.includes('rpc/vorhang_quelle_techniken')) return new Response(JSON.stringify([{ technik: 'angst', anzahl: 4 }]));
     return new Response('[]');
   };
@@ -248,6 +250,21 @@ test('only listed or released sources with three contributors are shown', async 
   assert.equal(shown.body.genug, true);
   assert.equal(shown.body.texte, 4);
   assert.deepEqual(shown.body.techniken.map((t) => [t.id, t.anteil]), [['angst', 100]]);
+  assert.ok(!urls.some((x) => x.includes('user_reports')));
+});
+
+test('review routes need an admin', async () => {
+  globalThis.fetch = async () => new Response('[]');
+  const a = await call('/api/welten/quelle-muster/pruefen', qmEnv);
+  assert.equal(a.status, 403);
+  const b = await call('/api/welten/quelle-muster/entscheiden', qmEnv, { method: 'POST', body: JSON.stringify({ key: 'marke a', freigeben: true }) });
+  assert.equal(b.status, 403);
+});
+
+test('users cannot file reports into the source review', async () => {
+  globalThis.fetch = async () => new Response('[]', { status: 201 });
+  const r = await call('/api/reports', qmEnv, { method: 'POST', body: JSON.stringify({ type: 'content', title: 'x', target_id: 'Quelle_Muster:marke a' }) });
+  assert.equal(r.status, 400);
 });
 
 test('counting without a source is refused', async () => {

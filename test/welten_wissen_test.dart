@@ -11,6 +11,9 @@ import 'package:weltenbibliothek/services/tag_himmel.dart';
 import 'package:weltenbibliothek/services/uebung_des_tages.dart';
 import 'package:weltenbibliothek/services/welten_wissen_service.dart';
 import 'package:weltenbibliothek/services/himmel_jetzt.dart';
+import 'package:weltenbibliothek/data/unified_map_data.dart';
+import 'package:weltenbibliothek/widgets/welten/wissenskarte_blatt.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:weltenbibliothek/widgets/energie/rechenweg_box.dart';
 import 'package:weltenbibliothek/widgets/goetter/lebendiger_gott.dart';
 
@@ -254,6 +257,29 @@ void main() {
       expect(sun.hoehe, closeTo(14.4, 1.5));
       expect(sun.himmelsrichtung, 'Süden');
       expect(sky.every((o) => o.hoehe > 0), isTrue);
+    });
+  });
+
+  group('Wissenskarte', () {
+    test('nearby markers from all layers, nearest first', () {
+      const far = UnifiedMapMarker(
+          layerId: 'kraftorte', name: 'Fern', position: LatLng(10, 10), description: '');
+      const near = UnifiedMapMarker(
+          layerId: 'geopolitik', name: 'Nah', position: LatLng(52.6, 13.4), description: '');
+      const nearer = UnifiedMapMarker(
+          layerId: 'symbolorte', name: 'Näher', position: LatLng(52.52, 13.41), description: '');
+      final r = markerInDerNaehe([far, near, nearer], const LatLng(52.52, 13.405));
+      expect(r.map((m) => m.name), ['Näher', 'Nah']);
+    });
+
+    test('the year slider keeps events up to the year, oldest first', () {
+      const e = [
+        OrtEreignis(jahr: 1926, titel: 'B', url: ''),
+        OrtEreignis(jahr: -500, titel: 'A', url: ''),
+        OrtEreignis(jahr: 2001, titel: 'C', url: ''),
+      ];
+      expect(ereignisseBis(e, 1950).map((x) => x.titel), ['A', 'B']);
+      expect(ereignisseBis(e, -600), isEmpty);
     });
   });
 }

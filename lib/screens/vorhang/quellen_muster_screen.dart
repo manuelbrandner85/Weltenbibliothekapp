@@ -7,6 +7,7 @@
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../services/admin_auth_service.dart';
 import '../../services/upload_auth.dart';
 import '../../services/welten_wissen_service.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
@@ -214,6 +215,7 @@ class _QuellenMusterScreenState extends State<QuellenMusterScreen> {
     super.initState();
     _liste = widget.initialListe;
     _muster = widget.initialMuster;
+    if (widget.initialListe == null) _checkAdmin();
     if (_liste == null) _loadList();
     final s = widget.start;
     if (_muster == null && s != null) {
@@ -226,6 +228,17 @@ class _QuellenMusterScreenState extends State<QuellenMusterScreen> {
   void dispose() {
     _query.dispose();
     super.dispose();
+  }
+
+  Map<String, String> _admin = const {};
+
+  Future<void> _checkAdmin() async {
+    try {
+      final h = await AdminAuthService.instance.headers();
+      if (mounted) setState(() => _admin = h);
+    } catch (_) {
+      // Not an admin.
+    }
   }
 
   Future<void> _loadList() async {
@@ -316,6 +329,19 @@ class _QuellenMusterScreenState extends State<QuellenMusterScreen> {
                 _open(q.quelle);
               },
             ),
+        if (_admin.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => Navigator.push<void>(
+              context,
+              MaterialPageRoute(
+                  builder: (_) =>
+                      QuellenPruefenScreen(adminHeaders: _admin, service: _svc)),
+            ),
+            icon: const Icon(Icons.verified_outlined),
+            label: const Text('Quellen prüfen (Team)'),
+          ),
+        ],
         const SizedBox(height: 12),
         const Text(
           'Wichtig: Gezählt wird, was die Wortregeln und der KI-Zweitblick '
@@ -377,5 +403,98 @@ class _QuellenMusterScreenState extends State<QuellenMusterScreen> {
           ),
         ),
     ];
+  }
+}
+
+/// Team only: sources outside the fixed list wait here once three people
+/// counted them. Released ones appear in Muster der Quellen.
+class QuellenPruefenScreen extends StatefulWidget {
+  const QuellenPruefenScreen(
+      {super.key, required this.adminHeaders, required this.service});
+  final Map<String, String> adminHeaders;
+  final WeltenWissenService service;
+
+  @override
+  State<QuellenPruefenScreen> createState() => _QuellenPruefenScreenState();
+}
+
+class _QuellenPruefenScreenState extends State<QuellenPruefenScreen> {
+  List<QuelleKurz>? _list;
+  String? _error;
+  final Set<String> _busy = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    setState(() => _error = null);
+    try {
+      final l = await widget.service.quellenPruefen(widget.adminHeaders);
+      if (mounted) setState(() => _list = l);
+    } on WissenNetError catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    }
+  }
+
+  Future<void> _decide(QuelleKurz q, bool frei) async {
+    setState(() => _busy.add(q.key));
+    try {
+      await widget.service
+          .quelleEntscheiden(q.key, frei, widget.adminHeaders);
+      if (mounted) setState(() => _list?.removeWhere((x) => x.key == q.key));
+    } on WissenNetError catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _busy.remove(q.key));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final list = _list;
+    return WBSubPage(
+      world: WBWorld.vorhang,
+      title: 'Quellen prüfen',
+      onRefresh: _load,
+      children: [
+        const Text(
+          'Diese Quellen stehen nicht auf der festen Liste von Medien und '
+          'Parteien und haben drei Beiträge. Erst nach Freigabe erscheinen '
+          'sie öffentlich. Personen nur freigeben, wenn sie öffentlich für '
+          'eine Organisation sprechen.',
+          style: _text,
+        ),
+        const SizedBox(height: 12),
+        if (_error != null) WissenFehler(_error!, onRetry: _load),
+        if (list == null && _error == null) const WissenLaden('Ich lade …'),
+        if (list != null && list.isEmpty)
+          const Text('Nichts zu prüfen.', style: _text),
+        if (list != null)
+          for (final q in list)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(q.quelle,
+                  style: const TextStyle(color: Colors.white, fontSize: 16)),
+              subtitle:
+                  Text(quelleArten[q.art] ?? 'Sonstiges', style: _soft),
+              trailing: _busy.contains(q.key)
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2))
+                  : Row(mainAxisSize: MainAxisSize.min, children: [
+                      TextButton(
+                          onPressed: () => _decide(q, false),
+                          child: const Text('Ablehnen')),
+                      TextButton(
+                          onPressed: () => _decide(q, true),
+                          child: const Text('Freigeben')),
+                    ]),
+            ),
+      ],
+    );
   }
 }

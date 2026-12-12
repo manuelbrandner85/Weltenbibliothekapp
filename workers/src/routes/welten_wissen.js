@@ -11,6 +11,8 @@
 //   GET  /api/welten/lehre-beispiele?titel=&kern=   Vorhang: real cases of a lesson
 //   GET  /api/welten/quelle-muster[?quelle=]        Vorhang: pressure per source
 //   POST /api/welten/quelle-muster        Vorhang: count one checked text (signed in, once per source)
+//   GET  /api/welten/quelle-muster/pruefen      Admin: sources waiting for review
+//   POST /api/welten/quelle-muster/entscheiden  Admin: release or reject a source
 //   POST /api/goetter/chat                Energie: talk with a deity
 //
 // Proof levels everywhere: belegt, berichtet, umstritten, offen.
@@ -21,7 +23,7 @@ import { errorResponse, jsonResponse } from '../lib/http.js';
 import { fetchSource, stripHtml } from '../lib/research.js';
 import { translateToDe } from '../lib/translate.js';
 import { rateLimitKey } from '../../media.mjs';
-import { verifyAnonJwt } from '../lib/auth.js';
+import { requireAdmin, verifyAnonJwt } from '../lib/auth.js';
 import { readBounded, TECHNIQUES } from './vorhang_detector.js';
 
 const DAY = 86400;
@@ -972,31 +974,52 @@ async function supa(env, path, init = {}) {
   return t ? JSON.parse(t) : null;
 }
 
-const MOD_PREFIX = 'quelle_muster:';
-
-/// Keys an admin released in the reports inbox (status resolved).
-async function released(env, keys) {
-  if (!keys.length) return new Set();
-  const list = keys.map((k) => `"${MOD_PREFIX}${k.replace(/"/g, '')}"`).join(',');
-  const rows = await supa(env, `user_reports?select=target_id&status=eq.resolved&target_id=in.(${enc(list)})`) || [];
-  return new Set(rows.map((r) => String(r.target_id).slice(MOD_PREFIX.length)));
+/// A source that is not on the fixed list waits for an admin from now on.
+async function askAdmin(env, key) {
+  await supa(env, `vorhang_quelle?quelle_key=eq.${enc(key)}&pruefen_seit=is.null`, {
+    method: 'PATCH',
+    headers: { Prefer: 'return=minimal' },
+    body: JSON.stringify({ pruefen_seit: new Date().toISOString() }),
+  });
 }
 
-/// A source that is not on the fixed list goes to the reports inbox once.
-async function askAdmin(env, key, name, art) {
-  const target = `${MOD_PREFIX}${key}`;
-  const have = await supa(env, `user_reports?select=id&target_id=eq.${enc(target)}&limit=1`) || [];
-  if (have.length) return;
-  await supa(env, 'user_reports', {
-    method: 'POST',
-    headers: { Prefer: 'return=minimal' },
-    body: JSON.stringify({
-      type: 'content', severity: 'low', status: 'open', target_id: target,
-      title: `Quellen-Muster prüfen: ${name}`,
-      body: `Drei Leserinnen oder Leser haben Texte der Quelle „${name}“ (${art}) im Manipulations-Detektor gezählt. Sie steht nicht auf der festen Liste und wird erst gezeigt, wenn du diese Meldung auf „erledigt“ setzt. Auf „verworfen“ bleibt sie unsichtbar. Personen nur freigeben, wenn sie öffentlich als Sprecher einer Organisation auftreten.`,
-      context: { quelle_key: key, art },
-    }),
-  });
+/// Admin: sources waiting for review.
+async function handlePruefen(request, env) {
+  const { caller, response } = await requireAdmin(request, env);
+  if (response) return response;
+  try {
+    const rows = await supa(env, 'vorhang_quelle?select=quelle_key,quelle_name,art,pruefen_seit&pruefen_seit=not.is.null&freigegeben_at=is.null&abgelehnt_at=is.null&order=pruefen_seit.asc&limit=100') || [];
+    return jsonResponse({ quellen: rows.map((r) => ({ key: r.quelle_key, quelle: r.quelle_name, art: r.art, seit: r.pruefen_seit })), admin: caller.username });
+  } catch (_) {
+    return errorResponse('Die Liste ist gerade nicht erreichbar.', 503);
+  }
+}
+
+/// Admin: release or reject one source. Written with the service role.
+async function handleEntscheiden(request, env) {
+  const { caller, response } = await requireAdmin(request, env);
+  if (response) return response;
+  let body;
+  try {
+    body = JSON.parse(await readBounded(request, 1024));
+  } catch (_) {
+    return errorResponse('Ungültige Anfrage', 400);
+  }
+  const key = sourceKey(body?.key);
+  if (!key || typeof body?.freigeben !== 'boolean') return errorResponse('key und freigeben fehlen', 400);
+  const now = new Date().toISOString();
+  const who = String(caller.username || caller.userId || 'admin').slice(0, 80);
+  const patch = body.freigeben
+    ? { freigegeben_at: now, freigegeben_von: who, abgelehnt_at: null, abgelehnt_von: null }
+    : { abgelehnt_at: now, abgelehnt_von: who, freigegeben_at: null, freigegeben_von: null };
+  try {
+    await supa(env, `vorhang_quelle?quelle_key=eq.${enc(key)}`, {
+      method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(patch),
+    });
+  } catch (_) {
+    return errorResponse('Die Entscheidung konnte nicht gespeichert werden.', 503);
+  }
+  return jsonResponse({ ok: true, key, freigegeben: body.freigeben });
 }
 
 async function handleQuelleMuster(request, env, url, method) {
@@ -1034,14 +1057,14 @@ async function handleQuelleMuster(request, env, url, method) {
       return errorResponse('Die Auswertung ist gerade nicht erreichbar. Dein Ergebnis bleibt auf dem Handy.', 503);
     }
     if (n === -1) return jsonResponse({ ok: true, schonGezaehlt: true, quelle: name, frei });
-    if (!frei && n === MIN_TEXTE) await askAdmin(env, key, name, art).catch(() => {});
+    if (!frei && n >= MIN_TEXTE) await askAdmin(env, key).catch(() => {});
     return jsonResponse({ ok: true, schonGezaehlt: false, quelle: name, frei });
   }
   const q = url.searchParams.get('quelle');
   try {
     const list = await supa(env, 'rpc/vorhang_quelle_liste', { method: 'POST', body: JSON.stringify({ p_min: MIN_TEXTE }) }) || [];
-    const ok = await released(env, list.filter((r) => !r.frei).map((r) => r.quelle_key));
-    const shown = list.filter((r) => r.frei || ok.has(r.quelle_key));
+    // Shown: on the fixed list, or released by an admin and not rejected.
+    const shown = list.filter((r) => !r.abgelehnt && (r.frei || r.freigegeben));
     if (q) {
       const key = sourceKey(q);
       if (!key) return errorResponse('Quelle fehlt.', 400);
@@ -1217,6 +1240,14 @@ export async function handleWeltenWissenRoutes(request, env, ctx, url, path, met
   }
   if (!path.startsWith('/api/welten/')) return NO_MATCH;
   const route = path.slice('/api/welten/'.length);
+  if (route === 'quelle-muster/pruefen') {
+    if (method !== 'GET') return errorResponse('Nur GET', 405);
+    return handlePruefen(request, env);
+  }
+  if (route === 'quelle-muster/entscheiden') {
+    if (method !== 'POST') return errorResponse('Nur POST', 405);
+    return handleEntscheiden(request, env);
+  }
   if (route === 'quelle-muster') {
     if (method !== 'GET' && method !== 'POST') return errorResponse('Nur GET oder POST', 405);
     return handleQuelleMuster(request, env, url, method);

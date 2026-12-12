@@ -531,10 +531,13 @@ class QuelleGezaehlt {
 }
 
 class QuelleKurz {
-  const QuelleKurz(this.quelle, this.art, this.texte);
+  const QuelleKurz(this.quelle, this.art, this.texte, {this.key = ''});
   final String quelle;
   final String art;
   final int texte;
+
+  /// Source key, only in the admin review list.
+  final String key;
 }
 
 class GoetterAntwort {
@@ -650,9 +653,10 @@ class WeltenWissenService {
           await _get('/api/welten/wort', {'w': w, 'lang': sprache}));
 
   Future<NaturLive> natur(double lat, double lng) async =>
+      // Rounded to about a kilometre: enough for weather and sightings.
       NaturLive.fromJson(await _get('/api/welten/natur', {
-        'lat': lat.toStringAsFixed(4),
-        'lng': lng.toStringAsFixed(4),
+        'lat': lat.toStringAsFixed(2),
+        'lng': lng.toStringAsFixed(2),
       }));
 
   Future<OrtWissen> ort(double lat, double lng, {int km = 8}) async =>
@@ -702,6 +706,35 @@ class WeltenWissenService {
       frei: j['frei'] == true,
     );
   }
+
+  /// Admin: sources waiting for review. [adminHeaders] from
+  /// AdminAuthService.
+  Future<List<QuelleKurz>> quellenPruefen(
+      Map<String, String> adminHeaders) async {
+    final http.Response res;
+    try {
+      res = await _client
+          .get(_uri('/api/welten/quelle-muster/pruefen'),
+              headers: adminHeaders)
+          .timeout(const Duration(seconds: 30));
+    } catch (_) {
+      throw const WissenNetError(
+          'Keine Verbindung. Bitte prüf dein Internet und versuch es noch '
+          'einmal.');
+    }
+    final j = _decode(res);
+    return [
+      for (final q in _list(j['quellen']))
+        QuelleKurz(_s(q['quelle']), _s(q['art']), 0, key: _s(q['key'])),
+    ];
+  }
+
+  /// Admin: release or reject one source.
+  Future<void> quelleEntscheiden(
+          String key, bool freigeben, Map<String, String> adminHeaders) =>
+      _post('/api/welten/quelle-muster/entscheiden',
+          {'key': key, 'freigeben': freigeben},
+          headers: adminHeaders);
 
   Future<GoetterAntwort> goetterChat(Map<String, dynamic> body) async =>
       GoetterAntwort.fromJson(await _post('/api/goetter/chat', body));

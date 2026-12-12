@@ -31,6 +31,12 @@ import 'package:weltenbibliothek/services/spirit_muster.dart' as ww4;
 import 'package:weltenbibliothek/services/welten_wissen_service.dart' as ww5;
 import 'package:weltenbibliothek/widgets/energie/uebung_tag_karte.dart' as ww6;
 import 'package:weltenbibliothek/widgets/goetter/lebendiger_gott.dart' as ww7;
+import 'package:weltenbibliothek/screens/ursprung/alte_texte_screen.dart' as ww8;
+import 'package:weltenbibliothek/screens/ursprung/wortlinie_screen.dart' as ww9;
+import 'package:weltenbibliothek/screens/ursprung/draussen_screen.dart' as ww10;
+import 'package:weltenbibliothek/widgets/welten/wissenskarte_blatt.dart' as ww11;
+import 'package:weltenbibliothek/data/unified_map_data.dart' as ww12;
+import 'package:latlong2/latlong.dart' as ww13;
 import 'package:weltenbibliothek/screens/achievements_screen.dart' as s0;
 import 'package:weltenbibliothek/screens/daily_challenges_screen.dart' as s3;
 import 'package:weltenbibliothek/screens/energie/astral_journal_screen.dart' as s5;
@@ -492,6 +498,60 @@ void main() {
       s31.GodOracleChatScreen.openWith = 'Isis';
       return const s31.GodOracleChatScreen();
     },
+    'alte_texte': () => const ww8.AlteTexteScreen(initial: [
+          ww5.AltTextInfo(id: 'genesis', titel: 'Schöpfung', stelle: 'Genesis 1,1-5', sprache: 'he', sprachName: 'Hebräisch', kultur: 'Israel'),
+          ww5.AltTextInfo(id: 'ilias', titel: 'Ilias, Anfang', stelle: 'Gesang 1,1-7', sprache: 'grc', sprachName: 'Altgriechisch', kultur: 'Griechenland'),
+        ]),
+    'alt_text': () => const ww8.AltTextScreen(
+          info: ww5.AltTextInfo(id: 'ilias', titel: 'Ilias, Anfang', stelle: 'Gesang 1,1-2', sprache: 'grc', sprachName: 'Altgriechisch', kultur: 'Griechenland'),
+          initial: ww5.AltText(
+            info: ww5.AltTextInfo(id: 'ilias', titel: 'Ilias, Anfang', stelle: 'Gesang 1,1-2', sprache: 'grc', sprachName: 'Altgriechisch', kultur: 'Griechenland'),
+            original: ['μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος', 'οὐλομένην, ἣ μυρί᾽ Ἀχαιοῖς ἄλγε᾽ ἔθηκε'],
+            uebersetzung: ['Sing the rage, goddess, of Achilles son of Peleus,', 'the ruinous rage that brought countless pains to the Achaeans.'],
+            uebersetzungSprache: 'en',
+            deutschMaschinell: 'Singe den Zorn, Göttin, des Achilles, Sohn des Peleus, den verderblichen Zorn, der den Achäern unzählige Schmerzen brachte.',
+            quelleOriginal: ww5.QuelleInfo('Perseus Digital Library', 'https://www.perseus.tufts.edu', lizenz: 'CC BY-SA 3.0'),
+          ),
+        ),
+    'wortlinie': () => const ww9.WortlinieScreen(
+          initial: ww5.WortLinie(
+            wort: 'Ritual',
+            gefunden: true,
+            linie: [
+              ww5.WortSchritt(sprache: 'Deutsch', wort: 'Ritual', bedeutung: 'feste Handlung, Brauch', quelle: 'Wiktionary', url: 'https://de.wiktionary.org/wiki/Ritual', beleg: ww5.Beleg.belegt),
+              ww5.WortSchritt(sprache: 'Latein', wort: 'rituālis', bedeutung: 'den Brauch betreffend', quelle: 'Wiktionary', url: 'https://en.wiktionary.org/wiki/ritualis'),
+              ww5.WortSchritt(sprache: 'Latein', wort: 'rītus', bedeutung: 'Brauch, heilige Handlung', quelle: 'Wiktionary', url: 'https://en.wiktionary.org/wiki/ritus'),
+            ],
+          ),
+        ),
+    'draussen': () => ww10.DraussenScreen(
+          initialOrt: ('Harz, Brocken', 51.80, 10.62),
+          jetzt: DateTime.utc(2026, 12, 12, 21),
+          initialNatur: const ww5.NaturLive(
+            wetter: ww5.NaturWetter(wetter: 'leichter Schnee', temperatur: -3, wolken: 90, wind: 24, feuchte: 93, tag: false, aufgang: '08:09', untergang: '16:08'),
+            arten: [
+              ww5.ArtFund(name: 'Kolkrabe', wiss: 'Corvus corax', datum: '10.12.2026', url: 'https://www.inaturalist.org'),
+              ww5.ArtFund(name: 'Fichte', wiss: 'Picea abies', datum: '09.12.2026', url: 'https://www.inaturalist.org'),
+            ],
+            gbifFunde: 18234,
+            gbifArten: 1650,
+          ),
+        ),
+    'wissenskarte': () => Scaffold(
+          backgroundColor: const Color(0xFF070605),
+          body: ww11.WissenskarteBlatt(
+            name: 'Externsteine',
+            ort: const ww13.LatLng(51.869, 8.917),
+            marker: ww12.buildUnifiedMarkers(),
+            initialWissen: const ww5.OrtWissen(
+              ereignisse: [
+                ww5.OrtEreignis(jahr: 1093, titel: 'Erste Erwähnung', url: 'https://de.wikipedia.org/wiki/Externsteine', quelle: 'Wikipedia'),
+                ww5.OrtEreignis(jahr: 1926, titel: 'Naturschutzgebiet', url: 'https://www.wikidata.org', quelle: 'Wikidata', entstanden: true),
+              ],
+              artikel: [ww5.OrtArtikel('Externsteine', 120, 'https://de.wikipedia.org/wiki/Externsteine')],
+            ),
+          ),
+        ),
     'quellen_muster': () => const ww2.QuellenMusterScreen(
           initialListe: [
             ww5.QuelleKurz('Beispiel-Marke', 'marke', 7),
@@ -685,6 +745,7 @@ void main() {
         'gematria_calculator', 'chakra_calculator', 'kabbalah_calculator',
         'archetype_calculator', 'hermetic_calculator', 'energie_day',
         'deine_muster', 'uebung_tag', 'god_chat_isis', 'symbol_ursprung',
+        'alt_text', 'wortlinie', 'draussen', 'wissenskarte',
       }.contains(name)) {
         tester.view.physicalSize = const Size(1080, 6000);
         for (var i = 0; i < 4; i++) {
