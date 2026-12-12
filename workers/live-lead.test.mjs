@@ -172,7 +172,10 @@ function fakeAll({ people = PEOPLE, roles = {}, mutes = [], bans = [], user = nu
       const id = decodeURIComponent(u.split('id=eq.')[1].split('&')[0]);
       return json(roles[id] ? [{ role: roles[id] }] : []);
     }
-    if (u.includes('/rest/v1/live_room_mutes') && (init.method || 'GET') === 'GET') return json(mutes);
+    if (u.includes('/rest/v1/live_room_mutes') && (init.method || 'GET') === 'GET') {
+      const q = decodeURIComponent(u);
+      return json(mutes.filter((m) => !m.identity || q.includes(`identity=eq.${m.identity}&`)));
+    }
     if (u.includes('/rest/v1/live_room_bans') && (init.method || 'GET') === 'GET') {
       // Ban rows match by identity or address, as the query asks.
       const q = decodeURIComponent(u);
@@ -581,4 +584,54 @@ test('a kick takes the permission to speak and sends out the same address', asyn
   assert.ok(iSpeak >= 0 && iSpeak < iRm);
   // All present guests from that address, no fixed cap; nobody else.
   assert.deepEqual(removed, ['cem', ...guests]);
+});
+
+test('team members stay team members as anonymous identity', async () => {
+  const people = [
+    { identity: LEAD_UUID, name: 'Lea', joined_at: '100' },
+    { identity: ANON_ID, name: 'Mod', joined_at: '200', tracks: [{ type: 'AUDIO', sid: 'TR_a' }] },
+  ];
+  for (const action of ['kick', 'mute']) {
+    const calls = fakeAll({ people, roles: { [ANON_UUID]: 'moderator' } });
+    const r = await lead({ token: await liveToken(LEAD_UUID), action, identity: ANON_ID });
+    assert.equal(r.status, 403, action);
+    assert.ok(!calls.some((c) => /RemoveParticipant|MutePublishedTrack|UpdateParticipant/.test(c.url)));
+  }
+});
+
+test('bans and mutes follow the account when it is upgraded', async () => {
+  const people = [
+    { identity: LEAD_UUID, name: 'Lea', joined_at: '100' },
+    { identity: ANON_ID, name: 'Anon', joined_at: '200', tracks: [{ type: 'AUDIO', sid: 'TR_a' }] },
+  ];
+  // Kick: the ban is stored for the account.
+  let calls = fakeAll({ people });
+  assert.equal((await lead({ token: await liveToken(LEAD_UUID), action: 'kick', identity: ANON_ID })).status, 200);
+  const ban = calls.find((c) => c.url.includes('/live_room_bans') && c.method === 'POST');
+  assert.equal(ban.body.identity, ANON_UUID);
+  // Upgraded account (no longer anonymous): the ban still holds.
+  const bans = [{ identity: ban.body.identity, until: '2999-01-01' }];
+  fakeAll({ user: { id: ANON_UUID }, bans });
+  assert.equal((await joinToken({ roomName: ROOM }, { Authorization: 'Bearer upgraded' }, '198.51.100.50')).status, 403);
+  // And for the anonymous identity itself (webhook).
+  const raw = JSON.stringify({ event: 'participant_joined', room: { name: ROOM }, participant: { identity: ANON_ID } });
+  calls = fakeAll({ bans });
+  assert.equal(await hook(raw, await webhookAuth(raw)), 200);
+  assert.ok(calls.some((c) => c.url.endsWith('/RemoveParticipant')));
+
+  // Mute: stored for the account, holds after the upgrade.
+  calls = fakeAll({ people });
+  assert.equal((await lead({ token: await liveToken(LEAD_UUID), action: 'mute', identity: ANON_ID })).status, 200);
+  const mute = calls.find((c) => c.url.includes('/live_room_mutes') && c.method === 'POST');
+  assert.equal(mute.body.identity, ANON_UUID);
+  fakeAll({ user: { id: ANON_UUID }, mutes: [{ identity: ANON_UUID, by_identity: LEAD_UUID, by_staff: false }] });
+  const t = await joinToken({ roomName: ROOM }, { Authorization: 'Bearer upgraded' }, '198.51.100.51');
+  assert.equal(t.status, 200);
+  assert.equal(claimsOf(t.body.token).video.canPublish, false);
+
+  // Unmute removes both forms.
+  calls = fakeAll({ people, mutes: [{ identity: ANON_UUID, by_identity: LEAD_UUID, by_staff: false }] });
+  assert.equal((await lead({ token: await liveToken(LEAD_UUID), action: 'unmute', identity: ANON_ID })).status, 200);
+  const del = calls.find((c) => c.url.includes('/live_room_mutes') && c.method === 'DELETE');
+  assert.ok(decodeURIComponent(del.url).includes(`identity=in.("${ANON_UUID}","${ANON_ID}")`));
 });

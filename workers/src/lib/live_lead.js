@@ -28,6 +28,13 @@ export function isStaffRole(role) {
 /// nobody can drop the mark. They never lead and listen first in rooms
 /// with bans or mutes.
 export const ANON_PREFIX = 'anon-';
+/// The account behind a live identity: anonymous accounts without the
+/// prefix. Profiles, bans and mutes use it, so they still hold when the
+/// account is upgraded later.
+export function accountIdOf(identity) {
+  const id = typeof identity === 'string' ? identity : '';
+  return id.startsWith(ANON_PREFIX) ? id.slice(ANON_PREFIX.length) : id;
+}
 export function isGuestIdentity(identity) {
   return typeof identity === 'string'
     && (identity.startsWith('guest-') || identity.startsWith(ANON_PREFIX));

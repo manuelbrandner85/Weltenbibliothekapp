@@ -3,7 +3,7 @@ import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { dispatchPushQueue } from '../lib/push.js';
 import {
-  ANON_PREFIX, BAN_MINUTES, JOIN_TOKEN_SECONDS, LEAD_ACTIONS, cleanText, guestIdentity, isGuestIdentity,
+  ANON_PREFIX, BAN_MINUTES, accountIdOf, JOIN_TOKEN_SECONDS, LEAD_ACTIONS, cleanText, guestIdentity, isGuestIdentity,
   isStaffRole, pickLeader, roomAdminJwt, turnMetadata, verifyLiveToken, verifyWebhook,
 } from '../lib/live_lead.js';
 import { rateLimitKey } from '../../media.mjs';
@@ -19,9 +19,10 @@ function svcHeadersOf(env) {
 }
 
 /// Role of a signed-in identity from profiles, or '' (guests, unknown).
-async function profileRole(env, identity) {
+async function profileRole(env, liveIdentity) {
+  const identity = accountIdOf(liveIdentity);
   const headers = svcHeadersOf(env);
-  if (!headers || !UUID_RE.test(String(identity || ''))) return '';
+  if (!headers || !UUID_RE.test(identity)) return '';
   try {
     const r = await fetch(
       `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(identity)}&select=role&limit=1`,
@@ -42,7 +43,7 @@ async function liveMuteOf(env, roomName, identity) {
   try {
     const r = await fetch(
       `${SUPABASE_URL}/rest/v1/live_room_mutes?room_name=eq.${encodeURIComponent(roomName)}`
-        + `&identity=eq.${encodeURIComponent(identity)}`
+        + `&identity=eq.${encodeURIComponent(accountIdOf(identity))}`
         + `&until=gt.${encodeURIComponent(new Date().toISOString())}&select=by_identity,by_staff&limit=1`,
       { headers },
     );
@@ -71,11 +72,14 @@ async function storeLiveMute(env, roomName, identity, muted, byIdentity, byStaff
         headers: { ...headers, 'Content-Type': 'application/json',
           'Prefer': 'resolution=merge-duplicates,return=minimal' },
         body: JSON.stringify({
-          room_name: roomName, identity, by_identity: byIdentity, by_staff: !!byStaff, until,
+          room_name: roomName, identity: accountIdOf(identity), by_identity: byIdentity, by_staff: !!byStaff, until,
         }),
       });
     } else {
-      await fetch(`${base}?room_name=eq.${encodeURIComponent(roomName)}&identity=eq.${encodeURIComponent(identity)}`, {
+      // Both forms, also rows written before the account form was used.
+      const id = accountIdOf(identity);
+      const both = encodeURIComponent(`"${id}","${ANON_PREFIX}${id}"`);
+      await fetch(`${base}?room_name=eq.${encodeURIComponent(roomName)}&identity=in.(${both})`, {
         method: 'DELETE', headers: { ...headers, 'Prefer': 'return=minimal' },
       });
     }
@@ -101,7 +105,8 @@ async function removeAndBan(env, livekitUrl, adminJwt, roomName, identity, byIde
       headers: { ...headers, 'Content-Type': 'application/json',
         'Prefer': 'resolution=merge-duplicates,return=minimal' },
       body: JSON.stringify({
-        room_name: roomName, identity, until, by_identity: byIdentity, ip_hash: join?.ip_hash || null,
+        room_name: roomName, identity: accountIdOf(identity), until, by_identity: byIdentity,
+        ip_hash: join?.ip_hash || null,
       }),
     });
     saved = b.ok;
@@ -138,7 +143,10 @@ async function removeAndBan(env, livekitUrl, adminJwt, roomName, identity, byIde
         );
         const rows = r.ok ? await r.json().catch(() => []) : [];
         for (const row of Array.isArray(rows) ? rows : []) {
-          if (typeof row?.identity === 'string') await remove(row.identity).catch(() => null);
+          if (typeof row?.identity !== 'string') continue;
+          // Team members stay (the ban does not hold for them either).
+          if (isStaffRole(await profileRole(env, row.identity))) continue;
+          await remove(row.identity).catch(() => null);
         }
       }
     } catch (_) { /* the main removal stands */ }
@@ -272,8 +280,8 @@ async function isBannedFromLive(env, roomName, identity, ipHash = '') {
     const r = await fetch(
       `${SUPABASE_URL}/rest/v1/live_room_bans?room_name=eq.${encodeURIComponent(roomName)}`
         + (ipHash
-          ? `&or=(identity.eq.${encodeURIComponent(identity)},ip_hash.eq.${encodeURIComponent(ipHash)})`
-          : `&identity=eq.${encodeURIComponent(identity)}`)
+          ? `&or=(identity.eq.${encodeURIComponent(accountIdOf(identity))},ip_hash.eq.${encodeURIComponent(ipHash)})`
+          : `&identity=eq.${encodeURIComponent(accountIdOf(identity))}`)
         + `&until=gt.${encodeURIComponent(now)}&select=until&limit=1`,
       { headers: { 'apikey': svcKey, 'Authorization': `Bearer ${svcKey}` } },
     );
@@ -741,7 +749,7 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         const lookupUsername = async () => {
           try {
             const r = await fetch(
-              `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(identity)}&select=username&limit=1`,
+              `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(accountIdOf(identity))}&select=username&limit=1`,
               { headers: svcAuthHeaders },
             );
             const arr = await r.json().catch(() => []);
@@ -1030,13 +1038,13 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
             method: 'POST',
             headers: svcHeaders,
             body: JSON.stringify({
-              user_id: caller.identity,
+              user_id: accountIdOf(caller.identity),
               username: callerName,
               type: 'voice',
               severity: 'high',
               title: `Meldung aus dem Live: ${targetName}`.slice(0, 200),
               body: reason || null,
-              target_id: target,
+              target_id: accountIdOf(target),
               context: { room: roomName, world: wMatch ? wMatch[1] : null, target_name: targetName },
             }),
           });
