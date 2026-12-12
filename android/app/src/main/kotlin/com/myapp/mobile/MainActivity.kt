@@ -43,6 +43,27 @@ class MainActivity : FlutterActivity() {
             }
         }
 
+        // ── Live-Dienst: Anruf im Hintergrund und Bildschirm teilen ────────
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "weltenbibliothek/live_service",
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "available" -> result.success(true)
+                "start" -> {
+                    val screen = call.argument<Boolean>("screen") ?: false
+                    LiveCallService.start(applicationContext, screen) { ok ->
+                        result.success(ok)
+                    }
+                }
+                "stop" -> {
+                    LiveCallService.stop(applicationContext)
+                    result.success(null)
+                }
+                else -> result.notImplemented()
+            }
+        }
+
         // ── Restart-Channel (Phase 2 — bereits vorhanden) ──────────────────
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,

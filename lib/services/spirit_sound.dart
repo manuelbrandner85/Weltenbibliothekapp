@@ -8,6 +8,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:just_audio/just_audio.dart';
 
 import '../data/voice_lines.dart';
+import 'live_audio_state.dart';
 import '../widgets/wb/wb_ambient.dart';
 
 class SpiritSound {
@@ -72,18 +73,30 @@ class SpiritSound {
     if (_awake != null) return;
     final player = _awake = ap.AudioPlayer();
     try {
-      await player.setAudioContext(ap.AudioContext(
-        android: const ap.AudioContextAndroid(
-          stayAwake: true,
-          audioFocus: ap.AndroidAudioFocus.none,
-        ),
-      ));
+      await player.setAudioContext(stayAwakeContext(
+          liveCall: LiveAudioState.active, speaker: LiveAudioState.speaker));
       await player.setReleaseMode(ap.ReleaseMode.loop);
       await player.play(ap.BytesSource(_silence(), mimeType: 'audio/wav'));
     } catch (_) {
       // The timer still runs while the screen is on.
     }
   }
+
+  /// The silent loop's settings. Android applies the mode and the speaker
+  /// switch to the whole phone, so during a live call they repeat the
+  /// call's own: otherwise the call drops to the quiet earpiece.
+  static ap.AudioContext stayAwakeContext(
+          {required bool liveCall, required bool speaker}) =>
+      ap.AudioContext(
+        android: ap.AudioContextAndroid(
+          stayAwake: true,
+          audioFocus: ap.AndroidAudioFocus.none,
+          audioMode: liveCall
+              ? ap.AndroidAudioMode.inCommunication
+              : ap.AndroidAudioMode.normal,
+          isSpeakerphoneOn: liveCall && speaker,
+        ),
+      );
 
   Future<void> sleep() async {
     final player = _awake;

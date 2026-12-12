@@ -208,7 +208,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    // Bei paused/hidden NICHT disconnecten — FlutterBackground hält den Anruf.
+    // Bei paused/hidden NICHT disconnecten — der Live-Dienst (LiveCallService) hält den Anruf.
     // Bei resumed: Hintergrund-Animationen wieder starten falls gestoppt.
     if (state == AppLifecycleState.resumed) {
       if (!_bgController.isAnimating) _bgController.repeat(reverse: true);
@@ -335,7 +335,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
         // Back-Taste -> Mini-Bar uebernimmt, Stream bleibt aktiv.
-        // FlutterBackground haelt den Foreground-Service am Leben,
+        // der Live-Dienst haelt den Foreground-Service am Leben,
         // LiveKitScreenVisibility wird in dispose() auf false gesetzt,
         // Mini-Bar erscheint oben im Stack. User kann frei in alle 4
         // Welten navigieren + weiter reden + zuhoeren.

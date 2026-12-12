@@ -20,8 +20,6 @@ import 'dart:convert';
 import 'dart:math' show Random;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter_background/flutter_background.dart'
-    if (dart.library.html) '../stubs/flutter_background_stub.dart';
 import 'package:http/http.dart' as http;
 import 'package:livekit_client/livekit_client.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart'
@@ -39,6 +37,8 @@ import 'live_caption_service.dart';
 import 'wb_gender_store.dart';
 import '../widgets/live/wb_call_avatar.dart';
 import 'voice_session_service.dart';
+import 'live_audio_state.dart';
+import 'live_foreground.dart';
 
 /// Verbindungs-Phasen — granular damit die UI passende Indicator zeigen kann.
 enum LiveKitConnectionState {
@@ -684,33 +684,11 @@ class LiveKitCallService extends ChangeNotifier {
 
       // Foreground-Service starten damit der Anruf weiter läuft wenn der
       // User die App minimiert ODER der Bildschirm in Standby geht.
-      //
-      // FIXED (v5.46.3): Vorher war FlutterBackground auf Android komplett
-      // ausgeschaltet wegen Android-14-mediaProjection-Crash. Manifest
-      // jetzt auf foregroundServiceType="microphone" (kein User-Consent
-      // noetig, kein mediaProjection mehr) -> Service startet sauber auf
-      // Android 14+. Damit bleibt der LiveKit-Stream bei Screen-Off und
-      // App-Minimierung verbunden -- so wie der User es erwartet.
-      try {
-        await FlutterBackground.initialize(
-          androidConfig: const FlutterBackgroundAndroidConfig(
-            notificationTitle: 'Sprach-Anruf läuft',
-            notificationText:
-                'Weltenbibliothek hält den Anruf im Hintergrund aktiv.',
-            notificationImportance: AndroidNotificationImportance.normal,
-            enableWifiLock: true,
-          ),
-        );
-        final ok = await FlutterBackground.enableBackgroundExecution();
-        if (kDebugMode) {
-          debugPrint(ok
-              ? '🌙 Background-Service aktiviert -- Anruf läuft auch minimiert und bei Standby'
-              : '⚠️ Background-Service nicht aktivierbar (vermutl. Permission)');
-        }
-      } catch (e) {
-        if (kDebugMode) {
-          debugPrint('⚠️ FlutterBackground init/enable failed: $e');
-        }
+      final bgOk = await LiveForeground.start();
+      if (kDebugMode) {
+        debugPrint(bgOk
+            ? '🌙 Background-Service aktiviert -- Anruf läuft auch minimiert und bei Standby'
+            : '⚠️ Background-Service nicht aktivierbar');
       }
 
       // Mikrofon beim Beitritt je nach User-Wunsch aktivieren.
@@ -906,8 +884,9 @@ class LiveKitCallService extends ChangeNotifier {
           debugPrint('🖥️  ScreenShare extern gestoppt — UI sync');
         }
         _screenShareEnabled = false;
-        // Foreground-Service auch stoppen (war nur für ScreenShare aktiv).
-        FlutterBackground.disableBackgroundExecution().catchError((_) => false);
+        // Dienst zurück auf "nur Anruf" -- NICHT beenden, sonst bricht das
+        // Live ab, sobald die App danach minimiert wird.
+        LiveForeground.start().ignore();
         notifyListeners();
       }
     });
@@ -1044,13 +1023,9 @@ class LiveKitCallService extends ChangeNotifier {
     }
 
     // 2) Foreground-Service stoppen (genau einmal, nicht doppelt).
-    try {
-      await FlutterBackground.disableBackgroundExecution();
-      if (kDebugMode) {
-        debugPrint('🌙 Background-Service deaktiviert (Anruf verlassen)');
-      }
-    } catch (e) {
-      if (kDebugMode) debugPrint('⚠️ [LiveKit] Background deaktivieren: $e');
+    await LiveForeground.stop();
+    if (kDebugMode) {
+      debugPrint('🌙 Background-Service deaktiviert (Anruf verlassen)');
     }
 
     try {
@@ -1369,9 +1344,9 @@ class LiveKitCallService extends ChangeNotifier {
     }
   }
 
-  /// Bildschirm teilen ein-/ausschalten. Auf Android ist dafür ein
-  /// Foreground-Service mit MediaProjection-Permission nötig — den startet
-  /// `flutter_background` automatisch.
+  /// Bildschirm teilen ein-/ausschalten -- in der App und außerhalb, ohne
+  /// das Live zu verlassen. Auf Android läuft dafür LiveCallService mit dem
+  /// Typ "Bildschirmaufnahme" (siehe live_foreground.dart).
   Future<void> toggleScreenShare() async {
     final lp = _room?.localParticipant;
     if (lp == null) return;
@@ -1381,38 +1356,31 @@ class LiveKitCallService extends ChangeNotifier {
     try {
       if (target) {
         if (kDebugMode) debugPrint('🖥️  Bildschirm-Teilen wird angefragt …');
-        // Foreground-Service muss VOR setScreenShareEnabled laufen,
-        // sonst lehnt Android 12+ die MediaProjection ab. Bei Fehler
-        // gar nicht erst versuchen (sonst silent fail mit Krypto-Fehler).
-        bool fgOk = false;
-        try {
-          if (!await FlutterBackground.hasPermissions) {
-            await FlutterBackground.initialize(
-              androidConfig: const FlutterBackgroundAndroidConfig(
-                notificationTitle: 'Bildschirm wird geteilt',
-                notificationText:
-                    'Weltenbibliothek teilt deinen Bildschirm im Anruf.',
-                enableWifiLock: true,
-              ),
-            );
+        // Android 14 verlangt: erst die Erlaubnis zur Bildschirmaufnahme,
+        // dann einen Dienst vom Typ "Bildschirmaufnahme", erst dann die
+        // Aufnahme selbst. Ohne diese Reihenfolge beendet Android die App.
+        if (_isAndroid) {
+          if (!await LiveForeground.canShareScreen()) {
+            _errorMessage = 'Bildschirm teilen braucht die neue App-Version. '
+                'Bitte die App über den Update-Hinweis aktualisieren.';
+            notifyListeners();
+            return;
           }
-          fgOk = await FlutterBackground.enableBackgroundExecution();
-          if (kDebugMode) {
-            debugPrint('🖥️  Foreground-Service: ${fgOk ? "OK" : "FAIL"}');
+          final allowed = await rtc.Helper.requestCapturePermission();
+          if (!allowed) {
+            _errorMessage = 'Bildschirm teilen wurde nicht erlaubt.';
+            notifyListeners();
+            return;
           }
-        } catch (e) {
-          if (kDebugMode) {
-            debugPrint('⚠️ Foreground-Service init failed: $e');
+          if (!await LiveForeground.start(screen: true)) {
+            _errorMessage = 'Android hat das Teilen nicht zugelassen. '
+                'Das Live läuft weiter.';
+            notifyListeners();
+            return;
           }
         }
-        if (!fgOk) {
-          _errorMessage = 'Bildschirm-Teilen benötigt einen aktiven '
-              'Hintergrund-Dienst. Bitte App-Berechtigungen prüfen.';
-          notifyListeners();
-          return;
-        }
-        // setScreenShareEnabled triggert das System-Permission-Popup.
-        // Hard-Timeout: User könnte Popup ignorieren oder schließen.
+        // Die Erlaubnis liegt jetzt vor; setScreenShareEnabled fragt nicht
+        // noch einmal. Hard-Timeout, falls etwas hängt.
         bool timedOut = false;
         await lp.setScreenShareEnabled(true).timeout(
           const Duration(seconds: 30),
@@ -1423,6 +1391,7 @@ class LiveKitCallService extends ChangeNotifier {
           },
         );
         if (timedOut) {
+          if (_isAndroid) LiveForeground.start().ignore();
           _errorMessage = 'Bildschirm-Teilen abgebrochen oder verweigert.';
           notifyListeners();
           return;
@@ -1441,14 +1410,8 @@ class LiveKitCallService extends ChangeNotifier {
             }
           }
         }
-        try {
-          await FlutterBackground.disableBackgroundExecution();
-        } catch (e) {
-          if (kDebugMode) {
-            debugPrint(
-                '⚠️ [LiveKit] Background deaktivieren (ScreenShare): $e');
-          }
-        }
+        // Dienst zurück auf "nur Anruf": das Live läuft weiter.
+        await LiveForeground.start();
       }
       _errorMessage = null; // Erfolg → alte Fehler löschen
       _screenShareEnabled = target;
@@ -1458,6 +1421,7 @@ class LiveKitCallService extends ChangeNotifier {
       notifyListeners();
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ toggleScreenShare error: $e');
+      if (target && _isAndroid) LiveForeground.start().ignore();
       _errorMessage = _friendlyError(e);
       notifyListeners();
     } finally {
@@ -1466,6 +1430,9 @@ class LiveKitCallService extends ChangeNotifier {
   }
 
   bool _screenShareToggleInFlight = false;
+
+  static bool get _isAndroid =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
   /// Hand heben / senken. Sync via participant.setAttributes — alle
   /// Teilnehmer sehen den Status via ParticipantAttributesChangedEvent.
@@ -1660,6 +1627,12 @@ class LiveKitCallService extends ChangeNotifier {
 
   void _setState(LiveKitConnectionState state) {
     _connectionState = state;
+    if (state == LiveKitConnectionState.connected ||
+        state == LiveKitConnectionState.reconnecting) {
+      LiveAudioState.hold(this, speaker: Hardware.instance.preferSpeakerOutput);
+    } else if (state == LiveKitConnectionState.disconnected) {
+      LiveAudioState.release(this);
+    }
     notifyListeners();
   }
 
@@ -1899,6 +1872,7 @@ class LiveKitCallService extends ChangeNotifier {
 
   @override
   void dispose() {
+    LiveAudioState.release(this);
     _stopDurationTimer();
     _cancelTokenRefresh();
     _cancelAutoReconnect();

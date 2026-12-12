@@ -13,6 +13,7 @@ on:
       - 'web/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'
+      - 'android/**'
       - '.github/workflows/verify_branch.yml'
   workflow_dispatch:
 
@@ -77,6 +78,43 @@ jobs:
       - name: Probe-Build Web (ohne Secrets, ohne Deploy)
         if: ${{ !cancelled() }}
         run: flutter build web --release --dart-define=APP_VERSION=verify
+
+  # Nur ein Testbau des nativen Android-Teils (Kotlin, Manifest, Gradle),
+  # wenn der Zweig ihn aendert: ohne Signatur, ohne Release, ohne Upload.
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Android-Teil geaendert?
+        id: changed
+        shell: bash
+        run: |
+          git fetch -q origin main
+          if git diff --quiet origin/main...HEAD -- android/; then
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "Android unveraendert"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.changed.outputs.run == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - if: steps.changed.outputs.run == 'true'
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: '3.44.4'
+          channel: 'stable'
+          cache: true
+      - name: Testbau APK (debug, nur arm64)
+        if: steps.changed.outputs.run == 'true'
+        run: |
+          flutter pub get
+          flutter build apk --debug --target-platform android-arm64
 
   # dart format laeuft hier statt auf einem Entwickler-PC. Der Job mit
   # Projektcode und Fremd-Actions hat nur Leserechte und liefert einen Patch.

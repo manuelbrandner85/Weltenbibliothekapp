@@ -97,6 +97,8 @@ android {
 // ✅ FIX: Core library desugaring dependency
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
+    // NotificationCompat for the live call service (LiveCallService.kt).
+    implementation("androidx.core:core-ktx:1.13.1")
 }
 
 flutter {

@@ -23,6 +23,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config/api_config.dart';
+import 'live_audio_state.dart';
 
 /// Connection states for the mentor LiveKit session.
 enum MentorLiveKitState { disconnected, connecting, connected, error }
@@ -196,12 +197,18 @@ class MentorLiveKitService extends ChangeNotifier {
   void _setState(MentorLiveKitState s) {
     if (_state == s) return;
     _state = s;
+    if (s == MentorLiveKitState.connected) {
+      LiveAudioState.hold(this, speaker: Hardware.instance.preferSpeakerOutput);
+    } else if (s != MentorLiveKitState.connecting) {
+      LiveAudioState.release(this);
+    }
     if (kDebugMode) debugPrint('[MentorLiveKit] state -> $s');
     notifyListeners();
   }
 
   @override
   void dispose() {
+    LiveAudioState.release(this);
     _listener?.dispose();
     _room?.disconnect();
     super.dispose();

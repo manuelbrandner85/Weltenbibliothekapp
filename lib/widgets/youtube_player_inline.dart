@@ -4,6 +4,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../services/youtube_service.dart';
+import 'youtube_embed_origin.dart';
 import '_youtube_web_iframe_stub.dart'
     if (dart.library.html) '_youtube_web_iframe_web.dart';
 
@@ -66,7 +67,8 @@ class _YoutubePlayerInlineState extends State<YoutubePlayerInline> {
           if (u.contains('youtube.com') || u.contains('youtu.be/')) {
             return NavigationDecision.navigate;
           }
-          if (u.startsWith('about:') ||
+          if (u.startsWith(ytEmbedOrigin) ||
+              u.startsWith('about:') ||
               u.startsWith('data:') ||
               u.contains('googleapis.com')) {
             return NavigationDecision.navigate;
@@ -74,7 +76,7 @@ class _YoutubePlayerInlineState extends State<YoutubePlayerInline> {
           return NavigationDecision.prevent;
         },
       ))
-      ..loadHtmlString(_buildHtml(widget.video.videoId));
+      ..loadHtmlString(_buildHtml(widget.video.videoId), baseUrl: ytEmbedOrigin);
   }
 
   String _buildHtml(String videoId) => '''
@@ -82,6 +84,7 @@ class _YoutubePlayerInlineState extends State<YoutubePlayerInline> {
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+$ytReferrerMeta
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 body { background:#000; overflow:hidden; }
@@ -106,7 +109,8 @@ body { background:#000; overflow:hidden; }
 function onYouTubeIframeAPIReady() {
   new YT.Player('yt-player', {
     videoId: '$videoId',
-    playerVars: { autoplay:1, hl:'de', rel:0, playsinline:1, modestbranding:1 },
+    playerVars: { autoplay:1, hl:'de', rel:0, playsinline:1, modestbranding:1,
+                  origin:'$ytEmbedOrigin', widget_referrer:'$ytEmbedOrigin' },
     events: {
       onError: function(e) {
         document.getElementById('yt-player').style.display = 'none';

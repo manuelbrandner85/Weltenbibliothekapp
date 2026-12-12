@@ -750,7 +750,7 @@ class _TopBar extends StatelessWidget {
             children: [
               // Minimieren-Button: schickt den Call-Screen in den
               // Hintergrund, Mini-Bar uebernimmt. Stream + Audio laufen
-              // weiter via FlutterBackground-Service.
+              // weiter über den Live-Dienst.
               IconButton(
                 tooltip: 'Minimieren -- Anruf läuft weiter',
                 icon: const Icon(

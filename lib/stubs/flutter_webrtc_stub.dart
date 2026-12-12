@@ -16,3 +16,8 @@ class _Navigator {
 }
 
 final navigator = _Navigator();
+
+/// Screen capture permission is an Android thing; the web asks in getDisplayMedia.
+class Helper {
+  static Future<bool> requestCapturePermission() async => true;
+}

@@ -18,6 +18,7 @@ import 'package:webview_flutter_android/webview_flutter_android.dart';
 import '../config/wb_design.dart';
 import '../services/cowatch_service.dart';
 import '../services/youtube_service.dart';
+import 'youtube_embed_origin.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../utils/wb_network_image.dart';
@@ -83,7 +84,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
           }
         },
       ))
-      ..loadHtmlString(_buildHtml(widget.videoId));
+      ..loadHtmlString(_buildHtml(widget.videoId), baseUrl: ytEmbedOrigin);
 
     // Autoplay ohne User-Geste erlauben — sonst startet das Video bei den
     // Teilnehmern nie automatisch (Android blockt sonst Media-Playback).
@@ -313,6 +314,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
 <html>
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  $ytReferrerMeta
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { background: #000; width: 100vw; height: 100vh; overflow: hidden; }
@@ -340,7 +342,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
     function loadFallback() {
       var f = document.createElement('iframe');
       f.id = 'fallback';
-      f.src = 'https://www.youtube.com/embed/$videoId?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+      f.src = '${ytEmbedUrl(videoId)}';
       f.allow = 'autoplay; encrypted-media; picture-in-picture';
       f.setAttribute('allowfullscreen', 'true');
       var p = document.getElementById('player');
@@ -356,7 +358,9 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
           'controls': 1,
           'rel': 0,
           'modestbranding': 1,
-          'playsinline': 1
+          'playsinline': 1,
+          'origin': '$ytEmbedOrigin',
+          'widget_referrer': '$ytEmbedOrigin'
         },
         events: {
           'onReady': function(e) {

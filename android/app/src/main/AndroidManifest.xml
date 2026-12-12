@@ -19,6 +19,9 @@
     <!-- Foreground-Service-Typen fuer Android 14+ (Voice-Call + Camera) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <!-- Live: Bildschirm teilen (Android 14+) und Zuhoeren ohne Mikrofon -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
     <!-- Audio Focus (Android 8.0+) -->
     <uses-permission android:name="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" />
@@ -91,6 +94,15 @@
              sofort beim ersten Service-Start, Call dropt jedesmal beim
              Minimieren. Mit microphone-only kein Consent-Dialog noetig.
              Screen-Share-Feature ist deaktiviert (wir nutzen es nicht). -->
+        <!-- Live-Anruf und Bildschirm teilen. Startet als microphone (oder
+             mediaPlayback ohne Mikrofon-Erlaubnis) und nimmt mediaProjection
+             erst NACH der Erlaubnis zur Bildschirmaufnahme dazu, wie
+             Android 14 es verlangt (LiveCallService.kt). -->
+        <service
+            android:name=".LiveCallService"
+            android:foregroundServiceType="microphone|mediaPlayback|mediaProjection"
+            android:exported="false" />
+
         <service
             android:name="de.julianassmann.flutter_background.IsolateHolderService"
             android:foregroundServiceType="microphone"
