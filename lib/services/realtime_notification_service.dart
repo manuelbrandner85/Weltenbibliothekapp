@@ -88,7 +88,7 @@ class RealtimeNotificationService {
             title: 'Richtige Antwort!',
             body: '+$xp XP für deinen Erfolg.',
             icon: Icons.bolt_rounded,
-            accent: const Color(0xFFD68BEA),
+            accent: const Color(0xFFE091EE),
           ));
         }
         return;
@@ -97,7 +97,7 @@ class RealtimeNotificationService {
           title: 'Seelenporträt geteilt',
           body: '+10 XP - Wissen ist Multiplikation.',
           icon: Icons.picture_as_pdf_rounded,
-          accent: const Color(0xFFDDB43C),
+          accent: const Color(0xFFDDB239),
         ));
         return;
       case ActivityKind.achievementUnlock:

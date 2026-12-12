@@ -70,9 +70,9 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
     'energie':
         _WorldMeta(label: 'Energie', emoji: '✨', color: Color(0xFF9B51E0)),
     'vorhang':
-        _WorldMeta(label: 'Vorhang', emoji: '🎭', color: Color(0xFFDDB43C)),
+        _WorldMeta(label: 'Vorhang', emoji: '🎭', color: Color(0xFFDDB239)),
     'ursprung':
-        _WorldMeta(label: 'Ursprung', emoji: '🌌', color: Color(0xFF00E3B4)),
+        _WorldMeta(label: 'Ursprung', emoji: '🌌', color: Color(0xFF00E9BB)),
   };
 
   @override

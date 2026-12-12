@@ -25,7 +25,7 @@ class CrossReferenceScreen extends StatefulWidget {
 
 class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
   static const _kHistoryKey = 'cross_ref_history_v1';
-  static const _accent = Color(0xFF2F7DFF);
+  static const _accent = Color(0xFF1970FF);
 
   final _searchCtrl = TextEditingController();
   CrossReferenceResult? _result;
@@ -139,7 +139,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
           hintText: 'Suchbegriff (z.B. Snowden, NSA, Watergate)...',
           hintStyle: TextStyle(color: Colors.white38, fontSize: 14),
           prefixIcon:
-              Icon(Icons.search_rounded, color: const Color(0xFF2F7DFF)),
+              Icon(Icons.search_rounded, color: const Color(0xFF1970FF)),
           border: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
         ),
@@ -559,7 +559,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: const Color(0xFF2F7DFF).withValues(alpha: 0.9),
+                    color: const Color(0xFF1970FF).withValues(alpha: 0.9),
                     fontSize: 14,
                   ),
                 ),

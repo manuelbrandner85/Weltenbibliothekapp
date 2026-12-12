@@ -101,7 +101,7 @@ class FollowUpQuestionsWidget extends StatelessWidget {
                 child: Text(
                   question,
                   style: const TextStyle(
-                    color: Color(0xFF5AB2FF),
+                    color: Color(0xFF4AAFFF),
                     fontSize: 14,
                   ),
                 ),

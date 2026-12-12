@@ -7,7 +7,7 @@ import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/live/live_picture.dart';
 import '../../widgets/wb/wb_world_home.dart';
 
-const _gold = Color(0xFFDDB43C);
+const _gold = Color(0xFFDDB239);
 
 /// Picture, text and choices of a scene. [count] shows how others answered.
 class TrickSceneView extends StatelessWidget {

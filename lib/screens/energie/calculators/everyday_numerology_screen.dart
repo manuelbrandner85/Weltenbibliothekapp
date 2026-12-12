@@ -112,7 +112,7 @@ class _EverydayNumerologyScreenState extends State<EverydayNumerologyScreen> {
       ),
       body: CalcAnimatedBg(
         primaryColor: const Color(0xFF7C4DFF),
-        secondaryColor: const Color(0xFFCB8CFF),
+        secondaryColor: const Color(0xFFBB85FF),
         child: Stack(
           children: [
             const IgnorePointer(

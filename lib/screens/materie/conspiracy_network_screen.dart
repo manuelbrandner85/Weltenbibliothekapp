@@ -26,7 +26,7 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
-const _kAccent = Color(0xFF2F7DFF);
+const _kAccent = Color(0xFF1970FF);
 const _kSurface = Color(0xFF0B0C0D);
 const _kMaxNodes = 50;
 
@@ -436,7 +436,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
       case _EntityType.location:
         return const Color(0xFF42A5F5);
       case _EntityType.concept:
-        return const Color(0xFFB53FD6);
+        return const Color(0xFFB935CF);
     }
   }
 
@@ -576,7 +576,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
           if (_allEntries.isNotEmpty)
             IconButton(
               icon:
-                  const Icon(Icons.bar_chart_rounded, color: Color(0xFF2F7DFF)),
+                  const Icon(Icons.bar_chart_rounded, color: Color(0xFF1970FF)),
               tooltip: 'Statistiken',
               onPressed: _showStatsSheet,
             ),
@@ -587,7 +587,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                   : _viewMode == _ViewMode.list
                       ? Icons.account_tree
                       : Icons.bubble_chart,
-              color: const Color(0xFF2F7DFF),
+              color: const Color(0xFF1970FF),
             ),
             tooltip: _viewMode == _ViewMode.graph
                 ? 'Listenansicht'
@@ -633,7 +633,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
         decoration: InputDecoration(
           hintText: 'Thema suchen ...',
           hintStyle: const TextStyle(color: Colors.white38),
-          prefixIcon: const Icon(Icons.search, color: Color(0xFF2F7DFF)),
+          prefixIcon: const Icon(Icons.search, color: Color(0xFF1970FF)),
           filled: true,
           fillColor: const Color(0x66000000),
           border: WBInsetBorder(
@@ -790,7 +790,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
           ),
           if (hasFilter)
             const Text('  (gefiltert)',
-                style: TextStyle(color: const Color(0xFF2F7DFF), fontSize: 14)),
+                style: TextStyle(color: const Color(0xFF1970FF), fontSize: 14)),
         ],
       ),
     );
@@ -935,7 +935,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                 _applyFilters();
               }),
               child: const Text('Filter zurücksetzen',
-                  style: TextStyle(color: const Color(0xFF2F7DFF))),
+                  style: TextStyle(color: const Color(0xFF1970FF))),
             ),
           ],
         ],
@@ -1477,7 +1477,7 @@ class _StatsSheet extends StatelessWidget {
                       ),
                       child: Text('$deg Links',
                           style: const TextStyle(
-                              color: Color(0xFF2F7DFF), fontSize: 12)),
+                              color: Color(0xFF1970FF), fontSize: 12)),
                     ),
                   ],
                 ),
@@ -1536,7 +1536,7 @@ class _StatTile extends StatelessWidget {
           children: [
             Text(value,
                 style: const TextStyle(
-                    color: Color(0xFF2F7DFF),
+                    color: Color(0xFF1970FF),
                     fontSize: 20,
                     fontWeight: FontWeight.bold)),
             const SizedBox(height: 2),
@@ -1751,7 +1751,7 @@ class _NodeDetailSheet extends StatelessWidget {
                   TextSpan(
                       text: r.propertyLabel,
                       style: const TextStyle(
-                          color: Color(0xFF2F7DFF),
+                          color: Color(0xFF1970FF),
                           fontWeight: FontWeight.bold)),
                   const TextSpan(text: '  '),
                   TextSpan(text: otherLabel),

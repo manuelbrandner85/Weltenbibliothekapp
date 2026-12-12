@@ -42,8 +42,8 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFF2F7DFF);
-  static const Color _accent = Color(0xFF2F7DFF);
+  static const Color _primary = Color(0xFF1970FF);
+  static const Color _accent = Color(0xFF1970FF);
   static const String _kAlignKey = 'eu_alignments_v1';
 
   final _searchCtrl = TextEditingController();

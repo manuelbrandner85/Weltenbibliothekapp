@@ -132,7 +132,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
         builder: (context, setDialogState) => WBAlertDialog(
           backgroundColor: const Color(0xFF080609),
           title: const Text('Neue Frequenz-Session',
-              style: TextStyle(color: Color(0xFFCB8CFF))),
+              style: TextStyle(color: Color(0xFFBB85FF))),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -189,7 +189,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                   max: 60,
                   divisions: 11,
                   label: '$duration Min',
-                  activeColor: Color(0xFFCB8CFF),
+                  activeColor: Color(0xFFBB85FF),
                   onChanged: (value) {
                     setDialogState(() => duration = value.toInt());
                   },
@@ -198,7 +198,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                   child: Text(
                     '$duration Minuten',
                     style: const TextStyle(
-                        color: Color(0xFFCB8CFF),
+                        color: Color(0xFFBB85FF),
                         fontSize: 16,
                         fontWeight: FontWeight.bold),
                   ),
@@ -220,7 +220,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                       await _createSession(selectedFrequency!, duration);
                     },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Color(0xFFCB8CFF),
+                backgroundColor: Color(0xFFBB85FF),
                 foregroundColor: Colors.black,
               ),
               child: const Text('Session starten'),
@@ -365,7 +365,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                         icon: const Icon(Icons.add),
                         label: const Text('Erste Session starten'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Color(0xFFCB8CFF),
+                          backgroundColor: Color(0xFFBB85FF),
                           foregroundColor: Colors.black,
                           padding: const EdgeInsets.symmetric(
                               horizontal: 24, vertical: 12),
@@ -428,12 +428,12 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                             Row(
                               children: [
                                 const Icon(Icons.timer,
-                                    size: 14, color: Color(0xFFCB8CFF)),
+                                    size: 14, color: Color(0xFFBB85FF)),
                                 const SizedBox(width: 4),
                                 Text(
                                   '${session['duration_minutes']} Min',
                                   style: const TextStyle(
-                                      color: Color(0xFFCB8CFF), fontSize: 14),
+                                      color: Color(0xFFBB85FF), fontSize: 14),
                                 ),
                                 const SizedBox(width: 16),
                                 const Icon(Icons.person,
@@ -455,7 +455,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                         // widersprach der Anzeige. Jetzt: immer abspielbar.
                         trailing: const Icon(
                           Icons.play_circle_filled,
-                          color: Color(0xFFCB8CFF),
+                          color: Color(0xFFBB85FF),
                         ),
                         onTap: () => _showFrequencyPlayer(context, freq,
                             freqData, session['duration_minutes']),
@@ -465,7 +465,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                 ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _showCreateSessionDialog,
-        backgroundColor: Color(0xFFCB8CFF),
+        backgroundColor: Color(0xFFBB85FF),
         foregroundColor: Colors.black,
         icon: const Icon(Icons.add),
         label: const Text('Neue Session'),

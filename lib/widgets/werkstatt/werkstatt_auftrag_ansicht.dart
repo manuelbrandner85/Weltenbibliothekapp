@@ -143,7 +143,7 @@ class WerkstattAuftragAnsicht extends StatefulWidget {
     super.key,
     required this.request,
     this.api = const GodModeWerkstattApi(),
-    this.accent = const Color(0xFFE5B92E),
+    this.accent = const Color(0xFFE9B91C),
     this.scrollController,
     this.onOpenUrl,
     this.onEdit,

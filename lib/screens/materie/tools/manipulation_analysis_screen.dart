@@ -491,7 +491,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
   // ── Palette ────────────────────────────────────────────────────────────────
   static const _bg = Color(0xFF090A0B);
   static const _card = Color(0xFF131416);
-  static const _accent = Color(0xFF2F7DFF);
+  static const _accent = Color(0xFF1970FF);
   static const _green = Color(0xFF00E676);
   static const _amber = Color(0xFFFFAB00);
   static const _red = Color(0xFFFF1744);
@@ -834,7 +834,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
             gradient: _loading || _file == null
                 ? null
                 : const LinearGradient(
-                    colors: [Color(0xFF2F7DFF), Color(0xFF2F7DFF)],
+                    colors: [Color(0xFF1970FF), Color(0xFF1970FF)],
                   ),
             color: _loading || _file == null
                 ? Colors.white.withValues(alpha: 0.05)
@@ -843,7 +843,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
             boxShadow: canAnalyze
                 ? [
                     BoxShadow(
-                      color: const Color(0xFF2F7DFF)
+                      color: const Color(0xFF1970FF)
                           .withValues(alpha: 0.2 + _pulse.value * 0.15),
                       blurRadius: 20,
                       offset: const Offset(0, 6),

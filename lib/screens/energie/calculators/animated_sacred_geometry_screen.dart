@@ -23,7 +23,7 @@ class AnimatedSacredGeometryScreen extends StatefulWidget {
 class _AnimatedSacredGeometryScreenState
     extends State<AnimatedSacredGeometryScreen> with TickerProviderStateMixin {
   static const _bg = Color(0xFF070608);
-  static const _accent = Color(0xFFB14DFF);
+  static const _accent = Color(0xFF9E38FF);
 
   late AnimationController _draw;
   late AnimationController _rotate;

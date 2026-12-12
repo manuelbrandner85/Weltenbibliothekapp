@@ -350,10 +350,10 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
                         // NEUIGKEITEN: was das letzte Update gebracht hat
                         _buildSectionHeader(
-                            'Neuigkeiten', const Color(0xFFDDB43C)),
+                            'Neuigkeiten', const Color(0xFFDDB239)),
                         const SizedBox(height: 12),
                         WBLinkRow(
-                          accent: const Color(0xFFDDB43C),
+                          accent: const Color(0xFFDDB239),
                           link: WBTodayLink(
                             icon: Icons.auto_awesome_rounded,
                             label: 'Was ist neu',
@@ -366,7 +366,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                           ),
                         ),
                         WBLinkRow(
-                          accent: const Color(0xFFDDB43C),
+                          accent: const Color(0xFFDDB239),
                           link: WBTodayLink(
                             icon: Icons.history_rounded,
                             label: 'Update-Verlauf',
@@ -395,7 +395,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
                         // 🛡️ D3 Privacy-Mode für OSINT-Tools
                         _buildSectionHeader(
-                            'Privatsphäre', const Color(0xFF00E3B4)),
+                            'Privatsphäre', const Color(0xFF00E9BB)),
                         const SizedBox(height: 12),
                         const _PrivacyModeCard(),
 
@@ -644,7 +644,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
           end: Alignment.bottomRight,
           colors: [
             const Color(0xFF7C4DFF).withValues(alpha: 0.12),
-            const Color(0xFFDDB43C).withValues(alpha: 0.06),
+            const Color(0xFFDDB239).withValues(alpha: 0.06),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
@@ -708,7 +708,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                       height: 60,
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [Color(0xFF7C4DFF), Color(0xFFDDB43C)],
+                          colors: [Color(0xFF7C4DFF), Color(0xFFDDB239)],
                         ),
                         shape: BoxShape.circle,
                         border: Border.all(
@@ -1853,7 +1853,7 @@ class _PrivacyModeCardState extends State<_PrivacyModeCard> {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color:
-              const Color(0xFF00E3B4).withValues(alpha: enabled ? 0.4 : 0.12),
+              const Color(0xFF00E9BB).withValues(alpha: enabled ? 0.4 : 0.12),
         ),
       ),
       child: SwitchListTile(
@@ -1867,11 +1867,11 @@ class _PrivacyModeCardState extends State<_PrivacyModeCard> {
               color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
         ),
         value: enabled,
-        activeColor: const Color(0xFF00E3B4),
+        activeColor: const Color(0xFF00E9BB),
         onChanged: (v) => PrivacyModeService.instance.setEnabled(v),
         secondary: Icon(
           enabled ? Icons.privacy_tip : Icons.privacy_tip_outlined,
-          color: enabled ? const Color(0xFF00E3B4) : Colors.white38,
+          color: enabled ? const Color(0xFF00E9BB) : Colors.white38,
         ),
       ),
     );

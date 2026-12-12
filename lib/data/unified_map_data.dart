@@ -37,28 +37,28 @@ class MapLayers {
     id: 'geopolitik',
     label: 'Geopolitik-Hotspots',
     world: 'materie',
-    color: Color(0xFF2F7DFF),
+    color: Color(0xFF1970FF),
     icon: Icons.public,
   );
   static const kraftorte = MapLayer(
     id: 'kraftorte',
     label: 'Kraftorte',
     world: 'energie',
-    color: Color(0xFFB14DFF),
+    color: Color(0xFF9E38FF),
     icon: Icons.bolt,
   );
   static const symbolorte = MapLayer(
     id: 'symbol',
     label: 'Symbol-Orte',
     world: 'vorhang',
-    color: Color(0xFFDDB43C),
+    color: Color(0xFFDDB239),
     icon: Icons.visibility,
   );
   static const historisch = MapLayer(
     id: 'historisch',
     label: 'Historische Orte',
     world: 'ursprung',
-    color: Color(0xFF00E3B4),
+    color: Color(0xFF00E9BB),
     icon: Icons.account_balance,
   );
 

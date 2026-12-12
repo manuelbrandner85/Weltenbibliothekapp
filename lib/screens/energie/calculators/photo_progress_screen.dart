@@ -46,8 +46,8 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
     with TickerProviderStateMixin {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF131016);
-  static const _accent = Color(0xFFB14DFF);
-  static const _gold = Color(0xFFCB8CFF);
+  static const _accent = Color(0xFF9E38FF);
+  static const _gold = Color(0xFFBB85FF);
   static const _kvKey = 'photo_progress_v1';
   static const _kGoal = 'photo_progress_goal_v1';
   static const _kNext = 'photo_progress_next_v1';

@@ -48,9 +48,9 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFFB14DFF);
-  static const Color _accent = Color(0xFFB14DFF);
-  static const Color _gold = Color(0xFFCB8CFF);
+  static const Color _primary = Color(0xFF9E38FF);
+  static const Color _accent = Color(0xFF9E38FF);
+  static const Color _gold = Color(0xFFBB85FF);
   static const String _kvKey = 'akasha_chronicle_v1';
 
   List<_JournalEntry> _entries = [];
@@ -469,8 +469,8 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
     if (m <= 1) return const Color(0xFF455A64);
     if (m == 2) return const Color(0xFF6D4A94);
     if (m == 3) return const Color(0xFF8A4FC4);
-    if (m == 4) return const Color(0xFFB14DFF);
-    return const Color(0xFFCB8CFF);
+    if (m == 4) return const Color(0xFF9E38FF);
+    return const Color(0xFFBB85FF);
   }
 
   String _moodEmoji(int m) {
@@ -952,13 +952,13 @@ const _closing = {
 };
 
 const List<_Category> _categories = [
-  _Category('insight', 'Erkenntnis', '💡', Color(0xFFB14DFF)),
-  _Category('dream', 'Traum', '🌙', Color(0xFFB14DFF)),
-  _Category('meditation', 'Meditation', '🧘', Color(0xFFB14DFF)),
-  _Category('question', 'Frage', '❓', Color(0xFFB14DFF)),
-  _Category('vision', 'Vision', '👁️', Color(0xFFB14DFF)),
-  _Category('synchro', 'Synchro', '🔮', Color(0xFFB14DFF)),
-  _Category('gratitude', 'Dankbarkeit', '🙏', Color(0xFFB14DFF)),
+  _Category('insight', 'Erkenntnis', '💡', Color(0xFF9E38FF)),
+  _Category('dream', 'Traum', '🌙', Color(0xFF9E38FF)),
+  _Category('meditation', 'Meditation', '🧘', Color(0xFF9E38FF)),
+  _Category('question', 'Frage', '❓', Color(0xFF9E38FF)),
+  _Category('vision', 'Vision', '👁️', Color(0xFF9E38FF)),
+  _Category('synchro', 'Synchro', '🔮', Color(0xFF9E38FF)),
+  _Category('gratitude', 'Dankbarkeit', '🙏', Color(0xFF9E38FF)),
 ];
 
 class _JournalEntry {

@@ -79,7 +79,7 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
                       center: const Alignment(0, -0.6),
                       radius: 1.2 + math.sin(t * math.pi * 2) * 0.05,
                       colors: [
-                        const Color(0xFFDDB43C)
+                        const Color(0xFFDDB239)
                             .withValues(alpha: 0.10 + t * 0.04),
                         const Color(0xFF13100E).withValues(alpha: 0.95),
                         const Color(0xFF13100E),
@@ -132,7 +132,7 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
           decoration: BoxDecoration(
             border: Border(
               bottom: BorderSide(
-                color: const Color(0xFFDDB43C).withValues(alpha: 0.3),
+                color: const Color(0xFFDDB239).withValues(alpha: 0.3),
               ),
             ),
           ),
@@ -140,10 +140,10 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
             controller: _tabCtrl,
             isScrollable: true,
             tabAlignment: TabAlignment.start,
-            labelColor: const Color(0xFFDDB43C),
+            labelColor: const Color(0xFFDDB239),
             unselectedLabelColor:
-                const Color(0xFFF2D060).withValues(alpha: 0.55),
-            indicatorColor: const Color(0xFFDDB43C),
+                const Color(0xFFF6D765).withValues(alpha: 0.55),
+            indicatorColor: const Color(0xFFDDB239),
             indicatorWeight: 2.5,
             labelStyle: const TextStyle(
                 fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0),
@@ -241,7 +241,7 @@ class _BookGridState extends State<_BookGrid>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.cloud_off, color: Color(0xFFDDB43C), size: 40),
+              const Icon(Icons.cloud_off, color: Color(0xFFDDB239), size: 40),
               const SizedBox(height: 12),
               const Text(
                 'Bücher konnten nicht geladen werden.',
@@ -251,7 +251,7 @@ class _BookGridState extends State<_BookGrid>
               ElevatedButton(
                 onPressed: _fetch,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFDDB43C),
+                  backgroundColor: const Color(0xFFDDB239),
                   foregroundColor: const Color(0xFF13100E),
                 ),
                 child: const Text('Erneut versuchen'),
@@ -266,12 +266,12 @@ class _BookGridState extends State<_BookGrid>
       return const Center(
         child: WBEmptyText(
           'Noch keine Bücher in dieser Kategorie.',
-          style: TextStyle(color: Color(0xFFF2D060)),
+          style: TextStyle(color: Color(0xFFF6D765)),
         ),
       );
     }
     return RefreshIndicator(
-      color: const Color(0xFFDDB43C),
+      color: const Color(0xFFDDB239),
       backgroundColor: const Color(0xFF211D19),
       onRefresh: _fetch,
       child: GridView.builder(
@@ -336,7 +336,7 @@ class _BookCard extends StatelessWidget {
             ),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-                color: const Color(0xFFDDB43C).withValues(alpha: 0.35)),
+                color: const Color(0xFFDDB239).withValues(alpha: 0.35)),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.5),
@@ -367,7 +367,7 @@ class _BookCard extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  color: Color(0xFFF2D060),
+                  color: Color(0xFFF6D765),
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                 ),
@@ -376,7 +376,7 @@ class _BookCard extends StatelessWidget {
                 Text(
                   year,
                   style: TextStyle(
-                    color: const Color(0xFFF2D060).withValues(alpha: 0.7),
+                    color: const Color(0xFFF6D765).withValues(alpha: 0.7),
                     fontSize: 14,
                     fontStyle: FontStyle.italic,
                   ),
@@ -437,7 +437,7 @@ class _ShimmerGridState extends State<_ShimmerGrid>
                     .withValues(alpha: 0.4 + _c.value * 0.25),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: const Color(0xFFDDB43C).withValues(alpha: 0.15),
+                  color: const Color(0xFFDDB239).withValues(alpha: 0.15),
                 ),
               ),
             );

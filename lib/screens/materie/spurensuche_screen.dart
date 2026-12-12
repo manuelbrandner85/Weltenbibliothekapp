@@ -10,7 +10,7 @@ import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_world_home.dart';
 
-const _gold = Color(0xFFDDB43C);
+const _gold = Color(0xFFDDB239);
 const _line = Color(0xFF6B5A33);
 
 /// Photographed object for each kind (see wb_icon.dart).

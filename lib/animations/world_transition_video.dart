@@ -91,36 +91,36 @@ class _WorldTransitionVideoState extends State<WorldTransitionVideo>
     switch (_effectiveTargetWorld) {
       case 'materie':
         return const _WorldColors(
-          primary: Color(0xFF2F7DFF),
-          secondary: Color(0xFF6FA2FF),
+          primary: Color(0xFF1970FF),
+          secondary: Color(0xFF6395FF),
           deep: Color(0xFF040D1F),
           glow: Color(0xFF0D47A1),
         );
       case 'energie':
         return const _WorldColors(
-          primary: Color(0xFFB14DFF),
-          secondary: Color(0xFFCB8CFF),
+          primary: Color(0xFF9E38FF),
+          secondary: Color(0xFFBB85FF),
           deep: Color(0xFF0C0318),
           glow: Color(0xFF4A148C),
         );
       case 'vorhang':
         return const _WorldColors(
-          primary: Color(0xFFDDB43C),
-          secondary: Color(0xFFF2D060),
+          primary: Color(0xFFDDB239),
+          secondary: Color(0xFFF6D765),
           deep: Color(0xFF0D0B00),
           glow: Color(0xFF8B7532),
         );
       case 'ursprung':
         return const _WorldColors(
-          primary: Color(0xFF00E3B4),
-          secondary: Color(0xFF2DF4C6),
+          primary: Color(0xFF00E9BB),
+          secondary: Color(0xFF24FFCB),
           deep: Color(0xFF050510),
           glow: Color(0xFF008866),
         );
       default:
         return const _WorldColors(
-          primary: Color(0xFF2F7DFF),
-          secondary: Color(0xFF6FA2FF),
+          primary: Color(0xFF1970FF),
+          secondary: Color(0xFF6395FF),
           deep: Color(0xFF040D1F),
           glow: Color(0xFF0D47A1),
         );

@@ -15,11 +15,11 @@ import '../../../utils/osint_result_share.dart';
 
 const _kBg = Color(0xFF050606);
 const _kSurface = Color(0xFF0D0D0F);
-const _kAccent = Color(0xFF2F7DFF);
+const _kAccent = Color(0xFF1970FF);
 const _kSafe = Color(0xFF66BB6A);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
-const _kBorder = Color(0x332F7DFF);
+const _kBorder = Color(0x331970FF);
 
 /// Nur 404 oder die Antwort "Not found" heißt "keine bekannten Lecks". Alles
 /// andere ohne Trefferliste (Sperre, Störung) wirft.
@@ -138,7 +138,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
         world: WBWorld.materie,
         titleWidget: Row(children: [
           const Icon(Icons.mark_email_unread_rounded,
-              color: Color(0xFF2F7DFF), size: 22),
+              color: Color(0xFF1970FF), size: 22),
           const SizedBox(width: 8),
           const Text('E-Mail Leak-Check',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
@@ -252,7 +252,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
                       'In $count bekannten Datenleck(s) gefunden. '
                       'Passwörter dieser Dienste ändern.',
                       style: const TextStyle(
-                          color: Color(0xFF2F7DFF),
+                          color: Color(0xFF1970FF),
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           height: 1.4),

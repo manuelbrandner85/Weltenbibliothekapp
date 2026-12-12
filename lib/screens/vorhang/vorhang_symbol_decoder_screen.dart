@@ -28,7 +28,7 @@ class VorhangSymbolDecoderScreen extends StatefulWidget {
 
 class _VorhangSymbolDecoderScreenState
     extends State<VorhangSymbolDecoderScreen> {
-  static const _gold = Color(0xFFF2D060);
+  static const _gold = Color(0xFFF6D765);
   static const _bgBlack = Color(0xFF000000);
   static const _surface = Color(0xFF0F0809);
 
@@ -452,15 +452,15 @@ class _SymbolDetailSheet extends StatelessWidget {
   final VorhangSymbol symbol;
   const _SymbolDetailSheet({required this.symbol});
 
-  static const _gold = Color(0xFFF2D060);
+  static const _gold = Color(0xFFF6D765);
   static const _surface = Color(0xFF0F0809);
 
   // Other-world accent colors for cross references.
   static const Map<String, Color> _worldColors = {
-    'materie': Color(0xFF2F7DFF),
-    'energie': Color(0xFFB14DFF),
+    'materie': Color(0xFF1970FF),
+    'energie': Color(0xFF9E38FF),
     'vorhang': _gold,
-    'ursprung': Color(0xFF00E3B4),
+    'ursprung': Color(0xFF00E9BB),
   };
   static const Map<String, String> _worldLabels = {
     'materie': 'Materie',

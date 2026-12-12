@@ -13,7 +13,7 @@ import '../../../widgets/wb/wb_box_decoration.dart';
 
 const _ink = Colors.white;
 const _inkSoft = Color(0xFFC4BCBC);
-const _accent = Color(0xFF2F7DFF);
+const _accent = Color(0xFF1970FF);
 const _minChars = 40;
 const _maxChars = 6000;
 
@@ -173,7 +173,7 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
                   children: [
                     Text(m.name,
                         style: const TextStyle(
-                            color: Color(0xFF2F7DFF),
+                            color: Color(0xFF1970FF),
                             fontSize: 16,
                             fontWeight: FontWeight.w600)),
                     const SizedBox(height: 3),

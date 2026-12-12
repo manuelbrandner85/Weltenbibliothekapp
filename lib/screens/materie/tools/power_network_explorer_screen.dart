@@ -44,9 +44,9 @@ class _PowerNetworkExplorerScreenState
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFF2F7DFF);
-  static const Color _accent = Color(0xFF2F7DFF);
-  static const Color _gold = Color(0xFF6FA2FF);
+  static const Color _primary = Color(0xFF1970FF);
+  static const Color _accent = Color(0xFF1970FF);
+  static const Color _gold = Color(0xFF6395FF);
   static const String _kWatchKey = 'power_network_watchlist_v1';
 
   final _searchCtrl = TextEditingController();

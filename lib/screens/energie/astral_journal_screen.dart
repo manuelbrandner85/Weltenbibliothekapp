@@ -135,7 +135,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
         'Hände geistig ausstrecken',
         'Langsam am Seil hinaufklettern'
       ],
-      color: Color(0xFFB14DFF),
+      color: Color(0xFF9E38FF),
     ),
     _AstralTechnique(
       name: 'Silva-Methode',
@@ -694,7 +694,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
                                 ? Icons.star_rounded
                                 : Icons.star_outline_rounded,
                             color: filled
-                                ? const Color(0xFFCB8CFF)
+                                ? const Color(0xFFBB85FF)
                                 : Colors.white30,
                             size: 22,
                           ),
@@ -1148,7 +1148,7 @@ class _AstralEntryCard extends StatelessWidget {
                                 ? Icons.star_rounded
                                 : Icons.star_outline_rounded,
                             color: i < entry.quality
-                                ? const Color(0xFFCB8CFF)
+                                ? const Color(0xFFBB85FF)
                                 : Colors.white24,
                             size: 16,
                           )),

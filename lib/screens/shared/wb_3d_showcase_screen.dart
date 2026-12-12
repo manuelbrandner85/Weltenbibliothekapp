@@ -25,7 +25,7 @@ class _Wb3DShowcaseScreenState extends State<Wb3DShowcaseScreen> {
     (
       'Erde',
       'assets/models/turntables/globe_materie.webp',
-      Color(0xFF2F7DFF),
+      Color(0xFF1970FF),
       36,
       6
     ),
@@ -60,7 +60,7 @@ class _Wb3DShowcaseScreenState extends State<Wb3DShowcaseScreen> {
     (
       'Amethyst',
       'assets/models/turntables/crystal_amethyst.webp',
-      Color(0xFFB14DFF),
+      Color(0xFF9E38FF),
       24,
       6
     ),

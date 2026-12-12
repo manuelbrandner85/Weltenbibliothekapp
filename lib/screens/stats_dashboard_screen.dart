@@ -124,7 +124,7 @@ class StatsDashboardScreen extends StatelessWidget {
             icon: Icons.search,
             label: 'Recherchen',
             value: stats.totalSearches.toString(),
-            color: const Color(0xFF2F7DFF)),
+            color: const Color(0xFF1970FF)),
         _buildStatCard(
             icon: Icons.bookmark_outline,
             label: 'Lesezeichen',
@@ -139,7 +139,7 @@ class StatsDashboardScreen extends StatelessWidget {
             icon: Icons.auto_stories_outlined,
             label: 'Narrative',
             value: stats.narrativesViewed.toString(),
-            color: const Color(0xFFB14DFF)),
+            color: const Color(0xFF9E38FF)),
       ],
     );
   }

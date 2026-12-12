@@ -31,7 +31,7 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
   final _searchCtrl = TextEditingController();
   final Set<String> _viewed = {};
 
-  static const _gold = Color(0xFFCB8CFF);
+  static const _gold = Color(0xFFBB85FF);
   static const _purple = Color(0xFF8E5AE2);
 
   @override

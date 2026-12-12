@@ -18,7 +18,7 @@ class BreathHoldTimerScreen extends StatefulWidget {
 }
 
 class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
-  static const _cyan = Color(0xFF00E3B4);
+  static const _cyan = Color(0xFF00E9BB);
   static const _bgDeep = Color(0xFF090705);
   static const _surface = Color(0xFF130F0B);
   static const _prefsKey = 'breath_hold_records_v1';

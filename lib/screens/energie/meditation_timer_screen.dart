@@ -203,7 +203,7 @@ const List<_MeditationData> _kMeditations = [
     subtitle: 'Energiezentren harmonisieren',
     durationMin: 25,
     category: 'Fortgeschritten',
-    color: Color(0xFFB14DFF),
+    color: Color(0xFF9E38FF),
     icon: Icons.spa,
     description:
         'Harmonisiere alle sieben Chakren durch Visualisierung und Mantras.',
@@ -226,7 +226,7 @@ const List<_MeditationData> _kMeditations = [
     subtitle: 'Kraft der heiligen Klänge',
     durationMin: 20,
     category: 'Spirituell',
-    color: Color(0xFFCB8CFF),
+    color: Color(0xFFBB85FF),
     icon: Icons.music_note,
     description:
         'Nutze die Schwingungskraft heiliger Klänge um den Geist zu zentrieren.',
@@ -681,7 +681,7 @@ class _MeditationTimerScreenState extends State<MeditationTimerScreen>
                   const SizedBox(height: 4),
                   ShaderMask(
                     shaderCallback: (r) => const LinearGradient(
-                      colors: [Colors.white, Color(0xFFCB8CFF)],
+                      colors: [Colors.white, Color(0xFFBB85FF)],
                     ).createShader(r),
                     child: const Text(
                       'Wähle deine Meditation',
@@ -1387,10 +1387,10 @@ class _CreatePersonalSheetState extends State<_CreatePersonalSheet> {
     Color(0xFF26C6DA),
     Color(0xFF66BB6A),
     Color(0xFFEC407A),
-    Color(0xFFCB8CFF),
+    Color(0xFFBB85FF),
     Color(0xFF8D6E63),
     Color(0xFF42A5F5),
-    Color(0xFFB14DFF),
+    Color(0xFF9E38FF),
   ];
 
   static const _patterns = [

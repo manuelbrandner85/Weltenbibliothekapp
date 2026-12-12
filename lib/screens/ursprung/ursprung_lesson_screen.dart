@@ -42,7 +42,7 @@ class UrsprungLessonScreen extends StatefulWidget {
 }
 
 class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
-  static const _gold = Color(0xFF2DF4C6);
+  static const _gold = Color(0xFF24FFCB);
   static const _bgBlack = Color(0xFF090705);
   static const _surface = Color(0xFF16110D);
 

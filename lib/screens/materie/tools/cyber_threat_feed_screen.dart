@@ -14,10 +14,10 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 
 const _kSurface = Color(0xFF0D0D0F);
-const _kAccent = Color(0xFF2F7DFF);
+const _kAccent = Color(0xFF1970FF);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
-const _kBorder = Color(0x332F7DFF);
+const _kBorder = Color(0x331970FF);
 
 /// Liest die Opferliste aus dem Feed von ransomware.live.
 @visibleForTesting
@@ -100,14 +100,14 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
         world: WBWorld.materie,
         titleWidget: Row(children: const [
           Icon(Icons.gpp_maybe_rounded,
-              color: const Color(0xFF2F7DFF), size: 22),
+              color: const Color(0xFF1970FF), size: 22),
           SizedBox(width: 8),
           Text('Cyber-Bedrohungen',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
         ]),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh_rounded, color: Color(0xFF2F7DFF)),
+            icon: const Icon(Icons.refresh_rounded, color: Color(0xFF1970FF)),
             tooltip: 'Aktualisieren',
             onPressed: _loading ? null : _load,
           ),
@@ -231,7 +231,7 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
             ),
             child: Text(group,
                 style: const TextStyle(
-                    color: Color(0xFF2F7DFF),
+                    color: Color(0xFF1970FF),
                     fontSize: 14,
                     fontWeight: FontWeight.bold)),
           ),
@@ -260,7 +260,7 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
     return _card(
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
-        const Icon(Icons.dns_rounded, color: Color(0xFF2F7DFF), size: 16),
+        const Icon(Icons.dns_rounded, color: Color(0xFF1970FF), size: 16),
         const SizedBox(width: 8),
         Expanded(
           child: Text(port.isEmpty ? ip : '$ip:$port',

@@ -90,7 +90,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
     _AuraColor(
       name: 'Blau',
       emoji: '💙',
-      color: Color(0xFF1A86FF),
+      color: Color(0xFF0086FC),
       trait: 'Kommunikation & Wahrheit',
       description:
           'Du sprichst klar, schreibst gut, suchst Wahrheit. Lehrer-Energie. '

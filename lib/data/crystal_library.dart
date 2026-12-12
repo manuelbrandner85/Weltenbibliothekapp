@@ -1092,7 +1092,7 @@ const List<CrystalEntry> crystalLibrary = [
         'Depression-Linderung'
       ],
       emoji: '💜',
-      displayColor: Color(0xFFD68BEA),
+      displayColor: Color(0xFFE091EE),
       careNote: 'Sehr weich -- bricht leicht. Trocken halten.',
       howToUse:
           'Bei Angstattacken in die Hand. Unter dem Kissen bei Albträumen. Beim Meditieren auf das dritte Auge.',

@@ -189,7 +189,7 @@ class DocumentsCard extends StatelessWidget {
       case 'CIA Reading Room':
         return const Color(0xFF66BB6A);
       case 'NSA Archive':
-        return const Color(0xFFB53FD6);
+        return const Color(0xFFB935CF);
       case 'ICIJ Leaks':
         return const Color(0xFFFFD54F);
       case 'DDoSecrets':

@@ -95,7 +95,7 @@ class _PinsPollsHeaderState extends State<PinsPollsHeader>
       };
 
   Color get _accent => switch (widget.world) {
-        'materie' => const Color(0xFF5AB2FF),
+        'materie' => const Color(0xFF4AAFFF),
         'energie' => const Color(0xFFB39DDB),
         _ => WbDesign.accent(widget.world),
       };

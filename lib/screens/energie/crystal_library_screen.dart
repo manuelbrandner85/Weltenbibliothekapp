@@ -235,8 +235,8 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
             ),
             bottom: TabBar(
               controller: _tabCtrl,
-              indicatorColor: Color(0xFFB14DFF),
-              labelColor: Color(0xFFB14DFF),
+              indicatorColor: Color(0xFF9E38FF),
+              labelColor: Color(0xFF9E38FF),
               unselectedLabelColor: Colors.white38,
               tabs: [
                 Tab(text: 'Community (${_crystals.length})'),
@@ -258,7 +258,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
         builder: (context, child) => _tabCtrl.index == 0
             ? FloatingActionButton.extended(
                 onPressed: _showAddCrystalDialog,
-                backgroundColor: const Color(0xFFB14DFF),
+                backgroundColor: const Color(0xFF9E38FF),
                 icon: const Icon(Icons.add),
                 label: const Text('Kristall hinzufügen'),
               )
@@ -297,7 +297,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [
-                        const Color(0xFFB14DFF).withValues(alpha: glowAlpha),
+                        const Color(0xFF9E38FF).withValues(alpha: glowAlpha),
                         Colors.transparent,
                       ],
                     ),
@@ -363,7 +363,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
             decoration: InputDecoration(
               hintText: 'Kristall suchen...',
               hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
-              prefixIcon: const Icon(Icons.search, color: Color(0xFFB14DFF)),
+              prefixIcon: const Icon(Icons.search, color: Color(0xFF9E38FF)),
               suffixIcon: _searchController.text.isNotEmpty
                   ? IconButton(
                       tooltip: 'Leeren',
@@ -415,7 +415,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               const Icon(Icons.diamond,
-                                  size: 64, color: Color(0xFFB14DFF)),
+                                  size: 64, color: Color(0xFF9E38FF)),
                               const SizedBox(height: 16),
                               const WBEmptyText(
                                 'Noch keine Kristalle',
@@ -488,7 +488,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
             decoration: InputDecoration(
               hintText: 'Mineral suchen (Name, Formel, Farbe)…',
               hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
-              prefixIcon: const Icon(Icons.search, color: Color(0xFFB14DFF)),
+              prefixIcon: const Icon(Icons.search, color: Color(0xFF9E38FF)),
               suffixIcon: _mineralSearchCtrl.text.isNotEmpty
                   ? IconButton(
                       tooltip: 'Leeren',
@@ -569,13 +569,13 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           decoration: WBBoxDecoration(
             world: WBWorld.energie,
-            color: Color(0xFFB14DFF).withValues(alpha: 0.15),
+            color: Color(0xFF9E38FF).withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Text('Härte ${m.hardness}',
-              style: const TextStyle(color: Color(0xFFB14DFF), fontSize: 14)),
+              style: const TextStyle(color: Color(0xFF9E38FF), fontSize: 14)),
         ),
-        iconColor: Color(0xFFB14DFF),
+        iconColor: Color(0xFF9E38FF),
         collapsedIconColor: Colors.white38,
         children: [
           Center(
@@ -679,7 +679,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
       builder: (context, child) {
         // Animierter Purpur→Weiß Border-Shift
         final borderColor = Color.lerp(
-          Color(0xFFB14DFF).withValues(alpha: 0.5),
+          Color(0xFF9E38FF).withValues(alpha: 0.5),
           Colors.white.withValues(alpha: 0.2),
           _shimmerCtrl.value,
         )!;
@@ -706,7 +706,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                       Container(
                         width: 48,
                         height: 48,
-                        decoration: WBCoinDecoration(Color(0xFFB14DFF)),
+                        decoration: WBCoinDecoration(Color(0xFF9E38FF)),
                         child: const Icon(Icons.diamond,
                             color: WBCoinDecoration.ink),
                       ),
@@ -739,14 +739,14 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                             horizontal: 12, vertical: 6),
                         decoration: WBBoxDecoration(
                           world: WBWorld.energie,
-                          color: Color(0xFFB14DFF).withValues(alpha: 0.18),
+                          color: Color(0xFF9E38FF).withValues(alpha: 0.18),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const Icon(Icons.favorite,
-                                size: 16, color: Color(0xFFB14DFF)),
+                                size: 16, color: Color(0xFF9E38FF)),
                             const SizedBox(width: 4),
                             Text(
                               likes.toString(),
@@ -770,16 +770,16 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                               horizontal: 10, vertical: 5),
                           decoration: WBBoxDecoration(
                             world: WBWorld.energie,
-                            color: Color(0xFFB14DFF).withValues(alpha: 0.1),
+                            color: Color(0xFF9E38FF).withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
                                 color:
-                                    Color(0xFFB14DFF).withValues(alpha: 0.3)),
+                                    Color(0xFF9E38FF).withValues(alpha: 0.3)),
                           ),
                           child: Text(
                             prop,
                             style: const TextStyle(
-                                color: Color(0xFFB14DFF), fontSize: 14),
+                                color: Color(0xFF9E38FF), fontSize: 14),
                           ),
                         );
                       }).toList(),
@@ -816,7 +816,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                         icon: const Icon(Icons.info_outline, size: 14),
                         label: const Text('Details'),
                         style: TextButton.styleFrom(
-                          foregroundColor: Color(0xFFB14DFF),
+                          foregroundColor: Color(0xFF9E38FF),
                           padding: const EdgeInsets.symmetric(horizontal: 8),
                         ),
                       ),
@@ -1316,7 +1316,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                     Container(
                       width: 48,
                       height: 48,
-                      decoration: WBCoinDecoration(Color(0xFFB14DFF)),
+                      decoration: WBCoinDecoration(Color(0xFF9E38FF)),
                       child: const Icon(Icons.diamond,
                           color: WBCoinDecoration.ink),
                     ),
@@ -1420,7 +1420,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                       tooltip: 'Hinzufügen',
                       onPressed: _addProperty,
                       icon: const Icon(Icons.add_circle,
-                          color: Color(0xFFB14DFF)),
+                          color: Color(0xFF9E38FF)),
                     ),
                   ],
                 ),
@@ -1436,7 +1436,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                         deleteIcon: const Icon(Icons.close, size: 16),
                         onDeleted: () => _removeProperty(prop),
                         backgroundColor:
-                            Color(0xFFB14DFF).withValues(alpha: 0.2),
+                            Color(0xFF9E38FF).withValues(alpha: 0.2),
                         labelStyle: const TextStyle(color: Colors.white),
                       );
                     }).toList(),
@@ -1481,7 +1481,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                     ElevatedButton(
                       onPressed: _isSubmitting ? null : _submit,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFB14DFF),
+                        backgroundColor: const Color(0xFF9E38FF),
                         padding: const EdgeInsets.symmetric(
                             horizontal: 24, vertical: 12),
                         shape: WBSlabShape(
@@ -1559,7 +1559,7 @@ class _CrystalDetailsDialog extends StatelessWidget {
                   Container(
                     width: 64,
                     height: 64,
-                    decoration: WBCoinDecoration(Color(0xFFB14DFF)),
+                    decoration: WBCoinDecoration(Color(0xFF9E38FF)),
                     child: const Icon(Icons.diamond,
                         color: WBCoinDecoration.ink, size: 32),
                   ),
@@ -1617,15 +1617,15 @@ class _CrystalDetailsDialog extends StatelessWidget {
                           horizontal: 16, vertical: 8),
                       decoration: WBBoxDecoration(
                         world: WBWorld.energie,
-                        color: Color(0xFFB14DFF).withValues(alpha: 0.2),
+                        color: Color(0xFF9E38FF).withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                            color: Color(0xFFB14DFF).withValues(alpha: 0.5)),
+                            color: Color(0xFF9E38FF).withValues(alpha: 0.5)),
                       ),
                       child: Text(
                         prop,
                         style: const TextStyle(
-                            color: Color(0xFFB14DFF), fontSize: 14),
+                            color: Color(0xFF9E38FF), fontSize: 14),
                       ),
                     );
                   }).toList(),
@@ -1672,7 +1672,7 @@ class _CrystalDetailsDialog extends StatelessWidget {
                       ),
                     ),
                     const Icon(Icons.favorite,
-                        size: 20, color: Color(0xFFB14DFF)),
+                        size: 20, color: Color(0xFF9E38FF)),
                     const SizedBox(width: 4),
                     Text(
                       likes.toString(),

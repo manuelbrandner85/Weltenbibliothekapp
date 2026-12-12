@@ -72,7 +72,7 @@ const hermeticLaws = [
     number: 'II',
     name: 'Gesetz der Entsprechung',
     latin: 'Analogia',
-    color: Color(0xFFB53FD6),
+    color: Color(0xFFB935CF),
     summary: 'Wie oben, so unten; wie innen, so außen.',
     explanation:
         'Im Kleinen zeigen sich oft dieselben Muster wie im Großen. Wer innen unruhig ist, hat es außen oft auch unruhig.',

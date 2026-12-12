@@ -25,7 +25,7 @@ class SpiritProfileScreen extends StatefulWidget {
 }
 
 class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
-  static const _accent = Color(0xFFCB8CFF);
+  static const _accent = Color(0xFFBB85FF);
 
   EnergieProfile? _profile;
   ChakraScan? _scan;

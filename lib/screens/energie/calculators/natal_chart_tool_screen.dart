@@ -26,8 +26,8 @@ import '../../../widgets/wb_empty_text.dart';
 //   Tab 2: Lexikon   (Zeichen / Planeten-Bedeutungen)
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kPrimary = Color(0xFFB14DFF); // Dunkelblau
-const _kSecondary = Color(0xFFCB8CFF); // Gold
+const _kPrimary = Color(0xFF9E38FF); // Dunkelblau
+const _kSecondary = Color(0xFFBB85FF); // Gold
 // Legacy alias:
 const _kIndigo = Color(0xFFB9A6E8);
 const _kDarkBg = Color(0xFF070608);

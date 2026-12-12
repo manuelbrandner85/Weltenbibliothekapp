@@ -31,7 +31,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
   bool _loading = true;
   int _activeTab = 0; // 0 wiki, 1 news, 2 arxiv, 3 europeana
 
-  static const _accent = Color(0xFF2F7DFF);
+  static const _accent = Color(0xFF1970FF);
 
   @override
   void initState() {

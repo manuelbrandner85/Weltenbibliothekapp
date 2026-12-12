@@ -434,7 +434,7 @@ Color _networkTypeColor(String type) => switch (type) {
       'company' => const Color(0xFF42A5F5),
       'org' => const Color(0xFFFFB74D),
       'place' => const Color(0xFF66BB6A),
-      _ => const Color(0xFFB53FD6),
+      _ => const Color(0xFFB935CF),
     };
 
 String _networkTypePhoto(String type) => switch (type) {

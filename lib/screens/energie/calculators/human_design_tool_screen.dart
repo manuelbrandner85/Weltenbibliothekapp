@@ -27,8 +27,8 @@ import '../../../widgets/wb_empty_text.dart';
 //   Tab 2: Lexikon   (Types, Authorities, Centers, 64 Gates)
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kPrimary = Color(0xFFB14DFF); // Türkis
-const _kSecondary = Color(0xFFCB8CFF); // Lila
+const _kPrimary = Color(0xFF9E38FF); // Türkis
+const _kSecondary = Color(0xFFBB85FF); // Lila
 // Legacy alias:
 const _kTeal = _kPrimary;
 const _kDarkBg = Color(0xFF070608);

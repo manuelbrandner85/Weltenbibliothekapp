@@ -35,7 +35,7 @@ const _sites = allUrsprungSites;
 
 class _UrsprungMapTabState extends State<UrsprungMapTab>
     with TickerProviderStateMixin {
-  static const _cyan = Color(0xFF00E3B4);
+  static const _cyan = Color(0xFF00E9BB);
   static const _bg = Color(0xFF090705);
   static const _surface = Color(0xFF0E0A08);
 
@@ -69,7 +69,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
   static Color _accentFor(String cat) {
     switch (cat) {
       case 'rv':
-        return const Color(0xFFB53FD6);
+        return const Color(0xFFB935CF);
       case 'ufo':
         return const Color(0xFF42A5F5);
       case 'archaeology':

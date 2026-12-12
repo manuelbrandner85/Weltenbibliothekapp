@@ -14,10 +14,10 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 
 const _kSurface = Color(0xFF0D0D0F);
-const _kAccent = Color(0xFF2F7DFF);
+const _kAccent = Color(0xFF1970FF);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
-const _kBorder = Color(0x332F7DFF);
+const _kBorder = Color(0x331970FF);
 
 /// One normalized world event from any of the three sources.
 class _WorldEvent {
@@ -237,14 +237,14 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: const [
-          Icon(Icons.public_rounded, color: const Color(0xFF2F7DFF), size: 22),
+          Icon(Icons.public_rounded, color: const Color(0xFF1970FF), size: 22),
           SizedBox(width: 8),
           Text('Welt-Ereignis-Radar',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
         ]),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh_rounded, color: Color(0xFF2F7DFF)),
+            icon: const Icon(Icons.refresh_rounded, color: Color(0xFF1970FF)),
             tooltip: 'Aktualisieren',
             onPressed: _loading ? null : _loadAll,
           ),

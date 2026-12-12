@@ -263,7 +263,7 @@ class _ActivityTile extends StatelessWidget {
   // dart2js stolpert über const Map<String, Record> → final Map mit
   // expliziten Tupel-Klassen umgangen.
   static final Map<String, (IconData, Color)> _icons = {
-    'edit_message': (Icons.edit_rounded, const Color(0xFF1A86FF)),
+    'edit_message': (Icons.edit_rounded, const Color(0xFF0086FC)),
     'delete_message': (Icons.delete_rounded, const Color(0xFFE53935)),
     'promote': (Icons.arrow_upward_rounded, const Color(0xFF43A047)),
     'demote': (Icons.arrow_downward_rounded, const Color(0xFFFB8C00)),
@@ -1460,10 +1460,10 @@ class _ActivityHeatmapBlockState extends State<_ActivityHeatmapBlock> {
   bool _loading = true;
 
   static const _worldColors = {
-    'materie': Color(0xFF2F7DFF),
-    'energie': Color(0xFFB14DFF),
-    'vorhang': Color(0xFFDDB43C),
-    'ursprung': Color(0xFF00E3B4),
+    'materie': Color(0xFF1970FF),
+    'energie': Color(0xFF9E38FF),
+    'vorhang': Color(0xFFDDB239),
+    'ursprung': Color(0xFF00E9BB),
   };
 
   @override

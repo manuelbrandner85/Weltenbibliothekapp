@@ -1172,7 +1172,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final worldColor = widget.world == 'materie'
-        ? const Color(0xFF1A86FF)
+        ? const Color(0xFF0086FC)
         : const Color(0xFF7E57C2);
 
     return PopScope(
@@ -1635,13 +1635,13 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                               collapsedShape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              backgroundColor: const Color(0xFFDDB43C)
+                              backgroundColor: const Color(0xFFDDB239)
                                   .withValues(alpha: 0.05),
                               collapsedBackgroundColor: isDark
                                   ? Colors.white.withValues(alpha: 0.03)
                                   : Colors.white,
-                              iconColor: const Color(0xFFDDB43C),
-                              collapsedIconColor: const Color(0xFFDDB43C)
+                              iconColor: const Color(0xFFDDB239),
+                              collapsedIconColor: const Color(0xFFDDB239)
                                   .withValues(alpha: 0.6),
                               title: const Text(
                                 'Geburtsname (optional)',
@@ -2001,7 +2001,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           data: Theme.of(context).copyWith(
             colorScheme: ColorScheme.dark(
               primary: widget.world == 'materie'
-                  ? const Color(0xFF1A86FF)
+                  ? const Color(0xFF0086FC)
                   : const Color(0xFF7E57C2),
             ),
           ),
@@ -2079,7 +2079,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                         decoration: WBBoxDecoration(
                           color: isSelected
                               ? (widget.world == 'materie'
-                                      ? const Color(0xFF1A86FF)
+                                      ? const Color(0xFF0086FC)
                                       : const Color(0xFF7E57C2))
                                   .withValues(alpha: 0.2)
                               : Colors.transparent,
@@ -2087,7 +2087,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                           border: Border.all(
                             color: isSelected
                                 ? (widget.world == 'materie'
-                                    ? const Color(0xFF1A86FF)
+                                    ? const Color(0xFF0086FC)
                                     : const Color(0xFF7E57C2))
                                 : Colors.transparent,
                             width: 2,

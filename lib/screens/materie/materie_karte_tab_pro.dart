@@ -472,7 +472,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
               color: const Color(0xB30C1022),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: const Color(0xFF2F7DFF).withValues(alpha: 0.35),
+                color: const Color(0xFF1970FF).withValues(alpha: 0.35),
                 width: 1,
               ),
               boxShadow: [
@@ -482,7 +482,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                   offset: const Offset(0, 8),
                 ),
                 BoxShadow(
-                  color: const Color(0xFF2F7DFF).withValues(alpha: 0.14),
+                  color: const Color(0xFF1970FF).withValues(alpha: 0.14),
                   blurRadius: 32,
                 ),
               ],
@@ -512,7 +512,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                   icon: Icon(
                     _showTimeline ? Icons.timeline : Icons.timeline_outlined,
                     color:
-                        _showTimeline ? const Color(0xFF2F7DFF) : Colors.white,
+                        _showTimeline ? const Color(0xFF1970FF) : Colors.white,
                     size: 24,
                   ),
                   onPressed: () =>

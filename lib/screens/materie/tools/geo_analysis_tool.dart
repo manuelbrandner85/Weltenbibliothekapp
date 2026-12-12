@@ -18,10 +18,10 @@ import '../../../utils/osint_result_share.dart';
 
 const _kBg = Color(0xFF050606);
 const _kSurface = Color(0xFF0D0D0F);
-const _kAccent = Color(0xFF2F7DFF);
+const _kAccent = Color(0xFF1970FF);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
-const _kBorder = Color(0x332F7DFF);
+const _kBorder = Color(0x331970FF);
 
 class GeoAnalysisTool extends StatefulWidget {
   const GeoAnalysisTool({super.key, this.query});
@@ -157,7 +157,7 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: [
-          Icon(Icons.map_rounded, color: const Color(0xFF2F7DFF), size: 22),
+          Icon(Icons.map_rounded, color: const Color(0xFF1970FF), size: 22),
           const SizedBox(width: 8),
           const Text('Geo-Analyse',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
@@ -320,7 +320,7 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
             _card(
                 'Wikipedia in der Nähe',
                 Icons.auto_stories_rounded,
-                const Color(0xFFB53FD6),
+                const Color(0xFFB935CF),
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   ...wikipedia.map((article) => InkWell(
                         onTap: () async {

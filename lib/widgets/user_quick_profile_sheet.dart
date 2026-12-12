@@ -27,7 +27,7 @@ class UserQuickProfileSheet {
     required String username,
     String? avatarUrl,
     String? displayName,
-    Color accent = const Color(0xFFDDB43C),
+    Color accent = const Color(0xFFDDB239),
     void Function(String username)? onMention,
   }) {
     return showModalBottomSheet(

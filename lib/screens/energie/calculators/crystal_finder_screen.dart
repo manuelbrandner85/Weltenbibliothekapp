@@ -33,14 +33,14 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
   String? _element;
   int _page = 0;
 
-  static const _accent = Color(0xFFB14DFF);
+  static const _accent = Color(0xFF9E38FF);
 
   static const _chakras = <(String, Color)>[
     ('Wurzel', Color(0xFFE53935)),
     ('Sakral', Color(0xFFFF6D00)),
     ('Solarplexus', Color(0xFFFFD600)),
     ('Herz', Color(0xFF43A047)),
-    ('Hals', Color(0xFF1A86FF)),
+    ('Hals', Color(0xFF0086FC)),
     ('Stirn', Color(0xFF5E35B1)),
     ('Krone', Color(0xFF8E24AA)),
   ];
@@ -446,7 +446,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
         ),
         child: Text(text,
             style: const TextStyle(
-                color: Color(0xFFCB8CFF),
+                color: Color(0xFFBB85FF),
                 fontSize: 14,
                 fontWeight: FontWeight.w700)),
       );
@@ -531,7 +531,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Icon(Icons.lightbulb_outline_rounded,
-                            color: Color(0xFFCB8CFF), size: 14),
+                            color: Color(0xFFBB85FF), size: 14),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(c.howToUse,

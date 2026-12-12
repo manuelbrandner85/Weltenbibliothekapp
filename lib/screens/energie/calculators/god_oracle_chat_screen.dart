@@ -46,7 +46,7 @@ class GodOracleChatScreen extends StatefulWidget {
 class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF1B171F);
-  static const _accent = Color(0xFFB14DFF);
+  static const _accent = Color(0xFF9E38FF);
 
   _God? _selected;
 
@@ -395,7 +395,7 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
               Center(
                 child: ShaderMask(
                   shaderCallback: (r) => const LinearGradient(
-                    colors: [Color(0xFFCB8CFF), Color(0xFFB14DFF)],
+                    colors: [Color(0xFFBB85FF), Color(0xFF9E38FF)],
                   ).createShader(r),
                   child: Text(g.name,
                       style: const TextStyle(
@@ -496,7 +496,7 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
         children: [
           Text(label,
               style: const TextStyle(
-                  color: Color(0xFFCB8CFF),
+                  color: Color(0xFFBB85FF),
                   fontSize: 12,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
@@ -753,7 +753,7 @@ class _GodChatView extends StatefulWidget {
 class _GodChatViewState extends State<_GodChatView> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF1B171F);
-  static const _accent = Color(0xFFB14DFF);
+  static const _accent = Color(0xFF9E38FF);
 
   final _inputCtrl = TextEditingController();
   final _scrollCtrl = ScrollController();
@@ -1013,7 +1013,7 @@ class _GodChatViewState extends State<_GodChatView> {
         if (open)
           TextButton.icon(
             style: TextButton.styleFrom(
-                foregroundColor: const Color(0xFFCB8CFF),
+                foregroundColor: const Color(0xFFBB85FF),
                 minimumSize: const Size(0, 48)),
             onPressed: () => _send(again: true),
             icon: const Icon(Icons.refresh),

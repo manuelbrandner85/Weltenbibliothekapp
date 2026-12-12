@@ -36,7 +36,7 @@ class _HermeticRealityCheckScreenState
     extends State<HermeticRealityCheckScreen> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF100D12);
-  static const _accent = Color(0xFFB14DFF);
+  static const _accent = Color(0xFF9E38FF);
 
   final _situation = TextEditingController();
   final Map<int, int> _answers = {};
@@ -473,7 +473,7 @@ class _HermeticRealityCheckScreenState
     ];
   }
 
-  static const _small = TextStyle(color: Color(0xFFCB8CFF), fontSize: 14);
+  static const _small = TextStyle(color: Color(0xFFBB85FF), fontSize: 14);
 
   Widget _lawPanel(String title, HermeticLaw law) {
     final i = hermeticLaws.indexOf(law);

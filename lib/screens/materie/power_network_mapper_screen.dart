@@ -919,7 +919,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                             IconButton(
                               tooltip: '3D-Globus',
                               icon: const Icon(Icons.public_rounded,
-                                  color: Color(0xFF2F7DFF)),
+                                  color: Color(0xFF1970FF)),
                               onPressed: () => Navigator.of(context).push(
                                 MaterialPageRoute(
                                     builder: (_) => const _GlobeScreen()),
@@ -1598,7 +1598,7 @@ class _GlobeScreen extends StatelessWidget {
       body: const WBTurntableStage(
         atlas: 'assets/models/turntables/globe_materie.webp',
         semanticLabel: '3D-Erdglobus',
-        accent: Color(0xFF2F7DFF),
+        accent: Color(0xFF1970FF),
       ),
     );
   }

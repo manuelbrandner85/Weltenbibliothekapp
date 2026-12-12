@@ -90,7 +90,7 @@ class StudyPaper {
       case 'cohort':
         return const Color(0xFF26C6DA);
       case 'observational':
-        return const Color(0xFFB53FD6);
+        return const Color(0xFFB935CF);
       case 'case':
         return const Color(0xFFFF7043);
       default:

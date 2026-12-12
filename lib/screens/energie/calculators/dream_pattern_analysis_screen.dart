@@ -31,7 +31,7 @@ class _DreamPatternAnalysisScreenState
     extends State<DreamPatternAnalysisScreen> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF1B171F);
-  static const _accent = Color(0xFFB14DFF);
+  static const _accent = Color(0xFF9E38FF);
   static const _accentLight = Color(0xFF7986CB);
 
   DreamPatterns _patterns = DreamPatterns(const []);
@@ -243,7 +243,7 @@ class _DreamPatternAnalysisScreenState
               padding: const EdgeInsets.only(top: 12),
               child: TextButton(
                 style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFFCB8CFF),
+                    foregroundColor: const Color(0xFFBB85FF),
                     minimumSize: const Size(0, 44)),
                 onPressed: () => open(context, 'Traumdeutung'),
                 child: const Text('Zur Traumdeutung'),
@@ -326,7 +326,7 @@ class _DreamPatternAnalysisScreenState
           height: 48,
           child: OutlinedButton.icon(
             style: OutlinedButton.styleFrom(
-                foregroundColor: const Color(0xFFCB8CFF)),
+                foregroundColor: const Color(0xFFBB85FF)),
             onPressed: _save,
             icon: const Icon(Icons.bookmark),
             label: const Text('Ins Tagebuch speichern'),

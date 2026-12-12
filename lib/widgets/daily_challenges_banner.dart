@@ -23,10 +23,10 @@ class _DailyChallengesBannerState extends State<DailyChallengesBanner> {
   bool _loading = true;
 
   static const _worldColors = {
-    'materie': Color(0xFF2F7DFF),
-    'energie': Color(0xFFB14DFF),
-    'vorhang': Color(0xFFDDB43C),
-    'ursprung': Color(0xFF00E3B4),
+    'materie': Color(0xFF1970FF),
+    'energie': Color(0xFF9E38FF),
+    'vorhang': Color(0xFFDDB239),
+    'ursprung': Color(0xFF00E9BB),
   };
 
   @override

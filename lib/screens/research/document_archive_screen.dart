@@ -20,7 +20,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../utils/wb_error_text.dart';
 import '../../widgets/wb_empty_text.dart';
 
-const _accent = Color(0xFF2F7DFF);
+const _accent = Color(0xFF1970FF);
 const _bg = Color(0xFF0A0A0A);
 const _surface = Color(0xFF0D0B0A);
 
@@ -164,7 +164,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
               hintStyle: TextStyle(
                   color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
               prefixIcon:
-                  const Icon(Icons.search, color: Color(0xFF2F7DFF), size: 20),
+                  const Icon(Icons.search, color: Color(0xFF1970FF), size: 20),
               filled: true,
               fillColor: const Color(0x66000000),
               contentPadding:
@@ -228,7 +228,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
             Row(
               children: [
                 const Icon(Icons.picture_as_pdf,
-                    color: Color(0xFF2F7DFF), size: 18),
+                    color: Color(0xFF1970FF), size: 18),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(d['title'] as String? ?? 'Ohne Titel',
@@ -247,7 +247,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
                   child: Text(
                     (d['language'] as String? ?? 'en').toUpperCase(),
                     style: const TextStyle(
-                        color: Color(0xFF2F7DFF),
+                        color: Color(0xFF1970FF),
                         fontSize: 12,
                         fontWeight: FontWeight.bold),
                   ),
@@ -332,7 +332,7 @@ class _DocDetailSheetState extends State<_DocDetailSheet> {
           ),
           Text(d['title'] as String? ?? 'Ohne Titel',
               style: const TextStyle(
-                  color: Color(0xFF2F7DFF),
+                  color: Color(0xFF1970FF),
                   fontSize: 20,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
@@ -349,7 +349,7 @@ class _DocDetailSheetState extends State<_DocDetailSheet> {
               },
               child: Text(d['original_url'] as String,
                   style: TextStyle(
-                      color: const Color(0xFF2F7DFF).withValues(alpha: 0.85),
+                      color: const Color(0xFF1970FF).withValues(alpha: 0.85),
                       fontSize: 14,
                       decoration: TextDecoration.underline)),
             ),
@@ -683,7 +683,7 @@ class _UploadTabState extends State<_UploadTab> {
               children: [
                 const Text('EXTRAHIERTER TEXT (Vorschau)',
                     style: TextStyle(
-                        color: const Color(0xFF2F7DFF),
+                        color: const Color(0xFF1970FF),
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0)),
@@ -742,7 +742,7 @@ class _UploadTabState extends State<_UploadTab> {
               children: [
                 const Text('ÜBERSETZUNG (Vorschau)',
                     style: TextStyle(
-                        color: const Color(0xFF2F7DFF),
+                        color: const Color(0xFF1970FF),
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0)),
@@ -862,7 +862,7 @@ class _SourcesTab extends StatelessWidget {
             border: Border.all(color: _accent.withValues(alpha: 0.3)),
           ),
           child: ListTile(
-            leading: Icon(s.icon, color: const Color(0xFF2F7DFF)),
+            leading: Icon(s.icon, color: const Color(0xFF1970FF)),
             title: Text(s.title,
                 style: const TextStyle(
                     color: Colors.white,
@@ -871,7 +871,7 @@ class _SourcesTab extends StatelessWidget {
             subtitle: Text(s.description,
                 style: const TextStyle(color: Colors.white60, fontSize: 14)),
             trailing: const Icon(Icons.open_in_new,
-                color: Color(0xFF2F7DFF), size: 16),
+                color: Color(0xFF1970FF), size: 16),
             onTap: () async {
               final uri = Uri.parse(s.url);
               if (await canLaunchUrl(uri)) {

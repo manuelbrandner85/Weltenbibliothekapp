@@ -40,7 +40,7 @@ import 'world_event_radar_screen.dart';
 
 const _ink = Colors.white;
 const _inkSoft = Color(0xFFC4BCBC);
-const _accent = Color(0xFF2F7DFF);
+const _accent = Color(0xFF1970FF);
 
 /// One tool: a tab of a tile. [id] is also the key of its search history.
 class MaterieTool {

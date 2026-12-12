@@ -440,8 +440,8 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
                 ? null
                 : LinearGradient(
                     colors: [
-                      const Color(0xFF2F7DFF),
-                      const Color(0xFF2F7DFF),
+                      const Color(0xFF1970FF),
+                      const Color(0xFF1970FF),
                     ],
                   ),
             color: _isAnalyzing ? Colors.white.withValues(alpha: 0.05) : null,
@@ -450,7 +450,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
                 ? null
                 : [
                     BoxShadow(
-                      color: const Color(0xFF2F7DFF)
+                      color: const Color(0xFF1970FF)
                           .withValues(alpha: 0.2 + _pulseCtrl.value * 0.15),
                       blurRadius: 20,
                       offset: const Offset(0, 6),

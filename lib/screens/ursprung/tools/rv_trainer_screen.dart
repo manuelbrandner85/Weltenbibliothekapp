@@ -23,7 +23,7 @@ class RvTrainerScreen extends StatefulWidget {
 }
 
 class _RvTrainerScreenState extends State<RvTrainerScreen> {
-  static const _cyan = Color(0xFF00E3B4);
+  static const _cyan = Color(0xFF00E9BB);
   static const _bgDeep = Color(0xFF090705);
 
   bool _loading = true;

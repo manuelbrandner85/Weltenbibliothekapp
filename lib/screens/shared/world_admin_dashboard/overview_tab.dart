@@ -298,7 +298,7 @@ class _OverviewTabState extends State<_OverviewTab> {
               child: _QuickActionBtn(
                 icon: Icons.people_rounded,
                 label: 'Nutzer verwalten',
-                color: const Color(0xFF1A86FF),
+                color: const Color(0xFF0086FC),
                 onTap: () {
                   // Navigate to Users tab
                   final scaffold = context

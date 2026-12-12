@@ -24,7 +24,7 @@ class _Source {
   });
 }
 
-const _accent = Color(0xFF2F7DFF);
+const _accent = Color(0xFF1970FF);
 const _bg = Color(0xFF0A0A0A);
 const _surface = Color(0xFF0D0B0A);
 
@@ -444,7 +444,7 @@ class _AdditionalSourcesScreenState extends State<AdditionalSourcesScreen> {
             fontSize: 14,
           ),
           prefixIcon:
-              const Icon(Icons.search, color: Color(0xFF2F7DFF), size: 20),
+              const Icon(Icons.search, color: Color(0xFF1970FF), size: 20),
           filled: true,
           fillColor: const Color(0x66000000),
           contentPadding: const EdgeInsets.symmetric(
