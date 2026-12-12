@@ -281,9 +281,8 @@ class LiveToolsService extends ChangeNotifier {
   // ── Own actions ──────────────────────────────────────────────────────────
 
   final _rnd = Random();
-  String _newId() =>
-      List.generate(10, (_) => 'abcdefghijkmnpqrstuvwxyz23456789'[_rnd.nextInt(32)])
-          .join();
+  String _newId() => List.generate(
+      10, (_) => 'abcdefghijkmnpqrstuvwxyz23456789'[_rnd.nextInt(32)]).join();
 
   /// Null when it worked, else a message for the person.
   String? addSource(String title, String url, SourceStrength strength) {
@@ -392,7 +391,8 @@ class LiveToolsService extends ChangeNotifier {
     if (me == null) return 'Du bist gerade nicht im Live.';
     final t = clipText(text, maxCheckText);
     if (t.length < 10) return 'Der Text ist zu kurz.';
-    final c = LiveCheck(id: _newId(), text: t, byIdentity: me, byName: 'Du', ai: ai);
+    final c =
+        LiveCheck(id: _newId(), text: t, byIdentity: me, byName: 'Du', ai: ai);
     _check = c;
     _send(c.toWire());
     notifyListeners();
@@ -427,7 +427,8 @@ class LiveToolsService extends ChangeNotifier {
     return true;
   }
 
-  bool get isReader => _reading != null && _reading!.byIdentity == _localIdentity;
+  bool get isReader =>
+      _reading != null && _reading!.byIdentity == _localIdentity;
 
   void stopReading() {
     final me = _localIdentity;

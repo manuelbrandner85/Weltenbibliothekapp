@@ -24,8 +24,8 @@ const _gold = Color(0xFFC9A84C);
 TextStyle _soft([double size = 14]) => TextStyle(
     color: Colors.white.withValues(alpha: 0.72), fontSize: size, height: 1.4);
 
-const _strong = TextStyle(
-    color: Colors.white, fontSize: 15, fontWeight: FontWeight.w600);
+const _strong =
+    TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w600);
 
 /// Frame of a floating panel, same look as the call chat.
 class LivePanelFrame extends StatelessWidget {
@@ -99,9 +99,9 @@ Future<void> _openLink(BuildContext context, String url) async {
   final link = safeLink(url);
   final messenger = ScaffoldMessenger.maybeOf(context);
   if (link == null) return;
-  final ok = await launchUrl(Uri.parse(link),
-          mode: LaunchMode.externalApplication)
-      .catchError((Object _) => false);
+  final ok =
+      await launchUrl(Uri.parse(link), mode: LaunchMode.externalApplication)
+          .catchError((Object _) => false);
   if (!ok) {
     messenger?.showSnackBar(const SnackBar(
         content: Text('Der Link ließ sich nicht öffnen.'),
@@ -171,8 +171,8 @@ class LiveNetNotice extends StatelessWidget {
               if (!recovered)
                 TextButton(
                   onPressed: onKeep,
-                  child: const Text('Ok',
-                      style: TextStyle(color: Colors.white70)),
+                  child:
+                      const Text('Ok', style: TextStyle(color: Colors.white70)),
                 ),
             ],
           ],
@@ -318,10 +318,10 @@ class LivePeopleList extends StatelessWidget {
                   ),
                   if (tools.canLead)
                     TextButton(
-                      onPressed: () async => _say(context,
-                          await tools.lead(LeadAction.turn, '')),
-                      child: const Text('Fertig',
-                          style: TextStyle(color: _gold)),
+                      onPressed: () async =>
+                          _say(context, await tools.lead(LeadAction.turn, '')),
+                      child:
+                          const Text('Fertig', style: TextStyle(color: _gold)),
                     ),
                 ],
               ),
@@ -446,8 +446,8 @@ class _PersonRow extends StatelessWidget {
                         style: _strong),
                     if (tags.isNotEmpty)
                       Text(tags.join(' · '),
-                          style: _soft(13).copyWith(
-                              color: isLeader ? _gold : null)),
+                          style: _soft(13)
+                              .copyWith(color: isLeader ? _gold : null)),
                   ],
                 ),
               ),
@@ -612,8 +612,7 @@ class _LiveBoardPanelState extends State<LiveBoardPanel> {
   }
 
   void _addSource() {
-    final err =
-        widget.tools.addSource(_title.text, _url.text, _strength);
+    final err = widget.tools.addSource(_title.text, _url.text, _strength);
     if (err != null) {
       _say(context, err);
       return;
@@ -624,8 +623,8 @@ class _LiveBoardPanelState extends State<LiveBoardPanel> {
   }
 
   void _addPoll() {
-    final err = widget.tools.startPoll(
-        _question.text, [for (final c in _options) c.text]);
+    final err = widget.tools
+        .startPoll(_question.text, [for (final c in _options) c.text]);
     if (err != null) {
       _say(context, err);
       return;
@@ -652,7 +651,8 @@ class _LiveBoardPanelState extends State<LiveBoardPanel> {
             Row(
               children: [
                 Expanded(
-                    child: Text('Quellen', style: _soft(13).copyWith(color: _gold))),
+                    child: Text('Quellen',
+                        style: _soft(13).copyWith(color: _gold))),
                 TextButton.icon(
                   onPressed: () =>
                       setState(() => _addingSource = !_addingSource),
@@ -763,8 +763,9 @@ class _LiveBoardPanelState extends State<LiveBoardPanel> {
                 maxLength: maxPollOption,
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
-                    labelText:
-                        i < 2 ? 'Antwort ${i + 1}' : 'Antwort ${i + 1} (freiwillig)',
+                    labelText: i < 2
+                        ? 'Antwort ${i + 1}'
+                        : 'Antwort ${i + 1} (freiwillig)',
                     counterText: ''),
               ),
             const SizedBox(height: 8),
@@ -840,7 +841,8 @@ class _SourceRow extends StatelessWidget {
 }
 
 class _PollCard extends StatelessWidget {
-  const _PollCard({required this.poll, required this.tools, required this.accent});
+  const _PollCard(
+      {required this.poll, required this.tools, required this.accent});
 
   final LivePoll poll;
   final LiveToolsService tools;
@@ -1025,7 +1027,8 @@ class _LiveCheckPanelState extends State<LiveCheckPanel> {
               children: [
                 Switch(
                     value: _withAi,
-                    onChanged: _busy ? null : (v) => setState(() => _withAi = v)),
+                    onChanged:
+                        _busy ? null : (v) => setState(() => _withAi = v)),
                 const SizedBox(width: 8),
                 Expanded(
                     child: Text('KI schaut zusätzlich drauf', style: _soft())),
@@ -1090,7 +1093,9 @@ class _CheckResult extends StatelessWidget {
                     '${f.technique.name}${f.fromAi ? ' (KI)' : ''}'
                     ' · ${f.hits.length == 1 ? '1 Stelle' : '${f.hits.length} Stellen'}',
                     style: const TextStyle(
-                        color: _gold, fontSize: 14, fontWeight: FontWeight.w600)),
+                        color: _gold,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600)),
                 Text(f.reason ?? f.technique.explain, style: _soft()),
                 Text('Schutz: ${f.technique.protect}', style: _soft(13)),
               ],
@@ -1192,8 +1197,10 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
           Text('Diese App kennt den Text noch nicht. Bitte aktualisieren.',
               style: _soft()),
         if (pick == null) ...[
-          Text('Wähle einen Text. Alle sehen dieselbe Stelle und blättern '
-              'mit, wenn du weiterliest.', style: _soft()),
+          Text(
+              'Wähle einen Text. Alle sehen dieselbe Stelle und blättern '
+              'mit, wenn du weiterliest.',
+              style: _soft()),
           const SizedBox(height: 8),
           for (final l in liveReadingWorks)
             ListTile(
@@ -1220,8 +1227,10 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Der Text ließ sich nicht laden. Prüfe die '
-                        'Verbindung und versuch es noch einmal.', style: _soft()),
+                    Text(
+                        'Der Text ließ sich nicht laden. Prüfe die '
+                        'Verbindung und versuch es noch einmal.',
+                        style: _soft()),
                     TextButton(
                       onPressed: () => setState(() {
                         _texts.remove(pick.id);
@@ -1287,7 +1296,8 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
         }
         final chapter = ch[r.chapter];
         final passages = readingPassages(chapter.$2);
-        final p = r.paragraph.clamp(0, passages.isEmpty ? 0 : passages.length - 1);
+        final p =
+            r.paragraph.clamp(0, passages.isEmpty ? 0 : passages.length - 1);
         final reader = t.isReader;
         final canMove = reader || t.isLeader;
         final lastChapter = r.chapter >= ch.length - 1;
@@ -1351,7 +1361,8 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
                               if (p > 0) {
                                 t.readAt(work.id, r.chapter, p - 1);
                               } else {
-                                final prev = readingPassages(ch[r.chapter - 1].$2);
+                                final prev =
+                                    readingPassages(ch[r.chapter - 1].$2);
                                 t.readAt(work.id, r.chapter - 1,
                                     prev.isEmpty ? 0 : prev.length - 1);
                               }

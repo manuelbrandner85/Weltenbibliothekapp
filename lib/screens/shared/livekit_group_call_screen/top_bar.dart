@@ -463,8 +463,7 @@ class _TopBar extends StatelessWidget {
           final heilOn = sound.heilEnabled;
           final hz = sound.heilHz;
           return ClipRRect(
-            borderRadius:
-                const BorderRadius.vertical(top: Radius.circular(20)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
               child: Container(
@@ -842,32 +841,32 @@ class _TopBar extends StatelessWidget {
                 GestureDetector(
                   onTap: onPeople,
                   child: Container(
-                  margin: const EdgeInsets.only(right: 4),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
-                  decoration: WBBoxDecoration(
-                    color: accent.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(WbDesign.radiusPill),
-                    border: Border.all(color: accent.withValues(alpha: 0.25)),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.people_rounded, size: 13, color: accent),
-                      const SizedBox(width: 4),
-                      Text(
-                        '$participantCount',
-                        style: TextStyle(
-                          color: accent,
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
+                    margin: const EdgeInsets.only(right: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5,
+                    ),
+                    decoration: WBBoxDecoration(
+                      color: accent.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(WbDesign.radiusPill),
+                      border: Border.all(color: accent.withValues(alpha: 0.25)),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.people_rounded, size: 13, color: accent),
+                        const SizedBox(width: 4),
+                        Text(
+                          '$participantCount',
+                          style: TextStyle(
+                            color: accent,
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
                 ),
               // ⋮ Alle sekundären Optionen (Ansicht, Hand, Bildschirm, Aufnahme,
               // Reaktion, Co-Watch, Untertitel, Atmosphäre, Heilfrequenz, etc.)

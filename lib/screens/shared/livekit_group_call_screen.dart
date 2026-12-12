@@ -354,169 +354,168 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
       child: Scaffold(
         backgroundColor: bg,
         body: AnimatedBuilder(
-            animation: _bgAnimation,
-            builder: (_, child) => Stack(
-              fit: StackFit.expand,
-              children: [
-                // Fixed picture of the world behind the room.
-                RepaintBoundary(
-                  child: _RoomBackground(world: widget.world),
+          animation: _bgAnimation,
+          builder: (_, child) => Stack(
+            fit: StackFit.expand,
+            children: [
+              // Fixed picture of the world behind the room.
+              RepaintBoundary(
+                child: _RoomBackground(world: widget.world),
+              ),
+              child!,
+              // 💖 Bundle 4: Floating-Reactions-Overlay liegt ÜBER allem
+              // (Body + ControlBar) damit Emojis durchgängig nach oben
+              // floaten können. IgnorePointer schützt Touch-Events.
+              LiveKitReactionsOverlay(reactions: svc.reactionsStream),
+              // 🎙️ B8: Caption-Overlay (liegt über allem, unter Reactions)
+              if (_captionsEnabled)
+                LiveCaptionOverlay(service: LiveCaptionService.instance),
+              // 📺 B10.4: Co-Watch-Panel (schwebend, 55% Höhe)
+              if (_coWatchVisible && _coWatchVideoId != null)
+                Positioned(
+                  left: 12,
+                  right: 12,
+                  bottom: 100,
+                  height: MediaQuery.of(context).size.height * 0.55,
+                  child: CoWatchPanel(
+                    videoId: _coWatchVideoId!,
+                    world: widget.world,
+                    isHost: _coWatchIsHost,
+                    service: CoWatchService.instance,
+                    onClose: () => setState(() {
+                      _coWatchVisible = false;
+                    }),
+                  ),
                 ),
-                child!,
-                // 💖 Bundle 4: Floating-Reactions-Overlay liegt ÜBER allem
-                // (Body + ControlBar) damit Emojis durchgängig nach oben
-                // floaten können. IgnorePointer schützt Touch-Events.
-                LiveKitReactionsOverlay(reactions: svc.reactionsStream),
-                // 🎙️ B8: Caption-Overlay (liegt über allem, unter Reactions)
-                if (_captionsEnabled)
-                  LiveCaptionOverlay(service: LiveCaptionService.instance),
-                // 📺 B10.4: Co-Watch-Panel (schwebend, 55% Höhe)
-                if (_coWatchVisible && _coWatchVideoId != null)
-                  Positioned(
-                    left: 12,
-                    right: 12,
-                    bottom: 100,
-                    height: MediaQuery.of(context).size.height * 0.55,
-                    child: CoWatchPanel(
-                      videoId: _coWatchVideoId!,
-                      world: widget.world,
-                      isHost: _coWatchIsHost,
-                      service: CoWatchService.instance,
-                      onClose: () => setState(() {
-                        _coWatchVisible = false;
-                      }),
-                    ),
-                  ),
-                // 💬 In-Call-Chat-Panel (schwebend über ControlBar)
-                if (_chatVisible)
-                  Positioned(
-                    left: 12,
-                    right: 12,
-                    bottom: 100,
-                    height: MediaQuery.of(context).size.height * 0.52,
-                    child: InCallChatPanel(
-                      world: widget.world,
-                      service: InCallChatService.instance,
-                      onClose: () => setState(() => _chatVisible = false),
-                    ),
-                  ),
-                // Shared tools: people and hands, board, check, reading.
-                if (_toolPanel != null &&
-                    state == LiveKitConnectionState.connected)
-                  Positioned(
-                    left: 12,
-                    right: 12,
-                    bottom: 100,
-                    height: MediaQuery.of(context).size.height * 0.62,
-                    child: _buildToolPanel(svc),
-                  ),
-              ],
-            ),
-            child: SafeArea(
-              child: Column(
-                children: [
-                  _TopBar(
-                    roomName: widget.roomName,
+              // 💬 In-Call-Chat-Panel (schwebend über ControlBar)
+              if (_chatVisible)
+                Positioned(
+                  left: 12,
+                  right: 12,
+                  bottom: 100,
+                  height: MediaQuery.of(context).size.height * 0.52,
+                  child: InCallChatPanel(
                     world: widget.world,
-                    state: state,
-                    // Bundle 4.5: Notifier statt Wert übergeben — TopBar
-                    // rebuildet nur die Sekunden-Zelle, nicht den ganzen
-                    // Screen pro Sekunde.
-                    durationNotifier: svc.durationNotifier,
-                    participantCount: svc.totalParticipantCount,
-                    audioOnly: svc.audioOnlyMode,
-                    onToggleAudioOnly: () => svc.toggleAudioOnlyMode(),
-                    viewMode: svc.viewMode,
-                    onToggleViewMode: () => svc.toggleViewMode(),
-                    captionsEnabled: _captionsEnabled,
-                    onToggleCaptions: () async {
-                      final nowOn = await LiveCaptionService.instance.toggle();
-                      if (mounted) setState(() => _captionsEnabled = nowOn);
-                    },
-                    // 🎵 B10.1: Soundscape-Atmosphäre
-                    soundscapeEnabled: _soundscapeEnabled,
-                    onToggleSoundscape: () async {
-                      final nowOn = await SoundscapeService.instance
-                          .toggleSoundscape(widget.world);
-                      if (mounted) setState(() => _soundscapeEnabled = nowOn);
-                    },
-                    // 🎵 B10.2: Heilfrequenz (nur Energie)
-                    heilEnabled: _heilEnabled,
-                    heilHz: _heilHz,
-                    onToggleHeil: () async {
-                      final nowOn =
-                          await SoundscapeService.instance.toggleHeilfrequenz();
-                      if (mounted) setState(() => _heilEnabled = nowOn);
-                    },
-                    onPeople: () => _openTool('people'),
-                    onTool: _openTool,
-                    onSelectHeilHz: (hz) async {
-                      setState(() => _heilHz = hz);
-                      await SoundscapeService.instance
-                          .toggleHeilfrequenz(hz: hz);
-                      if (mounted) setState(() => _heilEnabled = true);
-                    },
-                    service: svc,
-                    onCoWatch: () async {
-                      final url =
-                          await showCoWatchInputDialog(context, widget.world);
-                      if (url == null || !mounted) return;
-                      await CoWatchService.instance.loadVideo(url);
-                      final vid = CoWatchService.instance.currentVideoId;
-                      if (vid == null) {
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                  'Video konnte nicht erkannt werden. Bitte gültigen YouTube-Link verwenden.'),
-                              behavior: SnackBarBehavior.floating,
-                            ),
-                          );
-                        }
-                        return;
+                    service: InCallChatService.instance,
+                    onClose: () => setState(() => _chatVisible = false),
+                  ),
+                ),
+              // Shared tools: people and hands, board, check, reading.
+              if (_toolPanel != null &&
+                  state == LiveKitConnectionState.connected)
+                Positioned(
+                  left: 12,
+                  right: 12,
+                  bottom: 100,
+                  height: MediaQuery.of(context).size.height * 0.62,
+                  child: _buildToolPanel(svc),
+                ),
+            ],
+          ),
+          child: SafeArea(
+            child: Column(
+              children: [
+                _TopBar(
+                  roomName: widget.roomName,
+                  world: widget.world,
+                  state: state,
+                  // Bundle 4.5: Notifier statt Wert übergeben — TopBar
+                  // rebuildet nur die Sekunden-Zelle, nicht den ganzen
+                  // Screen pro Sekunde.
+                  durationNotifier: svc.durationNotifier,
+                  participantCount: svc.totalParticipantCount,
+                  audioOnly: svc.audioOnlyMode,
+                  onToggleAudioOnly: () => svc.toggleAudioOnlyMode(),
+                  viewMode: svc.viewMode,
+                  onToggleViewMode: () => svc.toggleViewMode(),
+                  captionsEnabled: _captionsEnabled,
+                  onToggleCaptions: () async {
+                    final nowOn = await LiveCaptionService.instance.toggle();
+                    if (mounted) setState(() => _captionsEnabled = nowOn);
+                  },
+                  // 🎵 B10.1: Soundscape-Atmosphäre
+                  soundscapeEnabled: _soundscapeEnabled,
+                  onToggleSoundscape: () async {
+                    final nowOn = await SoundscapeService.instance
+                        .toggleSoundscape(widget.world);
+                    if (mounted) setState(() => _soundscapeEnabled = nowOn);
+                  },
+                  // 🎵 B10.2: Heilfrequenz (nur Energie)
+                  heilEnabled: _heilEnabled,
+                  heilHz: _heilHz,
+                  onToggleHeil: () async {
+                    final nowOn =
+                        await SoundscapeService.instance.toggleHeilfrequenz();
+                    if (mounted) setState(() => _heilEnabled = nowOn);
+                  },
+                  onPeople: () => _openTool('people'),
+                  onTool: _openTool,
+                  onSelectHeilHz: (hz) async {
+                    setState(() => _heilHz = hz);
+                    await SoundscapeService.instance.toggleHeilfrequenz(hz: hz);
+                    if (mounted) setState(() => _heilEnabled = true);
+                  },
+                  service: svc,
+                  onCoWatch: () async {
+                    final url =
+                        await showCoWatchInputDialog(context, widget.world);
+                    if (url == null || !mounted) return;
+                    await CoWatchService.instance.loadVideo(url);
+                    final vid = CoWatchService.instance.currentVideoId;
+                    if (vid == null) {
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                                'Video konnte nicht erkannt werden. Bitte gültigen YouTube-Link verwenden.'),
+                            behavior: SnackBarBehavior.floating,
+                          ),
+                        );
                       }
-                      setState(() {
-                        _coWatchVideoId = vid;
-                        _coWatchVisible = true;
-                        _coWatchIsHost = true;
-                      });
-                    },
+                      return;
+                    }
+                    setState(() {
+                      _coWatchVideoId = vid;
+                      _coWatchVisible = true;
+                      _coWatchIsHost = true;
+                    });
+                  },
+                ),
+                if (state == LiveKitConnectionState.connected) ...[
+                  LiveNetNotice(
+                    weak: svc.netWeak,
+                    autoAudioOnly: svc.autoAudioOnly,
+                    recovered: svc.netRecovered,
+                    onPictureBack: svc.leaveAutoAudioOnly,
+                    onKeep: svc.keepAudioOnly,
                   ),
-                  if (state == LiveKitConnectionState.connected) ...[
-                    LiveNetNotice(
-                      weak: svc.netWeak,
-                      autoAudioOnly: svc.autoAudioOnly,
-                      recovered: svc.netRecovered,
-                      onPictureBack: svc.leaveAutoAudioOnly,
-                      onKeep: svc.keepAudioOnly,
-                    ),
-                    LiveHandStrip(
-                      tools: LiveToolsService.instance,
-                      onOpen: () => _openTool('people'),
-                    ),
-                  ],
-                  Expanded(child: _buildBody(state, svc, accent)),
-                  _ControlBar(
-                    world: widget.world,
-                    roomName: widget.roomName,
-                    service: svc,
-                    onToggleChat: () {
-                      setState(() {
-                        _chatVisible = !_chatVisible;
-                        if (_chatVisible) {
-                          InCallChatService.instance.markAllRead();
-                        }
-                      });
-                    },
-                    chatVisible: _chatVisible,
-                    onLeave: () async {
-                      if (await _confirmLeave()) await _leaveAndPop();
-                    },
+                  LiveHandStrip(
+                    tools: LiveToolsService.instance,
+                    onOpen: () => _openTool('people'),
                   ),
                 ],
-              ),
+                Expanded(child: _buildBody(state, svc, accent)),
+                _ControlBar(
+                  world: widget.world,
+                  roomName: widget.roomName,
+                  service: svc,
+                  onToggleChat: () {
+                    setState(() {
+                      _chatVisible = !_chatVisible;
+                      if (_chatVisible) {
+                        InCallChatService.instance.markAllRead();
+                      }
+                    });
+                  },
+                  chatVisible: _chatVisible,
+                  onLeave: () async {
+                    if (await _confirmLeave()) await _leaveAndPop();
+                  },
+                ),
+              ],
             ),
           ),
+        ),
       ),
     );
   }

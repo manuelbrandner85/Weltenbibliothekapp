@@ -984,8 +984,7 @@ class LiveKitCallService extends ChangeNotifier {
         }
         // Hand queue, board, votes, checking and reading together.
         if (type == liveToolType) {
-          LiveToolsService.instance
-              .handleIncomingData(data, event.participant);
+          LiveToolsService.instance.handleIncomingData(data, event.participant);
           return;
         }
         // 💬 In-Call-Chat-Event
@@ -1027,7 +1026,8 @@ class LiveKitCallService extends ChangeNotifier {
       final me = _room?.localParticipant?.identity;
       if (me != null && event.participant.identity == me) {
         final q = event.connectionQuality;
-        final grade = (q == ConnectionQuality.poor || q == ConnectionQuality.lost)
+        final grade = (q == ConnectionQuality.poor ||
+                q == ConnectionQuality.lost)
             ? NetGrade.weak
             : (q == ConnectionQuality.good || q == ConnectionQuality.excellent)
                 ? NetGrade.good

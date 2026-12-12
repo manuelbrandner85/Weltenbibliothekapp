@@ -36,7 +36,8 @@ void main() {
     });
 
     test('safeLink only lets http and https through', () {
-      expect(safeLink('https://example.org/a?b=1'), 'https://example.org/a?b=1');
+      expect(
+          safeLink('https://example.org/a?b=1'), 'https://example.org/a?b=1');
       expect(safeLink('http://example.org'), 'http://example.org');
       expect(safeLink('javascript:alert(1)'), isNull);
       expect(safeLink('file:///etc/passwd'), isNull);
@@ -67,10 +68,10 @@ void main() {
           };
       expect(LiveSource.fromWire(src('https://a.org', 'belegt'), 'x', 'X'),
           isNotNull);
-      expect(LiveSource.fromWire(src('javascript:x', 'belegt'), 'x', 'X'),
-          isNull);
-      expect(LiveSource.fromWire(src('https://a.org', 'wahr'), 'x', 'X'),
-          isNull);
+      expect(
+          LiveSource.fromWire(src('javascript:x', 'belegt'), 'x', 'X'), isNull);
+      expect(
+          LiveSource.fromWire(src('https://a.org', 'wahr'), 'x', 'X'), isNull);
     });
 
     test('a poll needs two answers and keeps at most four', () {
@@ -91,15 +92,15 @@ void main() {
 
     test('a reading position must point to a plain library id', () {
       expect(
-          LiveReading.fromWire({'lehre': 'tao_te_king', 'ch': 1, 'p': 2},
-              'x', 'X'),
+          LiveReading.fromWire(
+              {'lehre': 'tao_te_king', 'ch': 1, 'p': 2}, 'x', 'X'),
           isNotNull);
       expect(
           LiveReading.fromWire({'lehre': '../etc', 'ch': 1, 'p': 2}, 'x', 'X'),
           isNull);
       expect(
-          LiveReading.fromWire({'lehre': 'tao_te_king', 'ch': -1, 'p': 0},
-              'x', 'X'),
+          LiveReading.fromWire(
+              {'lehre': 'tao_te_king', 'ch': -1, 'p': 0}, 'x', 'X'),
           isNull);
     });
 
@@ -120,8 +121,7 @@ void main() {
       final ids = c.result.findings.map((f) => f.technique.id).toSet();
       expect(ids, contains('zeitdruck'));
       expect(
-          c.result.findings
-              .where((f) => f.fromAi && f.technique.id == 'angst'),
+          c.result.findings.where((f) => f.fromAi && f.technique.id == 'angst'),
           isEmpty);
       expect(ids, isNot(contains('gibtsnicht')));
     });
@@ -173,8 +173,7 @@ void main() {
   });
 
   group('connection watch', () {
-    test('weak for 20 s switches to sound only, good for 30 s offers back',
-        () {
+    test('weak for 20 s switches to sound only, good for 30 s offers back', () {
       final w = NetWatch();
       final t = DateTime(2026, 12, 12, 10);
       w.update(NetGrade.weak, t);
@@ -213,7 +212,8 @@ void main() {
   group('shared tools service', () {
     test('sources: own ones can be added, bad links are refused', () {
       final s = _room();
-      expect(s.addSource('Studie', 'https://example.org/s', SourceStrength.belegt),
+      expect(
+          s.addSource('Studie', 'https://example.org/s', SourceStrength.belegt),
           isNull);
       expect(s.addSource('Kaputt', 'javascript:alert(1)', SourceStrength.offen),
           isNotNull);
@@ -257,15 +257,33 @@ void main() {
           _p('ben', 5),
           _p('cem', 9),
         ], packets: [
-          {'_from': 'cem', 'kind': 'reading', 'lehre': 'tao_te_king', 'ch': 0, 'p': 0},
+          {
+            '_from': 'cem',
+            'kind': 'reading',
+            'lehre': 'tao_te_king',
+            'ch': 0,
+            'p': 0
+          },
           // ben is neither reader nor leader: ignored.
-          {'_from': 'ben', 'kind': 'reading', 'lehre': 'gilgamesch', 'ch': 2, 'p': 3},
+          {
+            '_from': 'ben',
+            'kind': 'reading',
+            'lehre': 'gilgamesch',
+            'ch': 2,
+            'p': 3
+          },
         ]);
       expect(s.reading!.lehreId, 'tao_te_king');
       expect(s.readAt('gilgamesch', 0, 0), isFalse);
       // The leader takes over.
       s.preview(me: 'ben', people: s.people, packets: [
-        {'_from': 'ana', 'kind': 'reading', 'lehre': 'gilgamesch', 'ch': 1, 'p': 0},
+        {
+          '_from': 'ana',
+          'kind': 'reading',
+          'lehre': 'gilgamesch',
+          'ch': 1,
+          'p': 0
+        },
       ]);
       expect(s.reading!.lehreId, 'gilgamesch');
       expect(s.reading!.byIdentity, 'ana');
@@ -273,7 +291,10 @@ void main() {
 
     test('what a person shared leaves with them', () {
       final s = LiveToolsService.detached()
-        ..preview(me: 'ana', people: [_p('ana', 0), _p('ben', 5)], packets: [
+        ..preview(me: 'ana', people: [
+          _p('ana', 0),
+          _p('ben', 5)
+        ], packets: [
           {
             '_from': 'ben',
             'kind': 'source',
@@ -344,16 +365,18 @@ void main() {
     testWidgets('the shared check shows marked places and techniques',
         (tester) async {
       final s = LiveToolsService.detached()
-        ..preview(me: 'ana', people: [_p('ana', 0), _p('ben', 5, name: 'Ben')],
-            packets: [
-              {
-                '_from': 'ben',
-                'kind': 'check',
-                'id': 'c1',
-                'text': 'Ihr Konto wurde GESPERRT!!! Bestätigen Sie sofort '
-                    'Ihre Daten, sonst droht eine Mahnung. Nur noch heute.',
-              },
-            ]);
+        ..preview(me: 'ana', people: [
+          _p('ana', 0),
+          _p('ben', 5, name: 'Ben')
+        ], packets: [
+          {
+            '_from': 'ben',
+            'kind': 'check',
+            'id': 'c1',
+            'text': 'Ihr Konto wurde GESPERRT!!! Bestätigen Sie sofort '
+                'Ihre Daten, sonst droht eine Mahnung. Nur noch heute.',
+          },
+        ]);
       await pump(tester, LiveCheckPanel(tools: s, world: 'vorhang'));
       expect(find.text('Geteilt von Ben'), findsOneWidget);
       expect(find.textContaining('Druckmittel gefunden'), findsOneWidget);
@@ -362,10 +385,18 @@ void main() {
 
     testWidgets('readers follow the same passage', (tester) async {
       final s = LiveToolsService.detached()
-        ..preview(me: 'ben', people: [_p('ana', 0, name: 'Ana'), _p('ben', 5)],
-            packets: [
-              {'_from': 'ana', 'kind': 'reading', 'lehre': 'tao_te_king', 'ch': 0, 'p': 1},
-            ]);
+        ..preview(me: 'ben', people: [
+          _p('ana', 0, name: 'Ana'),
+          _p('ben', 5)
+        ], packets: [
+          {
+            '_from': 'ana',
+            'kind': 'reading',
+            'lehre': 'tao_te_king',
+            'ch': 0,
+            'p': 1
+          },
+        ]);
       Future<List<(String, String)>?> loader(String _) async => const [
             ('Kapitel 1', 'Erster Absatz.\n\nZweiter Absatz.\n\nDritter.'),
           ];
@@ -377,7 +408,13 @@ void main() {
           findsOneWidget);
       // The reader moves on: this phone follows.
       s.preview(me: 'ben', people: s.people, packets: [
-        {'_from': 'ana', 'kind': 'reading', 'lehre': 'tao_te_king', 'ch': 0, 'p': 2},
+        {
+          '_from': 'ana',
+          'kind': 'reading',
+          'lehre': 'tao_te_king',
+          'ch': 0,
+          'p': 2
+        },
       ]);
       await tester.pump();
       await tester.pump();
