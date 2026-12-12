@@ -25,6 +25,7 @@ LOOK = ("Real photograph, full-frame camera, 85mm lens. {} {} The object is in t
         "readable text, no people, no logos, no glow effects.")
 
 PHOTOS = {
+    "materie_spurensuche": "A long narrow strip of old brown paper lying flat along the bench like a timeline, a row of small blank photo cards and blank index cards lying flat on it at even steps, joined by one red thread, a round brass magnifier lying flat at one end.",
     "materie_power_network": "A cork board leaning against the wall with blank photo cards connected by red thread and pins.",
     "materie_studien": "An antique brass and black microscope standing on its heavy base, a glass slide beside it.",
     "materie_versionen": "Two old typewritten sheets lying side by side, a round brass magnifier lying flat on one.",

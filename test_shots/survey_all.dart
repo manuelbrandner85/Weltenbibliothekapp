@@ -204,6 +204,9 @@ import 'package:weltenbibliothek/screens/materie/home_tab_v5.dart' as mh;
 import 'package:weltenbibliothek/theme/wb_cinematic_tokens.dart' as lt;
 import 'package:weltenbibliothek/widgets/visualisierung/wb_photo_network.dart' as pn;
 import 'package:weltenbibliothek/screens/vorhang/manipulation_detector_screen.dart' as mdet;
+import 'package:weltenbibliothek/screens/materie/spurensuche_screen.dart' as spur;
+import 'package:weltenbibliothek/services/spurensuche_service.dart' as spur_svc;
+import 'spur_fixture.dart';
 
 Future<void> _font(String family, String file) async {
   final bytes = File('${Platform.environment['FLUTTER_ROOT']}'
@@ -341,6 +344,10 @@ void main() {
         world: lt.WBWorld.vorhang, lehre: l48.lehre48Gesetze, index: 0),
     'materie_home': () => const mh.MaterieHomeTabV5(),
     'detektor_leer': () => const mdet.ManipulationDetectorScreen(),
+    'spur_leer': () => const spur.SpurensucheScreen(),
+    'spur_scholz': () => spur.SpurensucheScreen(
+        initial: spur_svc.SpurResult.fromJson(
+            jsonDecode(spurFixtureJson) as Map<String, dynamic>)),
     'detektor_beispiel': () => const mdet.ManipulationDetectorScreen(
         initialText: mdet.detectorExample),
     'photo_network_demo': () => lm.Scaffold(
@@ -567,7 +574,7 @@ void main() {
           ..writeAsBytesSync(png!.buffer.asUint8List());
       });
       if (const {
-        'pair', 'detektor_beispiel', 'spirit_profile', 'birth_chart_360', 'planetary_transit',
+        'pair', 'detektor_beispiel', 'spur_scholz', 'spirit_profile', 'birth_chart_360', 'planetary_transit',
         'human_design_bodygraph', 'biorhythm_chart', 'numerology_calculator',
         'gematria_calculator', 'chakra_calculator', 'kabbalah_calculator',
         'archetype_calculator', 'hermetic_calculator', 'energie_day',

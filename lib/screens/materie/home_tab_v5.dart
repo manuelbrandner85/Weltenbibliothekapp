@@ -13,6 +13,7 @@ import '../vorhang/tools/power_tools.dart';
 import 'kaninchenbau/kaninchenbau_screen.dart';
 import 'tools/osint_tools_hub.dart';
 import 'claim_check_screen.dart';
+import 'spurensuche_screen.dart';
 import 'world_today_screen.dart';
 import '../shared/lehre_screens.dart';
 
@@ -126,6 +127,13 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
           label: 'Recherche',
           sub: 'Alles zu einem Thema',
           onTap: _openResearch,
+        ),
+        WBWay(
+          photo: wbToolPhoto('materie_spurensuche'),
+          icon: Icons.timeline_rounded,
+          label: 'Spurensuche',
+          sub: 'Zeitleiste zu Person oder Firma',
+          onTap: () => _go(const SpurensucheScreen()),
         ),
         WBWay(
           photo: wbToolPhoto('materie_netz'),

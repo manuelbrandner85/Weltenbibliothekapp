@@ -176,7 +176,7 @@ async function moneyFlows({ topic, q, env }) {
   return { items, total: items.length, hasMore: false, failedSources };
 }
 
-const wikidataQuery = (sparql, opts = {}) => fetchSource(`https://query.wikidata.org/sparql?format=json&query=${enc(sparql)}`, {
+export const wikidataQuery = (sparql, opts = {}) => fetchSource(`https://query.wikidata.org/sparql?format=json&query=${enc(sparql)}`, {
   timeout: 20000, headers: { Accept: 'application/sparql-results+json' }, ...opts,
 });
 
@@ -229,7 +229,7 @@ SELECT DISTINCT ?celex ?title ?date WHERE {
 
 // Wikidata id for a topic: the Wikipedia article decides, so that "NASA" is
 // the space agency and not the first entity with that label.
-async function resolveEntity(topic) {
+export async function resolveEntity(topic) {
   const failures = [];
   for (const [lang, q] of [['de', normalizeTopicForSearch(topic)], ['en', getEnglishTopic(topic)]]) {
     try {
@@ -318,10 +318,10 @@ async function gleifSelf(topic, network) {
 }
 
 // ── abgeordnetenwatch.de: side jobs and votes of one politician (CC0, 30 requests a minute) ──
-const AW = 'https://api.abgeordnetenwatch.de/api/v2';
+export const AW = 'https://api.abgeordnetenwatch.de/api/v2';
 const AW_LICENSE = { license: 'CC0 1.0', attribution: 'abgeordnetenwatch.de' };
 
-async function awPolitician(topic) {
+export async function awPolitician(topic) {
   const name = normalizeTopicForSearch(topic);
   const politician = pickPolitician(await fetchSource(`${AW}/politicians?label%5Bcn%5D=${enc(name)}&range_end=10`, { ttl: HOUR }), name);
   if (!politician) return null;
@@ -358,7 +358,7 @@ const europarlMeps = async ({ q, start, size }) => ({
 });
 
 // ── TED: EU public procurement notices where the topic won or bought ──
-async function tedNotices({ q, pageNo, size }) {
+export async function tedNotices({ q, pageNo, size }) {
   const name = safePhrase(q);
   const d = await fetchSource('https://api.ted.europa.eu/v3/notices/search', {
     method: 'POST',
