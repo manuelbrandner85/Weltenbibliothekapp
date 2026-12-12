@@ -68,6 +68,18 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
         onMessageReceived: _onJsMessage,
       )
       ..setNavigationDelegate(NavigationDelegate(
+        // Only the player itself; links inside it do not leave to other sites.
+        onNavigationRequest: (request) {
+          final u = request.url;
+          final ok = u.startsWith(ytEmbedOrigin) ||
+              u.startsWith('about:') ||
+              u.startsWith('data:') ||
+              u.startsWith('https://www.youtube.com/') ||
+              u.startsWith('https://www.youtube-nocookie.com/') ||
+              u.startsWith('https://accounts.google.com/') ||
+              u.startsWith('https://googleads.g.doubleclick.net/');
+          return ok ? NavigationDecision.navigate : NavigationDecision.prevent;
+        },
         onPageFinished: (_) {
           if (mounted) {
             setState(() {
@@ -309,7 +321,9 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
     );
   }
 
-  String _buildHtml(String videoId) => '''
+  String _buildHtml(String rawId) => _html(safeYoutubeId(rawId));
+
+  String _html(String videoId) => '''
 <!DOCTYPE html>
 <html>
 <head>

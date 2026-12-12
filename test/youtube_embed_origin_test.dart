@@ -12,4 +12,13 @@ void main() {
     expect(u.queryParameters['playsinline'], '1');
     expect(ytReferrerMeta, contains('strict-origin-when-cross-origin'));
   });
+
+  test('only real video ids reach the player page', () {
+    expect(isYoutubeId('dQw4w9WgXcQ'), isTrue);
+    expect(isYoutubeId("x';alert(1)//"), isFalse);
+    expect(isYoutubeId('dQw4w9WgXcQ<'), isFalse);
+    expect(isYoutubeId(null), isFalse);
+    expect(safeYoutubeId('<script>'), '');
+    expect(ytEmbedUrl("'><b>"), startsWith('https://www.youtube.com/embed/?'));
+  });
 }

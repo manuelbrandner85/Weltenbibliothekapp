@@ -17,6 +17,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:livekit_client/livekit_client.dart' as lk;
+import '../widgets/youtube_embed_origin.dart' show isYoutubeId;
 
 enum CoWatchAction { load, play, pause, seek, close }
 
@@ -74,6 +75,8 @@ class CoWatchService {
       final identity = from?.identity ?? 'remote';
       final position = (data['position'] as num?)?.toDouble();
       final videoId = data['videoId'] as String?;
+      // Only real YouTube ids: the id goes into the player page.
+      if (action == CoWatchAction.load && !isYoutubeId(videoId)) return;
 
       if (action == CoWatchAction.load && videoId != null) {
         _active = true;

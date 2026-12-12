@@ -80,7 +80,9 @@ class _YoutubePlayerInlineState extends State<YoutubePlayerInline> {
           baseUrl: ytEmbedOrigin);
   }
 
-  String _buildHtml(String videoId) => '''
+  String _buildHtml(String rawId) => _html(safeYoutubeId(rawId));
+
+  String _html(String videoId) => '''
 <!DOCTYPE html>
 <html>
 <head>
