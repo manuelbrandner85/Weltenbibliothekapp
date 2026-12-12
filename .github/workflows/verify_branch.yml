@@ -187,8 +187,11 @@ jobs:
       - shell: bash
         run: |
           flutter test test_shots > shots.txt 2>&1 && rc=0 || rc=$?
-          [ $rc = 0 ] || grep -iE 'error|exception|overflow|pending|expected|failed' shots.txt | head -n 14 | sed 's/^ */::error::/'
-          exit $rc
+          echo $rc > shots_rc.txt
+          if [ $rc != 0 ]; then
+            # Show the real reason, not only the headline.
+            grep -A 14 'EXCEPTION CAUGHT' shots.txt | grep -vE '^\s*$' | head -n 60 | sed 's/^ */::error::/'
+          fi
       - name: Uebersicht der Hauptseiten (nur zum Ansehen)
         shell: bash
         run: |
@@ -202,13 +205,19 @@ jobs:
           grep -E 'Error:|rror •' all.txt | grep -v google_fonts | head -n 8 | sed 's/^ */::warning::/' || true
           tail -n 5 all.txt
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: shots
           path: build/shots/*
           retention-days: 1
+      - name: Ergebnis der Werkstatt-Bilder
+        shell: bash
+        run: exit $(cat shots_rc.txt 2>/dev/null || echo 1)
 
   shots-commit:
     needs: shots
+    # Pictures are committed even when a single picture test failed.
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/heads/claude/') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
