@@ -370,12 +370,15 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
           const SizedBox(height: 10),
           Theme(
             data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-            child: ExpansionTile(
-              tilePadding: EdgeInsets.zero,
-              iconColor: widget.accent,
-              collapsedIconColor: Colors.white38,
-              title: _abschnitt('PLAN'),
-              children: [_planText(r.plan!)],
+            child: Material(
+              type: MaterialType.transparency,
+              child: ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                iconColor: widget.accent,
+                collapsedIconColor: Colors.white38,
+                title: _abschnitt('PLAN'),
+                children: [_planText(r.plan!)],
+              ),
             ),
           ),
         ],
