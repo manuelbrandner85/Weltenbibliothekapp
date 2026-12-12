@@ -21,7 +21,8 @@ const botschaftAntworten = {
 };
 
 class BotschaftStimmen {
-  const BotschaftStimmen({this.eigene, this.summen = const {}, this.gesamt = 0});
+  const BotschaftStimmen(
+      {this.eigene, this.summen = const {}, this.gesamt = 0});
 
   /// Null until this person has voted; then there are no sums either.
   final String? eigene;

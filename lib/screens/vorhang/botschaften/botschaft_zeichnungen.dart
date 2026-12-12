@@ -24,7 +24,8 @@ class BotschaftZeichnung extends StatelessWidget {
         BotschaftBild.hochhaus => const _Zoom(
             maler: _Hochhaus.new,
             fern: 'Im Vorbeiflug: viele Fenster, eins davon mit Bild.',
-            nah: 'Von Nahem: ein Fenster mit einem Rahmen. Wir lassen ihn leer.',
+            nah:
+                'Von Nahem: ein Fenster mit einem Rahmen. Wir lassen ihn leer.',
             knopfNah: 'Fenster ansehen',
             knopfFern: 'Zurück zum Haus',
           ),
@@ -246,7 +247,8 @@ class _Hochhaus extends CustomPainter {
         canvas.drawRect(
             box,
             Paint()
-              ..color = lit ? const Color(0xFFC79A55) : const Color(0xFF1C2231));
+              ..color =
+                  lit ? const Color(0xFFC79A55) : const Color(0xFF1C2231));
         if (special) {
           // The picture frame stays empty on purpose.
           final frame = Rect.fromCenter(
@@ -366,7 +368,9 @@ class _Schloss extends CustomPainter {
     canvas.drawRRect(
         RRect.fromRectAndCorners(
             Rect.fromCenter(
-                center: Offset(0, -h * 0.04), width: w * 0.07, height: h * 0.12),
+                center: Offset(0, -h * 0.04),
+                width: w * 0.07,
+                height: h * 0.12),
             topLeft: Radius.circular(w * 0.035),
             topRight: Radius.circular(w * 0.035)),
         Paint()..color = const Color(0xFF32251F));
@@ -472,8 +476,10 @@ class _Kiste extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeWidth = box.width * 0.032
       ..color = const Color(0xFF2A1A0E);
-    canvas.drawLine(Offset(m.dx, m.dy - u), Offset(m.dx - u * 0.72, m.dy + u * 0.7), leg);
-    canvas.drawLine(Offset(m.dx, m.dy - u), Offset(m.dx + u * 0.72, m.dy + u * 0.7), leg);
+    canvas.drawLine(
+        Offset(m.dx, m.dy - u), Offset(m.dx - u * 0.72, m.dy + u * 0.7), leg);
+    canvas.drawLine(
+        Offset(m.dx, m.dy - u), Offset(m.dx + u * 0.72, m.dy + u * 0.7), leg);
     canvas.drawCircle(Offset(m.dx, m.dy - u), box.width * 0.04,
         Paint()..color = const Color(0xFF2A1A0E));
     canvas.restore();
@@ -523,7 +529,8 @@ class _Streifen extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = const Color(0xFF1A1B1F));
+    canvas.drawRect(
+        Offset.zero & size, Paint()..color = const Color(0xFF1A1B1F));
     final h = size.height, w = size.width;
     final strip = Rect.fromLTRB(0, h * 0.24, w, h * 0.76);
     canvas.drawRect(strip, Paint()..color = const Color(0xFF060607));
@@ -569,11 +576,11 @@ class _AlleBilder extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = const Color(0xFF0D0E12));
+    canvas.drawRect(
+        Offset.zero & size, Paint()..color = const Color(0xFF0D0E12));
     const cols = 100, rows = 55, hit = 1430;
     final dx = size.width / cols, dy = size.height / rows;
-    Offset at(int i) =>
-        Offset((i % cols + 0.5) * dx, (i ~/ cols + 0.5) * dy);
+    Offset at(int i) => Offset((i % cols + 0.5) * dx, (i ~/ cols + 0.5) * dy);
     canvas.drawPoints(
         PointMode.points,
         [for (var i = 0; i < cols * rows; i++) at(i)],
@@ -654,12 +661,30 @@ class _StaubMaler extends CustomPainter {
     [0.33, 0.33], [0.28, 0.28], [0.22, 0.30], [0.20, 0.38], [0.25, 0.46], //
     [0.31, 0.53], [0.32, 0.62], [0.27, 0.69], [0.20, 0.66],
   ];
-  static const _stamm = [[0.43, 0.67], [0.44, 0.30]];
-  static const _oben = [[0.44, 0.30], [0.55, 0.27]];
-  static const _mitte = [[0.435, 0.48], [0.53, 0.46]];
-  static const _unten = [[0.43, 0.67], [0.54, 0.66]];
-  static const _x1 = [[0.64, 0.28], [0.79, 0.68]];
-  static const _x2 = [[0.79, 0.27], [0.63, 0.69]];
+  static const _stamm = [
+    [0.43, 0.67],
+    [0.44, 0.30]
+  ];
+  static const _oben = [
+    [0.44, 0.30],
+    [0.55, 0.27]
+  ];
+  static const _mitte = [
+    [0.435, 0.48],
+    [0.53, 0.46]
+  ];
+  static const _unten = [
+    [0.43, 0.67],
+    [0.54, 0.66]
+  ];
+  static const _x1 = [
+    [0.64, 0.28],
+    [0.79, 0.68]
+  ];
+  static const _x2 = [
+    [0.79, 0.27],
+    [0.63, 0.69]
+  ];
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -667,13 +692,16 @@ class _StaubMaler extends CustomPainter {
     _himmel(canvas, size);
     final random = math.Random(21);
     double wolke() =>
-        (random.nextDouble() + random.nextDouble() + random.nextDouble()) / 1.5 -
+        (random.nextDouble() + random.nextDouble() + random.nextDouble()) /
+            1.5 -
         1;
 
-    void staub(List<List<double>> line, int count, double spread, double alpha) {
+    void staub(
+        List<List<double>> line, int count, double spread, double alpha) {
       for (var i = 0; i < count; i++) {
         final p = random.nextDouble() * (line.length - 1);
-        final a = line[p.floor()], b = line[math.min(p.floor() + 1, line.length - 1)];
+        final a = line[p.floor()],
+            b = line[math.min(p.floor() + 1, line.length - 1)];
         final f = p - p.floor();
         final o = Offset(
           (a[0] + (b[0] - a[0]) * f) * size.width +
@@ -685,12 +713,16 @@ class _StaubMaler extends CustomPainter {
             o,
             0.5 + random.nextDouble() * 1.1,
             Paint()
-              ..color = const Color(0xFFE8DCC4)
-                  .withValues(alpha: alpha * (0.35 + random.nextDouble() * 0.65)));
+              ..color = const Color(0xFFE8DCC4).withValues(
+                  alpha: alpha * (0.35 + random.nextDouble() * 0.65)));
       }
     }
 
-    staub(const [[0.08, 0.5], [0.5, 0.42], [0.94, 0.52]], 1100, 0.17, 0.6);
+    staub(const [
+      [0.08, 0.5],
+      [0.5, 0.42],
+      [0.94, 0.52]
+    ], 1100, 0.17, 0.6);
     staub(_s, 330, 0.05, 0.75);
     staub(_stamm, 170, 0.046, 0.75);
     staub(_oben, 85, 0.046, 0.7);
@@ -859,7 +891,8 @@ class _TuerenMaler extends CustomPainter {
     for (var i = 0; i < 2; i++) {
       final cx = w * (0.25 + 0.5 * i);
       final active = nummer == (i == 0 ? 31 : 33);
-      final door = Rect.fromLTRB(cx - w * 0.14, h * 0.14, cx + w * 0.14, h * 0.92);
+      final door =
+          Rect.fromLTRB(cx - w * 0.14, h * 0.14, cx + w * 0.14, h * 0.92);
       if (active) {
         final glow = Rect.fromCircle(center: door.center, radius: w * 0.34);
         canvas.drawRect(
@@ -874,14 +907,17 @@ class _TuerenMaler extends CustomPainter {
       canvas.drawRect(
           door,
           Paint()
-            ..color = i == 0 ? const Color(0xFF3F2A22) : const Color(0xFF2C4045));
+            ..color =
+                i == 0 ? const Color(0xFF3F2A22) : const Color(0xFF2C4045));
       final panel = Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.5
         ..color = const Color(0x55000000);
       for (final r in [
-        Rect.fromLTRB(door.left + w * 0.03, h * 0.2, door.right - w * 0.03, h * 0.34),
-        Rect.fromLTRB(door.left + w * 0.03, h * 0.56, door.right - w * 0.03, h * 0.86),
+        Rect.fromLTRB(
+            door.left + w * 0.03, h * 0.2, door.right - w * 0.03, h * 0.34),
+        Rect.fromLTRB(
+            door.left + w * 0.03, h * 0.56, door.right - w * 0.03, h * 0.86),
       ]) {
         canvas.drawRect(r, panel);
       }
@@ -1034,7 +1070,8 @@ class _StationenMaler extends CustomPainter {
     canvas.clipRect(Offset.zero & size);
     canvas.drawRect(
         Offset.zero & size,
-        Paint()..color = karte ? const Color(0xFF10202B) : const Color(0xFF15161A));
+        Paint()
+          ..color = karte ? const Color(0xFF10202B) : const Color(0xFF15161A));
     if (karte) {
       final land = Path()
         ..addPolygon([for (final p in _kueste) _lage(p, size)], true);
@@ -1058,7 +1095,8 @@ class _StationenMaler extends CustomPainter {
     for (var i = 0; i < punkte.length; i++) {
       final on = i == aktiv;
       if (on) {
-        canvas.drawCircle(punkte[i], 13, Paint()..color = const Color(0x44EBBE3A));
+        canvas.drawCircle(
+            punkte[i], 13, Paint()..color = const Color(0x44EBBE3A));
       }
       canvas.drawCircle(
           punkte[i], on ? 7 : 5, Paint()..color = const Color(0xFF15161A));

@@ -57,8 +57,8 @@ const logenFaelle = <BotschaftFall>[
         'Besucher sähen die Form inzwischen auch dort, wo niemand sie geplant '
         'hat.',
     quellen: [
-      BotschaftQuelle('D23: Hidden Mickeys',
-          'https://d23.com/a-to-z/hidden-mickeys/'),
+      BotschaftQuelle(
+          'D23: Hidden Mickeys', 'https://d23.com/a-to-z/hidden-mickeys/'),
       BotschaftQuelle('MousePlanet: Ursprung der Hidden Mickeys',
           'https://mouseplanet.com/the-secret-origins-of-hidden-mickeys/3619/'),
       BotschaftQuelle('Wikipedia (englisch): Hidden Mickey',

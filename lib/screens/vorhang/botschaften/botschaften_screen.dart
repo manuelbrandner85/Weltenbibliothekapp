@@ -43,8 +43,8 @@ Future<DateTime?> _profilGeburt() async {
   return profile?.forCalculation?.birthDate;
 }
 
-void _geh(BuildContext context, Widget screen) => Navigator.push<void>(
-    context, MaterialPageRoute(builder: (_) => screen));
+void _geh(BuildContext context, Widget screen) =>
+    Navigator.push<void>(context, MaterialPageRoute(builder: (_) => screen));
 
 enum _Tor { laden, fragen, zu, offen }
 

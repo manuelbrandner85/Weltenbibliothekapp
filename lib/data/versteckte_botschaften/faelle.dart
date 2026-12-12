@@ -147,7 +147,8 @@ const filmFaelle = <BotschaftFall>[
         'vorher selbst hinhören müssen. Das Wall Street Journal verfolgte den '
         'Weg der Geschichte zurück. Die Stationen zeigt die Zeichnung.',
     quellen: [
-      BotschaftQuelle('Neatorama: Weg des Gerüchts, nach dem Wall Street Journal',
+      BotschaftQuelle(
+          'Neatorama: Weg des Gerüchts, nach dem Wall Street Journal',
           'https://neatorama.com/2013/05/13/Sex-in-Aladdin-Anatomy-of-a-Rumor'),
       _huffRegie,
       _seattle1995,

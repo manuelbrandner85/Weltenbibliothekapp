@@ -213,7 +213,8 @@ const themaUnterschwellig = DokumentThema(
           'beeinflussen. Die Wirkung war kurz und knüpfte an ein Bedürfnis '
           'an, das schon da war.',
       [
-        BotschaftQuelle('Scientific American: die Kraft versteckter Botschaften',
+        BotschaftQuelle(
+            'Scientific American: die Kraft versteckter Botschaften',
             'https://www.scientificamerican.com/article/the-subtle-power-of-hidden-messages/'),
       ],
     ),

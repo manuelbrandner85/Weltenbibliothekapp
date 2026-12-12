@@ -3,8 +3,8 @@
 
 import 'modelle.dart';
 
-const _mouseplanetDemolay = BotschaftQuelle(
-    'MousePlanet: Walt und DeMolay', 'https://mouseplanet.com/walt-and-demolay/1877/');
+const _mouseplanetDemolay = BotschaftQuelle('MousePlanet: Walt und DeMolay',
+    'https://mouseplanet.com/walt-and-demolay/1877/');
 const _arizona = BotschaftQuelle('University of Arizona: Forschung zum Film',
     'https://news.arizona.edu/news/new-research-examines-impact-disneys-living-desert');
 
@@ -274,7 +274,8 @@ const themaMaerchen = DokumentThema(
       [
         BotschaftQuelle('Brüder Grimm: Sneewittchen im Wortlaut',
             'https://www.grimmstories.com/de/grimm_maerchen/sneewittchen_schneewittchen'),
-        BotschaftQuelle('Wikipedia: Schneewittchen und die sieben Zwerge (1937)',
+        BotschaftQuelle(
+            'Wikipedia: Schneewittchen und die sieben Zwerge (1937)',
             'https://de.wikipedia.org/wiki/Schneewittchen_und_die_sieben_Zwerge_(1937)'),
       ],
     ),
