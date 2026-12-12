@@ -1,28 +1,41 @@
-/// Kaninchenbau Cinema-Postprocessing — Single-Pass Fragment-Shader.
+/// Kaninchenbau Cinema-Look -- Vignette und feines Filmkorn als Ebenen
+/// UEBER dem Inhalt.
 ///
-/// Wendet Chromatic Aberration + Approx-Bloom + Vignette + Film-Grain auf den
-/// Kind-Inhalt an. Qualitaet via [KbCinemaSettings]. Auf Web (CanvasKit-Shader
-/// unzuverlaessig) und solange der Shader nicht geladen ist -> Kind unveraendert.
+/// Frueher lief hier ein Fragment-Shader, der den Inhalt jedes Bild
+/// abfotografiert und neu gezeichnet hat (AnimatedSampler). Auf vielen
+/// Android-GPUs kam dabei Schwarz heraus, und durchsichtige Stellen wurden
+/// schwarz, weil der Shader die Deckkraft verwarf. Jetzt bleibt der Inhalt
+/// unberuehrt: es liegen nur leichte, nicht klickbare Ebenen darueber.
+/// Dadurch kann nichts mehr schwarz werden, und es kostet kaum Leistung.
 ///
-/// "Auto" startet bei Subtil und schaltet sich bei nachhaltigem Frame-Jank
-/// fuer die Session ab (Schutz schwacher Geraete, keine Oszillation).
+/// "Auto" startet wie Subtil und schaltet sich bei dauerhaftem Ruckeln fuer
+/// die Sitzung ab (keine Schwankung).
 library;
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'dart:ui' as ui;
 
-import 'package:flutter/foundation.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter_shaders/flutter_shaders.dart';
 
 import 'cinematic_settings.dart';
+import 'wb_grain_overlay.dart';
+
+/// Staerke der Ebenen je Stufe (ohne Dart-3-Records, siehe CLAUDE.md).
+class CinemaLook {
+  final double vignette; // Deckkraft am Rand 0..1
+  final double grain; // Deckkraft des Korns 0..1
+  const CinemaLook(this.vignette, this.grain);
+
+  static CinemaLook forMaster(double master) {
+    if (master <= 0) return const CinemaLook(0, 0);
+    return CinemaLook(0.22 + 0.26 * master, 0.02 + 0.03 * master);
+  }
+}
 
 class CinematicPostProcess extends StatefulWidget {
   final Widget child;
 
-  /// Wenn false, wird der Shader gar nicht angewendet (z.B. solange das
-  /// Lade-Overlay laeuft -- spart GPU waehrend der schweren Lade-Phase).
+  /// Wenn false, werden keine Ebenen gezeichnet (z.B. waehrend des Ladens).
   final bool enabled;
 
   const CinematicPostProcess({
@@ -35,11 +48,7 @@ class CinematicPostProcess extends StatefulWidget {
   State<CinematicPostProcess> createState() => _CinematicPostProcessState();
 }
 
-class _CinematicPostProcessState extends State<CinematicPostProcess>
-    with SingleTickerProviderStateMixin {
-  ui.FragmentShader? _shader;
-  late final AnimationController _clock;
-
+class _CinematicPostProcessState extends State<CinematicPostProcess> {
   // Auto-Watchdog
   double _emaFrameMs = 8.0;
   bool _autoDisabled = false;
@@ -47,45 +56,19 @@ class _CinematicPostProcessState extends State<CinematicPostProcess>
   bool _timingsHooked = false;
 
   @override
-  void initState() {
-    super.initState();
-    _clock = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 100),
-    )..repeat();
-    _loadShader();
-  }
-
-  Future<void> _loadShader() async {
-    if (kIsWeb) return; // Web: kein Shader (CanvasKit-Fragment-Shader unsicher)
-    try {
-      final program =
-          await ui.FragmentProgram.fromAsset('shaders/cinematic_post.frag');
-      if (!mounted) return;
-      setState(() => _shader = program.fragmentShader());
-    } catch (e) {
-      if (kDebugMode) debugPrint('[Cinema] Shader-Load fehlgeschlagen: $e');
-    }
-  }
-
-  @override
   void dispose() {
-    _clock.dispose();
     if (_timingsHooked) {
       SchedulerBinding.instance.removeTimingsCallback(_onTimings);
     }
-    _shader?.dispose();
     super.dispose();
   }
 
-  // Frame-Time-Watchdog (nur im Auto-Modus aktiv).
   void _onTimings(List<FrameTiming> timings) {
     if (_autoDisabled || !mounted) return;
     for (final t in timings) {
       final ms = t.totalSpan.inMicroseconds / 1000.0;
       _emaFrameMs = _emaFrameMs * 0.9 + ms * 0.1;
     }
-    // > ~22ms (unter ~45fps) nachhaltig -> abschalten.
     if (_emaFrameMs > 22.0) {
       _jankFrames++;
       if (_jankFrames > 40) {
@@ -109,52 +92,47 @@ class _CinematicPostProcessState extends State<CinematicPostProcess>
 
   @override
   Widget build(BuildContext context) {
-    final shader = _shader;
-    if (kIsWeb || shader == null || !widget.enabled) {
-      _ensureTimingsHook(false);
-      return widget.child;
-    }
-
     return ValueListenableBuilder<CinematicQuality>(
       valueListenable: KbCinemaSettings.instance.quality,
-      builder: (context, quality, _) {
+      child: widget.child,
+      builder: (context, quality, child) {
         final isAuto = quality == CinematicQuality.auto;
-        _ensureTimingsHook(isAuto);
+        _ensureTimingsHook(isAuto && widget.enabled);
 
-        double master = quality.baseMaster;
+        var master = widget.enabled ? quality.baseMaster : 0.0;
         if (isAuto && _autoDisabled) master = 0.0;
+        final look = CinemaLook.forMaster(master);
+        final still = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
 
-        if (master <= 0.0) return widget.child;
-
-        // Child wird gecacht -> nur der Sampler rebuildet pro Frame, nicht der
-        // gesamte Inhalt.
-        return AnimatedBuilder(
-          animation: _clock,
-          child: widget.child,
-          builder: (context, child) {
-            final time = _clock.value * 100.0;
-            return AnimatedSampler(
-              (ui.Image image, Size size, Canvas canvas) {
-                shader
-                  ..setFloat(0, size.width)
-                  ..setFloat(1, size.height)
-                  ..setFloat(2, time)
-                  ..setFloat(3, master) // uIntensity
-                  ..setFloat(4, 1.0) // grain
-                  ..setFloat(5, 1.0) // aberration
-                  ..setFloat(6, 1.0) // bloom
-                  ..setFloat(7, 1.0) // vignette
-                  ..setFloat(8, 0.6) // sharpen (Unsharp-Mask, Fotorealismus)
-                  ..setImageSampler(0, image);
-                canvas.drawRect(
-                  Offset.zero & size,
-                  Paint()..shader = shader,
-                );
-              },
-              child: child!,
-            );
-          },
-        );
+        // Der Inhalt bleibt immer dasselbe Element im Baum (kein Neuaufbau
+        // beim Umschalten), die Ebenen kommen nur dazu.
+        return Stack(fit: StackFit.passthrough, children: [
+          child!,
+          if (look.vignette > 0)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: RepaintBoundary(
+                  child: DecoratedBox(
+                    decoration: WBBoxDecoration(
+                      gradient: RadialGradient(
+                        radius: 1.1,
+                        colors: [
+                          Colors.transparent,
+                          Colors.black.withValues(alpha: look.vignette * 0.45),
+                          Colors.black.withValues(alpha: look.vignette),
+                        ],
+                        stops: const [0.6, 0.88, 1.0],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          if (look.grain > 0)
+            Positioned.fill(
+              child: WBGrainOverlay(opacity: look.grain, animate: !still),
+            ),
+        ]);
       },
     );
   }
