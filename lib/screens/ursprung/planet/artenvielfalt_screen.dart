@@ -777,7 +777,7 @@ class _BiodiversityScreenState extends State<BiodiversityScreen> {
       child: LayoutBuilder(builder: (context, box) {
         final raster = box.maxWidth >= 640;
         final schrift = MediaQuery.textScalerOf(context).scale(14) / 14;
-        final kachelHoehe = 172 + 128 * math.max(1.0, schrift);
+        final kachelHoehe = 172.0 + 128.0 * math.max(1.0, schrift).toDouble();
         return CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [

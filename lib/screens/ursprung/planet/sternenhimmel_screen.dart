@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
-import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_map/flutter_map.dart' hide Path;
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
@@ -1014,7 +1014,7 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
                 label: summary,
                 child: GestureDetector(
                   onTapUp: (d) {
-                    final hit = _SkyMapPainter.hitTest(
+                    final hit = _SkyMapPainter.bodyAt(
                         visible, Size(side, side), d.localPosition);
                     if (hit != null) _showProfile(hit.name);
                   },
@@ -1693,7 +1693,7 @@ class _SkyMapPainter extends CustomPainter {
   }
 
   /// Nächster Körper im Umkreis von 28 px um [p].
-  static _SkyBody? hitTest(List<_SkyBody> bodies, Size size, Offset p) {
+  static _SkyBody? bodyAt(List<_SkyBody> bodies, Size size, Offset p) {
     _SkyBody? best;
     var bestD = 28.0;
     for (final b in bodies) {
