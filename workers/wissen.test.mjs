@@ -1,0 +1,204 @@
+// Run: node --test workers/wissen.test.mjs
+import assert from 'node:assert/strict';
+import { afterEach, test } from 'node:test';
+import worker from './api-worker.js';
+import {
+  WISSEN_QUELLEN, abschnitte, absaetze, klartext, pruefeAntwort, pruefeBegriffe, pruefeBeleg,
+  runWissenIndex, schluessel, textHash, zeilenAus,
+} from './src/lib/wissen.js';
+
+const realFetch = globalThis.fetch;
+afterEach(() => { globalThis.fetch = realFetch; });
+
+const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
+  status, headers: { 'Content-Type': 'application/json', ...headers },
+});
+
+/** Fake Supabase/Wikipedia; records every call. */
+function fakeNet(routes) {
+  const calls = [];
+  globalThis.fetch = async (url, init = {}) => {
+    const u = String(url);
+    calls.push({ url: u, method: init.method || 'GET', body: init.body ? String(init.body) : '' });
+    for (const [pattern, reply] of routes) {
+      if (u.includes(pattern)) return typeof reply === 'function' ? reply(u, init) : json(reply);
+    }
+    return json([]);
+  };
+  return calls;
+}
+
+const fakeAi = (answer) => ({
+  run: async (model, input) => {
+    if (model === '@cf/baai/bge-m3') return { data: input.text.map(() => Array(1024).fill(0.01)) };
+    return { response: typeof answer === 'function' ? answer(input) : JSON.stringify(answer) };
+  },
+});
+
+const env = (ai) => ({ SUPABASE_ANON_KEY: 'anon', SUPABASE_SERVICE_ROLE_KEY: 'svc', AI: ai });
+const call = (path, body, method = body ? 'POST' : 'GET', e = env(fakeAi({}))) => worker.fetch(
+  new Request(`https://w.test${path}`, {
+    method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined,
+  }), e, {});
+
+test('keys ignore case, umlauts and punctuation', () => {
+  assert.equal(schluessel('Ägypten '), 'aegypten');
+  assert.equal(schluessel('C.I.A.'), 'cia');
+  assert.equal(schluessel('Operation  Gladio!'), 'operation gladio');
+  assert.equal(schluessel(''), '');
+});
+
+test('markdown becomes plain text and long texts become passages', () => {
+  assert.equal(klartext('## Titel\n**fett** und [Link](http://x)'), 'Titel\n fett und Link');
+  const lang = Array.from({ length: 40 }, (_, i) => `Satz ${i} handelt von etwas Wichtigem.`).join(' ');
+  const teile = abschnitte(`${lang}\n\n${lang}`, 300);
+  assert.ok(teile.length > 4);
+  assert.ok(teile.every((t) => t.length <= 300));
+  assert.deepEqual(abschnitte(''), []);
+  assert.equal(absaetze('kurz\nDieser Absatz ist lang genug, um zu zählen.').length, 1);
+});
+
+test('hash notices changes and stays stable', () => {
+  assert.equal(textHash('abc'), textHash('abc'));
+  assert.notEqual(textHash('abc'), textHash('abd'));
+});
+
+test('every content table yields passages with a place in the app', () => {
+  const rows = {
+    vorhang_modules: { module_code: 'V-01', title: 'Macht', theory_content: 'Text über Macht und Einfluss.' },
+    ursprung_modules: { module_code: 'U-01', title: 'Focus 10', theory_content: 'Körper schläft, Geist wach.', cia_source_url: 'https://cia.gov/x' },
+    bibliothek_books: { id: 'b1', title: 'Kybalion', category: 'hermetik', summary: 'Sieben Grundsätze.', key_insights: ['Wie innen, so außen.'] },
+    articles: { id: 'a1', title: 'Energie', content: 'Ein Artikel.', world: 'energie' },
+    cross_world_topics: { slug: 'mond', title: 'Der Mond', materie_ref: 'Apollo.', energie_ref: 'Mondphasen.' },
+    ursprung_timeline: { slug: 'urknall', title: 'Der Urknall', summary: 'Anfang.' },
+    vorhang_symbols: { slug: 'auge', name: 'Allsehendes Auge', short_meaning: 'Allwissenheit.' },
+  };
+  for (const q of WISSEN_QUELLEN) {
+    const z = zeilenAus(q, rows[q.tabelle]);
+    assert.ok(z.length >= 1, q.tabelle);
+    for (const r of z) {
+      assert.ok(['materie', 'energie', 'vorhang', 'ursprung'].includes(r.welt), q.tabelle);
+      assert.ok(r.ort.art, q.tabelle);
+      assert.ok(r.text_hash);
+    }
+  }
+  assert.equal(zeilenAus(WISSEN_QUELLEN[2], rows.bibliothek_books)[0].welt, 'vorhang');
+  assert.equal(zeilenAus(WISSEN_QUELLEN[4], rows.cross_world_topics).length, 2);
+  // Unknown world: an article is skipped, not guessed.
+  assert.equal(zeilenAus(WISSEN_QUELLEN[3], { id: 'x', title: 'X', content: 'Y', world: 'mond' }).length, 0);
+});
+
+test('answers keep only sentences with existing sources', () => {
+  const r = pruefeAntwort({
+    saetze: [
+      { text: 'Belegt durch Fundstelle eins.', quellen: [1] },
+      { text: 'Ohne Quelle.', quellen: [] },
+      { text: 'Erfundene Nummer.', quellen: [9] },
+      { text: 'Zwei Quellen.', quellen: ['2', 1, 1] },
+    ],
+    beleg: { stufe: 'Berichtet', grund: 'Nur Zeugen.' },
+  }, 2);
+  assert.deepEqual(r.saetze.map((s) => s.quellen), [[1], [2, 1]]);
+  assert.deepEqual(r.beleg, { stufe: 'berichtet', grund: 'Nur Zeugen.' });
+  assert.equal(pruefeBeleg({ stufe: 'sicher' }), null);
+});
+
+test('terms are cleaned, deduplicated and typed', () => {
+  const b = pruefeBegriffe({ begriffe: [
+    { name: 'CIA', art: 'firma', beschreibung: 'Geheimdienst' },
+    { name: 'C.I.A.', art: 'firma' },
+    { name: 'Robert Monroe', art: 'person' },
+    { name: 'x', art: 'person' },
+    { name: 'Gateway', art: 'unsinn' },
+  ] });
+  assert.deepEqual(b.map((x) => [x.name, x.art]), [['CIA', 'firma'], ['Robert Monroe', 'person'], ['Gateway', 'begriff']]);
+});
+
+test('question without matching passage: honest "nothing" and counted gap', async () => {
+  const calls = fakeNet([
+    ['rpc/wissen_suche', [{ id: 1, welt: 'materie', titel: 'Fern', ort: {}, text: 'x', aehnlichkeit: 0.2 }]],
+    ['rpc/wissen_luecke_zaehlen', () => new Response(null, { status: 204 })],
+  ]);
+  const res = await call('/api/wissen/frage', { frage: 'Wie hoch ist der Mount Everest?', welt: 'materie' });
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.nichts, true);
+  assert.equal(data.saetze.length, 0);
+  const gap = calls.find((c) => c.url.includes('wissen_luecke_zaehlen'));
+  assert.ok(gap, 'gap counted');
+  assert.equal(JSON.parse(gap.body).p_schluessel, 'wie hoch ist der mount everest');
+  assert.ok(!calls.some((c) => c.url.includes('wikipedia')), 'no web source without app passage');
+});
+
+test('question with passages: every sentence carries a source', async () => {
+  fakeNet([
+    ['rpc/wissen_suche', [{ id: 7, welt: 'ursprung', titel: 'U-QC-08: Focus 15', ort: { art: 'ursprung_modul', code: 'U-QC-08' }, text: 'Focus 15 ist der Kein-Zeit-Zustand.', aehnlichkeit: 0.71 }]],
+    ['wissen_quellen?select=id,text', [{ id: 7, text: 'Focus 15 ist der Kein-Zeit-Zustand aus dem Gateway-Programm.' }]],
+    ['wikipedia.org/w/api.php', { query: { search: [] } }],
+  ]);
+  const ai = fakeAi({ saetze: [{ text: 'Focus 15 heißt Kein-Zeit-Zustand.', quellen: [1] }, { text: 'Erfunden.', quellen: [] }], beleg: { stufe: 'berichtet', grund: 'Aus einem Handbuch.' } });
+  const res = await call('/api/wissen/frage', { frage: 'Was ist Focus 15?' }, 'POST', env(ai));
+  const data = await res.json();
+  assert.equal(data.nichts, false);
+  assert.equal(data.saetze.length, 1);
+  assert.deepEqual(data.saetze[0].quellen, [1]);
+  assert.equal(data.fundstellen[0].ort.code, 'U-QC-08');
+  assert.equal(data.beleg.stufe, 'berichtet');
+  assert.equal(data.fundstellen[0].text, undefined, 'full text stays on the server');
+});
+
+test('gap list needs an admin', async () => {
+  fakeNet([]);
+  const res = await call('/api/wissen/luecken');
+  assert.ok([401, 403].includes(res.status));
+});
+
+test('search needs at least two letters', async () => {
+  const res = await call('/api/wissen/suche?q=a');
+  assert.equal(res.status, 400);
+});
+
+test('indexer syncs the most overdue table, embeds and learns terms', async () => {
+  const calls = fakeNet([
+    ['wissen_index_stand?select', []],
+    ['vorhang_modules?', [{ module_code: 'V-01', title: 'Macht', theory_content: 'Text über Macht und Einfluss in Gruppen.' }]],
+    ['wissen_quellen?select=id,quelle_id,abschnitt,text_hash', []],
+    ['wissen_quellen?select=id,quelle_tabelle', [{ id: 3, quelle_tabelle: 'vorhang_modules', quelle_id: 'V-01', abschnitt: 0, welt: 'vorhang', titel: 'V-01: Macht', ort: {}, text: 'Text', text_hash: 'h' }]],
+    ['wissen_quellen?select=id,welt,titel,text&begriffe_am', [{ id: 3, welt: 'vorhang', titel: 'V-01: Macht', text: 'Robert Greene schreibt über Macht.' }]],
+    ['rpc/wissen_begriffe_merken', () => new Response(null, { status: 204 })],
+    ['wissen_quellen?on_conflict', () => new Response(null, { status: 201 })],
+    ['wissen_index_stand?on_conflict', () => new Response(null, { status: 201 })],
+  ]);
+  const ai = fakeAi({ begriffe: [{ name: 'Robert Greene', art: 'person', beschreibung: 'Autor' }], beleg: { stufe: 'belegt', grund: 'Buch' } });
+  const out = await runWissenIndex(env(ai), { maxBegriffe: 1 });
+  assert.equal(out.sync.tabelle, 'vorhang_modules');
+  assert.equal(out.sync.neu, 1);
+  assert.equal(out.eingebettet, 1);
+  assert.equal(out.begriffe, 1);
+  const merk = JSON.parse(calls.find((c) => c.url.includes('wissen_begriffe_merken')).body);
+  assert.equal(merk.p_begriffe[0].schluessel, 'robert greene');
+  assert.equal(merk.p_beleg.stufe, 'belegt');
+});
+
+test('mentor answers with sources from the library and the page context', async () => {
+  fakeNet([
+    ['rpc/wissen_suche', [{ id: 9, welt: 'vorhang', titel: 'V-02: Einfluss', ort: { art: 'vorhang_modul', code: 'V-02' }, text: 'Reziprozitaet wirkt stark.', aehnlichkeit: 0.66 }]],
+  ]);
+  let system = '';
+  const ai = {
+    run: async (model, input) => {
+      if (model === '@cf/baai/bge-m3') return { data: input.text.map(() => Array(1024).fill(0.01)) };
+      system = input.messages[0].content;
+      return { response: 'Reziprozitaet bindet Menschen [1].' };
+    },
+  };
+  const res = await call('/api/mentor/chat', {
+    personality: 'stratege', message: 'Warum geben Menschen etwas zurueck?', world: 'vorhang',
+    kontext: { titel: 'V-02: Einfluss', text: 'Die Lektion handelt von Gegenseitigkeit.' },
+  }, 'POST', env(ai));
+  const data = await res.json();
+  assert.equal(data.fundstellen.length, 1);
+  assert.equal(data.fundstellen[0].ort.code, 'V-02');
+  assert.match(system, /Fundstellen aus der Weltenbibliothek/);
+  assert.match(system, /V-02: Einfluss/);
+});

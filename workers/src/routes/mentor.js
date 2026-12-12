@@ -1,4 +1,5 @@
 import { groqOptions } from '../lib/ai.js';
+import { fundstellenBlock, wissenKontext } from '../lib/wissen.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 
@@ -53,8 +54,16 @@ export async function handleMentorRoutes(request, env, ctx, url, path, method) {
         // Nur cachen wenn keine Konversations-History (deterministisches
         // System-Prompt + User-Message → identische Antwort erwartet).
         // Schont Worker-Quota + Groq-Tokens dramatisch.
-        const cacheable = !conversationHistory ||
-            (Array.isArray(conversationHistory) && conversationHistory.length === 0);
+        // What the user is reading right now (lesson, article, tool), sent
+        // by the app when the mentor is opened from that page.
+        const kontext = body.kontext && typeof body.kontext === 'object' && body.kontext.titel
+          ? {
+              titel: String(body.kontext.titel).slice(0, 160),
+              text: String(body.kontext.text || '').slice(0, 1500),
+            }
+          : null;
+        const cacheable = !kontext && (!conversationHistory ||
+            (Array.isArray(conversationHistory) && conversationHistory.length === 0));
         let cacheKey = null;
         if (cacheable && env.MENTOR_CACHE) {
           try {
@@ -69,6 +78,7 @@ export async function handleMentorRoutes(request, env, ctx, url, path, method) {
             if (cached && cached.reply) {
               return new Response(JSON.stringify({
                 reply: cached.reply,
+                fundstellen: cached.fundstellen || [],
                 model_used: `${cached.model_used || 'cached'}+cache`,
                 timestamp: new Date().toISOString(),
                 cached: true,
@@ -138,6 +148,22 @@ Empfehle immer weiterführende Quellen und Bücher.`,
           ? body.systemPrompt
           : (MENTOR_PROMPTS[personality] || MENTOR_PROMPTS.forscher);
 
+        // Mentors answer from the library memory and name their sources.
+        const fundstellen = body.wissen === false
+          ? []
+          : await wissenKontext(env, message, world, kontext);
+        let systemFull = systemPrompt;
+        if (kontext) {
+          systemFull += `\n\nDer Nutzer hat dich aus dieser Seite geoeffnet: "${kontext.titel}".` +
+            (kontext.text ? `\nInhalt der Seite:\n${kontext.text}` : '') +
+            '\nBeziehe dich darauf, wenn die Frage dazu passt.';
+        }
+        if (fundstellen.length) {
+          systemFull += `\n\nFundstellen aus der Weltenbibliothek:\n${fundstellenBlock(fundstellen, 500)}` +
+            '\nWenn du etwas aus einer Fundstelle nutzt, setze ihre Nummer in eckigen Klammern dahinter, zum Beispiel [2].' +
+            ' Erfinde keine Fundstellen und keine Nummern. Was nicht in den Fundstellen steht, kennzeichne als deine eigene Einschaetzung.';
+        }
+
         // Konversations-History aufbauen (max 50 Nachrichten)
         const history = Array.isArray(conversationHistory)
           ? conversationHistory.slice(-50).map(m => ({
@@ -147,7 +173,7 @@ Empfehle immer weiterführende Quellen und Bücher.`,
           : [];
 
         const messages = [
-          { role: 'system', content: systemPrompt },
+          { role: 'system', content: systemFull },
           ...history,
           { role: 'user', content: message },
         ];
@@ -198,7 +224,7 @@ Empfehle immer weiterführende Quellen und Bücher.`,
         if (cacheable && cacheKey && env.MENTOR_CACHE) {
           try {
             env.MENTOR_CACHE.put(cacheKey,
-              JSON.stringify({ reply, model_used: modelUsed }),
+              JSON.stringify({ reply, model_used: modelUsed, fundstellen }),
               { expirationTtl: 604800 } // 7d
             ).catch(() => {});
           } catch (_) {}
@@ -206,6 +232,7 @@ Empfehle immer weiterführende Quellen und Bücher.`,
 
         return new Response(JSON.stringify({
           reply,
+          fundstellen,
           model_used: modelUsed,
           timestamp: new Date().toISOString(),
         }), {
