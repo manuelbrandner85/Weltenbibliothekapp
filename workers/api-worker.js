@@ -40,6 +40,7 @@
  *   POST /api/ai/suggestions        → AI-Vorschläge
  *   POST /api/rabbit-hole/*         → Rabbit-Hole-Recherche
  *   GET  /go/* | /out               → Short-URL-Redirect
+ *   GET/POST /api/wissen/*          → Gedaechtnis der Bibliothek (src/routes/wissen.js)
  */
 
 // Module layout (bundled by wrangler/esbuild):
@@ -73,6 +74,7 @@ import { handleRechercheRoutes } from './src/routes/recherche.js';
 import { handleStatisticsRoutes } from './src/routes/statistics.js';
 import { handleVorhangDetectorRoutes } from './src/routes/vorhang_detector.js';
 import { handleSpurensucheRoutes } from './src/routes/spurensuche.js';
+import { handleWissenRoutes } from './src/routes/wissen.js';
 
 export default {
   // ⏰ Cron-Trigger — ruft den Dispatcher einmal pro Minute auf.
@@ -166,6 +168,12 @@ export default {
 
     {
       const _r = await handleKaninchenbauRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
+
+    // "Gedaechtnis der Bibliothek": search, questions, terms, bridges.
+    {
+      const _r = await handleWissenRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;
     }
 

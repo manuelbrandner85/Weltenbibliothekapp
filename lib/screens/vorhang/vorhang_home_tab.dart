@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../services/mentor_service.dart';
 import '../../widgets/daily_practice_card.dart';
 import '../../widgets/daily_revelation_card.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
@@ -31,9 +30,6 @@ class VorhangHomeTab extends StatelessWidget {
       world: WBWorld.vorhang,
       today: DailyRevelationCard.today(DailyRevelationCard.vorhangPrinciples),
       practices: DailyPracticeCard.vorhangPractices,
-      mentor: MentorPersonality.stratege,
-      mentorLabel: 'Stratege fragen',
-      mentorSub: 'KI-Mentor für Macht und Verhandlung',
       learnPhoto: wbToolPhoto('vorhang_lernen'),
       learnSub: 'Macht und Manipulation verstehen',
       ways: [

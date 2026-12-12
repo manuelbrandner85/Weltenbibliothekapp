@@ -105,6 +105,8 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
         appBar: WBGlassAppBar(
           world: WBWorld.materie,
           showWorldSwitcher: true,
+          // On the start page the mentor has his own area at the top.
+          showMentor: _currentIndex != 0,
           titleWidget: Text(
             'Materie',
             style: GoogleFonts.inter(

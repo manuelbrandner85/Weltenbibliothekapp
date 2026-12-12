@@ -14,6 +14,7 @@ import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_tabs.dart';
 import '../../widgets/wissen/bookshelf_3d_view.dart';
 import '../wissen/cinematic_book_reader_screen.dart';
+import '../wissen/wissen_screen.dart';
 import 'advanced_search_delegate.dart';
 import 'knowledge_reader_mode.dart';
 import 'mediathek_screen.dart';
@@ -242,6 +243,26 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                     style: _note,
                   ),
                 ],
+              ),
+            ),
+            // Questions in plain words, answered from all four worlds with
+            // the passages they come from.
+            TextButton.icon(
+              onPressed: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  builder: (_) => WissenScreen(welt: widget.world),
+                ),
+              ),
+              icon: Icon(
+                Icons.manage_search_rounded,
+                color: context.wb.palette(_world).primary,
+              ),
+              label: Text(
+                'Frag die Bibliothek',
+                style: TextStyle(
+                  color: context.wb.palette(_world).primary,
+                  fontSize: 14,
+                ),
               ),
             ),
             IconButton(

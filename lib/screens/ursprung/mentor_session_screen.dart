@@ -25,7 +25,10 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../../models/mentor_session_model.dart';
 import '../../services/mentor_livekit_service.dart';
+import '../../services/mentor_kontext.dart';
 import '../../services/mentor_service.dart';
+import '../../services/wissen_service.dart';
+import '../../widgets/wissen/lese_begleiter.dart' show WissenTrefferZeile;
 import '../../widgets/mentor_avatar_3d.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -36,10 +39,18 @@ class MentorSessionScreen extends StatefulWidget {
   final MentorPersonality personality;
   final String world;
 
+  /// The page the mentor was opened from (lesson, book, tool result).
+  final MentorKontextDaten? kontext;
+
+  /// Sent right away, for example from "Frag mich zu ..." on the start page.
+  final String? ersteFrage;
+
   const MentorSessionScreen({
     super.key,
     required this.personality,
     required this.world,
+    this.kontext,
+    this.ersteFrage,
   });
 
   @override
@@ -108,6 +119,11 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
     _liveKitService.addListener(_onLiveKitStateChanged);
 
     _messages = _mentorService.loadHistory(widget.world);
+    final erste = widget.ersteFrage?.trim() ?? '';
+    if (erste.isNotEmpty) {
+      _textCtrl.text = erste;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _sendMessage());
+    }
 
     // pulse: 0.95 -> 1.05, repeat
     _pulseCtrl = AnimationController(
@@ -261,12 +277,21 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
         message: text,
         history: _messages,
         world: widget.world,
+        kontext: widget.kontext,
       );
 
       if (!mounted) return;
       final assistantMsg = MentorChatMessage(
         role: 'assistant',
         content: response.reply,
+        // Sources stay with the message, so they are still there later.
+        metadata: response.fundstellen.isEmpty
+            ? null
+            : {
+                'fundstellen': [
+                  for (final f in response.fundstellen) f.toJson(),
+                ],
+              },
       );
       setState(() {
         _messages.add(assistantMsg);
@@ -409,12 +434,49 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
         child: Column(
           children: [
             _buildTopBar(),
+            _buildMemoryNote(),
             // Avatar (60% of remaining height)
             Expanded(flex: 6, child: _buildAvatarSection()),
             // Chat panel (40%)
             Expanded(flex: 4, child: _buildChatPanel()),
           ],
         ),
+      ),
+    );
+  }
+
+  // What the mentor knows: the open page and the conversation, which is kept
+  // only on this phone and can be deleted with the bin above.
+  Widget _buildMemoryNote() {
+    final k = widget.kontext;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
+      child: Text(
+        k == null
+            ? 'Er erinnert sich an eure Gespräche. Sie liegen nur auf diesem Handy.'
+            : 'Er kennt die Seite „${k.titel}“. Eure Gespräche liegen nur auf diesem Handy.',
+        textAlign: TextAlign.center,
+        style:
+            const TextStyle(color: Colors.white54, fontSize: 13, height: 1.35),
+      ),
+    );
+  }
+
+  // Sources under an answer: tap to open the passage in the app.
+  Widget _buildFundstellen(MentorChatMessage msg) {
+    final raw = msg.metadata?['fundstellen'];
+    final list = trefferListe(raw);
+    if (list.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Fundstellen',
+              style: TextStyle(color: Colors.white60, fontSize: 13)),
+          for (var i = 0; i < list.length; i++)
+            WissenTrefferZeile(treffer: list[i], nummer: i + 1),
+        ],
       ),
     );
   }
@@ -685,13 +747,19 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
                                 : _accent.withValues(alpha: 0.15),
                           ),
                         ),
-                        child: Text(
-                          msg.content,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.85),
-                            fontSize: 14,
-                            height: 1.45,
-                          ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              msg.content,
+                              style: TextStyle(
+                                color: Colors.white.withValues(alpha: 0.85),
+                                fontSize: 14,
+                                height: 1.45,
+                              ),
+                            ),
+                            if (!isUser) _buildFundstellen(msg),
+                          ],
                         ),
                       ),
                     );

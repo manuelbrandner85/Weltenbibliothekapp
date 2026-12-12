@@ -210,6 +210,70 @@ import 'spur_fixture.dart';
 import 'package:weltenbibliothek/screens/onboarding/welcome_tour_screen.dart' as tour;
 import 'package:weltenbibliothek/screens/onboarding/whats_new_screen.dart' as wnew;
 import 'package:weltenbibliothek/screens/onboarding/world_intro.dart' as wintro;
+import 'package:http/http.dart' as wh;
+import 'package:http/testing.dart' as wht;
+import 'package:weltenbibliothek/screens/energie/home_tab_v5.dart' as eh;
+import 'package:weltenbibliothek/screens/wissen/begriff_screen.dart' as wb;
+import 'package:weltenbibliothek/screens/wissen/lernkarten_screen.dart' as wl;
+import 'package:weltenbibliothek/screens/wissen/wissen_luecken_section.dart' as wlu;
+import 'package:weltenbibliothek/screens/wissen/wissen_screen.dart' as ws;
+import 'package:weltenbibliothek/services/wissen_service.dart' as wsvc;
+import 'package:weltenbibliothek/widgets/wissen/mentor_begleiter.dart' as wmb;
+
+// Sample answers of the library memory, so the pictures need no backend.
+const _wissenFundstellen = [
+  {
+    'id': 1,
+    'welt': 'vorhang',
+    'titel': 'Hermetik: Wie oben, so unten',
+    'ort': {'art': 'vorhang_modul', 'code': 'V-07'},
+    'auszug': 'Die Smaragdtafel fasst die hermetische Lehre in wenigen Sätzen.',
+    'beleg': {'stufe': 'berichtet', 'grund': 'Überliefert, Herkunft unsicher.'},
+  },
+  {
+    'id': 2,
+    'welt': 'ursprung',
+    'titel': 'Alchemie als frühe Chemie',
+    'ort': {'art': 'ursprung_modul', 'code': 'U-03'},
+    'auszug': 'Viele Laborverfahren stammen aus alchemistischen Werkstätten.',
+    'beleg': {'stufe': 'belegt', 'grund': 'Durch Handschriften gut belegt.'},
+  },
+];
+
+wsvc.WissenService _wissenFake() => wsvc.WissenService(
+      baseUrl: 'https://wissen.test',
+      client: wht.MockClient((r) async {
+        if (r.url.path.endsWith('/frage')) {
+          return wh.Response(
+            jsonEncode({
+              'nichts': false,
+              'saetze': [
+                {
+                  'text': 'Beide gehen davon aus, dass sich Stoff und Geist entsprechen.',
+                  'quellen': [1]
+                },
+                {
+                  'text': 'Die Alchemie setzte diese Idee in Werkstätten praktisch um.',
+                  'quellen': [2]
+                },
+              ],
+              'fundstellen': _wissenFundstellen,
+              'beleg': {
+                'stufe': 'umstritten',
+                'grund': 'Fachleute deuten den Zusammenhang unterschiedlich.'
+              },
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        }
+        return wh.Response(
+          jsonEncode({'treffer': _wissenFundstellen, 'art': 'bedeutung'}),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      }),
+    );
 
 Future<void> _font(String family, String file) async {
   final bytes = File('${Platform.environment['FLUTTER_ROOT']}'
@@ -346,6 +410,54 @@ void main() {
     'lehre_lektion_1': () => const ls.LektionScreen(
         world: lt.WBWorld.vorhang, lehre: l48.lehre48Gesetze, index: 0),
     'materie_home': () => const mh.MaterieHomeTabV5(),
+    // Every world start page with its mentor at the top.
+    'energie_home': () => const eh.EnergieHomeTabV5(),
+    'mentor_bereich_vorhang': () => const SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(20, 120, 20, 20),
+          child: wmb.MentorBereich(
+            world: lt.WBWorld.vorhang,
+            lage: wmb.MentorLage(faellig: 3),
+          ),
+        ),
+    'wissen_frage': () => ws.WissenScreen(
+          welt: 'vorhang',
+          frage: 'Was verbindet Hermetik und Alchemie?',
+          service: _wissenFake(),
+          lokal: (_) async => const [],
+        ),
+    'wissen_begriff': () => wb.BegriffScreen(
+          name: 'Hermetik',
+          welt: 'vorhang',
+          laden: () async => wsvc.WissenBegriffDetails(
+            begriff: const wsvc.WissenBegriff(
+              name: 'Hermetik',
+              beschreibung: 'Lehre, die auf Hermes Trismegistos zurückgeführt wird.',
+              welten: ['vorhang', 'ursprung'],
+              anzahl: 7,
+            ),
+            fundstellen: [
+              for (final f in _wissenFundstellen)
+                wsvc.WissenTreffer.fromJson(f),
+            ],
+            verbunden: const [
+              wsvc.WissenBegriff(name: 'Alchemie'),
+              wsvc.WissenBegriff(name: 'Smaragdtafel'),
+              wsvc.WissenBegriff(name: 'Paracelsus'),
+            ],
+          ),
+        ),
+    'wissen_lernkarten': () => const wl.LernkartenScreen(),
+    'wissen_luecken': () => wlu.WissenLueckenSection(
+          accent: const Color(0xFFE0C872),
+          laden: () async => [
+            wsvc.WissenLuecke('Wer schrieb die Kybalion?', 'vorhang', 4,
+                DateTime(2026, 12, 11)),
+            wsvc.WissenLuecke('Was ist ein Morphisches Feld?', 'ursprung', 2,
+                DateTime(2026, 12, 10)),
+          ],
+          standLaden: () async =>
+              {'abschnitte': 412, 'eingebettet': 398, 'begriffe': 1260},
+        ),
     'detektor_leer': () => const mdet.ManipulationDetectorScreen(),
     'spur_leer': () => const spur.SpurensucheScreen(),
     'tour_1': () => tour.WelcomeTourScreen(onDone: () {}),
@@ -491,6 +603,33 @@ void main() {
         ),
     ]);
     SharedPreferences.setMockInitialValues({
+      // The mentor knows where the reader was and what is due again.
+      'wissen_zuletzt_materie': jsonEncode({
+        'titel': 'Wie Faktenprüfer arbeiten',
+        'ort': {'art': 'artikel', 'id': '1'},
+        'zeit': '2026-12-11T18:00:00.000',
+      }),
+      'wissen_zuletzt_ursprung': jsonEncode({
+        'titel': 'Die Gateway-Akten',
+        'ort': {'art': 'ursprung_modul', 'code': 'U-01'},
+        'zeit': '2026-12-11T18:00:00.000',
+      }),
+      'wissen_lernkarten_v1': jsonEncode([
+        for (final (i, f) in [
+          ('Was meint „Wie oben, so unten“?', 'Kleines und Großes folgen denselben Regeln.'),
+          ('Wer gilt als Urheber der Smaragdtafel?', 'Hermes Trismegistos.'),
+        ].indexed)
+          {
+            'id': 'k$i',
+            'frage': f.$1,
+            'antwort': f.$2,
+            'titel': 'Hermetik: Wie oben, so unten',
+            'welt': 'vorhang',
+            'ort': {'art': 'vorhang_modul', 'code': 'V-07'},
+            'stufe': 0,
+            'faellig': '2026-01-01T00:00:00.000',
+          },
+      ]),
       'sp_energie_profile': jsonEncode({
         'username': 'test',
         'firstName': 'Maria',

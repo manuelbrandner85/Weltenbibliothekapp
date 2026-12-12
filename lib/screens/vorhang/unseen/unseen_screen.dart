@@ -11,6 +11,8 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../data/unseen.dart';
 import '../../../data/unseen_world.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
+import '../../../widgets/beleg_staerke.dart'
+    show kBelegtText, kBerichtetText, kOffenText, kWiderlegtText;
 import '../../../widgets/live/live_picture.dart';
 import '../../../widgets/wb/wb_photo_tile.dart';
 import '../../../widgets/wb/wb_satellite_map.dart';
@@ -24,11 +26,12 @@ const _text = TextStyle(color: Colors.white, fontSize: 16, height: 1.45);
 const _quiet = TextStyle(color: Colors.white70, fontSize: 14, height: 1.4);
 
 /// How sure an entry is, in words.
+/// Same words as the shared BelegStaerke widget.
 const proofText = {
-  Proof.belegt: 'Belegt',
-  Proof.berichtet: 'Berichtet, nicht bewiesen',
-  Proof.offen: 'Offen, bis heute ungeklärt',
-  Proof.widerlegt: 'Erklärt oder widerlegt',
+  Proof.belegt: kBelegtText,
+  Proof.berichtet: kBerichtetText,
+  Proof.offen: kOffenText,
+  Proof.widerlegt: kWiderlegtText,
 };
 
 void _go(BuildContext context, Widget screen) => Navigator.push<void>(

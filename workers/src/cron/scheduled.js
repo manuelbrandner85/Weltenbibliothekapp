@@ -1,6 +1,7 @@
 import { queueScheduledAnnouncements } from './announcements.js';
 import { runAutoScanCron } from './auto-scan.js';
 import { runGodmodeWeeklyReport } from './godmode-report.js';
+import { runWissenIndex } from '../lib/wissen.js';
 import { dispatchDailyNumerology } from './numerology.js';
 import { enqueuePush, logAudit } from '../lib/admin-helpers.js';
 import { SUPABASE_URL } from '../lib/http.js';
@@ -91,6 +92,17 @@ export async function runScheduled(event, env, ctx) {
       }
     } catch (e) {
       console.error('cron auto-scan failed:', e.message);
+    }
+
+    // Gedaechtnis der Bibliothek: every 15 minutes one small indexer step
+    // (sync one content table when due, embed 16 passages, learn terms of 2).
+    try {
+      if (new Date().getUTCMinutes() % 15 < 5) {
+        const res = await runWissenIndex(env);
+        console.log('cron wissen-index:', JSON.stringify(res));
+      }
+    } catch (e) {
+      console.error('cron wissen-index failed:', e.message);
     }
 
     // 🤖 G2: God-Mode Wochen-Report -- montags ~08:00 UTC (Top-3 Ideen ->

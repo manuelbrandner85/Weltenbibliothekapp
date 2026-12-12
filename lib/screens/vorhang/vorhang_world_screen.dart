@@ -102,6 +102,8 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
         appBar: WBGlassAppBar(
           world: WBWorld.vorhang,
           showWorldSwitcher: true,
+          // On the start page the mentor has his own area at the top.
+          showMentor: _currentIndex != 0,
           titleWidget: Text(
             'Vorhang',
             style: GoogleFonts.inter(

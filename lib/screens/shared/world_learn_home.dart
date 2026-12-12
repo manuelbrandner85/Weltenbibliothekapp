@@ -3,13 +3,11 @@
 import 'package:flutter/material.dart';
 
 import '../../services/gamification_service.dart';
-import '../../services/mentor_service.dart';
 import '../../widgets/daily_path_widget.dart';
 import '../../widgets/daily_practice_card.dart';
 import '../../widgets/daily_revelation_card.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_world_home.dart';
-import '../ursprung/mentor_session_screen.dart';
 import 'world_learn_screen.dart';
 
 class WorldLearnHome extends StatefulWidget {
@@ -18,9 +16,6 @@ class WorldLearnHome extends StatefulWidget {
     required this.world,
     required this.today,
     required this.practices,
-    required this.mentor,
-    required this.mentorLabel,
-    required this.mentorSub,
     required this.learnPhoto,
     required this.learnSub,
     required this.ways,
@@ -30,9 +25,6 @@ class WorldLearnHome extends StatefulWidget {
   final WBWorld world;
   final Principle today;
   final List<String> practices;
-  final MentorPersonality mentor;
-  final String mentorLabel;
-  final String mentorSub;
   final String learnPhoto;
   final String learnSub;
 
@@ -121,17 +113,6 @@ class _WorldLearnHomeState extends State<WorldLearnHome> {
             sub: moduleTitle(next),
             onTap: () => _go(worldLesson(widget.world, moduleCode(next))),
           ),
-        WBTodayLink(
-          icon: Icons.forum_outlined,
-          label: widget.mentorLabel,
-          sub: widget.mentorSub,
-          onTap: () => _go(
-            MentorSessionScreen(
-              personality: widget.mentor,
-              world: widget.world.name,
-            ),
-          ),
-        ),
       ],
       ways: [
         WBWay(

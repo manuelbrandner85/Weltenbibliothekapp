@@ -133,6 +133,12 @@ class _AdminHubState extends State<_AdminHub> {
         subtitle: 'Live-Nutzer, Wachstum, Heatmap',
         section: 'insights',
       ));
+      areas.add(const _AdminAreaDef(
+        icon: Icons.help_outline_rounded,
+        title: 'Wissenslücken',
+        subtitle: 'Fragen ohne Antwort in der Bibliothek',
+        section: 'wissen_luecken',
+      ));
     }
     if (AppRoles.canCreateAnnouncements(role)) {
       areas.add(const _AdminAreaDef(

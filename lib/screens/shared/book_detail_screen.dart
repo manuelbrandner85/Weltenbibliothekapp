@@ -4,6 +4,9 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../services/wissen_service.dart' show WissenOrt, buchWelt;
+import '../../widgets/wissen/lese_begleiter.dart';
+
 class BookDetailScreen extends StatelessWidget {
   final Map<String, dynamic> book;
   const BookDetailScreen({super.key, required this.book});
@@ -176,6 +179,20 @@ class BookDetailScreen extends StatelessWidget {
                         ),
                       ),
                   const SizedBox(height: 14),
+                ],
+                if (summary.isNotEmpty || insights.isNotEmpty) ...[
+                  LeseBegleiter(
+                    welt: buchWelt(book['category']),
+                    titel: title,
+                    text: [summary, ...insights.whereType<String>()]
+                        .where((t) => t.trim().isNotEmpty)
+                        .join('\n\n'),
+                    ort: WissenOrt(art: 'buch', id: '${book['id'] ?? ''}'),
+                    quelleTabelle:
+                        book['id'] == null ? null : 'bibliothek_books',
+                    quelleId: book['id']?.toString(),
+                  ),
+                  const SizedBox(height: 24),
                 ],
                 if (related.isNotEmpty) ...[
                   _section('Verknüpfte Module'),

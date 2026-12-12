@@ -103,6 +103,8 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
         appBar: WBGlassAppBar(
           world: WBWorld.ursprung,
           showWorldSwitcher: true,
+          // On the start page the mentor has his own area at the top.
+          showMentor: _currentIndex != 0,
           titleWidget: Text(
             'Ursprung',
             style: GoogleFonts.inter(

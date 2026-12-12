@@ -5,8 +5,10 @@ import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config/api_config.dart';
+import 'mentor_kontext.dart';
 import 'mentor_personas.dart'; // 🎭 L1: welt-spezifische Personas
 import 'sqlite_storage_service.dart';
+import 'wissen_service.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 🧠 KI-MENTOR SERVICE — 4 Persönlichkeiten, Groq + Workers AI Fallback
@@ -56,15 +58,21 @@ class MentorResponse {
   final String modelUsed;
   final DateTime timestamp;
 
+  /// Passages of the library the answer is based on; [n] in [reply] points
+  /// to fundstellen[n - 1].
+  final List<WissenTreffer> fundstellen;
+
   MentorResponse({
     required this.reply,
     required this.modelUsed,
+    this.fundstellen = const [],
     DateTime? timestamp,
   }) : timestamp = timestamp ?? DateTime.now();
 
   factory MentorResponse.fromJson(Map<String, dynamic> json) {
     return MentorResponse(
       reply: json['reply'] as String? ?? '',
+      fundstellen: trefferListe(json['fundstellen']),
       modelUsed: json['model_used'] as String? ?? '',
       timestamp: json['timestamp'] != null
           ? DateTime.tryParse(json['timestamp'] as String) ?? DateTime.now()
@@ -278,6 +286,7 @@ class MentorService {
     required String message,
     required List<MentorChatMessage> history,
     required String world,
+    MentorKontextDaten? kontext,
   }) async {
     try {
       final res = await _client
@@ -303,6 +312,9 @@ class MentorService {
               'systemPrompt': MentorPersonas.systemPrompt(world),
               'mentorDisplayName': MentorPersonas.displayName(world),
               'mentorAvatarEmoji': MentorPersonas.avatarEmoji(world),
+              // The page the mentor was opened from; the worker answers
+              // about it and adds sources from the library memory.
+              if (kontext != null) 'kontext': kontext.toJson(),
             }),
           )
           .timeout(const Duration(seconds: 30));

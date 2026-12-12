@@ -1,4 +1,6 @@
 import 'package:weltenbibliothek/utils/wb_error_text.dart';
+import '../../services/wissen_service.dart' show WissenOrt;
+import '../../widgets/wissen/lese_begleiter.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -1417,6 +1419,19 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         // Theory-only: reading time + collapsible table of contents.
         if (showMeta) _buildTheoryMeta(text),
         ...spans,
+        // Reading companion below the theory: key points, terms, questions
+        // to keep and the same idea in other worlds.
+        if (showMeta && text.trim().isNotEmpty) ...[
+          const SizedBox(height: 24),
+          LeseBegleiter(
+            welt: 'vorhang',
+            titel: (_module?['title'] as String?) ?? widget.moduleCode,
+            text: text,
+            ort: WissenOrt(art: 'vorhang_modul', code: widget.moduleCode),
+            quelleTabelle: 'vorhang_modules',
+            quelleId: widget.moduleCode,
+          ),
+        ],
       ],
     );
   }
