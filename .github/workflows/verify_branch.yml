@@ -224,7 +224,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q --orphan shots
           git rm -rfq --cached .
-          cp "$RUNNER_TEMP"/shots/* .
+          find "$RUNNER_TEMP/shots" -type f \( -name '*.png' -o -name '*.txt' \) -exec cp {} . \;
           git add -f -- ./*.png ./*.txt
           git commit -qm "chore(shots): app pictures"
           git push -qf origin HEAD:refs/heads/shots

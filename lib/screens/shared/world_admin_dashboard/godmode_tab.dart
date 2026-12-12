@@ -12,8 +12,9 @@ part of '../world_admin_dashboard.dart';
 //   KI-Ideen-- proaktive Vorschlaege mit Typ-Badge (Bug/Neuerung/...) + Warum
 //   Bereiche-- selbstgelernte + manuelle Themen, zu denen die KI vorschlaegt
 //   Status  -- Live-Liste aller Auftraege mit Typ + Issue/PR-Links
-// Jeder Auftrag -> GitHub-Issue (Label "godmode") -> claude_godmode.yml baut
-// autonom -> Verify-Gate (bei rot: Auto-Fix) -> Auto-Merge -> OTA. Nur Root-Admin.
+// Jeder Auftrag -> GitHub-Issue -> claude_werkstatt.yml: erst Plan mit
+// Rueckfragen, nach Freigabe Bau, Pruefung und Vorschaubilder. Live geht es
+// erst mit "Live bringen" (Rueckgaengig moeglich). Nur Root-Admin.
 // ═══════════════════════════════════════════════════════════════════════════
 
 class _GodModeTab extends StatefulWidget {
@@ -79,8 +80,9 @@ class _GodModeTabState extends State<_GodModeTab>
   static const Set<String> _activeStatuses = {
     'queued',
     'issue_created',
+    'planning',
     'building',
-    'pr_open'
+    'checking',
   };
 
   // C3: Voice-Input fuer den Chat.
@@ -336,7 +338,7 @@ class _GodModeTabState extends State<_GodModeTab>
           r.title.length > 42 ? '${r.title.substring(0, 42)}...' : r.title;
       switch (r.status) {
         case 'merged':
-          _snack('[OK] "$short" gemergt -- kommt per OTA-Patch.',
+          _snack('[OK] "$short" ist live -- kommt beim nächsten App-Start.',
               color: Colors.green.shade700);
           break;
         case 'failed':
@@ -344,8 +346,13 @@ class _GodModeTabState extends State<_GodModeTab>
           _snack('[!] "$short" fehlgeschlagen.', color: Colors.red.shade700);
           break;
         case 'pr_open':
-          _snack('"$short": PR offen -- bitte prüfen/mergen.',
-              color: Colors.lightBlue.shade800);
+        case 'ready':
+          _snack('"$short": Vorschau bereit -- ansehen und live bringen.',
+              color: Colors.green.shade800);
+          break;
+        case 'awaiting_answers':
+          _snack('"$short": Claude wartet auf deine Freigabe.',
+              color: Colors.amber.shade900);
           break;
       }
     }
@@ -556,6 +563,8 @@ class _GodModeTabState extends State<_GodModeTab>
     required String title,
     required String description,
     required String source,
+    bool skipPlan = false,
+    List<String> images = const [],
   }) async {
     setState(() => _submitting = true);
     final res = await GodModeService.submit(
@@ -564,12 +573,13 @@ class _GodModeTabState extends State<_GodModeTab>
       title: title,
       description: description,
       source: source,
+      skipPlan: skipPlan,
+      images: images,
     );
     if (!mounted) return;
     setState(() => _submitting = false);
     if (res.success) {
-      _snack('Auftrag #${res.issueNumber} angelegt -- Claude baut autonom.',
-          color: Colors.green.shade700);
+      _snack(res.message, color: Colors.green.shade700);
       _loadRequests();
       _tc.animateTo(3);
     } else {
@@ -698,6 +708,9 @@ class _GodModeTabState extends State<_GodModeTab>
   }) async {
     final titleCtrl = TextEditingController(text: title);
     final descCtrl = TextEditingController(text: description);
+    var skipPlan = false;
+    var uploading = false;
+    final images = <String>[];
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -743,7 +756,71 @@ class _GodModeTabState extends State<_GodModeTab>
                   color: Colors.white, fontSize: 13, height: 1.4),
               decoration: _editDecoration('Prompt / Beschreibung'),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 6),
+            // Werkstatt: erst Plan mit Rueckfragen (Standard) oder direkt bauen;
+            // Bilder (z. B. Bildschirmfotos) gehen mit an Claude.
+            StatefulBuilder(
+              builder: (ctx2, setSheet) => Column(children: [
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: !skipPlan,
+                  activeThumbColor: _ab,
+                  onChanged: (v) => setSheet(() => skipPlan = !v),
+                  title: const Text('Erst Plan zeigen',
+                      style: TextStyle(color: Colors.white, fontSize: 13)),
+                  subtitle: Text(
+                      skipPlan
+                          ? 'Claude baut sofort. Du siehst danach die Vorschau.'
+                          : 'Claude schreibt zuerst einen Plan und fragt nach.',
+                      style: const TextStyle(
+                          color: Colors.white38, fontSize: 11.5)),
+                ),
+                Row(children: [
+                  TextButton.icon(
+                    onPressed: uploading || images.length >= 6
+                        ? null
+                        : () async {
+                            final file = await _imagePicker.pickImage(
+                                source: ImageSource.gallery,
+                                maxWidth: 1800,
+                                imageQuality: 85);
+                            if (file == null) return;
+                            setSheet(() => uploading = true);
+                            final bytes = await file.readAsBytes();
+                            final n = file.name.toLowerCase();
+                            final path = await GodModeService.uploadImage(
+                                bytes,
+                                n.endsWith('.png')
+                                    ? 'image/png'
+                                    : (n.endsWith('.webp')
+                                        ? 'image/webp'
+                                        : 'image/jpeg'));
+                            setSheet(() {
+                              uploading = false;
+                              if (path != null) images.add(path);
+                            });
+                            if (path == null) {
+                              _snack('Bild konnte nicht hochgeladen werden.',
+                                  color: Colors.red.shade700);
+                            }
+                          },
+                    icon: uploading
+                        ? const SizedBox(
+                            width: 14,
+                            height: 14,
+                            child: CircularProgressIndicator(strokeWidth: 2))
+                        : const Icon(Icons.add_photo_alternate,
+                            size: 18),
+                    label: const Text('Bild anhängen'),
+                    style: TextButton.styleFrom(foregroundColor: Colors.white70),
+                  ),
+                  if (images.isNotEmpty)
+                    Text('${images.length} angehängt',
+                        style: TextStyle(color: _ab, fontSize: 12)),
+                ]),
+              ]),
+            ),
+            const SizedBox(height: 8),
             Row(children: [
               // C: KI-Plan-Vorschau (betroffene Dateien + Schritte) vor dem Bauen.
               Expanded(
@@ -781,10 +858,12 @@ class _GodModeTabState extends State<_GodModeTab>
                       title: t,
                       description: d,
                       source: source,
+                      skipPlan: skipPlan,
+                      images: List.of(images),
                     );
                   },
                   icon: const Icon(Icons.rocket_launch_rounded, size: 16),
-                  label: const Text('Bauen lassen'),
+                  label: const Text('Auftrag geben'),
                   style: FilledButton.styleFrom(
                     backgroundColor: _a.withValues(alpha: 0.3),
                     foregroundColor: _ab,
@@ -1162,7 +1241,7 @@ class _GodModeTabState extends State<_GodModeTab>
               ),
             ),
             Text(
-              'App aus der App heraus entwickeln -- Claude baut autonom',
+              'Claude plant, fragt nach, baut und zeigt dir die Vorschau',
               style: TextStyle(color: Colors.white54, fontSize: 11),
             ),
           ]),
@@ -2768,7 +2847,6 @@ class _GodModeTabState extends State<_GodModeTab>
   Widget _buildStatusListHeader() {
     final hasDeletable = _requests.any((r) =>
         r.status == 'merged' || r.status == 'failed' || r.status == 'rejected');
-    if (!hasDeletable) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 2),
       child: Row(children: [
@@ -2778,6 +2856,15 @@ class _GodModeTabState extends State<_GodModeTab>
         ),
         const Spacer(),
         TextButton.icon(
+          onPressed: _showRules,
+          icon: const Icon(Icons.checklist, size: 15),
+          label: const Text('Regeln', style: TextStyle(fontSize: 11.5)),
+          style: TextButton.styleFrom(
+            foregroundColor: Colors.white54,
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          ),
+        ),
+        if (hasDeletable) TextButton.icon(
           onPressed: _confirmClearDone,
           icon: const Icon(Icons.delete_sweep_outlined, size: 15),
           label:
@@ -2799,7 +2886,7 @@ class _GodModeTabState extends State<_GodModeTab>
         title: const Text('Erledigte löschen?',
             style: TextStyle(color: Colors.white, fontSize: 15)),
         content: const Text(
-          'Alle gemergten, fehlgeschlagenen und abgelehnten Einträge werden gelöscht.',
+          'Alle live gegangenen, fehlgeschlagenen und abgelehnten Einträge werden gelöscht.',
           style: TextStyle(color: Colors.white60, fontSize: 13),
         ),
         actions: [
@@ -3012,52 +3099,36 @@ class _GodModeTabState extends State<_GodModeTab>
     );
   }
 
-  // B: Fortschritts-Schritt (Beauftragt -> Baut -> PR -> Fertig).
+  // Werkstatt: Fortschritt in Prozent mit aktuellem Schritt.
   Widget _buildProgress(GodModeRequest r) {
-    final step = _statusStep(r.status);
-    if (step.$1 == 0) return const SizedBox(height: 2);
-    final frac = step.$1 / step.$2;
-    final active = _activeStatuses.contains(r.status);
+    final done = r.isReady || r.isLive;
+    final p = done ? 100 : r.progress;
+    if (p <= 0 && !r.isRunning) return const SizedBox(height: 2);
     final col = _statusStyle(r.status).color;
+    final step = (r.step ?? '').isNotEmpty ? r.step! : _statusStyle(r.status).label;
     return Padding(
       padding: const EdgeInsets.only(top: 9),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(4),
           child: LinearProgressIndicator(
-            value: frac,
+            value: p / 100,
             minHeight: 4,
             backgroundColor: Colors.white.withValues(alpha: 0.07),
             valueColor: AlwaysStoppedAnimation<Color>(col),
           ),
         ),
         const SizedBox(height: 4),
-        Text(
-          '${_statusStyle(r.status).label}  -  Schritt ${step.$1}/${step.$2}'
-          '${active ? '  (laeuft ...)' : ''}',
-          style: const TextStyle(color: Colors.white38, fontSize: 9.5),
-        ),
+        Text('$p %  ·  $step',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: Colors.white38, fontSize: 10.5)),
       ]),
     );
   }
 
-  // (Schritt, Gesamt) je Status. 0 = keine Leiste anzeigen.
-  (int, int) _statusStep(String s) => switch (s) {
-        'queued' => (1, 4),
-        'issue_created' => (1, 4),
-        'building' => (2, 4),
-        'pr_open' => (3, 4),
-        'merged' => (4, 4),
-        _ => (0, 4),
-      };
-
-  // A: Detail-Sheet eines Auftrags -- Timeline, Beschreibung, Links, Aktionen.
+  // Werkstatt: Detail eines Auftrags (Plan, Fragen, Vorschau, Live).
   Future<void> _showRequestDetail(GodModeRequest r) async {
-    final st = _statusStyle(r.status);
-    final t = r.typeInfo;
-    final isFailed = r.status == 'failed' || r.status == 'rejected';
-    const repoUrl = 'https://github.com/manuelbrandner85/Weltenbibliothekapp';
-    const actionsUrl = '$repoUrl/actions';
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -3065,239 +3136,133 @@ class _GodModeTabState extends State<_GodModeTab>
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
-      builder: (ctx) => DraggableScrollableSheet(
-        expand: false,
-        initialChildSize: 0.7,
-        maxChildSize: 0.95,
-        builder: (ctx, scroll) => ListView(
-          controller: scroll,
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
-          children: [
-            Center(
-              child: Container(
-                width: 38,
-                height: 4,
-                margin: const EdgeInsets.only(bottom: 14),
-                decoration: WBBoxDecoration(
-                    color: Colors.white24,
-                    borderRadius: BorderRadius.circular(2)),
-              ),
-            ),
-            Row(children: [
-              Expanded(
-                child: Text(r.title,
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 15.5,
-                        fontWeight: FontWeight.w700)),
-              ),
-              const SizedBox(width: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                decoration: WBBoxDecoration(
-                  color: st.color.withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text(st.label,
-                    style: TextStyle(
-                        color: st.color,
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.bold)),
-              ),
-            ]),
-            const SizedBox(height: 8),
-            Row(children: [
-              if (t != null) ...[_typeBadge(t), const SizedBox(width: 6)],
-              Flexible(
-                child: Text(
-                  '${r.isAi ? '🤖 KI' : (r.isChat ? '💬 Chat' : '👤 Manuell')}  ·  ${r.categoryLabel}',
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: Colors.white38, fontSize: 11),
-                ),
-              ),
-            ]),
-            const SizedBox(height: 16),
-            _detailTimeline(r),
-            const SizedBox(height: 16),
-            _sectionLabel(Icons.notes_rounded, 'AUFTRAG'),
-            const SizedBox(height: 6),
-            SelectableText(
-              r.description.isEmpty ? r.title : r.description,
-              style: const TextStyle(
-                  color: Colors.white70, fontSize: 13, height: 1.5),
-            ),
-            if (isFailed && r.error != null && r.error!.isNotEmpty) ...[
-              const SizedBox(height: 14),
-              Container(
-                padding: const EdgeInsets.all(11),
-                decoration: WBBoxDecoration(
-                  color: Colors.red.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.red.withValues(alpha: 0.25)),
-                ),
-                child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(Icons.error_outline_rounded,
-                          size: 15, color: Colors.red.shade300),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(_humanError(r.error!),
-                            style: TextStyle(
-                                color: Colors.red.shade200,
-                                fontSize: 12,
-                                height: 1.4)),
-                      ),
-                    ]),
-              ),
-            ],
-            const SizedBox(height: 16),
-            _sectionLabel(Icons.link_rounded, 'LINKS'),
-            const SizedBox(height: 8),
-            Wrap(spacing: 8, runSpacing: 8, children: [
-              if (r.issueUrl != null)
-                _linkChip('Issue #${r.issueNumber ?? '?'}', r.issueUrl),
-              if (r.prUrl != null)
-                _linkChip('PR #${r.prNumber ?? '?'}', r.prUrl),
-              _linkChip('Actions', actionsUrl),
-            ]),
-            const SizedBox(height: 14),
-            _infoBox(
-              r.status == 'merged'
-                  ? 'Gemergt. Reine Dart/UI-Änderungen kommen per OTA-Patch beim '
-                      'nächsten App-Start. Native Änderungen brauchen eine neue APK.'
-                  : 'Nach dem Merge kommen Dart/UI-Änderungen per OTA-Patch in die '
-                      'App; native Änderungen erfordern eine neue APK (Release).',
-            ),
-            const SizedBox(height: 16),
-            Row(children: [
-              if (isFailed) ...[
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () {
-                      Navigator.of(ctx).pop();
-                      _editAndBuild(
-                        category: r.category,
-                        type: r.wbType ?? 'verbesserung',
-                        title: r.title,
-                        description: r.description,
-                        source: 'manual',
-                      );
-                    },
-                    icon: const Icon(Icons.edit_rounded, size: 15),
-                    label: const Text('Bearbeiten'),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: _ab,
-                      side: BorderSide(color: _a.withValues(alpha: 0.4)),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: FilledButton.icon(
-                    onPressed: () {
-                      Navigator.of(ctx).pop();
-                      _retryRequest(r);
-                    },
-                    icon: const Icon(Icons.refresh_rounded, size: 15),
-                    label: const Text('Nochmal'),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: Colors.amber.withValues(alpha: 0.25),
-                      foregroundColor: Colors.amberAccent,
-                    ),
-                  ),
-                ),
-              ] else
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () =>
-                        _openUrl(r.prUrl ?? r.issueUrl ?? actionsUrl),
-                    icon: const Icon(Icons.open_in_new_rounded, size: 15),
-                    label: const Text('Auf GitHub öffnen'),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: _ab,
-                      side: BorderSide(color: _a.withValues(alpha: 0.4)),
-                    ),
-                  ),
-                ),
-            ]),
-          ],
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
+        child: DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: 0.8,
+          maxChildSize: 0.95,
+          builder: (ctx, scroll) => WerkstattAuftragAnsicht(
+            request: r,
+            accent: _ab,
+            scrollController: scroll,
+            onOpenUrl: _openUrl,
+            onChanged: _loadRequests,
+            onEdit: () {
+              Navigator.of(ctx).pop();
+              _editAndBuild(
+                category: r.category,
+                type: r.wbType ?? 'verbesserung',
+                title: r.title,
+                description: r.description,
+                source: 'manual',
+              );
+            },
+          ),
         ),
       ),
     );
+    if (mounted) _loadRequests();
   }
 
-  // A: vertikale Timeline mit aktivem Schritt.
-  Widget _detailTimeline(GodModeRequest r) {
-    final isFailed = r.status == 'failed' || r.status == 'rejected';
-    final current = _statusStep(r.status).$1; // 0..4
-    const steps = ['Beauftragt', 'Baut', 'PR offen', 'Gemergt / OTA'];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (var i = 0; i < steps.length; i++)
-          _timelineRow(
-            label: steps[i],
-            done: current > i + 1 || (current == 4 && i == 3),
-            active: current == i + 1 && !isFailed && r.status != 'merged',
-            failed: isFailed && i + 1 == current,
-            isLast: i == steps.length - 1,
-          ),
-        if (isFailed)
-          Padding(
-            padding: const EdgeInsets.only(left: 30, top: 2),
-            child: Text('Fehlgeschlagen in diesem Schritt',
-                style: TextStyle(color: Colors.red.shade300, fontSize: 11)),
-          ),
-      ],
-    );
-  }
-
-  Widget _timelineRow({
-    required String label,
-    required bool done,
-    required bool active,
-    required bool failed,
-    required bool isLast,
-  }) {
-    final Color c = failed
-        ? Colors.redAccent
-        : done
-            ? Colors.greenAccent
-            : active
-                ? _ab
-                : Colors.white24;
-    final IconData icon = failed
-        ? Icons.cancel_rounded
-        : done
-            ? Icons.check_circle_rounded
-            : active
-                ? Icons.radio_button_checked_rounded
-                : Icons.radio_button_unchecked_rounded;
-    return IntrinsicHeight(
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Column(children: [
-          Icon(icon, size: 18, color: c),
-          if (!isLast)
-            Expanded(
-              child: Container(
-                width: 2,
-                color: (done ? Colors.greenAccent : Colors.white12)
-                    .withValues(alpha: 0.4),
+  // Werkstatt: Projektregeln, die jeder Auftrag beachtet.
+  Future<void> _showRules() async {
+    var rules = await GodModeService.rules();
+    if (!mounted) return;
+    final ctrl = TextEditingController();
+    var busy = false;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: const Color(0xFF161311),
+      shape: const WBSlabShape(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+      ),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) => Padding(
+          padding: EdgeInsets.fromLTRB(
+              16, 16, 16, MediaQuery.of(ctx).viewInsets.bottom + 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _sectionLabel(Icons.checklist, 'PROJEKTREGELN'),
+              const SizedBox(height: 6),
+              const Text(
+                  'Claude hält sich bei jedem Auftrag an diese Regeln.',
+                  style: TextStyle(color: Colors.white38, fontSize: 11.5)),
+              const SizedBox(height: 10),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                    maxHeight: MediaQuery.of(ctx).size.height * 0.4),
+                child: rules.isEmpty
+                    ? const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 10),
+                        child: Text('Noch keine eigenen Regeln.',
+                            style: TextStyle(color: Colors.white54)),
+                      )
+                    : ListView(shrinkWrap: true, children: [
+                        for (final rule in rules)
+                          ListTile(
+                            contentPadding: EdgeInsets.zero,
+                            title: Text(rule.rule,
+                                style: const TextStyle(
+                                    color: Colors.white70, fontSize: 13)),
+                            trailing: IconButton(
+                              tooltip: 'Regel entfernen',
+                              icon: const Icon(Icons.delete_outline_rounded,
+                                  color: Colors.white38),
+                              onPressed: busy
+                                  ? null
+                                  : () async {
+                                      setSheet(() => busy = true);
+                                      await GodModeService.deleteRule(rule.id);
+                                      rules = await GodModeService.rules();
+                                      setSheet(() => busy = false);
+                                    },
+                            ),
+                          ),
+                      ]),
               ),
-            ),
-        ]),
-        const SizedBox(width: 12),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 14),
-          child: Text(label,
-              style: TextStyle(
-                  color: active || done ? Colors.white : Colors.white38,
-                  fontSize: 12.5,
-                  fontWeight: active ? FontWeight.w700 : FontWeight.w400)),
+              const SizedBox(height: 8),
+              TextField(
+                controller: ctrl,
+                minLines: 1,
+                maxLines: 4,
+                maxLength: 600,
+                style: const TextStyle(color: Colors.white, fontSize: 13),
+                decoration: _editDecoration('Neue Regel'),
+              ),
+              Align(
+                alignment: Alignment.centerRight,
+                child: FilledButton(
+                  onPressed: busy
+                      ? null
+                      : () async {
+                          final t = ctrl.text.trim();
+                          if (t.length < 3) return;
+                          setSheet(() => busy = true);
+                          final res = await GodModeService.addRule(t);
+                          if (res.ok) {
+                            ctrl.clear();
+                            rules = await GodModeService.rules();
+                          } else {
+                            _snack(res.message, color: Colors.red.shade700);
+                          }
+                          setSheet(() => busy = false);
+                        },
+                  style: FilledButton.styleFrom(
+                      backgroundColor: _ab,
+                      foregroundColor: const Color(0xFF1A1408)),
+                  child: const Text('Regel speichern'),
+                ),
+              ),
+            ],
+          ),
         ),
-      ]),
+      ),
     );
+    ctrl.dispose();
   }
 
   String _humanError(String raw) {
@@ -3358,16 +3323,8 @@ class _GodModeTabState extends State<_GodModeTab>
         ),
       );
 
-  _GodModeStatusStyle _statusStyle(String s) => switch (s) {
-        'merged' => _GodModeStatusStyle('Gemergt', Colors.greenAccent),
-        'building' => _GodModeStatusStyle('Baut ...', Colors.orangeAccent),
-        'pr_open' => _GodModeStatusStyle('PR offen', Colors.lightBlueAccent),
-        'issue_created' =>
-          _GodModeStatusStyle('Beauftragt', Colors.amberAccent),
-        'failed' => _GodModeStatusStyle('Fehlgeschlagen', Colors.redAccent),
-        'rejected' => _GodModeStatusStyle('Abgelehnt', Colors.redAccent),
-        _ => _GodModeStatusStyle('Wartend', Colors.white54),
-      };
+  _GodModeStatusStyle _statusStyle(String s) =>
+      _GodModeStatusStyle(werkstattStatusLabel(s), werkstattStatusColor(s, _ab));
 
   Widget _card({required Widget child}) => Container(
         padding: const EdgeInsets.all(16),
@@ -3431,4 +3388,44 @@ class _GodModeStatusStyle {
   final String label;
   final Color color;
   const _GodModeStatusStyle(this.label, this.color);
+}
+
+/// Werkstatt (v150): ein Ort fuer App-Aenderungen (God Mode, Bereich "Bauen")
+/// und Inhalte/Werkzeuge (Modul-Werkstatt). Nur Root-Admin sieht beide.
+class _WerkstattTab extends StatelessWidget {
+  final Color accent;
+  final Color accentBright;
+  const _WerkstattTab({required this.accent, required this.accentBright});
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: 2,
+      child: Column(children: [
+        Material(
+          color: const Color(0xFF0E0C0A),
+          child: TabBar(
+            indicatorColor: accentBright,
+            labelColor: accentBright,
+            unselectedLabelColor: Colors.white54,
+            labelStyle:
+                const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+            tabs: const [
+              Tab(icon: Icon(Icons.construction_rounded, size: 18), text: 'Bauen'),
+              Tab(
+                  icon: Icon(Icons.auto_stories_rounded, size: 18),
+                  text: 'Inhalte & Werkzeuge'),
+            ],
+          ),
+        ),
+        Expanded(
+          child: TabBarView(children: [
+            _GodModeTab(accent: accent, accentBright: accentBright),
+            _ModuleWorkshopTab(
+                accent: accent, accentBright: accentBright, isRootAdmin: true),
+          ]),
+        ),
+      ]),
+    );
+  }
 }

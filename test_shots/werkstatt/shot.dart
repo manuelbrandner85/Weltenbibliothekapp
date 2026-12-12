@@ -32,9 +32,9 @@ Future<void> werkstattSetUp({Map<String, Object> prefs = const {}}) async {
 }
 
 /// Renders [screen] on a phone-sized view and writes
-/// build/shots/werkstatt/[name].png.
+/// build/shots/[folder]/[name].png (folder '' = build/shots/[name].png).
 Future<void> werkstattShot(WidgetTester tester, String name, Widget screen,
-    {double height = 2340}) async {
+    {double height = 2340, String folder = 'werkstatt'}) async {
   final safe = name.replaceAll(RegExp(r'[^a-z0-9_]'), '_');
   tester.view.physicalSize = Size(1080, height);
   tester.view.devicePixelRatio = 2.75;
@@ -60,7 +60,9 @@ Future<void> werkstattShot(WidgetTester tester, String name, Widget screen,
         key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final image = await box.toImage(pixelRatio: 1.5);
     final png = await image.toByteData(format: ui.ImageByteFormat.png);
-    File('build/shots/werkstatt/$safe.png')
+    File(folder.isEmpty
+        ? 'build/shots/$safe.png'
+        : 'build/shots/$folder/$safe.png')
       ..createSync(recursive: true)
       ..writeAsBytesSync(png!.buffer.asUint8List());
   });

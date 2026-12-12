@@ -113,13 +113,17 @@ class _AdminHubState extends State<_AdminHub> {
         subtitle: 'Module, Artikel, Videos',
         section: 'content',
       ));
-      // v128: KI-gestuetzte Modul-Werkstatt -- Module erstellen, erweitern,
-      // KI-Vorschlaege annehmen. Eigene Hub-Karte damit sie auffindbar ist.
-      areas.add(const _AdminAreaDef(
+      // Werkstatt (v150): God Mode und Modul-Werkstatt in einer Karte. Root-
+      // Admin sieht beide Bereiche (Bauen + Inhalte & Werkzeuge), alle anderen
+      // mit Inhalts-Rechten die Modul-Werkstatt wie bisher.
+      final root = AppRoles.isRootAdmin(role);
+      areas.add(_AdminAreaDef(
         icon: Icons.auto_awesome,
-        title: 'Modul-Werkstatt',
-        subtitle: 'Module per KI erstellen, erweitern & Vorschläge',
-        section: 'module_workshop',
+        title: 'Werkstatt',
+        subtitle: root
+            ? 'App bauen, Inhalte und Werkzeuge mit Claude'
+            : 'Module und Werkzeuge per KI erstellen',
+        section: root ? 'werkstatt' : 'module_workshop',
       ));
     }
     if (AppRoles.isAdmin(role)) {
@@ -155,13 +159,13 @@ class _AdminHubState extends State<_AdminHub> {
         badge: widget.pendingUsernameRequests,
       ));
     }
-    // God Mode -- nur Root-Admin. Claude baut autonom jede App-Aenderung.
-    if (AppRoles.isRootAdmin(role)) {
+    // God Mode steckt seit v150 in der Werkstatt-Karte (Bereich "Bauen").
+    if (AppRoles.isRootAdmin(role) && !AppRoles.canEditContent(role)) {
       areas.add(const _AdminAreaDef(
-        icon: Icons.auto_fix_high_rounded,
-        title: 'God Mode',
-        subtitle: 'App bauen, fixen & erweitern (KI)',
-        section: 'godmode',
+        icon: Icons.auto_awesome,
+        title: 'Werkstatt',
+        subtitle: 'App bauen, Inhalte und Werkzeuge mit Claude',
+        section: 'werkstatt',
       ));
     }
     return areas;

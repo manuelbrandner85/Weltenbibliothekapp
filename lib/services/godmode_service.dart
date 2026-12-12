@@ -1,3 +1,6 @@
+import 'dart:convert' show base64Encode;
+import 'dart:typed_data' show Uint8List;
+
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 import 'admin_api_client.dart';
@@ -204,6 +207,18 @@ class GodModeRequest {
   final String? prUrl;
   final String? error;
   final String? createdAt;
+  // Werkstatt (v150): Plan, Rueckfragen, Fortschritt, Pruefungen, Vorschau.
+  final String kind;
+  final int progress;
+  final String? step;
+  final String? plan;
+  final List<WerkstattFrage> questions;
+  final List<WerkstattFrage> answers;
+  final List<WerkstattCheck> checks;
+  final List<WerkstattBild> shots;
+  final List<String> images;
+  final bool skipPlan;
+  final int? revertPr;
 
   const GodModeRequest({
     required this.id,
@@ -219,6 +234,17 @@ class GodModeRequest {
     this.prUrl,
     this.error,
     this.createdAt,
+    this.kind = 'code',
+    this.progress = 0,
+    this.step,
+    this.plan,
+    this.questions = const [],
+    this.answers = const [],
+    this.checks = const [],
+    this.shots = const [],
+    this.images = const [],
+    this.skipPlan = false,
+    this.revertPr,
   });
 
   factory GodModeRequest.fromJson(Map<String, dynamic> j) => GodModeRequest(
@@ -235,7 +261,34 @@ class GodModeRequest {
         prUrl: j['pr_url'] as String?,
         error: j['error'] as String?,
         createdAt: j['created_at'] as String?,
+        kind: (j['kind'] as String?) ?? 'code',
+        progress: _int(j['progress']),
+        step: j['step'] as String?,
+        plan: j['plan'] as String?,
+        questions: WerkstattFrage.listFrom(j['questions']),
+        answers: WerkstattFrage.listFrom(j['answers']),
+        checks: WerkstattCheck.listFrom(j['checks']),
+        shots: WerkstattBild.listFrom(j['shots']),
+        images: WerkstattBild.listFrom(j['images']).map((b) => b.path).toList(),
+        skipPlan: j['skip_plan'] == true,
+        revertPr: j['revert_pr'] is int ? j['revert_pr'] as int : null,
       );
+
+  static int _int(dynamic v) {
+    if (v is int) return v.clamp(0, 100);
+    if (v is num) return v.round().clamp(0, 100);
+    return 0;
+  }
+
+  /// Claude arbeitet gerade (Plan, Bau, Pruefung).
+  bool get isRunning =>
+      const {'queued', 'issue_created', 'planning', 'building', 'checking'}
+          .contains(status);
+  bool get waitsForAnswers => status == 'awaiting_answers';
+  bool get isReady => status == 'ready';
+  bool get isLive => status == 'merged';
+  bool get isFailed => status == 'failed' || status == 'rejected';
+  bool get isTool => kind == 'tool';
 
   String get categoryLabel => GodModeCategory.labelFor(category);
   GodModeType? get typeInfo =>
@@ -245,6 +298,91 @@ class GodModeRequest {
 }
 
 /// Ergebnis eines Auftrag-Submits.
+/// Eine Frage aus dem Plan (mit Vorschlag) oder eine gegebene Antwort.
+class WerkstattFrage {
+  final String frage;
+  final String vorschlag;
+  final String antwort;
+  const WerkstattFrage(
+      {required this.frage, this.vorschlag = '', this.antwort = ''});
+
+  static List<WerkstattFrage> listFrom(dynamic raw) {
+    if (raw is! List) return const [];
+    return raw
+        .whereType<Map>()
+        .map((m) => WerkstattFrage(
+              frage: '${m['frage'] ?? ''}'.trim(),
+              vorschlag: '${m['vorschlag'] ?? ''}'.trim(),
+              antwort: '${m['antwort'] ?? ''}'.trim(),
+            ))
+        .where((q) => q.frage.isNotEmpty)
+        .toList();
+  }
+}
+
+/// Ergebnis einer Pruefung (ok | rot | übersprungen).
+class WerkstattCheck {
+  final String key;
+  final String result;
+  const WerkstattCheck(this.key, this.result);
+
+  static const Map<String, String> labels = {
+    'records': 'Code-Regeln',
+    'icons': 'Symbole',
+    'analyze': 'Analyse',
+    'tests': 'Tests',
+    'web': 'Web-Bau',
+    'shots': 'Vorschaubilder',
+    'android': 'Android-Bau',
+    'worker': 'Server',
+  };
+
+  String get label => labels[key] ?? key;
+  bool get ok => result == 'ok';
+  bool get skipped => result.startsWith('übersprungen');
+
+  static List<WerkstattCheck> listFrom(dynamic raw) {
+    if (raw is! Map) return const [];
+    return raw.entries
+        .map((e) => WerkstattCheck('${e.key}', '${e.value}'))
+        .toList();
+  }
+}
+
+/// Ein Bild im privaten Werkstatt-Speicher (Vorschau oder Anhang).
+class WerkstattBild {
+  final String name;
+  final String path;
+  const WerkstattBild(this.name, this.path);
+
+  static List<WerkstattBild> listFrom(dynamic raw) {
+    if (raw is! List) return const [];
+    final out = <WerkstattBild>[];
+    for (final e in raw) {
+      if (e is Map && e['path'] is String) {
+        out.add(WerkstattBild('${e['name'] ?? ''}', e['path'] as String));
+      } else if (e is String && e.isNotEmpty) {
+        out.add(WerkstattBild('', e));
+      }
+    }
+    return out;
+  }
+}
+
+/// Projektregel, die jeder Werkstatt-Auftrag beachtet.
+class WerkstattRegel {
+  final String id;
+  final String rule;
+  const WerkstattRegel(this.id, this.rule);
+}
+
+/// Antwort eines Werkstatt-Befehls.
+class WerkstattErgebnis {
+  final bool ok;
+  final String message;
+  const WerkstattErgebnis(this.ok, this.message);
+}
+
 class GodModeSubmitResult {
   final bool success;
   final String message;
@@ -558,6 +696,8 @@ class GodModeService {
     required String description,
     String? type,
     String source = 'manual',
+    bool skipPlan = false,
+    List<String> images = const [],
   }) async {
     try {
       final data = await AdminApiClient.instance.postJson(
@@ -569,6 +709,8 @@ class GodModeService {
           'title': title,
           'description': description,
           'source': source,
+          if (skipPlan) 'skip_plan': true,
+          if (images.isNotEmpty) 'images': images,
         },
         timeout: const Duration(seconds: 30),
       );
@@ -836,6 +978,128 @@ class GodModeService {
       if (kDebugMode) debugPrint('godmode.retryRequest: $e');
       return const GodModeSubmitResult(
           success: false, message: 'Netzwerkfehler.');
+    }
+  }
+
+  // ─────────────── Werkstatt (v150) ───────────────────────────────────
+
+  /// Fehlertext des Workers lesbar machen ({"error": "..."}).
+  static String _workerMessage(AdminApiException e, String fallback) {
+    final m = RegExp(r'"error"\s*:\s*"([^"]+)"').firstMatch(e.bodySnippet);
+    if (m != null) return m.group(1)!;
+    if (e.statusCode == 0) return 'Keine Verbindung. Bitte nochmal versuchen.';
+    return '$fallback (${e.statusCode}).';
+  }
+
+  static Future<WerkstattErgebnis> _action(
+      String path, Map<String, dynamic> body, String okText) async {
+    try {
+      await AdminApiClient.instance.postJson(path,
+          role: _role, body: body, timeout: const Duration(seconds: 45));
+      return WerkstattErgebnis(true, okText);
+    } on AdminApiException catch (e) {
+      if (kDebugMode) debugPrint('werkstatt $path: ${e.statusCode}');
+      return WerkstattErgebnis(false, _workerMessage(e, 'Hat nicht geklappt'));
+    } catch (_) {
+      return const WerkstattErgebnis(
+          false, 'Keine Verbindung. Bitte nochmal versuchen.');
+    }
+  }
+
+  /// Plan freigeben: Antworten auf die Fragen, danach baut Claude.
+  static Future<WerkstattErgebnis> answer(String id, List<WerkstattFrage> a,
+          {String note = ''}) =>
+      _action(
+          '/api/admin/godmode/request/$id/answers',
+          {
+            'answers': [
+              for (final q in a) {'frage': q.frage, 'antwort': q.antwort}
+            ],
+            if (note.trim().isNotEmpty) 'note': note.trim(),
+          },
+          'Freigegeben. Claude baut jetzt.');
+
+  /// Nachbessern auf demselben Zweig.
+  static Future<WerkstattErgebnis> followup(String id, String text,
+          {List<String> images = const []}) =>
+      _action(
+          '/api/admin/godmode/request/$id/followup',
+          {'text': text, if (images.isNotEmpty) 'images': images},
+          'Wunsch übergeben. Claude bessert nach.');
+
+  static Future<WerkstattErgebnis> goLive(String id) => _action(
+      '/api/admin/godmode/request/$id/live',
+      {},
+      'Live. Das Update erreicht die App in wenigen Minuten.');
+
+  static Future<WerkstattErgebnis> cancel(String id) => _action(
+      '/api/admin/godmode/request/$id/cancel', {}, 'Abgebrochen.');
+
+  static Future<WerkstattErgebnis> revert(String id) => _action(
+      '/api/admin/godmode/request/$id/revert',
+      {},
+      'Rückgängig gemacht. Das Update erreicht die App in wenigen Minuten.');
+
+  /// Bild hochladen (JPG/PNG/WebP, max. 3,5 MB). Liefert den Speicherpfad.
+  static Future<String?> uploadImage(Uint8List bytes, String mime) async {
+    try {
+      final data = await AdminApiClient.instance.postJson(
+        '/api/admin/godmode/attachment',
+        role: _role,
+        body: {'mime': mime, 'data': base64Encode(bytes)},
+        timeout: const Duration(seconds: 60),
+      );
+      final p = data['path'];
+      return p is String && p.isNotEmpty ? p : null;
+    } catch (e) {
+      if (kDebugMode) debugPrint('werkstatt.upload: $e');
+      return null;
+    }
+  }
+
+  /// Vorschau- oder Anhangsbild laden (privat, nur mit Admin-Zugang).
+  static Future<Uint8List?> loadImage(String path) async {
+    try {
+      final res = await AdminApiClient.instance.getRaw(
+        '/api/admin/godmode/attachment?path=${Uri.encodeQueryComponent(path)}',
+        role: _role,
+        timeout: const Duration(seconds: 30),
+      );
+      if (res.statusCode != 200) return null;
+      return res.bodyBytes;
+    } catch (e) {
+      if (kDebugMode) debugPrint('werkstatt.loadImage: $e');
+      return null;
+    }
+  }
+
+  static Future<List<WerkstattRegel>> rules() async {
+    try {
+      final data = await AdminApiClient.instance
+          .getJson('/api/admin/godmode/rules', role: _role);
+      final list = data['rules'];
+      if (list is! List) return const [];
+      return list
+          .whereType<Map<String, dynamic>>()
+          .map((m) => WerkstattRegel('${m['id']}', '${m['rule'] ?? ''}'))
+          .where((r) => r.rule.isNotEmpty)
+          .toList();
+    } catch (e) {
+      if (kDebugMode) debugPrint('werkstatt.rules: $e');
+      return const [];
+    }
+  }
+
+  static Future<WerkstattErgebnis> addRule(String rule) =>
+      _action('/api/admin/godmode/rules', {'rule': rule}, 'Regel gespeichert.');
+
+  static Future<bool> deleteRule(String id) async {
+    try {
+      await AdminApiClient.instance
+          .deleteJson('/api/admin/godmode/rules/$id', role: _role);
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 }

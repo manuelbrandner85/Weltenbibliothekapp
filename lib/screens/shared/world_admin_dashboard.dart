@@ -35,6 +35,7 @@ import '../../services/moderation_queue_service.dart'; // 🚨 M3
 import '../../services/push_notification_helper.dart';
 import '../../services/storage_service.dart';
 import '../../services/godmode_service.dart';
+import '../../widgets/werkstatt/werkstatt_auftrag_ansicht.dart';
 import '../../services/supabase_service.dart';
 import '../../services/world_admin_service.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -193,10 +194,10 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
           icon: Icons.analytics_rounded, label: 'Content', kind: 'content'));
       // v128 (Task 3): KI-gestuetzte Modul-Werkstatt (Admin+ kann Lern-
       // Module ohne Code erstellen + editieren).
-      tabs.add(const _AdminTabDef(
+      tabs.add(_AdminTabDef(
           icon: Icons.auto_awesome,
-          label: 'Modul-Werkstatt',
-          kind: 'module_workshop'));
+          label: 'Werkstatt',
+          kind: AppRoles.isRootAdmin(role) ? 'werkstatt' : 'module_workshop'));
     } else if (AppRoles.canAccessAdminDashboard(role)) {
       // Moderator: nur Video-Verwaltung, keine sonstigen Content-Funktionen.
       tabs.add(const _AdminTabDef(
@@ -551,6 +552,12 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
       case 'godmode':
         if (!admin.isRootAdmin) return const SizedBox.shrink();
         return _GodModeTab(accent: _accent, accentBright: _accentBright);
+      case 'werkstatt':
+        if (!admin.isRootAdmin) {
+          return _ModuleWorkshopTab(
+              accent: _accent, accentBright: _accentBright, isRootAdmin: false);
+        }
+        return _WerkstattTab(accent: _accent, accentBright: _accentBright);
       default:
         return const SizedBox.shrink();
     }
@@ -601,6 +608,12 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
       case 'godmode':
         if (!admin.isRootAdmin) return const SizedBox.shrink();
         return _GodModeTab(accent: _accent, accentBright: _accentBright);
+      case 'werkstatt':
+        if (!admin.isRootAdmin) {
+          return _ModuleWorkshopTab(
+              accent: _accent, accentBright: _accentBright, isRootAdmin: false);
+        }
+        return _WerkstattTab(accent: _accent, accentBright: _accentBright);
       default:
         return const SizedBox.shrink();
     }
