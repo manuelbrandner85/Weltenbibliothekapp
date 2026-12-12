@@ -58,6 +58,15 @@ class Hit {
   final int end;
 }
 
+/// A place to underlay in the text, with the technique it belongs to.
+/// (A class, not a named record: those break the web build, see
+/// scripts/check_dart_records.py.)
+class Mark {
+  const Mark(this.hit, this.technique);
+  final Hit hit;
+  final Technique technique;
+}
+
 /// One technique found, with all its places.
 class Finding {
   const Finding(this.technique, this.hits, {this.fromAi = false, this.reason});
@@ -89,12 +98,12 @@ class DetectorResult {
 
   /// All places, sorted and without overlaps, each with its technique.
   /// The first technique wins where places overlap.
-  List<({Hit hit, Technique technique})> get marks {
+  List<Mark> get marks {
     final all = [
       for (final f in findings)
-        for (final h in f.hits) (hit: h, technique: f.technique),
+        for (final h in f.hits) Mark(h, f.technique),
     ]..sort((a, b) => a.hit.start.compareTo(b.hit.start));
-    final out = <({Hit hit, Technique technique})>[];
+    final out = <Mark>[];
     var end = 0;
     for (final m in all) {
       if (m.hit.start < end) continue;
