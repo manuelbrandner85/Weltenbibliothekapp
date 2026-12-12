@@ -61,20 +61,11 @@ class _YoutubePlayerInlineState extends State<YoutubePlayerInline> {
             });
           }
         },
-        onNavigationRequest: (request) {
-          final u = request.url;
-          // YouTube-Links (inkl. Fallback-Button) intern im WebView abspielen
-          if (u.contains('youtube.com') || u.contains('youtu.be/')) {
-            return NavigationDecision.navigate;
-          }
-          if (u.startsWith(ytEmbedOrigin) ||
-              u.startsWith('about:') ||
-              u.startsWith('data:') ||
-              u.contains('googleapis.com')) {
-            return NavigationDecision.navigate;
-          }
-          return NavigationDecision.prevent;
-        },
+        // YouTube (auch der Knopf "Video abspielen") bleibt im WebView,
+        // alles andere draußen; Vergleich über den genauen Rechnernamen.
+        onNavigationRequest: (request) => ytPlayerMayOpen(request.url)
+            ? NavigationDecision.navigate
+            : NavigationDecision.prevent,
       ))
       ..loadHtmlString(_buildHtml(widget.video.videoId),
           baseUrl: ytEmbedOrigin);

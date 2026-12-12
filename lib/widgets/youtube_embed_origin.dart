@@ -30,3 +30,26 @@ String ytEmbedUrl(String videoId, {bool autoplay = true}) =>
     '${autoplay ? 'autoplay=1&' : ''}playsinline=1&rel=0&modestbranding=1'
     '&origin=${Uri.encodeComponent(ytEmbedOrigin)}'
     '&widget_referrer=${Uri.encodeComponent(ytEmbedOrigin)}';
+
+const _playerHosts = {
+  'www.youtube.com',
+  'm.youtube.com',
+  'youtube.com',
+  'www.youtube-nocookie.com',
+  'youtu.be',
+  'accounts.google.com',
+  'googleads.g.doubleclick.net',
+};
+
+/// Whether a player page may open [url]: our own address, YouTube and the
+/// Google pages the player needs, compared by exact host. Everything else
+/// stays outside.
+bool ytPlayerMayOpen(String url) {
+  final uri = Uri.tryParse(url);
+  if (uri == null) return false;
+  if (uri.scheme == 'about' || uri.scheme == 'data') return true;
+  if (uri.scheme != 'https' || uri.userInfo.isNotEmpty) return false;
+  return uri.host == Uri.parse(ytEmbedOrigin).host ||
+      _playerHosts.contains(uri.host) ||
+      uri.host.endsWith('.googleapis.com');
+}

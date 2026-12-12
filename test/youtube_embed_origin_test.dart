@@ -21,4 +21,15 @@ void main() {
     expect(safeYoutubeId('<script>'), '');
     expect(ytEmbedUrl("'><b>"), startsWith('https://www.youtube.com/embed/?'));
   });
+
+  test('player pages open only exact hosts', () {
+    expect(ytPlayerMayOpen('https://www.youtube.com/watch?v=dQw4w9WgXcQ'), isTrue);
+    expect(ytPlayerMayOpen('https://m.youtube.com/watch?v=dQw4w9WgXcQ'), isTrue);
+    expect(ytPlayerMayOpen('$ytEmbedOrigin/x'), isTrue);
+    expect(ytPlayerMayOpen('about:blank'), isTrue);
+    expect(ytPlayerMayOpen('${ytEmbedOrigin}.evil.example/x'), isFalse);
+    expect(ytPlayerMayOpen('https://evil.example/?youtube.com'), isFalse);
+    expect(ytPlayerMayOpen('https://www.youtube.com@evil.example/'), isFalse);
+    expect(ytPlayerMayOpen('http://www.youtube.com/'), isFalse);
+  });
 }

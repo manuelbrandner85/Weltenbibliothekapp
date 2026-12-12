@@ -70,14 +70,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
       ..setNavigationDelegate(NavigationDelegate(
         // Only the player itself; links inside it do not leave to other sites.
         onNavigationRequest: (request) {
-          final u = request.url;
-          final ok = u.startsWith(ytEmbedOrigin) ||
-              u.startsWith('about:') ||
-              u.startsWith('data:') ||
-              u.startsWith('https://www.youtube.com/') ||
-              u.startsWith('https://www.youtube-nocookie.com/') ||
-              u.startsWith('https://accounts.google.com/') ||
-              u.startsWith('https://googleads.g.doubleclick.net/');
+          final ok = ytPlayerMayOpen(request.url);
           return ok ? NavigationDecision.navigate : NavigationDecision.prevent;
         },
         onPageFinished: (_) {
