@@ -118,8 +118,7 @@ class _RechenwegBoxState extends State<RechenwegBox> {
                   children: [
                     Text('${s.label}: ${s.wert}',
                         style: head.copyWith(color: accent)),
-                    if (s.rechnung.isNotEmpty)
-                      Text(s.rechnung, style: body),
+                    if (s.rechnung.isNotEmpty) Text(s.rechnung, style: body),
                   ],
                 ),
               ),

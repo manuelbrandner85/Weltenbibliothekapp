@@ -464,8 +464,7 @@ class _TodayTab extends StatelessWidget {
                     '${snapshot.illuminationPercent}.',
                 merken: false),
             RechenSchritt('Mondzeichen', snapshot.moonSignName,
-                rechnung: tierkreisWeg(snapshot.moonLongitude),
-                merken: false),
+                rechnung: tierkreisWeg(snapshot.moonLongitude), merken: false),
           ],
         ),
         SpiritForYou(

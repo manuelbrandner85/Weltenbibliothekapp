@@ -148,7 +148,8 @@ class _UebungTagKarteState extends State<UebungTagKarte> {
                 children: [
                   SizedBox(
                     width: 24,
-                    child: Text('${i + 1}.', style: text.copyWith(color: accent)),
+                    child:
+                        Text('${i + 1}.', style: text.copyWith(color: accent)),
                   ),
                   Expanded(child: Text(u.schritte[i], style: text)),
                 ],

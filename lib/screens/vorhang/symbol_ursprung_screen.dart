@@ -44,8 +44,7 @@ class SymbolUrsprungScreen extends StatefulWidget {
 }
 
 class _SymbolUrsprungScreenState extends State<SymbolUrsprungScreen> {
-  late final WeltenWissenService _svc =
-      widget.service ?? WeltenWissenService();
+  late final WeltenWissenService _svc = widget.service ?? WeltenWissenService();
   final _query = TextEditingController();
   SymbolUrsprung? _result;
   String? _error;
@@ -160,8 +159,7 @@ class _SymbolUrsprungScreenState extends State<SymbolUrsprungScreen> {
       if (r.wikidata != null) QuelleLink('Wikidata', r.wikidata!),
       const WissenTitel('Linie durch die Zeit'),
       if (r.linie.isEmpty)
-        const Text(
-            'Zu diesem Zeichen nennen die Quellen keine Jahreszahlen.',
+        const Text('Zu diesem Zeichen nennen die Quellen keine Jahreszahlen.',
             style: TextStyle(color: Colors.white60, fontSize: 15))
       else ...[
         Text(
@@ -232,7 +230,9 @@ class WissenBildKarte extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              bild.jahr == null ? bild.titel : '${jahrText(bild.jahr!)} · ${bild.titel}',
+              bild.jahr == null
+                  ? bild.titel
+                  : '${jahrText(bild.jahr!)} · ${bild.titel}',
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(color: Colors.white, fontSize: 14),

@@ -972,7 +972,8 @@ class _GodChatViewState extends State<_GodChatView> {
         'persona': _persona(),
         'wikipedia': gottWikipedia[name] ?? name,
         'verlauf': [
-          for (final m in before.skip(before.length > 12 ? before.length - 12 : 0))
+          for (final m
+              in before.skip(before.length > 12 ? before.length - 12 : 0))
             {'role': m.role, 'content': m.content},
         ],
         'kontext': kontext,

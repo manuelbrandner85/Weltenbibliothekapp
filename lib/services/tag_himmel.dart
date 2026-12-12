@@ -48,9 +48,9 @@ DateTime? _sunEvent(DateTime dayUtc, double lat, double lng, bool rise) {
         0.000907 * math.sin(2 * g) -
         0.002697 * math.cos(3 * g) +
         0.00148 * math.sin(3 * g);
-    final cosH = math.cos(90.833 * _rad) /
-            (math.cos(lat * _rad) * math.cos(decl)) -
-        math.tan(lat * _rad) * math.tan(decl);
+    final cosH =
+        math.cos(90.833 * _rad) / (math.cos(lat * _rad) * math.cos(decl)) -
+            math.tan(lat * _rad) * math.tan(decl);
     if (cosH < -1 || cosH > 1) return null;
     final ha = math.acos(cosH) / _rad;
     minutes = 720 - 4 * (lng + (rise ? ha : -ha)) - eqTime;
@@ -141,7 +141,8 @@ Planetenstunde? planetenstunde(DateTime now, double lat, double lng) {
   }
   final span = to.difference(from).inMilliseconds / 12;
   if (span <= 0) return null;
-  final idx = (local.difference(from).inMilliseconds / span).floor().clamp(0, 11);
+  final idx =
+      (local.difference(from).inMilliseconds / span).floor().clamp(0, 11);
   final ruler = tagesHerrscher(dayStart.weekday);
   final first = chaldaeisch.indexOf(ruler);
   final planet = chaldaeisch[(first + idx + (night ? 12 : 0)) % 7];

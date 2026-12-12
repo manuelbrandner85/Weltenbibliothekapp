@@ -67,7 +67,9 @@ String sonnenzeichen(DateTime d) {
   // Index of the sign that starts in month m (Jan: Wassermann = 10).
   final m = d.month - 1;
   final startsHere = (m + 10) % 12;
-  return d.day >= starts[m] ? _zeichen[startsHere] : _zeichen[(startsHere + 11) % 12];
+  return d.day >= starts[m]
+      ? _zeichen[startsHere]
+      : _zeichen[(startsHere + 11) % 12];
 }
 
 String _datum(DateTime d) =>
@@ -123,7 +125,8 @@ Map<String, dynamic> goetterKontext({
   }
   if (personal) {
     final day = spiritDayNumber(profil, now);
-    if (day != null) heute['persoenlicherTag'] = '$day, ${spiritDayTexts[day - 1]}';
+    if (day != null)
+      heute['persoenlicherTag'] = '$day, ${spiritDayTexts[day - 1]}';
   }
   if (heute.isNotEmpty) out['heute'] = heute;
   return out;

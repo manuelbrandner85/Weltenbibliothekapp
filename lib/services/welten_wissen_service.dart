@@ -197,9 +197,8 @@ class WortLinie {
       linie: _list(j['linie']).map(WortSchritt.fromJson).toList(),
       wasIstDas: w is Map ? _s(w['text']) : null,
       wasIstDasUrl: w is Map ? _s(w['url']) : null,
-      aeltester: a is Map
-          ? LinienPunkt.fromJson(Map<String, dynamic>.from(a))
-          : null,
+      aeltester:
+          a is Map ? LinienPunkt.fromJson(Map<String, dynamic>.from(a)) : null,
     );
   }
 }
@@ -549,7 +548,9 @@ class GoetterAntwort {
     return GoetterAntwort(
       antwort: _s(j['antwort']),
       typ: _s(j['typ']),
-      vorschlaege: [for (final v in (j['vorschlaege'] as List? ?? const [])) '$v'],
+      vorschlaege: [
+        for (final v in (j['vorschlaege'] as List? ?? const [])) '$v'
+      ],
       quelleName: q is Map ? _s(q['name']) : null,
       quelleUrl: q is Map ? _s(q['url']) : null,
     );
@@ -557,7 +558,8 @@ class GoetterAntwort {
 }
 
 class WeltenWissenService {
-  WeltenWissenService({http.Client? client}) : _client = client ?? http.Client();
+  WeltenWissenService({http.Client? client})
+      : _client = client ?? http.Client();
 
   final http.Client _client;
 
@@ -590,7 +592,8 @@ class WeltenWissenService {
       {int seconds = 40}) async {
     final http.Response res;
     try {
-      res = await _client.get(_uri(path, q)).timeout(Duration(seconds: seconds));
+      res =
+          await _client.get(_uri(path, q)).timeout(Duration(seconds: seconds));
     } catch (_) {
       throw const WissenNetError(
           'Keine Verbindung. Bitte prüf dein Internet und versuch es noch '

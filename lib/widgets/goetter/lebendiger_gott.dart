@@ -89,10 +89,8 @@ class GoetterVideos {
 /// [text]: one pulse per syllable, a short pause between words. Used when no
 /// real amplitude is available.
 double sprechRhythmus(String text, Duration t) {
-  final words = text
-      .split(RegExp(r'\s+'))
-      .where((w) => w.trim().isNotEmpty)
-      .toList();
+  final words =
+      text.split(RegExp(r'\s+')).where((w) => w.trim().isNotEmpty).toList();
   if (words.isEmpty) return 0;
   const syllableMs = 190.0;
   const gapMs = 90.0;
@@ -104,7 +102,8 @@ double sprechRhythmus(String text, Duration t) {
     final syl = math.max(
         1, RegExp(r'[aeiouyäöü]+', caseSensitive: false).allMatches(w).length);
     spans.add(syl * syllableMs);
-    total += syl * syllableMs + gapMs + (RegExp(r'[.,;:!?]$').hasMatch(w) ? 220 : 0);
+    total +=
+        syl * syllableMs + gapMs + (RegExp(r'[.,;:!?]$').hasMatch(w) ? 220 : 0);
   }
   ms %= total;
   for (var i = 0; i < words.length; i++) {
@@ -171,8 +170,8 @@ class _LebendigerGottState extends State<LebendigerGott>
   @override
   void initState() {
     super.initState();
-    _tick = AnimationController(
-        vsync: this, duration: const Duration(seconds: 6));
+    _tick =
+        AnimationController(vsync: this, duration: const Duration(seconds: 6));
     if (widget.zustand == GottZustand.sprechen) _speech.start();
     if (widget.videos) _loadManifest();
   }
@@ -326,7 +325,8 @@ class _LebendigerGottState extends State<LebendigerGott>
           )
         : AnimatedBuilder(
             animation: _tick,
-            builder: (_, child) => _frame(_energy(_tick.value), _tick.value, child!),
+            builder: (_, child) =>
+                _frame(_energy(_tick.value), _tick.value, child!),
             child: picture,
           );
     return Semantics(
@@ -392,8 +392,10 @@ class _GlowPainter extends CustomPainter {
       ..shader = RadialGradient(colors: [
         accent.withValues(alpha: 0.10 + 0.30 * energy),
         accent.withValues(alpha: 0.0),
-      ], stops: const [0.55, 1.0])
-          .createShader(Rect.fromCircle(center: c, radius: r));
+      ], stops: const [
+        0.55,
+        1.0
+      ]).createShader(Rect.fromCircle(center: c, radius: r));
     canvas.drawCircle(c, r, glow);
 
     final rim = Paint()
@@ -418,9 +420,11 @@ class _GlowPainter extends CustomPainter {
     for (var i = 0; i < 7; i++) {
       final seed = i * 0.6180339;
       final p = (t + seed) % 1.0;
-      final angle = (seed * 2 * math.pi) + math.sin((t + seed) * 2 * math.pi) * 0.3;
+      final angle =
+          (seed * 2 * math.pi) + math.sin((t + seed) * 2 * math.pi) * 0.3;
       final dist = r * (0.62 + 0.3 * p);
-      final pos = c + Offset(math.cos(angle) * dist, math.sin(angle) * dist - p * r * 0.25);
+      final pos = c +
+          Offset(math.cos(angle) * dist, math.sin(angle) * dist - p * r * 0.25);
       final fade = math.sin(p * math.pi);
       dot.color = accent.withValues(alpha: 0.5 * fade * (0.5 + energy / 2));
       canvas.drawCircle(pos, 1.2 + 1.3 * fade, dot);

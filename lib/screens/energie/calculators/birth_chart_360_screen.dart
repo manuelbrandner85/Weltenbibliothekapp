@@ -323,8 +323,8 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                     schritte: [
                       RechenSchritt('Sonnenzeichen',
                           tierkreisName(_chart!.planets['sun']!.longitude),
-                          rechnung: tierkreisWeg(
-                              _chart!.planets['sun']!.longitude)),
+                          rechnung:
+                              tierkreisWeg(_chart!.planets['sun']!.longitude)),
                       if (_hasTime)
                         RechenSchritt('Mondzeichen',
                             tierkreisName(_chart!.planets['moon']!.longitude),

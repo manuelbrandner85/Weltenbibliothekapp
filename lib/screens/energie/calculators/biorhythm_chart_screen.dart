@@ -265,20 +265,20 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
         ],
       ),
       SpiritForYou(
-      meaning: !strong
-          ? 'Heute ist keine deiner drei Hauptwellen stark. Ein guter Tag für '
-              'kleine Schritte.'
-          : waves.last.value <= -0.2
-              ? 'Am meisten Kraft hat heute dein Bereich ${top.key}. Der '
-                  'Bereich ${waves.last.key} braucht eher Ruhe.'
-              : 'Am meisten Kraft hat heute dein Bereich ${top.key}. Die '
-                  'anderen Hauptwellen bremsen dich nicht.',
-      today: strong
-          ? steps[top.key]!
-          : 'Leg jetzt eine Pause für heute fest: zehn Minuten ohne Handy.',
-      question: 'Passt das zu dem, wie du dich heute fühlst?',
-      source: 'Biorhythmus',
-    ),
+        meaning: !strong
+            ? 'Heute ist keine deiner drei Hauptwellen stark. Ein guter Tag für '
+                'kleine Schritte.'
+            : waves.last.value <= -0.2
+                ? 'Am meisten Kraft hat heute dein Bereich ${top.key}. Der '
+                    'Bereich ${waves.last.key} braucht eher Ruhe.'
+                : 'Am meisten Kraft hat heute dein Bereich ${top.key}. Die '
+                    'anderen Hauptwellen bremsen dich nicht.',
+        today: strong
+            ? steps[top.key]!
+            : 'Leg jetzt eine Pause für heute fest: zehn Minuten ohne Handy.',
+        question: 'Passt das zu dem, wie du dich heute fühlst?',
+        source: 'Biorhythmus',
+      ),
     ]);
   }
 

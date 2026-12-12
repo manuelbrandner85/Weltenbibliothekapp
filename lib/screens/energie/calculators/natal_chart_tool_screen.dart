@@ -523,8 +523,8 @@ class _NewChartTabState extends State<_NewChartTab> {
                     rechnung:
                         tierkreisWeg(_result!.planets['moon']!.longitude)),
               if (_result!.ascendant != null)
-                RechenSchritt('Aszendent',
-                    tierkreisName(_result!.ascendant!.longitude),
+                RechenSchritt(
+                    'Aszendent', tierkreisName(_result!.ascendant!.longitude),
                     rechnung: 'Der Punkt des Tierkreises, der zur '
                         'Geburtszeit am Geburtsort im Osten aufging. '
                         '${tierkreisWeg(_result!.ascendant!.longitude)}'),

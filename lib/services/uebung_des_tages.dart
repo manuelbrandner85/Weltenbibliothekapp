@@ -99,8 +99,7 @@ const _mondSchritt = {
       'Zunehmender Mond: Mach danach einen kleinen nächsten Schritt.',
   MondGruppe.voll: 'Vollmond: Schau danach zurück, was sich seit dem Neumond '
       'getan hat.',
-  MondGruppe.abnehmend:
-      'Abnehmender Mond: Lass danach eine Sache bewusst los.',
+  MondGruppe.abnehmend: 'Abnehmender Mond: Lass danach eine Sache bewusst los.',
 };
 
 class TagesUebung {

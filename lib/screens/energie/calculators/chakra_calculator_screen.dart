@@ -338,8 +338,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                       'jedes Chakra 0 bis 100 Punkte. Am wenigsten hat '
                       '${scan.help.name} mit ${scan.scores[scan.weakest]} '
                       'Punkten.'),
-              RechenSchritt('Am stärksten',
-                  ChakraHelp(scan.strongest).name,
+              RechenSchritt('Am stärksten', ChakraHelp(scan.strongest).name,
                   rechnung: '${scan.scores[scan.strongest]} Punkte.'),
             ],
           ),

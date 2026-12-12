@@ -63,7 +63,7 @@ class _DeineMusterScreenState extends State<DeineMusterScreen> {
       if (mounted) {
         setState(() => _error =
             'Deine Muster konnten nicht gelesen werden. Bitte öffne die Seite '
-            'noch einmal.');
+                'noch einmal.');
       }
     }
   }
@@ -164,7 +164,10 @@ class _DeineMusterScreenState extends State<DeineMusterScreen> {
                 const SizedBox(height: 6),
                 Text(
                   '${t.anzahl}-mal in ${t.tools.length} Werkzeugen: '
-                  '${[for (final e in t.eintraege) '${e.tool} (${e.label} ${e.wert})'].join(', ')}.',
+                  '${[
+                    for (final e in t.eintraege)
+                      '${e.tool} (${e.label} ${e.wert})'
+                  ].join(', ')}.',
                   style: _soft,
                 ),
               ],
