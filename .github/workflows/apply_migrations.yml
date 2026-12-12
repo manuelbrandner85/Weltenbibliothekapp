@@ -520,6 +520,24 @@ jobs:
           run_sql "v149 Werke der Geheimen Bibliothek" \
             supabase/migrations/20261208_v149_library_books.sql
 
+          run_sql "v150 Werkstatt" \
+            supabase/migrations/20261212_v150_werkstatt.sql
+
+          run_sql "v151 Live-Raeume: Sperren, Stummschaltung, Beitritte" \
+            supabase/migrations/20261212_v151_live_room_bans.sql
+
+          run_sql "v152 Schema-Korrekturen" \
+            supabase/migrations/20261212_v152_bugfix_schema.sql
+
+          run_sql "v153 Gedaechtnis der Bibliothek" \
+            supabase/migrations/20261212_v153_wissen_gedaechtnis.sql
+
+          run_sql "v154 Recherche-Wache" \
+            supabase/migrations/20261212_v154_research_watch.sql
+
+          run_sql "v155 Vorhang Quellen und Muster" \
+            supabase/migrations/20261212_v155_vorhang_quelle_muster.sql
+
           echo ""
           if [ "$MIGRATION_FAILED" = "1" ]; then
             echo "⚠️  Einige frühe Migrationen schlugen fehl (siehe Warnungen oben)."
