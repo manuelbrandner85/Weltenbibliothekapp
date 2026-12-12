@@ -1903,8 +1903,10 @@ class _GenderCardState extends State<_GenderCard> {
               Expanded(
                 child: Text(
                   'Ohne Profilbild zeigt der Livestream eine Steinfigur, '
-                  'passend zu deiner Wahl. Die anderen sehen nur die Figur, '
-                  'deine Angabe bleibt auf diesem Handy.',
+                  'passend zu deiner Wahl. Die anderen sehen die Figur und '
+                  'damit, ob sie männlich, weiblich oder divers ist. '
+                  'Gespeichert wird die Angabe nur auf diesem Handy. Bei '
+                  '„Keine Angabe“ sehen alle eine neutrale Figur.',
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.7),
                       fontSize: 14,
