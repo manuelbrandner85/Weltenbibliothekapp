@@ -23,8 +23,10 @@ void main() {
   });
 
   test('player pages open only exact hosts', () {
-    expect(ytPlayerMayOpen('https://www.youtube.com/watch?v=dQw4w9WgXcQ'), isTrue);
-    expect(ytPlayerMayOpen('https://m.youtube.com/watch?v=dQw4w9WgXcQ'), isTrue);
+    expect(
+        ytPlayerMayOpen('https://www.youtube.com/watch?v=dQw4w9WgXcQ'), isTrue);
+    expect(
+        ytPlayerMayOpen('https://m.youtube.com/watch?v=dQw4w9WgXcQ'), isTrue);
     expect(ytPlayerMayOpen('$ytEmbedOrigin/x'), isTrue);
     expect(ytPlayerMayOpen('about:blank'), isTrue);
     expect(ytPlayerMayOpen('${ytEmbedOrigin}.evil.example/x'), isFalse);
