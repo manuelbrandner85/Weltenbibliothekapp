@@ -125,8 +125,8 @@ class SpurResult {
       sources: j['sources'] is List
           ? (j['sources'] as List)
               .whereType<Map<String, dynamic>>()
-              .map((s) => SpurSourceState('${s['name'] ?? ''}',
-                  s['ok'] == true, (s['count'] as num?)?.toInt() ?? 0))
+              .map((s) => SpurSourceState('${s['name'] ?? ''}', s['ok'] == true,
+                  (s['count'] as num?)?.toInt() ?? 0))
               .toList()
           : const [],
     );
@@ -208,10 +208,12 @@ class SpurensucheService {
     try {
       data = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
     } catch (_) {
-      throw const SpurNetError('Die Antwort war unlesbar. Bitte versuch es noch einmal.');
+      throw const SpurNetError(
+          'Die Antwort war unlesbar. Bitte versuch es noch einmal.');
     }
     if (res.statusCode != 200) {
-      throw SpurNetError('${data['error'] ?? 'Die Spurensuche ist gerade nicht erreichbar.'}');
+      throw SpurNetError(
+          '${data['error'] ?? 'Die Spurensuche ist gerade nicht erreichbar.'}');
     }
     if (data['unavailable'] == true) {
       throw const SpurNetError(

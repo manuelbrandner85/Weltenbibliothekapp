@@ -17,8 +17,13 @@ void main() {
 
   test('a span shows its end', () {
     final e = SpurEvent.fromJson({
-      'id': '1', 'date': '2007-11-21', 'end': '2009-10-28', 'kind': 'amt',
-      'title': 'Minister', 'detail': '', 'source': {'name': 'x', 'url': 'u'},
+      'id': '1',
+      'date': '2007-11-21',
+      'end': '2009-10-28',
+      'kind': 'amt',
+      'title': 'Minister',
+      'detail': '',
+      'source': {'name': 'x', 'url': 'u'},
     });
     expect(spurSpan(e), '21. Nov. 2007 – 28. Okt. 2009');
     expect(e.kind, SpurKind.amt);
@@ -66,14 +71,16 @@ void main() {
         expect(req.url.path, '/api/spurensuche');
         expect(req.url.queryParameters['topic'], 'ab');
         return http.Response(
-            jsonEncode({'error': 'Bitte einen Namen mit mindestens drei Zeichen eingeben.'}),
+            jsonEncode({
+              'error': 'Bitte einen Namen mit mindestens drei Zeichen eingeben.'
+            }),
             400);
       }),
     );
     await expectLater(
       svc.load(' ab '),
-      throwsA(isA<SpurNetError>().having(
-          (e) => e.message, 'message', contains('drei Zeichen'))),
+      throwsA(isA<SpurNetError>()
+          .having((e) => e.message, 'message', contains('drei Zeichen'))),
     );
   });
 
@@ -87,8 +94,8 @@ void main() {
 
   test('a good answer is read', () async {
     final svc = SpurensucheService(
-      client: MockClient((_) async => http.Response.bytes(
-          utf8.encode(spurFixtureJson), 200)),
+      client: MockClient(
+          (_) async => http.Response.bytes(utf8.encode(spurFixtureJson), 200)),
     );
     final r = await svc.load('Olaf Scholz');
     expect(r.events.length, greaterThan(10));

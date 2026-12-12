@@ -72,7 +72,8 @@ class _SpurensucheScreenState extends State<SpurensucheScreen> {
     if (name != null) _input.text = name;
     FocusScope.of(context).unfocus();
     if (q.length < 3) {
-      setState(() => _message = 'Bitte gib einen Namen mit mindestens drei Zeichen ein.');
+      setState(() =>
+          _message = 'Bitte gib einen Namen mit mindestens drei Zeichen ein.');
       return;
     }
     setState(() {
@@ -184,7 +185,8 @@ class _SpurensucheScreenState extends State<SpurensucheScreen> {
         if (_message != null) ...[
           const SizedBox(height: 12),
           Text(_message!,
-              style: const TextStyle(color: Colors.white70, fontSize: 15, height: 1.4)),
+              style: const TextStyle(
+                  color: Colors.white70, fontSize: 15, height: 1.4)),
         ],
         if (r != null && !r.isEmpty) ..._resultView(r),
       ],
@@ -219,7 +221,8 @@ class _SpurensucheScreenState extends State<SpurensucheScreen> {
                 _FilterChip(
                   label: '${spurKindLabel[k]} ${counts[k]}',
                   selected: _filter == k,
-                  onTap: () => setState(() => _filter = _filter == k ? null : k),
+                  onTap: () =>
+                      setState(() => _filter = _filter == k ? null : k),
                 ),
           ],
         ),
@@ -286,7 +289,8 @@ class _SpurensucheScreenState extends State<SpurensucheScreen> {
           child: TextButton(
             onPressed: () => setState(() => _openYears.add(year)),
             style: TextButton.styleFrom(foregroundColor: _gold),
-            child: Text('${events.length - _yearFold} weitere aus $year zeigen'),
+            child:
+                Text('${events.length - _yearFold} weitere aus $year zeigen'),
           ),
         ),
     ];
@@ -348,7 +352,8 @@ class _EntityCard extends StatelessWidget {
                 const Text(
                   'Prüf, ob das die gemeinte Person oder Firma ist. '
                   'Gleicher Name heißt nicht gleiche Person.',
-                  style: TextStyle(color: Colors.white54, fontSize: 12.5, height: 1.4),
+                  style: TextStyle(
+                      color: Colors.white54, fontSize: 12.5, height: 1.4),
                 ),
                 if (entity.imagePage != null)
                   TextButton(
@@ -427,8 +432,7 @@ class _TimelineRow extends StatelessWidget {
                   child: Icon(_kindIcon[event.kind],
                       size: 28, semanticLabel: spurKindLabel[event.kind]),
                 ),
-                if (!last)
-                  Expanded(child: Container(width: 2, color: _line)),
+                if (!last) Expanded(child: Container(width: 2, color: _line)),
               ],
             ),
           ),
