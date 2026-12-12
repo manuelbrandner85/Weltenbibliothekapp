@@ -355,7 +355,8 @@ class Titelblatt extends StatelessWidget {
   Widget build(BuildContext context) {
     final b = masse.breite;
     final tinte = farben.tinte;
-    Widget zeile(String t, double g, {bool kursiv = false, bool fett = false}) =>
+    Widget zeile(String t, double g,
+            {bool kursiv = false, bool fett = false}) =>
         PlainText(
           t,
           textAlign: TextAlign.center,

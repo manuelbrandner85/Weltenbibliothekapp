@@ -431,8 +431,7 @@ class _SuchSeiteState extends State<SuchSeite> {
   }
 
   Widget _zeile(Fundstelle s, Lesefarben f) {
-    final titel =
-        widget.inhalt.kapitel[s.kapitel].titel.replaceAll('\n', ' ');
+    final titel = widget.inhalt.kapitel[s.kapitel].titel.replaceAll('\n', ' ');
     final prozent = (widget.inhalt.anteil(s.kapitel, s.start) * 100).round();
     return MergeSemantics(
       child: Semantics(
@@ -661,9 +660,8 @@ class _AnsichtBlattState extends State<AnsichtBlatt> {
       Semantics(
         label: name,
         child: OutlinedButton(
-          onPressed: an
-              ? () => _setze(_e.copyWith(stufe: _e.stufe + schritt))
-              : null,
+          onPressed:
+              an ? () => _setze(_e.copyWith(stufe: _e.stufe + schritt)) : null,
           style: OutlinedButton.styleFrom(
             fixedSize: const Size(60, 48),
             padding: EdgeInsets.zero,

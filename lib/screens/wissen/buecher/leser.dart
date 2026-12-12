@@ -216,9 +216,7 @@ class _LeserState extends State<Leser> with SingleTickerProviderStateMixin {
     final ziel = _vorwaerts ? bewegt.$2 : bewegt.$1;
     final ende = _vorwaerts == durch ? 1.0 : 0.0;
     try {
-      await _wende
-          .animateTo(ende, curve: Curves.easeInOutCubic)
-          .orCancel;
+      await _wende.animateTo(ende, curve: Curves.easeInOutCubic).orCancel;
     } on TickerCanceled {
       return;
     }
@@ -445,9 +443,8 @@ class _LeserState extends State<Leser> with SingleTickerProviderStateMixin {
 
   Widget _offen(Size schirm, Lesefarben farben) {
     final masse = Seitenmasse(schirm, MediaQuery.paddingOf(context));
-    final groesse = MediaQuery.textScalerOf(context)
-        .scale(_look.groesse)
-        .clamp(14.0, 44.0);
+    final groesse =
+        MediaQuery.textScalerOf(context).scale(_look.groesse).clamp(14.0, 44.0);
     _richteEin(
       Satzspiegel(
         breite: masse.breite,
@@ -523,9 +520,8 @@ class _LeserState extends State<Leser> with SingleTickerProviderStateMixin {
       kolumnentitel: titel.isEmpty ? _buch.ruecken : titel,
       prozent: (_anteil(o) * 100).round(),
       lesezeichen: _markenAuf(o).isNotEmpty,
-      treffer: treffer == null || treffer.$1 != k
-          ? null
-          : (treffer.$2, treffer.$3),
+      treffer:
+          treffer == null || treffer.$1 != k ? null : (treffer.$2, treffer.$3),
     );
   }
 
@@ -564,8 +560,7 @@ class _LeserState extends State<Leser> with SingleTickerProviderStateMixin {
                     markiert
                         ? Icons.bookmark_added_rounded
                         : Icons.bookmark_border_rounded,
-                    color:
-                        markiert ? const Color(0xFFE3C477) : Colors.white,
+                    color: markiert ? const Color(0xFFE3C477) : Colors.white,
                   ),
                 ),
             ],

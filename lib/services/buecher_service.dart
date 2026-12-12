@@ -96,7 +96,9 @@ class BuchInhalt {
     for (var i = kapitel.length - 1; i >= 0; i--) {
       if (kapitel[i].start <= ziel) {
         return BuchStelle(
-            i, math.min(ziel - kapitel[i].start, math.max(0, kapitel[i].zeichen - 1)));
+            i,
+            math.min(
+                ziel - kapitel[i].start, math.max(0, kapitel[i].zeichen - 1)));
       }
     }
     return const BuchStelle(0, 0);

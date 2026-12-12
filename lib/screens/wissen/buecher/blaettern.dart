@@ -68,8 +68,7 @@ class Falz {
     final a = fuss + _laengs * _weit;
     final b = fuss - _laengs * _weit;
     final raus = quer * (_weit * richtung);
-    return Path()
-      ..addPolygon([a, b, b + raus, a + raus], true);
+    return Path()..addPolygon([a, b, b + raus, a + raus], true);
   }
 
   /// What still lies flat.

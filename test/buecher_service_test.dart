@@ -65,8 +65,8 @@ void main() {
   tearDown(() => ordner.deleteSync(recursive: true));
 
   test('loads a book once and reads it without internet afterwards', () async {
-    final erst = await dienst(() async => http.Response.bytes(_buch, 200))
-        .laden(_id);
+    final erst =
+        await dienst(() async => http.Response.bytes(_buch, 200)).laden(_id);
     expect(erst.kapitel, hasLength(2));
     expect(datei().existsSync(), isTrue);
     expect(datei('$_id.json.teil').existsSync(), isFalse);
@@ -88,8 +88,7 @@ void main() {
           200,
           headers: {'content-type': 'text/html'},
         ));
-    await expectLater(
-        d.laden(_id), throwsA(same(BuchFehler.nochNichtDa)));
+    await expectLater(d.laden(_id), throwsA(same(BuchFehler.nochNichtDa)));
     expect(datei().existsSync(), isFalse);
     // The same goes for pictures.
     expect(await d.bild('einband/$_id.webp'), isNull);
@@ -99,8 +98,7 @@ void main() {
   test('JSON that is no book is refused as well', () async {
     for (final t in ['{"fehler":1}', '{"chapters":[]}', '{"chapters":']) {
       final d = dienst(() async => http.Response(t, 200));
-      await expectLater(
-          d.laden(_id), throwsA(same(BuchFehler.nochNichtDa)));
+      await expectLater(d.laden(_id), throwsA(same(BuchFehler.nochNichtDa)));
       expect(datei().existsSync(), isFalse);
     }
   });

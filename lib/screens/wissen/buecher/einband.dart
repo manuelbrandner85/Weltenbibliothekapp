@@ -454,8 +454,7 @@ class Buchruecken extends StatelessWidget {
             BuchBild(
               'ruecken/${buch.id}.webp',
               pixel: 160,
-              ersatz:
-                  CustomPaint(painter: _Gewebe(buch.grund, buch.praegung)),
+              ersatz: CustomPaint(painter: _Gewebe(buch.grund, buch.praegung)),
             ),
             // Rounded towards both joints, light from above left.
             const DecoratedBox(

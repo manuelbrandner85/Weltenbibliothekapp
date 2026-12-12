@@ -158,7 +158,8 @@ void main() {
     final funde = (await sucheImBuch(inhalt, 'WANDERER'))!;
     expect(funde, hasLength(48));
     final f = funde.last;
-    final ganz = inhalt.kapitel[f.kapitel].bloecke.map((b) => b.text).join('\n');
+    final ganz =
+        inhalt.kapitel[f.kapitel].bloecke.map((b) => b.text).join('\n');
     expect(ganz.substring(f.start, f.ende), 'Wanderer');
     expect(f.wort, 'Wanderer');
     expect(await sucheImBuch(inhalt, 'x'), isEmpty);

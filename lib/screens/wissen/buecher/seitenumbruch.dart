@@ -148,8 +148,10 @@ class Buchseite {
               if (satz._start[s.satz] case final int basis)
                 for (final b in s.satz.getBoxesForSelection(
                   TextSelection(
-                    baseOffset: math.max(0, math.max(von, p.zeile.start) - basis),
-                    extentOffset: math.max(0, math.min(bis, p.zeile.ende) - basis),
+                    baseOffset:
+                        math.max(0, math.max(von, p.zeile.start) - basis),
+                    extentOffset:
+                        math.max(0, math.min(bis, p.zeile.ende) - basis),
                   ),
                 ))
                   if ((b.top + b.bottom) / 2 > s.oben &&
@@ -506,9 +508,8 @@ class _Setzer {
     if (kanten.length < zeilen + 2) return false;
     final weiter = _anfaenge(neben, kanten, b.text.length - rest)[zeilen];
     // The line really has to start with this character.
-    final y = neben
-        .getOffsetForCaret(TextPosition(offset: weiter), Rect.zero)
-        .dy;
+    final y =
+        neben.getOffsetForCaret(TextPosition(offset: weiter), Rect.zero).dy;
     if (weiter <= 0 || y < kanten[zeilen] - 2) return false;
 
     satz._start[neben] = _zeichen + rest;

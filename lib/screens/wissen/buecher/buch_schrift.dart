@@ -35,7 +35,8 @@ abstract final class BuchSchrift {
     final stil = !_ladbar
         ? basis.copyWith(fontFamily: 'serif')
         : switch (art) {
-            BuchSchriftart.klassisch => GoogleFonts.ebGaramond(textStyle: basis),
+            BuchSchriftart.klassisch =>
+              GoogleFonts.ebGaramond(textStyle: basis),
             BuchSchriftart.gebrochen =>
               GoogleFonts.grenzeGotisch(textStyle: basis),
             BuchSchriftart.jugendstil => GoogleFonts.marcellus(

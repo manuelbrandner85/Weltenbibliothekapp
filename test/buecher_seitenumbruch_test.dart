@@ -103,9 +103,8 @@ void main() {
         const Satzspiegel(breite: 306, hoehe: 560, groesse: 16),
       );
       final h = k.bloecke.indexWhere((b) => b.art == 'h');
-      final ende = k.bloecke
-          .take(h + 1)
-          .fold<int>(0, (a, b) => a + b.text.length + 1);
+      final ende =
+          k.bloecke.take(h + 1).fold<int>(0, (a, b) => a + b.text.length + 1);
       expect(satz.seiten.map((s) => s.ende), isNot(contains(ende)));
     }
   });

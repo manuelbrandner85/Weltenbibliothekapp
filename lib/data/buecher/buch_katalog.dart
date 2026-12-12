@@ -81,9 +81,8 @@ class Buch {
   String? get band => _band.firstMatch(titel)?[1];
   String get titelOhneBand => titel.replaceFirst(_band, '');
 
-  String get quelle => gutenberg == null
-      ? 'Wikisource'
-      : 'Project Gutenberg, Nr. $gutenberg';
+  String get quelle =>
+      gutenberg == null ? 'Wikisource' : 'Project Gutenberg, Nr. $gutenberg';
 
   String get quelleUrl => gutenberg == null
       ? 'https://de.wikisource.org/wiki/$wikisource'
@@ -398,8 +397,7 @@ const List<Buch> buchKatalog = [
     gutenberg: 7204,
     zeichen: 392000,
     grund: Color(0xFF501B2B),
-    einordnung:
-        'In kurzen, scharfen Abschnitten prüft Nietzsche, woher unsere '
+    einordnung: 'In kurzen, scharfen Abschnitten prüft Nietzsche, woher unsere '
         'moralischen Urteile kommen und wem sie nützen. Das fordert heraus und '
         'ist oft absichtlich überspitzt. Seine Sätze über Frauen und seine '
         'Vorliebe für Rangordnungen liest man heute kritisch.',
@@ -456,8 +454,7 @@ const List<Buch> buchKatalog = [
     zeichen: 1024000,
     grund: Color(0xFFEF904D),
     praegung: Praegung.dunkelbraun,
-    einordnung:
-        'Die ersten fünfzig Lehrreden der mittleren Sammlung aus dem '
+    einordnung: 'Die ersten fünfzig Lehrreden der mittleren Sammlung aus dem '
         'Pali-Kanon. Neumann übersetzte sie als einer der Ersten direkt aus '
         'dem Pali ins Deutsche. Seine Sprache ist feierlich und wiederholt '
         'sich wie das Original. Neuere Übersetzungen sind im Detail genauer.',
