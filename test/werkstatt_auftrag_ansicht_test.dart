@@ -38,6 +38,9 @@ void main() {
   });
 
   testWidgets('plan approval sends the suggested answers', (tester) async {
+    tester.view.physicalSize = const Size(900, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     final api = FakeWerkstattApi();
     await tester.pumpWidget(_wrap(WerkstattAuftragAnsicht(
       request: werkstattBeispiel('awaiting_answers'),
@@ -50,8 +53,11 @@ void main() {
     expect(find.text('Neueste zuerst'), findsOneWidget);
     expect(find.text('Ja, klein und dezent'), findsOneWidget);
 
-    await tester.enterText(
-        find.widgetWithText(TextField, 'Ja, klein und dezent'), 'Nein');
+    final second = find.widgetWithText(TextField, 'Ja, klein und dezent');
+    await tester.ensureVisible(second);
+    await tester.pump();
+    await tester.enterText(second, 'Nein');
+    await tester.pump();
     await tester.scrollUntilVisible(find.text('Freigeben und bauen'), 200,
         scrollable: find.byType(Scrollable).first);
     await tester.tap(find.text('Freigeben und bauen'));

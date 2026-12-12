@@ -187,7 +187,7 @@ jobs:
       - shell: bash
         run: |
           flutter test test_shots > shots.txt 2>&1 && rc=0 || rc=$?
-          [ $rc = 0 ] || grep -E 'Error|Exception|rror:' shots.txt | head -n 8 | sed 's/^ */::error::/'
+          [ $rc = 0 ] || grep -iE 'error|exception|overflow|pending|expected|failed' shots.txt | head -n 14 | sed 's/^ */::error::/'
           exit $rc
       - name: Uebersicht der Hauptseiten (nur zum Ansehen)
         shell: bash
