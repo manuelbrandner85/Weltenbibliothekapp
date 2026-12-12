@@ -10,7 +10,7 @@
 //   GET  /api/welten/karten?name=         Karte: old maps of a place (Commons)
 //   GET  /api/welten/lehre-beispiele?titel=&kern=   Vorhang: real cases of a lesson
 //   GET  /api/welten/quelle-muster[?quelle=]        Vorhang: pressure per source
-//   POST /api/welten/quelle-muster        Vorhang: count one checked text
+//   POST /api/welten/quelle-muster        Vorhang: count one checked text (signed in, once per source)
 //   POST /api/goetter/chat                Energie: talk with a deity
 //
 // Proof levels everywhere: belegt, berichtet, umstritten, offen.
@@ -21,6 +21,7 @@ import { errorResponse, jsonResponse } from '../lib/http.js';
 import { fetchSource, stripHtml } from '../lib/research.js';
 import { translateToDe } from '../lib/translate.js';
 import { rateLimitKey } from '../../media.mjs';
+import { verifyAnonJwt } from '../lib/auth.js';
 import { readBounded, TECHNIQUES } from './vorhang_detector.js';
 
 const DAY = 86400;
@@ -895,29 +896,66 @@ async function allowed(env, request) {
 
 // ── 17 Detektor lernt Muster je Quelle ──────────────────────────────────
 
+/// Name as shown: the same characters the key keeps, case preserved.
+export function cleanSourceName(name) {
+  return String(name || '').normalize('NFKC').replace(/[^\p{L}\p{N} .&-]/gu, '').replace(/\s+/g, ' ').trim();
+}
+
 /// "  Die ZEIT  " -> "die zeit"; null if unusable.
 export function sourceKey(name) {
-  const k = String(name || '').toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N} .&-]/gu, '').replace(/\s+/g, ' ').trim();
+  const k = cleanSourceName(name).toLowerCase();
   return k.length >= 2 && k.length <= 60 ? k : null;
 }
 
 export const QUELLE_ARTEN = ['partei', 'marke', 'sender', 'zeitung', 'person', 'sonstiges'];
-// Below this many texts a source is not shown: one text says little and
-// would point at whoever sent it.
+
+// Media and parties that may be shown without review. Key -> [name, kind].
+// Everything else (and every person) waits for an admin.
+export const FESTE_QUELLEN = Object.fromEntries([
+  ['ARD', 'sender'], ['Das Erste', 'sender'], ['ZDF', 'sender'], ['tagesschau', 'sender'], ['heute journal', 'sender'],
+  ['Deutschlandfunk', 'sender'], ['BR', 'sender'], ['WDR', 'sender'], ['NDR', 'sender'], ['MDR', 'sender'], ['SWR', 'sender'],
+  ['HR', 'sender'], ['RBB', 'sender'], ['Radio Bremen', 'sender'], ['SR', 'sender'], ['Deutsche Welle', 'sender'], ['arte', 'sender'], ['3sat', 'sender'], ['phoenix', 'sender'],
+  ['RTL', 'sender'], ['ntv', 'sender'], ['n-tv', 'sender'], ['Sat.1', 'sender'], ['ProSieben', 'sender'], ['Welt TV', 'sender'],
+  ['ORF', 'sender'], ['ServusTV', 'sender'], ['SRF', 'sender'], ['BBC', 'sender'], ['CNN', 'sender'], ['Fox News', 'sender'], ['RT', 'sender'], ['Al Jazeera', 'sender'],
+  ['Der Spiegel', 'zeitung'], ['Spiegel', 'zeitung'], ['Die Zeit', 'zeitung'], ['Zeit', 'zeitung'], ['FAZ', 'zeitung'], ['Frankfurter Allgemeine', 'zeitung'],
+  ['Süddeutsche Zeitung', 'zeitung'], ['SZ', 'zeitung'], ['Bild', 'zeitung'], ['Welt', 'zeitung'], ['Die Welt', 'zeitung'], ['Focus', 'zeitung'], ['Stern', 'zeitung'],
+  ['taz', 'zeitung'], ['Handelsblatt', 'zeitung'], ['t-online', 'zeitung'], ['Tagesspiegel', 'zeitung'], ['Berliner Zeitung', 'zeitung'], ['Cicero', 'zeitung'],
+  ['Junge Freiheit', 'zeitung'], ['Compact', 'zeitung'], ['NZZ', 'zeitung'], ['Der Standard', 'zeitung'], ['Die Presse', 'zeitung'], ['Kronen Zeitung', 'zeitung'],
+  ['Kurier', 'zeitung'], ['Heise', 'zeitung'], ['Bunte', 'zeitung'],
+  ['CDU', 'partei'], ['CSU', 'partei'], ['SPD', 'partei'], ['Grüne', 'partei'], ['Bündnis 90 Die Grünen', 'partei'], ['FDP', 'partei'], ['AfD', 'partei'],
+  ['Die Linke', 'partei'], ['BSW', 'partei'], ['Freie Wähler', 'partei'], ['ÖVP', 'partei'], ['SPÖ', 'partei'], ['FPÖ', 'partei'], ['NEOS', 'partei'],
+  ['SVP', 'partei'], ['SP Schweiz', 'partei'],
+].map(([name, art]) => [sourceKey(name), [cleanSourceName(name), art]]).filter(([k]) => k));
+
+/// Fixed-list entry for a typed name, or null.
+export function feste(name) {
+  const k = sourceKey(name);
+  const hit = k ? FESTE_QUELLEN[k] : null;
+  return hit ? { key: k, name: hit[0], art: hit[1] } : null;
+}
+
+// Below this many different contributors a source is not shown.
 export const MIN_TEXTE = 3;
 
 export function cleanTechniques(list) {
   return [...new Set((Array.isArray(list) ? list : []).map(String).filter((t) => t in TECHNIQUES))];
 }
 
-/// Supabase rows -> overview of one source.
-export function summarizeSource(rows) {
-  const texte = rows.find((r) => r.technik === '_texte')?.anzahl ?? 0;
-  const techniken = rows
-    .filter((r) => r.technik !== '_texte' && r.technik in TECHNIQUES)
-    .map((r) => ({ id: r.technik, name: TECHNIQUES[r.technik], anzahl: r.anzahl, anteil: texte ? Math.round((r.anzahl / texte) * 100) : 0 }))
+/// Rows of vorhang_quelle_techniken -> shares of the contributors.
+export function summarizeSource(texte, rows) {
+  const techniken = (rows || [])
+    .filter((r) => r.technik in TECHNIQUES)
+    .map((r) => ({ id: r.technik, name: TECHNIQUES[r.technik], anzahl: Number(r.anzahl), anteil: texte ? Math.round((Number(r.anzahl) / texte) * 100) : 0 }))
     .sort((a, b) => b.anzahl - a.anzahl);
   return { texte, techniken };
+}
+
+/// Keyed hash of reader and source: the same reader counts once per
+/// source, and nobody can tell from the table who it was.
+export async function contributionHash(secret, userId, key) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(`quelle-muster:${userId}:${key}`));
+  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 async function supa(env, path, init = {}) {
@@ -934,8 +972,41 @@ async function supa(env, path, init = {}) {
   return t ? JSON.parse(t) : null;
 }
 
+const MOD_PREFIX = 'quelle_muster:';
+
+/// Keys an admin released in the reports inbox (status resolved).
+async function released(env, keys) {
+  if (!keys.length) return new Set();
+  const list = keys.map((k) => `"${MOD_PREFIX}${k.replace(/"/g, '')}"`).join(',');
+  const rows = await supa(env, `user_reports?select=target_id&status=eq.resolved&target_id=in.(${enc(list)})`) || [];
+  return new Set(rows.map((r) => String(r.target_id).slice(MOD_PREFIX.length)));
+}
+
+/// A source that is not on the fixed list goes to the reports inbox once.
+async function askAdmin(env, key, name, art) {
+  const target = `${MOD_PREFIX}${key}`;
+  const have = await supa(env, `user_reports?select=id&target_id=eq.${enc(target)}&limit=1`) || [];
+  if (have.length) return;
+  await supa(env, 'user_reports', {
+    method: 'POST',
+    headers: { Prefer: 'return=minimal' },
+    body: JSON.stringify({
+      type: 'content', severity: 'low', status: 'open', target_id: target,
+      title: `Quellen-Muster prüfen: ${name}`,
+      body: `Drei Leserinnen oder Leser haben Texte der Quelle „${name}“ (${art}) im Manipulations-Detektor gezählt. Sie steht nicht auf der festen Liste und wird erst gezeigt, wenn du diese Meldung auf „erledigt“ setzt. Auf „verworfen“ bleibt sie unsichtbar. Personen nur freigeben, wenn sie öffentlich als Sprecher einer Organisation auftreten.`,
+      context: { quelle_key: key, art },
+    }),
+  });
+}
+
 async function handleQuelleMuster(request, env, url, method) {
   if (method === 'POST') {
+    const user = await verifyAnonJwt(request, env);
+    if (!user?.sub || user.is_anonymous === true) {
+      return errorResponse('Zum Mitzählen bitte anmelden. So zählt jede Person nur einmal je Quelle.', 401, 'LOGIN_REQUIRED');
+    }
+    const secret = env.QUELLE_MUSTER_SECRET || env.ADMIN_AUTH_SECRET;
+    if (!secret) return errorResponse('Die Auswertung ist gerade nicht erreichbar. Dein Ergebnis bleibt auf dem Handy.', 503);
     if (!(await allowed(env, request))) return errorResponse('Zu viele Meldungen in kurzer Zeit. Bitte warte eine Minute.', 429, 'RATE_LIMITED');
     let body;
     try {
@@ -944,31 +1015,43 @@ async function handleQuelleMuster(request, env, url, method) {
       return errorResponse('Ungültige Anfrage', 400);
     }
     const key = sourceKey(body?.quelle);
-    const art = QUELLE_ARTEN.includes(body?.art) ? body.art : 'sonstiges';
-    const tech = cleanTechniques(body?.techniken);
     if (!key) return errorResponse('Bitte gib die Quelle an, zum Beispiel den Namen einer Partei, Marke oder eines Senders.', 400);
+    const fix = feste(body.quelle);
+    const art = fix ? fix.art : (QUELLE_ARTEN.includes(body?.art) ? body.art : 'sonstiges');
+    const name = fix ? fix.name : clip(cleanSourceName(body.quelle), 60);
+    const frei = Boolean(fix) && art !== 'person';
+    let n;
     try {
-      await supa(env, 'rpc/vorhang_quelle_muster_zaehlen', {
+      n = await supa(env, 'rpc/vorhang_quelle_beitragen', {
         method: 'POST',
-        body: JSON.stringify({ p_quelle: key, p_name: clip(body.quelle, 60), p_art: art, p_techniken: tech }),
+        body: JSON.stringify({
+          p_quelle: key, p_name: name, p_art: art, p_frei: frei,
+          p_beitrag: await contributionHash(secret, String(user.sub), key),
+          p_techniken: cleanTechniques(body?.techniken),
+        }),
       });
     } catch (_) {
       return errorResponse('Die Auswertung ist gerade nicht erreichbar. Dein Ergebnis bleibt auf dem Handy.', 503);
     }
-    return jsonResponse({ ok: true });
+    if (n === -1) return jsonResponse({ ok: true, schonGezaehlt: true, quelle: name, frei });
+    if (!frei && n === MIN_TEXTE) await askAdmin(env, key, name, art).catch(() => {});
+    return jsonResponse({ ok: true, schonGezaehlt: false, quelle: name, frei });
   }
   const q = url.searchParams.get('quelle');
   try {
+    const list = await supa(env, 'rpc/vorhang_quelle_liste', { method: 'POST', body: JSON.stringify({ p_min: MIN_TEXTE }) }) || [];
+    const ok = await released(env, list.filter((r) => !r.frei).map((r) => r.quelle_key));
+    const shown = list.filter((r) => r.frei || ok.has(r.quelle_key));
     if (q) {
       const key = sourceKey(q);
       if (!key) return errorResponse('Quelle fehlt.', 400);
-      const rows = await supa(env, `vorhang_quelle_muster?select=quelle_name,art,technik,anzahl&quelle_key=eq.${enc(key)}`) || [];
-      const s = summarizeSource(rows);
-      if (s.texte < MIN_TEXTE) return jsonResponse({ quelle: q, genug: false, texte: s.texte, mindestens: MIN_TEXTE, techniken: [] });
-      return jsonResponse({ quelle: rows[0]?.quelle_name || q, art: rows[0]?.art || 'sonstiges', genug: true, ...s });
+      const row = shown.find((r) => r.quelle_key === key);
+      if (!row) return jsonResponse({ quelle: cleanSourceName(q), genug: false, texte: 0, mindestens: MIN_TEXTE, techniken: [] });
+      const rows = await supa(env, 'rpc/vorhang_quelle_techniken', { method: 'POST', body: JSON.stringify({ p_quelle: key }) }) || [];
+      const texte = Number(row.beitraege);
+      return jsonResponse({ quelle: row.quelle_name, art: row.art, genug: true, ...summarizeSource(texte, rows) });
     }
-    const rows = await supa(env, `vorhang_quelle_muster?select=quelle_key,quelle_name,art,anzahl&technik=eq._texte&anzahl=gte.${MIN_TEXTE}&order=anzahl.desc&limit=40`) || [];
-    return jsonResponse({ quellen: rows.map((r) => ({ quelle: r.quelle_name, art: r.art, texte: r.anzahl })), mindestens: MIN_TEXTE });
+    return jsonResponse({ quellen: shown.slice(0, 40).map((r) => ({ quelle: r.quelle_name, art: r.art, texte: Number(r.beitraege) })), mindestens: MIN_TEXTE });
   } catch (_) {
     return errorResponse('Die Auswertung ist gerade nicht erreichbar. Bitte versuch es später noch einmal.', 503);
   }

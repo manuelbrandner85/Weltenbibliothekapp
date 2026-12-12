@@ -518,6 +518,18 @@ class QuellenMuster {
       );
 }
 
+class QuelleGezaehlt {
+  const QuelleGezaehlt(
+      {required this.name, required this.schonGezaehlt, required this.frei});
+  final String name;
+
+  /// This reader had already counted for the source.
+  final bool schonGezaehlt;
+
+  /// On the fixed list of media and parties; others wait for an admin.
+  final bool frei;
+}
+
 class QuelleKurz {
   const QuelleKurz(this.quelle, this.art, this.texte);
   final String quelle;
@@ -602,13 +614,13 @@ class WeltenWissenService {
     return _decode(res);
   }
 
-  Future<Map<String, dynamic>> _post(
-      String path, Map<String, dynamic> body) async {
+  Future<Map<String, dynamic>> _post(String path, Map<String, dynamic> body,
+      {Map<String, String> headers = const {}}) async {
     final http.Response res;
     try {
       res = await _client
           .post(_uri(path),
-              headers: const {'Content-Type': 'application/json'},
+              headers: {'Content-Type': 'application/json', ...headers},
               body: jsonEncode(body))
           .timeout(const Duration(seconds: 45));
     } catch (_) {
@@ -676,10 +688,20 @@ class WeltenWissenService {
 
   /// Counts one checked text for [quelle]: only the name, its kind and the
   /// ids of the techniques leave the phone.
-  Future<void> quelleZaehlen(
-          String quelle, String art, List<String> techniken) =>
-      _post('/api/welten/quelle-muster',
-          {'quelle': quelle, 'art': art, 'techniken': techniken});
+  /// Counts a checked text for a source, once per signed-in reader.
+  /// [authHeaders] carries the reader's session token.
+  Future<QuelleGezaehlt> quelleZaehlen(
+      String quelle, String art, List<String> techniken,
+      {required Map<String, String> authHeaders}) async {
+    final j = await _post('/api/welten/quelle-muster',
+        {'quelle': quelle, 'art': art, 'techniken': techniken},
+        headers: authHeaders);
+    return QuelleGezaehlt(
+      name: _s(j['quelle']).isEmpty ? quelle : _s(j['quelle']),
+      schonGezaehlt: j['schonGezaehlt'] == true,
+      frei: j['frei'] == true,
+    );
+  }
 
   Future<GoetterAntwort> goetterChat(Map<String, dynamic> body) async =>
       GoetterAntwort.fromJson(await _post('/api/goetter/chat', body));

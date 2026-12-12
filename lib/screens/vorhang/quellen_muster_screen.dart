@@ -1,10 +1,13 @@
-// Vorhang: the detector learns patterns. Readers may count a checked text for
-// its source (a party, brand, channel …). Only the source name, its kind and
-// the techniques found are sent; no text, no account. A source shows up once
-// at least three texts were counted.
+// Vorhang: the detector learns patterns. Signed-in readers may count a
+// checked text for its source, once per source. Sent: the source name, its
+// kind, the techniques found and the session token to check the sign-in.
+// Stored: a keyed hash instead of the account, no text. A source shows up
+// with three different contributors, and only if it is a listed medium or
+// party or an admin released it.
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../services/upload_auth.dart';
 import '../../services/welten_wissen_service.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_panel.dart';
@@ -41,7 +44,7 @@ class _QuelleZaehlenKarteState extends State<QuelleZaehlenKarte> {
   final _name = TextEditingController();
   String _art = 'marke';
   bool _busy = false;
-  String? _done;
+  QuelleGezaehlt? _done;
   String? _error;
 
   @override
@@ -56,14 +59,22 @@ class _QuelleZaehlenKarteState extends State<QuelleZaehlenKarte> {
       setState(() => _error = 'Bitte gib an, von wem der Text stammt.');
       return;
     }
+    final auth = uploadAuthHeaders();
+    if (auth.isEmpty) {
+      setState(() => _error =
+          'Zum Mitzählen bitte anmelden. So zählt jede Person nur einmal je '
+          'Quelle.');
+      return;
+    }
     FocusScope.of(context).unfocus();
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
-      await _svc.quelleZaehlen(name, _art, widget.techniken);
-      if (mounted) setState(() => _done = name);
+      final r = await _svc.quelleZaehlen(name, _art, widget.techniken,
+          authHeaders: auth);
+      if (mounted) setState(() => _done = r);
     } on WissenNetError catch (e) {
       if (mounted) setState(() => _error = e.message);
     } finally {
@@ -87,16 +98,30 @@ class _QuelleZaehlenKarteState extends State<QuelleZaehlenKarte> {
           const SizedBox(height: 6),
           if (done != null) ...[
             Text(
-                'Danke. Der Text zählt jetzt für „$done“. Gezählt wurden nur '
-                'der Name, die Art und ${widget.techniken.length} '
-                '${widget.techniken.length == 1 ? 'Technik' : 'Techniken'}.',
+                done.schonGezaehlt
+                    ? 'Du hast für „${done.name}“ schon einmal gezählt. Jede '
+                        'Person zählt nur einmal je Quelle.'
+                    : 'Danke. Dein Beitrag zählt jetzt für „${done.name}“. '
+                        'Gespeichert sind nur die Quelle und '
+                        '${widget.techniken.length} '
+                        '${widget.techniken.length == 1 ? 'Technik' : 'Techniken'}, '
+                        'nicht der Text und nicht dein Konto.',
                 style: _text),
+            const SizedBox(height: 6),
+            Text(
+                done.frei
+                    ? 'Die Quelle erscheint, sobald drei verschiedene '
+                        'Personen gezählt haben.'
+                    : 'Diese Quelle steht nicht auf unserer Liste von Medien '
+                        'und Parteien. Ab drei Beiträgen prüft sie zuerst '
+                        'jemand aus dem Team, bevor sie öffentlich erscheint.',
+                style: _soft),
             const SizedBox(height: 8),
             OutlinedButton(
               onPressed: () => Navigator.push<void>(
                 context,
                 MaterialPageRoute(
-                    builder: (_) => QuellenMusterScreen(start: done)),
+                    builder: (_) => QuellenMusterScreen(start: done.name)),
               ),
               child: const Text('Muster dieser Quelle ansehen'),
             ),
@@ -104,8 +129,9 @@ class _QuelleZaehlenKarteState extends State<QuelleZaehlenKarte> {
             const Text(
               'Von wem stammt der Text? Wenn du ihn mitzählst, sieht man mit '
               'der Zeit, welche Druckmittel eine Quelle immer wieder nutzt. '
-              'Gesendet werden nur Name, Art und die gefundenen Techniken, '
-              'nicht der Text und nicht dein Name.',
+              'Dafür musst du angemeldet sein, jede Person zählt einmal je '
+              'Quelle. Gespeichert werden nur die Quelle und die gefundenen '
+              'Techniken, nicht der Text und nicht dein Konto.',
               style: _text,
             ),
             const SizedBox(height: 10),
@@ -238,8 +264,10 @@ class _QuellenMusterScreenState extends State<QuellenMusterScreen> {
       children: [
         const Text(
           'Welche Druckmittel nutzt eine Quelle immer wieder? Gezählt werden '
-          'Texte, die Leserinnen und Leser im Detektor geprüft und freiwillig '
-          'einer Quelle zugeordnet haben. Anonym und zusammengefasst.',
+          'Texte, die angemeldete Leserinnen und Leser im Detektor geprüft '
+          'und einer Quelle zugeordnet haben, jede Person einmal je Quelle. '
+          'Zu sehen sind Medien und Parteien ab drei Beiträgen, andere '
+          'Quellen erst nach Prüfung durch das Team.',
           style: _text,
         ),
         const SizedBox(height: 12),
@@ -268,7 +296,7 @@ class _QuellenMusterScreenState extends State<QuellenMusterScreen> {
         if (_listError != null) WissenFehler(_listError!, onRetry: _loadList),
         if (liste != null && liste.isEmpty)
           const Text(
-            'Noch hat keine Quelle drei gezählte Texte. Prüf einen Text im '
+            'Noch hat keine Quelle drei Beiträge. Prüf einen Text im '
             'Detektor und zähl ihn mit.',
             style: _text,
           ),
@@ -279,7 +307,7 @@ class _QuellenMusterScreenState extends State<QuellenMusterScreen> {
               title: Text(q.quelle,
                   style: const TextStyle(color: Colors.white, fontSize: 16)),
               subtitle: Text(
-                  '${quelleArten[q.art] ?? 'Sonstiges'} · ${q.texte} Texte',
+                  '${quelleArten[q.art] ?? 'Sonstiges'} · ${q.texte} Beiträge',
                   style: _soft),
               trailing: const Icon(Icons.chevron_right_rounded,
                   color: Colors.white54),
@@ -304,18 +332,16 @@ class _QuellenMusterScreenState extends State<QuellenMusterScreen> {
       return [
         const SizedBox(height: 12),
         Text(
-          m.texte == 0
-              ? 'Für „${m.quelle}“ wurde noch kein Text gezählt.'
-              : 'Für „${m.quelle}“ gibt es erst ${m.texte} gezählte '
-                  '${m.texte == 1 ? 'Text' : 'Texte'}. Ab ${m.mindestens} '
-                  'zeigen wir die Auswertung.',
+          'Für „${m.quelle}“ gibt es noch keine Auswertung. Sie erscheint '
+          'ab ${m.mindestens} Beiträgen verschiedener Personen, bei Quellen '
+          'außerhalb unserer Liste erst nach Prüfung.',
           style: _text,
         ),
       ];
     }
     return [
       WissenTitel(m.quelle),
-      Text('${quelleArten[m.art] ?? 'Sonstiges'} · ${m.texte} geprüfte Texte',
+      Text('${quelleArten[m.art] ?? 'Sonstiges'} · ${m.texte} Beiträge',
           style: _soft),
       const SizedBox(height: 12),
       if (m.techniken.isEmpty)
@@ -346,7 +372,7 @@ class _QuellenMusterScreenState extends State<QuellenMusterScreen> {
                 ),
               ),
               const SizedBox(height: 2),
-              Text('in ${t.anzahl} von ${m.texte} Texten', style: _soft),
+              Text('in ${t.anzahl} von ${m.texte} Beiträgen', style: _soft),
             ],
           ),
         ),

@@ -5,11 +5,8 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
-import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../config/api_config.dart';
 import '../../../data/deity_questions.dart';
 import '../../../data/voice_lines.dart';
 import '../../../services/goetter_kontext.dart';
@@ -748,11 +745,16 @@ class _ChatMsg {
   /// Where a factual answer comes from, if the server named it.
   final String? quelleName;
   final String? quelleUrl;
-  const _ChatMsg({
+
+  /// Written while profile values went along. Without consent such
+  /// messages are not sent back as history. Unknown counts as yes.
+  bool mitProfil;
+  _ChatMsg({
     required this.role,
     required this.content,
     this.quelleName,
     this.quelleUrl,
+    this.mitProfil = false,
   });
 }
 
@@ -832,8 +834,10 @@ class _GodChatViewState extends State<_GodChatView> {
         content: const Text(
             'Dann gehen mit deiner Nachricht an die KI bei Cloudflare: dein '
             'Sternzeichen, deine Lebenszahl, deine letzten Ergebnisse aus den '
-            'Spirit-Werkzeugen, dein persönlicher Tag und deine früheren '
-            'Anliegen bei dieser Gottheit. Nicht gesendet werden dein Name, '
+            'Spirit-Werkzeugen, dein persönlicher Tag, deine früheren '
+            'Anliegen bei dieser Gottheit und der letzte Gesprächsverlauf '
+            'mit ihr. Ohne Einwilligung geht nur Verlauf mit, der ohne Profil '
+            'entstand. Nicht gesendet werden dein Name, '
             'dein Geburtsort und dein volles Geburtsdatum. Gespeichert wird '
             'dort nichts. Du kannst das jederzeit oben über das Regler-Symbol '
             'abschalten.',
@@ -882,7 +886,8 @@ class _GodChatViewState extends State<_GodChatView> {
               const SizedBox(height: 8),
               const Text(
                 'An: Sternzeichen, Lebenszahl, letzte Ergebnisse, '
-                'persönlicher Tag und frühere Anliegen gehen mit, damit die '
+                'persönlicher Tag, frühere Anliegen und der letzte '
+                'Gesprächsverlauf gehen mit, damit die '
                 'Antwort zu dir passt. Aus: Die Gottheit kennt nur deine '
                 'Nachricht und den heutigen Mond. Name, Geburtsort und volles '
                 'Geburtsdatum gehen nie mit.',
@@ -928,6 +933,7 @@ class _GodChatViewState extends State<_GodChatView> {
           content: '${m['content']}',
           quelleName: m['quelleName'] as String?,
           quelleUrl: m['quelleUrl'] as String?,
+          mitProfil: m['mitProfil'] != false,
         ));
       }
     } catch (_) {
@@ -951,6 +957,7 @@ class _GodChatViewState extends State<_GodChatView> {
               'content': m.content,
               if (m.quelleName != null) 'quelleName': m.quelleName,
               if (m.quelleUrl != null) 'quelleUrl': m.quelleUrl,
+              'mitProfil': m.mitProfil,
             },
         ]));
   }
@@ -1007,7 +1014,9 @@ class _GodChatViewState extends State<_GodChatView> {
     await _store();
     _offers = const [];
 
-    if (!await _askGods(text, before)) await _askMentor(text, before);
+    // No other provider as a fallback: if this fails, the list offers to
+    // send the message again.
+    await _askGods(text, before);
     if (!mounted) return;
     setState(() => _loading = false);
     _scrollToBottom();
@@ -1029,7 +1038,7 @@ class _GodChatViewState extends State<_GodChatView> {
   }
 
   /// Asks the deity through /api/goetter/chat with the reader's context.
-  /// False if that route is not reachable; the old way is tried then.
+  /// False if it failed; the message then stays unanswered.
   Future<bool> _askGods(String text, List<_ChatMsg> before) async {
     final name = widget.god.name;
     final art = frageArt(text);
@@ -1060,14 +1069,14 @@ class _GodChatViewState extends State<_GodChatView> {
         'nachricht': text,
         'persona': _persona(),
         'wikipedia': gottWikipedia[name] ?? name,
-        'verlauf': [
-          for (final m
-              in before.skip(before.length > 12 ? before.length - 12 : 0))
-            {'role': m.role, 'content': m.content},
-        ],
+        'verlauf': _verlauf(before, art: art, consent: consent),
         'kontext': kontext,
       });
       if (r.antwort.isEmpty) return false;
+      final personal = kontext.containsKey('profil') ||
+          kontext.containsKey('berechnungen') ||
+          kontext.containsKey('anliegen');
+      if (personal && _messages.isNotEmpty) _messages.last.mitProfil = true;
       if (consent && (art == 'persoenlich' || art == 'uebung')) {
         await GoetterGedaechtnis.merken(name, text);
       }
@@ -1076,6 +1085,7 @@ class _GodChatViewState extends State<_GodChatView> {
         content: r.antwort,
         quelleName: r.quelleName,
         quelleUrl: r.quelleUrl,
+        mitProfil: personal,
       ));
       _offers = r.vorschlaege;
       await _store();
@@ -1085,46 +1095,19 @@ class _GodChatViewState extends State<_GodChatView> {
     }
   }
 
-  /// The former way through the mentor route, without personal context.
-  Future<void> _askMentor(String text, List<_ChatMsg> before) async {
-    try {
-      final token =
-          Supabase.instance.client.auth.currentSession?.accessToken ?? '';
-      final userId = Supabase.instance.client.auth.currentUser?.id ?? '';
-      final res = await http
-          .post(
-            Uri.parse('${ApiConfig.workerUrl}/api/mentor/chat'),
-            headers: {
-              'Content-Type': 'application/json',
-              if (token.isNotEmpty) 'Authorization': 'Bearer $token',
-            },
-            body: jsonEncode({
-              'personality': 'heiler',
-              'message': text,
-              'conversationHistory': before
-                  .map((m) => {'role': m.role, 'content': m.content})
-                  .toList(),
-              'world': 'energie',
-              'userId': userId,
-              'systemPrompt': widget.god.systemPrompt,
-              'mentorDisplayName': widget.god.name,
-              'mentorAvatarEmoji': widget.god.emoji,
-            }),
-          )
-          .timeout(const Duration(seconds: 30));
-      if (res.statusCode == 200) {
-        final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final reply =
-            '${data['response'] ?? data['message'] ?? data['reply'] ?? ''}'
-                .trim();
-        if (reply.isNotEmpty) {
-          _messages.add(_ChatMsg(role: 'assistant', content: reply));
-          await _store();
-        }
-      }
-    } catch (_) {
-      // The message stays unanswered; the list then offers to send it again.
-    }
+  /// Earlier messages to send along: none in a crisis, and without
+  /// consent only those written without profile values.
+  static List<Map<String, String>> _verlauf(List<_ChatMsg> before,
+      {required String art, required bool consent}) {
+    if (art == 'krise') return const [];
+    final ok = [
+      for (final m in before)
+        if (consent || !m.mitProfil) m,
+    ];
+    return [
+      for (final m in ok.skip(ok.length > 12 ? ok.length - 12 : 0))
+        {'role': m.role, 'content': m.content},
+    ];
   }
 
   void _scrollToBottom() {

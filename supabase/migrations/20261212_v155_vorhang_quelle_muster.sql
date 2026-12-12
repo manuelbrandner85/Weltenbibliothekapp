@@ -1,60 +1,111 @@
 -- v155: Vorhang - Detektor lernt Muster je Quelle.
--- Anonymous and aggregated: per source only counters per technique and the
--- number of checked texts. No text, no user id, no IP is stored.
--- Written only by the worker (service role) through the function below.
+-- Signed-in readers may count a checked text for a source, once per source.
+-- Stored per contribution: the source key, a keyed hash of reader and
+-- source (made in the worker, not reversible without its secret) and the
+-- technique ids. No text, no user id, no IP.
+-- A source is shown only with at least three different contributors, and
+-- only if it is on the worker's fixed list of media and parties or an admin
+-- released it. Everything here is read and written by the worker with the
+-- service role only.
 
-CREATE TABLE IF NOT EXISTS public.vorhang_quelle_muster (
-  quelle_key  text        NOT NULL,
+CREATE TABLE IF NOT EXISTS public.vorhang_quelle (
+  quelle_key  text        PRIMARY KEY,
   quelle_name text        NOT NULL,
   art         text        NOT NULL DEFAULT 'sonstiges',
-  technik     text        NOT NULL,
-  anzahl      integer     NOT NULL DEFAULT 0,
-  updated_at  timestamptz NOT NULL DEFAULT now(),
-  PRIMARY KEY (quelle_key, technik)
+  -- On the fixed list: may be shown without review.
+  frei        boolean     NOT NULL DEFAULT false,
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  CHECK (length(quelle_key) BETWEEN 2 AND 60)
 );
 
-CREATE INDEX IF NOT EXISTS vorhang_quelle_muster_texte_idx
-  ON public.vorhang_quelle_muster (technik, anzahl DESC);
+CREATE TABLE IF NOT EXISTS public.vorhang_quelle_beitrag (
+  quelle_key  text        NOT NULL REFERENCES public.vorhang_quelle (quelle_key) ON DELETE CASCADE,
+  beitrag     text        NOT NULL,
+  techniken   text[]      NOT NULL DEFAULT ARRAY[]::text[],
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (quelle_key, beitrag),
+  CHECK (beitrag ~ '^[0-9a-f]{64}$')
+);
 
-ALTER TABLE public.vorhang_quelle_muster ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.vorhang_quelle ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.vorhang_quelle_beitrag ENABLE ROW LEVEL SECURITY;
 
--- No direct access for app users: the worker reads and writes with the
--- service role and only shows sources with at least three counted texts.
--- RLS stays on without any policy, so anon and authenticated see nothing.
-DROP POLICY IF EXISTS vorhang_quelle_muster_read ON public.vorhang_quelle_muster;
-REVOKE ALL ON TABLE public.vorhang_quelle_muster FROM PUBLIC;
-REVOKE ALL ON TABLE public.vorhang_quelle_muster FROM anon, authenticated;
-GRANT SELECT, INSERT, UPDATE ON TABLE public.vorhang_quelle_muster TO service_role;
+-- No policies: anon and authenticated see and change nothing.
+REVOKE ALL ON TABLE public.vorhang_quelle FROM PUBLIC;
+REVOKE ALL ON TABLE public.vorhang_quelle FROM anon, authenticated;
+REVOKE ALL ON TABLE public.vorhang_quelle_beitrag FROM PUBLIC;
+REVOKE ALL ON TABLE public.vorhang_quelle_beitrag FROM anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.vorhang_quelle TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.vorhang_quelle_beitrag TO service_role;
 
--- One checked text: '_texte' counts texts, every technique once.
-CREATE OR REPLACE FUNCTION public.vorhang_quelle_muster_zaehlen(
-  p_quelle text, p_name text, p_art text, p_techniken text[]
-) RETURNS void
+-- One contribution. Returns the number of contributors of this source
+-- afterwards, or -1 if this reader already counted for it.
+CREATE OR REPLACE FUNCTION public.vorhang_quelle_beitragen(
+  p_quelle text, p_name text, p_art text, p_frei boolean,
+  p_beitrag text, p_techniken text[]
+) RETURNS integer
 LANGUAGE plpgsql
-SECURITY DEFINER
 SET search_path = public
 AS $$
 DECLARE
-  t text;
+  n integer;
+  clean text[];
 BEGIN
   IF p_quelle IS NULL OR length(p_quelle) < 2 OR length(p_quelle) > 60 THEN
     RAISE EXCEPTION 'invalid source';
   END IF;
-  INSERT INTO public.vorhang_quelle_muster (quelle_key, quelle_name, art, technik, anzahl)
-  VALUES (p_quelle, left(coalesce(p_name, p_quelle), 60), coalesce(p_art, 'sonstiges'), '_texte', 1)
-  ON CONFLICT (quelle_key, technik)
-  DO UPDATE SET anzahl = vorhang_quelle_muster.anzahl + 1, updated_at = now();
-  FOREACH t IN ARRAY coalesce(p_techniken, ARRAY[]::text[]) LOOP
-    IF t ~ '^[a-z]{3,20}$' THEN
-      INSERT INTO public.vorhang_quelle_muster (quelle_key, quelle_name, art, technik, anzahl)
-      VALUES (p_quelle, left(coalesce(p_name, p_quelle), 60), coalesce(p_art, 'sonstiges'), t, 1)
-      ON CONFLICT (quelle_key, technik)
-      DO UPDATE SET anzahl = vorhang_quelle_muster.anzahl + 1, updated_at = now();
-    END IF;
-  END LOOP;
+  SELECT coalesce(array_agg(DISTINCT t), ARRAY[]::text[]) INTO clean
+    FROM unnest(coalesce(p_techniken, ARRAY[]::text[])) AS t
+   WHERE t ~ '^[a-z]{3,20}$';
+  INSERT INTO public.vorhang_quelle (quelle_key, quelle_name, art, frei)
+  VALUES (p_quelle, left(coalesce(p_name, p_quelle), 60), coalesce(p_art, 'sonstiges'), coalesce(p_frei, false))
+  ON CONFLICT (quelle_key) DO NOTHING;
+  INSERT INTO public.vorhang_quelle_beitrag (quelle_key, beitrag, techniken)
+  VALUES (p_quelle, p_beitrag, clean)
+  ON CONFLICT (quelle_key, beitrag) DO NOTHING;
+  IF NOT FOUND THEN
+    RETURN -1;
+  END IF;
+  SELECT count(*) INTO n FROM public.vorhang_quelle_beitrag WHERE quelle_key = p_quelle;
+  RETURN n;
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.vorhang_quelle_muster_zaehlen(text, text, text, text[]) FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.vorhang_quelle_muster_zaehlen(text, text, text, text[]) FROM anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.vorhang_quelle_muster_zaehlen(text, text, text, text[]) TO service_role;
+-- Sources with at least p_min contributors.
+CREATE OR REPLACE FUNCTION public.vorhang_quelle_liste(p_min integer)
+RETURNS TABLE (quelle_key text, quelle_name text, art text, frei boolean, beitraege bigint)
+LANGUAGE sql
+STABLE
+SET search_path = public
+AS $$
+  SELECT q.quelle_key, q.quelle_name, q.art, q.frei, count(b.beitrag) AS beitraege
+    FROM public.vorhang_quelle q
+    JOIN public.vorhang_quelle_beitrag b ON b.quelle_key = q.quelle_key
+   GROUP BY q.quelle_key, q.quelle_name, q.art, q.frei
+  HAVING count(b.beitrag) >= p_min
+   ORDER BY beitraege DESC
+   LIMIT 200;
+$$;
+
+-- Techniques of one source, counted over its contributors.
+CREATE OR REPLACE FUNCTION public.vorhang_quelle_techniken(p_quelle text)
+RETURNS TABLE (technik text, anzahl bigint)
+LANGUAGE sql
+STABLE
+SET search_path = public
+AS $$
+  SELECT t AS technik, count(*) AS anzahl
+    FROM public.vorhang_quelle_beitrag b, unnest(b.techniken) AS t
+   WHERE b.quelle_key = p_quelle
+   GROUP BY t;
+$$;
+
+REVOKE ALL ON FUNCTION public.vorhang_quelle_beitragen(text, text, text, boolean, text, text[]) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.vorhang_quelle_beitragen(text, text, text, boolean, text, text[]) FROM anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.vorhang_quelle_beitragen(text, text, text, boolean, text, text[]) TO service_role;
+REVOKE ALL ON FUNCTION public.vorhang_quelle_liste(integer) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.vorhang_quelle_liste(integer) FROM anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.vorhang_quelle_liste(integer) TO service_role;
+REVOKE ALL ON FUNCTION public.vorhang_quelle_techniken(text) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.vorhang_quelle_techniken(text) FROM anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.vorhang_quelle_techniken(text) TO service_role;

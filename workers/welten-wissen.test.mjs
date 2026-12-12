@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
 import worker from './api-worker.js';
 import {
-  buildContext, buildSymbolLine, cleanTechniques, cleanWikitext, datedSentences, deHerkunft, enEtymologyStep,
+  buildContext, buildSymbolLine, cleanSourceName, cleanTechniques, contributionHash, feste, cleanWikitext, datedSentences, deHerkunft, enEtymologyStep,
   enSection, findYear, HILFE_TEXT, mergeTitleYears, missingData, MIN_TEXTE, pageTerm, parseCommonsFiles,
   parseGeoSearch, parseInat, parseNearEvents, parseSefaria, parseSefariaWords, parseWeather, parseWiktDefinitions,
   questionType, scaifeLines, settleExample, sourceKey, summarizeSource, TEXTE, wdYear, wikisourcePoem,
@@ -149,33 +149,110 @@ test('source keys and techniques', () => {
   assert.equal(sourceKey('  Die   ZEIT! '), 'die zeit');
   assert.equal(sourceKey('x'), null);
   assert.deepEqual(cleanTechniques(['angst', 'angst', 'erfunden', 'zeitdruck']), ['angst', 'zeitdruck']);
-  const s = summarizeSource([{ technik: '_texte', anzahl: 4 }, { technik: 'angst', anzahl: 3 }, { technik: 'zeitdruck', anzahl: 1 }]);
+  const s = summarizeSource(4, [{ technik: 'angst', anzahl: 3 }, { technik: 'zeitdruck', anzahl: '1' }, { technik: 'boese', anzahl: 2 }]);
   assert.equal(s.texte, 4);
   assert.deepEqual(s.techniken.map((t) => [t.id, t.anteil]), [['angst', 75], ['zeitdruck', 25]]);
   assert.equal(MIN_TEXTE, 3);
 });
 
-test('a source with too few texts is not shown', async () => {
-  globalThis.fetch = async () => new Response(JSON.stringify([{ quelle_name: 'Xy', technik: '_texte', anzahl: 2 }]));
-  const r = await call('/api/welten/quelle-muster?quelle=Xy', { SUPABASE_SERVICE_ROLE_KEY: 'k' });
-  assert.equal(r.status, 200);
-  assert.equal(r.body.genug, false);
-  assert.deepEqual(r.body.techniken, []);
+test('shown names keep the same characters as the key', () => {
+  assert.equal(cleanSourceName('  <b>Marke</b>™  A!  '), 'bMarkebTM A');
+  assert.equal(sourceKey('  <b>Marke</b>™  A!  '), 'bmarkebtm a');
+  assert.deepEqual(feste('die ZEIT'), { key: 'die zeit', name: 'Die Zeit', art: 'zeitung' });
+  assert.equal(feste('Max Mustermann'), null);
 });
 
-test('counting a text sends only key, name, kind and known techniques', async () => {
-  let sent;
-  globalThis.fetch = async (u, init) => { sent = { u: String(u), body: JSON.parse(init.body) }; return new Response(''); };
-  const r = await call('/api/welten/quelle-muster', { SUPABASE_SERVICE_ROLE_KEY: 'k' }, {
-    method: 'POST', body: JSON.stringify({ quelle: 'Marke A', art: 'marke', techniken: ['angst', 'boese'], text: 'geheim' }),
-  });
+const b64u = (v) => Buffer.from(typeof v === 'string' ? v : JSON.stringify(v)).toString('base64url');
+async function jwt(payload, secret = 'jwt-test') {
+  const head = b64u({ alg: 'HS256', typ: 'JWT' });
+  const body = b64u({ exp: Math.floor(Date.now() / 1000) + 600, ...payload });
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = Buffer.from(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(`${head}.${body}`))).toString('base64url');
+  return `${head}.${body}.${sig}`;
+}
+const qmEnv = { SUPABASE_SERVICE_ROLE_KEY: 'k', SUPABASE_JWT_SECRET: 'jwt-test', QUELLE_MUSTER_SECRET: 'pepper' };
+const post = async (token, body) => call('/api/welten/quelle-muster', qmEnv, {
+  method: 'POST',
+  headers: { 'CF-Connecting-IP': '203.0.113.9', 'Content-Type': 'application/json', ...(token ? { 'X-Supabase-Token': token } : {}) },
+  body: JSON.stringify(body),
+});
+
+test('only signed-in readers may count', async () => {
+  globalThis.fetch = async () => { throw new Error('no call expected'); };
+  assert.equal((await post(null, { quelle: 'ZDF', techniken: ['angst'] })).status, 401);
+  assert.equal((await post(await jwt({ sub: 'u1', is_anonymous: true }), { quelle: 'ZDF' })).status, 401);
+  assert.equal((await post(await jwt({ sub: 'u1' }, 'falsch'), { quelle: 'ZDF' })).status, 401);
+});
+
+test('a count sends a keyed hash, never the user id or the text', async () => {
+  const sent = [];
+  globalThis.fetch = async (u, init) => { sent.push({ u: String(u), body: init?.body ? JSON.parse(init.body) : null }); return new Response('2'); };
+  const r = await post(await jwt({ sub: 'user-123' }), { quelle: 'die zeit', art: 'person', techniken: ['angst', 'boese'], text: 'geheim' });
   assert.equal(r.status, 200);
-  assert.match(sent.u, /rpc\/vorhang_quelle_muster_zaehlen$/);
-  assert.deepEqual(sent.body, { p_quelle: 'marke a', p_name: 'Marke A', p_art: 'marke', p_techniken: ['angst'] });
+  assert.equal(r.body.frei, true);
+  const rpc = sent.find((x) => /rpc\/vorhang_quelle_beitragen$/.test(x.u));
+  assert.equal(rpc.body.p_quelle, 'die zeit');
+  assert.equal(rpc.body.p_name, 'Die Zeit');
+  assert.equal(rpc.body.p_art, 'zeitung', 'kind comes from the fixed list');
+  assert.equal(rpc.body.p_frei, true);
+  assert.deepEqual(rpc.body.p_techniken, ['angst']);
+  assert.equal(rpc.body.p_beitrag, await contributionHash('pepper', 'user-123', 'die zeit'));
+  assert.ok(!JSON.stringify(sent).includes('user-123'));
+  assert.ok(!JSON.stringify(sent).includes('geheim'));
+  assert.notEqual(await contributionHash('pepper', 'user-123', 'zdf'), rpc.body.p_beitrag);
+});
+
+test('the same reader counts once per source', async () => {
+  globalThis.fetch = async () => new Response('-1');
+  const r = await post(await jwt({ sub: 'u1' }), { quelle: 'ZDF', techniken: ['angst'] });
+  assert.equal(r.status, 200);
+  assert.equal(r.body.schonGezaehlt, true);
+});
+
+test('a free-typed name or a person goes to the admin at three contributors', async () => {
+  const sent = [];
+  globalThis.fetch = async (u, init) => {
+    sent.push({ u: String(u), method: init?.method || 'GET', body: init?.body ? JSON.parse(init.body) : null });
+    if (String(u).includes('rpc/')) return new Response('3');
+    if (String(u).includes('user_reports?select=id')) return new Response('[]');
+    return new Response('');
+  };
+  const r = await post(await jwt({ sub: 'u3' }), { quelle: 'Max Mustermann', art: 'person', techniken: ['angst'] });
+  assert.equal(r.body.frei, false);
+  const rpc = sent.find((x) => x.u.includes('rpc/vorhang_quelle_beitragen'));
+  assert.equal(rpc.body.p_frei, false);
+  const report = sent.find((x) => x.method === 'POST' && /\/user_reports$/.test(x.u));
+  assert.equal(report.body.target_id, 'quelle_muster:max mustermann');
+  assert.equal(report.body.status, 'open');
+});
+
+test('only listed or released sources with three contributors are shown', async () => {
+  globalThis.fetch = async (u) => {
+    const s = String(u);
+    if (s.includes('rpc/vorhang_quelle_liste')) {
+      return new Response(JSON.stringify([
+        { quelle_key: 'zdf', quelle_name: 'ZDF', art: 'sender', frei: true, beitraege: 5 },
+        { quelle_key: 'max mustermann', quelle_name: 'Max Mustermann', art: 'person', frei: false, beitraege: 9 },
+        { quelle_key: 'marke a', quelle_name: 'Marke A', art: 'marke', frei: false, beitraege: 4 },
+      ]));
+    }
+    if (s.includes('user_reports')) return new Response(JSON.stringify([{ target_id: 'quelle_muster:marke a' }]));
+    if (s.includes('rpc/vorhang_quelle_techniken')) return new Response(JSON.stringify([{ technik: 'angst', anzahl: 4 }]));
+    return new Response('[]');
+  };
+  const l = await call('/api/welten/quelle-muster', qmEnv);
+  assert.deepEqual(l.body.quellen.map((q) => q.quelle), ['ZDF', 'Marke A']);
+  const hidden = await call('/api/welten/quelle-muster?quelle=Max%20Mustermann', qmEnv);
+  assert.equal(hidden.body.genug, false);
+  const shown = await call('/api/welten/quelle-muster?quelle=marke%20A', qmEnv);
+  assert.equal(shown.body.genug, true);
+  assert.equal(shown.body.texte, 4);
+  assert.deepEqual(shown.body.techniken.map((t) => [t.id, t.anteil]), [['angst', 100]]);
 });
 
 test('counting without a source is refused', async () => {
-  const r = await call('/api/welten/quelle-muster', { SUPABASE_SERVICE_ROLE_KEY: 'k' }, { method: 'POST', body: '{"techniken":["angst"]}' });
+  globalThis.fetch = async () => new Response('');
+  const r = await post(await jwt({ sub: 'u1' }), { techniken: ['angst'] });
   assert.equal(r.status, 400);
 });
 

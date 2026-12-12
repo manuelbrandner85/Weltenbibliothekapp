@@ -1,10 +1,16 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/models/energie_profile.dart';
 import 'package:weltenbibliothek/services/goetter_kontext.dart';
 import 'package:weltenbibliothek/services/spirit_muster.dart';
 import 'package:weltenbibliothek/services/tag_himmel.dart';
 import 'package:weltenbibliothek/services/uebung_des_tages.dart';
+import 'package:weltenbibliothek/services/welten_wissen_service.dart';
+import 'package:weltenbibliothek/services/himmel_jetzt.dart';
 import 'package:weltenbibliothek/widgets/energie/rechenweg_box.dart';
 import 'package:weltenbibliothek/widgets/goetter/lebendiger_gott.dart';
 
@@ -205,6 +211,44 @@ void main() {
       expect(lebenszahlWeg(DateTime(1990, 5, 17)), endsWith('= 14 → 1+4 = 5.'));
       expect(tierkreisName(56.3), 'Stier');
       expect(tierkreisWeg(56.3), contains('Stier'));
+    });
+  });
+
+  group('Quellen-Muster', () {
+    test('counting sends the session token and reads the answer', () async {
+      late http.Request seen;
+      final svc = WeltenWissenService(
+        client: MockClient((r) async {
+          seen = r;
+          return http.Response(
+              jsonEncode({'ok': true, 'schonGezaehlt': true, 'quelle': 'ZDF', 'frei': true}),
+              200,
+              headers: {'content-type': 'application/json; charset=utf-8'});
+        }),
+      );
+      final r = await svc.quelleZaehlen('zdf', 'sender', ['angst'],
+          authHeaders: {'X-Supabase-Token': 't'});
+      expect(seen.headers['X-Supabase-Token'], 't');
+      expect(jsonDecode(seen.body)['techniken'], ['angst']);
+      expect(r.name, 'ZDF');
+      expect(r.schonGezaehlt, isTrue);
+      expect(r.frei, isTrue);
+    });
+  });
+
+  group('Himmel jetzt', () {
+    test('Polaris stands at the height of the latitude, due north', () {
+      final (alt, az) = hoeheRichtung(37.955, 89.264, 52.52, 13.405, 2461387.0);
+      expect(alt, closeTo(52.5, 1.0));
+      expect(az < 5 || az > 355, isTrue);
+    });
+
+    test('the noon sun in Berlin in December stands low in the south', () {
+      final sky = himmelJetzt(DateTime.utc(2026, 12, 12, 11), 52.52, 13.405);
+      final sun = sky.firstWhere((o) => o.art == 'sonne');
+      expect(sun.hoehe, closeTo(14.4, 1.5));
+      expect(sun.himmelsrichtung, 'Süden');
+      expect(sky.every((o) => o.hoehe > 0), isTrue);
     });
   });
 }
