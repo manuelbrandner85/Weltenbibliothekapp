@@ -37,8 +37,7 @@ class QuelleZaehlenKarte extends StatefulWidget {
 }
 
 class _QuelleZaehlenKarteState extends State<QuelleZaehlenKarte> {
-  late final WeltenWissenService _svc =
-      widget.service ?? WeltenWissenService();
+  late final WeltenWissenService _svc = widget.service ?? WeltenWissenService();
   final _name = TextEditingController();
   String _art = 'marke';
   bool _busy = false;
@@ -176,8 +175,7 @@ class QuellenMusterScreen extends StatefulWidget {
 }
 
 class _QuellenMusterScreenState extends State<QuellenMusterScreen> {
-  late final WeltenWissenService _svc =
-      widget.service ?? WeltenWissenService();
+  late final WeltenWissenService _svc = widget.service ?? WeltenWissenService();
   final _query = TextEditingController();
   List<QuelleKurz>? _liste;
   QuellenMuster? _muster;
@@ -283,8 +281,8 @@ class _QuellenMusterScreenState extends State<QuellenMusterScreen> {
               subtitle: Text(
                   '${quelleArten[q.art] ?? 'Sonstiges'} · ${q.texte} Texte',
                   style: _soft),
-              trailing:
-                  const Icon(Icons.chevron_right_rounded, color: Colors.white54),
+              trailing: const Icon(Icons.chevron_right_rounded,
+                  color: Colors.white54),
               onTap: () {
                 _query.text = q.quelle;
                 _open(q.quelle);

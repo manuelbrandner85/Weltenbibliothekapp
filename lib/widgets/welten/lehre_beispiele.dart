@@ -31,8 +31,7 @@ class LehreBeispiele extends StatefulWidget {
 }
 
 class _LehreBeispieleState extends State<LehreBeispiele> {
-  late final WeltenWissenService _svc =
-      widget.service ?? WeltenWissenService();
+  late final WeltenWissenService _svc = widget.service ?? WeltenWissenService();
   List<LehreBeispiel>? _list;
   bool _busy = false;
   String? _error;
@@ -114,8 +113,7 @@ class _LehreBeispieleState extends State<LehreBeispiele> {
                   if (b.jahr != null || b.gegenwart)
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
-                      child: Text(
-                          b.gegenwart ? 'Gegenwart' : jahrText(b.jahr!),
+                      child: Text(b.gegenwart ? 'Gegenwart' : jahrText(b.jahr!),
                           style: TextStyle(color: accent, fontSize: 13)),
                     ),
                   const SizedBox(height: 6),

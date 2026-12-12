@@ -72,8 +72,7 @@ void main() {
     });
 
     test('a crisis sends nothing and general questions no profile', () {
-      expect(
-          goetterKontext(art: 'krise', mitProfil: true, profil: _maria()),
+      expect(goetterKontext(art: 'krise', mitProfil: true, profil: _maria()),
           isEmpty);
       final g =
           goetterKontext(art: 'allgemein', mitProfil: true, profil: _maria());
@@ -137,14 +136,14 @@ void main() {
       final rise = sonnenZeiten(DateTime.utc(2026, 12, 12, 12), 51.16, 10.45)!
           .aufgang
           .toLocal();
-      final h = planetenstunde(
-          rise.add(const Duration(minutes: 5)), 51.16, 10.45)!;
+      final h =
+          planetenstunde(rise.add(const Duration(minutes: 5)), 51.16, 10.45)!;
       expect(h.tagesHerrscher, 'Saturn');
       expect(h.planet, 'Saturn');
       expect(h.nummer, 1);
       expect(h.nacht, isFalse);
-      final second = planetenstunde(h.ende.add(const Duration(minutes: 1)),
-          51.16, 10.45)!;
+      final second =
+          planetenstunde(h.ende.add(const Duration(minutes: 1)), 51.16, 10.45)!;
       expect(second.planet, 'Jupiter');
     });
 

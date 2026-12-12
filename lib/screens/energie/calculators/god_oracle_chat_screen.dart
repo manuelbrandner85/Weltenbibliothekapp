@@ -826,7 +826,8 @@ class _GodChatViewState extends State<_GodChatView> {
       context: context,
       builder: (d) => WBAlertDialog(
         backgroundColor: _surface,
-        title: const Text('Dein Profil für persönlichere Antworten mitschicken?',
+        title: const Text(
+            'Dein Profil für persönlichere Antworten mitschicken?',
             style: TextStyle(color: Colors.white)),
         content: const Text(
             'Dann gehen mit deiner Nachricht an die KI bei Cloudflare: dein '
