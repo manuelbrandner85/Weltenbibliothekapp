@@ -100,7 +100,7 @@ class _MessageSearchWidgetState extends State<MessageSearchWidget> {
             ),
             child: Row(
               children: [
-                const Icon(Icons.search, color: Color(0xFF9B51E0)),
+                const Icon(Icons.search, color: Color(0xFFA951FB)),
                 const SizedBox(width: 12),
                 Expanded(
                   child: TextField(
@@ -183,7 +183,7 @@ class _MessageSearchWidgetState extends State<MessageSearchWidget> {
                               widget.onClose();
                             },
                             leading: CircleAvatar(
-                              backgroundColor: const Color(0xFF9B51E0),
+                              backgroundColor: const Color(0xFFA951FB),
                               child: PlainText(
                                 username[0].toUpperCase(),
                                 style: const TextStyle(color: Colors.white),

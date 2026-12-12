@@ -953,7 +953,7 @@ const List<_World> _worlds = [
       'Obere Welt',
       '✨',
       'Himmel, Sterne, Spirit-Guides, Ahnen. Hier empfängst du transpersonelle Botschaften und kosmische Perspektiven.',
-      Color(0xFF7E57C2),
+      Color(0xFF895AD9),
       'Ein Spirit-Guide oder Ahn'),
 ];
 

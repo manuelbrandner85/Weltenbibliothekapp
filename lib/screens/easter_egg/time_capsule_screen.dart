@@ -174,7 +174,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
                 gradient: RadialGradient(
                     center: Alignment.center,
                     radius: 1.5,
-                    colors: [Color(0x550D47A1), Color(0x33082E5C), _bgDark]))),
+                    colors: [Color(0x550549B4), Color(0x33082E5C), _bgDark]))),
         const IgnorePointer(
             child: WBAmbientParticles(world: WBWorld.neutral, count: 40)),
         SafeArea(

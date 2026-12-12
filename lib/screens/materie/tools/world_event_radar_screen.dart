@@ -159,7 +159,7 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
       out.add(_WorldEvent(
         title: (e['title'] ?? '').toString(),
         severity: catTitle,
-        severityColor: const Color(0xFF26C6DA),
+        severityColor: const Color(0xFF1EDCF4),
         category: catTitle,
         when: when,
         coords: coords,

@@ -242,8 +242,8 @@ class _AdminDashboardButtonState extends State<AdminDashboardButton> {
       return const _AdminBtnScheme(
         title: 'Root-Administrator',
         icon: Icons.workspace_premium_rounded, // Krone-ähnlich
-        accent: Color(0xFFDDB239),
-        accentBright: Color(0xFFF6D765),
+        accent: Color(0xFFEBBE3A),
+        accentBright: Color(0xFFFFDE66),
         deep: Color(0xFF161311),
       );
     }

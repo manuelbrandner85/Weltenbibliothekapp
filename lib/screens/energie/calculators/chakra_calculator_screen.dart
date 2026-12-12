@@ -178,7 +178,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 top: 350 + _bgCtrl.value * 60,
                 right: 40,
                 child: const _CineOrb(
-                  color: Color(0xFF3F51B5),
+                  color: Color(0xFF3F54CB),
                   size: 180,
                   opacity: 0.10,
                 ),
@@ -1239,9 +1239,9 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
       4: Color(0xFF27AE60), // Grün - Herz
       5: Color(0xFF3498DB), // Blau - Hals
       6: Color(0xFF8E44AD), // Indigo - Stirn
-      7: Color(0xFF9B59B6), // Violett - Krone
+      7: Color(0xFFAC5DCC), // Violett - Krone
     };
-    return colors[chakraNumber] ?? const Color(0xFF9C27B0);
+    return colors[chakraNumber] ?? const Color(0xFFAD22C5);
   }
 
   // ════════════════════════════════════════════════════════════════

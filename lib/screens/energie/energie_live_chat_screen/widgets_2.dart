@@ -25,7 +25,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                   _attachOption(
                     icon: Icons.image,
                     label: 'Bild',
-                    color: const Color(0xFF9B51E0),
+                    color: const Color(0xFFA951FB),
                     onTap: () {
                       Navigator.pop(ctx);
                       _pickAndUploadImage();
@@ -329,7 +329,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
             icon: const Icon(Icons.person_add),
             label: const Text('Profil erstellen'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF7E57C2), // Energie purple
+              backgroundColor: const Color(0xFF895AD9), // Energie purple
             ),
           ),
         ],
@@ -410,7 +410,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
               child: Row(
                 children: [
                   const Icon(Icons.alternate_email,
-                      color: Color(0xFF9B51E0), size: 20),
+                      color: Color(0xFFA951FB), size: 20),
                   const SizedBox(width: 8),
                   Text('Erwähnungen (${mentions.length})',
                       style: const TextStyle(
@@ -445,10 +445,10 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                           decoration: WBBoxDecoration(
                             world: WBWorld.energie,
                             color:
-                                const Color(0xFF9B51E0).withValues(alpha: 0.1),
+                                const Color(0xFFA951FB).withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                                color: const Color(0xFF9B51E0)
+                                color: const Color(0xFFA951FB)
                                     .withValues(alpha: 0.3)),
                           ),
                           child: Column(
@@ -457,7 +457,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                               Row(children: [
                                 PlainText(sender,
                                     style: const TextStyle(
-                                        color: Color(0xFF9B51E0),
+                                        color: Color(0xFFA951FB),
                                         fontWeight: FontWeight.bold,
                                         fontSize: 14)),
                                 const Spacer(),
@@ -538,7 +538,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
         borderRadius: BorderRadius.circular(12),
         border: const Border(
           left: BorderSide(
-            color: Color(0xFF9B51E0),
+            color: Color(0xFFA951FB),
             width: 3,
           ),
         ),
@@ -552,7 +552,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                 Text(
                   'Antwort an ${_replyingTo!['username']}',
                   style: const TextStyle(
-                    color: Color(0xFF9B51E0),
+                    color: Color(0xFFA951FB),
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
@@ -723,19 +723,19 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: RadialGradient(colors: [
-                            const Color(0xFF9B51E0)
+                            const Color(0xFFA951FB)
                                 .withValues(alpha: isMe ? 0.9 : 0.5),
                             const Color(0xFF4A148C)
                                 .withValues(alpha: isMe ? 0.7 : 0.3),
                           ]),
                           border: Border.all(
-                            color: const Color(0xFF9B51E0).withValues(
+                            color: const Color(0xFFA951FB).withValues(
                                 alpha: 0.5 + _headerAuraCtrl.value * 0.4),
                             width: isMe ? 2.0 : 1.5,
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF9B51E0).withValues(
+                              color: const Color(0xFFA951FB).withValues(
                                   alpha: 0.3 + _headerAuraCtrl.value * 0.2),
                               blurRadius: 6,
                             )
@@ -756,7 +756,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                               : m.username,
                       style: TextStyle(
                         color:
-                            isMe ? const Color(0xFF9B51E0) : Colors.grey[400],
+                            isMe ? const Color(0xFFA951FB) : Colors.grey[400],
                         fontSize: 12,
                         fontWeight: isMe ? FontWeight.bold : FontWeight.normal,
                       ),

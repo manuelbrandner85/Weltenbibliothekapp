@@ -41,8 +41,8 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
     ('Solarplexus', Color(0xFFFFD600)),
     ('Herz', Color(0xFF43A047)),
     ('Hals', Color(0xFF0086FC)),
-    ('Stirn', Color(0xFF5E35B1)),
-    ('Krone', Color(0xFF8E24AA)),
+    ('Stirn', Color(0xFF6433C6)),
+    ('Krone', Color(0xFF9D1FBE)),
   ];
 
   static const _elements = <(String, String)>[

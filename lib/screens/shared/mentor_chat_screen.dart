@@ -102,7 +102,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
   Color get _primaryColor {
     switch (widget.world) {
       case 'vorhang':
-        return const Color(0xFFDDB239);
+        return const Color(0xFFEBBE3A);
       case 'ursprung':
         return const Color(0xFF00E9BB);
       case 'energie':

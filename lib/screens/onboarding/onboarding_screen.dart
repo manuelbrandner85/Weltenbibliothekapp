@@ -85,7 +85,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   const Color(0xFF201B18),
                   onboarding.currentStep.isEven
                       ? const Color(0xFF2196F3).withValues(alpha: 0.2)
-                      : const Color(0xFF9C27B0).withValues(alpha: 0.2),
+                      : const Color(0xFFAD22C5).withValues(alpha: 0.2),
                 ],
               ),
             ),
@@ -272,7 +272,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: onboarding.currentStep.isEven
                                       ? const Color(0xFF2196F3)
-                                      : const Color(0xFF9C27B0),
+                                      : const Color(0xFFAD22C5),
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 16),
                                   shape: WBSlabShape(

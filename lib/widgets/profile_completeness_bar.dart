@@ -29,7 +29,7 @@ class ProfileCompletenessBar extends StatelessWidget {
   const ProfileCompletenessBar({
     super.key,
     required this.fields,
-    this.accent = const Color(0xFFDDB239),
+    this.accent = const Color(0xFFEBBE3A),
   });
 
   double get _ratio {

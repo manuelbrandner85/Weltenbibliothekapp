@@ -33,7 +33,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
   final Map<String, Map<String, dynamic>> _frequencies = {
     '174': {
       'name': '174 Hz - Ruhe',
-      'color': const Color(0xFF1976D2),
+      'color': const Color(0xFF107EEB),
       'effect': 'Natürliches Anästhetikum',
       'hasAudio': true
     },

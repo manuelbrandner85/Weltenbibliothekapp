@@ -247,14 +247,14 @@ class _LoadingStateWidgetState extends State<LoadingStateWidget>
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFF9B59B6),
+                    const Color(0xFFAC5DCC),
                     const Color(0xFF8E44AD),
                   ],
                 ),
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF9B59B6).withValues(alpha: 0.3),
+                    color: const Color(0xFFAC5DCC).withValues(alpha: 0.3),
                     blurRadius: 20,
                     spreadRadius: 5,
                   ),
@@ -287,7 +287,7 @@ class _LoadingStateWidgetState extends State<LoadingStateWidget>
               child: LinearProgressIndicator(
                 backgroundColor: Colors.white.withValues(alpha: 0.1),
                 valueColor: const AlwaysStoppedAnimation<Color>(
-                  Color(0xFF9B59B6),
+                  Color(0xFFAC5DCC),
                 ),
               ),
             ),
@@ -371,7 +371,7 @@ class EmptyStateWidget extends StatelessWidget {
               ElevatedButton(
                 onPressed: onAction,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF9B59B6),
+                  backgroundColor: const Color(0xFFAC5DCC),
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 32,

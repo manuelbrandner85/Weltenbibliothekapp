@@ -288,7 +288,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
   static const _card = Color(0xFF0E0C10);
   static const _purple = Color(0xFF9E38FF);
   static const _purpleD = Color(0xFF4A148C);
-  static const _teal = Color(0xFF26C6DA);
+  static const _teal = Color(0xFF1EDCF4);
   static const _gold = Color(0xFFBB85FF);
 
   static const _suggestions = [

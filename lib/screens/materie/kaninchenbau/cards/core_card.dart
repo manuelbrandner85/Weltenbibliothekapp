@@ -16,7 +16,7 @@ class CoreCard extends StatelessWidget {
         title: 'Offene Studien (CORE)',
         caption: 'Wissenschaftliche Arbeiten, die jeder kostenlos lesen kann',
         icon: Icons.menu_book_outlined,
-        accent: const Color(0xFF26C6DA),
+        accent: const Color(0xFF1EDCF4),
         items: items,
         loading: loading,
         emptyText: 'Keine offene Studie zu diesem Thema gefunden.',

@@ -86,15 +86,15 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
             title: const Text(
               'Baum des Lebens',
               style: TextStyle(
-                color: Color(0xFF00BCD4),
+                color: Color(0xFF00D3ED),
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
               ),
             ),
             bottom: TabBar(
               controller: _tabCtrl,
-              indicatorColor: const Color(0xFF00BCD4),
-              labelColor: const Color(0xFF00BCD4),
+              indicatorColor: const Color(0xFF00D3ED),
+              labelColor: const Color(0xFF00D3ED),
               unselectedLabelColor: Colors.white38,
               isScrollable: true,
               tabAlignment: TabAlignment.start,
@@ -806,7 +806,7 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'hebrew': 'יְסוֹד',
     'meaning': 'Fundament',
     'pillar': 'Mitte',
-    'color': Color(0xFF7E57C2),
+    'color': Color(0xFF895AD9),
     'godName': 'Shaddai El Chai',
     'archangel': 'Gabriel',
     'body': 'Becken',

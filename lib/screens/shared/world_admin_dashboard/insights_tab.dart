@@ -215,7 +215,7 @@ class _AnalyticsSection extends StatelessWidget {
         Expanded(
             child: _InsightCard(
                 icon: Icons.chat_rounded,
-                iconColor: const Color(0xFF8E24AA),
+                iconColor: const Color(0xFF9D1FBE),
                 title: 'Nachrichten',
                 value: '$totalMsgs',
                 accent: accent)),
@@ -472,7 +472,7 @@ class _WorldComparisonSection extends StatelessWidget {
   Color _worldColor(String w) => switch (w) {
         'materie' => const Color(0xFFFF7043),
         'energie' => const Color(0xFF42A5F5),
-        'vorhang' => const Color(0xFFB935CF),
+        'vorhang' => const Color(0xFFCE31E8),
         'ursprung' => const Color(0xFF66BB6A),
         _ => Colors.white38,
       };

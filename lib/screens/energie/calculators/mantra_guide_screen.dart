@@ -180,21 +180,21 @@ class _IntroTab extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           decoration: WBBoxDecoration(
             world: WBWorld.energie,
-            color: const Color(0xFFDDB239).withValues(alpha: 0.12),
+            color: const Color(0xFFEBBE3A).withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-                color: const Color(0xFFDDB239).withValues(alpha: 0.4)),
+                color: const Color(0xFFEBBE3A).withValues(alpha: 0.4)),
           ),
           child: const Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(children: [
                 Icon(Icons.tips_and_updates_rounded,
-                    color: Color(0xFFDDB239), size: 18),
+                    color: Color(0xFFEBBE3A), size: 18),
                 SizedBox(width: 8),
                 Text('Tipp für den Anfang',
                     style: TextStyle(
-                        color: Color(0xFFDDB239),
+                        color: Color(0xFFEBBE3A),
                         fontSize: 14,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.5)),
@@ -486,17 +486,17 @@ class _JourneyTabState extends State<_JourneyTab> {
           padding: const EdgeInsets.all(14),
           decoration: WBBoxDecoration(
             world: WBWorld.energie,
-            color: const Color(0xFFDDB239).withValues(alpha: 0.12),
+            color: const Color(0xFFEBBE3A).withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-                color: const Color(0xFFDDB239).withValues(alpha: 0.4)),
+                color: const Color(0xFFEBBE3A).withValues(alpha: 0.4)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text('21-Tage-Beruhigungs-Reise',
                   style: TextStyle(
-                      color: Color(0xFFDDB239),
+                      color: Color(0xFFEBBE3A),
                       fontSize: 14,
                       fontWeight: FontWeight.w900,
                       letterSpacing: 0)),
@@ -512,7 +512,7 @@ class _JourneyTabState extends State<_JourneyTab> {
                 value: completed / 21,
                 minHeight: 8,
                 backgroundColor: Colors.white.withValues(alpha: 0.1),
-                valueColor: const AlwaysStoppedAnimation(Color(0xFFDDB239)),
+                valueColor: const AlwaysStoppedAnimation(Color(0xFFEBBE3A)),
               ),
               const SizedBox(height: 6),
               Text('$completed von 21 Tagen abgeschlossen',
@@ -942,7 +942,7 @@ class _MantraCardState extends State<_MantraCard> {
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: WBBoxDecoration(
                     world: WBWorld.energie,
-                    color: const Color(0xFFDDB239).withValues(alpha: 0.2),
+                    color: const Color(0xFFEBBE3A).withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text('${m.recommendedReps}x',

@@ -64,8 +64,8 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
     'Solarplexus-Chakra': Color(0xFFFFD600),
     'Herz-Chakra': Color(0xFF43A047),
     'Hals-Chakra': Color(0xFF0086FC),
-    'Stirn-Chakra': Color(0xFF5E35B1),
-    'Kronen-Chakra': Color(0xFF8E24AA),
+    'Stirn-Chakra': Color(0xFF6433C6),
+    'Kronen-Chakra': Color(0xFF9D1FBE),
   };
 
   @override

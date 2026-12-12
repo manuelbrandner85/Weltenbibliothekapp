@@ -50,7 +50,7 @@ class _MysticPlace {
 // Category accent colors
 const Color _kHeiligColor = Color(0xFFFFD700);
 const Color _kAntikColor = Color(0xFFD7A86E);
-const Color _kNaturColor = Color(0xFF00BCD4);
+const Color _kNaturColor = Color(0xFF00D3ED);
 const Color _kRaetselColor = Color(0xFF7C4DFF);
 
 Color _colorFor(_Category c) {

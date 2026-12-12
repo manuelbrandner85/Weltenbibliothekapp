@@ -221,7 +221,7 @@ class _GlobalSearchViewState extends State<_GlobalSearchView> {
               color: const Color(0xFF100E0C),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFFDDB239).withValues(alpha: 0.35),
+                color: const Color(0xFFEBBE3A).withValues(alpha: 0.35),
               ),
               boxShadow: const [
                 BoxShadow(color: Colors.black54, blurRadius: 28),
@@ -235,7 +235,7 @@ class _GlobalSearchViewState extends State<_GlobalSearchView> {
                   const LinearProgressIndicator(
                     minHeight: 2,
                     backgroundColor: Colors.transparent,
-                    valueColor: AlwaysStoppedAnimation(Color(0xFFDDB239)),
+                    valueColor: AlwaysStoppedAnimation(Color(0xFFEBBE3A)),
                   )
                 else
                   Container(height: 2, color: Colors.transparent),
@@ -253,7 +253,7 @@ class _GlobalSearchViewState extends State<_GlobalSearchView> {
       padding: const EdgeInsets.fromLTRB(16, 14, 8, 10),
       child: Row(
         children: [
-          const Icon(Icons.search_rounded, color: Color(0xFFDDB239), size: 22),
+          const Icon(Icons.search_rounded, color: Color(0xFFEBBE3A), size: 22),
           const SizedBox(width: 10),
           Expanded(
             child: TextField(
@@ -328,7 +328,7 @@ class _GlobalSearchViewState extends State<_GlobalSearchView> {
         child: Text(
           title,
           style: TextStyle(
-            color: const Color(0xFFDDB239).withValues(alpha: 0.7),
+            color: const Color(0xFFEBBE3A).withValues(alpha: 0.7),
             fontSize: 12,
             fontWeight: FontWeight.w700,
             letterSpacing: 0,
@@ -379,7 +379,7 @@ class _HitTile extends StatelessWidget {
       case _HitCategory.message:
         return const Color(0xFF9E38FF);
       case _HitCategory.module:
-        return const Color(0xFFDDB239);
+        return const Color(0xFFEBBE3A);
       case _HitCategory.knowledge:
         return const Color(0xFF00E9BB);
     }

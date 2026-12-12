@@ -138,7 +138,7 @@ const List<_MeditationData> _kMeditations = [
     subtitle: 'Ankommen im Moment',
     durationMin: 10,
     category: 'Anfänger',
-    color: Color(0xFF26C6DA),
+    color: Color(0xFF1EDCF4),
     icon: Icons.air,
     description:
         'Richte deine Aufmerksamkeit sanft auf deinen Atem. Beobachte das Ein- und Ausströmen ohne es zu verändern.',
@@ -248,7 +248,7 @@ const List<_MeditationData> _kMeditations = [
     subtitle: 'Die Kraft innerer Bilder',
     durationMin: 20,
     category: 'Fortgeschritten',
-    color: Color(0xFF26A69A),
+    color: Color(0xFF22BAAC),
     icon: Icons.visibility,
     description:
         'Nutze die Kraft deiner Vorstellungskraft für innere Ruhe und deine Ziele.',
@@ -653,7 +653,7 @@ class _MeditationTimerScreenState extends State<MeditationTimerScreen>
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      const Color(0xFF26C6DA)
+                      const Color(0xFF1EDCF4)
                           .withValues(alpha: 0.2 + pulse * 0.1),
                       Colors.transparent,
                     ],
@@ -1384,7 +1384,7 @@ class _CreatePersonalSheetState extends State<_CreatePersonalSheet> {
 
   static const _colors = [
     Color(0xFF7C4DFF),
-    Color(0xFF26C6DA),
+    Color(0xFF1EDCF4),
     Color(0xFF66BB6A),
     Color(0xFFEC407A),
     Color(0xFFBB85FF),
@@ -1777,7 +1777,7 @@ class _StatsBanner extends StatelessWidget {
       decoration: WBBoxDecoration(
         world: WBWorld.energie,
         gradient: const LinearGradient(
-          colors: [Color(0xFF7C4DFF), Color(0xFF26C6DA)],
+          colors: [Color(0xFF7C4DFF), Color(0xFF1EDCF4)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),

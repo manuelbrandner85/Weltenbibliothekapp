@@ -24,7 +24,7 @@ class WorldSwitcherPill extends StatelessWidget {
   static const _worlds = [
     ('materie', Color(0xFF1970FF), Icons.public),
     ('energie', Color(0xFF9E38FF), Icons.auto_awesome),
-    ('vorhang', Color(0xFFDDB239), Icons.psychology),
+    ('vorhang', Color(0xFFEBBE3A), Icons.psychology),
     ('ursprung', Color(0xFF00E9BB), Icons.all_inclusive),
   ];
 

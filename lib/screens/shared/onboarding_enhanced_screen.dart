@@ -42,7 +42,7 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
         '🎴 Tarot-System',
         '🔮 Mystische Symbole',
       ],
-      gradient: [const Color(0xFF9B51E0), const Color(0xFF4A148C)],
+      gradient: [const Color(0xFFA951FB), const Color(0xFF4A148C)],
     ),
     OnboardingPageData(
       title: 'MATERIE - Die physische Welt',
@@ -54,7 +54,7 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
         '📊 Kaninchenbau (6 Ebenen)',
         '🌍 Internationale Perspektiven',
       ],
-      gradient: [const Color(0xFF2196F3), const Color(0xFF0D47A1)],
+      gradient: [const Color(0xFF2196F3), const Color(0xFF0549B4)],
     ),
     OnboardingPageData(
       title: 'Interaktive Features!',

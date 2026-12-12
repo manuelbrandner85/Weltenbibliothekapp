@@ -72,14 +72,14 @@ class _SherlockCardState extends State<SherlockCard> {
         .map((h) => h.platform)
         .toList();
     return Container(
-      decoration: KbDesign.glassBox(tint: const Color(0xFF4DD0E1)),
+      decoration: KbDesign.glassBox(tint: const Color(0xFF4CE8FC)),
       padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.fingerprint, color: Color(0xFF4DD0E1), size: 18),
+              const Icon(Icons.fingerprint, color: Color(0xFF4CE8FC), size: 18),
               const SizedBox(width: 8),
               const Text(
                 'Digitaler Fußabdruck',
@@ -119,7 +119,7 @@ class _SherlockCardState extends State<SherlockCard> {
                     borderRadius: BorderRadius.circular(10),
                     color: Colors.white.withValues(alpha: 0.05),
                     border: Border.all(
-                      color: const Color(0xFF4DD0E1).withValues(alpha: 0.3),
+                      color: const Color(0xFF4CE8FC).withValues(alpha: 0.3),
                     ),
                   ),
                   child: TextField(
@@ -130,7 +130,7 @@ class _SherlockCardState extends State<SherlockCard> {
                       hintText: 'username',
                       hintStyle: TextStyle(color: Colors.white38, fontSize: 14),
                       prefixIcon: Icon(Icons.alternate_email,
-                          color: Color(0xFF4DD0E1), size: 18),
+                          color: Color(0xFF4CE8FC), size: 18),
                       border: InputBorder.none,
                       contentPadding:
                           EdgeInsets.symmetric(horizontal: 8, vertical: 12),
@@ -142,7 +142,7 @@ class _SherlockCardState extends State<SherlockCard> {
               ElevatedButton(
                 onPressed: _loading ? null : _check,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF4DD0E1),
+                  backgroundColor: const Color(0xFF4CE8FC),
                   foregroundColor: Colors.black,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -212,15 +212,15 @@ class _SherlockCardState extends State<SherlockCard> {
         decoration: WBBoxDecoration(
           world: WBWorld.materie,
           borderRadius: BorderRadius.circular(8),
-          color: const Color(0xFF4DD0E1).withValues(alpha: 0.12),
+          color: const Color(0xFF4CE8FC).withValues(alpha: 0.12),
           border: Border.all(
-            color: const Color(0xFF4DD0E1).withValues(alpha: 0.5),
+            color: const Color(0xFF4CE8FC).withValues(alpha: 0.5),
           ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.check_circle, size: 12, color: Color(0xFF4DD0E1)),
+            const Icon(Icons.check_circle, size: 12, color: Color(0xFF4CE8FC)),
             const SizedBox(width: 6),
             Text(
               h.platform,

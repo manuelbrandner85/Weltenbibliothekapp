@@ -315,7 +315,7 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
               _card(
                   'DNS – TXT-Records',
                   Icons.text_snippet_rounded,
-                  const Color(0xFFB935CF),
+                  const Color(0xFFCE31E8),
                   Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [

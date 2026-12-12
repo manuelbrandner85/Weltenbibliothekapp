@@ -594,7 +594,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
         680, const Color(0xFF2196F3));
 
     _drawBigNumber(canvas, 'LEBENSWEG', _lifePathNumber.toString(), w / 2 - 260,
-        1000, const Color(0xFF00BCD4));
+        1000, const Color(0xFF00D3ED));
     _drawBigNumber(canvas, 'AUSDRUCK', _expressionNumber.toString(),
         w / 2 + 260, 1000, const Color(0xFF4CAF50));
 

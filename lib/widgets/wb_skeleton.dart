@@ -60,7 +60,7 @@ class _WBSkeletonState extends State<WBSkeleton>
 
   @override
   Widget build(BuildContext context) {
-    final base = widget.accent ?? const Color(0xFFDDB239);
+    final base = widget.accent ?? const Color(0xFFEBBE3A);
     final radius = widget.borderRadius ?? BorderRadius.circular(8);
     return AnimatedBuilder(
       animation: _ctrl,

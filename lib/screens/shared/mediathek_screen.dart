@@ -54,7 +54,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
       case 'energie':
         return const Color(0xFF9E38FF);
       case 'vorhang':
-        return const Color(0xFFDDB239);
+        return const Color(0xFFEBBE3A);
       case 'ursprung':
         return const Color(0xFF00E9BB);
       default:
@@ -69,7 +69,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
       case 'energie':
         return const Color(0xFFC084FC);
       case 'vorhang':
-        return const Color(0xFFF6D765);
+        return const Color(0xFFFFDE66);
       case 'ursprung':
         return const Color(0xFF24FFCB);
       default:

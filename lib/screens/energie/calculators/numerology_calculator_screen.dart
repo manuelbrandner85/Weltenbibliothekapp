@@ -554,11 +554,11 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
       3: Color(0xFFF39C12), // Gelb
       4: Color(0xFF27AE60), // Grün
       5: Color(0xFF3498DB), // Blau
-      6: Color(0xFF9B59B6), // Lila
+      6: Color(0xFFAC5DCC), // Lila
       7: Color(0xFF8E44AD), // Dunkel-Lila
       8: Color(0xFFBB85FF), // Gold
       9: Color(0xFF9E38FF), // Pink
-      11: Color(0xFF00BCD4), // Cyan
+      11: Color(0xFF00D3ED), // Cyan
       22: Color(0xFFFF5722), // Deep Orange
     };
     return colors[energy] ?? const Color(0xFFFFD700);

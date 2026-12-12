@@ -33,7 +33,7 @@ class _DreamInterpretationToolScreenState
   late AnimationController _bgCtrl;
 
   static const _purple = Color(0xFF7C4DFF);
-  static const _teal = Color(0xFF26C6DA);
+  static const _teal = Color(0xFF1EDCF4);
 
   @override
   void initState() {
@@ -124,7 +124,7 @@ class _DreamInterpretationToolScreenState
 // ─────────────────────────────────────────────────────────────────────────────
 
 const _kPurple = Color(0xFF7C4DFF);
-const _kTeal = Color(0xFF26C6DA);
+const _kTeal = Color(0xFF1EDCF4);
 
 final _db = Supabase.instance.client;
 

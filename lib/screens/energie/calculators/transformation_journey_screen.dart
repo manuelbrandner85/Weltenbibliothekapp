@@ -48,7 +48,7 @@ class _TransformationJourneyScreenState
   static const List<_Dim> _dims = [
     _Dim('body', 'Körper', '💪', Color(0xFFE53935)),
     _Dim('mind', 'Geist', '🧠', Color(0xFF42A5F5)),
-    _Dim('soul', 'Seele', '✨', Color(0xFF9C27B0)),
+    _Dim('soul', 'Seele', '✨', Color(0xFFAD22C5)),
     _Dim('relations', 'Beziehungen', '💞', Color(0xFFEC407A)),
     _Dim('purpose', 'Berufung', '🎯', Color(0xFF66BB6A)),
   ];

@@ -40,7 +40,7 @@ import '../../widgets/wb_empty_text.dart';
 
 /// Lightweight world descriptor for this screen.
 ///
-/// Spec asks for explicit color hexes (0xFF2196F3 / 0xFF7C4DFF / 0xFF00BCD4)
+/// Spec asks for explicit color hexes (0xFF2196F3 / 0xFF7C4DFF / 0xFF00D3ED)
 /// that don't exactly match `WBCinematic.palette()`. We honour the spec here
 /// while still mapping to a `WBWorld` for the `WBGlassAppBar` accent line.
 class _WorldTheme {
@@ -67,7 +67,7 @@ class _WorldTheme {
           key: 'materie',
           label: 'MATERIE',
           primary: Color(0xFF2196F3),
-          secondary: Color(0xFF0D47A1),
+          secondary: Color(0xFF0549B4),
           glow: Color(0x662196F3),
           wbWorld: WBWorld.materie,
         );
@@ -85,9 +85,9 @@ class _WorldTheme {
         return const _WorldTheme(
           key: 'neutral',
           label: 'Alle Welten',
-          primary: Color(0xFF00BCD4),
+          primary: Color(0xFF00D3ED),
           secondary: Color(0xFF006064),
-          glow: Color(0x6600BCD4),
+          glow: Color(0x6600D3ED),
           wbWorld: WBWorld.neutral,
         );
     }

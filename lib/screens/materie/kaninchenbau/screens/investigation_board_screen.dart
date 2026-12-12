@@ -95,7 +95,7 @@ extension _ItemKindX on _ItemKind {
       case _ItemKind.organisation:
         return const Color(0xFFFFA726);
       case _ItemKind.event:
-        return const Color(0xFFB935CF);
+        return const Color(0xFFCE31E8);
       case _ItemKind.location:
         return const Color(0xFF42A5F5);
       case _ItemKind.document:

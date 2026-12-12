@@ -792,10 +792,10 @@ class _ZodiacWheelPainter extends CustomPainter {
     Color(0xFFFF7043),
     Color(0xFF66BB6A),
     Color(0xFF9E38FF),
-    Color(0xFF7B1FA2),
+    Color(0xFF871AB5),
     Color(0xFFEF6C00),
     Color(0xFF4E342E),
-    Color(0xFF26C6DA),
+    Color(0xFF1EDCF4),
     Color(0xFF7C4DFF),
   ];
 

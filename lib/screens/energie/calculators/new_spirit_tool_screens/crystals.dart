@@ -90,7 +90,7 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF1976D2), Color(0xFF000000)],
+            colors: [Color(0xFF107EEB), Color(0xFF000000)],
           ),
         ),
         child: Column(

@@ -47,7 +47,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
               _buildValueChip(
                   'Lateinisch ${calc['latin']}', const Color(0xFF9E38FF)),
               _buildValueChip(
-                  'Englisch ${calc['english']}', const Color(0xFF00BCD4)),
+                  'Englisch ${calc['english']}', const Color(0xFF00D3ED)),
               _buildValueChip('Pythagoreisch ${calc['pythagorean']}',
                   const Color(0xFF9E38FF)),
             ],
@@ -92,7 +92,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             const Color(0xFF9E38FF), '📝'),
         const SizedBox(height: 12),
         _buildResultCard('Englisch', 'Der lateinische Wert mal 6.',
-            _calcEnglish, const Color(0xFF00BCD4), '🔤'),
+            _calcEnglish, const Color(0xFF00D3ED), '🔤'),
         const SizedBox(height: 12),
         _buildResultCard(
             'Pythagoreisch',

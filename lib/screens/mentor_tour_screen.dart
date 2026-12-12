@@ -178,7 +178,7 @@ class _MentorTourScreenState extends State<MentorTourScreen> {
                   color: Color(0xFF080706),
                 ),
                 child: const Icon(Icons.auto_awesome_rounded,
-                    color: Color(0xFFDDB239), size: 38),
+                    color: Color(0xFFEBBE3A), size: 38),
               ),
             ),
           ),
@@ -217,7 +217,7 @@ class _MentorTourScreenState extends State<MentorTourScreen> {
                 style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFDDB239),
+                backgroundColor: const Color(0xFFEBBE3A),
                 foregroundColor: Colors.black,
                 shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(14),
@@ -308,7 +308,7 @@ const _choices = [
     key: 'vorhang',
     title: 'Macht & Manipulation',
     prompt: 'Wer zieht die Fäden? Psychologie, Strategie, Schattenarbeit.',
-    color: Color(0xFFDDB239),
+    color: Color(0xFFEBBE3A),
     icon: Icons.psychology,
     wrapper: VorhangWorldWrapper(),
   ),

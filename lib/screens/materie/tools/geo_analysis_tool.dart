@@ -320,7 +320,7 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
             _card(
                 'Wikipedia in der Nähe',
                 Icons.auto_stories_rounded,
-                const Color(0xFFB935CF),
+                const Color(0xFFCE31E8),
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   ...wikipedia.map((article) => InkWell(
                         onTap: () async {

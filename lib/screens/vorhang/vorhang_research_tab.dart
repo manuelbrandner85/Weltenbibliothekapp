@@ -8,7 +8,7 @@ import '../shared/research_module.dart';
 class VorhangResearchTab extends StatelessWidget {
   const VorhangResearchTab({super.key});
 
-  static const _gold = Color(0xFFDDB239);
+  static const _gold = Color(0xFFEBBE3A);
   static const _bg = Color(0xFF000000);
   static const _surface = Color(0xFF0F0809);
 

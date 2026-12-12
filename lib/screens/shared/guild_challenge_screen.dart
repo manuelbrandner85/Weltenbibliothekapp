@@ -82,9 +82,9 @@ Color challengeColor(ChallengeType type) {
     case ChallengeType.quiz:
       return const Color(0xFF00E9BB);
     case ChallengeType.shadow:
-      return const Color(0xFFDDB239);
+      return const Color(0xFFEBBE3A);
     case ChallengeType.frequency:
-      return const Color(0xFF00BCD4);
+      return const Color(0xFF00D3ED);
     case ChallengeType.remoteViewing:
       return const Color(0xFF4CAF50);
   }

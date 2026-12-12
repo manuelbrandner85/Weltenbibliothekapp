@@ -121,7 +121,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
             end: Alignment.bottomCenter,
             colors: _isMaterie
                 ? [
-                    const Color(0xFF0D47A1).withValues(alpha: 0.3),
+                    const Color(0xFF0549B4).withValues(alpha: 0.3),
                     Colors.black,
                   ]
                 : [

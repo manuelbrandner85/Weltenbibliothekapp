@@ -52,7 +52,7 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
       case 'energie':
         return const Color(0xFF9E38FF);
       case 'vorhang':
-        return const Color(0xFFDDB239);
+        return const Color(0xFFEBBE3A);
       case 'ursprung':
         return const Color(0xFF00E9BB);
       case 'materie':

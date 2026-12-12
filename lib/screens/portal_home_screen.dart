@@ -301,7 +301,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
               'Standard (Blau/Lila)',
               '🌀',
               const Color(0xFF2196F3),
-              const Color(0xFF9C27B0),
+              const Color(0xFFAD22C5),
             ),
             _buildColorSchemeOption(
               'Feuer (Rot/Orange)',
@@ -313,12 +313,12 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
               'Natur (Grün/Türkis)',
               '🌿',
               const Color(0xFF4CAF50),
-              const Color(0xFF00BCD4),
+              const Color(0xFF00D3ED),
             ),
             _buildColorSchemeOption(
               'Mystisch (Lila/Pink)',
               '✨',
-              const Color(0xFF9C27B0),
+              const Color(0xFFAD22C5),
               const Color(0xFFE91E63),
             ),
             _buildColorSchemeOption(
@@ -487,13 +487,13 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
               _buildWorldDescription(
                 'Energie',
                 'Die spirituelle Dimension. Spirit, Bewusstsein, Archetypen und Symbolik.',
-                const Color(0xFF9C27B0),
+                const Color(0xFFAD22C5),
               ),
               const SizedBox(height: 12),
               _buildWorldDescription(
                 'Vorhang',
                 'Die verborgene Dimension. Symbolik, Macht, Medienmanipulation und Psychologie.',
-                const Color(0xFFDDB239),
+                const Color(0xFFEBBE3A),
               ),
               const SizedBox(height: 12),
               _buildWorldDescription(
@@ -594,7 +594,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                         gradient: RadialGradient(
                           colors: [
                             const Color(0xFF2196F3).withValues(alpha: 0.5),
-                            const Color(0xFF9C27B0).withValues(alpha: 0.5),
+                            const Color(0xFFAD22C5).withValues(alpha: 0.5),
                           ],
                         ),
                       ),
@@ -995,13 +995,13 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                   subtitle:
                                                       'Psychologie · Macht',
                                                   primaryColor: const Color(
-                                                    0xFFDDB239,
+                                                    0xFFEBBE3A,
                                                   ),
                                                   deepColor: const Color(
                                                     0xFF0D0B00,
                                                   ),
                                                   labelColor: const Color(
-                                                    0xFFF6D765,
+                                                    0xFFFFDE66,
                                                   ),
                                                   icon: Icons.psychology,
                                                   onTap: () =>
@@ -1627,7 +1627,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                     gradient: LinearGradient(
                       colors: [
                         const Color(0xFF2196F3).withValues(alpha: 0.2),
-                        const Color(0xFF9C27B0).withValues(alpha: 0.2),
+                        const Color(0xFFAD22C5).withValues(alpha: 0.2),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(12),

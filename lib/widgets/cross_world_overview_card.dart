@@ -12,7 +12,7 @@ class CrossWorldOverviewCard extends StatelessWidget {
   static const _worlds = <_WorldMeta>[
     _WorldMeta('materie', 'Materie', Color(0xFFE53935), Icons.public),
     _WorldMeta('energie', 'Energie', Color(0xFF7C4DFF), Icons.auto_awesome),
-    _WorldMeta('vorhang', 'Vorhang', Color(0xFFDDB239), Icons.theater_comedy),
+    _WorldMeta('vorhang', 'Vorhang', Color(0xFFEBBE3A), Icons.theater_comedy),
     _WorldMeta('ursprung', 'Ursprung', Color(0xFF00E9BB), Icons.blur_on),
   ];
 

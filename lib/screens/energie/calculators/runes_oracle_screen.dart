@@ -772,7 +772,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                   glyphs:
                       _bindSelection.map((i) => _drawn[i].rune.glyph).toList(),
                   gold: const Color(0xFFFFB74D),
-                  accent: const Color(0xFF4DD0E1),
+                  accent: const Color(0xFF4CE8FC),
                 ),
               ),
             ),

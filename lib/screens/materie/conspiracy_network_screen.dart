@@ -436,7 +436,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
       case _EntityType.location:
         return const Color(0xFF42A5F5);
       case _EntityType.concept:
-        return const Color(0xFFB935CF);
+        return const Color(0xFFCE31E8);
     }
   }
 

@@ -323,7 +323,7 @@ class _TimelineDetailSheet extends StatelessWidget {
   static const Map<String, Color> _worldColors = {
     'materie': Color(0xFF1970FF),
     'energie': Color(0xFF9E38FF),
-    'vorhang': Color(0xFFDDB239),
+    'vorhang': Color(0xFFEBBE3A),
     'ursprung': Color(0xFF00E9BB),
   };
   static const Map<String, String> _worldLabels = {

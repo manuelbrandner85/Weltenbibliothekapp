@@ -32,7 +32,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
   static const Map<String, Color> _worldColors = {
     'materie': Color(0xFFE53935),
     'energie': Color(0xFF7C4DFF),
-    'vorhang': Color(0xFFDDB239),
+    'vorhang': Color(0xFFEBBE3A),
     'ursprung': Color(0xFF00E9BB),
   };
 

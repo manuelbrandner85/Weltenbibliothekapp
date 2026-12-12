@@ -188,7 +188,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                 top: 300 + _bgCtrl.value * 60,
                 left: 80,
                 child: const _CineOrb(
-                  color: Color(0xFF7E57C2),
+                  color: Color(0xFF895AD9),
                   size: 200,
                   opacity: 0.10,
                 ),
@@ -236,7 +236,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
             width: 64,
             height: 64,
             alignment: Alignment.center,
-            decoration: const WBCoinDecoration(Color(0xFF7A4FB5)),
+            decoration: const WBCoinDecoration(Color(0xFF8552CB)),
             child: const Text('🎭', style: TextStyle(fontSize: 28)),
           ),
         ),

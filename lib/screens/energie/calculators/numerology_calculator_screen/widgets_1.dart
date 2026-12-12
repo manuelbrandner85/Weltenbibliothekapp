@@ -154,7 +154,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             'Persönlichkeitszahl',
             personality,
             'Wie du auf andere wirkst, aus den Konsonanten',
-            const Color(0xFF7B1FA2),
+            const Color(0xFF871AB5),
             Icons.person,
             sections: [
               ...personalitySections(personality),
@@ -406,7 +406,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-                color: const Color(0xFFDDB239).withValues(alpha: 0.4)),
+                color: const Color(0xFFEBBE3A).withValues(alpha: 0.4)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -414,11 +414,11 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               const Row(
                 children: [
                   Icon(Icons.compare_arrows_rounded,
-                      color: Color(0xFFDDB239), size: 20),
+                      color: Color(0xFFEBBE3A), size: 20),
                   SizedBox(width: 8),
                   Text('Geburtsname und heutiger Name',
                       style: TextStyle(
-                          color: Color(0xFFDDB239),
+                          color: Color(0xFFEBBE3A),
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.5)),
@@ -450,12 +450,12 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: WBBoxDecoration(
                   world: WBWorld.energie,
-                  color: const Color(0xFFDDB239).withValues(alpha: 0.18),
+                  color: const Color(0xFFEBBE3A).withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text('Unterschied: $shift',
                     style: const TextStyle(
-                        color: Color(0xFFDDB239),
+                        color: Color(0xFFEBBE3A),
                         fontSize: 14,
                         fontWeight: FontWeight.w800)),
               ),
@@ -622,7 +622,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             title: 'Kabbala · ${kab['sephira']}',
             subtitle: kab['sephiraName'] as String,
             body: kab['description'] as String,
-            accent: const Color(0xFFDDB239),
+            accent: const Color(0xFFEBBE3A),
           ),
           const SizedBox(height: 12),
           _kosmosCard(
@@ -918,7 +918,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                             const SizedBox(width: 6),
                             _miniNumber(
                               b['bridge'] as int,
-                              const Color(0xFFDDB239),
+                              const Color(0xFFEBBE3A),
                               outline: true,
                             ),
                             const SizedBox(width: 6),

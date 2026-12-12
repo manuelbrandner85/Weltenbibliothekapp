@@ -1819,7 +1819,7 @@ class _RitualDetailSheet extends StatelessWidget {
                               width: 26,
                               height: 26,
                               decoration:
-                                  const WBCoinDecoration(Color(0xFF7A4FB5)),
+                                  const WBCoinDecoration(Color(0xFF8552CB)),
                               alignment: Alignment.center,
                               child: Text('${i + 1}',
                                   style: const TextStyle(

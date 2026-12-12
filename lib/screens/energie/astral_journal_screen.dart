@@ -150,7 +150,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
         'Bewusstsein ausdehnen',
         'Führe die AP-Intention ein'
       ],
-      color: Color(0xFF3F51B5),
+      color: Color(0xFF3F54CB),
     ),
     _AstralTechnique(
       name: 'Hypnagogischer Trance',

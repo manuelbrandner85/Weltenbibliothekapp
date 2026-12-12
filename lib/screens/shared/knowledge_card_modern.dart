@@ -271,7 +271,7 @@ class KnowledgeCardModern extends StatelessWidget {
       case 'research':
         return const Color(0xFF3498DB); // Blue
       case 'forbidden_knowledge':
-        return const Color(0xFF9B59B6); // Purple
+        return const Color(0xFFAC5DCC); // Purple
       case 'ancient_wisdom':
         return const Color(0xFFF39C12); // Orange
       case 'meditation':
@@ -279,9 +279,9 @@ class KnowledgeCardModern extends StatelessWidget {
       case 'astrology':
         return const Color(0xFFE91E63); // Pink
       case 'energy_work':
-        return const Color(0xFF00BCD4); // Cyan
+        return const Color(0xFF00D3ED); // Cyan
       case 'consciousness':
-        return const Color(0xFF9C27B0); // Deep Purple
+        return const Color(0xFFAD22C5); // Deep Purple
       default:
         return const Color(0xFF95A5A6); // Gray
     }

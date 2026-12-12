@@ -88,9 +88,9 @@ class StudyPaper {
       case 'review':
         return const Color(0xFF42A5F5);
       case 'cohort':
-        return const Color(0xFF26C6DA);
+        return const Color(0xFF1EDCF4);
       case 'observational':
-        return const Color(0xFFB935CF);
+        return const Color(0xFFCE31E8);
       case 'case':
         return const Color(0xFFFF7043);
       default:

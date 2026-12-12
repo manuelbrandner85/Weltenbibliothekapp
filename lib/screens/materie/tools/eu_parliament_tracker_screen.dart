@@ -289,7 +289,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
             gradient: RadialGradient(
               center: Alignment(0, -0.3),
               radius: 1.5,
-              colors: [Color(0x550D47A1), Color(0x33082E5C), _bgDark],
+              colors: [Color(0x550549B4), Color(0x33082E5C), _bgDark],
             ),
           ),
         ),

@@ -159,7 +159,7 @@ class _AchievementUnlockDialogState extends State<AchievementUnlockDialog>
                       end: Alignment.bottomRight,
                       colors: [
                         const Color(0xFF1A237E).withValues(alpha: 0.95),
-                        const Color(0xFF0D47A1).withValues(alpha: 0.95),
+                        const Color(0xFF0549B4).withValues(alpha: 0.95),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(24),
@@ -464,7 +464,7 @@ class _AchievementToastState extends State<AchievementToast>
               gradient: LinearGradient(
                 colors: [
                   const Color(0xFF1A237E).withValues(alpha: 0.95),
-                  const Color(0xFF0D47A1).withValues(alpha: 0.95),
+                  const Color(0xFF0549B4).withValues(alpha: 0.95),
                 ],
               ),
               borderRadius: BorderRadius.circular(16),

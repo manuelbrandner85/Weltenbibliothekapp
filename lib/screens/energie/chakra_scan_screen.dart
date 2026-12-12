@@ -163,7 +163,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
     {
       'name': 'Kronen-Chakra',
       'sanskrit': 'Sahasrara',
-      'color': Color(0xFF9C27B0),
+      'color': Color(0xFFAD22C5),
       'emoji': '🟣',
       'element': 'Bewusstsein',
       'location': 'Scheitel',

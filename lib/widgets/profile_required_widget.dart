@@ -59,7 +59,7 @@ class ProfileRequiredWidget extends StatelessWidget {
             Container(
               width: 80,
               height: 80,
-              decoration: WBCoinDecoration(Color(0xFF00BCD4)),
+              decoration: WBCoinDecoration(Color(0xFF00D3ED)),
               child: const Center(
                 child: Icon(Icons.person_add_outlined,
                     size: 40, color: WBCoinDecoration.ink),

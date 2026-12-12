@@ -251,7 +251,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
                             width: 28,
                             height: 28,
                             alignment: Alignment.center,
-                            decoration: WBCoinDecoration(Color(0xFF7A4FB5)),
+                            decoration: WBCoinDecoration(Color(0xFF8552CB)),
                             child: Text(
                               String.fromCharCode(65 + i),
                               style: const TextStyle(

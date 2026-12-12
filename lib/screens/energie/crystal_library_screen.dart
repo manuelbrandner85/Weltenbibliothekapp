@@ -892,7 +892,7 @@ const List<_MineralEntry> _kMinerals = [
     element: 'Wind',
     tags: ['Beruhigend', 'Intuition', 'Schlaf', 'Meditation'],
     emoji: '💜',
-    displayColor: Color(0xFF9C27B0),
+    displayColor: Color(0xFFAD22C5),
   ),
   _MineralEntry(
     name: 'Rosenquarz',
@@ -956,7 +956,7 @@ const List<_MineralEntry> _kMinerals = [
     element: 'Wind',
     tags: ['Transformation', 'Schutz', 'Magie', 'Intuition'],
     emoji: '🌊',
-    displayColor: Color(0xFF1976D2),
+    displayColor: Color(0xFF107EEB),
   ),
   _MineralEntry(
     name: 'Obsidian',
@@ -1020,7 +1020,7 @@ const List<_MineralEntry> _kMinerals = [
     element: 'Sturm',
     tags: ['Schutz', 'Kommunikation', 'Heilung', 'Reisen'],
     emoji: '🩵',
-    displayColor: Color(0xFF00BCD4),
+    displayColor: Color(0xFF00D3ED),
   ),
   _MineralEntry(
     name: 'Hämatit',
@@ -1052,7 +1052,7 @@ const List<_MineralEntry> _kMinerals = [
     element: 'Wind',
     tags: ['Konzentration', 'Klarheit', 'Lernstein', 'EMF-Schutz'],
     emoji: '🟣',
-    displayColor: Color(0xFF7E57C2),
+    displayColor: Color(0xFF895AD9),
   ),
   _MineralEntry(
     name: 'Tigerauge',
@@ -1180,7 +1180,7 @@ const List<_MineralEntry> _kMinerals = [
     element: 'Wind',
     tags: ['Hellsehen', 'Drittes Auge', 'Intuition', 'Meditation'],
     emoji: '🔷',
-    displayColor: Color(0xFF1976D2),
+    displayColor: Color(0xFF107EEB),
   ),
   _MineralEntry(
     name: 'Moldavit',

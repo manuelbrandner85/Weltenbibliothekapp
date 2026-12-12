@@ -207,8 +207,8 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
   // ── Farben ───────────────────────────────────────────────────────────────
   static const _bg = Color(0xFF070608);
   static const _card = Color(0xFF0E0C10);
-  static const _purple = Color(0xFFB935CF);
-  static const _teal = Color(0xFF26C6DA);
+  static const _purple = Color(0xFFCE31E8);
+  static const _teal = Color(0xFF1EDCF4);
   static const _gold = Color(0xFFFFD54F);
   static const _retroRed = Color(0xFFEF5350);
 
@@ -235,7 +235,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     'Saturn': Color(0xFFBCAAA4),
     'Uranus': Color(0xFF80DEEA),
     'Neptun': Color(0xFF42A5F5),
-    'Pluto': Color(0xFFB935CF),
+    'Pluto': Color(0xFFCE31E8),
   };
 
   static const Map<String, String> _planetMeanings = {

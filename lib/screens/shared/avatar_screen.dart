@@ -17,7 +17,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 const Color _kMaterie = Color(0xFFE53935);
 const Color _kEnergie = Color(0xFF7C4DFF);
-const Color _kVorhang = Color(0xFFDDB239);
+const Color _kVorhang = Color(0xFFEBBE3A);
 const Color _kUrsprung = Color(0xFF00E9BB);
 const Color _kBg = Color(0xFF100E0C);
 const Color _kSurface = Color(0xFF201B18);
@@ -455,7 +455,7 @@ class AvatarPainter extends CustomPainter {
       Color(0xFFFFEE58), // Solarplexus — Gelb
       Color(0xFF66BB6A), // Herz — Grün
       Color(0xFF42A5F5), // Hals — Blau
-      Color(0xFF7E57C2), // Stirn — Indigo
+      Color(0xFF895AD9), // Stirn — Indigo
       Color(0xFFE091EE), // Krone — Violett
     ];
 

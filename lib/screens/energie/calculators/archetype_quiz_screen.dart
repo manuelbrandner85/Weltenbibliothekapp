@@ -107,7 +107,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
       emoji: '🎨',
       trait: 'Vision · Kreation',
       shadow: 'Perfektionismus, blockierte Vision',
-      color: Color(0xFF9C27B0),
+      color: Color(0xFFAD22C5),
     ),
     _Archetype(
       name: 'Herrscher',

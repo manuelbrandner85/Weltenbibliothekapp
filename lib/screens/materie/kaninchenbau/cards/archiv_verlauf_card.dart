@@ -19,7 +19,7 @@ class ArchivVerlaufCard extends StatelessWidget {
         title: 'Archiv-Verlauf',
         caption: 'Wie die Webseite früher aussah: gespeicherte Fassungen',
         icon: Icons.history,
-        accent: const Color(0xFF7E57C2),
+        accent: const Color(0xFF895AD9),
         items: items,
         loading: loading,
         emptyText: 'Keine gespeicherte Fassung dieser Webadresse gefunden.',

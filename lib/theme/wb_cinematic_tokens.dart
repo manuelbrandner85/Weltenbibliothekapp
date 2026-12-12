@@ -99,11 +99,11 @@ class WBCinematic extends ThemeExtension<WBCinematic> {
       glow: Color(0x669E38FF),
     ),
     vorhang: WBWorldPalette(
-      primary: Color(0xFFDDB239),
+      primary: Color(0xFFEBBE3A),
       deep: Color(0xFF1A1500),
       highlight: Color(0xFFFFE9A0),
-      label: Color(0xFFF6D765),
-      glow: Color(0x66DDB239),
+      label: Color(0xFFFFDE66),
+      glow: Color(0x66EBBE3A),
     ),
     ursprung: WBWorldPalette(
       primary: Color(0xFF00E9BB),
@@ -147,15 +147,15 @@ class WBCinematic extends ThemeExtension<WBCinematic> {
       primary: Color(0xFF1565C0), // Blau (Marken-Identitaet, dunkel fuer Cream)
       deep: Color(0xFFE3F2FD), // Sehr helles Blau
       highlight: Color(0xFF0A2452), // Dunkles Navy fuer Kontrast
-      label: Color(0xFF1976D2),
+      label: Color(0xFF107EEB),
       glow: Color(0x331565C0),
     ),
     energie: WBWorldPalette(
-      primary: Color(0xFF7B1FA2), // Dunkles Lila
+      primary: Color(0xFF871AB5), // Dunkles Lila
       deep: Color(0xFFF3E5F5), // Lavendelweiß
       highlight: Color(0xFF4A148C),
-      label: Color(0xFF9C27B0),
-      glow: Color(0x337B1FA2),
+      label: Color(0xFFAD22C5),
+      glow: Color(0x33871AB5),
     ),
     vorhang: WBWorldPalette(
       primary: Color(0xFFB89344), // Dunkleres Gold
@@ -175,7 +175,7 @@ class WBCinematic extends ThemeExtension<WBCinematic> {
       primary: Color(0xFF5C6BC0), // Indigoblau
       deep: Color(0xFFE8EAF6),
       highlight: Color(0xFF1A237E),
-      label: Color(0xFF3F51B5),
+      label: Color(0xFF3F54CB),
       glow: Color(0x335C6BC0),
     ),
     blurLight: 16,

@@ -17,7 +17,7 @@ class NebentaetigkeitenCard extends StatelessWidget {
         title: 'Nebentätigkeiten',
         caption: 'Was Abgeordnete neben dem Mandat tun und angeben',
         icon: Icons.business_center,
-        accent: const Color(0xFF26A69A),
+        accent: const Color(0xFF22BAAC),
         items: items,
         loading: loading,
         emptyText: 'Keine angegebenen Nebentätigkeiten gefunden.',

@@ -184,11 +184,11 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
     return [
       IconButton(
         tooltip: 'Suchen',
-        icon: const Icon(Icons.search_rounded, color: Color(0xFFDDB239)),
+        icon: const Icon(Icons.search_rounded, color: Color(0xFFEBBE3A)),
         iconSize: 22,
         onPressed: () => GlobalSearchSheet.open(context),
       ),
-      const NotificationCenterButton(accent: Color(0xFFDDB239)),
+      const NotificationCenterButton(accent: Color(0xFFEBBE3A)),
       // Debug-Indikator (nur Debug-Build)
       if (kDebugMode) _DebugAdminBadge(adminState: adminState),
       // (Admin-Dashboard-Zugang ist jetzt prominenter Banner unter AppBar.)

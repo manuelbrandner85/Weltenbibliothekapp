@@ -97,7 +97,7 @@ class RealtimeNotificationService {
           title: 'Seelenporträt geteilt',
           body: '+10 XP - Wissen ist Multiplikation.',
           icon: Icons.picture_as_pdf_rounded,
-          accent: const Color(0xFFDDB239),
+          accent: const Color(0xFFEBBE3A),
         ));
         return;
       case ActivityKind.achievementUnlock:

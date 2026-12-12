@@ -61,7 +61,7 @@ extension _Widgets3 on _EnergieLiveChatScreenState {
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: _myMood == e
-                          ? const Color(0xFF9B51E0)
+                          ? const Color(0xFFA951FB)
                           : Colors.grey.withValues(alpha: 0.2),
                     ),
                   ),

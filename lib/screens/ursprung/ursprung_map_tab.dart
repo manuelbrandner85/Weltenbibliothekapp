@@ -69,7 +69,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
   static Color _accentFor(String cat) {
     switch (cat) {
       case 'rv':
-        return const Color(0xFFB935CF);
+        return const Color(0xFFCE31E8);
       case 'ufo':
         return const Color(0xFF42A5F5);
       case 'archaeology':
@@ -77,7 +77,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
       case 'tradition':
         return const Color(0xFFFFCA28);
       case 'cymatics':
-        return const Color(0xFF26C6DA);
+        return const Color(0xFF1EDCF4);
       default:
         return _cyan;
     }

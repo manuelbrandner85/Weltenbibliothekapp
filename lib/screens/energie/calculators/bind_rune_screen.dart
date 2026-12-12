@@ -67,7 +67,7 @@ class BindRuneScreen extends StatefulWidget {
 class _BindRuneScreenState extends State<BindRuneScreen> {
   final Set<int> _selected = {}; // Indices in _runes
   final _intentionCtrl = TextEditingController();
-  static const _gold = Color(0xFFDDB239);
+  static const _gold = Color(0xFFEBBE3A);
   static const _bg = Color(0xFF080609);
   static const _kWeek = 'bind_rune_week_v1';
 
@@ -431,7 +431,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
       child: Text(
         '24 RUNEN · ${_selected.length}/3 gewählt',
         style: const TextStyle(
-            color: Color(0xFFDDB239),
+            color: Color(0xFFEBBE3A),
             fontSize: 14,
             fontWeight: FontWeight.w800,
             letterSpacing: 0),

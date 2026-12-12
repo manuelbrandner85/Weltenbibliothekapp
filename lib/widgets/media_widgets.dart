@@ -37,7 +37,7 @@ class VideoPreviewWidget extends StatelessWidget {
             height: 60,
             decoration: WBBoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFFE91E63), Color(0xFF9C27B0)],
+                colors: [Color(0xFFE91E63), Color(0xFFAD22C5)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -180,7 +180,7 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
               const GradientIcon(
                 icon: Icons.gif_box,
                 size: 28,
-                colors: [Color(0xFF00BCD4), Color(0xFF3F51B5)],
+                colors: [Color(0xFF00D3ED), Color(0xFF3F54CB)],
               ),
               const SizedBox(width: 12),
               const Text(
@@ -243,7 +243,7 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
                       decoration: WBBoxDecoration(
                         gradient: isSelected
                             ? const LinearGradient(
-                                colors: [Color(0xFF00BCD4), Color(0xFF3F51B5)],
+                                colors: [Color(0xFF00D3ED), Color(0xFF3F54CB)],
                               )
                             : null,
                         color: isSelected

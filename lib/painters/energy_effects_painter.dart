@@ -16,7 +16,7 @@ class EnergyBeamPainter extends CustomPainter {
     required this.materieButtonCenter,
     required this.energieButtonCenter,
     this.materieColor = const Color(0xFF2196F3),
-    this.energieColor = const Color(0xFF9C27B0),
+    this.energieColor = const Color(0xFFAD22C5),
   });
 
   @override

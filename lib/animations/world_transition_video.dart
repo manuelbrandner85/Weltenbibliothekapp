@@ -94,7 +94,7 @@ class _WorldTransitionVideoState extends State<WorldTransitionVideo>
           primary: Color(0xFF1970FF),
           secondary: Color(0xFF6395FF),
           deep: Color(0xFF040D1F),
-          glow: Color(0xFF0D47A1),
+          glow: Color(0xFF0549B4),
         );
       case 'energie':
         return const _WorldColors(
@@ -105,8 +105,8 @@ class _WorldTransitionVideoState extends State<WorldTransitionVideo>
         );
       case 'vorhang':
         return const _WorldColors(
-          primary: Color(0xFFDDB239),
-          secondary: Color(0xFFF6D765),
+          primary: Color(0xFFEBBE3A),
+          secondary: Color(0xFFFFDE66),
           deep: Color(0xFF0D0B00),
           glow: Color(0xFF8B7532),
         );
@@ -122,7 +122,7 @@ class _WorldTransitionVideoState extends State<WorldTransitionVideo>
           primary: Color(0xFF1970FF),
           secondary: Color(0xFF6395FF),
           deep: Color(0xFF040D1F),
-          glow: Color(0xFF0D47A1),
+          glow: Color(0xFF0549B4),
         );
     }
   }

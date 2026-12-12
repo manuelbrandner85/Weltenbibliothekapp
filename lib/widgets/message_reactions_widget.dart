@@ -35,12 +35,12 @@ class MessageReactionsWidget extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: WBBoxDecoration(
               color: hasReacted
-                  ? const Color(0xFF9B51E0).withValues(alpha: 0.3)
+                  ? const Color(0xFFA951FB).withValues(alpha: 0.3)
                   : Colors.black.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
                 color: hasReacted
-                    ? const Color(0xFF9B51E0)
+                    ? const Color(0xFFA951FB)
                     : Colors.white.withValues(alpha: 0.2),
                 width: 1,
               ),

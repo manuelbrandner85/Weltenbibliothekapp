@@ -168,7 +168,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
           width: 56,
           height: 56,
           alignment: Alignment.center,
-          decoration: const WBCoinDecoration(Color(0xFF7A4FB5)),
+          decoration: const WBCoinDecoration(Color(0xFF8552CB)),
           child: const Text(
             '∞',
             style: TextStyle(fontSize: 34, color: WBCoinDecoration.ink),
@@ -280,7 +280,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                     child: Container(
                       width: 120,
                       height: 120,
-                      decoration: WBCoinDecoration(Color(0xFF7A4FB5)),
+                      decoration: WBCoinDecoration(Color(0xFF8552CB)),
                       child: Center(
                         child: Text(
                           _breathCtrl.value > 0.5 ? 'Einatmen' : 'Ausatmen',
@@ -858,7 +858,7 @@ const List<Map<String, dynamic>> _kAlchemySymbols = [
     'glyph': '⚗',
     'name': 'Stein der Weisen',
     'element': 'Das große Ziel',
-    'color': Color(0xFFB935CF),
+    'color': Color(0xFFCE31E8),
     'meaning':
         'Er sollte Blei in Gold verwandeln. Gefunden hat ihn niemand. Viele lasen ihn als Bild dafür, selbst zu reifen.',
     'spiritual': 'Reifen · Vollendung',
@@ -867,7 +867,7 @@ const List<Map<String, dynamic>> _kAlchemySymbols = [
     'glyph': '✶',
     'name': 'Elixier',
     'element': 'Der fünfte Stoff',
-    'color': Color(0xFF26C6DA),
+    'color': Color(0xFF1EDCF4),
     'meaning':
         'Ein sagenhafter Trank, der gesund und jung halten sollte. Heute ein Bild für das, was dir neue Kraft gibt.',
     'spiritual': 'Leben · Kraft',

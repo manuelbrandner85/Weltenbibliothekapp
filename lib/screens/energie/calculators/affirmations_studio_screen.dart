@@ -750,8 +750,8 @@ const List<_Category> _categories = [
     'Fokus & Kraft',
     '⚡',
     'Erst das Wichtige, dann der Rest.',
-    Color(0xFF26C6DA),
-    Color(0xFF1976D2),
+    Color(0xFF1EDCF4),
+    Color(0xFF107EEB),
     [
       'Ich konzentriere mich auf das, was ich beeinflussen kann.',
       'Meine Gedanken sind klar und scharf.',
@@ -766,8 +766,8 @@ const List<_Category> _categories = [
     'Abends',
     '🌙',
     'Loslassen ist eine heilige Kunst.',
-    Color(0xFF7E57C2),
-    Color(0xFF5E35B1),
+    Color(0xFF895AD9),
+    Color(0xFF6433C6),
     [
       'Ich entlasse den Tag, er hat seine Arbeit getan.',
       'Mein Körper sinkt in tiefe Erholung.',
@@ -814,7 +814,7 @@ const List<_Category> _categories = [
     'Heilung',
     '🌿',
     'Dein Körper kennt den Weg.',
-    Color(0xFF26A69A),
+    Color(0xFF22BAAC),
     Color(0xFF00695C),
     [
       'Jede Zelle in mir erinnert sich an Gesundheit.',
@@ -863,7 +863,7 @@ const List<_Category> _categories = [
     '✨',
     'Du bist nie allein.',
     Color(0xFF9E38FF),
-    Color(0xFF7B1FA2),
+    Color(0xFF871AB5),
     [
       'Ich vertraue dem unsichtbaren Plan, der mich trägt.',
       'Ich bin verbunden mit allem, was lebt.',

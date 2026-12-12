@@ -582,7 +582,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           _buildStorySection(
             'FRÜHE ERWACHSENENZEIT (21-35 Jahre)',
             _getYoungAdultText(name, _destinyNumber),
-            const Color(0xFF7B1FA2),
+            const Color(0xFF871AB5),
           ),
         ],
       ),
@@ -620,7 +620,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           _buildStorySection(
             'Verborgene Talente (jetzt aktivieren!)',
             _getHiddenTalentsText(name, _hebrewFullName),
-            const Color(0xFF00BCD4),
+            const Color(0xFF00D3ED),
           ),
         ],
       ),

@@ -61,7 +61,7 @@ class ResearchHubScreen extends StatelessWidget {
               icon: Icons.hub_outlined,
               title: 'Cross-Reference',
               subtitle: '12 Quellen parallel durchsuchen',
-              color: const Color(0xFFB935CF),
+              color: const Color(0xFFCE31E8),
               screen: const CrossReferenceScreen(),
             ),
             _toolCard(
@@ -101,7 +101,7 @@ class ResearchHubScreen extends StatelessWidget {
               icon: Icons.auto_stories_outlined,
               title: 'Forschungs-Archiv',
               subtitle: 'Freie Studien aus OpenAlex',
-              color: const Color(0xFF26A69A),
+              color: const Color(0xFF22BAAC),
               screen: const ResearchArchiveScreen(roomId: 'recherche'),
             ),
             _toolCard(

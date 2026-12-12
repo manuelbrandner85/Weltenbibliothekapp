@@ -24,7 +24,7 @@ import '../../widgets/cinematic/wb_vignette.dart';
 
 const Color _kBg = Color(0xFF030212);
 const Color _kPortalGold = Color(0xFFFFD86B);
-const Color _kPortalAmber = Color(0xFFDDB239);
+const Color _kPortalAmber = Color(0xFFEBBE3A);
 const Color _kShadowDeep = Color(0xFF1B0B2A);
 const Color _kShadowRed = Color(0xFFB23A6B);
 const Color _kShadowPurple = Color(0xFF5B2A8A);

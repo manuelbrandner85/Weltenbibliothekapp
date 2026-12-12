@@ -65,12 +65,12 @@ class _ProfileQuestBannerState extends State<ProfileQuestBanner> {
               borderRadius: BorderRadius.circular(14),
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFFDDB239).withValues(alpha: 0.18),
-                  const Color(0xFFDDB239).withValues(alpha: 0.06),
+                  const Color(0xFFEBBE3A).withValues(alpha: 0.18),
+                  const Color(0xFFEBBE3A).withValues(alpha: 0.06),
                 ],
               ),
               border: Border.all(
-                color: const Color(0xFFDDB239).withValues(alpha: 0.45),
+                color: const Color(0xFFEBBE3A).withValues(alpha: 0.45),
               ),
             ),
             child: Row(
@@ -80,13 +80,13 @@ class _ProfileQuestBannerState extends State<ProfileQuestBanner> {
                   height: 38,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: const Color(0xFFDDB239).withValues(alpha: 0.18),
+                    color: const Color(0xFFEBBE3A).withValues(alpha: 0.18),
                     border: Border.all(
-                      color: const Color(0xFFDDB239).withValues(alpha: 0.6),
+                      color: const Color(0xFFEBBE3A).withValues(alpha: 0.6),
                     ),
                   ),
                   child: const Icon(Icons.person_add_alt_1_rounded,
-                      color: Color(0xFFDDB239), size: 20),
+                      color: Color(0xFFEBBE3A), size: 20),
                 ),
                 const SizedBox(width: 12),
                 const Expanded(
@@ -115,7 +115,7 @@ class _ProfileQuestBannerState extends State<ProfileQuestBanner> {
                   ),
                 ),
                 const Icon(Icons.chevron_right_rounded,
-                    color: Color(0xFFDDB239)),
+                    color: Color(0xFFEBBE3A)),
                 IconButton(
                   tooltip: 'Schließen',
                   padding: EdgeInsets.zero,

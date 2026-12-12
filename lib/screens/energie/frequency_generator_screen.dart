@@ -209,15 +209,15 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
   Color _getCategoryColor(String category) {
     switch (category) {
       case 'solfeggio':
-        return const Color(0xFF9C27B0);
+        return const Color(0xFFAD22C5);
       case 'chakra':
         return const Color(0xFFE91E63);
       case 'planetary':
-        return const Color(0xFF3F51B5);
+        return const Color(0xFF3F54CB);
       case 'binaural':
-        return const Color(0xFF00BCD4);
+        return const Color(0xFF00D3ED);
       default:
-        return const Color(0xFF9C27B0);
+        return const Color(0xFFAD22C5);
     }
   }
 
@@ -348,7 +348,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
               return Container(
                 width: 48,
                 height: 48,
-                decoration: WBCoinDecoration(Color(0xFF7A4FB5)),
+                decoration: WBCoinDecoration(Color(0xFF8552CB)),
                 child: Center(
                   child: Icon(
                     _isPlaying ? Icons.music_note : Icons.music_off,
@@ -495,7 +495,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
               Container(
                 width: 60,
                 height: 60,
-                decoration: WBCoinDecoration(Color(0xFF7A4FB5)),
+                decoration: WBCoinDecoration(Color(0xFF8552CB)),
                 child: Center(
                   child: WBEmojiIcon(_activePreset!.icon, size: 30),
                 ),
@@ -641,7 +641,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
             Container(
               width: 50,
               height: 50,
-              decoration: WBCoinDecoration(Color(0xFF7A4FB5)),
+              decoration: WBCoinDecoration(Color(0xFF8552CB)),
               child: Center(
                 child: WBEmojiIcon(preset.icon, size: 24),
               ),

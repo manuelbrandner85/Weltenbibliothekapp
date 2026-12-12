@@ -29,10 +29,10 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
   late final AnimationController _waveCtrl;
 
   final List<_Preset> _presets = const [
-    _Preset('Delta', 2.0, 'Tiefschlaf · Heilung', Color(0xFF3F51B5)),
+    _Preset('Delta', 2.0, 'Tiefschlaf · Heilung', Color(0xFF3F54CB)),
     _Preset('Theta', 6.0, 'Tiefe Meditation', Color(0xFF8A2BE2)),
     _Preset('Schumann', 7.83, 'Erd-Resonanz', Color(0xFF00E9BB)),
-    _Preset('Alpha', 10.0, 'Entspannte Wachheit', Color(0xFF00BCD4)),
+    _Preset('Alpha', 10.0, 'Entspannte Wachheit', Color(0xFF00D3ED)),
     _Preset('Beta', 18.0, 'Aktives Denken', Color(0xFFFFD700)),
     _Preset('Gamma', 40.0, 'Einsicht & Flow', Color(0xFFFF4081)),
     _Preset('Solfeggio', 528.0, 'Ton der Liebe (Hz)', Color(0xFFFFAB40)),

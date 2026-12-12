@@ -51,7 +51,7 @@ class MapLayers {
     id: 'symbol',
     label: 'Symbol-Orte',
     world: 'vorhang',
-    color: Color(0xFFDDB239),
+    color: Color(0xFFEBBE3A),
     icon: Icons.visibility,
   );
   static const historisch = MapLayer(

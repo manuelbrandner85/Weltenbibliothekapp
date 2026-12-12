@@ -221,7 +221,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
       backgroundColor: _bg,
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.materie),
-        backgroundColor: const Color(0xFF0D47A1),
+        backgroundColor: const Color(0xFF0549B4),
         elevation: 0,
         title: const Text('Ereignisprognose',
             style: TextStyle(
@@ -249,7 +249,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
         decoration: const WBBoxDecoration(
           world: WBWorld.materie,
           gradient: LinearGradient(
-            colors: [Color(0xFF0D47A1), Color(0xFF1A1A1A), Color(0xFF000000)],
+            colors: [Color(0xFF0549B4), Color(0xFF1A1A1A), Color(0xFF000000)],
           ),
         ),
         child: TabBarView(

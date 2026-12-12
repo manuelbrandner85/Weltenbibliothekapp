@@ -36,7 +36,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
           Container(
             width: 48,
             height: 48,
-            decoration: WBCoinDecoration(Color(0xFF7A4FB5)),
+            decoration: WBCoinDecoration(Color(0xFF8552CB)),
             child: Center(
               child: Text(
                 month.toString().padLeft(2, '0'),
@@ -103,7 +103,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
           Container(
             width: 40,
             height: 40,
-            decoration: WBCoinDecoration(Color(0xFF7A4FB5)),
+            decoration: WBCoinDecoration(Color(0xFF8552CB)),
             child: Center(
               child: Text(
                 energy.toString(),

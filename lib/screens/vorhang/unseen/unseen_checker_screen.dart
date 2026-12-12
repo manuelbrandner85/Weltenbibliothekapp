@@ -86,7 +86,7 @@ class _UnseenCheckerScreenState extends State<UnseenCheckerScreen> {
           CheckboxListTile(
             contentPadding: EdgeInsets.zero,
             controlAffinity: ListTileControlAffinity.leading,
-            activeColor: const Color(0xFFDDB239),
+            activeColor: const Color(0xFFEBBE3A),
             checkColor: Colors.black,
             value: _chosen.contains(i),
             onChanged: (on) => setState(

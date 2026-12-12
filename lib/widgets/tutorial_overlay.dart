@@ -39,7 +39,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
           '🌍 Internationale Perspektiven',
       icon: Icons.public,
       iconColor: Color(0xFF2196F3),
-      backgroundColor: Color(0xFF0D47A1),
+      backgroundColor: Color(0xFF0549B4),
     ),
     TutorialStep(
       title: 'ENERGIE - Die spirituelle Dimension',
@@ -49,7 +49,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
           '🎴 Tarot-System\n'
           '🔮 Mystische Symbole',
       icon: Icons.self_improvement,
-      iconColor: Color(0xFF9C27B0),
+      iconColor: Color(0xFFAD22C5),
       backgroundColor: Color(0xFF4A148C),
     ),
     TutorialStep(

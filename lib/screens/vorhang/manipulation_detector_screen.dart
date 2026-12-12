@@ -14,7 +14,7 @@ import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../shared/lehre_screens.dart';
 
-const _gold = Color(0xFFDDB239);
+const _gold = Color(0xFFEBBE3A);
 
 /// One color per technique, the same in the text and in its card.
 const _markColors = [

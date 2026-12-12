@@ -33,7 +33,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
       'Coherent Breathing',
       '6s ein / 6s aus',
       [_BreathStep('Einatmen', 6), _BreathStep('Ausatmen', 6)],
-      Color(0xFF00BCD4),
+      Color(0xFF00D3ED),
     ),
     _BreathPattern(
       'Energy Gathering',

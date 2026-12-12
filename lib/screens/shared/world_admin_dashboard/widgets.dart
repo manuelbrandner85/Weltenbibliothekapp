@@ -482,7 +482,7 @@ class _UserTile extends StatelessWidget {
               if (user.isShadowBanned)
                 const _MiniPill(
                   label: '👻 Shadow',
-                  color: Color(0xFF9C27B0),
+                  color: Color(0xFFAD22C5),
                   tooltip:
                       'Shadow-gesperrt: Nutzer sieht eigene Posts, andere nicht',
                 ),
@@ -623,7 +623,7 @@ class _UserTile extends StatelessWidget {
                         const Color(0xFF9575CD), onNotes!),
                   if (onModuleAccess != null && AppRoles.canBanUsers(actorRole))
                     _ActionBtn(Icons.school_rounded, 'Module',
-                        const Color(0xFF26C6DA), onModuleAccess!),
+                        const Color(0xFF1EDCF4), onModuleAccess!),
                   if (onGrantXp != null)
                     _ActionBtn(Icons.auto_awesome_rounded, 'XP vergeben',
                         const Color(0xFFFFC107), onGrantXp!),
@@ -635,7 +635,7 @@ class _UserTile extends StatelessWidget {
                     _ActionBtn(
                       Icons.visibility_off_rounded,
                       user.isShadowBanned ? 'Shadow auf' : 'Shadow-Ban',
-                      const Color(0xFF9C27B0),
+                      const Color(0xFFAD22C5),
                       onShadowBan!,
                     ),
                   // v123: Temp-Mute (admin+)
@@ -1462,7 +1462,7 @@ class _ActivityHeatmapBlockState extends State<_ActivityHeatmapBlock> {
   static const _worldColors = {
     'materie': Color(0xFF1970FF),
     'energie': Color(0xFF9E38FF),
-    'vorhang': Color(0xFFDDB239),
+    'vorhang': Color(0xFFEBBE3A),
     'ursprung': Color(0xFF00E9BB),
   };
 

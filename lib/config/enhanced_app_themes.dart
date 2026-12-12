@@ -25,11 +25,11 @@ class EnhancedAppThemes {
 
   // Weltenbibliothek-Spezifische Farben
   // Energie-Welt (Spirituell, Bewusstsein)
-  static const Color energiePrimary = Color(0xFF7E57C2); // Deep Purple 400
-  static const Color energieSecondary = Color(0xFF26C6DA); // Cyan 400
-  static const Color energieAccent = Color(0xFFB935CF); // Purple 400
-  static const Color energieGradientStart = Color(0xFF7E57C2);
-  static const Color energieGradientEnd = Color(0xFF26C6DA);
+  static const Color energiePrimary = Color(0xFF895AD9); // Deep Purple 400
+  static const Color energieSecondary = Color(0xFF1EDCF4); // Cyan 400
+  static const Color energieAccent = Color(0xFFCE31E8); // Purple 400
+  static const Color energieGradientStart = Color(0xFF895AD9);
+  static const Color energieGradientEnd = Color(0xFF1EDCF4);
 
   // Materie-Welt (Recherche, Fakten)
   // Aligned with WBCinematic.materie (blue) - single source of truth.
@@ -40,10 +40,10 @@ class EnhancedAppThemes {
   static const Color materieGradientEnd = Color(0xFF1970FF);
 
   // Vorhang-Welt (Dunkle Psychologie & Elite-Strategien)
-  static const Color vorhangPrimary = Color(0xFFDDB239); // Gold
+  static const Color vorhangPrimary = Color(0xFFEBBE3A); // Gold
   static const Color vorhangSecondary = Color(0xFFFFD700); // Goldglanz
-  static const Color vorhangAccent = Color(0xFFF6D765); // Helles Gold
-  static const Color vorhangGradientStart = Color(0xFFDDB239);
+  static const Color vorhangAccent = Color(0xFFFFDE66); // Helles Gold
+  static const Color vorhangGradientStart = Color(0xFFEBBE3A);
   static const Color vorhangGradientEnd = Color(0xFFFFD700);
   static const Color vorhangBackground = Color(0xFF000000); // Schwarz
 
@@ -62,7 +62,7 @@ class EnhancedAppThemes {
 
   // Light Mode Colors
   static const Color lightPrimary = Color(0xFF0086FC); // Blue 600
-  static const Color lightSecondary = Color(0xFF7E57C2); // Deep Purple 400
+  static const Color lightSecondary = Color(0xFF895AD9); // Deep Purple 400
   static const Color lightBackground = Color(0xFFFAFAFA); // Grey 50
   static const Color lightSurface = Color(0xFFFFFFFF); // White
   static const Color lightError = Color(0xFFD32F2F); // Red 700

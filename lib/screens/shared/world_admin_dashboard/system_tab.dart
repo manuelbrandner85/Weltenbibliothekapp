@@ -250,7 +250,7 @@ class _SystemTabState extends State<_SystemTab> {
         title: Row(children: [
           Icon(
             hasError ? Icons.warning_rounded : Icons.check_circle_rounded,
-            color: hasError ? Colors.orange : const Color(0xFF26A69A),
+            color: hasError ? Colors.orange : const Color(0xFF22BAAC),
           ),
           const SizedBox(width: 8),
           const Text('Worker-Diagnose',

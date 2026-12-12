@@ -429,7 +429,7 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
         decoration: WBBoxDecoration(
           world: WBWorld.energie,
           gradient: LinearGradient(
-            colors: [Color(0xFF7B1FA2), Color(0xFF000000)],
+            colors: [Color(0xFF871AB5), Color(0xFF000000)],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),

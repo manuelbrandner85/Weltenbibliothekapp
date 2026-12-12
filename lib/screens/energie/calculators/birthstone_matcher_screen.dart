@@ -138,7 +138,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(Icons.diamond_outlined,
-                size: 56, color: Color(0xFFDDB239)),
+                size: 56, color: Color(0xFFEBBE3A)),
             const SizedBox(height: 16),
             const Text(
               'Profil mit Geburtsdatum benötigt',
@@ -167,7 +167,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
               icon: const Icon(Icons.edit, size: 18),
               label: const Text('Profil bearbeiten'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFDDB239),
+                backgroundColor: const Color(0xFFEBBE3A),
                 foregroundColor: Colors.black,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 20, vertical: 12),

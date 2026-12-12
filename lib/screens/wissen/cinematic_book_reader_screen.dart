@@ -68,7 +68,7 @@ class _Palette {
         );
       case 'vorhang':
         return const _Palette(
-          primary: Color(0xFFDDB239),
+          primary: Color(0xFFEBBE3A),
           accent: Color(0xFFFFD54F),
           bg: Color(0xFF090807),
           world: WBWorld.vorhang,
