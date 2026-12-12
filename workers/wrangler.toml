@@ -60,6 +60,13 @@ type         = "ratelimit"
 namespace_id = "1002"
 simple       = { limit = 10, period = 60 }
 
+# Gedaechtnis der Bibliothek: AI routes under /api/wissen per IP and minute.
+[[unsafe.bindings]]
+name         = "WISSEN_LIMITER"
+type         = "ratelimit"
+namespace_id = "1003"
+simple       = { limit = 20, period = 60 }
+
 # ⏰ Cron Trigger — Dispatcher drained notification_queue alle 5 Min an FCM.
 # Frequenz: */5 statt jede Minute → 288/Tag statt 1440/Tag, schont Workers
 # Free-Plan-Quota (100k/Tag). Notification-Latenz: Worst Case 5 Min,

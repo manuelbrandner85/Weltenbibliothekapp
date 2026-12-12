@@ -260,8 +260,9 @@ class _LeseBegleiterState extends State<LeseBegleiter> {
     messenger?.showSnackBar(
         const SnackBar(content: Text('Ich schreibe Fragen zu diesem Text …')));
     try {
-      final fragen =
-          await WissenService.instance.lernfragen(widget.titel, widget.text);
+      final fragen = await WissenService.instance.lernfragen(
+          widget.titel, widget.text,
+          tabelle: widget.quelleTabelle, id: widget.quelleId);
       final n = await Lernkarten.hinzufuegen(fragen,
           titel: widget.titel, welt: widget.welt, ort: widget.ort);
       messenger?.hideCurrentSnackBar();
@@ -306,7 +307,10 @@ class _LeseBegleiterState extends State<LeseBegleiter> {
                 icon: Icons.notes_rounded,
                 text: 'Kernaussagen mit Fundstellen',
                 onTap: () => zeigeKernaussagen(context,
-                    titel: widget.titel, text: widget.text),
+                    titel: widget.titel,
+                    text: widget.text,
+                    tabelle: widget.quelleTabelle,
+                    id: widget.quelleId),
               ),
             _Knopf(
               icon: Icons.translate,
@@ -398,9 +402,13 @@ Future<T?> _blatt<T>(BuildContext context, Widget child) =>
 
 /// Key points of a chapter; every point shows the paragraphs it comes from.
 Future<void> zeigeKernaussagen(BuildContext context,
-    {required String titel, required String text}) {
+    {required String titel,
+    required String text,
+    String? tabelle,
+    String? id}) {
   // Asked once; the sheet rebuilds while it is dragged.
-  final future = WissenService.instance.zusammenfassung(titel, text);
+  final future = WissenService.instance
+      .zusammenfassung(titel, text, tabelle: tabelle, id: id);
   return _blatt<void>(
     context,
     FutureBuilder<WissenZusammenfassung>(

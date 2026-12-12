@@ -20,9 +20,11 @@
 //        -> { treffer: [Treffer] }
 //   POST /api/wissen/erklaeren        { begriff, kontext?, welt? }
 //        -> { erklaerung, herkunft, beleg, querverweise: [Treffer], begriff }
-//   POST /api/wissen/zusammenfassung  { titel, text }
+//   POST /api/wissen/zusammenfassung  { tabelle, id } or { titel, text }
+//        With tabelle/id the server loads title and text itself and shares the
+//        result; free client text is answered but never cached.
 //        -> { kernaussagen: [{text, absaetze:[n]}], absaetze: [String] }
-//   POST /api/wissen/lernfragen       { titel, text }
+//   POST /api/wissen/lernfragen       { tabelle, id } or { titel, text }  (same rule)
 //        -> { fragen: [{frage, antwort, absatz}] }
 //   POST /api/wissen/beleg            { aussage, quelle? }
 //        -> { beleg: {stufe, grund} }
@@ -32,27 +34,64 @@
 //
 // Treffer = { id, welt, titel, ort: {art, id?, code?, url?}, auszug, quelle_url,
 //             beleg: {stufe, grund} | null, aehnlichkeit }
+// AI routes (frage, erklaeren, zusammenfassung, lernfragen, beleg, POST bruecken)
+// are limited per IP address by WISSEN_LIMITER and fail closed without it.
+// Bodies are read up to MAX_BODY bytes.
+//
 // ort.art: vorhang_modul | ursprung_modul | buch | artikel | thema | zeitleiste
 //          | symbol | web
 
 import { aiJson, AI_BUSY_MSG } from '../lib/ai.js';
 import { requireAdmin } from '../lib/auth.js';
+import { rateLimitKey } from '../../media.mjs';
+import { readBounded } from './vorhang_detector.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import {
   FRAGE_SYSTEM, WISSEN_SCHWELLE, WISSEN_WELTEN, absaetze, fundstellenBlock,
-  pruefeAntwort, pruefeBeleg, rpc, runWissenIndex, sb, schluessel, suchen, textHash, treffer,
+  cacheSchluessel, pruefeAntwort, pruefeBeleg, quelleText, rpc, runWissenIndex, sb, schluessel,
+  suchen, treffer,
 } from '../lib/wissen.js';
 
 const welt = (w) => (WISSEN_WELTEN.includes(String(w || '')) ? String(w) : null);
 const zahl = (v, d, max) => Math.min(Math.max(parseInt(v || d, 10) || d, 1), max);
 
+export const MAX_BODY = 32 * 1024;
+
+const KI_ROUTEN = new Set([
+  '/api/wissen/frage', '/api/wissen/erklaeren', '/api/wissen/zusammenfassung',
+  '/api/wissen/lernfragen', '/api/wissen/beleg', '/api/wissen/bruecken',
+]);
+
+class ZuGross extends Error {}
+
+/** Reads a JSON body of at most MAX_BODY bytes. */
 async function body(request) {
-  try { return await request.json(); } catch (_) { return {}; }
+  let raw;
+  try {
+    raw = await readBounded(request, MAX_BODY);
+  } catch (_) {
+    throw new ZuGross();
+  }
+  try { return JSON.parse(raw || '{}') || {}; } catch (_) { return {}; }
 }
 
-/** Caches a JSON answer of a POST under a synthetic GET key for [sek] seconds. */
+/** Title and text for summary and questions: from the index when the client
+ *  names a source (shared cache), otherwise the client's text (no cache). */
+async function textQuelle(env, b) {
+  const tabelle = String(b.tabelle || '').slice(0, 60);
+  const id = String(b.id || '').slice(0, 120);
+  if (tabelle && id) {
+    const q = await quelleText(env, tabelle, id).catch(() => null);
+    if (q) return { ...q, teilen: true, tabelle, id };
+  }
+  return { titel: String(b.titel || ''), text: String(b.text || '').slice(0, 20000), teilen: false };
+}
+
+/** Caches a JSON answer of a POST under a synthetic GET key for [sek] seconds.
+ *  The key must be a SHA-256 over every prompt input; null means no cache. */
 async function mitCache(key, sek, fn) {
+  if (!key) return fn();
   const cache = typeof caches !== 'undefined' ? caches.default : null;
   const req = new Request(`https://wissen.cache/${key}`);
   if (cache) {
@@ -190,6 +229,17 @@ export async function handleWissenRoutes(request, env, ctx, url, path, method) {
   if (!path.startsWith('/api/wissen/')) return NO_MATCH;
   const p = url.searchParams;
 
+  if (method === 'POST' && KI_ROUTEN.has(path)) {
+    // Fails closed: without the limiter the free AI quota would be open.
+    if (!env.WISSEN_LIMITER) return errorResponse(AI_BUSY_MSG, 503, 'AI_BUSY');
+    const key = rateLimitKey(request.headers.get('CF-Connecting-IP') || 'unknown');
+    let ok = false;
+    try { ok = (await env.WISSEN_LIMITER.limit({ key })).success; } catch (_) { ok = false; }
+    if (!ok) {
+      return errorResponse('Zu viele Anfragen in kurzer Zeit. Bitte warte eine Minute.', 429, 'RATE_LIMITED');
+    }
+  }
+
   try {
     if (path === '/api/wissen/suche' && method === 'GET') {
       const q = (p.get('q') || '').trim();
@@ -248,7 +298,7 @@ export async function handleWissenRoutes(request, env, ctx, url, path, method) {
       const text = String(b.text || '').trim().slice(0, 1500);
       if (text.length < 20) return jsonResponse({ treffer: [] });
       const eigeneWelt = welt(b.welt);
-      const data = await mitCache(`bruecken-${eigeneWelt}-${textHash(text)}`, 86400, async () => {
+      const data = await mitCache(`bruecken-${await cacheSchluessel(['bruecken', eigeneWelt, text])}`, 86400, async () => {
         const r = await suchen(env, text, { anzahl: 12 });
         const seen = new Set();
         const out = [];
@@ -267,7 +317,7 @@ export async function handleWissenRoutes(request, env, ctx, url, path, method) {
       const begriff = String(b.begriff || '').trim().slice(0, 80);
       if (begriff.length < 2) return errorResponse('Bitte einen Begriff antippen oder eingeben.', 400, 'MISSING_PARAM');
       const kontext = String(b.kontext || '').slice(0, 800);
-      const data = await mitCache(`erklaeren-${textHash(`${begriff}|${kontext}`)}`, 7 * 86400, async () => {
+      const data = await mitCache(`erklaeren-${await cacheSchluessel(['erklaeren', begriff, kontext])}`, 7 * 86400, async () => {
         const [g, s] = await Promise.all([
           begriffSuchen(env, begriff).catch(() => null),
           suchen(env, begriff, { anzahl: 5 }).catch(() => ({ treffer: [] })),
@@ -297,11 +347,12 @@ export async function handleWissenRoutes(request, env, ctx, url, path, method) {
     }
 
     if (path === '/api/wissen/zusammenfassung' && method === 'POST') {
-      const b = await body(request);
-      const { liste, block } = nummerierteAbsaetze(b.text);
+      const q = await textQuelle(env, await body(request));
+      const { liste, block } = nummerierteAbsaetze(q.text);
       if (liste.length < 2) return errorResponse('Dieser Text ist zu kurz für eine Zusammenfassung.', 400, 'MISSING_PARAM');
-      const data = await mitCache(`kern-${textHash(block)}`, 30 * 86400, async () => {
-        const json = await aiJson(env, KERN_SYSTEM, `Titel: ${String(b.titel || '').slice(0, 120)}\n\n${block}`, 900);
+      const titel = q.titel.slice(0, 120);
+      const data = await mitCache(q.teilen ? `kern-${await cacheSchluessel(['kern', q.tabelle, q.id, titel, block])}` : null, 30 * 86400, async () => {
+        const json = await aiJson(env, KERN_SYSTEM, `Titel: ${titel}\n\n${block}`, 900);
         const kern = (Array.isArray(json?.kernaussagen) ? json.kernaussagen : []).map((k) => ({
           text: String(k?.text || '').trim(),
           absaetze: [...new Set((k?.absaetze || []).map((n) => parseInt(n, 10)).filter((n) => n >= 1 && n <= liste.length))],
@@ -313,11 +364,12 @@ export async function handleWissenRoutes(request, env, ctx, url, path, method) {
     }
 
     if (path === '/api/wissen/lernfragen' && method === 'POST') {
-      const b = await body(request);
-      const { liste, block } = nummerierteAbsaetze(b.text);
+      const q = await textQuelle(env, await body(request));
+      const { liste, block } = nummerierteAbsaetze(q.text);
       if (liste.length < 1) return errorResponse('Dieser Text ist zu kurz für Lernfragen.', 400, 'MISSING_PARAM');
-      const data = await mitCache(`lern-${textHash(block)}`, 30 * 86400, async () => {
-        const json = await aiJson(env, LERN_SYSTEM, `Titel: ${String(b.titel || '').slice(0, 120)}\n\n${block}`, 900);
+      const titel = q.titel.slice(0, 120);
+      const data = await mitCache(q.teilen ? `lern-${await cacheSchluessel(['lern', q.tabelle, q.id, titel, block])}` : null, 30 * 86400, async () => {
+        const json = await aiJson(env, LERN_SYSTEM, `Titel: ${titel}\n\n${block}`, 900);
         const fragen = (Array.isArray(json?.fragen) ? json.fragen : []).map((f) => ({
           frage: String(f?.frage || '').trim().slice(0, 200),
           antwort: String(f?.antwort || '').trim().slice(0, 300),
@@ -334,7 +386,7 @@ export async function handleWissenRoutes(request, env, ctx, url, path, method) {
       const aussage = String(b.aussage || '').trim().slice(0, 1200);
       if (aussage.length < 10) return errorResponse('Zu wenig Text zum Einschätzen.', 400, 'MISSING_PARAM');
       const quelle = String(b.quelle || '').slice(0, 200);
-      const data = await mitCache(`beleg-${textHash(`${aussage}|${quelle}`)}`, 30 * 86400, async () => {
+      const data = await mitCache(`beleg-${await cacheSchluessel(['beleg', aussage, quelle])}`, 30 * 86400, async () => {
         const json = await aiJson(env, BELEG_SYSTEM, `Aussage: ${aussage}\nQuelle: ${quelle || '(keine Angabe)'}`, 300);
         const beleg = pruefeBeleg(json);
         return beleg ? { beleg } : null;
@@ -371,6 +423,7 @@ export async function handleWissenRoutes(request, env, ctx, url, path, method) {
       return jsonResponse(await runWissenIndex(env));
     }
   } catch (e) {
+    if (e instanceof ZuGross) return errorResponse('Der Text ist zu lang.', 413, 'TOO_LARGE');
     const busy = e?.message === AI_BUSY_MSG;
     return errorResponse(
       busy ? AI_BUSY_MSG : 'Die Bibliothek ist gerade nicht erreichbar. Bitte gleich noch einmal versuchen.',

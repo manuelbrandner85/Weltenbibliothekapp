@@ -444,10 +444,15 @@ class WissenService {
     );
   }
 
-  Future<WissenZusammenfassung> zusammenfassung(
-      String titel, String text) async {
-    final j = await _post(
-        '/api/wissen/zusammenfassung', {'titel': titel, 'text': text});
+  /// With [tabelle] and [id] of an indexed source the server reads the text
+  /// itself and may share the result; otherwise [text] is used, uncached.
+  Future<WissenZusammenfassung> zusammenfassung(String titel, String text,
+      {String? tabelle, String? id}) async {
+    final j = await _post('/api/wissen/zusammenfassung', {
+      'titel': titel,
+      'text': text,
+      if (tabelle != null && id != null) ...{'tabelle': tabelle, 'id': id},
+    });
     return WissenZusammenfassung(
       [
         for (final k in (j['kernaussagen'] as List? ?? const []))
@@ -461,9 +466,13 @@ class WissenService {
     );
   }
 
-  Future<List<Lernfrage>> lernfragen(String titel, String text) async {
-    final j =
-        await _post('/api/wissen/lernfragen', {'titel': titel, 'text': text});
+  Future<List<Lernfrage>> lernfragen(String titel, String text,
+      {String? tabelle, String? id}) async {
+    final j = await _post('/api/wissen/lernfragen', {
+      'titel': titel,
+      'text': text,
+      if (tabelle != null && id != null) ...{'tabelle': tabelle, 'id': id},
+    });
     return [
       for (final f in (j['fragen'] as List? ?? const []))
         if (f is Map)

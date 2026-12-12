@@ -84,6 +84,8 @@ export function abschnitte(text, max = MAX_ABSCHNITT, limit = MAX_ABSCHNITTE) {
 }
 
 /** Short stable hash (FNV-1a, 32 bit, hex) to notice changed passages. */
+/// FNV-1a, 32 bit. Only for change detection in the indexer, never as a key
+/// that separates users' data (use cacheSchluessel for that).
 export function textHash(text) {
   let h = 0x811c9dc5;
   const s = String(text || '');
@@ -92,6 +94,20 @@ export function textHash(text) {
     h = Math.imul(h, 0x01000193) >>> 0;
   }
   return h.toString(16).padStart(8, '0');
+}
+
+/// Full SHA-256 (hex) over every prompt input, for shared cache keys.
+export async function cacheSchluessel(teile) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(teile)));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/// Full text of one indexed source, loaded by the server (never from the client).
+export async function quelleText(env, tabelle, id) {
+  const rows = await sb(env,
+    `wissen_quellen?select=titel,text,abschnitt&quelle_tabelle=eq.${encodeURIComponent(tabelle)}&quelle_id=eq.${encodeURIComponent(id)}&order=abschnitt.asc&limit=12`);
+  if (!rows?.length) return null;
+  return { titel: String(rows[0].titel || ''), text: rows.map((r) => r.text || '').join('\n\n') };
 }
 
 /** Paragraphs of a chapter, numbered from 1 for "Fundstellen" in summaries. */

@@ -104,6 +104,28 @@ void main() {
       );
     });
 
+    test('names the indexed source so the server reads the text itself',
+        () async {
+      Map<String, dynamic>? gesendet;
+      final svc = WissenService(
+        baseUrl: 'https://w.test',
+        client: MockClient((r) async {
+          gesendet = jsonDecode(r.body) as Map<String, dynamic>;
+          return _json({
+            'kernaussagen': [
+              {'text': 'Kern.', 'absaetze': [1]},
+            ],
+            'absaetze': ['A'],
+          });
+        }),
+      );
+      final z = await svc.zusammenfassung('T', 'Text',
+          tabelle: 'vorhang_modules', id: 'V-07');
+      expect(gesendet!['tabelle'], 'vorhang_modules');
+      expect(gesendet!['id'], 'V-07');
+      expect(z.kernaussagen.single.absaetze, [1]);
+    });
+
     test('maps book categories to the worlds like the worker', () {
       expect(buchWelt('CIA'), 'materie');
       expect(buchWelt('alchemie'), 'vorhang');
