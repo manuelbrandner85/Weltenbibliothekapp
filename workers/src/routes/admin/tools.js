@@ -3,6 +3,7 @@ import { GROQ_MODEL, groqOptions, aiJson, aiText } from '../../lib/ai.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 import { WORLD_TOOL_CONTEXT } from '../../lib/workshop.js';
+import { createWerkstattOrder } from './werkstatt.js';
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -166,50 +167,39 @@ export async function handleAdminTools(request, env, ctx, url, path, method, cal
             '<!-- claude-code: bitte dieses Tool/Feature implementieren und einen PR oeffnen -->',
           ].filter((l) => l !== '').join('\n');
 
+          // Root-Admin: direkt als Werkstatt-Auftrag (Plan, Fragen, Vorschau,
+          // Livegang erst auf Knopfdruck) -- derselbe Ablauf wie God Mode.
           let issueUrl = null;
           let autoCreated = false;
-          if (env.GITHUB_TOKEN) {
-            try {
-              const ghR = await fetch(`https://api.github.com/repos/${repo}/issues`, {
-                method: 'POST',
-                headers: {
-                  'Authorization': `Bearer ${env.GITHUB_TOKEN}`,
-                  'Accept': 'application/vnd.github+json',
-                  'User-Agent': 'WeltenbibliothekWorker',
-                  'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                  title: issueTitle,
-                  body: issueBody,
-                  labels: ['module-tool-request', 'claude-code'],
-                }),
-              });
-              if (ghR.ok) {
-                const data = await ghR.json().catch(() => ({}));
-                issueUrl = data.html_url || null;
-                autoCreated = true;
-              } else {
-                console.warn(`[tool-request] GitHub API ${ghR.status}`);
-              }
-            } catch (e) {
-              console.warn(`[tool-request] GitHub Fehler: ${e.message}`);
-            }
+          let orderError = null;
+          try {
+            const order = await createWerkstattOrder(env, svcHeaders, {
+              title, description: description + (refinedSpec ? '\n\n' + refinedSpec : ''),
+              body: issueBody, kind: 'tool', category: 'feature', source: 'manual',
+              requestedBy: caller.username, wbType: mode === 'extend' ? 'erweiterung' : 'neuerung',
+              images: body?.images,
+            });
+            issueUrl = order.issueUrl;
+            autoCreated = true;
+          } catch (e) {
+            orderError = e.message;
           }
+          const prefillUrl = null;
 
-          // Fallback: vorbefuellte "new issue"-URL (kein Secret noetig).
-          const prefillUrl = `https://github.com/${repo}/issues/new?title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(issueBody)}&labels=module-tool-request,claude-code`;
-
-          // In tool_requests protokollieren.
           await fetch(`${SUPABASE_URL}/rest/v1/tool_requests`, {
             method: 'POST',
             headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
             body: JSON.stringify({
-              world, title, description,
+              world, title, description, mode, target: target || null,
+              spec: refinedSpec || null,
               status: autoCreated ? 'issue_created' : 'open',
               github_issue_url: issueUrl,
               requested_by: caller.username,
             }),
           }).catch(() => {});
+          if (!autoCreated) {
+            return errorResponse(orderError || 'Auftrag konnte nicht angelegt werden.', 502, 'werkstatt_order_failed');
+          }
 
           logAudit(svcHeaders, {
             admin_username: caller.username,
@@ -406,25 +396,28 @@ export async function handleAdminTools(request, env, ctx, url, path, method, cal
       // Hilfs-Funktion: GitHub-Issue automatisch erstellen (Vollautomatik T3).
       // Gibt { url, number } oder null (kein Token / Fehler).
       async function createToolIssue(env, { title, world, mode, target, description, spec }) {
-        if (!env.GITHUB_TOKEN) return null;
-        const issueTitle = `[${mode === 'extend' ? 'Tool-Erweiterung' : 'Neues Tool'}] ${title}`;
         const issueBody = [
           `## ${mode === 'extend' ? 'Erweiterung eines Tools' : 'Neues interaktives Tool/Feature'}`,
           '', `**Welt:** ${world || 'unbestimmt'}`,
           mode === 'extend' && target ? `**Bestehendes Tool:** ${target}` : '',
           '', '### Wunsch', description || '',
           spec ? '\n### KI-Spezifikation\n' + spec : '',
-          '', '---', '<!-- claude-code: bitte dieses Tool/Feature implementieren und einen PR oeffnen -->',
+          '', '## So arbeitet die Werkstatt',
+          '- Erst planen (nur lesen), dann bauen. Regeln: .github/werkstatt/regeln.md und CLAUDE.md.',
+          '- Kein automatischer Livegang: der Admin bringt es nach der Vorschau live.',
         ].filter((l) => l !== '').join('\n');
         try {
-          const r = await fetch(`https://api.github.com/repos/${GH_REPO}/issues`, {
-            method: 'POST',
-            headers: { 'Authorization': `Bearer ${env.GITHUB_TOKEN}`, 'Accept': 'application/vnd.github+json', 'User-Agent': 'WeltenbibliothekWorker', 'Content-Type': 'application/json' },
-            body: JSON.stringify({ title: issueTitle, body: issueBody, labels: ['module-tool-request', 'claude-code'] }),
+          const order = await createWerkstattOrder(env, svcHeaders, {
+            title: `${mode === 'extend' ? 'Tool-Erweiterung' : 'Neues Tool'}: ${title}`,
+            description: `${description || ''}${spec ? '\n\n' + spec : ''}`,
+            body: issueBody, kind: 'tool', category: 'feature', source: 'ai_suggestion',
+            requestedBy: caller.username || 'root-admin',
+            wbType: mode === 'extend' ? 'erweiterung' : 'neuerung',
           });
-          if (r.ok) { const d = await r.json().catch(() => ({})); return { url: d.html_url || null, number: d.number || null }; }
-        } catch (_) {}
-        return null;
+          return { url: order.issueUrl, number: order.issueNumber };
+        } catch (_) {
+          return null;
+        }
       }
 
       // ── GET /api/admin/tools?world=  (T1: Verzeichnis) ──

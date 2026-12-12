@@ -1,6 +1,7 @@
 import { GROQ_MODEL, groqOptions, runWorkersAiVision } from '../../lib/ai.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
+import { createWerkstattOrder, ghConfig, handleWerkstatt, triggerRun } from './werkstatt.js';
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -10,12 +11,17 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
       // ═══════════════════════════════════════════════════════════════════
       // GOD MODE - Root-Admin Entwickler-Konsole (v123)
       // Nur caller.isRootAdmin. Jeder Auftrag -> GitHub-Issue (Label
-      // "godmode") -> claude_godmode.yml baut autonom -> Auto-Merge -> OTA.
+      // "godmode") -> claude_werkstatt.yml plant und baut -> Vorschau -> Live auf Knopfdruck.
       // ═══════════════════════════════════════════════════════════════════
       if (path.startsWith('/api/admin/godmode/')) {
         if (!caller.isRootAdmin) {
           return errorResponse('Root-Admin erforderlich', 403, 'root_admin_required');
         }
+
+        // Werkstatt: Plan beantworten, Nachbessern, Live, Abbrechen,
+        // Rückgängig, Bilder, Projektregeln (routes/admin/werkstatt.js).
+        const werkstatt = await handleWerkstatt(request, env, url, path, method, caller, svcKey, svcHeaders);
+        if (werkstatt) return werkstatt;
 
         const VALID_CATEGORIES = new Set([
           'ui_ux', 'feature', 'module', 'bugfix', 'performance', 'other',
@@ -1257,8 +1263,8 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
             // Worker-seitigen Reasoning-Endpoints (Suggest/Plan/Chat/Vision/Roadmap/
             // Decompose) laufen ueber die Multi-Provider-Kette oben (`providers`) --
             // vorher stand hier faelschlich derselbe Claude-String fuer beides.
-            model: 'claude-opus-4-8',
-            model_note: 'Build (Issue->PR->Merge): claude-opus-4-8. ' +
+            model: 'claude-opus-5-5',
+            model_note: 'Bau (Plan -> Bau -> Pruefung -> Vorschau): claude-opus-5-5. ' +
               'Reasoning (Suggest/Plan/Chat/Vision/Roadmap/Decompose): Multi-Provider, siehe providers.',
           });
         }
@@ -1601,108 +1607,43 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
             bodyParts.push(historyContext, '');
           }
           bodyParts.push(
-            '## Umsetzungs-Direktive (verbindlich)',
-            '- Diesen Auftrag IMMER umsetzen und einen PR gegen main oeffnen.',
-            '- Fehlende Details mit sinnvollen, zum bestehenden Code passenden Annahmen ' +
-              'fuellen und im PR-Body unter "Annahmen" dokumentieren -- NIEMALS wegen ' +
-              'Unklarheit abbrechen oder nur kommentieren.',
-            '- Nur als allerletzte Option (technisch unmoeglich, z.B. fehlende externe ' +
-              'Credentials) ohne PR das Issue kommentieren.',
-            '',
-            '## Build-Hinweise',
-            '- CLAUDE.md Kernregeln: ASCII-Commits, keine Named Dart-3 Records, deutsche UI-Texte.',
-            '- Skills in .claude/skills/ nutzen (flutter-*, supabase, cloudflare, shorebird-ota).',
-            '- flutter analyze = 0 Errors, dart format . vor Commit.',
-            '- Neue Features in der App registrieren/verlinken -- nicht nur den Code schreiben.',
-            '- PR-Body: "Closes #<issue>", was geaendert, Fundort, Patch-kompatibel.',
+            '## So arbeitet die Werkstatt',
+            '- Erst planen (nur lesen), dann bauen. Echte Entscheidungen als Frage an den Admin,',
+            '  Kleinigkeiten passend zum bestehenden Code selbst entscheiden.',
+            '- Regeln: .github/werkstatt/regeln.md und CLAUDE.md.',
+            '- Kein automatischer Livegang: der Admin bringt es nach der Vorschau live.',
           );
           const issueBody = bodyParts.filter(Boolean).join('\n');
 
-          let issueNumber = null;
-          let issueUrl    = null;
+          const triage = [];
+          if (category && category !== 'other') triage.push(`cat:${category}`);
+          if (wbType) triage.push(`type:${wbType}`);
+          triage.push(wbType === 'bug'
+            ? 'priority:high'
+            : (wbType === 'performance' ? 'priority:medium' : 'priority:normal'));
+          let order;
           try {
-            const ghRes = await fetch(`https://api.github.com/repos/${ghRepo}/issues`, {
-              method: 'POST',
-              headers: {
-                Authorization: `Bearer ${ghPat}`,
-                Accept: 'application/vnd.github+json',
-                'Content-Type': 'application/json',
-                'User-Agent': 'weltenbibliothek-godmode/1.0',
-                'X-GitHub-Api-Version': '2022-11-28',
-              },
-              body: JSON.stringify({
-                title: `[God Mode] ${title}`,
-                body: issueBody,
-                labels: ['godmode'],
-              }),
+            order = await createWerkstattOrder(env, svcHeaders, {
+              title, description, category, source, wbType,
+              body: issueBody,
+              requestedBy: caller.username || 'root-admin',
+              kind: body.kind === 'tool' ? 'tool' : 'code',
+              skipPlan: body.skip_plan === true,
+              images: body.images,
+              extraLabels: triage,
             });
-            if (!ghRes.ok) {
-              const txt = await ghRes.text().catch(() => '');
-              return errorResponse(
-                `GitHub-Issue fehlgeschlagen (HTTP ${ghRes.status}): ${txt.slice(0, 200)}`,
-                502, 'github_issue_failed'
-              );
-            }
-            const issue = await ghRes.json();
-            issueNumber = issue.number;
-            issueUrl    = issue.html_url;
           } catch (e) {
-            return errorResponse(`GitHub-Fehler: ${e.message}`, 502, 'github_error');
+            return errorResponse(e.message, 502, 'werkstatt_order_failed');
           }
-
-          // C4: Auto-Triage -- Labels (Kategorie/Typ/Prioritaet) best-effort
-          // nachreichen. Schlaegt das fehl, bleibt das Issue trotzdem bestehen.
-          try {
-            const triage = [];
-            if (category && category !== 'other') triage.push(`cat:${category}`);
-            if (wbType) triage.push(`type:${wbType}`);
-            triage.push(wbType === 'bug'
-              ? 'priority:high'
-              : (wbType === 'performance' ? 'priority:medium' : 'priority:normal'));
-            await fetch(
-              `https://api.github.com/repos/${ghRepo}/issues/${issueNumber}/labels`,
-              {
-                method: 'POST',
-                headers: {
-                  Authorization: `Bearer ${ghPat}`,
-                  Accept: 'application/vnd.github+json',
-                  'Content-Type': 'application/json',
-                  'User-Agent': 'weltenbibliothek-godmode/1.0',
-                  'X-GitHub-Api-Version': '2022-11-28',
-                },
-                body: JSON.stringify({ labels: triage }),
-              }
-            );
-          } catch (_) {}
-
-          // In godmode_requests persistieren (best-effort).
-          let row = null;
-          try {
-            const ins = await fetch(`${SUPABASE_URL}/rest/v1/godmode_requests`, {
-              method: 'POST',
-              headers: { ...svcHeaders, Prefer: 'return=representation' },
-              body: JSON.stringify({
-                requested_by: caller.username || 'root-admin',
-                category, title, description, source,
-                wb_type: wbType || null,
-                status: 'issue_created',
-                issue_number: issueNumber,
-                issue_url: issueUrl,
-              }),
-            });
-            if (ins.ok) {
-              const arr = await ins.json().catch(() => []);
-              row = Array.isArray(arr) ? arr[0] : arr;
-            }
-          } catch (_) {}
-
           return jsonResponse({
             success: true,
-            issue_number: issueNumber,
-            issue_url: issueUrl,
-            status: 'issue_created',
-            request: row,
-            message: `Auftrag #${issueNumber} angelegt -- Claude baut autonom, Auto-Merge nach gruenem CI.`,
+            issue_number: order.issueNumber,
+            issue_url: order.issueUrl,
+            status: order.row.status,
+            request: order.row,
+            message: body.skip_plan === true
+              ? `Auftrag #${order.issueNumber} angelegt. Claude baut, danach siehst du die Vorschau.`
+              : `Auftrag #${order.issueNumber} angelegt. Claude schreibt zuerst einen Plan.`,
           });
         }
 
@@ -1724,14 +1665,15 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
         }
 
         // ── POST /api/admin/godmode/request/:id/retry ────────────────────
-        // Fehlgeschlagenen Auftrag erneut als GitHub-Issue absetzen.
+        // Startet einen fehlgeschlagenen oder abgebrochenen Auftrag erneut auf
+        // demselben Issue und Zweig: mit Plan, solange kein Plan freigegeben ist.
         if (method === 'POST' && path.startsWith('/api/admin/godmode/request/') &&
             path.endsWith('/retry')) {
           const parts = path.split('/');
           const id = parts[parts.length - 2];
-          if (!id || id.length < 4) return errorResponse('Ungueltige ID', 400, 'invalid_id');
-          if (!ghPat) return errorResponse('Kein GitHub-PAT', 500, 'godmode_pat_missing');
-
+          if (!id || !/^[0-9a-f-]{36}$/.test(id)) return errorResponse('Ungueltige ID', 400, 'invalid_id');
+          const { repo, pat } = ghConfig(env);
+          if (!pat) return errorResponse('Kein GitHub-PAT', 500, 'godmode_pat_missing');
           const origR = await fetch(
             `${SUPABASE_URL}/rest/v1/godmode_requests?id=eq.${encodeURIComponent(id)}&select=*`,
             { headers: svcHeaders }
@@ -1741,87 +1683,42 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
             return errorResponse('Auftrag nicht gefunden', 404, 'not_found');
           }
           const orig = rows[0];
-          const origType = String(orig.wb_type || '');
-          const TYPE_LABELS_RETRY = {
-            bug: 'Fehler/Bug', neuerung: 'Neuerung', erweiterung: 'Erweiterung',
-            verbesserung: 'Verbesserung', performance: 'Performance', ux: 'UX/Design',
-          };
-          const origSrcLabel = orig.source === 'ai_suggestion' ? 'KI-Vorschlag'
-            : (orig.source === 'chat' ? 'Chat-Dialog' : 'Manuell');
-
-          const retryBody = [
-            `**God-Mode-Wiederholung von @${caller.username || 'root-admin'}**`,
-            orig.issue_number ? `*(urspruenglich Issue #${orig.issue_number})*` : null,
-            '',
-            origType ? `**Typ:** ${TYPE_LABELS_RETRY[origType] || origType}` : null,
-            `**Bereich:** ${CAT_LABELS[orig.category] || orig.category}`,
-            `**Quelle:** ${origSrcLabel}`,
-            '',
-            '## Auftrag',
-            orig.description || orig.title,
-            '',
-            '## Build-Hinweise',
-            '- CLAUDE.md Kernregeln: ASCII-Commits, keine Named Dart-3 Records, deutsche UI-Texte.',
-            '- Skills in .claude/skills/ nutzen (flutter-*, supabase, cloudflare, shorebird-ota).',
-            '- flutter analyze = 0 Errors, dart format . vor Commit.',
-            '- Neue Features registrieren/verlinken -- nicht nur den Code schreiben.',
-            '- PR-Body: "Closes #<issue>", was geaendert, Fundort, Patch-kompatibel.',
-          ].filter(Boolean).join('\n');
-
-          let newIssueNumber = null, newIssueUrl = null;
-          try {
-            const ghRes = await fetch(`https://api.github.com/repos/${ghRepo}/issues`, {
-              method: 'POST',
-              headers: {
-                Authorization: `Bearer ${ghPat}`,
-                Accept: 'application/vnd.github+json',
-                'Content-Type': 'application/json',
-                'User-Agent': 'weltenbibliothek-godmode/1.0',
-                'X-GitHub-Api-Version': '2022-11-28',
-              },
-              body: JSON.stringify({
-                title: `[God Mode] ${orig.title}`,
-                body: retryBody,
-                labels: ['godmode'],
-              }),
-            });
-            if (!ghRes.ok) {
-              const txt = await ghRes.text().catch(() => '');
-              return errorResponse(
-                `GitHub-Issue fehlgeschlagen (HTTP ${ghRes.status}): ${txt.slice(0, 200)}`,
-                502, 'github_issue_failed'
-              );
-            }
-            const issue = await ghRes.json();
-            newIssueNumber = issue.number;
-            newIssueUrl = issue.html_url;
-          } catch (e) {
-            return errorResponse(`GitHub-Fehler: ${e.message}`, 502, 'github_error');
+          if (['planning', 'building', 'checking'].includes(orig.status)) {
+            return errorResponse('Der Auftrag laeuft gerade.', 409, 'busy');
           }
-
-          try {
-            await fetch(
-              `${SUPABASE_URL}/rest/v1/godmode_requests?id=eq.${encodeURIComponent(id)}`,
-              {
-                method: 'PATCH',
-                headers: { ...svcHeaders, Prefer: 'return=minimal' },
-                body: JSON.stringify({
-                  status: 'issue_created',
-                  issue_number: newIssueNumber,
-                  issue_url: newIssueUrl,
-                  error: null,
-                  pr_number: null,
-                  pr_url: null,
-                }),
-              }
-            );
-          } catch (_) {}
-
+          if (orig.status === 'merged') {
+            return errorResponse('Schon live. Fuer Aenderungen bitte einen neuen Auftrag anlegen.', 409, 'merged');
+          }
+          if (!orig.issue_number) return errorResponse('Auftrag hat kein Issue.', 409, 'no_issue');
+          const planApproved = orig.skip_plan === true ||
+            (Array.isArray(orig.answers) && orig.answers.length > 0) ||
+            ['failed', 'ready', 'pr_open', 'cancelled'].includes(orig.status) && !!orig.plan;
+          await fetch(`https://api.github.com/repos/${repo}/issues/${orig.issue_number}`, {
+            method: 'PATCH',
+            headers: {
+              Authorization: `Bearer ${pat}`, Accept: 'application/vnd.github+json',
+              'Content-Type': 'application/json', 'User-Agent': 'weltenbibliothek-werkstatt/1.0',
+            },
+            body: JSON.stringify({ state: 'open' }),
+          }).catch(() => {});
+          await fetch(
+            `${SUPABASE_URL}/rest/v1/godmode_requests?id=eq.${encodeURIComponent(id)}`,
+            {
+              method: 'PATCH',
+              headers: { ...svcHeaders, Prefer: 'return=minimal' },
+              body: JSON.stringify({
+                status: planApproved ? 'building' : 'planning',
+                progress: 2, step: 'Startet neu', error: null,
+              }),
+            }
+          ).catch(() => {});
+          const ok = await triggerRun(pat, repo, orig.issue_number, planApproved ? 'build' : 'plan');
+          if (!ok) return errorResponse('Neustart fehlgeschlagen.', 502, 'trigger_failed');
           return jsonResponse({
             success: true,
-            issue_number: newIssueNumber,
-            issue_url: newIssueUrl,
-            message: `Auftrag erneut angelegt -- Issue #${newIssueNumber}.`,
+            issue_number: orig.issue_number,
+            issue_url: orig.issue_url,
+            message: planApproved ? 'Claude baut erneut.' : 'Claude plant erneut.',
           });
         }
 

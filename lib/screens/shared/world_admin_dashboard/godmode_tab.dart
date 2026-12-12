@@ -2444,8 +2444,8 @@ class _GodModeTabState extends State<_GodModeTab>
 
   // D: Pipeline-Cockpit -- Builder-Modell, letztes Release, App-Version.
   Widget _repoPipelineCard() {
-    final modelLabel = _repo.model == 'claude-opus-4-8'
-        ? 'Claude Opus 4.8'
+    final modelLabel = _repo.model == 'claude-opus-5-5'
+        ? 'Claude Opus 5.5'
         : (_repo.model.isEmpty ? 'Claude (Standard)' : _repo.model);
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
