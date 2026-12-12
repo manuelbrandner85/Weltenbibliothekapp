@@ -18,10 +18,13 @@ CREATE INDEX IF NOT EXISTS vorhang_quelle_muster_texte_idx
 
 ALTER TABLE public.vorhang_quelle_muster ENABLE ROW LEVEL SECURITY;
 
--- Only aggregated counters live here; everyone may read them.
+-- No direct access for app users: the worker reads and writes with the
+-- service role and only shows sources with at least three counted texts.
+-- RLS stays on without any policy, so anon and authenticated see nothing.
 DROP POLICY IF EXISTS vorhang_quelle_muster_read ON public.vorhang_quelle_muster;
-CREATE POLICY vorhang_quelle_muster_read ON public.vorhang_quelle_muster
-  FOR SELECT USING (true);
+REVOKE ALL ON TABLE public.vorhang_quelle_muster FROM PUBLIC;
+REVOKE ALL ON TABLE public.vorhang_quelle_muster FROM anon, authenticated;
+GRANT SELECT, INSERT, UPDATE ON TABLE public.vorhang_quelle_muster TO service_role;
 
 -- One checked text: '_texte' counts texts, every technique once.
 CREATE OR REPLACE FUNCTION public.vorhang_quelle_muster_zaehlen(

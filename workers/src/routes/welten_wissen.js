@@ -15,7 +15,7 @@
 //
 // Proof levels everywhere: belegt, berichtet, umstritten, offen.
 
-import { aiJson, aiText, AI_BUSY_MSG } from '../lib/ai.js';
+import { aiJson, extractAiText, AI_BUSY_MSG } from '../lib/ai.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 import { fetchSource, stripHtml } from '../lib/research.js';
@@ -574,7 +574,25 @@ export function wordsOf(line) {
   return String(line).split(/\s+/).map((w) => w.replace(/^[^\p{L}]+|[^\p{L}\p{M}]+$/gu, '')).filter((w) => w.length > 0);
 }
 
-async function handleText(url, env) {
+const RATE_MSG = 'Zu viele Anfragen in kurzer Zeit. Bitte warte eine Minute.';
+
+/// Machine translation into German, cached per key. On a miss the caller's
+/// rate limit is checked first; returns { de } or { limited: true }.
+async function cachedTranslate(key, text, env, request) {
+  const cacheKey = `https://welten-cache.invalid/uebersetzung?k=${enc(key)}`;
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  const hit = cache ? await cache.match(cacheKey).catch(() => null) : null;
+  if (hit) return { de: (await hit.json()).de ?? null };
+  if (!(await allowed(env, request))) return { limited: true };
+  const t = await translateToDe(text, env).catch(() => null);
+  const de = t && t !== text ? t : null;
+  if (cache && de) {
+    await cache.put(cacheKey, new Response(JSON.stringify({ de }), { headers: { 'Cache-Control': `max-age=${30 * DAY}` } })).catch(() => {});
+  }
+  return { de };
+}
+
+async function handleText(url, env, request) {
   const item = TEXTE.find((t) => t.id === url.searchParams.get('id'));
   if (!item) return errorResponse('Diesen Text gibt es nicht.', 404);
   let out;
@@ -586,8 +604,9 @@ async function handleText(url, env) {
   if (!out.original.length) return errorResponse('Im Archiv fehlt der Text gerade. Bitte versuch es später noch einmal.', 502, 'EXTERNAL_API_FAILED');
   let deutsch = null;
   if (out.uebersetzungSprache === 'en' && out.uebersetzung.length) {
-    const t = await translateToDe(out.uebersetzung.join(' ').slice(0, 1400), env).catch(() => null);
-    if (t && t !== out.uebersetzung.join(' ')) deutsch = t;
+    const r = await cachedTranslate(`text:${item.id}`, out.uebersetzung.join(' ').slice(0, 1400), env, request);
+    if (r.limited) return errorResponse(RATE_MSG, 429, 'RATE_LIMITED');
+    deutsch = r.de;
   }
   return jsonResponse({
     ...item, sprachName: SPRACHE[item.sprache],
@@ -628,7 +647,7 @@ export function parseSefariaWords(d) {
   return out;
 }
 
-async function handleWort(url, env) {
+async function handleWort(url, env, request) {
   const lang = url.searchParams.get('lang');
   const w = clip(url.searchParams.get('w'), 40).replace(/[֑-ֽ֯׀׃]/g, '');
   if (!WIKT_LANG[lang] || !w) return errorResponse('Unbekanntes Wort.', 400);
@@ -650,8 +669,9 @@ async function handleWort(url, env) {
     }
   } catch (_) { /* not found is a normal answer */ }
   if (eintraege.length) {
-    const de = await translateToDe(eintraege[0].bedeutung, env).catch(() => null);
-    if (de && de !== eintraege[0].bedeutung) eintraege[0] = { ...eintraege[0], deutsch: de };
+    const r = await cachedTranslate(`wort:${lang}:${w}`, eintraege[0].bedeutung, env, request);
+    if (r.limited) return errorResponse(RATE_MSG, 429, 'RATE_LIMITED');
+    if (r.de) eintraege[0] = { ...eintraege[0], deutsch: r.de };
   }
   return jsonResponse({ wort: w, sprache: SPRACHE[lang], eintraege, quelle, url: link });
 }
@@ -979,7 +999,8 @@ export function missingData(text, ctx) {
   const p = ctx?.profil || {};
   const fehlt = [];
   const vorschlaege = [];
-  if (NEEDS_DATE.test(text) && !p.geburtsdatum) {
+  const hasDate = Boolean(p.lebenszahl || p.sternzeichen);
+  if (NEEDS_DATE.test(text) && !hasDate) {
     fehlt.push('Geburtsdatum');
     vorschlaege.push('Spirit-Profil');
   }
@@ -987,7 +1008,7 @@ export function missingData(text, ctx) {
     fehlt.push('Geburtszeit');
     vorschlaege.push(/human design/i.test(text) ? 'Human Design' : 'Geburtshoroskop 360°');
   }
-  if (/numerolog|lebenszahl/i.test(text) && p.geburtsdatum && !p.lebenszahl) vorschlaege.push('Numerologie');
+  if (/numerolog|lebenszahl/i.test(text) && hasDate && !p.lebenszahl) vorschlaege.push('Numerologie');
   return { fehlt, vorschlaege: [...new Set(vorschlaege)] };
 }
 
@@ -1000,10 +1021,8 @@ export function buildContext(raw, type) {
   const lines = [];
   const personal = type !== 'allgemein';
   if (personal) {
+    // Only derived values: no name, no birth place, no full date.
     const prof = [
-      p.name && `Name: ${str(p.name, 40)}`,
-      p.geburtsdatum && `Geburtsdatum: ${str(p.geburtsdatum, 20)}`,
-      p.geburtsort && `Geburtsort: ${str(p.geburtsort, 60)}`,
       p.sternzeichen && `Sonnenzeichen: ${str(p.sternzeichen, 20)}`,
       p.lebenszahl && `Lebenszahl: ${str(p.lebenszahl, 4)}`,
     ].filter(Boolean);
@@ -1046,6 +1065,28 @@ export function godSystem({ gott, persona, ueberlieferung, type, fehlt }) {
   return rules.filter(Boolean).join('\n');
 }
 
+// Only Cloudflare's own models: personal context never leaves our provider.
+export const GOETTER_MODELS = [
+  '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+  '@cf/google/gemma-4-26b-a4b-it',
+];
+
+async function workersAiText(env, system, user) {
+  if (!env.AI) return '';
+  for (const model of GOETTER_MODELS) {
+    try {
+      const input = {
+        messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+        max_tokens: 700,
+      };
+      if (model.includes('gemma-4')) input.chat_template_kwargs = { enable_thinking: false };
+      const text = String(extractAiText(await env.AI.run(model, input)) || '').trim();
+      if (text) return text;
+    } catch (_) { /* next model */ }
+  }
+  return '';
+}
+
 async function handleGoetter(request, env) {
   if (!(await allowed(env, request))) return errorResponse('Zu viele Nachrichten in kurzer Zeit. Bitte warte eine Minute.', 429, 'RATE_LIMITED');
   let body;
@@ -1072,7 +1113,7 @@ async function handleGoetter(request, env) {
   ].filter(Boolean).join('\n\n');
   let antwort;
   try {
-    antwort = clip(await aiText(env, system, user, 700), 2400);
+    antwort = clip(await workersAiText(env, system, user), 2400);
   } catch (_) {
     return errorResponse(AI_BUSY_MSG, 503);
   }
@@ -1103,8 +1144,8 @@ export async function handleWeltenWissenRoutes(request, env, ctx, url, path, met
       case 'symbol': return await handleSymbol(url);
       case 'wortlinie': return await handleWortlinie(url);
       case 'texte': return jsonResponse({ texte: TEXTE.map(({ id, titel, stelle, sprache, kultur }) => ({ id, titel, stelle, sprache, sprachName: SPRACHE[sprache], kultur })) });
-      case 'text': return await handleText(url, env);
-      case 'wort': return await handleWort(url, env);
+      case 'text': return await handleText(url, env, request);
+      case 'wort': return await handleWort(url, env, request);
       case 'natur': return await handleNatur(url);
       case 'ort': return await handleOrt(url);
       case 'karten': return await handleKarten(url);

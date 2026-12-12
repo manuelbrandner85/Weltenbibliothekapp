@@ -12,6 +12,8 @@ import 'tools/power_tools.dart';
 import 'vorhang_symbol_decoder_screen.dart';
 import 'see_through_screen.dart';
 import 'manipulation_detector_screen.dart';
+import 'quellen_muster_screen.dart';
+import 'symbol_ursprung_screen.dart';
 import 'unseen/unseen_screen.dart';
 import '../shared/lehre_screens.dart';
 
@@ -94,6 +96,20 @@ class VorhangHomeTab extends StatelessWidget {
                   label: 'Symbol-Datenbank',
                   sub: 'Historische Symbole zum Nachschlagen',
                   onTap: () => go(const SymbolDatabaseScreen()),
+                ),
+                WBWay(
+                  photo: wbToolPhoto('vorhang_symbole'),
+                  icon: Icons.account_tree_outlined,
+                  label: 'Symbol-Ursprung',
+                  sub: 'Woher ein Zeichen kommt, mit Quellen',
+                  onTap: () => go(const SymbolUrsprungScreen()),
+                ),
+                WBWay(
+                  photo: wbToolPhoto('vorhang_detektor'),
+                  icon: Icons.bar_chart_rounded,
+                  label: 'Muster der Quellen',
+                  sub: 'Welche Druckmittel eine Quelle oft nutzt',
+                  onTap: () => go(const QuellenMusterScreen()),
                 ),
               ],
             ),

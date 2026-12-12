@@ -112,8 +112,9 @@ class _DeineMusterScreenState extends State<DeineMusterScreen> {
       children: [
         const Text(
           'Hier kommen die Ergebnisse deiner Spirit-Werkzeuge zusammen. '
-          'Themen, die in mehreren Werkzeugen auftauchen, stehen oben. Alles '
-          'bleibt nur auf diesem Handy.',
+          'Themen, die in mehreren Werkzeugen auftauchen, stehen oben. '
+          'Gespeichert wird nur auf diesem Handy. Der Götter-Dialog nutzt '
+          'die Ergebnisse nur, wenn du dort „Profil mitschicken“ erlaubst.',
           style: _text,
         ),
         if (_error != null) WissenFehler(_error!, onRetry: _load),

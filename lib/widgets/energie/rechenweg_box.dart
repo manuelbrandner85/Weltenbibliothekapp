@@ -142,8 +142,9 @@ class _RechenwegBoxState extends State<RechenwegBox> {
             ],
             const SizedBox(height: 4),
             const Text(
-              'Dieses Ergebnis steht jetzt auch in „Deine Muster“, nur auf '
-              'diesem Handy.',
+              'Dieses Ergebnis steht jetzt auch in „Deine Muster“, gespeichert '
+              'nur auf diesem Handy. In den Götter-Dialog geht es nur, wenn '
+              'du das dort erlaubst.',
               style: TextStyle(color: Colors.white38, fontSize: 13),
             ),
           ],

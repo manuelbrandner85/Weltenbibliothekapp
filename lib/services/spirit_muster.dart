@@ -1,6 +1,7 @@
 // "Deine Muster": every result a Spirit tool shows is noted here, only on
 // this phone. Recurring themes across tools are then put side by side.
-// Nothing of this leaves the device; it can be deleted one by one or all.
+// Stored only on the device; it can be deleted one by one or all. The
+// Götter-Dialog sends the latest results only with the reader's consent.
 
 import 'dart:convert';
 

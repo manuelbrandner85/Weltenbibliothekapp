@@ -24,6 +24,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_text.dart' show loadWBSymbols;
 import 'package:weltenbibliothek/config/enhanced_app_themes.dart';
+import 'package:weltenbibliothek/screens/energie/deine_muster_screen.dart' as ww1;
+import 'package:weltenbibliothek/screens/vorhang/quellen_muster_screen.dart' as ww2;
+import 'package:weltenbibliothek/screens/vorhang/symbol_ursprung_screen.dart' as ww3;
+import 'package:weltenbibliothek/services/spirit_muster.dart' as ww4;
+import 'package:weltenbibliothek/services/welten_wissen_service.dart' as ww5;
+import 'package:weltenbibliothek/widgets/energie/uebung_tag_karte.dart' as ww6;
+import 'package:weltenbibliothek/widgets/goetter/lebendiger_gott.dart' as ww7;
 import 'package:weltenbibliothek/screens/achievements_screen.dart' as s0;
 import 'package:weltenbibliothek/screens/daily_challenges_screen.dart' as s3;
 import 'package:weltenbibliothek/screens/energie/astral_journal_screen.dart' as s5;
@@ -433,6 +440,97 @@ void main() {
     'destiny_card': () => const s131.DestinyCardScreen(),
     'world_posts': () => const n5.WorldPostsScreen(world: nt.WBWorld.materie),
     'energie_day': () => const n1.EnergieDayScreen(),
+    'deine_muster': () => ww1.DeineMusterScreen(eintraege: [
+          for (final e in const [
+            ['Numerologie', 'Lebenszahl', '5', 3],
+            ['Geburtshoroskop 360°', 'Sonne', 'Schütze', 3],
+            ['Numerologie', 'Persönliches Jahr', '4', 2],
+            ['Human Design', 'Typ', 'Generator', 2],
+            ['Kabbala', 'Sephira', '5', 1],
+          ])
+            ww4.MusterEintrag(
+              tool: e[0] as String,
+              label: e[1] as String,
+              wert: e[2] as String,
+              thema: ww4.themaFuer(e[2] as String),
+              am: DateTime(2026, 12, 9 + (e[3] as int)),
+            ),
+        ]),
+    'uebung_tag': () => Scaffold(
+          backgroundColor: const Color(0xFF0B0B0D),
+          body: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 60, 16, 24),
+            children: [
+              ww6.UebungTagKarte(
+                  jetzt: DateTime(2026, 12, 12, 10, 30), ortSuchen: false),
+            ],
+          ),
+        ),
+    'lebendiger_gott': () => Scaffold(
+          backgroundColor: const Color(0xFF0B0B0D),
+          body: Center(
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                for (final z in ww7.GottZustand.values)
+                  ww7.LebendigerGott(
+                    name: 'Isis',
+                    gottId: 'isis',
+                    accent: const Color(0xFFC9A84C),
+                    fallbackEmoji: '🌙',
+                    zustand: z,
+                    sprechText: 'Ich höre dich. Erzähl mir mehr.',
+                    size: 150,
+                    videos: false,
+                  ),
+              ],
+            ),
+          ),
+        ),
+    'god_chat_isis': () {
+      s31.GodOracleChatScreen.openWith = 'Isis';
+      return const s31.GodOracleChatScreen();
+    },
+    'quellen_muster': () => const ww2.QuellenMusterScreen(
+          initialListe: [
+            ww5.QuelleKurz('Beispiel-Marke', 'marke', 7),
+            ww5.QuelleKurz('Beispiel-Sender', 'sender', 4),
+          ],
+          initialMuster: ww5.QuellenMuster(
+            quelle: 'Beispiel-Marke',
+            genug: true,
+            texte: 7,
+            art: 'marke',
+            techniken: [
+              ww5.QuelleTechnik('zeitdruck', 'Zeitdruck', 5, 71),
+              ww5.QuelleTechnik('knappheit', 'Künstlich knapp', 4, 57),
+              ww5.QuelleTechnik('sozial', 'Alle machen das', 2, 29),
+            ],
+          ),
+        ),
+    'symbol_ursprung': () => const ww3.SymbolUrsprungScreen(
+          initial: ww5.SymbolUrsprung(
+            name: 'Pentagramm',
+            gefunden: true,
+            kurz: 'Fünfzackiger Stern aus einem Linienzug',
+            beschreibung: 'Ein Stern mit fünf Spitzen, in einem Zug gezeichnet.',
+            linie: [
+              ww5.LinienPunkt(
+                jahr: -3000,
+                text: 'Als Zeichen in sumerischen Bilderschriften.',
+                quelle: 'Wikipedia: Pentagramm',
+                url: 'https://de.wikipedia.org/wiki/Pentagramm',
+              ),
+              ww5.LinienPunkt(
+                jahr: -500,
+                text: 'Erkennungszeichen der Pythagoreer.',
+                quelle: 'Wikipedia: Pentagramm',
+                url: 'https://de.wikipedia.org/wiki/Pentagramm',
+              ),
+            ],
+          ),
+        ),
     'world_learn': () => const n2.WorldLearnScreen(world: nt.WBWorld.vorhang),
     'world_saved': () => const n3.WorldSavedScreen(world: nt.WBWorld.materie),
     'world_news': () => const n4.WorldNewsScreen(world: nt.WBWorld.materie),
@@ -586,6 +684,7 @@ void main() {
         'human_design_bodygraph', 'biorhythm_chart', 'numerology_calculator',
         'gematria_calculator', 'chakra_calculator', 'kabbalah_calculator',
         'archetype_calculator', 'hermetic_calculator', 'energie_day',
+        'deine_muster', 'uebung_tag', 'god_chat_isis', 'symbol_ursprung',
       }.contains(name)) {
         tester.view.physicalSize = const Size(1080, 6000);
         for (var i = 0; i < 4; i++) {

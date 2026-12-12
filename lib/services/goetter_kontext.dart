@@ -1,7 +1,10 @@
-// What a deity in the Götter-Dialog may know about the reader: profile,
-// own results, today's sky, and earlier concerns with this deity. Built on
-// the phone; only what the question needs is sent, nothing is stored on the
-// server. Memory per deity stays on this phone and can be forgotten.
+// What a deity in the Götter-Dialog may know about the reader. Built on the
+// phone. Personal values (sun sign, life path, own results, earlier
+// concerns, personal day) are only sent after the reader agreed once, and
+// that can be switched off at any time. Never sent: name, birth place, full
+// birth date. The answer is made by Cloudflare Workers AI; the server keeps
+// nothing. Memory per deity is stored only on this phone and can be
+// forgotten.
 
 import 'dart:convert';
 
@@ -79,6 +82,7 @@ String _datum(DateTime d) =>
 /// in a crisis nothing at all.
 Map<String, dynamic> goetterKontext({
   required String art,
+  required bool mitProfil,
   EnergieProfile? profil,
   List<MusterEintrag> muster = const [],
   List<String> anliegen = const [],
@@ -89,14 +93,10 @@ Map<String, dynamic> goetterKontext({
   final now = jetzt ?? DateTime.now();
   final out = <String, dynamic>{};
   final p = profil?.forCalculation;
-  final personal = art != 'allgemein';
+  final personal = art != 'allgemein' && mitProfil;
   if (personal && profil != null) {
-    final name = profil.firstName.trim();
+    // Derived values only.
     out['profil'] = {
-      if (name.isNotEmpty) 'name': name,
-      if (p != null) 'geburtsdatum': _datum(p.birthDate),
-      if (profil.birthPlace.trim().isNotEmpty)
-        'geburtsort': profil.birthPlace.trim(),
       if (p != null) 'sternzeichen': sonnenzeichen(p.birthDate),
       if (p != null)
         'lebenszahl': NumerologyEngine.calculateLifePath(p.birthDate),
@@ -164,4 +164,16 @@ class GoetterGedaechtnis {
 
   static Future<void> vergessen(String gott) async =>
       (await SharedPreferences.getInstance()).remove(_key(gott));
+}
+
+/// Whether the reader allowed sending profile values. Null: not asked yet.
+class GoetterEinwilligung {
+  GoetterEinwilligung._();
+  static const key = 'goetter_profil_einwilligung';
+
+  static Future<bool?> laden() async =>
+      (await SharedPreferences.getInstance()).getBool(key);
+
+  static Future<void> setzen(bool ja) async =>
+      (await SharedPreferences.getInstance()).setBool(key, ja);
 }

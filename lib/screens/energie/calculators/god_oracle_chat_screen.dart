@@ -293,7 +293,9 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
             ),
             child: const Text(
               'Such dir eine Göttin oder einen Gott aus und schreib los. Eine KI antwortet '
-              'in ihrem oder seinem Stil. Dein Gespräch bleibt auf diesem Gerät gespeichert.',
+              'in ihrem oder seinem Stil. Dein Gespräch wird nur auf diesem Gerät '
+              'gespeichert. Zum Antworten geht deine Nachricht an die KI bei '
+              'Cloudflare, die sie nicht speichert.',
               style: TextStyle(color: Colors.white, fontSize: 14, height: 1.5),
             ),
           ),
@@ -780,6 +782,9 @@ class _GodChatViewState extends State<_GodChatView> {
   /// Spirit tools the deity offered after its last answer.
   List<String> _offers = const [];
 
+  /// Reader allowed sending profile values; null if not asked yet.
+  bool? _mitProfil;
+
   final SpiritSound _sound = SpiritSound();
   int _line = 0;
 
@@ -810,6 +815,83 @@ class _GodChatViewState extends State<_GodChatView> {
     super.initState();
     _inputCtrl.addListener(_onTyping);
     _load();
+    GoetterEinwilligung.laden().then((v) {
+      if (mounted) setState(() => _mitProfil = v);
+    });
+  }
+
+  /// Asks once whether profile values may go along. Null if dismissed.
+  Future<bool?> _askConsent() async {
+    final ja = await showDialog<bool>(
+      context: context,
+      builder: (d) => WBAlertDialog(
+        backgroundColor: _surface,
+        title: const Text('Dein Profil für persönlichere Antworten mitschicken?',
+            style: TextStyle(color: Colors.white)),
+        content: const Text(
+            'Dann gehen mit deiner Nachricht an die KI bei Cloudflare: dein '
+            'Sternzeichen, deine Lebenszahl, deine letzten Ergebnisse aus den '
+            'Spirit-Werkzeugen, dein persönlicher Tag und deine früheren '
+            'Anliegen bei dieser Gottheit. Nicht gesendet werden dein Name, '
+            'dein Geburtsort und dein volles Geburtsdatum. Gespeichert wird '
+            'dort nichts. Du kannst das jederzeit oben über das Regler-Symbol '
+            'abschalten.',
+            style: TextStyle(color: Colors.white70, height: 1.45)),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(d, false),
+              child: const Text('Nicht mitschicken')),
+          TextButton(
+              onPressed: () => Navigator.pop(d, true),
+              child: const Text('Mitschicken')),
+        ],
+      ),
+    );
+    if (ja == null) return null;
+    await GoetterEinwilligung.setzen(ja);
+    if (mounted) setState(() => _mitProfil = ja);
+    return ja;
+  }
+
+  Future<void> _settings() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: _surface,
+      builder: (sheet) => StatefulBuilder(
+        builder: (sheet, setSheet) => Padding(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(children: [
+                const Expanded(
+                  child: Text('Profil mitschicken',
+                      style: TextStyle(color: Colors.white, fontSize: 17)),
+                ),
+                Switch(
+                  value: _mitProfil == true,
+                  onChanged: (v) async {
+                    await GoetterEinwilligung.setzen(v);
+                    if (mounted) setState(() => _mitProfil = v);
+                    setSheet(() {});
+                  },
+                ),
+              ]),
+              const SizedBox(height: 8),
+              const Text(
+                'An: Sternzeichen, Lebenszahl, letzte Ergebnisse, '
+                'persönlicher Tag und frühere Anliegen gehen mit, damit die '
+                'Antwort zu dir passt. Aus: Die Gottheit kennt nur deine '
+                'Nachricht und den heutigen Mond. Name, Geburtsort und volles '
+                'Geburtsdatum gehen nie mit.',
+                style: TextStyle(color: Colors.white70, height: 1.45),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   void _onTyping() {
@@ -950,6 +1032,11 @@ class _GodChatViewState extends State<_GodChatView> {
   Future<bool> _askGods(String text, List<_ChatMsg> before) async {
     final name = widget.god.name;
     final art = frageArt(text);
+    var mitProfil = _mitProfil;
+    if (mitProfil == null && (art == 'persoenlich' || art == 'uebung')) {
+      mitProfil = await _askConsent();
+    }
+    final consent = mitProfil == true;
     try {
       List<MusterEintrag> muster = const [];
       List<String> anliegen = const [];
@@ -961,6 +1048,7 @@ class _GodChatViewState extends State<_GodChatView> {
       }
       final kontext = goetterKontext(
         art: art,
+        mitProfil: consent,
         profil: StorageService().getEnergieProfile(),
         muster: muster,
         anliegen: anliegen,
@@ -979,7 +1067,7 @@ class _GodChatViewState extends State<_GodChatView> {
         'kontext': kontext,
       });
       if (r.antwort.isEmpty) return false;
-      if (art == 'persoenlich' || art == 'uebung') {
+      if (consent && (art == 'persoenlich' || art == 'uebung')) {
         await GoetterGedaechtnis.merken(name, text);
       }
       _messages.add(_ChatMsg(
@@ -1079,6 +1167,11 @@ class _GodChatViewState extends State<_GodChatView> {
           ),
         ]),
         actions: [
+          IconButton(
+            tooltip: 'Was mitgeschickt wird',
+            icon: const Icon(Icons.tune),
+            onPressed: _settings,
+          ),
           IconButton(
             tooltip: _said == null ? '${widget.god.name} hören' : 'Stopp',
             icon: Icon(_said == null ? Icons.volume_up : Icons.stop),

@@ -189,7 +189,7 @@ test('question types', () => {
 });
 
 test('missing data leads to questions and buttons', () => {
-  const m = missingData('Was sagt mein Aszendent?', { profil: { geburtsdatum: '1990-05-17' } });
+  const m = missingData('Was sagt mein Aszendent?', { profil: { sternzeichen: 'Stier' } });
   assert.deepEqual(m.fehlt, ['Geburtszeit']);
   assert.deepEqual(m.vorschlaege, ['Geburtshoroskop 360°']);
   assert.deepEqual(missingData('Was ist meine Lebenszahl?', {}).vorschlaege, ['Spirit-Profil']);
@@ -198,18 +198,22 @@ test('missing data leads to questions and buttons', () => {
 
 test('context is bounded and general questions get no personal data', () => {
   const raw = {
-    profil: { name: 'Maria'.repeat(30), geburtsdatum: '1990-05-17', sternzeichen: 'Stier', lebenszahl: 5, geburtszeitBekannt: true, geheim: 'nein' },
+    profil: { name: 'Maria', geburtsdatum: '1990-05-17', geburtsort: 'Berlin', sternzeichen: 'Stier', lebenszahl: 5, geburtszeitBekannt: true, geheim: 'nein' },
     berechnungen: Array(20).fill('Numerologie: Lebenszahl 5'),
     anliegen: ['Streit mit der Schwester'],
     heute: { mond: 'zunehmender Mond', planetenstunde: 'Venus', persoenlicherTag: '3' },
   };
   const p = buildContext(raw, 'persoenlich');
-  assert.match(p, /Name: M/);
+  assert.match(p, /Sonnenzeichen: Stier/);
+  assert.match(p, /Lebenszahl: 5/);
+  assert.ok(!p.includes('Maria'), 'no name');
+  assert.ok(!p.includes('Berlin'), 'no birth place');
+  assert.ok(!p.includes('1990'), 'no full date');
   assert.ok(!p.includes('geheim'));
   assert.equal((p.match(/Numerologie/g) || []).length, 10);
   assert.match(p, /Frühere Anliegen/);
   const g = buildContext(raw, 'allgemein');
-  assert.ok(!g.includes('Maria'));
+  assert.ok(!g.includes('Stier'));
   assert.ok(!g.includes('Persönlicher Tag'));
   assert.match(g, /Mond: zunehmender Mond/);
   assert.equal(buildContext(null, 'persoenlich'), '');
@@ -233,7 +237,7 @@ test('god chat: personal data is marked as data', async () => {
   globalThis.fetch = async () => new Response('{}', { status: 404 });
   const env = { AI: { async run(model, input) { prompt = input.messages; return { response: 'Deine Lebenszahl 5 ...' }; } } };
   const r = await call('/api/goetter/chat', env, {
-    method: 'POST', body: JSON.stringify({ gott: 'Thoth', nachricht: 'Was sagt mein Aszendent?', kontext: { profil: { name: 'Maria', geburtsdatum: '1990-05-17' } } }),
+    method: 'POST', body: JSON.stringify({ gott: 'Thoth', nachricht: 'Was sagt mein Aszendent?', kontext: { profil: { name: 'Maria', sternzeichen: 'Stier', lebenszahl: 5 } } }),
   });
   assert.equal(r.status, 200);
   assert.equal(r.body.typ, 'persoenlich');
@@ -241,6 +245,54 @@ test('god chat: personal data is marked as data', async () => {
   const text = JSON.stringify(prompt);
   assert.match(text, /<daten>/);
   assert.match(text, /Geburtszeit/);
+  assert.ok(!text.includes('Maria'), 'name is not passed on');
+});
+
+test('god chat runs only on Cloudflare Workers AI models', async () => {
+  const used = [];
+  globalThis.fetch = async (u) => {
+    if (/openrouter|groq|api\./.test(String(u)) && !String(u).includes('wikipedia')) throw new Error('external AI called');
+    return new Response('{}', { status: 404 });
+  };
+  const env = { AI: { async run(model) { used.push(model); return { response: 'Hallo.' }; } }, OPENROUTER_API_KEY: 'x' };
+  const r = await call('/api/goetter/chat', env, { method: 'POST', body: JSON.stringify({ gott: 'Zeus', nachricht: 'Wer war Zeus?' }) });
+  assert.equal(r.status, 200);
+  assert.ok(used.length >= 1 && used.every((m) => m.startsWith('@cf/')));
+});
+
+test('god chat without Workers AI says it is busy instead of using other providers', async () => {
+  globalThis.fetch = async () => new Response('{}', { status: 404 });
+  const r = await call('/api/goetter/chat', { OPENROUTER_API_KEY: 'x' }, { method: 'POST', body: JSON.stringify({ gott: 'Zeus', nachricht: 'Wer war Zeus?' }) });
+  assert.equal(r.status, 503);
+});
+
+test('translations are cached and rate limited on a miss', async () => {
+  const store = new Map();
+  globalThis.caches = { default: {
+    async match(k) { const v = store.get(String(k)); return v ? new Response(v) : undefined; },
+    async put(k, res) { store.set(String(k), await res.text()); },
+  } };
+  let translations = 0;
+  let limited = false;
+  globalThis.fetch = async () => new Response(JSON.stringify({ other: [{ language: 'Latin', partOfSpeech: 'Noun', definitions: [{ definition: 'a rite or ceremony' }] }] }));
+  const env = {
+    AI: { async run() { translations++; return { translated_text: 'Brauch' }; } },
+    DETECTOR_LIMITER: { async limit() { return { success: !limited }; } },
+  };
+  try {
+    const a = await call('/api/welten/wort?w=ritus&lang=la', env);
+    assert.equal(a.status, 200);
+    assert.equal(a.body.eintraege[0].deutsch, 'Brauch');
+    limited = true;
+    const b = await call('/api/welten/wort?w=ritus&lang=la', env);
+    assert.equal(b.status, 200, 'cache hit needs no rate limit');
+    assert.equal(b.body.eintraege[0].deutsch, 'Brauch');
+    assert.equal(translations, 1);
+    const c = await call('/api/welten/wort?w=rex&lang=la', env);
+    assert.equal(c.status, 429, 'cache miss is rate limited');
+  } finally {
+    delete globalThis.caches;
+  }
 });
 
 test('god chat: empty message is refused', async () => {
