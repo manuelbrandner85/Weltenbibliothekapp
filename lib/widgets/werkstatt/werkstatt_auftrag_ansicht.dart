@@ -194,7 +194,8 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
     }
     _antworten
       ..clear()
-      ..addAll(_r.questions.map((q) => TextEditingController(text: q.vorschlag)));
+      ..addAll(
+          _r.questions.map((q) => TextEditingController(text: q.vorschlag)));
   }
 
   void _pollSteuern() {
@@ -534,7 +535,8 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
                         i++) {
                       final t = _antworten[i].text.trim();
                       if (t.isNotEmpty) {
-                        a.add(WerkstattFrage(frage: fragen[i].frage, antwort: t));
+                        a.add(
+                            WerkstattFrage(frage: fragen[i].frage, antwort: t));
                       }
                     }
                     return widget.api.answer(_r.id, a, note: _hinweis.text);
@@ -583,7 +585,8 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
                 color: Colors.white70, fontSize: 12.5, height: 1.45)));
       }
     }
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: kinder);
+    return Column(
+        crossAxisAlignment: CrossAxisAlignment.start, children: kinder);
   }
 
   Widget _vorschau(GodModeRequest r) {
@@ -713,15 +716,18 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
       knoepfe.add(_nebenKnopf('Nachbessern', Icons.edit_note_rounded,
           () => setState(() => _nachbessernOffen = !_nachbessernOffen)));
     } else if (r.isRunning || r.waitsForAnswers) {
-      knoepfe.add(_nebenKnopf('Abbrechen', Icons.stop_circle_outlined, () async {
-        if (await _bestaetigen('Auftrag abbrechen?',
+      knoepfe
+          .add(_nebenKnopf('Abbrechen', Icons.stop_circle_outlined, () async {
+        if (await _bestaetigen(
+            'Auftrag abbrechen?',
             'Claude hört auf. Mit „Nachbessern“ geht es später weiter.',
             'Abbrechen')) {
           await _ausfuehren(() => widget.api.cancel(_r.id));
         }
       }));
     } else if (r.isLive) {
-      knoepfe.add(_nebenKnopf('Rückgängig machen', Icons.undo_rounded, () async {
+      knoepfe
+          .add(_nebenKnopf('Rückgängig machen', Icons.undo_rounded, () async {
         if (await _bestaetigen(
             'Rückgängig machen?',
             'Die Änderung wird bei allen Nutzern zurückgenommen.',
@@ -747,7 +753,8 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
         const Text(
             'Bildschirm-Änderungen kommen beim nächsten App-Start an. '
             'Änderungen an Android selbst brauchen eine neue App-Version.',
-            style: TextStyle(color: Colors.white38, fontSize: 11.5, height: 1.4)),
+            style:
+                TextStyle(color: Colors.white38, fontSize: 11.5, height: 1.4)),
       ],
     ];
   }
@@ -791,7 +798,8 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
                     final t = _nachbessern.text.trim();
                     if (t.length < 3) {
                       setState(() {
-                        _meldung = 'Bitte kurz beschreiben, was anders werden soll.';
+                        _meldung =
+                            'Bitte kurz beschreiben, was anders werden soll.';
                         _meldungOk = false;
                       });
                       return;
@@ -895,8 +903,12 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
         border: Border.all(color: col.withValues(alpha: 0.3)),
       ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Icon(ok ? Icons.check_circle_outline_rounded : Icons.error_outline_rounded,
-            size: 16, color: col),
+        Icon(
+            ok
+                ? Icons.check_circle_outline_rounded
+                : Icons.error_outline_rounded,
+            size: 16,
+            color: col),
         const SizedBox(width: 8),
         Expanded(
             child: Text(text,

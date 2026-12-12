@@ -281,9 +281,13 @@ class GodModeRequest {
   }
 
   /// Claude arbeitet gerade (Plan, Bau, Pruefung).
-  bool get isRunning =>
-      const {'queued', 'issue_created', 'planning', 'building', 'checking'}
-          .contains(status);
+  bool get isRunning => const {
+        'queued',
+        'issue_created',
+        'planning',
+        'building',
+        'checking'
+      }.contains(status);
   bool get waitsForAnswers => status == 'awaiting_answers';
   bool get isReady => status == 'ready';
   bool get isLive => status == 'merged';
@@ -1032,8 +1036,8 @@ class GodModeService {
       {},
       'Live. Das Update erreicht die App in wenigen Minuten.');
 
-  static Future<WerkstattErgebnis> cancel(String id) => _action(
-      '/api/admin/godmode/request/$id/cancel', {}, 'Abgebrochen.');
+  static Future<WerkstattErgebnis> cancel(String id) =>
+      _action('/api/admin/godmode/request/$id/cancel', {}, 'Abgebrochen.');
 
   static Future<WerkstattErgebnis> revert(String id) => _action(
       '/api/admin/godmode/request/$id/revert',

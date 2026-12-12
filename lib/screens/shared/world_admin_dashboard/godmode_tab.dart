@@ -809,10 +809,10 @@ class _GodModeTabState extends State<_GodModeTab>
                             width: 14,
                             height: 14,
                             child: CircularProgressIndicator(strokeWidth: 2))
-                        : const Icon(Icons.add_photo_alternate,
-                            size: 18),
+                        : const Icon(Icons.add_photo_alternate, size: 18),
                     label: const Text('Bild anhängen'),
-                    style: TextButton.styleFrom(foregroundColor: Colors.white70),
+                    style:
+                        TextButton.styleFrom(foregroundColor: Colors.white70),
                   ),
                   if (images.isNotEmpty)
                     Text('${images.length} angehängt',
@@ -2864,16 +2864,17 @@ class _GodModeTabState extends State<_GodModeTab>
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           ),
         ),
-        if (hasDeletable) TextButton.icon(
-          onPressed: _confirmClearDone,
-          icon: const Icon(Icons.delete_sweep_outlined, size: 15),
-          label:
-              const Text('Erledigte löschen', style: TextStyle(fontSize: 11.5)),
-          style: TextButton.styleFrom(
-            foregroundColor: Colors.white38,
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        if (hasDeletable)
+          TextButton.icon(
+            onPressed: _confirmClearDone,
+            icon: const Icon(Icons.delete_sweep_outlined, size: 15),
+            label: const Text('Erledigte löschen',
+                style: TextStyle(fontSize: 11.5)),
+            style: TextButton.styleFrom(
+              foregroundColor: Colors.white38,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            ),
           ),
-        ),
       ]),
     );
   }
@@ -3105,7 +3106,8 @@ class _GodModeTabState extends State<_GodModeTab>
     final p = done ? 100 : r.progress;
     if (p <= 0 && !r.isRunning) return const SizedBox(height: 2);
     final col = _statusStyle(r.status).color;
-    final step = (r.step ?? '').isNotEmpty ? r.step! : _statusStyle(r.status).label;
+    final step =
+        (r.step ?? '').isNotEmpty ? r.step! : _statusStyle(r.status).label;
     return Padding(
       padding: const EdgeInsets.only(top: 9),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -3188,8 +3190,7 @@ class _GodModeTabState extends State<_GodModeTab>
             children: [
               _sectionLabel(Icons.checklist, 'PROJEKTREGELN'),
               const SizedBox(height: 6),
-              const Text(
-                  'Claude hält sich bei jedem Auftrag an diese Regeln.',
+              const Text('Claude hält sich bei jedem Auftrag an diese Regeln.',
                   style: TextStyle(color: Colors.white38, fontSize: 11.5)),
               const SizedBox(height: 10),
               ConstrainedBox(
@@ -3323,8 +3324,8 @@ class _GodModeTabState extends State<_GodModeTab>
         ),
       );
 
-  _GodModeStatusStyle _statusStyle(String s) =>
-      _GodModeStatusStyle(werkstattStatusLabel(s), werkstattStatusColor(s, _ab));
+  _GodModeStatusStyle _statusStyle(String s) => _GodModeStatusStyle(
+      werkstattStatusLabel(s), werkstattStatusColor(s, _ab));
 
   Widget _card({required Widget child}) => Container(
         padding: const EdgeInsets.all(16),
@@ -3411,7 +3412,9 @@ class _WerkstattTab extends StatelessWidget {
             labelStyle:
                 const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
             tabs: const [
-              Tab(icon: Icon(Icons.construction_rounded, size: 18), text: 'Bauen'),
+              Tab(
+                  icon: Icon(Icons.construction_rounded, size: 18),
+                  text: 'Bauen'),
               Tab(
                   icon: Icon(Icons.auto_stories_rounded, size: 18),
                   text: 'Inhalte & Werkzeuge'),
