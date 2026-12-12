@@ -17,9 +17,12 @@ const _soft = TextStyle(color: Colors.white54, fontSize: 13, height: 1.4);
 List<UnifiedMapMarker> markerInDerNaehe(List<UnifiedMapMarker> alle, LatLng p,
     {double km = 60}) {
   const d = Distance();
+  final seen = <String>{};
   final out = [
     for (final m in alle)
-      if (d.as(LengthUnit.Kilometer, p, m.position) <= km) m,
+      if (d.as(LengthUnit.Kilometer, p, m.position) <= km &&
+          seen.add('${m.layerId}|${m.name}'))
+        m,
   ]..sort((a, b) => d
       .as(LengthUnit.Meter, p, a.position)
       .compareTo(d.as(LengthUnit.Meter, p, b.position)));
