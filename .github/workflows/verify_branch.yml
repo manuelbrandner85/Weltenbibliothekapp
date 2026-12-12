@@ -228,3 +228,5 @@ jobs:
           git add -f -- ./*.png ./*.txt
           git commit -qm "chore(shots): app pictures"
           git push -qf origin HEAD:refs/heads/shots
+          # Je Zweig eigene Bilder, damit parallele Laeufe sich nicht ueberschreiben.
+          git push -qf origin "HEAD:refs/heads/shots-${GITHUB_REF_NAME#claude/}"
