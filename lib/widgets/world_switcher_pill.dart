@@ -22,10 +22,10 @@ class WorldSwitcherPill extends StatelessWidget {
   const WorldSwitcherPill({super.key, required this.currentWorld});
 
   static const _worlds = [
-    ('materie', Color(0xFF3B82F6), Icons.public),
-    ('energie', Color(0xFFA855F7), Icons.auto_awesome),
-    ('vorhang', Color(0xFFC9A84C), Icons.psychology),
-    ('ursprung', Color(0xFF00D4AA), Icons.all_inclusive),
+    ('materie', Color(0xFF2F7DFF), Icons.public),
+    ('energie', Color(0xFFB14DFF), Icons.auto_awesome),
+    ('vorhang', Color(0xFFDDB43C), Icons.psychology),
+    ('ursprung', Color(0xFF00E3B4), Icons.all_inclusive),
   ];
 
   /// Replaces the page on top of [navigator] by the world [to].

@@ -37,9 +37,9 @@ class _SacredGeometryConstructorScreenState
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFFA855F7); // cyan
-  static const Color _accent = Color(0xFFA855F7); // magenta-violet
-  static const Color _gold = Color(0xFFC79AFF);
+  static const Color _primary = Color(0xFFB14DFF); // cyan
+  static const Color _accent = Color(0xFFB14DFF); // magenta-violet
+  static const Color _gold = Color(0xFFCB8CFF);
 
   // ── State ───────────────────────────────────────────────────────────────
   int _stage = 0; // 0..5

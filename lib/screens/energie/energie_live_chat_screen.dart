@@ -2422,7 +2422,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                       ? const LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
-                          colors: [Color(0xFFA855F7), Color(0xFF7E22CE)],
+                          colors: [Color(0xFFB14DFF), Color(0xFF7E22CE)],
                         )
                       : null,
                   color: isOwn ? null : const Color(0xCC1A1A24),
@@ -2447,7 +2447,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                     ),
                     if (isOwn)
                       BoxShadow(
-                        color: const Color(0xFFA855F7).withValues(alpha: 0.30),
+                        color: const Color(0xFFB14DFF).withValues(alpha: 0.30),
                         blurRadius: 18,
                         offset: const Offset(0, 6),
                       ),

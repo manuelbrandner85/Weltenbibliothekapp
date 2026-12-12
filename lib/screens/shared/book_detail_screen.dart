@@ -54,12 +54,12 @@ class BookDetailScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
                             color:
-                                const Color(0xFFE0C872).withValues(alpha: 0.6)),
+                                const Color(0xFFF2D060).withValues(alpha: 0.6)),
                       ),
                       child: Text(
                         difficulty,
                         style: const TextStyle(
-                          color: Color(0xFFE0C872),
+                          color: Color(0xFFF2D060),
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0,
@@ -104,7 +104,7 @@ class BookDetailScreen extends StatelessWidget {
                           Text(
                             author,
                             style: const TextStyle(
-                              color: Color(0xFFE0C872),
+                              color: Color(0xFFF2D060),
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
                             ),
@@ -115,7 +115,7 @@ class BookDetailScreen extends StatelessWidget {
                               child: Text(
                                 year,
                                 style: TextStyle(
-                                  color: const Color(0xFFE0C872)
+                                  color: const Color(0xFFF2D060)
                                       .withValues(alpha: 0.7),
                                   fontSize: 14,
                                   fontStyle: FontStyle.italic,
@@ -159,7 +159,7 @@ class BookDetailScreen extends StatelessWidget {
                               const Padding(
                                 padding: EdgeInsets.only(top: 6, right: 8),
                                 child: Icon(Icons.auto_awesome,
-                                    size: 12, color: Color(0xFFC9A84C)),
+                                    size: 12, color: Color(0xFFDDB43C)),
                               ),
                               Expanded(
                                 child: Text(
@@ -189,16 +189,16 @@ class BookDetailScreen extends StatelessWidget {
                             horizontal: 12, vertical: 6),
                         decoration: WBBoxDecoration(
                           color:
-                              const Color(0xFFC9A84C).withValues(alpha: 0.15),
+                              const Color(0xFFDDB43C).withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                              color: const Color(0xFFC9A84C)
+                              color: const Color(0xFFDDB43C)
                                   .withValues(alpha: 0.5)),
                         ),
                         child: Text(
                           m,
                           style: const TextStyle(
-                            color: Color(0xFFE0C872),
+                            color: Color(0xFFF2D060),
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                           ),
@@ -227,7 +227,7 @@ class BookDetailScreen extends StatelessWidget {
                         }
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFC9A84C),
+                        backgroundColor: const Color(0xFFDDB43C),
                         foregroundColor: const Color(0xFF13100E),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: WBSlabShape(
@@ -245,7 +245,7 @@ class BookDetailScreen extends StatelessWidget {
                   SelectableText(
                     externalUrl,
                     style: TextStyle(
-                      color: const Color(0xFFE0C872).withValues(alpha: 0.7),
+                      color: const Color(0xFFF2D060).withValues(alpha: 0.7),
                       fontSize: 14,
                     ),
                   ),
@@ -265,13 +265,13 @@ class BookDetailScreen extends StatelessWidget {
         Container(
           width: 3,
           height: 18,
-          color: const Color(0xFFC9A84C),
+          color: const Color(0xFFDDB43C),
         ),
         const SizedBox(width: 10),
         Text(
           label,
           style: const TextStyle(
-            color: Color(0xFFE0C872),
+            color: Color(0xFFF2D060),
             fontSize: 14,
             fontWeight: FontWeight.w700,
             letterSpacing: 0,

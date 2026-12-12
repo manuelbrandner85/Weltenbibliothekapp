@@ -186,11 +186,11 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
     return [
       IconButton(
         tooltip: 'Suchen',
-        icon: const Icon(Icons.search_rounded, color: Color(0xFF00D4AA)),
+        icon: const Icon(Icons.search_rounded, color: Color(0xFF00E3B4)),
         iconSize: 22,
         onPressed: () => GlobalSearchSheet.open(context),
       ),
-      const NotificationCenterButton(accent: Color(0xFF00D4AA)),
+      const NotificationCenterButton(accent: Color(0xFF00E3B4)),
       // Debug-Indikator (nur Debug-Build)
       if (kDebugMode) _DebugAdminBadge(adminState: adminState),
       // (Admin-Dashboard-Zugang ist jetzt prominenter Banner unter AppBar.)

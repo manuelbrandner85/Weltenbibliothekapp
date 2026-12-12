@@ -24,7 +24,7 @@ class _BiorhythmCompatibilityScreenState
     extends State<BiorhythmCompatibilityScreen> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF100D12);
-  static const _accent = Color(0xFFA855F7);
+  static const _accent = Color(0xFFB14DFF);
 
   DateTime? _birthA;
   late DateTime? _birthB = widget.other?.birthDate;

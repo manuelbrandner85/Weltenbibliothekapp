@@ -413,7 +413,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
               color: const Color(0xB31A0F2E),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: const Color(0xFFA855F7).withValues(alpha: 0.35),
+                color: const Color(0xFFB14DFF).withValues(alpha: 0.35),
                 width: 1,
               ),
               boxShadow: [
@@ -423,7 +423,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                   offset: const Offset(0, 8),
                 ),
                 BoxShadow(
-                  color: const Color(0xFFA855F7).withValues(alpha: 0.14),
+                  color: const Color(0xFFB14DFF).withValues(alpha: 0.14),
                   blurRadius: 32,
                 ),
               ],
@@ -1463,7 +1463,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
 
   // Feature E: Radial circular layer menu
   Widget _buildRadialLayerMenu() {
-    const accent = Color(0xFFA855F7);
+    const accent = Color(0xFFB14DFF);
     const layers = [
       ('street', Icons.map, 'Straße'),
       ('satellite', Icons.satellite, 'Satellit'),

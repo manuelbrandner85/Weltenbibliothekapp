@@ -29,7 +29,7 @@ class NumerologyPdfService {
     );
 
     final purple = PdfColor.fromInt(0xFF7C4DFF);
-    final gold = PdfColor.fromInt(0xFFC9A84C);
+    final gold = PdfColor.fromInt(0xFFDDB43C);
     final dark = PdfColor.fromInt(0xFF1A1340);
     final softBg = PdfColor.fromInt(0xFFF4F0FF);
 

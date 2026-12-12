@@ -180,7 +180,7 @@ class _SpiritPracticeScreenState extends State<SpiritPracticeScreen> {
             const SizedBox(height: 12),
             Text(
               _clock!.elapsed() % 10 < 4 ? 'Einatmen' : 'Ausatmen',
-              style: const TextStyle(color: Color(0xFFC79AFF), fontSize: 20),
+              style: const TextStyle(color: Color(0xFFCB8CFF), fontSize: 20),
             ),
           ],
           const SizedBox(height: 20),

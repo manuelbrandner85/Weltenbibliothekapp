@@ -26,8 +26,8 @@ const _kAmber = Color(0xFFD4A24C);
 const _kDarkBg = Color(0xFF070608);
 const _kCardBg = Color(0xFF1E1922);
 const _kBorder = Color(0xFF2A2A4E);
-const _kPrimary = Color(0xFFA855F7);
-const _kSecondary = Color(0xFFC79AFF);
+const _kPrimary = Color(0xFFB14DFF);
+const _kSecondary = Color(0xFFCB8CFF);
 
 final _db = Supabase.instance.client;
 
@@ -935,7 +935,7 @@ const Map<String, String> _kPatternStatus = {
 
 const Map<String, Color> _kPatternStatusColor = {
   'recognized': Color(0xFFD4A24C),
-  'in_healing': Color(0xFF64B5F6),
+  'in_healing': Color(0xFF5AB2FF),
   'integrated': Color(0xFF81C784),
 };
 

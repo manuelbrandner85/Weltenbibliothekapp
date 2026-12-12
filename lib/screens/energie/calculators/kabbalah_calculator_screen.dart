@@ -158,7 +158,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
             children: [
               Text('Aus deiner Lebenszahl $lifePath',
                   style:
-                      const TextStyle(color: Color(0xFFC79AFF), fontSize: 14)),
+                      const TextStyle(color: Color(0xFFCB8CFF), fontSize: 14)),
               const SizedBox(height: 4),
               Text('${sephira['name']}, ${sephira['germanName']}',
                   style: const TextStyle(
@@ -190,7 +190,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text('Dein Pfad für heute',
-                  style: TextStyle(color: Color(0xFFC79AFF), fontSize: 14)),
+                  style: TextStyle(color: Color(0xFFCB8CFF), fontSize: 14)),
               const SizedBox(height: 4),
               Text(path.title.replaceAll(' — ', ': '),
                   style: const TextStyle(color: Colors.white, fontSize: 18)),
@@ -541,7 +541,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: const Color(0xFFC79AFF).withValues(alpha: 0.15),
+              color: const Color(0xFFCB8CFF).withValues(alpha: 0.15),
             ),
           ),
           child: Row(
@@ -550,7 +550,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
               Container(
                 width: 40,
                 height: 40,
-                decoration: WBCoinDecoration(Color(0xFFC79AFF)),
+                decoration: WBCoinDecoration(Color(0xFFCB8CFF)),
                 child: Center(
                   child: Text(
                     '${i + 11}',
@@ -584,13 +584,13 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                           decoration: WBBoxDecoration(
                             world: WBWorld.energie,
                             color:
-                                const Color(0xFFA855F7).withValues(alpha: 0.15),
+                                const Color(0xFFB14DFF).withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
                             p['letter'] as String,
                             style: const TextStyle(
-                                color: Color(0xFFA855F7), fontSize: 14),
+                                color: Color(0xFFB14DFF), fontSize: 14),
                           ),
                         ),
                       ],

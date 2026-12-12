@@ -197,7 +197,7 @@ class _AnalyticsSection extends StatelessWidget {
         Expanded(
             child: _InsightCard(
                 icon: Icons.people_rounded,
-                iconColor: const Color(0xFF1E88E5),
+                iconColor: const Color(0xFF1A86FF),
                 title: 'Nutzer gesamt',
                 value: '$totalUsers',
                 accent: accent)),
@@ -472,7 +472,7 @@ class _WorldComparisonSection extends StatelessWidget {
   Color _worldColor(String w) => switch (w) {
         'materie' => const Color(0xFFFF7043),
         'energie' => const Color(0xFF42A5F5),
-        'vorhang' => const Color(0xFFAB47BC),
+        'vorhang' => const Color(0xFFB53FD6),
         'ursprung' => const Color(0xFF66BB6A),
         _ => Colors.white38,
       };

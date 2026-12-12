@@ -5,7 +5,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../data/neuigkeiten.dart';
 import '../wb/wb_remote_picture.dart';
 
-const _gold = Color(0xFFC9A84C);
+const _gold = Color(0xFFDDB43C);
 
 class NewsItemCard extends StatelessWidget {
   const NewsItemCard(

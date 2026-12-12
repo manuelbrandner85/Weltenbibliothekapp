@@ -18,7 +18,7 @@ class CompaniesCard extends StatelessWidget {
   const CompaniesCard(
       {super.key, required this.companies, required this.loading});
 
-  static const _accent = Color(0xFF3B82F6);
+  static const _accent = Color(0xFF2F7DFF);
 
   @override
   Widget build(BuildContext context) {

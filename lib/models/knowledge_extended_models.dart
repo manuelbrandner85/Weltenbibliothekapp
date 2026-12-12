@@ -338,7 +338,7 @@ extension KnowledgeCategoryExtension on KnowledgeCategory {
       case KnowledgeCategory.forbiddenKnowledge:
         return const Color(0xFF6A1B9A); // Deep Purple
       case KnowledgeCategory.modernResearch:
-        return const Color(0xFF1E88E5); // Blue
+        return const Color(0xFF1A86FF); // Blue
       case KnowledgeCategory.books:
         return const Color(0xFF43A047); // Green
       case KnowledgeCategory.documentaries:
@@ -346,7 +346,7 @@ extension KnowledgeCategoryExtension on KnowledgeCategory {
       case KnowledgeCategory.meditation:
         return const Color(0xFF7E57C2); // Deep Purple Light
       case KnowledgeCategory.astrology:
-        return const Color(0xFFAB47BC); // Purple
+        return const Color(0xFFB53FD6); // Purple
       case KnowledgeCategory.energyWork:
         return const Color(0xFF26A69A); // Teal
       case KnowledgeCategory.consciousness:

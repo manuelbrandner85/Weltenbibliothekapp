@@ -41,7 +41,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen> {
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _gold = Color(0xFFC79AFF);
+  static const Color _gold = Color(0xFFCB8CFF);
 
   late final FlutterTts _tts;
   late final PageController _pageCtrl;
@@ -706,7 +706,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen> {
       onPressed: _generating ? null : () => _show(_concern.text.trim()),
       style: FilledButton.styleFrom(
         minimumSize: const Size.fromHeight(52),
-        backgroundColor: const Color(0xFFA855F7),
+        backgroundColor: const Color(0xFFB14DFF),
         foregroundColor: Colors.white,
       ),
       child:
@@ -735,7 +735,7 @@ const List<_Category> _categories = [
     '🌅',
     'Der Tag öffnet sich für dich.',
     Color(0xFFFFA726),
-    Color(0xFFC79AFF),
+    Color(0xFFCB8CFF),
     [
       'Ich begrüße diesen Tag mit offenem Herzen.',
       'Heute ziehe ich Gutes magnetisch an.',
@@ -862,7 +862,7 @@ const List<_Category> _categories = [
     'Spirit',
     '✨',
     'Du bist nie allein.',
-    Color(0xFFA855F7),
+    Color(0xFFB14DFF),
     Color(0xFF7B1FA2),
     [
       'Ich vertraue dem unsichtbaren Plan, der mich trägt.',

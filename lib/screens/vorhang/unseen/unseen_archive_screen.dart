@@ -323,7 +323,7 @@ class _ArchiveQuizScreenState extends State<ArchiveQuizScreen> {
           const SizedBox(height: 12),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFFC9A84C),
+              backgroundColor: const Color(0xFFDDB43C),
               foregroundColor: Colors.black,
               minimumSize: const Size(48, 48),
             ),
@@ -466,7 +466,7 @@ class _ArchiveFilmScreenState extends State<ArchiveFilmScreen> {
             film,
             allowScrubbing: true,
             padding: const EdgeInsets.symmetric(vertical: 14),
-            colors: const VideoProgressColors(playedColor: Color(0xFFC9A84C)),
+            colors: const VideoProgressColors(playedColor: Color(0xFFDDB43C)),
           ),
           ValueListenableBuilder(
             valueListenable: film,

@@ -44,7 +44,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
 
   List<PairAspect>? _aspects;
 
-  static const _accent = Color(0xFFA855F7);
+  static const _accent = Color(0xFFB14DFF);
 
   @override
   void initState() {
@@ -351,7 +351,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
       children: [
         const Text('Eure engsten Verbindungen',
             style: TextStyle(
-                color: Color(0xFFC79AFF),
+                color: Color(0xFFCB8CFF),
                 fontSize: 16,
                 fontWeight: FontWeight.w600)),
         const SizedBox(height: 4),
@@ -386,7 +386,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
                   '${a.easy ? 'Läuft leicht' : 'Darüber reden'}, '
                   'Abweichung ${a.orb.toStringAsFixed(1).replaceAll('.', ',')}°',
                   style:
-                      const TextStyle(color: Color(0xFFC79AFF), fontSize: 14),
+                      const TextStyle(color: Color(0xFFCB8CFF), fontSize: 14),
                 ),
                 const SizedBox(height: 4),
                 Text(a.text,

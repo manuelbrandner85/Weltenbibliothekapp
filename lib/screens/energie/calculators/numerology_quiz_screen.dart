@@ -157,7 +157,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
       ),
       body: CalcAnimatedBg(
         primaryColor: const Color(0xFF7C4DFF),
-        secondaryColor: const Color(0xFFC79AFF),
+        secondaryColor: const Color(0xFFCB8CFF),
         child: Stack(
           children: [
             const IgnorePointer(
@@ -201,7 +201,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
               const Spacer(),
               Text('$_xp XP gesammelt',
                   style: const TextStyle(
-                      color: Color(0xFFC79AFF),
+                      color: Color(0xFFCB8CFF),
                       fontSize: 14,
                       fontWeight: FontWeight.w700)),
             ],
@@ -399,15 +399,15 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
       padding: const EdgeInsets.all(12),
       decoration: WBBoxDecoration(
         world: WBWorld.energie,
-        color: Color(0xFFC79AFF).withValues(alpha: 0.10),
+        color: Color(0xFFCB8CFF).withValues(alpha: 0.10),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Color(0xFFC79AFF).withValues(alpha: 0.4)),
+        border: Border.all(color: Color(0xFFCB8CFF).withValues(alpha: 0.4)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Icon(Icons.lightbulb_outline_rounded,
-              color: Color(0xFFC79AFF), size: 18),
+              color: Color(0xFFCB8CFF), size: 18),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -537,7 +537,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
       ),
       child: Row(
         children: [
-          Icon(icon, color: const Color(0xFFC79AFF), size: 20),
+          Icon(icon, color: const Color(0xFFCB8CFF), size: 20),
           const SizedBox(width: 12),
           Text(label,
               style: const TextStyle(color: Colors.white70, fontSize: 14)),

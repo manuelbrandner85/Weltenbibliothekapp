@@ -286,10 +286,10 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
   // ── Farben ───────────────────────────────────────────────────────────────
   static const _bg = Color(0xFF070608);
   static const _card = Color(0xFF0E0C10);
-  static const _purple = Color(0xFFA855F7);
+  static const _purple = Color(0xFFB14DFF);
   static const _purpleD = Color(0xFF4A148C);
   static const _teal = Color(0xFF26C6DA);
-  static const _gold = Color(0xFFC79AFF);
+  static const _gold = Color(0xFFCB8CFF);
 
   static const _suggestions = [
     'Meditation',
@@ -897,7 +897,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
         color: _card,
         borderRadius: BorderRadius.circular(16),
         border:
-            Border.all(color: const Color(0xFFC79AFF).withValues(alpha: 0.2)),
+            Border.all(color: const Color(0xFFCB8CFF).withValues(alpha: 0.2)),
       ),
       child: Row(children: [
         Container(
@@ -906,9 +906,9 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
           decoration: WBBoxDecoration(
             world: WBWorld.energie,
             borderRadius: BorderRadius.circular(10),
-            color: const Color(0xFFC79AFF).withValues(alpha: 0.12),
+            color: const Color(0xFFCB8CFF).withValues(alpha: 0.12),
             border: Border.all(
-                color: const Color(0xFFC79AFF).withValues(alpha: 0.3)),
+                color: const Color(0xFFCB8CFF).withValues(alpha: 0.3)),
           ),
           child:
               const Center(child: Text('📖', style: TextStyle(fontSize: 20))),
@@ -1031,7 +1031,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
           ),
           child: const Text('Ansehen',
               style: TextStyle(
-                  color: Color(0xFFC79AFF),
+                  color: Color(0xFFCB8CFF),
                   fontSize: 14,
                   fontWeight: FontWeight.bold)),
         ),

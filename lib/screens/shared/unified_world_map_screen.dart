@@ -50,14 +50,14 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
   Color get _accent {
     switch (widget.world) {
       case 'energie':
-        return const Color(0xFFA855F7);
+        return const Color(0xFFB14DFF);
       case 'vorhang':
-        return const Color(0xFFC9A84C);
+        return const Color(0xFFDDB43C);
       case 'ursprung':
-        return const Color(0xFF00D4AA);
+        return const Color(0xFF00E3B4);
       case 'materie':
       default:
-        return const Color(0xFF3B82F6);
+        return const Color(0xFF2F7DFF);
     }
   }
 

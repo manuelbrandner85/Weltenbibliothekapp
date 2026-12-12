@@ -12,7 +12,7 @@ import '../../../widgets/materie/osint_source_banner.dart';
 // indigenous peoples and their languages.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const Color _kCyan = Color(0xFF00D4AA);
+const Color _kCyan = Color(0xFF00E3B4);
 const Color _kUrSurface = Color(0xFF0E0A08);
 const Color _kUrBg = Color(0xFF090705);
 

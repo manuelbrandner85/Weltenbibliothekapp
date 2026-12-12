@@ -595,11 +595,11 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
         decoration: WBBoxDecoration(
           world: WBWorld.energie,
           color: isSelected
-              ? Color(0xFFA855F7).withValues(alpha: 0.3)
+              ? Color(0xFFB14DFF).withValues(alpha: 0.3)
               : Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? Color(0xFFA855F7) : Colors.white24,
+            color: isSelected ? Color(0xFFB14DFF) : Colors.white24,
             width: 2,
           ),
         ),
@@ -631,13 +631,13 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
                   SizedBox(height: 4),
                   Row(
                     children: [
-                      Icon(Icons.star, size: 12, color: Color(0xFFC79AFF)),
+                      Icon(Icons.star, size: 12, color: Color(0xFFCB8CFF)),
                       SizedBox(width: 4),
                       Text(
                         asana['difficulty']!,
                         style: TextStyle(
                           fontSize: 14,
-                          color: Color(0xFFC79AFF),
+                          color: Color(0xFFCB8CFF),
                         ),
                       ),
                     ],
@@ -695,12 +695,12 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
               ],
               Row(
                 children: [
-                  Icon(Icons.star, size: 16, color: Color(0xFFC79AFF)),
+                  Icon(Icons.star, size: 16, color: Color(0xFFCB8CFF)),
                   SizedBox(width: 8),
                   Text(
                     'Schwierigkeit: ${asana['difficulty']}',
                     style: TextStyle(
-                      color: Color(0xFFC79AFF),
+                      color: Color(0xFFCB8CFF),
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -710,7 +710,7 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
               Text(
                 'Anleitung:',
                 style: TextStyle(
-                  color: Color(0xFFC79AFF),
+                  color: Color(0xFFCB8CFF),
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -723,7 +723,7 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
               Text(
                 'Vorteile:',
                 style: TextStyle(
-                  color: Color(0xFFC79AFF),
+                  color: Color(0xFFCB8CFF),
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -736,7 +736,7 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
               Text(
                 'Chakra-Verbindung:',
                 style: TextStyle(
-                  color: Color(0xFFC79AFF),
+                  color: Color(0xFFCB8CFF),
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -769,7 +769,7 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
           TextButton(
             onPressed: () => Navigator.pop(context),
             child:
-                Text('Schließen', style: TextStyle(color: Color(0xFFC79AFF))),
+                Text('Schließen', style: TextStyle(color: Color(0xFFCB8CFF))),
           ),
         ],
       ),

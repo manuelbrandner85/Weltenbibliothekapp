@@ -9,7 +9,7 @@ import '../../widgets/wb/wb_material_surface.dart';
 
 const _ink = Color(0xFFF3ECE0);
 const _inkSoft = Color(0xFFC9BFB0);
-const _gold = Color(0xFFC79AFF);
+const _gold = Color(0xFFCB8CFF);
 
 /// Sheet for a diary entry. With [result] the text of the tool can be edited
 /// as well. Returns true once saved.

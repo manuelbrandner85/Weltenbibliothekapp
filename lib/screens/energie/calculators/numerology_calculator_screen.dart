@@ -127,8 +127,8 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
 
   @override
   Widget build(BuildContext context) {
-    const primaryColor = Color(0xFFA855F7);
-    const secondaryColor = Color(0xFFC79AFF);
+    const primaryColor = Color(0xFFB14DFF);
+    const secondaryColor = Color(0xFFCB8CFF);
     const accentCyan = Color(0xFF40C4FF);
 
     return WBScaffold(
@@ -556,8 +556,8 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
       5: Color(0xFF3498DB), // Blau
       6: Color(0xFF9B59B6), // Lila
       7: Color(0xFF8E44AD), // Dunkel-Lila
-      8: Color(0xFFC79AFF), // Gold
-      9: Color(0xFFA855F7), // Pink
+      8: Color(0xFFCB8CFF), // Gold
+      9: Color(0xFFB14DFF), // Pink
       11: Color(0xFF00BCD4), // Cyan
       22: Color(0xFFFF5722), // Deep Orange
     };
@@ -742,10 +742,10 @@ class _FormattedNumerologyText extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             decoration: WBBoxDecoration(
               world: WBWorld.energie,
-              color: const Color(0xFFC79AFF).withValues(alpha: 0.08),
+              color: const Color(0xFFCB8CFF).withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(10),
               border: const Border(
-                left: BorderSide(color: Color(0xFFC79AFF), width: 3),
+                left: BorderSide(color: Color(0xFFCB8CFF), width: 3),
               ),
             ),
             child: Column(
@@ -753,11 +753,11 @@ class _FormattedNumerologyText extends StatelessWidget {
               children: [
                 const Row(children: [
                   Icon(Icons.help_outline_rounded,
-                      color: Color(0xFFC79AFF), size: 14),
+                      color: Color(0xFFCB8CFF), size: 14),
                   SizedBox(width: 6),
                   Text('Deine Frage',
                       style: TextStyle(
-                          color: Color(0xFFC79AFF),
+                          color: Color(0xFFCB8CFF),
                           fontSize: 12,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 0)),

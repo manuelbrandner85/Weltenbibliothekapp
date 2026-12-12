@@ -47,7 +47,7 @@ class ArchetypeQuizScreen extends StatefulWidget {
 class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF100D12);
-  static const _accent = Color(0xFFA855F7);
+  static const _accent = Color(0xFFB14DFF);
 
   // 12 Archetypen-Indizes (0..11) korrespondierend zu archetypes_12.dart-Reihenfolge:
   // 0=Unschuldiger 1=Gewöhnlicher 2=Held 3=Fürsorger 4=Suchender 5=Liebender
@@ -128,7 +128,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
       emoji: '🧙',
       trait: 'Wahrheit · Klarheit',
       shadow: 'Lebens-Vermeidung durch Denken',
-      color: Color(0xFF1E88E5),
+      color: Color(0xFF1A86FF),
     ),
     _Archetype(
       name: 'Narr',

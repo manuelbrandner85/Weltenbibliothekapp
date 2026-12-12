@@ -27,7 +27,7 @@ class _RelationshipNumerologyScreenState
     extends State<RelationshipNumerologyScreen> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF100D12);
-  static const _accent = Color(0xFFA855F7);
+  static const _accent = Color(0xFFB14DFF);
 
   // Person A
   final _aFirst = TextEditingController();
@@ -338,7 +338,7 @@ class _RelationshipNumerologyScreenState
             const SizedBox(height: 10),
             const Text('Frage an euch',
                 style: TextStyle(
-                    color: Color(0xFFC79AFF),
+                    color: Color(0xFFCB8CFF),
                     fontSize: 14,
                     fontWeight: FontWeight.w600)),
             const SizedBox(height: 2),

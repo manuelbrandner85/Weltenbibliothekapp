@@ -26,7 +26,7 @@ class RealityArchitectScreen extends StatefulWidget {
 }
 
 class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
-  static const _cyan = Color(0xFF00D4AA);
+  static const _cyan = Color(0xFF00E3B4);
   static const _bgDeep = Color(0xFF090705);
 
   int _step = 0;
@@ -468,7 +468,7 @@ class _ManifestationsTracker extends StatefulWidget {
 }
 
 class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
-  static const _cyan = Color(0xFF00D4AA);
+  static const _cyan = Color(0xFF00E3B4);
   static const _bgDeep = Color(0xFF090705);
   List<ManifestationGoal> _goals = const [];
   bool _loading = true;

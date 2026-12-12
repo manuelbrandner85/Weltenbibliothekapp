@@ -27,31 +27,31 @@ class EnhancedAppThemes {
   // Energie-Welt (Spirituell, Bewusstsein)
   static const Color energiePrimary = Color(0xFF7E57C2); // Deep Purple 400
   static const Color energieSecondary = Color(0xFF26C6DA); // Cyan 400
-  static const Color energieAccent = Color(0xFFAB47BC); // Purple 400
+  static const Color energieAccent = Color(0xFFB53FD6); // Purple 400
   static const Color energieGradientStart = Color(0xFF7E57C2);
   static const Color energieGradientEnd = Color(0xFF26C6DA);
 
   // Materie-Welt (Recherche, Fakten)
   // Aligned with WBCinematic.materie (blue) - single source of truth.
-  static const Color materiePrimary = Color(0xFF3B82F6);
+  static const Color materiePrimary = Color(0xFF2F7DFF);
   static const Color materieSecondary = Color(0xFF60A5FA);
   static const Color materieAccent = Color(0xFF2563EB);
   static const Color materieGradientStart = Color(0xFF0A2452);
-  static const Color materieGradientEnd = Color(0xFF3B82F6);
+  static const Color materieGradientEnd = Color(0xFF2F7DFF);
 
   // Vorhang-Welt (Dunkle Psychologie & Elite-Strategien)
-  static const Color vorhangPrimary = Color(0xFFC9A84C); // Gold
+  static const Color vorhangPrimary = Color(0xFFDDB43C); // Gold
   static const Color vorhangSecondary = Color(0xFFFFD700); // Goldglanz
-  static const Color vorhangAccent = Color(0xFFE0C872); // Helles Gold
-  static const Color vorhangGradientStart = Color(0xFFC9A84C);
+  static const Color vorhangAccent = Color(0xFFF2D060); // Helles Gold
+  static const Color vorhangGradientStart = Color(0xFFDDB43C);
   static const Color vorhangGradientEnd = Color(0xFFFFD700);
   static const Color vorhangBackground = Color(0xFF000000); // Schwarz
 
   // Ursprung-Welt (Realitätserschaffung & CIA-Bewusstseins-Codes)
-  static const Color ursprungPrimary = Color(0xFF00D4AA); // Cyan
+  static const Color ursprungPrimary = Color(0xFF00E3B4); // Cyan
   static const Color ursprungSecondary = Color(0xFF00FFD4); // Neon-Cyan
-  static const Color ursprungAccent = Color(0xFF40E8C0); // Helles Cyan
-  static const Color ursprungGradientStart = Color(0xFF00D4AA);
+  static const Color ursprungAccent = Color(0xFF2DF4C6); // Helles Cyan
+  static const Color ursprungGradientStart = Color(0xFF00E3B4);
   static const Color ursprungGradientEnd = Color(0xFF00FFD4);
   static const Color ursprungBackground = Color(0xFF050510); // Tiefes Dunkel
 
@@ -61,7 +61,7 @@ class EnhancedAppThemes {
   static const Color glassBorder = Color(0x1AFFFFFF); // 10% white border
 
   // Light Mode Colors
-  static const Color lightPrimary = Color(0xFF1E88E5); // Blue 600
+  static const Color lightPrimary = Color(0xFF1A86FF); // Blue 600
   static const Color lightSecondary = Color(0xFF7E57C2); // Deep Purple 400
   static const Color lightBackground = Color(0xFFFAFAFA); // Grey 50
   static const Color lightSurface = Color(0xFFFFFFFF); // White
@@ -73,7 +73,7 @@ class EnhancedAppThemes {
 
   // Dark Mode Colors (Enhanced Contrast)
   static const Color darkPrimary =
-      Color(0xFF64B5F6); // Blue 300 (lighter for dark bg)
+      Color(0xFF5AB2FF); // Blue 300 (lighter for dark bg)
   static const Color darkSecondary = Color(0xFFB39DDB); // Deep Purple 200
   // Cinematic night tones (WBCinematic.dark bgDeep / bgSurface).
   static const Color darkBackground = Color(0xFF050310);

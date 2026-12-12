@@ -30,7 +30,7 @@ class QuantenphysikScreen extends StatefulWidget {
 
 class _QuantenphysikScreenState extends State<QuantenphysikScreen>
     with TickerProviderStateMixin {
-  static const _cyan = Color(0xFF00D4AA);
+  static const _cyan = Color(0xFF00E3B4);
   static const _cyanAccent = Color(0xFF00FFD4);
   static const _bgDeep = Color(0xFF090705);
   static const _surface = Color(0xFF0E0A08);
@@ -975,7 +975,7 @@ class _DoppelspaltPainter extends CustomPainter {
     required this.slitWidth,
   });
 
-  static const _cyan = Color(0xFF00D4AA);
+  static const _cyan = Color(0xFF00E3B4);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1069,7 +1069,7 @@ class _WellenfunktionPainter extends CustomPainter {
     required this.showProbability,
   });
 
-  static const _cyan = Color(0xFF00D4AA);
+  static const _cyan = Color(0xFF00E3B4);
   static const _cyanAccent = Color(0xFF00FFD4);
 
   @override
@@ -1177,7 +1177,7 @@ class _TunnelingPainter extends CustomPainter {
     required this.time,
   });
 
-  static const _cyan = Color(0xFF00D4AA);
+  static const _cyan = Color(0xFF00E3B4);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1301,7 +1301,7 @@ class _UnschaerfePainter extends CustomPainter {
 
   _UnschaerfePainter({required this.sigmaX});
 
-  static const _posCyan = Color(0xFF00D4AA);
+  static const _posCyan = Color(0xFF00E3B4);
   static const _momOrange = Color(0xFFFF7043);
 
   @override

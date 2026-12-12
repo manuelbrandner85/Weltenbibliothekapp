@@ -80,9 +80,9 @@ Color challengeColor(ChallengeType type) {
     case ChallengeType.manifestation:
       return const Color(0xFF7C4DFF);
     case ChallengeType.quiz:
-      return const Color(0xFF00D4AA);
+      return const Color(0xFF00E3B4);
     case ChallengeType.shadow:
-      return const Color(0xFFC9A84C);
+      return const Color(0xFFDDB43C);
     case ChallengeType.frequency:
       return const Color(0xFF00BCD4);
     case ChallengeType.remoteViewing:

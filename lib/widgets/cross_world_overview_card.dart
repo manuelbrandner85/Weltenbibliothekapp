@@ -12,8 +12,8 @@ class CrossWorldOverviewCard extends StatelessWidget {
   static const _worlds = <_WorldMeta>[
     _WorldMeta('materie', 'Materie', Color(0xFFE53935), Icons.public),
     _WorldMeta('energie', 'Energie', Color(0xFF7C4DFF), Icons.auto_awesome),
-    _WorldMeta('vorhang', 'Vorhang', Color(0xFFC9A84C), Icons.theater_comedy),
-    _WorldMeta('ursprung', 'Ursprung', Color(0xFF00D4AA), Icons.blur_on),
+    _WorldMeta('vorhang', 'Vorhang', Color(0xFFDDB43C), Icons.theater_comedy),
+    _WorldMeta('ursprung', 'Ursprung', Color(0xFF00E3B4), Icons.blur_on),
   ];
 
   @override
@@ -30,7 +30,7 @@ class CrossWorldOverviewCard extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: [
             const Color(0xFF7C4DFF).withValues(alpha: 0.10),
-            const Color(0xFF00D4AA).withValues(alpha: 0.05),
+            const Color(0xFF00E3B4).withValues(alpha: 0.05),
           ],
         ),
         borderRadius: BorderRadius.circular(16),

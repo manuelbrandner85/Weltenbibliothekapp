@@ -17,8 +17,8 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 const Color _kMaterie = Color(0xFFE53935);
 const Color _kEnergie = Color(0xFF7C4DFF);
-const Color _kVorhang = Color(0xFFC9A84C);
-const Color _kUrsprung = Color(0xFF00D4AA);
+const Color _kVorhang = Color(0xFFDDB43C);
+const Color _kUrsprung = Color(0xFF00E3B4);
 const Color _kBg = Color(0xFF100E0C);
 const Color _kSurface = Color(0xFF201B18);
 const Color _kTextMuted = Color(0xFF6B7280);
@@ -456,7 +456,7 @@ class AvatarPainter extends CustomPainter {
       Color(0xFF66BB6A), // Herz — Grün
       Color(0xFF42A5F5), // Hals — Blau
       Color(0xFF7E57C2), // Stirn — Indigo
-      Color(0xFFCE93D8), // Krone — Violett
+      Color(0xFFD68BEA), // Krone — Violett
     ];
 
     // Y-Positionen: Wurzel (cy+90) bis Krone (cy-90)

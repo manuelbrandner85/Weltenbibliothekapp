@@ -541,7 +541,7 @@ Future<String?> showAdminConfirm(
   required String message,
   String confirmLabel = 'Bestätigen',
   bool requireReason = false,
-  Color accent = const Color(0xFFCE93D8),
+  Color accent = const Color(0xFFD68BEA),
 }) async {
   final reasonCtrl = TextEditingController();
   final result = await showDialog<String?>(

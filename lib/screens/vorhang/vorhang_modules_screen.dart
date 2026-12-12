@@ -46,7 +46,7 @@ class VorhangModulesScreen extends StatefulWidget {
 
 class _VorhangModulesScreenState extends State<VorhangModulesScreen>
     with SingleTickerProviderStateMixin {
-  static const _gold = Color(0xFFE0C872);
+  static const _gold = Color(0xFFF2D060);
   static const _goldDim = Color(0xFF8A7531);
   static const _bgBlack = Color(0xFF000000);
   static const _surface = Color(0xFF0F0809);
@@ -992,7 +992,7 @@ class _BossTestScreen extends StatefulWidget {
 }
 
 class _BossTestScreenState extends State<_BossTestScreen> {
-  static const _gold = Color(0xFFE0C872);
+  static const _gold = Color(0xFFF2D060);
   final Map<int, int> _answers = {};
   bool _submitted = false;
   BossAttemptResult? _result;

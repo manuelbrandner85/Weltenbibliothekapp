@@ -226,7 +226,7 @@ class _EasterEggSheetState extends State<EasterEggSheet>
           emoji: '🔢',
           title: 'Heute in Zahlen',
           subtitle: 'Tag · Stunde · Minute\nin Numerologie',
-          color: const Color(0xFFAB47BC),
+          color: const Color(0xFFB53FD6),
           onTap: () => _navigate(const NumerologieRealtimeScreen()),
         ),
         _EgItem(

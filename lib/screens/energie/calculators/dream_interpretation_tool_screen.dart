@@ -432,7 +432,7 @@ class _NewDreamTabState extends State<_NewDreamTab>
             height: 48,
             child: OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFFC79AFF)),
+                  foregroundColor: const Color(0xFFCB8CFF)),
               onPressed: () => setState(() => _result = null),
               icon: const Icon(Icons.add),
               label: const Text('Noch einen Traum aufschreiben'),
@@ -1079,7 +1079,7 @@ class _JournalTabState extends State<_JournalTab> {
                   const SizedBox(height: 10),
                   const Text('Deine Antworten',
                       style: TextStyle(
-                          color: Color(0xFFC79AFF),
+                          color: Color(0xFFCB8CFF),
                           fontSize: 14,
                           fontWeight: FontWeight.w600)),
                   const SizedBox(height: 4),

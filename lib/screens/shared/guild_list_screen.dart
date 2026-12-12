@@ -20,9 +20,9 @@ Color _worldColor(String? world) {
     case 'energie':
       return const Color(0xFF7C4DFF);
     case 'vorhang':
-      return const Color(0xFFC9A84C);
+      return const Color(0xFFDDB43C);
     case 'ursprung':
-      return const Color(0xFF00D4AA);
+      return const Color(0xFF00E3B4);
     default:
       return const Color(0xFF607D8B);
   }
@@ -730,8 +730,8 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
   static const _swatches = [
     Color(0xFFE53935), // materie red
     Color(0xFF7C4DFF), // energie purple
-    Color(0xFFC9A84C), // vorhang gold
-    Color(0xFF00D4AA), // ursprung cyan
+    Color(0xFFDDB43C), // vorhang gold
+    Color(0xFF00E3B4), // ursprung cyan
     Color(0xFF2196F3), // blue
     Color(0xFF4CAF50), // green
     Color(0xFFFF9800), // orange

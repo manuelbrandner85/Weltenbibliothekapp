@@ -205,7 +205,7 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
     return [
       IconButton(
         tooltip: 'Suchen',
-        icon: const Icon(Icons.search_rounded, color: Color(0xFF7DA7FF)),
+        icon: const Icon(Icons.search_rounded, color: Color(0xFF6FA2FF)),
         iconSize: 22,
         onPressed: () => GlobalSearchSheet.open(context),
       ),

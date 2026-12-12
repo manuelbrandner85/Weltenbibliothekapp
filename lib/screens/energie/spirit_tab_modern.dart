@@ -99,7 +99,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
   static const _bg = Color(0xFF070608);
   static const _card = Color(0xFF100D12);
   static const _cardB = Color(0xFF141116);
-  static const _purple = Color(0xFFAB47BC);
+  static const _purple = Color(0xFFB53FD6);
 
   // ── State ──────────────────────────────────────────────────────────────
   final _storage = StorageService();
@@ -209,7 +209,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.school_rounded,
         'iconEmoji': '🎓',
         'title': 'Numerologie-Quiz',
-        'color': const Color(0xFFCE93D8),
+        'color': const Color(0xFFD68BEA),
         'category': 'numerologie',
         'screen': const NumerologyQuizScreen(),
       },
@@ -593,7 +593,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.menu_book_rounded,
         'iconEmoji': '📚',
         'title': 'Tarot-Lexikon',
-        'color': const Color(0xFFCE93D8),
+        'color': const Color(0xFFD68BEA),
         'category': 'orakel',
         'screen': const TarotLexiconScreen(),
       },
@@ -661,7 +661,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.self_improvement_rounded,
         'iconEmoji': 'ᚠ',
         'title': 'Galdr-Meditation',
-        'color': const Color(0xFFC9A84C),
+        'color': const Color(0xFFDDB43C),
         'category': 'meditation',
         'screen': const GaldrMeditationScreen(),
       },
@@ -670,7 +670,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.auto_awesome_rounded,
         'iconEmoji': '🪬',
         'title': 'Bind-Rune',
-        'color': const Color(0xFFC9A84C),
+        'color': const Color(0xFFDDB43C),
         'category': 'orakel',
         'screen': const BindRuneScreen(),
       },
@@ -688,7 +688,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.style_rounded,
         'iconEmoji': '🪨',
         'title': 'Kristall-Kombi',
-        'color': const Color(0xFFCE93D8),
+        'color': const Color(0xFFD68BEA),
         'category': 'energie',
         'screen': const CrystalCombinerScreen(),
       },
@@ -697,7 +697,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.cake_rounded,
         'iconEmoji': '🎂',
         'title': 'Geburtsstein-Matcher',
-        'color': const Color(0xFFC9A84C),
+        'color': const Color(0xFFDDB43C),
         'category': 'energie',
         'screen': const BirthstoneMatcherScreen(),
       },
@@ -707,7 +707,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.collections_bookmark_rounded,
         'iconEmoji': '📚',
         'title': 'Meine Kristalle',
-        'color': const Color(0xFFC9A84C),
+        'color': const Color(0xFFDDB43C),
         'category': 'energie',
         'screen': const MyCrystalsScreen(),
       },

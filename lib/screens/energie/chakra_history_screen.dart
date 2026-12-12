@@ -63,7 +63,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
     'Sakral-Chakra': Color(0xFFFF6D00),
     'Solarplexus-Chakra': Color(0xFFFFD600),
     'Herz-Chakra': Color(0xFF43A047),
-    'Hals-Chakra': Color(0xFF1E88E5),
+    'Hals-Chakra': Color(0xFF1A86FF),
     'Stirn-Chakra': Color(0xFF5E35B1),
     'Kronen-Chakra': Color(0xFF8E24AA),
   };
@@ -208,7 +208,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
               icon: const Icon(Icons.play_arrow_rounded),
               label: const Text('Chakra-Scan starten'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFA855F7),
+                backgroundColor: const Color(0xFFB14DFF),
                 foregroundColor: Colors.white,
                 minimumSize: const Size(0, 48),
               ),
@@ -235,7 +235,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
             child: Column(children: [
               Text('${_scans.length}',
                   style: const TextStyle(
-                      color: Color(0xFFC79AFF),
+                      color: Color(0xFFCB8CFF),
                       fontSize: 28,
                       fontWeight: FontWeight.w900)),
               const Text('Scans',
@@ -247,7 +247,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
             child: Column(children: [
               Text(_avgScoreText(),
                   style: const TextStyle(
-                      color: Color(0xFFC79AFF),
+                      color: Color(0xFFCB8CFF),
                       fontSize: 28,
                       fontWeight: FontWeight.w900)),
               const Text('Durchschnitt',
@@ -260,7 +260,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
               Text(_strongestChakra(),
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                      color: Color(0xFFC79AFF),
+                      color: Color(0xFFCB8CFF),
                       fontSize: 16,
                       fontWeight: FontWeight.w800)),
               const Text('Stärkstes',
@@ -323,7 +323,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
         children: [
           const Text('TREND (letzte Scans)',
               style: TextStyle(
-                  color: Color(0xFFC79AFF),
+                  color: Color(0xFFCB8CFF),
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0)),
@@ -391,7 +391,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
           Row(children: [
             const Text('Vergleich',
                 style: TextStyle(
-                    color: Color(0xFFC79AFF),
+                    color: Color(0xFFCB8CFF),
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0)),
@@ -469,7 +469,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
       children: [
         const Text('Alle Scans',
             style: TextStyle(
-                color: Color(0xFFC79AFF),
+                color: Color(0xFFCB8CFF),
                 fontSize: 14,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0)),
@@ -493,7 +493,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                       color: selected
-                          ? const Color(0xFFC79AFF)
+                          ? const Color(0xFFCB8CFF)
                           : Colors.white.withValues(alpha: 0.08)),
                 ),
                 child: Row(children: [
@@ -505,7 +505,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: const Color(0xFFC79AFF),
+                        color: const Color(0xFFCB8CFF),
                       ),
                       child: Text(isA ? 'A' : 'B',
                           style: const TextStyle(

@@ -142,7 +142,7 @@ class _SpiritStatsTabState extends State<_SpiritStatsTab> {
             const SizedBox(width: 10),
             Expanded(
                 child: _MiniMetric('Unique User', '$totalUsers',
-                    Icons.people_rounded, const Color(0xFF1E88E5))),
+                    Icons.people_rounded, const Color(0xFF1A86FF))),
           ]),
           const SizedBox(height: 10),
           Row(children: [

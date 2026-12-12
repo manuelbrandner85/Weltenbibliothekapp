@@ -107,7 +107,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
   // (damit Rolle/Username aus dem bereits geladenen World-Wrapper-State
   // gelesen werden kann -- sonst muesste das Dashboard neu laden).
   static const Color _primary = Color(0xFF6A1B9A);
-  static const Color _accent = Color(0xFFCE93D8);
+  static const Color _accent = Color(0xFFD68BEA);
   static const Color _accentBright = Color(0xFFEA80FC);
 
   @override

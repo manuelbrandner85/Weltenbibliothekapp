@@ -168,7 +168,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                 top: -80 + _bgCtrl.value * 40,
                 left: -60 + _bgCtrl.value * 30,
                 child: const _CineOrb(
-                  color: Color(0xFFA855F7),
+                  color: Color(0xFFB14DFF),
                   size: 320,
                   opacity: 0.18,
                 ),
@@ -178,7 +178,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                 bottom: -60 + (1 - _bgCtrl.value) * 40,
                 right: -80 + (1 - _bgCtrl.value) * 30,
                 child: const _CineOrb(
-                  color: Color(0xFFC79AFF),
+                  color: Color(0xFFCB8CFF),
                   size: 280,
                   opacity: 0.12,
                 ),
@@ -275,7 +275,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
             children: [
               const Text('Nach deinen Antworten',
                   style: TextStyle(
-                      color: Color(0xFFC79AFF),
+                      color: Color(0xFFCB8CFF),
                       fontSize: 14,
                       fontWeight: FontWeight.w600)),
               const SizedBox(height: 4),
@@ -292,7 +292,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
               TextButton.icon(
                 onPressed: _openQuiz,
                 style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xFFC79AFF),
+                  foregroundColor: const Color(0xFFCB8CFF),
                   minimumSize: const Size(0, 44),
                   padding: const EdgeInsets.only(right: 12),
                 ),
@@ -333,7 +333,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         children: [
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: WBCoinDecoration(Color(0xFFA855F7)),
+            decoration: WBCoinDecoration(Color(0xFFB14DFF)),
             child:
                 const Icon(Icons.person, color: WBCoinDecoration.ink, size: 28),
           ),
@@ -377,7 +377,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         indicator: WBBoxDecoration(
           world: WBWorld.energie,
           gradient: const LinearGradient(
-            colors: [Color(0xFFA855F7), Color(0xFFA855F7)],
+            colors: [Color(0xFFB14DFF), Color(0xFFB14DFF)],
           ),
           borderRadius: BorderRadius.circular(12),
         ),
@@ -468,14 +468,14 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: Color(0xFFC79AFF),
+              color: Color(0xFFCB8CFF),
               letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 16),
           ...allArchetypes.entries.map((entry) {
             final archetype = entry.value;
-            const archetypeColor = Color(0xFFC79AFF);
+            const archetypeColor = Color(0xFFCB8CFF);
             return Container(
               margin: const EdgeInsets.only(bottom: 12),
               padding: const EdgeInsets.all(16),
@@ -551,7 +551,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
       {bool isPrimary = false,
       bool isShadow = false,
       bool isActivation = false}) {
-    const archetypeColor = Color(0xFFC79AFF);
+    const archetypeColor = Color(0xFFCB8CFF);
     final archetypeName = archetype['name'] as String;
 
     final texts = archetypeTexts[archetypeName]!;
@@ -724,7 +724,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
             label,
             style: const TextStyle(
               fontSize: 14,
-              color: Color(0xFFC79AFF),
+              color: Color(0xFFCB8CFF),
               fontWeight: FontWeight.bold,
               letterSpacing: 0.5,
             ),
@@ -832,10 +832,10 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
         border:
-            Border.all(color: const Color(0xFFA855F7).withValues(alpha: 0.45)),
+            Border.all(color: const Color(0xFFB14DFF).withValues(alpha: 0.45)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFA855F7).withValues(alpha: 0.12),
+            color: const Color(0xFFB14DFF).withValues(alpha: 0.12),
             blurRadius: 20,
           ),
         ],
@@ -848,7 +848,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
-              color: Color(0xFFC79AFF),
+              color: Color(0xFFCB8CFF),
               letterSpacing: 0,
             ),
           ),
@@ -874,7 +874,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                         value: _integrationScore / 100,
                         backgroundColor: Colors.white.withValues(alpha: 0.12),
                         valueColor: const AlwaysStoppedAnimation<Color>(
-                            Color(0xFFC79AFF)),
+                            Color(0xFFCB8CFF)),
                         minHeight: 8,
                       ),
                     ),
@@ -924,7 +924,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
-              color: Color(0xFFC79AFF),
+              color: Color(0xFFCB8CFF),
               letterSpacing: 0,
             ),
           ),
@@ -947,7 +947,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                         '${entry.value}',
                         style: const TextStyle(
                             fontSize: 14,
-                            color: Color(0xFFC79AFF),
+                            color: Color(0xFFCB8CFF),
                             fontWeight: FontWeight.bold),
                       ),
                     ],
@@ -1006,7 +1006,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
-              color: Color(0xFFC79AFF),
+              color: Color(0xFFCB8CFF),
               letterSpacing: 0,
             ),
           ),

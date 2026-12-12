@@ -14,7 +14,7 @@ class UrsprungChatTab extends StatefulWidget {
 }
 
 class _UrsprungChatTabState extends State<UrsprungChatTab> {
-  static const _cyan = Color(0xFF00D4AA);
+  static const _cyan = Color(0xFF00E3B4);
   static const _bg = Color(0xFF090705);
   static const _surface = Color(0xFF0F0B08);
   static const _surfaceCard = Color(0xFF16100C);

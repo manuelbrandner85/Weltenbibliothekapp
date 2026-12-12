@@ -9,7 +9,7 @@ import '../../data/intro_content.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/wb/wb_remote_picture.dart';
 
-const _gold = Color(0xFFC9A84C);
+const _gold = Color(0xFFDDB43C);
 
 class WorldIntro {
   WorldIntro._();

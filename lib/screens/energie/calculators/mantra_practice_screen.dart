@@ -36,9 +36,9 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFFA855F7); // amber
-  static const Color _secondary = Color(0xFFC79AFF); // deep orange
-  static const Color _accent = Color(0xFFA855F7); // magenta
+  static const Color _primary = Color(0xFFB14DFF); // amber
+  static const Color _secondary = Color(0xFFCB8CFF); // deep orange
+  static const Color _accent = Color(0xFFB14DFF); // magenta
   static const String _kvKey = 'mantra_counter_v1';
   static const String _kDays = 'mantra_practice_days_v1';
   static const String _kToday = 'mantra_today_v1';

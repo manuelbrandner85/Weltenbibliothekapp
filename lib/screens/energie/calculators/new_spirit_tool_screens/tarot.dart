@@ -101,7 +101,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
                       semanticLabel: open ? card.name : 'Verdeckte Karte',
                       fallback: const Center(
                         child: Icon(Icons.auto_awesome,
-                            size: 60, color: Color(0xFFC79AFF)),
+                            size: 60, color: Color(0xFFCB8CFF)),
                       ),
                     ),
                   ),

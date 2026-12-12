@@ -458,7 +458,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
               const Text(
                 'Weltenbibliothek',
                 style: TextStyle(
-                  color: Color(0xFF64B5F6),
+                  color: Color(0xFF5AB2FF),
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0,
@@ -493,13 +493,13 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
               _buildWorldDescription(
                 'Vorhang',
                 'Die verborgene Dimension. Symbolik, Macht, Medienmanipulation und Psychologie.',
-                const Color(0xFFC9A84C),
+                const Color(0xFFDDB43C),
               ),
               const SizedBox(height: 12),
               _buildWorldDescription(
                 'Ursprung',
                 'Das grosse Geheimnis. Bewusstsein, CIA-Dokumente, Zeitleisten und Kosmologie.',
-                const Color(0xFF00D4AA),
+                const Color(0xFF00E3B4),
               ),
               const SizedBox(height: 20),
               const Text(
@@ -943,13 +943,13 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                   title: 'MATERIE',
                                                   subtitle: 'Wissen · Fakten',
                                                   primaryColor: const Color(
-                                                    0xFF3B82F6,
+                                                    0xFF2F7DFF,
                                                   ),
                                                   deepColor: const Color(
                                                     0xFF040D1F,
                                                   ),
                                                   labelColor: const Color(
-                                                    0xFF7DA7FF,
+                                                    0xFF6FA2FF,
                                                   ),
                                                   icon: Icons.public,
                                                   onTap: () =>
@@ -967,13 +967,13 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                   title: 'Energie',
                                                   subtitle: 'Spirit · Mystik',
                                                   primaryColor: const Color(
-                                                    0xFFA855F7,
+                                                    0xFFB14DFF,
                                                   ),
                                                   deepColor: const Color(
                                                     0xFF0C0318,
                                                   ),
                                                   labelColor: const Color(
-                                                    0xFFC79AFF,
+                                                    0xFFCB8CFF,
                                                   ),
                                                   icon: Icons.auto_awesome,
                                                   onTap: () =>
@@ -995,13 +995,13 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                   subtitle:
                                                       'Psychologie · Macht',
                                                   primaryColor: const Color(
-                                                    0xFFC9A84C,
+                                                    0xFFDDB43C,
                                                   ),
                                                   deepColor: const Color(
                                                     0xFF0D0B00,
                                                   ),
                                                   labelColor: const Color(
-                                                    0xFFE0C872,
+                                                    0xFFF2D060,
                                                   ),
                                                   icon: Icons.psychology,
                                                   onTap: () =>
@@ -1018,13 +1018,13 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                   title: 'Ursprung',
                                                   subtitle: 'Bewusstsein · CIA',
                                                   primaryColor: const Color(
-                                                    0xFF00D4AA,
+                                                    0xFF00E3B4,
                                                   ),
                                                   deepColor: const Color(
                                                     0xFF050510,
                                                   ),
                                                   labelColor: const Color(
-                                                    0xFF40E8C0,
+                                                    0xFF2DF4C6,
                                                   ),
                                                   icon: Icons.all_inclusive,
                                                   onTap: () =>
@@ -1077,7 +1077,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
       _QuickAccessItem(
         icon: Icons.search_rounded,
         label: 'Suche',
-        color: const Color(0xFF7DA7FF),
+        color: const Color(0xFF6FA2FF),
         onTap: () =>
             _navigateWithCinematicTransition(const MaterieWorldWrapper()),
       ),
@@ -1090,13 +1090,13 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
       _QuickAccessItem(
         icon: Icons.leaderboard_rounded,
         label: 'Rangliste',
-        color: const Color(0xFFC79AFF),
+        color: const Color(0xFFCB8CFF),
         onTap: () => Navigator.pushNamed(context, '/leaderboard'),
       ),
       _QuickAccessItem(
         icon: Icons.notifications_none_rounded,
         label: 'Benachrichtigungen',
-        color: const Color(0xFF40E8C0),
+        color: const Color(0xFF2DF4C6),
         onTap: () => Navigator.pushNamed(context, '/notifications'),
       ),
       _QuickAccessItem(
@@ -1108,7 +1108,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
       _QuickAccessItem(
         icon: Icons.view_in_ar_rounded,
         label: '3D',
-        color: const Color(0xFF40E8C0),
+        color: const Color(0xFF2DF4C6),
         onTap: () => Navigator.pushNamed(context, '/showcase3d'),
       ),
     ];
@@ -1508,7 +1508,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                     child: Text(
                       fact['category']!,
                       style: const TextStyle(
-                        color: Color(0xFF64B5F6),
+                        color: Color(0xFF5AB2FF),
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
                       ),
@@ -1575,7 +1575,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                   },
                   child: const Text(
                     '← Zurück',
-                    style: TextStyle(color: Color(0xFF64B5F6)),
+                    style: TextStyle(color: Color(0xFF5AB2FF)),
                   ),
                 ),
               if (currentFactIndex < facts.length - 1)
@@ -1590,7 +1590,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                   },
                   child: const Text(
                     'Weiter',
-                    style: TextStyle(color: Color(0xFF64B5F6)),
+                    style: TextStyle(color: Color(0xFF5AB2FF)),
                   ),
                 ),
             ],

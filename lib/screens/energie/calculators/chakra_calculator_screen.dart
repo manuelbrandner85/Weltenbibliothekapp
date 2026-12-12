@@ -113,7 +113,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               icon: const Icon(Icons.play_arrow_rounded),
               label: const Text('Chakra-Scan starten'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFA855F7),
+                backgroundColor: const Color(0xFFB14DFF),
                 foregroundColor: Colors.white,
                 minimumSize: const Size(0, 48),
               ),
@@ -158,7 +158,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 top: -60 + _bgCtrl.value * 40,
                 right: -80 + _bgCtrl.value * 30,
                 child: const _CineOrb(
-                  color: Color(0xFFA855F7),
+                  color: Color(0xFFB14DFF),
                   size: 300,
                   opacity: 0.15,
                 ),
@@ -168,7 +168,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 bottom: -80 + (1 - _bgCtrl.value) * 50,
                 left: -60 + (1 - _bgCtrl.value) * 30,
                 child: const _CineOrb(
-                  color: Color(0xFFA855F7),
+                  color: Color(0xFFB14DFF),
                   size: 280,
                   opacity: 0.14,
                 ),
@@ -245,7 +245,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         children: [
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: WBCoinDecoration(Color(0xFFA855F7)),
+            decoration: WBCoinDecoration(Color(0xFFB14DFF)),
             child: const Icon(Icons.spa, color: WBCoinDecoration.ink, size: 28),
           ),
           const SizedBox(width: 16),
@@ -302,7 +302,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         indicator: WBBoxDecoration(
           world: WBWorld.energie,
           gradient: const LinearGradient(
-              colors: [Color(0xFFA855F7), Color(0xFFA855F7)]),
+              colors: [Color(0xFFB14DFF), Color(0xFFB14DFF)]),
           borderRadius: BorderRadius.circular(12),
         ),
         labelColor: Colors.white,
@@ -530,10 +530,10 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               color: Colors.white.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                  color: const Color(0xFFA855F7).withValues(alpha: 0.45)),
+                  color: const Color(0xFFB14DFF).withValues(alpha: 0.45)),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFFA855F7).withValues(alpha: 0.12),
+                  color: const Color(0xFFB14DFF).withValues(alpha: 0.12),
                   blurRadius: 20,
                 ),
               ],
@@ -546,7 +546,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                   style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFFC79AFF),
+                      color: Color(0xFFCB8CFF),
                       letterSpacing: 0),
                 ),
                 const SizedBox(height: 16),
@@ -564,7 +564,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                     value: _overallBalance / 100,
                     backgroundColor: Colors.white.withValues(alpha: 0.10),
                     valueColor:
-                        const AlwaysStoppedAnimation<Color>(Color(0xFFC79AFF)),
+                        const AlwaysStoppedAnimation<Color>(Color(0xFFCB8CFF)),
                     minHeight: 8,
                   ),
                 ),
@@ -588,7 +588,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                   style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFFC79AFF),
+                      color: Color(0xFFCB8CFF),
                       letterSpacing: 0),
                 ),
                 const SizedBox(height: 16),
@@ -632,7 +632,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
             style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFFC79AFF),
+                color: Color(0xFFCB8CFF),
                 letterSpacing: 0),
           ),
           const SizedBox(height: 16),
@@ -763,7 +763,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
           decoration: WBBoxDecoration(
             world: WBWorld.energie,
             gradient: const LinearGradient(
-              colors: [Color(0xFFA855F7), Color(0xFFA855F7)],
+              colors: [Color(0xFFB14DFF), Color(0xFFB14DFF)],
             ),
             borderRadius: BorderRadius.circular(12),
           ),
@@ -804,7 +804,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Color(0xFFA855F7).withValues(alpha: 0.3)),
+        border: Border.all(color: Color(0xFFB14DFF).withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -860,7 +860,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               icon: const Icon(Icons.save),
               label: const Text('Eintrag speichern'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFA855F7),
+                backgroundColor: const Color(0xFFB14DFF),
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 shape: WBSlabShape(
@@ -954,7 +954,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
           Icon(
             Icons.auto_stories,
             size: 64,
-            color: Color(0xFFA855F7).withValues(alpha: 0.5),
+            color: Color(0xFFB14DFF).withValues(alpha: 0.5),
           ),
           const SizedBox(height: 16),
           const Text(
@@ -989,7 +989,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
         border:
-            Border.all(color: const Color(0xFFA855F7).withValues(alpha: 0.35)),
+            Border.all(color: const Color(0xFFB14DFF).withValues(alpha: 0.35)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1036,8 +1036,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                           begin: Alignment.bottomCenter,
                           end: Alignment.topCenter,
                           colors: [
-                            Color(0xFFA855F7),
-                            Color(0xFFA855F7),
+                            Color(0xFFB14DFF),
+                            Color(0xFFB14DFF),
                             Color(0xFFFFEB3B),
                           ],
                         ),
@@ -1045,7 +1045,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                         boxShadow: [
                           BoxShadow(
                             color:
-                                const Color(0xFFA855F7).withValues(alpha: 0.3),
+                                const Color(0xFFB14DFF).withValues(alpha: 0.3),
                             blurRadius: 8,
                           ),
                         ],
@@ -1081,7 +1081,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Color(0xFFA855F7).withValues(alpha: 0.2)),
+        border: Border.all(color: Color(0xFFB14DFF).withValues(alpha: 0.2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1094,7 +1094,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 decoration: WBBoxDecoration(
                   world: WBWorld.energie,
                   gradient: const LinearGradient(
-                    colors: [Color(0xFFA855F7), Color(0xFFA855F7)],
+                    colors: [Color(0xFFB14DFF), Color(0xFFB14DFF)],
                   ),
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -1319,7 +1319,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               color: Colors.white.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFFA855F7).withValues(alpha: 0.5),
+                color: const Color(0xFFB14DFF).withValues(alpha: 0.5),
                 width: 1,
               ),
             ),
@@ -1328,14 +1328,14 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               children: [
                 const Row(
                   children: [
-                    Icon(Icons.trending_up, color: Color(0xFFA855F7), size: 32),
+                    Icon(Icons.trending_up, color: Color(0xFFB14DFF), size: 32),
                     SizedBox(width: 12),
                     Text(
                       'Dein Verlauf',
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFFA855F7),
+                        color: Color(0xFFB14DFF),
                       ),
                     ),
                   ],
@@ -1357,7 +1357,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFFA855F7),
+                      color: Color(0xFFB14DFF),
                       letterSpacing: 0,
                     ),
                   ),
@@ -1406,7 +1406,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                         ? 'Chakra-Scan starten'
                         : 'Heutige Werte speichern'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFA855F7),
+                      backgroundColor: const Color(0xFFB14DFF),
                       foregroundColor: Colors.white,
                     ),
                   ),
@@ -1608,7 +1608,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(12),
         border:
-            Border.all(color: const Color(0xFFA855F7).withValues(alpha: 0.3)),
+            Border.all(color: const Color(0xFFB14DFF).withValues(alpha: 0.3)),
       ),
       child: Column(
         children: [
@@ -1646,7 +1646,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         ),
         child: Column(
           children: [
-            Icon(icon, color: const Color(0xFFA855F7), size: 24),
+            Icon(icon, color: const Color(0xFFB14DFF), size: 24),
             const SizedBox(height: 8),
             Text(
               value,

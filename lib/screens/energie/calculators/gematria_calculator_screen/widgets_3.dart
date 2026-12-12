@@ -24,7 +24,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
           Text(
             '$value',
             style: const TextStyle(
-              color: Color(0xFFA855F7),
+              color: Color(0xFFB14DFF),
               fontSize: 14,
               fontWeight: FontWeight.bold,
             ),
@@ -193,23 +193,23 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
             decoration: WBBoxDecoration(
               world: WBWorld.energie,
               gradient: const LinearGradient(
-                colors: [Color(0xFFA855F7), Color(0xFF1E1E1E)],
+                colors: [Color(0xFFB14DFF), Color(0xFF1E1E1E)],
               ),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFA855F7)),
+              border: Border.all(color: const Color(0xFFB14DFF)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Row(
                   children: [
-                    Icon(Icons.trending_up, color: Color(0xFFC79AFF), size: 24),
+                    Icon(Icons.trending_up, color: Color(0xFFCB8CFF), size: 24),
                     SizedBox(width: 12),
                     Expanded(
                       child: Text(
                         'Statistik auf diesem Gerät',
                         style: TextStyle(
-                          color: Color(0xFFC79AFF),
+                          color: Color(0xFFCB8CFF),
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                         ),
@@ -280,7 +280,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                 icon: const Icon(Icons.share, size: 18),
                 label: const Text('Meine Zahlen teilen'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFA855F7),
+                  backgroundColor: const Color(0xFFB14DFF),
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(12),
@@ -295,7 +295,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
           const Text(
             'Neueste Beiträge',
             style: TextStyle(
-              color: Color(0xFFC79AFF),
+              color: Color(0xFFCB8CFF),
               fontSize: 14,
               fontWeight: FontWeight.bold,
             ),
@@ -316,7 +316,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                   color: const Color(0xFF1E1E1E),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                      color: const Color(0xFFA855F7).withValues(alpha: 0.3)),
+                      color: const Color(0xFFB14DFF).withValues(alpha: 0.3)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -333,8 +333,8 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
                                   colors: [
-                                    Color(0xFFA855F7),
-                                    Color(0xFFA855F7)
+                                    Color(0xFFB14DFF),
+                                    Color(0xFFB14DFF)
                                   ],
                                 ),
                                 shape: BoxShape.circle,
@@ -380,13 +380,13 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                           decoration: WBBoxDecoration(
                             world: WBWorld.energie,
                             color:
-                                const Color(0xFFA855F7).withValues(alpha: 0.2),
+                                const Color(0xFFB14DFF).withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             '${share['nameValue']}',
                             style: const TextStyle(
-                              color: Color(0xFFA855F7),
+                              color: Color(0xFFB14DFF),
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
                             ),
@@ -403,13 +403,13 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                           decoration: WBBoxDecoration(
                             world: WBWorld.energie,
                             color:
-                                const Color(0xFFA855F7).withValues(alpha: 0.3),
+                                const Color(0xFFB14DFF).withValues(alpha: 0.3),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             'Seele: ${share['soulNumber']}',
                             style: const TextStyle(
-                              color: Color(0xFFC79AFF),
+                              color: Color(0xFFCB8CFF),
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
                             ),
@@ -439,23 +439,23 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
               world: WBWorld.energie,
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFFA855F7).withValues(alpha: 0.2),
+                  const Color(0xFFB14DFF).withValues(alpha: 0.2),
                   const Color(0xFF1E1E1E)
                 ],
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                  color: const Color(0xFFA855F7).withValues(alpha: 0.5)),
+                  color: const Color(0xFFB14DFF).withValues(alpha: 0.5)),
             ),
             child: Column(
               children: [
                 const Icon(Icons.file_download,
-                    size: 40, color: Color(0xFFA855F7)),
+                    size: 40, color: Color(0xFFB14DFF)),
                 const SizedBox(height: 12),
                 const Text(
                   'Als Bild speichern',
                   style: TextStyle(
-                    color: Color(0xFFC79AFF),
+                    color: Color(0xFFCB8CFF),
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
@@ -476,8 +476,8 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                   icon: const Icon(Icons.image, size: 16),
                   label: const Text('Bild erstellen'),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFFA855F7),
-                    side: const BorderSide(color: Color(0xFFA855F7)),
+                    foregroundColor: const Color(0xFFB14DFF),
+                    side: const BorderSide(color: Color(0xFFB14DFF)),
                     padding: const EdgeInsets.symmetric(
                         horizontal: 20, vertical: 12),
                     shape: WBSlabShape(
@@ -571,7 +571,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
     canvas.drawRect(const Rect.fromLTWH(0, 0, w, h), bgPaint);
 
     _drawText(canvas, 'WELTENBIBLIOTHEK', w / 2, 80,
-        color: const Color(0xFFC79AFF), size: 28, bold: true);
+        color: const Color(0xFFCB8CFF), size: 28, bold: true);
     _drawText(canvas, 'GEMATRIA-KARTE', w / 2, 130,
         color: Colors.white, size: 44, bold: true);
 
@@ -579,17 +579,17 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
         '${_profile?.firstName ?? ''} ${_profile?.lastName ?? ''}'.trim();
     if (fullName.isNotEmpty) {
       _drawText(canvas, fullName, w / 2, 220,
-          color: const Color(0xFFA855F7), size: 36, bold: true);
+          color: const Color(0xFFB14DFF), size: 36, bold: true);
     }
 
     // Hauptzahlen
     _drawBigNumber(canvas, 'HEBRÄISCH', _hebrewFullName.toString(), w / 2 - 260,
-        360, const Color(0xFFC79AFF));
+        360, const Color(0xFFCB8CFF));
     _drawBigNumber(canvas, 'LATEIN', _latinFullName.toString(), w / 2 + 260,
-        360, const Color(0xFFA855F7));
+        360, const Color(0xFFB14DFF));
 
     _drawBigNumber(canvas, 'SEELE', _soulNumber.toString(), w / 2 - 260, 680,
-        const Color(0xFFA855F7));
+        const Color(0xFFB14DFF));
     _drawBigNumber(canvas, 'SCHICKSAL', _destinyNumber.toString(), w / 2 + 260,
         680, const Color(0xFF2196F3));
 

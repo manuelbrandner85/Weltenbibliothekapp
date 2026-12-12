@@ -1588,7 +1588,7 @@ class GamificationService {
       case ArtifactRarity.rare:
         return 0xFF42A5F5; // Blau
       case ArtifactRarity.epic:
-        return 0xFFAB47BC; // Lila
+        return 0xFFB53FD6; // Lila
       case ArtifactRarity.legendary:
         return 0xFFFFD54F; // Gold
     }
@@ -1626,13 +1626,13 @@ class GamificationService {
   static int cardTypeColor(DestinyCardType type) {
     switch (type) {
       case DestinyCardType.wisdom:
-        return 0xFF64B5F6; // Blau
+        return 0xFF5AB2FF; // Blau
       case DestinyCardType.challenge:
         return 0xFFFF7043; // Orange
       case DestinyCardType.boost:
         return 0xFF66BB6A; // Grün
       case DestinyCardType.mystery:
-        return 0xFFAB47BC; // Lila
+        return 0xFFB53FD6; // Lila
     }
   }
 

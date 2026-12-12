@@ -44,8 +44,8 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFF3B82F6);
-  static const Color _accent = Color(0xFF3B82F6);
+  static const Color _primary = Color(0xFF2F7DFF);
+  static const Color _accent = Color(0xFF2F7DFF);
   static const Color _removed = Color(0xFFE53935);
   static const Color _added = Color(0xFF66BB6A);
   static const String _kWatchKey = 'version_watch_v1';
@@ -648,7 +648,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
         if (removed.isNotEmpty) ...[
           const Text('Entfernt',
               style: TextStyle(
-                  color: const Color(0xFF3B82F6),
+                  color: const Color(0xFF2F7DFF),
                   fontSize: 12,
                   letterSpacing: 0,
                   fontWeight: FontWeight.w700)),

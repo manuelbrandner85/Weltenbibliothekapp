@@ -386,8 +386,8 @@ class _TutorialOverlayState extends State<TutorialOverlay>
             gradient: isPrimary
                 ? LinearGradient(
                     colors: [
-                      color ?? const Color(0xFF64B5F6),
-                      (color ?? const Color(0xFF64B5F6)).withValues(alpha: 0.7),
+                      color ?? const Color(0xFF5AB2FF),
+                      (color ?? const Color(0xFF5AB2FF)).withValues(alpha: 0.7),
                     ],
                   )
                 : null,
@@ -402,7 +402,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
             boxShadow: isPrimary
                 ? [
                     BoxShadow(
-                      color: (color ?? const Color(0xFF64B5F6))
+                      color: (color ?? const Color(0xFF5AB2FF))
                           .withValues(alpha: 0.4),
                       blurRadius: 20,
                       spreadRadius: 2,

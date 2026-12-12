@@ -30,7 +30,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
   int _step = 0;
   bool _inCollection = false;
 
-  static const _gold = Color(0xFFC79AFF);
+  static const _gold = Color(0xFFCB8CFF);
 
   @override
   void initState() {
@@ -75,7 +75,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
         title: '2. Aufladen',
         subtitle: 'Energetisch wieder aktivieren',
         body: c.charging,
-        accent: const Color(0xFFC79AFF),
+        accent: const Color(0xFFCB8CFF),
       ),
       _RitualStep(
         icon: Icons.psychology_rounded,
@@ -85,7 +85,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
             'Augen. Formuliere deine Absicht konkret und positiv, '
             'zum Beispiel: "Dieser ${c.name} schenkt mir ${crystalTraits(c).firstOrNull ?? "Klarheit"}". '
             'Sprich oder denke sie dreimal klar.',
-        accent: const Color(0xFFC79AFF),
+        accent: const Color(0xFFCB8CFF),
       ),
       _RitualStep(
         icon: Icons.favorite_rounded,

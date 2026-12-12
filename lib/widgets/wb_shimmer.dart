@@ -47,11 +47,11 @@ class WbShimmer extends StatefulWidget {
       height: height,
       radius: radius,
       baseColor: isEnergie
-          ? const Color(0xFFAB47BC).withValues(alpha: 0.08)
-          : const Color(0xFF1E88E5).withValues(alpha: 0.08),
+          ? const Color(0xFFB53FD6).withValues(alpha: 0.08)
+          : const Color(0xFF1A86FF).withValues(alpha: 0.08),
       highlightColor: isEnergie
-          ? const Color(0xFFCE93D8).withValues(alpha: 0.18)
-          : const Color(0xFF64B5F6).withValues(alpha: 0.18),
+          ? const Color(0xFFD68BEA).withValues(alpha: 0.18)
+          : const Color(0xFF5AB2FF).withValues(alpha: 0.18),
     );
   }
 

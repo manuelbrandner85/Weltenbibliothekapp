@@ -18,7 +18,7 @@ import 'spirit_people_screen.dart';
 
 const _ink = Color(0xFFF3ECE0);
 const _inkSoft = Color(0xFFC9BFB0);
-const _violet = Color(0xFFC79AFF);
+const _violet = Color(0xFFCB8CFF);
 const _body = TextStyle(color: _ink, fontSize: 16, height: 1.45);
 const _small = TextStyle(color: _inkSoft, fontSize: 14, height: 1.4);
 

@@ -33,14 +33,14 @@ class MentorSessionModel {
   int get accentArgb {
     switch (world) {
       case 'vorhang':
-        return 0xFFC9A84C;
+        return 0xFFDDB43C;
       case 'ursprung':
-        return 0xFF00D4AA;
+        return 0xFF00E3B4;
       case 'energie':
-        return 0xFFA855F7;
+        return 0xFFB14DFF;
       case 'materie':
       default:
-        return 0xFF3B82F6;
+        return 0xFF2F7DFF;
     }
   }
 

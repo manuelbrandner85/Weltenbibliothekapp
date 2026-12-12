@@ -16,7 +16,7 @@ class TextSections extends StatelessWidget {
             Text(
               label,
               style: const TextStyle(
-                color: Color(0xFFC79AFF),
+                color: Color(0xFFCB8CFF),
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),

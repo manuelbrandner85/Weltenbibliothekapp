@@ -33,7 +33,7 @@ class BirthstoneMatcherScreen extends StatefulWidget {
 class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
   EnergieProfile? _profile;
   bool _loading = true;
-  static const _accent = Color(0xFFA855F7);
+  static const _accent = Color(0xFFB14DFF);
 
   @override
   void initState() {
@@ -138,7 +138,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(Icons.diamond_outlined,
-                size: 56, color: Color(0xFFC9A84C)),
+                size: 56, color: Color(0xFFDDB43C)),
             const SizedBox(height: 16),
             const Text(
               'Profil mit Geburtsdatum benötigt',
@@ -167,7 +167,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
               icon: const Icon(Icons.edit, size: 18),
               label: const Text('Profil bearbeiten'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFC9A84C),
+                backgroundColor: const Color(0xFFDDB43C),
                 foregroundColor: Colors.black,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
@@ -314,7 +314,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
                     ),
                     child: Text('${matches.length} von 3',
                         style: const TextStyle(
-                            color: Color(0xFFC79AFF),
+                            color: Color(0xFFCB8CFF),
                             fontSize: 14,
                             fontWeight: FontWeight.w800)),
                   ),
