@@ -555,11 +555,14 @@ class _NaturePhenomenaScreenState extends State<NaturePhenomenaScreen> {
   /// Per-source status: loading line or error with retry. Hidden when all ok.
   Widget _statusStrip() {
     final rows = <Widget>[];
+    final failed = <Future<void> Function()>[];
+    final errors = <Widget>[];
     void add(_Feed<Object?> f, String name, Future<void> Function() retry,
         bool relevant) {
       if (!relevant) return;
       if (f.error != null && !f.loading) {
-        rows.add(_StatusRow(text: f.error!, isError: true, onRetry: retry));
+        failed.add(retry);
+        errors.add(_StatusRow(text: f.error!, isError: true, onRetry: retry));
       } else if (f.loading && _showMap) {
         rows.add(_StatusRow(text: '$name werden geladen …'));
       }
@@ -568,6 +571,19 @@ class _NaturePhenomenaScreenState extends State<NaturePhenomenaScreen> {
     add(_events, 'Naturereignisse', _loadEvents, true);
     add(_quakes, 'Erdbeben', _loadQuakes, _showQuakes);
     add(_volcanoes, 'Vulkanberichte', _loadVolcanoes, _showVolcanoes);
+    // One message instead of a stack when several sources are unreachable.
+    if (errors.length > 1) {
+      rows.add(_StatusRow(
+        text: 'Mehrere Quellen sind gerade nicht erreichbar. '
+            'Bitte Verbindung prüfen.',
+        isError: true,
+        onRetry: () async {
+          await Future.wait([for (final retry in failed) retry()]);
+        },
+      ));
+    } else {
+      rows.addAll(errors);
+    }
     if (rows.isEmpty) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
@@ -639,6 +655,9 @@ class _NaturePhenomenaScreenState extends State<NaturePhenomenaScreen> {
   Widget _mapView() {
     final markers = _markers();
     final anyLoading = _events.loading || _quakes.loading || _volcanoes.loading;
+    final anyError = _events.error != null ||
+        _quakes.error != null ||
+        _volcanoes.error != null;
     return Column(
       children: [
         Expanded(
@@ -669,7 +688,7 @@ class _NaturePhenomenaScreenState extends State<NaturePhenomenaScreen> {
                   ],
                 ),
               ),
-              if (markers.isEmpty && !anyLoading)
+              if (markers.isEmpty && !anyLoading && !anyError)
                 Center(
                   child: Container(
                     margin: const EdgeInsets.all(24),
