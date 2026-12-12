@@ -22,7 +22,7 @@ import '../widgets/cinematic/wb_vignette.dart';
 import '../widgets/cinematic/wb_ambient_particles.dart';
 import '../widgets/global_search_sheet.dart';
 import '../widgets/notification_center_button.dart';
-import '../widgets/onboarding/world_coachmarks.dart';
+import 'onboarding/world_intro.dart';
 import '../config/wb_design.dart'; // 🎨 Welt-Theme (Feature B)
 import '../config/day_phase.dart';
 import 'profile_settings_screen.dart';
@@ -64,11 +64,7 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
           debugPrint('✅ Energie Screen: Admin-State geladen');
         }
         // First-run coachmarks (one-time, guarded by SharedPreferences).
-        WorldCoachmarks.maybeShow(
-          context,
-          world: 'energie',
-          accent: const Color(0xFFC79AFF),
-        );
+        WorldIntro.maybeShow(context, WBWorld.energie);
       }
     });
 

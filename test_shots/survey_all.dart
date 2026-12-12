@@ -207,6 +207,9 @@ import 'package:weltenbibliothek/screens/vorhang/manipulation_detector_screen.da
 import 'package:weltenbibliothek/screens/materie/spurensuche_screen.dart' as spur;
 import 'package:weltenbibliothek/services/spurensuche_service.dart' as spur_svc;
 import 'spur_fixture.dart';
+import 'package:weltenbibliothek/screens/onboarding/welcome_tour_screen.dart' as tour;
+import 'package:weltenbibliothek/screens/onboarding/whats_new_screen.dart' as wnew;
+import 'package:weltenbibliothek/screens/onboarding/world_intro.dart' as wintro;
 
 Future<void> _font(String family, String file) async {
   final bytes = File('${Platform.environment['FLUTTER_ROOT']}'
@@ -345,6 +348,11 @@ void main() {
     'materie_home': () => const mh.MaterieHomeTabV5(),
     'detektor_leer': () => const mdet.ManipulationDetectorScreen(),
     'spur_leer': () => const spur.SpurensucheScreen(),
+    'tour_1': () => tour.WelcomeTourScreen(onDone: () {}),
+    'tour_3': () => tour.WelcomeTourScreen(onDone: () {}, startPage: 2),
+    'neu_update': () => const wnew.WhatsNewScreen(),
+    'intro_vorhang': () => const wintro.WorldIntroScreen(world: lt.WBWorld.vorhang),
+    'intro_energie': () => const wintro.WorldIntroScreen(world: lt.WBWorld.energie),
     'spur_scholz': () => spur.SpurensucheScreen(
         initial: spur_svc.SpurResult.fromJson(
             jsonDecode(spurFixtureJson) as Map<String, dynamic>)),
@@ -574,7 +582,7 @@ void main() {
           ..writeAsBytesSync(png!.buffer.asUint8List());
       });
       if (const {
-        'pair', 'detektor_beispiel', 'spur_scholz', 'spirit_profile', 'birth_chart_360', 'planetary_transit',
+        'pair', 'detektor_beispiel', 'spur_scholz', 'neu_update', 'intro_vorhang', 'spirit_profile', 'birth_chart_360', 'planetary_transit',
         'human_design_bodygraph', 'biorhythm_chart', 'numerology_calculator',
         'gematria_calculator', 'chakra_calculator', 'kabbalah_calculator',
         'archetype_calculator', 'hermetic_calculator', 'energie_day',

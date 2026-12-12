@@ -21,7 +21,7 @@ import '../profile_settings_screen.dart';
 import '../shared/world_map_tab.dart';
 import '../../widgets/global_search_sheet.dart';
 import '../../widgets/notification_center_button.dart';
-import '../../widgets/onboarding/world_coachmarks.dart';
+import '../onboarding/world_intro.dart';
 import '../../config/wb_design.dart'; // 🎨 Welt-Theme (Feature B)
 import '../../config/day_phase.dart';
 
@@ -54,11 +54,7 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
           debugPrint('✅ Vorhang Screen: Admin-State geladen');
         }
         // First-run coachmarks (one-time, guarded by SharedPreferences).
-        WorldCoachmarks.maybeShow(
-          context,
-          world: 'vorhang',
-          accent: const Color(0xFFC9A84C),
-        );
+        WorldIntro.maybeShow(context, WBWorld.vorhang);
       }
     });
 

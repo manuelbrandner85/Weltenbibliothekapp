@@ -64,7 +64,9 @@ class MentorTourScreen extends StatefulWidget {
 }
 
 class _MentorTourScreenState extends State<MentorTourScreen> {
-  int _page = 0; // 0 = welcome, 1 = question
+  // 0 = welcome, 1 = question. The welcome is the photo tour before the
+  // portal (welcome_tour_screen.dart), so this opens on the question.
+  int _page = 1;
 
   Future<void> _skip() async {
     await MentorTour.markCompleted();

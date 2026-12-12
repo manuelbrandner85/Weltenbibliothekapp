@@ -21,7 +21,7 @@ import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../profile_settings_screen.dart';
 import '../../widgets/global_search_sheet.dart';
 import '../../widgets/notification_center_button.dart';
-import '../../widgets/onboarding/world_coachmarks.dart';
+import '../onboarding/world_intro.dart';
 import '../../config/wb_design.dart'; // 🎨 Welt-Theme (Feature B)
 import '../../config/day_phase.dart';
 
@@ -55,11 +55,7 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
           debugPrint('✅ Ursprung Screen: Admin-State geladen');
         }
         // First-run coachmarks (one-time, guarded by SharedPreferences).
-        WorldCoachmarks.maybeShow(
-          context,
-          world: 'ursprung',
-          accent: const Color(0xFF00D4AA),
-        );
+        WorldIntro.maybeShow(context, WBWorld.ursprung);
       }
     });
 

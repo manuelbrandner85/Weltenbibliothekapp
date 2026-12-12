@@ -15,6 +15,8 @@ import '../../widgets/cinematic/wb_vignette.dart';
 import '../../utils/changelog_translator.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
 import '../../widgets/wb_empty_text.dart';
+import '../../data/neuigkeiten.dart';
+import '../../widgets/news/news_item_card.dart';
 
 class UpdateHistoryScreen extends StatefulWidget {
   const UpdateHistoryScreen({super.key});
@@ -390,7 +392,15 @@ class _FriendlyChangelogCompact extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final friendly = parseFriendlyChangelog(raw);
+    final news = newsFromChangelog(raw);
+    if (news != null) {
+      return Column(
+        children: [
+          for (final item in news.items) NewsItemCard(item: item, compact: true),
+        ],
+      );
+    }
+    final friendly = parseFriendlyChangelog(withoutNewsLine(raw));
     if (friendly.isEmpty) {
       return Text(
         'Keine sichtbaren Änderungen.',

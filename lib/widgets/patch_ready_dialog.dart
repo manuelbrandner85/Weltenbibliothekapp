@@ -21,6 +21,8 @@ import 'package:flutter/services.dart';
 import '../services/restart_service.dart';
 import '../services/update_service.dart';
 import '../utils/changelog_translator.dart';
+import '../data/neuigkeiten.dart';
+import 'news/news_item_card.dart';
 import 'wb/wb_emoji_icon.dart';
 
 class PatchReadyDialog extends StatefulWidget {
@@ -134,7 +136,36 @@ class _PatchReadyDialogState extends State<PatchReadyDialog> {
                     snap.data!.trim().isEmpty) {
                   return const SizedBox.shrink();
                 }
-                final friendly = parseFriendlyChangelog(snap.data!);
+                final news = newsFromChangelog(snap.data);
+                if (news != null) {
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 18),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Das bringt das Update',
+                            style: TextStyle(
+                                color: Colors.white.withValues(alpha: 0.95),
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700)),
+                        const SizedBox(height: 10),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxHeight: 320),
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                for (final item in news.items)
+                                  NewsItemCard(item: item, compact: true),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                final friendly =
+                    parseFriendlyChangelog(withoutNewsLine(snap.data!));
                 if (friendly.isEmpty) return const SizedBox.shrink();
 
                 return Padding(

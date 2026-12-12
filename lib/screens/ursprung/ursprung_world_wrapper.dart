@@ -8,7 +8,6 @@ import '../../services/achievement_service.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_adaptive_backdrop.dart';
 
-import '../onboarding/world_onboarding_screen.dart';
 import '../../services/points_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
@@ -31,20 +30,6 @@ class _UrsprungWorldWrapperState extends State<UrsprungWorldWrapper> {
     super.initState();
     _checkAdminAndLoad();
     _trackWorldVisit();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowOnboarding());
-  }
-
-  Future<void> _maybeShowOnboarding() async {
-    final done = await WorldOnboardingScreen.isCompleted('ursprung');
-    if (done || !mounted) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => WorldOnboardingScreen.ursprung(
-          onComplete: () => Navigator.of(context).pop(),
-        ),
-        fullscreenDialog: true,
-      ),
-    );
   }
 
   Future<void> _checkAdminAndLoad() async {

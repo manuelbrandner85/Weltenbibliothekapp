@@ -35,6 +35,8 @@ import 'screens/settings/push_preferences_screen.dart';
 import 'screens/shared/notification_center_screen.dart';
 import 'screens/materie/search_history_screen.dart';
 import 'screens/shared/update_history_screen.dart';
+import 'screens/onboarding/welcome_tour_screen.dart';
+import 'screens/onboarding/whats_new_screen.dart';
 import 'screens/profile_settings_screen.dart';
 import 'screens/shared/backend_health_monitor_screen.dart'; // 🏥 HEALTH MONITOR // 🆕 SEARCH HISTORY
 import 'screens/vorhang/vorhang_world_wrapper.dart'; // 🎭 VORHANG WORLD
@@ -616,19 +618,46 @@ class _EntryGate extends StatefulWidget {
   State<_EntryGate> createState() => _EntryGateState();
 }
 
+enum _FirstPage { pending, tour, news, app }
+
 class _EntryGateState extends State<_EntryGate> {
   bool _splashDone = false;
+  _FirstPage _first = _FirstPage.pending;
+
+  @override
+  void initState() {
+    super.initState();
+    _decide();
+  }
+
+  /// New readers get the welcome tour, everyone else the news of an
+  /// update they have not seen yet, once.
+  Future<void> _decide() async {
+    var first = _FirstPage.app;
+    if (await shouldShowWelcome()) {
+      first = _FirstPage.tour;
+    } else if (!kIsWeb && await hasUnseenNews()) {
+      first = _FirstPage.news;
+    }
+    if (mounted) setState(() => _first = first);
+  }
+
+  void _toApp() => setState(() => _first = _FirstPage.app);
 
   @override
   Widget build(BuildContext context) {
-    if (_splashDone) {
-      return const UpdateGate(child: PortalHomeScreen());
+    if (!_splashDone || _first == _FirstPage.pending) {
+      return CinematicSplashScreen(
+        onComplete: () {
+          if (mounted) setState(() => _splashDone = true);
+        },
+      );
     }
-    return CinematicSplashScreen(
-      onComplete: () {
-        if (mounted) setState(() => _splashDone = true);
-      },
-    );
+    return switch (_first) {
+      _FirstPage.tour => WelcomeTourScreen(onDone: _toApp),
+      _FirstPage.news => WhatsNewScreen(onDone: _toApp),
+      _ => const UpdateGate(child: PortalHomeScreen()),
+    };
   }
 }
 

@@ -22,6 +22,8 @@ import '../services/privacy_mode_service.dart'; // 🛡️ D3
 import '../services/account_service.dart'; // ⚠️ v117 Konto-Verwaltung
 import '../services/unified_profile_service.dart'; // v117 Identitaet
 import 'shared/profile_editor_screen.dart'; // 🆕 NEW EDITOR
+import 'onboarding/whats_new_screen.dart';
+import 'shared/update_history_screen.dart';
 import '../widgets/cross_world_overview_card.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
@@ -343,6 +345,36 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                               ),
                             ),
                           ),
+
+                        const SizedBox(height: 32),
+
+                        // NEUIGKEITEN: was das letzte Update gebracht hat
+                        _buildSectionHeader('Neuigkeiten', const Color(0xFFC9A84C)),
+                        const SizedBox(height: 12),
+                        WBLinkRow(
+                          accent: const Color(0xFFC9A84C),
+                          link: WBTodayLink(
+                            icon: Icons.auto_awesome_rounded,
+                            label: 'Was ist neu',
+                            sub: 'Das letzte Update in einfachen Worten',
+                            onTap: () => Navigator.push<void>(
+                              context,
+                              MaterialPageRoute(builder: (_) => const WhatsNewScreen()),
+                            ),
+                          ),
+                        ),
+                        WBLinkRow(
+                          accent: const Color(0xFFC9A84C),
+                          link: WBTodayLink(
+                            icon: Icons.history_rounded,
+                            label: 'Update-Verlauf',
+                            sub: 'Alle bisherigen Updates',
+                            onTap: () => Navigator.push<void>(
+                              context,
+                              MaterialPageRoute(builder: (_) => const UpdateHistoryScreen()),
+                            ),
+                          ),
+                        ),
 
                         const SizedBox(height: 32),
 
