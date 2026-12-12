@@ -538,6 +538,9 @@ jobs:
           run_sql "v155 Vorhang Quellen und Muster" \
             supabase/migrations/20261212_v155_vorhang_quelle_muster.sql
 
+          run_sql "v156 Botschaften: Stimmen" \
+            supabase/migrations/20261213_v156_botschaften_stimmen.sql
+
           echo ""
           if [ "$MIGRATION_FAILED" = "1" ]; then
             echo "⚠️  Einige frühe Migrationen schlugen fehl (siehe Warnungen oben)."

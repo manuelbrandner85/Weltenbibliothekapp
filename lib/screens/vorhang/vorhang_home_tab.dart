@@ -6,6 +6,7 @@ import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../shared/world_learn_home.dart';
+import 'botschaften/botschaften_screen.dart';
 import 'tools/koerpersprache_decoder_screen.dart';
 import 'tools/power_tools.dart';
 import 'vorhang_symbol_decoder_screen.dart';
@@ -117,6 +118,13 @@ class VorhangHomeTab extends StatelessWidget {
           label: 'Übernatürliches',
           sub: 'Spukorte, Nahtod, Geister der Völker',
           onTap: () => go(const UnseenScreen()),
+        ),
+        WBWay(
+          photo: wbToolPhoto('materie_bild'),
+          icon: Icons.movie_filter,
+          label: 'Versteckte Botschaften',
+          sub: 'Disney: Filme, Logen, Club 33, Propaganda',
+          onTap: () => go(const BotschaftenScreen()),
         ),
       ],
     );

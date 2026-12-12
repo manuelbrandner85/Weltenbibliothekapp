@@ -27,6 +27,10 @@ import 'package:weltenbibliothek/config/enhanced_app_themes.dart';
 import 'package:weltenbibliothek/screens/energie/deine_muster_screen.dart' as ww1;
 import 'package:weltenbibliothek/screens/vorhang/quellen_muster_screen.dart' as ww2;
 import 'package:weltenbibliothek/screens/vorhang/symbol_ursprung_screen.dart' as ww3;
+import 'package:weltenbibliothek/data/versteckte_botschaften/kapitel.dart' as vb1;
+import 'package:weltenbibliothek/data/versteckte_botschaften/dokumente.dart' as vb4;
+import 'package:weltenbibliothek/screens/vorhang/botschaften/botschaften_screen.dart' as vb2;
+import 'package:weltenbibliothek/services/botschaften_service.dart' as vb3;
 import 'package:weltenbibliothek/services/spirit_muster.dart' as ww4;
 import 'package:weltenbibliothek/services/welten_wissen_service.dart' as ww5;
 import 'package:weltenbibliothek/widgets/energie/uebung_tag_karte.dart' as ww6;
@@ -738,6 +742,36 @@ void main() {
             ),
           ),
         ),
+    'botschaften': () => const vb2.BotschaftenScreen(ohneTor: true),
+    'botschaften_tor': () => vb2.BotschaftenScreen(geburt: () async => null),
+    'botschaften_logen': () =>
+        vb2.BotschaftKapitelScreen(kapitel: vb1.disneyKapitel[1]),
+    'botschaft_reise': () =>
+        const vb2.BotschaftThemaScreen(thema: vb4.themaSuedamerika),
+    'botschaft_bernard_bianca': () => vb2.BotschaftFallScreen(
+          fall: vb1.alleFaelle.firstWhere((f) => f.id == 'bernard_bianca'),
+          initial: const vb3.BotschaftStimmen(eigene: 'zufall', summen: {'absicht': 12, 'zufall': 21, 'nichts': 7, 'unklar': 4}, gesamt: 44),
+        ),
+    'botschaft_arielle_cover': () => vb2.BotschaftFallScreen(
+          fall: vb1.alleFaelle.firstWhere((f) => f.id == 'arielle_cover'),
+          initial: const vb3.BotschaftStimmen(),
+        ),
+    'botschaft_loewen_staub': () => vb2.BotschaftFallScreen(
+          fall: vb1.alleFaelle.firstWhere((f) => f.id == 'loewen_staub'),
+          initial: const vb3.BotschaftStimmen(),
+        ),
+    'botschaft_sehtafel': () => vb2.BotschaftFallScreen(
+          fall: vb1.alleFaelle.firstWhere((f) => f.id == 'sehtafel'),
+          initial: const vb3.BotschaftStimmen(),
+        ),
+    'botschaft_club_33': () => vb2.BotschaftFallScreen(
+          fall: vb1.alleFaelle.firstWhere((f) => f.id == 'club_33'),
+          initial: const vb3.BotschaftStimmen(),
+        ),
+    'botschaft_kiste_abiff': () => vb2.BotschaftFallScreen(
+          fall: vb1.alleFaelle.firstWhere((f) => f.id == 'kiste_abiff'),
+          initial: const vb3.BotschaftStimmen(),
+        ),
     'quellen_muster': () => const ww2.QuellenMusterScreen(
           initialListe: [
             ww5.QuelleKurz('Beispiel-Marke', 'marke', 7),
@@ -959,6 +993,10 @@ void main() {
         'archetype_calculator', 'hermetic_calculator', 'energie_day',
         'deine_muster', 'uebung_tag', 'god_chat_isis', 'symbol_ursprung',
         'alt_text', 'wortlinie', 'draussen', 'wissenskarte',
+        'botschaften', 'botschaften_logen', 'botschaft_reise',
+        'botschaft_bernard_bianca', 'botschaft_arielle_cover',
+        'botschaft_loewen_staub', 'botschaft_sehtafel', 'botschaft_club_33',
+        'botschaft_kiste_abiff',
       }.contains(name)) {
         tester.view.physicalSize = const Size(1080, 6000);
         for (var i = 0; i < 4; i++) {

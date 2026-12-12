@@ -70,6 +70,7 @@ import { handleMiscRoutes } from './src/routes/misc.js';
 import { handleNotificationRoutes } from './src/routes/notifications.js';
 import { handleOsintToolRoutes, OSINT_TOOL_PATHS } from './src/routes/osint-tools.js';
 import { handlePlanetRoutes } from './src/routes/planet.js';
+import { handleBotschaftenRoutes } from './src/routes/botschaften.js';
 import { handleProfileRoutes } from './src/routes/profile.js';
 import { handlePushRoutes } from './src/routes/push.js';
 import { handleRechercheRoutes } from './src/routes/recherche.js';
@@ -218,6 +219,12 @@ export default {
     // "Lebendiger Planet": species, sky, APOD, natural events, quakes, volcanoes, languages.
     {
       const _r = await handlePlanetRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
+
+    // "Versteckte Botschaften": votes per case.
+    {
+      const _r = await handleBotschaftenRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;
     }
 
