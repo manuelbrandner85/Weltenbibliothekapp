@@ -72,8 +72,7 @@ void main() {
     expect(
         VoiceMessageSender.describeError(const VoiceUploadException(413, '')),
         contains('zu groß'));
-    expect(
-        VoiceMessageSender.describeError(const VoiceUploadException(0, '')),
+    expect(VoiceMessageSender.describeError(const VoiceUploadException(0, '')),
         contains('Keine Verbindung'));
   });
 

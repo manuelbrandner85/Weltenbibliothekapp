@@ -106,7 +106,7 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder> {
       if (mounted) {
         setState(() => _initError =
             'Das Mikrofon lässt sich nicht starten. Schließe andere Apps, '
-            'die es nutzen, und versuche es nochmal.');
+                'die es nutzen, und versuche es nochmal.');
       }
     }
   }
@@ -284,7 +284,8 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder> {
                             'Oder einmal tippen zum Starten.'),
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: _hint != null ? Colors.orange.shade200 : Colors.white60,
+                  color:
+                      _hint != null ? Colors.orange.shade200 : Colors.white60,
                   fontSize: 14,
                 ),
               ),
@@ -395,9 +396,8 @@ class _LevelBars extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const count = 32;
-    final shown = levels.length > count
-        ? levels.sublist(levels.length - count)
-        : levels;
+    final shown =
+        levels.length > count ? levels.sublist(levels.length - count) : levels;
     return SizedBox(
       height: 44,
       child: Row(

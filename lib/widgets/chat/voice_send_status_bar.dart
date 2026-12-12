@@ -51,8 +51,7 @@ class VoiceSendStatusBar extends StatelessWidget {
               Row(
                 children: [
                   Icon(failed ? Icons.error_outline : Icons.mic,
-                      size: 18,
-                      color: failed ? Colors.red.shade200 : accent),
+                      size: 18, color: failed ? Colors.red.shade200 : accent),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -62,8 +61,7 @@ class VoiceSendStatusBar extends StatelessWidget {
                               ? 'Sprachnachricht ($length) wird gesendet'
                               : 'Sprachnachricht ($length) wird hochgeladen'
                                   ' – ${(sender.progress * 100).round()} %',
-                      style: const TextStyle(
-                          color: Colors.white, fontSize: 14),
+                      style: const TextStyle(color: Colors.white, fontSize: 14),
                     ),
                   ),
                 ],
