@@ -1,14 +1,11 @@
 part of '../livekit_group_call_screen.dart';
 
-/// Photo behind a live room, chosen by the user.
+/// Photo behind a live room: every world has its own fixed picture.
 class _RoomBackground extends StatelessWidget {
-  const _RoomBackground({required this.world, required this.theme});
+  const _RoomBackground({required this.world});
 
   final String world;
-  final RoomTheme theme;
 
   @override
-  Widget build(BuildContext context) => theme == RoomTheme.standard
-      ? LivePicture.room(world)
-      : LivePicture('assets/live/style_${theme.name}.webp');
+  Widget build(BuildContext context) => LivePicture.room(world);
 }

@@ -1,0 +1,18 @@
+-- v151: People the leader of a live room removed stay out for a while.
+-- Written and read only by the worker (service role). Rows expire by their
+-- "until" time; nothing is deleted here.
+
+CREATE TABLE IF NOT EXISTS public.live_room_bans (
+  room_name   TEXT        NOT NULL,
+  identity    TEXT        NOT NULL,
+  until       TIMESTAMPTZ NOT NULL,
+  by_identity TEXT,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (room_name, identity)
+);
+
+CREATE INDEX IF NOT EXISTS idx_live_room_bans_until
+  ON public.live_room_bans (until);
+
+-- No policies: anon and authenticated users can neither read nor write.
+ALTER TABLE public.live_room_bans ENABLE ROW LEVEL SECURITY;
