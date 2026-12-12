@@ -63,7 +63,7 @@ class _QuelleZaehlenKarteState extends State<QuelleZaehlenKarte> {
     if (auth.isEmpty) {
       setState(() => _error =
           'Zum Mitzählen bitte anmelden. So zählt jede Person nur einmal je '
-          'Quelle.');
+              'Quelle.');
       return;
     }
     FocusScope.of(context).unfocus();

@@ -221,7 +221,12 @@ void main() {
         client: MockClient((r) async {
           seen = r;
           return http.Response(
-              jsonEncode({'ok': true, 'schonGezaehlt': true, 'quelle': 'ZDF', 'frei': true}),
+              jsonEncode({
+                'ok': true,
+                'schonGezaehlt': true,
+                'quelle': 'ZDF',
+                'frei': true
+              }),
               200,
               headers: {'content-type': 'application/json; charset=utf-8'});
         }),

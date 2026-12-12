@@ -57,8 +57,16 @@ const helleSterne = <(String, double, double)>[
 ];
 
 String kompass(double az) {
-  const namen = ['Norden', 'Nordosten', 'Osten', 'Südosten', 'Süden',
-    'Südwesten', 'Westen', 'Nordwesten'];
+  const namen = [
+    'Norden',
+    'Nordosten',
+    'Osten',
+    'Südosten',
+    'Süden',
+    'Südwesten',
+    'Westen',
+    'Nordwesten'
+  ];
   return namen[(((az % 360) + 22.5) ~/ 45) % 8];
 }
 
@@ -92,10 +100,9 @@ double sternzeitGreenwich(double jd) {
   final h = (lst - ra) * _rad;
   final d = dec * _rad;
   final p = lat * _rad;
-  final alt =
-      math.asin(math.sin(p) * math.sin(d) + math.cos(p) * math.cos(d) * math.cos(h));
-  final az = math.atan2(
-      -math.cos(d) * math.sin(h),
+  final alt = math.asin(
+      math.sin(p) * math.sin(d) + math.cos(p) * math.cos(d) * math.cos(h));
+  final az = math.atan2(-math.cos(d) * math.sin(h),
       math.sin(d) * math.cos(p) - math.cos(d) * math.sin(p) * math.cos(h));
   return (alt / _rad, ((az / _rad) % 360 + 360) % 360);
 }
