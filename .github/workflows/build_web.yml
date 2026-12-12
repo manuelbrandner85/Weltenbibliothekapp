@@ -7,6 +7,7 @@ on:
       - 'lib/**'
       - 'assets/**'
       - 'web/**'
+      - 'pages_extra/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'
       - '.github/workflows/build_web.yml'
@@ -103,6 +104,9 @@ jobs:
           find build/web -mindepth 1 -maxdepth 1 ! -name assets -exec rm -rf {} +
           cp web_off/* build/web/
           test -d build/web/assets/assets
+          # Files the app loads by address but does not ship (e.g. god video loops).
+          if [ -d pages_extra ]; then cp -r pages_extra/. build/web/; fi
+          test -f build/web/goetter/videos/manifest.json
 
       - name: 🔍 Verify build output
         run: |
