@@ -113,7 +113,10 @@ void main() {
           gesendet = jsonDecode(r.body) as Map<String, dynamic>;
           return _json({
             'kernaussagen': [
-              {'text': 'Kern.', 'absaetze': [1]},
+              {
+                'text': 'Kern.',
+                'absaetze': [1]
+              },
             ],
             'absaetze': ['A'],
           });
