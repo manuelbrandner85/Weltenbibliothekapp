@@ -710,7 +710,7 @@ class _BiodiversityScreenState extends State<BiodiversityScreen> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            knopf('Liste', Icons.view_list, !_karte, () {
+            knopf('Liste', Icons.list, !_karte, () {
               if (_karte) setState(() => _karte = false);
             }),
             Container(width: 1, height: 46, color: _kLinie),

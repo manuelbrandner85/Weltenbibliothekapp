@@ -506,7 +506,7 @@ class _NaturePhenomenaScreenState extends State<NaturePhenomenaScreen> {
             children: [
               _SegmentToggle(
                 labels: const ['Karte', 'Liste'],
-                icons: const [Icons.map_rounded, Icons.view_list],
+                icons: const [Icons.map_rounded, Icons.list],
                 selected: _showMap ? 0 : 1,
                 semanticsPrefix: 'Ansicht',
                 onChanged: (i) => setState(() => _showMap = i == 0),

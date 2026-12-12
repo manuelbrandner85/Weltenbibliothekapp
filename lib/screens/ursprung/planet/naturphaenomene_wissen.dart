@@ -75,7 +75,7 @@ const PhenomenonKind kKindIce = PhenomenonKind(
 const PhenomenonKind kKindVolcano = PhenomenonKind(
   id: 'volcanoes',
   label: 'Vulkan',
-  icon: Icons.volcano,
+  icon: Icons.whatshot,
   color: Color(0xFFD98A5F),
   measure: 'Vulkanexplosivitätsindex (VEI 0-8)',
   explanation:
@@ -110,7 +110,7 @@ const PhenomenonKind kKindDrought = PhenomenonKind(
 const PhenomenonKind kKindFlood = PhenomenonKind(
   id: 'floods',
   label: 'Flut',
-  icon: Icons.flood,
+  icon: Icons.water,
   color: Color(0xFF5F9FD9),
   measure: 'Pegelstand, Abfluss, überflutete Fläche',
   explanation:
@@ -143,7 +143,7 @@ const PhenomenonKind kKindQuake = PhenomenonKind(
 const PhenomenonKind kKindLandslide = PhenomenonKind(
   id: 'landslides',
   label: 'Erdrutsch',
-  icon: Icons.landslide,
+  icon: Icons.landscape,
   color: Color(0xFFB0906A),
   measure: 'betroffene Fläche, Volumen',
   explanation: 'Bei einem Erdrutsch gleiten Boden, Geröll oder Fels einen Hang '
@@ -157,7 +157,7 @@ const PhenomenonKind kKindLandslide = PhenomenonKind(
 const PhenomenonKind kKindSnow = PhenomenonKind(
   id: 'snow',
   label: 'Schnee',
-  icon: Icons.severe_cold,
+  icon: Icons.cloud_rounded,
   color: Color(0xFFDCE6EC),
   measure: 'Schneehöhe, Neuschnee in cm',
   explanation:
@@ -188,7 +188,7 @@ const PhenomenonKind kKindDust = PhenomenonKind(
 const PhenomenonKind kKindTemp = PhenomenonKind(
   id: 'tempExtremes',
   label: 'Temperatur',
-  icon: Icons.thermostat,
+  icon: Icons.local_fire_department,
   color: Color(0xFFD96F6F),
   measure: 'Abweichung vom langjährigen Mittel in °C',
   explanation:

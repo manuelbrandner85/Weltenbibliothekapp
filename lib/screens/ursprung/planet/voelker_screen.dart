@@ -147,7 +147,7 @@ class _IndigenousLanguagesScreenState extends State<IndigenousLanguagesScreen> {
     }
 
     return Row(children: [
-      knopf('Liste', Icons.view_list_rounded, false),
+      knopf('Liste', Icons.list, false),
       const SizedBox(width: 8),
       knopf('Karte', Icons.map_rounded, true),
     ]);
