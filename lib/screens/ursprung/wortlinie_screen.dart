@@ -14,8 +14,16 @@ const _text = TextStyle(color: Colors.white70, fontSize: 15, height: 1.45);
 const _soft = TextStyle(color: Colors.white54, fontSize: 13, height: 1.4);
 
 const wortVorschlaege = [
-  'Ritual', 'Seele', 'Magie', 'Mantra', 'Karma', 'Schamane', 'Opfer',
-  'Hexe', 'Amulett', 'Yoga',
+  'Ritual',
+  'Seele',
+  'Magie',
+  'Mantra',
+  'Karma',
+  'Schamane',
+  'Opfer',
+  'Hexe',
+  'Amulett',
+  'Yoga',
 ];
 
 class WortlinieScreen extends StatefulWidget {
@@ -32,8 +40,7 @@ class WortlinieScreen extends StatefulWidget {
 }
 
 class _WortlinieScreenState extends State<WortlinieScreen> {
-  late final WeltenWissenService _svc =
-      widget.service ?? WeltenWissenService();
+  late final WeltenWissenService _svc = widget.service ?? WeltenWissenService();
   final _q = TextEditingController();
   WortLinie? _linie;
   bool _busy = false;
@@ -190,14 +197,13 @@ class _Schritt extends StatelessWidget {
                 Row(children: [
                   Expanded(
                     child: Text('${s.sprache}: ${s.wort}',
-                        style: const TextStyle(
-                            color: Colors.white, fontSize: 16)),
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 16)),
                   ),
                   BelegKurz(s.beleg),
                 ]),
                 if (s.bedeutung.isNotEmpty) Text(s.bedeutung, style: _text),
-                if (s.erklaerung.isNotEmpty)
-                  Text(s.erklaerung, style: _soft),
+                if (s.erklaerung.isNotEmpty) Text(s.erklaerung, style: _soft),
                 if (s.url.isNotEmpty) QuelleLink(s.quelle, s.url),
               ],
             ),

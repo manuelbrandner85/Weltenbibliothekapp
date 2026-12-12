@@ -714,8 +714,7 @@ class WeltenWissenService {
     final http.Response res;
     try {
       res = await _client
-          .get(_uri('/api/welten/quelle-muster/pruefen'),
-              headers: adminHeaders)
+          .get(_uri('/api/welten/quelle-muster/pruefen'), headers: adminHeaders)
           .timeout(const Duration(seconds: 30));
     } catch (_) {
       throw const WissenNetError(

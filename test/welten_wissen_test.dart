@@ -263,12 +263,22 @@ void main() {
   group('Wissenskarte', () {
     test('nearby markers from all layers, nearest first', () {
       const far = UnifiedMapMarker(
-          layerId: 'kraftorte', name: 'Fern', position: LatLng(10, 10), description: '');
+          layerId: 'kraftorte',
+          name: 'Fern',
+          position: LatLng(10, 10),
+          description: '');
       const near = UnifiedMapMarker(
-          layerId: 'geopolitik', name: 'Nah', position: LatLng(52.6, 13.4), description: '');
+          layerId: 'geopolitik',
+          name: 'Nah',
+          position: LatLng(52.6, 13.4),
+          description: '');
       const nearer = UnifiedMapMarker(
-          layerId: 'symbolorte', name: 'Näher', position: LatLng(52.52, 13.41), description: '');
-      final r = markerInDerNaehe([far, near, nearer], const LatLng(52.52, 13.405));
+          layerId: 'symbolorte',
+          name: 'Näher',
+          position: LatLng(52.52, 13.41),
+          description: '');
+      final r =
+          markerInDerNaehe([far, near, nearer], const LatLng(52.52, 13.405));
       expect(r.map((m) => m.name), ['Näher', 'Nah']);
     });
 

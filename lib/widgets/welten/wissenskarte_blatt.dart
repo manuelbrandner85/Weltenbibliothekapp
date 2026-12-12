@@ -14,8 +14,8 @@ const _text = TextStyle(color: Colors.white70, fontSize: 15, height: 1.45);
 const _soft = TextStyle(color: Colors.white54, fontSize: 13, height: 1.4);
 
 /// Markers of all layers within [km] of [p], nearest first.
-List<UnifiedMapMarker> markerInDerNaehe(
-    List<UnifiedMapMarker> alle, LatLng p, {double km = 60}) {
+List<UnifiedMapMarker> markerInDerNaehe(List<UnifiedMapMarker> alle, LatLng p,
+    {double km = 60}) {
   const d = Distance();
   final out = [
     for (final m in alle)
@@ -27,9 +27,10 @@ List<UnifiedMapMarker> markerInDerNaehe(
 }
 
 /// Events up to and including [jahr], oldest first.
-List<OrtEreignis> ereignisseBis(List<OrtEreignis> alle, int jahr) =>
-    [for (final e in alle) if (e.jahr <= jahr) e]
-      ..sort((a, b) => a.jahr.compareTo(b.jahr));
+List<OrtEreignis> ereignisseBis(List<OrtEreignis> alle, int jahr) => [
+      for (final e in alle)
+        if (e.jahr <= jahr) e
+    ]..sort((a, b) => a.jahr.compareTo(b.jahr));
 
 class WissenskarteBlatt extends StatefulWidget {
   const WissenskarteBlatt({
@@ -60,8 +61,7 @@ class WissenskarteBlatt extends StatefulWidget {
 }
 
 class _WissenskarteBlattState extends State<WissenskarteBlatt> {
-  late final WeltenWissenService _svc =
-      widget.service ?? WeltenWissenService();
+  late final WeltenWissenService _svc = widget.service ?? WeltenWissenService();
   OrtWissen? _wissen;
   List<WissenBild>? _karten;
   String? _error;
@@ -107,7 +107,9 @@ class _WissenskarteBlattState extends State<WissenskarteBlatt> {
     final nahe = markerInDerNaehe(widget.marker, widget.ort);
     final w = _wissen;
     final now = DateTime.now().year;
-    final years = [for (final e in w?.ereignisse ?? const <OrtEreignis>[]) e.jahr];
+    final years = [
+      for (final e in w?.ereignisse ?? const <OrtEreignis>[]) e.jahr
+    ];
     final minYear = years.isEmpty ? now : years.reduce((a, b) => a < b ? a : b);
     final jahr = (_jahr ?? now).clamp(minYear, now);
     final events = ereignisseBis(w?.ereignisse ?? const [], jahr);
@@ -132,8 +134,10 @@ class _WissenskarteBlattState extends State<WissenskarteBlatt> {
                 style: _soft),
             const WissenTitel('Aus den Welten'),
             if (nahe.isEmpty)
-              const Text('In der Nähe ist noch nichts aus den Welten '
-                  'verzeichnet.', style: _text),
+              const Text(
+                  'In der Nähe ist noch nichts aus den Welten '
+                  'verzeichnet.',
+                  style: _text),
             for (final m in nahe.take(12))
               ListTile(
                 contentPadding: EdgeInsets.zero,
@@ -183,12 +187,16 @@ class _WissenskarteBlattState extends State<WissenskarteBlatt> {
                 ),
             ],
             if (w != null && w.ereignisse.isEmpty)
-              const Text('Zu diesem Ort fanden sich keine datierten '
-                  'Ereignisse.', style: _text),
+              const Text(
+                  'Zu diesem Ort fanden sich keine datierten '
+                  'Ereignisse.',
+                  style: _text),
             if (w != null && w.artikel.isNotEmpty) ...[
               const WissenTitel('In der Nähe auf Wikipedia'),
               for (final a in w.artikel.take(8))
-                QuelleLink('${a.titel} (${(a.entfernung / 1000).toStringAsFixed(1)} km)', a.url),
+                QuelleLink(
+                    '${a.titel} (${(a.entfernung / 1000).toStringAsFixed(1)} km)',
+                    a.url),
             ],
             const WissenTitel('Alte Karten'),
             if (karten == null && !_kartenBusy)
@@ -197,12 +205,15 @@ class _WissenskarteBlattState extends State<WissenskarteBlatt> {
                 icon: const Icon(Icons.map),
                 label: const Text('Historische Karten suchen'),
               ),
-            if (_kartenBusy) const WissenLaden('Ich suche in Wikimedia Commons …'),
+            if (_kartenBusy)
+              const WissenLaden('Ich suche in Wikimedia Commons …'),
             if (_kartenError != null)
               WissenFehler(_kartenError!, onRetry: _loadKarten),
             if (karten != null && karten.isEmpty)
-              const Text('Zu diesem Ort gibt es dort keine freien alten '
-                  'Karten.', style: _text),
+              const Text(
+                  'Zu diesem Ort gibt es dort keine freien alten '
+                  'Karten.',
+                  style: _text),
             if (karten != null && karten.isNotEmpty)
               SizedBox(
                 height: 250,

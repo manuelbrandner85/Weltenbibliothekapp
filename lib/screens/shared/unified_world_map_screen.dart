@@ -111,9 +111,8 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (_) =>
-          WissenskarteBlatt(
-              name: name, ort: p, marker: _allMarkers, suchName: suchName),
+      builder: (_) => WissenskarteBlatt(
+          name: name, ort: p, marker: _allMarkers, suchName: suchName),
     );
   }
 

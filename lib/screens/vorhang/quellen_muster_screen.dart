@@ -335,8 +335,8 @@ class _QuellenMusterScreenState extends State<QuellenMusterScreen> {
             onPressed: () => Navigator.push<void>(
               context,
               MaterialPageRoute(
-                  builder: (_) =>
-                      QuellenPruefenScreen(adminHeaders: _admin, service: _svc)),
+                  builder: (_) => QuellenPruefenScreen(
+                      adminHeaders: _admin, service: _svc)),
             ),
             icon: const Icon(Icons.verified_outlined),
             label: const Text('Quellen prüfen (Team)'),
@@ -442,8 +442,7 @@ class _QuellenPruefenScreenState extends State<QuellenPruefenScreen> {
   Future<void> _decide(QuelleKurz q, bool frei) async {
     setState(() => _busy.add(q.key));
     try {
-      await widget.service
-          .quelleEntscheiden(q.key, frei, widget.adminHeaders);
+      await widget.service.quelleEntscheiden(q.key, frei, widget.adminHeaders);
       if (mounted) setState(() => _list?.removeWhere((x) => x.key == q.key));
     } on WissenNetError catch (e) {
       if (mounted) setState(() => _error = e.message);
@@ -478,8 +477,7 @@ class _QuellenPruefenScreenState extends State<QuellenPruefenScreen> {
               contentPadding: EdgeInsets.zero,
               title: Text(q.quelle,
                   style: const TextStyle(color: Colors.white, fontSize: 16)),
-              subtitle:
-                  Text(quelleArten[q.art] ?? 'Sonstiges', style: _soft),
+              subtitle: Text(quelleArten[q.art] ?? 'Sonstiges', style: _soft),
               trailing: _busy.contains(q.key)
                   ? const SizedBox(
                       width: 20,

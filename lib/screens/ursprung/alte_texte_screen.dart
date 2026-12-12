@@ -25,8 +25,7 @@ class AlteTexteScreen extends StatefulWidget {
 }
 
 class _AlteTexteScreenState extends State<AlteTexteScreen> {
-  late final WeltenWissenService _svc =
-      widget.service ?? WeltenWissenService();
+  late final WeltenWissenService _svc = widget.service ?? WeltenWissenService();
   List<AltTextInfo>? _list;
   String? _error;
 
@@ -69,8 +68,7 @@ class _AlteTexteScreenState extends State<AlteTexteScreen> {
           for (final t in list)
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading:
-                  const Icon(Icons.history_edu, color: Colors.white54),
+              leading: const Icon(Icons.history_edu, color: Colors.white54),
               title: Text(t.titel,
                   style: const TextStyle(color: Colors.white, fontSize: 16)),
               subtitle: Text('${t.sprachName} · ${t.kultur} · ${t.stelle}',
@@ -107,8 +105,7 @@ class AltTextScreen extends StatefulWidget {
 }
 
 class _AltTextScreenState extends State<AltTextScreen> {
-  late final WeltenWissenService _svc =
-      widget.service ?? WeltenWissenService();
+  late final WeltenWissenService _svc = widget.service ?? WeltenWissenService();
   AltText? _text;
   String? _error;
 
@@ -130,7 +127,8 @@ class _AltTextScreenState extends State<AltTextScreen> {
   }
 
   void _word(String raw) {
-    final w = raw.replaceAll(RegExp(r'^[^\p{L}]+|[^\p{L}\p{M}]+$', unicode: true), '');
+    final w = raw.replaceAll(
+        RegExp(r'^[^\p{L}]+|[^\p{L}\p{M}]+$', unicode: true), '');
     if (w.isEmpty) return;
     showModalBottomSheet<void>(
       context: context,
@@ -240,8 +238,8 @@ class _AltTextScreenState extends State<AltTextScreen> {
           ],
           const WissenTitel('Quellen'),
           if (t.quelleOriginal != null)
-            QuelleLink('Original: ${t.quelleOriginal!.name}',
-                t.quelleOriginal!.url,
+            QuelleLink(
+                'Original: ${t.quelleOriginal!.name}', t.quelleOriginal!.url,
                 lizenz: t.quelleOriginal!.lizenz),
           if (t.quelleUebersetzung != null)
             QuelleLink('Übersetzung: ${t.quelleUebersetzung!.name}',
@@ -314,8 +312,7 @@ class _WortBlattState extends State<_WortBlatt> {
                       if (e.art.isNotEmpty) Text(e.art, style: _soft),
                       Text(e.bedeutung, style: _text),
                       if (e.deutsch != null)
-                        Text('Deutsch, maschinell: ${e.deutsch}',
-                            style: _soft),
+                        Text('Deutsch, maschinell: ${e.deutsch}', style: _soft),
                     ],
                   ),
                 ),

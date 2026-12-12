@@ -46,8 +46,7 @@ class DraussenScreen extends StatefulWidget {
 }
 
 class _DraussenScreenState extends State<DraussenScreen> {
-  late final WeltenWissenService _svc =
-      widget.service ?? WeltenWissenService();
+  late final WeltenWissenService _svc = widget.service ?? WeltenWissenService();
   (String, double, double)? _ort;
   NaturLive? _natur;
   bool _busy = false;
@@ -253,10 +252,7 @@ class _Himmel extends StatelessWidget {
     final sky = himmelJetzt(jetzt, lat, lng);
     final sun = sky.where((o) => o.art == 'sonne');
     final day = sun.isNotEmpty && sun.first.hoehe > 6;
-    final shown = sky
-        .where((o) => o.art != 'stern' || !day)
-        .take(8)
-        .toList();
+    final shown = sky.where((o) => o.art != 'stern' || !day).take(8).toList();
     return WBPanel(
       world: WBWorld.ursprung,
       child: Column(
