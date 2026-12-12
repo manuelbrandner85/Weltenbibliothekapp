@@ -1,4 +1,4 @@
-import { callerLevel, checkOutranks, logAudit, resolveProfileUuid, roleLevel } from '../../lib/admin-helpers.js';
+import { callerLevel, canonicalUserId, checkOutranks, logAudit, resolveProfileUuid, roleLevel } from '../../lib/admin-helpers.js';
 import { recordProfileSession } from '../../lib/auth.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
@@ -82,16 +82,16 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
         try {
           const rawUserId = path.split('/')[4];
           if (!rawUserId) return errorResponse('userId fehlt', 400);
-          const userId = await resolveProfileUuid(rawUserId, svcHeaders) ?? rawUserId;
-          const denied = await checkOutranks(caller, userId, svcHeaders);
-          if (denied) return errorResponse(denied.message, denied.status, 'insufficient_privilege');
+          const target = await checkOutranks(caller, rawUserId, svcHeaders);
+          if (target.error) return errorResponse(target.error.message, target.error.status, 'insufficient_privilege');
+          const userId = target.profileId;
           const body = await request.json().catch(() => ({}));
           // 0 lifts the mute; only a missing value means the default hour.
           const durationMinutes = parseMuteMinutes(body.duration_minutes);
           const mutedUntil = durationMinutes > 0
             ? new Date(Date.now() + durationMinutes * 60 * 1000).toISOString()
             : null;
-          const patchRes = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${userId}`, {
+          const patchRes = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`, {
             method: 'PATCH',
             headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
             body: JSON.stringify({ muted_until: mutedUntil }),
@@ -158,10 +158,12 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
           let skipped = 0;
           for (const rawUid of userIds) {
             try {
-              const uid = await resolveProfileUuid(rawUid, svcHeaders) ?? rawUid;
-              // Never change the role of someone with an equal or higher rank.
-              if (await checkOutranks(caller, uid, svcHeaders)) { skipped++; continue; }
-              const res = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${uid}`, {
+              // Never change the role of someone with an equal or higher rank,
+              // and only ever the resolved profile.
+              const target = await checkOutranks(caller, rawUid, svcHeaders);
+              if (target.error) { skipped++; continue; }
+              const uid = target.profileId;
+              const res = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(uid)}`, {
                 method: 'PATCH',
                 headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
                 body: JSON.stringify({ role: newRole }),
@@ -236,6 +238,10 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
 
       // ── POST /api/admin/announcements ─────────────────────────────
       if (method === 'POST' && path === '/api/admin/announcements') {
+        // Reaches many users, like the broadcast routes: admins only.
+        if (!caller.isHighPrivilege) {
+          return errorResponse('Nur Admins dürfen Ankündigungen planen', 403, 'insufficient_privilege');
+        }
         try {
           const body = await request.json().catch(() => ({}));
           const title = String(body.title || '').slice(0, 200);
@@ -267,11 +273,14 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
 
       // ── DELETE /api/admin/announcements/:id ───────────────────────
       if (method === 'DELETE' && path.startsWith('/api/admin/announcements/')) {
+        if (!caller.isHighPrivilege) {
+          return errorResponse('Nur Admins dürfen Ankündigungen löschen', 403, 'insufficient_privilege');
+        }
         try {
-          const id = path.split('/').pop();
-          if (!id) return errorResponse('id fehlt', 400);
+          const id = canonicalUserId(path.split('/').pop());
+          if (!id) return errorResponse('Ungültige id', 400);
           const delRes = await fetch(
-            `${SUPABASE_URL}/rest/v1/scheduled_announcements?id=eq.${id}&sent=eq.false`,
+            `${SUPABASE_URL}/rest/v1/scheduled_announcements?id=eq.${encodeURIComponent(id)}&sent=eq.false`,
             { method: 'DELETE', headers: svcHeaders }
           );
           return jsonResponse({ success: delRes.ok });

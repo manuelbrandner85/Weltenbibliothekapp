@@ -206,32 +206,51 @@ export function callerLevel(caller) {
   return caller.isRootAdmin ? 3 : roleLevel(caller.role);
 }
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const LEGACY_ID_RE = /^user_[\w-]+$/;
+
 /**
- * Loads the target's role and checks that the caller outranks it.
- * Returns null when allowed, otherwise { status, message } for the response.
- * An unknown target (e.g. a guest without profile) counts as a normal user.
+ * Canonical form of a target ID from a URL or body: decoded once, and only
+ * a strict UUID or a legacy 'user_*' ID. Anything else returns null.
  */
-export async function checkOutranks(caller, targetId, svcHeaders) {
-  if (!targetId) return { status: 400, message: 'userId fehlt' };
-  if (String(targetId) === String(caller?.userId)) {
-    return { status: 403, message: 'Das geht nicht bei dir selbst' };
-  }
-  let role = 'user';
-  try {
-    const raw = String(targetId);
-    // profiles.id is a UUID; guest IDs ('user_...') live in legacy_user_id.
-    const column = /^[0-9a-f-]{36}$/i.test(raw) ? 'id' : 'legacy_user_id';
-    const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/profiles?${column}=eq.${encodeURIComponent(raw)}&select=role&limit=1`,
-      { headers: svcHeaders });
-    if (!res.ok) return { status: 503, message: 'Rolle konnte nicht geprüft werden' };
-    const rows = await res.json().catch(() => []);
-    role = rows[0]?.role || 'user';
-  } catch (_) {
-    return { status: 503, message: 'Rolle konnte nicht geprüft werden' };
-  }
-  if (roleLevel(role) >= callerLevel(caller)) {
-    return { status: 403, message: `Kein Recht gegenüber '${role}'` };
-  }
+export function canonicalUserId(raw) {
+  let id = String(raw ?? '').trim();
+  try { id = decodeURIComponent(id); } catch (_) { return null; }
+  if (UUID_RE.test(id) || LEGACY_ID_RE.test(id)) return id;
   return null;
+}
+
+/**
+ * Resolves the target to its profile and checks that the caller outranks it.
+ * Returns { error: { status, message } } or { profileId, role }.
+ * The returned profileId is the only ID a changing action may use; a target
+ * without profile is rejected.
+ */
+export async function checkOutranks(caller, rawTargetId, svcHeaders) {
+  const id = canonicalUserId(rawTargetId);
+  if (!id) return { error: { status: 400, message: 'Ungültige userId' } };
+  let row = null;
+  try {
+    const column = UUID_RE.test(id) ? 'id' : 'legacy_user_id';
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/profiles?${column}=eq.${encodeURIComponent(id)}&select=id,role&limit=1`,
+      { headers: svcHeaders });
+    if (!res.ok) return { error: { status: 503, message: 'Rolle konnte nicht geprüft werden' } };
+    const rows = await res.json().catch(() => []);
+    row = Array.isArray(rows) ? rows[0] : null;
+  } catch (_) {
+    return { error: { status: 503, message: 'Rolle konnte nicht geprüft werden' } };
+  }
+  if (!row?.id || !UUID_RE.test(String(row.id))) {
+    return { error: { status: 404, message: 'Profil nicht gefunden' } };
+  }
+  const profileId = String(row.id);
+  if (profileId === String(caller?.userId) || id === String(caller?.userId)) {
+    return { error: { status: 403, message: 'Das geht nicht bei dir selbst' } };
+  }
+  const role = row.role || 'user';
+  if (roleLevel(role) >= callerLevel(caller)) {
+    return { error: { status: 403, message: `Kein Recht gegenüber '${role}'` } };
+  }
+  return { profileId, role };
 }

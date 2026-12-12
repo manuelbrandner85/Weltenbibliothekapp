@@ -1,10 +1,11 @@
 // Run: node --test workers/admin-fixes.test.mjs
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { callerLevel, checkOutranks, roleLevel } from './src/lib/admin-helpers.js';
+import { callerLevel, canonicalUserId, checkOutranks, roleLevel } from './src/lib/admin-helpers.js';
+import { handlePushRoutes, isAdminPushPath } from './src/routes/push.js';
 import { ARTICLE_FEATURE, ARTICLE_ITEM, ARTICLE_LIST, ARTICLE_VERIFY } from './src/routes/admin/content.js';
 import { buildAuditLogQuery, moduleProgressRow, parseMuteMinutes } from './src/routes/admin/misc.js';
-import { queueScheduledAnnouncements } from './src/cron/announcements.js';
+import { ANNOUNCEMENTS_SINCE, dueAnnouncementsFilter, queueScheduledAnnouncements } from './src/cron/announcements.js';
 
 test('article routes no longer swallow other admin routes', () => {
   assert.ok(ARTICLE_LIST.test('/api/admin/content/materie'));
@@ -31,24 +32,69 @@ test('role ranks', () => {
   assert.equal(callerLevel({ isRootAdmin: true, role: 'user' }), 3);
 });
 
-test('moderators cannot act on admins, admins can act on users', async () => {
+test('target IDs are canonicalized once and strictly', () => {
+  const uuid = '11111111-2222-3333-4444-555555555555';
+  assert.equal(canonicalUserId(uuid), uuid);
+  assert.equal(canonicalUserId('user_123_ab-c'), 'user_123_ab-c');
+  assert.equal(canonicalUserId('user_1%26role%3Deq.admin'), null);
+  assert.equal(canonicalUserId('abc'), null);
+  assert.equal(canonicalUserId('%E0%A4%A'), null);
+  assert.equal(canonicalUserId(''), null);
+});
+
+test('checkOutranks resolves the profile and checks the rank', async () => {
   const realFetch = globalThis.fetch;
   try {
-    let role = 'admin';
-    let lastUrl = '';
-    globalThis.fetch = async (u) => { lastUrl = String(u); return new Response(JSON.stringify([{ role }])); };
-    const mod = { userId: 'm1', role: 'moderator' };
-    const admin = { userId: 'a1', role: 'admin' };
     const uuid = '11111111-2222-3333-4444-555555555555';
-    assert.equal((await checkOutranks(mod, uuid, {})).status, 403);
+    let rows = [{ id: uuid, role: 'admin' }];
+    let lastUrl = '';
+    globalThis.fetch = async (u) => { lastUrl = String(u); return new Response(JSON.stringify(rows)); };
+    const mod = { userId: 'aaaaaaaa-0000-0000-0000-000000000001', role: 'moderator' };
+    const admin = { userId: 'aaaaaaaa-0000-0000-0000-000000000002', role: 'admin' };
+    assert.equal((await checkOutranks(mod, uuid, {})).error.status, 403);
     assert.match(lastUrl, /profiles\?id=eq\./);
-    role = 'user';
-    assert.equal(await checkOutranks(admin, 'user_123', {}), null);
+    rows = [{ id: uuid, role: 'user' }];
+    const ok = await checkOutranks(admin, 'user_123', {});
+    assert.equal(ok.error, undefined);
+    assert.equal(ok.profileId, uuid);
     assert.match(lastUrl, /legacy_user_id=eq\.user_123/);
-    assert.equal((await checkOutranks(admin, 'a1', {})).status, 403);
+    // Self, unknown profile and malformed IDs are rejected.
+    rows = [{ id: admin.userId, role: 'user' }];
+    assert.equal((await checkOutranks(admin, admin.userId, {})).error.status, 403);
+    rows = [];
+    assert.equal((await checkOutranks(admin, 'user_999', {})).error.status, 404);
+    assert.equal((await checkOutranks(admin, 'x&role=eq.admin', {})).error.status, 400);
   } finally {
     globalThis.fetch = realFetch;
   }
+});
+
+test('push test routes need admin auth', async () => {
+  assert.ok(isAdminPushPath('/api/push/test'));
+  assert.ok(isAdminPushPath('/api/v2/push/test-suite'));
+  assert.ok(!isAdminPushPath('/api/push/subscribe'));
+  const realFetch = globalThis.fetch;
+  let fetched = 0;
+  try {
+    globalThis.fetch = async () => { fetched++; return new Response('[]'); };
+    const req = new Request('https://w.example/api/push/test', {
+      method: 'POST', body: JSON.stringify({ user_id: 'user_1' }),
+      headers: { 'Content-Type': 'application/json' },
+    });
+    const res = await handlePushRoutes(req, {}, {}, new URL(req.url), '/api/push/test', 'POST');
+    assert.equal(res.status, 403);
+    assert.equal(fetched, 0);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('old unsent announcements are not sent on the first run', () => {
+  const now = Date.parse('2026-12-20T10:00:00Z');
+  const f = dueAnnouncementsFilter(now);
+  assert.match(f, new RegExp(`created_at=gte\\.${ANNOUNCEMENTS_SINCE.replace(/\./g, '\\.')}`));
+  assert.match(f, /run_at=lte\.2026-12-20T10:00:00\.000Z/);
+  assert.match(f, /run_at=gte\.2026-12-19T10:00:00\.000Z/);
 });
 
 test('audit search query is filtered and encoded', () => {
@@ -84,7 +130,7 @@ test('due announcements are marked sent and queued once', async () => {
     const n = await queueScheduledAnnouncements({ apikey: 'k' }, Date.parse('2026-12-12T10:00:00Z'));
     assert.equal(n, 1);
     assert.equal(calls[0].method, 'PATCH');
-    assert.match(calls[0].url, /sent=eq\.false&run_at=lte\.2026-12-12T10:00:00\.000Z/);
+    assert.match(calls[0].url, /sent=eq\.false&created_at=gte\..*&run_at=lte\.2026-12-12T10:00:00\.000Z/);
     assert.match(calls[1].url, /world=eq\.energie/);
     const queued = calls.find((c) => c.url.endsWith('/notification_queue'));
     assert.equal(JSON.parse(queued.body).length, 1);

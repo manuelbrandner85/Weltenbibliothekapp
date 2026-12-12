@@ -16,6 +16,16 @@ async function fcmWorks(env) {
   return fcmCheck.ok;
 }
 
+/** Push routes that send to others and therefore need admin auth. */
+export function isAdminPushPath(path) {
+  return path.endsWith('/test') ||
+    path.endsWith('/test-suite') ||
+    path.endsWith('/schedule') ||
+    path.endsWith('/send-to-user') ||
+    path.endsWith('/send-to-topic') ||
+    (path.endsWith('/broadcast') && !path.includes('/admin/'));
+}
+
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
 // with the next group in the original order.
@@ -135,8 +145,10 @@ export async function handlePushRoutes(request, env, ctx, url, path, method) {
       }
 
       // POST /api/push/test → legt Test-Notification für user_id in notification_queue
-      // Body: { user_id, type?, title?, body? }
+      // Body: { user_id, type?, title?, body? }. Admins only (see below).
       if (method === 'POST' && path.endsWith('/test')) {
+        const check = await requireAdmin(request, env);
+        if (check.response) return check.response;
         const testReqBody = body; // body was already read above
         const userId = testReqBody?.user_id;
         if (!userId) return errorResponse('user_id required', 400);
@@ -179,15 +191,8 @@ export async function handlePushRoutes(request, env, ctx, url, path, method) {
       //
       // Subscribe/Unsubscribe/Register/Token-Update bleiben offen
       // (user-initiated, FCM-Token-Sync).
-      const isAdminPushPath =
-        path.endsWith('/test-suite') ||
-        path.endsWith('/schedule') ||
-        path.endsWith('/send-to-user') ||
-        path.endsWith('/send-to-topic') ||
-        (path.endsWith('/broadcast') && !path.includes('/admin/'));
-
       let pushCaller = null;
-      if (isAdminPushPath) {
+      if (isAdminPushPath(path)) {
         const check = await requireAdmin(request, env);
         if (check.response) return check.response;
         pushCaller = check.caller;

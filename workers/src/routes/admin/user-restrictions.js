@@ -46,12 +46,9 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
         try {
           const rawUserId = path.split('/')[4];
           if (!rawUserId) return errorResponse('userId fehlt', 400);
-          const userId = await resolveProfileUuid(rawUserId, svcHeaders) ?? rawUserId;
-          if (String(userId) === String(caller.userId)) {
-            return errorResponse('Selbst-Sperre ist nicht erlaubt', 403);
-          }
-          const denied = await checkOutranks(caller, userId, svcHeaders);
-          if (denied) return errorResponse(denied.message, denied.status, 'insufficient_privilege');
+          const target = await checkOutranks(caller, rawUserId, svcHeaders);
+          if (target.error) return errorResponse(target.error.message, target.error.status, 'insufficient_privilege');
+          const userId = target.profileId;
           let body = {};
           try { body = await request.clone().json(); } catch (_) {}
           let scopes = Array.isArray(body?.scopes) ? body.scopes : [];
