@@ -13,6 +13,31 @@ export const LEAD_ACTIONS = ['mute', 'unmute', 'kick', 'report', 'turn'];
 // A removed person may come back after this time.
 export const BAN_MINUTES = 30;
 
+// Join tokens are short; the app renews them while it stays in the room.
+export const JOIN_TOKEN_SECONDS = 900;
+
+// Team roles: they are never removed or muted by a leader of the room.
+export const STAFF_ROLES = ['root_admin', 'admin', 'moderator'];
+
+export function isStaffRole(role) {
+  return STAFF_ROLES.includes(String(role || ''));
+}
+
+/// Guests join without an account. Their identity is derived on the server,
+/// so it only stands for the device that knows the guest key.
+export function isGuestIdentity(identity) {
+  return typeof identity === 'string' && identity.startsWith('guest-');
+}
+
+export async function guestIdentity(secret, clientGuestId) {
+  const key = await hmacKey(secret, 'sign');
+  const mac = new Uint8Array(await crypto.subtle.sign(
+    'HMAC', key, enc.encode(`guest:${clientGuestId}`)));
+  let hex = '';
+  for (const b of mac.slice(0, 16)) hex += b.toString(16).padStart(2, '0');
+  return `guest-${hex}`;
+}
+
 const enc = new TextEncoder();
 
 function b64urlBytes(bytes) {
@@ -35,9 +60,9 @@ async function hmacKey(secret, usage) {
   );
 }
 
-/// Checks a LiveKit token we issued. Returns { identity, room } or null.
-export async function verifyLiveToken(token, secret, nowSec = Math.floor(Date.now() / 1000)) {
-  if (typeof token !== 'string' || !secret || token.length > 4096) return null;
+/// Checks an HS256 token signed with [secret]. Returns its claims or null.
+async function verifyJwt(token, secret, nowSec) {
+  if (typeof token !== 'string' || !secret || token.length > 8192) return null;
   const parts = token.split('.');
   if (parts.length !== 3) return null;
   try {
@@ -51,6 +76,17 @@ export async function verifyLiveToken(token, secret, nowSec = Math.floor(Date.no
     const claims = JSON.parse(new TextDecoder().decode(b64urlDecode(parts[1])));
     if (typeof claims.exp !== 'number' || claims.exp < nowSec) return null;
     if (typeof claims.nbf === 'number' && claims.nbf > nowSec + 60) return null;
+    return claims;
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Checks a LiveKit token we issued. Returns { identity, room } or null.
+export async function verifyLiveToken(token, secret, nowSec = Math.floor(Date.now() / 1000)) {
+  const claims = await verifyJwt(token, secret, nowSec);
+  if (!claims) return null;
+  try {
     const identity = typeof claims.sub === 'string' ? claims.sub : '';
     const room = typeof claims.video?.room === 'string' ? claims.video.room : '';
     if (!identity || !room || claims.video?.roomJoin !== true) return null;
@@ -80,11 +116,25 @@ function joinedSeconds(p) {
   return Number.isFinite(n) && n > 0 ? n : Number.MAX_SAFE_INTEGER;
 }
 
-/// The leader: whoever has been in the room the longest. Hidden helpers
-/// (recorder) never lead. Same rule as liveLeader() in the app.
+/// Checks a LiveKit webhook: the Authorization header is a token signed with
+/// the API secret whose "sha256" claim is the base64 hash of the raw body.
+export async function verifyWebhook(authHeader, bodyText, secret, nowSec = Math.floor(Date.now() / 1000)) {
+  const token = String(authHeader || '').replace(/^Bearer\s+/i, '');
+  const claims = await verifyJwt(token, secret, nowSec);
+  if (!claims || typeof claims.sha256 !== 'string') return false;
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(bodyText)));
+  let bin = '';
+  for (const b of digest) bin += String.fromCharCode(b);
+  return btoa(bin) === claims.sha256;
+}
+
+/// The leader: whoever signed in has been in the room the longest. Guests
+/// and hidden helpers (recorder) never lead. Same rule as liveLeader() in
+/// the app.
 export function pickLeader(participants) {
   const list = (Array.isArray(participants) ? participants : [])
     .filter((p) => p && typeof p.identity === 'string' && p.identity
+      && !isGuestIdentity(p.identity)
       && !p.permission?.hidden && !p.permission?.recorder);
   if (list.length === 0) return null;
   list.sort((a, b) => joinedSeconds(a) - joinedSeconds(b)

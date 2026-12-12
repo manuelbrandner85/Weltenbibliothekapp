@@ -341,8 +341,8 @@ class LivePeopleList extends StatelessWidget {
               ),
             const SizedBox(height: 10),
             Text(
-                'Geleitet wird das Live von der Person, die am längsten da '
-                'ist. Lautstärke gilt nur auf deinem Handy.',
+                'Geleitet wird das Live von der angemeldeten Person, die am '
+                'längsten da ist. Lautstärke gilt nur auf deinem Handy.',
                 style: _soft(13)),
           ],
         );

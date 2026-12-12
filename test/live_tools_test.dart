@@ -140,6 +140,9 @@ void main() {
       final y = LivePerson(identity: 'aa', name: 'a', joinedAtMs: _t0 + 900);
       expect(liveLeader([x, y]), 'aa');
       expect(liveLeader(const []), isNull);
+      // Guests never lead, even when they came first.
+      expect(liveLeader([_p('guest-ab12', 0), _p('mia', 30)]), 'mia');
+      expect(liveLeader([_p('guest-ab12', 0)]), isNull);
     });
 
     test('hands are queued in the order they went up', () {

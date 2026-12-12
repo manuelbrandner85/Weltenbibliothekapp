@@ -16,3 +16,16 @@ CREATE INDEX IF NOT EXISTS idx_live_room_bans_until
 
 -- No policies: anon and authenticated users can neither read nor write.
 ALTER TABLE public.live_room_bans ENABLE ROW LEVEL SECURITY;
+
+-- Who muted whom in a live room. A mute by the team (admin, moderator) is
+-- lifted by the team only. Written and read only by the worker.
+CREATE TABLE IF NOT EXISTS public.live_room_mutes (
+  room_name   TEXT        NOT NULL,
+  identity    TEXT        NOT NULL,
+  by_identity TEXT,
+  by_staff    BOOLEAN     NOT NULL DEFAULT false,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (room_name, identity)
+);
+
+ALTER TABLE public.live_room_mutes ENABLE ROW LEVEL SECURITY;

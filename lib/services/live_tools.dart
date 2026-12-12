@@ -330,13 +330,14 @@ class LivePerson {
   final int? handAtMs;
 }
 
-/// Who leads the room: the longest present person. The worker uses the
+/// Who leads the room: the longest present signed-in person. The worker uses the
 /// same rule (workers/src/lib/live_lead.js pickLeader), so the button the
 /// app shows is the one the server accepts.
 String? liveLeader(Iterable<LivePerson> people) {
   LivePerson? best;
   for (final p in people) {
-    if (p.identity.isEmpty) continue;
+    // Guests never lead (same as the worker).
+    if (p.identity.isEmpty || p.identity.startsWith('guest-')) continue;
     if (best == null ||
         p.joinedAtMs ~/ 1000 < best.joinedAtMs ~/ 1000 ||
         (p.joinedAtMs ~/ 1000 == best.joinedAtMs ~/ 1000 &&

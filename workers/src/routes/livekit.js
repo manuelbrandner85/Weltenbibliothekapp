@@ -3,13 +3,78 @@ import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { dispatchPushQueue } from '../lib/push.js';
 import {
-  BAN_MINUTES, LEAD_ACTIONS, cleanText, pickLeader, roomAdminJwt, turnMetadata, verifyLiveToken,
+  BAN_MINUTES, JOIN_TOKEN_SECONDS, LEAD_ACTIONS, cleanText, guestIdentity, isGuestIdentity,
+  isStaffRole, pickLeader, roomAdminJwt, turnMetadata, verifyLiveToken, verifyWebhook,
 } from '../lib/live_lead.js';
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function svcHeadersOf(env) {
+  const svcKey = env.SUPABASE_SERVICE_ROLE_KEY || '';
+  return svcKey ? { 'apikey': svcKey, 'Authorization': `Bearer ${svcKey}` } : null;
+}
+
+/// Role of a signed-in identity from profiles, or '' (guests, unknown).
+async function profileRole(env, identity) {
+  const headers = svcHeadersOf(env);
+  if (!headers || !UUID_RE.test(String(identity || ''))) return '';
+  try {
+    const r = await fetch(
+      `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(identity)}&select=role&limit=1`,
+      { headers },
+    );
+    if (!r.ok) return '';
+    const rows = await r.json().catch(() => []);
+    return Array.isArray(rows) && rows[0] && typeof rows[0].role === 'string' ? rows[0].role : '';
+  } catch (_) {
+    return '';
+  }
+}
+
+/// Who muted a person in a room, as stored by the worker, or null.
+async function liveMuteOf(env, roomName, identity) {
+  const headers = svcHeadersOf(env);
+  if (!headers) return null;
+  try {
+    const r = await fetch(
+      `${SUPABASE_URL}/rest/v1/live_room_mutes?room_name=eq.${encodeURIComponent(roomName)}`
+        + `&identity=eq.${encodeURIComponent(identity)}&select=by_identity,by_staff&limit=1`,
+      { headers },
+    );
+    if (!r.ok) return null;
+    const rows = await r.json().catch(() => []);
+    return Array.isArray(rows) && rows[0] ? rows[0] : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function storeLiveMute(env, roomName, identity, muted, byIdentity, byStaff) {
+  const headers = svcHeadersOf(env);
+  if (!headers) return;
+  const base = `${SUPABASE_URL}/rest/v1/live_room_mutes`;
+  try {
+    if (muted) {
+      await fetch(`${base}?on_conflict=room_name,identity`, {
+        method: 'POST',
+        headers: { ...headers, 'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify({ room_name: roomName, identity, by_identity: byIdentity, by_staff: !!byStaff }),
+      });
+    } else {
+      await fetch(`${base}?room_name=eq.${encodeURIComponent(roomName)}&identity=eq.${encodeURIComponent(identity)}`, {
+        method: 'DELETE', headers: { ...headers, 'Prefer': 'return=minimal' },
+      });
+    }
+  } catch (_) { /* the LiveKit state is what counts */ }
+}
+
 /// True while a person removed by the leader must stay out of the room.
+/// Team members (admin, moderator) are never kept out.
 async function isBannedFromLive(env, roomName, identity) {
   const svcKey = env.SUPABASE_SERVICE_ROLE_KEY || '';
   if (!svcKey) return false;
+  if (isStaffRole(await profileRole(env, identity))) return false;
   try {
     const now = new Date().toISOString();
     const r = await fetch(
@@ -104,7 +169,12 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
               400,
             );
           }
-          identity = `guest-${guestId}`;
+          if (guestId.length > 200 || !env.LIVEKIT_API_SECRET) {
+            return jsonResponse({ error: 'Gast-Zugang gerade nicht möglich' }, 503);
+          }
+          // Derived on the server: only the device that keeps the guest key
+          // gets this identity.
+          identity = await guestIdentity(env.LIVEKIT_API_SECRET, guestId);
         }
 
         if (!displayName) displayName = 'Mitglied';
@@ -141,7 +211,9 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
           sub: identity,
           name: displayName,
           nbf: now,
-          exp: now + 14400, // 4 Stunden — wie Mensaena
+          // Short; the app renews it while it stays (and a removed person
+          // gets no new one).
+          exp: now + JOIN_TOKEN_SECONDS,
           video: {
             roomJoin: true,
             room: roomName,
@@ -546,6 +618,7 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
           }, 502);
         }
 
+        await storeLiveMute(env, roomName, identity, muting, `team:${adminUsername}`, true);
         const targetUsername = await lookupUsername();
         await writeAudit(
           muting ? 'livekit_mute' : 'livekit_unmute',
@@ -563,6 +636,43 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         });
       } catch (e) {
         return errorResponse(`Moderation fehlgeschlagen: ${e.message}`);
+      }
+    }
+
+    // ── LiveKit webhook: keep removed people out on join ──────
+    // POST /api/livekit/webhook  (LiveKit server, signed with the API secret)
+    // Set as webhook URL in the LiveKit server config. On participant_joined
+    // a person still kept out of that room is removed again at once.
+    if (path === '/api/livekit/webhook' && method === 'POST') {
+      try {
+        const apiKey = env.LIVEKIT_API_KEY;
+        const apiSecret = env.LIVEKIT_API_SECRET;
+        const livekitUrl = (env.LIVEKIT_URL || '').replace(/^wss?:\/\//, 'https://');
+        if (!apiKey || !apiSecret || !livekitUrl) {
+          return jsonResponse({ error: 'LiveKit serverseitig nicht konfiguriert' }, 503);
+        }
+        const raw = await request.text();
+        if (raw.length > 65536) return jsonResponse({ error: 'zu groß' }, 413);
+        const ok = await verifyWebhook(request.headers.get('Authorization'), raw, apiSecret);
+        if (!ok) return jsonResponse({ error: 'unauthorized' }, 401);
+        const ev = JSON.parse(raw);
+        const roomName = typeof ev?.room?.name === 'string' ? ev.room.name : '';
+        const identity = typeof ev?.participant?.identity === 'string' ? ev.participant.identity : '';
+        if (ev?.event !== 'participant_joined' || !roomName || !identity) {
+          return jsonResponse({ success: true, action: 'none' });
+        }
+        if (!(await isBannedFromLive(env, roomName, identity))) {
+          return jsonResponse({ success: true, action: 'none' });
+        }
+        const adminJwt = await roomAdminJwt(apiKey, apiSecret, roomName, 'lead-service');
+        const r = await fetch(`${livekitUrl}/twirp/livekit.RoomService/RemoveParticipant`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${adminJwt}` },
+          body: JSON.stringify({ room: roomName, identity }),
+        });
+        return jsonResponse({ success: r.ok, action: 'removed' }, r.ok ? 200 : 502);
+      } catch (_) {
+        return jsonResponse({ error: 'webhook failed' }, 400);
       }
     }
 
@@ -608,12 +718,10 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         if (!participants.some((p) => p.identity === caller.identity)) {
           return jsonResponse({ error: 'Du bist nicht in diesem Live.' }, 403);
         }
-        const isLeader = pickLeader(participants) === caller.identity;
-        let isAdmin = false;
-        if (!isLeader) {
-          const mod = await verifyAdminCaller(request, env);
-          isAdmin = !!mod && ['root_admin', 'admin', 'moderator'].includes(mod.role);
-        }
+        const isLeader = !isGuestIdentity(caller.identity)
+          && pickLeader(participants) === caller.identity;
+        const mod = await verifyAdminCaller(request, env);
+        const isAdmin = !!mod && isStaffRole(mod.role);
         if (!isLeader && !isAdmin) {
           return jsonResponse({ error: 'Das darf nur, wer das Live leitet.' }, 403);
         }
@@ -623,6 +731,18 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
           if (!targetP) return jsonResponse({ error: 'Diese Person ist nicht mehr im Live.' }, 404);
           if (target === caller.identity && action !== 'turn') {
             return jsonResponse({ error: 'Das geht nicht bei dir selbst.' }, 400);
+          }
+        }
+        // A leader without a team role does not act on team members.
+        if (!isAdmin && ['mute', 'unmute', 'kick'].includes(action)
+            && isStaffRole(await profileRole(env, target))) {
+          return jsonResponse({ error: 'Das geht bei Leuten vom Team nicht.' }, 403);
+        }
+        // A mute by the team is lifted by the team only.
+        if (!isAdmin && action === 'unmute') {
+          const m = await liveMuteOf(env, roomName, target);
+          if (m && m.by_staff) {
+            return jsonResponse({ error: 'Diese Stummschaltung kann nur das Team aufheben.' }, 403);
           }
         }
 
@@ -734,6 +854,7 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
           }),
         });
         if (!upd.ok) return jsonResponse({ error: 'Stummschalten hat nicht geklappt.' }, 502);
+        await storeLiveMute(env, roomName, target, muting, caller.identity, isAdmin);
         await audit(muting ? 'livekit_mute' : 'livekit_unmute', {});
         return jsonResponse({ success: true, action, identity: target });
       } catch (e) {

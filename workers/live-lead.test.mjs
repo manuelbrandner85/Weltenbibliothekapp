@@ -2,7 +2,9 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
 import worker from './api-worker.js';
-import { pickLeader, roomAdminJwt, turnMetadata, verifyLiveToken } from './src/lib/live_lead.js';
+import {
+  guestIdentity, pickLeader, roomAdminJwt, turnMetadata, verifyLiveToken, verifyWebhook,
+} from './src/lib/live_lead.js';
 
 const realFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = realFetch; });
@@ -145,4 +147,158 @@ test('unknown action and unknown person', async () => {
   assert.equal((await lead({ token: await liveToken('anna'), action: 'ban', identity: 'cem' })).status, 400);
   assert.equal((await lead({ token: await liveToken('anna'), action: 'mute', identity: 'nobody' })).status, 404);
   assert.equal((await lead({ token: await liveToken('anna'), action: 'mute', identity: 'anna' })).status, 400);
+});
+
+// ── Tighter checks: guests, team members, join, webhook ──────────────────
+
+const LEAD_UUID = '11111111-1111-4111-8111-111111111111';
+const MOD_UUID = '22222222-2222-4222-8222-222222222222';
+
+// LiveKit plus Supabase answers chosen per test.
+function fakeAll({ people = PEOPLE, roles = {}, mutes = [], bans = [], user = null } = {}) {
+  const calls = [];
+  globalThis.fetch = async (url, init = {}) => {
+    const u = String(url);
+    let body = null;
+    try { body = init.body ? JSON.parse(init.body) : null; } catch (_) { body = init.body; }
+    calls.push({ url: u, method: init.method || 'GET', body });
+    const json = (v) => new Response(JSON.stringify(v), { status: 200 });
+    if (u.endsWith('/ListParticipants')) return json({ participants: people });
+    if (u.includes('/auth/v1/user')) return user ? json(user) : new Response('{}', { status: 401 });
+    if (u.includes('/rest/v1/profiles?id=eq.')) {
+      const id = decodeURIComponent(u.split('id=eq.')[1].split('&')[0]);
+      return json(roles[id] ? [{ role: roles[id] }] : []);
+    }
+    if (u.includes('/rest/v1/live_room_mutes') && (init.method || 'GET') === 'GET') return json(mutes);
+    if (u.includes('/rest/v1/live_room_bans') && (init.method || 'GET') === 'GET') return json(bans);
+    return json({});
+  };
+  return calls;
+}
+
+test('guests never lead, even when they came first', async () => {
+  assert.equal(pickLeader([
+    { identity: 'guest-aa', joined_at: '1' },
+    { identity: 'anna', joined_at: '100' },
+  ]), 'anna');
+  fakeAll({ people: [
+    { identity: 'guest-aa', name: 'Gast', joined_at: '1' },
+    { identity: 'cem', name: 'Cem', joined_at: '200', tracks: [] },
+  ] });
+  const r = await lead({ token: await liveToken('guest-aa'), action: 'kick', identity: 'cem' });
+  assert.equal(r.status, 403);
+});
+
+test('a leader does not remove or mute team members', async () => {
+  const people = [
+    { identity: LEAD_UUID, name: 'Lea', joined_at: '100' },
+    { identity: MOD_UUID, name: 'Mod', joined_at: '200', tracks: [{ type: 'AUDIO', sid: 'TR_m' }] },
+  ];
+  for (const action of ['kick', 'mute', 'unmute']) {
+    const calls = fakeAll({ people, roles: { [MOD_UUID]: 'moderator' } });
+    const r = await lead({ token: await liveToken(LEAD_UUID), action, identity: MOD_UUID });
+    assert.equal(r.status, 403, action);
+    assert.ok(!calls.some((c) => /RemoveParticipant|MutePublishedTrack|UpdateParticipant/.test(c.url)));
+  }
+  // Reporting stays possible.
+  fakeAll({ people, roles: { [MOD_UUID]: 'moderator' } });
+  assert.equal((await lead({ token: await liveToken(LEAD_UUID), action: 'report', identity: MOD_UUID })).status, 200);
+});
+
+test('a mute by the team is lifted by the team only; mutes are stored', async () => {
+  let calls = fakeAll({ mutes: [{ by_identity: 'team:x', by_staff: true }] });
+  const r = await lead({ token: await liveToken('anna'), action: 'unmute', identity: 'cem' });
+  assert.equal(r.status, 403);
+  assert.ok(!calls.some((c) => c.url.endsWith('/UpdateParticipant')));
+
+  calls = fakeAll();
+  assert.equal((await lead({ token: await liveToken('anna'), action: 'mute', identity: 'cem' })).status, 200);
+  const stored = calls.find((c) => c.url.includes('/live_room_mutes') && c.method === 'POST');
+  assert.equal(stored.body.identity, 'cem');
+  assert.equal(stored.body.by_identity, 'anna');
+  assert.equal(stored.body.by_staff, false);
+
+  calls = fakeAll({ mutes: [{ by_identity: 'anna', by_staff: false }] });
+  assert.equal((await lead({ token: await liveToken('anna'), action: 'unmute', identity: 'cem' })).status, 200);
+  assert.ok(calls.some((c) => c.url.includes('/live_room_mutes') && c.method === 'DELETE'));
+});
+
+const joinToken = async (body, headers = {}) => {
+  const r = await worker.fetch(new Request('https://api.example/api/livekit/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...headers },
+    body: JSON.stringify(body),
+  }), { ...ENV, SUPABASE_ANON_KEY: 'anon' }, { waitUntil() {} });
+  return { status: r.status, body: await r.json() };
+};
+
+const claimsOf = (t) => JSON.parse(Buffer.from(t.split('.')[1], 'base64url').toString());
+
+test('join tokens are short and guest identities come from the server', async () => {
+  fakeAll();
+  const r = await joinToken({ roomName: ROOM, clientGuestId: 'device-key-123456' });
+  assert.equal(r.status, 200);
+  const c = claimsOf(r.body.token);
+  assert.equal(c.sub, await guestIdentity(SECRET, 'device-key-123456'));
+  assert.notEqual(c.sub, 'guest-device-key-123456');
+  assert.ok(c.exp - c.nbf <= 900);
+  // Another guest key gives another identity.
+  const r2 = await joinToken({ roomName: ROOM, clientGuestId: 'device-key-999999' });
+  assert.notEqual(claimsOf(r2.body.token).sub, c.sub);
+});
+
+test('a removed person gets no new token, team members do', async () => {
+  fakeAll({ bans: [{ until: '2999-01-01' }] });
+  assert.equal((await joinToken({ roomName: ROOM, clientGuestId: 'device-key-123456' })).status, 403);
+
+  fakeAll({ bans: [{ until: '2999-01-01' }], user: { id: MOD_UUID }, roles: { [MOD_UUID]: 'admin' } });
+  const r = await joinToken({ roomName: ROOM }, { Authorization: 'Bearer user-token' });
+  assert.equal(r.status, 200);
+  assert.equal(claimsOf(r.body.token).sub, MOD_UUID);
+});
+
+async function webhookAuth(raw, secret = SECRET) {
+  const enc = new TextEncoder();
+  const b64 = (bytes) => btoa(String.fromCharCode(...bytes))
+    .replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(raw)));
+  const now = Math.floor(Date.now() / 1000);
+  const h = b64(enc.encode(JSON.stringify({ alg: 'HS256', typ: 'JWT' })));
+  const p = b64(enc.encode(JSON.stringify({
+    iss: 'key', nbf: now, exp: now + 300, sha256: btoa(String.fromCharCode(...digest)),
+  })));
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(`${h}.${p}`));
+  return `${h}.${p}.${b64(new Uint8Array(sig))}`;
+}
+
+const hook = async (raw, auth) => {
+  const r = await worker.fetch(new Request('https://api.example/api/livekit/webhook', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/webhook+json', Authorization: auth },
+    body: raw,
+  }), ENV, { waitUntil() {} });
+  return r.status;
+};
+
+test('webhook: removed people are sent out again when they join', async () => {
+  const raw = JSON.stringify({
+    event: 'participant_joined', room: { name: ROOM }, participant: { identity: 'cem' },
+  });
+  assert.ok(await verifyWebhook(await webhookAuth(raw), raw, SECRET));
+  assert.equal(await verifyWebhook(await webhookAuth(raw), raw + ' ', SECRET), false);
+
+  let calls = fakeAll({ bans: [{ until: '2999-01-01' }] });
+  assert.equal(await hook(raw, await webhookAuth(raw, 'wrong')), 401);
+  assert.ok(!calls.some((c) => c.url.endsWith('/RemoveParticipant')));
+
+  calls = fakeAll({ bans: [{ until: '2999-01-01' }] });
+  assert.equal(await hook(raw, await webhookAuth(raw)), 200);
+  const rm = calls.find((c) => c.url.endsWith('/RemoveParticipant'));
+  assert.deepEqual(rm.body, { room: ROOM, identity: 'cem' });
+
+  calls = fakeAll({ bans: [] });
+  assert.equal(await hook(raw, await webhookAuth(raw)), 200);
+  assert.ok(!calls.some((c) => c.url.endsWith('/RemoveParticipant')));
 });
