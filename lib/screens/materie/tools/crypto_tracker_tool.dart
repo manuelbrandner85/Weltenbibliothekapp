@@ -17,10 +17,10 @@ import '../../../utils/osint_result_share.dart';
 
 const _kBg = Color(0xFF050606);
 const _kSurface = Color(0xFF0D0D0F);
-const _kAccent = Color(0xFF3B82F6);
+const _kAccent = Color(0xFF1970FF);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
-const _kBorder = Color(0x333B82F6);
+const _kBorder = Color(0x331970FF);
 const _kBtcOrange = Color(0xFFF7931A);
 const _kEthBlue = Color(0xFF627EEA);
 
@@ -153,7 +153,7 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
         world: WBWorld.materie,
         titleWidget: Row(children: [
           Icon(Icons.currency_bitcoin_rounded,
-              color: const Color(0xFF3B82F6), size: 22),
+              color: const Color(0xFF1970FF), size: 22),
           const SizedBox(width: 8),
           const Text('Krypto-Verfolger',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),

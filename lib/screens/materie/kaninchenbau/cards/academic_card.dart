@@ -25,14 +25,14 @@ class AcademicCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: KbDesign.glassBox(tint: const Color(0xFF26A69A)),
+      decoration: KbDesign.glassBox(tint: const Color(0xFF22BAAC)),
       padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.school, color: Color(0xFF26A69A), size: 18),
+              const Icon(Icons.school, color: Color(0xFF22BAAC), size: 18),
               const SizedBox(width: 8),
               const Text(
                 'Akademie',
@@ -84,7 +84,7 @@ class AcademicCard extends StatelessWidget {
             height: 28,
             child: CircularProgressIndicator(
               strokeWidth: 2,
-              color: const Color(0xFF26A69A),
+              color: const Color(0xFF22BAAC),
             ),
           ),
         ),
@@ -110,7 +110,7 @@ class AcademicCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(KbDesign.radiusSm),
           color: Colors.white.withValues(alpha: 0.04),
           border: Border.all(
-            color: const Color(0xFF26A69A).withValues(alpha: 0.18),
+            color: const Color(0xFF22BAAC).withValues(alpha: 0.18),
           ),
         ),
         child: Column(
@@ -175,18 +175,18 @@ class AcademicCard extends StatelessWidget {
                   decoration: WBBoxDecoration(
                     world: WBWorld.materie,
                     borderRadius: BorderRadius.circular(4),
-                    color: const Color(0xFF26A69A).withValues(alpha: 0.18),
+                    color: const Color(0xFF22BAAC).withValues(alpha: 0.18),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Icon(Icons.format_quote,
-                          size: 10, color: Color(0xFF26A69A)),
+                          size: 10, color: Color(0xFF22BAAC)),
                       const SizedBox(width: 3),
                       Text(
                         '${p.citations}',
                         style: const TextStyle(
-                          color: Color(0xFF26A69A),
+                          color: Color(0xFF22BAAC),
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                           fontFeatures: [FontFeature.tabularFigures()],

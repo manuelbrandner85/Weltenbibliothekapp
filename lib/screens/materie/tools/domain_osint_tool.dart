@@ -17,10 +17,10 @@ import '../../../utils/osint_result_share.dart';
 
 const _kBg = Color(0xFF050606);
 const _kSurface = Color(0xFF0D0D0F);
-const _kAccent = Color(0xFF3B82F6);
+const _kAccent = Color(0xFF1970FF);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
-const _kBorder = Color(0x333B82F6);
+const _kBorder = Color(0x331970FF);
 
 class DomainOsintTool extends StatefulWidget {
   const DomainOsintTool({super.key, this.query});
@@ -173,7 +173,7 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
         world: WBWorld.materie,
         titleWidget: Row(children: [
           Icon(Icons.language_rounded,
-              color: const Color(0xFF3B82F6), size: 22),
+              color: const Color(0xFF1970FF), size: 22),
           const SizedBox(width: 8),
           const Text('Domain-OSINT',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
@@ -315,7 +315,7 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
               _card(
                   'DNS – TXT-Records',
                   Icons.text_snippet_rounded,
-                  const Color(0xFFAB47BC),
+                  const Color(0xFFCE31E8),
                   Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [

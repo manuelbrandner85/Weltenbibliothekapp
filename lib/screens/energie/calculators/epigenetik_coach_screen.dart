@@ -30,7 +30,7 @@ class EpigenetikCoachScreen extends StatefulWidget {
 class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF100D12);
-  static const _accent = Color(0xFFA855F7);
+  static const _accent = Color(0xFF9E38FF);
   static const _accentLight = Color(0xFF4DB6AC);
 
   // Abgehakte Praktiken je Tag, lokal gespeichert.

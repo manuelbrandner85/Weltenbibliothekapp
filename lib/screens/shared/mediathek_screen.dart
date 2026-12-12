@@ -50,15 +50,15 @@ class _MediathekScreenState extends State<MediathekScreen> {
   Color get _primary {
     switch (widget.world) {
       case 'materie':
-        return const Color(0xFF3B82F6);
+        return const Color(0xFF1970FF);
       case 'energie':
-        return const Color(0xFFA855F7);
+        return const Color(0xFF9E38FF);
       case 'vorhang':
-        return const Color(0xFFC9A84C);
+        return const Color(0xFFEBBE3A);
       case 'ursprung':
-        return const Color(0xFF00D4AA);
+        return const Color(0xFF00E9BB);
       default:
-        return const Color(0xFFA855F7);
+        return const Color(0xFF9E38FF);
     }
   }
 
@@ -69,9 +69,9 @@ class _MediathekScreenState extends State<MediathekScreen> {
       case 'energie':
         return const Color(0xFFC084FC);
       case 'vorhang':
-        return const Color(0xFFE0C872);
+        return const Color(0xFFFFDE66);
       case 'ursprung':
-        return const Color(0xFF40E8C0);
+        return const Color(0xFF24FFCB);
       default:
         return const Color(0xFFC084FC);
     }

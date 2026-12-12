@@ -16,7 +16,7 @@ class WikiLeaksCard extends StatelessWidget {
   final bool loading;
   const WikiLeaksCard({super.key, required this.items, required this.loading});
 
-  static const _accent = Color(0xFF3B82F6);
+  static const _accent = Color(0xFF1970FF);
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +25,7 @@ class WikiLeaksCard extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.lock_open, color: Color(0xFF3B82F6), size: 18),
+          const Icon(Icons.lock_open, color: Color(0xFF1970FF), size: 18),
           const SizedBox(width: 8),
           const Text('WikiLeaks-Archiv',
               style: TextStyle(
@@ -92,7 +92,7 @@ class WikiLeaksCard extends StatelessWidget {
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              const Icon(Icons.shield, color: Color(0xFF3B82F6), size: 15),
+              const Icon(Icons.shield, color: Color(0xFF1970FF), size: 15),
               const SizedBox(width: 8),
               Expanded(
                   child: Text(d.title,

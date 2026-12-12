@@ -28,8 +28,8 @@ import '../../../widgets/wb_empty_text.dart';
 //   Tab 2: Lexikon   (Types, Authorities, Centers, 64 Gates)
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kPrimary = Color(0xFFA855F7); // Türkis
-const _kSecondary = Color(0xFFC79AFF); // Lila
+const _kPrimary = Color(0xFF9E38FF); // Türkis
+const _kSecondary = Color(0xFFBB85FF); // Lila
 // Legacy alias:
 const _kTeal = _kPrimary;
 const _kDarkBg = Color(0xFF070608);
@@ -482,7 +482,7 @@ class _NewHdTabState extends State<_NewHdTab> {
           RechenwegBox(
             tool: 'Human Design',
             ueberlieferung: 'human_design',
-            accent: const Color(0xFFC79AFF),
+            accent: const Color(0xFFBB85FF),
             schritte: [
               RechenSchritt('Typ', _result!.type,
                   rechnung: 'Zwei Zeitpunkte werden berechnet: deine Geburt '
@@ -1563,7 +1563,7 @@ class _HdCoachingTab extends StatelessWidget {
             decoration: WBBoxDecoration(
               world: WBWorld.energie,
               gradient: const LinearGradient(
-                colors: [Color(0xFF0288D1), Color(0xFF26C6DA)],
+                colors: [Color(0xFF0288D1), Color(0xFF1EDCF4)],
               ),
               borderRadius: BorderRadius.circular(14),
             ),
@@ -1586,8 +1586,8 @@ class _HdCoachingTab extends StatelessWidget {
           backgroundColor: const Color(0xFF1E1922).withValues(alpha: 0.6),
           collapsedBackgroundColor:
               const Color(0xFF1E1922).withValues(alpha: 0.4),
-          iconColor: const Color(0xFF26C6DA),
-          collapsedIconColor: const Color(0xFF26C6DA),
+          iconColor: const Color(0xFF1EDCF4),
+          collapsedIconColor: const Color(0xFF1EDCF4),
           leading: WBEmojiIcon(t.emoji, size: 28),
           title: Text(
             t.typ,
@@ -1599,7 +1599,7 @@ class _HdCoachingTab extends StatelessWidget {
           ),
           subtitle: Text(
             t.strategie,
-            style: const TextStyle(color: Color(0xFF26C6DA), fontSize: 14),
+            style: const TextStyle(color: Color(0xFF1EDCF4), fontSize: 14),
           ),
           children: [
             const SizedBox(height: 4),
@@ -1628,13 +1628,13 @@ class _HdCoachingTab extends StatelessWidget {
                       margin: const EdgeInsets.only(top: 1, right: 8),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: const Color(0xFF26C6DA).withValues(alpha: 0.2),
-                        border: Border.all(color: const Color(0xFF26C6DA)),
+                        color: const Color(0xFF1EDCF4).withValues(alpha: 0.2),
+                        border: Border.all(color: const Color(0xFF1EDCF4)),
                       ),
                       child: Text(
                         '${j + 1}',
                         style: const TextStyle(
-                          color: Color(0xFF26C6DA),
+                          color: Color(0xFF1EDCF4),
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
                         ),

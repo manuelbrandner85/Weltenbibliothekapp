@@ -87,7 +87,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             'Lebenszahl',
             lifePath,
             'Dein Weg, aus deinem Geburtsdatum',
-            const Color(0xFFA855F7),
+            const Color(0xFF9E38FF),
             Icons.my_location,
             sections: [
               ...lifePathSections(lifePath),
@@ -106,7 +106,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             'Seelenzahl',
             soul,
             'Was du dir wünschst, aus den Vokalen deines Namens',
-            const Color(0xFFA855F7),
+            const Color(0xFF9E38FF),
             Icons.favorite,
             sections: [
               ...soulSections(soul),
@@ -130,7 +130,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             'Ausdruckszahl',
             expression,
             'Was du gut kannst, aus allen Buchstaben',
-            const Color(0xFFA855F7),
+            const Color(0xFF9E38FF),
             Icons.stars,
             sections: [
               ...expressionSections(expression),
@@ -154,7 +154,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             'Persönlichkeitszahl',
             personality,
             'Wie du auf andere wirkst, aus den Konsonanten',
-            const Color(0xFF7B1FA2),
+            const Color(0xFF871AB5),
             Icons.person,
             sections: [
               ...personalitySections(personality),
@@ -191,7 +191,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             RechenwegBox(
               tool: 'Numerologie',
               ueberlieferung: 'numerologie',
-              accent: const Color(0xFFC79AFF),
+              accent: const Color(0xFFBB85FF),
               schritte: [
                 RechenSchritt('Lebenszahl', '$lifePath',
                     rechnung: lebenszahlWeg(_profile!.birthDate)),
@@ -221,7 +221,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             _chaldeanMode
                 ? NumerologyEngine.chaldeanSystemInfo
                 : NumerologyEngine.pythagoreanSystemInfo,
-            const Color(0xFFC79AFF),
+            const Color(0xFFBB85FF),
             title: 'Woher kommt diese Rechenart?',
           ),
           // Vergleichskarte: Geburtsname vs. aktueller Name (Verbesserung 2)
@@ -256,12 +256,12 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
           end: Alignment.bottomRight,
           colors: [
             const Color(0xFF7C4DFF).withValues(alpha: 0.22),
-            const Color(0xFFA855F7).withValues(alpha: 0.08),
+            const Color(0xFF9E38FF).withValues(alpha: 0.08),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-            color: const Color(0xFFC79AFF).withValues(alpha: 0.45), width: 1.2),
+            color: const Color(0xFFBB85FF).withValues(alpha: 0.45), width: 1.2),
         boxShadow: [
           BoxShadow(
             color: const Color(0xFF7C4DFF).withValues(alpha: 0.18),
@@ -278,7 +278,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
               gradient: LinearGradient(
-                colors: [Color(0xFFA855F7), Color(0xFFC79AFF)],
+                colors: [Color(0xFF9E38FF), Color(0xFFBB85FF)],
               ),
             ),
             alignment: Alignment.center,
@@ -323,7 +323,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               color: const Color(0xFF7C4DFF).withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
-                  color: const Color(0xFFC79AFF).withValues(alpha: 0.6)),
+                  color: const Color(0xFFBB85FF).withValues(alpha: 0.6)),
             ),
             child: Text(
               _chaldeanMode ? 'Chaldäisch' : 'Pythagoreisch',
@@ -427,7 +427,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-                color: const Color(0xFFC9A84C).withValues(alpha: 0.4)),
+                color: const Color(0xFFEBBE3A).withValues(alpha: 0.4)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -435,11 +435,11 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               const Row(
                 children: [
                   Icon(Icons.compare_arrows_rounded,
-                      color: Color(0xFFC9A84C), size: 20),
+                      color: Color(0xFFEBBE3A), size: 20),
                   SizedBox(width: 8),
                   Text('Geburtsname und heutiger Name',
                       style: TextStyle(
-                          color: Color(0xFFC9A84C),
+                          color: Color(0xFFEBBE3A),
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.5)),
@@ -471,12 +471,12 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: WBBoxDecoration(
                   world: WBWorld.energie,
-                  color: const Color(0xFFC9A84C).withValues(alpha: 0.18),
+                  color: const Color(0xFFEBBE3A).withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text('Unterschied: $shift',
                     style: const TextStyle(
-                        color: Color(0xFFC9A84C),
+                        color: Color(0xFFEBBE3A),
                         fontSize: 14,
                         fontWeight: FontWeight.w800)),
               ),
@@ -526,7 +526,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             'Persönliches Jahr ${DateTime.now().year}',
             _personalYear ?? 0,
             'Das Thema des ganzen Jahres',
-            const Color(0xFFA855F7),
+            const Color(0xFF9E38FF),
             Icons.calendar_today,
             sections: yearSections(_personalYear ?? 0),
           ),
@@ -535,7 +535,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             'Persönlicher Monat',
             _personalMonth ?? 0,
             'Das passt in den nächsten Wochen',
-            const Color(0xFFA855F7),
+            const Color(0xFF9E38FF),
             Icons.event,
             sections: [
               ('Thema', '${month.$1}.'),
@@ -547,7 +547,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             'Persönlicher Tag',
             day,
             'Nur für heute',
-            const Color(0xFFC79AFF),
+            const Color(0xFFBB85FF),
             Icons.today,
             sections: [
               if (day >= 1 && day <= 9) ('Heute', spiritDayTexts[day - 1]),
@@ -559,7 +559,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               RechenwegBox(
                 tool: 'Numerologie',
                 ueberlieferung: 'numerologie',
-                accent: const Color(0xFFC79AFF),
+                accent: const Color(0xFFBB85FF),
                 schritte: [
                   RechenSchritt('Persönliches Jahr', '${_personalYear ?? 0}'),
                   RechenSchritt('Persönlicher Tag', '$day',
@@ -656,7 +656,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             title: 'Kabbala · ${kab['sephira']}',
             subtitle: kab['sephiraName'] as String,
             body: kab['description'] as String,
-            accent: const Color(0xFFC9A84C),
+            accent: const Color(0xFFEBBE3A),
           ),
           const SizedBox(height: 12),
           _kosmosCard(
@@ -674,7 +674,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             title: 'Tarot · ${tarot['card']}',
             subtitle: 'Große Arkana',
             body: tarot['description'] as String,
-            accent: const Color(0xFFC79AFF),
+            accent: const Color(0xFFBB85FF),
           ),
           const SizedBox(height: 12),
           _kosmosCard(
@@ -934,7 +934,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
                           color:
-                              const Color(0xFFC79AFF).withValues(alpha: 0.35)),
+                              const Color(0xFFBB85FF).withValues(alpha: 0.35)),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -952,7 +952,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                             const SizedBox(width: 6),
                             _miniNumber(
                               b['bridge'] as int,
-                              const Color(0xFFC9A84C),
+                              const Color(0xFFEBBE3A),
                               outline: true,
                             ),
                             const SizedBox(width: 6),

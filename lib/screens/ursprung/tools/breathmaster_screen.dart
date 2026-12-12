@@ -19,7 +19,7 @@ class BreathmasterScreen extends StatefulWidget {
 
 class _BreathmasterScreenState extends State<BreathmasterScreen>
     with SingleTickerProviderStateMixin {
-  static const _cyan = Color(0xFF00D4AA);
+  static const _cyan = Color(0xFF00E9BB);
   static const _bgDeep = Color(0xFF090705);
 
   final List<_BreathPattern> _patterns = const [
@@ -27,13 +27,13 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
       'Resonant Tuning',
       'CIA-Standard · 5s/5s',
       [_BreathStep('Einatmen', 5), _BreathStep('Ausatmen', 5)],
-      Color(0xFF00D4AA),
+      Color(0xFF00E9BB),
     ),
     _BreathPattern(
       'Coherent Breathing',
       '6s ein / 6s aus',
       [_BreathStep('Einatmen', 6), _BreathStep('Ausatmen', 6)],
-      Color(0xFF00BCD4),
+      Color(0xFF00D3ED),
     ),
     _BreathPattern(
       'Energy Gathering',

@@ -45,7 +45,7 @@ class VorhangLessonScreen extends StatefulWidget {
 }
 
 class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
-  static const _gold = Color(0xFFE0C872);
+  static const _gold = Color(0xFFFFDE66);
   static const _bgBlack = Color(0xFF000000);
   static const _surface = Color(0xFF0F0809);
 
@@ -1493,7 +1493,7 @@ class _LessonNotesTab extends StatefulWidget {
 }
 
 class _LessonNotesTabState extends State<_LessonNotesTab> {
-  static const _gold = Color(0xFFE0C872);
+  static const _gold = Color(0xFFFFDE66);
   final _ctrl = TextEditingController();
   bool _loading = true;
   bool _saving = false;

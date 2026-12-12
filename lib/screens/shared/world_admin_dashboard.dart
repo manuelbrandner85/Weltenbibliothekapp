@@ -107,8 +107,8 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
   // widget.world bleibt nur als Cache-Key fuer adminStateProvider erhalten
   // (damit Rolle/Username aus dem bereits geladenen World-Wrapper-State
   // gelesen werden kann -- sonst muesste das Dashboard neu laden).
-  static const Color _primary = Color(0xFF6A1B9A);
-  static const Color _accent = Color(0xFFCE93D8);
+  static const Color _primary = Color(0xFF7316AC);
+  static const Color _accent = Color(0xFFE091EE);
   static const Color _accentBright = Color(0xFFEA80FC);
 
   @override

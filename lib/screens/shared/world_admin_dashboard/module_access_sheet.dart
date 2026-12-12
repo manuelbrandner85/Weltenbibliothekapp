@@ -451,13 +451,13 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: WBBoxDecoration(
-                  color: const Color(0xFF26C6DA).withValues(alpha: 0.15),
+                  color: const Color(0xFF1EDCF4).withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
-                      color: const Color(0xFF26C6DA).withValues(alpha: 0.4)),
+                      color: const Color(0xFF1EDCF4).withValues(alpha: 0.4)),
                 ),
                 child: const Icon(Icons.school_rounded,
-                    color: Color(0xFF26C6DA), size: 18),
+                    color: Color(0xFF1EDCF4), size: 18),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -490,8 +490,8 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
           const SizedBox(height: 12),
           TabBar(
             controller: _tabs,
-            indicatorColor: const Color(0xFF26C6DA),
-            labelColor: const Color(0xFF26C6DA),
+            indicatorColor: const Color(0xFF1EDCF4),
+            labelColor: const Color(0xFF1EDCF4),
             unselectedLabelColor: Colors.white38,
             indicatorSize: TabBarIndicatorSize.tab,
             tabs: [

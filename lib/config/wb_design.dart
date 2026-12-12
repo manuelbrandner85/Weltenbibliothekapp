@@ -52,38 +52,38 @@ class WbDesign {
   // ═══════════════════════════════════════════════════════════════════════
 
   // Energie-Akzente (Lila-Spektrum)
-  static const Color energiePurple = Color(0xFFAB47BC);
+  static const Color energiePurple = Color(0xFFCE31E8);
   static const Color energiePurpleDark = Color(0xFF4A148C);
-  static const Color energiePurpleLight = Color(0xFFCE93D8);
-  static const Color energieTeal = Color(0xFF26C6DA);
+  static const Color energiePurpleLight = Color(0xFFE091EE);
+  static const Color energieTeal = Color(0xFF1EDCF4);
   static const Color energiePink = Color(0xFFEC407A);
   static const Color energieGold = Color(0xFFFFD54F);
   static const Color energieGreen = Color(0xFF66BB6A);
-  static const Color energieIndigo = Color(0xFF7E57C2);
+  static const Color energieIndigo = Color(0xFF895AD9);
 
   // Materie-Akzente (Blau-Spektrum)
-  static const Color materieBlue = Color(0xFF1E88E5);
-  static const Color materieBlueDark = Color(0xFF0D47A1);
-  static const Color materieBlueLight = Color(0xFF64B5F6);
+  static const Color materieBlue = Color(0xFF0086FC);
+  static const Color materieBlueDark = Color(0xFF0549B4);
+  static const Color materieBlueLight = Color(0xFF4AAFFF);
   static const Color materieCyan = Color(0xFF00E5FF);
   static const Color materieRed = Color(0xFFFF1744);
   static const Color materieAmber = Color(0xFFFFB300);
   static const Color materieGreen = Color(0xFF43A047);
-  static const Color materiePurple = Color(0xFF9C27B0);
+  static const Color materiePurple = Color(0xFFAD22C5);
 
   // Vorhang-Akzente (Gold-Spektrum)
-  static const Color vorhangGold = Color(0xFFC9A84C);
+  static const Color vorhangGold = Color(0xFFEBBE3A);
   static const Color vorhangGoldDark = Color(0xFF8B7530);
-  static const Color vorhangGoldLight = Color(0xFFE0C872);
+  static const Color vorhangGoldLight = Color(0xFFFFDE66);
   static const Color vorhangGoldAccent = Color(0xFFFFD700);
   static const Color bgVorhang = Color(0xFF000000);
   static const Color surfaceVorhang = Color(0xFF0D0B00);
   static const Color surfaceVorhangAlt = Color(0xFF151200);
 
   // Ursprung-Akzente (Cyan-Spektrum)
-  static const Color ursprungCyan = Color(0xFF00D4AA);
+  static const Color ursprungCyan = Color(0xFF00E9BB);
   static const Color ursprungCyanDark = Color(0xFF008866);
-  static const Color ursprungCyanLight = Color(0xFF40E8C0);
+  static const Color ursprungCyanLight = Color(0xFF24FFCB);
   static const Color ursprungCyanAccent = Color(0xFF00FFD4);
   static const Color bgUrsprung = Color(0xFF050510);
   static const Color surfaceUrsprung = Color(0xFF080818);
@@ -164,14 +164,14 @@ class WbDesign {
   static LinearGradient heroEnergie() => const LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [Color(0xFF3E0D6B), Color(0xFF6A1B9A), Color(0xFFAB47BC)],
+        colors: [Color(0xFF3E0D6B), Color(0xFF7316AC), Color(0xFFCE31E8)],
       );
 
   /// Hero-Header Gradient für Materie (Tiefblau wie im Home-Tab).
   static LinearGradient heroMaterie() => const LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [Color(0xFF0D47A1), Color(0xFF1565C0), Color(0xFF2979FF)],
+        colors: [Color(0xFF0549B4), Color(0xFF1565C0), Color(0xFF2979FF)],
       );
 
   /// Action-Tile Gradients pro Welt — 4 Variantes (hue-rotiert).
@@ -179,12 +179,12 @@ class WbDesign {
         LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF3E0D6B), Color(0xFF6A1B9A), Color(0xFFAB47BC)],
+          colors: [Color(0xFF3E0D6B), Color(0xFF7316AC), Color(0xFFCE31E8)],
         ),
         LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF004D40), Color(0xFF00796B), Color(0xFF26C6DA)],
+          colors: [Color(0xFF004D40), Color(0xFF00796B), Color(0xFF1EDCF4)],
         ),
         LinearGradient(
           begin: Alignment.topLeft,
@@ -202,7 +202,7 @@ class WbDesign {
         LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF0D47A1), Color(0xFF1565C0), Color(0xFF2979FF)],
+          colors: [Color(0xFF0549B4), Color(0xFF1565C0), Color(0xFF2979FF)],
         ),
         LinearGradient(
           begin: Alignment.topLeft,
@@ -225,14 +225,14 @@ class WbDesign {
   static LinearGradient heroVorhang() => const LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [Color(0xFF1A1500), Color(0xFF8B7530), Color(0xFFC9A84C)],
+        colors: [Color(0xFF1A1500), Color(0xFF8B7530), Color(0xFFEBBE3A)],
       );
 
   /// Hero-Header Gradient für Ursprung (Cyan-Aura).
   static LinearGradient heroUrsprung() => const LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [Color(0xFF002B22), Color(0xFF008866), Color(0xFF00D4AA)],
+        colors: [Color(0xFF002B22), Color(0xFF008866), Color(0xFF00E9BB)],
       );
 
   /// Action-Tile Gradients für Vorhang (Gold-Varianten).
@@ -240,7 +240,7 @@ class WbDesign {
         LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF1A1500), Color(0xFF8B7530), Color(0xFFC9A84C)],
+          colors: [Color(0xFF1A1500), Color(0xFF8B7530), Color(0xFFEBBE3A)],
         ),
         LinearGradient(
           begin: Alignment.topLeft,
@@ -250,7 +250,7 @@ class WbDesign {
         LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF1A0D00), Color(0xFF6B4E00), Color(0xFFE0C872)],
+          colors: [Color(0xFF1A0D00), Color(0xFF6B4E00), Color(0xFFFFDE66)],
         ),
         LinearGradient(
           begin: Alignment.topLeft,
@@ -264,7 +264,7 @@ class WbDesign {
         LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF002B22), Color(0xFF008866), Color(0xFF00D4AA)],
+          colors: [Color(0xFF002B22), Color(0xFF008866), Color(0xFF00E9BB)],
         ),
         LinearGradient(
           begin: Alignment.topLeft,
@@ -279,7 +279,7 @@ class WbDesign {
         LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF0D1A2B), Color(0xFF1A5566), Color(0xFF40E8C0)],
+          colors: [Color(0xFF0D1A2B), Color(0xFF1A5566), Color(0xFF24FFCB)],
         ),
       ];
 

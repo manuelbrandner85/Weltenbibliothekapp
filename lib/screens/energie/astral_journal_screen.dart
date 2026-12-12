@@ -135,7 +135,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
         'Hände geistig ausstrecken',
         'Langsam am Seil hinaufklettern'
       ],
-      color: Color(0xFFA855F7),
+      color: Color(0xFF9E38FF),
     ),
     _AstralTechnique(
       name: 'Silva-Methode',
@@ -150,7 +150,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
         'Bewusstsein ausdehnen',
         'Führe die AP-Intention ein'
       ],
-      color: Color(0xFF3F51B5),
+      color: Color(0xFF3F54CB),
     ),
     _AstralTechnique(
       name: 'Hypnagogischer Trance',
@@ -694,7 +694,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
                                 ? Icons.star_rounded
                                 : Icons.star_outline_rounded,
                             color: filled
-                                ? const Color(0xFFC79AFF)
+                                ? const Color(0xFFBB85FF)
                                 : Colors.white30,
                             size: 22,
                           ),
@@ -1148,7 +1148,7 @@ class _AstralEntryCard extends StatelessWidget {
                                 ? Icons.star_rounded
                                 : Icons.star_outline_rounded,
                             color: i < entry.quality
-                                ? const Color(0xFFC79AFF)
+                                ? const Color(0xFFBB85FF)
                                 : Colors.white24,
                             size: 16,
                           )),

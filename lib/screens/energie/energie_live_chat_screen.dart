@@ -640,7 +640,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                       decoration: WBBoxDecoration(
                         world: WBWorld.energie,
                         gradient: const LinearGradient(
-                          colors: [Color(0xFF9B51E0), Color(0xFF6A5ACD)],
+                          colors: [Color(0xFFA951FB), Color(0xFF6A5ACD)],
                         ),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
@@ -758,7 +758,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
           IconButton(
             icon: Icon(
               _showSearch ? Icons.close : Icons.search,
-              color: _showSearch ? const Color(0xFF9B51E0) : Colors.white,
+              color: _showSearch ? const Color(0xFFA951FB) : Colors.white,
             ),
             onPressed: _toggleSearch,
             tooltip: 'Suchen',
@@ -793,14 +793,14 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                       // ✨ Batch-1: Status-Banner (Offline / Reconnecting / Pending-Queue)
                       ChatStatusBanner(
                         reconnecting: _reconnecting,
-                        worldColor: const Color(0xFF9B51E0),
+                        worldColor: const Color(0xFFA951FB),
                       ),
                       if (!hideHeaders)
                         const LiveCard(
-                            world: 'energie', accent: Color(0xFF9B51E0)),
+                            world: 'energie', accent: Color(0xFFA951FB)),
                       if (!hideHeaders)
                         const LiveRueckblickLink(
-                            world: 'energie', accent: Color(0xFF9B51E0)),
+                            world: 'energie', accent: Color(0xFFA951FB)),
                       // 🚩 v5.44.2 Phase 2 (Beta): neuer PinsPollsHeader hinter Flag.
                       // Default OFF -> kein Effekt. Toggle via SharedPreferences-Key
                       // feature_flag_newPinsHeader_v1=true wenn beta-fertig.
@@ -815,7 +815,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                         // 📌 Legacy Sticky-Banner für angepinnte Nachrichten (E2)
                         PinnedBannerV2(
                           roomId: _fullRoomId,
-                          accent: const Color(0xFF9B51E0),
+                          accent: const Color(0xFFA951FB),
                         ),
                       // 🔍 SEARCH MODE
                       if (_showSearch)
@@ -842,7 +842,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                               _scrollToBottom();
                             },
                             worldColor:
-                                const Color(0xFF9B51E0), // ENERGIE Purple
+                                const Color(0xFFA951FB), // ENERGIE Purple
                           ),
 
                           // ✅ REMOVED: VoiceChatBanner (redundant - use VoiceParticipantHeaderBar instead)
@@ -992,7 +992,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                                             CircularProgressIndicator(
                                                           strokeWidth: 2,
                                                           color:
-                                                              Color(0xFF9B51E0),
+                                                              Color(0xFFA951FB),
                                                         ),
                                                       ),
                                                     ),
@@ -1004,7 +1004,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                                     'separator') {
                                                   return _buildDateSeparator(
                                                       item['date'] as DateTime,
-                                                      const Color(0xFF9B51E0));
+                                                      const Color(0xFFA951FB));
                                                 }
                                                 if (item['type'] ==
                                                     'unread_separator') {
@@ -1015,7 +1015,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                                       const Expanded(
                                                           child: Divider(
                                                               color: Color(
-                                                                  0xFF9B51E0),
+                                                                  0xFFA951FB),
                                                               thickness: 0.5)),
                                                       const SizedBox(width: 8),
                                                       Container(
@@ -1029,7 +1029,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                                           world:
                                                               WBWorld.energie,
                                                           color: const Color(
-                                                                  0xFF9B51E0)
+                                                                  0xFFA951FB)
                                                               .withValues(
                                                                   alpha: 0.15),
                                                           borderRadius:
@@ -1037,14 +1037,14 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                                                   .circular(20),
                                                           border: Border.all(
                                                               color: const Color(
-                                                                  0xFF9B51E0),
+                                                                  0xFFA951FB),
                                                               width: 0.5),
                                                         ),
                                                         child: const Text(
                                                             'Neue Nachrichten',
                                                             style: TextStyle(
                                                                 color: Color(
-                                                                    0xFF9B51E0),
+                                                                    0xFFA951FB),
                                                                 fontSize: 14,
                                                                 fontWeight:
                                                                     FontWeight
@@ -1054,7 +1054,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                                       const Expanded(
                                                           child: Divider(
                                                               color: Color(
-                                                                  0xFF9B51E0),
+                                                                  0xFFA951FB),
                                                               thickness: 0.5)),
                                                     ]),
                                                   );
@@ -1096,7 +1096,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                       currentUserId: _userId,
                                       currentUsername: _username,
                                       worldColor: const Color(
-                                          0xFF9B51E0), // ENERGIE Purple
+                                          0xFFA951FB), // ENERGIE Purple
                                       onVote: (pollId, optionIndex) async {
                                         await _api.voteOnPoll(
                                           pollId: pollId,
@@ -1162,7 +1162,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                             strokeWidth: 2,
                                             valueColor:
                                                 AlwaysStoppedAnimation<Color>(
-                                                    Color(0xFF9B51E0)),
+                                                    Color(0xFFA951FB)),
                                           ),
                                         ),
                                         const SizedBox(width: 8),
@@ -1182,7 +1182,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                               // ✨ MOOD PICKER
                               if (_showMoodPicker) _buildMoodPickerRow(),
                               // Feature #17: Smart replies
-                              _buildSmartRepliesRow(const Color(0xFF9B51E0)),
+                              _buildSmartRepliesRow(const Color(0xFFA951FB)),
                               // 🆕 REPLY PREVIEW
                               _buildReplyPreview(),
                               // 🆕 MENTION AUTOCOMPLETE
@@ -1190,7 +1190,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                 MentionAutoComplete(
                                   suggestions: _mentionSuggestions,
                                   onSelectUser: _selectMention,
-                                  accentColor: const Color(0xFF9B51E0),
+                                  accentColor: const Color(0xFFA951FB),
                                 ),
 
                               // 🎤 Voice message on its way: progress or "Nochmal senden".
@@ -1227,7 +1227,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                     // ➕ ATTACH-BUTTON (Bild / Mood / Avatar hinter "+"-Menü)
                                     IconButton(
                                       icon: const Icon(Icons.add_circle_outline,
-                                          color: Color(0xFF9B51E0), size: 28),
+                                          color: Color(0xFFA951FB), size: 28),
                                       onPressed: _showAttachmentSheet,
                                       tooltip: 'Anhänge & Profil',
                                       padding: EdgeInsets.zero,
@@ -1237,7 +1237,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
 
                                     IconButton(
                                       icon: const Icon(Icons.build,
-                                          color: Color(0xFF9B51E0), size: 22),
+                                          color: Color(0xFFA951FB), size: 22),
                                       onPressed: _useTool,
                                       tooltip: 'Werkzeuge',
                                       padding: EdgeInsets.zero,
@@ -1308,7 +1308,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                         gradient: LinearGradient(
                                           colors: _hasText
                                               ? [
-                                                  const Color(0xFF9B51E0),
+                                                  const Color(0xFFA951FB),
                                                   const Color(0xFF6A5ACD)
                                                 ]
                                               : [
@@ -1398,7 +1398,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
       currentUserId: _userId,
       currentUsername: _username,
       isMyMessage: isMyMessage,
-      worldColor: const Color(0xFF9B51E0), // ENERGIE Purple
+      worldColor: const Color(0xFFA951FB), // ENERGIE Purple
       onReply: () {
         // ✅ Reply: Set reply context and focus input
         _replyToMessage(msg);
@@ -1527,12 +1527,12 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                     child: CircleAvatar(
                       radius: 14,
                       backgroundColor:
-                          const Color(0xFF9B51E0).withValues(alpha: 0.25),
+                          const Color(0xFFA951FB).withValues(alpha: 0.25),
                       child: Text(
                         users[i].isNotEmpty ? users[i][0].toUpperCase() : '?',
                         style: const TextStyle(
                           fontSize: 14,
-                          color: Color(0xFF9B51E0),
+                          color: Color(0xFFA951FB),
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -1546,7 +1546,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              const BouncingDotsBubble(color: Color(0xFF9B51E0)),
+              const BouncingDotsBubble(color: Color(0xFFA951FB)),
               const SizedBox(height: 3),
               Text(
                 users.length == 1
@@ -1611,7 +1611,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
             // Options
             if (isOwnMessage) ...[
               ListTile(
-                leading: const Icon(Icons.edit, color: Color(0xFF9B51E0)),
+                leading: const Icon(Icons.edit, color: Color(0xFFA951FB)),
                 title: const Text(
                   'Bearbeiten',
                   style: TextStyle(color: Colors.white),
@@ -1634,7 +1634,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
               ),
             ],
             ListTile(
-              leading: const Icon(Icons.reply, color: Color(0xFF9B51E0)),
+              leading: const Icon(Icons.reply, color: Color(0xFFA951FB)),
               title: const Text(
                 'Antworten',
                 style: TextStyle(color: Colors.white),
@@ -1645,7 +1645,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
               },
             ),
             ListTile(
-              leading: const Icon(Icons.fact_check, color: Color(0xFF9B51E0)),
+              leading: const Icon(Icons.fact_check, color: Color(0xFFA951FB)),
               title: const Text('Quellenlage anhängen',
                   style: TextStyle(color: Colors.white)),
               subtitle: const Text(
@@ -1657,7 +1657,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
               },
             ),
             ListTile(
-              leading: const Icon(Icons.add_reaction, color: Color(0xFF9B51E0)),
+              leading: const Icon(Icons.add_reaction, color: Color(0xFFA951FB)),
               title: const Text(
                 'Reaktion hinzufügen',
                 style: TextStyle(color: Colors.white),
@@ -1686,7 +1686,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
 
             // 🔧 ADMIN MODERATION OPTIONS (Secure check via AdminPermissions)
             if (isAdmin) ...[
-              const Divider(color: Color(0xFF9B51E0)),
+              const Divider(color: Color(0xFFA951FB)),
 
               // ADMIN: Delete any message (if has permission)
               if (canDeleteAny && !isOwnMessage)
@@ -1703,9 +1703,9 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
               // ADMIN: Flag Content
               if (!isOwnMessage)
                 ListTile(
-                  leading: const Icon(Icons.flag, color: Color(0xFF9B51E0)),
+                  leading: const Icon(Icons.flag, color: Color(0xFFA951FB)),
                   title: const Text('Inhalt melden',
-                      style: TextStyle(color: Color(0xFF9B51E0))),
+                      style: TextStyle(color: Color(0xFFA951FB))),
                   onTap: () {
                     Navigator.pop(context);
                     _showFlagDialog(msg);
@@ -1716,9 +1716,9 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
               if (canBan && !isOwnMessage)
                 ListTile(
                   leading:
-                      const Icon(Icons.volume_off, color: Color(0xFF9B51E0)),
+                      const Icon(Icons.volume_off, color: Color(0xFFA951FB)),
                   title: Text('User sperren $adminBadge',
-                      style: const TextStyle(color: Color(0xFF9B51E0))),
+                      style: const TextStyle(color: Color(0xFFA951FB))),
                   onTap: () {
                     Navigator.pop(context);
                     _showMuteDialog(msg, canBan);
@@ -1728,9 +1728,9 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
               // ADMIN: Pin/Unpin Message (E2)
               ListTile(
                 leading: const Icon(Icons.push_pin_rounded,
-                    color: Color(0xFF9B51E0)),
+                    color: Color(0xFFA951FB)),
                 title: Text('Nachricht anpinnen $adminBadge',
-                    style: const TextStyle(color: Color(0xFF9B51E0))),
+                    style: const TextStyle(color: Color(0xFFA951FB))),
                 onTap: () async {
                   final messenger = ScaffoldMessenger.of(context);
                   Navigator.pop(context);
@@ -2057,7 +2057,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
             hintStyle: TextStyle(color: Colors.grey[600]),
             border: const WBInsetBorder(),
             focusedBorder: const WBInsetBorder(
-              borderSide: BorderSide(color: Color(0xFF9B51E0), width: 2),
+              borderSide: BorderSide(color: Color(0xFFA951FB), width: 2),
             ),
           ),
         ),
@@ -2069,7 +2069,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF9B51E0)),
+                backgroundColor: const Color(0xFFA951FB)),
             onPressed: () => Navigator.pop(context, controller.text),
             child: const Text('Speichern'),
           ),
@@ -2299,7 +2299,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                             _scheduledTimers.add(t);
                             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                               content: Text('Geplant für ${labels[i]}'),
-                              backgroundColor: const Color(0xFF9B51E0),
+                              backgroundColor: const Color(0xFFA951FB),
                               duration: const Duration(seconds: 2),
                             ));
                           },
@@ -2308,16 +2308,16 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                 horizontal: 16, vertical: 10),
                             decoration: WBBoxDecoration(
                               world: WBWorld.energie,
-                              color: const Color(0xFF9B51E0)
+                              color: const Color(0xFFA951FB)
                                   .withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
-                                  color: const Color(0xFF9B51E0)
+                                  color: const Color(0xFFA951FB)
                                       .withValues(alpha: 0.4)),
                             ),
                             child: Text(labels[i],
                                 style: const TextStyle(
-                                    color: Color(0xFF9B51E0),
+                                    color: Color(0xFFA951FB),
                                     fontWeight: FontWeight.w600)),
                           ),
                         )),
@@ -2427,7 +2427,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                       msg['displayName']?.toString(),
                   avatarUrl: msg['avatar_url']?.toString() ??
                       msg['avatarUrl']?.toString(),
-                  accent: const Color(0xFF9B51E0),
+                  accent: const Color(0xFFA951FB),
                   onMention: (u) {
                     final cur = _messageController.text;
                     final sep = cur.isEmpty || cur.endsWith(' ') ? '' : ' ';
@@ -2440,7 +2440,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                 child: CircleAvatar(
                   radius: 18,
                   backgroundColor:
-                      const Color(0xFF9B51E0).withValues(alpha: 0.2),
+                      const Color(0xFFA951FB).withValues(alpha: 0.2),
                   child: Text(
                     msg['avatar']?.toString() ??
                         msg['avatar_emoji']?.toString() ??
@@ -2468,7 +2468,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                       ? const LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
-                          colors: [Color(0xFFA855F7), Color(0xFF7E22CE)],
+                          colors: [Color(0xFF9E38FF), Color(0xFF7E22CE)],
                         )
                       : null,
                   color: isOwn ? null : const Color(0xCC1A1A24),
@@ -2493,7 +2493,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                     ),
                     if (isOwn)
                       BoxShadow(
-                        color: const Color(0xFFA855F7).withValues(alpha: 0.30),
+                        color: const Color(0xFF9E38FF).withValues(alpha: 0.30),
                         blurRadius: 18,
                         offset: const Offset(0, 6),
                       ),
@@ -2521,7 +2521,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                       _buildInlineReplyQuote(
                         senderName: msg['reply_to_sender_name']?.toString(),
                         content: msg['reply_to_content']?.toString(),
-                        color: const Color(0xFF9B51E0),
+                        color: const Color(0xFFA951FB),
                       ),
 
                     // 🎤 VOICE MESSAGE or 📷 IMAGE or 💬 TEXT
@@ -2544,7 +2544,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                         .replaceAll(')', '') ??
                                     '0') ??
                                 0),
-                        accentColor: const Color(0xFF9B51E0),
+                        accentColor: const Color(0xFFA951FB),
                       )
                     else if (() {
                       final t =
@@ -2563,7 +2563,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                             imageUrl: url,
                             heroTag:
                                 'chat-img-${msg['id'] ?? msg['timestamp']}',
-                            accentColor: const Color(0xFF9B51E0),
+                            accentColor: const Color(0xFFA951FB),
                           ),
                           child: Hero(
                             tag: 'chat-img-${msg['id'] ?? msg['timestamp']}',
@@ -2588,7 +2588,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                       })
                     else
                       // Regular Text Message (Markdown-Light + klickbare Links)
-                      chatToolCard(msg, 'energie', const Color(0xFF9B51E0)) ??
+                      chatToolCard(msg, 'energie', const Color(0xFFA951FB)) ??
                           ChatMarkdownText(
                             msg['message']?.toString() ?? '',
                             style: const TextStyle(
@@ -2678,7 +2678,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
       builder: (context) => WBAlertDialog(
         backgroundColor: const Color(0xFF1E1922),
         title: const Text('Inhalt melden',
-            style: TextStyle(color: Color(0xFF9B51E0))),
+            style: TextStyle(color: Color(0xFFA951FB))),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -2733,7 +2733,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
               }
             },
             style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF9B51E0)),
+                backgroundColor: const Color(0xFFA951FB)),
             child: const Text('Melden'),
           ),
         ],
@@ -2813,7 +2813,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
         builder: (context, setState) => WBAlertDialog(
           backgroundColor: const Color(0xFF1E1922),
           title: const Text('User sperren',
-              style: TextStyle(color: Color(0xFF9B51E0))),
+              style: TextStyle(color: Color(0xFFA951FB))),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2841,7 +2841,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                           setState(() => muteType = value);
                         }
                       },
-                      activeColor: const Color(0xFF9B51E0),
+                      activeColor: const Color(0xFFA951FB),
                     ),
                   ),
                   if (isRootAdmin)
@@ -2917,7 +2917,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
               style: ElevatedButton.styleFrom(
                 backgroundColor: muteType == 'permanent'
                     ? Colors.red
-                    : const Color(0xFF9B51E0),
+                    : const Color(0xFFA951FB),
               ),
               child: const Text('Sperren'),
             ),

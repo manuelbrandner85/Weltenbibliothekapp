@@ -94,7 +94,7 @@ class BelegStaerke extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const gold = Color(0xFFE0C872);
+    const gold = Color(0xFFFFDE66);
     final word = text(info.stufe);
     final filled = balken(info.stufe);
     return Semantics(

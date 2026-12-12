@@ -263,7 +263,7 @@ class _ActivityTile extends StatelessWidget {
   // dart2js stolpert über const Map<String, Record> → final Map mit
   // expliziten Tupel-Klassen umgangen.
   static final Map<String, (IconData, Color)> _icons = {
-    'edit_message': (Icons.edit_rounded, const Color(0xFF1E88E5)),
+    'edit_message': (Icons.edit_rounded, const Color(0xFF0086FC)),
     'delete_message': (Icons.delete_rounded, const Color(0xFFE53935)),
     'promote': (Icons.arrow_upward_rounded, const Color(0xFF43A047)),
     'demote': (Icons.arrow_downward_rounded, const Color(0xFFFB8C00)),
@@ -482,7 +482,7 @@ class _UserTile extends StatelessWidget {
               if (user.isShadowBanned)
                 const _MiniPill(
                   label: '👻 Shadow',
-                  color: Color(0xFF9C27B0),
+                  color: Color(0xFFAD22C5),
                   tooltip:
                       'Shadow-gesperrt: Nutzer sieht eigene Posts, andere nicht',
                 ),
@@ -623,7 +623,7 @@ class _UserTile extends StatelessWidget {
                         const Color(0xFF9575CD), onNotes!),
                   if (onModuleAccess != null && AppRoles.canBanUsers(actorRole))
                     _ActionBtn(Icons.school_rounded, 'Module',
-                        const Color(0xFF26C6DA), onModuleAccess!),
+                        const Color(0xFF1EDCF4), onModuleAccess!),
                   if (onGrantXp != null)
                     _ActionBtn(Icons.auto_awesome_rounded, 'XP vergeben',
                         const Color(0xFFFFC107), onGrantXp!),
@@ -635,7 +635,7 @@ class _UserTile extends StatelessWidget {
                     _ActionBtn(
                       Icons.visibility_off_rounded,
                       user.isShadowBanned ? 'Shadow auf' : 'Shadow-Ban',
-                      const Color(0xFF9C27B0),
+                      const Color(0xFFAD22C5),
                       onShadowBan!,
                     ),
                   // v123: Temp-Mute (admin+)
@@ -1460,10 +1460,10 @@ class _ActivityHeatmapBlockState extends State<_ActivityHeatmapBlock> {
   bool _loading = true;
 
   static const _worldColors = {
-    'materie': Color(0xFF3B82F6),
-    'energie': Color(0xFFA855F7),
-    'vorhang': Color(0xFFC9A84C),
-    'ursprung': Color(0xFF00D4AA),
+    'materie': Color(0xFF1970FF),
+    'energie': Color(0xFF9E38FF),
+    'vorhang': Color(0xFFEBBE3A),
+    'ursprung': Color(0xFF00E9BB),
   };
 
   @override

@@ -94,7 +94,7 @@ class _EverydayNumerologyScreenState extends State<EverydayNumerologyScreen> {
       RechenwegBox(
         tool: 'Alltags-Numerologie',
         ueberlieferung: 'alltagszahlen',
-        accent: const Color(0xFFC79AFF),
+        accent: const Color(0xFFBB85FF),
         schritte: [RechenSchritt(thing.label, '$number', rechnung: rechnung)],
       ),
       SpiritForYou(meaning: texts.$1, today: texts.$2),
@@ -137,7 +137,7 @@ class _EverydayNumerologyScreenState extends State<EverydayNumerologyScreen> {
       ),
       body: CalcAnimatedBg(
         primaryColor: const Color(0xFF7C4DFF),
-        secondaryColor: const Color(0xFFC79AFF),
+        secondaryColor: const Color(0xFFBB85FF),
         child: Stack(
           children: [
             const IgnorePointer(

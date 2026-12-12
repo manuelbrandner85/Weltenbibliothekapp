@@ -17,10 +17,10 @@ import '../../../utils/osint_result_share.dart';
 
 const _kBg = Color(0xFF050606);
 const _kSurface = Color(0xFF0D0D0F);
-const _kAccent = Color(0xFF3B82F6);
+const _kAccent = Color(0xFF1970FF);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
-const _kBorder = Color(0x333B82F6);
+const _kBorder = Color(0x331970FF);
 
 class PhoneOsintTool extends StatefulWidget {
   const PhoneOsintTool({super.key, this.query});
@@ -131,7 +131,7 @@ class _PhoneOsintToolState extends State<PhoneOsintTool> {
         world: WBWorld.materie,
         titleWidget: Row(children: [
           Icon(Icons.phone_in_talk_rounded,
-              color: const Color(0xFF3B82F6), size: 22),
+              color: const Color(0xFF1970FF), size: 22),
           const SizedBox(width: 8),
           const Text('Telefon-OSINT',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
@@ -222,11 +222,11 @@ class _PhoneOsintToolState extends State<PhoneOsintTool> {
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 const Icon(Icons.flag_rounded,
-                    color: Color(0xFF3B82F6), size: 16),
+                    color: Color(0xFF1970FF), size: 16),
                 const SizedBox(width: 6),
                 const Text('Nummer-Informationen',
                     style: TextStyle(
-                        color: const Color(0xFF3B82F6),
+                        color: const Color(0xFF1970FF),
                         fontWeight: FontWeight.bold,
                         fontSize: 14)),
               ]),

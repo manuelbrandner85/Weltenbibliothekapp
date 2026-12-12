@@ -50,7 +50,7 @@ class WbSegmentedTabs extends StatelessWidget {
     required this.selectedIndex,
     required this.onChanged,
     this.style = WbTabsStyle.pills,
-    this.accent = const Color(0xFFAB47BC),
+    this.accent = const Color(0xFFCE31E8),
     this.padding = EdgeInsets.zero,
   });
 

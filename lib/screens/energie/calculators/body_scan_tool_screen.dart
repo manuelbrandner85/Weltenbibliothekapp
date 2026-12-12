@@ -19,8 +19,8 @@ import '../../../widgets/wb_empty_text.dart';
 //   Tab 2: Info    (statisches Chakra-Lexikon)
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kPink = Color(0xFFA855F7);
-const _kLila = Color(0xFFA855F7);
+const _kPink = Color(0xFF9E38FF);
+const _kLila = Color(0xFF9E38FF);
 const _kDarkBg = Color(0xFF070608);
 // Glassmorphism card/border values (used inline as withValues)
 const _kCardBgBase = Color(0xFF1E1922);

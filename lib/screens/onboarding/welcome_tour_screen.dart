@@ -7,7 +7,7 @@ import '../../data/intro_content.dart';
 import '../../widgets/wb/wb_remote_picture.dart';
 import 'whats_new_screen.dart';
 
-const _gold = Color(0xFFC9A84C);
+const _gold = Color(0xFFEBBE3A);
 const welcomeSeenKey = 'welcome_tour_v1';
 
 /// Keys the older intros left behind: whoever has one is not new.

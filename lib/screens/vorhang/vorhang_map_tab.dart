@@ -35,7 +35,7 @@ const _centers = allVorhangCenters;
 
 class _VorhangMapTabState extends State<VorhangMapTab>
     with TickerProviderStateMixin {
-  static const _gold = Color(0xFFE0C872);
+  static const _gold = Color(0xFFFFDE66);
   static const _bg = Color(0xFF000000);
   static const _surface = Color(0xFF0F0809);
 
@@ -75,7 +75,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
       case 'intel':
         return const Color(0xFF78909C);
       case 'secret':
-        return const Color(0xFF7E57C2);
+        return const Color(0xFF895AD9);
       case 'media':
         return const Color(0xFFE53935);
       case 'tech':

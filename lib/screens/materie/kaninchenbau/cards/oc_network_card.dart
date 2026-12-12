@@ -18,7 +18,7 @@ class OcNetworkCard extends StatefulWidget {
   final bool loading;
   const OcNetworkCard({super.key, required this.items, required this.loading});
 
-  static const accent = Color(0xFF26A69A);
+  static const accent = Color(0xFF22BAAC);
 
   @override
   State<OcNetworkCard> createState() => _OcNetworkCardState();

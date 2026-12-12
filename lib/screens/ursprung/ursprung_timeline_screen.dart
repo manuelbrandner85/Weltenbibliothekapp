@@ -21,7 +21,7 @@ class UrsprungTimelineScreen extends StatefulWidget {
 }
 
 class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
-  static const _cyan = Color(0xFF00D4AA);
+  static const _cyan = Color(0xFF00E9BB);
   static const _bgDeep = Color(0xFF090705);
   static const _surface = Color(0xFF0E0A08);
 
@@ -321,10 +321,10 @@ class _TimelineDetailSheet extends StatelessWidget {
   static const _surface = Color(0xFF0E0A08);
 
   static const Map<String, Color> _worldColors = {
-    'materie': Color(0xFF3B82F6),
-    'energie': Color(0xFFA855F7),
-    'vorhang': Color(0xFFC9A84C),
-    'ursprung': Color(0xFF00D4AA),
+    'materie': Color(0xFF1970FF),
+    'energie': Color(0xFF9E38FF),
+    'vorhang': Color(0xFFEBBE3A),
+    'ursprung': Color(0xFF00E9BB),
   };
   static const Map<String, String> _worldLabels = {
     'materie': 'Materie',
@@ -446,7 +446,7 @@ class _TimelineDetailSheet extends StatelessWidget {
   }
 
   Widget _crossRef(String worldKey, String text) {
-    final color = _worldColors[worldKey] ?? const Color(0xFF00D4AA);
+    final color = _worldColors[worldKey] ?? const Color(0xFF00E9BB);
     final label = _worldLabels[worldKey] ?? worldKey;
     return Container(
       margin: const EdgeInsets.only(bottom: 10),

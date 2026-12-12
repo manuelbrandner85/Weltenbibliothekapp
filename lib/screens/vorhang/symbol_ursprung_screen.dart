@@ -8,7 +8,7 @@ import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../../widgets/welten/wissen_bausteine.dart';
 
-const _gold = Color(0xFFC9A84C);
+const _gold = Color(0xFFEBBE3A);
 
 /// Symbols to start with; the search takes any other.
 const symbolVorschlaege = [

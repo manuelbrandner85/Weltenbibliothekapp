@@ -15,7 +15,7 @@ import 'timeline_screen.dart';
 class ResearchHubScreen extends StatelessWidget {
   const ResearchHubScreen({super.key});
 
-  static const _accent = Color(0xFF3B82F6);
+  static const _accent = Color(0xFF1970FF);
   static const _bg = Color(0xFF0A0A0A);
   static const _surface = Color(0xFF0D0B0A);
 
@@ -53,7 +53,7 @@ class ResearchHubScreen extends StatelessWidget {
               icon: Icons.timeline,
               title: 'Timeline',
               subtitle: 'Whistleblower & Leaks chronologisch',
-              color: const Color(0xFF3B82F6),
+              color: const Color(0xFF1970FF),
               screen: const ResearchTimelineScreen(),
             ),
             _toolCard(
@@ -61,7 +61,7 @@ class ResearchHubScreen extends StatelessWidget {
               icon: Icons.hub_outlined,
               title: 'Cross-Reference',
               subtitle: '12 Quellen parallel durchsuchen',
-              color: const Color(0xFFAB47BC),
+              color: const Color(0xFFCE31E8),
               screen: const CrossReferenceScreen(),
             ),
             _toolCard(
@@ -93,7 +93,7 @@ class ResearchHubScreen extends StatelessWidget {
               icon: Icons.online_prediction,
               title: 'Event-Predictor',
               subtitle: 'Live + Community + Archiv',
-              color: const Color(0xFF3B82F6),
+              color: const Color(0xFF1970FF),
               routeName: '/event-predictor',
             ),
             _toolCard(
@@ -101,7 +101,7 @@ class ResearchHubScreen extends StatelessWidget {
               icon: Icons.auto_stories_outlined,
               title: 'Forschungs-Archiv',
               subtitle: 'Freie Studien aus OpenAlex',
-              color: const Color(0xFF26A69A),
+              color: const Color(0xFF22BAAC),
               screen: const ResearchArchiveScreen(roomId: 'recherche'),
             ),
             _toolCard(

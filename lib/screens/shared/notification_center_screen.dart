@@ -37,9 +37,9 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
 
   bool get _isEnergie => widget.world == 'energie';
   Color get _accent =>
-      _isEnergie ? const Color(0xFFAB47BC) : const Color(0xFFE53935);
+      _isEnergie ? const Color(0xFFCE31E8) : const Color(0xFFE53935);
   Color get _accentLight =>
-      _isEnergie ? const Color(0xFFCE93D8) : const Color(0xFFEF9A9A);
+      _isEnergie ? const Color(0xFFE091EE) : const Color(0xFFEF9A9A);
   Color get _bg =>
       _isEnergie ? const Color(0xFF080706) : const Color(0xFF090706);
   Color get _card =>

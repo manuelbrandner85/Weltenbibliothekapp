@@ -7,7 +7,7 @@ import '../services/personal_transits.dart';
 import 'wb/wb_box_decoration.dart';
 import 'wb/wb_panel.dart';
 
-const _light = Color(0xFFC79AFF);
+const _light = Color(0xFFBB85FF);
 const _ink = Color(0xFFF3ECE0);
 const _soft = Color(0xFFC9BFB0);
 const _head =

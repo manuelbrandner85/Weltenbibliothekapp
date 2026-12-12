@@ -472,7 +472,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
               color: const Color(0xB30C1022),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: const Color(0xFF3B82F6).withValues(alpha: 0.35),
+                color: const Color(0xFF1970FF).withValues(alpha: 0.35),
                 width: 1,
               ),
               boxShadow: [
@@ -482,7 +482,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                   offset: const Offset(0, 8),
                 ),
                 BoxShadow(
-                  color: const Color(0xFF3B82F6).withValues(alpha: 0.14),
+                  color: const Color(0xFF1970FF).withValues(alpha: 0.14),
                   blurRadius: 32,
                 ),
               ],
@@ -512,7 +512,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                   icon: Icon(
                     _showTimeline ? Icons.timeline : Icons.timeline_outlined,
                     color:
-                        _showTimeline ? const Color(0xFF3B82F6) : Colors.white,
+                        _showTimeline ? const Color(0xFF1970FF) : Colors.white,
                     size: 24,
                   ),
                   onPressed: () =>
@@ -1315,7 +1315,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
       case LocationCategory.alternativeMedia:
         return const Color(0xFFF44336); // Red
       case LocationCategory.research:
-        return const Color(0xFF9C27B0); // Purple
+        return const Color(0xFFAD22C5); // Purple
       case LocationCategory.transparency:
         return const Color(0xFFFFEB3B); // Yellow
       case LocationCategory.assassinations:
@@ -1325,9 +1325,9 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
       case LocationCategory.finance:
         return const Color(0xFF2196F3); // Blue
       case LocationCategory.secretSocieties:
-        return const Color(0xFF673AB7); // Deep Purple
+        return const Color(0xFF6E39CD); // Deep Purple
       case LocationCategory.ufo:
-        return const Color(0xFF00BCD4); // Cyan
+        return const Color(0xFF00D3ED); // Cyan
       case LocationCategory.deepState:
         return const Color(0xFF607D8B); // Blue Grey
       case LocationCategory.surveillance:
@@ -1349,7 +1349,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
       case LocationCategory.art:
         return const Color(0xFFE91E63); // Pink
       case LocationCategory.science:
-        return const Color(0xFF1976D2); // Dark Blue
+        return const Color(0xFF107EEB); // Dark Blue
       case LocationCategory.exploration:
         return const Color(0xFF388E3C); // Dark Green
       case LocationCategory.revolution:
@@ -1359,7 +1359,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
       case LocationCategory.falseFlags:
         return const Color(0xFF37474F); // Dark Grey
       case LocationCategory.propaganda:
-        return const Color(0xFF6A1B9A); // Purple Dark
+        return const Color(0xFF7316AC); // Purple Dark
       case LocationCategory.censorship:
         return const Color(0xFF212121); // Almost Black
       case LocationCategory.epstein:

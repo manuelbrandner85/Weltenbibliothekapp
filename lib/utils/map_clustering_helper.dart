@@ -126,7 +126,7 @@ class MapClusteringHelper {
 
   /// Standard-Farben für verschiedene Marker-Typen
   static const Map<String, Color> typeColors = {
-    'energie': Color(0xFF9C27B0), // Lila
+    'energie': Color(0xFFAD22C5), // Lila
     'materie': Color(0xFF2196F3), // Blau
     'wichtig': Color(0xFFFF5722), // Rot
     'neutral': Color(0xFF9E9E9E), // Grau

@@ -31,7 +31,7 @@ class VoiceAffirmationScreen extends StatefulWidget {
 class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF110E13);
-  static const _accent = Color(0xFFA855F7);
+  static const _accent = Color(0xFF9E38FF);
   static const _kvKey = 'voice_affirmations_v1';
 
   final FlutterSoundRecorder _recorder = FlutterSoundRecorder();

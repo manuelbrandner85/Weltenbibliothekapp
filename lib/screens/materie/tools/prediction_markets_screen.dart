@@ -16,10 +16,10 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 const _kBg = Color(0xFF050606);
 const _kSurface = Color(0xFF0D0D0F);
-const _kAccent = Color(0xFF3B82F6);
+const _kAccent = Color(0xFF1970FF);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
-const _kBorder = Color(0x337E57C2);
+const _kBorder = Color(0x33895AD9);
 
 class _Market {
   const _Market({

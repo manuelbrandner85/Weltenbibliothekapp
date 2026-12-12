@@ -72,7 +72,7 @@ const hermeticLaws = [
     number: 'II',
     name: 'Gesetz der Entsprechung',
     latin: 'Analogia',
-    color: Color(0xFFAB47BC),
+    color: Color(0xFFCE31E8),
     summary: 'Wie oben, so unten; wie innen, so außen.',
     explanation:
         'Im Kleinen zeigen sich oft dieselben Muster wie im Großen. Wer innen unruhig ist, hat es außen oft auch unruhig.',
@@ -101,7 +101,7 @@ const hermeticLaws = [
     number: 'III',
     name: 'Gesetz der Bewegung',
     latin: 'Vibratio',
-    color: Color(0xFF26C6DA),
+    color: Color(0xFF1EDCF4),
     summary: 'Nichts ruht; alles bewegt sich; alles schwingt.',
     explanation:
         'Nichts steht still, auch Stimmungen nicht. Sie kommen, verändern sich und gehen.',
@@ -221,7 +221,7 @@ const hermeticLaws = [
     number: 'VII',
     name: 'Gesetz von Tun und Empfangen',
     latin: 'Genus',
-    color: Color(0xFF7E57C2),
+    color: Color(0xFF895AD9),
     summary:
         'Geschlecht ist in allem; alles hat sein maskulines und feminines Prinzip.',
     explanation:

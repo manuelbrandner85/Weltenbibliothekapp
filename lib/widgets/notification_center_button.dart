@@ -19,7 +19,7 @@ class NotificationCenterButton extends StatefulWidget {
   final Color accent;
 
   const NotificationCenterButton(
-      {super.key, this.accent = const Color(0xFFC9A84C)});
+      {super.key, this.accent = const Color(0xFFEBBE3A)});
 
   @override
   State<NotificationCenterButton> createState() =>

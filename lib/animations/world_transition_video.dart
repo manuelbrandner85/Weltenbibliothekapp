@@ -91,38 +91,38 @@ class _WorldTransitionVideoState extends State<WorldTransitionVideo>
     switch (_effectiveTargetWorld) {
       case 'materie':
         return const _WorldColors(
-          primary: Color(0xFF3B82F6),
-          secondary: Color(0xFF7DA7FF),
+          primary: Color(0xFF1970FF),
+          secondary: Color(0xFF6395FF),
           deep: Color(0xFF040D1F),
-          glow: Color(0xFF0D47A1),
+          glow: Color(0xFF0549B4),
         );
       case 'energie':
         return const _WorldColors(
-          primary: Color(0xFFA855F7),
-          secondary: Color(0xFFC79AFF),
+          primary: Color(0xFF9E38FF),
+          secondary: Color(0xFFBB85FF),
           deep: Color(0xFF0C0318),
           glow: Color(0xFF4A148C),
         );
       case 'vorhang':
         return const _WorldColors(
-          primary: Color(0xFFC9A84C),
-          secondary: Color(0xFFE0C872),
+          primary: Color(0xFFEBBE3A),
+          secondary: Color(0xFFFFDE66),
           deep: Color(0xFF0D0B00),
           glow: Color(0xFF8B7532),
         );
       case 'ursprung':
         return const _WorldColors(
-          primary: Color(0xFF00D4AA),
-          secondary: Color(0xFF40E8C0),
+          primary: Color(0xFF00E9BB),
+          secondary: Color(0xFF24FFCB),
           deep: Color(0xFF050510),
           glow: Color(0xFF008866),
         );
       default:
         return const _WorldColors(
-          primary: Color(0xFF3B82F6),
-          secondary: Color(0xFF7DA7FF),
+          primary: Color(0xFF1970FF),
+          secondary: Color(0xFF6395FF),
           deep: Color(0xFF040D1F),
-          glow: Color(0xFF0D47A1),
+          glow: Color(0xFF0549B4),
         );
     }
   }

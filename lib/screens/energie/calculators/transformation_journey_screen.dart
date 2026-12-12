@@ -40,15 +40,15 @@ class _TransformationJourneyScreenState
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFFA855F7);
-  static const Color _accent = Color(0xFFA855F7);
-  static const Color _gold = Color(0xFFC79AFF);
+  static const Color _primary = Color(0xFF9E38FF);
+  static const Color _accent = Color(0xFF9E38FF);
+  static const Color _gold = Color(0xFFBB85FF);
   static const String _kvKey = 'transformation_tracker_v1';
 
   static const List<_Dim> _dims = [
     _Dim('body', 'Körper', '💪', Color(0xFFE53935)),
     _Dim('mind', 'Geist', '🧠', Color(0xFF42A5F5)),
-    _Dim('soul', 'Seele', '✨', Color(0xFF9C27B0)),
+    _Dim('soul', 'Seele', '✨', Color(0xFFAD22C5)),
     _Dim('relations', 'Beziehungen', '💞', Color(0xFFEC407A)),
     _Dim('purpose', 'Berufung', '🎯', Color(0xFF66BB6A)),
   ];

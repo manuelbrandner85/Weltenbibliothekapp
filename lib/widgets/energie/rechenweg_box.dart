@@ -32,7 +32,7 @@ class RechenwegBox extends StatefulWidget {
     required this.tool,
     required this.ueberlieferung,
     required this.schritte,
-    this.accent = const Color(0xFFC9A84C),
+    this.accent = const Color(0xFFEBBE3A),
   });
 
   /// Name of the tool as shown in "Deine Muster".

@@ -68,11 +68,11 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
     'materie':
         _WorldMeta(label: 'Materie', emoji: '🌍', color: Color(0xFF2979FF)),
     'energie':
-        _WorldMeta(label: 'Energie', emoji: '✨', color: Color(0xFF9B51E0)),
+        _WorldMeta(label: 'Energie', emoji: '✨', color: Color(0xFFA951FB)),
     'vorhang':
-        _WorldMeta(label: 'Vorhang', emoji: '🎭', color: Color(0xFFC9A84C)),
+        _WorldMeta(label: 'Vorhang', emoji: '🎭', color: Color(0xFFEBBE3A)),
     'ursprung':
-        _WorldMeta(label: 'Ursprung', emoji: '🌌', color: Color(0xFF00D4AA)),
+        _WorldMeta(label: 'Ursprung', emoji: '🌌', color: Color(0xFF00E9BB)),
   };
 
   @override

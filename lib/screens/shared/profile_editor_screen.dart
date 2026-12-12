@@ -721,7 +721,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         });
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(data['message']?.toString() ?? 'Antrag eingereicht'),
-          backgroundColor: const Color(0xFF26A69A),
+          backgroundColor: const Color(0xFF22BAAC),
         ));
       } else {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -1172,8 +1172,8 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final worldColor = widget.world == 'materie'
-        ? const Color(0xFF1E88E5)
-        : const Color(0xFF7E57C2);
+        ? const Color(0xFF0086FC)
+        : const Color(0xFF895AD9);
 
     return PopScope(
       canPop: !_hasUnsavedChanges,
@@ -1635,13 +1635,13 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                               collapsedShape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              backgroundColor: const Color(0xFFC9A84C)
+                              backgroundColor: const Color(0xFFEBBE3A)
                                   .withValues(alpha: 0.05),
                               collapsedBackgroundColor: isDark
                                   ? Colors.white.withValues(alpha: 0.03)
                                   : Colors.white,
-                              iconColor: const Color(0xFFC9A84C),
-                              collapsedIconColor: const Color(0xFFC9A84C)
+                              iconColor: const Color(0xFFEBBE3A),
+                              collapsedIconColor: const Color(0xFFEBBE3A)
                                   .withValues(alpha: 0.6),
                               title: const Text(
                                 'Geburtsname (optional)',
@@ -2001,8 +2001,8 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           data: Theme.of(context).copyWith(
             colorScheme: ColorScheme.dark(
               primary: widget.world == 'materie'
-                  ? const Color(0xFF1E88E5)
-                  : const Color(0xFF7E57C2),
+                  ? const Color(0xFF0086FC)
+                  : const Color(0xFF895AD9),
             ),
           ),
           child: child!,
@@ -2079,16 +2079,16 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                         decoration: WBBoxDecoration(
                           color: isSelected
                               ? (widget.world == 'materie'
-                                      ? const Color(0xFF1E88E5)
-                                      : const Color(0xFF7E57C2))
+                                      ? const Color(0xFF0086FC)
+                                      : const Color(0xFF895AD9))
                                   .withValues(alpha: 0.2)
                               : Colors.transparent,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                             color: isSelected
                                 ? (widget.world == 'materie'
-                                    ? const Color(0xFF1E88E5)
-                                    : const Color(0xFF7E57C2))
+                                    ? const Color(0xFF0086FC)
+                                    : const Color(0xFF895AD9))
                                 : Colors.transparent,
                             width: 2,
                           ),

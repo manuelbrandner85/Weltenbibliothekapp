@@ -86,7 +86,7 @@ class AchievementData {
       case 'rare':
         return const Color(0xFF2196F3); // Blue
       case 'epic':
-        return const Color(0xFF9C27B0); // Purple
+        return const Color(0xFFAD22C5); // Purple
       case 'legendary':
         return const Color(0xFFFFD700); // Gold
       default:

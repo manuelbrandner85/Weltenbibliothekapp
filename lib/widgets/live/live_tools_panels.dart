@@ -19,7 +19,7 @@ import '../../services/manipulation_ai_service.dart';
 import '../../services/manipulation_detector.dart';
 import '../../screens/shared/lehre_screens.dart' show ladeVolltext;
 
-const _gold = Color(0xFFC9A84C);
+const _gold = Color(0xFFEBBE3A);
 
 TextStyle _soft([double size = 14]) => TextStyle(
     color: Colors.white.withValues(alpha: 0.72), fontSize: size, height: 1.4);

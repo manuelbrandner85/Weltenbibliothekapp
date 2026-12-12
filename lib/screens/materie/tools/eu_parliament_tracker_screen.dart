@@ -42,8 +42,8 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFF3B82F6);
-  static const Color _accent = Color(0xFF3B82F6);
+  static const Color _primary = Color(0xFF1970FF);
+  static const Color _accent = Color(0xFF1970FF);
   static const String _kAlignKey = 'eu_alignments_v1';
 
   final _searchCtrl = TextEditingController();
@@ -289,7 +289,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
             gradient: RadialGradient(
               center: Alignment(0, -0.3),
               radius: 1.5,
-              colors: [Color(0x550D47A1), Color(0x33082E5C), _bgDark],
+              colors: [Color(0x550549B4), Color(0x33082E5C), _bgDark],
             ),
           ),
         ),

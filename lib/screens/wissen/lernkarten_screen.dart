@@ -118,7 +118,7 @@ class _LernkartenScreenState extends State<LernkartenScreen> {
             decoration: BoxDecoration(
               color: const Color(0xFF15161A),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0x22E0C872)),
+              border: Border.all(color: const Color(0x22FFDE66)),
             ),
             child: Padding(
               padding: const EdgeInsets.all(18),

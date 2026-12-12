@@ -90,7 +90,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
     _AuraColor(
       name: 'Blau',
       emoji: '💙',
-      color: Color(0xFF1E88E5),
+      color: Color(0xFF0086FC),
       trait: 'Kommunikation & Wahrheit',
       description:
           'Du sprichst klar, schreibst gut, suchst Wahrheit. Lehrer-Energie. '
@@ -99,7 +99,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
     _AuraColor(
       name: 'Indigo',
       emoji: '💜',
-      color: Color(0xFF5E35B1),
+      color: Color(0xFF6433C6),
       trait: 'Intuition & Vision',
       description:
           'Tiefer Blick, starke Träume, intuitive Eingebungen. Visionär. '
@@ -108,7 +108,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
     _AuraColor(
       name: 'Violett',
       emoji: '🤍',
-      color: Color(0xFF8E24AA),
+      color: Color(0xFF9D1FBE),
       trait: 'Spiritualität & Einheit',
       description:
           'Verbunden mit dem Größeren, Hingabe-fähig, transzendent orientiert. '
@@ -305,7 +305,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
           decoration: WBBoxDecoration(
             world: WBWorld.energie,
             gradient: const LinearGradient(
-                colors: [Color(0xFFAD1457), Color(0xFF6A1B9A)]),
+                colors: [Color(0xFFAD1457), Color(0xFF7316AC)]),
             borderRadius: BorderRadius.circular(14),
           ),
           child: const Column(

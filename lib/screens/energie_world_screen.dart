@@ -204,11 +204,11 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
     return [
       IconButton(
         tooltip: 'Suchen',
-        icon: const Icon(Icons.search_rounded, color: Color(0xFFC79AFF)),
+        icon: const Icon(Icons.search_rounded, color: Color(0xFFBB85FF)),
         iconSize: 22,
         onPressed: () => GlobalSearchSheet.open(context),
       ),
-      const NotificationCenterButton(accent: Color(0xFFA855F7)),
+      const NotificationCenterButton(accent: Color(0xFF9E38FF)),
       if (kDebugMode) _DebugAdminBadge(adminState: adminState),
       // (Admin-Dashboard-Zugang ist jetzt prominenter Banner unter AppBar.)
       IconButton(

@@ -87,7 +87,7 @@ class _MessageEditWidgetState extends State<MessageEditWidget> {
         color: Colors.black.withValues(alpha: 0.4),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: const Color(0xFF9B51E0),
+          color: const Color(0xFFA951FB),
           width: 2,
         ),
       ),
@@ -100,7 +100,7 @@ class _MessageEditWidgetState extends State<MessageEditWidget> {
             children: [
               const Icon(
                 Icons.edit,
-                color: Color(0xFF9B51E0),
+                color: Color(0xFFA951FB),
                 size: 20,
               ),
               const SizedBox(width: 8),
@@ -154,7 +154,7 @@ class _MessageEditWidgetState extends State<MessageEditWidget> {
               focusedBorder: WBInsetBorder(
                 borderRadius: BorderRadius.circular(8),
                 borderSide: const BorderSide(
-                  color: Color(0xFF9B51E0),
+                  color: Color(0xFFA951FB),
                   width: 2,
                 ),
               ),
@@ -180,7 +180,7 @@ class _MessageEditWidgetState extends State<MessageEditWidget> {
               ElevatedButton(
                 onPressed: _isSaving ? null : _save,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF9B51E0),
+                  backgroundColor: const Color(0xFFA951FB),
                   foregroundColor: Colors.white,
                   shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(8),

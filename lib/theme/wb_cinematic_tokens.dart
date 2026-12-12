@@ -85,32 +85,32 @@ class WBCinematic extends ThemeExtension<WBCinematic> {
     glassStroke: Color(0x38FFFFFF), // 0.22 — gut sichtbare Ränder
     glassStrokeHi: Color(0x55FFFFFF), // 0.33 — highlight Ränder
     materie: WBWorldPalette(
-      primary: Color(0xFF3B82F6),
+      primary: Color(0xFF1970FF),
       deep: Color(0xFF0A2452),
       highlight: Color(0xFFCFDFFF),
-      label: Color(0xFF7DA7FF),
-      glow: Color(0x663B82F6),
+      label: Color(0xFF6395FF),
+      glow: Color(0x661970FF),
     ),
     energie: WBWorldPalette(
-      primary: Color(0xFFA855F7),
+      primary: Color(0xFF9E38FF),
       deep: Color(0xFF3B0D6E),
       highlight: Color(0xFFE9CCFF),
-      label: Color(0xFFC79AFF),
-      glow: Color(0x66A855F7),
+      label: Color(0xFFBB85FF),
+      glow: Color(0x669E38FF),
     ),
     vorhang: WBWorldPalette(
-      primary: Color(0xFFC9A84C),
+      primary: Color(0xFFEBBE3A),
       deep: Color(0xFF1A1500),
       highlight: Color(0xFFFFE9A0),
-      label: Color(0xFFE0C872),
-      glow: Color(0x66C9A84C),
+      label: Color(0xFFFFDE66),
+      glow: Color(0x66EBBE3A),
     ),
     ursprung: WBWorldPalette(
-      primary: Color(0xFF00D4AA),
+      primary: Color(0xFF00E9BB),
       deep: Color(0xFF002B22),
       highlight: Color(0xFFA0FFE0),
-      label: Color(0xFF40E8C0),
-      glow: Color(0x6600D4AA),
+      label: Color(0xFF24FFCB),
+      glow: Color(0x6600E9BB),
     ),
     neutral: WBWorldPalette(
       primary: Color(0xFF8AA3FF),
@@ -147,15 +147,15 @@ class WBCinematic extends ThemeExtension<WBCinematic> {
       primary: Color(0xFF1565C0), // Blau (Marken-Identitaet, dunkel fuer Cream)
       deep: Color(0xFFE3F2FD), // Sehr helles Blau
       highlight: Color(0xFF0A2452), // Dunkles Navy fuer Kontrast
-      label: Color(0xFF1976D2),
+      label: Color(0xFF107EEB),
       glow: Color(0x331565C0),
     ),
     energie: WBWorldPalette(
-      primary: Color(0xFF7B1FA2), // Dunkles Lila
+      primary: Color(0xFF871AB5), // Dunkles Lila
       deep: Color(0xFFF3E5F5), // Lavendelweiß
       highlight: Color(0xFF4A148C),
-      label: Color(0xFF9C27B0),
-      glow: Color(0x337B1FA2),
+      label: Color(0xFFAD22C5),
+      glow: Color(0x33871AB5),
     ),
     vorhang: WBWorldPalette(
       primary: Color(0xFFB89344), // Dunkleres Gold
@@ -175,7 +175,7 @@ class WBCinematic extends ThemeExtension<WBCinematic> {
       primary: Color(0xFF5C6BC0), // Indigoblau
       deep: Color(0xFFE8EAF6),
       highlight: Color(0xFF1A237E),
-      label: Color(0xFF3F51B5),
+      label: Color(0xFF3F54CB),
       glow: Color(0x335C6BC0),
     ),
     blurLight: 16,

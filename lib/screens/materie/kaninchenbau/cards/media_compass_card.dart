@@ -160,7 +160,7 @@ class _CompassPainter extends CustomPainter {
       ), // links-alternativ (orange)
       (
         Rect.fromLTWH(cx, cy, cx - pad, cy - pad),
-        const Color(0xFFAB47BC)
+        const Color(0xFFCE31E8)
       ), // rechts-alternativ (purple)
     ];
     for (final (rect, color) in quadrants) {

@@ -221,7 +221,7 @@ class _GlobalSearchViewState extends State<_GlobalSearchView> {
               color: const Color(0xFF100E0C),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFFC9A84C).withValues(alpha: 0.35),
+                color: const Color(0xFFEBBE3A).withValues(alpha: 0.35),
               ),
               boxShadow: const [
                 BoxShadow(color: Colors.black54, blurRadius: 28),
@@ -235,7 +235,7 @@ class _GlobalSearchViewState extends State<_GlobalSearchView> {
                   const LinearProgressIndicator(
                     minHeight: 2,
                     backgroundColor: Colors.transparent,
-                    valueColor: AlwaysStoppedAnimation(Color(0xFFC9A84C)),
+                    valueColor: AlwaysStoppedAnimation(Color(0xFFEBBE3A)),
                   )
                 else
                   Container(height: 2, color: Colors.transparent),
@@ -253,7 +253,7 @@ class _GlobalSearchViewState extends State<_GlobalSearchView> {
       padding: const EdgeInsets.fromLTRB(16, 14, 8, 10),
       child: Row(
         children: [
-          const Icon(Icons.search_rounded, color: Color(0xFFC9A84C), size: 22),
+          const Icon(Icons.search_rounded, color: Color(0xFFEBBE3A), size: 22),
           const SizedBox(width: 10),
           Expanded(
             child: TextField(
@@ -328,7 +328,7 @@ class _GlobalSearchViewState extends State<_GlobalSearchView> {
         child: Text(
           title,
           style: TextStyle(
-            color: const Color(0xFFC9A84C).withValues(alpha: 0.7),
+            color: const Color(0xFFEBBE3A).withValues(alpha: 0.7),
             fontSize: 12,
             fontWeight: FontWeight.w700,
             letterSpacing: 0,
@@ -375,13 +375,13 @@ class _HitTile extends StatelessWidget {
   Color get _color {
     switch (hit.category) {
       case _HitCategory.profile:
-        return const Color(0xFF3B82F6);
+        return const Color(0xFF1970FF);
       case _HitCategory.message:
-        return const Color(0xFFA855F7);
+        return const Color(0xFF9E38FF);
       case _HitCategory.module:
-        return const Color(0xFFC9A84C);
+        return const Color(0xFFEBBE3A);
       case _HitCategory.knowledge:
-        return const Color(0xFF00D4AA);
+        return const Color(0xFF00E9BB);
     }
   }
 
@@ -436,7 +436,7 @@ class _HitTile extends StatelessWidget {
             username: username,
             avatarUrl: hit.data['avatar_url'] as String?,
             displayName: hit.data['display_name'] as String?,
-            accent: const Color(0xFF3B82F6),
+            accent: const Color(0xFF1970FF),
           );
         }
         break;

@@ -13,7 +13,7 @@ class VoiceSendStatusBar extends StatelessWidget {
   const VoiceSendStatusBar({
     super.key,
     required this.sender,
-    this.accent = const Color(0xFFC9A84C),
+    this.accent = const Color(0xFFEBBE3A),
   });
 
   static String _format(Duration d) {

@@ -15,7 +15,7 @@ class ChatVoicePlayer extends StatefulWidget {
     super.key,
     required this.audioUrl,
     required this.duration,
-    this.accentColor = const Color(0xFF9B51E0),
+    this.accentColor = const Color(0xFFA951FB),
   });
 
   @override

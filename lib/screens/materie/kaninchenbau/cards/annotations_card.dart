@@ -59,14 +59,14 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: KbDesign.glassBox(tint: const Color(0xFFCE93D8)),
+      decoration: KbDesign.glassBox(tint: const Color(0xFFE091EE)),
       padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.forum, color: Color(0xFFCE93D8), size: 18),
+              const Icon(Icons.forum, color: Color(0xFFE091EE), size: 18),
               const SizedBox(width: 8),
               const Text(
                 'Community-Hinweise',
@@ -80,7 +80,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
               const Spacer(),
               IconButton(
                 icon: const Icon(Icons.add_circle,
-                    color: Color(0xFFCE93D8), size: 22),
+                    color: Color(0xFFE091EE), size: 22),
                 onPressed: _addDialog,
                 tooltip: 'Hinweis hinzufügen',
               ),
@@ -125,7 +125,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
               icon: const Icon(Icons.edit_note, size: 18),
               label: const Text('Ersten Hinweis posten'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFCE93D8),
+                backgroundColor: const Color(0xFFE091EE),
                 foregroundColor: Colors.black,
               ),
             ),
@@ -142,7 +142,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
         borderRadius: BorderRadius.circular(KbDesign.radiusSm),
         color: Colors.white.withValues(alpha: 0.04),
         border: Border.all(
-          color: const Color(0xFFCE93D8).withValues(alpha: 0.18),
+          color: const Color(0xFFE091EE).withValues(alpha: 0.18),
         ),
       ),
       child: Column(
@@ -155,7 +155,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
                 size: 13,
                 color: a.isAnonymous
                     ? KbDesign.goldAccent
-                    : const Color(0xFFCE93D8),
+                    : const Color(0xFFE091EE),
               ),
               const SizedBox(width: 4),
               Text(
@@ -200,7 +200,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
                 children: [
                   Icon(Icons.link,
                       size: 12,
-                      color: const Color(0xFFCE93D8).withValues(alpha: 0.9)),
+                      color: const Color(0xFFE091EE).withValues(alpha: 0.9)),
                   const SizedBox(width: 4),
                   Expanded(
                     child: Text(
@@ -208,7 +208,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: const Color(0xFFCE93D8).withValues(alpha: 0.9),
+                        color: const Color(0xFFE091EE).withValues(alpha: 0.9),
                         fontSize: 14,
                       ),
                     ),
@@ -328,7 +328,7 @@ class _AddAnnotationDialogState extends State<_AddAnnotationDialog> {
       backgroundColor: KbDesign.cardSurface,
       title: Row(
         children: [
-          Icon(Icons.edit_note, color: const Color(0xFFCE93D8)),
+          Icon(Icons.edit_note, color: const Color(0xFFE091EE)),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -401,7 +401,7 @@ class _AddAnnotationDialogState extends State<_AddAnnotationDialog> {
             );
           },
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFCE93D8),
+            backgroundColor: const Color(0xFFE091EE),
             foregroundColor: Colors.black,
           ),
           child: const Text('Posten'),

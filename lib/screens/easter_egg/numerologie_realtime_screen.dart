@@ -33,7 +33,7 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFFAB47BC);
+  static const Color _primary = Color(0xFFCE31E8);
   static const Color _gold = Color(0xFFFFD54F);
 
   Timer? _tickTimer;

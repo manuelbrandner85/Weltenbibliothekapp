@@ -28,7 +28,7 @@ class CrystalPhotoIdScreen extends StatefulWidget {
 class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF1E1922);
-  static const _accent = Color(0xFFA855F7);
+  static const _accent = Color(0xFF9E38FF);
 
   XFile? _picked;
   bool _analyzing = false;
@@ -263,7 +263,7 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
                         SizedBox(width: 8),
                         Text('Dein Stein',
                             style: TextStyle(
-                                color: Color(0xFFC79AFF),
+                                color: Color(0xFFBB85FF),
                                 fontSize: 14,
                                 letterSpacing: 0,
                                 fontWeight: FontWeight.bold)),

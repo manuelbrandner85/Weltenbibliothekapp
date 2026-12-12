@@ -242,8 +242,8 @@ class _AdminDashboardButtonState extends State<AdminDashboardButton> {
       return const _AdminBtnScheme(
         title: 'Root-Administrator',
         icon: Icons.workspace_premium_rounded, // Krone-ähnlich
-        accent: Color(0xFFC9A84C),
-        accentBright: Color(0xFFE0C872),
+        accent: Color(0xFFEBBE3A),
+        accentBright: Color(0xFFFFDE66),
         deep: Color(0xFF161311),
       );
     }
@@ -251,8 +251,8 @@ class _AdminDashboardButtonState extends State<AdminDashboardButton> {
       return const _AdminBtnScheme(
         title: 'Content-Editor',
         icon: Icons.edit_note_rounded,
-        accent: Color(0xFFA855F7),
-        accentBright: Color(0xFFC79AFF),
+        accent: Color(0xFF9E38FF),
+        accentBright: Color(0xFFBB85FF),
         deep: Color(0xFF181412),
       );
     }
@@ -269,8 +269,8 @@ class _AdminDashboardButtonState extends State<AdminDashboardButton> {
     return const _AdminBtnScheme(
       title: 'Administrator',
       icon: Icons.shield_rounded,
-      accent: Color(0xFF3B82F6),
-      accentBright: Color(0xFF7DA7FF),
+      accent: Color(0xFF1970FF),
+      accentBright: Color(0xFF6395FF),
       deep: Color(0xFF100E0C),
     );
   }

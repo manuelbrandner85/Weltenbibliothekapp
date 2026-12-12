@@ -25,7 +25,7 @@ class EventPredictorScreen extends StatefulWidget {
 
 class _EventPredictorScreenState extends State<EventPredictorScreen>
     with SingleTickerProviderStateMixin {
-  static const _accent = Color(0xFF3B82F6);
+  static const _accent = Color(0xFF1970FF);
   static const _bg = Color(0xFF0A0A0A);
 
   late final TabController _tab;
@@ -221,7 +221,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
       backgroundColor: _bg,
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.materie),
-        backgroundColor: const Color(0xFF0D47A1),
+        backgroundColor: const Color(0xFF0549B4),
         elevation: 0,
         title: const Text('Ereignisprognose',
             style: TextStyle(
@@ -232,7 +232,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
         bottom: TabBar(
           controller: _tab,
           isScrollable: true,
-          indicatorColor: const Color(0xFF3B82F6),
+          indicatorColor: const Color(0xFF1970FF),
           labelColor: Colors.white,
           unselectedLabelColor: Colors.white60,
           labelStyle: const TextStyle(
@@ -249,7 +249,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
         decoration: const WBBoxDecoration(
           world: WBWorld.materie,
           gradient: LinearGradient(
-            colors: [Color(0xFF0D47A1), Color(0xFF1A1A1A), Color(0xFF000000)],
+            colors: [Color(0xFF0549B4), Color(0xFF1A1A1A), Color(0xFF000000)],
           ),
         ),
         child: TabBarView(
@@ -399,16 +399,16 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
             padding: const EdgeInsets.all(10),
             decoration: WBBoxDecoration(
               world: WBWorld.materie,
-              color: const Color(0xFF3B82F6).withValues(alpha: 0.18),
+              color: const Color(0xFF1970FF).withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
-                  color: const Color(0xFF3B82F6).withValues(alpha: 0.5)),
+                  color: const Color(0xFF1970FF).withValues(alpha: 0.5)),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Icon(Icons.remove_red_eye,
-                    color: Color(0xFF3B82F6), size: 16),
+                    color: Color(0xFF1970FF), size: 16),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Column(
@@ -416,7 +416,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
                     children: [
                       const Text('Alternative Perspektive',
                           style: TextStyle(
-                              color: Color(0xFF3B82F6),
+                              color: Color(0xFF1970FF),
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 0)),
@@ -474,7 +474,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
                 icon: const Icon(Icons.psychology, size: 14),
                 label: const Text('KI-Analyse'),
                 style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFF3B82F6),
+                    foregroundColor: const Color(0xFF1970FF),
                     padding: const EdgeInsets.symmetric(horizontal: 8)),
                 onPressed: () => _showAiAnalysis(pred, color),
               ),
@@ -592,7 +592,7 @@ class _LiveIndicatorsTab extends StatefulWidget {
 
 class _LiveIndicatorsTabState extends State<_LiveIndicatorsTab>
     with SingleTickerProviderStateMixin {
-  static const _accent = Color(0xFF3B82F6);
+  static const _accent = Color(0xFF1970FF);
 
   late final TabController _sub;
   final _api = FreeApiService.instance;

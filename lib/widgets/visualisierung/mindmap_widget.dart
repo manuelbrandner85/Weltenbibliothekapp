@@ -57,7 +57,7 @@ class _MindmapWidgetState extends State<MindmapWidget> {
     const colors = [
       Color(0xFF2196F3), // Blau - Hauptthema
       Color(0xFF4CAF50), // Grün - Unterthemen
-      Color(0xFF9C27B0), // Lila - Details
+      Color(0xFFAD22C5), // Lila - Details
       Color(0xFFFF9800), // Orange - Weitere Details
     ];
     return colors[tiefe.clamp(0, colors.length - 1)];

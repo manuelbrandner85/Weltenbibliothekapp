@@ -37,7 +37,7 @@ class SpiritForYou extends StatelessWidget {
   final String? toolLabel;
 
   static const _head = TextStyle(
-    color: Color(0xFFC79AFF),
+    color: Color(0xFFBB85FF),
     fontSize: 14,
     fontWeight: FontWeight.w600,
   );
@@ -105,7 +105,7 @@ class SpiritForYou extends StatelessWidget {
   Widget _button(IconData icon, String label, VoidCallback onTap) =>
       TextButton.icon(
         style: TextButton.styleFrom(
-          foregroundColor: const Color(0xFFC79AFF),
+          foregroundColor: const Color(0xFFBB85FF),
           minimumSize: const Size(0, 44),
           padding: const EdgeInsets.only(right: 12),
         ),

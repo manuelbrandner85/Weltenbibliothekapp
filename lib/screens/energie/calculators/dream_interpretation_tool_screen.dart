@@ -33,7 +33,7 @@ class _DreamInterpretationToolScreenState
   late AnimationController _bgCtrl;
 
   static const _purple = Color(0xFF7C4DFF);
-  static const _teal = Color(0xFF26C6DA);
+  static const _teal = Color(0xFF1EDCF4);
 
   @override
   void initState() {
@@ -124,7 +124,7 @@ class _DreamInterpretationToolScreenState
 // ─────────────────────────────────────────────────────────────────────────────
 
 const _kPurple = Color(0xFF7C4DFF);
-const _kTeal = Color(0xFF26C6DA);
+const _kTeal = Color(0xFF1EDCF4);
 
 final _db = Supabase.instance.client;
 
@@ -432,7 +432,7 @@ class _NewDreamTabState extends State<_NewDreamTab>
             height: 48,
             child: OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFFC79AFF)),
+                  foregroundColor: const Color(0xFFBB85FF)),
               onPressed: () => setState(() => _result = null),
               icon: const Icon(Icons.add),
               label: const Text('Noch einen Traum aufschreiben'),
@@ -1079,7 +1079,7 @@ class _JournalTabState extends State<_JournalTab> {
                   const SizedBox(height: 10),
                   const Text('Deine Antworten',
                       style: TextStyle(
-                          color: Color(0xFFC79AFF),
+                          color: Color(0xFFBB85FF),
                           fontSize: 14,
                           fontWeight: FontWeight.w600)),
                   const SizedBox(height: 4),

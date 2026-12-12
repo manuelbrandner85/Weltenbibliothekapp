@@ -240,7 +240,7 @@ class _PortalDefenseMiniGameState extends State<PortalDefenseMiniGame> {
                   gradient: const RadialGradient(
                     colors: [
                       Color(0xFF2196F3),
-                      Color(0xFF9C27B0),
+                      Color(0xFFAD22C5),
                     ],
                   ),
                   boxShadow: [

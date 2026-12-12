@@ -101,7 +101,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
                       semanticLabel: open ? card.name : 'Verdeckte Karte',
                       fallback: const Center(
                         child: Icon(Icons.auto_awesome,
-                            size: 60, color: Color(0xFFC79AFF)),
+                            size: 60, color: Color(0xFFBB85FF)),
                       ),
                     ),
                   ),
@@ -122,7 +122,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
             ElevatedButton(
               onPressed: _draw,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF6A1B9A),
+                backgroundColor: const Color(0xFF7316AC),
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),

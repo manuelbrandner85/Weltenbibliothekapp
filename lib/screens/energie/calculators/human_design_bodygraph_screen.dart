@@ -53,9 +53,9 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFFA855F7);
-  static const Color _accent = Color(0xFFA855F7);
-  static const Color _gold = Color(0xFFC79AFF);
+  static const Color _primary = Color(0xFF9E38FF);
+  static const Color _accent = Color(0xFF9E38FF);
+  static const Color _gold = Color(0xFFBB85FF);
 
   /// Local time at the birth place, noon without a birth time.
   DateTime? _birthDate;
@@ -723,7 +723,7 @@ class _BodyGraphPainter extends CustomPainter {
   });
 
   static const _centerColors = {
-    'head': Color(0xFFC79AFF),
+    'head': Color(0xFFBB85FF),
     'ajna': Color(0xFF66BB6A),
     'throat': Color(0xFF8D6E63),
     'g': Color(0xFFFFA000),
@@ -996,7 +996,7 @@ class _CenterInfoSheet extends StatelessWidget {
     final body = isDefined ? info['defined']! : info['open']!;
     final status = isDefined ? 'DEFINIERT' : 'OFFEN';
     final statusColor =
-        isDefined ? const Color(0xFFC79AFF) : const Color(0xFF4FC3F7);
+        isDefined ? const Color(0xFFBB85FF) : const Color(0xFF4FC3F7);
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       child: BackdropFilter(

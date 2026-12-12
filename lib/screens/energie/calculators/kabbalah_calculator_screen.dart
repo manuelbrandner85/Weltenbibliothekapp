@@ -87,15 +87,15 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
             title: const Text(
               'Baum des Lebens',
               style: TextStyle(
-                color: Color(0xFF00BCD4),
+                color: Color(0xFF00D3ED),
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
               ),
             ),
             bottom: TabBar(
               controller: _tabCtrl,
-              indicatorColor: const Color(0xFF00BCD4),
-              labelColor: const Color(0xFF00BCD4),
+              indicatorColor: const Color(0xFF00D3ED),
+              labelColor: const Color(0xFF00D3ED),
               unselectedLabelColor: Colors.white38,
               isScrollable: true,
               tabAlignment: TabAlignment.start,
@@ -159,7 +159,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
             children: [
               Text('Aus deiner Lebenszahl $lifePath',
                   style:
-                      const TextStyle(color: Color(0xFFC79AFF), fontSize: 14)),
+                      const TextStyle(color: Color(0xFFBB85FF), fontSize: 14)),
               const SizedBox(height: 4),
               Text('${sephira['name']}, ${sephira['germanName']}',
                   style: const TextStyle(
@@ -180,7 +180,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
         RechenwegBox(
           tool: 'Kabbala',
           ueberlieferung: 'kabbala',
-          accent: const Color(0xFFC79AFF),
+          accent: const Color(0xFFBB85FF),
           schritte: [
             RechenSchritt('Lebenszahl', '$lifePath',
                 rechnung: 'Aus deinem Geburtsdatum, wie in der Numerologie.',
@@ -206,7 +206,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text('Dein Pfad für heute',
-                  style: TextStyle(color: Color(0xFFC79AFF), fontSize: 14)),
+                  style: TextStyle(color: Color(0xFFBB85FF), fontSize: 14)),
               const SizedBox(height: 4),
               Text(path.title.replaceAll(' — ', ': '),
                   style: const TextStyle(color: Colors.white, fontSize: 18)),
@@ -557,7 +557,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: const Color(0xFFC79AFF).withValues(alpha: 0.15),
+              color: const Color(0xFFBB85FF).withValues(alpha: 0.15),
             ),
           ),
           child: Row(
@@ -566,7 +566,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
               Container(
                 width: 40,
                 height: 40,
-                decoration: WBCoinDecoration(Color(0xFFC79AFF)),
+                decoration: WBCoinDecoration(Color(0xFFBB85FF)),
                 child: Center(
                   child: Text(
                     '${i + 11}',
@@ -600,13 +600,13 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                           decoration: WBBoxDecoration(
                             world: WBWorld.energie,
                             color:
-                                const Color(0xFFA855F7).withValues(alpha: 0.15),
+                                const Color(0xFF9E38FF).withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
                             p['letter'] as String,
                             style: const TextStyle(
-                                color: Color(0xFFA855F7), fontSize: 14),
+                                color: Color(0xFF9E38FF), fontSize: 14),
                           ),
                         ),
                       ],
@@ -822,7 +822,7 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'hebrew': 'יְסוֹד',
     'meaning': 'Fundament',
     'pillar': 'Mitte',
-    'color': Color(0xFF7E57C2),
+    'color': Color(0xFF895AD9),
     'godName': 'Shaddai El Chai',
     'archangel': 'Gabriel',
     'body': 'Becken',

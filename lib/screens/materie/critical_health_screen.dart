@@ -29,7 +29,7 @@ class CriticalHealthScreen extends StatefulWidget {
 class _CriticalHealthScreenState extends State<CriticalHealthScreen>
     with SingleTickerProviderStateMixin {
   // ─── Theme ───────────────────────────────────────────────────────────────
-  static const Color _accent = Color(0xFF3B82F6);
+  static const Color _accent = Color(0xFF1970FF);
   static const Color _bgDark = Color(0xFF070708);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
@@ -253,7 +253,7 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
                 border: Border.all(color: _accent.withAlpha(80)),
               ),
               child: const Icon(Icons.health_and_safety,
-                  color: Color(0xFF3B82F6), size: 18),
+                  color: Color(0xFF1970FF), size: 18),
             ),
             const SizedBox(width: 10),
             const Flexible(

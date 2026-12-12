@@ -10,7 +10,7 @@ import '../../widgets/wb/wb_remote_picture.dart';
 import '../materie/spurensuche_screen.dart';
 import '../vorhang/manipulation_detector_screen.dart';
 
-const _gold = Color(0xFFC9A84C);
+const _gold = Color(0xFFEBBE3A);
 const newsSeenKey = 'news_seen_id';
 
 /// Screens an item can open with "Ausprobieren".

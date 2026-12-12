@@ -7,7 +7,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../services/recherche_tief_service.dart';
 
-const rtGold = Color(0xFFC9A84C);
+const rtGold = Color(0xFFEBBE3A);
 const rtLine = Color(0xFF6B5A33);
 const rtCard = Color(0xFF15161A);
 const rtGrey = TextStyle(color: Colors.white70, fontSize: 14, height: 1.4);

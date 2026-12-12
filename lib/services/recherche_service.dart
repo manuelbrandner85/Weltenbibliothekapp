@@ -193,7 +193,7 @@ class RechercheQuelle {
       case 'video':
         return 0xFF2196F3; // Blau
       case 'audio':
-        return 0xFF9C27B0; // Lila
+        return 0xFFAD22C5; // Lila
       default:
         return 0xFF4CAF50; // Grün
     }

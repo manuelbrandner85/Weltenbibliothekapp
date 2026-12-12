@@ -47,9 +47,9 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFFA855F7);
-  static const Color _accent = Color(0xFFA855F7);
-  static const Color _gold = Color(0xFFC79AFF);
+  static const Color _primary = Color(0xFF9E38FF);
+  static const Color _accent = Color(0xFF9E38FF);
+  static const Color _gold = Color(0xFFBB85FF);
   static const String _kvKey = 'tarot_history_v1';
 
   _Phase _phase = _Phase.pickSpread;

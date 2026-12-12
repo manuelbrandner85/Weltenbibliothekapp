@@ -20,7 +20,7 @@ import '../../services/mentor_kontext.dart';
 import '../../services/wissen_service.dart';
 import '../beleg_staerke.dart';
 
-const kWissenGold = Color(0xFFE0C872);
+const kWissenGold = Color(0xFFFFDE66);
 const _quiet = TextStyle(color: Colors.white60, fontSize: 14, height: 1.4);
 const _body = TextStyle(color: Colors.white, fontSize: 16, height: 1.45);
 const _head = TextStyle(
@@ -289,7 +289,7 @@ class _LeseBegleiterState extends State<LeseBegleiter> {
       decoration: BoxDecoration(
         color: const Color(0xFF15161A),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0x22E0C872)),
+        border: Border.all(color: const Color(0x22FFDE66)),
       ),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),

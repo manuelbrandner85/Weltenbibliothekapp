@@ -42,7 +42,7 @@ class GodModeType {
   static const List<GodModeType> all = [
     GodModeType('bug', 'Fehler/Bug', '🐞', 0xFFFF5252),
     GodModeType('neuerung', 'Neuerung', '✨', 0xFF7C4DFF),
-    GodModeType('erweiterung', 'Erweiterung', '🧩', 0xFF26C6DA),
+    GodModeType('erweiterung', 'Erweiterung', '🧩', 0xFF1EDCF4),
     GodModeType('verbesserung', 'Verbesserung', '⬆️', 0xFF66BB6A),
     GodModeType('performance', 'Performance', '⚡', 0xFFFFCA28),
     GodModeType('ux', 'UX/Design', '🎨', 0xFFFF8A65),

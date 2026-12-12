@@ -15,7 +15,7 @@ import '../../widgets/wb/wb_world_home.dart';
 import '../shared/lehre_screens.dart';
 import 'quellen_muster_screen.dart';
 
-const _gold = Color(0xFFC9A84C);
+const _gold = Color(0xFFEBBE3A);
 
 /// One color per technique, the same in the text and in its card.
 const _markColors = [

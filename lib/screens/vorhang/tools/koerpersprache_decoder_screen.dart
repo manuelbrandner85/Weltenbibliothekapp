@@ -12,7 +12,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 
-const Color _kGold = Color(0xFFE0C872);
+const Color _kGold = Color(0xFFFFDE66);
 const Color _kBg = Color(0xFF000000);
 const Color _kSurface = Color(0xFF0F0809);
 
@@ -749,7 +749,7 @@ class _SignalDetailSheet extends StatelessWidget {
             _infoBox(
               icon: Icons.location_on_outlined,
               text: signal.context,
-              color: const Color(0xFF3B82F6),
+              color: const Color(0xFF1970FF),
             ),
             const SizedBox(height: 20),
             // Tip

@@ -67,7 +67,7 @@ class _VorhangWorldWrapperState extends State<VorhangWorldWrapper> {
           title: 'Vorhang',
           leading: IconButton(
             tooltip: 'Zurück',
-            icon: const Icon(Icons.arrow_back, color: Color(0xFFC9A84C)),
+            icon: const Icon(Icons.arrow_back, color: Color(0xFFEBBE3A)),
             onPressed: () => Navigator.of(context).pop(),
           ),
         ),

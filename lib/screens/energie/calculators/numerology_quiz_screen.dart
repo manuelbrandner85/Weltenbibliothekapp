@@ -157,7 +157,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
       ),
       body: CalcAnimatedBg(
         primaryColor: const Color(0xFF7C4DFF),
-        secondaryColor: const Color(0xFFC79AFF),
+        secondaryColor: const Color(0xFFBB85FF),
         child: Stack(
           children: [
             const IgnorePointer(
@@ -201,7 +201,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
               const Spacer(),
               Text('$_xp XP gesammelt',
                   style: const TextStyle(
-                      color: Color(0xFFC79AFF),
+                      color: Color(0xFFBB85FF),
                       fontSize: 14,
                       fontWeight: FontWeight.w700)),
             ],
@@ -251,7 +251,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
                             width: 28,
                             height: 28,
                             alignment: Alignment.center,
-                            decoration: WBCoinDecoration(Color(0xFF7A4FB5)),
+                            decoration: WBCoinDecoration(Color(0xFF8552CB)),
                             child: Text(
                               String.fromCharCode(65 + i),
                               style: const TextStyle(
@@ -399,15 +399,15 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
       padding: const EdgeInsets.all(12),
       decoration: WBBoxDecoration(
         world: WBWorld.energie,
-        color: Color(0xFFC79AFF).withValues(alpha: 0.10),
+        color: Color(0xFFBB85FF).withValues(alpha: 0.10),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Color(0xFFC79AFF).withValues(alpha: 0.4)),
+        border: Border.all(color: Color(0xFFBB85FF).withValues(alpha: 0.4)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Icon(Icons.lightbulb_outline_rounded,
-              color: Color(0xFFC79AFF), size: 18),
+              color: Color(0xFFBB85FF), size: 18),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -537,7 +537,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
       ),
       child: Row(
         children: [
-          Icon(icon, color: const Color(0xFFC79AFF), size: 20),
+          Icon(icon, color: const Color(0xFFBB85FF), size: 20),
           const SizedBox(width: 12),
           Text(label,
               style: const TextStyle(color: Colors.white70, fontSize: 14)),

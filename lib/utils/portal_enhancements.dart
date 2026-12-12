@@ -109,5 +109,5 @@ String getTodayActiveWorld() {
 Color getTodayActiveColor() {
   return getTodayActiveWorld() == 'MATERIE'
       ? const Color(0xFF2196F3)
-      : const Color(0xFF9C27B0);
+      : const Color(0xFFAD22C5);
 }

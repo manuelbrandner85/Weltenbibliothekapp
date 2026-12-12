@@ -211,7 +211,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
           end: Alignment.bottomRight,
           colors: [
             const Color(0xFF1A237E).withValues(alpha: 0.3),
-            const Color(0xFF0D47A1).withValues(alpha: 0.2),
+            const Color(0xFF0549B4).withValues(alpha: 0.2),
           ],
         ),
         border: Border(

@@ -56,7 +56,7 @@ class _GlitchMatrixDetektorScreenState
         'Déjà-vu am Ort',
         '📍',
         'Ein Ort fühlte sich an als wärst du schon mal hier gewesen',
-        const Color(0xFF26C6DA)),
+        const Color(0xFF1EDCF4)),
     _GlitchType(
         'gespraech',
         'Déjà-vu im Gespräch',

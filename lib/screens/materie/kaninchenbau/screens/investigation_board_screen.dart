@@ -22,7 +22,7 @@ import '../../../../services/supabase_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
-const _accent = Color(0xFF3B82F6);
+const _accent = Color(0xFF1970FF);
 const _bg = Color(0xFF0A0A0A);
 const _surface = Color(0xFF0B0C0D);
 const _canvas = Color(0xFF070708);
@@ -95,7 +95,7 @@ extension _ItemKindX on _ItemKind {
       case _ItemKind.organisation:
         return const Color(0xFFFFA726);
       case _ItemKind.event:
-        return const Color(0xFFAB47BC);
+        return const Color(0xFFCE31E8);
       case _ItemKind.location:
         return const Color(0xFF42A5F5);
       case _ItemKind.document:
@@ -395,7 +395,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
                 ),
                 const Text('Element bearbeiten',
                     style: TextStyle(
-                        color: const Color(0xFF3B82F6),
+                        color: const Color(0xFF1970FF),
                         fontSize: 16,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 12),
@@ -554,7 +554,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
       builder: (ctx) => WBAlertDialog(
         backgroundColor: _surface,
         title: const Text('Fall bearbeiten',
-            style: TextStyle(color: const Color(0xFF3B82F6))),
+            style: TextStyle(color: const Color(0xFF1970FF))),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -582,7 +582,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
             child: const Text('OK',
-                style: TextStyle(color: const Color(0xFF3B82F6))),
+                style: TextStyle(color: const Color(0xFF1970FF))),
           ),
         ],
       ),
@@ -657,7 +657,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
                     height: 18,
                     child: CircularProgressIndicator(
                         color: _accent, strokeWidth: 2))
-                : const Icon(Icons.save, color: Color(0xFF3B82F6)),
+                : const Icon(Icons.save, color: Color(0xFF1970FF)),
             tooltip: 'Speichern',
             onPressed: _saving ? null : _save,
           ),

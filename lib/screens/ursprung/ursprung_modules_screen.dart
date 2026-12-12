@@ -40,7 +40,7 @@ class UrsprungModulesScreen extends StatefulWidget {
 
 class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
   // Ursprung-Akzent: Cyan/Teal (matching world_color)
-  static const _gold = Color(0xFF40E8C0);
+  static const _gold = Color(0xFF24FFCB);
   static const _goldDim = Color(0xFF008B72);
   static const _bgBlack = Color(0xFF090705);
   static const _surface = Color(0xFF16110D);
@@ -673,7 +673,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                               horizontal: 6, vertical: 2),
                           decoration: WBBoxDecoration(
                             world: WBWorld.ursprung,
-                            color: const Color(0xFF00D4AA),
+                            color: const Color(0xFF00E9BB),
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: const Text(
@@ -844,7 +844,7 @@ class _BossTestScreen extends StatefulWidget {
 }
 
 class _BossTestScreenState extends State<_BossTestScreen> {
-  static const _gold = Color(0xFF40E8C0);
+  static const _gold = Color(0xFF24FFCB);
   final Map<int, int> _answers = {};
   bool _submitted = false;
   BossAttemptResult? _result;

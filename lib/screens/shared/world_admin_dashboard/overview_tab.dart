@@ -298,7 +298,7 @@ class _OverviewTabState extends State<_OverviewTab> {
               child: _QuickActionBtn(
                 icon: Icons.people_rounded,
                 label: 'Nutzer verwalten',
-                color: const Color(0xFF1E88E5),
+                color: const Color(0xFF0086FC),
                 onTap: () {
                   // Navigate to Users tab
                   final scaffold = context
@@ -312,7 +312,7 @@ class _OverviewTabState extends State<_OverviewTab> {
               child: _QuickActionBtn(
                 icon: Icons.chat_rounded,
                 label: 'Chat moderieren',
-                color: const Color(0xFF8E24AA),
+                color: const Color(0xFF9D1FBE),
                 onTap: () {
                   final scaffold = context
                       .findAncestorStateOfType<_WorldAdminDashboardState>();

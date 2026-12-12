@@ -138,7 +138,7 @@ const List<_MeditationData> _kMeditations = [
     subtitle: 'Ankommen im Moment',
     durationMin: 10,
     category: 'Anfänger',
-    color: Color(0xFF26C6DA),
+    color: Color(0xFF1EDCF4),
     icon: Icons.air,
     description:
         'Richte deine Aufmerksamkeit sanft auf deinen Atem. Beobachte das Ein- und Ausströmen ohne es zu verändern.',
@@ -203,7 +203,7 @@ const List<_MeditationData> _kMeditations = [
     subtitle: 'Energiezentren harmonisieren',
     durationMin: 25,
     category: 'Fortgeschritten',
-    color: Color(0xFFA855F7),
+    color: Color(0xFF9E38FF),
     icon: Icons.spa,
     description:
         'Harmonisiere alle sieben Chakren durch Visualisierung und Mantras.',
@@ -226,7 +226,7 @@ const List<_MeditationData> _kMeditations = [
     subtitle: 'Kraft der heiligen Klänge',
     durationMin: 20,
     category: 'Spirituell',
-    color: Color(0xFFC79AFF),
+    color: Color(0xFFBB85FF),
     icon: Icons.music_note,
     description:
         'Nutze die Schwingungskraft heiliger Klänge um den Geist zu zentrieren.',
@@ -248,7 +248,7 @@ const List<_MeditationData> _kMeditations = [
     subtitle: 'Die Kraft innerer Bilder',
     durationMin: 20,
     category: 'Fortgeschritten',
-    color: Color(0xFF26A69A),
+    color: Color(0xFF22BAAC),
     icon: Icons.visibility,
     description:
         'Nutze die Kraft deiner Vorstellungskraft für innere Ruhe und deine Ziele.',
@@ -653,7 +653,7 @@ class _MeditationTimerScreenState extends State<MeditationTimerScreen>
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      const Color(0xFF26C6DA)
+                      const Color(0xFF1EDCF4)
                           .withValues(alpha: 0.2 + pulse * 0.1),
                       Colors.transparent,
                     ],
@@ -681,7 +681,7 @@ class _MeditationTimerScreenState extends State<MeditationTimerScreen>
                   const SizedBox(height: 4),
                   ShaderMask(
                     shaderCallback: (r) => const LinearGradient(
-                      colors: [Colors.white, Color(0xFFC79AFF)],
+                      colors: [Colors.white, Color(0xFFBB85FF)],
                     ).createShader(r),
                     child: const Text(
                       'Wähle deine Meditation',
@@ -1384,13 +1384,13 @@ class _CreatePersonalSheetState extends State<_CreatePersonalSheet> {
 
   static const _colors = [
     Color(0xFF7C4DFF),
-    Color(0xFF26C6DA),
+    Color(0xFF1EDCF4),
     Color(0xFF66BB6A),
     Color(0xFFEC407A),
-    Color(0xFFC79AFF),
+    Color(0xFFBB85FF),
     Color(0xFF8D6E63),
     Color(0xFF42A5F5),
-    Color(0xFFA855F7),
+    Color(0xFF9E38FF),
   ];
 
   static const _patterns = [
@@ -1777,7 +1777,7 @@ class _StatsBanner extends StatelessWidget {
       decoration: WBBoxDecoration(
         world: WBWorld.energie,
         gradient: const LinearGradient(
-          colors: [Color(0xFF7C4DFF), Color(0xFF26C6DA)],
+          colors: [Color(0xFF7C4DFF), Color(0xFF1EDCF4)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),

@@ -328,7 +328,7 @@ class _UsersTabState extends State<_UsersTab> {
           ? '@${u.username} wird Shadow-gesperrt.\n\nDer Nutzer sieht eigene '
               'Posts normal, aber andere Nutzer sehen sie nicht.'
           : '@${u.username} Shadow-Sperre wird aufgehoben.',
-      confirmColor: enable ? const Color(0xFF9C27B0) : Colors.teal,
+      confirmColor: enable ? const Color(0xFFAD22C5) : Colors.teal,
     );
     if (!confirmed) return;
     setState(() => _processing = true);
@@ -344,7 +344,7 @@ class _UsersTabState extends State<_UsersTab> {
         enable
             ? '👻 @${u.username} shadow-gesperrt'
             : '👻 Shadow-Sperre aufgehoben',
-        color: enable ? const Color(0xFF9C27B0) : Colors.teal,
+        color: enable ? const Color(0xFFAD22C5) : Colors.teal,
       );
       _load();
     } else {

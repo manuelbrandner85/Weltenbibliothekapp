@@ -110,7 +110,7 @@ const List<CrystalEntry> crystalLibrary = [
         'Suchtbefreiung'
       ],
       emoji: '💜',
-      displayColor: Color(0xFF9C27B0),
+      displayColor: Color(0xFFAD22C5),
       careNote:
           'Verblasst bei direkter Sonne -- nicht stundenlang ans Fenster.',
       howToUse:
@@ -551,7 +551,7 @@ const List<CrystalEntry> crystalLibrary = [
         'Heilung'
       ],
       emoji: '🩵',
-      displayColor: Color(0xFF26C6DA),
+      displayColor: Color(0xFF1EDCF4),
       careNote:
           'Empfindlich gegen Schweiss, Parfüm, Sonne. Mit Olivenöl sanft pflegen.',
       howToUse:
@@ -670,7 +670,7 @@ const List<CrystalEntry> crystalLibrary = [
       tags: ['Weisheit', 'Wahrheit', 'Loyalität', 'Klarheit'],
       intentions: ['Weisheit', 'Konzentration', 'Loyalität', 'Klarheit'],
       emoji: '🔵',
-      displayColor: Color(0xFF0D47A1),
+      displayColor: Color(0xFF0549B4),
       howToUse:
           'Vor wichtigen Prüfungen am Hals tragen. Bei Entscheidungs-Schwierigkeiten auf die Stirn.',
       birthMonths: [9],
@@ -828,7 +828,7 @@ const List<CrystalEntry> crystalLibrary = [
         'Inspiration'
       ],
       emoji: '🟦',
-      displayColor: Color(0xFF26C6DA),
+      displayColor: Color(0xFF1EDCF4),
       howToUse:
           'Bei Diät-Plänen am Hals tragen. Bei kreativen Blockaden in die Hand. Vor Präsentationen.',
       birthMonths: [],
@@ -905,7 +905,7 @@ const List<CrystalEntry> crystalLibrary = [
         'Sanftheit'
       ],
       emoji: '🩵',
-      displayColor: Color(0xFF4DD0E1),
+      displayColor: Color(0xFF4CE8FC),
       careNote: 'Sehr weich -- nicht in Wasser, nicht mit härteren Steinen.',
       howToUse:
           'Bei Konfliktgesprächen mitnehmen. Als Anhänger am Hals für authentischen Ausdruck.',
@@ -1067,7 +1067,7 @@ const List<CrystalEntry> crystalLibrary = [
         'Mut-zur-Veränderung'
       ],
       emoji: '🟣',
-      displayColor: Color(0xFF7B1FA2),
+      displayColor: Color(0xFF871AB5),
       howToUse: 'In Lebens-Übergangs-Phasen kontinuierlich am Körper tragen.',
       birthMonths: [],
       zodiac: ['Skorpion', 'Schütze']),
@@ -1092,7 +1092,7 @@ const List<CrystalEntry> crystalLibrary = [
         'Depression-Linderung'
       ],
       emoji: '💜',
-      displayColor: Color(0xFFCE93D8),
+      displayColor: Color(0xFFE091EE),
       careNote: 'Sehr weich -- bricht leicht. Trocken halten.',
       howToUse:
           'Bei Angstattacken in die Hand. Unter dem Kissen bei Albträumen. Beim Meditieren auf das dritte Auge.',
@@ -1164,7 +1164,7 @@ const List<CrystalEntry> crystalLibrary = [
       tags: ['Veränderung', 'Visionär', 'Mut'],
       intentions: ['Visionssuche', 'Mut-zur-Veränderung', 'Klarheit'],
       emoji: '🌪️',
-      displayColor: Color(0xFF3F51B5),
+      displayColor: Color(0xFF3F54CB),
       howToUse: 'Vor wichtigen Lebens-Entscheidungen meditativ in die Hand.',
       birthMonths: [],
       zodiac: ['Löwe', 'Schütze']),
@@ -1233,7 +1233,7 @@ const List<CrystalEntry> crystalLibrary = [
       tags: ['Schutz', 'Spirituell', 'Empath-Stein', 'Wahrheit'],
       intentions: ['Empath-Schutz', 'Spirituelle Wahrheit', 'Hohe Schwingung'],
       emoji: '💜',
-      displayColor: Color(0xFF6A1B9A),
+      displayColor: Color(0xFF7316AC),
       howToUse:
           'Für hochsensible Menschen als Schutzschmuck. Beim Channeling auf der Krone.',
       birthMonths: [],
@@ -1474,7 +1474,7 @@ const List<CrystalEntry> crystalLibrary = [
       tags: ['Aura', 'Selbstreinigend', 'Alignment', 'Wahrheit'],
       intentions: ['Aura-Alignment', 'Selbstreinigung', 'Wahrheit', 'Klarheit'],
       emoji: '🔵',
-      displayColor: Color(0xFF1976D2),
+      displayColor: Color(0xFF107EEB),
       cleansing: 'Selbstreinigend -- keine Pflege nötig.',
       howToUse:
           'Vor Meditation entlang der Wirbelsäule führen. Im Büro für mentale Klarheit.',

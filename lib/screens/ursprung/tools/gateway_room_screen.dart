@@ -24,7 +24,7 @@ class GatewayRoomScreen extends StatefulWidget {
 
 class _GatewayRoomScreenState extends State<GatewayRoomScreen>
     with SingleTickerProviderStateMixin {
-  static const _cyan = Color(0xFF00D4AA);
+  static const _cyan = Color(0xFF00E9BB);
   static const _cyanAccent = Color(0xFF00FFD4);
   static const _bgDeep = Color(0xFF090705);
 
@@ -41,7 +41,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
       'Wach im Kopf, Körper ruht',
       'Du achtest nur noch nach innen. Bilder und Gedanken dürfen kommen.',
       7.83,
-      Color(0xFF00D4AA),
+      Color(0xFF00E9BB),
     ),
     _FocusLevel(
       'Stufe 15',
@@ -595,7 +595,7 @@ class _GatewayHistoryScreen extends StatefulWidget {
 }
 
 class _GatewayHistoryScreenState extends State<_GatewayHistoryScreen> {
-  static const _cyan = Color(0xFF00D4AA);
+  static const _cyan = Color(0xFF00E9BB);
   static const _bgDeep = Color(0xFF090705);
 
   bool _loading = true;

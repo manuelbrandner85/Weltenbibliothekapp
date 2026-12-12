@@ -212,7 +212,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                 ),
 
               // 📍 B9: Live-Pins-Layer (gepulste Marker, auto-expire 5min)
-              const LivePinsLayer(world: 'energie', accent: Color(0xFF9C27B0)),
+              const LivePinsLayer(world: 'energie', accent: Color(0xFFAD22C5)),
 
               // LEY-LINES
               if (_showLeyLines)
@@ -226,7 +226,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                 final markers = _buildMarkers();
                 return MapClusteringHelper.createClusterLayer(
                   markers: markers,
-                  clusterColor: const Color(0xFF9C27B0),
+                  clusterColor: const Color(0xFFAD22C5),
                   maxClusterRadius:
                       MapClusteringHelper.calculateOptimalClusterRadius(
                           markers.length),
@@ -249,13 +249,13 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                   color: const Color(0xFF17131A).withValues(alpha: 0.92),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                      color: const Color(0xFF9C27B0).withValues(alpha: 0.4)),
+                      color: const Color(0xFFAD22C5).withValues(alpha: 0.4)),
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(Icons.search_off,
-                        color: Color(0xFF9C27B0), size: 32),
+                        color: Color(0xFFAD22C5), size: 32),
                     const SizedBox(height: 8),
                     Text(
                       _searchQuery.isNotEmpty
@@ -305,7 +305,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
                             colors: [
-                              const Color(0xFF9C27B0)
+                              const Color(0xFFAD22C5)
                                   .withValues(alpha: alpha.clamp(0.0, 0.06)),
                               Colors.transparent,
                             ],
@@ -355,7 +355,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                                     color: Colors.black.withValues(alpha: 0.45),
                                     borderRadius: BorderRadius.circular(20),
                                     border: Border.all(
-                                        color: const Color(0xFF9C27B0)
+                                        color: const Color(0xFFAD22C5)
                                             .withValues(alpha: 0.4)),
                                   ),
                                   child: const Row(
@@ -413,7 +413,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
               color: const Color(0xB31A0F2E),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: const Color(0xFFA855F7).withValues(alpha: 0.35),
+                color: const Color(0xFF9E38FF).withValues(alpha: 0.35),
                 width: 1,
               ),
               boxShadow: [
@@ -423,7 +423,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                   offset: const Offset(0, 8),
                 ),
                 BoxShadow(
-                  color: const Color(0xFFA855F7).withValues(alpha: 0.14),
+                  color: const Color(0xFF9E38FF).withValues(alpha: 0.14),
                   blurRadius: 32,
                 ),
               ],
@@ -503,7 +503,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                 _selectedCategory = null; // "Alle" auswählen
               });
             },
-            color: const Color(0xFF9C27B0),
+            color: const Color(0xFFAD22C5),
           ),
           const SizedBox(width: 8),
 
@@ -701,7 +701,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
           const LatLng(38.4824, 22.5010), // Delphi
         ]),
         strokeWidth: 2,
-        color: const Color(0xFF00BCD4).withAlpha((0.5 * 255).round()),
+        color: const Color(0xFF00D3ED).withAlpha((0.5 * 255).round()),
       ),
 
       // ━━━ HIMALAYA-CHAKRA-LINIE
@@ -716,7 +716,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
           const LatLng(19.0760, 72.8777), // Mumbai
         ]),
         strokeWidth: 2,
-        color: const Color(0xFF9C27B0).withAlpha((0.5 * 255).round()),
+        color: const Color(0xFFAD22C5).withAlpha((0.5 * 255).round()),
       ),
 
       // ━━━ HYPERBOREAN-LINIE (Nord-Süd durch Europa)
@@ -818,7 +818,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
           const LatLng(-25.3444, 131.0369), // Uluru
         ]),
         strokeWidth: 2,
-        color: const Color(0xFF673AB7).withAlpha((0.45 * 255).round()),
+        color: const Color(0xFF6E39CD).withAlpha((0.45 * 255).round()),
       ),
     ];
   }
@@ -1129,7 +1129,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            CircularProgressIndicator(color: Color(0xFF9C27B0), strokeWidth: 2),
+            CircularProgressIndicator(color: Color(0xFFAD22C5), strokeWidth: 2),
             SizedBox(height: 12),
             Text('Suche Bilder…',
                 style: TextStyle(color: Colors.white54, fontSize: 14)),
@@ -1275,9 +1275,9 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
               height: isCurrent ? 10 : 7,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: isCurrent ? const Color(0xFF9C27B0) : Colors.transparent,
+                color: isCurrent ? const Color(0xFFAD22C5) : Colors.transparent,
                 border: Border.all(
-                  color: const Color(0xFF9C27B0).withValues(alpha: 0.7),
+                  color: const Color(0xFFAD22C5).withValues(alpha: 0.7),
                   width: 1.5,
                 ),
               ),
@@ -1329,7 +1329,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
     if (allVideos.isEmpty && _ytLoading) {
       return const Center(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          CircularProgressIndicator(color: Color(0xFF9C27B0), strokeWidth: 2),
+          CircularProgressIndicator(color: Color(0xFFAD22C5), strokeWidth: 2),
           SizedBox(height: 12),
           Text('Suche Videos…',
               style: TextStyle(color: Colors.white54, fontSize: 14)),
@@ -1364,8 +1364,8 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: isPlaying
-                  ? const Color(0xFF9C27B0)
-                  : const Color(0xFF9C27B0).withValues(alpha: 0.3),
+                  ? const Color(0xFFAD22C5)
+                  : const Color(0xFFAD22C5).withValues(alpha: 0.3),
               width: isPlaying ? 2 : 1,
             ),
             color: Colors.black.withValues(alpha: 0.3),
@@ -1393,7 +1393,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                   child: Center(
                 child: Icon(
                   isPlaying ? Icons.stop_circle : Icons.play_circle_fill,
-                  color: const Color(0xFF9C27B0),
+                  color: const Color(0xFFAD22C5),
                   size: 32,
                 ),
               )),
@@ -1463,7 +1463,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
 
   // Feature E: Radial circular layer menu
   Widget _buildRadialLayerMenu() {
-    const accent = Color(0xFFA855F7);
+    const accent = Color(0xFF9E38FF);
     const layers = [
       ('street', Icons.map, 'Straße'),
       ('satellite', Icons.satellite, 'Satellit'),
@@ -1603,7 +1603,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
   // ───────────────────────────────────────────────────────────────────
   Future<void> _showLivePinModal(BuildContext context, LatLng latlng) async {
     final controller = TextEditingController();
-    const accent = Color(0xFF9C27B0);
+    const accent = Color(0xFFAD22C5);
     final messenger = ScaffoldMessenger.of(context);
     final user = Supabase.instance.client.auth.currentUser;
     final userMeta = user?.userMetadata ?? const {};
@@ -2055,11 +2055,11 @@ enum EnergieCategory {
       case EnergieCategory.leyLines:
         return const Color(0xFFFFEB3B); // Gelb
       case EnergieCategory.chakraPoints:
-        return const Color(0xFF9C27B0); // Lila
+        return const Color(0xFFAD22C5); // Lila
       case EnergieCategory.kraftorte:
         return const Color(0xFF4CAF50); // Grün
       case EnergieCategory.meditationCenters:
-        return const Color(0xFF00BCD4); // Cyan
+        return const Color(0xFF00D3ED); // Cyan
       case EnergieCategory.sacredSites:
         return const Color(0xFFFF9800); // Orange
       case EnergieCategory.vortexPoints:
@@ -2071,15 +2071,15 @@ enum EnergieCategory {
       case EnergieCategory.ancientWisdom:
         return const Color(0xFF8BC34A); // Hellgrün
       case EnergieCategory.spiritualTeachings:
-        return const Color(0xFF673AB7); // Tiefviolett
+        return const Color(0xFF6E39CD); // Tiefviolett
       case EnergieCategory.consciousnessShifts:
-        return const Color(0xFF00BCD4); // Türkis
+        return const Color(0xFF00D3ED); // Türkis
       case EnergieCategory.cosmicEvents:
         return const Color(0xFFFFEB3B); // Gold
       case EnergieCategory.energyDisasters:
         return const Color(0xFFFF5722); // Tiefes Orange
       case EnergieCategory.dimensionalPortals:
-        return const Color(0xFF9C27B0); // Magenta
+        return const Color(0xFFAD22C5); // Magenta
       case EnergieCategory.collectiveTrauma:
         return const Color(0xFF607D8B); // Blaugrau
       case EnergieCategory.awakeningMoments:

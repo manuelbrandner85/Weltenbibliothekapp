@@ -54,8 +54,8 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _accent = Color(0xFFA855F7);
-  static const Color _gold = Color(0xFFC79AFF);
+  static const Color _accent = Color(0xFF9E38FF);
+  static const Color _gold = Color(0xFFBB85FF);
 
   /// Local time at the birth place, noon without a birth time.
   DateTime? _birthDate;
@@ -319,7 +319,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                   RechenwegBox(
                     tool: 'Geburtshoroskop',
                     ueberlieferung: 'horoskop',
-                    accent: const Color(0xFFC79AFF),
+                    accent: const Color(0xFFBB85FF),
                     schritte: [
                       RechenSchritt('Sonnenzeichen',
                           tierkreisName(_chart!.planets['sun']!.longitude),
@@ -615,13 +615,13 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
         padding: const EdgeInsets.all(14),
         decoration: WBBoxDecoration(
           world: WBWorld.energie,
-          color: Color(0xFFC79AFF).withValues(alpha: 0.08),
+          color: Color(0xFFBB85FF).withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: Color(0xFFC79AFF).withValues(alpha: 0.4)),
+          border: Border.all(color: Color(0xFFBB85FF).withValues(alpha: 0.4)),
         ),
         child: Row(children: [
           const Icon(Icons.info_outline_rounded,
-              color: Color(0xFFC79AFF), size: 18),
+              color: Color(0xFFBB85FF), size: 18),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -811,11 +811,11 @@ class _ZodiacWheelPainter extends CustomPainter {
     Color(0xFF42A5F5),
     Color(0xFFFF7043),
     Color(0xFF66BB6A),
-    Color(0xFFA855F7),
-    Color(0xFF7B1FA2),
+    Color(0xFF9E38FF),
+    Color(0xFF871AB5),
     Color(0xFFEF6C00),
     Color(0xFF4E342E),
-    Color(0xFF26C6DA),
+    Color(0xFF1EDCF4),
     Color(0xFF7C4DFF),
   ];
 

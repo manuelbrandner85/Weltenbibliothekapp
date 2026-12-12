@@ -44,7 +44,7 @@ class _SynchronizitaetenLoggerScreenState
   static const Color _gold = Color(0xFFFFD700);
 
   static const _cats = [
-    _SyncCat('numbers', '🔢 Zahlen-Muster', Color(0xFF26C6DA)),
+    _SyncCat('numbers', '🔢 Zahlen-Muster', Color(0xFF1EDCF4)),
     _SyncCat('animals', '🦅 Tier-Begegnung', Color(0xFF66BB6A)),
     _SyncCat('meeting', '👋 Begegnung', Color(0xFFFFA726)),
     _SyncCat('dream', '🌙 Traum→Realität', Color(0xFF7C4DFF)),

@@ -90,7 +90,7 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF1976D2), Color(0xFF000000)],
+            colors: [Color(0xFF107EEB), Color(0xFF000000)],
           ),
         ),
         child: Column(
@@ -201,7 +201,7 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
                   tooltip: mine ? 'Aus Meine Kristalle nehmen' : 'Habe ich',
                   icon: Icon(
                     mine ? Icons.star : Icons.star_border,
-                    color: mine ? const Color(0xFFC79AFF) : Colors.white54,
+                    color: mine ? const Color(0xFFBB85FF) : Colors.white54,
                   ),
                   onPressed: () => _toggle(c),
                 ),
@@ -229,7 +229,7 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFFC79AFF),
+                  color: Color(0xFFBB85FF),
                 ),
               ),
               const SizedBox(height: 4),

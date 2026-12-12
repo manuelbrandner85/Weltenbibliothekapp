@@ -198,7 +198,7 @@ ${_getElementDescription(dominant)}
       'quality': 'Kardinal',
       'keywords': 'Fürsorglichkeit, Emotionalität, Intuition',
       'description': 'Tiefe Gefühle und Empathie prägen dein Wesen.',
-      'color': 0xFF00BCD4,
+      'color': 0xFF00D3ED,
       'icon': Icons.water_drop,
     },
     {
@@ -238,7 +238,7 @@ ${_getElementDescription(dominant)}
       'quality': 'Fix',
       'keywords': 'Intensität, Transformation, Tiefe',
       'description': 'Leidenschaft und Wandlungskraft definieren dich.',
-      'color': 0xFF9C27B0,
+      'color': 0xFFAD22C5,
       'icon': Icons.water,
     },
     {

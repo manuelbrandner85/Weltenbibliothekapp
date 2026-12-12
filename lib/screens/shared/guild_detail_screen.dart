@@ -33,8 +33,8 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
   static const Map<String, Color> _worldColors = {
     'materie': Color(0xFFE53935),
     'energie': Color(0xFF7C4DFF),
-    'vorhang': Color(0xFFC9A84C),
-    'ursprung': Color(0xFF00D4AA),
+    'vorhang': Color(0xFFEBBE3A),
+    'ursprung': Color(0xFF00E9BB),
   };
 
   static const Map<String, String> _worldLabels = {
@@ -1255,7 +1255,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
       case 'leader':
         return const Color(0xFFF9A825); // Gold
       case 'elder':
-        return const Color(0xFF00D4AA); // Cyan
+        return const Color(0xFF00E9BB); // Cyan
       default:
         return accentColor.withAlpha(200);
     }

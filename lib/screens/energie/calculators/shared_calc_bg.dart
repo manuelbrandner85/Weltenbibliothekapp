@@ -13,8 +13,8 @@ class CalcAnimatedBg extends StatefulWidget {
 
   const CalcAnimatedBg({
     super.key,
-    this.primaryColor = const Color(0xFFA855F7),
-    this.secondaryColor = const Color(0xFF26C6DA),
+    this.primaryColor = const Color(0xFF9E38FF),
+    this.secondaryColor = const Color(0xFF1EDCF4),
     required this.child,
   });
 

@@ -15,7 +15,7 @@ import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../../widgets/welten/wissen_bausteine.dart';
 
-const _gold = Color(0xFFC9A84C);
+const _gold = Color(0xFFEBBE3A);
 const _text = TextStyle(color: Colors.white70, fontSize: 15, height: 1.45);
 const _soft = TextStyle(color: Colors.white54, fontSize: 13, height: 1.4);
 

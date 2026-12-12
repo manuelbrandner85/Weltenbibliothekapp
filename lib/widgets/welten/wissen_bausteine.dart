@@ -6,7 +6,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/welten_wissen_service.dart';
 
-const _gold = Color(0xFFC9A84C);
+const _gold = Color(0xFFEBBE3A);
 
 String belegWort(Beleg b) => switch (b) {
       Beleg.belegt => 'belegt',

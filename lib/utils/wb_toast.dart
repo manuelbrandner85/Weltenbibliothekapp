@@ -94,7 +94,7 @@ class _ToastViewState extends State<_ToastView>
       case _ToastKind.error:
         return const Color(0xFFE53935);
       case _ToastKind.info:
-        return const Color(0xFFC9A84C);
+        return const Color(0xFFEBBE3A);
     }
   }
 

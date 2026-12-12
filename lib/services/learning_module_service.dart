@@ -113,7 +113,7 @@ class LearningModuleService {
       emoji: '🔢',
       description: 'Pythagoreische Numerologie — die 9 Grundzahlen',
       storageKey: 'lr_numerology_9',
-      accent: const Color(0xFF9C27B0),
+      accent: const Color(0xFFAD22C5),
       entries: numerologyLifePath9,
     ),
     LearningModule(
@@ -129,7 +129,7 @@ class LearningModuleService {
       emoji: '🧠',
       description: 'Carol Pearson — die 12 Hauptarchetypen in 4 Stufen',
       storageKey: 'lr_archetypes_12',
-      accent: const Color(0xFF673AB7),
+      accent: const Color(0xFF6E39CD),
       entries: archetypes12,
     ),
     LearningModule(
@@ -137,7 +137,7 @@ class LearningModuleService {
       emoji: '🏛️',
       description: 'Griechisches Pantheon — die 12 Olympier (Hesiod, Homer)',
       storageKey: 'lr_olympian_12',
-      accent: const Color(0xFF6A1B9A),
+      accent: const Color(0xFF7316AC),
       entries: olympianGods12,
     ),
     LearningModule(
@@ -178,7 +178,7 @@ class LearningModuleService {
       emoji: '🌳',
       description: 'Hebräische Mystik — Verbindungen im Lebensbaum',
       storageKey: 'lr_kabbalah_22',
-      accent: const Color(0xFF00BCD4),
+      accent: const Color(0xFF00D3ED),
       entries: kabbalahPaths22,
     ),
     LearningModule(

@@ -76,7 +76,7 @@ class ArchetypeEngine {
       'strength': 'Transformation, Vision, Macht',
       'weakness': 'Manipulation, Größenwahn',
       'element': 'Äther',
-      'color': Color(0xFF9C27B0),
+      'color': Color(0xFFAD22C5),
       'keywords': ['Transformation', 'Macht', 'Vision', 'Alchemie'],
     },
     6: {
@@ -160,7 +160,7 @@ class ArchetypeEngine {
       'strength': 'Kreativität, Imagination, Innovation',
       'weakness': 'Perfektionismus, Realitätsferne',
       'element': 'Äther',
-      'color': Color(0xFF7E57C2),
+      'color': Color(0xFF895AD9),
       'keywords': ['Kreativität', 'Innovation', 'Vision', 'Schöpfung'],
     },
   };

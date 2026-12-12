@@ -157,7 +157,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
         type: 'Elite',
         influence: 94,
         position: const Offset(-600, -300),
-        color: const Color(0xFF9C27B0),
+        color: const Color(0xFFAD22C5),
         description:
             'Historische Bankendynastie. Finanziert beide Seiten von Kriegen. Zentral bank-Gründungen.',
       ),
@@ -167,7 +167,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
         type: 'Elite',
         influence: 92,
         position: const Offset(-650, 150),
-        color: const Color(0xFF9C27B0),
+        color: const Color(0xFFAD22C5),
         description:
             'Öl-Dynastie. Finanziert WHO, Bildungssystem, Medizin. "Lock Step" Pandemie-Szenario 2010.',
       ),
@@ -279,7 +279,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
         type: 'Tech',
         influence: 82,
         position: const Offset(200, 550),
-        color: const Color(0xFF00BCD4),
+        color: const Color(0xFF00D3ED),
         description:
             'Peter Thiel. CIA/NSA Überwachung. Kriegs-KI. Dragnet-Systeme.',
       ),
@@ -299,7 +299,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
         type: 'Tech',
         influence: 78,
         position: const Offset(600, 300),
-        color: const Color(0xFF00BCD4),
+        color: const Color(0xFF00D3ED),
         description:
             'Sam Altman. ChatGPT. AGI-Entwicklung. Microsoft-Partnerschaft.',
       ),
@@ -309,7 +309,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
         type: 'Tech',
         influence: 76,
         position: const Offset(-550, 450),
-        color: const Color(0xFF00BCD4),
+        color: const Color(0xFF00D3ED),
         description:
             'Demis Hassabis. AlphaGo. KI für Proteinforschung. NHS-Daten Zugang.',
       ),
@@ -391,7 +391,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
         type: 'Elite',
         influence: 93,
         position: const Offset(100, -50),
-        color: const Color(0xFF9C27B0),
+        color: const Color(0xFFAD22C5),
         description:
             'Größter WHO-Spender nach USA. GAVI Impf-Allianz. Event 201. Landwirt #1 in USA.',
       ),
@@ -401,7 +401,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
         type: 'Elite',
         influence: 87,
         position: const Offset(250, 100),
-        color: const Color(0xFF9C27B0),
+        color: const Color(0xFFAD22C5),
         description:
             'Gates-finanziert. Diplomatische Immunität in Genf. Globale Impf-Kampagnen.',
       ),
@@ -544,7 +544,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
         type: 'Politik',
         influence: 91,
         position: const Offset(-200, -150),
-        color: const Color(0xFF9C27B0),
+        color: const Color(0xFFAD22C5),
         description:
             'David Rockefeller Gründung. US-Außenpolitik Think Tank. Präsidenten, Außenminister, CIA-Direktoren.',
       ),
@@ -554,7 +554,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
         type: 'Politik',
         influence: 88,
         position: const Offset(200, -150),
-        color: const Color(0xFF9C27B0),
+        color: const Color(0xFFAD22C5),
         description:
             'Zbigniew Brzezinski & David Rockefeller. USA-Europa-Asien Elite-Koordination.',
       ),
@@ -564,7 +564,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
         type: 'Elite',
         influence: 92,
         position: const Offset(0, -200),
-        color: const Color(0xFF9C27B0),
+        color: const Color(0xFFAD22C5),
         description:
             'Geheime Jahrestreffen seit 1954. Keine Öffentlichkeit, keine Presse. Prince Bernhard Gründung.',
       ),
@@ -573,7 +573,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
         name: 'Vereinte Nationen',
         type: 'Politik',
         influence: 89,
-        color: const Color(0xFF673AB7),
+        color: const Color(0xFF6E39CD),
         position: const Offset(-100, -250),
         description:
             'Rockefeller Land-Spende. Agenda 2030. WHO, UNESCO, UNICEF. Globale Governance.',
@@ -584,7 +584,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
         type: 'Politik',
         influence: 87,
         position: const Offset(100, -250),
-        color: const Color(0xFF673AB7),
+        color: const Color(0xFF6E39CD),
         description:
             'Tedros Adhanom. Gates ist größter Spender. Pandemie-Vertrag. Internationale Gesundheitsvorschriften.',
       ),
@@ -872,7 +872,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
         decoration: const WBBoxDecoration(
           world: WBWorld.materie,
           gradient: LinearGradient(
-            colors: [Color(0xFF0D47A1), Color(0xFF1A1A1A), Color(0xFF000000)],
+            colors: [Color(0xFF0549B4), Color(0xFF1A1A1A), Color(0xFF000000)],
           ),
         ),
         child: SafeArea(
@@ -919,7 +919,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                             IconButton(
                               tooltip: '3D-Globus',
                               icon: const Icon(Icons.public_rounded,
-                                  color: Color(0xFF3B82F6)),
+                                  color: Color(0xFF1970FF)),
                               onPressed: () => Navigator.of(context).push(
                                 MaterialPageRoute(
                                     builder: (_) => const _GlobeScreen()),
@@ -1398,7 +1398,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
             _buildLegendItem('Tech', const Color(0xFF2196F3)),
             _buildLegendItem('Pharma', const Color(0xFF4CAF50)),
             _buildLegendItem('Medien', const Color(0xFFFF9800)),
-            _buildLegendItem('Politik', const Color(0xFF9C27B0)),
+            _buildLegendItem('Politik', const Color(0xFFAD22C5)),
             _buildLegendItem('Elite', const Color(0xFFF44336)),
             _buildLegendItem('Energie', const Color(0xFFFFEB3B)),
             _buildLegendItem('Militär', const Color(0xFF795548)),
@@ -1598,7 +1598,7 @@ class _GlobeScreen extends StatelessWidget {
       body: const WBTurntableStage(
         atlas: 'assets/models/turntables/globe_materie.webp',
         semanticLabel: '3D-Erdglobus',
-        accent: Color(0xFF3B82F6),
+        accent: Color(0xFF1970FF),
       ),
     );
   }

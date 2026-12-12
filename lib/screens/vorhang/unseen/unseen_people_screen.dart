@@ -18,7 +18,7 @@ import 'unseen_screen.dart';
 const _text = TextStyle(color: Colors.white, fontSize: 16, height: 1.45);
 const _quiet = TextStyle(color: Colors.white70, fontSize: 14, height: 1.4);
 final _button = FilledButton.styleFrom(
-  backgroundColor: const Color(0xFFC9A84C),
+  backgroundColor: const Color(0xFFEBBE3A),
   foregroundColor: Colors.black,
   minimumSize: const Size(48, 48),
 );

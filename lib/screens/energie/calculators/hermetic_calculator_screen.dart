@@ -123,15 +123,15 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
             title: const Text(
               'Hermetische Gesetze',
               style: TextStyle(
-                color: Color(0xFFC79AFF),
+                color: Color(0xFFBB85FF),
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
               ),
             ),
             bottom: TabBar(
               controller: _tabCtrl,
-              indicatorColor: const Color(0xFFC79AFF),
-              labelColor: const Color(0xFFC79AFF),
+              indicatorColor: const Color(0xFFBB85FF),
+              labelColor: const Color(0xFFBB85FF),
               unselectedLabelColor: Colors.white38,
               isScrollable: true,
               tabAlignment: TabAlignment.start,
@@ -169,7 +169,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
           width: 56,
           height: 56,
           alignment: Alignment.center,
-          decoration: const WBCoinDecoration(Color(0xFF7A4FB5)),
+          decoration: const WBCoinDecoration(Color(0xFF8552CB)),
           child: const Text(
             '∞',
             style: TextStyle(fontSize: 34, color: WBCoinDecoration.ink),
@@ -189,7 +189,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text('Gesetz des Tages',
-                  style: TextStyle(color: Color(0xFFC79AFF), fontSize: 14)),
+                  style: TextStyle(color: Color(0xFFBB85FF), fontSize: 14)),
               const SizedBox(height: 4),
               Text(law.name,
                   style: const TextStyle(
@@ -212,7 +212,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
           return RechenwegBox(
             tool: 'Hermetik',
             ueberlieferung: 'hermetik',
-            accent: const Color(0xFFC79AFF),
+            accent: const Color(0xFFBB85FF),
             schritte: [
               RechenSchritt('Gesetz des Tages', law.name,
                   rechnung: 'Seit dem 1. Januar 2024 sind $days Tage '
@@ -302,7 +302,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                     child: Container(
                       width: 120,
                       height: 120,
-                      decoration: WBCoinDecoration(Color(0xFF7A4FB5)),
+                      decoration: WBCoinDecoration(Color(0xFF8552CB)),
                       child: Center(
                         child: Text(
                           _breathCtrl.value > 0.5 ? 'Einatmen' : 'Ausatmen',
@@ -325,7 +325,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
           Text(
             '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}',
             style: const TextStyle(
-              color: Color(0xFFC79AFF),
+              color: Color(0xFFBB85FF),
               fontSize: 48,
               fontWeight: FontWeight.w300,
               fontFeatures: [FontFeature.tabularFigures()],
@@ -340,7 +340,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
             child: LinearProgressIndicator(
               value: progress,
               backgroundColor: Colors.white.withValues(alpha: 0.1),
-              valueColor: const AlwaysStoppedAnimation(Color(0xFFC79AFF)),
+              valueColor: const AlwaysStoppedAnimation(Color(0xFFBB85FF)),
               minHeight: 4,
             ),
           ),
@@ -357,7 +357,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                 world: WBWorld.energie,
                 borderRadius: BorderRadius.circular(24),
                 gradient: const LinearGradient(
-                  colors: [Color(0xFFC79AFF), Color(0xFFA855F7)],
+                  colors: [Color(0xFFBB85FF), Color(0xFF9E38FF)],
                 ),
               ),
               child: Center(
@@ -383,7 +383,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
               color: Colors.white.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFFC79AFF).withValues(alpha: 0.2),
+                color: const Color(0xFFBB85FF).withValues(alpha: 0.2),
               ),
             ),
             child: Column(
@@ -392,12 +392,12 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                 Row(
                   children: [
                     const Icon(Icons.auto_awesome,
-                        color: Color(0xFFC79AFF), size: 20),
+                        color: Color(0xFFBB85FF), size: 20),
                     const SizedBox(width: 8),
                     Text(
                       'Wie oben, so unten',
                       style: TextStyle(
-                        color: const Color(0xFFC79AFF).withValues(alpha: 0.9),
+                        color: const Color(0xFFBB85FF).withValues(alpha: 0.9),
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -443,7 +443,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
             color: Colors.white.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: const Color(0xFFC79AFF).withValues(alpha: 0.15),
+              color: const Color(0xFFBB85FF).withValues(alpha: 0.15),
             ),
           ),
           child: Column(
@@ -457,7 +457,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                     style: TextStyle(
                       fontSize: 60,
                       height: 0.7,
-                      color: const Color(0xFFC79AFF).withValues(alpha: 0.4),
+                      color: const Color(0xFFBB85FF).withValues(alpha: 0.4),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -480,7 +480,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                 child: Text(
                   '— ${axiom['source']}',
                   style: TextStyle(
-                    color: const Color(0xFFC79AFF).withValues(alpha: 0.6),
+                    color: const Color(0xFFBB85FF).withValues(alpha: 0.6),
                     fontSize: 14,
                   ),
                 ),
@@ -512,7 +512,7 @@ class _LawCardState extends State<_LawCard> {
 
   @override
   Widget build(BuildContext context) {
-    const color = Color(0xFFC79AFF);
+    const color = Color(0xFFBB85FF);
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: WBBoxDecoration(
@@ -695,7 +695,7 @@ class _AlchemyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const color = Color(0xFFC79AFF);
+    const color = Color(0xFFBB85FF);
     return Container(
       decoration: WBBoxDecoration(
         world: WBWorld.energie,
@@ -880,7 +880,7 @@ const List<Map<String, dynamic>> _kAlchemySymbols = [
     'glyph': '⚗',
     'name': 'Stein der Weisen',
     'element': 'Das große Ziel',
-    'color': Color(0xFFAB47BC),
+    'color': Color(0xFFCE31E8),
     'meaning':
         'Er sollte Blei in Gold verwandeln. Gefunden hat ihn niemand. Viele lasen ihn als Bild dafür, selbst zu reifen.',
     'spiritual': 'Reifen · Vollendung',
@@ -889,7 +889,7 @@ const List<Map<String, dynamic>> _kAlchemySymbols = [
     'glyph': '✶',
     'name': 'Elixier',
     'element': 'Der fünfte Stoff',
-    'color': Color(0xFF26C6DA),
+    'color': Color(0xFF1EDCF4),
     'meaning':
         'Ein sagenhafter Trank, der gesund und jung halten sollte. Heute ein Bild für das, was dir neue Kraft gibt.',
     'spiritual': 'Leben · Kraft',

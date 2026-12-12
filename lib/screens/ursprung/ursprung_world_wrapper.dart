@@ -67,7 +67,7 @@ class _UrsprungWorldWrapperState extends State<UrsprungWorldWrapper> {
           title: 'Ursprung',
           leading: IconButton(
             tooltip: 'Zurück',
-            icon: const Icon(Icons.arrow_back, color: Color(0xFF00D4AA)),
+            icon: const Icon(Icons.arrow_back, color: Color(0xFF00E9BB)),
             onPressed: () => Navigator.of(context).pop(),
           ),
         ),

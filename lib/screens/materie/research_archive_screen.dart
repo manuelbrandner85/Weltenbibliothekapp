@@ -71,7 +71,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const accent = Color(0xFF3B82F6);
+    const accent = Color(0xFF1970FF);
     const bg = Color(0xFF070708);
 
     return WBScaffold(
@@ -100,7 +100,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
                 ),
                 child: const Center(
                   child: Icon(Icons.auto_stories_rounded,
-                      size: 48, color: Color(0x333B82F6)),
+                      size: 48, color: Color(0x331970FF)),
                 ),
               ),
             ),
@@ -118,7 +118,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
                     hintStyle:
                         TextStyle(color: Colors.white.withValues(alpha: 0.5)),
                     prefixIcon:
-                        const Icon(Icons.search, color: Color(0xFF3B82F6)),
+                        const Icon(Icons.search, color: Color(0xFF1970FF)),
                     suffixIcon: _searchCtrl.text.isNotEmpty
                         ? IconButton(
                             tooltip: 'Leeren',

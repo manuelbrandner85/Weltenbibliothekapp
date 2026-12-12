@@ -27,8 +27,8 @@ import '../../../widgets/wb_empty_text.dart';
 //   Tab 2: Lexikon   (Zeichen / Planeten-Bedeutungen)
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kPrimary = Color(0xFFA855F7); // Dunkelblau
-const _kSecondary = Color(0xFFC79AFF); // Gold
+const _kPrimary = Color(0xFF9E38FF); // Dunkelblau
+const _kSecondary = Color(0xFFBB85FF); // Gold
 // Legacy alias:
 const _kIndigo = Color(0xFFB9A6E8);
 const _kDarkBg = Color(0xFF070608);
@@ -510,7 +510,7 @@ class _NewChartTabState extends State<_NewChartTab> {
           RechenwegBox(
             tool: 'Geburtshoroskop',
             ueberlieferung: 'horoskop',
-            accent: const Color(0xFFC79AFF),
+            accent: const Color(0xFFBB85FF),
             schritte: [
               RechenSchritt('Sonnenzeichen',
                   tierkreisName(_result!.planets['sun']!.longitude),

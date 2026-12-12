@@ -163,7 +163,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
     {
       'name': 'Kronen-Chakra',
       'sanskrit': 'Sahasrara',
-      'color': Color(0xFF9C27B0),
+      'color': Color(0xFFAD22C5),
       'emoji': '🟣',
       'element': 'Bewusstsein',
       'location': 'Scheitel',
@@ -540,7 +540,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
           title: const Text('Dein Chakra-Profil'),
           actions: [
             IconButton(
-              icon: const Icon(Icons.history_rounded, color: Color(0xFFC79AFF)),
+              icon: const Icon(Icons.history_rounded, color: Color(0xFFBB85FF)),
               tooltip: 'Verlauf',
               onPressed: () => Navigator.push(
                 context,
@@ -597,11 +597,11 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Row(children: [
-            Icon(Icons.graphic_eq_rounded, color: Color(0xFFC79AFF), size: 18),
+            Icon(Icons.graphic_eq_rounded, color: Color(0xFFBB85FF), size: 18),
             SizedBox(width: 8),
             Text('Schwache Chakren harmonisieren',
                 style: TextStyle(
-                    color: Color(0xFFC79AFF),
+                    color: Color(0xFFBB85FF),
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.4)),

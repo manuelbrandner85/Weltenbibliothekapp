@@ -120,7 +120,7 @@ const Map<QuizWorld, QuizWorldInfo> _kWorldInfo = <QuizWorld, QuizWorldInfo>{
     world: QuizWorld.glitch,
     name: 'Glitch-Welt',
     emoji: '🌀',
-    color: Color(0xFF00BCD4),
+    color: Color(0xFF00D3ED),
     description:
         'Du erkennst Risse im Alltag. Realität ist für dich Verhandlungssache.',
   ),
@@ -600,7 +600,7 @@ class _OrbsLayer extends StatelessWidget {
             right: 30 + math.cos(t * 0.5) * 20,
             top: 240 + math.sin(t * 0.4) * 18,
             size: 180,
-            color: const Color(0xFF00BCD4).withValues(alpha: 0.16),
+            color: const Color(0xFF00D3ED).withValues(alpha: 0.16),
           ),
           _orb(
             left: 80 + math.cos(t * 0.3) * 14,

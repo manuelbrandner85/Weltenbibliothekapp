@@ -18,7 +18,7 @@ class VorhangBranchPath extends StatelessWidget {
     super.key,
     required this.modules,
     required this.onTap,
-    this.accent = const Color(0xFFC9A84C),
+    this.accent = const Color(0xFFEBBE3A),
     this.accentDim = const Color(0xFF8A7531),
   });
 

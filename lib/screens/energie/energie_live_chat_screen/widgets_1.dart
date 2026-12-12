@@ -96,7 +96,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
   /// Sends a chat tool and keeps what is typed so far.
   Future<void> _useTool() async {
     final text =
-        await pickChatTool(context, 'energie', const Color(0xFF9B51E0));
+        await pickChatTool(context, 'energie', const Color(0xFFA951FB));
     if (text == null || !mounted || _isSending) return;
     final draft = _messageController.text;
     _messageController.text = text;
@@ -370,7 +370,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
               ElevatedButton(
                 onPressed: () => Navigator.of(context).pop(true),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF9B51E0),
+                  backgroundColor: const Color(0xFFA951FB),
                 ),
                 child: const Text('Senden'),
               ),
@@ -473,7 +473,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
       roomName: 'Energie',
       roomIcon: '💬',
       description: 'Ein Chat und ein Live-Raum für alle in Energie.',
-      worldColor: const Color(0xFF9B51E0),
+      worldColor: const Color(0xFFA951FB),
     );
   }
 }

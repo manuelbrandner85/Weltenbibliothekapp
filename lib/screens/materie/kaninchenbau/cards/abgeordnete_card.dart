@@ -22,7 +22,7 @@ class AbgeordneteCard extends StatelessWidget {
     required this.loading,
   });
 
-  static const _accent = Color(0xFF3B82F6);
+  static const _accent = Color(0xFF1970FF);
 
   @override
   Widget build(BuildContext context) {

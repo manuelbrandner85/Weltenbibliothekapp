@@ -51,7 +51,7 @@ class AndroidVoiceRecorder extends StatefulWidget {
   State<AndroidVoiceRecorder> createState() => _AndroidVoiceRecorderState();
 }
 
-const _gold = Color(0xFFC9A84C);
+const _gold = Color(0xFFEBBE3A);
 
 class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder> {
   final FlutterSoundRecorder _recorder = FlutterSoundRecorder();

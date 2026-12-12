@@ -31,7 +31,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
       'culture': 'Ägyptisch',
       'domain': 'Magie & Heilung',
       'message': 'Deine Heilkraft ist erwacht. Nutze sie zum Wohle aller.',
-      'color': Color(0xFF9C27B0),
+      'color': Color(0xFFAD22C5),
     },
     {
       'name': 'Kali',
@@ -47,7 +47,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
       'domain': 'Mitgefühl & Barmherzigkeit',
       'message':
           'Sei sanft mit dir selbst. Mitgefühl beginnt im eigenen Herzen.',
-      'color': Color(0xFF00BCD4),
+      'color': Color(0xFF00D3ED),
     },
     {
       'name': 'Freyja',
@@ -69,7 +69,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
       'culture': 'Griechisch',
       'domain': 'Ehe & Würde',
       'message': 'Achte deinen eigenen Wert, auch in Beziehungen.',
-      'color': Color(0xFF8E24AA),
+      'color': Color(0xFF9D1FBE),
     },
     {
       'name': 'Poseidon',
@@ -97,7 +97,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
       'culture': 'Griechisch',
       'domain': 'Wildnis & Unabhängigkeit',
       'message': 'Geh deinen eigenen Weg und schütze deine Freiräume.',
-      'color': Color(0xFF26A69A),
+      'color': Color(0xFF22BAAC),
     },
     {
       'name': 'Ares',
@@ -126,14 +126,14 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
       'culture': 'Griechisch',
       'domain': 'Wein & Ekstase',
       'message': 'Gönne dir Freude und lass die Kontrolle einmal los.',
-      'color': Color(0xFF6A1B9A),
+      'color': Color(0xFF7316AC),
     },
     {
       'name': 'Hekate',
       'culture': 'Griechisch',
       'domain': 'Wegkreuzungen & Magie',
       'message': 'Du stehst an einer Kreuzung. Nimm dir Zeit, bevor du wählst.',
-      'color': Color(0xFF5E35B1),
+      'color': Color(0xFF6433C6),
     },
     {
       'name': 'Persephone',

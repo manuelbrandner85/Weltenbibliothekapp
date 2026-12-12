@@ -16,7 +16,7 @@ class CiaCrestCard extends StatelessWidget {
   final bool loading;
   const CiaCrestCard({super.key, required this.items, required this.loading});
 
-  static const _accent = Color(0xFF3B82F6);
+  static const _accent = Color(0xFF1970FF);
 
   @override
   Widget build(BuildContext context) {

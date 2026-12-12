@@ -513,7 +513,7 @@ class _Graph3DPainter extends CustomPainter {
       case 'org':
         return const Color(0xFFFFB74D);
       default:
-        return const Color(0xFFAB47BC);
+        return const Color(0xFFCE31E8);
     }
   }
 

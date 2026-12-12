@@ -27,14 +27,14 @@ class WaybackCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: KbDesign.glassBox(tint: const Color(0xFF7E57C2)),
+      decoration: KbDesign.glassBox(tint: const Color(0xFF895AD9)),
       padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.history, color: Color(0xFF7E57C2), size: 18),
+              const Icon(Icons.history, color: Color(0xFF895AD9), size: 18),
               const SizedBox(width: 8),
               const Text(
                 'Historische Versionen',
@@ -80,7 +80,7 @@ class WaybackCard extends StatelessWidget {
               child: TextButton.icon(
                 onPressed: () => _compare(context),
                 icon: const Icon(Icons.compare_arrows,
-                    size: 18, color: Color(0xFF7E57C2)),
+                    size: 18, color: Color(0xFF895AD9)),
                 label: const Text('Zwei Stände vergleichen'),
               ),
             ),
@@ -98,7 +98,7 @@ class WaybackCard extends StatelessWidget {
             height: 28,
             child: CircularProgressIndicator(
               strokeWidth: 2,
-              color: const Color(0xFF7E57C2),
+              color: const Color(0xFF895AD9),
             ),
           ),
         ),
@@ -127,7 +127,7 @@ class WaybackCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(KbDesign.radiusSm),
           color: Colors.white.withValues(alpha: 0.04),
           border: Border.all(
-            color: const Color(0xFF7E57C2).withValues(alpha: 0.18),
+            color: const Color(0xFF895AD9).withValues(alpha: 0.18),
           ),
         ),
         child: Row(
@@ -137,12 +137,12 @@ class WaybackCard extends StatelessWidget {
               decoration: WBBoxDecoration(
                 world: WBWorld.materie,
                 borderRadius: BorderRadius.circular(6),
-                color: const Color(0xFF7E57C2).withValues(alpha: 0.18),
+                color: const Color(0xFF895AD9).withValues(alpha: 0.18),
               ),
               child: Text(
                 dateStr,
                 style: TextStyle(
-                  color: const Color(0xFF7E57C2),
+                  color: const Color(0xFF895AD9),
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                   fontFeatures: const [FontFeature.tabularFigures()],

@@ -758,7 +758,7 @@ class _LeadActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final tools = LiveToolsService.instance;
     if (!tools.canLead) return const SizedBox.shrink();
-    const gold = Color(0xFFC9A84C);
+    const gold = Color(0xFFEBBE3A);
     Future<void> run(LeadAction a, String done) async {
       final messenger = ScaffoldMessenger.of(context);
       var reason = '';

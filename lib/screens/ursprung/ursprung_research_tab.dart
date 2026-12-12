@@ -12,7 +12,7 @@ import 'ursprung_modules_screen.dart';
 class UrsprungResearchTab extends StatelessWidget {
   const UrsprungResearchTab({super.key});
 
-  static const _cyan = Color(0xFF00D4AA);
+  static const _cyan = Color(0xFF00E9BB);
   static const _bg = Color(0xFF090705);
   static const _surface = Color(0xFF0E0A08);
 

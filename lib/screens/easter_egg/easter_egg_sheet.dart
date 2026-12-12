@@ -60,7 +60,7 @@ class _EasterEggSheetState extends State<EasterEggSheet>
   }
 
   static const Color _primary = Color(0xFF7C4DFF);
-  static const Color _accent = Color(0xFF00BCD4);
+  static const Color _accent = Color(0xFF00D3ED);
   static const Color _gold = Color(0xFFFFD700);
 
   late final AnimationController _enterCtrl;
@@ -226,7 +226,7 @@ class _EasterEggSheetState extends State<EasterEggSheet>
           emoji: '🔢',
           title: 'Heute in Zahlen',
           subtitle: 'Tag · Stunde · Minute\nin Numerologie',
-          color: const Color(0xFFAB47BC),
+          color: const Color(0xFFCE31E8),
           onTap: () => _navigate(const NumerologieRealtimeScreen()),
         ),
         _EgItem(
@@ -242,7 +242,7 @@ class _EasterEggSheetState extends State<EasterEggSheet>
           emoji: '🎮',
           title: 'Portal Defense',
           subtitle: 'Mini-Game · Wellen\nPower-Ups · Score',
-          color: const Color(0xFF26A69A),
+          color: const Color(0xFF22BAAC),
           onTap: () => _navigate(const PortalDefenseGameScreen()),
         ),
         _EgItem(
@@ -268,7 +268,7 @@ class _EasterEggSheetState extends State<EasterEggSheet>
           emoji: '🎨',
           title: 'Portal-Farben',
           subtitle: 'Farbschema\nwechseln',
-          color: const Color(0xFF26C6DA),
+          color: const Color(0xFF1EDCF4),
           onTap: () {
             Navigator.pop(context);
             widget.onColorPicker();
@@ -288,7 +288,7 @@ class _EasterEggSheetState extends State<EasterEggSheet>
           emoji: '✨',
           title: 'Über',
           subtitle: 'Weltenbibliothek\nInfo & Credits',
-          color: const Color(0xFF9C27B0),
+          color: const Color(0xFFAD22C5),
           onTap: () {
             Navigator.pop(context);
             widget.onAbout();

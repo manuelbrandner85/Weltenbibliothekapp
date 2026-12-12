@@ -128,8 +128,8 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
 
   @override
   Widget build(BuildContext context) {
-    const primaryColor = Color(0xFFA855F7);
-    const secondaryColor = Color(0xFFC79AFF);
+    const primaryColor = Color(0xFF9E38FF);
+    const secondaryColor = Color(0xFFBB85FF);
     const accentCyan = Color(0xFF40C4FF);
 
     return WBScaffold(
@@ -555,11 +555,11 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
       3: Color(0xFFF39C12), // Gelb
       4: Color(0xFF27AE60), // Grün
       5: Color(0xFF3498DB), // Blau
-      6: Color(0xFF9B59B6), // Lila
+      6: Color(0xFFAC5DCC), // Lila
       7: Color(0xFF8E44AD), // Dunkel-Lila
-      8: Color(0xFFC79AFF), // Gold
-      9: Color(0xFFA855F7), // Pink
-      11: Color(0xFF00BCD4), // Cyan
+      8: Color(0xFFBB85FF), // Gold
+      9: Color(0xFF9E38FF), // Pink
+      11: Color(0xFF00D3ED), // Cyan
       22: Color(0xFFFF5722), // Deep Orange
     };
     return colors[energy] ?? const Color(0xFFFFD700);
@@ -743,10 +743,10 @@ class _FormattedNumerologyText extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             decoration: WBBoxDecoration(
               world: WBWorld.energie,
-              color: const Color(0xFFC79AFF).withValues(alpha: 0.08),
+              color: const Color(0xFFBB85FF).withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(10),
               border: const Border(
-                left: BorderSide(color: Color(0xFFC79AFF), width: 3),
+                left: BorderSide(color: Color(0xFFBB85FF), width: 3),
               ),
             ),
             child: Column(
@@ -754,11 +754,11 @@ class _FormattedNumerologyText extends StatelessWidget {
               children: [
                 const Row(children: [
                   Icon(Icons.help_outline_rounded,
-                      color: Color(0xFFC79AFF), size: 14),
+                      color: Color(0xFFBB85FF), size: 14),
                   SizedBox(width: 6),
                   Text('Deine Frage',
                       style: TextStyle(
-                          color: Color(0xFFC79AFF),
+                          color: Color(0xFFBB85FF),
                           fontSize: 12,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 0)),

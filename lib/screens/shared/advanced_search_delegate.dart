@@ -38,7 +38,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final worldColor =
-        world == 'materie' ? const Color(0xFF1E88E5) : const Color(0xFF7E57C2);
+        world == 'materie' ? const Color(0xFF0086FC) : const Color(0xFF895AD9);
 
     return theme.copyWith(
       appBarTheme: AppBarTheme(
@@ -619,12 +619,12 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
   Color _getCategoryColor(String category) {
     const colors = {
       'conspiracy': Color(0xFFE53935),
-      'research': Color(0xFF1E88E5),
-      'forbiddenKnowledge': Color(0xFF6A1B9A),
+      'research': Color(0xFF0086FC),
+      'forbiddenKnowledge': Color(0xFF7316AC),
       'ancientWisdom': Color(0xFFFFB300),
-      'meditation': Color(0xFF7E57C2),
-      'astrology': Color(0xFFAB47BC),
-      'energyWork': Color(0xFF26A69A),
+      'meditation': Color(0xFF895AD9),
+      'astrology': Color(0xFFCE31E8),
+      'energyWork': Color(0xFF22BAAC),
       'consciousness': Color(0xFF29B6F6),
     };
     return colors[category] ?? Colors.grey;

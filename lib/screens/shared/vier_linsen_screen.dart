@@ -20,10 +20,10 @@ class VierLinsenScreen extends StatelessWidget {
     'ursprung',
   ];
   static const Map<String, Color> _worldColors = {
-    'materie': Color(0xFF3B82F6),
-    'energie': Color(0xFFA855F7),
-    'vorhang': Color(0xFFC9A84C),
-    'ursprung': Color(0xFF00D4AA),
+    'materie': Color(0xFF1970FF),
+    'energie': Color(0xFF9E38FF),
+    'vorhang': Color(0xFFEBBE3A),
+    'ursprung': Color(0xFF00E9BB),
   };
   static const Map<String, String> _worldLabels = {
     'materie': 'MATERIE',
