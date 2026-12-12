@@ -9,8 +9,8 @@ import {
   sharedSources, splitSentences, strengthOf, verifiedPairs,
 } from './src/lib/tief.js';
 import {
-  collectEvidence, counterSide, findContradictions, liveSummary, newestFor, nextLeads, ownershipChain,
-  parseDecisions, parseEuropePmcCore, parseLegislation, parseOwnership, unglue, videoOutline,
+  collectEvidence, counterSide, evidenceCacheKey, fetchTextBounded, findContradictions, limiterState,
+  liveSummary, newestFor, nextLeads, ownershipChain, parseDecisions, TooLarge, parseEuropePmcCore, parseLegislation, parseOwnership, unglue, videoOutline,
 } from './src/routes/recherche_tief.js';
 
 const noAi = async () => { throw new Error('KI aus'); };
@@ -300,25 +300,116 @@ test('watch: first check learns, later checks push only what is new', async () =
   assert.deepEqual(JSON.parse(seenPatch[1][2]).seen, ['art:2', 'art:1']);
 });
 
-const call = async (path, init) => {
-  const res = await worker.fetch(new Request(`https://w.test${path}`, init), {}, {});
+const SECRET = 'nur-fuer-tests';
+const b64url = (v) => Buffer.from(v).toString('base64url');
+async function token(sub = '00000000-0000-4000-8000-000000000001') {
+  const head = b64url(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+  const body = b64url(JSON.stringify({ sub, role: 'authenticated', exp: Math.floor(Date.now() / 1000) + 600 }));
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = Buffer.from(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${head}.${body}`))).toString('base64url');
+  return `${head}.${body}.${sig}`;
+}
+const over = { limit: async () => ({ success: false }) };
+
+const call = async (path, init = {}, env = {}) => {
+  const res = await worker.fetch(new Request(`https://w.test${path}`, init), { SUPABASE_JWT_SECRET: SECRET, ...env }, {});
   return [res.status, await res.json()];
 };
+const post = async (path, body, env = {}, headers = {}) => call(path, {
+  method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body),
+  headers: { 'X-Supabase-Token': await token(), 'CF-Connecting-IP': '203.0.113.9', ...headers },
+}, env);
 
 test('routes check their input before asking anybody', async () => {
   assert.equal((await call('/api/recherche-tief/belege?q=ab'))[0], 400);
   assert.equal((await call('/api/recherche-tief/vergleich?url=keine-adresse&von=20200101&bis=20210101'))[0], 400);
   assert.equal((await call('/api/recherche-tief/vergleich?url=bundestag.de&von=x&bis=20210101'))[0], 400);
-  assert.equal((await call('/api/recherche-tief/live-rueckblick', { method: 'POST', body: '{"world":"mars"}' }))[0], 400);
+  assert.equal((await post('/api/recherche-tief/live-rueckblick', { world: 'mars' }))[0], 400);
   assert.equal((await call('/api/recherche-tief/geldgeber?topic=a'))[0], 400);
   assert.equal((await call('/api/recherche-tief/unbekannt'))[0], 404);
 });
 
+test('the comparison only reads the archive, never the address itself', async () => {
+  const [status] = await call('/api/recherche-tief/vergleich?url=bundestag.de&von=20200101000000&bis=live');
+  assert.equal(status, 400);
+});
+
+test('POST routes need a signed-in member', async () => {
+  const body = JSON.stringify({ world: 'materie', messages: [] });
+  assert.equal((await call('/api/recherche-tief/live-rueckblick', { method: 'POST', body }))[0], 401);
+  assert.equal((await call('/api/recherche-tief/widersprueche', { method: 'POST', body: '{"topic":"Mindestlohn"}',
+    headers: { 'X-Supabase-Token': 'a.b.c' } }))[0], 401);
+  assert.equal((await post('/api/recherche-tief/live-rueckblick', { world: 'materie', messages: [] }))[0], 200);
+});
+
+test('bodies are read only up to their limit', async () => {
+  const [status] = await post('/api/recherche-tief/naechste', { topic: 'x'.repeat(20000) });
+  assert.equal(status, 413);
+  assert.equal((await post('/api/recherche-tief/video', 'kein json'))[0], 413);
+});
+
+test('limiter: missing or failing means no AI, above the limit outside calls are refused', async () => {
+  assert.equal(await limiterState({}, '1.2.3.4'), 'none');
+  assert.equal(await limiterState({ RECHERCHE_TIEF_LIMITER: over }, '1.2.3.4'), 'over');
+  assert.equal(await limiterState({ RECHERCHE_TIEF_LIMITER: { limit: async () => { throw new Error('x'); } } }, '1'), 'none');
+  assert.equal(await limiterState({ RECHERCHE_TIEF_LIMITER: { limit: async ({ key }) => ({ success: key === '1' }) } }, '1'), 'ok');
+  const env = { RECHERCHE_TIEF_LIMITER: over };
+  for (const path of ['belege?q=Mindestlohn', 'neu?topic=Mindestlohn', 'geldgeber?topic=Volkswagen',
+    'vergleich?url=bundestag.de&von=20200101000000&bis=20210101000000']) {
+    assert.equal((await call(`/api/recherche-tief/${path}`, {}, env))[0], 429, path);
+  }
+  assert.equal((await post('/api/recherche-tief/widersprueche', { topic: 'Mindestlohn' }, env))[0], 429);
+  // The AI is never asked above the limit; the chat links still come back.
+  let asked = 0;
+  const ai = { run: async () => { asked += 1; return {}; } };
+  const messages = ['Hallo', 'Quelle: https://www.bundestag.de/a', 'Danke', 'Noch eine https://www.bundestag.de/b']
+    .map((text) => ({ name: 'A', text }));
+  const [status, body] = await post('/api/recherche-tief/live-rueckblick', { world: 'materie', messages }, { ...env, AI: ai });
+  assert.equal(status, 200);
+  assert.equal(asked, 0);
+  assert.equal(body.summary, '');
+  assert.equal(body.sources.length, 2);
+  const [vs, vb] = await post('/api/recherche-tief/video', { transcript: '0:00 Hallo\n0:10 Brücken\n1:00 Ende' }, { ...env, AI: ai });
+  assert.equal(vs, 200);
+  assert.equal(asked, 0);
+  assert.match(vb.note, /gerade nicht möglich/);
+});
+
+test('cached evidence belongs to one caller, keyed by SHA-256', async () => {
+  const a = await evidenceCacheKey('u:1', 'Mindestlohn');
+  const b = await evidenceCacheKey('u:2', 'Mindestlohn');
+  assert.notEqual(a, b);
+  assert.match(a, /^https:\/\/cache\.invalid\/tief2\/[0-9a-f]{64}$/);
+  assert.ok(!a.includes('Mindestlohn'));
+});
+
+test('archived pages are read up to a byte limit', async () => {
+  const stream = (chunks) => new ReadableStream({ pull(c) { const n = chunks.shift(); if (n) c.enqueue(new TextEncoder().encode(n)); else c.close(); } });
+  const ok = await fetchTextBounded('https://x', { limit: 20, fetcher: async () => new Response(stream(['Hallo ', 'Welt'])) });
+  assert.equal(ok, 'Hallo Welt');
+  await assert.rejects(fetchTextBounded('https://x', { limit: 10,
+    fetcher: async () => new Response('x', { headers: { 'Content-Length': '999999' } }) }), TooLarge);
+  let pulled = 0;
+  const endless = new ReadableStream({ pull(c) { pulled += 1; c.enqueue(new Uint8Array(1000)); } });
+  await assert.rejects(fetchTextBounded('https://x', { limit: 5000, fetcher: async () => new Response(endless) }), TooLarge);
+  assert.ok(pulled < 10);
+  await assert.rejects(fetchTextBounded('https://x', { limit: 10, fetcher: async () => new Response('', { status: 404 }) }), /HTTP 404/);
+});
+
+test('page text: one pass, also on hostile HTML', () => {
+  assert.equal(pageText('<p title="a>b">Text</p><sup>[3]</sup> weiter'), 'Text\nweiter');
+  assert.equal(pageText('1 < 2 und <b>fett</b>'), '1 < 2 und fett');
+  assert.equal(pageText('<!-- x --><nav>Menü</nav><main><p>Inhalt</p></main><footer>Fuß</footer>'), 'Inhalt');
+  for (const evil of ['<nav>'.repeat(200000), '<a '.repeat(300000), '<a href="'.repeat(200000),
+    '<script>'.repeat(200000), '<!--'.repeat(200000), 'Nr. '.repeat(200000), '<p>'.repeat(300000)]) {
+    const t0 = Date.now();
+    splitSentences(pageText(evil));
+    assert.ok(Date.now() - t0 < 3000, evil.slice(0, 10));
+  }
+});
 test('video route works from a pasted transcript without any network', async () => {
-  const [status, body] = await call('/api/recherche-tief/video', {
-    method: 'POST',
-    body: JSON.stringify({ transcript: '0:00 Hallo\n0:10 Heute geht es um Brücken\n1:00 Ende', title: 'T' }),
-  });
+  const [status, body] = await post('/api/recherche-tief/video',
+    { transcript: '0:00 Hallo\n0:10 Heute geht es um Brücken\n1:00 Ende', title: 'T' });
   assert.equal(status, 200);
   assert.equal(body.from, 'eingefuegt');
   assert.equal(body.cues, 3);

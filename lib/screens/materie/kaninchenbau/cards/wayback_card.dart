@@ -73,7 +73,7 @@ class WaybackCard extends StatelessWidget {
               builder: (s) => _buildSnapshot(context, s),
               empty: _buildEmpty(),
             ),
-          if (!loading && snapshots.isNotEmpty) ...[
+          if (!loading && snapshots.length > 1) ...[
             const SizedBox(height: 6),
             Align(
               alignment: Alignment.centerLeft,

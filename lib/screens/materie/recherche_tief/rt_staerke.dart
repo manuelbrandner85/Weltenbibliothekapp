@@ -64,8 +64,7 @@ class RtStrengthBadge extends StatelessWidget {
 
 /// "Quelle: name ↗" — tapping opens the link outside the app.
 class RtSourceLine extends StatelessWidget {
-  const RtSourceLine(this.name, this.url,
-      {super.key, this.strength, this.extra = ''});
+  const RtSourceLine(this.name, this.url, {super.key, this.strength, this.extra = ''});
 
   final String name;
   final String url;
@@ -162,17 +161,22 @@ class RtCardBox extends StatelessWidget {
   final Widget child;
   final bool highlight;
 
+  // A Material, not a coloured box: list tiles and ink inside draw on it.
   @override
-  Widget build(BuildContext context) => Container(
-        width: double.infinity,
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: rtCard,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: highlight ? rtLine : Colors.white12),
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: SizedBox(
+          width: double.infinity,
+          child: Material(
+            color: rtCard,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+              side: BorderSide(color: highlight ? rtLine : Colors.white12),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: Padding(padding: const EdgeInsets.all(14), child: child),
+          ),
         ),
-        child: child,
       );
 }
 
@@ -192,11 +196,10 @@ class RtStrengthLegend extends StatelessWidget {
               children: [
                 RtStrengthBadge(s),
                 const SizedBox(width: 6),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 230),
+                // Takes what is left of the line, so narrow phones wrap the text.
+                Flexible(
                   child: Text(rtStrengthHelp[s]!,
-                      style:
-                          const TextStyle(color: Colors.white54, fontSize: 13)),
+                      style: const TextStyle(color: Colors.white54, fontSize: 13)),
                 ),
               ],
             ),
@@ -206,11 +209,7 @@ class RtStrengthLegend extends StatelessWidget {
 
 /// Grey button used for "load this part".
 class RtLoadButton extends StatelessWidget {
-  const RtLoadButton(
-      {super.key,
-      required this.label,
-      required this.busy,
-      required this.onPressed});
+  const RtLoadButton({super.key, required this.label, required this.busy, required this.onPressed});
 
   final String label;
   final bool busy;
@@ -224,7 +223,6 @@ class RtLoadButton extends StatelessWidget {
           minimumSize: const Size.fromHeight(48),
         ),
         onPressed: busy ? null : onPressed,
-        child: Text(busy ? 'Einen Moment …' : label,
-            style: const TextStyle(fontSize: 15)),
+        child: Text(busy ? 'Einen Moment …' : label, style: const TextStyle(fontSize: 15)),
       );
 }

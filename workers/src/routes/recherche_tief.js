@@ -7,19 +7,25 @@
 //   POST /api/recherche-tief/gegenseite          { topic, claim? } -> strongest counter argument
 //   POST /api/recherche-tief/naechste            { topic, seen? } -> three next leads with reasons
 //   GET  /api/recherche-tief/geldgeber?topic=    owners and funders up to three levels
-//   GET  /api/recherche-tief/vergleich?url=&von=&bis=   two archived versions, sentence by sentence
+//   GET  /api/recherche-tief/vergleich?url=&von=&bis=   two archived versions (Wayback stamps), sentence by sentence
 //   POST /api/recherche-tief/video               { youtubeId | archiveId, transcript?, description? }
 //   POST /api/recherche-tief/live-rueckblick     { world, topic, messages[] }
 //   GET  /api/recherche-tief/neu?topic=&art=     newest votes, rulings, documents, articles
 //
 // A source that fails is listed with ok: false; the others still answer.
+// Every route counts against RECHERCHE_TIEF_LIMITER per IP address. Without
+// the limiter or above the limit the AI step is left out (fallback without
+// AI); calls that only go to outside services are refused above the limit.
+// POST routes need a signed-in member (X-Supabase-Token).
 // Machine answers are only shown when their quotes really stand in a source.
 
+import { rateLimitKey } from '../../media.mjs';
 import { aiJson } from '../lib/ai.js';
+import { verifyAnonJwt } from '../lib/auth.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 import {
-  fetchSource, getEnglishTopic, normalizeTopicForSearch, parseArchive, parseDocumentCloud,
+  fetchSource, getEnglishTopic, USER_AGENT, normalizeTopicForSearch, parseArchive, parseDocumentCloud,
   parseGleifRelations, parseTagesschau, safePhrase, stripHtml,
 } from '../lib/research.js';
 import {
@@ -28,6 +34,7 @@ import {
   sharedSources, splitSentences, strengthOf, transcriptForModel, verifiedPairs,
 } from '../lib/tief.js';
 import { AW, awPolitician, resolveEntity, wikidataQuery } from './kb-sources.js';
+import { readBounded } from './vorhang_detector.js';
 
 const enc = encodeURIComponent;
 const HOUR = 3600;
@@ -120,30 +127,30 @@ async function translateToEnglish(text, env) {
 
 const SEARCH_PARTS = {
   Gesetze: async ({ de }) => parseLegislation(await fetchSource(
-    `${RIS}/v1/legislation?searchTerm=${enc(de)}&size=4`, { ttl: 24 * HOUR, timeout: 12000 },
+    `${RIS}/v1/legislation?searchTerm=${enc(de)}&size=4`, { timeout: 12000 },
   )),
   Urteile: async ({ de }) => parseDecisions(await fetchSource(
-    `${RIS}/v1/rechtsprechung?searchTerm=${enc(de)}&size=4`, { ttl: 12 * HOUR, timeout: 12000 },
+    `${RIS}/v1/rechtsprechung?searchTerm=${enc(de)}&size=4`, { timeout: 12000 },
   )),
   Studien: async ({ en }) => parseEuropePmcCore(await fetchSource(
     `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${enc(en)}&format=json&resultType=core&pageSize=4&sort=${enc('CITED desc')}`,
-    { ttl: 12 * HOUR, timeout: 12000 },
+    { timeout: 12000 },
   )),
   Archiv: async ({ de }) => parseArchive(await fetchSource(
     `https://archive.org/advancedsearch.php?q=${enc(`(title:"${safePhrase(de)}" OR description:"${safePhrase(de)}") AND mediatype:texts`)}&output=json&rows=4`
     + ['identifier', 'title', 'description', 'date', 'creator', 'mediatype'].map((f) => `&fl%5B%5D=${f}`).join(''),
-    { ttl: 12 * HOUR, timeout: 12000 },
+    { timeout: 12000 },
   ), 0, 4).items.map((x) => ({
     kind: 'archiv', title: x.title, excerpt: clip(x.description, 500), date: x.date, source: 'Internet Archive', url: x.url,
   })),
   Nachrichten: async ({ de }) => parseTagesschau(await fetchSource(
-    `https://www.tagesschau.de/api2u/search/?searchText=${enc(de)}&pageSize=8&resultPage=0`, { ttl: HOUR },
+    `https://www.tagesschau.de/api2u/search/?searchText=${enc(de)}&pageSize=8&resultPage=0`, {},
   ), 1, 8).items.map((a) => ({
     kind: 'bericht', title: a.title, excerpt: a.snippet, date: a.date, source: 'tagesschau.de', url: a.url,
   })),
   Lexikon: async ({ de }) => {
     try {
-      const w = await fetchSource(`https://de.wikipedia.org/api/rest_v1/page/summary/${enc(normalizeTopicForSearch(de).replace(/ /g, '_'))}`, { ttl: 6 * HOUR });
+      const w = await fetchSource(`https://de.wikipedia.org/api/rest_v1/page/summary/${enc(normalizeTopicForSearch(de).replace(/ /g, '_'))}`, {});
       return w?.extract && w.type !== 'disambiguation' ? [{
         kind: 'lexikon', title: w.title, excerpt: clip(w.extract, 900), date: '', source: 'Wikipedia', url: w.content_urls?.desktop?.page || '',
       }] : [];
@@ -190,11 +197,23 @@ const snippetsOf = (ev) => ev.items.map((x) => ({
   id: x.id, source: x.source, url: x.url, kind: x.kind, text: [x.title, x.excerpt].filter(Boolean).join('. '),
 }));
 
-async function cachedEvidence(input, env, ctx) {
+export async function sha256Hex(text) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/// Evidence for one caller only: the key holds who asks, so answers to free
+/// text are never shared between members.
+export async function evidenceCacheKey(who, input) {
+  return `https://cache.invalid/tief2/${await sha256Hex(`${who}\n${String(input).toLowerCase().slice(0, 300)}`)}`;
+}
+
+async function cachedEvidence(input, env, ctx, who, { onlyCached = false } = {}) {
   const cache = typeof caches !== 'undefined' ? caches.default : null;
-  const key = `https://cache.invalid/tief1/belege?q=${enc(String(input).toLowerCase().slice(0, 300))}`;
+  const key = await evidenceCacheKey(who, input);
   const hit = cache ? await cache.match(key).catch(() => null) : null;
   if (hit) return hit.json();
+  if (onlyCached) return null;
   const ev = await collectEvidence(input, env);
   if (cache && ev.sources.every((s) => s.ok)) {
     const put = cache.put(key, new Response(JSON.stringify(ev), { headers: { 'Cache-Control': `max-age=${HOUR}` } })).catch(() => {});
@@ -369,7 +388,7 @@ export async function ownershipChain(topic, depth = 3, deps = {}) {
   const rootId = await resolve(topic);
   if (!rootId) return { root: null, edges: [], levels: 0, sources: [{ name: 'Wikidata', ok: true, count: 0 }] };
   const names = new Map([[rootId, normalizeTopicForSearch(topic)]]);
-  const info = await query(`SELECT ?l ?lei WHERE { OPTIONAL { wd:${rootId} rdfs:label ?l. FILTER(LANG(?l)="de") } OPTIONAL { wd:${rootId} wdt:P1278 ?lei } } LIMIT 1`, { ttl: 24 * HOUR }).catch(() => null);
+  const info = await query(`SELECT ?l ?lei WHERE { OPTIONAL { wd:${rootId} rdfs:label ?l. FILTER(LANG(?l)="de") } OPTIONAL { wd:${rootId} wdt:P1278 ?lei } } LIMIT 1`, {}).catch(() => null);
   const row = info?.results?.bindings?.[0] || {};
   if (row.l?.value) names.set(rootId, row.l.value);
   const edges = [];
@@ -377,7 +396,7 @@ export async function ownershipChain(topic, depth = 3, deps = {}) {
   const visited = new Set([rootId]);
   let levels = 0;
   for (let level = 1; level <= depth && frontier.length; level++) {
-    const d = await query(ownershipQuery(frontier), { ttl: 6 * HOUR });
+    const d = await query(ownershipQuery(frontier), {});
     const found = parseOwnership(d, level, names);
     if (!found.length) break;
     levels = level;
@@ -391,7 +410,7 @@ export async function ownershipChain(topic, depth = 3, deps = {}) {
   if (lei) {
     try {
       const get = (p) => fetcher(`https://api.gleif.org/api/v1/lei-records/${lei}/${p}`, {
-        headers: { Accept: 'application/vnd.api+json' }, ttl: 6 * HOUR,
+        headers: { Accept: 'application/vnd.api+json' },
       }).catch((e) => { if (e.message === 'HTTP 404') return null; throw e; });
       const [directParent, ultimateParent] = await Promise.all([get('direct-parent'), get('ultimate-parent')]);
       const rel = parseGleifRelations({ lei, name: names.get(rootId) }, { directParent, ultimateParent, children: null });
@@ -415,27 +434,71 @@ export async function ownershipChain(topic, depth = 3, deps = {}) {
 }
 
 // ── Archived page versions ─────────────────────────────────────────────────
-async function archivedText(address, stamp) {
-  // id_ returns the page as it was archived, without the archive toolbar.
-  const html = await fetchSource(`https://web.archive.org/web/${stamp}id_/${address}`, {
-    as: 'text', timeout: 20000, ttl: 30 * 24 * HOUR, retries: 2,
-  });
-  return splitSentences(pageText(html.slice(0, 600000)), { min: 30 });
+export const PAGE_BYTES = 1_500_000;
+export const SUBTITLE_BYTES = 1_000_000;
+
+export class TooLarge extends Error {
+  constructor() { super('too large'); }
 }
 
-async function liveText(address) {
-  const html = await fetchSource(`https://${address.replace(/^https?:\/\//, '')}`, { as: 'text', timeout: 15000, ttl: HOUR });
-  return splitSentences(pageText(html.slice(0, 600000)), { min: 30 });
+/// Reads a text answer up to `limit` bytes: the stated length is checked
+/// first, the body is read in pieces and dropped as soon as it grows larger.
+export async function fetchTextBounded(target, { limit, timeout = 20000, retries = 0, fetcher = fetch } = {}) {
+  const get = () => fetcher(target, {
+    headers: { 'User-Agent': USER_AGENT, Accept: 'text/html,text/plain,*/*' },
+    signal: AbortSignal.timeout(timeout),
+  });
+  let r = await get();
+  for (let i = 1; i <= retries && (r.status === 429 || r.status === 503); i++) {
+    await r.body?.cancel().catch(() => {});
+    await new Promise((done) => setTimeout(done, i * 1000));
+    r = await get();
+  }
+  if (!r.ok) {
+    await r.body?.cancel().catch(() => {});
+    throw new Error(`HTTP ${r.status}`);
+  }
+  const claimed = Number(r.headers.get('Content-Length'));
+  if (claimed && claimed > limit) {
+    await r.body?.cancel().catch(() => {});
+    throw new TooLarge();
+  }
+  if (!r.body) return '';
+  const reader = r.body.getReader();
+  const decoder = new TextDecoder('utf-8');
+  const parts = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > limit) {
+      await reader.cancel().catch(() => {});
+      throw new TooLarge();
+    }
+    parts.push(decoder.decode(value, { stream: true }));
+  }
+  parts.push(decoder.decode());
+  return parts.join('');
+}
+
+async function archivedText(address, stamp) {
+  // id_ returns the page as it was archived, without the archive toolbar.
+  // Only web.archive.org is asked: the address is never fetched directly.
+  const html = await fetchTextBounded(`https://web.archive.org/web/${stamp}id_/${address}`, {
+    limit: PAGE_BYTES, timeout: 20000, retries: 2,
+  });
+  return splitSentences(pageText(html), { min: 30 });
 }
 
 // ── Video subtitles ────────────────────────────────────────────────────────
 async function archiveSubtitles(id) {
-  const meta = await fetchSource(`https://archive.org/metadata/${enc(id)}`, { ttl: 24 * HOUR });
+  const meta = await fetchSource(`https://archive.org/metadata/${enc(id)}`, {});
   const files = Array.isArray(meta?.files) ? meta.files : [];
   const sub = files.find((f) => /\.(vtt|srt)$/i.test(f.name || '') && /(^|[._-])(de|deu|ger|german)([._-]|$)/i.test(f.name))
     || files.find((f) => /\.(vtt|srt)$/i.test(f.name || ''));
   if (!sub) return { cues: [], title: meta?.metadata?.title || '', description: stripHtml(meta?.metadata?.description || '') };
-  const text = await fetchSource(`https://archive.org/download/${enc(id)}/${sub.name.split('/').map(enc).join('/')}`, { as: 'text', ttl: 24 * HOUR });
+  const text = await fetchTextBounded(`https://archive.org/download/${enc(id)}/${sub.name.split('/').map(enc).join('/')}`, { limit: SUBTITLE_BYTES });
   return { cues: parseTranscript(text), title: meta?.metadata?.title || '', description: stripHtml(meta?.metadata?.description || '') };
 }
 
@@ -443,7 +506,7 @@ async function youtubeDescription(id, env) {
   if (!env?.YOUTUBE_API_KEY) return null;
   const d = await fetchSource(
     `https://www.googleapis.com/youtube/v3/videos?part=snippet&id=${enc(id)}&key=${env.YOUTUBE_API_KEY}`,
-    { ttl: 24 * HOUR, timeout: 10000 },
+    { timeout: 10000 },
   ).catch(() => null);
   const s = d?.items?.[0]?.snippet;
   return s ? { title: s.title || '', description: s.description || '' } : null;
@@ -527,20 +590,20 @@ export async function liveSummary({ world, topic, messages }, env, ai = aiJson) 
 // ── Newest items for a watched topic ───────────────────────────────────────
 const NEW_PARTS = {
   artikel: async (topic) => parseTagesschau(await fetchSource(
-    `https://www.tagesschau.de/api2u/search/?searchText=${enc(topic)}&pageSize=10&resultPage=0`, { ttl: HOUR },
+    `https://www.tagesschau.de/api2u/search/?searchText=${enc(topic)}&pageSize=10&resultPage=0`, {},
   ), 1, 10).items.map((a) => ({ key: `art:${a.url}`, kind: 'artikel', title: a.title, date: a.date, url: a.url, source: 'tagesschau.de' })),
   urteil: async (topic) => parseDecisions(await fetchSource(
-    `${RIS}/v1/rechtsprechung?searchTerm=${enc(topic)}&size=6&sort=-date`, { ttl: 6 * HOUR },
+    `${RIS}/v1/rechtsprechung?searchTerm=${enc(topic)}&size=6&sort=-date`, {},
   )).map((x) => ({ key: `urt:${x.url}`, kind: 'urteil', title: x.title, date: x.date, url: x.url, source: x.source })),
   dokument: async (topic) => parseDocumentCloud(await fetchSource(
     `https://api.www.documentcloud.org/api/documents/search/?q=${enc(`"${safePhrase(topic)}"`)}&per_page=6&order_by=-created_at&format=json`,
-    { ttl: 6 * HOUR, timeout: 15000 },
+    { timeout: 15000 },
   )).items.map((x) => ({ key: `doc:${x.id}`, kind: 'dokument', title: x.title, date: x.date, url: x.url, source: 'DocumentCloud' })),
   abstimmung: async (topic) => {
     const p = await awPolitician(topic);
     const mandate = p?.mandates?.[0];
     if (!mandate) return [];
-    const d = await fetchSource(`${AW}/votes?mandate=${mandate.id}&range_end=8&sort_by=id&sort_direction=desc`, { ttl: HOUR });
+    const d = await fetchSource(`${AW}/votes?mandate=${mandate.id}&range_end=8&sort_by=id&sort_direction=desc`, {});
     return (Array.isArray(d?.data) ? d.data : []).map((v) => ({
       key: `vote:${v.id}`,
       kind: 'abstimmung',
@@ -563,17 +626,75 @@ export async function newestFor(topic, kind, parts = NEW_PARTS) {
 }
 
 // ── Routes ─────────────────────────────────────────────────────────────────
-const bodyOf = (request) => request.json().catch(() => ({}));
 const topicOf = (v, max = 300) => String(v || '').trim().slice(0, max);
+const noAi = async () => { throw new Error('AI not allowed'); };
+
+const ROUTES = new Set([
+  'GET belege', 'POST widersprueche', 'POST gegenseite', 'POST naechste', 'GET geldgeber',
+  'GET vergleich', 'POST video', 'POST live-rueckblick', 'GET neu',
+]);
+// Largest request bodies; transcripts and live chats are longer.
+const BODY_LIMIT = { video: 256 * 1024, 'live-rueckblick': 128 * 1024 };
+const BODY_DEFAULT = 16 * 1024;
+const BUSY = 'Gerade kamen sehr viele Anfragen. Bitte warte eine Minute.';
+
+/// 'ok': within the limit, 'none': no limiter bound, 'over': above the limit.
+export async function limiterState(env, ip) {
+  const limiter = env?.RECHERCHE_TIEF_LIMITER;
+  if (!limiter) return 'none';
+  try {
+    return (await limiter.limit({ key: ip })).success ? 'ok' : 'over';
+  } catch (_) {
+    return 'none';
+  }
+}
+
+async function bodyOf(request, name) {
+  try {
+    return JSON.parse(await readBounded(request, BODY_LIMIT[name] || BODY_DEFAULT)) || {};
+  } catch (_) {
+    return null;
+  }
+}
 
 export async function handleRechercheTiefRoutes(request, env, ctx, url, path, method) {
   if (!path.startsWith(PREFIX)) return NO_MATCH;
   const name = path.slice(PREFIX.length);
+  if (!ROUTES.has(`${method} ${name}`)) return NO_MATCH;
+
+  // Checked first, before any AI or outside call.
+  const ip = rateLimitKey(request.headers.get('CF-Connecting-IP') || 'unknown');
+  const limit = await limiterState(env, ip);
+  const aiAllowed = limit === 'ok';
+  const ai = aiAllowed ? aiJson : noAi;
+  const quiet = aiAllowed ? env : { ...env, AI: undefined };
+  const over = limit === 'over';
+
+  let user = null;
+  if (method === 'POST') {
+    user = await verifyAnonJwt(request, env);
+    if (!user?.sub) return errorResponse('Bitte melde dich an, dann geht das.', 401, 'AUTH_REQUIRED');
+  } else if (request.headers.get('X-Supabase-Token')) {
+    user = await verifyAnonJwt(request, env);
+  }
+  const who = user?.sub ? `u:${user.sub}` : `ip:${ip}`;
+  // Above the limit only answers already found for this caller are reused.
+  const evidence = async (input) => {
+    const ev = await cachedEvidence(input, quiet, ctx, who, { onlyCached: over });
+    return ev;
+  };
+
   try {
-    if (name === 'belege' && method === 'GET') {
+    let b = {};
+    if (method === 'POST') {
+      b = await bodyOf(request, name);
+      if (!b || typeof b !== 'object') return errorResponse('Die Anfrage war zu groß oder unlesbar.', 413);
+    }
+    if (name === 'belege') {
       const q = topicOf(url.searchParams.get('q') || url.searchParams.get('topic'));
       if (q.length < 3) return errorResponse('Bitte ein Thema oder eine Behauptung mit mindestens drei Zeichen eingeben.', 400);
-      const ev = await cachedEvidence(q, env, ctx);
+      const ev = await evidence(q);
+      if (!ev) return errorResponse(BUSY, 429, 'RATE_LIMITED');
       return jsonResponse({
         ...ev,
         primary: ev.items.filter((x) => x.strength === 'belegt'),
@@ -581,33 +702,34 @@ export async function handleRechercheTiefRoutes(request, env, ctx, url, path, me
         unavailable: ev.sources.every((s) => !s.ok),
       });
     }
-    if (name === 'widersprueche' && method === 'POST') {
-      const b = await bodyOf(request);
+    if (name === 'widersprueche') {
       const topic = topicOf(b.topic);
       if (topic.length < 3) return errorResponse('Thema fehlt.', 400);
-      const ev = await cachedEvidence(topic, env, ctx);
-      const conflicts = await findContradictions(ev, env);
-      return jsonResponse({ topic, conflicts, checked: ev.items.length, sources: ev.sources });
+      const ev = await evidence(topic);
+      if (!ev) return errorResponse(BUSY, 429, 'RATE_LIMITED');
+      const conflicts = await findContradictions(ev, env, ai);
+      return jsonResponse({ topic, conflicts, checked: ev.items.length, sources: ev.sources, ai: aiAllowed });
     }
-    if (name === 'gegenseite' && method === 'POST') {
-      const b = await bodyOf(request);
+    if (name === 'gegenseite') {
       const topic = topicOf(b.topic);
       const claim = topicOf(b.claim, 600) || topic;
       if (claim.length < 3) return errorResponse('Thema fehlt.', 400);
-      const ev = await cachedEvidence(claim, env, ctx);
-      return jsonResponse({ topic, claim, ...(await counterSide(ev, claim, env)), checked: ev.items.length });
+      const ev = await evidence(claim);
+      if (!ev) return errorResponse(BUSY, 429, 'RATE_LIMITED');
+      return jsonResponse({ topic, claim, ...(await counterSide(ev, claim, env, ai)), checked: ev.items.length, ai: aiAllowed });
     }
-    if (name === 'naechste' && method === 'POST') {
-      const b = await bodyOf(request);
+    if (name === 'naechste') {
       const topic = topicOf(b.topic);
       if (topic.length < 3) return errorResponse('Thema fehlt.', 400);
-      const seen = (Array.isArray(b.seen) ? b.seen : []).map((s) => topicOf(s, 80)).filter(Boolean).slice(0, 20);
-      const ev = await cachedEvidence(topic, env, ctx);
-      return jsonResponse({ topic, ...(await nextLeads(ev, topic, seen, env)) });
+      const seen = (Array.isArray(b.seen) ? b.seen : []).slice(0, 20).map((v) => topicOf(v, 80)).filter(Boolean);
+      const ev = await evidence(topic);
+      if (!ev) return errorResponse(BUSY, 429, 'RATE_LIMITED');
+      return jsonResponse({ topic, ...(await nextLeads(ev, topic, seen, env, ai)), ai: aiAllowed });
     }
-    if (name === 'geldgeber' && method === 'GET') {
+    if (name === 'geldgeber') {
       const topic = topicOf(url.searchParams.get('topic'), 120);
       if (topic.length < 2) return errorResponse('Bitte eine Firma, Partei oder Organisation eingeben.', 400);
+      if (over) return errorResponse(BUSY, 429, 'RATE_LIMITED');
       const depth = Math.min(Math.max(parseInt(url.searchParams.get('tiefe') || '3', 10) || 3, 1), 3);
       try {
         return jsonResponse({ topic, ...(await ownershipChain(topic, depth)) });
@@ -615,21 +737,22 @@ export async function handleRechercheTiefRoutes(request, env, ctx, url, path, me
         return jsonResponse({ topic, root: null, edges: [], levels: 0, unavailable: true, error: 'Wikidata antwortet gerade nicht. Bitte gleich noch einmal versuchen.', detail: String(e.message).slice(0, 80) });
       }
     }
-    if (name === 'vergleich' && method === 'GET') {
+    if (name === 'vergleich') {
       const address = String(url.searchParams.get('url') || '').trim().replace(/^https?:\/\//, '').slice(0, 400);
       const from = url.searchParams.get('von') || '';
       const to = url.searchParams.get('bis') || '';
       if (!/^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(address)) return errorResponse('Bitte eine Webadresse angeben, zum Beispiel bundestag.de.', 400);
-      if (!isWaybackStamp(from) || (to !== 'live' && !isWaybackStamp(to))) return errorResponse('Bitte zwei Stände auswählen.', 400);
+      if (!isWaybackStamp(from) || !isWaybackStamp(to)) return errorResponse('Bitte zwei archivierte Stände auswählen.', 400);
+      if (over) return errorResponse(BUSY, 429, 'RATE_LIMITED');
       try {
         // One after the other: the archive asks for few requests at a time.
         const before = await archivedText(address, from);
-        const after = to === 'live' ? await liveText(address) : await archivedText(address, to);
+        const after = await archivedText(address, to);
         const ops = diffSentences(before, after);
         return jsonResponse({
           url: address,
           from: { stamp: from, archiveUrl: `https://web.archive.org/web/${from}/${address}` },
-          to: to === 'live' ? { stamp: 'live', archiveUrl: `https://${address}` } : { stamp: to, archiveUrl: `https://web.archive.org/web/${to}/${address}` },
+          to: { stamp: to, archiveUrl: `https://web.archive.org/web/${to}/${address}` },
           ops: ops.filter((o) => o.op !== 'gleich').slice(0, 200),
           summary: diffSummary(ops),
           truncated: before.length > DIFF_CAP || after.length > DIFF_CAP,
@@ -637,14 +760,15 @@ export async function handleRechercheTiefRoutes(request, env, ctx, url, path, me
       } catch (e) {
         return jsonResponse({
           url: address, ops: [], unavailable: true,
-          error: e.message === 'HTTP 429'
-            ? 'Das Archiv bittet um eine Pause. Bitte in einer Minute noch einmal versuchen.'
-            : 'Ein Stand ließ sich nicht laden. Bitte einen anderen Stand wählen.',
+          error: e instanceof TooLarge
+            ? 'Diese Seite ist zu groß zum Vergleichen.'
+            : e.message === 'HTTP 429'
+              ? 'Das Archiv bittet um eine Pause. Bitte in einer Minute noch einmal versuchen.'
+              : 'Ein Stand ließ sich nicht laden. Bitte einen anderen Stand wählen.',
         });
       }
     }
-    if (name === 'video' && method === 'POST') {
-      const b = await bodyOf(request);
+    if (name === 'video') {
       const youtubeId = /^[\w-]{11}$/.test(String(b.youtubeId || '')) ? b.youtubeId : '';
       const archiveId = /^[\w.-]{3,100}$/.test(String(b.archiveId || '')) ? b.archiveId : '';
       let cues = parseTranscript(String(b.transcript || '').slice(0, 200000));
@@ -652,17 +776,18 @@ export async function handleRechercheTiefRoutes(request, env, ctx, url, path, me
       let description = String(b.description || '').slice(0, 8000);
       let origin = cues.length ? 'eingefuegt' : '';
       if (!cues.length && archiveId) {
+        if (over) return errorResponse(BUSY, 429, 'RATE_LIMITED');
         const a = await archiveSubtitles(archiveId).catch(() => ({ cues: [] }));
         cues = a.cues;
         title = title || a.title || '';
         description = description || a.description || '';
         if (cues.length) origin = 'archiv';
       }
-      if (youtubeId && !description) {
+      if (youtubeId && !description && !over) {
         const yt = await youtubeDescription(youtubeId, env);
         if (yt) { title = title || yt.title; description = yt.description; }
       }
-      const outline = await videoOutline({ cues, chapters: descriptionChapters(description), title }, env);
+      const outline = await videoOutline({ cues, chapters: descriptionChapters(description), title }, env, ai);
       return jsonResponse({
         youtubeId, archiveId, title, ...outline, cues: cues.length,
         from: origin || outline.origin,
@@ -670,18 +795,19 @@ export async function handleRechercheTiefRoutes(request, env, ctx, url, path, me
           ? (outline.chapters.length
             ? 'Kapitel aus der Videobeschreibung. Für Kernaussagen und Behauptungen braucht es Untertitel.'
             : 'Für dieses Video gibt es keine frei abrufbaren Untertitel und keine Kapitel. Du kannst das Transkript einfügen.')
-          : '',
+          : (aiAllowed ? '' : 'Kapitel und Aussagen sind gerade nicht möglich. Bitte in einer Minute noch einmal versuchen.'),
       });
     }
-    if (name === 'live-rueckblick' && method === 'POST') {
-      const b = await bodyOf(request);
+    if (name === 'live-rueckblick') {
       const world = ['materie', 'energie', 'ursprung', 'vorhang'].includes(b.world) ? b.world : '';
       if (!world) return errorResponse('Welt fehlt.', 400);
-      return jsonResponse({ world, ...(await liveSummary({ world, topic: topicOf(b.topic, 120), messages: b.messages }, env)) });
+      const messages = (Array.isArray(b.messages) ? b.messages : []).slice(-300);
+      return jsonResponse({ world, ...(await liveSummary({ world, topic: topicOf(b.topic, 120), messages }, env, ai)) });
     }
-    if (name === 'neu' && method === 'GET') {
+    if (name === 'neu') {
       const topic = topicOf(url.searchParams.get('topic'), 120);
       if (topic.length < 3) return errorResponse('Thema fehlt.', 400);
+      if (over) return errorResponse(BUSY, 429, 'RATE_LIMITED');
       const kind = url.searchParams.get('art') === 'person' ? 'person' : 'thema';
       return jsonResponse({ topic, kind, ...(await newestFor(topic, kind)) });
     }

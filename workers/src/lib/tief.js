@@ -32,33 +32,92 @@ export function primaryFirst(items) {
 // ── Text ───────────────────────────────────────────────────────────────────
 const ENTITIES = { '&nbsp;': ' ', '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&apos;': "'" };
 
-/// Readable text of an HTML page: scripts, styles and page frames go.
+const SKIP_TAGS = new Set(['script', 'style', 'noscript', 'svg', 'iframe', 'template', 'sup']);
+const FRAME_TAGS = new Set(['nav', 'header', 'footer', 'form']);
+const LINE_TAGS = new Set(['p', 'div', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'tr', 'section', 'article', 'blockquote', 'br']);
+const TAG_START = /[a-z/!]/;
+const NAME = /^[a-z][a-z0-9]*/;
+export const PAGE_TEXT_LIMIT = 2_000_000;
+
+/// Readable text of an HTML page: scripts, styles, footnote marks and page
+/// frames go. One pass over the page: every search only moves forward, so
+/// the work grows linearly with the page, also for broken or hostile HTML.
 export function pageText(html) {
-  let h = String(html || '');
+  const h = String(html || '').slice(0, PAGE_TEXT_LIMIT);
+  const low = h.toLowerCase();
+  // Each needle is searched at most once per position it is found at.
+  const seen = new Map();
+  const find = (needle, from) => {
+    const last = seen.get(needle);
+    if (last !== undefined && (last === -1 || last >= from)) return last;
+    const at = low.indexOf(needle, from);
+    seen.set(needle, at);
+    return at;
+  };
   // The main part of the page, when it is marked, is what changes matter in.
-  const main = h.search(/<main[\s>]/i);
-  const mainEnd = h.toLowerCase().lastIndexOf('</main>');
-  if (main >= 0 && mainEnd > main) h = h.slice(main, mainEnd);
-  return h
-    .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<(script|style|noscript|svg|iframe|template)\b[\s\S]*?<\/\1>/gi, ' ')
-    // Menus and page frames, unless a broken page would lose everything with them.
-    .replace(/<(nav|header|footer|form)\b[\s\S]*?<\/\1>/gi, (m) => (m.length < 20000 ? ' ' : m))
-    .replace(/<\/(p|div|li|h[1-6]|tr|section|article|blockquote|br)>/gi, '\n')
-    .replace(/<br\s*\/?>/gi, '\n')
-    // Footnote numbers shift with every edit and are no change of the text.
-    .replace(/<sup\b[^>]*>[\s\S]*?<\/sup>/gi, ' ')
-    // Attribute values may contain ">", so quoted parts are skipped as a whole.
-    .replace(/<(?:[^>"']|"[^"]*"|'[^']*')*>/g, ' ')
+  let start = 0;
+  let end = h.length;
+  for (let at = find('<main', 0); at >= 0; at = find('<main', at + 5)) {
+    if (/[\s>]/.test(low[at + 5] || '')) {
+      const close = low.lastIndexOf('</main>');
+      if (close > at) { start = at; end = close; }
+      break;
+    }
+  }
+  const afterTag = (at) => {
+    const gt = find('>', at);
+    return gt < 0 || gt >= end ? end : gt + 1;
+  };
+  const out = [];
+  let i = start;
+  while (i < end) {
+    const lt = find('<', i);
+    if (lt < 0 || lt >= end) { out.push(h.slice(i, end)); break; }
+    out.push(h.slice(i, lt));
+    if (!TAG_START.test(low[lt + 1] || '')) { out.push('<'); i = lt + 1; continue; }
+    if (low.startsWith('<!--', lt)) {
+      const c = find('-->', lt + 4);
+      out.push(' ');
+      i = c < 0 || c >= end ? end : c + 3;
+      continue;
+    }
+    // End of the tag; a ">" inside a quoted attribute value does not count.
+    let j = lt + 1;
+    let quote = '';
+    let prev = '';
+    for (; j < end; j++) {
+      const ch = h[j];
+      if (quote) { if (ch === quote) quote = ''; continue; }
+      if (ch === '>') break;
+      if ((ch === '"' || ch === "'") && prev === '=') quote = ch;
+      if (ch !== ' ') prev = ch;
+    }
+    const closing = low[lt + 1] === '/';
+    const name = (low.slice(closing ? lt + 2 : lt + 1, Math.min(j, lt + 24)).match(NAME) || [''])[0];
+    let next = j >= end ? end : j + 1;
+    if (!closing && (SKIP_TAGS.has(name) || FRAME_TAGS.has(name))) {
+      const c = find(`</${name}`, next);
+      // A page frame without a near end would take the whole page with it.
+      if (c >= 0 && c < end && (SKIP_TAGS.has(name) || c - lt < 20000)) next = afterTag(c);
+      else if (SKIP_TAGS.has(name)) next = end;
+      out.push(' ');
+    } else {
+      out.push(name === 'br' || (closing && LINE_TAGS.has(name)) ? '\n' : ' ');
+    }
+    i = next;
+  }
+  return out.join('')
     .replace(/\[\s*\d+(?:\.\d+)?\s*\]/g, ' ')
     .replace(/&(nbsp|amp|lt|gt|quot|#39|apos);/g, (m) => ENTITIES[m] || ' ')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n) || 32))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16) || 32))
+    .replace(/&#(\d{1,7});/g, (_, n) => safeChar(Number(n)))
+    .replace(/&#x([0-9a-f]{1,6});/gi, (_, n) => safeChar(parseInt(n, 16)))
     .replace(/[\uFEFF\u200B\u2191]/g, ' ')
     .replace(/[ \t\r\f\v\u00a0\u2009\u202f]+/g, ' ')
     .replace(/\n\s*/g, '\n')
     .trim();
 }
+
+const safeChar = (n) => (n > 31 && n <= 0x10ffff ? String.fromCodePoint(n) : ' ');
 
 // Abbreviations that end with a dot but not a sentence.
 const ABBR = /(?:\b(?:z\.B|u\.a|d\.h|e\.V|bzw|ca|Nr|Dr|Prof|St|Abs|Art|vgl|ggf|inkl|Mio|Mrd|Jh|Jan|Feb|Mär|Apr|Jun|Jul|Aug|Sep|Sept|Okt|Nov|Dez|etc|usw|Bd|Hrsg|evtl|sog|[A-ZÄÖÜ])|\d)$/;
@@ -66,18 +125,27 @@ const ABBR = /(?:\b(?:z\.B|u\.a|d\.h|e\.V|bzw|ca|Nr|Dr|Prof|St|Abs|Art|vgl|ggf|i
 /// Sentences of a text, at least `min` characters each.
 export function splitSentences(text, { min = 25, max = 500 } = {}) {
   const out = [];
+  const emit = (parts) => {
+    const s = parts.join(' ').trim();
+    if (s.length >= min) out.push(s.length > max ? `${s.slice(0, max - 1)}…` : s);
+  };
   for (const block of String(text || '').split(/\n+/)) {
-    let buf = '';
-    const parts = block.split(/(?<=[.!?])\s+(?=["„»(]?[A-ZÄÖÜ0-9])/u);
-    for (const p of parts) {
-      buf = buf ? `${buf} ${p}` : p;
-      if (ABBR.test(buf.replace(/[.!?]$/, ''))) continue;
-      const s = buf.trim();
-      buf = '';
-      if (s.length >= min) out.push(s.length > max ? `${s.slice(0, max - 1)}…` : s);
+    // Parts of the current sentence, their length and the last few characters:
+    // only the end decides about an abbreviation, so long blocks stay linear.
+    let parts = [];
+    let size = 0;
+    let tail = '';
+    for (const p of block.split(/(?<=[.!?])\s+(?=["„»(]?[A-ZÄÖÜ0-9])/u)) {
+      parts.push(p);
+      size += p.length + 1;
+      tail = `${tail} ${p}`.slice(-17);
+      if (size < max * 4 && ABBR.test(tail.replace(/[.!?]$/, ''))) continue;
+      emit(parts);
+      parts = [];
+      size = 0;
+      tail = '';
     }
-    const rest = buf.trim();
-    if (rest.length >= min) out.push(rest.length > max ? `${rest.slice(0, max - 1)}…` : rest);
+    if (parts.length) emit(parts);
   }
   return out;
 }
