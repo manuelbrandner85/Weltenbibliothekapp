@@ -155,7 +155,7 @@ const LEAD_UUID = '11111111-1111-4111-8111-111111111111';
 const MOD_UUID = '22222222-2222-4222-8222-222222222222';
 
 // LiveKit plus Supabase answers chosen per test.
-function fakeAll({ people = PEOPLE, roles = {}, mutes = [], bans = [], user = null } = {}) {
+function fakeAll({ people = PEOPLE, roles = {}, mutes = [], bans = [], user = null, joins = [], banWriteOk = true } = {}) {
   const calls = [];
   globalThis.fetch = async (url, init = {}) => {
     const u = String(url);
@@ -173,7 +173,17 @@ function fakeAll({ people = PEOPLE, roles = {}, mutes = [], bans = [], user = nu
       return json(roles[id] ? [{ role: roles[id] }] : []);
     }
     if (u.includes('/rest/v1/live_room_mutes') && (init.method || 'GET') === 'GET') return json(mutes);
-    if (u.includes('/rest/v1/live_room_bans') && (init.method || 'GET') === 'GET') return json(bans);
+    if (u.includes('/rest/v1/live_room_bans') && (init.method || 'GET') === 'GET') {
+      // Ban rows match by identity or address, as the query asks.
+      const q = decodeURIComponent(u);
+      return json(bans.filter((b) => !b.identity || q.includes(`identity.eq.${b.identity}`)
+        || q.includes(`identity=eq.${b.identity}`) || (b.ip_hash && q.includes(`ip_hash.eq.${b.ip_hash}`))
+        || (!q.includes('identity=eq.') && !q.includes('identity.eq.'))));
+    }
+    if (u.includes('/rest/v1/live_room_bans') && init.method === 'POST' && !banWriteOk) {
+      return new Response('{"message":"down"}', { status: 500 });
+    }
+    if (u.includes('/rest/v1/live_room_joins') && (init.method || 'GET') === 'GET') return json(joins);
     return json({});
   };
   return calls;
@@ -226,12 +236,25 @@ test('a mute by the team is lifted by the team only; mutes are stored', async ()
   assert.ok(calls.some((c) => c.url.includes('/live_room_mutes') && c.method === 'DELETE'));
 });
 
-const joinToken = async (body, headers = {}) => {
+// Fake rate limiter: allows [max] calls per key.
+function limiter(max = 100) {
+  const seen = new Map();
+  return {
+    seen,
+    async limit({ key }) {
+      seen.set(key, (seen.get(key) || 0) + 1);
+      return { success: seen.get(key) <= max };
+    },
+  };
+}
+let guestLimiter = limiter();
+
+const joinToken = async (body, headers = {}, ip = '203.0.113.7') => {
   const r = await worker.fetch(new Request('https://api.example/api/livekit/token', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...headers },
+    headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': ip, ...headers },
     body: JSON.stringify(body),
-  }), { ...ENV, SUPABASE_ANON_KEY: 'anon' }, { waitUntil() {} });
+  }), { ...ENV, SUPABASE_ANON_KEY: 'anon', LIVE_GUEST_LIMITER: guestLimiter }, { waitUntil() {} });
   return { status: r.status, body: await r.json() };
 };
 
@@ -360,4 +383,64 @@ test('a kick by the team keeps the person out as well', async () => {
   const ban = calls.find((c) => c.url.includes('/live_room_bans') && c.method === 'POST');
   assert.equal(ban.body.identity, 'cem');
   assert.equal(ban.body.by_identity, 'team:teamchef');
+});
+
+test('new guest identities are limited per address', async () => {
+  fakeAll();
+  guestLimiter = limiter(2);
+  try {
+    assert.equal((await joinToken({ roomName: ROOM, clientGuestId: 'key-aaaaaaaa1' })).status, 200);
+    assert.equal((await joinToken({ roomName: ROOM, clientGuestId: 'key-aaaaaaaa2' })).status, 200);
+    assert.equal((await joinToken({ roomName: ROOM, clientGuestId: 'key-aaaaaaaa3' })).status, 429);
+    // Another address is counted on its own.
+    assert.equal((await joinToken({ roomName: ROOM, clientGuestId: 'key-aaaaaaaa4' }, {}, '198.51.100.9')).status, 200);
+  } finally {
+    guestLimiter = limiter();
+  }
+});
+
+test('a removed guest stays out with a new guest key from the same address', async () => {
+  // The join stores the address hash; the kick copies it into the ban.
+  let calls = fakeAll();
+  await joinToken({ roomName: ROOM, clientGuestId: 'old-key-12345' });
+  const join = calls.find((c) => c.url.includes('/live_room_joins') && c.method === 'POST');
+  assert.match(join.body.ip_hash, /^[0-9a-f]{32}$/);
+  assert.ok(!JSON.stringify(join.body).includes('203.0.113.7'), 'no plain address stored');
+
+  calls = fakeAll({ bans: [{ identity: 'someone-else', ip_hash: join.body.ip_hash, until: '2999-01-01' }] });
+  assert.equal((await joinToken({ roomName: ROOM, clientGuestId: 'new-key-67890' })).status, 403);
+  // From another address the same new key gets in.
+  fakeAll({ bans: [{ identity: 'someone-else', ip_hash: join.body.ip_hash, until: '2999-01-01' }] });
+  assert.equal((await joinToken({ roomName: ROOM, clientGuestId: 'new-key-67890' }, {}, '198.51.100.9')).status, 200);
+});
+
+test('while a room has bans or mutes, new guests listen until allowed', async () => {
+  fakeAll({ bans: [{ identity: 'someone-else', ip_hash: 'zzz', until: '2999-01-01' }] });
+  const r = await joinToken({ roomName: ROOM, clientGuestId: 'quiet-key-1234' }, {}, '198.51.100.20');
+  assert.equal(r.status, 200);
+  assert.equal(claimsOf(r.body.token).video.canPublish, false);
+
+  // Let speak by the leader: stored, next token may publish.
+  fakeAll({ bans: [{ identity: 'someone-else', ip_hash: 'zzz', until: '2999-01-01' }], joins: [{ may_speak: true }] });
+  const r2 = await joinToken({ roomName: ROOM, clientGuestId: 'quiet-key-1234' }, {}, '198.51.100.20');
+  assert.equal(claimsOf(r2.body.token).video.canPublish, true);
+
+  const calls = fakeAll();
+  assert.equal((await lead({ token: await liveToken('anna'), action: 'unmute', identity: 'cem' })).status, 200);
+  const allow = calls.find((c) => c.url.includes('/live_room_joins') && c.method === 'POST');
+  assert.equal(allow.body.may_speak, true);
+});
+
+test('no removal without a stored ban', async () => {
+  const calls = fakeAll({ banWriteOk: false });
+  const r = await lead({ token: await liveToken('anna'), action: 'kick', identity: 'cem' });
+  assert.equal(r.status, 503);
+  assert.match(r.body.error, /Sperre/);
+  assert.ok(!calls.some((c) => c.url.endsWith('/RemoveParticipant')));
+  // Ban first, then the removal.
+  const ok = fakeAll();
+  await lead({ token: await liveToken('anna'), action: 'kick', identity: 'cem' });
+  const iBan = ok.findIndex((c) => c.url.includes('/live_room_bans') && c.method === 'POST');
+  const iRm = ok.findIndex((c) => c.url.endsWith('/RemoveParticipant'));
+  assert.ok(iBan >= 0 && iRm > iBan);
 });

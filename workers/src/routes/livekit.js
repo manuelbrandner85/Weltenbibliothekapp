@@ -6,6 +6,7 @@ import {
   BAN_MINUTES, JOIN_TOKEN_SECONDS, LEAD_ACTIONS, cleanText, guestIdentity, isGuestIdentity,
   isStaffRole, pickLeader, roomAdminJwt, turnMetadata, verifyLiveToken, verifyWebhook,
 } from '../lib/live_lead.js';
+import { rateLimitKey } from '../../media.mjs';
 
 // A mute in a live room holds this long (also across leaving and joining).
 const MUTE_HOURS = 2;
@@ -81,27 +82,106 @@ async function storeLiveMute(env, roomName, identity, muted, byIdentity, byStaff
   } catch (_) { /* the LiveKit state is what counts */ }
 }
 
-/// Removes a person from a live room and keeps them out for BAN_MINUTES.
-/// Used by the team route and by the leader route. Returns the LiveKit
-/// response so the caller can report a failure.
+const BAN_SAVE_FAILED = 'Entfernen ist gerade nicht möglich, weil die Sperre nicht '
+  + 'gespeichert werden konnte. Bitte gleich noch einmal.';
+
+/// Keeps a person out of a live room for BAN_MINUTES, then removes them.
+/// The ban is written first; without it nobody is removed (a removal that
+/// does not hold would only look like success). Used by the team route and
+/// the leader route. Returns { ok, banFailed, res }.
 async function removeAndBan(env, livekitUrl, adminJwt, roomName, identity, byIdentity) {
+  const headers = svcHeadersOf(env);
+  if (!headers) return { ok: false, banFailed: true, res: null };
+  const join = await liveJoinOf(env, roomName, identity);
+  const until = new Date(Date.now() + BAN_MINUTES * 60 * 1000).toISOString();
+  let saved = false;
+  try {
+    const b = await fetch(`${SUPABASE_URL}/rest/v1/live_room_bans?on_conflict=room_name,identity`, {
+      method: 'POST',
+      headers: { ...headers, 'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({
+        room_name: roomName, identity, until, by_identity: byIdentity, ip_hash: join?.ip_hash || null,
+      }),
+    });
+    saved = b.ok;
+  } catch (_) {
+    saved = false;
+  }
+  if (!saved) return { ok: false, banFailed: true, res: null };
   const res = await fetch(`${livekitUrl}/twirp/livekit.RoomService/RemoveParticipant`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${adminJwt}` },
     body: JSON.stringify({ room: roomName, identity }),
   });
-  if (!res.ok) return res;
+  return { ok: res.ok, banFailed: false, res };
+}
+
+/// Hash of the caller's network address (IPv6 by /64), keyed with the
+/// LiveKit secret. Stored instead of the address itself.
+async function ipHashOf(env, request) {
+  const ip = request.headers.get('CF-Connecting-IP') || '';
+  if (!ip || !env.LIVEKIT_API_SECRET) return '';
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.LIVEKIT_API_SECRET),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key,
+    new TextEncoder().encode(`ip:${rateLimitKey(ip)}`)));
+  let hex = '';
+  for (const b of mac.slice(0, 16)) hex += b.toString(16).padStart(2, '0');
+  return hex;
+}
+
+/// Last join of a person in a room: { ip_hash, may_speak } or null.
+async function liveJoinOf(env, roomName, identity) {
   const headers = svcHeadersOf(env);
-  if (headers) {
-    const until = new Date(Date.now() + BAN_MINUTES * 60 * 1000).toISOString();
-    await fetch(`${SUPABASE_URL}/rest/v1/live_room_bans?on_conflict=room_name,identity`, {
+  if (!headers) return null;
+  try {
+    const r = await fetch(
+      `${SUPABASE_URL}/rest/v1/live_room_joins?room_name=eq.${encodeURIComponent(roomName)}`
+        + `&identity=eq.${encodeURIComponent(identity)}&select=ip_hash,may_speak&limit=1`,
+      { headers },
+    );
+    if (!r.ok) return null;
+    const rows = await r.json().catch(() => []);
+    return Array.isArray(rows) && rows[0] ? rows[0] : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Writes the join of a person (and, if given, whether a guest may speak).
+async function storeLiveJoin(env, roomName, identity, fields) {
+  const headers = svcHeadersOf(env);
+  if (!headers) return;
+  try {
+    await fetch(`${SUPABASE_URL}/rest/v1/live_room_joins?on_conflict=room_name,identity`, {
       method: 'POST',
       headers: { ...headers, 'Content-Type': 'application/json',
         'Prefer': 'resolution=merge-duplicates,return=minimal' },
-      body: JSON.stringify({ room_name: roomName, identity, until, by_identity: byIdentity }),
-    }).catch(() => {});
+      body: JSON.stringify({ room_name: roomName, identity, seen_at: new Date().toISOString(), ...fields }),
+    });
+  } catch (_) { /* best effort */ }
+}
+
+/// True while the room has an active ban or mute: then new guests join
+/// listening until the leader or the team lets them speak.
+async function liveRoomRestricted(env, roomName) {
+  const headers = svcHeadersOf(env);
+  if (!headers) return false;
+  const now = encodeURIComponent(new Date().toISOString());
+  const room = encodeURIComponent(roomName);
+  for (const table of ['live_room_bans', 'live_room_mutes']) {
+    try {
+      const r = await fetch(
+        `${SUPABASE_URL}/rest/v1/${table}?room_name=eq.${room}&until=gt.${now}&select=identity&limit=1`,
+        { headers },
+      );
+      if (!r.ok) continue;
+      const rows = await r.json().catch(() => []);
+      if (Array.isArray(rows) && rows.length > 0) return true;
+    } catch (_) { /* next */ }
   }
-  return res;
+  return false;
 }
 
 /// Publish rights for a participant, keeping the rest as it is. Reads both
@@ -124,7 +204,7 @@ function publishPermission(perm, canPublish) {
 
 /// True while a person removed by the leader must stay out of the room.
 /// Team members (admin, moderator) are never kept out.
-async function isBannedFromLive(env, roomName, identity) {
+async function isBannedFromLive(env, roomName, identity, ipHash = '') {
   const svcKey = env.SUPABASE_SERVICE_ROLE_KEY || '';
   if (!svcKey) return false;
   if (isStaffRole(await profileRole(env, identity))) return false;
@@ -132,7 +212,10 @@ async function isBannedFromLive(env, roomName, identity) {
     const now = new Date().toISOString();
     const r = await fetch(
       `${SUPABASE_URL}/rest/v1/live_room_bans?room_name=eq.${encodeURIComponent(roomName)}`
-        + `&identity=eq.${encodeURIComponent(identity)}&until=gt.${encodeURIComponent(now)}&select=until&limit=1`,
+        + (ipHash
+          ? `&or=(identity.eq.${encodeURIComponent(identity)},ip_hash.eq.${encodeURIComponent(ipHash)})`
+          : `&identity=eq.${encodeURIComponent(identity)}`)
+        + `&until=gt.${encodeURIComponent(now)}&select=until&limit=1`,
       { headers: { 'apikey': svcKey, 'Authorization': `Bearer ${svcKey}` } },
     );
     if (!r.ok) return false;
@@ -225,15 +308,26 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
           if (guestId.length > 200 || !env.LIVEKIT_API_SECRET) {
             return jsonResponse({ error: 'Gast-Zugang gerade nicht möglich' }, 503);
           }
+          // New guest identities cost: a few per address and minute.
+          if (!env.LIVE_GUEST_LIMITER) {
+            return jsonResponse({ error: 'Gast-Zugang gerade nicht möglich' }, 503);
+          }
+          const rlKey = rateLimitKey(request.headers.get('CF-Connecting-IP') || 'unknown');
+          if (!(await env.LIVE_GUEST_LIMITER.limit({ key: `live-guest:${rlKey}` })).success) {
+            return jsonResponse(
+              { error: 'Zu viele Versuche in kurzer Zeit. Bitte warte eine Minute.' }, 429);
+          }
           // Derived on the server: only the device that keeps the guest key
           // gets this identity.
           identity = await guestIdentity(env.LIVEKIT_API_SECRET, guestId);
         }
+        const ipHash = await ipHashOf(env, request);
 
         if (!displayName) displayName = 'Mitglied';
 
-        // Removed by the leader: stays out for a while.
-        if (await isBannedFromLive(env, roomName, identity)) {
+        // Removed by the leader: stays out for a while. Guests are also
+        // matched by their network address (a new guest key does not help).
+        if (await isBannedFromLive(env, roomName, identity, isGuest ? ipHash : '')) {
           return jsonResponse({
             error: 'Die Leitung hat dich aus diesem Live entfernt. '
               + `Du kannst in ${BAN_MINUTES} Minuten wieder beitreten.`,
@@ -249,7 +343,14 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
           );
         }
         // Muted in this room: joins (and rejoins) without the right to speak.
-        const mutedHere = !!(await liveMuteOf(env, roomName, identity));
+        let mutedHere = !!(await liveMuteOf(env, roomName, identity));
+        // While the room has bans or mutes, guests listen first until the
+        // leader or the team lets them speak.
+        if (!mutedHere && isGuest && await liveRoomRestricted(env, roomName)) {
+          const join = await liveJoinOf(env, roomName, identity);
+          mutedHere = !(join && join.may_speak === true);
+        }
+        await storeLiveJoin(env, roomName, identity, ipHash ? { ip_hash: ipHash } : {});
 
         // base64url-Encoding (RFC 7515) — JWT-Header/Payload/Signature
         // UTF-8-sicher: btoa() wirft bei Multi-Byte-Chars (z.B. Umlauten in
@@ -584,9 +685,11 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
 
         // 3a) KICK
         if (action === 'kick') {
-          const res = await removeAndBan(
+          const out = await removeAndBan(
             env, livekitUrl, adminJwt, roomName, identity, `team:${adminUsername}`);
-          if (!res.ok) {
+          if (out.banFailed) return jsonResponse({ error: BAN_SAVE_FAILED }, 503);
+          if (!out.ok) {
+            const res = out.res;
             const errBody = await res.json().catch(() => ({}));
             return jsonResponse({ error: errBody.message || `Kick fehlgeschlagen (HTTP ${res.status})` }, 502);
           }
@@ -671,6 +774,7 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         }
 
         await storeLiveMute(env, roomName, identity, muting, `team:${adminUsername}`, true);
+        await storeLiveJoin(env, roomName, identity, { may_speak: !muting });
         const targetUsername = await lookupUsername();
         await writeAudit(
           muting ? 'livekit_mute' : 'livekit_unmute',
@@ -870,6 +974,7 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
 
         if (action === 'kick') {
           const r = await removeAndBan(env, livekitUrl, adminJwt, roomName, target, caller.identity);
+          if (r.banFailed) return jsonResponse({ error: BAN_SAVE_FAILED }, 503);
           if (!r.ok) return jsonResponse({ error: 'Entfernen hat nicht geklappt. Bitte noch einmal.' }, 502);
           await audit('livekit_kick', { minutes: BAN_MINUTES });
           return jsonResponse({ success: true, action, identity: target });
@@ -897,6 +1002,7 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         });
         if (!upd.ok) return jsonResponse({ error: 'Stummschalten hat nicht geklappt.' }, 502);
         await storeLiveMute(env, roomName, target, muting, caller.identity, isAdmin);
+        await storeLiveJoin(env, roomName, target, { may_speak: !muting });
         await audit(muting ? 'livekit_mute' : 'livekit_unmute', {});
         return jsonResponse({ success: true, action, identity: target });
       } catch (e) {

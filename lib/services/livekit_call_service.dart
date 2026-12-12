@@ -1209,6 +1209,14 @@ class LiveKitCallService extends ChangeNotifier {
     _micToggleInFlight = true;
     final target = !_micEnabled;
     try {
+      // Listening only (muted by the leader, or a guest in a room with
+      // rules): say how to get the word instead of a technical error.
+      if (target && !lp.permissions.canPublish) {
+        _errorMessage = 'Du hörst gerade nur zu. Heb die Hand, dann kann '
+            'die Leitung dich sprechen lassen.';
+        notifyListeners();
+        return;
+      }
       if (target) {
         final status = await Permission.microphone.request();
         if (!status.isGranted) {

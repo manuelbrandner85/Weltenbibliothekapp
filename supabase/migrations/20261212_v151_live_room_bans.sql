@@ -38,3 +38,25 @@ ALTER TABLE public.live_room_mutes
 
 CREATE INDEX IF NOT EXISTS idx_live_room_mutes_until
   ON public.live_room_mutes (until);
+
+-- Bans also hold for the network address of a guest (stored as a keyed
+-- hash, never the address itself).
+ALTER TABLE public.live_room_bans ADD COLUMN IF NOT EXISTS ip_hash TEXT;
+CREATE INDEX IF NOT EXISTS idx_live_room_bans_ip
+  ON public.live_room_bans (room_name, ip_hash);
+
+-- Last join per person and room: address hash for bans, and whether a
+-- guest may speak while the room has bans or mutes. Worker only.
+CREATE TABLE IF NOT EXISTS public.live_room_joins (
+  room_name  TEXT        NOT NULL,
+  identity   TEXT        NOT NULL,
+  ip_hash    TEXT,
+  may_speak  BOOLEAN     NOT NULL DEFAULT false,
+  seen_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (room_name, identity)
+);
+
+CREATE INDEX IF NOT EXISTS idx_live_room_joins_seen
+  ON public.live_room_joins (seen_at);
+
+ALTER TABLE public.live_room_joins ENABLE ROW LEVEL SECURITY;
