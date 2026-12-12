@@ -62,11 +62,12 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
   }
 
   Future<void> _loadLeaderboard() async {
+    // A slow answer for an old tab must not overwrite the current tab.
+    final type = _currentType;
     try {
-      final entries = await _leaderboardService.getLeaderboard(_currentType);
-      final currentUser =
-          await _leaderboardService.getCurrentUserEntry(_currentType);
-      if (!mounted) return;
+      final entries = await _leaderboardService.getLeaderboard(type);
+      final currentUser = await _leaderboardService.getCurrentUserEntry(type);
+      if (!mounted || type != _currentType) return;
       setState(() {
         _failed = false;
         _entries = entries;
@@ -74,7 +75,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
         _isLoading = false;
       });
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted || type != _currentType) return;
       setState(() {
         _isLoading = false;
         _failed = true;

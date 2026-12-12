@@ -1,5 +1,6 @@
 import { handleUpload } from '../../media.mjs';
 import { getActiveRestrictionScopes } from '../lib/admin-helpers.js';
+import { chatMessageType } from '../lib/chat-media.js';
 import { verifyAnonJwt } from '../lib/auth.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
@@ -109,7 +110,7 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
             avatar_emoji: body.avatarEmoji || body.avatar_emoji || null,
             content:      body.message || body.content || '',
             message:      body.message || body.content || '',
-            message_type: body.mediaType === 'audio' ? 'voice' : (body.mediaType === 'image' ? 'image' : 'text'),
+            message_type: chatMessageType(body.mediaType || body.media_type),
             ...(mediaUrl       ? { media_url: mediaUrl }                  : {}),
             ...(replyToId      ? { reply_to_id: replyToId }               : {}),
             ...(replyToContent ? { reply_to_content: replyToContent.substring(0, 280) } : {}),

@@ -123,6 +123,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
       await _knowledgeService.addFavorite(widget.entry.id);
     }
 
+    if (!mounted) return;
     setState(() => _isFavorite = !_isFavorite);
 
     HapticFeedback.mediumImpact();
@@ -138,6 +139,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
 
   Future<void> _saveNote() async {
     await _knowledgeService.saveNote(widget.entry.id, _noteController.text);
+    if (!mounted) return;
     setState(() => _userNote = _noteController.text);
 
     if (mounted) {

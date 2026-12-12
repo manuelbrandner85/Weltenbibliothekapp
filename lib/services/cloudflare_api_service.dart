@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import '../config/api_config.dart';
 import 'local_chat_storage_service.dart';
 import 'upload_auth.dart';
+import 'voice_message_sender.dart' show VoiceUploadException;
 import 'supabase_service.dart'; // 🔥 Supabase Client für Direct Fallback
 
 /// Cloudflare API Service für Weltenbibliothek
@@ -368,7 +369,7 @@ class CloudflareApiService {
             '⚠️ [Chat] Worker failed (${response.statusCode}), Supabase fallback');
       }
       final messageType = switch (mediaType) {
-        'audio' => 'voice',
+        'audio' || 'voice' => 'voice',
         'image' => 'image',
         'file' => 'file',
         _ => null,
@@ -1507,93 +1508,78 @@ class CloudflareApiService {
   // ═══════════════════════════════════════════════════════════
 
   /// Upload voice message to Cloudflare R2
-  /// Returns the public URL of the uploaded voice file
+  /// Returns the public URL of the uploaded voice file.
+  /// Throws [VoiceUploadException] with the worker status on failure.
   Future<String> uploadVoiceMessage({
     required String filePath,
     required String userId,
     required String roomId,
     String realm = 'energie',
+    void Function(double progress)? onProgress,
   }) async {
-    try {
-      if (kDebugMode) {
-        debugPrint('🎤 Uploading voice message from: $filePath');
-      }
-
-      // Read file bytes
-      final file = File(filePath);
-      final fileBytes = await file.readAsBytes();
-      final fileName =
-          'voice_${DateTime.now().millisecondsSinceEpoch}_${userId}_$roomId.m4a';
-
-      // Create multipart request
-      final request = http.MultipartRequest(
-        'POST',
-        Uri.parse(
-            '$mediaApiUrl/api/chat/voice-upload'), // FIX: war /upload (404)
-      );
-
-      // Add file
-      request.files.add(http.MultipartFile.fromBytes(
-        'file',
-        fileBytes,
-        filename: fileName,
-      ));
-
-      // Add form fields
-      request.fields['type'] = 'voice';
-      request.fields['user_id'] = userId;
-      request.fields['room_id'] = roomId;
-      request.fields['realm'] = realm;
-
-      // Add headers
-      request.headers.addAll({
-        'Content-Type': 'multipart/form-data',
-        ...uploadAuthHeaders(),
-      });
-
-      // Add API token to headers (if available)
-      if (const String.fromEnvironment('CLOUDFLARE_API_TOKEN', defaultValue: '')
-          .isNotEmpty) {
-        request.headers['Authorization'] =
-            'Bearer ${const String.fromEnvironment('CLOUDFLARE_API_TOKEN')}';
-      }
-
-      if (kDebugMode) {
-        debugPrint('🌐 Uploading to: $mediaApiUrl/upload');
-        debugPrint('📦 File: $fileName (${fileBytes.length} bytes)');
-      }
-
-      // Send request with timeout
-      final streamedResponse = await request.send().timeout(
-            const Duration(seconds: 60), // Longer timeout for voice files
-          );
-
-      final response = await http.Response.fromStream(streamedResponse);
-
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        final data = json.decode(response.body);
-        final voiceUrl = data['url'] ?? data['file_url'] ?? data['media_url'];
-
-        if (voiceUrl == null) {
-          throw Exception(
-              'Upload succeeded but no URL in response: ${response.body}');
-        }
-
-        if (kDebugMode) {
-          debugPrint('✅ Voice uploaded: $voiceUrl');
-        }
-
-        return voiceUrl;
-      } else {
-        throw Exception(
-            'Upload failed: ${response.statusCode} - ${response.body}');
-      }
-    } catch (e) {
-      if (kDebugMode) {
-        debugPrint('❌ Voice upload error: $e');
-      }
-      rethrow;
+    final fileBytes = await File(filePath).readAsBytes();
+    if (fileBytes.isEmpty) {
+      throw const VoiceUploadException(415, 'Leere Aufnahme');
     }
+    final request = http.MultipartRequest(
+      'POST',
+      Uri.parse('$mediaApiUrl/api/chat/voice-upload'),
+    );
+    // Send the file in chunks so the progress bar can follow the upload.
+    // The worker detects the real format from the bytes.
+    const chunk = 16 * 1024;
+    final total = fileBytes.length;
+    Stream<List<int>> chunks() async* {
+      for (var i = 0; i < total; i += chunk) {
+        final end = i + chunk < total ? i + chunk : total;
+        yield fileBytes.sublist(i, end);
+        onProgress?.call(end / total);
+      }
+    }
+
+    request.files.add(http.MultipartFile(
+      'file',
+      chunks(),
+      total,
+      filename: 'voice_${DateTime.now().millisecondsSinceEpoch}.aac',
+    ));
+    request.fields['type'] = 'voice';
+    request.fields['room_id'] = roomId;
+    request.fields['realm'] = realm;
+    request.headers.addAll(uploadAuthHeaders());
+
+    http.Response response;
+    try {
+      final streamed = await request.send();
+      response = await http.Response.fromStream(streamed);
+    } on SocketException catch (e) {
+      throw VoiceUploadException(0, e.message);
+    } on http.ClientException catch (e) {
+      throw VoiceUploadException(0, e.message);
+    }
+
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      final data = json.decode(response.body);
+      final voiceUrl =
+          data is Map ? (data['url'] ?? data['media_url']) as String? : null;
+      if (voiceUrl == null || voiceUrl.isEmpty) {
+        throw VoiceUploadException(response.statusCode, 'Keine URL');
+      }
+      return voiceUrl;
+    }
+    var message = '';
+    try {
+      final data = json.decode(response.body);
+      if (data is Map && data['error'] is String) {
+        message = data['error'] as String;
+      }
+    } catch (_) {
+      // Body is not JSON; the status alone decides the message.
+    }
+    if (kDebugMode) {
+      debugPrint('❌ Voice upload ${response.statusCode}: ${response.body}');
+    }
+    throw VoiceUploadException(response.statusCode, message);
   }
 
   // ═══════════════════════════════════════════════════════════

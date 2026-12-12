@@ -103,6 +103,8 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
               accentColor: _blue,
             ),
 
+          // 🎤 Voice message on its way: progress or "Nochmal senden".
+          VoiceSendStatusBar(sender: _voiceSender),
           // 🚩 v5.44.4 Phase 2: MessageBarV2 hinter FeatureFlag (default OFF)
           if (FeatureFlags.instance.getSync(FeatureFlag.newMessageBar))
             MessageBarV2(

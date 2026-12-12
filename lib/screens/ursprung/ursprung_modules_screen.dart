@@ -152,6 +152,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
             .map((e) => e.cast<String, dynamic>())
             .toList();
       }
+      if (!mounted) return;
       setState(() {
         _branches = mapped;
         _totalCount = (data['total'] as num?)?.toInt() ?? 0;
@@ -160,6 +161,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
       });
       await _detectNewUnlocks(mapped);
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _error = wbErrorText(e);
         _loading = false;

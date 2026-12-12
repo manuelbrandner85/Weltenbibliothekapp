@@ -62,6 +62,8 @@ import '../../widgets/pinned_message_banner.dart'; // 📌 Pinned Message Banner
 import '../../widgets/android_voice_recorder.dart'; // 🎤 Android Voice Recorder (flutter_sound)
 // import '../../widgets/telegram_voice_recorder.dart'; // 🎙️ Telegram Voice Recorder (Disabled for Android)
 // 🎵 Telegram Voice Player
+import '../../services/voice_message_sender.dart';
+import '../../widgets/chat/voice_send_status_bar.dart';
 import '../../widgets/voice_message_player.dart'
     show ChatVoicePlayer; // 🎤 Chat Voice Player (New)
 // 🛸 UFO-Sichtungen
@@ -114,6 +116,18 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     with TickerProviderStateMixin {
   final TextEditingController _messageController = TextEditingController();
   final CloudflareApiService _api = CloudflareApiService();
+  // 🎤 Shared send flow for voice messages (progress, time limit, retry).
+  late final VoiceMessageSender _voiceSender = VoiceMessageSender(
+    upload: (path, onProgress) => _api.uploadVoiceMessage(
+      filePath: path,
+      userId: _userId,
+      roomId: _fullRoomId,
+      realm: _w,
+      onProgress: onProgress,
+    ),
+    post: _sendVoiceMessage,
+    cleanup: deleteVoiceRecording,
+  );
   final ScrollController _scrollController = ScrollController();
   final ChatNotificationService _notificationService =
       ChatNotificationService(); // 🔔 NEW
@@ -435,6 +449,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
   @override
   void dispose() {
+    _voiceSender.dispose();
     _headerAuraCtrl.dispose();
     _headerOrbitCtrl.dispose();
     _messageController.removeListener(_onInputChanged);

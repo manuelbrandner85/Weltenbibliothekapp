@@ -53,6 +53,9 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
   Map<String, dynamic>? _progress;
   List<Map<String, dynamic>> _videos = [];
   bool _loadingVideos = false;
+  // Auto-load only once: an empty or failed answer must not trigger the
+  // next request on every rebuild. The refresh button loads again.
+  bool _videosTried = false;
 
   // Quiz state
   final Map<int, int> _selectedAnswers = {};
@@ -83,6 +86,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         widget.moduleCode,
         userId: user?.id,
       );
+      if (!mounted) return;
       setState(() {
         _module = (data['module'] as Map?)?.cast<String, dynamic>();
         _progress = (data['progress'] as Map?)?.cast<String, dynamic>();
@@ -93,6 +97,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         }
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _error = wbErrorText(e);
         _loading = false;
@@ -102,6 +107,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
 
   Future<void> _fetchVideos() async {
     if (_loadingVideos || _videos.isNotEmpty) return;
+    _videosTried = true;
     setState(() => _loadingVideos = true);
     try {
       // C3: zuerst kuratierte (vom Admin zugeordnete) Videos laden.
@@ -1057,7 +1063,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
   // ── Tab 5: Videos ─────────────────────────────────────────────
   Widget _buildVideosTab() {
     // Lazy-load videos on first view
-    if (_videos.isEmpty && !_loadingVideos) {
+    if (_videos.isEmpty && !_loadingVideos && !_videosTried) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _fetchVideos());
     }
     return ListView(

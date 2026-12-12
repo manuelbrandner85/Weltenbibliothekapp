@@ -16,6 +16,16 @@ async function fcmWorks(env) {
   return fcmCheck.ok;
 }
 
+/** Push routes that send to others and therefore need admin auth. */
+export function isAdminPushPath(path) {
+  return path.endsWith('/test') ||
+    path.endsWith('/test-suite') ||
+    path.endsWith('/schedule') ||
+    path.endsWith('/send-to-user') ||
+    path.endsWith('/send-to-topic') ||
+    (path.endsWith('/broadcast') && !path.includes('/admin/'));
+}
+
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
 // with the next group in the original order.
@@ -135,9 +145,11 @@ export async function handlePushRoutes(request, env, ctx, url, path, method) {
       }
 
       // POST /api/push/test → legt Test-Notification für user_id in notification_queue
-      // Body: { user_id, type?, title?, body? }
+      // Body: { user_id, type?, title?, body? }. Admins only (see below).
       if (method === 'POST' && path.endsWith('/test')) {
-        const testReqBody = await request.json().catch(() => ({}));
+        const check = await requireAdmin(request, env);
+        if (check.response) return check.response;
+        const testReqBody = body; // body was already read above
         const userId = testReqBody?.user_id;
         if (!userId) return errorResponse('user_id required', 400);
         if (!serviceKey) return errorResponse('SERVICE_ROLE_KEY required', 500);
@@ -179,15 +191,8 @@ export async function handlePushRoutes(request, env, ctx, url, path, method) {
       //
       // Subscribe/Unsubscribe/Register/Token-Update bleiben offen
       // (user-initiated, FCM-Token-Sync).
-      const isAdminPushPath =
-        path.endsWith('/test-suite') ||
-        path.endsWith('/schedule') ||
-        path.endsWith('/send-to-user') ||
-        path.endsWith('/send-to-topic') ||
-        (path.endsWith('/broadcast') && !path.includes('/admin/'));
-
       let pushCaller = null;
-      if (isAdminPushPath) {
+      if (isAdminPushPath(path)) {
         const check = await requireAdmin(request, env);
         if (check.response) return check.response;
         pushCaller = check.caller;
@@ -201,7 +206,7 @@ export async function handlePushRoutes(request, env, ctx, url, path, method) {
       // Body: { user_id: "<uuid oder user_<ts>_<rand>>" }
       // v103: Push-Test-Suite -- nach erfolgreicher Verifikation entfernbar.
       if (method === 'POST' && path.endsWith('/test-suite')) {
-        const suiteBody = await request.json().catch(() => ({}));
+        const suiteBody = body; // body was already read above
         const userId = suiteBody?.user_id;
         if (!userId) return errorResponse('user_id required', 400);
         if (!serviceKey) return errorResponse('SERVICE_ROLE_KEY required', 500);
@@ -447,32 +452,31 @@ export async function handlePushRoutes(request, env, ctx, url, path, method) {
       // contains the topic, enqueue one push each, dispatch.
       if (method === 'POST' && path.endsWith('/send-to-topic')) {
         if (!serviceKey) return errorResponse('SERVICE_ROLE_KEY required', 500);
+        // Reaches many users like /broadcast: admin or root admin only.
+        if (!pushCaller || !pushCaller.isHighPrivilege) {
+          return errorResponse('Themen-Push erfordert Admin oder Root-Admin', 403);
+        }
         try {
           const topic = (body?.topic || '').toString().trim();
+          if (topic && !/^[\w-]{1,64}$/.test(topic)) {
+            return errorResponse('Ungültiges topic', 400);
+          }
           const title = (body?.title || '').toString().trim();
           const msgBody = (body?.body || '').toString().trim();
           const data = body?.data || {};
           if (!topic || !title || !msgBody) {
             return errorResponse('topic, title, body required', 400);
           }
-          // Query subscribers. device_info is JSONB; check ->topics ?| array.
-          // Fallback: if no rows match the topic filter, treat as broadcast
-          // (legacy clients without topics field still receive global pushes).
+          // Only subscribers of this topic. There is no fallback to all
+          // subscribers: an unknown topic must not become a broadcast.
           const topicFilter =
-            `device_info->topics=cs.["${topic.replace(/"/g, '\\"')}"]`;
-          let recRes = await fetch(
+            `device_info->topics=cs.${encodeURIComponent(JSON.stringify([topic]))}`;
+          const recRes = await fetch(
             `${SUPABASE_URL}/rest/v1/push_subscriptions?select=user_id&is_active=eq.true&${topicFilter}&limit=5000`,
             { headers: pushAuth },
           );
-          let recipients = recRes.ok ? await recRes.json().catch(() => []) : [];
-          if (!Array.isArray(recipients) || recipients.length === 0) {
-            // Fallback: kein Topic-Filter -> ALLE aktiven Subscriber.
-            recRes = await fetch(
-              `${SUPABASE_URL}/rest/v1/push_subscriptions?select=user_id&is_active=eq.true&limit=5000`,
-              { headers: pushAuth },
-            );
-            recipients = recRes.ok ? await recRes.json().catch(() => []) : [];
-          }
+          if (!recRes.ok) return errorResponse(`Empfänger-Abfrage ${recRes.status}`, 502);
+          const recipients = await recRes.json().catch(() => []);
           const userIds = (Array.isArray(recipients) ? recipients : [])
             .map(r => r.user_id)
             .filter(id => id && !String(id).startsWith('00000000-'));
@@ -500,6 +504,12 @@ export async function handlePushRoutes(request, env, ctx, url, path, method) {
             const txt = await insRes.text().catch(() => '');
             return errorResponse(`Enqueue ${insRes.status}: ${txt.slice(0, 200)}`);
           }
+          logAudit(pushAuth, {
+            admin_username: pushCaller.username,
+            action: 'push_topic',
+            target_id: `topic:${topic}`,
+            details: { title, body: msgBody, recipients: userIds.length },
+          });
           try { await dispatchPushQueue(env, pushAuth); } catch (_) {}
           return jsonResponse({ success: true, sent: userIds.length, failed: 0, topic });
         } catch (e) {

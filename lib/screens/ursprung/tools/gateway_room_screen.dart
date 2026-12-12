@@ -4,6 +4,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:audioplayers/audioplayers.dart';
+import '../../../services/tone_wav.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
@@ -107,10 +108,26 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
   Future<void> _toggleAudio() async {
     if (_audioOn) {
       await _player.stop();
-      setState(() => _audioOn = false);
+      if (mounted) setState(() => _audioOn = false);
     } else {
+      await _playLevelTone();
+    }
+  }
+
+  // Before, the switch only set the loop mode and never played a sound.
+  // Binaural beat at the level's frequency (headphones).
+  Future<void> _playLevelTone() async {
+    final hz = _levels[_selectedLevelIdx].frequencyHz;
+    try {
       await _player.setReleaseMode(ReleaseMode.loop);
-      setState(() => _audioOn = true);
+      await _player.play(BytesSource(binauralWav(hz), mimeType: 'audio/wav'));
+      if (mounted) setState(() => _audioOn = true);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _audioOn = false);
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content:
+              Text('Ton lässt sich nicht abspielen. Versuche es nochmal.')));
     }
   }
 
@@ -278,7 +295,10 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                   children: List.generate(_levels.length, (i) {
                     final isSel = i == _selectedLevelIdx;
                     return GestureDetector(
-                      onTap: () => setState(() => _selectedLevelIdx = i),
+                      onTap: () {
+                        setState(() => _selectedLevelIdx = i);
+                        if (_audioOn) _playLevelTone();
+                      },
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 14,

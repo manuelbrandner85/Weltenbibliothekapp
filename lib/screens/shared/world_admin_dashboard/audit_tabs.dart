@@ -1095,16 +1095,11 @@ class _AuditLogTabState extends State<_AuditLogTab> {
         final data = jsonDecode(res.body) as Map<String, dynamic>;
         final list = (data['logs'] as List?) ?? const [];
         if (mounted) {
-          // Find last reversible entry (has undo_payload or is a role/ban action).
+          // Last entry the worker can undo: only those with undo_payload
+          // (role/ban entries have none and would be rejected with 422).
           Map<String, dynamic>? undoable;
           for (final item in list.cast<Map<String, dynamic>>()) {
-            final action = item['action']?.toString() ?? '';
-            final hasPayload = item['undo_payload'] != null;
-            final isReversible = hasPayload ||
-                action.contains('role') ||
-                action.contains('ban') ||
-                action.contains('suspend');
-            if (isReversible) {
+            if (item['undo_payload'] != null && item['id'] != null) {
               undoable = item;
               break;
             }
@@ -1131,8 +1126,9 @@ class _AuditLogTabState extends State<_AuditLogTab> {
       }
       if (!_matchesRange(_parseLogTs(l))) return false;
       if (_filterActor.isNotEmpty) {
-        final actor =
-            (l['actor_id'] ?? l['actor'] ?? '').toString().toLowerCase();
+        final actor = (l['admin_username'] ?? l['actor_id'] ?? l['actor'] ?? '')
+            .toString()
+            .toLowerCase();
         if (!actor.contains(_filterActor.toLowerCase())) return false;
       }
       return true;
@@ -1148,11 +1144,13 @@ class _AuditLogTabState extends State<_AuditLogTab> {
     for (final l in rows) {
       final ts = (l['created_at'] ?? l['timestamp'] ?? '').toString();
       final action = (l['action'] ?? '').toString().replaceAll(',', ';');
-      final actor =
-          (l['actor_id'] ?? l['actor'] ?? '').toString().replaceAll(',', ';');
-      final target = (l['target_identity'] ?? l['target_id'] ?? '')
+      final actor = (l['admin_username'] ?? l['actor_id'] ?? l['actor'] ?? '')
           .toString()
           .replaceAll(',', ';');
+      final target =
+          (l['target_username'] ?? l['target_identity'] ?? l['target_id'] ?? '')
+              .toString()
+              .replaceAll(',', ';');
       final details = (l['details'] ?? l['reason'] ?? '')
           .toString()
           .replaceAll(',', ';')
@@ -1172,7 +1170,8 @@ class _AuditLogTabState extends State<_AuditLogTab> {
   Future<void> _undo() async {
     final entry = _lastUndoableEntry;
     if (entry == null) return;
-    final entryId = (entry['log_id'] ?? entry['id'] ?? '').toString();
+    // The worker expects the raw row id, not the 'audit_' list key.
+    final entryId = (entry['id'] ?? '').toString();
     if (entryId.isEmpty) return;
     final confirmed = await showDialog<bool>(
       context: context,

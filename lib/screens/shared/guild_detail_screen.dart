@@ -1,5 +1,6 @@
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import '../../utils/attach_profiles.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -132,17 +133,18 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
   }
 
   Future<void> _loadMembers() async {
+    if (!mounted) return;
     setState(() => _loadingMembers = true);
     try {
       final res = await _supabase
           .from('guild_members')
-          .select(
-              'guild_id, user_id, role, joined_at, profiles(username, avatar_url)')
+          .select('guild_id, user_id, role, joined_at')
           .eq('guild_id', widget.guildId)
           .order('joined_at', ascending: true)
           .timeout(const Duration(seconds: 10));
 
-      final list = List<Map<String, dynamic>>.from(res as List);
+      final list = await attachProfiles(
+          _supabase, List<Map<String, dynamic>>.from(res as List));
 
       // Eigene Mitgliedschaft ermitteln
       String? myRole;

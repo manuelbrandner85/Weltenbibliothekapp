@@ -1,4 +1,4 @@
-import { logAudit, resolveProfileUuid } from '../../lib/admin-helpers.js';
+import { callerLevel, canonicalUserId, checkOutranks, logAudit, resolveProfileUuid, roleLevel } from '../../lib/admin-helpers.js';
 import { recordProfileSession } from '../../lib/auth.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
@@ -6,6 +6,43 @@ import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
 // with the next group in the original order.
+/** Mute length in minutes (0..10080). 0 lifts the mute; missing means 60. */
+export function parseMuteMinutes(value) {
+  if (value === undefined || value === null || value === '') return 60;
+  const n = Number(value);
+  if (!Number.isFinite(n)) return 60;
+  return Math.max(0, Math.min(10080, Math.round(n)));
+}
+
+/** PostgREST query for the filtered audit search. Inputs are encoded. */
+export function buildAuditLogQuery(params) {
+  const clean = (v) => String(v || '').replace(/[*,()]/g, ' ').trim().slice(0, 80);
+  const limit = Math.max(1, Math.min(500, parseInt(params.get('limit') || '100', 10) || 100));
+  const parts = ['select=*', 'order=created_at.desc', `limit=${limit}`];
+  const actor = clean(params.get('actor'));
+  const action = clean(params.get('action'));
+  if (actor) parts.push(`admin_username=ilike.${encodeURIComponent(`*${actor}*`)}`);
+  if (action) parts.push(`action=ilike.${encodeURIComponent(`*${action}*`)}`);
+  const from = Date.parse(params.get('from') || '');
+  const to = Date.parse(params.get('to') || '');
+  if (!Number.isNaN(from)) parts.push(`created_at=gte.${new Date(from).toISOString()}`);
+  if (!Number.isNaN(to)) parts.push(`created_at=lte.${new Date(to).toISOString()}`);
+  return parts.join('&');
+}
+
+/** user_vorhang_progress row -> { module_code, status, progress_percent, updated_at }. */
+export function moduleProgressRow(r) {
+  const steps = [r.theory_read, r.case_study_read, r.exercise_completed, r.test_passed];
+  const done = steps.filter(Boolean).length;
+  const finished = Boolean(r.completed_at) || r.test_passed === true;
+  return {
+    module_code: r.vorhang_modules?.module_code || '-',
+    status: finished ? 'completed' : done > 0 ? 'in_progress' : 'not_started',
+    progress_percent: finished ? 100 : Math.round((done / steps.length) * 100),
+    updated_at: r.completed_at || null,
+  };
+}
+
 export async function handleAdminMisc(request, env, ctx, url, path, method, caller, svcKey, svcHeaders, pushNotif) {
 
       // ════════════════════════════════════════════════════════════════
@@ -45,13 +82,16 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
         try {
           const rawUserId = path.split('/')[4];
           if (!rawUserId) return errorResponse('userId fehlt', 400);
-          const userId = await resolveProfileUuid(rawUserId, svcHeaders) ?? rawUserId;
+          const target = await checkOutranks(caller, rawUserId, svcHeaders);
+          if (target.error) return errorResponse(target.error.message, target.error.status, 'insufficient_privilege');
+          const userId = target.profileId;
           const body = await request.json().catch(() => ({}));
-          const durationMinutes = Math.max(0, Math.min(10080, Number(body.duration_minutes) || 60));
+          // 0 lifts the mute; only a missing value means the default hour.
+          const durationMinutes = parseMuteMinutes(body.duration_minutes);
           const mutedUntil = durationMinutes > 0
             ? new Date(Date.now() + durationMinutes * 60 * 1000).toISOString()
             : null;
-          const patchRes = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${userId}`, {
+          const patchRes = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`, {
             method: 'PATCH',
             headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
             body: JSON.stringify({ muted_until: mutedUntil }),
@@ -112,14 +152,18 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
           if (!allowedRoles.includes(newRole)) return errorResponse('Ungueltige Rolle', 400);
           if (userIds.length === 0) return errorResponse('user_ids erforderlich', 400);
           // Role hierarchy check
-          const callerLevel = caller.isRootAdmin ? 3 : caller.role === 'admin' ? 2 : 1;
-          const targetLevel = newRole === 'root_admin' ? 3 : newRole === 'admin' ? 2 : 1;
-          if (targetLevel >= callerLevel) return errorResponse('Unzureichende Berechtigung', 403);
+          const myLevel = callerLevel(caller);
+          if (Math.max(1, roleLevel(newRole)) >= myLevel) return errorResponse('Unzureichende Berechtigung', 403);
           let changed = 0;
+          let skipped = 0;
           for (const rawUid of userIds) {
             try {
-              const uid = await resolveProfileUuid(rawUid, svcHeaders) ?? rawUid;
-              const res = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${uid}`, {
+              // Never change the role of someone with an equal or higher rank,
+              // and only ever the resolved profile.
+              const target = await checkOutranks(caller, rawUid, svcHeaders);
+              if (target.error) { skipped++; continue; }
+              const uid = target.profileId;
+              const res = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(uid)}`, {
                 method: 'PATCH',
                 headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
                 body: JSON.stringify({ role: newRole }),
@@ -132,7 +176,7 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
             action: 'bulk_role_change',
             details: { new_role: newRole, count: changed, user_ids: userIds.slice(0, 10) },
           });
-          return jsonResponse({ success: true, changed, new_role: newRole });
+          return jsonResponse({ success: true, changed, skipped, new_role: newRole });
         } catch (e) { return errorResponse(`Bulk-role Fehler: ${e.message}`); }
       }
 
@@ -194,6 +238,10 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
 
       // ── POST /api/admin/announcements ─────────────────────────────
       if (method === 'POST' && path === '/api/admin/announcements') {
+        // Reaches many users, like the broadcast routes: admins only.
+        if (!caller.isHighPrivilege) {
+          return errorResponse('Nur Admins dürfen Ankündigungen planen', 403, 'insufficient_privilege');
+        }
         try {
           const body = await request.json().catch(() => ({}));
           const title = String(body.title || '').slice(0, 200);
@@ -225,15 +273,30 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
 
       // ── DELETE /api/admin/announcements/:id ───────────────────────
       if (method === 'DELETE' && path.startsWith('/api/admin/announcements/')) {
+        if (!caller.isHighPrivilege) {
+          return errorResponse('Nur Admins dürfen Ankündigungen löschen', 403, 'insufficient_privilege');
+        }
         try {
-          const id = path.split('/').pop();
-          if (!id) return errorResponse('id fehlt', 400);
+          const id = canonicalUserId(path.split('/').pop());
+          if (!id) return errorResponse('Ungültige id', 400);
           const delRes = await fetch(
-            `${SUPABASE_URL}/rest/v1/scheduled_announcements?id=eq.${id}&sent=eq.false`,
+            `${SUPABASE_URL}/rest/v1/scheduled_announcements?id=eq.${encodeURIComponent(id)}&sent=eq.false`,
             { method: 'DELETE', headers: svcHeaders }
           );
           return jsonResponse({ success: delRes.ok });
         } catch (e) { return errorResponse(`Announcement-Delete Fehler: ${e.message}`); }
+      }
+
+      // ── GET /api/admin/audit-log?actor=&action=&from=&to=&limit= ──
+      // Filtered audit search (admin search sheet).
+      if (method === 'GET' && path === '/api/admin/audit-log') {
+        try {
+          const q = buildAuditLogQuery(url.searchParams);
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/admin_audit_log?${q}`, { headers: svcHeaders });
+          if (!res.ok) return errorResponse(`Audit-Suche fehlgeschlagen: ${res.status}`, 502);
+          const entries = await res.json().catch(() => []);
+          return jsonResponse({ success: true, entries: Array.isArray(entries) ? entries : [] });
+        } catch (e) { return errorResponse(`Audit-Suche Fehler: ${e.message}`); }
       }
 
       // ── POST /api/admin/audit-log/:id/undo ──────────────────────
@@ -560,7 +623,9 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
               { headers: svcHeaders },
             ),
             fetch(
-              `${SUPABASE_URL}/rest/v1/user_module_progress?user_id=eq.${encodeURIComponent(userId)}&select=module_code,status,progress_percent,updated_at&order=updated_at.desc&limit=20`,
+              // user_module_progress does not exist; progress lives in
+              // user_vorhang_progress (one row per module, see v60).
+              `${SUPABASE_URL}/rest/v1/user_vorhang_progress?user_id=eq.${encodeURIComponent(userId)}&select=theory_read,case_study_read,exercise_completed,test_passed,completed_at,vorhang_modules(module_code)&limit=20`,
               { headers: svcHeaders },
             ),
           ]);
@@ -569,8 +634,9 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
               ? await actRes.value.json().catch(() => []) : [];
           const prefRows = prefRes.status === 'fulfilled' && prefRes.value.ok
               ? await prefRes.value.json().catch(() => []) : [];
-          const modules = progRes.status === 'fulfilled' && progRes.value.ok
+          const progRows = progRes.status === 'fulfilled' && progRes.value.ok
               ? await progRes.value.json().catch(() => []) : [];
+          const modules = (Array.isArray(progRows) ? progRows : []).map(moduleProgressRow);
 
           return jsonResponse({
             success: true,

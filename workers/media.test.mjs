@@ -48,6 +48,23 @@ test('stores a voice message as audio', async () => {
   assert.equal(bucket.puts[0].type, 'audio/mp4');
 });
 
+// The app records voice messages as raw AAC (ADTS), see android_voice_recorder.dart.
+const ADTS = Buffer.from([0xff, 0xf1, 0x50, 0x80, 0x02, 0x1f, 0xfc, 0x21, 0, 0, 0, 0, 0, 0, 0, 0]);
+
+test('stores a recorded AAC voice message', async () => {
+  const { status, body, bucket } = await upload(ADTS, { folder: 'voice' });
+  assert.equal(status, 200);
+  assert.match(body.key, new RegExp(`^voice/${USER.sub}/[0-9a-f-]{36}\\.aac$`));
+  assert.deepEqual(bucket.puts, [{ key: body.key, type: 'audio/aac' }]);
+});
+
+test('voice messages up to 10 MB pass, larger ones are rejected', async () => {
+  const nine = Buffer.concat([ADTS, Buffer.alloc(9 * 1024 * 1024)]);
+  assert.equal((await upload(nine, { folder: 'voice' })).status, 200);
+  const eleven = Buffer.concat([ADTS, Buffer.alloc(11 * 1024 * 1024)]);
+  assert.equal((await upload(eleven, { folder: 'voice' })).status, 413);
+});
+
 test('rejects bad uploads without storing anything', async () => {
   const full = fakeBucket([{ size: USER_QUOTA_BYTES }]);
   const cases = [

@@ -31,9 +31,16 @@ export function logAudit(svcHeaders, fields) {
         world: fields.world || null,
         room_name: fields.room_name || null,
         details: fields.details || {},
+        // Needed by POST /api/admin/audit-log/:id/undo.
+        ...(fields.undo_payload != null ? { undo_payload: parseUndo(fields.undo_payload) } : {}),
       }),
     }).catch(() => {});
   } catch (_) { /* never throw from audit logging */ }
+}
+
+function parseUndo(value) {
+  if (typeof value !== 'string') return value;
+  try { return JSON.parse(value); } catch (_) { return null; }
 }
 
 /**
@@ -180,4 +187,70 @@ export async function enqueuePush(pushAuth, userId, type, title, body, data = {}
       method: 'POST', headers: h, body: JSON.stringify(queueRow),
     }).catch(() => {}),
   ]);
+}
+
+/** Rank of a role: root_admin 3, admin 2, moderator/content_editor 1, else 0. */
+export function roleLevel(role) {
+  switch (String(role || '')) {
+    case 'root_admin': return 3;
+    case 'admin': return 2;
+    case 'moderator':
+    case 'content_editor': return 1;
+    default: return 0;
+  }
+}
+
+/** Rank of the calling admin (see verifyAdminCaller). */
+export function callerLevel(caller) {
+  if (!caller) return 0;
+  return caller.isRootAdmin ? 3 : roleLevel(caller.role);
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const LEGACY_ID_RE = /^user_[\w-]+$/;
+
+/**
+ * Canonical form of a target ID from a URL or body: decoded once, and only
+ * a strict UUID or a legacy 'user_*' ID. Anything else returns null.
+ */
+export function canonicalUserId(raw) {
+  let id = String(raw ?? '').trim();
+  try { id = decodeURIComponent(id); } catch (_) { return null; }
+  if (UUID_RE.test(id) || LEGACY_ID_RE.test(id)) return id;
+  return null;
+}
+
+/**
+ * Resolves the target to its profile and checks that the caller outranks it.
+ * Returns { error: { status, message } } or { profileId, role }.
+ * The returned profileId is the only ID a changing action may use; a target
+ * without profile is rejected.
+ */
+export async function checkOutranks(caller, rawTargetId, svcHeaders) {
+  const id = canonicalUserId(rawTargetId);
+  if (!id) return { error: { status: 400, message: 'Ungültige userId' } };
+  let row = null;
+  try {
+    const column = UUID_RE.test(id) ? 'id' : 'legacy_user_id';
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/profiles?${column}=eq.${encodeURIComponent(id)}&select=id,role&limit=1`,
+      { headers: svcHeaders });
+    if (!res.ok) return { error: { status: 503, message: 'Rolle konnte nicht geprüft werden' } };
+    const rows = await res.json().catch(() => []);
+    row = Array.isArray(rows) ? rows[0] : null;
+  } catch (_) {
+    return { error: { status: 503, message: 'Rolle konnte nicht geprüft werden' } };
+  }
+  if (!row?.id || !UUID_RE.test(String(row.id))) {
+    return { error: { status: 404, message: 'Profil nicht gefunden' } };
+  }
+  const profileId = String(row.id);
+  if (profileId === String(caller?.userId) || id === String(caller?.userId)) {
+    return { error: { status: 403, message: 'Das geht nicht bei dir selbst' } };
+  }
+  const role = row.role || 'user';
+  if (roleLevel(role) >= callerLevel(caller)) {
+    return { error: { status: 403, message: `Kein Recht gegenüber '${role}'` } };
+  }
+  return { profileId, role };
 }

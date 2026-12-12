@@ -134,6 +134,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
       // tatsaechlich gespeicherte user_id (jetzt kanonische UUID) +
       // ggf. bereinigte Duplikate sichtbar werden.
       await _load();
+      if (mounted) setState(() => _busy.remove(moduleCode));
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Aktion fehlgeschlagen')),
@@ -190,6 +191,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
         ),
       );
       await _load();
+      if (mounted) setState(() => _batchBusy = false);
     } else {
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('Aktion fehlgeschlagen')));
@@ -206,6 +208,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
     if (!mounted) return;
     if (ok) {
       await _load();
+      if (mounted) setState(() => _busy.remove(moduleCode));
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Aktion fehlgeschlagen')),

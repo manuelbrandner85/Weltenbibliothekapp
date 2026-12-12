@@ -46,6 +46,8 @@ import '../../widgets/pinned_message_banner.dart'; // 📌 Pinned Message Banner
 // 📋 Admin Action Models
 // import '../../widgets/telegram_voice_recorder.dart'; // 🎙️ Telegram Voice Recorder (Disabled for Android)
 // 🎵 Telegram Voice Player
+import '../../services/voice_message_sender.dart';
+import '../../widgets/chat/voice_send_status_bar.dart';
 import '../../widgets/voice_message_player.dart'
     show ChatVoicePlayer; // 🎤 Chat Voice Player (New)
 import '../../services/pinned_message_service.dart'; // 📌 E2 Pin-Service
@@ -108,6 +110,18 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
     with TickerProviderStateMixin {
   final TextEditingController _messageController = TextEditingController();
   final CloudflareApiService _api = CloudflareApiService();
+  // 🎤 Shared send flow for voice messages (progress, time limit, retry).
+  late final VoiceMessageSender _voiceSender = VoiceMessageSender(
+    upload: (path, onProgress) => _api.uploadVoiceMessage(
+      filePath: path,
+      userId: _userId,
+      roomId: _fullRoomId,
+      realm: 'energie',
+      onProgress: onProgress,
+    ),
+    post: _sendVoiceMessage,
+    cleanup: deleteVoiceRecording,
+  );
   // ignore: unused_field
   final UserService _userService = UserService();
   final ScrollController _scrollController = ScrollController();
@@ -1175,6 +1189,8 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                   accentColor: const Color(0xFF9B51E0),
                                 ),
 
+                              // 🎤 Voice message on its way: progress or "Nochmal senden".
+                              VoiceSendStatusBar(sender: _voiceSender),
                               // 🚩 v5.44.4 Phase 2: MessageBarV2 hinter FeatureFlag (default OFF)
                               // Wenn FeatureFlag.newMessageBar=true (per SharedPrefs gesetzt),
                               // ersetzt die schlanke 3-Element-Bar die alte Telegram-Style-Row.
@@ -1402,6 +1418,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
 
   @override
   void dispose() {
+    _voiceSender.dispose();
     _headerAuraCtrl.dispose();
     _headerOrbitCtrl.dispose();
     _meditationSyncTimer?.cancel();

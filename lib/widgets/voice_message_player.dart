@@ -23,6 +23,9 @@ class ChatVoicePlayer extends StatefulWidget {
 }
 
 class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
+  // Only one voice message plays at a time, as in common messengers.
+  static _ChatVoicePlayerState? _active;
+
   final AudioPlayer _audioPlayer = AudioPlayer();
   bool _isPlaying = false;
   bool _isLoading = false;
@@ -41,6 +44,7 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
 
   @override
   void dispose() {
+    if (identical(_active, this)) _active = null;
     _positionSubscription?.cancel();
     _durationSubscription?.cancel();
     _stateSubscription?.cancel();
@@ -89,20 +93,30 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
       if (_isPlaying) {
         await _audioPlayer.pause();
       } else {
+        final other = _active;
+        if (other != null && !identical(other, this)) {
+          other._audioPlayer.pause().catchError((_) {});
+        }
+        _active = this;
         setState(() => _isLoading = true);
 
+        // Without a time limit a dead link would spin forever.
         if (_currentPosition == Duration.zero) {
-          await _audioPlayer.play(UrlSource(widget.audioUrl));
+          await _audioPlayer
+              .play(UrlSource(widget.audioUrl))
+              .timeout(const Duration(seconds: 20));
         } else {
-          await _audioPlayer.resume();
+          await _audioPlayer.resume().timeout(const Duration(seconds: 20));
         }
       }
     } catch (e) {
+      _audioPlayer.stop().catchError((_) {});
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Fehler beim Abspielen. Bitte erneut versuchen.'),
+            content: Text(
+                'Sprachnachricht lässt sich nicht abspielen. Prüfe deine Verbindung.'),
             backgroundColor: Colors.red,
           ),
         );

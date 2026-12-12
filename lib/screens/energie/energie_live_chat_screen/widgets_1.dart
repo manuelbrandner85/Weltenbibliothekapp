@@ -277,148 +277,42 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
     }
   }
 
-  /// 🎤 SEND VOICE MESSAGE
+  /// 🎤 Posts the chat message for an uploaded voice file. Throws on
+  /// failure, so [VoiceMessageSender] can offer "Nochmal senden".
   Future<void> _sendVoiceMessage(String audioUrl, Duration duration) async {
-    try {
-      // Send voice message with media_type
-      final serverMsg = await _api.sendChatMessage(
-        roomId: _fullRoomId, // 'energie-meditation' etc.
-        realm: 'energie',
-        userId: _userId,
-        username: _username,
-        message: '🎤 Sprachnachricht (${duration.inSeconds}s)',
-        avatarEmoji: _avatar,
-        avatarUrl: _avatarUrl,
-        mediaType: 'voice',
-        mediaUrl: audioUrl,
-      );
-
-      // 🔴 Optimistic add (dedup in Realtime-Callback).
-      if (mounted) {
-        setState(() {
-          final exists = _messages.any((m) => m['id'] == serverMsg['id']);
-          if (!exists) _messages.add(serverMsg);
-        });
-        WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom());
-      }
-
-      if (kDebugMode) {
-        debugPrint('✅ Voice message sent: $audioUrl');
-      }
-
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Sprachnachricht gesendet (${duration.inSeconds}s)'),
-            backgroundColor: Colors.green,
-          ),
-        );
-      }
-    } catch (e) {
-      if (kDebugMode) {
-        debugPrint('❌ Voice message error: $e');
-      }
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Fehler beim Senden. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
-    }
+    final serverMsg = await _api.sendChatMessage(
+      roomId: _fullRoomId,
+      realm: 'energie',
+      userId: _userId,
+      username: _username,
+      message: '🎤 Sprachnachricht (${duration.inSeconds}s)',
+      avatarEmoji: _avatar,
+      avatarUrl: _avatarUrl,
+      mediaType: 'voice',
+      mediaUrl: audioUrl,
+    );
+    // 🔴 Optimistic add (dedup in Realtime-Callback).
+    if (!mounted) return;
+    setState(() {
+      final exists = _messages.any((m) => m['id'] == serverMsg['id']);
+      if (!exists) _messages.add(serverMsg);
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom());
   }
 
-  /// 🎤 OPEN ANDROID VOICE RECORDER
+  /// 🎤 Opens the recorder; the shared sender uploads and posts the result.
   Future<void> _openVoiceRecorder() async {
-    if (kDebugMode) {
-      debugPrint('🎤 Opening Android Voice Recorder...');
+    if (_voiceSender.busy) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Die letzte Sprachnachricht wird noch gesendet.'),
+        ),
+      );
+      return;
     }
-
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => AndroidVoiceRecorder(
-        onRecordingComplete: (String audioPath, Duration duration) async {
-          // Upload to Cloudflare R2 and get URL
-          try {
-            if (kDebugMode) {
-              debugPrint('🎤 Uploading voice message: $audioPath');
-            }
-
-            // Show uploading indicator
-            if (mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Row(
-                    children: [
-                      SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(
-                          color: Colors.white,
-                          strokeWidth: 2,
-                        ),
-                      ),
-                      SizedBox(width: 12),
-                      Text('Sprachnachricht wird hochgeladen...'),
-                    ],
-                  ),
-                  backgroundColor: Color(0xFF9B51E0),
-                  duration: Duration(seconds: 30),
-                ),
-              );
-            }
-
-            // Upload to Cloudflare — _fullRoomId konsistent zu sendChatMessage.
-            final audioUrl = await _api.uploadVoiceMessage(
-              filePath: audioPath,
-              userId: _userId,
-              roomId: _fullRoomId,
-              realm: 'energie',
-            );
-
-            if (kDebugMode) {
-              debugPrint('✅ Voice uploaded: $audioUrl');
-            }
-
-            // Close upload indicator
-            if (mounted) {
-              // ignore: use_build_context_synchronously
-              ScaffoldMessenger.of(context).hideCurrentSnackBar();
-            }
-
-            // Send voice message
-            await _sendVoiceMessage(audioUrl, duration);
-
-            if (mounted) {
-              // ignore: use_build_context_synchronously
-              Navigator.pop(context);
-            }
-          } catch (e) {
-            if (kDebugMode) {
-              debugPrint('❌ Voice upload error: $e');
-            }
-            if (mounted) {
-              // ignore: use_build_context_synchronously
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content:
-                      Text('Upload fehlgeschlagen. Bitte erneut versuchen.'),
-                  backgroundColor: Colors.red,
-                ),
-              );
-            }
-          }
-        },
-        onCancel: () {
-          if (mounted) {
-            Navigator.pop(context);
-          }
-        },
-      ),
-    );
+    final recording = await showVoiceRecorderSheet(context);
+    if (recording == null || !mounted) return;
+    await _voiceSender.send(recording);
   }
 
   /// 📷 IMAGE UPLOAD
@@ -551,8 +445,8 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-                'Upload fehlgeschlagen: ${e.toString().substring(0, 50)}...'),
+            // substring(0, 50) threw a RangeError for short errors.
+            content: Text('Upload fehlgeschlagen. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
             duration: const Duration(seconds: 3),
           ),

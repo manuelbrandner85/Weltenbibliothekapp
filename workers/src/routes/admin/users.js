@@ -215,6 +215,9 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
 
           const audit = (Array.isArray(auditData) ? auditData : []).map((r) => ({
             log_id: `audit_${r.id}`,
+            id: r.id,
+            undo_payload: r.undo_payload ?? null,
+            target_identity: r.target_identity || null,
             admin_username: r.admin_username || 'unknown',
             action: r.action || '',
             target_username: r.target_username || r.target_identity || '',
@@ -302,13 +305,23 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
       // ── GET /api/admin/analytics/:world ────────────────────
       if (method === 'GET' && path.includes('/analytics')) {
         try {
-          const [msgRes, userRes] = await Promise.all([
-            fetch(`${SUPABASE_URL}/rest/v1/chat_messages?select=id&limit=1`, { headers: { ...svcHeaders, 'Prefer': 'count=exact' } }),
-            fetch(`${SUPABASE_URL}/rest/v1/profiles?select=id&limit=1`, { headers: { ...svcHeaders, 'Prefer': 'count=exact' } }),
+          // newUsers / interactions count only the last `days` days
+          // (default 7); before, both were the all-time totals.
+          const days = Math.max(1, Math.min(365, parseInt(url.searchParams.get('days') || '7', 10) || 7));
+          const since = new Date(Date.now() - days * 86400000).toISOString();
+          const countH = { headers: { ...svcHeaders, 'Prefer': 'count=exact' } };
+          const count = (r) => parseInt(r.headers.get('content-range')?.split('/')[1] || '0', 10) || 0;
+          const [msgRes, userRes, newUserRes, recentMsgRes] = await Promise.all([
+            fetch(`${SUPABASE_URL}/rest/v1/chat_messages?select=id&limit=1`, countH),
+            fetch(`${SUPABASE_URL}/rest/v1/profiles?select=id&limit=1`, countH),
+            fetch(`${SUPABASE_URL}/rest/v1/profiles?select=id&limit=1&created_at=gte.${since}`, countH),
+            fetch(`${SUPABASE_URL}/rest/v1/chat_messages?select=id&limit=1&created_at=gte.${since}`, countH),
           ]);
-          const totalMessages = parseInt(msgRes.headers.get('content-range')?.split('/')[1] || '0');
-          const totalUsers = parseInt(userRes.headers.get('content-range')?.split('/')[1] || '0');
-          return jsonResponse({ success: true, views: totalMessages, interactions: totalMessages, newUsers: totalUsers, totalUsers, totalMessages });
+          const totalMessages = count(msgRes);
+          const totalUsers = count(userRes);
+          const newUsers = count(newUserRes);
+          const recentMessages = count(recentMsgRes);
+          return jsonResponse({ success: true, days, views: totalMessages, interactions: recentMessages, newUsers, totalUsers, totalMessages });
         } catch (e) { return jsonResponse({ success: true, views: 0, interactions: 0, newUsers: 0 }); }
       }
 

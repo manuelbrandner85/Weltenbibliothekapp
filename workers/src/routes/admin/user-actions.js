@@ -1,4 +1,4 @@
-import { identityHash, logAudit, resolveProfileUuid } from '../../lib/admin-helpers.js';
+import { checkOutranks, identityHash, logAudit, resolveProfileUuid } from '../../lib/admin-helpers.js';
 import { checkAdminRateLimit } from '../../lib/auth.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
@@ -253,12 +253,14 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
           }
           const rawUserId = path.split('/')[4];
           if (!rawUserId) return errorResponse('userId fehlt', 400);
-          // Resolve legacy 'user_*' IDs to the real profiles.id UUID.
-          const userId = await resolveProfileUuid(rawUserId, svcHeaders) ?? rawUserId;
-          // Self-delete guard: Root-Admins duerfen sich nicht selbst loeschen.
-          if (String(userId) === String(caller.userId)) {
-            return errorResponse('Selbst-Loeschung ist nicht erlaubt', 403, 'self_delete_forbidden');
+          // Hard delete is final: admins only, and never against an equal or
+          // higher role. The check resolves the one profile ID used below.
+          if (!caller.isHighPrivilege) {
+            return errorResponse('Nur Admins dürfen Konten löschen', 403, 'insufficient_privilege');
           }
+          const target = await checkOutranks(caller, rawUserId, svcHeaders);
+          if (target.error) return errorResponse(target.error.message, target.error.status, 'insufficient_privilege');
+          const userId = target.profileId;
           const delReason = url.searchParams.get('reason') || null;
 
           // v117: Vor dem Loeschen Identitaet auf die Blacklist (deleted_identities)
@@ -447,12 +449,16 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
       }
 
       // ── DELETE /api/admin/delete/:world/:userId  (Legacy soft-delete) ──
-      if (method === 'DELETE' && path.includes('/delete')) {
+      // Exact pattern: a loose includes('/delete') also caught
+      // DELETE /api/admin/deleted-identities/:id.
+      if (method === 'DELETE' && /^\/api\/admin\/delete\/[^/]+\/[^/]+$/.test(path)) {
         try {
           const parts = path.split('/');
-          const userId = parts[parts.length - 1];
+          const target = await checkOutranks(caller, parts[parts.length - 1], svcHeaders);
+          if (target.error) return errorResponse(target.error.message, target.error.status, 'insufficient_privilege');
+          const userId = target.profileId;
           // Soft-delete: mark as banned + set role to deleted
-          const res = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${userId}`, {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`, {
             method: 'PATCH', headers: svcHeaders,
             body: JSON.stringify({ is_banned: true, role: 'user' }),
           });
@@ -617,10 +623,9 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
         try {
           const rawUserId = path.split('/')[4];
           if (!rawUserId) return errorResponse('userId fehlt', 400);
-          const userId = await resolveProfileUuid(rawUserId, svcHeaders) ?? rawUserId;
-          if (String(userId) === String(caller.userId)) {
-            return errorResponse('Selbst-Mute ist nicht erlaubt', 403);
-          }
+          const target = await checkOutranks(caller, rawUserId, svcHeaders);
+          if (target.error) return errorResponse(target.error.message, target.error.status, 'insufficient_privilege');
+          const userId = target.profileId;
           let body = {};
           try { body = await request.clone().json(); } catch (_) {}
           const reason = String(body?.reason || 'Chat-Mute').slice(0, 500);
