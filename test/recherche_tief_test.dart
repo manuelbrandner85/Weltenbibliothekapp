@@ -76,8 +76,10 @@ class _Store implements RechercheAboStore {
   }
 }
 
-Future<void> _pump(WidgetTester tester, Widget w) async {
-  tester.view.physicalSize = const Size(1080, 2400);
+/// A list only builds what is near the screen; a tall view lays out the
+/// whole page, so the tests can look at every part without scrolling.
+Future<void> _pump(WidgetTester tester, Widget w, {double height = 2400}) async {
+  tester.view.physicalSize = Size(1080, height);
   tester.view.devicePixelRatio = 2.75;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
@@ -241,19 +243,28 @@ void main() {
     expect(rtCleanTopics([for (var i = 0; i < 15; i++) 'Thema $i']).length, 10);
   });
 
+<<<<<<< Updated upstream
   testWidgets(
       'original sources come first, then reports, then the deeper parts',
       (tester) async {
     await _pump(
         tester, TieferGrabenScreen(initial: _initial(), store: _Store()));
+=======
+  testWidgets('original sources come first, then reports, then the deeper parts', (tester) async {
+    await _pump(tester, TieferGrabenScreen(initial: _initial(), store: _Store()), height: 60000);
+>>>>>>> Stashed changes
     expect(find.text('Originalquellen'), findsOneWidget);
     final primaryY = tester.getTopLeft(find.text('Originalquellen')).dy;
     final reportsY = tester.getTopLeft(find.text('Berichte darüber')).dy;
     expect(primaryY, lessThan(reportsY));
     expect(find.text('Widersprüche suchen'), findsOneWidget);
+<<<<<<< Updated upstream
     await tester.scrollUntilVisible(find.text('Ebene 3'), 400,
         scrollable: find.byType(Scrollable).first);
+=======
+>>>>>>> Stashed changes
     expect(find.text('Ebene 3'), findsOneWidget);
+    expect(tester.getTopLeft(find.text('Ebene 3')).dy, greaterThan(reportsY));
     expect(tester.takeException(), isNull);
   });
 
@@ -276,12 +287,16 @@ void main() {
         'strength': 'belegt'
       },
     });
+<<<<<<< Updated upstream
     await _pump(
         tester,
         TieferGrabenScreen(
             initial: _initial(conflicts: [conflict]), store: _Store()));
     await tester.scrollUntilVisible(find.text('3.000 Menschen'), 400,
         scrollable: find.byType(Scrollable).first);
+=======
+    await _pump(tester, TieferGrabenScreen(initial: _initial(conflicts: [conflict]), store: _Store()), height: 60000);
+>>>>>>> Stashed changes
     final a = tester.getTopLeft(find.text('3.000 Menschen'));
     final b = tester.getTopLeft(find.text('4.500 Menschen'));
     expect(a.dy, b.dy);
@@ -335,6 +350,7 @@ void main() {
             RtVersion('20261204083642', DateTime(2026, 12, 4)),
             RtVersion('20250426124009', DateTime(2025, 4, 26)),
           ],
+<<<<<<< Updated upstream
           initial:
               RtDiff.fromJson(jsonDecode(tiefDiffJson) as Map<String, dynamic>),
         ));
@@ -342,6 +358,15 @@ void main() {
     await tester.scrollUntilVisible(find.text('Umformuliert').first, 400,
         scrollable: find.byType(Scrollable).first);
     expect(find.text('Vorher'), findsWidgets);
+=======
+          initial: RtDiff.fromJson(jsonDecode(tiefDiffJson) as Map<String, dynamic>),
+        ),
+        height: 120000);
+    expect(find.textContaining('12 umformuliert'), findsOneWidget);
+    expect(find.text('Umformuliert'), findsNWidgets(12));
+    expect(find.text('Vorher'), findsNWidgets(12));
+    expect(find.text('Gestrichen'), findsNWidgets(5));
+>>>>>>> Stashed changes
   });
 
   testWidgets('video chapters and claims show without a player',
