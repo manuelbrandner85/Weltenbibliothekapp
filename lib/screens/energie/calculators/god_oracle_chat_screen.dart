@@ -12,10 +12,17 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../config/api_config.dart';
 import '../../../data/deity_questions.dart';
 import '../../../data/voice_lines.dart';
+import '../../../services/goetter_kontext.dart';
+import '../../../services/spirit_muster.dart';
 import '../../../services/spirit_sound.dart';
+import '../../../services/storage_service.dart';
+import '../../../services/tag_himmel.dart';
+import '../../../services/welten_wissen_service.dart';
 import '../../../utils/wb_toast.dart';
 import '../../../widgets/god_aura_avatar.dart';
+import '../../../widgets/goetter/lebendiger_gott.dart';
 import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/welten/wissen_bausteine.dart';
 
 /// Element-/Themen-Akzentfarbe pro Gottheit (fuer Aura + Rim).
 Color godAccentColor(String name) {
@@ -735,7 +742,16 @@ final Map<String, _GodExtra> _godExtra = {
 class _ChatMsg {
   final String role;
   final String content;
-  const _ChatMsg({required this.role, required this.content});
+
+  /// Where a factual answer comes from, if the server named it.
+  final String? quelleName;
+  final String? quelleUrl;
+  const _ChatMsg({
+    required this.role,
+    required this.content,
+    this.quelleName,
+    this.quelleUrl,
+  });
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -759,6 +775,10 @@ class _GodChatViewState extends State<_GodChatView> {
   final _scrollCtrl = ScrollController();
   final List<_ChatMsg> _messages = [];
   bool _loading = false;
+  bool _typing = false;
+
+  /// Spirit tools the deity offered after its last answer.
+  List<String> _offers = const [];
 
   final SpiritSound _sound = SpiritSound();
   int _line = 0;
@@ -788,8 +808,31 @@ class _GodChatViewState extends State<_GodChatView> {
   @override
   void initState() {
     super.initState();
+    _inputCtrl.addListener(_onTyping);
     _load();
   }
+
+  void _onTyping() {
+    final typing = _inputCtrl.text.trim().isNotEmpty;
+    if (typing != _typing && mounted) setState(() => _typing = typing);
+  }
+
+  GottZustand get _zustand {
+    if (_said != null) return GottZustand.sprechen;
+    if (_loading) return GottZustand.nachdenken;
+    if (_typing) return GottZustand.zuhoeren;
+    return GottZustand.ruhe;
+  }
+
+  Widget _livingGod(double size) => LebendigerGott(
+        name: widget.god.name,
+        gottId: gottId(widget.god.name),
+        accent: godAccentColor(widget.god.name),
+        fallbackEmoji: widget.god.emoji,
+        zustand: _zustand,
+        sprechText: _said,
+        size: size,
+      );
 
   Future<void> _load() async {
     final raw = (await SharedPreferences.getInstance()).getString(_key);
@@ -797,7 +840,12 @@ class _GodChatViewState extends State<_GodChatView> {
     final saved = <_ChatMsg>[];
     try {
       for (final m in jsonDecode(raw) as List) {
-        saved.add(_ChatMsg(role: '${m['role']}', content: '${m['content']}'));
+        saved.add(_ChatMsg(
+          role: '${m['role']}',
+          content: '${m['content']}',
+          quelleName: m['quelleName'] as String?,
+          quelleUrl: m['quelleUrl'] as String?,
+        ));
       }
     } catch (_) {
       return;
@@ -815,7 +863,12 @@ class _GodChatViewState extends State<_GodChatView> {
         _key,
         jsonEncode([
           for (final m in _messages.skip(from))
-            {'role': m.role, 'content': m.content},
+            {
+              'role': m.role,
+              'content': m.content,
+              if (m.quelleName != null) 'quelleName': m.quelleName,
+              if (m.quelleUrl != null) 'quelleUrl': m.quelleUrl,
+            },
         ]));
   }
 
@@ -824,9 +877,12 @@ class _GodChatViewState extends State<_GodChatView> {
       context: context,
       builder: (dialog) => WBAlertDialog(
         backgroundColor: _surface,
-        title: const Text('Gespräch löschen?',
+        title: const Text('Gespräch vergessen?',
             style: TextStyle(color: Colors.white)),
-        content: Text('Dein Gespräch mit ${widget.god.name} ist dann weg.',
+        content: Text(
+            'Dein Gespräch mit ${widget.god.name} und alles, was '
+            '${widget.god.name} sich von dir gemerkt hat, wird auf diesem '
+            'Handy gelöscht.',
             style: const TextStyle(color: Colors.white70)),
         actions: [
           TextButton(
@@ -834,14 +890,20 @@ class _GodChatViewState extends State<_GodChatView> {
               child: const Text('Abbrechen')),
           TextButton(
               onPressed: () => Navigator.pop(dialog, true),
-              child: const Text('Löschen',
+              child: const Text('Vergessen',
                   style: TextStyle(color: Colors.redAccent))),
         ],
       ),
     );
     if (sure != true) return;
     await (await SharedPreferences.getInstance()).remove(_key);
-    if (mounted) setState(_messages.clear);
+    await GoetterGedaechtnis.vergessen(widget.god.name);
+    if (mounted) {
+      setState(() {
+        _messages.clear();
+        _offers = const [];
+      });
+    }
   }
 
   /// Sends the typed text, or the last message again after a failure.
@@ -860,7 +922,81 @@ class _GodChatViewState extends State<_GodChatView> {
         _messages.length > 21 ? _messages.length - 21 : 0,
         _messages.length - 1);
     await _store();
+    _offers = const [];
 
+    if (!await _askGods(text, before)) await _askMentor(text, before);
+    if (!mounted) return;
+    setState(() => _loading = false);
+    _scrollToBottom();
+  }
+
+  /// Character of the deity plus what its tradition links to it, so every
+  /// answer comes from the same domain.
+  String _persona() {
+    final e = _godExtra[widget.god.name];
+    final parts = [
+      widget.god.systemPrompt,
+      'Dein Bereich: ${widget.god.subtitle}.',
+      if (e != null && e.element.isNotEmpty) 'Dein Element: ${e.element}.',
+      if (e != null && e.planet.isNotEmpty) 'Dein Planet: ${e.planet}.',
+      if (e != null && e.day.isNotEmpty) 'Dein Tag: ${e.day}.',
+    ];
+    final out = parts.join(' ');
+    return out.length > 1200 ? out.substring(0, 1200) : out;
+  }
+
+  /// Asks the deity through /api/goetter/chat with the reader's context.
+  /// False if that route is not reachable; the old way is tried then.
+  Future<bool> _askGods(String text, List<_ChatMsg> before) async {
+    final name = widget.god.name;
+    final art = frageArt(text);
+    try {
+      List<MusterEintrag> muster = const [];
+      List<String> anliegen = const [];
+      try {
+        muster = await SpiritMusterLog.laden();
+        anliegen = await GoetterGedaechtnis.laden(name);
+      } catch (_) {
+        // Without memory the deity answers from the question alone.
+      }
+      final kontext = goetterKontext(
+        art: art,
+        profil: StorageService().getEnergieProfile(),
+        muster: muster,
+        anliegen: anliegen,
+        himmel: heuteHimmel(DateTime.now()),
+      );
+      final r = await WeltenWissenService().goetterChat({
+        'gott': name,
+        'nachricht': text,
+        'persona': _persona(),
+        'wikipedia': gottWikipedia[name] ?? name,
+        'verlauf': [
+          for (final m in before.skip(before.length > 12 ? before.length - 12 : 0))
+            {'role': m.role, 'content': m.content},
+        ],
+        'kontext': kontext,
+      });
+      if (r.antwort.isEmpty) return false;
+      if (art == 'persoenlich' || art == 'uebung') {
+        await GoetterGedaechtnis.merken(name, text);
+      }
+      _messages.add(_ChatMsg(
+        role: 'assistant',
+        content: r.antwort,
+        quelleName: r.quelleName,
+        quelleUrl: r.quelleUrl,
+      ));
+      _offers = r.vorschlaege;
+      await _store();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// The former way through the mentor route, without personal context.
+  Future<void> _askMentor(String text, List<_ChatMsg> before) async {
     try {
       final token =
           Supabase.instance.client.auth.currentSession?.accessToken ?? '';
@@ -899,9 +1035,6 @@ class _GodChatViewState extends State<_GodChatView> {
     } catch (_) {
       // The message stays unanswered; the list then offers to send it again.
     }
-    if (!mounted) return;
-    setState(() => _loading = false);
-    _scrollToBottom();
   }
 
   void _scrollToBottom() {
@@ -952,7 +1085,7 @@ class _GodChatViewState extends State<_GodChatView> {
           ),
           if (_messages.isNotEmpty && !_loading)
             IconButton(
-              tooltip: 'Gespräch löschen',
+              tooltip: 'Gespräch vergessen',
               icon: const Icon(Icons.delete_outline),
               onPressed: _clear,
             ),
@@ -960,6 +1093,11 @@ class _GodChatViewState extends State<_GodChatView> {
       ),
       body: Column(
         children: [
+          if (_messages.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: _livingGod(96),
+            ),
           if (_said != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
@@ -997,9 +1135,24 @@ class _GodChatViewState extends State<_GodChatView> {
     final name = widget.god.name;
     final open = _messages.last.role == 'user';
     final question = deityQuestions[name]!;
+    final last = _messages.last;
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Column(children: [
+        if (!open && last.quelleName != null && last.quelleUrl != null)
+          QuelleLink(last.quelleName!, last.quelleUrl!),
+        if (!open && _offers.isNotEmpty) ...[
+          const SizedBox(height: 6),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            for (final t in _offers)
+              ActionChip(
+                avatar: const Icon(Icons.calculate_outlined, size: 18),
+                label: Text('$t öffnen'),
+                onPressed: () => openSpiritTool?.call(context, t),
+              ),
+          ]),
+          const SizedBox(height: 10),
+        ],
         SpiritForYou(
           meaning: open
               ? '$name ist gerade nicht erreichbar. Deine Nachricht ist '
@@ -1030,12 +1183,7 @@ class _GodChatViewState extends State<_GodChatView> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            GodAuraAvatar(
-              name: widget.god.name,
-              accent: godAccentColor(widget.god.name),
-              fallbackEmoji: widget.god.emoji,
-              size: 110,
-            ),
+            _livingGod(150),
             const SizedBox(height: 16),
             Text(widget.god.subtitle,
                 textAlign: TextAlign.center,
@@ -1133,6 +1281,7 @@ class _GodChatViewState extends State<_GodChatView> {
   @override
   void dispose() {
     _sound.dispose();
+    _inputCtrl.removeListener(_onTyping);
     _inputCtrl.dispose();
     _scrollCtrl.dispose();
     super.dispose();

@@ -17,6 +17,7 @@ import '../../../services/timezone_helper.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../utils/wb_error_text.dart';
 import '../../../widgets/wb_empty_text.dart';
@@ -478,6 +479,28 @@ class _NewHdTabState extends State<_NewHdTab> {
         if (_result != null) ...[
           _HdResultCard(result: _result!),
           const SizedBox(height: 12),
+          RechenwegBox(
+            tool: 'Human Design',
+            ueberlieferung: 'human_design',
+            accent: const Color(0xFFC79AFF),
+            schritte: [
+              RechenSchritt('Typ', _result!.type,
+                  rechnung: 'Zwei Zeitpunkte werden berechnet: deine Geburt '
+                      'und der Moment, als die Sonne 88 Grad früher stand '
+                      '(etwa drei Monate vorher). Die Stände von Sonne, Mond '
+                      'und Planeten fallen in 64 Tore. Zwei Tore an beiden '
+                      'Enden ergeben einen Kanal, Kanäle färben Zentren. '
+                      'Welche Zentren gefärbt sind, bestimmt den Typ. '
+                      'Gefärbt sind bei dir: '
+                      '${_result!.definedCenters.isEmpty ? 'keine' : _result!.definedCenters.join(', ')}.'),
+              RechenSchritt('Strategie', _result!.strategy, merken: false),
+              RechenSchritt('Autorität', _result!.authority, merken: false),
+              RechenSchritt('Profil', _result!.profile,
+                  rechnung: 'Linie der bewussten Sonne / Linie der '
+                      'unbewussten Sonne.',
+                  merken: false),
+            ],
+          ),
           SpiritForYou(
             meaning: hdMeaning(_result!.type, _result!.authority),
             today: hdStep(_result!.type),

@@ -8,6 +8,7 @@ import '../../../models/energie_profile.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/spirit_calculations/chakra_engine.dart';
 import '../../../services/spirit_self.dart';
+import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../chakra_scan_screen.dart';
@@ -326,7 +327,22 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
       child: Column(children: [
         if (scan == null)
           _buildScanHint()
-        else
+        else ...[
+          RechenwegBox(
+            tool: 'Chakren',
+            ueberlieferung: 'chakren',
+            accent: const Color(0xFFC79AFF),
+            schritte: [
+              RechenSchritt('Braucht am meisten Pflege', scan.help.name,
+                  rechnung: 'Deine Antworten im Chakra-Scan ergeben für '
+                      'jedes Chakra 0 bis 100 Punkte. Am wenigsten hat '
+                      '${scan.help.name} mit ${scan.scores[scan.weakest]} '
+                      'Punkten.'),
+              RechenSchritt('Am stärksten',
+                  ChakraHelp(scan.strongest).name,
+                  rechnung: '${scan.scores[scan.strongest]} Punkte.'),
+            ],
+          ),
           SpiritForYou(
             meaning: scan.meaning,
             today: scan.help.today,
@@ -334,6 +350,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
             source: 'Chakren',
             tool: scan.help.tool,
           ),
+        ],
         const SizedBox(height: 16),
         ..._chakraScores.entries.map((entry) {
           final chakra = ChakraEngine.getAllChakras()[entry.key];

@@ -73,6 +73,7 @@ import { handleRechercheRoutes } from './src/routes/recherche.js';
 import { handleStatisticsRoutes } from './src/routes/statistics.js';
 import { handleVorhangDetectorRoutes } from './src/routes/vorhang_detector.js';
 import { handleSpurensucheRoutes } from './src/routes/spurensuche.js';
+import { handleWeltenWissenRoutes } from './src/routes/welten_wissen.js';
 
 export default {
   // ⏰ Cron-Trigger — ruft den Dispatcher einmal pro Minute auf.
@@ -157,6 +158,10 @@ export default {
 
     {
       const _r = await handleVorhangDetectorRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
+    {
+      const _r = await handleWeltenWissenRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;
     }
     {

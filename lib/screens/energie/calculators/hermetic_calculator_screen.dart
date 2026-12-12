@@ -5,6 +5,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../data/hermetic_laws.dart';
+import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_panel.dart';
 
@@ -203,6 +204,27 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
           ),
         ),
         const SizedBox(height: 12),
+        Builder(builder: (_) {
+          final now = DateTime.now();
+          final days = DateTime.utc(now.year, now.month, now.day)
+              .difference(DateTime.utc(2024))
+              .inDays;
+          return RechenwegBox(
+            tool: 'Hermetik',
+            ueberlieferung: 'hermetik',
+            accent: const Color(0xFFC79AFF),
+            schritte: [
+              RechenSchritt('Gesetz des Tages', law.name,
+                  rechnung: 'Seit dem 1. Januar 2024 sind $days Tage '
+                      'vergangen. $days geteilt durch '
+                      '${hermeticLaws.length} ergibt Rest '
+                      '${days % hermeticLaws.length}. Das ist das Gesetz an '
+                      'Stelle ${days % hermeticLaws.length + 1}. So kommt '
+                      'jedes Gesetz der Reihe nach dran.',
+                  merken: false),
+            ],
+          );
+        }),
         SpiritForYou(
           meaning: law.plain,
           today: law.taskFor('in deinem Alltag'),

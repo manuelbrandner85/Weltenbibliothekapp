@@ -27,6 +27,7 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 
@@ -240,7 +241,30 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
     ]..sort((a, b) => b.value.compareTo(a.value));
     final top = waves.first;
     final strong = top.value >= 0.2;
-    return SpiritForYou(
+    final days = _daysSince(_birthDate!);
+    String pct(double v) => '${(v * 100).round()} %';
+    RechenSchritt step(String name, int len) {
+      final v = _cycleValue(len, 0);
+      final at = days % len;
+      return RechenSchritt(name, pct(v),
+          rechnung: '$days Tage seit der Geburt. $days geteilt durch $len '
+              'ergibt Rest $at. Welle: sin(2π × $at / $len) = ${pct(v)}.',
+          merken: false);
+    }
+
+    return Column(children: [
+      RechenwegBox(
+        tool: 'Biorhythmus',
+        ueberlieferung: 'biorhythmus',
+        schritte: [
+          step('Körper', 23),
+          step('Gefühl', 28),
+          step('Geist', 33),
+          RechenSchritt('Stärkste Welle heute', top.key,
+              rechnung: 'Die Welle mit dem höchsten Wert.'),
+        ],
+      ),
+      SpiritForYou(
       meaning: !strong
           ? 'Heute ist keine deiner drei Hauptwellen stark. Ein guter Tag für '
               'kleine Schritte.'
@@ -254,7 +278,8 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
           : 'Leg jetzt eine Pause für heute fest: zehn Minuten ohne Handy.',
       question: 'Passt das zu dem, wie du dich heute fühlst?',
       source: 'Biorhythmus',
-    );
+    ),
+    ]);
   }
 
   @override

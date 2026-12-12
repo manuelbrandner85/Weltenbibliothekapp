@@ -8,6 +8,7 @@ import '../../../data/sephira_texts.dart';
 import '../../../services/spirit_calculations/kabbalah_engine.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';
 import '../../../services/storage_service.dart';
+import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_panel.dart';
 
@@ -176,6 +177,21 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
           ),
         ),
         const SizedBox(height: 12),
+        RechenwegBox(
+          tool: 'Kabbala',
+          ueberlieferung: 'kabbala',
+          accent: const Color(0xFFC79AFF),
+          schritte: [
+            RechenSchritt('Lebenszahl', '$lifePath',
+                rechnung: 'Aus deinem Geburtsdatum, wie in der Numerologie.',
+                merken: false),
+            RechenSchritt('Deine Sephira', '${sephira['name']}',
+                rechnung: 'Die Lebenszahl $lifePath zeigt auf die '
+                    '${((lifePath - 1) % 10) + 1}. Sephira des Lebensbaums, '
+                    'gezählt von Kether an. Über 10 wird wieder bei 1 '
+                    'begonnen.'),
+          ],
+        ),
         const SoulReadingCard(),
         SpiritForYou(
           meaning: own.meaning,
