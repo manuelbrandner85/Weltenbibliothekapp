@@ -144,9 +144,7 @@ void main() {
       expect(liveLeader([_p('guest-ab12', 0), _p('mia', 30)]), 'mia');
       expect(liveLeader([_p('guest-ab12', 0)]), isNull);
       // Anonymous accounts neither.
-      final anon = LivePerson(
-          identity: 'u-anon', name: 'Anon', joinedAtMs: _t0, guestLike: true);
-      expect(liveLeader([anon, _p('mia', 30)]), 'mia');
+      expect(liveLeader([_p('anon-1234', 0), _p('mia', 30)]), 'mia');
     });
 
     test('hands are queued in the order they went up', () {

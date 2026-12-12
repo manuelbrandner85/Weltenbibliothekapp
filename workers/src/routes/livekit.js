@@ -3,7 +3,7 @@ import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { dispatchPushQueue } from '../lib/push.js';
 import {
-  BAN_MINUTES, JOIN_TOKEN_SECONDS, LEAD_ACTIONS, cleanText, guestIdentity, isGuestIdentity,
+  ANON_PREFIX, BAN_MINUTES, JOIN_TOKEN_SECONDS, LEAD_ACTIONS, cleanText, guestIdentity, isGuestIdentity,
   isStaffRole, pickLeader, roomAdminJwt, turnMetadata, verifyLiveToken, verifyWebhook,
 } from '../lib/live_lead.js';
 import { rateLimitKey } from '../../media.mjs';
@@ -116,20 +116,30 @@ async function removeAndBan(env, livekitUrl, adminJwt, roomName, identity, byIde
     body: JSON.stringify({ room: roomName, identity: who }),
   });
   const res = await remove(identity);
-  // Guests and anonymous accounts from the same address go as well (the
-  // ban holds for the address); signed-in people and the remover stay.
+  // Guests and anonymous accounts present from the same address go as well
+  // (the ban holds for the address); signed-in people and the remover stay.
   if (res.ok && join?.ip_hash) {
     try {
-      const r = await fetch(
-        `${SUPABASE_URL}/rest/v1/live_room_joins?room_name=eq.${encodeURIComponent(roomName)}`
-          + `&ip_hash=eq.${encodeURIComponent(join.ip_hash)}&untrusted=eq.true&select=identity&limit=20`,
-        { headers },
-      );
-      const rows = r.ok ? await r.json().catch(() => []) : [];
-      for (const row of Array.isArray(rows) ? rows : []) {
-        const other = row?.identity;
-        if (typeof other !== 'string' || other === identity || other === byIdentity) continue;
-        await remove(other).catch(() => null);
+      const list = await fetch(`${livekitUrl}/twirp/livekit.RoomService/ListParticipants`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${adminJwt}` },
+        body: JSON.stringify({ room: roomName }),
+      });
+      const present = list.ok ? ((await list.json().catch(() => ({}))).participants || []) : [];
+      const others = present.map((p) => p?.identity)
+        .filter((id) => isGuestIdentity(id) && id !== identity && id !== byIdentity);
+      for (let i = 0; i < others.length; i += 50) {
+        const part = others.slice(i, i + 50).map((id) => `"${id}"`).join(',');
+        const r = await fetch(
+          `${SUPABASE_URL}/rest/v1/live_room_joins?room_name=eq.${encodeURIComponent(roomName)}`
+            + `&ip_hash=eq.${encodeURIComponent(join.ip_hash)}`
+            + `&identity=in.(${encodeURIComponent(part)})&select=identity`,
+          { headers },
+        );
+        const rows = r.ok ? await r.json().catch(() => []) : [];
+        for (const row of Array.isArray(rows) ? rows : []) {
+          if (typeof row?.identity === 'string') await remove(row.identity).catch(() => null);
+        }
       }
     } catch (_) { /* the main removal stands */ }
   }
@@ -157,7 +167,7 @@ async function liveJoinOf(env, roomName, identity) {
   try {
     const r = await fetch(
       `${SUPABASE_URL}/rest/v1/live_room_joins?room_name=eq.${encodeURIComponent(roomName)}`
-        + `&identity=eq.${encodeURIComponent(identity)}&select=ip_hash,may_speak,may_speak_until,untrusted&limit=1`,
+        + `&identity=eq.${encodeURIComponent(identity)}&select=ip_hash,may_speak,may_speak_until&limit=1`,
       { headers },
     );
     if (!r.ok) return null;
@@ -171,15 +181,18 @@ async function liveJoinOf(env, roomName, identity) {
 /// Writes the join of a person (and, if given, whether a guest may speak).
 async function storeLiveJoin(env, roomName, identity, fields) {
   const headers = svcHeadersOf(env);
-  if (!headers) return;
+  if (!headers) return false;
   try {
-    await fetch(`${SUPABASE_URL}/rest/v1/live_room_joins?on_conflict=room_name,identity`, {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/live_room_joins?on_conflict=room_name,identity`, {
       method: 'POST',
       headers: { ...headers, 'Content-Type': 'application/json',
         'Prefer': 'resolution=merge-duplicates,return=minimal' },
       body: JSON.stringify({ room_name: roomName, identity, seen_at: new Date().toISOString(), ...fields }),
     });
-  } catch (_) { /* best effort */ }
+    return r.ok;
+  } catch (_) {
+    return false;
+  }
 }
 
 /// True while the room has an active ban or mute: then new guests join
@@ -238,25 +251,6 @@ async function liveAccess(env, roomName, identity, { untrusted = false, ipHash =
     return { banned: false, canPublish: allowed };
   }
   return { banned: false, canPublish: true };
-}
-
-/// Identities in a room that joined as guest or anonymous account.
-async function liveUntrustedIn(env, roomName) {
-  const headers = svcHeadersOf(env);
-  const out = new Set();
-  if (!headers) return out;
-  try {
-    const r = await fetch(
-      `${SUPABASE_URL}/rest/v1/live_room_joins?room_name=eq.${encodeURIComponent(roomName)}`
-        + '&untrusted=eq.true&select=identity&limit=500',
-      { headers },
-    );
-    const rows = r.ok ? await r.json().catch(() => []) : [];
-    for (const row of Array.isArray(rows) ? rows : []) {
-      if (typeof row?.identity === 'string') out.add(row.identity);
-    }
-  } catch (_) { /* none known */ }
-  return out;
 }
 
 /// Lets a person speak again (or not) in a room; a permission ends after
@@ -345,10 +339,11 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
               if (userRes.ok) {
                 const user = await userRes.json();
                 if (user && user.id) {
-                  identity = user.id;
                   isGuest = false;
-                  // Anonymous accounts cost nothing: treated like guests.
+                  // Anonymous accounts cost nothing: treated like guests,
+                  // marked in the identity the server signs.
                   isAnonymous = user.is_anonymous === true;
+                  identity = isAnonymous ? `${ANON_PREFIX}${user.id}` : user.id;
                   const meta = user.user_metadata || {};
                   if (!displayName) {
                     displayName = meta.username
@@ -416,8 +411,12 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
           );
         }
         const mutedHere = !access.canPublish;
-        await storeLiveJoin(env, roomName, identity,
-          { untrusted, ...(ipHash ? { ip_hash: ipHash } : {}) });
+        const joinSaved = await storeLiveJoin(env, roomName, identity, ipHash ? { ip_hash: ipHash } : {});
+        // Guests and anonymous accounts are checked by their address on
+        // later joins; without that record they get no token.
+        if (untrusted && !joinSaved) {
+          return jsonResponse({ error: 'Gast-Zugang gerade nicht möglich' }, 503);
+        }
 
         // base64url-Encoding (RFC 7515) — JWT-Header/Payload/Signature
         // UTF-8-sicher: btoa() wirft bei Multi-Byte-Chars (z.B. Umlauten in
@@ -433,8 +432,6 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
           iss: apiKey,
           sub: identity,
           name: displayName,
-          // Lets the app show the same leader as the worker decides.
-          ...(untrusted ? { attributes: { wbGuest: '1' } } : {}),
           nbf: now,
           // Short; the app renews it while it stays (and a removed person
           // gets no new one).
@@ -895,7 +892,7 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         // Same decision as the token route, with what that route stored.
         const join = await liveJoinOf(env, roomName, identity);
         const access = await liveAccess(env, roomName, identity, {
-          untrusted: isGuestIdentity(identity) || join?.untrusted === true,
+          untrusted: isGuestIdentity(identity),
           ipHash: join?.ip_hash || '',
         });
         if (access.banned) {
@@ -958,9 +955,8 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         if (!participants.some((p) => p.identity === caller.identity)) {
           return jsonResponse({ error: 'Du bist nicht in diesem Live.' }, 403);
         }
-        const untrustedHere = await liveUntrustedIn(env, roomName);
         const isLeader = !isGuestIdentity(caller.identity)
-          && pickLeader(participants, untrustedHere) === caller.identity;
+          && pickLeader(participants) === caller.identity;
         const mod = await verifyAdminCaller(request, env);
         const isAdmin = !!mod && isStaffRole(mod.role);
         if (!isLeader && !isAdmin) {

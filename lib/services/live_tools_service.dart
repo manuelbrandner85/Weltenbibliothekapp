@@ -106,7 +106,6 @@ class LiveToolsService extends ChangeNotifier {
         joinedAtMs: p.joinedAt.millisecondsSinceEpoch,
         handUp: p.attributes['handRaised'] == 'true',
         handAtMs: int.tryParse(p.attributes['handAt'] ?? ''),
-        guestLike: p.attributes['wbGuest'] == '1',
       );
 
   String? get leader => liveLeader(people);

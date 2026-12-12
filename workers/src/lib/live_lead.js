@@ -23,10 +23,14 @@ export function isStaffRole(role) {
   return STAFF_ROLES.includes(String(role || ''));
 }
 
-/// Guests join without an account. Their identity is derived on the server,
-/// so it only stands for the device that knows the guest key.
+/// Guests join without an account; anonymous accounts get the prefix
+/// 'anon-'. Both identities are set by the server in the signed token, so
+/// nobody can drop the mark. They never lead and listen first in rooms
+/// with bans or mutes.
+export const ANON_PREFIX = 'anon-';
 export function isGuestIdentity(identity) {
-  return typeof identity === 'string' && identity.startsWith('guest-');
+  return typeof identity === 'string'
+    && (identity.startsWith('guest-') || identity.startsWith(ANON_PREFIX));
 }
 
 export async function guestIdentity(secret, clientGuestId) {
@@ -129,13 +133,12 @@ export async function verifyWebhook(authHeader, bodyText, secret, nowSec = Math.
 }
 
 /// The leader: whoever signed in has been in the room the longest. Guests,
-/// anonymous accounts ([untrusted], from the worker's join records) and
-/// hidden helpers (recorder) never lead. Same rule as liveLeader() in
-/// the app.
-export function pickLeader(participants, untrusted = new Set()) {
+/// anonymous accounts and hidden helpers (recorder) never lead. Same rule
+/// as liveLeader() in the app.
+export function pickLeader(participants) {
   const list = (Array.isArray(participants) ? participants : [])
     .filter((p) => p && typeof p.identity === 'string' && p.identity
-      && !isGuestIdentity(p.identity) && !untrusted.has(p.identity)
+      && !isGuestIdentity(p.identity)
       && !p.permission?.hidden && !p.permission?.recorder);
   if (list.length === 0) return null;
   list.sort((a, b) => joinedSeconds(a) - joinedSeconds(b)

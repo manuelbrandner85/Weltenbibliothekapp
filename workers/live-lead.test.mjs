@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
 import worker from './api-worker.js';
 import {
-  guestIdentity, pickLeader, roomAdminJwt, turnMetadata, verifyLiveToken, verifyWebhook,
+  guestIdentity, isGuestIdentity, pickLeader, roomAdminJwt, turnMetadata, verifyLiveToken, verifyWebhook,
 } from './src/lib/live_lead.js';
 
 const realFetch = globalThis.fetch;
@@ -155,7 +155,7 @@ const LEAD_UUID = '11111111-1111-4111-8111-111111111111';
 const MOD_UUID = '22222222-2222-4222-8222-222222222222';
 
 // LiveKit plus Supabase answers chosen per test.
-function fakeAll({ people = PEOPLE, roles = {}, mutes = [], bans = [], user = null, joins = [], banWriteOk = true } = {}) {
+function fakeAll({ people = PEOPLE, roles = {}, mutes = [], bans = [], user = null, joins = [], banWriteOk = true, joinWriteOk = true } = {}) {
   const calls = [];
   globalThis.fetch = async (url, init = {}) => {
     const u = String(url);
@@ -184,11 +184,16 @@ function fakeAll({ people = PEOPLE, roles = {}, mutes = [], bans = [], user = nu
       return new Response('{"message":"down"}', { status: 500 });
     }
     if (u.includes('/rest/v1/live_room_joins') && (init.method || 'GET') === 'GET') {
-      // Join rows match by identity, address and the untrusted mark.
+      // Join rows match by identity (one or a list) and by address.
       const q = decodeURIComponent(u);
-      return json(joins.filter((j) => (!j.identity || !q.includes('identity=eq.') || q.includes(`identity=eq.${j.identity}&`) || q.endsWith(`identity=eq.${j.identity}`))
-        && (!q.includes('ip_hash=eq.') || q.includes(`ip_hash=eq.${j.ip_hash}&`))
-        && (!q.includes('untrusted=eq.true') || j.untrusted === true)));
+      const inList = /identity=in\.\(([^)]*)\)/.exec(q);
+      return json(joins.filter((j) => (!j.identity
+          || (inList ? inList[1].split(',').includes(`"${j.identity}"`)
+            : (!q.includes('identity=eq.') || q.includes(`identity=eq.${j.identity}&`))))
+        && (!q.includes('ip_hash=eq.') || q.includes(`ip_hash=eq.${j.ip_hash}&`))));
+    }
+    if (u.includes('/rest/v1/live_room_joins') && init.method === 'POST' && !joinWriteOk) {
+      return new Response('{"message":"down"}', { status: 500 });
     }
     return json({});
   };
@@ -462,15 +467,19 @@ test('no removal without a stored ban', async () => {
 // ── One decision for token and join webhook ─────────────────────────────
 
 const ANON_UUID = '33333333-3333-4333-8333-333333333333';
+const ANON_ID = 'anon-' + ANON_UUID;
 const RESTRICTED = [{ identity: 'someone-else', ip_hash: 'zzz', until: '2999-01-01' }];
 
 test('anonymous accounts are treated like guests', async () => {
   guestLimiter = limiter(1);
   const anon = { id: ANON_UUID, is_anonymous: true };
   let calls = fakeAll({ user: anon });
-  assert.equal((await joinToken({ roomName: ROOM }, { Authorization: 'Bearer anon-user' }, '198.51.100.40')).status, 200);
+  const first = await joinToken({ roomName: ROOM }, { Authorization: 'Bearer anon-user' }, '198.51.100.40');
+  assert.equal(first.status, 200);
+  // The mark sits in the identity the server signs.
+  assert.equal(claimsOf(first.body.token).sub, ANON_ID);
+  assert.equal(isGuestIdentity(ANON_ID), true);
   const stored = calls.find((c) => c.url.includes('/live_room_joins') && c.method === 'POST');
-  assert.equal(stored.body.untrusted, true);
   // Limited per address like guests.
   assert.equal((await joinToken({ roomName: ROOM }, { Authorization: 'Bearer anon-user' }, '198.51.100.40')).status, 429);
   guestLimiter = limiter();
@@ -482,29 +491,32 @@ test('anonymous accounts are treated like guests', async () => {
   assert.equal(claimsOf(r.body.token).video.canPublish, false);
 
   // Banned by address.
-  const ipHash = stored.body.ip_hash;
-  calls = fakeAll({ user: anon, bans: [{ identity: 'other', ip_hash: ipHash, until: '2999-01-01' }] });
+  calls = fakeAll({ user: anon, bans: [{ identity: 'other', ip_hash: stored.body.ip_hash, until: '2999-01-01' }] });
   assert.equal((await joinToken({ roomName: ROOM }, { Authorization: 'Bearer anon-user' }, '198.51.100.40')).status, 403);
 
-  // A signed-in account is not.
-  fakeAll({ user: { id: LEAD_UUID }, bans: RESTRICTED });
+  // No join record, no token.
+  fakeAll({ user: anon, joinWriteOk: false });
+  assert.equal((await joinToken({ roomName: ROOM }, { Authorization: 'Bearer anon-user' }, '198.51.100.43')).status, 503);
+  fakeAll({ joinWriteOk: false });
+  assert.equal((await joinToken({ roomName: ROOM, clientGuestId: 'device-key-777777' }, {}, '198.51.100.44')).status, 503);
+
+  // A signed-in account is none of this.
+  fakeAll({ user: { id: LEAD_UUID }, bans: RESTRICTED, joinWriteOk: false });
   const s = await joinToken({ roomName: ROOM }, { Authorization: 'Bearer real-user' }, '198.51.100.42');
+  assert.equal(claimsOf(s.body.token).sub, LEAD_UUID);
   assert.equal(claimsOf(s.body.token).video.canPublish, true);
 });
 
 test('anonymous accounts never lead', async () => {
   assert.equal(pickLeader([
-    { identity: ANON_UUID, joined_at: '1' },
+    { identity: ANON_ID, joined_at: '1' },
     { identity: LEAD_UUID, joined_at: '100' },
-  ], new Set([ANON_UUID])), LEAD_UUID);
-  fakeAll({
-    people: [
-      { identity: ANON_UUID, name: 'Anon', joined_at: '1' },
-      { identity: 'cem', name: 'Cem', joined_at: '200', tracks: [] },
-    ],
-    joins: [{ identity: ANON_UUID, untrusted: true }],
-  });
-  const r = await lead({ token: await liveToken(ANON_UUID), action: 'kick', identity: 'cem' });
+  ]), LEAD_UUID);
+  fakeAll({ people: [
+    { identity: ANON_ID, name: 'Anon', joined_at: '1' },
+    { identity: 'cem', name: 'Cem', joined_at: '200', tracks: [] },
+  ] });
+  const r = await lead({ token: await liveToken(ANON_ID), action: 'kick', identity: 'cem' });
   assert.equal(r.status, 403);
 });
 
@@ -525,16 +537,16 @@ test('webhook: same decision for guests and anonymous accounts', async () => {
   assert.deepEqual(calls.find((c) => c.url.endsWith('/RemoveParticipant')).body, { room: ROOM, identity: guest });
 
   // Restricted room, not allowed yet: speaking taken away.
-  raw = joinedAs(ANON_UUID);
-  calls = fakeAll({ joins: [{ identity: ANON_UUID, untrusted: true, ip_hash: 'h2' }], bans: RESTRICTED });
+  raw = joinedAs(ANON_ID);
+  calls = fakeAll({ joins: [{ identity: ANON_ID, ip_hash: 'h2' }], bans: RESTRICTED });
   assert.equal(await hook(raw, await webhookAuth(raw)), 200);
   const up = calls.find((c) => c.url.endsWith('/UpdateParticipant'));
-  assert.equal(up.body.identity, ANON_UUID);
+  assert.equal(up.body.identity, ANON_ID);
   assert.equal(up.body.permission.can_publish, false);
 
   // Allowed until later: nothing to do.
   const later = new Date(Date.now() + 3600e3).toISOString();
-  calls = fakeAll({ joins: [{ identity: ANON_UUID, untrusted: true, may_speak: true, may_speak_until: later }], bans: RESTRICTED });
+  calls = fakeAll({ joins: [{ identity: ANON_ID, may_speak: true, may_speak_until: later }], bans: RESTRICTED });
   assert.equal(await hook(raw, await webhookAuth(raw)), 200);
   assert.ok(!calls.some((c) => /RemoveParticipant|UpdateParticipant/.test(c.url)));
 
@@ -546,12 +558,19 @@ test('webhook: same decision for guests and anonymous accounts', async () => {
 });
 
 test('a kick takes the permission to speak and sends out the same address', async () => {
-  const other = 'guest-' + 'b'.repeat(32);
+  const guests = Array.from({ length: 60 }, (_, i) => 'guest-' + String(i).padStart(32, '0'));
+  const people = [
+    ...PEOPLE,
+    ...guests.map((identity, i) => ({ identity, name: 'G', joined_at: String(500 + i) })),
+    { identity: 'guest-' + 'f'.repeat(32), name: 'Weg', joined_at: '900' },
+  ];
   const calls = fakeAll({
+    people,
     joins: [
       { identity: 'cem', ip_hash: 'h9' },
-      { identity: other, ip_hash: 'h9', untrusted: true },
-      { identity: 'anna', ip_hash: 'h9', untrusted: false },
+      ...guests.map((identity) => ({ identity, ip_hash: 'h9' })),
+      { identity: 'guest-' + 'e'.repeat(32), ip_hash: 'h9' }, // not present any more
+      { identity: 'guest-' + 'f'.repeat(32), ip_hash: 'other' },
     ],
   });
   assert.equal((await lead({ token: await liveToken('anna'), action: 'kick', identity: 'cem' })).status, 200);
@@ -560,5 +579,6 @@ test('a kick takes the permission to speak and sends out the same address', asyn
   const removed = calls.filter((c) => c.url.endsWith('/RemoveParticipant')).map((c) => c.body.identity);
   const iRm = calls.findIndex((c) => c.url.endsWith('/RemoveParticipant'));
   assert.ok(iSpeak >= 0 && iSpeak < iRm);
-  assert.deepEqual(removed, ['cem', other]);
+  // All present guests from that address, no fixed cap; nobody else.
+  assert.deepEqual(removed, ['cem', ...guests]);
 });

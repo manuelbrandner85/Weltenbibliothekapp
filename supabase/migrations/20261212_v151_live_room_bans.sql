@@ -61,8 +61,7 @@ CREATE INDEX IF NOT EXISTS idx_live_room_joins_seen
 
 ALTER TABLE public.live_room_joins ENABLE ROW LEVEL SECURITY;
 
--- Permissions to speak end; guests and anonymous accounts are marked.
+-- Permissions to speak end.
 ALTER TABLE public.live_room_joins ADD COLUMN IF NOT EXISTS may_speak_until TIMESTAMPTZ;
-ALTER TABLE public.live_room_joins ADD COLUMN IF NOT EXISTS untrusted BOOLEAN NOT NULL DEFAULT false;
 CREATE INDEX IF NOT EXISTS idx_live_room_joins_ip
   ON public.live_room_joins (room_name, ip_hash);
