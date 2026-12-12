@@ -18,14 +18,23 @@ CREATE INDEX IF NOT EXISTS idx_live_room_bans_until
 ALTER TABLE public.live_room_bans ENABLE ROW LEVEL SECURITY;
 
 -- Who muted whom in a live room. A mute by the team (admin, moderator) is
--- lifted by the team only. Written and read only by the worker.
+-- lifted by the team only. A mute holds until "until" (2 hours), also when
+-- the person leaves and joins again. Written and read only by the worker.
 CREATE TABLE IF NOT EXISTS public.live_room_mutes (
   room_name   TEXT        NOT NULL,
   identity    TEXT        NOT NULL,
   by_identity TEXT,
   by_staff    BOOLEAN     NOT NULL DEFAULT false,
+  until       TIMESTAMPTZ NOT NULL DEFAULT (now() + interval '2 hours'),
   created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
   PRIMARY KEY (room_name, identity)
 );
 
 ALTER TABLE public.live_room_mutes ENABLE ROW LEVEL SECURITY;
+
+-- Safe to run again on a database that has the table without "until".
+ALTER TABLE public.live_room_mutes
+  ADD COLUMN IF NOT EXISTS until TIMESTAMPTZ NOT NULL DEFAULT (now() + interval '2 hours');
+
+CREATE INDEX IF NOT EXISTS idx_live_room_mutes_until
+  ON public.live_room_mutes (until);

@@ -165,6 +165,9 @@ function fakeAll({ people = PEOPLE, roles = {}, mutes = [], bans = [], user = nu
     const json = (v) => new Response(JSON.stringify(v), { status: 200 });
     if (u.endsWith('/ListParticipants')) return json({ participants: people });
     if (u.includes('/auth/v1/user')) return user ? json(user) : new Response('{}', { status: 401 });
+    if (u.includes('/rest/v1/profiles?username=eq.')) {
+      return json([{ id: MOD_UUID, role: 'moderator', is_banned: false, username: 'teamchef' }]);
+    }
     if (u.includes('/rest/v1/profiles?id=eq.')) {
       const id = decodeURIComponent(u.split('id=eq.')[1].split('&')[0]);
       return json(roles[id] ? [{ role: roles[id] }] : []);
@@ -301,4 +304,60 @@ test('webhook: removed people are sent out again when they join', async () => {
   calls = fakeAll({ bans: [] });
   assert.equal(await hook(raw, await webhookAuth(raw)), 200);
   assert.ok(!calls.some((c) => c.url.endsWith('/RemoveParticipant')));
+});
+
+test('a leader mute keeps a team mute a team mute', async () => {
+  const calls = fakeAll({ mutes: [{ by_identity: 'team:x', by_staff: true }] });
+  assert.equal((await lead({ token: await liveToken('anna'), action: 'mute', identity: 'cem' })).status, 200);
+  assert.ok(!calls.some((c) => c.url.includes('/live_room_mutes') && c.method === 'POST'));
+});
+
+test('a mute holds on rejoin: token without publish, webhook takes it away', async () => {
+  fakeAll({ mutes: [{ by_identity: 'anna', by_staff: false }] });
+  const r = await joinToken({ roomName: ROOM, clientGuestId: 'device-key-123456' });
+  assert.equal(r.status, 200);
+  assert.equal(claimsOf(r.body.token).video.canPublish, false);
+
+  fakeAll();
+  const free = await joinToken({ roomName: ROOM, clientGuestId: 'device-key-123456' });
+  assert.equal(claimsOf(free.body.token).video.canPublish, true);
+
+  const raw = JSON.stringify({
+    event: 'participant_joined', room: { name: ROOM },
+    participant: { identity: 'cem', permission: { canSubscribe: true, canPublish: true } },
+  });
+  const calls = fakeAll({ mutes: [{ by_identity: 'anna', by_staff: false }] });
+  assert.equal(await hook(raw, await webhookAuth(raw)), 200);
+  const upd = calls.find((c) => c.url.endsWith('/UpdateParticipant'));
+  assert.equal(upd.body.permission.can_publish, false);
+  assert.equal(upd.body.permission.can_subscribe, true);
+  assert.equal(upd.body.permission.canPublish, undefined, 'one spelling only');
+});
+
+test('mutes are stored with an end time', async () => {
+  const calls = fakeAll();
+  await lead({ token: await liveToken('anna'), action: 'mute', identity: 'cem' });
+  const stored = calls.find((c) => c.url.includes('/live_room_mutes') && c.method === 'POST');
+  const hours = (Date.parse(stored.body.until) - Date.now()) / 3600000;
+  assert.ok(hours > 1.9 && hours <= 2.01);
+});
+
+test('a kick by the team keeps the person out as well', async () => {
+  const ADMIN_SECRET = 'admin-secret-xyz';
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(ADMIN_SECRET),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = [...new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode('teamchef')))]
+    .map((b) => b.toString(16).padStart(2, '0')).join('');
+  const calls = fakeAll();
+  const r = await worker.fetch(new Request('https://api.example/api/livekit/moderate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Admin-Username': 'teamchef', 'X-Admin-Token': mac },
+    body: JSON.stringify({ roomName: ROOM, identity: 'cem', action: 'kick' }),
+  }), { ...ENV, ADMIN_AUTH_SECRET: ADMIN_SECRET, SUPABASE_URL: 'https://db.example' }, { waitUntil() {} });
+  assert.equal(r.status, 200);
+  assert.ok(calls.some((c) => c.url.endsWith('/RemoveParticipant')));
+  const ban = calls.find((c) => c.url.includes('/live_room_bans') && c.method === 'POST');
+  assert.equal(ban.body.identity, 'cem');
+  assert.equal(ban.body.by_identity, 'team:teamchef');
 });

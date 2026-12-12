@@ -5,8 +5,8 @@
 ///
 /// **Token-Flow:**
 ///   1. Client holt Supabase-Access-Token aus aktueller Session
-///   2. POST /functions/v1/livekit-token mit { roomName, displayName }
-///   3. Supabase Edge Function antwortet mit { token, url }
+///   2. POST ${workerUrl}/api/livekit/token mit { roomName, displayName }
+///   3. Der Worker antwortet mit { token, url } (kurzlebig, die App erneuert)
 ///   4. Room.connect(url, token) → live
 ///
 /// **Track-Flow** (Phase 2):
