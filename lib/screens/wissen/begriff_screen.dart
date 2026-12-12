@@ -58,7 +58,8 @@ class _BegriffScreenState extends State<BegriffScreen> {
         color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600);
     final d = _d;
     final b = d?.begriff;
-    final welten = b?.welten.map(weltName).where((w) => w.isNotEmpty).join(', ');
+    final welten =
+        b?.welten.map(weltName).where((w) => w.isNotEmpty).join(', ');
     return WBSubPage(
       world: weltAus(widget.welt),
       title: b?.name ?? widget.name,
@@ -66,7 +67,8 @@ class _BegriffScreenState extends State<BegriffScreen> {
       children: [
         if (_fehler != null) ...[
           const SizedBox(height: 24),
-          Text(_fehler!, style: const TextStyle(color: Colors.white, fontSize: 16)),
+          Text(_fehler!,
+              style: const TextStyle(color: Colors.white, fontSize: 16)),
           const SizedBox(height: 12),
           OutlinedButton(onPressed: _laden, child: const Text('Noch einmal')),
         ] else if (d == null)
@@ -76,7 +78,8 @@ class _BegriffScreenState extends State<BegriffScreen> {
           )
         else ...[
           if (b != null) ...[
-            Text(b.artName, style: const TextStyle(color: kWissenGold, fontSize: 14)),
+            Text(b.artName,
+                style: const TextStyle(color: kWissenGold, fontSize: 14)),
             const SizedBox(height: 6),
             if (b.beschreibung.isNotEmpty)
               Text(b.beschreibung,
@@ -106,7 +109,8 @@ class _BegriffScreenState extends State<BegriffScreen> {
           if (d.fundstellen.isEmpty)
             const Padding(
               padding: EdgeInsets.only(top: 8),
-              child: Text('Dazu steht in der Bibliothek noch nichts.', style: quiet),
+              child: Text('Dazu steht in der Bibliothek noch nichts.',
+                  style: quiet),
             ),
           for (final t in d.fundstellen) ...[
             const Divider(height: 1, color: Color(0x14FFFFFF)),
@@ -116,7 +120,8 @@ class _BegriffScreenState extends State<BegriffScreen> {
             const SizedBox(height: 22),
             const Text('Hängt zusammen mit', style: head),
             const SizedBox(height: 4),
-            const Text('Wörter, die oft an denselben Stellen stehen.', style: quiet),
+            const Text('Wörter, die oft an denselben Stellen stehen.',
+                style: quiet),
             const SizedBox(height: 10),
             Wrap(
               spacing: 8,

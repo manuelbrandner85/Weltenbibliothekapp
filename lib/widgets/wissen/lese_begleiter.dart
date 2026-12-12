@@ -24,7 +24,10 @@ const kWissenGold = Color(0xFFE0C872);
 const _quiet = TextStyle(color: Colors.white60, fontSize: 14, height: 1.4);
 const _body = TextStyle(color: Colors.white, fontSize: 16, height: 1.45);
 const _head = TextStyle(
-    color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600, height: 1.3);
+    color: Colors.white,
+    fontSize: 18,
+    fontWeight: FontWeight.w600,
+    height: 1.3);
 
 String _fehlerText(Object e) => e is WissenFehler
     ? e.text
@@ -45,7 +48,8 @@ class WissenTrefferZeile extends StatelessWidget {
     return Material(
       type: MaterialType.transparency,
       child: InkWell(
-        onTap: () => oeffneWissenOrt(context, t.ort, titel: t.titel, welt: t.welt),
+        onTap: () =>
+            oeffneWissenOrt(context, t.ort, titel: t.titel, welt: t.welt),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 12),
           child: Row(
@@ -65,10 +69,12 @@ class WissenTrefferZeile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(t.titel,
-                        style: const TextStyle(color: Colors.white, fontSize: 16)),
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 16)),
                     const SizedBox(height: 2),
                     Text(t.herkunft,
-                        style: const TextStyle(color: kWissenGold, fontSize: 13)),
+                        style:
+                            const TextStyle(color: kWissenGold, fontSize: 13)),
                     if (t.auszug.isNotEmpty) ...[
                       const SizedBox(height: 4),
                       Text(t.auszug,
@@ -396,62 +402,62 @@ Future<void> zeigeKernaussagen(BuildContext context,
   // Asked once; the sheet rebuilds while it is dragged.
   final future = WissenService.instance.zusammenfassung(titel, text);
   return _blatt<void>(
-      context,
-      FutureBuilder<WissenZusammenfassung>(
-        future: future,
-        builder: (context, snap) {
-          if (snap.hasError) {
-            return Text(_fehlerText(snap.error!), style: _body);
-          }
-          final z = snap.data;
-          if (z == null) {
-            return const Padding(
-              padding: EdgeInsets.all(24),
-              child: Center(child: CircularProgressIndicator()),
-            );
-          }
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text('Kernaussagen: $titel', style: _head),
-              const SizedBox(height: 4),
-              const Text(
-                  'Von der KI aus diesem Text gezogen. Tippe auf einen Absatz, um die Stelle zu lesen.',
-                  style: _quiet),
-              for (var i = 0; i < z.kernaussagen.length; i++) ...[
-                const SizedBox(height: 14),
-                Text('${i + 1}. ${z.kernaussagen[i].text}', style: _body),
-                Wrap(
-                  spacing: 6,
-                  children: [
-                    for (final n in z.kernaussagen[i].absaetze)
-                      if (n >= 1 && n <= z.absaetze.length)
-                        TextButton(
-                          onPressed: () => showDialog<void>(
-                            context: context,
-                            builder: (ctx) => AlertDialog(
-                              backgroundColor: const Color(0xFF15161A),
-                              title: Text('Absatz $n',
-                                  style: const TextStyle(
-                                      color: kWissenGold, fontSize: 16)),
-                              content: Text(z.absaetze[n - 1], style: _body),
-                              actions: [
-                                TextButton(
-                                    onPressed: () => Navigator.pop(ctx),
-                                    child: const Text('Schließen')),
-                              ],
-                            ),
-                          ),
-                          child: Text('Absatz $n'),
-                        ),
-                  ],
-                ),
-              ],
-            ],
+    context,
+    FutureBuilder<WissenZusammenfassung>(
+      future: future,
+      builder: (context, snap) {
+        if (snap.hasError) {
+          return Text(_fehlerText(snap.error!), style: _body);
+        }
+        final z = snap.data;
+        if (z == null) {
+          return const Padding(
+            padding: EdgeInsets.all(24),
+            child: Center(child: CircularProgressIndicator()),
           );
-        },
-      ),
-    );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('Kernaussagen: $titel', style: _head),
+            const SizedBox(height: 4),
+            const Text(
+                'Von der KI aus diesem Text gezogen. Tippe auf einen Absatz, um die Stelle zu lesen.',
+                style: _quiet),
+            for (var i = 0; i < z.kernaussagen.length; i++) ...[
+              const SizedBox(height: 14),
+              Text('${i + 1}. ${z.kernaussagen[i].text}', style: _body),
+              Wrap(
+                spacing: 6,
+                children: [
+                  for (final n in z.kernaussagen[i].absaetze)
+                    if (n >= 1 && n <= z.absaetze.length)
+                      TextButton(
+                        onPressed: () => showDialog<void>(
+                          context: context,
+                          builder: (ctx) => AlertDialog(
+                            backgroundColor: const Color(0xFF15161A),
+                            title: Text('Absatz $n',
+                                style: const TextStyle(
+                                    color: kWissenGold, fontSize: 16)),
+                            content: Text(z.absaetze[n - 1], style: _body),
+                            actions: [
+                              TextButton(
+                                  onPressed: () => Navigator.pop(ctx),
+                                  child: const Text('Schließen')),
+                            ],
+                          ),
+                        ),
+                        child: Text('Absatz $n'),
+                      ),
+                ],
+              ),
+            ],
+          ],
+        );
+      },
+    ),
+  );
 }
 
 /// Meaning, origin, evidence and where else the term appears in the app.
@@ -464,66 +470,66 @@ Future<void> zeigeErklaerung(
   final future =
       WissenService.instance.erklaeren(begriff, kontext: kontext, welt: welt);
   return _blatt<void>(
-      context,
-      FutureBuilder<WissenErklaerung>(
-        future: future,
-        builder: (context, snap) {
-          if (snap.hasError) {
-            return Text(_fehlerText(snap.error!), style: _body);
-          }
-          final e = snap.data;
-          if (e == null) {
-            return const Padding(
-              padding: EdgeInsets.all(24),
-              child: Center(child: CircularProgressIndicator()),
-            );
-          }
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(e.begriff,
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w600)),
-              const SizedBox(height: 10),
-              Text(e.erklaerung, style: _body),
-              if (e.herkunft.isNotEmpty) ...[
-                const SizedBox(height: 12),
-                const Text('Herkunft', style: _quiet),
-                Text(e.herkunft, style: _body),
-              ],
-              if (e.beleg != null) ...[
-                const SizedBox(height: 14),
-                BelegStaerke(info: e.beleg!),
-              ],
-              const SizedBox(height: 6),
-              const Text('Erklärung von der KI, aus den Texten der Bibliothek.',
-                  style: _quiet),
-              if (e.querverweise.isNotEmpty) ...[
-                const SizedBox(height: 18),
-                const Text('In der Bibliothek', style: _head),
-                for (final t in e.querverweise) ...[
-                  const Divider(height: 1, color: Color(0x14FFFFFF)),
-                  WissenTrefferZeile(treffer: t),
-                ],
-              ],
+    context,
+    FutureBuilder<WissenErklaerung>(
+      future: future,
+      builder: (context, snap) {
+        if (snap.hasError) {
+          return Text(_fehlerText(snap.error!), style: _body);
+        }
+        final e = snap.data;
+        if (e == null) {
+          return const Padding(
+            padding: EdgeInsets.all(24),
+            child: Center(child: CircularProgressIndicator()),
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(e.begriff,
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w600)),
+            const SizedBox(height: 10),
+            Text(e.erklaerung, style: _body),
+            if (e.herkunft.isNotEmpty) ...[
               const SizedBox(height: 12),
-              OutlinedButton.icon(
-                icon: const Icon(Icons.hub_outlined, color: kWissenGold),
-                label: const Text('Alles dazu in der Bibliothek'),
-                onPressed: () => Navigator.of(context).push<void>(
-                  MaterialPageRoute(
-                    builder: (_) =>
-                        BegriffScreen(name: e.begriff, welt: welt ?? ''),
-                  ),
+              const Text('Herkunft', style: _quiet),
+              Text(e.herkunft, style: _body),
+            ],
+            if (e.beleg != null) ...[
+              const SizedBox(height: 14),
+              BelegStaerke(info: e.beleg!),
+            ],
+            const SizedBox(height: 6),
+            const Text('Erklärung von der KI, aus den Texten der Bibliothek.',
+                style: _quiet),
+            if (e.querverweise.isNotEmpty) ...[
+              const SizedBox(height: 18),
+              const Text('In der Bibliothek', style: _head),
+              for (final t in e.querverweise) ...[
+                const Divider(height: 1, color: Color(0x14FFFFFF)),
+                WissenTrefferZeile(treffer: t),
+              ],
+            ],
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              icon: const Icon(Icons.hub_outlined, color: kWissenGold),
+              label: const Text('Alles dazu in der Bibliothek'),
+              onPressed: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  builder: (_) =>
+                      BegriffScreen(name: e.begriff, welt: welt ?? ''),
                 ),
               ),
-            ],
-          );
-        },
-      ),
-    );
+            ),
+          ],
+        );
+      },
+    ),
+  );
 }
 
 /// Shows how well a statement is backed; asks the worker once on tap when the
@@ -595,7 +601,8 @@ class _BelegEinschaetzenState extends State<BelegEinschaetzen> {
         TextButton.icon(
           onPressed: _laeuft ? null : _pruefen,
           icon: const Icon(Icons.balance, color: kWissenGold, size: 20),
-          label: Text(_laeuft ? 'Wird eingeschätzt …' : 'Wie gut ist das belegt?',
+          label: Text(
+              _laeuft ? 'Wird eingeschätzt …' : 'Wie gut ist das belegt?',
               style: const TextStyle(color: kWissenGold, fontSize: 15)),
         ),
         if (_fehler != null) Text(_fehler!, style: _quiet),

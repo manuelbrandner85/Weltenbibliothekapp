@@ -540,9 +540,10 @@ class _ResearchDetailSheet extends StatelessWidget {
                   titel: item.title,
                   text: '${item.summary}\n\n${item.detail}',
                 );
-                oeffneMentor(context, WBWorld.values.firstWhere(
-                    (w) => w.name == world,
-                    orElse: () => WBWorld.materie));
+                oeffneMentor(
+                    context,
+                    WBWorld.values.firstWhere((w) => w.name == world,
+                        orElse: () => WBWorld.materie));
               },
             ),
             BrueckenKarte(

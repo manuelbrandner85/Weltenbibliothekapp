@@ -172,7 +172,9 @@ class _LernkartenScreenState extends State<LernkartenScreen> {
           const SizedBox(height: 28),
           const Text('Alle Fragen',
               style: TextStyle(
-                  color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600)),
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600)),
           for (final c in _alle) ...[
             const Divider(height: 1, color: Color(0x14FFFFFF)),
             Row(

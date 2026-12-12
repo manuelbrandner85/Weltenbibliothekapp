@@ -39,10 +39,12 @@ class _WissenLueckenSectionState extends State<WissenLueckenSection> {
   Future<void> _laden() async {
     setState(() => _fehler = null);
     try {
-      final l = await (widget.laden?.call() ?? WissenService.instance.luecken());
+      final l =
+          await (widget.laden?.call() ?? WissenService.instance.luecken());
       Map<String, int>? st;
       try {
-        st = await (widget.standLaden?.call() ?? WissenService.instance.stand());
+        st =
+            await (widget.standLaden?.call() ?? WissenService.instance.stand());
       } catch (_) {
         st = null;
       }
@@ -65,11 +67,13 @@ class _WissenLueckenSectionState extends State<WissenLueckenSection> {
     try {
       await WissenService.instance.jetztIndexieren();
       m?.showSnackBar(const SnackBar(
-          content: Text('Ein Schritt ist erledigt. Der Rest läuft alle 15 Minuten von selbst.')));
+          content: Text(
+              'Ein Schritt ist erledigt. Der Rest läuft alle 15 Minuten von selbst.')));
       await _laden();
     } catch (_) {
       m?.showSnackBar(const SnackBar(
-          content: Text('Das ging nicht. Dafür braucht es volle Admin-Rechte.')));
+          content:
+              Text('Das ging nicht. Dafür braucht es volle Admin-Rechte.')));
     } finally {
       if (mounted) setState(() => _indexiert = false);
     }
@@ -87,7 +91,9 @@ class _WissenLueckenSectionState extends State<WissenLueckenSection> {
         children: [
           const Text('Wissenslücken',
               style: TextStyle(
-                  color: Colors.white, fontSize: 20, fontWeight: FontWeight.w600)),
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600)),
           const SizedBox(height: 4),
           const Text(
             'Fragen, zu denen die Bibliothek nichts fand. Gezählt ohne Namen '
@@ -115,7 +121,8 @@ class _WissenLueckenSectionState extends State<WissenLueckenSection> {
           ),
           const SizedBox(height: 8),
           if (_fehler != null)
-            Text(_fehler!, style: const TextStyle(color: Colors.white, fontSize: 16))
+            Text(_fehler!,
+                style: const TextStyle(color: Colors.white, fontSize: 16))
           else if (l == null)
             const Padding(
               padding: EdgeInsets.only(top: 24),

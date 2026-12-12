@@ -166,8 +166,8 @@ class _WissenArtikelScreenState extends State<WissenArtikelScreen> {
         else ...[
           SelectableText(
             text,
-            style: const TextStyle(
-                color: Colors.white, fontSize: 16, height: 1.6),
+            style:
+                const TextStyle(color: Colors.white, fontSize: 16, height: 1.6),
           ),
           const SizedBox(height: 24),
           LeseBegleiter(

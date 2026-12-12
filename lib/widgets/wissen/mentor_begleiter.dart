@@ -86,10 +86,13 @@ class MentorLage {
       return 'Zuletzt warst du bei „${z.titel}“. Magst du dort weitermachen?';
     }
     return switch (world) {
-      WBWorld.materie => 'Ich helfe dir, Behauptungen sachlich und mit Quellen zu prüfen.',
+      WBWorld.materie =>
+        'Ich helfe dir, Behauptungen sachlich und mit Quellen zu prüfen.',
       WBWorld.energie => 'Ich höre zu und begleite dich in Ruhe.',
-      WBWorld.vorhang => 'Ich zeige dir, wie Macht wirkt, damit du dich schützen kannst.',
-      WBWorld.ursprung => 'Ich verbinde altes Wissen mit dem, was die Wissenschaft heute weiß.',
+      WBWorld.vorhang =>
+        'Ich zeige dir, wie Macht wirkt, damit du dich schützen kannst.',
+      WBWorld.ursprung =>
+        'Ich verbinde altes Wissen mit dem, was die Wissenschaft heute weiß.',
       WBWorld.neutral => 'Frag mich, was dich beschäftigt.',
     };
   }
@@ -185,8 +188,7 @@ class _MentorBereichState extends State<MentorBereich> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text('Dein Begleiter',
-                        style: TextStyle(
-                            color: Colors.white60, fontSize: 14)),
+                        style: TextStyle(color: Colors.white60, fontSize: 14)),
                     Text(name,
                         style: const TextStyle(
                             color: Colors.white,

@@ -73,7 +73,10 @@ void main() {
           return _json({
             'nichts': false,
             'saetze': [
-              {'text': 'Eine alte Lehre.', 'quellen': [1]},
+              {
+                'text': 'Eine alte Lehre.',
+                'quellen': [1]
+              },
             ],
             'fundstellen': [_treffer],
             'beleg': {'stufe': 'berichtet', 'grund': 'Überliefert.'},
@@ -96,8 +99,8 @@ void main() {
       );
       expect(
         () => svc.suche('Hermetik'),
-        throwsA(isA<WissenFehler>().having(
-            (e) => e.text, 'text', 'Die KI ist gerade ausgelastet.')),
+        throwsA(isA<WissenFehler>()
+            .having((e) => e.text, 'text', 'Die KI ist gerade ausgelastet.')),
       );
     });
 
@@ -161,7 +164,9 @@ void main() {
         (tester) async {
       SharedPreferences.setMockInitialValues({});
       await tester.runAsync(() => Lernkarten.hinzufuegen(
-            const [Lernfrage('Was meint Wie oben, so unten?', 'Ähnlichkeit', 1)],
+            const [
+              Lernfrage('Was meint Wie oben, so unten?', 'Ähnlichkeit', 1)
+            ],
             titel: 'Hermetik',
             welt: 'vorhang',
             ort: const WissenOrt(art: 'vorhang_modul', code: 'V-07'),
@@ -180,8 +185,8 @@ void main() {
   group('Verlauf und Mentor', () {
     test('remembers the last page per world', () async {
       SharedPreferences.setMockInitialValues({});
-      await WissenVerlauf.merken(
-          'ursprung', 'Gateway', const WissenOrt(art: 'ursprung_modul', code: 'U-1'));
+      await WissenVerlauf.merken('ursprung', 'Gateway',
+          const WissenOrt(art: 'ursprung_modul', code: 'U-1'));
       final z = await WissenVerlauf.zuletzt('ursprung');
       expect(z!.titel, 'Gateway');
       expect(z.ort.code, 'U-1');
@@ -229,7 +234,8 @@ void main() {
         await tester.pumpWidget(MaterialApp(
           home: Scaffold(
             body: SingleChildScrollView(
-              child: MentorBereich(world: w, lage: const MentorLage(faellig: 1)),
+              child:
+                  MentorBereich(world: w, lage: const MentorLage(faellig: 1)),
             ),
           ),
         ));
@@ -256,8 +262,8 @@ void main() {
     ));
     await tester.enterText(find.byType(TextField), 'Gibt es Drachen?');
     await tester.tap(find.text('Fragen'));
-    await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester
+        .runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pumpAndSettle();
     expect(find.textContaining('Dazu steht in der Bibliothek nichts'),
         findsOneWidget);

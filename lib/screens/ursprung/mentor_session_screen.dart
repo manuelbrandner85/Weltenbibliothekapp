@@ -454,7 +454,8 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
             ? 'Er erinnert sich an eure Gespräche. Sie liegen nur auf diesem Handy.'
             : 'Er kennt die Seite „${k.titel}“. Eure Gespräche liegen nur auf diesem Handy.',
         textAlign: TextAlign.center,
-        style: const TextStyle(color: Colors.white54, fontSize: 13, height: 1.35),
+        style:
+            const TextStyle(color: Colors.white54, fontSize: 13, height: 1.35),
       ),
     );
   }

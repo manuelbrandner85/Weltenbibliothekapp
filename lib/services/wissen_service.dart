@@ -46,7 +46,8 @@ const _weltNamen = {
 
 /// World of a book of the library, by its category; the worker uses the
 /// same table (BUCH_WELT in workers/src/lib/wissen.js).
-String buchWelt(Object? category) => switch ('${category ?? ''}'.toLowerCase()) {
+String buchWelt(Object? category) =>
+    switch ('${category ?? ''}'.toLowerCase()) {
       'cia' || 'geschichte' || 'wissenschaft' => 'materie',
       'hermetik' || 'alchemie' || 'macht' || 'geheimbuende' => 'vorhang',
       'mystik' || 'spiritualitaet' || 'meditation' => 'energie',
@@ -225,7 +226,9 @@ class WissenBegriff {
         art: (j['art'] ?? 'begriff').toString(),
         beschreibung: (j['beschreibung'] ?? '').toString(),
         welten: [for (final w in (j['welten'] as List? ?? const [])) '$w'],
-        anzahl: (j['anzahl'] as num?)?.toInt() ?? (j['gewicht'] as num?)?.toInt() ?? 0,
+        anzahl: (j['anzahl'] as num?)?.toInt() ??
+            (j['gewicht'] as num?)?.toInt() ??
+            0,
       );
 
   String get artName => switch (art) {
@@ -323,7 +326,8 @@ class WissenService {
     }
   }
 
-  Future<Map<String, dynamic>> _post(String path, Map<String, dynamic> body) async {
+  Future<Map<String, dynamic>> _post(
+      String path, Map<String, dynamic> body) async {
     try {
       final res = await _client
           .post(
@@ -361,7 +365,8 @@ class WissenService {
     if (res.statusCode >= 200 && res.statusCode < 300) return body;
     final msg = body['error']?.toString();
     if (res.statusCode == 429) {
-      throw const WissenFehler('Gerade zu viele Anfragen. Bitte warte einen Moment.');
+      throw const WissenFehler(
+          'Gerade zu viele Anfragen. Bitte warte einen Moment.');
     }
     throw WissenFehler(msg == null || msg.isEmpty
         ? 'Die Bibliothek konnte das gerade nicht beantworten. Bitte noch einmal versuchen.'
@@ -387,7 +392,9 @@ class WissenService {
     final j = await _get('/api/wissen/begriff?name=${_q(name)}');
     final b = j['begriff'];
     return WissenBegriffDetails(
-      begriff: b is Map ? WissenBegriff.fromJson(Map<String, dynamic>.from(b)) : null,
+      begriff: b is Map
+          ? WissenBegriff.fromJson(Map<String, dynamic>.from(b))
+          : null,
       fundstellen: trefferListe(j['fundstellen']),
       verbunden: [
         for (final v in (j['verbunden'] as List? ?? const []))
@@ -397,7 +404,8 @@ class WissenService {
   }
 
   Future<List<WissenBegriff>> begriffeVon(String tabelle, String id) async {
-    final j = await _get('/api/wissen/begriffe?tabelle=${_q(tabelle)}&id=${_q(id)}');
+    final j =
+        await _get('/api/wissen/begriffe?tabelle=${_q(tabelle)}&id=${_q(id)}');
     return [
       for (final v in (j['begriffe'] as List? ?? const []))
         if (v is Map) WissenBegriff.fromJson(Map<String, dynamic>.from(v)),
@@ -436,8 +444,10 @@ class WissenService {
     );
   }
 
-  Future<WissenZusammenfassung> zusammenfassung(String titel, String text) async {
-    final j = await _post('/api/wissen/zusammenfassung', {'titel': titel, 'text': text});
+  Future<WissenZusammenfassung> zusammenfassung(
+      String titel, String text) async {
+    final j = await _post(
+        '/api/wissen/zusammenfassung', {'titel': titel, 'text': text});
     return WissenZusammenfassung(
       [
         for (final k in (j['kernaussagen'] as List? ?? const []))
@@ -452,11 +462,14 @@ class WissenService {
   }
 
   Future<List<Lernfrage>> lernfragen(String titel, String text) async {
-    final j = await _post('/api/wissen/lernfragen', {'titel': titel, 'text': text});
+    final j =
+        await _post('/api/wissen/lernfragen', {'titel': titel, 'text': text});
     return [
       for (final f in (j['fragen'] as List? ?? const []))
         if (f is Map)
-          Lernfrage((f['frage'] ?? '').toString(), (f['antwort'] ?? '').toString(),
+          Lernfrage(
+              (f['frage'] ?? '').toString(),
+              (f['antwort'] ?? '').toString(),
               (f['absatz'] as num?)?.toInt() ?? 1),
     ];
   }
@@ -623,7 +636,8 @@ class Lernkarten {
   /// Known: one level up and a longer pause. Not known: back to the start,
   /// tomorrow again.
   static Lernkarte bewertet(Lernkarte k, bool gewusst, DateTime jetzt) {
-    final stufe = gewusst ? (k.stufe + 1).clamp(0, abstaende.length - 1).toInt() : 0;
+    final stufe =
+        gewusst ? (k.stufe + 1).clamp(0, abstaende.length - 1).toInt() : 0;
     final tage = gewusst ? abstaende[stufe] : 1;
     final tag = DateTime(jetzt.year, jetzt.month, jetzt.day);
     return k.mit(stufe: stufe, faellig: tag.add(Duration(days: tage)));
@@ -645,14 +659,17 @@ class Lernkarten {
 
   static Future<void> _speichern(List<Lernkarte> karten) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_key, jsonEncode([for (final k in karten) k.toJson()]));
+    await prefs.setString(
+        _key, jsonEncode([for (final k in karten) k.toJson()]));
   }
 
   /// Due cards, oldest first; optionally of one world.
-  static Future<List<Lernkarte>> faellige({String? welt, DateTime? jetzt}) async {
+  static Future<List<Lernkarte>> faellige(
+      {String? welt, DateTime? jetzt}) async {
     final now = jetzt ?? DateTime.now();
     return (await alle())
-        .where((k) => !k.faellig.isAfter(now) && (welt == null || k.welt == welt))
+        .where(
+            (k) => !k.faellig.isAfter(now) && (welt == null || k.welt == welt))
         .toList()
       ..sort((a, b) => a.faellig.compareTo(b.faellig));
   }
@@ -692,12 +709,15 @@ class Lernkarten {
   static Future<void> bewerten(String id, bool gewusst) async {
     final jetzt = DateTime.now();
     await _speichern([
-      for (final k in await alle()) k.id == id ? bewertet(k, gewusst, jetzt) : k,
+      for (final k in await alle())
+        k.id == id ? bewertet(k, gewusst, jetzt) : k,
     ]);
   }
 
-  static Future<void> loeschen(String id) async =>
-      _speichern([for (final k in await alle()) if (k.id != id) k]);
+  static Future<void> loeschen(String id) async => _speichern([
+        for (final k in await alle())
+          if (k.id != id) k
+      ]);
 
   static Future<void> alleLoeschen() async {
     final prefs = await SharedPreferences.getInstance();

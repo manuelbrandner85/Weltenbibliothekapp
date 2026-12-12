@@ -101,7 +101,9 @@ class _WissenScreenState extends State<WissenScreen> {
     try {
       final suche = await _svc.suche(q);
       WissenAntwort? antwort;
-      if (fragen) antwort = await _svc.frage(q, welt: widget.welt.isEmpty ? null : widget.welt);
+      if (fragen)
+        antwort =
+            await _svc.frage(q, welt: widget.welt.isEmpty ? null : widget.welt);
       final l = await lokal;
       if (!mounted) return;
       setState(() {
