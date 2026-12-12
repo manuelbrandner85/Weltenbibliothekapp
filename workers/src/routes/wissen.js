@@ -36,7 +36,9 @@
 //             beleg: {stufe, grund} | null, aehnlichkeit }
 // AI routes (frage, erklaeren, zusammenfassung, lernfragen, beleg, POST bruecken)
 // are limited per IP address by WISSEN_LIMITER and fail closed without it.
-// Bodies are read up to MAX_BODY bytes.
+// Bodies are read up to MAX_BODY bytes. GET suche and GET begriff use the
+// more generous SUCHE_LIMITER; without it, or when it says no, they fall back
+// to keyword search without Workers AI instead of failing.
 //
 // ort.art: vorhang_modul | ursprung_modul | buch | artikel | thema | zeitleiste
 //          | symbol | web
@@ -74,6 +76,13 @@ async function body(request) {
     throw new ZuGross();
   }
   try { return JSON.parse(raw || '{}') || {}; } catch (_) { return {}; }
+}
+
+/** True when this request may use Workers AI for the meaning search. */
+async function sucheMitKi(request, env) {
+  if (!env.SUCHE_LIMITER) return false;
+  const key = rateLimitKey(request.headers.get('CF-Connecting-IP') || 'unknown');
+  try { return (await env.SUCHE_LIMITER.limit({ key })).success === true; } catch (_) { return false; }
 }
 
 /** Title and text for summary and questions: from the index when the client
@@ -244,8 +253,10 @@ export async function handleWissenRoutes(request, env, ctx, url, path, method) {
     if (path === '/api/wissen/suche' && method === 'GET') {
       const q = (p.get('q') || '').trim();
       if (q.length < 2) return errorResponse('Bitte mindestens zwei Zeichen eingeben.', 400, 'MISSING_PARAM');
-      const r = await suchen(env, q, { anzahl: zahl(p.get('n'), 8, 20), nurWelt: welt(p.get('welt')) });
-      return jsonResponse(r, 200, 600);
+      const ohneKi = !(await sucheMitKi(request, env));
+      const r = await suchen(env, q, { anzahl: zahl(p.get('n'), 8, 20), nurWelt: welt(p.get('welt')), ohneKi });
+      // Keyword fallbacks are not cached, so the meaning search returns soon.
+      return jsonResponse(r, 200, ohneKi ? 0 : 600);
     }
 
     if (path === '/api/wissen/frage' && method === 'POST') {
@@ -260,8 +271,9 @@ export async function handleWissenRoutes(request, env, ctx, url, path, method) {
       if (!name) return errorResponse('Welcher Begriff?', 400, 'MISSING_PARAM');
       const b = await begriffSuchen(env, name);
       if (!b) {
-        const s = await suchen(env, name, { anzahl: 6 }).catch(() => ({ treffer: [] }));
-        return jsonResponse({ begriff: null, fundstellen: s.treffer, verbunden: [] }, 200, 600);
+        const ohneKi = !(await sucheMitKi(request, env));
+        const s = await suchen(env, name, { anzahl: 6, ohneKi }).catch(() => ({ treffer: [] }));
+        return jsonResponse({ begriff: null, fundstellen: s.treffer, verbunden: [] }, 200, ohneKi ? 0 : 600);
       }
       return jsonResponse({ begriff: b, ...(await begriffDetails(env, b)) }, 200, 600);
     }

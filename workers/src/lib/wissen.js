@@ -286,10 +286,12 @@ export function treffer(r) {
  * Meaning search. Falls back to a plain word search when embeddings are
  * not available, then the result says art: 'stichwort'.
  */
-export async function suchen(env, frage, { anzahl = 8, nurWelt = null, schwelle = WISSEN_SCHWELLE } = {}) {
+/// [ohneKi]: keyword search only, without Workers AI (used when the search
+/// limiter is missing or says no, so the search stays usable).
+export async function suchen(env, frage, { anzahl = 8, nurWelt = null, schwelle = WISSEN_SCHWELLE, ohneKi = false } = {}) {
   const q = String(frage || '').trim().slice(0, 500);
   if (!q) return { art: 'leer', treffer: [] };
-  const emb = await einbetten(env, [q]);
+  const emb = ohneKi ? null : await einbetten(env, [q]);
   if (emb) {
     const rows = await rpc(env, 'wissen_suche', {
       frage_embedding: vec(emb[0]), anzahl, nur_welt: nurWelt,

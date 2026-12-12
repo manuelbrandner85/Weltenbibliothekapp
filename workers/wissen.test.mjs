@@ -282,3 +282,47 @@ test('summary of free client text is answered but never cached', async () => {
     delete globalThis.caches;
   }
 });
+
+function zaehlendeKi() {
+  const ai = fakeAi({});
+  const inner = ai.run;
+  ai.einbettungen = 0;
+  ai.run = async (model, input) => {
+    if (model === '@cf/baai/bge-m3') ai.einbettungen++;
+    return inner(model, input);
+  };
+  return ai;
+}
+
+test('search without or above the search limiter falls back to keywords without AI', async () => {
+  const treffer = [{ id: 4, welt: 'vorhang', titel: 'Hermetik', ort: { art: 'vorhang_modul', code: 'V-07' }, text: 'Hermetik lehrt Entsprechung.' }];
+  for (const extra of [{}, { SUCHE_LIMITER: limiter(false) }, { SUCHE_LIMITER: { limit: async () => { throw new Error('down'); } } }]) {
+    const calls = fakeNet([['wissen_quellen?select=id,welt', treffer]]);
+    const ai = zaehlendeKi();
+    const res = await call('/api/wissen/suche?q=Hermetik%20heute', undefined, 'GET', env(ai, extra));
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.equal(data.art, 'stichwort');
+    assert.equal(data.treffer[0].titel, 'Hermetik');
+    assert.equal(ai.einbettungen, 0);
+    assert.ok(!calls.some((c) => c.url.includes('rpc/wissen_suche')));
+  }
+});
+
+test('search within the limit uses the meaning search', async () => {
+  fakeNet([['rpc/wissen_suche', [{ id: 4, welt: 'vorhang', titel: 'Hermetik', ort: {}, text: 'x', aehnlichkeit: 0.8 }]]]);
+  const ai = zaehlendeKi();
+  const res = await call('/api/wissen/suche?q=Hermetik', undefined, 'GET', env(ai, { SUCHE_LIMITER: limiter() }));
+  const data = await res.json();
+  assert.equal(data.art, 'bedeutung');
+  assert.equal(ai.einbettungen, 1);
+});
+
+test('unknown term without the search limiter uses keywords, not AI', async () => {
+  fakeNet([['wissen_begriffe?select', []]]);
+  const ai = zaehlendeKi();
+  const res = await call('/api/wissen/begriff?name=Smaragdtafel', undefined, 'GET', env(ai, { SUCHE_LIMITER: limiter(false) }));
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).begriff, null);
+  assert.equal(ai.einbettungen, 0);
+});
