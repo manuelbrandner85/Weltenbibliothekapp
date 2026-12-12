@@ -319,6 +319,7 @@ class LivePerson {
     required this.joinedAtMs,
     this.handUp = false,
     this.handAtMs,
+    this.guestLike = false,
   });
 
   final String identity;
@@ -328,6 +329,9 @@ class LivePerson {
 
   /// When the hand went up, as the person's phone says.
   final int? handAtMs;
+
+  /// Joined as guest or anonymous account (marked by the server's token).
+  final bool guestLike;
 }
 
 /// Who leads the room: the longest present signed-in person. The worker uses the
@@ -336,8 +340,10 @@ class LivePerson {
 String? liveLeader(Iterable<LivePerson> people) {
   LivePerson? best;
   for (final p in people) {
-    // Guests never lead (same as the worker).
-    if (p.identity.isEmpty || p.identity.startsWith('guest-')) continue;
+    // Guests and anonymous accounts never lead (same as the worker).
+    if (p.identity.isEmpty || p.identity.startsWith('guest-') || p.guestLike) {
+      continue;
+    }
     if (best == null ||
         p.joinedAtMs ~/ 1000 < best.joinedAtMs ~/ 1000 ||
         (p.joinedAtMs ~/ 1000 == best.joinedAtMs ~/ 1000 &&

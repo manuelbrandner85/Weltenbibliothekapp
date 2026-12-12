@@ -128,13 +128,14 @@ export async function verifyWebhook(authHeader, bodyText, secret, nowSec = Math.
   return btoa(bin) === claims.sha256;
 }
 
-/// The leader: whoever signed in has been in the room the longest. Guests
-/// and hidden helpers (recorder) never lead. Same rule as liveLeader() in
+/// The leader: whoever signed in has been in the room the longest. Guests,
+/// anonymous accounts ([untrusted], from the worker's join records) and
+/// hidden helpers (recorder) never lead. Same rule as liveLeader() in
 /// the app.
-export function pickLeader(participants) {
+export function pickLeader(participants, untrusted = new Set()) {
   const list = (Array.isArray(participants) ? participants : [])
     .filter((p) => p && typeof p.identity === 'string' && p.identity
-      && !isGuestIdentity(p.identity)
+      && !isGuestIdentity(p.identity) && !untrusted.has(p.identity)
       && !p.permission?.hidden && !p.permission?.recorder);
   if (list.length === 0) return null;
   list.sort((a, b) => joinedSeconds(a) - joinedSeconds(b)
