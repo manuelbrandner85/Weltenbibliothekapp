@@ -41,7 +41,8 @@ class VideoKapitelScreen extends StatefulWidget {
 }
 
 class _VideoKapitelScreenState extends State<VideoKapitelScreen> {
-  late final RechercheTiefService _service = widget.service ?? RechercheTiefService();
+  late final RechercheTiefService _service =
+      widget.service ?? RechercheTiefService();
   final _transcript = TextEditingController();
   RtVideo? _result;
   bool _busy = false;
@@ -55,7 +56,8 @@ class _VideoKapitelScreenState extends State<VideoKapitelScreen> {
   void initState() {
     super.initState();
     _result = widget.initial;
-    if (_result == null) WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+    if (_result == null)
+      WidgetsBinding.instance.addPostFrameCallback((_) => _load());
   }
 
   @override
@@ -112,12 +114,16 @@ class _VideoKapitelScreenState extends State<VideoKapitelScreen> {
           )
         else
           PlainText(widget.video.title,
-              style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w600)),
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w600)),
         const SizedBox(height: 14),
         if (_busy) ...[
           const LinearProgressIndicator(),
           const SizedBox(height: 8),
-          const Text('Untertitel und Beschreibung werden gelesen …', style: rtGrey),
+          const Text('Untertitel und Beschreibung werden gelesen …',
+              style: rtGrey),
         ],
         if (_message != null) ...[
           const SizedBox(height: 8),
@@ -125,10 +131,14 @@ class _VideoKapitelScreenState extends State<VideoKapitelScreen> {
         ],
         if (r != null) ..._resultView(r),
         const RtHeading(Icons.description, 'Transkript einfügen',
-            sub: 'In der YouTube-App: Beschreibung öffnen, „Transkript anzeigen“, '
+            sub:
+                'In der YouTube-App: Beschreibung öffnen, „Transkript anzeigen“, '
                 'alles markieren und hier einfügen. Die Zeitmarken bleiben dabei erhalten.'),
         if (!_showPaste)
-          RtLoadButton(label: 'Transkript einfügen', busy: false, onPressed: () => setState(() => _showPaste = true))
+          RtLoadButton(
+              label: 'Transkript einfügen',
+              busy: false,
+              onPressed: () => setState(() => _showPaste = true))
         else ...[
           TextField(
             controller: _transcript,
@@ -156,13 +166,16 @@ class _VideoKapitelScreenState extends State<VideoKapitelScreen> {
 
   List<Widget> _resultView(RtVideo r) => [
         if (r.fromLabel.isNotEmpty)
-          Text('Kapitel ${r.fromLabel}.', style: const TextStyle(color: Colors.white54, fontSize: 13)),
+          Text('Kapitel ${r.fromLabel}.',
+              style: const TextStyle(color: Colors.white54, fontSize: 13)),
         if (r.note.isNotEmpty) ...[
           const SizedBox(height: 6),
           Text(r.note, style: rtGrey),
         ],
         RtHeading(Icons.timeline, 'Kapitel',
-            sub: r.chapters.isEmpty ? 'Keine Kapitel gefunden.' : 'Tippe auf eine Zeit, um dorthin zu springen.'),
+            sub: r.chapters.isEmpty
+                ? 'Keine Kapitel gefunden.'
+                : 'Tippe auf eine Zeit, um dorthin zu springen.'),
         for (final c in r.chapters)
           RtCardBox(
             child: Column(
@@ -185,7 +198,10 @@ class _VideoKapitelScreenState extends State<VideoKapitelScreen> {
                         const SizedBox(width: 10),
                         Expanded(
                           child: PlainText(c.title,
-                              style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w600)),
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w600)),
                         ),
                       ],
                     ),
@@ -201,7 +217,8 @@ class _VideoKapitelScreenState extends State<VideoKapitelScreen> {
           ),
         if (r.claims.isNotEmpty) ...[
           const RtHeading(Icons.fact_check, 'Behauptungen im Video',
-              sub: 'Tatsachen, die im Video genannt werden. Prüf sie mit „Stimmt das?“.'),
+              sub:
+                  'Tatsachen, die im Video genannt werden. Prüf sie mit „Stimmt das?“.'),
           for (var i = 0; i < r.claims.length; i++) _claimCard(i, r.claims[i]),
         ],
       ];
@@ -223,7 +240,8 @@ class _VideoKapitelScreenState extends State<VideoKapitelScreen> {
             PlainText(c.claim, style: rtBody),
             const SizedBox(height: 4),
             PlainText('Im Video: „${c.quote}“',
-                style: const TextStyle(color: Colors.white54, fontSize: 13, height: 1.4)),
+                style: const TextStyle(
+                    color: Colors.white54, fontSize: 13, height: 1.4)),
             if (_checking.contains(i))
               Padding(
                 padding: const EdgeInsets.only(top: 8),

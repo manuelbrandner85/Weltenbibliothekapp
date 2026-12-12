@@ -26,7 +26,8 @@ RtInitial _initial({List<RtConflict>? conflicts}) {
     conflicts: conflicts,
     counter: RtCounter.fromJson(f['counter'] as Map<String, dynamic>),
     leads: [
-      for (final l in f['leads'] as List) RtLead.fromJson(l as Map<String, dynamic>),
+      for (final l in f['leads'] as List)
+        RtLead.fromJson(l as Map<String, dynamic>),
     ],
     chain: RtChain.fromJson(f['chain'] as Map<String, dynamic>),
   );
@@ -45,23 +46,33 @@ class _Store implements RechercheAboStore {
   Future<List<RtWatch>> watches() async => [...list];
 
   @override
-  Future<void> addWatch(String topic, {required bool person}) async => list.add(RtWatch(
-      id: '${list.length + 1}', topic: topic, person: person, since: DateTime(2026, 12, 12), lastHit: null));
+  Future<void> addWatch(String topic, {required bool person}) async =>
+      list.add(RtWatch(
+          id: '${list.length + 1}',
+          topic: topic,
+          person: person,
+          since: DateTime(2026, 12, 12),
+          lastHit: null));
 
   @override
-  Future<void> removeWatch(String id) async => list.removeWhere((w) => w.id == id);
+  Future<void> removeWatch(String id) async =>
+      list.removeWhere((w) => w.id == id);
 
   @override
   Future<RtInterests> interests() async => saved;
 
   @override
   Future<void> setInterests(bool optedIn, List<String> topics) async =>
-      saved = optedIn ? RtInterests(true, rtCleanTopics(topics)) : const RtInterests(false, []);
+      saved = optedIn
+          ? RtInterests(true, rtCleanTopics(topics))
+          : const RtInterests(false, []);
 
   @override
   Future<List<RtPartner>> partners() async {
     partnerCalls++;
-    return const [RtPartner('mira', ['mindestlohn'])];
+    return const [
+      RtPartner('mira', ['mindestlohn'])
+    ];
   }
 }
 
@@ -75,12 +86,18 @@ Future<void> _pump(WidgetTester tester, Widget w) async {
 }
 
 void main() {
-  test('the fixture is a real answer: primary sources first, each with a link', () {
+  test('the fixture is a real answer: primary sources first, each with a link',
+      () {
     final ev = _initial().evidence;
     expect(ev.items, isNotEmpty);
     expect(ev.items.first.strength, RtStrength.belegt);
-    final firstReport = ev.items.indexWhere((i) => i.strength != RtStrength.belegt);
-    expect(ev.items.skip(firstReport).every((i) => i.strength != RtStrength.belegt), isTrue);
+    final firstReport =
+        ev.items.indexWhere((i) => i.strength != RtStrength.belegt);
+    expect(
+        ev.items
+            .skip(firstReport)
+            .every((i) => i.strength != RtStrength.belegt),
+        isTrue);
     for (final i in ev.items) {
       expect(i.url, startsWith('http'));
       expect(i.source, isNotEmpty);
@@ -117,8 +134,20 @@ void main() {
                       'kind': 'zahl',
                       'about': 'euro',
                       'method': 'ki-geprueft',
-                      'a': {'quote': 'A', 'source': 'S1', 'url': 'https://a', 'figure': '12 Euro', 'strength': 'belegt'},
-                      'b': {'quote': 'B', 'source': 'S2', 'url': 'https://b', 'figure': '13 Euro', 'strength': 'berichtet'},
+                      'a': {
+                        'quote': 'A',
+                        'source': 'S1',
+                        'url': 'https://a',
+                        'figure': '12 Euro',
+                        'strength': 'belegt'
+                      },
+                      'b': {
+                        'quote': 'B',
+                        'source': 'S2',
+                        'url': 'https://b',
+                        'figure': '13 Euro',
+                        'strength': 'berichtet'
+                      },
                     }
                   ]
                 }),
@@ -128,7 +157,12 @@ void main() {
             return http.Response.bytes(utf8.encode(tiefDiffJson), 200);
           case '/api/recherche-tief/geldgeber':
             return http.Response(
-                jsonEncode({'topic': 'x', 'unavailable': true, 'error': 'Wikidata antwortet gerade nicht.'}), 200);
+                jsonEncode({
+                  'topic': 'x',
+                  'unavailable': true,
+                  'error': 'Wikidata antwortet gerade nicht.'
+                }),
+                200);
         }
         return http.Response('{}', 404);
       }),
@@ -138,24 +172,35 @@ void main() {
     final c = await svc.widersprueche('Mindestlohn');
     expect(c.single.checkedByMachine, isTrue);
     expect(c.single.b.strength, RtStrength.berichtet);
-    final d = await svc.vergleich('de.wikipedia.org/wiki/Mindestlohn', '20250426124009', 'live');
+    final d = await svc.vergleich(
+        'de.wikipedia.org/wiki/Mindestlohn', '20250426124009', 'live');
     expect(d.count('geaendert'), 12);
     expect(d.ops.length, lessThan(60));
     expect(d.same, greaterThan(100));
-    await expectLater(svc.geldgeber('x'),
-        throwsA(isA<RtNetError>().having((e) => e.message, 'message', 'Wikidata antwortet gerade nicht.')));
+    await expectLater(
+        svc.geldgeber('x'),
+        throwsA(isA<RtNetError>().having(
+            (e) => e.message, 'message', 'Wikidata antwortet gerade nicht.')));
     expect(seen.first, 'GET /api/recherche-tief/belege');
   });
 
   test('errors reach the reader in plain words', () async {
     final svc = RechercheTiefService(
         client: MockClient((_) async => http.Response(
-            jsonEncode({'error': 'Bitte ein Thema mit mindestens drei Zeichen eingeben.'}), 400)));
-    await expectLater(svc.belege('ab'),
-        throwsA(isA<RtNetError>().having((e) => e.message, 'message', contains('drei Zeichen'))));
-    final offline = RechercheTiefService(client: MockClient((_) async => throw Exception('offline')));
-    await expectLater(offline.belege('Mindestlohn'),
-        throwsA(isA<RtNetError>().having((e) => e.message, 'message', contains('Internet'))));
+            jsonEncode({
+              'error': 'Bitte ein Thema mit mindestens drei Zeichen eingeben.'
+            }),
+            400)));
+    await expectLater(
+        svc.belege('ab'),
+        throwsA(isA<RtNetError>()
+            .having((e) => e.message, 'message', contains('drei Zeichen'))));
+    final offline = RechercheTiefService(
+        client: MockClient((_) async => throw Exception('offline')));
+    await expectLater(
+        offline.belege('Mindestlohn'),
+        throwsA(isA<RtNetError>()
+            .having((e) => e.message, 'message', contains('Internet'))));
   });
 
   test('the file has all five parts and every source with its strength', () {
@@ -182,23 +227,30 @@ void main() {
   test('the PDF font gets only signs it can draw', () async {
     expect(rtPdfSafe('„Höhe“ – 13,90 € … ✓'), '"Höhe" - 13,90 EUR ... ?');
     final bytes = await rtAktePdf(RtAkte(
-        topic: 'Mindestlohn', created: DateTime(2026, 12, 12), evidence: _initial().evidence));
+        topic: 'Mindestlohn',
+        created: DateTime(2026, 12, 12),
+        evidence: _initial().evidence));
     expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
   });
 
   test('topics for matching are cleaned', () {
-    expect(rtCleanTopics([' Mindestlohn ', 'mindestlohn', 'ab', 'Rente']), ['Mindestlohn', 'Rente']);
+    expect(rtCleanTopics([' Mindestlohn ', 'mindestlohn', 'ab', 'Rente']),
+        ['Mindestlohn', 'Rente']);
     expect(rtCleanTopics([for (var i = 0; i < 15; i++) 'Thema $i']).length, 10);
   });
 
-  testWidgets('original sources come first, then reports, then the deeper parts', (tester) async {
-    await _pump(tester, TieferGrabenScreen(initial: _initial(), store: _Store()));
+  testWidgets(
+      'original sources come first, then reports, then the deeper parts',
+      (tester) async {
+    await _pump(
+        tester, TieferGrabenScreen(initial: _initial(), store: _Store()));
     expect(find.text('Originalquellen'), findsOneWidget);
     final primaryY = tester.getTopLeft(find.text('Originalquellen')).dy;
     final reportsY = tester.getTopLeft(find.text('Berichte darüber')).dy;
     expect(primaryY, lessThan(reportsY));
     expect(find.text('Widersprüche suchen'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Ebene 3'), 400, scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(find.text('Ebene 3'), 400,
+        scrollable: find.byType(Scrollable).first);
     expect(find.text('Ebene 3'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -207,11 +259,27 @@ void main() {
     final conflict = RtConflict.fromJson({
       'kind': 'zahl',
       'about': 'Opfer',
-      'a': {'quote': 'starben 3.000 Menschen', 'source': 'Quelle A', 'url': 'https://a', 'figure': '3.000 Menschen', 'strength': 'berichtet'},
-      'b': {'quote': 'forderte 4.500 Menschen', 'source': 'Quelle B', 'url': 'https://b', 'figure': '4.500 Menschen', 'strength': 'belegt'},
+      'a': {
+        'quote': 'starben 3.000 Menschen',
+        'source': 'Quelle A',
+        'url': 'https://a',
+        'figure': '3.000 Menschen',
+        'strength': 'berichtet'
+      },
+      'b': {
+        'quote': 'forderte 4.500 Menschen',
+        'source': 'Quelle B',
+        'url': 'https://b',
+        'figure': '4.500 Menschen',
+        'strength': 'belegt'
+      },
     });
-    await _pump(tester, TieferGrabenScreen(initial: _initial(conflicts: [conflict]), store: _Store()));
-    await tester.scrollUntilVisible(find.text('3.000 Menschen'), 400, scrollable: find.byType(Scrollable).first);
+    await _pump(
+        tester,
+        TieferGrabenScreen(
+            initial: _initial(conflicts: [conflict]), store: _Store()));
+    await tester.scrollUntilVisible(find.text('3.000 Menschen'), 400,
+        scrollable: find.byType(Scrollable).first);
     final a = tester.getTopLeft(find.text('3.000 Menschen'));
     final b = tester.getTopLeft(find.text('4.500 Menschen'));
     expect(a.dy, b.dy);
@@ -220,7 +288,8 @@ void main() {
     expect(find.text('Quelle B'), findsOneWidget);
   });
 
-  testWidgets('watching can be switched on and is listed and deleted', (tester) async {
+  testWidgets('watching can be switched on and is listed and deleted',
+      (tester) async {
     final store = _Store();
     await _pump(tester, BeobachtenScreen(store: store, initial: const []));
     expect(find.text('Du beobachtest noch nichts.'), findsOneWidget);
@@ -235,9 +304,15 @@ void main() {
     expect(store.list, isEmpty);
   });
 
-  testWidgets('matching is off until switched on, switching off deletes the topics', (tester) async {
+  testWidgets(
+      'matching is off until switched on, switching off deletes the topics',
+      (tester) async {
     final store = _Store();
-    await _pump(tester, PartnerScreen(store: store, initialInterests: const RtInterests(false, ['Mindestlohn'])));
+    await _pump(
+        tester,
+        PartnerScreen(
+            store: store,
+            initialInterests: const RtInterests(false, ['Mindestlohn'])));
     expect(find.text('Passende Mitglieder'), findsNothing);
     await tester.tap(find.text('Ich möchte gefunden werden'));
     await tester.pump(const Duration(milliseconds: 300));
@@ -258,28 +333,46 @@ void main() {
             RtVersion('20261204083642', DateTime(2026, 12, 4)),
             RtVersion('20250426124009', DateTime(2025, 4, 26)),
           ],
-          initial: RtDiff.fromJson(jsonDecode(tiefDiffJson) as Map<String, dynamic>),
+          initial:
+              RtDiff.fromJson(jsonDecode(tiefDiffJson) as Map<String, dynamic>),
         ));
     expect(find.textContaining('12 umformuliert'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Umformuliert').first, 400, scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(find.text('Umformuliert').first, 400,
+        scrollable: find.byType(Scrollable).first);
     expect(find.text('Vorher'), findsWidgets);
   });
 
-  testWidgets('video chapters and claims show without a player', (tester) async {
+  testWidgets('video chapters and claims show without a player',
+      (tester) async {
     await _pump(
         tester,
         VideoKapitelScreen(
           player: false,
           video: const YoutubeVideo(
-              videoId: 'abcdefghijk', title: 'Brücke', channel: '', thumbnail: '', published: '', description: ''),
+              videoId: 'abcdefghijk',
+              title: 'Brücke',
+              channel: '',
+              thumbnail: '',
+              published: '',
+              description: ''),
           initial: RtVideo.fromJson({
             'from': 'eingefuegt',
             'chapters': [
-              {'start': 0, 'clock': '0:00', 'title': 'Anfang', 'points': ['Begrüßung']},
+              {
+                'start': 0,
+                'clock': '0:00',
+                'title': 'Anfang',
+                'points': ['Begrüßung']
+              },
               {'start': 30, 'clock': '0:30', 'title': 'Bau', 'points': []},
             ],
             'claims': [
-              {'start': 30, 'clock': '0:30', 'quote': 'Die Brücke wurde 1912 gebaut', 'claim': 'Die Brücke wurde 1912 gebaut.'},
+              {
+                'start': 30,
+                'clock': '0:30',
+                'quote': 'Die Brücke wurde 1912 gebaut',
+                'claim': 'Die Brücke wurde 1912 gebaut.'
+              },
             ],
           }),
         ));

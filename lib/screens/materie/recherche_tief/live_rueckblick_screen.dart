@@ -28,7 +28,8 @@ Future<RtLiveSession?> rtRecentLive(String world) async {
       .from('live_schedules')
       .select('topic,starts_at')
       .eq('world', world)
-      .gte('starts_at', now.subtract(const Duration(hours: 6)).toIso8601String())
+      .gte(
+          'starts_at', now.subtract(const Duration(hours: 6)).toIso8601String())
       .lte('starts_at', now.toIso8601String())
       .order('starts_at', ascending: false)
       .limit(1);
@@ -59,7 +60,8 @@ Future<List<RtChatLine>> rtLiveChat(String world, DateTime since) async {
 
 /// Link under the live overview; hidden when no live ran recently.
 class LiveRueckblickLink extends StatefulWidget {
-  const LiveRueckblickLink({super.key, required this.world, required this.accent});
+  const LiveRueckblickLink(
+      {super.key, required this.world, required this.accent});
 
   final String world;
   final Color accent;
@@ -94,7 +96,8 @@ class _LiveRueckblickLinkState extends State<LiveRueckblickLink> {
           onTap: () => Navigator.push<void>(
             context,
             MaterialPageRoute(
-              builder: (_) => LiveRueckblickScreen(world: widget.world, session: l),
+              builder: (_) =>
+                  LiveRueckblickScreen(world: widget.world, session: l),
             ),
           ),
         ),
@@ -122,7 +125,8 @@ class LiveRueckblickScreen extends StatefulWidget {
 }
 
 class _LiveRueckblickScreenState extends State<LiveRueckblickScreen> {
-  late final RechercheTiefService _service = widget.service ?? RechercheTiefService();
+  late final RechercheTiefService _service =
+      widget.service ?? RechercheTiefService();
   RtLive? _result;
   String? _message;
 
@@ -131,7 +135,8 @@ class _LiveRueckblickScreenState extends State<LiveRueckblickScreen> {
     super.initState();
     _result = widget.initial;
     // After the first frame: _load calls setState right away.
-    if (_result == null) WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+    if (_result == null)
+      WidgetsBinding.instance.addPostFrameCallback((_) => _load());
   }
 
   Future<void> _load() async {
@@ -139,17 +144,19 @@ class _LiveRueckblickScreenState extends State<LiveRueckblickScreen> {
     setState(() => _message = null);
     try {
       final lines = await rtLiveChat(widget.world, widget.session.start);
-      final r = await _service.liveRueckblick(widget.world, widget.session.topic, lines);
+      final r = await _service.liveRueckblick(
+          widget.world, widget.session.topic, lines);
       if (mounted) setState(() => _result = r);
     } on RtNetError catch (e) {
       if (mounted) setState(() => _message = e.message);
     } catch (_) {
-      if (mounted) setState(() => _message = 'Der Chat ließ sich gerade nicht lesen.');
+      if (mounted)
+        setState(() => _message = 'Der Chat ließ sich gerade nicht lesen.');
     }
   }
 
-  WBWorld get _w => WBWorld.values.firstWhere((w) => w.name == widget.world,
-      orElse: () => WBWorld.materie);
+  WBWorld get _w => WBWorld.values
+      .firstWhere((w) => w.name == widget.world, orElse: () => WBWorld.materie);
 
   @override
   Widget build(BuildContext context) {
@@ -161,7 +168,10 @@ class _LiveRueckblickScreenState extends State<LiveRueckblickScreen> {
       onRefresh: _load,
       children: [
         PlainText(s.topic,
-            style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600)),
+            style: const TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.w600)),
         Text(
           'Live ab ${s.start.hour}:${s.start.minute.toString().padLeft(2, '0')} Uhr. '
           'Nur aus dem Welt-Chat und geteilten Links, ohne Tonaufnahme.',
@@ -203,8 +213,11 @@ class _LiveRueckblickScreenState extends State<LiveRueckblickScreen> {
               ),
           ],
           RtHeading(Icons.link, 'Geteilte Quellen',
-              sub: r.sources.isEmpty ? 'Im Chat wurden keine Links geteilt.' : ''),
-          for (final src in r.sources) RtSourceLine(src.host, src.url, extra: 'geteilt von ${src.by}'),
+              sub: r.sources.isEmpty
+                  ? 'Im Chat wurden keine Links geteilt.'
+                  : ''),
+          for (final src in r.sources)
+            RtSourceLine(src.host, src.url, extra: 'geteilt von ${src.by}'),
         ],
       ],
     );

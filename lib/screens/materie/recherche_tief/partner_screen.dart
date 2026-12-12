@@ -10,7 +10,8 @@ import '../../../widgets/wb/wb_world_home.dart';
 import 'rt_staerke.dart';
 
 class PartnerScreen extends StatefulWidget {
-  const PartnerScreen({super.key, this.store, this.initialInterests, this.initialPartners});
+  const PartnerScreen(
+      {super.key, this.store, this.initialInterests, this.initialPartners});
 
   final RechercheAboStore? store;
   final RtInterests? initialInterests;
@@ -21,7 +22,8 @@ class PartnerScreen extends StatefulWidget {
 }
 
 class _PartnerScreenState extends State<PartnerScreen> {
-  late final RechercheAboStore _store = widget.store ?? RechercheAboService.instance;
+  late final RechercheAboStore _store =
+      widget.store ?? RechercheAboService.instance;
   final _input = TextEditingController();
   bool _optedIn = false;
   List<String> _topics = [];
@@ -65,7 +67,8 @@ class _PartnerScreenState extends State<PartnerScreen> {
       var topics = i.topics;
       // Suggest the watched topics the first time.
       if (!i.optedIn && topics.isEmpty) {
-        topics = rtCleanTopics((await _store.watches()).map((w) => w.topic).toList());
+        topics = rtCleanTopics(
+            (await _store.watches()).map((w) => w.topic).toList());
       }
       final p = i.optedIn ? await _store.partners() : null;
       if (!mounted) return;
@@ -114,7 +117,8 @@ class _PartnerScreenState extends State<PartnerScreen> {
     final t = _input.text.trim();
     final next = rtCleanTopics([..._topics, t]);
     if (next.length == _topics.length) {
-      setState(() => _message = 'Ein Thema braucht 3 bis 60 Zeichen, höchstens zehn Themen.');
+      setState(() => _message =
+          'Ein Thema braucht 3 bis 60 Zeichen, höchstens zehn Themen.');
       return;
     }
     _input.clear();
@@ -153,7 +157,9 @@ class _PartnerScreenState extends State<PartnerScreen> {
               onChanged: _busy || !_store.signedIn ? null : _save,
               title: const Text('Ich möchte gefunden werden',
                   style: TextStyle(color: Colors.white, fontSize: 15)),
-              subtitle: Text(_optedIn ? 'An' : 'Aus. Ausschalten löscht deine Themen.', style: rtGrey),
+              subtitle: Text(
+                  _optedIn ? 'An' : 'Aus. Ausschalten löscht deine Themen.',
+                  style: rtGrey),
             ),
           ),
           const RtHeading(Icons.source, 'Meine Themen', sub: 'Höchstens zehn.'),
@@ -214,8 +220,11 @@ class _PartnerScreenState extends State<PartnerScreen> {
                           children: [
                             PlainText(p.name,
                                 style: const TextStyle(
-                                    color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600)),
-                            PlainText('Gemeinsam: ${p.shared.join(', ')}', style: rtGrey),
+                                    color: Colors.white,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600)),
+                            PlainText('Gemeinsam: ${p.shared.join(', ')}',
+                                style: rtGrey),
                           ],
                         ),
                       ),

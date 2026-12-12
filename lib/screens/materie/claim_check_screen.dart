@@ -203,8 +203,8 @@ class _OriginalSourcesViewState extends State<OriginalSourcesView> {
                     PlainText('${i.kindLabel}: ${i.title}',
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            color: Colors.white, fontSize: 14)),
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 14)),
                     if (i.excerpt.isNotEmpty)
                       PlainText(i.excerpt,
                           maxLines: 3,

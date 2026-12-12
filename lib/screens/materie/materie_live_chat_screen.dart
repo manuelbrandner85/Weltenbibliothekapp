@@ -1348,7 +1348,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
               leading: const Icon(Icons.fact_check, color: Colors.red),
               title: const Text('Quellenlage anhängen',
                   style: TextStyle(color: Colors.white)),
-              subtitle: const Text('Prüft die Aussage mit Faktenchecks und Originalquellen',
+              subtitle: const Text(
+                  'Prüft die Aussage mit Faktenchecks und Originalquellen',
                   style: TextStyle(color: Colors.white54)),
               onTap: () {
                 Navigator.pop(context);

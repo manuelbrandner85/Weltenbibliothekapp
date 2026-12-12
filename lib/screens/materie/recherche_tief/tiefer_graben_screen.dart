@@ -91,7 +91,8 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
     if (i == null && _topic.length >= 3) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _dig());
     }
-    if (i == null) WidgetsBinding.instance.addPostFrameCallback((_) => _loadWatch());
+    if (i == null)
+      WidgetsBinding.instance.addPostFrameCallback((_) => _loadWatch());
   }
 
   @override
@@ -109,7 +110,9 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
       final all = await _store.watches();
       if (!mounted) return;
       setState(() {
-        _watch = all.where((w) => w.topic.toLowerCase() == _topic.toLowerCase()).firstOrNull;
+        _watch = all
+            .where((w) => w.topic.toLowerCase() == _topic.toLowerCase())
+            .firstOrNull;
         _person = _watch?.person ?? _person;
         _watchKnown = true;
       });
@@ -129,7 +132,8 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
       if (mounted) setState(() => _errors[part] = e.message);
     } catch (_) {
       if (mounted) {
-        setState(() => _errors[part] = 'Das ging gerade nicht. Bitte versuch es noch einmal.');
+        setState(() => _errors[part] =
+            'Das ging gerade nicht. Bitte versuch es noch einmal.');
       }
     } finally {
       if (mounted) setState(() => _busy.remove(part));
@@ -140,7 +144,8 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
     final q = _input.text.trim();
     FocusScope.of(context).unfocus();
     if (q.length < 3) {
-      setState(() => _errors['belege'] = 'Bitte gib ein Thema mit mindestens drei Zeichen ein.');
+      setState(() => _errors['belege'] =
+          'Bitte gib ein Thema mit mindestens drei Zeichen ein.');
       return;
     }
     final changed = q.toLowerCase() != _topic.toLowerCase();
@@ -164,7 +169,8 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
 
   Future<void> _toggleWatch(bool on) async {
     if (!_store.signedIn) {
-      setState(() => _errors['watch'] = 'Zum Beobachten musst du angemeldet sein.');
+      setState(
+          () => _errors['watch'] = 'Zum Beobachten musst du angemeldet sein.');
       return;
     }
     await _run('watch', () async {
@@ -175,8 +181,9 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
       }
       final all = await _store.watches();
       if (!mounted) return;
-      setState(() => _watch =
-          all.where((w) => w.topic.toLowerCase() == _topic.toLowerCase()).firstOrNull);
+      setState(() => _watch = all
+          .where((w) => w.topic.toLowerCase() == _topic.toLowerCase())
+          .firstOrNull);
     });
   }
 
@@ -207,7 +214,8 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
           decoration: InputDecoration(
             hintText: 'Thema, Person oder Behauptung',
             hintStyle: const TextStyle(color: Colors.white38),
-            prefixIcon: const Icon(Icons.travel_explore, color: Colors.white54, size: 18),
+            prefixIcon: const Icon(Icons.travel_explore,
+                color: Colors.white54, size: 18),
             filled: true,
             fillColor: rtCard,
             border: OutlineInputBorder(
@@ -232,7 +240,10 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
             minimumSize: const Size.fromHeight(52),
           ),
           onPressed: _busy.contains('belege') ? null : _dig,
-          child: Text(_busy.contains('belege') ? 'Suche in den Quellen …' : 'Quellen suchen',
+          child: Text(
+              _busy.contains('belege')
+                  ? 'Suche in den Quellen …'
+                  : 'Quellen suchen',
               style: const TextStyle(fontSize: 17)),
         ),
         if (_busy.contains('belege')) ...[
@@ -255,8 +266,10 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
             icon: Icons.notifications_none,
             label: 'Meine Beobachtungen',
             sub: 'Alles, was du beobachtest, und löschen',
-            onTap: () => Navigator.push<void>(context,
-                MaterialPageRoute(builder: (_) => BeobachtenScreen(store: _store))),
+            onTap: () => Navigator.push<void>(
+                context,
+                MaterialPageRoute(
+                    builder: (_) => BeobachtenScreen(store: _store))),
           ),
         ),
         WBLinkRow(
@@ -265,8 +278,10 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
             icon: Icons.people_outline,
             label: 'Gesprächspartner finden',
             sub: 'Nur wenn beide zustimmen',
-            onTap: () => Navigator.push<void>(context,
-                MaterialPageRoute(builder: (_) => PartnerScreen(store: _store))),
+            onTap: () => Navigator.push<void>(
+                context,
+                MaterialPageRoute(
+                    builder: (_) => PartnerScreen(store: _store))),
           ),
         ),
       ],
@@ -278,7 +293,9 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
     if (e == null) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: 10),
-      child: Text(e, style: const TextStyle(color: Colors.white70, fontSize: 15, height: 1.4)),
+      child: Text(e,
+          style: const TextStyle(
+              color: Colors.white70, fontSize: 15, height: 1.4)),
     );
   }
 
@@ -306,7 +323,8 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
       if (failed.isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(top: 6),
-          child: Text('Gerade nicht erreichbar: ${failed.join(', ')}.', style: rtGrey),
+          child: Text('Gerade nicht erreichbar: ${failed.join(', ')}.',
+              style: rtGrey),
         ),
     ];
   }
@@ -317,15 +335,23 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              [i.kindLabel, if (i.date.isNotEmpty) i.date, if (i.note.isNotEmpty) i.note].join(' · '),
+              [
+                i.kindLabel,
+                if (i.date.isNotEmpty) i.date,
+                if (i.note.isNotEmpty) i.note
+              ].join(' · '),
               style: const TextStyle(color: rtGold, fontSize: 13),
             ),
             const SizedBox(height: 4),
             PlainText(i.title,
-                style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600)),
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600)),
             if (i.excerpt.isNotEmpty) ...[
               const SizedBox(height: 6),
-              PlainText(i.excerpt, maxLines: 6, overflow: TextOverflow.ellipsis, style: rtBody),
+              PlainText(i.excerpt,
+                  maxLines: 6, overflow: TextOverflow.ellipsis, style: rtBody),
             ],
             RtSourceLine(i.source, i.url, strength: i.strength),
           ],
@@ -335,7 +361,8 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
   List<Widget> _deeper() => [
         // Contradictions.
         const RtHeading(Icons.compare_arrows, 'Widersprüche',
-            sub: 'Wo Quellen bei Zahlen, Daten oder Aussagen nicht übereinstimmen.'),
+            sub:
+                'Wo Quellen bei Zahlen, Daten oder Aussagen nicht übereinstimmen.'),
         if (_conflicts == null)
           RtLoadButton(
             label: 'Widersprüche suchen',
@@ -346,7 +373,8 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
             }),
           )
         else if (_conflicts!.isEmpty)
-          const Text('Die gefundenen Quellen widersprechen sich nicht.', style: rtGrey)
+          const Text('Die gefundenen Quellen widersprechen sich nicht.',
+              style: rtGrey)
         else
           for (final c in _conflicts!) _conflictCard(c),
         _error('widersprueche'),
@@ -387,7 +415,8 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
 
         // Owners and funders.
         const RtHeading(Icons.account_tree, 'Eigentümer und Geldgeber',
-            sub: 'Wem gehört es, wer finanziert es? Bis zu drei Ebenen, jede Verbindung mit Beleg.'),
+            sub:
+                'Wem gehört es, wer finanziert es? Bis zu drei Ebenen, jede Verbindung mit Beleg.'),
         if (_chain == null)
           RtLoadButton(
             label: 'Kette verfolgen',
@@ -403,28 +432,32 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
 
         // Watch.
         const RtHeading(Icons.notifications_active, 'Beobachten',
-            sub: 'Bei neuen Abstimmungen, Urteilen, Dokumenten und Artikeln kommt eine Nachricht.'),
+            sub:
+                'Bei neuen Abstimmungen, Urteilen, Dokumenten und Artikeln kommt eine Nachricht.'),
         _watchView(),
         _error('watch'),
 
         // File.
         const RtHeading(Icons.picture_as_pdf, 'Recherche-Akte',
-            sub: 'Kurzfassung, Zeitleiste, Netz, offene Fragen und alle Quellen als PDF.'),
+            sub:
+                'Kurzfassung, Zeitleiste, Netz, offene Fragen und alle Quellen als PDF.'),
         Builder(
           builder: (ctx) => RtLoadButton(
             label: 'Als PDF teilen',
             busy: _busy.contains('akte'),
-            onPressed: () => _run('akte', () => rtShareAkte(
-                ctx,
-                RtAkte(
-                  topic: _topic,
-                  created: DateTime.now(),
-                  evidence: _evidence,
-                  conflicts: _conflicts ?? const [],
-                  counter: _counter,
-                  leads: _leads ?? const [],
-                  chain: _chain,
-                ))),
+            onPressed: () => _run(
+                'akte',
+                () => rtShareAkte(
+                    ctx,
+                    RtAkte(
+                      topic: _topic,
+                      created: DateTime.now(),
+                      evidence: _evidence,
+                      conflicts: _conflicts ?? const [],
+                      counter: _counter,
+                      leads: _leads ?? const [],
+                      chain: _chain,
+                    ))),
           ),
         ),
         _error('akte'),
@@ -434,15 +467,20 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: const TextStyle(color: Colors.white54, fontSize: 13)),
+            Text(label,
+                style: const TextStyle(color: Colors.white54, fontSize: 13)),
             if (q.figure.isNotEmpty)
               PlainText(q.figure,
-                  style: const TextStyle(color: rtGold, fontSize: 17, fontWeight: FontWeight.w700)),
+                  style: const TextStyle(
+                      color: rtGold,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
             PlainText('„${q.quote}“',
                 maxLines: 8,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Colors.white, fontSize: 14, height: 1.4)),
+                style: const TextStyle(
+                    color: Colors.white, fontSize: 14, height: 1.4)),
             RtSourceLine(q.source, q.url),
           ],
         ),
@@ -458,7 +496,10 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: PlainText('${c.kindLabel}: ${c.about}',
-                      style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w600)),
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600)),
                 ),
               ],
             ),
@@ -476,7 +517,8 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
             if (c.checkedByMachine)
               const Padding(
                 padding: EdgeInsets.only(top: 6),
-                child: Text('Von der KI gefunden, beide Zitate stehen wörtlich in den Quellen.',
+                child: Text(
+                    'Von der KI gefunden, beide Zitate stehen wörtlich in den Quellen.',
                     style: TextStyle(color: Colors.white54, fontSize: 13)),
               ),
           ],
@@ -485,7 +527,10 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
 
   Widget _counterView(RtCounter c) {
     if (c.isEmpty) {
-      return Text(c.note.isEmpty ? 'In den gefundenen Quellen steht keine Gegenposition.' : c.note,
+      return Text(
+          c.note.isEmpty
+              ? 'In den gefundenen Quellen steht keine Gegenposition.'
+              : c.note,
           style: rtGrey);
     }
     return RtCardBox(
@@ -493,11 +538,13 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (c.argument.isNotEmpty) PlainText(c.argument, style: rtBody),
-          if (c.argument.isEmpty && c.note.isNotEmpty) Text(c.note, style: rtGrey),
+          if (c.argument.isEmpty && c.note.isNotEmpty)
+            Text(c.note, style: rtGrey),
           for (final p in c.points) ...[
             const SizedBox(height: 10),
             PlainText('„${p.quote}“',
-                style: const TextStyle(color: Colors.white70, fontSize: 14, height: 1.4)),
+                style: const TextStyle(
+                    color: Colors.white70, fontSize: 14, height: 1.4)),
             RtSourceLine(p.source, p.url, strength: p.strength),
           ],
         ],
@@ -518,7 +565,9 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
                     Expanded(
                       child: PlainText(l.label,
                           style: const TextStyle(
-                              color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600)),
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600)),
                     ),
                     const Icon(Icons.arrow_forward, color: rtGold, size: 18),
                   ],
@@ -526,7 +575,8 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
               ),
             ),
             if (l.why.isNotEmpty) PlainText(l.why, style: rtGrey),
-            for (final s in l.sources.take(2)) RtSourceLine(s.source, s.url, strength: s.strength),
+            for (final s in l.sources.take(2))
+              RtSourceLine(s.source, s.url, strength: s.strength),
           ],
         ),
       );
@@ -548,7 +598,10 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
             Padding(
               padding: EdgeInsets.only(top: level == 1 ? 0 : 10, bottom: 6),
               child: Text('Ebene $level',
-                  style: const TextStyle(color: rtGold, fontSize: 14, fontWeight: FontWeight.w600)),
+                  style: const TextStyle(
+                      color: rtGold,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600)),
             ),
             for (final e in c.onLevel(level))
               Padding(
@@ -558,11 +611,15 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       PlainText(e.from,
-                          style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w600)),
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600)),
                       PlainText(
                         [
                           '${e.relation} ${e.to}',
-                          if (e.share != null) '${e.share!.toStringAsFixed(1).replaceAll('.', ',')} %',
+                          if (e.share != null)
+                            '${e.share!.toStringAsFixed(1).replaceAll('.', ',')} %',
                           if (e.ended != null) 'bis ${e.ended}',
                         ].join(' · '),
                         style: rtGrey,
@@ -595,8 +652,11 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
             contentPadding: EdgeInsets.zero,
             value: on,
             onChanged: _busy.contains('watch') ? null : _toggleWatch,
-            title: PlainText('„$_topic“ beobachten', style: const TextStyle(color: Colors.white, fontSize: 15)),
-            subtitle: Text(on ? 'Höchstens eine Nachricht alle sechs Stunden.' : 'Aus', style: rtGrey),
+            title: PlainText('„$_topic“ beobachten',
+                style: const TextStyle(color: Colors.white, fontSize: 15)),
+            subtitle: Text(
+                on ? 'Höchstens eine Nachricht alle sechs Stunden.' : 'Aus',
+                style: rtGrey),
           ),
           if (!on)
             Wrap(

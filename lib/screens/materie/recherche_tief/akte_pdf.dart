@@ -41,7 +41,8 @@ class RtAkteSection {
 String _date(DateTime d) =>
     '${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')}.${d.year}';
 
-String _short(String s, int n) => s.length > n ? '${s.substring(0, n - 1)}…' : s;
+String _short(String s, int n) =>
+    s.length > n ? '${s.substring(0, n - 1)}…' : s;
 
 /// First two sentences of a text.
 String _lead(String text) {
@@ -103,9 +104,17 @@ List<RtAkteSection> rtAkteSections(RtAkte a) {
 
   return [
     RtAkteSection('Kurzfassung', summary),
-    RtAkteSection('Zeitleiste', timeline.isEmpty ? ['Keine Quelle mit Datum.'] : timeline),
-    RtAkteSection('Netz', net.isEmpty ? ['Eigentümer und Geldgeber wurden nicht abgefragt oder nicht gefunden.'] : net),
-    RtAkteSection('Offene Fragen', open.isEmpty ? ['Keine offenen Fragen gefunden.'] : open),
+    RtAkteSection('Zeitleiste',
+        timeline.isEmpty ? ['Keine Quelle mit Datum.'] : timeline),
+    RtAkteSection(
+        'Netz',
+        net.isEmpty
+            ? [
+                'Eigentümer und Geldgeber wurden nicht abgefragt oder nicht gefunden.'
+              ]
+            : net),
+    RtAkteSection('Offene Fragen',
+        open.isEmpty ? ['Keine offenen Fragen gefunden.'] : open),
     RtAkteSection('Quellen', sources.isEmpty ? ['Keine Quellen.'] : sources),
   ];
 }
@@ -124,7 +133,9 @@ String rtPdfSafe(String s) {
     final c = String.fromCharCode(r);
     if (_map.containsKey(c)) {
       b.write(_map[c]);
-    } else if (r == 0x0A || (r >= 0x20 && r <= 0x7E) || (r >= 0xA0 && r <= 0xFF)) {
+    } else if (r == 0x0A ||
+        (r >= 0x20 && r <= 0x7E) ||
+        (r >= 0xA0 && r <= 0xFF)) {
       b.write(c);
     } else {
       b.write('?');
@@ -143,20 +154,23 @@ Future<Uint8List> rtAktePdf(RtAkte a) {
       footer: (ctx) => pw.Align(
         alignment: pw.Alignment.centerRight,
         child: pw.Text(
-            rtPdfSafe('Weltenbibliothek – öffentliche Quellen, bitte selbst prüfen – Seite ${ctx.pageNumber}'),
+            rtPdfSafe(
+                'Weltenbibliothek – öffentliche Quellen, bitte selbst prüfen – Seite ${ctx.pageNumber}'),
             style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700)),
       ),
       build: (ctx) => [
         pw.Header(level: 0, text: rtPdfSafe('Recherche-Akte: ${a.topic}')),
         pw.Paragraph(
-          text: rtPdfSafe('Beleglage: belegt = Originalquelle, berichtet = Medien oder Lexikon, '
+          text: rtPdfSafe(
+              'Beleglage: belegt = Originalquelle, berichtet = Medien oder Lexikon, '
               'umstritten = Quellen widersprechen sich, offen = noch nicht belegt.'),
           style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey800),
         ),
         for (final s in sections) ...[
           pw.Header(level: 1, text: rtPdfSafe(s.title)),
           for (final l in s.lines)
-            pw.Bullet(text: rtPdfSafe(l), style: const pw.TextStyle(fontSize: 10)),
+            pw.Bullet(
+                text: rtPdfSafe(l), style: const pw.TextStyle(fontSize: 10)),
         ],
       ],
     ),
@@ -173,6 +187,7 @@ Future<void> rtShareAkte(BuildContext context, RtAkte a) async {
   await Share.shareXFiles(
     [XFile.fromData(bytes, mimeType: 'application/pdf', name: name)],
     subject: 'Recherche-Akte: ${a.topic}',
-    sharePositionOrigin: box == null ? null : box.localToGlobal(Offset.zero) & box.size,
+    sharePositionOrigin:
+        box == null ? null : box.localToGlobal(Offset.zero) & box.size,
   );
 }

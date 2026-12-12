@@ -1631,7 +1631,8 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
               leading: const Icon(Icons.fact_check, color: Color(0xFF9B51E0)),
               title: const Text('Quellenlage anhängen',
                   style: TextStyle(color: Colors.white)),
-              subtitle: const Text('Prüft die Aussage mit Faktenchecks und Originalquellen',
+              subtitle: const Text(
+                  'Prüft die Aussage mit Faktenchecks und Originalquellen',
                   style: TextStyle(color: Colors.white54)),
               onTap: () {
                 Navigator.pop(context);

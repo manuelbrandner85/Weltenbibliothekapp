@@ -24,8 +24,10 @@ class BeobachtenScreen extends StatefulWidget {
 }
 
 class _BeobachtenScreenState extends State<BeobachtenScreen> {
-  late final RechercheAboStore _store = widget.store ?? RechercheAboService.instance;
-  late final RechercheTiefService _service = widget.service ?? RechercheTiefService();
+  late final RechercheAboStore _store =
+      widget.store ?? RechercheAboService.instance;
+  late final RechercheTiefService _service =
+      widget.service ?? RechercheTiefService();
   final _input = TextEditingController();
   List<RtWatch>? _watches;
   String? _message;
@@ -39,7 +41,8 @@ class _BeobachtenScreenState extends State<BeobachtenScreen> {
     super.initState();
     _watches = widget.initial;
     // After the first frame: _load may call setState right away.
-    if (_watches == null) WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+    if (_watches == null)
+      WidgetsBinding.instance.addPostFrameCallback((_) => _load());
   }
 
   @override
@@ -64,7 +67,8 @@ class _BeobachtenScreenState extends State<BeobachtenScreen> {
       if (mounted) {
         setState(() {
           _watches ??= const [];
-          _message = 'Deine Beobachtungen ließen sich nicht laden. Zieh nach unten, um es noch einmal zu versuchen.';
+          _message =
+              'Deine Beobachtungen ließen sich nicht laden. Zieh nach unten, um es noch einmal zu versuchen.';
         });
       }
     }
@@ -97,9 +101,13 @@ class _BeobachtenScreenState extends State<BeobachtenScreen> {
   Future<void> _remove(RtWatch w) async {
     try {
       await _store.removeWatch(w.id);
-      if (mounted) setState(() => _watches = [...?_watches]..removeWhere((x) => x.id == w.id));
+      if (mounted)
+        setState(
+            () => _watches = [...?_watches]..removeWhere((x) => x.id == w.id));
     } catch (_) {
-      if (mounted) setState(() => _message = 'Löschen ging gerade nicht. Bitte noch einmal versuchen.');
+      if (mounted)
+        setState(() => _message =
+            'Löschen ging gerade nicht. Bitte noch einmal versuchen.');
     }
   }
 
@@ -183,21 +191,27 @@ class _BeobachtenScreenState extends State<BeobachtenScreen> {
         children: [
           Row(
             children: [
-              Icon(w.person ? Icons.person_outline : Icons.source, color: rtGold, size: 20),
+              Icon(w.person ? Icons.person_outline : Icons.source,
+                  color: rtGold, size: 20),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     PlainText(w.topic,
-                        style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600)),
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600)),
                     Text(
                       [
                         w.person ? 'Person' : 'Thema',
                         'seit ${_date(w.since)}',
-                        if (w.lastHit != null) 'zuletzt neu am ${_date(w.lastHit!)}',
+                        if (w.lastHit != null)
+                          'zuletzt neu am ${_date(w.lastHit!)}',
                       ].join(' · '),
-                      style: const TextStyle(color: Colors.white54, fontSize: 13),
+                      style:
+                          const TextStyle(color: Colors.white54, fontSize: 13),
                     ),
                   ],
                 ),
@@ -211,8 +225,11 @@ class _BeobachtenScreenState extends State<BeobachtenScreen> {
           ),
           if (news == null)
             TextButton(
-              onPressed: _loadingNews.contains(w.id) ? null : () => _showNews(w),
-              child: Text(_loadingNews.contains(w.id) ? 'Einen Moment …' : 'Neueste Einträge zeigen'),
+              onPressed:
+                  _loadingNews.contains(w.id) ? null : () => _showNews(w),
+              child: Text(_loadingNews.contains(w.id)
+                  ? 'Einen Moment …'
+                  : 'Neueste Einträge zeigen'),
             )
           else if (news.isEmpty)
             const Padding(
@@ -226,9 +243,14 @@ class _BeobachtenScreenState extends State<BeobachtenScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    PlainText(n.title, maxLines: 3, overflow: TextOverflow.ellipsis, style: rtBody),
+                    PlainText(n.title,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: rtBody),
                     RtSourceLine(n.source, n.url,
-                        extra: [rtKindLabel[n.kind] ?? '', n.date].where((s) => s.isNotEmpty).join(' · ')),
+                        extra: [rtKindLabel[n.kind] ?? '', n.date]
+                            .where((s) => s.isNotEmpty)
+                            .join(' · ')),
                   ],
                 ),
               ),
