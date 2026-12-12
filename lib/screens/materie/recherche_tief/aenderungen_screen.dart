@@ -41,7 +41,8 @@ class AenderungenScreen extends StatefulWidget {
 }
 
 class _AenderungenScreenState extends State<AenderungenScreen> {
-  late final RechercheTiefService _service = widget.service ?? RechercheTiefService();
+  late final RechercheTiefService _service =
+      widget.service ?? RechercheTiefService();
   late String _from;
   late String _to;
   RtDiff? _diff;
@@ -115,7 +116,8 @@ class _AenderungenScreenState extends State<AenderungenScreen> {
       title: 'Was hat sich geändert?',
       children: [
         PlainText(widget.url,
-            style: const TextStyle(color: rtGold, fontSize: 15, fontWeight: FontWeight.w600)),
+            style: const TextStyle(
+                color: rtGold, fontSize: 15, fontWeight: FontWeight.w600)),
         const SizedBox(height: 6),
         const Text(
           'Zwei Stände der Seite aus der Wayback Machine, Satz für Satz verglichen. '
@@ -124,7 +126,8 @@ class _AenderungenScreenState extends State<AenderungenScreen> {
         ),
         const SizedBox(height: 14),
         if (widget.versions.isEmpty)
-          const Text('Für diese Seite gibt es keine archivierten Stände.', style: rtGrey)
+          const Text('Für diese Seite gibt es keine archivierten Stände.',
+              style: rtGrey)
         else ...[
           Row(
             children: [
@@ -140,7 +143,8 @@ class _AenderungenScreenState extends State<AenderungenScreen> {
           const SizedBox(height: 10),
           const LinearProgressIndicator(),
           const SizedBox(height: 6),
-          const Text('Das Archiv wird nacheinander gefragt, das dauert etwas.', style: rtGrey),
+          const Text('Das Archiv wird nacheinander gefragt, das dauert etwas.',
+              style: rtGrey),
         ],
         if (_message != null) ...[
           const SizedBox(height: 10),
@@ -152,22 +156,29 @@ class _AenderungenScreenState extends State<AenderungenScreen> {
   }
 
   List<Widget> _result(RtDiff d) {
-    if (d.error.isNotEmpty) return [const SizedBox(height: 12), Text(d.error, style: rtGrey)];
+    if (d.error.isNotEmpty)
+      return [const SizedBox(height: 12), Text(d.error, style: rtGrey)];
     return [
       const SizedBox(height: 18),
       Text(
         '${d.count('entfernt')} gestrichen · ${d.count('neu')} neu · '
         '${d.count('geaendert')} umformuliert · ${d.same} gleich geblieben',
-        style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w600),
+        style: const TextStyle(
+            color: Colors.white, fontSize: 15, fontWeight: FontWeight.w600),
       ),
       RtSourceLine('Älterer Stand im Archiv', d.fromUrl),
       RtSourceLine('Neuerer Stand', d.toUrl),
       if (d.truncated)
-        const Text('Die Seite ist sehr lang, verglichen wurden die ersten 1000 Sätze.', style: rtGrey),
-      if (d.ops.length < d.count('entfernt') + d.count('neu') + d.count('geaendert'))
-        Text('Hier stehen die ersten ${d.ops.length} Änderungen.', style: rtGrey),
+        const Text(
+            'Die Seite ist sehr lang, verglichen wurden die ersten 1000 Sätze.',
+            style: rtGrey),
+      if (d.ops.length <
+          d.count('entfernt') + d.count('neu') + d.count('geaendert'))
+        Text('Hier stehen die ersten ${d.ops.length} Änderungen.',
+            style: rtGrey),
       const SizedBox(height: 10),
-      if (d.ops.isEmpty) const Text('Der Text ist gleich geblieben.', style: rtGrey),
+      if (d.ops.isEmpty)
+        const Text('Der Text ist gleich geblieben.', style: rtGrey),
       for (final o in d.ops) _op(o),
     ];
   }
@@ -182,7 +193,9 @@ class _AenderungenScreenState extends State<AenderungenScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: TextStyle(color: color, fontSize: 13, fontWeight: FontWeight.w700)),
+          Text(label,
+              style: TextStyle(
+                  color: color, fontSize: 13, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
           if (o.op == 'geaendert')
             IntrinsicHeight(
@@ -196,7 +209,8 @@ class _AenderungenScreenState extends State<AenderungenScreen> {
               ),
             )
           else
-            _text('', o.op == 'entfernt' ? o.before : o.after, strike: o.op == 'entfernt'),
+            _text('', o.op == 'entfernt' ? o.before : o.after,
+                strike: o.op == 'entfernt'),
         ],
       ),
     );
@@ -205,7 +219,9 @@ class _AenderungenScreenState extends State<AenderungenScreen> {
   Widget _text(String label, String text, {bool strike = false}) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (label.isNotEmpty) Text(label, style: const TextStyle(color: Colors.white54, fontSize: 13)),
+          if (label.isNotEmpty)
+            Text(label,
+                style: const TextStyle(color: Colors.white54, fontSize: 13)),
           PlainText(
             text,
             style: TextStyle(

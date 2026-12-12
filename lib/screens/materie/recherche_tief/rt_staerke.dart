@@ -64,7 +64,8 @@ class RtStrengthBadge extends StatelessWidget {
 
 /// "Quelle: name ↗" — tapping opens the link outside the app.
 class RtSourceLine extends StatelessWidget {
-  const RtSourceLine(this.name, this.url, {super.key, this.strength, this.extra = ''});
+  const RtSourceLine(this.name, this.url,
+      {super.key, this.strength, this.extra = ''});
 
   final String name;
   final String url;
@@ -199,7 +200,8 @@ class RtStrengthLegend extends StatelessWidget {
                 // Takes what is left of the line, so narrow phones wrap the text.
                 Flexible(
                   child: Text(rtStrengthHelp[s]!,
-                      style: const TextStyle(color: Colors.white54, fontSize: 13)),
+                      style:
+                          const TextStyle(color: Colors.white54, fontSize: 13)),
                 ),
               ],
             ),
@@ -209,7 +211,11 @@ class RtStrengthLegend extends StatelessWidget {
 
 /// Grey button used for "load this part".
 class RtLoadButton extends StatelessWidget {
-  const RtLoadButton({super.key, required this.label, required this.busy, required this.onPressed});
+  const RtLoadButton(
+      {super.key,
+      required this.label,
+      required this.busy,
+      required this.onPressed});
 
   final String label;
   final bool busy;
@@ -223,6 +229,7 @@ class RtLoadButton extends StatelessWidget {
           minimumSize: const Size.fromHeight(48),
         ),
         onPressed: busy ? null : onPressed,
-        child: Text(busy ? 'Einen Moment …' : label, style: const TextStyle(fontSize: 15)),
+        child: Text(busy ? 'Einen Moment …' : label,
+            style: const TextStyle(fontSize: 15)),
       );
 }

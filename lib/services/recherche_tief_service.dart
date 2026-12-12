@@ -49,8 +49,9 @@ const rtKindLabel = {
 String _s(Object? v) => v == null ? '' : '$v';
 List<Map<String, dynamic>> _maps(Object? v) =>
     v is List ? v.whereType<Map<String, dynamic>>().toList() : const [];
-List<String> _strings(Object? v) =>
-    v is List ? v.map((e) => '$e').where((e) => e.isNotEmpty).toList() : const [];
+List<String> _strings(Object? v) => v is List
+    ? v.map((e) => '$e').where((e) => e.isNotEmpty).toList()
+    : const [];
 
 class RtSourceState {
   const RtSourceState(this.name, this.ok, this.count);
@@ -60,8 +61,8 @@ class RtSourceState {
 
   static List<RtSourceState> list(Object? v) => [
         for (final s in _maps(v))
-          RtSourceState(
-              _s(s['name']), s['ok'] == true, (s['count'] as num?)?.toInt() ?? 0),
+          RtSourceState(_s(s['name']), s['ok'] == true,
+              (s['count'] as num?)?.toInt() ?? 0),
       ];
 }
 
@@ -105,7 +106,8 @@ class RtItem {
 }
 
 class RtEvidence {
-  const RtEvidence({required this.query, required this.items, required this.sources});
+  const RtEvidence(
+      {required this.query, required this.items, required this.sources});
 
   factory RtEvidence.fromJson(Map<String, dynamic> j) => RtEvidence(
         query: _s(j['query']),
@@ -152,13 +154,22 @@ class RtQuote {
 }
 
 class RtConflict {
-  const RtConflict({required this.kind, required this.about, required this.a, required this.b, required this.checkedByMachine});
+  const RtConflict(
+      {required this.kind,
+      required this.about,
+      required this.a,
+      required this.b,
+      required this.checkedByMachine});
 
   factory RtConflict.fromJson(Map<String, dynamic> j) => RtConflict(
         kind: _s(j['kind']),
         about: _s(j['about']),
-        a: RtQuote.fromJson(j['a'] is Map<String, dynamic> ? j['a'] as Map<String, dynamic> : const {}),
-        b: RtQuote.fromJson(j['b'] is Map<String, dynamic> ? j['b'] as Map<String, dynamic> : const {}),
+        a: RtQuote.fromJson(j['a'] is Map<String, dynamic>
+            ? j['a'] as Map<String, dynamic>
+            : const {}),
+        b: RtQuote.fromJson(j['b'] is Map<String, dynamic>
+            ? j['b'] as Map<String, dynamic>
+            : const {}),
         checkedByMachine: j['method'] == 'ki-geprueft',
       );
 
@@ -177,7 +188,8 @@ class RtConflict {
 }
 
 class RtCounter {
-  const RtCounter({required this.argument, required this.points, required this.note});
+  const RtCounter(
+      {required this.argument, required this.points, required this.note});
 
   factory RtCounter.fromJson(Map<String, dynamic> j) => RtCounter(
         argument: _s(j['argument']),
@@ -193,7 +205,11 @@ class RtCounter {
 }
 
 class RtLead {
-  const RtLead({required this.label, required this.query, required this.why, required this.sources});
+  const RtLead(
+      {required this.label,
+      required this.query,
+      required this.why,
+      required this.sources});
 
   factory RtLead.fromJson(Map<String, dynamic> j) => RtLead(
         label: _s(j['label']),
@@ -246,7 +262,12 @@ class RtEdge {
 }
 
 class RtChain {
-  const RtChain({required this.rootName, required this.rootUrl, required this.edges, required this.levels, this.error = ''});
+  const RtChain(
+      {required this.rootName,
+      required this.rootUrl,
+      required this.edges,
+      required this.levels,
+      this.error = ''});
 
   factory RtChain.fromJson(Map<String, dynamic> j) {
     final r = j['root'] is Map ? j['root'] as Map : const {};
@@ -265,7 +286,8 @@ class RtChain {
   final int levels;
   final String error;
 
-  List<RtEdge> onLevel(int level) => edges.where((e) => e.level == level).toList();
+  List<RtEdge> onLevel(int level) =>
+      edges.where((e) => e.level == level).toList();
 }
 
 class RtDiffOp {
@@ -340,7 +362,12 @@ class RtClaim {
 }
 
 class RtVideo {
-  const RtVideo({required this.title, required this.chapters, required this.claims, required this.from, required this.note});
+  const RtVideo(
+      {required this.title,
+      required this.chapters,
+      required this.claims,
+      required this.from,
+      required this.note});
 
   factory RtVideo.fromJson(Map<String, dynamic> j) => RtVideo(
         title: _s(j['title']),
@@ -437,7 +464,8 @@ class RtNetError implements Exception {
 }
 
 class RechercheTiefService {
-  RechercheTiefService({http.Client? client, Map<String, String> Function()? auth})
+  RechercheTiefService(
+      {http.Client? client, Map<String, String> Function()? auth})
       : _client = client ?? http.Client(),
         _auth = auth ?? uploadAuthHeaders;
 
@@ -451,7 +479,9 @@ class RechercheTiefService {
           .replace(queryParameters: q);
 
   Future<Map<String, dynamic>> _call(String name,
-      {Map<String, String>? query, Map<String, Object?>? body, int seconds = 45}) async {
+      {Map<String, String>? query,
+      Map<String, Object?>? body,
+      int seconds = 45}) async {
     final http.Response res;
     try {
       final f = body == null
@@ -470,7 +500,8 @@ class RechercheTiefService {
     try {
       data = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
     } catch (_) {
-      throw const RtNetError('Die Antwort war unlesbar. Bitte versuch es noch einmal.');
+      throw const RtNetError(
+          'Die Antwort war unlesbar. Bitte versuch es noch einmal.');
     }
     if (res.statusCode != 200) {
       throw RtNetError(_s(data['error']).isEmpty
@@ -489,21 +520,25 @@ class RechercheTiefService {
       RtEvidence.fromJson(await _call('belege', query: {'q': q.trim()}));
 
   Future<List<RtConflict>> widersprueche(String topic) async {
-    final d = await _call('widersprueche', body: {'topic': topic.trim()}, seconds: 60);
+    final d = await _call('widersprueche',
+        body: {'topic': topic.trim()}, seconds: 60);
     return _maps(d['conflicts']).map(RtConflict.fromJson).toList();
   }
 
   Future<RtCounter> gegenseite(String topic, {String? claim}) async =>
       RtCounter.fromJson(await _call('gegenseite',
-          body: {'topic': topic.trim(), 'claim': claim ?? topic.trim()}, seconds: 60));
+          body: {'topic': topic.trim(), 'claim': claim ?? topic.trim()},
+          seconds: 60));
 
-  Future<List<RtLead>> naechste(String topic, {List<String> seen = const []}) async {
-    final d = await _call('naechste', body: {'topic': topic.trim(), 'seen': seen}, seconds: 60);
+  Future<List<RtLead>> naechste(String topic,
+      {List<String> seen = const []}) async {
+    final d = await _call('naechste',
+        body: {'topic': topic.trim(), 'seen': seen}, seconds: 60);
     return _maps(d['leads']).map(RtLead.fromJson).toList();
   }
 
-  Future<RtChain> geldgeber(String topic) async =>
-      RtChain.fromJson(await _call('geldgeber', query: {'topic': topic.trim(), 'tiefe': '3'}));
+  Future<RtChain> geldgeber(String topic) async => RtChain.fromJson(
+      await _call('geldgeber', query: {'topic': topic.trim(), 'tiefe': '3'}));
 
   Future<RtDiff> vergleich(String url, String from, String to) async =>
       RtDiff.fromJson(await _call('vergleich',
@@ -526,7 +561,8 @@ class RechercheTiefService {
           },
           seconds: 60));
 
-  Future<RtLive> liveRueckblick(String world, String topic, List<RtChatLine> lines) async =>
+  Future<RtLive> liveRueckblick(
+          String world, String topic, List<RtChatLine> lines) async =>
       RtLive.fromJson(await _call('live-rueckblick',
           body: {
             'world': world,
@@ -536,17 +572,20 @@ class RechercheTiefService {
                 {
                   'name': l.name,
                   'text': l.text,
-                  'time': '${l.time.hour}:${l.time.minute.toString().padLeft(2, '0')}',
+                  'time':
+                      '${l.time.hour}:${l.time.minute.toString().padLeft(2, '0')}',
                 },
             ],
           },
           seconds: 60));
 
   Future<List<RtNewsItem>> neu(String topic, {bool person = false}) async {
-    final d = await _call('neu', query: {'topic': topic, 'art': person ? 'person' : 'thema'});
+    final d = await _call('neu',
+        query: {'topic': topic, 'art': person ? 'person' : 'thema'});
     return [
       for (final i in _maps(d['items']))
-        RtNewsItem(_s(i['kind']), _s(i['title']), _s(i['date']), _s(i['url']), _s(i['source'])),
+        RtNewsItem(_s(i['kind']), _s(i['title']), _s(i['date']), _s(i['url']),
+            _s(i['source'])),
     ];
   }
 }
