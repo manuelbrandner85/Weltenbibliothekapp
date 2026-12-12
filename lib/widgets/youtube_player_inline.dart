@@ -76,7 +76,8 @@ class _YoutubePlayerInlineState extends State<YoutubePlayerInline> {
           return NavigationDecision.prevent;
         },
       ))
-      ..loadHtmlString(_buildHtml(widget.video.videoId), baseUrl: ytEmbedOrigin);
+      ..loadHtmlString(_buildHtml(widget.video.videoId),
+          baseUrl: ytEmbedOrigin);
   }
 
   String _buildHtml(String videoId) => '''

@@ -5,7 +5,8 @@ import 'package:weltenbibliothek/services/spirit_sound.dart';
 
 void main() {
   test('a practice sound keeps the call on the loudspeaker', () {
-    final a = SpiritSound.stayAwakeContext(liveCall: true, speaker: true).android;
+    final a =
+        SpiritSound.stayAwakeContext(liveCall: true, speaker: true).android;
     expect(a.audioMode, ap.AndroidAudioMode.inCommunication);
     expect(a.isSpeakerphoneOn, isTrue);
     expect(a.audioFocus, ap.AndroidAudioFocus.none);
@@ -13,7 +14,8 @@ void main() {
   });
 
   test('without a call nothing changes', () {
-    final a = SpiritSound.stayAwakeContext(liveCall: false, speaker: true).android;
+    final a =
+        SpiritSound.stayAwakeContext(liveCall: false, speaker: true).android;
     expect(a.audioMode, ap.AndroidAudioMode.normal);
     expect(a.isSpeakerphoneOn, isFalse);
   });
