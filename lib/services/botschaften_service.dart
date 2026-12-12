@@ -64,28 +64,26 @@ class BotschaftenService {
   static const _prefsKey = 'wb.botschaften.gast';
   static const _path = '/api/botschaften/stimmen';
 
-  static Future<String>? _guest;
+  static String? _guest;
 
   /// Random number for this area, not used anywhere else in the app.
-  static Future<String> _guestId() => _guest ??= () async {
-        try {
-          final prefs = await SharedPreferences.getInstance();
-          final old = prefs.getString(_prefsKey);
-          if (old != null && RegExp(r'^[a-z0-9]{32}$').hasMatch(old)) {
-            return old;
-          }
-          const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
-          final random = Random.secure();
-          final id = [
-            for (var i = 0; i < 32; i++) chars[random.nextInt(chars.length)],
-          ].join();
-          await prefs.setString(_prefsKey, id);
-          return id;
-        } catch (_) {
-          _guest = null;
-          rethrow;
-        }
-      }();
+  static Future<String> _guestId() async {
+    final known = _guest;
+    if (known != null) return known;
+    final prefs = await SharedPreferences.getInstance();
+    // No await between here and the assignment: two calls get the same number.
+    final old = _guest ?? prefs.getString(_prefsKey);
+    if (old != null && RegExp(r'^[a-z0-9]{32}$').hasMatch(old)) {
+      return _guest = old;
+    }
+    const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    final random = Random.secure();
+    final id = _guest = [
+      for (var i = 0; i < 32; i++) chars[random.nextInt(chars.length)],
+    ].join();
+    await prefs.setString(_prefsKey, id);
+    return id;
+  }
 
   Future<BotschaftStimmen> laden(String fall) async {
     final uri = Uri.parse('${ApiConfig.workerUrl}$_path')
