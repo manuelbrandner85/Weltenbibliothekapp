@@ -49,7 +49,7 @@ export async function handleAdminTools(request, env, ctx, url, path, method, cal
         };
         let spec = await oaiSpec('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL);
         if (!spec) spec = await oaiSpec('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, 'llama-3.3-70b');
-        if (!spec) spec = await oaiSpec('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct');
+        if (!spec) spec = await oaiSpec('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct:free');
         if (!spec && env.AI) {
           try {
             const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {

@@ -388,7 +388,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
             };
             if (name === 'groq' && env.GROQ_API_KEY) return oai('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL);
             if (name === 'cerebras' && env.CEREBRAS_API_KEY) return oai('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, 'llama-3.3-70b');
-            if (name === 'openrouter' && env.OPENROUTER_API_KEY) return oai('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct');
+            if (name === 'openrouter' && env.OPENROUTER_API_KEY) return oai('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct:free');
             // Mistral bewusst deaktiviert -- wird nie aufgerufen.
             return null;
           };
@@ -490,7 +490,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
                 method: 'POST',
                 headers: { Authorization: `Bearer ${env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                  model: 'meta-llama/llama-3.3-70b-instruct',
+                  model: 'meta-llama/llama-3.3-70b-instruct:free',
                   messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userMsg }],
                   max_tokens: 1500, temperature: 0.9,
                 }),
@@ -716,7 +716,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
                 method: 'POST',
                 headers: { Authorization: `Bearer ${env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                  model: 'meta-llama/llama-3.3-70b-instruct',
+                  model: 'meta-llama/llama-3.3-70b-instruct:free',
                   messages: [{ role: 'system', content: planSys }, { role: 'user', content: planUser }],
                   max_tokens: 800, temperature: 0.4,
                 }),
@@ -1131,7 +1131,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
           };
           let text = await oaiRoad('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL);
           if (!text) text = await oaiRoad('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, 'llama-3.3-70b');
-          if (!text) text = await oaiRoad('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct');
+          if (!text) text = await oaiRoad('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct:free');
           if (!text && env.AI) {
             try {
               const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
@@ -1308,7 +1308,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
           };
           let raw = await oaiDec('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL);
           if (!raw) raw = await oaiDec('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, 'llama-3.3-70b');
-          if (!raw) raw = await oaiDec('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct');
+          if (!raw) raw = await oaiDec('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct:free');
           if (!raw && env.AI) {
             try {
               const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
@@ -1454,7 +1454,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
             const attempts = [
               () => oaiEnrich('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL),
               () => oaiEnrich('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, 'llama-3.3-70b'),
-              () => oaiEnrich('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct'),
+              () => oaiEnrich('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct:free'),
               async () => {
                 if (!env.AI) return null;
                 try {

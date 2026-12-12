@@ -44,7 +44,7 @@ export async function runGodmodeWeeklyReport(env, pushAuth) {
   }
   if (!text && env.OPENROUTER_API_KEY) {
     text = await ask('https://openrouter.ai/api/v1/chat/completions',
-      env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct');
+      env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct:free');
   }
   if (!text) {
     text = 'Oeffne God Mode -> KI-Ideen und generiere die Vorschlaege fuer diese Woche.';
