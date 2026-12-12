@@ -3,6 +3,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../../services/youtube_service.dart';
 import '../../../../widgets/youtube_player_inline.dart';
 import '../../../../widgets/wb_cached_image.dart';
+import '../../recherche_tief/video_kapitel_screen.dart';
 
 class YoutubeCard extends StatefulWidget {
   final String topic;
@@ -126,6 +127,23 @@ class _YoutubeCardState extends State<YoutubeCard> {
               child: YoutubePlayerInline(
                 video: _playing!,
                 onClose: () => setState(() => _playing = null),
+              ),
+            ),
+          if (_playing != null)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: TextButton.icon(
+                onPressed: () {
+                  final v = _playing!;
+                  setState(() => _playing = null);
+                  Navigator.push<void>(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => VideoKapitelScreen(video: v)),
+                  );
+                },
+                icon: const Icon(Icons.timeline, size: 18),
+                label: const Text('Kapitel und Aussagen'),
               ),
             ),
 

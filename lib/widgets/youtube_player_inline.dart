@@ -16,7 +16,11 @@ class YoutubePlayerInline extends StatefulWidget {
   final YoutubeVideo video;
   final VoidCallback? onClose;
 
-  const YoutubePlayerInline({super.key, required this.video, this.onClose});
+  /// Second to start at, e.g. a chapter. Give the player a new key to jump.
+  final int start;
+
+  const YoutubePlayerInline(
+      {super.key, required this.video, this.onClose, this.start = 0});
 
   @override
   State<YoutubePlayerInline> createState() => _YoutubePlayerInlineState();
@@ -103,7 +107,7 @@ body { background:#000; overflow:hidden; }
 function onYouTubeIframeAPIReady() {
   new YT.Player('yt-player', {
     videoId: '$videoId',
-    playerVars: { autoplay:1, hl:'de', rel:0, playsinline:1, modestbranding:1,
+    playerVars: { autoplay:1, hl:'de', rel:0, playsinline:1, modestbranding:1, start:${widget.start < 0 ? 0 : widget.start},
                   origin:'$ytEmbedOrigin', widget_referrer:'$ytEmbedOrigin' },
     events: {
       onError: function(e) {
@@ -169,7 +173,7 @@ function onYouTubeIframeAPIReady() {
           SizedBox(
             height: 210,
             child: kIsWeb
-                ? buildYoutubeIframe(widget.video.videoId)
+                ? buildYoutubeIframe(widget.video.videoId, start: widget.start)
                 : Stack(
                     children: [
                       if (_controller != null)

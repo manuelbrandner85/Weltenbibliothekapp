@@ -8,6 +8,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../utils/kaninchenbau_markdown_export.dart'; // 📄 C1
+import '../recherche_tief/tiefer_graben_screen.dart';
 import '../tools/gdelt_tone_screen.dart';
 import '../tools/osint_tools_hub.dart';
 import '../tools/power_network_explorer_screen.dart';
@@ -1705,6 +1706,11 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text('Selbst nachprüfen', style: _groupTitle),
+          tool(
+              Icons.travel_explore,
+              'Tiefer graben',
+              'Originalquellen, Widersprüche, Gegenseite, Geldgeber',
+              TieferGrabenScreen(topic: s.topic)),
           tool(Icons.hub_outlined, 'Machtnetz', 'Verbindungen zu ${s.topic}',
               PowerNetworkExplorerScreen(query: s.topic)),
           tool(

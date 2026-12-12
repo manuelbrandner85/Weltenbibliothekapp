@@ -39,6 +39,7 @@
  *   POST /api/ai/recommendations    → Empfehlungen
  *   POST /api/ai/suggestions        → AI-Vorschläge
  *   POST /api/rabbit-hole/*         → Rabbit-Hole-Recherche
+ *   GET/POST /api/recherche-tief/*  → Tiefer graben (Belege, Widersprueche, Geldgeber, Video, Live-Rueckblick)
  *   GET  /go/* | /out               → Short-URL-Redirect
  */
 
@@ -70,6 +71,7 @@ import { handleOsintToolRoutes, OSINT_TOOL_PATHS } from './src/routes/osint-tool
 import { handleProfileRoutes } from './src/routes/profile.js';
 import { handlePushRoutes } from './src/routes/push.js';
 import { handleRechercheRoutes } from './src/routes/recherche.js';
+import { handleRechercheTiefRoutes } from './src/routes/recherche_tief.js';
 import { handleStatisticsRoutes } from './src/routes/statistics.js';
 import { handleVorhangDetectorRoutes } from './src/routes/vorhang_detector.js';
 import { handleSpurensucheRoutes } from './src/routes/spurensuche.js';
@@ -97,6 +99,11 @@ export default {
 
     {
       const _r = await handleRechercheRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
+
+    {
+      const _r = await handleRechercheTiefRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;
     }
 

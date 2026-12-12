@@ -4,9 +4,12 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/claim_check.dart';
+import '../../services/recherche_tief_service.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import 'kaninchenbau/models/thread.dart' show FactCheck;
+import 'recherche_tief/rt_staerke.dart';
+import 'recherche_tief/tiefer_graben_screen.dart';
 
 Future<void> openSource(String url) async {
   final uri = Uri.tryParse(url);
@@ -99,10 +102,16 @@ class _ClaimCheckViewState extends State<ClaimCheckView> {
             );
           }
           if (r.empty) {
-            return const Text(
-              'Dazu gibt es noch keinen veröffentlichten Faktencheck. '
-              'Das heißt nicht, dass es stimmt oder falsch ist.',
-              style: grey,
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Dazu gibt es noch keinen veröffentlichten Faktencheck. '
+                  'Das heißt nicht, dass es stimmt oder falsch ist.',
+                  style: grey,
+                ),
+                OriginalSourcesView(widget.claim),
+              ],
             );
           }
           return Material(
@@ -118,8 +127,111 @@ class _ClaimCheckViewState extends State<ClaimCheckView> {
                     'Achte darauf, ob wirklich deine Aussage geprüft wurde. '
                     'Du entscheidest selbst.',
                     style: grey),
+                OriginalSourcesView(widget.claim),
               ],
             ),
+          );
+        },
+      );
+}
+
+/// Original sources about a claim (laws, rulings, studies, archive documents)
+/// before reports, each with its evidence strength, and a way to dig deeper.
+/// Used under the fact checks, also on "Quellenlage" cards in the chats.
+class OriginalSourcesView extends StatefulWidget {
+  const OriginalSourcesView(this.claim, {super.key, this.service});
+
+  final String claim;
+  final RechercheTiefService? service;
+
+  @override
+  State<OriginalSourcesView> createState() => _OriginalSourcesViewState();
+}
+
+class _OriginalSourcesViewState extends State<OriginalSourcesView> {
+  // Chat cards are built again while scrolling.
+  static final _known = <String, Future<RtEvidence>>{};
+
+  Future<RtEvidence> get _evidence => _known.putIfAbsent(widget.claim,
+      () => (widget.service ?? RechercheTiefService()).belege(widget.claim));
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<RtEvidence>(
+        future: _evidence,
+        builder: (context, snap) {
+          const grey = TextStyle(color: Colors.white70, fontSize: 14);
+          final children = <Widget>[
+            const SizedBox(height: 14),
+            const Text('Quellenlage',
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600)),
+          ];
+          if (snap.hasError) {
+            children.add(Row(
+              children: [
+                const Expanded(
+                    child: Text('Die Quellen antworten gerade nicht.',
+                        style: grey)),
+                TextButton(
+                  onPressed: () => setState(() => _known.remove(widget.claim)),
+                  child: const Text('Noch einmal'),
+                ),
+              ],
+            ));
+          } else if (!snap.hasData) {
+            children.add(const Padding(
+              padding: EdgeInsets.symmetric(vertical: 8),
+              child: Text('Suche Gesetze, Urteile, Studien und Berichte …',
+                  style: grey),
+            ));
+          } else {
+            final ev = snap.data!;
+            final top = ev.items.take(3).toList();
+            if (top.isEmpty) {
+              children.add(const Text(
+                  'Keine passende Quelle gefunden. Die Aussage bleibt offen.',
+                  style: grey));
+            }
+            for (final i in top) {
+              children.add(Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    PlainText('${i.kindLabel}: ${i.title}',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            color: Colors.white, fontSize: 14)),
+                    if (i.excerpt.isNotEmpty)
+                      PlainText(i.excerpt,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: grey),
+                    RtSourceLine(i.source, i.url, strength: i.strength),
+                  ],
+                ),
+              ));
+            }
+          }
+          children.add(Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              onPressed: () => Navigator.push<void>(
+                context,
+                MaterialPageRoute(
+                    builder: (_) => TieferGrabenScreen(topic: widget.claim)),
+              ),
+              child: const Text('Mehr dazu: Gegenseite, Widersprüche, Spuren'),
+            ),
+          ));
+          return Material(
+            type: MaterialType.transparency,
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: children),
           );
         },
       );

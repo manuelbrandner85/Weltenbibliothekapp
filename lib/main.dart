@@ -86,6 +86,7 @@ import 'widgets/realtime_notification_host.dart'; // 🔔 v95 In-App Activity Ba
 // 🔔 v95
 import 'services/pip_service.dart'; // 📺 B10.3 PiP
 import 'services/feature_flags.dart'; // 🚩 v5.44.2 Phase-2-Toggle-System
+import 'screens/materie/recherche_tief/beobachten_screen.dart'; // Beobachten push (v154)
 
 void main() => http.runWithClient(
       _startApp,
@@ -189,6 +190,11 @@ Future<void> _startApp() async {
             break;
           case 'achievement':
             nav.pushNamed('/achievements');
+            break;
+          case 'research_watch':
+            // Beobachten (v154): open the watched topics with what is new.
+            nav.push(MaterialPageRoute<void>(
+                builder: (_) => const BeobachtenScreen()));
             break;
           case 'like':
           case 'comment':

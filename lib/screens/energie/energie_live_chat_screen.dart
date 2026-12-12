@@ -60,6 +60,7 @@ import '../../widgets/offline_indicator.dart'; // 📡 OFFLINE INDICATOR (NEW Ph
 // ✨ Batch-1 Chat-Erweiterungen
 import '../../widgets/chat/chat_markdown_text.dart';
 import '../../widgets/chat/chat_emoji_picker_button.dart';
+import '../materie/recherche_tief/live_rueckblick_screen.dart';
 import '../../widgets/chat/chat_status_banner.dart';
 import '../../widgets/chat/chat_new_messages_fab.dart';
 import '../../widgets/chat/chat_unread_badge.dart';
@@ -782,6 +783,9 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                       ),
                       if (!hideHeaders)
                         const LiveCard(
+                            world: 'energie', accent: Color(0xFF9B51E0)),
+                      if (!hideHeaders)
+                        const LiveRueckblickLink(
                             world: 'energie', accent: Color(0xFF9B51E0)),
                       // 🚩 v5.44.2 Phase 2 (Beta): neuer PinsPollsHeader hinter Flag.
                       // Default OFF -> kein Effekt. Toggle via SharedPreferences-Key
@@ -1624,6 +1628,17 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
               },
             ),
             ListTile(
+              leading: const Icon(Icons.fact_check, color: Color(0xFF9B51E0)),
+              title: const Text('Quellenlage anhängen',
+                  style: TextStyle(color: Colors.white)),
+              subtitle: const Text('Prüft die Aussage mit Faktenchecks und Originalquellen',
+                  style: TextStyle(color: Colors.white54)),
+              onTap: () {
+                Navigator.pop(context);
+                _attachEvidence(msg);
+              },
+            ),
+            ListTile(
               leading: const Icon(Icons.add_reaction, color: Color(0xFF9B51E0)),
               title: const Text(
                 'Reaktion hinzufügen',
@@ -1931,6 +1946,19 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
         ),
       ),
     );
+  }
+
+  /// Answers a message with its evidence: a "Stimmt das?" card that shows
+  /// fact checks and original sources for the message text.
+  Future<void> _attachEvidence(Map<String, dynamic> msg) async {
+    final text = (msg['message'] ?? msg['content'] ?? '').toString().trim();
+    if (text.length < 3 || !mounted || _isSending) return;
+    final draft = _messageController.text;
+    setState(() => _replyingTo = msg);
+    _messageController.text =
+        'Stimmt das? ${text.length > 280 ? text.substring(0, 280) : text}';
+    await _sendMessage();
+    if (mounted) _messageController.text = draft;
   }
 
   // 💬 SWIPE TO REPLY
