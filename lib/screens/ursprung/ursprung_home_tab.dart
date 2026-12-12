@@ -1,6 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
-import '../../services/mentor_service.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_turntable.dart';
 import '../../widgets/daily_practice_card.dart';
@@ -40,9 +39,6 @@ class UrsprungHomeTab extends StatelessWidget {
       world: WBWorld.ursprung,
       today: DailyRevelationCard.today(DailyRevelationCard.ursprungInsights),
       practices: DailyPracticeCard.ursprungPractices,
-      mentor: MentorPersonality.alchemist,
-      mentorLabel: 'Alchemist fragen',
-      mentorSub: 'KI-Mentor für Bewusstsein und Wandel',
       learnPhoto: wbToolPhoto('ursprung_lernen'),
       learnSub: 'Alle Module, frei zu öffnen',
       learnFooter: const _Sources(),

@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../services/ambient_service.dart';
-import '../../services/mentor_service.dart';
 import '../../widgets/daily_path_widget.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../shared/world_news_screen.dart';
 import '../shared/world_saved_screen.dart';
-import '../ursprung/mentor_session_screen.dart';
 import '../vorhang/tools/power_tools.dart';
 import 'kaninchenbau/kaninchenbau_screen.dart';
 import 'tools/osint_tools_hub.dart';
@@ -94,17 +92,6 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
           label: 'Neues',
           sub: 'Artikel, Themen und Gespräche',
           onTap: () => _go(const WorldNewsScreen(world: WBWorld.materie)),
-        ),
-        WBTodayLink(
-          icon: Icons.forum_outlined,
-          label: 'Forscher fragen',
-          sub: 'KI-Mentor für Wissenschaft und Fakten',
-          onTap: () => _go(
-            const MentorSessionScreen(
-              personality: MentorPersonality.forscher,
-              world: 'materie',
-            ),
-          ),
         ),
       ],
       ways: [

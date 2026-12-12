@@ -6,6 +6,12 @@
 // filters. The complex Materie "Kaninchenbau" OSINT engine is intentionally
 // NOT touched.
 
+import '../../widgets/beleg_staerke.dart' show BelegInfo;
+import '../../services/mentor_kontext.dart';
+import '../../theme/wb_cinematic_tokens.dart' show WBWorld;
+import '../../widgets/wissen/lese_begleiter.dart'
+    show BelegEinschaetzen, BrueckenKarte;
+import '../../widgets/wissen/mentor_begleiter.dart' show oeffneMentor;
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -32,6 +38,9 @@ class ResearchItem {
   final String? sourceLabel;
   final String? sourceUrl;
 
+  /// How well the item is backed, when the source says so.
+  final BelegInfo? beleg;
+
   const ResearchItem({
     required this.id,
     required this.title,
@@ -41,6 +50,7 @@ class ResearchItem {
     this.icon,
     this.sourceLabel,
     this.sourceUrl,
+    this.beleg,
   });
 }
 
@@ -164,7 +174,8 @@ class _ResearchModuleState extends State<ResearchModule> {
       backgroundColor: widget.surface,
       shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (_) => _ResearchDetailSheet(item: item, accent: widget.accent),
+      builder: (_) => _ResearchDetailSheet(
+          item: item, accent: widget.accent, world: widget.world),
     );
   }
 
@@ -455,7 +466,9 @@ class _ResearchCard extends StatelessWidget {
 class _ResearchDetailSheet extends StatelessWidget {
   final ResearchItem item;
   final Color accent;
-  const _ResearchDetailSheet({required this.item, required this.accent});
+  final String world;
+  const _ResearchDetailSheet(
+      {required this.item, required this.accent, required this.world});
 
   Future<void> _openSource() async {
     final url = item.sourceUrl;
@@ -509,6 +522,32 @@ class _ResearchDetailSheet extends StatelessWidget {
               item.detail,
               style: const TextStyle(
                   color: Colors.white70, fontSize: 14, height: 1.65),
+            ),
+            const SizedBox(height: 16),
+            BelegEinschaetzen(
+              aussage: '${item.title}. ${item.summary}',
+              quelle: item.sourceLabel ?? item.sourceUrl ?? '',
+              beleg: item.beleg,
+            ),
+            // Ask the mentor about exactly this item; he gets it as context.
+            TextButton.icon(
+              icon: Icon(Icons.psychology_outlined, color: accent, size: 20),
+              label: Text('Den Mentor dazu fragen',
+                  style: TextStyle(color: accent, fontSize: 15)),
+              onPressed: () {
+                MentorKontext.setzen(
+                  welt: world,
+                  titel: item.title,
+                  text: '${item.summary}\n\n${item.detail}',
+                );
+                oeffneMentor(context, WBWorld.values.firstWhere(
+                    (w) => w.name == world,
+                    orElse: () => WBWorld.materie));
+              },
+            ),
+            BrueckenKarte(
+              welt: world,
+              text: '${item.title}. ${item.summary} ${item.detail}',
             ),
             if (item.sourceUrl != null && item.sourceUrl!.isNotEmpty) ...[
               const SizedBox(height: 20),

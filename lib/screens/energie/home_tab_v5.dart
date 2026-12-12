@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../data/moon_day_advice.dart';
-import '../../services/mentor_service.dart';
 import '../../services/moon_calculator.dart';
 import '../../services/tabbar_service.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
@@ -9,7 +8,6 @@ import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../shared/world_news_screen.dart';
 import '../shared/world_saved_screen.dart';
-import '../ursprung/mentor_session_screen.dart';
 import 'calculators/audio_meditation_screen.dart';
 import 'chakra_hub_screen.dart';
 import 'energie_live_chat_screen.dart';
@@ -67,17 +65,6 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5> {
           label: 'Zusammen meditieren',
           sub: 'Im Chat starten, andere machen mit',
           onTap: () => _go(const EnergieLiveChatScreen()),
-        ),
-        WBTodayLink(
-          icon: Icons.forum_outlined,
-          label: 'Heiler fragen',
-          sub: 'KI-Mentor für Ruhe und innere Arbeit',
-          onTap: () => _go(
-            const MentorSessionScreen(
-              personality: MentorPersonality.heiler,
-              world: 'energie',
-            ),
-          ),
         ),
       ],
       ways: [

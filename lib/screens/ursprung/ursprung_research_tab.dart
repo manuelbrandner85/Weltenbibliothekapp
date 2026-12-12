@@ -5,9 +5,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
-import '../../services/mentor_service.dart';
 import '../../services/ursprung_topics_service.dart';
-import 'mentor_session_screen.dart';
 import '../shared/research_module.dart';
 import 'ursprung_modules_screen.dart';
 
@@ -65,63 +63,12 @@ class UrsprungResearchTab extends StatelessWidget {
           const Padding(
             padding: EdgeInsets.only(bottom: 10, top: 4),
             child: Text(
-              'Dein Mentor & Module',
+              'Module',
               style: TextStyle(
                   color: _cyan, fontSize: 16, fontWeight: FontWeight.bold),
             ),
           ),
-          GestureDetector(
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => const MentorSessionScreen(
-                  personality: MentorPersonality.alchemist,
-                  world: 'ursprung',
-                ),
-              ),
-            ),
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(16),
-              decoration: WBBoxDecoration(
-                world: WBWorld.ursprung,
-                gradient: LinearGradient(
-                  colors: [_surface, _cyan.withValues(alpha: 0.12)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(14),
-                border: const Border(left: BorderSide(color: _cyan, width: 3)),
-              ),
-              child: Row(
-                children: [
-                  const Icon(Icons.all_inclusive, color: _cyan, size: 32),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text('Der Alchemist',
-                            style: TextStyle(
-                                color: _cyan,
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold)),
-                        const SizedBox(height: 3),
-                        Text(
-                          'KI-Mentor für Bewusstsein & hermetisches Wissen',
-                          style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.65),
-                              fontSize: 14),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Icon(Icons.arrow_forward_ios, color: _cyan, size: 14),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 10),
+          // The mentor sits in the top bar of every page of this world.
           OutlinedButton.icon(
             icon: const Icon(Icons.school_outlined, size: 18),
             label: const Text('Alle Ursprung-Module öffnen'),

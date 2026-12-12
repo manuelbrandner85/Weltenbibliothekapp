@@ -7,6 +7,8 @@ import '../../services/annotation_service.dart'; // 🖍️ L3 Highlight + Notiz
 import '../../widgets/chat/chat_markdown_text.dart';
 import '../../services/storage_service.dart';
 import '../../services/unified_knowledge_service.dart';
+import '../../services/wissen_service.dart' show WissenOrt;
+import '../../widgets/wissen/lese_begleiter.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// ============================================
@@ -429,6 +431,25 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                           buttonItems: [
                             ...editable.contextMenuButtonItems,
                             ContextMenuButtonItem(
+                              label: 'Erklären',
+                              onPressed: () {
+                                final sel = editable.textEditingValue.selection;
+                                final text = sel
+                                    .textInside(editable.textEditingValue.text)
+                                    .trim();
+                                editable.hideToolbar();
+                                if (text.length < 2) return;
+                                zeigeErklaerung(
+                                  this.context,
+                                  begriff: text.length > 80
+                                      ? text.substring(0, 80)
+                                      : text,
+                                  kontext: widget.entry.fullContent,
+                                  welt: widget.entry.world,
+                                );
+                              },
+                            ),
+                            ContextMenuButtonItem(
                               label: 'Notiz',
                               onPressed: () {
                                 final sel = editable.textEditingValue.selection;
@@ -449,6 +470,21 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                     ),
                   ),
                 ),
+
+                // Reading companion: key points, terms, questions to keep,
+                // and the same idea in the other worlds.
+                if (widget.entry.fullContent.trim().isNotEmpty)
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+                    sliver: SliverToBoxAdapter(
+                      child: LeseBegleiter(
+                        welt: widget.entry.world,
+                        titel: widget.entry.title,
+                        text: widget.entry.fullContent,
+                        ort: WissenOrt(art: 'lokal', id: widget.entry.id),
+                      ),
+                    ),
+                  ),
 
                 // User Note Section
                 if (_userNote.isNotEmpty)

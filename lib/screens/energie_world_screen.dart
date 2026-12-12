@@ -127,6 +127,8 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
         appBar: WBGlassAppBar(
           world: WBWorld.energie,
           showWorldSwitcher: true,
+          // On the start page the mentor has his own area at the top.
+          showMentor: _currentIndex != 0,
           titleWidget: Text(
             'Energie',
             style: GoogleFonts.inter(

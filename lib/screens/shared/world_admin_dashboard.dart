@@ -39,6 +39,7 @@ import '../../services/supabase_service.dart';
 import '../../services/world_admin_service.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/responsive_web_container.dart';
+import '../wissen/wissen_luecken_section.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
@@ -542,6 +543,8 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
       case 'insights':
         return _InsightsTab(
             accent: _accent, accentBright: _accentBright, admin: admin);
+      case 'wissen_luecken':
+        return WissenLueckenSection(accent: _accentBright);
       case 'control':
         return _ControlTab(
             accent: _accent, accentBright: _accentBright, admin: admin);

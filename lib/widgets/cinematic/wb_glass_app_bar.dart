@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../wb/wb_box_decoration.dart';
 import '../world_switcher_pill.dart';
+import '../wissen/mentor_begleiter.dart';
 
 /// Glassmorphic Welt-AppBar mit subtiler Welt-Akzent-Linie unten.
 ///
@@ -27,6 +28,10 @@ class WBGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
   /// User direkt zwischen den Welten springen kann.
   final bool showWorldSwitcher;
 
+  /// The world's mentor is one tap away on every page of a world. Pages that
+  /// already are a conversation with him turn this off.
+  final bool showMentor;
+
   const WBGlassAppBar({
     super.key,
     this.title,
@@ -38,6 +43,7 @@ class WBGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.showAccentLine = true,
     this.bottom,
     this.showWorldSwitcher = false,
+    this.showMentor = true,
   });
 
   /// World names stay on one line next to the world switcher. Without room
@@ -135,6 +141,8 @@ class WBGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
                             ),
                           ),
                           ...actions,
+                          if (showMentor && _worldKey != null)
+                            MentorKnopf(world: world),
                           if (showWorldSwitcher && _worldKey != null) ...[
                             const SizedBox(width: WBSpace.sm),
                             WorldSwitcherPill(currentWorld: _worldKey!),

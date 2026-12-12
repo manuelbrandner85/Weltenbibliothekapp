@@ -1,3 +1,5 @@
+import '../../services/wissen_service.dart' show WissenOrt;
+import '../../widgets/wissen/lese_begleiter.dart';
 import 'package:weltenbibliothek/utils/wb_error_text.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
@@ -354,7 +356,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
   Widget _buildTheoryTab() {
     final text = (_module?['theory_content'] as String?) ?? '';
     return _buildRichTextScroll(text,
-        padding: const EdgeInsets.fromLTRB(20, 110, 20, 32));
+        padding: const EdgeInsets.fromLTRB(20, 110, 20, 32), begleiter: true);
   }
 
   // ── Tab 2: Case Study ─────────────────────────────────────────
@@ -1021,7 +1023,8 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
   }
 
   // ── Markdown-ish RichText renderer (NO flutter_markdown) ──────
-  Widget _buildRichTextScroll(String text, {required EdgeInsets padding}) {
+  Widget _buildRichTextScroll(String text,
+      {required EdgeInsets padding, bool begleiter = false}) {
     final lines = text.split('\n');
     final spans = <Widget>[];
     for (final raw in lines) {
@@ -1172,6 +1175,18 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
             ),
           ),
         ...spans,
+        // Reading companion below the theory.
+        if (begleiter && text.trim().isNotEmpty) ...[
+          const SizedBox(height: 24),
+          LeseBegleiter(
+            welt: 'ursprung',
+            titel: (_module?['title'] as String?) ?? widget.moduleCode,
+            text: text,
+            ort: WissenOrt(art: 'ursprung_modul', code: widget.moduleCode),
+            quelleTabelle: 'ursprung_modules',
+            quelleId: widget.moduleCode,
+          ),
+        ],
       ],
     );
   }

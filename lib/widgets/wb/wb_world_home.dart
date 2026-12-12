@@ -8,6 +8,7 @@ import '../../screens/materie/kaninchenbau/kaninchenbau_screen.dart';
 import '../../services/storage_service.dart';
 import '../cinematic/wb_adaptive_backdrop.dart';
 import '../cinematic/wb_glass_app_bar.dart';
+import '../wissen/mentor_begleiter.dart';
 import 'wb_box_decoration.dart';
 import 'wb_panel.dart';
 import 'wb_photo_tile.dart';
@@ -165,6 +166,10 @@ class _WBWorldHomeState extends State<WBWorldHome> {
                         ),
                       ),
                     ),
+                  // The world's mentor walks along: where the user was last
+                  // and the next best thing, said calmly.
+                  MentorBereich(world: widget.world),
+                  const SizedBox(height: 16),
                   _today(accent),
                   const SizedBox(height: 28),
                   // Two per row, on a wide window four. A last one alone is wide.
