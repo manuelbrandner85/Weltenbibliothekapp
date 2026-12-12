@@ -224,8 +224,8 @@ HorizontalPosition horizontalPosition(
   final b = p.latitude * _rad;
   final ra = math.atan2(
       math.sin(l) * math.cos(eps) - math.tan(b) * math.sin(eps), math.cos(l));
-  final dec = math.asin(math.sin(b) * math.cos(eps) +
-      math.cos(b) * math.sin(eps) * math.sin(l));
+  final dec = math.asin(
+      math.sin(b) * math.cos(eps) + math.cos(b) * math.sin(eps) * math.sin(l));
   final h = (_gmstDegrees(jd) + lon) * _rad - ra;
   final phi = lat * _rad;
   final alt = math.asin(math.sin(phi) * math.sin(dec) +
@@ -332,8 +332,7 @@ double moonIlluminatedFraction(DateTime time) {
 /// Nächster Zeitpunkt nach [fromUtc], an dem die Elongation [targetDegrees]
 /// erreicht (0 Neumond, 90 erstes Viertel, 180 Vollmond, 270 letztes Viertel).
 DateTime? nextMoonPhase(DateTime fromUtc, double targetDegrees) {
-  double g(double ms) =>
-      _wrap180(moonElongation(_fromMs(ms)) - targetDegrees);
+  double g(double ms) => _wrap180(moonElongation(_fromMs(ms)) - targetDegrees);
   const stepMs = 6 * 3600 * 1000;
   var a = fromUtc.toUtc().millisecondsSinceEpoch.toDouble();
   var ga = g(a);

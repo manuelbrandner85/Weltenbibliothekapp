@@ -577,8 +577,7 @@ class _BiodiversityScreenState extends State<BiodiversityScreen> {
                   onSelected: (_) => _radiusWaehlen(r),
                   backgroundColor: _kSurface,
                   selectedColor: _kCyan.withValues(alpha: 0.22),
-                  side: BorderSide(
-                      color: _radius == r ? _kCyan : _kLinie),
+                  side: BorderSide(color: _radius == r ? _kCyan : _kLinie),
                   labelStyle: TextStyle(
                       color: _radius == r ? _kText : _kMuted,
                       fontSize: 14,
@@ -907,7 +906,9 @@ class _BiodiversityScreenState extends State<BiodiversityScreen> {
             OutlinedButton.icon(
               onPressed: () => unawaited(_load(more: true)),
               icon: Icon(
-                  fehler != null ? Icons.refresh_rounded : Icons.expand_more_rounded,
+                  fehler != null
+                      ? Icons.refresh_rounded
+                      : Icons.expand_more_rounded,
                   size: 18),
               label: Text(fehler != null ? 'Erneut versuchen' : 'Mehr laden'),
               style: OutlinedButton.styleFrom(
@@ -1512,7 +1513,8 @@ class _ArtSteckbriefScreenState extends State<_ArtSteckbriefScreen> {
     if (fotos.isEmpty) {
       return SizedBox(
         height: math.min(hoehe, 200.0),
-        child: _loading ? const ColoredBox(color: _kPlatz) : const _FotoErsatz(),
+        child:
+            _loading ? const ColoredBox(color: _kPlatz) : const _FotoErsatz(),
       );
     }
     final n = fotos.length;
@@ -1550,8 +1552,7 @@ class _ArtSteckbriefScreenState extends State<_ArtSteckbriefScreen> {
                       icon: Icons.chevron_right_rounded,
                       gespiegelt: true,
                       tooltip: 'Vorheriges Foto',
-                      onPressed:
-                          aktiv > 0 ? () => _blaettern(-1, n) : null,
+                      onPressed: aktiv > 0 ? () => _blaettern(-1, n) : null,
                     ),
                   ),
                 ),
@@ -1563,8 +1564,7 @@ class _ArtSteckbriefScreenState extends State<_ArtSteckbriefScreen> {
                     child: _RundKnopf(
                       icon: Icons.chevron_right_rounded,
                       tooltip: 'Nächstes Foto',
-                      onPressed:
-                          aktiv < n - 1 ? () => _blaettern(1, n) : null,
+                      onPressed: aktiv < n - 1 ? () => _blaettern(1, n) : null,
                     ),
                   ),
                 ),
@@ -1597,8 +1597,8 @@ class _ArtSteckbriefScreenState extends State<_ArtSteckbriefScreen> {
             children: [
               const Padding(
                 padding: EdgeInsets.only(top: 2),
-                child: Icon(Icons.info_outline_rounded,
-                    color: _kMuted, size: 16),
+                child:
+                    Icon(Icons.info_outline_rounded, color: _kMuted, size: 16),
               ),
               const SizedBox(width: 6),
               Expanded(
@@ -1638,8 +1638,7 @@ class _ArtSteckbriefScreenState extends State<_ArtSteckbriefScreen> {
         runSpacing: 6,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          _Gruppenmarke(
-              (t != null && t.group.isNotEmpty) ? t.group : _o.group),
+          _Gruppenmarke((t != null && t.group.isNotEmpty) ? t.group : _o.group),
           if (rang.isNotEmpty)
             Text('Rang: $rang',
                 style: const TextStyle(color: _kMuted, fontSize: 14)),
@@ -1728,8 +1727,7 @@ class _ArtSteckbriefScreenState extends State<_ArtSteckbriefScreen> {
               style: TextStyle(
                   color: _kText, fontSize: 17, fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
-          if (o.place.isNotEmpty)
-            _infoZeile(Icons.place_rounded, o.place),
+          if (o.place.isNotEmpty) _infoZeile(Icons.place_rounded, o.place),
           if (o.date.isNotEmpty)
             _infoZeile(Icons.event_rounded, 'Gesehen am ${artDatum(o.date)}'),
           if (o.place.isEmpty && o.date.isEmpty)
@@ -1859,9 +1857,7 @@ class _RundKnopf extends StatelessWidget {
       child: IconButton(
         tooltip: tooltip,
         onPressed: onPressed,
-        icon: gespiegelt
-            ? Transform.flip(flipX: true, child: glyph)
-            : glyph,
+        icon: gespiegelt ? Transform.flip(flipX: true, child: glyph) : glyph,
       ),
     );
   }
@@ -1958,7 +1954,8 @@ class _Gefaehrdungsband extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final status = g?.status ?? '';
-    final label = (g?.label.isNotEmpty ?? false) ? g!.label : _stufenText(status);
+    final label =
+        (g?.label.isNotEmpty ?? false) ? g!.label : _stufenText(status);
     final behoerde = g?.authority ?? '';
     final quelle = behoerde.isNotEmpty ? 'Einstufung: $behoerde' : '';
 
@@ -2106,8 +2103,7 @@ class _Stammbaum extends StatelessWidget {
                 ),
                 Expanded(
                   child: Container(
-                      width: 2,
-                      color: letztes ? Colors.transparent : _kLinie),
+                      width: 2, color: letztes ? Colors.transparent : _kLinie),
                 ),
               ],
             ),

@@ -28,10 +28,8 @@ void main() {
     test('keine doppelten Namen, IDs oder Glottocodes', () {
       final namen = kVoelker.map((v) => v.name).toList();
       final ids = kVoelker.map((v) => v.id).toList();
-      final codes = kVoelker
-          .map((v) => v.glottocode)
-          .where((c) => c.isNotEmpty)
-          .toList();
+      final codes =
+          kVoelker.map((v) => v.glottocode).where((c) => c.isNotEmpty).toList();
       expect(namen.toSet().length, namen.length);
       expect(ids.toSet().length, ids.length);
       expect(codes.toSet().length, codes.length);
@@ -105,8 +103,7 @@ void main() {
     });
 
     test('Wikipedia-Titel passen zur Server-Prüfung', () {
-      final erlaubt =
-          RegExp(r"^[\p{L}\p{M}\p{N} _.,'()\-–]+$", unicode: true);
+      final erlaubt = RegExp(r"^[\p{L}\p{M}\p{N} _.,'()\-–]+$", unicode: true);
       for (final v in kVoelker) {
         expect(v.wikiTitel.length, lessThanOrEqualTo(120), reason: v.name);
         expect(erlaubt.hasMatch(v.wikiTitel), isTrue, reason: v.wikiTitel);

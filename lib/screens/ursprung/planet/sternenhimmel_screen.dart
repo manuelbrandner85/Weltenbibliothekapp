@@ -226,7 +226,8 @@ class _Apod {
       hdUrl: s('hdUrl'),
       thumbnailUrl: s('thumbnailUrl'),
       copyright: s('copyright'),
-      sourceUrl: s('sourceUrl').isNotEmpty ? s('sourceUrl') : 'https://apod.nasa.gov',
+      sourceUrl:
+          s('sourceUrl').isNotEmpty ? s('sourceUrl') : 'https://apod.nasa.gov',
     );
   }
 }
@@ -351,7 +352,7 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
       if (mounted && request == _skyRequest) {
         setState(() => _skyError =
             'Live-Daten zu Planeten und ISS konnten nicht geladen werden. '
-            'Mond, Sonne und Kalender funktionieren weiter.');
+                'Mond, Sonne und Kalender funktionieren weiter.');
       }
     } finally {
       if (mounted && request == _skyRequest) {
@@ -389,8 +390,8 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       backgroundColor: _kUrSurface,
-      content: Text(text,
-          style: const TextStyle(color: Colors.white, fontSize: 14)),
+      content:
+          Text(text, style: const TextStyle(color: Colors.white, fontSize: 14)),
     ));
   }
 
@@ -670,8 +671,9 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
       );
     } else if (apod == null) {
       content = _errorBox(
-          _apodError ?? 'Das Astronomiebild des Tages ist gerade nicht '
-              'erreichbar.',
+          _apodError ??
+              'Das Astronomiebild des Tages ist gerade nicht '
+                  'erreichbar.',
           onRetry: _loadApod);
     } else {
       content = _apodContent(apod);
@@ -826,8 +828,7 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
     final place = _ownLocation ? 'Dein Standort' : 'Mitte Deutschlands';
     final ns = _lat >= 0 ? 'N' : 'S';
     final ew = _lon >= 0 ? 'O' : 'W';
-    final coords =
-        '${_de(_lat.abs(), 2)}° $ns, ${_de(_lon.abs(), 2)}° $ew';
+    final coords = '${_de(_lat.abs(), 2)}° $ns, ${_de(_lon.abs(), 2)}° $ew';
     return _card(
       padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
       child: Column(
@@ -842,8 +843,10 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
                   style: const TextStyle(color: Colors.white, fontSize: 14)),
             ),
           ]),
-          Text('Zeiten in der Ortszeit deines Geräts · berechnet um '
-              '${_hm(_now)} Uhr', style: _muted),
+          Text(
+              'Zeiten in der Ortszeit deines Geräts · berechnet um '
+              '${_hm(_now)} Uhr',
+              style: _muted),
           Wrap(spacing: 4, children: [
             TextButton.icon(
               onPressed: _locating ? null : _useMyLocation,
@@ -856,7 +859,9 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
                   : const Icon(Icons.location_on_rounded,
                       color: _kCyan, size: 18),
               label: Text(
-                  _locating ? 'Standort wird ermittelt …' : 'Meinen Standort verwenden',
+                  _locating
+                      ? 'Standort wird ermittelt …'
+                      : 'Meinen Standort verwenden',
                   style: const TextStyle(color: _kCyan, fontSize: 14)),
             ),
             if (_ownLocation)
@@ -918,7 +923,8 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
                             fontSize: 20,
                             fontWeight: FontWeight.w600)),
                     const SizedBox(height: 4),
-                    Text('${p.illuminationPercent} % beleuchtet · '
+                    Text(
+                        '${p.illuminationPercent} % beleuchtet · '
                         '${p.waxing ? 'zunehmend' : 'abnehmend'}',
                         style: _body),
                     const SizedBox(height: 4),
@@ -950,7 +956,8 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
           ]),
           const SizedBox(height: 12),
           if (_nextFull != null)
-            Text('Nächster Vollmond: ${_date(_nextFull!)}, ${_hm(_nextFull!)} Uhr',
+            Text(
+                'Nächster Vollmond: ${_date(_nextFull!)}, ${_hm(_nextFull!)} Uhr',
                 style: _body),
           if (_nextNew != null)
             Text('Nächster Neumond: ${_date(_nextNew!)}, ${_hm(_nextNew!)} Uhr',
@@ -1130,7 +1137,8 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
         color: Colors.white.withValues(alpha: up ? 0.04 : 0.02),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
-            color: (up ? color : Colors.white).withValues(alpha: up ? 0.3 : 0.1)),
+            color:
+                (up ? color : Colors.white).withValues(alpha: up ? 0.3 : 0.1)),
       ),
       child: Row(children: [
         Icon(
@@ -1143,7 +1151,8 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
             size: 20),
         const SizedBox(width: 12),
         Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(b.name,
                 style: TextStyle(
                     color: up ? Colors.white : Colors.white54,
@@ -1275,8 +1284,7 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
                     decoration: WBBoxDecoration(
                       color: _kCyan.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(10),
-                      border:
-                          Border.all(color: _kCyan.withValues(alpha: 0.3)),
+                      border: Border.all(color: _kCyan.withValues(alpha: 0.3)),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1292,10 +1300,14 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
                     ),
                   ),
                   fact('Durchmesser', p.diameter),
-                  fact(name == 'Mond' ? 'Mittlere Entfernung'
-                      : 'Mittlere Entfernung zur Sonne', p.distance),
+                  fact(
+                      name == 'Mond'
+                          ? 'Mittlere Entfernung'
+                          : 'Mittlere Entfernung zur Sonne',
+                      p.distance),
                   fact('Tageslänge', p.dayLength),
-                  fact(name == 'Mond' ? 'Umlaufzeit' : 'Umlaufzeit um die Sonne',
+                  fact(
+                      name == 'Mond' ? 'Umlaufzeit' : 'Umlaufzeit um die Sonne',
                       p.orbit),
                   fact('Monde', p.moons),
                   fact('Name und Mythologie', p.mythology),
@@ -1502,8 +1514,7 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
 
   Widget _eclipseSection() {
     final now = DateTime.now().toUtc();
-    final upcoming =
-        kEclipses.where((e) => e.maximumUtc.isAfter(now)).toList();
+    final upcoming = kEclipses.where((e) => e.maximumUtc.isAfter(now)).toList();
     return _card(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1535,8 +1546,12 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(children: [
-                      Icon(solar ? Icons.wb_sunny_rounded : Icons.nightlight_round,
-                          color: color, size: 18),
+                      Icon(
+                          solar
+                              ? Icons.wb_sunny_rounded
+                              : Icons.nightlight_round,
+                          color: color,
+                          size: 18),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text('$kind · ${e.type}',
@@ -1641,7 +1656,8 @@ class _MoonPainter extends CustomPainter {
       canvas.clipPath(Path()..addOval(Rect.fromCircle(center: c, radius: r)));
       canvas.drawPath(path, lit);
       // Dezente Maria (dunkle Tiefebenen) als ruhige Flecken.
-      final mare = Paint()..color = const Color(0xFF8E897D).withValues(alpha: 0.28);
+      final mare = Paint()
+        ..color = const Color(0xFF8E897D).withValues(alpha: 0.28);
       canvas.clipPath(path);
       canvas.drawCircle(c + Offset(-0.22 * r, -0.28 * r), 0.22 * r, mare);
       canvas.drawCircle(c + Offset(0.18 * r, -0.12 * r), 0.16 * r, mare);
@@ -1782,8 +1798,7 @@ class _SkyMapPainter extends CustomPainter {
       canvas.drawCircle(p, dr, Paint()..color = color);
       _label(canvas, b.name, p + Offset(dr + 5, 0),
           Colors.white.withValues(alpha: 0.88),
-          maxX: size.width - 2,
-          flipOffset: 2 * (dr + 5));
+          maxX: size.width - 2, flipOffset: 2 * (dr + 5));
     }
   }
 

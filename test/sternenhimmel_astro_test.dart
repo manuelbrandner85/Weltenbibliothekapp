@@ -37,16 +37,16 @@ void main() {
     const tol = Duration(minutes: 3);
 
     test('21. Juni 2024: 04:43 / 21:33 MESZ', () {
-      final r = riseSet(RiseBody.sun, DateTime.utc(2024, 6, 20, 22),
-          _berlinLat, _berlinLon);
+      final r = riseSet(
+          RiseBody.sun, DateTime.utc(2024, 6, 20, 22), _berlinLat, _berlinLon);
       expect(r.rise, _within(DateTime.utc(2024, 6, 21, 2, 43), tol));
       expect(r.set, _within(DateTime.utc(2024, 6, 21, 19, 33), tol));
       expect(r.alwaysUp, isFalse);
     });
 
     test('21. Dezember 2024: 08:15 / 15:54 MEZ', () {
-      final r = riseSet(RiseBody.sun, DateTime.utc(2024, 12, 20, 23),
-          _berlinLat, _berlinLon);
+      final r = riseSet(
+          RiseBody.sun, DateTime.utc(2024, 12, 20, 23), _berlinLat, _berlinLon);
       expect(r.rise, _within(DateTime.utc(2024, 12, 21, 7, 15), tol));
       expect(r.set, _within(DateTime.utc(2024, 12, 21, 14, 54), tol));
     });
@@ -54,16 +54,16 @@ void main() {
 
   group('Polartag und Polarnacht (Tromsø)', () {
     test('Polarnacht am 21. Dezember: kein Auf- oder Untergang', () {
-      final r = riseSet(
-          RiseBody.sun, DateTime.utc(2024, 12, 20, 23), 69.65, 18.96);
+      final r =
+          riseSet(RiseBody.sun, DateTime.utc(2024, 12, 20, 23), 69.65, 18.96);
       expect(r.rise, isNull);
       expect(r.set, isNull);
       expect(r.alwaysUp, isFalse);
     });
 
     test('Mitternachtssonne am 21. Juni: ganztags über dem Horizont', () {
-      final r = riseSet(
-          RiseBody.sun, DateTime.utc(2024, 6, 20, 22), 69.65, 18.96);
+      final r =
+          riseSet(RiseBody.sun, DateTime.utc(2024, 6, 20, 22), 69.65, 18.96);
       expect(r.rise, isNull);
       expect(r.set, isNull);
       expect(r.alwaysUp, isTrue);
@@ -74,15 +74,15 @@ void main() {
     const tol = Duration(minutes: 5);
 
     test('10. Januar 2024: Aufgang 08:02, Untergang 14:21 MEZ', () {
-      final r = riseSet(RiseBody.moon, DateTime.utc(2024, 1, 9, 23),
-          _berlinLat, _berlinLon);
+      final r = riseSet(
+          RiseBody.moon, DateTime.utc(2024, 1, 9, 23), _berlinLat, _berlinLon);
       expect(r.rise, _within(DateTime.utc(2024, 1, 10, 7, 2), tol));
       expect(r.set, _within(DateTime.utc(2024, 1, 10, 13, 21), tol));
     });
 
     test('25. Januar 2024: Untergang 08:31, Aufgang 15:56 MEZ', () {
-      final r = riseSet(RiseBody.moon, DateTime.utc(2024, 1, 24, 23),
-          _berlinLat, _berlinLon);
+      final r = riseSet(
+          RiseBody.moon, DateTime.utc(2024, 1, 24, 23), _berlinLat, _berlinLon);
       expect(r.set, _within(DateTime.utc(2024, 1, 25, 7, 31), tol));
       expect(r.rise, _within(DateTime.utc(2024, 1, 25, 14, 56), tol));
     });
@@ -148,8 +148,8 @@ void main() {
   group('Himmelsposition', () {
     test('Sonne am Mittag des 21. Juni 2024 in Berlin hoch im Süden', () {
       // Wahrer Mittag Berlin ≈ 11:08 UTC; Höhe ≈ 90 − 52,52 + 23,44.
-      final h = sunHorizontal(DateTime.utc(2024, 6, 21, 11, 8), _berlinLat,
-          _berlinLon);
+      final h = sunHorizontal(
+          DateTime.utc(2024, 6, 21, 11, 8), _berlinLat, _berlinLon);
       expect(h.altitude, closeTo(60.9, 0.5));
       expect(h.azimuth, closeTo(180, 3));
     });
@@ -186,8 +186,7 @@ void main() {
         final y = kEclipses[i].maximumUtc.year;
         expect(y, inInclusiveRange(2027, 2029));
         if (i > 0) {
-          expect(
-              kEclipses[i].maximumUtc.isAfter(kEclipses[i - 1].maximumUtc),
+          expect(kEclipses[i].maximumUtc.isAfter(kEclipses[i - 1].maximumUtc),
               isTrue);
         }
       }

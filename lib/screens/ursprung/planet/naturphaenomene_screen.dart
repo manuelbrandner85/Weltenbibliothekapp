@@ -459,8 +459,7 @@ class _NaturePhenomenaScreenState extends State<NaturePhenomenaScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final anyLoading =
-        _events.loading || _quakes.loading || _volcanoes.loading;
+    final anyLoading = _events.loading || _quakes.loading || _volcanoes.loading;
     return WBScaffold(
       world: WBWorld.ursprung,
       backgroundColor: kNpBg,
@@ -541,8 +540,8 @@ class _NaturePhenomenaScreenState extends State<NaturePhenomenaScreen> {
                     color: k.color,
                     count: _countFor(k),
                     selected: _filter == k.id,
-                    onTap: () => setState(
-                        () => _filter = _filter == k.id ? null : k.id),
+                    onTap: () =>
+                        setState(() => _filter = _filter == k.id ? null : k.id),
                     onInfo: () => showPhenomenonInfo(context, k),
                   ),
               ],
@@ -627,8 +626,8 @@ class _NaturePhenomenaScreenState extends State<NaturePhenomenaScreen> {
             label: 'Vulkan ${v.name}',
             child: GestureDetector(
               onTap: () => _openVolcano(v),
-              child: WBMapPin(
-                  color: kKindVolcano.color, icon: kKindVolcano.icon),
+              child:
+                  WBMapPin(color: kKindVolcano.color, icon: kKindVolcano.icon),
             ),
           ),
         ));
@@ -639,8 +638,7 @@ class _NaturePhenomenaScreenState extends State<NaturePhenomenaScreen> {
 
   Widget _mapView() {
     final markers = _markers();
-    final anyLoading =
-        _events.loading || _quakes.loading || _volcanoes.loading;
+    final anyLoading = _events.loading || _quakes.loading || _volcanoes.loading;
     return Column(
       children: [
         Expanded(
@@ -679,8 +677,7 @@ class _NaturePhenomenaScreenState extends State<NaturePhenomenaScreen> {
                     decoration: BoxDecoration(
                       color: const Color(0xE60E0A08),
                       borderRadius: BorderRadius.circular(12),
-                      border:
-                          Border.all(color: kNpCyan.withValues(alpha: 0.3)),
+                      border: Border.all(color: kNpCyan.withValues(alpha: 0.3)),
                     ),
                     child: const Text(
                       'Für diese Auswahl gibt es gerade keine Einträge '
@@ -931,14 +928,13 @@ class _NaturePhenomenaScreenState extends State<NaturePhenomenaScreen> {
           border: Border.all(color: c, width: 2),
         ),
         child: Text(npNum(q.mag),
-            style: TextStyle(
-                color: c, fontSize: 14, fontWeight: FontWeight.bold)),
+            style:
+                TextStyle(color: c, fontSize: 14, fontWeight: FontWeight.bold)),
       ),
       title: q.place.isEmpty ? 'Erdbeben' : q.place,
       lines: lines,
       tags: [
-        if (q.tsunami)
-          const _SmallTag('Tsunami-Hinweis', Color(0xFF5F9FD9)),
+        if (q.tsunami) const _SmallTag('Tsunami-Hinweis', Color(0xFF5F9FD9)),
         if (alertLabel.isNotEmpty)
           _SmallTag(alertLabel, quakeAlertColor(q.alert)),
       ],
@@ -1151,8 +1147,8 @@ class _FilterChipButton extends StatelessWidget {
                 borderRadius: BorderRadius.circular(22),
                 onTap: onTap,
                 child: Padding(
-                  padding: EdgeInsets.fromLTRB(
-                      12, 8, onInfo == null ? 14 : 4, 8),
+                  padding:
+                      EdgeInsets.fromLTRB(12, 8, onInfo == null ? 14 : 4, 8),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     Icon(icon, color: color, size: 16),
                     const SizedBox(width: 6),
