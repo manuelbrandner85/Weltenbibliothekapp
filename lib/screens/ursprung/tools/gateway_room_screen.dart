@@ -126,7 +126,8 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
       if (!mounted) return;
       setState(() => _audioOn = false);
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Ton lässt sich nicht abspielen. Versuche es nochmal.')));
+          content:
+              Text('Ton lässt sich nicht abspielen. Versuche es nochmal.')));
     }
   }
 

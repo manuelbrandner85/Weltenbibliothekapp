@@ -78,7 +78,8 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
       if (!mounted) return;
       setState(() => _playing = false);
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Ton lässt sich nicht abspielen. Versuche es nochmal.')));
+          content:
+              Text('Ton lässt sich nicht abspielen. Versuche es nochmal.')));
     }
   }
 

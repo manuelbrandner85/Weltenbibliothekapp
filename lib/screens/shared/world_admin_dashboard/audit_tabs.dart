@@ -1147,12 +1147,10 @@ class _AuditLogTabState extends State<_AuditLogTab> {
       final actor = (l['admin_username'] ?? l['actor_id'] ?? l['actor'] ?? '')
           .toString()
           .replaceAll(',', ';');
-      final target = (l['target_username'] ??
-              l['target_identity'] ??
-              l['target_id'] ??
-              '')
-          .toString()
-          .replaceAll(',', ';');
+      final target =
+          (l['target_username'] ?? l['target_identity'] ?? l['target_id'] ?? '')
+              .toString()
+              .replaceAll(',', ';');
       final details = (l['details'] ?? l['reason'] ?? '')
           .toString()
           .replaceAll(',', ';')

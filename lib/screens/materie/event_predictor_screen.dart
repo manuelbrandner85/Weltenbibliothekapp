@@ -1120,7 +1120,8 @@ class _ArchivTabState extends State<_ArchivTab> {
                       const Icon(Icons.link, color: Colors.white54, size: 16),
                       const SizedBox(width: 6),
                       Expanded(
-                        child: Text('Quelle: ${Uri.tryParse(source)?.host ?? source}',
+                        child: Text(
+                            'Quelle: ${Uri.tryParse(source)?.host ?? source}',
                             style: const TextStyle(
                                 color: Colors.white54, fontSize: 13)),
                       ),
