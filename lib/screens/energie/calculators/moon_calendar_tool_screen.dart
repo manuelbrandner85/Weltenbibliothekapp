@@ -23,6 +23,7 @@ import '../../../services/moon_journal_migration.dart';
 import '../../../services/moon_recommendations.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../utils/wb_error_text.dart';
@@ -449,6 +450,23 @@ class _TodayTab extends StatelessWidget {
         const SizedBox(height: 16),
         _FactsRow(snapshot: snapshot),
         const SizedBox(height: 16),
+        RechenwegBox(
+          tool: 'Mondkalender',
+          ueberlieferung: 'mondkalender',
+          schritte: [
+            RechenSchritt('Mondphase', snapshot.phaseLabel,
+                rechnung: 'Länge des Mondes '
+                    '${snapshot.moonLongitude.toStringAsFixed(1)}° minus Länge '
+                    'der Sonne ${snapshot.sunLongitude.toStringAsFixed(1)}° '
+                    'ergibt den Phasenwinkel '
+                    '${snapshot.phaseAngle.toStringAsFixed(1)}°. 0° ist '
+                    'Neumond, 180° Vollmond. Beleuchtet: '
+                    '${snapshot.illuminationPercent}.',
+                merken: false),
+            RechenSchritt('Mondzeichen', snapshot.moonSignName,
+                rechnung: tierkreisWeg(snapshot.moonLongitude), merken: false),
+          ],
+        ),
         SpiritForYou(
           meaning: '${advice.meaning} Der Mond steht in '
               '${snapshot.moonSignName}.',

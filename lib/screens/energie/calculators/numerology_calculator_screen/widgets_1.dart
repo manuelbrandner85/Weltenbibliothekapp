@@ -187,6 +187,27 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             ),
             const SizedBox(height: 12),
           ],
+          if (_profile?.forCalculation != null && lifePath > 0)
+            RechenwegBox(
+              tool: 'Numerologie',
+              ueberlieferung: 'numerologie',
+              accent: const Color(0xFFC79AFF),
+              schritte: [
+                RechenSchritt('Lebenszahl', '$lifePath',
+                    rechnung: lebenszahlWeg(_profile!.birthDate)),
+                if (expression > 0)
+                  RechenSchritt('Ausdruckszahl', '$expression',
+                      rechnung: 'Alle Buchstaben deines Namens nach der '
+                          '${_chaldeanMode ? 'chaldäischen' : 'pythagoreischen'} '
+                          'Tabelle zusammengezählt und verkürzt.'),
+                if (soul > 0)
+                  RechenSchritt('Seelenzahl', '$soul',
+                      rechnung: 'Nur die Vokale A, E, I, O, U deines Namens.'),
+                if (personality > 0)
+                  RechenSchritt('Persönlichkeitszahl', '$personality',
+                      rechnung: 'Nur die Mitlaute deines Namens.'),
+              ],
+            ),
           const SoulReadingCard(),
           if (path != null)
             SpiritForYou(
@@ -534,6 +555,19 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
           ),
           if (day >= 1 && day <= 9) ...[
             const SizedBox(height: 12),
+            if (_profile?.forCalculation != null)
+              RechenwegBox(
+                tool: 'Numerologie',
+                ueberlieferung: 'numerologie',
+                accent: const Color(0xFFC79AFF),
+                schritte: [
+                  RechenSchritt('Persönliches Jahr', '${_personalYear ?? 0}'),
+                  RechenSchritt('Persönlicher Tag', '$day',
+                      rechnung: persoenlicherTagWeg(
+                          _profile!.birthDate, DateTime.now()),
+                      merken: false),
+                ],
+              ),
             SpiritForYou(
               meaning: '${spiritDayTexts[day - 1]} Dein Thema in diesem Monat: '
                   '${month.$1}.',

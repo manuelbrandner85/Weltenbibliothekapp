@@ -24,6 +24,19 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_text.dart' show loadWBSymbols;
 import 'package:weltenbibliothek/config/enhanced_app_themes.dart';
+import 'package:weltenbibliothek/screens/energie/deine_muster_screen.dart' as ww1;
+import 'package:weltenbibliothek/screens/vorhang/quellen_muster_screen.dart' as ww2;
+import 'package:weltenbibliothek/screens/vorhang/symbol_ursprung_screen.dart' as ww3;
+import 'package:weltenbibliothek/services/spirit_muster.dart' as ww4;
+import 'package:weltenbibliothek/services/welten_wissen_service.dart' as ww5;
+import 'package:weltenbibliothek/widgets/energie/uebung_tag_karte.dart' as ww6;
+import 'package:weltenbibliothek/widgets/goetter/lebendiger_gott.dart' as ww7;
+import 'package:weltenbibliothek/screens/ursprung/alte_texte_screen.dart' as ww8;
+import 'package:weltenbibliothek/screens/ursprung/wortlinie_screen.dart' as ww9;
+import 'package:weltenbibliothek/screens/ursprung/draussen_screen.dart' as ww10;
+import 'package:weltenbibliothek/widgets/welten/wissenskarte_blatt.dart' as ww11;
+import 'package:weltenbibliothek/data/unified_map_data.dart' as ww12;
+import 'package:latlong2/latlong.dart' as ww13;
 import 'package:weltenbibliothek/screens/achievements_screen.dart' as s0;
 import 'package:weltenbibliothek/screens/daily_challenges_screen.dart' as s3;
 import 'package:weltenbibliothek/screens/energie/astral_journal_screen.dart' as s5;
@@ -608,6 +621,151 @@ void main() {
     'destiny_card': () => const s131.DestinyCardScreen(),
     'world_posts': () => const n5.WorldPostsScreen(world: nt.WBWorld.materie),
     'energie_day': () => const n1.EnergieDayScreen(),
+    'deine_muster': () => ww1.DeineMusterScreen(eintraege: [
+          for (final e in const [
+            ['Numerologie', 'Lebenszahl', '5', 3],
+            ['Geburtshoroskop 360°', 'Sonne', 'Schütze', 3],
+            ['Numerologie', 'Persönliches Jahr', '4', 2],
+            ['Human Design', 'Typ', 'Generator', 2],
+            ['Kabbala', 'Sephira', '5', 1],
+          ])
+            ww4.MusterEintrag(
+              tool: e[0] as String,
+              label: e[1] as String,
+              wert: e[2] as String,
+              thema: ww4.themaFuer(e[2] as String),
+              am: DateTime(2026, 12, 9 + (e[3] as int)),
+            ),
+        ]),
+    'uebung_tag': () => Scaffold(
+          backgroundColor: const Color(0xFF0B0B0D),
+          body: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 60, 16, 24),
+            children: [
+              ww6.UebungTagKarte(
+                  jetzt: DateTime(2026, 12, 12, 10, 30), ortSuchen: false),
+            ],
+          ),
+        ),
+    'lebendiger_gott': () => Scaffold(
+          backgroundColor: const Color(0xFF0B0B0D),
+          body: Center(
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                for (final z in ww7.GottZustand.values)
+                  ww7.LebendigerGott(
+                    name: 'Isis',
+                    gottId: 'isis',
+                    accent: const Color(0xFFC9A84C),
+                    fallbackEmoji: '🌙',
+                    zustand: z,
+                    sprechText: 'Ich höre dich. Erzähl mir mehr.',
+                    size: 150,
+                    videos: false,
+                  ),
+              ],
+            ),
+          ),
+        ),
+    'god_chat_isis': () {
+      s31.GodOracleChatScreen.openWith = 'Isis';
+      return const s31.GodOracleChatScreen();
+    },
+    'alte_texte': () => const ww8.AlteTexteScreen(initial: [
+          ww5.AltTextInfo(id: 'genesis', titel: 'Schöpfung', stelle: 'Genesis 1,1-5', sprache: 'he', sprachName: 'Hebräisch', kultur: 'Israel'),
+          ww5.AltTextInfo(id: 'ilias', titel: 'Ilias, Anfang', stelle: 'Gesang 1,1-7', sprache: 'grc', sprachName: 'Altgriechisch', kultur: 'Griechenland'),
+        ]),
+    'alt_text': () => const ww8.AltTextScreen(
+          info: ww5.AltTextInfo(id: 'ilias', titel: 'Ilias, Anfang', stelle: 'Gesang 1,1-2', sprache: 'grc', sprachName: 'Altgriechisch', kultur: 'Griechenland'),
+          initial: ww5.AltText(
+            info: ww5.AltTextInfo(id: 'ilias', titel: 'Ilias, Anfang', stelle: 'Gesang 1,1-2', sprache: 'grc', sprachName: 'Altgriechisch', kultur: 'Griechenland'),
+            original: ['μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος', 'οὐλομένην, ἣ μυρί᾽ Ἀχαιοῖς ἄλγε᾽ ἔθηκε'],
+            uebersetzung: ['Sing the rage, goddess, of Achilles son of Peleus,', 'the ruinous rage that brought countless pains to the Achaeans.'],
+            uebersetzungSprache: 'en',
+            deutschMaschinell: 'Singe den Zorn, Göttin, des Achilles, Sohn des Peleus, den verderblichen Zorn, der den Achäern unzählige Schmerzen brachte.',
+            quelleOriginal: ww5.QuelleInfo('Perseus Digital Library', 'https://www.perseus.tufts.edu', lizenz: 'CC BY-SA 3.0'),
+          ),
+        ),
+    'wortlinie': () => const ww9.WortlinieScreen(
+          initial: ww5.WortLinie(
+            wort: 'Ritual',
+            gefunden: true,
+            linie: [
+              ww5.WortSchritt(sprache: 'Deutsch', wort: 'Ritual', bedeutung: 'feste Handlung, Brauch', quelle: 'Wiktionary', url: 'https://de.wiktionary.org/wiki/Ritual', beleg: ww5.Beleg.belegt),
+              ww5.WortSchritt(sprache: 'Latein', wort: 'rituālis', bedeutung: 'den Brauch betreffend', quelle: 'Wiktionary', url: 'https://en.wiktionary.org/wiki/ritualis'),
+              ww5.WortSchritt(sprache: 'Latein', wort: 'rītus', bedeutung: 'Brauch, heilige Handlung', quelle: 'Wiktionary', url: 'https://en.wiktionary.org/wiki/ritus'),
+            ],
+          ),
+        ),
+    'draussen': () => ww10.DraussenScreen(
+          initialOrt: ('Harz, Brocken', 51.80, 10.62),
+          jetzt: DateTime.utc(2026, 12, 12, 21),
+          initialNatur: const ww5.NaturLive(
+            wetter: ww5.NaturWetter(wetter: 'leichter Schnee', temperatur: -3, wolken: 90, wind: 24, feuchte: 93, tag: false, aufgang: '08:09', untergang: '16:08'),
+            arten: [
+              ww5.ArtFund(name: 'Kolkrabe', wiss: 'Corvus corax', datum: '10.12.2026', url: 'https://www.inaturalist.org'),
+              ww5.ArtFund(name: 'Fichte', wiss: 'Picea abies', datum: '09.12.2026', url: 'https://www.inaturalist.org'),
+            ],
+            gbifFunde: 18234,
+            gbifArten: 1650,
+          ),
+        ),
+    'wissenskarte': () => Scaffold(
+          backgroundColor: const Color(0xFF070605),
+          body: ww11.WissenskarteBlatt(
+            name: 'Externsteine',
+            ort: const ww13.LatLng(51.869, 8.917),
+            marker: ww12.buildUnifiedMarkers(),
+            initialWissen: const ww5.OrtWissen(
+              ereignisse: [
+                ww5.OrtEreignis(jahr: 1093, titel: 'Erste Erwähnung', url: 'https://de.wikipedia.org/wiki/Externsteine', quelle: 'Wikipedia'),
+                ww5.OrtEreignis(jahr: 1926, titel: 'Naturschutzgebiet', url: 'https://www.wikidata.org', quelle: 'Wikidata', entstanden: true),
+              ],
+              artikel: [ww5.OrtArtikel('Externsteine', 120, 'https://de.wikipedia.org/wiki/Externsteine')],
+            ),
+          ),
+        ),
+    'quellen_muster': () => const ww2.QuellenMusterScreen(
+          initialListe: [
+            ww5.QuelleKurz('Beispiel-Marke', 'marke', 7),
+            ww5.QuelleKurz('Beispiel-Sender', 'sender', 4),
+          ],
+          initialMuster: ww5.QuellenMuster(
+            quelle: 'Beispiel-Marke',
+            genug: true,
+            texte: 7,
+            art: 'marke',
+            techniken: [
+              ww5.QuelleTechnik('zeitdruck', 'Zeitdruck', 5, 71),
+              ww5.QuelleTechnik('knappheit', 'Künstlich knapp', 4, 57),
+              ww5.QuelleTechnik('sozial', 'Alle machen das', 2, 29),
+            ],
+          ),
+        ),
+    'symbol_ursprung': () => const ww3.SymbolUrsprungScreen(
+          initial: ww5.SymbolUrsprung(
+            name: 'Pentagramm',
+            gefunden: true,
+            kurz: 'Fünfzackiger Stern aus einem Linienzug',
+            beschreibung: 'Ein Stern mit fünf Spitzen, in einem Zug gezeichnet.',
+            linie: [
+              ww5.LinienPunkt(
+                jahr: -3000,
+                text: 'Als Zeichen in sumerischen Bilderschriften.',
+                quelle: 'Wikipedia: Pentagramm',
+                url: 'https://de.wikipedia.org/wiki/Pentagramm',
+              ),
+              ww5.LinienPunkt(
+                jahr: -500,
+                text: 'Erkennungszeichen der Pythagoreer.',
+                quelle: 'Wikipedia: Pentagramm',
+                url: 'https://de.wikipedia.org/wiki/Pentagramm',
+              ),
+            ],
+          ),
+        ),
     'world_learn': () => const n2.WorldLearnScreen(world: nt.WBWorld.vorhang),
     'world_saved': () => const n3.WorldSavedScreen(world: nt.WBWorld.materie),
     'world_news': () => const n4.WorldNewsScreen(world: nt.WBWorld.materie),
@@ -788,6 +946,8 @@ void main() {
         'human_design_bodygraph', 'biorhythm_chart', 'numerology_calculator',
         'gematria_calculator', 'chakra_calculator', 'kabbalah_calculator',
         'archetype_calculator', 'hermetic_calculator', 'energie_day',
+        'deine_muster', 'uebung_tag', 'god_chat_isis', 'symbol_ursprung',
+        'alt_text', 'wortlinie', 'draussen', 'wissenskarte',
       }.contains(name)) {
         tester.view.physicalSize = const Size(1080, 6000);
         for (var i = 0; i < 4; i++) {

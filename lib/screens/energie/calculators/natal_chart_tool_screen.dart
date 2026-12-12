@@ -16,6 +16,7 @@ import '../../../services/timezone_helper.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../utils/wb_error_text.dart';
 import '../../../widgets/wb_empty_text.dart';
@@ -506,6 +507,29 @@ class _NewChartTabState extends State<_NewChartTab> {
         if (_result != null) ...[
           _ChartResultCard(result: _result!, timeKnown: _timeKnown),
           const SizedBox(height: 12),
+          RechenwegBox(
+            tool: 'Geburtshoroskop',
+            ueberlieferung: 'horoskop',
+            accent: const Color(0xFFC79AFF),
+            schritte: [
+              RechenSchritt('Sonnenzeichen',
+                  tierkreisName(_result!.planets['sun']!.longitude),
+                  rechnung: 'Geburt in Weltzeit '
+                      '${_result!.computation['birth_utc'] ?? ''}. '
+                      '${tierkreisWeg(_result!.planets['sun']!.longitude)}'),
+              if (_timeKnown)
+                RechenSchritt('Mondzeichen',
+                    tierkreisName(_result!.planets['moon']!.longitude),
+                    rechnung:
+                        tierkreisWeg(_result!.planets['moon']!.longitude)),
+              if (_result!.ascendant != null)
+                RechenSchritt(
+                    'Aszendent', tierkreisName(_result!.ascendant!.longitude),
+                    rechnung: 'Der Punkt des Tierkreises, der zur '
+                        'Geburtszeit am Geburtsort im Osten aufging. '
+                        '${tierkreisWeg(_result!.ascendant!.longitude)}'),
+            ],
+          ),
           SpiritForYou(
             meaning: natalMeaning(
               _result!.planets['sun']!.sign,

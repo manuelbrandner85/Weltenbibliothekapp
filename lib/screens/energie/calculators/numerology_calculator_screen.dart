@@ -28,6 +28,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/micro_interactions.dart';
 import '../../../widgets/profile_required_widget.dart';
+import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/text_sections.dart';
 import '../../../widgets/wb/wb_panel.dart';

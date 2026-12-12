@@ -17,6 +17,7 @@ import 'package:latlong2/latlong.dart';
 import '../../data/unified_map_data.dart';
 import '../../utils/map_clustering_helper.dart';
 import '../../services/haptic_service.dart';
+import '../../widgets/welten/wissenskarte_blatt.dart';
 
 class UnifiedWorldMapScreen extends StatefulWidget {
   /// Calling world -- decides which layer is active by default + accent color.
@@ -93,8 +94,34 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (_) => _MarkerDetailSheet(marker: marker, layer: layer),
+      builder: (_) => _MarkerDetailSheet(
+        marker: marker,
+        layer: layer,
+        onAlles: () {
+          Navigator.pop(context);
+          _openOrt(marker.name, marker.position);
+        },
+      ),
     );
+  }
+
+  /// Everything about a place from all worlds, with the year slider.
+  void _openOrt(String name, LatLng p, {String? suchName}) {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (_) => WissenskarteBlatt(
+          name: name, ort: p, marker: _allMarkers, suchName: suchName),
+    );
+  }
+
+  /// Long press anywhere: named after the nearest marker, if one is close.
+  void _onLongPress(LatLng p) {
+    HapticService.selectionClick();
+    final near = markerInDerNaehe(_allMarkers, p, km: 30);
+    _openOrt(near.isEmpty ? 'Dieser Ort' : 'Bei ${near.first.name}', p,
+        suchName: near.isEmpty ? null : near.first.name);
   }
 
   @override
@@ -126,6 +153,7 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
               initialZoom: widget.place == null ? 2.2 : 6,
               minZoom: 1.5,
               maxZoom: 16,
+              onLongPress: (_, p) => _onLongPress(p),
             ),
             children: [
               ...wbSatelliteLayers(context),
@@ -274,7 +302,9 @@ class _MarkerPin extends StatelessWidget {
 class _MarkerDetailSheet extends StatelessWidget {
   final UnifiedMapMarker marker;
   final MapLayer layer;
-  const _MarkerDetailSheet({required this.marker, required this.layer});
+  final VoidCallback onAlles;
+  const _MarkerDetailSheet(
+      {required this.marker, required this.layer, required this.onAlles});
 
   @override
   Widget build(BuildContext context) {
@@ -363,9 +393,16 @@ class _MarkerDetailSheet extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
+          OutlinedButton.icon(
+            onPressed: onAlles,
+            icon: const Icon(Icons.layers_outlined),
+            label: const Text('Alles an diesem Ort, mit Zeitregler'),
+          ),
+          const SizedBox(height: 12),
           Text(
             'Tipp: Im Layer-Menü oben kannst du weitere Welten einblenden und '
-            'dasselbe Gebiet aus mehreren Perspektiven sehen.',
+            'dasselbe Gebiet aus mehreren Perspektiven sehen. Lang drücken '
+            'auf die Karte zeigt alles zu jedem Ort.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.4),
               fontSize: 14,

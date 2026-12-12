@@ -11,12 +11,14 @@ import '../../services/moon_calculator.dart';
 import '../../services/spirit_day.dart';
 import '../../services/storage_service.dart';
 import '../../widgets/daily_mantra_banner.dart';
+import '../../widgets/energie/uebung_tag_karte.dart';
 import '../../widgets/daily_path_widget.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_tarot_card.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import 'calculators/tarot_lexicon_screen.dart';
+import 'deine_muster_screen.dart';
 import 'month_screen.dart';
 import 'spirit_diary_screen.dart';
 
@@ -96,6 +98,8 @@ class _EnergieDayScreenState extends State<EnergieDayScreen> {
         _sky(),
         const SizedBox(height: 14),
         _number(accent),
+        const SizedBox(height: 14),
+        const UebungTagKarte(),
         if (quote != null && quote.content.isNotEmpty) ...[
           const SizedBox(height: 14),
           WBPanel(
@@ -120,6 +124,15 @@ class _EnergieDayScreenState extends State<EnergieDayScreen> {
             label: 'Dein Tagebuch',
             sub: 'Deine letzten Legungen und Berechnungen',
             onTap: () => _go(const SpiritDiaryScreen()),
+          ),
+        ),
+        WBLinkRow(
+          accent: accent,
+          link: WBTodayLink(
+            icon: Icons.insights,
+            label: 'Deine Muster',
+            sub: 'Was in deinen Ergebnissen immer wiederkehrt',
+            onTap: () => _go(const DeineMusterScreen()),
           ),
         ),
         WBLinkRow(

@@ -12,6 +12,7 @@ import '../../widgets/cinematic/wb_remote_asset.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../../widgets/wb_section_header.dart';
+import '../../widgets/welten/lehre_beispiele.dart';
 import 'secret_library_screen.dart';
 
 /// Categories of the English source collection that belong to a world.
@@ -370,6 +371,15 @@ class _LektionScreenState extends State<LektionScreen> {
           ),
         ),
         part('Beispiel', Text(l.beispiel, style: text)),
+        part(
+          'Belegte Beispiele',
+          LehreBeispiele(
+            key: ValueKey(l.title),
+            world: widget.world,
+            titel: l.title,
+            kern: l.kern,
+          ),
+        ),
         if (l.schutz != null)
           part('So schützt du dich', Text(l.schutz!, style: text)),
         part(

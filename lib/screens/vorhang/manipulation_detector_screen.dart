@@ -13,6 +13,7 @@ import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../shared/lehre_screens.dart';
+import 'quellen_muster_screen.dart';
 
 const _gold = Color(0xFFC9A84C);
 
@@ -331,6 +332,11 @@ class _ManipulationDetectorScreenState
                   TextStyle(color: Colors.white38, fontSize: 13, height: 1.4),
             ),
           ],
+          const SizedBox(height: 14),
+          QuelleZaehlenKarte(
+            key: ValueKey(r.text),
+            techniken: [for (final f in r.findings) f.technique.id],
+          ),
           const SizedBox(height: 18),
           Text(
             'Ein Treffer ist ein Hinweis, kein Beweis. Auch ehrliche Menschen '

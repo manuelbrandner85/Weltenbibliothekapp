@@ -14,6 +14,7 @@ import '../../../services/streak_tracking_service.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import 'shared_calc_bg.dart';
@@ -70,8 +71,32 @@ class _EverydayNumerologyScreenState extends State<EverydayNumerologyScreen> {
     if (_last != thing || number == null) return const [];
     final texts = everydayTexts(thing, number, _lifePath);
     if (texts == null) return const [];
+    final input = switch (thing) {
+      EverydayThing.home => _addressCtrl.text,
+      EverydayThing.phone => _phoneCtrl.text,
+      EverydayThing.plate => _plateCtrl.text,
+    };
+    final digits = [
+      for (final ch in input.split(''))
+        if (int.tryParse(ch) != null) ch,
+    ];
+    final digitSum = digits.fold<int>(0, (a, d) => a + int.parse(d));
+    final rechnung = thing == EverydayThing.plate
+        ? 'Buchstaben zählen nach der pythagoreischen Tabelle (A=1, B=2 … '
+            'I=9, J=1 …), Ziffern mit ihrem Wert. Alles zusammen wird auf '
+            'eine Ziffer verkürzt: $number.'
+        : digits.isEmpty
+            ? 'Keine Ziffern gefunden.'
+            : 'Ziffern ${digits.join('+')} = '
+                '${reduzierWeg(digitSum, master: false).$2}.';
     return [
       const SizedBox(height: 14),
+      RechenwegBox(
+        tool: 'Alltags-Numerologie',
+        ueberlieferung: 'alltagszahlen',
+        accent: const Color(0xFFC79AFF),
+        schritte: [RechenSchritt(thing.label, '$number', rechnung: rechnung)],
+      ),
       SpiritForYou(meaning: texts.$1, today: texts.$2),
     ];
   }

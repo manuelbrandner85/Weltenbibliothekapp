@@ -30,6 +30,7 @@ import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/personal_transits_panel.dart';
+import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/wb/wb_world_home.dart';
@@ -314,6 +315,25 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                         moon: _moonSign),
                     question: natalQuestion,
                     source: 'Geburtshoroskop',
+                  ),
+                  RechenwegBox(
+                    tool: 'Geburtshoroskop',
+                    ueberlieferung: 'horoskop',
+                    accent: const Color(0xFFC79AFF),
+                    schritte: [
+                      RechenSchritt('Sonnenzeichen',
+                          tierkreisName(_chart!.planets['sun']!.longitude),
+                          rechnung:
+                              tierkreisWeg(_chart!.planets['sun']!.longitude)),
+                      if (_hasTime)
+                        RechenSchritt('Mondzeichen',
+                            tierkreisName(_chart!.planets['moon']!.longitude),
+                            rechnung: tierkreisWeg(
+                                _chart!.planets['moon']!.longitude)),
+                      if (_houses?['ascendant'] case final PlanetPosition asc)
+                        RechenSchritt('Aszendent', tierkreisName(asc.longitude),
+                            rechnung: tierkreisWeg(asc.longitude)),
+                    ],
                   ),
                   const SizedBox(height: 14),
                   _planetTable(),
