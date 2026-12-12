@@ -8,7 +8,8 @@ import '../wb/wb_remote_picture.dart';
 const _gold = Color(0xFFC9A84C);
 
 class NewsItemCard extends StatelessWidget {
-  const NewsItemCard({super.key, required this.item, this.onTry, this.compact = false});
+  const NewsItemCard(
+      {super.key, required this.item, this.onTry, this.compact = false});
 
   final NewsItem item;
 
@@ -67,7 +68,8 @@ class NewsItemCard extends StatelessWidget {
                     children: [
                       const Padding(
                         padding: EdgeInsets.only(top: 1),
-                        child: Icon(Icons.place_outlined, size: 16, color: _gold),
+                        child:
+                            Icon(Icons.place_outlined, size: 16, color: _gold),
                       ),
                       const SizedBox(width: 6),
                       Expanded(

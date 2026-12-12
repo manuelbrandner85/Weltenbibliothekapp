@@ -349,7 +349,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                         const SizedBox(height: 32),
 
                         // NEUIGKEITEN: was das letzte Update gebracht hat
-                        _buildSectionHeader('Neuigkeiten', const Color(0xFFC9A84C)),
+                        _buildSectionHeader(
+                            'Neuigkeiten', const Color(0xFFC9A84C)),
                         const SizedBox(height: 12),
                         WBLinkRow(
                           accent: const Color(0xFFC9A84C),
@@ -359,7 +360,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                             sub: 'Das letzte Update in einfachen Worten',
                             onTap: () => Navigator.push<void>(
                               context,
-                              MaterialPageRoute(builder: (_) => const WhatsNewScreen()),
+                              MaterialPageRoute(
+                                  builder: (_) => const WhatsNewScreen()),
                             ),
                           ),
                         ),
@@ -371,7 +373,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                             sub: 'Alle bisherigen Updates',
                             onTap: () => Navigator.push<void>(
                               context,
-                              MaterialPageRoute(builder: (_) => const UpdateHistoryScreen()),
+                              MaterialPageRoute(
+                                  builder: (_) => const UpdateHistoryScreen()),
                             ),
                           ),
                         ),

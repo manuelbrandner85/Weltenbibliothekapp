@@ -107,7 +107,11 @@ class WorldIntroScreen extends StatelessWidget {
                 const SizedBox(height: 20),
                 const _Heading('Das findest du hier'),
                 for (final h in c.highlights)
-                  _Row(icon: h.icon, title: h.title, body: h.body, photoSize: 40),
+                  _Row(
+                      icon: h.icon,
+                      title: h.title,
+                      body: h.body,
+                      photoSize: 40),
                 const SizedBox(height: 4),
                 _Row(
                   icon: Icons.psychology_outlined,
@@ -128,7 +132,8 @@ class WorldIntroScreen extends StatelessWidget {
                   ),
                   onPressed: () => Navigator.of(context).maybePop(),
                   child: Text('${c.title} betreten',
-                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
+                      style: const TextStyle(
+                          fontSize: 17, fontWeight: FontWeight.w600)),
                 ),
               ],
             ),
@@ -155,7 +160,10 @@ class _Heading extends StatelessWidget {
 /// A highlight (photographed object, 40 px) or a tab (plain glyph).
 class _Row extends StatelessWidget {
   const _Row(
-      {required this.icon, required this.title, required this.body, required this.photoSize});
+      {required this.icon,
+      required this.title,
+      required this.body,
+      required this.photoSize});
   final IconData icon;
   final String title;
   final String body;
@@ -171,7 +179,8 @@ class _Row extends StatelessWidget {
         children: [
           SizedBox(
             width: 44,
-            child: Icon(icon, size: tab ? 18 : photoSize, color: Colors.white70),
+            child:
+                Icon(icon, size: tab ? 18 : photoSize, color: Colors.white70),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -181,8 +190,11 @@ class _Row extends StatelessWidget {
                       TextSpan(
                           text: '$title  ',
                           style: const TextStyle(
-                              color: Colors.white, fontWeight: FontWeight.w600)),
-                      TextSpan(text: body, style: const TextStyle(color: Colors.white60)),
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600)),
+                      TextSpan(
+                          text: body,
+                          style: const TextStyle(color: Colors.white60)),
                     ]),
                     style: const TextStyle(fontSize: 15, height: 1.4),
                   )
@@ -191,11 +203,15 @@ class _Row extends StatelessWidget {
                     children: [
                       Text(title,
                           style: const TextStyle(
-                              color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600)),
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600)),
                       const SizedBox(height: 2),
                       Text(body,
                           style: const TextStyle(
-                              color: Colors.white70, fontSize: 14.5, height: 1.4)),
+                              color: Colors.white70,
+                              fontSize: 14.5,
+                              height: 1.4)),
                     ],
                   ),
           ),

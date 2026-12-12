@@ -42,7 +42,8 @@ Future<void> _markWelcomeSeen() async {
 }
 
 class WelcomeTourScreen extends StatefulWidget {
-  const WelcomeTourScreen({super.key, required this.onDone, this.startPage = 0});
+  const WelcomeTourScreen(
+      {super.key, required this.onDone, this.startPage = 0});
 
   final VoidCallback onDone;
 
@@ -54,7 +55,8 @@ class WelcomeTourScreen extends StatefulWidget {
 }
 
 class _WelcomeTourScreenState extends State<WelcomeTourScreen> {
-  late final PageController _pages = PageController(initialPage: widget.startPage);
+  late final PageController _pages =
+      PageController(initialPage: widget.startPage);
   late int _page = widget.startPage;
 
   @override
@@ -72,7 +74,9 @@ class _WelcomeTourScreenState extends State<WelcomeTourScreen> {
     if (_page == tourPages.length - 1) {
       _finish();
     } else {
-      _pages.nextPage(duration: const Duration(milliseconds: 380), curve: Curves.easeOutCubic);
+      _pages.nextPage(
+          duration: const Duration(milliseconds: 380),
+          curve: Curves.easeOutCubic);
     }
   }
 
@@ -136,7 +140,8 @@ class _WelcomeTourScreenState extends State<WelcomeTourScreen> {
                     ),
                     onPressed: _next,
                     child: Text(last ? 'Los geht’s' : 'Weiter',
-                        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
+                        style: const TextStyle(
+                            fontSize: 17, fontWeight: FontWeight.w600)),
                   ),
                 ),
               ],

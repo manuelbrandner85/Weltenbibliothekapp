@@ -396,7 +396,8 @@ class _FriendlyChangelogCompact extends StatelessWidget {
     if (news != null) {
       return Column(
         children: [
-          for (final item in news.items) NewsItemCard(item: item, compact: true),
+          for (final item in news.items)
+            NewsItemCard(item: item, compact: true),
         ],
       );
     }

@@ -10,7 +10,8 @@ String introPhoto(String name) => 'assets/images/tools/$name.webp';
 String worldPhoto(WBWorld w) => 'assets/images/world_${w.name}.webp';
 
 class TourPage {
-  const TourPage({required this.photo, required this.title, required this.body});
+  const TourPage(
+      {required this.photo, required this.title, required this.body});
   final String photo;
   final String title;
   final String body;
@@ -29,7 +30,8 @@ final tourPages = [
   TourPage(
     photo: introPhoto('intro_halle'),
     title: 'Willkommen in der Weltenbibliothek',
-    body: 'Eine Bibliothek mit vier Welten. Hier liest du, prüfst Behauptungen, '
+    body:
+        'Eine Bibliothek mit vier Welten. Hier liest du, prüfst Behauptungen, '
         'übst und sprichst mit anderen – alles an einem Ort.',
   ),
   TourPage(

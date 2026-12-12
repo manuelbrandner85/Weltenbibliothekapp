@@ -121,8 +121,10 @@ class WhatsNewScreen extends StatelessWidget {
                     item: item,
                     onTry: newsTargetScreen(item.target) == null
                         ? null
-                        : () => Navigator.of(context).push(MaterialPageRoute<void>(
-                            builder: (_) => newsTargetScreen(item.target)!)),
+                        : () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                                builder: (_) =>
+                                    newsTargetScreen(item.target)!)),
                   ),
               ],
             ),

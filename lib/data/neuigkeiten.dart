@@ -59,7 +59,8 @@ class NewsItem {
         title: '${j['titel'] ?? ''}',
         what: '${j['was'] ?? ''}',
         where: '${j['wo'] ?? ''}',
-        photo: j['foto'] == null ? null : 'assets/images/tools/${j['foto']}.webp',
+        photo:
+            j['foto'] == null ? null : 'assets/images/tools/${j['foto']}.webp',
         target: j['ziel'] as String?,
       );
 
@@ -73,7 +74,8 @@ class NewsItem {
 }
 
 class NewsUpdate {
-  const NewsUpdate({required this.id, required this.title, required this.items});
+  const NewsUpdate(
+      {required this.id, required this.title, required this.items});
 
   factory NewsUpdate.fromJson(Map<String, dynamic> j) => NewsUpdate(
         id: '${j['id'] ?? ''}',
@@ -106,7 +108,9 @@ NewsUpdate? newsFromChangelog(String? raw) {
     final l = line.trim();
     if (!l.startsWith(newsLinePrefix)) continue;
     final hex = l.substring(newsLinePrefix.length);
-    if (hex.isEmpty || hex.length.isOdd || !RegExp(r'^[0-9a-f]+$').hasMatch(hex)) {
+    if (hex.isEmpty ||
+        hex.length.isOdd ||
+        !RegExp(r'^[0-9a-f]+$').hasMatch(hex)) {
       return null;
     }
     try {

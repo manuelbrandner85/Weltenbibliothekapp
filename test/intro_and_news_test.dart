@@ -52,7 +52,12 @@ void main() {
   });
 
   test('every world has an intro and its tabs match the real bar', () {
-    for (final w in [WBWorld.materie, WBWorld.energie, WBWorld.vorhang, WBWorld.ursprung]) {
+    for (final w in [
+      WBWorld.materie,
+      WBWorld.energie,
+      WBWorld.vorhang,
+      WBWorld.ursprung
+    ]) {
       expect(worldIntros[w], isNotNull, reason: w.name);
       expect(worldIntros[w]!.highlights.length, 3);
     }
