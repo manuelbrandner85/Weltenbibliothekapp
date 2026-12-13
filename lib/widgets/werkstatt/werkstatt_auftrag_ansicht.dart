@@ -493,7 +493,7 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
           const SizedBox(height: 6),
           ...r.answers.map((a) => Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: Text('${a.frage}\n→ ${a.antwort}',
+                child: Text('${a.frage}\nAntwort: ${a.antwort}',
                     style: const TextStyle(
                         color: Colors.white60, fontSize: 12.5, height: 1.45)),
               )),
