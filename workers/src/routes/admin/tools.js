@@ -1,5 +1,5 @@
 import { logAudit } from '../../lib/admin-helpers.js';
-import { GROQ_MODEL, groqOptions, aiJson, aiText } from '../../lib/ai.js';
+import { aiJson, aiText, CEREBRAS_MODEL, extractAiText, GROQ_MODEL, groqOptions, OPENROUTER_MODEL } from '../../lib/ai.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 import { WORLD_TOOL_CONTEXT } from '../../lib/workshop.js';
@@ -49,14 +49,14 @@ export async function handleAdminTools(request, env, ctx, url, path, method, cal
           } catch (_) { return null; }
         };
         let spec = await oaiSpec('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL);
-        if (!spec) spec = await oaiSpec('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, 'llama-3.3-70b');
-        if (!spec) spec = await oaiSpec('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct:free');
+        if (!spec) spec = await oaiSpec('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, CEREBRAS_MODEL);
+        if (!spec) spec = await oaiSpec('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, OPENROUTER_MODEL);
         if (!spec && env.AI) {
           try {
             const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
               messages: [{ role: 'user', content: sp }], max_tokens: 900,
             });
-            spec = ar?.response || null;
+            spec = extractAiText(ar) || null;
           } catch (_) {}
         }
         if (!spec) return jsonResponse({ success: false, spec: '', message: 'Keine KI verfuegbar.' });
@@ -530,11 +530,12 @@ export async function handleAdminTools(request, env, ctx, url, path, method, cal
               rationale: String(i.rationale || '').slice(0, 400), status: 'pending',
             })).filter((i) => i.name);
           if (ideas.length > 0) {
-            await fetch(`${SUPABASE_URL}/rest/v1/tool_suggestions`,
+            const gespeichert = await fetch(`${SUPABASE_URL}/rest/v1/tool_suggestions`,
               { method: 'POST', headers: { ...svcHeaders, 'Prefer': 'return=minimal' }, body: JSON.stringify(ideas) });
+            if (!gespeichert.ok) return errorResponse('Die Vorschläge ließen sich nicht speichern. Bitte gleich nochmal versuchen.', 502);
           }
           return jsonResponse({ success: true, created: ideas.length });
-        } catch (e) { return errorResponse(`tools scan Fehler: ${e.message}`); }
+        } catch (e) { return errorResponse(e.message, 503); }
       }
 
       // ── GET /api/admin/tools/suggestions?world=  ──

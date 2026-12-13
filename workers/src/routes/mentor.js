@@ -1,4 +1,4 @@
-import { groqOptions } from '../lib/ai.js';
+import { extractAiText, groqOptions } from '../lib/ai.js';
 import { fundstellenBlock, wissenKontext } from '../lib/wissen.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
@@ -211,7 +211,7 @@ Empfehle immer weiterführende Quellen und Bücher.`,
               messages,
               max_tokens: 1024,
             });
-            reply = aiRes?.response || '';
+            reply = extractAiText(aiRes);
             modelUsed = 'workers-ai-llama-3.1-8b';
           } catch (_) { /* Beide fehlgeschlagen */ }
         }
@@ -337,7 +337,7 @@ Antworte in exakt diesem JSON-Format:
                 messages: [{ role: 'user', content: fcPrompt }],
                 max_tokens: 800,
               });
-              aiReply = res?.response || '';
+              aiReply = extractAiText(res);
             } catch (_) {}
           }
 
@@ -489,7 +489,7 @@ Antworte in exakt diesem JSON-Format:
               messages: [{ role: 'user', content: investigatePrompt }],
               max_tokens: 2048,
             });
-            aiReply = res?.response || '';
+            aiReply = extractAiText(res);
             modelUsed = 'workers-ai-llama-3.1-8b';
           } catch (_) {}
         }

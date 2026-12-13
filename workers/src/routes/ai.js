@@ -1,4 +1,4 @@
-import { groqOptions, aiText, runWorkersAiVision } from '../lib/ai.js';
+import { aiText, extractAiText, groqOptions, runWorkersAiVision } from '../lib/ai.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 import { fetchSource, parseFeed, parseTagesschau, USER_AGENT } from '../lib/research.js';
@@ -44,7 +44,7 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
           ],
           max_tokens: 500,
         });
-        const raw = (res?.response || '').trim();
+        const raw = extractAiText(res).trim();
         let suggestions = [];
         try {
           const m = raw.match(/\[[\s\S]*\]/);
@@ -110,7 +110,7 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
           max_tokens: 600,
         });
         return jsonResponse({
-          synthesis: (res?.response || '').trim(),
+          synthesis: extractAiText(res).trim(),
           model: 'llama-3.1-8b-instruct',
         });
       } catch (e) {
@@ -221,7 +221,7 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
           ],
           max_tokens: 200,
         });
-        const raw = (res?.response || '').trim();
+        const raw = extractAiText(res).trim();
         let tags = [];
         try {
           // Llama gibt oft ```json\n[...]\n``` zurück — säubern.
@@ -256,7 +256,7 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
           ],
           max_tokens: Math.min(max_tokens || 400, 800),
         });
-        return jsonResponse({ answer: res?.response || '', model: 'llama-3.1-8b-instruct' });
+        return jsonResponse({ answer: extractAiText(res), model: 'llama-3.1-8b-instruct' });
       } catch (e) {
         return errorResponse(`Workers AI Fehler: ${e.message}`);
       }
@@ -495,7 +495,7 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
               ],
               max_tokens: 1500,
             });
-            const text = aiRes?.response || '';
+            const text = extractAiText(aiRes);
             if (text) return jsonResponse({ translated: parseNumbered(text), model: 'workers-ai-llama-3.1-8b' });
           } catch (_) { /* fall through */ }
         }

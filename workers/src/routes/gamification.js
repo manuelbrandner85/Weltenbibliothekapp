@@ -1,4 +1,4 @@
-import { groqOptions } from '../lib/ai.js';
+import { extractAiText, groqOptions } from '../lib/ai.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 
@@ -993,7 +993,7 @@ Wichtig:
               messages: [{ role: 'user', content: prompt }],
               max_tokens: 800,
             });
-            const text = aiRes.response || '';
+            const text = extractAiText(aiRes);
             const match = text.match(/\{[\s\S]*\}/);
             if (match) aiResponse = JSON.parse(match[0]);
           } catch (_) {}

@@ -1,4 +1,4 @@
-import { GROQ_MODEL, groqOptions } from '../lib/ai.js';
+import { GROQ_MODEL, groqOptions, OPENROUTER_MODEL } from '../lib/ai.js';
 import { notifyAdmins } from '../lib/admin-helpers.js';
 
 
@@ -44,7 +44,7 @@ export async function runGodmodeWeeklyReport(env, pushAuth) {
   }
   if (!text && env.OPENROUTER_API_KEY) {
     text = await ask('https://openrouter.ai/api/v1/chat/completions',
-      env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct:free');
+      env.OPENROUTER_API_KEY, OPENROUTER_MODEL);
   }
   if (!text) {
     text = 'Oeffne God Mode -> KI-Ideen und generiere die Vorschlaege fuer diese Woche.';

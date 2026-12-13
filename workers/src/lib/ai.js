@@ -9,6 +9,10 @@
 // Groq model of all chat calls. It thinks first, and those tokens count
 // towards the limit, so it gets some on top.
 export const GROQ_MODEL = 'openai/gpt-oss-120b';
+// Free chat models of the other providers. Both lists change now and then: a
+// model that is gone answers 404 and that provider silently drops out.
+export const OPENROUTER_MODEL = 'google/gemma-4-31b-it:free';
+export const CEREBRAS_MODEL = 'gpt-oss-120b';
 export const groqOptions = (maxTokens) => ({
   model: GROQ_MODEL,
   reasoning_effort: 'low',
@@ -110,7 +114,7 @@ export async function _aiCall(env, systemMsg, userMsg, maxTokens, jsonMode) {
   // 3) OpenRouter (free)
   if (env.OPENROUTER_API_KEY) {
     const out = await tryOpenAi('https://openrouter.ai/api/v1/chat/completions',
-      env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct:free',
+      env.OPENROUTER_API_KEY, OPENROUTER_MODEL,
       { 'HTTP-Referer': 'https://weltenbibliothek-api.brandy13062.workers.dev', 'X-Title': 'Weltenbibliothek' });
     if (out) return out;
   }
@@ -138,13 +142,13 @@ export async function _aiCall(env, systemMsg, userMsg, maxTokens, jsonMode) {
 }
 
 // Workers AI chat models answer either legacy-style ({response}) or
-// OpenAI-style ({choices}); read both.
+// OpenAI-style ({choices}); read both. When the answer is valid JSON, Workers AI
+// hands it over already parsed: turn it back into text.
 export function extractAiText(res) {
   if (!res) return '';
   if (typeof res === 'string') return res;
-  return String(
-    res.response ?? res.choices?.[0]?.message?.content ?? res.description ?? '',
-  );
+  const text = res.response ?? res.choices?.[0]?.message?.content ?? res.description ?? '';
+  return typeof text === 'object' ? JSON.stringify(text) : String(text);
 }
 
 // GDELT throttles shared Cloudflare egress IPs hard, so news lists fall

@@ -1,5 +1,5 @@
 import { logAudit } from '../../lib/admin-helpers.js';
-import { groqOptions, aiJson } from '../../lib/ai.js';
+import { aiJson, extractAiText, groqOptions } from '../../lib/ai.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 import { WORKSHOP_BRANCHES, normWorld } from '../../lib/workshop.js';
@@ -221,7 +221,7 @@ export async function handleAdminVideos(request, env, ctx, url, path, method, ca
               ],
               max_tokens: 120,
             });
-            const parsed = parseAi(res?.response);
+            const parsed = parseAi(extractAiText(res));
             if (parsed) return { ...parsed, source: 'workers-ai' };
           } catch (_) {}
         }

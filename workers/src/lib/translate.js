@@ -1,3 +1,4 @@
+import { extractAiText } from './ai.js';
 
 
 export const DE_WORDS = /\b(und|der|die|das|ist|von|auf|zu|für|nicht|mit|einen|einem|eine|des|den|wird|wurde|sind|hat|haben|kann|dass|als|aber|auch|nach|bei|über|durch|im|am|es|er|sie|wir|ihr|was|wie|wenn|dann|noch|nur|alle|sehr|mehr|so|da|hier|jetzt|schon|ihm|ihn|dem|diesem|seiner|ihrer|eines|welche|andere|andere)\b/i;
@@ -62,7 +63,7 @@ export async function translateItems(items, fields, env) {
       ],
       max_tokens: 1500,
     });
-    const text = aiRes?.response || '';
+    const text = extractAiText(aiRes);
     const out = items.map(it => ({ ...it }));
     refs.forEach((ref, i) => {
       const match = text.match(new RegExp(`(?:^|\\n)\\s*${i + 1}\\.\\s*(.+?)(?=(?:\\n\\s*\\d+\\.)|$)`, 's'));

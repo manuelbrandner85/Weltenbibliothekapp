@@ -1,6 +1,8 @@
-import { GROQ_MODEL, groqOptions, runWorkersAiVision } from '../../lib/ai.js';
+import { CEREBRAS_MODEL, extractAiText, GROQ_MODEL, groqOptions, OPENROUTER_MODEL, runWorkersAiVision } from '../../lib/ai.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
+import { holeVorschlaege } from '../../lib/vorschlaege.js';
+import { WORLD_TOOL_CONTEXT } from '../../lib/workshop.js';
 import { createWerkstattOrder, ghConfig, handleWerkstatt, triggerRun } from './werkstatt.js';
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
@@ -88,7 +90,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
         // Jeder Vorschlag hat: type (bug|neuerung|verbesserung|performance|ux),
         // category, title, description UND reason (Warum).
         // Erkennt auch neue App-Bereiche und gibt learnedTopics zurueck.
-        // Kette: GROQ (Llama-3.3-70B) -> Workers-AI -> statischer Fallback.
+        // Mehrere kostenlose KIs, siehe lib/vorschlaege.js. Liefert keine, kommt der Grund.
         if (method === 'POST' && path === '/api/admin/godmode/suggest') {
           let body = {};
           try { body = await request.clone().json(); } catch (_) {}
@@ -97,459 +99,67 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
           const WORLDS = ['materie', 'energie', 'vorhang', 'ursprung'];
           const world = WORLDS.includes(String(body.world || '').trim().toLowerCase())
             ? String(body.world).trim().toLowerCase() : '';
-          // F2: Variations-Seed -- erzwingt unterschiedliche Outputs bei
-          // wiederholten Generierungen (sonst liefert das LLM oft dasselbe).
+          // Ein Zufallswert, damit wiederholte Anfragen andere Ideen bringen.
           const nonce = Math.random().toString(36).slice(2, 10);
 
-          // Intelligenz: echten Code-Stand (Commits) + offene Issues +
-          // fehlgeschlagene CI als Kontext -> Vorschlaege sind nicht generisch
-          // und doppeln nichts. Best-effort.
-          let recentCommitsLine = '';
-          let openIssuesLine = '';
-          let ciLine = '';
-          let codeLine = '';
-          let openIssueTitles = [];
-          try {
-            const ghToken = env.GODMODE_GH_PAT || env.GITHUB_TOKEN;
-            const repo = env.GODMODE_REPO || 'manuelbrandner85/weltenbibliothekapp';
-            const ghHeaders = {
-              Authorization: `Bearer ${ghToken}`,
-              'User-Agent': 'weltenbibliothek-godmode',
-              Accept: 'application/vnd.github+json',
-            };
-            if (ghToken) {
-              const cr = await fetch(
-                `https://api.github.com/repos/${repo}/commits?per_page=20`,
-                { headers: ghHeaders }
-              );
-              if (cr.ok) {
-                const commits = await cr.json().catch(() => []);
-                if (Array.isArray(commits) && commits.length) {
-                  const msgs = commits
-                    .map(c => String(c?.commit?.message || '').split('\n')[0].trim())
-                    .filter(Boolean)
-                    .filter(m => !/^Merge /.test(m))
-                    .slice(0, 15);
-                  if (msgs.length) {
-                    recentCommitsLine =
-                      'ZULETZT GEAENDERT (echte Git-Commits -- NICHT erneut vorschlagen, ' +
-                      'darauf aufbauen):\n' + msgs.map(m => `- ${m}`).join('\n') + '\n\n';
-                  }
-                }
-              }
-              // A2/A3: offene Issues (Issues-Endpoint liefert auch PRs -> filtern).
-              const ir = await fetch(
-                `https://api.github.com/repos/${repo}/issues?state=open&per_page=30&sort=created&direction=desc`,
-                { headers: ghHeaders }
-              );
-              if (ir.ok) {
-                const issues = await ir.json().catch(() => []);
-                if (Array.isArray(issues)) {
-                  openIssueTitles = issues
-                    .filter(i => i && !i.pull_request)
-                    .map(i => String(i.title || '').trim())
-                    .filter(Boolean)
-                    .slice(0, 20);
-                  if (openIssueTitles.length) {
-                    openIssuesLine =
-                      'OFFENE ISSUES (NICHT doppelt vorschlagen, ggf. darauf beziehen):\n' +
-                      openIssueTitles.map(t => `- ${t}`).join('\n') + '\n\n';
-                  }
-                }
-              }
-              // A2: zuletzt fehlgeschlagene CI-Workflows -> ggf. Bugfix.
-              const wr = await fetch(
-                `https://api.github.com/repos/${repo}/actions/runs?status=failure&per_page=8`,
-                { headers: ghHeaders }
-              );
-              if (wr.ok) {
-                const data = await wr.json().catch(() => null);
-                const runs = data && Array.isArray(data.workflow_runs)
-                  ? data.workflow_runs : [];
-                const names = [...new Set(
-                  runs.map(r => String(r?.name || '').trim()).filter(Boolean)
-                )].slice(0, 6);
-                if (names.length) {
-                  ciLine =
-                    'FEHLGESCHLAGENE CI-WORKFLOWS (ggf. konkreten Bugfix vorschlagen):\n' +
-                    names.map(n => `- ${n}`).join('\n') + '\n\n';
-                }
-              }
-              // A4: code-aware -- bei Welt-Fokus den relevanten Screen als
-              // echten Code-Auszug laden, damit Vorschlaege auf echten Code
-              // (Methoden/Widgets) Bezug nehmen.
-              const worldFile = {
-                materie: 'lib/screens/materie/recherche_screen.dart',
-                energie: 'lib/screens/energie/chakra_hub_screen.dart',
-                vorhang: 'lib/screens/vorhang/vorhang_modul_screen.dart',
-                ursprung: 'lib/screens/ursprung/ursprung_home_tab.dart',
-              }[world];
-              if (worldFile) {
-                const fr = await fetch(
-                  `https://api.github.com/repos/${repo}/contents/${worldFile}`,
-                  { headers: ghHeaders }
-                );
-                if (fr.ok) {
-                  const fj = await fr.json().catch(() => null);
-                  if (fj && fj.content) {
-                    let txt = '';
-                    try { txt = atob(String(fj.content).replace(/\n/g, '')); } catch (_) {}
-                    if (txt) {
-                      const excerpt = txt.split('\n').slice(0, 120).join('\n').slice(0, 4000);
-                      codeLine =
-                        `AKTUELLER CODE (Auszug aus ${worldFile}) -- beziehe dich konkret darauf:\n` +
-                        '```dart\n' + excerpt + '\n```\n\n';
-                    }
-                  }
-                }
-              }
-            }
-          } catch (_) {}
-
-          // N1 Selbst-Analyse: echten App-Zustand laden, damit Vorschlaege
-          // geerdet sind (Duplikat-Schutz + Kategorie-Verteilung + Fehler).
-          let builtTitles = [];
-          let recentSummary = '';
-          try {
-            const br = await fetch(
-              `${SUPABASE_URL}/rest/v1/godmode_requests?select=title,status,category&order=created_at.desc&limit=50`,
-              { headers: svcHeaders }
-            );
-            if (br.ok) {
-              const rows = await br.json().catch(() => []);
-              if (Array.isArray(rows)) {
-                builtTitles = rows.map(r => String(r.title || '').trim()).filter(Boolean);
-                const byCat = {};
-                let failed = 0, open = 0, done = 0;
-                for (const r of rows) {
-                  const c = String(r.category || 'other');
-                  byCat[c] = (byCat[c] || 0) + 1;
-                  const st = String(r.status || '');
-                  if (st === 'failed' || st === 'error') failed++;
-                  else if (st === 'done' || st === 'merged' || st === 'completed') done++;
-                  else open++;
-                }
-                const catLine = Object.entries(byCat).map(([k, v]) => `${k}:${v}`).join(', ');
-                if (rows.length) {
-                  recentSummary =
-                    `SELBST-ANALYSE (letzte ${rows.length} Auftraege):\n` +
-                    `- Kategorie-Verteilung: ${catLine || 'keine'}\n` +
-                    `- offen: ${open}, erledigt: ${done}, fehlgeschlagen: ${failed}\n` +
-                    (failed > 0 ? '- Es gibt fehlgeschlagene Auftraege -> Bugfixes mit beruecksichtigen.\n' : '') +
-                    '- Schlage bevorzugt in unterrepraesentierten Kategorien vor (Balance).\n\n';
-                }
-              }
-            }
-          } catch (_) {}
-
-          // Wiederkehrende, selbstgelernte Themen als zusaetzlicher Kontext.
-          let topicLine = '';
-          try {
-            const tr = await fetch(
-              `${SUPABASE_URL}/rest/v1/godmode_topics?status=eq.active&select=label,hit_count&order=hit_count.desc&limit=12`,
-              { headers: svcHeaders }
-            );
-            if (tr.ok) {
-              const trows = await tr.json().catch(() => []);
-              if (Array.isArray(trows) && trows.length) {
-                topicLine = 'WIEDERKEHRENDE THEMEN (aus Verlauf): ' +
-                  trows.map(t => `${t.label}(${t.hit_count || 1})`).join(', ') + '\n\n';
-              }
-            }
-          } catch (_) {}
+          // Was es schon gibt und was gerade passiert. Alles gleichzeitig und
+          // mit Zeitgrenze: fehlt ein Teil, geht es ohne ihn weiter.
+          const hole = (adresse, headers) => fetch(adresse, { headers, signal: AbortSignal.timeout(6000) })
+            .then((r) => (r.ok ? r.json() : [])).then((d) => (Array.isArray(d) ? d : [])).catch(() => []);
+          const gh = (pfad) => (ghPat ? hole(`https://api.github.com/repos/${ghRepo}/${pfad}`, {
+            Authorization: `Bearer ${ghPat}`, 'User-Agent': 'weltenbibliothek-godmode', Accept: 'application/vnd.github+json',
+          }) : Promise.resolve([]));
+          const db = (filter) => hole(`${SUPABASE_URL}/rest/v1/${filter}`, svcHeaders);
+          const [commits, issues, auftraege, werkzeuge, themen] = await Promise.all([
+            gh('commits?per_page=20'),
+            gh('issues?state=open&per_page=30&sort=created&direction=desc'),
+            db('godmode_requests?select=title,status&order=created_at.desc&limit=50'),
+            db(`app_tools?select=name,world${world ? `&world=eq.${world}` : ''}&limit=120`),
+            db('godmode_topics?status=eq.active&select=label&order=hit_count.desc&limit=8'),
+          ]);
+          const titel = (l, f) => l.map((x) => String(f(x) || '').split('\n')[0].trim().slice(0, 90)).filter(Boolean);
+          const bekannt = [
+            ...titel(auftraege, (x) => x.title),
+            ...titel(issues.filter((i) => !i.pull_request), (x) => x.title),
+            ...titel(werkzeuge, (x) => x.name),
+          ];
+          const zuletzt = titel(commits, (c) => c?.commit?.message).filter((m) => !/^Merge /.test(m)).slice(0, 10);
+          // Das Gratis-Kontingent der KI fasst nur kurze Anfragen.
+          const punkte = (l, max) => [...new Set(l)].map((x) => `- ${x}`).join('\n').slice(0, max);
 
           const sysPrompt =
-            GODMODE_ARCHITECT_PERSONA +
-            recentSummary +
-            recentCommitsLine +
-            openIssuesLine +
-            ciLine +
-            codeLine +
-            topicLine +
-            (world
-              ? `WELT-FOKUS: ALLE Vorschlaege MUESSEN die Welt "${world}" betreffen (deren Screens/Services).\n\n`
-              : '') +
-            (area
-              ? `STRIKTER FOKUS: ALLE 5 Vorschlaege MUESSEN sich konkret auf "${area}" beziehen -- nichts ausserhalb dieses Bereichs.\n\n`
-              : 'Bereich: gemischt -- verschiedene Welten/Aspekte abdecken.\n\n') +
-            ((builtTitles.length || openIssueTitles.length)
-              ? 'BEREITS GEBAUT, IN ARBEIT ODER OFFENES ISSUE -- NIEMALS vorschlagen (weder Duplikat noch Variante):\n' +
-                [...builtTitles, ...openIssueTitles].map(t => `- ${t}`).join('\n') + '\n\n'
-              : '') +
-            'Schlage GENAU 5 highend-Massnahmen vor. JEDER Vorschlag MUSS:\n' +
-            '1. Auf einem KONKRETEN vorhandenen Feature aufbauen ODER eine der genannten Luecken schliessen.\n' +
-            '   -- Kein Feature doppelt vorschlagen. Kein bereits gebautes Feature nochmal vorschlagen.\n' +
-            '2. In "description" (4 Saetze, keine Floskeln):\n' +
-            '   Satz 1: Was genau wird gemacht (z.B. "Fuege einen Atem-Timer als BottomSheet hinzu" -- NICHT "verbessere").\n' +
-            '   Satz 2: In welcher Datei (exakter Pfad: lib/screens/energie/chakra_hub_screen.dart).\n' +
-            '   Satz 3: Wie technisch umgesetzt (Widget, Methode, Tabelle, API-Endpoint -- konkret).\n' +
-            '   Satz 4: Was der Nutzer danach sehen/tun kann.\n' +
-            '3. In "reason" (2 Saetze): Welches konkrete Problem wird geloest oder welcher Mehrwert ' +
-            'ENTSTEHT FUER DEN MENSCHEN, der die App nutzt (nicht nur technisch begruenden).\n' +
-            'ANTI-GENERIK (hart): JEDER "title" MUSS einen exakten Dateipfad ODER einen ' +
-            'konkreten Widget-/Methoden-/Endpoint-Namen aus der obigen Liste nennen. ' +
-            'VERBOTEN sind generische Allerwelts-Ideen wie "Dark Mode", "Onboarding-Tutorial", ' +
-            '"Push-Benachrichtigungen", "Gamification hinzufuegen", "Suche verbessern", ' +
-            '"Performance optimieren", "UI modernisieren" -- diese existieren bereits oder sind zu vage. ' +
-            'Beziehe dich, wo moeglich, konkret auf die ZULETZT GEAENDERTEN Commits (darauf aufbauen, nicht doppeln).\n' +
-            'VERBOTEN: vage Formulierungen wie "verbessern", "optimieren", "erhoehen" ohne Substanz.\n' +
-            'Typ-Bedeutung: bug=Fehler beheben, neuerung=komplett neues Feature, ' +
-            'erweiterung=bestehendes Feature ausbauen, verbesserung=bestehendes optimieren, ' +
-            'performance=schneller/leichter/weniger Daten, ux=Bedienung/Design verbessern.\n' +
-            'Bewerte JEDEN Vorschlag mit "impact" (1-5 = Nutzen) und "effort" (1-5 = Aufwand).\n' +
-            'Antworte AUSSCHLIESSLICH kompaktes JSON ohne Markdown:\n' +
-            '{"suggestions":[{"type":"...","category":"...","title":"...","description":"...","reason":"...","impact":4,"effort":2}],' +
-            '"learnedTopics":["Bereich1"]}\n' +
-            'Genau 5 suggestions. Nur erlaubte type/category-Werte. Variations-Seed: ' + nonce + '.';
+            'Du hilfst dem Betreiber der Android-App "Weltenbibliothek", sie besser zu machen. Er ist kein Programmierer.\n' +
+            'Die App hat vier Welten:\n' +
+            (world ? [world] : WORLDS).map((w) => `- ${w}: ${WORLD_TOOL_CONTEXT[w]}`).join('\n') + '\n' +
+            'Dazu gibt es je Welt einen Chat und Livestream, eine Bibliothek mit ganzen Büchern und Lektionen.\n\n' +
+            (bekannt.length ? `GIBT ES SCHON ODER IST IN ARBEIT (nicht noch einmal vorschlagen, auch nicht ähnlich):\n${punkte(bekannt, 5000)}\n\n` : '') +
+            (zuletzt.length ? `ZULETZT GEÄNDERT:\n${punkte(zuletzt, 900)}\n\n` : '') +
+            (themen.length ? `Wichtige Themen des Betreibers: ${titel(themen, (x) => x.label).join(', ')}\n\n` : '') +
+            (world ? `Alle Vorschläge betreffen die Welt "${world}".\n` : 'Verteile die Vorschläge auf verschiedene Welten.\n') +
+            (area ? `Alle Vorschläge betreffen den Bereich "${area}".\n` : '') +
+            'Schlage genau 5 Änderungen vor, die ein Nutzer der App wirklich bemerkt. Jede ist in einem Auftrag baubar, ' +
+            'kostet nichts und braucht kein neues Konto.\n' +
+            'Schreibe in einfacher, natürlicher Sprache mit echten Umlauten. Keine Dateinamen, keine Fachwörter, keine Werbesprache.\n' +
+            '- title: was es ist, höchstens 8 Wörter.\n' +
+            '- description: 2 bis 3 Sätze. Wo in der App, was sich ändert, was man danach tun kann. Konkret, nicht "verbessern" oder "optimieren".\n' +
+            '- reason: 1 Satz, warum das den Nutzern hilft.\n' +
+            '- type: bug, neuerung, erweiterung, verbesserung, performance oder ux. "bug" nur bei einem Fehler, der oben genannt ist.\n' +
+            '- category: ui_ux, feature, module, bugfix, performance oder other.\n' +
+            '- impact (Nutzen) und effort (Aufwand) je 1 bis 5.\n' +
+            'Antworte nur mit JSON, ohne Text davor oder danach:\n' +
+            '{"suggestions":[{"type":"","category":"","title":"","description":"","reason":"","impact":4,"effort":2}],"learnedTopics":["Bereich"]}';
+          const userMsg = `Nenne 5 neue Vorschläge als JSON. Zufallswert für Abwechslung: ${nonce}`;
 
-          const parseAi = (raw) => {
-            if (!raw) return null;
-            try {
-              const m = String(raw).match(/\{[\s\S]*\}/);
-              if (!m) return null;
-              const obj = JSON.parse(m[0]);
-              const arr = Array.isArray(obj.suggestions) ? obj.suggestions : [];
-              const clamp15 = (v) => {
-                const n = parseInt(v, 10);
-                return Number.isFinite(n) ? Math.max(1, Math.min(5, n)) : 3;
-              };
-              const out = arr.map(s => ({
-                type: VALID_TYPES.has(String(s.type || '').trim())
-                  ? String(s.type).trim() : 'verbesserung',
-                category: VALID_CATEGORIES.has(String(s.category || '').trim())
-                  ? String(s.category).trim() : 'other',
-                title: String(s.title || '').trim().slice(0, 120),
-                description: String(s.description || '').trim().slice(0, 600),
-                reason: String(s.reason || '').trim().slice(0, 300),
-                impact: clamp15(s.impact),
-                effort: clamp15(s.effort),
-              })).filter(s => s.title);
-              const learnedTopics = Array.isArray(obj.learnedTopics)
-                ? obj.learnedTopics.map(t => String(t).trim()).filter(Boolean).slice(0, 5)
-                : [];
-              return out.length ? { suggestions: out.slice(0, 6), learnedTopics } : null;
-            } catch (_) { return null; }
-          };
-
-          const userMsg = 'Generiere genau 5 Vorschlaege als JSON. Konkret, ' +
-            'umsetzbar und diesmal bewusst anders als zuvor. Variations-Seed: ' + nonce + '.';
-
-          // F1: bereichs-spezifischer Fallback, falls KEIN Provider antwortet.
-          // Pool mit Kategorien -> bei gesetztem Filter werden passende Items
-          // vorgezogen, sodass der Filter das Ergebnis sichtbar veraendert.
-          const godmodeFallback = (a) => {
-            const pool = [
-              { type: 'verbesserung', category: 'ui_ux', title: 'Einheitliche Welt-Startseiten', description: 'Alle vier Welt-Homes auf dasselbe Live-Daten-Layout bringen: Fortschrittsbalken, naechstes Modul, zuletzt abgeschlossen. Datei: lib/screens/*_world_screen.dart. Gemeinsames Header-Widget. Nutzer sehen ueberall denselben Aufbau.', reason: 'Die Welten-Startseiten sehen unterschiedlich aus, was die Navigation verwirrt.', impact: 4, effort: 2 },
-              { type: 'neuerung', category: 'feature', title: 'Globale Volltextsuche', description: 'Welt-uebergreifende Suche ueber Module, Lektionen und Mediathek mit Sprung zum Treffer. Neuer Such-Index im Worker + Suchscreen. Nutzer finden Inhalte sofort.', reason: 'Inhalte sind nur durch manuelles Durchstoebern auffindbar.', impact: 5, effort: 3 },
-              { type: 'performance', category: 'performance', title: 'Module-Payload lazy laden', description: 'Markdown erst beim Oeffnen nachladen statt 264 KB beim Start. Endpoint /api/vorhang/modules splitten in Liste + Detail. Schnellerer Start, weniger Daten.', reason: 'Der Module-Endpoint liefert 264 KB auf einmal -> langsamer Start auf Mobile.', impact: 4, effort: 3 },
-              { type: 'bug', category: 'bugfix', title: 'use_build_context_synchronously aufraeumen', description: 'Alle async-gap BuildContext-Infos im lib/ beheben (mounted-Checks). Verhindert seltene Crashes nach await.', reason: 'Ungueltiger BuildContext nach async Gap kann crashen.', impact: 3, effort: 2 },
-              { type: 'neuerung', category: 'module', title: 'Tagesimpuls pro Welt', description: 'Jede Welt bekommt eine deterministische taegliche Mikro-Uebung analog zur Vorhang-DailyPracticeCard. Wiederverwendbares Widget + Tages-Seed. Taeglicher Engagement-Hook.', reason: 'Nur Vorhang hat einen Tagesimpuls; Energie/Materie/Ursprung fehlt er.', impact: 4, effort: 2 },
-              { type: 'ux', category: 'ui_ux', title: 'Konsistente Glass-Cards via Tokens', description: 'Alle Karten auf WBElevation + wb_cinematic_tokens umstellen (Radius, Blur, Schatten). Einheitlicher Premium-Look.', reason: 'Karten nutzen uneinheitliche Schatten/Radien.', impact: 3, effort: 2 },
-              { type: 'erweiterung', category: 'feature', title: 'Lesezeichen-Export & Teilen', description: 'bookmark_service um Export (Markdown/PDF) + Teilen erweitern. Button in der Lesezeichen-Sammlung. Nutzer sichern/teilen ihre Sammlung.', reason: 'Lesezeichen sind aktuell nur in-App nutzbar.', impact: 3, effort: 2 },
-              { type: 'performance', category: 'performance', title: 'Bild-Caching vereinheitlichen', description: 'Ueberall cached_network_image statt Image.network; einheitliche Cache-Policy. Weniger Re-Downloads.', reason: 'Bilder werden teils ohne Cache geladen.', impact: 3, effort: 2 },
-            ];
-            const labelToCat = {
-              'ui/ux & design': 'ui_ux', 'feature': 'feature', 'modul & inhalt': 'module',
-              'bugfix': 'bugfix', 'performance': 'performance', 'sonstiges': 'other',
-            };
-            const al = String(a || '').toLowerCase().trim();
-            let items = pool;
-            if (al) {
-              const cat = labelToCat[al];
-              const matched = cat
-                ? pool.filter(s => s.category === cat)
-                : pool.filter(s => (s.title + ' ' + s.description).toLowerCase().includes(al));
-              if (matched.length) items = matched.slice();
-            }
-            const seen = new Set(items.map(s => s.title));
-            for (const s of pool) {
-              if (items.length >= 5) break;
-              if (!seen.has(s.title)) { items.push(s); seen.add(s.title); }
-            }
-            return items.slice(0, 5);
-          };
-
-          let result = null;
-          let source = 'fallback';
-
-          // C6: Multi-Modell-Voting (opt-in via body.vote). Holt Kandidaten von
-          // zwei Providern; ein Judge-LLM waehlt die besten 5.
-          const callProvider = async (name) => {
-            const oai = async (url, key, model) => {
-              try {
-                const r = await fetch(url, {
-                  method: 'POST',
-                  headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    model,
-                    messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userMsg }],
-                    max_tokens: 1500, temperature: 0.9,
-                    ...(model === GROQ_MODEL && groqOptions(1500)),
-                  }),
-                });
-                if (!r.ok) return null;
-                const d = await r.json().catch(() => null);
-                return parseAi(d?.choices?.[0]?.message?.content);
-              } catch (_) { return null; }
-            };
-            if (name === 'groq' && env.GROQ_API_KEY) return oai('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL);
-            if (name === 'cerebras' && env.CEREBRAS_API_KEY) return oai('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, 'llama-3.3-70b');
-            if (name === 'openrouter' && env.OPENROUTER_API_KEY) return oai('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct:free');
-            // Mistral bewusst deaktiviert -- wird nie aufgerufen.
-            return null;
-          };
-
-          if (body && body.vote === true) {
-            const sets = [];
-            for (const p of ['groq', 'cerebras', 'openrouter']) {
-              if (sets.length >= 2) break;
-              const s = await callProvider(p);
-              if (s && Array.isArray(s.suggestions) && s.suggestions.length) sets.push(s);
-            }
-            if (sets.length >= 2) {
-              const combined = sets.flatMap(s => s.suggestions);
-              const judgeSys =
-                'Du bist ein strenger Tech-Lead. Waehle aus den folgenden ' +
-                'Vorschlaegen die 5 BESTEN, konkretesten, nicht-redundanten aus. ' +
-                'Antworte AUSSCHLIESSLICH als JSON {"suggestions":[...]} mit den ' +
-                'Feldern type,category,title,description,reason,impact,effort.';
-              const judgeUser = JSON.stringify({ suggestions: combined }).slice(0, 6000);
-              let judged = null;
-              try {
-                if (env.GROQ_API_KEY) {
-                  const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-                    method: 'POST',
-                    headers: { Authorization: `Bearer ${env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                      ...groqOptions(1500),
-                      messages: [{ role: 'system', content: judgeSys }, { role: 'user', content: judgeUser }],
-                      temperature: 0.3,
-                    }),
-                  });
-                  if (r.ok) {
-                    const d = await r.json().catch(() => null);
-                    judged = parseAi(d?.choices?.[0]?.message?.content);
-                  }
-                }
-              } catch (_) {}
-              if (judged && judged.suggestions.length) {
-                result = { suggestions: judged.suggestions.slice(0, 5), learnedTopics: sets[0].learnedTopics || [] };
-              } else {
-                const seen = new Set();
-                const best = [];
-                for (const s of combined.sort((a, b) => (b.impact * 2 - b.effort) - (a.impact * 2 - a.effort))) {
-                  const k = String(s.title || '').toLowerCase();
-                  if (!k || seen.has(k)) continue;
-                  seen.add(k); best.push(s);
-                  if (best.length >= 5) break;
-                }
-                result = { suggestions: best, learnedTopics: sets[0].learnedTopics || [] };
-              }
-              source = 'voting';
-            }
+          const result = await holeVorschlaege(env, sysPrompt, userMsg, { bekannt, mehrere: body?.vote === true });
+          if (!result.suggestions) {
+            console.warn('godmode.suggest', result.gruende.join(' | '));
+            return errorResponse(
+              result.gruende.length
+                ? `Gerade liefert keine der kostenlosen KIs Vorschläge (${result.gruende.join(', ')}). Versuch es in ein paar Minuten nochmal.`
+                : 'Auf dem Server ist keine KI eingerichtet.',
+              503, 'suggest_unavailable');
           }
-
-          // 1) Groq (schnell + stark)
-          if (!result && env.GROQ_API_KEY) {
-            try {
-              const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-                method: 'POST',
-                headers: { Authorization: `Bearer ${env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  ...groqOptions(1500),
-                  messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userMsg }],
-                  temperature: 0.9,
-                }),
-              });
-              if (r.ok) {
-                const d = await r.json().catch(() => null);
-                const parsed = parseAi(d?.choices?.[0]?.message?.content);
-                if (parsed) { result = parsed; source = 'groq'; }
-              }
-            } catch (_) {}
-          }
-
-          // 2) Cerebras (sehr schnell, kostenloser Tier) -- OpenAI-kompatibel.
-          if (!result && env.CEREBRAS_API_KEY) {
-            try {
-              const r = await fetch('https://api.cerebras.ai/v1/chat/completions', {
-                method: 'POST',
-                headers: { Authorization: `Bearer ${env.CEREBRAS_API_KEY}`, 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  model: 'llama-3.3-70b',
-                  messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userMsg }],
-                  max_tokens: 1500, temperature: 0.9,
-                }),
-              });
-              if (r.ok) {
-                const d = await r.json().catch(() => null);
-                const parsed = parseAi(d?.choices?.[0]?.message?.content);
-                if (parsed) { result = parsed; source = 'cerebras'; }
-              }
-            } catch (_) {}
-          }
-
-          // 3) OpenRouter
-          if (!result && env.OPENROUTER_API_KEY) {
-            try {
-              const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-                method: 'POST',
-                headers: { Authorization: `Bearer ${env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  model: 'meta-llama/llama-3.3-70b-instruct:free',
-                  messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userMsg }],
-                  max_tokens: 1500, temperature: 0.9,
-                }),
-              });
-              if (r.ok) {
-                const d = await r.json().catch(() => null);
-                const parsed = parseAi(d?.choices?.[0]?.message?.content);
-                if (parsed) { result = parsed; source = 'openrouter'; }
-              }
-            } catch (_) {}
-          }
-
-          // 4) Mistral bewusst deaktiviert -- nicht in der Provider-Chain nutzen.
-
-          // 5) Gemini
-          if (!result && env.GEMINI_API_KEY) {
-            try {
-              const r = await fetch(
-                'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=' + env.GEMINI_API_KEY,
-                {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    contents: [{ parts: [{ text: sysPrompt + '\n\n' + userMsg }] }],
-                    generationConfig: { temperature: 0.9, maxOutputTokens: 1500 },
-                  }),
-                }
-              );
-              if (r.ok) {
-                const d = await r.json().catch(() => null);
-                const parsed = parseAi(d?.candidates?.[0]?.content?.parts?.[0]?.text);
-                if (parsed) { result = parsed; source = 'gemini'; }
-              }
-            } catch (_) {}
-          }
-
-          // 4) Workers-AI (on-platform)
-          if (!result && env.AI) {
-            try {
-              const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-                messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userMsg }],
-                max_tokens: 1500,
-              });
-              const parsed = parseAi(res?.response);
-              if (parsed) { result = parsed; source = 'workers-ai'; }
-            } catch (_) {}
-          }
-
-          // 5) Bereichs-spezifischer Fallback (kein Provider verfuegbar).
-          if (!result) {
-            result = { suggestions: godmodeFallback(area), learnedTopics: [] };
-            source = 'fallback';
-          }
+          const source = result.source;
 
           // Selbstlernen: erkannte Bereiche in godmode_topics upserten (best-effort).
           // Bei Wiederholung hit_count hochzaehlen + last_seen aktualisieren.
@@ -722,7 +332,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
                 method: 'POST',
                 headers: { Authorization: `Bearer ${env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                  model: 'meta-llama/llama-3.3-70b-instruct:free',
+                  model: OPENROUTER_MODEL,
                   messages: [{ role: 'system', content: planSys }, { role: 'user', content: planUser }],
                   max_tokens: 800, temperature: 0.4,
                 }),
@@ -739,7 +349,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
                 messages: [{ role: 'system', content: planSys }, { role: 'user', content: planUser }],
                 max_tokens: 800,
               });
-              plan = String(res?.response || '').trim();
+              plan = extractAiText(res).trim();
             } catch (_) {}
           }
 
@@ -865,7 +475,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
                   messages: [{ role: 'system', content: chatSys }, ...chatMessages],
                   max_tokens: 700,
                 });
-                reply = String(res?.response || '').trim();
+                reply = extractAiText(res).trim();
               } catch (_) {}
             }
 
@@ -1136,14 +746,14 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
             } catch (_) { return null; }
           };
           let text = await oaiRoad('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL);
-          if (!text) text = await oaiRoad('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, 'llama-3.3-70b');
-          if (!text) text = await oaiRoad('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct:free');
+          if (!text) text = await oaiRoad('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, CEREBRAS_MODEL);
+          if (!text) text = await oaiRoad('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, OPENROUTER_MODEL);
           if (!text && env.AI) {
             try {
               const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
                 messages: [{ role: 'user', content: rp }], max_tokens: 1000,
               });
-              text = ar?.response || null;
+              text = extractAiText(ar) || null;
             } catch (_) {}
           }
           return jsonResponse({
@@ -1313,14 +923,14 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
             } catch (_) { return null; }
           };
           let raw = await oaiDec('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL);
-          if (!raw) raw = await oaiDec('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, 'llama-3.3-70b');
-          if (!raw) raw = await oaiDec('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct:free');
+          if (!raw) raw = await oaiDec('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, CEREBRAS_MODEL);
+          if (!raw) raw = await oaiDec('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, OPENROUTER_MODEL);
           if (!raw && env.AI) {
             try {
               const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
                 messages: [{ role: 'user', content: dp }], max_tokens: 1200,
               });
-              raw = ar?.response || null;
+              raw = extractAiText(ar) || null;
             } catch (_) {}
           }
           const parsed = extractObj(raw);
