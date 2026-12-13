@@ -45,6 +45,18 @@ test('steps, wishes, parts are cleaned', () => {
   assert.deepEqual(k.saubereAenderungen([{ titel: 'x' }]), []);
 });
 
+test('a sentence without its beginning is not shown', () => {
+  assert.equal(k.klartext('Alles erledigt. `.werkstatt/a.txt`: angelegt mit Birne.'), 'Alles erledigt.');
+});
+
+test('a nearly used subscription is announced, a fresh one is not', () => {
+  const info = { status: 'allowed_warning', utilization: 0.96, resetsAt: 1797620400, rateLimitType: 'seven_day' };
+  assert.match(k.abowarnung(info), /96 % vom Wochenlimit.*18\.12\. um 20:00 Uhr/);
+  assert.equal(k.abolimit({ is_error: false, result: 'ok' }, info), null);
+  assert.equal(k.abowarnung({ ...info, utilization: 0.5 }), '');
+  assert.equal(k.abowarnung(null), '');
+});
+
 test('subscription limit gives a restart time, other errors do not', () => {
   const now = new Date('2026-12-13T12:00:00Z');
   const at = now.getTime() / 1000 + 7200;

@@ -81,7 +81,8 @@ export function klartext(raw, max = 320) {
   const keep = [];
   let length = 0;
   for (const s of sentences.map((x) => x.trim())) {
-    if (s.length < 4 || CAMEL.test(s) || TECH.test(s)) continue;
+    // A small first letter is the rest of a sentence whose start was dropped.
+    if (s.length < 4 || /^[a-zäöü]/.test(s) || CAMEL.test(s) || TECH.test(s)) continue;
     if (length + s.length > max || keep.length >= 3) break;
     keep.push(s.replace(/:$/, '.'));
     length += s.length + 1;
@@ -171,6 +172,15 @@ export function abolimit(result, info, now = new Date()) {
   const max = new Date(now.getTime() + 8 * 24 * 3600_000);
   if (open && open > now && open < max) return new Date(Math.max(open.getTime() + 2 * 60_000, min.getTime()));
   return new Date(now.getTime() + 60 * 60_000);
+}
+
+/** One plain line when the subscription is nearly used up, else ''. */
+export function abowarnung(info) {
+  const p = Math.floor(Number(info?.utilization || 0) * 100);
+  const at = Number(info?.resetsAt || 0);
+  if (info?.status === 'rejected' || p < 90 || !at) return '';
+  const art = info.rateLimitType === 'seven_day' ? 'Wochenlimit' : 'Limit';
+  return `Dein Claude-Abo ist fast aufgebraucht: ${p} % vom ${art}. Neu wird es ${uhrzeit(at * 1000)}. Reicht es nicht, sichere ich alles und mache dann von selbst weiter.`;
 }
 
 export function uhrzeit(date) {

@@ -153,6 +153,7 @@ function sitzung(art) {
   return new Sitzung({ art, cwd: CWD, befehl: BEFEHL, ruhe: process.env.RUHE_MS ? Number(process.env.RUHE_MS) : undefined, beiText: text, beiWerkzeug: tat });
 }
 
+let gewarnt = false;
 async function frage(s, prompt) {
   aktiv = s;
   const r = await s.sende(prompt);
@@ -160,6 +161,8 @@ async function frage(s, prompt) {
   if (Date.now() > FRIST) throw new Halt('zeit');
   const bis = k.abolimit(r, s.limit);
   if (bis) throw new Halt('limit', '', bis);
+  const warnung = gewarnt ? '' : k.abowarnung(s.limit);
+  if (warnung) { gewarnt = true; await melde('phase', warnung); }
   if (r.is_error && r.beendet) throw new Halt('fehler', 'Claude ist unterwegs stehen geblieben. Was schon fertig war, ist gesichert.');
   return r;
 }
