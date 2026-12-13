@@ -1618,6 +1618,8 @@ extension WorldAdminServiceV162 on WorldAdminService {
           'module': module,
           if (editCode != null && editCode.isNotEmpty) 'edit_code': editCode,
         },
+        // Prueft jede Quelle und ergaenzt fehlende Testfragen.
+        timeout: const Duration(seconds: 60),
       );
       return Map<String, dynamic>.from(data);
     } on AdminApiException catch (e) {
@@ -1812,7 +1814,7 @@ extension WorldAdminServiceV162 on WorldAdminService {
       final data = await AdminApiClient.instance.postJson(
         '/api/admin/module-workshop/scan',
         body: {'world': world, 'modes': modes},
-        timeout: const Duration(seconds: 90),
+        timeout: const Duration(seconds: 180),
       );
       return Map<String, dynamic>.from(data);
     } on AdminApiException catch (e) {
@@ -2095,6 +2097,8 @@ extension WorldAdminServiceV162 on WorldAdminService {
         timeout: const Duration(seconds: 30),
       );
       return Map<String, dynamic>.from(data);
+    } on AdminApiException catch (e) {
+      return {'success': false, 'error': e.grund};
     } catch (e) {
       if (kDebugMode) debugPrint('approveToolRequest: $e');
       return {'success': false, 'error': e.toString()};

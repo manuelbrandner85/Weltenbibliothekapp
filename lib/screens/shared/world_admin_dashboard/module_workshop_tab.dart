@@ -2115,7 +2115,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
     setState(() => _approvalBusy.remove(id));
     if (res['success'] == true) {
       _snack(approve
-          ? 'Freigegeben — Claude Code baut das Tool und öffnet einen PR.'
+          ? 'Freigegeben. Claude plant es jetzt, du siehst es bei den Aufträgen.'
           : 'Anfrage abgelehnt.');
       await _loadToolApprovals();
       await _loadToolRequests();
