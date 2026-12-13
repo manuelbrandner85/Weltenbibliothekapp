@@ -65,6 +65,7 @@ import '../../screens/ursprung/ursprung_timeline_screen.dart';
 import '../../screens/ursprung/wortlinie_screen.dart';
 import '../../screens/vorhang/botschaften/botschaften_screen.dart';
 import '../../screens/vorhang/gespraech_screen.dart';
+import '../../screens/vorhang/verhandlung_screen.dart';
 import '../../screens/vorhang/bilder_luegen_screen.dart';
 import '../../screens/vorhang/versuche_screen.dart';
 import '../../screens/vorhang/manipulation_detector_screen.dart';
@@ -287,6 +288,13 @@ List<SuchTreffer> _vorhang() => [
           'Retusche Trotzki Stalin Fotomontage Fälschung Deepfake KI-Bild'),
       _w('vorhang', 'Gespräche durchspielen', 'Antworten üben, Folgen sehen',
           () => const GespraecheScreen(), 'Dialog Manipulation'),
+      _w(
+          'vorhang',
+          'Verhandeln üben',
+          'Ziel, Grenze, Plan B: Runde für Runde zur Einigung',
+          () => const VerhandlungenScreen(),
+          'Verhandlung Verhandlungs-Simulator Gehalt Gehaltsverhandlung '
+              'Preis Miete Gebrauchtwagen Harvard-Konzept Anker Plan B'),
       _w('vorhang', 'Durchschaut?', 'Tricks aus dem Alltag erkennen',
           () => const SeeThroughScreen()),
       _w(

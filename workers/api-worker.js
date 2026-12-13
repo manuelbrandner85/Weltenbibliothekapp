@@ -78,6 +78,7 @@ import { handleRechercheTiefRoutes } from './src/routes/recherche_tief.js';
 import { handleStatisticsRoutes } from './src/routes/statistics.js';
 import { handleSymboleRoutes } from './src/routes/symbole.js';
 import { handleVorhangDetectorRoutes } from './src/routes/vorhang_detector.js';
+import { handleVorhangVerhandlungRoutes } from './src/routes/vorhang_verhandlung.js';
 import { handleSpurensucheRoutes } from './src/routes/spurensuche.js';
 import { handleWissenRoutes } from './src/routes/wissen.js';
 import { handleWeltenWissenRoutes } from './src/routes/welten_wissen.js';
@@ -170,6 +171,10 @@ export default {
 
     {
       const _r = await handleVorhangDetectorRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
+    {
+      const _r = await handleVorhangVerhandlungRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;
     }
     {

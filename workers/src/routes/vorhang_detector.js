@@ -45,7 +45,7 @@ const MAX_TEXT_BODY = 64 * 1024;
 const MAX_IMAGE_BODY = 6.5 * 1024 * 1024;
 const MAX_FINDINGS = 12;
 
-class TooBig extends Error {}
+export class TooBig extends Error {}
 
 /// Reads at most [limit] bytes of the body and stops as soon as there are
 /// more, whatever Content-Length claims.
