@@ -73,7 +73,9 @@ jobs:
               echo "⚠️  $name fehlgeschlagen (HTTP $HTTP) — weiter mit nächster Migration"
               cat /tmp/resp.json || true
               MIGRATION_FAILED=1
-              FAILED_LIST="${FAILED_LIST:-}${name} (HTTP ${HTTP}); "
+              # First line only: DETAIL could contain row data
+              WHY=$(jq -r '.message // "?"' /tmp/resp.json 2>/dev/null | head -n 1 | sed 's/DETAIL.*//' | cut -c1-180 || true)
+              FAILED_LIST="${FAILED_LIST:-}${name%% *}: ${WHY} | "
             fi
           }
 
