@@ -61,6 +61,7 @@ test('answer offer stays between last offer and hidden limit', () => {
   assert.equal(cleanAnswer({ antwort: 'Nein.', angebot: 12000 }, req).angebot, 9800);
   assert.equal(cleanAnswer({ antwort: 'Hm.', angebot: 'viel' }, req).angebot, null);
   assert.equal(cleanAnswer({ antwort: 'Hm.', taktik_erkannt: 'erfunden' }, req).taktik_erkannt, null);
+  assert.equal(cleanAnswer({ antwort: 'Hm.', taktik_erkannt: 'toString' }, req).taktik_erkannt, null);
   assert.equal(cleanAnswer({ antwort: '' }, req), null);
   assert.ok('kriterium' in MOVES);
 });

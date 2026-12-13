@@ -170,7 +170,7 @@ class _VerhandlungScreenState extends State<VerhandlungScreen> {
       const SizedBox(height: 16),
       _Sprechblase(wer: _v.gegenueber, text: _v.eroeffnung),
       for (final r in e.verlauf) ...[
-        _Sprechblase(wer: 'Du', text: e.sagst(r.zug), du: true),
+        _Sprechblase(wer: 'Du', text: r.gesagt, du: true),
         _Sprechblase(wer: _v.gegenueber, text: r.antwort),
         _Erklaerung(r, e),
       ],

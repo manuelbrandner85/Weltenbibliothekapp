@@ -74,7 +74,7 @@ export function cleanAnswer(raw, req) {
     angebot = Math.round(Math.min(hi, Math.max(lo, angebot)));
   }
   const t = str(raw.taktik_erkannt, 40);
-  return { antwort, angebot, taktik_erkannt: t in MOVES ? t : null };
+  return { antwort, angebot, taktik_erkannt: Object.hasOwn(MOVES, t) ? t : null };
 }
 
 function systemPrompt(s) {

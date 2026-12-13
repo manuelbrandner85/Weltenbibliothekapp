@@ -120,4 +120,15 @@ void main() {
     expect(e.nutzen(e.angebot) >= e.nutzen(v.grenze), isTrue);
     expect(e.auswertung().beziehung, greaterThan(50));
   });
+
+  test('Verlauf behaelt die Zahl, die im Zug genannt wurde', () {
+    final v = _lage('auto');
+    final e = VerhandlungEngine(v);
+    final erwartet = e.sagst(ZugArt.entgegenkommen);
+    final r = e.zug(ZugArt.entgegenkommen);
+    expect(r.gesagt, erwartet);
+    expect(r.gesagt, contains(e.zahl(e.deinAngebot!)));
+    if (!e.vorbei) e.zug(ZugArt.kriterium);
+    expect(e.verlauf.first.gesagt, erwartet);
+  });
 }

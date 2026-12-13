@@ -12,6 +12,7 @@ enum VerhandlungsEnde { laeuft, einigung, planB, abbruch }
 class Runde {
   const Runde({
     required this.zug,
+    required this.gesagt,
     required this.antwort,
     required this.erklaerung,
     required this.angebotVorher,
@@ -21,6 +22,9 @@ class Runde {
   });
 
   final ZugArt zug;
+
+  /// What you said, numbers filled in at the time of the move.
+  final String gesagt;
 
   /// What the other side says.
   final String antwort;
@@ -209,6 +213,7 @@ class VerhandlungEngine {
       throw StateError('Zug $a ist gerade nicht möglich');
     }
     final z = zugFuer(a);
+    final gesagt = sagst(a);
     final vorher = angebot;
     final vVorher = vertrauen;
     var antwort = '';
@@ -257,6 +262,7 @@ class VerhandlungEngine {
 
     final r = Runde(
       zug: a,
+      gesagt: gesagt,
       antwort: antwort,
       erklaerung: erklaerung,
       angebotVorher: vorher,
