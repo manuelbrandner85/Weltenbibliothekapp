@@ -250,7 +250,8 @@ void main() {
     }
   });
 
-  testWidgets('Abläufe nennen jede Station und zeichnen nichts', (tester) async {
+  testWidgets('Abläufe nennen jede Station und zeichnen nichts',
+      (tester) async {
     for (final b in BotschaftAblauf.values) {
       await _show(
         tester,
