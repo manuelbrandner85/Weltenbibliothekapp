@@ -532,8 +532,8 @@ class _GodModeTabState extends State<_GodModeTab>
   /// Was der Admin seit dem letzten Auftrag selbst geschrieben hat. Claude
   /// bekommt genau diese Worte, nicht nur die Zusammenfassung.
   String _eigeneWorte() {
-    final ab = _chat.lastIndexWhere(
-        (m) => !m.isUser && m.content.startsWith(_uebergeben));
+    final ab = _chat
+        .lastIndexWhere((m) => !m.isUser && m.content.startsWith(_uebergeben));
     final worte = _chat
         .skip(ab + 1)
         .where((m) => m.isUser)

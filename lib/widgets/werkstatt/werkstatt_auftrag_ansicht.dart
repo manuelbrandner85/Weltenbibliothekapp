@@ -268,7 +268,8 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
     // holt der Abruf ab der ersten ungelesenen Zeile alles noch einmal.
     var ab = _events.isEmpty ? 0 : _events.last.id;
     // Nur die letzten 100 Zeilen, ein Abruf liefert hoechstens 200.
-    for (final e in _events.skip(_events.length > 100 ? _events.length - 100 : 0)) {
+    for (final e
+        in _events.skip(_events.length > 100 ? _events.length - 100 : 0)) {
       if (e.vonMir && !e.gelesen) {
         ab = e.id > 1 ? e.id - 1 : 0;
         break;
@@ -695,14 +696,13 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
         const SizedBox(height: 8),
         _breiterKnopf('Alles auf einmal bauen', _freigeben, haupt: false),
       ] else
-        _breiterKnopf(
-            r.wartetLive ? 'Antwort senden' : 'Freigeben und bauen',
+        _breiterKnopf(r.wartetLive ? 'Antwort senden' : 'Freigeben und bauen',
             _freigeben),
     ];
   }
 
-  Future<WerkstattErgebnis> _freigeben() => widget.api
-      .answer(_r.id, _gegeben(_r.questions), note: _hinweis.text);
+  Future<WerkstattErgebnis> _freigeben() =>
+      widget.api.answer(_r.id, _gegeben(_r.questions), note: _hinweis.text);
 
   List<WerkstattFrage> _gegeben(List<WerkstattFrage> fragen) => [
         for (var i = 0; i < fragen.length && i < _antworten.length; i++)
@@ -720,7 +720,8 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
       child: haupt
           ? FilledButton.icon(
               onPressed: onTap,
-              icon: _busy ? _lader() : const Icon(Icons.check_rounded, size: 18),
+              icon:
+                  _busy ? _lader() : const Icon(Icons.check_rounded, size: 18),
               label: Text(text),
               style: FilledButton.styleFrom(
                   backgroundColor: widget.accent,
@@ -817,7 +818,8 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
         const Text(
             'Der Auftrag ist groß, darum schlägt Claude Teile vor. Du siehst '
             'jeden Teil einzeln an und bringst ihn einzeln live.',
-            style: TextStyle(color: Colors.white54, fontSize: 12, height: 1.45)),
+            style:
+                TextStyle(color: Colors.white54, fontSize: 12, height: 1.45)),
         const SizedBox(height: 8),
         for (var i = 0; i < teile.length; i++)
           Padding(
