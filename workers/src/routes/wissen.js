@@ -419,7 +419,14 @@ export async function handleWissenRoutes(request, env, ctx, url, path, method) {
         zaehle('wissen_quellen?select=id&embedding=not.is.null'),
         zaehle('wissen_begriffe?select=id'),
       ]);
-      return jsonResponse({ abschnitte, eingebettet, begriffe }, 200, 300);
+      // When the indexer last wrote, null when it never did.
+      let zuletzt = null;
+      try {
+        zuletzt = (await sb(env, 'wissen_index_stand?select=zuletzt&order=zuletzt.desc&limit=1'))?.[0]?.zuletzt ?? null;
+      } catch (e) {
+        console.error('wissen stand:', e.message);
+      }
+      return jsonResponse({ abschnitte, eingebettet, begriffe, zuletzt }, 200, 300);
     }
 
     if (path === '/api/wissen/luecken' && method === 'GET') {

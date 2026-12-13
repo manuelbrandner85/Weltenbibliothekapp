@@ -326,3 +326,34 @@ test('unknown term without the search limiter uses keywords, not AI', async () =
   assert.equal((await res.json()).begriff, null);
   assert.equal(ai.einbettungen, 0);
 });
+
+test('one broken source is noted and does not block the others', async () => {
+  const alt = globalThis.fetch;
+  const versucht = new Map();
+  const tabellen = [];
+  globalThis.fetch = async (url, init = {}) => {
+    const path = String(url).split('/rest/v1/')[1] || '';
+    const name = path.split('?')[0];
+    if (name === 'wissen_index_stand') {
+      if (init.method === 'POST') {
+        const r = JSON.parse(init.body);
+        versucht.set(r.quelle_tabelle, r.zuletzt);
+        return new Response('', { status: 201 });
+      }
+      return Response.json([...versucht].map(([quelle_tabelle, zuletzt]) => ({ quelle_tabelle, zuletzt })));
+    }
+    if (name === 'wissen_quellen') return Response.json([]);
+    tabellen.push(name);
+    if (tabellen.length === 1) return new Response('{}', { status: 400 });
+    return Response.json([]);
+  };
+  try {
+    const env = { SUPABASE_SERVICE_ROLE_KEY: 'test' };
+    const eins = await runWissenIndex(env);
+    const zwei = await runWissenIndex(env);
+    assert.ok(eins.sync.fehler);
+    assert.notEqual(zwei.sync.tabelle, eins.sync.tabelle);
+  } finally {
+    globalThis.fetch = alt;
+  }
+});

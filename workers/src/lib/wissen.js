@@ -451,7 +451,17 @@ export async function runWissenIndex(env, { maxEmbed = 16, maxBegriffe = 2, now 
     .filter((x) => now - x.t >= SYNC_ALLE_MS)
     .sort((a, b) => a.t - b.t)[0];
   if (faellig) {
-    try { out.sync = await synchronisiere(env, faellig.q); } catch (e) { out.sync = { tabelle: faellig.q.tabelle, fehler: e.message }; }
+    try {
+      out.sync = await synchronisiere(env, faellig.q);
+    } catch (e) {
+      out.sync = { tabelle: faellig.q.tabelle, fehler: e.message };
+      // Noted as tried, so one broken source never blocks the others.
+      await sb(env, 'wissen_index_stand?on_conflict=quelle_tabelle', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify({ quelle_tabelle: faellig.q.tabelle, zuletzt: new Date(now).toISOString(), anzahl: 0 }),
+      });
+    }
   }
   out.eingebettet = await bette(env, maxEmbed);
   out.begriffe = await begriffeLernen(env, maxBegriffe);

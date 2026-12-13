@@ -541,6 +541,9 @@ jobs:
           run_sql "v156 Botschaften: Stimmen" \
             supabase/migrations/20261213_v156_botschaften_stimmen.sql
 
+          run_sql "v160 Gedaechtnis der Bibliothek: Rechte" \
+            supabase/migrations/20261213_v160_wissen_rechte.sql
+
           echo ""
           if [ "$MIGRATION_FAILED" = "1" ]; then
             echo "⚠️  Einige frühe Migrationen schlugen fehl (siehe Warnungen oben)."
