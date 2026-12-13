@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/data/akten/akten_katalog.dart';
 import 'package:weltenbibliothek/data/akten/akten_modell.dart';
 import 'package:weltenbibliothek/screens/shared/akten/akten_screen.dart';
-import 'package:weltenbibliothek/widgets/wb/wb_world_home.dart';
+import 'package:weltenbibliothek/theme/wb_cinematic_tokens.dart';
 
 Iterable<AktenThema> get _themen =>
     alleAktenBereiche.expand((b) => b.themen);
