@@ -17,6 +17,7 @@ import 'bilder_luegen_screen.dart';
 import 'gespraech_screen.dart';
 import 'versuche_screen.dart';
 import 'see_through_screen.dart';
+import 'verhandlung_screen.dart';
 import 'vorhang_lesson_screen.dart';
 
 const _gold = Color(0xFFEBBE3A);
@@ -103,6 +104,13 @@ class _VorhangResearchTabState extends State<VorhangResearchTab> {
               label: 'Gespräche durchspielen',
               sub: 'Was antwortest du, und was passiert dann?',
               onTap: () => _geh(const GespraecheScreen()),
+            ),
+            WBPhotoRow(
+              photo: 'assets/live/scene_falschewahl.webp',
+              icon: Icons.handshake_outlined,
+              label: 'Verhandeln üben',
+              sub: 'Ziel, Grenze, Plan B: Runde für Runde zur Einigung',
+              onTap: () => _geh(const VerhandlungenScreen()),
             ),
             WBPhotoRow(
               photo: 'assets/live/scene_gruppe.webp',
