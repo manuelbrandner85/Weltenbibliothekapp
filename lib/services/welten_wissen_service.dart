@@ -216,21 +216,12 @@ class AltTextInfo {
   final String titel;
   final String stelle;
 
-  /// he, grc, la or sa.
+  /// Language code such as he, grc or akk.
   final String sprache;
   final String sprachName;
   final String kultur;
 
   bool get rechtsNachLinks => sprache == 'he';
-
-  factory AltTextInfo.fromJson(Map<String, dynamic> j) => AltTextInfo(
-        id: _s(j['id']),
-        titel: _s(j['titel']),
-        stelle: _s(j['stelle']),
-        sprache: _s(j['sprache']),
-        sprachName: _s(j['sprachName']),
-        kultur: _s(j['kultur']),
-      );
 }
 
 class AltText {
@@ -238,8 +229,6 @@ class AltText {
     required this.info,
     required this.original,
     required this.uebersetzung,
-    required this.uebersetzungSprache,
-    this.deutschMaschinell,
     this.quelleOriginal,
     this.quelleUebersetzung,
   });
@@ -247,23 +236,8 @@ class AltText {
   final List<String> original;
   final List<String> uebersetzung;
 
-  /// de or en.
-  final String uebersetzungSprache;
-  final String? deutschMaschinell;
   final QuelleInfo? quelleOriginal;
   final QuelleInfo? quelleUebersetzung;
-
-  factory AltText.fromJson(Map<String, dynamic> j) => AltText(
-        info: AltTextInfo.fromJson(j),
-        original: [for (final l in (j['original'] as List? ?? const [])) '$l'],
-        uebersetzung: [
-          for (final l in (j['uebersetzung'] as List? ?? const [])) '$l'
-        ],
-        uebersetzungSprache: _s(j['uebersetzungSprache']),
-        deutschMaschinell: j['deutschMaschinell'] as String?,
-        quelleOriginal: QuelleInfo.fromJson(j['quelleOriginal']),
-        quelleUebersetzung: QuelleInfo.fromJson(j['quelleUebersetzung']),
-      );
 }
 
 class WortEintrag {
@@ -639,14 +613,6 @@ class WeltenWissenService {
 
   Future<WortLinie> wortLinie(String q) async =>
       WortLinie.fromJson(await _get('/api/welten/wortlinie', {'q': q}));
-
-  Future<List<AltTextInfo>> texte() async {
-    final d = await _get('/api/welten/texte', const {});
-    return _list(d['texte']).map(AltTextInfo.fromJson).toList();
-  }
-
-  Future<AltText> text(String id) async =>
-      AltText.fromJson(await _get('/api/welten/text', {'id': id}, seconds: 60));
 
   Future<WortErklaerung> wort(String w, String sprache) async =>
       WortErklaerung.fromJson(

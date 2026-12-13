@@ -772,6 +772,27 @@ class SmartReplyComputer {
       ];
     }
 
+    if (world == 'materie' &&
+        const [
+          'http',
+          'studie',
+          'beweis',
+          'angeblich',
+          'regierung',
+          'medien',
+          'nachricht',
+          'konzern',
+          'geheim',
+          'akte',
+          'stimmt das',
+        ].any(lower.contains)) {
+      return const <String>[
+        'Hast du eine Quelle?',
+        'Wer sagt das zuerst?',
+        'Was spricht dagegen?',
+      ];
+    }
+
     // Tipp / Idee
     if (lower.contains('tipp') ||
         lower.contains('idee') ||
@@ -820,6 +841,14 @@ class SmartReplyComputer {
         'Das tut mir leid 💛',
         'Ich verstehe dich.',
         'Magst du mehr erzählen?',
+      ];
+    }
+
+    if (world == 'materie') {
+      return const <String>[
+        'Wie kommst du darauf?',
+        'Das schaue ich mir an.',
+        'Erzähl mehr.',
       ];
     }
 

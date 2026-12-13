@@ -1,5 +1,7 @@
 // Akten: which areas belong to which world. The search reads this list too.
 
+import '../vorhang/mappen.dart';
+import '../vorhang/raetsel.dart';
 import 'akten_modell.dart';
 import 'akten_schrank.dart';
 import 'bewusstsein.dart';
@@ -27,7 +29,10 @@ const aktenVorhang = <AktenBereich>[
   rechtBereich,
   aktenSchrankBereich,
 ];
-const aktenUebernatuerlich = <AktenBereich>[fabelwesenBereich];
+const aktenUebernatuerlich = <AktenBereich>[
+  fabelwesenBereich,
+  ...raetselBereiche,
+];
 const aktenEnergie = <AktenBereich>[bewusstseinBereich];
 const aktenUrsprung = <AktenBereich>[
   versunkeneWeltenBereich,
@@ -39,6 +44,7 @@ const alleAktenBereiche = <AktenBereich>[
   ...aktenMaterie,
   ...aktenVorhang,
   ...aktenUebernatuerlich,
+  vorhangMappen,
   ...aktenEnergie,
   ...aktenUrsprung,
 ];

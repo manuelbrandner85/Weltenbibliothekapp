@@ -7,6 +7,7 @@
 // Finsternisse: NASA Eclipse Web Site (Fred Espenak, NASA/GSFC)
 //   https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html
 //   https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html
+//   and the tables SEdecade2031 and LEdecade2031
 //   (abgerufen 12.12.2026). Zeiten dort in Dynamischer Zeit (TD);
 //   TD − UTC ≈ 69 s, hier als UTC gespeichert (auf die Minute gerundet).
 
@@ -252,7 +253,7 @@ class Eclipse {
   /// Größte Finsternis (UTC, aus TD umgerechnet, auf die Minute).
   final DateTime maximumUtc;
 
-  /// Deutsch: Total, Ringförmig, Partiell, Halbschatten.
+  /// Deutsch: Total, Ringförmig, Hybrid, Partiell, Halbschatten.
   final String type;
 
   /// Sichtbarkeitsgebiet laut NASA (übersetzt).
@@ -263,6 +264,14 @@ class Eclipse {
 
   /// Europa (ganz oder teilweise) liegt im Sichtbarkeitsgebiet laut NASA.
   final bool europe;
+
+  /// Map of NASA below pages_extra/.
+  String get karte {
+    String z(int n) => '$n'.padLeft(2, '0');
+    final d = maximumUtc;
+    return 'ursprung/himmel/karten/${kind == EclipseKind.solar ? 's' : 'm'}_'
+        '${d.year}${z(d.month)}${z(d.day)}.webp';
+  }
 }
 
 const String kEclipseSource = 'NASA Eclipse Web Site (F. Espenak, NASA/GSFC)';
@@ -364,4 +373,152 @@ final List<Eclipse> kEclipses = [
       type: 'Total',
       visibility: 'Amerika, Europa, Afrika, Asien',
       europe: true),
+  Eclipse(
+      kind: EclipseKind.solar,
+      maximumUtc: DateTime.utc(2030, 6, 1, 6, 28),
+      type: 'Ringförmig',
+      visibility: 'Europa, Nordafrika, Naher Osten, Asien, Arktis, Alaska',
+      centralPath: 'Algerien, Tunesien, Griechenland, Türkei, Russland, Nordchina, '
+          'Japan',
+      europe: true),
+  Eclipse(
+      kind: EclipseKind.lunar,
+      maximumUtc: DateTime.utc(2030, 6, 15, 18, 33),
+      type: 'Partiell',
+      visibility: 'Europa, Afrika, Asien, Australien',
+      europe: true),
+  Eclipse(
+      kind: EclipseKind.solar,
+      maximumUtc: DateTime.utc(2030, 11, 25, 6, 50),
+      type: 'Total',
+      visibility: 'südliches Afrika, südlicher Indischer Ozean, Indonesien, '
+          'Australien, Antarktis',
+      centralPath: 'Botswana, Südafrika, Australien'),
+  Eclipse(
+      kind: EclipseKind.lunar,
+      maximumUtc: DateTime.utc(2030, 12, 9, 22, 27),
+      type: 'Halbschatten',
+      visibility: 'Amerika, Europa, Afrika, Asien',
+      europe: true),
+  Eclipse(
+      kind: EclipseKind.lunar,
+      maximumUtc: DateTime.utc(2031, 5, 7, 3, 50),
+      type: 'Halbschatten',
+      visibility: 'Amerika, Europa, Afrika',
+      europe: true),
+  Eclipse(
+      kind: EclipseKind.solar,
+      maximumUtc: DateTime.utc(2031, 5, 21, 7, 14),
+      type: 'Ringförmig',
+      visibility: 'Afrika, Südasien, Indonesien, Australien',
+      centralPath: 'Angola, Kongo, Sambia, Tansania, Südindien, Malaysia, Indonesien'),
+  Eclipse(
+      kind: EclipseKind.lunar,
+      maximumUtc: DateTime.utc(2031, 6, 5, 11, 44),
+      type: 'Halbschatten',
+      visibility: 'Indonesien, Australien, Pazifik'),
+  Eclipse(
+      kind: EclipseKind.lunar,
+      maximumUtc: DateTime.utc(2031, 10, 30, 7, 45),
+      type: 'Halbschatten',
+      visibility: 'Amerika'),
+  Eclipse(
+      kind: EclipseKind.solar,
+      maximumUtc: DateTime.utc(2031, 11, 14, 21, 6),
+      type: 'Hybrid',
+      visibility: 'Pazifik, Süden der USA, Mittelamerika, nordwestliches Südamerika',
+      centralPath: 'Pazifik, Panama'),
+  Eclipse(
+      kind: EclipseKind.lunar,
+      maximumUtc: DateTime.utc(2032, 4, 25, 15, 13),
+      type: 'Total',
+      visibility: 'Ostafrika, Asien, Australien, Pazifik'),
+  Eclipse(
+      kind: EclipseKind.solar,
+      maximumUtc: DateTime.utc(2032, 5, 9, 13, 25),
+      type: 'Ringförmig',
+      visibility: 'südliches Südamerika, südliches Afrika',
+      centralPath: 'Südatlantik'),
+  Eclipse(
+      kind: EclipseKind.lunar,
+      maximumUtc: DateTime.utc(2032, 10, 18, 19, 2),
+      type: 'Total',
+      visibility: 'Afrika, Europa, Asien, Australien',
+      europe: true),
+  Eclipse(
+      kind: EclipseKind.solar,
+      maximumUtc: DateTime.utc(2032, 11, 3, 5, 33),
+      type: 'Partiell',
+      visibility: 'Asien'),
+  Eclipse(
+      kind: EclipseKind.solar,
+      maximumUtc: DateTime.utc(2033, 3, 30, 18, 1),
+      type: 'Total',
+      visibility: 'Nordamerika',
+      centralPath: 'Osten Russlands, Alaska'),
+  Eclipse(
+      kind: EclipseKind.lunar,
+      maximumUtc: DateTime.utc(2033, 4, 14, 19, 12),
+      type: 'Total',
+      visibility: 'Europa, Afrika, Asien, Australien',
+      europe: true),
+  Eclipse(
+      kind: EclipseKind.solar,
+      maximumUtc: DateTime.utc(2033, 9, 23, 13, 53),
+      type: 'Partiell',
+      visibility: 'südliches Südamerika, Antarktis'),
+  Eclipse(
+      kind: EclipseKind.lunar,
+      maximumUtc: DateTime.utc(2033, 10, 8, 10, 55),
+      type: 'Total',
+      visibility: 'Asien, Australien, Pazifik, Amerika'),
+  Eclipse(
+      kind: EclipseKind.solar,
+      maximumUtc: DateTime.utc(2034, 3, 20, 10, 17),
+      type: 'Total',
+      visibility: 'Afrika, Europa, Westasien',
+      centralPath: 'Nigeria, Kamerun, Tschad, Sudan, Ägypten, Saudi-Arabien, Iran, '
+          'Afghanistan, Pakistan, Indien, China',
+      europe: true),
+  Eclipse(
+      kind: EclipseKind.lunar,
+      maximumUtc: DateTime.utc(2034, 4, 3, 19, 5),
+      type: 'Halbschatten',
+      visibility: 'Europa, Afrika, Asien, Australien',
+      europe: true),
+  Eclipse(
+      kind: EclipseKind.solar,
+      maximumUtc: DateTime.utc(2034, 9, 12, 16, 18),
+      type: 'Ringförmig',
+      visibility: 'Mittelamerika, Südamerika',
+      centralPath: 'Chile, Bolivien, Argentinien, Paraguay, Brasilien'),
+  Eclipse(
+      kind: EclipseKind.lunar,
+      maximumUtc: DateTime.utc(2034, 9, 28, 2, 46),
+      type: 'Partiell',
+      visibility: 'Amerika, Europa, Afrika',
+      europe: true),
+  Eclipse(
+      kind: EclipseKind.lunar,
+      maximumUtc: DateTime.utc(2035, 2, 22, 9, 5),
+      type: 'Halbschatten',
+      visibility: 'Ostasien, Pazifik, Amerika'),
+  Eclipse(
+      kind: EclipseKind.solar,
+      maximumUtc: DateTime.utc(2035, 3, 9, 23, 4),
+      type: 'Ringförmig',
+      visibility: 'Australien, Neuseeland, Südpazifik, Mexiko, Antarktis',
+      centralPath: 'Neuseeland, Pazifik'),
+  Eclipse(
+      kind: EclipseKind.lunar,
+      maximumUtc: DateTime.utc(2035, 8, 19, 1, 11),
+      type: 'Partiell',
+      visibility: 'Amerika, Europa, Afrika, Naher Osten',
+      europe: true),
+  Eclipse(
+      kind: EclipseKind.solar,
+      maximumUtc: DateTime.utc(2035, 9, 2, 1, 55),
+      type: 'Total',
+      visibility: 'Ostasien, Pazifik',
+      centralPath: 'China, Korea, Japan, Pazifik'),
 ];

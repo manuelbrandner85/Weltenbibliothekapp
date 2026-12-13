@@ -28,6 +28,8 @@ const Map<String, String> kSpiritToolPhotos = {
   'Aura-Quiz': 'aura_quiz',
   'Epigenetik': 'epigenetik',
   'Frequenzen': 'frequenzen',
+  'Frequenz-Generator': 'tools/ursprung_frequenz',
+  'Merkaba': 'tools/ursprung_merkaba',
   'Akasha-Chronik': 'akasha_chronik',
   'Mantras': 'mantras',
   'Mantra-Guide': 'mantra_guide',
@@ -54,7 +56,7 @@ const Map<String, String> kSpiritToolPhotos = {
   'Human Design': 'human_design',
   'Runen-Orakel': 'runen_orakel',
   'Galdr-Meditation': 'galdr',
-  'Bind-Rune': 'bind_rune',
+  'Binderune': 'bind_rune',
   'Kristall-Finder': 'kristall_finder',
   'Kristall-Kombi': 'kristall_kombi',
   'Geburtsstein-Matcher': 'geburtsstein',
@@ -65,9 +67,15 @@ const Map<String, String> kSpiritToolPhotos = {
   'I-Ging Münzwurf': 'i_ging',
   'Planeten & Transite': 'planeten',
   'Spirituelle Recherche': 'spirit_recherche',
+  'Enneagramm': 'enneagramm',
+  'Ikigai': 'ikigai',
+  'Handlinien': 'handlinien',
+  'Krafttiere': 'krafttiere',
+  'Astralreisen': 'astralreise',
 };
 
 String? spiritToolPhoto(String title) {
   final slug = kSpiritToolPhotos[title];
-  return slug == null ? null : 'assets/images/spirit/$slug.webp';
+  if (slug == null) return null;
+  return 'assets/images/${slug.contains('/') ? slug : 'spirit/$slug'}.webp';
 }

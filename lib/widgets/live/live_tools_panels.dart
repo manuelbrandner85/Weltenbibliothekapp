@@ -11,8 +11,9 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../config/wb_design.dart';
-import '../../data/lehre/lehre.dart';
+import '../../data/buecher/buch_katalog.dart';
 import '../../data/lehre/lehre_katalog.dart';
+import '../../services/buecher_service.dart';
 import '../../services/live_tools.dart';
 import '../../services/live_tools_service.dart';
 import '../../services/manipulation_ai_service.dart';
@@ -594,7 +595,6 @@ class LiveBoardPanel extends StatefulWidget {
 class _LiveBoardPanelState extends State<LiveBoardPanel> {
   final _title = TextEditingController();
   final _url = TextEditingController();
-  SourceStrength _strength = SourceStrength.offen;
   bool _addingSource = false;
   bool _addingPoll = false;
   final _question = TextEditingController();
@@ -612,7 +612,7 @@ class _LiveBoardPanelState extends State<LiveBoardPanel> {
   }
 
   void _addSource() {
-    final err = widget.tools.addSource(_title.text, _url.text, _strength);
+    final err = widget.tools.addSource(_title.text, _url.text);
     if (err != null) {
       _say(context, err);
       return;
@@ -722,24 +722,6 @@ class _LiveBoardPanelState extends State<LiveBoardPanel> {
                   const InputDecoration(labelText: 'Link (https://...)'),
             ),
             const SizedBox(height: 10),
-            Text('Wie gut ist das belegt?', style: _soft(13)),
-            const SizedBox(height: 4),
-            Wrap(
-              spacing: 8,
-              runSpacing: 4,
-              children: [
-                for (final s in SourceStrength.values)
-                  ChoiceChip(
-                    label: Text(s.label),
-                    tooltip: s.hint,
-                    selected: _strength == s,
-                    selectedColor: _gold.withValues(alpha: 0.3),
-                    onSelected: (_) => setState(() => _strength = s),
-                  ),
-              ],
-            ),
-            Text(_strength.hint, style: _soft(13)),
-            const SizedBox(height: 8),
             FilledButton(
                 onPressed: _addSource, child: const Text('Mit allen teilen')),
           ],
@@ -795,17 +777,6 @@ class _SourceRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            margin: const EdgeInsets.only(top: 2),
-            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-            decoration: WBBoxDecoration(
-              borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: _gold.withValues(alpha: 0.55)),
-            ),
-            child: Text(source.strength.label,
-                style: const TextStyle(color: _gold, fontSize: 12)),
-          ),
-          const SizedBox(width: 10),
           Expanded(
             child: InkWell(
               onTap: () => _openLink(context, source.url),
@@ -1132,13 +1103,39 @@ class _CheckResult extends StatelessWidget {
 // URSPRUNG: READ TOGETHER
 // ═══════════════════════════════════════════════════════════════════════════
 
-/// Works of the Ursprung library that have a full text.
-List<Lehre> get liveReadingWorks =>
-    lehrenDerWelt('ursprung').where((l) => l.textAsset != null).toList();
+/// A text to read together: the original of a teaching or a whole book.
+class LiveWork {
+  const LiveWork(this.id, this.title, this.author, this.world, this.asset,
+      {this.source, this.book = false});
 
-Lehre? _work(String id) {
-  for (final l in liveReadingWorks) {
-    if (l.id == id) return l;
+  final String id;
+  final String title;
+  final String author;
+  final String world;
+
+  /// Asset of a teaching, `buch:<id>` for a book of the shelf.
+  final String asset;
+  final String? source;
+  final bool book;
+}
+
+final List<LiveWork> _works = [
+  for (final l in alleLehren)
+    if (l.textAsset case final asset? when asset.startsWith('assets/'))
+      LiveWork(l.id, l.title, l.author, l.world, asset, source: l.source),
+  for (final b in buchKatalog)
+    if (!alleLehren.any((l) => l.id == b.id))
+      LiveWork(b.id, b.titel, b.autor, b.welt, 'buch:${b.id}',
+          source: b.quelle, book: true),
+];
+
+/// Works offered in the room of one world.
+List<LiveWork> liveReadingWorks(String world) =>
+    _works.where((w) => w.world == world).toList();
+
+LiveWork? _work(String id) {
+  for (final w in _works) {
+    if (w.id == id) return w;
   }
   return null;
 }
@@ -1147,6 +1144,18 @@ Lehre? _work(String id) {
 typedef LiveTextLoader = Future<List<(String, String)>?> Function(String asset);
 
 Future<List<(String, String)>?> _loadText(String asset) async {
+  if (asset.startsWith('buch:')) {
+    try {
+      final b = await BuecherService.instance.laden(asset.substring(5));
+      return [
+        for (final k in b.kapitel)
+          (k.titel, [for (final x in k.bloecke) x.text].join('\n\n')),
+      ];
+    } catch (e) {
+      debugPrint('live reading: $e');
+      return null;
+    }
+  }
   final ch = await ladeVolltext(asset);
   return ch == null ? null : [for (final c in ch) (c.title, c.text)];
 }
@@ -1171,8 +1180,8 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
   final Map<String, Future<List<(String, String)>?>> _texts = {};
   String? _pickWork;
 
-  Future<List<(String, String)>?> _text(Lehre l) =>
-      _texts.putIfAbsent(l.id, () => widget.loader(l.textAsset!));
+  Future<List<(String, String)>?> _text(LiveWork w) =>
+      _texts.putIfAbsent(w.id, () => widget.loader(w.asset));
 
   @override
   Widget build(BuildContext context) {
@@ -1202,12 +1211,13 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
               'mit, wenn du weiterliest.',
               style: _soft()),
           const SizedBox(height: 8),
-          for (final l in liveReadingWorks)
+          for (final l in liveReadingWorks(widget.world))
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.menu_book_rounded, color: _gold),
               title: Text(l.title, style: _strong),
-              subtitle: Text(l.author, style: _soft(13)),
+              subtitle: Text(l.book ? 'Ganzes Buch · ${l.author}' : l.author,
+                  style: _soft(14)),
               trailing: const Icon(Icons.chevron_right_rounded,
                   color: Colors.white54),
               onTap: () => setState(() => _pickWork = l.id),
@@ -1276,7 +1286,7 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
     );
   }
 
-  Widget _reader(LiveToolsService t, LiveReading r, Lehre work) {
+  Widget _reader(LiveToolsService t, LiveReading r, LiveWork work) {
     return FutureBuilder<List<(String, String)>?>(
       future: _text(work),
       builder: (context, snap) {

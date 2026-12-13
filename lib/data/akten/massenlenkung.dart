@@ -133,6 +133,102 @@ const _nuBit = AktenQuelle(
   'https://en.wikipedia.org/wiki/Behavioural_Insights_Team',
 );
 
+const _qHybEu = AktenQuelle(
+  'Europäische Kommission 2016: Gemeinsamer Rahmen für die Abwehr hybrider '
+  'Bedrohungen',
+  'https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:52016JC0018',
+);
+
+const _qHybBmvg = AktenQuelle(
+  'Bundesministerium der Verteidigung: Was sind hybride Bedrohungen?',
+  'https://www.bmvg.de/de/themen/sicherheitspolitik/hybride-bedrohungen/was-s'
+  'ind-hybride-bedrohungen--13692',
+);
+
+const _qHybNato = AktenQuelle(
+  'NATO: Countering hybrid threats',
+  'https://www.nato.int/cps/en/natohq/topics_156338.htm',
+);
+
+const _qHybHoff = AktenQuelle(
+  'Frank G. Hoffman: Conflict in the 21st Century, Potomac Institute 2007',
+  'https://www.potomacinstitute.org/images/stories/publications/potomac_hybri'
+  'dwar_0108.pdf',
+);
+
+const _qHybIran = AktenQuelle(
+  'National Security Archive: Die CIA und der Putsch im Iran 1953',
+  'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB435/',
+);
+
+const _qHybChile = AktenQuelle(
+  'National Security Archive: Dokumente zu Chile 1970 bis 1976',
+  'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB8/nsaebb8i.htm',
+);
+
+const _qHybStux = AktenQuelle(
+  'Wikipedia (englisch): Stuxnet',
+  'https://en.wikipedia.org/wiki/Stuxnet',
+);
+
+const _qHybAids = AktenQuelle(
+  'Wikipedia (englisch): Operation INFEKTION',
+  'https://en.wikipedia.org/wiki/Operation_INFEKTION',
+);
+
+const _qHybKrim = AktenQuelle(
+  'Wikipedia (englisch): Die grünen Männchen auf der Krim',
+  'https://en.wikipedia.org/wiki/Little_green_men_(Russo-Ukrainian_War)',
+);
+
+const _qHybChina = AktenQuelle(
+  'Wikipedia (englisch): Die drei Kriegführungen',
+  'https://en.wikipedia.org/wiki/Three_warfares',
+);
+
+const _qHybSwp = AktenQuelle(
+  'Stiftung Wissenschaft und Politik 2022: Hybride Bedrohungen',
+  'https://www.swp-berlin.org/10.18449/2022A40/',
+);
+
+const _qHybGera = AktenQuelle(
+  'Wikipedia (englisch): Die Gerassimow-Doktrin',
+  'https://en.wikipedia.org/wiki/New_generation_warfare#Gerasimov_doctrine',
+);
+
+const _bMassenlenkung17 = AktenBild(
+  datei: 'akten/massenlenkung_17.webp',
+  breite: 1280,
+  hoehe: 853,
+  text:
+      'Soldaten ohne Hoheitszeichen am Stützpunkt Perewalne auf der Krim, 9. '
+      'März 2014.',
+  herkunft: 'Anton Holoborodko, CC BY-SA 3.0, Wikimedia Commons',
+  url:
+      'https://commons.wikimedia.org/wiki/File:2014-03-09_-_Perevalne_militar'
+      'y_base_-_0116.JPG',
+);
+
+const _bMassenlenkung21 = AktenBild(
+  datei: 'akten/massenlenkung_21.webp',
+  breite: 1280,
+  hoehe: 915,
+  text: 'Anhänger des Schahs am Morgen des 19. August 1953 in Teheran.',
+  herkunft: 'William Arthur Cram, gemeinfrei, Wikimedia Commons',
+  url:
+      'https://commons.wikimedia.org/wiki/File:1953_Iranian_coup_d%27%C3%A9ta'
+      't_-_Pro-shah_sympathisers_(1).jpg',
+);
+
+const _bMassenlenkung19 = AktenBild(
+  datei: 'akten/massenlenkung_19.webp',
+  breite: 960,
+  hoehe: 720,
+  text: 'Flugabwehr an der iranischen Atomanlage Natanz.',
+  herkunft: 'Hamed Saber, CC BY 2.0, Wikimedia Commons',
+  url: 'https://commons.wikimedia.org/wiki/File:Natanz_nuclear.jpg',
+);
+
 /// How opinions are shaped: campaigns, programmes and their files.
 const massenlenkungBereich = AktenBereich(
   id: 'massenlenkung',
@@ -1146,6 +1242,141 @@ const massenlenkungBereich = AktenBereich(
         _nuKoeln,
         _nuMeta,
         _nuMaier,
+      ],
+    ),
+    AktenThema(
+      id: 'massenlenkung_hybrid',
+      titel: 'Hybride Kriegführung',
+      zeit: '1953 bis heute',
+      kurz:
+          'Druck ohne Kriegserklärung: Falschmeldungen, Geld, Schadprogramme '
+          'und Soldaten ohne Abzeichen.',
+      titelbild: _bMassenlenkung17,
+      erzaehlt:
+          'Manche sagen, wir lebten längst in einem Krieg, der nicht so '
+          'genannt wird. Hinter einer Fassade aus Frieden würden ganze '
+          'Gesellschaften geschwächt, und zwar von innen. In Videos gelten '
+          'Medien, Schulen, Klimapolitik und Zuwanderung als Waffen in diesem '
+          'Krieg. Die eigenen Regierungen machten dabei mit oder schwiegen. '
+          'Regierungen im Westen benutzen dasselbe Wort, meinen aber Angriffe '
+          'aus Moskau, Peking oder Teheran. Russland wiederum sagt, der '
+          'Westen führe seit Jahrzehnten solche verdeckten Kriege, und nennt '
+          'die Umstürze in anderen Ländern.',
+      unterlagen:
+          'Der Begriff stammt aus dem Militär. Der amerikanische Offizier '
+          'Frank Hoffman beschrieb 2007 Gegner, die reguläre Truppen, '
+          'Überfälle, Terror und Verbrechen zugleich einsetzen. Sein Beispiel '
+          'war die Hisbollah im Krieg von 2006. Nach der Besetzung der Krim '
+          '2014 wurde das Wort viel weiter gefasst und schließt heute auch '
+          'Cyberangriffe, wirtschaftlichen Druck und falsche Nachrichten ein. '
+          'Aus Archiven und Geständnissen sind Fälle vieler Staaten bekannt, '
+          'aus Washington und London ebenso wie aus Moskau. Dass Schulen oder '
+          'Klimapolitik als Waffe gegen das eigene Volk geplant wären, geht '
+          'aus den hier gelesenen Dokumenten nicht hervor.',
+      stationen: [
+        AktenStation(
+          'August 1953',
+          'Im Iran stürzt der Ministerpräsident Mossadegh, CIA und MI6 haben '
+          'den Umsturz vorbereitet.',
+        ),
+        AktenStation(
+          'Juli 1983',
+          'Eine Zeitung in Indien druckt die erfundene Meldung, Aids komme '
+          'aus einem US-Labor.',
+        ),
+        AktenStation(
+          'Dezember 2007',
+          'Frank Hoffman veröffentlicht seine Studie über hybride Kriege.',
+        ),
+        AktenStation(
+          'Juni 2010',
+          'Das Schadprogramm Stuxnet wird entdeckt.',
+        ),
+        AktenStation(
+          'Februar und März 2014',
+          'Soldaten ohne Abzeichen besetzen Stellungen auf der Krim.',
+        ),
+        AktenStation(
+          'April 2016',
+          'Die EU legt einen gemeinsamen Rahmen zur Abwehr vor.',
+        ),
+      ],
+      abschnitte: [
+        AktenAbschnitt(
+          'Wie Behörden den Begriff erklären',
+          'Die EU spricht von einer Mischung aus Zwang und Unterwanderung, '
+          'mit Mitteln der Diplomatie, des Militärs, der Wirtschaft und der '
+          'Technik. Sie bleibt unter der Schwelle eines erklärten Krieges. '
+          'Das deutsche Verteidigungsministerium nennt als Merkmal die '
+          'Verschleierung: Täter bleiben unerkannt oder bestreiten alles. Die '
+          'NATO erklärt seit 2016, auch solche Angriffe könnten den '
+          'Bündnisfall auslösen. Die EU schreibt selbst, dass es verschiedene '
+          'Definitionen gibt.',
+          quellen: [_qHybEu, _qHybBmvg, _qHybNato, _qHybHoff],
+        ),
+        AktenAbschnitt(
+          'Was Washington und London taten',
+          'Die CIA räumte 2013 in freigegebenen Papieren ein, dass der Putsch '
+          'von 1953 im Iran von ihr als Teil der amerikanischen Außenpolitik '
+          'ausgeführt wurde. Aus London fehlt bis dahin ein offizielles Wort, '
+          'ein früherer Außenminister sprach die Rolle seines Landes aber '
+          '2009 an. Freigegebene Akten zu Chile zeigen, wie Washington ab '
+          '1970 gegen den gewählten Präsidenten Allende arbeitete, auch mit '
+          'Druck über die Weltbank. Das Schadprogramm Stuxnet griff die '
+          'iranische Anlage in Natanz an. Medien schrieben es den USA und '
+          'Israel zu, bestätigt haben es beide nicht. Der Umsturz in '
+          'Guatemala hat in diesem Bereich ein eigenes Thema.',
+          quellen: [_qHybIran, _qHybChile, _qHybStux],
+          bilder: [_bMassenlenkung21, _bMassenlenkung19],
+        ),
+        AktenAbschnitt(
+          'Was Moskau und Peking taten',
+          'Der sowjetische Geheimdienst KGB verbreitete in den 1980er Jahren '
+          'die Behauptung, Aids sei in einem US-Labor entstanden. 1992 räumte '
+          'der Chef des russischen Auslandsdienstes, Jewgeni Primakow, das '
+          'ein. Auf der Krim bestritt Moskau zunächst, dass die Bewaffneten '
+          'eigene Soldaten waren. Am 17. April 2014 gab Wladimir Putin den '
+          'Einsatz zu. Chinas Streitkräfte nahmen 2003 drei Formen in ihre '
+          'Vorschriften auf: den Kampf um die öffentliche Meinung, um die '
+          'Psyche des Gegners und mit Mitteln des Rechts.',
+          quellen: [_qHybAids, _qHybKrim, _qHybChina],
+        ),
+        AktenAbschnitt(
+          'Streit um das Wort',
+          'Auch Fachleute halten den Ausdruck für unscharf. Die Stiftung '
+          'Wissenschaft und Politik in Berlin schrieb 2022, es fehle an einer '
+          'klaren Grenze zu Begriffen wie Einmischung und Desinformation. '
+          'Wenn fast alles hybrid heißt, lässt sich schwer sagen, welche '
+          'Antwort angemessen ist. Ein Beispiel für schnelle Wörter ist die '
+          'Gerassimow-Doktrin. Der Forscher Mark Galeotti prägte sie in einem '
+          'Blog und bedauerte es später. Der russische General hatte in '
+          'seinem Aufsatz nach Ansicht einiger Forscher vor allem das '
+          'Vorgehen des Westens beschrieben.',
+          quellen: [_qHybSwp, _qHybGera],
+        ),
+        AktenAbschnitt(
+          'Woran man Einfluss erkennen kann',
+          'Aus den Fällen lassen sich einfache Fragen ableiten. Wer hat eine '
+          'Meldung zuerst veröffentlicht, und lässt sich diese Stelle finden? '
+          'Wem nützt es, wenn alle sie glauben? Gibt es ein Dokument, einen '
+          'Namen, ein Gericht? Die Vorsicht gilt in beide Richtungen: Auch '
+          'der Vorwurf, jemand verbreite fremde Propaganda, braucht einen '
+          'Nachweis. Wie Nachrichten gelenkt werden können, zeigen die '
+          'anderen Themen in diesem Bereich.',
+          quellen: [_qHybBmvg, _qHybSwp],
+        ),
+      ],
+      frage:
+          'Bei welcher Nachricht der letzten Zeit hättest du gern gewusst, '
+          'wer sie zuerst in die Welt gesetzt hat?',
+      quellen: [
+        _qHybHoff,
+        _qHybBmvg,
+        _qHybEu,
+        _qHybIran,
+        _qHybAids,
+        _qHybKrim,
+        _qHybSwp,
       ],
     ),
   ],

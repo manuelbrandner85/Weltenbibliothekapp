@@ -5,6 +5,8 @@
 
 import 'package:flutter/material.dart';
 
+import '../../services/tarot_stil.dart';
+import 'wb_bild_kachel.dart';
 import 'wb_remote_picture.dart';
 
 class WBTarotCard extends StatelessWidget {
@@ -34,7 +36,7 @@ class WBTarotCard extends StatelessWidget {
     'Die Gerechtigkeit',
     'Der Gehängte',
     'Der Tod',
-    'Die Mäßigkeit',
+    'Die Mäßigung',
     'Der Teufel',
     'Der Turm',
     'Der Stern',
@@ -56,7 +58,27 @@ class WBTarotCard extends StatelessWidget {
   final String? semanticLabel;
 
   @override
-  Widget build(BuildContext context) => WBRemotePicture(
+  Widget build(BuildContext context) {
+    // Only the faces are scanned.
+    if (id == 'back') return _eigene();
+    ladeTarotStil();
+    return ValueListenableBuilder<bool>(
+      valueListenable: tarotOriginal,
+      builder: (_, original, __) => original
+          ? WBBildKachel(
+              'tarot/$id.webp',
+              breite: height * aspect,
+              hoehe: height,
+              fit: BoxFit.contain,
+              radius: 4,
+              fallback: _eigene(),
+              label: semanticLabel,
+            )
+          : _eigene(),
+    );
+  }
+
+  Widget _eigene() => WBRemotePicture(
         'assets/images/tarot/$id.webp',
         width: height * aspect,
         height: height,

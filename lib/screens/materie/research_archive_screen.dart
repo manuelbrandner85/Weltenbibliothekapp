@@ -26,12 +26,22 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
   Timer? _debounce;
 
   static const _defaultQueries = [
-    'alternative medicine healing',
-    'consciousness quantum mind',
-    'ancient civilizations lost technology',
-    'UFO UAP government documents',
-    'telepathy parapsychology research',
+    'mobile phone radiation brain tumor',
+    'thalidomide history',
+    'media ownership concentration',
+    'conspiracy beliefs psychology',
+    'near-death experience study',
+    'geomagnetic pole wandering',
     'plant medicine phytochemicals',
+  ];
+  static const _namen = [
+    'Handystrahlung',
+    'Contergan',
+    'Wem Medien gehören',
+    'Verschwörungsglaube',
+    'Nahtod',
+    'Wandernde Pole',
+    'Heilpflanzen',
   ];
   final int _queryIndex = 0;
 
@@ -84,7 +94,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
             expandedHeight: 120,
             backgroundColor: const Color(0xFF0B0C0D),
             flexibleSpace: FlexibleSpaceBar(
-              title: const Text('Forschungs-Archiv',
+              title: const Text('Ganz lesbare Studien',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               background: Container(
                 decoration: WBBoxDecoration(
@@ -114,7 +124,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
                   onSubmitted: _search,
                   style: const TextStyle(color: Colors.white),
                   decoration: InputDecoration(
-                    hintText: 'Thema suchen…',
+                    hintText: 'Thema, am besten auf Englisch',
                     hintStyle:
                         TextStyle(color: Colors.white.withValues(alpha: 0.5)),
                     prefixIcon:
@@ -173,7 +183,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
                         ),
                       ),
                       child: Text(
-                        _defaultQueries[i].split(' ').take(2).join(' '),
+                        _namen[i],
                         style: TextStyle(
                           color: active ? accent : Colors.white70,
                           fontSize: 14,
@@ -196,7 +206,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
                   children: [
                     CircularProgressIndicator(color: accent),
                     const SizedBox(height: 16),
-                    Text('Durchsuche 250M+ Studien…',
+                    Text('Die Studien werden gesucht …',
                         style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.6))),
                   ],
@@ -228,7 +238,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                       child: Text(
-                        '${_works.length} Open-Access-Studien · OpenAlex',
+                        '${_works.length} Studien, Quelle: OpenAlex',
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.4),
                           fontSize: 14,
@@ -365,7 +375,7 @@ class _WorkCard extends StatelessWidget {
                               const Color(0xFF4CAF50).withValues(alpha: 0.8)),
                       const SizedBox(width: 3),
                       Text(
-                        'Open Access',
+                        'Kostenlos lesbar',
                         style: TextStyle(
                           color: const Color(0xFF4CAF50).withValues(alpha: 0.8),
                           fontSize: 14,

@@ -210,7 +210,10 @@ class _Gruppenmarke extends StatelessWidget {
 
 /// Artenvielfalt – aktuelle Sichtungen weltweit oder in der Nähe.
 class BiodiversityScreen extends StatefulWidget {
-  const BiodiversityScreen({super.key});
+  const BiodiversityScreen({super.key, this.suche = ''});
+
+  /// Species to look for first.
+  final String suche;
 
   @override
   State<BiodiversityScreen> createState() => _BiodiversityScreenState();
@@ -254,6 +257,7 @@ class _BiodiversityScreenState extends State<BiodiversityScreen> {
   @override
   void initState() {
     super.initState();
+    _suche.text = _query = widget.suche;
     unawaited(_load());
   }
 

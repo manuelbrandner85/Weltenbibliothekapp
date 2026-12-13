@@ -11,6 +11,8 @@ import '../../data/akten/akten_katalog.dart';
 import '../../data/akten/akten_modell.dart';
 import '../../data/buecher/buch_katalog.dart';
 import '../../data/crystal_library.dart';
+import '../../data/erklaert/enthuellungen.dart';
+import '../../data/erklaert/erklaert_katalog.dart';
 import '../../data/lehre/lehre_katalog.dart';
 import '../../data/mantras_extended.dart';
 import '../../data/symbole/symbol_lexikon.dart';
@@ -18,9 +20,12 @@ import '../../data/tarot_minor_arcana.dart';
 import '../../data/unified_map_data.dart';
 import '../../data/unseen_archive.dart';
 import '../../data/unseen_world.dart';
+import '../../data/vorhang/begriffe.dart';
 import '../../data/versteckte_botschaften/kapitel.dart';
 import '../../screens/energie/spirit_tab_modern.dart';
+import '../../screens/research/timeline_screen.dart';
 import '../../screens/shared/akten/akten_screen.dart';
+import '../../screens/shared/erklaert/erklaert_screen.dart';
 import '../../screens/shared/lehre_screens.dart';
 import '../../screens/shared/unified_world_map_screen.dart';
 import '../../screens/ursprung/nature_place_screen.dart';
@@ -30,18 +35,22 @@ import '../../screens/ursprung/planet/sternenhimmel_daten.dart';
 import '../../screens/ursprung/planet/sternenhimmel_screen.dart';
 import '../../screens/ursprung/planet/voelker_daten.dart';
 import '../../screens/ursprung/planet/voelker_detail.dart';
+import '../../screens/ursprung/planet/voelker_stimmen.dart';
 import '../../screens/vorhang/botschaften/botschaften_screen.dart';
 import '../../screens/vorhang/symbole/symbol_detail_screen.dart';
 import '../../screens/vorhang/unseen/unseen_archive_screen.dart';
 import '../../screens/vorhang/unseen/unseen_screen.dart';
 import '../../screens/vorhang/unseen/unseen_world_screen.dart';
+import '../../screens/vorhang/vorhang_research_tab.dart';
 import '../../screens/wissen/buecher/buchseite.dart';
 import '../../screens/wissen/wissen_ort.dart';
 import '../../widgets/lesson_series_screen.dart';
+import '../../widgets/wb/wb_box_decoration.dart' show WBWorld;
 import '../learning_module_service.dart';
 import '../live_room.dart' show worldNames;
 import 'app_suche.dart';
 import 'app_suche_netz.dart';
+import 'app_suche_ursprung.dart';
 import 'app_suche_werkzeuge.dart';
 
 /// The search of the app. Lists are built on the first search.
@@ -96,6 +105,18 @@ List<SuchQuelle> _baueQuellen() => [
         eintraege: _akten,
       ),
       LokaleQuelle(
+        id: 'begriff',
+        name: 'Kurz erklärt',
+        icon: Icons.psychology_alt_rounded,
+        eintraege: _begriffe,
+      ),
+      LokaleQuelle(
+        id: 'erklaert',
+        name: 'Einfach erklärt',
+        icon: Icons.school_outlined,
+        eintraege: _erklaert,
+      ),
+      LokaleQuelle(
         id: 'botschaft',
         name: 'Versteckte Botschaften',
         icon: Icons.movie_filter_outlined,
@@ -118,6 +139,24 @@ List<SuchQuelle> _baueQuellen() => [
         name: 'Völker und Sprachen',
         icon: Icons.groups,
         eintraege: _voelker,
+      ),
+      LokaleQuelle(
+        id: 'frage',
+        name: 'Große Fragen',
+        icon: Icons.forum_outlined,
+        eintraege: fragenTreffer,
+      ),
+      LokaleQuelle(
+        id: 'alter_text',
+        name: 'Alte Texte im Original',
+        icon: Icons.history_edu_outlined,
+        eintraege: alteTexteTreffer,
+      ),
+      LokaleQuelle(
+        id: 'urzeit',
+        name: 'Zeitleiste der Menschheit',
+        icon: Icons.timeline_rounded,
+        eintraege: urzeitTreffer,
       ),
       LokaleQuelle(
         id: 'planet',
@@ -216,8 +255,8 @@ List<SuchTreffer> _akten() => [
           untertitel: mitWelt(weltDerAkte(b), b.kurz),
           welt: weltDerAkte(b),
           worte: b.einleitung,
-          oeffnen: suchSeite(() =>
-              AktenBereichScreen(world: weltAus(weltDerAkte(b)), bereich: b)),
+          oeffnen: suchSeite(() => AktenBereichScreen(
+              world: weltAus(weltDerAkte(b)), bereich: b)),
         ),
         for (final t in b.themen)
           SuchTreffer(
@@ -230,6 +269,56 @@ List<SuchTreffer> _akten() => [
                 AktenThemaScreen(world: weltAus(weltDerAkte(b)), thema: t)),
           ),
       ],
+    ];
+
+List<SuchTreffer> _begriffe() => [
+      for (final b in vorhangBegriffe)
+        SuchTreffer(
+          id: b.name,
+          titel: b.name,
+          untertitel: mitWelt('vorhang', b.gruppe),
+          welt: 'vorhang',
+          worte: b.text,
+          oeffnen: suchSeite(() => BegriffScreen(b)),
+        ),
+    ];
+
+List<SuchTreffer> _erklaert() => [
+      for (final b in alleErklaertBereiche) ...[
+        SuchTreffer(
+          id: b.id,
+          titel: b.titel,
+          untertitel: mitWelt('materie', b.kurz),
+          welt: 'materie',
+          worte: b.einleitung,
+          oeffnen: suchSeite(() =>
+              ErklaertBereichScreen(world: WBWorld.materie, bereich: b)),
+        ),
+        for (final t in b.themen)
+          SuchTreffer(
+            id: '${b.id}/${t.id}',
+            titel: t.titel,
+            untertitel: mitWelt('materie', t.kurz),
+            welt: 'materie',
+            worte: [
+              b.titel,
+              for (final a in t.abschnitte) '${a.titel} ${a.text}',
+              for (final s in t.stationen) s.text,
+            ].join(' '),
+            oeffnen: suchSeite(() => ErklaertThemaScreen(
+                world: WBWorld.materie, bereich: b, thema: t)),
+          ),
+      ],
+      for (final e in enthuellungen)
+        SuchTreffer(
+          id: 'zeitleiste/${e.id}',
+          titel: e.titel,
+          untertitel: mitWelt('materie', 'Ans Licht gekommen ${e.jahr}'),
+          welt: 'materie',
+          worte: '${e.geheim} ${e.wie} ${e.folge}',
+          oeffnen: suchSeite(() => EnthuellungScreen(e)),
+        ),
+      ...ursprungErklaert(),
     ];
 
 List<SuchTreffer> _botschaften() => [
@@ -342,11 +431,12 @@ List<SuchTreffer> _orte() {
       if (gesehen.add('${m.layerId}/${m.name}'))
         SuchTreffer(
           id: '${m.layerId}/${m.name}',
+          alteIds: [for (final n in m.alteNamen) '${m.layerId}/$n'],
           titel: m.name,
-          untertitel:
-              mitWelt(MapLayers.byId(m.layerId).world, 'Ort auf der Karte'),
+          untertitel: mitWelt(
+              MapLayers.byId(m.layerId).world, 'Ort auf der Karte'),
           welt: MapLayers.byId(m.layerId).world,
-          worte: m.description,
+          worte: [m.description, ...m.alteNamen].join(' '),
           oeffnen: suchSeite(() => UnifiedWorldMapScreen(
                 world: MapLayers.byId(m.layerId).world,
                 lat: m.position.latitude,
@@ -364,7 +454,8 @@ List<SuchTreffer> _voelker() => [
           untertitel: 'Ursprung · Volk, ${v.region}',
           welt: 'ursprung',
           worte: '${v.eigenbezeichnung} ${v.laender} ${v.sprache} '
-              '${v.sprachfamilie} ${v.lebensweise} ${v.weltbild}',
+              '${v.sprachfamilie} ${v.lebensweise} ${v.weltbild} '
+              '${volkMehr[v.id]?.worte ?? ''}',
           oeffnen: suchSeite(() => VolkDetailScreen(volk: v)),
         ),
     ];

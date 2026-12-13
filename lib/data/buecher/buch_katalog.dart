@@ -37,6 +37,7 @@ class Buch {
     required this.gruppe,
     this.gutenberg,
     this.wikisource,
+    this.zeno,
     required this.zeichen,
     required this.grund,
     this.praegung = Praegung.gold,
@@ -61,6 +62,9 @@ class Buch {
   final int? gutenberg;
   final String? wikisource;
 
+  /// Page at zeno.org, for texts that neither of the two has.
+  final String? zeno;
+
   /// Length in characters, rounded. Thickness of the spine and reading time;
   /// the exact number comes with the text.
   final int zeichen;
@@ -81,12 +85,17 @@ class Buch {
   String? get band => _band.firstMatch(titel)?[1];
   String get titelOhneBand => titel.replaceFirst(_band, '');
 
-  String get quelle =>
-      gutenberg == null ? 'Wikisource' : 'Project Gutenberg, Nr. $gutenberg';
+  String get quelle => zeno != null
+      ? 'Zeno.org'
+      : gutenberg == null
+          ? 'Wikisource'
+          : 'Project Gutenberg, Nr. $gutenberg';
 
-  String get quelleUrl => gutenberg == null
-      ? 'https://de.wikisource.org/wiki/$wikisource'
-      : 'https://www.gutenberg.org/ebooks/$gutenberg';
+  String get quelleUrl => zeno != null
+      ? 'http://www.zeno.org/$zeno'
+      : gutenberg == null
+          ? 'https://de.wikisource.org/wiki/$wikisource'
+          : 'https://www.gutenberg.org/ebooks/$gutenberg';
 
   /// Reading time at a calm pace (about 1100 characters a minute).
   String get lesezeit {
@@ -496,6 +505,25 @@ const List<Buch> buchKatalog = [
         'sich nicht sicher sagen.',
   ),
   Buch(
+    id: 'i_ging',
+    titel: 'I Ging, das Buch der Wandlungen',
+    ruecken: 'I Ging',
+    autor: 'überliefert',
+    uebersetzer: 'Übersetzt von Richard Wilhelm',
+    jahr: '1924',
+    welt: 'energie',
+    gruppe: 'Weisheit',
+    zeno: 'Philosophie/M/Anonym/I+Ging+-+Buch+der+Wandlungen',
+    zeichen: 409000,
+    grund: Color(0xFF7A1F1A),
+    einordnung:
+        'Das alte chinesische Orakelbuch mit seinen 64 Zeichen. Zu jedem '
+        'gehören ein Urteil, ein Bild und sechs Linien. Wilhelm übersetzte es '
+        'in Qingdao zusammen mit dem Gelehrten Lao Naixuan und erklärt jeden '
+        'Spruch. Hier steht das erste Buch mit dem ganzen Text. Wilhelms '
+        'zweites und drittes Buch, die Kommentare, findest du bei der Quelle.',
+  ),
+  Buch(
     id: 'bhagavadgita',
     titel: 'Bhagavadgita: Des Erhabenen Sang',
     ruecken: 'Bhagavadgita',
@@ -647,6 +675,28 @@ const List<Buch> buchKatalog = [
   ),
 
   // ── Ursprung ──────────────────────────────────────────────────────────────
+  Buch(
+    id: 'edda_simrock',
+    titel: 'Die Edda, die ältere und jüngere',
+    ruecken: 'Die Edda',
+    autor: 'unbekannte Dichter und Snorri Sturluson',
+    uebersetzer: 'Übersetzt von Karl Simrock',
+    jahr: '1876',
+    welt: 'ursprung',
+    gruppe: 'Mythen',
+    wikisource: 'Die_Edda_(Simrock_1876)',
+    zeichen: 774500,
+    grund: Color(0xFF34505C),
+    schrift: BuchSchriftart.gebrochen,
+    einordnung:
+        'Die Lieder von Odin, Thor, Sigurd und dem Ende der Welt, dazu die '
+        'Erzählungen, die Snorri Sturluson um 1220 auf Island aufschrieb. Die '
+        'Lieder stehen in einer Handschrift von etwa 1270, aufgeschrieben von '
+        'Christen. Simrock ahmt den alten Stabreim nach, das klingt schön, '
+        'ist aber oft freier als eine heutige Übersetzung. In Einleitung und '
+        'Anmerkungen nimmt er die Götter des Nordens für die Deutschen in '
+        'Anspruch. So dachte man im 19. Jahrhundert.',
+  ),
   Buch(
     id: 'golther_mythologie',
     titel: 'Handbuch der germanischen Mythologie',

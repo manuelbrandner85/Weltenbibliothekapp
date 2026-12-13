@@ -10,6 +10,8 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import 'energie/gott_wissen_karte.dart';
+import 'god_aura_avatar.dart';
 import 'spirit_for_you.dart';
 import 'wb/wb_emoji_icon.dart';
 
@@ -21,6 +23,9 @@ class LessonSeriesEntry {
   final String meaning;
   final String reflection;
 
+  /// Deity of this day, adds its picture and story.
+  final String? gott;
+
   const LessonSeriesEntry({
     required this.code,
     required this.symbol,
@@ -28,6 +33,7 @@ class LessonSeriesEntry {
     required this.subtitle,
     required this.meaning,
     required this.reflection,
+    this.gott,
   });
 }
 
@@ -351,7 +357,13 @@ class _EntryDetailSheetState extends State<_EntryDetailSheet> {
             ),
             const SizedBox(height: 18),
             Center(
-              child: WBEmojiIcon(entry.symbol, size: 72),
+              child: entry.gott == null
+                  ? WBEmojiIcon(entry.symbol, size: 72)
+                  : ClipOval(
+                      child: GodPicture(entry.gott!,
+                          size: 120,
+                          fallback: WBEmojiIcon(entry.symbol, size: 72)),
+                    ),
             ),
             const SizedBox(height: 8),
             Center(
@@ -396,6 +408,10 @@ class _EntryDetailSheetState extends State<_EntryDetailSheet> {
             const SizedBox(height: 22),
             _section('Bedeutung', entry.meaning, accent),
             const SizedBox(height: 16),
+            if (entry.gott != null) ...[
+              GottWissenKarte(entry.gott!),
+              const SizedBox(height: 16),
+            ],
             _section('Frage an dich', entry.reflection, accent),
             const SizedBox(height: 10),
             TextField(

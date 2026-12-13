@@ -74,7 +74,7 @@ void main() {
   test('Eingebaute Inhalte sind vollständig', () {
     const counts = {
       'moon_rituals': 8,
-      'dream_symbols': 50,
+      'dream_symbols': 80,
       'chakra_symptoms': 56,
       'ancestral_rituals': 8,
       'shamanic_journey_guides': 6,
@@ -84,7 +84,7 @@ void main() {
     counts.forEach((table, n) {
       expect(spiritTableFallback(table), hasLength(n), reason: table);
     });
-    expect(crystalLibrary, hasLength(71));
+    expect(crystalLibrary, hasLength(70));
     expect(tarotMajorArcana22, hasLength(22));
   });
 

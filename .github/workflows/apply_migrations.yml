@@ -553,6 +553,24 @@ jobs:
           run_sql "v160 Gedaechtnis der Bibliothek: Rechte" \
             supabase/migrations/20261213_v160_wissen_rechte.sql
 
+          run_sql "v161 Vorhang: alles offen, kurze Uebungen" \
+            supabase/migrations/20261213_v161_vorhang_uebungen.sql
+
+          run_sql "v162 Vorhang: Beratungsstellen" \
+            supabase/migrations/20261213_v162_vorhang_beratungsstellen.sql
+
+          run_sql "v164 Traumsymbole" \
+            supabase/migrations/20261213_v164_traumsymbole.sql
+
+          run_sql "v167 Vier Linsen: zehn neue Themen" \
+            supabase/migrations/20261213_v167_vier_linsen.sql
+
+          run_sql "v172 Zeitleiste der Menschheit" \
+            supabase/migrations/20261213_v172_zeitleiste_menschheit.sql
+
+          run_sql "v173 Grosse Fragen" \
+            supabase/migrations/20261213_v173_grosse_fragen.sql
+
           echo ""
           if [ "$MIGRATION_FAILED" = "1" ]; then
             echo "⚠️  Einige frühe Migrationen schlugen fehl (siehe Warnungen oben)."

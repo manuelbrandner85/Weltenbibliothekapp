@@ -1,11 +1,8 @@
-// Small shared pieces of "Tiefer graben": the evidence-strength badge
-// (belegt, berichtet, umstritten, offen), a source line with link, and section
-// titles. Kept private to these screens until a shared badge exists.
+// Small shared pieces of "Tiefer graben": a source line with link, cards and
+// section titles.
 
 import 'package:url_launcher/url_launcher.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
-
-import '../../../services/recherche_tief_service.dart';
 
 const rtGold = Color(0xFFEBBE3A);
 const rtLine = Color(0xFF6B5A33);
@@ -23,53 +20,13 @@ Future<void> rtOpen(String url) async {
   }
 }
 
-/// The four strengths differ by fill and outline, not by colour alone.
-class RtStrengthBadge extends StatelessWidget {
-  const RtStrengthBadge(this.strength, {super.key});
-
-  final RtStrength strength;
-
-  @override
-  Widget build(BuildContext context) {
-    final filled = strength == RtStrength.belegt;
-    final dashed = strength == RtStrength.offen;
-    final color = switch (strength) {
-      RtStrength.belegt => rtGold,
-      RtStrength.berichtet => const Color(0xFFD8D2C4),
-      RtStrength.umstritten => const Color(0xFFE0B26A),
-      RtStrength.offen => Colors.white54,
-    };
-    return Semantics(
-      label: 'Beleglage: ${rtStrengthLabel[strength]}',
-      excludeSemantics: true,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: BoxDecoration(
-          color: filled ? rtGold.withValues(alpha: 0.18) : Colors.transparent,
-          borderRadius: BorderRadius.circular(6),
-          border: Border.all(
-              color: color.withValues(alpha: dashed ? 0.45 : 0.8), width: 1),
-        ),
-        child: Text(
-          rtStrengthLabel[strength]!,
-          style: TextStyle(
-              color: color,
-              fontSize: 13,
-              fontWeight: filled ? FontWeight.w700 : FontWeight.w500),
-        ),
-      ),
-    );
-  }
-}
-
 /// "Quelle: name ↗" — tapping opens the link outside the app.
 class RtSourceLine extends StatelessWidget {
   const RtSourceLine(this.name, this.url,
-      {super.key, this.strength, this.extra = ''});
+      {super.key, this.extra = ''});
 
   final String name;
   final String url;
-  final RtStrength? strength;
   final String extra;
 
   @override
@@ -79,10 +36,6 @@ class RtSourceLine extends StatelessWidget {
       padding: const EdgeInsets.only(top: 6),
       child: Row(
         children: [
-          if (strength != null) ...[
-            RtStrengthBadge(strength!),
-            const SizedBox(width: 8),
-          ],
           Expanded(
             child: InkWell(
               onTap: url.isEmpty ? null : () => rtOpen(url),
@@ -178,34 +131,6 @@ class RtCardBox extends StatelessWidget {
             child: Padding(padding: const EdgeInsets.all(14), child: child),
           ),
         ),
-      );
-}
-
-/// Explains the four strengths in one quiet line.
-class RtStrengthLegend extends StatelessWidget {
-  const RtStrengthLegend({super.key});
-
-  @override
-  Widget build(BuildContext context) => Wrap(
-        spacing: 10,
-        runSpacing: 8,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          for (final s in RtStrength.values)
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                RtStrengthBadge(s),
-                const SizedBox(width: 6),
-                // Takes what is left of the line, so narrow phones wrap the text.
-                Flexible(
-                  child: Text(rtStrengthHelp[s]!,
-                      style:
-                          const TextStyle(color: Colors.white54, fontSize: 13)),
-                ),
-              ],
-            ),
-        ],
       );
 }
 

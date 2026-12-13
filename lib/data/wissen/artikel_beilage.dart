@@ -5,6 +5,7 @@
 import '../akten/akten_modell.dart';
 import 'artikel_beilagen_energie.dart';
 import 'artikel_beilagen_materie.dart';
+import 'artikel_beilagen_ursprung.dart';
 
 class ArtikelVerweis {
   const ArtikelVerweis(this.titel, this.ziel);
@@ -31,4 +32,5 @@ class ArtikelBeilage {
 ArtikelBeilage beilageFuer(String artikelId) =>
     materieBeilagen[artikelId] ??
     energieBeilagen[artikelId] ??
+    ursprungBeilagen[artikelId] ??
     const ArtikelBeilage();

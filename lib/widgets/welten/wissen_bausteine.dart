@@ -1,64 +1,10 @@
-// Small parts for knowledge from open sources: proof level, source link,
+// Small parts for knowledge from open sources: source link,
 // loading and error with a way out.
 
 import 'package:url_launcher/url_launcher.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
-import '../../services/welten_wissen_service.dart';
-
 const _gold = Color(0xFFEBBE3A);
-
-String belegWort(Beleg b) => switch (b) {
-      Beleg.belegt => 'belegt',
-      Beleg.berichtet => 'berichtet',
-      Beleg.umstritten => 'umstritten',
-      Beleg.offen => 'offen',
-    };
-
-String belegErklaerung(Beleg b) => switch (b) {
-      Beleg.belegt => 'Durch Funde, Urkunden oder Messungen gesichert.',
-      Beleg.berichtet => 'So steht es in einer Quelle. Selbst prüfen lohnt.',
-      Beleg.umstritten => 'Fachleute sind sich darüber nicht einig.',
-      Beleg.offen => 'Erschlossen oder ungeklärt, ohne sicheren Beleg.',
-    };
-
-/// Proof level as a small quiet label.
-class BelegKurz extends StatelessWidget {
-  const BelegKurz(this.beleg, {super.key});
-  final Beleg beleg;
-
-  @override
-  Widget build(BuildContext context) {
-    final strong = beleg == Beleg.belegt;
-    final icon = switch (beleg) {
-      Beleg.belegt => Icons.verified_outlined,
-      Beleg.berichtet => Icons.article_outlined,
-      Beleg.umstritten => Icons.help_outline,
-      Beleg.offen => Icons.explore_outlined,
-    };
-    return Tooltip(
-      message: belegErklaerung(beleg),
-      child: Semantics(
-        label: 'Beleg: ${belegWort(beleg)}',
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-                color: strong ? _gold : Colors.white.withValues(alpha: 0.25)),
-          ),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icon, size: 14, color: strong ? _gold : Colors.white60),
-            const SizedBox(width: 4),
-            Text(belegWort(beleg),
-                style: TextStyle(
-                    color: strong ? _gold : Colors.white70, fontSize: 13)),
-          ]),
-        ),
-      ),
-    );
-  }
-}
 
 Future<void> oeffneQuelle(BuildContext context, String url) async {
   final uri = Uri.tryParse(url);
@@ -171,7 +117,7 @@ class WissenTitel extends StatelessWidget {
       );
 }
 
-/// One point of a line through time: year, text, proof and source.
+/// One point of a line through time: year, text and source.
 class ZeitPunktZeile extends StatelessWidget {
   const ZeitPunktZeile({
     super.key,
@@ -179,7 +125,6 @@ class ZeitPunktZeile extends StatelessWidget {
     required this.text,
     required this.quelle,
     required this.url,
-    required this.beleg,
     this.accent = _gold,
     this.last = false,
   });
@@ -187,7 +132,6 @@ class ZeitPunktZeile extends StatelessWidget {
   final String text;
   final String quelle;
   final String url;
-  final Beleg beleg;
   final Color accent;
   final bool last;
 
@@ -218,16 +162,11 @@ class ZeitPunktZeile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(children: [
-                  Expanded(
-                    child: Text(label,
-                        style: TextStyle(
-                            color: accent,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600)),
-                  ),
-                  BelegKurz(beleg),
-                ]),
+                Text(label,
+                    style: TextStyle(
+                        color: accent,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600)),
                 const SizedBox(height: 4),
                 Text(text,
                     style: const TextStyle(

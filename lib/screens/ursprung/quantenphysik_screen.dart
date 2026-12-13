@@ -4,12 +4,14 @@ import 'dart:math' as math;
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../data/ursprung/physik.dart';
 import '../../models/quantenphysik_model.dart';
 import '../../services/quantenphysik_service.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/responsive_web_container.dart';
 import '../../widgets/wb/wb_photo_card.dart';
+import '../shared/erklaert/erklaert_screen.dart';
 
 /// Interactive quantum physics simulator with 4 phenomena:
 /// - Doppelspalt (double-slit interference)
@@ -176,6 +178,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
       title: phenom.title,
       description: phenom.description,
       formula: phenom.formula,
+      alltag: quantenAlltag[phenom.type.index],
       canvas: _buildCanvas(
         _DoppelspaltPainter(
           wavelength: _wavelength,
@@ -198,7 +201,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
       ),
       presets: <_QuantumPreset>[
         _QuantumPreset(
-          'Rotes Licht (grosse Wellenlänge)',
+          'Rotes Licht (große Wellenlänge)',
           () => setState(() {
             _wavelength = 0.45;
             _slitSeparation = 0.5;
@@ -237,7 +240,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
       }),
       controls: [
         _sliderRow(
-          'Wellenlänge lambda',
+          'Wellenlänge λ',
           _wavelength,
           0.05,
           0.5,
@@ -269,6 +272,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
       title: phenom.title,
       description: phenom.description,
       formula: phenom.formula,
+      alltag: quantenAlltag[phenom.type.index],
       // AnimatedBuilder wraps only the canvas to avoid rebuilding controls each frame
       canvas: AnimatedBuilder(
         animation: _timeCtrl,
@@ -319,7 +323,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
           }),
         ),
         _QuantumPreset(
-          'Wahrscheinlichkeit |psi|^2',
+          'Wahrscheinlichkeit |ψ|²',
           () => setState(() {
             _energyLevel = 3;
             _showProbability = true;
@@ -370,13 +374,13 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
             ),
             const SizedBox(width: 12),
             _chipToggle(
-              'psi(x)',
+              'ψ(x)',
               !_showProbability,
               () => setState(() => _showProbability = false),
             ),
             const SizedBox(width: 8),
             _chipToggle(
-              '|psi|^2',
+              '|ψ|²',
               _showProbability,
               () => setState(() => _showProbability = true),
             ),
@@ -400,6 +404,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
       title: phenom.title,
       description: phenom.description,
       formula: phenom.formula,
+      alltag: quantenAlltag[phenom.type.index],
       badge: _badgeBox(
         icon: Icons.show_chart,
         text: 'Tunnelwahrscheinlichkeit: ${(t * 100).toStringAsFixed(2)} %',
@@ -512,6 +517,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
       title: phenom.title,
       description: phenom.description,
       formula: phenom.formula,
+      alltag: quantenAlltag[phenom.type.index],
       badge: Container(
         padding: const EdgeInsets.all(14),
         decoration: WBBoxDecoration(
@@ -524,8 +530,8 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Delta_x = ${_sigmaX.toStringAsFixed(3)}   '
-              'Delta_p = ${sigmaP.toStringAsFixed(3)}   '
+              'Δx = ${_sigmaX.toStringAsFixed(3)}   '
+              'Δp = ${sigmaP.toStringAsFixed(3)}   '
               'Produkt = ${product.toStringAsFixed(3)}',
               style: const TextStyle(
                 color: _cyan,
@@ -537,7 +543,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
             Text(
               product <= 0.501
                   ? 'Minimal-Unschärfe (Grundzustand eines harmonischen Oszillators)'
-                  : 'Produkt liegt über der Unschärfegrenze hbar/2',
+                  : 'Produkt liegt über der Unschärfegrenze ħ/2',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.6),
                 fontSize: 14,
@@ -574,7 +580,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
       onReset: () => setState(() => _sigmaX = _defSigmaX),
       controls: [
         _sliderRow(
-          'Ortsunschärfe Delta_x',
+          'Ortsunschärfe Δx',
           _sigmaX,
           0.1,
           1.5,
@@ -597,6 +603,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
     required String title,
     required String description,
     required String formula,
+    required String alltag,
     required Widget canvas,
     required Widget photo,
     required List<_QuantumPreset> presets,
@@ -617,6 +624,8 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
               children: [
                 _phenomTitle(title),
                 const SizedBox(height: 8),
+                _alltagsBox(alltag),
+                const SizedBox(height: 10),
                 _infoBox(description),
                 if (badge != null) ...[const SizedBox(height: 12), badge],
                 const SizedBox(height: 16),
@@ -634,6 +643,8 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
                 ...controls,
                 const SizedBox(height: 12),
                 _formulaBox(formula),
+                const SizedBox(height: 24),
+                _verstehen(),
               ],
             );
 
@@ -770,7 +781,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
                 _helpRow(
                   Icons.tune,
                   'Voreinstellung',
-                  'Wähle ein fertiges Experiment - die Regler springen auf '
+                  'Wähle ein fertiges Experiment, und die Regler springen auf '
                       'sinnvolle Werte.',
                 ),
                 _helpRow(
@@ -851,6 +862,49 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
           fontSize: 20,
           fontWeight: FontWeight.w700,
         ),
+      );
+
+  /// What the picture shows, told with something from daily life.
+  Widget _alltagsBox(String text) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Das siehst du hier',
+            style: TextStyle(
+              color: erklaertGold,
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(text, style: erklaertText),
+        ],
+      );
+
+  /// Chapters about the history and the meaning of it all.
+  Widget _verstehen() => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _phenomTitle(physikBereich.titel),
+          const SizedBox(height: 6),
+          Text(physikBereich.einleitung, style: erklaertSub),
+          for (final t in physikBereich.themen)
+            BildZeile(
+              titel: t.titel,
+              unter: t.kurz,
+              bild: t.titelbild?.datei,
+              onTap: () => Navigator.push<void>(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ErklaertThemaScreen(
+                    world: WBWorld.ursprung,
+                    bereich: physikBereich,
+                    thema: t,
+                  ),
+                ),
+              ),
+            ),
+        ],
       );
 
   Widget _infoBox(String text) => Container(
@@ -1073,7 +1127,7 @@ class _DoppelspaltPainter extends CustomPainter {
     // Curve stroke
     craftTrace(canvas, path, _cyan);
 
-    _drawLabel(canvas, 'Intensität vs. Schirmposition', _cyan);
+    _drawLabel(canvas, 'Helligkeit entlang des Schirms', _cyan);
   }
 
   void _drawAxes(Canvas canvas, Size size) {
@@ -1196,8 +1250,8 @@ class _WellenfunktionPainter extends CustomPainter {
 
     // Energy-level label (n)
     final labelTxt = showProbability
-        ? '|psi|^2 (Wahrscheinlichkeit)'
-        : 'psi(x,t)  n = $energyLevel';
+        ? '|ψ|² (Wahrscheinlichkeit)'
+        : 'ψ(x,t)  n = $energyLevel';
     final tp = TextPainter(
       text: wbSpan(
         labelTxt,
@@ -1319,7 +1373,7 @@ class _TunnelingPainter extends CustomPainter {
     );
     _paintSmallText(
       canvas,
-      'Quanten-Tunneling',
+      'Tunneln',
       _cyan.withValues(alpha: 0.6),
       const Offset(16, 5),
     );

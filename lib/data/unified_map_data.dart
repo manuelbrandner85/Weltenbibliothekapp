@@ -12,7 +12,7 @@ import 'package:latlong2/latlong.dart';
 import 'materie_locations.dart';
 import 'vorhang_power_centers.dart';
 import 'ursprung_research_sites.dart';
-import '../screens/energie/energie_karte_tab_pro.dart';
+import 'energie_kraftorte.dart';
 
 /// A map layer definition (one per source world).
 class MapLayer {
@@ -31,7 +31,7 @@ class MapLayer {
   });
 }
 
-/// The four layers, named per the spec.
+/// The layers of the four worlds.
 class MapLayers {
   static const geopolitik = MapLayer(
     id: 'geopolitik',
@@ -49,7 +49,7 @@ class MapLayers {
   );
   static const symbolorte = MapLayer(
     id: 'symbol',
-    label: 'Symbol-Orte',
+    label: 'Machtzentren',
     world: 'vorhang',
     color: Color(0xFFEBBE3A),
     icon: Icons.visibility,
@@ -62,12 +62,25 @@ class MapLayers {
     icon: Icons.account_balance,
   );
 
+  static const forschung = MapLayer(
+    id: 'forschung',
+    label: 'Forschung und Überlieferung',
+    world: 'ursprung',
+    color: Color(0xFF7FB7A6),
+    icon: Icons.psychology,
+  );
+
   static const List<MapLayer> all = [
     geopolitik,
     kraftorte,
     symbolorte,
     historisch,
+    forschung,
   ];
+
+  /// First layer of a world.
+  static MapLayer forWorld(String world) =>
+      all.firstWhere((l) => l.world == world, orElse: () => geopolitik);
 
   static MapLayer byId(String id) =>
       all.firstWhere((l) => l.id == id, orElse: () => geopolitik);
@@ -81,7 +94,7 @@ class MapLayers {
       case 'vorhang':
         return {symbolorte.id};
       case 'ursprung':
-        return {historisch.id};
+        return {historisch.id, forschung.id};
       case 'materie':
       default:
         return {geopolitik.id};
@@ -97,6 +110,7 @@ class UnifiedMapMarker {
   final LatLng position;
   final String? subtitle;
   final String description;
+  final List<String> alteNamen;
 
   const UnifiedMapMarker({
     required this.layerId,
@@ -104,6 +118,7 @@ class UnifiedMapMarker {
     required this.position,
     this.subtitle,
     required this.description,
+    this.alteNamen = const [],
   });
 }
 
@@ -129,13 +144,13 @@ List<UnifiedMapMarker> buildUnifiedMarkers() {
       layerId: MapLayers.kraftorte.id,
       name: e.name,
       position: e.position,
-      subtitle:
-          e.energyLevel != null ? 'Energielevel ${e.energyLevel}/10' : null,
+      subtitle: e.category.label,
       description: e.description,
+      alteNamen: e.alteNamen,
     ));
   }
 
-  // Vorhang -> Symbol-Orte (Macht-/Symbolzentren)
+  // Vorhang -> centres of power
   for (final v in allVorhangCenters) {
     out.add(UnifiedMapMarker(
       layerId: MapLayers.symbolorte.id,
@@ -143,17 +158,21 @@ List<UnifiedMapMarker> buildUnifiedMarkers() {
       position: LatLng(v.lat, v.lng),
       subtitle: v.badge,
       description: v.description,
+      alteNamen: v.alteNamen,
     ));
   }
 
-  // Ursprung -> Historische Orte (Forschungsstaetten)
+  // Ursprung -> old places, or labs and living traditions
   for (final s in allUrsprungSites) {
     out.add(UnifiedMapMarker(
-      layerId: MapLayers.historisch.id,
+      layerId: s.category == 'archaeology'
+          ? MapLayers.historisch.id
+          : MapLayers.forschung.id,
       name: s.name,
       position: LatLng(s.lat, s.lng),
       subtitle: s.badge,
       description: s.description,
+      alteNamen: s.alteNamen,
     ));
   }
 

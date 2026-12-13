@@ -4,6 +4,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/akten/akten_katalog.dart';
+import '../../data/erklaert/netzwerke.dart';
 import '../../data/jahresfeste.dart';
 import '../../data/raunaechte.dart';
 import '../../data/sternnamen.dart';
@@ -22,11 +23,14 @@ import '../../screens/materie/claim_check_screen.dart';
 import '../../screens/materie/kaninchenbau/kaninchenbau_screen.dart';
 import '../../screens/materie/spurensuche_screen.dart';
 import '../../screens/materie/tools/osint_tools_hub.dart';
+import '../../screens/materie/ufo_sightings_screen.dart';
+import '../../screens/materie/verstehen_screen.dart';
 import '../../screens/materie/world_today_screen.dart';
 import '../../screens/onboarding/whats_new_screen.dart';
 import '../../screens/profile_settings_screen.dart';
 import '../../screens/settings/push_preferences_screen.dart';
 import '../../screens/shared/akten/akten_screen.dart';
+import '../../screens/shared/erklaert/erklaert_screen.dart';
 import '../../screens/shared/lehre_screens.dart';
 import '../../screens/shared/mediathek_screen.dart';
 import '../../screens/shared/notification_center_screen.dart';
@@ -36,28 +40,34 @@ import '../../screens/shared/world_posts_screen.dart';
 import '../../screens/shared/world_saved_screen.dart';
 import '../../screens/ursprung/alte_texte_screen.dart';
 import '../../screens/ursprung/draussen_screen.dart';
+import '../../screens/ursprung/grosse_fragen_screen.dart';
 import '../../screens/ursprung/nature_place_screen.dart';
 import '../../screens/ursprung/planet/artenvielfalt_screen.dart';
 import '../../screens/ursprung/planet/naturphaenomene_screen.dart';
+import '../../screens/ursprung/planet/planetenmuster_screen.dart';
 import '../../screens/ursprung/planet/sternenhimmel_screen.dart';
 import '../../screens/ursprung/planet/voelker_screen.dart';
 import '../../screens/ursprung/quantenphysik_screen.dart';
 import '../../screens/ursprung/tools/breath_hold_timer_screen.dart';
 import '../../screens/ursprung/tools/breathmaster_screen.dart';
-import '../../screens/ursprung/tools/frequency_generator_screen.dart';
 import '../../screens/ursprung/tools/gateway_room_screen.dart';
 import '../../screens/ursprung/tools/reality_architect_screen.dart';
 import '../../screens/ursprung/tools/rv_trainer_screen.dart';
-import '../../screens/ursprung/ursprung_home_tab.dart';
+import '../../screens/ursprung/ursprung_research_tab.dart';
 import '../../screens/ursprung/ursprung_timeline_screen.dart';
 import '../../screens/ursprung/wortlinie_screen.dart';
 import '../../screens/vorhang/botschaften/botschaften_screen.dart';
+import '../../screens/vorhang/gespraech_screen.dart';
+import '../../screens/vorhang/bilder_luegen_screen.dart';
+import '../../screens/vorhang/versuche_screen.dart';
 import '../../screens/vorhang/manipulation_detector_screen.dart';
 import '../../screens/vorhang/quellen_muster_screen.dart';
 import '../../screens/vorhang/see_through_screen.dart';
 import '../../screens/vorhang/tools/koerpersprache_decoder_screen.dart';
+import '../../screens/research/timeline_screen.dart';
 import '../../screens/vorhang/tools/power_tools.dart';
 import '../../screens/vorhang/unseen/unseen_screen.dart';
+import '../../screens/vorhang/vorhang_map_tab.dart';
 import '../../screens/vorhang/vorhang_symbol_decoder_screen.dart';
 import '../../screens/wissen/lernkarten_screen.dart';
 import '../../screens/wissen/wissen_screen.dart';
@@ -141,6 +151,14 @@ List<SuchTreffer> _seitenDerWelt(WBWorld w) {
 List<SuchTreffer> _materie() => [
       _w('materie', 'Recherche', 'Alles zu einem Thema',
           () => const KaninchenbauScreen(), 'Kaninchenbau'),
+      _w('materie', 'Verstehen', 'Geld, Politik und Wissenschaft',
+          () => const VerstehenScreen(), 'Einfach erklärt'),
+      _w(
+          'materie',
+          'Zeitleiste der Enthüllungen',
+          'Wie Geheimes ans Licht kam',
+          () => const ResearchTimelineScreen(),
+          'Skandal Whistleblower'),
       _w('materie', 'Die Welt heute', 'Was gerade auf der Erde passiert',
           () => const WorldTodayScreen(), 'Erdbeben Vulkan'),
       _w('materie', 'Stimmt das?', 'Eine Behauptung prüfen',
@@ -151,8 +169,15 @@ List<SuchTreffer> _materie() => [
           () => const LobbyRadarScreen(), 'Verflechtungen'),
       _w('materie', 'Leaks-Suche', 'Enthüllungen und Whistleblower weltweit',
           () => const LeaksSearchScreen(), 'Verflechtungen Offshore'),
-      _w('materie', 'Macht-Netzwerke', 'Wer in einflussreichen Kreisen sitzt',
-          () => const PowerNetworksScreen(), 'Verflechtungen'),
+      _w('materie', 'Machtkarte', 'Denkfabriken, Banken und Medien',
+          () => const MachtkarteScreen(), 'Verflechtungen'),
+      _w(
+          'materie',
+          'Netzwerke der Macht',
+          'Runden, Stiftungen und wem die Medien gehören',
+          () => const ErklaertBereichScreen(
+              world: WBWorld.materie, bereich: netzwerkeBereich),
+          'Macht-Netzwerke Verflechtungen'),
       SuchTreffer(
         id: 'materie/Wer gehört zu wem?',
         titel: 'Wer gehört zu wem?',
@@ -232,13 +257,27 @@ List<SuchTreffer> _energie() => [
 List<SuchTreffer> _vorhang() => [
       _w(
           'vorhang',
+          'Etwas am Himmel gesehen?',
+          'Melden und mit Flugzeugen und Feuerbällen vergleichen',
+          () => const UfoSightingsScreen(),
+          'Ufo Sichtung melden'),
+      _w(
+          'vorhang',
           'Manipulations-Detektor',
           'Text prüfen, Druckmittel erkennen',
           () => const ManipulationDetectorScreen()),
       _w('vorhang', 'Symbol-Lexikon', 'Herkunft und Bedeutung',
           () => const VorhangSymbolDecoderScreen(), 'Symbole Zeichen'),
-      _w('vorhang', 'Körpersprache', 'Signale erkennen',
+      _w('vorhang', 'Körpersprache', 'Was Zeichen bedeuten können',
           () => const KoerperspracheDecoderScreen(), 'Mimik Gestik'),
+      _w('vorhang', 'Versuche zum Mitmachen', 'Milgram, Asch, Stanford, Zuschauer',
+          () => const VersucheScreen(),
+          'Experiment Gehorsam Gruppendruck Konformität Psychologie'),
+      _w('vorhang', 'Wenn Bilder lügen', 'Gefälschte Fotos, zwei Fassungen',
+          () => const BilderLuegenScreen(),
+          'Retusche Trotzki Stalin Fotomontage Fälschung Deepfake KI-Bild'),
+      _w('vorhang', 'Gespräche durchspielen', 'Antworten üben, Folgen sehen',
+          () => const GespraecheScreen(), 'Dialog Manipulation'),
       _w('vorhang', 'Durchschaut?', 'Tricks aus dem Alltag erkennen',
           () => const SeeThroughScreen()),
       _w(
@@ -267,14 +306,19 @@ List<SuchTreffer> _ursprung() => [
           () => const AktenUebersichtScreen(
               world: WBWorld.ursprung, title: 'Akten', bereiche: aktenUrsprung),
           'Geheimakten'),
-      _w('ursprung', 'Naturorte', 'Wald, Meer, Regen und Bergsee hören',
+      _w('ursprung', 'Große Fragen', 'Fünf Ebenen, und du wählst den Weg',
+          () => const _FragenSeite(),
+          'Kaninchenbau Bewusstseins-Atlas Rätsel'),
+      _w('ursprung', 'Deine Spurenkarte', 'Dein Weg durch die großen Fragen',
+          () => const SpurenkarteScreen(), 'Notizen'),
+      _w('ursprung', 'Muster der Planeten', 'Der Fünfstern der Venus',
+          () => const PlanetenMusterScreen(), 'Blume der Venus Merkur Mars'),
+      _w('ursprung', 'Naturorte', 'Wald, Meer, Moor und Höhle hören',
           () => const NaturePlacesScreen(), 'Übungen'),
       _w('ursprung', 'Draußen, jetzt', 'Wetter, Himmel und Arten bei dir',
           () => const DraussenScreen()),
       _w('ursprung', 'Gateway-Kammer', 'Geführte Meditation mit zwei Tönen',
           () => const GatewayRoomScreen(), 'Hemi-Sync Monroe'),
-      _w('ursprung', 'Frequenz-Generator', 'Töne von 1 bis 40 Hz',
-          () => const FrequencyGeneratorScreen()),
       _w('ursprung', 'Atemmeister', 'Vier Atemübungen mit Anleitung',
           () => const BreathmasterScreen(), 'Atmen'),
       _w('ursprung', 'Atem anhalten', 'Training mit Bestzeit und Verlauf',
@@ -289,8 +333,9 @@ List<SuchTreffer> _ursprung() => [
           () => const NightSkyScreen(), 'Sterne Finsternis'),
       _w('ursprung', 'Naturphänomene', 'Stürme, Eis und Dürre weltweit',
           () => const NaturePhenomenaScreen(), 'Erdbeben Vulkan'),
-      _w('ursprung', 'Indigene Sprachen', 'Naturvölker und ihr Wissen',
-          () => const IndigenousLanguagesScreen(), 'Völker'),
+      _w('ursprung', 'Völker der Erde', 'Geschichten, Wörter und Wissen',
+          () => const IndigenousLanguagesScreen(),
+          'Naturvölker Indigene Sprachen'),
       _w('ursprung', 'Zeitleiste', 'Die Ursprünge der Menschheit',
           () => const UrsprungTimelineScreen(), 'Entdecken'),
       _w('ursprung', 'Alte Texte im Original', 'Urtext und Übersetzung',
@@ -299,8 +344,6 @@ List<SuchTreffer> _ursprung() => [
           () => const WortlinieScreen(), 'Etymologie Wortherkunft'),
       _w('ursprung', 'Quantenphysik', 'Doppelspalt, Tunneln und Unschärfe',
           () => const QuantenphysikScreen()),
-      _w('ursprung', 'Merkaba', 'Die Form von allen Seiten ansehen',
-          () => const MerkabaScreen()),
     ];
 
 /// The Spirit page lives inside a tab and has no bar of its own.
@@ -312,5 +355,16 @@ class _SpiritSeite extends StatelessWidget {
         world: WBWorld.energie,
         appBar: AppBar(title: const Text('Spirit')),
         body: const SpiritTabModern(),
+      );
+}
+
+class _FragenSeite extends StatelessWidget {
+  const _FragenSeite();
+
+  @override
+  Widget build(BuildContext context) => WBScaffold(
+        world: WBWorld.ursprung,
+        appBar: AppBar(title: const Text('Ursprung')),
+        body: const UrsprungResearchTab(),
       );
 }

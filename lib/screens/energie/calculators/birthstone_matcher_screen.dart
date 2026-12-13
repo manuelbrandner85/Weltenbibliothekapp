@@ -16,11 +16,11 @@ import '../../../services/streak_tracking_service.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/crystal_widgets.dart';
 import 'crystal_ritual_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/spirit_for_you.dart';
-import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class BirthstoneMatcherScreen extends StatefulWidget {
   const BirthstoneMatcherScreen({super.key});
@@ -281,7 +281,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
                             fontWeight: FontWeight.w900)),
                   ),
                   const SizedBox(width: 10),
-                  WBEmojiIcon(c.emoji, size: 26, art: c.art),
+                  CrystalPicture(c, size: 44),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Column(

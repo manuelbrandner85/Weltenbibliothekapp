@@ -174,7 +174,7 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
           children: [
             Row(
               children: [
-                WBEmojiIcon(c.emoji, size: 48, art: c.art),
+                CrystalPicture(c, size: 64),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
@@ -207,10 +207,10 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
                 ),
               ],
             ),
-            _part('Wirkung', c.spiritualEffect),
+            _part('In der Steinkunde', c.spiritualEffect),
             _part('So nutzt du ihn', c.howToUse),
             _part('Reinigen', c.cleansing),
-            _part('Achtung', c.careNote),
+            _part('Pflege', c.careNote),
           ],
         ),
       ),

@@ -1,508 +1,289 @@
-// 💡 HIDDEN FACTS - Cinematic Karten-Stack Screen
-//
-// Ersetzt den vorherigen Standard-AlertDialog im Easter Egg Menue.
-// Cinematic Glassmorphism + Welt-neutrale Akzente + Karten-Stack-UI
-// mit Swipe/Tap-Navigation + Favoriten-System via SharedPreferences.
+// "Schon gewusst?": a list of short true stories; a tap opens the story, from
+// there it goes on to the next one.
 
-import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
-import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
-import 'dart:ui';
 
-import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
-import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/hidden_facts.dart';
-import '../../theme/wb_cinematic_tokens.dart';
-import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
-import '../../widgets/cinematic/wb_vignette.dart';
+import '../../widgets/wb/wb_box_decoration.dart';
+import '../../widgets/wb/wb_world_home.dart';
+import '../../widgets/welten/wissen_bausteine.dart';
+import '../shared/akten/akten_screen.dart';
+import '../shared/erklaert/erklaert_screen.dart';
+import '../shared/erklaert/verweis_zeile.dart';
+
+const _nurGemerkt = 'Gemerkt';
 
 class HiddenFactsScreen extends StatefulWidget {
-  const HiddenFactsScreen({super.key});
+  const HiddenFactsScreen({super.key, this.onAlleGelesen});
+
+  /// Called once every story has been opened.
+  final VoidCallback? onAlleGelesen;
 
   @override
   State<HiddenFactsScreen> createState() => _HiddenFactsScreenState();
 }
 
-class _HiddenFactsScreenState extends State<HiddenFactsScreen>
-    with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF050404);
+class _HiddenFactsScreenState extends State<HiddenFactsScreen> {
+  static const _kGemerkt = 'hidden_facts_favorites_v1';
+  static const _kGelesen = 'hidden_facts_seen_v1';
 
-  /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
-  /// Dark-Mode behält den Original-Ton.
-  Color _bg(BuildContext context) {
-    final wb = Theme.of(context).extension<WBCinematic>();
-    return wb?.bgVoid ?? _bgDark;
-  }
-
-  static const Color _primary = Color(0xFFFFA726); // Hidden-Facts Orange
-  static const Color _gold = Color(0xFFFFD700);
-
-  static const _kFavoritesKey = 'hidden_facts_favorites_v1';
-  static const _kSeenKey = 'hidden_facts_seen_v1';
-
-  late final AnimationController _enterCtrl;
-  late final PageController _pageCtrl;
-  int _currentIndex = 0;
-  late List<Map<String, String>> _facts;
-  Set<String> _favorites = <String>{};
-  Set<String> _seen = <String>{};
-  String _filter = 'Alle'; // 'Alle' oder Kategorie-Name
-
-  List<String> get _categories {
-    final cats = HiddenFacts.facts
-        .map((f) => f['category'] ?? '')
-        .where((c) => c.isNotEmpty)
-        .toSet()
-        .toList()
-      ..sort();
-    return ['Alle', ...cats];
-  }
+  Set<String> _gemerkt = {};
+  Set<String> _gelesen = {};
+  String _filter = '';
 
   @override
   void initState() {
     super.initState();
-    _facts = HiddenFacts.getAllFacts();
-    _enterCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 500),
-    )..forward();
-    _pageCtrl = PageController(viewportFraction: 0.85);
-    _loadPrefs();
+    _lade();
+  }
+
+  Future<void> _lade() async {
+    Set<String> lies(SharedPreferences p, String key) {
+      try {
+        final roh = p.getString(key);
+        return roh == null
+            ? {}
+            : (jsonDecode(roh) as List).whereType<String>().toSet();
+      } catch (e) {
+        debugPrint('facts: $e');
+        return {};
+      }
+    }
+
+    try {
+      final p = await SharedPreferences.getInstance();
+      if (!mounted) return;
+      setState(() {
+        _gemerkt = {..._gemerkt, ...lies(p, _kGemerkt)};
+        _gelesen = {..._gelesen, ...lies(p, _kGelesen)};
+      });
+    } catch (e) {
+      debugPrint('facts: $e');
+    }
+  }
+
+  Future<void> _sichere(String key, Set<String> ids) async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setString(key, jsonEncode(ids.toList()));
+    } catch (e) {
+      debugPrint('facts: $e');
+    }
+  }
+
+  void _lies(Fakt f) {
+    if (!_gelesen.add(f.id)) return;
+    _sichere(_kGelesen, _gelesen);
+    if (mounted) setState(() {});
+    if (fakten.every((x) => _gelesen.contains(x.id))) {
+      widget.onAlleGelesen?.call();
+    }
+  }
+
+  void _merke(Fakt f) {
+    setState(() {
+      if (!_gemerkt.remove(f.id)) _gemerkt.add(f.id);
+    });
+    _sichere(_kGemerkt, _gemerkt);
+  }
+
+  List<Fakt> get _sichtbar => [
+        for (final f in fakten)
+          if (_filter.isEmpty ||
+              (_filter == _nurGemerkt
+                  ? _gemerkt.contains(f.id)
+                  : f.kategorie == _filter))
+            f,
+      ];
+
+  void _oeffne(List<Fakt> liste, int start) => Navigator.push<void>(
+        context,
+        MaterialPageRoute(
+          builder: (_) => FaktSeite(
+            liste: liste,
+            start: start,
+            gemerkt: (f) => _gemerkt.contains(f.id),
+            onMerken: _merke,
+            onGelesen: _lies,
+          ),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final liste = _sichtbar;
+    final kategorien = {for (final f in fakten) f.kategorie}.toList()..sort();
+    final gelesen = fakten.where((f) => _gelesen.contains(f.id)).length;
+    return WBSubPage(
+      world: WBWorld.neutral,
+      title: 'Schon gewusst?',
+      children: [
+        const Text(
+          'Kurze wahre Geschichten, jede mit Bild und Quelle.',
+          style: erklaertText,
+        ),
+        const SizedBox(height: 6),
+        Text('$gelesen von ${fakten.length} gelesen', style: erklaertSub),
+        const SizedBox(height: 12),
+        FilterZeile(
+          namen: ['', _nurGemerkt, ...kategorien],
+          gewaehlt: _filter,
+          onWahl: (f) => setState(() => _filter = f),
+        ),
+        const SizedBox(height: 8),
+        if (liste.isEmpty)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 20),
+            child: Text(
+              'Du hast dir noch nichts gemerkt. Öffne eine Geschichte und tipp '
+              'oben auf den Stern.',
+              style: erklaertText,
+            ),
+          ),
+        for (final (i, f) in liste.indexed)
+          BildZeile(
+            titel: f.titel,
+            unter: _gelesen.contains(f.id)
+                ? '${f.kategorie}, gelesen'
+                : f.kategorie,
+            bild: f.bild?.datei,
+            onTap: () => _oeffne(liste, i),
+          ),
+      ],
+    );
+  }
+}
+
+/// One story; swiping or the buttons lead to the others of the list.
+class FaktSeite extends StatefulWidget {
+  const FaktSeite({
+    super.key,
+    required this.liste,
+    required this.start,
+    required this.gemerkt,
+    required this.onMerken,
+    required this.onGelesen,
+  });
+
+  final List<Fakt> liste;
+  final int start;
+  final bool Function(Fakt) gemerkt;
+  final ValueChanged<Fakt> onMerken;
+  final ValueChanged<Fakt> onGelesen;
+
+  @override
+  State<FaktSeite> createState() => _FaktSeiteState();
+}
+
+class _FaktSeiteState extends State<FaktSeite> {
+  late final PageController _seiten = PageController(initialPage: widget.start);
+  late int _i = widget.start;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.onGelesen(widget.liste[_i]);
+    });
   }
 
   @override
   void dispose() {
-    _enterCtrl.dispose();
-    _pageCtrl.dispose();
+    _seiten.dispose();
     super.dispose();
   }
 
-  Future<void> _loadPrefs() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final favRaw = prefs.getString(_kFavoritesKey);
-      final seenRaw = prefs.getString(_kSeenKey);
-      if (mounted) {
-        setState(() {
-          if (favRaw != null) {
-            try {
-              _favorites = (jsonDecode(favRaw) as List).cast<String>().toSet();
-            } catch (e) {
-              if (kDebugMode)
-                debugPrint('hidden_facts_screen: silent catch -> $e');
-            }
-          }
-          if (seenRaw != null) {
-            try {
-              _seen = (jsonDecode(seenRaw) as List).cast<String>().toSet();
-            } catch (e) {
-              if (kDebugMode)
-                debugPrint('hidden_facts_screen: silent catch -> $e');
-            }
-          }
-        });
-      }
-    } catch (e) {
-      if (kDebugMode) debugPrint('hidden_facts_screen: silent catch -> $e');
-    }
-    _markSeen(_currentIndex);
-  }
-
-  Future<void> _persistFavorites() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_kFavoritesKey, jsonEncode(_favorites.toList()));
-    } catch (e) {
-      if (kDebugMode) debugPrint('hidden_facts_screen: silent catch -> $e');
-    }
-  }
-
-  Future<void> _persistSeen() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_kSeenKey, jsonEncode(_seen.toList()));
-    } catch (e) {
-      if (kDebugMode) debugPrint('hidden_facts_screen: silent catch -> $e');
-    }
-  }
-
-  String _idFor(Map<String, String> fact) => fact['title'] ?? '';
-
-  void _markSeen(int idx) {
-    final visible = _visibleFacts;
-    if (idx < 0 || idx >= visible.length) return;
-    final id = _idFor(visible[idx]);
-    if (id.isEmpty || _seen.contains(id)) return;
-    setState(() => _seen.add(id));
-    _persistSeen();
-  }
-
-  void _toggleFavorite(Map<String, String> fact) {
-    final id = _idFor(fact);
-    if (id.isEmpty) return;
-    HapticFeedback.lightImpact();
-    setState(() {
-      if (_favorites.contains(id)) {
-        _favorites.remove(id);
-      } else {
-        _favorites.add(id);
-      }
-    });
-    _persistFavorites();
-  }
-
-  List<Map<String, String>> get _visibleFacts {
-    if (_filter == 'Alle') return _facts;
-    if (_filter == '★ Favoriten') {
-      return _facts.where((f) => _favorites.contains(_idFor(f))).toList();
-    }
-    return _facts.where((f) => (f['category'] ?? '') == _filter).toList();
-  }
-
-  void _setFilter(String f) {
-    HapticFeedback.selectionClick();
-    setState(() {
-      _filter = f;
-      _currentIndex = 0;
-    });
-    if (_pageCtrl.hasClients) {
-      _pageCtrl.jumpToPage(0);
-    }
-    _markSeen(0);
-  }
+  void _geh(int i) => _seiten.animateToPage(i,
+      duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
 
   @override
   Widget build(BuildContext context) {
-    final visible = _visibleFacts;
+    final n = widget.liste.length;
+    final an = widget.gemerkt(widget.liste[_i]);
     return WBScaffold(
-      backgroundColor: _bg(context),
-      extendBodyBehindAppBar: true,
+      world: WBWorld.neutral,
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
         title: 'Schon gewusst?',
+        actions: [
+          IconButton(
+            tooltip: an ? 'Nicht mehr merken' : 'Merken',
+            icon: Icon(an ? Icons.star : Icons.star_border,
+                color: an ? erklaertGold : Colors.white70),
+            onPressed: () =>
+                setState(() => widget.onMerken(widget.liste[_i])),
+          ),
+        ],
       ),
-      body: Stack(fit: StackFit.expand, children: [
-        // Radial-Gradient Hintergrund
-        Container(
-          decoration: const WBBoxDecoration(
-            gradient: RadialGradient(
-              center: Alignment.center,
-              radius: 1.4,
-              colors: [Color(0x55663C00), Color(0x33331E00), _bgDark],
-            ),
+      body: Column(children: [
+        Expanded(
+          child: PageView.builder(
+            controller: _seiten,
+            itemCount: n,
+            onPageChanged: (i) {
+              setState(() => _i = i);
+              widget.onGelesen(widget.liste[i]);
+            },
+            itemBuilder: (_, i) => _Geschichte(widget.liste[i]),
           ),
         ),
-        // Orbs
-        const IgnorePointer(
-          child: WBAmbientParticles(world: WBWorld.neutral, count: 50),
-        ),
-
-        // Content
         SafeArea(
-          child: FadeTransition(
-            opacity: _enterCtrl,
-            child: Column(children: [
-              const SizedBox(height: 8),
-              _buildStatsHeader(),
-              const SizedBox(height: 12),
-              _buildFilterChips(),
-              const SizedBox(height: 8),
-              if (visible.isEmpty)
-                Expanded(child: _buildEmptyState())
-              else
-                Expanded(child: _buildCardStack(visible)),
-              const SizedBox(height: 8),
-              if (visible.isNotEmpty) _buildBottomBar(visible),
-              const SizedBox(height: 16),
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            child: Row(children: [
+              IconButton(
+                tooltip: 'Vorige Geschichte',
+                icon: const Icon(Icons.chevron_left),
+                color: Colors.white,
+                onPressed: _i == 0 ? null : () => _geh(_i - 1),
+              ),
+              Expanded(
+                child: Text('${_i + 1} von $n',
+                    textAlign: TextAlign.center, style: erklaertSub),
+              ),
+              IconButton(
+                tooltip: 'Nächste Geschichte',
+                icon: const Icon(Icons.chevron_right_rounded),
+                color: Colors.white,
+                onPressed: _i == n - 1 ? null : () => _geh(_i + 1),
+              ),
             ]),
           ),
         ),
-
-        const IgnorePointer(child: WBVignette()),
       ]),
     );
   }
+}
 
-  Widget _buildStatsHeader() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 18),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+class _Geschichte extends StatelessWidget {
+  const _Geschichte(this.fakt);
+  final Fakt fakt;
+
+  @override
+  Widget build(BuildContext context) => ListView(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: [
-          _stat('${_facts.length}', 'Fakten gesamt'),
-          _stat('${_seen.length}', 'Gesehen', accent: _gold),
-          _stat('${_favorites.length}', 'Favoriten', accent: _primary),
+          Text(fakt.kategorie,
+              style: const TextStyle(color: erklaertGold, fontSize: 14)),
+          const SizedBox(height: 4),
+          Text(fakt.titel,
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 22,
+                  height: 1.25,
+                  fontWeight: FontWeight.w600)),
+          const SizedBox(height: 14),
+          if (fakt.bild case final bild?)
+            AktenBildKarte(WBWorld.neutral, bild),
+          Text(fakt.text, style: erklaertText),
+          const SizedBox(height: 10),
+          QuelleLink(fakt.quelle.name, fakt.quelle.url),
+          VerweisListe(fakt.verweise, titel: 'Mehr dazu'),
         ],
-      ),
-    );
-  }
-
-  Widget _stat(String value, String label, {Color accent = Colors.white}) {
-    return Column(
-      children: [
-        Text(value,
-            style: TextStyle(
-              color: accent,
-              fontSize: 20,
-              fontWeight: FontWeight.w900,
-              shadows: [
-                Shadow(color: accent.withValues(alpha: 0.5), blurRadius: 8)
-              ],
-            )),
-        Text(label,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.5),
-              fontSize: 12,
-              letterSpacing: 1,
-            )),
-      ],
-    );
-  }
-
-  Widget _buildFilterChips() {
-    final cats = [
-      'Alle',
-      '★ Favoriten',
-      ..._categories.where((c) => c != 'Alle')
-    ];
-    return SizedBox(
-      height: 36,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 14),
-        itemCount: cats.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
-        itemBuilder: (_, i) {
-          final c = cats[i];
-          final selected = c == _filter;
-          return GestureDetector(
-            onTap: () => _setFilter(c),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-              decoration: WBBoxDecoration(
-                color: selected
-                    ? _primary.withValues(alpha: 0.3)
-                    : Colors.white.withValues(alpha: 0.05),
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(
-                  color: selected
-                      ? _primary
-                      : Colors.white.withValues(alpha: 0.12),
-                ),
-              ),
-              child: Text(
-                c,
-                style: TextStyle(
-                  color: selected ? Colors.white : Colors.white70,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildEmptyState() {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text('📭',
-              style: TextStyle(
-                fontSize: 80,
-                shadows: [
-                  Shadow(color: _primary.withValues(alpha: 0.4), blurRadius: 16)
-                ],
-              )),
-          const SizedBox(height: 12),
-          Text(
-            _filter == '★ Favoriten'
-                ? 'Noch keine Favoriten'
-                : 'Keine Fakten in dieser Kategorie',
-            style: const TextStyle(color: Colors.white70, fontSize: 14),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            _filter == '★ Favoriten'
-                ? 'Tippe das ★ Icon auf einer Karte um sie zu speichern'
-                : '',
-            style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildCardStack(List<Map<String, String>> visible) {
-    return PageView.builder(
-      controller: _pageCtrl,
-      itemCount: visible.length,
-      onPageChanged: (i) {
-        setState(() => _currentIndex = i);
-        HapticFeedback.selectionClick();
-        _markSeen(i);
-      },
-      itemBuilder: (_, i) {
-        final fact = visible[i];
-        final id = _idFor(fact);
-        final isFav = _favorites.contains(id);
-        final isSeen = _seen.contains(id);
-        return AnimatedScale(
-          scale: i == _currentIndex ? 1.0 : 0.93,
-          duration: const Duration(milliseconds: 250),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-                child: Container(
-                  decoration: WBBoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        _primary.withValues(alpha: 0.18),
-                        _primary.withValues(alpha: 0.04),
-                      ],
-                    ),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: _primary.withValues(alpha: 0.35)),
-                    boxShadow: [
-                      BoxShadow(
-                        color: _primary.withValues(alpha: 0.15),
-                        blurRadius: 24,
-                        spreadRadius: 2,
-                      ),
-                    ],
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 10, vertical: 4),
-                              decoration: BoxDecoration(
-                                color: _primary.withValues(alpha: 0.25),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Text(
-                                fact['category'] ?? '?',
-                                style: const TextStyle(
-                                  color: _gold,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: 1.5,
-                                ),
-                              ),
-                            ),
-                            const Spacer(),
-                            if (isSeen)
-                              Icon(Icons.check_circle,
-                                  size: 16,
-                                  color: _gold.withValues(alpha: 0.7)),
-                            const SizedBox(width: 6),
-                            GestureDetector(
-                              onTap: () => _toggleFavorite(fact),
-                              child: AnimatedScale(
-                                scale: isFav ? 1.15 : 1.0,
-                                duration: const Duration(milliseconds: 200),
-                                child: Icon(
-                                  isFav ? Icons.star : Icons.star_border,
-                                  color: isFav ? _gold : Colors.white70,
-                                  size: 24,
-                                  shadows: isFav
-                                      ? [
-                                          Shadow(
-                                              color:
-                                                  _gold.withValues(alpha: 0.6),
-                                              blurRadius: 8)
-                                        ]
-                                      : null,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 18),
-                        Text(
-                          fact['title'] ?? '',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w900,
-                            height: 1.25,
-                            letterSpacing: 0.3,
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        Expanded(
-                          child: SingleChildScrollView(
-                            child: SelectableText(
-                              fact['fact'] ?? '',
-                              style: TextStyle(
-                                color: Colors.white.withValues(alpha: 0.85),
-                                fontSize: 14,
-                                height: 1.55,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildBottomBar(List<Map<String, String>> visible) {
-    return Column(children: [
-      // Page-Indikator als Dots (max 30 dots, sonst Text)
-      if (visible.length <= 30)
-        Wrap(
-          spacing: 4,
-          alignment: WrapAlignment.center,
-          children: List.generate(visible.length, (i) {
-            return AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              width: i == _currentIndex ? 16 : 6,
-              height: 6,
-              decoration: BoxDecoration(
-                color: i == _currentIndex
-                    ? _gold
-                    : Colors.white.withValues(alpha: 0.25),
-                borderRadius: BorderRadius.circular(3),
-              ),
-            );
-          }),
-        )
-      else
-        Text(
-          '${_currentIndex + 1} / ${visible.length}',
-          style: TextStyle(
-            color: Colors.white.withValues(alpha: 0.5),
-            fontSize: 14,
-            letterSpacing: 2,
-          ),
-        ),
-    ]);
-  }
+      );
 }

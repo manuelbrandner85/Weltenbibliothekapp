@@ -1429,7 +1429,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
               if (canBan && !isOwnMessage)
                 ListTile(
                   leading: const Icon(Icons.volume_off, color: Colors.orange),
-                  title: Text('User sperren $adminBadge',
+                  title: Text('Person sperren $adminBadge',
                       style: const TextStyle(color: Colors.orange)),
                   onTap: () {
                     Navigator.pop(context);
@@ -2406,14 +2406,14 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => WBAlertDialog(
           backgroundColor: const Color(0xFF1A1C1F),
-          title: const Text('User sperren',
+          title: const Text('Person sperren',
               style: TextStyle(color: Colors.orange)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'User: ${msg['username']}',
+                'Name: ${msg['username']}',
                 style: const TextStyle(
                     color: Colors.white70, fontWeight: FontWeight.bold),
               ),
@@ -2441,7 +2441,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                   if (isRootAdmin)
                     Expanded(
                       child: RadioListTile<String>(
-                        title: const Text('Permanent',
+                        title: const Text('Dauerhaft',
                             style:
                                 TextStyle(color: Colors.white, fontSize: 14)),
                         value: 'permanent',
@@ -2496,9 +2496,9 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
                   if (mounted) {
                     final durationText =
-                        muteType == '24h' ? '24 Stunden' : 'permanent';
+                        muteType == '24h' ? 'für 24 Stunden' : 'dauerhaft';
                     _showSnackBar(
-                        '✅ User ${msg['username']} für $durationText gesperrt',
+                        '${msg['username']} ist $durationText gesperrt',
                         Colors.green);
                   }
                 } catch (e) {

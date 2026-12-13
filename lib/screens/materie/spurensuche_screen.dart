@@ -26,7 +26,13 @@ const _kindIcon = {
 };
 
 /// Names the "Beispiel" chips fill in.
-const spurExamples = ['Olaf Scholz', 'Siemens', 'BlackRock'];
+const spurExamples = [
+  'BlackRock',
+  'Atlantik-Brücke',
+  'Grünenthal',
+  'Siemens',
+  'Olaf Scholz',
+];
 
 /// More points than this in one year fold away behind a button.
 const _yearFold = 6;

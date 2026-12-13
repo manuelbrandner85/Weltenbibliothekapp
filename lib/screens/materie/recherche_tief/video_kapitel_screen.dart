@@ -227,15 +227,9 @@ class _VideoKapitelScreenState extends State<VideoKapitelScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                const RtStrengthBadge(RtStrength.offen),
-                const SizedBox(width: 8),
-                TextButton(
-                  onPressed: widget.player ? () => _jump(c.start) : null,
-                  child: Text('bei ${c.clock}'),
-                ),
-              ],
+            TextButton(
+              onPressed: widget.player ? () => _jump(c.start) : null,
+              child: Text('bei ${c.clock}'),
             ),
             PlainText(c.claim, style: rtBody),
             const SizedBox(height: 4),

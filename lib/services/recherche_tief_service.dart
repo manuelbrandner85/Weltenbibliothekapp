@@ -11,27 +11,12 @@ import 'package:http/http.dart' as http;
 import '../config/api_config.dart';
 import 'upload_auth.dart';
 
-/// How well a piece of information is backed.
+/// Kind of backing as the worker sends it. Only sorts original sources first;
+/// it is never shown.
 enum RtStrength { belegt, berichtet, umstritten, offen }
 
 RtStrength rtStrengthOf(Object? s) => RtStrength.values
     .firstWhere((k) => k.name == '$s', orElse: () => RtStrength.offen);
-
-const rtStrengthLabel = {
-  RtStrength.belegt: 'belegt',
-  RtStrength.berichtet: 'berichtet',
-  RtStrength.umstritten: 'umstritten',
-  RtStrength.offen: 'offen',
-};
-
-/// One sentence explaining each strength, shown under the badges.
-const rtStrengthHelp = {
-  RtStrength.belegt: 'steht in einer Originalquelle wie Gesetz, Urteil, '
-      'Studie oder Archivdokument',
-  RtStrength.berichtet: 'Medien oder Lexika berichten es',
-  RtStrength.umstritten: 'Quellen widersprechen sich',
-  RtStrength.offen: 'noch nicht belegt',
-};
 
 /// Kind of source in plain words.
 const rtKindLabel = {

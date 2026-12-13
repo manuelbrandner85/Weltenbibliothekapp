@@ -3,10 +3,15 @@
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../data/buecher/buch_katalog.dart';
 import '../../data/everyday_tricks.dart';
+import '../../services/manipulation_detector.dart';
+import '../../data/materie_gespraech.dart';
+import '../../data/ursprung/alte_texte.dart';
 import '../../screens/materie/world_today_screen.dart';
 import '../../screens/ursprung/nature_place_screen.dart';
 import '../../screens/ursprung/planet/voelker_daten.dart';
+import '../../services/buecher_service.dart';
 import '../../services/free_api_service.dart';
 import '../../services/geocoder_service.dart';
 import '../../services/moon_calculator.dart';
@@ -14,7 +19,6 @@ import '../../services/spirit_day.dart';
 import '../../services/spirit_store.dart';
 import '../../services/storage_service.dart';
 import '../../services/vorhang_symbols_service.dart';
-import '../../services/welten_wissen_service.dart';
 import '../../services/world_today.dart';
 import 'chat_tool_cards.dart';
 
@@ -39,6 +43,26 @@ final _tools = <String, List<_Tool>>{
         'Einen Ort zeigen, der andere interessiert', _place),
     const _Tool(Icons.how_to_vote, 'Abstimmung',
         'Eine Frage mit bis zu vier Antworten', _vote),
+    _Tool(Icons.forum, 'Thema des Tages',
+        'Jeden Tag ein Artikel, eine Akte oder ein Ort', (_) async {
+      final t = themaDesTages(DateTime.now());
+      final weg = t.weg;
+      return [
+        'Thema des Tages: ${t.titel}',
+        t.kurz,
+        if (weg != null) 'app:${weg.quelle}/${weg.id}',
+        if (t.geo.isNotEmpty) 'geo:${t.geo}',
+      ].join('\n');
+    }),
+    _Tool(
+        Icons.help_outline,
+        'Frage des Tages',
+        'Eine Frage, alle antworten',
+        (_) async => 'Frage des Tages: ${materieFrage(DateTime.now())}'),
+    const _Tool(Icons.description_outlined, 'Originaldokument teilen',
+        'Ein freigegebenes Papier aus den Akten', _document),
+    const _Tool(Icons.menu_book_rounded, 'Buchstelle teilen',
+        'Einen Absatz aus einem Buch im Regal', _passage),
   ],
   'energie': [
     const _Tool(Icons.self_improvement, 'Zusammen meditieren',
@@ -309,6 +333,153 @@ Future<String?> _vote(BuildContext context) async {
   ].join('\n');
 }
 
+Future<String?> _document(BuildContext context) async {
+  final i = await _find(context, 'Welches Dokument?',
+      [for (final d in originaldokumente) (d.thema, d.name)]);
+  if (i == null) return null;
+  final d = originaldokumente[i];
+  return 'Originaldokument: ${d.name}\nAus: ${d.thema}\n${d.url}\n'
+      'app:${d.weg.quelle}/${d.weg.id}';
+}
+
+/// Paragraphs of a chapter that are long enough to say something and short
+/// enough for a message.
+List<String> sharedPassages(BuchKapitel k) => [
+      for (final b in k.bloecke)
+        if (b.art != 'h' && b.text.length >= 60 && b.text.length <= 900)
+          b.text.replaceAll(RegExp(r'\s+'), ' ').trim(),
+    ];
+
+Future<String?> _passage(BuildContext context) async {
+  final books = [
+    for (final w in ['materie', 'vorhang', 'ursprung', 'energie'])
+      for (final b in buchKatalog)
+        if (b.welt == w) b,
+  ];
+  final i = await _find(
+      context, 'Welches Buch?', [for (final b in books) (b.titel, b.autor)]);
+  if (i == null || !context.mounted) return null;
+  final book = books[i];
+  final BuchInhalt text;
+  _say(context, 'Das Buch wird geöffnet …');
+  try {
+    text = await BuecherService.instance.laden(book.id);
+  } catch (e) {
+    debugPrint('passage: $e');
+    if (context.mounted) {
+      _say(context, 'Das Buch ist gerade nicht erreichbar.');
+    }
+    return null;
+  }
+  if (!context.mounted) return null;
+  final chapters = [
+    for (final k in text.kapitel)
+      if (sharedPassages(k).isNotEmpty) k,
+  ];
+  final c = await _find(context, 'Welches Kapitel?', [
+    for (final (n, k) in chapters.indexed)
+      (k.titel.isEmpty ? 'Abschnitt ${n + 1}' : k.titel, ''),
+  ]);
+  if (c == null || !context.mounted) return null;
+  final passages = sharedPassages(chapters[c]);
+  final p = await _find(
+      context, 'Welche Stelle?', [for (final t in passages) (t, '')]);
+  if (p == null) return null;
+  final chapter = chapters[c].titel;
+  return [
+    'Buchstelle: ${book.titel}',
+    '„${passages[p]}“',
+    [book.autor, if (chapter.isNotEmpty) chapter].join(', '),
+    'app:buch/${book.id}',
+  ].join('\n');
+}
+
+/// Like [_choose] for long lists: with a field to search in them.
+Future<int?> _find(
+        BuildContext context, String title, List<(String, String)> items) =>
+    showModalBottomSheet<int>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: const Color(0xFF14100E),
+      builder: (_) => SafeArea(child: _FindList(title, items)),
+    );
+
+class _FindList extends StatefulWidget {
+  const _FindList(this.title, this.items);
+
+  final String title;
+  final List<(String, String)> items;
+
+  @override
+  State<_FindList> createState() => _FindListState();
+}
+
+class _FindListState extends State<_FindList> {
+  String _q = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final found = [
+      for (final (i, (name, sub)) in widget.items.indexed)
+        if ('$name $sub'.toLowerCase().contains(_q)) i,
+    ];
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+          20, 20, 20, MediaQuery.viewInsetsOf(context).bottom),
+      child: SizedBox(
+        height: MediaQuery.sizeOf(context).height * 0.7,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(widget.title,
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600)),
+            TextField(
+              onChanged: (v) => setState(() => _q = v.trim().toLowerCase()),
+              style: const TextStyle(color: Colors.white),
+              decoration: const InputDecoration(
+                labelText: 'Suchen',
+                labelStyle: TextStyle(color: Colors.white70),
+              ),
+            ),
+            Expanded(
+              child: found.isEmpty
+                  ? const Padding(
+                      padding: EdgeInsets.only(top: 20),
+                      child: Text('Dazu steht hier nichts.',
+                          style: TextStyle(color: Colors.white70)),
+                    )
+                  : ListView.builder(
+                      itemCount: found.length,
+                      itemBuilder: (context, n) {
+                        final (name, sub) = widget.items[found[n]];
+                        return ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: PlainText(name,
+                              maxLines: 4,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(color: Colors.white)),
+                          subtitle: sub.isEmpty
+                              ? null
+                              : PlainText(sub,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style:
+                                      const TextStyle(color: Colors.white70)),
+                          onTap: () => Navigator.of(context).pop(found[n]),
+                        );
+                      },
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 // ── Energie ──
 
 Future<String?> _meditate(BuildContext context) async {
@@ -379,17 +550,7 @@ Future<String?> _people(BuildContext context) async {
 }
 
 Future<String?> _oldText(BuildContext context) async {
-  final List<AltTextInfo> texte;
-  try {
-    texte = await WeltenWissenService().texte();
-  } catch (e) {
-    debugPrint('old texts: $e');
-    if (context.mounted) {
-      _say(context, 'Die alten Texte sind gerade nicht erreichbar.');
-    }
-    return null;
-  }
-  if (!context.mounted) return null;
+  final texte = [for (final w in alteWerke) w.text.info];
   final i = await _choose(context, 'Welcher Text?',
       [for (final t in texte) (t.titel, '${t.sprachName} · ${t.stelle}')]);
   if (i == null) return null;
@@ -550,7 +711,10 @@ Future<(List<String>, bool)> _calmAnswers(String situation) async {
   } catch (e) {
     debugPrint('calm answers: $e');
   }
-  final known = possibleTricks(situation);
+  final known = [
+    for (final f in detectManipulation(situation).findings)
+      if (trickFuer(f.technique.id) case final t?) t,
+  ];
   return (
     known.isNotEmpty
         ? known.first.answers

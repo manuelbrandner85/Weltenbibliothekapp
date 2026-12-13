@@ -17,7 +17,6 @@ import '../../widgets/cinematic/wb_vignette.dart';
 import 'cosmic_reset_ritual_screen.dart';
 import 'geheime_karte_screen.dart';
 import 'glitch_matrix_detektor_screen.dart';
-import 'hidden_facts_screen.dart';
 import 'lichtsprache_decoder_screen.dart';
 import 'numerologie_realtime_screen.dart';
 import 'portal_defense_game_screen.dart';
@@ -88,7 +87,7 @@ class _EasterEggSheetState extends State<EasterEggSheet>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
-        title: 'Portal-Geheimnis',
+        title: 'Verstecktes Menü',
       ),
       body: Stack(fit: StackFit.expand, children: [
         // Layer 1: Tunnel-Zoom-Radial
@@ -139,7 +138,7 @@ class _EasterEggSheetState extends State<EasterEggSheet>
                     const SizedBox(height: 8),
                     Center(
                       child: Text(
-                        'Du hast das versteckte Portal-Menü entdeckt',
+                        'Du hast das versteckte Menü gefunden.',
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.85),
                           fontSize: 14,
@@ -181,7 +180,7 @@ class _EasterEggSheetState extends State<EasterEggSheet>
         _EgItem(
           emoji: '🌟',
           title: 'Symbol des Tages',
-          subtitle: '1 Tap · 1 Symbol\nfür heute',
+          subtitle: 'Ein Symbol\nfür heute',
           color: const Color(0xFFFFD54F),
           onTap: () => _navigate(const LichtspracheDecoderScreen()),
         ),
@@ -201,8 +200,8 @@ class _EasterEggSheetState extends State<EasterEggSheet>
         ),
         _EgItem(
           emoji: '⏳',
-          title: 'Time-Capsule',
-          subtitle: 'Brief an dich\nin 1-12 Monaten',
+          title: 'Zeitkapsel',
+          subtitle: 'Ein Brief an dich\nin späteren Monaten',
           color: const Color(0xFF42A5F5),
           onTap: () => _navigate(const TimeCapsuleScreen()),
         ),
@@ -217,8 +216,8 @@ class _EasterEggSheetState extends State<EasterEggSheet>
         ),
         _EgItem(
           emoji: '🗺️',
-          title: 'Mystische Orte',
-          subtitle: '24 echte\nGeheimnisse der Welt',
+          title: 'Geheime Karte',
+          subtitle: '24 Orte mit Foto\nund Geschichte',
           color: const Color(0xFF66BB6A),
           onTap: () => _navigate(const GeheimeKarteScreen()),
         ),
@@ -231,10 +230,10 @@ class _EasterEggSheetState extends State<EasterEggSheet>
         ),
         _EgItem(
           emoji: '💡',
-          title: 'Wussten Sie schon?',
-          subtitle: 'Faszinierende\nFakten-Karten',
+          title: 'Schon gewusst?',
+          subtitle: 'Kurze wahre\nGeschichten',
           color: const Color(0xFFFFA726),
-          onTap: () => _navigate(const HiddenFactsScreen()),
+          onTap: widget.onHiddenFacts,
         ),
 
         // ─── Fun & Spiel ───
@@ -259,8 +258,8 @@ class _EasterEggSheetState extends State<EasterEggSheet>
         // ─── App & Meta ───
         _EgItem(
           emoji: '♾️',
-          title: 'Cosmic Reset',
-          subtitle: 'Ritueller\nApp-Reset',
+          title: 'Neu beginnen',
+          subtitle: 'Eigene Daten\nin der App löschen',
           color: const Color(0xFFE53935),
           onTap: () => _navigate(const CosmicResetRitualScreen()),
         ),
@@ -276,8 +275,8 @@ class _EasterEggSheetState extends State<EasterEggSheet>
         ),
         _EgItem(
           emoji: '📤',
-          title: 'Stats teilen',
-          subtitle: 'Auf Social Media\nteilen',
+          title: 'Zahlen teilen',
+          subtitle: 'Deine Zahlen\nweitergeben',
           color: const Color(0xFF5C6BC0),
           onTap: () {
             Navigator.pop(context);
@@ -287,7 +286,7 @@ class _EasterEggSheetState extends State<EasterEggSheet>
         _EgItem(
           emoji: '✨',
           title: 'Über',
-          subtitle: 'Weltenbibliothek\nInfo & Credits',
+          subtitle: 'Die App und\nwer sie macht',
           color: const Color(0xFFAD22C5),
           onTap: () {
             Navigator.pop(context);

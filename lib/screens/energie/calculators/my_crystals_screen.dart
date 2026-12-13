@@ -17,7 +17,6 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/crystal_widgets.dart';
 import '../../../widgets/spirit_choice.dart';
 import '../../../widgets/spirit_for_you.dart';
-import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/wb/wb_panel.dart';
 
 class MyCrystalsScreen extends StatefulWidget {
@@ -279,7 +278,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
               border: Border.all(color: c.displayColor.withValues(alpha: 0.4)),
             ),
             child: Row(children: [
-              WBEmojiIcon(c.emoji, size: 32, art: c.art),
+              CrystalPicture(c, size: 44),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

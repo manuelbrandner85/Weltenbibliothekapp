@@ -374,11 +374,90 @@ const _bPharma14 = AktenBild(
   url: 'https://commons.wikimedia.org/wiki/File:Prozac_pills.jpg',
 );
 
+const _qGripCdc = AktenQuelle(
+  'CDC (Archiv): Die Rekonstruktion des Virus von 1918',
+  'https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/reconstruction-'
+  '1918-virus.html',
+);
+
+const _qGripMorens = AktenQuelle(
+  'Morens, Taubenberger und Fauci 2008: Bakterielle Lungenentzündung als '
+  'Todesursache',
+  'https://pmc.ncbi.nlm.nih.gov/articles/PMC2599911/',
+);
+
+const _qGripWiki = AktenQuelle(
+  'Wikipedia (englisch): Spanische Grippe',
+  'https://en.wikipedia.org/wiki/Spanish_flu',
+);
+
+const _qGripEyler = AktenQuelle(
+  'John M. Eyler 2010: Impfstoffversuche während der Grippe von 1918',
+  'https://pmc.ncbi.nlm.nih.gov/articles/PMC2862332/',
+);
+
+const _qGripGates = AktenQuelle(
+  'Frederick L. Gates 1918: Bericht über die Impfung gegen Meningokokken in '
+  'Fort Riley',
+  'https://pmc.ncbi.nlm.nih.gov/articles/PMC2126288/',
+);
+
+const _qGripAspirin = AktenQuelle(
+  'ScienceDaily 2009: Aspirin und die Todesfälle von 1918',
+  'https://www.sciencedaily.com/releases/2009/10/091002132346.htm',
+);
+
+const _qGripWikiDe = AktenQuelle(
+  'Wikipedia: Spanische Grippe',
+  'https://de.wikipedia.org/wiki/Spanische_Grippe',
+);
+
+const _bPharma15 = AktenBild(
+  datei: 'akten/pharma_15.webp',
+  breite: 1280,
+  hoehe: 959,
+  text:
+      'Notlazarett in Camp Funston im US-Bundesstaat Kansas während der '
+      'Grippe von 1918.',
+  herkunft:
+      'Otis Historical Archives, National Museum of Health and Medicine, '
+      'gemeinfrei, Wikimedia Commons',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Emergency_hospital_during_Infl'
+      'uenza_epidemic,_Camp_Funston,_Kansas_-_NCP_1603.jpg',
+);
+
+const _bPharma16 = AktenBild(
+  datei: 'akten/pharma_16.webp',
+  breite: 1280,
+  hoehe: 790,
+  text:
+      'Das nachgebaute Virus von 1918 unter dem Elektronenmikroskop, Aufnahme '
+      'aus dem Jahr 2005.',
+  herkunft: 'Cynthia Goldsmith, CDC, gemeinfrei, Wikimedia Commons',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Reconstructed_Spanish_Flu_Viru'
+      's.jpg',
+);
+
+const _bPharma17 = AktenBild(
+  datei: 'akten/pharma_17.webp',
+  breite: 1280,
+  hoehe: 896,
+  text: 'Polizisten in Seattle mit Schutzmasken, Dezember 1918.',
+  herkunft:
+      'National Archives der USA, Urheber unbekannt, gemeinfrei, Wikimedia '
+      'Commons',
+  url:
+      'https://commons.wikimedia.org/wiki/File:165-WW-269B-25-police-l_restor'
+      'ed.jpg',
+);
+
 const pharmaBereich = AktenBereich(
   id: 'pharma',
   titel: 'Pharma und Medizin',
   kurz:
-      'Acht Fälle, in denen Gerichte, Behörden und Forscher über Arzneimittel '
+      'Neun Fälle, in denen Gerichte, Behörden und Forscher über Arzneimittel '
       'entschieden haben. Mit Urteilen, Vergleichen und Zahlen aus den Akten.',
   einleitung:
       'Über die Pharmaindustrie wird viel erzählt. In diesem Bereich stehen '
@@ -1172,6 +1251,144 @@ const pharmaBereich = AktenBereich(
           'Würdest du wissen wollen, welche Studien zu deinem Medikament nie '
           'erschienen sind?',
       quellen: [_qIdwreb, _qBmjreb, _qTurner, _qKirsch, _qTseel],
+    ),
+    AktenThema(
+      id: 'pharma_spanische_grippe',
+      titel: 'Die Spanische Grippe von 1918',
+      zeit: '1918 bis 2005',
+      kurz:
+          'Virus, Bakterien, Aspirin oder Impfung: woran starben die Menschen '
+          '1918?',
+      titelbild: _bPharma15,
+      erzaehlt:
+          'Videos und Bücher erzählen die Grippe von 1918 anders als die '
+          'Schulbücher. Demnach gab es gar kein Virus, sondern eine '
+          'bakterielle Lungenentzündung. Begonnen habe alles im Armeelager '
+          'Fort Riley in Kansas, wo Soldaten einen Versuchsimpfstoff aus '
+          'Pferdeserum des Rockefeller-Instituts bekamen. Die Autorin Eleanor '
+          'McBean schrieb, nur Geimpfte seien erkrankt. Als weiteres Argument '
+          'gelten Versuche der US-Marine, in denen sich gesunde Freiwillige '
+          'nicht anstecken ließen. Auch der Name sei falsch, weil die '
+          'Krankheit nicht aus Spanien kam. Andere sehen in zu hohen Mengen '
+          'Aspirin den Grund für viele Todesfälle.',
+      unterlagen:
+          'Einige dieser Punkte stehen so in den Fachquellen. Die ersten '
+          'erfassten Fälle kamen aus Kansas, und der Name entstand, weil das '
+          'neutrale Spanien offen berichtete, während anderswo die Zensur '
+          'galt. Auch die Bakterien sind beschrieben: Forscher des '
+          'US-Gesundheitsinstituts werteten 2008 Berichte über mehr als 8.000 '
+          'Obduktionen aus und fanden bei den meisten Toten eine bakterielle '
+          'Lungenentzündung. Nach ihrer Darstellung kam sie als Folge des '
+          'Virus, das die Atemwege geschädigt hatte. Das Erbgut des Virus vom '
+          'Typ H1N1 fand man ab 1997 in Gewebe von Toten aus dem Jahr 1918. '
+          'Der Impfversuch in Fort Riley richtete sich gegen '
+          'Hirnhautentzündung und umfasste etwa 3.700 Freiwillige. An der '
+          'Grippe erkrankten weltweit rund 500 Millionen Menschen, auch in '
+          'Ländern ohne solche Impfungen. Bei Fragen zur Grippe und zur '
+          'Grippeimpfung ist die hausärztliche Praxis die richtige Stelle.',
+      stationen: [
+        AktenStation(
+          '4. März 1918',
+          'In Camp Funston, einem Teil von Fort Riley, wird der Koch Albert '
+          'Gitchell als krank erfasst.',
+        ),
+        AktenStation(
+          'Herbst 1918',
+          'Die zweite und schwerste Welle läuft um die Welt.',
+        ),
+        AktenStation(
+          'November 1918',
+          'In Brevig Mission in Alaska sterben 72 von 80 Erwachsenen.',
+        ),
+        AktenStation(
+          '1951',
+          'Johan Hultin gräbt dort im Dauerfrostboden, kann aber kein Virus '
+          'vermehren.',
+        ),
+        AktenStation(
+          '1997',
+          'Jeffery Taubenberger veröffentlicht erste Teile des Erbguts. '
+          'Hultin gräbt noch einmal in Alaska.',
+        ),
+        AktenStation(
+          'Oktober 2005',
+          'Das vollständige Erbgut liegt vor, das Virus ist im Labor '
+          'nachgebaut.',
+        ),
+      ],
+      abschnitte: [
+        AktenAbschnitt(
+          'Der Fund im gefrorenen Boden',
+          'Der Forscher Johan Hultin öffnete 1951 mit Erlaubnis des Dorfes '
+          'das Massengrab von Brevig Mission. In Hühnereiern ließ sich aus '
+          'den Proben damals nichts anzüchten. 1997 kam er mit 72 Jahren '
+          'zurück, auf eigene Kosten von rund 3.200 Dollar. In gut zwei '
+          'Metern Tiefe fand er eine Tote mit erhaltenem Lungengewebe und '
+          'schickte Proben an Taubenberger. Zusammen mit Gewebe von zwei '
+          'Soldaten ergab sich Stück für Stück das ganze Erbgut. Den Nachbau '
+          'übernahm 2005 ein einzelner Forscher der US-Seuchenbehörde in '
+          'einem Hochsicherheitslabor.',
+          quellen: [_qGripCdc],
+          bilder: [_bPharma16],
+        ),
+        AktenAbschnitt(
+          'Virus und Bakterien zusammen',
+          'Die Auswertung von 2008 umfasst 58 neu untersuchte Gewebeproben '
+          'und 109 ältere Reihen von Obduktionen aus 15 Ländern. Sie zeigt in '
+          'der Mehrzahl der Fälle Pneumokokken, Streptokokken und andere '
+          'Bakterien in der Lunge. Die Autoren schließen daraus nicht, dass '
+          'es kein Virus gab. Sie schreiben, Virus und Bakterien hätten '
+          'gemeinsam zum Tod geführt. Antibiotika gegen solche Folgen gab es '
+          '1918 noch nicht. Ungewöhnlich war, dass viele Tote zwischen 20 und '
+          '40 Jahre alt waren.',
+          quellen: [_qGripMorens, _qGripWiki],
+        ),
+        AktenAbschnitt(
+          'Was mit den Impfversuchen war',
+          'In Fort Riley erprobte der Militärarzt Frederick Gates 1918 einen '
+          'Impfstoff gegen Meningokokken, das sind Erreger der '
+          'Hirnhautentzündung. Er berichtet von überwiegend leichten '
+          'Reaktionen. Später im Jahr kamen Impfstoffe gegen Bakterien dazu, '
+          'die man für den Grippeerreger hielt. Sie gingen an Armeelager und '
+          'an 275.000 Beschäftigte eines Stahlkonzerns. Fast alle frühen '
+          'Berichte meldeten Erfolge. Ein Versuch mit Vergleichsgruppe in '
+          'Kalifornien fand danach keinen Schutz. Die Ärzte zogen daraus '
+          'Regeln, wie man Impfstoffe künftig prüfen soll.',
+          quellen: [_qGripEyler, _qGripGates],
+        ),
+        AktenAbschnitt(
+          'Die Versuche mit den Freiwilligen',
+          'Im November 1918 stellten sich 100 Matrosen, die noch keine Grippe '
+          'gehabt hatten, für Versuche in Boston und San Francisco zur '
+          'Verfügung. Ärzte brachten ihnen Schleim von Kranken in Nase und '
+          'Rachen, gaben ihnen Blut von Kranken und setzten sie an '
+          'Krankenbetten. In Boston erkrankte niemand. Der Leiter Milton '
+          'Rosenau schrieb, man sei sich nicht mehr sicher, was man über die '
+          'Krankheit wisse. Zugleich warnte er davor, aus dem ausgebliebenen '
+          'Ergebnis Schlüsse zu ziehen. Gegen Bakterien als alleinige Ursache '
+          'spricht derselbe Versuch, denn auch die eingesprühten Bakterien '
+          'machten niemanden krank.',
+          quellen: [_qGripEyler],
+        ),
+        AktenAbschnitt(
+          'Aspirin und die Zahl der Toten',
+          'Die Ärztin Karen Starko schrieb 2009, die damals üblichen Mengen '
+          'Aspirin lägen weit über dem, was man heute für sicher hält. Das '
+          'könne einen Teil der Todesfälle im Oktober 1918 erklären. Sie '
+          'sprach von einem Beitrag, nicht von der Ursache der Grippe. Allein '
+          'in Indien starben nach Schätzungen 12 bis 17 Millionen Menschen. '
+          'Wie viele Tote es gab, ist offen. Frühe Schätzungen nannten 21,6 '
+          'Millionen, spätere 50 bis 100 Millionen, eine Rechnung von 2018 '
+          'kommt auf 17 Millionen. In Deutschland sagte man damals auch '
+          'Blitzkatarrh oder Flandern-Fieber.',
+          quellen: [_qGripAspirin, _qGripWiki, _qGripWikiDe],
+          bilder: [_bPharma17],
+        ),
+      ],
+      frage:
+          'Was müsste eine Quelle enthalten, damit du ihr bei einer Krankheit '
+          'vor über hundert Jahren vertraust?',
+      quellen: [_qGripCdc, _qGripMorens, _qGripEyler, _qGripGates, _qGripWiki],
     ),
   ],
 );

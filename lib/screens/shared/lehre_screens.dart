@@ -5,7 +5,9 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 
 import '../../data/lehre/lehre.dart';
+import '../../data/lehre/lehre_bilder.dart';
 import '../../data/lehre/lehre_katalog.dart';
+import '../../data/lehre/lehre_wege.dart';
 import '../../services/lehre_progress.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_remote_asset.dart';
@@ -14,6 +16,10 @@ import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../../widgets/wb_section_header.dart';
 import '../../widgets/welten/lehre_beispiele.dart';
+import '../../widgets/welten/wissen_bausteine.dart';
+import 'akten/akten_screen.dart';
+import 'erklaert/erklaert_screen.dart';
+import 'erklaert/verweis_zeile.dart';
 import 'secret_library_screen.dart';
 
 /// Categories of the English source collection that belong to a world.
@@ -23,6 +29,14 @@ List<String> _englischeQuellen(WBWorld w) => switch (w) {
       WBWorld.vorhang => const ['cia'],
       WBWorld.ursprung => const ['philosophie', 'mystik'],
       WBWorld.neutral => const [],
+    };
+
+String _quellenName(WBWorld w) => switch (w) {
+      WBWorld.materie => 'Originale der Quantenphysik',
+      WBWorld.energie => 'Schriften der Hermetik und Alchemie',
+      WBWorld.vorhang => 'Freigegebene Akten der CIA',
+      WBWorld.ursprung => 'Schriften der Philosophen und Mystiker',
+      WBWorld.neutral => 'Originalquellen',
     };
 
 String _worldKey(WBWorld w) => switch (w) {
@@ -62,30 +76,26 @@ class _LehreBibliothekScreenState extends State<LehreBibliothekScreen> {
     final lehren = lehrenDerWelt(_worldKey(widget.world));
     final werke = lehren.where((l) => l.textAsset != null).toList();
     final kurse = lehren.where((l) => l.textAsset == null).toList();
-    WBLinkRow row(Lehre l) {
+    Widget row(Lehre l) {
       final n = LehreProgress.doneIn(_done, l.id);
-      return WBLinkRow(
-        accent: accent,
-        link: WBTodayLink(
-          icon: n >= l.lessons.length
-              ? Icons.check_circle_outline_rounded
-              : l.textAsset != null
-                  ? Icons.menu_book_rounded
-                  : Icons.school_outlined,
-          label: l.title,
-          sub: n == 0
-              ? '${l.author} · ${l.lessons.length} Lektionen'
-              : '$n von ${l.lessons.length} Lektionen geschafft',
-          onTap: () async {
-            await Navigator.push<void>(
-              context,
-              MaterialPageRoute(
-                builder: (_) => LehreScreen(world: widget.world, lehre: l),
-              ),
-            );
-            _reload();
-          },
-        ),
+      return BildZeile(
+        bild: lehreBilder[l.id]?.datei,
+        oben: n == 0
+            ? ''
+            : n >= l.lessons.length
+                ? 'Geschafft'
+                : '$n von ${l.lessons.length} Lektionen geschafft',
+        titel: l.title,
+        unter: '${l.author} · ${l.lessons.length} Lektionen',
+        onTap: () async {
+          await Navigator.push<void>(
+            context,
+            MaterialPageRoute(
+              builder: (_) => LehreScreen(world: widget.world, lehre: l),
+            ),
+          );
+          _reload();
+        },
       );
     }
 
@@ -118,8 +128,8 @@ class _LehreBibliothekScreenState extends State<LehreBibliothekScreen> {
             accent: accent,
             link: WBTodayLink(
               icon: Icons.travel_explore_rounded,
-              label: 'Englische Quellen',
-              sub: 'Zusammenfassung auf Deutsch, Original beim Anbieter',
+              label: _quellenName(widget.world),
+              sub: 'Auf Deutsch erklärt, das Original ist oft englisch',
               onTap: () => Navigator.push<void>(
                 context,
                 MaterialPageRoute(
@@ -191,6 +201,8 @@ class _LehreScreenState extends State<LehreScreen> {
       world: widget.world,
       title: l.title,
       children: [
+        if (lehreBilder[l.id] case final bild?)
+          AktenBildKarte(widget.world, bild),
         Text(
           [l.author, if (l.year != null) l.year!].join(' · '),
           style: TextStyle(color: accent, fontSize: 14),
@@ -250,11 +262,15 @@ class _LehreScreenState extends State<LehreScreen> {
               onTap: () => _open(i),
             ),
           ),
+        VerweisListe(lehreWege[l.id] ?? const [], titel: 'Passt dazu'),
         if (l.source != null) ...[
           const SizedBox(height: 16),
-          Text('Quelle des Originaltexts: ${l.source}',
-              style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.5), fontSize: 12)),
+          if (l.sourceUrl case final url?)
+            QuelleLink('Originaltext', url, lizenz: l.source!)
+          else
+            Text('Quelle des Originaltexts: ${l.source}',
+                style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.5), fontSize: 12)),
         ],
       ],
     );
@@ -379,7 +395,7 @@ class _LektionScreenState extends State<LektionScreen> {
         ),
         part('Beispiel', Text(l.beispiel, style: text)),
         part(
-          'Belegte Beispiele',
+          'Beispiele mit Quelle',
           LehreBeispiele(
             key: ValueKey(l.title),
             world: widget.world,
@@ -389,6 +405,10 @@ class _LektionScreenState extends State<LektionScreen> {
         ),
         if (l.schutz != null)
           part('So schützt du dich', Text(l.schutz!, style: text)),
+        if (lektionWege['${widget.lehre.id}/${widget.index}'] case final w?) ...[
+          VerweisListe(w, titel: 'Mehr dazu'),
+          const SizedBox(height: 18),
+        ],
         part(
           'Deine Übung für heute',
           WBPanel(world: widget.world, child: Text(l.uebung, style: text)),

@@ -215,6 +215,19 @@ class _TopBar extends StatelessWidget {
                             },
                           ),
                         ],
+                        if (world != 'ursprung')
+                          _MoreOptionTile(
+                            icon: Icons.menu_book_rounded,
+                            title: 'Gemeinsam lesen',
+                            subtitle: 'Ein ganzes Buch aus dem Regal, alle '
+                                'sehen dieselbe Stelle',
+                            active: false,
+                            accent: accent,
+                            onTap: () {
+                              Navigator.pop(ctx);
+                              onTool('read');
+                            },
+                          ),
                         const _MoreSectionHeader('Teilen'),
                         // Einladen (Live-Call-Invite: Push + Link)
                         _MoreOptionTile(
@@ -420,7 +433,7 @@ class _TopBar extends StatelessWidget {
             'board',
             Icons.how_to_vote_outlined,
             'Recherche-Tafel und Abstimmung',
-            'Quellen mit Beleg-Stärke teilen, kurz abstimmen'
+            'Quellen teilen und kurz abstimmen'
           ),
         'vorhang' => (
             'check',

@@ -16,6 +16,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 
 import '../config/wb_design.dart';
+import '../data/materie_gespraech.dart';
 import '../services/cowatch_service.dart';
 import '../services/youtube_service.dart';
 import 'youtube_embed_origin.dart';
@@ -186,7 +187,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
                     Icon(Icons.play_circle_rounded, color: accent, size: 18),
                     const SizedBox(width: 8),
                     const Text(
-                      'Co-Watch',
+                      'Zusammen schauen',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 14,
@@ -203,7 +204,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
-                          'Host',
+                          'Du steuerst',
                           style: TextStyle(
                             color: accent,
                             fontSize: 12,
@@ -295,7 +296,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
-                              'Steuerung liegt beim Host',
+                              'Wer das Video gestartet hat, steuert es.',
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.7),
                                 fontSize: 14,
@@ -487,6 +488,35 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
     super.dispose();
   }
 
+  /// Films on the own channels of broadcasters, by subject.
+  Widget _dokus() => ListView(
+        shrinkWrap: true,
+        children: [
+          const Text('Dokus direkt von den Sendern',
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600)),
+          for (final (i, d) in freieDokus.indexed) ...[
+            if (i == 0 || freieDokus[i - 1].thema != d.thema)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Text(d.thema,
+                    style: TextStyle(color: _accent, fontSize: 14)),
+              ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(d.titel,
+                  style: const TextStyle(color: Colors.white, fontSize: 15)),
+              subtitle: Text(d.sender,
+                  style: const TextStyle(color: Colors.white70, fontSize: 14)),
+              trailing: Icon(Icons.play_arrow_rounded, color: _accent),
+              onTap: () => Navigator.pop(context, d.videoId),
+            ),
+          ],
+        ],
+      );
+
   @override
   Widget build(BuildContext context) {
     final isUrl = _looksLikeYoutubeUrlOrId(_ctrl.text);
@@ -513,7 +543,7 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                     const SizedBox(width: 10),
                     const Expanded(
                       child: Text(
-                        'Co-Watch starten',
+                        'Zusammen schauen',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 16,
@@ -533,7 +563,7 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'YouTube-Link einfügen ODER Thema eingeben (z.B. „WEF 2024"). Der Stream läuft weiter.',
+                  'Gib ein Thema ein oder füg einen YouTube-Link ein. Alle sehen dasselbe Video, das Gespräch läuft weiter.',
                   style: TextStyle(
                     color: WbDesign.textSecondary,
                     fontSize: 14,
@@ -545,13 +575,13 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                 // Eingabefeld
                 TextField(
                   controller: _ctrl,
-                  autofocus: true,
+                  autofocus: widget.world != 'materie',
                   style: const TextStyle(color: Colors.white),
                   textInputAction: TextInputAction.search,
                   onChanged: (_) => setState(() {}),
                   onSubmitted: (_) => _submit(),
                   decoration: InputDecoration(
-                    hintText: 'youtu.be/... oder „Mondlandung"',
+                    hintText: 'Zum Beispiel: Mondlandung',
                     hintStyle: TextStyle(color: WbDesign.textTertiary),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.07),
@@ -619,6 +649,11 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
 
                 const SizedBox(height: 16),
 
+                if (_results == null &&
+                    !_searching &&
+                    widget.world == 'materie')
+                  Flexible(child: _dokus()),
+
                 // Ergebnis-Liste
                 if (_searching)
                   Padding(
@@ -631,7 +666,7 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                               color: _accent, strokeWidth: 2),
                           const SizedBox(height: 10),
                           Text(
-                            'Suche YouTube…',
+                            'Ich suche auf YouTube …',
                             style: TextStyle(
                                 color: WbDesign.textTertiary, fontSize: 14),
                           ),
@@ -643,7 +678,7 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     child: WBEmptyText(
-                      'Keine Videos gefunden. YouTube API Key nötig oder anderes Thema versuchen.',
+                      'Dazu kam nichts zurück. Versuch ein anderes Wort oder füg einen Link ein.',
                       style:
                           TextStyle(color: WbDesign.textTertiary, fontSize: 14),
                     ),

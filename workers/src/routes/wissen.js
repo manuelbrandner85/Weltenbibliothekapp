@@ -226,7 +226,8 @@ const BELEG_SYSTEM = `Schaetze ein, wie gut eine Aussage belegt ist.
 "berichtet": von Zeugen oder einzelnen Quellen erzaehlt, nicht bewiesen.
 "umstritten": Fachleute widersprechen sich.
 "offen": ungeklaert.
-Begruende in einem kurzen sachlichen Satz auf Deutsch.
+"grund": zwei kurze sachliche Saetze auf Deutsch: wer es sagt und was dazu bekannt ist.
+In "grund" keines dieser Woerter: belegt, unbelegt, berichtet, umstritten, widerlegt, Geruecht, Mythos. Kein Urteil, der Leser entscheidet selbst.
 Format: {"stufe":"berichtet","grund":"..."}`;
 
 function nummerierteAbsaetze(text) {

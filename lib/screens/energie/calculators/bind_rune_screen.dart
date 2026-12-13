@@ -11,6 +11,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../data/runen_bilder.dart';
 import '../../../data/spirit_practice.dart';
 import '../../../utils/wb_toast.dart';
 import '../../../widgets/spirit_for_you.dart';
@@ -22,6 +23,8 @@ import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
+import '../../../widgets/welten/wissen_bausteine.dart';
+import '../../shared/akten/akten_screen.dart';
 
 class _BindRune {
   final String glyph;
@@ -170,7 +173,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
       userId: userId,
       username: username,
       tool: 'bind_rune',
-      summary: '🪬 Bind-Rune $glyphs · $names'
+      summary: '🪬 Binderune $glyphs · $names'
           '${intention.isEmpty ? '' : ' (Intention: $intention)'}',
       result: {
         'runes': runes.map((r) => r.name).toList(),
@@ -181,7 +184,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(saved != null
-          ? '🪬 Bind-Rune gespeichert'
+          ? '🪬 Binderune gespeichert'
           : 'Speichern fehlgeschlagen'),
       backgroundColor: _gold,
     ));
@@ -195,7 +198,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
       backgroundColor: _bg,
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
-        title: 'Bind-Rune',
+        title: 'Binderune',
         world: WBWorld.energie,
       ),
       body: Stack(
@@ -249,6 +252,24 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
                   ],
                   const SizedBox(height: 14),
                   _saveButton(),
+                  const SizedBox(height: 20),
+                  const Text(
+                    'Eine Binderune sind zwei oder mehr Runen, die sich einen '
+                    'Stab teilen. Früher sparte man damit oft einfach Platz '
+                    'beim Ritzen. Binderunen für einen Wunsch sind ein '
+                    'heutiger Brauch.',
+                    style: TextStyle(
+                        color: Colors.white70, fontSize: 14, height: 1.5),
+                  ),
+                  if (echteBinderunen.isNotEmpty) ...[
+                    const WissenTitel('Echte Binderunen'),
+                    for (final b in echteBinderunen)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 14),
+                        child:
+                            AktenBildKarte(WBWorld.energie, b),
+                      ),
+                  ],
                 ],
               ),
             ),
@@ -267,7 +288,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
                 'die Rune dazu auf einen Zettel und steck ihn ein.'
             .trim(),
         question: 'Woran merkst du in einer Woche, dass sich etwas bewegt hat?',
-        source: 'Bind-Rune',
+        source: 'Binderune',
       );
 
   Widget _weekPanel(Map<String, dynamic> week) {
@@ -324,7 +345,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
             question: over
                 ? 'Was hat sich in dieser Woche bewegt?'
                 : 'Was hast du heute für deinen Wunsch getan?',
-            source: 'Bind-Rune',
+            source: 'Binderune',
           ),
         ],
       ],
@@ -507,7 +528,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
       child: ElevatedButton.icon(
         onPressed: ok ? _save : null,
         icon: const Icon(Icons.save_alt_rounded),
-        label: const Text('Bind-Rune speichern'),
+        label: const Text('Binderune speichern'),
         style: ElevatedButton.styleFrom(
           backgroundColor: _gold,
           foregroundColor: Colors.black,

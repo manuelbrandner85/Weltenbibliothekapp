@@ -2,14 +2,13 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:weltenbibliothek/data/buecher/buch_katalog.dart';
-import 'package:weltenbibliothek/data/energie_extra_locations.dart';
+import 'package:weltenbibliothek/data/energie_kraftorte.dart';
 import 'package:weltenbibliothek/data/karten_bildnachweise.dart';
 import 'package:weltenbibliothek/data/lehre/lehre_katalog.dart';
 import 'package:weltenbibliothek/data/materie_locations.dart';
 import 'package:weltenbibliothek/data/unseen_world.dart';
 import 'package:weltenbibliothek/data/ursprung_research_sites.dart';
 import 'package:weltenbibliothek/data/vorhang_power_centers.dart';
-import 'package:weltenbibliothek/screens/energie/energie_karte_tab_pro.dart';
 import 'package:weltenbibliothek/screens/shared/lehre_screens.dart';
 import 'package:weltenbibliothek/screens/ursprung/planet/voelker_daten.dart';
 
@@ -44,8 +43,6 @@ void main() {
       'Materie $i ${o.name}': o.imageUrls,
     for (final (i, o) in allEnergieLocations.indexed)
       'Energie $i ${o.name}': o.imageUrls,
-    for (final (i, o) in extraEnergieLocations.indexed)
-      'Energie extra $i ${o.name}': o.imageUrls,
     for (final (i, o) in allVorhangCenters.indexed)
       'Vorhang $i ${o.name}': [if (o.imageUrl != null) o.imageUrl!],
     for (final (i, o) in allUrsprungSites.indexed)

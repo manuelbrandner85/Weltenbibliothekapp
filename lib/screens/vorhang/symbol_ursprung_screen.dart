@@ -13,7 +13,7 @@ const _gold = Color(0xFFEBBE3A);
 /// Symbols to start with; the search takes any other.
 const symbolVorschlaege = [
   'Pentagramm',
-  'Swastika',
+  'Triskele',
   'Auge der Vorsehung',
   'Ankh',
   'Ouroboros',
@@ -163,7 +163,7 @@ class _SymbolUrsprungScreenState extends State<SymbolUrsprungScreen> {
             style: TextStyle(color: Colors.white60, fontSize: 15))
       else ...[
         Text(
-          'Ältester Beleg: ${r.linie.first.label}',
+          'Älteste Spur: ${r.linie.first.label}',
           style: const TextStyle(
               color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600),
         ),
@@ -174,7 +174,6 @@ class _SymbolUrsprungScreenState extends State<SymbolUrsprungScreen> {
             text: r.linie[i].text,
             quelle: r.linie[i].quelle,
             url: r.linie[i].url,
-            beleg: r.linie[i].beleg,
             last: i == r.linie.length - 1,
           ),
       ],

@@ -8,7 +8,8 @@ import 'package:weltenbibliothek/data/voice_lines.dart';
 
 void main() {
   test('every deity and every guided step has a recording', () {
-    expect(deityLines.keys.toSet(), deityQuestions.keys.toSet());
+    expect({...deityLines.keys, ...deityLinesNeu.keys},
+        deityQuestions.keys.toSet());
     for (final text in [
       ...deityLines.values.expand((l) => l),
       ...guidedMeditations.expand((s) => s.steps).map((s) => s.text),

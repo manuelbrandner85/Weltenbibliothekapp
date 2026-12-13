@@ -1,6 +1,5 @@
-// Document-Archive (R5): drei Tabs - ARCHIV (Volltextsuche ueber
-// research_documents), NEU LADEN (PDF via file_picker + syncfusion
-// Text-Extraktion + Google-Translator), QUELLEN (kuratierte PDF-Quellen).
+// Archives and sources: links to the great archives, the documents collected
+// in the app with full text search, and a form to add a PDF.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
@@ -19,6 +18,7 @@ import '../../services/supabase_service.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../utils/wb_error_text.dart';
 import '../../widgets/wb_empty_text.dart';
+import 'additional_sources_screen.dart';
 
 const _accent = Color(0xFF1970FF);
 const _bg = Color(0xFF0A0A0A);
@@ -54,7 +54,7 @@ class _DocumentArchiveScreenState extends State<DocumentArchiveScreen>
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(),
         backgroundColor: _surface,
-        title: const Text('Dokumenten-Archiv',
+        title: const Text('Archive und Quellen',
             style: TextStyle(
                 color: Colors.white,
                 fontSize: 16,
@@ -69,18 +69,18 @@ class _DocumentArchiveScreenState extends State<DocumentArchiveScreen>
           labelStyle: const TextStyle(
               fontSize: 14, fontWeight: FontWeight.bold, letterSpacing: 0),
           tabs: const [
-            Tab(text: 'Archiv'),
-            Tab(text: 'Neu laden'),
-            Tab(text: 'Quellen'),
+            Tab(text: 'Archive'),
+            Tab(text: 'Dokumente'),
+            Tab(text: 'Hinzufügen'),
           ],
         ),
       ),
       body: TabBarView(
         controller: _tab,
         children: const [
+          AdditionalSourcesScreen(),
           _ArchiveTab(),
           _UploadTab(),
-          _SourcesTab(),
         ],
       ),
     );
@@ -160,7 +160,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
             onChanged: _onSearch,
             style: const TextStyle(color: Colors.white, fontSize: 14),
             decoration: InputDecoration(
-              hintText: 'Volltextsuche über Dokumente ...',
+              hintText: 'Wort in den Dokumenten suchen',
               hintStyle: TextStyle(
                   color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
               prefixIcon:
@@ -188,7 +188,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
                       child: Padding(
                         padding: const EdgeInsets.all(24),
                         child: WBEmptyText(
-                          'Noch keine Dokumente.\nLade ein PDF im Tab NEU LADEN.',
+                          'Noch keine Dokumente.\nUnter „Hinzufügen“ kannst du ein PDF laden.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.5),
@@ -383,7 +383,7 @@ class _DocDetailSheetState extends State<_DocDetailSheet> {
             ),
           const SizedBox(height: 12),
           SelectableText(
-            text.isEmpty ? 'Kein Text extrahiert.' : text,
+            text.isEmpty ? 'Zu diesem Dokument gibt es noch keinen Text.' : text,
             style: const TextStyle(
                 color: Colors.white70, fontSize: 14, height: 1.5),
           ),
@@ -460,7 +460,7 @@ class _UploadTabState extends State<_UploadTab> {
     final url = _urlCtrl.text.trim();
     if (url.isEmpty) return;
     setState(() {
-      _status = 'PDF wird geladen ...';
+      _status = 'PDF wird geladen …';
       _processing = true;
     });
     try {
@@ -468,7 +468,7 @@ class _UploadTabState extends State<_UploadTab> {
       if (res.statusCode != 200) {
         setState(() {
           _processing = false;
-          _status = 'HTTP ${res.statusCode}';
+          _status = 'Die Datei ließ sich nicht laden. Stimmt der Link?';
         });
         return;
       }
@@ -493,7 +493,7 @@ class _UploadTabState extends State<_UploadTab> {
     if (bytes == null) return;
     setState(() {
       _processing = true;
-      _status = 'Text wird extrahiert ...';
+      _status = 'Der Text wird ausgelesen …';
     });
     try {
       final doc = PdfDocument(inputBytes: bytes);
@@ -681,7 +681,7 @@ class _UploadTabState extends State<_UploadTab> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('EXTRAHIERTER TEXT (Vorschau)',
+                const Text('Ausgelesener Text (Anfang)',
                     style: TextStyle(
                         color: const Color(0xFF1970FF),
                         fontSize: 14,
@@ -783,104 +783,6 @@ class _UploadTabState extends State<_UploadTab> {
           borderSide: const BorderSide(color: _accent),
         ),
       ),
-    );
-  }
-}
-
-// ─── QUELLEN-TAB ─────────────────────────────────────────────────────────────
-
-class _PdfSource {
-  final String title;
-  final String description;
-  final String url;
-  final IconData icon;
-  const _PdfSource(
-      {required this.title,
-      required this.description,
-      required this.url,
-      required this.icon});
-}
-
-class _SourcesTab extends StatelessWidget {
-  const _SourcesTab();
-
-  static const _sources = <_PdfSource>[
-    _PdfSource(
-        title: 'CIA FOIA Reading Room',
-        description: 'Declassified CIA-Dokumente als PDF',
-        url: 'https://www.cia.gov/readingroom/',
-        icon: Icons.folder_open),
-    _PdfSource(
-        title: 'FBI Vault',
-        description: 'FBI FOIA Documents',
-        url: 'https://vault.fbi.gov',
-        icon: Icons.account_balance),
-    _PdfSource(
-        title: 'National Security Archive',
-        description: 'Declassified US Government Records',
-        url: 'https://nsarchive.gwu.edu',
-        icon: Icons.security),
-    _PdfSource(
-        title: 'Internet Archive Books',
-        description: 'Historische Dokumente und Bücher',
-        url: 'https://archive.org/details/texts',
-        icon: Icons.library_books),
-    _PdfSource(
-        title: 'WikiLeaks Document Search',
-        description: 'Geleakte Dokumente',
-        url: 'https://search.wikileaks.org',
-        icon: Icons.shield_outlined),
-    _PdfSource(
-        title: 'Government Attic',
-        description: 'Originale FOIA-Antworten',
-        url: 'https://www.governmentattic.org',
-        icon: Icons.inventory_2_outlined),
-    _PdfSource(
-        title: 'Black Vault Document Archive',
-        description: 'FOIA & UFO/UAP-Dokumente',
-        url: 'https://documents.theblackvault.com',
-        icon: Icons.lock_open),
-    _PdfSource(
-        title: 'UK National Archives',
-        description: 'Britische Staatsarchive',
-        url: 'https://discovery.nationalarchives.gov.uk',
-        icon: Icons.flag_outlined),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView.separated(
-      padding: const EdgeInsets.all(16),
-      itemCount: _sources.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 10),
-      itemBuilder: (_, i) {
-        final s = _sources[i];
-        return Container(
-          decoration: WBBoxDecoration(
-            color: _surface,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: _accent.withValues(alpha: 0.3)),
-          ),
-          child: ListTile(
-            leading: Icon(s.icon, color: const Color(0xFF1970FF)),
-            title: Text(s.title,
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold)),
-            subtitle: Text(s.description,
-                style: const TextStyle(color: Colors.white60, fontSize: 14)),
-            trailing: const Icon(Icons.open_in_new,
-                color: Color(0xFF1970FF), size: 16),
-            onTap: () async {
-              final uri = Uri.parse(s.url);
-              if (await canLaunchUrl(uri)) {
-                await launchUrl(uri, mode: LaunchMode.externalApplication);
-              }
-            },
-          ),
-        );
-      },
     );
   }
 }

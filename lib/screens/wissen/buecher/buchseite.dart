@@ -12,6 +12,9 @@ import '../../../services/buecher_service.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_kit.dart';
+import '../../../data/lehre/lehre_wege.dart';
+import '../../../widgets/welten/wissen_bausteine.dart';
+import '../../shared/erklaert/verweis_zeile.dart';
 import 'einband.dart';
 import 'leser.dart';
 import 'regal.dart';
@@ -173,6 +176,16 @@ class _BuchAnsichtState extends State<BuchAnsicht> {
                     ),
                     const SizedBox(height: 22),
                     Text(_buch.einordnung, style: text),
+                    if (_buch.id == 'soldan_hexen_2')
+                      const QuelleLink(
+                        'Band 1 im Original',
+                        'https://archive.org/details/soldansgeschich03soldgoog',
+                        lizenz: 'Scan der Ausgabe von 1880, gemeinfrei',
+                      ),
+                    VerweisListe(
+                      lehrenZumBuch(_buch.id),
+                      titel: 'Die Lehre dazu in kurzen Lektionen',
+                    ),
                     const SizedBox(height: 22),
                     Text('Lesezeit ${_buch.lesezeit}', style: klein),
                     const Text(

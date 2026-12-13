@@ -9,6 +9,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import '../../data/erklaert/archiv_beispiel.dart';
+import '../shared/akten/akten_screen.dart';
+
 class _Source {
   final String title;
   final String description;
@@ -29,105 +32,163 @@ const _bg = Color(0xFF0A0A0A);
 const _surface = Color(0xFF0D0B0A);
 
 const _sources = <_Source>[
-  // Whistleblowing & Investigations
+  // Germany
+  _Source(
+    title: 'Bundesarchiv',
+    description: 'Akten von Kaiserreich, NS-Zeit, DDR und Bundesrepublik',
+    url: 'https://invenio.bundesarchiv.de/',
+    icon: Icons.account_balance,
+    category: 'Deutschland',
+  ),
+  _Source(
+    title: 'Stasi-Unterlagen-Archiv',
+    description: 'Akten der Stasi, auch Antrag auf die eigene Akte',
+    url: 'https://www.stasi-unterlagen-archiv.de/',
+    icon: Icons.folder_open,
+    category: 'Deutschland',
+  ),
+  _Source(
+    title: 'FragDenStaat',
+    description: 'Behörden kostenlos nach Dokumenten fragen',
+    url: 'https://fragdenstaat.de/',
+    icon: Icons.article,
+    category: 'Deutschland',
+  ),
+  _Source(
+    title: 'Politisches Archiv',
+    description: 'Verträge und Akten des Auswärtigen Amts',
+    url: 'https://politisches-archiv.diplo.de/',
+    icon: Icons.public,
+    category: 'Deutschland',
+  ),
+  _Source(
+    title: 'Protokolle des RKI-Krisenstabs',
+    description: 'Die Sitzungen der Corona-Zeit, 2024 veröffentlicht',
+    url: 'https://www.rki.de/DE/Themen/Infektionskrankheiten/Infektionskrankheiten-A-Z/C/COVID-19-Pandemie/COVID-19-Krisenstabsprotokolle.html',
+    icon: Icons.biotech,
+    category: 'Deutschland',
+  ),
+  _Source(
+    title: 'Bundestag, Dokumente',
+    description: 'Gesetze, Anfragen und Protokolle',
+    url: 'https://dip.bundestag.de',
+    icon: Icons.gavel,
+    category: 'Deutschland',
+  ),
+  _Source(
+    title: 'Archivportal-D',
+    description: 'Sucht in vielen deutschen Archiven zugleich',
+    url: 'https://www.archivportal-d.de/',
+    icon: Icons.search,
+    category: 'Deutschland',
+  ),
+  _Source(
+    title: 'Deutsche Digitale Bibliothek',
+    description: 'Bücher, Bilder und alte Zeitungen',
+    url: 'https://www.deutsche-digitale-bibliothek.de/',
+    icon: Icons.library_books,
+    category: 'Deutschland',
+  ),
+
+  // Leaks and investigations
+  _Source(
+    title: 'WikiLeaks, Suche',
+    description: 'Durchsucht alle veröffentlichten Dokumente',
+    url: 'https://search.wikileaks.org',
+    icon: Icons.search,
+    category: 'Enthüllungen',
+  ),
   _Source(
     title: 'WikiLeaks',
-    description: 'Whistleblowing-Plattform mit geheimen Dokumenten',
+    description: 'Veröffentlicht geheime Dokumente',
     url: 'https://wikileaks.org',
     icon: Icons.shield_outlined,
-    category: 'Whistleblowing',
+    category: 'Enthüllungen',
   ),
   _Source(
     title: 'ProPublica',
-    description: 'Investigativer Journalismus',
+    description: 'Gemeinnützige Redaktion in den USA',
     url: 'https://www.propublica.org',
     icon: Icons.article,
-    category: 'Whistleblowing',
+    category: 'Enthüllungen',
   ),
   _Source(
     title: 'ICIJ (Panama Papers)',
-    description: 'International Consortium of Investigative Journalists',
+    description: 'Netz von Reportern, mit Suche in den Offshore-Daten',
     url: 'https://www.icij.org',
     icon: Icons.public,
-    category: 'Whistleblowing',
+    category: 'Enthüllungen',
   ),
   _Source(
     title: 'The Black Vault',
-    description: 'FOIA Dokumente & Government Secrets',
+    description: 'Freigegebene US-Akten, viele zu Ufos',
     url: 'https://www.theblackvault.com',
     icon: Icons.lock_open,
-    category: 'Whistleblowing',
+    category: 'Enthüllungen',
   ),
 
   // Government Archives - US
   _Source(
-    title: 'CIA FOIA Reading Room',
-    description: 'Freigegebene CIA-Dokumente',
+    title: 'Lesesaal der CIA',
+    description: 'Freigegebene Dokumente der CIA',
     url: 'https://www.cia.gov/readingroom/',
     icon: Icons.folder_open,
-    category: 'US Government',
+    category: 'USA',
   ),
   _Source(
-    title: 'FBI Vault',
-    description: 'FBI Freedom of Information Act Dokumente',
+    title: 'Lesesaal des FBI',
+    description: 'Freigegebene Akten des FBI',
     url: 'https://vault.fbi.gov',
     icon: Icons.account_balance,
-    category: 'US Government',
+    category: 'USA',
   ),
   _Source(
     title: 'National Security Archive',
-    description: 'Declassified US Government Documents',
+    description: 'Freigegebene US-Dokumente mit Erklärung',
     url: 'https://nsarchive.gwu.edu',
     icon: Icons.security,
-    category: 'US Government',
+    category: 'USA',
   ),
   _Source(
     title: 'CourtListener',
-    description: 'US Gerichtsentscheidungen, Dockets, RECAP',
+    description: 'Urteile und Prozessakten aus den USA',
     url: 'https://www.courtlistener.com',
     icon: Icons.gavel,
-    category: 'US Government',
+    category: 'USA',
   ),
   _Source(
     title: 'PACER',
-    description: 'Public Access to US Court Electronic Records',
+    description: 'Amtliches Portal der US-Gerichte, teils mit Gebühr',
     url: 'https://pacer.uscourts.gov',
     icon: Icons.balance,
-    category: 'US Government',
+    category: 'USA',
   ),
   _Source(
     title: 'Government Attic',
-    description: 'FOIA-Antworten - Original-Dokumente Archiv',
+    description: 'Antworten von US-Behörden im Original',
     url: 'https://www.governmentattic.org',
     icon: Icons.inventory_2_outlined,
-    category: 'US Government',
+    category: 'USA',
   ),
 
   // Government Archives - International
   _Source(
-    title: 'UK National Archives',
-    description: 'Britisches Staatsarchiv - declassified records',
-    url: 'https://www.nationalarchives.gov.uk',
+    title: 'Britisches Nationalarchiv',
+    description: 'Staatsakten aus fast tausend Jahren',
+    url: 'https://discovery.nationalarchives.gov.uk',
     icon: Icons.account_balance_outlined,
     category: 'International',
   ),
   _Source(
-    title: 'EU Parliament',
-    description: 'Europäisches Parlament - Dokumente & Anfragen',
+    title: 'Europäisches Parlament',
+    description: 'Dokumente und Anfragen',
     url: 'https://www.europarl.europa.eu',
     icon: Icons.flag,
     category: 'International',
   ),
   _Source(
-    title: 'Bundestag - Dokumente',
-    description: 'Drucksachen, Anfragen, Protokolle',
-    url: 'https://dip.bundestag.de',
-    icon: Icons.account_balance,
-    category: 'International',
-  ),
-  _Source(
-    title: 'Council of Europe',
-    description: 'Europarat - Verträge, Resolutionen',
+    title: 'Europarat',
+    description: 'Verträge und Beschlüsse',
     url: 'https://www.coe.int',
     icon: Icons.gavel_outlined,
     category: 'International',
@@ -143,7 +204,7 @@ const _sources = <_Source>[
   ),
   _Source(
     title: 'arXiv',
-    description: 'Preprint-Server für Physik, Math, CS',
+    description: 'Neue Arbeiten aus Physik, Mathematik und Informatik',
     url: 'https://arxiv.org',
     icon: Icons.science,
     category: 'Bibliotheken',
@@ -157,14 +218,14 @@ const _sources = <_Source>[
   ),
   _Source(
     title: 'OpenLibrary',
-    description: '20 Mio. Bücher frei zugänglich (Open Library)',
+    description: 'Verzeichnis und Ausleihe von Millionen Büchern',
     url: 'https://openlibrary.org',
     icon: Icons.menu_book,
     category: 'Bibliotheken',
   ),
   _Source(
     title: 'BASE',
-    description: 'Bielefelder Akademische Suchmaschine - 300M Dokumente',
+    description: 'Wissenschaftliche Suchmaschine der Universität Bielefeld',
     url: 'https://www.base-search.net',
     icon: Icons.school,
     category: 'Bibliotheken',
@@ -173,35 +234,35 @@ const _sources = <_Source>[
   // Science & Research
   _Source(
     title: 'Semantic Scholar',
-    description: 'KI-gestützte Suche in 200M wissenschaftlichen Papers',
+    description: 'Sucht in über 200 Millionen Studien',
     url: 'https://www.semanticscholar.org',
     icon: Icons.psychology,
     category: 'Wissenschaft',
   ),
   _Source(
     title: 'CORE.ac.uk',
-    description: 'Größte Sammlung von Open-Access-Forschungsergebnissen',
+    description: 'Frei lesbare Forschung aus aller Welt',
     url: 'https://core.ac.uk',
     icon: Icons.hub,
     category: 'Wissenschaft',
   ),
   _Source(
     title: 'OpenAlex',
-    description: '250M wissenschaftliche Werke, vollständig Open Access',
+    description: 'Offenes Verzeichnis von über 250 Millionen Arbeiten',
     url: 'https://openalex.org',
     icon: Icons.auto_stories,
     category: 'Wissenschaft',
   ),
   _Source(
     title: 'PubChem',
-    description: 'Chemische Substanzen, biologische Aktivitäten (NIH)',
+    description: 'Chemische Stoffe und ihre Wirkung',
     url: 'https://pubchem.ncbi.nlm.nih.gov',
     icon: Icons.biotech,
     category: 'Wissenschaft',
   ),
   _Source(
-    title: 'NASA Technical Reports',
-    description: 'Technische Berichte und Forschungsdaten der NASA',
+    title: 'NASA, Berichte',
+    description: 'Technische Berichte der NASA',
     url: 'https://ntrs.nasa.gov',
     icon: Icons.rocket_launch,
     category: 'Wissenschaft',
@@ -224,21 +285,21 @@ const _sources = <_Source>[
   ),
   _Source(
     title: 'Snopes',
-    description: 'Fact-Checking-Plattform für Gerüchte und Mythen',
+    description: 'Prüft seit 1994 Geschichten aus dem Netz',
     url: 'https://www.snopes.com',
     icon: Icons.search_off,
     category: 'Faktencheck',
   ),
   _Source(
     title: 'PolitiFact',
-    description: 'Unabhängiger US-Faktencheck für politische Aussagen',
+    description: 'Prüft Aussagen von US-Politikern',
     url: 'https://www.politifact.com',
     icon: Icons.how_to_vote,
     category: 'Faktencheck',
   ),
   _Source(
     title: 'Full Fact (UK)',
-    description: 'Britische gemeinnützige Faktencheck-Organisation',
+    description: 'Gemeinnützige Prüfer aus Großbritannien',
     url: 'https://fullfact.org',
     icon: Icons.check_circle_outline,
     category: 'Faktencheck',
@@ -247,7 +308,7 @@ const _sources = <_Source>[
   // Open Data
   _Source(
     title: 'Eurostat',
-    description: 'Statistisches Amt der EU - offizielle EU-Daten',
+    description: 'Amtliche Zahlen der EU',
     url: 'https://ec.europa.eu/eurostat',
     icon: Icons.bar_chart,
     category: 'Offene Daten',
@@ -260,15 +321,15 @@ const _sources = <_Source>[
     category: 'Offene Daten',
   ),
   _Source(
-    title: 'World Bank Open Data',
-    description: 'Entwicklungsdaten und Wirtschaftsindikatoren weltweit',
+    title: 'Weltbank, offene Daten',
+    description: 'Zahlen zu Wirtschaft und Armut weltweit',
     url: 'https://data.worldbank.org',
     icon: Icons.public,
     category: 'Offene Daten',
   ),
   _Source(
     title: 'Our World in Data',
-    description: 'Visualisierungen globaler Entwicklungen und Fakten',
+    description: 'Große Entwicklungen in Kurven erklärt, auf Englisch',
     url: 'https://ourworldindata.org',
     icon: Icons.insights,
     category: 'Offene Daten',
@@ -284,31 +345,31 @@ const _sources = <_Source>[
   // Investigative Media
   _Source(
     title: 'Bellingcat',
-    description: 'Open-Source-Intelligence und investigative Recherche',
+    description: 'Recherchiert mit Fotos, Karten und offenen Daten',
     url: 'https://www.bellingcat.com',
     icon: Icons.search,
-    category: 'Investigativ',
+    category: 'Redaktionen',
   ),
   _Source(
     title: 'The Intercept',
-    description: 'Investigativer Journalismus zu Macht und Überwachung',
+    description: 'Berichte über Macht und Überwachung',
     url: 'https://theintercept.com',
     icon: Icons.newspaper,
-    category: 'Investigativ',
+    category: 'Redaktionen',
   ),
   _Source(
     title: 'Forbidden Stories',
-    description: 'Internationales Netzwerk für gefährdete Journalisten',
+    description: 'Führt Recherchen bedrohter Journalisten weiter',
     url: 'https://forbiddenstories.org',
     icon: Icons.crisis_alert,
-    category: 'Investigativ',
+    category: 'Redaktionen',
   ),
   _Source(
-    title: 'Organized Crime & Corruption (OCCRP)',
-    description: 'Investigative Berichte zu Korruption und Kriminalität',
+    title: 'OCCRP',
+    description: 'Recherchen zu Korruption und Verbrechen',
     url: 'https://www.occrp.org',
     icon: Icons.visibility,
-    category: 'Investigativ',
+    category: 'Redaktionen',
   ),
 ];
 
@@ -406,7 +467,7 @@ class _AdditionalSourcesScreenState extends State<AdditionalSourcesScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(24),
                       child: Text(
-                        'Keine Quellen.',
+                        'Dazu ist nichts dabei.',
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.5),
                           fontSize: 14,
@@ -416,14 +477,18 @@ class _AdditionalSourcesScreenState extends State<AdditionalSourcesScreen> {
                   )
                 : ListView.separated(
                     padding: const EdgeInsets.all(16),
-                    itemCount: filtered.length,
+                    itemCount: filtered.length + 1,
                     separatorBuilder: (_, __) => const SizedBox(height: 12),
-                    itemBuilder: (_, i) => _SourceCard(
-                      source: filtered[i],
-                      bookmarked: _bookmarks.contains(filtered[i].url),
-                      onTap: () => _openSource(filtered[i]),
-                      onBookmark: () => _toggleBookmark(filtered[i].url),
-                    ),
+                    itemBuilder: (_, i) {
+                      if (i == 0) return const _Beispiel();
+                      final s = filtered[i - 1];
+                      return _SourceCard(
+                        source: s,
+                        bookmarked: _bookmarks.contains(s.url),
+                        onTap: () => _openSource(s),
+                        onBookmark: () => _toggleBookmark(s.url),
+                      );
+                    },
                   ),
           ),
         ],
@@ -438,7 +503,7 @@ class _AdditionalSourcesScreenState extends State<AdditionalSourcesScreen> {
         onChanged: (v) => setState(() => _search = v),
         style: const TextStyle(color: Colors.white, fontSize: 14),
         decoration: InputDecoration(
-          hintText: 'Quellen durchsuchen ...',
+          hintText: 'Archiv oder Quelle suchen',
           hintStyle: TextStyle(
             color: Colors.white.withValues(alpha: 0.4),
             fontSize: 14,
@@ -518,6 +583,25 @@ class _AdditionalSourcesScreenState extends State<AdditionalSourcesScreen> {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }
+}
+
+/// What can lie in such an archive: one famous page as an example.
+class _Beispiel extends StatelessWidget {
+  const _Beispiel();
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const AktenBildKarte(WBWorld.materie, archivBeispiel),
+          const SizedBox(height: 8),
+          const Text(
+            'Hier liegen Originale, die jeder ansehen darf. Seiten in fremden '
+            'Sprachen kannst du oben rechts übersetzen lassen.',
+            style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.4),
+          ),
+        ],
+      );
 }
 
 class _SourceCard extends StatelessWidget {
@@ -609,6 +693,7 @@ class _SourceCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 IconButton(
+                  tooltip: bookmarked ? 'Gemerkt' : 'Merken',
                   icon: Icon(
                     bookmarked ? Icons.bookmark : Icons.bookmark_border,
                     color: bookmarked ? _accent : Colors.white54,

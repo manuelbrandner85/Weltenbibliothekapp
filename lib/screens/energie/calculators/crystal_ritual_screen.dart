@@ -16,7 +16,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/spirit_for_you.dart';
-import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/crystal_widgets.dart';
 
 class CrystalRitualScreen extends StatefulWidget {
   final CrystalEntry crystal;
@@ -103,9 +103,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
         subtitle: 'Was du beachten musst',
         body: c.careNote.isNotEmpty
             ? c.careNote
-            : 'Sanft mit trockenem Tuch reinigen. Regelmäßig (alle '
-                '2 Wochen) energetisch reinigen. Bei Beschädigung neu '
-                'aufladen.',
+            : 'Sanft mit einem trockenen Tuch abwischen.',
         accent: c.careNote.isNotEmpty
             ? Colors.orangeAccent
             : const Color(0xFF8D6E63),
@@ -161,6 +159,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
                           const SizedBox(height: 14),
                           _forYou(c),
                         ],
+                        CrystalFacts(c),
                       ],
                     ),
                   ),
@@ -200,7 +199,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
         border: Border.all(color: c.displayColor.withValues(alpha: 0.5)),
       ),
       child: Row(children: [
-        WBEmojiIcon(c.emoji, size: 44, art: c.art),
+        CrystalPicture(c, size: 72),
         const SizedBox(width: 12),
         Expanded(
           child: Column(

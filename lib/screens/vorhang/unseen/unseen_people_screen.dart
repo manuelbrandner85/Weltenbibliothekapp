@@ -503,12 +503,13 @@ class _AskArchiveScreenState extends State<AskArchiveScreen> {
     final answer = await FreeApiService.instance.fetchWorkersAI(
       question: 'Frage: $question\n\nEinträge:\n${[
         for (final e in found)
-          '${e.title} (${e.sub}; ${proofText[e.proof]}): ${e.told} '
+          '${e.title} (${e.sub}): ${e.told} '
               '${e.pro ?? ''} ${e.known}',
       ].join('\n')}',
       systemPrompt: 'Beantworte die Frage in höchstens vier einfachen '
-          'deutschen Sätzen und nur mit den Einträgen. Erfinde nichts. Sag '
-          'dazu, ob etwas belegt, nur berichtet, offen oder widerlegt ist. '
+          'deutschen Sätzen und nur mit den Einträgen. Erfinde nichts. '
+          'Sag, wer etwas erzählt und was man dazu weiß, aber fälle kein '
+          'Urteil und schreib nicht „belegt“ oder „widerlegt“. '
           'Passen die Einträge nicht zur Frage, antworte: Dazu steht nichts '
           'im Archiv.',
       maxTokens: 300,

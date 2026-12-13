@@ -38,6 +38,8 @@ KartenBildnachweis? kartenBildnachweis(String url) =>
 const kartenBildnachweise = <String, KartenBildnachweis>{
   '"Pyramids_of_Ghizeh."_1893.jpg':
       KartenBildnachweis('Junghaendel, R. M', 'keine bekannten Beschränkungen'),
+  '1211_Avenue_of_the_Americas.jpg':
+      KartenBildnachweis('Coolcaesar at English Wikipedia', 'CC BY-SA 3.0'),
   '1860s_photo_of_the_Amritsar_Golden_Temple_with_the_British_style_Gothic_Clock_Tower.jpg':
       KartenBildnachweis('unbekannt', 'gemeinfrei'),
   '1907_Cremation_of_Care.jpg':
@@ -58,16 +60,21 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
   'Aconcagua_(aerial).jpg':
       KartenBildnachweis('Original photo: Beatriz Moisset', 'CC BY-SA 3.0'),
   'Adyar_TG.jpg': KartenBildnachweis('unbekannt', 'gemeinfrei'),
+  'Aerial_image_of_the_Karlsruhe_Schlossgarten_(view_from_the_south).jpg':
+      KartenBildnachweis('Carsten Steger', 'CC BY-SA 4.0'),
   'Aerial_view_of_CIA_headquarters,_Langley,_Virginia_14760v.jpg':
       KartenBildnachweis('Carol M. Highsmith', 'gemeinfrei'),
   'Aerial_view_of_Pripyat.jpg':
       KartenBildnachweis('Omar David Sandoval Sida', 'CC BY-SA 4.0'),
   'Aerial_view_of_the_Philadelphia_Naval_Shipyard_Reserve_Basin_on_19_May_1955_(80-G-668655).jpg':
       KartenBildnachweis('unbekannt', 'gemeinfrei'),
+  'Afgevaardigden_op_het_Congres_van_Wenen,_1814-1815_Der_Wiener_Congress_1815._Sitzung_der_Bevollmächtigten_der_acht_an_dem_Tractate_von_Paris_betheiligten_Mächte_(titel_op_object),_RP-P-OB-87.274_(cropped).jpg':
+      KartenBildnachweis('Rijksmuseum', 'CC0 (gemeinfrei)'),
   'Ahilya_Ghat_by_the_Ganges,_Varanasi.jpg':
       KartenBildnachweis('Ken Wieland', 'CC BY-SA 2.0'),
   'Ahu-Akivi-1.JPG': KartenBildnachweis('Ian Sewell', 'CC BY-SA 3.0'),
   'AhuTongariki.JPG': KartenBildnachweis('Ian Sewell', 'CC BY 2.5'),
+  'Ai-Petri_-_view2.jpg': KartenBildnachweis('Tiia Monto', 'CC BY-SA 3.0'),
   'AinuSan.jpg': KartenBildnachweis('Torbenbrinker', 'CC BY-SA 3.0'),
   'Al_Deir_Petra.JPG': KartenBildnachweis('Azurfrog', 'CC BY-SA 3.0'),
   'Al_khazneh.jpg': KartenBildnachweis('Susanahajer', 'CC BY-SA 3.0'),
@@ -123,16 +130,24 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
   'Austin_Texas_skyline,_December_2023_-_Day.jpg':
       KartenBildnachweis('Steve', 'CC BY-SA 2.0'),
   'Avebury_aerial.jpg': KartenBildnachweis('Detmar Owen', 'CC BY-SA 4.0'),
+  'BBC_Broadcasting_House_(geograph_4148807).jpg':
+      KartenBildnachweis('Paul Gillett', 'CC BY-SA 2.0'),
+  'BIZ-Turm_in_Basel_(2023).jpg':
+      KartenBildnachweis('JoachimKohler-HB', 'CC BY-SA 4.0'),
   'BRP_Lumbini_Ashoka_pillar.jpg':
       KartenBildnachweis('Bibek Raj Pandeya', 'CC BY-SA 4.0'),
   'BRP_Lumbini_Mayadevi_temple.jpg':
       KartenBildnachweis('Bibek Raj Pandeya', 'CC BY-SA 4.0'),
+  'Bad_aibling_station_3.jpg':
+      KartenBildnachweis('Dr. Johannes W. Dietrich', 'gemeinfrei'),
   'Banco_de_Inglaterra,_Londres,_Inglaterra,_2014-08-11,_DD_141.JPG':
       KartenBildnachweis('Diego Delso', 'CC BY-SA 4.0'),
   'Bank_for_International_Settlements_in_the_late_afternoon.jpg':
       KartenBildnachweis('Michal Pleskowicz', 'CC BY-SA 4.0'),
   'Bank_junction_-_2020-09-20_(2).jpg':
       KartenBildnachweis('The wub', 'CC BY-SA 4.0'),
+  'Basel_-_Bank_für_internationalen_Zahlungsausgleich2.jpg':
+      KartenBildnachweis('Taxiarchos228', 'Freie Kunst'),
   'Bauwboschkraal_Stone_Ruins_30-April_2023.jpg':
       KartenBildnachweis('Sháron Viljoen', 'CC BY-SA 4.0'),
   'Bayon,_Angkor_Thom,_Camboya,_2013-08-17,_DD_37.JPG':
@@ -141,6 +156,10 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
       KartenBildnachweis('EmDee', 'CC BY-SA 4.0'),
   'Bell_rock_sedona_arizona.jpg':
       KartenBildnachweis('Tomas Castelazo', 'CC BY-SA 3.0'),
+  'Berlin,_Kreuzberg,_Rudi-Dutschke-Strasse,_Axel-Springer-Hochhaus.jpg':
+      KartenBildnachweis('Jörg Zägel', 'CC BY-SA 3.0'),
+  'Berlin,_Mitte,_Am_Kupfergraben,_Magnushaus_02.jpg':
+      KartenBildnachweis('Jörg Zägel', 'CC BY-SA 3.0'),
   'Berlin_-_Checkpoint_Charlie_1963.jpg':
       KartenBildnachweis('Roger Wollstadt', 'CC BY-SA 2.0'),
   'Berlin_1989,_Fall_der_Mauer,_Chute_du_mur_18.jpg':
@@ -149,6 +168,10 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
       KartenBildnachweis('abbé P. Bernadou', 'gemeinfrei'),
   'Bernhard_of_Lippe-Biesterfeld_1976.jpg':
       KartenBildnachweis('Rob Mieremet for Anefo', 'CC BY-SA 3.0 nl'),
+  'Bertelsmann_Corporate_Center_Gütersloh_2011.jpg': KartenBildnachweis(
+    'Bertelsmann Unternehmenskommunikation',
+    'CC BY-SA 3.0 de',
+  ),
   'Bilderberg_-_Oosterbeek.jpg':
       KartenBildnachweis('Michiel1972', 'CC BY-SA 4.0'),
   'Bill_&_Melinda_Gates_Foundation_NE.jpg':
@@ -171,6 +194,8 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
   'BradfordNH_TownHall.jpg': KartenBildnachweis('Magicpiano', 'CC BY-SA 4.0'),
   'Bronze_Age_burial_mound_in_northern_Mongolia_near_Jargalant.jpg':
       KartenBildnachweis('Richard Mortel', 'CC BY 2.0'),
+  'Bundesarchiv_Bild_183-1990-0116-014,_Berlin,_Stasi-Zentrale_gestürmt.jpg':
+      KartenBildnachweis('Uhlemann, Thomas', 'CC BY-SA 3.0 de'),
   'Buzz_salutes_the_U.S._Flag.jpg':
       KartenBildnachweis('NASA / Neil A. Armstrong', 'gemeinfrei'),
   'C-54_dropping_candy_during_Berlin_Airlift_c1949.jpg':
@@ -192,6 +217,10 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
   'Cambridge_Analytica_protest_Parliament_Square6.jpg':
       KartenBildnachweis('Jwslubbock', 'CC BY-SA 4.0'),
   'Cantera_de_moais.jpg': KartenBildnachweis('Dropus', 'CC BY-SA 4.0'),
+  'Carnac_Alignement_de_Menec_2.jpg':
+      KartenBildnachweis('Zairon', 'CC BY-SA 4.0'),
+  'Carnac_Alignement_de_Menec_5.jpg':
+      KartenBildnachweis('Zairon', 'CC BY-SA 4.0'),
   'CastleCrags.jpg': KartenBildnachweis(
     'Paphrag at English Wikipedia',
     'frei mit Namensnennung',
@@ -226,6 +255,11 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
   'Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_(cropped).jpg':
       KartenBildnachweis('Gerd Eichmann', 'CC BY-SA 4.0'),
   'City_of_Davos.jpg': KartenBildnachweis('MadGeographer', 'CC BY-SA 3.0'),
+  'Comcast_Philly.JPG': KartenBildnachweis('Smallbones', 'gemeinfrei'),
+  'Complejo_de_Ħaġar_Qim,_isla_de_Malta,_Malta,_2021-08-25,_DD_69.jpg':
+      KartenBildnachweis('Diego Delso', 'CC BY-SA 4.0'),
+  'Courtyard_and_Mahabharata_Reliefs_at_the_Kailasa_Temple,_Ellora_01.jpg':
+      KartenBildnachweis('Rohit Sharma', 'CC BY-SA 4.0'),
   'Cristales_cueva_de_Naica.JPG':
       KartenBildnachweis('Alexander Van Driessche', 'CC BY 3.0'),
   'Crowd_outside_nyse.jpg': KartenBildnachweis('US-gov', 'gemeinfrei'),
@@ -263,11 +297,17 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
   'Edgar_Mitchell_cropped.jpg': KartenBildnachweis('NASA', 'gemeinfrei'),
   'Edward_Snowden_2013-10-9_(1)_(cropped).jpg':
       KartenBildnachweis('unbekannt', 'CC BY 3.0'),
+  'Ehemalige-Stasi-Zentrale-Frankfurter-Allee-Ruschestr-Berlin-Lichtenberg.jpg':
+      KartenBildnachweis('Gunnar Klack', 'CC BY-SA 4.0'),
+  'Ehemalige_Zentrale_der_Stasi_(Former_secret_police_headquarters)_-_geo-en.hlipp.de_-_13808.jpg':
+      KartenBildnachweis('Stephen Craven', 'CC BY-SA 2.0'),
   'Einstein_patentoffice.jpg': KartenBildnachweis(
     'Lucien Chavan [ 1 ] (1868 - 1942), a friend of Einstein\'s when he was living in Berne',
     'gemeinfrei',
   ),
   'Einsteinhausberne.jpg': KartenBildnachweis('Gerd Kortemeyer', 'gemeinfrei'),
+  'Ellora_Cave_16_Kailasa_Temple.jpg':
+      KartenBildnachweis('Shishirdasika', 'CC BY-SA 4.0'),
   'Embassy_of_Ecuador,_London_(2016)_09.JPG':
       KartenBildnachweis('Paasikivi', 'CC BY-SA 4.0'),
   'Entree_scpo.jpg': KartenBildnachweis('peco', 'CC BY-SA 3.0'),
@@ -304,6 +344,8 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
     'World Economic Forum from Cologny, Switzerland',
     'CC BY-SA 2.0',
   ),
+  'Frankfurt_am_Main,_Seat_of_the_European_Central_Bank_(Skytower_(ECB)).jpg':
+      KartenBildnachweis('Dr. Thomas Liptak', 'CC BY-SA 4.0'),
   'Franz_ferdinand.jpg': KartenBildnachweis('Carl Pietzner', 'gemeinfrei'),
   'Freemasons_Hall_(West_Entrance_-_01).jpg':
       KartenBildnachweis('Doyle of London', 'CC BY-SA 4.0'),
@@ -318,6 +360,8 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
       KartenBildnachweis('GCHQ/Crown Copyright', 'OGL v1.0'),
   'GX-706_page1_-_Zorro_Ranch,_NM_-_Aerial_view_of_a_large_mansion_in_the_middle_of_the_desert.jpg':
       KartenBildnachweis('U.S. Department of Justice', 'gemeinfrei'),
+  'Gas_leak_detected_by_Copernicus_Sentinel-2_ESA24505496.gif':
+      KartenBildnachweis('European Space Agency', 'frei mit Namensnennung'),
   'Gavrilo_Princip,_outside_court.jpg':
       KartenBildnachweis('unbekannt', 'gemeinfrei'),
   'Genbaku_Dome04-r.JPG': KartenBildnachweis('Oilstreet', 'CC BY 2.5'),
@@ -331,8 +375,6 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
       KartenBildnachweis('Steve Slater', 'CC BY 2.0'),
   'Glastonbury_Tor,_View_From_Main_Path.jpg':
       KartenBildnachweis('Marley Sexton', 'CC0 (gemeinfrei)'),
-  'Glastonbury_Tor-_View_of_an_iconic_landmark_(geograph_5500644).jpg':
-      KartenBildnachweis('Eugene Birchall', 'CC BY-SA 2.0'),
   'Glastonbury_Tor_Looking_Up,_General_View.jpg':
       KartenBildnachweis('Marley Sexton', 'CC0 (gemeinfrei)'),
   'Goetheanum_Dornach2.jpg': KartenBildnachweis(
@@ -343,6 +385,10 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
       KartenBildnachweis('Ajay Suresh', 'CC BY 4.0'),
   'Golgotha_(Church_of_the_Holy_Sepulchre).jpg':
       KartenBildnachweis('Иерей Максим Массалитин', 'CC BY-SA 2.0'),
+  'Golpe_de_Estado_1973.jpg': KartenBildnachweis(
+    'Biblioteca del Congreso Nacional de Chile',
+    'CC BY 3.0 cl',
+  ),
   'Google_Campus,_Mountain_View,_CA.jpg':
       KartenBildnachweis('Austin McKinley', 'CC BY 3.0'),
   'Grande-galerie.jpg':
@@ -356,6 +402,7 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
     'Lt. Comdr. Horace Bristol, U.S. Navy photo 80-G-427475',
     'gemeinfrei',
   ),
+  'Grünenthal_1.jpg': KartenBildnachweis('Alupus', 'CC BY-SA 3.0'),
   'Guatemala_-_Madre_y_niñas_2007.jpg':
       KartenBildnachweis('vasse nicolas,antoine', 'CC BY 2.0'),
   'Gutenberg_Bible,_Lenox_Copy,_New_York_Public_Library,_2009._Pic_01.jpg':
@@ -364,6 +411,10 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
   'Göbekli_Tepe_Pillar.JPG': KartenBildnachweis('Zhengan', 'CC BY-SA 4.0'),
   'Göbeklitepe_Building_C_5372_(cropped).jpg':
       KartenBildnachweis('Dosseman', 'CC BY-SA 4.0'),
+  'HAARP20l.jpg':
+      KartenBildnachweis('Michael Kleiman, US Air Force', 'gemeinfrei'),
+  'HAARP_Antenna_Grid_with_Electrical_Transformers.jpg':
+      KartenBildnachweis('Secoy, A', 'CC BY-SA 4.0'),
   'HMP_Belmarsh,_from_carpark.jpg':
       KartenBildnachweis('Neil Clifton', 'CC BY-SA 2.0'),
   'Hagia_Sophia_(228968325).jpeg':
@@ -406,6 +457,8 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
     'Photograph: Frank C. Müller, Frankfurt am Main',
     'CC BY-SA 4.0',
   ),
+  'Interior_view_of_Naqsh-e_Jahan_Square,_Isfahan_city_in_Iran_D20130605c.jpg':
+      KartenBildnachweis('مسعود حسینی (masoud hoseini rik)', 'CC BY-SA 4.0'),
   'Interiors_of_Vatican_Secret_Archives_B.png':
       KartenBildnachweis('Collective', 'CC BY 3.0'),
   'International_Monetary_Fund_(IMF)_(53844898894).jpg':
@@ -439,23 +492,35 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
       KartenBildnachweis('Jean-Marie Hullot', 'CC BY-SA 4.0'),
   'Kailash_north.JPG': KartenBildnachweis('Ondřej Žváček', 'CC BY 2.5'),
   'Karahantepe1.jpg': KartenBildnachweis('Vincent Vega', 'CC BY-SA 4.0'),
+  'Karlsruhe_asv2022-10_img07_Schloss_Karlsruhe.jpg':
+      KartenBildnachweis('A.Savin', 'Freie Kunst'),
   'Karnak_Hypostyle_Hall_R05.jpg':
       KartenBildnachweis('Marc Ryckaert', 'CC BY-SA 4.0'),
   'Karnak_temple_complex_2012.JPG':
       KartenBildnachweis('Taranis-iuppiter', 'CC BY-SA 3.0'),
   'Kennedys_arrive_at_Dallas_11-22-63.JPG':
       KartenBildnachweis('Cecil W. Stoughton', 'gemeinfrei'),
+  'Kevadon_(thalidomide),_1960.jpg':
+      KartenBildnachweis('The U.S. Food and Drug Administration', 'gemeinfrei'),
   'Korowai_Treehouse_3.jpg':
       KartenBildnachweis('♪ ~ from Jayapura, Indonesia', 'CC BY 2.0'),
   'LSE_main_entrance.jpg': KartenBildnachweis('Umezo KAMATA', 'CC BY-SA 3.0'),
+  'La_Moneda_en_llamas_11-09-1973.jpg':
+      KartenBildnachweis('Diario La Patria', 'CC0 (gemeinfrei)'),
+  'Lebanon,_Baalbek,_Temple_of_Bacchus_2.jpg':
+      KartenBildnachweis('Vyacheslav Argenberg', 'CC BY 4.0'),
   'Little_St_James_Island_(9123420726).jpg':
       KartenBildnachweis('Navin75', 'CC BY-SA 2.0'),
   'Little_St_James_Island_(9165947585).jpg':
       KartenBildnachweis('Navin75', 'CC BY-SA 2.0'),
   'Lorraine_Motel,_Memphis,_TN,_US.jpg':
       KartenBildnachweis('Bubba73', 'CC BY-SA 3.0'),
+  'Lotfollah-Mosque-Isfahan_مسجد_شیخ_لطف_الله_اصفهان_12.jpg':
+      KartenBildnachweis('Mostafameraji', 'CC BY-SA 4.0'),
   'Lourdes_basilique_vue_depuis_château_(3).JPG':
       KartenBildnachweis('Père Igor', 'CC BY-SA 3.0'),
+  'Lubmin_Nord_Stream_Offshore-Rohr.jpg':
+      KartenBildnachweis('Assenmacher', 'CC BY-SA 3.0'),
   'Lubyanka_Building.jpg': KartenBildnachweis('A.Savin', 'CC BY-SA 3.0'),
   'Lyndon_B._Johnson_taking_the_oath_of_office,_November_1963.jpg':
       KartenBildnachweis('Cecil W. Stoughton', 'gemeinfrei'),
@@ -490,6 +555,8 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
       KartenBildnachweis('LPS.1', 'CC0 (gemeinfrei)'),
   'Microsoft_Redmond_Campus_redevelopment_aerial_view,_Sept._2021.jpg':
       KartenBildnachweis('Atomic Taco', 'CC BY-SA 2.0'),
+  'Mittelweg_38_in_Rotherbaum_Agentur_dpa_(1).jpg':
+      KartenBildnachweis('Pauli-Pirat', 'CC BY-SA 4.0'),
   'Modern_wharenui_in_Te_Papa_Tongarewa.jpg':
       KartenBildnachweis('Allie_Caulfield from Germany', 'CC BY 2.0'),
   'Mongol_Shaman_just_before_rituals..jpg':
@@ -521,6 +588,10 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
   'New_NATO_HQ.jpg': KartenBildnachweis('Swadim', 'CC BY-SA 4.0'),
   'Newton\'s_Principia_title_page.png':
       KartenBildnachweis('Zhaladshar at English Wikisource', 'gemeinfrei'),
+  'Nikola_Tesla,_with_his_equipment_EDIT.jpg': KartenBildnachweis(
+    'Photographer: Dickenson V. Alley Restored by Lošmi',
+    'gemeinfrei',
+  ),
   'Nomad-Tuaregs.jpg': KartenBildnachweis('Garrondo', 'CC BY-SA 3.0'),
   'Normandy_Invasion,_June_1944_-_80-G-231250.jpg':
       KartenBildnachweis('unbekannt', 'gemeinfrei'),
@@ -540,9 +611,14 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
       KartenBildnachweis('John Murray, Publisher', 'gemeinfrei'),
   'Original_Headquarters_Building_(OHB)_-_Flickr_-_The_Central_Intelligence_Agency_(2).jpg':
       KartenBildnachweis('The Central Intelligence Agency', 'gemeinfrei'),
+  'Orpen,_William_(Sir)_(RA)_-_The_Signing_of_Peace_in_the_Hall_of_Mirrors,_Versailles,_28th_June_1919_-_Google_Art_Project.jpg':
+      KartenBildnachweis('William Orpen', 'gemeinfrei'),
   'Owl_Shrine.jpg': KartenBildnachweis('Aarkwilde', 'CC BY-SA 3.0'),
+  'Palacio_de_la_Moneda_I.jpg':
+      KartenBildnachweis('Rjcastillo', 'CC BY-SA 4.0'),
   'Palazzo_Magistrale_(Rome)_1.jpg':
       KartenBildnachweis('Giorgio Minguzzi', 'CC BY 2.0'),
+  'Palenque_temple_1.jpg': KartenBildnachweis('Jan Harenburg', 'CC BY 4.0'),
   'Papua_20160808_0449.jpg': KartenBildnachweis('Udomunich', 'CC BY-SA 4.0'),
   'Part_of_front_of_Inanna_temple_of_Kara_Indasch_from_Uruk_Vorderasiatisches_Museum_Berlin.jpg':
       KartenBildnachweis('Picture taken by Marcus Cyron', 'CC BY-SA 3.0'),
@@ -550,6 +626,10 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
       KartenBildnachweis('H. L. Tucker', 'gemeinfrei'),
   'Pentagon_construction.jpg':
       KartenBildnachweis('United States Army', 'gemeinfrei'),
+  'Persepolis_-_Apadana_01.jpg':
+      KartenBildnachweis('Bernard Gagnon', 'CC BY-SA 4.0'),
+  'Photograph_ARD_Hauptstadtstudio_Berlin_Germany.jpg':
+      KartenBildnachweis('Lupus in Saxonia', 'CC BY-SA 4.0'),
   'Plato_Timaeus.jpg': KartenBildnachweis('unbekannt', 'gemeinfrei'),
   'Policemen_wearing_masks_patrolling_Wuhan_Tianhe_Airport_during_Wuhan_coronavirus_outbreak.jpg':
       KartenBildnachweis('Chinanews.com / China News Service', 'CC BY 4.0'),
@@ -574,6 +654,8 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
       KartenBildnachweis('Francis Godolphin Osbourne Stuart', 'gemeinfrei'),
   'RMS_Titanic_sea_trials_April_2,_1912_(cropped).jpg':
       KartenBildnachweis('unbekannt', 'gemeinfrei'),
+  'Radomes_of_Bad_Aibling_Station_1.jpg':
+      KartenBildnachweis('Dr. Johannes W. Dietrich', 'gemeinfrei'),
   'Ramey-dubose-debris.jpg':
       KartenBildnachweis('Fort Worth Star-Telegram', 'gemeinfrei'),
   'Randcorporationsantamonica.JPG':
@@ -642,10 +724,18 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
   ),
   'Tanami_Desert_Panorama.jpg':
       KartenBildnachweis('Stephan Ridgway @Flickr', 'CC BY 2.0'),
+  'Tesla_Broadcast_Tower_1904.jpeg':
+      KartenBildnachweis('unbekannt', 'gemeinfrei'),
+  'Tesla_Colorado_Springs_laboratory_exterior.jpg':
+      KartenBildnachweis('Charles Alley, photographer', 'gemeinfrei'),
   'The_Brookings_Institution_(53822779298).jpg':
       KartenBildnachweis('ajay_suresh', 'CC BY 2.0'),
   'The_Eagle,_Bene\'t_Street_-_geograph.org.uk_-_797013.jpg':
       KartenBildnachweis('Keith Edkins', 'CC BY-SA 2.0'),
+  'The_Gate_of_All_Nations_also_known_as_the_Gate_of_Xerxes,_Persepolis,_Iran_(47779515191).jpg': KartenBildnachweis(
+    'Carole Raddato from Frankfurt, Germany',
+    'CC BY-SA 2.0',
+  ),
   'The_Golden_Temple_of_Amrithsar_7.jpg':
       KartenBildnachweis('Shagil Kannur', 'CC BY-SA 4.0'),
   'The_Heritage_Foundation_(55266725606).jpg':
@@ -660,11 +750,18 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
       KartenBildnachweis('ajay_suresh', 'CC BY 2.0'),
   'The_office_of_the_Tavistock_Institute_of_Human_Relations.jpg':
       KartenBildnachweis('Sam Nightingale', 'CC BY-SA 4.0'),
+  'Thomson_Reuters_building,_30_South_Colonnade,_Canary_Wharf_in_London,_June_2013_(1).JPG':
+      KartenBildnachweis('Chmee2', 'CC BY-SA 3.0'),
   'Three_Cherokee.jpg': KartenBildnachweis('Henry Timberlake', 'gemeinfrei'),
+  'TikTok_Headquarters.jpg': KartenBildnachweis('Coolcaesar', 'CC BY 4.0'),
   'Tikal-Plaza-And-North-Acropolis.jpg':
       KartenBildnachweis('Bjørn Christian Tørrissen', 'CC BY-SA 3.0'),
   'Tikal_Temple1_2006_08_11.JPG':
       KartenBildnachweis('Raymond Ostertag', 'CC BY-SA 2.5'),
+  'Treaty_of_Versailles_Signing,_Hall_of_Mirrors.jpg': KartenBildnachweis(
+    'Helen Johns Kirtland (1890-1979) and Lucian Swift Kirtland (died 1965)',
+    'gemeinfrei',
+  ),
   'Triskele_pattern_on_orthostat_C10_at_Newgrange.jpg':
       KartenBildnachweis('O\'Dea', 'CC BY-SA 4.0'),
   'Tunguska_Ereignis-1.jpg': KartenBildnachweis(
@@ -699,7 +796,6 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
       KartenBildnachweis('Arne Müseler', 'CC BY-SA 3.0 de'),
   'Uruk_Archaeological_site_at_Warka.jpg':
       KartenBildnachweis('SAC Andy Holmes (RAF)', 'OGL v1.0'),
-  'Uvahospital-aerial.jpg': KartenBildnachweis('unbekannt', 'CC BY-SA 3.0'),
   'Vatopedi_monastery.jpg': KartenBildnachweis('Θεοδωρος', 'gemeinfrei'),
   'View_of_Mount_Fuji_from_Ōwakudani_20211202.jpg':
       KartenBildnachweis('Suicasmo', 'CC BY-SA 4.0'),
@@ -719,6 +815,12 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
     'SMU Central University Libraries',
     'keine bekannten Beschränkungen',
   ),
+  'Wandjina_rock_art.jpg': KartenBildnachweis(
+    'Claire Taylor from Everywhere, Australia',
+    'CC BY-SA 2.0',
+  ),
+  'Wardenclyffe_Tower_-_1904.jpg':
+      KartenBildnachweis('unbekannt', 'gemeinfrei'),
   'Warka_vase_(background_retouched).jpg': KartenBildnachweis(
     'Osama Shukir Muhammed Amin FRCP(Glasg)',
     'CC BY-SA 4.0',
@@ -749,6 +851,8 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
       KartenBildnachweis('Melkov', 'CC0 (gemeinfrei)'),
   'ZA77_Teotihuacán_edo_de_mex_Herberto_de_la_rosa.jpg':
       KartenBildnachweis('Hdlrosa', 'CC BY-SA 4.0'),
+  'ZDF_auf_dem_Lerchenberg_in_Mainz.jpg':
+      KartenBildnachweis('Bodow', 'CC BY-SA 4.0'),
   'Zentrale_des_Bundesnachrichtendienst,_Berlin.jpg': KartenBildnachweis(
     'Jan Kleihues (Stefan Müller, photographer)',
     'CC BY-SA 4.0',

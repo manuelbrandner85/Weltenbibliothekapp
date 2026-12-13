@@ -306,7 +306,6 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
     final shown = _showAllReports ? reports : reports.take(4).toList();
     return [
       const SizedBox(height: 18),
-      const RtStrengthLegend(),
       RtHeading(Icons.gavel, 'Originalquellen',
           sub: primary.isEmpty
               ? 'Keine Originalquelle gefunden. Unten stehen nur Berichte.'
@@ -353,7 +352,7 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
               PlainText(i.excerpt,
                   maxLines: 6, overflow: TextOverflow.ellipsis, style: rtBody),
             ],
-            RtSourceLine(i.source, i.url, strength: i.strength),
+            RtSourceLine(i.source, i.url),
           ],
         ),
       );
@@ -492,8 +491,6 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
           children: [
             Row(
               children: [
-                const RtStrengthBadge(RtStrength.umstritten),
-                const SizedBox(width: 8),
                 Expanded(
                   child: PlainText('${c.kindLabel}: ${c.about}',
                       style: const TextStyle(
@@ -545,7 +542,7 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
             PlainText('„${p.quote}“',
                 style: const TextStyle(
                     color: Colors.white70, fontSize: 14, height: 1.4)),
-            RtSourceLine(p.source, p.url, strength: p.strength),
+            RtSourceLine(p.source, p.url),
           ],
         ],
       ),
@@ -576,7 +573,7 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
             ),
             if (l.why.isNotEmpty) PlainText(l.why, style: rtGrey),
             for (final s in l.sources.take(2))
-              RtSourceLine(s.source, s.url, strength: s.strength),
+              RtSourceLine(s.source, s.url),
           ],
         ),
       );

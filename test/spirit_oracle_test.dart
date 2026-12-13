@@ -33,7 +33,7 @@ void main() {
     'Ich war mit meinem Ex-Freund am Fluss.': ['fluss', 'ex_partner'],
     'Hunderte Leute standen unter dem Regenbogen, es war bloß ein Windelwitz.':
         [],
-    'Mir fiel ein, dass ich den Zug verpasst habe.': ['zu_spaet'],
+    'Mir fiel ein, dass ich den Zug verpasst habe.': ['zu_spaet', 'zug'],
     'Ich bin in ein tiefes Loch gefallen.': ['fallen'],
     'Das Geschenk hat mir gut gefallen.': [],
     'Der Junge spielte mit einem Schäferhund.': ['hund', 'kind'],
@@ -49,7 +49,7 @@ void main() {
       'fisch'
     ],
     'In der Pruefung war ich nackt.': ['nackt', 'pruefung'],
-    'Ich kam zu spät zur Schule.': ['zu_spaet'],
+    'Ich kam zu spät zur Schule.': ['zu_spaet', 'schule'],
     'Das Kätzchen und die Hündin schliefen auf hohen Bergen.': [
       'berg',
       'hund',
@@ -58,7 +58,10 @@ void main() {
     'Ich will nächste Woche meinen Einfluss überprüfen und die Steuer regeln.':
         [],
     'Meine verstorbene Mutter hat gelacht.': ['mutter', 'verstorbener'],
-    'Ich habe mich im Wald verlaufen.': ['verirren'],
+    'Ich habe mich im Wald verlaufen.': ['verirren', 'wald'],
+    'Um drei Uhr kriege ich Hunger, wir graben ein Loch.': [],
+    'Der Bär lag im Schnee vor der Brücke.': ['baer', 'schnee', 'bruecke'],
+    'Ich suchte den Schlüssel zum Keller.': ['schluessel', 'keller'],
     'Um 3:30 Uhr wachte ich auf, mir fiel nichts ein.': [],
   };
   dreams.forEach((text, keys) {
@@ -118,7 +121,7 @@ void main() {
   });
 
   test('every deity has a question and a task', () {
-    expect(deityQuestions, hasLength(31));
+    expect(deityQuestions, hasLength(42));
     for (final texts in deityQuestions.values) {
       expect(texts, hasLength(2));
       expect(texts[0], endsWith('?'));

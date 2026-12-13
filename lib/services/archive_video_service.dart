@@ -122,6 +122,25 @@ class ArchiveVideoService {
     }
   }
 
+  /// Videos of any world whose title contains [title].
+  Future<List<ArchiveVideo>> fetchByTitle(String title) async {
+    try {
+      final res = await _db
+          .from('archive_videos')
+          .select()
+          .eq('status', 'confirmed')
+          .ilike('youtube_title', '%$title%')
+          .limit(3);
+      return (res as List)
+          .map(
+              (e) => ArchiveVideo.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList();
+    } catch (e) {
+      if (kDebugMode) debugPrint('ArchiveVideoService.fetchByTitle: $e');
+      return [];
+    }
+  }
+
   Future<List<ArchiveVideo>> search({
     required String world,
     required String query,

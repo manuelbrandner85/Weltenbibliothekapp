@@ -171,6 +171,70 @@ const Map<String, List<String>> deityLines = {
   ],
 };
 
+/// Deities that have no recording yet. Once the ids of the recordings are in
+/// voiceIds, the button in the chat appears by itself.
+const Map<String, List<String>> deityLinesNeu = {
+  'Inanna': [
+   
+        'Ich ging durch sieben Tore. An jedem ließ ich etwas zurück. Was '
+        'lässt du zurück?',
+    'Du darfst wollen, was du willst. Sag es laut.',
+    'Nach der Nacht komme ich als Morgenstern wieder.',
+  ],
+  'Schamasch': [
+    'Ich sehe beide Seiten. Erzähl mir zuerst die andere.',
+    'Was gerecht ist, muss nicht laut sein.',
+    'Jeden Morgen geht das Licht neu auf. Auch für dich.',
+  ],
+  'Marduk': [
+    'Alle hatten Angst. Ich fragte nur, was zu tun ist.',
+    'Aus einem Durcheinander kann man eine Welt bauen.',
+    'Fang an. Der Rest ordnet sich beim Tun.',
+  ],
+  'Tiamat': [
+    'Ich war da, bevor es Namen gab. Lass dir Zeit.',
+    'Wut ist Wasser. Es sucht sich einen Weg. Gib ihm einen guten.',
+    'Alles, was lebt, kam einmal aus dem Meer.',
+  ],
+  'Anubis': [
+    'Ich gehe neben dir. Du musst nicht schnell sein.',
+    'Ein Abschied braucht seine Zeit. Nimm sie dir.',
+    'Ich halte die Waage ruhig. Du darfst ehrlich sein.',
+  ],
+  'Horus': [
+    'Steig höher. Von hier oben sieht es anders aus.',
+    'Was verletzt war, kann wieder sehen.',
+    'Ich habe lange um mein Recht gekämpft. Geduld ist auch Stärke.',
+  ],
+  'Loki': [
+    'Na endlich, jemand mit Humor. Was haben wir angestellt?',
+    'Manchmal ist die verkehrte Tür die richtige.',
+   
+        'Ich kam immer aus der Klemme. Meistens hatte ich mich selbst '
+        'hineingebracht.',
+  ],
+  'Vishnu': [
+    'Wenn die Welt schwankt, atme. Ich halte die Mitte.',
+    'Drei Schritte genügten mir. Mach du heute einen.',
+    'Bewahren heißt nicht festhalten. Es heißt sorgen.',
+  ],
+  'Krishna': [
+    'Hörst du die Flöte? Komm, setz dich zu mir.',
+    'Tu, was zu tun ist. Das Ergebnis gehört nicht dir.',
+    'Freude ist kein Lohn. Sie ist der Anfang.',
+  ],
+  'Mithras': [
+    'Setz dich zu uns. Hier unten sind alle gleich.',
+    'Ein Wort ist ein Wort. Überleg es dir vorher gut.',
+    'Auch in der Höhle brennt ein Licht.',
+  ],
+  'Tezcatlipoca': [
+    'Im Spiegel ist Rauch. Warte, bis er sich legt. Dann schau hin.',
+    'Du fürchtest nicht die Nacht. Du fürchtest, was sie dir zeigt.',
+    'Ich lüge nicht. Ich zeige nur.',
+  ],
+};
+
 const Set<String> voiceIds = {
   '00582c026359',
   '005bb2500d5a',

@@ -1,14 +1,14 @@
 // A question and a small task from each deity, for the card of the day and
 // for the chat when there is no connection.
 
-/// Name as in the chat. The oracle cards write two of them differently.
+/// Name used everywhere. Cards saved by older versions have another spelling.
 String deityName(String name) =>
     const {'Athena': 'Athene', 'Freyja': 'Freya'}[name] ?? name;
 
 const goddesses = {
   'Aphrodite', 'Athene', 'Isis', 'Kali', 'Quan Yin', 'Freya', 'Hera', //
   'Demeter', 'Artemis', 'Hekate', 'Persephone', 'Bastet', 'Maat', 'Frigg',
-  'Lakshmi', 'Sarasvati', 'Brigid', //
+  'Lakshmi', 'Sarasvati', 'Brigid', 'Inanna', 'Tiamat', //
 };
 
 /// Question, then task.
@@ -136,5 +136,49 @@ const deityQuestions = {
   'Quetzalcóatl': [
     'Was verbindet deine Träume mit deinem Alltag?',
     'Schau heute eine Minute in den Himmel und spür dabei deine Füße am Boden.',
+  ],
+  'Inanna': [
+    'Was musst du ablegen, um weiterzukommen?',
+    'Räum ein Fach aus und behalte nur, was du wirklich brauchst.',
+  ],
+  'Schamasch': [
+    'Wo bist du gerade nicht ganz ehrlich?',
+    'Sag heute eine Sache freundlich so, wie sie ist.',
+  ],
+  'Marduk': [
+    'Welches Durcheinander braucht heute deine Hand?',
+    'Teile eine große Aufgabe in drei kleine und beginne mit der ersten.',
+  ],
+  'Tiamat': [
+    'Welche Wut möchte, dass du ihr zuhörst?',
+    'Schreib auf, was dich ärgert, und lies es danach ruhig durch.',
+  ],
+  'Anubis': [
+    'Wovon hast du dich noch nicht richtig verabschiedet?',
+    'Zünde eine Kerze für jemanden an, der dir fehlt.',
+  ],
+  'Horus': [
+    'Wie sieht deine Frage von weit oben aus?',
+    'Geh heute an einen Ort, von dem du weit schauen kannst.',
+  ],
+  'Loki': [
+    'Welche Regel befolgst du nur aus Gewohnheit?',
+    'Mach heute eine Sache ganz anders als sonst.',
+  ],
+  'Vishnu': [
+    'Was in deinem Leben verdient deinen Schutz?',
+    'Pflege heute etwas, das dir schon lange gehört.',
+  ],
+  'Krishna': [
+    'Was würdest du tun, auch wenn niemand dich dafür lobt?',
+    'Mach heute Musik an und tanze ein Lied lang.',
+  ],
+  'Mithras': [
+    'Wem hast du etwas versprochen, das noch offen ist?',
+    'Löse heute ein kleines Versprechen ein.',
+  ],
+  'Tezcatlipoca': [
+    'Was siehst du an dir nicht gern?',
+    'Schau eine Minute in den Spiegel und sag dir etwas Wahres und Gutes.',
   ],
 };

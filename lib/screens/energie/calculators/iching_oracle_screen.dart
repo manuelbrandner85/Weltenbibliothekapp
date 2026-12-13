@@ -27,6 +27,7 @@ import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../data/iching_kingwen_64.dart';
 import '../../../widgets/lesson_series_screen.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/energie/iging_originaltext.dart';
 import '../../../widgets/spirit_for_you.dart';
 
 /// One small thing to do for the upper half of a sign.
@@ -647,41 +648,14 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
             const SizedBox(height: 14),
             _hexCard('Das Zeichen danach', changing, _lineValues,
                 isChanging: true),
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: WBBoxDecoration(
-                world: WBWorld.energie,
-                color: _gold.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: _gold.withValues(alpha: 0.3)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                      'Sich wandelnde Linien (${_lineValues.where((v) => v == 6 || v == 9).length})',
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                          letterSpacing: 0,
-                          fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 6),
-                  for (var i = 0; i < _lineValues.length; i++)
-                    if (_lineValues[i] == 6 || _lineValues[i] == 9)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 3),
-                        child: Text(
-                          'Linie ${i + 1} (${_lineValues[i] == 9 ? "Altes Yang" : "Altes Yin"}): '
-                          '${_lineValues[i] == 9 ? "Ausgereiftes Yang wird zu Yin." : "Ausgereiftes Yin wird zu Yang."}',
-                          style: const TextStyle(
-                              color: Colors.white, fontSize: 14, height: 1.4),
-                        ),
-                      ),
-                ],
-              ),
-            ),
           ],
+          const SizedBox(height: 14),
+          IGingOriginaltext(
+            key: ValueKey('$primaryIdx-${_lineValues.join()}'),
+            zeichen: primaryIdx,
+            danach: changingIdx,
+            wurf: [..._lineValues],
+          ),
           const SizedBox(height: 14),
           _forYou(primary, changing),
           const SizedBox(height: 18),
@@ -843,6 +817,9 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
               // 6 Linien von oben (idx 5) nach unten (idx 0)
               for (var i = 5; i >= 0; i--) _staticLine(binaryYang[i]),
               const SizedBox(height: 14),
+              const Text('In heutigen Worten',
+                  style: TextStyle(color: Colors.white70, fontSize: 14)),
+              const SizedBox(height: 4),
               Text(hex.meaning,
                   textAlign: TextAlign.center,
                   style: const TextStyle(

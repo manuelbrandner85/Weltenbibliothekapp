@@ -31,7 +31,6 @@ import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 import '../../widgets/wb_cached_image.dart';
-import '../../utils/wb_error_text.dart';
 import '../../widgets/wb_empty_text.dart';
 
 // =========================================================================
@@ -234,7 +233,7 @@ extension _ReplayFilterLabel on _ReplayFilter {
       case _ReplayFilter.week:
         return 'Diese Woche';
       case _ReplayFilter.withTranscript:
-        return 'Mit Transkript';
+        return 'Mit Text zum Mitlesen';
     }
   }
 }
@@ -447,7 +446,7 @@ class _LiveReplayLibraryScreenState extends State<LiveReplayLibraryScreen> {
                 size: 16, color: _theme.primary.withValues(alpha: 0.9)),
             const SizedBox(width: 8),
             Text(
-              'Live Archiv',
+              'Aufzeichnungen',
               style: GoogleFonts.inter(
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
@@ -555,7 +554,7 @@ class _LiveReplayLibraryScreenState extends State<LiveReplayLibraryScreen> {
               style: const TextStyle(color: Colors.white, fontSize: 14),
               cursorColor: _theme.primary,
               decoration: InputDecoration(
-                hintText: 'Sessions oder Hosts suchen...',
+                hintText: 'Nach Titel oder Person suchen',
                 hintStyle: TextStyle(
                   color: Colors.white.withValues(alpha: 0.45),
                   fontSize: 14,
@@ -908,8 +907,8 @@ class _ReplayCard extends StatelessWidget {
           enabled: recording.hasTranscript,
           onTap: onTap,
           tooltip: recording.hasTranscript
-              ? 'Transkript verfügbar'
-              : 'Kein Transkript',
+              ? 'Mit Text zum Mitlesen'
+              : 'Ohne Text',
         ),
       ],
     );
@@ -1245,7 +1244,7 @@ class _EmptyState extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Live-Sessions werden hier archiviert sobald welche stattfinden.',
+              'Wenn ihr einen Livestream aufnehmt, findest du ihn später hier.',
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 14,
@@ -1432,13 +1431,13 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
   Future<void> _initVideo() async {
     final url = widget.recording.recordingUrl;
     if (url == null || url.isEmpty) {
-      setState(() => _videoError = 'Keine Video-URL hinterlegt.');
+      setState(() => _videoError = 'Zu dieser Aufzeichnung fehlt das Video.');
       return;
     }
     try {
       final uri = Uri.tryParse(url);
       if (uri == null) {
-        setState(() => _videoError = 'Ungültige Video-URL.');
+        setState(() => _videoError = 'Die Adresse des Videos stimmt nicht.');
         return;
       }
       final ctrl = VideoPlayerController.networkUrl(uri);
@@ -1461,7 +1460,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
       _positionTimer =
           Timer.periodic(const Duration(seconds: 5), (_) => _persistPosition());
     } catch (e) {
-      setState(() => _videoError = 'Player nicht verfügbar: ${wbErrorText(e)}');
+      setState(() => _videoError = 'Prüf deine Verbindung und versuch es noch einmal.');
     }
   }
 
@@ -1506,14 +1505,14 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
         });
       } else {
         setState(() {
-          _transcriptError = 'HTTP ${res.statusCode}';
+          _transcriptError = 'Der Text ließ sich nicht laden.';
           _transcriptLoading = false;
         });
       }
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _transcriptError = 'Konnte Transkript nicht laden.';
+        _transcriptError = 'Der Text ließ sich nicht laden.';
         _transcriptLoading = false;
       });
     }
@@ -1529,7 +1528,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
     final cap = math.min(text.length, 8000);
     final excerpt = text.substring(0, cap);
     final prompt =
-        'Fasse diese Live-Session in 5 Bullet-Points zusammen:\n\n$excerpt';
+        'Fasse dieses Gespräch auf Deutsch in fünf kurzen Punkten zusammen:\n\n$excerpt';
     try {
       String? bearer;
       try {
@@ -1574,14 +1573,14 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
         });
       } else {
         setState(() {
-          _summaryError = 'Mentor-API: HTTP ${res.statusCode}';
+          _summaryError = 'Das hat nicht geklappt. Bitte versuch es später noch einmal.';
           _summaryLoading = false;
         });
       }
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _summaryError = 'Mentor nicht erreichbar.';
+        _summaryError = 'Die KI ist gerade nicht erreichbar.';
         _summaryLoading = false;
       });
     }
@@ -1611,7 +1610,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
       appBar: WBGlassAppBar(
         world: theme.wbWorld,
         titleWidget: Text(
-          'Replay',
+          'Aufzeichnung',
           style: GoogleFonts.inter(
             fontWeight: FontWeight.w600,
             fontSize: 14,
@@ -1695,15 +1694,19 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
     if (!rec.hasRecording) {
       return _PlayerStub(
         theme: widget.theme,
-        title: 'Kein Replay verfügbar',
-        subtitle: 'Diese Session wurde nicht aufgezeichnet.',
+        title: 'Keine Aufzeichnung',
+        subtitle: 'Dieser Livestream wurde nicht aufgenommen.',
       );
     }
     if (_videoError != null) {
       return _PlayerStub(
         theme: widget.theme,
-        title: 'Replay nicht spielbar in diesem Build',
+        title: 'Das Video lässt sich gerade nicht abspielen',
         subtitle: _videoError!,
+        onRetry: () {
+          setState(() => _videoError = null);
+          _initVideo();
+        },
       );
     }
     final ctrl = _videoCtrl;
@@ -1828,7 +1831,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _SectionLabel(text: 'Highlights', theme: widget.theme),
+        _SectionLabel(text: 'Besondere Momente', theme: widget.theme),
         const SizedBox(height: 8),
         SizedBox(
           height: 64,
@@ -1909,7 +1912,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
         Row(
           children: [
             Expanded(
-              child: _SectionLabel(text: 'Transkript', theme: widget.theme),
+              child: _SectionLabel(text: 'Text zum Mitlesen', theme: widget.theme),
             ),
             GestureDetector(
               onTap: () =>
@@ -1947,7 +1950,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
                       size: 18,
                       color: Colors.white.withValues(alpha: 0.5),
                     ),
-                    hintText: 'Im Transkript suchen...',
+                    hintText: 'Im Text suchen',
                     hintStyle: TextStyle(
                       color: Colors.white.withValues(alpha: 0.45),
                       fontSize: 14,
@@ -2005,7 +2008,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _SectionLabel(text: 'KI Zusammenfassung', theme: widget.theme),
+        _SectionLabel(text: 'Das Wichtigste in Kürze', theme: widget.theme),
         const SizedBox(height: 8),
         if (_summaryText == null)
           GestureDetector(
@@ -2024,8 +2027,8 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
                   Expanded(
                     child: Text(
                       _summaryLoading
-                          ? 'Mentor schreibt...'
-                          : 'Session in 5 Bullet-Points zusammenfassen',
+                          ? 'Die KI schreibt …'
+                          : 'In fünf Punkten zusammenfassen',
                       style: GoogleFonts.inter(
                         fontWeight: FontWeight.w600,
                         fontSize: 14,
@@ -2063,7 +2066,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
                         color: widget.theme.primary, size: 16),
                     const SizedBox(width: 6),
                     Text(
-                      'Mentor-Heiler',
+                      'Zusammenfassung einer KI',
                       style: GoogleFonts.inter(
                         fontWeight: FontWeight.w700,
                         fontSize: 14,
@@ -2087,7 +2090,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
                   onTap: _generateSummary,
                   behavior: HitTestBehavior.opaque,
                   child: Text(
-                    'Neu generieren',
+                    'Noch einmal zusammenfassen',
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -2148,13 +2151,15 @@ class _PlayerStub extends StatelessWidget {
     required this.theme,
     required this.title,
     required this.subtitle,
+    this.onRetry,
   });
+  final VoidCallback? onRetry;
 
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -2179,6 +2184,12 @@ class _PlayerStub extends StatelessWidget {
                 color: Colors.white.withValues(alpha: 0.7),
               ),
             ),
+            if (onRetry != null)
+              TextButton.icon(
+                onPressed: onRetry,
+                icon: const Icon(Icons.refresh_rounded),
+                label: const Text('Noch einmal'),
+              ),
           ],
         ),
       ),

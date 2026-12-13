@@ -6,7 +6,7 @@
 /// Architektur-Entscheidung).
 ///
 /// Response-Shape ist exakt identisch zum Worker-Endpoint, damit die
-/// existierenden Screens (vorhang_home_tab, vorhang_modules_screen) ohne
+/// existierenden Screens (world_learn_screen) ohne
 /// Parser-Änderung weiterlaufen.
 library;
 
@@ -86,11 +86,6 @@ class VorhangService {
           .add(enriched);
     }
 
-    final completedCodes = progressMap.values
-        .where((p) => p['completed_at'] != null)
-        .map((p) => p['module_code'] as String)
-        .toSet();
-
     // Admin-Overrides laden.
     // 2026-06-07 BUGFIX: Worker schreibt admin_module_access.user_id mit
     // widget.user.userId aus dem Admin-Sheet. Das ist entweder die
@@ -157,17 +152,8 @@ class VorhangService {
     for (final list in branches.values) {
       for (final m in list) {
         final code = m['module_code'] as String;
-        final prereqsRaw = m['prerequisites'];
-        final prereqs = (prereqsRaw is List)
-            ? prereqsRaw.whereType<String>().where((c) => c != code).toList()
-            : const <String>[];
-
-        // Admin-Override hat Vorrang vor normaler Prerequisite-Logik
-        if (adminOverrides.containsKey(code)) {
-          m['is_unlocked'] = adminOverrides[code];
-        } else {
-          m['is_unlocked'] = prereqs.every(completedCodes.contains);
-        }
+        // Every lesson is open. Only an admin can still close one.
+        m['is_unlocked'] = adminOverrides[code] ?? true;
         m['is_completed'] = progressMap[code]?['completed_at'] != null;
         if (m['is_completed'] == true) completedCount++;
       }

@@ -5,9 +5,9 @@ import worker from './api-worker.js';
 import {
   buildContext, buildSymbolLine, cleanSourceName, cleanTechniques, contributionHash, feste, cleanWikitext, datedSentences, deHerkunft, enEtymologyStep,
   enSection, findYear, HILFE_TEXT, mergeTitleYears, missingData, MIN_TEXTE, pageTerm, parseCommonsFiles,
-  parseGeoSearch, parseInat, parseNearEvents, parseSefaria, parseSefariaWords, parseWeather, parseWiktDefinitions,
-  questionType, scaifeLines, settleExample, sourceKey, summarizeSource, TEXTE, wdYear, wikisourcePoem,
-  wikisourceVerses, yearLabel,
+  parseGeoSearch, parseInat, parseNearEvents, parseSefariaWords, parseWeather, parseWiktDefinitions,
+  questionType, settleExample, sourceKey, summarizeSource, TEXTE, wdYear,
+  yearLabel,
 } from './src/routes/welten_wissen.js';
 
 const realFetch = globalThis.fetch;
@@ -84,25 +84,25 @@ test('en.wiktionary steps: old and new template styles', () => {
 });
 
 // ── old texts ──
-test('Sefaria: only free licenses, Hebrew cleaned', () => {
-  const out = parseSefaria({ versions: [
-    { language: 'he', license: 'CC-BY-SA', versionTitle: 'MAM', text: ['<big>בְּ</big>רֵאשִׁית&thinsp;׀&thinsp;x {פ}'] },
-    { language: 'en', license: 'CC-BY-NC', versionTitle: 'JPS', text: ['nope'] },
-    { language: 'en', license: 'Public Domain', versionTitle: 'Bernfeld [de]', text: ['Im Anfang'] },
-  ] });
-  assert.deepEqual(out.original, ['בְּרֵאשִׁית ׀ x']);
-  assert.deepEqual(out.uebersetzung, ['Im Anfang']);
-  assert.equal(out.uebersetzungSprache, 'de');
+test('old texts carry original, German translation and free sources', () => {
+  assert.equal(new Set(TEXTE.map((t) => t.id)).size, TEXTE.length);
+  for (const id of ['bereschit', 'schma', 'psalm23', 'kohelet3', 'ilias1', 'odyssee1', 'aeneis1', 'metamorphosen1', 'nasadiya', 'agni']) {
+    assert.ok(TEXTE.some((t) => t.id === id), id);
+  }
+  for (const t of TEXTE) {
+    assert.ok(['he', 'grc', 'la', 'sa'].includes(t.sprache));
+    assert.ok(t.original.length > 0 && t.uebersetzung.length > 0, t.id);
+    assert.equal(t.uebersetzungSprache, 'de');
+    assert.match(t.quelleOriginal.url, /^https?:/);
+    assert.match(t.quelleUebersetzung.url, /^https?:/);
+  }
 });
 
-test('Scaife lines, Wikisource poem and verses', () => {
-  const html = '<text-part class="book" reference="1"><text-part class=" leaf o" reference="1.1"><t>In</t> <t>nova</t><t>,</t></text-part><text-part class=" leaf o" reference="1.2"><t>corpora</t><t>;</t></text-part></text-part>';
-  assert.deepEqual(scaifeLines(html), ['In nova,', 'corpora;']);
-  assert.deepEqual(wikisourcePoem('x<poem><span>अग्निमीळे ।\nहोतारं ॥१॥\n</span></poem>'), ['अग्निमीळे ।', 'होतारं ॥१॥']);
-  assert.deepEqual(wikisourceVerses('<div>Header</div><p>1. THEN was not<br>     What covered in?</p><p>2. Death was not</p>'),
-    ['1. THEN was not', 'What covered in?', '2. Death was not']);
-  assert.ok(TEXTE.every((t) => ['he', 'grc', 'la', 'sa'].includes(t.sprache)));
-  assert.equal(new Set(TEXTE.map((t) => t.id)).size, TEXTE.length);
+test('an old text needs no archive', async () => {
+  const r = await call('/api/welten/text?id=ilias1');
+  assert.equal(r.status, 200);
+  assert.equal(r.body.sprachName, 'Altgriechisch');
+  assert.match(r.body.uebersetzung[0], /^Singe den Zorn/);
 });
 
 test('word lookups', () => {

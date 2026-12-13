@@ -950,7 +950,7 @@ const List<Map<String, String>> _kPaths = [
     'from': 'Tiphareth',
     'to': 'Hod',
     'letter': 'Samekh ס',
-    'tarot': 'Die Mäßigkeit (XIV)',
+    'tarot': 'Die Mäßigung (XIV)',
     'meaning': 'Das rechte Maß'
   },
   {

@@ -8,6 +8,8 @@ import '../../../services/tone_wav.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../data/ursprung/originalakten.dart';
+import '../../../widgets/ursprung/original_seiten.dart';
 import '../../../widgets/wb_empty_text.dart';
 
 /// Gateway-Kammer -- CIA Hemi-Sync Meditation Trainer
@@ -444,6 +446,16 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                       letterSpacing: 0,
                     ),
                   ),
+                ),
+                const SizedBox(height: 24),
+                const OriginalSeiten(
+                  titel: 'Der Bericht der US-Armee',
+                  text: 'Am 9. Juni 1983 schickte Oberstleutnant Wayne '
+                      'McDonnell seinem Vorgesetzten eine Untersuchung des '
+                      'Gateway-Programms. Seit 2003 ist sie freigegeben. Hier '
+                      'sind die wichtigsten Seiten auf Englisch, darunter '
+                      'steht jeweils kurz auf Deutsch, worum es geht.',
+                  bilder: gatewaySeiten,
                 ),
               ] else ...[
                 // Running state

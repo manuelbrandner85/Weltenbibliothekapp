@@ -29,6 +29,9 @@ import 'tools/rv_trainer_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb_empty_text.dart';
+import '../../data/ursprung/lektion_videos.dart';
+import '../../data/ursprung/originalakten.dart';
+import '../../widgets/ursprung/original_seiten.dart';
 
 /// 🌀 URSPRUNG Lesson Screen
 ///
@@ -678,8 +681,9 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
 
   // ── Tab 5: Videos ─────────────────────────────────────────────
   Widget _buildVideosTab() {
-    // Lazy-load videos on first view
-    if (_videos.isEmpty && !_loadingVideos && !_videosTried) {
+    final feste = lektionVideos[widget.moduleCode] ?? const <LektionVideo>[];
+    // Without chosen videos the search starts on the first view.
+    if (feste.isEmpty && _videos.isEmpty && !_loadingVideos && !_videosTried) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _fetchVideos());
     }
     return ListView(
@@ -691,18 +695,19 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
             children: [
               const Icon(Icons.play_circle_outline, color: _gold, size: 22),
               const SizedBox(width: 8),
-              const Text(
-                'Vertiefung · Videos',
-                style: TextStyle(
-                  color: _gold,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0,
+              const Expanded(
+                child: Text(
+                  'Videos zur Lektion',
+                  style: TextStyle(
+                    color: _gold,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0,
+                  ),
                 ),
               ),
-              const Spacer(),
               IconButton(
-                tooltip: 'Aktualisieren',
+                tooltip: 'Nach Videos suchen',
                 onPressed: _loadingVideos
                     ? null
                     : () {
@@ -715,12 +720,30 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
           ),
         ),
         const SizedBox(height: 8),
+        for (final v in feste) _festesVideo(v),
+        if (feste.isNotEmpty && !_videosTried)
+          TextButton.icon(
+            onPressed: _loadingVideos ? null : _fetchVideos,
+            icon: const Icon(Icons.search, color: _gold, size: 18),
+            label: const Text('Weitere Videos suchen',
+                style: TextStyle(color: _gold)),
+          ),
+        if (feste.isNotEmpty && _videos.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
+            child: Text(
+              'Diese Videos hat die Suche gefunden. Wir haben sie nicht '
+              'ausgewählt.',
+              style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
+            ),
+          ),
         if (_loadingVideos)
           const Padding(
             padding: EdgeInsets.all(32),
             child: WBLoading(world: WBWorld.ursprung),
           )
-        else if (_videos.isEmpty)
+        else if (_videos.isEmpty && _videosTried)
           Padding(
             padding: const EdgeInsets.all(24),
             child: Column(
@@ -729,7 +752,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                     color: _gold.withValues(alpha: 0.4), size: 48),
                 const SizedBox(height: 12),
                 WBEmptyText(
-                  'Keine Videos verfügbar.',
+                  'Die Suche hat gerade nichts gefunden.',
                   style: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
                 ),
               ],
@@ -737,6 +760,56 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
           )
         else
           for (final v in _videos) _buildVideoCard(v),
+      ],
+    );
+  }
+
+  Widget _festesVideo(LektionVideo v) {
+    final text = Padding(
+      padding: const EdgeInsets.fromLTRB(4, 0, 4, 18),
+      child: Text(
+        v.englisch ? '${v.hinweis} Auf Englisch.' : v.hinweis,
+        style: TextStyle(
+            color: Colors.white.withValues(alpha: 0.75),
+            fontSize: 14,
+            height: 1.4),
+      ),
+    );
+    if (v.videoId.isNotEmpty) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildVideoCard({
+            'title': v.titel,
+            'videoId': v.videoId,
+            'channel': v.kanal,
+          }),
+          text,
+        ],
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        InkWell(
+          onTap: () => launchUrl(Uri.parse(v.url),
+              mode: LaunchMode.externalApplication),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
+            child: Row(children: [
+              const Icon(Icons.play_circle_outline, color: _gold, size: 28),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  '${v.titel}\n${v.kanal}',
+                  style: const TextStyle(
+                      color: Colors.white, fontSize: 14, height: 1.4),
+                ),
+              ),
+            ]),
+          ),
+        ),
+        text,
       ],
     );
   }
@@ -993,6 +1066,10 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
           ),
         if (begleiter)
           LektionBild(world: WBWorld.ursprung, code: widget.moduleCode),
+          OriginalSeiten(
+            titel: 'Die Originalseite dazu',
+            bilder: originalseitenZurLektion[widget.moduleCode] ?? const [],
+          ),
         ..._richTextBloecke(text),
         if (begleiter) LektionQuellen(_module?['sources'], farbe: _gold),
         // Reading companion below the theory.

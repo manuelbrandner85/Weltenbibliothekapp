@@ -210,7 +210,7 @@ class _OriginalSourcesViewState extends State<OriginalSourcesView> {
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,
                           style: grey),
-                    RtSourceLine(i.source, i.url, strength: i.strength),
+                    RtSourceLine(i.source, i.url),
                   ],
                 ),
               ));
@@ -236,6 +236,15 @@ class _OriginalSourcesViewState extends State<OriginalSourcesView> {
         },
       );
 }
+
+/// Claims to tap on an empty page.
+const claimExamples = [
+  'Handystrahlung macht Krebs',
+  'Alles gehört BlackRock',
+  'Agenda 2030 schafft das Eigentum ab',
+  'Die Atlantik-Brücke steuert die Medien',
+  'Contergan galt als sicher für Schwangere',
+];
 
 class ClaimCheckScreen extends StatefulWidget {
   const ClaimCheckScreen({super.key});
@@ -279,6 +288,29 @@ class _ClaimCheckScreenState extends State<ClaimCheckScreen> {
             onPressed: _search,
             child: const Text('Prüfen'),
           ),
+          if (_claim.isEmpty) ...[
+            const SizedBox(height: 16),
+            const Text('Oder tipp ein Beispiel an:',
+                style: TextStyle(color: Colors.white70, fontSize: 14)),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final b in claimExamples)
+                  ActionChip(
+                    label: Text(b),
+                    labelStyle: const TextStyle(color: Colors.white70),
+                    backgroundColor: const Color(0xFF1B1C21),
+                    side: const BorderSide(color: Colors.white12),
+                    onPressed: () {
+                      _input.text = b;
+                      _search();
+                    },
+                  ),
+              ],
+            ),
+          ],
           if (_claim.isNotEmpty) ClaimCheckView(_claim, key: ValueKey(_claim)),
         ],
       );

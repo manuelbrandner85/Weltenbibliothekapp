@@ -30,10 +30,10 @@ import 'profile_settings_screen.dart';
 // 🎨 NEW: Animation System
 // 🎨 NEW: Enhanced Themes
 import '../widgets/tutorial_overlay.dart';
-import '../data/hidden_facts.dart';
 import '../data/achievement_data.dart';
 import '../services/achievement_service.dart';
 import 'easter_egg/easter_egg_sheet.dart';
+import 'easter_egg/hidden_facts_screen.dart';
 
 import '../services/storage_service.dart';
 import '../widgets/global_search_sheet.dart';
@@ -1494,139 +1494,14 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
     }
   }
 
-  // v5.40 - 2.1: Hidden Facts Dialog
-  void _showHiddenFacts() {
-    int currentFactIndex = 0;
-    final facts = HiddenFacts.getAllFacts();
-
-    showDialog(
-      context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setState) {
-          final fact = facts[currentFactIndex];
-          return WBAlertDialog(
-            backgroundColor: Colors.black.withValues(alpha: 0.95),
-            shape: WBSlabShape(
-              borderRadius: BorderRadius.circular(20),
-            ),
-            title: Row(
-              children: [
-                const Icon(Icons.auto_stories, color: Color(0xFFFFD700)),
-                const SizedBox(width: 10),
-                Text(
-                  '${fact['title']}',
-                  style: const TextStyle(color: Colors.white, fontSize: 20),
-                ),
-              ],
-            ),
-            content: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
-                    ),
-                    decoration: WBBoxDecoration(
-                      color: const Color(0xFF2196F3).withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(
-                      fact['category']!,
-                      style: const TextStyle(
-                        color: Color(0xFF4AAFFF),
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    fact['fact']!,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      height: 1.5,
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: List.generate(
-                      facts.length,
-                      (index) => Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 3),
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: currentFactIndex == index
-                              ? const Color(0xFFFFD700)
-                              : Colors.white24,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Center(
-                    child: Text(
-                      'Fact ${currentFactIndex + 1} von ${facts.length}',
-                      style: const TextStyle(
-                        color: Colors.white38,
-                        fontSize: 14,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            actions: [
-              // v5.41 - FIX 2: Zurück zum Easter Egg statt schließen
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  _showEasterEgg();
-                },
-                child: const Text(
-                  'Zurück zum versteckten Menü',
-                  style: TextStyle(color: Color(0xFFFFD700)),
-                ),
-              ),
-              if (currentFactIndex > 0)
-                TextButton(
-                  onPressed: () {
-                    setState(() {
-                      currentFactIndex--;
-                    });
-                  },
-                  child: const Text(
-                    '← Zurück',
-                    style: TextStyle(color: Color(0xFF4AAFFF)),
-                  ),
-                ),
-              if (currentFactIndex < facts.length - 1)
-                TextButton(
-                  onPressed: () {
-                    setState(() {
-                      currentFactIndex++;
-                    });
-                    if (currentFactIndex == facts.length - 1) {
-                      _unlockAchievement('hidden_facts_scholar');
-                    }
-                  },
-                  child: const Text(
-                    'Weiter',
-                    style: TextStyle(color: Color(0xFF4AAFFF)),
-                  ),
-                ),
-            ],
-          );
-        },
-      ),
-    );
-  }
+  void _showHiddenFacts() => Navigator.push<void>(
+        context,
+        MaterialPageRoute(
+          builder: (_) => HiddenFactsScreen(
+            onAlleGelesen: () => _unlockAchievement('hidden_facts_scholar'),
+          ),
+        ),
+      );
 
   // v5.40 - 2.3: Achievements Dialog
   void _showAchievements() {
@@ -1639,7 +1514,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
           children: [
             Icon(Icons.emoji_events, color: Color(0xFFFFD700)),
             SizedBox(width: 10),
-            Text('Achievements', style: TextStyle(color: Colors.white)),
+            Text('Auszeichnungen', style: TextStyle(color: Colors.white)),
           ],
         ),
         content: SizedBox(
@@ -1671,7 +1546,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                         ),
                       ),
                       const Text(
-                        'Freigeschaltete Achievements',
+                        'Auszeichnungen erreicht',
                         style: TextStyle(color: Colors.white70, fontSize: 14),
                       ),
                     ],
@@ -1865,16 +1740,13 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
   // v5.40 - 4.1: Share Portal Stats
   void _sharePortalStats() {
     final statsText = '''
-🌀 WELTENBIBLIOTHEK - Meine Portal-Stats
+Mein Weg durch die Weltenbibliothek
 
-📊 Statistiken:
-• Portal-Taps: $_totalPortalTaps
-• Welten-Wechsel: $_worldSwitchCount
-• Achievements: ${_unlockedAchievements.length}/${AchievementData.getAllAchievements().length}
-• Farbschema: $_currentColorScheme
-${_goldenPortalUnlocked ? '• 👑 Goldenes Portal FREIGESCHALTET!' : ''}
-
-🎮 Entdecke die Weltenbibliothek selbst!
+Portal berührt: $_totalPortalTaps
+Welt gewechselt: $_worldSwitchCount
+Auszeichnungen: ${_unlockedAchievements.length}/${AchievementData.getAllAchievements().length}
+Farbe des Portals: $_currentColorScheme
+${_goldenPortalUnlocked ? 'Das goldene Portal ist offen.' : ''}
 ''';
 
     // Show share dialog (web-compatible)
@@ -1887,7 +1759,7 @@ ${_goldenPortalUnlocked ? '• 👑 Goldenes Portal FREIGESCHALTET!' : ''}
           children: [
             Icon(Icons.share, color: Color(0xFFFFD700)),
             SizedBox(width: 10),
-            Text('Stats teilen', style: TextStyle(color: Colors.white)),
+            Text('Meinen Stand teilen', style: TextStyle(color: Colors.white)),
           ],
         ),
         content: Column(
@@ -1911,7 +1783,7 @@ ${_goldenPortalUnlocked ? '• 👑 Goldenes Portal FREIGESCHALTET!' : ''}
             ),
             const SizedBox(height: 16),
             const Text(
-              'Kopiere den Text und teile ihn auf Social Media!',
+              'Kopiere den Text und schick ihn, wem du magst.',
               style: TextStyle(color: Colors.white54, fontSize: 14),
               textAlign: TextAlign.center,
             ),
@@ -1963,7 +1835,7 @@ ${_goldenPortalUnlocked ? '• 👑 Goldenes Portal FREIGESCHALTET!' : ''}
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Text(
-                        'Achievement freigeschaltet!',
+                        'Neue Auszeichnung',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 14,

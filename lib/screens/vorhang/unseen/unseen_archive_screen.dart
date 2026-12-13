@@ -12,10 +12,9 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../data/unseen_archive.dart';
 import '../../../services/shared_answers.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
-import '../../../widgets/live/live_picture.dart';
 import '../../../widgets/wb/wb_remote_picture.dart';
 import '../../../widgets/wb/wb_world_home.dart';
-import 'unseen_screen.dart';
+import '../../../widgets/welten/pages_bild.dart';
 
 const _text = TextStyle(color: Colors.white, fontSize: 16, height: 1.45);
 const _quiet = TextStyle(color: Colors.white70, fontSize: 14, height: 1.4);
@@ -45,16 +44,43 @@ Uri _commons(ArchivePicture p) => Uri.https(
       '/wiki/File:${p.page.replaceAll(' ', '_')}',
     );
 
-Widget _picture(ArchivePicture p, double size, BoxFit fit) => WBRemotePicture(
-      p.asset,
-      width: size,
-      height: size,
-      fit: fit,
-      semanticLabel: p.title,
-      fallback: SizedBox(
-        width: size,
-        height: size,
-        child: const Icon(Icons.image, color: Colors.white24),
+Widget _picture(ArchivePicture p, double size, BoxFit fit, {String? label}) =>
+    p.asset.startsWith('vorhang/')
+        ? Semantics(
+            image: true,
+            label: label ?? p.title,
+            child: PagesBild(p.asset, width: size, height: size, fit: fit),
+          )
+        : WBRemotePicture(
+            p.asset,
+            width: size,
+            height: size,
+            fit: fit,
+            semanticLabel: label ?? p.title,
+            fallback: SizedBox(
+              width: size,
+              height: size,
+              child: const Icon(Icons.image, color: Colors.white24),
+            ),
+          );
+
+/// Cover or first page from the Internet Archive.
+Widget _cover(ArchiveItem i, double width, double height) => ClipRRect(
+      borderRadius: BorderRadius.circular(8),
+      child: Image.network(
+        i.vorschau,
+        width: width,
+        height: height,
+        fit: BoxFit.cover,
+        excludeFromSemantics: true,
+        errorBuilder: (_, __, ___) => SizedBox(
+          width: width,
+          height: height,
+          child: const ColoredBox(
+            color: Color(0xFF15161A),
+            child: Icon(Icons.image_outlined, color: Colors.white38),
+          ),
+        ),
       ),
     );
 
@@ -79,8 +105,8 @@ class UnseenArchiveScreen extends StatelessWidget {
       title: 'Originale',
       children: [
         const Text(
-          'Hier ist nichts nachgestellt. Bei jedem Stück stehen Herkunft und '
-          'Ergebnis der Prüfung, soweit es eine gab.',
+          'Hier ist nichts nachgestellt. Bei jedem Stück steht, woher es '
+          'kommt und was man darüber weiß.',
           style: _text,
         ),
         const SizedBox(height: 8),
@@ -129,7 +155,7 @@ class UnseenArchiveScreen extends StatelessWidget {
         way(
           Icons.folder_open,
           'Geheimakten',
-          'Freigegebene Akten des US-Geheimdienstes',
+          '${archiveFiles.length} freigegebene US-Akten, Seite für Seite',
           const ArchiveItemsScreen(title: 'Geheimakten', items: archiveFiles),
         ),
         way(
@@ -175,8 +201,7 @@ class ArchivePicturesScreen extends StatelessWidget {
                 child: _picture(p, 64, BoxFit.cover),
               ),
               title: Text(p.title, style: _text),
-              subtitle: Text('${p.when}\n${proofText[p.proof]}', style: _quiet),
-              isThreeLine: true,
+              subtitle: Text(p.when, style: _quiet),
               onTap: () => _go(context, ArchivePictureScreen(picture: p)),
             ),
         ],
@@ -207,7 +232,7 @@ class ArchivePictureScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        Text('${p.when}. ${proofText[p.proof]}.', style: _quiet),
+        Text(p.when, style: _quiet),
         const SizedBox(height: 12),
         Text(p.told, style: _text),
         const SizedBox(height: 12),
@@ -279,11 +304,12 @@ class _ArchiveQuizScreenState extends State<ArchiveQuizScreen> {
               p,
               box.maxWidth.clamp(0, 480).toDouble(),
               BoxFit.contain,
+              label: 'Bild ${_at + 1}',
             ),
           ),
         ),
         const SizedBox(height: 12),
-        Text(p.told, style: _text),
+        Text(p.frage.isEmpty ? p.told : p.frage, style: _text),
         const SizedBox(height: 12),
         if (_guess == null)
           Wrap(
@@ -302,7 +328,7 @@ class _ArchiveQuizScreenState extends State<ArchiveQuizScreen> {
             ],
           )
         else ...[
-          Text('Lösung: ${proofText[p.proof]}',
+          Text('Lösung: ${p.loesung}',
               style: _text.copyWith(color: const Color(0xFFE8D6A0))),
           const SizedBox(height: 4),
           Text(p.known, style: _text),
@@ -348,7 +374,9 @@ class ArchiveItemsScreen extends StatelessWidget {
   final List<ArchiveItem> items;
 
   void _tap(BuildContext context, ArchiveItem item) {
-    if (item.parts.isEmpty) {
+    if (item.seiten > 0) {
+      _go(context, ArchiveReadScreen(item: item));
+    } else if (item.parts.isEmpty) {
       _open(context, Uri.https('archive.org', '/details/${item.id}'));
     } else {
       _go(
@@ -362,28 +390,123 @@ class ArchiveItemsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final outside = items.every((i) => i.parts.isEmpty);
     return WBSubPage(
       world: WBWorld.vorhang,
       title: title,
       children: [
-        if (outside)
-          const Text(
-            'Antippen öffnet das Original beim Internet Archive.',
-            style: _quiet,
-          ),
         for (final i in items)
           ListTile(
             contentPadding: const EdgeInsets.symmetric(vertical: 6),
+            leading: _cover(i, 48, 64),
             title: Text(i.title, style: _text),
-            subtitle: Text('${i.sub}\n${i.text}', style: _quiet),
-            isThreeLine: true,
+            subtitle: Text(
+              i.seiten > 0 ? i.sub : '${i.sub}\n${i.text}',
+              style: _quiet,
+            ),
             trailing: Icon(
-              i.parts.isEmpty ? Icons.open_in_new : Icons.play_arrow,
+              i.seiten > 0
+                  ? Icons.chevron_right
+                  : i.parts.isEmpty
+                      ? Icons.open_in_new
+                      : Icons.play_arrow,
               color: Colors.white54,
             ),
             onTap: () => _tap(context, i),
           ),
+      ],
+    );
+  }
+}
+
+/// Scanned file or book: what it says, then every page to leaf through.
+class ArchiveReadScreen extends StatefulWidget {
+  const ArchiveReadScreen({super.key, required this.item});
+
+  final ArchiveItem item;
+
+  @override
+  State<ArchiveReadScreen> createState() => _ArchiveReadScreenState();
+}
+
+class _ArchiveReadScreenState extends State<ArchiveReadScreen> {
+  int _at = 0;
+
+  void _to(int n) =>
+      setState(() => _at = n.clamp(0, widget.item.seiten - 1));
+
+  @override
+  Widget build(BuildContext context) {
+    final i = widget.item;
+    return WBSubPage(
+      world: WBWorld.vorhang,
+      title: i.title,
+      children: [
+        Text(i.sub, style: _quiet),
+        const SizedBox(height: 8),
+        Text(i.text, style: _text),
+        const SizedBox(height: 16),
+        Semantics(
+          image: true,
+          label: 'Original, Seite ${_at + 1} von ${i.seiten}',
+          child: AspectRatio(
+            aspectRatio: 0.77,
+            child: ColoredBox(
+              color: const Color(0xFF15161A),
+              child: InteractiveViewer(
+                key: ValueKey(_at),
+                maxScale: 5,
+                child: Image.network(
+                  i.seite(_at),
+                  fit: BoxFit.contain,
+                  excludeFromSemantics: true,
+                  loadingBuilder: (_, child, p) => p == null
+                      ? child
+                      : const Center(child: CircularProgressIndicator()),
+                  errorBuilder: (_, __, ___) => const Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(16),
+                      child: Text(_offline, style: _quiet),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        Row(
+          children: [
+            IconButton(
+              tooltip: 'Seite zurück',
+              color: Colors.white,
+              icon: const Icon(Icons.chevron_left),
+              onPressed: _at == 0 ? null : () => _to(_at - 1),
+            ),
+            Expanded(
+              child: Text(
+                'Seite ${_at + 1} von ${i.seiten}',
+                textAlign: TextAlign.center,
+                style: _quiet,
+              ),
+            ),
+            IconButton(
+              tooltip: 'Seite vor',
+              color: Colors.white,
+              icon: const Icon(Icons.chevron_right),
+              onPressed: _at == i.seiten - 1 ? null : () => _to(_at + 1),
+            ),
+          ],
+        ),
+        if (i.seiten > 12)
+          Slider(
+            value: _at.toDouble(),
+            max: i.seiten - 1,
+            divisions: i.seiten - 1,
+            label: '${_at + 1}',
+            activeColor: const Color(0xFFEBBE3A),
+            onChanged: (v) => _to(v.round()),
+          ),
+        const Text('Mit zwei Fingern wird die Seite größer.', style: _quiet),
+        _Origin(id: i.id),
       ],
     );
   }
@@ -517,13 +640,7 @@ class ArchiveListenScreen extends StatelessWidget {
         world: WBWorld.vorhang,
         title: item.title,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: const SizedBox(
-              height: 160,
-              child: LivePicture('assets/ghosts/oben.webp', shade: 0),
-            ),
-          ),
+          Center(child: _cover(item, 160, 160)),
           const SizedBox(height: 12),
           Text(item.sub, style: _quiet),
           Text(item.text, style: _text),
@@ -635,7 +752,7 @@ class ArchiveSoundsScreen extends StatelessWidget {
         children: [
           for (final s in archiveSounds) ...[
             _PlayList(parts: [(s.title, Uri.parse(s.url))]),
-            Text('${s.sub}. ${proofText[s.proof]}.', style: _quiet),
+            Text(s.sub, style: _quiet),
             Text(s.text, style: _text),
             Text('Aufnahme: ${s.by}, über Wikimedia Commons', style: _quiet),
             const SizedBox(height: 20),

@@ -4,9 +4,11 @@ import 'lehre.dart';
 import 'lehre_48_gesetze.dart';
 import 'lehre_energie.dart';
 import 'lehre_materie.dart';
+import 'lehre_neu.dart';
 import 'lehre_ursprung.dart';
 import 'lehre_vorhang_einfluss.dart';
 import 'lehre_vorhang_klassiker.dart';
+import 'lehre_vorhang_meinung.dart';
 
 /// Every teaching, each world's in its own order.
 const List<Lehre> alleLehren = [
@@ -14,8 +16,10 @@ const List<Lehre> alleLehren = [
   ...lehrenEnergie,
   lehre48Gesetze,
   ...lehrenVorhangKlassiker,
+  ...lehrenVorhangMeinung,
   ...lehrenVorhangEinfluss,
   ...lehrenUrsprung,
+  ...lehrenNeu,
 ];
 
 /// Teachings of one world ('materie', 'energie', 'vorhang', 'ursprung').

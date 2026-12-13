@@ -12,7 +12,7 @@
 //   WissenService.instance.erklaeren(begriff, ...)    -> WissenErklaerung
 //   WissenService.instance.zusammenfassung(titel, t)  -> WissenZusammenfassung
 //   WissenService.instance.lernfragen(titel, text)    -> List<Lernfrage>
-//   WissenService.instance.beleg(aussage)             -> BelegInfo
+//   WissenService.instance.einordnung(aussage)        -> sentence
 //   WissenService.instance.luecken()                  -> admin gap list
 //
 // Personal data stays on the phone (SharedPreferences), visible and deletable:
@@ -27,7 +27,6 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config/api_config.dart';
-import '../widgets/beleg_staerke.dart';
 import 'admin_api_client.dart';
 
 class WissenFehler implements Exception {
@@ -112,7 +111,6 @@ class WissenTreffer {
     this.id,
     this.auszug = '',
     this.quelleUrl,
-    this.beleg,
     this.aehnlichkeit,
   });
 
@@ -122,7 +120,6 @@ class WissenTreffer {
   final WissenOrt ort;
   final String auszug;
   final String? quelleUrl;
-  final BelegInfo? beleg;
   final double? aehnlichkeit;
 
   factory WissenTreffer.fromJson(Map<String, dynamic> j) => WissenTreffer(
@@ -132,7 +129,6 @@ class WissenTreffer {
         ort: WissenOrt.fromJson(j['ort']),
         auszug: (j['auszug'] ?? '').toString(),
         quelleUrl: j['quelle_url']?.toString(),
-        beleg: BelegInfo.fromJson(j['beleg']),
         aehnlichkeit: (j['aehnlichkeit'] as num?)?.toDouble(),
       );
 
@@ -143,7 +139,6 @@ class WissenTreffer {
         'ort': ort.toJson(),
         'auszug': auszug,
         if (quelleUrl != null) 'quelle_url': quelleUrl,
-        if (beleg != null) 'beleg': beleg!.toJson(),
       };
 
   /// "Vorhang · Lektion" or "Offene Quelle".
@@ -180,14 +175,12 @@ class WissenAntwort {
     required this.nichts,
     required this.saetze,
     required this.fundstellen,
-    this.beleg,
   });
 
   /// True: "Dazu steht in der Bibliothek nichts."
   final bool nichts;
   final List<WissenSatz> saetze;
   final List<WissenTreffer> fundstellen;
-  final BelegInfo? beleg;
 
   factory WissenAntwort.fromJson(Map<String, dynamic> j) => WissenAntwort(
         nichts: j['nichts'] == true,
@@ -203,7 +196,6 @@ class WissenAntwort {
               ),
         ],
         fundstellen: trefferListe(j['fundstellen']),
-        beleg: BelegInfo.fromJson(j['beleg']),
       );
 }
 
@@ -262,7 +254,6 @@ class WissenErklaerung {
     required this.herkunft,
     required this.querverweise,
     this.verbunden = const [],
-    this.beleg,
   });
 
   final String begriff;
@@ -270,7 +261,6 @@ class WissenErklaerung {
   final String herkunft;
   final List<WissenTreffer> querverweise;
   final List<WissenBegriff> verbunden;
-  final BelegInfo? beleg;
 }
 
 class Kernaussage {
@@ -441,7 +431,6 @@ class WissenService {
         for (final v in (j['verbunden'] as List? ?? const []))
           if (v is Map) WissenBegriff.fromJson(Map<String, dynamic>.from(v)),
       ],
-      beleg: BelegInfo.fromJson(j['beleg']),
     );
   }
 
@@ -484,11 +473,15 @@ class WissenService {
     ];
   }
 
-  Future<BelegInfo?> beleg(String aussage, {String quelle = ''}) async =>
-      BelegInfo.fromJson((await _post('/api/wissen/beleg', {
-        'aussage': aussage,
-        'quelle': quelle,
-      }))['beleg']);
+  /// One plain sentence on what is known about [aussage], without a level.
+  /// Empty when the server has nothing to say.
+  Future<String> einordnung(String aussage, {String quelle = ''}) async {
+    final b = (await _post('/api/wissen/beleg', {
+      'aussage': aussage,
+      'quelle': quelle,
+    }))['beleg'];
+    return b is Map ? (b['grund'] ?? '').toString().trim() : '';
+  }
 
   /// Size of the memory: passages, passages with meaning, terms.
   Future<Map<String, int>> stand() async {

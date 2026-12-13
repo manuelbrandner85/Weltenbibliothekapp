@@ -1,16 +1,22 @@
 // Texts of the Spirit tools by tile title, and which tools share one tile.
 
+import '../../data/crystal_library.dart';
+
 class SpiritToolInfo {
   const SpiritToolInfo({
-    required this.subtitle,
+    required String subtitle,
     required this.help,
     required this.words,
     this.name,
     this.tab,
     this.leader,
-  });
+  }) : _subtitle = subtitle;
 
-  final String subtitle;
+  final String _subtitle;
+
+  /// Counts come from the data, so they cannot grow old.
+  String get subtitle =>
+      _subtitle.replaceFirst('{steine}', '${crystalLibrary.length}');
 
   /// "So geht's".
   final String help;
@@ -185,6 +191,36 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     tab: 'Quiz',
     leader: 'Numerologie',
   ),
+  'Enneagramm': SpiritToolInfo(
+    subtitle: '36 Fragen zu neun Typen',
+    help:
+        'Antworte, wie du wirklich bist, und nicht, wie du gern wärst. Danach siehst du, welcher der neun Typen dir am nächsten kommt.',
+    words: 'persönlichkeit typ test charakter flügel',
+  ),
+  'Ikigai': SpiritToolInfo(
+    subtitle: 'Vier Fragen nach deinem Sinn',
+    help:
+        'Schreib zu jeder Frage auf, was dir einfällt. Deine Antworten stehen danach in deinem Tagebuch.',
+    words: 'sinn beruf japan lebensziel freude',
+  ),
+  'Handlinien': SpiritToolInfo(
+    subtitle: 'Vier Linien deiner Hand',
+    help:
+        'Such die vier Linien in deiner Hand und tippe an, wie sie bei dir aussehen.',
+    words: 'handlesen chiromantie hand lebenslinie herzlinie palmistry',
+  ),
+  'Krafttiere': SpiritToolInfo(
+    subtitle: 'Tiere und ihre Bedeutung',
+    help:
+        'Such ein Tier und lies, was verschiedene Völker über es erzählen.',
+    words: 'tier totem schamane wolf adler bär',
+  ),
+  'Astralreisen': SpiritToolInfo(
+    subtitle: 'Tagebuch für Reisen im Schlaf',
+    help:
+        'Schreib auf, was du außerhalb deines Körpers erlebt hast. Du findest hier auch Wege, die andere beschreiben.',
+    words: 'außerkörperlich obe astral klartraum luzid seele schlaf',
+  ),
   'Archetypen': SpiritToolInfo(
     subtitle: 'Deine inneren Muster',
     help:
@@ -276,7 +312,7 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     words: 'frage entscheidung antwort',
   ),
   'Kristalle': SpiritToolInfo(
-    subtitle: '70 Steine und ihre Bedeutung',
+    subtitle: '{steine} Steine und ihre Bedeutung',
     help:
         'Suche einen Stein und lies, wofür er in der Tradition steht. Steine ersetzen keinen Arzt.',
     words: 'stein edelstein heilstein schutz liebe',
@@ -354,6 +390,15 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     help:
         'Wähle einen Ton und stell die Lautstärke leise ein. Für binaurale Töne brauchst du Kopfhörer.',
     words: 'musik solfeggio 432 528 schlaf ruhe klang',
+    tab: 'Auswahl',
+  ),
+  'Frequenz-Generator': SpiritToolInfo(
+    subtitle: 'Töne von 1 bis 40 Hz selbst einstellen',
+    help:
+        'Schieb den Regler auf das Tempo, das du hören willst, oder wähle eine Stufe. Für die Schwebung brauchst du Kopfhörer.',
+    words: 'delta theta alpha beta gamma schumann binaural ton klang',
+    tab: 'Selbst einstellen',
+    leader: 'Frequenzen',
   ),
   'Akasha-Chronik': SpiritToolInfo(
     subtitle: 'Tagebuch mit Stimmung',
@@ -372,6 +417,14 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     help: 'Wähle eine Form und sieh zu, wie sie Linie für Linie entsteht.',
     words: 'blume des lebens muster metatron',
     tab: 'Ansehen',
+    leader: 'Heilige Geometrie',
+  ),
+  'Merkaba': SpiritToolInfo(
+    subtitle: 'Den Stern von allen Seiten ansehen',
+    help:
+        'Dreh den Stern mit dem Finger. Darunter liest du, woher der Name kommt.',
+    words: 'stern tetraeder lichtkörper thronwagen melchizedek',
+    tab: 'Merkaba',
     leader: 'Heilige Geometrie',
   ),
   'Erdung': SpiritToolInfo(
@@ -498,7 +551,7 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     tab: 'Singen',
     leader: 'Runen-Orakel',
   ),
-  'Bind-Rune': SpiritToolInfo(
+  'Binderune': SpiritToolInfo(
     subtitle: '2 bis 3 Runen zu einem Zeichen',
     help:
         'Wähle zwei oder drei Runen. Daraus entsteht ein gemeinsames Zeichen für deinen Wunsch.',

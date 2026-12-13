@@ -1,830 +1,1471 @@
-// Ursprung-Welt: Bewusstseinsforschung, RV, Parapsychologie, alte
-// Wissensorte. 50+ Sites mit Foto-URL.
-//
-// Fokus: was die offizielle Wissenschaft als "Grenz" oder "Pseudo"
-// abtut, aber dokumentierte Forschung (CIA-Stargate, SRI, Princeton
-// Engineering Anomalies Research, etc.) hervorgebracht hat.
+// Places of the Ursprung map: research on consciousness, UFO cases, old
+// sites and living traditions.
 
-import 'package:flutter/material.dart';
+import 'karten_modell.dart';
 
-class ResearchSite {
-  final String name;
-  final String badge;
-  final String founded;
-  final String description;
-  final String status;
-  final List<String> findings;
-  final List<String> researchers;
-  final double lat;
-  final double lng;
-  final String? imageUrl;
-  final String
-      category; // 'consciousness' | 'rv' | 'ufo' | 'cymatics' | 'tradition' | 'archaeology'
-
-  const ResearchSite({
-    required this.name,
-    required this.badge,
-    required this.founded,
-    required this.description,
-    required this.status,
-    required this.lat,
-    required this.lng,
-    this.findings = const [],
-    this.researchers = const [],
-    this.imageUrl,
-    this.category = 'consciousness',
-  });
-
-  IconData get icon {
-    switch (category) {
-      case 'rv':
-        return Icons.remove_red_eye;
-      case 'ufo':
-        return Icons.flight;
-      case 'cymatics':
-        return Icons.graphic_eq;
-      case 'tradition':
-        return Icons.local_fire_department;
-      case 'archaeology':
-        return Icons.account_balance;
-      default:
-        return Icons.psychology;
-    }
-  }
-}
-
-const allUrsprungSites = <ResearchSite>[
-  // ── CONSCIOUSNESS-FORSCHUNG ─────────────────────────────────────
-  ResearchSite(
-    name: 'Monroe Institute',
-    badge: 'Hemi-Sync',
-    founded: 'Gegründet 1974, Faber Virginia',
+const allUrsprungSites = <KartenOrt>[
+  KartenOrt(
+    name: 'Monroe-Institut',
+    badge: 'Monroe',
+    founded: '1970er-Jahre, Robert Monroe, Faber in Virginia',
+    influence: 'Außerkörperliche Erfahrungen und Klang',
     description:
-        'Robert A. Monroe (1915–1995) entwickelte "Hemi-Sync" — Binaurale Beats zur Synchronisation der Gehirnhälften. Out-of-Body-Experiences (OBE) als trainier­bar. Gateway Process (1983 CIA-Report). Heute Workshops + Open-Source-Materialien.',
-    status: 'Aktiv · Hemi-Sync Programme weltweit',
+        'Robert Monroe leitete Radiosender, als er 1958 das Gefühl hatte, seinen Körper zu verlassen. Sein Buch darüber machte den Begriff „außerkörperliche Erfahrung“ in aller Welt bekannt. Mit Technikern entwickelte er Hemi-Sync: Jedes Ohr hört einen etwas anderen Ton, und im Kopf entsteht daraus ein langsames Schwingen.\n\n1983 ließ die US-Armee das Programm prüfen. Oberstleutnant Wayne McDonnell schrieb einen langen Bericht über das „Gateway“-Verfahren, der heute im Lesesaal der CIA liegt. Er hielt die Übungen für nützlich. Seine Erklärungen aus der Physik sind seine eigenen Gedanken, gemessen wurde das nicht. Das Institut bietet bis heute Kurse an.',
+    category: 'consciousness',
+    land: 'USA',
     lat: 37.875,
     lng: -78.668,
-    findings: [
-      'Hemi-Sync-Technologie',
-      'OBE-Training',
-      'CIA Gateway-Report 1983'
+    leute: [
+      'Robert Monroe (Gründer)',
+      'Wayne McDonnell (schrieb den Bericht von 1983)',
     ],
-    researchers: ['Robert Monroe', 'Joseph McMoneagle (Remote Viewer)'],
-    category: 'consciousness',
+    quellen: [
+      'Wikipedia (englisch): Robert Monroe | https://en.wikipedia.org/wiki/Robert_Monroe',
+      'CIA-Lesesaal, der Bericht über das Gateway-Verfahren | https://www.cia.gov/readingroom/document/cia-rdp96-00788r001700210016-5',
+      'Monroe Institute, eigene Seite | https://www.monroeinstitute.org/',
+    ],
+    akten: [
+      'bewusstsein_tonband',
+    ],
+    alteNamen: [
+      'Monroe Institute',
+    ],
   ),
-  ResearchSite(
-    name: 'IONS — Institute of Noetic Sciences',
+  KartenOrt(
+    name: 'Institut für Noetische Wissenschaften',
     badge: 'IONS',
-    founded: '1973, Edgar Mitchell (Apollo 14)',
+    founded: '1973, Edgar Mitchell und Paul Temple',
+    influence: 'Bewusstsein, Telepathie, Absicht',
     description:
-        'Astronaut Mitchell hatte auf dem Heimflug eine Bewusstseins-Erfahrung. Gründete IONS für wissenschaftliche Erforschung von Bewusstsein, Telepathie, Intentions-Effekte.',
-    status: 'Aktiv · Petaluma California',
+        'Auf dem Rückflug vom Mond überkam den Astronauten Edgar Mitchell 1971 das Gefühl, mit allem verbunden zu sein. Zwei Jahre später gründete er dieses Institut in Kalifornien. Es untersucht, ob Gedanken und Absichten über den Körper hinaus wirken können.\n\nBekannt wurden die Versuche von Dean Radin. Er prüfte zum Beispiel, ob Menschen durch Konzentration ein Lichtexperiment verändern. Radin berichtet von kleinen Wirkungen. Forscher außerhalb des Instituts konnten solche Ergebnisse bisher nicht verlässlich wiederholen.',
+    category: 'consciousness',
+    land: 'USA',
     lat: 38.227,
     lng: -122.524,
-    findings: ['Global Consciousness Project', 'Intentions-Studien Dean Radin'],
-    researchers: ['Edgar Mitchell', 'Dean Radin', 'Marilyn Schlitz'],
+    leute: [
+      'Edgar Mitchell (Gründer, sechster Mensch auf dem Mond)',
+      'Dean Radin (leitender Forscher)',
+    ],
+    quellen: [
+      'Wikipedia: Institute of Noetic Sciences | https://de.wikipedia.org/wiki/Institute_of_Noetic_Sciences',
+      'Institute of Noetic Sciences, eigene Seite | https://noetic.org/',
+    ],
+    alteNamen: [
+      'IONS — Institute of Noetic Sciences',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Edgar_Mitchell_cropped.jpg/960px-Edgar_Mitchell_cropped.jpg',
-    category: 'consciousness',
   ),
-  ResearchSite(
-    name: 'Princeton Engineering Anomalies Research (PEAR)',
+  KartenOrt(
+    name: 'PEAR-Labor in Princeton',
     badge: 'PEAR',
-    founded: '1979–2007, Princeton',
+    founded: '1979 bis 2007, Robert Jahn',
+    influence: 'Wirkt der Geist auf Maschinen?',
     description:
-        'Robert Jahn (Dekan Engineering School) erforschte Mind-Matter-Interaktion mit Zufallsgeneratoren. ~3 Mio Studien-Trials. Stat. signifikante Abweichungen.',
-    status: 'Eingestellt 2007 — Daten archiviert',
+        'Robert Jahn war Dekan der Ingenieurschule in Princeton. 28 Jahre lang ließ er Menschen vor Zufallsgeräten sitzen und sich wünschen, dass mehr Einsen oder mehr Nullen kommen. Er und Brenda Dunne berichteten von winzigen, aber dauerhaften Abweichungen.\n\nAndere Labore in Deutschland und den USA wiederholten den Versuch im Jahr 2000 gemeinsam mit PEAR. Die erwartete Wirkung zeigte sich dabei nicht. Kritiker bemängeln die Statistik. Jahn blieb bis zu seinem Tod überzeugt, dass seine Daten etwas Echtes zeigen.',
+    category: 'consciousness',
+    land: 'USA',
     lat: 40.350,
     lng: -74.659,
-    findings: ['REG-Anomalie-Daten 30 Jahre', 'Operator-Effekt nachweisbar'],
-    researchers: ['Robert Jahn', 'Brenda Dunne'],
+    leute: [
+      'Robert Jahn (Gründer)',
+      'Brenda Dunne (Laborleiterin)',
+    ],
+    quellen: [
+      'Wikipedia: Princeton Engineering Anomalies Research | https://de.wikipedia.org/wiki/Princeton_Engineering_Anomalies_Research',
+      'Wikipedia (englisch): Princeton Engineering Anomalies Research | https://en.wikipedia.org/wiki/Princeton_Engineering_Anomalies_Research_Lab',
+    ],
+    alteNamen: [
+      'Princeton Engineering Anomalies Research (PEAR)',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Princeton_Engineering_%2855143710117%29.jpg/960px-Princeton_Engineering_%2855143710117%29.jpg',
-    category: 'consciousness',
   ),
-  ResearchSite(
-    name: 'Global Consciousness Project',
+  KartenOrt(
+    name: 'Globales Bewusstseinsprojekt',
     badge: 'GCP',
     founded: '1998, Roger Nelson',
+    influence: 'Zufallsgeneratoren rund um die Welt',
     description:
-        '70+ Random-Number-Generators weltweit. Sammelt Daten seit 1998. Auffällige Abweichungen bei globalen Großereignissen (9/11, etc.).',
-    status: 'Aktiv · Open Data',
+        'Rund um die Welt stehen kleine Geräte, die ununterbrochen Zufallszahlen erzeugen. Roger Nelson aus Princeton wollte wissen, ob diese Zahlen weniger zufällig werden, wenn Millionen Menschen dasselbe fühlen, etwa bei einer Katastrophe oder an Silvester.\n\nNach seinen Auswertungen gab es auffällige Ausschläge, am bekanntesten ist der 11. September 2001. Andere Forscher rechneten mit denselben Daten nach und fanden, dass es stark darauf ankommt, welchen Zeitraum man auswählt. Die Daten sind öffentlich, du kannst sie dir selbst ansehen.',
+    category: 'consciousness',
+    land: 'USA',
     lat: 40.349,
     lng: -74.659,
-    findings: ['Anomalie-Spikes bei 9/11', 'IONS-finanziert'],
-    researchers: ['Roger Nelson', 'Dean Radin'],
-    category: 'consciousness',
+    leute: [
+      'Roger Nelson (Leiter)',
+    ],
+    quellen: [
+      'Wikipedia: Global Consciousness Project | https://de.wikipedia.org/wiki/Global_Consciousness_Project',
+      'Global Consciousness Project, Daten und Auswertungen | https://global-mind.org/',
+      'Wikipedia (englisch): Global Consciousness Project | https://en.wikipedia.org/wiki/Global_Consciousness_Project',
+    ],
+    alteNamen: [
+      'Global Consciousness Project',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Nassau-hall-princeton.JPG/960px-Nassau-hall-princeton.JPG',
   ),
-  ResearchSite(
-    name: 'University of Virginia DOPS',
+  KartenOrt(
+    name: 'Abteilung für Wahrnehmungsstudien, Universität von Virginia',
     badge: 'DOPS',
     founded: '1967, Ian Stevenson',
+    influence: 'Erinnerungen an frühere Leben, Nahtod',
     description:
-        'Division of Perceptual Studies. Reinkarnation-Fälle bei Kindern (Stevenson sammelte 3000+). Near-Death-Experience-Forschung.',
-    status: 'Aktiv · Charlottesville',
+        'Der Psychiater Ian Stevenson reiste vier Jahrzehnte lang zu Kindern, die von einem früheren Leben erzählten. Er verglich ihre Angaben mit Verstorbenen und sammelte Fälle aus vielen Ländern. Sein Nachfolger Jim Tucker führt die Arbeit fort.\n\nIm selben Haus erforschte Bruce Greyson Nahtoderfahrungen. Seine Skala mit 16 Fragen benutzen Ärzte in aller Welt. Stevenson schrieb selbst, seine Fälle legten Wiedergeburt nahe, reichten als Nachweis aber nicht aus. Kritiker verweisen auf Erinnerungsfehler und darauf, dass die meisten Fälle aus Ländern stammen, in denen man an Wiedergeburt glaubt.',
+    category: 'consciousness',
+    land: 'USA',
     lat: 38.034,
     lng: -78.508,
-    findings: ['Reinkarnations-Cases', 'NDE-Studien Bruce Greyson'],
-    researchers: ['Ian Stevenson', 'Jim Tucker', 'Bruce Greyson'],
+    leute: [
+      'Ian Stevenson (Gründer)',
+      'Bruce Greyson (Nahtodforscher)',
+      'Jim Tucker (führt die Kinderfälle weiter)',
+    ],
+    quellen: [
+      'Wikipedia: Ian Stevenson | https://de.wikipedia.org/wiki/Ian_Stevenson',
+      'Wikipedia: Bruce Greyson | https://de.wikipedia.org/wiki/Bruce_Greyson',
+      'Division of Perceptual Studies, eigene Seite | https://med.virginia.edu/perceptual-studies/',
+    ],
+    alteNamen: [
+      'University of Virginia DOPS',
+      'University of Virginia Medical Center NDE Studies',
+    ],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/c/c7/Ian_Stevenson_%28Postgraduate_Medicine%2C_1952%29.jpg',
-    category: 'consciousness',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Ian_Stevenson_%28Postgraduate_Medicine%2C_1952%29.jpg/960px-Ian_Stevenson_%28Postgraduate_Medicine%2C_1952%29.jpg',
   ),
-  ResearchSite(
-    name: 'CIA Stargate Project',
+  KartenOrt(
+    name: 'Project Stargate',
     badge: 'Stargate',
-    founded: '1978–1995 (deklassifiziert 1995)',
+    founded: 'Einheit ab 1978 in Fort Meade, beendet 1995',
+    influence: 'Fernwahrnehmung für den Geheimdienst',
     description:
-        'CIA/DIA-Programm für Remote Viewing. ~20 Mio USD Budget. 252+ Operative Missionen. Funktionierte gut genug für 20 Jahre Finanzierung.',
-    status: 'Beendet 1995 · Akten zum Teil geöffnet',
-    lat: 38.952,
-    lng: -77.146,
-    findings: ['200+ erfolgreiche RV-Missionen', 'Cold-War-Spionage'],
-    researchers: ['Joe McMoneagle', 'Ingo Swann', 'Hal Puthoff'],
-    imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/1/16/Albert_Stubblebine_%28US_Army_major_general%29.jpg',
+        'Fast zwei Jahrzehnte lang versuchten US-Dienste, mit Hellsehern zu spionieren. Erste Versuche bezahlte die CIA ab 1972 am Forschungsinstitut SRI. Die eigentliche Einheit gehörte zur US-Armee und saß ab 1978 in einer Holzbaracke in Fort Meade. Rund 20 Personen arbeiteten dort, gekostet hat alles etwa 20 Millionen Dollar.\n\n1995 ließ die CIA das Programm prüfen. Die Statistikerin Jessica Utts sah in den Laborversuchen einen echten Effekt, der Psychologe Ray Hyman nicht. Einig waren sich die Prüfer, dass die Aussagen den Geheimdiensten nie wirklich geholfen hatten. Danach wurde das Programm beendet, und die Akten kamen an die Öffentlichkeit.',
     category: 'rv',
+    land: 'USA',
+    lat: 39.1087,
+    lng: -76.7430,
+    leute: [
+      'Joseph McMoneagle (Fernseher der ersten Stunde)',
+      'Ingo Swann (entwickelte das Verfahren mit)',
+      'Albert Stubblebine (General, förderte die Einheit)',
+    ],
+    quellen: [
+      'Wikipedia: Stargate Project | https://de.wikipedia.org/wiki/Project_Stargate',
+      'CIA-Lesesaal, Sammlung Stargate | https://www.cia.gov/readingroom/collection/stargate',
+    ],
+    alteNamen: [
+      'CIA Stargate Project',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Albert_Stubblebine_%28US_Army_major_general%29.jpg/960px-Albert_Stubblebine_%28US_Army_major_general%29.jpg',
   ),
-  ResearchSite(
-    name: 'SRI Remote Viewing Lab',
-    badge: 'SRI RV',
-    founded: '1972, Menlo Park',
+  KartenOrt(
+    name: 'SRI, Labor für Fernwahrnehmung',
+    badge: 'SRI',
+    founded: '1972, Russell Targ und Harold Puthoff',
+    influence: 'Erste Versuche mit Fernsehern',
     description:
-        'Stanford Research Institute. Russell Targ und Hal Puthoff. Ingo Swann erforschte Coordinate Remote Viewing.',
-    status: 'Programm 1990 beendet',
+        'Am Stanford Research Institute wurden die Computermaus und ein Vorläufer des Internets entwickelt. Im selben Haus prüften zwei Physiker ab 1972, ob Menschen entfernte Orte beschreiben können. Der Künstler Ingo Swann schlug vor, dafür nur Koordinaten zu nennen.\n\n1974 erschien darüber ein Aufsatz in der Zeitschrift „Nature“, mit einem ungewöhnlichen Hinweis der Redaktion auf Schwächen. Zwei Psychologen aus Neuseeland zeigten später, dass in den Mitschriften Hinweise auf die Reihenfolge der Ziele standen. Das konnte den Auswertern geholfen haben. Targ und Puthoff blieben bei ihrem Ergebnis.',
+    category: 'rv',
+    land: 'USA',
     lat: 37.460,
     lng: -122.183,
-    findings: ['CRV-Methodologie', 'Targ-Puthoff "Mind-Reach" Buch'],
-    researchers: ['Russell Targ', 'Hal Puthoff', 'Ingo Swann', 'Pat Price'],
+    leute: [
+      'Russell Targ',
+      'Harold Puthoff',
+      'Ingo Swann',
+      'Uri Geller (wurde hier getestet)',
+    ],
+    quellen: [
+      'Wikipedia: SRI International | https://de.wikipedia.org/wiki/SRI_International',
+      'Wikipedia: Remote Viewing | https://de.wikipedia.org/wiki/Fernwahrnehmung',
+    ],
+    alteNamen: [
+      'SRI Remote Viewing Lab',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/SRI_International_HQ.jpg/960px-SRI_International_HQ.jpg',
-    category: 'rv',
   ),
-  ResearchSite(
-    name: 'Maharishi University of Management',
-    badge: 'MUM',
-    founded: '1971, Iowa',
+  KartenOrt(
+    name: 'Maharishi International University',
+    badge: 'MIU',
+    founded: '1971, Maharishi Mahesh Yogi, seit 1974 in Fairfield, Iowa',
+    influence: 'Transzendentale Meditation',
     description:
-        'TM (Transzendentale Meditation) als Lehrgebiet. "Maharishi-Effekt": gemeinschaftliche TM senkt Kriminalität messbar (mehrere Studien).',
-    status: 'Aktiv',
+        'An dieser Universität meditieren Studenten und Lehrer gemeinsam in zwei großen goldenen Kuppeln. Ihr Gründer war der Lehrer, bei dem die Beatles 1968 in Indien lernten. Man kann hier ganz normale Abschlüsse machen, etwa in Informatik oder Landwirtschaft.\n\nBekannt ist der „Maharishi-Effekt“. Danach soll es weniger Gewalt geben, wenn genug Menschen gemeinsam meditieren. Für Washington im Sommer 1993 meldete das Team einen Rückgang. Die Studien stammen fast alle aus der eigenen Bewegung, und unabhängige Forscher sehen andere Erklärungen für die Zahlen.',
+    category: 'consciousness',
+    land: 'USA',
     lat: 41.020,
     lng: -91.965,
-    findings: ['Maharishi-Effekt Studien', 'TM-Sidhi-Programme'],
-    researchers: ['Maharishi Mahesh Yogi', 'David Orme-Johnson'],
+    leute: [
+      'Maharishi Mahesh Yogi (Gründer)',
+      'David Orme-Johnson (Forscher)',
+    ],
+    quellen: [
+      'Wikipedia (englisch): Maharishi International University | https://en.wikipedia.org/wiki/Maharishi_International_University',
+      'Wikipedia (englisch): Transcendental Meditation technique | https://en.wikipedia.org/wiki/Transcendental_Meditation_technique',
+    ],
+    videos: [
+      'fEjVVRZQ-TY',
+    ],
+    alteNamen: [
+      'Maharishi University of Management',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/MaharishiUniversityofManagement%2C_Argiro_Hall.JPG/960px-MaharishiUniversityofManagement%2C_Argiro_Hall.JPG',
-    category: 'consciousness',
   ),
-  ResearchSite(
-    name: 'HeartMath Institute',
+  KartenOrt(
+    name: 'HeartMath-Institut',
     badge: 'HeartMath',
-    founded: '1991, Boulder Creek CA',
+    founded: '1991 in Boulder Creek, Doc Childre',
+    influence: 'Herzschlag, Atem und Gefühl',
     description:
-        'Forschung zur Herzkohärenz. HRV-Biofeedback. Studien zeigen messbare Effekte von Herzkohärenz auf Gehirn + Umgebung (GCM-Projekt).',
-    status: 'Aktiv',
+        'Dein Herz schlägt nicht wie ein Uhrwerk, die Abstände schwanken leicht. Mit ruhigem, gleichmäßigem Atem werden diese Schwankungen regelmäßiger. Das Institut nennt diesen Zustand „Herzkohärenz“ und verkauft Geräte, mit denen du ihn üben kannst. Dass langsames Atmen beruhigt, haben auch andere Forscher gezeigt.\n\nWeiter geht eine zweite Idee: Ein weltweites Netz von Messstationen soll zeigen, dass Menschen und das Magnetfeld der Erde miteinander verbunden sind. Diese Arbeiten kommen vom Institut selbst. Andere Labore haben das bisher nicht überprüft.',
+    category: 'consciousness',
+    land: 'USA',
     lat: 37.118,
     lng: -122.040,
-    findings: ['Herz-Hirn-Kohärenz', 'Global Coherence Monitoring'],
-    researchers: ['Doc Childre', 'Rollin McCraty'],
+    punkte: [
+      'Bei Herzbeschwerden geh bitte immer zu Ärztin oder Arzt.',
+    ],
+    leute: [
+      'Doc Childre (Gründer)',
+      'Rollin McCraty (Forschungsleiter)',
+    ],
+    quellen: [
+      'Wikipedia (englisch): HeartMath Institute | https://en.wikipedia.org/wiki/Lew_Childre',
+      'HeartMath Institute, eigene Forschung | https://www.heartmath.org/research/',
+    ],
+    alteNamen: [
+      'HeartMath Institute',
+    ],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/1/17/Boulder_Creek%2C_California.jpg',
-    category: 'consciousness',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Boulder_Creek%2C_California.jpg/960px-Boulder_Creek%2C_California.jpg',
   ),
-  ResearchSite(
-    name: 'Rhine Research Center',
+  KartenOrt(
+    name: 'Rhine-Forschungszentrum',
     badge: 'Rhine',
-    founded: '1935, Duke University',
+    founded: 'Labor an der Duke-Universität in den 1930er-Jahren',
+    influence: 'Karten raten, Gedanken lesen',
     description:
-        'J.B. Rhine prägte Begriff "Parapsychologie". Zener-Karten-Tests, präkognitive Studien. Heute eigenständig in Durham.',
-    status: 'Aktiv',
+        'J. B. Rhine machte aus Geisterjagd ein Laborfach. Er ließ Studenten Karten mit fünf einfachen Zeichen raten: Kreis, Kreuz, Wellen, Quadrat, Stern. Durch Zufall trifft man eine von fünf. Hubert Pearce, ein Theologiestudent, lag über Hunderte Versuche deutlich darüber.\n\nDas machte Rhine in den 1930er-Jahren berühmt. Andere Universitäten bekamen mit strengerer Kontrolle meist nur Zufallstreffer. Rhine selbst musste in den 1970er-Jahren einen Mitarbeiter entlassen, der Daten gefälscht hatte. Das Zentrum arbeitet heute unabhängig von der Universität in Durham.',
+    category: 'consciousness',
+    land: 'USA',
     lat: 35.971,
     lng: -78.901,
-    findings: ['Zener-Karten-Studien', 'ESP-Statistik'],
-    researchers: ['J.B. Rhine', 'Louisa Rhine'],
+    leute: [
+      'J. B. Rhine (Gründer)',
+      'Louisa Rhine (sammelte Berichte aus dem Alltag)',
+    ],
+    quellen: [
+      'Wikipedia: Joseph Banks Rhine | https://de.wikipedia.org/wiki/Joseph_Banks_Rhine',
+      'Rhine Research Center, eigene Seite | https://www.rhineonline.org/',
+    ],
+    alteNamen: [
+      'Rhine Research Center',
+    ],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/7/7c/Hubert_Pearce_with_J._B._Rhine.png',
-    category: 'consciousness',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Hubert_Pearce_with_J._B._Rhine.png/960px-Hubert_Pearce_with_J._B._Rhine.png',
   ),
-  ResearchSite(
-    name: 'University of Edinburgh Koestler PRU',
-    badge: 'KPRU',
-    founded: '1985, Edinburgh',
+  KartenOrt(
+    name: 'Koestler-Institut in Edinburgh',
+    badge: 'KPU',
+    founded: '1985, Nachlass von Arthur Koestler',
+    influence: 'Warum Menschen Übersinnliches erleben',
     description:
-        'Koestler Parapsychology Unit. Größte Uni-Forschungs-Einheit in Europa für Psi-Phänomene. Stiftung von Arthur Koestler.',
-    status: 'Aktiv',
+        'Der Schriftsteller Arthur Koestler hinterließ sein Vermögen für einen Lehrstuhl, der ungewöhnliche Erlebnisse ernsthaft untersucht. Seit 1985 gibt es ihn an der Universität Edinburgh. Hier fragt man zweierlei: Gibt es etwas Übersinnliches? Und warum fühlt es sich für so viele Menschen so an?\n\nBekannt sind Versuche, in denen jemand entspannt liegt und Bilder empfangen soll, die ein anderer sieht. Caroline Watt führt ein öffentliches Register. Forscher müssen dort vor einem Versuch eintragen, was sie messen wollen. So kann später niemand nur die Treffer melden.',
+    category: 'consciousness',
+    land: 'Großbritannien',
     lat: 55.944,
     lng: -3.187,
-    findings: ['Meta-Analysen Ganzfeld-Studien'],
-    researchers: ['Caroline Watt', 'Robert Morris'],
+    leute: [
+      'Arthur Koestler (Stifter)',
+      'Robert Morris (erster Lehrstuhlinhaber)',
+      'Caroline Watt (heutige Lehrstuhlinhaberin)',
+    ],
+    quellen: [
+      'Wikipedia (englisch): Koestler Parapsychology Unit | https://en.wikipedia.org/wiki/Koestler_Parapsychology_Unit',
+      'Koestler Parapsychology Unit, eigene Seite | https://koestlerunit.wordpress.com/',
+    ],
+    alteNamen: [
+      'University of Edinburgh Koestler PRU',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/George_Square_Edinburgh_buildings.jpg/960px-George_Square_Edinburgh_buildings.jpg',
-    category: 'consciousness',
   ),
-  ResearchSite(
-    name: 'PA — Parapsychological Association',
+  KartenOrt(
+    name: 'Parapsychologische Gesellschaft',
     badge: 'PA',
-    founded: '1957',
+    founded: '19. Juni 1957 in Durham, North Carolina',
+    influence: 'Fachverband der Parapsychologen',
     description:
-        '1969 von der American Association for the Advancement of Science (AAAS) aufgenommen. Wissenschaftlich anerkannte Fachgesellschaft.',
-    status: 'Aktiv',
+        'J. B. Rhine regte an, dass sich alle Forscher zusammentun, die Telepathie und Ähnliches mit Versuchen prüfen. 1969 nahm der große US-Wissenschaftsverband AAAS die Gesellschaft als Mitglied auf. Die Ethnologin Margaret Mead hatte sich dafür starkgemacht.\n\nDer Physiker John Wheeler forderte 1979 öffentlich, sie wieder auszuschließen. Dazu kam es nicht. Die Aufnahme heißt nicht, dass Telepathie erwiesen wäre. Sie heißt, dass das Fach mit wissenschaftlichen Mitteln arbeitet und sich der Kritik stellt.',
+    category: 'consciousness',
+    land: 'USA',
     lat: 35.998,
     lng: -78.901,
-    category: 'consciousness',
+    leute: [
+      'J. B. Rhine (gab den Anstoß)',
+    ],
+    quellen: [
+      'Wikipedia (englisch): Parapsychological Association | https://en.wikipedia.org/wiki/Parapsychological_Association',
+      'Parapsychological Association, eigene Seite | https://parapsych.org/',
+    ],
+    alteNamen: [
+      'PA — Parapsychological Association',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Mr._Zirkle_and_Miss_Ownbey_ESP_experiment.png/960px-Mr._Zirkle_and_Miss_Ownbey_ESP_experiment.png',
   ),
-
-  // ── REMOTE VIEWING / INTUITION-INSTITUTE ────────────────────────
-  ResearchSite(
-    name: 'Farsight Institute',
+  KartenOrt(
+    name: 'Farsight-Institut',
     badge: 'Farsight',
-    founded: '1995, Courtney Brown',
+    founded: '1995 in Atlanta, Courtney Brown',
+    influence: 'Fernwahrnehmung als Videoserie',
     description:
-        'Remote-Viewing-Projekte mit deklassifizierter SRI-Methode. Targets aus Geschichte, Politik, Zukunft. YouTube-Channel.',
-    status: 'Aktiv · Atlanta',
+        'Courtney Brown lehrt Politik an der Emory-Universität. In seiner Freizeit gründete er ein Institut, in dem Menschen Orte, vergangene Ereignisse und andere Welten beschreiben, ohne das Ziel vorher zu kennen. Die Sitzungen laufen als bezahlte Filmreihe.\n\n1996 erzählte Brown im Radio, hinter dem Kometen Hale-Bopp fliege ein großes Objekt. Das Foto, auf das sich solche Meldungen stützten, erwies sich als Fälschung. Sein Kollege Scott Lilienfeld warf ihm vor, seine Fähigkeiten keiner unabhängigen Prüfung auszusetzen. Überprüfen lassen sich viele der Aussagen nicht.',
+    category: 'rv',
+    land: 'USA',
     lat: 33.749,
     lng: -84.388,
-    findings: ['Multiple-Viewer-Sessions', 'Historische Rekonstruktionen'],
-    researchers: ['Courtney Brown'],
-    category: 'rv',
+    leute: [
+      'Courtney Brown (Gründer)',
+    ],
+    quellen: [
+      'Wikipedia (englisch): Courtney Brown (researcher) | https://en.wikipedia.org/wiki/Courtney_Brown_(social_scientist)',
+      'Wikipedia (englisch): Courtney Brown (researcher) | https://en.wikipedia.org/wiki/Courtney_Brown_(social_scientist)',
+      'Time Magazine 1997, der Mann hinter der Hale-Bopp-Geschichte | https://time.com/archive/6730620/the-man-who-spread-the-myth',
+      'Europäische Südsternwarte, Vergleich der gefälschten Aufnahme (Archiv) | https://web.archive.org/web/20201113084139/http://www.eso.org/~ohainaut/Hale_Bopp/hb_ufo_tholen.html',
+      'Farsight, eigene Seite | https://farsight.org/',
+    ],
+    alteNamen: [
+      'Farsight Institute',
+    ],
   ),
-  ResearchSite(
-    name: 'IRVA — International Remote Viewing Association',
+  KartenOrt(
+    name: 'Internationaler Verband für Fernwahrnehmung',
     badge: 'IRVA',
-    founded: '1999',
+    founded: '1999, frühere Mitarbeiter von Stargate',
+    influence: 'Ausbildung und Regeln für Fernseher',
     description:
-        'Verband der ehemaligen Stargate-Operativen. Jährliche Konferenzen. RV-Lehre + ethische Standards.',
-    status: 'Aktiv',
+        'Als das Programm Stargate beendet war, gründeten frühere Mitarbeiter und Forscher diesen Verband. Er will Fernwahrnehmung lehren, Versuche fördern und Regeln für den Umgang mit zahlenden Kunden setzen. Zu den Gründern gehörten Russell Targ und Harold Puthoff vom SRI.\n\nAuf den Tagungen berichten auch Leute, die nach vermissten Dingen suchen oder Kurse vorhersagen wollen. Wer einen Kurs bucht, sollte wissen: Die staatliche Prüfung von 1995 fand keinen Fall, in dem das Verfahren allein eine brauchbare Antwort geliefert hatte.',
+    category: 'rv',
+    land: 'USA',
     lat: 30.267,
     lng: -97.743,
-    researchers: ['Joe McMoneagle', 'Lyn Buchanan', 'Paul H. Smith'],
-    category: 'rv',
+    leute: [
+      'Russell Targ (Mitgründer)',
+      'Harold Puthoff (Mitgründer)',
+      'Paul H. Smith (früher Armee-Einheit)',
+    ],
+    quellen: [
+      'Wikipedia: Remote Viewing | https://de.wikipedia.org/wiki/Fernwahrnehmung',
+      'IRVA, eigene Seite | https://www.irva.org/',
+    ],
+    alteNamen: [
+      'IRVA — International Remote Viewing Association',
+    ],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/7/7d/Russell_Targ%2C_physicist.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Russell_Targ%2C_physicist.jpg/960px-Russell_Targ%2C_physicist.jpg',
   ),
-
-  // ── UFO / NHI ───────────────────────────────────────────────────
-  ResearchSite(
-    name: 'Roswell Incident Site',
+  KartenOrt(
+    name: 'Roswell',
     badge: 'Roswell',
-    founded: 'Crash 1947',
+    founded: 'Sommer 1947, New Mexico',
+    influence: 'Der bekannteste UFO-Fall',
     description:
-        'Bekanntester UFO-Vorfall der Geschichte. USAF-Statement vom 8. Juli 1947 sprach von "Flying Disc". Korrektur 1 Tag später: Wetterballon.',
-    status: 'Historisch',
+        'Der Farmer Mac Brazel fand Folie, Stäbe und Klebeband auf seinem Land. Am 8. Juli 1947 meldete der Luftwaffenstützpunkt Roswell, man habe eine „fliegende Scheibe“ geborgen. Noch am selben Tag hieß es, es sei ein Wetterballon gewesen. Danach war 30 Jahre Ruhe.\n\n1978 sagte Major Jesse Marcel, das Material sei nicht von dieser Welt gewesen. 1994 erklärte die Luftwaffe, es habe sich um das geheime Projekt Mogul gehandelt. Das waren Ballonketten, die sowjetische Atomtests abhören sollten. Es gab also tatsächlich eine Vertuschung. Ob sie einen Spionageballon oder etwas anderes verbarg, darüber wird bis heute gestritten.',
+    category: 'ufo',
+    land: 'USA',
     lat: 33.396,
     lng: -104.524,
-    findings: ['Mac-Brazel-Fragmente', 'AAR-Memos'],
-    researchers: ['Stanton Friedman', 'Kevin Randle'],
+    leute: [
+      'Mac Brazel (Finder)',
+      'Jesse Marcel (Offizier in Roswell)',
+      'Stanton Friedman (Forscher)',
+    ],
+    quellen: [
+      'Wikipedia: Roswell-Zwischenfall | https://de.wikipedia.org/wiki/Roswell-Zwischenfall',
+      'FBI-Archiv, Fernschreiben vom 8. Juli 1947 | https://vault.fbi.gov/Roswell%20UFO',
+    ],
+    videos: [
+      'XxcaSXp_sQQ',
+      'OYmUsgbR3WQ',
+    ],
+    alteNamen: [
+      'Roswell Incident Site',
+    ],
+    auch: [
+      'materie|Roswell UFO Crash - New Mexico',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Ramey-dubose-debris.jpg/960px-Ramey-dubose-debris.jpg',
-    category: 'ufo',
   ),
-  ResearchSite(
-    name: 'Area 51 / Groom Lake',
-    badge: 'S-4',
-    founded: '~1955',
+  KartenOrt(
+    name: 'Area 51',
+    badge: 'Groom Lake',
+    founded: '1955 als Testplatz für das Spionageflugzeug U-2',
+    influence: 'Geheime Flugzeuge und viele Erzählungen',
     description:
-        'US-Air-Force-Basis Nevada Test and Training Range. Bekannt aus UFO-Folklore. Existenz erst 2013 offiziell durch CIA bestätigt.',
-    status: 'Aktiv (geheim)',
+        'In der Wüste von Nevada testete die CIA ab 1955 die U-2, später flogen hier Tarnkappenflugzeuge. Piloten sahen Lichter in Höhen, in denen es nach damaligem Wissen keine Flugzeuge gab. Die CIA schrieb später, dass ein Teil der UFO-Meldungen jener Jahre darauf zurückging.\n\n1989 erzählte Bob Lazar im Fernsehen, er habe in der Nähe an außerirdischen Antrieben gearbeitet. Für seine Angaben über sein Studium fanden sich keine Belege. Erst 2013 gab die CIA zu, dass es die Anlage überhaupt gibt. Besucher kommen nur bis zu den Warnschildern.',
+    category: 'ufo',
+    land: 'USA',
     lat: 37.235,
     lng: -115.811,
-    findings: ['U-2-Tests 1955', 'F-117 Stealth-Entwicklung'],
-    researchers: ['Bob Lazar (Whistleblower)'],
+    leute: [
+      'Bob Lazar',
+    ],
+    quellen: [
+      'Wikipedia: Area 51 | https://de.wikipedia.org/wiki/Area_51',
+      'National Security Archive, die freigegebenen CIA-Seiten | https://nsarchive2.gwu.edu/NSAEBB/NSAEBB434/',
+    ],
+    videos: [
+      'XxcaSXp_sQQ',
+    ],
+    alteNamen: [
+      'Area 51 / Groom Lake',
+    ],
+    auch: [
+      'materie|Area 51 Gründung - Nevada',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Area51_Tikaboo_Peak_07.2008.jpg/960px-Area51_Tikaboo_Peak_07.2008.jpg',
-    category: 'ufo',
   ),
-  ResearchSite(
-    name: 'AATIP / AAWSAP — Pentagon UAP-Programme',
+  KartenOrt(
+    name: 'AATIP, das UFO-Programm des Pentagons',
     badge: 'AATIP',
-    founded: '2007 (AAWSAP) / 2012 (AATIP)',
+    founded: '2007 bis 2012, 22 Millionen Dollar',
+    influence: 'Unbekannte Objekte am Himmel',
     description:
-        'Advanced Aerospace Threat Identification Program. Luis Elizondo leitete bis 2017. 2017 NY-Times-Enthüllung machte UAP-Diskurs salonfähig.',
-    status: '2017 öffentlich · 2022 in AARO überführt',
+        'Senator Harry Reid setzte 2007 durch, dass das Verteidigungsministerium Geld für die Untersuchung unbekannter Flugobjekte bekam. Der Auftrag ging an die Firma des Unternehmers Robert Bigelow. Öffentlich wurde das erst im Dezember 2017 durch die New York Times.\n\nDazu erschienen Aufnahmen von Kampfpiloten, darunter das „Tic Tac“ von 2004. 2020 gab das Pentagon drei dieser Videos amtlich frei. Luis Elizondo sagt, er habe das Programm geleitet. Das Ministerium widersprach dem zeitweise. Was auf den Videos zu sehen ist, gilt amtlich bis heute als nicht eindeutig geklärt.',
+    category: 'ufo',
+    land: 'USA',
     lat: 38.871,
     lng: -77.056,
-    findings: ['Nimitz-Tic-Tac-Sichtung', 'Gimbal-, GoFast-Videos'],
-    researchers: ['Luis Elizondo', 'Christopher Mellon'],
-    category: 'ufo',
+    leute: [
+      'Harry Reid (Senator)',
+      'Luis Elizondo',
+      'David Fravor (Pilot, sah das „Tic Tac“)',
+    ],
+    quellen: [
+      'Wikipedia (englisch): Advanced Aerospace Threat Identification Program | https://en.wikipedia.org/wiki/Advanced_Aerospace_Threat_Identification_Program',
+      'US-Verteidigungsministerium zur Freigabe der Videos | https://www.defense.gov/News/Releases/Release/Article/2165713/statement-by-the-department-of-defense-on-the-release-of-historical-navy-videos/',
+    ],
+    videos: [
+      'MbSsuCIlEHY',
+      'aUWBKT4lWck',
+    ],
+    alteNamen: [
+      'AATIP / AAWSAP — Pentagon UAP-Programme',
+    ],
+    auch: [
+      'materie|Pentagon UFO Videos veröffentlicht',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg/960px-The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg',
   ),
-  ResearchSite(
-    name: 'AARO — All-Domain Anomaly Resolution Office',
+  KartenOrt(
+    name: 'AARO, heutige UFO-Stelle der USA',
     badge: 'AARO',
-    founded: '2022, Pentagon',
+    founded: 'Juli 2022 im Pentagon',
+    influence: 'Meldungen aus Militär und Luftfahrt',
     description:
-        'Nachfolger von AATIP. Untersucht UAP-Sichtungen aus Militär-Quellen. Jährliche Berichte ans Kongress.',
-    status: 'Aktiv',
-    lat: 38.871,
-    lng: -77.056,
-    findings: ['2024 historische UAP-Review-Report'],
+        'Seit 2022 sammelt dieses Büro Meldungen über unbekannte Objekte in der Luft, im Wasser und im All. Die meisten lassen sich erklären: Ballons, Drohnen, Vögel, Satelliten. Ein kleiner Teil bleibt offen, meist weil die Daten nicht reichen.\n\nIm März 2024 erschien ein Bericht über alle US-Untersuchungen seit 1945. Darin heißt es, man habe keinen Beleg für außerirdische Technik gefunden. Der frühere Geheimdienstmann David Grusch hatte 2023 vor dem Kongress unter Eid das Gegenteil gesagt. Er berief sich auf Kollegen und durfte Einzelheiten nur hinter verschlossenen Türen nennen.',
     category: 'ufo',
+    land: 'USA',
+    lat: 38.8735,
+    lng: -77.0530,
+    leute: [
+      'Sean Kirkpatrick (erster Leiter)',
+      'Jon Kosloski (heutiger Leiter)',
+    ],
+    quellen: [
+      'Wikipedia (englisch): All-domain Anomaly Resolution Office | https://en.wikipedia.org/wiki/All-domain_Anomaly_Resolution_Office',
+      'AARO, eigene Seite mit Fällen | https://www.aaro.mil/',
+    ],
+    alteNamen: [
+      'AARO — All-Domain Anomaly Resolution Office',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Jon_T._Kosloski.jpg/960px-Jon_T._Kosloski.jpg',
   ),
-  ResearchSite(
-    name: 'MUFON HQ',
+  KartenOrt(
+    name: 'MUFON',
     badge: 'MUFON',
-    founded: '1969, Cincinnati',
+    founded: '30. Mai 1969 in Quincy, Illinois',
+    influence: 'Freiwillige untersuchen UFO-Meldungen',
     description:
-        'Mutual UFO Network. Größte zivile UAP-Datenbank. Field Investigator-Trainings.',
-    status: 'Aktiv',
+        'Wer in den USA etwas Seltsames am Himmel sieht, kann es hier melden. Freiwillige mit eigener Ausbildung besuchen Zeugen, messen nach und legen den Fall in einer Datenbank ab. Rund 4000 Menschen machen mit, es gibt auch Gruppen in anderen Ländern.\n\nViele Meldungen klären die Helfer selbst auf, etwa als Flugzeug oder Planet. Andere bleiben liegen. Kritiker wünschen sich strengere Prüfung, Anhänger schätzen, dass überhaupt jemand zuhört. In Deutschland arbeitet ein eigener Verein mit Wissenschaftlern, der früher MUFON-CES hieß.',
+    category: 'ufo',
+    land: 'USA',
     lat: 39.110,
     lng: -84.515,
-    findings: ['STAR-Datenbank ~100k Sichtungen'],
-    category: 'ufo',
+    quellen: [
+      'Wikipedia: Mutual UFO Network | https://de.wikipedia.org/wiki/Mutual_UFO_Network',
+      'MUFON, eigene Seite | https://mufon.com/',
+    ],
+    alteNamen: [
+      'MUFON HQ',
+    ],
   ),
-  ResearchSite(
-    name: 'CUFOS — J. Allen Hynek Center',
+  KartenOrt(
+    name: 'Zentrum für UFO-Studien',
     badge: 'CUFOS',
-    founded: '1973, Hynek',
+    founded: '1973 bei Chicago, J. Allen Hynek',
+    influence: 'Der Astronom, der seine Meinung änderte',
     description:
-        'J. Allen Hynek war US Air Force Project Blue Book Berater, wurde zum Skeptiker-zu-Forscher. Klassifikations-Schema "Close Encounters".',
-    status: 'Aktiv',
+        'J. Allen Hynek beriet zwanzig Jahre lang die US-Luftwaffe. Er sollte UFO-Meldungen erklären und tat das oft: Venus, Wetterballon, Sumpfgas. Mit der Zeit störte ihn, dass einige gut beobachtete Fälle einfach abgelegt wurden.\n\n1973 gründete er ein eigenes Zentrum. Von ihm stammt die Einteilung der „nahen Begegnungen“: gesehen, Spuren hinterlassen, Wesen gesehen. Steven Spielberg machte daraus 1977 einen Filmtitel, Hynek ist darin kurz zu sehen. Das Archiv mit vielen Tausend Fällen gibt es noch.',
+    category: 'ufo',
+    land: 'USA',
     lat: 41.901,
     lng: -87.628,
-    researchers: ['J. Allen Hynek'],
-    category: 'ufo',
+    leute: [
+      'J. Allen Hynek (Gründer)',
+      'Jacques Vallée (Weggefährte)',
+    ],
+    quellen: [
+      'Wikipedia (englisch): Center for UFO Studies | https://en.wikipedia.org/wiki/Center_for_UFO_Studies',
+      'CUFOS, eigene Seite | https://cufos.org/',
+    ],
+    alteNamen: [
+      'CUFOS — J. Allen Hynek Center',
+    ],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/c/c3/Allen_Hynek_Jacques_Vallee_1.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Allen_Hynek_Jacques_Vallee_1.jpg/960px-Allen_Hynek_Jacques_Vallee_1.jpg',
   ),
-  ResearchSite(
-    name: 'Skinwalker Ranch',
+  KartenOrt(
+    name: 'Skinwalker-Ranch',
     badge: 'Skinwalker',
-    founded: 'Ranch seit 1880er, Untersuchungen ab 1996',
+    founded: 'Berichte ab 1994, Untersuchungen ab 1996',
+    influence: 'Lichter, Tiere, Messgeräte',
     description:
-        '512 Acres in Utah. NIDS (Robert Bigelow), dann AAWSAP, dann TV-Show. Hot-Spot für UAP- und Paranormal-Aktivität (lt. Berichten).',
-    status: 'Privat · TV-Show "The Secret of Skinwalker Ranch"',
+        'Die Familie Sherman kaufte 1994 eine Ranch in Utah und erzählte zwei Jahre später von Lichtern, riesigen Wölfen und verstümmelten Rindern. Der Unternehmer Robert Bigelow übernahm das Land und ließ Wissenschaftler jahrelang wachen. Ein eindeutiger Beweis gelang ihnen nicht.\n\nÜber Bigelow kam die Ranch in das UFO-Programm des Pentagons. Seit 2016 gehört sie Brandon Fugal, seit 2020 läuft eine Fernsehserie mit Raketen und Messgeräten. Der Name kommt aus Erzählungen der Navajo über Hexer in Tiergestalt. Das Gelände selbst ist gesperrt.',
+    category: 'ufo',
+    land: 'USA',
     lat: 40.252,
     lng: -109.879,
-    findings: ['NIDS-Reports', 'Colm-Kelleher-Buch'],
-    researchers: ['Robert Bigelow', 'Colm Kelleher', 'Travis Taylor'],
+    leute: [
+      'Robert Bigelow (Besitzer 1996 bis 2016)',
+      'Brandon Fugal (heutiger Besitzer)',
+      'Colm Kelleher (leitete die ersten Untersuchungen)',
+    ],
+    quellen: [
+      'Wikipedia: Skinwalker Ranch | https://de.wikipedia.org/wiki/Skinwalker_Ranch',
+    ],
+    videos: [
+      '8C75UOxq0Hg',
+    ],
+    alteNamen: [
+      'Skinwalker Ranch',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Skinwalker_Ranch_%2810393732103%29.jpg/960px-Skinwalker_Ranch_%2810393732103%29.jpg',
-    category: 'ufo',
   ),
-  ResearchSite(
-    name: 'Rendlesham Forest',
+  KartenOrt(
+    name: 'Wald von Rendlesham',
     badge: 'Rendlesham',
-    founded: 'Vorfall Dez 1980',
+    founded: '26. und 28. Dezember 1980',
+    influence: 'Englands bekanntester UFO-Fall',
     description:
-        '"Britain\'s Roswell". USAF-Basis-Nahe-Sichtung mit physischen Spuren am Boden. Halt-Memo, Halt-Tonband (Originalaufnahme).',
-    status: 'Historisch',
+        'Nach Weihnachten 1980 sahen US-Soldaten Lichter in einem Wald an der englischen Ostküste. Zwei Nächte später ging Oberstleutnant Charles Halt selbst hinein. Er nahm seine Suche auf Tonband auf und schrieb danach einen kurzen Bericht an das Ministerium. Beides kannst du heute anhören und nachlesen.\n\nJames Penniston sagte später, er habe ein dreieckiges Fluggerät berührt. Der Astronom Ian Ridpath zeigte, dass in derselben Blickrichtung ein Leuchtturm blinkt und in jener Nacht ein heller Meteor fiel. Halt hält dagegen, er habe den Leuchtturm gekannt.',
+    category: 'ufo',
+    land: 'Großbritannien',
     lat: 52.090,
     lng: 1.460,
-    findings: ['Halt-Memo', 'Penniston-Notizen'],
-    researchers: ['Charles Halt', 'James Penniston'],
+    leute: [
+      'Charles Halt (Offizier)',
+      'James Penniston (Zeuge)',
+      'Ian Ridpath (Astronom)',
+    ],
+    quellen: [
+      'Wikipedia: Rendlesham-Forest-Zwischenfall | https://de.wikipedia.org/wiki/Rendlesham-Forest-Zwischenfall',
+      'Ian Ridpath, alle Unterlagen zum Fall | https://web.archive.org/web/2024/http://www.ianridpath.com/ufo/rendlesham.html',
+    ],
+    videos: [
+      'wHaWVkXOET4',
+    ],
+    alteNamen: [
+      'Rendlesham Forest',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/RAF_Woodbridge_East_Gate.jpg/960px-RAF_Woodbridge_East_Gate.jpg',
-    category: 'ufo',
   ),
-
-  // ── ARCHÄOLOGIE / ALTE STÄTTEN ──────────────────────────────────
-  ResearchSite(
+  KartenOrt(
     name: 'Göbekli Tepe',
-    badge: '9.600 v.Chr.',
-    founded: 'Ausgrabungen 1995, Klaus Schmidt',
+    badge: 'Göbekli Tepe',
+    founded: 'um 9500 v. Chr., Grabung ab 1995',
+    influence: 'Bauten vor dem Ackerbau',
     description:
-        'Älteste megalithische Tempelanlage. T-Pfeiler bis 5,5m, vor der Sesshaftwerdung erbaut. Stürzt klassische Zivilisations-Theorie um.',
-    status: 'Aktiv · UNESCO Welterbe',
+        'Klaus Schmidt erkannte 1994, dass die Steine auf diesem Hügel bearbeitete Pfeiler sind. Sie sind bis zu fünfeinhalb Meter hoch, tragen Reliefs von Füchsen, Schlangen und Geiern und wurden von Menschen aufgestellt, die noch jagten und sammelten. Schmidt sah darin ein Heiligtum.\n\nInzwischen fanden Forscher Wohnbauten und Zisternen. Vielleicht lebten hier also doch Menschen dauerhaft. Freigelegt ist nur ein kleiner Teil. Die ausführliche Geschichte mit allen Deutungen findest du auf der Karte der Materie.',
+    category: 'archaeology',
+    land: 'Türkei',
     lat: 37.223,
     lng: 38.922,
-    findings: ['20+ Steinkreise', 'Tierreliefs (Schlangen, Skorpione)'],
-    researchers: ['Klaus Schmidt'],
+    leute: [
+      'Klaus Schmidt (Ausgräber)',
+    ],
+    quellen: [
+      'Wikipedia: Göbekli Tepe | https://de.wikipedia.org/wiki/G%C3%B6bekli_Tepe',
+      'Deutsches Archäologisches Institut zum Projekt | https://tepetelegrams.wordpress.com/',
+    ],
+    videos: [
+      'z2k5A7W0gAQ',
+    ],
+    auch: [
+      'energie|Göbekli Tepe',
+      'materie|Göbekli Tepe - Ältester Tempel',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/G%C3%B6bekli_Tepe%2C_Urfa.jpg/960px-G%C3%B6bekli_Tepe%2C_Urfa.jpg',
-    category: 'archaeology',
   ),
-  ResearchSite(
+  KartenOrt(
     name: 'Karahan Tepe',
-    badge: '~10.000 v.Chr.',
-    founded: 'Ausgrabungen ab 2019',
+    badge: 'Karahan Tepe',
+    founded: 'entdeckt 1997, Grabung ab 2019',
+    influence: 'Schwesterort von Göbekli Tepe',
     description:
-        'Schwester-Site von Göbekli Tepe. Noch älter, noch komplexer. 250+ Pfeiler, Höhlen-Räume in den Fels gehauen.',
-    status: 'Aktive Ausgrabung',
+        'Gut eine Autostunde von Göbekli Tepe entfernt liegt ein zweiter Hügel voller T-Pfeiler, über 250 hat man schon gezählt. Hier haben die Erbauer ganze Räume in den Fels gehauen. In einem stehen mehrere Pfeiler dicht beieinander, und aus der Wand schaut ein Kopf mit Schlangenhals auf sie herab.\n\n2023 kam eine über zwei Meter große sitzende Männerfigur ans Licht. Der Ausgräber Necmi Karul sieht ein Netz von Siedlungen, in denen Menschen vor über 11.000 Jahren sesshaft wurden. Nur ein kleiner Teil ist ausgegraben, es kommt also noch viel.',
+    category: 'archaeology',
+    land: 'Türkei',
     lat: 37.115,
     lng: 39.297,
-    researchers: ['Necmi Karul'],
+    leute: [
+      'Necmi Karul (Grabungsleiter)',
+    ],
+    quellen: [
+      'Wikipedia: Karahan Tepe | https://de.wikipedia.org/wiki/Karahan_Tepe',
+      'Wikipedia (englisch): Karahan Tepe | https://en.wikipedia.org/wiki/Karahan_Tepe',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Karahantepe1.jpg/960px-Karahantepe1.jpg',
-    category: 'archaeology',
   ),
-  ResearchSite(
+  KartenOrt(
     name: 'Gunung Padang',
-    badge: 'Java, Indonesien',
-    founded: 'Untersuchungen seit 2011',
+    badge: 'Gunung Padang',
+    founded: 'Terrassen wohl aus den letzten gut 2000 Jahren',
+    influence: 'Steinterrassen auf einem Vulkanhügel',
     description:
-        'Megalith-Komplex. Geo-Radar deutet auf Pyramide unter dem Hügel. Datierung der unteren Schichten umstritten: 9.000–25.000 v.Chr.',
-    status: 'Forschung umstritten',
+        'Fünf Terrassen aus Basaltsäulen liegen auf einem Hügel in Westjava. Für die Menschen der Gegend ist der Ort heilig. Der Geologe Danny Hilman Natawidjaja untersuchte den Boden mit Radar und Bohrungen. 2023 schrieb er, unter den Terrassen stecke eine Pyramide, deren älteste Teile bis zu 27.000 Jahre alt seien.\n\nDie Fachzeitschrift zog den Aufsatz im März 2024 zurück. Begründung: Die Bodenproben seien alt, aber nichts zeige, dass Menschen dort gebaut hätten. Das Team widersprach. Bekannt wurde der Streit durch Graham Hancocks Fernsehserie.',
+    category: 'archaeology',
+    land: 'Indonesien',
     lat: -6.994,
     lng: 107.057,
-    researchers: ['Danny Hilman Natawidjaja', 'Graham Hancock'],
+    leute: [
+      'Danny Hilman Natawidjaja (Geologe)',
+      'Graham Hancock (Autor)',
+    ],
+    quellen: [
+      'Wikipedia: Gunung Padang | https://de.wikipedia.org/wiki/Gunung_Padang',
+      'Archaeological Prospection, Rücknahme des Aufsatzes | https://onlinelibrary.wiley.com/doi/10.1002/arp.1932',
+      'Wikipedia (englisch): Gunung Padang | https://en.wikipedia.org/wiki/Gunung_Padang',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Situs_Megalitikum_Gunung_Padang_Cianjur.jpg/960px-Situs_Megalitikum_Gunung_Padang_Cianjur.jpg',
-    category: 'archaeology',
   ),
-  ResearchSite(
-    name: 'Yonaguni Monument',
-    badge: 'Unterwasser-Stufenstruktur',
-    founded: 'Entdeckt 1986, Kihachiro Aratake',
+  KartenOrt(
+    name: 'Yonaguni',
+    badge: 'Yonaguni',
+    founded: '1980er-Jahre, entdeckt vom Taucher Kihachiro Aratake',
+    influence: 'Stufen unter dem Meer',
     description:
-        'Stufenförmige Felsformation 25m unter Wasser, Ryukyu-Inseln. Künstlich oder Natur — heftig debattiert.',
-    status: 'Umstritten',
+        'Vor Japans westlichster Insel liegt ein Felsblock unter Wasser, so lang wie zwei Fußballfelder. Er hat breite Stufen, gerade Kanten und rechte Winkel. Der Meeresgeologe Masaaki Kimura sieht darin ein Bauwerk, das beim Anstieg des Meeres unterging.\n\nRobert Schoch tauchte ebenfalls dort. Er hält den Fels für Natur, weil dieser Sandstein von selbst in geraden Platten bricht, und vermutet höchstens kleine Bearbeitungen. Werkzeuge oder Inschriften, denen alle zustimmen, gibt es nicht. Taucher können sich den Ort selbst ansehen, die Strömung ist stark.',
+    category: 'archaeology',
+    land: 'Japan',
     lat: 24.435,
     lng: 122.940,
-    researchers: ['Masaaki Kimura'],
+    leute: [
+      'Kihachiro Aratake (Entdecker)',
+      'Masaaki Kimura (Geologe)',
+      'Robert Schoch (Geologe)',
+    ],
+    quellen: [
+      'Wikipedia: Yonaguni-Monument | https://de.wikipedia.org/wiki/Yonaguni-Monument',
+    ],
+    videos: [
+      'iXTBrwax4bY',
+    ],
+    alteNamen: [
+      'Yonaguni Monument',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Yonaguni_Monument_Terraces_midpart_NWW.jpg/960px-Yonaguni_Monument_Terraces_midpart_NWW.jpg',
-    category: 'archaeology',
   ),
-  ResearchSite(
-    name: 'Sphinx von Gizeh',
+  KartenOrt(
+    name: 'Große Sphinx',
     badge: 'Sphinx',
-    founded: 'Vor ~4.500 J. (offiziell) / ~12.000 J. (Schoch)',
+    founded: 'meist König Chephren zugeschrieben, um 2500 v. Chr.',
+    influence: 'Wie alt ist sie wirklich?',
     description:
-        'Robert Schoch (Boston University) datiert wegen Wasser-Erosionsspuren auf vor 9.000+ Jahre. John Anthony West: pre-Pharaonisch.',
-    status: 'Aktive Forschung',
+        'Die Sphinx wurde aus dem Fels gehauen, der stehen blieb, als man rundherum Steine brach. Eine Inschrift mit dem Namen des Bauherrn fehlt. Archäologen schreiben sie Chephren zu, weil sein Tempel direkt daneben liegt und aus denselben Steinschichten besteht.\n\nDer Geologe Robert Schoch sieht an den Wänden der Grube Spuren von starkem Regen. So viel regnete es dort zuletzt lange vor den Pharaonen, also müsse die Sphinx Jahrtausende älter sein. Andere Geologen erklären die Spuren mit Salz, Feuchtigkeit und weichem Gestein. Es fehlen auch Funde einer Kultur, die so früh gebaut haben könnte.',
+    category: 'archaeology',
+    land: 'Ägypten',
     lat: 29.975,
     lng: 31.138,
-    researchers: ['Robert Schoch', 'John Anthony West'],
+    leute: [
+      'Robert Schoch (Geologe)',
+      'John Anthony West (Autor)',
+      'Mark Lehner (Archäologe)',
+    ],
+    quellen: [
+      'Wikipedia: Große Sphinx von Gizeh | https://de.wikipedia.org/wiki/Gro%C3%9Fe_Sphinx_von_Gizeh',
+    ],
+    videos: [
+      'h2ZlNl1xWNk',
+      'J4uGfvGe5zk',
+    ],
+    alteNamen: [
+      'Sphinx von Gizeh',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Sphinx_with_the_third_pyramid.jpg/960px-Sphinx_with_the_third_pyramid.jpg',
-    category: 'archaeology',
   ),
-  ResearchSite(
-    name: 'Cheops-Pyramide Innenkammern',
-    badge: 'ScanPyramids',
-    founded: 'Scanning 2015–2017',
+  KartenOrt(
+    name: 'Gizeh und seine offenen Fragen',
+    badge: 'Gizeh',
+    founded: 'um 2600 v. Chr., Durchleuchtung seit 2015',
+    influence: 'Verborgene Räume in der Cheops-Pyramide',
     description:
-        'Myon-Tomographie entdeckte 2017 große verborgene Kammer ("Big Void") oberhalb der Großen Galerie. Funktion unbekannt.',
-    status: 'Aktive Forschung',
+        'Die Cheops-Pyramide bestand aus über zwei Millionen Blöcken. 2017 fanden Forscher mithilfe von Teilchen aus dem Weltall einen Hohlraum über der Großen Galerie, mindestens 30 Meter lang. Wozu er da ist, weiß niemand. 2023 filmten sie mit einer dünnen Kamera einen neun Meter langen Gang hinter dem Eingang.\n\nWie gebaut wurde, ist zum Teil bekannt: In Wadi al-Dscharf lag das Tagebuch des Aufsehers Merer, der Kalksteine per Schiff nach Gizeh brachte. Offen bleibt, wie die Rampen aussahen. Im März 2025 meldete ein italienisches Team riesige Säulen unter der Chephren-Pyramide. Fachleute bezweifeln, dass ihr Radar so tief schauen kann.',
+    category: 'archaeology',
+    land: 'Ägypten',
     lat: 29.979,
     lng: 31.134,
-    findings: ['Big Void (30m+ lange Kammer)'],
-    researchers: ['Mehdi Tayoubi', 'Kunihiro Morishima'],
+    punkte: [
+      'Daten und Deutungen zum Bau findest du auch auf der Karte der Materie.',
+    ],
+    leute: [
+      'Kunihiro Morishima (Myonen-Messung)',
+      'Mehdi Tayoubi (ScanPyramids)',
+      'Zahi Hawass (Archäologe)',
+    ],
+    quellen: [
+      'Wikipedia: Cheops-Pyramide | https://de.wikipedia.org/wiki/Cheops-Pyramide',
+      'Nature, der große Hohlraum (2017) | https://www.nature.com/articles/nature24647',
+      'Nature Communications, der Gang hinter dem Eingang (2023) | https://www.nature.com/articles/s41467-023-36351-0',
+      'Wikipedia (englisch): Great Pyramid of Giza | https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza',
+    ],
+    videos: [
+      'kxqRiEYARRU',
+    ],
+    alteNamen: [
+      'Cheops-Pyramide Innenkammern',
+    ],
+    auch: [
+      'energie|Pyramiden von Gizeh',
+      'materie|Große Pyramide von Gizeh',
+    ],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/5/59/Grande-galerie.jpg',
-    category: 'archaeology',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Grande-galerie.jpg/960px-Grande-galerie.jpg',
   ),
-  ResearchSite(
+  KartenOrt(
     name: 'Stonehenge',
-    badge: 'Megalith',
-    founded: '3.000–1.500 v.Chr.',
+    badge: 'Stonehenge',
+    founded: 'etwa 3000 bis 1500 v. Chr.',
+    influence: 'Steinkreis und Sonnenlauf',
     description:
-        'Megalith-Komplex. Bluestones aus Wales (240 km Transport). Astro-Ausrichtung Sommer-Sonnenwende.',
-    status: 'UNESCO Welterbe',
+        'Am längsten Tag des Jahres geht die Sonne über der Achse des Steinkreises auf, am kürzesten geht sie auf der Gegenseite unter. Die kleineren Blausteine holten die Erbauer aus Wales, über 200 Kilometer weit. 2024 zeigte eine Untersuchung, dass der sechs Tonnen schwere Altarstein sogar aus dem Nordosten Schottlands kommt.\n\nVerbrannte Knochen im Kreis sprechen für einen Ort der Toten, der Sonnenlauf für ein Fest im Jahreskreis. Ausführlich mit allen Deutungen steht Stonehenge auf der Karte der Materie.',
+    category: 'archaeology',
+    land: 'Großbritannien',
     lat: 51.179,
     lng: -1.826,
-    researchers: ['Paul Devereux (Akustik)', 'Michael Parker Pearson'],
+    leute: [
+      'Michael Parker Pearson (Archäologe)',
+    ],
+    quellen: [
+      'Wikipedia: Stonehenge | https://de.wikipedia.org/wiki/Stonehenge',
+      'Nature, Herkunft des Altarsteins (2024) | https://www.nature.com/articles/s41586-024-07652-1',
+    ],
+    videos: [
+      'V0rXi0hMDyU',
+      '-R6R3L6nGWQ',
+    ],
+    auch: [
+      'energie|Stonehenge',
+      'materie|Stonehenge Megalithen',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/960px-Stonehenge2007_07_30.jpg',
-    category: 'archaeology',
   ),
-  ResearchSite(
+  KartenOrt(
     name: 'Machu Picchu',
-    badge: 'Inka',
-    founded: '~1450, Pachacuti',
+    badge: 'Machu Picchu',
+    founded: 'um 1450, Inka-Herrscher Pachacútec',
+    influence: 'Stadt in den Wolken',
     description:
-        'Inka-Stätte über dem Urubamba-Tal. Präzisions-Steinmetzkunst ohne Mörtel. Hiram Bingham "wiederentdeckte" sie 1911.',
-    status: 'UNESCO Welterbe',
+        'Auf einem Bergrücken über dem Urubamba passen Steine ohne Mörtel so genau zusammen, dass sie Erdbeben überstehen. Rund hundert Jahre nach dem Bau war der Ort verlassen. Bauern aus der Gegend kannten ihn weiter. Hiram Bingham machte ihn 1911 in aller Welt bekannt, gefunden hat er ihn nicht als Erster.\n\nWozu Machu Picchu diente, steht in keiner alten Quelle eindeutig. Viele Forscher halten es für einen Landsitz des Herrschers. Was Menschen dort heute spirituell suchen, liest du auf der Karte der Energie.',
+    category: 'archaeology',
+    land: 'Peru',
     lat: -13.163,
     lng: -72.545,
-    researchers: ['Hiram Bingham'],
+    leute: [
+      'Pachacútec (Inka-Herrscher)',
+      'Hiram Bingham (Entdecker für die Außenwelt)',
+    ],
+    quellen: [
+      'Wikipedia: Machu Picchu | https://de.wikipedia.org/wiki/Machu_Picchu',
+    ],
+    videos: [
+      'yZOkPbVtEs4',
+      'nXYyj5Katak',
+    ],
+    auch: [
+      'energie|Machu Picchu',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Machu_Picchu%2C_2023_%28012%29.jpg/960px-Machu_Picchu%2C_2023_%28012%29.jpg',
-    category: 'archaeology',
   ),
-  ResearchSite(
+  KartenOrt(
     name: 'Puma Punku',
-    badge: 'Tiwanaku',
-    founded: '~536 n.Chr. (umstritten)',
+    badge: 'Puma Punku',
+    founded: 'nach 536 n. Chr., Kultur von Tiwanaku',
+    influence: 'Steinblöcke mit scharfen Kanten',
     description:
-        'Megalith-Tempel in Bolivien. H-Block-Steine mit präziser Geometrie. Erich-von-Däniken-Liebling.',
-    status: 'UNESCO Welterbe',
+        'Auf fast 4000 Metern Höhe liegen Blöcke aus Andesit und Sandstein, die wie Bauteile aus einer Serie wirken. Der größte wiegt rund 130 Tonnen. Holzkohle aus der untersten Erdschicht ergab ein Alter von etwa 1500 Jahren.\n\nErich von Däniken sah hier fremde Besucher am Werk. Forscher haben Steine aus dem 3D-Drucker zusammengesetzt und gezeigt, dass die Teile nach festen Maßen gearbeitet wurden. Den ausführlichen Eintrag findest du auf der Karte der Materie.',
+    category: 'archaeology',
+    land: 'Bolivien',
     lat: -16.561,
     lng: -68.679,
+    quellen: [
+      'Wikipedia: Pumapunku | https://de.wikipedia.org/wiki/Pumapunku',
+      'Wikipedia (englisch): Pumapunku | https://en.wikipedia.org/wiki/Pumapunku',
+    ],
+    auch: [
+      'materie|Puma Punku - Bolivien',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Puma_Punku_H_profile_wall.JPG/960px-Puma_Punku_H_profile_wall.JPG',
-    category: 'archaeology',
   ),
-  ResearchSite(
+  KartenOrt(
     name: 'Nazca-Linien',
-    badge: 'Geoglyphen',
-    founded: '500 v.Chr.–500 n.Chr.',
+    badge: 'Nazca',
+    founded: 'etwa 500 v. Chr. bis 500 n. Chr.',
+    influence: 'Riesenbilder in der Wüste',
     description:
-        'Geoglyphen in der Atacama. Nur aus Höhe als Gesamtbild erkennbar. Zweck umstritten (Astronomie? Rituale?).',
-    status: 'UNESCO Welterbe',
+        'In der Wüste an der Südküste Perus haben Menschen dunkle Steine zur Seite geräumt, bis heller Boden sichtbar wurde. So entstanden kilometerlange Linien, ein Kolibri, ein Affe, eine Spinne. Maria Reiche, eine Lehrerin aus Dresden, vermaß sie jahrzehntelang und rettete sie vor der Zerstörung.\n\n2024 fanden japanische Forscher mit künstlicher Intelligenz 303 weitere Figuren. Viele davon liegen an Fußwegen und lassen sich vom Boden aus erkennen. Das spricht für Wege, auf denen man ging und betete. Mehr dazu auf der Karte der Materie.',
+    category: 'archaeology',
+    land: 'Peru',
     lat: -14.692,
     lng: -75.130,
-    researchers: ['Maria Reiche'],
+    leute: [
+      'Maria Reiche (Forscherin aus Dresden)',
+    ],
+    quellen: [
+      'Wikipedia: Nazca-Linien | https://de.wikipedia.org/wiki/Nazca-Linien',
+      'PNAS, die neuen Figuren (2024) | https://www.pnas.org/doi/10.1073/pnas.2407652121',
+    ],
+    videos: [
+      'p8LnkEf_Fq8',
+    ],
+    auch: [
+      'energie|Nazca-Linien',
+      'materie|Nazca-Linien - Peru',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG/960px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG',
-    category: 'archaeology',
   ),
-  ResearchSite(
-    name: 'Easter Island / Rapa Nui',
-    badge: 'Moai',
-    founded: '1.000–1.600 n.Chr.',
+  KartenOrt(
+    name: 'Osterinsel',
+    badge: 'Rapa Nui',
+    founded: 'Besiedlung etwa um 1200 n. Chr.',
+    influence: 'Fast 900 Steinfiguren',
     description:
-        '887 Moai-Statuen. Transport bis zu 20 km — wie ohne Räder? Polynesische Kultur am Rand des Kollapses.',
-    status: 'UNESCO Welterbe',
+        'Auf der abgelegenen Insel im Pazifik stehen fast 900 Moai. Die Rapanui erzählen, die Figuren seien zu ihren Plätzen gegangen. Versuche zeigen, wie das gemeint sein kann: Mit Seilen lässt sich eine aufrechte Figur Schritt für Schritt vorwärts wackeln.\n\nLange hieß es, die Bewohner hätten ihre Insel selbst zugrunde gerichtet. Untersuchungen alten Erbguts von 2024 fanden keinen Zusammenbruch vor der Ankunft der Europäer. Den größten Schaden brachten Sklavenjäger und Krankheiten im 19. Jahrhundert. Mehr auf der Karte der Materie.',
+    category: 'archaeology',
+    land: 'Chile',
     lat: -27.117,
     lng: -109.367,
-    researchers: ['Terry Hunt', 'Carl Lipo'],
+    leute: [
+      'Terry Hunt und Carl Lipo (Versuche mit „gehenden“ Figuren)',
+    ],
+    quellen: [
+      'Wikipedia: Osterinsel | https://de.wikipedia.org/wiki/Osterinsel',
+      'Nature, Erbgut der Rapanui (2024) | https://www.nature.com/articles/s41586-024-07881-4',
+    ],
+    videos: [
+      'BzkkFM97K-s',
+    ],
+    alteNamen: [
+      'Easter Island / Rapa Nui',
+    ],
+    auch: [
+      'materie|Osterinsel Moai - Rapa Nui',
+    ],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/5/50/AhuTongariki.JPG',
-    category: 'archaeology',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/AhuTongariki.JPG/960px-AhuTongariki.JPG',
   ),
-  ResearchSite(
+  KartenOrt(
     name: 'Newgrange',
-    badge: 'Megalith Irland',
-    founded: '3.200 v.Chr.',
+    badge: 'Newgrange',
+    founded: 'um 3150 v. Chr.',
+    influence: 'Licht zur Wintersonnenwende',
     description:
-        'Älter als Stonehenge & Cheops. Innengang erleuchtet sich präzise zur Wintersonnenwende. Spiral-Reliefs unbekannter Bedeutung.',
-    status: 'UNESCO Welterbe',
+        'Über dem Eingang dieses Grabhügels am Fluss Boyne gibt es eine kleine Öffnung. Nur an den Tagen um die Wintersonnenwende fällt dort das Licht der aufgehenden Sonne hindurch, wandert den 19 Meter langen Gang entlang und erhellt für etwa 17 Minuten die Kammer im Inneren.\n\nDer Hügel ist älter als Stonehenge und die Pyramiden. Auf den Steinen sind Spiralen eingeritzt, deren Bedeutung niemand mehr kennt. Wer im Dezember dabei sein will, nimmt an einer Verlosung teil. Den Lichteinfall entdeckte der Ausgräber Michael O’Kelly 1967 wieder.',
+    category: 'archaeology',
+    land: 'Irland',
     lat: 53.694,
     lng: -6.475,
+    leute: [
+      'Michael O’Kelly (Ausgräber)',
+    ],
+    quellen: [
+      'Wikipedia: Newgrange | https://de.wikipedia.org/wiki/Newgrange',
+      'Newgrange, Seite mit der Verlosung | https://www.newgrange.com/',
+    ],
+    auch: [
+      'energie|Newgrange',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Irelands_history.jpg/960px-Irelands_history.jpg',
-    category: 'archaeology',
   ),
-  ResearchSite(
-    name: 'Gobi-Khirgisuur Komplex',
-    badge: 'Bronze-Hügel',
-    founded: '1.500 v.Chr.',
+  KartenOrt(
+    name: 'Khirigsuur-Gräber der Mongolei',
+    badge: 'Khirigsuur',
+    founded: 'Bronzezeit, etwa 1500 bis 700 v. Chr.',
+    influence: 'Steinkreise für Tote und Pferde',
     description:
-        'Massive Steinringe in der Mongolei. Astro-Ausrichtungen. Bronze-Zeit-Ritualkomplexe.',
-    status: 'Erforscht',
+        'In den Steppen der Mongolei liegen Tausende Steinhügel, umgeben von runden oder eckigen Steinringen. Im Hügel liegt ein Mensch. In kleineren Steinhaufen ringsum fand man Köpfe von Pferden, bei großen Anlagen Hunderte. Oft stehen Hirschsteine in der Nähe, das sind Stelen mit fliegenden Hirschen.\n\nForscher schließen daraus auf große Feste, zu denen viele Familien kamen. Die Anlagen richten sich häufig nach Osten oder Südosten, also zum Sonnenaufgang. Der Punkt auf der Karte steht für die vielen Fundorte in der Mitte des Landes.',
+    category: 'archaeology',
+    land: 'Mongolei',
     lat: 47.0,
     lng: 102.0,
-    category: 'archaeology',
+    quellen: [
+      'Wikipedia (englisch): Khirigsuur | https://en.wikipedia.org/wiki/Khirigsuur',
+      'UNESCO, Hirschsteine und Stätten der Bronzezeit | https://whc.unesco.org/en/list/1621/',
+    ],
+    alteNamen: [
+      'Gobi-Khirgisuur Komplex',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Bronze_Age_burial_mound_in_northern_Mongolia_near_Jargalant.jpg/960px-Bronze_Age_burial_mound_in_northern_Mongolia_near_Jargalant.jpg',
   ),
-  ResearchSite(
-    name: 'Adam\'s Calendar Südafrika',
-    badge: 'Megalith Mpumalanga',
-    founded: 'Datierung 75.000+ J. (umstritten, Tellinger)',
+  KartenOrt(
+    name: 'Steinkreise von Mpumalanga',
+    badge: 'Mpumalanga',
+    founded: 'Siedlungen der Bokoni ab etwa dem 16. Jahrhundert',
+    influence: 'Tausende Mauerringe',
     description:
-        'Steinkreis-Komplex im südlichen Afrika. Michael Tellinger datiert auf Pre-Sumerian. Mainstream-Skepsis.',
-    status: 'Umstritten',
+        'An den Hängen im Osten Südafrikas ziehen sich Steinringe, Wege und Terrassen über viele Kilometer. Archäologen erkennen darin Höfe, Viehgehege und Felder der Bokoni, die hier bis ins 19. Jahrhundert lebten.\n\nMichael Tellinger erzählt eine andere Geschichte. Einen einzelnen Steinkreis nennt er „Adams Kalender“ und hält ihn für mindestens 75.000 Jahre alt, gebaut von Arbeitern der Anunnaki. Er stützt sich auf den Stand der Sterne. Eine Untersuchung des Bodens, die dieses Alter zeigt, gibt es nicht. Das Bild zeigt die geschützten Ruinen von Blaauboschkraal.',
+    category: 'archaeology',
+    land: 'Südafrika',
     lat: -25.683,
     lng: 30.500,
-    researchers: ['Michael Tellinger'],
-    category: 'archaeology',
+    leute: [
+      'Michael Tellinger (Autor)',
+    ],
+    quellen: [
+      'Wikipedia (englisch): Blaauboschkraal stone ruins | https://en.wikipedia.org/wiki/Blaauboschkraal_stone_ruins',
+    ],
+    akten: [
+      'verborgene_religion_anunnaki',
+    ],
+    alteNamen: [
+      'Adam\'s Calendar Südafrika',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Bauwboschkraal_Stone_Ruins_30-April_2023.jpg/960px-Bauwboschkraal_Stone_Ruins_30-April_2023.jpg',
   ),
-
-  // ── KULTUREN / TRADITIONEN ──────────────────────────────────────
-  ResearchSite(
-    name: 'Heart of the Andes — Q\'ero',
-    badge: 'Q\'ero',
-    founded: 'Inka-Erben',
+  KartenOrt(
+    name: 'Q’ero in den Anden',
+    badge: 'Q’ero',
+    founded: 'bekannt seit einer Forschungsreise von 1955',
+    influence: 'Ein Volk, das sich auf die Inka beruft',
     description:
-        'Direkte Inka-Nachfahren in der Cordillera Vilcanota. Bewahren Erd-Heilungs-Rituale (Pago a la Tierra). Westliche Esoterik-Begegnungen ab 1985.',
-    status: 'Lebendige Tradition',
+        'Hoch in den Bergen östlich von Cusco leben die Q’ero von Kartoffeln, Lamas und Alpakas. Bis 1963 gehörte ihr Land einem Großgrundbesitzer. 1955 schrieb ein Forscher ihre Erzählung von Inkarrí auf, dem König, der eines Tages zurückkehrt.\n\nIhre Weisen, die Paqo, danken der Erde mit kleinen Gaben aus Kokablättern, Süßem und Wolle. Viele Suchende aus Europa und den USA reisen deshalb zu ihnen. Das bringt Geld in arme Dörfer, verändert aber auch die Bräuche. Ihre Webmuster tragen die Geschichte des Volkes weiter.',
+    category: 'tradition',
+    land: 'Peru',
     lat: -13.5,
     lng: -71.5,
-    researchers: ['Alberto Villoldo (Vier Winde)'],
+    quellen: [
+      'Wikipedia (englisch): Q\'ero | https://en.wikipedia.org/wiki/Q%27ero',
+    ],
+    alteNamen: [
+      'Heart of the Andes — Q\'ero',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Ausangate.jpg/960px-Ausangate.jpg',
-    category: 'tradition',
   ),
-  ResearchSite(
-    name: 'Hopi Reservation Arizona',
+  KartenOrt(
+    name: 'Hopi',
     badge: 'Hopi',
-    founded: 'Antike Pueblo-Kultur',
+    founded: 'Dörfer auf den Mesas seit etwa 900 Jahren',
+    influence: 'Vier Welten und ein Auftrag',
     description:
-        'Hopi-Prophezeiungen. "Die Reinigung" + "Neunte Welt". Älteste durchgehende Pueblo-Tradition Nordamerikas.',
-    status: 'Lebendige Tradition',
+        'Die Hopi leben auf drei Felsplateaus in Arizona. Das Dorf Oraibi gilt als einer der ältesten durchgehend bewohnten Orte der USA. Nach ihrer Überlieferung gab es schon drei Welten, die untergingen, weil die Menschen das rechte Maß verloren. Wir leben in der vierten.\n\nBekannt wurden die „Prophezeiungen der Hopi“ durch Bücher und Reden ab den 1960er-Jahren. Sie handeln von einer Zeit der Reinigung und der Wahl zwischen zwei Wegen. Viele Hopi möchten nicht, dass Fremde ihre Zeremonien deuten oder fotografieren. Frag bei einem Besuch vorher nach.',
+    category: 'tradition',
+    land: 'USA',
     lat: 35.890,
     lng: -110.500,
-    findings: ['Hopi-Steintafeln', 'Prophezeiungs-Trommel'],
+    punkte: [
+      'Auf dem Prophezeiungsfelsen bei Oraibi sind zwei Lebenswege eingeritzt.',
+    ],
+    quellen: [
+      'Wikipedia: Hopi | https://de.wikipedia.org/wiki/Hopi',
+      'Hopi-Kulturbüro, Hinweise für Besucher | https://www.hopi-nsn.gov/',
+      'Wikipedia (englisch): Hopi mythology | https://en.wikipedia.org/wiki/Hopi_mythology',
+    ],
+    alteNamen: [
+      'Hopi Reservation Arizona',
+    ],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/2/2d/Walpi_%28Hopi%29%2C_ca._1873-1881.jpg',
-    category: 'tradition',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Walpi_%28Hopi%29%2C_ca._1873-1881.jpg/960px-Walpi_%28Hopi%29%2C_ca._1873-1881.jpg',
   ),
-  ResearchSite(
-    name: 'Lakota Pine Ridge',
+  KartenOrt(
+    name: 'Lakota in Pine Ridge',
     badge: 'Lakota',
-    founded: 'Antike Lakota-Tradition',
+    founded: 'Reservat seit 1889',
+    influence: 'Heilige Berge und ein langer Streit',
     description:
-        'Black Hills sind heilig für die Lakota. Sun Dance, Vision Quest. Standing Rock 2016 als modernes Widerstands-Symbol.',
-    status: 'Lebendige Tradition',
+        'Die Schwarzen Berge, auf Lakota Paha Sapa, sind für dieses Volk der Mittelpunkt der Welt. 1868 sicherte ein Vertrag ihnen das Land zu. Dann fand man Gold, und der Staat nahm es ihnen. 1980 sprach das Oberste Gericht eine Entschädigung zu. Die Lakota haben sie bis heute nicht angenommen, sie wollen das Land.\n\nIn Pine Ridge liegt auch Wounded Knee, wo die US-Armee 1890 Hunderte Menschen tötete, darunter viele Frauen und Kinder. Sonnentanz, Schwitzhütte und Visionssuche waren lange verboten und werden heute wieder gelebt.',
+    category: 'tradition',
+    land: 'USA',
     lat: 43.027,
     lng: -102.553,
+    punkte: [
+      'Das Bild zeigt Häuptling Little Wound mit seiner Familie.',
+    ],
+    quellen: [
+      'Wikipedia: Pine Ridge Reservation | https://de.wikipedia.org/wiki/Pine_Ridge_Reservation',
+    ],
+    videos: [
+      'X5ehGX9Pl64',
+      'vRAXU5JYmcE',
+    ],
+    alteNamen: [
+      'Lakota Pine Ridge',
+    ],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/1/18/Chief_Little_Wound_and_Family.jpg',
-    category: 'tradition',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Chief_Little_Wound_and_Family.jpg/960px-Chief_Little_Wound_and_Family.jpg',
   ),
-  ResearchSite(
-    name: 'Mongolian Shamans (Khövsgöl)',
-    badge: 'Tengrism',
-    founded: 'Vor-buddhistische Tradition',
+  KartenOrt(
+    name: 'Schamanen am Chöwsgöl-See',
+    badge: 'Tengrismus',
+    founded: 'älter als der Buddhismus im Land',
+    influence: 'Himmel, Ahnen, Trommel',
     description:
-        'Tengrist-Schamanen am Khövsgöl-See. Trance-Trommeln. Sowjet-Zeit fast ausgelöscht — Renaissance seit 1990.',
-    status: 'Wiederbelebung',
+        'Tengri, der ewige blaue Himmel, steht im alten Glauben der Mongolen über allem. Schamanen rufen mit Trommel und Gesang die Geister der Ahnen. Sie tragen dabei einen Mantel mit vielen Bändern und Fransen vor dem Gesicht.\n\nIn den 1930er-Jahren ließ die kommunistische Führung Schamanen und Zehntausende buddhistische Mönche verfolgen und töten. Manche Familien gaben das Wissen heimlich weiter. Seit 1990 ist es wieder erlaubt. Am See Chöwsgöl nahe der Grenze zu Sibirien leben auch die Tsaatan, die mit Rentieren wandern.',
+    category: 'tradition',
+    land: 'Mongolei',
     lat: 51.0,
     lng: 100.5,
-    category: 'tradition',
+    quellen: [
+      'Wikipedia: Tengrismus | https://de.wikipedia.org/wiki/Tengrismus',
+    ],
+    alteNamen: [
+      'Mongolian Shamans (Khövsgöl)',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Mongol_Shaman_just_before_rituals..jpg/960px-Mongol_Shaman_just_before_rituals..jpg',
   ),
-  ResearchSite(
-    name: 'Australian Aboriginal Songlines',
-    badge: 'Dreamtime',
-    founded: '60.000+ Jahre',
+  KartenOrt(
+    name: 'Traumpfade der Aborigines',
+    badge: 'Traumpfade',
+    founded: 'Menschen leben seit mindestens 50.000 Jahren dort',
+    influence: 'Lieder als Landkarte',
     description:
-        'Älteste durchgehende Kultur der Welt. Songlines als orale Landkarten. Uluru als heiliges Zentrum.',
-    status: 'Lebendige Tradition',
+        'In der Traumzeit zogen Wesen über das Land und formten Berge, Wasserlöcher und Tiere. Ihre Wege leben in Liedern weiter. Wer das Lied kennt, findet Wasser und Weg über Hunderte Kilometer, denn jede Strophe beschreibt einen Ort.\n\nEin großer Teil dieses Wissens gehört bestimmten Familien und wird nicht Fremden erzählt. Das gilt auch für Plätze am Uluru, dessen Besteigung seit 2019 verboten ist. Das Bild zeigt Felsmalereien von Ubirr im Norden. Über den Uluru selbst liest du mehr auf der Karte der Energie.',
+    category: 'tradition',
+    land: 'Australien',
     lat: -25.345,
     lng: 131.036,
+    quellen: [
+      'Wikipedia: Songlines | https://de.wikipedia.org/wiki/Songline',
+      'Wikipedia: Uluṟu | https://de.wikipedia.org/wiki/Uluru',
+    ],
+    videos: [
+      'VJk4b2bSOqc',
+    ],
+    alteNamen: [
+      'Australian Aboriginal Songlines',
+    ],
+    auch: [
+      'energie|Uluru',
+    ],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/c/c9/Ubirr_rock_art.JPG',
-    category: 'tradition',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Ubirr_rock_art.JPG/960px-Ubirr_rock_art.JPG',
   ),
-  ResearchSite(
-    name: 'Maori (Aotearoa)',
-    badge: 'Maori',
-    founded: '~1300 n.Chr.',
+  KartenOrt(
+    name: 'Māori in Aotearoa',
+    badge: 'Māori',
+    founded: 'Ankunft im 13. Jahrhundert',
+    influence: 'Ahnen, Haus, Sprache',
     description:
-        'Polynesische Tradition. Whakapapa (Genealogie). Modernes Maori-Renaissance prägt Neuseeland-Identität.',
-    status: 'Lebendige Tradition',
+        'In großen Booten kamen die Vorfahren der Māori aus Ostpolynesien und fanden ein Land ohne Menschen. Wer du bist, erklärt sich bei ihnen aus der Abstammung, der Whakapapa: Berg, Fluss, Boot, Ahnen. Das Versammlungshaus ist wie ein Körper gebaut, mit Firstbalken als Rückgrat.\n\n1840 schlossen Häuptlinge und die britische Krone den Vertrag von Waitangi. Beide Fassungen weichen voneinander ab, darüber wird noch verhandelt. 2017 erhielt der Fluss Whanganui eigene Rechte, fast wie eine Person. So hatten die Māori ihn immer gesehen.',
+    category: 'tradition',
+    land: 'Neuseeland',
     lat: -38.696,
     lng: 176.070,
+    quellen: [
+      'Wikipedia: Māori | https://de.wikipedia.org/wiki/Maori',
+    ],
+    videos: [
+      'M3XfSTwmJ1k',
+      '1kJtE5RsQzw',
+    ],
+    alteNamen: [
+      'Maori (Aotearoa)',
+    ],
+    auch: [
+      'energie|Aoraki',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Modern_wharenui_in_Te_Papa_Tongarewa.jpg/960px-Modern_wharenui_in_Te_Papa_Tongarewa.jpg',
-    category: 'tradition',
   ),
-  ResearchSite(
-    name: 'San Bushmen Kalahari',
+  KartenOrt(
+    name: 'San in der Kalahari',
     badge: 'San',
-    founded: 'Älteste menschliche Linie',
+    founded: 'eine der ältesten Linien der Menschheit',
+    influence: 'Heilung im Tanz',
     description:
-        'Genetisch älteste durchgehende menschliche Population. Tranceheilungs-Tänze. Animistische Weltsicht.',
-    status: 'Bedroht',
+        'Das Erbgut der San zeigt: Ihre Vorfahren trennten sich sehr früh vom Rest der heutigen Menschheit. Nachts sitzen die Frauen am Feuer, singen und klatschen, die Männer tanzen im Kreis. Manche fallen in Trance, legen den Kranken die Hände auf und ziehen nach ihrem Glauben die Krankheit heraus.\n\nFelsbilder in den Drakensbergen zeigen wohl solche Tänze. Viele San wurden aus ihrem Land vertrieben. 2006 gewannen sie in Botswana einen Prozess um das Recht, in das Wildschutzgebiet der Zentralkalahari zurückzukehren. Dieses Recht muss bis heute verteidigt werden.',
+    category: 'tradition',
+    land: 'Botswana',
     lat: -23.0,
     lng: 22.0,
-    category: 'tradition',
+    quellen: [
+      'Wikipedia: San (Volk) | https://de.wikipedia.org/wiki/San_(Volk)',
+    ],
+    videos: [
+      'PMEazfYp95M',
+    ],
+    alteNamen: [
+      'San Bushmen Kalahari',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/San_tribesman.jpg/960px-San_tribesman.jpg',
   ),
-  ResearchSite(
-    name: 'Shipibo-Conibo Amazonien',
+  KartenOrt(
+    name: 'Shipibo-Conibo am Ucayali',
     badge: 'Shipibo',
-    founded: 'Ucayali, Peru',
+    founded: 'seit Jahrhunderten am Fluss Ucayali',
+    influence: 'Muster, Lieder, Pflanzen',
     description:
-        'Pflanzenmedizin-Tradition (Ayahuasca). Heilige Geometrien als gewebte Muster. Modernes Mekka des "Ayahuasca-Tourismus".',
-    status: 'Lebendige Tradition',
+        'Ein dichtes Netz aus Linien bedeckt Stoffe, Krüge und Gesichter der Shipibo. Es heißt Kené. Heiler erzählen, dass sie diese Muster in ihren Liedern hören und in Visionen sehen. Das Lied heißt Ikaro, der Pflanzentrank Ayahuasca.\n\nUm ihn ist ein eigener Tourismus entstanden. Für manche Dörfer ist er eine gute Einnahme, aber es kam auch zu Todesfällen und Übergriffen. Ayahuasca enthält DMT, das in Deutschland verboten ist. Zusammen mit manchen Medikamenten, besonders gegen Depressionen, kann der Trank lebensgefährlich sein.',
+    category: 'tradition',
+    land: 'Peru',
     lat: -8.378,
     lng: -74.541,
+    quellen: [
+      'Wikipedia: Shipibo-Conibo | https://de.wikipedia.org/wiki/Shipibo-Conibo',
+    ],
+    videos: [
+      'S5jyZBAKllQ',
+    ],
+    alteNamen: [
+      'Shipibo-Conibo Amazonien',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Shipibo_ladies.jpg/960px-Shipibo_ladies.jpg',
-    category: 'tradition',
   ),
-  ResearchSite(
-    name: 'Tibetan Buddhism Lhasa',
-    badge: 'Vajrayana',
-    founded: '7. Jh. n.Chr.',
+  KartenOrt(
+    name: 'Lhasa und der Jokhang',
+    badge: 'Jokhang',
+    founded: '7. Jahrhundert, König Songtsen Gampo',
+    influence: 'Herz des tibetischen Buddhismus',
     description:
-        'Potala-Palast. Bardo-Lehren, Reinkarnations-System. Seit 1959 Dalai Lama im Exil.',
-    status: 'Bedroht',
+        'Pilger werfen sich auf dem Weg nach Lhasa der Länge nach nieder, Schritt für Schritt, manchmal über Monate. Ihr Ziel ist der Jokhang mit einer Buddhafigur, die eine chinesische Prinzessin mitgebracht haben soll. Im Tibetischen Totenbuch steht, was der Geist zwischen Tod und Wiedergeburt erlebt.\n\n1959 floh der 14. Dalai Lama nach einem Aufstand nach Indien. Im Juli 2025 erklärte er, dass es nach ihm weitere Wiedergeburten geben wird und nur seine Stiftung sie anerkennen darf. China beansprucht dieses Recht für sich. Über den Potala liest du mehr auf der Karte der Energie.',
+    category: 'tradition',
+    land: 'China (Tibet)',
     lat: 29.658,
     lng: 91.117,
+    leute: [
+      'Songtsen Gampo (Gründerkönig)',
+      'Tenzin Gyatso, 14. Dalai Lama',
+    ],
+    quellen: [
+      'Wikipedia: Lhasa | https://de.wikipedia.org/wiki/Lhasa',
+    ],
+    alteNamen: [
+      'Tibetan Buddhism Lhasa',
+    ],
+    auch: [
+      'energie|Potala in Lhasa',
+    ],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/a/ab/Jokhang_Temple_in_Tibet.jpg',
-    category: 'tradition',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Jokhang_Temple_in_Tibet.jpg/960px-Jokhang_Temple_in_Tibet.jpg',
   ),
-  ResearchSite(
-    name: 'Mount Athos',
-    badge: 'Orthodoxe Tradition',
-    founded: '963 n.Chr.',
+  KartenOrt(
+    name: 'Berg Athos',
+    badge: 'Athos',
+    founded: 'erstes großes Kloster 963',
+    influence: 'Mönchsrepublik und Jesusgebet',
     description:
-        'Halbinsel-Mönchstaat. 20 Klöster. Hesychasmus-Tradition (Jesus-Gebet). Frauen verboten.',
-    status: 'Lebendige Tradition',
+        'Auf einer Halbinsel in Nordgriechenland leben rund 1800 Mönche in zwanzig großen Klöstern. Sie verwalten sich selbst. Viele Uhren gehen dort nach dem Sonnenuntergang, und gebetet wird auch mitten in der Nacht.\n\nDie Mönche pflegen das Jesusgebet: ein kurzer Satz, im Takt des Atems wiederholt, bis das Herz still wird. Frauen dürfen die Halbinsel seit über tausend Jahren nicht betreten. Männer brauchen eine Erlaubnis, für Andersgläubige gibt es nur wenige Plätze am Tag. Wer keinen bekommt, sieht die Klöster vom Schiff aus.',
+    category: 'tradition',
+    land: 'Griechenland',
     lat: 40.250,
     lng: 24.250,
+    quellen: [
+      'Wikipedia: Athos | https://de.wikipedia.org/wiki/Athos',
+    ],
+    videos: [
+      '51NKmbYySgg',
+    ],
+    alteNamen: [
+      'Mount Athos',
+    ],
+    auch: [
+      'energie|Berg Athos',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Simonopetra_Aug2006.jpg/960px-Simonopetra_Aug2006.jpg',
-    category: 'tradition',
   ),
-  ResearchSite(
-    name: 'Varanasi Ghats',
+  KartenOrt(
+    name: 'Varanasi',
     badge: 'Kashi',
-    founded: '11. Jh. v.Chr.',
+    founded: 'seit dem 1. Jahrtausend v. Chr. bewohnt',
+    influence: 'Sterben am Ganges',
     description:
-        'Älteste durchgehend bewohnte Stadt Indiens. Brennghats am Ganges. Sterbe-Ort, der Moksha (Befreiung) verspricht.',
-    status: 'Lebendige Tradition',
+        'Wer in Varanasi stirbt, so glauben viele Hindus, kommt nicht mehr zurück, sondern ist vom Kreislauf der Wiedergeburten erlöst. Deshalb brennen am Manikarnika-Ghat Tag und Nacht die Scheiterhaufen. Die Stufen am Fluss sind zugleich Waschplatz, Bühne und Ort des Gebets.\n\nGanz in der Nähe, in Sarnath, hielt Buddha seine erste Predigt. Varanasi gehört zu den ältesten bewohnten Städten der Welt. Bitte fotografiere keine Verbrennungen, für die Familien ist es ein Abschied. Das Wasser des Ganges ist stark verschmutzt, trink es nicht.',
+    category: 'tradition',
+    land: 'Indien',
     lat: 25.319,
     lng: 83.012,
+    quellen: [
+      'Wikipedia: Varanasi | https://de.wikipedia.org/wiki/Varanasi',
+    ],
+    videos: [
+      '3BiMBjzMQy4',
+    ],
+    alteNamen: [
+      'Varanasi Ghats',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Ahilya_Ghat_by_the_Ganges%2C_Varanasi.jpg/960px-Ahilya_Ghat_by_the_Ganges%2C_Varanasi.jpg',
-    category: 'tradition',
   ),
-
-  // ── CYMATICS / FREQUENZ ─────────────────────────────────────────
-  ResearchSite(
-    name: 'CymaScope Lab',
-    badge: 'Cymatics',
-    founded: 'John Stuart Reid',
+  KartenOrt(
+    name: 'Kymatik, sichtbarer Klang',
+    badge: 'Kymatik',
+    founded: 'Chladni 1787, Hans Jenny 1967, CymaScope heute',
+    influence: 'Klang ordnet Sand und Wasser',
     description:
-        'Cymatik-Forschung: Visualisierung von Klang als geometrische Muster in Flüssigkeiten. Wassermembran-Apparatur.',
-    status: 'Aktiv',
+        'Streich mit einem Geigenbogen über den Rand einer Metallplatte voller Sand, und der Sand springt zu Mustern zusammen. Ernst Florens Friedrich Chladni zeigte das schon 1787. Der Schweizer Arzt Hans Jenny filmte später Flüssigkeiten auf schwingenden Platten und nannte das Kymatik.\n\nDer Tontechniker John Stuart Reid baute dafür ein Gerät mit einer Wasserfläche, das CymaScope. Das Muster hängt von Tonhöhe, Gefäß und Flüssigkeit ab. Dass jeder Laut eine feste heilige Form hat oder dass solche Bilder heilen, folgt daraus nicht. Schön anzusehen ist es trotzdem, und du kannst es zu Hause nachmachen.',
+    category: 'consciousness',
+    land: 'Großbritannien',
     lat: 51.5,
     lng: -0.1,
-    findings: ['Schumann-Visualisierungen', 'Sprach-Cymatik'],
-    researchers: ['John Stuart Reid'],
-    category: 'cymatics',
+    leute: [
+      'Ernst Florens Friedrich Chladni (Physiker aus Wittenberg)',
+      'Hans Jenny (prägte das Wort)',
+      'John Stuart Reid (CymaScope)',
+    ],
+    quellen: [
+      'Wikipedia: Kymatik | https://de.wikipedia.org/wiki/Kymatik',
+      'CymaScope, eigene Seite | https://cymascope.com/',
+    ],
+    videos: [
+      'ZC4LHs87vKU',
+    ],
+    alteNamen: [
+      'CymaScope Lab',
+    ],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/0/03/Bowing_chladni_plate.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Bowing_chladni_plate.png/960px-Bowing_chladni_plate.png',
   ),
-
-  // ── BEWUSSTSEINS-ARCHIVE ────────────────────────────────────────
-  ResearchSite(
-    name: 'Vatikanische Geheimarchive',
-    badge: 'Archivum Apostolicum',
-    founded: '17. Jh.',
+  KartenOrt(
+    name: 'Vatikanisches Apostolisches Archiv',
+    badge: 'Vatikan-Archiv',
+    founded: 'um 1612, Papst Paul V.',
+    influence: '85 Kilometer Akten',
     description:
-        '85 km Regale. 1881 für Forscher (teil-)geöffnet. Akten zu Galileo, Templern, Hexenprozessen.',
-    status: 'Teil-zugänglich',
+        'Das „Geheimarchiv“ heißt seit 2019 Apostolisches Archiv, denn „secretum“ bedeutete immer nur: das private Archiv des Papstes. Die Regale sind zusammen rund 85 Kilometer lang. Seit 1881 dürfen Forscher hinein. Sie müssen genau sagen, welche Akte sie sehen wollen.\n\nHier liegen Unterlagen aus dem Prozess gegen Galileo, das Pergament von Chinon zu den Templern und der Brief, mit dem englische Adlige um die Scheidung Heinrichs VIII. baten. Seit März 2020 sind auch die Akten aus der Zeit von Pius XII. offen. Was noch gesperrt ist, betrifft die Jahre danach.',
+    category: 'tradition',
+    land: 'Vatikanstadt',
     lat: 41.905,
     lng: 12.453,
+    leute: [
+      'Papst Paul V. (Gründer)',
+    ],
+    quellen: [
+      'Wikipedia: Vatikanisches Apostolisches Archiv | https://de.wikipedia.org/wiki/Vatikanisches_Apostolisches_Archiv',
+      'Vatikanisches Apostolisches Archiv, eigene Seite | https://www.archivioapostolicovaticano.va/',
+    ],
+    videos: [
+      'TIEpk97dJrE',
+    ],
+    akten: [
+      'akten_schrank_vatikanarchiv',
+    ],
+    alteNamen: [
+      'Vatikanische Geheimarchive',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Interiors_of_Vatican_Secret_Archives_B.png/960px-Interiors_of_Vatican_Secret_Archives_B.png',
-    category: 'archaeology',
   ),
-  ResearchSite(
-    name: 'Akashic Records Conference',
+  KartenOrt(
+    name: 'Edgar Cayce und die Akasha-Chronik',
     badge: 'Akasha',
-    founded: 'Theosophische Tradition',
+    founded: '1931 in Virginia Beach, Edgar Cayce',
+    influence: 'Das Gedächtnis der Welt',
     description:
-        '"Lebensbuch" — kosmischer Speicher allen Wissens. Edgar Cayce trance-channelte angeblich daraus. Modern bei Linda Howe.',
-    status: 'Esoterische Lehre',
-    lat: 36.0,
-    lng: -86.0,
-    researchers: ['Edgar Cayce', 'Linda Howe'],
+        'Edgar Cayce legte sich hin, schlief ein und beantwortete Fragen von Fremden, oft zu Krankheiten. Über 14.000 dieser Sitzungen schrieb seine Sekretärin Gladys Davis mit. Sie liegen in der Bibliothek der Vereinigung, die er 1931 gründete. Als Quelle nannte er die Akasha-Chronik.\n\nDamit meinen Theosophen und später Rudolf Steiner ein unsichtbares Buch, in dem alles steht, was je geschah. Das indische Wort Akasha heißt Himmel oder Raum. Die Vorstellung vom lesbaren Weltgedächtnis ist in dieser Form erst im 19. Jahrhundert entstanden. Cayces Jahreszahlen trafen oft nicht ein. Seine Heilmittel ersetzen keinen Arzt.',
     category: 'consciousness',
+    land: 'USA',
+    lat: 36.8945,
+    lng: -75.9905,
+    leute: [
+      'Edgar Cayce (der „schlafende Prophet“)',
+      'Gladys Davis (schrieb die Sitzungen mit)',
+    ],
+    quellen: [
+      'Wikipedia: Akasha-Chronik | https://de.wikipedia.org/wiki/Akasha-Chronik',
+      'A.R.E., das Haus von Edgar Cayce | https://edgarcayce.org/',
+      'Wikipedia (englisch): Edgar Cayce | https://en.wikipedia.org/wiki/Edgar_Cayce',
+    ],
+    alteNamen: [
+      'Akashic Records Conference',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Cayce_1910.jpg/960px-Cayce_1910.jpg',
   ),
-  ResearchSite(
-    name: 'NDE Research Foundation',
+  KartenOrt(
+    name: 'Stiftung für Nahtodforschung',
     badge: 'NDERF',
-    founded: '1998, Jeffrey Long',
+    founded: '1998 in Louisiana, Jeffrey Long',
+    influence: 'Berichte vom Rand des Todes',
     description:
-        'Sammelt Near-Death-Experience-Berichte weltweit. 5000+ dokumentierte NDEs. Statistische Muster-Analyse.',
-    status: 'Aktiv',
+        'Der Krebsarzt Jeffrey Long und seine Frau Jody bitten Menschen, ihre Nahtoderfahrung aufzuschreiben. Über 5000 Berichte in vielen Sprachen stehen frei im Netz, auch auf Deutsch. Immer wieder tauchen dieselben Bilder auf: Frieden, Licht, ein Blick von oben auf den eigenen Körper.\n\nLong hält das für einen Hinweis auf ein Leben nach dem Tod. Hirnforscher denken an Sauerstoffmangel und Botenstoffe. Der Kardiologe Pim van Lommel befragte 2001 Patienten nach einem Herzstillstand: 18 Prozent erinnerten sich an so ein Erlebnis. Warum nur sie, konnte er nicht erklären.',
+    category: 'consciousness',
+    land: 'USA',
     lat: 30.4,
     lng: -91.1,
-    findings: ['Cross-Cultural NDE-Konsistenz'],
-    researchers: ['Jeffrey Long'],
-    category: 'consciousness',
+    punkte: [
+      'Das Bild zeigt den „Aufstieg der Seligen“ von Hieronymus Bosch, gemalt um 1500.',
+    ],
+    leute: [
+      'Jeffrey Long (Gründer)',
+    ],
+    quellen: [
+      'Wikipedia: Nahtoderfahrung | https://de.wikipedia.org/wiki/Nahtoderfahrung',
+      'NDERF, Berichte auf Deutsch | https://www.nderf.org/German/',
+    ],
+    videos: [
+      'LryHUeo9_ZY',
+    ],
+    alteNamen: [
+      'NDE Research Foundation',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Hieronymus_Bosch_013.jpg/960px-Hieronymus_Bosch_013.jpg',
   ),
-  ResearchSite(
-    name: 'University of Virginia Medical Center NDE Studies',
-    badge: 'UVA NDE',
-    founded: 'Bruce Greyson',
-    description:
-        'Greyson-NDE-Skala. Peer-reviewed Studien zu Bewusstsein-bei-klinischem-Tod.',
-    status: 'Aktiv',
-    lat: 38.032,
-    lng: -78.501,
-    researchers: ['Bruce Greyson'],
-    category: 'consciousness',
-    imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/2/20/Uvahospital-aerial.jpg',
-  ),
-  ResearchSite(
-    name: 'Esalen Institute',
+  KartenOrt(
+    name: 'Esalen-Institut',
     badge: 'Esalen',
-    founded: '1962, Big Sur',
+    founded: '1962 in Big Sur, Michael Murphy und Dick Price',
+    influence: 'Heiße Quellen und neue Ideen',
     description:
-        'Geburtsort des Human-Potential-Movement. Gestalttherapie, Sensitivitäts-Training, frühe Psychedelika-Forschung. Heißen Quellen.',
-    status: 'Aktiv',
+        'An einer Steilküste in Kalifornien sprudeln heiße Quellen, an denen schon die Esselen badeten. 1962 machten zwei junge Männer daraus ein Haus für Kurse. Fritz Perls lehrte hier seine Gestalttherapie, Abraham Maslow sprach über die Entfaltung des Menschen, Joan Baez sang.\n\nVieles, was heute selbstverständlich klingt, vom Achtsamkeitskurs bis zur Selbsterfahrungsgruppe, kam über Esalen in die Welt. In den 1980er-Jahren brachte das Haus auch Amerikaner und Sowjets ins Gespräch. Kritiker sahen darin eine Spielwiese für Wohlhabende. Kurse laufen bis heute.',
+    category: 'consciousness',
+    land: 'USA',
     lat: 36.121,
     lng: -121.640,
-    researchers: ['Abraham Maslow', 'Fritz Perls', 'Stanislav Grof'],
+    leute: [
+      'Michael Murphy (Gründer)',
+      'Dick Price (Gründer)',
+      'Fritz Perls (Gestalttherapie)',
+      'Stanislav Grof (Atemarbeit)',
+    ],
+    quellen: [
+      'Wikipedia: Esalen-Institut | https://de.wikipedia.org/wiki/Esalen-Institut',
+      'Esalen, eigene Seite | https://www.esalen.org/',
+    ],
+    alteNamen: [
+      'Esalen Institute',
+    ],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/7/7a/Esalen_Institute.jpg',
-    category: 'consciousness',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Esalen_Institute.jpg/960px-Esalen_Institute.jpg',
   ),
-  ResearchSite(
-    name: 'Findhorn Foundation',
+  KartenOrt(
+    name: 'Findhorn',
     badge: 'Findhorn',
-    founded: '1962, Scotland',
+    founded: '1962, Eileen und Peter Caddy, Dorothy Maclean',
+    influence: 'Garten, Stille, Ökodorf',
     description:
-        'Spirituelle Eco-Community. Devic-Gärten — riesige Gemüse "gewachsen durch Kommunikation mit Naturgeistern".',
-    status: 'Aktiv',
+        'Drei Arbeitslose stellten 1962 ihren Wohnwagen auf einen Platz an der schottischen Küste. Dorothy Maclean erzählte, die Naturgeister der Pflanzen hätten ihr gesagt, was der Garten braucht. Bald sprach man von Kohlköpfen mit 18 Kilo, gewachsen auf sandigem Boden. Andere erklärten es mit viel Kompost und Pferdemist.\n\nAus dem Wohnwagen wurde ein Ökodorf mit mehreren Hundert Bewohnern. 2021 brannten das Gemeinschaftshaus und ein Meditationsraum ab. 2023 stellte die Stiftung ihre Kurse ein. Die Gemeinschaft lebt weiter und nimmt Besucher auf.',
+    category: 'consciousness',
+    land: 'Großbritannien',
     lat: 57.654,
     lng: -3.610,
+    leute: [
+      'Eileen Caddy',
+      'Peter Caddy',
+      'Dorothy Maclean',
+    ],
+    quellen: [
+      'Wikipedia: Findhorn Foundation | https://de.wikipedia.org/wiki/Findhorn_Foundation',
+      'Wikipedia (englisch): Findhorn Foundation | https://en.wikipedia.org/wiki/Findhorn_Foundation',
+      'Findhorn, eigene Geschichte | https://www.findhorn.org/history',
+    ],
+    alteNamen: [
+      'Findhorn Foundation',
+    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Findhorn-Foundation-and-Community.jpg/960px-Findhorn-Foundation-and-Community.jpg',
-    category: 'consciousness',
+  ),
+  KartenOrt(
+    name: 'Tempel von Malta',
+    badge: 'Malta',
+    founded: 'etwa 3800 bis 2500 v. Chr.',
+    influence: 'Steintempel vor den Pyramiden',
+    description:
+        'Auf zwei kleinen Inseln bauten Menschen ohne Metall und ohne Rad Tempel aus Steinen, die bis zu zwanzig Tonnen wiegen. Die Grundrisse erinnern an rundliche Körper. In Ħaġar Qim und Mnajdra fällt zu Beginn der Jahreszeiten Sonnenlicht auf bestimmte Stellen. Dann brach die Kultur um 2500 v. Chr. ab. Warum, weiß niemand sicher.\n\nUnter der Stadt Paola liegt das Hypogäum, ein Tempel in drei Etagen, aus dem Fels geschlagen. Dort ruhten Tausende Tote. In einer Kammer klingen tiefe Männerstimmen stark nach. Ein kleiner Teil der gefundenen Schädel war ungewöhnlich lang geformt. Manche Autoren sehen darin Spuren eines fremden Volkes, die Forschung erklärt sie mit natürlichen Unterschieden.',
+    category: 'archaeology',
+    land: 'Malta',
+    lat: 35.8277,
+    lng: 14.4422,
+    punkte: [
+      'In das Hypogäum dürfen am Tag nur wenige Besucher, buche Monate vorher.',
+    ],
+    quellen: [
+      'Wikipedia: Megalithische Tempel von Malta | https://de.wikipedia.org/wiki/Megalithische_Tempel_von_Malta',
+      'Wikipedia: Hypogäum von Ħal-Saflieni | https://de.wikipedia.org/wiki/Hypog%C3%A4um_von_%C4%A6al-Saflieni',
+      'UNESCO, Megalithtempel von Malta | https://whc.unesco.org/en/list/132/',
+      'Wikipedia (englisch): Ħal Saflieni Hypogeum | https://en.wikipedia.org/wiki/%C4%A6al_Saflieni_Hypogeum',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Complejo_de_%C4%A6a%C4%A1ar_Qim%2C_isla_de_Malta%2C_Malta%2C_2021-08-25%2C_DD_69.jpg/960px-Complejo_de_%C4%A6a%C4%A1ar_Qim%2C_isla_de_Malta%2C_Malta%2C_2021-08-25%2C_DD_69.jpg',
+  ),
+  KartenOrt(
+    name: 'Wandjina-Felsbilder',
+    badge: 'Wandjina',
+    founded: 'Malereien seit etwa 4000 Jahren, ältere Bilder daneben',
+    influence: 'Regenwesen mit großen Augen',
+    description:
+        'An Felswänden im Nordwesten Australiens schauen dich weiße Gesichter mit großen dunklen Augen an. Sie haben keinen Mund. Die Wandjina sind Geister der Wolken und des Regens. Ihre Hüter sagen: Hätten sie einen Mund, würde der Regen nie aufhören. Die Bilder werden von berechtigten Familien bis heute aufgefrischt.\n\nErich von Däniken und andere sahen in den Strahlenkränzen Helme von Besuchern aus dem All. Die Besitzer der Bilder widersprechen, für sie sind es Wolken und Blitze. In derselben Gegend gibt es noch ältere, feine Figuren mit Kopfschmuck, die Gwion Gwion.',
+    category: 'tradition',
+    land: 'Australien',
+    lat: -15.80,
+    lng: 125.70,
+    quellen: [
+      'Wikipedia (englisch): Wandjina | https://en.wikipedia.org/wiki/Wandjina',
+    ],
+    videos: [
+      'gU2_5wcXt10',
+      '-Zy2kDfPumQ',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Wandjina_rock_art.jpg/960px-Wandjina_rock_art.jpg',
+  ),
+  KartenOrt(
+    name: 'Berge der Krim und ihre „Pyramiden“',
+    badge: 'Krim',
+    founded: 'Behauptung seit 1999, Vitali Goch',
+    influence: 'Sind die Hügel gebaut?',
+    description:
+        'Der Ingenieur Vitali Goch suchte 1999 mit einem selbst gebauten Messgerät nach Wasser. Er sagte danach, unter der Erde zwischen Sewastopol und der Südküste lägen Pyramiden, 45 Meter hoch und viele Tausend Jahre alt. Das Video aus dem Kanal erzählt seine Geschichte ausführlich.\n\nNachprüfen lässt sich davon wenig. Gochs Gruppe legte kein Bauwerk frei, das andere Forscher untersuchen konnten. Die Krimberge bestehen aus Kalkstein, der von allein steile Kuppen bildet. Echte alte Orte gibt es dort trotzdem: Höhlenstädte wie Tschufut-Kale und die griechische Stadt Chersones.',
+    category: 'archaeology',
+    land: 'Ukraine (von Russland besetzt)',
+    lat: 44.4500,
+    lng: 34.0600,
+    leute: [
+      'Vitali Goch (Ingenieur)',
+    ],
+    quellen: [
+      'Atlantipedia, Eintrag zu den Pyramiden der Krim | https://atlantipedia.ie/samples/?p=40390',
+      'Das Video im Kanal | https://t.me/ArchivWeltenBibliothek/1182',
+      'Wikipedia: Krimgebirge | https://de.wikipedia.org/wiki/Krimgebirge',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Ai-Petri_-_view2.jpg/960px-Ai-Petri_-_view2.jpg',
   ),
 ];

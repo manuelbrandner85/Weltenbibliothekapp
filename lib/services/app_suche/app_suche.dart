@@ -23,6 +23,7 @@ class SuchTreffer {
     required this.welt,
     required this.oeffnen,
     this.worte = '',
+    this.alteIds = const [],
   });
 
   /// Unique within its source.
@@ -36,6 +37,9 @@ class SuchTreffer {
 
   /// Further text that finds the entry, never shown.
   final String worte;
+
+  /// Ids from before a rename, so that saved links still open.
+  final List<String> alteIds;
 
   late final String _titel = symbolNorm(titel);
   late final String _kurz = '$_titel ${symbolNorm(untertitel)}';
@@ -102,7 +106,7 @@ class LokaleQuelle extends SuchQuelle {
 
   SuchTreffer? nachId(String id) {
     for (final t in eintraege) {
-      if (t.id == id) return t;
+      if (t.id == id || t.alteIds.contains(id)) return t;
     }
     return null;
   }

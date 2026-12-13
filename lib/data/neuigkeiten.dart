@@ -11,6 +11,48 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-14",
+      "titel": "Neue Karten, alte Originale und Versuche zum Mitmachen",
+      "items": [
+        {
+          "titel": "Vier neue Weltkarten",
+          "was": "Jeder Ort hat einen verständlichen Text, Quellen und fast immer ein echtes Bild. Passende Akten und derselbe Ort auf den anderen Karten sind nur einen Tipp entfernt.",
+          "wo": "Reiter Karte in jeder Welt",
+          "foto": "ursprung_sterne"
+        },
+        {
+          "titel": "Tarot, I-Ging und Runen im Original",
+          "was": "Die 78 alten Tarotkarten, Richard Wilhelms ganzer I-Ging-Text und echte Runensteine. Dazu 42 Götter mit Sage und Stammbaum, Enneagramm, Ikigai und Handlinien.",
+          "wo": "Energie › Spirit",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Berühmte Versuche zum Mitmachen",
+          "was": "Wie weit wärst du gegangen? Milgram, Asch und andere Versuche zum Durchspielen, mit den echten Zahlen und der späteren Kritik. Dazu Fotos, in denen du die Fälschung suchst.",
+          "wo": "Vorhang › Recherche",
+          "foto": "vorhang_detektor"
+        },
+        {
+          "titel": "Verstehen",
+          "was": "Geld, Weltpolitik, Wissenschaft und Netzwerke in einfachen Worten, mit kleinen Rechnern und berühmten Reden. Dazu eine Zeitleiste der Enthüllungen mit dem Dokument zu jedem Fall.",
+          "wo": "Materie › Verstehen",
+          "foto": "materie_recherche"
+        },
+        {
+          "titel": "Große Fragen und alte Texte",
+          "was": "Was ist Bewusstsein? Zehn Fragen, die mit jeder Ebene tiefer gehen. Dazu 18 alte Texte auf Deutsch, die Edda als ganzes Buch und 66 Stationen der Menschheit.",
+          "wo": "Ursprung › Große Fragen und Reiter Wissen",
+          "foto": "ursprung_entdecken"
+        },
+        {
+          "titel": "Zehn neue Akten",
+          "was": "Zum Beispiel die Finanzen des Vatikans, der Jesuitenorden, die Spanische Grippe, die neue Weltordnung und der Polsprung.",
+          "wo": "Akten auf der Startseite von Materie und Vorhang",
+          "foto": "vorhang_leaks"
+        }
+      ]
+    },
+    {
       "id": "2026-12-13",
       "titel": "Raunächte, Akten, eine Suche für alles und ganze Bücher",
       "items": [

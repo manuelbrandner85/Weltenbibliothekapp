@@ -6,16 +6,12 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:weltenbibliothek/data/unseen.dart';
-import 'package:weltenbibliothek/screens/vorhang/unseen/unseen_screen.dart'
-    show proofText;
 import 'package:weltenbibliothek/screens/wissen/lernkarten_screen.dart';
 import 'package:weltenbibliothek/screens/wissen/wissen_screen.dart';
 import 'package:weltenbibliothek/services/mentor_kontext.dart';
 import 'package:weltenbibliothek/services/mentor_service.dart';
 import 'package:weltenbibliothek/services/wissen_service.dart';
 import 'package:weltenbibliothek/theme/wb_cinematic_tokens.dart';
-import 'package:weltenbibliothek/widgets/beleg_staerke.dart';
 import 'package:weltenbibliothek/widgets/wissen/mentor_begleiter.dart';
 
 http.Response _json(Object body, [int status = 200]) => http.Response(
@@ -35,33 +31,6 @@ const _treffer = {
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
-  group('Beleg-Stärke', () {
-    test('reads levels and ignores unknown ones', () {
-      final b = BelegInfo.fromJson({'stufe': 'Umstritten', 'grund': ' x '});
-      expect(b!.stufe, BelegStufe.umstritten);
-      expect(b.grund, 'x');
-      expect(BelegInfo.fromJson({'stufe': 'vielleicht'}), isNull);
-      expect(BelegInfo.fromJson(null), isNull);
-    });
-
-    test('speaks the same words as the "Übernatürliches" area', () {
-      for (final p in Proof.values) {
-        expect(proofText[p], BelegStaerke.text(belegAusProof(p)));
-      }
-    });
-
-    testWidgets('shows word and reason', (tester) async {
-      await tester.pumpWidget(const MaterialApp(
-        home: Scaffold(
-          body: BelegStaerke(
-              info: BelegInfo(BelegStufe.offen, 'Bis heute nicht geklärt.')),
-        ),
-      ));
-      expect(find.text(kOffenText), findsOneWidget);
-      expect(find.text('Bis heute nicht geklärt.'), findsOneWidget);
-    });
-  });
 
   group('WissenService', () {
     test('parses an answer with numbered passages', () async {
@@ -88,7 +57,19 @@ void main() {
       expect(a.saetze.single.quellen, [1]);
       expect(a.fundstellen.single.ort.code, 'V-07');
       expect(a.fundstellen.single.herkunft, 'Vorhang · Lektion');
-      expect(a.beleg!.stufe, BelegStufe.berichtet);
+    });
+
+    test('gives a sentence on a statement, never the level', () async {
+      final svc = WissenService(
+        baseUrl: 'https://w.test',
+        client: MockClient((r) async {
+          expect(r.url.path, '/api/wissen/beleg');
+          return _json({
+            'beleg': {'stufe': 'berichtet', 'grund': ' Zeugen erzählen es. '},
+          });
+        }),
+      );
+      expect(await svc.einordnung('Es spukt.'), 'Zeugen erzählen es.');
     });
 
     test('turns server errors into a readable German text', () async {

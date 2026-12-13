@@ -8,6 +8,7 @@ import '../../../services/meditation_stats.dart';
 import '../../../services/mentor_service.dart';
 import '../../../services/spirit_calculations/gematria_meaning.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';
+import '../../../services/selbst_ergebnisse.dart';
 import '../../../services/spirit_self.dart';
 import '../../../services/storage_service.dart';
 import '../../../widgets/profile_required_widget.dart';
@@ -31,6 +32,9 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
   ChakraScan? _scan;
   ArchetypeResult? _archetype;
   MeditationStats? _meditation;
+  EnneagrammErgebnis? _enneagramm;
+  SelbstNotiz? _ikigai;
+  SelbstNotiz? _hand;
   bool _loading = true;
 
   @override
@@ -53,8 +57,14 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
     final scan = await _try(loadLatestChakraScan());
     final archetype = await _try(loadArchetypeResult());
     final meditation = await _try(loadMeditationStats());
+    final enneagramm = await _try(ladeEnneagramm());
+    final ikigai = await _try(ladeSelbst(ikigaiSchluessel));
+    final hand = await _try(ladeSelbst(handlinienSchluessel));
     if (!mounted) return;
     setState(() {
+      _enneagramm = enneagramm;
+      _ikigai = ikigai;
+      _hand = hand;
       _profile = profile?.forCalculation;
       _scan = scan;
       _archetype = archetype;
@@ -170,6 +180,28 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
               'Noch offen. Tippe hier und mach das Quiz.', 'Archetypen-Quiz')
           : _row(Icons.psychology, 'Archetyp: ${archetype.name}',
               'Aus deinem Quiz${_ago(archetype.at)}', 'Archetypen'),
+      if (_enneagramm case final e?)
+        _row(Icons.hub, 'Enneagramm: ${e.name}',
+            'Aus deinen Antworten${_ago(e.at)}', 'Enneagramm')
+      else
+        _row(Icons.hub, 'Dein Enneagramm-Typ',
+            'Noch offen. Tippe hier und beantworte die Fragen.', 'Enneagramm'),
+      _row(
+        Icons.favorite_border,
+        'Dein Ikigai',
+        _ikigai == null
+            ? 'Noch offen. Vier Fragen warten auf dich.'
+            : 'Deine Antworten${_ago(_ikigai!.at)}',
+        'Ikigai',
+      ),
+      _row(
+        Icons.back_hand,
+        'Deine Handlinien',
+        _hand == null
+            ? 'Noch offen. Schau dir deine Hand an.'
+            : 'Angesehen${_ago(_hand!.at)}',
+        'Handlinien',
+      ),
       _row(
         Icons.self_improvement,
         'Meditation',

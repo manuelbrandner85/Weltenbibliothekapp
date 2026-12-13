@@ -24,44 +24,21 @@ class HauntedPin {
 }
 
 const unseenLegends = [
+  ...unseenLegendPlaces,
   UnseenEntry(
       'Rattenfänger von Hameln',
       'Hameln',
       'Ein Mann mit Flöte führte 1284 hundertdreißig Kinder aus der Stadt.',
       'Die Jahreszahl steht in alten Quellen. Vielleicht zogen junge Leute als Siedler nach Osten.',
-      Proof.berichtet,
+      wiki: 'Rattenfänger von Hameln',
       lat: 52.104,
       lon: 9.356),
-  UnseenEntry(
-      'Kaiser im Kyffhäuser',
-      'Thüringen',
-      'Kaiser Friedrich schläft im Berg, bis sein Reich ihn braucht.',
-      'Zuerst meinte man Friedrich II., später Barbarossa.',
-      Proof.berichtet,
-      lat: 51.418,
-      lon: 11.110),
-  UnseenEntry(
-      'Kaiser im Untersberg',
-      'Salzburg und Bayern',
-      'Karl der Große schläft im Berg. Sein Bart wächst um den Tisch.',
-      'Der Berg hat über 400 Höhlen.',
-      Proof.berichtet,
-      lat: 47.723,
-      lon: 12.993),
-  UnseenEntry(
-      'Hexentanz am Brocken',
-      'Harz',
-      'In der Nacht zum 1. Mai treffen sich die Hexen auf dem Brocken.',
-      'Goethe machte die Walpurgisnacht berühmt.',
-      Proof.berichtet,
-      lat: 51.799,
-      lon: 10.617),
   UnseenEntry(
       'Teufelsmauer',
       'Harz',
       'Der Teufel wollte über Nacht eine Mauer bauen. Ein Hahn krähte zu früh.',
       'Harter Sandstein, der stehen blieb, als der Rest verwitterte.',
-      Proof.berichtet,
+      wiki: 'Teufelsmauer (Harz)',
       lat: 51.757,
       lon: 11.079),
   UnseenEntry(
@@ -69,23 +46,15 @@ const unseenLegends = [
       'Thale, Harz',
       'Prinzessin Brunhilde sprang mit dem Pferd über die Schlucht. Der Hufabdruck ist noch da.',
       'Die Mulde im Fels war vielleicht ein alter Kultplatz.',
-      Proof.berichtet,
+      wiki: 'Roßtrappe',
       lat: 51.738,
       lon: 11.022),
-  UnseenEntry(
-      'Mäuseturm',
-      'Bingen',
-      'Bischof Hatto ließ Hungernde verbrennen und wurde von Mäusen gefressen.',
-      'Der Turm war eine Zollstelle. Für Bischof Hatto ist die Tat nicht belegt.',
-      Proof.berichtet,
-      lat: 49.972,
-      lon: 7.881),
   UnseenEntry(
       'Siegfried und der Drache',
       'Königswinter',
       'Am Drachenfels soll Siegfried den Drachen getötet haben.',
       'Der Fels lieferte Steine für den Kölner Dom.',
-      Proof.berichtet,
+      wiki: 'Drachenfels (Siebengebirge)',
       lat: 50.665,
       lon: 7.210),
   UnseenEntry(
@@ -93,7 +62,7 @@ const unseenLegends = [
       'München',
       'Der Teufel stampfte in der Frauenkirche auf, weil er keine Fenster sah.',
       'Der Fußabdruck im Boden ist zu sehen.',
-      Proof.berichtet,
+      wiki: 'Frauenkirche (München)',
       lat: 48.139,
       lon: 11.573),
   UnseenEntry(
@@ -101,7 +70,7 @@ const unseenLegends = [
       'Regensburg',
       'Der Baumeister versprach dem Teufel die ersten drei Seelen und schickte Tiere hinüber.',
       'Die Brücke ist aus dem 12. Jahrhundert.',
-      Proof.berichtet,
+      wiki: 'Steinerne Brücke',
       lat: 49.022,
       lon: 12.097),
   UnseenEntry(
@@ -109,7 +78,7 @@ const unseenLegends = [
       'Überlingen',
       'Sieben Männer ziehen mit einem Spieß gegen ein Ungeheuer. Es ist ein Hase.',
       'Ein Schwank, der seit dem 15. Jahrhundert erzählt wird.',
-      Proof.berichtet,
+      wiki: 'Sieben Schwaben',
       lat: 47.769,
       lon: 9.160),
   UnseenEntry(
@@ -117,7 +86,7 @@ const unseenLegends = [
       'Blaubeuren',
       'Im Blautopf lebt eine Wasserfrau, die das Lachen lernen muss.',
       'Von Eduard Mörike erzählt. Unter dem Blautopf liegt ein riesiges Höhlennetz.',
-      Proof.berichtet,
+      wiki: 'Blautopf',
       lat: 48.416,
       lon: 9.784),
   UnseenEntry(
@@ -125,7 +94,7 @@ const unseenLegends = [
       'Schwarzwald',
       'Im See wohnen Nixen, die nachts zum Tanz kommen.',
       'Eiszeitsee auf 1036 Metern.',
-      Proof.berichtet,
+      wiki: 'Mummelsee',
       lat: 48.598,
       lon: 8.201),
   UnseenEntry(
@@ -133,7 +102,7 @@ const unseenLegends = [
       'Wissembourg, Elsass',
       'Ein Raubritter geht um und erschreckt Kinder.',
       'Vorbild war Hans von Trotha, der Ritter von Burg Berwartstein.',
-      Proof.berichtet,
+      wiki: 'Hans von Trotha',
       lat: 49.037,
       lon: 7.946),
   UnseenEntry(
@@ -141,7 +110,7 @@ const unseenLegends = [
       'Hamburg',
       'Ohne Kopf lief der Pirat an elf Kameraden vorbei, um sie zu retten.',
       'Um 1400 wurden Vitalienbrüder auf dem Grasbrook hingerichtet. Der Gang ist Sage.',
-      Proof.berichtet,
+      wiki: 'Klaus Störtebeker',
       lat: 53.541,
       lon: 9.998),
   UnseenEntry(
@@ -149,7 +118,7 @@ const unseenLegends = [
       'Nordfriesland',
       'Eine reiche Stadt versank über Nacht. Bei ruhiger See hört man ihre Glocken.',
       '1362 zerstörte eine Sturmflut den Ort wirklich. Reste wurden 2023 vermessen.',
-      Proof.berichtet,
+      wiki: 'Rungholt',
       lat: 54.500,
       lon: 8.750),
   UnseenEntry(
@@ -157,31 +126,15 @@ const unseenLegends = [
       'Ostsee',
       'Eine stolze Stadt ging unter und steigt an Ostern auf.',
       'Vorbild war wohl die Handelsstadt Wolin.',
-      Proof.berichtet,
+      wiki: 'Vineta',
       lat: 53.840,
       lon: 14.620),
-  UnseenEntry(
-      'Teufelsbrücke',
-      'Schöllenen, Schweiz',
-      'Der Teufel baute die Brücke und wollte die erste Seele. Die Urner schickten einen Ziegenbock.',
-      'Die erste Brücke entstand um 1230.',
-      Proof.berichtet,
-      lat: 46.647,
-      lon: 8.590),
-  UnseenEntry(
-      'Drachen am Pilatus',
-      'Luzern, Schweiz',
-      'Ein Mann überlebte den Winter zwischen zwei Drachen.',
-      'Ein „Drachenstein“ ist im Naturmuseum Luzern erhalten.',
-      Proof.berichtet,
-      lat: 46.979,
-      lon: 8.255),
   UnseenEntry(
       'Vrenelisgärtli',
       'Glarus, Schweiz',
       'Vreneli wollte auf dem Berg einen Garten anlegen und wurde eingeschneit.',
       'So heißt ein Gipfel am Glärnisch.',
-      Proof.berichtet,
+      wiki: 'Vrenelisgärtli',
       lat: 47.000,
       lon: 8.986),
   UnseenEntry(
@@ -189,7 +142,7 @@ const unseenLegends = [
       'Wien',
       'Der betrunkene Sänger fiel 1679 in eine Pestgrube und stieg gesund wieder heraus.',
       'Ob er gelebt hat, ist nicht sicher.',
-      Proof.berichtet,
+      wiki: 'Marx Augustin',
       lat: 48.205,
       lon: 16.350),
   UnseenEntry(
@@ -197,7 +150,7 @@ const unseenLegends = [
       'Wien, Schönlaterngasse',
       'In einem Brunnen saß ein Basilisk. Ein Spiegel tötete ihn.',
       'Am Haus Nummer 7 ist ein seltsamer Stein zu sehen.',
-      Proof.berichtet,
+      wiki: 'Basilisk (Mythologie)',
       lat: 48.210,
       lon: 16.378),
   UnseenEntry(
@@ -205,7 +158,7 @@ const unseenLegends = [
       'Klagenfurt',
       'Im Moor hauste ein Lindwurm, bis ihn Männer mit einem Köder fingen.',
       'Der Kopf des Denkmals folgt einem gefundenen Schädel. Er stammt von einem Wollnashorn.',
-      Proof.berichtet,
+      wiki: 'Lindwurmbrunnen (Klagenfurt)',
       lat: 46.624,
       lon: 14.308),
   UnseenEntry(
@@ -213,7 +166,7 @@ const unseenLegends = [
       'Wien und Donau',
       'Eine Nixe warnte Fischer vor der Flut und nahm später den jungen Fischer mit.',
       'Die Donau trat früher oft über die Ufer.',
-      Proof.berichtet,
+      wiki: 'Donauweibchen (Sagengestalt)',
       lat: 48.230,
       lon: 16.410),
   UnseenEntry(
@@ -221,7 +174,7 @@ const unseenLegends = [
       'Rosengarten, Südtirol',
       'Der Zwergenkönig verfluchte seine Rosen. Nur in der Dämmerung leuchten sie noch.',
       'Das Alpenglühen am Rosengarten kann man wirklich sehen.',
-      Proof.berichtet,
+      wiki: 'Rosengartengruppe',
       lat: 46.460,
       lon: 11.620),
   UnseenEntry(
@@ -229,7 +182,7 @@ const unseenLegends = [
       'Innsbruck',
       'Eine geizige Riesin gab einer Bettlerin einen Stein und wurde selbst zu Stein.',
       'Die Felsnadel steht in der Nordkette.',
-      Proof.berichtet,
+      wiki: 'Frau Hitt',
       lat: 47.310,
       lon: 11.370),
   UnseenEntry(
@@ -237,7 +190,7 @@ const unseenLegends = [
       'Dachstein',
       'Reiche Senner vergeudeten ihr Essen. Ihre Alm wurde zu Eis.',
       'Ähnliche Sagen gibt es an vielen Gletschern. Einige Almen lagen wirklich höher.',
-      Proof.berichtet,
+      wiki: 'Hoher Dachstein',
       lat: 47.475,
       lon: 13.606),
   UnseenEntry(
@@ -245,15 +198,15 @@ const unseenLegends = [
       'Steiermark',
       'Ein gefangener Wassermann bot Gold für kurz, Silber für länger oder Eisen für immer.',
       'So erklärte man den Erzberg.',
-      Proof.berichtet,
+      wiki: 'Grundlsee (See)',
       lat: 47.633,
       lon: 13.870),
   UnseenEntry(
-      'Teufelsstein Lusen',
+      'Lusen',
       'Bayerischer Wald',
       'Der Teufel häufte Steine auf, um einen Weg zur Hölle zu bauen.',
       'Das Blockmeer entstand in der Eiszeit.',
-      Proof.berichtet,
+      wiki: 'Lusen',
       lat: 48.939,
       lon: 13.506),
   UnseenEntry(
@@ -261,23 +214,15 @@ const unseenLegends = [
       'Dahn, Pfalz',
       'Ein Mädchen sprang vor einem Verfolger vom Fels und landete heil.',
       'Der Fels ist etwa 70 Meter hoch.',
-      Proof.berichtet,
+      wiki: 'Jungfernsprung (Dahn)',
       lat: 49.150,
       lon: 7.780),
-  UnseenEntry(
-      'Die Weiße Frau vom Orlamünde',
-      'Plassenburg, Kulmbach',
-      'Gräfin Kunigunde tötete ihre Kinder aus Liebe und findet keine Ruhe.',
-      'Den Mord belegt keine Quelle.',
-      Proof.berichtet,
-      lat: 50.108,
-      lon: 11.463),
   UnseenEntry(
       'Lilofee',
       'Harz und Ostsee',
       'Ein Wassermann holte ein Mädchen. Es durfte nur einmal in die Kirche zurück.',
       'Als Lied in vielen Fassungen überliefert.',
-      Proof.berichtet,
+      wiki: 'Wassermann (Mythologie)',
       lat: 54.100,
       lon: 11.900),
   UnseenEntry(
@@ -285,7 +230,7 @@ const unseenLegends = [
       'Schwarzkollm, Lausitz',
       'Ein Junge lernt in der Mühle schwarze Kunst und besiegt den Meister.',
       'Vorbild war der Oberst Johann Schadowitz, gestorben 1704.',
-      Proof.berichtet,
+      wiki: 'Krabat (Sage)',
       lat: 51.417,
       lon: 14.190),
   UnseenEntry(
@@ -293,7 +238,7 @@ const unseenLegends = [
       'Staufen im Breisgau',
       'Faust schloss einen Pakt, und der Teufel holte ihn im Gasthaus Löwen.',
       'Einen Johann Georg Faust gab es um 1500 wirklich.',
-      Proof.berichtet,
+      wiki: 'Johann Georg Faust',
       lat: 47.882,
       lon: 7.730),
   UnseenEntry(
@@ -301,7 +246,7 @@ const unseenLegends = [
       'Mölln',
       'Beim Begräbnis riss das Seil, und er blieb im Grab stehen.',
       'Ob er gelebt hat, ist offen.',
-      Proof.berichtet,
+      wiki: 'Till Eulenspiegel',
       lat: 53.628,
       lon: 10.690),
   UnseenEntry(
@@ -309,15 +254,15 @@ const unseenLegends = [
       'Bremen',
       'Eine Henne mit Küken zeigte Flüchtenden einen sicheren Platz an der Weser.',
       'Am Rathaus ist sie in Stein zu sehen.',
-      Proof.berichtet,
+      wiki: 'Bremer Rathaus',
       lat: 53.076,
       lon: 8.807),
   UnseenEntry(
-      'Teufelsberg Externsteine',
+      'Externsteine',
       'Horn-Bad Meinberg',
       'Der Teufel warf einen Stein nach den Menschen. Er liegt noch oben.',
       'Die Felsen tragen ein großes Relief aus dem Mittelalter.',
-      Proof.berichtet,
+      wiki: 'Externsteine',
       lat: 51.869,
       lon: 8.918),
   UnseenEntry(
@@ -325,7 +270,7 @@ const unseenLegends = [
       'Hessen',
       'Im Teich wohnt Frau Holle. Aus ihm kommen die Kinder.',
       'Am Teich fand man römische Münzen.',
-      Proof.berichtet,
+      wiki: 'Frau-Holle-Teich',
       lat: 51.222,
       lon: 9.870),
   UnseenEntry(
@@ -333,7 +278,7 @@ const unseenLegends = [
       'Rodenstein, Hessen',
       'Der Rodensteiner zieht durch die Luft, wenn Krieg kommt.',
       'Ab 1742 nahm ein Amt Aussagen von Zeugen auf. Die Akten gibt es.',
-      Proof.berichtet,
+      wiki: 'Rodensteiner',
       lat: 49.720,
       lon: 8.840),
   UnseenEntry(
@@ -341,7 +286,7 @@ const unseenLegends = [
       'Zirl, Tirol',
       'Kaiser Maximilian verstieg sich, und ein Engel führte ihn hinaus.',
       'Maximilian jagte dort wirklich.',
-      Proof.berichtet,
+      wiki: 'Martinswand (Karwendel)',
       lat: 47.272,
       lon: 11.280),
 ];
@@ -382,7 +327,7 @@ const sameBeings = [
   SameBeing(
       'Der Fuchs, der Mensch wird',
       'Ein alter Fuchs wird zur schönen Frau.',
-      'Hier ist die Wanderung gut belegt: Die Geschichte kam aus China nach Korea und Japan.',
+      'Die Wanderung lässt sich in alten Texten verfolgen: Die Geschichte kam aus China nach Korea und Japan.',
       [
         ('Fuchsgeist', 34.3, 108.9),
         ('Gumiho', 37.5, 127),

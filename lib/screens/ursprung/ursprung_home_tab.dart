@@ -1,20 +1,20 @@
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/akten/akten_katalog.dart';
-import '../../widgets/cinematic/wb_glass_app_bar.dart';
-import '../../widgets/cinematic/wb_turntable.dart';
+import '../../data/erklaert/erklaert_modell.dart';
+import '../../data/ursprung/natur_wege.dart';
 import '../../widgets/daily_practice_card.dart';
 import '../../widgets/daily_revelation_card.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../shared/akten/akten_screen.dart';
+import '../shared/erklaert/erklaert_screen.dart';
 import '../shared/world_learn_home.dart';
 import '../shared/world_saved_screen.dart';
 import 'quantenphysik_screen.dart';
 import 'tools/breath_hold_timer_screen.dart';
 import 'tools/breathmaster_screen.dart';
-import 'tools/frequency_generator_screen.dart';
 import 'tools/gateway_room_screen.dart';
 import 'tools/origin_tools.dart';
 import 'tools/reality_architect_screen.dart';
@@ -40,6 +40,14 @@ class UrsprungHomeTab extends StatelessWidget {
         );
     void list(String title, List<WBWay> ways) => go(
           WBWayList(world: WBWorld.ursprung, title: title, ways: (_) => ways),
+        );
+    WBWay erklaert(ErklaertBereich b, String photo, IconData icon) => WBWay(
+          photo: photo,
+          icon: icon,
+          label: b.titel,
+          sub: b.kurz,
+          onTap: () =>
+              go(ErklaertBereichScreen(world: WBWorld.ursprung, bereich: b)),
         );
     return WorldLearnHome(
       world: WBWorld.ursprung,
@@ -72,7 +80,7 @@ class UrsprungHomeTab extends StatelessWidget {
               photo: 'assets/live/nature_wald.webp',
               icon: Icons.forest,
               label: 'Naturorte',
-              sub: 'Wald, Meer, Regen und Bergsee hören',
+              sub: 'Wald, Meer, Moor und Höhle hören',
               onTap: () => go(const NaturePlacesScreen()),
             ),
             WBWay(
@@ -88,13 +96,6 @@ class UrsprungHomeTab extends StatelessWidget {
               label: 'Gateway-Kammer',
               sub: 'Geführte Meditation mit zwei Tönen',
               onTap: () => go(const GatewayRoomScreen()),
-            ),
-            WBWay(
-              photo: wbToolPhoto('ursprung_frequenz'),
-              icon: Icons.graphic_eq_rounded,
-              label: 'Frequenz-Generator',
-              sub: 'Töne von 1 bis 40 Hz selbst einstellen',
-              onTap: () => go(const FrequencyGeneratorScreen()),
             ),
             WBWay(
               photo: wbToolPhoto('ursprung_atem'),
@@ -156,10 +157,14 @@ class UrsprungHomeTab extends StatelessWidget {
             WBWay(
               photo: wbToolPhoto('ursprung_sprachen'),
               icon: Icons.record_voice_over,
-              label: 'Indigene Sprachen',
-              sub: 'Naturvölker und ihr Wissen',
+              label: 'Völker der Erde',
+              sub: 'Ihre Geschichten, Wörter und ihr Wissen',
               onTap: () => go(const IndigenousLanguagesScreen()),
             ),
+            erklaert(wasserBereich, 'assets/live/nature_bergsee.webp',
+                Icons.water_drop),
+            erklaert(entdeckerBereich, 'assets/live/nature_wald.webp',
+                Icons.explore_outlined),
           ]),
         ),
         WBWay(
@@ -206,13 +211,6 @@ class UrsprungHomeTab extends StatelessWidget {
               sub: 'Doppelspalt, Tunneln und Unschärfe ausprobieren',
               onTap: () => go(const QuantenphysikScreen()),
             ),
-            WBWay(
-              photo: wbToolPhoto('ursprung_merkaba'),
-              icon: Icons.change_history_outlined,
-              label: 'Merkaba',
-              sub: 'Die Form von allen Seiten ansehen',
-              onTap: () => go(const MerkabaScreen()),
-            ),
           ]),
         ),
         WBWay(
@@ -239,24 +237,6 @@ class _Sources extends StatelessWidget {
       'zur Fernwahrnehmung und die Hemi-Sync-Forschung des Monroe Institute. '
       'Die Volltexte stehen auf cia.gov/readingroom.',
       style: TextStyle(color: Colors.white60, fontSize: 14, height: 1.5),
-    );
-  }
-}
-
-/// Merkaba turned by hand.
-class MerkabaScreen extends StatelessWidget {
-  const MerkabaScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return WBScaffold(
-      world: WBWorld.ursprung,
-      appBar: const WBGlassAppBar(world: WBWorld.ursprung, title: 'Merkaba'),
-      body: const WBTurntableStage(
-        atlas: 'assets/models/turntables/sacred_merkaba.webp',
-        semanticLabel: '3D-Merkaba',
-        accent: Color(0xFFFFD479),
-      ),
     );
   }
 }

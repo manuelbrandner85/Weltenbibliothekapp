@@ -354,6 +354,40 @@ export async function translateEnDe(text, env) {
   }
 }
 
+// Drops pronunciation hints and the notes that follow the explanation.
+export function cleanApod(text) {
+  return String(text || '')
+    .replace(/\s*[([]\s*(?:pronounced|pronunciation|say)\b[^)\]]*[)\]]/gi, '')
+    .replace(/\s*\(["'“]?[A-Za-z]{1,7}(?:-[A-Za-z]{1,7}){2,}["'”]?\)/g, '')
+    .replace(/\s*\b(?:Tomorrow's picture|Your Sky Surprise|Jigsaw (?:Challenge|Galaxy|Universe|Planet|Moon|Puzzle)|APOD (?:Review|on social)|Explore the Universe|Free APOD Lecture)\s*:[\s\S]*$/i, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+// German text that keeps names of stars, telescopes and people. Falls back to
+// the plain translator.
+export async function apodDeutsch(text, env) {
+  const src = String(text || '').trim();
+  if (!src || !env?.AI) return translateEnDe(src, env);
+  try {
+    const r = await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', {
+      messages: [
+        { role: 'system', content: 'Du übersetzt Texte der NASA ins Deutsche. Schreibe einfach und flüssig. Eigennamen von Personen, Sternwarten, Teleskopen, Sonden, Katalognummern und englische Spitznamen von Himmelsobjekten bleiben im Original. Nur übliche deutsche Namen darfst du benutzen, zum Beispiel Milchstraße, Orionnebel, Großer Wagen. Gib nur die Übersetzung aus, ohne Anführungszeichen und ohne Anmerkung.' },
+        { role: 'user', content: src },
+      ],
+      max_tokens: 1400,
+      temperature: 0.1,
+    });
+    const t = typeof r?.response === 'string' ? r.response.trim() : '';
+    const words = (t.match(/\b(?:der|die|das|und|ist|ein|eine|im|von|den)\b/gi) || []).length;
+    const long = src.length > 120;
+    if (t && t.length < src.length * 2 + 60 && (!long || (t.length > src.length * 0.6 && words > 4))) {
+      return { text: t, translated: true };
+    }
+  } catch (_) { /* the plain translator follows */ }
+  return translateEnDe(src, env);
+}
+
 // ── APOD ────────────────────────────────────────────────────────────────────
 
 export function mapApod(d) {
@@ -762,7 +796,7 @@ export async function handlePlanetRoutes(request, env, ctx, url, path, method) {
   // GET /api/planet/apod
   if (path === '/api/planet/apod') {
     const cache = typeof caches !== 'undefined' ? caches.default : null;
-    const cacheKey = 'https://planet.cache.weltenbibliothek/apod-de';
+    const cacheKey = 'https://planet.cache.weltenbibliothek/apod-de-2';
     const hit = cache ? await cache.match(cacheKey).catch(() => null) : null;
     if (hit) return ok(await hit.json(), 3600);
     let apod = null;
@@ -779,12 +813,14 @@ export async function handlePlanetRoutes(request, env, ctx, url, path, method) {
       } catch (_) { /* reported below */ }
     }
     if (!apod) return ok({ error: 'Das Astronomiebild des Tages ist gerade nicht erreichbar.' });
-    const [title, explanation] = await Promise.all([translateEnDe(apod.title, env), translateEnDe(apod.explanation, env)]);
+    const original = cleanApod(apod.explanation);
+    const [title, explanation] = await Promise.all([apodDeutsch(apod.title, env), apodDeutsch(original, env)]);
     const body = {
       date: apod.date,
       title: apod.title,
       titleDe: title.text,
       explanationDe: explanation.text,
+      explanation: original,
       translated: explanation.translated,
       mediaType: apod.mediaType,
       url: apod.url,

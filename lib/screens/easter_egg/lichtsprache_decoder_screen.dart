@@ -34,7 +34,7 @@ const List<_DailySymbol> _kSymbols = <_DailySymbol>[
     '☉',
     'Sonne',
     'Bewusstsein und Selbst.',
-    'Sei heute sichtbar. Zeig wer du bist.',
+    'Sei heute sichtbar. Zeig, wer du bist.',
   ),
   _DailySymbol(
     '☽',
@@ -52,7 +52,7 @@ const List<_DailySymbol> _kSymbols = <_DailySymbol>[
     '◯',
     'Kreis',
     'Ganzheit und ewiger Kreislauf.',
-    'Schliesse heute etwas ab was offen war.',
+    'Schließe heute etwas ab, was offen war.',
   ),
   _DailySymbol(
     '✦',
@@ -70,7 +70,7 @@ const List<_DailySymbol> _kSymbols = <_DailySymbol>[
     '☯',
     'Yin-Yang',
     'Polarität und Balance.',
-    'Halte heute beides aus -- Licht und Schatten.',
+    'Halte heute beides aus, Licht und Schatten.',
   ),
   _DailySymbol(
     '♾',
@@ -86,8 +86,8 @@ const List<_DailySymbol> _kSymbols = <_DailySymbol>[
   ),
   _DailySymbol(
     '🔯',
-    'Hexagramm',
-    'Vereinigung Himmel-Erde.',
+    'Sechsstern',
+    'Himmel und Erde vereint.',
     'Bring dein Wesen mit deinem Tun in Einklang.',
   ),
   _DailySymbol(
@@ -400,7 +400,7 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
             onPressed: _reveal,
             icon: const Icon(Icons.visibility_rounded),
             label: const Text(
-              'SYMBOL ENTHÜLLEN',
+              'Symbol zeigen',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.6,
@@ -555,7 +555,7 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
                   child: Column(
                     children: <Widget>[
                       const Text(
-                        'TAGESIMPULS',
+                        'Gedanke für heute',
                         style: TextStyle(
                           color: _gold,
                           fontSize: 12,
@@ -689,7 +689,7 @@ class _HistorySheet extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               const Text(
-                'MEIN VERLAUF',
+                'Mein Verlauf',
                 style: TextStyle(
                   color: _gold,
                   fontSize: 14,
@@ -699,7 +699,7 @@ class _HistorySheet extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               const Text(
-                'Letzte 14 Symbole.',
+                'Die letzten 14 Symbole.',
                 style: TextStyle(color: Colors.white54, fontSize: 14),
               ),
               const SizedBox(height: 14),
@@ -796,7 +796,7 @@ class _HistorySheet extends StatelessWidget {
                 child: TextButton(
                   onPressed: () => Navigator.of(context).maybePop(),
                   child: const Text(
-                    'Schliessen',
+                    'Schließen',
                     style: TextStyle(color: Colors.white70),
                   ),
                 ),

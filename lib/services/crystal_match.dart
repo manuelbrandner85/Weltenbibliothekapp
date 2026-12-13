@@ -2,11 +2,7 @@
 
 import '../data/crystal_library.dart';
 
-/// Carneol is only another spelling of Karneol.
-final List<CrystalEntry> crystals = [
-  for (final c in crystalLibrary)
-    if (c.name != 'Carneol') c,
-];
+const List<CrystalEntry> crystals = crystalLibrary;
 
 class CrystalGoal {
   const CrystalGoal(
@@ -137,26 +133,8 @@ const crystalGoals = [
   ),
 ];
 
-/// Claims about the body or about radiation are no reason to pick a stone.
-const _noReason = {
-  'Angstlösung',
-  'Depression-Linderung',
-  'Diät',
-  'Eisenmangel',
-  'Elektrosmog-Abschirmung',
-  'EMF-Schutz',
-  'Fruchtbarkeit',
-  'Halsbeschwerden',
-  'Suchtbefreiung',
-  'Trauma-Heilung',
-  'Zahnen (Babys)',
-};
-
 /// What the stone stands for, most important first.
-List<String> crystalTraits(CrystalEntry c) => [
-      for (final i in c.intentions)
-        if (!_noReason.contains(i)) i,
-    ];
+List<String> crystalTraits(CrystalEntry c) => c.intentions;
 
 final _gap = RegExp(r'[^a-zäöüß]+');
 
@@ -170,7 +148,7 @@ bool _has(String label, String word) {
 List<String> crystalReasons(CrystalEntry c, CrystalGoal goal) {
   List<String> fitting(List<String> labels) => [
         for (final l in labels)
-          if (!_noReason.contains(l) && goal.words.any((w) => _has(l, w))) l,
+          if (goal.words.any((w) => _has(l, w))) l,
       ];
   final own = fitting(c.intentions);
   return own.isEmpty ? fitting(c.tags) : own;
@@ -232,6 +210,8 @@ List<CrystalEntry> crystalPartners(CrystalEntry stone, CrystalGoal goal) =>
               (c.element != null && c.element == stone.element ? 1 : 0),
     }, stone.name);
 
+/// Other names. Stones that stood twice in the collection lead to the one that
+/// stayed, so saved stones are kept.
 const _aliases = {
   'quarz': 'Bergkristall',
   'quartz': 'Bergkristall',
@@ -243,6 +223,11 @@ const _aliases = {
   'honigcalcit': 'Calcit (Honig)',
   'kyanit': 'Kyanit (Blauer)',
   'carneol': 'Karneol',
+  'sternaragonit': 'Aragonit',
+  'drachenstein': 'Septarie',
+  'nephrit': 'Jade',
+  'jadeit': 'Jade',
+  'disthen': 'Kyanit (Blauer)',
 };
 
 List<String> _words(String s) => s

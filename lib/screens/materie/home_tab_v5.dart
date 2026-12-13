@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 
 import '../../data/akten/akten_katalog.dart';
+import '../../data/erklaert/netzwerke.dart';
 import '../../services/ambient_service.dart';
 import '../../widgets/daily_path_widget.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../shared/akten/akten_screen.dart';
+import '../shared/erklaert/erklaert_screen.dart';
 import '../shared/world_news_screen.dart';
 import '../shared/world_saved_screen.dart';
 import '../vorhang/tools/power_tools.dart';
+import '../vorhang/vorhang_map_tab.dart';
 import 'kaninchenbau/kaninchenbau_screen.dart';
 import 'tools/osint_tools_hub.dart';
 import 'claim_check_screen.dart';
 import 'spurensuche_screen.dart';
+import 'verstehen_screen.dart';
 import 'world_today_screen.dart';
 import '../shared/lehre_screens.dart';
 
@@ -125,6 +129,13 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
           onTap: () => _go(const SpurensucheScreen()),
         ),
         WBWay(
+          photo: wbToolPhoto('materie_wirtschaft'),
+          icon: Icons.school_outlined,
+          label: 'Verstehen',
+          sub: 'Geld, Politik und Wissenschaft',
+          onTap: () => _go(const VerstehenScreen()),
+        ),
+        WBWay(
           photo: wbToolPhoto('materie_faelle'),
           icon: Icons.article_outlined,
           label: 'Akten',
@@ -166,9 +177,17 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
                 WBWay(
                   photo: wbToolPhoto('vorhang_netzwerke'),
                   icon: Icons.hub_outlined,
-                  label: 'Macht-Netzwerke',
-                  sub: 'Wer in einflussreichen Kreisen sitzt',
-                  onTap: () => _go(const PowerNetworksScreen()),
+                  label: 'Machtkarte',
+                  sub: 'Denkfabriken, Banken, Medien und ihre Verbindungen',
+                  onTap: () => _go(const MachtkarteScreen()),
+                ),
+                WBWay(
+                  photo: wbToolPhoto('materie_power_network'),
+                  icon: Icons.groups,
+                  label: 'Netzwerke der Macht',
+                  sub: 'Runden, Stiftungen und wem die Medien gehören',
+                  onTap: () => _go(const ErklaertBereichScreen(
+                      world: WBWorld.materie, bereich: netzwerkeBereich)),
                 ),
               ],
             ),

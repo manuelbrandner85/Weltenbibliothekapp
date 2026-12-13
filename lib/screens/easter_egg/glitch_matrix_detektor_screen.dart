@@ -55,13 +55,13 @@ class _GlitchMatrixDetektorScreenState
         'ort',
         'Déjà-vu am Ort',
         '📍',
-        'Ein Ort fühlte sich an als wärst du schon mal hier gewesen',
+        'Ein Ort fühlte sich an, als wärst du schon mal hier gewesen',
         const Color(0xFF1EDCF4)),
     _GlitchType(
         'gespraech',
         'Déjà-vu im Gespräch',
         '💬',
-        'Du wusstest was als nächstes gesagt wird — bevor es kam',
+        'Du wusstest, was als Nächstes gesagt wird, bevor es kam',
         const Color(0xFF7C4DFF)),
     _GlitchType(
         'situation',
@@ -73,7 +73,7 @@ class _GlitchMatrixDetektorScreenState
         'gedanke',
         'Gedanken-Treffer',
         '🧠',
-        'An jemanden gedacht — und plötzlich passierte etwas zu der Person',
+        'An jemanden gedacht, und kurz darauf war etwas mit der Person',
         const Color(0xFFE91E63)),
   ];
 
@@ -125,7 +125,7 @@ class _GlitchMatrixDetektorScreenState
     setState(() => _intensity = 3);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text('🌀 Déjà-vu gespeichert (${_glitches.length} gesamt)'),
+      content: Text('Déjà-vu gespeichert (${_glitches.length} gesamt)'),
       backgroundColor: _primary,
     ));
   }
@@ -180,9 +180,9 @@ class _GlitchMatrixDetektorScreenState
                           Border.all(color: _primary.withValues(alpha: 0.3)),
                     ),
                     child: Row(children: [
-                      _stat('${_glitches.length}', 'Total', _gold),
+                      _stat('${_glitches.length}', 'Gesamt', _gold),
                       _stat('${_clusterThisWeek()}', 'Diese Woche', _primary),
-                      _stat('${_types.length}', 'Typen', Colors.white70),
+                      _stat('${_types.length}', 'Arten', Colors.white70),
                     ]),
                   ),
                 ),
@@ -205,7 +205,7 @@ class _GlitchMatrixDetektorScreenState
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('NEUES DÉJÀ-VU',
+                          const Text('Neues Déjà-vu',
                               style: TextStyle(
                                   color: _gold,
                                   fontSize: 12,
@@ -316,7 +316,7 @@ class _GlitchMatrixDetektorScreenState
                             child: ElevatedButton.icon(
                               onPressed: _save,
                               icon: const Icon(Icons.add_rounded, size: 16),
-                              label: const Text('DÉJÀ-VU LOGGEN',
+                              label: const Text('Eintragen',
                                   style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                       letterSpacing: 1.5)),
@@ -338,11 +338,11 @@ class _GlitchMatrixDetektorScreenState
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 24),
                   child: Center(
-                      child: Text('Noch keine Glitches geloggt.',
+                      child: Text('Hier steht noch nichts.',
                           style: TextStyle(color: Colors.white54))),
                 )
               else ...[
-                const Text('VERLAUF',
+                const Text('Verlauf',
                     style: TextStyle(
                         color: _gold,
                         fontSize: 12,
@@ -423,9 +423,9 @@ class _GlitchMatrixDetektorScreenState
   String _fmt(DateTime dt) {
     final diff = DateTime.now().difference(dt);
     if (diff.inMinutes < 2) return 'jetzt';
-    if (diff.inHours < 1) return 'vor ${diff.inMinutes}m';
-    if (diff.inHours < 24) return 'vor ${diff.inHours}h';
-    if (diff.inDays < 7) return 'vor ${diff.inDays}d';
+    if (diff.inHours < 1) return 'vor ${diff.inMinutes} Min.';
+    if (diff.inHours < 24) return 'vor ${diff.inHours} Std.';
+    if (diff.inDays < 7) return diff.inDays == 1 ? 'gestern' : 'vor ${diff.inDays} Tagen';
     return '${dt.day}.${dt.month}.';
   }
 }

@@ -28,6 +28,20 @@ const quelleArten = {
   'sonstiges': 'Sonstiges',
 };
 
+/// Made up, shown while no real source has enough texts.
+const musterBeispiel = QuellenMuster(
+  quelle: 'Beispiel: ein ausgedachter Onlineshop',
+  genug: true,
+  texte: 10,
+  art: 'marke',
+  techniken: [
+    QuelleTechnik('zeitdruck', 'Zeitdruck', 8, 80),
+    QuelleTechnik('knappheit', 'Künstlich knapp', 6, 60),
+    QuelleTechnik('anker', 'Scheinrabatt', 5, 50),
+    QuelleTechnik('sozial', 'Alle machen das', 2, 20),
+  ],
+);
+
 /// Below the detector result: count this text for a source, anonymously.
 class QuelleZaehlenKarte extends StatefulWidget {
   const QuelleZaehlenKarte({super.key, required this.techniken, this.service});
@@ -313,6 +327,21 @@ class _QuellenMusterScreenState extends State<QuellenMusterScreen> {
             'Detektor und zähl ihn mit.',
             style: _text,
           ),
+        if (m == null && (liste == null || liste.isEmpty)) ...[
+          const WissenTitel('So sieht ein fertiges Muster aus'),
+          const Text(
+            'Dieses Beispiel ist erfunden, damit du siehst, was hier später '
+            'steht. Es geht um Werbung eines ausgedachten Onlineshops.',
+            style: _text,
+          ),
+          ..._musterTeil(musterBeispiel),
+          const Text(
+            'So liest du es: In acht von zehn Texten drängt der Shop zur '
+            'Eile. Das sagt nichts über seine Ware, aber viel darüber, wie er '
+            'mit dir spricht.',
+            style: _text,
+          ),
+        ],
         if (liste != null)
           for (final q in liste)
             ListTile(

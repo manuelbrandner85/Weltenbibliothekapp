@@ -7,7 +7,7 @@ const List<Lehre> lehrenVorhangEinfluss = [
   Lehre(
     id: "hebel_ueberzeugung",
     world: "vorhang",
-    title: "Die sechs Hebel der Überzeugung",
+    title: "Die sieben Hebel der Überzeugung",
     author: "Weltenbibliothek nach der Forschung von Robert Cialdini",
     intro: "Menschen entscheiden selten nur mit dem Verstand. Oft folgen wir "
         "kurzen inneren Regeln, die uns im Alltag Zeit sparen. Der "
@@ -472,6 +472,9 @@ const List<Lehre> lehrenVorhangEinfluss = [
         "man lernen kann. Seine drei Mittel Ethos, Pathos und Logos werden "
         "bis heute gelehrt. Hier lernst du sie mit kurzen Sprechübungen und "
         "erfährst, wie du rhetorische Tricks bei anderen erkennst.",
+    source: "Ganzer Text als Scan von 1838 in alter Schrift, gemeinfrei, "
+        "Internet Archive",
+    sourceUrl: "https://archive.org/details/rhetorikbersetz00arisgoog",
     lessons: [
       Lektion(
         title: "Ethos: Glaubwürdigkeit",
@@ -707,6 +710,9 @@ const List<Lehre> lehrenVorhangEinfluss = [
         "Ihr Kern ist überraschend friedlich: Der beste Sieg ist der, für den "
         "man nicht kämpfen muss. Hier übertragen wir jedes Kapitel auf "
         "Arbeit, Projekte und Konflikte im Alltag.",
+    source: "Ganzer Text auf Englisch von Lionel Giles, 1910, gemeinfrei, "
+        "Project Gutenberg",
+    sourceUrl: "https://www.gutenberg.org/ebooks/132",
     lessons: [
       Lektion(
         title: "Planung",

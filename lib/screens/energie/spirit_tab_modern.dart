@@ -22,6 +22,11 @@ import '../../widgets/spirit_for_you.dart';
 import '../shared/profile_editor_screen.dart';
 import '../../models/favorite.dart';
 import '../../models/energie_profile.dart';
+import 'astral_journal_screen.dart';
+import 'enneagramm_screen.dart';
+import 'handlinien_screen.dart';
+import 'ikigai_screen.dart';
+import 'krafttiere_screen.dart';
 import 'calculators/numerology_calculator_screen.dart';
 import 'calculators/everyday_numerology_screen.dart';
 import 'calculators/numerology_quiz_screen.dart';
@@ -77,6 +82,8 @@ import 'calculators/ancestral_work_tool_screen.dart'; // 🕯️ v23 Ahnenarbeit
 import 'calculators/shamanic_journey_tool_screen.dart'; // 🥁 v24 Schamanische Reise (Timer)
 import 'calculators/shamanic_guided_journey_screen.dart'; // 🥁 AI-Guided cinematic
 import 'frequency_generator_screen.dart'; // 🎵 FREQUENCY GENERATOR
+import 'frequenz_regler_screen.dart';
+import 'merkaba_screen.dart';
 // 🆕 V115 MEGA UPDATE TOOLS
 import 'planetary_transit_screen.dart'; // 🪐 Planeten & Transite
 import 'energie_recherche_screen.dart'; // 🔮 Spirituelle Recherche
@@ -323,6 +330,15 @@ final List<Map<String, dynamic>> _spiritTools = [
     'screen': null, // Create on tap (not const-constructable)
     'screenBuilder': () => const FrequencyGeneratorScreen(),
   },
+  {
+    'icon': Icons.tune_rounded,
+    'iconEmoji': '🎵',
+    'title': 'Frequenz-Generator',
+    'color': const Color(0xFFD32F2F),
+    'category': 'energie',
+    'screen': null,
+    'screenBuilder': () => const FrequenzReglerScreen(),
+  },
 
   // 🌌 Akasha-Chronik cinematic — Journal + AI-Reflexion + Mood-Tracker
   {
@@ -379,6 +395,14 @@ final List<Map<String, dynamic>> _spiritTools = [
     'color': const Color(0xFF00ACC1),
     'category': 'energie',
     'screen': const AnimatedSacredGeometryScreen(),
+  },
+  {
+    'icon': Icons.change_history_outlined,
+    'iconEmoji': '🔯',
+    'title': 'Merkaba',
+    'color': const Color(0xFF00ACC1),
+    'category': 'energie',
+    'screen': const MerkabaScreen(),
   },
 
   // 🌍 Erdung-Übungen
@@ -582,7 +606,7 @@ final List<Map<String, dynamic>> _spiritTools = [
   {
     'icon': Icons.auto_awesome_rounded,
     'iconEmoji': '🪬',
-    'title': 'Bind-Rune',
+    'title': 'Binderune',
     'color': const Color(0xFFEBBE3A),
     'category': 'orakel',
     'screen': const BindRuneScreen(),
@@ -695,6 +719,43 @@ final List<Map<String, dynamic>> _spiritTools = [
     'color': const Color(0xFF4A148C),
     'category': 'wissen',
     'screen': const EnergieRechercheScreen(),
+  },
+
+  // Getting to know yourself
+  {
+    'icon': Icons.hub,
+    'title': 'Enneagramm',
+    'color': const Color(0xFF8D6E63),
+    'category': 'psyche',
+    'screen': const EnneagrammScreen(),
+  },
+  {
+    'icon': Icons.favorite_border,
+    'title': 'Ikigai',
+    'color': const Color(0xFF6D8B5E),
+    'category': 'psyche',
+    'screen': const IkigaiScreen(),
+  },
+  {
+    'icon': Icons.back_hand,
+    'title': 'Handlinien',
+    'color': const Color(0xFFA1887F),
+    'category': 'orakel',
+    'screen': const HandlinienScreen(),
+  },
+  {
+    'icon': Icons.pets,
+    'title': 'Krafttiere',
+    'color': const Color(0xFF8D8D7A),
+    'category': 'energie',
+    'screen': const KrafttiereScreen(),
+  },
+  {
+    'icon': Icons.nightlight_round,
+    'title': 'Astralreisen',
+    'color': const Color(0xFF5C6BC0),
+    'category': 'meditation',
+    'screen': const AstralJournalScreen(),
   },
 ];
 
@@ -1117,7 +1178,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                 ['energie', 'Energie'],
                 ['meditation', 'Meditation'],
                 ['psyche', 'Psyche'],
-                ['gesundheit', 'Gesundheit'],
                 ['wissen', 'Wissen'],
               ])
                 if (_getCategoryCount(cat[0]) > 0) ...[

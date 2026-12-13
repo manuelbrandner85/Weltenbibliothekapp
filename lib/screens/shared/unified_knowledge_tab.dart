@@ -3,7 +3,11 @@ import 'dart:math' as math;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
+import '../../data/akten/akten_katalog.dart';
+import '../../data/akten/akten_modell.dart';
 import '../../data/buecher/buch_katalog.dart';
+import '../../data/vier_linsen.dart';
+import '../../data/vorhang/mappen.dart';
 import '../../models/knowledge_extended_models.dart';
 import '../../services/archive_video_service.dart';
 import '../../services/buecher_service.dart';
@@ -14,12 +18,14 @@ import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_tabs.dart';
+import '../../widgets/welten/pages_bild.dart';
 import '../wissen/buecher/buchseite.dart';
 import '../wissen/buecher/einband.dart';
 import '../wissen/buecher/regal.dart';
 import '../wissen/cinematic_book_reader_screen.dart';
 import '../wissen/wissen_screen.dart';
 import 'advanced_search_delegate.dart';
+import 'akten/akten_screen.dart';
 import 'knowledge_reader_mode.dart';
 import 'mediathek_screen.dart';
 import 'vier_linsen_screen.dart';
@@ -62,6 +68,11 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
   int _tab = 0;
   List<Buch> _savedBooks = const [];
   List<BuchStand> _readBooks = const [];
+
+  /// The curtain world reads its files here, it has no articles of its own.
+  late final List<AktenBereich> _akten = widget.world == 'vorhang'
+      ? const [vorhangMappen, ...aktenVorhang]
+      : const [];
 
   late final int _bookCount = buecherDerWelt(widget.world).length;
 
@@ -148,6 +159,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
     return [
       _all,
       if (_bookCount > 0) _books,
+      for (final b in _akten) b.titel,
       ...labels,
       if (_entries.any(_isReview)) _reviews,
     ];
@@ -272,6 +284,9 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                     [
                       if (_bookCount > 0) '$_bookCount Bücher',
                       if (_entries.isNotEmpty) '${_entries.length} Einträge',
+                      if (_akten.isNotEmpty)
+                        '${_akten.fold(0, (n, b) => n + b.themen.length)} '
+                            'Akten',
                       '${_read.length + _readBooks.length} gelesen',
                       '${_saved.length + _savedBooks.length} gespeichert',
                     ].join(', '),
@@ -384,6 +399,34 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
             SliverToBoxAdapter(
               child: BuecherBereich(welt: widget.world, onZurueck: _load),
             ),
+          for (final b in _akten)
+            if (start || _category == b.titel) ...[
+              SliverToBoxAdapter(child: _section(b.titel)),
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                sliver: SliverList.list(
+                  children: [
+                    for (final t in start ? b.themen.take(3) : b.themen)
+                      AktenThemaZeile(_world, t),
+                    if (start && b.themen.length > 3)
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton(
+                          onPressed: () =>
+                              setState(() => _category = b.titel),
+                          child: Text(
+                            'Alle ${b.themen.length} ansehen',
+                            style: TextStyle(
+                              color: context.wb.palette(_world).primary,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
           if (best.isNotEmpty) ...[
             SliverToBoxAdapter(child: _section('Empfohlen')),
             SliverList.list(children: best.map(_row).toList()),
@@ -451,6 +494,15 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        if (linseZu(t.slug)?.bild case final bild?)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: PagesBild(bild.datei,
+                                  width: 168, height: 96),
+                            ),
+                          ),
                         Text(t.title, style: _body),
                         const SizedBox(height: 4),
                         const Text('Ein Thema, vier Sichtweisen', style: _note),

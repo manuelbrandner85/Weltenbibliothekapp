@@ -109,7 +109,7 @@ class _DialogContentState extends State<_DialogContent> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Wie sicher belegt?',
+              'Wie sicher bist du dir?',
               style: TextStyle(
                 color: widget.accent,
                 fontSize: 16,
@@ -217,7 +217,7 @@ class _DialogContentState extends State<_DialogContent> {
       case 3:
         return 'Plausibel';
       case 4:
-        return 'Gut belegt';
+        return 'Gute Hinweise';
       case 5:
         return 'Faktisch nachweisbar';
       default:

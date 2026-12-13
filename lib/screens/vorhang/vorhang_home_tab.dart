@@ -68,7 +68,7 @@ class VorhangHomeTab extends StatelessWidget {
           photo: wbToolPhoto('vorhang_koerpersprache'),
           icon: Icons.accessibility_new_rounded,
           label: 'Körpersprache',
-          sub: 'Signale erkennen',
+          sub: 'Was Zeichen bedeuten können',
           onTap: () => go(const KoerperspracheDecoderScreen()),
         ),
         WBWay(

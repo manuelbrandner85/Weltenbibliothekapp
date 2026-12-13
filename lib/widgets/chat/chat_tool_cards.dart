@@ -5,7 +5,11 @@ import 'dart:async';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/everyday_tricks.dart';
+import '../../services/manipulation_detector.dart';
+import '../betrug_hilfe.dart';
+import '../../data/erklaert/erklaert_modell.dart';
 import '../../screens/materie/claim_check_screen.dart';
+import '../../screens/shared/erklaert/verweis_zeile.dart';
 import '../../screens/shared/together_screen.dart';
 import '../../screens/shared/unified_world_map_screen.dart';
 import '../../screens/ursprung/nature_place_screen.dart';
@@ -33,6 +37,9 @@ enum ToolKind {
   question('Frage des Tages: '),
   people('Volk: '),
   oldText('Alter Text: '),
+  topic('Thema des Tages: '),
+  document('Originaldokument: '),
+  passage('Buchstelle: '),
   scene('Durchschaut? '),
   message('Nachricht geprüft: '),
   symbol('Symbol: '),
@@ -60,6 +67,15 @@ ToolKind? toolKind(String text) {
     return null;
   }
   return (lat, lon);
+}
+
+/// Page of the app named by a line "app:source/id".
+Verweis? toolPage(String text, String label) {
+  final m =
+      RegExp(r'^app:([a-z]+)/(\S+)$', multiLine: true).firstMatch(text);
+  if (m == null) return null;
+  final v = Verweis(label, m.group(1)!, m.group(2)!);
+  return verweisGibtEs(v) ? v : null;
 }
 
 /// The numbered lines of a message.
@@ -142,7 +158,11 @@ class _ChatToolCardState extends State<ChatToolCard> {
       ToolKind.breathe =>
         known ? 'msg:${widget.id}' : null,
       ToolKind.question =>
-        'frage:${day.year}-${two(day.month)}-${two(day.day)}',
+        // Materie has its own question, so its answers stay apart too.
+        '${widget.world == 'materie' ? 'materie-frage' : 'frage'}:'
+            '${day.year}-${two(day.month)}-${two(day.day)}',
+      ToolKind.topic =>
+        'thema:${day.year}-${two(day.month)}-${two(day.day)}',
       _ => null,
     };
     if (topic != null) _answers = SharedAnswers(topic)..addListener(_changed);
@@ -335,8 +355,8 @@ class _ChatToolCardState extends State<ChatToolCard> {
   }
 
   List<Widget> _message() {
-    final found = possibleTricks(_first);
-    if (found.isEmpty) {
+    final r = detectManipulation(_first);
+    if (r.findings.isEmpty) {
       return const [
         Text(
           'Keine bekannten Trickwörter gefunden. Das ist keine Garantie. '
@@ -348,11 +368,16 @@ class _ChatToolCardState extends State<ChatToolCard> {
     return [
       const SizedBox(height: 8),
       const Text('Mögliche Tricks:', style: _white),
-      for (final t in found)
+      for (final f in r.findings)
         Padding(
           padding: const EdgeInsets.only(top: 6),
-          child: Text('${t.name}. ${t.explain}', style: _grey),
+          child: Text('${f.technique.name}. ${f.technique.explain}',
+              style: _grey),
         ),
+      if (r.betrug) ...[
+        const SizedBox(height: 12),
+        const BetrugHilfe(),
+      ],
     ];
   }
 
@@ -406,6 +431,44 @@ class _ChatToolCardState extends State<ChatToolCard> {
                 'es später noch einmal.')));
       });
 
+  /// Readable lines, then the ways into the app and to the source.
+  List<Widget> _linked(String label) {
+    final lines = [
+      for (final l in _lines.skip(1))
+        if (l.trim().isNotEmpty &&
+            !l.startsWith('app:') &&
+            !l.startsWith('geo:') &&
+            !l.startsWith('http'))
+          l.trim(),
+    ];
+    final page = toolPage(widget.text, label);
+    final place = toolPlace(widget.text);
+    final url =
+        RegExp(r'^https?://\S+$', multiLine: true).firstMatch(_rest)?.group(0);
+    return [
+      for (final l in lines)
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: PlainText(l, style: _white),
+        ),
+      Wrap(
+        spacing: 8,
+        children: [
+          if (url != null)
+            _button('Dokument öffnen', () => openSource(url)),
+          if (page != null)
+            _button(label, () => oeffneVerweis(context, page)),
+          if (place != null)
+            _button(
+              'Auf der Karte zeigen',
+              () => _open(UnifiedWorldMapScreen(
+                  world: widget.world, lat: place.$1, lon: place.$2)),
+            ),
+        ],
+      ),
+    ];
+  }
+
   List<Widget> _nature() => [
         for (final p in naturePlaces)
           if (p.name == _first) ...[
@@ -425,6 +488,12 @@ class _ChatToolCardState extends State<ChatToolCard> {
       ToolKind.nature => _nature(),
       ToolKind.hidden => _hidden(),
       ToolKind.question => _written('Deine Antwort'),
+      ToolKind.topic => [
+          ..._linked('Darüber lesen'),
+          ..._written('Was denkst du darüber?'),
+        ],
+      ToolKind.document => _linked('Zur Akte'),
+      ToolKind.passage => _linked('Im Buch lesen'),
       ToolKind.scene => _scene(),
       ToolKind.message => _message(),
       ToolKind.people => [

@@ -1,4 +1,4 @@
-// Indigene Sprachen – Welt Ursprung, Bereich „Lebendiger Planet“.
+// Völker der Erde – Welt Ursprung, Bereich „Lebendiger Planet“.
 //
 // Kuratierter Grundstock: 43 indigene Völker aller Kontinente. Er bleibt
 // sichtbar, wenn der Live-Abruf (Glottolog · Wikipedia über den Worker)
@@ -377,7 +377,13 @@ const List<Volk> kVoelker = [
     naturwissen:
         'Jagd und Wanderung folgen den Jahreszeiten der Taiga; Ortsnamen und '
         'Spuren werden als Wegweiser über weite Strecken genutzt.',
-    quellen: '$_qGlotWiki, Wikidata',
+    quellen: '$_qGlotWiki, Wikidata, Wiktionary (en)',
+    woerter: [
+      VolkWort('бэе', 'Mensch', 'BÖ-jö'),
+      VolkWort('дылача', 'Sonne', 'DI-la-tscha'),
+      VolkWort('бега', 'Mond, Monat', 'BE-ga'),
+      VolkWort('бира', 'Fluss', 'BI-ra'),
+    ],
   ),
   Volk(
     id: 'tschuktschen',
@@ -404,7 +410,12 @@ const List<Volk> kVoelker = [
     naturwissen:
         'Küstenjäger lesen Eisformen, Strömungen und Wetter, um sicher aufs '
         'Meer zu fahren; der Walfang ist bis heute für die Versorgung wichtig.',
-    quellen: _qGlotWiki,
+    quellen: '$_qGlotWiki, Wikipedia (en)',
+    woerter: [
+      VolkWort('ыннэн', 'eins', 'YN-nen'),
+      VolkWort('утуут', 'Baum', 'u-TUUT'),
+      VolkWort('чайпат', 'Tee, aus dem Russischen übernommen', 'TSCHAI-pat'),
+    ],
   ),
   Volk(
     id: 'niwchen',
@@ -492,7 +503,14 @@ const List<Volk> kVoelker = [
     naturwissen:
         'Santali hat seit dem 20. Jahrhundert eine eigene Schrift, Ol Chiki, '
         'und ist seit 2003 eine anerkannte Amtssprache Indiens.',
-    quellen: _qGlotWiki,
+    quellen: '$_qGlotWiki, Wikipedia (en)',
+    woerter: [
+      VolkWort('seta', 'Hund', 'SE-ta'),
+      VolkWort('sim', 'Huhn', 'SIM'),
+      VolkWort('hako', 'Fisch', 'HA-ko'),
+      VolkWort('dare', 'Baum', 'DA-re'),
+      VolkWort('daka', 'gekochter Reis', 'DA-ka'),
+    ],
   ),
   Volk(
     id: 'sentinelesen',
@@ -662,6 +680,11 @@ const List<Volk> kVoelker = [
         'Weideflächen werden nach Regenzeiten genutzt und geschont; viele '
         'Schutzgebiete Ostafrikas liegen in ihrem angestammten Land.',
     quellen: '$_qGlotWiki, Wikipedia (en)',
+    woerter: [
+      VolkWort('Enkai', 'Gott', 'en-KAI'),
+      VolkWort('olŋatuny', 'Löwe', 'ol-nga-TUNJ'),
+      VolkWort('enkutuk', 'Mund', 'en-ku-TUK'),
+    ],
   ),
   Volk(
     id: 'himba',
@@ -909,6 +932,14 @@ const List<Volk> kVoelker = [
     naturwissen: 'Die Insel wurde von polynesischen Seefahrern besiedelt, die '
         'Tausende Kilometer offenen Ozean ohne Instrumente überquerten.',
     quellen: '$_qGlotWiki, Wikipedia (en)',
+    woerter: [
+      VolkWort('taŋata', 'Mensch', 'TA-nga-ta'),
+      VolkWort('poki', 'Kind', 'PO-ki'),
+      VolkWort('vaka', 'Boot', 'WA-ka'),
+      VolkWort('ika', 'Fisch', 'I-ka'),
+      VolkWort('kai', 'Essen', 'KAI'),
+      VolkWort('hare', 'Haus', 'HA-re'),
+    ],
   ),
   Volk(
     id: 'korowai',
@@ -1167,7 +1198,15 @@ const List<Volk> kVoelker = [
     naturwissen:
         'Mais in vielen Farben wird tief gepflanzt, um Feuchtigkeit im '
         'Wüstenboden zu nutzen; Saatgut wird in Familien weitergegeben.',
-    quellen: '$_qGlotWiki, Wikidata',
+    quellen: '$_qGlotWiki, Wikidata, Wikipedia (en)',
+    woerter: [
+      VolkWort('paahu', 'Quellwasser', 'PAA-hu'),
+      VolkWort('nuva', 'Schnee', 'NU-wa'),
+      VolkWort('tuuwa', 'Sand', 'TUU-wa'),
+      VolkWort('kwaahu', 'Adler', 'KWAA-hu'),
+      VolkWort('kwakwha', 'danke, sagen Männer', 'KWAK-ha'),
+      VolkWort('askwali', 'danke, sagen Frauen', 'AS-kwa-li'),
+    ],
   ),
   Volk(
     id: 'cree',
@@ -1267,6 +1306,12 @@ const List<Volk> kVoelker = [
         'Riesenlebensbäume lieferten Holz für Langhäuser und Hochseekanus; '
         'Lachs und Meeresfrüchte waren Grundlage der Ernährung.',
     quellen: '$_qGlotWiki, Wikipedia (en)',
+    gruss: VolkWort('Kíl ʼláa', 'Hallo oder auf Wiedersehen', 'KIIL laa'),
+    woerter: [
+      VolkWort('háwʼaa', 'danke', 'HAU-aa'),
+      VolkWort('gid', 'Hund', 'GID'),
+      VolkWort('x̱akw', 'Heilbutt', 'CHAKW'),
+    ],
   ),
   Volk(
     id: 'nahua',

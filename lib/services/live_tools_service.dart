@@ -285,7 +285,7 @@ class LiveToolsService extends ChangeNotifier {
       10, (_) => 'abcdefghijkmnpqrstuvwxyz23456789'[_rnd.nextInt(32)]).join();
 
   /// Null when it worked, else a message for the person.
-  String? addSource(String title, String url, SourceStrength strength) {
+  String? addSource(String title, String url) {
     final me = _localIdentity;
     if (me == null) return 'Du bist gerade nicht im Live.';
     final link = safeLink(url);
@@ -300,7 +300,8 @@ class LiveToolsService extends ChangeNotifier {
       'id': _newId(),
       'title': t,
       'url': link,
-      'strength': strength.name,
+      // Older app versions drop a source without this field.
+      'strength': 'offen',
     };
     if (!_apply(wire, me, 'Du')) {
       return 'Die Tafel ist voll. Nimm erst eine eigene Quelle heraus.';

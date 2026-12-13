@@ -208,7 +208,7 @@ void main() {
             .having((e) => e.message, 'message', contains('Internet'))));
   });
 
-  test('the file has all five parts and every source with its strength', () {
+  test('the file has all five parts and every source without a verdict', () {
     final i = _initial();
     final sections = rtAkteSections(RtAkte(
       topic: 'Mindestlohn',
@@ -226,7 +226,7 @@ void main() {
     for (final item in i.evidence.items) {
       expect(sources, contains(item.url));
     }
-    expect(sources, contains('[belegt]'));
+    expect(sources, isNot(contains('[belegt]')));
   });
 
   test('the PDF font gets only signs it can draw', () async {

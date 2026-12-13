@@ -46,7 +46,7 @@ test('reading stops at the limit, whatever the length header says', async () => 
 });
 
 test('eighteen techniques', () => {
-  assert.equal(Object.keys(TECHNIQUES).length, 18);
+  assert.equal(Object.keys(TECHNIQUES).length, 27);
 });
 
 const limiter = (ok = true) => ({ calls: 0, async limit() { this.calls++; return { success: ok }; } });

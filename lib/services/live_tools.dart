@@ -52,39 +52,12 @@ String? cleanId(Object? v) {
   return RegExp(r'^[A-Za-z0-9_-]{1,24}$').hasMatch(v) ? v : null;
 }
 
-/// How well a source backs what it says.
-enum SourceStrength { belegt, berichtet, umstritten, offen }
-
-extension SourceStrengthText on SourceStrength {
-  String get label => switch (this) {
-        SourceStrength.belegt => 'belegt',
-        SourceStrength.berichtet => 'berichtet',
-        SourceStrength.umstritten => 'umstritten',
-        SourceStrength.offen => 'offen',
-      };
-
-  String get hint => switch (this) {
-        SourceStrength.belegt => 'Durch Dokumente oder Messungen gestützt',
-        SourceStrength.berichtet => 'Von Medien oder Zeugen berichtet',
-        SourceStrength.umstritten => 'Fachleute sind sich nicht einig',
-        SourceStrength.offen => 'Noch nicht geprüft',
-      };
-}
-
-SourceStrength? strengthFrom(Object? v) {
-  for (final s in SourceStrength.values) {
-    if (s.name == v) return s;
-  }
-  return null;
-}
-
 /// One source on the research board.
 class LiveSource {
   const LiveSource({
     required this.id,
     required this.title,
     required this.url,
-    required this.strength,
     required this.byIdentity,
     required this.byName,
   });
@@ -92,7 +65,6 @@ class LiveSource {
   final String id;
   final String title;
   final String url;
-  final SourceStrength strength;
   final String byIdentity;
   final String byName;
 
@@ -105,7 +77,8 @@ class LiveSource {
         'id': id,
         'title': title,
         'url': url,
-        'strength': strength.name,
+        // Older app versions drop a source without this field.
+        'strength': 'offen',
       };
 
   /// Null when anything is missing or not allowed.
@@ -113,15 +86,11 @@ class LiveSource {
     final id = cleanId(data['id']);
     final title = clipText(data['title'], maxSourceTitle);
     final url = safeLink(data['url']);
-    final strength = strengthFrom(data['strength']);
-    if (id == null || title.isEmpty || url == null || strength == null) {
-      return null;
-    }
+    if (id == null || title.isEmpty || url == null) return null;
     return LiveSource(
       id: id,
       title: title,
       url: url,
-      strength: strength,
       byIdentity: by,
       byName: byName,
     );

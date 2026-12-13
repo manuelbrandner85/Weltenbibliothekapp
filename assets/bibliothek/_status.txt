@@ -12,3 +12,4 @@ humboldt_kosmos: 87 Kapitel, 845162 Zeichen
 gracian_handorakel: 300 Kapitel, 232696 Zeichen
 schopenhauer_recht: 37 Kapitel, 63315 Zeichen
 le_bon_massen: 15 Kapitel, 300422 Zeichen
+i_ging: 64 Kapitel, 64453 Zeichen

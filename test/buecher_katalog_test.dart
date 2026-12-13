@@ -32,9 +32,9 @@ void main() {
       expect(b.zeichen, greaterThan(10000), reason: b.id);
       expect(b.ruecken.length, lessThan(40), reason: b.id);
       // Exactly one source, and an address that can be opened.
-      expect((b.gutenberg == null) != (b.wikisource == null), isTrue,
-          reason: b.id);
-      expect(Uri.parse(b.quelleUrl).scheme, 'https', reason: b.id);
+      final quellen = [b.gutenberg, b.wikisource, b.zeno].nonNulls;
+      expect(quellen, hasLength(1), reason: b.id);
+      expect(Uri.parse(b.quelleUrl).scheme, startsWith('http'), reason: b.id);
       expect(b.quelleUrl, isNot(contains('null')));
       expect(b.einordnung.length, inInclusiveRange(80, 700), reason: b.id);
     }

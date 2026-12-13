@@ -6,6 +6,7 @@ import 'dart:convert';
 import '../models/knowledge_extended_models.dart';
 import '../data/materie_knowledge_data.dart';
 import '../data/energie_knowledge_data.dart';
+import '../data/ursprung_knowledge_data.dart';
 import '../data/materie_knowledge_complete.dart';
 import '../data/energie_knowledge_complete.dart';
 import 'activity_log_service.dart';
@@ -97,6 +98,7 @@ class UnifiedKnowledgeService {
         ...materieKnowledgeComplete,
         ...energieKnowledgeDatabase,
         ...energieKnowledgeComplete,
+        ...ursprungKnowledgeDatabase,
       ];
 
   /// Brings the stored articles up to the texts of this app version.

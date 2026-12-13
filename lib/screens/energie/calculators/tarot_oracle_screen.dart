@@ -21,12 +21,14 @@ import '../../../data/tarot_sentences.dart';
 import '../../../services/spirit_day.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../services/spirit_store.dart';
+import '../../../services/tarot_stil.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/wb/wb_tarot_card.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/energie/tarot_original.dart';
 import '../../../widgets/spirit_for_you.dart';
 
 class TarotOracleScreen extends StatefulWidget {
@@ -404,7 +406,9 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                 letterSpacing: 0,
                 fontWeight: FontWeight.w700),
             textAlign: TextAlign.center),
-        const SizedBox(height: 14),
+        const SizedBox(height: 10),
+        const TarotStilSchalter(),
+        const SizedBox(height: 10),
         ..._spreads.map((s) => _spreadCard(s)),
         if (_history.isNotEmpty) ...[
           const SizedBox(height: 18),
@@ -628,6 +632,8 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                     color: Colors.white70, fontSize: 16, height: 1.5),
                 textAlign: TextAlign.center,
               ),
+              const SizedBox(height: 16),
+              TarotDeutungKarte(focused.card, umgekehrt: focused.reversed),
               const SizedBox(height: 16),
               SpiritForYou(
                 meaning: single
@@ -1062,7 +1068,7 @@ class _DrawnCard {
       {required this.card, required this.reversed, required this.position});
 
   /// Only the major arcana are filmed being turned over.
-  bool get hasClip => card.suit == TarotSuit.major;
+  bool get hasClip => card.suit == TarotSuit.major && !tarotOriginal.value;
   String get title => '${card.name}${reversed ? ", umgekehrt" : ""}';
   String get sentence => card.sentence(reversed: reversed);
 }

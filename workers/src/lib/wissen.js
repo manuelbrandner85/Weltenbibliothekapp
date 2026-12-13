@@ -321,6 +321,7 @@ Regeln:
 - Kurze, klare Saetze auf Deutsch, Alltagssprache, hoechstens 6 Saetze.
 - Jeder Satz nennt in "quellen" die Nummern der Fundstellen, auf die er sich stuetzt.
 - Nichts hinzuerfinden. Wenn die Fundstellen die Frage nicht beantworten, gib "saetze": [] zurueck.
+- In "text" steht, wer etwas sagt ("X berichtet, dass ..."), aber kein Urteil ueber wahr oder falsch.
 - Schaetze ein, wie gut die Antwort belegt ist: "belegt" (Akten, Messungen, gesicherte Fakten),
   "berichtet" (Zeugen, Erzaehlungen, einzelne Quellen), "umstritten" (Fachleute widersprechen sich),
   "offen" (ungeklaert). Begruende kurz in einem Satz.

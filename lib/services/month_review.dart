@@ -66,7 +66,7 @@ MonthReview monthReview(Iterable<SpiritDiaryEntry> all, DateTime month) {
     if (RegExp('tarot|karte', caseSensitive: false).hasMatch(e.tool)) {
       for (final name in names) {
         if (RegExp('(^|[^a-zäöüß])$name(?![a-zäöüß])', caseSensitive: false)
-            .hasMatch(e.text.split('\n').first)) {
+            .hasMatch(TarotCard.currentName(e.text.split('\n').first))) {
           cards[name] = (cards[name] ?? 0) + 1;
         }
       }

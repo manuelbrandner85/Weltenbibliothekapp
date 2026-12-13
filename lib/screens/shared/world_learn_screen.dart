@@ -9,11 +9,11 @@ import '../../services/vorhang_service.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import '../../widgets/vorhang_lektionen.dart';
 import '../../widgets/wb_section_header.dart';
 import '../ursprung/ursprung_lesson_screen.dart';
 import '../ursprung/ursprung_modules_screen.dart';
 import '../vorhang/vorhang_lesson_screen.dart';
-import '../vorhang/vorhang_modules_screen.dart';
 
 class _Branch {
   const _Branch(this.id, this.title, this.icon);
@@ -22,18 +22,6 @@ class _Branch {
   final String title;
   final IconData icon;
 }
-
-const _vorhang = [
-  _Branch('Machtpsychologie', 'Machtpsychologie', Icons.psychology_outlined),
-  _Branch(
-      'Manipulationserkennung', 'Manipulation erkennen', Icons.shield_outlined),
-  _Branch('Verhandlung & Überzeugung', 'Verhandlung und Überzeugung',
-      Icons.handshake_outlined),
-  _Branch('Körpersprache & Nonverbales', 'Körpersprache',
-      Icons.accessibility_new_rounded),
-  _Branch('Strategisches Denken', 'Strategisches Denken', Icons.military_tech),
-  _Branch('Schattenarbeit', 'Schattenarbeit', Icons.dark_mode_outlined),
-];
 
 const _ursprung = [
   _Branch('gateway_foundation', 'Grundlagen des Gateway',
@@ -70,9 +58,11 @@ class WorldModules {
     return WorldModules._(
       world,
       {
-        for (final b in world == WBWorld.vorhang ? _vorhang : _ursprung)
-          b.id: [
-            for (final m in (raw[b.id] as List?) ?? const [])
+        for (final id in world == WBWorld.vorhang
+            ? vorhangBereiche.map((b) => b.id)
+            : _ursprung.map((b) => b.id))
+          id: [
+            for (final m in (raw[id] as List?) ?? const [])
               if (m is Map) m.cast<String, dynamic>(),
           ],
       },
@@ -87,6 +77,15 @@ class WorldModules {
   WorldModule? get next {
     for (final m in _all) {
       if (m['is_unlocked'] == true && m['is_completed'] != true) return m;
+    }
+    return null;
+  }
+
+  /// Area of the next module.
+  String? get nextBranch {
+    final code = next == null ? null : moduleCode(next!);
+    for (final e in _byBranch.entries) {
+      if (e.value.any((m) => moduleCode(m) == code)) return e.key;
     }
     return null;
   }
@@ -145,11 +144,7 @@ class _WorldLearnScreenState extends State<WorldLearnScreen> {
     if (mounted) await _load();
   }
 
-  void _openAll() => _go(
-        widget.world == WBWorld.vorhang
-            ? const VorhangModulesScreen()
-            : const UrsprungModulesScreen(),
-      );
+  void _openAll() => _go(const UrsprungModulesScreen());
 
   void _openLesson(WorldModule m) =>
       _go(worldLesson(widget.world, moduleCode(m)));
@@ -228,7 +223,7 @@ class _WorldLearnScreenState extends State<WorldLearnScreen> {
                   children: [
                     Text(
                       next['is_boss_module'] == true
-                          ? 'Nächstes Modul, Abschluss des Zweigs'
+                          ? 'Nächstes Modul, Abschluss des Bereichs'
                           : 'Nächstes Modul',
                       style:
                           const TextStyle(color: Colors.white60, fontSize: 14),
@@ -295,26 +290,19 @@ class _WorldLearnScreenState extends State<WorldLearnScreen> {
             ),
           const SizedBox(height: 20),
         ]
-      else ...[
-        const WbSectionHeader(label: 'Zweige'),
-        for (final b in _vorhang)
-          WBLinkRow(
-            accent: accent,
-            link: WBTodayLink(
-              icon: b.icon,
-              label: b.title,
-              sub: _count(modules._byBranch[b.id] ?? const []),
-              onTap: _openAll,
-            ),
-          ),
+      else
+        VorhangLektionen(
+          lektionen: modules._byBranch,
+          oeffnen: _openLesson,
+          offen: modules.nextBranch,
+        ),
+      if (widget.world == WBWorld.ursprung) ...[
+        const SizedBox(height: 12),
+        OutlinedButton(
+          onPressed: _openAll,
+          child: const Text('Als Lernpfad ansehen'),
+        ),
       ],
-      const SizedBox(height: 12),
-      OutlinedButton(
-        onPressed: _openAll,
-        child: Text(widget.world == WBWorld.ursprung
-            ? 'Als Lernpfad ansehen'
-            : 'Alle Module ansehen'),
-      ),
       if (done.isNotEmpty) ...[
         const SizedBox(height: 28),
         const WbSectionHeader(label: 'Zuletzt geschafft'),
@@ -330,10 +318,5 @@ class _WorldLearnScreenState extends State<WorldLearnScreen> {
           ),
       ],
     ];
-  }
-
-  String _count(List<WorldModule> list) {
-    final done = list.where((m) => m['is_completed'] == true).length;
-    return '$done von ${list.length} Modulen';
   }
 }

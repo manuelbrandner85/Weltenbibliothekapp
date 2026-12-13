@@ -1763,6 +1763,21 @@ class _NodeDetailSheet extends StatelessWidget {
               ),
             ),
           ),
+          // Where this one connection comes from.
+          IconButton(
+            tooltip: 'Quelle öffnen',
+            icon: const Icon(Icons.open_in_new, color: Colors.white54, size: 18),
+            onPressed: () => launchUrl(
+                Uri.parse(switch (r.propertyId) {
+                  'LS' => 'https://littlesis.org/search?q='
+                      '${Uri.encodeComponent(r.targetLabel)}',
+                  'DB' => 'https://dbpedia.org/page/'
+                      '${Uri.encodeComponent(r.targetLabel)}',
+                  _ => 'https://www.wikidata.org/wiki/${r.sourceId}'
+                      '#${r.propertyId}',
+                }),
+                mode: LaunchMode.externalApplication),
+          ),
         ],
       ),
     );

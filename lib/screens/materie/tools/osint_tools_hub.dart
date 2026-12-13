@@ -1,17 +1,22 @@
-// Research tools: eleven tiles, related tools are tabs of one tile.
+// Research tools as tiles, related tools are tabs of one tile.
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import '../../../data/erklaert/erklaert_modell.dart';
 import '../../../services/osint_history_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_photo_tile.dart';
 import '../../../widgets/wb/wb_tabs.dart';
+import '../../research/document_archive_screen.dart';
+import '../../shared/erklaert/verweis_zeile.dart';
 import '../conspiracy_network_screen.dart';
+import '../critical_health_screen.dart';
 import '../kaninchenbau/screens/investigation_board_screen.dart';
+import '../research_archive_screen.dart';
 import 'ai_detector_tool.dart';
 import 'conflict_database_screen.dart';
 import 'country_compare_tool.dart';
@@ -110,6 +115,41 @@ final kMaterieTools = <MaterieToolTile>[
             'Studie auf Wunsch kurz zusammen. Gemerkte Studien bleiben in '
             'deiner Literaturliste.',
         (q) => StudyAnalystScreen(query: q),
+      ),
+      MaterieTool(
+        'freie_studien',
+        'Ganz lesbar',
+        'Sucht bei OpenAlex nach Studien, die du kostenlos im ganzen Wortlaut '
+            'lesen kannst. Die meisten sind auf Englisch, deshalb finden '
+            'englische Wörter mehr.',
+        (_) => const ResearchArchiveScreen(roomId: 'recherche'),
+      ),
+      MaterieTool(
+        'gesundheit',
+        'Arzneimittel',
+        'Zeigt, welche Nebenwirkungen der US-Behörde FDA gemeldet wurden, '
+            'welche Studien zurückgezogen sind und wo Zahlungen von '
+            'Herstellern an Ärzte stehen. Eine Meldung beweist noch nicht, '
+            'dass das Mittel schuld war. Setz nichts ab, ohne mit einer '
+            'Ärztin oder einem Arzt zu sprechen.',
+        (_) => const CriticalHealthScreen(),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'faelle',
+    Icons.inventory_2_outlined,
+    'Archive und Quellen',
+    'Originale aus Deutschland und der Welt',
+    [
+      MaterieTool(
+        'archive',
+        'Archive',
+        'Führt zu Archiven, in denen Originale liegen: Bundesarchiv, '
+            'Stasi-Unterlagen, FragDenStaat, CIA, FBI und viele mehr. Unter '
+            '„Dokumente“ liegen PDFs, die Leser hinzugefügt haben. Was du '
+            'dort hochlädst, können auch andere lesen.',
+        (_) => const DocumentArchiveScreen(),
       ),
     ],
   ),
@@ -356,6 +396,38 @@ final kMaterieTools = <MaterieToolTile>[
   ),
 ];
 
+/// Background to a tool, shown under "So geht's".
+const toolHintergrund = <String, List<Verweis>>{
+  'netz': [Verweis('Netzwerke der Macht', 'erklaert', 'netzwerke')],
+  'power_network': [Verweis('Netzwerke der Macht', 'erklaert', 'netzwerke')],
+  'medien': [
+    Verweis('Wem gehören Zeitungen und Sender?', 'erklaert',
+        'netzwerke/medien'),
+    Verweis('Woher die Nachrichten kommen', 'erklaert', 'netzwerke/agenturen'),
+  ],
+  'propaganda': [
+    Verweis('Große Reden im Wortlaut', 'erklaert', 'reden'),
+    Verweis('Feindbilder und alte Karten', 'erklaert', 'weltpolitik/feindbild'),
+  ],
+  'gesundheit': [Verweis('Akte: Arzneimittel', 'akte', 'pharma')],
+  'ki_detektor': [
+    Verweis('Wie Maschinen sehen lernen', 'erklaert', 'wissenschaft/sehen'),
+  ],
+  'wirtschaft': [Verweis('Geld einfach verstehen', 'erklaert', 'geld')],
+  'krypto': [Verweis('Geld einfach verstehen', 'erklaert', 'geld')],
+  'prognosen': [Verweis('Geld einfach verstehen', 'erklaert', 'geld')],
+  'laender': [Verweis('Weltpolitik verstehen', 'erklaert', 'weltpolitik')],
+  'konflikte': [Verweis('Weltpolitik verstehen', 'erklaert', 'weltpolitik')],
+  'ereignisse': [
+    Verweis('Das Magnetfeld und die wandernden Pole', 'erklaert',
+        'wissenschaft/magnetfeld'),
+  ],
+  'archive': [
+    Verweis('Zeitleiste der Enthüllungen', 'werkzeug',
+        'materie/Zeitleiste der Enthüllungen'),
+  ],
+};
+
 /// Opens the tile that holds the tool [id] on that tab.
 void openMaterieTool(BuildContext context, String id, {String? query}) {
   final tile = kMaterieTools.firstWhere((t) => t.tools.any((x) => x.id == id));
@@ -419,6 +491,10 @@ class _MaterieToolHostState extends State<MaterieToolHost> {
                   style:
                       const TextStyle(color: _ink, fontSize: 16, height: 1.5),
                 ),
+                if (toolHintergrund[_tool.id] case final v?) ...[
+                  const SizedBox(height: 12),
+                  VerweisListe(v, titel: 'Zum Verstehen'),
+                ],
               ],
             ),
           ),

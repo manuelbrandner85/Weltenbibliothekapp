@@ -17,6 +17,7 @@
 //
 // Proof levels everywhere: belegt, berichtet, umstritten, offen.
 
+import { ALTE_TEXTE } from '../lib/alte_texte.js';
 import { aiJson, extractAiText, AI_BUSY_MSG } from '../lib/ai.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
@@ -452,125 +453,13 @@ async function handleWortlinie(url) {
 
 // ── 20 Alte Texte im Original ───────────────────────────────────────────
 
-const SEFARIA_FREE = /^(public domain|cc0|cc-by|cc-by-sa)$/i;
+/// Old texts with a fixed German translation. Only languages the free
+/// dictionaries know, older app versions look up every word.
+export const TEXTE = ALTE_TEXTE.filter((t) => t.original.length && ['he', 'grc', 'la', 'sa'].includes(t.sprache));
 
-export const TEXTE = [
-  { id: 'bereschit', titel: 'Im Anfang', stelle: '1. Mose 1,1–5', sprache: 'he', kultur: 'Hebräische Bibel', art: 'sefaria', ref: 'Genesis.1.1-5' },
-  { id: 'schma', titel: 'Höre, Israel', stelle: '5. Mose 6,4–9', sprache: 'he', kultur: 'Hebräische Bibel', art: 'sefaria', ref: 'Deuteronomy.6.4-9' },
-  { id: 'psalm23', titel: 'Der Herr ist mein Hirte', stelle: 'Psalm 23', sprache: 'he', kultur: 'Hebräische Bibel', art: 'sefaria', ref: 'Psalms.23.1-6' },
-  { id: 'kohelet3', titel: 'Alles hat seine Zeit', stelle: 'Kohelet 3,1–8', sprache: 'he', kultur: 'Hebräische Bibel', art: 'sefaria', ref: 'Ecclesiastes.3.1-8' },
-  { id: 'ilias1', titel: 'Der Zorn des Achilleus', stelle: 'Homer, Ilias 1,1–7', sprache: 'grc', kultur: 'Altes Griechenland', art: 'scaife',
-    urn: 'urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1-1.7', tr: 'urn:cts:greekLit:tlg0012.tlg001.perseus-eng3:1.1', saetze: 1 },
-  { id: 'odyssee1', titel: 'Der Mann der vielen Wege', stelle: 'Homer, Odyssee 1,1–9', sprache: 'grc', kultur: 'Altes Griechenland', art: 'scaife',
-    urn: 'urn:cts:greekLit:tlg0012.tlg002.perseus-grc2:1.1-1.9', tr: 'urn:cts:greekLit:tlg0012.tlg002.perseus-eng3:1.1', saetze: 3 },
-  { id: 'aeneis1', titel: 'Waffen und den Mann', stelle: 'Vergil, Aeneis 1,1–7', sprache: 'la', kultur: 'Altes Rom', art: 'scaife',
-    urn: 'urn:cts:latinLit:phi0690.phi003.perseus-lat2:1.1-1.7', tr: 'urn:cts:latinLit:phi0690.phi003.perseus-eng2:1.1', saetze: 0 },
-  { id: 'metamorphosen1', titel: 'Von Gestalten, die sich wandeln', stelle: 'Ovid, Metamorphosen 1,1–4', sprache: 'la', kultur: 'Altes Rom', art: 'scaife',
-    urn: 'urn:cts:latinLit:phi0959.phi006.perseus-lat2:1.1-1.4', tr: 'urn:cts:latinLit:phi0959.phi006.perseus-eng3:1.1', saetze: 4 },
-  { id: 'nasadiya', titel: 'Lied der Schöpfung', stelle: 'Rigveda 10,129', sprache: 'sa', kultur: 'Alte Veden', art: 'wikisource',
-    sa: 'ऋग्वेदः सूक्तं १०.१२९', en: 'The Hymns of the Rigveda/Book 10/Hymn 129' },
-  { id: 'agni', titel: 'An das Feuer', stelle: 'Rigveda 1,1', sprache: 'sa', kultur: 'Alte Veden', art: 'wikisource',
-    sa: 'ऋग्वेदः सूक्तं १.१', en: 'The Hymns of the Rigveda/Book 1/Hymn 1' },
-];
-
-export const SPRACHE = { he: 'Hebräisch', grc: 'Altgriechisch', la: 'Latein', sa: 'Sanskrit' };
-
-/// Sefaria v3 answer -> original and translation, free licenses only.
-export function parseSefaria(d) {
-  const strip = (s) => stripHtml(String(s)
-    .replace(/<big>([\s\S]*?)<\/big>/g, '$1')
-    .replace(/<sup[^>]*>[\s\S]*?<\/sup>|<i class="footnote">[\s\S]*?<\/i>/g, '')
-    .replace(/&[a-z]+;/g, ' ')
-    .replace(/\{[פס]\}/g, ''))
-    .replace(/\s*׀\s*/g, ' ׀ ')
-    .replace(/\s+/g, ' ').trim();
-  const lines = (v) => (Array.isArray(v.text) ? v.text.flat(3) : [v.text]).map(strip).filter(Boolean);
-  const vs = Array.isArray(d?.versions) ? d.versions : [];
-  const orig = vs.find((v) => v.language === 'he' && SEFARIA_FREE.test(String(v.license || '').trim()));
-  const tr = vs.find((v) => v.language !== 'he' && SEFARIA_FREE.test(String(v.license || '').trim()));
-  return {
-    original: orig ? lines(orig) : [],
-    uebersetzung: tr ? lines(tr) : [],
-    quelleOriginal: orig ? { name: `Sefaria: ${orig.versionTitle}`, lizenz: orig.license, url: orig.versionSource || 'https://www.sefaria.org' } : null,
-    quelleUebersetzung: tr ? { name: `Sefaria: ${tr.versionTitle}`, lizenz: tr.license, url: tr.versionSource || 'https://www.sefaria.org' } : null,
-    uebersetzungSprache: tr ? (/\[de\]|german/i.test(tr.versionTitle) ? 'de' : 'en') : null,
-  };
-}
-
-/// Lines of the first <poem> of a Sanskrit Wikisource page.
-export function wikisourcePoem(wikitext) {
-  const m = String(wikitext || '').match(/<poem>([\s\S]*?)<\/poem>/);
-  if (!m) return [];
-  return m[1].replace(/<[^>]+>/g, '').split('\n').map((l) => l.trim()).filter(Boolean);
-}
-
-/// Numbered verses of a translated Wikisource page.
-export function wikisourceVerses(html) {
-  const t = String(html || '')
-    .replace(/<style[\s\S]*?<\/style>/g, '')
-    .replace(/<br\s*\/?>/g, '\n')
-    .replace(/<\/(p|div|dd|li)>/g, '\n')
-    .replace(/<[^>]+>/g, '')
-    .replace(/&#160;|&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&');
-  const start = t.search(/(^|\n)\s*1\.\s/);
-  if (start < 0) return [];
-  return t.slice(start).split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter((l) => l && !/^\[?\d+\]?$/.test(l)).slice(0, 40);
-}
-
-/// First [n] sentences of a prose translation (0 = all).
-export function firstSentences(text, n) {
-  const t = String(text || '').replace(/\s+/g, ' ').replace(/\s+([,.;:])/g, '$1').trim();
-  if (!n) return t;
-  return t.split(/(?<=[.!?])\s+(?=[A-Z])/).slice(0, n).join(' ');
-}
-
-async function loadText(item) {
-  if (item.art === 'sefaria') {
-    const d = await fetchSource(
-      `https://www.sefaria.org/api/v3/texts/${item.ref}?version=hebrew&version=german`, { ttl: 7 * DAY, timeout: 15000 });
-    let out = parseSefaria(d);
-    if (!out.uebersetzung.length) {
-      const e = await fetchSource(`https://www.sefaria.org/api/v3/texts/${item.ref}?version=english`, { ttl: 7 * DAY, timeout: 15000 });
-      const en = parseSefaria(e);
-      out = { ...out, uebersetzung: en.uebersetzung, quelleUebersetzung: en.quelleUebersetzung, uebersetzungSprache: en.uebersetzungSprache };
-    }
-    return out;
-  }
-  if (item.art === 'scaife') {
-    const grc = await fetchSource(`https://scaife.perseus.org/library/passage/${item.urn}/json/`, { ttl: 7 * DAY, timeout: 20000 });
-    const tr = await fetchSource(`https://scaife.perseus.org/library/passage/${item.tr}/text/`, { as: 'text', ttl: 7 * DAY, timeout: 20000 });
-    const lic = { name: 'Perseus Digital Library (Scaife)', lizenz: 'CC BY-SA 3.0', url: `https://scaife.perseus.org/reader/${item.urn}/` };
-    return {
-      original: scaifeLines(grc?.text_html),
-      uebersetzung: [firstSentences(tr, item.saetze)],
-      quelleOriginal: lic,
-      quelleUebersetzung: { ...lic, url: `https://scaife.perseus.org/reader/${item.tr}/` },
-      uebersetzungSprache: 'en',
-    };
-  }
-  const sa = await fetchSource(
-    `https://sa.wikisource.org/w/api.php?action=parse&prop=wikitext&format=json&formatversion=2&page=${enc(item.sa)}`, { ttl: 7 * DAY });
-  const en = await fetchSource(
-    `https://en.wikisource.org/w/api.php?action=parse&prop=text&format=json&formatversion=2&page=${enc(item.en)}`, { ttl: 7 * DAY });
-  return {
-    original: wikisourcePoem(sa?.parse?.wikitext),
-    uebersetzung: wikisourceVerses(en?.parse?.text),
-    quelleOriginal: { name: 'Wikisource (Sanskrit)', lizenz: 'gemeinfrei', url: `https://sa.wikisource.org/wiki/${enc(item.sa)}` },
-    quelleUebersetzung: { name: 'Wikisource: R. T. H. Griffith, 1896', lizenz: 'gemeinfrei', url: `https://en.wikisource.org/wiki/${enc(item.en.replace(/ /g, '_'))}` },
-    uebersetzungSprache: 'en',
-  };
-}
-
-/// Verse lines of a Scaife passage (one leaf text-part per line).
-export function scaifeLines(html) {
-  const out = [];
-  for (const m of String(html || '').matchAll(/<text-part class="[^"]*leaf[^"]*" reference="[^"]*">([\s\S]*?)<\/text-part>/g)) {
-    const line = stripHtml(m[1]).replace(/\s+([,.;:·)])/g, '$1').replace(/([(])\s+/g, '$1');
-    if (line) out.push(line);
-  }
-  return out;
-}
+export const SPRACHE = {
+  he: 'Hebräisch', grc: 'Altgriechisch', la: 'Latein', sa: 'Sanskrit', goh: 'Althochdeutsch', non: 'Altnordisch',
+};
 
 /// Words of a line that can be looked up.
 export function wordsOf(line) {
@@ -595,31 +484,13 @@ async function cachedTranslate(key, text, env, request) {
   return { de };
 }
 
-async function handleText(url, env, request) {
+function handleText(url) {
   const item = TEXTE.find((t) => t.id === url.searchParams.get('id'));
   if (!item) return errorResponse('Diesen Text gibt es nicht.', 404);
-  let out;
-  try {
-    out = await loadText(item);
-  } catch (_) {
-    return errorResponse('Das Archiv antwortet gerade nicht. Bitte versuch es später noch einmal.', 502, 'EXTERNAL_API_FAILED');
-  }
-  if (!out.original.length) return errorResponse('Im Archiv fehlt der Text gerade. Bitte versuch es später noch einmal.', 502, 'EXTERNAL_API_FAILED');
-  let deutsch = null;
-  if (out.uebersetzungSprache === 'en' && out.uebersetzung.length) {
-    const r = await cachedTranslate(`text:${item.id}`, out.uebersetzung.join(' ').slice(0, 1400), env, request);
-    if (r.limited) return errorResponse(RATE_MSG, 429, 'RATE_LIMITED');
-    deutsch = r.de;
-  }
-  return jsonResponse({
-    ...item, sprachName: SPRACHE[item.sprache],
-    original: out.original, uebersetzung: out.uebersetzung, uebersetzungSprache: out.uebersetzungSprache,
-    deutschMaschinell: deutsch,
-    quelleOriginal: out.quelleOriginal, quelleUebersetzung: out.quelleUebersetzung,
-  });
+  return jsonResponse({ ...item, sprachName: SPRACHE[item.sprache], deutschMaschinell: null });
 }
 
-const WIKT_LANG = { grc: 'Ancient Greek', la: 'Latin', sa: 'Sanskrit', he: 'Hebrew' };
+const WIKT_LANG = { grc: 'Ancient Greek', la: 'Latin', sa: 'Sanskrit', he: 'Hebrew', goh: 'Old High German', non: 'Old Norse' };
 
 /// en.wiktionary definition answer -> short entries of one language.
 export function parseWiktDefinitions(d, lang) {
@@ -1258,7 +1129,7 @@ export async function handleWeltenWissenRoutes(request, env, ctx, url, path, met
       case 'symbol': return await handleSymbol(url);
       case 'wortlinie': return await handleWortlinie(url);
       case 'texte': return jsonResponse({ texte: TEXTE.map(({ id, titel, stelle, sprache, kultur }) => ({ id, titel, stelle, sprache, sprachName: SPRACHE[sprache], kultur })) });
-      case 'text': return await handleText(url, env, request);
+      case 'text': return await handleText(url);
       case 'wort': return await handleWort(url, env, request);
       case 'natur': return await handleNatur(url);
       case 'ort': return await handleOrt(url);

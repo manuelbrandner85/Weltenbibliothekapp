@@ -120,7 +120,7 @@ const List<LessonSeriesEntry> kabbalahPaths22 = [
     code: 'p21',
     symbol: 'כ',
     title: 'Pfad 21 — Kaph',
-    subtitle: 'Schicksalsrad · Chesed → Netzach · Jupiter',
+    subtitle: 'Das Rad des Schicksals · Chesed → Netzach · Jupiter',
     meaning: 'Kaph = offene Hand. Jupiter expandiert. Rad symbolisiert die '
         'Wiederkehr, das große Spiel von Aufstieg und Fall.',
     reflection:
@@ -130,7 +130,7 @@ const List<LessonSeriesEntry> kabbalahPaths22 = [
     code: 'p22',
     symbol: 'ל',
     title: 'Pfad 22 — Lamed',
-    subtitle: 'Gerechtigkeit · Geburah → Tipheret · Waage',
+    subtitle: 'Die Gerechtigkeit · Geburah → Tipheret · Waage',
     meaning:
         'Lamed = Ochsenstachel/Lehrer. Karma wird gewogen, Ursache und Wirkung '
         'klar gesehen. Justitia ohne Augenbinde im Hermetischen.',
@@ -221,7 +221,7 @@ const List<LessonSeriesEntry> kabbalahPaths22 = [
     code: 'p31',
     symbol: 'ש',
     title: 'Pfad 31 — Shin',
-    subtitle: 'Gericht/Äon · Hod → Malkuth · Feuer',
+    subtitle: 'Das Gericht · Hod → Malkuth · Feuer',
     meaning: 'Shin = Zahn/Feuer, drei Flammen. Auferstehung — '
         'Erwachen zu einem höheren Selbst, Lebensphase endet, neue beginnt.',
     reflection:

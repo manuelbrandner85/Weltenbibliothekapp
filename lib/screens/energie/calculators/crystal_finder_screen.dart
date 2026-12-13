@@ -490,7 +490,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                             fontWeight: FontWeight.w900)),
                   ),
                   const SizedBox(width: 10),
-                  WBEmojiIcon(c.emoji, size: 24, art: c.art),
+                  CrystalPicture(c, size: 44),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Column(

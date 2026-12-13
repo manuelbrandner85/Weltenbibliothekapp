@@ -2,6 +2,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/ursprung_uebungen.dart';
+import '../data/vorhang/vorhang_gedanken.dart';
 import 'wb/wb_box_decoration.dart';
 import 'wb/wb_panel.dart';
 
@@ -16,22 +17,7 @@ class DailyPracticeCard extends StatefulWidget {
     required this.practices,
   });
 
-  /// Vorhang-Standard-Set: Mikro-Übungen aus den Modul-Themen.
-  static const List<String> vorhangPractices = [
-    'Beobachte heute in einem Gespräch bewusst die Körpersprache deines '
-        'Gegenübers: ohne zu bewerten.',
-    'Erkenne eine Situation, in der jemand soziale Bewährtheit nutzt, um dich '
-        'zu überzeugen.',
-    'Formuliere eine Bitte heute als Frage statt als Forderung und beobachte '
-        'die Reaktion.',
-    'Achte auf deinen eigenen inneren Dialog: welche Annahme triffst du, '
-        'ohne sie zu prüfen?',
-    'Halte in einer Diskussion bewusst eine Pause, bevor du antwortest.',
-    'Identifiziere heute ein Framing in einer Nachricht oder Werbung.',
-    'Übe aktives Zuhören: Fasse zusammen, was dein Gegenüber gesagt hat, bevor '
-        'du antwortest.',
-    'Erkenne einen eigenen Schatten-Anteil, der heute getriggert wurde.',
-  ];
+  static const List<String> vorhangPractices = vorhangUebungen;
 
   static const List<String> ursprungPractices = ursprungUebungen;
 

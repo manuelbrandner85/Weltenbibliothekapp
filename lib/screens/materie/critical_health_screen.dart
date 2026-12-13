@@ -138,7 +138,7 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
       if (mounted) {
         setState(() {
           _fdaError =
-              'Fehler beim Laden der FDA-Daten. Bitte Verbindung prüfen.';
+              'Die Meldungen laden gerade nicht. Bitte prüf dein Internet.';
           _fdaLoading = false;
         });
       }
@@ -214,7 +214,7 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
       if (mounted) {
         setState(() {
           _retractError =
-              'Fehler beim Laden der Retraction-Daten. Bitte Verbindung prüfen.';
+              'Die Studien laden gerade nicht. Bitte prüf dein Internet.';
           _retractLoading = false;
         });
       }
@@ -258,7 +258,7 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
             const SizedBox(width: 10),
             const Flexible(
               child: Text(
-                'Kritische Gesundheit',
+                'Arzneimittel prüfen',
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -279,11 +279,11 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
               const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
           unselectedLabelStyle: const TextStyle(fontSize: 14),
           tabs: const [
-            Tab(text: 'OpenFDA', icon: Icon(Icons.warning_amber, size: 16)),
+            Tab(text: 'Gemeldet', icon: Icon(Icons.warning_amber, size: 16)),
             Tab(
-                text: 'Retractions',
+                text: 'Studien',
                 icon: Icon(Icons.remove_circle_outline, size: 16)),
-            Tab(text: 'Pharma-\$', icon: Icon(Icons.attach_money, size: 16)),
+            Tab(text: 'Zahlungen', icon: Icon(Icons.attach_money, size: 16)),
           ],
         ),
       ),
@@ -424,7 +424,7 @@ class _FdaTab extends StatelessWidget {
                     controller: searchCtrl,
                     style: TextStyle(color: textPrimary, fontSize: 14),
                     decoration: InputDecoration(
-                      hintText: 'Medikament suchen...',
+                      hintText: 'Medikament suchen',
                       hintStyle: TextStyle(color: textMuted, fontSize: 14),
                       prefixIcon:
                           Icon(Icons.search, color: textMuted, size: 20),
@@ -488,7 +488,7 @@ class _FdaTab extends StatelessWidget {
             color: surfaceLight,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             child: Text(
-              'Quelle: FDA Adverse Event Reporting System (FAERS)',
+              'Quelle: Meldesystem der US-Behörde FDA',
               style: TextStyle(color: textMuted, fontSize: 14),
             ),
           ),
@@ -748,7 +748,7 @@ class _RetractTab extends StatelessWidget {
                     controller: searchCtrl,
                     style: TextStyle(color: textPrimary, fontSize: 14),
                     decoration: InputDecoration(
-                      hintText: 'Medikament oder Thema...',
+                      hintText: 'Medikament oder Thema',
                       hintStyle: TextStyle(color: textMuted, fontSize: 14),
                       prefixIcon:
                           Icon(Icons.search, color: textMuted, size: 20),
@@ -793,7 +793,7 @@ class _RetractTab extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Zurückgezogene Studien via CrossRef. Tippe auf eine Karte für Details.',
+                    'Diese Studien haben die Zeitschriften zurückgenommen, wegen Fehlern oder Betrug. Tipp auf eine, um mehr zu lesen.',
                     style:
                         TextStyle(color: accent.withAlpha(200), fontSize: 14),
                   ),
@@ -1052,7 +1052,7 @@ class _CmsTab extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Suchlink',
+              'Amtliche Datenbank',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 16,
@@ -1127,7 +1127,7 @@ class _ErrorCard extends StatelessWidget {
                 ),
               ),
               TextButton(
-                  onPressed: onRetry, child: const Text('Erneut versuchen')),
+                  onPressed: onRetry, child: const Text('Noch einmal')),
             ],
           ),
         ),

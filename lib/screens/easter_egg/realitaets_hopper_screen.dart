@@ -118,7 +118,7 @@ class QuizResult {
 const Map<QuizWorld, QuizWorldInfo> _kWorldInfo = <QuizWorld, QuizWorldInfo>{
   QuizWorld.glitch: QuizWorldInfo(
     world: QuizWorld.glitch,
-    name: 'Glitch-Welt',
+    name: 'Welt der Risse',
     emoji: '🌀',
     color: Color(0xFF00D3ED),
     description:
@@ -138,7 +138,7 @@ const Map<QuizWorld, QuizWorldInfo> _kWorldInfo = <QuizWorld, QuizWorldInfo>{
     emoji: '🪞',
     color: Color(0xFF7C4DFF),
     description:
-        'Du findest Wahrheit über Selbstreflexion. Alles aussen ist ein Innen-Spiegel.',
+        'Du findest Wahrheit über Selbstreflexion. Was du außen siehst, zeigt dir dein Inneres.',
   ),
   QuizWorld.quanten: QuizWorldInfo(
     world: QuizWorld.quanten,
@@ -198,11 +198,11 @@ const List<QuizQuestion> _kQuestions = <QuizQuestion>[
         'Reaktion?',
     options: <QuizOption>[
       QuizOption(
-        label: 'Der Code hat einen Bug — und ich sehe ihn gerade.',
+        label: 'Da stimmt etwas nicht, und ich sehe es gerade.',
         world: QuizWorld.glitch,
       ),
       QuizOption(
-        label: 'Das Universum nudgt mich. Ich frage es zurück.',
+        label: 'Das Universum stupst mich an. Ich frage zurück.',
         world: QuizWorld.quanten,
       ),
       QuizOption(
@@ -232,7 +232,7 @@ const List<QuizQuestion> _kQuestions = <QuizQuestion>[
       ),
       QuizOption(
         label:
-            'Ein Gefühl, das jeden Moment zerbrechen könnte — und schön ist.',
+            'Ein Gefühl, das jeden Moment zerbrechen könnte und trotzdem schön ist.',
         world: QuizWorld.glitch,
       ),
     ],
@@ -241,7 +241,7 @@ const List<QuizQuestion> _kQuestions = <QuizQuestion>[
     prompt: 'Ein Fremder sagt dir etwas seltsam Wichtiges. Was tust du?',
     options: <QuizOption>[
       QuizOption(
-        label: 'Ich höre genau hin — das war kein Zufall.',
+        label: 'Ich höre genau hin. Das war kein Zufall.',
         world: QuizWorld.quanten,
       ),
       QuizOption(
@@ -262,7 +262,7 @@ const List<QuizQuestion> _kQuestions = <QuizQuestion>[
     prompt: 'Wie sieht für dich das Universum aus?',
     options: <QuizOption>[
       QuizOption(
-        label: 'Wie ein riesiges, leicht fehlerhaftes Rendering.',
+        label: 'Wie ein riesiges, leicht fehlerhaftes Bild aus dem Computer.',
         world: QuizWorld.glitch,
       ),
       QuizOption(
@@ -283,7 +283,7 @@ const List<QuizQuestion> _kQuestions = <QuizQuestion>[
     prompt: 'Welcher Satz beschreibt dich am besten?',
     options: <QuizOption>[
       QuizOption(
-        label: '"Ich glaube nicht alles, was ich sehe — selbst mich selbst."',
+        label: '"Ich glaube nicht alles, was ich sehe, nicht einmal mir selbst."',
         world: QuizWorld.glitch,
       ),
       QuizOption(
@@ -457,7 +457,7 @@ class _RealitaetsHopperScreenState extends State<RealitaetsHopperScreen>
     final info = _kWorldInfo[result.world]!;
     final text =
         'Mein Weltenbibliothek-Welt-Quiz-Ergebnis: ${info.emoji} ${info.name} '
-        '(${info.description}) -- Mach das Quiz auch: weltenbibliothek.app';
+        '(${info.description})';
 
     try {
       await Share.share(text, subject: 'Mein Welt-Quiz-Ergebnis');
@@ -687,7 +687,7 @@ class _IntroView extends StatelessWidget {
           ),
           const Spacer(),
           _GlassPrimaryButton(
-            label: 'QUIZ STARTEN',
+            label: 'Quiz starten',
             onTap: onStart,
             accent: const Color(0xFFFFD700),
           ),

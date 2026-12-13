@@ -24,6 +24,8 @@ const wortVorschlaege = [
   'Hexe',
   'Amulett',
   'Yoga',
+  'Rune',
+  'Atem',
 ];
 
 class WortlinieScreen extends StatefulWidget {
@@ -152,18 +154,27 @@ class _WortlinieScreenState extends State<WortlinieScreen> {
               text: l.aeltester!.text,
               quelle: l.aeltester!.quelle,
               url: l.aeltester!.url,
-              beleg: l.aeltester!.beleg,
               accent: accent,
               last: true,
             ),
           ],
           const SizedBox(height: 8),
           const Text(
-              'Wortherkunft ist oft unsicher. „Belegt“ heißt: in alten '
-              'Texten nachgewiesen. „Berichtet“ heißt: so leiten es '
-              'Wörterbücher ab.',
+              'Die Jahreszahl nennt den ältesten gefundenen Text. Ältere '
+              'Schritte haben Wörterbücher aus verwandten Sprachen '
+              'erschlossen. Die Quelle steht jeweils dabei.',
               style: _soft),
         ],
+        const WissenTitel('Wörter in Stein'),
+        const Text(
+            'Die ältesten Wörter aus dem Norden sind in Runen geritzt. Zwei '
+            'Einführungen zu den Runen liegen im Kanal der '
+            'Weltenbibliothek.',
+            style: _text),
+        const QuelleLink('Robert Nedoma: Runenschrift und Runeninschriften',
+            'https://t.me/weltenbibliothekpdf/5'),
+        const QuelleLink('Ulrike Engelhardt: Runen, eine kurze Vorstellung',
+            'https://t.me/weltenbibliothekpdf/6'),
       ],
     );
   }
@@ -194,14 +205,8 @@ class _Schritt extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(children: [
-                  Expanded(
-                    child: Text('${s.sprache}: ${s.wort}',
-                        style:
-                            const TextStyle(color: Colors.white, fontSize: 16)),
-                  ),
-                  BelegKurz(s.beleg),
-                ]),
+                Text('${s.sprache}: ${s.wort}',
+                    style: const TextStyle(color: Colors.white, fontSize: 16)),
                 if (s.bedeutung.isNotEmpty) Text(s.bedeutung, style: _text),
                 if (s.erklaerung.isNotEmpty) Text(s.erklaerung, style: _soft),
                 if (s.url.isNotEmpty) QuelleLink(s.quelle, s.url),

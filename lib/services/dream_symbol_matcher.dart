@@ -122,6 +122,7 @@ class DreamWordIndex {
 
   static const _nounOnly = {
     'junge', 'jungen', 'junger', 'junges', 'jungem', 'ahne', 'ahnen', //
+    'kriege', 'kriegen', //
   };
 
   // Look like a symbol word or a compound of one, but mean something else.
@@ -130,7 +131,7 @@ class DreamWordIndex {
     'grossmutter', 'grossvater', 'herberge', 'herbergen', 'lueften', 'meistern',
     'schlangenlinien', 'schraubenmutter', 'schwiegermutter', 'schwiegervater',
     'toeten', 'ueberfluss', 'ueberpruefung', 'verberge', 'verbergen',
-    'warteschlange', 'warteschlangen', //
+    'warteschlange', 'warteschlangen', 'grabe', 'graben', //
   };
 
   static const _compoundStarts = [
@@ -156,7 +157,7 @@ class DreamWordIndex {
 
   // "Mir fiel ein, dass ..." is a thought and not a fall, "3 Uhr" no clock.
   static final _figureOfSpeech = RegExp(
-      r'\b\d[\d:.]*\s*uhr\b|\b(?:mir|uns) (?:fiel|fällt)\b|\b(?:fiel|fällt) (?:mir|uns)\b',
+      r'\b(?:\d[\d:.]*|\w*(?:eins?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwanzig))\s*uhr\b|\b(?:mir|uns) (?:fiel|fällt)\b|\b(?:fiel|fällt) (?:mir|uns)\b',
       caseSensitive: false);
 
   // Irregular verb forms and everyday words missing in the table.
@@ -169,7 +170,7 @@ class DreamWordIndex {
     'verstorbener': 'verstorben gestorben',
     'ex_partner': 'expartner',
     'fliegen': 'fliege fliegt fliegst flog flogen geflogen schwebe schwebt '
-        'schwebte schwebten geschwebt flugzeug flugzeuge',
+        'schwebte schwebten geschwebt',
     'fallen': 'falle fiel fielen stuerze stuerzte stuerzten gestuerzt '
         'abgestuerzt runtergefallen hinuntergefallen heruntergefallen '
         'hingefallen hinunterfallen',
@@ -201,6 +202,36 @@ String dreamQuestion(String key, String name) =>
     _questions[key] ?? 'Was verbindest du in deinem Alltag mit „$name“?';
 
 const _questions = {
+  'tod': 'Was in deinem Leben geht gerade zu Ende?',
+  'blut': 'Wofür gibst du gerade sehr viel Kraft?',
+  'geld': 'Was ist dir wertvoll und kostet kein Geld?',
+  'mond': 'In welcher Phase bist du gerade: im Zunehmen oder im Loslassen?',
+  'sonne': 'Was gibt dir Wärme, auch an grauen Tagen?',
+  'bruecke': 'Welche zwei Seiten möchtest du verbinden?',
+  'zug': 'Wohin fährst du gerade, und hast du das Ziel selbst gewählt?',
+  'flugzeug': 'Welcher große Plan hebt gerade ab?',
+  'schluessel': 'Welche Tür möchtest du gern öffnen?',
+  'hochzeit': 'Wem oder was möchtest du dich ganz versprechen?',
+  'baer': 'Wann hast du dich zuletzt richtig ausgeruht?',
+  'maus': 'Welche kleine Sache nagt gerade an dir?',
+  'toilette': 'Wo fehlt dir im Moment Ruhe für dich allein?',
+  'schule': 'Was lernst du gerade, ohne dass es jemand Schule nennt?',
+  'telefon': 'Mit wem möchtest du schon lange sprechen?',
+  'spiegel': 'Was hast du in deinem Gesicht gesehen?',
+  'krieg': 'Welcher Streit in dir braucht ein Gespräch?',
+  'haare': 'Wie möchtest du gesehen werden?',
+  'kirche': 'Wo findest du Ruhe, wenn es laut wird?',
+  'friedhof': 'Von wem oder wovon möchtest du dich in Ruhe verabschieden?',
+  'insel': 'Wärst du gerade gern allein, oder bist du es zu oft?',
+  'keller': 'Was hast du weggeräumt, ohne es fertig zu machen?',
+  'schiff': 'Wohin würdest du gern aufbrechen?',
+  'garten': 'Was möchtest du in deinem Leben mehr pflegen?',
+  'uhr': 'Wofür hättest du gern mehr Zeit?',
+  'brief': 'Welchen Brief würdest du gern schreiben?',
+  'maske': 'Vor wem verstellst du dich gerade?',
+  'wald': 'Hast du dich im Wald wohlgefühlt oder wolltest du hinaus?',
+  'schnee': 'Was darf gerade ruhen?',
+  'aufzug': 'Geht dir etwas gerade zu schnell oder zu langsam?',
   'wasser': 'War das Wasser ruhig oder bewegt? Wo fühlst du dich gerade so?',
   'meer': 'Wie hat sich die Weite angefühlt: frei oder verloren?',
   'fluss': 'Was ist in deinem Leben gerade in Bewegung?',

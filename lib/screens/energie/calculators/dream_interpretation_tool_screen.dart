@@ -2,6 +2,8 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../data/buecher/buch_katalog.dart';
+import '../../../data/freud_stellen.dart';
 import '../../../data/spirit_tables.dart';
 import '../../../services/dream_patterns.dart';
 import '../../../services/dream_symbol_matcher.dart';
@@ -11,6 +13,7 @@ import '../../../widgets/spirit_for_you.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/wb_empty_text.dart';
+import '../../wissen/buecher/leser.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // DreamInterpretationToolScreen – 4 Tabs
 //   Tab 0: Neuer Traum      (_NewDreamTab)
@@ -797,13 +800,22 @@ class _SymbolListTile extends StatelessWidget {
         title: Text(symbol['symbol_name'] ?? '',
             style: const TextStyle(
                 color: Colors.white, fontWeight: FontWeight.w600)),
-        subtitle: Text(symbol['category'] ?? '',
+        subtitle: Text(_kategorien[symbol['category']] ?? '',
             style: const TextStyle(color: Colors.white38, fontSize: 14)),
         trailing: const Icon(Icons.chevron_right, color: Colors.white38),
         onTap: () => showDetailFrom(context),
       ),
     );
   }
+
+  static const _kategorien = {
+    'element': 'Element',
+    'tier': 'Tier',
+    'mensch': 'Mensch',
+    'aktion': 'Ereignis',
+    'ort': 'Ort',
+    'objekt': 'Gegenstand',
+  };
 
   void showDetailFrom(BuildContext context) => _showDetail(context);
 
@@ -814,8 +826,8 @@ class _SymbolListTile extends StatelessWidget {
       ('🧠 Jung', 'jungian'),
       ('🛋️ Freud', 'freudian'),
       ('✨ Spirituell', 'spiritual'),
-      ('🪶 Schamanisch', 'shamanic'),
-      ('🌿 Germanisch', 'germanic'),
+      ('🪶 Bei anderen Völkern', 'shamanic'),
+      ('🌿 Nordisch und deutsch', 'germanic'),
     ];
     showModalBottomSheet(
       context: context,
@@ -888,6 +900,28 @@ class _SymbolListTile extends StatelessWidget {
                   ),
                 );
               }),
+              const Text('Frage an dich',
+                  style: TextStyle(
+                      color: Color(0xFFEBBE3A),
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14)),
+              const SizedBox(height: 4),
+              Text(
+                  dreamQuestion('${symbol['symbol_key']}',
+                      '${symbol['symbol_name'] ?? ''}'),
+                  style: const TextStyle(
+                      color: Colors.white, fontSize: 16, height: 1.5)),
+              if (freudStellen[symbol['symbol_key']] case final stelle?) ...[
+                const SizedBox(height: 16),
+                OutlinedButton(
+                  onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                          builder: (_) => Leser(
+                              buchMitId('freud_traumdeutung')!,
+                              start: stelle))),
+                  child: const Text('Bei Freud nachlesen'),
+                ),
+              ],
             ],
           ),
         ),

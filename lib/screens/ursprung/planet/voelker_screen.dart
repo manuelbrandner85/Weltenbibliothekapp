@@ -1,4 +1,4 @@
-// Indigene Sprachen – Welt Ursprung, Bereich „Lebendiger Planet“.
+// Völker der Erde – Welt Ursprung, Bereich „Lebendiger Planet“.
 //
 // I1 43 indigene Völker aller Kontinente mit belegten Angaben
 // I2 Detailseite mit Live-Daten aus Glottolog und Wikipedia
@@ -27,7 +27,7 @@ const Color _kText = Color(0xFFF3EFEA);
 const Color _kMuted = Color(0xC2FFFFFF);
 const Color _kLinie = Color(0x4D00E9BB);
 
-/// Indigene Sprachen — Völker, Sprachen, Wörter und Weltbilder.
+/// Völker der Erde: Völker, Sprachen, Wörter und Weltbilder.
 class IndigenousLanguagesScreen extends StatefulWidget {
   const IndigenousLanguagesScreen({super.key});
 
@@ -81,7 +81,7 @@ class _IndigenousLanguagesScreenState extends State<IndigenousLanguagesScreen> {
           Icon(Icons.translate_rounded, color: _kCyan, size: 22),
           SizedBox(width: 8),
           Flexible(
-            child: Text('Indigene Sprachen',
+            child: Text('Völker der Erde',
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                     color: Colors.white, fontWeight: FontWeight.bold)),

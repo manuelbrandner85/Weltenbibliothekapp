@@ -7,7 +7,6 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../services/app_suche/app_suche_quellen.dart';
 import '../../services/unified_knowledge_service.dart';
 import '../../services/wissen_service.dart';
-import '../../widgets/beleg_staerke.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../../widgets/wissen/lese_begleiter.dart';
 import 'lernkarten_screen.dart';
@@ -260,10 +259,6 @@ class _WissenScreenState extends State<WissenScreen> {
                   ],
                 ),
               ),
-            if (a.beleg != null) ...[
-              const SizedBox(height: 6),
-              BelegStaerke(info: a.beleg!),
-            ],
             const SizedBox(height: 4),
             const Text('Zusammengefasst von der KI.', style: quiet),
             const SizedBox(height: 16),

@@ -1,4 +1,5 @@
-// Aus den Seed-Dateien in supabase/migrations/20260418_v19 bis v26 erzeugt.
+// Aus den Seed-Dateien in supabase/migrations/20260418_v19 bis v26 erzeugt,
+// die Traumsymbole aus 20261213_v164.
 // Gleicher Inhalt wie die Supabase-Tabellen, damit die Spirit-Werkzeuge auch
 // ohne Internet gefüllt sind. Texte zuerst dort ändern, dann hier.
 
@@ -794,19 +795,23 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'nass',
         'flüssig',
         'flut',
-        'strömung'
+        'strömung',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Das Unbewusste schlechthin. Klarheit des Wassers spiegelt Zugang zu inneren Schichten — trüb=Verdrängung, klar=Integration.',
+            'Für Jung ist Wasser das häufigste Bild für das Unbewusste. '
+            'Trübes Wasser kann zeigen, dass du etwas noch nicht siehst, '
+            'klares, dass du näher dran bist.',
         'freudian':
-            'Mutterleib, Geburt, sexuelle Energie. Wassertraum oft mit Wunsch nach Regression verbunden.',
-        'spiritual':
-            'Emotionale Reinigung und Fluss der Lebensenergie. Wasser lehrt, dem Leben zu vertrauen.',
+            'Freud verband Wasser mit der Geburt. Wer im Traum ins Wasser '
+            'geht, steigt für ihn oft aus ihm heraus.',
+        'spiritual': 'Viele deuten Wasser als Gefühle, die fließen oder sich stauen.',
         'shamanic':
-            'Das weibliche Element, Heilwasser, Tor zur Unterwelt. Ahnen kommunizieren durch Wasser.',
+            'Bei den Maori gehört zu jeder Familie ein Fluss, ein See oder '
+            'eine Küste, von der man sagt: Das bin ich.',
         'germanic':
-            'Quelle der Nornen (Urd). Wasser bringt Schicksal und Weisheit aus der Tiefe.'
+            'An der Wurzel des Weltenbaums liegt der Urdbrunnen. Dort sitzen '
+            'die Nornen und bestimmen das Schicksal.',
       },
       'sort_order': 10,
     },
@@ -822,19 +827,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'salzwasser',
         'küste',
         'brandung',
-        'wellen'
+        'wellen',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Kollektives Unbewusstes. Die Unendlichkeit zeigt die Tiefe psychischer Ressourcen — Sturm=innere Krise, Stille=Integration.',
+            'Jung sah im Meer das Bild für alles, was Menschen seit jeher '
+            'gemeinsam in sich tragen.',
         'freudian':
-            'Ur-Mutter, Schoß, Rückzug ins Pränatale. Meeresgefahr = Angst vor Verschlungenwerden.',
+            'Freud führt einen Traum vom Meeresufer an und liest ihn als '
+            'Traum von einer Geburt.',
         'spiritual':
-            'Die Seele in ihrer Weite. Wer ins Meer taucht, taucht in die eigene Ewigkeit.',
+            'Das Meer steht oft für Weite und für Gefühle, die größer sind '
+            'als man selbst.',
         'shamanic':
-            'Andere Welt, Heimat der Ahnen-Seelen. Meer-Tiere sind Krafttiere der Tiefe.',
+            'Bei den Inuit wohnt am Meeresgrund Sedna, die Mutter der '
+            'Seetiere. Schamanen reisten zu ihr, wenn die Jagd ausblieb.',
         'germanic':
-            'Ägir\'s Reich. Im Meer zu schwimmen heißt, sich dem großen Schicksal zu überlassen.'
+            'Das Meer gehört dem Riesen Ägir und seiner Frau Ran, die '
+            'Ertrunkene mit einem Netz zu sich holt.',
       },
       'sort_order': 11,
     },
@@ -849,19 +859,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'strom',
         'strömung',
         'fließen',
-        'flussbett'
+        'flussbett',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Lebensweg, Zeit, gerichtete Energie. Flussrichtung = Lebensrichtung — gegen den Strom = innerer Widerstand.',
+            'Ein Fluss kann deinen Lebensweg zeigen. Gegen die Strömung zu '
+            'schwimmen ist dann ein Bild für inneren Widerstand.',
         'freudian':
-            'Geburtskanal, sexuelles Fließen, auch Tränen-/Speichelflüsse der frühen Kindheit.',
+            'Freud sah in fließendem Wasser ein Bild für Geburt und für '
+            'körperliche Bedürfnisse.',
         'spiritual':
-            'Göttlicher Fluss (Tao). Nicht kämpfen — mit dem Strom gehen ist die Lektion.',
+            'Im alten China rät das Tao Te King, sich am Wasser ein Beispiel '
+            'zu nehmen. Es gibt nach und kommt trotzdem ans Ziel.',
         'shamanic':
-            'Grenze zwischen Welten. Den Fluss überqueren = Schwellenübergang, Initiation.',
+            'Bei den Ewenken in Sibirien verbindet ein großer Fluss die '
+            'obere, die mittlere und die untere Welt.',
         'germanic':
-            'Grenze zwischen Midgard und anderen Welten. Flussüberquerung = wichtige Lebensentscheidung.'
+            'Auf dem Weg ins Totenreich muss man in der Edda über den Fluss '
+            'Gjöll.',
       },
       'sort_order': 12,
     },
@@ -875,19 +890,17 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'niederschlag',
         'schauer',
         'gewitter',
-        'tropfen'
+        'tropfen',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Reinigung und Fruchtbarkeit. Tränen, die nach außen fallen. Auch: Segen von oben auf bewusste Ebene.',
-        'freudian':
-            'Aufgestaute Emotion, die endlich strömt. Tränenersatz in der Trauerarbeit.',
-        'spiritual':
-            'Segen des Himmels. Regen im Traum = emotionale Heilung, Loslösung.',
+            'Regen nach langer Trockenheit kann heißen, dass sich etwas löst '
+            'und wieder wächst.',
+        'spiritual': 'Viele verbinden Regen mit Weinen und mit dem Aufatmen danach.',
         'shamanic':
-            'Himmel spricht zur Erde. Regenmacher-Ritual = Balance zwischen Welten.',
-        'germanic':
-            'Donar (Thor) schickt den nährenden Regen. Reinigung und Neuanfang.'
+            'Die Hopi tanzen mit den Kachinas für Regen, denn ohne ihn '
+            'wächst in der Wüste kein Mais.',
+        'germanic': 'Der Donnergott Thor bringt auch den Regen für die Felder.',
       },
       'sort_order': 13,
     },
@@ -902,19 +915,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'brand',
         'verbrennen',
         'glut',
-        'lagerfeuer'
+        'lagerfeuer',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Transformation und Leidenschaft. Feuer verwandelt Materie — so wie Bewusstsein Erfahrung verwandelt.',
+            'Feuer verwandelt alles, was es berührt. Jung las es als Bild '
+            'für starke Gefühle und für Wandel.',
         'freudian':
-            'Libido, erotische Erregung. Unkontrolliertes Feuer = Angst vor eigener Triebkraft.',
+            'Freud verweist auf das Verbot, mit Feuer zu spielen, und auf '
+            'das nächtliche Bettnässen der Kindheit.',
         'spiritual':
-            'Göttliche Gegenwart. Das Feuer der Kundalini, das innere Licht.',
+            'Feuer kann wärmen oder verbrennen. Frag dich, was davon dein '
+            'Traum gezeigt hat.',
         'shamanic':
-            'Großer Transformator. Im Feuer spricht der Geist der Ahnen, Visionen kommen.',
+            'Bei vielen Völkern Sibiriens gibt man dem Feuer vom Essen ab, '
+            'weil darin eine Schutzgeistin wohnt.',
         'germanic':
-            'Loki\'s zweischneidige Kraft — kann heilen oder zerstören. Herdfeuer = Schutz der Sippe.'
+            'In der Edda beginnt die Welt aus Eis und aus dem Feuer von '
+            'Muspelheim.',
       },
       'sort_order': 20,
     },
@@ -923,17 +941,23 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Kerze / Flamme',
       'category': 'element',
       'emoji': '🕯️',
-      'keywords': <String>['kerze', 'flamme', 'docht', 'wachs', 'licht-klein'],
+      'keywords': <String>[
+        'kerze',
+        'flamme',
+        'docht',
+        'wachs',
+        'licht-klein',
+      ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Bewusstsein im Dunkel. Eine Kerze = individuelle Einsicht, die der kollektiven Dunkelheit widersteht.',
-        'freudian':
-            'Phallisches Symbol, aber auch Hoffnungslicht in depressiver Phase.',
+            'Ein kleines Licht im Dunkeln kann für deine eigene Einsicht '
+            'stehen, auch wenn ringsum vieles unklar ist.',
         'spiritual':
-            'Die Seele selbst. Brennt die Kerze ruhig, ist der Geist klar — flackert sie, ist Unruhe da.',
-        'shamanic':
-            'Licht-Anker für Zwischenwelten-Reise. Ausgepustete Kerze = Zeichen von Präsenz.',
-        'germanic': 'Herdfeuer en miniature. Die Kerze ehrt die Hausgeister.'
+            'Eine ruhige Flamme steht oft für Frieden, eine flackernde für '
+            'Unruhe.',
+        'germanic':
+            'In vielen Gegenden stellte man an Allerseelen Lichter für die '
+            'Verstorbenen auf.',
       },
       'sort_order': 21,
     },
@@ -942,17 +966,27 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Erde / Boden',
       'category': 'element',
       'emoji': '🌍',
-      'keywords': <String>['erde', 'boden', 'acker', 'erdboden', 'humus'],
+      'keywords': <String>[
+        'erde',
+        'boden',
+        'acker',
+        'erdboden',
+        'humus',
+      ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Mutter-Archetyp, Fundament der Persönlichkeit. Auf der Erde stehen = geerdet, im Selbst verankert.',
-        'freudian': 'Mutterleib, Grab, orale Grundversorgung.',
-        'spiritual':
-            'Die Erdmutter Gaia. Barfuß auf Erde = Heilung durch Erdung (Grounding).',
+            'Fester Boden kann zeigen, dass du in dir selbst Halt findest. '
+            'Jung verband die Erde mit der Mutter.',
+        'freudian':
+            'Die Erde als Mutter kennt auch Freud, dazu das Grab, in das '
+            'alles zurückkehrt.',
+        'spiritual': 'Erde steht für Ruhe und für das Nahe und Wirkliche.',
         'shamanic':
-            'Unterwelt-Eingang, Ort der Kraft-Ahnen. Erde aufnehmen = Medizin empfangen.',
+            'In den Anden heißt die Erde Pachamama. Vor dem Trinken gießt '
+            'man ihr den ersten Schluck hin.',
         'germanic':
-            'Nerthus/Frigg. Die nährende Göttin. Fruchtbarkeit und Verlässlichkeit.'
+            'Tacitus berichtet von der Göttin Nerthus, der Mutter Erde. Ihr '
+            'Wagen fuhr durch das Land, und solange ruhten die Waffen.',
       },
       'sort_order': 30,
     },
@@ -967,18 +1001,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'felsen-groß',
         'alpen',
         'höhe',
-        'hügel'
+        'hügel',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Selbst-Verwirklichung, Ziel der Individuation. Bergbesteigung = innere Reife-Arbeit.',
+            'Ein Aufstieg ist ein Bild für den Weg zu dir selbst. Er kostet '
+            'Kraft, aber oben siehst du weiter.',
         'freudian':
-            'Über-Ich, väterliche Autorität. Zum Gipfel streben = ödipaler Ehrgeiz.',
+            'Freud deutete Landschaften mit bewaldeten Bergen als Bilder des '
+            'Körpers.',
         'spiritual':
-            'Aufstieg zum Göttlichen. Der Berg ist der Meister — er verlangt Respekt.',
+            'Auf Bergen suchten Menschen in fast allen Religionen die Nähe '
+            'zu Gott.',
         'shamanic':
-            'Axis mundi, Weltenbaum-Ersatz. Auf dem Berg sprechen die Geister der Höhe.',
-        'germanic': 'Wohnsitz der Riesen (Jötnar). Kraft und Gefahr zugleich.'
+            'In den Anden sind die Berge selbst lebendig. Sie heißen Apus '
+            'und beschützen die Täler.',
+        'germanic':
+            'In den Bergen wohnen die Riesen. Der Dichtermet lag bei dem '
+            'Riesen Suttung im Berg verborgen.',
       },
       'sort_order': 31,
     },
@@ -987,16 +1027,22 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Stein / Fels',
       'category': 'element',
       'emoji': '🪨',
-      'keywords': <String>['stein', 'fels', 'gestein', 'brocken', 'kiesel'],
+      'keywords': <String>[
+        'stein',
+        'fels',
+        'gestein',
+        'brocken',
+        'kiesel',
+      ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Das Selbst als unverrückbare Mitte. Der Stein der Weisen = vollendete Individuation.',
-        'freudian': 'Verhärtung, Abwehr, emotionale Starre.',
-        'spiritual':
-            'Zeuge der Zeit. Steine speichern Weisheit — im Traum erhalten = bleibende Lektion.',
+            'Stein verändert sich kaum. Jung baute selbst mit Steinen, um '
+            'zur Ruhe zu kommen, und sah darin das Bleibende im Menschen.',
+        'spiritual': 'Ein Stein kann Last sein oder Halt. Beides ist möglich.',
         'shamanic':
-            'Alte Ahnen sprechen durch Steine. Jeder Stein hat einen Geist.',
-        'germanic': 'Runen-Träger. Der Stein ist der Schreiber der Götter.'
+            'Für die Samen in Nordeuropa sind besondere Felsen heilig. Sie '
+            'heißen Sieidi, und man brachte ihnen Gaben.',
+        'germanic': 'In Steine ritzte man Runen für die Toten, damit ihr Name bleibt.',
       },
       'sort_order': 32,
     },
@@ -1005,17 +1051,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Luft',
       'category': 'element',
       'emoji': '🌬️',
-      'keywords': <String>['luft', 'atem', 'atmung', 'atemluft', 'sauerstoff'],
+      'keywords': <String>[
+        'luft',
+        'atem',
+        'atmung',
+        'atemluft',
+        'sauerstoff',
+      ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Geist, Denken, Intellekt. Atem-Traum = Frage nach dem eigenen Lebens-Raum.',
-        'freudian':
-            'Erste Trennung (erster Atemzug nach Geburt). Ersticken = Angst vor Trennung.',
-        'spiritual': 'Prana, Chi. Die Luft trägt das Bewusstsein selbst.',
+            'Luft steht für Gedanken und für Freiheit. Schwere Luft im Traum '
+            'kann heißen, dass dir etwas zu eng wird.',
+        'spiritual':
+            'In Indien heißt der Atem Prana, in China Qi. Beides meint '
+            'zugleich Lebenskraft.',
         'shamanic':
-            'Die Stimme der Ahnen, Wind-Botschaft. Tief atmen = Geister einladen.',
-        'germanic':
-            'Odin\'s Atemhauch (Önd), der den ersten Menschen Leben gab.'
+            'Im Navajo heißt der Wind Nilchi. Er bewegt sich in allem, was '
+            'atmet.',
+        'germanic': 'Odin gab den ersten Menschen Ask und Embla den Atem.',
       },
       'sort_order': 40,
     },
@@ -1031,18 +1084,25 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'böe',
         'orkan',
         'tornado',
-        'wehen'
+        'wehen',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Bewegung im Unbewussten, unerwartete Wandlung. Sturm = Konflikt zwischen Bewusstem und Schatten.',
-        'freudian': 'Unkontrollierbare Triebkraft, auch Wut.',
+            'Ein Sturm kann zeigen, dass in dir zwei Dinge gegeneinander '
+            'ziehen.',
+        'freudian':
+            'Freud kam zu einem Traum der Untergang der spanischen Flotte in '
+            'den Sinn. Auf einer alten Medaille steht, ein Wind habe sie '
+            'zerstreut.',
         'spiritual':
-            'Der Heilige Geist. Wind weht, wo er will — Vertrauen statt Planung.',
+            'Im Hebräischen bedeutet ein und dasselbe Wort Wind, Atem und '
+            'Geist.',
         'shamanic':
-            'Vier-Winde-Medizin: Ost=Neubeginn, Süd=Jugend, West=Einkehr, Nord=Weisheit.',
+            'Bei den Lakota kommt aus jeder der vier Himmelsrichtungen ein '
+            'eigener Wind.',
         'germanic':
-            'Odin auf Wilder Jagd. Sturm = Götter in Aktion, Zeit der Entscheidung.'
+            'In stürmischen Winternächten zieht die Wilde Jagd durch die '
+            'Luft, in manchen Gegenden führt Wodan sie an.',
       },
       'sort_order': 41,
     },
@@ -1051,15 +1111,21 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Wolken',
       'category': 'element',
       'emoji': '☁️',
-      'keywords': <String>['wolke', 'wolken', 'kumulus', 'nebel', 'dunst'],
+      'keywords': <String>[
+        'wolke',
+        'wolken',
+        'kumulus',
+        'nebel',
+        'dunst',
+      ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Schwebende Gedanken, Tagträume, Projektionen. Dunkle Wolke = verdrängter Affekt.',
-        'freudian': 'Träumerei, Flucht vor Realität, pränatale Schwebe.',
-        'spiritual': 'Botschaften in Wolkenform — achte auf Symbole im Himmel.',
-        'shamanic':
-            'Wolkenwesen, Wettergeister. Reisen auf der Wolke = schamanischer Flug.',
-        'germanic': 'Asen reiten auf Wolken. Himmelszeichen deuten.'
+            'Wolken verdecken die Sonne, aber sie ziehen weiter. Vielleicht '
+            'ist gerade etwas unklar.',
+        'spiritual': 'Wer Wolken betrachtet, sieht oft genau das, was ihn beschäftigt.',
+        'germanic':
+            'Die Edda erzählt, dass die Götter die Wolken aus dem Gehirn des '
+            'Riesen Ymir machten.',
       },
       'sort_order': 42,
     },
@@ -1073,18 +1139,19 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'donner',
         'gewitter',
         'einschlag',
-        'wetterleuchten'
+        'wetterleuchten',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Plötzliche Erkenntnis (satori), Durchbruch des Unbewussten ins Bewusste.',
-        'freudian':
-            'Ur-Szene (Elterliche Sexualität vom Kind erahnt) — Schockmoment.',
-        'spiritual':
-            'Göttlicher Funke erreicht die Erde. Blitz im Traum = Initiation.',
+            'Ein Blitz macht für einen Augenblick alles hell. So kommt '
+            'manchmal auch eine Einsicht.',
+        'spiritual': 'Blitze stehen oft für Überraschung und Schreck.',
         'shamanic':
-            'Donnervogel-Medizin. Wer vom Blitz geträumt hat, ist berufen.',
-        'germanic': 'Thor\'s Hammer Mjölnir. Segen und Strafe in einem.'
+            'Viele Völker Nordamerikas erzählen vom Donnervogel. Seine Augen '
+            'blitzen, und seine Flügel donnern.',
+        'germanic':
+            'Wenn Thor mit seinem Wagen über den Himmel fährt und den Hammer '
+            'wirft, blitzt und donnert es.',
       },
       'sort_order': 43,
     },
@@ -1099,19 +1166,22 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'kobra',
         'python',
         'viper',
-        'otter-wasser'
+        'otter-wasser',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Eines der vieldeutigsten Symbole — Transformation (Häutung), Weisheit, aber auch Schattenseite. Begegnung = Integration des Unbewussten.',
-        'freudian':
-            'Phallus-Symbol par excellence. Verführung, Triebkraft, Tabu.',
+            'Die Schlange wirft ihre Haut ab und bleibt doch dieselbe. Für '
+            'Jung ist sie ein Bild für Wandel und für etwas Fremdes in uns.',
+        'freudian': 'Freud hielt sie für ein Bild der männlichen Sexualität.',
         'spiritual':
-            'Kundalini-Energie steigt. Heilung durch Urkraft. Doppelschlange = Caduceus-Heilung.',
+            'Im Yoga schläft die Kraft Kundalini wie eine Schlange am '
+            'unteren Ende der Wirbelsäule.',
         'shamanic':
-            'Medizin der Erde. Die Schlange weiß, wie man heilt — Nachi-Volk, Naga, Regenbogenschlange.',
+            'In Australien erzählen viele Völker von der Regenbogenschlange, '
+            'die Flüsse und Täler geformt hat.',
         'germanic':
-            'Midgardschlange Jörmungandr — Grenze der Welten. Aber auch: Fylgja eines starken Krieger-Klans.'
+            'Die Midgardschlange liegt im Meer rund um die ganze Erde und '
+            'beißt sich in den Schwanz.',
       },
       'sort_order': 100,
     },
@@ -1120,18 +1190,26 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Wolf',
       'category': 'tier',
       'emoji': '🐺',
-      'keywords': <String>['wolf', 'wölfe', 'rudel', 'wolfsrudel'],
+      'keywords': <String>[
+        'wolf',
+        'wölfe',
+        'rudel',
+        'wolfsrudel',
+      ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Wilder Aspekt des Selbst, ungezähmte Lebenskraft. Einsamer Wolf = isoliertes Ich; Rudel = soziale Eingebundenheit.',
+            'Der Wolf kann für eine wilde Kraft in dir stehen, die du lange '
+            'gezähmt hast.',
         'freudian':
-            'Wolfsmann-Fall: Vater-Angst, Urszene. Angriffswolf = verdrängte Aggression.',
-        'spiritual':
-            'Lehrer des Weges. Der Wolf zeigt, wie man dem Instinkt folgt ohne sich zu verlieren.',
+            'Ein Patient Freuds träumte als Kind von weißen Wölfen im Baum. '
+            'Freud las darin die Angst vor dem Vater.',
+        'spiritual': 'Viele verbinden ihn mit Freiheit und mit der Treue zum Rudel.',
         'shamanic':
-            'Kraftier der Lehrer und Pfadfinder. Wolfsmedizin = Intuition, Treue, Familie.',
+            'In Geschichten der Pawnee und anderer Völker der Prärie ist der '
+            'Wolf ein Lehrer der Jagd.',
         'germanic':
-            'Fenrir, aber auch Odins Begleiter Geri & Freki. Kraft, die gebunden oder frei sein kann.'
+            'Der Wolf Fenrir verschlingt am Ende der Zeit Odin. Zwei andere '
+            'Wölfe, Geri und Freki, sitzen an seinem Tisch.',
       },
       'sort_order': 101,
     },
@@ -1140,16 +1218,23 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Adler',
       'category': 'tier',
       'emoji': '🦅',
-      'keywords': <String>['adler', 'greifvogel', 'steinadler', 'seeadler'],
+      'keywords': <String>[
+        'adler',
+        'greifvogel',
+        'steinadler',
+        'seeadler',
+      ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Geistige Höhe, Über-Sicht, königliches Prinzip. Der Adler sieht das Ganze — Vision-Quest im Traum.',
-        'freudian': 'Vater-Imago, Autorität, hohes Über-Ich.',
-        'spiritual':
-            'Bote der Sonne. Ein Adlertraum = Erinnerung an höhere Perspektive.',
+            'Der Adler sieht von oben das Ganze. Vielleicht tut dir gerade '
+            'Abstand gut.',
+        'spiritual': 'Er steht oft für Mut und für einen weiten Blick.',
         'shamanic':
-            'Ober-Welt-Bote. Trägt Gebete zum Großen Geist. Adlerfeder = heiliger Gegenstand.',
-        'germanic': 'Hräsvelg — Windbringer, Adler am Yggdrasil. Weitsicht.'
+            'Bei vielen Völkern Nordamerikas sind Adlerfedern heilig. Man '
+            'bekommt sie als Ehre geschenkt.',
+        'germanic':
+            'In der Krone des Weltenbaums sitzt ein Adler, und zwischen '
+            'seinen Augen ein Habicht.',
       },
       'sort_order': 102,
     },
@@ -1158,18 +1243,25 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Löwe',
       'category': 'tier',
       'emoji': '🦁',
-      'keywords': <String>['löwe', 'loewe', 'löwen', 'loewen', 'leu'],
+      'keywords': <String>[
+        'löwe',
+        'loewe',
+        'löwen',
+        'loewen',
+        'leu',
+      ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Sonnen-Tier, Ich-Kraft, königliche Mitte. Löwenmut zeigt Kern-Stärke, die bereit ist sich zu zeigen.',
+            'Ein Löwe kann deine eigene Stärke zeigen, auch die, vor der du '
+            'dich fürchtest.',
         'freudian':
-            'Väterliche Autorität, Stolz, Sexualität in bändigender Form.',
-        'spiritual':
-            'Herz-Chakra-Tier. Der Löwe lehrt, mit ganzem Herzen aufzutreten.',
-        'shamanic':
-            'In Afrika: Hüter der Savanne, Lehrer von Respekt und Territorium.',
+            'Freud erzählt von einem Mann, dem ein gelber Löwe im Traum '
+            'erschien. Es war eine Porzellanfigur aus seiner Kindheit.',
+        'spiritual': 'Er steht für Mut und für ein großes Herz.',
         'germanic':
-            'Selten — aber in späteren Traditionen Symbol für königliche Würde (z.B. Bayern).'
+            'Löwen kannte man im Norden nur vom Hörensagen. Auf den '
+            'Runenstein von Jelling ließ König Harald ein großes Tier mit '
+            'Mähne setzen.',
       },
       'sort_order': 103,
     },
@@ -1184,19 +1276,22 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'hengst',
         'stute',
         'fohlen',
-        'pferde'
+        'pferde',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Körperliche und emotionale Lebenskraft, auch Psyche-Bewegung. Galoppierendes Pferd = starkes Gefühl, das sich Bahn bricht.',
+            'Das Pferd trägt dich, aber es hat einen eigenen Willen. Jung '
+            'sah darin die Kraft des Körpers.',
         'freudian':
-            'Triebkraft, sexuelle Dynamik, auch Vater-Projektion (Kleiner-Hans-Fall).',
-        'spiritual':
-            'Treuer Gefährte auf dem Weg. Reiten = Meisterung der eigenen Kraft.',
+            'Wilde Pferde, vor denen man im Traum flieht, deutete Freud als '
+            'eigene Triebe.',
+        'spiritual': 'Es steht für Kraft und für den Wunsch nach Freiheit.',
         'shamanic':
-            'Geister-Pferd trägt Schamanen in andere Welten. Sleipnir-Motiv.',
+            'Bei den Burjaten und Jakuten nennt man die Trommel des '
+            'Schamanen sein Pferd. Auf ihr reist er in andere Welten.',
         'germanic':
-            'Sleipnir, Odins achtbeiniges Pferd. Reise zwischen Welten. Weißes Pferd = Vorzeichen.'
+            'Odins Pferd Sleipnir hat acht Beine. Tacitus erzählt, dass man '
+            'aus dem Wiehern weißer Pferde die Zukunft las.',
       },
       'sort_order': 104,
     },
@@ -1211,18 +1306,19 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'karpfen',
         'forelle',
         'hecht',
-        'schule'
+        'schule',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Inhalt des Unbewussten, der ans Licht will. Fisch fangen = Einsicht gewinnen.',
-        'freudian':
-            'Phallisch, aber auch Fruchtbarkeit. Fisch-als-Geschenk = orale Befriedigung.',
-        'spiritual': 'Christusfisch, Ichthys — Seele im Wasser des Göttlichen.',
+            'Ein Fisch kommt aus der Tiefe an die Oberfläche. So taucht '
+            'manchmal etwas auf, das lange verborgen war.',
+        'spiritual': 'Für die ersten Christen war der Fisch ein Erkennungszeichen.',
         'shamanic':
-            'Bote der Tiefen. Fisch-Medizin = Geduld, Stille, Empfang von Wissen aus dem Unbewussten.',
+            'An der Nordwestküste Amerikas begrüßt man den ersten Lachs des '
+            'Jahres mit einem Fest und gibt seine Gräten dem Fluss zurück.',
         'germanic':
-            'Lachs der Weisheit (auch keltisch). Wer ihn fängt/isst, erhält Einsicht.'
+            'Auf der Flucht vor den Göttern verwandelte sich Loki in einen '
+            'Lachs.',
       },
       'sort_order': 105,
     },
@@ -1231,16 +1327,23 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Eule',
       'category': 'tier',
       'emoji': '🦉',
-      'keywords': <String>['eule', 'eulen', 'uhu', 'kauz'],
+      'keywords': <String>[
+        'eule',
+        'eulen',
+        'uhu',
+        'kauz',
+      ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Weisheit des Dunklen, nächtliche Einsicht. Die Eule sieht, was das Tageslicht verbirgt.',
-        'freudian': 'Heimliches Beobachten (Urszene). Auge der Nacht.',
-        'spiritual':
-            'Hüterin der Mysterien. Ein Eulentraum kündigt Transformation an.',
+            'Die Eule sieht im Dunkeln. Sie kann für ein Wissen stehen, das '
+            'du noch nicht ausgesprochen hast.',
+        'spiritual': 'In Griechenland gehörte sie zu Athene, der Göttin der Klugheit.',
         'shamanic':
-            'Tod-Bote bei manchen Stämmen, Weisheit-Bote bei anderen. Immer: Blick ins Verborgene.',
-        'germanic': 'Begleiter von Freya. Nachtwächterin der Götter.'
+            'Bei den Navajo und manchen anderen Völkern gilt ihr Ruf als '
+            'Warnung vor einem Tod.',
+        'germanic':
+            'Im deutschen Volksglauben rief der Steinkauz am Krankenzimmer '
+            'angeblich: Komm mit.',
       },
       'sort_order': 106,
     },
@@ -1255,18 +1358,19 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'krähe',
         'krähen',
         'corvus',
-        'kolkrabe'
+        'kolkrabe',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Schatten-Bote, Trickster. Der Rabe bringt, was man nicht hören will — aber braucht.',
-        'freudian': 'Verdrängtes, das sich laut meldet. Omen-Angst.',
-        'spiritual':
-            'Alchemistischer Rabe = Nigredo, Phase der Verdunkelung vor Transformation.',
+            'Der Rabe bringt manchmal eine unbequeme Nachricht. Vielleicht '
+            'weißt du sie schon.',
+        'spiritual': 'Er steht für Klugheit und für das, was im Schatten liegt.',
         'shamanic':
-            'Magier-Tier. Raben können durch die Zeit fliegen, prophezeien.',
+            'Bei den Haida und Tlingit stahl der Rabe das Licht und schenkte '
+            'es den Menschen.',
         'germanic':
-            'Huginn und Muninn, Odins Raben: Gedanke und Erinnerung. Höchste Weisheit-Botschaft.'
+            'Hugin und Munin fliegen jeden Tag um die Welt und erzählen '
+            'Odin, was geschieht. Ihre Namen bedeuten Gedanke und Erinnerung.',
       },
       'sort_order': 107,
     },
@@ -1275,18 +1379,20 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Hund',
       'category': 'tier',
       'emoji': '🐕',
-      'keywords': <String>['hund', 'hunde', 'welpe', 'köter', 'hündin'],
+      'keywords': <String>[
+        'hund',
+        'hunde',
+        'welpe',
+        'köter',
+        'hündin',
+      ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Treue Beziehung zum Instinkt, Schwellenhüter zwischen Bewusstem und Unbewusstem.',
-        'freudian':
-            'Gezähmte Triebkraft, Über-Ich in liebevoller Form. Bellender Hund = Wachsamkeits-Angst.',
-        'spiritual':
-            'Begleiter auf dem Weg. Hund = bedingungslose Liebe, die uns lehrt zu empfangen.',
+        'jungian': 'Der Hund steht für einen Instinkt, dem du vertrauen kannst.',
+        'spiritual': 'Er steht für Treue und Freundschaft.',
         'shamanic':
-            'Schwellen-Tier zum Totenreich (Cerberus, Anubis, auch Fenrir-Linie).',
-        'germanic':
-            'Fylgja vieler Frauenlinien. Der Hund sieht Geister, die Menschen nicht sehen.'
+            'Im alten Mexiko führte ein Hund die Toten über einen Fluss in '
+            'die Unterwelt.',
+        'germanic': 'Vor dem Totenreich bellt der Hund Garm.',
       },
       'sort_order': 108,
     },
@@ -1295,18 +1401,22 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Katze',
       'category': 'tier',
       'emoji': '🐈',
-      'keywords': <String>['katze', 'katzen', 'kater', 'katzenvieh', 'mieze'],
+      'keywords': <String>[
+        'katze',
+        'katzen',
+        'kater',
+        'katzenvieh',
+        'mieze',
+      ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Das Weibliche, Autonome, Unergründliche in der Psyche. Katze kommt und geht wie das Unbewusste selbst.',
-        'freudian':
-            'Weibliches Genital-Symbol (Yoni). Sanfte, aber wildliche Sexualität.',
-        'spiritual':
-            'Grenzwesen zwischen Welten. Katzen sehen Auren, schlafen dort, wo Heilung nötig ist.',
+            'Eine Katze kommt und geht, wie sie will. Vielleicht braucht '
+            'auch ein Teil von dir mehr Eigensinn.',
+        'spiritual': 'Sie steht für Unabhängigkeit und feine Wahrnehmung.',
         'shamanic':
-            'Unabhängige Krafttier-Medizin. Katze = Mysterium, nicht zu besitzen.',
-        'germanic':
-            'Freyas Katzen ziehen ihren Wagen. Liebe, Sexualität, Zauber.'
+            'In Ägypten war die Katze das Tier der Göttin Bastet. '
+            'Verstorbene Katzen wurden einbalsamiert.',
+        'germanic': 'Zwei Katzen ziehen den Wagen der Göttin Freya.',
       },
       'sort_order': 109,
     },
@@ -1320,19 +1430,20 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'spinnen',
         'kreuzspinne',
         'spinnennetz',
-        'spinne-netz'
+        'spinne-netz',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Die Große Mutter als Weberin des Schicksals — kreativ und verschlingend zugleich. Netz = Verstrickung oder kreative Matrix.',
+            'Die Spinne webt geduldig. Ihr Netz kann ein Werk sein, auf das '
+            'du stolz bist, oder etwas, in dem du festhängst.',
         'freudian':
-            'Ambivalente Mutter. Angst vor Einverleibung, aber auch umsorgender Schutz.',
-        'spiritual':
-            'Weberin der Wirklichkeit. Die Spinne lehrt: Jeder Faden zählt.',
+            'Freud deutete sie später als Bild einer Mutter, vor der man '
+            'Angst hat.',
+        'spiritual': 'Sie steht für Geduld und dafür, dass alles zusammenhängt.',
         'shamanic':
-            'Spinnenfrau (Hopi, Navajo) — Schöpferin der Welten durch Weben.',
-        'germanic':
-            'Norne als Schicksalsweberin. Die Spinne spinnt den Lebensfaden.'
+            'Bei den Navajo lehrte die Spinnenfrau die Menschen das Weben. '
+            'In Westafrika ist Anansi, die Spinne, der Held vieler '
+            'Geschichten.',
       },
       'sort_order': 110,
     },
@@ -1345,19 +1456,20 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'schmetterling',
         'schmetterlinge',
         'falter',
-        'nachtfalter'
+        'nachtfalter',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Seele in Transformation (griechisch: Psyche = Schmetterling). Verpuppung → Flug.',
+            'Aus der Raupe wird etwas ganz anderes. Der Schmetterling ist '
+            'das bekannteste Bild für Wandlung.',
         'freudian':
-            'Reifung, auch sublimierte Sexualität in ihrer leichtesten Form.',
-        'spiritual':
-            'Zeichen für Wandlung — der Schmetterling im Traum = du bist mitten in Metamorphose.',
+            'In einem Kindertraum wachsen Geschwistern Flügel. Freud '
+            'erinnert daran, dass die alten Griechen sich die Seele mit '
+            'Schmetterlingsflügeln dachten.',
+        'spiritual': 'Er steht für Leichtigkeit und einen neuen Abschnitt.',
         'shamanic':
-            'Mariposa-Medizin: sanfte Führung durch Wandel, Tanz mit dem Leben.',
-        'germanic':
-            'Selten; später: Symbol für Seele der Verstorbenen, die zurückkommt.'
+            'Im alten Mexiko glaubte man, dass gefallene Krieger als '
+            'Schmetterlinge und Kolibris wiederkehren.',
       },
       'sort_order': 111,
     },
@@ -1372,19 +1484,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'mami',
         'mutti',
         'mom',
-        'muttersymbol'
+        'muttersymbol',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Mutter-Archetyp: nährend (Demeter) und verschlingend (Kali). Form der Mutter im Traum zeigt aktuellen Bezug zum Weiblichen.',
+            'Die Mutter im Traum ist nicht nur deine Mutter. Jung sah in ihr '
+            'auch das Nährende und das Festhaltende.',
         'freudian':
-            'Zentrales Objekt der ödipalen Phase. Jede erotische und abhängige Regung wird zurück-gespiegelt.',
+            'Für Freud geht es um die frühe Nähe zu ihr, auch um Ärger, den '
+            'man sich nicht eingesteht.',
         'spiritual':
-            'Göttliches Weibliches in personaler Form. Heilung der Mutter-Linie = Heilung im Traum.',
+            'Sie steht für Schutz und für die Frage, wie gut du für dich '
+            'selbst sorgst.',
         'shamanic':
-            'Ahnen-Mutter, Klan-Hüterin. Mutter-Traum = Botschaft aus der Sippe.',
+            'Die Irokesen zählen ihre Familie über die Mutter. Die ältesten '
+            'Frauen bestimmen, wer sprechen darf.',
         'germanic':
-            'Disen (weibliche Ahnen-Geister) zeigen sich als mütterliche Figur.'
+            'In der Edda weckt der junge Svipdag seine tote Mutter Groa, und '
+            'sie singt ihm neun Schutzlieder.',
       },
       'sort_order': 200,
     },
@@ -1399,19 +1516,21 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'papi',
         'dad',
         'vati',
-        'vatersymbol'
+        'vatersymbol',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Vater-Archetyp: Ordnung, Gesetz, Weg-Öffnender. Vater-Traum = Frage nach Autorität und eigenem Platz in der Welt.',
+            'Der Vater steht oft für Regeln und für den eigenen Platz in der '
+            'Welt.',
         'freudian':
-            'Über-Ich-Instanz, Rivale, Vorbild zugleich. Konflikt-Figur der ödipalen Dynamik.',
+            'Freud sah in solchen Träumen den alten Wettstreit zwischen Sohn '
+            'und Vater.',
         'spiritual':
-            'Himmlischer Vater, spirituelle Führung. Vater-Figur zeigt Beziehung zum Höheren Selbst.',
-        'shamanic':
-            'Ältester des Klans, Weisheitsträger. Vater-Traum = Ruf nach Verantwortung.',
+            'Er kann für Halt stehen oder für eine Erwartung, die du '
+            'erfüllen möchtest.',
         'germanic':
-            'Odin-Archetyp: Ein-äugiger Seher. Weisheit um den Preis eines Opfers.'
+            'Odin heißt Allvater. Er gibt viel für sein Wissen her und lässt '
+            'seine Kinder oft allein.',
       },
       'sort_order': 201,
     },
@@ -1420,18 +1539,23 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Kind',
       'category': 'mensch',
       'emoji': '🧒',
-      'keywords': <String>['kind', 'kinder', 'junge', 'mädchen', 'klein-kind'],
+      'keywords': <String>[
+        'kind',
+        'kinder',
+        'junge',
+        'mädchen',
+        'klein-kind',
+      ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Göttliches Kind — der Aspekt, der neu werden will. Inneres Kind in Not oder Freude.',
+            'Jung schrieb über das göttliche Kind. Es zeigt etwas Neues in '
+            'dir, das noch wachsen will.',
         'freudian':
-            'Regressions-Wunsch, eigene Kindheits-Anteile. Kind in Gefahr = verdrängter Schmerz.',
+            'Freud fand in Träumen viele Wünsche aus der eigenen Kindheit '
+            'wieder.',
         'spiritual':
-            'Seelenkind, noch ungelebter Lebensimpuls. "Werdet wie die Kinder." (Matthäus 18,3)',
-        'shamanic':
-            'Seelen-Teil, der zurückgerufen werden will (Soul Retrieval).',
-        'germanic':
-            'Baldur-Motiv: Licht-Kind, verletzlich, aber mit größter Kraft.'
+            'Ein fröhliches Kind erinnert an Leichtigkeit, ein weinendes an '
+            'etwas, das Trost braucht.',
       },
       'sort_order': 202,
     },
@@ -1440,16 +1564,23 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Baby / Säugling',
       'category': 'mensch',
       'emoji': '👶',
-      'keywords': <String>['baby', 'säugling', 'neugeborenes', 'bebi'],
+      'keywords': <String>[
+        'baby',
+        'säugling',
+        'neugeborenes',
+        'bebi',
+      ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Neu geborenes Potenzial in der Psyche. Ein Projekt, eine Beziehung, eine Seite von dir will Welt betreten.',
+            'Ein Säugling kann für einen Anfang stehen, zum Beispiel für '
+            'eine Idee oder eine neue Aufgabe.',
         'freudian':
-            'Oraler Wunsch, Regression. Auch: unbewusster Kinderwunsch.',
-        'spiritual':
-            'Reine Seele, heilige Ankunft. Baby-Traum = Schwangerschaft einer neuen Lebensphase.',
-        'shamanic': 'Seele kommt in den Kreis. Ahnen begrüßen den neuen Weg.',
-        'germanic': 'Wiege-Magie. Das Kind, das benannt wird, ist geschützt.'
+            'Freud las manche dieser Träume als Wunsch nach einem Kind oder '
+            'als Erinnerung an eine Geburt.',
+        'spiritual': 'Etwas ist noch zart und braucht deinen Schutz.',
+        'germanic':
+            'Im Norden wurde ein Kind mit Wasser übergossen und bekam einen '
+            'Namen. Erst dann gehörte es zur Familie.',
       },
       'sort_order': 203,
     },
@@ -1466,19 +1597,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'ahne',
         'ahnen',
         'opa-tot',
-        'oma-tot'
+        'oma-tot',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Innere Repräsentation der Person, nicht die Person selbst. Klären offener Gefühle.',
+            'Die Person im Traum ist das Bild, das du von ihr in dir trägst. '
+            'Ein Gespräch mit ihr kann trotzdem guttun.',
         'freudian':
-            'Trauer-Arbeit, Schuldgefühl, Ambivalenz. Gespräch im Traum = Integration des Verlusts.',
+            'Freud unterschied, ob man im Traum trauert oder nicht. Trauer '
+            'im Traum deutete er als alten, verborgenen Wunsch.',
         'spiritual':
-            'Realer Seelen-Kontakt über die Traum-Brücke. Botschaft der Seele.',
+            'Viele Menschen erleben solche Träume als Besuch. Niemand kann '
+            'dir sagen, was es war, aber der Trost ist echt.',
         'shamanic':
-            'Ahnen-Besuch. Wichtig: zuhören, nicht ängstigen. Ehren, dann handeln.',
+            'In Mexiko stellt man am Tag der Toten Blumen und Essen auf, '
+            'damit die Verstorbenen den Weg finden.',
         'germanic':
-            'Draugar-Glaube: Wer träumt, ist von Ahnen besucht. Geschenk oder Warnung.'
+            'In den isländischen Sagas kommen Tote oft im Traum und warnen '
+            'ihre Verwandten.',
       },
       'sort_order': 204,
     },
@@ -1492,18 +1628,21 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'fremde',
         'unbekannter',
         'schatten-person',
-        'fremdling'
+        'fremdling',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Klarer Schatten-Archetyp. Was dich an der Person stört, ist eigener verdrängter Anteil.',
+            'Der Fremde zeigt oft eine Seite, die du an dir nicht magst oder '
+            'noch nicht kennst.',
         'freudian':
-            'Uncanny (unheimlich) — eigenes Verdrängtes, das fremd wirkt.',
+            'Freud bemerkte, dass in manchen Träumen fremde Leute dort '
+            'stehen, wo eine vertraute Person gemeint ist.',
         'spiritual':
-            'Engel in Verkleidung (vgl. Hebräer 13,2). Achte auf Botschaft.',
-        'shamanic': 'Andere-Welt-Bote. Höre genau, was gesagt wird.',
+            'Im Hebräerbrief steht, dass mancher ohne es zu wissen einen '
+            'Engel beherbergt hat.',
         'germanic':
-            'Wandernder Odin. Der Fremde könnte der Gott sein — immer höflich sein.'
+            'Odin zieht als einäugiger Wanderer durch das Land und klopft an '
+            'fremde Türen.',
       },
       'sort_order': 205,
     },
@@ -1519,18 +1658,17 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'partnerin',
         'freund-liebe',
         'freundin-liebe',
-        'lover'
+        'lover',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Anima/Animus — das innere Gegengeschlecht. Liebesakt im Traum = Integration der anderen Seite.',
-        'freudian':
-            'Libido-Objekt, oft Verschiebung (früher Partner = Eltern-Imago).',
-        'spiritual':
-            'Heilige Hochzeit (Hieros Gamos), Verbindung der inneren Polaritäten.',
-        'shamanic':
-            'Geist-Gemahl-Motiv — seelische Verbindung jenseits der Alltags-Beziehung.',
-        'germanic': 'Freyr/Freya-Prinzip: Liebe als kosmische Kraft.'
+            'Für Jung trägt jeder Mensch ein inneres Bild vom anderen '
+            'Geschlecht in sich. Im Traum bekommt es ein Gesicht.',
+        'freudian': 'Freud fragte, an wen aus früheren Jahren die Person erinnert.',
+        'spiritual': 'Solche Träume sprechen von Nähe, die da ist oder fehlt.',
+        'germanic':
+            'Freya suchte ihren verschwundenen Mann in vielen Ländern und '
+            'weinte goldene Tränen.',
       },
       'sort_order': 206,
     },
@@ -1545,19 +1683,15 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'ex-freund',
         'ex-freundin',
         'alte-liebe',
-        'verflossene'
+        'verflossene',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Nicht-integriertes Material der Beziehung. Was blieb unverarbeitet? Welcher Anima/Animus-Aspekt bleibt offen?',
-        'freudian':
-            'Unabgeschlossene Trauer. Wunsch nach Wiedergutmachung oder Rache.',
+            'Vielleicht geht es weniger um die Person als um das, was du mit '
+            'ihr gelebt hast.',
         'spiritual':
-            'Seelenvertrag möglicherweise noch nicht abgeschlossen — Vergebungsarbeit im Traum.',
-        'shamanic':
-            'Energetische Verbindung noch aktiv (Cords). Traum = Gelegenheit zur Auflösung.',
-        'germanic':
-            'Eidbruch-Motiv: Wo wurde eine Treue gebrochen oder nicht gelebt?'
+            'Das heißt nicht, dass ihr wieder zusammenkommen sollt. Oft '
+            'verabschiedet sich der Traum nur noch einmal.',
       },
       'sort_order': 207,
     },
@@ -1572,16 +1706,17 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'kumpel',
         'kamerad',
         'buddy',
-        'freunde'
+        'freunde',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Spiegel positiver Selbst-Anteile. Freund im Traum = eigene gesunde Identifikation.',
-        'freudian': 'Geschwister-Ersatz, narzisstische Selbst-Spiegelung.',
-        'spiritual':
-            'Seelen-Verwandter. Traum-Begegnung = Bestätigung der Verbindung.',
-        'shamanic': 'Weggefährte, mit dem du schon viele Leben teiltest.',
-        'germanic': 'Blutsbruderschaft. Traum-Freund = Eid-Verbindung.'
+        'jungian': 'Was du an ihm schätzt, hast du oft auch in dir.',
+        'freudian':
+            'In Freuds eigenen Träumen treten seine Freunde oft für jemand '
+            'anderen auf.',
+        'spiritual': 'Vielleicht wartet jemand darauf, dass du dich meldest.',
+        'germanic':
+            'Das alte Lied der Edda sagt: Geh oft zum Freund, denn auf dem '
+            'Weg, den keiner geht, wächst Gestrüpp.',
       },
       'sort_order': 208,
     },
@@ -1597,17 +1732,15 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'weiser',
         'weise',
         'guru',
-        'mentor'
+        'mentor',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Der Weise Alte — Archetyp innerer Führung. Botschaft im Traum ist direkt vom Selbst.',
-        'freudian': 'Idealisierter Vater-Ersatz, Autorität ohne Bedrohung.',
-        'spiritual':
-            'Seelen-Guide, Aufgestiegener Meister. Höre gut zu, was gelehrt wird.',
-        'shamanic':
-            'Geist-Lehrer aus der oberen Welt. Kann als Mensch, Tier oder Wesen erscheinen.',
-        'germanic': 'Mimir, Hüter der Weisheits-Quelle. Oder Runen-Meister.'
+            'Jung nannte diese Gestalt den alten Weisen. Sie sagt oft etwas, '
+            'das du tief in dir schon weißt.',
+        'freudian': 'Hinter einem Lehrer sah Freud häufig den eigenen Vater.',
+        'spiritual': 'Frag dich, welchen Rat du gern bekommen würdest.',
+        'germanic': 'Odin holte sich Rat bei Mimir und gab dafür ein Auge.',
       },
       'sort_order': 209,
     },
@@ -1621,17 +1754,19 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'doppelgaenger',
         'alter-ego',
         'ich-selbst',
-        'mein-doppel'
+        'mein-doppel',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Begegnung mit dem Selbst oder dem Schatten. Entscheidende Individuations-Phase.',
-        'freudian': 'Spaltung des Ich — abgelehnte Seite kehrt zurück.',
+            'Du begegnest dir selbst. Vielleicht tut die andere Person '
+            'etwas, das du dir nicht erlaubst.',
+        'freudian': 'Für Freud kehrt darin zurück, was man von sich abgespalten hat.',
         'spiritual':
-            'Höheres oder niederes Selbst. Traum zeigt Richtungs-Entscheidung.',
-        'shamanic': 'Seelen-Doppel, das zurück-gerufen werden will.',
+            'Es kann um eine Entscheidung gehen, bei der du beide Wege in '
+            'dir hast.',
         'germanic':
-            'Fylgja — persönlicher Schicksalsgeist. Zu sehen = Kraft-Zeichen.'
+            'Im Norden hatte jeder Mensch eine Folgegeistin, die Fylgja. Man '
+            'sah sie im Traum, oft als Tier.',
       },
       'sort_order': 210,
     },
@@ -1645,19 +1780,19 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'schattengestalt',
         'dunkle-figur',
         'schwarze-gestalt',
-        'silhouette'
+        'silhouette',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Klassischer Schatten — verdrängte Seite der Psyche. Nicht bekämpfen, sondern ins Gespräch kommen.',
-        'freudian':
-            'Das Es in personifizierter Form. Aggressive/sexuelle Impulse.',
+            'Jung nannte die ungeliebte Seite eines Menschen seinen '
+            'Schatten. Er rät, sie kennenzulernen, statt vor ihr wegzulaufen.',
+        'freudian': 'Freud sah darin eigene Wünsche, die man nicht haben will.',
         'spiritual':
-            'Dunkle Nacht der Seele. Begegnung als Initiation in tiefere Selbsterkenntnis.',
-        'shamanic':
-            'Seelen-Anteil, der ausgelagert wurde (z.B. durch Trauma). Zurück-Integration durch Soul Retrieval.',
+            'Viele Menschen sehen dunkle Gestalten kurz vor dem Einschlafen '
+            'oder beim Aufwachen. Das ist häufig und ungefährlich.',
         'germanic':
-            'Unhold — kann in Lichtgestalt verwandelt werden durch Namen-Nennen.'
+            'Im deutschen Volksglauben setzt sich nachts der Alb auf die '
+            'Brust. Davon kommt das Wort Albtraum.',
       },
       'sort_order': 211,
     },
@@ -1671,19 +1806,23 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'schweben',
         'abheben',
         'flug',
-        'flugtraum'
+        'flugtraum',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Transzendenz-Motiv — der Geist erhebt sich über Alltagsbeschränkungen. Häufig in Individuations-Phasen.',
+        'jungian': 'Wer fliegt, löst sich für einen Moment von allem Schweren.',
         'freudian':
-            'Sexuelle Erregung symbolisch. Aber auch kindliche Größen-Fantasie (Omnipotenz).',
+            'Freud erinnerte an das Kind, das von Erwachsenen durch das '
+            'Zimmer getragen wird. Jeder Mensch meint damit aber etwas '
+            'anderes.',
         'spiritual':
-            'Astralreise oder Seelenaufstieg. Aktive Fähigkeit, ins höhere Bewusstsein zu gehen.',
+            'Viele nutzen Flugträume, um zu merken, dass sie träumen. Das '
+            'nennt man luzides Träumen.',
         'shamanic':
-            'Klassischer Schamanenflug — Reise in die obere Welt. Bewusstes Fliegen = spirituelle Reife.',
+            'Schamanen der Tungusen und anderer Völker Sibiriens berichten '
+            'von Reisen durch die Luft in eine obere Welt.',
         'germanic':
-            'Odin-Flug in Rabenform. Oder: Walküren-Motiv. Zeichen spiritueller Berufung.'
+            'Freya besitzt ein Kleid aus Falkenfedern. Wer es trägt, kann '
+            'fliegen.',
       },
       'sort_order': 300,
     },
@@ -1697,19 +1836,18 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'fallen-lassen',
         'sturz',
         'runterfallen',
-        'abstürzen'
+        'abstürzen',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Kontrollverlust in einem Lebensbereich. Auch: Rückkehr ins Unbewusste (sinken).',
+            'Im Fallen verlierst du den Halt. Vielleicht war etwas zu hoch '
+            'angesetzt.',
         'freudian':
-            'Moralischer Sturz, sexueller Fall, Versuchung. Auch hypnagoge Zuckung beim Einschlafen.',
+            'Freud hielt diese Träume für Angstträume und dachte bei Frauen '
+            'an die Versuchung.',
         'spiritual':
-            'Ego-Tod, Loslassen — der Fall kann in Flug übergehen wenn Vertrauen kommt.',
-        'shamanic':
-            'Abstieg in die untere Welt beginnt oft mit Fall-Gefühl. Krafttier holen.',
-        'germanic':
-            'Hel\'s Reich ist "unten". Fall kann Ahnen-Kontakt ankündigen.'
+            'Kurz nach dem Einschlafen zucken oft die Muskeln. Auch daraus '
+            'entsteht ein Fallen im Traum.',
       },
       'sort_order': 301,
     },
@@ -1724,19 +1862,19 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'jagd',
         'jemand-jagt',
         'fliehen',
-        'hinterher'
+        'hinterher',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Schatten holt dich ein. Das, wovor du fliehst, ist der verdrängte Anteil — stell dich, frage ihn was er will.',
+            'Was dich jagt, gehört oft zu dir. Jung rät, stehen zu bleiben '
+            'und zu fragen, was es will.',
         'freudian':
-            'Verfolgungs-Ich: Über-Ich oder verdrängter Trieb jagt das Ich. Konflikt ans Licht holen.',
-        'spiritual':
-            'Lebensbereich, dem du ausweichst. Umkehren, um zu heilen.',
-        'shamanic':
-            'Der Schatten-Teil will zurück. Nicht fliehen, sondern umdrehen und fragen.',
+            'Auch Freud sah im Verfolger einen eigenen Trieb, vor dem man '
+            'Angst hat.',
+        'spiritual': 'Vielleicht schiebst du gerade etwas vor dir her.',
         'germanic':
-            'Wilde Jagd-Motiv. Odin sucht dich — finde heraus, was er bringt.'
+            'Die Wilde Jagd zieht in den Raunächten über das Land. Wer ihr '
+            'begegnet, soll sich flach auf den Boden legen.',
       },
       'sort_order': 302,
     },
@@ -1745,16 +1883,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Nacktheit in Öffentlichkeit',
       'category': 'aktion',
       'emoji': '🙈',
-      'keywords': <String>['nackt', 'entblößt', 'scham', 'bloß', 'unbekleidet'],
+      'keywords': <String>[
+        'nackt',
+        'entblößt',
+        'scham',
+        'bloß',
+        'unbekleidet',
+      ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Authentizitäts-Thema. Die Persona fehlt — wie viel Echtheit wagst du in der Öffentlichkeit?',
+            'Ohne Kleidung fehlt der Schutz vor den Blicken der anderen. Es '
+            'geht darum, wie viel du von dir zeigst.',
         'freudian':
-            'Exhibitionistischer Wunsch oder Scham-Konflikt. Gesehen-werden-wollen und -nicht-wollen.',
+            'Freud fiel auf, dass die anderen im Traum meist gar nicht '
+            'hinschauen. Er sah darin eine Erinnerung an die Kindheit ohne '
+            'Scham.',
         'spiritual':
-            'Verletzlichkeit als Tor zur Freiheit. "Und sie schämten sich nicht." (Gen 2,25)',
-        'shamanic': 'Häutung. Alte Identität löst sich, bevor die neue kommt.',
-        'germanic': 'Schwertloses Stehen — innere Stärke statt äußerer Rüstung.'
+            'Der Traum kann auch heißen, dass du dich nicht mehr verstellen '
+            'magst.',
       },
       'sort_order': 303,
     },
@@ -1769,18 +1915,21 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'zähne-verlieren',
         'zahnausfall',
         'zahnverlust',
-        'zaehne'
+        'zaehne',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Verlust an Durchsetzungskraft, Übergang zu einer neuen Lebensphase (wie beim Kinder-Zahnwechsel).',
+            'Als Kind verliert man Zähne, wenn man größer wird. Der Traum '
+            'kann einen solchen Übergang zeigen.',
         'freudian':
-            'Kastrations-Angst, Potenz-Verlust. Auch: aggressive Impulse, die man nicht mehr äußern kann.',
+            'Freud brachte ihn mit Sexualität und mit Angst vor Verlust in '
+            'Verbindung.',
         'spiritual':
-            'Loslassen alter Identitäten. Schmerz des Übergangs zu etwas Reiferem.',
-        'shamanic':
-            'Kraft-Verlust an einer Stelle. Wo gibst du Energie weg, die du brauchst?',
-        'germanic': 'Eidbruch-Omen (Zähne = Beißen = Wort halten).'
+            'Manche Menschen pressen nachts die Zähne zusammen. Dann träumt '
+            'der Körper mit.',
+        'germanic':
+            'Im Volksglauben vieler Länder kündigte ein ausfallender Zahn '
+            'einen Todesfall an. Das hat sich nie bestätigt.',
       },
       'sort_order': 304,
     },
@@ -1794,18 +1943,11 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'bremsen-versagen',
         'auto-fährt-alleine',
         'keine-bremse',
-        'lenkrad'
+        'lenkrad',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Du führst dein Leben nicht mehr — wer/was lenkt dich gerade?',
-        'freudian':
-            'Ich verliert Kontrolle über Es. Triebkraft oder Affekt überfährt das Steuer.',
-        'spiritual':
-            'Einladung, aufzuwachen und die Zügel wieder zu ergreifen.',
-        'shamanic': 'Verlorener Seelen-Anteil steuert. Zurückhol-Arbeit nötig.',
-        'germanic':
-            'Schicksal-Strömung ist stärker als dein Wille gerade. Wyrd annehmen.'
+        'jungian': 'Die Frage ist, wer gerade am Steuer deines Lebens sitzt.',
+        'spiritual': 'Vielleicht läuft etwas zu schnell. Dann hilft eine Pause.',
       },
       'sort_order': 305,
     },
@@ -1820,17 +1962,17 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'test',
         'examen',
         'klausur',
-        'abschlussprüfung'
+        'abschlussprüfung',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Reife-Prüfung, Initiations-Schwelle. Nicht-Vorbereitet-Sein = Angst, einer neuen Rolle nicht zu genügen.',
+        'jungian': 'Der Traum fragt, ob du dich einer Aufgabe gewachsen fühlst.',
         'freudian':
-            'Über-Ich prüft Ich. Schulmeister-Angst, Elternurteil projiziert.',
-        'spiritual':
-            'Seelen-Prüfung im aktuellen Lebens-Thema. Vertrauen in eigene Bereitschaft.',
-        'shamanic': 'Initiations-Test vom Geist. Du wirst auf dem Weg geprüft.',
-        'germanic': 'Heldensage: Aufgabe, die den Charakter formt.'
+            'Freud bemerkte, dass man fast immer von Prüfungen träumt, die '
+            'man längst bestanden hat. Er las darin einen Trost.',
+        'spiritual': 'Solche Träume kommen oft vor einem wichtigen Tag.',
+        'germanic':
+            'Odin prüft sich im Rätselstreit mit dem Riesen Wafthrudnir. Wer '
+            'verliert, verliert seinen Kopf.',
       },
       'sort_order': 306,
     },
@@ -1845,18 +1987,16 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'verspätung',
         'rennen',
         'verpassen',
-        'zug-weg'
+        'zug-weg',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Gefühl, im Leben etwas zu verpassen. Konflikt zwischen innerem Tempo und äußerer Zeit.',
+            'Dein eigenes Tempo passt vielleicht nicht zu dem, was andere '
+            'erwarten.',
         'freudian':
-            'Wiederholungszwang, Neurotisches Hindernis. Widerstand gegen ein Ziel, das man zu wollen glaubt.',
-        'spiritual':
-            'Einladung, eigenes Timing zu ehren. "Es gibt kein zu spät im Leben der Seele."',
-        'shamanic':
-            'Fehl-Ausrichtung mit dem natürlichen Rhythmus. Medizin: Stille, Lauschen.',
-        'germanic': 'Vergangene Gelegenheit vom Wyrd — neue wird kommen.'
+            'Freud nannte Träume vom verpassten Zug Trostträume. Abreisen '
+            'steht für ihn für den Tod, und du bist eben nicht abgereist.',
+        'spiritual': 'Frag dich, ob die Eile von dir kommt oder von anderen.',
       },
       'sort_order': 307,
     },
@@ -1870,18 +2010,16 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'schwangerschaft',
         'bauch-rund',
         'ungeboren',
-        'baby-bauch'
+        'baby-bauch',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Etwas Neues wächst in dir — ein Projekt, ein Bewusstseinszustand, eine Lebensphase.',
-        'freudian':
-            'Kreativer Produktions-Wunsch. Auch: tatsächlicher/abgewehrter Kinderwunsch.',
+            'Etwas wächst in dir heran. Das kann ein Plan sein oder eine '
+            'neue Seite.',
+        'freudian': 'Freud dachte an einen Kinderwunsch oder an die Angst davor.',
         'spiritual':
-            'Seelen-Aufgabe reift heran. Ehrung der inneren Schwangerschaft.',
-        'shamanic':
-            'Große Medizin kommt. Heiligen Raum bewahren für das, was geboren werden will.',
-        'germanic': 'Freyas Fruchtbarkeits-Segen. Projekt-Geburt bevorstehend.'
+            'Auch Männer und ältere Menschen träumen davon. Fast immer geht '
+            'es um etwas Neues.',
       },
       'sort_order': 308,
     },
@@ -1895,18 +2033,18 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'verlaufen',
         'weg-nicht-finden',
         'orientierungslos',
-        'labyrinth-irren'
+        'labyrinth-irren',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Orientierungsverlust in einer Lebens-Phase. Die alte Karte passt nicht mehr.',
-        'freudian': 'Regressionsimpuls, Rückkehr in vor-ödipale Unklarheit.',
+            'Der alte Weg passt nicht mehr, und der neue ist noch nicht zu '
+            'sehen.',
         'spiritual':
-            'Einladung, äußere Wegweiser loszulassen und innerer Führung zu folgen.',
-        'shamanic':
-            'Der Weg endet, damit ein tieferer beginnen kann. Dem Verlorensein trauen.',
+            'Bleib im Traum ruhig stehen und schau dich um. Das hilft auch '
+            'am Tag.',
         'germanic':
-            'Wald der Entscheidung — bevor der Held seinen Platz findet.'
+            'Im Märchen beginnt vieles damit, dass sich jemand im Wald '
+            'verirrt.',
       },
       'sort_order': 309,
     },
@@ -1920,19 +2058,21 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'wohnung',
         'heim',
         'zuhause',
-        'eigenes-haus'
+        'eigenes-haus',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Psyche als Bau. Verschiedene Räume = verschiedene Bewusstseinsbereiche. Keller = Unbewusstes, Dach = Geist.',
+            'Jung träumte selbst von einem Haus mit immer älteren '
+            'Stockwerken. Er sah darin ein Bild der Seele.',
         'freudian':
-            'Körper oder mütterlicher Leib. Zimmer = Aspekte der eigenen Intimität.',
+            'Für Freud steht das Haus für den Körper und das Zimmer oft für '
+            'eine Frau.',
         'spiritual':
-            'Seele als Wohnort Gottes. Zustand des Hauses = Zustand des inneren Heiligtums.',
-        'shamanic':
-            'Innerer Kraftort. Bau dein Traum-Haus bewusst aus — es wird dein spiritueller Stützpunkt.',
+            'Wie es im Haus aussieht, sagt oft etwas darüber, wie es dir '
+            'geht.',
         'germanic':
-            'Haus-Geister (Kobolde, Wichtel). Wie behandelst du deinen inneren Raum?'
+            'In vielen Häusern wohnte nach altem Glauben ein Kobold oder '
+            'Hausgeist. Man stellte ihm ein Schälchen Milch hin.',
       },
       'sort_order': 310,
     },
@@ -1947,18 +2087,15 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'eingang',
         'tuer',
         'türschwelle',
-        'schwelle'
+        'schwelle',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Übergang zwischen Bewusstseins-Ebenen. Verschlossen = nicht bereit, offen = Einladung.',
-        'freudian':
-            'Vagina-Symbol oder Geburts-Motiv. Eintritt in das Unbewusste.',
-        'spiritual':
-            'Tor zur nächsten Lebens-Phase. "Ich stehe vor der Tür und klopfe an." (Offb 3,20)',
-        'shamanic':
-            'Schwelle zwischen Welten. Respektvoll bitten, bevor du eintrittst.',
-        'germanic': 'Hel-Tor, Thing-Tor. Schwellen-Übergänge sind heilig.'
+        'jungian': 'Eine offene Tür lädt ein, eine verschlossene bittet um Geduld.',
+        'freudian': 'Freud hielt verschlossene Türen für ein sexuelles Bild.',
+        'spiritual': 'Eine Tür steht für einen Übergang. Du entscheidest, ob du gehst.',
+        'germanic':
+            'Das alte Lied der Edda rät, vor jedem Eintritt die Türen genau '
+            'anzuschauen, weil man nie weiß, wer drinnen sitzt.',
       },
       'sort_order': 311,
     },
@@ -1973,19 +2110,780 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'stiege',
         'stufe',
         'aufstieg-treppe',
-        'abstieg-treppe'
+        'abstieg-treppe',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian': 'Hinauf geht es zu neuen Einsichten, hinab zu alten Erinnerungen.',
+        'freudian':
+            'Freud las das Treppensteigen fast immer als sexuelles Bild, '
+            'wegen des Rhythmus.',
+        'spiritual':
+            'Jakob sah im Traum eine Leiter bis in den Himmel, auf der Engel '
+            'auf und ab gingen.',
+        'shamanic':
+            'Schamanen der Altaier steigen im Ritual auf eine Birke mit '
+            'eingeschnittenen Stufen.',
+        'germanic':
+            'Am Stamm des Weltenbaums läuft das Eichhörnchen Ratatöskr auf '
+            'und ab.',
+      },
+      'sort_order': 312,
+    },
+    {
+      'symbol_key': 'tod',
+      'symbol_name': 'Tod',
+      'category': 'aktion',
+      'emoji': '💀',
+      'keywords': <String>[
+        'tod',
+        'sterben',
+        'tot',
+        'beerdigung',
+        'sarg',
+        'begräbnis',
       ],
       'meanings': <String, dynamic>{
         'jungian':
-            'Schrittweise Bewusstseins-Erweiterung (hinauf) oder Integration (hinunter).',
+            'Der Tod im Traum meint selten einen wirklichen Tod. Meist endet '
+            'etwas, damit etwas anderes beginnen kann.',
         'freudian':
-            'Geschlechtsakt-Rhythmus (Auf-Ab). Auch: Hierarchie-Konflikt.',
-        'spiritual':
-            'Jakobsleiter — Verbindung Erde-Himmel. Der Weg hat Stufen.',
-        'shamanic': 'Weltenbaum-Stufen. Jede Etage = eine Bewusstseins-Ebene.',
-        'germanic': 'Yggdrasil-Ebenen. Neun Welten, stufenweise erreichbar.'
+            'Freud fiel auf, dass Kinder unter Totsein nur Fortsein '
+            'verstehen. Daraus erklärte er manche Träume vom Tod naher '
+            'Menschen.',
+        'spiritual': 'Solche Träume erschrecken, aber sie sagen nichts voraus.',
+        'germanic':
+            'Im Norden zogen die Toten zu Hel, zu Ran ins Meer, zu Freya '
+            'oder nach Walhall.',
       },
-      'sort_order': 312,
+      'sort_order': 400,
+    },
+    {
+      'symbol_key': 'blut',
+      'symbol_name': 'Blut',
+      'category': 'objekt',
+      'emoji': '🫀',
+      'keywords': <String>[
+        'blut',
+        'bluten',
+        'blutung',
+        'blutig',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Blut ist Lebenskraft. Wer im Traum blutet, gibt vielleicht '
+            'mehr, als ihm guttut.',
+        'spiritual':
+            'Es kann auch für Familie stehen, denn wir sprechen von '
+            'Blutsverwandten.',
+        'germanic':
+            'Siegfried badet im Blut des Drachen und wird unverwundbar, bis '
+            'auf eine Stelle an der Schulter.',
+      },
+      'sort_order': 401,
+    },
+    {
+      'symbol_key': 'geld',
+      'symbol_name': 'Geld',
+      'category': 'objekt',
+      'emoji': '💰',
+      'keywords': <String>[
+        'geld',
+        'münze',
+        'münzen',
+        'geldbeutel',
+        'reichtum',
+        'lottogewinn',
+        'schulden',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Geld steht für Wert. Vielleicht geht es darum, was du dir '
+            'selbst wert bist.',
+        'freudian': 'Freud verband Geld später mit Festhalten und Hergeben.',
+        'spiritual':
+            'Wer Geld findet, entdeckt vielleicht etwas Wertvolles an sich. '
+            'Wer es verliert, hat oft Sorge um Sicherheit.',
+        'germanic':
+            'Die erste Rune heißt Fehu. Das bedeutet Vieh und zugleich '
+            'Besitz.',
+      },
+      'sort_order': 402,
+    },
+    {
+      'symbol_key': 'mond',
+      'symbol_name': 'Mond',
+      'category': 'element',
+      'emoji': '🌙',
+      'keywords': <String>[
+        'mond',
+        'vollmond',
+        'neumond',
+        'mondlicht',
+        'halbmond',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Der Mond leuchtet in der Nacht und verändert sich ständig. Er '
+            'steht für Gefühle, die kommen und gehen.',
+        'freudian':
+            'In einem von Freud erzählten Traum spiegelt sich der Mond im '
+            'Wasser. Er deutete ihn mit einem französischen Wortspiel.',
+        'spiritual': 'Viele verbinden ihn mit Intuition und mit dem Weiblichen.',
+        'shamanic':
+            'Im Inuit-Mythos jagt der Mond seine Schwester, die Sonne, über '
+            'den Himmel.',
+        'germanic':
+            'Im Deutschen und Nordischen ist der Mond ein Mann. Er heißt '
+            'Mani und flieht vor einem Wolf.',
+      },
+      'sort_order': 403,
+    },
+    {
+      'symbol_key': 'sonne',
+      'symbol_name': 'Sonne',
+      'category': 'element',
+      'emoji': '☀',
+      'keywords': <String>[
+        'sonne',
+        'sonnenaufgang',
+        'sonnenuntergang',
+        'sonnenschein',
+        'sonnenlicht',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Die Sonne steht für Bewusstsein. Im Licht siehst du, was vorher '
+            'dunkel war.',
+        'spiritual': 'Sie steht für Wärme und Zuversicht.',
+        'shamanic':
+            'Bei vielen Völkern der Prärie ist der Sonnentanz das wichtigste '
+            'Fest des Jahres.',
+        'germanic':
+            'Die Sonne heißt Sol und ist eine Frau. Zwei Pferde ziehen ihren '
+            'Wagen.',
+      },
+      'sort_order': 404,
+    },
+    {
+      'symbol_key': 'bruecke',
+      'symbol_name': 'Brücke',
+      'category': 'ort',
+      'emoji': '🔗',
+      'keywords': <String>[
+        'brücke',
+        'brücken',
+        'steg',
+        'hängebrücke',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Eine Brücke verbindet zwei Seiten. Vielleicht bringst du gerade '
+            'etwas zusammen.',
+        'freudian':
+            'Freud zählte Landschaften mit Brücken zu den Bildern des '
+            'Körpers.',
+        'spiritual':
+            'Sie steht für einen Übergang, bei dem du noch beide Ufer sehen '
+            'kannst.',
+        'germanic':
+            'Der Regenbogen Bifröst ist die Brücke zwischen der Welt der '
+            'Menschen und der Götter.',
+      },
+      'sort_order': 405,
+    },
+    {
+      'symbol_key': 'zug',
+      'symbol_name': 'Zug',
+      'category': 'objekt',
+      'emoji': '🧭',
+      'keywords': <String>[
+        'zug',
+        'züge',
+        'eisenbahn',
+        'bahnhof',
+        'bahnsteig',
+        'lokomotive',
+        'straßenbahn',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Ein Zug fährt auf festen Schienen, mit vielen anderen. Du '
+            'bestimmst das Ziel, aber nicht den Weg.',
+        'freudian':
+            'Für Freud ist das Abreisen eines der sichersten Bilder für den '
+            'Tod. Den Zug zu verpassen ist dann ein Trost.',
+        'spiritual': 'Frag dich, ob du in deinem Zug sitzt oder in dem der anderen.',
+      },
+      'sort_order': 406,
+    },
+    {
+      'symbol_key': 'flugzeug',
+      'symbol_name': 'Flugzeug',
+      'category': 'objekt',
+      'emoji': '🚀',
+      'keywords': <String>[
+        'flugzeug',
+        'flughafen',
+        'pilot',
+        'flugzeugabsturz',
+        'hubschrauber',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Du kommst schnell voran und hast doch keinen Boden unter den '
+            'Füßen.',
+        'freudian':
+            'Zu Freuds Zeit war es das Luftschiff. Er nannte es ein ganz '
+            'neues Traumsymbol für das Männliche.',
+        'spiritual':
+            'Ein Start zeigt oft Vorfreude, ein Absturz die Sorge, dass ein '
+            'großer Plan scheitert.',
+      },
+      'sort_order': 407,
+    },
+    {
+      'symbol_key': 'schluessel',
+      'symbol_name': 'Schlüssel',
+      'category': 'objekt',
+      'emoji': '🗝️',
+      'keywords': <String>[
+        'schlüssel',
+        'schlüsselbund',
+        'schloss aufschließen',
+        'aufschließen',
+        'verschlossen',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Ein Schlüssel heißt, dass es eine Lösung gibt. Vielleicht '
+            'hältst du sie schon in der Hand.',
+        'freudian':
+            'Schlüssel und Schloss waren für Freud ein Bild für Mann und '
+            'Frau.',
+        'spiritual':
+            'Wer einen Schlüssel verliert, sucht oft den Zugang zu sich '
+            'selbst.',
+        'germanic':
+            'Im Norden trug die Hausherrin die Schlüssel am Gürtel. In '
+            'Frauengräbern der Wikingerzeit fand man sie oft.',
+      },
+      'sort_order': 408,
+    },
+    {
+      'symbol_key': 'hochzeit',
+      'symbol_name': 'Hochzeit',
+      'category': 'aktion',
+      'emoji': '💍',
+      'keywords': <String>[
+        'hochzeit',
+        'heirat',
+        'heiraten',
+        'trauung',
+        'braut',
+        'bräutigam',
+        'brautkleid',
+        'ehering',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Zwei Seiten kommen zusammen. Jung sah darin auch eine '
+            'Verbindung in dir selbst.',
+        'freudian':
+            'Freud erzählt solche Träume als Wunsch, manchmal auch als Angst '
+            'vor der Bindung.',
+        'spiritual':
+            'Es kann um ein Versprechen gehen, auch um eines, das du dir '
+            'selbst gibst.',
+        'germanic':
+            'Um seinen Hammer zurückzuholen, zog Thor ein Brautkleid an und '
+            'ließ sich als Freya verheiraten.',
+      },
+      'sort_order': 409,
+    },
+    {
+      'symbol_key': 'baer',
+      'symbol_name': 'Bär',
+      'category': 'tier',
+      'emoji': '🐻',
+      'keywords': <String>[
+        'bär',
+        'bären',
+        'braunbär',
+        'eisbär',
+        'bärin',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Der Bär ist stark und zieht sich doch monatelang zurück. '
+            'Vielleicht brauchst du beides.',
+        'spiritual': 'Er steht für Kraft, Ruhe und Schutz.',
+        'shamanic':
+            'Die Ainu in Japan und die Chanten in Sibirien feierten für ihn '
+            'große Feste. Sie sahen in ihm einen Gast aus der Welt der '
+            'Götter.',
+        'germanic':
+            'Berserker heißt wahrscheinlich Bärenhemd. So nannte man '
+            'Krieger, die wie im Rausch kämpften.',
+      },
+      'sort_order': 410,
+    },
+    {
+      'symbol_key': 'maus',
+      'symbol_name': 'Maus',
+      'category': 'tier',
+      'emoji': '🐾',
+      'keywords': <String>[
+        'maus',
+        'mäuse',
+        'ratte',
+        'ratten',
+        'mäuschen',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Eine kleine Sorge kann überall hinkommen. Schau hin, bevor es '
+            'viele werden.',
+        'spiritual': 'Mäuse stehen für das Kleine, das man leicht übersieht.',
+        'germanic':
+            'In deutschen Sagen schlüpft die Seele eines Schlafenden als '
+            'Maus aus dem Mund.',
+      },
+      'sort_order': 411,
+    },
+    {
+      'symbol_key': 'toilette',
+      'symbol_name': 'Toilette',
+      'category': 'ort',
+      'emoji': '🔒',
+      'keywords': <String>[
+        'toilette',
+        'klo',
+        'wc',
+        'abort',
+        'badezimmer',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Auch die Seele muss etwas loswerden. Fehlt die Tür, fehlt dir '
+            'vielleicht ein geschützter Raum.',
+        'freudian':
+            'Freud hielt diese Träume meist für einen Weckreiz. Der Körper '
+            'meldet sich, und der Traum will weiterschlafen.',
+        'spiritual': 'Oft musst du nur wirklich auf die Toilette.',
+      },
+      'sort_order': 412,
+    },
+    {
+      'symbol_key': 'schule',
+      'symbol_name': 'Schule',
+      'category': 'ort',
+      'emoji': '🎓',
+      'keywords': <String>[
+        'schulhof',
+        'klassenzimmer',
+        'schulzeit',
+        'unterricht',
+        'in der schule',
+        'zur schule',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Du lernst noch etwas. Vielleicht meldet sich auch eine alte '
+            'Regel, an die du dich noch hältst.',
+        'freudian':
+            'Freud verband Schulträume mit der Angst vor Strafe, die man als '
+            'Kind hatte.',
+        'spiritual': 'Oft kommt der Traum, wenn man bewertet wird.',
+      },
+      'sort_order': 413,
+    },
+    {
+      'symbol_key': 'telefon',
+      'symbol_name': 'Telefon',
+      'category': 'objekt',
+      'emoji': '💬',
+      'keywords': <String>[
+        'telefon',
+        'handy',
+        'smartphone',
+        'anruf',
+        'telefonieren',
+        'angerufen',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Jemand will dich erreichen, oder du ihn. Es kann auch ein Teil '
+            'von dir selbst sein.',
+        'spiritual':
+            'Geht das Telefon nicht, fehlt vielleicht gerade das richtige '
+            'Wort.',
+      },
+      'sort_order': 414,
+    },
+    {
+      'symbol_key': 'spiegel',
+      'symbol_name': 'Spiegel',
+      'category': 'objekt',
+      'emoji': '🪞',
+      'keywords': <String>[
+        'spiegel',
+        'spiegelbild',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Im Spiegel siehst du dich, wie du dir selbst vorkommst. Das '
+            'Bild im Traum ist oft strenger als die Wirklichkeit.',
+        'spiritual':
+            'Viele nutzen Spiegel als Zeichen, dass sie träumen, denn im '
+            'Traum stimmt das Spiegelbild oft nicht.',
+        'shamanic':
+            'Bei den Mongolen und Mandschu trugen Schamanen runde '
+            'Metallspiegel auf dem Gewand, um böse Kräfte abzuwehren.',
+        'germanic':
+            'Nach einem Todesfall verhängte man in vielen Häusern die '
+            'Spiegel.',
+      },
+      'sort_order': 415,
+    },
+    {
+      'symbol_key': 'krieg',
+      'symbol_name': 'Krieg',
+      'category': 'aktion',
+      'emoji': '⚔️',
+      'keywords': <String>[
+        'krieg',
+        'schlacht',
+        'bomben',
+        'soldaten',
+        'schießerei',
+        'bombe',
+        'soldat',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian': 'Zwei Seiten in dir kämpfen. Oft hilft es schon, beide anzuhören.',
+        'spiritual':
+            'Auch Nachrichten und Filme wandern in Träume. Wer selbst Krieg '
+            'erlebt hat, träumt oft noch lange davon. Dann kann eine '
+            'Beratung guttun.',
+        'germanic':
+            'Auf dem Feld von Vigrid kämpfen am Ende der Zeit Götter und '
+            'Riesen. Danach steigt eine neue, grüne Erde auf.',
+      },
+      'sort_order': 416,
+    },
+    {
+      'symbol_key': 'haare',
+      'symbol_name': 'Haare',
+      'category': 'objekt',
+      'emoji': '👑',
+      'keywords': <String>[
+        'haare',
+        'haar',
+        'haarausfall',
+        'frisur',
+        'glatze',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Haare zeigen, wie du gesehen werden willst. Ein neuer Schnitt '
+            'steht oft für einen neuen Abschnitt.',
+        'freudian': 'Das Abschneiden der Haare las Freud als Bild für Verlust.',
+        'spiritual': 'In der Bibel verliert Simson mit den Haaren seine Kraft.',
+        'shamanic':
+            'Bei vielen Völkern Nordamerikas ist langes Haar ein Zeichen der '
+            'Verbundenheit. Man schneidet es in der Trauer ab.',
+        'germanic':
+            'Loki schor der Göttin Sif das Haar. Zur Strafe musste er ihr '
+            'neues aus Gold besorgen.',
+      },
+      'sort_order': 417,
+    },
+    {
+      'symbol_key': 'kirche',
+      'symbol_name': 'Kirche',
+      'category': 'ort',
+      'emoji': '⛪',
+      'keywords': <String>[
+        'kirche',
+        'dom',
+        'kapelle',
+        'tempel',
+        'moschee',
+        'synagoge',
+        'altar',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Ein heiliger Raum kann für das stehen, was dir wirklich wichtig '
+            'ist.',
+        'freudian':
+            'In einem Traum, den Freud abdruckt, steht die Kirche für den '
+            'Körper einer Frau.',
+        'spiritual': 'Der Traum fragt, woran du glaubst und wo du Stille findest.',
+      },
+      'sort_order': 418,
+    },
+    {
+      'symbol_key': 'friedhof',
+      'symbol_name': 'Friedhof',
+      'category': 'ort',
+      'emoji': '⚱',
+      'keywords': <String>[
+        'friedhof',
+        'grab',
+        'gräber',
+        'grabstein',
+        'gruft',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Hier liegt etwas, das vorbei ist. Vielleicht möchtest du es '
+            'noch einmal besuchen.',
+        'spiritual': 'Der Traum kann Trauer zeigen, aber auch Frieden.',
+        'germanic':
+            'Auf den Gräbern der Vorfahren saßen Menschen im Norden manchmal '
+            'die ganze Nacht und hofften auf Rat.',
+      },
+      'sort_order': 419,
+    },
+    {
+      'symbol_key': 'insel',
+      'symbol_name': 'Insel',
+      'category': 'ort',
+      'emoji': '🌴',
+      'keywords': <String>[
+        'insel',
+        'inseln',
+        'eiland',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Auf einer Insel bist du für dich. Das kann Erholung sein oder '
+            'Einsamkeit.',
+        'spiritual':
+            'Viele Kulturen erzählen von glücklichen Inseln im Westen, auf '
+            'denen niemand alt wird.',
+      },
+      'sort_order': 420,
+    },
+    {
+      'symbol_key': 'keller',
+      'symbol_name': 'Keller',
+      'category': 'ort',
+      'emoji': '🕯',
+      'keywords': <String>[
+        'keller',
+        'kellertreppe',
+        'gewölbe',
+        'untergeschoss',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Im Keller liegt, was man weggeräumt hat. In Jungs berühmtem '
+            'Haustraum lagen ganz unten uralte Schädel.',
+        'spiritual':
+            'Nimm im Traum ein Licht mit. Oft ist dort weniger Schlimmes, '
+            'als man denkt.',
+      },
+      'sort_order': 421,
+    },
+    {
+      'symbol_key': 'schiff',
+      'symbol_name': 'Schiff',
+      'category': 'objekt',
+      'emoji': '⚓',
+      'keywords': <String>[
+        'schiff',
+        'boot',
+        'segelboot',
+        'kahn',
+        'dampfer',
+        'fähre',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Ein Schiff trägt dich über etwas Tiefes. Es zeigt, wie sicher '
+            'du dich dabei fühlst.',
+        'freudian':
+            'Freud erwähnt Schiffe in Wunschträumen von Polarforschern, die '
+            'auf Nachricht warteten.',
+        'spiritual': 'Es steht für eine Reise, die Zeit braucht.',
+        'germanic':
+            'In Oseberg in Norwegen fand man zwei Frauen, die man mit ihrem '
+            'Schiff begraben hatte.',
+      },
+      'sort_order': 422,
+    },
+    {
+      'symbol_key': 'garten',
+      'symbol_name': 'Garten',
+      'category': 'ort',
+      'emoji': '🌻',
+      'keywords': <String>[
+        'garten',
+        'gärten',
+        'beet',
+        'blumenbeet',
+        'gemüsegarten',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian': 'Ein Garten zeigt, was du pflegst. Auch das Unkraut gehört dazu.',
+        'spiritual':
+            'Das Wort Paradies bedeutete im alten Persischen einen umzäunten '
+            'Garten.',
+        'germanic': 'Die Göttin Idun hütet die Äpfel, die die Götter jung halten.',
+      },
+      'sort_order': 423,
+    },
+    {
+      'symbol_key': 'uhr',
+      'symbol_name': 'Uhr',
+      'category': 'objekt',
+      'emoji': '⏰',
+      'keywords': <String>[
+        'uhr',
+        'uhren',
+        'wecker',
+        'armbanduhr',
+        'standuhr',
+        'kirchturmuhr',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian': 'Die Uhr fragt, wie du mit deiner Zeit umgehst.',
+        'spiritual':
+            'In Träumen springt die Zeit oft hin und her. Schau zweimal hin, '
+            'dann merkst du vielleicht, dass du träumst.',
+      },
+      'sort_order': 424,
+    },
+    {
+      'symbol_key': 'brief',
+      'symbol_name': 'Brief',
+      'category': 'objekt',
+      'emoji': '📜',
+      'keywords': <String>[
+        'brief',
+        'briefe',
+        'postbote',
+        'briefumschlag',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian': 'Eine Nachricht ist unterwegs, vielleicht von dir an dich selbst.',
+        'freudian':
+            'Freud nennt den Brief als Beispiel dafür, wie alte Traumbücher '
+            'jedes Bild mit einer festen Bedeutung versehen. Er hielt das '
+            'für falsch.',
+        'spiritual':
+            'Ein ungeöffneter Brief zeigt oft etwas, das du lieber nicht '
+            'wissen möchtest.',
+      },
+      'sort_order': 425,
+    },
+    {
+      'symbol_key': 'maske',
+      'symbol_name': 'Maske',
+      'category': 'objekt',
+      'emoji': '🎭',
+      'keywords': <String>[
+        'maske',
+        'masken',
+        'maskiert',
+        'verkleidet',
+        'verkleidung',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Jung nannte das Gesicht, das wir anderen zeigen, Persona. Das '
+            'Wort kommt von der Maske im Theater.',
+        'spiritual':
+            'Es kann angenehm sein, eine Rolle zu spielen. Anstrengend wird '
+            'es, wenn man sie nie ablegt.',
+        'shamanic':
+            'Bei den Yupik in Alaska stellten Holzmasken die Geister der '
+            'Tiere dar, die man im Tanz einlud.',
+        'germanic':
+            'Im Alpenraum laufen im Winter die Perchten mit geschnitzten '
+            'Masken.',
+      },
+      'sort_order': 426,
+    },
+    {
+      'symbol_key': 'wald',
+      'symbol_name': 'Wald',
+      'category': 'ort',
+      'emoji': '🌲',
+      'keywords': <String>[
+        'wald',
+        'wälder',
+        'dickicht',
+        'lichtung',
+        'urwald',
+        'dschungel',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Im Wald sieht man nicht weit. Er steht für das, was in dir noch '
+            'unerforscht ist.',
+        'freudian': 'In einem Traum bei Freud steht ein dichter Wald für den Körper.',
+        'spiritual':
+            'Für viele ist er ein Ort der Erholung. Achte darauf, wie er '
+            'sich angefühlt hat.',
+        'shamanic':
+            'Die Mbuti im Kongo nennen den Wald Vater und Mutter, weil er '
+            'ihnen alles gibt.',
+        'germanic':
+            'Tacitus schreibt, dass die Germanen keine Tempel bauten, '
+            'sondern Haine für heilig hielten.',
+      },
+      'sort_order': 427,
+    },
+    {
+      'symbol_key': 'schnee',
+      'symbol_name': 'Schnee',
+      'category': 'element',
+      'emoji': '❄️',
+      'keywords': <String>[
+        'schnee',
+        'verschneit',
+        'schneesturm',
+        'gletscher',
+        'frost',
+        'schneit',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Schnee macht alles still. Vielleicht ruht etwas, vielleicht ist '
+            'ein Gefühl eingefroren.',
+        'freudian':
+            'Freud berichtet von einem Forscher, der von zwei Eidechsen im '
+            'Schnee träumte und sich später an die Vorlage erinnerte.',
+        'spiritual':
+            'Er steht für einen neuen Anfang, weil noch keine Spur zu sehen '
+            'ist.',
+        'germanic': 'Die Riesin Skadi jagt auf Skiern durch die verschneiten Berge.',
+      },
+      'sort_order': 428,
+    },
+    {
+      'symbol_key': 'aufzug',
+      'symbol_name': 'Aufzug',
+      'category': 'objekt',
+      'emoji': '⛓',
+      'keywords': <String>[
+        'aufzug',
+        'fahrstuhl',
+        'lift',
+        'rolltreppe',
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Es geht schnell hinauf oder hinab, ohne dass du etwas tust. '
+            'Bleibt er stecken, geht es vielleicht gerade nicht weiter.',
+        'spiritual':
+            'Enge und Höhe machen vielen Menschen Angst. Dann träumt die '
+            'Angst mit.',
+      },
+      'sort_order': 429,
     },
   ],
   'chakra_symptoms': [

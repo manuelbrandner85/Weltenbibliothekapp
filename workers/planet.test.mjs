@@ -6,7 +6,7 @@ import {
   decodeEntities, deWikiTitle, endangermentDe, eventTitleDe, htmlToText, mapApod, mapConservation, mapEonetEvent,
   mapIss, mapLanguoid, mapObservation, mapPlanets, mapQuake, mapTaxon, mapWikiSummary, parseApodRss, parseCoord,
   parseValuesetValue, parseVolcanoRss, photoCredit, photoSize, placeDe, polygonCenter, shorten, speciesGroup,
-  speciesUrl, splitForTranslation, thinTrack, translateEnDe, validateGlottocode, validateId, validateQuakeQuery,
+  apodDeutsch, cleanApod, speciesUrl, splitForTranslation, thinTrack, translateEnDe, validateGlottocode, validateId, validateQuakeQuery,
   validateSpeciesQuery, validateWikiTitle,
 } from './src/routes/planet.js';
 
@@ -267,6 +267,16 @@ test('APOD API answer and RSS fallback', () => {
   assert.equal(r.hdUrl, 'https://assets.science.nasa.gov/apod/2026/december/MSato.jpg');
   assert.equal(r.copyright, 'Mikiya Sato (Nippon Meteor Society)');
   assert.equal(parseApodRss('<rss></rss>'), null);
+});
+
+test('APOD text loses pronunciation hints and keeps names', async () => {
+  assert.equal(cleanApod('Near Rho Ophiuchi (oh-fee-yu-kee) stars form (in the dark). Jigsaw Challenge: Puzzle'),
+    'Near Rho Ophiuchi stars form (in the dark).');
+  assert.equal(cleanApod('Sadr [pronounced "SAH-der"] shines.'), 'Sadr shines.');
+  const llm = { AI: { run: async () => ({ response: 'Der Horsehead Nebula' }) } };
+  assert.deepEqual(await apodDeutsch('The Horsehead Nebula', llm), { text: 'Der Horsehead Nebula', translated: true });
+  const english = { AI: { run: async (m) => (m.includes('llama') ? { response: 'x'.repeat(200) } : { translated_text: 'Hallo' }) } };
+  assert.deepEqual(await apodDeutsch('Long English text. '.repeat(10), english), { text: 'Hallo', translated: true });
 });
 
 test('translation splits long text and reports failures', async () => {

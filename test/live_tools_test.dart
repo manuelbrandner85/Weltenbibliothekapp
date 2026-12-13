@@ -58,7 +58,7 @@ void main() {
   });
 
   group('wire packets', () {
-    test('a source without a safe link or known strength is dropped', () {
+    test('a source without a safe link is dropped', () {
       Map<String, Object> src(String url, String strength) => {
             'kind': 'source',
             'id': 'q1',
@@ -70,8 +70,10 @@ void main() {
           isNotNull);
       expect(
           LiveSource.fromWire(src('javascript:x', 'belegt'), 'x', 'X'), isNull);
-      expect(
-          LiveSource.fromWire(src('https://a.org', 'wahr'), 'x', 'X'), isNull);
+      // Packets of older versions carry a level; it is ignored.
+      final alt = LiveSource.fromWire(src('https://a.org', 'wahr'), 'x', 'X');
+      expect(alt, isNotNull);
+      expect(alt!.toWire()['strength'], 'offen');
     });
 
     test('a poll needs two answers and keeps at most four', () {
@@ -218,11 +220,11 @@ void main() {
     test('sources: own ones can be added, bad links are refused', () {
       final s = _room();
       expect(
-          s.addSource('Studie', 'https://example.org/s', SourceStrength.belegt),
+          s.addSource('Studie', 'https://example.org/s'),
           isNull);
-      expect(s.addSource('Kaputt', 'javascript:alert(1)', SourceStrength.offen),
+      expect(s.addSource('Kaputt', 'javascript:alert(1)'),
           isNotNull);
-      expect(s.addSource('', 'https://example.org', SourceStrength.offen),
+      expect(s.addSource('', 'https://example.org'),
           isNotNull);
       expect(s.sources, hasLength(1));
       expect(s.sources.single.byIdentity, 'ana');
@@ -231,10 +233,10 @@ void main() {
     test('each person may put at most ten sources on the board', () {
       final s = _room();
       for (var i = 0; i < maxSourcesPerPerson; i++) {
-        expect(s.addSource('Q$i', 'https://e.org/$i', SourceStrength.offen),
+        expect(s.addSource('Q$i', 'https://e.org/$i'),
             isNull);
       }
-      expect(s.addSource('zu viel', 'https://e.org/x', SourceStrength.offen),
+      expect(s.addSource('zu viel', 'https://e.org/x'),
           isNotNull);
     });
 
@@ -348,16 +350,16 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
 
-    testWidgets('the board shows sources with strength and live votes',
+    testWidgets('the board shows sources without a verdict and live votes',
         (tester) async {
       final s = _room();
-      s.addSource('Bundestag-Drucksache', 'https://dserver.bundestag.de/x.pdf',
-          SourceStrength.belegt);
+      s.addSource('Bundestag-Drucksache', 'https://dserver.bundestag.de/x.pdf');
       s.startPoll('Reicht der Beleg?', ['Ja', 'Nein']);
       s.previewVote('ben', 'ana', s.polls.single.id, 0);
       await pump(tester, LiveBoardPanel(tools: s, world: 'materie'));
       expect(find.text('Bundestag-Drucksache'), findsOneWidget);
-      expect(find.text('belegt'), findsOneWidget);
+      expect(find.text('belegt'), findsNothing);
+      expect(find.text('offen'), findsNothing);
       expect(find.text('Reicht der Beleg?'), findsOneWidget);
       expect(find.text('100 %'), findsOneWidget);
       // Voting updates the result at once.

@@ -7,11 +7,12 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/config/enhanced_app_themes.dart';
 import 'package:weltenbibliothek/data/akten/akten_katalog.dart';
+import 'package:weltenbibliothek/data/besondere_orte.dart';
 import 'package:weltenbibliothek/data/buecher/buch_katalog.dart';
 import 'package:weltenbibliothek/data/datenschutz.dart';
 import 'package:weltenbibliothek/data/lehre/lehre_katalog.dart';
 import 'package:weltenbibliothek/data/symbole/symbol_lexikon.dart';
-import 'package:weltenbibliothek/screens/shared/vier_linsen_screen.dart';
+import 'package:weltenbibliothek/data/vier_linsen.dart';
 import 'package:weltenbibliothek/services/app_suche/app_suche.dart';
 import 'package:weltenbibliothek/services/app_suche/app_suche_quellen.dart';
 import 'package:weltenbibliothek/services/merkliste.dart';
@@ -114,9 +115,25 @@ void main() {
     }
   });
 
+  test('die Karten-Verweise der besonderen Orte führen zu einem Ort', () {
+    final wege = [
+      for (final o in besondereOrte)
+        for (final v in o.verweise)
+          if (v.quelle == 'ort') v.id,
+    ];
+    expect(wege, isNotEmpty);
+    for (final id in wege) {
+      expect(_quelle('ort').nachId(id), isNotNull, reason: id);
+    }
+  });
+
   test('die vier Blickwinkel führen zu Inhalten, die es gibt', () {
-    for (final (quelle, id, _) in ursprungZiele.values) {
-      expect(_quelle(quelle).nachId(id), isNotNull, reason: '$quelle/$id');
+    for (final l in linsen) {
+      for (final v in l.wege.values) {
+        if (v.quelle == 'artikel') continue;
+        expect(_quelle(v.quelle).nachId(v.id), isNotNull,
+            reason: '${l.slug}: ${v.quelle}/${v.id}');
+      }
     }
   });
 

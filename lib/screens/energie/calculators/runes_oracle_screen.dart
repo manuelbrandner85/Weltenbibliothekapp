@@ -20,6 +20,7 @@ import '../../../config/api_config.dart';
 import '../../../core/storage/unified_storage_service.dart';
 import '../../../data/elder_futhark_24.dart';
 import '../../../data/rune_sentences.dart';
+import '../../../data/runen_gedicht.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../services/spirit_store.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
@@ -30,6 +31,7 @@ import '../../../widgets/wb/wb_emoji_art_map.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/lesson_series_screen.dart';
 import '../../../widgets/spirit_for_you.dart';
+import '../runen_schatz_screen.dart';
 
 class RunesOracleScreen extends StatefulWidget {
   const RunesOracleScreen({super.key});
@@ -147,7 +149,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
               '${d.reversed ? " — umgekehrt/merkstave" : ""}: ${d.reversed ? d.rune.reversedMeaning : d.rune.meaning}')
           .join('\n');
       final prompt = StringBuffer()
-        ..writeln('Lies dieses Runen-Wurf in der Tradition des Elder Futhark:')
+        ..writeln('Deute diesen Runenwurf in der Tradition des älteren Futhark:')
         ..writeln(
             'Frage: "${_question.isEmpty ? "Was zeigt das Wyrd?" : _question}"')
         ..writeln('Spread: ${_spread.name}')
@@ -299,7 +301,9 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
             IconButton(
               icon: Icon(Icons.link_rounded,
                   color: _bindMode ? _gold : Colors.white70),
-              tooltip: _bindMode ? 'Bind-Modus aus' : 'Bind-Rune erstellen',
+              tooltip: _bindMode
+                  ? 'Zurück zu deinen Runen'
+                  : 'Runen zu einer Binderune verbinden',
               onPressed: _toggleBindRune,
             ),
           if (_phase == _Phase.revealing && _drawn.isNotEmpty)
@@ -468,6 +472,14 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
             ),
           );
         }),
+        const SizedBox(height: 8),
+        Center(
+          child: TextButton(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => const RunenSchatzScreen())),
+            child: const Text('Echte Funde und alte Runenlieder ansehen'),
+          ),
+        ),
       ],
     );
   }
@@ -479,6 +491,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
     final focused = _drawn[_focusIndex];
     final single = _drawn.length == 1;
     final main = _drawn[_spread.main];
+    final vers = runenVerse[focused.rune.name]!;
     return Column(children: [
       // Runen-Reihe
       if (_drawn.length > 1)
@@ -570,6 +583,12 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      _kv('Liebe', vers.liebe),
+                      const SizedBox(height: 8),
+                      _kv('Arbeit', vers.arbeit),
+                      const SizedBox(height: 8),
+                      _kv('Achte auf', vers.warnung),
+                      const SizedBox(height: 8),
                       _kv('Überliefert', focused.lesson.meaning),
                       const SizedBox(height: 8),
                       _kv(
@@ -581,6 +600,14 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                       _kv('Element', focused.rune.element),
                       const SizedBox(height: 8),
                       _kv('Gottheit', focused.rune.deity),
+                      const SizedBox(height: 12),
+                      const Text('Aus dem altenglischen Runengedicht',
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 4),
+                      RunenStrophe(focused.rune.name),
                     ]),
               ),
               const SizedBox(height: 18),

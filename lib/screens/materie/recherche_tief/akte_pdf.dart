@@ -74,7 +74,7 @@ List<RtAkteSection> rtAkteSections(RtAkte a) {
   final timeline = [
     for (final i in dated)
       '${i.date.substring(0, i.date.length >= 10 ? 10 : 4)}: ${_short(i.title, 140)} '
-          '[${rtStrengthLabel[i.strength]}, ${i.source}]',
+          '[${i.source}]',
   ];
 
   final chain = a.chain;
@@ -96,10 +96,10 @@ List<RtAkteSection> rtAkteSections(RtAkte a) {
 
   final sources = <String>[
     for (final i in items)
-      '[${rtStrengthLabel[i.strength]}] ${i.kindLabel}: ${_short(i.title, 160)} – ${i.source} – ${i.url}',
+      '${i.kindLabel}: ${_short(i.title, 160)} – ${i.source} – ${i.url}',
     if (a.counter != null)
       for (final p in a.counter!.points)
-        '[${rtStrengthLabel[p.strength]}] Gegenseite: ${p.source} – ${p.url}',
+        'Gegenseite: ${p.source} – ${p.url}',
   ];
 
   return [
@@ -162,8 +162,8 @@ Future<Uint8List> rtAktePdf(RtAkte a) {
         pw.Header(level: 0, text: rtPdfSafe('Recherche-Akte: ${a.topic}')),
         pw.Paragraph(
           text: rtPdfSafe(
-              'Beleglage: belegt = Originalquelle, berichtet = Medien oder Lexikon, '
-              'umstritten = Quellen widersprechen sich, offen = noch nicht belegt.'),
+              'Gesammelt aus öffentlichen Quellen. Bei jeder Stelle steht, woher '
+              'sie kommt. Was du daraus schließt, entscheidest du selbst.'),
           style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey800),
         ),
         for (final s in sections) ...[

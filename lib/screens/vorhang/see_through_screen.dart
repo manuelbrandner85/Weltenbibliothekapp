@@ -5,7 +5,9 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../data/everyday_tricks.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/live/live_picture.dart';
+import 'bilder_luegen_screen.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import '../../widgets/welten/ki_bild.dart';
 
 const _gold = Color(0xFFEBBE3A);
 
@@ -31,14 +33,18 @@ class TrickSceneView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: AspectRatio(
-            aspectRatio: 960 / 657,
-            child: LivePicture(scene.asset, shade: 0),
+        if (scene.ki case final ki?)
+          KiBild(ki, verhaeltnis: 4 / 3)
+        else ...[
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: AspectRatio(
+              aspectRatio: 960 / 657,
+              child: LivePicture(scene.asset, shade: 0),
+            ),
           ),
-        ),
-        const SizedBox(height: 12),
+          const SizedBox(height: 12),
+        ],
         Text(scene.text, style: text),
         const SizedBox(height: 8),
         for (final key in scene.choices)
@@ -72,6 +78,29 @@ class TrickSceneView extends StatelessWidget {
           Text(right.explain, style: text),
           const SizedBox(height: 8),
           Text('Gute Antwort: „${right.answers.first}“', style: text),
+          const SizedBox(height: 14),
+          const Text('So wäre es weitergegangen',
+              style: TextStyle(
+                  color: _gold, fontSize: 16, fontWeight: FontWeight.w600)),
+          for (final key in [
+            chosen!,
+            for (final k in scene.choices)
+              if (k != chosen) k,
+          ])
+            if (scene.folgen[key] case final folge?)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Text.rich(
+                  TextSpan(children: [
+                    TextSpan(
+                        text: '${tricks[key]!.name}'
+                            '${key == chosen ? ' (deine Wahl)' : ''}: ',
+                        style: const TextStyle(fontWeight: FontWeight.w600)),
+                    TextSpan(text: folge),
+                  ]),
+                  style: text,
+                ),
+              ),
         ],
       ],
     );
@@ -121,6 +150,20 @@ class _SeeThroughScreenState extends State<SeeThroughScreen> {
                   _right = 0;
                 }),
                 child: const Text('Noch einmal'),
+              ),
+              const SizedBox(height: 12),
+              WBLinkRow(
+                accent: _gold,
+                link: WBTodayLink(
+                  icon: Icons.photo_library_outlined,
+                  label: 'Wenn Bilder lügen',
+                  sub: 'Das zweite Spiel: gefälschte Fotos durchschauen',
+                  onTap: () => Navigator.push<void>(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => const BilderLuegenScreen()),
+                  ),
+                ),
               ),
             ]
           : [

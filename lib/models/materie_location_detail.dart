@@ -20,6 +20,12 @@ class MaterieLocationDetail {
   final List<String> videoUrls; // YouTube Video IDs
   final List<String> sources;
 
+  /// Ids of files, see data/akten/akten_katalog.dart.
+  final List<String> akten;
+
+  /// The same place on another map: "world|name".
+  final List<String> auch;
+
   // 🔥 NEUE FELDER: Alternative Sichtweisen
   final String? officialNarrative; // Offizielle Version/Mainstream-Narrative
   final String?
@@ -37,6 +43,8 @@ class MaterieLocationDetail {
     this.imageUrls = const [],
     this.videoUrls = const [],
     this.sources = const [],
+    this.akten = const [],
+    this.auch = const [],
     this.officialNarrative,
     this.alternativeView,
     this.evidence,

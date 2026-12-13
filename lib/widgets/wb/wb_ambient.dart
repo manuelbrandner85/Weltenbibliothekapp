@@ -1,4 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:just_audio/just_audio.dart';
 
 import '../cinematic/wb_remote_asset.dart';
@@ -47,12 +48,36 @@ class WBAmbient {
     WBSound sound, {
     double volume = 0.5,
     double speed = 1,
-  }) async {
+  }) =>
+      _loop(
+        sound == WBSound.stille
+            ? null
+            : () => wbSetAudio(_player, sound.asset),
+        volume,
+        speed,
+      );
+
+  /// Loops a recording below pages_extra/, loaded once and then cached.
+  Future<bool> playPages(String datei, {double volume = 0.5}) => _loop(
+        () async {
+          final file = await DefaultCacheManager()
+              .getSingleFile('${WBRemoteAsset.pagesBase}/$datei');
+          await _player.setFilePath(file.path);
+        },
+        volume,
+        1,
+      );
+
+  Future<bool> _loop(
+    Future<void> Function()? load,
+    double volume,
+    double speed,
+  ) async {
     final request = ++_request;
     try {
       await _player.stop();
-      if (sound == WBSound.stille) return true;
-      await wbSetAudio(_player, sound.asset);
+      if (load == null) return true;
+      await load();
       if (_disposed || request != _request) return true;
       await _player.setLoopMode(LoopMode.one);
       await _player.setVolume(volume);

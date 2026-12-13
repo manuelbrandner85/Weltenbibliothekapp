@@ -28,6 +28,8 @@ const gottWikipedia = {
   'Quetzalcóatl': 'Quetzalcoatl',
   'Maat': 'Maat (Ägyptische Mythologie)',
   'Quan Yin': 'Guanyin',
+  'Schamasch': 'Šamaš',
+  'Mithras': 'Mithraismus',
 };
 
 // Same rules as questionType() in workers/src/routes/welten_wissen.js.

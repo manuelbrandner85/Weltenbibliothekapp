@@ -30,7 +30,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 /// 🌀 URSPRUNG-WELT DASHBOARD — Cinematic Chrome
 ///
 /// Glassmorphic AppBar + Floating Bottom-Nav.
-/// Tabs: Home / Kaninchenbau / Community / Karte / Wissen
+/// Tabs: Home / Große Fragen / Community / Karte / Wissen
 class UrsprungWorldScreen extends ConsumerStatefulWidget {
   const UrsprungWorldScreen({super.key});
 
@@ -167,7 +167,7 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
                 items: const [
                   WBFloatingNavItem(icon: Icons.home, label: 'Home'),
                   WBFloatingNavItem(
-                      icon: Icons.auto_awesome, label: 'Kaninchenbau'),
+                      icon: Icons.auto_awesome, label: 'Große Fragen'),
                   WBFloatingNavItem(icon: Icons.people, label: 'Community'),
                   WBFloatingNavItem(icon: Icons.map, label: 'Karte'),
                   WBFloatingNavItem(icon: Icons.menu_book, label: 'Wissen'),

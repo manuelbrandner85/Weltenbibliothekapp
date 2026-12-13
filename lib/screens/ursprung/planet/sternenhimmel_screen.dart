@@ -11,13 +11,20 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../config/api_config.dart';
+import '../../../data/ursprung/himmel_bilder.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../../../widgets/cinematic/wb_remote_asset.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
 import '../../../widgets/wb/wb_craft.dart';
 import '../../../widgets/wb/wb_pictures.dart';
 import '../../../widgets/wb/wb_remote_picture.dart';
+import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/wb_skeleton.dart';
+import '../../../widgets/welten/pages_bild.dart';
+import '../../../widgets/welten/wissen_bausteine.dart';
+import '../../shared/akten/akten_screen.dart';
+import 'planetenmuster_screen.dart';
 import 'sternenhimmel_astro.dart';
 import 'sternenhimmel_daten.dart';
 
@@ -200,8 +207,13 @@ class _Apod {
     required this.thumbnailUrl,
     required this.copyright,
     required this.sourceUrl,
+    this.titleEn = '',
+    this.textEn = '',
   });
 
+  /// The words of NASA, empty when they are shown anyway.
+  final String titleEn;
+  final String textEn;
   final String date;
   final String title;
   final String text;
@@ -219,7 +231,10 @@ class _Apod {
   static _Apod fromJson(Map<String, dynamic> j) {
     String s(String k) => (j[k] ?? '').toString().trim();
     final titleDe = s('titleDe');
+    final de = j['translated'] != false;
     return _Apod(
+      titleEn: de ? s('title') : '',
+      textEn: de ? s('explanation') : '',
       date: s('date'),
       title: titleDe.isNotEmpty ? titleDe : s('title'),
       text: s('explanationDe'),
@@ -280,6 +295,7 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
   String? _apodError;
   _Apod? _apod;
   bool _apodExpanded = false;
+  bool _alleFinsternisse = false;
 
   @override
   void initState() {
@@ -793,6 +809,21 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
             ),
           ),
         ],
+        if (apod.textEn.isNotEmpty)
+          Theme(
+            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+            child: ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              childrenPadding: const EdgeInsets.only(bottom: 12),
+              iconColor: _kCyan,
+              collapsedIconColor: _kCyan,
+              title: const Text('Original auf Englisch',
+                  style: TextStyle(color: _kCyan, fontSize: 14)),
+              children: [
+                Text('${apod.titleEn}\n\n${apod.textEn}', style: _body),
+              ],
+            ),
+          ),
         Text(
             apod.copyright.isNotEmpty
                 ? 'Bildnachweis: © ${apod.copyright}'
@@ -905,12 +936,16 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
                 label: 'Mondphase ${p.name}, ${p.illuminationPercent} Prozent '
                     'beleuchtet',
                 child: SizedBox(
-                  width: 96,
-                  height: 96,
-                  child: CustomPaint(
-                    painter: _MoonPainter(
-                      illumination: p.illumination,
-                      lightOnRight: lightOnRight,
+                  width: 120,
+                  height: 120,
+                  child: _MoonPhoto(
+                    elongation: p.elongation,
+                    south: _lat < 0,
+                    fallback: CustomPaint(
+                      painter: _MoonPainter(
+                        illumination: p.illumination,
+                        lightOnRight: lightOnRight,
+                      ),
                     ),
                   ),
                 ),
@@ -972,6 +1007,12 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
                       'am besten nach Sonnenuntergang.'
                   : 'Die Sonne ist untergegangen.',
               style: _muted),
+          const QuelleLink(
+              'Mondbilder: NASA Scientific Visualization Studio, gemeinfrei',
+              'https://svs.gsfc.nasa.gov/5587/'),
+          const QuelleLink(
+              'Video im Archiv: Der Mond und die Erde, 3 Stunden 35 Minuten',
+              'https://t.me/ArchivWeltenBibliothek/531'),
         ],
       ),
     );
@@ -1101,6 +1142,18 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
             children: kPlanetProfiles.keys
                 .map((name) => _pill(name, () => _showProfile(name)))
                 .toList(),
+          ),
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(builder: (_) => const PlanetenMusterScreen()),
+              ),
+              icon: const Icon(Icons.auto_awesome, color: _kCyan, size: 18),
+              label: const Text('Welche Muster die Planeten zeichnen',
+                  style: TextStyle(color: _kCyan, fontSize: 14)),
+            ),
           ),
         ],
       ),
@@ -1297,6 +1350,19 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
                     ),
                   ]),
                   const SizedBox(height: 4),
+                  if (planetenBilder[name] case final b?)
+                    AktenBildKarte(WBWorld.ursprung, b),
+                  if (name == 'Venus')
+                    TextButton.icon(
+                      onPressed: () => Navigator.of(ctx).push<void>(
+                        MaterialPageRoute(
+                            builder: (_) => const PlanetenMusterScreen()),
+                      ),
+                      icon: const Icon(Icons.auto_awesome,
+                          color: _kCyan, size: 18),
+                      label: const Text('Der Fünfstern der Venus',
+                          style: TextStyle(color: _kCyan, fontSize: 14)),
+                    ),
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(12),
@@ -1479,9 +1545,7 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
             final days = daysUntilAnnual(today, s.peakMonth, s.peakDay);
             final isNext = identical(s, next);
             return Semantics(
-              label: '${s.name}, Maximum ${s.peakLabel}, ${_daysText(days)}, '
-                  'bis zu ${s.zhr} Meteore pro Stunde, Ursprung ${s.parent}',
-              excludeSemantics: true,
+              container: true,
               child: Container(
                 margin: const EdgeInsets.only(bottom: 8),
                 padding: const EdgeInsets.all(12),
@@ -1514,6 +1578,10 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
                         'pro Stunde unter idealem Himmel',
                         style: _muted),
                     Text('Ursprung: ${s.parent}', style: _muted),
+                    if (sternschnuppenBilder[s.name] case final b?) ...[
+                      const SizedBox(height: 10),
+                      AktenBildKarte(WBWorld.ursprung, b),
+                    ],
                   ],
                 ),
               ),
@@ -1539,75 +1607,94 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _heading(Icons.calendar_month_rounded, 'Finsternisse 2027 bis 2029',
+          _heading(Icons.calendar_month_rounded, 'Finsternisse bis 2035',
               subtitle: 'Sonnen- und Mondfinsternisse mit '
                   'Sichtbarkeitsgebiet'),
           if (upcoming.isEmpty)
             Text('Alle Finsternisse dieser Liste liegen in der Vergangenheit.',
                 style: _muted),
-          ...upcoming.map((e) {
+          const AktenBildKarte(WBWorld.ursprung, finsternisBild),
+          ...upcoming.take(_alleFinsternisse ? upcoming.length : 5).map((e) {
             final solar = e.kind == EclipseKind.solar;
             final kind = solar ? 'Sonnenfinsternis' : 'Mondfinsternis';
             final color = solar ? _kSunGold : _kMoonPale;
-            return Semantics(
-              label: '$kind, ${e.type}, am ${_date(e.maximumUtc)}. '
-                  'Sichtbar: ${e.visibility}.'
-                  '${e.centralPath != null ? ' Zentralzone: ${e.centralPath}.' : ''}',
-              excludeSemantics: true,
-              child: Container(
-                margin: const EdgeInsets.only(bottom: 8),
-                padding: const EdgeInsets.all(12),
-                decoration: WBBoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.03),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: color.withValues(alpha: 0.25)),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(children: [
-                      Icon(
-                          solar
-                              ? Icons.wb_sunny_rounded
-                              : Icons.nightlight_round,
-                          color: color,
-                          size: 18),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text('$kind · ${e.type}',
-                            style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w600)),
-                      ),
-                    ]),
-                    const SizedBox(height: 4),
+            return Container(
+              margin: const EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.all(12),
+              decoration: WBBoxDecoration(
+                color: Colors.white.withValues(alpha: 0.03),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: color.withValues(alpha: 0.25)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(children: [
+                    Icon(
+                        solar
+                            ? Icons.wb_sunny_rounded
+                            : Icons.nightlight_round,
+                        color: color,
+                        size: 18),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text('$kind · ${e.type}',
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600)),
+                    ),
+                  ]),
+                  const SizedBox(height: 4),
+                  Text(
+                      '${_date(e.maximumUtc)} · Maximum gegen '
+                      '${_hm(e.maximumUtc)} Uhr',
+                      style: _body),
+                  Text('Sichtbar: ${e.visibility}', style: _muted),
+                  if (e.centralPath != null)
                     Text(
-                        '${_date(e.maximumUtc)} · Maximum gegen '
-                        '${_hm(e.maximumUtc)} Uhr',
-                        style: _body),
-                    Text('Sichtbar: ${e.visibility}', style: _muted),
-                    if (e.centralPath != null)
-                      Text(
-                          '${e.type == 'Ringförmig' ? 'Ringförmig' : 'Total'} '
-                          'zu sehen in: ${e.centralPath}',
-                          style: _muted),
-                    if (e.europe)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Text('Europa liegt im Sichtbarkeitsgebiet',
-                            style: TextStyle(
-                                color: _kCyan.withValues(alpha: 0.9),
-                                fontSize: 14)),
-                      ),
-                  ],
-                ),
+                        '${e.type == 'Hybrid' ? 'Total oder ringförmig' : e.type} '
+                        'zu sehen in: ${e.centralPath}',
+                        style: _muted),
+                  if (e.europe)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text('Europa liegt im Sichtbarkeitsgebiet',
+                          style: TextStyle(
+                              color: _kCyan.withValues(alpha: 0.9),
+                              fontSize: 14)),
+                    ),
+                  TextButton.icon(
+                    onPressed: () => Navigator.of(context).push<void>(
+                      MaterialPageRoute(
+                          builder: (_) => _KarteScreen(
+                              e, '$kind am ${_date(e.maximumUtc)}')),
+                    ),
+                    icon: const Icon(Icons.map,
+                        color: _kCyan, size: 18),
+                    label: const Text('Karte ansehen',
+                        style: TextStyle(color: _kCyan, fontSize: 14)),
+                  ),
+                ],
               ),
             );
           }),
+          if (upcoming.length > 5)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: () =>
+                    setState(() => _alleFinsternisse = !_alleFinsternisse),
+                child: Text(
+                    _alleFinsternisse
+                        ? 'Weniger anzeigen'
+                        : 'Alle ${upcoming.length} bis 2035 anzeigen',
+                    style: const TextStyle(color: _kCyan, fontSize: 14)),
+              ),
+            ),
           Text(
               'Quelle: $kEclipseSource, Tabellen der Sonnen- und '
-              'Mondfinsternisse 2021–2030. Halbschatten-Mondfinsternisse '
+              'Mondfinsternisse. Halbschatten-Mondfinsternisse '
               'sind mit bloßem Auge kaum zu bemerken.',
               style: _muted),
           Align(
@@ -1620,6 +1707,104 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Where an eclipse can be seen.
+class _KarteScreen extends StatelessWidget {
+  const _KarteScreen(this.e, this.titel);
+  final Eclipse e;
+  final String titel;
+
+  @override
+  Widget build(BuildContext context) {
+    const text = TextStyle(color: Colors.white70, fontSize: 16, height: 1.55);
+    final solar = e.kind == EclipseKind.solar;
+    return WBSubPage(
+      world: WBWorld.ursprung,
+      title: titel,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: ColoredBox(
+            color: Colors.white,
+            child: AspectRatio(
+              aspectRatio: solar ? 1 : 2.26,
+              child: InteractiveViewer(
+                maxScale: 6,
+                child: Semantics(
+                  image: true,
+                  label: 'Karte. Sichtbar: ${e.visibility}',
+                  child: PagesBild(e.karte, fit: BoxFit.contain),
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        const Text('Zieh mit zwei Fingern, um näher heranzugehen.',
+            style: TextStyle(color: Colors.white60, fontSize: 14)),
+        const SizedBox(height: 14),
+        Text(
+            solar
+                ? 'Sichtbar ist die Finsternis in: ${e.visibility}. Die '
+                    'hellblauen Linien sagen, wie viel vom Durchmesser der '
+                    'Sonne bedeckt wird, 0.80 heißt vier Fünftel. Auf dem '
+                    'schmalen Streifen steht der Mond genau vor der Sonne. '
+                    'Blau bedeutet total, rot bedeutet ringförmig. Die grünen '
+                    'Linien tragen die Uhrzeit in Weltzeit.'
+                : 'Sichtbar ist die Finsternis in: ${e.visibility}. Im '
+                    'weißen Bereich siehst du sie von Anfang bis Ende, im '
+                    'dunklen gar nicht. Dazwischen geht der Mond auf oder '
+                    'unter, während sie läuft.',
+            style: text),
+        if (solar) ...[
+          const SizedBox(height: 12),
+          const Text(
+              'Schau nie ohne geprüfte Finsternisbrille in die Sonne, auch '
+              'nicht durch Kamera oder Fernglas. Das kann blind machen.',
+              style: text),
+        ],
+        const SizedBox(height: 12),
+        const QuelleLink(
+            'Karte: Fred Espenak, NASA/GSFC, gemeinfrei, Ausschnitt',
+            kEclipseUrl),
+      ],
+    );
+  }
+}
+
+/// Moon as NASA shows it for this phase, one picture for each 12 degrees.
+class _MoonPhoto extends StatelessWidget {
+  const _MoonPhoto({
+    required this.elongation,
+    required this.south,
+    required this.fallback,
+  });
+  final double elongation;
+
+  /// South of the equator the moon stands on its head.
+  final bool south;
+  final Widget fallback;
+
+  @override
+  Widget build(BuildContext context) {
+    final i = (elongation / 12).round() % 30;
+    return ClipOval(
+      child: RotatedBox(
+        quarterTurns: south ? 2 : 0,
+        child: Image.network(
+          '${WBRemoteAsset.pagesBase}/ursprung/himmel/mond/'
+          '${'$i'.padLeft(2, '0')}.webp',
+          fit: BoxFit.cover,
+          gaplessPlayback: true,
+          excludeFromSemantics: true,
+          frameBuilder: (_, child, frame, sync) =>
+              frame == null && !sync ? fallback : child,
+          errorBuilder: (_, __, ___) => fallback,
+        ),
       ),
     );
   }

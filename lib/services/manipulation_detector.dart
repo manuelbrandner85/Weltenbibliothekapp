@@ -27,6 +27,7 @@ class Technique {
     required this.patterns,
     required this.lessons,
     this.minHits = 1,
+    this.betrug = false,
   });
 
   final String id;
@@ -49,6 +50,9 @@ class Technique {
   /// How many places are needed before the technique counts. Words like
   /// "immer" are normal once; only many of them in a short text are a sign.
   final int minHits;
+
+  /// Typical for fraud, so the reader gets told what to do now.
+  final bool betrug;
 }
 
 /// A place in the text where a technique shows.
@@ -95,6 +99,9 @@ class DetectorResult {
       : findings.length >= 3
           ? PressureLevel.much
           : PressureLevel.some;
+
+  /// True when a pattern of fraud was found.
+  bool get betrug => findings.any((f) => f.technique.betrug);
 
   /// All places, sorted and without overlaps, each with its technique.
   /// The first technique wins where places overlap.
@@ -692,6 +699,202 @@ const techniques = <Technique>[
       r'(?:preis|preise) (?:gesenkt|halbiert)',
     ],
     lessons: [LessonLink('verhandeln', 5, 'Anker')],
+  ),
+  Technique(
+    id: 'weglassen',
+    name: 'Wichtiges weggelassen',
+    explain: 'Was da steht, stimmt vielleicht. Das Entscheidende fehlt aber: '
+        'Kosten, Laufzeit oder Bedingungen.',
+    protect: 'Frag nach den Gesamtkosten und danach, was nicht dabei ist.',
+    answer: 'Was kostet es insgesamt, mit allem?',
+    patterns: [
+      r'bis zu \d+ ?%',
+      r'ab (?:nur )?\d[\d.,]* ?(?:€|euro)',
+      r'kleingedruckt\p{L}*',
+      r'zzgl',
+      r'(?:details|einzelheiten|alles weitere)[^.!?\n]{0,30}?(?:später|persönlich|am telefon|nach (?:der )?anmeldung)',
+      r'(?:es gelten|weitere) (?:besondere )?bedingungen',
+      r'mehr (?:sage|verrate|schreibe) ich (?:dir |ihnen )?(?:nicht|erst|später)',
+    ],
+    lessons: [
+      LessonLink('geldwissen', 9, 'Verträge'),
+      LessonLink('behauptungen_pruefen', 0, 'behauptet'),
+    ],
+  ),
+  Technique(
+    id: 'quelle',
+    name: 'Quelle ohne Namen',
+    explain: 'Eine Studie, ein Insider oder ein Bekannter soll es '
+        'bestätigen. Ohne Namen kann das niemand nachprüfen.',
+    protect: 'Such selbst nach der Studie. Findest du sie nicht, rechne mit '
+        'nichts.',
+    answer: 'Wie heißt die Studie, und von wem ist sie?',
+    patterns: [
+      r'(?:eine|diese) (?:neue |geheime |aktuelle )?studie (?:zeigt|beweist|belegt)',
+      r'forscher haben (?:herausgefunden|bewiesen|entdeckt)',
+      r'(?:laut|wie) (?:insidern|experten|forschern)',
+      r'insider (?:berichten|verraten|sagen|wissen)',
+      r'aus (?:sicherer|gut informierter|zuverlässiger) quelle',
+      r'(?:ein|mein) (?:bekannter|freund|cousin) (?:von mir )?arbeitet (?:bei|beim|im|in)',
+      r'darf (?:das )?eigentlich (?:niemand|keiner) wissen',
+    ],
+    lessons: [
+      LessonLink('behauptungen_pruefen', 1, 'zuerst gesagt'),
+      LessonLink('schopenhauer_recht', 7, 'Autorität'),
+    ],
+  ),
+  Technique(
+    id: 'notlage',
+    name: 'Notlage eines Angehörigen',
+    explain: 'Jemand gibt sich als Kind, Enkel oder Freund aus und braucht '
+        'sofort Geld. Die Sorge um deine Familie soll dich blind '
+        'machen.',
+    protect: 'Leg auf und ruf deinen Angehörigen selbst an, unter der '
+        'Nummer, die du schon lange hast.',
+    answer: 'Ich rufe dich gleich auf deiner alten Nummer an.',
+    betrug: true,
+    patterns: [
+      r'(?:hallo|hi|hey) (?:mama|papa|mutti|oma|opa)(?![\p{L}])[^\n]{0,160}?(?:nummer|handy|überweis|geld)',
+      r'(?:schweren |schlimmen )?(?:verkehrs)?unfall (?:verursacht|gebaut|gehabt)',
+      r'kaution',
+      r'(?:sitzt|sitze) (?:in haft|im gefängnis|in untersuchungshaft)',
+      r'(?:brauche|benötige|braucht) (?:ganz )?(?:dringend |sofort |schnell )(?:dein |etwas )?geld',
+      r'kannst du (?:mir )?(?:das |bitte |schnell |kurz |etwas |geld )*(?:überweisen|auslegen|vorstrecken)',
+    ],
+    lessons: [
+      LessonLink('hebel_ueberzeugung', 3, 'Sympathie'),
+      LessonLink('entscheiden', 3, '10-10-10'),
+    ],
+  ),
+  Technique(
+    id: 'falschestelle',
+    name: 'Falsche Bank oder Polizei',
+    explain: 'Die Nachricht gibt sich als Bank, Polizei oder große Firma aus '
+        'und will Daten, Geld oder Zugang zu deinem Gerät.',
+    protect: 'Die echte Bank fragt nie nach PIN oder TAN. Die echte Polizei '
+        'holt kein Geld ab. Ruf selbst dort an.',
+    answer: 'Ich melde mich selbst bei Ihnen, unter der offiziellen Nummer.',
+    betrug: true,
+    patterns: [
+      r'(?:hier (?:ist|spricht)|ich bin von) (?:ihre |ihrer |die |der )?(?:bank|sparkasse|volksbank|polizei|kriminalpolizei|staatsanwaltschaft|microsoft)(?![\p{L}])',
+      r'(?:bestätigen|aktualisieren|verifizieren|überprüfen) sie (?:bitte |jetzt |sofort |umgehend )*ihre \p{L}*daten',
+      r'(?:geheimzahl|pushtan|phototan|tan.nummer)',
+      r'ihr (?:online.?banking|konto) (?:wurde|wird|ist) (?:eingeschränkt|deaktiviert|gesperrt)',
+      r'(?:sicheres|geschütztes) konto',
+      r'in ihrer (?:nachbarschaft|straße) wurde\p{L}* (?:eingebrochen|einbrecher)',
+      r'(?:anydesk|teamviewer|fernzugriff)',
+    ],
+    lessons: [
+      LessonLink('hebel_ueberzeugung', 4, 'Autorität'),
+      LessonLink('verhandeln', 7, 'Harte Taktiken'),
+    ],
+  ),
+  Technique(
+    id: 'geldanlage',
+    name: 'Geldanlage mit Prominenten',
+    explain: 'Ein bekanntes Gesicht wirbt für eine Plattform, mit der '
+        'angeblich jeder reich wird. Meist weiß die Person nichts '
+        'davon.',
+    protect: 'Sieh bei der Finanzaufsicht BaFin nach, ob die Firma eine '
+        'Erlaubnis hat. Such dort auch nach Warnungen.',
+    answer: 'Ich prüfe erst, ob die Firma eine Erlaubnis hat.',
+    betrug: true,
+    patterns: [
+      r'(?:krypto|bitcoin|trading)\p{L}*[^.!?\n]{0,80}?(?:gewinn|reich|empfiehlt|geheim|verdien)',
+      r'(?:promi|star|moderator|schauspieler|politiker)\p{L}*[^.!?\n]{0,80}?(?:investier|reich|plattform|verdien|verrät)',
+      r'(?:ab|mit) (?:nur )?250 ?(?:€|euro)',
+      r'(?:trading|handels)plattform',
+      r'banken wollen das (?:verbieten|verhindern|verheimlichen)',
+    ],
+    lessons: [
+      LessonLink('denkfehler', 8, 'Halo'),
+      LessonLink('geldwissen', 6, 'Risiko'),
+    ],
+  ),
+  Technique(
+    id: 'nachgemacht',
+    name: 'Nachgemachte Person',
+    explain: 'Der Absender gibt sich als jemand aus, den du kennst, und '
+        'erklärt gleich mit, warum du ihn nicht anrufen kannst. Auch '
+        'Stimmen und Videos lassen sich nachmachen.',
+    protect: 'Frag etwas, das nur die echte Person weiß. Oder ruf sie unter '
+        'der alten Nummer an.',
+    answer: 'Sag mir kurz, wie unser erster Hund hieß.',
+    betrug: true,
+    patterns: [
+      r'meine neue (?:handy)?nummer',
+      r'(?:mein )(?:altes )?handy ist (?:kaputt|ins wasser|runtergefallen|defekt|gestohlen)',
+      r'kann (?:gerade |momentan |grad )?nicht telefonieren',
+      r'ruf (?:mich )?(?:bitte )?nicht an',
+      r'kamera (?:ist kaputt|geht (?:gerade )?nicht)',
+    ],
+    lessons: [
+      LessonLink('behauptungen_pruefen', 4, 'Bilder'),
+    ],
+  ),
+  Technique(
+    id: 'liebe',
+    name: 'Liebe gegen Geld',
+    explain: 'Viele liebe Worte, aber nie ein Treffen. Dann fehlt plötzlich '
+        'Geld für Visum, Flug oder Krankenhaus.',
+    protect: 'Überweise niemandem Geld, den du nie getroffen hast. Erzähl '
+        'einem Menschen davon, dem du vertraust.',
+    answer: 'Lass uns erst einmal einen Videoanruf machen.',
+    betrug: true,
+    patterns: [
+      r'(?:visum|flugticket|operation)[^.!?\n]{0,60}?(?:bezahl|überweis|geld|fehlt|fehlen|euro)',
+      r'(?:ich liebe dich|mein schatz|mein engel|mein herz)[^\n]{0,300}?(?:geld|euro|überweis|gutschein|bitcoin)',
+      r'(?:erzähl|sag)\p{L}* (?:es |das )?(?:niemandem|keinem) von uns',
+      r'(?:gutschein|guthaben|geschenk)karten',
+      r'noch nie (?:jemanden|eine frau|einen mann) wie dich',
+    ],
+    lessons: [
+      LessonLink('hebel_ueberzeugung', 3, 'Sympathie'),
+      LessonLink('denkfehler', 3, 'Versunkene'),
+    ],
+  ),
+  Technique(
+    id: 'paket',
+    name: 'Falsche Paketnachricht',
+    explain: 'Ein Paket soll feststecken, und ein Link löst angeblich das '
+        'Problem. Dahinter wartet eine nachgemachte Seite, die deine '
+        'Kartendaten will.',
+    protect: 'Öffne den Link nicht. Sieh selbst in der App oder auf der '
+        'Seite des Paketdienstes nach.',
+    answer: 'Keine Antwort ist hier die beste Antwort.',
+    betrug: true,
+    patterns: [
+      r'(?:ihr|dein|ihre|deine) (?:paket|sendung|lieferung)[^.!?\n]{0,80}?(?:zoll|gebühr|adresse|nicht zugestellt|link|bestätig)',
+      r'(?:zoll|einfuhr)gebühr\p{L}*',
+      r'(?:folgen sie|klicken sie|klicke|tippe)[^.!?\n]{0,40}?link',
+      r'(?:paket|sendung) (?:wartet|wird zurückgeschickt)',
+    ],
+    lessons: [
+      LessonLink('hebel_ueberzeugung', 7, 'erkennen'),
+    ],
+  ),
+  Technique(
+    id: 'umkehr',
+    name: 'Schuld umdrehen',
+    explain: 'Du sprichst etwas an, und plötzlich geht es um deinen Fehler. '
+        'Wer sich entschuldigen müsste, macht sich zum Opfer.',
+    protect: 'Bleib bei dem, was du ansprechen wolltest. Das andere könnt '
+        'ihr danach klären.',
+    answer: 'Darüber reden wir auch. Erst aber über das, was ich gesagt '
+        'habe.',
+    patterns: [
+      r'selbst schuld',
+      r'du (?:bringst|zwingst|treibst) mich (?:doch |immer )*(?:dazu|so weit)',
+      r'(?:liegt|lag) (?:doch )?nur an dir',
+      r'schau,? was du (?:angerichtet|gemacht|getan)',
+      r'ich bin (?:hier |doch )*das opfer',
+      r'(?:jetzt )?machst du mich zum (?:schuldigen|täter)',
+      r'wenn du (?:mich )?nicht (?:immer |so )[^.!?\n]{1,60}?(?:würde|müsste|hätte) ich',
+    ],
+    lessons: [
+      LessonLink('schopenhauer_recht', 9, 'Ablenkung'),
+      LessonLink('gracian_handorakel', 9, 'Nein sagen'),
+    ],
   ),
 ];
 

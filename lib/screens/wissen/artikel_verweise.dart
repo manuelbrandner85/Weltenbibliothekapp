@@ -4,6 +4,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/akten/akten_katalog.dart';
 import '../../data/akten/akten_modell.dart';
+import '../../data/buecher/buch_katalog.dart';
 import '../../data/wissen/artikel_beilage.dart';
 import '../../services/unified_knowledge_service.dart';
 import '../../theme/wb_cinematic_tokens.dart';
@@ -28,10 +29,14 @@ import '../energie/planetary_transit_screen.dart';
 import '../shared/akten/akten_screen.dart';
 import '../shared/knowledge_reader_mode.dart';
 import '../shared/secret_library_screen.dart';
+import '../ursprung/alte_texte_screen.dart';
 import '../ursprung/tools/gateway_room_screen.dart';
 import '../ursprung/tools/rv_trainer_screen.dart';
+import '../ursprung/ursprung_timeline_screen.dart';
+import '../ursprung/wortlinie_screen.dart';
 import '../vorhang/botschaften/cia_papier_screen.dart';
 import '../vorhang/unseen/unseen_screen.dart';
+import 'buecher/buchseite.dart';
 
 AktenThema? akteMitId(String id) {
   for (final bereich in alleAktenBereiche) {
@@ -53,11 +58,13 @@ WBWorld _weltDerAkte(AktenThema thema) {
 
 final Map<String, WidgetBuilder> artikelSeiten = {
   'akasha': (_) => const AkashaChronicleScreen(),
+  'alte_texte': (_) => const AlteTexteScreen(),
   'astraltagebuch': (_) => const AstralJournalScreen(),
   'aura': (_) => const AuraQuizScreen(),
   'bodyscan': (_) => const AudioBodyScanScreen(),
   'chakren': (_) => const ChakraHubScreen(),
   'cia_papier': (_) => const CiaPapierScreen(),
+  'edda': (_) => BuchAnsicht(buchMitId('edda_simrock')!),
   'fernwahrnehmung': (_) => const RvTrainerScreen(),
   'geheime_bibliothek': (_) => const SecretLibraryScreen(),
   'gateway': (_) => const GatewayRoomScreen(),
@@ -74,6 +81,8 @@ final Map<String, WidgetBuilder> artikelSeiten = {
   'transite': (_) => const PlanetaryTransitScreen(),
   'traumtagebuch': (_) => const DreamJournalScreen(),
   'uebernatuerliches': (_) => const UnseenScreen(),
+  'wortlinie': (_) => const WortlinieScreen(),
+  'zeitleiste': (_) => const UrsprungTimelineScreen(),
 };
 
 Future<void> oeffneArtikelVerweis(BuildContext context, String ziel) async {

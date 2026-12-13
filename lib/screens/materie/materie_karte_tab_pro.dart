@@ -11,15 +11,15 @@ import '../../models/materie_location_detail.dart'; // ✅ MODEL
 import '../../models/favorite.dart'; // ⭐ M2: Orte speichern
 import '../../services/favorites_service.dart';
 import '../../models/location_category.dart'; // ✅ ENUM
+import '../../data/akten/geheime_orte.dart';
 import '../../data/materie_locations.dart'; // ✅ DATA
 import '../../services/live_map_pins_service.dart'; // 📍 B7: Live-Pins
-import '../../services/youtube_service.dart';
 import '../../services/wikimedia_service.dart';
 import '../../widgets/live_pins_layer.dart'; // 📍 B7: Live-Pins-Marker
-import '../../widgets/youtube_player_inline.dart';
+import '../../widgets/karten/karten_bausteine.dart';
 import '../../widgets/wb_cached_image.dart';
+import '../shared/akten/akten_screen.dart';
 import '../../widgets/wb/wb_picture_credit.dart';
-import '../../widgets/wb_empty_text.dart';
 
 class MaterieKarteTabPro extends StatefulWidget {
   const MaterieKarteTabPro({super.key});
@@ -43,17 +43,12 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
   double? _savedMapZoom;
 
   // Timeline Filter (Jahr-Range)
-  double _selectedYear = 2024;
+  static final double _diesesJahr = DateTime.now().year.toDouble();
+  double _selectedYear = _diesesJahr;
   bool _showTimeline = false;
 
   // Detail Panel Tab State
   int _detailTabIndex = 0;
-
-  // YouTube-State pro Marker
-  List<YoutubeVideo>? _ytVideos;
-  bool _ytLoading = false;
-  YoutubeVideo? _ytPlaying;
-  String _ytLocationName = '';
 
   // Wikimedia-Bilder-State pro Marker
   List<String> _wikiImages = const [];
@@ -125,22 +120,6 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
     _panelSlideController.forward(from: 0);
   }
 
-  Future<void> _loadYoutubeForLocation(String name) async {
-    if (_ytLocationName == name) return;
-    if (!mounted) return;
-    setState(() {
-      _ytLoading = true;
-      _ytLocationName = name;
-    });
-    final videos =
-        await YoutubeService.instance.searchVideos('$name deutsch', max: 5);
-    if (!mounted) return;
-    setState(() {
-      _ytVideos = videos;
-      _ytLoading = false;
-    });
-  }
-
   Future<void> _loadWikimediaForLocation(String name) async {
     if (_wikiLocationName == name) return;
     if (!mounted) return;
@@ -166,7 +145,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
     }
 
     // 📅 TIMELINE-FILTER (±50 Jahre Toleranz)
-    if (_showTimeline && _selectedYear != 2024) {
+    if (_showTimeline && _selectedYear != _diesesJahr) {
       locations = locations.where((loc) {
         if (loc.date == null) return true;
 
@@ -255,16 +234,12 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                         setState(() {
                           _selectedLocation = location;
                           _detailTabIndex = 0;
-                          _ytVideos = null;
-                          _ytPlaying = null;
-                          _ytLocationName = '';
                           _wikiImages = const [];
                           _wikiLocationName = '';
                           _headerCollapsed = true;
                         });
                         _openPanel();
                         _mapController.move(location.position, 12.0);
-                        _loadYoutubeForLocation(location.name);
                         _loadWikimediaForLocation(location.name);
                       },
                       child: WBMapPin(
@@ -562,7 +537,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
       margin: const EdgeInsets.symmetric(horizontal: 16),
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        itemCount: _usedCategories.length + 1,
+        itemCount: _usedCategories.length + 2,
         itemBuilder: (context, index) {
           if (index == 0) {
             // "Alle" Button
@@ -592,7 +567,29 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
             );
           }
 
-          final category = _usedCategories[index - 1];
+          if (index == 1) {
+            // Files on bunkers, tunnels and Antarctica
+            return Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: ActionChip(
+                avatar: const Icon(Icons.folder_open,
+                    size: 18, color: Colors.white),
+                label: Text('Akten: ${geheimeOrteBereich.titel}'),
+                onPressed: () => Navigator.push<void>(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const AktenBereichScreen(
+                        world: WBWorld.materie, bereich: geheimeOrteBereich),
+                  ),
+                ),
+                backgroundColor: const Color(0xFF0F1011).withValues(alpha: 0.9),
+                labelStyle: const TextStyle(color: Colors.white, fontSize: 14),
+                side: BorderSide(color: Colors.white.withValues(alpha: 0.3)),
+              ),
+            );
+          }
+
+          final category = _usedCategories[index - 2];
           final count =
               allMaterieLocations.where((l) => l.category == category).length;
           final isSelected = _selectedCategory == category;
@@ -880,7 +877,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
         // Detailed Info (inkl. offizielle & alternative Sichtweisen)
         if (location.detailedInfo.isNotEmpty) ...[
           const SizedBox(height: 16),
-          Text(
+          KartenFliesstext(
             location.detailedInfo,
             style: TextStyle(
               fontSize: 14,
@@ -922,29 +919,10 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
           ),
         ],
 
-        // Sources
-        if (location.sources.isNotEmpty) ...[
-          const SizedBox(height: 20),
-          Text(
-            'Quellen:',
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.white.withValues(alpha: 0.9),
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 8),
-          ...location.sources.map((source) => Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Text(
-                  '• $source',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.white.withValues(alpha: 0.6),
-                  ),
-                ),
-              )),
-        ],
+        KartenAkten(location.akten,
+            world: WBWorld.materie, farbe: _getCategoryColor(location.category)),
+        KartenAuch(location.auch, farbe: _getCategoryColor(location.category)),
+        KartenQuellen(location.sources),
 
         const SizedBox(height: 20),
       ],
@@ -1118,193 +1096,12 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
     );
   }
 
-  /// Erstellt YoutubeVideo-Objekte aus den hardcodierten IDs eines Ortes.
-  List<YoutubeVideo> _hardcodedVideos(MaterieLocationDetail location) {
-    return location.videoUrls
-        .where((id) => id.isNotEmpty)
-        .map((id) => YoutubeVideo(
-              videoId: id,
-              title: location.name,
-              channel: 'YouTube',
-              thumbnail: '',
-              published: '',
-              description: '',
-            ))
-        .toList();
-  }
-
-  Widget _buildVideosTab(MaterieLocationDetail location) {
-    final staticVideos = _hardcodedVideos(location);
-    final allVideos = [
-      ...staticVideos,
-      ...(_ytVideos ?? [])
-          .where((v) => staticVideos.every((s) => s.videoId != v.videoId)),
-    ];
-
-    // Inline-Player wenn ein Video läuft
-    if (_ytPlaying != null) {
-      return SingleChildScrollView(
-        child: Column(
-          children: [
-            YoutubePlayerInline(
-              video: _ytPlaying!,
-              onClose: () => setState(() => _ytPlaying = null),
-            ),
-            const SizedBox(height: 12),
-            ..._buildVideoList(allVideos),
-          ],
-        ),
+  Widget _buildVideosTab(MaterieLocationDetail location) => KartenVideos(
+        key: ValueKey('videos_${location.name}'),
+        ids: location.videoUrls,
+        suche: location.name,
+        farbe: _getCategoryColor(location.category),
       );
-    }
-
-    if (allVideos.isEmpty && _ytLoading) {
-      return const Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            CircularProgressIndicator(color: Colors.red, strokeWidth: 2),
-            SizedBox(height: 12),
-            Text('Suche Videos…',
-                style: TextStyle(color: Colors.white54, fontSize: 14)),
-          ],
-        ),
-      );
-    }
-
-    if (allVideos.isEmpty) {
-      return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.videocam_off, color: Colors.white24, size: 40),
-            const SizedBox(height: 8),
-            WBEmptyText(
-              'Keine Videos verfügbar',
-              style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
-            ),
-          ],
-        ),
-      );
-    }
-
-    return SingleChildScrollView(
-      child: Column(children: _buildVideoList(allVideos)),
-    );
-  }
-
-  List<Widget> _buildVideoList(List<YoutubeVideo> videos) {
-    return videos.map((video) {
-      final isPlaying = _ytPlaying?.videoId == video.videoId;
-      return GestureDetector(
-        onTap: () => setState(() => _ytPlaying = isPlaying ? null : video),
-        child: Container(
-          margin: const EdgeInsets.only(bottom: 12),
-          decoration: WBBoxDecoration(
-            world: WBWorld.materie,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: isPlaying ? Colors.red : Colors.red.withValues(alpha: 0.3),
-              width: isPlaying ? 2 : 1,
-            ),
-            color: Colors.black.withValues(alpha: 0.3),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: Row(
-            children: [
-              // Thumbnail
-              Stack(
-                children: [
-                  // PERF-FIX (#3): Video-Thumbnails cachen.
-                  WbCachedImage(
-                    video.thumbnail.isNotEmpty
-                        ? video.thumbnail
-                        : video.fallbackThumbnail,
-                    width: 110,
-                    height: 70,
-                    fit: BoxFit.cover,
-                    errorWidget: Container(
-                      width: 110,
-                      height: 70,
-                      color: Colors.white.withValues(alpha: 0.05),
-                      child: const Icon(Icons.videocam_off,
-                          color: Colors.white24, size: 28),
-                    ),
-                  ),
-                  Positioned.fill(
-                    child: Center(
-                      child: Icon(
-                        isPlaying ? Icons.stop_circle : Icons.play_circle_fill,
-                        color: Colors.red,
-                        size: 32,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              // Info
-              Expanded(
-                child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        video.title,
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          const Icon(Icons.person_outline,
-                              color: Colors.white38, size: 11),
-                          const SizedBox(width: 3),
-                          Expanded(
-                            child: Text(
-                              video.channel,
-                              style: const TextStyle(
-                                  color: Colors.white38, fontSize: 12),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          if (video.isSubtitled)
-                            Container(
-                              margin: const EdgeInsets.only(left: 4),
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 5, vertical: 2),
-                              decoration: WBBoxDecoration(
-                                world: WBWorld.materie,
-                                color: Colors.blue.withValues(alpha: 0.2),
-                                borderRadius: BorderRadius.circular(4),
-                                border: Border.all(
-                                    color: Colors.blue.withValues(alpha: 0.4),
-                                    width: 0.8),
-                              ),
-                              child: const Text('UT',
-                                  style: TextStyle(
-                                      color: Colors.lightBlueAccent,
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w700)),
-                            ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }).toList();
-  }
 
   Color _getCategoryColor(LocationCategory category) {
     switch (category) {
@@ -1523,7 +1320,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
             child: Slider(
               value: _selectedYear,
               min: -8000, // 8000 v.Chr.
-              max: 2024, // 2024 n.Chr.
+              max: _diesesJahr,
               divisions: 201, // 50-Jahres-Schritte
               label: _selectedYear >= 0
                   ? '${_selectedYear.toInt()} n.Chr.'
@@ -1542,7 +1339,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                   style: TextStyle(color: Colors.grey.shade400, fontSize: 14)),
               Text('0',
                   style: TextStyle(color: Colors.grey.shade400, fontSize: 14)),
-              Text('2024 n.Chr.',
+              Text('${_diesesJahr.toInt()} n. Chr.',
                   style: TextStyle(color: Colors.grey.shade400, fontSize: 14)),
             ],
           ),
@@ -1557,7 +1354,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
               _buildQuickYearFilter('Mittelalter', 1000),
               _buildQuickYearFilter('Neuzeit', 1800),
               _buildQuickYearFilter('20. Jh.', 1950),
-              _buildQuickYearFilter('Heute', 2024),
+              _buildQuickYearFilter('Heute', _diesesJahr),
             ],
           ),
         ],
@@ -1596,7 +1393,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
       case LocationCategory.geopolitics:
         return 'Geopolitik';
       case LocationCategory.alternativeMedia:
-        return 'Alt. Medien';
+        return 'Freie Medien';
       case LocationCategory.research:
         return 'Forschung';
       case LocationCategory.transparency:
@@ -1608,11 +1405,11 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
       case LocationCategory.finance:
         return 'Finanzen';
       case LocationCategory.secretSocieties:
-        return 'Geheimges.';
+        return 'Geheimbünde';
       case LocationCategory.ufo:
         return 'UFO';
       case LocationCategory.deepState:
-        return 'Deep State';
+        return 'Staat im Staat';
       case LocationCategory.surveillance:
         return 'Überwachung';
       case LocationCategory.biotech:
@@ -1640,13 +1437,13 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
       case LocationCategory.disasters:
         return 'Katastrophe';
       case LocationCategory.falseFlags:
-        return 'False Flag';
+        return 'Falsche Flagge';
       case LocationCategory.propaganda:
         return 'Propaganda';
       case LocationCategory.censorship:
         return 'Zensur';
       case LocationCategory.epstein:
-        return '🔥 Epstein'; // Gesonderte Kategorie
+        return 'Fall Epstein';
     }
   }
 

@@ -18,7 +18,6 @@ import '../../screens/wissen/lernkarten_screen.dart';
 import '../../screens/wissen/wissen_ort.dart';
 import '../../services/mentor_kontext.dart';
 import '../../services/wissen_service.dart';
-import '../beleg_staerke.dart';
 
 const kWissenGold = Color(0xFFFFDE66);
 const _quiet = TextStyle(color: Colors.white60, fontSize: 14, height: 1.4);
@@ -81,10 +80,6 @@ class WissenTrefferZeile extends StatelessWidget {
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,
                           style: _quiet),
-                    ],
-                    if (t.beleg != null) ...[
-                      const SizedBox(height: 6),
-                      BelegStaerke(info: t.beleg!, kompakt: true),
                     ],
                   ],
                 ),
@@ -507,10 +502,6 @@ Future<void> zeigeErklaerung(
               const Text('Herkunft', style: _quiet),
               Text(e.herkunft, style: _body),
             ],
-            if (e.beleg != null) ...[
-              const SizedBox(height: 14),
-              BelegStaerke(info: e.beleg!),
-            ],
             const SizedBox(height: 6),
             const Text('Erklärung von der KI, aus den Texten der Bibliothek.',
                 style: _quiet),
@@ -540,42 +531,36 @@ Future<void> zeigeErklaerung(
   );
 }
 
-/// Shows how well a statement is backed; asks the worker once on tap when the
-/// data has no level yet.
-class BelegEinschaetzen extends StatefulWidget {
-  const BelegEinschaetzen({
-    super.key,
-    required this.aussage,
-    this.quelle = '',
-    this.beleg,
-  });
+/// Asks the worker once, on tap, what is known about a statement and who says
+/// so. Shows sentences only, never a level: the reader decides.
+class AussageEinordnen extends StatefulWidget {
+  const AussageEinordnen({super.key, required this.aussage, this.quelle = ''});
 
   final String aussage;
   final String quelle;
-  final BelegInfo? beleg;
 
   @override
-  State<BelegEinschaetzen> createState() => _BelegEinschaetzenState();
+  State<AussageEinordnen> createState() => _AussageEinordnenState();
 }
 
-class _BelegEinschaetzenState extends State<BelegEinschaetzen> {
-  late BelegInfo? _beleg = widget.beleg;
+class _AussageEinordnenState extends State<AussageEinordnen> {
+  String _text = '';
   bool _laeuft = false;
   String? _fehler;
 
-  Future<void> _pruefen() async {
+  Future<void> _fragen() async {
     setState(() {
       _laeuft = true;
       _fehler = null;
     });
     try {
-      final b = await WissenService.instance
-          .beleg(widget.aussage, quelle: widget.quelle);
+      final text = await WissenService.instance
+          .einordnung(widget.aussage, quelle: widget.quelle);
       if (!mounted) return;
       setState(() {
-        _beleg = b;
+        _text = text;
         _laeuft = false;
-        _fehler = b == null ? 'Dazu ließ sich nichts Sicheres sagen.' : null;
+        _fehler = text.isEmpty ? 'Dazu ließ sich nichts finden.' : null;
       });
     } catch (e) {
       if (mounted) {
@@ -589,17 +574,13 @@ class _BelegEinschaetzenState extends State<BelegEinschaetzen> {
 
   @override
   Widget build(BuildContext context) {
-    final b = _beleg;
-    if (b != null) {
+    if (_text.isNotEmpty) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          BelegStaerke(info: b),
-          if (widget.beleg == null)
-            const Padding(
-              padding: EdgeInsets.only(top: 4),
-              child: Text('Eingeschätzt von der KI.', style: _quiet),
-            ),
+          Text(_text, style: _body),
+          const SizedBox(height: 4),
+          const Text('Zusammengefasst von der KI.', style: _quiet),
         ],
       );
     }
@@ -607,10 +588,9 @@ class _BelegEinschaetzenState extends State<BelegEinschaetzen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextButton.icon(
-          onPressed: _laeuft ? null : _pruefen,
+          onPressed: _laeuft ? null : _fragen,
           icon: const Icon(Icons.balance, color: kWissenGold, size: 20),
-          label: Text(
-              _laeuft ? 'Wird eingeschätzt …' : 'Wie gut ist das belegt?',
+          label: Text(_laeuft ? 'Ich sehe nach …' : 'Was ist dazu bekannt?',
               style: const TextStyle(color: kWissenGold, fontSize: 15)),
         ),
         if (_fehler != null) Text(_fehler!, style: _quiet),

@@ -5,6 +5,8 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../data/ursprung/originalakten.dart';
+import '../../../widgets/ursprung/original_seiten.dart';
 import '../../../utils/wb_network_image.dart';
 import '../../../widgets/wb_empty_text.dart';
 
@@ -553,6 +555,17 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
                       fontWeight: FontWeight.w200,
                     ),
                   ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'So entsteht die Zahl: Zu jedem Bild gehört eine Liste '
+                    'mit Stichwörtern. Gezählt wird, wie viele davon in '
+                    'deinem Text vorkommen. Wer viel schreibt, trifft leichter '
+                    'ein Wort, und ein treffendes anderes Wort zählt nicht. '
+                    'Schau deshalb selbst, was passt.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        color: Colors.white70, fontSize: 14, height: 1.45),
+                  ),
                 ],
               ),
             ),
@@ -604,6 +617,16 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
             _summary('Schritt 1: Form', _gestaltCtrl.text),
             _summary('Schritt 2: Sinne', _sensoryCtrl.text),
             _summary('Schritt 3: Einzelheiten', _sketchCtrl.text),
+            const SizedBox(height: 16),
+            const OriginalSeiten(
+              titel: 'So sahen die echten Versuche aus',
+              text: 'Für die CIA und die US-Armee zeichneten Versuchspersonen '
+                  'in den 1970er Jahren Orte, die sie nicht kannten. Hier '
+                  'sind zwei Skizzen aus den freigegebenen Akten und das, was '
+                  'die Prüfer dazu schrieben. Vergleich sie mit deinem '
+                  'eigenen Versuch.',
+              bilder: fernwahrnehmungSkizzen,
+            ),
           ],
         ),
       );

@@ -65,7 +65,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       evidence:
           'Kälte regt das braune Fettgewebe an (van Marken Lichtenbelt 2009) und macht wach. Mit Herzproblemen vorher den Arzt fragen.',
       target: '2-3 Min < 15°C',
-      wikiQuery: 'Wim_Hof',
+      wikiQuery: 'Winterbaden',
     ),
     _Practice(
       id: 'sauna',
@@ -115,7 +115,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       evidence:
           'Kleine Studien fanden nach Achtsamkeitstraining eine geringere Aktivität von Entzündungsgenen (Creswell 2012, Black 2013).',
       target: '15-30 Min täglich',
-      wikiQuery: 'Achtsamkeit',
+      wikiQuery: 'Achtsamkeit_(Geistesgegenwart)',
     ),
     _Practice(
       id: 'polyphenols',
@@ -155,7 +155,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       evidence:
           'Bei einsamen Menschen sind Entzündungsgene aktiver (Cole 2013).',
       target: 'Tägliches tiefes Gespräch',
-      wikiQuery: 'Soziale_Bindung',
+      wikiQuery: 'Soziale_Unterstützung',
     ),
     _Practice(
       id: 'breath',

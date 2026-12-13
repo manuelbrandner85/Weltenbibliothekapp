@@ -47,7 +47,7 @@ class _SynchronizitaetenLoggerScreenState
     _SyncCat('numbers', '🔢 Zahlen-Muster', Color(0xFF1EDCF4)),
     _SyncCat('animals', '🦅 Tier-Begegnung', Color(0xFF66BB6A)),
     _SyncCat('meeting', '👋 Begegnung', Color(0xFFFFA726)),
-    _SyncCat('dream', '🌙 Traum→Realität', Color(0xFF7C4DFF)),
+    _SyncCat('dream', '🌙 Traum wurde wahr', Color(0xFF7C4DFF)),
     _SyncCat('coincidence', '🎯 Zufall mit Sinn', Color(0xFFEC407A)),
     _SyncCat('sign', '🪧 Zeichen', Color(0xFFFFD700)),
   ];
@@ -150,7 +150,7 @@ class _SynchronizitaetenLoggerScreenState
       } else {
         if (mounted) {
           setState(() {
-            _aiInsight = '⚠️ AI HTTP ${res.statusCode}';
+            _aiInsight = 'Das hat nicht geklappt. Bitte versuch es später noch einmal.';
             _loadingAi = false;
           });
         }
@@ -206,7 +206,7 @@ class _SynchronizitaetenLoggerScreenState
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('NEUER MAGISCHER MOMENT',
+                            const Text('Neuer magischer Moment',
                                 style: TextStyle(
                                     color: _gold,
                                     fontSize: 12,
@@ -214,7 +214,7 @@ class _SynchronizitaetenLoggerScreenState
                                     fontWeight: FontWeight.w700)),
                             const SizedBox(height: 4),
                             Text(
-                              'Sammle bedeutsame Zufälle. Bei 5+ Einträgen erkennt die KI dein Muster.',
+                              'Sammle bedeutsame Zufälle. Ab fünf Einträgen sucht die KI nach einem Muster.',
                               style: TextStyle(
                                   color: Colors.white.withValues(alpha: 0.6),
                                   fontSize: 14,
@@ -264,7 +264,7 @@ class _SynchronizitaetenLoggerScreenState
                                   color: Colors.white, fontSize: 14),
                               decoration: InputDecoration(
                                 hintText:
-                                    'z. B. "An Mutter gedacht — sie hat angerufen"',
+                                    'z. B. "An Mutter gedacht, dann rief sie an"',
                                 hintStyle:
                                     const TextStyle(color: Colors.white38),
                                 filled: true,
@@ -282,7 +282,7 @@ class _SynchronizitaetenLoggerScreenState
                               child: ElevatedButton.icon(
                                 onPressed: _save,
                                 icon: const Icon(Icons.add_rounded, size: 16),
-                                label: const Text('LOGGEN',
+                                label: const Text('Eintragen',
                                     style: TextStyle(
                                         fontWeight: FontWeight.bold,
                                         letterSpacing: 1.5)),
@@ -307,8 +307,8 @@ class _SynchronizitaetenLoggerScreenState
                       : const Icon(Icons.insights_rounded),
                   label: Text(
                       _loadingAi
-                          ? 'Alchemist sucht Muster…'
-                          : 'MUSTER-ANALYSE (AI)',
+                          ? 'Die KI sucht nach Mustern …'
+                          : 'Nach Mustern suchen (KI)',
                       style: const TextStyle(
                           fontWeight: FontWeight.bold, letterSpacing: 1.5)),
                   style: ElevatedButton.styleFrom(
@@ -328,7 +328,7 @@ class _SynchronizitaetenLoggerScreenState
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('ALCHEMIST · MUSTER',
+                          const Text('Was die KI darin sieht',
                               style: TextStyle(
                                   color: _gold,
                                   fontSize: 12,
@@ -393,8 +393,8 @@ class _SynchronizitaetenLoggerScreenState
 
   String _fmt(DateTime dt) {
     final d = DateTime.now().difference(dt);
-    if (d.inHours < 1) return 'vor ${d.inMinutes}m';
-    if (d.inDays < 1) return 'vor ${d.inHours}h';
+    if (d.inHours < 1) return 'vor ${d.inMinutes} Min.';
+    if (d.inDays < 1) return 'vor ${d.inHours} Std.';
     return '${dt.day}.${dt.month}.';
   }
 }

@@ -183,9 +183,6 @@ class _WissenskarteBlattState extends State<WissenskarteBlatt> {
                           : '${events[i].titel}: ${events[i].beschreibung}',
                   quelle: events[i].quelle,
                   url: events[i].url,
-                  beleg: events[i].quelle == 'Wikidata'
-                      ? Beleg.belegt
-                      : Beleg.berichtet,
                   last: i == events.length - 1,
                 ),
             ],

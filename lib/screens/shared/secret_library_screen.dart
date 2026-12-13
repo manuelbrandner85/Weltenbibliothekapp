@@ -1,456 +1,165 @@
-// 📚 Secret Library Screen — Die Geheime Bibliothek
-//
-// Für alle offen. Zeigt Bücher in 6 Kategorien.
+// Short German summaries of famous sources, with the way to the original.
+// Open to everyone.
 
-import 'package:weltenbibliothek/utils/wb_error_text.dart';
-import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
-import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:http/http.dart' as http;
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../config/api_config.dart';
+import '../../data/lehre/lehre_wege.dart';
+import '../../widgets/wb/wb_box_decoration.dart';
+import '../../widgets/wb/wb_world_home.dart';
 import 'book_detail_screen.dart';
-import '../../widgets/wb_empty_text.dart';
+import 'erklaert/erklaert_screen.dart';
+
+typedef QuellenLader = Future<List<Map<String, dynamic>>> Function(
+    String kategorie);
 
 class SecretLibraryScreen extends StatefulWidget {
-  const SecretLibraryScreen({super.key, this.only});
+  const SecretLibraryScreen({super.key, this.only, this.lader});
 
   /// Category keys to show (for example the ones of one world). All if null.
   final List<String>? only;
+
+  /// Replaces the server in tests.
+  final QuellenLader? lader;
+
+  static const kategorien = {
+    'cia': 'CIA',
+    'hermetik': 'Hermetik',
+    'alchemie': 'Alchemie',
+    'quantenphysik': 'Quantenphysik',
+    'philosophie': 'Philosophie',
+    'mystik': 'Mystik',
+  };
 
   @override
   State<SecretLibraryScreen> createState() => _SecretLibraryScreenState();
 }
 
-class _SecretLibraryScreenState extends State<SecretLibraryScreen>
-    with TickerProviderStateMixin {
-  // dart2js stolpert über const List<Record> → final Liste umgangen.
-  static final List<(String, String)> _all = <(String, String)>[
-    ('CIA', 'cia'),
-    ('Hermetik', 'hermetik'),
-    ('Alchemie', 'alchemie'),
-    ('Quantenphysik', 'quantenphysik'),
-    ('Philosophie', 'philosophie'),
-    ('Mystik', 'mystik'),
+class _SecretLibraryScreenState extends State<SecretLibraryScreen> {
+  final _buecher = <String, List<Map<String, dynamic>>>{};
+  final _fehler = <String>{};
+  late final List<String> _keys = [
+    for (final k in SecretLibraryScreen.kategorien.keys)
+      if (widget.only?.contains(k) ?? true) k,
   ];
-
-  late final List<(String, String)> _categories = widget.only == null
-      ? _all
-      : _all.where((c) => widget.only!.contains(c.$2)).toList();
-
-  late final AnimationController _candleCtrl;
-  late final TabController _tabCtrl;
+  late String _key = _keys.isEmpty ? '' : _keys.first;
 
   @override
   void initState() {
     super.initState();
-    _candleCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 5),
-    )..repeat(reverse: true);
-    _tabCtrl = TabController(length: _categories.length, vsync: this);
+    if (_key.isNotEmpty) _lade(_key);
   }
 
-  @override
-  void dispose() {
-    _candleCtrl.dispose();
-    _tabCtrl.dispose();
-    super.dispose();
+  static Future<List<Map<String, dynamic>>> _vomServer(String key) async {
+    final res = await http
+        .get(
+          Uri.parse(
+              '${ApiConfig.workerUrl}/api/bibliothek/books?category=$key'),
+          headers: ApiConfig.publicHeaders,
+        )
+        .timeout(const Duration(seconds: 15));
+    if (res.statusCode < 200 || res.statusCode >= 300) {
+      throw StateError('HTTP ${res.statusCode}');
+    }
+    final json = jsonDecode(utf8.decode(res.bodyBytes));
+    final items = json is Map ? json['books'] : json;
+    return [
+      if (items is List)
+        for (final e in items)
+          if (e is Map) Map<String, dynamic>.from(e),
+    ];
+  }
+
+  Future<void> _lade(String key) async {
+    try {
+      final b = await (widget.lader ?? _vomServer)(key);
+      if (!mounted) return;
+      setState(() {
+        _buecher[key] = b;
+        _fehler.remove(key);
+      });
+    } catch (e) {
+      if (kDebugMode) debugPrint('sources $key: $e');
+      if (mounted) setState(() => _fehler.add(key));
+    }
+  }
+
+  void _waehle(String name) {
+    final key = _keys
+        .firstWhere((k) => SecretLibraryScreen.kategorien[k] == name);
+    setState(() => _key = key);
+    if (!_buecher.containsKey(key)) _lade(key);
   }
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(
-      backgroundColor: const Color(0xFF13100E),
-      body: Stack(
-        children: [
-          // Candle Glow Animation
-          AnimatedBuilder(
-            animation: _candleCtrl,
-            builder: (context, _) {
-              final t = _candleCtrl.value;
-              return Positioned.fill(
-                child: DecoratedBox(
-                  decoration: WBBoxDecoration(
-                    gradient: RadialGradient(
-                      center: const Alignment(0, -0.6),
-                      radius: 1.2 + math.sin(t * math.pi * 2) * 0.05,
-                      colors: [
-                        const Color(0xFFEBBE3A)
-                            .withValues(alpha: 0.10 + t * 0.04),
-                        const Color(0xFF13100E).withValues(alpha: 0.95),
-                        const Color(0xFF13100E),
-                      ],
-                      stops: const [0.0, 0.55, 1.0],
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-          SafeArea(
-            child: _buildLibrary(),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildLibrary() {
-    return Column(
+    final liste = _buecher[_key];
+    return WBSubPage(
+      world: WBWorld.neutral,
+      title: 'Originalquellen',
+      onRefresh: () => _lade(_key),
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(8, 4, 16, 0),
-          child: Row(
-            children: [
-              IconButton(
-                tooltip: 'Zurück',
-                icon: const Icon(Icons.arrow_back, color: Color(0xFFF5E6C8)),
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-              const Text('📚', style: TextStyle(fontSize: 20)),
-              const SizedBox(width: 10),
-              const Expanded(
-                child: Text(
-                  'Die Geheime Bibliothek',
-                  style: TextStyle(
-                    color: Color(0xFFF5E6C8),
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-              ),
-            ],
-          ),
+        const Text(
+          'Berühmte Schriften und Akten, kurz auf Deutsch erklärt. Von hier '
+          'kommst du zum Original. Manche Werke stehen ganz auf Deutsch in '
+          'der App, dann führt ein Weg dorthin.',
+          style: erklaertText,
         ),
-        Container(
-          margin: const EdgeInsets.symmetric(horizontal: 8),
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(
-                color: const Color(0xFFEBBE3A).withValues(alpha: 0.3),
+        const SizedBox(height: 14),
+        if (_keys.length > 1)
+          FilterZeile(
+            namen: [
+              for (final k in _keys) SecretLibraryScreen.kategorien[k]!,
+            ],
+            gewaehlt: SecretLibraryScreen.kategorien[_key]!,
+            onWahl: _waehle,
+          ),
+        const SizedBox(height: 6),
+        if (liste == null && _fehler.contains(_key)) ...[
+          const SizedBox(height: 18),
+          const Text(
+            'Die Liste ließ sich gerade nicht laden. Bitte prüf deine '
+            'Verbindung.',
+            style: erklaertText,
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () {
+              setState(() => _fehler.remove(_key));
+              _lade(_key);
+            },
+            icon: const Icon(Icons.refresh_rounded),
+            label: const Text('Noch einmal versuchen'),
+          ),
+        ] else if (liste == null)
+          const Padding(
+            padding: EdgeInsets.only(top: 36),
+            child: Center(child: CircularProgressIndicator()),
+          )
+        else if (liste.isEmpty)
+          const Padding(
+            padding: EdgeInsets.only(top: 18),
+            child: Text('Hier steht noch nichts.', style: erklaertText),
+          )
+        else
+          for (final b in liste)
+            BildZeile(
+              oben: [
+                if (b['year'] != null) '${b['year']}',
+                if (deutschInDerApp.containsKey(b['external_url']))
+                  'auf Deutsch in der App',
+              ].join(' · '),
+              titel: '${b['title'] ?? 'Ohne Titel'}',
+              unter: '${b['author'] ?? 'Unbekannt'}',
+              onTap: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(builder: (_) => BookDetailScreen(book: b)),
               ),
             ),
-          ),
-          child: TabBar(
-            controller: _tabCtrl,
-            isScrollable: true,
-            tabAlignment: TabAlignment.start,
-            labelColor: const Color(0xFFEBBE3A),
-            unselectedLabelColor:
-                const Color(0xFFFFDE66).withValues(alpha: 0.55),
-            indicatorColor: const Color(0xFFEBBE3A),
-            indicatorWeight: 2.5,
-            labelStyle: const TextStyle(
-                fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0),
-            tabs: _categories.map((c) => Tab(text: c.$1)).toList(),
-          ),
-        ),
-        Expanded(
-          child: TabBarView(
-            controller: _tabCtrl,
-            children: _categories
-                .map((c) => _BookGrid(category: c.$2, key: ValueKey(c.$2)))
-                .toList(),
-          ),
-        ),
       ],
     );
   }
-}
-
-// ════════════════════════════════════════════════════════════════════
-// _BookGrid — pro Kategorie eigene Fetch + Cache
-// ════════════════════════════════════════════════════════════════════
-
-class _BookGrid extends StatefulWidget {
-  final String category;
-  const _BookGrid({super.key, required this.category});
-
-  @override
-  State<_BookGrid> createState() => _BookGridState();
-}
-
-class _BookGridState extends State<_BookGrid>
-    with AutomaticKeepAliveClientMixin {
-  List<Map<String, dynamic>>? _books;
-  bool _loading = true;
-  String? _error;
-
-  @override
-  bool get wantKeepAlive => true;
-
-  @override
-  void initState() {
-    super.initState();
-    _fetch();
-  }
-
-  Future<void> _fetch() async {
-    if (!mounted) return;
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    try {
-      final res = await http
-          .get(
-            Uri.parse(
-                '${ApiConfig.workerUrl}/api/bibliothek/books?category=${widget.category}'),
-            headers: ApiConfig.publicHeaders,
-          )
-          .timeout(const Duration(seconds: 15));
-      if (res.statusCode < 200 || res.statusCode >= 300) {
-        throw HttpException('HTTP ${res.statusCode}');
-      }
-      final json = jsonDecode(res.body);
-      final List items = (json is Map && json['books'] is List)
-          ? json['books'] as List
-          : (json is List ? json : const []);
-      final books = items
-          .whereType<Map>()
-          .map((e) => Map<String, dynamic>.from(e))
-          .toList();
-      if (!mounted) return;
-      setState(() {
-        _books = books;
-        _loading = false;
-      });
-    } catch (e) {
-      if (kDebugMode) debugPrint('⚠️ SecretLibrary fetch: $e');
-      if (!mounted) return;
-      setState(() {
-        _error = wbErrorText(e);
-        _loading = false;
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    super.build(context);
-    if (_loading) return const _ShimmerGrid();
-    if (_error != null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.cloud_off, color: Color(0xFFEBBE3A), size: 40),
-              const SizedBox(height: 12),
-              const Text(
-                'Bücher konnten nicht geladen werden.',
-                style: TextStyle(color: Color(0xFFEBE3D2)),
-              ),
-              const SizedBox(height: 12),
-              ElevatedButton(
-                onPressed: _fetch,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFEBBE3A),
-                  foregroundColor: const Color(0xFF13100E),
-                ),
-                child: const Text('Erneut versuchen'),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-    final books = _books ?? const [];
-    if (books.isEmpty) {
-      return const Center(
-        child: WBEmptyText(
-          'Noch keine Bücher in dieser Kategorie.',
-          style: TextStyle(color: Color(0xFFFFDE66)),
-        ),
-      );
-    }
-    return RefreshIndicator(
-      color: const Color(0xFFEBBE3A),
-      backgroundColor: const Color(0xFF211D19),
-      onRefresh: _fetch,
-      child: GridView.builder(
-        padding: const EdgeInsets.all(14),
-        physics: const AlwaysScrollableScrollPhysics(),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 12,
-          childAspectRatio: 0.68,
-        ),
-        itemCount: books.length,
-        itemBuilder: (_, i) => _BookCard(book: books[i]),
-      ),
-    );
-  }
-}
-
-// ════════════════════════════════════════════════════════════════════
-// _BookCard
-// ════════════════════════════════════════════════════════════════════
-
-class _BookCard extends StatelessWidget {
-  final Map<String, dynamic> book;
-  const _BookCard({required this.book});
-
-  Color get _coverColor {
-    final hex = book['cover_color'] as String?;
-    if (hex != null && hex.startsWith('#') && hex.length == 7) {
-      try {
-        return Color(int.parse('FF${hex.substring(1)}', radix: 16));
-      } catch (e) {
-        if (kDebugMode) debugPrint('secret_library_screen: silent catch -> $e');
-      }
-    }
-    return const Color(0xFF5D4037);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final id = (book['id'] as String?) ?? (book['title'] as String? ?? '');
-    final title = (book['title'] as String?) ?? 'Ohne Titel';
-    final author = (book['author'] as String?) ?? 'Unbekannt';
-    final year = book['year']?.toString() ?? '';
-
-    return InkWell(
-      borderRadius: BorderRadius.circular(12),
-      onTap: () {
-        Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => BookDetailScreen(book: book)),
-        );
-      },
-      child: Hero(
-        tag: 'book_cover_$id',
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: WBBoxDecoration(
-            gradient: LinearGradient(
-              colors: [_coverColor, _coverColor.withValues(alpha: 0.75)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-                color: const Color(0xFFEBBE3A).withValues(alpha: 0.35)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.5),
-                blurRadius: 8,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Icon(Icons.menu_book, color: Color(0xFFF5E6C8), size: 26),
-              const Spacer(),
-              Text(
-                title,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: Color(0xFFF5E6C8),
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14,
-                  height: 1.25,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                author,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: Color(0xFFFFDE66),
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              if (year.isNotEmpty)
-                Text(
-                  year,
-                  style: TextStyle(
-                    color: const Color(0xFFFFDE66).withValues(alpha: 0.7),
-                    fontSize: 14,
-                    fontStyle: FontStyle.italic,
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ════════════════════════════════════════════════════════════════════
-// _ShimmerGrid — animierte Pergament-Skeletons
-// ════════════════════════════════════════════════════════════════════
-
-class _ShimmerGrid extends StatefulWidget {
-  const _ShimmerGrid();
-  @override
-  State<_ShimmerGrid> createState() => _ShimmerGridState();
-}
-
-class _ShimmerGridState extends State<_ShimmerGrid>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _c;
-  @override
-  void initState() {
-    super.initState();
-    _c = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 1100))
-      ..repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return GridView.builder(
-      padding: const EdgeInsets.all(14),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-        childAspectRatio: 0.68,
-      ),
-      itemCount: 6,
-      itemBuilder: (_, __) {
-        return AnimatedBuilder(
-          animation: _c,
-          builder: (_, __) {
-            return Container(
-              decoration: WBBoxDecoration(
-                color: const Color(0xFF2E2823)
-                    .withValues(alpha: 0.4 + _c.value * 0.25),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: const Color(0xFFEBBE3A).withValues(alpha: 0.15),
-                ),
-              ),
-            );
-          },
-        );
-      },
-    );
-  }
-}
-
-class HttpException implements Exception {
-  final String message;
-  HttpException(this.message);
-  @override
-  String toString() => message;
 }

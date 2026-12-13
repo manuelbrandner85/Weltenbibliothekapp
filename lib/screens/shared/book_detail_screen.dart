@@ -4,8 +4,10 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../data/lehre/lehre_wege.dart';
 import '../../services/wissen_service.dart' show WissenOrt, buchWelt;
 import '../../widgets/wissen/lese_begleiter.dart';
+import 'erklaert/verweis_zeile.dart';
 
 class BookDetailScreen extends StatelessWidget {
   final Map<String, dynamic> book;
@@ -151,7 +153,7 @@ class BookDetailScreen extends StatelessWidget {
                   const SizedBox(height: 24),
                 ],
                 if (insights.isNotEmpty) ...[
-                  _section('Kern-Einsichten'),
+                  _section('Das Wichtigste'),
                   const SizedBox(height: 10),
                   ...insights.whereType<String>().map(
                         (s) => Padding(
@@ -194,8 +196,12 @@ class BookDetailScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 24),
                 ],
+                if (deutschInDerApp[externalUrl] case final weg?) ...[
+                  VerweisZeile(weg),
+                  const SizedBox(height: 18),
+                ],
                 if (related.isNotEmpty) ...[
-                  _section('Verknüpfte Module'),
+                  _section('Passt dazu'),
                   const SizedBox(height: 10),
                   Wrap(
                     spacing: 8,

@@ -109,7 +109,9 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
               },
             ),
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 12),
+          const TarotStilSchalter(),
+          const SizedBox(height: 12),
           if (card == null) ...[
             const Text(
               'Denk kurz an deinen Tag. Dann zieh deine Karte, sie gilt bis '
@@ -139,6 +141,8 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
                 fontWeight: FontWeight.w600,
               ),
             ),
+            const SizedBox(height: 18),
+            TarotDeutungKarte(card, mitBild: true),
             const SizedBox(height: 18),
             SpiritForYou(
               source: 'Tageskarte ${card.name}',

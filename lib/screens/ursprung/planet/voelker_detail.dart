@@ -1,4 +1,4 @@
-// Indigene Sprachen – Detailseite eines Volkes.
+// Völker der Erde – Detailseite eines Volkes.
 //
 // I2 Live-Daten mit Herkunft: Glottolog (Klassifikation, Gefährdung,
 //    Makroregion) und deutscher Wikipedia-Kurztext über den Worker
@@ -13,11 +13,14 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../config/api_config.dart';
+import '../../../data/erklaert/erklaert_modell.dart' show Verweis;
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_wiki_picture.dart';
+import '../../shared/erklaert/verweis_zeile.dart';
 import 'voelker_daten.dart';
+import 'voelker_stimmen.dart';
 
 const Color _kCyan = Color(0xFF00E9BB);
 const Color _kSurface = Color(0xFF0E0A08);
@@ -163,6 +166,14 @@ class _VolkDetailScreenState extends State<VolkDetailScreen> {
               'Weltbild und Überlieferung', v.weltbild),
           _textAbschnitt(
               Icons.eco_rounded, 'Naturwissen und Besonderes', v.naturwissen),
+          ..._stimmen(v),
+          VerweisListe([
+            ...?volkWege[v.id],
+            const Verweis('Was wirklich überliefert ist', 'erklaert',
+                'voelkerwissen'),
+            const Verweis('Weisheit der Urvölker, acht Lektionen', 'lehre',
+                'weisheit_urvoelker'),
+          ], titel: 'Weiter in der App'),
           _liveAbschnitt(v),
           _herkunft(v),
         ],
@@ -358,6 +369,67 @@ class _VolkDetailScreenState extends State<VolkDetailScreen> {
       ),
     );
   }
+
+  List<Widget> _stimmen(Volk v) {
+    final mehr = volkMehr[v.id];
+    if (mehr == null) {
+      return [
+        _textAbschnitt(Icons.forum_outlined, 'Was sie erzählen',
+            volkOhneStimme[v.id] ?? _ohneStimme),
+      ];
+    }
+    final fehlt = [
+      if (mehr.erzaehlung == null) 'keine Erzählung',
+      if (mehr.spruch == null) 'kein Sprichwort',
+      if (mehr.heilwissen == null) 'kein Heilwissen',
+    ];
+    return [
+      if (mehr.erzaehlung case final s?)
+        _stimme(Icons.local_fire_department_outlined, 'Eine Erzählung', s),
+      if (mehr.spruch case final s?)
+        _stimme(Icons.format_quote_rounded, 'Worte und ihre Herkunft', s),
+      if (mehr.heilwissen case final s?)
+        _stimme(Icons.spa_outlined, 'Pflanzen und Heilwissen', s,
+            fuss: 'Das ist Überlieferung und kein Rat zur Behandlung. Frag '
+                'bei Beschwerden eine Ärztin oder einen Arzt.'),
+      if (fehlt.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Text(
+              'Noch nicht dabei: ${fehlt.join(' und ')} mit sicherer Quelle.',
+              style:
+                  const TextStyle(color: _kMuted, fontSize: 14, height: 1.4)),
+        ),
+    ];
+  }
+
+  static const _ohneStimme =
+      'Wir haben noch nichts gefunden, bei dem klar ist, wer es erzählt hat.';
+
+  Widget _stimme(IconData icon, String ueber, VolkStimme s, {String? fuss}) =>
+      _kasten(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _titel(icon, ueber),
+            Text(s.titel,
+                style: const TextStyle(
+                    color: _kCyan, fontSize: 17, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 6),
+            Text(s.text,
+                style:
+                    const TextStyle(color: _kText, fontSize: 15, height: 1.55)),
+            if (fuss != null) ...[
+              const SizedBox(height: 8),
+              Text(fuss,
+                  style: const TextStyle(
+                      color: _kMuted, fontSize: 14, height: 1.4)),
+            ],
+            const SizedBox(height: 10),
+            _linkKnopf('Quelle: ${s.quelle}', s.url),
+          ],
+        ),
+      );
 
   Widget _textAbschnitt(IconData icon, String titel, String text) {
     return _kasten(

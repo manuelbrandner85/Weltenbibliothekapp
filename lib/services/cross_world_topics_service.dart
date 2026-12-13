@@ -3,6 +3,7 @@
 
 import 'package:flutter/foundation.dart';
 
+import '../data/vier_linsen.dart';
 import 'supabase_service.dart';
 
 /// A cross-world topic with one perspective ("lens") per world.
@@ -68,28 +69,35 @@ class CrossWorldTopicsService {
           .map((e) =>
               CrossWorldTopic.fromJson(Map<String, dynamic>.from(e as Map)))
           .toList();
-      return list.isEmpty ? _fallback : list;
+      return ergaenzt(list);
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Cross-World-Topics fetch: $e');
-      return _fallback;
+      return _lokal;
     }
   }
 
-  /// Minimal offline fallback (mirrors the v122 seed head).
-  static const List<CrossWorldTopic> _fallback = [
-    CrossWorldTopic(
-      id: 'fallback-mond',
-      slug: 'mond',
-      title: 'Der Mond',
-      subtitle: 'Ein Himmelskörper -- vier Perspektiven',
-      emoji: '🌙',
-      sortOrder: 10,
-      lenses: {
-        'materie': 'Apollo-Missionen und offene Fragen zur Mondlandung.',
-        'energie': 'Mondkalender, Mondphasen und ihr Einfluss auf Rhythmen.',
-        'vorhang': 'Verborgene Mond-Symbolik in Logos, Wappen und Kulten.',
-        'ursprung': 'Schöpfungsmythen: der Mond als Urgottheit und Zeitgeber.',
-      },
-    ),
+  /// Subjects the server does not know yet are added from the app, so a new
+  /// one shows up before the database has it.
+  @visibleForTesting
+  static List<CrossWorldTopic> ergaenzt(List<CrossWorldTopic> vomServer) {
+    final da = {for (final t in vomServer) t.slug};
+    return [
+      ...vomServer,
+      for (final t in _lokal)
+        if (!da.contains(t.slug)) t,
+    ]..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+  }
+
+  static final List<CrossWorldTopic> _lokal = [
+    for (final l in linsen)
+      CrossWorldTopic(
+        id: 'lokal-${l.slug}',
+        slug: l.slug,
+        title: l.titel,
+        subtitle: l.kurz,
+        emoji: l.emoji,
+        sortOrder: l.ordnung,
+        lenses: l.texte,
+      ),
   ];
 }

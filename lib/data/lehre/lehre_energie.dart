@@ -584,6 +584,9 @@ const List<Lehre> lehrenEnergie = [
     world: "energie",
     title: "Stoische Tagesübungen",
     author: "Weltenbibliothek nach Seneca, Epiktet und Mark Aurel",
+    textAsset: "assets/bibliothek/epiktet_handbuechlein.json",
+    source:
+        "Epiktet, Handbüchlein der stoischen Moral, Übersetzung von Carl Conz (1864), gemeinfrei",
     intro:
         "Die Stoa war eine Philosophenschule, die um 300 vor Christus in Athen entstand. Ihre bekanntesten späteren Lehrer sind der Römer Seneca, der freigelassene Sklave Epiktet und der Kaiser Mark Aurel. Für sie war Philosophie keine Theorie, sondern tägliche Übung für ein ruhiges, gerechtes Leben. Die folgenden Übungen stammen aus ihren Schriften und lassen sich ohne Vorwissen umsetzen. Sie ersetzen keine Hilfe in schweren Krisen, können aber den Alltag spürbar leichter machen.",
     lessons: [

@@ -7,6 +7,7 @@ import 'dart:ui';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/tarot_minor_arcana.dart';
+import '../../../data/tarot_original.dart';
 import '../../../data/tarot_sentences.dart';
 import '../../../services/spirit_day.dart';
 import '../../../services/streak_tracking_service.dart';
@@ -14,6 +15,7 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/energie/tarot_original.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_tarot_card.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
@@ -57,6 +59,7 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
           .where((c) =>
               c.name.toLowerCase().contains(q) ||
               c.nameEn.toLowerCase().contains(q) ||
+              c.deutung.bild.toLowerCase().contains(q) ||
               c.keywords.any((k) => k.toLowerCase().contains(q)))
           .toList();
     }
@@ -88,7 +91,9 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
                   _buildSearch(),
                   const SizedBox(height: 10),
                   _buildSuiteFilter(),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 4),
+                  const TarotStilSchalter(),
+                  const SizedBox(height: 4),
                   Padding(
                     padding: const EdgeInsets.only(left: 4),
                     child: Row(children: [
@@ -354,11 +359,30 @@ class _CardDetailSheet extends StatelessWidget {
                           letterSpacing: 0.4)),
                 ),
                 const SizedBox(height: 24),
+                if (card.suit == TarotSuit.major) ...[
+                  Text(
+                    'Der Orden der Goldenen Morgenröte ordnete dieser Karte '
+                    '${_zeichen(card.element)} zu.',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                        color: Colors.white70, fontSize: 14, height: 1.4),
+                  ),
+                  const SizedBox(height: 16),
+                ],
                 _section('Aufrecht', card.meaning, accent),
+                const SizedBox(height: 12),
+                TarotDeutungKarte(card, mitBild: true),
                 const SizedBox(height: 12),
                 _section(
                     'Umgekehrt',
                     '${card.sentence(reversed: true)}\n${card.reversedMeaning}',
+                    Colors.orangeAccent),
+                const SizedBox(height: 12),
+                _section(
+                    'Umgekehrt in Liebe und Arbeit',
+                    '${card.deutung.umgekehrt.liebe}\n'
+                        '${card.deutung.umgekehrt.arbeit}\n'
+                        '${card.deutung.umgekehrt.rat}',
                     Colors.orangeAccent),
                 const SizedBox(height: 12),
                 SpiritForYou(
@@ -409,6 +433,19 @@ class _CardDetailSheet extends StatelessWidget {
       ),
     );
   }
+
+  static String _zeichen(String z) => switch (z) {
+        'Luft' || 'Wasser' || 'Feuer' => 'das Element $z',
+        'Sonne' => 'die Sonne',
+        'Mond' => 'den Mond',
+        'Merkur' ||
+        'Venus' ||
+        'Mars' ||
+        'Jupiter' ||
+        'Saturn' =>
+          'den Planeten $z',
+        _ => 'das Sternzeichen $z',
+      };
 
   Widget _section(String title, String body, Color color) {
     return Container(

@@ -70,7 +70,7 @@ const List<QuantumPhenomenon> kQuantumPhenomena = <QuantumPhenomenon>[
     description:
         'Licht oder Elektronen treten durch zwei schmale Spalte und erzeugen '
         'ein Interferenzmuster auf dem Schirm. Die Intensität I hängt von '
-        'Wellenlänge lambda, Spaltbreite a und Spaltabstand d ab.',
+        'Wellenlänge λ, Spaltbreite a und Spaltabstand d ab.',
     formula: 'I = I₀ · sinc²(β) · cos²(δ)\n'
         'β = π a sin(θ) / λ\n'
         'δ = π d sin(θ) / λ',
@@ -81,15 +81,15 @@ const List<QuantumPhenomenon> kQuantumPhenomena = <QuantumPhenomenon>[
     title: 'Teilchen im Kasten',
     description:
         'Ein Teilchen ist in einem unendlich tiefen Potenzialtopf eingesperrt. '
-        'Die Wellenfunktion psi_n(x) beschreibt seinen Zustand. '
-        'Die Aufenthaltswahrscheinlichkeit ist durch |psi|^2 gegeben.',
+        'Die Wellenfunktion ψₙ(x) beschreibt seinen Zustand. '
+        'Die Aufenthaltswahrscheinlichkeit ist durch |ψ|² gegeben.',
     formula: 'ψₙ(x) = √(2/L) · sin(nπx/L)\n'
         'Eₙ = n²π²ℏ² / (2mL²)',
   ),
   QuantumPhenomenon(
     type: QuantumPhenomenonType.tunneling,
-    tabLabel: 'Tunneling',
-    title: 'Quanten-Tunneling',
+    tabLabel: 'Tunneln',
+    title: 'Tunneln durch eine Wand',
     description:
         'Ein Teilchen kann eine Potenzialbarriere durchdringen, die es '
         'klassisch nicht überwinden könnte. Die Tunnelwahrscheinlichkeit '
@@ -100,10 +100,10 @@ const List<QuantumPhenomenon> kQuantumPhenomena = <QuantumPhenomenon>[
   QuantumPhenomenon(
     type: QuantumPhenomenonType.unschaerfe,
     tabLabel: 'Unschärfe',
-    title: "Heisenberg'sche Unschärferelation",
+    title: 'Heisenbergs Unschärferelation',
     description:
         'Ort und Impuls eines Teilchens können nicht gleichzeitig beliebig '
-        'genau gemessen werden. Wenn Delta_x kleiner wird, wächst Delta_p '
+        'genau gemessen werden. Wenn Δx kleiner wird, wächst Δp '
         'zwangsläufig an.',
     formula: 'Δx · Δp ≥ ℏ / 2\n'
         '(Heisenberg, 1927)',

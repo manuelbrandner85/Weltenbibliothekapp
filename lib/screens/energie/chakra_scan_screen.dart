@@ -10,6 +10,7 @@ import '../../services/spirit_self.dart';
 import '../../services/streak_tracking_service.dart';
 import 'frequency_generator_screen.dart';
 import 'chakra_history_screen.dart';
+import '../../widgets/cinematic/wb_turntable.dart';
 import '../../widgets/spirit_for_you.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
 
@@ -29,7 +30,6 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
   final Map<int, int> _answers = {}; // questionIndex → 0..4 (nie..immer)
 
   late final AnimationController _pulseCtrl;
-  late final Animation<double> _pulse;
 
   @override
   void initState() {
@@ -37,8 +37,6 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
     _pulseCtrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 1800))
       ..repeat(reverse: true);
-    _pulse = Tween(begin: 0.8, end: 1.0)
-        .animate(CurvedAnimation(parent: _pulseCtrl, curve: Curves.easeInOut));
   }
 
   @override
@@ -235,6 +233,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: bg,
+      appBar: _buildBar(),
       body: SafeArea(
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 400),
@@ -248,111 +247,151 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
     );
   }
 
-  Widget _buildIntro(Color accent) {
-    return Column(
-      key: const ValueKey('intro'),
-      children: [
-        AppBar(
-          flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
-          backgroundColor: Colors.transparent,
-          title: const Text('Chakra-Assessment'),
-          elevation: 0,
+  PreferredSizeWidget _buildBar() {
+    if (_step == 0) {
+      return AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+        backgroundColor: Colors.transparent,
+        title: const Text('Chakra-Scan'),
+        elevation: 0,
+      );
+    }
+    if (_step == 1) {
+      return AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        title: Text(
+          _chakras[_currentQ ~/ 3]['name'] as String,
+          style: const TextStyle(fontSize: 16),
         ),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
+        leading: _currentQ > 0
+            ? IconButton(
+                tooltip: 'Zurück',
+                icon: const Icon(Icons.arrow_back_ios_rounded),
+                onPressed: () => setState(() => _currentQ--),
+              )
+            : IconButton(
+                tooltip: 'Schließen',
+                icon: const Icon(Icons.close_rounded),
+                onPressed: () => setState(() => _step = 0),
+              ),
+      );
+    }
+    return AppBar(
+      flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      title: const Text('Dein Chakra-Profil'),
+      actions: [
+        IconButton(
+          icon: const Icon(Icons.history_rounded, color: Color(0xFFBB85FF)),
+          tooltip: 'Verlauf',
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const ChakraHistoryScreen()),
+          ),
+        ),
+        TextButton(
+          onPressed: _restart,
+          child:
+              const Text('Neu', style: TextStyle(color: Color(0xFF7C4DFF))),
+        ),
+      ],
+    );
+  }
+
+  /// Centred, and scrollable when the screen is too low.
+  Widget _mittig(List<Widget> children) => LayoutBuilder(
+        builder: (context, platz) => SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+                minHeight: math.max(0, platz.maxHeight - 48),
+                minWidth: platz.maxWidth - 48),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                AnimatedBuilder(
-                  animation: _pulse,
-                  builder: (_, __) => Transform.scale(
-                    scale: _pulse.value,
-                    child: Container(
-                      width: 120,
-                      height: 120,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: RadialGradient(
-                          colors: [accent, const Color(0xFF0F0D11)],
-                          stops: const [0.3, 1.0],
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                              color: accent.withValues(alpha: 0.4),
-                              blurRadius: 40,
-                              spreadRadius: 10),
-                        ],
-                      ),
-                      child: const Center(
-                        child: Text('☯', style: TextStyle(fontSize: 52)),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 32),
-                const Text(
-                  'Chakra-Analyse',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  '21 Fragen · 7 Chakren · ~3 Minuten\n\nEntdecke welche Energiezentren aktiv sind\nund welche mehr Aufmerksamkeit brauchen.',
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.7),
-                    fontSize: 16,
-                    height: 1.6,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 40),
-                // Chakra-Vorschau
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: _chakras.map((c) {
-                    final color = c['color'] as Color;
-                    return Container(
-                      width: 24,
-                      height: 24,
-                      margin: const EdgeInsets.symmetric(horizontal: 3),
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                              color: color.withValues(alpha: 0.5),
-                              blurRadius: 8)
-                        ],
-                      ),
-                    );
-                  }).toList(),
-                ),
-                const SizedBox(height: 40),
-                ElevatedButton(
-                  onPressed: () => setState(() => _step = 1),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: accent,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 48, vertical: 16),
-                    shape: WBSlabShape(
-                      borderRadius: BorderRadius.circular(50),
-                    ),
-                  ),
-                  child: const Text(
-                    'Assessment starten',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ],
+              children: children,
             ),
           ),
         ),
-      ],
+      );
+
+  Widget _buildIntro(Color accent) {
+    return KeyedSubtree(
+      key: const ValueKey('intro'),
+      child: _mittig([
+        const WBTurntable(
+          atlas: 'assets/models/turntables/chakra_body.webp',
+          semanticLabel: 'Mensch mit den sieben Chakren',
+          placeholder: Image(
+            image: AssetImage('assets/images/icons3d/chakras.webp'),
+          ),
+          frames: 36,
+          columns: 6,
+          size: 240,
+        ),
+        const SizedBox(height: 32),
+        const Text(
+          'Wie geht es deinen Chakren?',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 28,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          '21 Fragen zu sieben Chakren, etwa drei Minuten. Danach siehst du, '
+          'welche Bereiche sich stark anfühlen und welche Ruhe brauchen.',
+          style: TextStyle(
+            color: Colors.white.withValues(alpha: 0.7),
+            fontSize: 16,
+            height: 1.6,
+          ),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 40),
+        // Chakra-Vorschau
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: _chakras.map((c) {
+            final color = c['color'] as Color;
+            return Container(
+              width: 24,
+              height: 24,
+              margin: const EdgeInsets.symmetric(horizontal: 3),
+              decoration: BoxDecoration(
+                color: color,
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                      color: color.withValues(alpha: 0.5),
+                      blurRadius: 8)
+                ],
+              ),
+            );
+          }).toList(),
+        ),
+        const SizedBox(height: 40),
+        ElevatedButton(
+          onPressed: () => setState(() => _step = 1),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: accent,
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(
+                horizontal: 48, vertical: 16),
+            shape: WBSlabShape(
+              borderRadius: BorderRadius.circular(50),
+            ),
+          ),
+          child: const Text(
+            'Los geht es',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
+        ),
+      ]),
     );
   }
 
@@ -368,26 +407,6 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
     return Column(
       key: ValueKey('q_$_currentQ'),
       children: [
-        AppBar(
-          flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          title: Text(
-            '${chakra['emoji']} ${chakra['name']}',
-            style: const TextStyle(fontSize: 16),
-          ),
-          leading: _currentQ > 0
-              ? IconButton(
-                  tooltip: 'Zurück',
-                  icon: const Icon(Icons.arrow_back_ios_rounded),
-                  onPressed: () => setState(() => _currentQ--),
-                )
-              : IconButton(
-                  tooltip: 'Schließen',
-                  icon: const Icon(Icons.close_rounded),
-                  onPressed: () => setState(() => _step = 0),
-                ),
-        ),
         // Progress
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -425,98 +444,92 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
           ),
         ),
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // Chakra-Symbol
-                Container(
-                  width: 70,
-                  height: 70,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: color.withValues(alpha: 0.15),
+          child: _mittig([
+            // Chakra-Symbol
+            Container(
+              width: 70,
+              height: 70,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: color.withValues(alpha: 0.15),
+                border: Border.all(
+                    color: color.withValues(alpha: 0.4), width: 2),
+              ),
+              child: Center(
+                child: WBEmojiIcon(chakra['emoji'] as String, size: 32),
+              ),
+            ),
+            const SizedBox(height: 24),
+            Text(
+              qs[qIdx] as String,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+                height: 1.4,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 40),
+            // Antwort-Buttons
+            ...List.generate(5, (i) {
+              final isSelected = _answers[_currentQ] == i;
+              return GestureDetector(
+                onTap: () => _answer(i),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  margin: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 20, vertical: 14),
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
+                    color: isSelected
+                        ? color.withValues(alpha: 0.25)
+                        : Colors.white.withValues(alpha: 0.05),
+                    borderRadius: BorderRadius.circular(14),
                     border: Border.all(
-                        color: color.withValues(alpha: 0.4), width: 2),
+                      color: isSelected
+                          ? color
+                          : Colors.white.withValues(alpha: 0.1),
+                      width: isSelected ? 1.5 : 1,
+                    ),
                   ),
-                  child: Center(
-                    child: WBEmojiIcon(chakra['emoji'] as String, size: 32),
-                  ),
-                ),
-                const SizedBox(height: 24),
-                Text(
-                  qs[qIdx] as String,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                    height: 1.4,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 40),
-                // Antwort-Buttons
-                ...List.generate(5, (i) {
-                  final isSelected = _answers[_currentQ] == i;
-                  return GestureDetector(
-                    onTap: () => _answer(i),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 180),
-                      margin: const EdgeInsets.only(bottom: 10),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 14),
-                      decoration: WBBoxDecoration(
-                        world: WBWorld.energie,
-                        color: isSelected
-                            ? color.withValues(alpha: 0.25)
-                            : Colors.white.withValues(alpha: 0.05),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(
-                          color: isSelected
-                              ? color
-                              : Colors.white.withValues(alpha: 0.1),
-                          width: isSelected ? 1.5 : 1,
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 20,
+                        height: 20,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: isSelected ? color : Colors.transparent,
+                          border: Border.all(
+                            color: isSelected
+                                ? color
+                                : Colors.white.withValues(alpha: 0.3),
+                          ),
+                        ),
+                        child: isSelected
+                            ? const Icon(Icons.check,
+                                color: Colors.white, size: 13)
+                            : null,
+                      ),
+                      const SizedBox(width: 12),
+                      Text(
+                        _answerLabels[i],
+                        style: TextStyle(
+                          color: isSelected ? Colors.white : Colors.white70,
+                          fontSize: 16,
+                          fontWeight: isSelected
+                              ? FontWeight.w600
+                              : FontWeight.normal,
                         ),
                       ),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 20,
-                            height: 20,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: isSelected ? color : Colors.transparent,
-                              border: Border.all(
-                                color: isSelected
-                                    ? color
-                                    : Colors.white.withValues(alpha: 0.3),
-                              ),
-                            ),
-                            child: isSelected
-                                ? const Icon(Icons.check,
-                                    color: Colors.white, size: 13)
-                                : null,
-                          ),
-                          const SizedBox(width: 12),
-                          Text(
-                            _answerLabels[i],
-                            style: TextStyle(
-                              color: isSelected ? Colors.white : Colors.white70,
-                              fontSize: 16,
-                              fontWeight: isSelected
-                                  ? FontWeight.w600
-                                  : FontWeight.normal,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                }),
-              ],
-            ),
-          ),
+                    ],
+                  ),
+                ),
+              );
+            }),
+          ]),
         ),
       ],
     );
@@ -533,27 +546,6 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
     return Column(
       key: const ValueKey('result'),
       children: [
-        AppBar(
-          flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          title: const Text('Dein Chakra-Profil'),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.history_rounded, color: Color(0xFFBB85FF)),
-              tooltip: 'Verlauf',
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const ChakraHistoryScreen()),
-              ),
-            ),
-            TextButton(
-              onPressed: _restart,
-              child:
-                  const Text('Neu', style: TextStyle(color: Color(0xFF7C4DFF))),
-            ),
-          ],
-        ),
         Expanded(
           child: ListView(
             padding: const EdgeInsets.all(16),

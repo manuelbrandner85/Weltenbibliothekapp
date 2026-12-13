@@ -41,17 +41,17 @@ class _CinematicIntroState extends State<CinematicIntro>
 
   // Vorgeschlagene Themen (rotieren)
   static const List<String> _suggestions = [
-    'WEF',
-    'Pfizer',
+    'Contergan',
     'BlackRock',
+    'Atlantik-Brücke',
+    'Handystrahlung',
+    'Agenda 2030',
     'MK Ultra',
     'Bilderberg',
-    'Klaus Schwab',
     'Bohemian Grove',
     'Operation Mockingbird',
-    'Epstein-Insel',
+    'Weltwirtschaftsforum',
     'JFK Akten',
-    'Tartaria',
     'CERN',
   ];
 

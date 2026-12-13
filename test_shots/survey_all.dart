@@ -28,6 +28,12 @@ import 'package:weltenbibliothek/screens/energie/deine_muster_screen.dart' as ww
 import 'package:weltenbibliothek/screens/vorhang/quellen_muster_screen.dart' as ww2;
 import 'package:weltenbibliothek/screens/vorhang/symbol_ursprung_screen.dart' as ww3;
 import 'package:weltenbibliothek/data/akten/akten_katalog.dart' as ak1;
+import 'package:weltenbibliothek/data/vorhang/mappen.dart' as vh1;
+import 'package:weltenbibliothek/screens/vorhang/bilder_luegen_screen.dart' as vh6;
+import 'package:weltenbibliothek/screens/vorhang/versuche_screen.dart' as vh5;
+import 'package:weltenbibliothek/data/vorhang/koerpersprache.dart' as vh4;
+import 'package:weltenbibliothek/screens/vorhang/gespraech_screen.dart' as vh2;
+import 'package:weltenbibliothek/data/vorhang/gespraeche.dart' as vh3;
 import 'package:weltenbibliothek/screens/shared/knowledge_reader_mode.dart' as ar1;
 import 'package:weltenbibliothek/services/unified_knowledge_service.dart' as ar2;
 import 'package:weltenbibliothek/screens/shared/akten/akten_screen.dart' as ak2;
@@ -41,6 +47,10 @@ import 'package:weltenbibliothek/widgets/energie/uebung_tag_karte.dart' as ww6;
 import 'package:weltenbibliothek/widgets/goetter/lebendiger_gott.dart' as ww7;
 import 'package:weltenbibliothek/screens/ursprung/alte_texte_screen.dart' as ww8;
 import 'package:weltenbibliothek/screens/ursprung/wortlinie_screen.dart' as ww9;
+import 'package:weltenbibliothek/data/ursprung/alte_texte.dart' as ur1;
+import 'package:weltenbibliothek/data/ursprung/grosse_fragen.dart' as ur2;
+import 'package:weltenbibliothek/screens/ursprung/grosse_fragen_screen.dart' as ur3;
+import 'package:weltenbibliothek/screens/ursprung/planet/planetenmuster_screen.dart' as ur4;
 import 'package:weltenbibliothek/screens/ursprung/draussen_screen.dart' as ww10;
 import 'package:weltenbibliothek/widgets/welten/wissenskarte_blatt.dart' as ww11;
 import 'package:weltenbibliothek/data/unified_map_data.dart' as ww12;
@@ -122,14 +132,12 @@ import 'package:weltenbibliothek/screens/leaderboard_screen.dart' as s77;
 import 'package:weltenbibliothek/screens/materie/community_tab_modern.dart' as s78;
 import 'package:weltenbibliothek/screens/materie/critical_health_screen.dart' as s79;
 import 'package:weltenbibliothek/screens/materie/event_predictor_screen.dart' as s80;
-import 'package:weltenbibliothek/screens/materie/image_forensics_screen.dart' as s81;
 import 'package:weltenbibliothek/screens/materie/kaninchenbau/kaninchenbau_screen.dart' as s82;
 import 'package:weltenbibliothek/screens/materie/kaninchenbau/screens/investigation_board_screen.dart' as s83;
 import 'package:weltenbibliothek/screens/materie/kaninchenbau/screens/my_investigations_screen.dart' as s84;
 import 'package:weltenbibliothek/screens/materie/materie_karte_tab_pro.dart' as s85;
 import 'package:weltenbibliothek/screens/materie/power_network_mapper_screen.dart' as s86;
 import 'package:weltenbibliothek/screens/materie/recherche_screen.dart' as s88;
-import 'package:weltenbibliothek/screens/materie/search_history_screen.dart' as s89;
 import 'package:weltenbibliothek/screens/materie/tools/ai_detector_tool.dart' as s90;
 import 'package:weltenbibliothek/screens/materie/tools/conflict_database_screen.dart' as s91;
 import 'package:weltenbibliothek/screens/materie/tools/country_compare_tool.dart' as s92;
@@ -189,7 +197,14 @@ import 'package:weltenbibliothek/screens/ursprung/tools/breathmaster_screen.dart
 import 'package:weltenbibliothek/screens/shared/abschluss_pruefung_screen.dart' as lp1;
 import 'package:weltenbibliothek/services/branch_boss_test_service.dart' as lp2;
 import 'package:weltenbibliothek/services/lektion_fragen.dart' as lp3;
-import 'package:weltenbibliothek/screens/ursprung/tools/frequency_generator_screen.dart' as s143;
+import 'package:weltenbibliothek/screens/energie/frequenz_regler_screen.dart' as s143;
+import 'package:weltenbibliothek/screens/energie/merkaba_screen.dart' as s143b;
+import 'package:weltenbibliothek/screens/energie/enneagramm_screen.dart' as s143c;
+import 'package:weltenbibliothek/screens/energie/ikigai_screen.dart' as s143d;
+import 'package:weltenbibliothek/screens/energie/handlinien_screen.dart' as s143e;
+import 'package:weltenbibliothek/screens/energie/krafttiere_screen.dart' as s143f;
+import 'package:weltenbibliothek/screens/energie/goetter_stammbaum_screen.dart' as s143g;
+import 'package:weltenbibliothek/screens/energie/runen_schatz_screen.dart' as s143h;
 import 'package:weltenbibliothek/screens/ursprung/tools/gateway_room_screen.dart' as s144;
 import 'package:weltenbibliothek/screens/ursprung/tools/origin_tools.dart' as s145;
 import 'package:weltenbibliothek/screens/ursprung/tools/reality_architect_screen.dart' as s146;
@@ -206,13 +221,12 @@ import 'package:weltenbibliothek/screens/vorhang/tools/power_tools.dart' as s156
 import 'package:weltenbibliothek/screens/vorhang/vorhang_community_tab.dart' as s157;
 import 'package:weltenbibliothek/screens/vorhang/vorhang_home_tab.dart' as s158;
 import 'package:weltenbibliothek/screens/vorhang/vorhang_map_tab.dart' as s159;
-import 'package:weltenbibliothek/screens/vorhang/vorhang_modules_screen.dart' as s160;
+import 'package:weltenbibliothek/widgets/karten/karten_ort_seite.dart' as ks1;
 import 'package:weltenbibliothek/screens/vorhang/vorhang_research_tab.dart' as s161;
 import 'package:weltenbibliothek/screens/vorhang/vorhang_symbol_decoder_screen.dart' as s162;
 import 'package:weltenbibliothek/data/symbole/symbol_lexikon.dart' as sy1;
 import 'package:weltenbibliothek/screens/vorhang/symbole/symbol_liste_screen.dart' as sy2;
 import 'package:weltenbibliothek/screens/vorhang/symbole/symbol_detail_screen.dart' as sy3;
-import 'package:weltenbibliothek/screens/vorhang_modul_screen.dart' as s163;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:weltenbibliothek/screens/energie_world_screen.dart';
@@ -224,6 +238,15 @@ import 'package:weltenbibliothek/screens/vorhang/vorhang_world_screen.dart';
 
 import 'memory_database.dart';
 import 'package:flutter/material.dart' as lm;
+import 'package:weltenbibliothek/data/besondere_orte.dart' as m2o;
+import 'package:weltenbibliothek/data/erklaert/enthuellungen.dart' as m2e;
+import 'package:weltenbibliothek/data/erklaert/erklaert_katalog.dart' as m2k;
+import 'package:weltenbibliothek/screens/easter_egg/geheime_karte_screen.dart' as m2g;
+import 'package:weltenbibliothek/screens/easter_egg/hidden_facts_screen.dart' as m2f;
+import 'package:weltenbibliothek/screens/materie/verstehen_screen.dart' as m2v;
+import 'package:weltenbibliothek/screens/shared/erklaert/erklaert_screen.dart' as m2s;
+import 'package:weltenbibliothek/screens/shared/vier_linsen_screen.dart' as m2l;
+import 'package:weltenbibliothek/services/cross_world_topics_service.dart' as m2c;
 import 'package:weltenbibliothek/data/lehre/lehre_48_gesetze.dart' as l48;
 import 'package:weltenbibliothek/screens/shared/lehre_screens.dart' as ls;
 import 'package:weltenbibliothek/screens/materie/home_tab_v5.dart' as mh;
@@ -379,9 +402,13 @@ void main() {
     'unseen_quiz': () => const ArchiveQuizScreen(),
     'unseen_listen': () => ArchiveListenScreen(item: archiveAudiobooks.first),
     'unseen_files': () => const ArchiveItemsScreen(title: 'Geheimakten', items: archiveFiles),
+    'unseen_read': () => ArchiveReadScreen(item: archiveFiles.first),
+    'unseen_beings': () => const UnseenListScreen(title: 'Lexikon der Wesen', entries: unseenBeings, arten: unseenArten),
     'unseen_legends': () => const LegendsScreen(),
     'unseen_same': () => SameBeingScreen(group: sameBeings.first),
     'unseen_world': () => const HauntedWorldScreen(),
+    'raetsel_ufo': () => ak2.AktenBereichScreen(world: lt.WBWorld.vorhang, bereich: ak1.aktenUebernatuerlich[1]),
+    'raetsel_wunder': () => ak2.AktenThemaScreen(world: lt.WBWorld.vorhang, thema: ak1.aktenUebernatuerlich[5].themen.first),
     'unseen_today': () => const EarthTodayScreen(),
     'unseen_magnet': () => const MagnetScreen(),
     'unseen_stories': () => const UnseenStoriesScreen(),
@@ -448,6 +475,8 @@ void main() {
     'chakra_history': () => const s61.ChakraHistoryScreen(),
     'chakra_hub': () => const s62.ChakraHubScreen(),
     'chakra_scan': () => const s63.ChakraScanScreen(),
+    'chakra_scan_frage': () => const s63.ChakraScanScreen(),
+    'chakra_scan_ergebnis': () => const s63.ChakraScanScreen(),
     'crystal_library': () => const s64.CrystalLibraryScreen(),
     'dream_journal': () => const s65.DreamJournalScreen(),
     'energie_community_tab_modern': () => const s66.EnergieCommunityTabModern(),
@@ -478,7 +507,6 @@ void main() {
     'community_tab_modern_materiecommunitytabmodern': () => const s78.MaterieCommunityTabModern(),
     'critical_health': () => const s79.CriticalHealthScreen(),
     'event_predictor': () => const s80.EventPredictorScreen(),
-    'image_forensics': () => const s81.ImageForensicsScreen(),
     'kaninchenbau': () => const s82.KaninchenbauScreen(),
     'lehre_bibliothek_vorhang': () =>
         const ls.LehreBibliothekScreen(world: lt.WBWorld.vorhang),
@@ -638,7 +666,6 @@ void main() {
     'materie_karte_tab_pro': () => const s85.MaterieKarteTabPro(),
     'power_network_mapper': () => const s86.PowerNetworkMapperScreen(),
     'recherche': () => const s88.RechercheScreen(),
-    'search_history': () => const s89.SearchHistoryScreen(),
     'ai_detector': () => const s90.AiDetectorTool(),
     'conflict_database': () => const s91.ConflictDatabaseScreen(),
     'country_compare': () => const s92.CountryCompareTool(),
@@ -675,6 +702,20 @@ void main() {
     'epstein_files_simple_epsteinfilessimplescreen': () => const s123.EpsteinFilesSimpleScreen(),
     'research_hub': () => const s124.ResearchHubScreen(),
     'timeline_researchtimelinescreen': () => const s125.ResearchTimelineScreen(),
+    'enthuellung': () => s125.EnthuellungScreen(m2e.enthuellungen.first),
+    'verstehen': () => const m2v.VerstehenScreen(),
+    for (final b in m2k.alleErklaertBereiche) ...{
+      'erklaert_${b.id}': () =>
+          m2s.ErklaertBereichScreen(world: lt.WBWorld.materie, bereich: b),
+      'erklaert_${b.id}_thema': () => m2s.ErklaertThemaScreen(
+          world: lt.WBWorld.materie, bereich: b, thema: b.themen.first),
+    },
+    'verborgene_fakten': () => const m2f.HiddenFactsScreen(),
+    'geheime_karte': () => const m2g.GeheimeKarteScreen(),
+    'besonderer_ort': () => m2g.BesondererOrtScreen(m2o.besondereOrte.first,
+        besucht: false, onBesucht: (_) {}),
+    'vier_linsen': () => m2l.VierLinsenScreen(
+        topic: m2c.CrossWorldTopicsService.ergaenzt(const []).first),
     'push_preferences': () => const s127.PushPreferencesScreen(),
     'artifact_collection': () => const s128.ArtifactCollectionScreen(),
     'avatar': () => const s129.AvatarScreen(),
@@ -743,21 +784,14 @@ void main() {
       s31.GodOracleChatScreen.openWith = 'Isis';
       return const s31.GodOracleChatScreen();
     },
-    'alte_texte': () => const ww8.AlteTexteScreen(initial: [
-          ww5.AltTextInfo(id: 'genesis', titel: 'Schöpfung', stelle: 'Genesis 1,1-5', sprache: 'he', sprachName: 'Hebräisch', kultur: 'Israel'),
-          ww5.AltTextInfo(id: 'ilias', titel: 'Ilias, Anfang', stelle: 'Gesang 1,1-7', sprache: 'grc', sprachName: 'Altgriechisch', kultur: 'Griechenland'),
-        ]),
-    'alt_text': () => const ww8.AltTextScreen(
-          info: ww5.AltTextInfo(id: 'ilias', titel: 'Ilias, Anfang', stelle: 'Gesang 1,1-2', sprache: 'grc', sprachName: 'Altgriechisch', kultur: 'Griechenland'),
-          initial: ww5.AltText(
-            info: ww5.AltTextInfo(id: 'ilias', titel: 'Ilias, Anfang', stelle: 'Gesang 1,1-2', sprache: 'grc', sprachName: 'Altgriechisch', kultur: 'Griechenland'),
-            original: ['μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος', 'οὐλομένην, ἣ μυρί᾽ Ἀχαιοῖς ἄλγε᾽ ἔθηκε'],
-            uebersetzung: ['Sing the rage, goddess, of Achilles son of Peleus,', 'the ruinous rage that brought countless pains to the Achaeans.'],
-            uebersetzungSprache: 'en',
-            deutschMaschinell: 'Singe den Zorn, Göttin, des Achilles, Sohn des Peleus, den verderblichen Zorn, der den Achäern unzählige Schmerzen brachte.',
-            quelleOriginal: ww5.QuelleInfo('Perseus Digital Library', 'https://www.perseus.tufts.edu', lizenz: 'CC BY-SA 3.0'),
-          ),
-        ),
+    'alte_texte': () => const ww8.AlteTexteScreen(),
+    'alt_text': () => ww8.AltTextScreen(werk: ur1.altesWerk('ilias1')!),
+    'alt_text_ohne_original': () =>
+        ww8.AltTextScreen(werk: ur1.altesWerk('totenbuch')!),
+    'grosse_frage': () =>
+        ur3.GrosseFrageScreen(frage: ur2.grosseFragen.first),
+    'spurenkarte': () => const ur3.SpurenkarteScreen(),
+    'planetenmuster': () => const ur4.PlanetenMusterScreen(),
     'wortlinie': () => const ww9.WortlinieScreen(
           initial: ww5.WortLinie(
             wort: 'Ritual',
@@ -829,6 +863,12 @@ void main() {
         world: lt.WBWorld.materie, thema: ak1.aktenMaterie[1].themen.first),
     'akten_recht': () => ak2.AktenBereichScreen(
         world: lt.WBWorld.vorhang, bereich: ak1.aktenVorhang[2]),
+    'akten_deutschland': () => ak2.AktenBereichScreen(
+        world: lt.WBWorld.materie, bereich: ak1.aktenMaterie[3]),
+    'akten_thema_rheinwiesen': () => ak2.AktenThemaScreen(
+        world: lt.WBWorld.materie, thema: ak1.aktenMaterie[3].themen[12]),
+    'akten_schrank': () => ak2.AktenBereichScreen(
+        world: lt.WBWorld.vorhang, bereich: ak1.aktenVorhang[3]),
     'botschaften_tor': () => vb2.BotschaftenScreen(geburt: () async => null),
     'botschaften_logen': () =>
         vb2.BotschaftKapitelScreen(kapitel: vb1.disneyKapitel[1]),
@@ -912,7 +952,14 @@ void main() {
     'quantenphysik': () => const s140.QuantenphysikScreen(),
     'breath_hold_timer': () => const s141.BreathHoldTimerScreen(),
     'breathmaster': () => const s142.BreathmasterScreen(),
-    'frequency_generator_frequencygeneratorscreen': () => const s143.FrequencyGeneratorScreen(),
+    'frequenz_regler': () => const s143.FrequenzReglerScreen(),
+    'merkaba': () => const s143b.MerkabaScreen(),
+    'enneagramm': () => const s143c.EnneagrammScreen(),
+    'ikigai': () => const s143d.IkigaiScreen(),
+    'handlinien': () => const s143e.HandlinienScreen(),
+    'krafttiere': () => const s143f.KrafttiereScreen(),
+    'goetter_stammbaum': () => const s143g.GoetterStammbaumScreen(),
+    'runen_schatz': () => const s143h.RunenSchatzScreen(),
     'gateway_room': () => const s144.GatewayRoomScreen(),
     'origin_tools_biodiversityscreen': () => const s145.BiodiversityScreen(),
     'origin_tools_nightskyscreen': () => const s145.NightSkyScreen(),
@@ -952,14 +999,24 @@ void main() {
     'ursprung_research_tab': () => const s153.UrsprungResearchTab(),
     'ursprung_timeline': () => const s154.UrsprungTimelineScreen(),
     'koerpersprache_decoder': () => const s155.KoerperspracheDecoderScreen(),
+    'koerpersprache_zeichen': () => s155.KoerperZeichenScreen(vh4.koerperZeichen[1]),
+    'koerpersprache_quiz': () => const s155.GesichterQuizScreen(),
     'power_tools_lobbyradarscreen': () => const s156.LobbyRadarScreen(),
     'power_tools_leakssearchscreen': () => const s156.LeaksSearchScreen(),
-    'power_tools_powernetworksscreen': () => const s156.PowerNetworksScreen(),
+    'machtkarte': () => const s159.MachtkarteScreen(start: 'Bilderberg-Konferenz'),
+    'karten_ort_materie': () => ks1.KartenOrtSeite(welt: 'materie', ort: ks1.kartenOrtFinden('materie', 'Hindenburg Katastrophe - Lakehurst')!),
+    'karten_ort_energie': () => ks1.KartenOrtSeite(welt: 'energie', ort: ks1.kartenOrtFinden('energie', 'Kailash')!),
     'vorhang_community_tab': () => const s157.VorhangCommunityTab(),
     'vorhang_home_tab': () => const s158.VorhangHomeTab(),
     'vorhang_map_tab': () => const s159.VorhangMapTab(),
-    'vorhang_modules': () => const s160.VorhangModulesScreen(),
     'vorhang_research_tab': () => const s161.VorhangResearchTab(),
+    'vorhang_mappe': () => ak2.AktenThemaScreen(world: lt.WBWorld.vorhang, thema: vh1.vorhangMappen.themen.first),
+    'vorhang_bilder_luegen': () => const vh6.BilderLuegenScreen(),
+    'vorhang_versuche': () => const vh5.VersucheScreen(),
+    'vorhang_milgram': () => const vh5.MilgramScreen(),
+    'vorhang_asch': () => const vh5.AschScreen(),
+    'vorhang_gespraeche': () => const vh2.GespraecheScreen(),
+    'vorhang_gespraech': () => vh2.GespraechScreen(vh3.vorhangGespraeche.first),
     'vorhang_symbol_decoder': () => const s162.VorhangSymbolDecoderScreen(),
     'symbole_gruppe': () => sy2.SymbolListeScreen(
         titel: sy1.symbolGruppe('aegypten')!.name,
@@ -977,7 +1034,6 @@ void main() {
         sy3.SymbolDetailScreen(symbol: sy1.symbolNachId('wolfsangel')!),
     'symbole_detail_zirkel': () =>
         sy3.SymbolDetailScreen(symbol: sy1.symbolNachId('zirkel_winkel')!),
-    'vorhang_modul': () => const s163.VorhangModulScreen(),
     for (final welt in const ['materie', 'energie', 'vorhang', 'ursprung'])
       'buecher_regal_$welt': () => _regal(welt),
     'buecher_liste': () => _regal('ursprung', liste: true),
@@ -1145,6 +1201,19 @@ void main() {
             () => Future<void>.delayed(const Duration(milliseconds: 250)));
         await tester.pump(const Duration(milliseconds: 500));
       }
+      if (name.startsWith('chakra_scan_')) {
+        await tester.tap(find.text('Los geht es'), warnIfMissed: false);
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.pump(const Duration(milliseconds: 500));
+        if (name.endsWith('ergebnis')) {
+          for (var i = 0; i < 21; i++) {
+            await tester.tap(find.byType(AnimatedContainer).at(i % 5),
+                warnIfMissed: false);
+            await tester.pump(const Duration(milliseconds: 500));
+            await tester.pump(const Duration(milliseconds: 500));
+          }
+        }
+      }
       if (name.endsWith('_result')) {
         // Opens the result: the first spread, or the disc below the form.
         final spread = find.ancestor(
@@ -1178,7 +1247,8 @@ void main() {
         'deine_muster', 'uebung_tag', 'god_chat_isis', 'symbol_ursprung',
         'vorhang_symbol_decoder', 'symbole_gruppe', 'symbole_kultur_liste',
         'symbole_detail', 'symbole_detail_ohne_bild', 'symbole_detail_zirkel',
-        'alt_text', 'wortlinie', 'draussen', 'wissenskarte',
+        'alt_text', 'alt_text_ohne_original', 'grosse_frage', 'spurenkarte',
+        'planetenmuster', 'wortlinie', 'draussen', 'wissenskarte',
         'buecher_regal_materie', 'buecher_regal_energie',
         'buecher_regal_vorhang', 'buecher_regal_ursprung', 'buecher_liste',
         'botschaften', 'botschaften_logen', 'botschaft_reise',
@@ -1190,6 +1260,7 @@ void main() {
         'akten_fabelwesen', 'akten_bewusstsein', 'akten_thema_orte',
         'akten_thema_orden', 'akten_thema_meerjungfrau',
         'akten_tesla', 'akten_thema_pharma', 'akten_recht',
+        'akten_deutschland', 'akten_thema_rheinwiesen', 'akten_schrank',
       }.contains(name)) {
         tester.view.physicalSize = const Size(1080, 6000);
         for (var i = 0; i < 4; i++) {

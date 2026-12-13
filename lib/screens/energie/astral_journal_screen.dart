@@ -1,19 +1,168 @@
-import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'dart:math' as math;
-import 'dart:ui' as ui;
-import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
-import 'package:flutter/services.dart';
+// Journal for out-of-body experiences: own entries, ways that people describe,
+// and what many of them report. Entries stay in a database on the device.
+
+import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart'
     if (dart.library.html) '../../stubs/sqflite_stub.dart';
-import 'package:path/path.dart' as p;
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../theme/wb_cinematic_tokens.dart';
-import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
-import '../../widgets/wb/wb_emoji_icon.dart';
-// ──────────────────────────────────────────────────────────────
-// Astrales Tagebuch – Weltenbibliothek Energie-Welt
-// Cinema-Stil: Kosmisches Void, Nebel-Orbs, Sternenfeld
-// ──────────────────────────────────────────────────────────────
+import '../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../../widgets/wb/wb_box_decoration.dart';
+import '../../widgets/wb/wb_panel.dart';
+import '../../widgets/welten/wissen_bausteine.dart';
+
+const _gold = Color(0xFFEBBE3A);
+const _text = TextStyle(color: Colors.white, fontSize: 16, height: 1.5);
+const _klein = TextStyle(color: Colors.white70, fontSize: 14, height: 1.5);
+
+const _merkmale = [
+  'Fliegen',
+  'Tunnel',
+  'Licht',
+  'Geräusche',
+  'Vibration',
+  'Schlaflähmung',
+  'Spiegelwelt',
+  'Begegnung',
+  'Zeitreise',
+  'Heilung',
+  'Botschaft',
+  'Gebäude',
+];
+
+class AstralWeg {
+  const AstralWeg(this.name, this.text, this.schritte);
+
+  final String name;
+  final String text;
+  final List<String> schritte;
+}
+
+/// Ways to fall asleep awake, from easy to hard.
+const astralWege = <AstralWeg>[
+  AstralWeg(
+    'Im Traum merken, dass du träumst',
+    'Wer tagsüber öfter prüft, ob er wach ist, macht das irgendwann auch im '
+        'Traum. Dann merkst du, dass du träumst.',
+    [
+      'Frag dich mehrmals am Tag: Träume ich gerade?',
+      'Lies dabei ein Wort zweimal. Im Traum verändert es sich oft.',
+      'Schreib jeden Morgen deinen Traum auf.',
+      'Achte darauf, was in deinen Träumen immer wieder vorkommt.',
+    ],
+  ),
+  AstralWeg(
+    'Das Seil',
+    'Du stellst dir ein Seil vor, das über dir hängt, und kletterst in '
+        'Gedanken hinauf.',
+    [
+      'Leg dich hin und werde ganz ruhig.',
+      'Stell dir über dir ein dickes Seil vor.',
+      'Greif in Gedanken danach. Dein Körper bleibt liegen.',
+      'Zieh dich langsam Hand über Hand hinauf.',
+    ],
+  ),
+  AstralWeg(
+    'Der ruhige Ort',
+    'Der Amerikaner José Silva lehrte, rückwärts zu zählen und dann in '
+        'Gedanken an einen vertrauten Ort zu gehen.',
+    [
+      'Zähl langsam von zehn bis eins.',
+      'Stell dir einen Ort vor, an dem du dich sicher fühlst.',
+      'Geh dort umher und schau dir Einzelheiten an.',
+      'Sag dir, wohin du heute möchtest.',
+    ],
+  ),
+  AstralWeg(
+    'Nachts kurz wach sein',
+    'In den Morgenstunden träumt man am meisten. Manche stehen dann kurz auf '
+        'und legen sich mit einem Vorsatz wieder hin. Mach das nur, wenn du '
+        'am nächsten Tag ausschlafen kannst.',
+    [
+      'Steh nach fünf bis sechs Stunden Schlaf leise auf.',
+      'Lies etwa eine halbe Stunde bei wenig Licht.',
+      'Leg dich wieder hin und nimm dir vor, wach zu bleiben.',
+      'Lass deinen Körper einschlafen.',
+    ],
+  ),
+  AstralWeg(
+    'Den Übergang beobachten',
+    'Kurz vor dem Einschlafen sehen viele Menschen Bilder oder Muster. Hier '
+        'schaust du ihnen zu, ohne einzuschlafen.',
+    [
+      'Leg dich hin und stell einen Unterarm senkrecht auf.',
+      'Schau den Bildern hinter deinen Augen zu.',
+      'Wenn du einschläfst, sinkt der Arm, und du wirst wieder wacher.',
+      'Geh in Gedanken in eines der Bilder hinein.',
+    ],
+  ),
+  AstralWeg(
+    'Der Weg von Robert Monroe',
+    'Der Amerikaner Robert Monroe beschrieb in seinen Büchern, wie er sich '
+        'entspannte, ein Zittern spürte und sich dann aus dem Körper rollte.',
+    [
+      'Entspann dich mit zehn tiefen Atemzügen.',
+      'Beobachte die Bilder vor dem Einschlafen.',
+      'Wenn du ein Summen oder Zittern spürst, bleib ruhig.',
+      'Stell dir vor, du drehst dich zur Seite wie im Bett.',
+    ],
+  ),
+  AstralWeg(
+    'Wach in den Traum',
+    'Dein Körper schläft ein, dein Geist bleibt wach. Dabei kannst du dich '
+        'kurz nicht bewegen. Das ist ungefährlich und vergeht von selbst, '
+        'fühlt sich aber manchmal unheimlich an.',
+    [
+      'Leg dich auf den Rücken und beweg dich nicht mehr.',
+      'Zähl deine Atemzüge, während dein Körper schwer wird.',
+      'Warte, bis aus den Bildern ein Traum wird.',
+      'Wenn du Angst bekommst, beweg einen Finger. Dann wachst du auf.',
+    ],
+  ),
+  AstralWeg(
+    'Aus der Meditation',
+    'Wer lange meditiert, spürt den eigenen Körper manchmal kaum noch. Das '
+        'braucht viel Übung.',
+    [
+      'Meditiere mindestens eine halbe Stunde.',
+      'Lass nacheinander Füße, Beine, Bauch und Arme los.',
+      'Stell dir vor, du bist nur noch ein Punkt im Raum.',
+      'Lass diesen Punkt weiter werden.',
+    ],
+  ),
+];
+
+/// What people often report, and what they make of it.
+const astralBilder = <List<String>>[
+  ['Tunnel oder Tor', 'Viele nennen das den Übergang in eine andere Welt.'],
+  ['Weißes Licht', 'Wer gläubig ist, sieht darin oft Gott oder einen Schutz.'],
+  [
+    'Sich selbst sehen',
+    'Man schaut von oben auf den eigenen Körper. Das berichten auch '
+        'Menschen nach einer Operation.'
+  ],
+  ['Fliegen', 'Für die meisten steht es für Freiheit.'],
+  [
+    'Silberne Schnur',
+    'Sie soll den Reisenden mit seinem Körper verbinden. Das Bild stammt aus '
+        'der Bibel, Prediger 12, Vers 6.'
+  ],
+  ['Spiegel', 'Man begegnet sich selbst, manchmal anders als erwartet.'],
+  [
+    'Verstorbene',
+    'Viele empfinden so eine Begegnung als Trost und als Abschied.'
+  ],
+  ['Kristalle', 'In esoterischen Büchern speichern sie Wissen und Kraft.'],
+  [
+    'Bibliothek',
+    'Viele denken dabei an die Akasha-Chronik, das große Gedächtnis der '
+        'Theosophen.'
+  ],
+  ['Meer', 'Es gilt als Bild für Gefühle und für alles Unbewusste.'],
+  ['Tempel', 'Ein Ort, an dem man etwas lernt oder geprüft wird.'],
+  ['Sternenfeld', 'Man fühlt sich klein und zugleich mit allem verbunden.'],
+];
 
 class AstralJournalScreen extends StatefulWidget {
   const AstralJournalScreen({super.key});
@@ -22,248 +171,30 @@ class AstralJournalScreen extends StatefulWidget {
   State<AstralJournalScreen> createState() => _AstralJournalScreenState();
 }
 
-class _AstralJournalScreenState extends State<AstralJournalScreen>
-    with TickerProviderStateMixin {
-  // ── AnimationController ────────────────────────────────────
-  late final AnimationController _nebulaCtrl;
-  late final AnimationController _entryFadeCtrl;
-  late final TabController _tabCtrl;
-
-  // ── State ──────────────────────────────────────────────────
-  List<_AstralEntry> _entries = [];
-  bool _isLoading = false;
-  bool _showAddForm = false;
+class _AstralJournalScreenState extends State<AstralJournalScreen> {
   Database? _db;
-
-  // Formular-State
-  final TextEditingController _descCtrl = TextEditingController();
-  int _quality = 3;
-  int _durationMin = 20;
-  double _vividness = 0.5;
-  double _control = 0.5;
-  String _selectedTechnique = '';
-  final Set<String> _selectedTags = {};
-
-  // ── Farben ─────────────────────────────────────────────────
-  static const Color _bgDark = Color(0xFF070608);
-
-  /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
-  /// Dark-Mode behält den Original-Ton.
-  Color _bg(BuildContext context) {
-    final wb = Theme.of(context).extension<WBCinematic>();
-    return wb?.bgVoid ?? _bgDark;
-  }
-
-  static const Color _purple = Color(0xFF9C6FFF);
-  static const Color _purpleLight = Color(0xFFB99FFF);
-  static const Color _teal = Color(0xFF4ECDC4);
-  static const Color _pink = Color(0xFFFF6B9D);
-
-  // ── Besonderheiten-Tags ────────────────────────────────────
-  static const List<String> _tags = [
-    'Fliegen',
-    'Tunnel',
-    'Licht',
-    'Geräusche',
-    'Vibration',
-    'Schlaflähmung',
-    'Spiegelwelt',
-    'Begegnung',
-    'Zeitreise',
-    'Healing',
-    'Botschaft',
-    'Architektur',
-  ];
-
-  // ── Techniken ──────────────────────────────────────────────
-  static const List<_AstralTechnique> _techniques = [
-    _AstralTechnique(
-      name: 'Wake-Back-To-Bed (WBTB)',
-      icon: '⏰',
-      difficulty: 2,
-      description:
-          'Nach 5–6h Schlaf aufwachen, 30–60 min wach bleiben, dann wieder einschlafen. '
-          'Erhöht REM-Schlaf-Intensität erheblich.',
-      steps: [
-        'Um 4–5 Uhr wecken',
-        '30 Min lesen oder meditieren',
-        'Bewusst mit Intention einschlafen',
-        'WILD oder MILD kombinieren'
-      ],
-      color: Color(0xFF7C4DFF),
-    ),
-    _AstralTechnique(
-      name: 'Monroe-Technik',
-      icon: '🌀',
-      difficulty: 3,
-      description:
-          'Robert Monroe\'s klassische Methode: Entspannung → hypnagoge Halluzinationen '
-          'nutzen → bewusst in Schlaflähmung übergehen.',
-      steps: [
-        'Tiefe Entspannung in 10 Atemzügen',
-        'Hypnagoge Bilder beobachten',
-        'Vibrationszustand einleiten',
-        'Aus dem Körper rollen oder gleiten'
-      ],
-      color: Color(0xFF651FFF),
-    ),
-    _AstralTechnique(
-      name: 'WILD – Wake-Initiated',
-      icon: '🔮',
-      difficulty: 4,
-      description:
-          'Wake Initiated Lucid Dream: Bewusstsein direkt vom Wachzustand in Traum '
-          'übertragen, ohne Bewusstlosigkeit.',
-      steps: [
-        'Schlafparalyse bewusst herbeiführen',
-        'HI/Hypnagoge Bilder beobachten',
-        'Traumbild stabilisieren',
-        'Körper verlassen oder in Traum eintreten'
-      ],
-      color: Color(0xFF4A148C),
-    ),
-    _AstralTechnique(
-      name: 'Rope-Technik',
-      icon: '🪢',
-      difficulty: 2,
-      description:
-          'Stell dir ein Seil vor, das von der Decke hängt. Klettere imaginär daran '
-          'hinauf, bis du den Körper verlässt.',
-      steps: [
-        'Tief entspannen',
-        'Imaginäres Seil über dir visualisieren',
-        'Hände geistig ausstrecken',
-        'Langsam am Seil hinaufklettern'
-      ],
-      color: Color(0xFF9E38FF),
-    ),
-    _AstralTechnique(
-      name: 'Silva-Methode',
-      icon: '🧘',
-      difficulty: 2,
-      description:
-          'José Silva\'s Alphazustand-Methode: Tiefe Entspannung auf Alpha-Ebene '
-          '(7–14 Hz) mit Visualisierungstechniken.',
-      steps: [
-        'Countdown 10 → 1 zur Entspannung',
-        'Visualisiere einen sicheren Ort',
-        'Bewusstsein ausdehnen',
-        'Führe die AP-Intention ein'
-      ],
-      color: Color(0xFF3F54CB),
-    ),
-    _AstralTechnique(
-      name: 'Hypnagogischer Trance',
-      icon: '💤',
-      difficulty: 3,
-      description:
-          'Den hypnagogen Schlaf-Wach-Übergang bewusst verlängern und nutzen. '
-          'Idealer Einstiegspunkt für OBEs.',
-      steps: [
-        'Arm leicht angewinkelt halten (Wächtermethode)',
-        'Einschlafphase bewusst beobachten',
-        'Bei Arm-Fallen sofort Bewusstsein fokussieren',
-        'In Traumbilder einsteigen'
-      ],
-      color: Color(0xFF1A237E),
-    ),
-    _AstralTechnique(
-      name: 'Traumzeichen-Methode',
-      icon: '🔍',
-      difficulty: 1,
-      description:
-          'Persönliche Traumzeichen (Realitätschecks) im Wachleben üben, '
-          'damit sie im Traum zum Lucidity-Trigger werden.',
-      steps: [
-        '10x täglich Realitätschecks durchführen',
-        'Traumtagebuch führen',
-        'Persönliche Traumzeichen identifizieren',
-        'Im Traum auf Zeichen achten'
-      ],
-      color: Color(0xFF006064),
-    ),
-    _AstralTechnique(
-      name: 'Phänomenologie',
-      icon: '🌌',
-      difficulty: 5,
-      description:
-          'Fortgeschrittene Methode: Vollständige Losgelöstheit von Körpergefühl '
-          'durch Bewusstseinsverschiebung in der Tiefenmeditation.',
-      steps: [
-        'Mindestens 30 Min Meditation vorher',
-        'Körpergefühl schrittweise loslassen',
-        'Bewusstsein als Punkt im Raum visualisieren',
-        'Expansion des Bewusstseinsfeldes'
-      ],
-      color: Color(0xFF4A148C),
-    ),
-  ];
-
-  // ── Symbole ─────────────────────────────────────────────────
-  static const List<_AstralSymbol> _symbols = [
-    _AstralSymbol('Tunnel / Portal', '🌀',
-        'Übergang zwischen Bewusstseinsebenen, Transformation, Schwellenzustand'),
-    _AstralSymbol('Weißes Licht', '✨',
-        'Göttliche Präsenz, Reinigung, höhere Führung, Erleuchtung'),
-    _AstralSymbol('Doppelgänger', '👤',
-        'Aspekte des Selbst, Schattenarbeit, Integration'),
-    _AstralSymbol('Fliegen', '🕊️',
-        'Freiheit, spirituelle Erhebung, Überwindung von Grenzen'),
-    _AstralSymbol('Silberne Schnur', '🧶',
-        'Verbindung zum physischen Körper, Lebensenergie, Schutz'),
-    _AstralSymbol('Spiegel', '🪞',
-        'Selbsterkenntnis, parallele Realitäten, Reflexion des Selbst'),
-    _AstralSymbol('Verstorbene', '🕯️',
-        'Botschaften aus dem Jenseits, Heilung, Abschluss'),
-    _AstralSymbol(
-        'Kristalle', '💎', 'Energie-Anker, Schutz, Informationsspeicher'),
-    _AstralSymbol('Bibliothek', '📚',
-        'Akashische Aufzeichnungen, Wissen, Aktualisierung des Bewusstseins'),
-    _AstralSymbol(
-        'Ozean', '🌊', 'Kollektives Unbewusstes, emotionale Tiefe, Urenergie'),
-    _AstralSymbol('Tempelbau', '🏛️',
-        'Heilige Orte, spirituelle Ausbildung, innere Führung'),
-    _AstralSymbol('Sternenfeld', '🌌',
-        'Kosmisches Bewusstsein, Unendlichkeit, Verbindung zum All'),
-  ];
+  List<Map<String, dynamic>> _eintraege = const [];
+  bool _laedt = true;
+  String? _fehler;
 
   @override
   void initState() {
     super.initState();
-    _nebulaCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 20),
-    )..repeat();
-
-    _entryFadeCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 600),
-    );
-
-    _tabCtrl = TabController(length: 3, vsync: this);
-
-    _initDb();
+    _oeffnen();
   }
 
   @override
   void dispose() {
-    _nebulaCtrl.dispose();
-    _entryFadeCtrl.dispose();
-    _tabCtrl.dispose();
-    _descCtrl.dispose();
     _db?.close();
     super.dispose();
   }
 
-  // ── SQLite ─────────────────────────────────────────────────
-  Future<void> _initDb() async {
-    setState(() => _isLoading = true);
-    final dbPath = await getDatabasesPath();
-    _db = await openDatabase(
-      p.join(dbPath, 'astral_journal.db'),
-      version: 1,
-      onCreate: (db, version) async {
-        await db.execute('''
+  Future<void> _oeffnen() async {
+    try {
+      final db = await openDatabase(
+        p.join(await getDatabasesPath(), 'astral_journal.db'),
+        version: 1,
+        onCreate: (db, version) => db.execute('''
           CREATE TABLE astral_entries (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             date_iso TEXT NOT NULL,
@@ -275,1222 +206,353 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
             control REAL,
             tags TEXT
           )
-        ''');
-      },
-    );
-    await _loadEntries();
+        '''),
+      );
+      if (!mounted) {
+        await db.close();
+        return;
+      }
+      _db = db;
+      await _laden();
+    } catch (e) {
+      debugPrint('Astralreise-Tagebuch: $e');
+      if (mounted) {
+        setState(() {
+          _laedt = false;
+          _fehler = 'Dein Tagebuch ließ sich gerade nicht öffnen. Geh bitte '
+              'zurück und versuch es noch einmal.';
+        });
+      }
+    }
   }
 
-  Future<void> _loadEntries() async {
-    if (_db == null) return;
-    final rows = await _db!.query(
-      'astral_entries',
-      orderBy: 'date_iso DESC',
-      limit: 50,
-    );
+  Future<void> _laden() async {
+    final rows = await _db!.query('astral_entries', orderBy: 'date_iso DESC');
     if (mounted) {
       setState(() {
-        _entries = rows.map(_AstralEntry.fromMap).toList();
-        _isLoading = false;
+        _eintraege = rows;
+        _laedt = false;
       });
     }
   }
 
-  Future<void> _saveEntry() async {
-    final desc = _descCtrl.text.trim();
-    if (desc.isEmpty) return;
-    if (_db == null) return;
-
-    // ignore: unawaited_futures
-    HapticFeedback.lightImpact();
-    final now = DateTime.now();
-
-    final id = await _db!.insert('astral_entries', {
-      'date_iso': now.toIso8601String(),
-      'duration_min': _durationMin,
-      'quality': _quality,
-      'description': desc,
-      'technique': _selectedTechnique,
-      'vividness': _vividness,
-      'control': _control,
-      'tags': _selectedTags.join(','),
-    });
-
-    final entry = _AstralEntry(
-      id: id,
-      date: now,
-      durationMin: _durationMin,
-      quality: _quality,
-      description: desc,
-      technique: _selectedTechnique,
-      vividness: _vividness,
-      control: _control,
-      tags: _selectedTags.toList(),
+  Future<void> _neu() async {
+    final row = await showModalBottomSheet<Map<String, dynamic>>(
+      context: context,
+      backgroundColor: const Color(0xFF16121C),
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (_) => const _Formular(),
     );
-
-    _descCtrl.clear();
-    if (mounted) {
-      setState(() {
-        _entries.insert(0, entry);
-        _showAddForm = false;
-        _quality = 3;
-        _durationMin = 20;
-        _vividness = 0.5;
-        _control = 0.5;
-        _selectedTechnique = '';
-        _selectedTags.clear();
-      });
-    }
-    // ignore: unawaited_futures
-    _entryFadeCtrl.forward(from: 0);
+    if (row == null || _db == null) return;
+    await _db!.insert('astral_entries', row);
+    await _laden();
   }
 
-  Future<void> _deleteEntry(int id) async {
-    await _db?.delete('astral_entries', where: 'id = ?', whereArgs: [id]);
-    if (mounted) {
-      setState(() => _entries.removeWhere((e) => e.id == id));
-    }
-  }
-
-  // ── Build ──────────────────────────────────────────────────
-  @override
-  Widget build(BuildContext context) {
-    return WBScaffold(
-      world: WBWorld.energie,
-      backgroundColor: _bg(context),
-      body: Stack(
-        children: [
-          // ── Nebula-Orbs ──
-          AnimatedBuilder(
-            animation: _nebulaCtrl,
-            builder: (_, __) => _buildNebulaOrbs(context),
-          ),
-          // ── Haupt-Inhalt ──
-          Column(
-            children: [
-              _buildAppBar(),
-              _buildTabBar(),
-              Expanded(
-                child: TabBarView(
-                  controller: _tabCtrl,
-                  children: [
-                    _buildExperiencesTab(),
-                    _buildTechniquesTab(),
-                    _buildSymbolsTab(),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          // ── Add-Button ──
-          Positioned(
-            right: 16,
-            bottom: 24,
-            child: _buildFAB(),
-          ),
+  Future<void> _loeschen(Map<String, dynamic> e) async {
+    final ja = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Eintrag löschen?'),
+        content: const Text('Er lässt sich danach nicht zurückholen.'),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Behalten')),
+          TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Löschen')),
         ],
       ),
     );
+    if (ja != true) return;
+    await _db?.delete('astral_entries', where: 'id = ?', whereArgs: [e['id']]);
+    await _laden();
   }
 
-  // ── Nebula-Orbs ────────────────────────────────────────────
-  Widget _buildNebulaOrbs(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-    final angle = _nebulaCtrl.value * 2 * math.pi;
+  @override
+  Widget build(BuildContext context) => DefaultTabController(
+        length: 3,
+        child: WBScaffold(
+          world: WBWorld.energie,
+          backgroundColor: const Color(0xFF080609),
+          appBar: const WBGlassAppBar(
+              world: WBWorld.energie, title: 'Astralreise-Tagebuch'),
+          body: Column(
+            children: [
+              const TabBar(
+                isScrollable: true,
+                tabAlignment: TabAlignment.start,
+                labelColor: _gold,
+                unselectedLabelColor: Colors.white70,
+                indicatorColor: _gold,
+                tabs: [
+                  Tab(text: 'Deine Einträge'),
+                  Tab(text: 'Wege'),
+                  Tab(text: 'Was viele sehen'),
+                ],
+              ),
+              Expanded(
+                child: TabBarView(children: [_liste(), _wege(), _bilder()]),
+              ),
+            ],
+          ),
+        ),
+      );
 
-    return Stack(
+  Widget _liste() {
+    if (_laedt) return const Center(child: CircularProgressIndicator());
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
       children: [
-        // Lila Orb oben rechts
-        Positioned(
-          right: -60 + 30 * math.cos(angle),
-          top: -40 + 30 * math.sin(angle),
-          child: Container(
-            width: 280,
-            height: 280,
-            decoration: WBBoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(
-                colors: [
-                  const Color(0xFF7C4DFF).withValues(alpha: 0.25),
-                  const Color(0xFF7C4DFF).withValues(alpha: 0.0),
-                ],
-              ),
+        if (_fehler != null)
+          Text(_fehler!, style: _text)
+        else ...[
+          FilledButton(
+              onPressed: _neu, child: const Text('Erfahrung aufschreiben')),
+          const SizedBox(height: 14),
+          if (_eintraege.isEmpty)
+            const Text(
+              'Hier steht noch nichts. Schreib auf, was du erlebt hast, auch '
+              'wenn es nur ein kurzer Moment war. Deine Einträge bleiben auf '
+              'diesem Handy.',
+              style: _text,
             ),
-          ),
-        ),
-        // Türkis Orb unten links
-        Positioned(
-          left: -80 + 20 * math.cos(angle + math.pi * 0.66),
-          bottom: size.height * 0.2 + 20 * math.sin(angle + math.pi * 0.66),
-          child: Container(
-            width: 240,
-            height: 240,
-            decoration: WBBoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(
-                colors: [
-                  const Color(0xFF4ECDC4).withValues(alpha: 0.18),
-                  const Color(0xFF4ECDC4).withValues(alpha: 0.0),
-                ],
-              ),
-            ),
-          ),
-        ),
-        // Pink Orb mittig
-        Positioned(
-          left: size.width * 0.3 + 25 * math.cos(angle + math.pi * 1.33),
-          top: size.height * 0.5 + 25 * math.sin(angle + math.pi * 1.33),
-          child: Container(
-            width: 180,
-            height: 180,
-            decoration: WBBoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(
-                colors: [
-                  const Color(0xFFFF6B9D).withValues(alpha: 0.12),
-                  const Color(0xFFFF6B9D).withValues(alpha: 0.0),
-                ],
-              ),
-            ),
-          ),
-        ),
+          for (final e in _eintraege) _karte(e),
+        ],
       ],
     );
   }
 
-  // ── AppBar ─────────────────────────────────────────────────
-  Widget _buildAppBar() {
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-        child: Container(
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.05),
-            border: Border(
-              bottom: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
-            ),
-          ),
-          child: SafeArea(
-            bottom: false,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-              child: Row(
-                children: [
-                  IconButton(
-                    tooltip: 'Zurück',
-                    icon: const Icon(Icons.arrow_back_ios_new_rounded,
-                        color: Colors.white70, size: 20),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                  const Text(
-                    'Astrales Tagebuch',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.5,
-                    ),
-                  ),
-                  const Spacer(),
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    decoration: WBBoxDecoration(
-                      world: WBWorld.energie,
-                      color: _purple.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: _purple.withValues(alpha: 0.3)),
-                    ),
-                    child: Text(
-                      '${_entries.length} OBEs',
-                      style: const TextStyle(
-                        color: _purpleLight,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  // ── TabBar ─────────────────────────────────────────────────
-  Widget _buildTabBar() {
-    return Container(
-      color: Colors.black.withValues(alpha: 0.3),
-      child: TabBar(
-        controller: _tabCtrl,
-        indicatorColor: _purple,
-        indicatorWeight: 2,
-        labelColor: _purpleLight,
-        unselectedLabelColor: Colors.white38,
-        labelStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-        tabs: const [
-          Tab(text: 'Erfahrungen'),
-          Tab(text: 'Techniken'),
-          Tab(text: 'Symbole'),
-        ],
-      ),
-    );
-  }
-
-  // ── Tab 1: Erfahrungen ─────────────────────────────────────
-  Widget _buildExperiencesTab() {
-    if (_isLoading) {
-      return const WBLoading(world: WBWorld.energie);
-    }
-
-    if (_showAddForm) {
-      return _buildAddForm();
-    }
-
-    if (_entries.isEmpty) {
-      return Center(
+  Widget _karte(Map<String, dynamic> e) {
+    final tag = DateTime.tryParse('${e['date_iso']}');
+    final merkmale = '${e['tags'] ?? ''}'.split(',').where((t) => t != '');
+    String teile(Object? wert) =>
+        '${(((wert as num?) ?? 0.5) * 10).round()} von 10';
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: WBPanel(
+        world: WBWorld.energie,
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.travel_explore_rounded,
-                color: Colors.white.withValues(alpha: 0.2), size: 56),
-            const SizedBox(height: 16),
-            Text(
-              'Noch keine Erfahrungen',
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.4),
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-              ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    tag == null ? '' : '${tag.day}.${tag.month}.${tag.year}',
+                    style: const TextStyle(
+                        color: _gold,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700),
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Eintrag löschen',
+                  onPressed: () => _loeschen(e),
+                  icon: const Icon(Icons.delete_outline,
+                      color: Colors.white54, size: 22),
+                ),
+              ],
             ),
+            PlainText('${e['description'] ?? ''}', style: _text),
             const SizedBox(height: 8),
             Text(
-              'Tippe auf + um deine erste OBE zu dokumentieren',
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.25),
-                fontSize: 14,
-              ),
+              [
+                '${e['duration_min'] ?? 0} Minuten',
+                'Eindruck ${e['quality'] ?? 3} von 5',
+                'Wie klar: ${teile(e['vividness'])}',
+                'Wie gut gelenkt: ${teile(e['control'])}',
+                if ('${e['technique'] ?? ''}' != '') 'Weg: ${e['technique']}',
+                if (merkmale.isNotEmpty) merkmale.join(', '),
+              ].join('\n'),
+              style: _klein,
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _wege() => ListView(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
+        children: [
+          const Text(
+            'So beschreiben Menschen ihren Weg zu einer außerkörperlichen '
+            'Erfahrung, vom leichtesten zum schwersten. Es klappt nicht bei '
+            'jedem, und das ist in Ordnung.',
+            style: _text,
+          ),
+          const SizedBox(height: 10),
+          const Text(
+            'Dein Schlaf geht vor. Lass es sein, wenn du eine Psychose hattest, '
+            'unter starken Ängsten leidest oder Epilepsie hast, und sprich '
+            'mit deiner Ärztin oder deinem Arzt.',
+            style: _klein,
+          ),
+          for (final w in astralWege) ...[
+            WissenTitel(w.name),
+            Text(w.text, style: _text),
+            const SizedBox(height: 8),
+            for (final (i, s) in w.schritte.indexed)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text('${i + 1}. $s', style: _klein),
+              ),
+          ],
+        ],
       );
-    }
 
-    return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
-      itemCount: _entries.length,
-      itemBuilder: (context, i) {
-        return _AstralEntryCard(
-          entry: _entries[i],
-          onDelete: () => _deleteEntry(_entries[i].id),
-        );
-      },
-    );
-  }
-
-  // ── Formular ───────────────────────────────────────────────
-  Widget _buildAddForm() {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _bilder() => ListView(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
         children: [
-          // Header
-          Row(
-            children: [
-              const Text(
-                'Neue OBE-Erfahrung',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const Spacer(),
-              TextButton(
-                onPressed: () => setState(() => _showAddForm = false),
-                child: Text('Abbrechen',
-                    style:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.5))),
-              ),
-            ],
+          const Text(
+            'Diese Dinge tauchen in Berichten immer wieder auf. Was sie für '
+            'dich bedeuten, weißt du selbst am besten.',
+            style: _text,
           ),
-          const SizedBox(height: 16),
-          // Beschreibung
-          _buildFormCard(
-            label: 'Erfahrung',
-            child: TextField(
-              controller: _descCtrl,
-              maxLines: 4,
-              style: const TextStyle(
-                  color: Colors.white, fontSize: 14, height: 1.5),
-              decoration: InputDecoration(
-                hintText: 'Beschreibe deine außerkörperliche Erfahrung...',
-                hintStyle: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.3), fontSize: 14),
-                border: InputBorder.none,
-                isDense: true,
-                contentPadding: EdgeInsets.zero,
+          const SizedBox(height: 14),
+          for (final b in astralBilder)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Text.rich(
+                TextSpan(children: [
+                  TextSpan(
+                      text: '${b[0]}. ',
+                      style: const TextStyle(
+                          color: _gold, fontWeight: FontWeight.w700)),
+                  TextSpan(text: b[1]),
+                ]),
+                style: _text,
               ),
             ),
-          ),
-          const SizedBox(height: 12),
-          // Dauer + Qualität
-          Row(
-            children: [
-              Expanded(
-                child: _buildFormCard(
-                  label: 'Dauer',
-                  child: Row(
-                    children: [
-                      IconButton(
-                        tooltip: 'Entfernen',
-                        icon: const Icon(Icons.remove_rounded,
-                            color: Colors.white54, size: 20),
-                        onPressed: () => setState(
-                            () => _durationMin = math.max(1, _durationMin - 5)),
-                        padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints(),
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        '$_durationMin Min',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      IconButton(
-                        tooltip: 'Hinzufügen',
-                        icon: const Icon(Icons.add_rounded,
-                            color: Colors.white54, size: 20),
-                        onPressed: () => setState(() => _durationMin += 5),
-                        padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints(),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _buildFormCard(
-                  label: 'Qualität',
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: List.generate(5, (i) {
-                      final filled = i < _quality;
-                      return GestureDetector(
-                        onTap: () => setState(() => _quality = i + 1),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 2),
-                          child: Icon(
-                            filled
-                                ? Icons.star_rounded
-                                : Icons.star_outline_rounded,
-                            color: filled
-                                ? const Color(0xFFBB85FF)
-                                : Colors.white30,
-                            size: 22,
-                          ),
-                        ),
-                      );
-                    }),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          // Lebhaftigkeit + Kontrolle
-          _buildFormCard(
-            label: 'Lebhaftigkeit',
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Verschwommen',
-                        style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.4),
-                            fontSize: 14)),
-                    Text('Kristallklar',
-                        style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.4),
-                            fontSize: 14)),
-                  ],
-                ),
-                SliderTheme(
-                  data: SliderTheme.of(context).copyWith(
-                    activeTrackColor: _purple,
-                    inactiveTrackColor: _purple.withValues(alpha: 0.2),
-                    thumbColor: _purpleLight,
-                    overlayColor: _purple.withValues(alpha: 0.15),
-                  ),
-                  child: Slider(
-                    value: _vividness,
-                    onChanged: (v) => setState(() => _vividness = v),
-                    min: 0,
-                    max: 1,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 8),
-          _buildFormCard(
-            label: 'Kontrolle',
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Keine',
-                        style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.4),
-                            fontSize: 14)),
-                    Text('Vollständig',
-                        style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.4),
-                            fontSize: 14)),
-                  ],
-                ),
-                SliderTheme(
-                  data: SliderTheme.of(context).copyWith(
-                    activeTrackColor: _teal,
-                    inactiveTrackColor: _teal.withValues(alpha: 0.2),
-                    thumbColor: _teal,
-                    overlayColor: _teal.withValues(alpha: 0.15),
-                  ),
-                  child: Slider(
-                    value: _control,
-                    onChanged: (v) => setState(() => _control = v),
-                    min: 0,
-                    max: 1,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          // Technik auswählen
-          _buildFormCard(
-            label: 'Verwendete Technik',
-            child: Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: _techniques.map((t) {
-                final sel = _selectedTechnique == t.name;
-                return GestureDetector(
-                  onTap: () => setState(() {
-                    _selectedTechnique = sel ? '' : t.name;
-                  }),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                    decoration: WBBoxDecoration(
-                      world: WBWorld.energie,
-                      color: sel
-                          ? t.color.withValues(alpha: 0.3)
-                          : Colors.white.withValues(alpha: 0.06),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: sel
-                            ? t.color.withValues(alpha: 0.7)
-                            : Colors.white.withValues(alpha: 0.12),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        WBEmojiIcon(t.icon, size: 14),
-                        const SizedBox(width: 4),
-                        Text(
-                          t.name.split(' ').first,
-                          style: TextStyle(
-                            color: sel ? Colors.white : Colors.white70,
-                            fontSize: 14,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
-          ),
-          const SizedBox(height: 12),
-          // Besonderheiten-Tags
-          _buildFormCard(
-            label: 'Besonderheiten',
-            child: Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: _tags.map((tag) {
-                final sel = _selectedTags.contains(tag);
-                return GestureDetector(
-                  onTap: () => setState(() {
-                    if (sel) {
-                      _selectedTags.remove(tag);
-                    } else {
-                      _selectedTags.add(tag);
-                    }
-                  }),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 150),
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                    decoration: WBBoxDecoration(
-                      world: WBWorld.energie,
-                      color: sel
-                          ? _pink.withValues(alpha: 0.25)
-                          : Colors.white.withValues(alpha: 0.05),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: sel
-                            ? _pink.withValues(alpha: 0.6)
-                            : Colors.white.withValues(alpha: 0.10),
-                      ),
-                    ),
-                    child: Text(
-                      tag,
-                      style: TextStyle(
-                        color: sel ? Colors.white : Colors.white54,
-                        fontSize: 14,
-                      ),
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
-          ),
-          const SizedBox(height: 20),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: _saveEntry,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: _purple.withValues(alpha: 0.85),
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: WBSlabShape(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                elevation: 0,
-              ),
-              child: const Text(
-                'Erfahrung speichern',
-                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
-              ),
-            ),
-          ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildFormCard({required String label, required Widget child}) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(
-        world: WBWorld.energie,
-        color: Colors.white.withValues(alpha: 0.05),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.4),
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0,
-            ),
-          ),
-          const SizedBox(height: 8),
-          child,
-        ],
-      ),
-    );
-  }
-
-  // ── Tab 2: Techniken ───────────────────────────────────────
-  Widget _buildTechniquesTab() {
-    return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
-      itemCount: _techniques.length,
-      itemBuilder: (context, i) => _TechniqueCard(technique: _techniques[i]),
-    );
-  }
-
-  // ── Tab 3: Symbole ─────────────────────────────────────────
-  Widget _buildSymbolsTab() {
-    return GridView.builder(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        childAspectRatio: 0.9,
-        crossAxisSpacing: 10,
-        mainAxisSpacing: 10,
-      ),
-      itemCount: _symbols.length,
-      itemBuilder: (context, i) => _SymbolCard(symbol: _symbols[i]),
-    );
-  }
-
-  // ── FAB ────────────────────────────────────────────────────
-  Widget _buildFAB() {
-    if (_tabCtrl.index != 0 || _showAddForm) return const SizedBox.shrink();
-    return GestureDetector(
-      onTap: () {
-        HapticFeedback.lightImpact();
-        setState(() => _showAddForm = true);
-      },
-      child: Container(
-        width: 56,
-        height: 56,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: const LinearGradient(
-            colors: [Color(0xFF9C6FFF), Color(0xFF651FFF)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: _purple.withValues(alpha: 0.4),
-              blurRadius: 20,
-              spreadRadius: 2,
-            ),
-          ],
-        ),
-        child: const Icon(Icons.add_rounded, color: Colors.white, size: 28),
-      ),
-    );
-  }
+      );
 }
 
-// ──────────────────────────────────────────────────────────────
-// Datenmodelle
-// ──────────────────────────────────────────────────────────────
-
-class _AstralEntry {
-  final int id;
-  final DateTime date;
-  final int durationMin;
-  final int quality;
-  final String description;
-  final String technique;
-  final double vividness;
-  final double control;
-  final List<String> tags;
-
-  const _AstralEntry({
-    required this.id,
-    required this.date,
-    required this.durationMin,
-    required this.quality,
-    required this.description,
-    required this.technique,
-    required this.vividness,
-    required this.control,
-    required this.tags,
-  });
-
-  factory _AstralEntry.fromMap(Map<String, dynamic> map) {
-    final tagsStr = (map['tags'] as String?) ?? '';
-    return _AstralEntry(
-      id: map['id'] as int,
-      date: DateTime.parse(map['date_iso'] as String),
-      durationMin: (map['duration_min'] as int?) ?? 0,
-      quality: (map['quality'] as int?) ?? 3,
-      description: (map['description'] as String?) ?? '',
-      technique: (map['technique'] as String?) ?? '',
-      vividness: (map['vividness'] as num?)?.toDouble() ?? 0.5,
-      control: (map['control'] as num?)?.toDouble() ?? 0.5,
-      tags: tagsStr.isEmpty ? [] : tagsStr.split(','),
-    );
-  }
-}
-
-class _AstralTechnique {
-  final String name;
-  final String icon;
-  final int difficulty;
-  final String description;
-  final List<String> steps;
-  final Color color;
-
-  const _AstralTechnique({
-    required this.name,
-    required this.icon,
-    required this.difficulty,
-    required this.description,
-    required this.steps,
-    required this.color,
-  });
-}
-
-class _AstralSymbol {
-  final String name;
-  final String icon;
-  final String meaning;
-  const _AstralSymbol(this.name, this.icon, this.meaning);
-}
-
-// ──────────────────────────────────────────────────────────────
-// Hilfs-Widgets
-// ──────────────────────────────────────────────────────────────
-
-class _AstralEntryCard extends StatelessWidget {
-  final _AstralEntry entry;
-  final VoidCallback onDelete;
-
-  const _AstralEntryCard({required this.entry, required this.onDelete});
-
-  static const List<String> _months = [
-    'Jan',
-    'Feb',
-    'Mär',
-    'Apr',
-    'Mai',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Okt',
-    'Nov',
-    'Dez',
-  ];
+class _Formular extends StatefulWidget {
+  const _Formular();
 
   @override
-  Widget build(BuildContext context) {
-    const purple = Color(0xFF9C6FFF);
-    const purpleLight = Color(0xFFB99FFF);
+  State<_Formular> createState() => _FormularState();
+}
 
-    return Dismissible(
-      key: Key('astral_${entry.id}'),
-      direction: DismissDirection.endToStart,
-      background: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: 20),
-        decoration: WBBoxDecoration(
-          world: WBWorld.energie,
-          color: Colors.red.withValues(alpha: 0.15),
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: const Icon(Icons.delete_outline_rounded,
-            color: Colors.redAccent, size: 22),
-      ),
-      onDismissed: (_) => onDelete(),
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(
-          world: WBWorld.energie,
-          color: Colors.white.withValues(alpha: 0.05),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: purple.withValues(alpha: 0.18)),
-          boxShadow: [
-            BoxShadow(
-              color: purple.withValues(alpha: 0.06),
-              blurRadius: 12,
-              spreadRadius: 1,
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Header-Zeile
-            Row(
-              children: [
-                const Text('🌌', style: TextStyle(fontSize: 20)),
-                const SizedBox(width: 10),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '${entry.date.day}. ${_months[entry.date.month - 1]} ${entry.date.year}',
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.5),
-                        fontSize: 14,
-                      ),
-                    ),
-                    if (entry.technique.isNotEmpty)
-                      Text(
-                        entry.technique,
-                        style: const TextStyle(
-                          color: purpleLight,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                  ],
+class _FormularState extends State<_Formular> {
+  final _was = TextEditingController();
+  final _tags = <String>{};
+  double _minuten = 20;
+  double _eindruck = 3;
+  double _klar = 0.5;
+  double _gelenkt = 0.5;
+  String _weg = '';
+
+  @override
+  void dispose() {
+    _was.dispose();
+    super.dispose();
+  }
+
+  Widget _regler(String frage, String wert, double jetzt, double von,
+          double bis, int stufen, ValueChanged<double> setzen) =>
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: 10),
+          Text('$frage $wert', style: _text),
+          Slider(
+            value: jetzt,
+            min: von,
+            max: bis,
+            divisions: stufen,
+            label: wert,
+            onChanged: (v) => setState(() => setzen(v)),
+          ),
+        ],
+      );
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(
+              20, 0, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: _was,
+                minLines: 4,
+                maxLines: 10,
+                style: _text,
+                onChanged: (_) => setState(() {}),
+                decoration: const InputDecoration(
+                  labelText: 'Was hast du erlebt?',
+                  labelStyle: TextStyle(color: Colors.white70),
                 ),
-                const Spacer(),
-                // Sterne-Rating
-                Row(
-                  children: List.generate(
-                      5,
-                      (i) => Icon(
-                            i < entry.quality
-                                ? Icons.star_rounded
-                                : Icons.star_outline_rounded,
-                            color: i < entry.quality
-                                ? const Color(0xFFBB85FF)
-                                : Colors.white24,
-                            size: 16,
-                          )),
-                ),
-                const SizedBox(width: 8),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: WBBoxDecoration(
-                    world: WBWorld.energie,
-                    color: purple.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    '${entry.durationMin} Min',
-                    style: TextStyle(
-                      color: purpleLight.withValues(alpha: 0.9),
-                      fontSize: 12,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            // Beschreibung
-            PlainText(
-              entry.description,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-                height: 1.45,
               ),
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-            ),
-            // Slider-Balken
-            if (entry.vividness > 0 || entry.control > 0) ...[
+              _regler('Wie lange?', '${_minuten.round()} Minuten', _minuten, 5,
+                  120, 23, (v) => _minuten = v),
+              _regler('Wie war es?', '${_eindruck.round()} von 5', _eindruck,
+                  1, 5, 4, (v) => _eindruck = v),
+              _regler('Wie klar hast du gesehen?',
+                  '${(_klar * 10).round()} von 10', _klar, 0, 1, 10,
+                  (v) => _klar = v),
+              _regler('Wie gut konntest du lenken?',
+                  '${(_gelenkt * 10).round()} von 10', _gelenkt, 0, 1, 10,
+                  (v) => _gelenkt = v),
               const SizedBox(height: 10),
-              Row(
+              const Text('Welchen Weg hast du genommen?', style: _text),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
                 children: [
-                  _MiniBar(
-                    label: 'Lebhaftigkeit',
-                    value: entry.vividness,
-                    color: purple,
-                  ),
-                  const SizedBox(width: 12),
-                  _MiniBar(
-                    label: 'Kontrolle',
-                    value: entry.control,
-                    color: const Color(0xFF4ECDC4),
-                  ),
+                  for (final w in astralWege)
+                    ChoiceChip(
+                      label: Text(w.name),
+                      selected: _weg == w.name,
+                      onSelected: (an) =>
+                          setState(() => _weg = an ? w.name : ''),
+                    ),
                 ],
               ),
-            ],
-            // Tags
-            if (entry.tags.isNotEmpty) ...[
-              const SizedBox(height: 10),
+              const SizedBox(height: 14),
+              const Text('Was kam vor?', style: _text),
+              const SizedBox(height: 6),
               Wrap(
-                spacing: 4,
+                spacing: 8,
                 runSpacing: 4,
-                children: entry.tags
-                    .map((t) => Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 7, vertical: 3),
-                          decoration: WBBoxDecoration(
-                            world: WBWorld.energie,
-                            color:
-                                const Color(0xFFFF6B9D).withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(
-                                color: const Color(0xFFFF6B9D)
-                                    .withValues(alpha: 0.25)),
-                          ),
-                          child: Text(t,
-                              style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.7),
-                                  fontSize: 12)),
-                        ))
-                    .toList(),
+                children: [
+                  for (final m in _merkmale)
+                    FilterChip(
+                      label: Text(m),
+                      selected: _tags.contains(m),
+                      onSelected: (an) => setState(
+                          () => an ? _tags.add(m) : _tags.remove(m)),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: _was.text.trim().isEmpty
+                      ? null
+                      : () => Navigator.pop(context, {
+                            'date_iso': DateTime.now().toIso8601String(),
+                            'duration_min': _minuten.round(),
+                            'quality': _eindruck.round(),
+                            'description': _was.text.trim(),
+                            'technique': _weg,
+                            'vividness': _klar,
+                            'control': _gelenkt,
+                            'tags': _tags.join(','),
+                          }),
+                  child: const Text('Speichern'),
+                ),
               ),
             ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _MiniBar extends StatelessWidget {
-  final String label;
-  final double value;
-  final Color color;
-
-  const _MiniBar(
-      {required this.label, required this.value, required this.color});
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label,
-              style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.4), fontSize: 12)),
-          const SizedBox(height: 3),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-              value: value,
-              backgroundColor: color.withValues(alpha: 0.15),
-              valueColor: AlwaysStoppedAnimation<Color>(color),
-              minHeight: 4,
-            ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TechniqueCard extends StatefulWidget {
-  final _AstralTechnique technique;
-
-  const _TechniqueCard({required this.technique});
-
-  @override
-  State<_TechniqueCard> createState() => _TechniqueCardState();
-}
-
-class _TechniqueCardState extends State<_TechniqueCard> {
-  bool _expanded = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = widget.technique;
-    return GestureDetector(
-      onTap: () {
-        HapticFeedback.selectionClick();
-        setState(() => _expanded = !_expanded);
-      },
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(
-          world: WBWorld.energie,
-          color: Colors.white.withValues(alpha: 0.05),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: t.color.withValues(alpha: 0.25)),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: t.color.withValues(alpha: 0.15),
-                    border: Border.all(color: t.color.withValues(alpha: 0.3)),
-                  ),
-                  child: WBEmojiIcon(t.icon, size: 22),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        t.name,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          Text(
-                            'Schwierigkeit: ',
-                            style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.4),
-                              fontSize: 14,
-                            ),
-                          ),
-                          ...List.generate(
-                            5,
-                            (i) => Icon(
-                              i < t.difficulty
-                                  ? Icons.circle
-                                  : Icons.circle_outlined,
-                              color: i < t.difficulty
-                                  ? t.color
-                                  : t.color.withValues(alpha: 0.3),
-                              size: 10,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(
-                  _expanded
-                      ? Icons.keyboard_arrow_up_rounded
-                      : Icons.keyboard_arrow_down_rounded,
-                  color: Colors.white38,
-                ),
-              ],
-            ),
-            AnimatedCrossFade(
-              firstChild: const SizedBox.shrink(),
-              secondChild: Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      t.description,
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.7),
-                        fontSize: 14,
-                        height: 1.5,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      'Schritte',
-                      style: TextStyle(
-                        color: t.color,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    ...t.steps.asMap().entries.map((e) => Padding(
-                          padding: const EdgeInsets.only(bottom: 5),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                width: 20,
-                                height: 20,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: t.color.withValues(alpha: 0.2),
-                                ),
-                                child: Text(
-                                  '${e.key + 1}',
-                                  style: TextStyle(
-                                    color: t.color,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(
-                                  e.value,
-                                  style: TextStyle(
-                                    color: Colors.white.withValues(alpha: 0.65),
-                                    fontSize: 14,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        )),
-                  ],
-                ),
-              ),
-              crossFadeState: _expanded
-                  ? CrossFadeState.showSecond
-                  : CrossFadeState.showFirst,
-              duration: const Duration(milliseconds: 250),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _SymbolCard extends StatelessWidget {
-  final _AstralSymbol symbol;
-
-  const _SymbolCard({required this.symbol});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(
-        world: WBWorld.energie,
-        color: Colors.white.withValues(alpha: 0.05),
-        borderRadius: BorderRadius.circular(16),
-        border:
-            Border.all(color: const Color(0xFF9C6FFF).withValues(alpha: 0.2)),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            const Color(0xFF9C6FFF).withValues(alpha: 0.05),
-            const Color(0xFF070608).withValues(alpha: 0.0),
-          ],
-        ),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          WBEmojiIcon(symbol.icon, size: 32),
-          const SizedBox(height: 8),
-          Text(
-            symbol.name,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            symbol.meaning,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.5),
-              fontSize: 12,
-              height: 1.4,
-            ),
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
-      ),
-    );
-  }
+      );
 }

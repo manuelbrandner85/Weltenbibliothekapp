@@ -17,16 +17,16 @@ import '../../utils/wb_error_text.dart';
 import '../../widgets/wb_empty_text.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Design-Tokens (Materie – Rot)
+// Colours
 // ─────────────────────────────────────────────────────────────────────────────
-const _kAccent = Color(0xFF1970FF);
+const _kAccent = Color(0xFF9A7428);
 const _kAccentDim = Color(0xFFB71C1C);
 const _kBg = Color(0xFF070708);
 const _kSurface = Color(0xFF0B0C0D);
 const _kSurfaceAlt = Color(0xFF0D0D0F);
 const _kText = Colors.white;
 const _kTextMuted = Color(0xFFB0A0A0);
-const _kBorder = Color(0x331970FF);
+const _kBorder = Color(0x339A7428);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Screen Widget
@@ -200,20 +200,20 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
       } else if (resp.statusCode == 429) {
         setState(() {
           _radarError =
-              'Rate-Limit erreicht. Bitte 10 Sekunden warten und erneut versuchen.';
+              'Das waren zu viele Anfragen. Bitte warte zehn Sekunden.';
           _loadingRadar = false;
         });
       } else {
         setState(() {
           _radarError =
-              'OpenSky-Server antwortete mit Status ${resp.statusCode}.';
+              'OpenSky antwortet gerade nicht. Bitte versuch es später noch einmal.';
           _loadingRadar = false;
         });
       }
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _radarError = 'Verbindungsfehler: $e';
+        _radarError = 'Keine Verbindung. Bitte prüf dein Internet.';
         _loadingRadar = false;
       });
     }
@@ -328,7 +328,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: const TextStyle(color: _kTextMuted),
-        prefixIcon: Icon(icon, color: const Color(0xFF1970FF), size: 18),
+        prefixIcon: Icon(icon, color: const Color(0xFF9A7428), size: 18),
         filled: true,
         fillColor: const Color(0x66000000),
         border: WBInsetBorder(
@@ -356,25 +356,25 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
-      world: WBWorld.materie,
+      world: WBWorld.vorhang,
       backgroundColor: const Color(0xFF070808),
       appBar: WBGlassAppBar(
-        world: WBWorld.materie,
+        world: WBWorld.vorhang,
         titleWidget: Row(
           children: [
             Container(
               padding: const EdgeInsets.all(6),
               decoration: WBBoxDecoration(
-                world: WBWorld.materie,
+                world: WBWorld.vorhang,
                 color: _kAccent.withAlpha(30),
                 borderRadius: BorderRadius.circular(8),
               ),
               child:
-                  const Icon(Icons.blur_on, color: Color(0xFF1970FF), size: 20),
+                  const Icon(Icons.blur_on, color: Color(0xFF9A7428), size: 20),
             ),
             const SizedBox(width: 10),
             const Text(
-              'UFO-Sichtungen',
+              'Etwas am Himmel gesehen?',
               style: TextStyle(
                   fontWeight: FontWeight.bold, fontSize: 20, color: _kText),
             ),
@@ -387,11 +387,11 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
           indicatorColor: _kAccent,
           indicatorWeight: 2.5,
           tabs: const [
-            Tab(icon: Icon(Icons.people_outline, size: 18), text: 'Community'),
+            Tab(icon: Icon(Icons.people_outline, size: 18), text: 'Gemeldet'),
             Tab(
                 icon: Icon(Icons.local_fire_department_outlined, size: 18),
-                text: 'NASA'),
-            Tab(icon: Icon(Icons.radar, size: 18), text: 'Radar'),
+                text: 'Feuerbälle'),
+            Tab(icon: Icon(Icons.radar, size: 18), text: 'Flugzeuge'),
           ],
         ),
       ),
@@ -421,7 +421,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
 
   Widget _buildCommunityTab() {
     if (_loadingSightings) {
-      return const WBLoading(world: WBWorld.materie);
+      return const WBLoading(world: WBWorld.vorhang);
     }
     if (_sightingsError != null) {
       return _errorView(_sightingsError!, _loadSightings);
@@ -430,7 +430,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
       return _emptyView(
         Icons.blur_on,
         'Noch keine Sichtungen',
-        'Sei der Erste, der eine UFO-Sichtung meldet!',
+        'Hast du etwas gesehen? Dann erzähl davon.',
       );
     }
 
@@ -464,7 +464,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
       margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: WBBoxDecoration(
-        world: WBWorld.materie,
+        world: WBWorld.vorhang,
         gradient: LinearGradient(
           colors: [_kAccent.withAlpha(40), _kSurface],
           begin: Alignment.centerLeft,
@@ -486,7 +486,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
   Widget _statChip(IconData icon, String value, String label) {
     return Row(
       children: [
-        Icon(icon, color: const Color(0xFF1970FF), size: 18),
+        Icon(icon, color: const Color(0xFF9A7428), size: 18),
         const SizedBox(width: 6),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -513,7 +513,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: WBBoxDecoration(
-        world: WBWorld.materie,
+        world: WBWorld.vorhang,
         color: _kSurface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _kBorder),
@@ -528,12 +528,12 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: WBBoxDecoration(
-                    world: WBWorld.materie,
+                    world: WBWorld.vorhang,
                     color: _kAccent.withAlpha(25),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(_shapeIcon(objectType),
-                      color: const Color(0xFF1970FF), size: 22),
+                      color: const Color(0xFF9A7428), size: 22),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -595,7 +595,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
 
   Widget _buildNasaTab() {
     if (_loadingFireballs) {
-      return const WBLoading(world: WBWorld.materie);
+      return const WBLoading(world: WBWorld.vorhang);
     }
     if (_fireballsError != null) {
       return _errorView(_fireballsError!, _loadFireballs);
@@ -652,7 +652,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
       margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: WBBoxDecoration(
-        world: WBWorld.materie,
+        world: WBWorld.vorhang,
         gradient: LinearGradient(
           colors: [Color(0xFF4A0000), _kSurface],
           begin: Alignment.centerLeft,
@@ -663,12 +663,12 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
       ),
       child: Row(
         children: [
-          _statChip(Icons.local_fire_department, '$count', 'Bolide'),
+          _statChip(Icons.local_fire_department, '$count', 'Feuerbälle'),
           const SizedBox(width: 16),
           _statChip(
               Icons.bolt_outlined,
               maxEnergy > 0 ? '${maxEnergy.toStringAsFixed(1)} GJ' : '–',
-              'Max. Energie'),
+              'Stärkster'),
           const Spacer(),
           GestureDetector(
             onTap: () async {
@@ -679,7 +679,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: WBBoxDecoration(
-                world: WBWorld.materie,
+                world: WBWorld.vorhang,
                 color: _kAccent.withAlpha(25),
                 borderRadius: BorderRadius.circular(6),
                 border: Border.all(color: _kBorder),
@@ -743,7 +743,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
     final energyColor = energy == null
         ? _kTextMuted
         : energy >= 100
-            ? const Color(0xFF1970FF)
+            ? const Color(0xFF9A7428)
             : energy >= 10
                 ? const Color(0xFFFF9800)
                 : const Color(0xFFFFEB3B);
@@ -756,7 +756,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: WBBoxDecoration(
-        world: WBWorld.materie,
+        world: WBWorld.vorhang,
         color: _kSurface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _kBorder),
@@ -771,7 +771,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
               width: 52,
               padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
               decoration: WBBoxDecoration(
-                world: WBWorld.materie,
+                world: WBWorld.vorhang,
                 color: energyColor.withAlpha(25),
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: energyColor.withAlpha(80)),
@@ -831,7 +831,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
                             '${f.altitude!.toStringAsFixed(0)} km'),
                       if (f.impactEnergy != null)
                         _infoChip(Icons.bolt_outlined,
-                            '${f.impactEnergy!.toStringAsFixed(2)} kt Impact'),
+                            '${f.impactEnergy!.toStringAsFixed(2)} kt Sprengkraft'),
                     ],
                   ),
                 ],
@@ -847,7 +847,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
       decoration: WBBoxDecoration(
-        world: WBWorld.materie,
+        world: WBWorld.vorhang,
         color: _kSurfaceAlt,
         borderRadius: BorderRadius.circular(6),
         border: Border.all(color: _kBorder),
@@ -880,7 +880,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
               if (_loadingRadar)
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 32),
-                  child: WBLoading(world: WBWorld.materie),
+                  child: WBLoading(world: WBWorld.vorhang),
                 ),
               if (!_loadingRadar && _aircraft.isNotEmpty) _aircraftListHeader(),
             ],
@@ -912,7 +912,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
       margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
       padding: const EdgeInsets.all(14),
       decoration: WBBoxDecoration(
-        world: WBWorld.materie,
+        world: WBWorld.vorhang,
         color: _kSurface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _kBorder),
@@ -922,10 +922,10 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
         children: [
           const Row(
             children: [
-              Icon(Icons.radar, color: const Color(0xFF1970FF), size: 20),
+              Icon(Icons.radar, color: const Color(0xFF9A7428), size: 20),
               SizedBox(width: 8),
               Text(
-                'Radar-Check: Konventionelle Flugzeuge?',
+                'Fliegt hier gerade ein Flugzeug?',
                 style: TextStyle(
                     color: _kText, fontWeight: FontWeight.bold, fontSize: 14),
               ),
@@ -933,10 +933,10 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
           ),
           const SizedBox(height: 8),
           const Text(
-            'Gib die Koordinaten eines Sichtungsortes ein. '
-            'Die App prüft via OpenSky Network, ob zum Zeitpunkt '
-            'konventionelle Luftfahrzeuge im ±2°-Umkreis aktiv waren. '
-            'Leere Ergebnisse erhöhen die Glaubwürdigkeit einer Sichtung.',
+            'Siehst du gerade etwas am Himmel? Gib die Koordinaten ein. Du '
+            'siehst, welche Flugzeuge jetzt im Umkreis von ungefähr 200 '
+            'Kilometern fliegen. Militärflugzeuge, Ballons und Satelliten '
+            'fehlen in der Liste. Bleibt sie leer, beweist das also nichts.',
             style: TextStyle(color: _kTextMuted, fontSize: 14, height: 1.5),
           ),
         ],
@@ -989,7 +989,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
                           strokeWidth: 2, color: Colors.white),
                     )
                   : const Icon(Icons.radar, size: 18),
-              label: Text(_loadingRadar ? 'Suche läuft…' : 'Radar starten'),
+              label: Text(_loadingRadar ? 'Suche läuft…' : 'Flugzeuge suchen'),
               onPressed: _loadingRadar ? null : _fetchRadar,
             ),
           ),
@@ -1017,7 +1017,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: const TextStyle(color: _kTextMuted),
-            prefixIcon: Icon(icon, color: const Color(0xFF1970FF), size: 16),
+            prefixIcon: Icon(icon, color: const Color(0xFF9A7428), size: 16),
             filled: true,
             fillColor: const Color(0x66000000),
             border: WBInsetBorder(
@@ -1042,7 +1042,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: WBBoxDecoration(
-        world: WBWorld.materie,
+        world: WBWorld.vorhang,
         color: _kAccentDim.withAlpha(30),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: _kAccentDim),
@@ -1066,7 +1066,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
       child: Row(
         children: [
-          const Icon(Icons.flight, color: Color(0xFF1970FF), size: 16),
+          const Icon(Icons.flight, color: Color(0xFF9A7428), size: 16),
           const SizedBox(width: 6),
           Text(
             '${_aircraft.length} Luftfahrzeug${_aircraft.length != 1 ? 'e' : ''} im Umkreis',
@@ -1083,7 +1083,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: WBBoxDecoration(
-        world: WBWorld.materie,
+        world: WBWorld.vorhang,
         color: _kSurface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _kBorder),
@@ -1141,7 +1141,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
       decoration: WBBoxDecoration(
-        world: WBWorld.materie,
+        world: WBWorld.vorhang,
         color: _kSurfaceAlt,
         borderRadius: BorderRadius.circular(6),
         border: Border.all(color: _kBorder),
@@ -1277,13 +1277,13 @@ class _RadarEmptyHint extends StatelessWidget {
         Icon(Icons.radar, color: _kTextMuted, size: 52),
         const SizedBox(height: 14),
         const Text(
-          'Koordinaten eingeben und\n„Radar starten" tippen.',
+          'Koordinaten eingeben und\n„Flugzeuge suchen“ tippen.',
           textAlign: TextAlign.center,
           style: TextStyle(color: _kTextMuted, fontSize: 14),
         ),
         const SizedBox(height: 8),
         const Text(
-          'OpenSky liefert Live-Daten — kein API-Key nötig.',
+          'Die Daten kommen live vom freien Netz OpenSky.',
           textAlign: TextAlign.center,
           style: TextStyle(color: _kTextMuted, fontSize: 14),
         ),

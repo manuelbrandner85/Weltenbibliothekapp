@@ -57,79 +57,107 @@ class _PubMedResult {
 
 const Map<String, String> _spiritualContexts = {
   'meditation':
-      'In spirituellen Traditionen weltweit gilt Meditation als direkter Weg zum höheren Bewusstsein. '
-          'Vom Buddhismus bis zur vedischen Tradition, von der christlichen Kontemplation bis zum Sufismus '
-          '— stille Innenschau öffnet den Geist für transpersonale Erfahrungen und tiefe Heilung.',
+      'Meditieren heißt, die Aufmerksamkeit zu sammeln. Buddhisten und '
+      'Hindus kennen dafür viele Wege, Christen nennen es Kontemplation, und '
+      'im Islam üben es die Sufis.',
   'manifestation':
-      'Das Gesetz der Anziehung beschreibt, dass Gedanken und Gefühle die Realität formen. '
-          'Spirituelle Traditionen lehren: Was du im Inneren lebst, erschaffst du im Außen. '
-          'Klare Intention, emotionale Resonanz und geduldiges Loslassen sind der Schlüssel.',
-  'karma': 'Karma (Sanskrit: "Tat") bezeichnet das universelle Kausalitätsprinzip: Jede Handlung '
-      'erzeugt Wirkungen, die im selben oder künftigen Leben erfahren werden. '
-      'Karma ist kein Schicksal, sondern Einladung zur Verantwortung und Bewusstseinserweiterung.',
-  'chakren': 'Die sieben Hauptchakren sind Energiezentren entlang der Wirbelsäule aus der vedischen Tradition. '
-      'Von Muladhara (Wurzel) bis Sahasrara (Krone) regulieren sie körperliche, emotionale und '
-      'spirituelle Aspekte des Lebens. Blockierte Chakren zeigen sich als körperliche oder seelische Beschwerden.',
+      'Beim Manifestieren stellt man sich einen Wunsch so vor, als wäre er '
+      'schon erfüllt. Die Idee kommt aus der Neugeist-Bewegung in Amerika im '
+      '19. Jahrhundert. Anhänger nennen sie das Gesetz der Anziehung.',
+  'karma':
+      'Karma ist Sanskrit und heißt Tat. Hindus, Buddhisten und Jainas '
+      'lehren, dass jede Tat Folgen hat, in diesem oder in einem späteren '
+      'Leben.',
+  'chakren':
+      'Chakra ist Sanskrit und heißt Rad. Indische Schriften beschreiben '
+      'damit Punkte im Körper, an denen sich Energie sammelt. Bekannt sind '
+      'heute vor allem sieben, von der Wurzel bis zum Scheitel.',
   'akasha':
-      'Die Akasha-Chronik (Sanskrit: "Äther, Himmel") ist nach theosophischer Lehre ein nichtlineares '
-          'kosmisches Gedächtnis, das alle Erfahrungen jeder Seele enthält. '
-          'Medial begabte Menschen sollen Zugang zu diesen Aufzeichnungen haben.',
+      'Akasha ist Sanskrit und heißt Äther oder Himmel. Theosophen und '
+      'später Rudolf Steiner nannten so ein Gedächtnis der Welt, in dem '
+      'alles aufgeschrieben ist, was je geschah.',
   'astralreise':
-      'Die Astralprojektion beschreibt das Verlassen des physischen Körpers durch den Astralleib. '
-          'In schamanischen, hinduistischen und okkulten Traditionen gilt dies als erweiterter Bewusstseinszustand, '
-          'der tiefe spirituelle Einsichten ermöglicht.',
+      'So nennen viele das Gefühl, den eigenen Körper zu verlassen und sich '
+      'von außen zu sehen. Esoteriker sagen, der Astralleib gehe dabei auf '
+      'Reisen. Forscher suchen die Erklärung im Gehirn.',
   'mondphasen':
-      'Der Mond beeinflusst nach alter Überlieferung nicht nur Gezeiten, sondern auch Energien, '
-          'Emotionen und spirituelle Qualitäten. Neumond steht für Neuanfänge, Vollmond für Fülle '
-          'und Enthüllung. Viele Rituale richten sich nach dem Mondkalender.',
-  'heilung': 'Spirituelle Heilung umfasst Energiearbeit, Gebet, Handauflegen und schamanische Praktiken. '
-      'Sie ergänzt schulmedizinische Behandlungen durch den Einbezug des Geist-Körper-Seele-Kontinuums. '
-      'Die Quantenphysik liefert erste Modelle für Fernheilung und Bewusstseinswirkung.',
+      'Viele Bräuche richten sich nach dem Mond. Der Neumond gilt als guter '
+      'Anfang, der Vollmond als Zeit der Fülle. Ebbe und Flut bewegt der '
+      'Mond wirklich.',
+  'heilung':
+      'Gebet, Handauflegen und die Arbeit der Schamanen sollen heilen, so '
+      'sehen es viele Traditionen. Dass man damit Krankheiten heilen kann, '
+      'hat noch niemand nachgewiesen, auch nicht mit Quantenphysik. Geh mit '
+      'Beschwerden zur Ärztin oder zum Arzt.',
   'quantenbewusstsein':
-      'Die Quantenbewusstseinstheorie, vertreten u.a. von Penrose und Hameroff, postuliert dass '
-          'Bewusstsein in Quantenprozessen in Mikrotubuli des Gehirns entsteht. '
-          'Spirituelle Interpreten sehen darin eine Brücke zwischen Materie und Geist.',
+      'Der Physiker Roger Penrose und der Arzt Stuart Hameroff vermuten, '
+      'dass Bewusstsein durch Quantenvorgänge in winzigen Röhren der '
+      'Nervenzellen entsteht. Die meisten Hirnforscher halten das für '
+      'unwahrscheinlich.',
   'dreifältige göttin':
-      'Die Dreifältige Göttin der Wicca und Neopaganismus repräsentiert in ihren Aspekten '
-          'Jungfrau, Mutter und Weise die drei Lebensphasen der Frau und die Mondphasen. '
-          'Sie verkörpert die Kraft der Natur und des göttlichen Weiblichen.',
-  'reiki': 'Reiki (japanisch: "universelle Lebensenergie") ist eine Energieheilmethode, '
-      'die 1922 von Mikao Usui entwickelt wurde. Durch Handauflegen soll Heilenergie '
-      'übertragen werden, die Blockaden löst und den natürlichen Energiefluss wiederherstellt.',
+      'Viele Anhänger von Wicca verehren eine Göttin als Jungfrau, Mutter '
+      'und alte Weise. Bekannt machte dieses Bild der Dichter Robert Graves '
+      '1948 mit seinem Buch „Die weiße Göttin“.',
+  'reiki':
+      'Der Japaner Mikao Usui begründete Reiki um 1920. Durch '
+      'aufgelegte Hände soll Lebensenergie fließen. Viele empfinden es als '
+      'entspannend. Dass es Krankheiten heilt, ist nicht nachgewiesen.',
   'schamanismus':
-      'Schamanismus ist die älteste bekannte spirituelle Praxis der Menschheit. '
-          'Schamanen reisen in veränderten Bewusstseinszuständen in andere Weltenebenen, '
-          'um Heilung, Führung und Wissen für ihre Gemeinschaft zu holen.',
+      'Das Wort Schamane kommt aus Sibirien. Schamanen gehen mit Trommel und '
+      'Gesang in Trance, um für ihre Gemeinschaft bei den Geistern Rat und '
+      'Hilfe zu holen.',
   'numerologie':
-      'Die Numerologie ist die Lehre von der mystischen Bedeutung der Zahlen. '
-          'Jeder Buchstabe und jede Zahl hat einen spirituellen Wert, der Charakter, '
-          'Schicksal und Lebenszweck einer Person offenbaren soll.',
+      'In der Numerologie steht jede Zahl für eine Eigenschaft. Auch '
+      'Buchstaben bekommen Zahlen, und daraus liest man etwas über einen '
+      'Menschen und seinen Weg.',
   'astrologie':
-      'Astrologie ist die Deutung kosmischer Einflüsse auf das irdische Leben. '
-          'Die Stellung der Planeten zum Geburtszeitpunkt — der Geburtshoroskop — '
-          'gilt als Blaupause der Seele und ihrer Aufgaben in diesem Leben.',
+      'Die Astrologie liest aus dem Stand von Sonne, Mond und Planeten. '
+      'Grundlage ist das Geburtshoroskop, ein Bild des Himmels zum Zeitpunkt '
+      'deiner Geburt.',
   'tarot':
-      'Tarot ist ein Orakelsystem aus 78 Karten, das im 15. Jahrhundert in Norditalien entstand. '
-          'Die Großen Arcana (22 Karten) symbolisieren universelle Lebensprinzipien, '
-          'die Kleinen Arcana (56 Karten) alltägliche Erfahrungen.',
+      'Tarot hat 78 Karten: 22 große und 56 kleine. Im 15. Jahrhundert '
+      'spielte man damit in Norditalien. Zum Kartenlegen dienen sie erst '
+      'seit dem 18. Jahrhundert.',
   'kristalle':
-      'Heilkristalle werden seit Jahrtausenden in spirituellen Traditionen als Energie-Verstärker '
-          'und Heilwerkzeuge eingesetzt. Jeder Kristall hat eine spezifische Schwingungsfrequenz, '
-          'die bestimmte Chakren und Bewusstseinszustände unterstützt.',
-  'kabbala': 'Die Kabbala ist die mystische Tradition des Judentums. '
-      'Der Lebensbaum (Sephirot) beschreibt mit 10 Sefirot und 22 Pfaden '
-      'die Struktur der göttlichen Emanation und den Weg der Seele zur Erleuchtung.',
+      'Seit Jahrtausenden tragen Menschen Steine als Schmuck und als Schutz. '
+      'In der Esoterik hat jeder Stein seine eigene Schwingung und gehört zu '
+      'einem Chakra. Messen konnte das bisher niemand.',
+  'kabbala':
+      'Die Kabbala ist die Mystik des Judentums. Ihr Lebensbaum zeigt zehn '
+      'Sefirot und 22 Pfade. So beschreibt sie, wie Gott in der Welt wirkt.',
   'hermetik':
-      'Die Hermetik basiert auf den Schriften des mythischen Hermes Trismegistus. '
-          'Die sieben Hermetischen Gesetze — wie "Wie oben, so unten" — '
-          'beschreiben Universalprinzipien, die Materie, Energie und Bewusstsein verbinden.',
-  'yoga': 'Yoga (Sanskrit: "Verbindung") ist ein System spiritueller, mentaler und körperlicher Praktiken. '
-      'Ursprünglich aus dem alten Indien stammend, vereint es Asanas, Pranayama und Dhyana '
-      'zur Befreiung des Bewusstseins aus dem Kreislauf von Geburt und Tod.',
+      'Die Hermetik beruft sich auf Hermes Trismegistos. In ihm verbinden '
+      'sich der griechische Gott Hermes und der ägyptische Gott Thot. Die '
+      'sieben Gesetze, die heute viele kennen, stammen aus dem Buch '
+      '„Kybalion“ von 1908.',
+  'yoga':
+      'Yoga kommt aus Indien, und das Wort bedeutet Verbindung. Dazu gehören '
+      'Körperhaltungen, Atemübungen und Meditation. Das alte Ziel war, sich '
+      'vom Kreislauf der Wiedergeburt zu lösen.',
   'human design':
-      'Human Design ist ein modernes Synthesesystem aus Astrologie, Kabbala, dem I-Ging und '
-          'der Quantenphysik, entwickelt von Ra Uru Hu. Es beschreibt 4 Typen mit spezifischen '
-          'Strategien und Autoritäten zur bewussten Lebensführung.',
+      'Human Design verbindet Astrologie, I-Ging, Kabbala und Chakren. Alan '
+      'Robert Krakower nannte sich Ra Uru Hu und erzählte, er habe es 1987 '
+      'von einer Stimme gehört. Dass Neutrinos aus dem All den Charakter '
+      'prägen, wie er schrieb, hat niemand nachgewiesen.',
+  'enneagramm':
+      'Das Enneagramm ordnet Menschen neun Typen zu. Das Zeichen machte '
+      'Georges Gurdjieff bekannt, die neun Typen stammen von Óscar Ichazo '
+      'und Claudio Naranjo. Als Persönlichkeitstest ist es wissenschaftlich '
+      'umstritten.',
+  'mudras':
+      'Mudras sind Gesten mit den Händen. Du kennst sie von Buddha-Statuen, '
+      'aus dem indischen Tanz und aus dem Yoga. Die bekannteste ist Namaste, '
+      'bei der man die Hände vor der Brust zusammenlegt.',
+  'meridiane':
+      'In der chinesischen Medizin sind Meridiane Bahnen, in denen die '
+      'Lebensenergie Qi fließt. Es gibt zwölf Hauptbahnen, und auf ihnen '
+      'liegen die Punkte der Akupunktur. Im Körper gefunden hat sie noch '
+      'niemand.',
+  'ikigai':
+      'Ikigai ist japanisch und meint das, wofür es sich zu leben lohnt. In '
+      'Japan können das auch kleine Dinge sein. Die vier Kreise, die man oft '
+      'im Internet sieht, kamen erst später dazu und stammen nicht aus '
+      'Japan.',
 };
 
 /// What the topic means for the user, a step for today and the fitting tool.
@@ -161,7 +189,7 @@ const _topicSteps = {
   'astralreise': [
     'Viele nähern sich dem Thema über ihre Träume. Das geht ganz in Ruhe.',
     'Leg Stift und Papier ans Bett und schreib morgen früh deinen Traum auf.',
-    'Traumdeutung',
+    'Astralreisen',
   ],
   'mondphasen': [
     'Der Mond kann dir einen Rhythmus geben: anfangen, wachsen lassen, loslassen.',
@@ -232,6 +260,26 @@ const _topicSteps = {
     'Human Design lädt dich ein, deine eigene Art zu entscheiden ernst zu nehmen.',
     'Triff eine kleine Entscheidung erst morgen und achte auf dein Bauchgefühl.',
     'Human Design',
+  ],
+  'enneagramm': [
+    'Die neun Typen zeigen dir, was dich antreibt und wo du dir selbst im Weg stehst.',
+    'Achte heute darauf, was dich ärgert. Das verrät viel über dich.',
+    'Enneagramm',
+  ],
+  'mudras': [
+    'Deine Hände können dir helfen, dich zu sammeln.',
+    'Leg die Hände vor der Brust zusammen und atme fünfmal ruhig.',
+    'Yoga Asanas',
+  ],
+  'meridiane': [
+    'Die Bahnen erinnern dich daran, dass im Körper alles zusammenhängt.',
+    'Streich mit einer Hand langsam über den anderen Arm, von der Schulter bis zu den Fingern.',
+    'Körperscan',
+  ],
+  'ikigai': [
+    'Dein Grund aufzustehen muss nichts Großes sein.',
+    'Schreib auf, worauf du dich morgen früh freust.',
+    'Ikigai',
   ],
 };
 
@@ -312,6 +360,10 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
     'Hermetik',
     'Yoga',
     'Human Design',
+    'Enneagramm',
+    'Mudras',
+    'Meridiane',
+    'Ikigai',
   ];
 
   @override

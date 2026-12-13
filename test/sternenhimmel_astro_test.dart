@@ -180,11 +180,11 @@ void main() {
       }
     });
 
-    test('Finsternisse 2027–2029 chronologisch', () {
+    test('Finsternisse 2027 bis 2035 chronologisch', () {
       expect(kEclipses, isNotEmpty);
       for (var i = 0; i < kEclipses.length; i++) {
         final y = kEclipses[i].maximumUtc.year;
-        expect(y, inInclusiveRange(2027, 2029));
+        expect(y, inInclusiveRange(2027, 2035));
         if (i > 0) {
           expect(kEclipses[i].maximumUtc.isAfter(kEclipses[i - 1].maximumUtc),
               isTrue);

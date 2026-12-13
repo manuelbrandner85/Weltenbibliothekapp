@@ -1,0 +1,183 @@
+// All lessons of Vorhang on one page: search, areas that open, A to Z.
+
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+
+import '../screens/shared/abschluss_pruefung_screen.dart';
+import '../services/vorhang_module_overview.dart';
+import '../theme/wb_cinematic_tokens.dart' show WBWorld;
+import 'wb/wb_world_home.dart';
+import 'wb_section_header.dart';
+
+class VorhangBereich {
+  const VorhangBereich(this.id, this.titel, this.kurz, this.icon);
+
+  /// Name of the area in the database.
+  final String id;
+  final String titel;
+  final String kurz;
+  final IconData icon;
+}
+
+const vorhangBereiche = [
+  VorhangBereich('Machtpsychologie', 'Machtpsychologie',
+      'Wie Einfluss und Autorität entstehen', Icons.psychology_outlined),
+  VorhangBereich('Manipulationserkennung', 'Manipulation erkennen',
+      'Muster durchschauen, bevor sie dich lenken', Icons.shield_outlined),
+  VorhangBereich(
+      'Verhandlung & Überzeugung',
+      'Verhandlung und Überzeugung',
+      'Argumente, die tragen, ganz ohne Druck',
+      Icons.handshake_outlined),
+  VorhangBereich(
+      'Körpersprache & Nonverbales',
+      'Körpersprache',
+      'Was Haltung, Blick und Stimme zeigen',
+      Icons.accessibility_new_rounded),
+  VorhangBereich('Strategisches Denken', 'Strategisches Denken',
+      'Mehrere Schritte vorausdenken', Icons.military_tech),
+  VorhangBereich('Schattenarbeit', 'Schattenarbeit',
+      'Die eigenen blinden Flecken kennen', Icons.dark_mode_outlined),
+];
+
+class VorhangLektionen extends StatefulWidget {
+  const VorhangLektionen({
+    super.key,
+    required this.lektionen,
+    required this.oeffnen,
+    this.offen,
+  });
+
+  /// Area and its lessons with the progress of the person.
+  final Map<String, List<Map<String, dynamic>>> lektionen;
+  final ValueChanged<Map<String, dynamic>> oeffnen;
+
+  /// Area that is open from the start.
+  final String? offen;
+
+  @override
+  State<VorhangLektionen> createState() => _VorhangLektionenState();
+}
+
+class _VorhangLektionenState extends State<VorhangLektionen> {
+  static const _gold = Color(0xFFE8D6A0);
+  String _suche = '';
+  bool _alphabet = false;
+
+  bool _fertig(Map<String, dynamic> m) => m['is_completed'] == true;
+
+  Widget _zeile(Map<String, dynamic> m) {
+    final gesperrt = m['is_unlocked'] == false && !_fertig(m);
+    final punkte = (m['xp_reward'] as num?)?.toInt() ?? 50;
+    final sub = '${m['subtitle'] ?? ''}';
+    return WBLinkRow(
+      accent: _gold,
+      link: WBTodayLink(
+        icon: _fertig(m)
+            ? Icons.check_circle_outline_rounded
+            : gesperrt
+                ? Icons.lock_outline_rounded
+                : Icons.play_circle_outline_rounded,
+        label: '${m['title'] ?? ''}',
+        sub: [
+          if (_fertig(m)) 'Geschafft' else '$punkte Punkte',
+          if (m['is_boss_module'] == true) 'Abschluss des Bereichs',
+          if (sub.isNotEmpty) sub,
+        ].join(' · '),
+        onTap: () {
+          if (!gesperrt) widget.oeffnen(m);
+        },
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final flach = _alphabet || _suche.trim().isNotEmpty;
+    final liste = VorhangModuleOverview.sortedAndFiltered(
+      widget.lektionen,
+      order: [for (final b in vorhangBereiche) b.id],
+      query: _suche,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const WbSectionHeader(label: 'Alle Lektionen'),
+        const SizedBox(height: 8),
+        TextField(
+          onChanged: (w) => setState(() => _suche = w),
+          style: const TextStyle(color: Colors.white, fontSize: 16),
+          decoration: InputDecoration(
+            hintText: 'Lektion suchen',
+            hintStyle: const TextStyle(color: Colors.white60),
+            prefixIcon: const Icon(Icons.search, color: Colors.white70),
+            filled: true,
+            fillColor: const Color(0x14FFFFFF),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide.none,
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: [
+            ChoiceChip(
+              label: const Text('Nach Bereichen'),
+              selected: !_alphabet,
+              onSelected: (_) => setState(() => _alphabet = false),
+            ),
+            ChoiceChip(
+              label: const Text('Von A bis Z'),
+              selected: _alphabet,
+              onSelected: (_) => setState(() => _alphabet = true),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        if (flach && liste.isEmpty)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 16),
+            child: Text('Dazu gibt es hier noch keine Lektion.',
+                style: TextStyle(color: Colors.white70, fontSize: 16)),
+          ),
+        if (flach)
+          for (final m in liste) _zeile(m)
+        else
+          for (final b in vorhangBereiche)
+            _bereich(b, widget.lektionen[b.id] ?? const []),
+      ],
+    );
+  }
+
+  Widget _bereich(VorhangBereich b, List<Map<String, dynamic>> liste) {
+    final fertig = liste.where(_fertig).length;
+    return Theme(
+      data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+      child: ExpansionTile(
+        key: PageStorageKey('bereich_${b.id}'),
+        initiallyExpanded: b.id == widget.offen,
+        tilePadding: EdgeInsets.zero,
+        childrenPadding: const EdgeInsets.only(left: 12, bottom: 12),
+        iconColor: _gold,
+        collapsedIconColor: Colors.white60,
+        leading: Icon(b.icon, color: _gold),
+        title: Text(b.titel,
+            style: const TextStyle(color: Colors.white, fontSize: 16)),
+        subtitle: Text('${b.kurz}. $fertig von ${liste.length} geschafft.',
+            style: const TextStyle(color: Colors.white60, fontSize: 14)),
+        children: [
+          for (final m in liste) _zeile(m),
+          // Final test once every lesson of the area is done.
+          if (liste.isNotEmpty && fertig == liste.length)
+            AbschlussKarte(
+              world: WBWorld.vorhang,
+              branch: b.id,
+              titel: b.titel,
+              lektionen: liste.length,
+            ),
+        ],
+      ),
+    );
+  }
+}

@@ -106,8 +106,7 @@ const worldIntros = {
   ),
   WBWorld.vorhang: WorldIntroContent(
     title: 'Vorhang',
-    lead: 'Hier lernst du, wie Macht wirkt – um dich zu schützen, nicht um zu '
-        'manipulieren.',
+    lead: 'Hier lernst du, wie Macht wirkt, damit du dich schützen kannst.',
     highlights: [
       WorldHighlight(Icons.manage_search_rounded, 'Manipulations-Detektor',
           'Einen Text einfügen und sehen, welche Druckmittel darin stecken.'),
@@ -131,7 +130,7 @@ const worldIntros = {
           'Was heute Nacht über dir zu sehen ist.'),
     ],
     mentor: 'Der Alchemist verbindet altes Wissen mit Wissenschaft.',
-    secondTab: ('Kaninchenbau', 'Einem Rätsel auf den Grund gehen'),
+    secondTab: ('Große Fragen', 'Fünf Ebenen tief, und du wählst den Weg'),
   ),
 };
 

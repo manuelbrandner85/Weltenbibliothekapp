@@ -1,6 +1,9 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../../data/ursprung/himmel_bilder.dart';
+import '../../shared/akten/akten_screen.dart';
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Naturphaenomene - curated knowledge (N4) and the shared look per kind.
 // Works fully offline: every text here is bundled with the app.
@@ -343,6 +346,8 @@ class PhenomenonInfoCard extends StatelessWidget {
                   style: TextStyle(
                       color: kNpCyan.withValues(alpha: 0.8), fontSize: 14)),
           children: [
+            if (phaenomenBilder[kind.id] case final b?)
+              AktenBildKarte(WBWorld.ursprung, b),
             Align(
               alignment: Alignment.centerLeft,
               child: Text(kind.explanation,
@@ -404,6 +409,8 @@ Future<void> showPhenomenonInfo(BuildContext context, PhenomenonKind kind) {
                         color: kNpCyan.withValues(alpha: 0.85), fontSize: 14)),
               ],
               const SizedBox(height: 12),
+              if (phaenomenBilder[kind.id] case final b?)
+                AktenBildKarte(WBWorld.ursprung, b),
               Text(kind.explanation,
                   style: const TextStyle(
                       color: kNpMuted, fontSize: 15, height: 1.55)),

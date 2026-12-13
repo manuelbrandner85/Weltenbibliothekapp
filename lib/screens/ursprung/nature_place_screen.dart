@@ -9,12 +9,30 @@ import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/live/live_picture.dart';
 import '../../widgets/wb/wb_ambient.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import '../../widgets/welten/pages_bild.dart';
+import '../../widgets/welten/wissen_bausteine.dart';
 
 class NaturePlace {
-  const NaturePlace(this.name, this.sound);
+  const NaturePlace(this.name, this.sound)
+      : ton = '',
+        bild = '',
+        quellen = const [];
+
+  /// Recording and photo below pages_extra/, with their sources.
+  const NaturePlace.aufnahme(
+    this.name, {
+    required this.ton,
+    required this.bild,
+    required this.quellen,
+  }) : sound = WBSound.stille;
 
   final String name;
   final WBSound sound;
+  final String ton;
+  final String bild;
+
+  /// Text and address of the recording and the photo.
+  final List<(String, String)> quellen;
 
   String get asset => 'assets/live/nature_${sound.name}.webp';
 }
@@ -24,7 +42,115 @@ const naturePlaces = [
   NaturePlace('Meer in der Nacht', WBSound.meer),
   NaturePlace('Regen auf der Hütte', WBSound.regen),
   NaturePlace('Bergsee', WBSound.bergsee),
+  NaturePlace.aufnahme(
+    'Wasserfall in den Bergen',
+    ton: 'ursprung/naturorte/wasserfall.m4a',
+    bild: 'ursprung/draussen/wasserfall.webp',
+    quellen: [
+      (
+        'Geräusch, Wasserfall Siklawica in der Tatra, alas23/sala, '
+        'gemeinfrei, radio aporee',
+        'https://archive.org/details/aporee_70170_81768'
+      ),
+      (
+        'Foto, Der Wasserfall von Triberg im Schwarzwald. MargaritaGagina, '
+        'CC BY-SA 4.0, Wikimedia Commons',
+        'https://commons.wikimedia.org/wiki/File:Triberg_waterfall.jpg'
+      ),
+    ],
+  ),
+  NaturePlace.aufnahme(
+    'Nachtwald mit Kauz',
+    ton: 'ursprung/naturorte/nachtwald.m4a',
+    bild: 'ursprung/draussen/nachtwald.webp',
+    quellen: [
+      (
+        'Geräusch, Waldkauz in Suffolk, Peter Cusack, gemeinfrei, radio '
+        'aporee',
+        'https://archive.org/details/aporee_40802_46577'
+      ),
+      (
+        'Foto, Die Milchstraße über einem Wald. Andy Schneider '
+        'andyschneider, CC0, Wikimedia Commons',
+        'https://commons.wikimedia.org/wiki/File:Milky_Way_above_trees_1_(Uns'
+        'plash).jpg'
+      ),
+    ],
+  ),
+  NaturePlace.aufnahme(
+    'Wüste in der Nacht',
+    ton: 'ursprung/naturorte/wueste.m4a',
+    bild: 'ursprung/draussen/wueste.webp',
+    quellen: [
+      (
+        'Geräusch, Grillen in der Wüste von Arizona, John Hopkins, CC BY-SA '
+        '3.0, radio aporee, gekürzt',
+        'https://archive.org/details/aporee_4491_5870'
+      ),
+      (
+        'Foto, Dünen im Sossusvlei in Namibia. Ikiwaner, GFDL 1.2, Wikimedia '
+        'Commons',
+        'https://commons.wikimedia.org/wiki/File:Sossusvlei.jpg'
+      ),
+    ],
+  ),
+  NaturePlace.aufnahme(
+    'Höhle mit Tropfen',
+    ton: 'ursprung/naturorte/hoehle.m4a',
+    bild: 'ursprung/draussen/hoehle.webp',
+    quellen: [
+      (
+        'Geräusch, Tropfen in einer Lavahöhle in Neuseeland, '
+        'eleanor.l.cooper, gemeinfrei, radio aporee',
+        'https://archive.org/details/aporee_51675_58977'
+      ),
+      (
+        'Foto, Tropfsteine in der Kolbinger Höhle auf der Schwäbischen Alb. '
+        'Olga Ernst, CC BY-SA 4.0, Wikimedia Commons',
+        'https://commons.wikimedia.org/wiki/File:Kolbinger_H%C3%B6hle,_Tropfs'
+        'teinh%C3%B6hle_(Schw%C3%A4bische_Alb).jpg'
+      ),
+    ],
+  ),
+  NaturePlace.aufnahme(
+    'Moor am Morgen',
+    ton: 'ursprung/naturorte/moor.m4a',
+    bild: 'ursprung/draussen/moor.webp',
+    quellen: [
+      (
+        'Geräusch, Rohrdommel und Vögel in einem Moor in Estland, John '
+        'Grzinich, CC BY-SA 3.0, radio aporee, gekürzt',
+        'https://archive.org/details/aporee_10176_12127'
+      ),
+      (
+        'Foto, Das Oppenweher Moor in Nordrhein-Westfalen. Fährtenleser, CC '
+        'BY-SA 4.0, Wikimedia Commons',
+        'https://commons.wikimedia.org/wiki/File:Oppenweher_Moor_NRW,_01.jpg'
+      ),
+    ],
+  ),
 ];
+
+/// The photo of [place] over the full size, with [child] on top.
+class _OrtBild extends StatelessWidget {
+  const _OrtBild(this.place, {required this.shade, required this.child});
+
+  final NaturePlace place;
+  final double shade;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => place.bild.isEmpty
+      ? LivePicture(place.asset, shade: shade, child: child)
+      : Stack(
+          fit: StackFit.expand,
+          children: [
+            PagesBild(place.bild),
+            ColoredBox(color: Colors.black.withValues(alpha: shade)),
+            child,
+          ],
+        );
+}
 
 class NaturePlacesScreen extends StatelessWidget {
   const NaturePlacesScreen({super.key});
@@ -46,8 +172,8 @@ class NaturePlacesScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 child: SizedBox(
                   height: 170,
-                  child: LivePicture(
-                    p.asset,
+                  child: _OrtBild(
+                    p,
                     shade: 0.2,
                     child: Material(
                       type: MaterialType.transparency,
@@ -116,7 +242,10 @@ class _NaturePlaceScreenState extends State<NaturePlaceScreen> {
     });
     _setTimer(_minutes);
     _awake.stayAwake();
-    final ok = await _ambient.play(widget.place.sound, volume: 0.8);
+    final p = widget.place;
+    final ok = p.ton.isEmpty
+        ? await _ambient.play(p.sound, volume: 0.8)
+        : await _ambient.playPages(p.ton, volume: 0.8);
     if (!ok && mounted) {
       _pause();
       setState(() => _failed = true);
@@ -139,8 +268,8 @@ class _NaturePlaceScreenState extends State<NaturePlaceScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: Colors.black,
-        body: LivePicture(
-          widget.place.asset,
+        body: _OrtBild(
+          widget.place,
           shade: 0.05,
           child: Column(
             children: [
@@ -199,6 +328,7 @@ class _NaturePlaceScreenState extends State<NaturePlaceScreen> {
                           ),
                       ],
                     ),
+                    for (final q in widget.place.quellen) QuelleLink(q.$1, q.$2),
                   ],
                 ),
               ),

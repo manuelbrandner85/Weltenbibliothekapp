@@ -37,7 +37,6 @@ import 'screens/energie/calculators/new_spirit_tool_screens.dart'
     show TarotDailyDrawScreen;
 import 'screens/settings/push_preferences_screen.dart';
 import 'screens/shared/notification_center_screen.dart';
-import 'screens/materie/search_history_screen.dart';
 import 'screens/shared/update_history_screen.dart';
 import 'screens/onboarding/welcome_tour_screen.dart';
 import 'screens/onboarding/whats_new_screen.dart';
@@ -48,7 +47,6 @@ import 'screens/ursprung/ursprung_world_wrapper.dart'; // 🌀 URSPRUNG WORLD
 // REMOVED: Simple Voice Test Screen (deprecated)
 // KI-ANALYSE-TOOLS (für Recherche-Tab)
 import 'screens/materie/tools/propaganda_compare_screen.dart';
-import 'screens/materie/image_forensics_screen.dart';
 import 'screens/materie/tools/manipulation_analysis_screen.dart';
 import 'screens/materie/power_network_mapper_screen.dart';
 import 'screens/materie/event_predictor_screen.dart';
@@ -539,8 +537,6 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
                 const NotificationCenterScreen(),
             'tarot_daily': (context) => const TarotDailyDrawScreen(),
             'raunaechte': (context) => const RaunaechteScreen(),
-            '/search_history': (context) =>
-                const SearchHistoryScreen(), // 🆕 SEARCH HISTORY
             '/health': (context) =>
                 const BackendHealthMonitorScreen(), // 🏥 HEALTH MONITOR
             UpdateHistoryScreen.routeName: (context) =>
@@ -565,7 +561,6 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
             // KI-ANALYSE-TOOLS (für Recherche-Tab)
             '/propaganda-detector': (context) =>
                 const PropagandaCompareScreen(),
-            '/image-forensics': (context) => const ImageForensicsScreen(),
             '/manipulation-analysis': (context) =>
                 const ManipulationAnalysisScreen(),
             '/power-network-mapper': (context) =>

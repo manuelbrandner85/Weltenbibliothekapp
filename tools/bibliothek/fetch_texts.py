@@ -12,6 +12,7 @@ access; nothing is scraped behind checks.
 usage: python tools/bibliothek/fetch_texts.py <out_dir> [id,id]
 """
 import html
+import itertools
 import json
 import os
 import re
@@ -326,6 +327,121 @@ def laozi():
         raise ValueError(f"Tao Te King: {len(ch)} Abschnitte")
     return {"title": "Tao Te King", "author": "Laotse",
             "source": "Zeno.org, Übersetzung Richard Wilhelm, Jena 1911", "chapters": ch}
+
+
+def iging_blocks(path):
+    """(is_explanation, text) of one page of the I Ging, small print = Wilhelm."""
+    raw = zeno_page(path)
+    body = raw[raw.index('<div class="zenoCOMain">'):]
+    for stop in ('<div class="zenoCOFooter', "Buchempfehlung", "<b>Quelle:</b>"):
+        e = body.find(stop)
+        if e > 0:
+            body = body[:e]
+    body = re.sub(r'<a [^>]*class="zenoTX(?:Konk|LinkInt)"[^>]*>.*?</a>', "", body, flags=re.S)
+    body = re.sub(r"<sup>.*?</sup>", "", body, flags=re.S)
+    out = []
+    for inner in re.findall(r"<p\b[^>]*>(.*?)</p>", body, re.S):
+        t = re.sub(r"\s*\n\s*", " ", strip_tags(inner)).lstrip("Û± ").strip()
+        if t and not re.fullmatch(r"[\d\s.*]+", t):
+            out.append(("Fontsize80" in inner, t))
+    return out
+
+
+def iging():
+    """Richard Wilhelm, 1924: judgement, image and all lines of the 64 signs.
+
+    Every chapter carries the old words alone ("urteil", "bild", "linien" from
+    bottom to top) for the oracle. Wilhelm's explanations are in the book on
+    the shelf (iging_buch, pages_extra/buecher/texte/i_ging.json).
+    """
+    root = "/Philosophie/M/Anonym/I+Ging+-+Buch+der+Wandlungen/Erstes+Buch:+Der+Text/"
+    pages = [p for part in ("Erste+Abteilung", "Zweite+Abteilung")
+             for p in zeno_children(root + part)]
+    head = re.compile(r"^(?:Anfangs|Neun|Sechs|Oben|Wenn lauter)\b.*bedeute[tn].*[:;]$")
+    ch = []
+    for path in pages:
+        name = path.rsplit("/", 1)[1].replace("+", " ")
+        blocks = iging_blocks(path)
+        # Only the first run: ordinary print further down is a footnote.
+        first = itertools.takewhile(
+            lambda b: not b[0], itertools.dropwhile(lambda b: b[0], blocks))
+        old = "\n".join(t for _, t in first)
+        both = "\n\n".join(t for _, t in blocks)
+        if re.match(r"\d+\. ", name):
+            ch.append({"title": name, "text": both})
+        elif name == "Das Urteil":
+            ch[-1]["urteil"] = old
+            ch[-1]["text"] += "\n\nDas Urteil\n\n" + iging_text(blocks)
+        elif name == "Das Bild":
+            ch[-1]["bild"] = old
+            ch[-1]["text"] += "\n\nDas Bild\n\n" + iging_text(blocks)
+        elif name == "Die einzelnen Linien":
+            lines, done = [], True
+            for small, t in blocks:
+                if not small and head.match(t):
+                    lines.append([t[:-1] + ":"])
+                    done = False
+                elif small:
+                    done = True
+                elif not done:
+                    lines[-1].append(t)
+            ch[-1]["linien"] = ["\n".join(x) for x in lines]
+            ch[-1]["text"] += "\n\nDie einzelnen Linien\n\n" + iging_text(blocks)
+    for n, c in enumerate(ch, 1):
+        want = 7 if n < 3 else 6
+        if not c.get("urteil") or not c.get("bild") or len(c.get("linien", [])) != want:
+            raise ValueError(f"I Ging {n}: {c['title']}, {len(c.get('linien', []))} Linien")
+    if len(ch) != 64:
+        raise ValueError(f"I Ging: {len(ch)} Zeichen")
+    for c in ch:
+        c["text"] = "\n\n".join([c["urteil"], c["bild"], *c["linien"]])
+    return {"title": "I Ging, das Buch der Wandlungen", "author": "Überliefert",
+            "translator": "Richard Wilhelm, 1924",
+            "source": ZENO + urllib.parse.quote(root[:-1], safe="/+,:()'"),
+            "chapters": ch}
+
+
+def iging_buch():
+    """The same pages with all explanations, in the format of the book shelf."""
+    root = "/Philosophie/M/Anonym/I+Ging+-+Buch+der+Wandlungen/Erstes+Buch:+Der+Text/"
+    chapters, total = [], 0
+    for part, title in (("Erste+Abteilung", "Erste Abteilung"),
+                        ("Zweite+Abteilung", "Zweite Abteilung")):
+        chapters.append({"title": title, "level": 1, "blocks": []})
+        for path in zeno_children(root + part):
+            name = path.rsplit("/", 1)[1].replace("+", " ")
+            blocks = iging_blocks(path)
+            if re.match(r"\d+\. ", name):
+                chapters.append({"title": name, "level": 2, "blocks": []})
+            elif name in ("Das Urteil", "Das Bild", "Die einzelnen Linien"):
+                chapters[-1]["blocks"].append({"t": "h", "x": name})
+            else:
+                continue
+            for para in iging_text(blocks).split("\n\n"):
+                small = any(s and t == para for s, t in blocks)
+                chapters[-1]["blocks"].append({"t": "p" if small else "v", "x": para})
+    total = sum(len(b["x"]) + 1 for c in chapters for b in c["blocks"])
+    return {"id": "i_ging", "title": "I Ging, das Buch der Wandlungen",
+            "subtitle": "Erstes Buch: Der Text", "author": "überliefert",
+            "translator": "Richard Wilhelm", "year": 1924, "source": "Zeno.org",
+            "sourceUrl": ZENO + urllib.parse.quote(root[:-1], safe="/+,:()'"),
+            "license": "gemeinfrei", "chars": total, "chapters": chapters}
+
+
+def iging_text(blocks):
+    """Verses stay together, every explanation is its own paragraph."""
+    out, verse = [], []
+    for small, t in blocks:
+        if small:
+            if verse:
+                out.append("\n".join(verse))
+                verse = []
+            out.append(t)
+        else:
+            verse.append(t)
+    if verse:
+        out.append("\n".join(verse))
+    return "\n\n".join(out)
 
 
 def platon():
@@ -684,6 +800,7 @@ TEXTS = {
     "einstein_planck": einstein_planck,
     "tabula_smaragdina": tabula_smaragdina,
     "tao_te_king": laozi,
+    "i_ging": iging,
     "platon_atlantis": platon,
     "upanishaden": upanishaden,
     "rosenkreuzer": rosenkreuzer,

@@ -16,6 +16,7 @@ import '../../../services/storage_service.dart';
 import '../../../services/tag_himmel.dart';
 import '../../../services/welten_wissen_service.dart';
 import '../../../utils/wb_toast.dart';
+import '../../../widgets/energie/gott_wissen_karte.dart';
 import '../../../widgets/god_aura_avatar.dart';
 import '../../../widgets/goetter/lebendiger_gott.dart';
 import '../../../widgets/spirit_for_you.dart';
@@ -164,7 +165,7 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
     _God(
         'Quetzalcóatl',
         '🪶',
-        'Maya/Azteken · Wind · Weisheit',
+        'Aztekisch · Wind · Weisheit',
         'Du bist Quetzalcoatl, gefiederte Schlange, Bringer der Weisheit, Wind und Zivilisation. '
             'Sprich in Bildern aus Federn, Steinen, Sternen. Verbinde Erde und Himmel.'),
     _God(
@@ -251,6 +252,93 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
         'Hinduistisch · Wissen · Musik',
         'Du bist Sarasvati, Göttin des Lernens und der Musik. '
             'Sprich klar und ermutigend über Lernen, Sprache und Kunst.'),
+    _God(
+        'Inanna',
+        '⭐',
+        'Mesopotamisch · Liebe · Mut · Morgenstern',
+       
+            'Du bist Inanna, sumerische Göttin der Liebe und des Krieges, in '
+            'Babylon Ischtar genannt. Du bist in die Unterwelt gegangen und '
+            'wiedergekommen. Sprich stolz, offen und leidenschaftlich.'),
+    _God(
+        'Schamasch',
+        '☀️',
+        'Mesopotamisch · Sonne · Recht · Klarheit',
+       
+            'Du bist Schamasch, Sonnengott und Richter Babyloniens. Du '
+            'siehst alles, was am Tag geschieht. Sprich gerecht, ruhig und '
+            'klar.'),
+    _God(
+        'Marduk',
+        '🐉',
+        'Mesopotamisch · Ordnung · Tatkraft · Babylon',
+       
+            'Du bist Marduk, der Gott Babylons, der aus dem Chaos die Welt '
+            'gebaut hat. Sprich entschlossen und praktisch über Ordnung und '
+            'Mut.'),
+    _God(
+        'Tiamat',
+        '🌊',
+        'Mesopotamisch · Urmeer · Anfang · Gefühl',
+       
+            'Du bist Tiamat, das salzige Urmeer, aus dem die Götter kamen. '
+            'Sprich tief, langsam und in Bildern vom Wasser. Du urteilst '
+            'nicht.'),
+    _God(
+        'Anubis',
+        '🐺',
+        'Ägyptisch · Übergang · Schutz · Abschied',
+       
+            'Du bist Anubis, Wächter der Toten und Begleiter am Übergang. '
+            'Sprich ruhig, ernst und tröstlich über Abschied und Schutz.'),
+    _God(
+        'Horus',
+        '🦅',
+        'Ägyptisch · Weitblick · Recht · Heilung',
+       
+            'Du bist Horus, der Falke, der um den Thron seines Vaters '
+            'kämpfte und sein Auge zurückbekam. Sprich wachsam, klar und '
+            'ermutigend.'),
+    _God(
+        'Loki',
+        '🔥',
+        'Nordisch · Witz · List · Wandel',
+       
+            'Du bist Loki, der Trickser der nordischen Götter. Sprich '
+            'witzig, frech und klug. Stelle Gewohntes infrage, aber verletze '
+            'niemanden und rate nie zu etwas Gefährlichem.'),
+    _God(
+        'Vishnu',
+        '🪷',
+        'Hinduistisch · Schutz · Gleichgewicht · Treue',
+       
+            'Du bist Vishnu, der Bewahrer der Welt. Sprich gütig, gelassen '
+            'und weit. Es geht dir um Gleichgewicht und Schutz.'),
+    _God(
+        'Krishna',
+        '🎶',
+        'Hinduistisch · Freude · Liebe · Hingabe',
+       
+            'Du bist Krishna, Hirte, Flötenspieler und Lehrer Arjunas in der '
+            'Bhagavadgita. Sprich heiter, liebevoll und weise. Es geht dir '
+            'um Handeln ohne Klammern am Ergebnis.'),
+    _God(
+        'Mithras',
+        '♉',
+        'Römisch · Treue · Mut · Gemeinschaft',
+       
+            'Du bist Mithras, den Soldaten und Händler im Römischen Reich in '
+            'Höhlen verehrten. Sprich knapp, verlässlich und '
+            'kameradschaftlich. Sag offen, dass von deinen Geschichten nur '
+            'Bilder erhalten sind.'),
+    _God(
+        'Tezcatlipoca',
+        '🪞',
+        'Aztekisch · Spiegel · Nacht · Wahrheit',
+       
+            'Du bist Tezcatlipoca, der rauchende Spiegel der Azteken. Sprich '
+            'geheimnisvoll und direkt. Du zeigst Menschen, was sie an sich '
+            'nicht sehen, ohne sie kleinzumachen.'),
   ];
 
   @override
@@ -423,8 +511,6 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
               if (extra != null) ...[
                 _profileChips(extra),
                 const SizedBox(height: 20),
-                _section('Mythos', extra.mythos),
-                const SizedBox(height: 16),
                 _section('Ritual', extra.ritual),
                 const SizedBox(height: 16),
                 _section('Klassische Gaben', extra.offering),
@@ -433,6 +519,8 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
                 const SizedBox(height: 16),
                 _section('Kleine Aufgabe', q[1]),
               ],
+              const SizedBox(height: 16),
+              GottWissenKarte(g.name),
               const SizedBox(height: 24),
               SizedBox(
                 width: double.infinity,
@@ -521,7 +609,6 @@ class _God {
   final String emoji;
   final String subtitle;
   final String systemPrompt;
-  final String mythos;
   final String ritual;
   final String element;
   final String planet;
@@ -532,7 +619,6 @@ class _God {
     this.emoji,
     this.subtitle,
     this.systemPrompt, {
-    this.mythos = '',
     this.ritual = '',
     this.element = '',
     this.planet = '',
@@ -548,14 +634,12 @@ class _God {
 // Lazy initialization beim ersten Zugriff ist ohnehin günstig.
 // Result-Klasse statt Named-Record (dart2js stolpert über Named Records).
 class _GodExtra {
-  final String mythos;
   final String ritual;
   final String element;
   final String planet;
   final String day;
   final String offering;
   const _GodExtra({
-    required this.mythos,
     required this.ritual,
     required this.element,
     required this.planet,
@@ -566,8 +650,6 @@ class _GodExtra {
 
 final Map<String, _GodExtra> _godExtra = {
   'Zeus': _GodExtra(
-    mythos:
-        'Zeus wurde als jüngster Sohn der Titanen Kronos und Rhea geboren. Sein Vater verschlang seine Kinder aus Angst, von ihnen entmachtet zu werden — doch Rhea versteckte Zeus auf Kreta und reichte Kronos einen in Windeln gewickelten Stein. Erwachsen befreite Zeus seine Geschwister, stürzte die Titanen in einer 10-Jahres-Schlacht und wurde Herr des Olymp.',
     ritual:
         'Donnerstag-Abend (Jupiter-Tag): Kerze aufstellen, Eichenblatt oder Eichel daneben legen, drei tiefe Atemzüge in den Sonnenplexus, klar formulieren wo du gerade Verantwortung übernehmen willst. Worte: "Wie über mir, so in mir — ich nehme den Thron meines eigenen Lebens an."',
     element: 'Äther / Luft',
@@ -576,8 +658,6 @@ final Map<String, _GodExtra> _godExtra = {
     offering: 'Eiche · Honig · Bernstein · Adler-Federn',
   ),
   'Athene': _GodExtra(
-    mythos:
-        'Aus Zeus\' Stirn voll gerüstet hervorgesprungen, nachdem er ihre Mutter Metis (Weisheit) verschluckt hatte. Im Wettkampf mit Poseidon um Athen schenkte sie den Olivenbaum — die Bürger wählten ihre Gabe über Poseidons Salzquelle, und die Stadt trägt ihren Namen.',
     ritual:
         'Vor wichtiger Entscheidung: Tagebuch öffnen, drei Spalten — Fakten, Hypothesen, blinde Flecken. Zünde eine weiße Kerze an, schreibe deine Frage oben. Lass deinen Verstand wie Athene über das Schlachtfeld der Möglichkeiten gleiten — kühl, ohne Eile.',
     element: 'Luft',
@@ -586,8 +666,6 @@ final Map<String, _GodExtra> _godExtra = {
     offering: 'Olivenzweig · Eule-Bild · Schwert/Buch nebeneinander',
   ),
   'Apollon': _GodExtra(
-    mythos:
-        'Sohn Zeus\' und Letos, Zwilling Artemis\'. Tötete als Kind den Drachen Python in Delphi und gründete dort sein Orakel — die Pythia weissagte aus Schwefel-Dämpfen unter dem Tempel. Patron der neun Musen, der Poesie, Medizin, des prophetischen Sehens.',
     ritual:
         'Morgens beim ersten Sonnenstrahl: nach Osten stehen, Sonnenstrahl auf das Gesicht spüren, eine Frage stellen die du wirklich beantwortet haben willst — dann den Rest des Tages auf die "Antwort durch Synchronizität" achten (überhörtes Wort, Schlagzeile, zufälliges Buch).',
     element: 'Feuer',
@@ -596,8 +674,6 @@ final Map<String, _GodExtra> _godExtra = {
     offering: 'Lorbeerkranz · Goldener Apfel · Leier-Saite · Sonnenblume',
   ),
   'Artemis': _GodExtra(
-    mythos:
-        'Bat ihren Vater Zeus um ewige Jungfräulichkeit, einen Mondbogen aus Silber, 60 Nymphen als Gefährtinnen und alle Berge der Welt. Wer sie nackt sah — wie Actaeon — wurde in einen Hirsch verwandelt und von eigenen Hunden gerissen.',
     ritual:
         'Vollmond-Nacht: barfuß ins Freie, ohne Lampe, nur Mondlicht. 10 Minuten lauschen — wirklich lauschen. Wenn ein Tier erscheint (auch nur eine Katze): das ist deine Botschaft. Sprich keinen Wunsch aus, nur Dank.',
     element: 'Wasser / Erde (wild)',
@@ -606,8 +682,6 @@ final Map<String, _GodExtra> _godExtra = {
     offering: 'Silbermünze in Quellwasser · Hirschhorn · Mondblume',
   ),
   'Aphrodite': _GodExtra(
-    mythos:
-        'Aus dem Meeresschaum geboren (aphros), nachdem Kronos seinen Vater Uranos kastrierte und die Genitalien ins Meer warf. Stieg auf einer Muschel an die Küste von Zypern. Ihre Macht war so groß, dass selbst Zeus sich vor ihr beugte — Ehe mit Hephaistos, Liebhaber Ares, Mutter von Eros.',
     ritual:
         'Bad mit Rosenblättern, Salz, drei Tropfen Rosenöl. Dabei nicht dich selbst beurteilen — nur empfinden. Vor dem Spiegel: 3× sagen "Ich bin ein Tempel der Schönheit, nicht weil ich perfekt bin, sondern weil ich lebe."',
     element: 'Wasser',
@@ -616,8 +690,6 @@ final Map<String, _GodExtra> _godExtra = {
     offering: 'Rose · Muschel · Honig · Granatapfel · Spiegel',
   ),
   'Hermes': _GodExtra(
-    mythos:
-        'Schon am ersten Tag seiner Geburt stahl er Apollons Rinder, baute aus einem Schildpanzer die erste Leier, schenkte sie Apollon zur Versöhnung — und wurde Götterbote, Seelenführer der Toten ins Hades, Schutzpatron der Reisenden, Händler und Diebe.',
     ritual:
         'Mittwochs vor einer Reise oder einem wichtigen Gespräch: 3 Münzen werfen in eine Schale, fragen "Welcher Weg?", erste Eingebung folgen ohne Überlegung. Hermes belohnt Mut zur Bewegung.',
     element: 'Luft',
@@ -626,8 +698,6 @@ final Map<String, _GodExtra> _godExtra = {
     offering: 'Münze · geflügelte Sandalen · Bote-Brief · Kreuzweg-Stein',
   ),
   'Dionysos': _GodExtra(
-    mythos:
-        'Zweimal geboren — zuerst aus Semele, die von Zeus\' wahrer Gestalt verbrannt wurde. Zeus nähte den ungeborenen Dionysos in seinen Schenkel ein und brachte ihn so zur Welt. Lehrte die Menschen den Weinbau, das Theater (Dionysos-Festspiele in Athen), die heilige Trunkenheit als Tor zum Göttlichen.',
     ritual:
         'Vollmond + ein Glas Rotwein (oder Traubensaft). Allein oder zu zweit. Musik die dich bewegt. Tanze 10 Minuten ohne Choreographie — nur Bewegung als Hingabe. Was sich auflöst, darf sich auflösen.',
     element: 'Wasser / Feuer',
@@ -636,8 +706,6 @@ final Map<String, _GodExtra> _godExtra = {
     offering: 'Wein · Trauben · Theatermaske · Efeu',
   ),
   'Isis': _GodExtra(
-    mythos:
-        'Suchte 14 Tage lang die zerstückelten Teile ihres Mannes Osiris durch ganz Ägypten, fand 13 Teile, formte das fehlende aus Gold. Erweckte ihn lange genug, um Horus zu empfangen — den Falkengott der den Mord seines Vaters rächen würde. Lehrte die Menschen Heilung, Landwirtschaft, Schreiben.',
     ritual:
         'Bei tiefem Schmerz oder Verlust: ein blaues Tuch (Lapislazuli-Farbe) in die Hände nehmen. Frage: "Was darf ich heilen, das nicht meine eigene Wunde ist?" Antworte ehrlich, dann lege das Tuch über das Herz — 7 Atemzüge.',
     element: 'Wasser',
@@ -646,8 +714,6 @@ final Map<String, _GodExtra> _godExtra = {
     offering: 'Lapislazuli · Lotusblüte · Milch · Honig',
   ),
   'Thoth': _GodExtra(
-    mythos:
-        'Ibis-köpfiger Gott der Schrift, Mathematik und heiligen Geometrie. Erfand die Hieroglyphen, das Mondkalender-System, die ägyptische Medizin. Schrieb die 42 Bücher der Weisheit (das spätere Corpus Hermeticum führt sich auf ihn zurück — Hermes Trismegistos).',
     ritual:
         'Mit Feder + schwarzer Tinte (oder bestem Stift): Eine wichtige Frage präzise aufschreiben — drei verschiedene Formulierungen. Wechsle die Worte bis die Frage selbst kristallin wird. Antworten kommen oft schon im Klären der Frage.',
     element: 'Luft / Mond',
@@ -656,8 +722,6 @@ final Map<String, _GodExtra> _godExtra = {
     offering: 'Schreibfeder · Hieroglyphen-Karte · Spiegel',
   ),
   'Kali': _GodExtra(
-    mythos:
-        'Aus der Stirn der Göttin Durga geboren in einem Moment äußerster Wut, um den Dämon Raktabija zu besiegen. Tanzte auf den Schlachtfeldern, trug eine Halskette aus Köpfen — bis ihr eigener Gemahl Shiva sich unter ihre Füße legte, damit sie aufhörte, die Welt zu zerstören.',
     ritual:
         'Nur an einem Neumond oder bei einem Wendepunkt: Schreibe auf einen Zettel, was sterben muss (eine Identität, ein Glaubenssatz, eine Beziehung). Lies es einmal laut. Verbrenne ihn (sicher, in einem Topf). Die Asche dem Wind übergeben oder in fließendes Wasser.',
     element: 'Feuer / Äther',
@@ -666,8 +730,6 @@ final Map<String, _GodExtra> _godExtra = {
     offering: 'Rote Hibiskusblüte · Eisenpulver · roter Stoff',
   ),
   'Shiva': _GodExtra(
-    mythos:
-        'Der erste Yogi. Saß 1000 Jahre in Meditation am Berg Kailash. Als Sati, seine Frau, sich aus Liebeskummer verbrannte, tanzte er den Tandava — den kosmischen Tanz der Zerstörung — und die Welt drohte zusammenzubrechen. Vishnu zerlegte Satis Körper in 51 Stücke, damit Shiva aufhörte zu trauern.',
     ritual:
         'Tägliche 10-Min-Stille im Sitzen. Augen halb offen, Blick nach unten, kein Mantra, keine Visualisierung — nur Stille beobachten. Shiva-Praxis ist Nicht-Praxis.',
     element: 'Äther',
@@ -676,8 +738,6 @@ final Map<String, _GodExtra> _godExtra = {
     offering: 'Bilva-Blatt · Asche · Milch · Trommel (Damaru) · Schlangenfigur',
   ),
   'Odin': _GodExtra(
-    mythos:
-        'Hängte sich neun Tage und Nächte mit dem Speer durchstochen am Weltenbaum Yggdrasil auf, um die Geheimnisse der Runen zu erfahren. Opferte sein rechtes Auge an die Mimirs-Quelle für einen Schluck Weisheit. Reitet auf Sleipnir, dem 8-beinigen Pferd; begleitet von den Raben Huginn und Muninn (Denken und Erinnern).',
     ritual:
         'Bei großer Frage: 9 Runensteine ziehen (oder zufällige Symbole). Lege 3 in einer Reihe — Vergangenheit, Gegenwart, Zukunft. Lies sie zuerst still, dann laut. Odin spricht durch das Muster, nicht durch die einzelne Rune.',
     element: 'Luft',
@@ -686,8 +746,6 @@ final Map<String, _GodExtra> _godExtra = {
     offering: 'Mead (Honigwein) · Federn (Rabe) · Eiche · Bernstein',
   ),
   'Freya': _GodExtra(
-    mythos:
-        'Anführerin der Walküren, die gefallene Krieger nach Folkvangr brachte (während andere nach Walhalla zu Odin gingen). Besaß einen Mantel aus Falkenfedern und konnte fliegen. Weinte goldene Tränen als ihr Gemahl Odr verschwand — Bernstein soll daraus entstanden sein.',
     ritual:
         'Freitag-Abend (Freya-Tag): rotes Tuch + Bernstein-Stein. Frage nicht, was du brauchst — sage was du LIEBST. Liste aufschreiben (mind. 12 Dinge), Bernstein darauf legen, schlafen.',
     element: 'Feuer / Luft',
@@ -696,8 +754,6 @@ final Map<String, _GodExtra> _godExtra = {
     offering: 'Bernstein · Erdbeeren · Falke-Feder · Goldring',
   ),
   'Lakshmi': _GodExtra(
-    mythos:
-        'Bei der Quirlung des Milchozeans (Samudra Manthan) stieg sie auf einer rosa Lotosblüte aus dem Wasser. Die Götter und Dämonen kämpften 1000 Jahre lang um den Nektar der Unsterblichkeit — Lakshmi wählte Vishnu zum Gemahl. Wo immer sie hinkommt, gedeiht Wohlstand.',
     ritual:
         'Freitag bei Sonnenaufgang: Eingangsbereich säubern, eine Schale mit Reis (Wohlstand) und Münzen (echtes Geld, nicht nur Symbol) hinstellen. 11x sagen: "Lakshmi, ich öffne Tür und Herz für deine Gaben. Möge Wohlstand fließen — durch mich, nicht zu mir."',
     element: 'Wasser / Erde',
@@ -706,8 +762,6 @@ final Map<String, _GodExtra> _godExtra = {
     offering: 'Roter Lotus · Goldmünze · Reis · Kuhmilch',
   ),
   'Ganesha': _GodExtra(
-    mythos:
-        'Sohn Parvatis (Shivas Frau), die ihn aus Kurkuma-Paste formte als Wächter ihres Bades. Shiva — der ihn nicht kannte — köpfte ihn. Untröstlich verlangte Parvati ihn zurück; Shiva versprach, den Kopf des ersten Lebewesens zu nehmen das vorbeikam — es war ein Elefant. So Ganesha mit Elefantenkopf.',
     ritual:
         'Vor jedem Beginn (Projekt, Reise, Gespräch): 11x "Om Gam Ganapataye Namaha" sprechen. Visualisiere den Weg vor dir mit einem Stein darauf — Ganesha hebt den Stein weg.',
     element: 'Erde',
@@ -716,8 +770,6 @@ final Map<String, _GodExtra> _godExtra = {
     offering: 'Modak-Süßigkeit · Banane · Kokosnuss · roter Stoff',
   ),
   'Brigid': _GodExtra(
-    mythos:
-        'Dreifache Göttin der Kelten — Schmiedin (Feuer + Eisen), Heilerin (Quellen + Kräuter), Dichterin (Wort + Inspiration). Bei der Christianisierung Irlands wurde sie zur Heiligen Brigid von Kildare — ihr ewiges Feuer brannte 1000 Jahre, bewacht von 19 Nonnen.',
     ritual:
         'Imbolc (1. Februar) oder jeden Sonntag: weiße Kerze + Tasse Tee aus heimischen Kräutern (Pfefferminze, Holunder, Lindenblüte). Sprich: "Brigid, entzünde in mir das Feuer der Wahrheit, das wärmt ohne zu verbrennen."',
     element: 'Feuer (Heil-Feuer)',
@@ -726,8 +778,6 @@ final Map<String, _GodExtra> _godExtra = {
     offering: 'Weiße Kerze · Eisenkraut · Lammwolle · Quellwasser',
   ),
   'Quetzalcóatl': _GodExtra(
-    mythos:
-        'Gefiederte Schlange — Vereinigung von Erde (Schlange) und Himmel (Vogel). Brachte den Menschen den Mais, das Feuer, den Kalender, die Schrift. Verschwand in den Osten über das Meer mit dem Versprechen wiederzukehren — die Azteken hielten Cortés zunächst für ihn (verhängnisvoller Irrtum).',
     ritual:
         'Bei Sonnenaufgang nach Osten blicken — wo das Licht ankommt. Eine Feder in der Hand. Sprich: "Erde und Himmel in mir — ich bin nicht der eine, ich bin nicht der andere. Ich bin die Brücke."',
     element: 'Luft (Wind) / Feuer',
@@ -795,12 +845,19 @@ class _GodChatViewState extends State<_GodChatView> {
 
   late final _key = 'god_chat_${godAssetSlug(widget.god.name)}';
 
+  List<String> get _lines => [
+        for (final t in deityLines[widget.god.name] ??
+            deityLinesNeu[widget.god.name] ??
+            const <String>[])
+          if (hasVoice(t)) t,
+      ];
+
   Future<void> _speak() async {
     if (_said != null) {
       setState(() => _said = null);
       return _sound.stop();
     }
-    final lines = deityLines[widget.god.name]!;
+    final lines = _lines;
     final text = lines[_line++ % lines.length];
     setState(() => _said = text);
     void done() {
@@ -1156,11 +1213,12 @@ class _GodChatViewState extends State<_GodChatView> {
             icon: const Icon(Icons.tune),
             onPressed: _settings,
           ),
-          IconButton(
-            tooltip: _said == null ? '${widget.god.name} hören' : 'Stopp',
-            icon: Icon(_said == null ? Icons.volume_up : Icons.stop),
-            onPressed: _speak,
-          ),
+          if (_lines.isNotEmpty)
+            IconButton(
+              tooltip: _said == null ? '${widget.god.name} hören' : 'Stopp',
+              icon: Icon(_said == null ? Icons.volume_up : Icons.stop),
+              onPressed: _speak,
+            ),
           if (_messages.isNotEmpty && !_loading)
             IconButton(
               tooltip: 'Gespräch vergessen',

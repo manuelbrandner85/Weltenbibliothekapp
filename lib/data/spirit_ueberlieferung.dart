@@ -174,4 +174,331 @@ const ueberlieferungen = <String, Ueberlieferung>{
     url: 'https://de.wikipedia.org/wiki/Planetenstunde',
     beleg: Beleg.belegt,
   ),
+  // Origin of the tools without a calculation.
+  'tarot': Ueberlieferung(
+    tradition:
+        'Das Tarot hat 78 Karten: 22 große Arkana mit Bildern wie dem Narren '
+        'oder der Sonne und 56 kleine Arkana in vier Farben. In der Deutung '
+        'steht jede Karte für eine Lage oder eine Haltung, und der Platz in '
+        'der Legung sagt, worauf sie sich bezieht.',
+    herkunft:
+        'Tarot war zuerst ein Kartenspiel. Es entstand im 15. Jahrhundert in '
+        'Norditalien. Erst 1781 schrieb der Geistliche Antoine Court de '
+        'Gébelin, die Karten enthielten geheimes Wissen aus Ägypten. Einen '
+        'Beleg dafür fand er nicht, Hieroglyphen konnte damals noch niemand '
+        'lesen. Das bekannteste Deck von heute zeichnete Pamela Colman Smith '
+        '1909 nach Vorgaben von Arthur Edward Waite.',
+    wirkung:
+        'Die Karten fallen zufällig. Was sie leisten können, ist ein neuer '
+        'Blick: Du siehst ein Bild und merkst, woran es dich erinnert.',
+    quelle: 'Wikipedia: Tarot',
+    url: 'https://de.wikipedia.org/wiki/Tarot',
+  ),
+  'runen': Ueberlieferung(
+    tradition:
+        'Jede Rune hat einen Laut und einen Namen, etwa Vieh, Hagel oder '
+        'Tag. Im heutigen Orakel deutet man diesen Namen: Vieh steht für '
+        'Besitz, Hagel für eine Störung, Tag für Klarheit. Galdr nennt man '
+        'gesungene Runenlaute, eine Binderune verbindet mehrere Runen an '
+        'einem Stab. Wyrd ist das altenglische Wort für das, was einem '
+        'geschieht.',
+    herkunft:
+        'Runen sind die Schrift der germanischen Völker, die ältesten '
+        'Inschriften sind aus dem 2. Jahrhundert. Die Namen kennen wir aus '
+        'Gedichten des Mittelalters. Wie man vor 1500 Jahren mit Runen ein '
+        'Orakel befragte, hat niemand aufgeschrieben. Die heutigen Deutungen '
+        'und das Singen der einzelnen Laute entstanden im 20. Jahrhundert. '
+        'Auch die Nationalsozialisten haben Runen benutzt und umgedeutet. '
+        'Mit dem alten Gebrauch hat das nichts zu tun.',
+    wirkung:
+        'Welche Rune du ziehst, ist Zufall. Nimm sie als Stichwort, über das '
+        'du nachdenkst.',
+    quelle: 'Wikipedia: Runen',
+    url: 'https://de.wikipedia.org/wiki/Runen',
+  ),
+  'iging': Ueberlieferung(
+    tradition:
+        'Aus sechs Würfen entsteht ein Zeichen aus durchgezogenen und '
+        'geteilten Linien. Es gibt 64 davon. Jedes beschreibt eine Lage, zum '
+        'Beispiel den Anfang, das Warten oder den Streit, und rät zu einem '
+        'Verhalten. Linien, die sich wandeln, zeigen auf ein zweites Zeichen.',
+    herkunft:
+        'Der älteste Teil des Buchs stammt aus der Zeit der Westlichen Zhou, '
+        'also aus den Jahrhunderten nach 1000 vor Christus. Früher zählte '
+        'man dafür 50 Stängel der Schafgarbe ab. Konfuzius galt lange als '
+        'Verfasser der Kommentare, heute nimmt man das nicht mehr an. In '
+        'Deutschland wurde das Buch 1924 durch die Übersetzung von Richard '
+        'Wilhelm bekannt.',
+    wirkung:
+        'Der Wurf ist Zufall. Viele lesen das Buch deshalb als Sammlung von '
+        'Lebensregeln, die zum Nachdenken anregt.',
+    quelle: 'Wikipedia: I Ging',
+    url: 'https://de.wikipedia.org/wiki/I_Ging',
+  ),
+  'kristalle': Ueberlieferung(
+    tradition:
+        'Wer mit Steinen arbeitet, ordnet jedem Stein eine Eigenschaft zu, '
+        'oft nach seiner Farbe: Rosenquarz der Liebe, Amethyst der Ruhe. Man '
+        'trägt ihn bei sich oder legt ihn auf.',
+    herkunft:
+        'Schon im alten Ägypten trugen Menschen Amulette aus Stein, und die '
+        'Griechen hielten Bergkristall für Eis, das nicht mehr schmilzt. '
+        'Hildegard von Bingen schrieb im 12. Jahrhundert über die Kraft der '
+        'Edelsteine. Die heutigen Listen mit Chakren und Schwingungen kommen '
+        'aus der New-Age-Bewegung des 20. Jahrhunderts.',
+    wirkung:
+        'Eine Heilwirkung von Steinen ist nicht nachgewiesen. 1999 gaben die '
+        'Forscher French und Williams 80 Menschen echte und falsche '
+        'Kristalle. Beide Gruppen spürten etwa das Gleiche. Bei Beschwerden '
+        'geh bitte zum Arzt. Leg Steine auch nicht in dein Trinkwasser, '
+        'manche geben giftige Stoffe ab.',
+    quelle: 'Wikipedia (englisch): Crystal healing',
+    url: 'https://en.wikipedia.org/wiki/Crystal_healing',
+  ),
+  'pendel': Ueberlieferung(
+    tradition:
+        'Das Pendel soll Fragen beantworten, auf die der Kopf keine Antwort '
+        'hat. Zuerst legst du fest, welche Bewegung Ja und welche Nein '
+        'bedeutet. Wer pendelt, sagt oft, die Antwort komme aus dem '
+        'Unterbewusstsein.',
+    herkunft:
+        'Den ersten Bericht schrieb Ammianus Marcellinus. Im Jahr 371 ließen '
+        'Verschwörer gegen Kaiser Valens einen Ring an einem Faden über '
+        'einer Schale mit Buchstaben schwingen, um den Namen des nächsten '
+        'Kaisers zu erfahren. Im Zweiten Weltkrieg versuchte die deutsche '
+        'Marine sogar, mit Pendeln Schiffe zu finden.',
+    wirkung:
+        'Deine Hand bewegt das Pendel selbst, ohne dass du es merkst. Schon '
+        'der Gedanke an eine Bewegung spannt die Muskeln ein wenig an. Der '
+        'Forscher William Carpenter beschrieb das 1852. Nutze das Pendel '
+        'deshalb nie für Fragen zu Krankheit oder Geld.',
+    quelle: 'Wikipedia: Siderisches Pendel',
+    url: 'https://de.wikipedia.org/wiki/Siderisches_Pendel',
+  ),
+  'aura': Ueberlieferung(
+    tradition:
+        'Menschen, die eine Aura sehen, beschreiben farbiges Licht um den '
+        'Körper. Jede Farbe soll für eine Stimmung oder eine Anlage stehen, '
+        'Rot etwa für Kraft und Blau für Ruhe.',
+    herkunft:
+        'Verbreitet hat die Vorstellung der Theosoph Charles Webster '
+        'Leadbeater. Er ließ kurz nach 1900 in seinem Buch „Man Visible and '
+        'Invisible“ farbige Tafeln der Aura drucken und verband sie später '
+        'mit den Chakren. Die Reihe in Regenbogenfarben von heute geht auf '
+        'ein Buch von Christopher Hills aus dem Jahr 1977 zurück.',
+    wirkung:
+        'In Versuchen konnten Menschen, die Auren sehen, nicht sagen, ob '
+        'hinter einer Trennwand jemand stand. Dieses Quiz misst nichts. Es '
+        'ordnet deine Antworten einer Farbe zu.',
+    quelle: 'Wikipedia (englisch): Aura',
+    url: 'https://en.wikipedia.org/wiki/Aura_(paranormal)',
+  ),
+  'akasha': Ueberlieferung(
+    tradition:
+        'Nach dieser Lehre bleibt alles, was je gedacht und getan wurde, in '
+        'einem großen Gedächtnis erhalten. Wer sich darauf einlässt, soll '
+        'darin lesen können wie in einem Buch, auch über sein eigenes Leben.',
+    herkunft:
+        'Akasha ist das Sanskritwort für Himmel oder Äther. Die Chronik '
+        'selbst ist aber keine indische Lehre. Helena Blavatsky sprach 1877 '
+        'von Tafeln im Astrallicht, Charles Webster Leadbeater benutzte den '
+        'Namen 1899. Bekannt machte ihn bei uns Rudolf Steiner mit seiner '
+        'Aufsatzreihe „Aus der Akasha-Chronik“ (1904 bis 1908).',
+    wirkung:
+        'Ob es ein solches Gedächtnis gibt, lässt sich nicht prüfen. Was du '
+        'hier aufschreibst, kommt aus dir, und das kann schon viel sein.',
+    quelle: 'Wikipedia: Akasha-Chronik',
+    url: 'https://de.wikipedia.org/wiki/Akasha-Chronik',
+  ),
+  'frequenzen': Ueberlieferung(
+    tradition:
+        'Bestimmte Töne sollen beruhigen, wach machen oder heilen. Oft '
+        'genannt werden 432 Hertz, 528 Hertz und die sogenannten '
+        'Solfeggio-Töne. Binaurale Töne spielen rechts und links zwei leicht '
+        'verschiedene Töne, das Gehirn hört daraus ein Schweben.',
+    herkunft:
+        'Das Schweben im Kopf entdeckte der Physiker Heinrich Wilhelm Dove '
+        '1839. Den Kammerton von 440 Hertz legte eine Konferenz in London '
+        '1939 fest. Davor stimmte jede Stadt anders, und Giuseppe Verdi '
+        'erwähnte 1884 auch 432 Schwingungen. Die Solfeggio-Reihe ist jung. '
+        'Joseph Puleo leitete sie in den 1970er-Jahren mit Zahlenmystik aus '
+        'der Bibel ab.',
+    wirkung:
+        'Eine Übersicht von 2023 wertete 14 Studien aus, ob binaurale Töne '
+        'die Gehirnwellen verändern. Sechs sprachen dafür, acht dagegen. '
+        'Musik kann dir guttun, eine Krankheit heilt sie nicht. Stell den '
+        'Ton leise, vor allem mit Kopfhörern.',
+    quelle: 'Wikipedia: Binaurale Beats',
+    url: 'https://de.wikipedia.org/wiki/Binaurale_Beats',
+  ),
+  'traum': Ueberlieferung(
+    tradition:
+        'Seit Jahrtausenden suchen Menschen in Träumen nach einer Nachricht. '
+        'Früher fragte man, was der Traum ankündigt. Heute fragt man eher, '
+        'was er über die eigenen Gefühle erzählt.',
+    herkunft:
+        'Im alten Ägypten und in Griechenland schliefen Kranke im Tempel, um '
+        'einen heilenden Traum zu bekommen. Artemidor schrieb im 2. '
+        'Jahrhundert ein Traumbuch, das noch arabische Gelehrte benutzten. '
+        'Sigmund Freud veröffentlichte 1899 „Die Traumdeutung“. Für ihn '
+        'verbarg sich in jedem Traum ein Wunsch.',
+    wirkung:
+        'Wozu Träume da sind, ist nicht geklärt. Einige Hirnforscher halten '
+        'sie für ein Nebenprodukt des Schlafs, andere sehen darin '
+        'verarbeitete Gefühle. Ein Symbol bedeutet nicht für jeden das '
+        'Gleiche. Wenn dich Albträume lange quälen, hol dir Hilfe bei einer '
+        'Ärztin oder einem Arzt.',
+    quelle: 'Wikipedia: Traumdeutung',
+    url: 'https://de.wikipedia.org/wiki/Traumdeutung',
+  ),
+  'schamanen': Ueberlieferung(
+    tradition:
+        'Eine Schamanin oder ein Schamane reist für die Gemeinschaft in die '
+        'Welt der Geister, oft mit Trommel und Gesang. Dort holt sie Rat '
+        'oder bringt etwas Verlorenes zurück. Viele Völker kennen dabei '
+        'Tiere als Helfer.',
+    herkunft:
+        'Das Wort kommt aus der Sprache der Ewenken in Sibirien. In Europa '
+        'wurde es um 1700 durch Reiseberichte bekannt. Die geführte Reise '
+        'mit gleichmäßigem Trommeln, wie du sie hier findest, geht auf den '
+        'Amerikaner Michael Harner zurück. Er stellte sie 1980 als Methode '
+        'für jeden vor. Mit den Bräuchen eines bestimmten Volkes ist sie '
+        'nicht dasselbe.',
+    wirkung:
+        'Gleichmäßiges Trommeln und geschlossene Augen helfen vielen, sich '
+        'innere Bilder vorzustellen. Wenn du an einer Psychose oder '
+        'Epilepsie leidest, sprich vorher mit deiner Ärztin oder deinem Arzt.',
+    quelle: 'Wikipedia: Schamanismus',
+    url: 'https://de.wikipedia.org/wiki/Schamanismus',
+  ),
+  'yoga': Ueberlieferung(
+    tradition:
+        'Yoga soll Körper, Atem und Geist zusammenbringen. Die Haltungen '
+        'heißen Asanas. In den alten Schriften sind sie nur ein Teil des '
+        'Weges, dazu gehören auch Regeln für das Leben, Atemübungen und '
+        'Meditation.',
+    herkunft:
+        'Die ältesten Texte zum Yoga stehen in den Upanishaden. Patanjali '
+        'fasste die Lehre zwischen dem 2. Jahrhundert vor und dem 4. '
+        'Jahrhundert nach Christus in kurzen Merksätzen zusammen. Die '
+        'Körperübungen beschreibt die „Hathapradipika“ aus dem 15. '
+        'Jahrhundert. Viele der heutigen Haltungen und der Sonnengruß in '
+        'seiner jetzigen Form sind aus dem 20. Jahrhundert.',
+    wirkung:
+        'Regelmäßiges Üben kann beweglicher machen und entspannen. Hör auf, '
+        'wenn etwas weh tut. Mit Rückenleiden, Bluthochdruck oder in der '
+        'Schwangerschaft frag vorher deine Ärztin oder deinen Arzt.',
+    quelle: 'Wikipedia: Yoga',
+    url: 'https://de.wikipedia.org/wiki/Yoga',
+  ),
+  'mantras': Ueberlieferung(
+    tradition:
+        'Ein Mantra ist eine Silbe, ein Wort oder ein Vers, den man '
+        'wiederholt, laut, leise oder nur in Gedanken. Der Klang soll den '
+        'Geist sammeln und mit einer Gottheit oder Kraft verbinden.',
+    herkunft:
+        'Die ältesten Mantras sind Gebete und Opfersprüche aus den indischen '
+        'Veden. Das Wort kommt aus dem Sanskrit und heißt Spruch oder Hymne. '
+        'Im Hinduismus ist Om die wichtigste Silbe, im Buddhismus und im '
+        'Sikhismus gibt es eigene Mantras. Auch das Christentum kennt '
+        'wiederholte Gebete, zum Beispiel das Jesusgebet.',
+    wirkung:
+        'Wiederholtes Sprechen macht den Atem ruhig und hält die Gedanken '
+        'fest. Dafür musst du nichts Bestimmtes glauben.',
+    quelle: 'Wikipedia: Mantra',
+    url: 'https://de.wikipedia.org/wiki/Mantra',
+  ),
+  'enneagramm': Ueberlieferung(
+    tradition:
+        'Das Enneagramm beschreibt neun Typen. Jeder achtet auf etwas '
+        'anderes zuerst, zum Beispiel auf Fehler, auf andere Menschen oder '
+        'auf Gefahr. Die Zahl daneben, die stärker ist, heißt Flügel. Eine '
+        'Linie zeigt, von welchem Typ man sich etwas abschauen kann.',
+    herkunft:
+        'Das Zeichen mit den neun Punkten zeigte Georges Gurdjieff 1916 '
+        'seinen Schülern. Er sagte, er habe es bei Sufis gefunden, '
+        'nachprüfen ließ sich das nicht. Mit neun Persönlichkeiten verband '
+        'es erst in den 1960er-Jahren der Bolivianer Óscar Ichazo. Der '
+        'Psychiater Claudio Naranjo machte diese Lehre im Westen bekannt.',
+    wirkung:
+        'Das Enneagramm ist kein geprüfter psychologischer Test. Die Fragen '
+        'hier haben wir selbst geschrieben. Nimm das Ergebnis als Anstoß und '
+        'steck dich und andere nicht in eine Schublade.',
+    quelle: 'Wikipedia: Enneagramm',
+    url: 'https://de.wikipedia.org/wiki/Enneagramm',
+  ),
+  'ikigai': Ueberlieferung(
+    tradition:
+        'Ikigai heißt ungefähr: das, wofür es sich zu leben lohnt. In Japan '
+        'meint man damit oft kleine Dinge wie die Enkel, den Garten oder die '
+        'Musik.',
+    herkunft:
+        'Das Wort steht schon im 14. Jahrhundert in einer japanischen '
+        'Kriegschronik. Die Psychiaterin Mieko Kamiya schrieb 1966 ein viel '
+        'gelesenes Buch darüber. Das Bild mit den vier Kreisen stammt nicht '
+        'aus Japan. Es zeigte zuerst etwas anderes, den Lebenssinn nach '
+        'Andrés Zuzunaga (2011), und Marc Winn schrieb das Wort Ikigai '
+        'hinein.',
+    wirkung:
+        'Vier Fragen geben dir noch keinen Lebenssinn. Sie helfen dir, in '
+        'Ruhe zu sehen, was dir wichtig ist.',
+    quelle: 'Wikipedia: Ikigai',
+    url: 'https://de.wikipedia.org/wiki/Ikigai',
+  ),
+  'handlinien': Ueberlieferung(
+    tradition:
+        'In der Handlesekunst steht die Herzlinie für Gefühle, die Kopflinie '
+        'für das Denken, die Lebenslinie für die Kraft und die '
+        'Schicksalslinie für den eigenen Weg.',
+    herkunft:
+        'Aus der Hand las man schon im alten Indien und in Babylon. Der '
+        'Pfarrer Johannes Indagine aus Steinheim am Main veröffentlichte '
+        '1522 ein Lehrbuch, das auf Deutsch „Die Kunst der Chiromantzey“ '
+        'hieß und lange nachgedruckt wurde. Die Deutungen in diesem Werkzeug '
+        'stehen so bei dem Iren Cheiro, der um 1900 Mark Twain und vielen '
+        'anderen Berühmten aus der Hand las.',
+    wirkung:
+        'Dass Linien etwas über Charakter oder Zukunft verraten, ist nicht '
+        'nachgewiesen. Der Psychologe Ray Hyman las als junger Mann aus der '
+        'Hand und sagte seinen Kunden einmal das Gegenteil von dem, was die '
+        'Linien zeigten. Sie fanden es genauso treffend. Die Länge der '
+        'Lebenslinie sagt nichts über die Länge des Lebens.',
+    quelle: 'Wikipedia: Handlesen',
+    url: 'https://de.wikipedia.org/wiki/Handlesen',
+  ),
+  'krafttiere': Ueberlieferung(
+    tradition:
+        'Ein Krafttier ist in dieser Vorstellung ein Tier, das einen '
+        'Menschen begleitet und ihm eine Stärke zeigt. Man findet es im '
+        'Traum, auf einer Trommelreise oder weil es einem immer wieder '
+        'begegnet.',
+    herkunft:
+        'Tiere als Helfer kennen viele Völker, jedes auf seine eigene Weise. '
+        'Das heutige Krafttier für jeden kommt aus dem Buch, mit dem Michael '
+        'Harner 1980 seinen Schamanismus vorstellte. Was wir über die Tiere '
+        'erzählen, steht jeweils bei dem Volk, aus dem die Geschichte kommt.',
+    wirkung:
+        'Niemand kann dir sagen, welches dein Tier ist. Nimm das, an dem du '
+        'hängen bleibst, und lies, wie es wirklich lebt.',
+    quelle: 'Wikipedia: Schamanismus',
+    url: 'https://de.wikipedia.org/wiki/Schamanismus',
+  ),
+  'astralreise': Ueberlieferung(
+    tradition:
+        'Bei einer Astralreise soll sich das Bewusstsein vom Körper lösen '
+        'und umherwandern. Viele berichten, sie hätten sich selbst von oben '
+        'gesehen.',
+    herkunft:
+        'Geschichten von der Reise der Seele gibt es in vielen Kulturen. Im '
+        '20. Jahrhundert schrieb der Amerikaner Robert Monroe Bücher über '
+        'seine Erlebnisse und gründete ein Institut, das sie erforschen '
+        'wollte.',
+    wirkung:
+        'Das Erlebnis gibt es wirklich. 2002 löste das Team von Olaf Blanke '
+        'es aus, als es bei einer Patientin eine Stelle im Gehirn reizte. '
+        'Dass dabei etwas den Körper verlässt, ist nicht gezeigt. Schlaf '
+        'nicht absichtlich zu wenig, um so ein Erlebnis zu haben.',
+    quelle: 'Wikipedia: Außerkörperliche Erfahrung',
+    url: 'https://de.wikipedia.org/wiki/Au%C3%9Ferk%C3%B6rperliche_Erfahrung',
+  ),
 };

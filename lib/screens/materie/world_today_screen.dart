@@ -2,10 +2,12 @@
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../data/erklaert/erklaert_modell.dart';
 import '../../services/world_today.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../utils/wb_network_image.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import '../shared/erklaert/verweis_zeile.dart';
 import '../shared/unified_world_map_screen.dart';
 import 'claim_check_screen.dart' show openSource;
 
@@ -117,6 +119,11 @@ class _WorldTodayScreenState extends State<WorldTodayScreen> {
                 ),
             ],
           ),
+        if (!widget.pick)
+          const VerweisListe([
+            Verweis('Das Magnetfeld und die wandernden Pole', 'erklaert',
+                'wissenschaft/magnetfeld'),
+          ], titel: 'Zum Verstehen'),
       ],
     );
   }

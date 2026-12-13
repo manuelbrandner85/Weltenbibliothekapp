@@ -131,7 +131,8 @@ TarotCard? spiritDayCard([DateTime? at]) {
     }
     for (final c in tarotDeck) {
       // Older entries say only "Das Rad".
-      if (c.name == r.cardName || c.name.startsWith('${r.cardName} ')) return c;
+      final name = TarotCard.currentName(r.cardName);
+      if (c.name == name || c.name.startsWith('$name ')) return c;
     }
   }
   return null;

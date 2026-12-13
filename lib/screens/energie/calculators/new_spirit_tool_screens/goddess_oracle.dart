@@ -19,7 +19,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
       'color': Color(0xFFE91E63),
     },
     {
-      'name': 'Athena',
+      'name': 'Athene',
       'culture': 'Griechisch',
       'domain': 'Weisheit & Strategie',
       'message':
@@ -50,7 +50,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
       'color': Color(0xFF00D3ED),
     },
     {
-      'name': 'Freyja',
+      'name': 'Freya',
       'culture': 'Nordisch',
       'domain': 'Liebe & Krieg',
       'message':
@@ -227,6 +227,90 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
       'message': 'Hüte dein inneres Feuer, mit kleinen Schritten jeden Tag.',
       'color': Color(0xFFFF8A65),
     },
+    {
+      'name': 'Inanna',
+      'culture': 'Mesopotamisch',
+      'domain': 'Liebe & Mut',
+      'message': 'Geh durch das Tor, auch wenn du etwas zurücklassen musst.',
+      'color': Color(0xFF1565C0),
+    },
+    {
+      'name': 'Schamasch',
+      'culture': 'Mesopotamisch',
+      'domain': 'Sonne & Recht',
+      'message': 'Sprich die Wahrheit, dann wird der Weg hell.',
+      'color': Color(0xFFFFB300),
+    },
+    {
+      'name': 'Marduk',
+      'culture': 'Mesopotamisch',
+      'domain': 'Ordnung & Tatkraft',
+      'message': 'Nimm das große Durcheinander und fang mit einem Stück an.',
+      'color': Color(0xFF8D6E63),
+    },
+    {
+      'name': 'Tiamat',
+      'culture': 'Mesopotamisch',
+      'domain': 'Urmeer & Gefühl',
+      'message': 'Auch der Sturm in dir gehört zu dir. Gib ihm Raum.',
+      'color': Color(0xFF00838F),
+    },
+    {
+      'name': 'Anubis',
+      'culture': 'Ägyptisch',
+      'domain': 'Übergang & Schutz',
+      'message': 'Hab keine Angst vor dem Übergang. Du gehst ihn nicht allein.',
+      'color': Color(0xFF37474F),
+    },
+    {
+      'name': 'Horus',
+      'culture': 'Ägyptisch',
+      'domain': 'Weitblick & Heilung',
+      'message': 'Schau von weiter oben. Dann siehst du den Weg.',
+      'color': Color(0xFFFBC02D),
+    },
+    {
+      'name': 'Loki',
+      'culture': 'Nordisch',
+      'domain': 'Witz & Wandel',
+      'message': 'Lach über dich selbst, dann löst sich der Knoten.',
+      'color': Color(0xFFEF6C00),
+    },
+    {
+      'name': 'Vishnu',
+      'culture': 'Hinduistisch',
+      'domain': 'Schutz & Gleichgewicht',
+      'message': 'Bewahre, was dir wichtig ist, und bleib dabei beweglich.',
+      'color': Color(0xFF1976D2),
+    },
+    {
+      'name': 'Krishna',
+      'culture': 'Hinduistisch',
+      'domain': 'Freude & Hingabe',
+      'message': 'Tu deine Sache mit Freude und lass das Ergebnis los.',
+      'color': Color(0xFF3949AB),
+    },
+    {
+      'name': 'Mithras',
+      'culture': 'Römisch',
+      'domain': 'Treue & Freundschaft',
+      'message': 'Halte dein Wort. Darauf kann man bauen.',
+      'color': Color(0xFFB71C1C),
+    },
+    {
+      'name': 'Quetzalcóatl',
+      'culture': 'Aztekisch',
+      'domain': 'Wind & Wissen',
+      'message': 'Teile, was du weißt. So wird es mehr.',
+      'color': Color(0xFF00897B),
+    },
+    {
+      'name': 'Tezcatlipoca',
+      'culture': 'Aztekisch',
+      'domain': 'Spiegel & Wahrheit',
+      'message': 'Schau in den Spiegel und bleib freundlich dabei.',
+      'color': Color(0xFF455A64),
+    },
   ];
 
   static const _prefsKey = 'goddess_oracle_day';
@@ -254,7 +338,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
         (await SharedPreferences.getInstance()).getStringList(_prefsKey);
     if (saved == null || saved.length != 2 || saved[0] != _today) return false;
     for (final d in _deities) {
-      if (d['name'] == saved[1]) {
+      if (d['name'] == deityName(saved[1])) {
         _show(d);
         return true;
       }
@@ -307,7 +391,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: 'Göttinnen & Götter Orakel',
+        title: 'Götter-Orakel',
       ),
       body: Container(
         decoration: WBBoxDecoration(
@@ -439,6 +523,8 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
               ),
               SizedBox(height: 16),
               _forYou(_selectedDeity!),
+              SizedBox(height: 16),
+              GottWissenKarte(_selectedDeity!['name'] as String),
               SizedBox(height: 12),
               Text(
                 'Das ist deine Karte für heute. Morgen wartet eine neue.',
@@ -458,9 +544,22 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
                 color: Colors.white,
               ),
             ),
-            SizedBox(height: 16),
+            SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                        builder: (_) => const GoetterStammbaumScreen())),
+                child: const Text('Stammbaum ansehen'),
+              ),
+            ),
+            SizedBox(height: 8),
 
-            ..._deities.map((deity) => Container(
+            ..._deities.map((deity) => GestureDetector(
+                onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                    builder: (_) => GottSeite(deity['name'] as String))),
+                child: Container(
                   margin: EdgeInsets.only(bottom: 8),
                   padding: EdgeInsets.all(12),
                   decoration: WBBoxDecoration(
@@ -510,9 +609,10 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
                           ],
                         ),
                       ),
+                      const Icon(Icons.chevron_right, color: Colors.white54),
                     ],
                   ),
-                )),
+                ))),
           ],
         ),
       ),

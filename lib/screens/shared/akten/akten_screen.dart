@@ -64,7 +64,7 @@ class AktenBereichScreen extends StatelessWidget {
         children: [
           Text(bereich.einleitung, style: _text),
           const SizedBox(height: 10),
-          for (final t in bereich.themen) _ThemaZeile(world, t),
+          for (final t in bereich.themen) AktenThemaZeile(world, t),
           if (bereich.hinweis.isNotEmpty) ...[
             const SizedBox(height: 18),
             Text(bereich.hinweis, style: _sub),
@@ -73,8 +73,9 @@ class AktenBereichScreen extends StatelessWidget {
       );
 }
 
-class _ThemaZeile extends StatelessWidget {
-  const _ThemaZeile(this.world, this.thema);
+/// Row of a list: picture, title and one sentence.
+class AktenThemaZeile extends StatelessWidget {
+  const AktenThemaZeile(this.world, this.thema, {super.key});
   final WBWorld world;
   final AktenThema thema;
 
@@ -138,7 +139,7 @@ class AktenThemaScreen extends StatelessWidget {
           ErfolgZaehler(erfolge: const ['akten_10'], was: thema.id),
           const SizedBox(height: 6),
           if (thema.titelbild != null) AktenBildKarte(world, thema.titelbild!),
-          _Seite(world, 'Was erzählt wird', thema.erzaehlt),
+          _Seite(world, thema.erzaehltTitel, thema.erzaehlt),
           const SizedBox(height: 12),
           _Seite(world, thema.unterlagenTitel, thema.unterlagen),
           if (thema.stationen.isNotEmpty) ...[

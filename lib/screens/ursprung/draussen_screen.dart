@@ -3,6 +3,9 @@
 // animals others recently saw nearby (iNaturalist, GBIF). The place is only
 // sent rounded to the free services and not stored.
 
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/device_location_service.dart';
@@ -24,7 +27,32 @@ const naturOrte = <(String, double, double)>[
   ('Schwarzwald, Feldberg', 47.87, 8.00),
   ('Harz, Brocken', 51.80, 10.62),
   ('Nationalpark Hohe Tauern', 47.08, 12.69),
+  ('Schweizerischer Nationalpark', 46.67, 10.20),
+  ('Aletschgletscher', 46.44, 8.07),
+  ('Serengeti, Tansania', -2.33, 34.83),
+  ('Amazonas bei Manaus', -3.10, -60.02),
+  ('Yellowstone, USA', 44.60, -110.50),
+  ('Galapagos-Inseln', -0.74, -90.31),
+  ('Great Barrier Reef, Cairns', -16.92, 145.78),
 ];
+
+/// Places with this name from Open-Meteo, which uses GeoNames.
+List<(String, double, double)> orteAus(Object? json) {
+  final list = json is Map ? json['results'] : null;
+  return [
+    if (list is List)
+      for (final r in list)
+        if (r is Map && r['latitude'] is num && r['longitude'] is num)
+          (
+            [r['name'], r['admin1'], r['country']]
+                .whereType<String>()
+                .toSet()
+                .join(', '),
+            (r['latitude'] as num).toDouble(),
+            (r['longitude'] as num).toDouble(),
+          ),
+  ];
+}
 
 class DraussenScreen extends StatefulWidget {
   const DraussenScreen({
@@ -51,6 +79,48 @@ class _DraussenScreenState extends State<DraussenScreen> {
   NaturLive? _natur;
   bool _busy = false;
   String? _error;
+  final _suche = TextEditingController();
+  List<(String, double, double)> _treffer = const [];
+  String? _suchHinweis;
+
+  @override
+  void dispose() {
+    _suche.dispose();
+    super.dispose();
+  }
+
+  Future<void> _suchen() async {
+    final name = _suche.text.trim();
+    if (name.length < 2) {
+      setState(() => _suchHinweis = 'Schreib bitte den Namen eines Ortes.');
+      return;
+    }
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _treffer = const [];
+      _suchHinweis = 'Ich suche …';
+    });
+    try {
+      final resp = await http
+          .get(Uri.https('geocoding-api.open-meteo.com', '/v1/search',
+              {'name': name, 'count': '5', 'language': 'de'}))
+          .timeout(const Duration(seconds: 15));
+      if (resp.statusCode != 200) throw Exception('HTTP ${resp.statusCode}');
+      final orte = orteAus(jsonDecode(utf8.decode(resp.bodyBytes)));
+      if (!mounted) return;
+      setState(() {
+        _treffer = orte;
+        _suchHinweis = orte.isEmpty
+            ? 'Diesen Ort kenne ich nicht. Versuch es mit der nächsten Stadt.'
+            : null;
+      });
+    } catch (_) {
+      if (mounted) {
+        setState(() => _suchHinweis =
+            'Die Suche antwortet gerade nicht. Bitte prüfe dein Internet.');
+      }
+    }
+  }
 
   @override
   void initState() {
@@ -119,14 +189,42 @@ class _DraussenScreenState extends State<DraussenScreen> {
           icon: const Icon(Icons.my_location),
           label: const Text('Meinen Ort verwenden'),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _suche,
+          textInputAction: TextInputAction.search,
+          style: const TextStyle(color: Colors.white, fontSize: 16),
+          onSubmitted: (_) => _suchen(),
+          decoration: InputDecoration(
+            labelText: 'Anderen Ort suchen',
+            helperText: _suchHinweis,
+            helperMaxLines: 3,
+            suffixIcon: IconButton(
+              tooltip: 'Ort suchen',
+              icon: const Icon(Icons.search),
+              onPressed: _suchen,
+            ),
+          ),
+        ),
+        for (final o in _treffer)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.place_outlined, color: Colors.white54),
+            title: Text(o.$1,
+                style: const TextStyle(color: Colors.white, fontSize: 15)),
+            onTap: () {
+              setState(() => _treffer = const []);
+              _laden(o);
+            },
+          ),
+        const SizedBox(height: 12),
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final o in naturOrte)
             ActionChip(label: Text(o.$1), onPressed: () => _laden(o)),
         ]),
         const SizedBox(height: 6),
         const Text(
-            'Dein Ort geht gerundet an Open-Meteo, iNaturalist und GBIF und '
+            'Der Ort geht gerundet an Open-Meteo, iNaturalist und GBIF und '
             'wird nicht gespeichert.',
             style: _soft),
         if (_busy) const WissenLaden('Ich schaue nach draußen …'),

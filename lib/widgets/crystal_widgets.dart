@@ -3,10 +3,70 @@
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../data/crystal_library.dart';
+import '../data/kristall_bilder.dart';
+import '../screens/shared/akten/akten_screen.dart';
 import '../services/crystal_match.dart';
+import 'wb/wb_bild_kachel.dart';
 import 'wb/wb_box_decoration.dart';
 import 'wb/wb_emoji_icon.dart';
 import 'wb/wb_panel.dart';
+import 'welten/wissen_bausteine.dart';
+
+/// Photo of the stone, or its render while the photo is missing.
+class CrystalPicture extends StatelessWidget {
+  const CrystalPicture(this.crystal, {super.key, this.size = 48});
+
+  final CrystalEntry crystal;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = WBEmojiIcon(crystal.emoji, size: size * .6, art: crystal.art);
+    final photo = kristallBilder[crystal.name];
+    return SizedBox.square(
+      dimension: size,
+      child: photo == null
+          ? Center(child: icon)
+          : WBBildKachel(photo.datei,
+              breite: size, hoehe: size, fallback: icon),
+    );
+  }
+}
+
+/// Photo, hardness, places and copies of a stone.
+class CrystalFacts extends StatelessWidget {
+  const CrystalFacts(this.crystal, {super.key});
+
+  final CrystalEntry crystal;
+
+  static const _text =
+      TextStyle(color: Colors.white70, fontSize: 15, height: 1.5);
+
+  @override
+  Widget build(BuildContext context) {
+    final photo = kristallBilder[crystal.name];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (photo != null) ...[
+          const WissenTitel('So sieht er aus'),
+          AktenBildKarte(WBWorld.energie, photo),
+        ],
+        const WissenTitel('Der Stein in Zahlen'),
+        Text(
+          'Härte nach Mohs: ${crystal.hardness} von 10\n'
+          'Besteht aus: ${crystal.formula}\n'
+          'Fundorte: ${crystal.origins.join(', ')}',
+          style: _text,
+        ),
+        const WissenTitel('Echt oder nachgemacht?'),
+        Text(crystal.fakes, style: _text),
+        QuelleLink('Wikipedia: ${crystal.wiki}',
+            'https://de.wikipedia.org/wiki/${Uri.encodeComponent(crystal.wiki.replaceAll(' ', '_'))}'),
+      ],
+    );
+  }
+}
 
 /// Stone with name, a line of text and its use.
 class CrystalPanel extends StatelessWidget {
@@ -31,7 +91,7 @@ class CrystalPanel extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            WBEmojiIcon(crystal.emoji, size: 40, art: crystal.art),
+            CrystalPicture(crystal),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -129,8 +189,7 @@ class _PickerState extends State<_Picker> {
                   : ListView.builder(
                       itemCount: hits.length,
                       itemBuilder: (_, i) => ListTile(
-                        leading: WBEmojiIcon(hits[i].emoji,
-                            size: 32, art: hits[i].art),
+                        leading: CrystalPicture(hits[i], size: 40),
                         title: Text(hits[i].name,
                             style: const TextStyle(color: Colors.white)),
                         onTap: () => Navigator.pop(context, hits[i]),

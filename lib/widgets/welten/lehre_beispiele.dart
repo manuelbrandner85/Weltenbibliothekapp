@@ -100,16 +100,11 @@ class _LehreBeispieleState extends State<LehreBeispiele> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(children: [
-                    Expanded(
-                      child: Text(b.titel,
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600)),
-                    ),
-                    BelegKurz(b.beleg),
-                  ]),
+                  Text(b.titel,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600)),
                   if (b.jahr != null || b.gegenwart)
                     Padding(
                       padding: const EdgeInsets.only(top: 2),

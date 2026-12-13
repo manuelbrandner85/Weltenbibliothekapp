@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:weltenbibliothek/data/wissen/artikel_beilage.dart';
 import 'package:weltenbibliothek/data/wissen/artikel_beilagen_energie.dart';
 import 'package:weltenbibliothek/data/wissen/artikel_beilagen_materie.dart';
+import 'package:weltenbibliothek/data/wissen/artikel_beilagen_ursprung.dart';
 import 'package:weltenbibliothek/models/knowledge_extended_models.dart';
 import 'package:weltenbibliothek/screens/wissen/artikel_verweise.dart';
 import 'package:weltenbibliothek/services/unified_knowledge_service.dart';
@@ -27,7 +28,12 @@ void main() {
       expect(beilageFuer(a.id).quellen, isNotEmpty, reason: a.id);
       expect(beilageFuer(a.id).bilder, isNotEmpty, reason: a.id);
     }
-    expect({...materieBeilagen.keys, ...energieBeilagen.keys}, ids);
+    expect({
+      ...materieBeilagen.keys,
+      ...energieBeilagen.keys,
+      ...ursprungBeilagen.keys,
+    }, ids);
+    expect(artikel.where((a) => a.world == 'ursprung'), hasLength(6));
   });
 
   test('the reading time follows from the length', () {

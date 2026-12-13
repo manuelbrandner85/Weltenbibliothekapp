@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:weltenbibliothek/data/lektion_bilder.dart';
+import 'package:weltenbibliothek/data/vorhang/vorhang_gedanken.dart';
 import 'package:weltenbibliothek/data/ursprung_gedanken.dart';
 import 'package:weltenbibliothek/data/ursprung_uebungen.dart';
 import 'package:weltenbibliothek/screens/shared/abschluss_pruefung_screen.dart';
@@ -144,6 +145,40 @@ void main() {
       expect(Uri.parse(b.url).scheme, 'https');
       expect(dateien.add(b.datei), isTrue, reason: 'doppelt: ${b.datei}');
     });
+  });
+
+  test('Gedanken und Aufgaben für Vorhang schützen', () {
+    expect(vorhangGedanken.length, greaterThanOrEqualTo(60));
+    expect(vorhangUebungen.length, greaterThanOrEqualTo(30));
+    expect({for (final g in vorhangGedanken) g.title},
+        hasLength(vorhangGedanken.length));
+    expect(vorhangUebungen.toSet(), hasLength(vorhangUebungen.length));
+    final verboten = RegExp('Verberge|Abhängigkeit|Framing|getriggert|–|—');
+    for (final t in [
+      for (final g in vorhangGedanken) '${g.title} ${g.body}',
+      ...vorhangUebungen,
+    ]) {
+      expect(verboten.hasMatch(t), isFalse, reason: t);
+    }
+  });
+
+  test('v161: jede Übung ist kurz und hat höchstens eine lange Fassung', () {
+    final sql = File(
+            'supabase/migrations/20261213_v161_vorhang_uebungen.sql')
+        .readAsStringSync();
+    final bloecke = [
+      for (final m in RegExp(r'\$lek\$(.*?)\$lek\$', dotAll: true)
+          .allMatches(sql))
+        jsonDecode(m.group(1)!) as Map,
+    ];
+    expect(bloecke, hasLength(34));
+    expect({for (final b in bloecke) b['code']}, hasLength(34));
+    for (final b in bloecke) {
+      final teile = (b['kurz'] as String).split('\n\nWer mag: ');
+      expect(teile.length, lessThanOrEqualTo(2), reason: '${b['code']}');
+      expect(teile.first.length, lessThan(340), reason: '${b['code']}');
+      expect(RegExp('Wörter Text|2.000').hasMatch(teile.first), isFalse);
+    }
   });
 
   test('Gedanken und Aufgaben für Ursprung', () {

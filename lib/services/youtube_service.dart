@@ -78,5 +78,25 @@ class YoutubeService {
     }
   }
 
+  final _weg = <String, bool>{};
+
+  /// True when YouTube says the video is gone or may not be embedded.
+  /// Without a clear answer it counts as there.
+  Future<bool> istWeg(String id) async {
+    final bekannt = _weg[id];
+    if (bekannt != null) return bekannt;
+    try {
+      final res = await http.get(Uri.https('www.youtube.com', '/oembed', {
+        'format': 'json',
+        'url': 'https://www.youtube.com/watch?v=$id',
+      })).timeout(const Duration(seconds: 8));
+      if (res.statusCode == 200) return _weg[id] = false;
+      if (const {400, 401, 403, 404}.contains(res.statusCode)) {
+        return _weg[id] = true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
   void clearCache() => _cache.clear();
 }

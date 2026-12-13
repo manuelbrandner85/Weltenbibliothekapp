@@ -8,6 +8,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_ambient.dart';
 import 'package:weltenbibliothek/utils/wb_toast.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../data/krafttiere.dart';
 import '../../../data/spirit_practice.dart';
 import '../../../data/spirit_tables.dart';
 import '../../../services/practice_audio.dart';
@@ -15,8 +16,8 @@ import '../../../widgets/spirit_for_you.dart';
 import '../../../utils/wb_error_text.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
-import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/wb_empty_text.dart';
+import '../krafttiere_screen.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // ShamanicJourneyToolScreen – 3 Tabs
 //   Tab 0: Neu        (Reise starten: Guide wählen, Intention, Timer, Journal)
@@ -141,7 +142,7 @@ class _ShamanicJourneyToolScreenState extends State<ShamanicJourneyToolScreen>
             _JourneyHistoryTab(),
             _GuidesTab(),
             _DrumLibraryTab(),
-            _PowerAnimalsTab(),
+            const KrafttierListe(),
           ],
         ),
       ),
@@ -664,6 +665,14 @@ class _JourneyJournalScreenState extends State<_JourneyJournalScreen> {
     super.dispose();
   }
 
+  Future<void> _tierWaehlen() async {
+    final tier = await waehleKrafttier(context);
+    if (tier == null || !mounted) return;
+    final bisher = _beingsCtrl.text.trim();
+    setState(() => _beingsCtrl.text =
+        bisher.isEmpty ? tier.name : '$bisher, ${tier.name}');
+  }
+
   Future<void> _save() async {
     setState(() => _saving = true);
     try {
@@ -749,6 +758,13 @@ class _JourneyJournalScreenState extends State<_JourneyJournalScreen> {
           const SizedBox(height: 12),
           _field(_beingsCtrl, 'Begegnete Wesen (kommagetrennt)',
               Icons.pets_outlined, 1),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              onPressed: _tierWaehlen,
+              child: const Text('Tier aus dem Lexikon wählen'),
+            ),
+          ),
           const SizedBox(height: 12),
           _field(_symbolsCtrl, 'Empfangene Symbole (kommagetrennt)',
               Icons.star_border, 1),
@@ -1333,6 +1349,17 @@ class _PowerAnimalEditorSheetState extends State<_PowerAnimalEditorSheet> {
     super.dispose();
   }
 
+  Future<void> _waehlen() async {
+    final tier = await waehleKrafttier(context);
+    if (tier == null || !mounted) return;
+    setState(() {
+      _animalCtrl.text = tier.name;
+      if (_qualitiesCtrl.text.trim().isEmpty) {
+        _qualitiesCtrl.text = tier.eigenschaften.join(', ');
+      }
+    });
+  }
+
   Future<void> _save() async {
     final animal = _animalCtrl.text.trim();
     if (animal.isEmpty) {
@@ -1427,6 +1454,13 @@ class _PowerAnimalEditorSheetState extends State<_PowerAnimalEditorSheet> {
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
                 children: [
                   _field(_animalCtrl, 'Krafttier*', Icons.pets_outlined),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton(
+                      onPressed: _waehlen,
+                      child: Text('Aus ${krafttiere.length} Tieren wählen'),
+                    ),
+                  ),
                   const SizedBox(height: 12),
                   _field(_qualitiesCtrl, 'Qualitäten (kommagetrennt)',
                       Icons.auto_awesome,
@@ -1964,231 +1998,3 @@ class _DrumLibraryTabState extends State<_DrumLibraryTab> {
       );
 }
 
-// ═══════════════════════════════════════════════════════════
-// 🐺 KRAFTTIER-LEXIKON · 24 archetypische Krafttiere
-// ═══════════════════════════════════════════════════════════
-// dart2js-Bug-Workaround: Named Records kompilieren nicht zuverlaessig.
-class _AnimalPower {
-  final String name;
-  final String emoji;
-  final String quality;
-  final String teaching;
-  const _AnimalPower({
-    required this.name,
-    required this.emoji,
-    required this.quality,
-    required this.teaching,
-  });
-}
-
-class _PowerAnimalsTab extends StatelessWidget {
-  const _PowerAnimalsTab();
-
-  static final List<_AnimalPower> _animals = [
-    _AnimalPower(
-        emoji: '🐺',
-        name: 'Wolf',
-        quality: 'Lehrer · Loyalität · Instinkt',
-        teaching:
-            'Folge deinem Bauchgefühl. Gemeinschaft ist Stärke. Bewege dich in Familie.'),
-    _AnimalPower(
-        emoji: '🦅',
-        name: 'Adler',
-        quality: 'Vision · Übersicht · Botschaft',
-        teaching: 'Steig auf, schau weit. Klarheit kommt aus der Höhe.'),
-    _AnimalPower(
-        emoji: '🦉',
-        name: 'Eule',
-        quality: 'Weisheit · Nachtsicht · Geheimnis',
-        teaching: 'Was im Dunkel ist, wird sichtbar wenn du still wirst.'),
-    _AnimalPower(
-        emoji: '🐻',
-        name: 'Bär',
-        quality: 'Kraft · Rückzug · Heilung',
-        teaching:
-            'Rückzug ist nicht Schwäche. Im Winter regeneriert das Tiefste.'),
-    _AnimalPower(
-        emoji: '🦌',
-        name: 'Hirsch',
-        quality: 'Anmut · Sanftmut · Schnelligkeit',
-        teaching: 'Sanft sein und dennoch klar. Sprünge wagen.'),
-    _AnimalPower(
-        emoji: '🐍',
-        name: 'Schlange',
-        quality: 'Transformation · Heilung · Häutung',
-        teaching:
-            'Was abgelegt werden muss, fällt von allein. Kundalini-Energie.'),
-    _AnimalPower(
-        emoji: '🦋',
-        name: 'Schmetterling',
-        quality: 'Wandlung · Leichtigkeit',
-        teaching: 'Die Verpuppung ist nötig. Du wirst nicht wer du warst.'),
-    _AnimalPower(
-        emoji: '🐎',
-        name: 'Pferd',
-        quality: 'Freiheit · Reise · Kraft',
-        teaching: 'Lass dich tragen, aber zähme nicht. Vertrauen ins Tempo.'),
-    _AnimalPower(
-        emoji: '🦁',
-        name: 'Löwe',
-        quality: 'Mut · Würde · Souveränität',
-        teaching: 'Brülle, wenn nötig. Sonne dich, wenn möglich. Sei König.'),
-    _AnimalPower(
-        emoji: '🐯',
-        name: 'Tiger',
-        quality: 'Stärke · Einsamkeit · Spannung',
-        teaching: 'Spannung halten ist Kunst. Allein-sein ist nicht einsam.'),
-    _AnimalPower(
-        emoji: '🐘',
-        name: 'Elefant',
-        quality: 'Erinnerung · Familie · Geduld',
-        teaching: 'Was du erinnerst, gibst du weiter. Die Ahnen tragen dich.'),
-    _AnimalPower(
-        emoji: '🐢',
-        name: 'Schildkröte',
-        quality: 'Beharrlichkeit · Erde · langes Leben',
-        teaching: 'Langsam siegt. Trage dein Haus immer mit dir.'),
-    _AnimalPower(
-        emoji: '🦊',
-        name: 'Fuchs',
-        quality: 'Listigkeit · Anpassung · Stille',
-        teaching: 'Sei klug, nicht groß. Wechsle den Pfad ohne Aufsehen.'),
-    _AnimalPower(
-        emoji: '🐦',
-        name: 'Kolibri',
-        quality: 'Freude · Liebe · Süßes',
-        teaching: 'Bleib in Bewegung. Das Süße ist überall, wenn du nippst.'),
-    _AnimalPower(
-        emoji: '🐬',
-        name: 'Delfin',
-        quality: 'Spiel · Schwarm · Atem',
-        teaching: 'Atme bewusst. Spielen ist heilig. Höre die Frequenzen.'),
-    _AnimalPower(
-        emoji: '🐋',
-        name: 'Wal',
-        quality: 'Tiefe · Ahnenlied · Universum',
-        teaching:
-            'Tauche in alte Erinnerung. Singe was du nicht in Worte fasst.'),
-    _AnimalPower(
-        emoji: '🦂',
-        name: 'Skorpion',
-        quality: 'Transformation · Dunkelheit · Tod-Rebirth',
-        teaching:
-            'Im Schatten liegt Wahrheit. Stachel ist Schutz, nicht Angriff.'),
-    _AnimalPower(
-        emoji: '🕷️',
-        name: 'Spinne',
-        quality: 'Weberin · Schöpferin · Schicksal',
-        teaching: 'Du webst deine Wirklichkeit. Geduldig, Faden um Faden.'),
-    _AnimalPower(
-        emoji: '🐝',
-        name: 'Biene',
-        quality: 'Fleiß · Gemeinschaft · Süße',
-        teaching: 'Sammle, was nährt. Gib zurück, was du erhältst.'),
-    _AnimalPower(
-        emoji: '🦌',
-        name: 'Reh',
-        quality: 'Sanftheit · Aufmerksamkeit',
-        teaching: 'Lausche zuerst. Verletzlich-sein ist Stärke.'),
-    _AnimalPower(
-        emoji: '🦝',
-        name: 'Waschbär',
-        quality: 'Neugier · Geschick · Maske',
-        teaching: 'Hinter jeder Maske ist eine Wahrheit. Spiel mit ihr.'),
-    _AnimalPower(
-        emoji: '🦆',
-        name: 'Ente',
-        quality: 'Wasser-Erde-Luft · Anpassung',
-        teaching: 'Drei Elemente meistern. Wasser abprallen lassen.'),
-    _AnimalPower(
-        emoji: '🦔',
-        name: 'Igel',
-        quality: 'Schutz · Selbst-Verteidigung',
-        teaching: 'Stachel raus, wenn Grenze gebraucht. Sonst weich bleiben.'),
-    _AnimalPower(
-        emoji: '🐇',
-        name: 'Hase',
-        quality: 'Fruchtbarkeit · Schnelligkeit · Furcht',
-        teaching:
-            'Spüre Angst, lass dich nicht von ihr lähmen. Mehrere Ausgänge.'),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return GridView.builder(
-      padding: const EdgeInsets.all(12),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        childAspectRatio: 1.4,
-        crossAxisSpacing: 8,
-        mainAxisSpacing: 8,
-      ),
-      itemCount: _animals.length,
-      itemBuilder: (_, i) {
-        final a = _animals[i];
-        return GestureDetector(
-          onTap: () => showModalBottomSheet(
-            context: context,
-            backgroundColor: const Color(0xFF211B25),
-            shape: const WBSlabShape(
-              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-            ),
-            builder: (_) => Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                WBEmojiIcon(a.emoji, size: 72),
-                const SizedBox(height: 12),
-                Text(a.name,
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold)),
-                const SizedBox(height: 4),
-                Text(a.quality,
-                    style: const TextStyle(
-                        color: Color(0xFFB39DDB),
-                        fontSize: 14,
-                        fontStyle: FontStyle.italic),
-                    textAlign: TextAlign.center),
-                const SizedBox(height: 20),
-                Text(a.teaching,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                        color: Colors.white, fontSize: 16, height: 1.6)),
-                const SizedBox(height: 18),
-              ]),
-            ),
-          ),
-          child: Container(
-            decoration: WBBoxDecoration(
-              world: WBWorld.energie,
-              color: const Color(0xFF211B25),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                  color: const Color(0xFF8E5AE2).withValues(alpha: 0.3)),
-            ),
-            padding: const EdgeInsets.all(8),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                WBEmojiIcon(a.emoji, size: 32),
-                const SizedBox(height: 6),
-                Text(a.name,
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold)),
-                Text(a.quality.split(' · ').first,
-                    style:
-                        const TextStyle(color: Color(0xFFB39DDB), fontSize: 12),
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-}

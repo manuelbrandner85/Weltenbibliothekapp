@@ -28,6 +28,15 @@ export const TECHNIQUES = {
   gefuehl: 'Gefühl statt Gründe: Empörung, laute Wörter',
   versprechen: 'Zu schön, um wahr zu sein: Gewinn, Heilung, kein Risiko',
   anker: 'Scheinrabatt: hoher Vergleichspreis',
+  weglassen: 'Wichtiges weggelassen: Kosten, Laufzeit oder Bedingungen fehlen',
+  quelle: 'Quelle ohne Namen: Studie, Insider oder Bekannter, nicht nachprüfbar',
+  notlage: 'Notlage eines Angehörigen: angebliches Kind oder Enkel braucht Geld',
+  falschestelle: 'Falsche Bank, Polizei oder Firma: will Daten, Geld oder Zugriff',
+  geldanlage: 'Geldanlage-Werbung mit Prominenten oder sicherem Reichtum',
+  nachgemacht: 'Nachgemachte Person: neue Nummer, angeblich nicht erreichbar',
+  liebe: 'Liebesbetrug: Nähe ohne Treffen, dann Bitte um Geld',
+  paket: 'Falsche Paketnachricht: Gebühr oder Link',
+  umkehr: 'Schuld umdrehen: wer etwas anspricht, soll sich entschuldigen',
 };
 
 export const MAX_TEXT = 6000;

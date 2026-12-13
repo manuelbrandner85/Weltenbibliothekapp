@@ -13,6 +13,7 @@ class Lehre {
     this.year,
     this.textAsset,
     this.source,
+    this.sourceUrl,
   });
 
   /// Stable key, also used to remember progress.
@@ -32,6 +33,7 @@ class Lehre {
 
   /// Where the full text comes from, shown under the reader.
   final String? source;
+  final String? sourceUrl;
 
   final List<Lektion> lessons;
 }

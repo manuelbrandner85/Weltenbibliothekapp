@@ -58,6 +58,7 @@ class AktenThema {
     required this.kurz,
     required this.erzaehlt,
     required this.unterlagen,
+    this.erzaehltTitel = 'Was erzählt wird',
     this.unterlagenTitel = 'Was in den Unterlagen steht',
     this.abschnitte = const [],
     this.stationen = const [],
@@ -73,6 +74,7 @@ class AktenThema {
 
   /// What videos, books and witnesses tell.
   final String erzaehlt;
+  final String erzaehltTitel;
 
   /// What files, studies, courts or the people involved say.
   final String unterlagen;

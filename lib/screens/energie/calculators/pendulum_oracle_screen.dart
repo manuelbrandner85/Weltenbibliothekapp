@@ -366,18 +366,56 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
                   ),
               ],
               const SizedBox(height: 12),
-              Text(
-                'Zur Reflexion und Intuitionsschulung gedacht - keine '
-                'Wahrsagung.',
-                style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.35),
-                    fontSize: 14,
-                    fontStyle: FontStyle.italic),
+              const Text(
+                'Hier entscheidet der Zufall. Achte darauf, wie du dich mit '
+                'der Antwort fühlst.',
+                style: TextStyle(color: Colors.white70, fontSize: 14),
               ),
+              const _EchtesPendel(),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// How to swing a pendulum of your own.
+class _EchtesPendel extends StatelessWidget {
+  const _EchtesPendel();
+
+  static const _schritte = [
+    'Bind einen Ring oder einen kleinen Anhänger an einen etwa 20 Zentimeter '
+        'langen Faden.',
+    'Stütz den Ellbogen auf den Tisch und halte den Faden locker zwischen '
+        'Daumen und Zeigefinger.',
+    'Lass das Pendel ruhig hängen. Frag dann nach etwas, das sicher stimmt, '
+        'zum Beispiel nach deinem Namen. Diese Bewegung ist dein Ja.',
+    'Frag nach etwas, das sicher falsch ist. Diese Bewegung ist dein Nein.',
+    'Stell nun deine Frage und warte eine Minute, ohne die Hand zu bewegen.',
+    'Schreib die Antwort auf und auch, ob sie dich gefreut hat.',
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    const text = TextStyle(color: Colors.white, fontSize: 16, height: 1.5);
+    return ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      expandedCrossAxisAlignment: CrossAxisAlignment.start,
+      title: const Text('Mit einem echten Pendel üben', style: text),
+      children: [
+        for (final (i, s) in _schritte.indexed)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text('${i + 1}. $s', style: text),
+          ),
+        const Text(
+          'Deine Hand bewegt das Pendel mit winzigen Bewegungen, die du nicht '
+          'spürst. Frag es deshalb nie nach Krankheiten, Medikamenten oder '
+          'Geld.',
+          style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
+        ),
+      ],
     );
   }
 }

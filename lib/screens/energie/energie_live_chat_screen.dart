@@ -1717,7 +1717,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                 ListTile(
                   leading:
                       const Icon(Icons.volume_off, color: Color(0xFFA951FB)),
-                  title: Text('User sperren $adminBadge',
+                  title: Text('Person sperren $adminBadge',
                       style: const TextStyle(color: Color(0xFFA951FB))),
                   onTap: () {
                     Navigator.pop(context);
@@ -2812,7 +2812,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => WBAlertDialog(
           backgroundColor: const Color(0xFF1E1922),
-          title: const Text('User sperren',
+          title: const Text('Person sperren',
               style: TextStyle(color: Color(0xFFA951FB))),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -2847,7 +2847,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                   if (isRootAdmin)
                     Expanded(
                       child: RadioListTile<String>(
-                        title: const Text('Permanent',
+                        title: const Text('Dauerhaft',
                             style:
                                 TextStyle(color: Colors.white, fontSize: 14)),
                         value: 'permanent',

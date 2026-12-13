@@ -26,7 +26,9 @@ import '../../services/vorhang_lesson_notes_service.dart'; // 📝 I1
 import '../../services/vorhang_service.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/wb_cached_image.dart';
+import 'versuche_screen.dart';
 import 'vorhang_page_route.dart';
+import '../../widgets/wb/wb_world_home.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb_empty_text.dart';
@@ -581,7 +583,9 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
 
   // ── Tab 3: Exercise ───────────────────────────────────────────
   Widget _buildExerciseTab() {
-    final text = (_module?['exercise_description'] as String?) ?? '';
+    // Three minutes for everybody, the long version only for those who like.
+    final teile = ((_module?['exercise_description'] as String?) ?? '')
+        .split('\n\nWer mag: ');
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 110, 20, 32),
       children: [
@@ -605,7 +609,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                   const Icon(Icons.edit_note, color: _gold, size: 24),
                   const SizedBox(width: 10),
                   const Text(
-                    'Praktische Übung',
+                    'Übung, etwa drei Minuten',
                     style: TextStyle(
                       color: _gold,
                       fontSize: 14,
@@ -616,7 +620,23 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                 ],
               ),
               const SizedBox(height: 16),
-              ..._richTextBloecke(text),
+              ..._richTextBloecke(teile.first),
+              if (teile.length > 1)
+                Theme(
+                  data: Theme.of(context)
+                      .copyWith(dividerColor: Colors.transparent),
+                  child: ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    iconColor: _gold,
+                    collapsedIconColor: _gold,
+                    title: const Text(
+                      'Wer mag: die lange Fassung',
+                      style: TextStyle(color: _gold, fontSize: 16),
+                    ),
+                    expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                    children: _richTextBloecke(teile[1]),
+                  ),
+                ),
               const SizedBox(height: 20),
               Container(
                 padding: const EdgeInsets.all(12),
@@ -636,8 +656,8 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Notiere deine Erkenntnisse in einem Journal. '
-                        'Der wahre Test ist das gelebte Wissen.',
+                        'Was du schreibst, gehört nur dir. '
+                        'Ein paar Stichworte genügen.',
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.7),
                           fontSize: 14,
@@ -1221,6 +1241,19 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         // Theory-only: reading time + collapsible table of contents.
         if (showMeta) _buildTheoryMeta(text),
         ..._richTextBloecke(text),
+        if (showMeta && widget.moduleCode == 'V-34')
+          WBLinkRow(
+            accent: _gold,
+            link: WBTodayLink(
+              icon: Icons.groups,
+              label: 'Versuche zum Mitmachen',
+              sub: 'Entscheide selbst, wann du aufhörst',
+              onTap: () => Navigator.push<void>(
+                context,
+                MaterialPageRoute(builder: (_) => const VersucheScreen()),
+              ),
+            ),
+          ),
         if (showMeta) LektionQuellen(_module?['sources'], farbe: _gold),
         // Reading companion below the theory: key points, terms, questions
         // to keep and the same idea in other worlds.

@@ -1,7 +1,5 @@
-// Erweiterte Kristall-Datenbank mit 60+ Mineralien.
-// Bereich K1 -- ersetzt die ehemals interne _MineralEntry-Liste und macht
-// die Daten oeffentlich, sodass Crystal-Library, Crystal-Finder,
-// Crystal-Combiner und Birthstone-Matcher alle dieselbe Quelle nutzen.
+// The stones of the crystal tools: one list for collection, finder,
+// combiner, birthstone and ritual.
 
 import 'package:flutter/material.dart';
 
@@ -23,6 +21,12 @@ class CrystalEntry {
   final String cleansing; // Wie reinigen
   final String charging; // Wie aufladen
   final String careNote; // Warnung (UV, Wasser, Sonne)
+
+  /// How copies and treated stones give themselves away.
+  final String fakes;
+
+  /// Page in the German Wikipedia.
+  final String wiki;
   final String howToUse; // Anwendung praktisch
   final List<int> birthMonths; // 1-12 (Jan = 1)
   final List<String> zodiac; // 'Widder','Stier',...
@@ -54,8 +58,11 @@ class CrystalEntry {
 
   /// Icon slug for WBEmojiIcon.art, or null when only [emoji] exists.
   String? get art {
-    final slug =
-        name == 'Carneol' ? 'karneol' : name.toLowerCase().replaceAll(' ', '_');
+    final slug = name
+        .toLowerCase()
+        .replaceAll(' ', '_')
+        .replaceAll('ä', 'ae')
+        .replaceAll('ü', 'ue');
     return _rendered.contains(slug) ? 'stone_$slug' : null;
   }
 
@@ -75,16 +82,24 @@ class CrystalEntry {
     required this.emoji,
     required this.displayColor,
     this.cleansing =
-        'Unter fließendem Wasser oder mit Räucherwerk (Salbei, Palo Santo).',
+        'Kurz unter lauwarmem, klarem Wasser abspülen und mit einem weichen '
+            'Tuch trocknen.',
     this.charging =
         'Im Mondlicht (besonders Vollmond) oder auf einem Bergkristall-Cluster.',
     this.careNote = '',
+    required this.fakes,
+    required this.wiki,
     this.howToUse = '',
     this.birthMonths = const [],
     this.zodiac = const [],
     this.lifePathNumber,
   });
 }
+
+/// For soft stones and those that water, salt or sweat damage.
+const _trocken = 'Nur trocken: mit einem weichen Tuch oder Pinsel abwischen. '
+    'Wer mag, hält ihn dabei kurz in Räucherwerk oder lässt eine Klangschale '
+    'daneben klingen.';
 
 const List<CrystalEntry> crystalLibrary = [
   // ── QUARZ-FAMILIE ──────────────────────────────────────────────────────
@@ -107,14 +122,19 @@ const List<CrystalEntry> crystalLibrary = [
         'Klarheit',
         'Meditation',
         'Schlaf',
-        'Suchtbefreiung'
       ],
       emoji: '💜',
       displayColor: Color(0xFFAD22C5),
+      fakes:
+          'Sehr günstige, gleichmäßig tiefviolette Stücke sind oft gezüchtet. '
+          'Natürliche Steine zeigen meist Farbzonen.',
+      wiki: 'Amethyst',
       careNote:
-          'Verblasst bei direkter Sonne -- nicht stundenlang ans Fenster.',
+          'Bleicht in der Sonne langsam aus. Such ihm einen Platz, an dem '
+          'kein direktes Licht steht.',
       howToUse:
-          'Auf das Stirnchakra legen, unter das Kissen für ruhigen Schlaf, oder beim Meditieren in die Hand nehmen.',
+          'Auf die Stirn legen, unter das Kissen schieben oder beim '
+          'Meditieren in die Hand nehmen.',
       birthMonths: [2],
       zodiac: ['Fische', 'Wassermann', 'Steinbock'],
       lifePathNumber: 7),
@@ -137,13 +157,18 @@ const List<CrystalEntry> crystalLibrary = [
         'Trauerverarbeitung',
         'Beziehungsheilung',
         'Sanftheit',
-        'Versöhnung'
+        'Versöhnung',
       ],
       emoji: '🌸',
       displayColor: Color(0xFFE91E63),
-      careNote: 'Verblasst bei Sonne. Nicht länger als 1h direkt ans Licht.',
+      fakes:
+          'Klare, kräftig rosafarbene Kugeln sind oft gefärbtes Glas. Echter '
+          'Rosenquarz ist fast immer etwas trüb.',
+      wiki: 'Rosenquarz',
+      careNote: 'Verblasst bei langer Sonne. Nicht auf die Fensterbank legen.',
       howToUse:
-          'Auf das Herzchakra legen. Im Schlafzimmer für Beziehungs-Harmonie. In der Hosentasche tragen für mehr Selbstmitgefühl.',
+          'Auf die Brust legen, ins Schlafzimmer stellen oder in der '
+          'Hosentasche tragen.',
       birthMonths: [1],
       zodiac: ['Stier', 'Waage', 'Krebs'],
       lifePathNumber: 6),
@@ -157,7 +182,8 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Madagaskar', 'Arkansas (USA)', 'Alpen'],
       spiritualEffect:
-          'Master-Heiler. Verstärkt jede Energie und Intention. Universal-Kristall.',
+          'Gilt in der Steinkunde als Stein der Klarheit, der andere Steine '
+          'verstärkt.',
       chakra: 'Krone',
       element: 'Äther',
       tags: ['Verstärker', 'Klarheit', 'Universell', 'Heilung'],
@@ -166,15 +192,23 @@ const List<CrystalEntry> crystalLibrary = [
         'Manifestation',
         'Energiekanal',
         'Reinigung',
-        'Verstärkung'
+        'Verstärkung',
       ],
       emoji: '🤍',
       displayColor: Color(0xFFE0E0E0),
-      cleansing:
-          'Unter fließendem Wasser, im Salzwasser-Bad oder via Klangschale.',
-      charging: 'Sonne (1-2 Std) ODER Mond. Bergkristall ist robust.',
+      charging:
+          'Ins Mondlicht oder kurz ins frühe Morgenlicht legen, nie '
+          'unbeaufsichtigt in die pralle Sonne.',
+      fakes:
+          'Eine klare Kugel ohne jeden Schleier ist oft Glas. Glas enthält '
+          'häufig runde Luftbläschen und fühlt sich schneller warm an.',
+      wiki: 'Bergkristall',
+      careNote:
+          'Verträgt Wasser gut. Klare Kugeln bündeln das Sonnenlicht und '
+          'können etwas in Brand setzen, also weg vom Fenster.',
       howToUse:
-          'Programmierbar: Halte ihn, formuliere deine Intention dreimal klar im Kopf, trägst ihn dann mit dir.',
+          'Halte ihn in der Hand, sag dir dreimal in Ruhe, was du dir '
+          'vornimmst, und trag ihn dann bei dir.',
       birthMonths: [4],
       zodiac: ['Löwe', 'Steinbock', 'alle'],
       lifePathNumber: 1),
@@ -198,12 +232,16 @@ const List<CrystalEntry> crystalLibrary = [
         'Selbstvertrauen',
         'Freude',
         'Erfolg',
-        'Motivation'
+        'Motivation',
       ],
       emoji: '💛',
       displayColor: Color(0xFFFFC107),
-      careNote:
-          'Verblasst bei direkter Sonne -- echter Citrin (selten) eher als geheizter Amethyst.',
+      fakes:
+          'Die meisten Citrine im Handel sind gebrannte Amethyste. Sie sind '
+          'kräftig orange und an der Wurzel weiß. Natürlicher Citrin ist '
+          'selten und blassgelb.',
+      wiki: 'Citrin',
+      careNote: 'Kann in starker Sonne heller werden. Wasser schadet ihm nicht.',
       howToUse:
           'Auf den Solarplexus legen, in der Geldbörse tragen, am Schreibtisch für Motivation.',
       birthMonths: [11],
@@ -219,7 +257,8 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Schottland', 'Schweizer Alpen'],
       spiritualEffect:
-          'Erdender Schutzstein. Löst Spannung, transformiert negative Energien.',
+          'Gilt als erdender Schutzstein, der beim Entspannen und Loslassen '
+          'begleitet.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Erdung', 'Schutz', 'Loslassen', 'Stressabbau'],
@@ -228,12 +267,17 @@ const List<CrystalEntry> crystalLibrary = [
         'Stressabbau',
         'Loslassen',
         'Schutz',
-        'Konzentration'
+        'Konzentration',
       ],
       emoji: '🟤',
       displayColor: Color(0xFF5D4037),
-      howToUse:
-          'In der Hosentasche bei Stress. Auf das Wurzelchakra legen. Im Büro gegen Elektrosmog.',
+      fakes:
+          'Fast schwarze Stücke sind häufig nachträglich bestrahlter '
+          'Bergkristall. Natürliche Steine sind meist braun und '
+          'durchscheinend.',
+      wiki: 'Rauchquarz',
+      careNote: 'Wird in langer, starker Sonne blasser. Sonst ist er robust.',
+      howToUse: 'In der Hosentasche tragen oder beim Sitzen zu den Füßen legen.',
       birthMonths: [10],
       zodiac: ['Steinbock', 'Skorpion', 'Schütze'],
       lifePathNumber: 8),
@@ -256,10 +300,16 @@ const List<CrystalEntry> crystalLibrary = [
         'Neuanfang',
         'Optimismus',
         'Herzheilung',
-        'Geld-Manifestation'
+        'Geld-Manifestation',
       ],
       emoji: '🍀',
       displayColor: Color(0xFF66BB6A),
+      fakes:
+          'Der glitzernde braune oder blaue „Goldfluss“ ist kein Aventurin, '
+          'sondern Glas mit Metallflittern.',
+      wiki: 'Aventurin-Quarz',
+      careNote:
+          'Unempfindlich. Nur Stöße mag er nicht, weil die Kanten abplatzen.',
       howToUse:
           'In der linken Hosentasche für Empfangen. Bei Vorstellungs-Gesprächen oder Prüfungen mitnehmen.',
       birthMonths: [5, 8],
@@ -284,43 +334,23 @@ const List<CrystalEntry> crystalLibrary = [
         'Entscheidung',
         'Konzentration',
         'Schutz',
-        'Selbststärke'
+        'Selbststärke',
       ],
       emoji: '🐯',
       displayColor: Color(0xFFB8860B),
+      fakes:
+          'Rotes Tigerauge ist meist durch Erhitzen gefärbt. Grelles Grün '
+          'oder Pink ist Farbstoff.',
+      wiki: 'Tigerauge',
+      careNote:
+          'Verträgt Wasser und Licht. Rohe, faserige Stücke nicht schleifen '
+          'oder bohren, der Staub gehört nicht in die Lunge.',
       howToUse:
-          'Bei wichtigen Entscheidungen in der Hand halten. Im Auto für Wachsamkeit. Als Amulett gegen Manipulation.',
+          'Bei einer wichtigen Entscheidung in der Hand halten oder als '
+          'Anhänger tragen.',
       birthMonths: [11],
       zodiac: ['Löwe', 'Steinbock', 'Stier'],
       lifePathNumber: 8),
-
-  CrystalEntry(
-      name: 'Carneol',
-      nameEn: 'Carnelian',
-      formula: 'SiO₂',
-      hardness: '7',
-      colors: ['Orange', 'Rotorange', 'Rotbraun'],
-      crystalSystem: 'Trigonal',
-      origins: ['Brasilien', 'Indien', 'Madagaskar'],
-      spiritualEffect:
-          'Stein der Lebenskraft und Sexualität. Fördert Leidenschaft, Kreativität, Mut.',
-      chakra: 'Sakral',
-      element: 'Feuer',
-      tags: ['Lebenskraft', 'Kreativität', 'Mut', 'Sexualität'],
-      intentions: [
-        'Energie',
-        'Kreativität',
-        'Leidenschaft',
-        'Mut',
-        'Vitalität'
-      ],
-      emoji: '🔥',
-      displayColor: Color(0xFFFF5722),
-      howToUse:
-          'Auf das Sakralchakra. Bei Schöpfungs-Blockade auf den Schreibtisch. Vor wichtigen Auftritten am Körper tragen.',
-      birthMonths: [7],
-      zodiac: ['Löwe', 'Jungfrau', 'Stier'],
-      lifePathNumber: 5),
 
   CrystalEntry(
       name: 'Onyx',
@@ -331,7 +361,8 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Indien', 'Brasilien', 'Madagaskar'],
       spiritualEffect:
-          'Schutzschild. Absorbiert negative Energien, fördert Selbstdisziplin.',
+          'Gilt als Schutzstein, der Selbstdisziplin und Standhaftigkeit '
+          'stärkt.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Schutz', 'Disziplin', 'Erdung', 'Standhaftigkeit'],
@@ -339,12 +370,20 @@ const List<CrystalEntry> crystalLibrary = [
         'Schutz',
         'Disziplin',
         'Standhaftigkeit',
-        'Trauer-Loslassen'
+        'Trauer-Loslassen',
       ],
       emoji: '⬛',
       displayColor: Color(0xFF212121),
+      fakes:
+          'Tiefschwarzer Onyx ist fast immer gefärbter Achat, und das schon '
+          'seit der Antike. „Onyxmarmor“ ist ein anderer, viel weicherer '
+          'Stein aus Kalk.',
+      wiki: 'Onyx',
+      careNote:
+          'Nicht in Säure oder scharfe Reiniger legen, damit die Farbe bleibt.',
       howToUse:
-          'Als Schmuck bei Konflikten. Auf dem Schreibtisch für Fokus. Beim Auflegen aufs Wurzelchakra für Erdung.',
+          'Als Schmuck tragen oder auf den Schreibtisch legen, wenn du bei '
+          'einer Sache bleiben willst.',
       birthMonths: [12],
       zodiac: ['Steinbock', 'Löwe'],
       lifePathNumber: 4),
@@ -365,8 +404,15 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Balance', 'Beruhigung', 'Stabilität', 'Erdung'],
       emoji: '🪨',
       displayColor: Color(0xFF8D6E63),
+      fakes:
+          'Leuchtendes Blau, Pink oder Grün bei Achatscheiben ist Farbe. '
+          'Natürlicher Achat ist grau, braun, rötlich oder weiß gebändert.',
+      wiki: 'Achat',
+      careNote:
+          'Unempfindlich. Gefärbte Scheiben aus der Sonne halten, sonst '
+          'bleichen sie aus.',
       howToUse:
-          'Beim Spazierengehen in der Hand. Im Schlafzimmer für ruhige Nächte. Auf den Bauch bei Verdauungsstress.',
+          'Beim Spazierengehen in der Hand halten oder neben das Bett legen.',
       birthMonths: [6],
       zodiac: ['Stier', 'Zwillinge', 'Jungfrau'],
       lifePathNumber: 4),
@@ -388,6 +434,14 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Intuition', 'Aura-Schutz', 'Traumarbeit', 'Synchronizität'],
       emoji: '🌈',
       displayColor: Color(0xFF455A64),
+      fakes:
+          'Das Farbenspiel erscheint nur in einem bestimmten Winkel. Glitzert '
+          'ein Stein von allen Seiten gleich, ist es meist Kunststoff oder '
+          'Glas.',
+      wiki: 'Labradorit',
+      careNote:
+          'Hat feine Spaltflächen. Vor Stößen und Ultraschallreinigern '
+          'schützen, Wasser nur kurz.',
       howToUse:
           'Als Anhänger über dem Herzchakra. Bei Traumarbeit unter das Kissen. Bei energetischer Erschöpfung tragen.',
       birthMonths: [2, 3],
@@ -403,21 +457,22 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Monoklin',
       origins: ['Sri Lanka', 'Indien', 'Madagaskar'],
       spiritualEffect:
-          'Stein der göttlichen Weiblichkeit. Fördert Intuition, sanfte Zyklen, Empfänglichkeit.',
+          'Gilt als Stein der Weiblichkeit. Er steht für Intuition und für '
+          'die Zyklen des Mondes.',
       chakra: 'Sakral',
       element: 'Wasser',
       tags: ['Weiblichkeit', 'Intuition', 'Zyklus', 'Empfänglichkeit'],
-      intentions: [
-        'Zyklus-Harmonie',
-        'Intuition',
-        'Fruchtbarkeit',
-        'Sanftheit',
-        'Traumarbeit'
-      ],
+      intentions: ['Intuition', 'Sanftheit', 'Traumarbeit'],
       emoji: '🌙',
       displayColor: Color(0xFFF5F5F5),
-      howToUse:
-          'Als Anhänger während des Menstruationszyklus. Auf das Sakralchakra. Bei Vollmond auf Fensterbank für Aufladung.',
+      fakes:
+          '„Regenbogenmondstein“ ist meist ein heller Labradorit. Milchiges '
+          'Opalglas zeigt einen gleichmäßigen Schimmer ohne Schichten.',
+      wiki: 'Mondstein (Mineral)',
+      careNote:
+          'Empfindlich gegen Stöße und große Hitze. Einzeln in ein Tuch '
+          'wickeln.',
+      howToUse: 'Als Anhänger tragen oder bei Vollmond auf die Fensterbank legen.',
       birthMonths: [6],
       zodiac: ['Krebs', 'Fische', 'Skorpion'],
       lifePathNumber: 2),
@@ -435,17 +490,17 @@ const List<CrystalEntry> crystalLibrary = [
       chakra: 'Sakral',
       element: 'Feuer',
       tags: ['Lebensfreude', 'Energie', 'Männlich', 'Lichtstimmung'],
-      intentions: [
-        'Kreativität',
-        'Freude',
-        'Antrieb',
-        'Selbstvertrauen',
-        'Depression-Linderung'
-      ],
+      intentions: ['Kreativität', 'Freude', 'Antrieb', 'Selbstvertrauen'],
       emoji: '☀️',
       displayColor: Color(0xFFFF9800),
-      howToUse:
-          'Morgens in die Hand nehmen, bewusst Sonne empfangen. Bei Antriebslosigkeit tragen.',
+      fakes:
+          'Goldfluss aus Glas wird oft als Sonnenstein verkauft. Seine '
+          'Flitter sind sehr dicht und völlig gleichmäßig.',
+      wiki: 'Sonnenstein',
+      careNote:
+          'Vor Stößen schützen, denn er spaltet leicht. Warme Seifenlauge '
+          'verträgt er.',
+      howToUse: 'Morgens in die Hand nehmen und dabei kurz ans Tageslicht gehen.',
       birthMonths: [8],
       zodiac: ['Löwe', 'Widder', 'Schütze'],
       lifePathNumber: 1),
@@ -466,10 +521,16 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Schatten-Arbeit', 'Wahrheit', 'Schutz', 'Loslassen'],
       emoji: '⚫',
       displayColor: Color(0xFF000000),
+      fakes:
+          'Durchsichtiges grünes oder blaues „Obsidian“ ist meist '
+          'Flaschenglas oder Schlacke. Echter Obsidian ist dunkel.',
+      wiki: 'Obsidian',
       careNote:
-          'Kann emotional intensiv sein -- bei akuten Krisen unter Begleitung nutzen.',
+          'Bricht wie Glas mit sehr scharfen Kanten. Bruchstücke nicht ohne '
+          'Handschuhe anfassen.',
       howToUse:
-          'Bei Schatten-Arbeit kurz halten (nicht stundenlang). Als Schutz-Anhänger bei Energie-Vampiren.',
+          'Vor dich hinlegen, wenn du über eine Seite von dir nachdenkst, die '
+          'du ungern ansiehst.',
       birthMonths: [10, 11],
       zodiac: ['Skorpion', 'Steinbock', 'Schütze'],
       lifePathNumber: 8),
@@ -483,7 +544,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Monoklin',
       origins: ['Kongo', 'Russland', 'Australien'],
       spiritualEffect:
-          'Wandlungsstein. Bringt verdrängte Emotionen ans Licht zur Heilung.',
+          'Gilt als Wandlungsstein, der verdrängte Gefühle ans Licht bringt.',
       chakra: 'Herz',
       element: 'Erde',
       tags: ['Wandlung', 'Heilung', 'Schutz', 'Emotion'],
@@ -491,14 +552,20 @@ const List<CrystalEntry> crystalLibrary = [
         'Trauerverarbeitung',
         'Transformation',
         'Emotionale Heilung',
-        'Schutz'
+        'Schutz',
       ],
       emoji: '💚',
       displayColor: Color(0xFF388E3C),
+      cleansing: _trocken,
+      fakes:
+          'Nachahmungen aus Kunststoff sind leicht, warm und haben gleich '
+          'breite, schwarze Streifen. Echte Bänder sind verschieden breit und '
+          'nur grün.',
+      wiki: 'Malachit',
       careNote:
-          'GIFTIG! Niemals in Wasser tauchen oder lutschen -- enthält Kupfer. Nur trocken reinigen mit Tuch.',
-      howToUse:
-          'Als gefasster Anhänger tragen. Auf das Herzchakra bei alter Trauer. Niemals roh ins Mund-Bereich.',
+          'Enthält Kupfer und wird von Säure und Schweiß angegriffen. Nie ins '
+          'Trinkwasser legen, nicht in den Mund nehmen, Schleifstaub meiden.',
+      howToUse: 'Als gefassten Anhänger tragen oder auf den Tisch stellen.',
       birthMonths: [5],
       zodiac: ['Skorpion', 'Steinbock'],
       lifePathNumber: 9),
@@ -520,13 +587,22 @@ const List<CrystalEntry> crystalLibrary = [
         'Wahrheit-sprechen',
         'Weisheit',
         'Selbstausdruck',
-        'Kommunikation'
+        'Kommunikation',
       ],
       emoji: '💙',
       displayColor: Color(0xFF1A237E),
-      careNote: 'Nicht länger in Wasser -- Pyrit-Einschlüsse können rosten.',
+      cleansing: _trocken,
+      fakes:
+          'Gefärbter Howlith, Magnesit oder Jaspis färbt auf ein Tuch mit '
+          'etwas Nagellackentferner ab. Goldene Pyritpunkte in echtem Stein '
+          'sind unregelmäßig.',
+      wiki: 'Lapislazuli',
+      careNote:
+          'Säure, Parfüm und Schweiß machen ihn matt. Nicht einweichen, der '
+          'enthaltene Pyrit kann rosten.',
       howToUse:
-          'Vor wichtigen Gesprächen am Hals tragen. Beim Schreiben auf den Tisch.',
+          'Vor wichtigen Gesprächen am Hals tragen oder beim Schreiben auf '
+          'den Tisch legen.',
       birthMonths: [9, 12],
       zodiac: ['Schütze', 'Wassermann', 'Jungfrau'],
       lifePathNumber: 7),
@@ -540,22 +616,23 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Triklin',
       origins: ['Iran', 'USA (Arizona)', 'Tibet'],
       spiritualEffect:
-          'Heiler und Schutzstein. Fördert Kommunikation und Authentizität.',
+          'Gilt bei vielen Völkern als Schutzstein. Er steht für offene Worte '
+          'und für Echtheit.',
       chakra: 'Hals',
       element: 'Luft',
       tags: ['Heilung', 'Schutz', 'Kommunikation', 'Reisen'],
-      intentions: [
-        'Reiseschutz',
-        'Authentizität',
-        'Halsbeschwerden',
-        'Heilung'
-      ],
+      intentions: ['Reiseschutz', 'Authentizität', 'Heilung'],
       emoji: '🩵',
       displayColor: Color(0xFF1EDCF4),
+      cleansing: _trocken,
+      fakes:
+          'Sehr viel „Türkis“ ist blau gefärbter Howlith oder Magnesit. Dann '
+          'sitzt die Farbe in den Adern und das Innere ist weiß.',
+      wiki: 'Türkis (Mineral)',
       careNote:
-          'Empfindlich gegen Schweiss, Parfüm, Sonne. Mit Olivenöl sanft pflegen.',
-      howToUse:
-          'Als Reise-Amulett. Bei Halsthemen am Hals tragen. Auf Reisen am Bauch für Verdauung.',
+          'Porös. Cremes, Öl, Parfüm und Schweiß verfärben ihn grünlich. Vor '
+          'dem Händewaschen ablegen und trocken halten.',
+      howToUse: 'Als Anhänger tragen oder auf Reisen mitnehmen.',
       birthMonths: [12],
       zodiac: ['Schütze', 'Skorpion', 'Fische'],
       lifePathNumber: 5),
@@ -568,17 +645,25 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Silber-metallisch', 'Rot bei Bruch'],
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'China', 'Schweden'],
-      spiritualEffect:
-          'Schwerer Erdungsstein. Bei Stress, Ängsten, geistiger Erschöpfung.',
+      spiritualEffect: 'Gilt als schwerer Erdungsstein für unruhige Tage.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Erdung', 'Schutz', 'Stabilisierung', 'Eisen'],
-      intentions: ['Erdung', 'Stressabbau', 'Eisenmangel', 'Stabilität'],
+      intentions: ['Erdung', 'Stressabbau', 'Stabilität'],
       emoji: '🪙',
       displayColor: Color(0xFF455A64),
-      careNote: 'Verliert Magnetismus mit der Zeit. Nicht ins Wasser (rostet).',
+      cleansing: _trocken,
+      fakes:
+          'Stark magnetische schwarze Perlen sind kein Hämatit, sondern '
+          'gepresste Magnetkeramik. Echter Hämatit hinterlässt auf '
+          'unglasiertem Porzellan einen rotbraunen Strich.',
+      wiki: 'Hämatit',
+      careNote:
+          'Nicht rostend, aber die polierte Fläche wird durch Wasser und Salz '
+          'fleckig. Nach dem Tragen abwischen.',
       howToUse:
-          'In den Schuhen bei Hitze oder Erschöpfung. Auf das Wurzelchakra. Als Armband bei Panik.',
+          'Als Handschmeichler nehmen, wenn du dich sammeln willst. Er ist '
+          'auffallend schwer.',
       birthMonths: [3],
       zodiac: ['Widder', 'Wassermann', 'Steinbock'],
       lifePathNumber: 4),
@@ -601,12 +686,17 @@ const List<CrystalEntry> crystalLibrary = [
         'Energie',
         'Mut',
         'Sexualität',
-        'Manifestation'
+        'Manifestation',
       ],
       emoji: '🍎',
       displayColor: Color(0xFFB71C1C),
-      howToUse:
-          'Bei Energielosigkeit am Körper tragen. Vor Sport oder anstrengender Arbeit aktivieren.',
+      fakes:
+          'Rotes Glas zeigt Luftbläschen und abgerundete Kanten. Granat wird '
+          'deutlich von einem starken Magneten angezogen, Glas nicht.',
+      wiki: 'Granatgruppe',
+      careNote:
+          'Robust, verträgt aber keinen plötzlichen Wechsel von heiß zu kalt.',
+      howToUse: 'Am Körper tragen, wenn ein anstrengender Tag vor dir liegt.',
       birthMonths: [1],
       zodiac: ['Steinbock', 'Wassermann', 'Löwe'],
       lifePathNumber: 8),
@@ -627,8 +717,15 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Mut', 'Klarheit-sprechen', 'Beruhigung', 'Stressabbau'],
       emoji: '🌊',
       displayColor: Color(0xFF4FC3F7),
+      fakes:
+          'Kräftig blauer „Aquamarin“ ist oft blauer Topas oder gefärbtes '
+          'Glas. Natürliche Steine sind meist zart blaugrün.',
+      wiki: 'Aquamarin',
+      careNote:
+          'Hart und unempfindlich. Sehr lange Sonne kann die Farbe schwächen.',
       howToUse:
-          'Vor wichtigen Vorträgen am Hals. Beim Schreiben auf den Tisch. Beim Schwimmen mitnehmen (sehr wasserfest).',
+          'Vor einem Vortrag am Hals tragen oder beim Schreiben auf den Tisch '
+          'legen.',
       birthMonths: [3],
       zodiac: ['Fische', 'Wassermann', 'Waage'],
       lifePathNumber: 2),
@@ -649,8 +746,17 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Bindung', 'Treue', 'Herzheilung', 'Wahrheit'],
       emoji: '💚',
       displayColor: Color(0xFF1B5E20),
+      cleansing: _trocken,
+      fakes:
+          'Ein großer, völlig reiner Smaragd für wenig Geld ist Glas oder '
+          'gezüchtet. Feine Einschlüsse gehören dazu.',
+      wiki: 'Smaragd',
+      careNote:
+          'Viele Smaragde sind mit Öl gefüllt, damit Risse weniger auffallen. '
+          'Kein Ultraschall, kein heißes Wasser, keine Seife.',
       howToUse:
-          'Als Hochzeitsstein. Beim Klären wichtiger Beziehungs-Themen auf das Herzchakra legen.',
+          'Als Schmuck tragen oder in der Hand halten, wenn du über eine '
+          'Beziehung nachdenkst.',
       birthMonths: [5],
       zodiac: ['Stier', 'Krebs', 'Waage'],
       lifePathNumber: 4),
@@ -671,8 +777,14 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Weisheit', 'Konzentration', 'Loyalität', 'Klarheit'],
       emoji: '🔵',
       displayColor: Color(0xFF0549B4),
-      howToUse:
-          'Vor wichtigen Prüfungen am Hals tragen. Bei Entscheidungs-Schwierigkeiten auf die Stirn.',
+      fakes:
+          'Die meisten Saphire im Handel sind zur Farbverbesserung erhitzt. '
+          'Gezüchtete Steine erkennt sicher nur ein Labor.',
+      wiki: 'Saphir',
+      careNote:
+          'Nach dem Diamanten der härteste Edelstein. Getrennt lagern, er '
+          'zerkratzt andere Steine.',
+      howToUse: 'Vor einer Prüfung am Hals tragen oder vor dich legen.',
       birthMonths: [9],
       zodiac: ['Jungfrau', 'Waage', 'Schütze'],
       lifePathNumber: 9),
@@ -693,6 +805,13 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Leidenschaft', 'Mut', 'Liebe', 'Vitalität'],
       emoji: '❤️',
       displayColor: Color(0xFFC62828),
+      fakes:
+          'Günstige große Rubine sind oft mit Bleiglas gefüllt oder '
+          'gezüchtet. Bei teuren Stücken gehört ein Prüfbericht dazu.',
+      wiki: 'Rubin',
+      careNote:
+          'Sehr hart. Rubine mit glasgefüllten Rissen vertragen weder Säure '
+          'noch Hitze.',
       howToUse:
           'Als Schmuck bei matter Stimmung. Vor wichtigen Auftritten tragen.',
       birthMonths: [7],
@@ -715,8 +834,14 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Manifestation', 'Klarheit', 'Wohlstand', 'Selbstvertrauen'],
       emoji: '💎',
       displayColor: Color(0xFFFFB300),
-      howToUse:
-          'Beim Vision-Boarding in der Hand. Auf dem Schreibtisch für Karriere-Themen.',
+      fakes:
+          'Blauer Topas ist fast immer bestrahlter und erhitzter farbloser '
+          'Topas. „Rauchtopas“ ist Rauchquarz.',
+      wiki: 'Topas',
+      careNote:
+          'Hart, aber in eine Richtung leicht spaltbar. Vor Stößen und '
+          'Temperatursprüngen schützen.',
+      howToUse: 'Beim Planen in die Hand nehmen oder auf den Schreibtisch legen.',
       birthMonths: [11],
       zodiac: ['Schütze', 'Löwe', 'Skorpion'],
       lifePathNumber: 3),
@@ -729,21 +854,21 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Schwarz'],
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Sri Lanka', 'USA'],
-      spiritualEffect:
-          'Top-Schutzstein. Blockiert Elektrosmog, negative Energien, Energie-Vampire.',
+      spiritualEffect: 'Gilt als der klassische Schutzstein. Er steht für klare Grenzen.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Schutz', 'Erdung', 'Elektrosmog', 'Reinigung'],
-      intentions: [
-        'Schutz',
-        'Energiereinigung',
-        'Erdung',
-        'Elektrosmog-Abschirmung'
-      ],
+      intentions: ['Schutz', 'Energiereinigung', 'Erdung'],
       emoji: '🛡️',
       displayColor: Color(0xFF1B1B1B),
-      howToUse:
-          'Neben Computer/Router platzieren. Am Eingang der Wohnung. Im Schuh bei Energie-Erschöpfung.',
+      fakes:
+          'Echte Kristalle haben Längsrillen und einen dreieckig gerundeten '
+          'Querschnitt. Glatte, schwarze Stäbe sind oft Glas oder Obsidian.',
+      wiki: 'Schörl (Mineral)',
+      careNote:
+          'Spröde, die Längsrillen brechen leicht aus. Nur kurz abspülen, '
+          'nicht einweichen.',
+      howToUse: 'Am Eingang der Wohnung aufstellen oder bei dir tragen.',
       birthMonths: [10],
       zodiac: ['Steinbock', 'Skorpion', 'Stier'],
       lifePathNumber: 4),
@@ -765,13 +890,21 @@ const List<CrystalEntry> crystalLibrary = [
         'Wohlstand',
         'Geld-Manifestation',
         'Selbstvertrauen',
-        'Action-Modus'
+        'Action-Modus',
       ],
       emoji: '🪙',
       displayColor: Color(0xFFFFB300),
-      careNote: 'Reagiert mit Feuchtigkeit (rostet). Trocken halten.',
+      cleansing: _trocken,
+      fakes:
+          'Pyrit heißt auch Katzengold. Gold ist weich und lässt sich '
+          'drücken, Pyrit ist hart und spröde.',
+      wiki: 'Pyrit',
+      careNote:
+          'Feuchtigkeit lässt ihn zerfallen, dabei entsteht Säure. Trocken '
+          'lagern und nicht neben andere Steine auf Papier legen.',
       howToUse:
-          'Auf dem Schreibtisch für Karriere-Erfolg. In der Geldbörse für Wohlstand. Niemals nass.',
+          'Auf den Schreibtisch legen. In der Geldbörse nur in einem Tuch, er '
+          'zerkratzt sonst alles.',
       birthMonths: [5],
       zodiac: ['Löwe', 'Widder', 'Steinbock'],
       lifePathNumber: 8),
@@ -785,7 +918,8 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Monoklin',
       origins: ['Marokko', 'Mexiko', 'USA'],
       spiritualEffect:
-          'Selbstreinigend! Höchste Schwingung. Reinigt Aura und andere Kristalle.',
+          'Gilt in der Steinkunde als reinigender Stein, auf dem andere '
+          'Steine ruhen dürfen.',
       chakra: 'Krone',
       element: 'Äther',
       tags: ['Reinigung', 'Selbstreinigend', 'Aura', 'Hohe Schwingung'],
@@ -794,15 +928,20 @@ const List<CrystalEntry> crystalLibrary = [
         'Reinigung',
         'Aura-Klärung',
         'Meditation',
-        'Engel-Verbindung'
+        'Engel-Verbindung',
       ],
       emoji: '✨',
       displayColor: Color(0xFFF5F5F5),
-      cleansing:
-          'KEINE Reinigung nötig -- Selenit reinigt sich selbst und andere Steine.',
-      careNote: 'NIEMALS in Wasser! Löst sich auf. Sehr empfindlich.',
-      howToUse:
-          'Andere Kristalle darauflegen zum Reinigen. Selenit-Stab für Aura-Streichen. Im Raum für Atmosphäre.',
+      cleansing: _trocken,
+      fakes:
+          'Die weißen, seidig glänzenden Stäbe aus Marokko sind Fasergips. '
+          'Echter Selenit im engeren Sinn ist durchsichtig und in Tafeln '
+          'gewachsen.',
+      wiki: 'Gips',
+      careNote:
+          'Eine Form von Gips und so weich, dass ihn der Fingernagel ritzt. '
+          'Wasser löst ihn langsam auf.',
+      howToUse: 'Andere Steine darauflegen oder im Raum aufstellen.',
       birthMonths: [6],
       zodiac: ['Krebs', 'Stier', 'Steinbock'],
       lifePathNumber: 7),
@@ -816,21 +955,27 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Hexagonal',
       origins: ['Brasilien', 'Madagaskar', 'Mexiko'],
       spiritualEffect:
-          'Motivationsstein. Fördert Selbstausdruck, Diät-Disziplin, Inspiration.',
+          'Gilt als Stein der Motivation. Er steht für eigene Ideen und '
+          'klaren Ausdruck.',
       chakra: 'Hals',
       element: 'Luft',
       tags: ['Motivation', 'Inspiration', 'Disziplin', 'Selbstausdruck'],
       intentions: [
         'Kreativität',
         'Motivation',
-        'Diät',
         'Selbstausdruck',
-        'Inspiration'
+        'Inspiration',
       ],
       emoji: '🟦',
       displayColor: Color(0xFF1EDCF4),
-      howToUse:
-          'Bei Diät-Plänen am Hals tragen. Bei kreativen Blockaden in die Hand. Vor Präsentationen.',
+      cleansing: _trocken,
+      fakes:
+          'Neonblauer Apatit wird mit dem viel teureren Paraíba-Turmalin '
+          'verwechselt. Apatit lässt sich mit einem Messer ritzen.',
+      wiki: 'Apatit',
+      careNote:
+          'Weicher als Glas und empfindlich gegen Säure. Einzeln aufbewahren.',
+      howToUse: 'Bei einer kreativen Blockade in die Hand nehmen.',
       birthMonths: [],
       zodiac: ['Zwillinge', 'Wassermann'],
       lifePathNumber: 5),
@@ -852,10 +997,16 @@ const List<CrystalEntry> crystalLibrary = [
         'Konzentration',
         'Logisches Denken',
         'Wahrheit',
-        'Beruhigung'
+        'Beruhigung',
       ],
       emoji: '🔷',
       displayColor: Color(0xFF1565C0),
+      cleansing: _trocken,
+      fakes:
+          'Wird oft als Lapislazuli verkauft. Sodalith hat weiße Adern und '
+          'keine goldenen Pyritpunkte.',
+      wiki: 'Sodalith',
+      careNote: 'Nicht in Säure oder Salzwasser legen. Sonst pflegeleicht.',
       howToUse:
           'Beim Lernen auf den Schreibtisch. Bei Argumenten am Hals tragen.',
       birthMonths: [],
@@ -878,9 +1029,15 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Konzentration', 'Lernen', 'Prüfungen', 'Mental-Klarheit'],
       emoji: '💠',
       displayColor: Color(0xFF9575CD),
-      careNote: 'Weich -- nicht zusammen mit härteren Steinen aufbewahren.',
-      howToUse:
-          'Auf dem Lerntisch. Bei Prüfungen in der Hosentasche. Auf das dritte Auge bei Verwirrung.',
+      cleansing: _trocken,
+      fakes:
+          'Gefärbtes Glas ist härter und leichter. Fluorit lässt sich mit '
+          'einem Messer ritzen und leuchtet oft unter UV-Licht.',
+      wiki: 'Fluorit',
+      careNote:
+          'Weich und in vier Richtungen spaltbar. Nicht fallen lassen, nicht '
+          'mit härteren Steinen zusammen lagern, kein Salzwasser.',
+      howToUse: 'Auf den Lerntisch legen oder zur Prüfung mitnehmen.',
       birthMonths: [],
       zodiac: ['Fische', 'Steinbock', 'Wassermann'],
       lifePathNumber: 7),
@@ -902,40 +1059,49 @@ const List<CrystalEntry> crystalLibrary = [
         'Friedensstiftung',
         'Weiblicher Ausdruck',
         'Diplomatie',
-        'Sanftheit'
+        'Sanftheit',
       ],
       emoji: '🩵',
       displayColor: Color(0xFF4CE8FC),
-      careNote: 'Sehr weich -- nicht in Wasser, nicht mit härteren Steinen.',
-      howToUse:
-          'Bei Konfliktgesprächen mitnehmen. Als Anhänger am Hals für authentischen Ausdruck.',
+      cleansing: _trocken,
+      fakes:
+          'Fester, schleifbarer Chrysokoll ist meist mit Quarz durchwachsen. '
+          'Sehr billige Ketten sind oft gefärbter Achat.',
+      wiki: 'Chrysokoll',
+      careNote:
+          'Sehr weich und saugfähig. Kein Wasser, kein Öl. Enthält Kupfer, '
+          'also nicht für Trinkwasser.',
+      howToUse: 'Zu einem schwierigen Gespräch mitnehmen.',
       birthMonths: [],
       zodiac: ['Stier', 'Zwillinge', 'Jungfrau']),
 
   CrystalEntry(
       name: 'Schungit',
       nameEn: 'Shungite',
-      formula: 'C₆₀ (Fulleren-Kohlenstoff)',
+      formula: 'überwiegend C (Kohlenstoff)',
       hardness: '3.5-4',
       colors: ['Tiefschwarz'],
       crystalSystem: 'Amorph',
       origins: ['Russland (Karelien)'],
       spiritualEffect:
-          'Elektrosmog-Schild. Soll EMF-Strahlung neutralisieren, Aura schützen.',
+          'Ein Gestein, das überwiegend aus Kohlenstoff besteht. Nur Spuren '
+          'davon sind Fullerene wie C60. Viele legen ihn neben Geräte, weil '
+          'er vor Strahlung schützen soll. Dafür gibt es keinen Nachweis.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Elektrosmog', 'Schutz', 'Reinigung', 'Aura'],
-      intentions: [
-        'EMF-Schutz',
-        'Aura-Reinigung',
-        'Wasser-Energetisierung',
-        'Erdung'
-      ],
+      intentions: ['Aura-Reinigung', 'Erdung', 'Schutz'],
       emoji: '🪨',
       displayColor: Color(0xFF1B1B1B),
-      careNote: 'Färbt manchmal ab -- nicht auf hellen Oberflächen lagern.',
-      howToUse:
-          'Neben WLAN-Router, Handy, Mikrowelle platzieren. Als Anhänger bei viel Bildschirmarbeit.',
+      cleansing: _trocken,
+      fakes:
+          'Edel-Schungit ist sehr leicht, glänzt fast metallisch und leitet '
+          'Strom. Polierte schwarze Würfel aus anderem Gestein tun das nicht.',
+      wiki: 'Schungit',
+      careNote:
+          'Roher Stein färbt schwarz ab. Auf einen Untersetzer legen und '
+          'trocken abwischen.',
+      howToUse: 'Auf den Schreibtisch oder an einen ruhigen Platz legen.',
       birthMonths: [],
       zodiac: ['Steinbock', 'Skorpion']),
 
@@ -955,8 +1121,16 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Stressabbau', 'Hoffnung', 'Mut-zur-Wahrheit', 'Sanftheit'],
       emoji: '🟢',
       displayColor: Color(0xFF66BB6A),
+      fakes:
+          'Gefärbter Quarzit ist gleichmäßig grün. Amazonit hat fast immer '
+          'feine weiße Streifen.',
+      wiki: 'Amazonit',
+      careNote:
+          'Vor Stößen schützen, er spaltet leicht. Nicht in heißes Wasser '
+          'legen.',
       howToUse:
-          'Bei chronischem Stress am Hals tragen. Beim Schreiben oder Sprechen schwieriger Themen.',
+          'Vor einem schwierigen Gespräch in die Hand nehmen oder am Hals '
+          'tragen.',
       birthMonths: [],
       zodiac: ['Jungfrau']),
 
@@ -975,8 +1149,13 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Geduld', 'Wut-Beruhigung', 'Schlaf', 'Beruhigung'],
       emoji: '⚪',
       displayColor: Color(0xFFEEEEEE),
-      howToUse:
-          'Bei impulsiven Wut-Momenten in die Hand. Unter dem Kissen für ruhigen Schlaf.',
+      cleansing: _trocken,
+      fakes:
+          'Was als Howlith verkauft wird, ist oft Magnesit. Blau gefärbt '
+          'dient beides als Nachahmung von Türkis.',
+      wiki: 'Howlith',
+      careNote: 'Porös und weich. Kein Öl, kein Parfüm, nicht einweichen.',
+      howToUse: 'In die Hand nehmen, wenn du merkst, dass du gleich laut wirst.',
       birthMonths: [],
       zodiac: ['Zwillinge', 'Krebs']),
 
@@ -989,16 +1168,21 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Hellgrün', 'Gelbgrün'],
       crystalSystem: 'Orthorhombisch',
       origins: ['Südafrika', 'Australien'],
-      spiritualEffect:
-          'Stein des bedingungslosen Loslassens. Heiler-Heiler-Stein.',
+      spiritualEffect: 'Gilt als Stein des Loslassens.',
       chakra: 'Herz',
       element: 'Erde',
       tags: ['Loslassen', 'Heilung', 'Heiler-Stein'],
       intentions: ['Loslassen', 'Heilung', 'Selbst-Heilung'],
       emoji: '🌿',
       displayColor: Color(0xFFC5E1A5),
-      howToUse:
-          'Für Therapeut:innen als Schutz beim Halten anderer. Bei Trauerprozessen am Herzen.',
+      cleansing: _trocken,
+      fakes:
+          'Wird mit Jade oder Chrysopras verwechselt. Prehnit ist '
+          'durchscheinend, meist gelbgrün und wirkt innen wie leicht neblig.',
+      wiki: 'Prehnit',
+      careNote:
+          'Verträgt keine Säure und keine Hitze. Kurz feucht abwischen genügt.',
+      howToUse: 'In der Hand halten, wenn du etwas abgeben möchtest.',
       birthMonths: [],
       zodiac: ['Waage'],
       lifePathNumber: 6),
@@ -1011,17 +1195,25 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Himmelblau', 'Türkis mit weißen Linien'],
       crystalSystem: 'Triklin',
       origins: ['Dominikanische Republik'],
-      spiritualEffect:
-          'Atlantis-Stein. Bringt das Männliche ins Sanfte, beruhigt erhitzte Gemüter.',
+      spiritualEffect: 'Gilt als Stein der Gelassenheit.',
       chakra: 'Hals',
       element: 'Wasser',
       tags: ['Sanftheit', 'Beruhigung', 'Atlantisch', 'Heilung'],
       intentions: ['Beruhigung', 'Sanftheit', 'Männlich-Weiblich-Balance'],
       emoji: '🪸',
       displayColor: Color(0xFF80DEEA),
-      careNote: 'Lichtempfindlich -- nicht länger in direkter Sonne.',
+      cleansing: _trocken,
+      fakes:
+          'Es gibt Nachahmungen aus Glas und Porzellan. Echter Larimar kommt '
+          'nur aus der Dominikanischen Republik und hat ein unregelmäßiges, '
+          'wolkiges Muster.',
+      wiki: 'Larimar',
+      careNote:
+          'Bleicht in starker Sonne aus und ist empfindlich gegen Stöße und '
+          'Chlor. Vor dem Schwimmen ablegen.',
       howToUse:
-          'Bei hitzigen Konflikten am Hals tragen. Auf das Herz bei Verlust-Themen.',
+          'Am Hals tragen oder in der Hand halten, wenn ein Streit hitzig '
+          'wird.',
       birthMonths: [],
       zodiac: ['Wassermann', 'Fische']),
 
@@ -1041,9 +1233,14 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Selbstliebe', 'Göttliche-Liebe', 'Hingabe', 'Sanftheit'],
       emoji: '🌺',
       displayColor: Color(0xFFF8BBD0),
-      careNote: 'Lichtempfindlich -- verblasst bei Sonne.',
-      howToUse:
-          'Bei Herzschmerz auf das Herzchakra. Als Anhänger bei Liebes-Themen.',
+      fakes:
+          'Rosa Glas ist wärmer in der Hand. Kunzit zeigt beim Drehen zwei '
+          'verschieden starke Farbtöne.',
+      wiki: 'Kunzit',
+      careNote:
+          'Verliert in der Sonne seine Farbe und spaltet leicht. Am besten '
+          'abends tragen und dunkel lagern.',
+      howToUse: 'Als Anhänger tragen oder auf die Brust legen.',
       birthMonths: [],
       zodiac: ['Stier', 'Löwe', 'Skorpion']),
 
@@ -1064,11 +1261,17 @@ const List<CrystalEntry> crystalLibrary = [
         'Spiritualität',
         'Transformation',
         'Lebenswende',
-        'Mut-zur-Veränderung'
+        'Mut-zur-Veränderung',
       ],
       emoji: '🟣',
       displayColor: Color(0xFF871AB5),
-      howToUse: 'In Lebens-Übergangs-Phasen kontinuierlich am Körper tragen.',
+      cleansing: _trocken,
+      fakes:
+          'Echter Charoit hat wirbelnde, faserige Muster. Er kommt nur aus '
+          'einem Gebiet in Sibirien, billige Massenware ist meist gefärbt.',
+      wiki: 'Charoit',
+      careNote: 'Feucht abwischen genügt. Nicht in Säure oder Ultraschall geben.',
+      howToUse: 'In einer Zeit des Umbruchs bei dir tragen.',
       birthMonths: [],
       zodiac: ['Skorpion', 'Schütze']),
 
@@ -1081,21 +1284,23 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Monoklin',
       origins: ['Brasilien', 'Madagaskar', 'USA'],
       spiritualEffect:
-          'Gilt in der Tradition als beruhigender Stein. Ersetzt keine Behandlung.',
+          'Gilt in der Tradition als beruhigender Stein. Er ersetzt keine '
+          'Behandlung.',
       chakra: 'Stirn',
       element: 'Luft',
       tags: ['Beruhigung', 'Angst', 'Ruhe', 'Schlaf'],
-      intentions: [
-        'Angstlösung',
-        'Schlaf',
-        'Beruhigung',
-        'Depression-Linderung'
-      ],
+      intentions: ['Schlaf', 'Beruhigung'],
       emoji: '💜',
       displayColor: Color(0xFFE091EE),
-      careNote: 'Sehr weich -- bricht leicht. Trocken halten.',
-      howToUse:
-          'Bei Angstattacken in die Hand. Unter dem Kissen bei Albträumen. Beim Meditieren auf das dritte Auge.',
+      cleansing: _trocken,
+      fakes:
+          'Glitzernde rosa Stücke ohne blättrigen Bruch sind meist gefärbter '
+          'Quarz.',
+      wiki: 'Lepidolith',
+      careNote:
+          'Ein Glimmer, der in feinen Blättchen abblättert. Trocken halten '
+          'und nicht reiben.',
+      howToUse: 'Beim Meditieren vor dich legen oder neben das Bett stellen.',
       birthMonths: [],
       zodiac: ['Waage', 'Fische']),
 
@@ -1117,13 +1322,19 @@ const List<CrystalEntry> crystalLibrary = [
         'Engelskontakt',
         'Höhere Schwingung',
         'Meditation',
-        'Reinheit'
+        'Reinheit',
       ],
       emoji: '👼',
       displayColor: Color(0xFFE1F5FE),
-      careNote: 'Sehr empfindlich -- nicht ins Wasser, vor Stoss schützen.',
-      howToUse:
-          'Auf dem Meditations-Altar. Beim Beten oder Engel-Anrufung in der Hand.',
+      cleansing: _trocken,
+      fakes:
+          'Die Pyramiden werden mit Bergkristall verwechselt. Apophyllit hat '
+          'eine perlmuttartig glänzende Fläche und ist viel weicher.',
+      wiki: 'Apophyllitgruppe',
+      careNote:
+          'Enthält Wasser im Kristall und wird durch Hitze trüb. Spitzen '
+          'brechen leicht ab.',
+      howToUse: 'Auf den Platz stellen, an dem du meditierst oder betest.',
       birthMonths: [],
       zodiac: ['Waage', 'Zwillinge']),
 
@@ -1132,21 +1343,36 @@ const List<CrystalEntry> crystalLibrary = [
       nameEn: 'Carnelian',
       formula: 'SiO₂',
       hardness: '7',
-      colors: ['Orange-rot'],
+      colors: ['Orange-rot', 'Orange', 'Rotorange', 'Rotbraun'],
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Indien', 'Madagaskar'],
       spiritualEffect:
-          'Lebenskraft, Selbstvertrauen, Kreativität. Aktiviert Sakralchakra.',
+          'Gilt als Stein der Lebenskraft. Er steht für Leidenschaft, '
+          'Kreativität, Mut und Selbstvertrauen.',
       chakra: 'Sakral',
       element: 'Feuer',
       tags: ['Lebenskraft', 'Kreativität', 'Selbstvertrauen'],
-      intentions: ['Kreativität', 'Selbstvertrauen', 'Sexualität', 'Mut'],
+      intentions: [
+        'Kreativität',
+        'Selbstvertrauen',
+        'Sexualität',
+        'Mut',
+        'Energie',
+        'Leidenschaft',
+        'Vitalität',
+      ],
       emoji: '🟠',
       displayColor: Color(0xFFFF6F00),
+      fakes:
+          'Viele kräftig rote Steine sind gefärbter oder gebrannter Achat. '
+          'Gegen das Licht zeigt Achat Streifen, Karneol eher Wolken.',
+      wiki: 'Karneol',
+      careNote: 'Robust. Gefärbte Stücke nicht in Seifenlauge legen.',
       howToUse:
-          'Bei Schreibblockade auf den Schreibtisch. Vor Auftritten am Körper.',
+          'Zu Beginn einer kreativen Arbeit auf den Schreibtisch legen oder '
+          'vor einem Auftritt bei dir tragen.',
       birthMonths: [7],
-      zodiac: ['Stier', 'Krebs', 'Jungfrau'],
+      zodiac: ['Stier', 'Krebs', 'Jungfrau', 'Löwe'],
       lifePathNumber: 5),
 
   CrystalEntry(
@@ -1165,34 +1391,51 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Visionssuche', 'Mut-zur-Veränderung', 'Klarheit'],
       emoji: '🌪️',
       displayColor: Color(0xFF3F54CB),
-      howToUse: 'Vor wichtigen Lebens-Entscheidungen meditativ in die Hand.',
+      fakes:
+          'Sieht aus wie zerbrochenes und neu verwachsenes Tigerauge. '
+          'Parallele, ruhige Streifen sprechen für gewöhnliches Tigerauge.',
+      wiki: 'Pietersit',
+      careNote:
+          'Unempfindlich. Vor dem Schleifen gilt wie beim Tigerauge: Staub '
+          'meiden.',
+      howToUse:
+          'Vor einer großen Entscheidung in die Hand nehmen und in Ruhe '
+          'nachdenken.',
       birthMonths: [],
       zodiac: ['Löwe', 'Schütze']),
 
   CrystalEntry(
       name: 'Moldavit',
       nameEn: 'Moldavite',
-      formula: 'SiO₂ Glas',
+      formula: 'SiO₂-reiches Naturglas',
       hardness: '5.5-7',
       colors: ['Tiefgrün', 'Moosgrün'],
       crystalSystem: 'Amorph',
-      origins: ['Tschechien (Meteoriten-Einschlag-Glas)'],
+      origins: ['Tschechien (Böhmen, Mähren)', 'Lausitz'],
       spiritualEffect:
-          'Außerirdischer Beschleuniger. Verstärkt jeden spirituellen Prozess radikal.',
+          'Grünes Naturglas. Es entstand vor rund 15 Millionen Jahren aus '
+          'irdischem Gestein, als ein Meteorit das Nördlinger Ries schlug, '
+          'und flog bis nach Böhmen. In der Steinkunde steht es für schnelle '
+          'Wandlung.',
       chakra: 'Herz',
       element: 'Äther',
       tags: ['Beschleuniger', 'Transformation', 'Ausserirdisch', 'Intensiv'],
       intentions: [
         'Spirituelle Beschleunigung',
         'Tiefe Wandlung',
-        'Sternen-Verbindung'
+        'Sternen-Verbindung',
       ],
       emoji: '☄️',
       displayColor: Color(0xFF2E7D32),
+      fakes:
+          'Wird sehr oft aus Flaschenglas nachgegossen. Echte Stücke haben '
+          'längliche Blasen und feine Schlieren, nie eine feucht glänzende, '
+          'weiche Oberfläche. Kaufe nur mit Fundort.',
+      wiki: 'Moldavit',
       careNote:
-          'Intensiv -- kann zu starker innerer Bewegung führen. Mit Vorsicht und in Begleitung.',
-      howToUse:
-          'Nur kurz in der Hand halten am Anfang. Auf das Herzchakra bei reifer Praxis.',
+          'Ein Naturglas und spröde. Die feinen Rillen nicht bürsten, nur '
+          'abspülen.',
+      howToUse: 'In der Hand halten und an die lange Reise dieses Glases denken.',
       birthMonths: [],
       zodiac: ['Skorpion']),
 
@@ -1212,9 +1455,15 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Intuition', 'Visionen', 'Hellsicht', 'Klarheit'],
       emoji: '🔵',
       displayColor: Color(0xFF1A237E),
-      careNote: 'GIFTIG (Kupfer). Nicht in Wasser, nicht ans Mund-Bereich.',
-      howToUse:
-          'Auf das dritte Auge bei Meditation. Beim Traumarbeiten ans Bett.',
+      cleansing: _trocken,
+      fakes:
+          'Kräftig blaue Ketten für wenig Geld sind meist gefärbt oder aus '
+          'gepresstem Pulver. Azurit ist weich und wird leicht stumpf.',
+      wiki: 'Azurit',
+      careNote:
+          'Enthält Kupfer und wird in Licht, Wärme und Feuchtigkeit mit der '
+          'Zeit grün. Nicht in den Mund, nicht ins Trinkwasser, Staub meiden.',
+      howToUse: 'Zur Meditation vor dich legen.',
       birthMonths: [],
       zodiac: ['Schütze', 'Wassermann']),
 
@@ -1226,16 +1475,21 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Tieflila', 'Violett'],
       crystalSystem: 'Hexagonal',
       origins: ['Südafrika', 'Japan'],
-      spiritualEffect:
-          'Goldenes-Licht-Stein. Schützt sensible Menschen, fördert spirituelle Wahrheit.',
+      spiritualEffect: 'Gilt als Schutzstein für feinfühlige Menschen.',
       chakra: 'Krone',
       element: 'Äther',
       tags: ['Schutz', 'Spirituell', 'Empath-Stein', 'Wahrheit'],
       intentions: ['Empath-Schutz', 'Spirituelle Wahrheit', 'Hohe Schwingung'],
       emoji: '💜',
       displayColor: Color(0xFF7316AC),
-      howToUse:
-          'Für hochsensible Menschen als Schutzschmuck. Beim Channeling auf der Krone.',
+      cleansing: _trocken,
+      fakes:
+          'Selten und teuer. Billige violette Ketten sind meist gefärbter '
+          'Jaspis oder Chalcedon.',
+      wiki: 'Sugilith',
+      careNote:
+          'Feucht abwischen und trocknen. Hitze und scharfe Reiniger meiden.',
+      howToUse: 'Als Anhänger tragen, wenn du viel unter Menschen bist.',
       birthMonths: [],
       zodiac: ['Jungfrau', 'Schütze']),
 
@@ -1251,11 +1505,18 @@ const List<CrystalEntry> crystalLibrary = [
       chakra: 'Herz',
       element: 'Erde',
       tags: ['Verzeihen', 'Heilung', 'Trauma', 'Liebe'],
-      intentions: ['Verzeihen', 'Trauma-Heilung', 'Herzheilung', 'Versöhnung'],
+      intentions: ['Verzeihen', 'Herzheilung', 'Versöhnung'],
       emoji: '💗',
       displayColor: Color(0xFFE91E63),
-      howToUse:
-          'Auf das Herzchakra bei alten Wunden. Vor Versöhnungs-Gesprächen mitnehmen.',
+      cleansing: _trocken,
+      fakes:
+          'Wird mit Rhodochrosit verwechselt. Rhodonit hat schwarze Adern, '
+          'Rhodochrosit helle Bänder.',
+      wiki: 'Rhodonit',
+      careNote:
+          'Nicht in Säure legen. An der Luft kann er mit den Jahren dunkler '
+          'werden.',
+      howToUse: 'Vor einem versöhnenden Gespräch in die Hand nehmen.',
       birthMonths: [],
       zodiac: ['Stier', 'Krebs']),
 
@@ -1268,16 +1529,23 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Argentinien', 'Peru', 'USA'],
       spiritualEffect:
-          'Stein des Inneren Kindes. Heilt frühe emotionale Wunden.',
+          'Gilt als Stein des inneren Kindes. Er steht für Freundlichkeit mit '
+          'sich selbst.',
       chakra: 'Herz',
       element: 'Wasser',
       tags: ['Inneres-Kind', 'Heilung', 'Liebe', 'Selbstwert'],
       intentions: ['Inneres-Kind-Arbeit', 'Selbstwert', 'Emotionale Heilung'],
       emoji: '🌷',
       displayColor: Color(0xFFEC407A),
-      careNote: 'Empfindlich gegen Säure und Hitze. Nicht länger ins Wasser.',
-      howToUse:
-          'Bei inneres-Kind-Meditation auf das Herzchakra. Als sanfter Tagesbegleiter.',
+      cleansing: _trocken,
+      fakes:
+          'Rosa Glas hat keine Bänder. Echte Scheiben zeigen rosa und weiße '
+          'Ringe wie ein Baumstamm.',
+      wiki: 'Rhodochrosit',
+      careNote:
+          'Ein weicher Karbonatstein. Säure, Schweiß und heißes Wasser '
+          'greifen ihn an.',
+      howToUse: 'Bei einer Übung zum inneren Kind auf die Brust legen.',
       birthMonths: [],
       zodiac: ['Löwe', 'Skorpion']),
 
@@ -1296,8 +1564,13 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Mut', 'Schutz', 'Vitalität', 'Selbstbehauptung'],
       emoji: '🩸',
       displayColor: Color(0xFF2E7D32),
-      howToUse:
-          'Bei Konflikten zur Selbstbehauptung tragen. Bei Erschöpfung auf den Solarplexus.',
+      fakes:
+          'Echter Heliotrop ist dunkelgrün mit unregelmäßigen roten Punkten. '
+          'Sind alle Punkte gleich groß und rund, ist Farbe im Spiel.',
+      wiki: 'Heliotrop (Mineral)',
+      careNote:
+          'Unempfindlich. Nur bei gefärbten Stücken scharfe Reiniger meiden.',
+      howToUse: 'Bei dir tragen, wenn du für dich einstehen willst.',
       birthMonths: [3],
       zodiac: ['Widder', 'Steinbock', 'Fische']),
 
@@ -1309,16 +1582,19 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Rot', 'Rotbraun'],
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Indien', 'Madagaskar'],
-      spiritualEffect:
-          'Stein der Erdung und Stabilität. Klassischer Wurzel-Aktivator.',
+      spiritualEffect: 'Gilt als Stein der Erdung und Beständigkeit.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Erdung', 'Stabilität', 'Wurzel', 'Vitalität'],
       intentions: ['Erdung', 'Stabilität', 'Stresstoleranz'],
       emoji: '🟥',
       displayColor: Color(0xFFC62828),
-      howToUse:
-          'Bei Bodenständigkeit gefragt: Hosentasche. Bei Hitzewellen oder Panik: in die Hand.',
+      fakes:
+          'Sehr gleichmäßig knallrote Steine sind oft gefärbter Magnesit. Der '
+          'ist weicher und saugt Wasser auf.',
+      wiki: 'Jaspis',
+      careNote: 'Robust und für den Alltag gemacht.',
+      howToUse: 'In die Hosentasche stecken oder beim Gehen in der Hand halten.',
       birthMonths: [],
       zodiac: ['Widder', 'Stier']),
 
@@ -1331,22 +1607,29 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Madagaskar'],
       spiritualEffect:
-          'Stein der Freude und sanften Heilung. Wie ein Strand in der Hand.',
+          'Gilt als Stein der Freude. Seine runden Muster erinnern an einen '
+          'Strand.',
       chakra: 'Herz',
       element: 'Wasser',
       tags: ['Freude', 'Heilung', 'Sanft', 'Strand'],
       intentions: ['Freude', 'Stressabbau', 'Sanftheit', 'Heilung'],
       emoji: '🏖️',
       displayColor: Color(0xFFB2DFDB),
-      howToUse:
-          'Bei chronischer Niedergeschlagenheit am Körper tragen. Beim Lesen oder Faulenzen in der Hand.',
+      fakes:
+          'Kommt aus Madagaskar. Typisch sind kleine runde Augen. '
+          'Aufgedruckte Muster wiederholen sich.',
+      wiki: 'Jaspis',
+      careNote:
+          'Robust. In Hohlräumen mit kleinen Kristallen sammelt sich Staub, '
+          'den ein weicher Pinsel löst.',
+      howToUse: 'Beim Lesen oder Ausruhen in der Hand halten.',
       birthMonths: [],
       zodiac: ['Krebs', 'Fische']),
 
   CrystalEntry(
       name: 'Unakit',
       nameEn: 'Unakite',
-      formula: 'Granit-Komposit',
+      formula: 'Gestein aus Feldspat, Epidot und Quarz',
       hardness: '6-7',
       colors: ['Grün mit rosa Flecken'],
       crystalSystem: 'Verschieden',
@@ -1358,8 +1641,12 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Beziehungs-Harmonie', 'Herz-Wachstum', 'Geduld'],
       emoji: '🌷',
       displayColor: Color(0xFF9CCC65),
-      howToUse:
-          'Im Schlafzimmer als Paar-Stein. Bei eigenem Herz-Wachstum am Körper tragen.',
+      fakes:
+          'Ein Gestein aus rosa Feldspat, grünem Epidot und Quarz. Fehlt eine '
+          'der drei Farben, ist es etwas anderes.',
+      wiki: 'Unakit',
+      careNote: 'Robust. Poliert genügt ein feuchtes Tuch.',
+      howToUse: 'Als Paar zwei Steine nehmen, für jeden einen.',
       birthMonths: [],
       zodiac: ['Skorpion']),
 
@@ -1372,7 +1659,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Kubisch',
       origins: ['Südafrika', 'Russland', 'Australien', 'Kanada'],
       spiritualEffect:
-          'Stein der Klarheit und Unbesiegbarkeit. Verstärkt jede Schwingung um ein Vielfaches.',
+          'Gilt als Stein der Klarheit und der Unbesiegbarkeit.',
       chakra: 'Krone',
       element: 'Äther',
       tags: ['Klarheit', 'Unbesiegbarkeit', 'Verstärker', 'Reinheit'],
@@ -1380,39 +1667,53 @@ const List<CrystalEntry> crystalLibrary = [
         'Maximale Klarheit',
         'Unbesiegbarkeit',
         'Hohe Schwingung',
-        'Manifestation'
+        'Manifestation',
       ],
       emoji: '💎',
       displayColor: Color(0xFFE0E0E0),
-      howToUse:
-          'Als Schmuck ständig. Bei wichtigen Lebens-Entscheidungen kurz halten.',
+      fakes:
+          'Zirkonia ist viel schwerer, Moissanit zeigt mehr buntes Feuer. Im '
+          'Labor gezüchtete Diamanten sind echte Diamanten und müssen so '
+          'benannt werden.',
+      wiki: 'Diamant',
+      careNote:
+          'Zieht Fett an und wird dadurch matt. Mit warmem Wasser, Seife und '
+          'weicher Bürste reinigen. Trotz seiner Härte kann er bei einem '
+          'Schlag spalten.',
+      howToUse: 'Als Schmuck tragen.',
       birthMonths: [4],
       zodiac: ['Widder', 'Stier', 'Löwe']),
 
   CrystalEntry(
       name: 'Bernstein',
       nameEn: 'Amber',
-      formula: 'Versteinerter Baumharz',
+      formula: 'Fossiles Baumharz',
       hardness: '2-2.5',
       colors: ['Gold', 'Honigfarben', 'Kirsche'],
       crystalSystem: 'Amorph',
       origins: ['Baltikum', 'Dominikanische Republik', 'Russland'],
       spiritualEffect:
-          'Stein der Sonne und Lebensfreude. Versteinerte Energie aus Millionen Jahren.',
+          'Gilt als Stein der Sonne. Er ist versteinertes Baumharz und viele '
+          'Millionen Jahre alt.',
       chakra: 'Solarplexus',
       element: 'Feuer',
       tags: ['Lebensfreude', 'Sonne', 'Schutz', 'Wachstum'],
-      intentions: [
-        'Lebensfreude',
-        'Zahnen (Babys)',
-        'Lichtstimmung',
-        'Energie'
-      ],
+      intentions: ['Lebensfreude', 'Lichtstimmung', 'Energie'],
       emoji: '🍯',
       displayColor: Color(0xFFFFAB00),
-      careNote: 'Sehr weich -- kratzt leicht. Vor Alkohol/Parfum schützen.',
+      cleansing: _trocken,
+      fakes:
+          'Bernstein schwimmt in stark gesalzenem Wasser, Glas und die '
+          'meisten Kunststoffe gehen unter. Junges Harz, Kopal genannt, wird '
+          'bei etwas Alkohol klebrig.',
+      wiki: 'Bernstein',
+      careNote:
+          'Weich und brennbar. Alkohol, Parfüm, Haarspray und Hitze machen '
+          'ihn trüb.',
       howToUse:
-          'Klassisch als Bernstein-Kette für zahnende Babys. Allgemein als Sonnen-Schmuck.',
+          'Als Schmuck für Erwachsene tragen. Babys und kleine Kinder sollen '
+          'keine Bernsteinkette tragen, sie können sich daran strangulieren '
+          'oder verschlucken.',
       birthMonths: [],
       zodiac: ['Löwe', 'Wassermann', 'Jungfrau']),
 
@@ -1421,19 +1722,36 @@ const List<CrystalEntry> crystalLibrary = [
       nameEn: 'Aragonite',
       formula: 'CaCO₃',
       hardness: '3.5-4',
-      colors: ['Braun', 'Hellbraun', 'Sand'],
+      colors: ['Braun', 'Hellbraun', 'Sand', 'Braun-orange Sterne-Form'],
       crystalSystem: 'Orthorhombisch',
       origins: ['Spanien', 'Marokko'],
       spiritualEffect:
-          'Stein der Erdung in Geduld. Bringt Ruhe ins überhastete Tun.',
+          'Gilt als Stein der Geduld. Als Stern gewachsen steht er auch für '
+          'Bewusstheit über das eigene Tun.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Geduld', 'Erdung', 'Ruhe'],
-      intentions: ['Geduld', 'Stresstoleranz', 'Erdung'],
+      intentions: [
+        'Geduld',
+        'Stresstoleranz',
+        'Erdung',
+        'Bewusstheit',
+        'Reife',
+      ],
       emoji: '🟫',
       displayColor: Color(0xFF8D6E63),
+      cleansing: _trocken,
+      fakes:
+          'Wird mit Calcit verwechselt, der denselben Stoff in anderer Form '
+          'enthält. Bunt leuchtende Aragonitstufen sind gefärbt.',
+      wiki: 'Aragonit',
+      careNote:
+          'Aus Kalk und damit empfindlich gegen Säure und Wasser. '
+          'Sternförmige Stufen sind zerbrechlich, nur mit dem Pinsel '
+          'entstauben.',
       howToUse:
-          'Bei Hetze in die Hand. Vor stressigen Phasen unter dem Kopfkissen.',
+          'Bei Hetze in die Hand nehmen. Einen Aragonit-Stern stellst du auf '
+          'den Schreibtisch.',
       birthMonths: [],
       zodiac: ['Steinbock']),
 
@@ -1453,9 +1771,15 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Selbstvertrauen', 'Sanfte Aktivierung', 'Lebenskraft'],
       emoji: '🍯',
       displayColor: Color(0xFFFFA000),
-      careNote: 'Weich -- nicht ins Wasser, nicht mit härteren Steinen.',
-      howToUse:
-          'Bei sanftem Aufbau von Selbstvertrauen am Körper. Auf den Solarplexus.',
+      cleansing: _trocken,
+      fakes:
+          'Honiggelber Calcit wird auch als „Honigonyx“ verkauft. Durch klare '
+          'Stücke siehst du Schrift doppelt.',
+      wiki: 'Calcit',
+      careNote:
+          'Sehr weich. Schon Zitronensaft löst ihn auf, Wasser macht die '
+          'Politur stumpf.',
+      howToUse: 'In der Hand halten oder auf den Bauch legen.',
       birthMonths: [],
       zodiac: ['Löwe', 'Krebs']),
 
@@ -1467,17 +1791,22 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Tiefblau', 'Hellblau'],
       crystalSystem: 'Triklin',
       origins: ['Brasilien', 'Nepal', 'USA'],
-      spiritualEffect:
-          'Selbstreinigender Aura-Aligner. Bringt alle Chakren ins Lot.',
+      spiritualEffect: 'Gilt als Stein, der Ordnung in die Gedanken bringt.',
       chakra: 'Hals',
       element: 'Luft',
       tags: ['Aura', 'Selbstreinigend', 'Alignment', 'Wahrheit'],
       intentions: ['Aura-Alignment', 'Selbstreinigung', 'Wahrheit', 'Klarheit'],
       emoji: '🔵',
       displayColor: Color(0xFF107EEB),
-      cleansing: 'Selbstreinigend -- keine Pflege nötig.',
-      howToUse:
-          'Vor Meditation entlang der Wirbelsäule führen. Im Büro für mentale Klarheit.',
+      cleansing: _trocken,
+      fakes:
+          'Gefärbte Glasstäbe haben keine feinen Längsfasern. Echter Kyanit '
+          'ist meist ungleichmäßig blau.',
+      wiki: 'Disthen',
+      careNote:
+          'Längs weich, quer hart und sehr splittrig. Nicht reiben, nicht ins '
+          'Ultraschallbad.',
+      howToUse: 'Vor der Meditation in die Hand nehmen.',
       birthMonths: [],
       zodiac: ['Stier', 'Waage', 'Fische']),
 
@@ -1489,15 +1818,22 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Hellblau-grün', 'Rosa'],
       crystalSystem: 'Trigonal',
       origins: ['Mexiko', 'Namibia'],
-      spiritualEffect: 'Stein der sanften Heilung. Beruhigt seelische Wunden.',
+      spiritualEffect: 'Gilt als sanfter Trostspender.',
       chakra: 'Herz',
       element: 'Wasser',
       tags: ['Sanft', 'Heilung', 'Beruhigung'],
       intentions: ['Sanfte Heilung', 'Trauer', 'Selbstmitgefühl'],
       emoji: '🌸',
       displayColor: Color(0xFFB2DFDB),
-      careNote: 'Weich -- nicht ins Wasser.',
-      howToUse: 'Bei tiefer Trauer am Herzchakra. Sanfter Tagesbegleiter.',
+      cleansing: _trocken,
+      fakes:
+          'Wird mit Hemimorphit und Chrysopras verwechselt. Smithsonit ist '
+          'für seine Größe erstaunlich schwer.',
+      wiki: 'Smithsonit',
+      careNote:
+          'Ein weicher Karbonatstein. Keine Säure, kein Wasserbad, einzeln '
+          'lagern.',
+      howToUse: 'Neben dich legen, wenn du Trost brauchst.',
       birthMonths: [],
       zodiac: ['Jungfrau']),
 
@@ -1509,15 +1845,21 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Klar', 'Hellrosa', 'Weiss'],
       crystalSystem: 'Monoklin',
       origins: ['Brasilien', 'Schweden', 'Australien'],
-      spiritualEffect: 'Engelstein. Sanftes Lithium für hochsensible Menschen.',
+      spiritualEffect:
+          'Gilt als sanfter Stein für empfindsame Menschen. In Petalit wurde '
+          '1817 das Element Lithium entdeckt.',
       chakra: 'Krone',
       element: 'Äther',
       tags: ['Engel', 'Sanftheit', 'Empath'],
       intentions: ['Empath-Schutz', 'Sanftheit', 'Hohe Schwingung'],
       emoji: '✨',
       displayColor: Color(0xFFE1F5FE),
-      howToUse:
-          'Beim Channeling über der Krone. Für hochsensible Menschen täglich am Körper.',
+      fakes:
+          'Klarer Petalit sieht aus wie Glas oder Quarz. Sicher unterscheidet '
+          'ihn nur eine Untersuchung.',
+      wiki: 'Petalit',
+      careNote: 'Spröde und gut spaltbar. Nur kurz abspülen.',
+      howToUse: 'Als Anhänger tragen, wenn du viel Ruhe brauchst.',
       birthMonths: [],
       zodiac: ['Löwe', 'Fische']),
 
@@ -1536,6 +1878,11 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Lernerfolg', 'Konzentration', 'Prüfungen'],
       emoji: '📚',
       displayColor: Color(0xFF283593),
+      fakes:
+          'Meist ist es Quarz mit feinen Dumortieritfasern. Gefärbter Quarz '
+          'ist innen gleichmäßig blau, ohne dunkle Fasern.',
+      wiki: 'Dumortierit',
+      careNote: 'Hart und pflegeleicht.',
       howToUse:
           'Auf dem Lerntisch bei Prüfungen. Beim Erlernen einer neuen Sprache als Begleiter.',
       birthMonths: [],
@@ -1557,8 +1904,14 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Hoffnung', 'Neuanfang', 'Frische', 'Liebe'],
       emoji: '🍏',
       displayColor: Color(0xFF7CB342),
-      howToUse:
-          'In trüben Zeiten am Herzen. Bei Sehnsucht nach Neuem in die Hand.',
+      fakes:
+          'Grün gefärbter Achat ist häufig. Unter dem Licht zeigt Achat '
+          'Streifen, Chrysopras nicht.',
+      wiki: 'Chrysopras',
+      careNote:
+          'Kann in Sonne und Wärme blasser werden. Dunkel und nicht zu '
+          'trocken lagern.',
+      howToUse: 'In die Hand nehmen, wenn du dich nach etwas Neuem sehnst.',
       birthMonths: [5],
       zodiac: ['Stier', 'Waage', 'Krebs']),
 
@@ -1570,38 +1923,23 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Hellgrün', 'Olivgrün'],
       crystalSystem: 'Orthorhombisch',
       origins: ['Pakistan', 'USA', 'China'],
-      spiritualEffect: 'Stein der heilsamen Lösung von Schuldgefühlen.',
+      spiritualEffect: 'Gilt als Stein, der beim Loslassen von Schuldgefühlen begleitet.',
       chakra: 'Herz',
       element: 'Erde',
       tags: ['Heilung', 'Schuld-Lösung', 'Wohlstand'],
       intentions: ['Schuldgefühl-Lösung', 'Selbstvergebung', 'Wohlstand'],
       emoji: '🌱',
       displayColor: Color(0xFF9CCC65),
-      howToUse: 'Bei Selbstvorwurf-Spiralen am Herzen. Als Wohlstands-Schmuck.',
+      fakes:
+          'Flaschenglas wird gern dafür ausgegeben. In einem echten Peridot '
+          'siehst du die hinteren Kanten durch die Lupe doppelt.',
+      wiki: 'Olivin',
+      careNote:
+          'Säure, auch die im Schweiß, greift ihn an. Nach dem Tragen '
+          'abwischen.',
+      howToUse: 'In die Hand nehmen, wenn du zu streng mit dir bist.',
       birthMonths: [8],
       zodiac: ['Löwe', 'Jungfrau', 'Skorpion']),
-
-  CrystalEntry(
-      name: 'Aragonit-Stern',
-      nameEn: 'Star Aragonite',
-      formula: 'CaCO₃',
-      hardness: '3.5-4',
-      colors: ['Braun-orange Sterne-Form'],
-      crystalSystem: 'Orthorhombisch',
-      origins: ['Marokko', 'Spanien'],
-      spiritualEffect:
-          'Stein der Bewusstwerdung. Bringt Klarheit über das eigene Tun.',
-      chakra: 'Wurzel',
-      element: 'Erde',
-      tags: ['Bewusstheit', 'Erdung', 'Klarheit'],
-      intentions: ['Bewusstheit', 'Erdung', 'Reife'],
-      emoji: '✴️',
-      displayColor: Color(0xFFBF360C),
-      careNote: 'Sehr empfindlich gegen Stoss und Säure.',
-      howToUse:
-          'Auf den Schreibtisch für bewusstes Arbeiten. Beim Tagebuchschreiben in die Hand.',
-      birthMonths: [],
-      zodiac: ['Steinbock']),
 
   CrystalEntry(
       name: 'Spinell',
@@ -1619,7 +1957,15 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Erneuerung', 'Comeback', 'Mut', 'Kraft'],
       emoji: '🔺',
       displayColor: Color(0xFFAD1457),
-      howToUse: 'Nach Lebens-Niederlagen kontinuierlich am Körper tragen.',
+      fakes:
+          'Gezüchteter Spinell wird seit über hundert Jahren als Ersatz für '
+          'andere Edelsteine verkauft. Frag bei blauen Steinen nach einem '
+          'Prüfbericht.',
+      wiki: 'Spinell',
+      careNote: 'Hart und unempfindlich, einer der pflegeleichtesten Edelsteine.',
+      howToUse:
+          'Nach einer Niederlage als Erinnerung tragen, dass du wieder '
+          'aufstehst.',
       birthMonths: [8],
       zodiac: ['Schütze', 'Löwe']),
 
@@ -1639,8 +1985,15 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Höheres-Wissen', 'Visionen', 'Wahrheit'],
       emoji: '💎',
       displayColor: Color(0xFF512DA8),
-      howToUse:
-          'Auf der Stirn während Meditation. Als Schmuck bei wichtigen Lebens-Entscheidungen.',
+      cleansing: _trocken,
+      fakes:
+          'Fast jeder blaue Tansanit wurde aus braunem Zoisit erhitzt. Dreht '
+          'man ihn, wechselt er zwischen Blau und Violett, Glas tut das nicht.',
+      wiki: 'Tansanit',
+      careNote:
+          'Weicher als er aussieht und empfindlich gegen Stöße und '
+          'Temperatursprünge. Eher als Anhänger als im Ring tragen.',
+      howToUse: 'Beim Nachdenken über eine große Frage in die Hand nehmen.',
       birthMonths: [12],
       zodiac: ['Wassermann', 'Zwillinge']),
 
@@ -1653,15 +2006,22 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Orthorhombisch',
       origins: ['Madagaskar', 'Brasilien'],
       spiritualEffect:
-          'Geliebte-Erde-Stein. Verbindet stark mit der Erd-Mutter.',
+          'Gilt als Stein der Verbundenheit mit der Erde und mit der Heimat.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Erdung', 'Mutter-Erde', 'Verbindung'],
       intentions: ['Erdung', 'Verbindung-mit-Erde', 'Heimat'],
       emoji: '🍂',
       displayColor: Color(0xFFBF360C),
-      howToUse:
-          'Beim Wandern in der Natur in die Hand. Bei Heimweh am Wurzelchakra.',
+      cleansing: _trocken,
+      fakes:
+          'Im Handel bekommst du meist Quarz mit roten Eiseneinschlüssen, der '
+          'oft auch Erdbeerquarz heißt.',
+      wiki: 'Lepidokrokit',
+      careNote:
+          'Ein Eisenmineral, das weich ist und rostrot abfärben kann. Trocken '
+          'halten.',
+      howToUse: 'Beim Wandern in die Hand nehmen.',
       birthMonths: [],
       zodiac: ['Stier']),
 
@@ -1673,16 +2033,23 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Klar', 'Weiss'],
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Russland'],
-      spiritualEffect: 'Hochschwingender Krongebiet-Aktivator. Sehr selten.',
+      spiritualEffect:
+          'Gilt in der Steinkunde als besonders feiner, heller Stein. Er ist '
+          'selten.',
       chakra: 'Krone',
       element: 'Äther',
       tags: ['Hochschwingend', 'Krongebiet', 'Visionär'],
       intentions: ['Höchste Schwingung', 'Channeling', 'Visionen'],
       emoji: '⭐',
       displayColor: Color(0xFFE0E0E0),
-      careNote: 'Sehr empfindlich -- nur für erfahrene Praktizierende.',
-      howToUse:
-          'Nur in fortgeschrittener spiritueller Praxis verwenden. Auf der Krone bei Meditation.',
+      fakes:
+          'Der Name kommt vom griechischen Wort für Betrüger, weil er so '
+          'leicht mit Bergkristall verwechselt wird. Kauf ihn nur mit Fundort.',
+      wiki: 'Phenakit',
+      careNote:
+          'Hart und gut zu tragen. Geschliffen wird er nur von Fachleuten, '
+          'weil sein Staub Beryllium enthält.',
+      howToUse: 'Zur Meditation vor dich legen.',
       birthMonths: [],
       zodiac: ['Schütze']),
 
@@ -1694,15 +2061,19 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Klar', 'Weiss'],
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Madagaskar'],
-      spiritualEffect: 'Reinheits-Turmalin. Sanfte Reinigung der Aura.',
+      spiritualEffect: 'Gilt als Stein der Reinheit und der Ruhe.',
       chakra: 'Krone',
       element: 'Äther',
       tags: ['Reinheit', 'Aura', 'Sanftheit'],
       intentions: ['Aura-Reinigung', 'Reinheit', 'Friede'],
       emoji: '🤍',
       displayColor: Color(0xFFF5F5F5),
-      howToUse:
-          'Sanft entlang der Aura streichen. Auf der Krone bei Meditation.',
+      fakes:
+          'Farbloser Turmalin ist selten. Meist bekommst du Quarz oder Glas. '
+          'Echte Kristalle haben Längsrillen.',
+      wiki: 'Turmalingruppe',
+      careNote: 'Hart, aber spröde. Temperatursprünge vermeiden.',
+      howToUse: 'Beim Stillwerden in die Hand nehmen.',
       birthMonths: [],
       zodiac: ['Waage']),
 
@@ -1715,14 +2086,22 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Madagaskar'],
       spiritualEffect:
-          'Doppel-Liebes-Stein. Heilt Herz und schenkt großzügige Energie.',
+          'Gilt als Stein der Zuneigung, innen rosa und außen grün wie eine '
+          'Wassermelone.',
       chakra: 'Herz',
       element: 'Erde',
       tags: ['Liebe', 'Heilung', 'Großzügigkeit'],
       intentions: ['Herz-Heilung', 'Selbstliebe', 'Großzügigkeit'],
       emoji: '🍉',
       displayColor: Color(0xFFE91E63),
-      howToUse: 'Auf das Herzchakra. Als Schmuck bei Beziehungs-Themen.',
+      fakes:
+          'Zusammengeklebte oder gefärbte Scheiben haben eine ganz scharfe '
+          'Farbgrenze. Von Natur aus geht Rosa weich in Grün über.',
+      wiki: 'Turmalingruppe',
+      careNote:
+          'Die Scheiben sind dünn und brechen an der Farbgrenze. Einzeln und '
+          'weich lagern.',
+      howToUse: 'Als Schmuck tragen oder auf die Brust legen.',
       birthMonths: [],
       zodiac: ['Stier', 'Waage']),
 
@@ -1735,14 +2114,25 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Utah (USA)'],
       spiritualEffect:
-          'Stein der inneren Geschichte. Hilft eigene Vergangenheit zu integrieren.',
+          'Gilt als Stein der inneren Geschichte. Seine dunklen Linien '
+          'erinnern an eine Zeichnung.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Geschichte', 'Integration', 'Erdung'],
       intentions: ['Vergangenheits-Integration', 'Erdung'],
       emoji: '🎨',
       displayColor: Color(0xFF8D6E63),
-      howToUse: 'Beim Tagebuch- oder Lebensruckblick in die Hand.',
+      cleansing: _trocken,
+      fakes:
+          'Jedes Muster ist einmalig. Gleiche Linien auf mehreren Steinen '
+          'sind aufgedruckt.',
+      wiki: 'Marmor',
+      careNote:
+          'Ein Kalkstein. Essig, Zitrone und Wasser machen ihn stumpf, darum '
+          'nur trocken abwischen.',
+      howToUse:
+          'Beim Tagebuchschreiben oder beim Rückblick auf dein Leben in die '
+          'Hand nehmen.',
       birthMonths: [],
       zodiac: ['Steinbock']),
 
@@ -1751,41 +2141,105 @@ const List<CrystalEntry> crystalLibrary = [
       nameEn: 'Septarian',
       formula: 'CaCO₃ + Calcit + Aragonit',
       hardness: '3-4',
-      colors: ['Gelb-braun mit weißen Linien'],
+      colors: ['Gelb-braun mit weißen Linien', 'Gelb-braun-grau'],
       crystalSystem: 'Verschieden',
       origins: ['Madagaskar', 'USA'],
       spiritualEffect:
-          'Stein der ganzheitlichen Erdung. Vereint Element-Energien.',
+          'Gilt als Stein der Erdung. Wegen der Risse, die wie Schuppen '
+          'aussehen, heißt er auch Drachenstein und steht für Mut.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Erdung', 'Ganzheit', 'Elemente'],
-      intentions: ['Ganzheits-Gefühl', 'Erdung', 'Integration'],
+      intentions: [
+        'Ganzheits-Gefühl',
+        'Erdung',
+        'Integration',
+        'Mut',
+        'Uralte Weisheit',
+        'Schutz',
+      ],
       emoji: '🥚',
       displayColor: Color(0xFFFFB74D),
+      cleansing: _trocken,
+      fakes:
+          'Echte Knollen haben innen gelbe Kristalle und braune Wände. Das '
+          'Muster läuft durch den ganzen Stein und sitzt nicht nur außen.',
+      wiki: 'Septarie',
+      careNote:
+          'Aus Kalk mit Adern aus Calcit und Aragonit. Kein Wasser, keine '
+          'Säure, nicht fallen lassen, weil er an den Adern bricht.',
       howToUse:
-          'Bei Überforderung in beide Hände. Auf den Bauch bei Verdauungs-Themen.',
+          'In beide Hände nehmen, wenn dir alles zu viel wird. Große Stücke '
+          'stehen gut auf dem Schreibtisch.',
       birthMonths: [],
-      zodiac: ['Stier', 'Steinbock']),
+      zodiac: ['Stier', 'Steinbock', 'Schütze', 'Löwe']),
+
+  // ── JADE UND OPAL ──────────────────────────────────────────────────────
+  CrystalEntry(
+      name: 'Jade',
+      nameEn: 'Jade',
+      formula: 'Jadeit NaAlSi₂O₆ oder Nephrit Ca₂(Mg,Fe)₅Si₈O₂₂(OH)₂',
+      hardness: '6-7',
+      colors: ['Grün', 'Weiß', 'Lavendel', 'Schwarz'],
+      crystalSystem: 'Monoklin',
+      origins: ['Myanmar', 'Guatemala', 'China', 'Kanada', 'Neuseeland'],
+      spiritualEffect:
+          'Gilt in China seit Jahrtausenden als edelster Stein. Er steht für '
+          'Maß, Güte und ein langes Leben. Auch die Maya und die Maori '
+          'schnitzten ihre wertvollsten Stücke daraus.',
+      chakra: 'Herz',
+      element: 'Erde',
+      tags: ['Glück', 'Harmonie', 'Schutz'],
+      intentions: ['Harmonie', 'Glück', 'Weisheit', 'Geduld', 'Wohlstand'],
+      emoji: '💚',
+      displayColor: Color(0xFF4FA36C),
+      fakes:
+          'Unter dem Namen Jade werden auch Serpentin, Aventurin und gefärbter '
+          'Quarz verkauft. Viele Jadeite sind gebleicht und mit Kunstharz '
+          'gefüllt. Ein Prüfbericht nennt das „B-Jade“.',
+      wiki: 'Jade',
+      careNote:
+          'Sehr zäh und gut zu tragen. Gefüllte Steine vertragen keine Hitze '
+          'und kein Ultraschallbad.',
+      howToUse:
+          'Als Anhänger oder Armreif tragen. In China wird Jade gern in der '
+          'Hand gerieben, bis sie warm ist.',
+      birthMonths: [3],
+      zodiac: ['Stier', 'Waage', 'Fische'],
+      lifePathNumber: 6),
 
   CrystalEntry(
-      name: 'Septarie-Drache',
-      nameEn: 'Septarian Dragon',
-      formula: 'CaCO₃ + Aragonit + Calcit',
-      hardness: '3-4',
-      colors: ['Gelb-braun-grau'],
-      crystalSystem: 'Verschieden',
-      origins: ['Madagaskar'],
-      spiritualEffect: 'Drachen-Energie. Mut und uralte Weisheit zugleich.',
-      chakra: 'Wurzel',
-      element: 'Erde',
-      tags: ['Mut', 'Weisheit', 'Drachenenergie'],
-      intentions: ['Mut', 'Uralte Weisheit', 'Schutz'],
-      emoji: '🐲',
-      displayColor: Color(0xFFD7CCC8),
+      name: 'Opal',
+      nameEn: 'Opal',
+      formula: 'SiO₂·nH₂O',
+      hardness: '5.5-6.5',
+      colors: ['Weiß', 'Schwarz', 'Feuerrot', 'Bunt schillernd'],
+      crystalSystem: 'Amorph',
+      origins: ['Australien', 'Äthiopien', 'Mexiko', 'Slowakei'],
+      spiritualEffect:
+          'Gilt als Stein der Fantasie, weil er alle Farben in sich trägt. Er '
+          'steht für Gefühl, Inspiration und für Seiten, die man selten '
+          'zeigt.',
+      chakra: 'Krone',
+      element: 'Wasser',
+      tags: ['Kreativität', 'Intuition', 'Freude'],
+      intentions: ['Kreativität', 'Inspiration', 'Intuition', 'Freude'],
+      emoji: '🌈',
+      displayColor: Color(0xFF9FD3E6),
+      cleansing: _trocken,
+      fakes:
+          'Dubletten und Tripletten bestehen aus einer dünnen Opalschicht, die '
+          'auf dunklen Stein geklebt ist. Von der Seite siehst du die gerade '
+          'Klebefuge. Gezüchteter Opal zeigt ein Muster wie Schuppen.',
+      wiki: 'Opal',
+      careNote:
+          'Enthält Wasser. Hitze, trockene Luft und plötzlicher Wechsel lassen '
+          'ihn reißen. Geklebte Steine nie in Wasser legen.',
       howToUse:
-          'Bei wichtigen Lebens-Schritten als Kraftstein. Auf dem Altar für Schutz.',
-      birthMonths: [],
-      zodiac: ['Schütze', 'Löwe']),
+          'Als Anhänger tragen oder beim Malen und Schreiben vor dich legen.',
+      birthMonths: [10],
+      zodiac: ['Waage', 'Skorpion', 'Krebs'],
+      lifePathNumber: 2),
 ];
 
 /// Hilfs-Lookup: liefert Kristalle die fuer eine bestimmte Intention passen.

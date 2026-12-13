@@ -6,11 +6,10 @@
 // filters. The complex Materie "Kaninchenbau" OSINT engine is intentionally
 // NOT touched.
 
-import '../../widgets/beleg_staerke.dart' show BelegInfo;
 import '../../services/mentor_kontext.dart';
 import '../../theme/wb_cinematic_tokens.dart' show WBWorld;
 import '../../widgets/wissen/lese_begleiter.dart'
-    show BelegEinschaetzen, BrueckenKarte;
+    show AussageEinordnen, BrueckenKarte;
 import '../../widgets/wissen/mentor_begleiter.dart' show oeffneMentor;
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -38,8 +37,6 @@ class ResearchItem {
   final String? sourceLabel;
   final String? sourceUrl;
 
-  /// How well the item is backed, when the source says so.
-  final BelegInfo? beleg;
 
   const ResearchItem({
     required this.id,
@@ -50,7 +47,6 @@ class ResearchItem {
     this.icon,
     this.sourceLabel,
     this.sourceUrl,
-    this.beleg,
   });
 }
 
@@ -524,10 +520,9 @@ class _ResearchDetailSheet extends StatelessWidget {
                   color: Colors.white70, fontSize: 14, height: 1.65),
             ),
             const SizedBox(height: 16),
-            BelegEinschaetzen(
+            AussageEinordnen(
               aussage: '${item.title}. ${item.summary}',
               quelle: item.sourceLabel ?? item.sourceUrl ?? '',
-              beleg: item.beleg,
             ),
             // Ask the mentor about exactly this item; he gets it as context.
             TextButton.icon(

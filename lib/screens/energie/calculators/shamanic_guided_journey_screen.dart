@@ -38,6 +38,7 @@ import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_ambient.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../utils/wb_toast.dart';
+import '../krafttiere_screen.dart';
 
 class ShamanicGuidedJourneyScreen extends StatefulWidget {
   const ShamanicGuidedJourneyScreen({super.key});
@@ -64,6 +65,9 @@ class _ShamanicGuidedJourneyScreenState
   _Phase _phase = _Phase.pickWorld;
   _World _world = _worlds[0];
   String _question = '';
+
+  /// Power animal that comes along, empty without one.
+  String _tier = '';
   List<String> _narration = [];
   int _currentNarrationIndex = 0;
   List<_JourneyHistory> _history = [];
@@ -226,6 +230,7 @@ class _ShamanicGuidedJourneyScreenState
         ..writeln(
             'Frage: "${_question.isEmpty ? "Was darf ich heute wissen?" : _question}"')
         ..writeln('Welt: ${_world.label} — ${_world.description}')
+        ..writeln(_tier.isEmpty ? '' : 'Begleitet von: $_tier')
         ..writeln('')
         ..writeln(
             'Schreibe genau 5 Absätze, JEDER GENAU MIT EINER ÜBERSCHRIFT:')
@@ -347,6 +352,7 @@ class _ShamanicGuidedJourneyScreenState
       result: {
         'world': _world.code,
         'question': _question,
+        if (_tier.isNotEmpty) 'animal': _tier,
         'narration': _narration,
       },
     );
@@ -494,6 +500,17 @@ class _ShamanicGuidedJourneyScreenState
                             borderSide: BorderSide.none),
                       ),
                       onChanged: (v) => _question = v.trim(),
+                    ),
+                    TextButton(
+                      onPressed: () async {
+                        final tier = await waehleKrafttier(context);
+                        if (tier != null && mounted) {
+                          setState(() => _tier = tier.name);
+                        }
+                      },
+                      child: Text(_tier.isEmpty
+                          ? 'Krafttier mitnehmen'
+                          : 'Es begleitet dich: $_tier'),
                     ),
                   ]),
             ),
@@ -680,6 +697,11 @@ class _ShamanicGuidedJourneyScreenState
                 fontSize: 14,
                 letterSpacing: 0,
                 fontWeight: FontWeight.w800)),
+        if (_tier.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text('Es begleitet dich: $_tier',
+              style: const TextStyle(color: Colors.white70, fontSize: 14)),
+        ],
         const SizedBox(height: 16),
         FadeTransition(
           opacity: _fadeCtrl,

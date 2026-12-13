@@ -1,5 +1,6 @@
 // Ursprung-Topics-Service (R8).
-// Liefert dynamische Topics aus 'ursprung_topics' mit lokalem Fallback.
+// Topics from the table ursprung_topics. Those with a slug are the great
+// questions of the app and are read from data/ursprung/grosse_fragen.dart.
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +17,22 @@ class UrsprungTopic {
   final String? sourceUrl;
   final int sortOrder;
 
+  /// Id of the great question of the app, empty for topics of an admin.
+  final String slug;
+
+  /// The first six topics got a better text inside the app; their titles
+  /// count too, until migration v173 has run.
+  bool get inDerApp => slug.isNotEmpty || _alteTitel.contains(title);
+
+  static const _alteTitel = {
+    'Bewusstsein und Wirklichkeit',
+    'Quantenmechanik und Realitaet',
+    'Heilige Geometrie',
+    'Aelteste Hochkulturen',
+    'Schamanismus und veraenderte Bewusstseinszustaende',
+    'Die grossen Mysterienschulen',
+  };
+
   const UrsprungTopic({
     required this.id,
     required this.title,
@@ -25,6 +42,7 @@ class UrsprungTopic {
     this.sourceLabel,
     this.sourceUrl,
     this.sortOrder = 0,
+    this.slug = '',
   });
 
   factory UrsprungTopic.fromJson(Map<String, dynamic> j) => UrsprungTopic(
@@ -36,6 +54,7 @@ class UrsprungTopic {
         sourceLabel: j['source_label'] as String?,
         sourceUrl: j['source_url'] as String?,
         sortOrder: (j['sort_order'] as num?)?.toInt() ?? 0,
+        slug: j['slug'] as String? ?? '',
       );
 
   IconData get icon {

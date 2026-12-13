@@ -128,10 +128,7 @@ class _RechenwegBoxState extends State<RechenwegBox> {
               const SizedBox(height: 4),
               Text(u.tradition, style: body),
               const SizedBox(height: 12),
-              Row(children: [
-                const Expanded(child: Text('Woher das kommt', style: head)),
-                BelegKurz(u.beleg),
-              ]),
+              const Text('Woher das kommt', style: head),
               const SizedBox(height: 4),
               Text(u.herkunft, style: body),
               const SizedBox(height: 12),

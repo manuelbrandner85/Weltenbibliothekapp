@@ -10,6 +10,7 @@ import '../../data/lehre/lehre_katalog.dart';
 import '../../services/manipulation_ai_service.dart';
 import '../../services/manipulation_detector.dart';
 import '../../theme/wb_cinematic_tokens.dart';
+import '../../widgets/betrug_hilfe.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../shared/lehre_screens.dart';
@@ -300,6 +301,10 @@ class _ManipulationDetectorScreenState
           const SizedBox(height: 22),
           _LevelBanner(result: r),
           const SizedBox(height: 14),
+          if (r.betrug) ...[
+            const WBPanel(world: WBWorld.vorhang, child: BetrugHilfe()),
+            const SizedBox(height: 14),
+          ],
           if (r.findings.isNotEmpty) _MarkedText(result: r),
           const SizedBox(height: 14),
           for (final f in r.findings) ...[

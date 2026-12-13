@@ -11,7 +11,6 @@ import '../../screens/shared/knowledge_reader_mode.dart';
 import '../../screens/shared/mediathek_screen.dart';
 import '../../screens/shared/vier_linsen_screen.dart';
 import '../../screens/shared/world_posts_screen.dart';
-import '../../screens/ursprung/alte_texte_screen.dart';
 import '../../screens/ursprung/ursprung_lesson_screen.dart';
 import '../../screens/ursprung/ursprung_timeline_screen.dart';
 import '../../screens/vorhang/vorhang_lesson_screen.dart';
@@ -23,7 +22,6 @@ import '../archive_video_service.dart';
 import '../cross_world_topics_service.dart';
 import '../live_room.dart' show worldNames;
 import '../unified_knowledge_service.dart';
-import '../welten_wissen_service.dart';
 import 'app_suche.dart';
 import 'app_suche_quellen.dart' show mitWelt, suchSeite;
 
@@ -59,12 +57,6 @@ List<SuchQuelle> netzQuellen() => [
         name: 'Originalquellen',
         icon: Icons.history_edu,
         frage: _originalquellen,
-      ),
-      GeladeneQuelle(
-        id: 'alter_text',
-        name: 'Alte Texte im Original',
-        icon: Icons.history_edu_outlined,
-        laden: _alteTexte,
       ),
       GeladeneQuelle(
         id: 'zeitleiste',
@@ -233,18 +225,6 @@ Future<List<SuchTreffer>> _originalquellen(String q) async {
       ),
   ], q);
 }
-
-Future<List<SuchTreffer>> _alteTexte() async => [
-      for (final t in await WeltenWissenService().texte())
-        SuchTreffer(
-          id: t.id,
-          titel: t.titel,
-          untertitel: mitWelt('ursprung', '${t.sprachName}, ${t.stelle}'),
-          welt: 'ursprung',
-          worte: t.kultur,
-          oeffnen: suchSeite(() => AltTextScreen(info: t)),
-        ),
-    ];
 
 Future<List<SuchTreffer>> _zeitleiste() async {
   final rows = await _db

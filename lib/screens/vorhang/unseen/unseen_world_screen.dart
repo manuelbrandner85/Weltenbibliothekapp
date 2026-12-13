@@ -15,12 +15,15 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/unseen.dart';
 import '../../../data/unseen_world.dart';
+import '../../../data/vorhang/haunted_texts.dart';
+import '../../../data/vorhang/raetsel.dart';
 import '../../../services/device_location_service.dart';
 import '../../../services/moon_calculator.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/wb/wb_satellite_map.dart';
 import '../../../widgets/wb/wb_wiki_picture.dart';
 import '../../../widgets/wb/wb_world_home.dart';
+import '../../shared/akten/akten_screen.dart';
 import 'unseen_screen.dart';
 
 const _text = TextStyle(color: Colors.white, fontSize: 16, height: 1.45);
@@ -206,23 +209,34 @@ class SameBeingScreen extends StatelessWidget {
         Text(group.told, style: _text),
         const SizedBox(height: 12),
         Text(group.why, style: _text),
-        for (final b in group.beings)
+        // The pictures of the same figure below each other.
+        ...unseenRows(context, [
+          for (final b in group.beings)
+            ...unseenBeings.where((e) => e.title == b.$1),
+        ]),
+        for (final b in group.beings
+            .where((b) => !unseenBeings.any((e) => e.title == b.$1)))
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.location_on, color: _gold),
             title: Text(b.$1, style: _text),
-            onTap: unseenBeings.any((e) => e.title == b.$1)
-                ? () => open(b.$1)
-                : null,
           ),
       ],
     );
   }
 }
 
-/// Places all over the world that are said to be haunted.
-class HauntedWorldScreen extends StatelessWidget {
+/// Haunted places, legends and riddles of the whole world on one map.
+class HauntedWorldScreen extends StatefulWidget {
   const HauntedWorldScreen({super.key});
+
+  @override
+  State<HauntedWorldScreen> createState() => _HauntedWorldScreenState();
+}
+
+class _HauntedWorldScreenState extends State<HauntedWorldScreen> {
+  static const _kinds = ['Spukorte', 'Sagen', 'Rätsel'];
+  final _shown = {..._kinds};
 
   void _show(BuildContext context, HauntedPin p) {
     final english = p.article.startsWith('en:');
@@ -240,7 +254,8 @@ class HauntedWorldScreen extends StatelessWidget {
             children: [
               PlainText(title, style: _text.copyWith(fontSize: 20)),
               Text(p.land, style: _quiet),
-              const Text('Soll laut Wikipedia ein Spukort sein.', style: _text),
+              const SizedBox(height: 8),
+              Text(hauntedTexts[p.article] ?? '', style: _text),
               const SizedBox(height: 12),
               WbWikiPicture(
                 article: p.article,
@@ -256,8 +271,21 @@ class HauntedWorldScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => WBSubPage(
         world: WBWorld.vorhang,
-        title: 'Weltkarte der Spukorte',
+        title: 'Weltkarte',
         children: [
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final k in _kinds)
+                FilterChip(
+                  label: Text(k),
+                  selected: _shown.contains(k),
+                  onSelected: (on) =>
+                      setState(() => on ? _shown.add(k) : _shown.remove(k)),
+                ),
+            ],
+          ),
+          const SizedBox(height: 8),
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
             child: SizedBox(
@@ -273,13 +301,34 @@ class HauntedWorldScreen extends StatelessWidget {
                   ...wbSatelliteLayers(context),
                   MarkerLayer(
                     markers: [
-                      for (final p in hauntedPins)
-                        _pin(
-                          LatLng(p.lat, p.lon),
-                          p.article,
-                          () => _show(context, p),
-                          size: 24,
-                        ),
+                      if (_shown.contains('Spukorte'))
+                        for (final p in hauntedPins)
+                          _pin(
+                            LatLng(p.lat, p.lon),
+                            p.article,
+                            () => _show(context, p),
+                            size: 24,
+                          ),
+                      if (_shown.contains('Sagen'))
+                        for (final e in unseenLegends)
+                          _pin(
+                            LatLng(e.lat!, e.lon!),
+                            e.title,
+                            () => _go(context, UnseenEntryScreen(entry: e)),
+                            size: 26,
+                          ),
+                      if (_shown.contains('Rätsel'))
+                        for (final o in raetselOrte)
+                          if (aktenThema(o.id) case final t?)
+                            _pin(
+                              LatLng(o.lat, o.lon),
+                              t.titel,
+                              () => _go(
+                                  context,
+                                  AktenThemaScreen(
+                                      world: WBWorld.vorhang, thema: t)),
+                              size: 34,
+                            ),
                     ],
                   ),
                 ],
@@ -288,8 +337,9 @@ class HauntedWorldScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            '${hauntedPins.length} Orte. Quelle: Wikipedia, '
-            'Stand Dezember 2026.',
+            '${hauntedPins.length} Spukorte, ${unseenLegends.length} Sagen und '
+            '${raetselOrte.length} Rätsel. Große Nadeln gehören zu Rätseln. '
+            'Spukorte nach Wikipedia, Stand Dezember 2026.',
             style: _quiet,
           ),
         ],
@@ -408,7 +458,8 @@ class _EarthTodayScreenState extends State<EarthTodayScreen> {
         ),
         const SizedBox(height: 16),
         const Text(
-          'Ob das Magnetfeld oder der Mond auf Menschen wirkt, ist umstritten. '
+          'Ob das Magnetfeld oder der Mond auf Menschen wirkt, ist noch nicht '
+          'geklärt. '
           'Mit deinem Tagebuch kannst du es bei dir selbst beobachten.',
           style: _text,
         ),

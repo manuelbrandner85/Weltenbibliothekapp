@@ -4,6 +4,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../widgets/wb/wb_material_surface.dart';
 import '../../services/spirit_share.dart';
+import '../../widgets/energie/herkunft_karte.dart';
 import 'spirit_diary_screen.dart';
 import 'spirit_tool_info.dart';
 
@@ -95,6 +96,7 @@ class _SpiritToolHostState extends State<SpiritToolHost> {
                 info.help,
                 style: const TextStyle(color: _ink, fontSize: 16, height: 1.5),
               ),
+              if (werkzeugHerkunft[_title] case final key?) HerkunftKarte(key),
             ],
           ),
         ),
