@@ -14,7 +14,10 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb_empty_text.dart';
 
 class UrsprungTimelineScreen extends StatefulWidget {
-  const UrsprungTimelineScreen({super.key});
+  const UrsprungTimelineScreen({super.key, this.slug});
+
+  /// Entry that opens right away, for example from the search.
+  final String? slug;
 
   @override
   State<UrsprungTimelineScreen> createState() => _UrsprungTimelineScreenState();
@@ -35,6 +38,7 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
   List<UrsprungTimelineEntry> _all = [];
   String? _activeCategory;
   bool _loading = true;
+  late String? _slug = widget.slug;
 
   @override
   void initState() {
@@ -50,6 +54,15 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
       _all = items;
       _loading = false;
     });
+    final slug = _slug;
+    _slug = null;
+    for (final e in items) {
+      if (e.slug != slug) continue;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _openDetail(e);
+      });
+      return;
+    }
   }
 
   List<UrsprungTimelineEntry> get _filtered {

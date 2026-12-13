@@ -128,7 +128,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
           photo: wbToolPhoto('materie_faelle'),
           icon: Icons.article_outlined,
           label: 'Akten',
-          sub: 'Geheime Orte mit Originaldokumenten',
+          sub: 'Geheime Orte, Medizin, Tesla, Deutschland',
           onTap: () => _go(const AktenUebersichtScreen(
               world: WBWorld.materie, title: 'Akten', bereiche: aktenMaterie)),
         ),

@@ -8,6 +8,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/symbole/symbol_lexikon.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../../../widgets/merk_knopf.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/wb/wb_world_home.dart' show kWBMargin;
@@ -58,6 +59,7 @@ class SymbolDetailScreen extends StatelessWidget {
         padding: EdgeInsets.fromLTRB(kWBMargin, 12, kWBMargin,
             32 + MediaQuery.paddingOf(context).bottom),
         children: [
+          ErfolgZaehler(erfolge: const ['symbole_25'], was: s.id),
           SymbolBildVergleich(
             name: s.name,
             bild: SymbolBildFlaeche.gross(s, height: s.ohneBild ? 120 : 260),
@@ -261,11 +263,14 @@ class BildNachweis extends StatelessWidget {
             : () => unawaited(oeffneQuelle(context, seite)),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Text('Bild: $urheber · $lizenz · Wikimedia Commons',
-              style: const TextStyle(
+          child: Text(
+              seite.isEmpty && lizenz.isEmpty
+                  ? 'Bild: $urheber'
+                  : 'Bild: $urheber · $lizenz · Wikimedia Commons',
+              style: TextStyle(
                   color: Colors.white60,
                   fontSize: 14,
-                  decoration: TextDecoration.underline,
+                  decoration: seite.isEmpty ? null : TextDecoration.underline,
                   decorationColor: Colors.white24)),
         ),
       );

@@ -3,6 +3,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../config/wb_design.dart';
 import '../../services/push_notification_manager.dart';
 import '../../services/push_preferences_service.dart';
+import '../../services/raunacht_tagebuch.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 
@@ -64,11 +65,10 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (_) =>
-                    const NotificationCenterScreen(world: 'energie'),
+                builder: (_) => const NotificationCenterScreen(),
               ),
             ),
-            child: const Text('Verlauf'),
+            child: const Text('Nachrichten'),
           ),
         ],
       ),
@@ -99,7 +99,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
                     const SizedBox(height: WbDesign.space20),
                     _buildSection(
                       icon: Icons.chat_bubble_outline,
-                      title: 'Chat & Erwähnungen',
+                      title: 'Chat und Erwähnungen',
                       children: [
                         _buildToggle(
                           icon: '💬',
@@ -133,7 +133,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
                       children: [
                         _buildToggle(
                           icon: '❤️',
-                          title: 'Likes',
+                          title: 'Gefällt mir',
                           subtitle: 'Wenn jemand deinen Beitrag mag',
                           value: _prefs.like,
                           onChanged: (v) =>
@@ -149,8 +149,8 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
                         ),
                         _buildToggle(
                           icon: '👤',
-                          title: 'Neue Follower',
-                          subtitle: 'Wenn dir jemand folgt',
+                          title: 'Jemand folgt dir',
+                          subtitle: 'Wenn jemand deine Beiträge abonniert',
                           value: _prefs.follow,
                           onChanged: (v) =>
                               _toggleAndRefresh(() => _prefs.setFollow(v)),
@@ -158,8 +158,58 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
                       ],
                     ),
                     _buildSection(
+                      icon: Icons.auto_stories_outlined,
+                      title: 'Neu in der Bibliothek',
+                      children: [
+                        _buildToggle(
+                          icon: '📖',
+                          title: 'Neues Buch',
+                          subtitle: 'Wenn ein ganzes Buch dazukommt',
+                          value: _prefs.neues('neu_buch'),
+                          onChanged: (v) => _toggleAndRefresh(
+                              () => _prefs.setNeues('neu_buch', v)),
+                        ),
+                        _buildToggle(
+                          icon: '🗂️',
+                          title: 'Neue Akte',
+                          subtitle: 'Wenn eine Akte dazukommt',
+                          value: _prefs.neues('neu_akte'),
+                          onChanged: (v) => _toggleAndRefresh(
+                              () => _prefs.setNeues('neu_akte', v)),
+                        ),
+                        _buildToggle(
+                          icon: '📍',
+                          title: 'Neuer Ort',
+                          subtitle: 'Wenn ein Ort auf der Karte dazukommt',
+                          value: _prefs.neues('neu_ort'),
+                          onChanged: (v) => _toggleAndRefresh(
+                              () => _prefs.setNeues('neu_ort', v)),
+                        ),
+                        _buildToggle(
+                          icon: '🎬',
+                          title: 'Neues Video',
+                          subtitle: 'Wenn ein Video in die Mediathek kommt',
+                          value: _prefs.neues('neu_video'),
+                          onChanged: (v) => _toggleAndRefresh(
+                              () => _prefs.setNeues('neu_video', v)),
+                        ),
+                        _buildToggle(
+                          icon: '📅',
+                          title: 'Einmal am Tag gesammelt',
+                          subtitle: _prefs.neuesGesammelt
+                              ? 'An: höchstens eine Meldung am Tag für alles '
+                                  'Neue'
+                              : 'Aus: für jede Art von Neuem eine eigene '
+                                  'Meldung',
+                          value: _prefs.neuesGesammelt,
+                          onChanged: (v) => _toggleAndRefresh(
+                              () => _prefs.setNeuesGesammelt(v)),
+                        ),
+                      ],
+                    ),
+                    _buildSection(
                       icon: Icons.article_outlined,
-                      title: 'Inhalte & System',
+                      title: 'Artikel und Hinweise',
                       children: [
                         _buildToggle(
                           icon: '📰',
@@ -263,6 +313,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
             onChanged: (v) => _toggleAndRefresh(() async {
               await _prefs.setMaster(v);
               await _planDailyTarot();
+              await RaunachtErinnerung.plane();
             }),
             activeColor: Colors.white,
             activeTrackColor: Colors.white.withValues(alpha: 0.3),
@@ -384,8 +435,9 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
           const SizedBox(width: WbDesign.space8),
           Expanded(
             child: Text(
-              'Auch ausgeschaltete Benachrichtigungen erscheinen weiterhin in deinem '
-              'Verlauf. Sie werden nur nicht auf dem Handy angezeigt.',
+              'Auch Ausgeschaltetes steht weiterhin in deinen Nachrichten. '
+              'Es wird nur nicht auf dem Handy angezeigt. Nach neuen Büchern, '
+              'Akten, Orten und Videos schaut die App, wenn du sie öffnest.',
               style: TextStyle(
                 color: WbDesign.textSecondary,
                 fontSize: 14,

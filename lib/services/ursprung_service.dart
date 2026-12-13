@@ -24,6 +24,7 @@ class UrsprungService {
     'energy_tools',
     'patterning_manifestation',
     'remote_viewing',
+    'kosmologie_und_astrophysik',
   ];
 
   /// Fetches all Ursprung modules + (best-effort) user progress.

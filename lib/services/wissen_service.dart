@@ -62,7 +62,7 @@ class WissenOrt {
   const WissenOrt({required this.art, this.id, this.code, this.url});
 
   /// vorhang_modul | ursprung_modul | buch | artikel | thema | zeitleiste |
-  /// symbol | web | lokal
+  /// symbol | web | lokal | app (entry of the search register)
   final String art;
   final String? id;
   final String? code;
@@ -94,11 +94,12 @@ class WissenOrt {
   String get artName => switch (art) {
         'vorhang_modul' || 'ursprung_modul' => 'Lektion',
         'buch' => 'Buch',
-        'thema' => 'Vier Linsen',
+        'thema' => 'Vier Blickwinkel',
         'zeitleiste' => 'Zeitleiste',
         'symbol' => 'Symbol',
         'web' => 'Offene Quelle',
         'lokal' => 'Wissen',
+        'app' => 'In der App',
         _ => 'Artikel',
       };
 }

@@ -6,9 +6,14 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/neuigkeiten.dart';
 import '../../widgets/news/news_item_card.dart';
+import '../../widgets/global_search_sheet.dart';
+import '../../widgets/wb/wb_box_decoration.dart' show WBScaffold;
 import '../../widgets/wb/wb_remote_picture.dart';
+import '../energie/jahreslauf/jahreslauf_screen.dart';
 import '../materie/spurensuche_screen.dart';
+import '../shared/notification_center_screen.dart';
 import '../vorhang/manipulation_detector_screen.dart';
+import '../vorhang/vorhang_symbol_decoder_screen.dart';
 
 const _gold = Color(0xFFEBBE3A);
 const newsSeenKey = 'news_seen_id';
@@ -17,6 +22,10 @@ const newsSeenKey = 'news_seen_id';
 Widget? newsTargetScreen(String? target) => switch (target) {
       'spurensuche' => const SpurensucheScreen(),
       'detektor' => const ManipulationDetectorScreen(),
+      'suche' => WBScaffold(body: const GlobalSearchView()),
+      'symbole' => const VorhangSymbolDecoderScreen(),
+      'raunaechte' => const JahreslaufScreen(),
+      'nachrichten' => const NotificationCenterScreen(),
       _ => null,
     };
 

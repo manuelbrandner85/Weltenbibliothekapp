@@ -12,6 +12,7 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../../config/api_config.dart';
+import '../../../../services/privacy_mode_service.dart';
 
 class KbLink {
   final String title;
@@ -291,8 +292,11 @@ KbResult<T> parseKb<T>(
 }
 
 /// Adresse für Quellen, die Browser nicht direkt abrufen dürfen: In der
-/// Web-App läuft der Abruf über unseren Server, sonst direkt.
-Uri kbSourceUri(String url, {bool always = false}) => kIsWeb || always
-    ? Uri.parse(
-        '${ApiConfig.workerUrl}/api/osint/proxy?url=${Uri.encodeQueryComponent(url)}')
+/// Web-App und bei „Über unseren Server recherchieren“ läuft der Abruf über
+/// unseren Server, sonst direkt.
+Uri kbSourceUri(String url, {bool always = false}) => kIsWeb ||
+        always ||
+        PrivacyModeService.instance.enabled
+    ? Uri.parse('${ApiConfig.workerUrl}/api/osint/proxy'
+        '?url=${Uri.encodeQueryComponent(url)}')
     : Uri.parse(url);

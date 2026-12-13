@@ -143,7 +143,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => _VideoPlayerScreen(video: video, primary: _primary),
+        builder: (_) => ArchivVideoScreen(video: video, primary: _primary),
       ),
     );
   }
@@ -484,17 +484,18 @@ class _VideoCard extends StatelessWidget {
 
 // ── Inline YouTube player screen ──────────────────────────────────────────────
 
-class _VideoPlayerScreen extends StatefulWidget {
+class ArchivVideoScreen extends StatefulWidget {
   final ArchiveVideo video;
   final Color primary;
 
-  const _VideoPlayerScreen({required this.video, required this.primary});
+  const ArchivVideoScreen(
+      {super.key, required this.video, required this.primary});
 
   @override
-  State<_VideoPlayerScreen> createState() => _VideoPlayerScreenState();
+  State<ArchivVideoScreen> createState() => _VideoPlayerScreenState();
 }
 
-class _VideoPlayerScreenState extends State<_VideoPlayerScreen> {
+class _VideoPlayerScreenState extends State<ArchivVideoScreen> {
   late YoutubePlayerController _ctrl;
 
   @override

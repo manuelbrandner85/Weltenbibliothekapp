@@ -95,6 +95,17 @@ const symboleZinken = <Symbolzeichen>[
     such: ['hund', 'warnung'],
     wiki: 'Zinken (Geheimzeichen)',
     wikidata: 'Q204731',
+    bild: Symbolbild(
+      'Museumsnacht frankfurt main 2018 049.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Museumsnacht_frankfurt_main_2018_049.jpg/500px-Museumsnacht_frankfurt_main_2018_049.jpg',
+      urheber: 'Klaus Graf',
+      lizenz: 'CC0',
+      zeigt: 'Tafel mit Bettlerzinken, Kriminalmuseum Frankfurt am Main',
+      foto: true,
+      uebersicht: true,
+      gross: true,
+    ),
   ),
   Symbolzeichen(
     id: 'hobo',

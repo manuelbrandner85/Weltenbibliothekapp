@@ -163,6 +163,155 @@ const _svBarb = AktenQuelle(
   'https://de.wikipedia.org/wiki/Barbarastollen_(Freiburg_im_Breisgau)',
 );
 
+const _qBariSmith = AktenQuelle(
+  'Smithsonian Magazine: Bombenangriff und medizinischer Durchbruch, 2020',
+  'https://www.smithsonianmag.com/history/bombing-and-breakthrough-180975505/',
+);
+
+const _qBariAlex = AktenQuelle(
+  'Wikipedia (englisch): Stewart Francis Alexander',
+  'https://en.wikipedia.org/wiki/Stewart_Francis_Alexander',
+);
+
+const _qBariWiki = AktenQuelle(
+  'Wikipedia (englisch): Luftangriff auf Bari',
+  'https://en.wikipedia.org/wiki/Air_raid_on_Bari',
+);
+
+const _qBariChemo = AktenQuelle(
+  'Wikipedia (englisch): Geschichte der Chemotherapie',
+  'https://en.wikipedia.org/wiki/History_of_cancer_chemotherapy',
+);
+
+const _qBariAcs = AktenQuelle(
+  'Amerikanische Krebsgesellschaft: Geschichte der Chemotherapie',
+  'https://www.cancer.org/cancer/understanding-cancer/history-of-cancer/cance'
+  'r-treatment-chemo.html',
+);
+
+const _qBariHarvey = AktenQuelle(
+  'Wikipedia (englisch): SS John Harvey',
+  'https://en.wikipedia.org/wiki/SS_John_Harvey',
+);
+
+const _qBariFdr = AktenQuelle(
+  'Präsident Roosevelt: Warnung vor dem Einsatz von Giftgas, 8. Juni 1943',
+  'https://www.presidency.ucsb.edu/documents/statement-warning-the-axis-again'
+  'st-using-poison-gas',
+);
+
+const _qFsFoo = AktenQuelle(
+  'Wikipedia (englisch): Foo-Fighter',
+  'https://en.wikipedia.org/wiki/Foo_fighter',
+);
+
+const _qFsSpiegel = AktenQuelle(
+  'DER SPIEGEL 13/1950: „Sie fliegen aber doch“',
+  'https://www.spiegel.de/spiegel/print/d-44447768.html',
+);
+
+const _qFsBellu = AktenQuelle(
+  'Wikipedia (englisch): Giuseppe Belluzzo',
+  'https://en.wikipedia.org/wiki/Giuseppe_Belluzzo',
+);
+
+const _qFsCia = AktenQuelle(
+  'CIA: Bericht 00-W-27452 vom August 1953, Kopie im Internet Archive',
+  'https://archive.org/download/CIAUFO/ENGINEER%20CLAIMS%20%27SAUCER%27%20PLA'
+  'NS%20ARE%20IN%20SOVIET%20HANDS%3B%20SIGHTINGS%20IN%20AFRICA%2C%20IRAN_text'
+  '.pdf',
+);
+
+const _qFsHaines = AktenQuelle(
+  'Gerald Haines: Die Rolle der CIA bei der Untersuchung von Ufos',
+  'https://sgp.fas.org/library/ciaufo.html',
+);
+
+const _qFsSack = AktenQuelle(
+  'Wikipedia (englisch): Sack AS-6',
+  'https://en.wikipedia.org/wiki/Sack_AS-6',
+);
+
+const _qFsAvro = AktenQuelle(
+  'Wikipedia (englisch): Avro Canada VZ-9 Avrocar',
+  'https://en.wikipedia.org/wiki/Avro_Canada_VZ-9_Avrocar',
+);
+
+const _qFsWiki = AktenQuelle(
+  'Wikipedia: Reichsflugscheibe',
+  'https://de.wikipedia.org/wiki/Reichsflugscheibe',
+);
+
+const _qFsWikiEn = AktenQuelle(
+  'Wikipedia (englisch): Erzählungen über deutsche Flugscheiben',
+  'https://en.wikipedia.org/wiki/Nazi_UFOs',
+);
+
+const _bGeheimeOrte18 = AktenBild(
+  datei: 'akten/geheime_orte_18.webp',
+  breite: 1280,
+  hoehe: 618,
+  text:
+      'Brennende Schiffe im Hafen von Bari nach dem Angriff vom 2. Dezember '
+      '1943.',
+  herkunft: 'Urheber unbekannt, gemeinfrei, Wikimedia Commons',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Atak_lotniczy_na_flot%C4%99_w_'
+      'Bari_(2-2442).jpg',
+);
+
+const _bGeheimeOrte20 = AktenBild(
+  datei: 'akten/geheime_orte_20.webp',
+  breite: 1058,
+  hoehe: 1400,
+  text:
+      'Amerikanisches Lehrplakat zur Erkennung von Senfgas. Es nennt den '
+      'Geruch nach Knoblauch, Meerrettich und Senf.',
+  herkunft:
+      'National Museum of Health and Medicine, CC BY 2.0, Wikimedia Commons',
+  url:
+      'https://commons.wikimedia.org/wiki/File:%22Mustard_gas_smells_like_gar'
+      'lic...%22_(OHA_365),_National_Museum_of_Health_and_Medicine_(540477240'
+      '7).jpg',
+);
+
+const _bGeheimeOrte19 = AktenBild(
+  datei: 'akten/geheime_orte_19.webp',
+  breite: 1280,
+  hoehe: 915,
+  text:
+      'Rauch über dem Hafen von Bari. Das Foto stammt aus einem polnischen '
+      'Archiv.',
+  herkunft: 'Urheber unbekannt, gemeinfrei, Wikimedia Commons',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Atak_lotniczy_na_flot%C4%99_w_'
+      'Bari_(2-2443).jpg',
+);
+
+const _bGeheimeOrte22 = AktenBild(
+  datei: 'akten/geheime_orte_22.webp',
+  breite: 1280,
+  hoehe: 882,
+  text:
+      'Das Avrocar, ein Versuchsgerät aus Kanada für die amerikanischen '
+      'Streitkräfte. Foto von einer Tafel im Museum der US-Luftwaffe.',
+  herkunft: 'James St. John, CC BY 2.0, Wikimedia Commons',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Avro_Canada_VZ-9AV_Avrocar_2_('
+      '53993437252).jpg',
+);
+
+const _bGeheimeOrte23 = AktenBild(
+  datei: 'akten/geheime_orte_23.webp',
+  breite: 739,
+  hoehe: 409,
+  text:
+      'Die Sack AS-6, ein Flugzeug mit runder Tragfläche, entworfen von dem '
+      'Landwirt Arthur Sack.',
+  herkunft: 'SDASM Archives, gemeinfrei, Wikimedia Commons',
+  url: 'https://commons.wikimedia.org/wiki/File:Sack_AS_6_000168.jpg',
+);
+
 /// Hidden places: tunnels, bunkers and what the files say about them.
 const geheimeOrteBereich = AktenBereich(
   id: 'geheime_orte',
@@ -1091,6 +1240,249 @@ const geheimeOrteBereich = AktenBereich(
         _svCrop,
         _svBarb,
       ],
+    ),
+    AktenThema(
+      id: 'geheime_orte_bari',
+      titel: 'Bari 1943: Das Senfgas der John Harvey',
+      zeit: '1943 bis 1988',
+      kurz:
+          'Ein Frachter mit geheimer Ladung, ein Arzt mit einem Verdacht und '
+          'ein Bericht, der sofort verschwand.',
+      titelbild: _bGeheimeOrte18,
+      erzaehlt:
+          'Im Dezember 1943 lag im Hafen von Bari ein amerikanischer '
+          'Frachter, dessen Ladung niemand kennen sollte. Nach einem '
+          'deutschen Luftangriff starben Matrosen an rätselhaften '
+          'Verletzungen. Erzählt wird, die Verantwortlichen hätten '
+          'geschwiegen, obwohl Menschen mit diesem Wissen zu retten gewesen '
+          'wären. Manche sehen darin ein Zeichen, dass die Alliierten einen '
+          'Gaskrieg vorbereiteten. Ein Video spricht von 540 Tonnen '
+          'Kampfstoff an Bord. Oft heißt es auch, aus der Katastrophe sei die '
+          'Chemotherapie entstanden.',
+      unterlagen:
+          'Die John Harvey hatte 2.000 Senfgasbomben geladen, zusammen rund '
+          '54 bis 64 Tonnen. Präsident Roosevelt hatte am 8. Juni 1943 '
+          'erklärt, die USA würden Gas nie zuerst einsetzen, einen Angriff '
+          'damit aber voll vergelten. Die Ladung war für diesen Fall bestimmt '
+          'und streng geheim. Am Abend des 2. Dezember griffen 105 deutsche '
+          'Flugzeuge an, 28 Handelsschiffe gingen verloren. Die Eingeweihten '
+          'auf der John Harvey starben bei der Explosion, und die '
+          'Krankenhäuser wussten nicht, womit sie es zu tun hatten. Bis Ende '
+          'des Monats waren 628 Menschen mit Senfgasverletzungen behandelt '
+          'worden, 83 starben. Wie viele Einwohner der Stadt betroffen waren, '
+          'hat niemand gezählt.',
+      stationen: [
+        AktenStation(
+          '8. Juni 1943',
+          'Roosevelt warnt öffentlich vor dem Einsatz von Giftgas.',
+        ),
+        AktenStation(
+          '26. November 1943',
+          'Die John Harvey verlässt Augusta auf Sizilien mit Ziel Bari.',
+        ),
+        AktenStation(
+          '2. Dezember 1943',
+          'Der Angriff beginnt um 19.25 Uhr.',
+        ),
+        AktenStation(
+          '7. Dezember 1943',
+          'Der Arzt Stewart Alexander trifft in Bari ein.',
+        ),
+        AktenStation(
+          '27. Dezember 1943',
+          'Er gibt seinen vorläufigen Bericht ab, der sofort unter Verschluss '
+          'kommt.',
+        ),
+        AktenStation(
+          'Februar 1944',
+          'Die amerikanischen Stabschefs räumen den Vorfall knapp ein.',
+        ),
+        AktenStation(
+          '1959',
+          'Die Unterlagen werden freigegeben.',
+        ),
+        AktenStation(
+          '1988',
+          'Das amerikanische Militär ehrt Alexander für seine Arbeit.',
+        ),
+      ],
+      abschnitte: [
+        AktenAbschnitt(
+          'Die Suche nach der Ursache',
+          'Alexander war 29 Jahre alt und Fachmann für Kampfstoffe. In den '
+          'Krankenhäusern fiel ihm ein Geruch nach Knoblauch auf. Die '
+          'Hafenbehörden bestritten, dass Senfgas im Spiel war. Er stellte '
+          'zusammen, wo jeder Verletzte beim Angriff gewesen war, und die '
+          'Spur führte zur John Harvey. Dann holte ein Taucher ein Stück '
+          'einer Bombenhülle vom Grund, es gehörte zu einer amerikanischen '
+          'M47A2.',
+          quellen: [_qBariSmith, _qBariWiki, _qBariAlex],
+          bilder: [_bGeheimeOrte20],
+        ),
+        AktenAbschnitt(
+          'Wer schwieg',
+          'General Eisenhower nahm Alexanders Bericht an. Churchill glaubte '
+          'nicht an Senfgas und ließ ausrichten, der Arzt solle seine '
+          'Patienten noch einmal untersuchen. In den britischen Krankenakten '
+          'stand danach nur „durch Feindeinwirkung“. Beide wollten '
+          'verhindern, dass Hitler den Vorfall als Vorwand für einen Gaskrieg '
+          'nutzt. Auf deutscher Seite wusste man durch einen eigenen Taucher '
+          'früh Bescheid. Britische Betroffene bekamen erst 1986 eine '
+          'Nachzahlung ihrer Renten, als die Regierung in London die '
+          'Vergiftung anerkannte.',
+          quellen: [_qBariSmith, _qBariWiki],
+          bilder: [_bGeheimeOrte19],
+        ),
+        AktenAbschnitt(
+          'Der Weg zur Krebsmedizin',
+          'Alexander bemerkte, dass bei den Vergifteten die weißen '
+          'Blutkörperchen fast verschwanden. An der Universität Yale hatten '
+          'Louis Goodman und Alfred Gilman schon 1942 mit dem verwandten '
+          'Stickstofflost gearbeitet und einen Kranken mit Lymphdrüsenkrebs '
+          'behandelt. Auch das war geheim und erschien erst 1946. Bari war '
+          'also nicht der Anfang, der Bericht bestärkte die Forscher aber. '
+          'Cornelius Rhoads, damals Leiter der medizinischen Abteilung für '
+          'Kampfstoffe, nannte ihn einen Meilenstein. 1945 wurde mit ihm an '
+          'der Spitze das Sloan-Kettering-Institut angekündigt. 1949 wurde '
+          'Stickstofflost in den USA als Krebsmittel zugelassen.',
+          quellen: [_qBariChemo, _qBariAcs, _qBariSmith],
+        ),
+      ],
+      frage:
+          'Wann darf ein Staat schweigen, wenn Ärzte für ihre Arbeit die '
+          'Wahrheit brauchen?',
+      quellen: [_qBariSmith, _qBariWiki, _qBariHarvey, _qBariFdr],
+    ),
+    AktenThema(
+      id: 'geheime_orte_flugscheiben',
+      titel: 'Foo-Fighter und Flugscheiben',
+      zeit: '1944 bis 1961',
+      kurz:
+          'Leuchtende Kugeln am Nachthimmel, Ingenieure mit Bauplänen im Kopf '
+          'und ein Papier der CIA.',
+      titelbild: _bGeheimeOrte22,
+      erzaehlt:
+          'Piloten der Alliierten meldeten Ende 1944 Lichter, die ihren '
+          'Flugzeugen folgten. Nach dem Krieg hieß es, dahinter hätten '
+          'geheime deutsche Geräte gesteckt, etwa ein „Feuerball“ aus Wiener '
+          'Neustadt. Als Erbauer von Flugscheiben werden Schriever, '
+          'Habermohl, Miethe und Belluzzo genannt. Spätere Bücher und Videos '
+          'sprechen von Maschinen mit den Namen Haunebu und Vril. Manche '
+          'lassen sie in die Antarktis oder ins All entkommen. Als '
+          'Bestätigung wird oft ein Papier der CIA von 1953 gezeigt.',
+      unterlagen:
+          'Die Lichter wurden wirklich gemeldet, vor allem von der 415. '
+          'Nachtjagdstaffel der USA ab November 1944. Das alliierte '
+          'Hauptquartier gab am 13. Dezember 1944 eine Mitteilung dazu '
+          'heraus, am Tag darauf stand sie in der New York Times. Die '
+          'Amerikaner befragten 1945 dreizehn deutsche Fachleute, keiner '
+          'kannte ein solches Gerät. Das britische Luftfahrtministerium '
+          'schrieb im März 1945, die Sache bleibe rätselhaft. Die Berichte '
+          'über Flugscheiben beginnen dagegen erst im März 1950 in '
+          'italienischen und deutschen Zeitungen. Schriever sprach damals von '
+          'Plänen, an denen er bis April 1945 gearbeitet habe, und nicht von '
+          'einem fertigen Gerät. Baupläne, Fotos oder Bauteile aus der '
+          'Kriegszeit nennen die gelesenen Quellen nicht.',
+      stationen: [
+        AktenStation(
+          '27. November 1944',
+          'Nach einem Nachtflug bekommt die Erscheinung in der 415. Staffel '
+          'ihren Namen.',
+        ),
+        AktenStation(
+          '13. Dezember 1944',
+          'Das alliierte Hauptquartier spricht von einer neuen deutschen '
+          'Waffe.',
+        ),
+        AktenStation(
+          '15. Januar 1945',
+          'Das Magazin Time berichtet über die Foo-Fighter.',
+        ),
+        AktenStation(
+          'März 1950',
+          'Belluzzo und Schriever äußern sich in der Presse.',
+        ),
+        AktenStation(
+          '14. bis 17. Januar 1953',
+          'Die CIA lässt Ufo-Meldungen von Fachleuten prüfen.',
+        ),
+        AktenStation(
+          '13. Mai 1953',
+          'Eine Zeitung in Athen druckt die Aussagen des Ingenieurs Georg '
+          'Klein.',
+        ),
+        AktenStation(
+          'Dezember 1961',
+          'Das amerikanische Avrocar wird eingestellt.',
+        ),
+      ],
+      abschnitte: [
+        AktenAbschnitt(
+          'Die Meldungen der Piloten',
+          'Der Name stammt aus einem Comic mit der Figur Smokey Stover und '
+          'kam durch Donald Meiers in die Staffel. Ein Offizier stellte 14 '
+          'Vorfälle für das Hauptquartier zusammen. Beschrieben wurden rote, '
+          'orange und weiße Lichter, die mitflogen und plötzlich '
+          'verschwanden. Auch deutsche und japanische Piloten sollen '
+          'Ähnliches gesehen haben. Als mögliche Erklärungen gelten '
+          'Elmsfeuer, Spiegelungen an Eiskristallen und Sinnestäuschungen bei '
+          'Nacht. Geklärt sind nicht alle Fälle.',
+          quellen: [_qFsFoo],
+        ),
+        AktenAbschnitt(
+          'Belluzzo und Schriever in der Presse von 1950',
+          'Giuseppe Belluzzo war Turbinenfachmann und in den 1920er-Jahren '
+          'italienischer Minister. Er sagte, schon 1942 seien Flugscheiben '
+          'erprobt worden, die Pläne seien verloren. Kurz darauf sprach DER '
+          'SPIEGEL mit Rudolf Schriever, der in Bremerhaven als Fahrer für '
+          'die US-Armee arbeitete. Seine Scheibe sollte 14,40 Meter messen '
+          'und nach seiner Rechnung 4.200 Kilometer in der Stunde erreichen. '
+          'Seine Unterlagen seien ihm 1948 bei einem Einbruch gestohlen '
+          'worden. Die Polizei stellte die Suche ein.',
+          quellen: [_qFsSpiegel, _qFsBellu],
+        ),
+        AktenAbschnitt(
+          'Was im Papier der CIA steht',
+          'Der Bericht 00-W-27452 gibt einen Artikel der Athener Zeitung I '
+          'Vradyni vom 13. Mai 1953 wieder. Darin erzählt Georg Klein von '
+          'deutschen Scheiben und davon, dass Pläne in sowjetische Hände '
+          'gelangt seien. Auf dem Blatt steht der Vermerk, dass es sich um '
+          'nicht ausgewertete Informationen handelt. Die CIA sammelte damals '
+          'weltweit Presseberichte. Der Historiker Gerald Haines schreibt, '
+          'dass sie auch die Frage beschäftigte, ob die Sowjetunion mit '
+          'deutschen Ingenieuren an Scheiben baue.',
+          quellen: [_qFsCia, _qFsHaines],
+        ),
+        AktenAbschnitt(
+          'Runde Flugzeuge, die es gab',
+          'Der Landwirt Arthur Sack entwarf die AS-6 mit kreisrunder '
+          'Tragfläche. Sie kam 1944 auf dem Flugplatz Brandis nur zu kurzen '
+          'Hüpfern über die Bahn. In Kanada entwickelte die Firma Avro das '
+          'Avrocar für die amerikanischen Streitkräfte. Es maß 5,5 Meter, '
+          'schwebte knapp über dem Boden und wurde darüber instabil. Ende '
+          '1961 endete das Projekt.',
+          quellen: [_qFsSack, _qFsAvro],
+          bilder: [_bGeheimeOrte23, _bGeheimeOrte22],
+        ),
+        AktenAbschnitt(
+          'Woher Haunebu und Vril kommen',
+          'Die Zeichnungen mit diesen Namen tauchten Anfang der 1990er-Jahre '
+          'in einer Broschüre von Norbert Jürgen-Ratthofer und Ralf Ettl auf. '
+          'Ihre Form ähnelt den Ufo-Fotos, die George Adamski in den '
+          '1950er-Jahren verbreitete. Die Geschichte vom Versteck in der '
+          'Antarktis verbreitete unter anderen der Holocaustleugner Ernst '
+          'Zündel. Solche Texte dienen in der rechtsextremen Szene dazu, die '
+          'Diktatur zu verklären. 2018 nahm der Hersteller Revell einen '
+          'Bausatz nach Kritik vom Markt und entschuldigte sich. Die Themen '
+          'Neuschwabenland und Jonastal stehen in diesem Bereich, Viktor '
+          'Schauberger findest du bei Tesla.',
+          quellen: [_qFsWiki, _qFsWikiEn],
+        ),
+      ],
+      frage:
+          'Was würdest du einen Piloten von damals fragen, der so ein Licht '
+          'neben seiner Tragfläche sah?',
+      quellen: [_qFsFoo, _qFsSpiegel, _qFsCia, _qFsHaines, _qFsWiki],
     ),
   ],
 );

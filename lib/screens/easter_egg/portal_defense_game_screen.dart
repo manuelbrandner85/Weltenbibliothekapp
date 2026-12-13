@@ -17,6 +17,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
+import '../../widgets/wb/wb_pictures.dart';
+import '../../widgets/wb/wb_craft.dart';
+import '../../widgets/merk_knopf.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  Konstanten
@@ -372,6 +375,9 @@ class _PortalDefenseGameScreenState extends State<PortalDefenseGameScreen>
     HapticFeedback.heavyImpact();
     setState(() {
       _phase = _PhaseKind.gameOver;
+      if (_score >= 100) {
+        unawaited(zaehleErfolg(const ['mini_game_champion'], 'spiel'));
+      }
     });
     _overlayCtrl
       ..reset()
@@ -1734,25 +1740,27 @@ class _GamePainter extends CustomPainter {
       ).createShader(Rect.fromCircle(center: portalCenter, radius: glowRadius));
     canvas.drawCircle(portalCenter, glowRadius, glowPaint);
 
-    // Concentric rings.
+    // Galaxy turning inside three brass rings, the sun in the middle.
+    final galaxy = WBPictures.get('assets/images/icons3d/galaxy.webp');
+    if (galaxy != null) {
+      canvas
+        ..save()
+        ..translate(portalCenter.dx, portalCenter.dy)
+        ..rotate(portalPulse * math.pi * 2);
+      craftPicture(canvas, galaxy,
+          Rect.fromCircle(center: Offset.zero, radius: _kPortalRadius * 1.15));
+      canvas.restore();
+    }
+    WBCraftParts.load();
     for (int i = 0; i < 3; i++) {
       final r =
           _kPortalRadius - i * 9 + math.sin(portalPulse * math.pi * 2 + i) * 2;
-      final p = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.6
-        ..color = _kPortalGold.withValues(alpha: 0.7 - i * 0.18);
-      canvas.drawCircle(portalCenter, r, p);
+      craftRod(
+          canvas,
+          Path()..addOval(Rect.fromCircle(center: portalCenter, radius: r)),
+          4.0 - i);
     }
-
-    // Inner core.
-    final corePaint = Paint()
-      ..shader = RadialGradient(
-        colors: [Colors.white, _kPortalGold, _kPortalAmber],
-        stops: const [0.0, 0.5, 1.0],
-      ).createShader(
-          Rect.fromCircle(center: portalCenter, radius: _kPortalRadius * 0.5));
-    canvas.drawCircle(portalCenter, _kPortalRadius * 0.45, corePaint);
+    craftPlanet(canvas, 'sun', portalCenter, _kPortalRadius * 0.45);
   }
 
   Color _orbColor(_GameOrb orb) {
@@ -1781,30 +1789,19 @@ class _GamePainter extends CustomPainter {
       ).createShader(Rect.fromCircle(center: orb.position, radius: r * 2.4));
     canvas.drawCircle(orb.position, r * 2.4, glow);
 
-    // Body
-    final body = Paint()
-      ..shader = RadialGradient(
-        colors: orb.type == _OrbType.shadow
-            ? [_kShadowPurple, _kShadowDeep]
-            : [Colors.white, color],
-        stops: const [0.0, 1.0],
-      ).createShader(Rect.fromCircle(center: orb.position, radius: r));
-    canvas.drawCircle(orb.position, r, body);
-
-    // Ring
-    final ring = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.4
-      ..color = color.withValues(alpha: 0.9);
-    canvas.drawCircle(orb.position, r, ring);
-
-    // Highlight dot
-    final hp = Paint()..color = Colors.white.withValues(alpha: 0.55);
-    canvas.drawCircle(
-      orb.position.translate(-r * 0.3, -r * 0.35),
-      r * 0.18,
-      hp,
-    );
+    // Body: a glass sphere.
+    final stone = switch (orb.type) {
+      _OrbType.shadow => 'gem_black',
+      _OrbType.golden => 'gem_yellow',
+      _OrbType.heal => 'gem_green',
+    };
+    final box = Rect.fromCircle(center: orb.position, radius: r);
+    final photo = WBPictures.get('assets/images/icons3d/$stone.webp');
+    if (photo == null) {
+      craftBall(canvas, box, color);
+    } else {
+      craftPicture(canvas, photo, box);
+    }
   }
 
   @override

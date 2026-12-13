@@ -23,7 +23,7 @@ class HiddenFacts {
     {
       'title': '🚀 Operation Paperclip (1945)',
       'fact':
-          'Nach dem 2. Weltkrieg rekrutierte die USA über 1.600 deutsche Wissenschaftler (inkl. Ex-Nazis) für ihr Raketenprogramm. Wernher von Braun wurde NASA-Direktor.',
+          'Nach dem 2. Weltkrieg holte das US-Militär rund 1.600 deutsche Fachleute ins Land, darunter frühere NSDAP-Mitglieder. Wernher von Braun leitete später das Marshall-Raumfahrtzentrum der NASA.',
       'category': 'Geschichte',
     },
     {

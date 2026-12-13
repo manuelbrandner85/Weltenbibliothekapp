@@ -33,9 +33,9 @@ extension ChallengeCategoryExtension on ChallengeCategory {
       case ChallengeCategory.read:
         return 'Lesen';
       case ChallengeCategory.community:
-        return 'Community';
+        return 'Gemeinschaft';
       case ChallengeCategory.streak:
-        return 'Streak';
+        return 'Dranbleiben';
     }
   }
 
@@ -215,8 +215,8 @@ class DailyChallengesService {
       DailyChallenge(
         id: 'streak_${DateTime.now().millisecondsSinceEpoch}',
         category: ChallengeCategory.streak,
-        title: 'Streak halten',
-        description: 'Behalte deine tägliche Streak bei',
+        title: 'Jeden Tag da',
+        description: 'Schau heute vorbei, dann zählen deine Tage weiter',
         targetValue: 1,
         bonusXp: 30,
         date: DateTime.now(),

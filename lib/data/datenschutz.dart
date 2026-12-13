@@ -1,0 +1,54 @@
+// What the app stores and where, written down from the code.
+//
+// Change this text together with the code it describes:
+// profile_sync_service, points_service, activity_log_service,
+// error_reporting_service, analytics_service, push_notification_manager,
+// merkliste, workers/src/cron/scheduled.js (chat) and workers/src/lib/ai.js.
+
+/// Headline and text of each paragraph.
+const datenschutzAbsaetze = <(String, String)>[
+  (
+    'Dein Profil',
+    'Dein Profil liegt auf deinem Gerät und auf dem Server der '
+        'Weltenbibliothek. Auf dem Server stehen dein Benutzername, dein '
+        'Anzeigename, dein Bild und dein Text über dich. Wenn du für die '
+        'Berechnungen in Energie deinen vollen Namen, dein Geburtsdatum, '
+        'deine Geburtszeit und deinen Geburtsort einträgst, werden diese '
+        'Angaben dort auch gespeichert, ebenso dein Geschlecht, falls es im '
+        'Profil steht.',
+  ),
+  (
+    'Was andere sehen',
+    'Benutzername und Bild sehen andere bei deinen Nachrichten, Beiträgen '
+        'und im Livestream. Nachrichten im Chat werden alle sechs Stunden '
+        'vom Server gelöscht. Beiträge und Kommentare bleiben stehen, bis '
+        'sie gelöscht werden.',
+  ),
+  (
+    'Punkte und Nachrichten',
+    'Der Server merkt sich deine Punkte und Erfolge, welche Artikel du '
+        'gelesen hast, wann du zuletzt da warst und eine Kennung deines '
+        'Geräts, damit Benachrichtigungen ankommen.',
+  ),
+  (
+    'Fragen und Suche',
+    'Wenn du die Bibliothek oder einen Mentor etwas fragst, gehen deine '
+        'Worte an unseren Server und von dort an einen Dienst für künstliche '
+        'Intelligenz. Werkzeuge wie Wetter, Karten oder Recherche fragen '
+        'fremde Quellen im Internet ab. Diese Quellen sehen dann die Anfrage '
+        'und meist auch die Internetadresse deines Geräts.',
+  ),
+  (
+    'Technische Meldungen',
+    'Beim Start schickt die App eine kurze Meldung ohne deinen Namen. '
+        'Wenn ein Fehler passiert, schickt sie einen Fehlerbericht, damit '
+        'wir ihn beheben können.',
+  ),
+  (
+    'Nur auf deinem Gerät',
+    'Deine gemerkten Bücher, Lehren, Akten und Symbole, deine geschafften '
+        'Lektionen, deine letzten Suchen und die Wahl deiner Figur im '
+        'Livestream bleiben auf diesem Gerät. Wenn du die App löschst, sind '
+        'sie weg.',
+  ),
+];

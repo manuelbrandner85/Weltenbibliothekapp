@@ -13,6 +13,7 @@ import '../../services/wikimedia_service.dart';
 import '../../widgets/live_pins_layer.dart'; // 📍 B9: Live-Pins-Marker
 import '../../widgets/youtube_player_inline.dart';
 import '../../widgets/wb_cached_image.dart';
+import '../../widgets/wb/wb_picture_credit.dart';
 import '../../widgets/wb_empty_text.dart';
 import '../../widgets/wb_segmented_tabs.dart'; // 🧭 Unified Tab-Bar
 import '../../data/energie_extra_locations.dart'; // 📍 +25 Marker (Phase 2)
@@ -1118,11 +1119,8 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
   }
 
   Widget _buildImagesTab(EnergieLocationDetail location) {
-    // genspark.ai URLs sind temporäre KI-Bild-Links die nicht öffentlich zugänglich sind → filtern
-    final allImages = [
-      ...location.imageUrls.where((url) => !url.contains('genspark.ai')),
-      ..._wikiImages,
-    ];
+    final allImages = [...location.imageUrls, ..._wikiImages];
+
 
     if (_wikiLoading && allImages.isEmpty) {
       return const Center(
@@ -1284,6 +1282,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
             );
           }),
         ),
+        WbPictureCredit(allImages[_imagePage.clamp(0, allImages.length - 1)]),
         const SizedBox(height: 16),
       ],
     );
@@ -2161,10 +2160,9 @@ Stonehenge liegt auf einem kraftvollen Ley-Line-Knotenpunkt - Energielinien, die
       'Akustische Resonanz'
     ],
     energyLevel: 10,
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/1200px-Stonehenge2007_07_30.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Stonehenge_Closeup.jpg/1200px-Stonehenge_Closeup.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Stonehenge_Panorama.jpg/1200px-Stonehenge_Panorama.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Stonehenge_from_the_air_-_Philip_Henry_Sharpe_%28Royal_Engineers%29_-_1906.jpg/960px-Stonehenge_from_the_air_-_Philip_Henry_Sharpe_%28Royal_Engineers%29_-_1906.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/960px-Stonehenge2007_07_30.jpg',
     ],
     videoUrls: ['Dah5JKW9Y3M'], // Stonehenge Documentary
     sources: [
@@ -2212,10 +2210,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
       'Ancient Aliens'
     ],
     energyLevel: 10,
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/1200px-All_Gizah_Pyramids.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Kheops-Pyramid.jpg/1200px-Kheops-Pyramid.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Great_Sphinx_of_Giza_-_20080716a.jpg/1200px-Great_Sphinx_of_Giza_-_20080716a.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/960px-All_Gizah_Pyramids.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg/960px-Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg',
     ],
     videoUrls: ['RH4xvM9748I'], // Pyramid Documentary
     sources: [
@@ -2238,8 +2235,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     category: EnergieCategory.chakraPoints,
     keywords: ['Kailash', 'Tibet', 'Heiliger Berg', 'Chakra', 'Shiva'],
     energyLevel: 10,
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Kailash_south.JPG/1200px-Kailash_south.JPG',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Kailash_north.JPG/960px-Kailash_north.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Yaks-Kailash-Manasarovar.jpg/960px-Yaks-Kailash-Manasarovar.jpg',
     ],
     videoUrls: ['TwcCZ3vZ_yc'],
     sources: [
@@ -2261,9 +2259,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     category: EnergieCategory.chakraPoints,
     keywords: ['Machu Picchu', 'Inka', 'Peru', 'Herz-Chakra', 'Anden'],
     energyLevel: 9,
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Machu_Picchu%2C_Peru.jpg/1200px-Machu_Picchu%2C_Peru.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Before_Machu_Picchu.jpg/1200px-Before_Machu_Picchu.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Machu_Picchu%2C_2023_%28012%29.jpg/960px-Machu_Picchu%2C_2023_%28012%29.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Machupicchu_intihuatana.JPG/960px-Machupicchu_intihuatana.JPG',
     ],
     videoUrls: ['cE14Nc81uGI'],
     sources: [
@@ -2286,9 +2284,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     category: EnergieCategory.vortexPoints,
     keywords: ['Sedona', 'Vortex', 'Arizona', 'Heilung', 'Rote Felsen'],
     energyLevel: 9,
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Cathedral_Rock_Sedona_Arizona.jpg/1200px-Cathedral_Rock_Sedona_Arizona.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Bell_Rock%2C_Sedona.jpg/1200px-Bell_Rock%2C_Sedona.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Cathedral_Rock_-_Sedona_AZ-1.jpg/960px-Cathedral_Rock_-_Sedona_AZ-1.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Bell_rock_sedona_arizona.jpg/960px-Bell_rock_sedona_arizona.jpg',
     ],
     videoUrls: ['hXczN-NNi3E'],
     sources: [
@@ -2309,8 +2307,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     position: const LatLng(-25.3444, 131.0369),
     category: EnergieCategory.kraftorte,
     keywords: ['Uluru', 'Ayers Rock', 'Aborigines', 'Traumzeit', 'Australien'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Uluru_Australia.jpg/1200px-Uluru_Australia.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/ULURU.jpg/960px-ULURU.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/UluruBaseTrees.JPG/960px-UluruBaseTrees.JPG',
     ],
     videoUrls: ['sLb8tWBf5GM'],
     energyLevel: 9,
@@ -2331,8 +2330,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
       'Bodhi-Baum',
       'Meditation'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Mahabodhi_Temple_Bodhgaya.jpg/1200px-Mahabodhi_Temple_Bodhgaya.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Mahabodhitemple.jpg/960px-Mahabodhitemple.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bodhi_Tree_Distant_View_-_panoramio.jpg/960px-Bodhi_Tree_Distant_View_-_panoramio.jpg',
     ],
     videoUrls: ['ZhZ7cDiPmE8'],
     energyLevel: 10,
@@ -2352,8 +2352,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
       'Ley-Lines',
       'Chalice Well'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Glastonbury_Tor_and_Hill.jpg/1200px-Glastonbury_Tor_and_Hill.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Glastonbury_Abbey_church_view_from_east.jpg/960px-Glastonbury_Abbey_church_view_from_east.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Chalice_Well_%283093313875%29.jpg/960px-Chalice_Well_%283093313875%29.jpg',
     ],
     videoUrls: ['j8rqzHjNl8c'],
     energyLevel: 9,
@@ -2368,8 +2369,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     position: const LatLng(13.4125, 103.8670),
     category: EnergieCategory.sacredSites,
     keywords: ['Angkor Wat', 'Kambodscha', 'Khmer', 'Tempel', 'UNESCO'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Bayon_face.jpg/1200px-Bayon_face.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Angkor_Wat.jpg/960px-Angkor_Wat.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Angkor1866.jpg/960px-Angkor1866.jpg',
     ],
     videoUrls: ['uqhhZJM0wI0'],
     energyLevel: 9,
@@ -2383,8 +2385,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     position: const LatLng(41.4092, -122.1949),
     category: EnergieCategory.sacredSites,
     keywords: ['Mount Shasta', 'Lemurien', 'Telos', 'UFO', 'Vortex'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Mount_Shasta_from_the_south.jpg/1200px-Mount_Shasta_from_the_south.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/MtShasta_aerial.JPG/960px-MtShasta_aerial.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Mt._Shasta_-_Mt._Shastina%2C_CA_9-13_%2822389574240%29.jpg/960px-Mt._Shasta_-_Mt._Shastina%2C_CA_9-13_%2822389574240%29.jpg',
     ],
     videoUrls: ['X5KbZlYWhH4'],
     energyLevel: 9,
@@ -2399,8 +2402,8 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     position: const LatLng(27.8518, -105.4971),
     category: EnergieCategory.crystalCaves,
     keywords: ['Naica', 'Kristallhöhle', 'Selenit', 'Mexiko', 'Mineralien'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Naica_crystals2.jpg/1200px-Naica_crystals2.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Cristales_cueva_de_Naica.JPG/960px-Cristales_cueva_de_Naica.JPG',
     ],
     videoUrls: ['R5d8mCaFvFE'],
     energyLevel: 10,
@@ -2421,8 +2424,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
       'Türkei',
       'Megalith'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/G%C3%B6bekli_Tepe%2C_Urfa.jpg/1200px-G%C3%B6bekli_Tepe%2C_Urfa.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/G%C3%B6bekli_Tepe_Pillar.JPG/960px-G%C3%B6bekli_Tepe_Pillar.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/G%C3%B6bekli_Tepe%2C_Urfa.jpg/960px-G%C3%B6bekli_Tepe%2C_Urfa.jpg',
     ],
     videoUrls: ['_P6tvRjhZ5k'],
     energyLevel: 10,
@@ -2442,8 +2446,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
       'Stadt der Götter',
       'Azteken'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Pyramid_of_the_Sun%2C_Teotihuacan.jpg/1200px-Pyramid_of_the_Sun%2C_Teotihuacan.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/ZA77_Teotihuac%C3%A1n_edo_de_mex_Herberto_de_la_rosa.jpg/960px-ZA77_Teotihuac%C3%A1n_edo_de_mex_Herberto_de_la_rosa.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/2020-02-11_Teotihuacan_la_Avenida_de_los_Muertos_y_la_Pir%C3%A1mide_del_Sol.jpg/960px-2020-02-11_Teotihuacan_la_Avenida_de_los_Muertos_y_la_Pir%C3%A1mide_del_Sol.jpg',
     ],
     videoUrls: ['fmfFAw4NLc0'],
     energyLevel: 9,
@@ -2458,8 +2463,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     position: const LatLng(48.4473, 1.4884),
     category: EnergieCategory.sacredSites,
     keywords: ['Chartres', 'Kathedrale', 'Labyrinth', 'Gotik', 'Druiden'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Cathedrale.chartres.exterior.JPG/1200px-Cathedrale.chartres.exterior.JPG'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Notre_Dame_de_Chartres.jpg/960px-Notre_Dame_de_Chartres.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Cath%C3%A9drale_Notre-Dame_-_labyrinthe.jpg/960px-Cath%C3%A9drale_Notre-Dame_-_labyrinthe.jpg',
     ],
     videoUrls: ['6DVcJj9nkYA'],
     energyLevel: 9,
@@ -2473,8 +2479,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     position: const LatLng(38.4824, 22.5010),
     category: EnergieCategory.ancientTemples,
     keywords: ['Delphi', 'Orakel', 'Apollo', 'Pythia', 'Griechenland'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Temple_of_Apollo_at_Delphi.jpg/1200px-Temple_of_Apollo_at_Delphi.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Delphi_Temple_of_Apollo.jpg/960px-Delphi_Temple_of_Apollo.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Delphi%2C_Greece_-_panoramio.jpg/960px-Delphi%2C_Greece_-_panoramio.jpg',
     ],
     videoUrls: ['3YlrP2mjUXU'],
     energyLevel: 9,
@@ -2495,8 +2502,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
       'Vulkan',
       'Native American'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Mount_Shasta_from_the_south.jpg/1200px-Mount_Shasta_from_the_south.jpg'
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/4/42/CastleCrags.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Sunrise_on_Mount_Shasta.jpg/960px-Sunrise_on_Mount_Shasta.jpg',
     ],
     videoUrls: ['X5KbZlYWhH4'],
     energyLevel: 9,
@@ -2516,8 +2524,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
       'Avalon',
       'Weibliche Energie'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Glastonbury_Tor_and_Hill.jpg/1200px-Glastonbury_Tor_and_Hill.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Glastonbury_Tor_Looking_Up%2C_General_View.jpg/960px-Glastonbury_Tor_Looking_Up%2C_General_View.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Glastonbury_Tor%2C_View_From_Main_Path.jpg/960px-Glastonbury_Tor%2C_View_From_Main_Path.jpg',
     ],
     videoUrls: ['j8rqzHjNl8c'],
     energyLevel: 9,
@@ -2533,8 +2542,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     position: const LatLng(-13.1631, -72.5450),
     category: EnergieCategory.sacredSites,
     keywords: ['Machu Picchu', 'Inka', 'Peru', 'Portal', 'Energie'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Machu_Picchu%2C_Peru.jpg/1200px-Machu_Picchu%2C_Peru.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Partial_view_of_Machu_Picchu_in_1911.jpg/960px-Partial_view_of_Machu_Picchu_in_1911.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Machu_Picchu%2C_2023_%28012%29.jpg/960px-Machu_Picchu%2C_2023_%28012%29.jpg',
     ],
     videoUrls: ['fmfFAw4NLc0'],
     energyLevel: 10,
@@ -2548,8 +2558,10 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     position: const LatLng(20.6843, -88.5678),
     category: EnergieCategory.sacredSites,
     keywords: ['Chichén Itzá', 'Maya', 'Kukulkan', 'Pyramide', 'Mexiko'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Chichen_Itza_3.jpg/1200px-Chichen_Itza_3.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Chichen_Itza_3.jpg/960px-Chichen_Itza_3.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/ChichenItzaEquinox.jpg/960px-ChichenItzaEquinox.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Chichen-Itza-Ballcourt-Panorama-2010.jpg/960px-Chichen-Itza-Ballcourt-Panorama-2010.jpg',
     ],
     videoUrls: ['i4hIRo89HRM'],
     energyLevel: 9,
@@ -2563,8 +2575,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     position: const LatLng(-14.7390, -75.1299),
     category: EnergieCategory.leyLines,
     keywords: ['Nazca', 'Geoglyphen', 'Peru', 'Aliens', 'Linien'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Nazca_Colibri.jpg/1200px-Nazca_Colibri.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_46.JPG/960px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_46.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG/960px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG',
     ],
     videoUrls: ['QF1jfVBjH5Y'],
     energyLevel: 8,
@@ -2578,8 +2591,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     position: const LatLng(13.4412, 103.8590),
     category: EnergieCategory.sacredSites,
     keywords: ['Angkor Thom', 'Bayon', 'Kambodscha', 'Buddha', 'Khmer'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Bayon_face.jpg/1200px-Bayon_face.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Angkor_Thom_%28II%29.jpg/960px-Angkor_Thom_%28II%29.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Bayon%2C_Angkor_Thom%2C_Camboya%2C_2013-08-17%2C_DD_37.JPG/960px-Bayon%2C_Angkor_Thom%2C_Camboya%2C_2013-08-17%2C_DD_37.JPG',
     ],
     videoUrls: ['uqhhZJM0wI0'],
     energyLevel: 9,
@@ -2593,8 +2607,8 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     position: const LatLng(51.1441, -2.6987),
     category: EnergieCategory.chakraPoints,
     keywords: ['Glastonbury', 'Avalon', 'Ley-Lines', 'Herzchakra', 'England'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Glastonbury_Tor_and_Hill.jpg/1200px-Glastonbury_Tor_and_Hill.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Glastonbury_Tor-_View_of_an_iconic_landmark_%28geograph_5500644%29.jpg/960px-Glastonbury_Tor-_View_of_an_iconic_landmark_%28geograph_5500644%29.jpg',
     ],
     videoUrls: ['j8rqzHjNl8c'],
     energyLevel: 10,
@@ -2608,8 +2622,10 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     position: const LatLng(43.9773, 18.1766),
     category: EnergieCategory.sacredSites,
     keywords: ['Bosnien', 'Pyramiden', 'Visoko', 'Kontrovers', 'Energie'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Pyramid_of_the_Sun_-_Visoko.jpg/1200px-Pyramid_of_the_Sun_-_Visoko.jpg'
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/6/60/Bosnian_Sun_Pyramid_Lookout.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Visoko_from_the_Viso%C4%8Dica_hill.jpg/960px-Visoko_from_the_Viso%C4%8Dica_hill.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Bosnian_Pyramids_Ravne_Tunnels.JPG/960px-Bosnian_Pyramids_Ravne_Tunnels.JPG',
     ],
     videoUrls: ['2lzJwIZRkFI'],
     energyLevel: 7,
@@ -2623,8 +2639,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     position: const LatLng(47.7104, 13.0086),
     category: EnergieCategory.leyLines,
     keywords: ['Untersberg', 'Zeitanomalien', 'Portal', 'Dalai Lama', 'Vril'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Untersberg_von_Salzburg.jpg/1200px-Untersberg_von_Salzburg.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Untersberg_salzburg_sunset.jpg/960px-Untersberg_salzburg_sunset.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Untersberg_Geiereck.jpg/960px-Untersberg_Geiereck.jpg',
     ],
     videoUrls: ['Wt_QgL5Eyis'],
     energyLevel: 9,
@@ -2644,8 +2661,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
       'Ley-Lines',
       'Sonnenwende'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Externsteine_-_panoramio.jpg/1200px-Externsteine_-_panoramio.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Externsteine_High_Resolution_v2_2015.jpg/960px-Externsteine_High_Resolution_v2_2015.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Externsteine_1900.jpg/960px-Externsteine_1900.jpg',
     ],
     videoUrls: ['r1xsQc3Jf8o'],
     energyLevel: 8,
@@ -2659,8 +2677,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     position: const LatLng(25.7188, 32.6573),
     category: EnergieCategory.ancientTemples,
     keywords: ['Karnak', 'Ägypten', 'Tempel', 'Amun-Re', 'Obelisk'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Karnak_temple_complex_02.jpg/1200px-Karnak_temple_complex_02.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Karnak_temple_complex_2012.JPG/960px-Karnak_temple_complex_2012.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Karnak_Hypostyle_Hall_R05.jpg/960px-Karnak_Hypostyle_Hall_R05.jpg',
     ],
     videoUrls: ['OjvkVQx8FNA'],
     energyLevel: 9,
@@ -2674,8 +2693,10 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     position: const LatLng(26.1418, 32.6699),
     category: EnergieCategory.ancientTemples,
     keywords: ['Dendera', 'Ägypten', 'Zodiak', 'Licht', 'Hathor'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Dendera_ceiling.jpg/1200px-Dendera_ceiling.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Dendera_7_977.PNG/960px-Dendera_7_977.PNG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Zodiaque_de_Dend%C3%A9ra_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_Egyptiennes_D_38_%3B_E_13482.jpg/960px-Zodiaque_de_Dend%C3%A9ra_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_Egyptiennes_D_38_%3B_E_13482.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Dendera_Krypta_48_%28cropped%29.jpg/960px-Dendera_Krypta_48_%28cropped%29.jpg',
     ],
     videoUrls: ['U-S6nBXp1O0'],
     energyLevel: 8,
@@ -2689,8 +2710,9 @@ Die Große Pyramide war kein Grabmal, sondern ein Energiekonverter bzw. Kraftwer
     position: const LatLng(41.0086, 28.9802),
     category: EnergieCategory.sacredSites,
     keywords: ['Hagia Sophia', 'Istanbul', 'Byzantinisch', 'Kirche', 'Moschee'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Hagia_Sophia_Mars_2013.jpg/1200px-Hagia_Sophia_Mars_2013.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Hagia_Sophia_%28228968325%29.jpeg/960px-Hagia_Sophia_%28228968325%29.jpeg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Centre_de_la_galerie_-_Fossati_Gaspard_-_1852.jpg/960px-Centre_de_la_galerie_-_Fossati_Gaspard_-_1852.jpg',
     ],
     videoUrls: ['5j1-2Q2yJig'],
     energyLevel: 9,
@@ -2725,9 +2747,9 @@ Wurzel-Chakra der Erde, Stärkste Ley-Line-Kreuzung Asiens, Magnetische Anomalie
       'Meru'
     ],
     energyLevel: 10,
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Mount_Kailash.jpg/1200px-Mount_Kailash.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Kailash_north.jpg/1200px-Kailash_north.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/KailashKoraProsternation.jpg/960px-KailashKoraProsternation.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Kailash_north.JPG/960px-Kailash_north.JPG',
     ],
     videoUrls: ['cg5mZ2UAqFo'], // Mount Kailash Mystery
     sources: [
@@ -2770,9 +2792,9 @@ Erhöhte elektromagnetische Felder, Erdmagnetfeld-Anomalien, Negative Ionen-Konz
       'Meditation'
     ],
     energyLevel: 9,
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Cathedral_Rock_Sedona_Arizona.jpg/1200px-Cathedral_Rock_Sedona_Arizona.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Bell_Rock_Sedona_AZ.jpg/1200px-Bell_Rock_Sedona_AZ.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Bell_rock_sedona_arizona.jpg/960px-Bell_rock_sedona_arizona.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Sedona_Arizona-27527-6.jpg/960px-Sedona_Arizona-27527-6.jpg',
     ],
     videoUrls: ['X5KbZlYWhH4'], // Sedona Vortex Energy
     sources: [
@@ -2812,9 +2834,9 @@ Sonnenaufgangs-Meditationen, Traumzeit-Walks, Didgeridoo-Zeremonien, Chakra-Alig
       'Monolith'
     ],
     energyLevel: 10,
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Uluru_Panorama.jpg/1200px-Uluru_Panorama.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Uluru_at_Sunset.jpg/1200px-Uluru_at_Sunset.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Uluru_from_above_Iss049e010638_lrg.jpg/960px-Uluru_from_above_Iss049e010638_lrg.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/ULURU.jpg/960px-ULURU.jpg',
     ],
     videoUrls: ['hIWZ5kzL2K4'], // Uluru Spiritual Significance
     sources: [
@@ -2854,9 +2876,9 @@ Pilgerfahrten, Meditations-Retreats (begrenzt), Kontemplation über Mönche die 
       'Atlantik'
     ],
     energyLevel: 8,
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Skellig_Michael_from_Sea.jpg/1200px-Skellig_Michael_from_Sea.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Skellig_Michael_Monastery.jpg/1200px-Skellig_Michael_Monastery.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Skellig_Michael03%28js%29.jpg/960px-Skellig_Michael03%28js%29.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Skellig_Michael_-_cemetery_and_large_oratory.jpg/960px-Skellig_Michael_-_cemetery_and_large_oratory.jpg',
     ],
     videoUrls: ['N6cBIHPnGFk'], // Skellig Michael Documentary
     sources: [

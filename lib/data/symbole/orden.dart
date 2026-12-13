@@ -25,13 +25,9 @@ const symboleOrden = <Symbolzeichen>[
     such: ['templer', 'kreuzzug', 'gral'],
     wiki: 'Templerorden',
     wikidata: 'Q41300',
-    bild: Symbolbild(
-      'Cross of the Knights Templar.svg',
-      klein:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Cross_of_the_Knights_Templar.svg/500px-Cross_of_the_Knights_Templar.svg.png',
-      urheber: 'Unbekannt',
-      lizenz: 'Public domain',
-      gross: true,
+    bild: Symbolbild.eigen(
+      'echt/templerkreuz.webp',
+      zeigt: 'Rotes Tatzenkreuz auf weißem Wollstoff',
     ),
   ),
   Symbolzeichen(

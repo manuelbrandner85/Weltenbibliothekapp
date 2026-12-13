@@ -354,7 +354,7 @@ class FreeApiService {
       if (file is String && file.isNotEmpty) {
         wikidataImages[id] =
             'https://commons.wikimedia.org/wiki/Special:FilePath/'
-            '${Uri.encodeComponent(file.replaceAll(' ', '_'))}?width=200';
+            '${Uri.encodeComponent(file.replaceAll(' ', '_'))}?width=250';
       }
     } catch (_) {
       // No usable photo, the node keeps its fallback picture.

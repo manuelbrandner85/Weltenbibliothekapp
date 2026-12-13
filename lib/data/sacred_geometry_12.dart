@@ -116,8 +116,10 @@ const List<LessonSeriesEntry> sacredGeometry12 = [
     title: 'Tag 11 — Merkaba',
     subtitle: 'Zwei verschränkte Tetraeder · Lichtkörper',
     meaning:
-        '"Mer-Ka-Ba" = Licht-Geist-Körper (Hebräisch). 3D-Sternentetraeder. '
-        'Ägypt-/Kabbal-Lehre: Lichtfahrzeug der Seele, aktiviert durch Atmung.',
+        'Merkaba ist Hebräisch und heißt Wagen. Gemeint ist der Thronwagen '
+        'Gottes, den der Prophet Ezechiel in der Bibel beschreibt. Den Stern '
+        'aus zwei Tetraedern verband erst Drunvalo Melchizedek im 20. '
+        'Jahrhundert mit dem Wort. Er deutet es als Licht, Geist und Körper.',
     reflection:
         'Wenn du dir deinen energetischen Schutzraum aufbaust — wie groß und welche Farbe?',
   ),

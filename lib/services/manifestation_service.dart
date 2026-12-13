@@ -16,6 +16,9 @@ class ManifestationGoal {
   final bool? manifested;
   final String? notes;
   final DateTime createdAt;
+
+  /// Saved in six steps (`ursprung_patterns`), not in the short form.
+  final bool ausSchritten;
   const ManifestationGoal({
     required this.id,
     required this.userId,
@@ -29,6 +32,7 @@ class ManifestationGoal {
     required this.manifested,
     required this.notes,
     required this.createdAt,
+    this.ausSchritten = false,
   });
 
   factory ManifestationGoal.fromJson(Map<String, dynamic> j) =>
@@ -50,6 +54,30 @@ class ManifestationGoal {
         notes: j['notes'] as String?,
         createdAt: DateTime.parse(j['created_at'] as String),
       );
+
+  /// A row of `ursprung_patterns`; `modified` means: looked back, not yet.
+  factory ManifestationGoal.ausMuster(Map<String, dynamic> j) {
+    final status = j['status'] as String? ?? 'active';
+    final erstellt = DateTime.parse(j['created_at'] as String);
+    final satz = (j['present_tense'] as String? ?? '').trim();
+    return ManifestationGoal(
+      id: j['id'] as String,
+      userId: j['user_id'] as String? ?? '',
+      username: null,
+      title: j['goal_text'] as String? ?? '',
+      description: satz.isEmpty ? null : satz,
+      targetDate: DateTime.tryParse(j['target_date'] as String? ?? ''),
+      reminder30d: false,
+      reminder90d: false,
+      reviewedAt: status == 'active'
+          ? null
+          : DateTime.tryParse(j['manifested_at'] as String? ?? '') ?? erstellt,
+      manifested: status == 'active' ? null : status == 'manifested',
+      notes: j['notes'] as String?,
+      createdAt: erstellt,
+      ausSchritten: true,
+    );
+  }
 }
 
 class ManifestationService {
@@ -98,6 +126,40 @@ class ManifestationService {
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Manifest list: $e');
       return const [];
+    }
+  }
+
+  /// Goals saved in the six steps, only for signed-in people.
+  Future<List<ManifestationGoal>> muster() async {
+    try {
+      final uid = _s.auth.currentUser?.id;
+      if (uid == null) return const [];
+      final res = await _s
+          .from('ursprung_patterns')
+          .select()
+          .eq('user_id', uid)
+          .order('created_at', ascending: false);
+      return (res as List)
+          .map((r) => ManifestationGoal.ausMuster(
+              Map<String, dynamic>.from(r as Map)))
+          .toList();
+    } catch (e) {
+      if (kDebugMode) debugPrint('⚠️ Muster list: $e');
+      return const [];
+    }
+  }
+
+  Future<bool> musterRueckblick(String id, {required bool erreicht}) async {
+    try {
+      await _s.from('ursprung_patterns').update({
+        'status': erreicht ? 'manifested' : 'modified',
+        'manifested_at':
+            erreicht ? DateTime.now().toUtc().toIso8601String() : null,
+      }).eq('id', id);
+      return true;
+    } catch (e) {
+      if (kDebugMode) debugPrint('⚠️ Muster review: $e');
+      return false;
     }
   }
 

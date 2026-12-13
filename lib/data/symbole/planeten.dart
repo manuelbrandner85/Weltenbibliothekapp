@@ -735,5 +735,14 @@ const symbolePlaneten = <Symbolzeichen>[
     such: ['lilith', 'apogäum'],
     wiki: 'Lilith',
     wikidata: 'Q180627',
+    bild: Symbolbild(
+      'Supermoon comparison.jpg',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/c/ca/Supermoon_comparison.jpg',
+      urheber: 'Marcoaliaslama',
+      lizenz: 'CC BY-SA 3.0',
+      zeigt: 'Links der Vollmond in gewöhnlicher Entfernung, rechts in Erdnähe',
+      foto: true,
+    ),
   ),
 ];

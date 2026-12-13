@@ -568,7 +568,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     _Eclipse(
       date: _d(2026, 2, 17),
       type: 'Sonne (ringförmig)',
-      name: 'Antarktis-Sonnenfinsternis',
+      name: 'Ringförmige Sonnenfinsternis über der Antarktis',
       region: 'Antarktis, teilweise Südamerika und Südafrika',
       meaning: 'Wassermann · Loslassen kollektiver Strukturen',
     ),
@@ -582,7 +582,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     _Eclipse(
       date: _d(2026, 8, 12),
       type: 'Sonne (Total)',
-      name: 'Spanien-Total-Sonnenfinsternis',
+      name: 'Totale Sonnenfinsternis über Spanien',
       region: 'Arktis, Grönland, Island, Spanien',
       meaning: 'Löwe · neue Identität sichtbar machen',
     ),
@@ -597,7 +597,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     _Eclipse(
       date: _d(2027, 2, 6),
       type: 'Sonne (ringförmig)',
-      name: 'Süd-Atlantik-Ringförmige',
+      name: 'Ringförmige Sonnenfinsternis über dem Südatlantik',
       region: 'Chile, Argentinien, Atlantik',
       meaning: 'Wassermann · Innovation jenseits Konvention',
     ),
@@ -618,7 +618,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     _Eclipse(
       date: _d(2027, 8, 2),
       type: 'Sonne (Total)',
-      name: 'Sahara-Total-Sonnenfinsternis',
+      name: 'Totale Sonnenfinsternis über Nordafrika',
       region: 'Marokko, Spanien, Algerien, Libyen, Ägypten, Saudi-Arabien',
       meaning: 'Löwe · seltene 6:23 Min Totalität',
     ),
@@ -640,7 +640,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     _Eclipse(
       date: _d(2028, 1, 26),
       type: 'Sonne (ringförmig)',
-      name: 'Ringförmige über Spanien',
+      name: 'Ringförmige Sonnenfinsternis über Spanien',
       region: 'Ecuador, Peru, Brasilien, Spanien, Portugal',
       meaning: 'Wassermann · kollektives Erwachen',
     ),
@@ -654,7 +654,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     _Eclipse(
       date: _d(2028, 7, 22),
       type: 'Sonne (Total)',
-      name: 'Australien-Total',
+      name: 'Totale Sonnenfinsternis über Australien',
       region: 'Australien, Neuseeland',
       meaning: 'Krebs · emotionale Heimkehr',
     ),
@@ -712,7 +712,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     _Eclipse(
       date: _d(2030, 6, 1),
       type: 'Sonne (ringförmig)',
-      name: 'Sahara-Ringförmige',
+      name: 'Ringförmige Sonnenfinsternis über Nordafrika',
       region:
           'Algerien, Tunesien, Griechenland, Türkei, Russland, Nordchina, Japan',
       meaning: 'Zwillinge · neue Lernfelder',
@@ -727,7 +727,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     _Eclipse(
       date: _d(2030, 11, 25),
       type: 'Sonne (Total)',
-      name: 'Süd-Afrika-Total',
+      name: 'Totale Sonnenfinsternis über dem südlichen Afrika',
       region: 'Botswana, Südafrika, Australien',
       meaning: 'Schütze · Sinnsuche und Expansion',
     ),

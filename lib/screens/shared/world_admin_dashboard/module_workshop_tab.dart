@@ -768,9 +768,10 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
         const SizedBox(height: 4),
         Text(
           _newTheme
-              ? 'Es wird ein komplett neuer Bereich angelegt.'
+              ? 'Du bekommst einen Entwurf für einen neuen Bereich. Freigeben '
+                  'lässt er sich erst, wenn der Bereich in der App eingebaut ist.'
               : 'Das Thema wird automatisch in den passenden bestehenden Bereich '
-                  'einsortiert (z.B. Machtpsychologie). Passt es zu keinem, entsteht ein neuer.',
+                  'einsortiert, zum Beispiel Machtpsychologie.',
           style:
               const TextStyle(color: Colors.white38, fontSize: 11, height: 1.3),
         ),
@@ -971,7 +972,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     );
   }
 
-  // W1: Quiz-Editor. test_questions = [{question, options:[...], answer_index}]
+  // W1: Quiz-Editor. test_questions = [{question, options, correct_index}]
   Widget _buildQuizEditor(Map<String, dynamic> m) {
     final raw = m['test_questions'];
     final questions = (raw is List)
@@ -1003,7 +1004,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                 questions.add({
                   'question': '',
                   'options': ['', '', '', ''],
-                  'answer_index': 0,
+                  'correct_index': 0,
                 });
               }),
               icon: const Icon(Icons.add, size: 14),
@@ -1024,7 +1025,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
         ? (q['options'] as List).map((e) => e.toString()).toList()
         : <String>['', '', '', ''];
     q['options'] = options;
-    final answerIdx = (q['answer_index'] is int) ? q['answer_index'] as int : 0;
+    final answerIdx = _quizSolution(q);
 
     return Container(
       margin: const EdgeInsets.only(top: 8),
@@ -1057,7 +1058,10 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
               Radio<int>(
                 value: o,
                 groupValue: answerIdx,
-                onChanged: (v) => setState(() => q['answer_index'] = v ?? 0),
+                onChanged: (v) => setState(() {
+                  q['correct_index'] = v ?? 0;
+                  q.remove('answer_index');
+                }),
                 visualDensity: VisualDensity.compact,
                 activeColor: Colors.green,
               ),
@@ -1839,6 +1843,13 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
       );
 }
 
+/// Index of the right answer, -1 when none is marked. Older drafts say
+/// answer_index.
+int _quizSolution(Map<String, dynamic> q) {
+  final v = q['correct_index'] ?? q['answer_index'];
+  return v is num ? v.toInt() : -1;
+}
+
 // W6: Modul-Vorschau im Reader-Layout (Markdown gerendert wie im Lern-Screen).
 class _ModulePreviewSheet extends StatelessWidget {
   final Map<String, dynamic> m;
@@ -1976,7 +1987,7 @@ class _ModulePreviewSheet extends StatelessWidget {
     final options = (q['options'] is List)
         ? (q['options'] as List).map((e) => e.toString()).toList()
         : <String>[];
-    final ans = (q['answer_index'] is int) ? q['answer_index'] as int : 0;
+    final ans = _quizSolution(q);
     return Container(
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.all(10),

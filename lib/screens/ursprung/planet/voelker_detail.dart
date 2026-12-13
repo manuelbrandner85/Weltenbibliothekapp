@@ -16,6 +16,7 @@ import '../../../config/api_config.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_wiki_picture.dart';
 import 'voelker_daten.dart';
 
 const Color _kCyan = Color(0xFF00E9BB);
@@ -154,6 +155,8 @@ class _VolkDetailScreenState extends State<VolkDetailScreen> {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
           _kopf(v),
+          WbWikiPicture(article: v.wikiTitel, picture: v.bild),
+          const SizedBox(height: 12),
           _steckbrief(v),
           if (v.gruss != null || v.woerter.isNotEmpty) _woerter(v),
           _textAbschnitt(Icons.auto_stories_rounded,

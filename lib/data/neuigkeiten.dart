@@ -11,6 +11,52 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-13",
+      "titel": "Raunächte, Akten, eine Suche für alles und ganze Bücher",
+      "items": [
+        {
+          "titel": "Raunächte und Jahresfeste",
+          "was": "Für jede der zwölf Nächte: was man früher tat, ein Gedanke, eine Übung und dein Traumtagebuch, das nur auf deinem Handy liegt. Auf Wunsch erinnert dich die App jeden Abend.",
+          "wo": "Energie › Start › Raunächte und Jahresfeste",
+          "foto": "ursprung_sterne",
+          "ziel": "raunaechte"
+        },
+        {
+          "titel": "Akten",
+          "was": "Über hundert Themen mit echten Fotos und Dokumenten, von Geheimbünden über Tesla bis zu versunkenen Welten. Es steht dabei, was erzählt wird und was in den Unterlagen steht.",
+          "wo": "Akten auf der Startseite von Materie, Vorhang und Ursprung",
+          "foto": "vorhang_leaks"
+        },
+        {
+          "titel": "Eine Suche für die ganze App",
+          "was": "Ein Suchfeld findet jetzt alles in allen vier Welten: Bücher, Lehren, Akten, Symbole, versteckte Botschaften, Orte, Videos und Werkzeuge. Wenn ein Teil gerade nicht erreichbar ist, sagt dir die Suche das.",
+          "wo": "Lupe oben in jeder Welt und „Suche“ auf der Startseite",
+          "foto": "materie_recherche",
+          "ziel": "suche"
+        },
+        {
+          "titel": "Bücherregal",
+          "was": "In jeder Welt steht ein Regal mit ganzen Büchern, die du in der App wie ein echtes Buch durchblätterst. Deine letzte Seite bleibt gemerkt.",
+          "wo": "Reiter Wissen in jeder Welt",
+          "foto": "materie_lesezeichen"
+        },
+        {
+          "titel": "Symbol-Lexikon",
+          "was": "Schlag nach, woher ein Zeichen kommt, was es früher bedeutete und wofür es heute steht.",
+          "wo": "Vorhang › Symbol-Lexikon",
+          "foto": "vorhang_symbole",
+          "ziel": "symbole"
+        },
+        {
+          "titel": "Eine Liste für alle Nachrichten",
+          "was": "Nachrichten aus allen vier Welten stehen jetzt in einer Liste. Ein Tipp führt dich genau dorthin, worum es geht. Auch neue Bücher, Akten, Orte und Videos meldet dir die App dort.",
+          "wo": "Glocke oben in jeder Welt und „Nachrichten“ auf der Startseite",
+          "foto": "intro_neu",
+          "ziel": "nachrichten"
+        }
+      ]
+    },
+    {
       "id": "2026-12-12",
       "titel": "Spurensuche, Detektor und eine neue Begrüßung",
       "items": [

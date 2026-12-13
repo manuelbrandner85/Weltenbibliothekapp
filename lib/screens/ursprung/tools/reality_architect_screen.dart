@@ -8,7 +8,7 @@ import '../../../services/storage_service.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb_empty_text.dart';
 
-/// 🏗️ Realitäts-Architekt — 6-Schritt Patterning / Manifestation Tool
+/// Realitäts-Architekt: put a goal into words in six steps.
 ///
 /// Schritte:
 ///   1. Kategorie wählen
@@ -78,7 +78,11 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
     try {
       final user = Supabase.instance.client.auth.currentUser;
       if (user == null) {
-        throw 'Bitte melde dich an, um dein Muster zu speichern.';
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+              content: Text('Bitte melde dich an, um dein Ziel zu speichern.')),
+        );
+        return;
       }
       await Supabase.instance.client.from('ursprung_patterns').insert({
         'user_id': user.id,
@@ -102,7 +106,8 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           backgroundColor: _cyan.withValues(alpha: 0.9),
-          content: const Text('Muster gespeichert – Realität ist geprägt.'),
+          content: const Text('Dein Ziel ist gespeichert. In vier Wochen '
+              'kannst du unter „Meine Ziele“ zurückblicken.'),
         ),
       );
       Navigator.of(context).pop();
@@ -138,7 +143,7 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
         actions: [
           // 🌀 J4: Eigene Manifestationen tracken (Liste + Add)
           IconButton(
-            tooltip: 'Manifestationen verfolgen',
+            tooltip: 'Meine Ziele',
             icon: const Icon(Icons.track_changes_rounded, color: _cyan),
             onPressed: _openManifestationsTracker,
           ),
@@ -199,8 +204,8 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
                       ),
                       child: Text(
                         _saving
-                            ? 'SPEICHERE …'
-                            : (_step < 5 ? 'WEITER' : 'PRÄGEN'),
+                            ? 'Speichert …'
+                            : (_step < 5 ? 'Weiter' : 'Speichern'),
                         style: const TextStyle(
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0,
@@ -261,35 +266,36 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
         return _stepWrap(
           title: 'Formuliere dein Ziel',
           subtitle: 'Klar, konkret, in der Ich-Form',
-          child: _input(_goalCtrl, 'Was möchtest du erschaffen?', 3),
+          child: _input(_goalCtrl, 'Was möchtest du erreichen?', 3),
         );
       case 2:
         return _stepWrap(
-          title: 'Gegenwarts-Form',
-          subtitle: '„Ich bin / Ich habe …" — als wäre es schon Realität',
+          title: 'In der Gegenwart',
+          subtitle: 'Schreib den Satz so, als wäre es schon so weit: Ich bin oder '
+              'ich habe',
           child: _input(_presentCtrl, 'Ich bin …', 3),
         );
       case 3:
         return _stepWrap(
-          title: 'Aktiviere alle Sinne',
-          subtitle: 'Beschreibe wie dein Ziel sich anfühlt',
+          title: 'Mit allen Sinnen',
+          subtitle: 'Beschreib, wie es ist, wenn du dein Ziel erreicht hast',
           child: Column(
             children: [
-              _input(_seeCtrl, 'Was siehst du? (sehen)', 2),
+              _input(_seeCtrl, 'Was siehst du?', 2),
               const SizedBox(height: 10),
-              _input(_hearCtrl, 'Was hörst du? (hören)', 2),
+              _input(_hearCtrl, 'Was hörst du?', 2),
               const SizedBox(height: 10),
-              _input(_feelCtrl, 'Was fühlst du? (fühlen)', 2),
+              _input(_feelCtrl, 'Was fühlst du?', 2),
               const SizedBox(height: 10),
-              _input(_smellCtrl, 'Was riechst du? (optional)', 1),
+              _input(_smellCtrl, 'Was riechst du? (freiwillig)', 1),
               const SizedBox(height: 10),
-              _input(_tasteCtrl, 'Was schmeckst du? (optional)', 1),
+              _input(_tasteCtrl, 'Was schmeckst du? (freiwillig)', 1),
             ],
           ),
         );
       case 4:
         return _stepWrap(
-          title: 'Emotion & Intensität',
+          title: 'Gefühl und Stärke',
           subtitle: 'Welches Gefühl trägt dieses Bild?',
           child: Column(
             children: [
@@ -329,7 +335,7 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
               ),
               const SizedBox(height: 20),
               Text(
-                'Intensität: $_intensity / 10',
+                'Stärke: $_intensity von 10',
                 style: const TextStyle(color: Colors.white70),
               ),
               SliderTheme(
@@ -351,8 +357,8 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
         );
       case 5:
         return _stepWrap(
-          title: 'Ziel-Datum',
-          subtitle: 'Wann wird dein Muster Realität?',
+          title: 'Dein Zeitpunkt',
+          subtitle: 'Bis wann möchtest du es geschafft haben?',
           child: Column(
             children: [
               Text(
@@ -484,7 +490,10 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
     final userId = storage.getMaterieProfile()?.userId ??
         storage.getEnergieProfile()?.userId ??
         'anon';
-    final list = await ManifestationService.instance.listFor(userId);
+    final list = [
+      ...await ManifestationService.instance.muster(),
+      ...await ManifestationService.instance.listFor(userId),
+    ]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
     if (!mounted) return;
     setState(() {
       _goals = list;
@@ -528,7 +537,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                 ),
               ),
               const SizedBox(height: 14),
-              const Text('Neue Manifestation',
+              const Text('Neues Ziel',
                   style: TextStyle(
                       color: Colors.white,
                       fontSize: 16,
@@ -539,7 +548,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                 autofocus: true,
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
-                  labelText: 'Was möchtest du manifestieren?',
+                  labelText: 'Was möchtest du erreichen?',
                   labelStyle:
                       TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                   filled: true,
@@ -556,7 +565,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                 maxLines: 3,
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
-                  labelText: 'Detail (optional)',
+                  labelText: 'Genauer (freiwillig)',
                   labelStyle:
                       TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                   filled: true,
@@ -581,7 +590,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                 icon: const Icon(Icons.event, color: _cyan),
                 label: Text(
                   targetDate == null
-                      ? 'Zieltermin (optional)'
+                      ? 'Zieltermin (freiwillig)'
                       : '${targetDate!.day}.${targetDate!.month}.${targetDate!.year}',
                   style: const TextStyle(color: _cyan),
                 ),
@@ -626,11 +635,17 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
   }
 
   Future<void> _review(ManifestationGoal g, bool manifested) async {
-    await ManifestationService.instance.review(
-      goalId: g.id,
-      manifested: manifested,
-    );
-    _load();
+    final dienst = ManifestationService.instance;
+    final ok = g.ausSchritten
+        ? await dienst.musterRueckblick(g.id, erreicht: manifested)
+        : await dienst.review(goalId: g.id, manifested: manifested);
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+            content: Text('Das ließ sich nicht speichern. Versuch es nochmal.')),
+      );
+    }
+    await _load();
   }
 
   @override
@@ -643,7 +658,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
-        title: const Text('Manifestationen',
+        title: const Text('Meine Ziele',
             style: TextStyle(color: _cyan, fontSize: 16, letterSpacing: 0)),
       ),
       floatingActionButton: FloatingActionButton.extended(
@@ -651,7 +666,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
         backgroundColor: _cyan,
         foregroundColor: Colors.black,
         icon: const Icon(Icons.add),
-        label: const Text('Neue Manifestation'),
+        label: const Text('Neues Ziel'),
       ),
       body: _loading
           ? const WBLoading(world: WBWorld.ursprung)
@@ -662,10 +677,8 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text('🌀', style: TextStyle(fontSize: 64)),
-                        const SizedBox(height: 14),
                         WBEmptyText(
-                          'Noch keine Manifestationen.\nTippe unten + um zu beginnen.',
+                          'Noch keine Ziele.\nTippe unten auf „Neues Ziel“, um zu beginnen.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.6),
@@ -706,8 +719,12 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
           Row(
             children: [
               if (reviewed)
-                Text(manifestedYes ? '✨' : '🌫️',
-                    style: const TextStyle(fontSize: 20)),
+                Icon(
+                    manifestedYes
+                        ? Icons.check_circle_rounded
+                        : Icons.radio_button_unchecked,
+                    color: manifestedYes ? _cyan : Colors.white54,
+                    size: 20),
               if (reviewed) const SizedBox(width: 8),
               Expanded(
                 child: Text(g.title,
@@ -731,7 +748,11 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                   color: _cyan.withValues(alpha: 0.7), size: 14),
               const SizedBox(width: 4),
               Text(
-                'vor $days Tagen',
+                days == 0
+                    ? 'heute'
+                    : days == 1
+                        ? 'gestern'
+                        : 'vor $days Tagen',
                 style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.55), fontSize: 14),
               ),
@@ -747,10 +768,10 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
               ],
             ],
           ),
-          if (!reviewed && days >= 30) ...[
+          if (!reviewed && days >= 28) ...[
             const SizedBox(height: 12),
             const Text(
-              'Ist es passiert?',
+              'Vier Wochen sind vorbei. Wie ist es gelaufen?',
               style: TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w700,
@@ -766,7 +787,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                       backgroundColor: _cyan,
                       foregroundColor: Colors.black,
                     ),
-                    child: const Text('Ja, manifestiert'),
+                    child: const Text('Geschafft'),
                   ),
                 ),
                 const SizedBox(width: 8),

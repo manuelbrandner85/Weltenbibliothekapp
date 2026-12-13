@@ -62,13 +62,9 @@ const symboleIslam = <Symbolzeichen>[
     such: ['koran', 'quadrat', 'stern'],
     wiki: 'Rub al-hizb',
     wikidata: 'Q93863',
-    bild: Symbolbild(
-      'U+06DE.svg',
-      klein:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/U%2B06DE.svg/500px-U%2B06DE.svg.png',
-      urheber: 'Sarang',
-      lizenz: 'Public domain',
-      gross: true,
+    bild: Symbolbild.eigen(
+      'echt/rub_el_hizb.webp',
+      zeigt: 'Achtstern aus zwei Quadraten als glasierte Fliese',
     ),
   ),
   Symbolzeichen(

@@ -1,15 +1,16 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'dart:math';
-
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../services/gamification_service.dart';
+import '../../services/wb_gender_store.dart';
+import '../../widgets/live/wb_call_avatar.dart';
+import '../../widgets/wb/wb_remote_picture.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ═══════════════════════════════════════════════════════════════════════════
 // AVATAR SCREEN — AUFGABE 8A
-// Zeigt den evolvierenden Avatar mit CustomPainter (5 Stufen),
+// Zeigt die eigene Statue, die mit jeder der 5 Stufen heller wird,
 // Weltbalance-Balken, ausgerüstete Artefakte und bearbeitbaren Titel.
 // ═══════════════════════════════════════════════════════════════════════════
 
@@ -78,15 +79,27 @@ class _AvatarScreenState extends State<AvatarScreen>
   String _customTitle = '';
   final TextEditingController _titleController = TextEditingController();
   bool _editingTitle = false;
+  WbGender _gender = WbGender.none;
+  String _userKey = '';
 
   @override
   void initState() {
     super.initState();
     _animController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 3),
-    )..repeat();
+      duration: const Duration(seconds: 4),
+    );
     _loadData();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _animController.stop();
+    } else if (!_animController.isAnimating) {
+      _animController.repeat(reverse: true);
+    }
   }
 
   @override
@@ -125,11 +138,15 @@ class _AvatarScreenState extends State<AvatarScreen>
           .map((a) => '${a.artifact.iconEmoji} ${a.artifact.nameDe}')
           .toList();
 
+      final gender = await WbGenderStore.load();
+      String userKey = '';
+
       // user_avatar aus Supabase
       String customTitle = '';
       try {
         final userId = Supabase.instance.client.auth.currentUser?.id;
         if (userId != null) {
+          userKey = userId;
           final row = await Supabase.instance.client
               .from('user_avatar')
               .select('custom_title')
@@ -148,6 +165,8 @@ class _AvatarScreenState extends State<AvatarScreen>
         _totalXp = total;
         _worldBalances = balances;
         _equippedArtifacts = equipped;
+        _gender = gender;
+        _userKey = userKey;
         _customTitle = customTitle;
         _titleController.text = customTitle;
         _loading = false;
@@ -210,7 +229,9 @@ class _AvatarScreenState extends State<AvatarScreen>
                     _AvatarDisplay(
                       stage: stage,
                       animController: _animController,
-                      worldBalances: _worldBalances,
+                      world: _strongestWorld(_worldBalances),
+                      gender: _gender,
+                      userKey: _userKey,
                     ),
                     const SizedBox(height: 16),
 
@@ -248,44 +269,86 @@ class _AvatarScreenState extends State<AvatarScreen>
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// AVATAR DISPLAY (CustomPainter + AnimationController)
+// AVATAR DISPLAY: photographed statue of the strongest world
 // ═══════════════════════════════════════════════════════════════════════════
+
+/// World with the most XP, Materie while there is none yet.
+String _strongestWorld(Map<String, double> balances) {
+  var best = 'materie';
+  for (final e in balances.entries) {
+    if (e.value > (balances[best] ?? 0)) best = e.key;
+  }
+  return best;
+}
 
 class _AvatarDisplay extends StatelessWidget {
   const _AvatarDisplay({
     required this.stage,
     required this.animController,
-    required this.worldBalances,
+    required this.world,
+    required this.gender,
+    required this.userKey,
   });
 
   final int stage;
   final AnimationController animController;
-  final Map<String, double> worldBalances;
+  final String world;
+  final WbGender gender;
+  final String userKey;
 
   @override
   Widget build(BuildContext context) {
+    final accent = _stageAccentColor(stage);
+    // Every stage puts more light on the statue.
+    final light = const [0.5, 0.64, 0.78, 0.9, 1.0][stage - 1];
     return Container(
       width: double.infinity,
       height: 300,
+      clipBehavior: Clip.antiAlias,
       decoration: WBBoxDecoration(
-        color: _kSurface,
+        // The statues are photographed in front of black.
+        color: Colors.black,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: _stageAccentColor(stage).withAlpha(77),
-          width: 1.5,
-        ),
+        border: Border.all(color: accent.withAlpha(77), width: 1.5),
       ),
-      child: AnimatedBuilder(
-        animation: animController,
-        builder: (context, _) {
-          return CustomPaint(
-            painter: AvatarPainter(
-              stage: stage,
-              animValue: animController.value,
-              worldBalances: worldBalances,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Center(
+            child: ColorFiltered(
+              colorFilter: ColorFilter.mode(
+                Color.lerp(Colors.black, Colors.white, light)!,
+                BlendMode.modulate,
+              ),
+              child: WBRemotePicture(
+                wbCallAvatarAsset(world, userKey, gender),
+                width: 300,
+                height: 300,
+                semanticLabel: 'Deine Statue, Stufe $stage, '
+                    '${_stageName(stage)}',
+                fallback: const SizedBox.square(dimension: 300),
+              ),
             ),
-          );
-        },
+          ),
+          // Warm light from above that breathes, stronger with each stage.
+          IgnorePointer(
+            child: FadeTransition(
+              opacity: Tween(begin: 0.55, end: 1.0).animate(animController),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: const Alignment(0, -1.1),
+                    radius: 1.1,
+                    colors: [
+                      accent.withValues(alpha: 0.06 * stage),
+                      accent.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -304,362 +367,6 @@ class _AvatarDisplay extends StatelessWidget {
         return _kUrsprung;
     }
   }
-}
-
-// ═══════════════════════════════════════════════════════════════════════════
-// AVATAR PAINTER — alle 5 Evolutionsstufen
-// ═══════════════════════════════════════════════════════════════════════════
-
-class AvatarPainter extends CustomPainter {
-  final int stage;
-  final double animValue; // 0.0–1.0 (AnimationController.value)
-  final Map<String, double> worldBalances;
-
-  const AvatarPainter({
-    required this.stage,
-    required this.animValue,
-    required this.worldBalances,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    switch (stage) {
-      case 1:
-        _paintStage1(canvas, size);
-      case 2:
-        _paintStage2(canvas, size);
-      case 3:
-        _paintStage3(canvas, size);
-      case 4:
-        _paintStage4(canvas, size);
-      default:
-        _paintStage5(canvas, size);
-    }
-  }
-
-  // ── Stufe 1: Suchender ─────────────────────────────────────────────────
-  // Einfache dunkelgraue Silhouette, einzelner Lichtpunkt in der Mitte
-
-  void _paintStage1(Canvas canvas, Size size) {
-    final cx = size.width / 2;
-    final cy = size.height / 2;
-    final paint = Paint();
-
-    // Dunkle Silhouette (menschliche Form approximiert durch Ovale)
-    paint.color = const Color(0xFF352D28);
-    // Rumpf
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(cx, cy + 30), width: 80, height: 120),
-      paint,
-    );
-    // Kopf
-    canvas.drawCircle(Offset(cx, cy - 50), 32, paint);
-
-    // Einzelner Lichtpunkt (pulsiert leicht mit animValue)
-    final pulse = 0.5 + 0.5 * sin(animValue * 2 * pi);
-    paint
-      ..color = Colors.white.withAlpha((180 + (75 * pulse)).round())
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, 6 + 4 * pulse);
-    canvas.drawCircle(Offset(cx, cy), 4 + 2 * pulse, paint);
-    paint.maskFilter = null;
-  }
-
-  // ── Stufe 2: Erwachender ───────────────────────────────────────────────
-  // Klare Umrisslinie, 4 Weltfarb-Punkte, schwacher Aura-Ring
-
-  void _paintStage2(Canvas canvas, Size size) {
-    final cx = size.width / 2;
-    final cy = size.height / 2;
-    final paint = Paint();
-
-    // Schwacher Aura-Ring
-    final auraPulse = 0.3 + 0.7 * (0.5 + 0.5 * sin(animValue * 2 * pi));
-    paint
-      ..color = _kMaterie.withAlpha((30 * auraPulse).round())
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, 30)
-      ..style = PaintingStyle.fill;
-    canvas.drawCircle(Offset(cx, cy), 90, paint);
-    paint.maskFilter = null;
-
-    // Silhouette mit Umrisslinie
-    paint
-      ..color = const Color(0xFF3A3A4E)
-      ..style = PaintingStyle.fill;
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(cx, cy + 30), width: 80, height: 120),
-      paint,
-    );
-    canvas.drawCircle(Offset(cx, cy - 50), 32, paint);
-
-    // Umrisslinie
-    paint
-      ..color = Colors.white.withAlpha(120)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(cx, cy + 30), width: 80, height: 120),
-      paint,
-    );
-    canvas.drawCircle(Offset(cx, cy - 50), 32, paint);
-    paint.style = PaintingStyle.fill;
-
-    // 4 Weltfarb-Punkte
-    final List<MapEntry<Offset, Color>> dots = [
-      MapEntry(Offset(cx - 60, cy - 30), _kMaterie),
-      MapEntry(Offset(cx + 60, cy - 30), _kEnergie),
-      MapEntry(Offset(cx - 60, cy + 50), _kVorhang),
-      MapEntry(Offset(cx + 60, cy + 50), _kUrsprung),
-    ];
-    for (final d in dots) {
-      paint
-        ..color = d.value.withAlpha(200)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 4);
-      canvas.drawCircle(d.key, 5, paint);
-      paint.maskFilter = null;
-      paint.color = d.value;
-      canvas.drawCircle(d.key, 3, paint);
-    }
-  }
-
-  // ── Stufe 3: Wissender ─────────────────────────────────────────────────
-  // 7 Chakra-Punkte entlang der Wirbelsäule, Energielinien, sichtbare Aura
-
-  void _paintStage3(Canvas canvas, Size size) {
-    final cx = size.width / 2;
-    final cy = size.height / 2;
-    final paint = Paint();
-
-    // Aura (stärker als Stufe 2)
-    final auraPulse = 0.5 + 0.5 * sin(animValue * 2 * pi);
-    paint
-      ..color = _kEnergie.withAlpha((40 + (20 * auraPulse).round()))
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, 40)
-      ..style = PaintingStyle.fill;
-    canvas.drawCircle(Offset(cx, cy), 110, paint);
-    paint.maskFilter = null;
-
-    // Silhouette
-    paint
-      ..color = const Color(0xFF322B26)
-      ..style = PaintingStyle.fill;
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(cx, cy + 30), width: 80, height: 120),
-      paint,
-    );
-    canvas.drawCircle(Offset(cx, cy - 50), 32, paint);
-
-    // 7 Chakra-Farben entlang der Wirbelsäule (root → crown)
-    const List<Color> chakraColors = [
-      Color(0xFFE53935), // Wurzel — Rot
-      Color(0xFFFF7043), // Sakral — Orange
-      Color(0xFFFFEE58), // Solarplexus — Gelb
-      Color(0xFF66BB6A), // Herz — Grün
-      Color(0xFF42A5F5), // Hals — Blau
-      Color(0xFF895AD9), // Stirn — Indigo
-      Color(0xFFE091EE), // Krone — Violett
-    ];
-
-    // Y-Positionen: Wurzel (cy+90) bis Krone (cy-90)
-    const double chakraSpacing = 180.0 / 6;
-    final List<Offset> chakraPositions = List.generate(
-      7,
-      (i) => Offset(cx, cy + 90 - i * chakraSpacing),
-    );
-
-    // Energielinien zwischen Chakra-Punkten
-    final linePaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5
-      ..strokeCap = StrokeCap.round;
-    for (int i = 0; i < chakraPositions.length - 1; i++) {
-      final progress = (animValue + i / chakraPositions.length) % 1.0;
-      linePaint.color =
-          chakraColors[i].withAlpha((120 + (80 * progress).round()));
-      canvas.drawLine(chakraPositions[i], chakraPositions[i + 1], linePaint);
-    }
-
-    // Chakra-Punkte
-    for (int i = 0; i < chakraPositions.length; i++) {
-      final pulse = 0.7 + 0.3 * sin(animValue * 2 * pi + i * pi / 3.5);
-      paint
-        ..color = chakraColors[i].withAlpha(120)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 6 * pulse);
-      canvas.drawCircle(chakraPositions[i], 7 * pulse, paint);
-      paint.maskFilter = null;
-      paint.color = chakraColors[i];
-      canvas.drawCircle(chakraPositions[i], 4, paint);
-    }
-  }
-
-  // ── Stufe 4: Meister ───────────────────────────────────────────────────
-  // Vollständig leuchtend, REBAL-Pulsing-Ring, 3 orbitierende Artefakt-Punkte
-
-  void _paintStage4(Canvas canvas, Size size) {
-    final cx = size.width / 2;
-    final cy = size.height / 2;
-    final paint = Paint();
-
-    // Expandierender REBAL-Ring (pulsierend vom Zentrum)
-    final ringPhase = animValue;
-    for (int ring = 0; ring < 3; ring++) {
-      final phase = (ringPhase + ring / 3) % 1.0;
-      final ringRadius = 40 + phase * 80;
-      final ringAlpha = (1.0 - phase);
-      paint
-        ..color = _kVorhang.withAlpha((ringAlpha * 120).round())
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 8)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2;
-      canvas.drawCircle(Offset(cx, cy), ringRadius, paint);
-    }
-    paint
-      ..style = PaintingStyle.fill
-      ..maskFilter = null;
-
-    // Äußere Aura
-    paint
-      ..color = _kVorhang.withAlpha(30)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, 50);
-    canvas.drawCircle(Offset(cx, cy), 120, paint);
-    paint.maskFilter = null;
-
-    // Leuchtende Silhouette
-    paint
-      ..color = const Color(0xFF3A2E50)
-      ..style = PaintingStyle.fill;
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(cx, cy + 30), width: 80, height: 120),
-      paint,
-    );
-    canvas.drawCircle(Offset(cx, cy - 50), 32, paint);
-
-    // Goldener Glow über Silhouette
-    paint
-      ..color = _kVorhang.withAlpha(60)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, 15);
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(cx, cy + 30), width: 84, height: 124),
-      paint,
-    );
-    canvas.drawCircle(Offset(cx, cy - 50), 34, paint);
-    paint.maskFilter = null;
-
-    // 3 orbitierende Artefakt-Punkte
-    const List<Color> orbitColors = [_kMaterie, _kEnergie, _kUrsprung];
-    for (int i = 0; i < 3; i++) {
-      final angle = animValue * 2 * pi + i * (2 * pi / 3);
-      const orbitRadius = 100.0;
-      final orbitX = cx + orbitRadius * cos(angle);
-      final orbitY = cy + orbitRadius * sin(angle) * 0.5; // elliptisch
-      paint
-        ..color = orbitColors[i].withAlpha(160)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 6);
-      canvas.drawCircle(Offset(orbitX, orbitY), 6, paint);
-      paint.maskFilter = null;
-      paint.color = orbitColors[i];
-      canvas.drawCircle(Offset(orbitX, orbitY), 4, paint);
-    }
-  }
-
-  // ── Stufe 5: Erleuchteter ──────────────────────────────────────────────
-  // Torus-Energiefeld, 20 Partikel, Sternfeld-Hintergrund
-
-  void _paintStage5(Canvas canvas, Size size) {
-    final cx = size.width / 2;
-    final cy = size.height / 2;
-    final paint = Paint();
-
-    // Sternfeld (statische Punkte aus seeded random)
-    final rng = Random(42);
-    paint
-      ..color = Colors.white
-      ..maskFilter = null
-      ..style = PaintingStyle.fill;
-    for (int i = 0; i < 60; i++) {
-      final sx = rng.nextDouble() * size.width;
-      final sy = rng.nextDouble() * size.height;
-      final sr = rng.nextDouble() * 1.2 + 0.3;
-      final starPulse =
-          0.4 + 0.6 * (0.5 + 0.5 * sin(animValue * 2 * pi + i * 0.7));
-      paint.color = Colors.white.withAlpha((starPulse * 160).round());
-      canvas.drawCircle(Offset(sx, sy), sr, paint);
-    }
-
-    // Äußere Torus-Ringe (ovale Ellipsen, verschieden geneigt)
-    final torusPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
-    const List<double> torusAngles = [0, 30, 60, 90, 120, 150];
-    for (int i = 0; i < torusAngles.length; i++) {
-      final angle = torusAngles[i] * pi / 180 + animValue * 2 * pi * 0.1;
-      final alpha = 0.5 + 0.5 * sin(animValue * 2 * pi + i * pi / 3);
-      torusPaint.color = _kUrsprung.withAlpha((80 * alpha).round());
-      canvas.save();
-      canvas.translate(cx, cy);
-      canvas.rotate(angle);
-      canvas.drawOval(
-        Rect.fromCenter(center: Offset.zero, width: 180, height: 90),
-        torusPaint,
-      );
-      canvas.restore();
-    }
-
-    // Innere Aura
-    paint
-      ..color = _kUrsprung.withAlpha(50)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, 40)
-      ..style = PaintingStyle.fill;
-    canvas.drawCircle(Offset(cx, cy), 100, paint);
-    paint.maskFilter = null;
-
-    // Leuchtende Silhouette (cyan getönt)
-    paint
-      ..color = const Color(0xFF2B2520)
-      ..style = PaintingStyle.fill;
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(cx, cy + 30), width: 80, height: 120),
-      paint,
-    );
-    canvas.drawCircle(Offset(cx, cy - 50), 32, paint);
-    paint
-      ..color = _kUrsprung.withAlpha(80)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, 20);
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(cx, cy + 30), width: 84, height: 124),
-      paint,
-    );
-    canvas.drawCircle(Offset(cx, cy - 50), 34, paint);
-    paint.maskFilter = null;
-
-    // 20 Partikel im Orbit
-    for (int i = 0; i < 20; i++) {
-      // Verschiedene Orbitradien und Geschwindigkeiten
-      final orbitR = 90 + (i % 4) * 12.0;
-      final speed = 1.0 + (i % 3) * 0.3;
-      final angle = animValue * 2 * pi * speed + i * (2 * pi / 20);
-      final px = cx + orbitR * cos(angle);
-      final py = cy + orbitR * sin(angle) * 0.45; // flacher Orbit
-      final particleAlpha = 0.4 + 0.6 * sin(animValue * 2 * pi + i);
-      final pColor = i % 4 == 0
-          ? _kMaterie
-          : i % 4 == 1
-              ? _kEnergie
-              : i % 4 == 2
-                  ? _kVorhang
-                  : _kUrsprung;
-      paint
-        ..color = pColor.withAlpha((particleAlpha * 200).round())
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 3);
-      canvas.drawCircle(Offset(px, py), 2.5, paint);
-      paint.maskFilter = null;
-    }
-  }
-
-  @override
-  bool shouldRepaint(AvatarPainter oldDelegate) =>
-      oldDelegate.animValue != animValue ||
-      oldDelegate.stage != stage ||
-      oldDelegate.worldBalances != worldBalances;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

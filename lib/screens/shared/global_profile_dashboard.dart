@@ -158,7 +158,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
                             fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 2),
-                      Text('Globales Level $globalLevel · $totalXp XP',
+                      Text('Stufe $globalLevel · $totalXp Punkte',
                           style: const TextStyle(
                               color: Colors.white54, fontSize: 14)),
                     ],
@@ -195,7 +195,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
                       ),
                     ),
                   ),
-                  const Text('Gespeichert & Verlauf',
+                  const Text('Gespeichert und Verlauf',
                       style: TextStyle(color: Colors.white38, fontSize: 14)),
                   const SizedBox(width: 6),
                   const Icon(Icons.chevron_right_rounded,
@@ -213,7 +213,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
                 child: _statTile(
                   emoji: '🔥',
                   value: '$bestStreak',
-                  label: 'Tage-Streak',
+                  label: 'Tage in Folge',
                   color: Colors.orange,
                 ),
               ),
@@ -222,7 +222,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
                 child: _statTile(
                   emoji: '🏆',
                   value: '$unlocked/$totalAch',
-                  label: 'Achievements',
+                  label: 'Erfolge',
                   color: const Color(0xFFFFD54F),
                 ),
               ),
@@ -280,7 +280,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
           if (unlocked > 0) ...[
             const Padding(
               padding: EdgeInsets.only(left: 4, bottom: 10),
-              child: Text('Freigeschaltete Achievements',
+              child: Text('Deine Erfolge',
                   style: TextStyle(
                       color: Colors.white,
                       fontSize: 16,
@@ -349,7 +349,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
                         fontWeight: FontWeight.bold,
                         fontSize: 14)),
               ),
-              Text('Lvl ${p.level} · ${p.totalXp} XP',
+              Text('Stufe ${p.level} · ${p.totalXp} Punkte',
                   style: const TextStyle(color: Colors.white54, fontSize: 14)),
             ],
           ),

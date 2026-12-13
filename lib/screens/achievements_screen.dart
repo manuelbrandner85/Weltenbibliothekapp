@@ -83,11 +83,11 @@ class _AchievementsScreenState extends State<AchievementsScreen>
       case AchievementCategory.explorer:
         return 'Entdecker';
       case AchievementCategory.community:
-        return 'Community';
+        return 'Gemeinschaft';
       case AchievementCategory.knowledge:
         return 'Wissen';
       case AchievementCategory.streak:
-        return 'Streak';
+        return 'Tage in Folge';
       case AchievementCategory.collector:
         return 'Sammler';
       case AchievementCategory.creator:

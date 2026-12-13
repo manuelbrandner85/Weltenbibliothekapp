@@ -6,6 +6,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../data/everyday_tricks.dart';
 import '../../screens/materie/world_today_screen.dart';
 import '../../screens/ursprung/nature_place_screen.dart';
+import '../../screens/ursprung/planet/voelker_daten.dart';
 import '../../services/free_api_service.dart';
 import '../../services/geocoder_service.dart';
 import '../../services/moon_calculator.dart';
@@ -13,6 +14,7 @@ import '../../services/spirit_day.dart';
 import '../../services/spirit_store.dart';
 import '../../services/storage_service.dart';
 import '../../services/vorhang_symbols_service.dart';
+import '../../services/welten_wissen_service.dart';
 import '../../services/world_today.dart';
 import 'chat_tool_cards.dart';
 
@@ -60,6 +62,10 @@ final _tools = <String, List<_Tool>>{
         (_) async => 'Zusammen atmen: 3 Minuten'),
     _Tool(Icons.help_outline, 'Frage des Tages', 'Eine Frage, alle antworten',
         (_) async => 'Frage des Tages: ${dayQuestion(DateTime.now())}'),
+    const _Tool(Icons.people, 'Volk vorstellen',
+        'Ein Volk und seine Sprache als Karte teilen', _people),
+    const _Tool(Icons.history_edu, 'Alten Text teilen',
+        'Einen Urtext mit Übersetzung zeigen', _oldText),
   ],
   'vorhang': [
     const _Tool(Icons.quiz, 'Durchschaut?',
@@ -362,6 +368,33 @@ Future<String?> _nature(BuildContext context) async {
   final i = await _choose(
       context, 'Welcher Ort?', [for (final p in naturePlaces) (p.name, '')]);
   return i == null ? null : 'Naturort: ${naturePlaces[i].name}';
+}
+
+Future<String?> _people(BuildContext context) async {
+  final i = await _choose(context, 'Welches Volk?',
+      [for (final v in kVoelker) (v.name, '${v.region} · ${v.sprache}')]);
+  if (i == null) return null;
+  final v = kVoelker[i];
+  return 'Volk: ${v.name}\n${v.region}. Sprache: ${v.sprache}.';
+}
+
+Future<String?> _oldText(BuildContext context) async {
+  final List<AltTextInfo> texte;
+  try {
+    texte = await WeltenWissenService().texte();
+  } catch (e) {
+    debugPrint('old texts: $e');
+    if (context.mounted) {
+      _say(context, 'Die alten Texte sind gerade nicht erreichbar.');
+    }
+    return null;
+  }
+  if (!context.mounted) return null;
+  final i = await _choose(context, 'Welcher Text?',
+      [for (final t in texte) (t.titel, '${t.sprachName} · ${t.stelle}')]);
+  if (i == null) return null;
+  final t = texte[i];
+  return 'Alter Text: ${t.titel}\n${t.stelle}, ${t.sprachName}.';
 }
 
 // ── Vorhang ──

@@ -2,6 +2,8 @@
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'achievement_service.dart';
+
 class LehreProgress {
   LehreProgress._();
 
@@ -26,6 +28,9 @@ class LehreProgress {
     final k = keyOf(lehreId, lesson);
     done ? all.add(k) : all.remove(k);
     await p.setStringList(_key, all.toList()..sort());
+    for (final e in const ['lektionen_10', 'lektionen_50']) {
+      AchievementService().setProgress(e, all.length).ignore();
+    }
     return all;
   }
 

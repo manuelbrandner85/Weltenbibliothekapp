@@ -384,6 +384,111 @@ const _bVersunkeneWelten15 = AktenBild(
       'ent_in_Antarctica_c1947.jpg',
 );
 
+const _qVisSmith = AktenQuelle(
+  'Smithsonian Magazine: Das Rätsel der alten Pyramiden Bosniens',
+  'https://www.smithsonianmag.com/history/the-mystery-of-bosnias-ancient-pyra'
+  'mids-148990462/',
+);
+
+const _qVisWiki = AktenQuelle(
+  'Wikipedia (englisch): Aussagen über Pyramiden in Bosnien',
+  'https://en.wikipedia.org/wiki/Bosnian_pyramid_claims',
+);
+
+const _qVisArch = AktenQuelle(
+  'Archaeology Magazine: Bericht über Visoko, 27. April 2006',
+  'https://archive.archaeology.org/online/features/osmanagic/',
+);
+
+const _qVisChol = AktenQuelle(
+  'Wikipedia (englisch): Große Pyramide von Cholula',
+  'https://en.wikipedia.org/wiki/Great_Pyramid_of_Cholula',
+);
+
+const _qVisChina = AktenQuelle(
+  'Wikipedia (englisch): Chinesische Pyramiden',
+  'https://en.wikipedia.org/wiki/Chinese_pyramids',
+);
+
+const _qVisCaral = AktenQuelle(
+  'UNESCO: Heilige Stadt Caral-Supe',
+  'https://whc.unesco.org/en/list/1269',
+);
+
+const _qVisGunung = AktenQuelle(
+  'Wikipedia (englisch): Gunung Padang',
+  'https://en.wikipedia.org/wiki/Gunung_Padang',
+);
+
+const _qVisGiza = AktenQuelle(
+  'Wikipedia (englisch): Große Pyramide von Gizeh',
+  'https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza',
+);
+
+const _qVisMerer = AktenQuelle(
+  'Wikipedia (englisch): Tagebuch des Merer',
+  'https://en.wikipedia.org/wiki/Diary_of_Merer',
+);
+
+const _bVersunkeneWelten20 = AktenBild(
+  datei: 'akten/versunkene_welten_20.webp',
+  breite: 960,
+  hoehe: 720,
+  text:
+      'Der Hügel Plješevica bei Visoko, von den Ausgräbern Mondpyramide '
+      'genannt.',
+  herkunft: 'Radosław Botev, CC BY-SA 2.5, Wikimedia Commons',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Alleged_Moon_Pyramid_in_Visoko'
+      '.jpg',
+);
+
+const _bVersunkeneWelten19 = AktenBild(
+  datei: 'akten/versunkene_welten_19.webp',
+  breite: 1000,
+  hoehe: 750,
+  text: 'Freigelegte Steinplatten an der Visočica bei Visoko.',
+  herkunft: 'Mhare, gemeinfrei, Wikimedia Commons',
+  url: 'https://commons.wikimedia.org/wiki/File:ExcavationsVisocica3.jpg',
+);
+
+const _bVersunkeneWelten21 = AktenBild(
+  datei: 'akten/versunkene_welten_21.webp',
+  breite: 1280,
+  hoehe: 864,
+  text:
+      'Die Kirche auf der Pyramide von Cholula in Mexiko, 1948. Der Hügel '
+      'darunter ist von Menschen gebaut.',
+  herkunft: 'Janice Waltzer, CC BY 2.0, Wikimedia Commons',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Cholula_church_atop_pyramid.jpg',
+);
+
+const _bVersunkeneWelten22 = AktenBild(
+  datei: 'akten/versunkene_welten_22.webp',
+  breite: 852,
+  hoehe: 1280,
+  text:
+      'Der Grabhügel des Kaisers Cheng aus der Han-Zeit bei Xianyang in '
+      'China, aus dem Flugzeug gesehen.',
+  herkunft: 'Legolas1024, CC BY-SA 4.0, Wikimedia Commons',
+  url:
+      'https://commons.wikimedia.org/wiki/File:%E6%BC%A2%E5%AD%9D%E6%88%90%E7'
+      '%9A%87%E5%B8%9D%E9%99%B5%C2%B7%E5%BB%B6%E9%99%B5%C2%B7%E5%92%B8%E9%99%'
+      'BD%C2%B7%EF%BC%88%E4%BF%AF%EF%BC%89.jpg',
+);
+
+const _bVersunkeneWelten23 = AktenBild(
+  datei: 'akten/versunkene_welten_23.webp',
+  breite: 1000,
+  hoehe: 664,
+  text: 'Die Steinterrassen von Gunung Padang auf Java.',
+  herkunft: 'RaiyaniM, CC BY-SA 4.0, Wikimedia Commons',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Situs_Megalitikum_Gunung_Padan'
+      'g_Cianjur.jpg',
+);
+
 const versunkeneWeltenBereich = AktenBereich(
   id: 'versunkene_welten',
   titel: 'Versunkene Welten',
@@ -1038,6 +1143,131 @@ const versunkeneWeltenBereich = AktenBereich(
       frage: 'Was würdest du auf eine Karte schreiben, wenn du nur vom '
           'Hörensagen weißt, was hinter der Küste liegt?',
       quellen: [_qWikiPiri, _qWikiVostok, _qWikiHighjump],
+    ),
+    AktenThema(
+      id: 'versunkene_welten_visoko',
+      titel: 'Visoko und die Frage nach anderen Pyramiden',
+      zeit: '2005 bis heute',
+      kurz:
+          'Ein spitzer Hügel in Bosnien, sechs Bohrlöcher und Pyramiden auf '
+          'drei Kontinenten.',
+      titelbild: _bVersunkeneWelten20,
+      erzaehlt:
+          'Über der Stadt Visoko steht ein Berg mit fast geraden Kanten. Der '
+          'Unternehmer Semir Osmanagić erklärte im Oktober 2005, die Visočica '
+          'sei eine Pyramide aus Menschenhand, höher als die in Gizeh und '
+          'mehr als 12.000 Jahre alt. Später nannte er für Blätter aus den '
+          'Tunneln ein Alter von 34.000 Jahren. Sein Team berichtet von '
+          'stehenden Wellen auf dem Gipfel und einem Gangsystem im '
+          'Untergrund. Andere verbinden das mit Gizeh: Auch dort seien keine '
+          'Mumien gefunden worden, also könne die Pyramide ein Kraftwerk '
+          'gewesen sein. Besucher erzählen von Lichtern und einer besonderen '
+          'Ruhe am Berg.',
+      unterlagen:
+          'Ein Team der Universität Tuzla unter Sejfudin Vrabac ließ 2006 '
+          'sechs Löcher von 3 bis 17 Metern Tiefe bohren. Es fand Schichten '
+          'aus Konglomerat, Ton und Sandstein, wie sie in der Gegend '
+          'natürlich vorkommen. Die glatten Platten erklären Geologen damit, '
+          'dass solche Schichten beim Heben in Stücke brechen. Der Geologe '
+          'Robert Schoch, der selbst ungewöhnliche Thesen zur Sphinx '
+          'vertritt, kam nach zehn Tagen vor Ort zum gleichen Ergebnis. Der '
+          'ägyptische Geologe Aly Barakat hielt einen natürlichen Hügel für '
+          'möglich, den Menschen nachgeformt haben. Auf dem Gipfel liegen '
+          'Reste der mittelalterlichen Burg Visoki, deshalb protestierten '
+          'Archäologen gegen das Graben. Auf der Energie-Karte dieser App ist '
+          'Visoko als Ort eingetragen.',
+      stationen: [
+        AktenStation(
+          'April 2005',
+          'Osmanagić sieht die Hügel von Visoko zum ersten Mal.',
+        ),
+        AktenStation(
+          'Oktober 2005',
+          'Er stellt seine These öffentlich vor.',
+        ),
+        AktenStation(
+          'April 2006',
+          'Die Grabungen an der Visočica beginnen.',
+        ),
+        AktenStation(
+          '8. Mai 2006',
+          'Die Geologen aus Tuzla geben ihr Ergebnis bekannt.',
+        ),
+        AktenStation(
+          'Sommer 2006',
+          'Robert Schoch untersucht den Ort zehn Tage lang.',
+        ),
+        AktenStation(
+          'März 2024',
+          'Ein Aufsatz über Gunung Padang auf Java wird zurückgezogen.',
+        ),
+      ],
+      abschnitte: [
+        AktenAbschnitt(
+          'Was vor Ort zu sehen ist',
+          'Die Ausgräber legten an den Hängen große Platten frei, die wie ein '
+          'Pflaster liegen. Osmanagić sieht darin gegossenen Beton, Geologen '
+          'sehen natürliches Konglomerat. Eine Geologin, die für ihn '
+          'gearbeitet hatte, sagte einer Zeitung, Schriftzeichen auf '
+          'Felsblöcken seien bei ihrem ersten Besuch noch nicht da gewesen. '
+          'Osmanagić veröffentlichte dazu ein Dementi. Für die Stadt kamen '
+          'mit den Grabungen Besucher, Arbeit und Stolz in einer Gegend, die '
+          'der Krieg schwer getroffen hatte.',
+          quellen: [_qVisSmith, _qVisWiki],
+          bilder: [_bVersunkeneWelten19],
+        ),
+        AktenAbschnitt(
+          'Wer hätte dort bauen können',
+          'Der Archäologe Curtis Runnels von der Universität Boston verweist '
+          'auf die Eiszeit. Vor 27.000 bis 12.000 Jahren lebten auf dem '
+          'Balkan kleine Gruppen von Jägern und Sammlern, deren Lagerplätze '
+          'man kennt. Werkzeug für einen Bau dieser Größe ist von ihnen nicht '
+          'überliefert. Archäologen aus mehreren Ländern unterschrieben eine '
+          'Erklärung, dass das Geld besser den bekannten Fundorten Bosniens '
+          'zugute käme.',
+          quellen: [_qVisArch, _qVisSmith],
+        ),
+        AktenAbschnitt(
+          'Pyramiden, die lange wie Hügel aussahen',
+          'Dass ein Bauwerk unter Gras verschwindet, kommt vor. Die Pyramide '
+          'von Cholula in Mexiko misst an der Seite rund 300 Meter und ist '
+          'mit 4,45 Millionen Kubikmetern die größte der Welt nach '
+          'Rauminhalt. Forscher gruben ab 1931 Tunnel von insgesamt etwa 8 '
+          'Kilometern hinein und fanden Mauern mehrerer Bauphasen. In China '
+          'liegen nordwestlich von Xi’an rund 38 Grabhügel von Kaisern und '
+          'ihren Verwandten. In Caral in Peru stehen Plattformbauten, die '
+          'rund 5.000 Jahre alt sind.',
+          quellen: [_qVisChol, _qVisChina, _qVisCaral],
+          bilder: [_bVersunkeneWelten21, _bVersunkeneWelten22],
+        ),
+        AktenAbschnitt(
+          'Der Streit um Gunung Padang',
+          'Auch auf Java geht es um einen Hügel und sein Alter. Ein Team um '
+          'Danny Hilman Natawidjaja schrieb im Oktober 2023, im Inneren '
+          'stecke ein bis zu 27.000 Jahre altes Bauwerk. Datiert worden waren '
+          'aber Bodenproben ohne Werkzeug oder andere Spuren von Menschen. '
+          'Der Verlag Wiley zog den Aufsatz im März 2024 aus diesem Grund '
+          'zurück. Der Ort steht auch bei den Forschungsstätten im Ursprung.',
+          quellen: [_qVisGunung],
+          bilder: [_bVersunkeneWelten23],
+        ),
+        AktenAbschnitt(
+          'Gizeh: Grab oder Kraftwerk',
+          'In der Königskammer steht ein Sarkophag aus Granit, eine Mumie '
+          'wurde dort nicht gefunden. Wahrscheinlich wurde die Pyramide schon '
+          'im Altertum ausgeraubt. In den Kammern über dem Raum stehen Namen '
+          'von Arbeitstrupps mit dem Namen des Königs Cheops. 2013 fanden '
+          'Forscher am Roten Meer das Tagebuch des Merer. Er fuhr mit etwa 40 '
+          'Männern Kalkstein aus Tura nach Gizeh, rund 200 Blöcke im Monat. '
+          'Spuren von Anlagen zur Stromerzeugung kommen in diesen Quellen '
+          'nicht vor.',
+          quellen: [_qVisGiza, _qVisMerer],
+        ),
+      ],
+      frage:
+          'Woran würdest du vor Ort erkennen, ob ein Hügel gewachsen oder '
+          'gebaut ist?',
+      quellen: [_qVisWiki, _qVisSmith, _qVisChol, _qVisGunung, _qVisMerer],
     ),
   ],
 );

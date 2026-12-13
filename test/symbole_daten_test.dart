@@ -74,6 +74,14 @@ void main() {
         for (final b in [s.bild, s.zeichnung]) {
           if (b == null) continue;
           expect(b.urheber.trim(), isNotEmpty, reason: s.id);
+          if (b.eigen) {
+            expect(File('pages_extra/${b.datei}').existsSync(), isTrue,
+                reason: s.id);
+            expect(b.voll, startsWith('https://'), reason: s.id);
+            expect(b.seite, isEmpty, reason: s.id);
+            expect(b.zeigt, isNotEmpty, reason: s.id);
+            continue;
+          }
           expect(b.lizenz, matches(frei), reason: s.id);
           expect(b.lizenz, isNot(matches(RegExp(r'\b(NC|ND)\b'))));
           for (final url in [b.klein, b.vorschau, b.voll]) {
@@ -96,7 +104,7 @@ void main() {
         for (final g in symbolGruppen) g.asset,
       ];
       for (final a in assets) {
-        if (a.isEmpty || a.startsWith('gezeichnet:')) continue;
+        if (a.isEmpty) continue;
         expect(File(a).existsSync(), isTrue, reason: a);
       }
     });

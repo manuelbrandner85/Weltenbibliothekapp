@@ -10,18 +10,22 @@ import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 import '../../services/account_service.dart';
+import '../../services/live_room.dart' show worldNames;
+import '../../services/nachrichten/mitteilung.dart';
+import '../../services/nachrichten/neues_im_bestand.dart';
 import '../../services/supabase_service.dart' show mergeNotifications;
 import '../../services/unified_profile_service.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
-// NOTIFICATION CENTER — Echtzeit-Benachrichtigungen
-// Supabase notifications-Tabelle + Realtime INSERT/UPDATE
+// The one list of notifications for all four worlds: messages of the server
+// (Supabase notifications, live) and what is new in the library (this phone).
 // ═══════════════════════════════════════════════════════════════════════════
 
 class NotificationCenterScreen extends StatefulWidget {
-  final String world; // 'materie' | 'energie'
+  const NotificationCenterScreen({super.key, this.laden});
 
-  const NotificationCenterScreen({super.key, required this.world});
+  /// Replaces the server in tests.
+  final Future<List<Map<String, dynamic>>> Function()? laden;
 
   @override
   State<NotificationCenterScreen> createState() =>
@@ -29,27 +33,21 @@ class NotificationCenterScreen extends StatefulWidget {
 }
 
 class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
-  final _supabase = Supabase.instance.client;
+  SupabaseClient get _supabase => Supabase.instance.client;
   List<Map<String, dynamic>> _notifs = [];
   bool _loading = true;
   String? _error;
   RealtimeChannel? _channel;
 
-  bool get _isEnergie => widget.world == 'energie';
-  Color get _accent =>
-      _isEnergie ? const Color(0xFFCE31E8) : const Color(0xFFE53935);
-  Color get _accentLight =>
-      _isEnergie ? const Color(0xFFE091EE) : const Color(0xFFEF9A9A);
-  Color get _bg =>
-      _isEnergie ? const Color(0xFF080706) : const Color(0xFF090706);
-  Color get _card =>
-      _isEnergie ? const Color(0xFF100E0C) : const Color(0xFF120F0E);
+  static const _accent = Color(0xFFEBBE3A);
+  static const _accentLight = Color(0xFFF2D27A);
+  static const _card = Color(0xFF120F0D);
 
   @override
   void initState() {
     super.initState();
     _loadNotifications();
-    _subscribeRealtime();
+    if (widget.laden == null) _subscribeRealtime();
   }
 
   @override
@@ -88,50 +86,44 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
         _error = null;
       });
     }
+    final neues = await NeuesImBestand.instance.liste();
+    List<Map<String, dynamic>> vomServer = const [];
+    String? fehler;
     try {
-      final id = _identity();
-      if (id == null) {
-        if (mounted) {
-          setState(() {
-            _loading = false;
-            _notifs = [];
-          });
-        }
-        return;
-      }
-      List<Map<String, dynamic>> result;
-      if (id.$1 == 'legacy_user_id') {
-        // InvisibleAuth: RLS blockiert Direktzugriff -> ueber Worker laden.
-        result = await AccountService.instance.getNotifications(userId: id.$2);
-      } else {
-        final raw = await _supabase
-            .from('notifications')
-            .select('*')
-            .eq(id.$1, id.$2)
-            .order('created_at', ascending: false)
-            .limit(100);
-        result = (raw as List).cast<Map<String, dynamic>>();
-        final other = _otherId;
-        if (other != null) {
-          result = mergeNotifications(result,
-              await AccountService.instance.getNotifications(userId: other));
-        }
-      }
-
-      if (mounted) {
-        setState(() {
-          _notifs = result;
-          _loading = false;
-        });
-      }
+      vomServer = await (widget.laden ?? _vomServer)();
     } catch (e) {
-      if (mounted) {
-        setState(() {
-          _error = 'Benachrichtigungen konnten nicht geladen werden.';
-          _loading = false;
-        });
-      }
+      debugPrint('Benachrichtigungen laden: $e');
+      fehler = 'Deine Nachrichten konnten gerade nicht geladen werden.';
     }
+    if (!mounted) return;
+    setState(() {
+      _notifs = mergeNotifications(vomServer, neues);
+      _error = fehler;
+      _loading = false;
+    });
+  }
+
+  Future<List<Map<String, dynamic>>> _vomServer() async {
+    final id = _identity();
+    if (id == null) return const [];
+    if (id.$1 == 'legacy_user_id') {
+      // InvisibleAuth: RLS blockiert Direktzugriff -> ueber Worker laden.
+      return AccountService.instance
+          .getNotifications(userId: id.$2, throwErrors: true);
+    }
+    final raw = await _supabase
+        .from('notifications')
+        .select('*')
+        .eq(id.$1, id.$2)
+        .order('created_at', ascending: false)
+        .limit(100);
+    final result = List<Map<String, dynamic>>.from(raw);
+    final other = _otherId;
+    if (other == null) return result;
+    return mergeNotifications(
+        result,
+        await AccountService.instance
+            .getNotifications(userId: other, throwErrors: true));
   }
 
   void _subscribeRealtime() {
@@ -145,7 +137,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
     // Prevent duplicate channels if called more than once
     _channel?.unsubscribe();
 
-    _channel = _supabase.channel('notif_center_${widget.world}')
+    _channel = _supabase.channel('notif_center')
       ..onPostgresChanges(
         event: PostgresChangeEvent.insert,
         schema: 'public',
@@ -186,32 +178,25 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
   }
 
   Future<void> _markAsRead(String id) async {
+    if (id.startsWith(NeuesImBestand.vorsilbe)) {
+      await NeuesImBestand.instance.alsGelesen(id);
+      _setRead(id);
+      return;
+    }
+    _setRead(id);
+    if (widget.laden != null) return;
     try {
       if (_isLegacy) {
         final me = _identity();
         if (me == null) return;
         await AccountService.instance
             .markNotificationsRead(userId: me.$2, id: id);
-        // Lokal aktualisieren (kein Realtime fuer Legacy).
-        if (mounted) {
-          setState(() {
-            final idx = _notifs.indexWhere((n) => n['id'] == id);
-            if (idx >= 0) {
-              _notifs[idx] = {..._notifs[idx], 'is_read': true};
-            }
-          });
-        }
         return;
       }
       final other = _otherId;
-      if (other != null &&
-          await AccountService.instance
-              .markNotificationsRead(userId: other, id: id) &&
-          mounted) {
-        final idx = _notifs.indexWhere((n) => n['id'] == id);
-        if (idx >= 0) {
-          setState(() => _notifs[idx] = {..._notifs[idx], 'is_read': true});
-        }
+      if (other != null) {
+        await AccountService.instance
+            .markNotificationsRead(userId: other, id: id);
       }
       // Beide Spalten setzen -- die App nutzt an verschiedenen Stellen
       // read_at (dieser Screen) UND is_read (Badge-Button). Sonst springt
@@ -227,9 +212,32 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
     }
   }
 
+  void _setRead(String id) {
+    if (!mounted) return;
+    final idx = _notifs.indexWhere((n) => n['id'] == id);
+    if (idx < 0) return;
+    setState(() => _notifs[idx] = {..._notifs[idx], 'is_read': true});
+  }
+
+  Future<void> _open(Mitteilung m) async {
+    final bote = ScaffoldMessenger.of(context);
+    if (!m.gelesen && m.id.isNotEmpty) unawaited(_markAsRead(m.id));
+    final offen = await oeffneMitteilung(context, {'type': m.art, ...m.data});
+    if (!offen && m.hatZiel) {
+      bote.showSnackBar(const SnackBar(
+          content: Text('Das lässt sich gerade nicht öffnen. Vielleicht gibt '
+              'es den Inhalt nicht mehr.')));
+    }
+  }
+
   /// Loescht eine Notification ueber den Worker (InvisibleAuth-tauglich).
   /// Gibt true zurueck wenn die Kachel weggewischt werden darf.
   Future<bool> _deleteNotification(String id) async {
+    if (id.startsWith(NeuesImBestand.vorsilbe)) {
+      await NeuesImBestand.instance.loesche(id);
+      if (mounted) setState(() => _notifs.removeWhere((n) => n['id'] == id));
+      return true;
+    }
     final uid =
         _supabase.auth.currentUser?.id ?? UnifiedProfileService.instance.userId;
     if (uid == null) return false;
@@ -251,9 +259,6 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
 
   /// Loescht ALLE Notifications des Users.
   Future<void> _deleteAll() async {
-    final uid =
-        _supabase.auth.currentUser?.id ?? UnifiedProfileService.instance.userId;
-    if (uid == null) return;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
@@ -261,7 +266,8 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
         title:
             const Text('Alle löschen?', style: TextStyle(color: Colors.white)),
         content: const Text(
-          'Alle Benachrichtigungen werden unwiderruflich entfernt.',
+          'Alle Benachrichtigungen aus allen Welten werden entfernt. '
+          'Das lässt sich nicht rückgängig machen.',
           style: TextStyle(color: Colors.white70),
         ),
         actions: [
@@ -277,6 +283,15 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
       ),
     );
     if (confirmed != true) return;
+    await NeuesImBestand.instance.loesche();
+    if (mounted) {
+      setState(() => _notifs
+          .removeWhere(
+              (n) => '${n['id']}'.startsWith(NeuesImBestand.vorsilbe)));
+    }
+    final uid =
+        _supabase.auth.currentUser?.id ?? UnifiedProfileService.instance.userId;
+    if (uid == null) return;
     final other = _otherId;
     final ok =
         await AccountService.instance.deleteAllNotifications(userId: uid) &&
@@ -293,9 +308,18 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
   }
 
   Future<void> _markAllRead() async {
+    if (_notifs.where((n) => !_isRead(n)).isEmpty) return;
+    await NeuesImBestand.instance.alsGelesen();
+    if (mounted) {
+      final now = DateTime.now().toIso8601String();
+      setState(() => _notifs = [
+            for (final n in _notifs)
+              _isRead(n) ? n : {...n, 'read_at': now, 'is_read': true},
+          ]);
+    }
+    if (widget.laden != null) return;
     final id = _identity();
     if (id == null) return;
-    if (_notifs.where((n) => !_isRead(n)).isEmpty) return;
     try {
       if (id.$1 == 'legacy_user_id') {
         await AccountService.instance.markNotificationsRead(userId: id.$2);
@@ -313,18 +337,6 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
           await AccountService.instance.markNotificationsRead(userId: other);
         }
       }
-      // Lokal sofort aktualisieren (Realtime-UPDATE folgt bei UUID)
-      if (mounted) {
-        setState(() {
-          final now = DateTime.now().toIso8601String();
-          _notifs = _notifs.map((n) {
-            if (!_isRead(n)) {
-              return {...n, 'read_at': now, 'is_read': true};
-            }
-            return n;
-          }).toList();
-        });
-      }
     } catch (e) {
       if (kDebugMode)
         debugPrint('notification_center_screen: silent catch -> $e');
@@ -341,61 +353,9 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
 
   int get _unreadCount => _notifs.where((n) => !_isRead(n)).length;
 
-  IconData _typeIcon(String? type) {
-    switch (type) {
-      case 'message':
-        return Icons.chat_bubble_outline;
-      case 'like':
-        return Icons.favorite_outline;
-      case 'follow':
-        return Icons.person_add_outlined;
-      case 'achievement':
-        return Icons.emoji_events_outlined;
-      case 'system':
-        return Icons.info_outline;
-      default:
-        return Icons.notifications_outlined;
-    }
-  }
-
-  Color _typeColor(String? type) {
-    switch (type) {
-      case 'message':
-        return const Color(0xFF42A5F5);
-      case 'like':
-        return const Color(0xFFEF5350);
-      case 'follow':
-        return const Color(0xFF66BB6A);
-      case 'achievement':
-        return const Color(0xFFFFD54F);
-      case 'system':
-        return const Color(0xFF78909C);
-      default:
-        return const Color(0xFF9E9E9E);
-    }
-  }
-
-  String _typeLabelDe(String? type) {
-    switch (type) {
-      case 'message':
-        return 'Nachricht';
-      case 'like':
-        return 'Gefällt mir';
-      case 'follow':
-        return 'Neuer Follower';
-      case 'achievement':
-        return 'Erfolg';
-      case 'system':
-        return 'System';
-      default:
-        return 'Info';
-    }
-  }
-
-  String _relativeTime(String? iso) {
-    if (iso == null) return '';
+  String _relativeTime(DateTime? dt) {
+    if (dt == null) return '';
     try {
-      final dt = DateTime.parse(iso).toLocal();
       final diff = DateTime.now().difference(dt);
       if (diff.inSeconds < 60) return 'Gerade eben';
       if (diff.inMinutes < 60) return 'vor ${diff.inMinutes} Min.';
@@ -420,15 +380,16 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
         world: WBWorld.neutral,
         titleWidget: Row(
           children: [
-            Icon(Icons.notifications, color: _accentLight, size: 20),
-            const SizedBox(width: 10),
-            Text(
-              'Benachrichtigungen',
-              style: GoogleFonts.inter(
-                color: Colors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.w400,
-                letterSpacing: 0.4,
+            Flexible(
+              child: Text(
+                'Nachrichten',
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.inter(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w400,
+                  letterSpacing: 0.4,
+                ),
               ),
             ),
             if (_unreadCount > 0) ...[
@@ -442,7 +403,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
                 child: Text(
                   '$_unreadCount',
                   style: const TextStyle(
-                      color: Colors.white,
+                      color: Colors.black,
                       fontSize: 14,
                       fontWeight: FontWeight.bold),
                 ),
@@ -452,21 +413,23 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
         ),
         actions: [
           if (_unreadCount > 0)
-            TextButton.icon(
+            IconButton(
+              tooltip: 'Alle als gelesen markieren',
               onPressed: _markAllRead,
-              icon: Icon(Icons.done_all, color: _accentLight, size: 18),
-              label: Text(
-                'Alle gelesen',
-                style: TextStyle(color: _accentLight, fontSize: 14),
-              ),
+              icon: const Icon(Icons.done_all, color: _accentLight, size: 20),
             ),
           if (_notifs.isNotEmpty)
             IconButton(
               tooltip: 'Alle löschen',
               onPressed: _deleteAll,
-              icon: Icon(Icons.delete_sweep_outlined,
+              icon: const Icon(Icons.delete_sweep_outlined,
                   color: _accentLight, size: 20),
             ),
+          IconButton(
+            tooltip: 'Einstellen, was das Handy meldet',
+            onPressed: () => Navigator.pushNamed(context, '/notifications'),
+            icon: const Icon(Icons.tune_rounded, color: _accentLight, size: 20),
+          ),
         ],
       ),
       body: Stack(
@@ -495,8 +458,9 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
 
   Widget _buildBody() {
     if (_loading) return _buildSkeleton();
-    if (_error != null) return _buildError();
+    if (_error != null && _notifs.isEmpty) return _buildError();
     if (_notifs.isEmpty) return _buildEmpty();
+    final oben = _error == null ? 0 : 1;
 
     return RefreshIndicator(
       onRefresh: _loadNotifications,
@@ -506,21 +470,45 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
         physics: const BouncingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics()),
         padding: const EdgeInsets.symmetric(vertical: 8),
-        itemCount: _notifs.length,
-        itemBuilder: (ctx, i) => _buildNotifTile(_notifs[i]),
+        itemCount: _notifs.length + oben,
+        itemBuilder: (ctx, i) => i < oben
+            ? Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '$_error Unten siehst du nur, was neu in der '
+                        'Bibliothek ist.',
+                        style: const TextStyle(
+                            color: Colors.white70, fontSize: 14),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _loadNotifications,
+                      child: const Text('Noch einmal'),
+                    ),
+                  ],
+                ),
+              )
+            : _buildNotifTile(_notifs[i - oben]),
       ),
     );
   }
 
   Widget _buildNotifTile(Map<String, dynamic> n) {
+    final m = Mitteilung(n);
     final read = _isRead(n);
-    final type = n['type'] as String?;
-    final icon = _typeIcon(type);
-    final color = _typeColor(type);
-    final title = (n['title'] as String?) ?? _typeLabelDe(type);
-    final body = (n['body'] as String?) ?? (n['message'] as String?) ?? '';
-    final time = _relativeTime(n['created_at'] as String?);
+    final icon = m.icon;
+    final color = m.welt.isEmpty
+        ? _accent
+        : context.wb.palette(WBWorld.values.byName(m.welt)).primary;
+    final title = m.titel;
+    final body = m.text;
+    final time = _relativeTime(m.wann);
     final id = n['id'] as String?;
+    final herkunft = [worldNames[m.welt] ?? 'Ganze Bibliothek', m.artName]
+        .join(' · ');
 
     return Dismissible(
       key: ValueKey(id),
@@ -536,9 +524,8 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
         return _deleteNotification(id);
       },
       child: GestureDetector(
-        onTap: () {
-          if (!read && id != null) _markAsRead(id);
-        },
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _open(m),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 250),
           margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -586,16 +573,8 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
                                 fontWeight:
                                     read ? FontWeight.w500 : FontWeight.bold,
                               ),
-                              maxLines: 1,
+                              maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            time,
-                            style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.35),
-                              fontSize: 14,
                             ),
                           ),
                         ],
@@ -606,32 +585,22 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
                           body,
                           style: TextStyle(
                             color: Colors.white
-                                .withValues(alpha: read ? 0.4 : 0.65),
+                                .withValues(alpha: read ? 0.55 : 0.75),
                             fontSize: 14,
                           ),
-                          maxLines: 2,
+                          maxLines: 3,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ],
                       const SizedBox(height: 6),
                       Row(
                         children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 8, vertical: 3),
-                            decoration: WBBoxDecoration(
-                              color: color.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(6),
-                            ),
+                          Expanded(
                             child: Text(
-                              _typeLabelDe(type),
-                              style: TextStyle(
-                                  color: color,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600),
+                              time.isEmpty ? herkunft : '$herkunft · $time',
+                              style: TextStyle(color: color, fontSize: 14),
                             ),
                           ),
-                          const Spacer(),
                           if (!read)
                             Container(
                               width: 8,
@@ -714,7 +683,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
               color: Colors.white.withValues(alpha: 0.2), size: 72),
           const SizedBox(height: 20),
           Text(
-            'Keine Benachrichtigungen',
+            'Keine Nachrichten',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.5),
               fontSize: 20,
@@ -723,7 +692,8 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Du bist auf dem neuesten Stand.',
+            'Hier steht, was in allen vier Welten für dich ankommt.',
+            textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.3),
               fontSize: 14,
@@ -755,7 +725,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
             label: const Text('Erneut versuchen'),
             style: ElevatedButton.styleFrom(
               backgroundColor: _accent,
-              foregroundColor: Colors.white,
+              foregroundColor: Colors.black,
             ),
           ),
         ],

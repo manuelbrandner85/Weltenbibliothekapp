@@ -3,7 +3,7 @@ import { logAudit } from '../../lib/admin-helpers.js';
 import { aiJson } from '../../lib/ai.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
-import { WORKSHOP_BRANCHES, WORKSHOP_WORLDS, WORLD_CODE_PREFIX, ensureTestQuestions, fetchExistingBranches, matchExistingBranch, normSources, normTestQuestions, normWorld, snapshotModule, tableForWorld } from '../../lib/workshop.js';
+import { MIN_LENGTH, WORKSHOP_BRANCHES, WORKSHOP_WORLDS, WORLD_CODE_PREFIX, contentErrors, ensureTestQuestions, fetchExistingBranches, matchExistingBranch, normSources, normTestQuestions, releaseErrors, normWorld, snapshotModule, tableForWorld } from '../../lib/workshop.js';
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -99,7 +99,7 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
             '  case_study (eine konkrete Fallgeschichte, 150-350 Worte),',
             '  exercise_description (1-3 praktische Uebungen, 100-300 Worte),',
             '  xp_reward (Integer zwischen 50 und 200, je nach Schwierigkeit),',
-            '  test_questions (Array von 3-5 Quiz-Fragen, je { "question": "...", "options": [4 Antworten], "answer_index": 0-3 }),',
+            '  test_questions (Array von 3-5 Quiz-Fragen, je { "question": "...", "options": [4 Antworten], "correct_index": 0-3, "explanation": "warum die Antwort stimmt" }),',
             '  sources (Array von 2-4 Quellen/Belegen, je { "title": "...", "url": "..." } -- seriose, real existierende Quellen).',
             'Inhalte auf Deutsch.',
           ].join('\n');
@@ -172,7 +172,7 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
             '  - Uebungen: praxisnah, ohne Plattitueden',
             'Schreibst Deutsch, sachlich, ohne Marketing-Sprech.',
             'Antworte AUSSCHLIESSLICH als JSON-Objekt mit denselben Feldern wie Generate',
-            '(inkl. test_questions [3-5 Quiz-Fragen je {question, options[4], answer_index}]',
+            '(inkl. test_questions [3-5 Quiz-Fragen je {question, options[4], correct_index, explanation}]',
             ' und sources [2-4 je {title, url}]).',
             `Branches: ${branches.join(' | ')}`,
           ].join('\n');
@@ -226,7 +226,7 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
             'Behalte Markdown-Formatierung und Fachbegriffe sinnvoll bei.',
             'Antworte als JSON-Objekt mit EXAKT diesen Schluesseln (Werte uebersetzt):',
             '  title, subtitle, theory_content, case_study, exercise_description,',
-            '  test_questions (Array {question, options[], answer_index unveraendert}).',
+            '  test_questions (Array {question, options[], correct_index unveraendert, explanation}).',
           ].join('\n');
           const payload = JSON.stringify({
             title: mod.title || '', subtitle: mod.subtitle || '',
@@ -504,30 +504,17 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
           const mod = body?.module || {};
           const editCode = body?.edit_code ? String(body.edit_code).trim().toUpperCase() : null;
 
-          // ── Inhalts-Check ─────────────────────────────────────────
-          const errors = [];
-          if (!mod.title || String(mod.title).trim().length < 3) errors.push('title fehlt oder zu kurz');
-          // Branch darf bestehend ODER ein komplett neues Thema sein (Freitext).
+          // ── Release check: questions first, then text, branch, links ──
           const branchName = String(mod.branch || '').trim();
-          if (branchName.length < 2 || branchName.length > 60) errors.push('branch (Thema) fehlt oder ungueltig');
-          if (!mod.theory_content || String(mod.theory_content).trim().length < 200) {
-            errors.push('theory_content zu kurz (min 200 Zeichen)');
+          let saveTests = normTestQuestions(mod.test_questions);
+          if (saveTests.length < 3) {
+            saveTests = await ensureTestQuestions(env, saveTests, {
+              title: mod.title, theory_content: mod.theory_content,
+            });
           }
-          if (!mod.case_study || String(mod.case_study).trim().length < 80) {
-            errors.push('case_study zu kurz (min 80 Zeichen)');
-          }
-          if (!mod.exercise_description || String(mod.exercise_description).trim().length < 50) {
-            errors.push('exercise_description zu kurz (min 50 Zeichen)');
-          }
-          // KI-Platzhalter erkennen
-          const placeholderRe = /(\[einfuegen\]|\[bitte ergaenzen\]|\.\.\.tbd|TODO|XXX|Lorem ipsum)/i;
-          for (const f of ['title', 'subtitle', 'theory_content', 'case_study', 'exercise_description']) {
-            if (mod[f] && placeholderRe.test(String(mod[f]))) {
-              errors.push(`${f} enthaelt Platzhalter`);
-            }
-          }
+          const errors = await releaseErrors(world, { ...mod, branch: branchName, test_questions: saveTests });
           if (errors.length > 0) {
-            return jsonResponse({ success: false, errors }, 400);
+            return jsonResponse({ success: false, error: errors.join(' '), errors }, 400);
           }
 
           // ── module_code + branch_order bestimmen ──────────────────
@@ -570,14 +557,6 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
           // W5: Vor dem Ueberschreiben eines bestehenden Moduls Snapshot sichern.
           if (editCode) {
             await snapshotModule(world, tbl, moduleCode, svcHeaders, caller.username);
-          }
-
-          // Tests fuer Vorhang/Ursprung garantieren (Pflicht).
-          let saveTests = normTestQuestions(mod.test_questions);
-          if ((world === 'vorhang' || world === 'ursprung') && saveTests.length < 3) {
-            saveTests = await ensureTestQuestions(env, saveTests, {
-              title: mod.title, theory_content: mod.theory_content,
-            });
           }
 
           // ── Schreiben (UPSERT bei edit, INSERT bei new) ───────────
@@ -653,7 +632,7 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
 
           // Bestehende Module laden (fuer Analyse).
           const listR = await fetch(
-            `${SUPABASE_URL}/rest/v1/${tbl}?select=module_code,branch,title,subtitle,xp_reward,theory_content,case_study,exercise_description&order=branch.asc,module_code.asc`,
+            `${SUPABASE_URL}/rest/v1/${tbl}?select=module_code,branch,title,subtitle,xp_reward,theory_content,case_study,exercise_description,test_questions&order=branch.asc,module_code.asc`,
             { headers: svcHeaders },
           );
           const existing = listR.ok ? (await listR.json().catch(() => [])) : [];
@@ -677,25 +656,23 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
             try {
               const system = [
                 'Du planst neue Lern-Module fuer die Weltenbibliothek-App.',
-                'Schlage GENAU 2 Vorschlaege vor: 1x ein neues Modul in einem BESTEHENDEN Thema,',
-                'und 1x ein komplett NEUES Thema (Bereich), falls ein ganzer Themenbereich fehlt.',
+                'Schlage GENAU 2 neue Module vor, beide in einem BESTEHENDEN Thema.',
                 'Antworte AUSSCHLIESSLICH als JSON-Array mit 2 Objekten:',
-                '  { "topic": "...", "branch": "Thema-Name", "is_new_theme": true|false, "rationale": "kurze Begruendung auf Deutsch" }',
+                '  { "topic": "...", "branch": "Thema-Name genau wie unten", "rationale": "kurze Begruendung auf Deutsch" }',
                 `Bestehende Themen: ${branches.join(' | ')}.`,
                 `Bevorzugt schwach abgedeckt: ${weakest.join(', ')}.`,
               ].join('\n');
-              const user = `Bereits vorhandene Modul-Titel: ${titles || '(keine)'}\n\nWelche 2 Vorschlaege (1 bestehend, 1 neues Thema)?`;
+              const user = `Bereits vorhandene Modul-Titel: ${titles || '(keine)'}\n\nWelche 2 Module fehlen?`;
               const ideas = await workshopAiJson(system, user, 600);
               for (const idea of (Array.isArray(ideas) ? ideas : []).slice(0, 2)) {
                 const topic = String(idea.topic || '').trim();
                 if (topic.length < 3) continue;
-                // Branch darf bestehend ODER neues Thema sein.
-                const branch = String(idea.branch || '').trim() || weakest[0];
-                const isNewTheme = !branches.includes(branch);
+                // The app only shows the branches it knows.
+                const branch = matchExistingBranch(idea.branch, branches) || weakest[0];
                 // Vollstaendiges Modul generieren.
                 const genSystem = [
                   'Du bist Lehrredaktion der Weltenbibliothek. Erstelle ein vollstaendiges Lern-Modul.',
-                  'Antworte AUSSCHLIESSLICH als JSON-Objekt mit: title, subtitle, theory_content (300-600 Worte, Markdown), case_study (150-300 Worte), exercise_description (100-250 Worte), xp_reward (50-200). Deutsch.',
+                  'Antworte AUSSCHLIESSLICH als JSON-Objekt mit: title, subtitle, theory_content (300-600 Worte, Markdown), case_study (150-300 Worte), exercise_description (100-250 Worte), xp_reward (50-200), test_questions (4 Fragen, je {question, options[4], correct_index, explanation}), sources (2-4 real existierende Quellen, je {title, url mit https}). Deutsch.',
                 ].join('\n');
                 const mod = await workshopAiJson(genSystem, `Thema: ${topic}\nBranch/Bereich: ${branch}`, 3000);
                 rowsToInsert.push({
@@ -703,11 +680,13 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
                   title: String(mod.title || topic).slice(0, 120),
                   subtitle: String(mod.subtitle || '').slice(0, 240),
                   branch,
+                  test_questions: normTestQuestions(mod.test_questions),
+                  sources: normSources(mod.sources),
                   theory_content: String(mod.theory_content || ''),
                   case_study: String(mod.case_study || ''),
                   exercise_description: String(mod.exercise_description || ''),
                   xp_reward: Math.max(50, Math.min(200, Math.round(Number(mod.xp_reward) || 100))),
-                  rationale: (isNewTheme ? '[NEUES THEMA] ' : '') +
+                  rationale:
                     String(idea.rationale || `Modul im Bereich "${branch}"`).slice(0, 480),
                   created_by: `scan:${caller.username}`,
                 });
@@ -720,16 +699,15 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
 
           // ── Modus B: VERBESSERUNGEN (duenne Module finden) ──────────
           if (modes.includes('improve')) {
-            // Module mit kurzem theory_content (< 400 Zeichen) = Kandidaten.
             const thin = existing
-              .filter(m => (m.theory_content || '').length < 400)
+              .filter(m => (m.theory_content || '').trim().length < MIN_LENGTH.theory_content)
               .slice(0, 2);
             for (const m of thin) {
               try {
                 const system = [
                   'Du verbesserst ein bestehendes, zu duennes Lern-Modul der Weltenbibliothek.',
                   'Baue Theorie, Fallstudie und Uebung substantiell aus. Behalte das Thema bei.',
-                  'Antworte AUSSCHLIESSLICH als JSON-Objekt mit: title, subtitle, theory_content (300-600 Worte), case_study (150-300 Worte), exercise_description (100-250 Worte), xp_reward (50-200). Deutsch.',
+                  'Antworte AUSSCHLIESSLICH als JSON-Objekt mit: title, subtitle, theory_content (300-600 Worte), case_study (150-300 Worte), exercise_description (100-250 Worte), xp_reward (50-200), test_questions (4 Fragen, je {question, options[4], correct_index, explanation}), sources (2-4 real existierende Quellen, je {title, url mit https}). Deutsch.',
                 ].join('\n');
                 const user = `Bestehend:\nTitel: ${m.title}\nTheorie: ${m.theory_content || '(leer)'}\nFallstudie: ${m.case_study || '(leer)'}\nUebung: ${m.exercise_description || '(leer)'}\n\nBaue aus.`;
                 const mod = await workshopAiJson(system, user, 3000);
@@ -739,6 +717,8 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
                   title: String(mod.title || m.title).slice(0, 120),
                   subtitle: String(mod.subtitle || m.subtitle || '').slice(0, 240),
                   branch: m.branch,
+                  test_questions: normTestQuestions(mod.test_questions),
+                  sources: normSources(mod.sources),
                   theory_content: String(mod.theory_content || ''),
                   case_study: String(mod.case_study || ''),
                   exercise_description: String(mod.exercise_description || ''),
@@ -755,19 +735,8 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
 
           // ── Modus C: QUALITAETS-CHECK (kein KI-Verbrauch) ───────────
           if (modes.includes('quality')) {
-            const placeholderRe = /(\[einfuegen\]|\[bitte ergaenzen\]|\.\.\.tbd|TODO|XXX|Lorem ipsum)/i;
             for (const m of existing) {
-              const findings = [];
-              if (!m.title || m.title.trim().length < 3) findings.push('Titel fehlt oder zu kurz');
-              if (!m.theory_content || m.theory_content.trim().length < 200) {
-                findings.push(`Theorie zu kurz (${(m.theory_content || '').length} Zeichen)`);
-              }
-              if (!m.case_study || m.case_study.trim().length < 80) findings.push('Fallstudie fehlt/zu kurz');
-              if (!m.exercise_description || m.exercise_description.trim().length < 50) findings.push('Uebung fehlt/zu kurz');
-              if (!branches.includes(m.branch)) findings.push(`Branch "${m.branch}" ist ungueltig`);
-              for (const f of ['title', 'subtitle', 'theory_content', 'case_study', 'exercise_description']) {
-                if (m[f] && placeholderRe.test(String(m[f]))) findings.push(`${f} enthaelt Platzhalter`);
-              }
+              const findings = contentErrors(world, m);
               if (findings.length > 0) {
                 rowsToInsert.push({
                   world, kind: 'quality', status: 'pending',
@@ -893,10 +862,14 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
           }
           // Tests fuer Vorhang/Ursprung garantieren (Pflicht).
           let accTests = normTestQuestions(sug.test_questions);
-          if ((world === 'vorhang' || world === 'ursprung') && sug.kind !== 'quality' && accTests.length < 3) {
+          if (accTests.length < 3) {
             accTests = await ensureTestQuestions(env, accTests, {
               title: sug.title || moduleCode, theory_content: sug.theory_content || '',
             });
+          }
+          const errors = await releaseErrors(world, { ...sug, branch: accBranch, test_questions: accTests });
+          if (errors.length > 0) {
+            return jsonResponse({ success: false, error: errors.join(' '), errors }, 400);
           }
           const row = {
             module_code: moduleCode,
@@ -904,9 +877,9 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
             branch_order: accBranchOrder,
             title: sug.title || moduleCode,
             subtitle: sug.subtitle || '',
-            is_boss_module: false,
             xp_reward: sug.xp_reward || 100,
-            prerequisites: [],
+            // An improved lesson keeps its place and its role in the branch.
+            ...(sug.target_module_code ? {} : { is_boss_module: false, prerequisites: [] }),
             theory_content: sug.theory_content || '',
             case_study: sug.case_study || '',
             exercise_description: sug.exercise_description || '',

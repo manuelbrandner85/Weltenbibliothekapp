@@ -155,7 +155,7 @@ const List<LessonSeriesEntry> elderFutharkPath24 = [
   ),
   LessonSeriesEntry(
     code: 'r16',
-    symbol: 'ᛋ',
+    symbol: 'ᛊ',
     title: 'Tag 16 — Sowilo',
     subtitle: 'Sonne · Sieg · S',
     meaning:

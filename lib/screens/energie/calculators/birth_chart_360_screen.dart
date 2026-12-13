@@ -18,6 +18,7 @@ import 'package:flutter/services.dart';
 
 import '../../../core/storage/unified_storage_service.dart';
 import '../../../data/astrology_houses.dart';
+import '../../../data/mondknoten.dart';
 import '../../../data/spirit_tables.dart';
 import '../../../services/birth_chart_texts.dart';
 import '../../../services/natal_astrology_service.dart';
@@ -33,7 +34,12 @@ import '../../../widgets/personal_transits_panel.dart';
 import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_panel.dart';
+import '../../../widgets/wb/wb_pictures.dart';
 import '../../../widgets/wb/wb_world_home.dart';
+import '../../../widgets/welten/wissen_bausteine.dart';
+import '../../shared/akten/akten_screen.dart';
+import '../jahreslauf/sternnamen_screen.dart';
+import 'haeuser_screen.dart';
 import 'natal_chart_tool_screen.dart';
 
 class BirthChart360Screen extends StatefulWidget {
@@ -213,8 +219,8 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(saved != null
-          ? '✨ Geburtshoroskop gespeichert'
-          : '⚠️ Speichern fehlgeschlagen'),
+          ? 'Geburtshoroskop gespeichert'
+          : 'Speichern fehlgeschlagen'),
       backgroundColor: _accent,
     ));
   }
@@ -341,11 +347,52 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                   _housesCard(),
                   const SizedBox(height: 14),
                 ],
+                if (_chart != null) ...[
+                  _knotenPanel(),
+                  const SizedBox(height: 14),
+                ],
                 _linksPanel(),
               ]),
             ),
           ),
           const IgnorePointer(child: WBVignette()),
+        ],
+      ),
+    );
+  }
+
+  /// Both lunar nodes with sign and, when known, house.
+  Widget _knotenPanel() {
+    final lons = NatalAstrology.longitudesAtJd(
+        NatalAstrology.julianDayFromUtc(_birthUtc));
+    final asc = (_houses?['ascendant'] as PlanetPosition?)?.longitude;
+    Widget knoten(String title, double lon, String Function(List<int>) text) {
+      final signs = knotenZeichen(lon, exact: _hasTime);
+      final house =
+          asc == null ? null : houseFor(((lon - asc) % 360) ~/ 30 + 1);
+      return _part(
+        '$title: ${signs.map((s) => kZodiacSigns[s]).join(' oder ')}'
+        '${house == null ? '' : ', ${house.name}'}',
+        text(signs),
+      );
+    }
+
+    return WBPanel(
+      world: WBWorld.energie,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Deine Mondknoten',
+              style: TextStyle(
+                  color: _gold, fontSize: 14, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 8),
+          const Text(mondknotenErklaerung,
+              style: TextStyle(color: Colors.white, fontSize: 14, height: 1.5)),
+          knoten('Nordknoten', lons['north_node']!, nordknotenText),
+          knoten('Südknoten', lons['south_node']!, suedknotenText),
+          const SizedBox(height: 14),
+          const AktenBildKarte(WBWorld.energie, mondknotenBild),
+          const QuelleLink('Wikipedia: Mondknoten', mondknotenQuelle),
         ],
       ),
     );
@@ -357,6 +404,32 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
         child: Column(children: [
           _link(Icons.menu_book, 'Nachschlagen',
               'Was Zeichen und Planeten bedeuten', 2),
+          WBLinkRow(
+            accent: _gold,
+            link: WBTodayLink(
+              icon: Icons.home_rounded,
+              label: 'Die zwölf Häuser',
+              sub: 'Wofür jedes Feld im Horoskop steht',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => HaeuserScreen(planetHouses: _planetHouses),
+                ),
+              ),
+            ),
+          ),
+          WBLinkRow(
+            accent: _gold,
+            link: WBTodayLink(
+              icon: Icons.public_rounded,
+              label: 'Planetennamen und alte Sternkarten',
+              sub: 'Woher die Namen und die Wochentage kommen',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(builder: (_) => const SternnamenScreen()),
+              ),
+            ),
+          ),
           _link(Icons.history, 'Gespeicherte Horoskope', 'Ansehen oder löschen',
               1),
           _link(Icons.person_add, 'Horoskop für jemand anderen',
@@ -424,7 +497,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                       '${planet == 'sun' ? s['deep_text'] : s['short_text']}',
                 ),
               if (house != null)
-                _part('Im Lebensbereich: ${house.name}', house.shortMeaning),
+                _part('Im Lebensbereich: ${house.name}', house.text),
               if (p['shadow_text'] != null)
                 _part('Darauf kannst du achten', '${p['shadow_text']}'),
             ],
@@ -762,14 +835,13 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 44),
             child: Row(children: [
-              SizedBox(
-                width: 32,
-                child: Text(kPlanetGlyphs[p]!,
-                    style: const TextStyle(
-                        color: _gold,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold)),
+              WBRemotePicture(
+                wbPlanetAsset(p)!,
+                width: 30,
+                height: 30,
+                fallback: const SizedBox.square(dimension: 30),
               ),
+              const SizedBox(width: 10),
               Expanded(
                 child: Text('${kPlanetLabels[p]} in ${_signText(p)}',
                     style: const TextStyle(color: Colors.white, fontSize: 16)),
@@ -799,7 +871,7 @@ class _ZodiacWheelPainter extends CustomPainter {
     required this.reveal,
     required this.accent,
     required this.gold,
-  });
+  }) : super(repaint: WBPictures.changes);
 
   /// Engraved lines.
   static const _ink = Color(0xFF141016);
@@ -935,12 +1007,20 @@ class _ZodiacWheelPainter extends CustomPainter {
           final a2 = _degreeToAngle(lon2);
           final p1 = center + Offset(math.cos(a1), math.sin(a1)) * innerR;
           final p2 = center + Offset(math.cos(a2), math.sin(a2)) * innerR;
-          canvas.drawLine(
-              p1,
-              p2,
-              Paint()
-                ..color = aspectColor.withValues(alpha: aspectAlpha * reveal)
-                ..strokeWidth = 1);
+          canvas
+            ..drawLine(
+                p1 + const Offset(0.8, 1.6),
+                p2 + const Offset(0.8, 1.6),
+                Paint()
+                  ..color = Color.fromRGBO(0, 0, 0, 0.7 * reveal)
+                  ..strokeWidth = 1.6)
+            ..drawLine(
+                p1,
+                p2,
+                Paint()
+                  ..color = Color.lerp(aspectColor, const Color(0xFF6E5A3A), 0.3)!
+                      .withValues(alpha: (aspectAlpha + 0.25) * reveal)
+                  ..strokeWidth = 1.3);
         }
       }
     }
@@ -948,28 +1028,14 @@ class _ZodiacWheelPainter extends CustomPainter {
     // 4. Planeten an ihren Positionen
     for (final e in pos.entries) {
       final pPos = planetAt(size, e.value.longitude);
-      // Hintergrund-Disk
-      canvas.drawCircle(pPos, 14,
-          Paint()..color = const Color(0xFF1C1720).withValues(alpha: reveal));
-      canvas.drawCircle(
-          pPos,
-          14,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1.2
-            ..color = gold.withValues(alpha: reveal));
-      // Glyph
-      final tp = TextPainter(
-        text: TextSpan(
-            text: kPlanetGlyphs[e.key] ?? '○',
-            style: TextStyle(
-                fontFamily: kWBSymbolFamily,
-                color: gold.withValues(alpha: reveal),
-                fontSize: 14,
-                fontWeight: FontWeight.bold)),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      tp.paint(canvas, pPos - Offset(tp.width / 2, tp.height / 2));
+      if (!craftPlanet(canvas, e.key, pPos, 13, opacity: reveal)) {
+        canvas.drawCircle(pPos, 13,
+            Paint()..color = const Color(0xFF4A4038).withValues(alpha: reveal));
+      }
+      // Sign of the planet further in, engraved into the dark disc.
+      final out = (pPos - center) / (pPos - center).distance;
+      _glyph(canvas, kPlanetGlyphs[e.key] ?? '', center + out * (maxR * 0.62),
+          gold.withValues(alpha: reveal));
     }
 
     // 5. Transit-Overlay (heute)
@@ -978,46 +1044,37 @@ class _ZodiacWheelPainter extends CustomPainter {
         final angle = _degreeToAngle(e.value.longitude);
         final tPos =
             center + Offset(math.cos(angle), math.sin(angle)) * transitR;
-        canvas.drawCircle(
-            tPos, 10, Paint()..color = accent.withValues(alpha: 0.7 * reveal));
-        canvas.drawCircle(
-            tPos,
-            10,
-            Paint()
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 1
-              ..color = Colors.white.withValues(alpha: reveal));
-        final tp = TextPainter(
-          text: TextSpan(
-              text: kPlanetGlyphs[e.key] ?? '○',
-              style: TextStyle(
-                  fontFamily: kWBSymbolFamily,
-                  color: Colors.white.withValues(alpha: reveal),
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold)),
-          textDirection: TextDirection.ltr,
-        )..layout();
-        tp.paint(canvas, tPos - Offset(tp.width / 2, tp.height / 2));
+        // Today's planets stand on a narrow ring in the accent colour.
+        canvas.drawCircle(tPos, 11,
+            Paint()..color = accent.withValues(alpha: 0.85 * reveal));
+        if (!craftPlanet(canvas, e.key, tPos, 9, opacity: reveal)) {
+          canvas.drawCircle(
+              tPos,
+              9,
+              Paint()
+                ..color = const Color(0xFF4A4038).withValues(alpha: reveal));
+        }
       }
     }
 
-    // 6. Zentrum: Sonnen-Glyph
-    final sunPos = pos['sun'];
-    if (sunPos != null) {
-      canvas.drawCircle(
-          center, 14, Paint()..color = gold.withValues(alpha: 0.4 * reveal));
-      final tp = TextPainter(
-        text: TextSpan(
-            text: '☉',
-            style: TextStyle(
-                fontFamily: kWBSymbolFamily,
-                color: gold,
-                fontSize: 22,
-                fontWeight: FontWeight.bold)),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));
+    // 6. Zentrum: Sonne
+    if (pos['sun'] != null) {
+      craftPlanet(canvas, 'sun', center, 16, opacity: reveal);
     }
+  }
+
+  void _glyph(Canvas canvas, String text, Offset at, Color color) {
+    final tp = TextPainter(
+      text: TextSpan(
+          text: text,
+          style: TextStyle(
+              fontFamily: kWBSymbolFamily,
+              color: color,
+              fontSize: 14,
+              fontWeight: FontWeight.bold)),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(canvas, at - Offset(tp.width / 2, tp.height / 2));
   }
 
   // Konversion: Longitude → Mathematik-Winkel (im Tierkreis 0° = links/Aszendent, gegen-Uhr)

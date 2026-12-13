@@ -164,7 +164,7 @@ const List<Lehre> lehrenEnergie = [
     author: "Johann Valentin Andreae und Unbekannte",
     year: "1614 und 1616",
     textAsset: "assets/bibliothek/rosenkreuzer.json",
-    source: "Deutsche Originale, gemeinfrei",
+    source: "Die chymische Hochzeit, Straßburg 1616, gemeinfrei",
     intro:
         "Im Jahr 1614 erschien in Kassel die Fama Fraternitatis, eine Schrift über einen geheimen Bruderbund des Christian Rosenkreuz. 1615 folgte die Confessio, 1616 in Straßburg die Chymische Hochzeit. Ganz Europa rätselte damals, ob es diesen Orden gibt. Die Chymische Hochzeit stammt nachweislich von dem württembergischen Theologen Johann Valentin Andreae, bei der Fama ist die Verfasserschaft unsicher, vermutlich ein Tübinger Freundeskreis um ihn. Ein Orden mit diesem Ursprung ist bis heute nicht belegt, aber die Bilder der Schriften sind reich an Gedanken über innere Wandlung.",
     lessons: [

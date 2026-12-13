@@ -267,6 +267,16 @@ const symboleZahlen = <Symbolzeichen>[
     such: ['karneval', 'narren', 'uhrzeit'],
     wiki: 'Elf',
     wikidata: 'Q37136',
+    bild: Symbolbild(
+      'Międzyrzec-Podlaski-180927-house-number-Rymarska-11.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Mi%C4%99dzyrzec-Podlaski-180927-house-number-Rymarska-11.jpg/500px-Mi%C4%99dzyrzec-Podlaski-180927-house-number-Rymarska-11.jpg',
+      urheber: 'Grzegorz W. Tężycki',
+      lizenz: 'CC BY-SA 4.0',
+      zeigt: 'Hausnummer in Międzyrzec Podlaski, Polen',
+      foto: true,
+      gross: true,
+    ),
   ),
   Symbolzeichen(
     id: 'zahl_12',
@@ -350,6 +360,16 @@ const symboleZahlen = <Symbolzeichen>[
     such: ['italien', 'unglück', 'rom'],
     wiki: 'Siebzehn',
     wikidata: 'Q40118',
+    bild: Symbolbild(
+      'Sign number 17 on Jerusalem Street.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Sign_number_17_on_Jerusalem_Street.jpg/500px-Sign_number_17_on_Jerusalem_Street.jpg',
+      urheber: 'Korenn',
+      lizenz: 'CC BY-SA 4.0',
+      zeigt: 'Hausnummer in Jerusalem',
+      foto: true,
+      gross: true,
+    ),
   ),
   Symbolzeichen(
     id: 'zahl_23',
@@ -372,6 +392,16 @@ const symboleZahlen = <Symbolzeichen>[
     such: ['illuminatus', 'zufall', 'hacker'],
     wiki: 'Dreiundzwanzig',
     wikidata: 'Q48240',
+    bild: Symbolbild(
+      '23 (house number) - Cappellmeister.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/23_%28house_number%29_-_Cappellmeister.jpg/500px-23_%28house_number%29_-_Cappellmeister.jpg',
+      urheber: 'Andreas Cappell from Erlangen, Germany',
+      lizenz: 'CC BY 2.0',
+      zeigt: 'Hausnummer in Stein',
+      foto: true,
+      gross: true,
+    ),
   ),
   Symbolzeichen(
     id: 'zahl_33',
@@ -394,6 +424,16 @@ const symboleZahlen = <Symbolzeichen>[
     such: ['grad', 'jesus', 'dante'],
     wiki: 'Grad (Freimaurerei)',
     wikidata: 'Q1764682',
+    bild: Symbolbild(
+      'Sign number 33 on Jerusalem Street.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Sign_number_33_on_Jerusalem_Street.jpg/500px-Sign_number_33_on_Jerusalem_Street.jpg',
+      urheber: 'Korenn',
+      lizenz: 'CC BY-SA 4.0',
+      zeigt: 'Hausnummer in Jerusalem',
+      foto: true,
+      gross: true,
+    ),
   ),
   Symbolzeichen(
     id: 'zahl_42',
@@ -418,6 +458,16 @@ const symboleZahlen = <Symbolzeichen>[
     such: ['adams', 'computer', 'humor'],
     wiki: '42 (Antwort)',
     wikidata: 'Q1879675',
+    bild: Symbolbild(
+      'Hausnummer 42.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Hausnummer_42.JPG/500px-Hausnummer_42.JPG',
+      urheber: '4028mdk09',
+      lizenz: 'CC BY-SA 3.0',
+      zeigt: 'Hausnummer in Dudenhofen, Hessen',
+      foto: true,
+      gross: true,
+    ),
   ),
   Symbolzeichen(
     id: 'zahl_666',

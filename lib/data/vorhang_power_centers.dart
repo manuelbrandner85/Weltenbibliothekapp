@@ -78,7 +78,7 @@ const allVorhangCenters = <PowerCenter>[
     ],
     connections: ['Trilaterale Kommission', 'CFR', 'BIS'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/World_Economic_Forum_logo.svg/640px-World_Economic_Forum_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/World_Economic_Forum_headquarters_%28cropped%29.jpg/960px-World_Economic_Forum_headquarters_%28cropped%29.jpg',
     category: 'thinktank',
   ),
   PowerCenter(
@@ -98,7 +98,7 @@ const allVorhangCenters = <PowerCenter>[
     ],
     connections: ['CFR', 'Trilaterale Kommission', 'Chatham House'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Hotel_de_Bilderberg.jpg/1024px-Hotel_de_Bilderberg.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Bilderberg_-_Oosterbeek.jpg/960px-Bilderberg_-_Oosterbeek.jpg',
     category: 'secret',
   ),
   PowerCenter(
@@ -118,7 +118,7 @@ const allVorhangCenters = <PowerCenter>[
     ],
     connections: ['Bilderberg', 'Trilaterale Kommission', 'Brookings'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Harold_Pratt_House.jpg/1024px-Harold_Pratt_House.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Harold_Pratt_House_004.JPG/960px-Harold_Pratt_House_004.JPG',
     category: 'thinktank',
   ),
   PowerCenter(
@@ -138,7 +138,7 @@ const allVorhangCenters = <PowerCenter>[
     ],
     connections: ['CFR', 'Bilderberg', 'WEF'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Brussels_-_capital_of_the_European_Union.jpg/1024px-Brussels_-_capital_of_the_European_Union.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/David_Rockefeller%2C_1984_%28cropped%29_%282%29.jpg/960px-David_Rockefeller%2C_1984_%28cropped%29_%282%29.jpg',
     category: 'thinktank',
   ),
   PowerCenter(
@@ -158,7 +158,7 @@ const allVorhangCenters = <PowerCenter>[
     ],
     connections: ['Bilderberg', 'CFR', 'Five Eyes'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Chatham_House.jpg/1024px-Chatham_House.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Chatham_House_over_the_Jubilee_weekend_%287345325368%29.jpg/960px-Chatham_House_over_the_Jubilee_weekend_%287345325368%29.jpg',
     category: 'thinktank',
   ),
   PowerCenter(
@@ -173,7 +173,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Hayek', 'Friedman', 'Mises', 'Buchanan'],
     connections: ['Heritage Foundation', 'Cato Institute', 'IEA London'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Mont_P%C3%A8lerin.jpg/1024px-Mont_P%C3%A8lerin.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/7/7f/Friedrich_Hayek_portrait.jpg',
     category: 'thinktank',
   ),
   PowerCenter(
@@ -188,7 +188,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Brent Scowcroft', 'Wesley Clark', 'Henry Kissinger'],
     connections: ['NATO', 'CFR', 'Rüstungskonzerne'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Atlantic_Council_logo.svg/640px-Atlantic_Council_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Atlantic_Council_%2855265049794%29.jpg/960px-Atlantic_Council_%2855265049794%29.jpg',
     category: 'thinktank',
   ),
   PowerCenter(
@@ -203,7 +203,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Strobe Talbott', 'Kemal Derviş', 'Janet Yellen'],
     connections: ['CFR', 'Atlantic Council', 'Carnegie'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Brookings_Institution_logo.svg/640px-Brookings_Institution_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/The_Brookings_Institution_%2853822779298%29.jpg/960px-The_Brookings_Institution_%2853822779298%29.jpg',
     category: 'thinktank',
   ),
   PowerCenter(
@@ -223,7 +223,7 @@ const allVorhangCenters = <PowerCenter>[
     ],
     connections: ['DARPA', 'Pentagon', 'CIA'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/RAND_Corporation_logo.svg/640px-RAND_Corporation_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Randcorporationsantamonica.JPG/960px-Randcorporationsantamonica.JPG',
     category: 'thinktank',
   ),
   PowerCenter(
@@ -238,7 +238,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Edwin Feulner', 'Kevin Roberts', 'Reagan-Berater'],
     connections: ['MPS', 'AEI', 'Federalist Society'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Heritage_Foundation_logo.svg/640px-Heritage_Foundation_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/The_Heritage_Foundation_%2855266725606%29.jpg/960px-The_Heritage_Foundation_%2855266725606%29.jpg',
     category: 'thinktank',
   ),
   PowerCenter(
@@ -253,7 +253,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Zbigniew Brzezinski', 'Henry Kissinger', 'James Schlesinger'],
     connections: ['CFR', 'Atlantic Council', 'Pentagon'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/CSIS_Logo.svg/640px-CSIS_Logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Center_for_Strategic_and_International_Studies_%28CSIS%29_%2853820665676%29.jpg/960px-Center_for_Strategic_and_International_Studies_%28CSIS%29_%2853820665676%29.jpg',
     category: 'thinktank',
   ),
   PowerCenter(
@@ -268,7 +268,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Condoleezza Rice', 'George Shultz', 'Niall Ferguson'],
     connections: ['CFR', 'MPS', 'Heritage'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Hoover_Tower_June_2008.jpg/800px-Hoover_Tower_June_2008.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Hoover_Tower_Stanford_January_2013.jpg/960px-Hoover_Tower_Stanford_January_2013.jpg',
     category: 'thinktank',
   ),
   PowerCenter(
@@ -287,7 +287,7 @@ const allVorhangCenters = <PowerCenter>[
     ],
     connections: ['UN', 'WWF', 'IPCC'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/The_Club_of_Rome_logo.svg/640px-The_Club_of_Rome_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Aurelio_Peccei_%281976%29.jpg/960px-Aurelio_Peccei_%281976%29.jpg',
     category: 'thinktank',
   ),
   PowerCenter(
@@ -302,7 +302,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Walter Isaacson', 'Madeleine Albright', 'Eric Schmidt'],
     connections: ['Davos', 'Bilderberg', 'Big Tech'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Aspen_aerial.jpg/1024px-Aspen_aerial.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Aspen_Institute_HQ_%2855264579171%29.jpg/960px-Aspen_Institute_HQ_%2855264579171%29.jpg',
     category: 'thinktank',
   ),
   PowerCenter(
@@ -316,7 +316,7 @@ const allVorhangCenters = <PowerCenter>[
     lng: -77.029,
     connections: ['Brookings', 'CFR'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Wilson_Center_logo.svg/640px-Wilson_Center_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Ronald_Reagan_Building_-_Washington%2C_DC.jpg/960px-Ronald_Reagan_Building_-_Washington%2C_DC.jpg',
     category: 'thinktank',
   ),
 
@@ -338,7 +338,7 @@ const allVorhangCenters = <PowerCenter>[
     ],
     connections: ['CIA', 'CFR'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Skull_and_Bones_Tomb_Yale.jpg/800px-Skull_and_Bones_Tomb_Yale.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Yale_Skull_and_Bones_facade_from_angle.JPG/960px-Yale_Skull_and_Bones_facade_from_angle.JPG',
     category: 'secret',
   ),
   PowerCenter(
@@ -353,7 +353,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Nixon', 'Reagan', 'Kissinger', 'Eastwood', 'CEOs'],
     connections: ['CFR', 'Skull & Bones', 'Bilderberg'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Bohemian_Grove_Owl.jpg/640px-Bohemian_Grove_Owl.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Owl_Shrine.jpg/960px-Owl_Shrine.jpg',
     category: 'secret',
   ),
   PowerCenter(
@@ -368,7 +368,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Winston Churchill', 'Theodore Roosevelt', 'King Edward VII'],
     connections: ['Skull & Bones', 'Royal Society', 'Rosicrucians'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Freemasons%27_Hall_London_2009-08-19.jpg/1024px-Freemasons%27_Hall_London_2009-08-19.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Freemasons_Hall_%28West_Entrance_-_01%29.jpg/960px-Freemasons_Hall_%28West_Entrance_-_01%29.jpg',
     category: 'secret',
   ),
   PowerCenter(
@@ -382,7 +382,7 @@ const allVorhangCenters = <PowerCenter>[
     lng: -121.911,
     connections: ['Theosophie', 'OTO', 'Freimaurer'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Rosicrucian_Egyptian_Museum_-_San_Jose%2C_CA.jpg/1024px-Rosicrucian_Egyptian_Museum_-_San_Jose%2C_CA.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Rosicrucian_Egyptian_Museum_entrance.jpg/960px-Rosicrucian_Egyptian_Museum_entrance.jpg',
     category: 'secret',
   ),
   PowerCenter(
@@ -397,7 +397,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Blavatsky', 'Annie Besant', 'C.W. Leadbeater'],
     connections: ['Anthroposophie', 'OTO', 'Lucis Trust'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Theosophical_Society%2C_Adyar.jpg/1024px-Theosophical_Society%2C_Adyar.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/5/5a/Adyar_TG.jpg',
     category: 'secret',
   ),
   PowerCenter(
@@ -412,7 +412,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Rudolf Steiner', 'Ita Wegman'],
     connections: ['Theosophie', 'Waldorfschulen', 'Demeter'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Goetheanum_Dornach3.jpg/1024px-Goetheanum_Dornach3.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Goetheanum_Dornach2.jpg/960px-Goetheanum_Dornach2.jpg',
     category: 'secret',
   ),
   PowerCenter(
@@ -427,7 +427,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Päpstliche Eliten', 'Habsburger', 'CIA-Direktoren (historisch)'],
     connections: ['Vatikan', 'CIA', 'Templer-Erbe'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Magistral_Palace_-_Sovereign_Military_Order_of_Malta.jpg/1024px-Magistral_Palace_-_Sovereign_Military_Order_of_Malta.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Palazzo_Magistrale_%28Rome%29_1.jpg/960px-Palazzo_Magistrale_%28Rome%29_1.jpg',
     category: 'religion',
   ),
   PowerCenter(
@@ -442,7 +442,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Spanische Franco-Eliten', 'Joaquin Navarro-Valls'],
     connections: ['Vatikan', 'SMOM'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Opus-Dei-Cross.svg/240px-Opus-Dei-Cross.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Opusdeicentralhqrome.jpg/960px-Opusdeicentralhqrome.jpg',
     category: 'religion',
   ),
   PowerCenter(
@@ -457,7 +457,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Ignatius von Loyola', 'Papst Franziskus', 'Jorge Bergoglio'],
     connections: ['Vatikan', 'Universitäten weltweit'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Jesuit_Seal.svg/240px-Jesuit_Seal.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Church_of_the_Ges%C3%B9%2C_Rome.jpg/960px-Church_of_the_Ges%C3%B9%2C_Rome.jpg',
     category: 'religion',
   ),
   PowerCenter(
@@ -472,6 +472,8 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Britische Royals', 'CFR-Spitze'],
     connections: ['CFR', 'Chatham House'],
     category: 'secret',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/H%C3%B4tel_Savoy_The_Strand_Londres_-_edited.jpg/960px-H%C3%B4tel_Savoy_The_Strand_Londres_-_edited.jpg',
   ),
 
   // ── FINANCE / CENTRAL BANKS / IMF / WB ──────────────────────────
@@ -487,7 +489,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Fed', 'EZB', 'BoE', '60+ Zentralbanken'],
     connections: ['IMF', 'Weltbank', 'City of London'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Bank_for_International_Settlements_Basel.jpg/1024px-Bank_for_International_Settlements_Basel.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Bank_for_International_Settlements_in_the_late_afternoon.jpg/960px-Bank_for_International_Settlements_in_the_late_afternoon.jpg',
     category: 'finance',
   ),
   PowerCenter(
@@ -502,7 +504,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Jerome Powell', 'Janet Yellen', 'Ben Bernanke'],
     connections: ['BIS', 'Treasury', 'Wall Street'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Federal_Reserve%2C_Washington_D.C._%283%29.jpg/1024px-Federal_Reserve%2C_Washington_D.C._%283%29.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Eccles_Building_%2826088200676%29.jpg/960px-Eccles_Building_%2826088200676%29.jpg',
     category: 'finance',
   ),
   PowerCenter(
@@ -517,7 +519,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Christine Lagarde', 'Mario Draghi', 'Jean-Claude Trichet'],
     connections: ['BIS', 'Bundesbank', 'EU-Kommission'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Frankfurt_Skyline_2015.jpg/1024px-Frankfurt_Skyline_2015.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Europ%C3%A4ische_Zentralbank_-_European_Central_Bank_%2819190136328%29_%28cropped%29.jpg/960px-Europ%C3%A4ische_Zentralbank_-_European_Central_Bank_%2819190136328%29_%28cropped%29.jpg',
     category: 'finance',
   ),
   PowerCenter(
@@ -532,7 +534,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Kristalina Georgieva', 'Christine Lagarde'],
     connections: ['Weltbank', 'BIS', 'WEF'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Imf_logo.svg/240px-Imf_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/International_Monetary_Fund_%28IMF%29_%2853844898894%29.jpg/960px-International_Monetary_Fund_%28IMF%29_%2853844898894%29.jpg',
     category: 'finance',
   ),
   PowerCenter(
@@ -547,7 +549,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Robert Zoellick', 'Jim Yong Kim', 'David Malpass'],
     connections: ['IMF', 'BIS', 'Pentagon'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/The_World_Bank_logo.svg/640px-The_World_Bank_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/The_World_Bank_Group_%2853844804648%29.jpg/960px-The_World_Bank_Group_%2853844804648%29.jpg',
     category: 'finance',
   ),
   PowerCenter(
@@ -562,7 +564,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Larry Fink', 'Rob Kapito'],
     connections: ['WEF', 'Federal Reserve (Aladdin)', 'Konzern-Aufsichtsräte'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/BlackRock_logo.svg/640px-BlackRock_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/50_Hudson_Yards_%2855379880087%29.jpg/960px-50_Hudson_Yards_%2855379880087%29.jpg',
     category: 'finance',
   ),
   PowerCenter(
@@ -576,8 +578,6 @@ const allVorhangCenters = <PowerCenter>[
     lng: -75.430,
     members: ['John Bogle', 'Mortimer Buckley'],
     connections: ['BlackRock', 'State Street'],
-    imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/The_Vanguard_Group_logo.svg/640px-The_Vanguard_Group_logo.svg.png',
     category: 'finance',
   ),
   PowerCenter(
@@ -597,7 +597,7 @@ const allVorhangCenters = <PowerCenter>[
     ],
     connections: ['Fed', 'Treasury', 'EZB'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Goldman_Sachs.svg/640px-Goldman_Sachs.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Goldman_Sachs_%2855312935052%29.jpg/960px-Goldman_Sachs_%2855312935052%29.jpg',
     category: 'finance',
   ),
   PowerCenter(
@@ -612,7 +612,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Bank of England', 'Lloyd\'s', 'LSE'],
     connections: ['BIS', 'Federal Reserve', 'Rothschild'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Tower_42_London_2012.jpg/800px-Tower_42_London_2012.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Banco_de_Inglaterra%2C_Londres%2C_Inglaterra%2C_2014-08-11%2C_DD_141.JPG/960px-Banco_de_Inglaterra%2C_Londres%2C_Inglaterra%2C_2014-08-11%2C_DD_141.JPG',
     category: 'finance',
   ),
   PowerCenter(
@@ -627,7 +627,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Andrew Bailey', 'Mark Carney'],
     connections: ['BIS', 'City of London'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Bank_of_England_%28UK%29.jpg/1024px-Bank_of_England_%28UK%29.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/A_view_of_the_Bank_of_England%2C_Threadneedle_Street%2C_London_%28NYPL_Hades-280166-1253467%29.tiff/lossy-page1-960px-A_view_of_the_Bank_of_England%2C_Threadneedle_Street%2C_London_%28NYPL_Hades-280166-1253467%29.tiff.jpg',
     category: 'finance',
   ),
 
@@ -644,7 +644,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Allen Dulles', 'George H.W. Bush', 'William Burns'],
     connections: ['NSA', 'Pentagon', 'Mossad'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/CIA_Headquarters%2C_Langley_VA.jpg/1024px-CIA_Headquarters%2C_Langley_VA.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Original_Headquarters_Building_%28OHB%29_-_Flickr_-_The_Central_Intelligence_Agency_%282%29.jpg/960px-Original_Headquarters_Building_%28OHB%29_-_Flickr_-_The_Central_Intelligence_Agency_%282%29.jpg',
     category: 'intel',
   ),
   PowerCenter(
@@ -659,7 +659,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Keith Alexander', 'Mike Rogers'],
     connections: ['CIA', 'GCHQ', 'BND'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/National_Security_Agency_headquarters%2C_Fort_Meade%2C_Maryland.jpg/1024px-National_Security_Agency_headquarters%2C_Fort_Meade%2C_Maryland.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/National_Security_Agency_headquarters%2C_Fort_Meade%2C_Maryland.jpg/960px-National_Security_Agency_headquarters%2C_Fort_Meade%2C_Maryland.jpg',
     category: 'intel',
   ),
   PowerCenter(
@@ -673,7 +673,7 @@ const allVorhangCenters = <PowerCenter>[
     lng: -0.124,
     connections: ['CIA', 'GCHQ', 'Five Eyes'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Secret_Intelligence_Service_building_-_Vauxhall_Cross_-_Vauxhall_-_London_-_240404.jpg/1024px-Secret_Intelligence_Service_building_-_Vauxhall_Cross_-_Vauxhall_-_London_-_240404.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/SIS_building_%2826327425611%29.jpg/960px-SIS_building_%2826327425611%29.jpg',
     category: 'intel',
   ),
   PowerCenter(
@@ -687,7 +687,7 @@ const allVorhangCenters = <PowerCenter>[
     lng: -2.124,
     connections: ['NSA', 'Five Eyes'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/GCHQ-aerial.jpg/1024px-GCHQ-aerial.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/GCHQ-aerial.jpg/960px-GCHQ-aerial.jpg',
     category: 'intel',
   ),
   PowerCenter(
@@ -700,8 +700,6 @@ const allVorhangCenters = <PowerCenter>[
     lat: 32.157,
     lng: 34.831,
     connections: ['CIA', 'BND'],
-    imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Mossad-Seal.svg/240px-Mossad-Seal.svg.png',
     category: 'intel',
   ),
   PowerCenter(
@@ -716,7 +714,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Reinhard Gehlen', 'Bruno Kahl'],
     connections: ['CIA', 'Mossad', 'NSA'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/BND_Bundesnachrichtendienst_Berlin_2019.jpg/1024px-BND_Bundesnachrichtendienst_Berlin_2019.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Zentrale_des_Bundesnachrichtendienst%2C_Berlin.jpg/960px-Zentrale_des_Bundesnachrichtendienst%2C_Berlin.jpg',
     category: 'intel',
   ),
   PowerCenter(
@@ -731,7 +729,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Wladimir Putin', 'Nikolai Patrushev', 'Alexander Bortnikov'],
     connections: ['SVR', 'GRU'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Lubyanka_Square_Moscow.jpg/1024px-Lubyanka_Square_Moscow.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Lubyanka_Building.jpg/960px-Lubyanka_Building.jpg',
     category: 'intel',
   ),
 
@@ -747,7 +745,7 @@ const allVorhangCenters = <PowerCenter>[
     lng: -77.056,
     connections: ['CIA', 'DARPA', 'Rüstung'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/The_Pentagon_January_2008.jpg/1024px-The_Pentagon_January_2008.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg/960px-The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg',
     category: 'intel',
   ),
   PowerCenter(
@@ -761,7 +759,7 @@ const allVorhangCenters = <PowerCenter>[
     lng: -77.108,
     connections: ['Pentagon', 'Silicon Valley', 'CIA'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/DARPA_Logo.jpg/640px-DARPA_Logo.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/DARPA_HQ_%2852368078715%29.jpg/960px-DARPA_HQ_%2852368078715%29.jpg',
     category: 'tech',
   ),
   PowerCenter(
@@ -776,7 +774,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Sundar Pichai', 'Eric Schmidt', 'Larry Page'],
     connections: ['Bilderberg', 'Aspen', 'DARPA'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Googleplex-Patio-Aug-2014.JPG/1024px-Googleplex-Patio-Aug-2014.JPG',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Google_Campus%2C_Mountain_View%2C_CA.jpg/960px-Google_Campus%2C_Mountain_View%2C_CA.jpg',
     category: 'tech',
   ),
   PowerCenter(
@@ -791,7 +789,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Mark Zuckerberg', 'Sheryl Sandberg'],
     connections: ['WEF', 'DARPA', 'CIA (In-Q-Tel-Vorläufer)'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Facebook_HQ.JPG/1024px-Facebook_HQ.JPG',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Meta_Platforms_Headquarters_Menlo_Park_California.jpg/960px-Meta_Platforms_Headquarters_Menlo_Park_California.jpg',
     category: 'tech',
   ),
   PowerCenter(
@@ -806,7 +804,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Bill Gates', 'Satya Nadella'],
     connections: ['Gates Foundation', 'OpenAI', 'WEF'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Building92microsoft.jpg/1024px-Building92microsoft.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Microsoft_Redmond_Campus_redevelopment_aerial_view%2C_Sept._2021.jpg/960px-Microsoft_Redmond_Campus_redevelopment_aerial_view%2C_Sept._2021.jpg',
     category: 'tech',
   ),
   PowerCenter(
@@ -821,7 +819,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Bill Gates', 'Melinda French Gates'],
     connections: ['WHO', 'GAVI', 'WEF'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Bill_%26_Melinda_Gates_Foundation_logo.svg/640px-Bill_%26_Melinda_Gates_Foundation_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Bill_%26_Melinda_Gates_Foundation_NE.jpg/960px-Bill_%26_Melinda_Gates_Foundation_NE.jpg',
     category: 'tech',
   ),
   PowerCenter(
@@ -836,7 +834,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['John D. Rockefeller', 'David Rockefeller'],
     connections: ['Gates Foundation', 'CFR', 'WEF'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Rockefeller_Foundation_logo.svg/640px-Rockefeller_Foundation_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/John_D._Rockefeller%2C_full-length_portrait%2C_walking_on_street_with_John_D._Rockefeller%2C_Jr._LCCN2005685460.tif/lossy-page1-960px-John_D._Rockefeller%2C_full-length_portrait%2C_walking_on_street_with_John_D._Rockefeller%2C_Jr._LCCN2005685460.tif.jpg',
     category: 'finance',
   ),
   PowerCenter(
@@ -851,7 +849,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['George Soros', 'Alexander Soros'],
     connections: ['EU-Kommission', 'UN'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Open_Society_Foundations_logo.svg/640px-Open_Society_Foundations_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/George_Soros%2C_Founder_and_Chairman_of_the_Open_Society_Foundations%2C_visits_the_EC_%283x4_cropped%29.jpg/960px-George_Soros%2C_Founder_and_Chairman_of_the_Open_Society_Foundations%2C_visits_the_EC_%283x4_cropped%29.jpg',
     category: 'thinktank',
   ),
   PowerCenter(
@@ -865,7 +863,7 @@ const allVorhangCenters = <PowerCenter>[
     lng: -0.131,
     connections: ['MI6', 'CIA', 'Frankfurt School'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Tavistock_Centre%2C_London%2C_England%2C_2024_-_panoramio.jpg/1024px-Tavistock_Centre%2C_London%2C_England%2C_2024_-_panoramio.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/The_office_of_the_Tavistock_Institute_of_Human_Relations.jpg/960px-The_office_of_the_Tavistock_Institute_of_Human_Relations.jpg',
     category: 'thinktank',
   ),
   PowerCenter(
@@ -880,7 +878,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Adorno', 'Horkheimer', 'Habermas', 'Marcuse'],
     connections: ['Tavistock', 'Columbia University'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Institut_f%C3%BCr_Sozialforschung_Frankfurt.jpg/1024px-Institut_f%C3%BCr_Sozialforschung_Frankfurt.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Institut_fuer_Sozialforschung_02_%28fcm%29.jpg/960px-Institut_fuer_Sozialforschung_02_%28fcm%29.jpg',
     category: 'edu',
   ),
 
@@ -897,7 +895,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Papst Franziskus', 'Opus Dei', 'Jesuiten', 'IOR'],
     connections: ['SMOM', 'Freimaurer', 'CIA (historisch)'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Petersdom_2007-12-21.jpg/1024px-Petersdom_2007-12-21.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/St_Peter%27s_Square%2C_Vatican_City_-_April_2007.jpg/960px-St_Peter%27s_Square%2C_Vatican_City_-_April_2007.jpg',
     category: 'religion',
   ),
 
@@ -914,7 +912,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Ursula von der Leyen', 'Jean-Claude Juncker'],
     connections: ['EZB', 'NATO', 'WEF'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Berlaymont_Building.JPG/1024px-Berlaymont_Building.JPG',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Belgique_-_Bruxelles_-_Schuman_-_Berlaymont_-_01.jpg/960px-Belgique_-_Bruxelles_-_Schuman_-_Berlaymont_-_01.jpg',
     category: 'thinktank',
   ),
   PowerCenter(
@@ -928,7 +926,7 @@ const allVorhangCenters = <PowerCenter>[
     lng: 4.420,
     connections: ['Pentagon', 'EU', 'Atlantic Council'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/NATO_HQ_Brussels.jpg/1024px-NATO_HQ_Brussels.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/New_NATO_HQ.jpg/960px-New_NATO_HQ.jpg',
     category: 'intel',
   ),
   PowerCenter(
@@ -942,7 +940,7 @@ const allVorhangCenters = <PowerCenter>[
     lng: -73.968,
     connections: ['WHO', 'IMF', 'Weltbank'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/United_Nations_HQ_-_New_York_City.jpg/1024px-United_Nations_HQ_-_New_York_City.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/UN_HQ_NYC.jpg/960px-UN_HQ_NYC.jpg',
     category: 'thinktank',
   ),
   PowerCenter(
@@ -956,7 +954,7 @@ const allVorhangCenters = <PowerCenter>[
     lng: 6.142,
     connections: ['Gates Foundation', 'GAVI', 'WEF'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/WHO_logo.svg/240px-WHO_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/World_Health_Organization_%40_Pregny-Chamb%C3%A9sy_%2850636746028%29.jpg/960px-World_Health_Organization_%40_Pregny-Chamb%C3%A9sy_%2850636746028%29.jpg',
     category: 'thinktank',
   ),
 
@@ -972,7 +970,7 @@ const allVorhangCenters = <PowerCenter>[
     lng: -71.121,
     connections: ['CFR', 'Aspen', 'Trilateral'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Harvard_Kennedy_School_logo.svg/640px-Harvard_Kennedy_School_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Harvard_Kennedy_School_Littauer_Building.jpg/960px-Harvard_Kennedy_School_Littauer_Building.jpg',
     category: 'edu',
   ),
   PowerCenter(
@@ -986,7 +984,7 @@ const allVorhangCenters = <PowerCenter>[
     lng: -72.927,
     connections: ['Skull & Bones', 'CIA', 'Harvard'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Yale-shield.svg/240px-Yale-shield.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Harkness_Tower_in_full.jpg/960px-Harkness_Tower_in_full.jpg',
     category: 'edu',
   ),
   PowerCenter(
@@ -1000,7 +998,7 @@ const allVorhangCenters = <PowerCenter>[
     lng: -1.2544,
     connections: ['Royal Society', 'Chatham House'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Oxford_-_All_Souls_College_-_geograph.org.uk_-_1453175.jpg/1024px-Oxford_-_All_Souls_College_-_geograph.org.uk_-_1453175.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/UK-2014-Oxford-All_Souls_College_03.jpg/960px-UK-2014-Oxford-All_Souls_College_03.jpg',
     category: 'edu',
   ),
   PowerCenter(
@@ -1014,7 +1012,7 @@ const allVorhangCenters = <PowerCenter>[
     lng: -0.117,
     connections: ['Chatham House', 'Bank of England'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/LSE_logo.svg/640px-LSE_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/LSE_main_entrance.jpg/960px-LSE_main_entrance.jpg',
     category: 'edu',
   ),
   PowerCenter(
@@ -1028,7 +1026,7 @@ const allVorhangCenters = <PowerCenter>[
     lng: 2.328,
     connections: ['EU-Kommission', 'IMF'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Sciences_Po_logo.svg/640px-Sciences_Po_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Entree_scpo.jpg/960px-Entree_scpo.jpg',
     category: 'edu',
   ),
   PowerCenter(
@@ -1043,7 +1041,7 @@ const allVorhangCenters = <PowerCenter>[
     members: ['Boris Johnson', 'David Cameron', 'George Orwell'],
     connections: ['Oxford', 'Bullingdon'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Eton_Chapel%2C_Eton_College%2C_Eton%2C_Berkshire.jpg/1024px-Eton_Chapel%2C_Eton_College%2C_Eton%2C_Berkshire.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Eton_College.jpg/960px-Eton_College.jpg',
     category: 'edu',
   ),
   PowerCenter(
@@ -1057,7 +1055,7 @@ const allVorhangCenters = <PowerCenter>[
     lng: -0.131,
     connections: ['Oxford', 'Cambridge', 'Royals'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/The_Royal_Society_arms.svg/240px-The_Royal_Society_arms.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Royal_Society_entrance.jpg/960px-Royal_Society_entrance.jpg',
     category: 'edu',
   ),
 ];

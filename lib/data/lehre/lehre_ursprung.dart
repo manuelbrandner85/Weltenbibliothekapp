@@ -191,8 +191,7 @@ const List<Lehre> lehrenUrsprung = [
     title: "Das Gilgamesch-Epos",
     author: "Unbekannt, Mesopotamien",
     year: "um 1200 v. Chr., ältere Teile früher",
-    textAsset: "assets/bibliothek/gilgamesch.json",
-    source: "Alte deutsche Übersetzung, gemeinfrei",
+    source: "Alte babylonische Tontafeln, hier nacherzählt",
     intro:
         "Das Gilgamesch-Epos ist eine der ältesten erhaltenen Dichtungen der Welt. Es erzählt von Gilgamesch, dem König der Stadt Uruk im heutigen Irak. Einzelne sumerische Lieder über ihn sind über 4000 Jahre alt, die bekannteste Fassung auf zwölf Tontafeln stammt aus der Zeit um 1200 v. Chr. Gilgamesch hat vermutlich als König gelebt, doch die Abenteuer sind Sage. Im Kern geht es um Freundschaft, Trauer, die Angst vor dem Tod und die Frage, was vom Leben bleibt.",
     lessons: [
@@ -337,7 +336,7 @@ const List<Lehre> lehrenUrsprung = [
     author: "Platon",
     year: "um 360 v. Chr.",
     textAsset: "assets/bibliothek/platon_atlantis.json",
-    source: "Alte deutsche Übersetzung, gemeinfrei",
+    source: "Übersetzung von Franz Susemihl (1856/57), gemeinfrei",
     intro:
         "Die Erzählung von Atlantis stammt aus zwei Dialogen des griechischen Philosophen Platon, dem Timaios und dem Kritias. Platon ist die einzige Quelle, alle späteren Berichte gehen auf ihn zurück. Er beschreibt eine mächtige Inselmacht, die durch Hochmut zerfällt und im Meer versinkt. Ob Atlantis je existiert hat, ist nicht belegt. Die meisten Forscher sehen darin eine Lehrgeschichte über Maß, Gerechtigkeit und den Zerfall von Kulturen.",
     lessons: [
@@ -466,7 +465,7 @@ const List<Lehre> lehrenUrsprung = [
     author: "Unbekannt, altes Indien",
     year: "um 800 bis 200 v. Chr.",
     textAsset: "assets/bibliothek/upanishaden.json",
-    source: "Übersetzung von Paul Deussen, gemeinfrei",
+    source: "Auswahl und Übersetzung von Paul Deussen (1907), gemeinfrei",
     intro:
         "Die Upanishaden sind alte indische Texte, die den Abschluss der Veden bilden. Sie entstanden über viele Jahrhunderte und haben keine einzelnen bekannten Verfasser. In Gesprächen zwischen Lehrern und Schülern fragen sie nach dem Wesen des Selbst und der Welt. Ihr Kerngedanke ist, dass das innerste Selbst und der Grund aller Dinge eins sind. Paul Deussen hat 1897 sechzig Upanishaden ins Deutsche übertragen.",
     lessons: [

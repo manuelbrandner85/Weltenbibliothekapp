@@ -14,6 +14,7 @@ import 'calculators/audio_meditation_screen.dart';
 import 'chakra_hub_screen.dart';
 import 'energie_live_chat_screen.dart';
 import 'energie_day_screen.dart';
+import 'jahreslauf/jahreslauf_screen.dart';
 import 'spirit_tab_modern.dart';
 import '../shared/lehre_screens.dart';
 
@@ -55,6 +56,12 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5> {
           label: 'Dein Tag',
           sub: 'Tageskarte, Mantra, Mond und Sonne',
           onTap: () => _go(const EnergieDayScreen()),
+        ),
+        WBTodayLink(
+          icon: Icons.nights_stay_rounded,
+          label: 'Raunächte und Jahresfeste',
+          sub: jahreslaufHinweis(DateTime.now()),
+          onTap: () => _go(const JahreslaufScreen()),
         ),
         WBTodayLink(
           icon: Icons.article_outlined,

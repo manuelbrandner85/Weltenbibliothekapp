@@ -719,9 +719,9 @@ const List<Map<String, String>> _destinyCardPool = [
   },
   {
     'type': 'boost',
-    'title': 'Streak-Schild',
+    'title': 'Schutz für deine Tage in Folge',
     'message':
-        'Dein Streak ist heute geschützt! Selbst wenn du nicht aktiv bist, bricht er nicht ab.'
+        'Deine Tage in Folge sind heute geschützt. Sie zählen weiter, auch wenn du nicht da bist.'
   },
   {
     'type': 'boost',
@@ -788,7 +788,7 @@ const List<Map<String, String>> _destinyCardPool = [
     'type': 'boost',
     'title': 'Schutzamulett',
     'message':
-        'Dein Streak wird für die nächsten 48 Stunden eingefroren, falls nötig.'
+        'Deine Tage in Folge bleiben 48 Stunden erhalten, auch wenn du nicht da bist.'
   },
   {
     'type': 'boost',

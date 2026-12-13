@@ -22,6 +22,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/buecher/buch_katalog.dart';
 import '../widgets/cinematic/wb_remote_asset.dart';
+import 'achievement_service.dart';
 
 /// One paragraph, heading, verse, quote or note.
 class BuchBlock {
@@ -543,6 +544,11 @@ class BuecherService {
         'zeit': DateTime.now().toIso8601String(),
       }),
     );
+    if (anteil >= 0.995) {
+      for (final e in const ['buch_ganz', 'buecher_5']) {
+        AchievementService().countDifferent(e, id).ignore();
+      }
+    }
   }
 
   /// Started books, the latest first.

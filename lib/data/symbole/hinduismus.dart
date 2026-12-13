@@ -393,13 +393,9 @@ const symboleHinduismus = <Symbolzeichen>[
     such: ['jaina', 'gewaltlosigkeit', 'hand'],
     wiki: 'Ahimsa',
     wikidata: 'Q178498',
-    bild: Symbolbild(
-      'Ahimsa Jainism.svg',
-      klein:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Ahimsa_Jainism.svg/500px-Ahimsa_Jainism.svg.png',
-      urheber: 'Chainwit.',
-      lizenz: 'CC BY-SA 4.0',
-      gross: true,
+    bild: Symbolbild.eigen(
+      'echt/ahimsa_hand.webp',
+      zeigt: 'Ahimsa-Hand als Marmorrelief',
     ),
   ),
 ];

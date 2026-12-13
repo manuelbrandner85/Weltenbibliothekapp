@@ -3,6 +3,8 @@ import '../../services/wissen_service.dart' show WissenOrt;
 import '../../widgets/wissen/lese_begleiter.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
+import 'dart:math';
+
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -11,6 +13,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../config/api_config.dart';
+import '../../services/lektion_fragen.dart';
+import '../../widgets/lektion/frage_karte.dart';
+import '../../widgets/lektion/lektion_bild.dart';
+import '../../widgets/lektion/lektion_quellen.dart';
 import '../../services/archive_video_service.dart'; // C3: kuratierte Modul-Videos
 import '../../services/gamification_service.dart';
 import '../../services/xp_retry_queue.dart';
@@ -33,8 +39,8 @@ import '../../widgets/wb_empty_text.dart';
 /// Theorie und Fallstudie werden mit RichText (NICHT flutter_markdown!)
 /// gerendert – einfache Heuristik für # Überschriften, **bold**, etc.
 ///
-/// Tests: 5 Fragen normal / 15 Fragen für Boss-Module.
-/// Bestehen ab 80% korrekt → XP-Award + Progress-Update auf Server.
+/// Tests: 5 Fragen, im Abschluss eines Bereichs 10. Die Antworten werden bei
+/// jedem Versuch neu gemischt. Bestanden ist ab 80 Prozent.
 class VorhangLessonScreen extends StatefulWidget {
   final String moduleCode;
 
@@ -61,6 +67,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
 
   // Quiz state
   final Map<int, int> _selectedAnswers = {};
+  List<LektionsFrage> _fragen = const [];
   bool _quizSubmitted = false;
   int _correctCount = 0;
   bool _quizPassed = false;
@@ -92,6 +99,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
       setState(() {
         _module = (data['module'] as Map?)?.cast<String, dynamic>();
         _progress = (data['progress'] as Map?)?.cast<String, dynamic>();
+        _mischen();
         _loading = false;
         // pre-fill if already passed
         if (_progress != null && _progress!['test_passed'] == true) {
@@ -160,7 +168,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
   }
 
   Future<void> _submitQuiz() async {
-    final questions = _testQuestions();
+    final questions = _fragen;
     if (questions.isEmpty) return;
     if (_selectedAnswers.length < questions.length) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -173,9 +181,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
     }
     int correct = 0;
     for (var i = 0; i < questions.length; i++) {
-      final q = questions[i];
-      final correctIndex = (q['correct_index'] as num?)?.toInt() ?? 0;
-      if (_selectedAnswers[i] == correctIndex) correct++;
+      if (_selectedAnswers[i] == questions[i].richtig) correct++;
     }
     final scorePercent = (correct / questions.length * 100).round();
     final passed = scorePercent >= 80;
@@ -241,7 +247,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('+$xpAwarded XP – Modul abgeschlossen!'),
+                content: Text('Geschafft. $xpAwarded Punkte für dich.'),
                 backgroundColor: _gold,
               ),
             );
@@ -255,28 +261,9 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
     }
   }
 
-  List<Map<String, dynamic>> _testQuestions() {
-    final raw = _module?['test_questions'];
-    if (raw is List) {
-      return raw
-          .whereType<Map>()
-          .map((e) => e.cast<String, dynamic>())
-          .toList();
-    }
-    if (raw is String && raw.isNotEmpty) {
-      try {
-        final decoded = jsonDecode(raw);
-        if (decoded is List) {
-          return decoded
-              .whereType<Map>()
-              .map((e) => e.cast<String, dynamic>())
-              .toList();
-        }
-      } catch (e) {
-        if (kDebugMode) debugPrint('vorhang_lesson_screen: silent catch -> $e');
-      }
-    }
-    return const [];
+  /// Reads the questions and puts the answers in a new order.
+  void _mischen() {
+    _fragen = mischeFragen(leseFragen(_module?['test_questions']), Random());
   }
 
   @override
@@ -290,8 +277,8 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         appBar: WBGlassAppBar(
           world: WBWorld.vorhang,
           title: _module != null
-              ? '${_module!['module_code']} · ${_module!['title']}'
-              : 'LEKTION',
+              ? '${_module!['title']}'
+              : 'Lektion',
           leading: IconButton(
             tooltip: 'Zurück',
             icon: const Icon(Icons.arrow_back, color: _gold),
@@ -631,14 +618,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                 ],
               ),
               const SizedBox(height: 16),
-              SelectableText(
-                text,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                  height: 1.7,
-                ),
-              ),
+              ..._richTextBloecke(text),
               const SizedBox(height: 20),
               Container(
                 padding: const EdgeInsets.all(12),
@@ -679,7 +659,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
 
   // ── Tab 4: Test ───────────────────────────────────────────────
   Widget _buildTestTab() {
-    final questions = _testQuestions();
+    final questions = _fragen;
     if (questions.isEmpty) {
       return Padding(
         padding: const EdgeInsets.fromLTRB(20, 130, 20, 32),
@@ -716,7 +696,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                   ),
                   const SizedBox(width: 10),
                   Text(
-                    isBoss ? 'BOSS-PRÜFUNG' : 'WISSENS-TEST',
+                    isBoss ? 'Abschluss' : 'Test',
                     style: const TextStyle(
                       color: _gold,
                       fontSize: 14,
@@ -726,7 +706,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                   ),
                   const Spacer(),
                   Text(
-                    '+$xp XP',
+                    '$xp Punkte',
                     style: const TextStyle(
                       color: _gold,
                       fontSize: 14,
@@ -737,7 +717,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
               ),
               const SizedBox(height: 10),
               Text(
-                '${questions.length} Fragen · Bestehen ab 80% (${(questions.length * 0.8).ceil()} richtige Antworten)',
+                '${questions.length} Fragen. Mit ${(questions.length * 0.8).ceil()} richtigen Antworten hast du bestanden.',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.7),
                   fontSize: 14,
@@ -770,8 +750,8 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                       Expanded(
                         child: Text(
                           _quizPassed
-                              ? 'Bestanden! $_correctCount / ${questions.length} richtig'
-                              : 'Nicht bestanden: $_correctCount / ${questions.length} richtig. Versuche es erneut.',
+                              ? 'Bestanden. $_correctCount von ${questions.length} sind richtig.'
+                              : 'Noch nicht bestanden. $_correctCount von ${questions.length} sind richtig. Unter jeder Frage steht, warum die Antwort stimmt.',
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 14,
@@ -788,20 +768,20 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         ),
         const SizedBox(height: 12),
 
-        // V4: Quick-Review (Karteikarten-Modus) der Test-Fragen
+        // Cards with the test questions
         OutlinedButton.icon(
           onPressed: () => Navigator.of(context).push(
             VorhangPageRoute(
               builder: (_) => _QuickReviewScreen(
                 questions: questions,
                 accent: _gold,
-                title: (_module?['title'] as String?) ?? 'Quick-Review',
+                title: (_module?['title'] as String?) ?? '',
               ),
             ),
           ),
           icon: const Icon(Icons.style_outlined, color: _gold, size: 18),
           label: const Text(
-            'Quick-Review (Karteikarten)',
+            'Kurz wiederholen mit Karten',
             style: TextStyle(color: _gold),
           ),
           style: OutlinedButton.styleFrom(
@@ -813,7 +793,19 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
 
         // Questions
         for (var i = 0; i < questions.length; i++)
-          _buildQuestionCard(i, questions[i]),
+          FrageKarte(
+            world: WBWorld.vorhang,
+            farbe: _gold,
+            nummer: i + 1,
+            frage: questions[i],
+            gewaehlt: _selectedAnswers[i],
+            ausgewertet: _quizSubmitted,
+            onWahl: (a) => setState(() => _selectedAnswers[i] = a),
+            abschnitt: _quizSubmitted
+                ? abschnittZurFrage(
+                    '${_module?['theory_content'] ?? ''}', questions[i])
+                : '',
+          ),
 
         const SizedBox(height: 16),
 
@@ -851,6 +843,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                 _quizSubmitted = false;
                 _correctCount = 0;
                 _selectedAnswers.clear();
+                _mischen();
               });
             },
             icon: const Icon(Icons.refresh, color: _gold),
@@ -874,191 +867,6 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
           _ModuleRatingCard(moduleCode: widget.moduleCode, accent: _gold),
         ],
       ],
-    );
-  }
-
-  Widget _buildQuestionCard(int index, Map<String, dynamic> q) {
-    final question = (q['question'] as String?) ?? '';
-    final options = (q['options'] as List?)?.cast<dynamic>() ?? const [];
-    final correctIndex = (q['correct_index'] as num?)?.toInt() ?? 0;
-    final explanation = (q['explanation'] as String?) ?? '';
-    final selected = _selectedAnswers[index];
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(
-        world: WBWorld.vorhang,
-        borderRadius: BorderRadius.circular(12),
-        color: _surface.withValues(alpha: 0.5),
-        border: Border.all(color: _gold.withValues(alpha: 0.15)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: WBBoxDecoration(
-                  world: WBWorld.vorhang,
-                  color: _gold.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: Text(
-                  '${index + 1}',
-                  style: const TextStyle(
-                    color: _gold,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  question,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    height: 1.4,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          for (var i = 0; i < options.length; i++)
-            _buildOption(
-              index,
-              i,
-              options[i].toString(),
-              selected,
-              correctIndex,
-            ),
-          if (_quizSubmitted && explanation.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: WBBoxDecoration(
-                world: WBWorld.vorhang,
-                color: _gold.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: _gold.withValues(alpha: 0.2)),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.info_outline,
-                    color: _gold.withValues(alpha: 0.8),
-                    size: 16,
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      explanation,
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.75),
-                        fontSize: 14,
-                        fontStyle: FontStyle.italic,
-                        height: 1.4,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildOption(
-    int questionIndex,
-    int optionIndex,
-    String text,
-    int? selected,
-    int correctIndex,
-  ) {
-    final isSelected = selected == optionIndex;
-    Color bgColor = Colors.transparent;
-    Color borderColor = Colors.white.withValues(alpha: 0.15);
-    IconData? iconAfter;
-    Color? iconColor;
-
-    if (_quizSubmitted) {
-      if (optionIndex == correctIndex) {
-        bgColor = Colors.green.withValues(alpha: 0.15);
-        borderColor = Colors.greenAccent;
-        iconAfter = Icons.check;
-        iconColor = Colors.greenAccent;
-      } else if (isSelected && optionIndex != correctIndex) {
-        bgColor = Colors.red.withValues(alpha: 0.15);
-        borderColor = Colors.redAccent;
-        iconAfter = Icons.close;
-        iconColor = Colors.redAccent;
-      }
-    } else if (isSelected) {
-      bgColor = _gold.withValues(alpha: 0.12);
-      borderColor = _gold;
-    }
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: _quizSubmitted
-            ? null
-            : () =>
-                setState(() => _selectedAnswers[questionIndex] = optionIndex),
-        borderRadius: BorderRadius.circular(8),
-        child: Container(
-          margin: const EdgeInsets.only(bottom: 6),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          decoration: WBBoxDecoration(
-            world: WBWorld.vorhang,
-            color: bgColor,
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: borderColor, width: 1),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 22,
-                height: 22,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: borderColor),
-                  color: isSelected
-                      ? _gold.withValues(alpha: 0.3)
-                      : Colors.transparent,
-                ),
-                child: isSelected
-                    ? const Icon(Icons.circle, color: _gold, size: 10)
-                    : null,
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  text,
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.9),
-                    fontSize: 14,
-                    height: 1.4,
-                  ),
-                ),
-              ),
-              if (iconAfter != null) ...[
-                const SizedBox(width: 8),
-                Icon(iconAfter, color: iconColor, size: 18),
-              ],
-            ],
-          ),
-        ),
-      ),
     );
   }
 
@@ -1238,12 +1046,8 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
     );
   }
 
-  // ── Markdown-ish RichText renderer (NO flutter_markdown) ──────
-  Widget _buildRichTextScroll(
-    String text, {
-    required EdgeInsets padding,
-    bool showMeta = false,
-  }) {
+  // Small renderer for the markup of the lessons.
+  List<Widget> _richTextBloecke(String text) {
     final lines = text.split('\n');
     final spans = <Widget>[];
     for (final raw in lines) {
@@ -1376,6 +1180,14 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
       }
     }
 
+    return spans;
+  }
+
+  Widget _buildRichTextScroll(
+    String text, {
+    required EdgeInsets padding,
+    bool showMeta = false,
+  }) {
     return ListView(
       padding: padding,
       children: [
@@ -1395,16 +1207,6 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '${_module!['module_code']} · ${_module!['branch']}',
-                    style: TextStyle(
-                      color: _gold.withValues(alpha: 0.85),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
                     (_module!['subtitle'] as String?) ?? '',
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.65),
@@ -1416,9 +1218,12 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
               ),
             ),
           ),
+        if (showMeta)
+          LektionBild(world: WBWorld.vorhang, code: widget.moduleCode),
         // Theory-only: reading time + collapsible table of contents.
         if (showMeta) _buildTheoryMeta(text),
-        ...spans,
+        ..._richTextBloecke(text),
+        if (showMeta) LektionQuellen(_module?['sources'], farbe: _gold),
         // Reading companion below the theory: key points, terms, questions
         // to keep and the same idea in other worlds.
         if (showMeta && text.trim().isNotEmpty) ...[
@@ -1688,12 +1493,12 @@ class _LessonNotesTabState extends State<_LessonNotesTab> {
   }
 }
 
-/// V4: Karteikarten-Quick-Review der Test-Fragen.
+/// Cards with the test questions, to repeat them.
 ///
 /// Zeigt jede Frage einzeln; per Tap wird die richtige Antwort + Erklaerung
 /// aufgedeckt. Kein Scoring -- reines Wiederholen zum Festigen.
 class _QuickReviewScreen extends StatefulWidget {
-  final List<Map<String, dynamic>> questions;
+  final List<LektionsFrage> questions;
   final Color accent;
   final String title;
 
@@ -1728,14 +1533,6 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
   Widget build(BuildContext context) {
     final accent = widget.accent;
     final q = widget.questions[_index];
-    final question = (q['question'] as String?) ?? '';
-    final options = (q['options'] as List?)?.cast<dynamic>() ?? const [];
-    final correctIndex = (q['correct_index'] as num?)?.toInt() ?? 0;
-    final explanation = (q['explanation'] as String?) ?? '';
-    final correctAnswer = (correctIndex >= 0 && correctIndex < options.length)
-        ? options[correctIndex].toString()
-        : '';
-
     return WBScaffold(
       world: WBWorld.vorhang,
       backgroundColor: _bg,
@@ -1745,7 +1542,7 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
         elevation: 0,
         iconTheme: IconThemeData(color: accent),
         title: Text(
-          'Quick-Review · ${_index + 1}/${widget.questions.length}',
+          'Karte ${_index + 1} von ${widget.questions.length}',
           style: TextStyle(color: accent, fontSize: 14, letterSpacing: 0),
         ),
       ),
@@ -1783,7 +1580,8 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: accent.withValues(alpha: 0.3)),
                     ),
-                    child: Column(
+                    child: SingleChildScrollView(
+                      child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
@@ -1797,7 +1595,7 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          question,
+                          q.frage,
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 20,
@@ -1832,17 +1630,17 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            correctAnswer,
+                            q.loesung,
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          if (explanation.isNotEmpty) ...[
+                          if (q.erklaerung.isNotEmpty) ...[
                             const SizedBox(height: 12),
                             Text(
-                              explanation,
+                              q.erklaerung,
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.65),
                                 fontSize: 14,
@@ -1865,6 +1663,7 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
                             ),
                           ),
                       ],
+                      ),
                     ),
                   ),
                 ),

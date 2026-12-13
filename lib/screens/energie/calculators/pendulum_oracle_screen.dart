@@ -1,9 +1,12 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../services/spirit_diary.dart';
 import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/wb/wb_craft.dart';
+import '../../../widgets/wb/wb_pictures.dart';
 
 /// What relief or disappointment about an answer says, and a step for it.
 const _feelings = {
@@ -264,12 +267,14 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
               // Pendel-Visualisierung
               SizedBox(
                 height: 260,
-                child: CustomPaint(
-                  size: Size.infinite,
-                  painter: _PendulumPainter(
-                    // Sideways part and part towards the viewer.
-                    side: math.sin(swingAngle) * math.sin(_axis),
-                    depth: math.sin(swingAngle) * math.cos(_axis),
+                child: WBCraftReady(
+                  child: CustomPaint(
+                    size: Size.infinite,
+                    painter: _PendulumPainter(
+                      // Sideways part and part towards the viewer.
+                      side: math.sin(swingAngle) * math.sin(_axis),
+                      depth: math.sin(swingAngle) * math.cos(_axis),
+                    ),
                   ),
                 ),
               ),
@@ -380,7 +385,11 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
 /// A brass plumb bob on a chain. It always hangs; a swing towards the viewer
 /// makes it larger and lower, a swing away smaller and higher.
 class _PendulumPainter extends CustomPainter {
-  _PendulumPainter({required this.side, required this.depth});
+  _PendulumPainter({required this.side, required this.depth})
+      : super(repaint: WBPictures.changes);
+
+  static const _bob = 'assets/craft/pendulum_bob.webp';
+  static const _chain = 'assets/craft/chain.webp';
 
   final double side;
   final double depth;
@@ -388,7 +397,7 @@ class _PendulumPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final top = Offset(size.width / 2, 4);
-    const length = 170.0;
+    const length = 160.0;
     final zoom = 1 + depth * 0.35;
     final down = math.sqrt(math.max(0, 1 - side * side - depth * depth));
     final end =
@@ -404,72 +413,49 @@ class _PendulumPainter extends CustomPainter {
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12),
     );
 
-    // Chain
-    final link = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.2
-      ..color = const Color(0xFFB08D4F);
     final span = (end - top).distance;
     canvas
       ..save()
       ..translate(top.dx, top.dy)
       ..rotate(math.atan2(dir.dy, dir.dx) - math.pi / 2);
-    for (var y = 0.0, i = 0; y < span; y += 5, i++) {
-      canvas.drawOval(
-          Rect.fromCenter(
-              center: Offset(0, y + 2.5),
-              width: i.isEven ? 3.4 : 1.2,
-              height: 6),
-          link);
+
+    // Chain: the picture shows eight links and repeats.
+    final chain = WBPictures.get(_chain);
+    if (chain == null) {
+      craftRod(canvas, Path()..lineTo(0, span), 1.6, step: 20);
+    } else {
+      const width = 5.0;
+      final scale = width / chain.width;
+      canvas.drawRect(
+        Rect.fromLTWH(-width / 2, 0, width, span),
+        Paint()
+          ..shader = ui.ImageShader(
+            chain,
+            TileMode.clamp,
+            TileMode.repeated,
+            (Matrix4.translationValues(-width / 2, 0, 0)
+                  ..multiply(Matrix4.diagonal3Values(scale, scale, 1)))
+                .storage,
+            filterQuality: FilterQuality.medium,
+          ),
+      );
     }
 
-    // Bob
+    // Bob, its ring hangs in the last link.
     canvas
-      ..translate(0, span)
+      ..translate(0, span - 1.5)
       ..scale(zoom);
-    final body = Path()
-      ..moveTo(-4, 0)
-      ..lineTo(4, 0)
-      ..lineTo(5, 7)
-      ..cubicTo(18, 12, 17, 28, 10, 38)
-      ..lineTo(0, 62)
-      ..lineTo(-10, 38)
-      ..cubicTo(-17, 28, -18, 12, -5, 7)
-      ..close();
-    const box = Rect.fromLTRB(-17, 0, 17, 62);
-    canvas
-      ..drawPath(
-        body,
-        Paint()
-          ..shader = const LinearGradient(
-            colors: [
-              Color(0xFF4A3516),
-              Color(0xFFB98F4A),
-              Color(0xFFF3DDA6),
-              Color(0xFF9C7433),
-              Color(0xFF3A280F),
-              Color(0xFF6B5025),
-            ],
-            stops: [0, 0.2, 0.34, 0.55, 0.88, 1],
-          ).createShader(box),
-      )
-      ..drawPath(
-        body,
-        Paint()
-          ..shader = const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0x26FFFFFF), Color(0x00000000), Color(0x80000000)],
-          ).createShader(box),
-      );
-    final groove = Paint()
-      ..color = const Color(0x8C2A1C08)
-      ..strokeWidth = 1;
-    canvas
-      ..drawLine(const Offset(-5, 7), const Offset(5, 7), groove)
-      ..drawLine(const Offset(-10, 38), const Offset(10, 38), groove)
-      ..restore();
-    canvas.drawCircle(top, 4, Paint()..color = const Color(0xFFB08D4F));
+    final bob = WBPictures.get(_bob);
+    if (bob != null) {
+      const width = 37.0;
+      craftPicture(canvas, bob,
+          Rect.fromLTWH(-width / 2, 0, width, width * bob.height / bob.width));
+    }
+    canvas.restore();
+
+    // Brass knob on the wall that holds the chain.
+    craftBall(canvas, Rect.fromCircle(center: top, radius: 5),
+        const Color(0xFFD9B36A));
   }
 
   @override

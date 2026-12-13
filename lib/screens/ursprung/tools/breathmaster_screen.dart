@@ -3,13 +3,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
-/// Atemmeister -- HeartMath / CIA Resonant Tuning Breathing
-///
-/// 4 Techniken:
-///   - Resonant Tuning -- 5 s ein / 5 s aus (Kohärenz-Atmung)
-///   - Coherent Breathing -- 6 s / 6 s
-///   - Energy Gathering -- 4 s ein / 4 s halten / 8 s aus
-///   - Click-Out -- 7 s ein / 4 s halten / 8 s aus
+/// Atemmeister: four calm breathing rhythms with a moving stone ball.
 class BreathmasterScreen extends StatefulWidget {
   const BreathmasterScreen({super.key});
 
@@ -24,20 +18,27 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
 
   final List<_BreathPattern> _patterns = const [
     _BreathPattern(
-      'Resonant Tuning',
-      'CIA-Standard · 5s/5s',
+      'Gleichmäßig atmen',
+      '5 ein, 5 aus',
+      'Sechs Atemzüge in der Minute. Früher hieß die Übung hier Resonant '
+          'Tuning. So nennt das Monroe Institute aber etwas anderes: einen '
+          'Ton, den man beim Ausatmen summt.',
       [_BreathStep('Einatmen', 5), _BreathStep('Ausatmen', 5)],
       Color(0xFF00E9BB),
     ),
     _BreathPattern(
-      'Coherent Breathing',
-      '6s ein / 6s aus',
+      'Langsam atmen',
+      '6 ein, 6 aus',
+      'Fünf Atemzüge in der Minute. In den USA wurde dieser Rhythmus unter '
+          'dem Namen Coherent Breathing bekannt.',
       [_BreathStep('Einatmen', 6), _BreathStep('Ausatmen', 6)],
       Color(0xFF00D3ED),
     ),
     _BreathPattern(
-      'Energy Gathering',
-      '4-4-8 · Energie sammeln',
+      'Zur Ruhe kommen',
+      '4 ein, 4 halten, 8 aus',
+      'Das Ausatmen dauert doppelt so lang wie das Einatmen. Viele empfinden '
+          'das als beruhigend.',
       [
         _BreathStep('Einatmen', 4),
         _BreathStep('Halten', 4),
@@ -46,8 +47,10 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
       Color(0xFFFFD700),
     ),
     _BreathPattern(
-      'Click-Out',
-      '7-4-8 · Tiefe Trance',
+      'Tief und lang atmen',
+      '7 ein, 4 halten, 8 aus',
+      'Gut drei Atemzüge in der Minute, das ist etwas für Geübte. In eine '
+          'Trance versetzt dich der Rhythmus nicht.',
       [
         _BreathStep('Einatmen', 7),
         _BreathStep('Halten', 4),
@@ -170,7 +173,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
             Icon(Icons.spa_rounded, color: pattern.color, size: 40),
             const SizedBox(height: 12),
             const Text(
-              'Atem-Session abgeschlossen',
+              'Übung beendet',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 20,
@@ -181,7 +184,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                _summaryStat('$cycles', 'Zyklen', pattern.color),
+                _summaryStat('$cycles', 'Atemzüge', pattern.color),
                 _summaryStat(durLabel, 'Dauer', pattern.color),
               ],
             ),
@@ -215,7 +218,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                child: const Text('Schliessen',
+                child: const Text('Schließen',
                     style: TextStyle(fontWeight: FontWeight.w700)),
               ),
             ),
@@ -254,6 +257,47 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
     final pattern = _patterns[_patternIdx];
     final step = _running ? pattern.steps[_stepIdx] : null;
 
+    final ball = Center(
+      child: AnimatedBuilder(
+        animation: _scaleCtrl,
+        builder: (_, __) {
+          final scale =
+              _running ? (0.55 + 0.45 * _scaleCtrl.value) : 0.7;
+          return WBStoneBall(
+            size: 240 * scale,
+            color: pattern.color,
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    step?.label ?? 'Bereit',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      letterSpacing: 0,
+                      fontWeight: FontWeight.w300,
+                    ),
+                  ),
+                  if (_running) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      '$_stepRemaining',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 48,
+                        fontWeight: FontWeight.w200,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+
     return WBScaffold(
       world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
@@ -270,170 +314,148 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: Center(
-                  child: AnimatedBuilder(
-                    animation: _scaleCtrl,
-                    builder: (_, __) {
-                      final scale =
-                          _running ? (0.55 + 0.45 * _scaleCtrl.value) : 0.7;
-                      return WBStoneBall(
-                        size: 240 * scale,
-                        color: pattern.color,
-                        child: Center(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                step?.label ?? 'BEREIT',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 20,
-                                  letterSpacing: 0,
-                                  fontWeight: FontWeight.w300,
-                                ),
-                              ),
-                              if (_running) ...[
-                                const SizedBox(height: 4),
-                                Text(
-                                  '$_stepRemaining',
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 48,
-                                    fontWeight: FontWeight.w200,
-                                  ),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ),
-              if (_running) ...[
-                Text(
-                  'Zyklus $_cycleCount',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.6),
-                    letterSpacing: 0,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                ElevatedButton(
-                  onPressed: _stop,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.redAccent.withValues(alpha: 0.8),
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                  ),
-                  child: const Text(
-                    'Stop',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0,
+          child: _running
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: ball),
+                    Text(
+                      'Atemzug ${_cycleCount + 1}',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.6),
+                        letterSpacing: 0,
+                      ),
                     ),
-                  ),
-                ),
-              ] else ...[
-                Text(
-                  'Technik',
-                  style: TextStyle(
-                    color: _cyan.withValues(alpha: 0.7),
-                    letterSpacing: 0,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                ...List.generate(_patterns.length, (i) {
-                  final p = _patterns[i];
-                  final isSel = i == _patternIdx;
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: GestureDetector(
-                      onTap: () => setState(() => _patternIdx = i),
-                      child: Container(
-                        padding: const EdgeInsets.all(14),
-                        decoration: WBBoxDecoration(
-                          world: WBWorld.ursprung,
-                          color: isSel
-                              ? p.color.withValues(alpha: 0.15)
-                              : Colors.white.withValues(alpha: 0.04),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: isSel
-                                ? p.color
-                                : Colors.white.withValues(alpha: 0.10),
-                          ),
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 10,
-                              height: 10,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: p.color,
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    p.name,
-                                    style: TextStyle(
-                                      color: isSel ? p.color : Colors.white,
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                  Text(
-                                    p.subtitle,
-                                    style: TextStyle(
-                                      color:
-                                          Colors.white.withValues(alpha: 0.5),
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: _stop,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.redAccent.withValues(alpha: 0.8),
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                      ),
+                      child: const Text(
+                        'Beenden',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0,
                         ),
                       ),
                     ),
-                  );
-                }),
-                const SizedBox(height: 12),
-                ElevatedButton(
-                  onPressed: _start,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: _cyan,
-                    foregroundColor: _bgDeep,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: WBSlabShape(
-                      borderRadius: BorderRadius.circular(14),
+                  ],
+                )
+              : ListView(
+                  children: [
+                    ball,
+                    const SizedBox(height: 16),
+                    Text(
+                      'Rhythmus',
+                      style: TextStyle(
+                        color: _cyan.withValues(alpha: 0.7),
+                        letterSpacing: 0,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                  ),
-                  child: const Text(
-                    'Starte Atmung',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0,
+                    const SizedBox(height: 8),
+                    ...List.generate(_patterns.length, (i) {
+                      final p = _patterns[i];
+                      final isSel = i == _patternIdx;
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: GestureDetector(
+                          onTap: () => setState(() => _patternIdx = i),
+                          child: Container(
+                            padding: const EdgeInsets.all(14),
+                            decoration: WBBoxDecoration(
+                              world: WBWorld.ursprung,
+                              color: isSel
+                                  ? p.color.withValues(alpha: 0.15)
+                                  : Colors.white.withValues(alpha: 0.04),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: isSel
+                                    ? p.color
+                                    : Colors.white.withValues(alpha: 0.10),
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: 10,
+                                  height: 10,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: p.color,
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        p.name,
+                                        style: TextStyle(
+                                          color: isSel ? p.color : Colors.white,
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 14,
+                                        ),
+                                      ),
+                                      Text(
+                                        isSel
+                                            ? '${p.subtitle}\n${p.herkunft}'
+                                            : p.subtitle,
+                                        style: TextStyle(
+                                          color:
+                                              Colors.white.withValues(alpha: 0.7),
+                                          fontSize: 14,
+                                          height: 1.4,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    }),
+                    const SizedBox(height: 12),
+                    ElevatedButton(
+                      onPressed: _start,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: _cyan,
+                        foregroundColor: _bgDeep,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: WBSlabShape(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      child: const Text(
+                        'Übung starten',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0,
+                        ),
+                      ),
                     ),
-                  ),
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Wenn dir schwindlig wird, hör auf und atme normal '
+                      'weiter. Bei Herz- oder Lungenkrankheiten und in der '
+                      'Schwangerschaft frag vorher deine Ärztin oder deinen '
+                      'Arzt.',
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: 14,
+                        height: 1.5,
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ],
-          ),
         ),
       ),
     );
@@ -449,7 +471,11 @@ class _BreathStep {
 class _BreathPattern {
   final String name;
   final String subtitle;
+
+  /// Shown for the chosen rhythm: what it is and where the name comes from.
+  final String herkunft;
   final List<_BreathStep> steps;
   final Color color;
-  const _BreathPattern(this.name, this.subtitle, this.steps, this.color);
+  const _BreathPattern(
+      this.name, this.subtitle, this.herkunft, this.steps, this.color);
 }

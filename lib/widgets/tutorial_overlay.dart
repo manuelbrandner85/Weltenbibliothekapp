@@ -23,43 +23,39 @@ class _TutorialOverlayState extends State<TutorialOverlay>
   final List<TutorialStep> _steps = [
     TutorialStep(
       title: 'Das Portal zwischen den Welten',
-      description: 'Dieses mystische Portal verbindet zwei Realitäten.\n\n'
-          'Es dreht sich kontinuierlich und zieht dich in seine Tiefen.\n\n'
-          '💫 Tippe 10x auf das Portal für ein Geheimnis!',
+      description: 'Von hier kommst du in alle vier Welten.\n\n'
+          'Tippe zehnmal auf das Portal. Dann öffnet sich ein verstecktes '
+          'Menü.',
       icon: Icons.auto_awesome,
       iconColor: Color(0xFFFFD700),
       backgroundColor: Color(0xFF1A237E),
     ),
     TutorialStep(
-      title: 'MATERIE - Die physische Welt',
-      description: 'Forschung · Fakten · Geopolitik · Systeme\n\n'
-          'Erforsche die materielle Realität mit wissenschaftlichen Methoden.\n\n'
-          '🔬 Recherche-System mit 3 Modi\n'
-          '📊 Kaninchenbau (6 Ebenen)\n'
-          '🌍 Internationale Perspektiven',
+      title: 'Materie und Vorhang',
+      description: 'In Materie forschst du nach: Wer hat Macht, was sagen die '
+          'Unterlagen, was passiert gerade?\n\n'
+          'Vorhang zeigt dir Symbole, versteckte Botschaften und die Tricks, '
+          'mit denen Menschen beeinflusst werden.',
       icon: Icons.public,
       iconColor: Color(0xFF2196F3),
       backgroundColor: Color(0xFF0549B4),
     ),
     TutorialStep(
-      title: 'ENERGIE - Die spirituelle Dimension',
-      description: 'Spirit · Bewusstsein · Archetypen · Symbolik\n\n'
-          'Entdecke die energetische Ebene des Seins.\n\n'
-          '✨ Archetypen-Rechner\n'
-          '🎴 Tarot-System\n'
-          '🔮 Mystische Symbole',
+      title: 'Energie und Ursprung',
+      description: 'In Energie findest du Meditation, Mantras, Karten und '
+          'deine Zahlen.\n\n'
+          'Ursprung erzählt, woher alles kommt: alte Texte, Völker, Himmel '
+          'und Natur.',
       icon: Icons.self_improvement,
       iconColor: Color(0xFFAD22C5),
       backgroundColor: Color(0xFF4A148C),
     ),
     TutorialStep(
-      title: 'Interaktive Features!',
-      description: 'Entdecke die versteckten Features:\n\n'
-          '👆 Touch: Partikel weichen deinem Finger aus\n'
-          '📱 Neige dein Handy: Portal folgt (Gyroscope)\n'
-          '⭐ Sterne: 100 twinkelnde Sterne im Hintergrund\n'
-          '⚡ Energie-Strahlen vom Portal zu den Buttons\n'
-          '🎨 Adaptive Farben: Ändern sich mit der Tageszeit',
+      title: 'Alles finden',
+      description: 'Auf der Startseite gibt es eine Suche. Sie findet alles '
+          'in der ganzen App, von Büchern und Symbolen bis zu Orten.\n\n'
+          'Die Karten „Heute für dich“ zeigen dir jeden Tag etwas anderes. '
+          'Jede öffnet genau das, was darauf steht.',
       icon: Icons.touch_app,
       iconColor: Color(0xFF00E5FF),
       backgroundColor: Color(0xFF006064),

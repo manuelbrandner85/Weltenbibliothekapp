@@ -7,7 +7,7 @@ export const WORKSHOP_BRANCHES = {
   materie: ['Recherche-Grundlagen', 'Netzwerk-Analyse', 'Quellenkritik', 'Geopolitik & Macht', 'Wirtschaft & Finanzen', 'Desinformation erkennen'],
   energie: ['Energiearbeit', 'Meditation & Stille', 'Chakren & Aura', 'Manifestation', 'Intuition & Wahrnehmung', 'Heilung & Balance'],
   vorhang: ['Machtpsychologie', 'Manipulationserkennung', 'Verhandlung & Überzeugung', 'Körpersprache & Nonverbales', 'Strategisches Denken', 'Schattenarbeit'],
-  ursprung: ['gateway_foundation', 'focus_levels', 'energy_tools', 'patterning_manifestation', 'remote_viewing'],
+  ursprung: ['gateway_foundation', 'focus_levels', 'energy_tools', 'patterning_manifestation', 'remote_viewing', 'kosmologie_und_astrophysik'],
 };
 export const WORKSHOP_WORLDS = ['materie', 'energie', 'vorhang', 'ursprung'];
 export const WORLD_CODE_PREFIX = { materie: 'M-', energie: 'E-', vorhang: 'V-', ursprung: 'U-' };
@@ -22,15 +22,23 @@ export const WORLD_TOOL_CONTEXT = {
 export function normWorld(w) { return WORKSHOP_WORLDS.includes(w) ? w : 'vorhang'; }
 export function tableForWorld(w) { return `${normWorld(w)}_modules`; }
 
-// W1: Quiz-Fragen normalisieren -> [{question, options:[4], answer_index}].
+// Quiz questions in the form the app reads: {question, options, correct_index,
+// explanation}. Older data says answer_index or correct. A question without a
+// valid solution is dropped: guessing index 0 would teach a wrong answer.
 export function normTestQuestions(raw) {
   if (!Array.isArray(raw)) return [];
-  return raw.slice(0, 8).map((q) => {
-    const opts = Array.isArray(q?.options) ? q.options.map((o) => String(o)).slice(0, 6) : [];
-    let ai = Number.isInteger(q?.answer_index) ? q.answer_index : 0;
-    if (ai < 0 || ai >= opts.length) ai = 0;
-    return { question: String(q?.question || '').slice(0, 400), options: opts, answer_index: ai };
-  }).filter((q) => q.question && q.options.length >= 2);
+  return raw.slice(0, 15).map((q) => {
+    const options = Array.isArray(q?.options) ? q.options.map((o) => String(o).trim()).slice(0, 6) : [];
+    const solution = q?.correct_index ?? q?.answer_index ?? q?.correct;
+    const index = typeof solution === 'string' && /^\d+$/.test(solution.trim()) ? Number(solution) : solution;
+    return {
+      question: String(q?.question || q?.q || '').trim().slice(0, 400),
+      options,
+      correct_index: index,
+      explanation: String(q?.explanation || '').trim().slice(0, 600),
+    };
+  }).filter((q) => q.question && q.options.length >= 2 && q.options.every(Boolean)
+    && Number.isInteger(q.correct_index) && q.correct_index >= 0 && q.correct_index < q.options.length);
 }
 
 // W8: Quellen normalisieren -> [{title, url}].
@@ -71,7 +79,7 @@ export async function ensureTestQuestions(env, existing, ctx) {
   if (cur.length >= 3) return cur;
   try {
     const sys = 'Erstelle 4 Multiple-Choice-Quiz-Fragen zum Lern-Modul. ' +
-      'Antworte AUSSCHLIESSLICH als JSON-Array, je { "question", "options": [4 Antworten], "answer_index": 0-3 }. Deutsch.';
+      'Antworte AUSSCHLIESSLICH als JSON-Array, je { "question", "options": [4 Antworten], "correct_index": 0-3, "explanation": "ein Satz, warum die Antwort stimmt" }. Deutsch.';
     const user = `Titel: ${ctx.title || ''}\n\nTheorie:\n${(ctx.theory_content || '').slice(0, 3000)}`;
     const arr = await aiJson(env, sys, user, 1200);
     const q = normTestQuestions(Array.isArray(arr) ? arr : (arr.test_questions || arr.questions));
@@ -96,4 +104,65 @@ export async function snapshotModule(world, tbl, code, svcHeaders, username) {
       body: JSON.stringify({ world, module_code: code, snapshot: cur, created_by: username || null }),
     });
   } catch (_) { /* best-effort */ }
+}
+
+// ── Release check ────────────────────────────────────────────────────────
+// A lesson only goes live when the app can show it and a reader can check it.
+export const MIN_LENGTH = { theory_content: 1200, case_study: 300, exercise_description: 200 };
+const FIELD_NAME = {
+  title: 'Titel', subtitle: 'Untertitel', theory_content: 'Theorie', case_study: 'Fallstudie',
+  exercise_description: 'Übung',
+};
+const PLACEHOLDER = /(\[einf(ü|ue)gen\]|\[bitte erg(ä|ae)nzen\]|\.\.\.tbd|TODO|XXX|Lorem ipsum)/i;
+
+export function contentErrors(world, mod) {
+  const errors = [];
+  const text = (f) => String(mod?.[f] ?? '').trim();
+  if (text('title').length < 3) errors.push('Der Titel fehlt oder ist zu kurz.');
+  if (!WORKSHOP_BRANCHES[normWorld(world)].includes(text('branch'))) {
+    errors.push(`Den Bereich „${text('branch')}“ kennt die App nicht. Die Lektion wäre unsichtbar.`);
+  }
+  for (const [f, min] of Object.entries(MIN_LENGTH)) {
+    const n = text(f).length;
+    if (n < min) errors.push(`${FIELD_NAME[f]}: ${n} Zeichen, nötig sind mindestens ${min}.`);
+  }
+  for (const f of Object.keys(FIELD_NAME)) {
+    if (PLACEHOLDER.test(text(f))) errors.push(`${FIELD_NAME[f]} enthält noch einen Platzhalter.`);
+  }
+  if (normTestQuestions(mod?.test_questions).length < 3) {
+    errors.push('Es fehlen Testfragen: mindestens drei mit markierter richtiger Antwort.');
+  }
+  return errors;
+}
+
+// Dead means: not a public https address, no answer, or 404/410/5xx. Sites
+// that only refuse robots (401, 403, 429 …) exist and count as reachable.
+export async function linkIsDead(url, fetcher = fetch) {
+  let u;
+  try { u = new URL(url); } catch (_) { return true; }
+  if (u.protocol !== 'https:' || !u.hostname.includes('.') || u.username
+    || /^[\d.]+$|^\[|\.(local|internal|localhost)$/i.test(u.hostname)) return true;
+  for (const method of ['HEAD', 'GET']) {
+    try {
+      const r = await fetcher(u.href, {
+        method, redirect: 'follow', signal: AbortSignal.timeout(8000),
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; LinkCheck/1.0)' },
+      });
+      await r.body?.cancel?.();
+      if (r.status !== 404 && r.status !== 410 && r.status < 500) return false;
+    } catch (_) { /* try the next method */ }
+  }
+  return true;
+}
+
+export async function sourceErrors(rawSources, fetcher = fetch) {
+  const sources = normSources(rawSources);
+  if (sources.length === 0) return ['Es fehlt eine Quelle mit Link.'];
+  const dead = await Promise.all(sources.map((s) => linkIsDead(s.url, fetcher)));
+  return sources.filter((_, i) => dead[i])
+    .map((s) => `Die Quelle „${s.title}“ ist nicht erreichbar: ${s.url || 'kein Link'}`);
+}
+
+export async function releaseErrors(world, mod, fetcher = fetch) {
+  return [...contentErrors(world, mod), ...await sourceErrors(mod?.sources, fetcher)];
 }

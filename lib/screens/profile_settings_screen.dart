@@ -8,12 +8,12 @@ import '../config/wb_design.dart'; // 🎨 Design-Tokens
 import '../widgets/cinematic/wb_glass_app_bar.dart';
 import '../widgets/cinematic/wb_vignette.dart';
 import '../widgets/responsive_web_container.dart';
+import '../data/datenschutz.dart';
 import '../services/storage_service.dart';
 import 'package:intl/intl.dart';
 import 'package:image_picker/image_picker.dart'; // 📸 Image Picker
 import '../models/materie_profile.dart';
 import '../models/energie_profile.dart';
-import '../services/cloudflare_sync_service.dart'; // 🆕 SYNC SERVICE
 import '../services/avatar_upload_service.dart'; // 👤 AVATAR UPLOAD
 import '../services/supabase_service.dart'; // 🔥 Supabase Auth
 import '../services/haptic_service.dart';
@@ -323,6 +323,16 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                         _buildSectionHeader('Welten-Fortschritt', Colors.amber),
                         const SizedBox(height: 12),
                         const CrossWorldOverviewCard(),
+                        WBLinkRow(
+                          accent: Colors.amber,
+                          link: WBTodayLink(
+                            icon: Icons.emoji_events_outlined,
+                            label: 'Alle Welten zusammen',
+                            sub: 'Stufe, Erfolge und Gelesenes',
+                            onTap: () =>
+                                Navigator.pushNamed(context, '/global_profile'),
+                          ),
+                        ),
                         for (final w in const [
                           WBWorld.materie,
                           WBWorld.energie,
@@ -501,19 +511,14 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
         backgroundColor: const Color(0xFF14110F),
         title:
             const Text('Konto-Löschung', style: TextStyle(color: Colors.white)),
-        // 2026-06-07: DSGVO-konforme Aufklärung. User soll wissen, dass
-        // a) Backups noch 30 Tage existieren, b) ein Audit-Log-Eintrag
-        // 90 Tage erhalten bleibt (gesetzliche Nachweispflicht), c) der
-        // Antrag erst nach Admin-Bestätigung wirksam wird.
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Dein Antrag wird an einen Admin geschickt. Nach Bestätigung '
-                'wird dein Konto endgültig gelöscht und eine Neuanmeldung mit '
-                'denselben Daten ist gesperrt.',
+                'Dein Antrag geht an einen Admin. Erst wenn er ihn bestätigt, '
+                'wird dein Konto endgültig gelöscht.',
                 style: TextStyle(color: Colors.white60, fontSize: 14),
               ),
               const SizedBox(height: 14),
@@ -532,7 +537,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                       Icon(Icons.privacy_tip_rounded,
                           color: Colors.amber, size: 14),
                       SizedBox(width: 6),
-                      Text('DSGVO-Hinweis',
+                      Text('Was dann passiert',
                           style: TextStyle(
                               color: Colors.amber,
                               fontWeight: FontWeight.w700,
@@ -540,9 +545,12 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                     ]),
                     SizedBox(height: 6),
                     Text(
-                      '• Profil + alle eigenen Inhalte werden binnen 24 Stunden gelöscht.\n'
-                      '• Backups werden nach 30 Tagen automatisch überschrieben.\n'
-                      '• Ein Audit-Log-Eintrag deiner Löschanfrage bleibt 90 Tage erhalten (gesetzliche Nachweispflicht).',
+                      'Dein Profil mit allen Angaben wird vom Server gelöscht. '
+                      'Damit sich niemand mit denselben Daten neu anmeldet, '
+                      'bleiben Benutzername, Name, Geburtsdatum und '
+                      'Geburtsort auf einer Sperrliste, dazu ein Vermerk über '
+                      'die Löschung. Was auf diesem Gerät liegt, löschst du '
+                      'mit der App.',
                       style: TextStyle(
                           color: Colors.white70, fontSize: 14, height: 1.4),
                     ),
@@ -1363,236 +1371,43 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
           ),
           const SizedBox(width: 12),
           Expanded(
-            child: Text(
-              'Datenschutz\n\n'
-              'Alle Profildaten werden lokal auf deinem Gerät gespeichert. '
-              'Es findet keine Cloud-Synchronisation statt.',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.white.withValues(alpha: 0.6),
-                height: 1.5,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Datenschutz: was wo gespeichert wird',
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                for (final (kopf, text) in datenschutzAbsaetze) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    kopf,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    text,
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Colors.white.withValues(alpha: 0.7),
+                      height: 1.45,
+                    ),
+                  ),
+                ],
+              ],
             ),
           ),
         ],
       ),
     );
-  }
-
-  /// ☁️ Cloud-Sync Card — NICHT MEHR im Profil-Layout sichtbar (entfernt
-  /// auf Wunsch des Users). Methode bleibt als Tot-Code zur Reaktivierung.
-  // ignore: unused_element
-  Widget _buildCloudSyncCard() {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: WBBoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            Colors.cyan.withValues(alpha: 0.1),
-            Colors.cyan.withValues(alpha: 0.05),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: Colors.cyan.withValues(alpha: 0.3),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.cyan.withValues(alpha: 0.2),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.cloud_sync,
-                  color: Colors.cyan,
-                  size: 24,
-                ),
-              ),
-              const SizedBox(width: 16),
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Cloud-Synchronisation',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    SizedBox(height: 4),
-                    Text(
-                      'Sichere deine Profile in der Cloud',
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 14,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 16),
-
-          // Sync-Buttons
-          Row(
-            children: [
-              Expanded(
-                child: ElevatedButton.icon(
-                  onPressed: _syncToCloud,
-                  icon: const Icon(Icons.cloud_upload, size: 20),
-                  label: const Text('Backup'),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.cyan,
-                    foregroundColor: Colors.black,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: ElevatedButton.icon(
-                  onPressed: _restoreFromCloud,
-                  icon: const Icon(Icons.cloud_download, size: 20),
-                  label: const Text('Restore'),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.cyan.withValues(alpha: 0.2),
-                    foregroundColor: Colors.cyan,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// ☁️ Sync to Cloud — UI entfernt, Methode bleibt erreichbar via
-  /// `_buildCloudSyncCard` falls Sektion wieder eingeblendet wird.
-  // ignore: unused_element
-  Future<void> _syncToCloud() async {
-    HapticService.selectionClick();
-
-    try {
-      final syncService = CloudflareSyncService();
-      await syncService.autoSync();
-
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Profile in Cloud gesichert'),
-            backgroundColor: Colors.green,
-          ),
-        );
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Sync-Fehler. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
-    }
-  }
-
-  /// ☁️ Restore from Cloud
-  // ignore: unused_element
-  Future<void> _restoreFromCloud() async {
-    HapticService.selectionClick();
-
-    if (!mounted) return;
-
-    // Username-Dialog mit Controller-Lifecycle in try/finally garantiert
-    final usernameController = TextEditingController();
-    String? username;
-    try {
-      final confirmed = await showDialog<bool>(
-        context: context,
-        builder: (context) => WBAlertDialog(
-          title: const Text('Aus Cloud wiederherstellen'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text('Gib deinen Username ein:'),
-              const SizedBox(height: 16),
-              TextField(
-                controller: usernameController,
-                decoration: const InputDecoration(
-                  hintText: 'Username',
-                  border: WBInsetBorder(),
-                ),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Abbrechen'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: const Text('Wiederherstellen'),
-            ),
-          ],
-        ),
-      );
-      if (confirmed == true && usernameController.text.isNotEmpty) {
-        username = usernameController.text;
-      }
-    } finally {
-      usernameController.dispose();
-    }
-
-    if (username == null) return;
-
-    try {
-      final syncService = CloudflareSyncService();
-
-      // Restore Materie
-      final materieProfile = await syncService.restoreMaterieProfile(username);
-      if (materieProfile != null) {
-        await _storageService.saveMaterieProfile(materieProfile);
-      }
-
-      // Restore Energie
-      final energieProfile = await syncService.restoreEnergieProfile(username);
-      if (energieProfile != null) {
-        await _storageService.saveEnergieProfile(energieProfile);
-      }
-
-      await _loadProfiles();
-
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Profile wiederhergestellt'),
-            backgroundColor: Colors.green,
-          ),
-        );
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Restore-Fehler. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
-    }
   }
 
   /// 📳 Haptic Feedback Card (NEU)
@@ -1641,7 +1456,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text(
-                          'Haptic Feedback',
+                          'Vibration beim Tippen',
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 16,
@@ -1651,8 +1466,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                         const SizedBox(height: 4),
                         Text(
                           isEnabled
-                              ? '✅ Aktiviert - Spüre jede Interaktion'
-                              : '⚪ Deaktiviert - Keine Vibration',
+                              ? 'An: Du spürst, wenn du etwas antippst'
+                              : 'Aus: keine Vibration',
                           style: const TextStyle(
                             color: Colors.white70,
                             fontSize: 14,
@@ -1693,37 +1508,37 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                 runSpacing: 8,
                 children: [
                   _buildHapticTestButton(
-                    label: 'Light',
+                    label: 'Leicht',
                     icon: Icons.touch_app,
                     color: Colors.green,
                     onTap: () => HapticFeedbackService().light(),
                   ),
                   _buildHapticTestButton(
-                    label: 'Medium',
+                    label: 'Mittel',
                     icon: Icons.touch_app,
                     color: Colors.orange,
                     onTap: () => HapticFeedbackService().medium(),
                   ),
                   _buildHapticTestButton(
-                    label: 'Heavy',
+                    label: 'Stark',
                     icon: Icons.touch_app,
                     color: Colors.red,
                     onTap: () => HapticFeedbackService().heavy(),
                   ),
                   _buildHapticTestButton(
-                    label: 'Success',
+                    label: 'Erfolg',
                     icon: Icons.check_circle,
                     color: Colors.green,
                     onTap: () => HapticFeedbackService().success(),
                   ),
                   _buildHapticTestButton(
-                    label: 'Error',
+                    label: 'Fehler',
                     icon: Icons.error,
                     color: Colors.red,
                     onTap: () => HapticFeedbackService().error(),
                   ),
                   _buildHapticTestButton(
-                    label: 'Warning',
+                    label: 'Warnung',
                     icon: Icons.warning,
                     color: Colors.orange,
                     onTap: () => HapticFeedbackService().warning(),
@@ -1750,7 +1565,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Tippe auf einen Button, um verschiedene Feedback-Typen zu testen',
+                        'Tippe auf einen Knopf, um die Vibration auszuprobieren',
                         style: TextStyle(
                           fontSize: 14,
                           color: Colors.white.withValues(alpha: 0.6),
@@ -1861,8 +1676,11 @@ class _PrivacyModeCardState extends State<_PrivacyModeCard> {
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
         subtitle: Text(
           enabled
-              ? 'An: Anfragen laufen über unseren Server, nicht über dein Gerät.'
-              : 'Aus: Werkzeuge fragen die Quellen direkt ab.',
+              ? 'An: Wo es geht, fragt unser Server für dich, etwa bei '
+                  'Studien, Flügen, Reisewarnungen und Webarchiven. Die Quelle '
+                  'sieht dann nicht die Adresse deines Geräts. Andere '
+                  'Werkzeuge fragen weiter direkt.'
+              : 'Aus: Die Werkzeuge fragen die Quellen direkt ab.',
           style: TextStyle(
               color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
         ),

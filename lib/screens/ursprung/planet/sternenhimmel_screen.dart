@@ -14,6 +14,9 @@ import '../../../config/api_config.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
+import '../../../widgets/wb/wb_craft.dart';
+import '../../../widgets/wb/wb_pictures.dart';
+import '../../../widgets/wb/wb_remote_picture.dart';
 import '../../../widgets/wb_skeleton.dart';
 import 'sternenhimmel_astro.dart';
 import 'sternenhimmel_daten.dart';
@@ -1028,9 +1031,26 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
                   child: SizedBox(
                     width: side,
                     height: side,
-                    child: CustomPaint(
-                      painter: _SkyMapPainter(bodies: visible),
-                    ),
+                    child: Stack(fit: StackFit.expand, children: [
+                      Padding(
+                        padding: const EdgeInsets.all(_SkyMapPainter.inset),
+                        child: ClipOval(
+                          child: WBRemotePicture(
+                            'assets/craft/slate.webp',
+                            width: side,
+                            height: side,
+                            fit: BoxFit.cover,
+                            fallback:
+                                const ColoredBox(color: Color(0xFF1C1D21)),
+                          ),
+                        ),
+                      ),
+                      WBCraftReady(
+                        child: CustomPaint(
+                          painter: _SkyMapPainter(bodies: visible),
+                        ),
+                      ),
+                    ]),
                   ),
                 ),
               ),
@@ -1607,10 +1627,11 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
 
 // ── Mondbild ─────────────────────────────────────────────────────────────────
 
-/// Zeichnet die Mondscheibe mit beleuchtetem Anteil. Die Schattengrenze ist
-/// eine Halbellipse mit der Halbachse r·(1 − 2k), k = beleuchteter Anteil.
+/// Photo of the full moon with the computed shadow on it. The edge of the
+/// shadow is half an ellipse with the half axis r·(1 − 2k), k = lit part.
 class _MoonPainter extends CustomPainter {
-  _MoonPainter({required this.illumination, required this.lightOnRight});
+  _MoonPainter({required this.illumination, required this.lightOnRight})
+      : super(repaint: WBPictures.changes);
 
   final double illumination;
   final bool lightOnRight;
@@ -1619,60 +1640,50 @@ class _MoonPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
     final r = size.shortestSide / 2 - 4;
+    final k = illumination.clamp(0.0, 1.0);
+    final box = Rect.fromCircle(center: c, radius: r);
 
     // Leichter Schein um den Mond.
     canvas.drawCircle(
         c,
         r + 4,
         Paint()
-          ..color = _kMoonPale.withValues(alpha: 0.06 + 0.1 * illumination)
+          ..color = _kMoonPale.withValues(alpha: 0.06 + 0.1 * k)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6));
 
-    // Nachtseite mit schwachem Erdschein.
-    canvas.drawCircle(c, r, Paint()..color = const Color(0xFF1E1D1B));
-
-    final k = illumination.clamp(0.0, 1.0);
-    if (k > 0.005) {
-      final side = lightOnRight ? 1.0 : -1.0;
-      final e = r * (1 - 2 * k);
-      final path = Path()..moveTo(c.dx, c.dy - r);
-      const steps = 48;
-      for (var i = 0; i <= steps; i++) {
-        final a = math.pi * i / steps;
-        path.lineTo(c.dx + side * r * math.sin(a), c.dy - r * math.cos(a));
-      }
-      for (var i = steps; i >= 0; i--) {
-        final a = math.pi * i / steps;
-        path.lineTo(c.dx + side * e * math.sin(a), c.dy - r * math.cos(a));
-      }
-      path.close();
-      final lit = Paint()
-        ..shader = RadialGradient(
-          center: Alignment(-0.25 * side, -0.3),
-          radius: 1.0,
-          colors: const [Color(0xFFF4F1E8), Color(0xFFC9C4B6)],
-        ).createShader(Rect.fromCircle(center: c, radius: r));
-      canvas.save();
-      canvas.clipPath(Path()..addOval(Rect.fromCircle(center: c, radius: r)));
-      canvas.drawPath(path, lit);
-      // Dezente Maria (dunkle Tiefebenen) als ruhige Flecken.
-      final mare = Paint()
-        ..color = const Color(0xFF8E897D).withValues(alpha: 0.28);
-      canvas.clipPath(path);
-      canvas.drawCircle(c + Offset(-0.22 * r, -0.28 * r), 0.22 * r, mare);
-      canvas.drawCircle(c + Offset(0.18 * r, -0.12 * r), 0.16 * r, mare);
-      canvas.drawCircle(c + Offset(-0.05 * r, 0.25 * r), 0.2 * r, mare);
-      canvas.drawCircle(c + Offset(0.35 * r, 0.3 * r), 0.1 * r, mare);
-      canvas.restore();
+    final photo = WBPictures.get(wbPlanetAsset('moon')!);
+    if (photo == null) {
+      canvas.drawCircle(c, r, Paint()..color = const Color(0xFF8E897D));
+    } else {
+      craftPicture(canvas, photo, box);
     }
 
-    canvas.drawCircle(
-        c,
-        r,
+    if (k > 0.995) return;
+    // Night side; a little earthshine lets the photo show through.
+    final side = lightOnRight ? 1.0 : -1.0;
+    final e = r * (1 - 2 * k);
+    final dark = Path()..moveTo(c.dx, c.dy - r);
+    const steps = 48;
+    for (var i = 0; i <= steps; i++) {
+      final a = math.pi * i / steps;
+      dark.lineTo(
+          c.dx - side * (r + 3) * math.sin(a), c.dy - r * math.cos(a));
+    }
+    for (var i = steps; i >= 0; i--) {
+      final a = math.pi * i / steps;
+      dark.lineTo(c.dx + side * e * math.sin(a), c.dy - r * math.cos(a));
+    }
+    dark.close();
+    canvas
+      ..save()
+      ..clipPath(Path()..addOval(box))
+      ..drawPath(
+        dark,
         Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1
-          ..color = Colors.white.withValues(alpha: 0.12));
+          ..color = const Color(0xF0080807)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.2),
+      )
+      ..restore();
   }
 
   @override
@@ -1682,14 +1693,16 @@ class _MoonPainter extends CustomPainter {
 
 // ── Himmelskarte ─────────────────────────────────────────────────────────────
 
+/// Engraved lines and a brass horizon on slate, the planets as photos.
 class _SkyMapPainter extends CustomPainter {
-  _SkyMapPainter({required this.bodies});
+  _SkyMapPainter({required this.bodies}) : super(repaint: WBPictures.changes);
 
   final List<_SkyBody> bodies;
 
-  static const double _labelInset = 22;
+  /// Room for the directions around the horizon.
+  static const double inset = 22;
 
-  static double _radius(Size size) => size.shortestSide / 2 - _labelInset;
+  static double _radius(Size size) => size.shortestSide / 2 - inset;
 
   /// Polarprojektion: Zenit in der Mitte, Horizont am Rand,
   /// Norden oben, Osten links (Blick nach oben).
@@ -1702,10 +1715,11 @@ class _SkyMapPainter extends CustomPainter {
   }
 
   static double dotRadius(_SkyBody b) {
-    if (b.name == 'Sonne') return 11;
-    if (b.name == 'Mond') return 10;
+    if (b.name == 'Sonne') return 13;
+    if (b.name == 'Mond') return 12;
+    // Brighter ones larger, but large enough to recognise the photo.
     final m = b.magnitude ?? 3;
-    return (6.0 - m * 0.9).clamp(2.5, 9.0).toDouble();
+    return (8.5 - m * 0.8).clamp(6.0, 11.0).toDouble();
   }
 
   /// Nächster Körper im Umkreis von 28 px um [p].
@@ -1748,36 +1762,27 @@ class _SkyMapPainter extends CustomPainter {
     final c = size.center(Offset.zero);
     final r = _radius(size);
 
-    // Himmel.
-    canvas.drawCircle(
-        c,
-        r,
-        Paint()
-          ..shader = const RadialGradient(
-            colors: [Color(0xFF0E1622), Color(0xFF070A10)],
-          ).createShader(Rect.fromCircle(center: c, radius: r)));
-
-    // Höhenkreise 30° und 60°, Himmelsrichtungen.
-    final grid = Paint()
+    // Höhenkreise 30° und 60° und Himmelsrichtungen, in den Schiefer geritzt.
+    final lines = Path()
+      ..addOval(Rect.fromCircle(center: c, radius: r * 2 / 3))
+      ..addOval(Rect.fromCircle(center: c, radius: r / 3))
+      ..moveTo(c.dx - r, c.dy)
+      ..lineTo(c.dx + r, c.dy)
+      ..moveTo(c.dx, c.dy - r)
+      ..lineTo(c.dx, c.dy + r);
+    final scratch = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1
-      ..color = Colors.white.withValues(alpha: 0.08);
-    canvas.drawCircle(c, r * 2 / 3, grid);
-    canvas.drawCircle(c, r / 3, grid);
-    canvas.drawLine(c - Offset(r, 0), c + Offset(r, 0), grid);
-    canvas.drawLine(c - Offset(0, r), c + Offset(0, r), grid);
+      ..strokeWidth = 1.2;
+    canvas
+      ..drawPath(lines, scratch..color = const Color(0x99000000))
+      ..drawPath(lines.shift(const Offset(0.7, 0.9)),
+          scratch..color = const Color(0x33FFFFFF));
 
     // Horizont.
-    canvas.drawCircle(
-        c,
-        r,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.5
-          ..color = _kCyan.withValues(alpha: 0.55));
+    craftRod(canvas, Path()..addOval(Rect.fromCircle(center: c, radius: r)), 5);
 
     final dirColor = _kCyan.withValues(alpha: 0.9);
-    const gap = _labelInset / 2 + 1;
+    const gap = inset / 2 + 1;
     _label(canvas, 'N', c - Offset(0, r + gap), dirColor, center: true);
     _label(canvas, 'S', c + Offset(0, r + gap), dirColor, center: true);
     _label(canvas, 'O', c - Offset(r + gap, 0), dirColor, center: true);
@@ -1793,9 +1798,11 @@ class _SkyMapPainter extends CustomPainter {
           p,
           dr * 2.2,
           Paint()
-            ..color = color.withValues(alpha: 0.18)
+            ..color = color.withValues(alpha: b.name == 'Sonne' ? 0.3 : 0.1)
             ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5));
-      canvas.drawCircle(p, dr, Paint()..color = color);
+      if (!craftPlanet(canvas, b.name, p, dr)) {
+        craftBall(canvas, Rect.fromCircle(center: p, radius: dr), color);
+      }
       _label(canvas, b.name, p + Offset(dr + 5, 0),
           Colors.white.withValues(alpha: 0.88),
           maxX: size.width - 2, flipOffset: 2 * (dr + 5));

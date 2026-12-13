@@ -6,6 +6,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../data/akten/akten_modell.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_remote_asset.dart';
+import '../../../widgets/merk_knopf.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/wb/wb_photo_tile.dart';
@@ -133,7 +134,9 @@ class AktenThemaScreen extends StatelessWidget {
         title: thema.titel,
         children: [
           Text('${thema.zeit} · ${thema.kurz}', style: _sub),
-          const SizedBox(height: 14),
+          MerkKnopf(quelle: 'akte', id: thema.id),
+          ErfolgZaehler(erfolge: const ['akten_10'], was: thema.id),
+          const SizedBox(height: 6),
           if (thema.titelbild != null) AktenBildKarte(world, thema.titelbild!),
           _Seite(world, 'Was erzählt wird', thema.erzaehlt),
           const SizedBox(height: 12),

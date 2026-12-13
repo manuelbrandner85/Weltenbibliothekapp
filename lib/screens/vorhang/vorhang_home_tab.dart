@@ -8,6 +8,7 @@ import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../shared/akten/akten_screen.dart';
 import '../shared/world_learn_home.dart';
+import '../shared/world_saved_screen.dart';
 import 'botschaften/botschaften_screen.dart';
 import 'tools/koerpersprache_decoder_screen.dart';
 import 'vorhang_symbol_decoder_screen.dart';
@@ -116,9 +117,16 @@ class VorhangHomeTab extends StatelessWidget {
           photo: wbToolPhoto('materie_propaganda'),
           icon: Icons.article_outlined,
           label: 'Akten',
-          sub: 'Massenlenkung und Geheimbünde',
+          sub: 'Massenlenkung, Geheimbünde, Recht, Originale',
           onTap: () => go(const AktenUebersichtScreen(
               world: WBWorld.vorhang, title: 'Akten', bereiche: aktenVorhang)),
+        ),
+        WBWay(
+          photo: wbToolPhoto('energie_gespeichert'),
+          icon: Icons.collections_bookmark_rounded,
+          label: 'Gespeichert',
+          sub: 'Lehren, Akten, Bücher, Beiträge',
+          onTap: () => go(const WorldSavedScreen(world: WBWorld.vorhang)),
         ),
       ],
     );

@@ -1,6 +1,6 @@
 import { aiJson } from '../lib/ai.js';
 import { SUPABASE_URL } from '../lib/http.js';
-import { WORKSHOP_BRANCHES, WORKSHOP_WORLDS, tableForWorld } from '../lib/workshop.js';
+import { WORKSHOP_BRANCHES, WORKSHOP_WORLDS, contentErrors, normSources, normTestQuestions, tableForWorld } from '../lib/workshop.js';
 
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -33,22 +33,15 @@ export async function runAutoScanCron(env, svcHeaders) {
   const branches = WORKSHOP_BRANCHES[world];
 
   const listR = await fetch(
-    `${SUPABASE_URL}/rest/v1/${tbl}?select=module_code,branch,title,subtitle,xp_reward,theory_content,case_study,exercise_description&order=branch.asc`,
+    `${SUPABASE_URL}/rest/v1/${tbl}?select=module_code,branch,title,subtitle,xp_reward,theory_content,case_study,exercise_description,test_questions&order=branch.asc`,
     { headers: svcHeaders },
   );
   const existing = listR.ok ? (await listR.json().catch(() => [])) : [];
   const rowsToInsert = [];
 
   // Quality-Check (gratis, keine KI).
-  const placeholderRe = /(\[einfuegen\]|\[bitte ergaenzen\]|\.\.\.tbd|TODO|XXX|Lorem ipsum)/i;
   for (const m of existing) {
-    const findings = [];
-    if (!m.theory_content || m.theory_content.trim().length < 200) findings.push(`Theorie zu kurz (${(m.theory_content || '').length} Zeichen)`);
-    if (!m.case_study || m.case_study.trim().length < 80) findings.push('Fallstudie fehlt/zu kurz');
-    if (!m.exercise_description || m.exercise_description.trim().length < 50) findings.push('Uebung fehlt/zu kurz');
-    for (const f of ['title', 'theory_content', 'case_study', 'exercise_description']) {
-      if (m[f] && placeholderRe.test(String(m[f]))) findings.push(`${f} enthaelt Platzhalter`);
-    }
+    const findings = contentErrors(world, m);
     if (findings.length > 0) {
       rowsToInsert.push({
         world, kind: 'quality', status: 'pending', target_module_code: m.module_code,
@@ -73,7 +66,7 @@ export async function runAutoScanCron(env, svcHeaders) {
     if (topic.length >= 3) {
       const mod = await aiJson(env,
         'Du bist Lehrredaktion der Weltenbibliothek. Erstelle ein vollstaendiges Lern-Modul. ' +
-        'Antworte als JSON: title, subtitle, theory_content (300-600 Worte, Markdown), case_study (150-300 Worte), exercise_description (100-250 Worte), xp_reward (50-200). Deutsch.',
+        'Antworte als JSON: title, subtitle, theory_content (300-600 Worte, Markdown), case_study (150-300 Worte), exercise_description (100-250 Worte), xp_reward (50-200), test_questions (4 Fragen, je {question, options[4], correct_index, explanation}), sources (2-4 real existierende Quellen, je {title, url mit https}). Deutsch.',
         `Thema: ${topic}\nBranch: ${weakest}`, 3000);
       rowsToInsert.push({
         world, kind: 'new', status: 'pending', branch: weakest,
@@ -82,6 +75,8 @@ export async function runAutoScanCron(env, svcHeaders) {
         theory_content: String(mod.theory_content || ''),
         case_study: String(mod.case_study || ''),
         exercise_description: String(mod.exercise_description || ''),
+        test_questions: normTestQuestions(mod.test_questions),
+        sources: normSources(mod.sources),
         xp_reward: Math.max(50, Math.min(200, Math.round(Number(mod.xp_reward) || 100))),
         rationale: String(idea.rationale || `Fuellt Luecke im Branch "${weakest}"`).slice(0, 500),
         created_by: 'cron:auto-scan',

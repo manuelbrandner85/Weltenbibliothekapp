@@ -123,13 +123,9 @@ const symboleSiegel = <Symbolzeichen>[
     such: ['satan', 'schwefel', 'lavey'],
     wiki: 'Church of Satan',
     wikidata: 'Q11680940',
-    bild: Symbolbild(
-      'Black sulfur symbol.svg',
-      klein:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Black_sulfur_symbol.svg/500px-Black_sulfur_symbol.svg.png',
-      urheber: 'Own work',
-      lizenz: 'Public domain',
-      gross: true,
+    bild: Symbolbild.eigen(
+      'echt/leviathankreuz.webp',
+      zeigt: 'Altes Laborzeichen für Schwefel aus Kupfer',
     ),
   ),
   Symbolzeichen(

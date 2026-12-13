@@ -10,6 +10,8 @@ import '../../screens/shared/together_screen.dart';
 import '../../screens/shared/unified_world_map_screen.dart';
 import '../../screens/ursprung/nature_place_screen.dart';
 import '../../screens/vorhang/see_through_screen.dart';
+import '../../services/app_suche/app_suche.dart';
+import '../../services/app_suche/app_suche_quellen.dart';
 import '../../services/shared_answers.dart';
 import '../../services/spirit_day.dart';
 import '../../services/world_today.dart' show two;
@@ -29,6 +31,8 @@ enum ToolKind {
   hidden('Fernwahrnehmung: '),
   breathe('Zusammen atmen: '),
   question('Frage des Tages: '),
+  people('Volk: '),
+  oldText('Alter Text: '),
   scene('Durchschaut? '),
   message('Nachricht geprüft: '),
   symbol('Symbol: '),
@@ -384,6 +388,24 @@ class _ChatToolCardState extends State<ChatToolCard> {
     ];
   }
 
+  /// Opens the thing the card is about, found by its title.
+  Widget _entry(String label, String quelle) => _button(label, () async {
+        SuchTreffer? t;
+        try {
+          t = await appSuche.eintrag(quelle, titel: _first);
+        } catch (_) {
+          // Said below.
+        }
+        if (!mounted) return;
+        if (t != null) {
+          await t.oeffnen(context);
+          return;
+        }
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Das lässt sich gerade nicht öffnen. Bitte versuch '
+                'es später noch einmal.')));
+      });
+
   List<Widget> _nature() => [
         for (final p in naturePlaces)
           if (p.name == _first) ...[
@@ -405,7 +427,19 @@ class _ChatToolCardState extends State<ChatToolCard> {
       ToolKind.question => _written('Deine Antwort'),
       ToolKind.scene => _scene(),
       ToolKind.message => _message(),
-      ToolKind.dream || ToolKind.moon || ToolKind.symbol || ToolKind.answer => [
+      ToolKind.people => [
+          if (_rest.isNotEmpty) PlainText(_rest, style: _white),
+          _entry('Volk ansehen', 'volk'),
+        ],
+      ToolKind.oldText => [
+          if (_rest.isNotEmpty) PlainText(_rest, style: _white),
+          _entry('Text lesen', 'alter_text'),
+        ],
+      ToolKind.symbol => [
+          if (_rest.isNotEmpty) PlainText(_rest, style: _white),
+          _entry('Symbol ansehen', 'symbol'),
+        ],
+      ToolKind.dream || ToolKind.moon || ToolKind.answer => [
           if (_rest.isNotEmpty) PlainText(_rest, style: _white)
         ],
     };

@@ -618,7 +618,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           MediaQuery.of(ctx).viewInsets.bottom + 20,
         ),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Text('Username-Antrag stellen',
+          const Text('Neuen Benutzernamen beantragen',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 20,
@@ -626,7 +626,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           const SizedBox(height: 8),
           Text(
             'Aktuell: @$_originalUsername\n\n'
-            'Username ist nach erstmaliger Anlage gesperrt. '
+            'Dein Benutzername steht nach dem Anlegen fest. '
             'Ein Admin entscheidet über deinen Wunschnamen.',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.7),

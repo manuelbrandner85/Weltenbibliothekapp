@@ -4,18 +4,14 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
-import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import '../../widgets/animations/wb_tap_scale.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../services/branch_boss_test_service.dart'; // 👑 I3 Boss-Test
-import '../../services/gamification_service.dart';
-import '../../services/xp_retry_queue.dart';
 import '../../services/new_unlock_tracker.dart';
-import '../../services/storage_service.dart';
 import '../../services/unified_profile_service.dart';
 import '../../services/ursprung_service.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../shared/abschluss_pruefung_screen.dart';
 import '../../widgets/responsive_web_container.dart';
 import 'ursprung_lesson_screen.dart';
 
@@ -23,8 +19,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// 🌀 URSPRUNG Modules Screen
 ///
-/// Zeigt alle 25 Ursprung-Module (U-QC-01 … U-QC-25) gruppiert in 5 Branches
-/// aus dem CIA-Gateway-Material.
+/// Zeigt alle Ursprung-Lektionen gruppiert in 6 Bereiche.
 ///
 /// Jede Branche ist eine ExpansionTile mit:
 /// - Branch-Icon + Titel + Fortschrittsbalken
@@ -68,24 +63,27 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
     'energy_tools': Icons.bolt,
     'patterning_manifestation': Icons.auto_fix_high,
     'remote_viewing': Icons.remove_red_eye,
+    'kosmologie_und_astrophysik': Icons.public,
   };
 
   // Lesbare Anzeige-Titel pro Branch-Code.
   static const Map<String, String> _branchTitles = {
-    'gateway_foundation': 'Gateway-Fundament',
-    'focus_levels': 'Focus-Level',
-    'energy_tools': 'Energie-Werkzeuge',
-    'patterning_manifestation': 'Patterning & Manifestation',
-    'remote_viewing': 'Remote Viewing',
+    'gateway_foundation': 'Grundlagen des Gateway',
+    'focus_levels': 'Fokus-Stufen',
+    'energy_tools': 'Energiewerkzeuge',
+    'patterning_manifestation': 'Muster und Manifestation',
+    'remote_viewing': 'Fernwahrnehmung',
+    'kosmologie_und_astrophysik': 'Das Weltall',
   };
 
-  // Reihenfolge der 5 Branches (Lernpfad-Progression).
+  // Reihenfolge im Lernpfad.
   static const List<String> _branchOrder = [
     'gateway_foundation',
     'focus_levels',
     'energy_tools',
     'patterning_manifestation',
     'remote_viewing',
+    'kosmologie_und_astrophysik',
   ];
 
   @override
@@ -491,8 +489,8 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
           colorScheme: Theme.of(context).colorScheme.copyWith(primary: _gold),
         ),
         child: ExpansionTile(
-          // Alle Branches per Default offen — sonst sieht der User nur 6 Header
-          // mit Zähler "0/5" und glaubt, 25 Module fehlen.
+          // Alle Branches per Default offen — sonst sieht der User nur Header
+          // mit Zähler und glaubt, die Lektionen fehlen.
           initiallyExpanded: true,
           maintainState: true,
           tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -552,14 +550,15 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
             // Statt eigener BranchPath-Widget (gibt's für Ursprung noch nicht):
             // schlichte vertikale Liste der Modul-Tiles.
             for (final m in modules) _buildModuleTile(m),
-            // 👑 Boss-Test-Button erscheint wenn alle Module der Branch geschafft.
+            // Final test once every lesson of the branch is done.
             if (allDone)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                child: _BossTestCard(
+                child: AbschlussKarte(
+                  world: WBWorld.ursprung,
                   branch: branchName,
-                  accent: _gold,
-                  onTap: () => _startBossTest(branchName),
+                  titel: _branchTitles[branchName] ?? branchName,
+                  lektionen: total,
                 ),
               ),
           ],
@@ -623,24 +622,6 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                 children: [
                   Row(
                     children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 6, vertical: 2),
-                        decoration: WBBoxDecoration(
-                          world: WBWorld.ursprung,
-                          color: _gold.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          code,
-                          style: const TextStyle(
-                            color: _gold,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0,
-                          ),
-                        ),
-                      ),
                       if (isBoss) ...[
                         const SizedBox(width: 6),
                         Container(
@@ -655,7 +636,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: const Text(
-                            'Boss',
+                            'Abschluss',
                             style: TextStyle(
                               color: Colors.black,
                               fontSize: 12,
@@ -689,7 +670,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                       ],
                       const Spacer(),
                       Text(
-                        '+$xp XP',
+                        '$xp Punkte',
                         style: TextStyle(
                           color: _gold.withValues(alpha: 0.9),
                           fontSize: 14,
@@ -737,368 +718,6 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
             if (isUnlocked || isCompleted)
               Icon(Icons.chevron_right,
                   color: _gold.withValues(alpha: 0.6), size: 20),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-extension _BossTestActions on _UrsprungModulesScreenState {
-  Future<void> _startBossTest(String branch) async {
-    final test = await BranchBossTestService.instance.forBranch(branch);
-    if (!mounted) return;
-    if (test == null || test.questions.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('Boss-Test für „$branch" noch nicht verfügbar'),
-        backgroundColor: const Color(0xFF008B72),
-      ));
-      return;
-    }
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => _BossTestScreen(test: test, branch: branch),
-      ),
-    );
-  }
-}
-
-class _BossTestCard extends StatelessWidget {
-  final String branch;
-  final Color accent;
-  final VoidCallback onTap;
-  const _BossTestCard({
-    required this.branch,
-    required this.accent,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(
-            world: WBWorld.ursprung,
-            borderRadius: BorderRadius.circular(14),
-            gradient: LinearGradient(
-              colors: [
-                accent.withValues(alpha: 0.28),
-                accent.withValues(alpha: 0.08),
-              ],
-            ),
-            border: Border.all(color: accent, width: 1.5),
-            boxShadow: [
-              BoxShadow(
-                color: accent.withValues(alpha: 0.35),
-                blurRadius: 14,
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              const Text('👑', style: TextStyle(fontSize: 28)),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Boss-Test',
-                      style: TextStyle(
-                        color: accent,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    const Text(
-                      'Alle 5 Module geschafft — beweise dein Wissen!',
-                      style: TextStyle(color: Colors.white, fontSize: 14),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(Icons.arrow_forward_rounded, color: accent),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ── Boss-Test-Screen ────────────────────────────────────────────────
-class _BossTestScreen extends StatefulWidget {
-  final BossTest test;
-  final String branch;
-  const _BossTestScreen({required this.test, required this.branch});
-
-  @override
-  State<_BossTestScreen> createState() => _BossTestScreenState();
-}
-
-class _BossTestScreenState extends State<_BossTestScreen> {
-  static const _gold = Color(0xFF24FFCB);
-  final Map<int, int> _answers = {};
-  bool _submitted = false;
-  BossAttemptResult? _result;
-
-  Future<void> _submit() async {
-    if (_answers.length < widget.test.questions.length) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Bitte alle Fragen beantworten.'),
-        backgroundColor: Color(0xFF008B72),
-      ));
-      return;
-    }
-    final ordered = List<int>.generate(
-      widget.test.questions.length,
-      (i) => _answers[i] ?? -1,
-    );
-    final result =
-        BranchBossTestService.instance.evaluate(widget.test, ordered);
-    setState(() {
-      _submitted = true;
-      _result = result;
-    });
-    final storage = StorageService();
-    final userId = (storage.getMaterieProfile()?.userId ??
-        storage.getEnergieProfile()?.userId ??
-        'anon');
-    await BranchBossTestService.instance.recordAttempt(
-      userId: userId,
-      branch: widget.branch,
-      result: result,
-    );
-    if (result.passed && mounted) {
-      // XP-Reward via GamificationService. Bei Fehler in die Retry-Queue
-      // schreiben und User informieren -- vorher still verloren.
-      try {
-        await GamificationService().addXp(
-          'ursprung',
-          widget.test.xpReward,
-          reason: 'boss_test_${widget.branch}',
-        );
-      } catch (e) {
-        if (kDebugMode) {
-          debugPrint('ursprung_modules_screen: XP-Sync fehlgeschlagen -> $e');
-        }
-        await XpRetryQueue.enqueue(
-          world: 'ursprung',
-          xp: widget.test.xpReward,
-          reason: 'boss_test_${widget.branch}',
-        );
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                  'XP-Sync fehlgeschlagen. Werden beim nächsten Login nachgeholt.'),
-              backgroundColor: Colors.orange.shade800,
-              duration: const Duration(seconds: 5),
-            ),
-          );
-        }
-      }
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return WBScaffold(
-      world: WBWorld.ursprung,
-      backgroundColor: const Color(0xFF090705),
-      appBar: AppBar(
-        flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
-        backgroundColor: Colors.transparent,
-        title: Text(widget.test.title,
-            style: const TextStyle(color: _gold, fontWeight: FontWeight.w700)),
-        iconTheme: const IconThemeData(color: _gold),
-      ),
-      body: _submitted
-          ? _buildResult()
-          : ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                if (widget.test.description != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 14),
-                    child: Text(
-                      widget.test.description!,
-                      style:
-                          const TextStyle(color: Colors.white70, fontSize: 14),
-                    ),
-                  ),
-                for (var i = 0; i < widget.test.questions.length; i++)
-                  _buildQuestion(i, widget.test.questions[i]),
-                const SizedBox(height: 12),
-                SizedBox(
-                  height: 52,
-                  child: ElevatedButton(
-                    onPressed: _submit,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: _gold,
-                      foregroundColor: Colors.black,
-                      shape: WBSlabShape(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-                    child: const Text(
-                      'Abgeben',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 16,
-                        letterSpacing: 0,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-    );
-  }
-
-  Widget _buildQuestion(int i, BossQuestion q) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(
-        world: WBWorld.ursprung,
-        color: const Color(0xFF16110D),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: _gold.withValues(alpha: 0.25)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Frage ${i + 1}/${widget.test.questions.length}',
-            style: TextStyle(
-              color: _gold.withValues(alpha: 0.7),
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(q.question,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              )),
-          const SizedBox(height: 12),
-          for (var j = 0; j < q.options.length; j++)
-            _buildOption(i, j, q.options[j]),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildOption(int qIdx, int optIdx, String label) {
-    final selected = _answers[qIdx] == optIdx;
-    return GestureDetector(
-      onTap: () => setState(() => _answers[qIdx] = optIdx),
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 6),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: WBBoxDecoration(
-          world: WBWorld.ursprung,
-          color: selected
-              ? _gold.withValues(alpha: 0.2)
-              : Colors.white.withValues(alpha: 0.03),
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: selected ? _gold : Colors.white.withValues(alpha: 0.08),
-            width: selected ? 1.5 : 1,
-          ),
-        ),
-        child: Row(
-          children: [
-            Icon(
-              selected ? Icons.radio_button_checked : Icons.radio_button_off,
-              color: selected ? _gold : Colors.white38,
-              size: 18,
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(label,
-                  style: TextStyle(
-                    color: selected ? Colors.white : Colors.white70,
-                    fontSize: 14,
-                  )),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildResult() {
-    final r = _result!;
-    final passed = r.passed;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(28),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(passed ? '👑' : '🗝️', style: const TextStyle(fontSize: 96)),
-            const SizedBox(height: 18),
-            Text(
-              passed ? 'BOSS BESIEGT' : 'Noch nicht durch',
-              style: TextStyle(
-                color: passed ? _gold : Colors.white70,
-                fontSize: 24,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 0,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              '${r.correctCount} von ${r.totalCount} richtig (${r.scorePct}%)',
-              style: const TextStyle(color: Colors.white, fontSize: 16),
-            ),
-            if (passed) ...[
-              const SizedBox(height: 16),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                decoration: WBBoxDecoration(
-                  world: WBWorld.ursprung,
-                  color: _gold.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: _gold),
-                ),
-                child: Text(
-                  '+${widget.test.xpReward} XP',
-                  style: TextStyle(
-                    color: _gold,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-            ],
-            const SizedBox(height: 36),
-            ElevatedButton(
-              onPressed: () => Navigator.of(context).pop(passed),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: passed ? _gold : Colors.white12,
-                foregroundColor: passed ? Colors.black : Colors.white,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-                shape: WBSlabShape(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-              child: Text(passed ? 'Weiter' : 'Nochmal versuchen'),
-            ),
           ],
         ),
       ),

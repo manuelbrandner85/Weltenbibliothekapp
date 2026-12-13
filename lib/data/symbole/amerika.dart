@@ -342,6 +342,16 @@ const symboleAmerika = <Symbolzeichen>[
     such: ['arizona', 'lebensweg'],
     wiki: 'Tohono O’Odham',
     wikidata: 'Q1937531',
+    bild: Symbolbild(
+      'Man in the maze.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Man_in_the_maze.jpg/500px-Man_in_the_maze.jpg',
+      urheber: 'Jared Tarbell',
+      lizenz: 'CC BY 2.0',
+      zeigt: 'Das Motiv als runde Wandtafel',
+      foto: true,
+      gross: true,
+    ),
   ),
   Symbolzeichen(
     id: 'kokopelli',

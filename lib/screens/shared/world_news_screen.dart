@@ -14,22 +14,22 @@ import '../energie/energie_live_chat_screen.dart';
 import '../materie/kaninchenbau/kaninchenbau_screen.dart';
 import '../materie/materie_live_chat_screen.dart';
 
+// Shown while nothing was read much: whole questions, so a tap leads to
+// useful results.
 const _topics = {
   WBWorld.materie: [
-    'UFO',
-    'Geopolitik',
-    'Technologie',
-    'Medien',
-    'Wissenschaft',
-    'Geschichte',
+    'Was hat das Pentagon zu UFOs veröffentlicht?',
+    'Wem gehören die großen Medien?',
+    'Was steht in den MK-Ultra-Akten?',
+    'Wie beeinflussen Konzerne Gesetze?',
+    'Was enthüllten die Panama Papers?',
   ],
   WBWorld.energie: [
-    'Meditation',
-    'Chakren',
-    'Mondzyklus',
-    'Numerologie',
-    'Traumdeutung',
-    'Kristalle',
+    'Was macht Meditation mit dem Gehirn?',
+    'Woher kommt die Lehre der Chakren?',
+    'Beeinflusst der Mond unseren Schlaf?',
+    'Warum träumen wir?',
+    'Woher kommt die Numerologie?',
   ],
 };
 

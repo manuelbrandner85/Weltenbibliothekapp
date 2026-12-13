@@ -12,6 +12,7 @@ import '../../services/moderation_queue_service.dart';
 import '../../services/user_service.dart';
 import '../../utils/wb_error_text.dart';
 import '../../utils/wb_toast.dart';
+import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/community_actions_bar.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_kit.dart';
@@ -44,9 +45,16 @@ enum _View {
 }
 
 class WorldPostsScreen extends StatefulWidget {
-  const WorldPostsScreen({super.key, required this.world});
+  const WorldPostsScreen(
+      {super.key, required this.world, this.postId, this.ownPage = false});
 
   final WBWorld world;
+
+  /// Post to show on its own first, for example from the search.
+  final String? postId;
+
+  /// Opened on its own instead of inside the community tab.
+  final bool ownPage;
 
   @override
   State<WorldPostsScreen> createState() => _WorldPostsScreenState();
@@ -62,6 +70,7 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
   Set<String> _blocked = {};
   _View _view = _View.latest;
   String? _tag;
+  late String? _only = widget.postId;
   bool _loading = true;
   String? _error;
 
@@ -103,6 +112,7 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
     final list = [
       for (final p in _posts)
         if (!_blocked.contains(p.authorUsername) &&
+            (_only == null || p.id == _only) &&
             (_tag == null || p.tags.contains(_tag)))
           p,
     ];
@@ -274,6 +284,9 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
     final shown = _shown;
     return WBScaffold(
       world: widget.world,
+      appBar: widget.ownPage
+          ? WBGlassAppBar(world: widget.world, title: 'Beiträge')
+          : null,
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'write_${widget.world.name}',
         onPressed: _write,
@@ -303,6 +316,16 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
                   onPressed: () => setState(() => _tag = null),
                   icon: const Icon(Icons.close_rounded, size: 18),
                   label: Text('Nur $_tag'),
+                  style: TextButton.styleFrom(foregroundColor: _accent),
+                ),
+              ),
+            if (_only != null)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: () => setState(() => _only = null),
+                  icon: const Icon(Icons.close_rounded, size: 18),
+                  label: const Text('Alle Beiträge zeigen'),
                   style: TextButton.styleFrom(foregroundColor: _accent),
                 ),
               ),
@@ -338,6 +361,9 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
   }
 
   String get _emptyText {
+    if (_only != null) {
+      return 'Dieser Beitrag ist nicht mehr unter den neuesten hundert.';
+    }
     if (_tag != null) return 'Zu diesem Stichwort gibt es hier nichts.';
     switch (_view) {
       case _View.photos:

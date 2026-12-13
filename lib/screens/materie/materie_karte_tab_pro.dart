@@ -18,6 +18,7 @@ import '../../services/wikimedia_service.dart';
 import '../../widgets/live_pins_layer.dart'; // 📍 B7: Live-Pins-Marker
 import '../../widgets/youtube_player_inline.dart';
 import '../../widgets/wb_cached_image.dart';
+import '../../widgets/wb/wb_picture_credit.dart';
 import '../../widgets/wb_empty_text.dart';
 
 class MaterieKarteTabPro extends StatefulWidget {
@@ -951,11 +952,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
   }
 
   Widget _buildImagesTab(MaterieLocationDetail location) {
-    // genspark.ai URLs sind temporäre KI-Bild-Links die nicht öffentlich zugänglich sind → filtern
-    final allImages = [
-      ...location.imageUrls.where((url) => !url.contains('genspark.ai')),
-      ..._wikiImages,
-    ];
+    final allImages = [...location.imageUrls, ..._wikiImages];
 
     if (_wikiLoading && allImages.isEmpty) {
       return const Center(
@@ -1115,6 +1112,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
             );
           }),
         ),
+        WbPictureCredit(allImages[_imagePage.clamp(0, allImages.length - 1)]),
         const SizedBox(height: 16),
       ],
     );

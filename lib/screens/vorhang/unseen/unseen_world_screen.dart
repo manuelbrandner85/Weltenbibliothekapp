@@ -11,7 +11,6 @@ import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/unseen.dart';
@@ -20,6 +19,7 @@ import '../../../services/device_location_service.dart';
 import '../../../services/moon_calculator.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/wb/wb_satellite_map.dart';
+import '../../../widgets/wb/wb_wiki_picture.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import 'unseen_screen.dart';
 
@@ -230,8 +230,9 @@ class HauntedWorldScreen extends StatelessWidget {
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: const Color(0xFF191512),
+      isScrollControlled: true,
       builder: (_) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -240,20 +241,10 @@ class HauntedWorldScreen extends StatelessWidget {
               PlainText(title, style: _text.copyWith(fontSize: 20)),
               Text(p.land, style: _quiet),
               const Text('Soll laut Wikipedia ein Spukort sein.', style: _text),
-              TextButton.icon(
-                onPressed: () => launchUrl(
-                  Uri.https(
-                    '${english ? 'en' : 'de'}.wikipedia.org',
-                    '/wiki/${title.replaceAll(' ', '_')}',
-                  ),
-                  mode: LaunchMode.externalApplication,
-                ),
-                icon: const Icon(Icons.open_in_new, size: 18),
-                label: Text(
-                  english
-                      ? 'Bei Wikipedia lesen (englisch)'
-                      : 'Bei Wikipedia lesen',
-                ),
+              const SizedBox(height: 12),
+              WbWikiPicture(
+                article: p.article,
+                linkText: 'Artikel und Bildrechte bei Wikipedia',
               ),
             ],
           ),

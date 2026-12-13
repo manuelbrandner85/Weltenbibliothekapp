@@ -103,6 +103,7 @@ class Volk {
     this.gruss,
     this.woerter = const [],
     this.wortHinweis = '',
+    this.bild,
   });
 
   final String id;
@@ -142,6 +143,10 @@ class Volk {
 
   /// Hinweis zur Sprachform der Wörter (z. B. Varietät).
   final String wortHinweis;
+
+  /// Fixed Commons picture where the title picture of the article is a map,
+  /// a flag, missing or not fitting.
+  final String? bild;
 
   String get glottologUrl => glottocode.isEmpty
       ? ''
@@ -296,6 +301,8 @@ const List<Volk> kVoelker = [
     lon: 22.11,
     glottocode: 'nort2671',
     wikiTitel: 'Samen (Volk)',
+    bild:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Saami_Family_1900.jpg/960px-Saami_Family_1900.jpg',
     weltbild: 'Die traditionelle samische Religion sah Landschaft, Tiere und '
         'Wetter als beseelt; besondere Felsen und Berge (sieidi) waren '
         'Opferstätten. Der Gesang Joik gilt als Weg, einen Menschen, ein Tier '
@@ -444,6 +451,8 @@ const List<Volk> kVoelker = [
     lon: 142.46,
     glottocode: 'ainu1240',
     wikiTitel: 'Ainu',
+    bild:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/AinuSan.jpg/960px-AinuSan.jpg',
     weltbild: 'Kamuy sind Wesen, die in Tieren, Pflanzen, Feuer und Werkzeugen '
         'wohnen und den Menschen Gaben bringen. Beim Iyomante wird der Geist '
         'eines Bären mit Dank in seine Welt zurückgeschickt.',
@@ -504,6 +513,8 @@ const List<Volk> kVoelker = [
     lon: 92.25,
     glottocode: 'sent1241',
     wikiTitel: 'Sentinelesen',
+    bild:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/North-Sentinel-Island-Sentinel-2A.png/960px-North-Sentinel-Island-Sentinel-2A.png',
     weltbild:
         'Über ihre Vorstellungen ist nichts Gesichertes bekannt. Alles, was '
         'man weiß, stammt aus Beobachtungen aus der Ferne.',
@@ -530,6 +541,8 @@ const List<Volk> kVoelker = [
     lon: 92.66,
     glottocode: 'jara1245',
     wikiTitel: 'Jarawa',
+    bild:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Jarwa_reserve_forest_%2CAndaman_Islands%2C_India.JPG/960px-Jarwa_reserve_forest_%2CAndaman_Islands%2C_India.JPG',
     weltbild:
         'Ihre Vorstellungswelt ist nur in Ansätzen beschrieben; Forschende '
         'achten darauf, nichts zu verallgemeinern.',
@@ -556,6 +569,8 @@ const List<Volk> kVoelker = [
     lon: 112.79,
     glottocode: 'ngaj1237',
     wikiTitel: 'Ngaju',
+    bild:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Schwaner_Ngadjoes_van_zuidelijk_Borneo.jpg/960px-Schwaner_Ngadjoes_van_zuidelijk_Borneo.jpg',
     weltbild:
         'Die überlieferte Religion Kaharingan ist in Indonesien als Teil des '
         'Hinduismus anerkannt. Die Welt gilt als Zusammenspiel einer Ober- und '
@@ -691,6 +706,8 @@ const List<Volk> kVoelker = [
     lon: -2.41,
     glottocode: 'tama1365',
     wikiTitel: 'Tuareg',
+    bild:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Nomad-Tuaregs.jpg/960px-Nomad-Tuaregs.jpg',
     weltbild: 'Heute überwiegend Muslime, mit älteren eigenen Bräuchen. Frauen '
         'haben eine starke Stellung; Abstammung und Besitz werden oft über '
         'die mütterliche Linie weitergegeben.',
@@ -776,6 +793,8 @@ const List<Volk> kVoelker = [
     lon: 131.05,
     glottocode: 'warl1254',
     wikiTitel: 'Warlpiri',
+    bild:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Tanami_Desert_Panorama.jpg/960px-Tanami_Desert_Panorama.jpg',
     weltbild:
         'Jukurrpa („Träumen“) bezeichnet das Gesetz und die Geschichten der '
         'Ahnen, die Land, Wasserstellen und Verwandtschaft geschaffen haben. '
@@ -808,6 +827,8 @@ const List<Volk> kVoelker = [
     lon: 176.54,
     glottocode: 'maor1246',
     wikiTitel: 'Maori',
+    bild:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/TamatekapuaMeetingHouse.jpg/960px-TamatekapuaMeetingHouse.jpg',
     weltbild:
         'Whakapapa, die Genealogie, verbindet Menschen mit Ahnen, Land und '
         'Natur. Nach der Überlieferung trennten die Kinder von Rangi '
@@ -844,6 +865,8 @@ const List<Volk> kVoelker = [
     lon: -155.43,
     glottocode: 'hawa1245',
     wikiTitel: 'Hawaiier',
+    bild:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Hula_Kahiko_Hawaii_Volcanoes_National_Park_02.jpg/960px-Hula_Kahiko_Hawaii_Volcanoes_National_Park_02.jpg',
     weltbild: 'Der Schöpfungsgesang Kumulipo erzählt, wie das Leben aus der '
         'Dunkelheit entsteht – von Korallen über Fische und Vögel bis zum '
         'Menschen. Land (ʻāina) gilt als Verwandter, der versorgt und '
@@ -904,6 +927,8 @@ const List<Volk> kVoelker = [
     lon: 140.05,
     glottocode: 'koro1312',
     wikiTitel: 'Korowai',
+    bild:
+        'https://upload.wikimedia.org/wikipedia/commons/d/d4/Korowai_Treehouse_3.jpg',
     weltbild:
         'Ahnen- und Waldgeister spielen eine wichtige Rolle; Feste um die '
         'Sagolarven verbinden Familien und Clans.',
@@ -930,6 +955,8 @@ const List<Volk> kVoelker = [
     lon: 138.99,
     glottocode: 'lowe1415',
     wikiTitel: 'Dani',
+    bild:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Papua_20160808_0449.jpg/960px-Papua_20160808_0449.jpg',
     weltbild: 'Ahnen und Geister begleiten das Leben der Gemeinschaft; große '
         'Schweinefeste festigen Bündnisse und erinnern an die Verstorbenen.',
     naturwissen:
@@ -1021,6 +1048,8 @@ const List<Volk> kVoelker = [
     lon: -109.38,
     glottocode: 'nava1243',
     wikiTitel: 'Navajo (Volk)',
+    bild:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Navajo_sheep_%26_weaver.jpg/960px-Navajo_sheep_%26_weaver.jpg',
     weltbild:
         'Die Diné erzählen von einem Aufstieg durch mehrere Welten bis in '
         'die heutige. Hózhó beschreibt Ausgewogenheit, Schönheit und '
@@ -1056,6 +1085,8 @@ const List<Volk> kVoelker = [
     lon: -103.95,
     glottocode: 'lako1247',
     wikiTitel: 'Lakota',
+    bild:
+        'https://upload.wikimedia.org/wikipedia/commons/1/18/Chief_Little_Wound_and_Family.jpg',
     weltbild:
         'Wakȟáŋ Tȟáŋka, das „Große Geheimnis“, steht für die heilige Kraft '
         'in allem. Mitákuye Oyás’iŋ („alle meine Verwandten“) drückt die '
@@ -1092,6 +1123,8 @@ const List<Volk> kVoelker = [
     lon: -83.16,
     glottocode: 'cher1273',
     wikiTitel: 'Cherokee',
+    bild:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Three_Cherokee.jpg/960px-Three_Cherokee.jpg',
     weltbild:
         'Eine Überlieferung erzählt, dass die Erde aus Schlamm entstand, den '
         'ein kleiner Wasserkäfer vom Meeresgrund holte. Gleichgewicht '
@@ -1126,6 +1159,8 @@ const List<Volk> kVoelker = [
     lon: -110.54,
     glottocode: 'hopi1249',
     wikiTitel: 'Hopi',
+    bild:
+        'https://upload.wikimedia.org/wikipedia/commons/3/35/Hopi_basketweaver.jpg',
     weltbild: 'Die Hopi erzählen von der Wanderung ihrer Clans durch frühere '
         'Welten in die heutige. Katsinam, Geistwesen, bringen Regen und '
         'Segen; ihre Tänze bestimmen den Jahreslauf.',
@@ -1187,6 +1222,8 @@ const List<Volk> kVoelker = [
     lon: -94.27,
     glottocode: 'chip1241',
     wikiTitel: 'Anishinabe',
+    bild:
+        'https://upload.wikimedia.org/wikipedia/commons/7/7b/Manoomin_picking%2C_1905%2C_Minnesota.jpg',
     weltbild:
         'Die Sieben Großväter-Lehren nennen Weisheit, Liebe, Respekt, Mut, '
         'Ehrlichkeit, Demut und Wahrheit. Eine Überlieferung erzählt, wie '
@@ -1221,6 +1258,8 @@ const List<Volk> kVoelker = [
     lon: -132.08,
     glottocode: 'nort2938',
     wikiTitel: 'Haida (Volk)',
+    bild:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Haida_canoe.jpg/960px-Haida_canoe.jpg',
     weltbild:
         'Der Rabe ist eine zentrale Gestalt der Überlieferung, die der Welt '
         'Licht brachte. Wappenpfähle erzählen Familiengeschichten und Rechte.',
@@ -1247,6 +1286,8 @@ const List<Volk> kVoelker = [
     lon: -97.91,
     glottocode: 'east2538',
     wikiTitel: 'Nahua',
+    bild:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Nahua_man_of_Morelos.jpg/960px-Nahua_man_of_Morelos.jpg',
     weltbild: 'Die Azteken (Mexica) sprachen Nahuatl. Nach ihrer Überlieferung '
         'gingen der heutigen Welt mehrere Zeitalter („Sonnen“) voraus. '
         'Heutige Gemeinden verbinden katholische Feste mit älteren Bräuchen '
@@ -1284,6 +1325,8 @@ const List<Volk> kVoelker = [
     lon: -88.96,
     glottocode: 'yuca1254',
     wikiTitel: 'Maya',
+    bild:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Guatemala_-_Madre_y_ni%C3%B1as_2007.jpg/960px-Guatemala_-_Madre_y_ni%C3%B1as_2007.jpg',
     weltbild:
         'Das Popol Vuh der Kʼicheʼ-Maya erzählt, wie die Götter die Menschen '
         'nach mehreren Versuchen aus Mais formten. Ältere Vorstellungen '
@@ -1407,6 +1450,8 @@ const List<Volk> kVoelker = [
     lon: -64.88,
     glottocode: 'yano1261',
     wikiTitel: 'Yanomami',
+    bild:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Postoyano_Feb_2001_1_%282%29.jpg/960px-Postoyano_Feb_2001_1_%282%29.jpg',
     weltbild: 'Schamanen (in Brasilien xapiri thëpë genannt) stehen mit den '
         'Geistern des Waldes in Verbindung. Der Wald, urihi, gilt als '
         'lebendig und schutzbedürftig.',
@@ -1459,6 +1504,8 @@ const List<Volk> kVoelker = [
     lon: -61.82,
     glottocode: 'pira1253',
     wikiTitel: 'Pirahã',
+    bild:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Aqui_Mora_o_Povo_Ind%C3%ADgena_Pirah%C3%A3.jpg/960px-Aqui_Mora_o_Povo_Ind%C3%ADgena_Pirah%C3%A3.jpg',
     weltbild: 'Berichte heben hervor, dass Erzählungen sich stark auf selbst '
         'Erlebtes und Bezeugtes stützen. Geister werden als Teil der '
         'erfahrbaren Welt beschrieben.',

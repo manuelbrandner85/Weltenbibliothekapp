@@ -5,6 +5,10 @@ import 'package:flutter/material.dart';
 /// Erweiterte Datenmodelle für Wissens-System
 /// ============================================
 
+/// Reading time of a German text, about 1100 characters a minute.
+int lesezeitMinuten(String text) =>
+    (text.trim().length / 1100).ceil().clamp(1, 600).toInt();
+
 /// WISSENSDATENBANK-EINTRAG (Erweitert)
 class KnowledgeEntry {
   final String id;
@@ -42,8 +46,9 @@ class KnowledgeEntry {
     this.sourceUrl,
     this.viewCount = 0,
     this.rating = 0.0,
-    this.readingTimeMinutes = 10,
-  });
+    int? readingTimeMinutes,
+  }) : readingTimeMinutes =
+            readingTimeMinutes ?? lesezeitMinuten(fullContent);
 
   Map<String, dynamic> toJson() {
     return {
@@ -85,7 +90,7 @@ class KnowledgeEntry {
       sourceUrl: json['source_url'] as String?,
       viewCount: json['view_count'] as int? ?? 0,
       rating: (json['rating'] as num?)?.toDouble() ?? 0.0,
-      readingTimeMinutes: json['reading_time_minutes'] as int? ?? 10,
+      readingTimeMinutes: json['reading_time_minutes'] as int?,
     );
   }
 

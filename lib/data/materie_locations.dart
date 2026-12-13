@@ -39,12 +39,10 @@ BEWEISE: Klaus Schmidt Ausgrabungen (1995-2014); Radiokarbondatierung bestätigt
       'Tempel'
     ],
     date: DateTime(-9600, 1, 1),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/oPY0luBZ?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/G%C3%B6bekli_Tepe%2C_Urfa.jpg/1200px-G%C3%B6bekli_Tepe%2C_Urfa.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Gobekli_Tepe_pillar.jpg/800px-Gobekli_Tepe_pillar.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Göbekli_Tepe_excavation.jpg/1200px-Göbekli_Tepe_excavation.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/G%C3%B6bekli_Tepe%2C_Urfa.jpg/960px-G%C3%B6bekli_Tepe%2C_Urfa.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/G%C3%B6bekli_Tepe_Pillar.JPG/960px-G%C3%B6bekli_Tepe_Pillar.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/G%C3%B6beklitepe_Building_C_5372_%28cropped%29.jpg/960px-G%C3%B6beklitepe_Building_C_5372_%28cropped%29.jpg',
     ],
     videoUrls: ['_P6tvRjhZ5k'], // Göbekli Tepe Doku deutsch
     sources: [
@@ -71,12 +69,10 @@ BEWEISE: Radiokarbondatierung 3000-2000 v.Chr.; Sarsen-Steine 25 Tonnen; Blauste
     category: LocationCategory.ancientCivilizations,
     keywords: ['Stonehenge', 'England', 'Megalithen', 'Druiden', 'Astronomie'],
     date: DateTime(-3000, 1, 1),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/hTwsqNWv?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/1200px-Stonehenge2007_07_30.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Stonehenge_Closeup.jpg/1200px-Stonehenge_Closeup.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Stonehenge_Summer_Solstice.jpg/1200px-Stonehenge_Summer_Solstice.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/960px-Stonehenge2007_07_30.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/f/f4/Stonehenge_1877.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Stonehenge_from_the_air_-_Philip_Henry_Sharpe_%28Royal_Engineers%29_-_1906.jpg/960px-Stonehenge_from_the_air_-_Philip_Henry_Sharpe_%28Royal_Engineers%29_-_1906.jpg',
     ],
     videoUrls: ['kQ3rsdu_Uw0'], // Stonehenge Doku deutsch
     sources: [
@@ -109,12 +105,10 @@ BEWEISE: Radiokarbondatierung ~2550 v.Chr.; 2,3 Millionen Steinblöcke; Präzisi
       'Weltwunder'
     ],
     date: DateTime(-2560, 1, 1),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/Jf0BCsdJ?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/1200px-All_Gizah_Pyramids.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Kheops-Pyramid.jpg/1200px-Kheops-Pyramid.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Great_Pyramid_of_Giza_Interior.jpg/800px-Great_Pyramid_of_Giza_Interior.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg/960px-Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/%22Pyramids_of_Ghizeh.%22_1893.jpg/960px-%22Pyramids_of_Ghizeh.%22_1893.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/960px-All_Gizah_Pyramids.jpg',
     ],
     videoUrls: ['kQ_h5NKNgGk'], // Pyramiden Doku deutsch
     sources: [
@@ -147,12 +141,9 @@ BEWEISE: Platon Dialoge "Timaios" & "Kritias" (360 v.Chr.); keine archäologisch
       'Santorin'
     ],
     date: DateTime(-9600, 1, 1),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/Jybe15oz?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Atlantis_map_Kircher_1669.jpg/1200px-Atlantis_map_Kircher_1669.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Santorini_Landsat.jpg/1200px-Santorini_Landsat.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Richat_Structure.jpg/1200px-Richat_Structure.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Atlantis_Kircher_Mundus_subterraneus_1678.jpg/960px-Atlantis_Kircher_Mundus_subterraneus_1678.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/a/ab/Plato_Timaeus.jpg',
     ],
     videoUrls: ['BLSc_SLU8_w'], // Atlantis Doku deutsch
     sources: [
@@ -186,12 +177,10 @@ BEWEISE: Keilschrift-Tafeln 3200 v.Chr.; Uruk größte Stadt der Welt (~3000 v.C
       'Gilgamesch'
     ],
     date: DateTime(-4000, 1, 1),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/575YEhXB?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Uruk_archaeological_site.jpg/1200px-Uruk_archaeological_site.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Cuneiform_script2.jpg/1200px-Cuneiform_script2.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Ziggurat_of_Ur_001.jpg/1200px-Ziggurat_of_Ur_001.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Part_of_front_of_Inanna_temple_of_Kara_Indasch_from_Uruk_Vorderasiatisches_Museum_Berlin.jpg/960px-Part_of_front_of_Inanna_temple_of_Kara_Indasch_from_Uruk_Vorderasiatisches_Museum_Berlin.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Uruk_Archaeological_site_at_Warka.jpg/960px-Uruk_Archaeological_site_at_Warka.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Warka_vase_%28background_retouched%29.jpg/960px-Warka_vase_%28background_retouched%29.jpg',
     ],
     videoUrls: ['xQTvPvOh_Jw'], // Sumer Doku deutsch
     sources: [
@@ -220,12 +209,9 @@ BEWEISE: Torah/Altes Testament (Exodus-Buch); keine ägyptischen Quellen; archä
     category: LocationCategory.religion,
     keywords: ['Exodus', 'Moses', 'Ägypten', 'Bibel', 'Sinai', 'Zehn Gebote'],
     date: DateTime(-1300, 1, 1),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/ySdzMiYf?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Foster_Bible_Pictures_0074-1_The_Israelites_Leaving_Egypt.jpg/1200px-Foster_Bible_Pictures_0074-1_The_Israelites_Leaving_Egypt.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Mount_Sinai.jpg/1200px-Mount_Sinai.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Ten_Commandments_tablets.jpg/800px-Ten_Commandments_tablets.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/David_Roberts-IsraelitesLeavingEgypt_1828.jpg/960px-David_Roberts-IsraelitesLeavingEgypt_1828.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Merneptah_Steli_%28cropped%29.jpg/960px-Merneptah_Steli_%28cropped%29.jpg',
     ],
     videoUrls: ['zYSYPDN6A7M'], // Exodus Doku deutsch
     sources: [
@@ -252,12 +238,9 @@ BEWEISE: Ashoka-Säule in Lumbini (249 v.Chr., UNESCO Weltkulturerbe); Pali-Kano
     category: LocationCategory.religion,
     keywords: ['Buddha', 'Buddhismus', 'Lumbini', 'Erleuchtung', 'Nepal'],
     date: DateTime(-563, 1, 1),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/m1bTOcsd?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Lumbini_birthplace_of_Buddha.jpg/1200px-Lumbini_birthplace_of_Buddha.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Buddha_statue_Bodhgaya.jpg/800px-Buddha_statue_Bodhgaya.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Ashoka_Pillar_Lumbini.jpg/800px-Ashoka_Pillar_Lumbini.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/BRP_Lumbini_Mayadevi_temple.jpg/960px-BRP_Lumbini_Mayadevi_temple.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/BRP_Lumbini_Ashoka_pillar.jpg/960px-BRP_Lumbini_Ashoka_pillar.jpg',
     ],
     videoUrls: ['Ns8Yqe8kM5E'], // Buddha Doku deutsch
     sources: [
@@ -290,12 +273,10 @@ BEWEISE: Evangelien (Matthäus, Markus, Lukas, Johannes, ca. 70-100 n.Chr.); Tac
       'Auferstehung'
     ],
     date: DateTime(33, 4, 3),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/vZXarQFh?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Jerusalem_Holy_Sepulchre_BW_19.JPG/1200px-Jerusalem_Holy_Sepulchre_BW_19.JPG',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Christ_Carrying_the_Cross_1580.jpg/800px-Christ_Carrying_the_Cross_1580.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Golgotha_Jerusalem.jpg/1200px-Golgotha_Jerusalem.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_%28cropped%29.jpg/960px-Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_%28cropped%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/1/1c/Church_of_the_Holy_Sepulchre_by_F%C3%A9lix_Bonfils.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Golgotha_%28Church_of_the_Holy_Sepulchre%29.jpg/960px-Golgotha_%28Church_of_the_Holy_Sepulchre%29.jpg',
     ],
     videoUrls: ['tAW5fZwqH6I'], // Jesus Doku deutsch
     sources: [
@@ -321,12 +302,10 @@ BEWEISE: Koran (Sammlung unter Kalif Uthman, 650 n.Chr.); Hadith-Sammlungen (Buk
     position: const LatLng(21.4225, 39.8262),
     category: LocationCategory.religion,
     keywords: ['Mohammed', 'Islam', 'Koran', 'Mekka', 'Offenbarung', 'Prophet'],
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/Ye99UeDb?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Masjid_al-Haram_aerial_view.jpg/1200px-Masjid_al-Haram_aerial_view.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Hira_cave_-_Flickr.jpg/1200px-Hira_cave_-_Flickr.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Quran_manuscript_8th_century.jpg/800px-Quran_manuscript_8th_century.jpg',
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/2/25/Makkah-1910.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Kaaba_mirror_edit_jj.jpg/960px-Kaaba_mirror_edit_jj.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Jabal_Nur.JPG/960px-Jabal_Nur.JPG',
     ],
     videoUrls: ['PcExQwBLMhg'], // Mohammed Doku deutsch
     sources: [
@@ -353,12 +332,9 @@ BEWEISE: Sueton "De Vita Caesarum" (121 n.Chr.); Plutarch "Bioi Paralleloi" (ca.
     category: LocationCategory.assassinations,
     keywords: ['Caesar', 'Rom', 'Senat', 'Brutus', 'Iden des März', 'Attentat'],
     date: DateTime(-44, 3, 15),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/VBaBIs3B?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Death_of_Caesar_by_Vincenzo_Camuccini.jpg/1200px-Death_of_Caesar_by_Vincenzo_Camuccini.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Julius_Caesar_Coustou_Louvre_MR1798.jpg/800px-Julius_Caesar_Coustou_Louvre_MR1798.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Roman_Forum_Ruins.jpg/1200px-Roman_Forum_Ruins.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Vincenzo_Camuccini_-_La_morte_di_Cesare.jpg/960px-Vincenzo_Camuccini_-_La_morte_di_Cesare.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/The_Largo_di_Torre_Argentina_is_a_historic_square_in_Rome.jpg/960px-The_Largo_di_Torre_Argentina_is_a_historic_square_in_Rome.jpg',
     ],
     videoUrls: ['pJegg03heiw'], // Caesar Doku deutsch
     sources: [
@@ -387,12 +363,9 @@ BEWEISE: Sturm auf Bastille 14. Juli 1789 (heute Nationalfeiertag); "Déclaratio
     category: LocationCategory.revolution,
     keywords: ['Revolution', 'Frankreich', 'Bastille', 'Aufklärung', '1789'],
     date: DateTime(1789, 7, 14),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/QDKsOrn3?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Prise_de_la_Bastille.jpg/1200px-Prise_de_la_Bastille.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Declaration_of_the_Rights_of_Man_and_of_the_Citizen.jpg/800px-Declaration_of_the_Rights_of_Man_and_of_the_Citizen.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Execution_of_Louis_XVI.jpg/1200px-Execution_of_Louis_XVI.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Anonymous_-_Prise_de_la_Bastille.jpg/960px-Anonymous_-_Prise_de_la_Bastille.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Siege_of_the_Bastille_%28Claude_Cholat%29.jpg/960px-Siege_of_the_Bastille_%28Claude_Cholat%29.jpg',
     ],
     videoUrls: ['GVheiYFcBQo'], // Franz. Revolution Doku deutsch
     sources: [
@@ -418,12 +391,10 @@ BEWEISE: Unabhängigkeitserklärung 4. Juli 1776 (Originalurkunde in Washington 
     category: LocationCategory.revolution,
     keywords: ['USA', 'Unabhängigkeit', 'Philadelphia', 'Declaration', '1776'],
     date: DateTime(1776, 7, 4),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/Qr4HnbNx?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Declaration_independence.jpg/1200px-Declaration_independence.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/United_States_Declaration_of_Independence.jpg/1200px-United_States_Declaration_of_Independence.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Independence_Hall_Assembly_Room.jpg/1200px-Independence_Hall_Assembly_Room.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Declaration_of_Independence_%281819%29%2C_by_John_Trumbull.jpg/960px-Declaration_of_Independence_%281819%29%2C_by_John_Trumbull.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/United_States_Declaration_of_Independence.jpg/960px-United_States_Declaration_of_Independence.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Exterior_of_the_Independence_Hall%2C_Aug_2019.jpg/960px-Exterior_of_the_Independence_Hall%2C_Aug_2019.jpg',
     ],
     videoUrls: ['MRGnpcBBh4U'], // USA Unabhängigkeit Doku deutsch
     sources: [
@@ -457,12 +428,10 @@ BEWEISE: Attentat Sarajevo 28. Juni 1914; Österreichisches Ultimatum 23. Juli; 
       'Weltkrieg'
     ],
     date: DateTime(1914, 7, 28),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/BTzHP7Gl?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Gavrilo_Princip_captured_in_Sarajevo_1914.jpg/1200px-Gavrilo_Princip_captured_in_Sarajevo_1914.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/WWI_Trench_Warfare.jpg/1200px-WWI_Trench_Warfare.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Archduke_Franz_Ferdinand_and_Sophie_before_assassination.jpg/1200px-Archduke_Franz_Ferdinand_and_Sophie_before_assassination.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/DC-1914-27-d-Sarajevo-cropped.jpg/960px-DC-1914-27-d-Sarajevo-cropped.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Franz_ferdinand.jpg/960px-Franz_ferdinand.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Gavrilo_Princip%2C_outside_court.jpg/960px-Gavrilo_Princip%2C_outside_court.jpg',
     ],
     videoUrls: ['ZNJmM7sXbWY'], // WW1 Doku deutsch
     sources: [
@@ -488,12 +457,9 @@ BEWEISE: Abwurf 6. August 1945, 8:15 Uhr; Enola Gay (B-29 Bomber); Manhattan Pro
     category: LocationCategory.wars,
     keywords: ['Hiroshima', 'Atombombe', 'Japan', 'Manhattan Project', 'WW2'],
     date: DateTime(1945, 8, 6),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/UIaxERGc?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Atomic_cloud_over_Hiroshima.jpg/1200px-Atomic_cloud_over_Hiroshima.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Hiroshima_aftermath.jpg/1200px-Hiroshima_aftermath.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Atomic_Dome_Hiroshima.jpg/1200px-Atomic_Dome_Hiroshima.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Atomic_cloud_over_Hiroshima_-_NARA_542192_-_Edit.jpg/960px-Atomic_cloud_over_Hiroshima_-_NARA_542192_-_Edit.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Genbaku_Dome04-r.JPG/960px-Genbaku_Dome04-r.JPG',
     ],
     videoUrls: ['IT8grVY_H1E'], // Hiroshima Doku deutsch
     sources: [
@@ -537,12 +503,10 @@ Gutenbergs Erfindung basierte möglicherweise auf ostasiatischen Techniken - Chi
       'Information',
       'Reformation'
     ],
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/HRchkbKx?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/5/58/Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg', // Gutenberg-Bibel
-      'https://upload.wikimedia.org/wikipedia/commons/3/33/PrintMus_038.jpg', // Gutenberg-Druckerpresse Replik
-      'https://upload.wikimedia.org/wikipedia/commons/e/e6/Gutenberg.jpg', // Johannes Gutenberg Portrait
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg/960px-Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/f/f8/Printer_in_1568-ce.png',
+      'https://upload.wikimedia.org/wikipedia/commons/5/5b/Mainz_Gutenbergdenkmal_2016_%28cropped%29.jpg',
     ],
     videoUrls: [
       '4ce8eb_17mU'
@@ -588,13 +552,9 @@ Die berühmte "Apfel-Geschichte" ist höchstwahrscheinlich eine Legende, die New
       'Principia',
       'Mathematik'
     ],
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/1CSj3Kjj?cache_control=3600', // 🎨 HYPERREALISTISCH
-      'https://www.genspark.ai/api/files/s/yqVLyikO?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/b/b2/Prinicipia-title.png', // Principia Titelseite
-      'https://upload.wikimedia.org/wikipedia/commons/3/3b/Portrait_of_Sir_Isaac_Newton%2C_1689.jpg', // Newton Portrait 1689
-      'https://upload.wikimedia.org/wikipedia/commons/f/f7/Newtons_cradle_animation_book_2.gif', // Newtons Wiege (Impulserhaltung)
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Portrait_of_Sir_Isaac_Newton%2C_1689.jpg/960px-Portrait_of_Sir_Isaac_Newton%2C_1689.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Newton%27s_Principia_title_page.png/960px-Newton%27s_Principia_title_page.png',
     ],
     videoUrls: ['4-6_BfgFd5M'], // ZDF: Newton und die Schwerkraft (Deutsch)
     sources: [
@@ -639,13 +599,10 @@ Darwin zögerte 20 Jahre mit der Veröffentlichung seiner Theorie aus Angst vor 
       'Natürliche Selektion',
       'HMS Beagle'
     ],
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/szkMwJnu?cache_control=3600', // 🎨 HYPERREALISTISCH
-      'https://www.genspark.ai/api/files/s/gQQtz0Su?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/2/2e/Origin_of_Species_title_page.jpg', // Origin of Species Titelseite
-      'https://upload.wikimedia.org/wikipedia/commons/1/1e/Charles_Darwin_1854.jpg', // Darwin 1854
-      'https://upload.wikimedia.org/wikipedia/commons/e/e0/Geospiza_magnirostris_%28Darwin%27s_finch%29.jpg', // Galapagos-Fink
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Origin_of_Species_title_page.jpg/960px-Origin_of_Species_title_page.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Charles_Darwin_by_Julia_Margaret_Cameron%2C_c._1868.jpg/960px-Charles_Darwin_by_Julia_Margaret_Cameron%2C_c._1868.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Down_House.jpg/960px-Down_House.jpg',
     ],
     videoUrls: ['wKPNFF4Y7tk'], // ARTE: Darwin und die Evolution (Deutsch)
     sources: [
@@ -689,13 +646,9 @@ Einstein war 1905 ein unbekannter Patentamtsbeamter in Bern - seine Theorien wur
       'Bern',
       'Quantenphysik'
     ],
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/Gyj7wtFi?cache_control=3600', // 🎨 HYPERREALISTISCH
-      'https://www.genspark.ai/api/files/s/yV9ZfkoJ?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/d/d3/Albert_Einstein_Head.jpg', // Einstein Portrait
-      'https://upload.wikimedia.org/wikipedia/commons/f/f5/Einsteins_office_at_the_Patent_Office_in_Bern%2C_Switzerland.jpg', // Einsteins Patentamtbüro Bern
-      'https://upload.wikimedia.org/wikipedia/commons/4/4f/E%3Dmc2.svg', // E=mc² Formel
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Einstein_patentoffice.jpg/960px-Einstein_patentoffice.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Einsteinhausberne.jpg/960px-Einsteinhausberne.jpg',
     ],
     videoUrls: [
       '7bw3C2M6tqw'
@@ -735,13 +688,9 @@ Die wahre Heldin der DNA-Entdeckung war Rosalind Franklin, eine brillante Chemik
         LatLng(52.2053, 0.1218), // Cambridge, England - Cavendish Laboratory
     category: LocationCategory.science,
     keywords: ['DNA', 'Watson', 'Crick', 'Franklin', 'Genetik', 'Doppelhelix'],
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/ybhttWEk?cache_control=3600', // 🎨 HYPERREALISTISCH
-      'https://www.genspark.ai/api/files/s/BXC66y7i?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/d/d4/Photo_51.jpg', // Rosalind Franklins Photo 51
-      'https://upload.wikimedia.org/wikipedia/commons/4/4c/DNA_Structure%2BKey%2BLabelled.pn_NoBB.png', // DNA Doppelhelix Modell
-      'https://upload.wikimedia.org/wikipedia/commons/c/c1/Rosalind_Franklin.jpg', // Rosalind Franklin Portrait
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/5/50/DNA_Model_Crick-Watson.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/6/66/The_Eagle%2C_Bene%27t_Street_-_geograph.org.uk_-_797013.jpg',
     ],
     videoUrls: ['o_-6JXLYS-k'], // ARTE: Die DNA-Story (Deutsch)
     sources: [
@@ -785,12 +734,9 @@ Mehrere alternative Theorien existieren: 1) UFO-Absturz oder außerirdische Raum
       'Mysterium',
       'Katastrophe'
     ],
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/bIljx3eB?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/c/c4/Tunguska_event_fallen_trees.jpg', // Umgestürzte Bäume Tunguska
-      'https://upload.wikimedia.org/wikipedia/commons/1/15/Tunguska_Ereignis.png', // Karte der Explosion
-      'https://upload.wikimedia.org/wikipedia/commons/2/2b/Kulik_expedition.jpg', // Leonid Kulik Expedition Foto 1927
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Tunguska_Ereignis-1.jpg/960px-Tunguska_Ereignis-1.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/%D0%A2%D1%83%D0%BD%D0%B3%D1%83%D1%81_%D0%BC%D0%B5%D1%82%D0%B5%D0%BE%D1%80%D0%B8%D1%82_%D0%A2%D0%BE%D0%BF%D0%B8_%D0%A2%D1%83%D0%BD%D0%B3%D1%83%D1%81%D0%BA%D0%B8_%D0%B4%D0%BE14%D1%81%D0%B5%D0%BD%D1%821930_%D0%92%D0%A11931.JPG/960px-%D0%A2%D1%83%D0%BD%D0%B3%D1%83%D1%81_%D0%BC%D0%B5%D1%82%D0%B5%D0%BE%D1%80%D0%B8%D1%82_%D0%A2%D0%BE%D0%BF%D0%B8_%D0%A2%D1%83%D0%BD%D0%B3%D1%83%D1%81%D0%BA%D0%B8_%D0%B4%D0%BE14%D1%81%D0%B5%D0%BD%D1%821930_%D0%92%D0%A11931.JPG',
     ],
     videoUrls: ['YU1xKJT4aXg'], // ZDF Terra X: Das Tunguska-Rätsel (Deutsch)
     sources: [
@@ -834,12 +780,10 @@ Mehrere kontroverse Theorien: 1) Versicherungsbetrug: Die Titanic war in Wahrhei
       'J.P. Morgan',
       'Verschwörung'
     ],
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/7n5zUubs?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/f/fd/RMS_Titanic_3.jpg', // Titanic in Southampton 1912
-      'https://upload.wikimedia.org/wikipedia/commons/1/10/Titanic_wreck_bow.jpg', // Titanic Wrack 1985
-      'https://upload.wikimedia.org/wikipedia/commons/c/c4/Stöwer_Titanic.jpg', // Titanic Untergang Gemälde (Stöwer)
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/RMS_Titanic_3_%28cropped_to_ship%29.jpg/960px-RMS_Titanic_3_%28cropped_to_ship%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/2/2c/RMS_Titanic_sea_trials_April_2%2C_1912_%28cropped%29.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/St%C3%B6wer_Titanic.jpg/960px-St%C3%B6wer_Titanic.jpg',
     ],
     videoUrls: [
       'FSGeskFzE0s'
@@ -886,12 +830,10 @@ Mehrere Theorien deuten auf Sabotage: 1) Anti-Nazi-Sabotage: Das Luftschiff war 
       'Lakehurst',
       'Nazi'
     ],
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/iKN5H31o?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/1/1c/Hindenburg_disaster.jpg', // Hindenburg Explosion Foto
-      'https://upload.wikimedia.org/wikipedia/commons/6/6c/Hindenburg_at_lakehurst.jpg', // Hindenburg vor der Landung
-      'https://upload.wikimedia.org/wikipedia/commons/9/94/Bundesarchiv_Bild_146-1978-043-28%2C_Lakehurst%2C_Explosion_des_Zeppelin_LZ_129.jpg', // Hindenburg Explosion Sequenz
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Hindenburg_disaster.jpg/960px-Hindenburg_disaster.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Hindenburg_burning.jpg/960px-Hindenburg_burning.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Hindenburg_wreckage_1937.jpg/960px-Hindenburg_wreckage_1937.jpg',
     ],
     videoUrls: ['CgWHbpMVQ1U'], // ZDF: Hindenburg - Das letzte Rätsel (Deutsch)
     sources: [
@@ -935,12 +877,10 @@ Massive sowjetische Vertuschung: Die Katastrophe wurde erst 36 Stunden später �
       'Radioaktiv',
       'Sowjetunion'
     ],
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/sJY751PZ?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/2/23/Chernobyl_Disaster.jpg', // Reaktor 4 nach Explosion
-      'https://upload.wikimedia.org/wikipedia/commons/9/9a/Chernobyl_radiation_map_1996.svg', // Radioaktivität-Karte Europa
-      'https://upload.wikimedia.org/wikipedia/commons/0/00/Pripyat_abandoned_city.jpg', // Verlassene Stadt Pripyat
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/IAEA_02790015_%285613115146%29.jpg/960px-IAEA_02790015_%285613115146%29.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Chernobyl_New_Safe_Confinement_August_2016.jpg/960px-Chernobyl_New_Safe_Confinement_August_2016.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Aerial_view_of_Pripyat.jpg/960px-Aerial_view_of_Pripyat.jpg',
     ],
     videoUrls: ['X9FGXjeM0-g'], // ARTE: Tschernobyl - Die Katastrophe (Deutsch)
     sources: [
@@ -984,12 +924,9 @@ Massive Vertuschung durch Betreiber TEPCO (Tokyo Electric Power Company): TEPCO 
       'Katastrophe',
       'TEPCO'
     ],
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/BhkhME2p?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/5/50/Fukushima_I_by_Digital_Globe.jpg', // Fukushima nach Explosion
-      'https://upload.wikimedia.org/wikipedia/commons/9/98/2011_Tohoku_earthquake_tsunami_flooding_Sendai_Airport.jpg', // Tsunami Sendai
-      'https://upload.wikimedia.org/wikipedia/commons/b/bf/Radiation_dose_chart_%28XKCD%29.svg', // Strahlungsdosis Vergleich
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Fukushima_I_by_Digital_Globe.jpg/960px-Fukushima_I_by_Digital_Globe.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Fukushima_Daiichi_04780015_%288388174045%29.jpg/960px-Fukushima_Daiichi_04780015_%288388174045%29.jpg',
     ],
     videoUrls: [
       'XVgnjh8sT7k'
@@ -1028,12 +965,10 @@ Zahlreiche Zeugen berichteten, dass die Trümmer ungewöhnlich waren: Metall, da
     position: LatLng(33.3943, -104.5230), // Roswell, New Mexico, USA
     category: LocationCategory.ufo,
     keywords: ['Roswell', 'UFO', 'Aliens', 'Crash', 'Vertuschung', 'Area 51'],
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/xy08DS0W?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/f/fb/RoswellDailyRecordJuly8%2C1947.jpg', // Roswell Daily Record Schlagzeile
-      'https://upload.wikimedia.org/wikipedia/commons/e/ed/General_Ramey_and_Colonel_Dubose_with_weather_balloon.jpg', // General Ramey mit Wetterballon
-      'https://upload.wikimedia.org/wikipedia/commons/4/44/Roswell_crash_site.jpg', // Foster Ranch Crash-Site
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Ramey-dubose-debris.jpg/960px-Ramey-dubose-debris.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Marcel-roswell-debris_0.jpg/960px-Marcel-roswell-debris_0.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Roswell_Daily_Record._July_8%2C_1947._RAAF_Captures_Flying_Saucer_On_Ranch_in_Roswell_Region._Top_of_front_page.jpg/960px-Roswell_Daily_Record._July_8%2C_1947._RAAF_Captures_Flying_Saucer_On_Ranch_in_Roswell_Region._Top_of_front_page.jpg',
     ],
     videoUrls: [
       'GmRr5_vPOIY'
@@ -1072,12 +1007,10 @@ Area 51 ist das Zentrum zahlreicher Verschwörungstheorien: 1) Alien-Technologie
     position: LatLng(37.2350, -115.8111), // Area 51, Nevada, USA - Groom Lake
     category: LocationCategory.ufo,
     keywords: ['Area 51', 'UFO', 'Aliens', 'CIA', 'Geheim', 'Dreamland'],
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/Bqrmr9ta?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/9/9c/Area_51_satellite_image.jpg', // Area 51 Satellitenbild
-      'https://upload.wikimedia.org/wikipedia/commons/8/88/Lockheed_U-2.jpg', // U-2 Spionageflugzeug
-      'https://upload.wikimedia.org/wikipedia/commons/f/f0/%22This_Is_the_Place%22_-_Area_51_-_panoramio.jpg', // Area 51 Warning Sign
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Wfm_x51_area51_warningsign.jpg/960px-Wfm_x51_area51_warningsign.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Area_51_Main_Gate.jpg/960px-Area_51_Main_Gate.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/b/bc/Area_51_Groom_Lake.jpg',
     ],
     videoUrls: [
       'SVEYyHYwfG4'
@@ -1124,12 +1057,8 @@ Betty und Barney Hills Berichte waren konsistent und detailliert: Graue Aliens m
       'UFO',
       'Greys'
     ],
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/XaCN9nx2?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/2/28/Betty_and_Barney_Hill.jpg', // Betty & Barney Hill Foto
-      'https://upload.wikimedia.org/wikipedia/commons/f/f4/Betty_Hill_Star_Map.jpg', // Betty Hills Star Map
-      'https://upload.wikimedia.org/wikipedia/commons/e/ef/Grey_alien.jpg', // Grey Alien Darstellung (basiert auf Hills Beschreibung)
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/I-93_Franconia_Notch.jpg/960px-I-93_Franconia_Notch.jpg',
     ],
     videoUrls: [
       'fSFo3wXYwO0'
@@ -1175,12 +1104,9 @@ Tausende Augenzeugen beschrieben ein massives, solides V-förmiges Objekt, nicht
       'V-förmig',
       'Vertuschung'
     ],
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/AkESZIlO?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/8/87/Phoenix_Lights_1997.jpg', // Phoenix Lights Foto 1997
-      'https://upload.wikimedia.org/wikipedia/commons/5/5b/Phoenix_lights_formation.jpg', // V-Formation Illustration
-      'https://upload.wikimedia.org/wikipedia/commons/3/3a/Fife_Symington_official_photo.jpg', // Gouverneur Fife Symington
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Downtown_Phoenix_Skyline_at_Night.jpg/960px-Downtown_Phoenix_Skyline_at_Night.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Sierra_Estrella_Mountains_Near_Phoenix%2C_Arizona_%28101299200%29.jpg/960px-Sierra_Estrella_Mountains_Near_Phoenix%2C_Arizona_%28101299200%29.jpg',
     ],
     videoUrls: [
       'v1Fh0g5wJ7A'
@@ -1219,12 +1145,8 @@ US-Navy-Piloten beschrieben unglaubliche Flugmanöver: Objekte, die von 24.000 M
     position: LatLng(38.8719, -77.0563), // Pentagon, Arlington, Virginia, USA
     category: LocationCategory.ufo,
     keywords: ['Pentagon', 'UFO', 'UAP', 'Navy', 'Tic Tac', 'Offenlegung'],
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/NSp3ceOr?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/1/1a/GIMBAL.jpg', // Pentagon "Gimbal" UFO Video Screenshot
-      'https://upload.wikimedia.org/wikipedia/commons/3/30/Unidentified_flying_object_-_Aerial_Phenomena_-_US_Navy.jpg', // Pentagon UFO Video Frame
-      'https://upload.wikimedia.org/wikipedia/commons/e/e7/The_Pentagon_January_2008.jpg', // Pentagon Gebäude
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/The_Pentagon_January_2008.jpg/960px-The_Pentagon_January_2008.jpg',
     ],
     videoUrls: [
       'rO_M0hLlJ-Q'
@@ -1273,12 +1195,10 @@ Kontroverse Aspekte: 1) Stalin drängte seit 1942 auf eine Zweite Front - die Ve
       'Operation Overlord'
     ],
     date: DateTime(1944, 6, 6),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/f0jiWdnL?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/a/a5/Into_the_Jaws_of_Death_23-0455M_edit.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/f/f9/Bundesarchiv_Bild_101I-299-1805-16%2C_Nordfrankreich%2C_Soldaten_hinter_Strandhindernissen.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/7/78/Normandy_Invasion%2C_June_1944.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Into_the_Jaws_of_Death_23-0455M_edit.jpg/960px-Into_the_Jaws_of_Death_23-0455M_edit.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Normandy_Invasion%2C_June_1944_-_80-G-231250.jpg/960px-Normandy_Invasion%2C_June_1944_-_80-G-231250.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Approaching_Omaha.jpg/960px-Approaching_Omaha.jpg',
     ],
     videoUrls: ['owTPZQQAVyQ'], // ZDF History: D-Day (Deutsch)
     sources: [
@@ -1325,12 +1245,10 @@ Nach WWII spaltete sich Europa: Westeuropa (US-unterstützt) vs. Osteuropa (Sowj
       'Gladio'
     ],
     date: DateTime(1947, 3, 12),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/UdbT7XJX?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/0/05/Iron_Curtain_map.svg',
-      'https://upload.wikimedia.org/wikipedia/commons/1/1a/Berlinermauer.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/c/c8/Churchill_waves_to_crowds.jpg',
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/9/92/C-54_landing_at_Tempelhof.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/C-54_dropping_candy_during_Berlin_Airlift_c1949.jpg/960px-C-54_dropping_candy_during_Berlin_Airlift_c1949.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/7/75/Berlin_-_Checkpoint_Charlie_1963.jpg',
     ],
     videoUrls: ['OmVWpB5KVls'], // ARTE: Der Kalte Krieg (Deutsch)
     sources: [
@@ -1375,12 +1293,9 @@ Die Berliner Mauer wurde 1961 errichtet, um die Flucht von DDR-Bürgern in den W
       'Stasi'
     ],
     date: DateTime(1989, 11, 9),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/2Lw79HpV?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/8/89/Thefalloftheberlinwall1989.JPG',
-      'https://upload.wikimedia.org/wikipedia/commons/1/1a/Berlinermauer.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/d/da/Bundesarchiv_Bild_183-1989-1118-028%2C_Berlin%2C_Brandenburger_Tor%2C_%C3%96ffnung.jpg',
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/1/1c/West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Berlin_1989%2C_Fall_der_Mauer%2C_Chute_du_mur_18.jpg/960px-Berlin_1989%2C_Fall_der_Mauer%2C_Chute_du_mur_18.jpg',
     ],
     videoUrls: [
       'DobbAaF5UhA'
@@ -1427,12 +1342,8 @@ Sputnik 1 wog 83,6 kg und umkreiste die Erde in 96 Minuten. Der Start markierte 
       'Raumfahrt'
     ],
     date: DateTime(1957, 10, 4),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/ojuaqNZJ?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/b/be/Sputnik_asm.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/0/0f/Sputnik_1_replica.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/4/44/Laika_ac_Sputnik_2_%28cropped%29.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg/960px-%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg',
     ],
     videoUrls: ['3Fx0EAuTyds'], // ZDF: Sputnik-Schock (Deutsch)
     sources: [
@@ -1478,12 +1389,10 @@ Die Mondlandung ist eine der meistdiskutierten Verschwörungstheorien: 1) Fehlen
       'Weltraum'
     ],
     date: DateTime(1969, 7, 20),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/OwMvihGp?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/9/98/Aldrin_Apollo_11_original.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/2/27/Apollo_11_bootprint.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/a/a8/Apollo_11_first_step.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/960px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Apollo_11_Launch_-_GPN-2000-000630.jpg/960px-Apollo_11_Launch_-_GPN-2000-000630.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Buzz_salutes_the_U.S._Flag.jpg/960px-Buzz_salutes_the_U.S._Flag.jpg',
     ],
     videoUrls: [
       'cwZb2mqId0A'
@@ -1531,12 +1440,10 @@ Kontroverse Theorien: 1) Wuhan Labor-Ursprung: Das Wuhan Institute of Virology l
       'WHO'
     ],
     date: DateTime(2019, 12, 31),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/GyguPnOp?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/f/f0/Wuhan_Institute_of_Virology_main_entrance.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/8/82/SARS-CoV-2_without_background.png',
-      'https://upload.wikimedia.org/wikipedia/commons/3/3b/COVID-19_Outbreak_World_Map.svg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Huanan_Seafood_Wholesale_Market.png/960px-Huanan_Seafood_Wholesale_Market.png',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Policemen_wearing_masks_patrolling_Wuhan_Tianhe_Airport_during_Wuhan_coronavirus_outbreak.jpg/960px-Policemen_wearing_masks_patrolling_Wuhan_Tianhe_Airport_during_Wuhan_coronavirus_outbreak.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Novel_Coronavirus_SARS-CoV-2.jpg/960px-Novel_Coronavirus_SARS-CoV-2.jpg',
     ],
     videoUrls: [
       'Ha_C0SX9GDQ'
@@ -1584,12 +1491,10 @@ Dutzende Theorien: 1) Piloten-Suizid-Mordplan: Kapitän Zaharie simulierte den K
       'Diego Garcia'
     ],
     date: DateTime(2014, 3, 8),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/g5oWHXwN?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/3/3c/9M-MRO_Malaysia_Airlines_Boeing_777-200ER_%2819826016672%29.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/b/b4/MH370_search_area.svg',
-      'https://upload.wikimedia.org/wikipedia/commons/6/62/MH370_Flaperon_debris_found_on_R%C3%A9union.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/9M-MRO_Boeing_777_Malaysia_Airlines_October_2013.jpg/960px-9M-MRO_Boeing_777_Malaysia_Airlines_October_2013.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Messages_of_Hope_and_Pray_for_MH370.jpg/960px-Messages_of_Hope_and_Pray_for_MH370.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Ocean_Shield_deploys_the_Bluefin_21_underwater_vehicle.jpg/960px-Ocean_Shield_deploys_the_Bluefin_21_underwater_vehicle.jpg',
     ],
     videoUrls: [
       'avxLfjd0l-s'
@@ -1637,12 +1542,9 @@ Snowden sieht sich als Whistleblower, nicht Verräter: 1) Massenüberwachung ist
       'Spionage'
     ],
     date: DateTime(2013, 6, 6),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/ih0OegSW?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/6/60/Edward_Snowden-2.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/c/c7/Prism_slide_5.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/3/32/NSA_headquarters%2C_Fort_Meade%2C_Maryland.jpg',
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/3/3f/Edward_Snowden_2013-10-9_%281%29_%28cropped%29.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Is_Snowden_a_Hero%3F_SnowdenHK_%E9%A6%99%E6%B8%AF%E8%81%B2%E6%8F%B4%E6%96%AF%E8%AB%BE%E7%99%BB%E9%81%8A%E8%A1%8C_Hong_Kong_Rally_to_Support_Snowden_SML.20130615.7D.42298.jpg/960px-Is_Snowden_a_Hero%3F_SnowdenHK_%E9%A6%99%E6%B8%AF%E8%81%B2%E6%8F%B4%E6%96%AF%E8%AB%BE%E7%99%BB%E9%81%8A%E8%A1%8C_Hong_Kong_Rally_to_Support_Snowden_SML.20130615.7D.42298.jpg',
     ],
     videoUrls: ['Nd6qN167wKo'], // ARTE: Citizenfour - Edward Snowden (Deutsch)
     sources: [
@@ -1689,12 +1591,8 @@ Ungereimtheiten und Verdachtsmomente: 1) Kameras fielen aus: CCTV vor Epsteins Z
       'Eliten'
     ],
     date: DateTime(2019, 8, 10),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/HYIcKq1T?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/8/8f/Jeffrey_Epstein_mug_shot.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/d/d8/Little_Saint_James%2C_U.S._Virgin_Islands.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/5/51/Metropolitan_Correctional_Center_New_York.JPG',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/MCC_New_York_jeh.JPG/960px-MCC_New_York_jeh.JPG',
     ],
     videoUrls: [
       'B3zj27WOrWE'
@@ -1742,10 +1640,8 @@ Assange wird von den USA wegen Spionage angeklagt (18 Anklagepunkte, bis zu 175 
       'DNC'
     ],
     date: DateTime(2006, 10, 4),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/7/75/Julian_Assange_%28Norway%2C_March_2010%29.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/9/96/Wikileaks_logo.svg',
-      'https://upload.wikimedia.org/wikipedia/commons/b/b5/HMP_Belmarsh.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Julian_Assange_20091117_Copenhagen_2.jpg/960px-Julian_Assange_20091117_Copenhagen_2.jpg',
     ],
     videoUrls: [
       '2hNxJCy-zEQ'
@@ -1793,10 +1689,8 @@ QAnon ist eine gefährliche Verschwörungstheorie ohne Beweise: 1) Keine Massenv
       'Capitol-Sturm'
     ],
     date: DateTime(2017, 10, 28),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/8/8b/QAnon_flag_%22Q%22_letter_with_stars_and_stripes.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/2/25/2021_storming_of_the_United_States_Capitol_DSC09156_%2850814347231%29.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/4/4a/4chan_Logo.svg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Virginia_2nd_Amendment_Rally_%282020_Jan%29_-_49416341132.jpg/960px-Virginia_2nd_Amendment_Rally_%282020_Jan%29_-_49416341132.jpg',
     ],
     videoUrls: [
       '8Bux8s8WQE8'
@@ -1844,10 +1738,9 @@ Die Dokumente zeigten Offshore-Verbindungen von: 1) 140+ Politiker aus 50 Lände
       'Mossack Fonseca'
     ],
     date: DateTime(2016, 4, 3),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/9/91/Panama_Papers_Source_Timeline.svg',
-      'https://upload.wikimedia.org/wikipedia/commons/5/50/Mossack_Fonseca_building_Panama.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/1/11/Daphne_Caruana_Galizia.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Mossack_Fonseca_HQ.JPG/960px-Mossack_Fonseca_HQ.JPG',
+      'https://upload.wikimedia.org/wikipedia/commons/f/f2/Althingi_protest_iceland_04.04.2016.png',
     ],
     videoUrls: ['wuBRZ_wSfRc'], // ZDF: Panama Papers - Die Doku (Deutsch)
     sources: [
@@ -1893,10 +1786,8 @@ Die Dokumente zeigten Offshore-Verbindungen von: 1) 140+ Politiker aus 50 Lände
       'Manipulation'
     ],
     date: DateTime(2018, 3, 17),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/5/5a/Cambridge_Analytica_Logo.svg',
-      'https://upload.wikimedia.org/wikipedia/commons/c/cd/Mark_Zuckerberg_F8_2018_Keynote_%2841118883714%29_%28cropped%29.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/a/af/Facebook_headquarters_in_Menlo_Park%2C_California.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Cambridge_Analytica_protest_Parliament_Square6.jpg/960px-Cambridge_Analytica_protest_Parliament_Square6.jpg',
     ],
     videoUrls: ['iX8GxLP1FHo'], // Netflix: The Great Hack (Deutsch)
     sources: [
@@ -1941,10 +1832,9 @@ Der Great Reset löste massive Kontroversen aus: 1) "You'll own nothing and be h
       'Kontrolle'
     ],
     date: DateTime(2020, 6, 3),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/7/7b/Klaus_Schwab_-_World_Economic_Forum_Annual_Meeting_2011.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/a/a7/World_Economic_Forum_logo.svg',
-      'https://upload.wikimedia.org/wikipedia/commons/5/54/Klaus_Schwab_-_Annual_Meeting_of_the_New_Champions_Dalian_2009.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Flickr_-_World_Economic_Forum_-_Congress_Centre_-_World_Economic_Forum_Annual_Meeting_Davos_2005.jpg/960px-Flickr_-_World_Economic_Forum_-_Congress_Centre_-_World_Economic_Forum_Annual_Meeting_Davos_2005.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/City_of_Davos.jpg/960px-City_of_Davos.jpg',
     ],
     videoUrls: ['VHRkkeecg7c'], // WEF: Great Reset Launch Video (Original)
     sources: [
@@ -1989,10 +1879,9 @@ Fünf Männer wurden beim Einbruch ins DNC-Büro verhaftet - sie wollten Abhörg
       'Vertuschung'
     ],
     date: DateTime(1972, 6, 17),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/f/f7/Watergate_complex.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/4/4c/Richard_Nixon_presidential_portrait.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/1/18/Nixon_resignation_speech.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Watergate_complex.jpg/960px-Watergate_complex.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/WatergateFromAir.JPG/960px-WatergateFromAir.JPG',
     ],
     videoUrls: ['hqxjz2rTNo4'], // ZDF History: Watergate (Deutsch)
     sources: [
@@ -2039,10 +1928,9 @@ Zahlreiche Ungereimtheiten führen zu Verschwörungstheorien: 1) Mehrere Bomben:
       'Verschwörung'
     ],
     date: DateTime(1995, 4, 19),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/9/93/Oklahomacitybombing-DF-ST-98-01356.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/2/2c/Timothy_McVeigh.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/8/89/Oklahoma_City_National_Memorial_%26_Museum.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Oklahomacitybombing-DF-ST-98-01356.jpg/960px-Oklahomacitybombing-DF-ST-98-01356.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/b/bb/Oklahoma_City_National_Memorial_at_dusk.jpg',
     ],
     videoUrls: [
       'C_l8FL6e72U'
@@ -2091,10 +1979,10 @@ Assange-Unterstützer sehen ihn als politischen Gefangenen: 1) UN-Sonderberichte
       'Auslieferung'
     ],
     date: DateTime(2019, 4, 11),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/b/bc/Julian_Assange_arrested_in_London_%2847561516881%29_%28cropped%29.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/7/75/Julian_Assange_%28Norway%2C_March_2010%29.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/b/b5/HMP_Belmarsh.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Embassy_of_Ecuador%2C_London_%282016%29_09.JPG/960px-Embassy_of_Ecuador%2C_London_%282016%29_09.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Julian_Assange_in_Ecuadorian_Embassy.jpg/960px-Julian_Assange_in_Ecuadorian_Embassy.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/3/3e/HMP_Belmarsh%2C_from_carpark.jpg',
     ],
     videoUrls: [
       '64tje8vCE_c'
@@ -2147,10 +2035,10 @@ Zahlreiche Ungereimtheiten führten zu alternativen Theorien: Multiple Schützen
       'Verschwörung'
     ],
     date: DateTime(1963, 11, 22),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Jfk_motorcade%2C_dallas.png/1200px-Jfk_motorcade%2C_dallas.png', // Kennedy Motorcade - Sekunden vor dem Attentat
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Dealey_Plaza_2003.jpg/1200px-Dealey_Plaza_2003.jpg', // Dealey Plaza heute - der Tatort
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Lee_Harvey_Oswald_arrest_card_1963-crop.jpg/800px-Lee_Harvey_Oswald_arrest_card_1963-crop.jpg', // Lee Harvey Oswald Mugshot - Dallas Police 23.11.1963
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Dealey_Plaza_2003.jpg/960px-Dealey_Plaza_2003.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Kennedys_arrive_at_Dallas_11-22-63.JPG/960px-Kennedys_arrive_at_Dallas_11-22-63.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Lyndon_B._Johnson_taking_the_oath_of_office%2C_November_1963.jpg/960px-Lyndon_B._Johnson_taking_the_oath_of_office%2C_November_1963.jpg',
     ],
     videoUrls: [
       'K1_baZWd7Zs'
@@ -2175,8 +2063,9 @@ Zahlreiche Ungereimtheiten führten zu alternativen Theorien: Multiple Schützen
     category: LocationCategory.wars,
     keywords: ['Ukraine', 'Russland', 'NATO', 'Krieg', '2022'],
     date: DateTime(2022, 2, 24),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/20220224_Russian_invasion_of_Ukraine.jpg/1200px-20220224_Russian_invasion_of_Ukraine.jpg'
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/0/0f/Euromaidan_2013_Mstyslav_Chernov-14.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Russian_bombardment_of_Kyiv_TV_Tower.jpg/960px-Russian_bombardment_of_Kyiv_TV_Tower.jpg',
     ],
     videoUrls: ['XJDuLfNlGS8'],
   ),
@@ -2191,8 +2080,9 @@ Zahlreiche Ungereimtheiten führten zu alternativen Theorien: Multiple Schützen
     category: LocationCategory.assassinations,
     keywords: ['MLK', 'Martin Luther King', 'FBI', 'COINTELPRO', '1968'],
     date: DateTime(1968, 4, 4),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/I_Have_a_Dream_Martin_Luther_King.jpg/1200px-I_Have_a_Dream_Martin_Luther_King.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Lorraine_Motel%2C_Memphis%2C_TN%2C_US.jpg/960px-Lorraine_Motel%2C_Memphis%2C_TN%2C_US.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/National_Civil_Rights_Museum_2022a.jpg/960px-National_Civil_Rights_Museum_2022a.jpg',
     ],
     videoUrls: ['T9IcKFpjW2w'],
   ),
@@ -2235,10 +2125,9 @@ Die "Inside Job"-Theorie besagt, dass die US-Regierung oder Elemente im "Deep St
       'False Flag'
     ],
     date: DateTime(2001, 9, 11),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/WTC_smoking_on_9-11.jpeg/1200px-WTC_smoking_on_9-11.jpeg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/National_September_11_Memorial_%26_Museum.jpg/1200px-National_September_11_Memorial_%26_Museum.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/WTC_floor_debris_SFA.jpg/1200px-WTC_floor_debris_SFA.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/World_Trade_Center%2C_New_York_City_-_aerial_view_%28March_2001%29.jpg/960px-World_Trade_Center%2C_New_York_City_-_aerial_view_%28March_2001%29.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/WTC_smoking_on_9-11.jpeg/960px-WTC_smoking_on_9-11.jpeg',
     ],
     videoUrls: [
       'qMTd_xpHChQ'
@@ -2262,8 +2151,10 @@ Die "Inside Job"-Theorie besagt, dass die US-Regierung oder Elemente im "Deep St
     category: LocationCategory.wars,
     keywords: ['Syrien', 'Assad', 'ISIS', 'Proxy-Krieg', 'Chemiewaffen'],
     date: DateTime(2011, 3, 15),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Syrian_civil_war_map.svg/1200px-Syrian_civil_war_map.svg.png'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Ancient_City_of_Damascus-107601_%28retouched%29.jpg/960px-Ancient_City_of_Damascus-107601_%28retouched%29.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Damas_de_la_terrasse_Baudin.jpg/960px-Damas_de_la_terrasse_Baudin.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Damascus%2C_Syria%2C_The_Umayyad_Mosque%2C_The_Courtyard%2C_Islamic_Art.jpg/960px-Damascus%2C_Syria%2C_The_Umayyad_Mosque%2C_The_Courtyard%2C_Islamic_Art.jpg',
     ],
     videoUrls: ['VqYT7fJJVOk'],
   ),
@@ -2277,8 +2168,9 @@ Die "Inside Job"-Theorie besagt, dass die US-Regierung oder Elemente im "Deep St
     category: LocationCategory.wars,
     keywords: ['Vietnam', 'USA', 'Pentagon Papers', 'Agent Orange', 'Napalm'],
     date: DateTime(1955, 11, 1),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Nick_Ut-_The_Terror_of_War.jpg/1200px-Nick_Ut-_The_Terror_of_War.jpg'
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/d/d9/Helicopter_evacuation_of_Saigon_atop_22_Gia_Long_Street.webp',
+      'https://upload.wikimedia.org/wikipedia/commons/9/9c/CH-53_landing_at_Defense_Attach%C3%A9_Office_compound%2C_Operation_Frequent_Wind.jpg',
     ],
     videoUrls: ['i4Oc0M8V1vE'],
   ),
@@ -2292,8 +2184,10 @@ Die "Inside Job"-Theorie besagt, dass die US-Regierung oder Elemente im "Deep St
     position: const LatLng(40.7069, -74.0113),
     category: LocationCategory.finance,
     keywords: ['Wall Street', 'NYSE', 'Federal Reserve', 'Finanzkrise', '2008'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/New_york_stock_exchange_2.jpg/1200px-New_york_stock_exchange_2.jpg'
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/e/e1/Crowd_outside_nyse.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/NYSE_facade.jpg/960px-NYSE_facade.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Wall_Street_%2855314253740%29.jpg/960px-Wall_Street_%2855314253740%29.jpg',
     ],
     videoUrls: ['IFuAOuQlEFo'],
   ),
@@ -2306,8 +2200,9 @@ Die "Inside Job"-Theorie besagt, dass die US-Regierung oder Elemente im "Deep St
     position: const LatLng(51.5155, -0.0922),
     category: LocationCategory.finance,
     keywords: ['City of London', 'Offshore', 'Steueroase', 'Bank of England'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/City_of_London_skyline_from_London_City_Hall_-_Oct_2008.jpg/1200px-City_of_London_skyline_from_London_City_Hall_-_Oct_2008.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Bank_junction_-_2020-09-20_%282%29.jpg/960px-Bank_junction_-_2020-09-20_%282%29.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Banco_de_Inglaterra%2C_Londres%2C_Inglaterra%2C_2014-08-11%2C_DD_141.JPG/960px-Banco_de_Inglaterra%2C_Londres%2C_Inglaterra%2C_2014-08-11%2C_DD_141.JPG',
     ],
     videoUrls: ['bMSqLy3bNio'],
   ),
@@ -2349,10 +2244,10 @@ Bohemian Grove ist ein okkultes Elite-Ritual-Zentrum, wo die Mächtigsten der We
       'Manhattan Project',
       'Geheimgesellschaft'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Bohemian_Club_logo.jpg/800px-Bohemian_Club_logo.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Bohemian_Grove_entrance.jpg/1200px-Bohemian_Grove_entrance.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Bohemian_Club_plaque.jpg/1200px-Bohemian_Club_plaque.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/1907_Cremation_of_Care.jpg/960px-1907_Cremation_of_Care.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Owl_Shrine.jpg/960px-Owl_Shrine.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Bohemian_Grove_Members_During_Spring_Jinx_Encampment.jpg/960px-Bohemian_Grove_Members_During_Spring_Jinx_Encampment.jpg',
     ],
     videoUrls: ['FpKdSvwYsrE'], // Alex Jones Bohemian Grove Infiltration
     sources: [
@@ -2372,8 +2267,9 @@ Bohemian Grove ist ein okkultes Elite-Ritual-Zentrum, wo die Mächtigsten der We
     position: const LatLng(41.3163, -72.9223),
     category: LocationCategory.secretSocieties,
     keywords: ['Skull and Bones', 'Yale', 'Bush', 'CIA', 'The Order'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Skull_and_bones_yale.jpg/800px-Skull_and_bones_yale.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Yale_Skull_and_Bones_facade_from_angle.JPG/960px-Yale_Skull_and_Bones_facade_from_angle.JPG',
+      'https://upload.wikimedia.org/wikipedia/commons/8/8e/Skull_and_Bones_Class_of_1920.jpg',
     ],
     videoUrls: ['KxUTPTIx6uM'],
   ),
@@ -2415,10 +2311,9 @@ Das Pentagon ist das Herz des "Deep State" - ein permanenter Machtapparat, der u
       'Operation Northwoods',
       'Special Access Programs'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/The_Pentagon_January_2008.jpg/1200px-The_Pentagon_January_2008.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/US-DeptOfDefense-Seal.svg/800px-US-DeptOfDefense-Seal.svg.png',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Pentagon_City_-_aerial_view.jpg/1200px-Pentagon_City_-_aerial_view.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg/960px-The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/5/5e/Pentagon_construction.jpg',
     ],
     videoUrls: [
       'S0OUfqSk7sI'
@@ -2470,10 +2365,9 @@ Die CIA ist die operative Zentrale des Deep State - ein unkontrollierbarer Gehei
       'Drug Trafficking',
       'Allen Dulles'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Aerial_view_of_CIA_headquarters%2C_Langley%2C_Virginia.jpg/1200px-Aerial_view_of_CIA_headquarters%2C_Langley%2C_Virginia.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Seal_of_the_Central_Intelligence_Agency.svg/800px-Seal_of_the_Central_Intelligence_Agency.svg.png',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/CIA_Kryptos.jpg/1200px-CIA_Kryptos.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Aerial_view_of_CIA_headquarters%2C_Langley%2C_Virginia_14760v.jpg/960px-Aerial_view_of_CIA_headquarters%2C_Langley%2C_Virginia_14760v.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Original_Headquarters_Building_%28OHB%29_-_Flickr_-_The_Central_Intelligence_Agency_%282%29.jpg/960px-Original_Headquarters_Building_%28OHB%29_-_Flickr_-_The_Central_Intelligence_Agency_%282%29.jpg',
     ],
     videoUrls: ['NK1tfhhKRJE'], // CIA Secret Operations Documentary
     sources: [
@@ -2524,10 +2418,9 @@ Die NSA betreibt die größte massenhafte Überwachung in der Geschichte - JEDER
       'Crypto AG',
       'Upstream Collection'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/National_Security_Agency_headquarters%2C_Fort_Meade%2C_Maryland.jpg/1200px-National_Security_Agency_headquarters%2C_Fort_Meade%2C_Maryland.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/National_Security_Agency.svg/800px-National_Security_Agency.svg.png',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Edward_Snowden-2.jpg/800px-Edward_Snowden-2.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/National_Security_Agency_headquarters%2C_Fort_Meade%2C_Maryland.jpg/960px-National_Security_Agency_headquarters%2C_Fort_Meade%2C_Maryland.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/NSA-Fort_Meade-1950.png/960px-NSA-Fort_Meade-1950.png',
     ],
     videoUrls: ['0hLjuVyIIrs'], // NSA Snowden Documentary
     sources: [
@@ -2548,8 +2441,9 @@ Die NSA betreibt die größte massenhafte Überwachung in der Geschichte - JEDER
     position: const LatLng(51.8989, -2.0797),
     category: LocationCategory.surveillance,
     keywords: ['GCHQ', 'Tempora', 'Five Eyes', 'UK', 'Überwachung'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/GCHQ-aerial.jpg/1200px-GCHQ-aerial.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/GCHQ-aerial.jpg/960px-GCHQ-aerial.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/GCHQ_at_Cheltenham%2C_Gloucestershire_MOD_45154333.jpg/960px-GCHQ_at_Cheltenham%2C_Gloucestershire_MOD_45154333.jpg',
     ],
     videoUrls: ['JeA1otPYNOk'],
   ),
@@ -2563,8 +2457,9 @@ Die NSA betreibt die größte massenhafte Überwachung in der Geschichte - JEDER
     position: const LatLng(33.7985, -84.3255),
     category: LocationCategory.biotech,
     keywords: ['CDC', 'COVID-19', 'Gain-of-Function', 'Biowaffen', 'Pandemie'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/CDC-buildings.jpg/1200px-CDC-buildings.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/CDC_HDR_I.jpg/960px-CDC_HDR_I.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/1/19/CDC_Cifton_Road_campus_1963.jpg',
     ],
     videoUrls: ['pHr0GbDInyQ'],
   ),
@@ -2607,10 +2502,8 @@ COVID-19 stammt aus dem Wuhan Institute of Virology - ein Labor-Leck, möglicher
       'EcoHealth Alliance',
       'Peter Daszak'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Wuhan_Institute_of_Virology_main_entrance.jpg/1200px-Wuhan_Institute_of_Virology_main_entrance.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/SARS-CoV-2_without_background.png/800px-SARS-CoV-2_without_background.png',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Huanan_Seafood_Wholesale_Market_in_2020.jpg/1200px-Huanan_Seafood_Wholesale_Market_in_2020.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Wuhan_Institute_of_Virology_main_entrance.jpg/960px-Wuhan_Institute_of_Virology_main_entrance.jpg',
     ],
     videoUrls: ['HnvTRIeKJKk'], // COVID-19 Lab Leak Documentary
     sources: [
@@ -2662,10 +2555,9 @@ Das WEF ist die Schaltzentrale einer globalen Elite-Verschwörung zur Errichtung
       'Stakeholder Capitalism',
       'Agenda 2030'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Davos_-_Ortszentrum.jpg/1200px-Davos_-_Ortszentrum.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/World_Economic_Forum_logo.svg/800px-World_Economic_Forum_logo.svg.png',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Klaus_Schwab_-_Closing_Address_-_World_Economic_Forum_Annual_Meeting_2011.jpg/1200px-Klaus_Schwab_-_Closing_Address_-_World_Economic_Forum_Annual_Meeting_2011.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/City_of_Davos.jpg/960px-City_of_Davos.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/e/ee/Flickr_-_World_Economic_Forum_-_Congress_Centre_-_-_World_Economic_Forum_Annual_Meeting_Davos_2005.jpg',
     ],
     videoUrls: ['m3dEP5M-TbA'], // WEF Great Reset Documentary
     sources: [
@@ -2689,8 +2581,9 @@ Das WEF ist die Schaltzentrale einer globalen Elite-Verschwörung zur Errichtung
     position: const LatLng(30.2672, -97.7431),
     category: LocationCategory.alternativeMedia,
     keywords: ['Infowars', 'Alex Jones', 'Alternative Medien', 'Zensur'],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Alex_Jones_2013.jpg/800px-Alex_Jones_2013.jpg'
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Alex_Jones_DC_Press_Conference_2018-2.jpg/960px-Alex_Jones_DC_Press_Conference_2018-2.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Austin_Texas_skyline%2C_December_2023_-_Day.jpg/960px-Austin_Texas_skyline%2C_December_2023_-_Day.jpg',
     ],
     videoUrls: ['GbkTfMOCnDg'],
   ),
@@ -2733,10 +2626,10 @@ CERN experimentiert mit gefährlichen Technologien, die das Universum bedrohen k
       'Mandela-Effekt',
       'Gotthard Tunnel'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/CERN_Aerial_View.jpg/1200px-CERN_Aerial_View.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/CMS_Higgs-event.jpg/1200px-CMS_Higgs-event.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Shiva%27s_statue_at_CERN_engaging_in_the_Nataraja_dance.jpg/800px-Shiva%27s_statue_at_CERN_engaging_in_the_Nataraja_dance.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/CERN-aerial_1.jpg/960px-CERN-aerial_1.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/CERN_Globe_of_Science_and_Innovation.jpg/960px-CERN_Globe_of_Science_and_Innovation.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Views_of_the_LHC_tunnel_sector_3-4%2C_tirage_2.jpg/960px-Views_of_the_LHC_tunnel_sector_3-4%2C_tirage_2.jpg',
     ],
     videoUrls: ['pW4LTunlXS4'], // CERN Documentary
     sources: [
@@ -2786,10 +2679,10 @@ Roosevelt wusste von Angriff, ließ ihn geschehen um USA in Krieg zu ziehen: 1) 
       'LIHOP'
     ],
     date: DateTime(1941, 12, 7),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/USS_Arizona_during_the_Japanese_attack_on_Pearl_Harbor.jpg/1200px-USS_Arizona_during_the_Japanese_attack_on_Pearl_Harbor.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Raise_of_sunken_battleship_USS_West_Virginia.jpg/1200px-Raise_of_sunken_battleship_USS_West_Virginia.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Pearl_Harbor_Remembered.jpg/1200px-Pearl_Harbor_Remembered.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Attack_on_Pearl_Harbor_Japanese_planes_view.jpg/960px-Attack_on_Pearl_Harbor_Japanese_planes_view.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/USS_Arizona_burning_Pearl_Harbor.jpg/960px-USS_Arizona_burning_Pearl_Harbor.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/USS_Arizona_Memorial_%28aerial_view%29.jpg/960px-USS_Arizona_Memorial_%28aerial_view%29.jpg',
     ],
     videoUrls: ['jDdGO4Tv1uw'], // Pearl Harbor Doku deutsch
     sources: [
@@ -2837,10 +2730,9 @@ Schattenregierung: Die echten Machthaber treffen sich bei Bilderberg - nicht bei
       'Globalisten',
       'Kissinger'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Hotel_de_Bilderberg.jpg/1200px-Hotel_de_Bilderberg.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Bilderberg_Meeting_2018.jpg/1200px-Bilderberg_Meeting_2018.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Bilderberg_Conference_security.jpg/1200px-Bilderberg_Conference_security.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Bilderberg_-_Oosterbeek.jpg/960px-Bilderberg_-_Oosterbeek.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Bernhard_of_Lippe-Biesterfeld_1976.jpg/960px-Bernhard_of_Lippe-Biesterfeld_1976.jpg',
     ],
     videoUrls: ['Tr4_4hIT2YA'], // Bilderberg Doku deutsch
     sources: [
@@ -2877,9 +2769,9 @@ Schattenregierung: Die echten Machthaber treffen sich bei Bilderberg - nicht bei
       'Flight 19',
       'Atlantis'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Bermuda_Triangle.png/1200px-Bermuda_Triangle.png',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/US_Navy_TBM-3_Avenger_in_flight_1945.jpg/1200px-US_Navy_TBM-3_Avenger_in_flight_1945.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Grumman_TBF-1_Avengers_of_VGS-29_in_flight_over_Norfolk%2C_Virginia_%28USA%29%2C_on_1_September_1942_%2880-G-427475%29.jpg/960px-Grumman_TBF-1_Avengers_of_VGS-29_in_flight_over_Norfolk%2C_Virginia_%28USA%29%2C_on_1_September_1942_%2880-G-427475%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/f/f2/Deering2.jpg',
     ],
     videoUrls: ['5R3HAgpxrPE'], // Bermuda Triangle Mystery
     sources: [
@@ -2913,9 +2805,9 @@ Schattenregierung: Die echten Machthaber treffen sich bei Bilderberg - nicht bei
       'Lawine',
       'KGB'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Dyatlov_Pass_incident_02.jpg/1200px-Dyatlov_Pass_incident_02.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Dyatlov_Pass_incident_04.jpg/1200px-Dyatlov_Pass_incident_04.jpg',
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/7/71/Dyatlov_Pass_incident_02.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%B4%D1%8F%D1%82%D0%BB%D0%BE%D0%B2%D1%86%D0%B0%D0%BC_%D0%BD%D0%B0_%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%BC_%D0%BA%D0%BB%D0%B0%D0%B4%D0%B1%D0%B8%D1%89%D0%B5.jpg/960px-%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%B4%D1%8F%D1%82%D0%BB%D0%BE%D0%B2%D1%86%D0%B0%D0%BC_%D0%BD%D0%B0_%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%BC_%D0%BA%D0%BB%D0%B0%D0%B4%D0%B1%D0%B8%D1%89%D0%B5.jpg',
     ],
     videoUrls: ['8BQ-Lnc5VUc'], // Dyatlov Pass Mystery
     sources: [
@@ -2949,9 +2841,9 @@ Schattenregierung: Die echten Machthaber treffen sich bei Bilderberg - nicht bei
       'Navy',
       'Dimensionsportal'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/USS_Eldridge_DE-173.jpg/1200px-USS_Eldridge_DE-173.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Philadelphia_Naval_Shipyard.jpg/1200px-Philadelphia_Naval_Shipyard.jpg',
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/3/33/USS_Eldridge_%28DE-173%29_underway%2C_circa_in_1944.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Aerial_view_of_the_Philadelphia_Naval_Shipyard_Reserve_Basin_on_19_May_1955_%2880-G-668655%29.jpg/960px-Aerial_view_of_the_Philadelphia_Naval_Shipyard_Reserve_Basin_on_19_May_1955_%2880-G-668655%29.jpg',
     ],
     videoUrls: ['qRt66Sg9m1Y'], // Philadelphia Experiment Documentary
     sources: [
@@ -2986,10 +2878,9 @@ Schattenregierung: Die echten Machthaber treffen sich bei Bilderberg - nicht bei
       'Erich von Däniken',
       'Antike Flugmaschinen'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Nazca_Lines_-_Hummingbird.jpg/1200px-Nazca_Lines_-_Hummingbird.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Nazca_Lines_-_Spider.jpg/1200px-Nazca_Lines_-_Spider.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Nazca_Lines_-_Monkey.jpg/1200px-Nazca_Lines_-_Monkey.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG/960px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_46.JPG/960px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_46.JPG',
     ],
     videoUrls: ['_ImKAZvjTnc'], // Nazca Lines Mystery
     sources: [
@@ -3022,9 +2913,9 @@ Schattenregierung: Die echten Machthaber treffen sich bei Bilderberg - nicht bei
       'Präzisions-Steinbearbeitung',
       'Aliens'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Puma_Punku.jpg/1200px-Puma_Punku.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Puma_Punku_H-blocks.jpg/1200px-Puma_Punku_H-blocks.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Puma_Punku14.JPG/960px-Puma_Punku14.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Puma_Punku10.JPG/960px-Puma_Punku10.JPG',
     ],
     videoUrls: ['j9w-i5oZqaQ'], // Puma Punku Mystery
     sources: [
@@ -3057,9 +2948,10 @@ Schattenregierung: Die echten Machthaber treffen sich bei Bilderberg - nicht bei
       'Aliens',
       'Lemuria'
     ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Moai_Rano_raraku.jpg/1200px-Moai_Rano_raraku.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Ahu_Tongariki.jpg/1200px-Ahu_Tongariki.jpg',
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/5/50/AhuTongariki.JPG',
+      'https://upload.wikimedia.org/wikipedia/commons/4/4e/Ahu-Akivi-1.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Cantera_de_moais.jpg/960px-Cantera_de_moais.jpg',
     ],
     videoUrls: ['xeO-M_Sb1JY'], // Easter Island Moai Mystery
     sources: [
@@ -3112,8 +3004,9 @@ Schattenregierung: Die echten Machthaber treffen sich bei Bilderberg - nicht bei
       'Virgin Islands'
     ],
     date: DateTime(1998, 1, 1), // Kauf der Insel
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/d/d8/Little_Saint_James%2C_U.S._Virgin_Islands.jpg',
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Little_St_James_Island_%289165947585%29.jpg/960px-Little_St_James_Island_%289165947585%29.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Little_St_James_Island_%289123420726%29.jpg/960px-Little_St_James_Island_%289123420726%29.jpg',
     ],
     videoUrls: ['B3zj27WOrWE'], // Netflix: Jeffrey Epstein - Stinkreich
     sources: [
@@ -3158,7 +3051,10 @@ Schattenregierung: Die echten Machthaber treffen sich bei Bilderberg - nicht bei
       'New Hampshire'
     ],
     date: DateTime(2020, 7, 2),
-    imageUrls: [],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/9/95/Ghislaine_Maxwell_%28cropped%29.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/BradfordNH_TownHall.jpg/960px-BradfordNH_TownHall.jpg',
+    ],
     videoUrls: ['B3zj27WOrWE'], // Netflix: Jeffrey Epstein - Stinkreich
     sources: [
       'Ghislaine Maxwell Trial Transcripts (2021)',
@@ -3194,7 +3090,9 @@ Schattenregierung: Die echten Machthaber treffen sich bei Bilderberg - nicht bei
     category: LocationCategory.epstein,
     keywords: ['Zorro Ranch', 'Epstein', 'New Mexico', 'Baby-Ranch', 'DNA'],
     date: DateTime(1993, 1, 1),
-    imageUrls: [],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/GX-706_page1_-_Zorro_Ranch%2C_NM_-_Aerial_view_of_a_large_mansion_in_the_middle_of_the_desert.jpg/960px-GX-706_page1_-_Zorro_Ranch%2C_NM_-_Aerial_view_of_a_large_mansion_in_the_middle_of_the_desert.jpg',
+    ],
     videoUrls: [],
     sources: [
       'Property Records Stanley, New Mexico (1993)',

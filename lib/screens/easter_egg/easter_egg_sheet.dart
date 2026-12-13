@@ -240,14 +240,14 @@ class _EasterEggSheetState extends State<EasterEggSheet>
         // ─── Fun & Spiel ───
         _EgItem(
           emoji: '🎮',
-          title: 'Portal Defense',
-          subtitle: 'Mini-Game · Wellen\nPower-Ups · Score',
+          title: 'Portal verteidigen',
+          subtitle: 'Ein kleines Spiel\nfür zwischendurch',
           color: const Color(0xFF22BAAC),
           onTap: () => _navigate(const PortalDefenseGameScreen()),
         ),
         _EgItem(
           emoji: '🏆',
-          title: 'Achievements',
+          title: 'Erfolge',
           subtitle: 'Deine Erfolge\nund Trophäen',
           color: const Color(0xFFFFC107),
           onTap: () {

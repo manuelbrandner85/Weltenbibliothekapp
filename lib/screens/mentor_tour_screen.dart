@@ -291,7 +291,7 @@ const _choices = [
     key: 'materie',
     title: 'Wissen & Fakten',
     prompt:
-        'Was läuft wirklich in der Welt? Geopolitik, Geschichte, Wissenschaft.',
+        'Was läuft wirklich in der Welt? Politik, Geschichte, Wissenschaft.',
     color: Color(0xFF1970FF),
     icon: Icons.public,
     wrapper: MaterieWorldWrapper(),
@@ -316,7 +316,7 @@ const _choices = [
     key: 'ursprung',
     title: 'Ursprung & Verbindung',
     prompt:
-        'Wo kommen wir her? Naturvölker, Kosmologie, ursprüngliches Wissen.',
+        'Wo kommen wir her? Alte Texte, Völker, Sterne und Natur.',
     color: Color(0xFF00E9BB),
     icon: Icons.all_inclusive,
     wrapper: UrsprungWorldWrapper(),

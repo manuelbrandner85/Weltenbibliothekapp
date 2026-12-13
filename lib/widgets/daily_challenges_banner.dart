@@ -1,14 +1,15 @@
 // Daily-Challenges-Banner — heutige Welt-Challenges (K2).
 //
 // Holt aktive Challenges via GamificationExtendedService.todayChallenges,
-// zeigt sie als horizontale Karten-Reihe im Portal-Home. Tap auf Karte
-// kann Welt öffnen (Callback). Versteckt sich wenn keine Challenges
+// zeigt sie als horizontale Karten-Reihe im Portal-Home. Tap auf die
+// Überschrift öffnet alle Aufgaben, Tap auf eine Karte ihre Welt. Versteckt sich wenn keine Challenges
 // für heute angelegt sind.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../services/gamification_extended_service.dart';
+import '../services/live_room.dart' show worldNames;
 
 class DailyChallengesBanner extends StatefulWidget {
   final void Function(String world)? onWorldTap;
@@ -55,9 +56,11 @@ class _DailyChallengesBannerState extends State<DailyChallengesBanner> {
         children: [
           Padding(
             padding: const EdgeInsets.only(right: 16, bottom: 8),
-            child: Row(
-              children: [
-                const Text('⚔️', style: TextStyle(fontSize: 14)),
+            child: InkWell(
+              onTap: () => Navigator.pushNamed(context, '/daily_challenges'),
+              child: Row(children: [
+                const Icon(Icons.checklist,
+                    size: 16, color: Colors.white70),
                 const SizedBox(width: 6),
                 Text(
                   'Aufgaben für heute',
@@ -81,7 +84,10 @@ class _DailyChallengesBannerState extends State<DailyChallengesBanner> {
                     style: const TextStyle(color: Colors.white70, fontSize: 12),
                   ),
                 ),
-              ],
+                const Spacer(),
+                const Icon(Icons.chevron_right,
+                    size: 18, color: Colors.white54),
+              ]),
             ),
           ),
           SizedBox(
@@ -167,7 +173,7 @@ class _ChallengeCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
-                        world,
+                        worldNames[world] ?? 'Alle Welten',
                         style: TextStyle(
                           color: color,
                           fontSize: 12,
@@ -178,7 +184,7 @@ class _ChallengeCard extends StatelessWidget {
                     ),
                     const Spacer(),
                     Text(
-                      '+$xp XP',
+                      '$xp Punkte',
                       style: TextStyle(
                         color: color,
                         fontSize: 14,

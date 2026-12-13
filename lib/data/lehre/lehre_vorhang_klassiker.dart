@@ -454,7 +454,7 @@ const List<Lehre> lehrenVorhangKlassiker = [
     author: "Arthur Schopenhauer",
     year: "um 1830, erschienen 1864",
     textAsset: "assets/bibliothek/schopenhauer_recht.json",
-    source: "Deutsches Original, gemeinfrei",
+    source: "Aus dem Nachlass, Ausgabe von 1864, gemeinfrei",
     intro:
         "Arthur Schopenhauer sammelte um 1830 die Tricks, mit denen Menschen in Streitgesprächen recht behalten wollen, auch wenn sie unrecht haben. Er nannte das Eristische Dialektik und beschrieb 38 Kunstgriffe; veröffentlicht wurde der Text erst nach seinem Tod. Er wollte damit nicht zum Betrügen anleiten, sondern zeigen, wie solche Tricks funktionieren, damit man sie erkennt. Hier lernst du die wichtigsten Kunstgriffe kennen, wie sie in echten Gesprächen klingen und wie du ruhig dagegenhältst.",
     lessons: [
@@ -688,7 +688,7 @@ const List<Lehre> lehrenVorhangKlassiker = [
     author: "Gustave Le Bon",
     year: "1895",
     textAsset: "assets/bibliothek/le_bon_massen.json",
-    source: "Übersetzung von Rudolf Eisler (1908), gemeinfrei",
+    source: "Übersetzung von Rudolf Eisler, Ausgabe 1922, gemeinfrei",
     intro:
         "Der französische Arzt und Schriftsteller Gustave Le Bon beschrieb 1895, wie sich Menschen in Menschenmengen verändern. Sein Buch wurde ein Klassiker und beeinflusste Werbung, Politik und leider auch die Propaganda von Diktatoren wie Mussolini und den Nationalsozialisten. Heutige Forscher kritisieren Le Bon: Er war gegen Demokratie eingestellt, sah Massen fast nur als dumm und gefährlich, und viele seiner Aussagen sind nicht belegt. Trotzdem helfen seine Beobachtungen, die Mechanismen von Stimmungsmache zu erkennen, besonders in sozialen Netzwerken. Hier lernst du, sie zu durchschauen und dich zu schützen.",
     lessons: [

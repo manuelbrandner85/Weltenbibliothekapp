@@ -10,6 +10,7 @@ import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../shared/akten/akten_screen.dart';
 import '../shared/world_learn_home.dart';
+import '../shared/world_saved_screen.dart';
 import 'quantenphysik_screen.dart';
 import 'tools/breath_hold_timer_screen.dart';
 import 'tools/breathmaster_screen.dart';
@@ -210,9 +211,16 @@ class UrsprungHomeTab extends StatelessWidget {
               icon: Icons.change_history_outlined,
               label: 'Merkaba',
               sub: 'Die Form von allen Seiten ansehen',
-              onTap: () => go(const _MerkabaScreen()),
+              onTap: () => go(const MerkabaScreen()),
             ),
           ]),
+        ),
+        WBWay(
+          photo: wbToolPhoto('energie_gespeichert'),
+          icon: Icons.collections_bookmark_rounded,
+          label: 'Gespeichert',
+          sub: 'Lehren, Akten, Bücher, Beiträge',
+          onTap: () => go(const WorldSavedScreen(world: WBWorld.ursprung)),
         ),
       ],
     );
@@ -236,8 +244,8 @@ class _Sources extends StatelessWidget {
 }
 
 /// Merkaba turned by hand.
-class _MerkabaScreen extends StatelessWidget {
-  const _MerkabaScreen();
+class MerkabaScreen extends StatelessWidget {
+  const MerkabaScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

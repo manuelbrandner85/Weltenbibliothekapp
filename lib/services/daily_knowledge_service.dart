@@ -218,12 +218,12 @@ class DailyKnowledgeService {
 
   /// Get streak achievement message
   String getStreakAchievementMessage(int streak) {
-    if (streak >= 365) return 'Unglaublich! 1 Jahr Streak! 🎉';
-    if (streak >= 100) return 'Wow! 100 Tage Streak! 💪';
-    if (streak >= 30) return 'Fantastisch! 30 Tage Streak! 🌟';
-    if (streak >= 7) return 'Super! 7 Tage Streak! 🔥';
-    if (streak >= 3) return 'Gut gemacht! 3 Tage Streak! ✨';
-    return 'Streak gestartet! 🚀';
+    if (streak >= 365) return 'Unglaublich! 1 Jahr in Folge! 🎉';
+    if (streak >= 100) return 'Wow! 100 Tage in Folge! 💪';
+    if (streak >= 30) return 'Fantastisch! 30 Tage in Folge! 🌟';
+    if (streak >= 7) return 'Super! 7 Tage in Folge! 🔥';
+    if (streak >= 3) return 'Gut gemacht! 3 Tage in Folge! ✨';
+    return 'Dein erster Tag in Folge! 🚀';
   }
 
   // ============================================

@@ -8,7 +8,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/symbole/symbol_lexikon.dart';
-import '../../../widgets/wb/wb_craft.dart';
 import '../../../widgets/wb/wb_remote_picture.dart';
 
 /// Off in tests: pictures from the net are replaced by their stand-in.
@@ -139,12 +138,6 @@ class SymbolBildFlaeche extends StatelessWidget {
   }
 
   Widget _ersatz() {
-    if (asset.startsWith('gezeichnet:')) {
-      return SizedBox.square(
-        dimension: height * 0.66,
-        child: const CustomPaint(painter: ZirkelUndWinkel()),
-      );
-    }
     final zeichenOderIcon = _zeichenOderIcon();
     if (asset.isEmpty) return zeichenOderIcon;
     return WBRemotePicture(
@@ -179,24 +172,4 @@ class SymbolBildFlaeche extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Square and compasses, laid out of brass and silver rods.
-class ZirkelUndWinkel extends CustomPainter {
-  const ZirkelUndWinkel();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    Path line(List<double> p) => Path()
-      ..moveTo(p[0] * size.width, p[1] * size.height)
-      ..lineTo(p[2] * size.width, p[3] * size.height)
-      ..lineTo(p[4] * size.width, p[5] * size.height);
-    final dicke = size.shortestSide * 0.1;
-    craftRod(canvas, line([0.08, 0.42, 0.5, 0.92, 0.92, 0.42]), dicke,
-        metal: WBMetal.silber);
-    craftRod(canvas, line([0.18, 0.88, 0.5, 0.08, 0.82, 0.88]), dicke);
-  }
-
-  @override
-  bool shouldRepaint(ZirkelUndWinkel old) => false;
 }

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'sqlite_storage_service.dart';
 import 'dart:async';
+import 'dart:convert';
 import '../models/knowledge_extended_models.dart';
 import '../data/materie_knowledge_data.dart';
 import '../data/energie_knowledge_data.dart';
@@ -42,8 +43,7 @@ class UnifiedKnowledgeService {
 
     try {
       await _removeBookSummaries();
-      // Load initial data if empty
-      await _loadInitialData();
+      await syncBundledArticles();
       await _importBookFavorites();
 
       _initialized = true;
@@ -91,31 +91,36 @@ class UnifiedKnowledgeService {
     await prefs.remove(key);
   }
 
-  /// LOAD INITIAL DATA (from data files)
-  Future<void> _loadInitialData() async {
+  /// Articles that ship with the app.
+  static List<KnowledgeEntry> get mitgelieferteArtikel => [
+        ...materieKnowledgeDatabase,
+        ...materieKnowledgeComplete,
+        ...energieKnowledgeDatabase,
+        ...energieKnowledgeComplete,
+      ];
+
+  /// Brings the stored articles up to the texts of this app version.
+  ///
+  /// The text itself is the version: what differs is replaced, so nobody has
+  /// to raise a number when an article changes. Only the view counter is
+  /// carried over. Bookmarks, notes and the reading state live in boxes of
+  /// their own under the same id, and articles with other ids stay untouched.
+  /// Returns how many articles were written.
+  @visibleForTesting
+  Future<int> syncBundledArticles() async {
     final db = SqliteStorageService.instance;
-
-    final hasAny = await db.count(_knowledgeBox) > 0;
-
-    // Nur einmal: alte Database + Komplett-Liste laden (Box leer)
-    if (!hasAny) {
-      debugPrint('📚 Loading initial knowledge data (100 entries)...');
-
-      for (final entry in materieKnowledgeDatabase) {
-        await db.put(_knowledgeBox, entry.id, entry.toJson());
+    var written = 0;
+    for (final article in mitgelieferteArtikel) {
+      final stored = db.getSync(_knowledgeBox, article.id);
+      final fresh = article.toJson();
+      if (stored is Map) {
+        fresh['view_count'] = stored['view_count'] ?? article.viewCount;
+        if (jsonEncode(stored) == jsonEncode(fresh)) continue;
       }
-      for (final entry in materieKnowledgeComplete) {
-        await db.put(_knowledgeBox, entry.id, entry.toJson());
-      }
-      for (final entry in energieKnowledgeDatabase) {
-        await db.put(_knowledgeBox, entry.id, entry.toJson());
-      }
-      for (final entry in energieKnowledgeComplete) {
-        await db.put(_knowledgeBox, entry.id, entry.toJson());
-      }
-
-      debugPrint('✅ Loaded ${await db.count(_knowledgeBox)} knowledge entries');
+      await db.put(_knowledgeBox, article.id, fresh);
+      written++;
     }
+    return written;
   }
 
   // ==========================================

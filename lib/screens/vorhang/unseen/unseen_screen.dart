@@ -1,11 +1,7 @@
 // "Übernatürliches": own area inside Vorhang with its own search and map.
 
-import 'dart:convert';
-
 import 'package:flutter_map/flutter_map.dart';
-import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/akten/akten_katalog.dart';
@@ -17,6 +13,7 @@ import '../../../widgets/beleg_staerke.dart'
 import '../../../widgets/live/live_picture.dart';
 import '../../../widgets/wb/wb_photo_tile.dart';
 import '../../../widgets/wb/wb_satellite_map.dart';
+import '../../../widgets/wb/wb_wiki_picture.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../shared/akten/akten_screen.dart';
 import 'unseen_archive_screen.dart';
@@ -357,7 +354,7 @@ class UnseenEntryScreen extends StatelessWidget {
           const SizedBox(height: 4),
           const Text('Nachgestelltes Bild', style: _quiet),
         ],
-        if (e.wiki != null) _WikiPicture(article: e.wiki!),
+        if (e.wiki != null) WbWikiPicture(article: e.wiki!),
         const SizedBox(height: 12),
         Text('${e.sub}. ${proofText[e.proof]}.', style: _quiet),
         ...part('Was erzählt wird', e.told),
@@ -369,72 +366,4 @@ class UnseenEntryScreen extends StatelessWidget {
       ],
     );
   }
-}
-
-/// Real picture of the article, with a link to its origin.
-class _WikiPicture extends StatefulWidget {
-  const _WikiPicture({required this.article});
-
-  final String article;
-
-  @override
-  State<_WikiPicture> createState() => _WikiPictureState();
-}
-
-class _WikiPictureState extends State<_WikiPicture> {
-  late final bool _english = widget.article.startsWith('en:');
-  late final String _host = '${_english ? 'en' : 'de'}.wikipedia.org';
-  late final String _title =
-      (_english ? widget.article.substring(3) : widget.article)
-          .replaceAll(' ', '_');
-  late final Future<String?> _picture = _load();
-
-  Future<String?> _load() async {
-    try {
-      final r = await http
-          .get(Uri.https(_host, '/api/rest_v1/page/summary/$_title'))
-          .timeout(const Duration(seconds: 12));
-      if (r.statusCode != 200) return null;
-      final data = jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
-      return (data['thumbnail'] as Map<String, dynamic>?)?['source'] as String?;
-    } catch (_) {
-      // The page works without the picture.
-      return null;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          FutureBuilder<String?>(
-            future: _picture,
-            builder: (_, s) => s.data == null
-                ? const SizedBox.shrink()
-                : ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Image.network(
-                      s.data!,
-                      width: double.infinity,
-                      height: 260,
-                      fit: BoxFit.contain,
-                      alignment: Alignment.centerLeft,
-                      errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                    ),
-                  ),
-          ),
-          TextButton.icon(
-            onPressed: () => launchUrl(
-              Uri.https(_host, '/wiki/$_title'),
-              mode: LaunchMode.externalApplication,
-            ),
-            icon: const Icon(Icons.open_in_new, size: 18),
-            label: Text(
-              _english
-                  ? 'Quelle und Bildrechte: Wikipedia (englisch)'
-                  : 'Quelle und Bildrechte: Wikipedia',
-            ),
-          ),
-        ],
-      );
 }

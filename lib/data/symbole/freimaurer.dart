@@ -12,7 +12,7 @@ const symboleFreimaurer = <Symbolzeichen>[
     kultur: SymbolKultur.europa,
     herkunft: 'Werkzeuge der Steinmetze, als Logenzeichen seit dem 18. '
         'Jahrhundert',
-    asset: 'gezeichnet:zirkel_winkel',
+    asset: 'assets/images/icons3d/square_compasses.webp',
     bedeutung: 'Der Winkel erinnert daran, das eigene Handeln am Recht '
         'auszurichten. Der Zirkel steht für das Maß, das man seinen '
         'Wünschen und dem Umgang mit anderen setzt. Zusammen beschreiben '
@@ -311,13 +311,9 @@ const symboleFreimaurer = <Symbolzeichen>[
     such: ['stern', 'licht', 'loge'],
     wiki: 'Pentagramm',
     wikidata: 'Q182186',
-    bild: Symbolbild(
-      'Vlammende Ster.svg',
-      klein:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Vlammende_Ster.svg/500px-Vlammende_Ster.svg.png',
-      urheber: 'Rinke 80',
-      lizenz: 'CC0',
-      gross: true,
+    bild: Symbolbild.eigen(
+      'echt/flammender_stern.webp',
+      zeigt: 'Flammender Stern aus Messing mit dem Buchstaben G',
     ),
   ),
   Symbolzeichen(

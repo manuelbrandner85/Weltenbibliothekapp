@@ -1,38 +1,46 @@
-// Globale Suche — welt-übergreifende Suche über Chats / Profile / Module.
+// The search of the whole app: `GlobalSearchSheet.open(context)`.
 //
-// Aufruf: `GlobalSearchSheet.open(context)`. Öffnet ein Vollbild-
-// Dialog-Sheet mit Live-Suche. Debounce 300ms, parallele Queries auf
-// drei Tabellen, kategorisiert dargestellt.
-//
-// Bewusst MVP-scope: nur Tabellen die anon-readable sind (chat_messages
-// hat aktuell GRANT-ALL TO anon laut CLAUDE.md; profiles + vorhang_modules
-// haben Read-Policies für authentifizierte User). Wenn der User nicht
-// angemeldet ist, werden leere Resultate angezeigt.
+// What can be found is registered in services/app_suche/app_suche_quellen.dart.
+// A part that cannot be searched is named, with a button to try again. Opened
+// hits lie above the search, so going back returns to the list.
 
-import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../data/buecher/buch_katalog.dart';
-import '../models/knowledge_extended_models.dart';
-import '../services/unified_knowledge_service.dart';
-import '../screens/shared/knowledge_reader_mode.dart';
-import '../screens/wissen/buecher/buchseite.dart';
-import '../screens/wissen/cinematic_book_reader_screen.dart';
-import 'user_quick_profile_sheet.dart';
+import '../screens/materie/kaninchenbau/kaninchenbau_screen.dart';
+import '../screens/wissen/wissen_screen.dart';
+import '../services/app_suche/app_suche.dart';
+import '../services/app_suche/app_suche_quellen.dart';
+
+const _gold = Color(0xFFEBBE3A);
+const _merker = 'app_suche_zuletzt';
+
+/// Themes for an empty search field. Each one is in several worlds.
+const suchVorschlaege = [
+  'Pyramide',
+  'Mond',
+  'Auge',
+  'MK-Ultra',
+  'Schlange',
+  'Wasser',
+  'Geheimbund',
+  'Heilige Geometrie',
+  'Träume',
+];
 
 class GlobalSearchSheet {
-  static Future<void> open(BuildContext context) {
+  /// [frage] is searched right away.
+  static Future<void> open(BuildContext context, {String frage = ''}) {
     return showGeneralDialog(
       context: context,
       barrierColor: Colors.black54,
       barrierDismissible: true,
       barrierLabel: 'Suche schließen',
       transitionDuration: const Duration(milliseconds: 200),
-      pageBuilder: (_, __, ___) => const _GlobalSearchView(),
+      pageBuilder: (_, __, ___) => GlobalSearchView(frage: frage),
       transitionBuilder: (_, animation, __, child) {
         return FadeTransition(
           opacity: animation,
@@ -48,201 +56,143 @@ class GlobalSearchSheet {
   }
 }
 
-class _GlobalSearchView extends StatefulWidget {
-  const _GlobalSearchView();
+class GlobalSearchView extends StatefulWidget {
+  const GlobalSearchView({super.key, this.frage = '', this.suche});
+
+  final String frage;
+
+  /// Other register for tests.
+  final AppSuche? suche;
 
   @override
-  State<_GlobalSearchView> createState() => _GlobalSearchViewState();
+  State<GlobalSearchView> createState() => _GlobalSearchViewState();
 }
 
-class _GlobalSearchViewState extends State<_GlobalSearchView> {
-  final _ctrl = TextEditingController();
+class _GlobalSearchViewState extends State<GlobalSearchView> {
+  late final AppSuche _suche = widget.suche ?? appSuche;
+  late final _ctrl = TextEditingController(text: widget.frage);
   final _focus = FocusNode();
   Timer? _debounce;
+  StreamSubscription<SuchErgebnis>? _lauf;
 
-  bool _loading = false;
-  List<_Hit> _profiles = const [];
-  List<_Hit> _messages = const [];
-  List<_Hit> _modules = const [];
-  List<_Hit> _knowledge = const [];
+  /// Null while nothing was searched.
+  SuchErgebnis? _ergebnis;
+  List<String> _aehnlich = const [];
+  List<String> _zuletzt = const [];
+
+  /// Groups that show all their hits.
+  final Set<String> _offen = {};
+
+  String get _frage => _ctrl.text.trim();
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _focus.requestFocus());
+    _ladeZuletzt();
+    if (widget.frage.trim().isEmpty) {
+      WidgetsBinding.instance
+          .addPostFrameCallback((_) => _focus.requestFocus());
+    } else {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _los());
+    }
   }
 
   @override
   void dispose() {
     _debounce?.cancel();
+    _lauf?.cancel();
     _ctrl.dispose();
     _focus.dispose();
     super.dispose();
   }
 
-  void _onChange(String value) {
-    _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 300), () => _search(value));
+  Future<void> _ladeZuletzt() async {
+    final p = await SharedPreferences.getInstance();
+    if (mounted) setState(() => _zuletzt = p.getStringList(_merker) ?? []);
   }
 
-  Future<void> _search(String q) async {
-    final query = q.trim();
-    if (query.length < 2) {
-      setState(() {
-        _profiles = const [];
-        _messages = const [];
-        _modules = const [];
-        _knowledge = const [];
-        _loading = false;
-      });
+  /// Remembered on this phone only, and only what led somewhere.
+  Future<void> _merke(String frage) async {
+    if (frage.length < 2) return;
+    final neu = [
+      frage,
+      for (final z in _zuletzt)
+        if (z.toLowerCase() != frage.toLowerCase()) z,
+    ].take(8).toList();
+    if (mounted) setState(() => _zuletzt = neu);
+    final p = await SharedPreferences.getInstance();
+    await p.setStringList(_merker, neu);
+  }
+
+  Future<void> _vergiss() async {
+    setState(() => _zuletzt = const []);
+    final p = await SharedPreferences.getInstance();
+    await p.remove(_merker);
+  }
+
+  void _getippt(String _) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 300), _los);
+  }
+
+  void _setze(String frage) {
+    _ctrl.text = frage;
+    _ctrl.selection = TextSelection.collapsed(offset: frage.length);
+    _focus.unfocus();
+    _los();
+  }
+
+  void _los() {
+    _debounce?.cancel();
+    _lauf?.cancel();
+    if (!mounted) return;
+    final q = _frage;
+    // One sign is enough when it is a symbol such as "☯".
+    if (q.isEmpty || (q.length < 2 && q.codeUnitAt(0) < 0x2000)) {
+      setState(() => _ergebnis = null);
       return;
     }
-    setState(() => _loading = true);
-
-    final supa = Supabase.instance.client;
-    final like = '%${query.replaceAll('%', '').replaceAll('_', '')}%';
-
-    final Future<List<_Hit>> profilesFut = supa
-        .from('profiles')
-        .select('username,display_name,avatar_url,role')
-        .or('username.ilike.$like,display_name.ilike.$like')
-        .limit(8)
-        .then((rows) => (rows as List)
-            .map((r) => _Hit(
-                  title: (r['display_name'] as String?)?.isNotEmpty == true
-                      ? r['display_name'] as String
-                      : (r['username'] as String? ?? '?'),
-                  subtitle: '@${r['username'] ?? ''}',
-                  category: _HitCategory.profile,
-                  data: Map<String, dynamic>.from(r as Map),
-                ))
-            .toList())
-        .onError((_, __) => <_Hit>[]);
-
-    final Future<List<_Hit>> messagesFut = supa
-        .from('chat_messages')
-        .select('id,username,message,room_id,realm,created_at')
-        .ilike('message', like)
-        .order('created_at', ascending: false)
-        .limit(10)
-        .then((rows) => (rows as List)
-            .map((r) => _Hit(
-                  title: (r['message'] as String?) ?? '',
-                  subtitle:
-                      '@${r['username'] ?? '?'} · ${r['realm'] ?? ''} / ${r['room_id'] ?? ''}',
-                  category: _HitCategory.message,
-                  data: Map<String, dynamic>.from(r as Map),
-                ))
-            .toList())
-        .onError((_, __) => <_Hit>[]);
-
-    final Future<List<_Hit>> modulesFut = supa
-        .from('vorhang_modules')
-        .select('module_code,title,branch,description')
-        .or('title.ilike.$like,description.ilike.$like,module_code.ilike.$like')
-        .limit(8)
-        .then((rows) => (rows as List)
-            .map((r) => _Hit(
-                  title: (r['title'] as String?) ??
-                      (r['module_code'] as String? ?? '?'),
-                  subtitle:
-                      'Vorhang · ${r['branch'] ?? ''} · ${r['module_code'] ?? ''}',
-                  category: _HitCategory.module,
-                  data: Map<String, dynamic>.from(r as Map),
-                ))
-            .toList())
-        .onError((_, __) => <_Hit>[]);
-
-    // Local knowledge library (bundled, all 4 worlds). No network needed.
-    final Future<List<_Hit>> knowledgeFut = UnifiedKnowledgeService()
-        .search(query)
-        .then((entries) => entries
-            .take(10)
-            .map((e) => _Hit(
-                  title: e.title,
-                  subtitle: '${_worldLabel(e.world)} · ${e.description}',
-                  category: _HitCategory.knowledge,
-                  data: {'entry': e},
-                ))
-            .toList())
-        .onError((_, __) => <_Hit>[]);
-
-    // Complete books, also without network.
-    final books = query.trim().isEmpty
-        ? const <_Hit>[]
-        : [
-            for (final b in buchKatalog.where((b) => b.passtZu(query)).take(8))
-              _Hit(
-                title: b.titel,
-                subtitle: '${_worldLabel(b.welt)} · Buch von ${b.autor}',
-                category: _HitCategory.knowledge,
-                data: {'buch': b},
-              ),
-          ];
-
-    try {
-      final results = await Future.wait(
-              [profilesFut, messagesFut, modulesFut, knowledgeFut])
-          .timeout(const Duration(seconds: 6));
+    setState(() {
+      _ergebnis = SuchErgebnis(offen: _suche.quellen.length);
+      _aehnlich = const [];
+      _offen.clear();
+    });
+    _lauf = _suche.suche(q).listen((e) {
       if (!mounted) return;
       setState(() {
-        _profiles = results[0];
-        _messages = results[1];
-        _modules = results[2];
-        _knowledge = [...books, ...results[3]];
-        _loading = false;
+        _ergebnis = e;
+        if (e.offen == 0 && e.anzahl == 0) _aehnlich = _suche.aehnliche(q);
       });
-    } catch (e) {
-      if (kDebugMode) debugPrint('⚠️ GlobalSearch error: $e');
-      if (mounted) {
-        setState(() {
-          _knowledge = books;
-          _loading = false;
-        });
-      }
-    }
+    });
   }
 
-  static String _worldLabel(String world) {
-    switch (world) {
-      case 'materie':
-        return 'Materie';
-      case 'energie':
-        return 'Energie';
-      case 'vorhang':
-        return 'Vorhang';
-      case 'ursprung':
-        return 'Ursprung';
-      default:
-        return world;
-    }
+  Future<void> _oeffne(SuchTreffer t) async {
+    _focus.unfocus();
+    unawaited(_merke(_frage));
+    await t.oeffnen(context);
   }
 
-  bool get _hasResults =>
-      _profiles.isNotEmpty ||
-      _messages.isNotEmpty ||
-      _modules.isNotEmpty ||
-      _knowledge.isNotEmpty;
+  void _zeige(Widget seite) {
+    _focus.unfocus();
+    unawaited(_merke(_frage));
+    Navigator.of(context)
+        .push<void>(MaterialPageRoute(builder: (_) => seite));
+  }
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context);
-    final maxWidth = mq.size.width > 720 ? 680.0 : mq.size.width - 32;
-    final maxHeight = mq.size.height * 0.78;
-
+    final groesse = MediaQuery.sizeOf(context);
     return SafeArea(
       child: Center(
         child: Material(
           color: Colors.transparent,
           child: Container(
-            width: maxWidth,
-            constraints: BoxConstraints(maxHeight: maxHeight),
+            width: groesse.width > 720 ? 680.0 : groesse.width - 24,
+            constraints: BoxConstraints(maxHeight: groesse.height * 0.86),
             decoration: WBBoxDecoration(
               color: const Color(0xFF100E0C),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: const Color(0xFFEBBE3A).withValues(alpha: 0.35),
-              ),
+              border: Border.all(color: _gold.withValues(alpha: 0.35)),
               boxShadow: const [
                 BoxShadow(color: Colors.black54, blurRadius: 28),
               ],
@@ -250,16 +200,30 @@ class _GlobalSearchViewState extends State<_GlobalSearchView> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _buildHeader(),
-                if (_loading)
-                  const LinearProgressIndicator(
-                    minHeight: 2,
-                    backgroundColor: Colors.transparent,
-                    valueColor: AlwaysStoppedAnimation(Color(0xFFEBBE3A)),
-                  )
-                else
-                  Container(height: 2, color: Colors.transparent),
-                Flexible(child: _buildBody()),
+                _kopf(),
+                SizedBox(
+                  height: 2,
+                  child: (_ergebnis?.offen ?? 0) > 0
+                      ? const LinearProgressIndicator(
+                          minHeight: 2,
+                          backgroundColor: Colors.transparent,
+                          valueColor: AlwaysStoppedAnimation(_gold),
+                        )
+                      : null,
+                ),
+                Flexible(
+                  // Taps would be drawn below the coloured box without it.
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: ListView(
+                      shrinkWrap: true,
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+                      children: _ergebnis == null
+                          ? _anfang()
+                          : _treffer(_ergebnis!),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -268,207 +232,203 @@ class _GlobalSearchViewState extends State<_GlobalSearchView> {
     );
   }
 
-  Widget _buildHeader() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 14, 8, 10),
-      child: Row(
-        children: [
-          const Icon(Icons.search_rounded, color: Color(0xFFEBBE3A), size: 22),
-          const SizedBox(width: 10),
-          Expanded(
-            child: TextField(
-              controller: _ctrl,
-              focusNode: _focus,
-              style: const TextStyle(color: Colors.white, fontSize: 16),
-              autocorrect: false,
-              onChanged: _onChange,
-              decoration: const InputDecoration(
-                hintText: 'Suche User, Wissen, Nachrichten …',
-                hintStyle: TextStyle(color: Colors.white38, fontSize: 14),
-                border: InputBorder.none,
-                isCollapsed: true,
+  Widget _kopf() => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 10, 6, 8),
+        child: Row(
+          children: [
+            const Icon(Icons.search_rounded, color: _gold, size: 22),
+            const SizedBox(width: 10),
+            Expanded(
+              child: TextField(
+                controller: _ctrl,
+                focusNode: _focus,
+                style: const TextStyle(color: Colors.white, fontSize: 16),
+                autocorrect: false,
+                textInputAction: TextInputAction.search,
+                onChanged: _getippt,
+                onSubmitted: (_) => _los(),
+                decoration: const InputDecoration(
+                  hintText: 'In allen Welten suchen',
+                  hintStyle: TextStyle(color: Colors.white54, fontSize: 15),
+                  border: InputBorder.none,
+                  isCollapsed: true,
+                ),
               ),
             ),
-          ),
-          IconButton(
-            tooltip: 'Schließen',
-            icon: const Icon(Icons.close_rounded, color: Colors.white54),
-            onPressed: () => Navigator.of(context).pop(),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildBody() {
-    if (_ctrl.text.trim().length < 2) {
-      return Padding(
-        padding: const EdgeInsets.all(28),
-        child: Center(
-          child: Text(
-            'Mindestens 2 Zeichen eingeben.',
-            style: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
-          ),
-        ),
-      );
-    }
-    if (!_loading && !_hasResults) {
-      return Padding(
-        padding: const EdgeInsets.all(28),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.sentiment_dissatisfied_rounded,
-                color: Colors.white24, size: 32),
-            const SizedBox(height: 10),
-            Text(
-              'Keine Treffer.',
-              style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
+            IconButton(
+              tooltip: 'Schließen',
+              icon: const Icon(Icons.close_rounded, color: Colors.white70),
+              onPressed: () => Navigator.of(context).pop(),
             ),
           ],
         ),
       );
-    }
-    return ListView(
-      shrinkWrap: true,
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      children: [
-        if (_profiles.isNotEmpty) ..._buildSection('Profile', _profiles),
-        if (_knowledge.isNotEmpty) ..._buildSection('Wissen', _knowledge),
-        if (_messages.isNotEmpty) ..._buildSection('Nachrichten', _messages),
-        if (_modules.isNotEmpty) ..._buildSection('Vorhang-Module', _modules),
-      ],
-    );
-  }
 
-  List<Widget> _buildSection(String title, List<_Hit> hits) {
+  Widget _titel(String text, {Widget? rechts}) => Padding(
+        padding: const EdgeInsets.only(top: 14, bottom: 4),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                text,
+                style: const TextStyle(
+                  color: _gold,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            if (rechts != null) rechts,
+          ],
+        ),
+      );
+
+  Widget _woerter(List<String> worte) => Wrap(
+        spacing: 8,
+        children: [
+          for (final w in worte)
+            ActionChip(
+              label: Text(w),
+              labelStyle: const TextStyle(color: Colors.white, fontSize: 14),
+              backgroundColor: const Color(0xFF1C1815),
+              side: BorderSide(color: _gold.withValues(alpha: 0.3)),
+              onPressed: () => _setze(w),
+            ),
+        ],
+      );
+
+  List<Widget> _anfang() => [
+        if (_zuletzt.isNotEmpty) ...[
+          _titel(
+            'Zuletzt gesucht',
+            rechts: TextButton(
+              onPressed: _vergiss,
+              style: TextButton.styleFrom(foregroundColor: Colors.white70),
+              child: const Text('Löschen'),
+            ),
+          ),
+          _woerter(_zuletzt),
+        ],
+        _titel('Zum Stöbern'),
+        _woerter(suchVorschlaege),
+        const SizedBox(height: 12),
+        const Text(
+          'Gesucht wird in Lektionen, Büchern, Akten, Symbolen, Orten, '
+          'Videos, Beiträgen und Werkzeugen aller vier Welten.',
+          style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.4),
+        ),
+      ];
+
+  List<Widget> _treffer(SuchErgebnis e) => [
+        for (final g in e.gruppen) ..._gruppe(g),
+        if (e.ausgefallen.isNotEmpty) _ausfall(e.ausgefallen),
+        if (e.offen == 0 && e.anzahl == 0) ...[
+          Padding(
+            padding: const EdgeInsets.only(top: 18),
+            child: Text(
+              'Zu „$_frage“ haben wir nichts gefunden.',
+              style: const TextStyle(color: Colors.white, fontSize: 15),
+            ),
+          ),
+          if (_aehnlich.isNotEmpty) ...[
+            _titel('Meintest du'),
+            _woerter(_aehnlich),
+          ],
+        ],
+        if (e.offen == 0) ...[
+          _titel(e.anzahl == 0 ? 'So kommst du weiter' : 'Mehr dazu'),
+          _zeile(
+            icon: Icons.auto_stories_outlined,
+            titel: 'Frag die Bibliothek',
+            unter: 'Antwort auf eine ganze Frage, mit Fundstellen',
+            tipp: () => _zeige(WissenScreen(frage: _frage)),
+          ),
+          _zeile(
+            icon: Icons.travel_explore,
+            titel: 'Im Internet recherchieren',
+            unter: 'Öffentliche Quellen zu „$_frage“',
+            tipp: () => _zeige(KaninchenbauScreen(initialTopic: _frage)),
+          ),
+        ],
+      ];
+
+  List<Widget> _gruppe(SuchGruppe g) {
+    final alle = _offen.contains(g.quelle.id);
+    final zeigen =
+        alle ? g.treffer : g.treffer.take(g.quelle.hoechstens).toList();
+    final mehr = g.treffer.length - zeigen.length;
     return [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-        child: Text(
-          title,
-          style: TextStyle(
-            color: const Color(0xFFEBBE3A).withValues(alpha: 0.7),
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0,
+      _titel(g.quelle.name),
+      for (final t in zeigen)
+        _zeile(
+          icon: g.quelle.icon,
+          titel: t.titel,
+          unter: t.untertitel,
+          tipp: () => _oeffne(t),
+        ),
+      if (mehr > 0)
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            onPressed: () => setState(() => _offen.add(g.quelle.id)),
+            style: TextButton.styleFrom(foregroundColor: _gold),
+            child: Text('$mehr weitere anzeigen'),
           ),
         ),
-      ),
-      ...hits.map((h) => _HitTile(hit: h)),
     ];
   }
-}
 
-enum _HitCategory { profile, message, module, knowledge }
-
-class _Hit {
-  final String title;
-  final String subtitle;
-  final _HitCategory category;
-  final Map<String, dynamic> data;
-  const _Hit({
-    required this.title,
-    required this.subtitle,
-    required this.category,
-    required this.data,
-  });
-}
-
-class _HitTile extends StatelessWidget {
-  final _Hit hit;
-  const _HitTile({required this.hit});
-
-  IconData get _icon {
-    switch (hit.category) {
-      case _HitCategory.profile:
-        return Icons.person_rounded;
-      case _HitCategory.message:
-        return Icons.chat_bubble_rounded;
-      case _HitCategory.module:
-        return Icons.school_rounded;
-      case _HitCategory.knowledge:
-        return Icons.menu_book_rounded;
-    }
-  }
-
-  Color get _color {
-    switch (hit.category) {
-      case _HitCategory.profile:
-        return const Color(0xFF1970FF);
-      case _HitCategory.message:
-        return const Color(0xFF9E38FF);
-      case _HitCategory.module:
-        return const Color(0xFFEBBE3A);
-      case _HitCategory.knowledge:
-        return const Color(0xFF00E9BB);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      leading: CircleAvatar(
-        backgroundColor: _color.withValues(alpha: 0.15),
-        child: Icon(_icon, color: _color, size: 18),
-      ),
-      title: Text(
-        hit.title,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: const TextStyle(color: Colors.white, fontSize: 14),
-      ),
-      subtitle: Text(
-        hit.subtitle,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          color: Colors.white.withValues(alpha: 0.55),
-          fontSize: 14,
+  Widget _ausfall(List<SuchQuelle> weg) => Container(
+        margin: const EdgeInsets.only(top: 16),
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
+        decoration: BoxDecoration(
+          color: const Color(0xFF1C1815),
+          borderRadius: BorderRadius.circular(12),
         ),
-      ),
-      onTap: () => _handleTap(context),
-    );
-  }
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Hier konnten wir gerade nicht suchen: '
+              '${[for (final q in weg) q.name].join(', ')}. '
+              'Vielleicht fehlt die Verbindung zum Internet.',
+              style: const TextStyle(
+                  color: Colors.white, fontSize: 14, height: 1.4),
+            ),
+            TextButton.icon(
+              onPressed: _los,
+              style: TextButton.styleFrom(foregroundColor: _gold),
+              icon: const Icon(Icons.refresh_rounded, size: 18),
+              label: const Text('Noch einmal versuchen'),
+            ),
+          ],
+        ),
+      );
 
-  void _handleTap(BuildContext context) {
-    final nav = Navigator.of(context);
-    switch (hit.category) {
-      case _HitCategory.knowledge:
-        final entry = hit.data['entry'];
-        final book = hit.data['buch'];
-        if (book is Buch) {
-          nav.pop();
-          nav.push(MaterialPageRoute<void>(builder: (_) => BuchAnsicht(book)));
-        } else if (entry is KnowledgeEntry) {
-          nav.pop();
-          nav.push(MaterialPageRoute(
-            builder: (_) => entry.type == 'book'
-                ? CinematicBookReaderScreen(book: entry)
-                : KnowledgeReaderMode(entry: entry, world: entry.world),
-          ));
-        } else {
-          nav.pop();
-        }
-        break;
-      case _HitCategory.profile:
-        final username = (hit.data['username'] as String?) ?? '';
-        nav.pop();
-        if (username.isNotEmpty) {
-          UserQuickProfileSheet.show(
-            context,
-            username: username,
-            avatarUrl: hit.data['avatar_url'] as String?,
-            displayName: hit.data['display_name'] as String?,
-            accent: const Color(0xFF1970FF),
-          );
-        }
-        break;
-      case _HitCategory.message:
-      case _HitCategory.module:
-        // No deep-link target yet — just close.
-        nav.pop();
-        break;
-    }
-  }
+  Widget _zeile({
+    required IconData icon,
+    required String titel,
+    required String unter,
+    required VoidCallback tipp,
+  }) =>
+      ListTile(
+        contentPadding: EdgeInsets.zero,
+        horizontalTitleGap: 12,
+        leading: Icon(icon, color: _gold, size: 22),
+        title: Text(
+          titel,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(color: Colors.white, fontSize: 15),
+        ),
+        subtitle: unter.isEmpty
+            ? null
+            : Text(
+                unter,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: Colors.white70, fontSize: 14),
+              ),
+        onTap: tipp,
+      );
 }

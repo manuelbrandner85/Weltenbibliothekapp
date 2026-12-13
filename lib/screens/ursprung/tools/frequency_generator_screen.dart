@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:audioplayers/audioplayers.dart';
 import '../../../services/tone_wav.dart';
+import '../../../widgets/lektion/lektion_quellen.dart';
 
 /// 🎵 Frequenz-Generator — Brainwave Entrainment Tool
 ///
@@ -30,13 +31,13 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
   late final AnimationController _waveCtrl;
 
   final List<_Preset> _presets = const [
-    _Preset('Delta', 2.0, 'Tiefschlaf · Heilung', Color(0xFF3F54CB)),
-    _Preset('Theta', 6.0, 'Tiefe Meditation', Color(0xFF8A2BE2)),
-    _Preset('Schumann', 7.83, 'Erd-Resonanz', Color(0xFF00E9BB)),
+    _Preset('Delta', 2.0, 'Tiefschlaf', Color(0xFF3F54CB)),
+    _Preset('Theta', 6.0, 'Dösen, leichter Schlaf', Color(0xFF8A2BE2)),
+    _Preset('Schumann', 7.83, 'Grundton der Erdatmosphäre', Color(0xFF00E9BB)),
     _Preset('Alpha', 10.0, 'Entspannte Wachheit', Color(0xFF00D3ED)),
-    _Preset('Beta', 18.0, 'Aktives Denken', Color(0xFFFFD700)),
-    _Preset('Gamma', 40.0, 'Einsicht & Flow', Color(0xFFFF4081)),
-    _Preset('Solfeggio', 528.0, 'Ton der Liebe (Hz)', Color(0xFFFFAB40)),
+    _Preset('Beta', 18.0, 'Waches Denken', Color(0xFFFFD700)),
+    _Preset('Gamma', 40.0, 'Hohe Aufmerksamkeit', Color(0xFFFF4081)),
+    _Preset('Solfeggio', 528.0, 'Gilt als Ton der Liebe', Color(0xFFFFAB40)),
   ];
 
   @override
@@ -89,13 +90,50 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
     if (_playing) _start();
   }
 
+  /// Where the chosen tone comes from and what it can and cannot do.
+  String get _herkunft => _frequency > 100
+      ? 'Die Solfeggio-Reihe mit 528 Hz geht auf Joseph Puleo zurück, der sie '
+          'in den 1970er Jahren mit Zahlenmystik aus der Bibel ableitete. '
+          'Anhänger nennen 528 Hz den Ton der Liebe und schreiben ihm '
+          'Heilkraft zu. Nachgewiesen ist das nicht. Mittelalterliche Mönche '
+          'kannten keine Tonhöhen in Hertz, von ihnen stammen nur die Silben '
+          'Ut, Re, Mi. Wenn dir der Ton gefällt, hör ihn einfach zum '
+          'Entspannen.'
+      : 'Setz Kopfhörer auf. Links und rechts hörst du zwei fast gleiche Töne, '
+          'und dein Gehirn macht daraus ein leises Pulsieren im eingestellten '
+          'Tempo. Delta, Theta, Alpha, Beta und Gamma sind Namen für Bereiche '
+          'der Hirnströme. Der Ton kann beim Entspannen helfen, er ersetzt '
+          'aber keine Behandlung.';
+
+  List<Map<String, String>> get _quellen => _frequency > 100
+      ? const [
+          {
+            'title': 'Discovery UK: What are Solfeggio Frequencies?',
+            'url': 'https://www.discoveryuk.com/?p=23456027',
+          },
+          {
+            'title': 'Wikipedia: Solmisation, die Tonsilben des Mittelalters',
+            'url': 'https://de.wikipedia.org/wiki/Solmisation',
+          },
+        ]
+      : const [
+          {
+            'title': 'Wikipedia: Hirnströme und ihre Bereiche',
+            'url': 'https://de.wikipedia.org/wiki/Elektroenzephalografie',
+          },
+          {
+            'title': 'Wikipedia: Schumann-Resonanz (englisch)',
+            'url': 'https://en.wikipedia.org/wiki/Schumann_resonances',
+          },
+        ];
+
   String _waveName(double f) {
-    if (f < 4) return 'DELTA';
-    if (f < 8) return 'THETA';
-    if (f < 13) return 'ALPHA';
-    if (f < 30) return 'BETA';
-    if (f < 100) return 'GAMMA';
-    return 'SOLFEGGIO';
+    if (f < 4) return 'Delta';
+    if (f < 8) return 'Theta';
+    if (f < 13) return 'Alpha';
+    if (f < 30) return 'Beta';
+    if (f < 100) return 'Gamma';
+    return 'Solfeggio';
   }
 
   @override
@@ -181,7 +219,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                 ),
               ),
               const SizedBox(height: 24),
-              _sectionLabel('FREQUENZ (1 – 40 Hz)'),
+              _sectionLabel('Frequenz von 1 bis 40 Hz'),
               const SizedBox(height: 8),
               SliderTheme(
                 data: SliderTheme.of(context).copyWith(
@@ -201,7 +239,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                 ),
               ),
               const SizedBox(height: 8),
-              _sectionLabel('Presets'),
+              _sectionLabel('Vorlagen'),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
@@ -257,7 +295,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                 onPressed: _toggle,
                 icon: Icon(_playing ? Icons.stop : Icons.play_arrow),
                 label: Text(
-                  _playing ? 'STOPP' : 'TON ABSPIELEN',
+                  _playing ? 'Anhalten' : 'Ton abspielen',
                   style: const TextStyle(
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0,
@@ -274,16 +312,16 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                   ),
                 ),
               ),
-              const SizedBox(height: 8),
-              Center(
-                child: Text(
-                  'Kopfhörer empfohlen für binauralen Effekt',
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.4),
-                    fontSize: 14,
-                  ),
+              const SizedBox(height: 16),
+              Text(
+                _herkunft,
+                style: const TextStyle(
+                  color: Colors.white70,
+                  fontSize: 14,
+                  height: 1.5,
                 ),
               ),
+              LektionQuellen(_quellen, farbe: _cyan),
             ],
           ),
         ),

@@ -1,5 +1,7 @@
 // Symbol-Lexikon: one symbol and its picture. Plain const data, works offline.
 
+import '../../widgets/cinematic/wb_remote_asset.dart';
+
 /// Where a symbol is at home.
 enum SymbolKultur {
   aegypten('Ägypten'),
@@ -34,10 +36,23 @@ class Symbolbild {
     this.gross = false,
     this.foto = false,
     this.uebersicht = false,
-  });
+  }) : eigen = false;
+
+  /// Own 3D picture of a sign without a free photo, path below pages_extra.
+  const Symbolbild.eigen(this.datei, {this.zeigt = ''})
+      : klein = '${WBRemoteAsset.pagesBase}/$datei',
+        urheber = 'Eigenes 3D-Bild',
+        lizenz = '',
+        gross = false,
+        foto = true,
+        uebersicht = false,
+        eigen = true;
 
   /// File name on Commons.
   final String datei;
+
+  /// Made for this app, not from Commons.
+  final bool eigen;
 
   /// Address of the picture, 500 px wide.
   final String klein;
@@ -58,8 +73,12 @@ class Symbolbild {
 
   String get vorschau => klein.replaceFirst('/500px-', '/250px-');
   String get voll => gross ? klein.replaceFirst('/500px-', '/960px-') : klein;
-  String get seite => 'https://commons.wikimedia.org/wiki/'
-      '${Uri.encodeComponent('File:${datei.replaceAll(' ', '_')}')}';
+
+  /// Page with author and licence, empty for an own picture.
+  String get seite => eigen
+      ? ''
+      : 'https://commons.wikimedia.org/wiki/'
+          '${Uri.encodeComponent('File:${datei.replaceAll(' ', '_')}')}';
 }
 
 class Symbolzeichen {
@@ -116,7 +135,7 @@ class Symbolzeichen {
   /// The sign itself, only if every phone can draw it.
   final String zeichen;
 
-  /// Picture in the app, or `gezeichnet:…` for a drawing in code.
+  /// Picture in the app.
   final String asset;
 
   /// Title of the German Wikipedia article.

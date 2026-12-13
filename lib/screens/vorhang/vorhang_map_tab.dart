@@ -11,6 +11,7 @@ import '../../services/youtube_service.dart';
 import '../../services/wikimedia_service.dart';
 import '../../utils/map_clustering_helper.dart';
 import '../../widgets/wb_cached_image.dart';
+import '../../widgets/wb/wb_picture_credit.dart';
 import '../../widgets/youtube_player_inline.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
 import '../../widgets/wb_empty_text.dart';
@@ -550,7 +551,8 @@ class _VorhangMapTabState extends State<VorhangMapTab>
                   Icon(c.icon, color: accent.withValues(alpha: 0.5), size: 40),
             ),
           ),
-          const SizedBox(height: 12),
+          WbPictureCredit(c.imageUrl!),
+          const SizedBox(height: 4),
         ],
         Row(
           children: [
@@ -665,10 +667,17 @@ class _VorhangMapTabState extends State<VorhangMapTab>
         childAspectRatio: 1.3,
       ),
       itemCount: _wikiImages.length,
-      itemBuilder: (_, i) => WbCachedImage(
-        _wikiImages[i],
-        fit: BoxFit.cover,
-        borderRadius: BorderRadius.circular(8),
+      itemBuilder: (_, i) => Semantics(
+        button: true,
+        label: 'Urheber und Lizenz des Bildes ansehen',
+        child: GestureDetector(
+          onTap: () => openPicturePage(context, _wikiImages[i]),
+          child: WbCachedImage(
+            _wikiImages[i],
+            fit: BoxFit.cover,
+            borderRadius: BorderRadius.circular(8),
+          ),
+        ),
       ),
     );
   }

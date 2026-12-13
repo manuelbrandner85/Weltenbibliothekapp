@@ -389,7 +389,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
             SliverList.list(children: best.map(_row).toList()),
           ],
           if (start && _topics.isNotEmpty) ...[
-            SliverToBoxAdapter(child: _section('Vier Linsen')),
+            SliverToBoxAdapter(child: _section('Vier Blickwinkel')),
             SliverToBoxAdapter(child: _topicRow()),
           ],
           if (start && _videos.isNotEmpty) ...[

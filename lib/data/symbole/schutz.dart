@@ -414,5 +414,15 @@ const symboleSchutz = <Symbolzeichen>[
     such: ['armband', 'schutz', 'goethe'],
     wiki: 'Faden',
     wikidata: 'Q1391831',
+    bild: Symbolbild(
+      'Rakhi tied to a man\'s wrist Hindu Festival celebrated in Mauritius.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Rakhi_tied_to_a_man%27s_wrist_Hindu_Festival_celebrated_in_Mauritius.jpg/500px-Rakhi_tied_to_a_man%27s_wrist_Hindu_Festival_celebrated_in_Mauritius.jpg',
+      urheber: 'carrotmadman6',
+      lizenz: 'CC BY 2.0',
+      zeigt: 'Rote Bänder am Handgelenk beim indischen Fest Raksha Bandhan',
+      foto: true,
+      gross: true,
+    ),
   ),
 ];

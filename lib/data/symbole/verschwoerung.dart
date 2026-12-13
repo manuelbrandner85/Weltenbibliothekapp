@@ -123,6 +123,16 @@ const symboleVerschwoerung = <Symbolzeichen>[
     such: ['echsen', 'icke', 'elite'],
     wiki: 'Reptiloide',
     wikidata: 'Q13114416',
+    bild: Symbolbild(
+      'A crocodiles eye (7825799462).jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/A_crocodiles_eye_%287825799462%29.jpg/500px-A_crocodiles_eye_%287825799462%29.jpg',
+      urheber: 'Alias 0591 from the Netherlands',
+      lizenz: 'CC BY 2.0',
+      zeigt: 'Auge eines Krokodils',
+      foto: true,
+      gross: true,
+    ),
   ),
   Symbolzeichen(
     id: 'weisses_kaninchen',
@@ -364,6 +374,16 @@ const symboleVerschwoerung = <Symbolzeichen>[
     such: ['ufo', 'geheim', 'nevada'],
     wiki: 'Area 51',
     wikidata: 'Q177397',
+    bild: Symbolbild(
+      'Area 51 Main Gate.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Area_51_Main_Gate.jpg/500px-Area_51_Main_Gate.jpg',
+      urheber: 'David James Henry',
+      lizenz: 'CC BY-SA 4.0',
+      zeigt: 'Haupttor des Sperrgebiets in Nevada',
+      foto: true,
+      gross: true,
+    ),
   ),
   Symbolzeichen(
     id: 'flughafen_denver',

@@ -3,12 +3,15 @@
 //   oeffneWissenOrt(context, treffer.ort, titel: treffer.titel, welt: ...)
 //
 // Every kind of place of WissenOrt has a real page: lessons, books, the four
-// lenses, the timeline, the symbol decoder, articles and open web sources.
+// lenses, the timeline, symbols, articles and open web sources. The kind "app"
+// is an entry of the search register: code is its source, id the entry.
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../data/symbole/symbol_lexikon.dart';
+import '../../services/app_suche/app_suche_quellen.dart';
 import '../../services/cross_world_topics_service.dart';
 import '../../services/unified_knowledge_service.dart';
 import '../../services/wissen_service.dart';
@@ -20,6 +23,7 @@ import '../shared/knowledge_reader_mode.dart';
 import '../shared/vier_linsen_screen.dart';
 import '../ursprung/ursprung_lesson_screen.dart';
 import '../ursprung/ursprung_timeline_screen.dart';
+import '../vorhang/symbole/symbol_detail_screen.dart';
 import '../vorhang/vorhang_lesson_screen.dart';
 import '../vorhang/vorhang_symbol_decoder_screen.dart';
 
@@ -27,6 +31,21 @@ WBWorld weltAus(String? welt) => WBWorld.values.firstWhere(
       (w) => w.name == welt,
       orElse: () => WBWorld.neutral,
     );
+
+/// The symbol itself for a hit of the server, whose ids differ from ours.
+Symbolzeichen? symbolZuOrt(WissenOrt ort, String titel) {
+  final id = ort.id ?? '';
+  final direkt = symbolNachId(id) ?? symbolNachId(id.replaceAll('-', '_'));
+  if (direkt != null) return direkt;
+  final name = symbolNorm(titel);
+  for (final s in alleSymbole) {
+    if (symbolNorm(s.name) == name ||
+        s.weitere.any((w) => symbolNorm(w) == name)) {
+      return s;
+    }
+  }
+  return null;
+}
 
 void _hinweis(BuildContext context, String text) =>
     ScaffoldMessenger.maybeOf(context)
@@ -65,9 +84,16 @@ Future<void> oeffneWissenOrt(
         if (t.isEmpty) break;
         return go(VierLinsenScreen(topic: t.first));
       case 'zeitleiste':
-        return go(const UrsprungTimelineScreen());
+        return go(UrsprungTimelineScreen(slug: ort.id));
       case 'symbol':
-        return go(const VorhangSymbolDecoderScreen());
+        final symbol = symbolZuOrt(ort, titel);
+        return go(symbol == null
+            ? const VorhangSymbolDecoderScreen()
+            : SymbolDetailScreen(symbol: symbol));
+      case 'app':
+        if (await appSuche.oeffne(context, ort.code ?? '', ort.id ?? '')) {
+          return;
+        }
       case 'artikel':
         if (ort.id == null) break;
         return go(WissenArtikelScreen(id: ort.id!, titel: titel, welt: welt));

@@ -541,6 +541,15 @@ jobs:
           run_sql "v156 Botschaften: Stimmen" \
             supabase/migrations/20261213_v156_botschaften_stimmen.sql
 
+          run_sql "v157 Lektionen: Vorhang Teil 1" \
+            supabase/migrations/20261213_v157_lektionen_vorhang_1.sql
+
+          run_sql "v158 Lektionen: Vorhang Teil 2" \
+            supabase/migrations/20261213_v158_lektionen_vorhang_2.sql
+
+          run_sql "v159 Lektionen: Ursprung" \
+            supabase/migrations/20261213_v159_lektionen_ursprung.sql
+
           run_sql "v160 Gedaechtnis der Bibliothek: Rechte" \
             supabase/migrations/20261213_v160_wissen_rechte.sql
 

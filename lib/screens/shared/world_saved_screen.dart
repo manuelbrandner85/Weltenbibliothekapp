@@ -10,6 +10,7 @@ import '../../models/knowledge_extended_models.dart';
 import '../../services/buecher_service.dart';
 import '../../services/community_service.dart';
 import '../../services/favorites_service.dart';
+import '../../services/merkliste.dart';
 import '../../services/unified_knowledge_service.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
@@ -24,7 +25,6 @@ import 'knowledge_reader_mode.dart';
 class WorldSavedScreen extends StatelessWidget {
   const WorldSavedScreen({super.key, required this.world});
 
-  /// Materie or Energie.
   final WBWorld world;
 
   @override
@@ -54,8 +54,9 @@ class WorldSavedScreen extends StatelessWidget {
             load: _posts,
           ),
           _SavedList(
-            empty: 'Tippe im Bereich Wissen bei einem Eintrag auf das Herz. '
-                'Dann steht er hier.',
+            empty: 'Tippe bei einem Wissenseintrag auf das Herz oder bei '
+                'einer Lehre, einer Akte oder einem Symbol auf „Merken“. Dann '
+                'steht der Eintrag hier.',
             load: _knowledge,
           ),
         ],
@@ -96,8 +97,7 @@ class WorldSavedScreen extends StatelessWidget {
     final ids = prefs.getStringList(key) ?? const [];
     if (ids.isEmpty) return const [];
     final posts = await CommunityService().fetchPosts(
-      worldType:
-          world == WBWorld.materie ? WorldType.materie : WorldType.energie,
+      worldType: WorldType.values.byName(world.name),
     );
     return [
       for (final p in posts)
@@ -124,7 +124,15 @@ class WorldSavedScreen extends StatelessWidget {
     final service = UnifiedKnowledgeService();
     final list = await service.getFavorites(world: world.name);
     final books = await BuecherService.instance.gemerkt(welt: world.name);
+    final gemerkt = await Merkliste.inWelt(world.name);
     return [
+      for (final (quelle, t) in gemerkt)
+        _Saved(
+          title: t.titel,
+          sub: t.untertitel,
+          open: (context) async => t.oeffnen(context),
+          remove: () => Merkliste.entferne(quelle, t),
+        ),
       for (final b in books)
         _Saved(
           title: b.titel,

@@ -43,6 +43,7 @@ const _ursprung = [
   _Branch('patterning_manifestation', 'Muster und Manifestation',
       Icons.auto_awesome_outlined),
   _Branch('remote_viewing', 'Fernwahrnehmung', Icons.visibility_outlined),
+  _Branch('kosmologie_und_astrophysik', 'Das Weltall', Icons.public),
 ];
 
 typedef WorldModule = Map<String, dynamic>;

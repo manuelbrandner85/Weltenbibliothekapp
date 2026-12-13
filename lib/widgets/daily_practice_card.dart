@@ -1,6 +1,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/ursprung_uebungen.dart';
 import 'wb/wb_box_decoration.dart';
 import 'wb/wb_panel.dart';
 
@@ -32,23 +33,7 @@ class DailyPracticeCard extends StatefulWidget {
     'Erkenne einen eigenen Schatten-Anteil, der heute getriggert wurde.',
   ];
 
-  /// Ursprung-Set: Mikro-Übungen aus Bewusstsein, Atem & Wahrnehmung.
-  static const List<String> ursprungPractices = [
-    'Nimm dir 3 Minuten für bewusste Resonanz-Atmung: 6 Sekunden ein, '
-        '6 Sekunden aus.',
-    'Schließe die Augen und spüre bewusst deine Energie: wo ist sie '
-        'heute am stärksten?',
-    'Stelle dir ein Ziel so lebendig vor, als wäre es bereits Realität '
-        '(Patterning).',
-    'Beobachte heute einen Moment völlig ohne Gedanken: nur Wahrnehmung.',
-    'Übe Remote-Wahrnehmung: Beschreibe einen Ort, an dem du nicht bist, '
-        'in Eindrücken statt Worten.',
-    'Halte kurz inne und frage dich: Bin ich gerade Beobachter oder '
-        'Reagierender?',
-    'Spüre beim Ausatmen, wie Anspannung den Körper verlässt (Click-Out).',
-    'Richte deine Aufmerksamkeit für eine Minute auf die Stille hinter '
-        'allen Geräuschen.',
-  ];
+  static const List<String> ursprungPractices = ursprungUebungen;
 
   @override
   State<DailyPracticeCard> createState() => _DailyPracticeCardState();

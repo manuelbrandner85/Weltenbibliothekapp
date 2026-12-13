@@ -4,11 +4,14 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import '../../models/knowledge_extended_models.dart';
 import '../../services/annotation_service.dart'; // 🖍️ L3 Highlight + Notiz
-import '../../widgets/chat/chat_markdown_text.dart';
+import '../../data/wissen/artikel_beilage.dart';
 import '../../services/storage_service.dart';
 import '../../services/unified_knowledge_service.dart';
 import '../../services/wissen_service.dart' show WissenOrt;
+import '../../widgets/wissen/artikel_text.dart';
 import '../../widgets/wissen/lese_begleiter.dart';
+import '../wissen/artikel_verweise.dart';
+import 'akten/akten_screen.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// ============================================
@@ -329,6 +332,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
       orElse: () => WBWorld.energie,
     );
     final primaryColor = context.wb.palette(world).primary;
+    final beilage = beilageFuer(widget.entry.id);
 
     return WBScaffold(
       backgroundColor: isDark ? wbPageTone(world) : Colors.white,
@@ -405,6 +409,14 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                   ),
                 ),
 
+                if (beilage.bilder.isNotEmpty)
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                    sliver: SliverToBoxAdapter(
+                      child: AktenBildKarte(world, beilage.bilder.first),
+                    ),
+                  ),
+
                 // Main Content
                 SliverPadding(
                   padding:
@@ -412,7 +424,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                   sliver: SliverToBoxAdapter(
                     child: SelectableText.rich(
                       TextSpan(
-                        children: ChatMarkdownText.buildSpans(
+                        children: artikelSpans(
                           widget.entry.fullContent,
                           TextStyle(
                             fontSize: _fontSize,
@@ -470,6 +482,13 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                         );
                       },
                     ),
+                  ),
+                ),
+
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  sliver: SliverToBoxAdapter(
+                    child: ArtikelAnhang(beilage: beilage, world: world),
                   ),
                 ),
 

@@ -41,7 +41,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     OnboardingPage(
       title: 'Materie — Fakten\n& Recherche',
       description:
-          '50 Materie-Themen: Geopolitik, Verschwörungen,\nOSINT-Tools und investigative Recherche',
+          'Politik, Macht und offene Fragen,\ndazu Werkzeuge zum Nachforschen',
       icon: Icons.search,
       gradient: const [Color(0xFF080706), Color(0xFF0A2452)],
       world: WBWorld.materie,

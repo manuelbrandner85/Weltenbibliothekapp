@@ -535,7 +535,7 @@ const List<Lehre> lehrenMaterie = [
     author: "Alexander von Humboldt",
     year: "1845",
     textAsset: "assets/bibliothek/humboldt_kosmos.json",
-    source: "Deutsches Original, gemeinfrei",
+    source: "Kosmos, erster Band von 1845, gemeinfrei",
     intro:
         "Alexander von Humboldt war Naturforscher, Reisender und einer der bekanntesten Gelehrten seiner Zeit. Im Kosmos, dessen erster Band 1845 erschien, wollte er die ganze Natur als zusammenhängendes Ganzes beschreiben. Er hatte auf seinen Reisen unermüdlich beobachtet, gemessen und verglichen. Diese Lehre zeigt, wie er gearbeitet hat. Seine Methode hilft, die Welt und die eigenen Aufgaben klarer zu sehen.",
     lessons: [

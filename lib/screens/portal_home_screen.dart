@@ -35,6 +35,8 @@ import '../data/achievement_data.dart';
 import '../services/achievement_service.dart';
 import 'easter_egg/easter_egg_sheet.dart';
 
+import '../services/storage_service.dart';
+import '../widgets/global_search_sheet.dart';
 import '../widgets/portal/today_for_you_panel.dart';
 import '../widgets/wb/wb_emoji_icon.dart';
 
@@ -60,6 +62,9 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
 
   // Tutorial overlay (v5.37 - Improvement 5.5)
   bool _showTutorial = false;
+
+  /// Name in the greeting, empty without a profile.
+  String _name = '';
 
   // Gyroscope 3D Parallax (deaktiviert - sensors_plus Kompatibilität)
   // Kann reaktiviert werden, wenn gyroscopeEventStream() verfügbar ist
@@ -115,6 +120,8 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
       vsync: this,
     )..forward();
 
+    _loadName();
+
     // ✅ DELAYED INITIALIZATION für smooth display
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initializePortal();
@@ -123,6 +130,22 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
       MentorTour.maybeShow(context);
       WorldTransitionVideo.prefetch('portal');
     });
+  }
+
+  Future<void> _loadName() async {
+    try {
+      final energie = await StorageService().loadEnergieProfile();
+      final materie = StorageService().getMaterieProfile();
+      final name = [
+        energie?.firstName,
+        materie?.name,
+        materie?.username,
+        energie?.username,
+      ].firstWhere((n) => n != null && n.trim().isNotEmpty, orElse: () => '');
+      if (mounted) setState(() => _name = name!.trim());
+    } catch (_) {
+      // The greeting works without a name.
+    }
   }
 
   /// ✅ LAZY PORTAL INITIALIZATION - nicht blockierend
@@ -337,7 +360,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
               _showEasterEgg();
             },
             child: const Text(
-              '← Easter Egg Menü',
+              'Zurück zum versteckten Menü',
               style: TextStyle(color: Color(0xFFFFD700)),
             ),
           ),
@@ -466,7 +489,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
               ),
               const SizedBox(height: 8),
               const Text(
-                'Vier Welten · Deep Research',
+                'Vier Welten zum Lesen, Lernen und Nachforschen',
                 style: TextStyle(color: Colors.white54, fontSize: 14),
               ),
               const SizedBox(height: 20),
@@ -480,25 +503,29 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
               const SizedBox(height: 12),
               _buildWorldDescription(
                 'Materie',
-                'Die physische Realität. Forschung, Fakten, Geopolitik und Wissen.',
+                'Die sichtbare Welt. Wer hat Macht, was sagen die Unterlagen und '
+                    'was passiert gerade?',
                 const Color(0xFF2196F3),
               ),
               const SizedBox(height: 12),
               _buildWorldDescription(
                 'Energie',
-                'Die spirituelle Dimension. Spirit, Bewusstsein, Archetypen und Symbolik.',
+                'Der Blick nach innen. Meditation, Mantras, Steine, Sterne und '
+                    'deine Zahlen.',
                 const Color(0xFFAD22C5),
               ),
               const SizedBox(height: 12),
               _buildWorldDescription(
                 'Vorhang',
-                'Die verborgene Dimension. Symbolik, Macht, Medienmanipulation und Psychologie.',
+                'Was hinter den Dingen steckt. Symbole, versteckte Botschaften, '
+                    'Manipulation und Übernatürliches.',
                 const Color(0xFFEBBE3A),
               ),
               const SizedBox(height: 12),
               _buildWorldDescription(
                 'Ursprung',
-                'Das grosse Geheimnis. Bewusstsein, CIA-Dokumente, Zeitleisten und Kosmologie.',
+                'Woher alles kommt. Alte Texte, Völker, die Natur, der Himmel und '
+                    'das Bewusstsein.',
                 const Color(0xFF00E9BB),
               ),
               const SizedBox(height: 20),
@@ -526,7 +553,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
               _showEasterEgg();
             },
             child: const Text(
-              '← Easter Egg Menü',
+              'Zurück zum versteckten Menü',
               style: TextStyle(color: Color(0xFFFFD700)),
             ),
           ),
@@ -739,7 +766,9 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                           ),
                                           const SizedBox(height: 4),
                                           Text(
-                                            'Willkommen, Reisender',
+                                            _name.isEmpty
+                                                ? 'Willkommen'
+                                                : 'Willkommen, $_name',
                                             style: TextStyle(
                                               fontSize: 14,
                                               color: Colors.white.withValues(
@@ -899,20 +928,12 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                 const ProfileQuestBanner(),
                                 // ⚔️ K2: Tages-Challenges (versteckt sich wenn keine
                                 // Challenges für heute angelegt).
-                                const DailyChallengesBanner(),
+                                DailyChallengesBanner(
+                                  onWorldTap: _openWorld,
+                                ),
 
                                 // CINEMA-MODE v6: Heute entdecken — daily feature card.
-                                TodayForYouPanel(
-                                  onOpenWorld: (i) =>
-                                      _navigateWithCinematicTransition(
-                                    const [
-                                      MaterieWorldWrapper(),
-                                      EnergieWorldWrapper(),
-                                      VorhangWorldWrapper(),
-                                      UrsprungWorldWrapper(),
-                                    ][i],
-                                  ),
-                                ),
+                                const TodayForYouPanel(),
                                 const SizedBox(height: 12),
 
                                 // ── World cards (2×2 Quad-Portal Grid) ──
@@ -940,7 +961,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                   cardKey: _materieButtonKey,
                                                   index: 0,
                                                   eyebrow: 'Welt I',
-                                                  title: 'MATERIE',
+                                                  title: 'Materie',
                                                   subtitle: 'Wissen · Fakten',
                                                   primaryColor: const Color(
                                                     0xFF1970FF,
@@ -1016,7 +1037,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                   index: 3,
                                                   eyebrow: 'Welt IV',
                                                   title: 'Ursprung',
-                                                  subtitle: 'Bewusstsein · CIA',
+                                                  subtitle: 'Herkunft · Natur',
                                                   primaryColor: const Color(
                                                     0xFF00E9BB,
                                                   ),
@@ -1069,6 +1090,14 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
     );
   }
 
+  void _openWorld(String world) =>
+      _navigateWithCinematicTransition(switch (world) {
+        'energie' => const EnergieWorldWrapper(),
+        'vorhang' => const VorhangWorldWrapper(),
+        'ursprung' => const UrsprungWorldWrapper(),
+        _ => const MaterieWorldWrapper(),
+      });
+
   // ── Schnellzugriff-Bar: 5 Icon-Buttons fuer haeufig genutzte Features ──
   // Compact quick-access row, placed near the top of the home area (icons only)
   // so the lower part of the screen stays free for the ambient loop.
@@ -1078,8 +1107,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
         icon: Icons.search_rounded,
         label: 'Suche',
         color: const Color(0xFF6395FF),
-        onTap: () =>
-            _navigateWithCinematicTransition(const MaterieWorldWrapper()),
+        onTap: () => GlobalSearchSheet.open(context),
       ),
       _QuickAccessItem(
         icon: Icons.emoji_events_rounded,
@@ -1095,9 +1123,9 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
       ),
       _QuickAccessItem(
         icon: Icons.notifications_none_rounded,
-        label: 'Benachrichtigungen',
+        label: 'Nachrichten',
         color: const Color(0xFF24FFCB),
-        onTap: () => Navigator.pushNamed(context, '/notifications'),
+        onTap: () => Navigator.pushNamed(context, '/notification_center'),
       ),
       _QuickAccessItem(
         icon: Icons.person_outline_rounded,
@@ -1562,7 +1590,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                   _showEasterEgg();
                 },
                 child: const Text(
-                  '← Easter Egg Menü',
+                  'Zurück zum versteckten Menü',
                   style: TextStyle(color: Color(0xFFFFD700)),
                 ),
               ),
@@ -1740,7 +1768,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
               _showEasterEgg();
             },
             child: const Text(
-              '← Easter Egg Menü',
+              'Zurück zum versteckten Menü',
               style: TextStyle(color: Color(0xFFFFD700)),
             ),
           ),
@@ -1897,7 +1925,7 @@ ${_goldenPortalUnlocked ? '• 👑 Goldenes Portal FREIGESCHALTET!' : ''}
               _showEasterEgg();
             },
             child: const Text(
-              '← Easter Egg Menü',
+              'Zurück zum versteckten Menü',
               style: TextStyle(color: Color(0xFFFFD700)),
             ),
           ),

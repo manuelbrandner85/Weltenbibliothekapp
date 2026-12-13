@@ -762,12 +762,13 @@ const symboleAlltag = <Symbolzeichen>[
     wiki: 'Et-Zeichen',
     wikidata: 'Q11213',
     bild: Symbolbild(
-      'Italic ampersands.png',
+      'Esperluette en bois.JPG',
       klein:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Italic_ampersands.png/500px-Italic_ampersands.png',
-      urheber: 'Blythwood',
-      lizenz: 'CC BY-SA 4.0',
-      gross: true,
+          'https://upload.wikimedia.org/wikipedia/commons/f/f9/Esperluette_en_bois.JPG',
+      urheber: 'Gilbert Bochenek',
+      lizenz: 'CC BY-SA 3.0',
+      zeigt: 'Drucktype aus Holz, 21 Zentimeter hoch',
+      foto: true,
     ),
   ),
   Symbolzeichen(

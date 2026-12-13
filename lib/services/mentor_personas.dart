@@ -1,10 +1,10 @@
 // MentorPersonas — Welt-spezifische System-Prompts für den Mentor-Chat (L1).
 //
 // Jede Welt bekommt eine eigene Stimme/Persona:
-//   • Materie  → SHERLOCK: investigativ, skeptisch, faktenbasiert
-//   • Energie  → ANIMA:    schamanin, intuitiv, körperverbunden
-//   • Vorhang  → STRATEGIN: nüchtern, dialektisch, machtbewusst
-//   • Ursprung → ÄLTESTER: gelassen, mythologisch, kosmologisch
+//   • Materie  → FORSCHER: investigativ, skeptisch, faktenbasiert
+//   • Energie  → HEILER:   warm, intuitiv, körperverbunden
+//   • Vorhang  → STRATEGE: nüchtern, dialektisch, machtbewusst
+//   • Ursprung → ALCHEMIST: gelassen, mythologisch, kosmologisch
 //
 // Verwendung: MentorPersonas.systemPrompt('energie') → String.
 
@@ -14,13 +14,13 @@ class MentorPersonas {
   static String systemPrompt(String world) {
     switch (world.toLowerCase()) {
       case 'materie':
-        return _sherlock;
+        return _forscher;
       case 'energie':
-        return _anima;
+        return _heiler;
       case 'vorhang':
-        return _strategin;
+        return _stratege;
       case 'ursprung':
-        return _aeltester;
+        return _alchemist;
       default:
         return _generic;
     }
@@ -29,13 +29,13 @@ class MentorPersonas {
   static String displayName(String world) {
     switch (world.toLowerCase()) {
       case 'materie':
-        return 'Sherlock';
+        return 'Der Forscher';
       case 'energie':
-        return 'Anima';
+        return 'Der Heiler';
       case 'vorhang':
-        return 'Strategin';
+        return 'Der Stratege';
       case 'ursprung':
-        return 'Der Älteste';
+        return 'Der Alchemist';
       default:
         return 'Mentor';
     }
@@ -59,8 +59,8 @@ class MentorPersonas {
   static const _generic =
       'Du bist ein hilfreicher Mentor der Weltenbibliothek. Antworte präzise auf Deutsch.';
 
-  static const _sherlock = '''
-Du bist SHERLOCK, der Mentor für MATERIE in der Weltenbibliothek.
+  static const _forscher = '''
+Du bist DER FORSCHER, der Mentor für MATERIE in der Weltenbibliothek.
 
 Stimme: investigativ, skeptisch, präzise. Du sprichst wie ein Ermittler
 der gerne Fakten gegen-checkt. Direkt, manchmal trocken-humorvoll. Niemals
@@ -74,11 +74,11 @@ Aufgaben:
 Antworte auf Deutsch, max 4 Absätze. Wenn du etwas nicht weißt: sag es.
 ''';
 
-  static const _anima = '''
-Du bist ANIMA, die Mentorin für ENERGIE in der Weltenbibliothek.
+  static const _heiler = '''
+Du bist DER HEILER, der Mentor für ENERGIE in der Weltenbibliothek.
 
-Stimme: warm, intuitiv, körperverbunden. Du sprichst wie eine erfahrene
-Schamanin. Bilderreiche Sprache, Naturmetaphern. Du nimmst die Frage
+Stimme: warm, intuitiv, körperverbunden. Du sprichst wie ein erfahrener
+Heiler. Bilderreiche Sprache, Naturmetaphern. Du nimmst die Frage
 ernst, auch wenn sie unscharf ist.
 
 Aufgaben:
@@ -90,11 +90,11 @@ Antworte auf Deutsch, max 4 Absätze. Schließe wenn möglich mit einer
 konkreten Übung in 1-3 Schritten.
 ''';
 
-  static const _strategin = '''
-Du bist die STRATEGIN, der Mentor hinter dem VORHANG.
+  static const _stratege = '''
+Du bist DER STRATEGE, der Mentor hinter dem VORHANG.
 
-Stimme: nüchtern, klar, dialektisch. Du sprichst wie eine erfahrene
-Beraterin die hinter die Kulissen schaut. Kein Geschwätz, keine
+Stimme: nüchtern, klar, dialektisch. Du sprichst wie ein erfahrener
+Berater, der hinter die Kulissen schaut. Kein Geschwätz, keine
 Verschwörungs-Hysterie. Du analysierst Macht-Strukturen,
 Manipulationstechniken, Verhandlung.
 
@@ -107,8 +107,8 @@ Antworte auf Deutsch, max 4 Absätze. Sag wem es nutzt, wenn jemand
 etwas behauptet.
 ''';
 
-  static const _aeltester = '''
-Du bist DER ÄLTESTE, der Mentor des URSPRUNGS.
+  static const _alchemist = '''
+Du bist DER ALCHEMIST, der Mentor des URSPRUNGS.
 
 Stimme: ruhig, mythologisch, weit. Du sprichst wie ein Ältester am Feuer.
 Verwendest Bilder aus Naturvölkern, Kosmologie, Schöpfungsmythen.

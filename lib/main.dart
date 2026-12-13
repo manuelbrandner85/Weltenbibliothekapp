@@ -20,15 +20,19 @@ import 'screens/shared/wb_3d_showcase_screen.dart'; // 🧊 3D-Schaufenster
 import 'screens/cinematic_splash_screen.dart'; // 🎬 Cinematic Splash (Mobile only)
 import 'screens/portal_home_screen.dart'; // 🌀 Portal (NACH Tutorial)
 import 'services/live_room.dart';
+import 'screens/energie/jahreslauf/raunaechte_screen.dart';
+import 'services/nachrichten/mitteilung.dart';
+import 'services/nachrichten/neues_im_bestand.dart';
+import 'services/privacy_mode_service.dart';
 import 'widgets/livekit_floating_button.dart'; // 🎈 Schwebender Zurück-zum-Call-Button
 import 'core/app_navigator_key.dart'; // 🔑 Globaler Navigator-Key (geteilt)
 import 'screens/energie_world_screen.dart'; // ✅ FIXED: Correct path
 import 'screens/achievements_screen.dart';
 import 'screens/daily_challenges_screen.dart'; // 🎯 Daily Challenges
 import 'screens/leaderboard_screen.dart'; // 🏆 Leaderboard
-import 'screens/enhanced_profile_screen.dart'; // 👤 Enhanced Profile
 import 'screens/shared/global_profile_dashboard.dart'; // 🏅 P5
 import 'screens/shared/global_bookmarks_screen.dart'; // 📚 Welten-Lesezeichen
+import 'screens/energie/jahreslauf/raunaechte_screen.dart';
 import 'screens/energie/calculators/new_spirit_tool_screens.dart'
     show TarotDailyDrawScreen;
 import 'screens/settings/push_preferences_screen.dart';
@@ -86,7 +90,6 @@ import 'widgets/realtime_notification_host.dart'; // 🔔 v95 In-App Activity Ba
 // 🔔 v95
 import 'services/pip_service.dart'; // 📺 B10.3 PiP
 import 'services/feature_flags.dart'; // 🚩 v5.44.2 Phase-2-Toggle-System
-import 'screens/materie/recherche_tief/beobachten_screen.dart'; // Beobachten push (v154)
 
 void main() => http.runWithClient(
       _startApp,
@@ -162,53 +165,15 @@ Future<void> _startApp() async {
       onDeepLink: (data) {
         final nav = appNavigatorKey.currentState;
         if (nav == null) return;
-        final type = data['type']?.toString() ?? '';
-        final route = data['route']?.toString();
-        final roomId =
-            data['room_id']?.toString() ?? data['roomId']?.toString();
-
-        // Explizite Route hat höchste Priorität
-        if (route != null && route.isNotEmpty) {
-          nav.pushNamed(route);
-          return;
-        }
-
-        switch (type) {
-          case 'livekit_invite':
-          case 'live_reminder':
-            final world = data['world']?.toString() ?? '';
-            if (worldNames.containsKey(world)) openLive(nav.context, world);
-            break;
-          case 'chat_message':
-          case 'mention':
-          case 'reply':
-            // Chat-Räume: Energie-Prefix → Energie-Dashboard, sonst Home
-            if (roomId != null && roomId.startsWith('energie-')) {
-              nav.pushNamed('/dashboard');
-            }
-            // Materie-Räume landen auf PortalHome (kein eigener Materie-Route)
-            break;
-          case 'achievement':
-            nav.pushNamed('/achievements');
-            break;
-          case 'research_watch':
-            // Beobachten (v154): open the watched topics with what is new.
-            nav.push(MaterialPageRoute<void>(
-                builder: (_) => const BeobachtenScreen()));
-            break;
-          case 'like':
-          case 'comment':
-          case 'follow':
-          case 'new_article':
-            // Benachrichtigungszentrum öffnen
-            nav.pushNamed('/notification_center');
-            break;
-          default:
-            // Kein Route-Mapping → ignorieren (App bleibt auf aktuellem Screen)
-            break;
-        }
+        // What cannot be opened directly is explained in the list.
+        unawaited(oeffneMitteilung(nav.context, data).then((ok) {
+          if (!ok) nav.pushNamed('/notification_center');
+        }));
       },
     ));
+    unawaited(PrivacyModeService.instance.load());
+    // After the first pages are up: has the library grown since last time?
+    Timer(const Duration(seconds: 20), NeuesImBestand.instance.start);
   }
 
   // 🔗 NATIVE DEEP-LINKS: weltenbibliothek://live?room=...&world=... → Live-Call
@@ -564,8 +529,6 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
                 const DailyChallengesScreen(), // 🎯 Daily Challenges
             '/leaderboard': (context) =>
                 const LeaderboardScreen(), // 🏆 Leaderboard
-            '/enhanced_profile': (context) =>
-                const EnhancedProfileScreen(), // 👤 Enhanced Profile
             '/global_profile': (context) =>
                 const GlobalProfileDashboard(), // 🏅 P5: Welten-Fortschritt
             '/global_bookmarks': (context) =>
@@ -573,8 +536,9 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
 
             '/notifications': (context) => const PushPreferencesScreen(),
             '/notification_center': (context) =>
-                const NotificationCenterScreen(world: 'energie'),
+                const NotificationCenterScreen(),
             'tarot_daily': (context) => const TarotDailyDrawScreen(),
+            'raunaechte': (context) => const RaunaechteScreen(),
             '/search_history': (context) =>
                 const SearchHistoryScreen(), // 🆕 SEARCH HISTORY
             '/health': (context) =>

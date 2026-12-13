@@ -4,6 +4,7 @@
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../services/app_suche/app_suche_quellen.dart';
 import '../../services/unified_knowledge_service.dart';
 import '../../services/wissen_service.dart';
 import '../../widgets/beleg_staerke.dart';
@@ -12,10 +13,19 @@ import '../../widgets/wissen/lese_begleiter.dart';
 import 'lernkarten_screen.dart';
 import 'wissen_ort.dart';
 
-/// Hits of the local knowledge base (texts that live inside the app).
+/// Hits inside the app: articles, and everything in the search register
+/// (teachings, places, books, Akten, messages, symbols and more).
 Future<List<WissenTreffer>> lokaleTreffer(String q, {int anzahl = 5}) async {
   final entries = await UnifiedKnowledgeService().search(q);
+  final register = await appSuche.zuFrage(q);
   return [
+    for (final f in register)
+      WissenTreffer(
+        titel: f.$2.titel,
+        welt: f.$2.welt,
+        ort: WissenOrt(art: 'app', code: f.$1.id, id: f.$2.id),
+        auszug: f.$2.untertitel,
+      ),
     for (final e in entries.take(anzahl))
       WissenTreffer(
         titel: e.title,

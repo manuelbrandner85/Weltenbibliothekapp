@@ -105,13 +105,9 @@ const symboleGeometrie = <Symbolzeichen>[
     such: ['würfel', 'engel', 'kreise'],
     wiki: 'Metatron',
     wikidata: 'Q6823289',
-    bild: Symbolbild(
-      'Metatrons cube.svg',
-      klein:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Metatrons_cube.svg/500px-Metatrons_cube.svg.png',
-      urheber: 'Deathlime (at en:)',
-      lizenz: 'Public domain',
-      gross: true,
+    bild: Symbolbild.eigen(
+      'echt/metatrons_wuerfel.webp',
+      zeigt: 'Metatrons Würfel aus Messing auf Schiefer',
     ),
   ),
   Symbolzeichen(

@@ -4,6 +4,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_oracle_clip.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_result_scene.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_rune_rods.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -766,13 +767,12 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
             child: WBResultScene(
               surface: 'leather',
               padding: EdgeInsets.zero,
-              child: CustomPaint(
-                size: const Size(220, 220),
-                painter: _BindRunePainter(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: WBBindRune(
                   glyphs:
                       _bindSelection.map((i) => _drawn[i].rune.glyph).toList(),
-                  gold: const Color(0xFFFFB74D),
-                  accent: const Color(0xFF4CE8FC),
+                  height: 220,
                 ),
               ),
             ),
@@ -1237,69 +1237,4 @@ class _RuneHistory {
         glyphs: ((j['glyphs'] as List?) ?? const []).cast<String>(),
         createdAt: j['createdAt'] as String? ?? '',
       );
-}
-
-// ── PAINTER: Bind-Rune ──────────────────────────────────────────────────────
-class _BindRunePainter extends CustomPainter {
-  final List<String> glyphs;
-  final Color gold;
-  final Color accent;
-  _BindRunePainter(
-      {required this.glyphs, required this.gold, required this.accent});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    // Hintergrund-Kreis (heiliger Raum)
-    final circlePaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1
-      ..color = accent.withValues(alpha: 0.3);
-    canvas.drawCircle(center, size.width * 0.45, circlePaint);
-    canvas.drawCircle(center, size.width * 0.35,
-        circlePaint..color = accent.withValues(alpha: 0.2));
-
-    // Vertikale Achse als Trägerlinie
-    final axisPaint = Paint()
-      ..color = gold.withValues(alpha: 0.4)
-      ..strokeWidth = 1.5;
-    canvas.drawLine(Offset(center.dx, center.dy - 80),
-        Offset(center.dx, center.dy + 80), axisPaint);
-
-    // Alle Glyphen übereinander mit leichter Rotation
-    for (int i = 0; i < glyphs.length; i++) {
-      final angle = (i - glyphs.length / 2.0 + 0.5) * 0.3;
-      canvas.save();
-      canvas.translate(center.dx, center.dy);
-      canvas.rotate(angle);
-      final tp = TextPainter(
-        text: TextSpan(
-            text: glyphs[i],
-            style: TextStyle(
-                fontFamily: kWBSymbolFamily,
-                color: gold,
-                fontSize: 100,
-                fontWeight: FontWeight.bold,
-                shadows: const [
-                  Shadow(
-                      color: Color(0xE6000000),
-                      offset: Offset(1.5, 2.5),
-                      blurRadius: 3),
-                ])),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      tp.paint(canvas, Offset(-tp.width / 2, -tp.height / 2));
-      canvas.restore();
-    }
-
-    // Verbindungs-Knoten (3 kleine Kreise)
-    final knot = Paint()..color = gold;
-    canvas.drawCircle(Offset(center.dx, center.dy - 65), 3, knot);
-    canvas.drawCircle(Offset(center.dx, center.dy), 4, knot);
-    canvas.drawCircle(Offset(center.dx, center.dy + 65), 3, knot);
-  }
-
-  @override
-  bool shouldRepaint(_BindRunePainter old) =>
-      old.glyphs.length != glyphs.length;
 }

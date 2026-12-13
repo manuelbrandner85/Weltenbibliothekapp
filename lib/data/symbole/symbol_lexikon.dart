@@ -64,7 +64,7 @@ const symbolGruppen = <SymbolGruppe>[
     'Freimaurerei',
     symboleFreimaurer,
     icon: Icons.architecture,
-    asset: 'gezeichnet:zirkel_winkel',
+    asset: 'assets/images/icons3d/square_compasses.webp',
   ),
   SymbolGruppe(
     'alchemie',

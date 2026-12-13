@@ -311,13 +311,9 @@ const symboleKelten = <Symbolzeichen>[
     such: ['druide', 'wales', 'inspiration'],
     wiki: 'Awen',
     wikidata: 'Q2737164',
-    bild: Symbolbild(
-      'USVA headstone emb-65 (Druid - Awen).svg',
-      klein:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/USVA_headstone_emb-65_%28Druid_-_Awen%29.svg/500px-USVA_headstone_emb-65_%28Druid_-_Awen%29.svg.png',
-      urheber: 'US Department of Veteran\'s Affairs',
-      lizenz: 'Public domain',
-      gross: true,
+    bild: Symbolbild.eigen(
+      'echt/awen.webp',
+      zeigt: 'Awen-Zeichen in Schiefer',
     ),
   ),
 ];

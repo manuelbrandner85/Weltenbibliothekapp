@@ -214,9 +214,9 @@ class RealSourceEnhancer {
       images.addAll([
         {
           'url':
-              'https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Wikileaks_logo.svg/800px-Wikileaks_logo.svg.png',
+              'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Wikileaks_logo.svg/960px-Wikileaks_logo.svg.png',
           'thumbnail':
-              'https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Wikileaks_logo.svg/300px-Wikileaks_logo.svg.png',
+              'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Wikileaks_logo.svg/330px-Wikileaks_logo.svg.png',
           'title': 'WikiLeaks Logo',
           'source': 'Wikimedia',
           'type': 'image',
@@ -229,9 +229,9 @@ class RealSourceEnhancer {
       images.addAll([
         {
           'url':
-              'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Seal_of_the_Central_Intelligence_Agency.svg/800px-Seal_of_the_Central_Intelligence_Agency.svg.png',
+              'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Seal_of_the_Central_Intelligence_Agency.svg/960px-Seal_of_the_Central_Intelligence_Agency.svg.png',
           'thumbnail':
-              'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Seal_of_the_Central_Intelligence_Agency.svg/300px-Seal_of_the_Central_Intelligence_Agency.svg.png',
+              'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Seal_of_the_Central_Intelligence_Agency.svg/330px-Seal_of_the_Central_Intelligence_Agency.svg.png',
           'title': 'CIA Seal',
           'source': 'Wikimedia',
           'type': 'image',

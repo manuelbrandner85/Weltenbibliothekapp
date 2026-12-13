@@ -389,7 +389,7 @@ class AchievementDefinitions {
     'streak_3': Achievement(
       id: 'streak_3',
       title: 'Gewohnheit bilden',
-      description: '3 Tage Streak',
+      description: '3 Tage in Folge',
       icon: '🔥',
       category: AchievementCategory.streak,
       rarity: AchievementRarity.common,
@@ -399,7 +399,7 @@ class AchievementDefinitions {
     'streak_7': Achievement(
       id: 'streak_7',
       title: 'Wöchentliche Hingabe',
-      description: '7 Tage Streak',
+      description: '7 Tage in Folge',
       icon: '🔥',
       category: AchievementCategory.streak,
       rarity: AchievementRarity.rare,
@@ -409,7 +409,7 @@ class AchievementDefinitions {
     'streak_30': Achievement(
       id: 'streak_30',
       title: 'Unerschütterlich',
-      description: '30 Tage Streak',
+      description: '30 Tage in Folge',
       icon: '🔥',
       category: AchievementCategory.streak,
       rarity: AchievementRarity.epic,
@@ -419,7 +419,7 @@ class AchievementDefinitions {
     'streak_100': Achievement(
       id: 'streak_100',
       title: 'Legende der Hingabe',
-      description: '100 Tage Streak',
+      description: '100 Tage in Folge',
       icon: '🔥',
       category: AchievementCategory.streak,
       rarity: AchievementRarity.legendary,

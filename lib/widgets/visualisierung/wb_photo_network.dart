@@ -10,6 +10,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../utils/wb_network_image.dart';
+import '../wb/wb_craft.dart';
 
 /// One node of a [WBPhotoNetwork].
 class WBNetNode {
@@ -228,14 +229,16 @@ class _WBPhotoNetworkState extends State<WBPhotoNetwork> {
                 height: _canvas.height,
                 child: Stack(clipBehavior: Clip.none, children: [
                   Positioned.fill(
-                    child: CustomPaint(
-                      painter: _EdgePainter(
-                        pos: _pos,
-                        edges: widget.edges,
-                        colors: {
-                          for (final n in widget.nodes) n.id: n.color,
-                        },
-                        selected: widget.selectedId,
+                    child: WBCraftReady(
+                      child: CustomPaint(
+                        painter: _EdgePainter(
+                          pos: _pos,
+                          edges: widget.edges,
+                          colors: {
+                            for (final n in widget.nodes) n.id: n.color,
+                          },
+                          selected: widget.selectedId,
+                        ),
                       ),
                     ),
                   ),
@@ -368,7 +371,7 @@ class _PhotoDisc extends StatelessWidget {
   }
 }
 
-/// Edges as thin taut threads with a faint shadow on the desk.
+/// Edges as taut coloured wire with its shadow on the desk.
 class _EdgePainter extends CustomPainter {
   _EdgePainter({
     required this.pos,
@@ -384,27 +387,20 @@ class _EdgePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final shadow = Paint()
-      ..color = const Color(0x66000000)
-      ..strokeWidth = 3
-      ..style = PaintingStyle.stroke
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.5);
-    final line = Paint()
-      ..strokeWidth = 1.3
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
     for (final e in edges) {
       final a = pos[e.from];
       final b = pos[e.to];
       if (a == null || b == null) continue;
       final hot = selected != null && (e.from == selected || e.to == selected);
-      canvas.drawLine(a + const Offset(2, 4), b + const Offset(2, 4), shadow);
-      final c = colors[e.from] ?? Colors.white;
-      line
-        ..color = Color.lerp(c, Colors.white, 0.35)!
-            .withValues(alpha: hot ? 0.95 : 0.55)
-        ..strokeWidth = hot ? 2.2 : 1.3;
-      canvas.drawLine(a, b, line);
+      craftRod(
+        canvas,
+        Path()
+          ..moveTo(a.dx, a.dy)
+          ..lineTo(b.dx, b.dy),
+        hot ? 3.4 : 2,
+        tint: colors[e.from] ?? Colors.white,
+        step: 80,
+      );
     }
   }
 

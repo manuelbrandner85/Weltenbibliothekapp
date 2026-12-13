@@ -233,7 +233,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
                     color: Color(0xFFFF7043), size: 14),
                 const SizedBox(width: 4),
                 Text(
-                  '${_progress.streakDays} Tage Streak',
+                  '${_progress.streakDays} Tage in Folge',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5),
                     fontSize: 14,

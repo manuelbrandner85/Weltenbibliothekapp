@@ -40,10 +40,9 @@ void main() {
     final service = UnifiedKnowledgeService();
     await service.init();
 
-    expect(
-      (await service.getAllEntries()).map((e) => e.id),
-      unorderedEquals(['mat_001', 'mat_002', 'mat_book_club']),
-    );
+    final ids = (await service.getAllEntries()).map((e) => e.id).toList();
+    expect(ids, containsAll(['mat_001', 'mat_002', 'mat_book_club']));
+    expect(ids.where((id) => id.contains('_book_')), ['mat_book_club']);
     expect(
       (await service.getFavorites()).map((e) => e.id),
       unorderedEquals(['mat_001', 'mat_002']),

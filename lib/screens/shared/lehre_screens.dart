@@ -9,6 +9,7 @@ import '../../data/lehre/lehre_katalog.dart';
 import '../../services/lehre_progress.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_remote_asset.dart';
+import '../../widgets/merk_knopf.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../../widgets/wb_section_header.dart';
@@ -159,6 +160,11 @@ class _LehreScreenState extends State<LehreScreen> {
   Future<void> _reload() async {
     final d = await LehreProgress.load();
     if (mounted) setState(() => _done = d);
+    final l = widget.lehre;
+    final alle = l.lessons.length;
+    if (alle > 0 && LehreProgress.doneIn(d, l.id) >= alle) {
+      await zaehleErfolg(const ['lehre_ganz', 'lehren_5'], l.id);
+    }
   }
 
   Future<void> _open(int i) async {
@@ -207,6 +213,7 @@ class _LehreScreenState extends State<LehreScreen> {
           onPressed: () => _open(next),
           child: Text(n == 0 ? 'Erste Lektion beginnen' : 'Weiterlernen'),
         ),
+        MerkKnopf(quelle: 'lehre', id: l.id),
         if (_text != null)
           FutureBuilder<List<VolltextKapitel>?>(
             future: _text,

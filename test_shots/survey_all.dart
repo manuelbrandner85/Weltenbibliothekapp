@@ -28,6 +28,8 @@ import 'package:weltenbibliothek/screens/energie/deine_muster_screen.dart' as ww
 import 'package:weltenbibliothek/screens/vorhang/quellen_muster_screen.dart' as ww2;
 import 'package:weltenbibliothek/screens/vorhang/symbol_ursprung_screen.dart' as ww3;
 import 'package:weltenbibliothek/data/akten/akten_katalog.dart' as ak1;
+import 'package:weltenbibliothek/screens/shared/knowledge_reader_mode.dart' as ar1;
+import 'package:weltenbibliothek/services/unified_knowledge_service.dart' as ar2;
 import 'package:weltenbibliothek/screens/shared/akten/akten_screen.dart' as ak2;
 import 'package:weltenbibliothek/data/versteckte_botschaften/kapitel.dart' as vb1;
 import 'package:weltenbibliothek/data/versteckte_botschaften/dokumente.dart' as vb4;
@@ -116,7 +118,6 @@ import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
 import 'package:weltenbibliothek/screens/energie/spirit_tool_host.dart';
 import 'package:weltenbibliothek/services/spirit_people.dart';
 import 'package:weltenbibliothek/screens/energie/tools/cosmic_energy_tools.dart' as s75;
-import 'package:weltenbibliothek/screens/enhanced_profile_screen.dart' as s76;
 import 'package:weltenbibliothek/screens/leaderboard_screen.dart' as s77;
 import 'package:weltenbibliothek/screens/materie/community_tab_modern.dart' as s78;
 import 'package:weltenbibliothek/screens/materie/critical_health_screen.dart' as s79;
@@ -185,6 +186,9 @@ import 'package:weltenbibliothek/screens/shared/update_history_screen.dart' as s
 import 'package:weltenbibliothek/screens/ursprung/quantenphysik_screen.dart' as s140;
 import 'package:weltenbibliothek/screens/ursprung/tools/breath_hold_timer_screen.dart' as s141;
 import 'package:weltenbibliothek/screens/ursprung/tools/breathmaster_screen.dart' as s142;
+import 'package:weltenbibliothek/screens/shared/abschluss_pruefung_screen.dart' as lp1;
+import 'package:weltenbibliothek/services/branch_boss_test_service.dart' as lp2;
+import 'package:weltenbibliothek/services/lektion_fragen.dart' as lp3;
 import 'package:weltenbibliothek/screens/ursprung/tools/frequency_generator_screen.dart' as s143;
 import 'package:weltenbibliothek/screens/ursprung/tools/gateway_room_screen.dart' as s144;
 import 'package:weltenbibliothek/screens/ursprung/tools/origin_tools.dart' as s145;
@@ -260,11 +264,23 @@ import 'package:weltenbibliothek/widgets/live/live_tools_panels.dart' as lvt;
 import 'package:http/http.dart' as wh;
 import 'package:http/testing.dart' as wht;
 import 'package:weltenbibliothek/screens/energie/home_tab_v5.dart' as eh;
+import 'package:weltenbibliothek/data/jahresfeste.dart' as jl;
+import 'package:weltenbibliothek/data/raunaechte.dart' as jl;
+import 'package:weltenbibliothek/services/jahreslauf.dart' as jl;
+import 'package:weltenbibliothek/screens/energie/calculators/haeuser_screen.dart' as jl;
+import 'package:weltenbibliothek/screens/energie/jahreslauf/jahresfest_screen.dart' as jl;
+import 'package:weltenbibliothek/screens/energie/jahreslauf/jahreslauf_screen.dart' as jl;
+import 'package:weltenbibliothek/screens/energie/jahreslauf/raunacht_screen.dart' as jl;
+import 'package:weltenbibliothek/screens/energie/jahreslauf/raunaechte_screen.dart' as jl;
+import 'package:weltenbibliothek/screens/energie/jahreslauf/sternnamen_screen.dart' as jl;
 import 'package:weltenbibliothek/screens/wissen/begriff_screen.dart' as wb;
 import 'package:weltenbibliothek/screens/wissen/lernkarten_screen.dart' as wl;
 import 'package:weltenbibliothek/screens/wissen/wissen_luecken_section.dart' as wlu;
 import 'package:weltenbibliothek/screens/wissen/wissen_screen.dart' as ws;
 import 'package:weltenbibliothek/services/wissen_service.dart' as wsvc;
+import 'package:weltenbibliothek/screens/shared/notification_center_screen.dart'
+    as sn;
+import 'package:weltenbibliothek/widgets/global_search_sheet.dart' as sg;
 import 'package:weltenbibliothek/widgets/wissen/mentor_begleiter.dart' as wmb;
 
 // Sample answers of the library memory, so the pictures need no backend.
@@ -458,7 +474,6 @@ void main() {
     'cosmic_energy_tools_moonphasescreen': () => const s75.MoonPhaseScreen(),
     'cosmic_energy_tools_schumannresonancescreen': () => const s75.SchumannResonanceScreen(),
     'cosmic_energy_tools_dailymantrascreen': () => const s75.DailyMantraScreen(),
-    'enhanced_profile': () => const s76.EnhancedProfileScreen(),
     'leaderboard': () => const s77.LeaderboardScreen(),
     'community_tab_modern_materiecommunitytabmodern': () => const s78.MaterieCommunityTabModern(),
     'critical_health': () => const s79.CriticalHealthScreen(),
@@ -666,6 +681,16 @@ void main() {
     'destiny_card': () => const s131.DestinyCardScreen(),
     'world_posts': () => const n5.WorldPostsScreen(world: nt.WBWorld.materie),
     'energie_day': () => const n1.EnergieDayScreen(),
+    'jahreslauf': () => jl.JahreslaufScreen(jetzt: DateTime(2026, 12, 20)),
+    'raunaechte': () => jl.RaunaechteScreen(jetzt: DateTime(2026, 12, 24, 20)),
+    'raunacht_5': () => jl.RaunachtScreen(
+        nacht: jl.raunaechte(jl.RaunachtZaehlung.heiligabend, 2026)[4],
+        saison: 2026),
+    'jahresfest_winter': () => jl.JahresfestScreen(
+        fest: jl.jahresfeste.last, tag: DateTime(2026, 12, 21)),
+    'sternnamen': () => const jl.SternnamenScreen(),
+    'horoskop_haeuser': () =>
+        const jl.HaeuserScreen(planetHouses: {'sun': 10, 'moon': 4}),
     'deine_muster': () => ww1.DeineMusterScreen(eintraege: [
           for (final e in const [
             ['Numerologie', 'Lebenszahl', '5', 3],
@@ -784,12 +809,26 @@ void main() {
     'akten_thema_meerjungfrau': () => ak2.AktenThemaScreen(
         world: lt.WBWorld.vorhang,
         thema: ak1.aktenUebernatuerlich.first.themen.first),
+    'artikel_mat_001': () => ar1.KnowledgeReaderMode(
+        world: 'materie',
+        entry: ar2.UnifiedKnowledgeService.mitgelieferteArtikel
+            .firstWhere((e) => e.id == 'mat_001')),
+    'artikel_ene_049': () => ar1.KnowledgeReaderMode(
+        world: 'energie',
+        entry: ar2.UnifiedKnowledgeService.mitgelieferteArtikel
+            .firstWhere((e) => e.id == 'ene_049')),
     'akten_geheime_orte': () => ak2.AktenBereichScreen(
         world: lt.WBWorld.materie, bereich: ak1.aktenMaterie.first),
     'akten_thema_orte': () => ak2.AktenThemaScreen(
         world: lt.WBWorld.materie, thema: ak1.aktenMaterie.first.themen.first),
     'akten_thema_orden': () => ak2.AktenThemaScreen(
-        world: lt.WBWorld.vorhang, thema: ak1.aktenVorhang.last.themen.first),
+        world: lt.WBWorld.vorhang, thema: ak1.aktenVorhang[1].themen.first),
+    'akten_tesla': () => ak2.AktenBereichScreen(
+        world: lt.WBWorld.materie, bereich: ak1.aktenMaterie[2]),
+    'akten_thema_pharma': () => ak2.AktenThemaScreen(
+        world: lt.WBWorld.materie, thema: ak1.aktenMaterie[1].themen.first),
+    'akten_recht': () => ak2.AktenBereichScreen(
+        world: lt.WBWorld.vorhang, bereich: ak1.aktenVorhang[2]),
     'botschaften_tor': () => vb2.BotschaftenScreen(geburt: () async => null),
     'botschaften_logen': () =>
         vb2.BotschaftKapitelScreen(kapitel: vb1.disneyKapitel[1]),
@@ -861,6 +900,8 @@ void main() {
     'world_learn': () => const n2.WorldLearnScreen(world: nt.WBWorld.vorhang),
     'world_saved': () => const n3.WorldSavedScreen(world: nt.WBWorld.materie),
     'world_news': () => const n4.WorldNewsScreen(world: nt.WBWorld.materie),
+    'nachrichten': () => sn.NotificationCenterScreen(laden: () async => []),
+    'suche': () => const sg.GlobalSearchView(frage: 'Pyramide'),
     'global_bookmarks': () => const s132.GlobalBookmarksScreen(),
     'global_profile_dashboard': () => const s133.GlobalProfileDashboard(),
     'guild_list': () => const s134.GuildListScreen(),
@@ -878,6 +919,30 @@ void main() {
     'origin_tools_naturephenomenascreen': () => const s145.NaturePhenomenaScreen(),
     'origin_tools_indigenouslanguagesscreen': () => const s145.IndigenousLanguagesScreen(),
     'reality_architect': () => const s146.RealityArchitectScreen(),
+    'abschluss_pruefung': () => const lp1.AbschlussPruefungScreen(
+          world: nt.WBWorld.ursprung,
+          titel: 'Das Weltall',
+          test: lp2.BossTest(
+            id: '1',
+            branch: 'kosmologie_und_astrophysik',
+            title: 'Abschluss: Das Weltall',
+            description: null,
+            passPct: 80,
+            xpReward: 300,
+            questions: [
+              lp3.LektionsFrage(
+                frage: 'Wie alt ist das Weltall ungefähr?',
+                antworten: [
+                  '13,8 Milliarden Jahre',
+                  '4,6 Milliarden Jahre',
+                  '6.000 Jahre',
+                  '100 Millionen Jahre',
+                ],
+                richtig: 0,
+              ),
+            ],
+          ),
+        ),
     'rv_trainer': () => const s147.RvTrainerScreen(),
     'ursprung_chat_tab': () => const s148.UrsprungChatTab(),
     'ursprung_community_tab': () => const s149.UrsprungCommunityTab(),
@@ -1120,9 +1185,11 @@ void main() {
         'botschaft_bernard_bianca', 'botschaft_arielle_cover',
         'botschaft_loewen_staub', 'botschaft_sehtafel', 'botschaft_club_33',
         'botschaft_kiste_abiff',
+        'artikel_mat_001', 'artikel_ene_049',
         'akten_vorhang', 'akten_ursprung', 'akten_geheime_orte',
         'akten_fabelwesen', 'akten_bewusstsein', 'akten_thema_orte',
         'akten_thema_orden', 'akten_thema_meerjungfrau',
+        'akten_tesla', 'akten_thema_pharma', 'akten_recht',
       }.contains(name)) {
         tester.view.physicalSize = const Size(1080, 6000);
         for (var i = 0; i < 4; i++) {

@@ -70,8 +70,6 @@ const allUrsprungSites = <ResearchSite>[
       'CIA Gateway-Report 1983'
     ],
     researchers: ['Robert Monroe', 'Joseph McMoneagle (Remote Viewer)'],
-    imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Monroe_Institute_David_Francis_Hall.jpg/1024px-Monroe_Institute_David_Francis_Hall.jpg',
     category: 'consciousness',
   ),
   ResearchSite(
@@ -86,7 +84,7 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['Global Consciousness Project', 'Intentions-Studien Dean Radin'],
     researchers: ['Edgar Mitchell', 'Dean Radin', 'Marilyn Schlitz'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Institute_of_Noetic_Sciences_logo.svg/640px-Institute_of_Noetic_Sciences_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Edgar_Mitchell_cropped.jpg/960px-Edgar_Mitchell_cropped.jpg',
     category: 'consciousness',
   ),
   ResearchSite(
@@ -101,7 +99,7 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['REG-Anomalie-Daten 30 Jahre', 'Operator-Effekt nachweisbar'],
     researchers: ['Robert Jahn', 'Brenda Dunne'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Princeton_shield.svg/240px-Princeton_shield.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Princeton_Engineering_%2855143710117%29.jpg/960px-Princeton_Engineering_%2855143710117%29.jpg',
     category: 'consciousness',
   ),
   ResearchSite(
@@ -116,6 +114,8 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['Anomalie-Spikes bei 9/11', 'IONS-finanziert'],
     researchers: ['Roger Nelson', 'Dean Radin'],
     category: 'consciousness',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Nassau-hall-princeton.JPG/960px-Nassau-hall-princeton.JPG',
   ),
   ResearchSite(
     name: 'University of Virginia DOPS',
@@ -129,7 +129,7 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['Reinkarnations-Cases', 'NDE-Studien Bruce Greyson'],
     researchers: ['Ian Stevenson', 'Jim Tucker', 'Bruce Greyson'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/University_of_Virginia_seal.svg/240px-University_of_Virginia_seal.svg.png',
+        'https://upload.wikimedia.org/wikipedia/commons/c/c7/Ian_Stevenson_%28Postgraduate_Medicine%2C_1952%29.jpg',
     category: 'consciousness',
   ),
   ResearchSite(
@@ -144,7 +144,7 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['200+ erfolgreiche RV-Missionen', 'Cold-War-Spionage'],
     researchers: ['Joe McMoneagle', 'Ingo Swann', 'Hal Puthoff'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/CIA_Headquarters%2C_Langley_VA.jpg/1024px-CIA_Headquarters%2C_Langley_VA.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/1/16/Albert_Stubblebine_%28US_Army_major_general%29.jpg',
     category: 'rv',
   ),
   ResearchSite(
@@ -159,7 +159,7 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['CRV-Methodologie', 'Targ-Puthoff "Mind-Reach" Buch'],
     researchers: ['Russell Targ', 'Hal Puthoff', 'Ingo Swann', 'Pat Price'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/SRI_International_logo.svg/640px-SRI_International_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/SRI_International_HQ.jpg/960px-SRI_International_HQ.jpg',
     category: 'rv',
   ),
   ResearchSite(
@@ -174,7 +174,7 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['Maharishi-Effekt Studien', 'TM-Sidhi-Programme'],
     researchers: ['Maharishi Mahesh Yogi', 'David Orme-Johnson'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Maharishi_International_University_Building.jpg/1024px-Maharishi_International_University_Building.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/MaharishiUniversityofManagement%2C_Argiro_Hall.JPG/960px-MaharishiUniversityofManagement%2C_Argiro_Hall.JPG',
     category: 'consciousness',
   ),
   ResearchSite(
@@ -189,7 +189,7 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['Herz-Hirn-Kohärenz', 'Global Coherence Monitoring'],
     researchers: ['Doc Childre', 'Rollin McCraty'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/HeartMath_Institute_Logo.png/640px-HeartMath_Institute_Logo.png',
+        'https://upload.wikimedia.org/wikipedia/commons/1/17/Boulder_Creek%2C_California.jpg',
     category: 'consciousness',
   ),
   ResearchSite(
@@ -204,7 +204,7 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['Zener-Karten-Studien', 'ESP-Statistik'],
     researchers: ['J.B. Rhine', 'Louisa Rhine'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Rhine_Research_Center_logo.png/640px-Rhine_Research_Center_logo.png',
+        'https://upload.wikimedia.org/wikipedia/commons/7/7c/Hubert_Pearce_with_J._B._Rhine.png',
     category: 'consciousness',
   ),
   ResearchSite(
@@ -219,7 +219,7 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['Meta-Analysen Ganzfeld-Studien'],
     researchers: ['Caroline Watt', 'Robert Morris'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/University_of_Edinburgh_ceremonial_roundel.svg/240px-University_of_Edinburgh_ceremonial_roundel.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/George_Square_Edinburgh_buildings.jpg/960px-George_Square_Edinburgh_buildings.jpg',
     category: 'consciousness',
   ),
   ResearchSite(
@@ -232,6 +232,8 @@ const allUrsprungSites = <ResearchSite>[
     lat: 35.998,
     lng: -78.901,
     category: 'consciousness',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Mr._Zirkle_and_Miss_Ownbey_ESP_experiment.png/960px-Mr._Zirkle_and_Miss_Ownbey_ESP_experiment.png',
   ),
 
   // ── REMOTE VIEWING / INTUITION-INSTITUTE ────────────────────────
@@ -259,6 +261,8 @@ const allUrsprungSites = <ResearchSite>[
     lng: -97.743,
     researchers: ['Joe McMoneagle', 'Lyn Buchanan', 'Paul H. Smith'],
     category: 'rv',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/7/7d/Russell_Targ%2C_physicist.jpg',
   ),
 
   // ── UFO / NHI ───────────────────────────────────────────────────
@@ -274,7 +278,7 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['Mac-Brazel-Fragmente', 'AAR-Memos'],
     researchers: ['Stanton Friedman', 'Kevin Randle'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Roswell_UFO_Museum.jpg/1024px-Roswell_UFO_Museum.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Ramey-dubose-debris.jpg/960px-Ramey-dubose-debris.jpg',
     category: 'ufo',
   ),
   ResearchSite(
@@ -289,7 +293,7 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['U-2-Tests 1955', 'F-117 Stealth-Entwicklung'],
     researchers: ['Bob Lazar (Whistleblower)'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Sign_at_alien_research_center.jpg/1024px-Sign_at_alien_research_center.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Area51_Tikaboo_Peak_07.2008.jpg/960px-Area51_Tikaboo_Peak_07.2008.jpg',
     category: 'ufo',
   ),
   ResearchSite(
@@ -304,6 +308,8 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['Nimitz-Tic-Tac-Sichtung', 'Gimbal-, GoFast-Videos'],
     researchers: ['Luis Elizondo', 'Christopher Mellon'],
     category: 'ufo',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg/960px-The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg',
   ),
   ResearchSite(
     name: 'AARO — All-Domain Anomaly Resolution Office',
@@ -316,6 +322,8 @@ const allUrsprungSites = <ResearchSite>[
     lng: -77.056,
     findings: ['2024 historische UAP-Review-Report'],
     category: 'ufo',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Jon_T._Kosloski.jpg/960px-Jon_T._Kosloski.jpg',
   ),
   ResearchSite(
     name: 'MUFON HQ',
@@ -340,6 +348,8 @@ const allUrsprungSites = <ResearchSite>[
     lng: -87.628,
     researchers: ['J. Allen Hynek'],
     category: 'ufo',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/c/c3/Allen_Hynek_Jacques_Vallee_1.jpg',
   ),
   ResearchSite(
     name: 'Skinwalker Ranch',
@@ -353,7 +363,7 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['NIDS-Reports', 'Colm-Kelleher-Buch'],
     researchers: ['Robert Bigelow', 'Colm Kelleher', 'Travis Taylor'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Uintah_Basin_Utah_aerial.jpg/1024px-Uintah_Basin_Utah_aerial.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Skinwalker_Ranch_%2810393732103%29.jpg/960px-Skinwalker_Ranch_%2810393732103%29.jpg',
     category: 'ufo',
   ),
   ResearchSite(
@@ -368,7 +378,7 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['Halt-Memo', 'Penniston-Notizen'],
     researchers: ['Charles Halt', 'James Penniston'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Rendlesham_forest_2002_april.JPG/1024px-Rendlesham_forest_2002_april.JPG',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/RAF_Woodbridge_East_Gate.jpg/960px-RAF_Woodbridge_East_Gate.jpg',
     category: 'ufo',
   ),
 
@@ -385,7 +395,7 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['20+ Steinkreise', 'Tierreliefs (Schlangen, Skorpione)'],
     researchers: ['Klaus Schmidt'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/G%C3%B6bekli_Tepe%2C_Urfa.jpg/1024px-G%C3%B6bekli_Tepe%2C_Urfa.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/G%C3%B6bekli_Tepe%2C_Urfa.jpg/960px-G%C3%B6bekli_Tepe%2C_Urfa.jpg',
     category: 'archaeology',
   ),
   ResearchSite(
@@ -399,7 +409,7 @@ const allUrsprungSites = <ResearchSite>[
     lng: 39.297,
     researchers: ['Necmi Karul'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Karahan_Tepe_2.jpg/1024px-Karahan_Tepe_2.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Karahantepe1.jpg/960px-Karahantepe1.jpg',
     category: 'archaeology',
   ),
   ResearchSite(
@@ -413,7 +423,7 @@ const allUrsprungSites = <ResearchSite>[
     lng: 107.057,
     researchers: ['Danny Hilman Natawidjaja', 'Graham Hancock'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Gunung_Padang_first_terrace.jpg/1024px-Gunung_Padang_first_terrace.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Situs_Megalitikum_Gunung_Padang_Cianjur.jpg/960px-Situs_Megalitikum_Gunung_Padang_Cianjur.jpg',
     category: 'archaeology',
   ),
   ResearchSite(
@@ -427,7 +437,7 @@ const allUrsprungSites = <ResearchSite>[
     lng: 122.940,
     researchers: ['Masaaki Kimura'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Yonaguni_Ruins_Stairs.jpg/1024px-Yonaguni_Ruins_Stairs.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Yonaguni_Monument_Terraces_midpart_NWW.jpg/960px-Yonaguni_Monument_Terraces_midpart_NWW.jpg',
     category: 'archaeology',
   ),
   ResearchSite(
@@ -441,7 +451,7 @@ const allUrsprungSites = <ResearchSite>[
     lng: 31.138,
     researchers: ['Robert Schoch', 'John Anthony West'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Great_Sphinx_of_Giza_-_20080716a.jpg/1024px-Great_Sphinx_of_Giza_-_20080716a.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Sphinx_with_the_third_pyramid.jpg/960px-Sphinx_with_the_third_pyramid.jpg',
     category: 'archaeology',
   ),
   ResearchSite(
@@ -456,7 +466,7 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['Big Void (30m+ lange Kammer)'],
     researchers: ['Mehdi Tayoubi', 'Kunihiro Morishima'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Kheops-Pyramid.jpg/1024px-Kheops-Pyramid.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/5/59/Grande-galerie.jpg',
     category: 'archaeology',
   ),
   ResearchSite(
@@ -470,7 +480,7 @@ const allUrsprungSites = <ResearchSite>[
     lng: -1.826,
     researchers: ['Paul Devereux (Akustik)', 'Michael Parker Pearson'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Stonehenge_back_wide.jpg/1024px-Stonehenge_back_wide.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/960px-Stonehenge2007_07_30.jpg',
     category: 'archaeology',
   ),
   ResearchSite(
@@ -484,7 +494,7 @@ const allUrsprungSites = <ResearchSite>[
     lng: -72.545,
     researchers: ['Hiram Bingham'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Machu_Picchu%2C_Peru.jpg/1024px-Machu_Picchu%2C_Peru.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Machu_Picchu%2C_2023_%28012%29.jpg/960px-Machu_Picchu%2C_2023_%28012%29.jpg',
     category: 'archaeology',
   ),
   ResearchSite(
@@ -497,7 +507,7 @@ const allUrsprungSites = <ResearchSite>[
     lat: -16.561,
     lng: -68.679,
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Pumapunku_stones_2.jpg/1024px-Pumapunku_stones_2.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Puma_Punku_H_profile_wall.JPG/960px-Puma_Punku_H_profile_wall.JPG',
     category: 'archaeology',
   ),
   ResearchSite(
@@ -511,7 +521,7 @@ const allUrsprungSites = <ResearchSite>[
     lng: -75.130,
     researchers: ['Maria Reiche'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Nazca_monkey.jpg/1024px-Nazca_monkey.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG/960px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG',
     category: 'archaeology',
   ),
   ResearchSite(
@@ -525,7 +535,7 @@ const allUrsprungSites = <ResearchSite>[
     lng: -109.367,
     researchers: ['Terry Hunt', 'Carl Lipo'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Moai_Rano_raraku.jpg/1024px-Moai_Rano_raraku.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/5/50/AhuTongariki.JPG',
     category: 'archaeology',
   ),
   ResearchSite(
@@ -538,7 +548,7 @@ const allUrsprungSites = <ResearchSite>[
     lat: 53.694,
     lng: -6.475,
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Newgrange.JPG/1024px-Newgrange.JPG',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Irelands_history.jpg/960px-Irelands_history.jpg',
     category: 'archaeology',
   ),
   ResearchSite(
@@ -551,6 +561,8 @@ const allUrsprungSites = <ResearchSite>[
     lat: 47.0,
     lng: 102.0,
     category: 'archaeology',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Bronze_Age_burial_mound_in_northern_Mongolia_near_Jargalant.jpg/960px-Bronze_Age_burial_mound_in_northern_Mongolia_near_Jargalant.jpg',
   ),
   ResearchSite(
     name: 'Adam\'s Calendar Südafrika',
@@ -563,6 +575,8 @@ const allUrsprungSites = <ResearchSite>[
     lng: 30.500,
     researchers: ['Michael Tellinger'],
     category: 'archaeology',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Bauwboschkraal_Stone_Ruins_30-April_2023.jpg/960px-Bauwboschkraal_Stone_Ruins_30-April_2023.jpg',
   ),
 
   // ── KULTUREN / TRADITIONEN ──────────────────────────────────────
@@ -577,7 +591,7 @@ const allUrsprungSites = <ResearchSite>[
     lng: -71.5,
     researchers: ['Alberto Villoldo (Vier Winde)'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Q%27eros_at_Apu_Ausangate.jpg/1024px-Q%27eros_at_Apu_Ausangate.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Ausangate.jpg/960px-Ausangate.jpg',
     category: 'tradition',
   ),
   ResearchSite(
@@ -591,7 +605,7 @@ const allUrsprungSites = <ResearchSite>[
     lng: -110.500,
     findings: ['Hopi-Steintafeln', 'Prophezeiungs-Trommel'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Walpi_Village%2C_First_Mesa.jpg/1024px-Walpi_Village%2C_First_Mesa.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/2/2d/Walpi_%28Hopi%29%2C_ca._1873-1881.jpg',
     category: 'tradition',
   ),
   ResearchSite(
@@ -604,7 +618,7 @@ const allUrsprungSites = <ResearchSite>[
     lat: 43.027,
     lng: -102.553,
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Mount_Rushmore_National_Memorial.jpg/1024px-Mount_Rushmore_National_Memorial.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/1/18/Chief_Little_Wound_and_Family.jpg',
     category: 'tradition',
   ),
   ResearchSite(
@@ -617,6 +631,8 @@ const allUrsprungSites = <ResearchSite>[
     lat: 51.0,
     lng: 100.5,
     category: 'tradition',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Mongol_Shaman_just_before_rituals..jpg/960px-Mongol_Shaman_just_before_rituals..jpg',
   ),
   ResearchSite(
     name: 'Australian Aboriginal Songlines',
@@ -628,7 +644,7 @@ const allUrsprungSites = <ResearchSite>[
     lat: -25.345,
     lng: 131.036,
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Uluru_Australia%28cropped%29.jpg/1024px-Uluru_Australia%28cropped%29.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/c/c9/Ubirr_rock_art.JPG',
     category: 'tradition',
   ),
   ResearchSite(
@@ -641,7 +657,7 @@ const allUrsprungSites = <ResearchSite>[
     lat: -38.696,
     lng: 176.070,
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Maori_Meetinghouse_-_Te_Hau_ki_Turanga.jpg/1024px-Maori_Meetinghouse_-_Te_Hau_ki_Turanga.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Modern_wharenui_in_Te_Papa_Tongarewa.jpg/960px-Modern_wharenui_in_Te_Papa_Tongarewa.jpg',
     category: 'tradition',
   ),
   ResearchSite(
@@ -654,6 +670,8 @@ const allUrsprungSites = <ResearchSite>[
     lat: -23.0,
     lng: 22.0,
     category: 'tradition',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/San_tribesman.jpg/960px-San_tribesman.jpg',
   ),
   ResearchSite(
     name: 'Shipibo-Conibo Amazonien',
@@ -665,7 +683,7 @@ const allUrsprungSites = <ResearchSite>[
     lat: -8.378,
     lng: -74.541,
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Shipibo_kene_design.jpg/1024px-Shipibo_kene_design.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Shipibo_ladies.jpg/960px-Shipibo_ladies.jpg',
     category: 'tradition',
   ),
   ResearchSite(
@@ -678,7 +696,7 @@ const allUrsprungSites = <ResearchSite>[
     lat: 29.658,
     lng: 91.117,
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Potala_Palace_2020.jpg/1024px-Potala_Palace_2020.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/a/ab/Jokhang_Temple_in_Tibet.jpg',
     category: 'tradition',
   ),
   ResearchSite(
@@ -691,7 +709,7 @@ const allUrsprungSites = <ResearchSite>[
     lat: 40.250,
     lng: 24.250,
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Mt._Athos_atop_Mount_Athos.JPG/1024px-Mt._Athos_atop_Mount_Athos.JPG',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Simonopetra_Aug2006.jpg/960px-Simonopetra_Aug2006.jpg',
     category: 'tradition',
   ),
   ResearchSite(
@@ -704,7 +722,7 @@ const allUrsprungSites = <ResearchSite>[
     lat: 25.319,
     lng: 83.012,
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Varanasi_ghat.jpg/1024px-Varanasi_ghat.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Ahilya_Ghat_by_the_Ganges%2C_Varanasi.jpg/960px-Ahilya_Ghat_by_the_Ganges%2C_Varanasi.jpg',
     category: 'tradition',
   ),
 
@@ -721,6 +739,8 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['Schumann-Visualisierungen', 'Sprach-Cymatik'],
     researchers: ['John Stuart Reid'],
     category: 'cymatics',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/0/03/Bowing_chladni_plate.png',
   ),
 
   // ── BEWUSSTSEINS-ARCHIVE ────────────────────────────────────────
@@ -734,7 +754,7 @@ const allUrsprungSites = <ResearchSite>[
     lat: 41.905,
     lng: 12.453,
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Vatican_Library_old_books.jpg/1024px-Vatican_Library_old_books.jpg',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Interiors_of_Vatican_Secret_Archives_B.png/960px-Interiors_of_Vatican_Secret_Archives_B.png',
     category: 'archaeology',
   ),
   ResearchSite(
@@ -748,6 +768,8 @@ const allUrsprungSites = <ResearchSite>[
     lng: -86.0,
     researchers: ['Edgar Cayce', 'Linda Howe'],
     category: 'consciousness',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Cayce_1910.jpg/960px-Cayce_1910.jpg',
   ),
   ResearchSite(
     name: 'NDE Research Foundation',
@@ -761,6 +783,8 @@ const allUrsprungSites = <ResearchSite>[
     findings: ['Cross-Cultural NDE-Konsistenz'],
     researchers: ['Jeffrey Long'],
     category: 'consciousness',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Hieronymus_Bosch_013.jpg/960px-Hieronymus_Bosch_013.jpg',
   ),
   ResearchSite(
     name: 'University of Virginia Medical Center NDE Studies',
@@ -773,6 +797,8 @@ const allUrsprungSites = <ResearchSite>[
     lng: -78.501,
     researchers: ['Bruce Greyson'],
     category: 'consciousness',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/2/20/Uvahospital-aerial.jpg',
   ),
   ResearchSite(
     name: 'Esalen Institute',
@@ -785,7 +811,7 @@ const allUrsprungSites = <ResearchSite>[
     lng: -121.640,
     researchers: ['Abraham Maslow', 'Fritz Perls', 'Stanislav Grof'],
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Esalen_Institute_2007_3.jpg/1024px-Esalen_Institute_2007_3.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/7/7a/Esalen_Institute.jpg',
     category: 'consciousness',
   ),
   ResearchSite(
@@ -798,7 +824,7 @@ const allUrsprungSites = <ResearchSite>[
     lat: 57.654,
     lng: -3.610,
     imageUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Findhorn_Foundation_logo.svg/640px-Findhorn_Foundation_logo.svg.png',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Findhorn-Foundation-and-Community.jpg/960px-Findhorn-Foundation-and-Community.jpg',
     category: 'consciousness',
   ),
 ];

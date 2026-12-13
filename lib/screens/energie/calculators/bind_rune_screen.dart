@@ -1,9 +1,9 @@
 // Bind-Rune-Generator: 2-3 Runen ueber gemeinsamem Stav kombinieren.
-// Bereich D1 -- vereinfachte CustomPainter-Variante, die jede gewaehlte
-// Rune zentral ueberlagert (gleicher Stav-Punkt), ohne komplexe Linien-
-// Union-Algorithmen.
+// Die Rune liegt als Metallstaebe auf Schiefer, siehe wb_rune_rods.dart.
 
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_result_scene.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_rune_rods.dart';
 import 'dart:convert';
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -365,9 +365,12 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
               alignment: Alignment.center,
               children: [
                 const Positioned.fill(child: WBBoard.slate()),
-                CustomPaint(
-                  size: Size.infinite,
-                  painter: _BindRunePainter(selected: selected),
+                Align(
+                  alignment: const Alignment(0, -0.5),
+                  child: WBBindRune(
+                    glyphs: selected.map((r) => r.glyph).toList(),
+                    height: 170,
+                  ),
                 ),
                 Positioned(
                   bottom: 12,
@@ -447,7 +450,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
         crossAxisCount: 4,
         mainAxisSpacing: 6,
         crossAxisSpacing: 6,
-        childAspectRatio: 1.1,
+        childAspectRatio: 0.8,
       ),
       itemCount: _runes.length,
       itemBuilder: (_, i) {
@@ -480,12 +483,8 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(r.glyph,
-                    style: TextStyle(
-                        fontSize: 20,
-                        color: sel ? _gold : Colors.white70,
-                        fontWeight: FontWeight.w800)),
-                const SizedBox(height: 2),
+                WBRuneStone(r.glyph, height: 54, selected: sel),
+                const SizedBox(height: 4),
                 FittedBox(
                   child: Text(r.name,
                       style: TextStyle(
@@ -521,79 +520,5 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
         ),
       ),
     );
-  }
-}
-
-/// Vereinfachter Bind-Rune-Painter:
-/// - Gemeinsamer vertikaler Stav (Mittellinie) in Gold.
-/// - Alle gewaehlten Runen werden als TextPainter zentral ueber dem Stav
-///   gerendert mit Glow-Effekt und leichter Versetzung horizontal.
-/// Echte Vektor-Union waere ein eigenes Projekt -- diese Variante liefert
-/// das Bind-Rune-Gefuehl ohne 24x Geometrie-Tabellen.
-class _BindRunePainter extends CustomPainter {
-  final List<_BindRune> selected;
-  _BindRunePainter({required this.selected});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final centerX = size.width / 2;
-    final topY = size.height * 0.18;
-    final bottomY = size.height * 0.72;
-
-    // Stav (Mittellinie)
-    craftRod(
-      canvas,
-      Path()
-        ..moveTo(centerX, topY)
-        ..lineTo(centerX, bottomY),
-      7,
-    );
-
-    // Runen ueberlagert auf dem Stav -- groesster TextPainter, semi-trans.
-    for (int i = 0; i < selected.length; i++) {
-      final r = selected[i];
-      // Leichte horizontale Versetzung damit man die einzelnen Glyphen
-      // noch unterscheiden kann, ohne dass es zerfaellt.
-      final offsetX = (i - (selected.length - 1) / 2) * 6.0;
-      final opacity = 0.85 - i * 0.15;
-      final tp = TextPainter(
-        text: TextSpan(
-          text: r.glyph,
-          style: TextStyle(
-            fontFamily: kWBSymbolFamily,
-            fontSize: 130,
-            color: Color.lerp(const Color(0xFF8A6A34), const Color(0xFFE2C383),
-                opacity.clamp(0.3, 1.0)),
-            fontWeight: FontWeight.w700,
-            shadows: const [
-              Shadow(color: Color(0xFF4A3614), offset: Offset(1, 1.5)),
-              Shadow(
-                  color: Color(0xE6000000),
-                  offset: Offset(2, 4),
-                  blurRadius: 5),
-            ],
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      tp.paint(
-        canvas,
-        Offset(centerX + offsetX - tp.width / 2,
-            (topY + bottomY) / 2 - tp.height / 2),
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_BindRunePainter old) =>
-      old.selected.length != selected.length ||
-      !_listEquals(old.selected, selected);
-
-  bool _listEquals(List<_BindRune> a, List<_BindRune> b) {
-    if (a.length != b.length) return false;
-    for (int i = 0; i < a.length; i++) {
-      if (a[i].name != b[i].name) return false;
-    }
-    return true;
   }
 }

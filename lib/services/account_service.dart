@@ -61,6 +61,7 @@ class AccountService {
     required String userId,
     bool unreadOnly = false,
     int limit = 100,
+    bool throwErrors = false,
   }) async {
     try {
       final res = await http
@@ -68,11 +69,14 @@ class AccountService {
               _u('/api/notifications?userId=${Uri.encodeQueryComponent(userId)}'
                   '&unreadOnly=$unreadOnly&limit=$limit'))
           .timeout(_timeout);
-      if (res.statusCode < 200 || res.statusCode >= 300) return const [];
+      if (res.statusCode < 200 || res.statusCode >= 300) {
+        throw Exception('notifications: ${res.statusCode}');
+      }
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final list = (data['notifications'] as List?) ?? const [];
       return list.map((e) => Map<String, dynamic>.from(e as Map)).toList();
     } catch (e) {
+      if (throwErrors) rethrow;
       if (kDebugMode) debugPrint('❌ getNotifications: $e');
       return const [];
     }

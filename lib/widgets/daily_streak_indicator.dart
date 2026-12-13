@@ -1,7 +1,8 @@
 // Daily-Streak-Indicator — sichtbarer Anker für die XP-Mechanik.
 //
 // Zeigt die längste aktive Streak über alle 4 Welten in der Portal-AppBar.
-// 🔥-Icon pulsiert wenn Streak ≥ 3 Tage. Tap → Stats-Dashboard.
+// 🔥-Icon pulsiert wenn Streak ≥ 3 Tage. Tap → Statistik der
+// Welt mit der längsten Serie.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -21,6 +22,7 @@ class _DailyStreakIndicatorState extends State<DailyStreakIndicator>
     with SingleTickerProviderStateMixin {
   late final AnimationController _pulse;
   int _streak = 0;
+  String _world = 'materie';
 
   @override
   void initState() {
@@ -35,11 +37,14 @@ class _DailyStreakIndicatorState extends State<DailyStreakIndicator>
   void _refresh() {
     try {
       final svc = GamificationService();
-      // Maximum-Streak über alle 4 Welten (gleicher User, eine Streak-Wahrheit).
+      // Longest run of days over all four worlds.
       int max = 0;
       for (final w in const ['materie', 'energie', 'vorhang', 'ursprung']) {
         final p = svc.getProgress(w);
-        if (p.streakDays > max) max = p.streakDays;
+        if (p.streakDays > max) {
+          max = p.streakDays;
+          _world = w;
+        }
       }
       if (mounted) setState(() => _streak = max);
     } catch (e) {
@@ -60,7 +65,7 @@ class _DailyStreakIndicatorState extends State<DailyStreakIndicator>
     return GestureDetector(
       onTap: () => Navigator.of(context).push(
         MaterialPageRoute(
-          builder: (_) => const StatsDashboardScreen(world: 'materie'),
+          builder: (_) => StatsDashboardScreen(world: _world),
         ),
       ),
       child: AnimatedBuilder(

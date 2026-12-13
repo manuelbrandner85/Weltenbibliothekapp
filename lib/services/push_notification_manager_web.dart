@@ -240,6 +240,18 @@ class PushNotificationManager {
   Future<void> scheduleDailyTarot() async {}
   Future<void> cancelDailyTarot() async {}
   Future<void> showTest() async {}
+  Future<bool> scheduleOnce({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime when,
+    required String route,
+  }) async =>
+      false;
+  Future<void> cancelPlanned(int id) async {}
+  Future<bool> mayNotify() async => false;
+  Future<void> showNeues(
+      String title, String body, Map<String, dynamic> data) async {}
 
   Future<void> dispose() async {
     _pollTimer?.cancel();

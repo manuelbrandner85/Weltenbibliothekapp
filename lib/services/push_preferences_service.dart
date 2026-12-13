@@ -27,6 +27,10 @@ class PushPreferencesService {
   static const _kEnabledSystem = 'push_pref_system';
   static const _kDailyTarot = 'daily_tarot_reminder_enabled';
 
+  /// New things in the library, see neues_im_bestand.dart.
+  static const neuesArten = ['neu_buch', 'neu_akte', 'neu_ort', 'neu_video'];
+  static const _kGesammelt = 'push_pref_neu_gesammelt';
+
   // In-Memory-Cache für synchrone Reads aus PushNotificationManager
   bool _master = true;
   bool _chat = true;
@@ -38,6 +42,8 @@ class PushPreferencesService {
   bool _article = true;
   bool _system = true;
   bool _dailyTarot = true;
+  final Map<String, bool> _neues = {};
+  bool _gesammelt = true;
   bool _initialized = false;
 
   // Stream für UI um auf Änderungen zu reagieren
@@ -60,6 +66,10 @@ class PushPreferencesService {
       _article = prefs.getBool(_kEnabledArticle) ?? true;
       _system = prefs.getBool(_kEnabledSystem) ?? true;
       _dailyTarot = prefs.getBool(_kDailyTarot) ?? true;
+      for (final art in neuesArten) {
+        _neues[art] = prefs.getBool('push_pref_$art') ?? true;
+      }
+      _gesammelt = prefs.getBool(_kGesammelt) ?? true;
       if (kDebugMode) {
         debugPrint('🔔 PushPreferences hydriert (master=$_master)');
       }
@@ -95,6 +105,11 @@ class PushPreferencesService {
       case 'achievement':
       case 'system':
         return _system;
+      case 'neu_buch':
+      case 'neu_akte':
+      case 'neu_ort':
+      case 'neu_video':
+        return neues(type);
       default:
         // Unbekannte Typen durchlassen (Forward-Compat)
         return true;
@@ -112,6 +127,10 @@ class PushPreferencesService {
   bool get article => _article;
   bool get system => _system;
   bool get dailyTarot => _dailyTarot;
+  bool neues(String art) => _neues[art] ?? true;
+
+  /// One message a day for everything new instead of one each.
+  bool get neuesGesammelt => _gesammelt;
 
   // ── Writes (UI ruft diese Setter) ──────────────────────────────────────
 
@@ -163,6 +182,16 @@ class PushPreferencesService {
   Future<void> setDailyTarot(bool v) async {
     _dailyTarot = v;
     await _persist(_kDailyTarot, v);
+  }
+
+  Future<void> setNeues(String art, bool v) async {
+    _neues[art] = v;
+    await _persist('push_pref_$art', v);
+  }
+
+  Future<void> setNeuesGesammelt(bool v) async {
+    _gesammelt = v;
+    await _persist(_kGesammelt, v);
   }
 
   Future<void> _persist(String key, bool value) async {

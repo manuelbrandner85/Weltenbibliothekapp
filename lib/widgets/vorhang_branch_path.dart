@@ -1,6 +1,6 @@
 // Vorhang-Branch-Path — vertikaler Skill-Tree-Pfad statt ListTile-Liste.
 //
-// Rendert eine Branch (5 Module) als verbundene Knotenkette: links die
+// Rendert einen Bereich als verbundene Knotenkette: links die
 // Lichtspur mit Status-Dots (gold = completed, dimmed = available,
 // grau = locked), rechts die Modul-Karte. Boss-Module bekommen einen
 // größeren Dot mit Krone.
@@ -31,6 +31,7 @@ class VorhangBranchPath extends StatelessWidget {
           for (int i = 0; i < modules.length; i++)
             _PathRow(
               module: modules[i],
+              nummer: i + 1,
               isFirst: i == 0,
               isLast: i == modules.length - 1,
               accent: accent,
@@ -45,6 +46,9 @@ class VorhangBranchPath extends StatelessWidget {
 
 class _PathRow extends StatelessWidget {
   final Map<String, dynamic> module;
+
+  /// Place in the branch, starting at 1.
+  final int nummer;
   final bool isFirst;
   final bool isLast;
   final Color accent;
@@ -53,6 +57,7 @@ class _PathRow extends StatelessWidget {
 
   const _PathRow({
     required this.module,
+    required this.nummer,
     required this.isFirst,
     required this.isLast,
     required this.accent,
@@ -67,7 +72,6 @@ class _PathRow extends StatelessWidget {
     final isBoss = module['is_boss_module'] == true;
     final title = (module['title'] as String?) ?? '?';
     final subtitle = (module['subtitle'] as String?) ?? '';
-    final code = (module['module_code'] as String?) ?? '';
     final xp = (module['xp_reward'] as num?)?.toInt() ?? 50;
 
     final dotColor = isCompleted
@@ -191,7 +195,7 @@ class _PathRow extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
-                                code,
+                                'Lektion $nummer',
                                 style: TextStyle(
                                   color: accent,
                                   fontSize: 12,
@@ -214,7 +218,7 @@ class _PathRow extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: const Text(
-                                  'Boss',
+                                  'Abschluss',
                                   style: TextStyle(
                                     color: Colors.black,
                                     fontSize: 12,
@@ -226,7 +230,7 @@ class _PathRow extends StatelessWidget {
                             ],
                             const Spacer(),
                             Text(
-                              '+$xp XP',
+                              '$xp Punkte',
                               style: TextStyle(
                                 color: accent.withValues(alpha: 0.9),
                                 fontSize: 14,

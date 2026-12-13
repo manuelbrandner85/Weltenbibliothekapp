@@ -322,7 +322,7 @@ LIMIT 1000
     for (final row in rows) {
       final centerImg = value(row, 'centerImg');
       if (centerImage == null && centerImg.isNotEmpty) {
-        centerImage = _commonsThumb(centerImg, 160);
+        centerImage = _commonsThumb(centerImg, 250);
       }
       final id = value(row, 'target').split('/').last;
       final label = value(row, 'targetLabel');
@@ -338,7 +338,7 @@ LIMIT 1000
         type: known == null || known.type == 'concept' ? type : known.type,
         weight: known?.weight ?? 0.65 - (nodes.length * 0.015).clamp(0.0, 0.4),
         imageUrl:
-            known?.imageUrl ?? (img.isEmpty ? null : _commonsThumb(img, 96)),
+            known?.imageUrl ?? (img.isEmpty ? null : _commonsThumb(img, 120)),
       );
       final relation =
           _relations[value(row, 'prop').split('/').last] ?? 'verbunden';
@@ -365,7 +365,7 @@ LIMIT 1000
 
   /// Baut aus einer Wikimedia-Commons-File-URL einen Thumbnail-Link.
   /// Beispiel-Input: http://commons.wikimedia.org/wiki/Special:FilePath/Foo.jpg
-  /// Output: dieselbe URL + ?width=160 (Commons skaliert serverseitig).
+  /// Output: dieselbe URL + ?width=250 (Commons allows only 120, 250, 330, 500, 960 …).
   /// Wird vom Verflechtungs-Netz fuer Knoten-Avatare verwendet (P18-Bilder).
   String _commonsThumb(String filePathUrl, int width) {
     if (filePathUrl.isEmpty) return filePathUrl;

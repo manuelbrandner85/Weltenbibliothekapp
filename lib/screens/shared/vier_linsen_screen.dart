@@ -5,8 +5,19 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../services/app_suche/app_suche_quellen.dart';
 import '../../services/cross_world_topics_service.dart';
+import '../../widgets/global_search_sheet.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
+
+/// Where the sentence of Ursprung leads, per topic: source and id of the
+/// search register, then the words on the button.
+const ursprungZiele = {
+  'mond': ('werkzeug', 'ursprung/Sternenhimmel heute', 'Den Mond heute sehen'),
+  'schlange': ('lehre', 'gilgamesch/7', 'Gilgamesch und die Schlange'),
+  'wasser': ('lehre', 'gilgamesch/6', 'Die Sintflut im Gilgamesch-Epos'),
+  'tod-wiedergeburt': ('lehre', 'upanishaden/4', 'Karma in den Upanishaden'),
+};
 
 class VierLinsenScreen extends StatelessWidget {
   final CrossWorldTopic topic;
@@ -49,7 +60,7 @@ class VierLinsenScreen extends StatelessWidget {
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
-          'Vier Linsen',
+          'Vier Blickwinkel',
           style: GoogleFonts.inter(
             fontWeight: FontWeight.w300,
             fontSize: 16,
@@ -64,7 +75,7 @@ class VierLinsenScreen extends StatelessWidget {
           _buildHeader(),
           const SizedBox(height: 20),
           for (final w in entries) ...[
-            _buildLensPanel(w, topic.lenses[w]!),
+            _buildLensPanel(context, w, topic.lenses[w]!),
             const SizedBox(height: 14),
           ],
         ],
@@ -100,7 +111,7 @@ class VierLinsenScreen extends StatelessWidget {
         ],
         const SizedBox(height: 16),
         Text(
-          'Dasselbe Thema -- vier Perspektiven.',
+          'Ein Thema, vier Blickwinkel.',
           textAlign: TextAlign.center,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.4),
@@ -112,7 +123,30 @@ class VierLinsenScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildLensPanel(String world, String text) {
+  /// Straight to the content, or to the search when there is no fixed one.
+  Widget _weiter(BuildContext context, Color color) {
+    final ziel = ursprungZiele[topic.slug];
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: TextButton.icon(
+        icon: Icon(Icons.arrow_forward_rounded, color: color),
+        label: Text(
+          ziel?.$3 ?? 'Alles zu „${topic.title}“ in der App',
+          style: const TextStyle(color: Colors.white, fontSize: 15),
+        ),
+        onPressed: () async {
+          if (ziel != null &&
+              await appSuche.oeffne(context, ziel.$1, ziel.$2)) {
+            return;
+          }
+          if (!context.mounted) return;
+          await GlobalSearchSheet.open(context, frage: topic.title);
+        },
+      ),
+    );
+  }
+
+  Widget _buildLensPanel(BuildContext context, String world, String text) {
     final color = _worldColors[world] ?? Colors.white;
     return Container(
       padding: const EdgeInsets.all(18),
@@ -183,6 +217,7 @@ class VierLinsenScreen extends StatelessWidget {
               height: 1.6,
             ),
           ),
+          if (world == 'ursprung') _weiter(context, color),
         ],
       ),
     );

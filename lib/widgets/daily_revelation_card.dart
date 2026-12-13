@@ -4,14 +4,19 @@
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
+import '../data/ursprung_gedanken.dart';
 import 'wb/wb_box_decoration.dart';
 import 'wb/wb_panel.dart';
+import 'welten/wissen_bausteine.dart';
 
 // dart2js-Bug-Workaround: Named Records kompilieren nicht zuverlaessig.
 class Principle {
   final String title;
   final String body;
-  const Principle({required this.title, required this.body});
+
+  /// Page with the details, if the text states a fact.
+  final String? quelle;
+  const Principle({required this.title, required this.body, this.quelle});
 }
 
 class DailyRevelationCard extends StatelessWidget {
@@ -29,60 +34,7 @@ class DailyRevelationCard extends StatelessWidget {
     return set[now.difference(DateTime(now.year)).inDays % set.length];
   }
 
-  /// Bewusstseins-/Quanten-Impulse fuer die Ursprung-Welt.
-  static const List<Principle> ursprungInsights = [
-    Principle(
-      title: 'Worauf du achtest',
-      body: 'Messen verändert kleinste Teilchen. Mit Gedanken hat das nichts '
-          'zu tun. Aber worauf du achtest, bestimmt, was du vom Tag '
-          'mitbekommst.',
-    ),
-    Principle(
-      title: 'Stufe 10: Kopf wach, Körper schläft',
-      body: 'Dein Körper wird schwer und ruhig, dein Kopf bleibt wach. Damit '
-          'beginnt jede tiefere Übung.',
-    ),
-    Principle(
-      title: 'Resonanz',
-      body: 'Gleiche Frequenzen verstärken sich. Was du innerlich kultivierst, '
-          'zieht im Außen Entsprechendes an: Schwingung sucht Schwingung.',
-    ),
-    Principle(
-      title: 'Der Beobachter hinter dem Denken',
-      body: 'Du bist nicht deine Gedanken: du bist das Gewahrsein, das sie '
-          'bemerkt. In diesem Raum liegt deine eigentliche Freiheit.',
-    ),
-    Principle(
-      title: 'Nichtlokalität',
-      body: 'Verschränkte Teilchen reagieren über jede Distanz hinweg '
-          'augenblicklich. Bewusstsein kennt möglicherweise keinen Raum.',
-    ),
-    Principle(
-      title: 'Kohärenz von Herz und Hirn',
-      body: 'Ein ruhiger, gleichmäßiger Herzrhythmus synchronisiert die '
-          'Gehirnwellen. Kohärenz ist messbar: und trainierbar.',
-    ),
-    Principle(
-      title: 'Die Schwelle der Stille',
-      body: 'Zwischen zwei Gedanken liegt eine Lücke. Wer sie weitet, betritt '
-          'den Ursprungsraum, aus dem alle Form entsteht.',
-    ),
-    Principle(
-      title: 'Intention als Saat',
-      body: 'Klar formulierte Absicht wirkt wie ein Same im Feld der '
-          'Möglichkeiten. Patterning macht aus Wunsch gerichtete Energie.',
-    ),
-    Principle(
-      title: 'Theta: das Tor zum Unbewussten',
-      body: '4-7 Hz: die Frequenz tiefer Meditation und Heilung. Hier '
-          'reorganisiert sich, was im Wachzustand verschlossen bleibt.',
-    ),
-    Principle(
-      title: 'Du bist mehr als dein Körper',
-      body: 'Das Gateway-Experiment postuliert: Bewusstsein nutzt das Gehirn, '
-          'ist aber nicht darauf beschränkt. Erfahre es selbst.',
-    ),
-  ];
+  static const List<Principle> ursprungInsights = ursprungGedanken;
 
   // Kuratierte Macht-Prinzipien (Kurzform, inspiriert von Greene/Cialdini/
   // Sun Tzu). Erweiterbar.
@@ -216,6 +168,19 @@ class DailyRevelationCard extends StatelessWidget {
               ),
             ),
           ),
+          if (principle.quelle != null)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: () => oeffneQuelle(context, principle.quelle!),
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  minimumSize: const Size(48, 48),
+                  foregroundColor: context.wb.palette(world).primary,
+                ),
+                child: const Text('Mehr dazu lesen'),
+              ),
+            ),
         ],
       ),
     );

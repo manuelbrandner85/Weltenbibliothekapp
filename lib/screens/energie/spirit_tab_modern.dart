@@ -81,6 +81,637 @@ import 'frequency_generator_screen.dart'; // 🎵 FREQUENCY GENERATOR
 import 'planetary_transit_screen.dart'; // 🪐 Planeten & Transite
 import 'energie_recherche_screen.dart'; // 🔮 Spirituelle Recherche
 
+/// All Spirit tools by title; texts are in spirit_tool_info.dart.
+final List<Map<String, dynamic>> _spiritTools = [
+  // === KOSMISCHE ENERGIE-WERKZEUGE (key-frei, Live-Daten) ===
+  {
+    'icon': Icons.nightlight_round,
+    'iconEmoji': '🌙',
+    'title': 'Mondphasen',
+    'color': const Color(0xFF7C4DFF),
+    'category': 'astro',
+    'screen': const MoonPhaseScreen(),
+  },
+  {
+    'icon': Icons.graphic_eq_rounded,
+    'iconEmoji': '〰️',
+    'title': 'Erd-Resonanz',
+    'color': const Color(0xFFB388FF),
+    'category': 'energie',
+    'screen': const SchumannResonanceScreen(),
+  },
+  {
+    'icon': Icons.self_improvement_rounded,
+    'iconEmoji': '🧘',
+    'title': 'Tages-Mantra',
+    'color': const Color(0xFF9575CD),
+    'category': 'meditation',
+    'screen': const DailyMantraScreen(),
+  },
+  // === KERN-TOOLS (6 Original-Calculators) ===
+  {
+    'icon': Icons.calculate,
+    'iconEmoji': '🔢',
+    'title': 'Numerologie',
+    'color': const Color(0xFFAD22C5),
+    'category': 'numerologie',
+    'screen': const NumerologyCalculatorScreen(),
+  },
+  // 🎓 Numerologie-Quiz -- Wissens-Check mit Gamification
+  {
+    'icon': Icons.school_rounded,
+    'iconEmoji': '🎓',
+    'title': 'Numerologie-Quiz',
+    'color': const Color(0xFFE091EE),
+    'category': 'numerologie',
+    'screen': const NumerologyQuizScreen(),
+  },
+  // 🏠 Alltags-Numerologie -- Adresse, Telefon, Kennzeichen
+  {
+    'icon': Icons.home_rounded,
+    'iconEmoji': '🏠',
+    'title': 'Alltags-Numerologie',
+    'color': const Color(0xFF7C4DFF),
+    'category': 'numerologie',
+    'screen': const EverydayNumerologyScreen(),
+  },
+  {
+    'icon': Icons.psychology,
+    'iconEmoji': '🧠',
+    'title': 'Archetypen',
+    'color': const Color(0xFF6E39CD),
+    'category': 'psyche',
+    'screen': const ArchetypeCalculatorScreen(),
+  },
+  // 🧠 Archetypen-Quiz — Pearson-12-Test mit Szenario-Fragen
+  {
+    'icon': Icons.quiz,
+    'iconEmoji': '🎭',
+    'title': 'Archetypen-Quiz',
+    'color': const Color(0xFF6E39CD),
+    'category': 'psyche',
+    'screen': const ArchetypeQuizScreen(),
+  },
+  {
+    'icon': Icons.spa,
+    'iconEmoji': '🌈',
+    'title': 'Chakren',
+    'color': const Color(0xFFE91E63),
+    'category': 'energie',
+    'screen': const ChakraHubScreen(),
+  },
+  {
+    'icon': Icons.account_tree,
+    'iconEmoji': '🌳',
+    'title': 'Kabbala',
+    'color': const Color(0xFF00D3ED),
+    'category': 'numerologie',
+    'screen': const KabbalahCalculatorScreen(),
+  },
+  {
+    'icon': Icons.auto_awesome,
+    'iconEmoji': '✨',
+    'title': 'Hermetik',
+    'color': const Color(0xFFFF9800),
+    'category': 'psyche',
+    'screen': const HermeticCalculatorScreen(),
+  },
+  // ✨ Reality-Check — Erweiterung zu Hermetik: aktuelle Lebenssituation
+  // gegen die 7 Prinzipien prüfen, top-2-Hinweise + Praxis-Vorschlag.
+  {
+    'icon': Icons.psychology_outlined,
+    'iconEmoji': '🔍',
+    'title': 'Reality-Check',
+    'color': const Color(0xFFFF9800),
+    'category': 'psyche',
+    'screen': const HermeticRealityCheckScreen(),
+  },
+  {
+    'icon': Icons.translate,
+    'iconEmoji': '📖',
+    'title': 'Gematria',
+    'color': const Color(0xFF4CAF50),
+    'category': 'numerologie',
+    'screen': const GematriaCalculatorScreen(),
+  },
+
+  // 📚 LERNREIHEN — Zentraler Einstieg in 17 tagesweise Lernpfade
+  // (Chakren 7d, Hermetik 7d, Schamanen 7d, Ahnen 7d, Numerologie 9d,
+  //  Earthing 10d, Archetypen 12d, Olymp 12d, Geometrie 12d, Kabbala 22d
+  //  + Phase-2: Meditation/Mantras/Affirmationen/Tarot/Runen/Yoga/I-Ging)
+  {
+    'icon': Icons.menu_book,
+    'iconEmoji': '📚',
+    'title': 'Lernreihen',
+    'color': const Color(0xFF4DB6AC),
+    'category': 'wissen',
+    'screen': const LernreihenIndexScreen(),
+  },
+
+  // === KONSOLIDIERT: 10 frühere Universal-Tools zu 1 Spirit-Profil ===
+  // Energiefeld + Polaritäten + Transformation + Unterbewusstsein +
+  // Innere Karten + Zyklen + Orientierung + Meta-Spiegel + Wahrnehmung +
+  // Selbstbeobachtung — jetzt als 10 Tabs in einem Bericht.
+  {
+    'icon': Icons.auto_graph,
+    'iconEmoji': '🌟',
+    'title': 'Spirit-Profil',
+    'color': const Color(0xFFAD22C5),
+    'category': 'psyche',
+    'screen': const SpiritProfileScreen(),
+  },
+
+  // ═══════════════════════════════════════════════════════════
+  // 🆕 15 NEUE SPIRIT-TOOLS (v44) - IM GRID WIE ORIGINAL-TOOLS
+  // ═══════════════════════════════════════════════════════════
+
+  // 🌕 Mondkalender (v19 – echte Ephemeriden + Rituale + Tagebuch)
+  {
+    'icon': Icons.nightlight_round,
+    'iconEmoji': '🌕',
+    'title': 'Mondkalender',
+    'color': const Color(0xFF37474F),
+    'category': 'astro',
+    'screen': const MoonCalendarToolScreen(),
+  },
+
+  // 🔮 Tarot-Tagesziehung
+  {
+    'icon': Icons.auto_awesome,
+    'iconEmoji': '🔮',
+    'title': 'Tarot',
+    'color': const Color(0xFF4A148C),
+    'category': 'orakel',
+    'screen': const TarotDailyDrawScreen(),
+  },
+
+  // 🪀 Pendel-Orakel
+  {
+    'icon': Icons.touch_app,
+    'iconEmoji': '🪀',
+    'title': 'Pendel',
+    'color': const Color(0xFF8E5BD0),
+    'category': 'orakel',
+    'screen': const PendulumOracleScreen(),
+  },
+
+  // 💎 Kristall-Datenbank
+  {
+    'icon': Icons.diamond,
+    'iconEmoji': '💎',
+    'title': 'Kristalle',
+    'color': const Color(0xFF107EEB),
+    'category': 'energie',
+    'screen': const CrystalDatabaseScreen(),
+  },
+  // 💎 Kristall-Foto-Erkennung — Cloudflare Workers AI Vision
+  {
+    'icon': Icons.camera,
+    'iconEmoji': '🔍',
+    'title': 'Kristall-Foto-KI',
+    'color': const Color(0xFF107EEB),
+    'category': 'energie',
+    'screen': const CrystalPhotoIdScreen(),
+  },
+
+  // 📿 Meditation-Timer
+  {
+    'icon': Icons.timer,
+    'iconEmoji': '📿',
+    'title': 'Meditation',
+    'color': const Color(0xFF4527A0),
+    'category': 'meditation',
+    'screen': const MeditationTimerScreen(),
+  },
+  // 🧘 Audio-Meditationen — 5 TTS-geleitete Sessions (5-10 Min)
+  {
+    'icon': Icons.headphones,
+    'iconEmoji': '🎧',
+    'title': 'Audio-Meditation',
+    'color': const Color(0xFF4527A0),
+    'category': 'meditation',
+    'screen': const AudioMeditationScreen(),
+  },
+
+  // 🌈 Aura-Quiz (12 Fragen → dominante Aura-Farbe via Farbpsychologie)
+  {
+    'icon': Icons.color_lens,
+    'iconEmoji': '🌈',
+    'title': 'Aura-Quiz',
+    'color': const Color(0xFFAD1457),
+    'category': 'energie',
+    'screen': const AuraQuizScreen(),
+  },
+
+  // 🧬 Epigenetik & Gen-Expression (ersetzt 12-Strang-DNA, evidenzbasiert)
+  {
+    'icon': Icons.biotech,
+    'iconEmoji': '🧬',
+    'title': 'Epigenetik',
+    'color': const Color(0xFF00695C),
+    'category': 'psyche',
+    'screen': const EpigenetikCoachScreen(),
+  },
+
+  // 🎵 Frequenz-Generator
+  {
+    'icon': Icons.graphic_eq,
+    'iconEmoji': '🎵',
+    'title': 'Frequenzen',
+    'color': const Color(0xFFD32F2F),
+    'category': 'energie',
+    'screen': null, // Create on tap (not const-constructable)
+    'screenBuilder': () => const FrequencyGeneratorScreen(),
+  },
+
+  // 🌌 Akasha-Chronik cinematic — Journal + AI-Reflexion + Mood-Tracker
+  {
+    'icon': Icons.menu_book,
+    'iconEmoji': '🌌',
+    'title': 'Akasha-Chronik',
+    'color': const Color(0xFF7C4DFF),
+    'category': 'orakel',
+    'screen': const AkashaChronicleScreen(),
+  },
+
+  // 🕉️ Mantra-Bibliothek (Original)
+  {
+    'icon': Icons.record_voice_over,
+    'iconEmoji': '🕉️',
+    'title': 'Mantras',
+    'color': const Color(0xFFE65100),
+    'category': 'meditation',
+    'screen': const MantraLibraryScreen(),
+  },
+  // 🕉️ Mantra-Guide (v95) -- einsteigerfreundlich
+  {
+    'icon': Icons.menu_book_rounded,
+    'iconEmoji': '🕉️',
+    'title': 'Mantra-Guide',
+    'color': const Color(0xFFAD22C5),
+    'category': 'meditation',
+    'screen': const MantraGuideScreen(),
+  },
+  // 🕉️ Mantra-Praxis (advanced) — Audio + 108-Mala + Tagesmantra
+  {
+    'icon': Icons.spa,
+    'iconEmoji': '📿',
+    'title': 'Mantra-Praxis',
+    'color': const Color(0xFFFFB300),
+    'category': 'meditation',
+    'screen': const MantraPracticeScreen(),
+  },
+
+  // 🔯 Heilige Geometrie · Interaktiver Konstruktor (cinematic)
+  {
+    'icon': Icons.hexagon_outlined,
+    'iconEmoji': '🔯',
+    'title': 'Heilige Geometrie',
+    'color': const Color(0xFF00838F),
+    'category': 'energie',
+    'screen': const SacredGeometryConstructorScreen(),
+  },
+  // 🌀 Animierte Geometrie — Live-Stroke-Animation der 8 Hauptformen
+  {
+    'icon': Icons.architecture,
+    'iconEmoji': '🌀',
+    'title': 'Animierte Geometrie',
+    'color': const Color(0xFF00ACC1),
+    'category': 'energie',
+    'screen': const AnimatedSacredGeometryScreen(),
+  },
+
+  // 🌍 Erdung-Übungen
+  {
+    'icon': Icons.nature_people,
+    'iconEmoji': '🌍',
+    'title': 'Erdung',
+    'color': const Color(0xFF558B2F),
+    'category': 'meditation',
+    'screen': const GroundingExercisesScreen(),
+  },
+
+  // 🦋 Transformation-Journey cinematic — 5-Dim + Streak + Korrelationen
+  {
+    'icon': Icons.trending_up,
+    'iconEmoji': '🦋',
+    'title': 'Transformation',
+    'color': const Color(0xFFFF7043),
+    'category': 'psyche',
+    'screen': const TransformationJourneyScreen(),
+  },
+  // 📸 Vor/Nach-Foto — Body/Mind/Soul Timeline mit Vergleich
+  {
+    'icon': Icons.photo_camera,
+    'iconEmoji': '📸',
+    'title': 'Vor/Nach-Foto',
+    'color': const Color(0xFFF57C00),
+    'category': 'wissen',
+    'screen': const PhotoProgressScreen(),
+  },
+
+  // 🔱 Heilige Symbole multikulturell (ersetzt esoterische Lichtsprache,
+  // mit echten etymologischen/historischen Bedeutungen via Wikipedia-API)
+  {
+    'icon': Icons.brightness_high,
+    'iconEmoji': '🔱',
+    'title': 'Heilige Symbole',
+    'color': const Color(0xFFFDD835),
+    'category': 'energie',
+    'screen': const SacredSymbolsScreen(),
+  },
+
+  // 🧘‍♀️ Yoga Asana
+  {
+    'icon': Icons.self_improvement,
+    'iconEmoji': '🧘‍♀️',
+    'title': 'Yoga Asanas',
+    'color': const Color(0xFF00695C),
+    'category': 'meditation',
+    'screen': const YogaAsanaGuideScreen(),
+  },
+
+  // 🌺 Göttinnen & Götter Orakel
+  {
+    'icon': Icons.auto_awesome,
+    'iconEmoji': '🌺',
+    'title': 'Götter-Orakel',
+    'color': const Color(0xFF7316AC),
+    'category': 'orakel',
+    'screen': const GoddessOracleScreen(),
+  },
+  // 🏛️ Götter-KI-Dialog — chatte mit der Persona eines gewählten Gottes
+  {
+    'icon': Icons.forum,
+    'iconEmoji': '🏛️',
+    'title': 'Götter-Dialog',
+    'color': const Color(0xFF7316AC),
+    'category': 'orakel',
+    'screen': const GodOracleChatScreen(),
+  },
+
+  // ═══════════════════════════════════════════════════════════
+  // 🆕 V115 MEGA UPDATE - NEUE SPIRIT-TOOLS
+  // ═══════════════════════════════════════════════════════════
+
+  // 💭 Traumdeutung (v20 – Symbol-Lexikon + Auto-Tagging)
+  {
+    'icon': Icons.bedtime,
+    'iconEmoji': '💭',
+    'title': 'Traumdeutung',
+    'color': const Color(0xFF1A237E),
+    'category': 'psyche',
+    'screen': const DreamInterpretationToolScreen(),
+  },
+  // 💭 Traum-Muster — KI-Jungianische Analyse über die letzten 60 Träume
+  {
+    'icon': Icons.analytics,
+    'iconEmoji': '🔮',
+    'title': 'Traum-Muster KI',
+    'color': const Color(0xFF1A237E),
+    'category': 'psyche',
+    'screen': const DreamPatternAnalysisScreen(),
+  },
+
+  // 🧘 Körperscan (v21 – Chakra-Symptom-Scanner)
+  {
+    'icon': Icons.sensors,
+    'iconEmoji': '🧘',
+    'title': 'Körperscan',
+    'color': const Color(0xFFE91E63),
+    'category': 'meditation',
+    'screen': const BodyScanToolScreen(),
+  },
+  // 🧘 Audio-Körperscan — 10 Min TTS-geführte Vipassana
+  {
+    'icon': Icons.spatial_audio,
+    'iconEmoji': '🎙️',
+    'title': 'Audio-Körperscan',
+    'color': const Color(0xFFE91E63),
+    'category': 'meditation',
+    'screen': const AudioBodyScanScreen(),
+  },
+
+  // 🔮 Tarot-Legesysteme — 1/3/5/10-Karten-Spreads
+  {
+    'icon': Icons.style,
+    'iconEmoji': '🃏',
+    'title': 'Tarot-Orakel',
+    'color': const Color(0xFF8E5AE2),
+    'category': 'orakel',
+    'screen': const TarotOracleScreen(),
+  },
+  // 📚 Tarot-Lexikon -- alle 78 Karten browsebar (v95)
+  {
+    'icon': Icons.menu_book_rounded,
+    'iconEmoji': '📚',
+    'title': 'Tarot-Lexikon',
+    'color': const Color(0xFFE091EE),
+    'category': 'orakel',
+    'screen': const TarotLexiconScreen(),
+  },
+
+  // 🕯️ Ahnenarbeit (v23 – Ahnen, Muster, Rituale)
+  {
+    'icon': Icons.family_restroom,
+    'iconEmoji': '🕯️',
+    'title': 'Ahnenarbeit',
+    'color': const Color(0xFFD4A24C),
+    'category': 'wissen',
+    'screen': const AncestralWorkToolScreen(),
+  },
+
+  // 🥁 Schamanische Reise · AI-Guided 5-Phasen cinematic
+  {
+    'icon': Icons.nightlight_round,
+    'iconEmoji': '🥁',
+    'title': 'Schamanen-Reise',
+    'color': const Color(0xFF6D4C41),
+    'category': 'meditation',
+    'screen': const ShamanicGuidedJourneyScreen(),
+  },
+  // 🥁 Klassische Trommel-Reise (Timer + Manuelles Journal)
+  {
+    'icon': Icons.timer_rounded,
+    'iconEmoji': '🥁',
+    'title': 'Trommel-Timer',
+    'color': const Color(0xFF8E5AE2),
+    'category': 'meditation',
+    'screen': const ShamanicJourneyToolScreen(),
+  },
+
+  // ♓ Geburtshoroskop 360° — Cinematic Visual-Chart
+  {
+    'icon': Icons.brightness_2,
+    'iconEmoji': '♓',
+    'title': 'Geburtshoroskop 360°',
+    'color': const Color(0xFF895AD9),
+    'category': 'astro',
+    'screen': const BirthChart360Screen(),
+  },
+
+  // 🌀 Human Design — cinematic Body-Graph mit Visual-Zentren
+  {
+    'icon': Icons.bubble_chart_rounded,
+    'iconEmoji': '🌀',
+    'title': 'Human Design',
+    'color': const Color(0xFF00ACC1),
+    'category': 'astro',
+    'screen': const HumanDesignBodyGraphScreen(),
+  },
+
+  // ᚱ Runen-Orakel cinematic — Cast-Animation, 3 Spreads, AI, Bind-Rune
+  {
+    'icon': Icons.auto_stories,
+    'iconEmoji': 'ᚱ',
+    'title': 'Runen-Orakel',
+    'color': const Color(0xFF1B5E20),
+    'category': 'orakel',
+    'screen': const RunesOracleScreen(),
+  },
+  // ᚠ Galdr-Meditation -- Runen-Gesang (v95)
+  {
+    'icon': Icons.self_improvement_rounded,
+    'iconEmoji': 'ᚠ',
+    'title': 'Galdr-Meditation',
+    'color': const Color(0xFFEBBE3A),
+    'category': 'meditation',
+    'screen': const GaldrMeditationScreen(),
+  },
+  // 🪬 Bind-Rune (v95)
+  {
+    'icon': Icons.auto_awesome_rounded,
+    'iconEmoji': '🪬',
+    'title': 'Bind-Rune',
+    'color': const Color(0xFFEBBE3A),
+    'category': 'orakel',
+    'screen': const BindRuneScreen(),
+  },
+  // 💎 Kristall-Finder (v95)
+  {
+    'icon': Icons.diamond_outlined,
+    'iconEmoji': '💎',
+    'title': 'Kristall-Finder',
+    'color': const Color(0xFFAD22C5),
+    'category': 'energie',
+    'screen': const CrystalFinderScreen(),
+  },
+  // 🪨 Kristall-Kombi (v95)
+  {
+    'icon': Icons.style_rounded,
+    'iconEmoji': '🪨',
+    'title': 'Kristall-Kombi',
+    'color': const Color(0xFFE091EE),
+    'category': 'energie',
+    'screen': const CrystalCombinerScreen(),
+  },
+  // 🎂 Geburtsstein-Matcher (v95)
+  {
+    'icon': Icons.cake_rounded,
+    'iconEmoji': '🎂',
+    'title': 'Geburtsstein-Matcher',
+    'color': const Color(0xFFEBBE3A),
+    'category': 'energie',
+    'screen': const BirthstoneMatcherScreen(),
+  },
+
+  // 📚 Meine Kristall-Sammlung (v95)
+  {
+    'icon': Icons.collections_bookmark_rounded,
+    'iconEmoji': '📚',
+    'title': 'Meine Kristalle',
+    'color': const Color(0xFFEBBE3A),
+    'category': 'energie',
+    'screen': const MyCrystalsScreen(),
+  },
+
+  // 💫 Affirmationen · Cinematic AI-Studio
+  {
+    'icon': Icons.format_quote,
+    'iconEmoji': '💫',
+    'title': 'Affirmationen',
+    'color': const Color(0xFFE91E63),
+    'category': 'psyche',
+    'screen': const AffirmationsStudioScreen(),
+  },
+  // 💫 Voice-Affirmationen — eigene Stimme aufnehmen + loopen
+  {
+    'icon': Icons.mic_external_on,
+    'iconEmoji': '🎤',
+    'title': 'Voice-Affirmation',
+    'color': const Color(0xFFE91E63),
+    'category': 'psyche',
+    'screen': const VoiceAffirmationScreen(),
+  },
+
+  {
+    'icon': Icons.favorite,
+    'iconEmoji': '💞',
+    'title': 'Ihr zwei',
+    'color': const Color(0xFFE91E63),
+    'category': 'astro',
+    'screen': const SpiritPairScreen(),
+  },
+  // 📊 Biorhythmus cinematic — 6 Zyklen, 90-Tage-Chart, Critical Days
+  {
+    'icon': Icons.show_chart,
+    'iconEmoji': '📊',
+    'title': 'Biorhythmus',
+    'color': const Color(0xFF1EDCF4),
+    'category': 'astro',
+    'screen': const BiorhythmChartScreen(),
+  },
+
+  // ☯ I-Ging Münzwurf-Orakel (cinematic) · Wandlung + AI + Verlauf
+  // (Simple I-Ging entfernt v5.43.1 - Muenzwurf ist die bessere Variante)
+  {
+    'icon': Icons.casino,
+    'iconEmoji': '🪙',
+    'title': 'I-Ging Münzwurf',
+    'color': const Color(0xFF7C4DFF),
+    'category': 'orakel',
+    'screen': const IChingOracleScreen(),
+  },
+
+  // ═══════════════════════════════════════════════════════════
+  // 🌌 KOSMOS-TOOLS — Planeten & Recherche
+  // ═══════════════════════════════════════════════════════════
+
+  // 🪐 Planeten & Transite
+  {
+    'icon': Icons.public,
+    'iconEmoji': '🪐',
+    'title': 'Planeten & Transite',
+    'color': const Color(0xFF1A237E),
+    'category': 'astro',
+    'screen': const PlanetaryTransitScreen(),
+  },
+
+  // 🔮 Spirituelle Recherche
+  {
+    'icon': Icons.search,
+    'iconEmoji': '🔮',
+    'title': 'Spirituelle Recherche',
+    'color': const Color(0xFF4A148C),
+    'category': 'wissen',
+    'screen': const EnergieRechercheScreen(),
+  },
+];
+
+Widget _spiritScreen(String title) {
+  final tool = _spiritTools.firstWhere((t) => t['title'] == title);
+  return tool['screen'] as Widget? ??
+      (tool['screenBuilder'] as Widget Function())();
+}
+
+/// Opens a tool from anywhere, also when the Spirit page was never shown.
+Future<void> oeffneSpiritWerkzeug(BuildContext context, String title) =>
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => SpiritToolHost(title: title, screenOf: _spiritScreen),
+      ),
+    );
+
 /// Moderner Spirit-Tab mit ALLEN 16 originalen Tools
 class SpiritTabModern extends StatefulWidget {
   const SpiritTabModern({super.key});
@@ -110,7 +741,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
   final _searchCtrl = TextEditingController();
   String _query = '';
 
-  late final List<Map<String, dynamic>> _allTools;
+  final _allTools = _spiritTools;
 
   // "Zuletzt benutzt": geordnete Tool-IDs (most-recent-first).
   List<String> _recentToolIds = [];
@@ -127,13 +758,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
       curve: Curves.easeOutCubic,
     );
     _entryCtrl.forward();
-    _initializeTools();
-    openSpiritTool = (context, title) => Navigator.push(
-          context,
-          MaterialPageRoute<void>(
-            builder: (_) => SpiritToolHost(title: title, screenOf: _screenOf),
-          ),
-        );
+    openSpiritTool = oeffneSpiritWerkzeug;
     _loadProfile();
     _loadRecentTools();
   }
@@ -166,624 +791,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     _entryCtrl.dispose();
     _searchCtrl.dispose();
     super.dispose();
-  }
-
-  void _initializeTools() {
-    _allTools = [
-      // === KOSMISCHE ENERGIE-WERKZEUGE (key-frei, Live-Daten) ===
-      {
-        'icon': Icons.nightlight_round,
-        'iconEmoji': '🌙',
-        'title': 'Mondphasen',
-        'color': const Color(0xFF7C4DFF),
-        'category': 'astro',
-        'screen': const MoonPhaseScreen(),
-      },
-      {
-        'icon': Icons.graphic_eq_rounded,
-        'iconEmoji': '〰️',
-        'title': 'Erd-Resonanz',
-        'color': const Color(0xFFB388FF),
-        'category': 'energie',
-        'screen': const SchumannResonanceScreen(),
-      },
-      {
-        'icon': Icons.self_improvement_rounded,
-        'iconEmoji': '🧘',
-        'title': 'Tages-Mantra',
-        'color': const Color(0xFF9575CD),
-        'category': 'meditation',
-        'screen': const DailyMantraScreen(),
-      },
-      // === KERN-TOOLS (6 Original-Calculators) ===
-      {
-        'icon': Icons.calculate,
-        'iconEmoji': '🔢',
-        'title': 'Numerologie',
-        'color': const Color(0xFFAD22C5),
-        'category': 'numerologie',
-        'screen': const NumerologyCalculatorScreen(),
-      },
-      // 🎓 Numerologie-Quiz -- Wissens-Check mit Gamification
-      {
-        'icon': Icons.school_rounded,
-        'iconEmoji': '🎓',
-        'title': 'Numerologie-Quiz',
-        'color': const Color(0xFFE091EE),
-        'category': 'numerologie',
-        'screen': const NumerologyQuizScreen(),
-      },
-      // 🏠 Alltags-Numerologie -- Adresse, Telefon, Kennzeichen
-      {
-        'icon': Icons.home_rounded,
-        'iconEmoji': '🏠',
-        'title': 'Alltags-Numerologie',
-        'color': const Color(0xFF7C4DFF),
-        'category': 'numerologie',
-        'screen': const EverydayNumerologyScreen(),
-      },
-      {
-        'icon': Icons.psychology,
-        'iconEmoji': '🧠',
-        'title': 'Archetypen',
-        'color': const Color(0xFF6E39CD),
-        'category': 'psyche',
-        'screen': const ArchetypeCalculatorScreen(),
-      },
-      // 🧠 Archetypen-Quiz — Pearson-12-Test mit Szenario-Fragen
-      {
-        'icon': Icons.quiz,
-        'iconEmoji': '🎭',
-        'title': 'Archetypen-Quiz',
-        'color': const Color(0xFF6E39CD),
-        'category': 'psyche',
-        'screen': const ArchetypeQuizScreen(),
-      },
-      {
-        'icon': Icons.spa,
-        'iconEmoji': '🌈',
-        'title': 'Chakren',
-        'color': const Color(0xFFE91E63),
-        'category': 'energie',
-        'screen': const ChakraHubScreen(),
-      },
-      {
-        'icon': Icons.account_tree,
-        'iconEmoji': '🌳',
-        'title': 'Kabbala',
-        'color': const Color(0xFF00D3ED),
-        'category': 'numerologie',
-        'screen': const KabbalahCalculatorScreen(),
-      },
-      {
-        'icon': Icons.auto_awesome,
-        'iconEmoji': '✨',
-        'title': 'Hermetik',
-        'color': const Color(0xFFFF9800),
-        'category': 'psyche',
-        'screen': const HermeticCalculatorScreen(),
-      },
-      // ✨ Reality-Check — Erweiterung zu Hermetik: aktuelle Lebenssituation
-      // gegen die 7 Prinzipien prüfen, top-2-Hinweise + Praxis-Vorschlag.
-      {
-        'icon': Icons.psychology_outlined,
-        'iconEmoji': '🔍',
-        'title': 'Reality-Check',
-        'color': const Color(0xFFFF9800),
-        'category': 'psyche',
-        'screen': const HermeticRealityCheckScreen(),
-      },
-      {
-        'icon': Icons.translate,
-        'iconEmoji': '📖',
-        'title': 'Gematria',
-        'color': const Color(0xFF4CAF50),
-        'category': 'numerologie',
-        'screen': const GematriaCalculatorScreen(),
-      },
-
-      // 📚 LERNREIHEN — Zentraler Einstieg in 17 tagesweise Lernpfade
-      // (Chakren 7d, Hermetik 7d, Schamanen 7d, Ahnen 7d, Numerologie 9d,
-      //  Earthing 10d, Archetypen 12d, Olymp 12d, Geometrie 12d, Kabbala 22d
-      //  + Phase-2: Meditation/Mantras/Affirmationen/Tarot/Runen/Yoga/I-Ging)
-      {
-        'icon': Icons.menu_book,
-        'iconEmoji': '📚',
-        'title': 'Lernreihen',
-        'color': const Color(0xFF4DB6AC),
-        'category': 'wissen',
-        'screen': const LernreihenIndexScreen(),
-      },
-
-      // === KONSOLIDIERT: 10 frühere Universal-Tools zu 1 Spirit-Profil ===
-      // Energiefeld + Polaritäten + Transformation + Unterbewusstsein +
-      // Innere Karten + Zyklen + Orientierung + Meta-Spiegel + Wahrnehmung +
-      // Selbstbeobachtung — jetzt als 10 Tabs in einem Bericht.
-      {
-        'icon': Icons.auto_graph,
-        'iconEmoji': '🌟',
-        'title': 'Spirit-Profil',
-        'color': const Color(0xFFAD22C5),
-        'category': 'psyche',
-        'screen': const SpiritProfileScreen(),
-      },
-
-      // ═══════════════════════════════════════════════════════════
-      // 🆕 15 NEUE SPIRIT-TOOLS (v44) - IM GRID WIE ORIGINAL-TOOLS
-      // ═══════════════════════════════════════════════════════════
-
-      // 🌕 Mondkalender (v19 – echte Ephemeriden + Rituale + Tagebuch)
-      {
-        'icon': Icons.nightlight_round,
-        'iconEmoji': '🌕',
-        'title': 'Mondkalender',
-        'color': const Color(0xFF37474F),
-        'category': 'astro',
-        'screen': const MoonCalendarToolScreen(),
-      },
-
-      // 🔮 Tarot-Tagesziehung
-      {
-        'icon': Icons.auto_awesome,
-        'iconEmoji': '🔮',
-        'title': 'Tarot',
-        'color': const Color(0xFF4A148C),
-        'category': 'orakel',
-        'screen': const TarotDailyDrawScreen(),
-      },
-
-      // 🪀 Pendel-Orakel
-      {
-        'icon': Icons.touch_app,
-        'iconEmoji': '🪀',
-        'title': 'Pendel',
-        'color': const Color(0xFF8E5BD0),
-        'category': 'orakel',
-        'screen': const PendulumOracleScreen(),
-      },
-
-      // 💎 Kristall-Datenbank
-      {
-        'icon': Icons.diamond,
-        'iconEmoji': '💎',
-        'title': 'Kristalle',
-        'color': const Color(0xFF107EEB),
-        'category': 'energie',
-        'screen': const CrystalDatabaseScreen(),
-      },
-      // 💎 Kristall-Foto-Erkennung — Cloudflare Workers AI Vision
-      {
-        'icon': Icons.camera,
-        'iconEmoji': '🔍',
-        'title': 'Kristall-Foto-KI',
-        'color': const Color(0xFF107EEB),
-        'category': 'energie',
-        'screen': const CrystalPhotoIdScreen(),
-      },
-
-      // 📿 Meditation-Timer
-      {
-        'icon': Icons.timer,
-        'iconEmoji': '📿',
-        'title': 'Meditation',
-        'color': const Color(0xFF4527A0),
-        'category': 'meditation',
-        'screen': const MeditationTimerScreen(),
-      },
-      // 🧘 Audio-Meditationen — 5 TTS-geleitete Sessions (5-10 Min)
-      {
-        'icon': Icons.headphones,
-        'iconEmoji': '🎧',
-        'title': 'Audio-Meditation',
-        'color': const Color(0xFF4527A0),
-        'category': 'meditation',
-        'screen': const AudioMeditationScreen(),
-      },
-
-      // 🌈 Aura-Quiz (12 Fragen → dominante Aura-Farbe via Farbpsychologie)
-      {
-        'icon': Icons.color_lens,
-        'iconEmoji': '🌈',
-        'title': 'Aura-Quiz',
-        'color': const Color(0xFFAD1457),
-        'category': 'energie',
-        'screen': const AuraQuizScreen(),
-      },
-
-      // 🧬 Epigenetik & Gen-Expression (ersetzt 12-Strang-DNA, evidenzbasiert)
-      {
-        'icon': Icons.biotech,
-        'iconEmoji': '🧬',
-        'title': 'Epigenetik',
-        'color': const Color(0xFF00695C),
-        'category': 'psyche',
-        'screen': const EpigenetikCoachScreen(),
-      },
-
-      // 🎵 Frequenz-Generator
-      {
-        'icon': Icons.graphic_eq,
-        'iconEmoji': '🎵',
-        'title': 'Frequenzen',
-        'color': const Color(0xFFD32F2F),
-        'category': 'energie',
-        'screen': null, // Create on tap (not const-constructable)
-        'screenBuilder': () => const FrequencyGeneratorScreen(),
-      },
-
-      // 🌌 Akasha-Chronik cinematic — Journal + AI-Reflexion + Mood-Tracker
-      {
-        'icon': Icons.menu_book,
-        'iconEmoji': '🌌',
-        'title': 'Akasha-Chronik',
-        'color': const Color(0xFF7C4DFF),
-        'category': 'orakel',
-        'screen': const AkashaChronicleScreen(),
-      },
-
-      // 🕉️ Mantra-Bibliothek (Original)
-      {
-        'icon': Icons.record_voice_over,
-        'iconEmoji': '🕉️',
-        'title': 'Mantras',
-        'color': const Color(0xFFE65100),
-        'category': 'meditation',
-        'screen': const MantraLibraryScreen(),
-      },
-      // 🕉️ Mantra-Guide (v95) -- einsteigerfreundlich
-      {
-        'icon': Icons.menu_book_rounded,
-        'iconEmoji': '🕉️',
-        'title': 'Mantra-Guide',
-        'color': const Color(0xFFAD22C5),
-        'category': 'meditation',
-        'screen': const MantraGuideScreen(),
-      },
-      // 🕉️ Mantra-Praxis (advanced) — Audio + 108-Mala + Tagesmantra
-      {
-        'icon': Icons.spa,
-        'iconEmoji': '📿',
-        'title': 'Mantra-Praxis',
-        'color': const Color(0xFFFFB300),
-        'category': 'meditation',
-        'screen': const MantraPracticeScreen(),
-      },
-
-      // 🔯 Heilige Geometrie · Interaktiver Konstruktor (cinematic)
-      {
-        'icon': Icons.hexagon_outlined,
-        'iconEmoji': '🔯',
-        'title': 'Heilige Geometrie',
-        'color': const Color(0xFF00838F),
-        'category': 'energie',
-        'screen': const SacredGeometryConstructorScreen(),
-      },
-      // 🌀 Animierte Geometrie — Live-Stroke-Animation der 8 Hauptformen
-      {
-        'icon': Icons.architecture,
-        'iconEmoji': '🌀',
-        'title': 'Animierte Geometrie',
-        'color': const Color(0xFF00ACC1),
-        'category': 'energie',
-        'screen': const AnimatedSacredGeometryScreen(),
-      },
-
-      // 🌍 Erdung-Übungen
-      {
-        'icon': Icons.nature_people,
-        'iconEmoji': '🌍',
-        'title': 'Erdung',
-        'color': const Color(0xFF558B2F),
-        'category': 'meditation',
-        'screen': const GroundingExercisesScreen(),
-      },
-
-      // 🦋 Transformation-Journey cinematic — 5-Dim + Streak + Korrelationen
-      {
-        'icon': Icons.trending_up,
-        'iconEmoji': '🦋',
-        'title': 'Transformation',
-        'color': const Color(0xFFFF7043),
-        'category': 'psyche',
-        'screen': const TransformationJourneyScreen(),
-      },
-      // 📸 Vor/Nach-Foto — Body/Mind/Soul Timeline mit Vergleich
-      {
-        'icon': Icons.photo_camera,
-        'iconEmoji': '📸',
-        'title': 'Vor/Nach-Foto',
-        'color': const Color(0xFFF57C00),
-        'category': 'wissen',
-        'screen': const PhotoProgressScreen(),
-      },
-
-      // 🔱 Heilige Symbole multikulturell (ersetzt esoterische Lichtsprache,
-      // mit echten etymologischen/historischen Bedeutungen via Wikipedia-API)
-      {
-        'icon': Icons.brightness_high,
-        'iconEmoji': '🔱',
-        'title': 'Heilige Symbole',
-        'color': const Color(0xFFFDD835),
-        'category': 'energie',
-        'screen': const SacredSymbolsScreen(),
-      },
-
-      // 🧘‍♀️ Yoga Asana
-      {
-        'icon': Icons.self_improvement,
-        'iconEmoji': '🧘‍♀️',
-        'title': 'Yoga Asanas',
-        'color': const Color(0xFF00695C),
-        'category': 'meditation',
-        'screen': const YogaAsanaGuideScreen(),
-      },
-
-      // 🌺 Göttinnen & Götter Orakel
-      {
-        'icon': Icons.auto_awesome,
-        'iconEmoji': '🌺',
-        'title': 'Götter-Orakel',
-        'color': const Color(0xFF7316AC),
-        'category': 'orakel',
-        'screen': const GoddessOracleScreen(),
-      },
-      // 🏛️ Götter-KI-Dialog — chatte mit der Persona eines gewählten Gottes
-      {
-        'icon': Icons.forum,
-        'iconEmoji': '🏛️',
-        'title': 'Götter-Dialog',
-        'color': const Color(0xFF7316AC),
-        'category': 'orakel',
-        'screen': const GodOracleChatScreen(),
-      },
-
-      // ═══════════════════════════════════════════════════════════
-      // 🆕 V115 MEGA UPDATE - NEUE SPIRIT-TOOLS
-      // ═══════════════════════════════════════════════════════════
-
-      // 💭 Traumdeutung (v20 – Symbol-Lexikon + Auto-Tagging)
-      {
-        'icon': Icons.bedtime,
-        'iconEmoji': '💭',
-        'title': 'Traumdeutung',
-        'color': const Color(0xFF1A237E),
-        'category': 'psyche',
-        'screen': const DreamInterpretationToolScreen(),
-      },
-      // 💭 Traum-Muster — KI-Jungianische Analyse über die letzten 60 Träume
-      {
-        'icon': Icons.analytics,
-        'iconEmoji': '🔮',
-        'title': 'Traum-Muster KI',
-        'color': const Color(0xFF1A237E),
-        'category': 'psyche',
-        'screen': const DreamPatternAnalysisScreen(),
-      },
-
-      // 🧘 Körperscan (v21 – Chakra-Symptom-Scanner)
-      {
-        'icon': Icons.sensors,
-        'iconEmoji': '🧘',
-        'title': 'Körperscan',
-        'color': const Color(0xFFE91E63),
-        'category': 'meditation',
-        'screen': const BodyScanToolScreen(),
-      },
-      // 🧘 Audio-Körperscan — 10 Min TTS-geführte Vipassana
-      {
-        'icon': Icons.spatial_audio,
-        'iconEmoji': '🎙️',
-        'title': 'Audio-Körperscan',
-        'color': const Color(0xFFE91E63),
-        'category': 'meditation',
-        'screen': const AudioBodyScanScreen(),
-      },
-
-      // 🔮 Tarot-Legesysteme — 1/3/5/10-Karten-Spreads
-      {
-        'icon': Icons.style,
-        'iconEmoji': '🃏',
-        'title': 'Tarot-Orakel',
-        'color': const Color(0xFF8E5AE2),
-        'category': 'orakel',
-        'screen': const TarotOracleScreen(),
-      },
-      // 📚 Tarot-Lexikon -- alle 78 Karten browsebar (v95)
-      {
-        'icon': Icons.menu_book_rounded,
-        'iconEmoji': '📚',
-        'title': 'Tarot-Lexikon',
-        'color': const Color(0xFFE091EE),
-        'category': 'orakel',
-        'screen': const TarotLexiconScreen(),
-      },
-
-      // 🕯️ Ahnenarbeit (v23 – Ahnen, Muster, Rituale)
-      {
-        'icon': Icons.family_restroom,
-        'iconEmoji': '🕯️',
-        'title': 'Ahnenarbeit',
-        'color': const Color(0xFFD4A24C),
-        'category': 'wissen',
-        'screen': const AncestralWorkToolScreen(),
-      },
-
-      // 🥁 Schamanische Reise · AI-Guided 5-Phasen cinematic
-      {
-        'icon': Icons.nightlight_round,
-        'iconEmoji': '🥁',
-        'title': 'Schamanen-Reise',
-        'color': const Color(0xFF6D4C41),
-        'category': 'meditation',
-        'screen': const ShamanicGuidedJourneyScreen(),
-      },
-      // 🥁 Klassische Trommel-Reise (Timer + Manuelles Journal)
-      {
-        'icon': Icons.timer_rounded,
-        'iconEmoji': '🥁',
-        'title': 'Trommel-Timer',
-        'color': const Color(0xFF8E5AE2),
-        'category': 'meditation',
-        'screen': const ShamanicJourneyToolScreen(),
-      },
-
-      // ♓ Geburtshoroskop 360° — Cinematic Visual-Chart
-      {
-        'icon': Icons.brightness_2,
-        'iconEmoji': '♓',
-        'title': 'Geburtshoroskop 360°',
-        'color': const Color(0xFF895AD9),
-        'category': 'astro',
-        'screen': const BirthChart360Screen(),
-      },
-
-      // 🌀 Human Design — cinematic Body-Graph mit Visual-Zentren
-      {
-        'icon': Icons.bubble_chart_rounded,
-        'iconEmoji': '🌀',
-        'title': 'Human Design',
-        'color': const Color(0xFF00ACC1),
-        'category': 'astro',
-        'screen': const HumanDesignBodyGraphScreen(),
-      },
-
-      // ᚱ Runen-Orakel cinematic — Cast-Animation, 3 Spreads, AI, Bind-Rune
-      {
-        'icon': Icons.auto_stories,
-        'iconEmoji': 'ᚱ',
-        'title': 'Runen-Orakel',
-        'color': const Color(0xFF1B5E20),
-        'category': 'orakel',
-        'screen': const RunesOracleScreen(),
-      },
-      // ᚠ Galdr-Meditation -- Runen-Gesang (v95)
-      {
-        'icon': Icons.self_improvement_rounded,
-        'iconEmoji': 'ᚠ',
-        'title': 'Galdr-Meditation',
-        'color': const Color(0xFFEBBE3A),
-        'category': 'meditation',
-        'screen': const GaldrMeditationScreen(),
-      },
-      // 🪬 Bind-Rune (v95)
-      {
-        'icon': Icons.auto_awesome_rounded,
-        'iconEmoji': '🪬',
-        'title': 'Bind-Rune',
-        'color': const Color(0xFFEBBE3A),
-        'category': 'orakel',
-        'screen': const BindRuneScreen(),
-      },
-      // 💎 Kristall-Finder (v95)
-      {
-        'icon': Icons.diamond_outlined,
-        'iconEmoji': '💎',
-        'title': 'Kristall-Finder',
-        'color': const Color(0xFFAD22C5),
-        'category': 'energie',
-        'screen': const CrystalFinderScreen(),
-      },
-      // 🪨 Kristall-Kombi (v95)
-      {
-        'icon': Icons.style_rounded,
-        'iconEmoji': '🪨',
-        'title': 'Kristall-Kombi',
-        'color': const Color(0xFFE091EE),
-        'category': 'energie',
-        'screen': const CrystalCombinerScreen(),
-      },
-      // 🎂 Geburtsstein-Matcher (v95)
-      {
-        'icon': Icons.cake_rounded,
-        'iconEmoji': '🎂',
-        'title': 'Geburtsstein-Matcher',
-        'color': const Color(0xFFEBBE3A),
-        'category': 'energie',
-        'screen': const BirthstoneMatcherScreen(),
-      },
-
-      // 📚 Meine Kristall-Sammlung (v95)
-      {
-        'icon': Icons.collections_bookmark_rounded,
-        'iconEmoji': '📚',
-        'title': 'Meine Kristalle',
-        'color': const Color(0xFFEBBE3A),
-        'category': 'energie',
-        'screen': const MyCrystalsScreen(),
-      },
-
-      // 💫 Affirmationen · Cinematic AI-Studio
-      {
-        'icon': Icons.format_quote,
-        'iconEmoji': '💫',
-        'title': 'Affirmationen',
-        'color': const Color(0xFFE91E63),
-        'category': 'psyche',
-        'screen': const AffirmationsStudioScreen(),
-      },
-      // 💫 Voice-Affirmationen — eigene Stimme aufnehmen + loopen
-      {
-        'icon': Icons.mic_external_on,
-        'iconEmoji': '🎤',
-        'title': 'Voice-Affirmation',
-        'color': const Color(0xFFE91E63),
-        'category': 'psyche',
-        'screen': const VoiceAffirmationScreen(),
-      },
-
-      {
-        'icon': Icons.favorite,
-        'iconEmoji': '💞',
-        'title': 'Ihr zwei',
-        'color': const Color(0xFFE91E63),
-        'category': 'astro',
-        'screen': const SpiritPairScreen(),
-      },
-      // 📊 Biorhythmus cinematic — 6 Zyklen, 90-Tage-Chart, Critical Days
-      {
-        'icon': Icons.show_chart,
-        'iconEmoji': '📊',
-        'title': 'Biorhythmus',
-        'color': const Color(0xFF1EDCF4),
-        'category': 'astro',
-        'screen': const BiorhythmChartScreen(),
-      },
-
-      // ☯ I-Ging Münzwurf-Orakel (cinematic) · Wandlung + AI + Verlauf
-      // (Simple I-Ging entfernt v5.43.1 - Muenzwurf ist die bessere Variante)
-      {
-        'icon': Icons.casino,
-        'iconEmoji': '🪙',
-        'title': 'I-Ging Münzwurf',
-        'color': const Color(0xFF7C4DFF),
-        'category': 'orakel',
-        'screen': const IChingOracleScreen(),
-      },
-
-      // ═══════════════════════════════════════════════════════════
-      // 🌌 KOSMOS-TOOLS — Planeten & Recherche
-      // ═══════════════════════════════════════════════════════════
-
-      // 🪐 Planeten & Transite
-      {
-        'icon': Icons.public,
-        'iconEmoji': '🪐',
-        'title': 'Planeten & Transite',
-        'color': const Color(0xFF1A237E),
-        'category': 'astro',
-        'screen': const PlanetaryTransitScreen(),
-      },
-
-      // 🔮 Spirituelle Recherche
-      {
-        'icon': Icons.search,
-        'iconEmoji': '🔮',
-        'title': 'Spirituelle Recherche',
-        'color': const Color(0xFF4A148C),
-        'category': 'wissen',
-        'screen': const EnergieRechercheScreen(),
-      },
-    ];
   }
 
   Future<void> _loadProfile() async {
@@ -1376,12 +1383,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     );
   }
 
-  Widget _screenOf(String title) {
-    final tool = _tool(title);
-    return tool['screen'] as Widget? ??
-        (tool['screenBuilder'] as Widget Function())();
-  }
-
   Future<void> _openTool(Map<String, dynamic> tool) async {
     FocusScope.of(context).unfocus();
     _recordToolUsage(tool);
@@ -1390,7 +1391,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
       MaterialPageRoute<void>(
         builder: (_) => SpiritToolHost(
           title: tool['title'] as String,
-          screenOf: _screenOf,
+          screenOf: _spiritScreen,
           onOpened: (t) => _recordToolUsage(_tool(t)),
         ),
       ),

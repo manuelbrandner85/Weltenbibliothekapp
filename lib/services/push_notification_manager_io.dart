@@ -20,9 +20,11 @@ import 'package:http/http.dart' as http;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 import '../config/api_config.dart';
 import 'push_preferences_service.dart';
+import 'raunacht_tagebuch.dart';
 import 'storage_service.dart';
 
 typedef DeepLinkHandler = void Function(Map<String, dynamic> data);
@@ -309,6 +311,11 @@ class PushNotificationManager with WidgetsBindingObserver {
     }
 
     await _startDailyTarotOnce();
+    try {
+      await RaunachtErinnerung.plane();
+    } catch (e) {
+      if (kDebugMode) debugPrint('raunacht reminder failed: $e');
+    }
     await _initFirebase();
 
     final client = Supabase.instance.client;
@@ -756,6 +763,11 @@ class PushNotificationManager with WidgetsBindingObserver {
   Future<void> showTest() => _showSystemNotification(
       'Weltenbibliothek', 'Benachrichtigungen funktionieren.', {}, null);
 
+  /// Something new in the library, found by the app itself.
+  Future<void> showNeues(
+          String title, String body, Map<String, dynamic> data) =>
+      _showSystemNotification(title, body, data, jsonEncode(data));
+
   /// Plant eine taegliche lokale Erinnerung, die zur Tarot-Tageskarte fuehrt.
   Future<void> scheduleDailyTarot() async {
     try {
@@ -781,6 +793,53 @@ class PushNotificationManager with WidgetsBindingObserver {
       await _localPlugin.cancel(dailyTarotNotifId);
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ cancelDailyTarot fehlgeschlagen: $e');
+    }
+  }
+
+  // ── Planned notifications ───────────────────────────────────────────────────
+
+  /// Shows one notification at [when]. Returns false if it was not planned.
+  Future<bool> scheduleOnce({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime when,
+    required String route,
+  }) async {
+    try {
+      await _localPlugin.zonedSchedule(
+        id,
+        title,
+        body,
+        // The moment is fixed, so the zone of the phone does not matter.
+        tz.TZDateTime.from(when, tz.UTC),
+        _systemDetails(body: body),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+        payload: jsonEncode({'type': 'reminder', 'route': route}),
+      );
+      return true;
+    } catch (e) {
+      if (kDebugMode) debugPrint('scheduleOnce failed: $e');
+      return false;
+    }
+  }
+
+  Future<void> cancelPlanned(int id) async {
+    try {
+      await _localPlugin.cancel(id);
+    } catch (e) {
+      if (kDebugMode) debugPrint('cancelPlanned failed: $e');
+    }
+  }
+
+  /// Whether the phone lets this app show notifications.
+  Future<bool> mayNotify() async {
+    try {
+      return await Permission.notification.isGranted;
+    } catch (_) {
+      return false;
     }
   }
 

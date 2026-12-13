@@ -147,6 +147,16 @@ const symboleJudentum = <Symbolzeichen>[
     such: ['leben', 'achtzehn', 'hebräisch'],
     wikidata: 'Q15304537',
     bild: Symbolbild(
+      'Silver necklace with a Chai Hamsa pendant, March 2024 15.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Silver_necklace_with_a_Chai_Hamsa_pendant%2C_March_2024_15.jpg/500px-Silver_necklace_with_a_Chai_Hamsa_pendant%2C_March_2024_15.jpg',
+      urheber: 'Chenspec',
+      lizenz: 'CC BY-SA 4.0',
+      zeigt: 'Silberner Anhänger. Das blaue Wort in der Hand ist Chai',
+      foto: true,
+      gross: true,
+    ),
+    zeichnung: Symbolbild(
       'Hebrew Chai Symbol.svg',
       klein:
           'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Hebrew_Chai_Symbol.svg/500px-Hebrew_Chai_Symbol.svg.png',

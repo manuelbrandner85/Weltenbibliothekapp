@@ -1,10 +1,9 @@
-// "Heute fuer dich" - personal daily dashboard on the portal.
+// "Heute für dich": the cards of the day on the portal.
 //
-// Horizontally scrolling row of compact cards: moon phase, daily impulse,
-// today's world highlight and live voice rooms. Each card opens the
-// matching world through [onOpenWorld] (0 materie, 1 energie, 2 vorhang,
-// 3 ursprung). All data sources fail soft: a card hides or shows a calm
-// fallback instead of an error.
+// Every card names real content of the app and opens exactly that: the next
+// lesson, the event, symbol, file and place of the day, moon and mantra.
+// Content comes from the register of the search, so new files and places take
+// part on their own. A card without an answer from the server stays away.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
@@ -12,16 +11,26 @@ import 'dart:async';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../data/symbole/symbol_lexikon.dart' show symbolDesTages;
+import '../../screens/energie/energie_day_screen.dart';
+import '../../screens/shared/unified_world_map_screen.dart';
+import '../../screens/wissen/wissen_ort.dart' show weltAus;
+import '../../services/app_suche/app_suche.dart';
+import '../../services/app_suche/app_suche_quellen.dart';
 import '../../services/daily_mantra_service.dart';
+import '../../services/lehre_progress.dart';
+import '../../services/live_room.dart';
 import '../../services/moon_calculator.dart';
 import '../../services/voice_session_service.dart';
+import '../../services/world_today.dart';
 import '../wb/wb.dart';
 import '../wb/wb_emoji_icon.dart';
 
 class TodayForYouPanel extends StatefulWidget {
-  const TodayForYouPanel({super.key, required this.onOpenWorld});
+  const TodayForYouPanel({super.key, this.heute});
 
-  final void Function(int worldIndex) onOpenWorld;
+  /// Day to show, today if missing.
+  final DateTime? heute;
 
   @override
   State<TodayForYouPanel> createState() => _TodayForYouPanelState();
@@ -29,7 +38,6 @@ class TodayForYouPanel extends StatefulWidget {
 
 class _TodayForYouPanelState extends State<TodayForYouPanel> {
   static const _worldKeys = ['materie', 'energie', 'vorhang', 'ursprung'];
-  static const _worldNames = ['Materie', 'Energie', 'Vorhang', 'Ursprung'];
   static const _worlds = [
     WBWorld.materie,
     WBWorld.energie,
@@ -60,30 +68,112 @@ class _TodayForYouPanelState extends State<TodayForYouPanel> {
     'Dezember',
   ];
 
-  // Rotating daily highlight (one world per day).
-  static const _featureTitles = [
-    'OSINT-Recherche',
-    'Chakra-Balance',
-    'Symbol-Lexikon',
-    'Bewusstseins-Atlas',
-  ];
-  static const _featureSubtitles = [
-    'Quellen hinter den Nachrichten',
-    'Energiezentren erkennen und aktivieren',
-    'Geheime Bedeutungen entschlüsseln',
-    'CIA-Dokumente und Quantenbewusstsein',
-  ];
-  static const _featureEmojis = ['🔎', '🌈', '🔣', '🧠'];
-
   late final MoonSnapshot _moon = calculateMoonSnapshot(DateTime.now().toUtc());
-  final _mantra = mantraOfTheDay();
+  late final _tag = widget.heute ?? DateTime.now();
+  late final _mantra = mantraOfTheDay(_tag);
+
+  List<_Karte> _ausDerApp = const [];
+  _Karte? _weiter;
+  _Karte? _ereignis;
   // worldIndex -> number of people in live rooms
   final Map<int, int> _live = {};
 
   @override
   void initState() {
     super.initState();
+    unawaited(_inhalte());
+    unawaited(_geschehen());
     unawaited(_load());
+  }
+
+  /// One entry of [quelle] for this day, the same for everybody.
+  SuchTreffer? _desTages(String quelle, int versatz,
+      [bool Function(SuchTreffer)? nur]) {
+    final q = appSuche.quelle(quelle);
+    if (q is! LokaleQuelle) return null;
+    final wahl = [
+      for (final t in q.eintraege)
+        if (nur == null || nur(t)) t,
+    ];
+    if (wahl.isEmpty) return null;
+    final tag = DateTime.utc(_tag.year, _tag.month, _tag.day)
+        .difference(DateTime.utc(2024))
+        .inDays;
+    return wahl[(tag * 7919 + versatz) % wahl.length];
+  }
+
+  _Karte? _karte(String kopf, IconData icon, SuchTreffer? t) => t == null
+      ? null
+      : _Karte(
+          kopf: kopf,
+          icon: icon,
+          titel: t.titel,
+          zusatz: t.untertitel.split(' · ').last,
+          welt: t.welt,
+          oeffnen: t.oeffnen,
+        );
+
+  Future<void> _inhalte() async {
+    final fertig = await LehreProgress.load();
+    if (!mounted) return;
+    final symbol =
+        await appSuche.eintrag('symbol', id: symbolDesTages(_tag).id);
+    final mantra = await appSuche.eintrag('spirit', id: 'mantra/${_mantra.id}');
+    if (!mounted) return;
+    setState(() {
+      _weiter = _naechsteLektion(fertig);
+      _ausDerApp = [
+        // Only single files, not the areas that hold them.
+        _karte('Akte des Tages', Icons.folder_open_rounded,
+            _desTages('akte', 3, (t) => t.id.contains('/'))),
+        _karte('Symbol des Tages', Icons.change_history_outlined, symbol),
+        _karte('Ort des Tages', Icons.place_outlined, _desTages('ort', 11)),
+        _karte('Mantra des Tages', Icons.self_improvement, mantra),
+      ].nonNulls.toList();
+    });
+  }
+
+  /// The teaching with the most finished lessons that is not complete yet.
+  _Karte? _naechsteLektion(Set<String> fertig) {
+    final q = appSuche.quelle('lehre');
+    if (q is! LokaleQuelle || fertig.isEmpty) return null;
+    final lektionen = <String, List<SuchTreffer>>{};
+    for (final t in q.eintraege) {
+      final i = t.id.indexOf('/');
+      if (i > 0) (lektionen[t.id.substring(0, i)] ??= []).add(t);
+    }
+    SuchTreffer? naechste;
+    var meiste = 0;
+    for (final e in lektionen.entries) {
+      final n = LehreProgress.doneIn(fertig, e.key);
+      if (n <= meiste || n >= e.value.length) continue;
+      final i = [
+        for (var i = 0; i < e.value.length; i++)
+          if (!fertig.contains(LehreProgress.keyOf(e.key, i))) i,
+      ].first;
+      naechste = e.value[i];
+      meiste = n;
+    }
+    return _karte('Weiterlernen', Icons.school_rounded, naechste);
+  }
+
+  Future<void> _geschehen() async {
+    try {
+      final alle = await loadWorldToday();
+      if (!mounted || alle.isEmpty) return;
+      final e = alle.first;
+      setState(() => _ereignis = _Karte(
+            kopf: 'Gerade auf der Erde',
+            icon: Icons.public,
+            titel: e.title,
+            zusatz: '${dayAndTime(e.when.toLocal())}, ${e.source}',
+            welt: 'materie',
+            oeffnen: suchSeite(() => UnifiedWorldMapScreen(
+                world: 'materie', lat: e.lat, lon: e.lon)),
+          ));
+    } catch (err) {
+      debugPrint('Ereignis des Tages: $err');
+    }
   }
 
   Future<void> _load() async {
@@ -98,9 +188,7 @@ class _TodayForYouPanelState extends State<TodayForYouPanel> {
 
   @override
   Widget build(BuildContext context) {
-    final now = DateTime.now();
-    final dayOfYear = now.difference(DateTime(now.year, 1, 1)).inDays;
-    final featureIdx = dayOfYear % _featureTitles.length;
+    final now = _tag;
     final dateLabel =
         '${_weekdays[now.weekday - 1]}, ${now.day}. ${_months[now.month - 1]}';
 
@@ -112,37 +200,29 @@ class _TodayForYouPanelState extends State<TodayForYouPanel> {
         _TodayCard(
           world: _worlds[e.key],
           eyebrow: 'Live jetzt',
-          emoji: '🔴',
+          icon: Icons.sensors_rounded,
           title: '${e.value} ${e.value == 1 ? 'Person' : 'Personen'} live',
-          subtitle: 'Sprachraum in ${_worldNames[e.key]}',
+          subtitle: 'Livestream in ${worldNames[_worldKeys[e.key]]}',
           pulse: true,
-          onTap: () => widget.onOpenWorld(e.key),
+          onTap: () => openLive(context, _worldKeys[e.key]),
         ),
-      _TodayCard(
-        world: _worlds[featureIdx],
-        eyebrow: 'Heute in ${_worldNames[featureIdx]}',
-        emoji: _featureEmojis[featureIdx],
-        title: _featureTitles[featureIdx],
-        subtitle: _featureSubtitles[featureIdx],
-        onTap: () => widget.onOpenWorld(featureIdx),
-      ),
+      for (final k in [_weiter, _ereignis, ..._ausDerApp].nonNulls)
+        _TodayCard(
+          world: weltAus(k.welt),
+          eyebrow: k.kopf,
+          icon: k.icon,
+          title: k.titel,
+          subtitle: k.zusatz,
+          onTap: () => k.oeffnen(context),
+        ),
       _TodayCard(
         world: WBWorld.energie,
         eyebrow: 'Mond',
         emoji: _moon.phaseEmoji,
         title: _moon.phaseLabel,
-        subtitle:
-            'im ${_moon.moonSignName} ${_moon.moonSignSymbol} · ${_moon.illuminationPercent} beleuchtet',
-        onTap: () => widget.onOpenWorld(1),
-      ),
-      _TodayCard(
-        world: WBWorld.ursprung,
-        eyebrow: 'Mantra des Tages',
-        emoji: '✨',
-        title: _mantra.translit,
-        subtitle: _mantra.simpleTranslation.replaceAll('--', '–'),
-        titleMaxLines: 3,
-        onTap: () => widget.onOpenWorld(1),
+        subtitle: 'im ${_moon.moonSignName}, '
+            '${_moon.illuminationPercent} beleuchtet',
+        onTap: () => suchSeite(() => const EnergieDayScreen())(context),
       ),
     ];
 
@@ -174,6 +254,24 @@ class _TodayForYouPanelState extends State<TodayForYouPanel> {
   }
 }
 
+class _Karte {
+  const _Karte({
+    required this.kopf,
+    required this.icon,
+    required this.titel,
+    required this.zusatz,
+    required this.welt,
+    required this.oeffnen,
+  });
+
+  final String kopf;
+  final IconData icon;
+  final String titel;
+  final String zusatz;
+  final String welt;
+  final SuchOeffner oeffnen;
+}
+
 /// Small entrance animation for horizontally listed cards.
 class WBStaggerItem extends StatelessWidget {
   const WBStaggerItem({super.key, required this.index, required this.child});
@@ -202,22 +300,24 @@ class _TodayCard extends StatelessWidget {
   const _TodayCard({
     required this.world,
     required this.eyebrow,
-    required this.emoji,
+    this.emoji = '',
+    this.icon,
     required this.title,
     required this.onTap,
     this.subtitle,
     this.pulse = false,
-    this.titleMaxLines = 2,
   });
 
   final WBWorld world;
   final String eyebrow;
+
+  /// Shown when there is no [icon], for example the phase of the moon.
   final String emoji;
+  final IconData? icon;
   final String title;
   final String? subtitle;
   final VoidCallback onTap;
   final bool pulse;
-  final int titleMaxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -247,7 +347,9 @@ class _TodayCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  WBEmojiIcon(emoji, size: 18),
+                  icon == null
+                      ? WBEmojiIcon(emoji, size: 18)
+                      : Icon(icon, size: 18, color: p.label),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
@@ -270,7 +372,7 @@ class _TodayCard extends StatelessWidget {
                 flex: 4,
                 child: Text(
                   title,
-                  maxLines: titleMaxLines,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.inter(
                     fontSize: 14,

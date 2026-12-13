@@ -396,7 +396,7 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
             const SizedBox(width: 12),
             Expanded(
               child: AnimatedCounterCard(
-                title: 'Streak',
+                title: 'Tage in Folge',
                 value: _stats['currentStreak'] ?? 0,
                 icon: Icons.local_fire_department,
                 color: Colors.deepOrange,

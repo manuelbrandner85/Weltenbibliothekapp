@@ -165,7 +165,7 @@ class RealtimeUpdatesService {
       _activities.add(ActivityItem(
         id: 'streak_${currentStreak}_days',
         type: ActivityType.streakMilestone,
-        title: 'Streak-Meilenstein',
+        title: 'Viele Tage in Folge',
         description: '$currentStreak Tage in Folge! 🎉',
         timestamp: DateTime.now().subtract(const Duration(days: 1)),
         metadata: {'days': currentStreak},
@@ -280,7 +280,7 @@ class RealtimeUpdatesService {
         final newActivity = ActivityItem(
           id: 'streak_${currentStreak}_days',
           type: ActivityType.streakMilestone,
-          title: 'Streak-Meilenstein erreicht!',
+          title: 'Viele Tage in Folge',
           description: '$currentStreak Tage in Folge! 🎉',
           timestamp: DateTime.now(),
           metadata: {'days': currentStreak},

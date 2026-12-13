@@ -9,6 +9,7 @@ import '../../services/quantenphysik_service.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/responsive_web_container.dart';
+import '../../widgets/wb/wb_photo_card.dart';
 
 /// Interactive quantum physics simulator with 4 phenomena:
 /// - Doppelspalt (double-slit interference)
@@ -182,6 +183,19 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
           slitWidth: _slitWidth,
         ),
       ),
+      photo: const WBPhotoCard(
+        photo: 'quanten_doppelspalt.webp',
+        aspectRatio: 1200 / 332,
+        label: 'Grüner Laser hinter einem Doppelspalt: helle und dunkle '
+            'Punkte nebeneinander',
+        text: 'So sieht es wirklich aus: Ein grüner Laser geht durch zwei '
+            'Spalte, jeder 0,1 Millimeter breit und 0,4 Millimeter '
+            'voneinander entfernt. Wo sich die Wellen verstärken, '
+            'leuchtet es. Dazwischen löschen sie sich aus.',
+        commonsFile: "Young's slits.jpg",
+        author: 'Graham Beards',
+        licence: 'CC BY-SA 4.0',
+      ),
       presets: <_QuantumPreset>[
         _QuantumPreset(
           'Rotes Licht (grosse Wellenlänge)',
@@ -268,6 +282,19 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
             ),
           );
         },
+      ),
+      photo: const WBPhotoCard(
+        photo: 'quanten_punkte.webp',
+        aspectRatio: 1024 / 494,
+        label: 'Sechs Fläschchen mit Quantenpunkten leuchten blau, grün, '
+            'gelb, orange und rot',
+        text: 'Der Potenzialtopf zum Anfassen: In jedem Fläschchen '
+            'schwimmen winzige Kristalle, sogenannte Quantenpunkte. Die '
+            'Elektronen sind darin eingesperrt. Je kleiner der Kristall, '
+            'desto höher die Energie und desto blauer das Licht.',
+        commonsFile: 'EFluor Nanocrystal Vials.jpg',
+        author: 'Travis Jennings',
+        licence: 'CC BY 3.0',
       ),
       presets: <_QuantumPreset>[
         _QuantumPreset(
@@ -391,6 +418,18 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
           );
         },
       ),
+      photo: const WBPhotoCard(
+        photo: 'quanten_tunnelmikroskop.webp',
+        aspectRatio: 3 / 2,
+        label: 'Rastertunnelmikroskop aus Metall mit Feineinstellschrauben',
+        text: 'Dieses Gerät lebt vom Tunneln: Beim Rastertunnelmikroskop '
+            'springen Elektronen von einer feinen Spitze durch den leeren '
+            'Spalt zur Probe. Schon winzige Änderungen im Abstand ändern '
+            'den Strom stark. So werden einzelne Atome sichtbar.',
+        commonsFile: 'Scanning tunneling microscope-MHS 2237-IMG 3819.JPG',
+        author: 'Rama',
+        licence: 'CC BY-SA 3.0 FR',
+      ),
       presets: <_QuantumPreset>[
         _QuantumPreset(
           'Dicke Barriere (kaum Tunneln)',
@@ -508,6 +547,19 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
         ),
       ),
       canvas: _buildCanvas(_UnschaerfePainter(sigmaX: _sigmaX)),
+      photo: const WBPhotoCard(
+        photo: 'quanten_einzelspalt.webp',
+        aspectRatio: 1200 / 194,
+        label: 'Blauer Laser hinter einem einzelnen Spalt: ein heller Fleck '
+            'mit schwächeren Punkten daneben',
+        text: 'Unschärfe zum Hinsehen: Ein blauer Laser geht durch einen '
+            'einzigen engen Spalt. Der Ort ist dort genau festgelegt, '
+            'dafür läuft das Licht dahinter weit auseinander. Je enger '
+            'der Spalt, desto breiter der Streifen.',
+        commonsFile: 'Blue laser single slit diffraction photo.jpg',
+        author: 'Xyqorophibian',
+        licence: 'CC BY-SA 4.0',
+      ),
       presets: <_QuantumPreset>[
         _QuantumPreset(
           'Scharfer Ort, breiter Impuls',
@@ -546,6 +598,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
     required String description,
     required String formula,
     required Widget canvas,
+    required Widget photo,
     required List<_QuantumPreset> presets,
     required VoidCallback onReset,
     required List<Widget> controls,
@@ -568,6 +621,8 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
                 if (badge != null) ...[const SizedBox(height: 12), badge],
                 const SizedBox(height: 16),
                 canvas,
+                const SizedBox(height: 20),
+                photo,
               ],
             );
 
@@ -1209,16 +1264,11 @@ class _TunnelingPainter extends CustomPainter {
     final vFrac = (barrierHeight / 4.0).clamp(0.0, 1.0);
     final barrierTop = midY - vFrac * maxAmp;
 
-    canvas.drawRect(
-      Rect.fromLTRB(bLeft, barrierTop, bRight, midY),
-      Paint()..color = Colors.red.withValues(alpha: 0.14),
-    );
-    canvas.drawRect(
-      Rect.fromLTRB(bLeft, barrierTop, bRight, midY),
-      Paint()
-        ..color = Colors.redAccent.withValues(alpha: 0.45)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.0,
+    craftPlate(
+      canvas,
+      Path()..addRect(Rect.fromLTRB(bLeft, barrierTop, bRight, midY)),
+      'plate_wide',
+      const Color(0xFF7A2A24),
     );
 
     // Particle energy line
