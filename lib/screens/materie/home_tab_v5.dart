@@ -130,9 +130,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
           label: 'Akten',
           sub: 'Geheime Orte mit Originaldokumenten',
           onTap: () => _go(const AktenUebersichtScreen(
-              world: WBWorld.materie,
-              title: 'Akten',
-              bereiche: aktenMaterie)),
+              world: WBWorld.materie, title: 'Akten', bereiche: aktenMaterie)),
         ),
         WBWay(
           photo: wbToolPhoto('materie_netz'),

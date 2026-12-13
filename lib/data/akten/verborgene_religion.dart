@@ -32,7 +32,7 @@ const _qWikiNag = AktenQuelle(
 
 const _qHenoch6 = AktenQuelle(
   'Buch Henoch, Kapitel 6, Übersetzung R. H. Charles, Internet Sacred Text '
-  'Archive',
+      'Archive',
   'https://archive.sacred-texts.com/bib/boe/boe009.htm',
 );
 
@@ -68,15 +68,15 @@ const _qWikiWife = AktenQuelle(
 
 const _qVatikanMaria = AktenQuelle(
   'Presseamt des Heiligen Stuhls, Fest der heiligen Maria Magdalena, 10. Juni '
-  '2016',
+      '2016',
   'https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2016/06'
-  '/10/160610c.html',
+      '/10/160610c.html',
 );
 
 const _qVatikanRoche = AktenQuelle(
   'Erzbischof Arthur Roche, Apostle of the Apostles, Vatikan 2016',
   'https://www.vatican.va/roman_curia/congregations/ccdds/documents/articolo-'
-  'roche-maddalena_en.pdf',
+      'roche-maddalena_en.pdf',
 );
 
 const _qWikiMaria = AktenQuelle(
@@ -87,7 +87,7 @@ const _qWikiMaria = AktenQuelle(
 const _qPorphyrios = AktenQuelle(
   'Porphyrios, Die Grotte der Nymphen',
   'https://www.tertullian.org/fathers/porphyry_cave_of_nymphs_02_translation.'
-  'htm',
+      'htm',
 );
 
 const _qChronograph = AktenQuelle(
@@ -128,7 +128,7 @@ const _qWikiKatharer = AktenQuelle(
 const _qPapstInquisition = AktenQuelle(
   'Johannes Paul II., Brief zum Symposium über die Inquisition, 15. Juni 2004',
   'https://www.vatican.va/content/john-paul-ii/en/letters/2004/documents/hf_j'
-  'p-ii_let_20040615_simposio-inquisizione.html',
+      'p-ii_let_20040615_simposio-inquisizione.html',
 );
 
 const _qWikiAtrahasis = AktenQuelle(
@@ -191,12 +191,10 @@ const _bVerborgeneReligion11 = AktenBild(
   datei: 'akten/verborgene_religion_11.webp',
   breite: 1033,
   hoehe: 1400,
-  text:
-      'William Blake, The Ancient of Days, 1794: Urizen misst mit dem Zirkel '
+  text: 'William Blake, The Ancient of Days, 1794: Urizen misst mit dem Zirkel '
       'den Abgrund.',
   herkunft: 'William Blake, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Europe_a_Prophecy_copy_K_plate'
+  url: 'https://commons.wikimedia.org/wiki/File:Europe_a_Prophecy_copy_K_plate'
       '_01.jpg',
 );
 
@@ -208,8 +206,7 @@ const _bVerborgeneReligion2 = AktenBild(
       'Griechischer Papyrus aus der Sammlung Chester Beatty in Dublin mit dem '
       'Schluss des Henochbuches.',
   herkunft: 'Urheber unbekannt, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Enoch_106.8-18;_Melito%27s_Hom'
+  url: 'https://commons.wikimedia.org/wiki/File:Enoch_106.8-18;_Melito%27s_Hom'
       'ily_1-4_(CBL_BP_XII,_f.13v).jpg',
 );
 
@@ -217,12 +214,10 @@ const _bVerborgeneReligion7 = AktenBild(
   datei: 'akten/verborgene_religion_7.webp',
   breite: 781,
   hoehe: 1034,
-  text:
-      'Noli me tangere von Fra Angelico, Kloster San Marco in Florenz: Maria '
+  text: 'Noli me tangere von Fra Angelico, Kloster San Marco in Florenz: Maria '
       'Magdalena begegnet dem Auferstandenen im Garten.',
   herkunft: 'Fra Angelico, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Noli_me_tangere,_fresco_by_Fra'
+  url: 'https://commons.wikimedia.org/wiki/File:Noli_me_tangere,_fresco_by_Fra'
       '_Angelico.jpg',
 );
 
@@ -230,8 +225,7 @@ const _bVerborgeneReligion3 = AktenBild(
   datei: 'akten/verborgene_religion_3.webp',
   breite: 1000,
   hoehe: 750,
-  text:
-      'Das große Mithrasrelief aus Heddernheim bei Frankfurt: Mithras tötet '
+  text: 'Das große Mithrasrelief aus Heddernheim bei Frankfurt: Mithras tötet '
       'den Stier, über ihm der Bogen mit dem Tierkreis, links und rechts die '
       'Fackelträger.',
   herkunft: 'Dierk Schaefer, CC BY 2.0, Wikimedia Commons',
@@ -242,8 +236,7 @@ const _bVerborgeneReligion4 = AktenBild(
   datei: 'akten/verborgene_religion_4.webp',
   breite: 1400,
   hoehe: 937,
-  text:
-      'Das Mithräum unter der Kirche San Clemente in Rom mit den Liegebänken '
+  text: 'Das Mithräum unter der Kirche San Clemente in Rom mit den Liegebänken '
       'und dem Altar in der Mitte.',
   herkunft: 'kevingessner, CC BY 2.0, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:San_Clemente_Mithraeum.jpg',
@@ -253,13 +246,11 @@ const _bVerborgeneReligion5 = AktenBild(
   datei: 'akten/verborgene_religion_5.webp',
   breite: 770,
   hoehe: 1200,
-  text:
-      'Pedro Berruguete malte Ende des 15. Jahrhunderts eine Legende: Bei '
+  text: 'Pedro Berruguete malte Ende des 15. Jahrhunderts eine Legende: Bei '
       'einer Feuerprobe verbrennen die Bücher der Albigenser, das Buch des '
       'Dominikus steigt aus den Flammen.',
   herkunft: 'Pedro Berruguete, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Pedro_Berruguete_-_St_Dominic_'
+  url: 'https://commons.wikimedia.org/wiki/File:Pedro_Berruguete_-_St_Dominic_'
       'and_the_Albigenses_-_WGA02083.jpg',
 );
 
@@ -267,12 +258,10 @@ const _bVerborgeneReligion6 = AktenBild(
   datei: 'akten/verborgene_religion_6.webp',
   breite: 1000,
   hoehe: 750,
-  text:
-      'Luftbild der Burg Montségur auf ihrem Felsen. Die heutigen Mauern '
+  text: 'Luftbild der Burg Montségur auf ihrem Felsen. Die heutigen Mauern '
       'stammen aus der Zeit nach der Belagerung.',
   herkunft: 'MDanis, CC BY-SA 3.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Monts%C3%A9gur'
+  url: 'https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Monts%C3%A9gur'
       '_-_vue_a%C3%A9rienne.jpg',
 );
 
@@ -296,8 +285,7 @@ const _bVerborgeneReligion12 = AktenBild(
       'Museum. Ganz rechts stehen Enki, aus dessen Schultern Wasser fließt, '
       'und sein Diener Isimud.',
   herkunft: 'Nic McPhee, CC BY-SA 2.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Adda_Seal_Akkadian_Empire_2300'
+  url: 'https://commons.wikimedia.org/wiki/File:Adda_Seal_Akkadian_Empire_2300'
       '_BC.jpg',
 );
 
@@ -305,12 +293,10 @@ const _bVerborgeneReligion9 = AktenBild(
   datei: 'akten/verborgene_religion_9.webp',
   breite: 1000,
   hoehe: 839,
-  text:
-      'Die Smaragdtafel als beschrifteter Felsen in Heinrich Khunraths '
+  text: 'Die Smaragdtafel als beschrifteter Felsen in Heinrich Khunraths '
       'Amphitheatrum sapientiae aeternae.',
   herkunft: 'Heinrich Khunrath, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Houghton_Typ_620.09.482_Heinri'
+  url: 'https://commons.wikimedia.org/wiki/File:Houghton_Typ_620.09.482_Heinri'
       'ch_Khunrath,_Amphitheatrvm_sapientiae_aeternae.jpg',
 );
 
@@ -318,20 +304,17 @@ const _bVerborgeneReligion10 = AktenBild(
   datei: 'akten/verborgene_religion_10.webp',
   breite: 881,
   hoehe: 1200,
-  text:
-      'Der lateinische Text der Smaragdtafel in einem Druck von Johannes '
+  text: 'Der lateinische Text der Smaragdtafel in einem Druck von Johannes '
       'Petreius, Nürnberg 1541.',
   herkunft: 'Johannes Petreius, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Emerald_Tablet_Johannes_Petrei'
+  url: 'https://commons.wikimedia.org/wiki/File:Emerald_Tablet_Johannes_Petrei'
       'us.jpg',
 );
 
 const verborgeneReligionBereich = AktenBereich(
   id: 'verborgene_religion',
   titel: 'Verborgene Religion',
-  kurz:
-      'Schriften im Tonkrug, Engel mit Namen, ein Gott im Felsen und eine '
+  kurz: 'Schriften im Tonkrug, Engel mit Namen, ein Gott im Felsen und eine '
       'grüne Tafel.',
   einleitung:
       'Neben den großen Überlieferungen liefen immer auch leisere mit. Manche '
@@ -340,8 +323,7 @@ const verborgeneReligionBereich = AktenBereich(
       'um sie ranken, neben dem, was in den Texten und auf den Steinen zu '
       'lesen ist.',
   foto: 'assets/images/tools/ursprung_lernen.webp',
-  hinweis:
-      'Glauben lässt sich nicht nachmessen. Die Texte hier beschreiben '
+  hinweis: 'Glauben lässt sich nicht nachmessen. Die Texte hier beschreiben '
       'Schriften, Funde und Deutungen und bewerten keine Religion. Zitate '
       'sind eigene Übertragungen aus den verlinkten Ausgaben.',
   themen: [
@@ -349,8 +331,7 @@ const verborgeneReligionBereich = AktenBereich(
       id: 'verborgene_religion_gnosis',
       titel: 'Gnosis und der Fund von Nag Hammadi',
       zeit: '2. Jahrhundert bis heute',
-      kurz:
-          'Dreizehn Lederbände aus einem Tonkrug erzählen von einem blinden '
+      kurz: 'Dreizehn Lederbände aus einem Tonkrug erzählen von einem blinden '
           'Schöpfer und seinen Herrschern.',
       titelbild: _bVerborgeneReligion1,
       erzaehlt:
@@ -364,8 +345,7 @@ const verborgeneReligionBereich = AktenBereich(
           'für Gewohnheit, Macht und Ablenkung. Oft heißt es auch, die Kirche '
           'habe diese Bücher beseitigen wollen, weil sie den Weg nach innen '
           'zeigen.',
-      unterlagen:
-          'Ende 1945 fand Muhammad Ali al-Samman bei Nag Hammadi in '
+      unterlagen: 'Ende 1945 fand Muhammad Ali al-Samman bei Nag Hammadi in '
           'Oberägypten einen versiegelten Tonkrug. Darin lagen zwölf '
           'ledergebundene Bände und Teile eines dreizehnten, zusammen 52 '
           'Schriften in koptischer Sprache. Die Handschriften stammen aus dem '
@@ -380,7 +360,7 @@ const verborgeneReligionBereich = AktenBereich(
         AktenStation(
           'um 180',
           'Irenäus beschreibt gnostische Gruppen und nennt ein Evangelium des '
-          'Judas.',
+              'Judas.',
         ),
         AktenStation(
           '4. Jh.',
@@ -393,54 +373,54 @@ const verborgeneReligionBereich = AktenBereich(
         AktenStation(
           '1951',
           'Ein Band kommt nach Zürich, er war als Geschenk für C. G. Jung '
-          'gedacht und heißt seither Codex Jung.',
+              'gedacht und heißt seither Codex Jung.',
         ),
         AktenStation(
           '1977',
           'Unter James M. Robinson erscheint die vollständige englische '
-          'Übersetzung.',
+              'Übersetzung.',
         ),
       ],
       abschnitte: [
         AktenAbschnitt(
           'Die Herrscher im Text',
           'Die Schrift Das Wesen der Archonten steht in Codex II. Der oberste '
-          'Herrscher heißt darin Samael, Gott der Blinden, und auch '
-          'Jaldabaoth. Er ruft, er sei Gott und es gebe keinen anderen, '
-          'worauf ihn eine Stimme aus der Höhe zurechtweist. Norea, eine '
-          'Tochter Evas, widersetzt sich den Herrschern und bekommt Hilfe von '
-          'dem Engel Eleleth. In manchen Lehren sind es sieben Archonten, '
-          'einer für jeden der damals bekannten Wandelsterne.',
+              'Herrscher heißt darin Samael, Gott der Blinden, und auch '
+              'Jaldabaoth. Er ruft, er sei Gott und es gebe keinen anderen, '
+              'worauf ihn eine Stimme aus der Höhe zurechtweist. Norea, eine '
+              'Tochter Evas, widersetzt sich den Herrschern und bekommt Hilfe von '
+              'dem Engel Eleleth. In manchen Lehren sind es sieben Archonten, '
+              'einer für jeden der damals bekannten Wandelsterne.',
           quellen: [_qWikiHypostase, _qWikiArchon],
         ),
         AktenAbschnitt(
           'Der Baumeister mit dem Zirkel',
           'Der Gedanke an einen begrenzten Schöpfer tauchte immer wieder auf. '
-          'Der englische Dichter William Blake malte ihn 1794 als Urizen, '
-          'einen alten Mann, der aus einer Sonne heraus mit dem Zirkel die '
-          'Welt abmisst. Das Bild trägt den Titel The Ancient of Days. Urizen '
-          'steht bei Blake für Gesetz und Verstand ohne Einbildungskraft. Das '
-          'Blatt diente als Titelbild seines Buches Europe a Prophecy.',
+              'Der englische Dichter William Blake malte ihn 1794 als Urizen, '
+              'einen alten Mann, der aus einer Sonne heraus mit dem Zirkel die '
+              'Welt abmisst. Das Bild trägt den Titel The Ancient of Days. Urizen '
+              'steht bei Blake für Gesetz und Verstand ohne Einbildungskraft. Das '
+              'Blatt diente als Titelbild seines Buches Europe a Prophecy.',
           quellen: [_qWikiBlake],
           bilder: [_bVerborgeneReligion11],
         ),
         AktenAbschnitt(
           'Ein Spruch aus dem Thomasevangelium',
           'Das Thomasevangelium enthält 114 Sprüche Jesu ohne Rahmenhandlung. '
-          'Spruch 77 lautet sinngemäß: „Spaltet ein Stück Holz, ich bin da. '
-          'Hebt den Stein auf, und ihr werdet mich dort finden.“ Ein Teil der '
-          'Sprüche hat enge Parallelen in den Evangelien der Bibel, andere '
-          'stehen nur hier. Ob die Sammlung älter oder jünger ist als jene, '
-          'darüber sind die Forscher verschiedener Ansicht.',
+              'Spruch 77 lautet sinngemäß: „Spaltet ein Stück Holz, ich bin da. '
+              'Hebt den Stein auf, und ihr werdet mich dort finden.“ Ein Teil der '
+              'Sprüche hat enge Parallelen in den Evangelien der Bibel, andere '
+              'stehen nur hier. Ob die Sammlung älter oder jünger ist als jene, '
+              'darüber sind die Forscher verschiedener Ansicht.',
           quellen: [_qThomas77],
         ),
         AktenAbschnitt(
           'Was Irenäus weitergab',
           'Irenäus berichtet von einer Gruppe, die Judas hoch achtete und ein '
-          'Evangelium unter seinem Namen besaß. Über 1.700 Jahre kannte man '
-          'davon nur diese Stelle. 2006 wurde ein koptischer Text mit diesem '
-          'Titel veröffentlicht. So haben die Gegner einer Lehre manchmal '
-          'dafür gesorgt, dass ihr Name erhalten blieb.',
+              'Evangelium unter seinem Namen besaß. Über 1.700 Jahre kannte man '
+              'davon nur diese Stelle. 2006 wurde ein koptischer Text mit diesem '
+              'Titel veröffentlicht. So haben die Gegner einer Lehre manchmal '
+              'dafür gesorgt, dass ihr Name erhalten blieb.',
           quellen: [_qIrenaeus],
         ),
       ],
@@ -486,7 +466,7 @@ const verborgeneReligionBereich = AktenBereich(
         AktenStation(
           '4. Jh.',
           'Der griechische Papyrus der Sammlung Chester Beatty wird '
-          'geschrieben.',
+              'geschrieben.',
         ),
         AktenStation(
           '1773',
@@ -505,34 +485,33 @@ const verborgeneReligionBereich = AktenBereich(
         AktenAbschnitt(
           'Der Schwur auf dem Hermon',
           'Kapitel 6 nennt den Anführer Semjasa. Er fürchtet, allein für die '
-          'Tat zu büßen, deshalb binden sich alle mit einem Eid. Es folgen '
-          'die Namen von neunzehn Unterführern. In Kapitel 8 lehrt Asasel die '
-          'Menschen, Schwerter, Messer, Schilde und Brustpanzer zu machen, '
-          'dazu Armbänder und das Färben der Augenlider. Andere Engel '
-          'unterrichten Beschwörungen, Wurzelkunde und die Zeichen der Sterne.',
+              'Tat zu büßen, deshalb binden sich alle mit einem Eid. Es folgen '
+              'die Namen von neunzehn Unterführern. In Kapitel 8 lehrt Asasel die '
+              'Menschen, Schwerter, Messer, Schilde und Brustpanzer zu machen, '
+              'dazu Armbänder und das Färben der Augenlider. Andere Engel '
+              'unterrichten Beschwörungen, Wurzelkunde und die Zeichen der Sterne.',
           quellen: [_qHenoch6, _qHenoch8],
         ),
         AktenAbschnitt(
           'Die Strafe',
           'In Kapitel 10 kündigt Gott die Flut an und lässt Noah warnen. Der '
-          'Engel Raphael soll Asasel an Händen und Füßen binden und in eine '
-          'Öffnung in der Wüste Dudael werfen. Schroffe Steine sollen ihn '
-          'bedecken bis zum Tag des Gerichts. Das Buch verbindet so die kurze '
-          'Stelle über die Göttersöhne in Genesis 6 mit der Sintflut.',
+              'Engel Raphael soll Asasel an Händen und Füßen binden und in eine '
+              'Öffnung in der Wüste Dudael werfen. Schroffe Steine sollen ihn '
+              'bedecken bis zum Tag des Gerichts. Das Buch verbindet so die kurze '
+              'Stelle über die Göttersöhne in Genesis 6 mit der Sintflut.',
           quellen: [_qHenoch10],
         ),
         AktenAbschnitt(
           'Ein zweites und ein drittes Henochbuch',
           'Neben dem äthiopischen gibt es ein slawisches Henochbuch. Darin '
-          'reist Henoch durch zehn Himmel. Überliefert ist es in mehr als '
-          'zwanzig Handschriften des 14. bis 18. Jahrhunderts, 2009 wurden '
-          'auch koptische Bruchstücke bekannt. Ein drittes, hebräisches Buch '
-          'erzählt, wie Henoch in den Engel Metatron verwandelt wird.',
+              'reist Henoch durch zehn Himmel. Überliefert ist es in mehr als '
+              'zwanzig Handschriften des 14. bis 18. Jahrhunderts, 2009 wurden '
+              'auch koptische Bruchstücke bekannt. Ein drittes, hebräisches Buch '
+              'erzählt, wie Henoch in den Engel Metatron verwandelt wird.',
           quellen: [_qWikiHenoch2],
         ),
       ],
-      frage:
-          'Liest du die Wächter als Engel, als Besucher oder als Bild für '
+      frage: 'Liest du die Wächter als Engel, als Besucher oder als Bild für '
           'etwas in uns?',
       quellen: [_qWikiHenoch],
     ),
@@ -540,12 +519,10 @@ const verborgeneReligionBereich = AktenBereich(
       id: 'verborgene_religion_magdalena',
       titel: 'Maria Magdalena',
       zeit: '1. Jahrhundert bis heute',
-      kurz:
-          'Zeugin am Grab, Gesprächspartnerin im Evangelium nach Maria und '
+      kurz: 'Zeugin am Grab, Gesprächspartnerin im Evangelium nach Maria und '
           'seit 2016 mit eigenem Fest.',
       titelbild: _bVerborgeneReligion7,
-      erzaehlt:
-          'Sie sei die Gefährtin Jesu gewesen, vielleicht seine Frau, so '
+      erzaehlt: 'Sie sei die Gefährtin Jesu gewesen, vielleicht seine Frau, so '
           'heißt es in vielen Büchern. Nach südfranzösischen Legenden kam sie '
           'mit einem Boot an die Küste der Provence und lebte dort als '
           'Einsiedlerin in einer Höhle. Neuere Autoren machen daraus eine '
@@ -581,7 +558,7 @@ const verborgeneReligionBereich = AktenBereich(
         AktenStation(
           '1896',
           'Eine koptische Handschrift ihres Evangeliums wird in Kairo für '
-          'Berlin erworben.',
+              'Berlin erworben.',
         ),
         AktenStation(
           '2012',
@@ -596,36 +573,35 @@ const verborgeneReligionBereich = AktenBereich(
         AktenAbschnitt(
           'Das Evangelium nach Maria',
           'Der Text ist nur zum Teil erhalten, die Seiten 1 bis 6 und 11 bis '
-          '14 fehlen. Die Jünger sind verzagt, Maria richtet sie auf. Petrus '
-          'sagt: „Schwester, wir wissen, dass der Erlöser dich mehr liebte '
-          'als die anderen Frauen.“ Sie erzählt von einer Vision, in der die '
-          'Seele an Mächten vorbei nach oben steigt. Andreas und Petrus '
-          'zweifeln, ob der Herr solche Dinge wirklich zu einer Frau gesagt '
-          'habe. Levi nimmt sie in Schutz.',
+              '14 fehlen. Die Jünger sind verzagt, Maria richtet sie auf. Petrus '
+              'sagt: „Schwester, wir wissen, dass der Erlöser dich mehr liebte '
+              'als die anderen Frauen.“ Sie erzählt von einer Vision, in der die '
+              'Seele an Mächten vorbei nach oben steigt. Andreas und Petrus '
+              'zweifeln, ob der Herr solche Dinge wirklich zu einer Frau gesagt '
+              'habe. Levi nimmt sie in Schutz.',
           quellen: [_qMaria],
         ),
         AktenAbschnitt(
           'Das Blatt mit der „Frau Jesu“',
           '2012 stellte die Harvard-Professorin Karen King ein kleines '
-          'Papyrusstück vor. Darauf stehen die koptischen Worte: „Jesus '
-          'sprach zu ihnen: Meine Frau“. 2016 verfolgte der Journalist Ariel '
-          'Sabar die Herkunft des Blattes. Danach erklärte King, die Hinweise '
-          'sprächen nun für eine Fälschung. Der Papyrus selbst ist alt, der '
-          'Text nach heutiger Einschätzung neu.',
+              'Papyrusstück vor. Darauf stehen die koptischen Worte: „Jesus '
+              'sprach zu ihnen: Meine Frau“. 2016 verfolgte der Journalist Ariel '
+              'Sabar die Herkunft des Blattes. Danach erklärte King, die Hinweise '
+              'sprächen nun für eine Fälschung. Der Papyrus selbst ist alt, der '
+              'Text nach heutiger Einschätzung neu.',
           quellen: [_qWikiWife],
         ),
         AktenAbschnitt(
           'Was der Vatikan schrieb',
           'Das Dekret trägt das Datum vom 3. Juni 2016. Erzbischof Arthur '
-          'Roche schrieb dazu, sie solle als Vorbild für alle Frauen in der '
-          'Kirche gelten. Der Titel Apostelin der Apostel ist alt, er war '
-          'schon im Mittelalter in Gebrauch. Gemeint ist, dass sie die '
-          'Nachricht von der Auferstehung den Aposteln überbrachte.',
+              'Roche schrieb dazu, sie solle als Vorbild für alle Frauen in der '
+              'Kirche gelten. Der Titel Apostelin der Apostel ist alt, er war '
+              'schon im Mittelalter in Gebrauch. Gemeint ist, dass sie die '
+              'Nachricht von der Auferstehung den Aposteln überbrachte.',
           quellen: [_qVatikanMaria, _qVatikanRoche],
         ),
       ],
-      frage:
-          'Welche Frau aus einer alten Geschichte würdest du gern selbst zu '
+      frage: 'Welche Frau aus einer alten Geschichte würdest du gern selbst zu '
           'Wort kommen lassen?',
       quellen: [_qWikiMaria],
     ),
@@ -633,8 +609,7 @@ const verborgeneReligionBereich = AktenBereich(
       id: 'verborgene_religion_mithras',
       titel: 'Mithras und sein Stier',
       zeit: '1. bis 4. Jahrhundert',
-      kurz:
-          'Ein Kult ohne Buch, gefeiert in kleinen Räumen ohne Fenster, von '
+      kurz: 'Ein Kult ohne Buch, gefeiert in kleinen Räumen ohne Fenster, von '
           'Britannien bis Syrien.',
       titelbild: _bVerborgeneReligion3,
       erzaehlt:
@@ -685,40 +660,39 @@ const verborgeneReligionBereich = AktenBereich(
         AktenAbschnitt(
           'Der Raum unter der Erde',
           'Der Philosoph Porphyrios schrieb im 3. Jahrhundert, die Höhle des '
-          'Mithras sei ein Bild des Kosmos. Viele Mithräen waren schmale '
-          'Räume mit Liegebänken an beiden Seiten. Dort aßen die Mitglieder '
-          'gemeinsam. Die Eingeweihten nannten sich Syndexioi, die durch '
-          'Handschlag Verbundenen. Ob auch Frauen dazugehörten, wird unter '
-          'Fachleuten diskutiert.',
+              'Mithras sei ein Bild des Kosmos. Viele Mithräen waren schmale '
+              'Räume mit Liegebänken an beiden Seiten. Dort aßen die Mitglieder '
+              'gemeinsam. Die Eingeweihten nannten sich Syndexioi, die durch '
+              'Handschlag Verbundenen. Ob auch Frauen dazugehörten, wird unter '
+              'Fachleuten diskutiert.',
           quellen: [_qPorphyrios],
           bilder: [_bVerborgeneReligion4],
         ),
         AktenAbschnitt(
           'Der 25. Dezember',
           'Der Kalender im Chronographen von 354 vermerkt zum 25. Dezember '
-          'den Geburtstag des Unbesiegten mit dreißig Wagenrennen. Gemeint '
-          'ist nach verbreiteter Ansicht der Sonnengott Sol Invictus. Auch '
-          'Mithras trug den Beinamen unbesiegter Sonnengott. Der '
-          'Althistoriker Manfred Clauss weist darauf hin, dass von einer '
-          'eigenen öffentlichen Feier der Mithrasgemeinden an diesem Tag '
-          'nichts überliefert ist.',
+              'den Geburtstag des Unbesiegten mit dreißig Wagenrennen. Gemeint '
+              'ist nach verbreiteter Ansicht der Sonnengott Sol Invictus. Auch '
+              'Mithras trug den Beinamen unbesiegter Sonnengott. Der '
+              'Althistoriker Manfred Clauss weist darauf hin, dass von einer '
+              'eigenen öffentlichen Feier der Mithrasgemeinden an diesem Tag '
+              'nichts überliefert ist.',
           quellen: [_qChronograph, _qWikiMithras],
         ),
         AktenAbschnitt(
           'Die Sternkarte',
           'Der Religionswissenschaftler David Ulansey deutet das Bild als '
-          'Himmelskarte. Die Tiere entsprechen Sternbildern entlang des '
-          'Himmelsäquators aus einer Zeit, als der Frühlingspunkt im Stier '
-          'lag. Hipparch hatte im 2. Jahrhundert v. Chr. entdeckt, dass '
-          'dieser Punkt wandert. Mithras wäre dann der Gott, der stark genug '
-          'ist, den ganzen Himmel zu drehen. Andere Forscher halten das für '
-          'zu genau gedacht und sehen im Bild eher ein Opfer, das Leben '
-          'spendet.',
+              'Himmelskarte. Die Tiere entsprechen Sternbildern entlang des '
+              'Himmelsäquators aus einer Zeit, als der Frühlingspunkt im Stier '
+              'lag. Hipparch hatte im 2. Jahrhundert v. Chr. entdeckt, dass '
+              'dieser Punkt wandert. Mithras wäre dann der Gott, der stark genug '
+              'ist, den ganzen Himmel zu drehen. Andere Forscher halten das für '
+              'zu genau gedacht und sehen im Bild eher ein Opfer, das Leben '
+              'spendet.',
           quellen: [_qUlansey],
         ),
       ],
-      frage:
-          'Was würde eine Gemeinschaft für dich anziehender machen: ein '
+      frage: 'Was würde eine Gemeinschaft für dich anziehender machen: ein '
           'offenes Buch oder ein gehütetes Geheimnis?',
       quellen: [_qWikiMithras],
     ),
@@ -726,8 +700,7 @@ const verborgeneReligionBereich = AktenBereich(
       id: 'verborgene_religion_katharer',
       titel: 'Katharer und Inquisition',
       zeit: '12. bis 14. Jahrhundert',
-      kurz:
-          'Béziers, Montségur und die Frage, was über eine Bewegung bekannt '
+      kurz: 'Béziers, Montségur und die Frage, was über eine Bewegung bekannt '
           'ist, deren Bücher fast alle fehlen.',
       titelbild: _bVerborgeneReligion5,
       erzaehlt:
@@ -779,39 +752,39 @@ const verborgeneReligionBereich = AktenBereich(
         AktenStation(
           '1321',
           'Guillaume Bélibaste, der letzte bekannte Geweihte im Languedoc, '
-          'wird hingerichtet.',
+              'wird hingerichtet.',
         ),
       ],
       abschnitte: [
         AktenAbschnitt(
           'Der Satz von Béziers',
           'Der berühmte Ausspruch steht bei Caesarius von Heisterbach, einem '
-          'Zisterzienser im Rheinland. Er schrieb rund zwanzig Jahre nach dem '
-          'Ereignis und setzte ein „soll geantwortet haben“ davor. In Arnaud '
-          'Amalrics eigenem Brief an den Papst kommt der Satz nicht vor. Dort '
-          'steht, es sei weder auf Stand noch auf Alter und Geschlecht '
-          'Rücksicht genommen worden.',
+              'Zisterzienser im Rheinland. Er schrieb rund zwanzig Jahre nach dem '
+              'Ereignis und setzte ein „soll geantwortet haben“ davor. In Arnaud '
+              'Amalrics eigenem Brief an den Papst kommt der Satz nicht vor. Dort '
+              'steht, es sei weder auf Stand noch auf Alter und Geschlecht '
+              'Rücksicht genommen worden.',
           quellen: [_qCaesarius],
         ),
         AktenAbschnitt(
           'Was ein Inquisitor notierte',
           'Bernard Gui beschreibt, wie Katharer sich selbst nannten: gute '
-          'Christen, die verfolgt würden wie einst die Apostel. Sie schworen '
-          'keinen Eid und lehnten die Sakramente der Kirche ab. Er schrieb '
-          'das als Gegner und zur Schulung anderer Befrager. Trotzdem ist '
-          'sein Handbuch eine wichtige Quelle, weil von den Katharern selbst '
-          'nur wenige Texte übrig sind.',
+              'Christen, die verfolgt würden wie einst die Apostel. Sie schworen '
+              'keinen Eid und lehnten die Sakramente der Kirche ab. Er schrieb '
+              'das als Gegner und zur Schulung anderer Befrager. Trotzdem ist '
+              'sein Handbuch eine wichtige Quelle, weil von den Katharern selbst '
+              'nur wenige Texte übrig sind.',
           quellen: [_qGui],
         ),
         AktenAbschnitt(
           'Der Fall von Montségur',
           'Nach zehn Monaten Belagerung handelten die Verteidiger zwei Wochen '
-          'Frist aus. In dieser Zeit ließen sich etwa zwanzig weitere '
-          'Menschen weihen, obwohl sie wussten, was das bedeutete. Es wird '
-          'berichtet, drei oder vier Geweihte hätten die Burg auf geheimem '
-          'Weg verlassen, um einen zuvor im Wald vergrabenen Schatz zu holen. '
-          'Über seinen Verbleib ist nichts bekannt. Daran knüpfen die '
-          'Erzählungen vom Gral an.',
+              'Frist aus. In dieser Zeit ließen sich etwa zwanzig weitere '
+              'Menschen weihen, obwohl sie wussten, was das bedeutete. Es wird '
+              'berichtet, drei oder vier Geweihte hätten die Burg auf geheimem '
+              'Weg verlassen, um einen zuvor im Wald vergrabenen Schatz zu holen. '
+              'Über seinen Verbleib ist nichts bekannt. Daran knüpfen die '
+              'Erzählungen vom Gral an.',
           quellen: [_qWikiMontsegur],
           bilder: [_bVerborgeneReligion6],
         ),
@@ -825,12 +798,10 @@ const verborgeneReligionBereich = AktenBereich(
       id: 'verborgene_religion_anunnaki',
       titel: 'Anunnaki zwischen Keilschrift und Nibiru',
       zeit: '3. Jt. v. Chr. bis heute',
-      kurz:
-          'Was auf den Tontafeln steht und was Zecharia Sitchin 1976 daraus '
+      kurz: 'Was auf den Tontafeln steht und was Zecharia Sitchin 1976 daraus '
           'las.',
       titelbild: _bVerborgeneReligion8,
-      erzaehlt:
-          'Die Anunnaki seien Raumfahrer vom Planeten Nibiru gewesen. So '
+      erzaehlt: 'Die Anunnaki seien Raumfahrer vom Planeten Nibiru gewesen. So '
           'schrieb es Zecharia Sitchin 1976 in Der zwölfte Planet. Alle 3.600 '
           'Jahre komme Nibiru in unser Sonnensystem. Seine Bewohner hätten '
           'auf der Erde Gold gesucht und den Menschen als Arbeiter '
@@ -858,7 +829,7 @@ const verborgeneReligionBereich = AktenBereich(
         AktenStation(
           'um 1640 v. Chr.',
           'Eine Abschrift des Atrahasis-Epos wird unter König Ammi-saduqa '
-          'angefertigt.',
+              'angefertigt.',
         ),
         AktenStation(
           '7. Jh. v. Chr.',
@@ -877,50 +848,48 @@ const verborgeneReligionBereich = AktenBereich(
         AktenAbschnitt(
           'Götter, die nicht mehr graben wollen',
           'Das Atrahasis-Epos beginnt mit der Zeit, als die Götter noch '
-          'selbst arbeiteten. Nach langer Plage verbrennen sie ihr Werkzeug '
-          'und umstellen das Haus des Enlil. Enki schlägt vor, den Menschen '
-          'zu schaffen. In der sumerischen Erzählung Enki und Ninmah formt '
-          'die Muttergöttin Menschen aus dem Lehm über dem Süßwasserozean. '
-          'Danach trinken beide Bier und wetteifern darin, für jedes Geschöpf '
-          'einen Platz im Leben zu finden. Der Gedanke, dass der Mensch den '
-          'Göttern die Arbeit abnimmt, steht also wirklich in den Texten.',
+              'selbst arbeiteten. Nach langer Plage verbrennen sie ihr Werkzeug '
+              'und umstellen das Haus des Enlil. Enki schlägt vor, den Menschen '
+              'zu schaffen. In der sumerischen Erzählung Enki und Ninmah formt '
+              'die Muttergöttin Menschen aus dem Lehm über dem Süßwasserozean. '
+              'Danach trinken beide Bier und wetteifern darin, für jedes Geschöpf '
+              'einen Platz im Leben zu finden. Der Gedanke, dass der Mensch den '
+              'Göttern die Arbeit abnimmt, steht also wirklich in den Texten.',
           quellen: [_qWikiAtrahasis, _qEtcsl],
           bilder: [_bVerborgeneReligion12],
         ),
         AktenAbschnitt(
           'Das Siegel VA 243',
           'Das Siegel gehört dem Vorderasiatischen Museum in Berlin. Zwischen '
-          'den Figuren sieht man einen Stern, umgeben von elf Punkten. Der '
-          'Semitist Michael Heiser verglich es mit anderen Siegeln. Die Sonne '
-          'wurde üblicherweise als Scheibe mit Wellenlinien dargestellt, '
-          'dieses Zeichen dagegen steht sonst für einen Stern oder eine '
-          'Gottheit. Die Inschrift auf dem Siegel beschreibt die Gabe eines '
-          'namentlich genannten Verehrers an eine Gottheit. Von Planeten ist '
-          'darin nicht die Rede.',
+              'den Figuren sieht man einen Stern, umgeben von elf Punkten. Der '
+              'Semitist Michael Heiser verglich es mit anderen Siegeln. Die Sonne '
+              'wurde üblicherweise als Scheibe mit Wellenlinien dargestellt, '
+              'dieses Zeichen dagegen steht sonst für einen Stern oder eine '
+              'Gottheit. Die Inschrift auf dem Siegel beschreibt die Gabe eines '
+              'namentlich genannten Verehrers an eine Gottheit. Von Planeten ist '
+              'darin nicht die Rede.',
           quellen: [_qHeiser],
         ),
         AktenAbschnitt(
           'Wie Sitchin arbeitete',
           'Sitchin wurde 1920 in Baku geboren, studierte in London Wirtschaft '
-          'und brachte sich die Keilschrift nach eigener Aussage selbst bei. '
-          'Er verstand die alten Texte als Berichte, nicht als Dichtung. '
-          'Deshalb las er Himmel als Weltraum und göttlichen Glanz als '
-          'Technik. Seine Bücher wurden in über 25 Sprachen übersetzt. Wer '
-          'seine Deutung prüfen will, findet viele sumerische Texte heute mit '
-          'Übersetzung frei im Netz der Universität Oxford.',
+              'und brachte sich die Keilschrift nach eigener Aussage selbst bei. '
+              'Er verstand die alten Texte als Berichte, nicht als Dichtung. '
+              'Deshalb las er Himmel als Weltraum und göttlichen Glanz als '
+              'Technik. Seine Bücher wurden in über 25 Sprachen übersetzt. Wer '
+              'seine Deutung prüfen will, findet viele sumerische Texte heute mit '
+              'Übersetzung frei im Netz der Universität Oxford.',
           quellen: [_qWikiSitchin, _qWikiAnunnaki],
         ),
       ],
-      frage:
-          'Muss ein Gott auf einer Tontafel etwas Wirkliches gewesen sein, '
+      frage: 'Muss ein Gott auf einer Tontafel etwas Wirkliches gewesen sein, '
           'damit die Geschichte wahr sein kann?',
     ),
     AktenThema(
       id: 'verborgene_religion_smaragdtafel',
       titel: 'Die Smaragdtafel',
       zeit: '8. Jahrhundert bis heute',
-      kurz:
-          '„Was unten ist, gleicht dem, was oben ist.“ Ein kurzer Text mit '
+      kurz: '„Was unten ist, gleicht dem, was oben ist.“ Ein kurzer Text mit '
           'einer langen Reise.',
       titelbild: _bVerborgeneReligion9,
       erzaehlt:
@@ -975,34 +944,34 @@ const verborgeneReligionBereich = AktenBereich(
         AktenAbschnitt(
           'Der Text in seinen Fassungen',
           'Der lateinische Text hat nur etwa ein Dutzend Sätze. Er beginnt '
-          'mit der Versicherung, das Folgende sei wahr und gewiss. Dann heißt '
-          'es, das Untere gleiche dem Oberen und das Obere dem Unteren, um '
-          'das Wunder der einen Sache zu vollbringen. Ihr Vater sei die '
-          'Sonne, ihre Mutter der Mond, der Wind habe sie in seinem Bauch '
-          'getragen. Wer mehrere Fassungen nebeneinanderlegt, merkt, wie sich '
-          'beim Übersetzen kleine Verschiebungen ergeben.',
+              'mit der Versicherung, das Folgende sei wahr und gewiss. Dann heißt '
+              'es, das Untere gleiche dem Oberen und das Obere dem Unteren, um '
+              'das Wunder der einen Sache zu vollbringen. Ihr Vater sei die '
+              'Sonne, ihre Mutter der Mond, der Wind habe sie in seinem Bauch '
+              'getragen. Wer mehrere Fassungen nebeneinanderlegt, merkt, wie sich '
+              'beim Übersetzen kleine Verschiebungen ergeben.',
           quellen: [_qTafel, _qWikiTafel],
           bilder: [_bVerborgeneReligion10],
         ),
         AktenAbschnitt(
           'Das Kybalion',
           '1908 erschien in Chicago ein Buch von „drei Eingeweihten“. Es '
-          'ordnet die hermetische Lehre in sieben Prinzipien: Geist, '
-          'Entsprechung, Schwingung, Polarität, Rhythmus, Ursache und Wirkung '
-          'sowie Geschlecht. Viele bekannte Sätze der heutigen Esoterik '
-          'stammen aus diesem Buch und nicht von der Tafel. Wer die Verfasser '
-          'waren, gab der Verlag nicht preis. Oft wird William Walker '
-          'Atkinson genannt.',
+              'ordnet die hermetische Lehre in sieben Prinzipien: Geist, '
+              'Entsprechung, Schwingung, Polarität, Rhythmus, Ursache und Wirkung '
+              'sowie Geschlecht. Viele bekannte Sätze der heutigen Esoterik '
+              'stammen aus diesem Buch und nicht von der Tafel. Wer die Verfasser '
+              'waren, gab der Verlag nicht preis. Oft wird William Walker '
+              'Atkinson genannt.',
           quellen: [_qKybalion],
         ),
         AktenAbschnitt(
           'Die Tafeln des Doreal',
           'Doreal, mit bürgerlichem Namen Claude Dodgin, gründete seine '
-          'Gemeinschaft um 1930 in Denver. Er erzählte, er habe die Tafeln '
-          '1925 bei einem Besuch der Pyramiden von Giseh gefunden. Thoth '
-          'erscheint bei ihm als König von Atlantis. Doreal berichtete auch, '
-          'zwei Atlanter hätten ihn 1931 in eine Höhle geführt. Für viele '
-          'Menschen sind die Texte dennoch eine Quelle der Besinnung.',
+              'Gemeinschaft um 1930 in Denver. Er erzählte, er habe die Tafeln '
+              '1925 bei einem Besuch der Pyramiden von Giseh gefunden. Thoth '
+              'erscheint bei ihm als König von Atlantis. Doreal berichtete auch, '
+              'zwei Atlanter hätten ihn 1931 in eine Höhle geführt. Für viele '
+              'Menschen sind die Texte dennoch eine Quelle der Besinnung.',
           quellen: [_qWikiDoreal],
         ),
       ],

@@ -12,7 +12,7 @@ const _qKritias = AktenQuelle(
 
 const _qDonnelly = AktenQuelle(
   'Ignatius Donnelly, Atlantis: The Antediluvian World, 1882, Project '
-  'Gutenberg',
+      'Gutenberg',
   'https://www.gutenberg.org/cache/epub/4032/pg4032.txt',
 );
 
@@ -68,7 +68,7 @@ const _qLocTartary = AktenQuelle(
 
 const _qRgo = AktenQuelle(
   'Russische Geographische Gesellschaft, Beitrag über Tartaria, 5. Oktober '
-  '2020',
+      '2020',
   'https://rgo.ru/activity/redaction/articles/vsya-pravda-o-tartarii/',
 );
 
@@ -129,7 +129,7 @@ const _qWikiKola = AktenQuelle(
 
 const _qRowbotham = AktenQuelle(
   'Samuel Rowbotham, Zetetic Astronomy, Versuche am Bedford-Kanal, Internet '
-  'Sacred Text Archive',
+      'Sacred Text Archive',
   'https://archive.sacred-texts.com/earth/za/za05.htm',
 );
 
@@ -192,13 +192,11 @@ const _bVersunkeneWelten1 = AktenBild(
   datei: 'akten/versunkene_welten_1.webp',
   breite: 1400,
   hoehe: 931,
-  text:
-      'Karte der Insel Atlantis aus Athanasius Kirchers Werk Mundus '
+  text: 'Karte der Insel Atlantis aus Athanasius Kirchers Werk Mundus '
       'subterraneus. Süden liegt oben, deshalb steht Amerika rechts und '
       'Spanien links.',
   herkunft: 'Athanasius Kircher, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Atlantis_Kircher_Mundus_subter'
+  url: 'https://commons.wikimedia.org/wiki/File:Atlantis_Kircher_Mundus_subter'
       'raneus_1678.jpg',
 );
 
@@ -206,8 +204,7 @@ const _bVersunkeneWelten2 = AktenBild(
   datei: 'akten/versunkene_welten_2.webp',
   breite: 1400,
   hoehe: 823,
-  text:
-      'Ignatius Donnellys Karte von 1882 zeigt Atlantis als großes Reich im '
+  text: 'Ignatius Donnellys Karte von 1882 zeigt Atlantis als großes Reich im '
       'Atlantik mit Ausläufern nach Amerika, Europa und Afrika.',
   herkunft: 'Ignatius Donnelly, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Atlantis_map_1882_crop.jpg',
@@ -217,8 +214,7 @@ const _bVersunkeneWelten3 = AktenBild(
   datei: 'akten/versunkene_welten_3.webp',
   breite: 1000,
   hoehe: 945,
-  text:
-      'Die Nordpolkarte aus Gerhard Mercators Atlas von 1595: ein schwarzer '
+  text: 'Die Nordpolkarte aus Gerhard Mercators Atlas von 1595: ein schwarzer '
       'Magnetberg am Pol und vier Länder, zwischen denen das Meer nach innen '
       'strömt.',
   herkunft: 'Gerardus Mercator, gemeinfrei, Wikimedia Commons',
@@ -238,13 +234,11 @@ const _bVersunkeneWelten4 = AktenBild(
   datei: 'akten/versunkene_welten_4.webp',
   breite: 1000,
   hoehe: 758,
-  text:
-      'Die Karte Tartariae sive Magni Chami Regni typus von Abraham Ortelius '
+  text: 'Die Karte Tartariae sive Magni Chami Regni typus von Abraham Ortelius '
       'zeigt das Land des Großen Khans von Osteuropa bis Japan.',
   herkunft:
       'Abraham Ortelius, Jan Baptista Vrients, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Tartariae_sive_Magni_Chami_Reg'
+  url: 'https://commons.wikimedia.org/wiki/File:Tartariae_sive_Magni_Chami_Reg'
       'ni_t%C3%BFpus._LOC_83690086.jpg',
 );
 
@@ -252,12 +246,10 @@ const _bVersunkeneWelten5 = AktenBild(
   datei: 'akten/versunkene_welten_5.webp',
   breite: 1000,
   hoehe: 761,
-  text:
-      'Guillaume Delisles Carte de Tartarie von 1706 gliedert das Gebiet in '
+  text: 'Guillaume Delisles Carte de Tartarie von 1706 gliedert das Gebiet in '
       'viele einzelne Herrschaften.',
   herkunft: 'Guillaume de L\'Isle, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:1706_-_Carte_de_Tartarie_-_Gui'
+  url: 'https://commons.wikimedia.org/wiki/File:1706_-_Carte_de_Tartarie_-_Gui'
       'llaume_Delisle.jpg',
 );
 
@@ -265,8 +257,7 @@ const _bVersunkeneWelten6 = AktenBild(
   datei: 'akten/versunkene_welten_6.webp',
   breite: 1200,
   hoehe: 666,
-  text:
-      'Das Briggs House in Chicago wird angehoben. Zeitgenössische '
+  text: 'Das Briggs House in Chicago wird angehoben. Zeitgenössische '
       'Darstellung aus den Jahren, in denen die Stadt höhergelegt wurde.',
   herkunft: 'Urheber unbekannt, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Briggs_house.jpg',
@@ -276,13 +267,11 @@ const _bVersunkeneWelten7 = AktenBild(
   datei: 'akten/versunkene_welten_7.webp',
   breite: 908,
   hoehe: 686,
-  text:
-      'Das Landwirtschaftsgebäude der Weltausstellung in Chicago am Wasser, '
+  text: 'Das Landwirtschaftsgebäude der Weltausstellung in Chicago am Wasser, '
       'aufgenommen vom Ausstellungsfotografen Charles Dudley Arnold. Nach der '
       'Ausstellung verschwand es wieder.',
   herkunft: 'Charles Dudley Arnold, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Construction_of_Agriculture_Bu'
+  url: 'https://commons.wikimedia.org/wiki/File:Construction_of_Agriculture_Bu'
       'ilding_Worlds_Columbian_Exposition_28.jpg',
 );
 
@@ -290,8 +279,7 @@ const _bVersunkeneWelten8 = AktenBild(
   datei: 'akten/versunkene_welten_8.webp',
   breite: 1400,
   hoehe: 1022,
-  text:
-      'Das Rundschreiben Nr. 1 von John Cleves Symmes, St. Louis, 10. April '
+  text: 'Das Rundschreiben Nr. 1 von John Cleves Symmes, St. Louis, 10. April '
       '1818, in dem er die Erde für hohl und bewohnbar erklärt.',
   herkunft: 'John Cleves Symmes, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Symmes_Circular.jpg',
@@ -301,8 +289,7 @@ const _bVersunkeneWelten9 = AktenBild(
   datei: 'akten/versunkene_welten_9.webp',
   breite: 600,
   hoehe: 600,
-  text:
-      'Die Erde nach Symmes: ineinanderliegende Schalen mit weiten Öffnungen '
+  text: 'Die Erde nach Symmes: ineinanderliegende Schalen mit weiten Öffnungen '
       'an beiden Polen.',
   herkunft:
       'John Cleves Symmes, Americus Symmes, gemeinfrei, Wikimedia Commons',
@@ -313,12 +300,10 @@ const _bVersunkeneWelten10 = AktenBild(
   datei: 'akten/versunkene_welten_10.webp',
   breite: 1000,
   hoehe: 688,
-  text:
-      'Orlando Fergusons Karte der quadratischen, ruhenden Erde, 1893, mit '
+  text: 'Orlando Fergusons Karte der quadratischen, ruhenden Erde, 1893, mit '
       'Bibelstellen und Einwänden gegen die Kugelgestalt.',
   herkunft: 'Orlando Ferguson, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Orlando-Ferguson-flat-earth-ma'
+  url: 'https://commons.wikimedia.org/wiki/File:Orlando-Ferguson-flat-earth-ma'
       'p_edit.jpg',
 );
 
@@ -338,14 +323,11 @@ const _bVersunkeneWelten11 = AktenBild(
   datei: 'akten/versunkene_welten_11.webp',
   breite: 562,
   hoehe: 800,
-  text:
-      'Alexander Gleasons Weltkarte von 1892. Sie breitet die Erde vom '
+  text: 'Alexander Gleasons Weltkarte von 1892. Sie breitet die Erde vom '
       'Nordpol aus zu einer Scheibe aus.',
-  herkunft:
-      'Alexander Gleason, Norman B. Leventhal Map Center, gemeinfrei, '
+  herkunft: 'Alexander Gleason, Norman B. Leventhal Map Center, gemeinfrei, '
       'Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Gleason%27s_new_standard_map_o'
+  url: 'https://commons.wikimedia.org/wiki/File:Gleason%27s_new_standard_map_o'
       'f_the_world_-_on_the_projection_of_J._S._Christopher,_Modern_College,_'
       'Blackheath,_England;_scientifically_and_practically_correct;_as_%22it_'
       'is.%22_(10143175716).jpg',
@@ -355,8 +337,7 @@ const _bVersunkeneWelten17 = AktenBild(
   datei: 'akten/versunkene_welten_17.webp',
   breite: 690,
   hoehe: 1000,
-  text:
-      'Die Weltkarte aus einem englischen Psalter, um 1265, British Library. '
+  text: 'Die Weltkarte aus einem englischen Psalter, um 1265, British Library. '
       'Osten liegt oben, Jerusalem in der Mitte.',
   herkunft: 'Urheber unbekannt, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Psalter_World_Map,_c.1265.jpg',
@@ -366,8 +347,7 @@ const _bVersunkeneWelten13 = AktenBild(
   datei: 'akten/versunkene_welten_13.webp',
   breite: 900,
   hoehe: 1200,
-  text:
-      'Das erhaltene Bruchstück der Weltkarte des osmanischen Admirals Piri '
+  text: 'Das erhaltene Bruchstück der Weltkarte des osmanischen Admirals Piri '
       'Reis von 1513, auf Pergament gezeichnet.',
   herkunft: 'Piri Reis, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Piri_reis_world_map_01.jpg',
@@ -377,8 +357,7 @@ const _bVersunkeneWelten14 = AktenBild(
   datei: 'akten/versunkene_welten_14.webp',
   breite: 1400,
   hoehe: 882,
-  text:
-      'Schnitt durch das Eis über dem Wostoksee mit Bohrloch und See, '
+  text: 'Schnitt durch das Eis über dem Wostoksee mit Bohrloch und See, '
       'Darstellung der National Science Foundation von 2011.',
   herkunft: 'Nicolle Rager-Fuller / NSF, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Lake_Vostok_drill_2011.jpg',
@@ -388,8 +367,7 @@ const _bVersunkeneWelten16 = AktenBild(
   datei: 'akten/versunkene_welten_16.webp',
   breite: 1400,
   hoehe: 1400,
-  text:
-      'Satellitenbild der Eisfläche über dem Wostoksee. Der See darunter '
+  text: 'Satellitenbild der Eisfläche über dem Wostoksee. Der See darunter '
       'zeichnet sich als glatte, längliche Fläche ab.',
   herkunft: 'NASA, RADARSAT, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Lake_Vostok_NASA.jpg',
@@ -399,20 +377,17 @@ const _bVersunkeneWelten15 = AktenBild(
   datei: 'akten/versunkene_welten_15.webp',
   breite: 901,
   hoehe: 669,
-  text:
-      'Ein Transportflugzeug R4D der US-Marine mit Geräten zum Vorwärmen der '
+  text: 'Ein Transportflugzeug R4D der US-Marine mit Geräten zum Vorwärmen der '
       'Motoren in der Antarktis, um 1947.',
   herkunft: 'U.S. Navy, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:R4D_with_engine_warming_equipm'
+  url: 'https://commons.wikimedia.org/wiki/File:R4D_with_engine_warming_equipm'
       'ent_in_Antarctica_c1947.jpg',
 );
 
 const versunkeneWeltenBereich = AktenBereich(
   id: 'versunkene_welten',
   titel: 'Versunkene Welten',
-  kurz:
-      'Atlantis, Hyperborea, Tartaria und andere Länder zwischen Karte und '
+  kurz: 'Atlantis, Hyperborea, Tartaria und andere Länder zwischen Karte und '
       'Erzählung.',
   einleitung:
       'Auf alten Karten stehen Länder, die heute niemand mehr findet. Manche '
@@ -421,8 +396,7 @@ const versunkeneWeltenBereich = AktenBereich(
       'Karten, die Erzählungen dazu und das, was Archive und Messungen '
       'festhalten, nebeneinander.',
   foto: 'assets/images/tools/ursprung_entdecken.webp',
-  hinweis:
-      'Die Zitate aus Platon, Herodot, Plinius, Donnelly und Symmes sind '
+  hinweis: 'Die Zitate aus Platon, Herodot, Plinius, Donnelly und Symmes sind '
       'eigene Übertragungen aus den verlinkten englischen und lateinischen '
       'Ausgaben.',
   themen: [
@@ -460,7 +434,7 @@ const versunkeneWeltenBereich = AktenBereich(
         AktenStation(
           'um 1600 v. Chr.',
           'Auf Santorin bricht der Vulkan aus, die Siedlung Akrotiri wird '
-          'verschüttet.',
+              'verschüttet.',
         ),
         AktenStation(
           'um 360 v. Chr.',
@@ -469,55 +443,54 @@ const versunkeneWeltenBereich = AktenBereich(
         AktenStation(
           '1665',
           'Athanasius Kircher bringt in Mundus subterraneus eine Karte von '
-          'Atlantis.',
+              'Atlantis.',
         ),
         AktenStation(
           '1882',
           'Donnelly veröffentlicht Atlantis: The Antediluvian World bei '
-          'Harper & Brothers.',
+              'Harper & Brothers.',
         ),
       ],
       abschnitte: [
         AktenAbschnitt(
           'Platon im Wortlaut',
           '„Vor der Mündung, die ihr die Säulen des Herakles nennt, lag eine '
-          'Insel. Sie war größer als Libyen und Asien zusammen“, heißt es im '
-          'Timaios. Und über das Ende: „Es kamen gewaltige Erdbeben und '
-          'Fluten, und an einem einzigen Tag und in einer Nacht des Unglücks '
-          'versanken alle eure Krieger in der Erde, und ebenso verschwand die '
-          'Insel Atlantis in den Tiefen des Meeres.“ Der Kritias nennt '
-          'Einzelheiten: abwechselnd Ringe aus Land und Wasser, das Metall '
-          'Oreichalkos, zehn Könige, die sich im Wechsel jedes fünfte und '
-          'sechste Jahr trafen, und eine Flotte von 1.200 Schiffen. Seit dem '
-          'Krieg sollen neuntausend Jahre vergangen sein.',
+              'Insel. Sie war größer als Libyen und Asien zusammen“, heißt es im '
+              'Timaios. Und über das Ende: „Es kamen gewaltige Erdbeben und '
+              'Fluten, und an einem einzigen Tag und in einer Nacht des Unglücks '
+              'versanken alle eure Krieger in der Erde, und ebenso verschwand die '
+              'Insel Atlantis in den Tiefen des Meeres.“ Der Kritias nennt '
+              'Einzelheiten: abwechselnd Ringe aus Land und Wasser, das Metall '
+              'Oreichalkos, zehn Könige, die sich im Wechsel jedes fünfte und '
+              'sechste Jahr trafen, und eine Flotte von 1.200 Schiffen. Seit dem '
+              'Krieg sollen neuntausend Jahre vergangen sein.',
           quellen: [_qTimaios, _qKritias],
         ),
         AktenAbschnitt(
           'Donnellys dreizehn Sätze',
           'Donnelly schrieb, im Atlantik habe gegenüber dem Mittelmeer eine '
-          'große Insel gelegen, der Rest eines Kontinents. Dort sei der '
-          'Mensch zuerst aus der Barbarei zur Gesittung aufgestiegen. Als '
-          'Stütze zog er die damals neuen Tiefenmessungen heran, unter '
-          'anderem vom Forschungsschiff Challenger, die einen langen Rücken '
-          'mitten im Atlantik zeigten. Er verglich Pyramiden, Flutsagen, '
-          'Alphabete und Pflanzen auf beiden Seiten des Ozeans. Sein Buch '
-          'prägt bis heute fast jede Schilderung von Atlantis als '
-          'Ursprungsland.',
+              'große Insel gelegen, der Rest eines Kontinents. Dort sei der '
+              'Mensch zuerst aus der Barbarei zur Gesittung aufgestiegen. Als '
+              'Stütze zog er die damals neuen Tiefenmessungen heran, unter '
+              'anderem vom Forschungsschiff Challenger, die einen langen Rücken '
+              'mitten im Atlantik zeigten. Er verglich Pyramiden, Flutsagen, '
+              'Alphabete und Pflanzen auf beiden Seiten des Ozeans. Sein Buch '
+              'prägt bis heute fast jede Schilderung von Atlantis als '
+              'Ursprungsland.',
           quellen: [_qDonnelly],
           bilder: [_bVersunkeneWelten2],
         ),
         AktenAbschnitt(
           'Die Linien am Meeresboden',
           'Bei etwa 31 Grad Nord und 24 Grad West war bei Google Earth ein '
-          'Gitter zu sehen, das an Straßen erinnerte. Die Meeresbehörde NOAA '
-          'erklärt es mit der Art der Vermessung. Schiffe tasten den Boden '
-          'mit Schall ab und fahren dabei gerade Bahnen. Wo sie gefahren '
-          'sind, ist das Bild genauer als daneben, und so entstehen Linien.',
+              'Gitter zu sehen, das an Straßen erinnerte. Die Meeresbehörde NOAA '
+              'erklärt es mit der Art der Vermessung. Schiffe tasten den Boden '
+              'mit Schall ab und fahren dabei gerade Bahnen. Wo sie gefahren '
+              'sind, ist das Bild genauer als daneben, und so entstehen Linien.',
           quellen: [_qNoaaAtlantis],
         ),
       ],
-      frage:
-          'Was macht für dich den Reiz dieser Geschichte aus: die Insel '
+      frage: 'Was macht für dich den Reiz dieser Geschichte aus: die Insel '
           'selbst oder die Frage, ob vor uns schon einmal alles da war?',
       quellen: [_qWikiAtlantis, _qWikiThera],
     ),
@@ -581,51 +554,50 @@ const versunkeneWeltenBereich = AktenBereich(
         AktenAbschnitt(
           'Geschenke in Weizenstroh',
           'Am ausführlichsten erzählt Herodot von Weihgaben. Die Hyperboreer '
-          'sollen sie in Weizenstroh gewickelt und von Volk zu Volk '
-          'weitergereicht haben, bis sie auf der Insel Delos ankamen. Beim '
-          'ersten Mal hätten zwei Mädchen, Hyperoche und Laodike, sie '
-          'begleitet, dazu fünf Männer. Weil niemand zurückkehrte, habe man '
-          'die Gaben danach nur noch an der Grenze übergeben. Auf Delos '
-          'zeigte man zu Herodots Zeit das Grab der beiden Mädchen.',
+              'sollen sie in Weizenstroh gewickelt und von Volk zu Volk '
+              'weitergereicht haben, bis sie auf der Insel Delos ankamen. Beim '
+              'ersten Mal hätten zwei Mädchen, Hyperoche und Laodike, sie '
+              'begleitet, dazu fünf Männer. Weil niemand zurückkehrte, habe man '
+              'die Gaben danach nur noch an der Grenze übergeben. Auf Delos '
+              'zeigte man zu Herodots Zeit das Grab der beiden Mädchen.',
           quellen: [_qHerodot4],
         ),
         AktenAbschnitt(
           'Ein Tag, der ein halbes Jahr dauert',
           'Plinius schreibt, bei den Hyperboreern gehe die Sonne nur einmal '
-          'im Jahr auf, zur Sommersonnenwende, und einmal unter. Tatsächlich '
-          'bleibt die Sonne am Pol etwa ein halbes Jahr über dem Horizont. '
-          'Plinius berichtet auch, wer dort des Lebens satt sei, springe nach '
-          'einem Festmahl von einem bestimmten Felsen ins Meer. Woher die '
-          'Kunde vom langen Polartag kam, sagt er nicht. Reisende nach '
-          'Skandinavien kannten jedenfalls die hellen Nächte des Nordens.',
+              'im Jahr auf, zur Sommersonnenwende, und einmal unter. Tatsächlich '
+              'bleibt die Sonne am Pol etwa ein halbes Jahr über dem Horizont. '
+              'Plinius berichtet auch, wer dort des Lebens satt sei, springe nach '
+              'einem Festmahl von einem bestimmten Felsen ins Meer. Woher die '
+              'Kunde vom langen Polartag kam, sagt er nicht. Reisende nach '
+              'Skandinavien kannten jedenfalls die hellen Nächte des Nordens.',
           quellen: [_qPlinius4, _qWikiHyperborea],
         ),
         AktenAbschnitt(
           'Frisland, die Insel daneben',
           'Auf derselben Polkarte sitzt links oben eine Insel namens '
-          'Frisland. Sie kam über eine Karte der venezianischen Familie Zeno '
-          'von 1558 in die Atlanten. Die Zenos gaben an, Vorfahren hätten um '
-          '1390 den Nordatlantik bereist. Mercator und Ortelius übernahmen '
-          'die Insel, rund hundert Jahre lang stand sie auf fast allen '
-          'Karten. Als Schiffe die Gegend genauer absuchten und nichts '
-          'fanden, verschwand sie wieder.',
+              'Frisland. Sie kam über eine Karte der venezianischen Familie Zeno '
+              'von 1558 in die Atlanten. Die Zenos gaben an, Vorfahren hätten um '
+              '1390 den Nordatlantik bereist. Mercator und Ortelius übernahmen '
+              'die Insel, rund hundert Jahre lang stand sie auf fast allen '
+              'Karten. Als Schiffe die Gegend genauer absuchten und nichts '
+              'fanden, verschwand sie wieder.',
           quellen: [_qWikiFrisland],
           bilder: [_bVersunkeneWelten18],
         ),
         AktenAbschnitt(
           'Der Berg am Pol',
           'Mercators Gewährsmann beschrieb einen schwarzen Magnetfelsen genau '
-          'am Pol, um den das Meer in einem Strudel verschwindet. Vier '
-          'Strömungen teilten das Land dort in vier Teile. Das half, zwei '
-          'Rätsel auf einmal zu lösen: warum die Kompassnadel nach Norden '
-          'zeigt und wohin das Wasser fließt. Der Verfasser der Inventio '
-          'Fortunata ist unbekannt, ein Exemplar des Buches wurde nie '
-          'gefunden.',
+              'am Pol, um den das Meer in einem Strudel verschwindet. Vier '
+              'Strömungen teilten das Land dort in vier Teile. Das half, zwei '
+              'Rätsel auf einmal zu lösen: warum die Kompassnadel nach Norden '
+              'zeigt und wohin das Wasser fließt. Der Verfasser der Inventio '
+              'Fortunata ist unbekannt, ein Exemplar des Buches wurde nie '
+              'gefunden.',
           quellen: [_qWikiInventio],
         ),
       ],
-      frage:
-          'Warum, glaubst du, legen so viele Völker ihr glückliches Land an '
+      frage: 'Warum, glaubst du, legen so viele Völker ihr glückliches Land an '
           'einen Ort, den niemand erreichen kann?',
       quellen: [_qWarren, _qWikiHyperborea],
     ),
@@ -633,8 +605,7 @@ const versunkeneWeltenBereich = AktenBereich(
       id: 'versunkene_welten_tartaria',
       titel: 'Tartaria auf der Karte',
       zeit: '16. Jahrhundert bis heute',
-      kurz:
-          'Ein Name quer über halb Asien, Prachtbauten und verschüttete '
+      kurz: 'Ein Name quer über halb Asien, Prachtbauten und verschüttete '
           'Fenster. Was die Karten selbst erzählen.',
       titelbild: _bVersunkeneWelten4,
       erzaehlt:
@@ -691,37 +662,37 @@ const versunkeneWeltenBereich = AktenBereich(
         AktenAbschnitt(
           'Wie der Name schrumpfte',
           'Wer die Karten in zeitlicher Folge betrachtet, sieht den Namen '
-          'wandern. Bei Ortelius füllt er fast den ganzen Norden Asiens. '
-          'Hundert Jahre später drängen sich darin schon Städte, Flüsse und '
-          'Fürstentümer. Auf einer Karte von 1757 ist die Tartarei in sechs '
-          'Teile geteilt, die zu verschiedenen Mächten gehören. Die '
-          'Bibliothek stellt ihre Blätter frei ins Netz, jeder kann sie '
-          'vergrößern und selbst vergleichen.',
+              'wandern. Bei Ortelius füllt er fast den ganzen Norden Asiens. '
+              'Hundert Jahre später drängen sich darin schon Städte, Flüsse und '
+              'Fürstentümer. Auf einer Karte von 1757 ist die Tartarei in sechs '
+              'Teile geteilt, die zu verschiedenen Mächten gehören. Die '
+              'Bibliothek stellt ihre Blätter frei ins Netz, jeder kann sie '
+              'vergrößern und selbst vergleichen.',
           quellen: [_qLocTartary, _qRgo],
           bilder: [_bVersunkeneWelten5],
         ),
         AktenAbschnitt(
           'Fenster unter der Straße',
           'Zu den Kellerfenstern gibt es in manchen Städten Bauakten. Chicago '
-          'lag so niedrig, dass Abwasser nicht abfloss. Nach einem Plan des '
-          'Ingenieurs Ellis Chesbrough von 1856 wurden Kanäle auf die Straßen '
-          'gelegt und die Straßen aufgefüllt. Im Januar 1858 hoben Arbeiter '
-          'ein vierstöckiges Backsteinhaus von 750 Tonnen mit zweihundert '
-          'Schraubwinden um rund 1,88 Meter an. Noch im selben Jahr folgten '
-          'mehr als fünfzig weitere große Häuser. Wo man nicht anhob, wurde '
-          'das Erdgeschoss zum Keller.',
+              'lag so niedrig, dass Abwasser nicht abfloss. Nach einem Plan des '
+              'Ingenieurs Ellis Chesbrough von 1856 wurden Kanäle auf die Straßen '
+              'gelegt und die Straßen aufgefüllt. Im Januar 1858 hoben Arbeiter '
+              'ein vierstöckiges Backsteinhaus von 750 Tonnen mit zweihundert '
+              'Schraubwinden um rund 1,88 Meter an. Noch im selben Jahr folgten '
+              'mehr als fünfzig weitere große Häuser. Wo man nicht anhob, wurde '
+              'das Erdgeschoss zum Keller.',
           quellen: [_qWikiChicago],
           bilder: [_bVersunkeneWelten6],
         ),
         AktenAbschnitt(
           'Paläste für einen Sommer',
           'Die weißen Hallen der Weltausstellung von Chicago 1893 wirken auf '
-          'Fotos wie Marmor. Ihre Haut bestand aus „staff“, einer Mischung '
-          'aus Gips, Zement und Jutefasern auf einem Gerüst. Rund 27 '
-          'Millionen Besuche wurden gezählt. Die meisten Bauten waren von '
-          'Anfang an nur für kurze Zeit gedacht. Im Juli 1894 brannte ein '
-          'großer Teil des Geländes ab. Fotografen hielten auch die Bauphase '
-          'fest, mit offenen Gerüsten und Kränen.',
+              'Fotos wie Marmor. Ihre Haut bestand aus „staff“, einer Mischung '
+              'aus Gips, Zement und Jutefasern auf einem Gerüst. Rund 27 '
+              'Millionen Besuche wurden gezählt. Die meisten Bauten waren von '
+              'Anfang an nur für kurze Zeit gedacht. Im Juli 1894 brannte ein '
+              'großer Teil des Geländes ab. Fotografen hielten auch die Bauphase '
+              'fest, mit offenen Gerüsten und Kränen.',
           quellen: [_qWikiExpo],
           bilder: [_bVersunkeneWelten7],
         ),
@@ -735,13 +706,11 @@ const versunkeneWeltenBereich = AktenBereich(
       id: 'versunkene_welten_hohlerde',
       titel: 'Die hohle Erde',
       zeit: '1692 bis heute',
-      kurz:
-          'Ein Astronom mit drei Schalen, ein Hauptmann mit einem '
+      kurz: 'Ein Astronom mit drei Schalen, ein Hauptmann mit einem '
           'Rundschreiben und ein Fischer, der eine innere Sonne gesehen haben '
           'soll.',
       titelbild: _bVersunkeneWelten8,
-      erzaehlt:
-          'Die Erde sei hohl, an den Polen offen und innen bewohnt, das '
+      erzaehlt: 'Die Erde sei hohl, an den Polen offen und innen bewohnt, das '
           'behauptete 1818 der amerikanische Hauptmann John Cleves Symmes. '
           'Neunzig Jahre später erschien The Smoky God. Darin erzählt der '
           'norwegische Fischer Olaf Jansen, er sei 1829 mit seinem Vater '
@@ -774,7 +743,7 @@ const versunkeneWeltenBereich = AktenBereich(
         AktenStation(
           '1774',
           'Am Berg Schiehallion in Schottland wird die Dichte der Erde '
-          'bestimmt.',
+              'bestimmt.',
         ),
         AktenStation(
           '1818',
@@ -801,52 +770,51 @@ const versunkeneWeltenBereich = AktenBereich(
         AktenAbschnitt(
           'Das Rundschreiben von 1818',
           '„Ich erkläre, dass die Erde hohl und innen bewohnbar ist“, beginnt '
-          'Symmes. Sie enthalte mehrere feste Kugeln ineinander und sei an '
-          'den Polen zwölf oder sechzehn Grad weit offen. Er setzte sein '
-          'Leben dafür ein und suchte hundert mutige Begleiter für eine Reise '
-          'von Sibirien aus. Symmes hielt Vorträge im ganzen Land und starb '
-          '1829, ohne aufgebrochen zu sein. Sein Sohn gab die Theorie später '
-          'noch einmal heraus.',
+              'Symmes. Sie enthalte mehrere feste Kugeln ineinander und sei an '
+              'den Polen zwölf oder sechzehn Grad weit offen. Er setzte sein '
+              'Leben dafür ein und suchte hundert mutige Begleiter für eine Reise '
+              'von Sibirien aus. Symmes hielt Vorträge im ganzen Land und starb '
+              '1829, ohne aufgebrochen zu sein. Sein Sohn gab die Theorie später '
+              'noch einmal heraus.',
           quellen: [_qWikiSymmes, _qWikiHollow],
           bilder: [_bVersunkeneWelten9],
         ),
         AktenAbschnitt(
           'Olaf Jansen und sein Herausgeber',
           'Das Buch nennt genaue Daten: geboren am 27. Oktober 1811, Abfahrt '
-          'aus Stockholm 1829, gestorben in Kalifornien. Emerson schreibt, er '
-          'habe Aufzeichnungen und Karten vom Sterbebett des alten Mannes '
-          'erhalten. Wo diese Papiere heute liegen, geht aus den hier '
-          'gelesenen Quellen nicht hervor. Im Text vergleicht der Erzähler '
-          'seine Reise mit nordischen Göttersagen und biblischen Stellen. Wer '
-          'das Buch liest, bekommt eine spannende Reise mit vielen '
-          'Einzelheiten und muss selbst entscheiden, wie er sie einordnet.',
+              'aus Stockholm 1829, gestorben in Kalifornien. Emerson schreibt, er '
+              'habe Aufzeichnungen und Karten vom Sterbebett des alten Mannes '
+              'erhalten. Wo diese Papiere heute liegen, geht aus den hier '
+              'gelesenen Quellen nicht hervor. Im Text vergleicht der Erzähler '
+              'seine Reise mit nordischen Göttersagen und biblischen Stellen. Wer '
+              'das Buch liest, bekommt eine spannende Reise mit vielen '
+              'Einzelheiten und muss selbst entscheiden, wie er sie einordnet.',
           quellen: [_qSmoky],
         ),
         AktenAbschnitt(
           'Byrd und zwei Tagebücher',
           'Im Archiv der Ohio State University liegt ein Tagebuch, das Byrd '
-          'selbst geführt hat. Es wurde am 9. Mai 1996 öffentlich vorgestellt '
-          'und enthält Einträge zum Nordpolflug vom 9. Mai 1926 und zum '
-          'Atlantikflug von 1927. Seither wird damit die Frage untersucht, ob '
-          'er den Pol erreicht hat. Das im Netz verbreitete Tagebuch vom '
-          'Februar 1947 ist dort nicht enthalten. In diesen Wochen leitete '
-          'Byrd eine Unternehmung der US-Marine in der Antarktis, also am '
-          'anderen Ende der Welt.',
+              'selbst geführt hat. Es wurde am 9. Mai 1996 öffentlich vorgestellt '
+              'und enthält Einträge zum Nordpolflug vom 9. Mai 1926 und zum '
+              'Atlantikflug von 1927. Seither wird damit die Frage untersucht, ob '
+              'er den Pol erreicht hat. Das im Netz verbreitete Tagebuch vom '
+              'Februar 1947 ist dort nicht enthalten. In diesen Wochen leitete '
+              'Byrd eine Unternehmung der US-Marine in der Antarktis, also am '
+              'anderen Ende der Welt.',
           quellen: [_qOsuByrd, _qWikiByrd],
         ),
         AktenAbschnitt(
           'Ein Globus als Patent',
           'Marshall B. Gardner aus Aurora in Illinois reichte am 25. November '
-          '1912 eine Erfindung ein. Es war ein aufklappbarer Globus, der das '
-          'Erdinnere mit einer Sonne in der Mitte und Öffnungen an den Polen '
-          'zeigt. Das Patent wurde 1914 erteilt. Ein Patent schützt einen '
-          'Gegenstand, hier also den Globus. Ob die Erde so gebaut ist, hatte '
-          'das Amt nicht zu prüfen.',
+              '1912 eine Erfindung ein. Es war ein aufklappbarer Globus, der das '
+              'Erdinnere mit einer Sonne in der Mitte und Öffnungen an den Polen '
+              'zeigt. Das Patent wurde 1914 erteilt. Ein Patent schützt einen '
+              'Gegenstand, hier also den Globus. Ob die Erde so gebaut ist, hatte '
+              'das Amt nicht zu prüfen.',
           quellen: [_qGardner],
         ),
       ],
-      frage:
-          'Würdest du einsteigen, wenn jemand eine Reise zur Nordöffnung '
+      frage: 'Würdest du einsteigen, wenn jemand eine Reise zur Nordöffnung '
           'anbietet?',
       quellen: [_qUsgs, _qWikiKola],
     ),
@@ -854,8 +822,7 @@ const versunkeneWeltenBereich = AktenBereich(
       id: 'versunkene_welten_flache_erde',
       titel: 'Die flache Erde',
       zeit: '1838 bis heute',
-      kurz:
-          'Ein Kanal in England, eine Wette um 500 Pfund und eine Reise zur '
+      kurz: 'Ein Kanal in England, eine Wette um 500 Pfund und eine Reise zur '
           'Mitternachtssonne im Süden.',
       titelbild: _bVersunkeneWelten10,
       erzaehlt:
@@ -916,53 +883,52 @@ const versunkeneWeltenBereich = AktenBereich(
         AktenAbschnitt(
           'Streit am Kanal',
           'Rowbotham rechnete mit einer Wölbung von acht Zoll mal dem Quadrat '
-          'der Meilen. Auf sechs Meilen hätte das Boot also mehrere Meter '
-          'unter seine Sichtlinie sinken müssen. Seine Augenhöhe lag nur '
-          'knapp über dem Wasser, wo die Luftschichten das Licht am stärksten '
-          'krümmen. Nach der Wette von 1870 beschimpfte Hampden Wallace '
-          'jahrelang öffentlich und kam deshalb ins Gefängnis. Ein Gericht '
-          'erklärte die Wette später für ungültig, weil Hampden sie '
-          'zurückgezogen hatte. Wallace musste das Geld zurückgeben.',
+              'der Meilen. Auf sechs Meilen hätte das Boot also mehrere Meter '
+              'unter seine Sichtlinie sinken müssen. Seine Augenhöhe lag nur '
+              'knapp über dem Wasser, wo die Luftschichten das Licht am stärksten '
+              'krümmen. Nach der Wette von 1870 beschimpfte Hampden Wallace '
+              'jahrelang öffentlich und kam deshalb ins Gefängnis. Ein Gericht '
+              'erklärte die Wette später für ungültig, weil Hampden sie '
+              'zurückgezogen hatte. Wallace musste das Geld zurückgeben.',
           quellen: [_qRowbotham, _qWikiBedford],
           bilder: [_bVersunkeneWelten12],
         ),
         AktenAbschnitt(
           'Die Karten der Scheibe',
           'Alexander Gleasons Karte von 1892 zeigt die Welt vom Nordpol aus '
-          'ausgebreitet. Solche Ansichten heißen abstandstreu, weil alle '
-          'Entfernungen vom Mittelpunkt stimmen. Dafür wird alles im Süden in '
-          'die Breite gezogen. Australien ist darauf mehr als doppelt so '
-          'breit wie gemessen. Wer das prüfen will, kann Flugzeiten zwischen '
-          'Sydney und Santiago de Chile mit der Karte vergleichen.',
+              'ausgebreitet. Solche Ansichten heißen abstandstreu, weil alle '
+              'Entfernungen vom Mittelpunkt stimmen. Dafür wird alles im Süden in '
+              'die Breite gezogen. Australien ist darauf mehr als doppelt so '
+              'breit wie gemessen. Wer das prüfen will, kann Flugzeiten zwischen '
+              'Sydney und Santiago de Chile mit der Karte vergleichen.',
           quellen: [_qWikiFlat],
           bilder: [_bVersunkeneWelten11],
         ),
         AktenAbschnitt(
           'Was das Mittelalter zeichnete',
           'Mittelalterliche Weltkarten zeigen die Erde als Kreis mit '
-          'Jerusalem in der Mitte. Die Londoner Psalterkarte, entstanden '
-          'zwischen 1262 und 1280, misst nur 17 mal 12,5 Zentimeter. Osten '
-          'liegt oben, darüber steht Christus. Solche Blätter ordnen die '
-          'bewohnte Welt nach der Heilsgeschichte. Der Christus auf der Karte '
-          'hält dabei selbst eine kleine Kugel in der Hand.',
+              'Jerusalem in der Mitte. Die Londoner Psalterkarte, entstanden '
+              'zwischen 1262 und 1280, misst nur 17 mal 12,5 Zentimeter. Osten '
+              'liegt oben, darüber steht Christus. Solche Blätter ordnen die '
+              'bewohnte Welt nach der Heilsgeschichte. Der Christus auf der Karte '
+              'hält dabei selbst eine kleine Kugel in der Hand.',
           quellen: [_qWikiPsalter],
           bilder: [_bVersunkeneWelten17],
         ),
         AktenAbschnitt(
           'Die Reise ans Eis',
           'Im Dezember 2024 lud der Pastor Will Duffy aus Colorado Vertreter '
-          'beider Ansichten in die Antarktis ein. Im Lager Union Glacier '
-          'filmten sie, wie die Sonne 24 Stunden lang über dem Horizont '
-          'kreiste. Auf der Scheibe mit dem Nordpol als Mitte ist das schwer '
-          'unterzubringen. Einer der eingeladenen Verfechter sagte danach '
-          'öffentlich, in diesem Punkt habe er sich geirrt. Andere aus der '
-          'Bewegung nannten die Aufnahmen gestellt oder sahen darin keine '
-          'Entscheidung.',
+              'beider Ansichten in die Antarktis ein. Im Lager Union Glacier '
+              'filmten sie, wie die Sonne 24 Stunden lang über dem Horizont '
+              'kreiste. Auf der Scheibe mit dem Nordpol als Mitte ist das schwer '
+              'unterzubringen. Einer der eingeladenen Verfechter sagte danach '
+              'öffentlich, in diesem Punkt habe er sich geirrt. Andere aus der '
+              'Bewegung nannten die Aufnahmen gestellt oder sahen darin keine '
+              'Entscheidung.',
           quellen: [_qWikiFinal],
         ),
       ],
-      frage:
-          'Welche Beobachtung könntest du selbst machen, um dir ein eigenes '
+      frage: 'Welche Beobachtung könntest du selbst machen, um dir ein eigenes '
           'Bild zu verschaffen?',
       quellen: [_qNasaFinsternis, _qWikiEratosthenes],
     ),
@@ -970,8 +936,7 @@ const versunkeneWeltenBereich = AktenBereich(
       id: 'versunkene_welten_antarktis',
       titel: 'Antarktis unter dem Eis',
       zeit: '1513 bis heute',
-      kurz:
-          'Eine Karte auf Gazellenhaut, ein See unter fast vier Kilometern '
+      kurz: 'Eine Karte auf Gazellenhaut, ein See unter fast vier Kilometern '
           'Eis und 4.700 Mann der US-Marine.',
       titelbild: _bVersunkeneWelten13,
       erzaehlt:
@@ -1033,45 +998,44 @@ const versunkeneWeltenBereich = AktenBereich(
         AktenAbschnitt(
           'Was auf der Karte steht',
           'Erhalten ist nur ein Teil, der Westen mit Atlantik, Afrikas Küste '
-          'und Amerika. Piri Reis schrieb an den Rand, welche Seeleute ihm '
-          'was berichtet hatten. Bei der südlichen Küste vermerkt er, dort '
-          'gebe es große Schlangen. Hapgood ließ die Karte von einer Einheit '
-          'der US-Luftwaffe begutachten, die eine Ähnlichkeit mit der Küste '
-          'von Königin-Maud-Land unter dem Eis sah. Albert Einstein schrieb '
-          'das Vorwort zu einem früheren Buch Hapgoods über Verschiebungen '
-          'der Erdkruste. Beide Sichtweisen stützen sich auf dasselbe Blatt.',
+              'und Amerika. Piri Reis schrieb an den Rand, welche Seeleute ihm '
+              'was berichtet hatten. Bei der südlichen Küste vermerkt er, dort '
+              'gebe es große Schlangen. Hapgood ließ die Karte von einer Einheit '
+              'der US-Luftwaffe begutachten, die eine Ähnlichkeit mit der Küste '
+              'von Königin-Maud-Land unter dem Eis sah. Albert Einstein schrieb '
+              'das Vorwort zu einem früheren Buch Hapgoods über Verschiebungen '
+              'der Erdkruste. Beide Sichtweisen stützen sich auf dasselbe Blatt.',
           quellen: [_qWikiPiri, _qWikiHapgood],
         ),
         AktenAbschnitt(
           'Der See im Dunkeln',
           'Der Wostoksee ist rund 250 Kilometer lang und bis zu 50 Kilometer '
-          'breit. Über ihm steht die russische Station Wostok, an der einige '
-          'der tiefsten je gemessenen Temperaturen abgelesen wurden. Am 5. '
-          'Februar 2012 traf der Bohrer auf Wasser. Im Januar 2013 zogen die '
-          'Forscher einen Kern aus frisch gefrorenem Seewasser herauf. In den '
-          'Proben fand man Spuren von Erbgut, und bis heute wird diskutiert, '
-          'wie viel davon aus dem See und wie viel aus der Bohrflüssigkeit '
-          'stammt.',
+              'breit. Über ihm steht die russische Station Wostok, an der einige '
+              'der tiefsten je gemessenen Temperaturen abgelesen wurden. Am 5. '
+              'Februar 2012 traf der Bohrer auf Wasser. Im Januar 2013 zogen die '
+              'Forscher einen Kern aus frisch gefrorenem Seewasser herauf. In den '
+              'Proben fand man Spuren von Erbgut, und bis heute wird diskutiert, '
+              'wie viel davon aus dem See und wie viel aus der Bohrflüssigkeit '
+              'stammt.',
           quellen: [_qWikiVostok],
           bilder: [_bVersunkeneWelten14, _bVersunkeneWelten16],
         ),
         AktenAbschnitt(
           'Highjump und das Interview',
           'Am 5. März 1947 druckte die chilenische Zeitung El Mercurio ein '
-          'Gespräch, das der Reporter Lee van Atta mit Byrd geführt hatte. '
-          'Byrd sprach darin über die Gefahr, dass feindliche Flugzeuge die '
-          'Vereinigten Staaten über die Pole angreifen könnten. Er begründete '
-          'es mit dem Tempo, in dem die Welt kleiner werde. In späteren '
-          'Nacherzählungen wurden daraus Objekte, die mit unglaublicher '
-          'Geschwindigkeit fliegen. Seit 1959 regelt ein Vertrag, dass die '
-          'Antarktis nur friedlich genutzt wird. Nach Artikel 7 stehen alle '
-          'Gebiete und Stationen jederzeit für Inspektionen offen.',
+              'Gespräch, das der Reporter Lee van Atta mit Byrd geführt hatte. '
+              'Byrd sprach darin über die Gefahr, dass feindliche Flugzeuge die '
+              'Vereinigten Staaten über die Pole angreifen könnten. Er begründete '
+              'es mit dem Tempo, in dem die Welt kleiner werde. In späteren '
+              'Nacherzählungen wurden daraus Objekte, die mit unglaublicher '
+              'Geschwindigkeit fliegen. Seit 1959 regelt ein Vertrag, dass die '
+              'Antarktis nur friedlich genutzt wird. Nach Artikel 7 stehen alle '
+              'Gebiete und Stationen jederzeit für Inspektionen offen.',
           quellen: [_qWikiHighjump, _qAts],
           bilder: [_bVersunkeneWelten15],
         ),
       ],
-      frage:
-          'Was würdest du auf eine Karte schreiben, wenn du nur vom '
+      frage: 'Was würdest du auf eine Karte schreiben, wenn du nur vom '
           'Hörensagen weißt, was hinter der Küste liegt?',
       quellen: [_qWikiPiri, _qWikiVostok, _qWikiHighjump],
     ),

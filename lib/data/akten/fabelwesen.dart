@@ -102,9 +102,9 @@ const _qWikiTeutobochus = AktenQuelle(
 
 const _qNatgeo = AktenQuelle(
   'National Geographic, Beitrag über das Foto des Riesenskeletts, 14. '
-  'Dezember 2007',
+      'Dezember 2007',
   'https://www.nationalgeographic.com/history/article/skeleton-giant-photo-ho'
-  'ax',
+      'ax',
 );
 
 const _qWikiWadlow = AktenQuelle(
@@ -116,8 +116,7 @@ const _bFabelwesen1 = AktenBild(
   datei: 'akten/fabelwesen_1.webp',
   breite: 736,
   hoehe: 554,
-  text:
-      'Japanisches Flugblatt von 1805: eine Ningyo, ein Wesen mit '
+  text: 'Japanisches Flugblatt von 1805: eine Ningyo, ein Wesen mit '
       'Menschengesicht und Fischleib, das im Meer gefangen worden sein soll.',
   herkunft: 'Urheber unbekannt, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Ningyo-no-zu-Bunka02-05.jpg',
@@ -132,8 +131,7 @@ const _bFabelwesen2 = AktenBild(
       'Museum der Harvard University. Sie gehört zu den Stücken, die mit '
       'Barnums Schau verbunden werden.',
   herkunft: 'Daderot, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Feejee_Mermaid,_shown_in_P.T._'
+  url: 'https://commons.wikimedia.org/wiki/File:Feejee_Mermaid,_shown_in_P.T._'
       'Barnum%27s_American_Museum,_1842,_as_leased_from_Moses_Kimball_of_the_'
       'Boston_Museum,_papier-mache_-_Peabody_Museum,_Harvard_University_-_DSC'
       '06156.jpg',
@@ -154,8 +152,7 @@ const _bFabelwesen4 = AktenBild(
   hoehe: 799,
   text: 'Der Lindwurm auf dem Neuen Platz in Klagenfurt.',
   herkunft: 'Johann Jaritz, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Klagenfurt_Innere_Stadt_Neuer_'
+  url: 'https://commons.wikimedia.org/wiki/File:Klagenfurt_Innere_Stadt_Neuer_'
       'Platz_Lindwurmbrunnen_SW-Ansicht_16082020_7609.jpg',
 );
 
@@ -163,12 +160,10 @@ const _bFabelwesen5 = AktenBild(
   datei: 'akten/fabelwesen_5.webp',
   breite: 1280,
   hoehe: 715,
-  text:
-      'Schädel eines Wollnashorns in einem Museum. Ein solcher Fund galt in '
+  text: 'Schädel eines Wollnashorns in einem Museum. Ein solcher Fund galt in '
       'Klagenfurt als Kopf des Lindwurms.',
   herkunft: 'HTO, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Coelodonta_antiquitatis,_skull'
+  url: 'https://commons.wikimedia.org/wiki/File:Coelodonta_antiquitatis,_skull'
       '.JPG',
 );
 
@@ -176,12 +171,10 @@ const _bFabelwesen6 = AktenBild(
   datei: 'akten/fabelwesen_6.webp',
   breite: 1280,
   hoehe: 644,
-  text:
-      'Ausschnitt aus der Bildrolle Neun Drachen von Chen Rong, China, 13. '
+  text: 'Ausschnitt aus der Bildrolle Neun Drachen von Chen Rong, China, 13. '
       'Jahrhundert.',
   herkunft: 'Chen Rong, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Nine_Dragons,_detail,_Song_Dyn'
+  url: 'https://commons.wikimedia.org/wiki/File:Nine_Dragons,_detail,_Song_Dyn'
       'asty.jpg',
 );
 
@@ -193,8 +186,7 @@ const _bFabelwesen7 = AktenBild(
       'Das gefangene Einhorn, Wandteppich um 1500, Metropolitan Museum of Art '
       'in New York.',
   herkunft: 'Urheber unbekannt, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:The_Unicorn_in_Captivity_-_Goo'
+  url: 'https://commons.wikimedia.org/wiki/File:The_Unicorn_in_Captivity_-_Goo'
       'gle_Art_Project.jpg',
 );
 
@@ -204,8 +196,7 @@ const _bFabelwesen8 = AktenBild(
   hoehe: 932,
   text: 'Der gedrehte Stoßzahn eines Narwals aus der Sammlung Wellcome.',
   herkunft: 'Wellcome Collection, CC BY 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Narwhal_tusk,_1701-1930_Wellco'
+  url: 'https://commons.wikimedia.org/wiki/File:Narwhal_tusk,_1701-1930_Wellco'
       'me_L0059030.jpg',
 );
 
@@ -213,8 +204,7 @@ const _bFabelwesen9 = AktenBild(
   datei: 'akten/fabelwesen_9.webp',
   breite: 1347,
   hoehe: 1344,
-  text:
-      'Das Gerippe des Einhorns in der Protogaea von Gottfried Wilhelm '
+  text: 'Das Gerippe des Einhorns in der Protogaea von Gottfried Wilhelm '
       'Leibniz.',
   herkunft: 'Gottfried Wilhelm Leibniz, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Leibniz-Einhorn.gif',
@@ -236,12 +226,10 @@ const _bFabelwesen18 = AktenBild(
   datei: 'akten/fabelwesen_18.webp',
   breite: 1280,
   hoehe: 1128,
-  text:
-      'Der Basilisk als Wahrzeichen an einem Haus am Marktplatz der '
+  text: 'Der Basilisk als Wahrzeichen an einem Haus am Marktplatz der '
       'Warschauer Altstadt.',
   herkunft: 'Olekwarszawiak, CC BY-SA 3.0 pl, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Kamienica_Rynek_Starego_Miasta'
+  url: 'https://commons.wikimedia.org/wiki/File:Kamienica_Rynek_Starego_Miasta'
       '_5_bazyliszek.JPG',
 );
 
@@ -249,8 +237,7 @@ const _bFabelwesen11 = AktenBild(
   datei: 'akten/fabelwesen_11.webp',
   breite: 1280,
   hoehe: 550,
-  text:
-      'Der Basilisk mit acht Beinen im Werk von Ulisse Aldrovandi, Druck von '
+  text: 'Der Basilisk mit acht Beinen im Werk von Ulisse Aldrovandi, Druck von '
       '1640.',
   herkunft: 'Urheber unbekannt, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Basilisk_(1640).png',
@@ -262,8 +249,7 @@ const _bFabelwesen12 = AktenBild(
   hoehe: 1024,
   text: 'Der Greif, Kupferstich von Martin Schongauer, 15. Jahrhundert.',
   herkunft: 'Martin Schongauer, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Martin_Schongauer,_The_griffin'
+  url: 'https://commons.wikimedia.org/wiki/File:Martin_Schongauer,_The_griffin'
       '_(15th_century).jpg',
 );
 
@@ -273,8 +259,7 @@ const _bFabelwesen13 = AktenBild(
   hoehe: 729,
   text: 'Skelett eines Protoceratops mit Schnabel und Nackenschild.',
   herkunft: 'James St. John, CC BY 2.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Protoceratops_andrewsi_-_Carne'
+  url: 'https://commons.wikimedia.org/wiki/File:Protoceratops_andrewsi_-_Carne'
       'gie_Museum.jpg',
 );
 
@@ -282,11 +267,9 @@ const _bFabelwesen14 = AktenBild(
   datei: 'akten/fabelwesen_14.webp',
   breite: 620,
   hoehe: 1000,
-  text:
-      'Der riesige Tintenfisch umklammert ein Segelschiff. Bild aus dem Werk '
+  text: 'Der riesige Tintenfisch umklammert ein Segelschiff. Bild aus dem Werk '
       'von Pierre Denys de Montfort, 1801.',
-  herkunft:
-      'Pierre Denys de Montfort und Étienne Claude Voysard, gemeinfrei, '
+  herkunft: 'Pierre Denys de Montfort und Étienne Claude Voysard, gemeinfrei, '
       'Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Le_Poulpe_Colossal.jpg',
 );
@@ -295,11 +278,9 @@ const _bFabelwesen15 = AktenBild(
   datei: 'akten/fabelwesen_15.webp',
   breite: 852,
   hoehe: 1400,
-  text:
-      'Kopf und Fangarme des Kalmars aus der Logy Bay in Neufundland, 1873 '
+  text: 'Kopf und Fangarme des Kalmars aus der Logy Bay in Neufundland, 1873 '
       'über einer Badewanne fotografiert.',
-  herkunft:
-      'John Maunder, Moses Harvey oder McKenny und Parsons, gemeinfrei, '
+  herkunft: 'John Maunder, Moses Harvey oder McKenny und Parsons, gemeinfrei, '
       'Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Logy_Bay_giant_squid,_1873.jpg',
 );
@@ -317,26 +298,21 @@ const _bFabelwesen17 = AktenBild(
   datei: 'akten/fabelwesen_17.webp',
   breite: 800,
   hoehe: 658,
-  text:
-      'Das Bild, um das es geht: digitale Montage des Künstlers IronKite für '
+  text: 'Das Bild, um das es geht: digitale Montage des Künstlers IronKite für '
       'einen Bildwettbewerb, 2002. Grundlage war die Luftaufnahme einer '
       'Mastodon-Grabung.',
-  herkunft:
-      'Bildzitat: Riesenskelett, digitale Montage für den Wettbewerb '
+  herkunft: 'Bildzitat: Riesenskelett, digitale Montage für den Wettbewerb '
       '„Archaeological Anomalies 2“ der Seite Worth1000, 2002, © IronKite',
-  url:
-      'https://www.nationalgeographic.com/history/article/skeleton-giant-phot'
+  url: 'https://www.nationalgeographic.com/history/article/skeleton-giant-phot'
       'o-hoax',
 );
 
 const fabelwesenBereich = AktenBereich(
   id: 'fabelwesen',
   titel: 'Fabelwesen',
-  kurz:
-      'Meerjungfrau, Drache, Einhorn und Kraken, und die Tiere und Knochen '
+  kurz: 'Meerjungfrau, Drache, Einhorn und Kraken, und die Tiere und Knochen '
       'dahinter.',
-  einleitung:
-      'Seeleute, Bauern und Gelehrte haben diese Wesen beschrieben, '
+  einleitung: 'Seeleute, Bauern und Gelehrte haben diese Wesen beschrieben, '
       'gezeichnet und manchmal sogar in Vitrinen gestellt. Oft lag ein '
       'wirklicher Fund am Anfang: ein Schädel, ein Horn, ein angeschwemmter '
       'Arm. Hier stehen die Erzählungen neben den Stücken, an die sie sich '
@@ -347,8 +323,7 @@ const fabelwesenBereich = AktenBereich(
       id: 'fabelwesen_meerjungfrau',
       titel: 'Meerjungfrauen',
       zeit: '1493 bis heute',
-      kurz:
-          'Kolumbus fand sie weniger schön als gedacht, und ein Kapitän gab '
+      kurz: 'Kolumbus fand sie weniger schön als gedacht, und ein Kapitän gab '
           'für eine von ihnen die Schiffskasse her.',
       titelbild: _bFabelwesen1,
       erzaehlt:
@@ -390,30 +365,29 @@ const fabelwesenBereich = AktenBereich(
         AktenAbschnitt(
           'Die Meerjungfrau des Kapitäns',
           'Der amerikanische Kapitän Samuel Barrett Edes kaufte 1822 eine '
-          'mumifizierte Meerjungfrau für 6.000 Dollar. Das Geld nahm er aus '
-          'der Schiffskasse. In London strömten die Leute in ein Kaffeehaus, '
-          'um sie zu sehen, der Zeichner George Cruikshank machte ein Blatt '
-          'davon. Zwanzig Jahre später zeigte Barnum das Stück in New York. '
-          'Wer vor der Vitrine stand, sah etwas Kleines, Dunkles, halb Affe '
-          'und halb Fisch. Solche Figuren wurden in Japan hergestellt und an '
-          'Seeleute verkauft.',
+              'mumifizierte Meerjungfrau für 6.000 Dollar. Das Geld nahm er aus '
+              'der Schiffskasse. In London strömten die Leute in ein Kaffeehaus, '
+              'um sie zu sehen, der Zeichner George Cruikshank machte ein Blatt '
+              'davon. Zwanzig Jahre später zeigte Barnum das Stück in New York. '
+              'Wer vor der Vitrine stand, sah etwas Kleines, Dunkles, halb Affe '
+              'und halb Fisch. Solche Figuren wurden in Japan hergestellt und an '
+              'Seeleute verkauft.',
           quellen: [_qWikiFeejee],
           bilder: [_bFabelwesen2],
         ),
         AktenAbschnitt(
           'Das Tier dahinter',
           'Ein Dugong wird bis zu drei Meter lang und weidet Seegras. Zum '
-          'Atmen muss er immer wieder an die Oberfläche. Der '
-          'wissenschaftliche Name seiner Ordnung lautet Sirenia, nach den '
-          'Sirenen der Griechen. Nach Monaten auf See, in schlechtem Licht '
-          'und mit den Geschichten der Kameraden im Kopf, konnte aus ihm eine '
-          'Frau werden. Ob es immer so war, weiß niemand.',
+              'Atmen muss er immer wieder an die Oberfläche. Der '
+              'wissenschaftliche Name seiner Ordnung lautet Sirenia, nach den '
+              'Sirenen der Griechen. Nach Monaten auf See, in schlechtem Licht '
+              'und mit den Geschichten der Kameraden im Kopf, konnte aus ihm eine '
+              'Frau werden. Ob es immer so war, weiß niemand.',
           quellen: [_qNoaaMermaid, _qWikiMermaid],
           bilder: [_bFabelwesen3],
         ),
       ],
-      frage:
-          'Was hättest du an der Reling gesehen, mit all den Geschichten im '
+      frage: 'Was hättest du an der Reling gesehen, mit all den Geschichten im '
           'Kopf?',
       quellen: [_qWikiMermaid],
     ),
@@ -421,8 +395,7 @@ const fabelwesenBereich = AktenBereich(
       id: 'fabelwesen_drache',
       titel: 'Drachen und ihre Knochen',
       zeit: '5. Jt. v. Chr. bis heute',
-      kurz:
-          'In Klagenfurt stand ein Schädel Modell, in China wurden '
+      kurz: 'In Klagenfurt stand ein Schädel Modell, in China wurden '
           'Drachenknochen zu Pulver gemahlen.',
       titelbild: _bFabelwesen4,
       erzaehlt:
@@ -434,8 +407,7 @@ const fabelwesenBereich = AktenBereich(
           'Wasserläufen fließt. Auch Deutungen als Komet oder als Fluggerät '
           'gibt es. In Klagenfurt erzählt man, die Gegend sei erst bewohnbar '
           'geworden, als mutige Männer den Lindwurm erschlagen hatten.',
-      unterlagen:
-          'Der steinerne Lindwurm von Klagenfurt wurde 1583 in Auftrag '
+      unterlagen: 'Der steinerne Lindwurm von Klagenfurt wurde 1583 in Auftrag '
           'gegeben und aus einem einzigen Block Chloritschiefer gehauen. Um '
           '1335 soll in der Nähe ein riesiger Schädel gefunden worden sein, '
           'den man dem Drachen zuschrieb. Der Naturforscher Franz Unger '
@@ -459,7 +431,7 @@ const fabelwesenBereich = AktenBereich(
         AktenStation(
           '1593',
           'Dreihundert Jugendliche ziehen die Figur der Überlieferung nach in '
-          'die Stadt.',
+              'die Stadt.',
         ),
         AktenStation(
           '1636',
@@ -478,23 +450,23 @@ const fabelwesenBereich = AktenBereich(
         AktenAbschnitt(
           'Ein Nashorn als Vorbild',
           'Der Schädel eines Wollnashorns ist lang und schwer, mit einer '
-          'rauen Stelle, auf der das Horn saß. Wer nur diesen Knochen kennt, '
-          'kann darin gut einen Drachen sehen. Die Klagenfurter Figur gehört '
-          'damit zu den ältesten Versuchen, ein Tier nach seinem Fossil zu '
-          'formen. Der Schädel war lange im Rathaus zu sehen und kam 1849 ins '
-          'Museum.',
+              'rauen Stelle, auf der das Horn saß. Wer nur diesen Knochen kennt, '
+              'kann darin gut einen Drachen sehen. Die Klagenfurter Figur gehört '
+              'damit zu den ältesten Versuchen, ein Tier nach seinem Fossil zu '
+              'formen. Der Schädel war lange im Rathaus zu sehen und kam 1849 ins '
+              'Museum.',
           quellen: [_qWikiLindwurm, _qWikiLindwurmEn],
           bilder: [_bFabelwesen5],
         ),
         AktenAbschnitt(
           'Der Drache, der Regen bringt',
           'Der chinesische Long hat einen langen Schlangenkörper, Schuppen, '
-          'Bart und Geweih, aber meist keine Flügel. Er lebt in Wolken und '
-          'Wasser. In einem Grab in Henan lag neben einem Toten ein Drache '
-          'aus Muschelschalen, er stammt aus dem 5. Jahrtausend v. Chr. In '
-          'vielen Dynastien stand der Drache mit fünf Klauen für den Kaiser. '
-          'Noch heute tragen Menschen ihn beim Neujahrsfest durch die '
-          'Straßen, damit das Jahr gut wird.',
+              'Bart und Geweih, aber meist keine Flügel. Er lebt in Wolken und '
+              'Wasser. In einem Grab in Henan lag neben einem Toten ein Drache '
+              'aus Muschelschalen, er stammt aus dem 5. Jahrtausend v. Chr. In '
+              'vielen Dynastien stand der Drache mit fünf Klauen für den Kaiser. '
+              'Noch heute tragen Menschen ihn beim Neujahrsfest durch die '
+              'Straßen, damit das Jahr gut wird.',
           quellen: [_qWikiLong],
           bilder: [_bFabelwesen6],
         ),
@@ -506,8 +478,7 @@ const fabelwesenBereich = AktenBereich(
       id: 'fabelwesen_einhorn',
       titel: 'Das Einhorn',
       zeit: '4. Jh. v. Chr. bis heute',
-      kurz:
-          'Ein Horn aus dem Eismeer, ein Knochengerüst aus dem Harz und ein '
+      kurz: 'Ein Horn aus dem Eismeer, ein Knochengerüst aus dem Harz und ein '
           'Nashorn, das Marco Polo enttäuschte.',
       titelbild: _bFabelwesen7,
       erzaehlt:
@@ -557,31 +528,30 @@ const fabelwesenBereich = AktenBereich(
         AktenAbschnitt(
           'Das Horn aus dem Eismeer',
           'Der Zahn des Narwals ist innen hohl und wie ein Seil gedreht. '
-          'Händler aus dem Norden verkauften ihn teuer, selten mit dem '
-          'Hinweis auf einen Wal. Er ist von Millionen Nervenenden '
-          'durchzogen, der Wal spürt damit Unterschiede der Temperatur. '
-          'Manche Männchen tragen zwei davon. Wozu er dient, wird weiter '
-          'untersucht: als Zeichen der Stärke, beim Kampf oder bei der Jagd.',
+              'Händler aus dem Norden verkauften ihn teuer, selten mit dem '
+              'Hinweis auf einen Wal. Er ist von Millionen Nervenenden '
+              'durchzogen, der Wal spürt damit Unterschiede der Temperatur. '
+              'Manche Männchen tragen zwei davon. Wozu er dient, wird weiter '
+              'untersucht: als Zeichen der Stärke, beim Kampf oder bei der Jagd.',
           quellen: [_qWikiNarwal],
           bilder: [_bFabelwesen8],
         ),
         AktenAbschnitt(
           'Das Gerippe aus der Einhornhöhle',
           'Im 17. Jahrhundert wurden bei Quedlinburg am Harz große alte '
-          'Knochen gefunden. Otto von Guericke, der Bürgermeister von '
-          'Magdeburg, schrieb darüber. Gottfried Wilhelm Leibniz nahm ein '
-          'Bild des Gerippes in sein Werk Protogaea auf: ein Tier mit zwei '
-          'Beinen, langem Rückgrat und geradem Horn. Er besuchte 1686 auch '
-          'die Einhornhöhle bei Scharzfeld, aus der Knochen als Arznei '
-          'verkauft wurden. Rudolf Virchow fand dort 1872 Mammuts und '
-          'Höhlenbären. Eine Nachbildung des Gerippes steht im Zoo von '
-          'Osnabrück.',
+              'Knochen gefunden. Otto von Guericke, der Bürgermeister von '
+              'Magdeburg, schrieb darüber. Gottfried Wilhelm Leibniz nahm ein '
+              'Bild des Gerippes in sein Werk Protogaea auf: ein Tier mit zwei '
+              'Beinen, langem Rückgrat und geradem Horn. Er besuchte 1686 auch '
+              'die Einhornhöhle bei Scharzfeld, aus der Knochen als Arznei '
+              'verkauft wurden. Rudolf Virchow fand dort 1872 Mammuts und '
+              'Höhlenbären. Eine Nachbildung des Gerippes steht im Zoo von '
+              'Osnabrück.',
           quellen: [_qWikiMagdeburg],
           bilder: [_bFabelwesen9],
         ),
       ],
-      frage:
-          'Was geht verloren und was wird gewonnen, wenn man erfährt, woher '
+      frage: 'Was geht verloren und was wird gewonnen, wenn man erfährt, woher '
           'das Horn kommt?',
       quellen: [_qWikiUnicorn, _qWikiElasmo],
     ),
@@ -589,12 +559,10 @@ const fabelwesenBereich = AktenBereich(
       id: 'fabelwesen_basilisk',
       titel: 'Basilisk von Basel und Warschau',
       zeit: '1. Jahrhundert bis heute',
-      kurz:
-          'Ein Blick, der tötet, ein Hahn vor Gericht und ein Geselle mit '
+      kurz: 'Ein Blick, der tötet, ein Hahn vor Gericht und ein Geselle mit '
           'einem Spiegel.',
       titelbild: _bFabelwesen10,
-      erzaehlt:
-          'Wenn ein alter Hahn ein Ei legt und eine Kröte es ausbrütet, '
+      erzaehlt: 'Wenn ein alter Hahn ein Ei legt und eine Kröte es ausbrütet, '
           'schlüpft ein Basilisk. Sein Blick tötet, sein Atem lässt Steine '
           'springen. In Basel soll einer in der Höhle beim heutigen '
           'Gerberbrunnen gewohnt haben, als die Stadt gegründet wurde. In '
@@ -629,43 +597,42 @@ const fabelwesenBereich = AktenBereich(
         AktenStation(
           '1640',
           'Aldrovandis Buch über Schlangen und Drachen zeigt den Basilisken '
-          'im Bild.',
+              'im Bild.',
         ),
       ],
       abschnitte: [
         AktenAbschnitt(
           'Der Hahn vor Gericht',
           'Am 6. August 1474 wurde in Basel ein Hahn verurteilt, weil er ein '
-          'Ei gelegt haben sollte. Das galt als wider die Natur. Man '
-          'fürchtete, daraus könne ein Basilisk schlüpfen. Der Prozess lief '
-          'ordentlich ab, mit Anklage und Urteil. Danach wurde der Hahn '
-          'enthauptet und zusammen mit dem Ei verbrannt.',
+              'Ei gelegt haben sollte. Das galt als wider die Natur. Man '
+              'fürchtete, daraus könne ein Basilisk schlüpfen. Der Prozess lief '
+              'ordentlich ab, mit Anklage und Urteil. Danach wurde der Hahn '
+              'enthauptet und zusammen mit dem Ei verbrannt.',
           quellen: [_qWikiBasilisk],
         ),
         AktenAbschnitt(
           'Der Basilisk von Warschau',
           'Der Dichter Artur Oppman siedelte das Tier in einem Keller der '
-          'Straße Krzywe Koło an, mitten in der Altstadt. Wer ihm in die '
-          'Augen sah, kam nicht zurück. Der Geselle hielt beim Hinabsteigen '
-          'einen Spiegel vor sich, so traf der Blick das Tier selbst. Heute '
-          'erinnert ein Hauszeichen am Marktplatz an die Sage.',
+              'Straße Krzywe Koło an, mitten in der Altstadt. Wer ihm in die '
+              'Augen sah, kam nicht zurück. Der Geselle hielt beim Hinabsteigen '
+              'einen Spiegel vor sich, so traf der Blick das Tier selbst. Heute '
+              'erinnert ein Hauszeichen am Marktplatz an die Sage.',
           quellen: [_qWikiBasiliskEn],
           bilder: [_bFabelwesen18],
         ),
         AktenAbschnitt(
           'Vom Schlänglein zum Hahn',
           'Der Name bedeutet kleiner König, wegen des kronenartigen Flecks. '
-          'In den Tierbüchern wuchs daraus Stück für Stück ein Mischwesen. '
-          'Der Gelehrte Ulisse Aldrovandi zeigt ihn in seinem Werk mit acht '
-          'Beinen und einem Schnabel. Plinius schrieb ihm zu, dass sein Hauch '
-          'Gras verbrennt und Steine zerbricht. Als Gegner nennt er das '
-          'Wiesel, später kamen Hahnenschrei und Spiegel dazu.',
+              'In den Tierbüchern wuchs daraus Stück für Stück ein Mischwesen. '
+              'Der Gelehrte Ulisse Aldrovandi zeigt ihn in seinem Werk mit acht '
+              'Beinen und einem Schnabel. Plinius schrieb ihm zu, dass sein Hauch '
+              'Gras verbrennt und Steine zerbricht. Als Gegner nennt er das '
+              'Wiesel, später kamen Hahnenschrei und Spiegel dazu.',
           quellen: [_qWikiBasiliskEn],
           bilder: [_bFabelwesen11],
         ),
       ],
-      frage:
-          'Was würdest du mitnehmen, um in einen dunklen Keller voller '
+      frage: 'Was würdest du mitnehmen, um in einen dunklen Keller voller '
           'Geschichten zu steigen?',
       quellen: [_qWikiBasilisk],
     ),
@@ -723,21 +690,21 @@ const fabelwesenBereich = AktenBereich(
         AktenAbschnitt(
           'Herodots Zweifel',
           'Im dritten Buch schreibt Herodot, im Norden Europas gebe es mit '
-          'Abstand das meiste Gold. Wie es gewonnen werde, wisse er nicht '
-          'sicher. Man sage, die einäugigen Arimaspen raubten es den Greifen. '
-          '„Auch das glaube ich nicht, dass es Menschen gibt, die mit nur '
-          'einem Auge geboren werden und sonst den anderen gleichen.“ Über '
-          'die Greife selbst äußert er sich an dieser Stelle nicht weiter.',
+              'Abstand das meiste Gold. Wie es gewonnen werde, wisse er nicht '
+              'sicher. Man sage, die einäugigen Arimaspen raubten es den Greifen. '
+              '„Auch das glaube ich nicht, dass es Menschen gibt, die mit nur '
+              'einem Auge geboren werden und sonst den anderen gleichen.“ Über '
+              'die Greife selbst äußert er sich an dieser Stelle nicht weiter.',
           quellen: [_qHerodot3],
         ),
         AktenAbschnitt(
           'Was für den Saurier spricht und was dagegen',
           'Für Mayors Gedanken spricht die Gestalt: vier Beine, Schnabel, ein '
-          'Nackenschild, das an Flügel denken lässt. Dagegen führen Witton '
-          'und Hing an, dass man am Fels meist nur wenig vom Skelett sieht. '
-          'Neben den Knochen sei in hundert Jahren Forschung nie Gold '
-          'gemeldet worden. Beide Seiten gehen davon aus, dass Fossilien in '
-          'alten Kulturen Geschichten anregen konnten.',
+              'Nackenschild, das an Flügel denken lässt. Dagegen führen Witton '
+              'und Hing an, dass man am Fels meist nur wenig vom Skelett sieht. '
+              'Neben den Knochen sei in hundert Jahren Forschung nie Gold '
+              'gemeldet worden. Beide Seiten gehen davon aus, dass Fossilien in '
+              'alten Kulturen Geschichten anregen konnten.',
           quellen: [_qWikiGriffin, _qPortsmouth],
           bilder: [_bFabelwesen13],
         ),
@@ -749,8 +716,7 @@ const fabelwesenBereich = AktenBereich(
       id: 'fabelwesen_kraken',
       titel: 'Der Krake',
       zeit: '1646 bis heute',
-      kurz:
-          'Ein Tier so groß wie eine Insel, ein Bischof, der es beschrieb, '
+      kurz: 'Ein Tier so groß wie eine Insel, ein Bischof, der es beschrieb, '
           'und ein Arm am Strand.',
       titelbild: _bFabelwesen14,
       erzaehlt:
@@ -805,23 +771,23 @@ const fabelwesenBereich = AktenBereich(
         AktenAbschnitt(
           'Der Kalmar in der Badewanne',
           'Zwischen 1870 und 1880 strandeten vor Neufundland auffällig viele '
-          'Riesenkalmare. Im Herbst 1873 bekam der Geistliche Moses Harvey '
-          'ein Tier aus der Logy Bay. Er ließ es zu Hause, über seine '
-          'Badewanne gehängt, fotografieren. Zum ersten Mal konnte man einen '
-          'fast vollständigen Riesenkalmar betrachten. Viele andere Funde '
-          'endeten als Dünger oder Tierfutter.',
+              'Riesenkalmare. Im Herbst 1873 bekam der Geistliche Moses Harvey '
+              'ein Tier aus der Logy Bay. Er ließ es zu Hause, über seine '
+              'Badewanne gehängt, fotografieren. Zum ersten Mal konnte man einen '
+              'fast vollständigen Riesenkalmar betrachten. Viele andere Funde '
+              'endeten als Dünger oder Tierfutter.',
           quellen: [_qWikiArchiteuthis],
           bilder: [_bFabelwesen15],
         ),
         AktenAbschnitt(
           'Montforts Tintenfisch',
           'Montfort unterschied zwei große Arten, den Kraken und einen noch '
-          'größeren Tintenfisch. Er behauptete auch, zehn verschollene '
-          'Kriegsschiffe seien von solchen Tieren versenkt worden. Als '
-          'bekannt wurde, was wirklich mit den Schiffen geschehen war, verlor '
-          'er sein Ansehen. Er starb um 1820 arm in Paris. Ein Teil der '
-          'Berichte, die er gesammelt hatte, beschrieb vermutlich echte '
-          'Riesenkalmare.',
+              'größeren Tintenfisch. Er behauptete auch, zehn verschollene '
+              'Kriegsschiffe seien von solchen Tieren versenkt worden. Als '
+              'bekannt wurde, was wirklich mit den Schiffen geschehen war, verlor '
+              'er sein Ansehen. Er starb um 1820 arm in Paris. Ein Teil der '
+              'Berichte, die er gesammelt hatte, beschrieb vermutlich echte '
+              'Riesenkalmare.',
           quellen: [_qWikiMontfort, _qWikiKraken],
         ),
       ],
@@ -834,8 +800,7 @@ const fabelwesenBereich = AktenBereich(
       id: 'fabelwesen_riesen',
       titel: 'Riesen und das Foto vom Skelett',
       zeit: '1613 bis heute',
-      kurz:
-          'Woher das Bild mit dem Riesenskelett stammt, und warum Menschen '
+      kurz: 'Woher das Bild mit dem Riesenskelett stammt, und warum Menschen '
           'schon lange vorher Riesen ausgruben.',
       titelbild: _bFabelwesen16,
       erzaehlt:
@@ -883,41 +848,40 @@ const fabelwesenBereich = AktenBereich(
         AktenAbschnitt(
           'Der Riese von Cardiff',
           'Arbeiter stießen 1869 beim Brunnengraben auf einen drei Meter '
-          'langen Mann aus Stein. Tausende bezahlten, um ihn zu sehen. In '
-          'Auftrag gegeben hatte ihn der Tabakhändler George Hull, nachdem er '
-          'mit einem Prediger über die Riesen der Bibel gestritten hatte. Die '
-          'Figur war aus Gips gehauen und ein Jahr zuvor vergraben worden. P. '
-          'T. Barnum ließ eine Kopie anfertigen, als man ihm das Stück nicht '
-          'verkaufte. Beide sind bis heute ausgestellt.',
+              'langen Mann aus Stein. Tausende bezahlten, um ihn zu sehen. In '
+              'Auftrag gegeben hatte ihn der Tabakhändler George Hull, nachdem er '
+              'mit einem Prediger über die Riesen der Bibel gestritten hatte. Die '
+              'Figur war aus Gips gehauen und ein Jahr zuvor vergraben worden. P. '
+              'T. Barnum ließ eine Kopie anfertigen, als man ihm das Stück nicht '
+              'verkaufte. Beide sind bis heute ausgestellt.',
           quellen: [_qWikiCardiff],
         ),
         AktenAbschnitt(
           'König Teutobochus',
           '1613 kamen in einer Sandgrube im Südosten Frankreichs gewaltige '
-          'Knochen ans Licht, angeblich mit einem Grabstein des '
-          'Teutonenkönigs Teutobochus. Gelehrte stritten, ob es Mensch oder '
-          'Tier sei. Die Knochen kamen schließlich ins Naturkundemuseum in '
-          'Paris. Dort wurden sie einem Deinotherium zugeordnet, einem '
-          'ausgestorbenen Verwandten der Elefanten.',
+              'Knochen ans Licht, angeblich mit einem Grabstein des '
+              'Teutonenkönigs Teutobochus. Gelehrte stritten, ob es Mensch oder '
+              'Tier sei. Die Knochen kamen schließlich ins Naturkundemuseum in '
+              'Paris. Dort wurden sie einem Deinotherium zugeordnet, einem '
+              'ausgestorbenen Verwandten der Elefanten.',
           quellen: [_qWikiTeutobochus],
         ),
         AktenAbschnitt(
           'Wie das Foto weiterwanderte',
           'Der Künstler sagte der Zeitschrift, mit den späteren Geschichten '
-          'habe er nichts zu tun. Er nahm die Luftaufnahme einer '
-          'Mastodon-Grabung in Hyde Park im Staat New York aus dem Jahr 2000 '
-          'und legte ein menschliches Skelett darüber. Der Mann mit der '
-          'Schaufel kam zuletzt dazu. Weil das Schaufelblatt mit der Schläfe '
-          'des Schädels zusammenstieß, nahm er es weg, seitdem hält der '
-          'Arbeiter nur einen Stiel. In einer Fassung der Geschichte hieß es '
-          'dann, National Geographic selbst habe das Skelett in Indien '
-          'ausgegraben.',
+              'habe er nichts zu tun. Er nahm die Luftaufnahme einer '
+              'Mastodon-Grabung in Hyde Park im Staat New York aus dem Jahr 2000 '
+              'und legte ein menschliches Skelett darüber. Der Mann mit der '
+              'Schaufel kam zuletzt dazu. Weil das Schaufelblatt mit der Schläfe '
+              'des Schädels zusammenstieß, nahm er es weg, seitdem hält der '
+              'Arbeiter nur einen Stiel. In einer Fassung der Geschichte hieß es '
+              'dann, National Geographic selbst habe das Skelett in Indien '
+              'ausgegraben.',
           quellen: [_qNatgeo],
           bilder: [_bFabelwesen17],
         ),
       ],
-      frage:
-          'Woran erkennst du, ob ein Foto seine eigene Geschichte erzählt '
+      frage: 'Woran erkennst du, ob ein Foto seine eigene Geschichte erzählt '
           'oder eine fremde?',
       quellen: [_qWikiWadlow],
     ),

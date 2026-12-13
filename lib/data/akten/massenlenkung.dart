@@ -77,7 +77,7 @@ const _moNsa = AktenQuelle(
 
 const _moBern = AktenQuelle(
   'Carl Bernstein: The CIA and the Media, Rolling Stone 1977 (Akte im '
-  'Internet Archive)',
+      'Internet Archive)',
   'https://archive.org/stream/nsia-BernsteinRollingStoneArticlesCIA/nsia-BernsteinRollingStoneArticlesCIA/Bernstein%20CIA%2001_djvu.txt',
 );
 
@@ -88,13 +88,13 @@ const _moWiki = AktenQuelle(
 
 const _miIco = AktenQuelle(
   'Britische Datenschutzbehörde ICO: Schreiben an das Unterhaus, 2. Oktober '
-  '2020',
+      '2020',
   'https://cy.ico.org.uk/media2/migrated/2618383/20201002_ico-o-ed-l-rtl-0181_to-julian-knight-mp.pdf',
 );
 
 const _miFtc = AktenQuelle(
   'US-Handelsbehörde FTC: Entscheidung zu Cambridge Analytica, 6. Dezember '
-  '2019',
+      '2019',
   'https://www.ftc.gov/news-events/news/press-releases/2019/12/ftc-issues-opinion-order-against-cambridge-analytica-deceiving-consumers-about-collection-facebook',
 );
 
@@ -175,8 +175,7 @@ const massenlenkungBereich = AktenBereich(
         datei: 'akten/massenlenkung_1.webp',
         breite: 967,
         hoehe: 1400,
-        text:
-            'Plakat für die „Four Minute Men“, gezeichnet 1917 von H. Devitt '
+        text: 'Plakat für die „Four Minute Men“, gezeichnet 1917 von H. Devitt '
             'Welsh.',
         herkunft: 'H. Devitt Welsh, Library of Congress, gemeinfrei',
         url:
@@ -194,7 +193,7 @@ const massenlenkungBereich = AktenBereich(
         AktenStation(
           '17. April 1917',
           'Der Zeichner Charles Dana Gibson übernimmt die Abteilung für '
-          'Plakate.',
+              'Plakate.',
         ),
         AktenStation(
           '1918',
@@ -203,7 +202,7 @@ const massenlenkungBereich = AktenBereich(
         AktenStation(
           '1919',
           'Eine Gruppe des Komitees reist zur Friedenskonferenz nach Paris. '
-          'Am 21. August endet seine Arbeit.',
+              'Am 21. August endet seine Arbeit.',
         ),
         AktenStation(
           '1920',
@@ -214,10 +213,10 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Vier Minuten im Kino',
           'So lange dauerte das Wechseln einer Filmrolle. In dieser Pause '
-          'traten die „Four Minute Men“ vor die Leinwand. Es waren Ärzte, '
-          'Anwälte und Geschäftsleute aus dem Ort, ihre Themen kamen aus '
-          'Washington. Ein eigenes Heft gab Hinweise zu Aufbau und Ton der '
-          'Rede.',
+              'traten die „Four Minute Men“ vor die Leinwand. Es waren Ärzte, '
+              'Anwälte und Geschäftsleute aus dem Ort, ihre Themen kamen aus '
+              'Washington. Ein eigenes Heft gab Hinweise zu Aufbau und Ton der '
+              'Rede.',
           quellen: [
             _cpCreel,
             _cpWiki,
@@ -227,8 +226,7 @@ const massenlenkungBereich = AktenBereich(
               datei: 'akten/massenlenkung_2.webp',
               breite: 1400,
               hoehe: 945,
-              text:
-                  'Karteikarte zu Tom Jones Meek, einem Leiter der „Four '
+              text: 'Karteikarte zu Tom Jones Meek, einem Leiter der „Four '
                   'Minute Men“, Februar 1919.',
               herkunft: 'National Archives (USA), gemeinfrei',
               url:
@@ -239,9 +237,9 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Plakate statt Befehle',
           'Creel schrieb, gute Plakate müssten von den besten Künstlern '
-          'kommen. Die Abteilung belieferte viele Ministerien. Ihre Motive '
-          'warben für Soldaten, Kriegsanleihen und das Sparen von '
-          'Lebensmitteln. Auch eine amtliche Tageszeitung gehörte dazu.',
+              'kommen. Die Abteilung belieferte viele Ministerien. Ihre Motive '
+              'warben für Soldaten, Kriegsanleihen und das Sparen von '
+              'Lebensmitteln. Auch eine amtliche Tageszeitung gehörte dazu.',
           quellen: [
             _cpCreel,
           ],
@@ -250,8 +248,7 @@ const massenlenkungBereich = AktenBereich(
               datei: 'akten/massenlenkung_3.webp',
               breite: 1028,
               hoehe: 1400,
-              text:
-                  'Plakat für das Official Bulletin, die amtliche Zeitung '
+              text: 'Plakat für das Official Bulletin, die amtliche Zeitung '
                   'der Regierung.',
               herkunft: 'National Archives (USA), gemeinfrei',
               url:
@@ -262,10 +259,10 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Bernays in der Exportabteilung',
           'In Creels Buch steht Bernays mit einer Aufgabe, die kaum jemand '
-          'kennt. Er betreute Firmen, die nach Lateinamerika und Europa '
-          'lieferten, und ließ über sie Artikel und Bilder verbreiten. '
-          'Später sagte er, was im Krieg gelinge, müsse auch im Frieden '
-          'gehen.',
+              'kennt. Er betreute Firmen, die nach Lateinamerika und Europa '
+              'lieferten, und ließ über sie Artikel und Bilder verbreiten. '
+              'Später sagte er, was im Krieg gelinge, müsse auch im Frieden '
+              'gehen.',
           quellen: [
             _cpCreel,
             _beWiki,
@@ -310,8 +307,7 @@ const massenlenkungBereich = AktenBereich(
         datei: 'akten/massenlenkung_5.webp',
         breite: 663,
         hoehe: 826,
-        text:
-            'Titelseite der New York Times vom 1. April 1929. Links steht im '
+        text: 'Titelseite der New York Times vom 1. April 1929. Links steht im '
             'Bericht zur Osterparade, dass Mädchen als Geste der Freiheit '
             'Zigaretten rauchten.',
         herkunft: 'The New York Times, 1929, gemeinfrei',
@@ -352,12 +348,12 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Die Fackeln der Freiheit',
           'Der Psychoanalytiker Abraham Brill hatte Zigaretten als Zeichen '
-          'der Gleichberechtigung gedeutet. Bernays machte daraus ein Bild '
-          'für die Zeitungen: Junge Frauen zündeten sich bei der Parade '
-          'Zigaretten an, Fotografen standen bereit. Frauen rauchten '
-          'allerdings schon vorher, meist nicht in der Öffentlichkeit. '
-          'Deshalb streiten Historiker, ob die Aktion etwas auslöste oder '
-          'einen Wandel nutzte.',
+              'der Gleichberechtigung gedeutet. Bernays machte daraus ein Bild '
+              'für die Zeitungen: Junge Frauen zündeten sich bei der Parade '
+              'Zigaretten an, Fotografen standen bereit. Frauen rauchten '
+              'allerdings schon vorher, meist nicht in der Öffentlichkeit. '
+              'Deshalb streiten Historiker, ob die Aktion etwas auslöste oder '
+              'einen Wandel nutzte.',
           quellen: [
             _beTorch,
             _beWiki,
@@ -366,9 +362,9 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Auf wessen Schultern er stand',
           'Bernays las Gustave Le Bon, Wilfred Trotter und Walter Lippmann. '
-          'Von ihnen übernahm er den Gedanken, dass Menschen in Gruppen '
-          'anders entscheiden als allein. Neu war bei ihm das Vorgehen: '
-          'nicht den Käufer ansprechen, sondern die Person, der er vertraut.',
+              'Von ihnen übernahm er den Gedanken, dass Menschen in Gruppen '
+              'anders entscheiden als allein. Neu war bei ihm das Vorgehen: '
+              'nicht den Käufer ansprechen, sondern die Person, der er vertraut.',
           quellen: [
             _beProp,
             _beWiki,
@@ -389,18 +385,17 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Was er selbst für Grenzen hielt',
           'In „Propaganda“ schreibt er, das Werkzeug sei nicht gut oder '
-          'schlecht, es komme auf den Zweck und die Richtigkeit der Angaben '
-          'an. In den 1930er Jahren verglichen Kritiker ihn mit den '
-          'Propagandisten der Diktaturen in Europa. Er blieb trotzdem bei '
-          'dem Wort und bei seiner Methode.',
+              'schlecht, es komme auf den Zweck und die Richtigkeit der Angaben '
+              'an. In den 1930er Jahren verglichen Kritiker ihn mit den '
+              'Propagandisten der Diktaturen in Europa. Er blieb trotzdem bei '
+              'dem Wort und bei seiner Methode.',
           quellen: [
             _beProp,
             _beWiki,
           ],
         ),
       ],
-      frage:
-          'Wessen Rat bringt dich dazu, etwas zu kaufen, ohne dass du '
+      frage: 'Wessen Rat bringt dich dazu, etwas zu kaufen, ohne dass du '
           'nachfragst?',
       quellen: [
         _beProp,
@@ -413,8 +408,7 @@ const massenlenkungBereich = AktenBereich(
       titel: 'United Fruit und Guatemala',
       zeit: '1944 bis 1954',
       kurz: 'Eine Bananenfirma, ein PR-Mann und ein Putsch',
-      erzaehlt:
-          'In vielen Dokumentationen gilt Guatemala als der Fall, in dem '
+      erzaehlt: 'In vielen Dokumentationen gilt Guatemala als der Fall, in dem '
           'Werbung eine Regierung stürzte. Der Präsident Jacobo Árbenz '
           'wollte brachliegendes Land verteilen, und der größte Besitzer war '
           'die United Fruit Company. Sie habe Bernays beauftragt, aus einem '
@@ -423,8 +417,7 @@ const massenlenkungBereich = AktenBereich(
           'habe die CIA erledigt, was die Firma wollte. Erzähler verweisen '
           'auch auf enge Verbindungen zwischen Firma und Regierung in '
           'Washington.',
-      unterlagen:
-          'Die interne Geschichte der CIA, 1994 von Nicholas Cullather '
+      unterlagen: 'Die interne Geschichte der CIA, 1994 von Nicholas Cullather '
           'geschrieben und 1997 freigegeben, nennt Bernays beim Namen. Er '
           'habe Korrespondenten von Time, Newsweek, New York Times und '
           'Chicago Tribune zu Berichten über Kommunisten in Guatemala '
@@ -439,8 +432,7 @@ const massenlenkungBereich = AktenBereich(
         datei: 'akten/massenlenkung_6.webp',
         breite: 702,
         hoehe: 454,
-        text:
-            'Dampfer der „Great White Fleet“ der United Fruit in Puerto '
+        text: 'Dampfer der „Great White Fleet“ der United Fruit in Puerto '
             'Barrios, Guatemala, um 1920.',
         herkunft: 'Academia de Geografía e Historia de Guatemala, gemeinfrei',
         url: 'https://commons.wikimedia.org/wiki/File:UFCO3.jpg',
@@ -461,12 +453,12 @@ const massenlenkungBereich = AktenBereich(
         AktenStation(
           '1952',
           'Das Gesetz zur Landreform tritt in Kraft. Ein erster Plan der '
-          'CIA, PBFORTUNE, wird abgebrochen.',
+              'CIA, PBFORTUNE, wird abgebrochen.',
         ),
         AktenStation(
           '1953',
           'Guatemala enteignet 234.000 Acres der United Fruit, das sind etwa '
-          '95.000 Hektar.',
+              '95.000 Hektar.',
         ),
         AktenStation(
           'August 1953',
@@ -475,7 +467,7 @@ const massenlenkungBereich = AktenBereich(
         AktenStation(
           '27. Juni 1954',
           'Árbenz tritt zurück. Castillo Armas übernimmt bald darauf die '
-          'Macht.',
+              'Macht.',
         ),
         AktenStation(
           '23. Mai 1997',
@@ -486,10 +478,10 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Das Büro für Mittelamerika',
           'Bernays gründete für die Firma das Middle America Information '
-          'Bureau, das Redaktionen mit Material versorgte. Es schloss 1948, '
-          'er blieb Berater für mehr als 100.000 Dollar im Jahr. Sein '
-          'Leitgedanke für die Presse lautete: Wer von United Fruit spreche, '
-          'könne ebenso gut von den Vereinigten Staaten sprechen.',
+              'Bureau, das Redaktionen mit Material versorgte. Es schloss 1948, '
+              'er blieb Berater für mehr als 100.000 Dollar im Jahr. Sein '
+              'Leitgedanke für die Presse lautete: Wer von United Fruit spreche, '
+              'könne ebenso gut von den Vereinigten Staaten sprechen.',
           quellen: [
             _beWiki,
             _guCull,
@@ -498,10 +490,10 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Was in den freigegebenen Papieren steht',
           'Unter den Papieren ist eine Anleitung für Mordanschläge und eine '
-          'Liste mit 58 Namen. Sie blieben geschwärzt. Der CIA-Historiker '
-          'Gerald Haines schrieb 1995, die Pläne seien nicht umgesetzt '
-          'worden. Das National Security Archive merkt an, ohne die Namen '
-          'lasse sich das nicht nachprüfen.',
+              'Liste mit 58 Namen. Sie blieben geschwärzt. Der CIA-Historiker '
+              'Gerald Haines schrieb 1995, die Pläne seien nicht umgesetzt '
+              'worden. Das National Security Archive merkt an, ohne die Namen '
+              'lasse sich das nicht nachprüfen.',
           quellen: [
             _guNsa,
           ],
@@ -510,8 +502,7 @@ const massenlenkungBereich = AktenBereich(
               datei: 'akten/massenlenkung_7.webp',
               breite: 1022,
               hoehe: 1400,
-              text:
-                  'Erste Seite der CIA-Untersuchung von Gerald Haines zu den '
+              text: 'Erste Seite der CIA-Untersuchung von Gerald Haines zu den '
                   'Mordplänen, 1995, freigegeben 1997.',
               herkunft: 'CIA, Gerald K. Haines, gemeinfrei',
               url:
@@ -522,17 +513,16 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Geld oder Angst',
           'Historiker sind sich uneinig, was den Ausschlag gab. Die Akten '
-          'des Außenministeriums zeigen eine Regierung, die seit 1951 vor '
-          'allem über Kommunisten im Umfeld des Präsidenten sprach. Die '
-          'Firma lieferte Bilder und Schlagworte, die dazu passten.',
+              'des Außenministeriums zeigen eine Regierung, die seit 1951 vor '
+              'allem über Kommunisten im Umfeld des Präsidenten sprach. Die '
+              'Firma lieferte Bilder und Schlagworte, die dazu passten.',
           quellen: [
             _guFrus,
             _guCull,
           ],
         ),
       ],
-      frage:
-          'Woran erkennst du, wer einen Zeitungsbericht bezahlt oder '
+      frage: 'Woran erkennst du, wer einen Zeitungsbericht bezahlt oder '
           'angestoßen hat?',
       quellen: [
         _guCull,
@@ -546,8 +536,7 @@ const massenlenkungBereich = AktenBereich(
       titel: 'Das Tavistock-Institut',
       zeit: '1920 bis heute',
       kurz: 'Von der Klinik zum Forschungsinstitut',
-      erzaehlt:
-          'In Büchern und Videos erscheint das Londoner Institut als '
+      erzaehlt: 'In Büchern und Videos erscheint das Londoner Institut als '
           'Denkfabrik für die Steuerung der Massen. Am bekanntesten ist John '
           'Coleman, der darüber 2006 ein eigenes Buch schrieb. Er '
           'behauptete, dort sei die Jugendkultur der 1960er Jahre entworfen '
@@ -556,8 +545,7 @@ const massenlenkungBereich = AktenBereich(
           'die Arbeit im Krieg: Wer wisse, wie man gebrochene Soldaten '
           'aufrichtet, wisse auch, wie man Menschen bricht. Als Hinweis gilt '
           'ihnen auch das Geld der Rockefeller-Stiftung.',
-      unterlagen:
-          'Es gibt zwei Einrichtungen. Die Klinik behandelte am 27. '
+      unterlagen: 'Es gibt zwei Einrichtungen. Die Klinik behandelte am 27. '
           'September 1920 am Tavistock Square ihren ersten Patienten, ein '
           'Kind. Gegründet hatte sie Hugh Crichton-Miller, um Zivilisten so '
           'zu helfen wie den Soldaten mit Kriegstrauma. Das Institut für '
@@ -573,8 +561,7 @@ const massenlenkungBereich = AktenBereich(
         datei: 'akten/massenlenkung_9.webp',
         breite: 715,
         hoehe: 953,
-        text:
-            'Denkmal für Sigmund Freud in London, dahinter das Haus der '
+        text: 'Denkmal für Sigmund Freud in London, dahinter das Haus der '
             'Tavistock-Klinik.',
         herkunft: 'Iridescenti, Wikimedia Commons, CC BY-SA 3.0',
         url:
@@ -592,17 +579,17 @@ const massenlenkungBereich = AktenBereich(
         AktenStation(
           '1943',
           'Wilfred Bion und John Rickman erproben in Northfield die Arbeit '
-          'mit Gruppen.',
+              'mit Gruppen.',
         ),
         AktenStation(
           '1946',
           'Das Institut wird gegründet. Die Klinik bereitet den Wechsel in '
-          'den Gesundheitsdienst NHS vor.',
+              'den Gesundheitsdienst NHS vor.',
         ),
         AktenStation(
           '1947',
           'Das Institut wird rechtlich eigenständig, Human Relations '
-          'erscheint.',
+              'erscheint.',
         ),
         AktenStation(
           '2006 und 2015',
@@ -613,10 +600,10 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Auswahl ohne Vorgesetzte',
           'Bei den War Office Selection Boards bekamen Bewerber eine '
-          'Aufgabe, aber keinen Anführer. Beobachter sahen zu, wer half, wer '
-          'ordnete und wer sich zurückzog. 44 Mitarbeiter der Klinik dienten '
-          'im Krieg in der Armee. Viele heutige Auswahlverfahren großer '
-          'Firmen gehen auf diese Tage zurück.',
+              'Aufgabe, aber keinen Anführer. Beobachter sahen zu, wer half, wer '
+              'ordnete und wer sich zurückzog. 44 Mitarbeiter der Klinik dienten '
+              'im Krieg in der Armee. Viele heutige Auswahlverfahren großer '
+              'Firmen gehen auf diese Tage zurück.',
           quellen: [
             _taKent,
             _taHist,
@@ -626,8 +613,7 @@ const massenlenkungBereich = AktenBereich(
               datei: 'akten/massenlenkung_8.webp',
               breite: 614,
               hoehe: 560,
-              text:
-                  'Der Oberbefehlshaber besucht einen Auswahltag des War '
+              text: 'Der Oberbefehlshaber besucht einen Auswahltag des War '
                   'Office Selection Board in Schottland, April 1942.',
               herkunft: 'Foto H 18509, Imperial War Museums, gemeinfrei',
               url:
@@ -638,9 +624,9 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Northfield',
           'In der Militärklinik Northfield ließ Bion seine Patienten die '
-          'Station selbst ordnen. Der erste Versuch endete nach wenigen '
-          'Wochen. Daraus entstanden Gruppentherapie und therapeutische '
-          'Gemeinschaften.',
+              'Station selbst ordnen. Der erste Versuch endete nach wenigen '
+              'Wochen. Daraus entstanden Gruppentherapie und therapeutische '
+              'Gemeinschaften.',
           quellen: [
             _taHist,
           ],
@@ -648,9 +634,9 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Wie das Bild entstand',
           'Alice White merkt in ihrer Doktorarbeit an, dass eine '
-          'Internetsuche nach dem Institut sofort Treffer zu Geheimnissen '
-          'und Gedankenkontrolle liefert. Das Institut selbst nennt als '
-          'Arbeitsfelder Auswertung, Beratung und Gruppenkonferenzen.',
+              'Internetsuche nach dem Institut sofort Treffer zu Geheimnissen '
+              'und Gedankenkontrolle liefert. Das Institut selbst nennt als '
+              'Arbeitsfelder Auswertung, Beratung und Gruppenkonferenzen.',
           quellen: [
             _taKent,
             _taWiki,
@@ -716,7 +702,7 @@ const massenlenkungBereich = AktenBereich(
         AktenStation(
           '19. November 1953',
           'Frank Olson bekommt ohne sein Wissen LSD in einem Glas Likör. Gut '
-          'eine Woche später stürzt er in New York aus dem zehnten Stock.',
+              'eine Woche später stürzt er in New York aus dem zehnten Stock.',
         ),
         AktenStation(
           '26. Juli 1963',
@@ -737,7 +723,7 @@ const massenlenkungBereich = AktenBereich(
         AktenStation(
           '1979',
           'John Marks veröffentlicht sein Buch, das auf freigeklagten Akten '
-          'beruht.',
+              'beruht.',
         ),
         AktenStation(
           '23. Dezember 2024',
@@ -748,11 +734,11 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Warum es überhaupt Papier gibt',
           'Vernichtet wurde der größte Teil der Projektakten, nicht alles. '
-          'John Marks, ein früherer Mitarbeiter des Außenministeriums, '
-          'stellte die ersten Anfragen nach dem Gesetz über '
-          'Informationsfreiheit. Was er bekam, schenkte er später dem '
-          'National Security Archive. Auf seiner Sammlung beruht ein großer '
-          'Teil dessen, was heute bekannt ist.',
+              'John Marks, ein früherer Mitarbeiter des Außenministeriums, '
+              'stellte die ersten Anfragen nach dem Gesetz über '
+              'Informationsfreiheit. Was er bekam, schenkte er später dem '
+              'National Security Archive. Auf seiner Sammlung beruht ein großer '
+              'Teil dessen, was heute bekannt ist.',
           quellen: [
             _mkNsa,
           ],
@@ -761,8 +747,7 @@ const massenlenkungBereich = AktenBereich(
               datei: 'akten/massenlenkung_10.webp',
               breite: 981,
               hoehe: 1400,
-              text:
-                  'Freigegebenes Blatt aus den Akten: eine Einleitung über '
+              text: 'Freigegebenes Blatt aus den Akten: eine Einleitung über '
                   'die Verhörmethoden kommunistischer Staaten.',
               herkunft: 'CIA, gemeinfrei',
               url:
@@ -773,10 +758,10 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Der Fall Frank Olson',
           'Olson forschte für die Armee. Der Senat schildert, dass Gottlieb '
-          'und Robert Lashbrook den Stoff bei einem Treffen in die Flasche '
-          'gaben. Danach zeigte Olson Zeichen von Verfolgungsangst. Er wurde '
-          'nach New York zu einem Arzt gebracht, dessen LSD-Forschung die '
-          'CIA mitbezahlte. Dort starb er im Hotel Statler.',
+              'und Robert Lashbrook den Stoff bei einem Treffen in die Flasche '
+              'gaben. Danach zeigte Olson Zeichen von Verfolgungsangst. Er wurde '
+              'nach New York zu einem Arzt gebracht, dessen LSD-Forschung die '
+              'CIA mitbezahlte. Dort starb er im Hotel Statler.',
           quellen: [
             _chBook1,
           ],
@@ -784,10 +769,10 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Montreal',
           'In der Klinik von Ewen Cameron wurden Patienten mit Dauerschlaf, '
-          'Elektroschocks und endlos wiederholten Botschaften behandelt. '
-          'Eine Klägerin war Velma Orlikow. Für ihr Verfahren wurde Gottlieb '
-          '1983 unter Eid befragt. Das Protokoll gehört zu den Dokumenten '
-          'von 2024.',
+              'Elektroschocks und endlos wiederholten Botschaften behandelt. '
+              'Eine Klägerin war Velma Orlikow. Für ihr Verfahren wurde Gottlieb '
+              '1983 unter Eid befragt. Das Protokoll gehört zu den Dokumenten '
+              'von 2024.',
           quellen: [
             _mkNsa,
           ],
@@ -795,10 +780,10 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Was der Ausschuss bemängelte',
           'Der Bericht rügt, dass der Generalinspekteur zwar von '
-          '„unethischen und unerlaubten“ Tätigkeiten sprach, die '
-          'Rechtsabteilung aber nicht einschaltete. Bei den heimlichen '
-          'LSD-Versuchen fehlten ärztliche Aufsicht, Einwilligung und jede '
-          'spätere Nachsorge.',
+              '„unethischen und unerlaubten“ Tätigkeiten sprach, die '
+              'Rechtsabteilung aber nicht einschaltete. Bei den heimlichen '
+              'LSD-Versuchen fehlten ärztliche Aufsicht, Einwilligung und jede '
+              'spätere Nachsorge.',
           quellen: [
             _chBook1,
           ],
@@ -853,12 +838,12 @@ const massenlenkungBereich = AktenBereich(
         AktenStation(
           '1967',
           'Die Zeitschrift Ramparts deckt die Finanzierung von '
-          'Studentengruppen auf. Bis dahin liefen viele Zuschüsse verdeckt.',
+              'Studentengruppen auf. Bis dahin liefen viele Zuschüsse verdeckt.',
         ),
         AktenStation(
           '1973',
           'CIA-Direktor James Schlesinger lässt sammeln, was gegen die '
-          'Satzung verstieß. Die Akte heißt später „Family Jewels“.',
+              'Satzung verstieß. Die Akte heißt später „Family Jewels“.',
         ),
         AktenStation(
           '1975 und 1976',
@@ -881,11 +866,11 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Das Blatt mit dem Namen Mockingbird',
           'Die Telefone im Büro und in beiden Wohnungen wurden angezapft, '
-          'weil die Reporter aus geheimen Papieren zitiert hatten. Direktor '
-          'John McCone stimmte das laut Akte mit Justizminister Robert '
-          'Kennedy und Verteidigungsminister Robert McNamara ab. Unter den '
-          'Gesprächspartnern waren zwölf Senatoren und sechs Abgeordnete. '
-          'Die Seite siehst du hier.',
+              'weil die Reporter aus geheimen Papieren zitiert hatten. Direktor '
+              'John McCone stimmte das laut Akte mit Justizminister Robert '
+              'Kennedy und Verteidigungsminister Robert McNamara ab. Unter den '
+              'Gesprächspartnern waren zwölf Senatoren und sechs Abgeordnete. '
+              'Die Seite siehst du hier.',
           quellen: [
             _moJewels,
             _moNsa,
@@ -895,8 +880,7 @@ const massenlenkungBereich = AktenBereich(
               datei: 'akten/massenlenkung_13.webp',
               breite: 1083,
               hoehe: 1400,
-              text:
-                  'Seite aus den „Family Jewels“ zum Project Mockingbird, '
+              text: 'Seite aus den „Family Jewels“ zum Project Mockingbird, '
                   'dem Abhören zweier Reporter 1963.',
               herkunft: 'CIA, gemeinfrei',
               url:
@@ -907,10 +891,10 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Bücher als Waffe',
           'Der Leiter der verdeckten Aktionen schrieb 1961, ein einzelnes '
-          'Buch könne Haltung und Handeln eines Lesers stärker ändern als '
-          'jedes andere Mittel. Deshalb seien Bücher die wichtigste Waffe '
-          'der langfristigen Propaganda. Allein 1967 waren es mehr als 200 '
-          'Titel, von Reiseberichten bis zu Übersetzungen klassischer Werke.',
+              'Buch könne Haltung und Handeln eines Lesers stärker ändern als '
+              'jedes andere Mittel. Deshalb seien Bücher die wichtigste Waffe '
+              'der langfristigen Propaganda. Allein 1967 waren es mehr als 200 '
+              'Titel, von Reiseberichten bis zu Übersetzungen klassischer Werke.',
           quellen: [
             _chBook1,
           ],
@@ -918,10 +902,10 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Zwei Zahlen',
           'Der Senat sprach von 50, Bernstein von mehr als 400. Bernstein '
-          'bezog sich auf 25 Jahre und auf Unterlagen im Hauptquartier, der '
-          'Senat auf den Stand zu Beginn des Jahres 1976. Er zitierte auch '
-          'Mitarbeiter des Ausschusses, die fürchteten, die CIA habe die '
-          'Untersuchung in ihrem Sinn gelenkt.',
+              'bezog sich auf 25 Jahre und auf Unterlagen im Hauptquartier, der '
+              'Senat auf den Stand zu Beginn des Jahres 1976. Er zitierte auch '
+              'Mitarbeiter des Ausschusses, die fürchteten, die CIA habe die '
+              'Untersuchung in ihrem Sinn gelenkt.',
           quellen: [
             _chBook1,
             _moBern,
@@ -929,8 +913,7 @@ const massenlenkungBereich = AktenBereich(
           ],
         ),
       ],
-      frage:
-          'Welche Regel würdest du für Geheimdienste und Journalisten '
+      frage: 'Welche Regel würdest du für Geheimdienste und Journalisten '
           'aufstellen?',
       quellen: [
         _chBook1,
@@ -944,8 +927,7 @@ const massenlenkungBereich = AktenBereich(
       titel: 'Werbung nach Maß',
       zeit: '2012 bis 2020',
       kurz: 'Cambridge Analytica und ein Versuch bei Facebook',
-      erzaehlt:
-          'Seit 2018 erzählen Filme und Videos, eine Firma habe mit '
+      erzaehlt: 'Seit 2018 erzählen Filme und Videos, eine Firma habe mit '
           'Facebook-Daten Wahlen entschieden. Cambridge Analytica habe von '
           'jedem Wähler ein seelisches Profil angelegt und ihm genau die '
           'Botschaft gezeigt, auf die er anspringt. Die Firma warb selbst '
@@ -954,8 +936,7 @@ const massenlenkungBereich = AktenBereich(
           'März 2018 in mehreren Zeitungen öffentlich. Dazu passt für viele '
           'ein zweiter Fall: Facebook hatte 2012 die Gefühle von Nutzern '
           'beeinflusst, ohne sie zu fragen.',
-      unterlagen:
-          'Die britische Datenschutzbehörde ICO wertete beschlagnahmte '
+      unterlagen: 'Die britische Datenschutzbehörde ICO wertete beschlagnahmte '
           'Server aus und schloss 2020 ab. Die Zahl von 5.000 Merkmalen '
           'hielt sie für wohl übertrieben, viele Daten kamen von '
           'gewöhnlichen Adresshändlern. Am Referendum über den EU-Austritt '
@@ -970,8 +951,7 @@ const massenlenkungBereich = AktenBereich(
         datei: 'akten/massenlenkung_15.webp',
         breite: 1080,
         hoehe: 810,
-        text:
-            'Schild am Hauptsitz in Menlo Park. Der Konzern hinter Facebook '
+        text: 'Schild am Hauptsitz in Menlo Park. Der Konzern hinter Facebook '
             'heißt seit 2021 Meta.',
         herkunft: 'Nokia621, Wikimedia Commons, CC BY-SA 4.0',
         url:
@@ -981,7 +961,7 @@ const massenlenkungBereich = AktenBereich(
         AktenStation(
           '11. bis 18. Januar 2012',
           'Facebook verändert eine Woche lang die Nachrichten von 689.003 '
-          'Nutzern.',
+              'Nutzern.',
         ),
         AktenStation(
           '2013',
@@ -990,12 +970,12 @@ const massenlenkungBereich = AktenBereich(
         AktenStation(
           'Juni 2014',
           'Die Facebook-Studie erscheint. Am 3. Juli druckt die Zeitschrift '
-          'einen Hinweis der Bedenken.',
+              'einen Hinweis der Bedenken.',
         ),
         AktenStation(
           'März 2018',
           'Zeitungen berichten über Cambridge Analytica. Im Mai meldet die '
-          'Firma Insolvenz an.',
+              'Firma Insolvenz an.',
         ),
         AktenStation(
           '6. Dezember 2019',
@@ -1010,12 +990,12 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Der Versuch mit den Gefühlen',
           'Einer Gruppe zeigte Facebook weniger fröhliche Beiträge, einer '
-          'anderen weniger traurige. Danach schrieben die Menschen selbst '
-          'ein wenig trauriger oder fröhlicher. Der Unterschied war winzig, '
-          'bei positiven Wörtern 0,1 Prozentpunkte. Die Forscher schrieben, '
-          'bei so vielen Nutzern könne auch das zählen. Die Einwilligung '
-          'leiteten sie aus den Nutzungsbedingungen ab, was die Zeitschrift '
-          'später als bedenklich bezeichnete.',
+              'anderen weniger traurige. Danach schrieben die Menschen selbst '
+              'ein wenig trauriger oder fröhlicher. Der Unterschied war winzig, '
+              'bei positiven Wörtern 0,1 Prozentpunkte. Die Forscher schrieben, '
+              'bei so vielen Nutzern könne auch das zählen. Die Einwilligung '
+              'leiteten sie aus den Nutzungsbedingungen ab, was die Zeitschrift '
+              'später als bedenklich bezeichnete.',
           quellen: [
             _miFb,
           ],
@@ -1023,9 +1003,9 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Was auf den Servern lag',
           'Die ICO fand Wählerlisten und Verbraucherdaten von Firmen wie '
-          'Acxiom und Infogroup. Dateien lagen ungeordnet in privaten '
-          'Postfächern. Mitarbeiter äußerten intern Zweifel, ob die Modelle '
-          'so gut seien wie in der Werbung versprochen.',
+              'Acxiom und Infogroup. Dateien lagen ungeordnet in privaten '
+              'Postfächern. Mitarbeiter äußerten intern Zweifel, ob die Modelle '
+              'so gut seien wie in der Werbung versprochen.',
           quellen: [
             _miIco,
           ],
@@ -1033,16 +1013,15 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Was die App verschwieg',
           'Teilnehmern wurde zugesagt, dass keine Namen erhoben werden. '
-          'Tatsächlich speicherte die App die Kennnummern der Profile, und '
-          'über die Freunde der Teilnehmer wuchs die Sammlung auf viele '
-          'Millionen. Die FTC ordnete die Löschung an.',
+              'Tatsächlich speicherte die App die Kennnummern der Profile, und '
+              'über die Freunde der Teilnehmer wuchs die Sammlung auf viele '
+              'Millionen. Die FTC ordnete die Löschung an.',
           quellen: [
             _miFtc,
           ],
         ),
       ],
-      frage:
-          'Was dürfte eine Partei über dich wissen, bevor sie dir eine '
+      frage: 'Was dürfte eine Partei über dich wissen, bevor sie dir eine '
           'Anzeige zeigt?',
       quellen: [
         _miIco,
@@ -1064,8 +1043,7 @@ const massenlenkungBereich = AktenBereich(
           'hätten Regierungen mit diesen Methoden Angst erzeugt. Befürworter '
           'halten dagegen, jede Gestaltung beeinflusse Menschen, auch die '
           'schlechte. Dann sei es besser, offen und überlegt vorzugehen.',
-      unterlagen:
-          'Der Begriff stammt aus dem Buch von Richard Thaler und Cass '
+      unterlagen: 'Der Begriff stammt aus dem Buch von Richard Thaler und Cass '
           'Sunstein. Thaler bekam 2017 den Wirtschaftsnobelpreis. '
           'Großbritannien richtete 2010 das Behavioural Insights Team ein, '
           'das heute als Firma für viele Regierungen arbeitet. In '
@@ -1098,7 +1076,7 @@ const massenlenkungBereich = AktenBereich(
         AktenStation(
           '2014',
           'Das Kanzleramt schreibt Stellen für Fachleute aus der '
-          'Verhaltensforschung aus.',
+              'Verhaltensforschung aus.',
         ),
         AktenStation(
           '2015',
@@ -1111,17 +1089,17 @@ const massenlenkungBereich = AktenBereich(
         AktenStation(
           '2022',
           'Zwei Forschergruppen kommen in derselben Zeitschrift zu '
-          'verschiedenen Ergebnissen.',
+              'verschiedenen Ergebnissen.',
         ),
       ],
       abschnitte: [
         AktenAbschnitt(
           'Ein Beispiel aus dem Alltag',
           'Wer automatisch in eine Betriebsrente aufgenommen wird und '
-          'austreten muss, spart häufiger als jemand, der sich selbst '
-          'anmelden müsste. Das Geld und die Wahl sind gleich, nur die '
-          'Voreinstellung ist anders. Das Nobelkomitee nennt Thalers '
-          'Arbeiten zum Sparen für das Alter ausdrücklich.',
+              'austreten muss, spart häufiger als jemand, der sich selbst '
+              'anmelden müsste. Das Geld und die Wahl sind gleich, nur die '
+              'Voreinstellung ist anders. Das Nobelkomitee nennt Thalers '
+              'Arbeiten zum Sparen für das Alter ausdrücklich.',
           quellen: [
             _nuNobel,
           ],
@@ -1129,10 +1107,10 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Was Kritiker einwenden',
           'Das Institut für Wirtschaftspolitik in Köln fragte 2015, woher '
-          'der Staat wissen will, was Menschen wirklich wollen. Wer das '
-          'annehme, setze die eigenen Ziele an ihre Stelle. Als wichtigste '
-          'Bedingung nennt der Text volle Transparenz, damit Bürger sich '
-          'eine Meinung bilden können.',
+              'der Staat wissen will, was Menschen wirklich wollen. Wer das '
+              'annehme, setze die eigenen Ziele an ihre Stelle. Als wichtigste '
+              'Bedingung nennt der Text volle Transparenz, damit Bürger sich '
+              'eine Meinung bilden können.',
           quellen: [
             _nuKoeln,
           ],
@@ -1140,10 +1118,10 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Der Streit um die Zahlen',
           'Die Auswertung von 2022 fasste mehr als 200 Studien zusammen. Am '
-          'stärksten wirkte eine geänderte Anordnung der Möglichkeiten, '
-          'schwächer waren bloße Hinweise. In der Antwort einer anderen '
-          'Gruppe heißt es, nach der Korrektur bleibe kein Nachweis für die '
-          'Wirksamkeit übrig.',
+              'stärksten wirkte eine geänderte Anordnung der Möglichkeiten, '
+              'schwächer waren bloße Hinweise. In der Antwort einer anderen '
+              'Gruppe heißt es, nach der Korrektur bleibe kein Nachweis für die '
+              'Wirksamkeit übrig.',
           quellen: [
             _nuMeta,
             _nuMaier,
@@ -1152,16 +1130,15 @@ const massenlenkungBereich = AktenBereich(
         AktenAbschnitt(
           'Das britische Team',
           'Es begann 2010 auf Probe im Cabinet Office, geleitet von dem '
-          'Psychologen David Halpern. Seit 2014 ist es eine Firma, seit 2021 '
-          'gehört sie der Stiftung Nesta. Nach eigenen Angaben hat es mehr '
-          'als 1.800 Projekte in vielen Ländern betreut.',
+              'Psychologen David Halpern. Seit 2014 ist es eine Firma, seit 2021 '
+              'gehört sie der Stiftung Nesta. Nach eigenen Angaben hat es mehr '
+              'als 1.800 Projekte in vielen Ländern betreut.',
           quellen: [
             _nuBit,
           ],
         ),
       ],
-      frage:
-          'Welche Voreinstellung hast du zuletzt übernommen, ohne sie zu '
+      frage: 'Welche Voreinstellung hast du zuletzt übernommen, ohne sie zu '
           'prüfen?',
       quellen: [
         _nuNobel,
