@@ -13,6 +13,75 @@ const supaHeaders = () => ({
   'Content-Type': 'application/json',
 });
 
+async function rest(method, path, body, prefer = 'return=minimal') {
+  const r = await fetch(`${SUPA}/rest/v1/${path}`, {
+    method, headers: { ...supaHeaders(), Prefer: prefer },
+    body: body === undefined ? undefined : JSON.stringify(body),
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!r.ok) throw new Error(`${method} ${path.split('?')[0]} HTTP ${r.status}`);
+  return prefer.includes('representation') || method === 'GET' ? r.json() : null;
+}
+
+let rowId = '';
+async function id() {
+  if (!rowId) rowId = (await getRow())?.id || '';
+  return rowId;
+}
+
+/** One line of the live diary in the app. Never throws, never logs the text. */
+export function melde(kind, text, detail = '') {
+  if (text) kette = kette.then(() => schreibeZeile(kind, text, detail));
+  return kette;
+}
+
+let kette = Promise.resolve(); // keeps the lines in order
+
+async function schreibeZeile(kind, text, detail) {
+  try {
+    const request_id = await id();
+    if (request_id) await rest('POST', 'werkstatt_events', { request_id, kind, text: text.slice(0, 2400), detail: detail.slice(0, 300) || null });
+  } catch (e) {
+    console.log(`melde: ${e.message}`);
+  }
+}
+
+/** What the admin wrote and Claude has not read yet ('nachricht' or 'frage'). */
+export async function ungelesen(kind) {
+  try {
+    const request_id = await id();
+    if (!request_id) return [];
+    return await rest('GET', `werkstatt_events?request_id=eq.${request_id}&kind=eq.${kind}&gelesen_at=is.null&order=id.asc&select=id,text&limit=20`);
+  } catch (e) {
+    console.log(`ungelesen: ${e.message}`);
+    return [];
+  }
+}
+
+export async function alsGelesen(ids) {
+  if (!ids.length) return;
+  try {
+    await rest('PATCH', `werkstatt_events?id=in.(${ids.join(',')})`, { gelesen_at: new Date().toISOString() });
+  } catch (e) {
+    console.log(`gelesen: ${e.message}`);
+  }
+}
+
+/** Message on the phone of the root admins (queue is sent every 5 minutes). */
+export async function handy(title, body) {
+  if (!KEY) return;
+  try {
+    const admins = await rest('GET', 'profiles?role=in.(root_admin,root-admin)&select=id&limit=10');
+    const data = { type: 'werkstatt', request_id: await id() };
+    for (const a of admins) {
+      await rest('POST', 'notifications', { user_id: a.id, type: 'admin_alert', title, body, data }).catch(() => {});
+      await rest('POST', 'notification_queue', { user_id: a.id, title, body, data, status: 'pending' });
+    }
+  } catch (e) {
+    console.log(`handy: ${e.message}`);
+  }
+}
+
 /** PATCH the godmode_requests row of this issue. Never throws. */
 export async function setRow(patch) {
   if (!KEY || !ISSUE) return;
@@ -81,7 +150,7 @@ export async function upload(path, buf, mime) {
 }
 
 export async function gh(method, path, body) {
-  const r = await fetch(`https://api.github.com${path}`, {
+  const r = await fetch(`${process.env.GITHUB_API_URL || 'https://api.github.com'}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${PAT}`,
@@ -105,16 +174,4 @@ export async function comment(body) {
   } catch (e) {
     console.log(`comment: ${e.message}`);
   }
-}
-
-/** Keep only plain, short question objects. */
-export function cleanQuestions(raw) {
-  const list = Array.isArray(raw) ? raw : [];
-  return list
-    .map((q) => ({
-      frage: String((q && (q.frage || q.question)) || '').trim().slice(0, 300),
-      vorschlag: String((q && (q.vorschlag || q.suggestion)) || '').trim().slice(0, 300),
-    }))
-    .filter((q) => q.frage)
-    .slice(0, 6);
 }

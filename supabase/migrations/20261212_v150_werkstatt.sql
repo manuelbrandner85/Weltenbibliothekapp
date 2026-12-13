@@ -34,7 +34,7 @@ ALTER TABLE godmode_requests ADD CONSTRAINT godmode_requests_progress_check
 ALTER TABLE godmode_requests DROP CONSTRAINT IF EXISTS godmode_requests_status_check;
 ALTER TABLE godmode_requests ADD CONSTRAINT godmode_requests_status_check
   CHECK (status IN (
-    'queued','planning','awaiting_answers','issue_created','building','checking',
+    'queued','planning','awaiting_answers','issue_created','building','checking','paused',
     'ready','pr_open','merged','failed','rejected','cancelled','reverted'
   ));
 

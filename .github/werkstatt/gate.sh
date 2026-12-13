@@ -38,14 +38,15 @@ run tests "Tests" flutter test --reporter expanded
 run web "Web-Bau" flutter build web --release --dart-define=APP_VERSION=werkstatt
 
 rm -rf build/shots/werkstatt
-if ls test_shots/werkstatt/*_test.dart > /dev/null 2>&1; then
-  run shots "Vorschaubilder" flutter test test_shots/werkstatt
+SHOT="test_shots/werkstatt/auftrag_${ISSUE_NUMBER}_test.dart"
+if [ -f "$SHOT" ]; then
+  run shots "Vorschaubilder" flutter test "$SHOT"
 else
   R[shots]=rot
   echo "===== Vorschaubilder =====" >> "$LOG"
-  echo "Keine Datei test_shots/werkstatt/auftrag_<nr>_test.dart. Bitte Vorschaubilder der geänderten Bildschirme anlegen (siehe .github/werkstatt/regeln.md)." >> "$LOG"
+  echo "Keine Datei $SHOT. Bitte Vorschaubilder der geänderten Bildschirme anlegen (siehe .github/werkstatt/regeln.md)." >> "$LOG"
   # Worker-/Datenbank-only orders have no screen to show.
-  if git diff --quiet origin/main...HEAD -- lib/; then R[shots]=übersprungen; : > "$LOG.tmp"; grep -v "Vorschaubilder\|auftrag_<nr>" "$LOG" > "$LOG.tmp"; mv "$LOG.tmp" "$LOG"; fi
+  if git diff --quiet origin/main...HEAD -- lib/; then R[shots]=übersprungen; : > "$LOG.tmp"; grep -v "Vorschaubilder\|auftrag_" "$LOG" > "$LOG.tmp"; mv "$LOG.tmp" "$LOG"; fi
 fi
 
 if git diff --quiet origin/main...HEAD -- android/; then

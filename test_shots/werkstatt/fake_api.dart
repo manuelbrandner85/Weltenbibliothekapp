@@ -10,10 +10,48 @@ class FakeWerkstattApi implements WerkstattApi {
   final List<String> calls = [];
   List<WerkstattFrage> lastAnswers = const [];
   String lastFollowup = '';
+  String lastText = '';
   GodModeRequest? next;
+  List<WerkstattEreignis> events;
+
+  FakeWerkstattApi({this.events = const [], this.next});
 
   @override
-  Future<GodModeRequest?> reload(String id) async => next;
+  Future<WerkstattVerlauf?> verlauf(String id, {int nach = 0}) async {
+    final n = next;
+    return n == null
+        ? null
+        : WerkstattVerlauf(n, events.where((e) => e.id > nach).toList());
+  }
+
+  @override
+  Future<WerkstattErgebnis> nachricht(String id, String text) async {
+    calls.add('nachricht');
+    lastText = text;
+    return const WerkstattErgebnis(
+        true, 'Claude liest es beim nächsten Schritt.');
+  }
+
+  @override
+  Future<WerkstattErgebnis> frage(String id, String text) async {
+    calls.add('frage');
+    lastText = text;
+    return const WerkstattErgebnis(true, 'Claude sieht nach.');
+  }
+
+  @override
+  Future<WerkstattErgebnis> teilen(String id, List<WerkstattFrage> answers,
+      {String note = ''}) async {
+    calls.add('teilen');
+    lastAnswers = answers;
+    return const WerkstattErgebnis(true, 'Claude fängt mit Teil 1 an.');
+  }
+
+  @override
+  Future<WerkstattErgebnis> regel(String id, bool ja) async {
+    calls.add('regel $ja');
+    return const WerkstattErgebnis(true, 'Gemerkt.');
+  }
 
   @override
   Future<WerkstattErgebnis> answer(String id, List<WerkstattFrage> answers,
@@ -66,8 +104,32 @@ class FakeWerkstattApi implements WerkstattApi {
       'uploads/0f8fad5b-d9cb-469f-a165-70867728950e.jpg';
 }
 
+/// The diary of a running build.
+List<WerkstattEreignis> werkstattTagebuch() => WerkstattEreignis.listFrom([
+      for (final z in const [
+        ['claude', 'Ich lese zuerst nach, wie die Merkliste heute sortiert.', ''],
+        ['aktiv', 'Sieht nach: Bibliothek', 'lib/screens/bibliothek/merkliste.dart'],
+        ['aktiv', 'Sucht: wo die Reihenfolge entsteht', 'sort('],
+        ['bild', 'So sieht es heute aus: Merkliste', '412/shots/1/alt_x.png'],
+        ['claude', 'Heute gibt es nur eine feste Reihenfolge. Ich baue jetzt das Menü darüber ein.', ''],
+        ['nachricht', 'Bitte auch nach Welt sortieren können', 'gelesen'],
+        ['claude', 'Mache ich. Die Welt kommt als dritte Möglichkeit dazu.', ''],
+        ['aktiv', 'Ändert: Bibliothek', 'lib/screens/bibliothek/merkliste.dart'],
+      ].indexed)
+        {
+          'id': z.$1 + 1,
+          'kind': z.$2[0],
+          'text': z.$2[1],
+          'detail': z.$2[2],
+          'created_at': DateTime(2026, 12, 13, 14, 20 + z.$1).toIso8601String(),
+          'gelesen_at': z.$2[2] == 'gelesen' ? '2026-12-13T14:26:00' : null,
+        },
+    ]);
+
 /// Example orders in the states the screen shows.
-GodModeRequest werkstattBeispiel(String status) {
+GodModeRequest werkstattBeispiel(String status,
+    {bool gross = false, String? regel, Map<String, dynamic> mehr = const {}}) {
+  final fertig = status == 'ready' || status == 'merged';
   return GodModeRequest.fromJson({
     'id': '0f8fad5b-d9cb-469f-a165-70867728950e',
     'category': 'ui',
@@ -106,7 +168,8 @@ GodModeRequest werkstattBeispiel(String status) {
         ? [
             {
               'frage': 'Welche Sortierung soll beim ersten Öffnen gelten?',
-              'vorschlag': 'Neueste zuerst'
+              'vorschlag': 'Neueste zuerst',
+              'optionen': ['Neueste zuerst', 'Von A bis Z', 'Nach Welt'],
             },
             {
               'frage': 'Soll die Welt als farbiger Punkt neben dem Titel stehen?',
@@ -139,7 +202,55 @@ GodModeRequest werkstattBeispiel(String status) {
             {'name': 'Merkliste sortiert', 'path': '412/shots/1/merkliste.png'},
             {'name': 'Sortier-Menü', 'path': '412/shots/1/menue.png'},
             {'name': 'Leere Liste', 'path': '412/shots/1/leer_x.png'},
+            {
+              'name': 'Merkliste sortiert',
+              'path': '412/shots/1/alt_x.png',
+              'vorher': true,
+            },
           ]
         : [],
+    'steps': [
+      {'text': 'Nachsehen, wie die Liste heute sortiert', 'status': 'fertig'},
+      {
+        'text': 'Menü „Sortieren“ über der Liste einbauen',
+        'status': fertig ? 'fertig' : 'laeuft'
+      },
+      {
+        'text': 'Wahl auf dem Handy merken',
+        'status': fertig ? 'fertig' : 'offen'
+      },
+      {'text': 'Prüfen und Bilder machen', 'status': fertig ? 'fertig' : 'offen'},
+    ],
+    'wishes': [
+      {
+        'wunsch': 'Nach Datum, Titel und Welt sortieren',
+        'status': fertig ? 'erledigt' : 'offen',
+        'bild': 'sortier_menü',
+      },
+      {
+        'wunsch': 'Die Wahl bleibt beim nächsten Öffnen erhalten',
+        'status': fertig ? 'teilweise' : 'offen',
+        'grund': 'Auf einem neuen Handy beginnt die Liste wieder mit „Neueste zuerst“.',
+      },
+    ],
+    'changes': fertig
+        ? [
+            {
+              'titel': 'Merkliste lässt sich sortieren',
+              'vorher': 'Die Liste hatte eine feste Reihenfolge.',
+              'jetzt': 'Über der Liste wählst du Datum, Titel oder Welt.',
+              'wo': 'Bibliothek, dann Merkliste',
+              'bild': 'merkliste_sortiert',
+            },
+          ]
+        : [],
+    'parts': gross
+        ? [
+            {'titel': 'Sortieren einbauen', 'auftrag': 'Menü mit drei Wegen'},
+            {'titel': 'Wahl merken', 'auftrag': 'Auf dem Handy speichern'},
+          ]
+        : [],
+    'rule_suggestion': regel,
+    ...mehr,
   });
 }

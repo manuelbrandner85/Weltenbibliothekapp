@@ -1618,25 +1618,17 @@ extension WorldAdminServiceV162 on WorldAdminService {
           'module': module,
           if (editCode != null && editCode.isNotEmpty) 'edit_code': editCode,
         },
+        // Prueft jede Quelle und ergaenzt fehlende Testfragen.
+        timeout: const Duration(seconds: 60),
       );
       return Map<String, dynamic>.from(data);
     } on AdminApiException catch (e) {
       if (kDebugMode) {
         debugPrint('saveModule: ${e.statusCode} ${e.bodySnippet}');
       }
-      // Body kann JSON mit errors-Liste enthalten (Inhalts-Check 400).
-      try {
-        final body = e.bodySnippet;
-        if (body.contains('errors')) {
-          return {
-            'success': false,
-            'errors': [body]
-          };
-        }
-      } catch (_) {}
       return {
         'success': false,
-        'errors': ['HTTP ${e.statusCode}']
+        'errors': [e.grund]
       };
     } catch (e) {
       if (kDebugMode) debugPrint('saveModule: $e');
@@ -1822,7 +1814,7 @@ extension WorldAdminServiceV162 on WorldAdminService {
       final data = await AdminApiClient.instance.postJson(
         '/api/admin/module-workshop/scan',
         body: {'world': world, 'modes': modes},
-        timeout: const Duration(seconds: 90),
+        timeout: const Duration(seconds: 180),
       );
       return Map<String, dynamic>.from(data);
     } on AdminApiException catch (e) {
@@ -1862,13 +1854,15 @@ extension WorldAdminServiceV162 on WorldAdminService {
   static Future<Map<String, dynamic>> acceptModuleSuggestion(String id) async {
     try {
       final data = await AdminApiClient.instance
-          .postJson('/api/admin/module-workshop/suggestions/$id/accept');
+          .postJson('/api/admin/module-workshop/suggestions/$id/accept',
+              // Fehlende Texte und Quellen werden dabei ergaenzt.
+              timeout: const Duration(seconds: 120));
       return Map<String, dynamic>.from(data);
     } on AdminApiException catch (e) {
       if (kDebugMode) {
         debugPrint('acceptModuleSuggestion: ${e.statusCode} ${e.bodySnippet}');
       }
-      return {'success': false, 'error': 'HTTP ${e.statusCode}'};
+      return {'success': false, 'error': e.grund};
     } catch (e) {
       if (kDebugMode) debugPrint('acceptModuleSuggestion: $e');
       return {'success': false, 'error': e.toString()};
@@ -2006,9 +2000,13 @@ extension WorldAdminServiceV162 on WorldAdminService {
 
   static Future<Map<String, dynamic>> acceptToolSuggestion(String id) async {
     try {
-      final data = await AdminApiClient.instance
-          .postJson('/api/admin/tools/suggestions/$id/accept', body: {});
+      final data = await AdminApiClient.instance.postJson(
+          '/api/admin/tools/suggestions/$id/accept',
+          body: {},
+          timeout: const Duration(seconds: 45));
       return Map<String, dynamic>.from(data);
+    } on AdminApiException catch (e) {
+      return {'success': false, 'error': e.grund};
     } catch (e) {
       if (kDebugMode) debugPrint('acceptToolSuggestion: $e');
       return {'success': false};
@@ -2067,7 +2065,7 @@ extension WorldAdminServiceV162 on WorldAdminService {
       if (kDebugMode) {
         debugPrint('requestTool: ${e.statusCode} ${e.bodySnippet}');
       }
-      return {'success': false, 'error': 'HTTP ${e.statusCode}'};
+      return {'success': false, 'error': e.grund};
     } catch (e) {
       if (kDebugMode) debugPrint('requestTool: $e');
       return {'success': false, 'error': e.toString()};
@@ -2100,6 +2098,8 @@ extension WorldAdminServiceV162 on WorldAdminService {
         timeout: const Duration(seconds: 30),
       );
       return Map<String, dynamic>.from(data);
+    } on AdminApiException catch (e) {
+      return {'success': false, 'error': e.grund};
     } catch (e) {
       if (kDebugMode) debugPrint('approveToolRequest: $e');
       return {'success': false, 'error': e.toString()};

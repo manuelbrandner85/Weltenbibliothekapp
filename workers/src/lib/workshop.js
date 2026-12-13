@@ -74,14 +74,14 @@ export function matchExistingBranch(branch, existing) {
 
 // Stellt sicher, dass ein Modul Quiz-Fragen hat (Pflicht fuer Vorhang/Ursprung).
 // Generiert sie bei Bedarf in einem fokussierten Zweitschritt aus der Theorie.
-export async function ensureTestQuestions(env, existing, ctx) {
+export async function ensureTestQuestions(env, existing, ctx, ai = aiJson) {
   const cur = normTestQuestions(existing);
   if (cur.length >= 3) return cur;
   try {
     const sys = 'Erstelle 4 Multiple-Choice-Quiz-Fragen zum Lern-Modul. ' +
       'Antworte AUSSCHLIESSLICH als JSON-Array, je { "question", "options": [4 Antworten], "correct_index": 0-3, "explanation": "ein Satz, warum die Antwort stimmt" }. Deutsch.';
     const user = `Titel: ${ctx.title || ''}\n\nTheorie:\n${(ctx.theory_content || '').slice(0, 3000)}`;
-    const arr = await aiJson(env, sys, user, 1200);
+    const arr = await ai(env, sys, user, 1200);
     const q = normTestQuestions(Array.isArray(arr) ? arr : (arr.test_questions || arr.questions));
     return q.length >= 3 ? q : cur;
   } catch (_) { return cur; }
@@ -165,4 +165,70 @@ export async function sourceErrors(rawSources, fetcher = fetch) {
 
 export async function releaseErrors(world, mod, fetcher = fetch) {
   return [...contentErrors(world, mod), ...await sourceErrors(mod?.sources, fetcher)];
+}
+
+// Real articles for a lesson: the AI only names terms, the links come from
+// Wikipedia itself.
+async function wikipediaQuellen(env, mod, ai, fetcher) {
+  let begriffe = [];
+  try {
+    const a = await ai(env, 'Nenne 3 Begriffe, unter denen das Thema in der deutschen Wikipedia steht. Antworte AUSSCHLIESSLICH als JSON-Array aus 3 kurzen Texten.',
+      `Titel: ${mod.title}\n\n${String(mod.theory_content || '').slice(0, 800)}`, 200);
+    begriffe = (Array.isArray(a) ? a : []).map((x) => String(x).trim()).filter((x) => x.length > 2);
+  } catch (_) { /* the title is the fallback */ }
+  const out = [];
+  for (const b of [...begriffe.slice(0, 3), String(mod.title || '')]) {
+    if (out.length >= 2 || !b) break;
+    try {
+      const r = await fetcher(`https://de.wikipedia.org/w/api.php?action=opensearch&redirects=resolve&limit=1&format=json&search=${encodeURIComponent(b)}`,
+        { headers: { 'User-Agent': 'LessonSourceCheck/1.0' }, signal: AbortSignal.timeout(8000) });
+      const d = r.ok ? await r.json() : null;
+      const title = d?.[1]?.[0];
+      const url = d?.[3]?.[0];
+      if (title && url && !out.some((s) => s.url === url)) out.push({ title: `Wikipedia: ${title}`, url });
+    } catch (_) { /* try the next term */ }
+  }
+  return out;
+}
+
+/**
+ * Fills in what keeps a lesson from going live: short or missing texts, an
+ * unknown branch, quiz questions, dead sources. Good parts stay untouched.
+ * Returns { mod, errors }, errors being what is still open.
+ */
+export async function ergaenzeModul(env, world, quelle, { ai = aiJson, fetcher = fetch } = {}) {
+  const mod = { ...quelle };
+  const text = (f) => String(mod[f] ?? '').trim();
+  const branches = WORKSHOP_BRANCHES[normWorld(world)];
+  mod.branch = matchExistingBranch(mod.branch, branches) || text('branch');
+  if (!branches.includes(mod.branch)) {
+    try {
+      const a = await ai(env, `Ordne die Lektion einem Bereich zu. Erlaubt sind nur: ${branches.join(' | ')}. Antworte AUSSCHLIESSLICH als JSON: {"branch": "..."}`,
+        `Titel: ${text('title')}\n${text('theory_content').slice(0, 600)}`, 100);
+      mod.branch = matchExistingBranch(a?.branch, branches) || mod.branch;
+    } catch (_) { /* reported below */ }
+  }
+  const offen = () => Object.entries(MIN_LENGTH).filter(([f, min]) => text(f).length < min || PLACEHOLDER.test(text(f)));
+  for (let versuch = 0; versuch < 2 && offen().length; versuch++) {
+    const felder = offen();
+    try {
+      const a = await ai(env, [
+        'Du bist Lehrredaktion der Weltenbibliothek und baust einzelne Texte einer Lektion aus.',
+        'Behalte Thema und richtige Aussagen bei, erfinde keine Zitate, Studien oder Zahlen. Deutsch, klar und verständlich.',
+        `Antworte AUSSCHLIESSLICH als JSON-Objekt mit genau diesen Feldern: ${felder.map(([f, min]) => `${f} (${FIELD_NAME[f]}, mindestens ${Math.round(min * 1.4)} Zeichen)`).join(', ')}.`,
+      ].join('\n'), `Titel: ${text('title')}\nBereich: ${mod.branch}\n\n${Object.keys(MIN_LENGTH).map((f) => `${FIELD_NAME[f]}: ${text(f) || '(leer)'}`).join('\n\n')}`, 3000);
+      for (const [f] of felder) {
+        const neu = String(a?.[f] ?? '').trim();
+        if (neu.length > text(f).length || PLACEHOLDER.test(text(f))) mod[f] = neu || mod[f];
+      }
+    } catch (_) { /* second try, then reported below */ }
+  }
+  mod.test_questions = await ensureTestQuestions(env, mod.test_questions, mod, ai);
+  const alle = normSources(mod.sources);
+  const tot = await Promise.all(alle.map((s) => linkIsDead(s.url, fetcher)));
+  mod.sources = alle.filter((_, i) => !tot[i]);
+  if (!mod.sources.length) mod.sources = await wikipediaQuellen(env, mod, ai, fetcher);
+  const errors = contentErrors(world, mod);
+  if (!mod.sources.length) errors.push('Es fehlt eine Quelle mit Link, der funktioniert.');
+  return { mod, errors };
 }

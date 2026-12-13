@@ -136,10 +136,10 @@ export async function findBlacklistedIdentity(svcHeaders, { username, fullName, 
  * v117: Benachrichtigt alle Admins/Root-Admins (In-App + FCM-Queue) ueber ein
  * Ereignis (z.B. neuer Reaktivierungs-/Einspruchs-Antrag). Fire-and-forget.
  */
-export async function notifyAdmins(svcHeaders, title, body, data = {}) {
+export async function notifyAdmins(svcHeaders, title, body, data = {}, roles = 'admin,root_admin,root-admin') {
   try {
     const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/profiles?role=in.(admin,root_admin,root-admin)&select=id&limit=50`,
+      `${SUPABASE_URL}/rest/v1/profiles?role=in.(${roles})&select=id&limit=50`,
       { headers: svcHeaders },
     );
     if (!res.ok) return;

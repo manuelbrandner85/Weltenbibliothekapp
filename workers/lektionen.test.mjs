@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  WORKSHOP_BRANCHES, contentErrors, linkIsDead, normTestQuestions, releaseErrors, sourceErrors,
+  WORKSHOP_BRANCHES, contentErrors, ergaenzeModul, linkIsDead, normTestQuestions, releaseErrors, sourceErrors,
 } from './src/lib/workshop.js';
 import { handleAdminModuleWorkshop } from './src/routes/admin/module-workshop.js';
 
@@ -90,5 +90,68 @@ test('the save route refuses a lesson with a dead link and stores a good one', a
     assert.equal((await ok.json()).module_code, 'V-36');
     assert.equal(saved[0].branch_order, 7);
     assert.equal(saved[0].test_questions[0].correct_index, 2);
+  } finally { globalThis.fetch = real; }
+});
+
+const ergaenzer = async (_env, system) => {
+  if (system.includes('Wikipedia')) return ['Schatten'];
+  if (system.includes('Quiz')) return [question(1), question(2), question(3)];
+  if (system.includes('Ordne')) return { branch: 'schattenarbeit' };
+  return { theory_content: 'Neu. '.repeat(400), case_study: 'Neu. '.repeat(100), exercise_description: 'Neu. '.repeat(80) };
+};
+const netz = async (u) => (String(u).includes('wikipedia')
+  ? new Response(JSON.stringify(['Schatten', ['Schatten'], [''], ['https://de.wikipedia.org/wiki/Schatten']]))
+  : new Response(null, { status: 404 }));
+
+test('a thin lesson is completed, good parts stay as they are', async () => {
+  const { mod, errors } = await ergaenzeModul({}, 'vorhang',
+    { ...lesson, branch: 'Unbekannt', case_study: 'Kurz.', test_questions: [] }, { ai: ergaenzer, fetcher: netz });
+  assert.deepEqual(errors, []);
+  assert.equal(mod.branch, 'Schattenarbeit');
+  assert.equal(mod.theory_content, lesson.theory_content);
+  assert.ok(mod.case_study.startsWith('Neu.'));
+  assert.equal(mod.test_questions.length, 3);
+  assert.deepEqual(mod.sources, [{ title: 'Wikipedia: Schatten', url: 'https://de.wikipedia.org/wiki/Schatten' }]);
+});
+
+test('without AI the lesson is not released and the reasons are named', async () => {
+  const { errors } = await ergaenzeModul({}, 'vorhang', { ...lesson, case_study: 'Kurz.' },
+    { ai: async () => { throw new Error('weg'); }, fetcher: answer(404) });
+  assert.equal(errors.length, 2);
+  assert.match(errors.join(' '), /Fallstudie.*Quelle/);
+});
+
+test('accepting a suggestion stores the lesson and says so', async () => {
+  const real = globalThis.fetch;
+  const saved = [];
+  const patched = [];
+  let antwort = [{ module_code: 'V-36' }];
+  globalThis.fetch = async (u, o = {}) => {
+    const url = String(u);
+    if (url.startsWith('https://example.org')) return new Response(null, { status: 200 });
+    if (url.includes('module_suggestions')) {
+      if (o.method === 'PATCH') { patched.push(JSON.parse(o.body)); return new Response(null, { status: 204 }); }
+      return new Response(JSON.stringify([{ ...lesson, id: 's', kind: 'new', status: 'pending', world: 'vorhang' }]));
+    }
+    if (url.includes('vorhang_modules') && o.method === 'POST') { saved.push(JSON.parse(o.body)); return new Response(JSON.stringify(antwort), { status: 201 }); }
+    return new Response(JSON.stringify([{ module_code: 'V-35', branch: 'Schattenarbeit', branch_order: 6 }]));
+  };
+  const accept = () => {
+    const url = new URL('https://w.test/api/admin/module-workshop/suggestions/s/accept');
+    return handleAdminModuleWorkshop(new Request(url, { method: 'POST', body: '{}' }), {}, {}, url, url.pathname, 'POST',
+      { isRootAdmin: true, role: 'root_admin', username: 'test' }, 'key', {}, () => {});
+  };
+  try {
+    const ok = await accept();
+    const j = await ok.json();
+    assert.equal(ok.status, 200, JSON.stringify(j));
+    assert.match(j.message, /Echte Lektion.*in der App/);
+    assert.equal(saved[0].module_code, 'V-36');
+    assert.equal(patched[0].status, 'accepted');
+    // Nothing stored: the suggestion stays open.
+    antwort = [];
+    patched.length = 0;
+    assert.equal((await accept()).status, 502);
+    assert.equal(patched.length, 0);
   } finally { globalThis.fetch = real; }
 });
