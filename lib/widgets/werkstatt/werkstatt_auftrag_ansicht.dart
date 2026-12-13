@@ -1051,8 +1051,11 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
       knoepfe.add(_nebenKnopf('Nachbessern', Icons.edit_note_rounded,
           () => setState(() => _nachbessernOffen = !_nachbessernOffen)));
     } else if (r.isRunning || r.waitsForAnswers || r.isPaused) {
-      if (r.isPaused && r.resumeAt != null) {
-        knoepfe.add(_hauptKnopf('Jetzt weitermachen', Icons.refresh_rounded,
+      if (r.isPaused) {
+        // Ohne Uhrzeit wartet der Auftrag auf den vorigen Teil.
+        knoepfe.add(_hauptKnopf(
+            r.resumeAt != null ? 'Jetzt weitermachen' : 'Jetzt schon bauen',
+            Icons.refresh_rounded,
             () => _ausfuehren(() => widget.api.retry(_r.id))));
       }
       knoepfe

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanAnswers, cleanImagePaths, isSafeStoragePath } from './src/routes/admin/werkstatt.js';
+import { cleanAnswers, cleanImagePaths, handleWerkstatt, isSafeStoragePath } from './src/routes/admin/werkstatt.js';
 import { entscheide, liveUrteil } from './src/cron/werkstatt-wache.js';
 
 test('only Werkstatt storage paths are served', () => {
@@ -61,4 +61,106 @@ test('an update counts as delivered only when every run is done and fine', () =>
   assert.equal(liveUrteil([], vor(5), now), null);
   assert.equal(liveUrteil([], vor(100), now), 'fehler');
   assert.equal(liveUrteil([lauf('completed', 'success')], vor(1), now), null);
+});
+
+// ── Commands of the live view, with a fake database and a fake GitHub ──
+
+const ID = '0f8fad5b-d9cb-469f-a165-70867728950e';
+
+async function befehl(action, { row = {}, body = {}, method = 'POST', query = '', merge = 200, events = [], next = null } = {}) {
+  const z = { row: { id: ID, issue_number: 7, title: 'T', description: 'D', answers: [], requested_by: 'r', status: 'building', ...row }, patches: [], events: [], rules: [], labels: [], comments: [], created: [], urls: [] };
+  const alt = globalThis.fetch;
+  const gib = (o, status = 200) => new Response(JSON.stringify(o), { status });
+  globalThis.fetch = async (u, o = {}) => {
+    const url = String(u);
+    const m = o.method || 'GET';
+    const b = typeof o.body === 'string' ? JSON.parse(o.body) : null;
+    z.urls.push(`${m} ${url}`);
+    if (url.includes('/werkstatt_events')) {
+      if (m === 'POST') { z.events.push(b); return gib([]); }
+      return gib(events);
+    }
+    if (url.includes('/werkstatt_rules')) { z.rules.push(b); return gib([]); }
+    if (url.includes('/godmode_requests')) {
+      if (m === 'PATCH') { z.patches.push({ id: url.match(/id=eq\.([^&]+)/)[1], ...b }); return gib([]); }
+      if (m === 'POST') { const r = { id: `neu-${z.created.length + 2}`, ...b }; z.created.push(r); return gib([r]); }
+      return gib(url.includes('after_id=') ? (next ? [next] : []) : [z.row]);
+    }
+    if (/\/labels$/.test(url) && m === 'POST') { z.labels.push(`${url.match(/issues\/(\d+)/)[1]}:${b.labels[0]}`); return gib([]); }
+    if (url.includes('/comments')) { z.comments.push(b.body); return gib({}); }
+    if (url.endsWith('/merge')) return gib({ sha: 'abc' }, merge);
+    if (url.endsWith('/issues') && m === 'POST') return gib({ number: 100 + z.created.length, html_url: 'https://x' }, 201);
+    return gib({});
+  };
+  try {
+    const url = new URL(`https://w/api/admin/godmode/request/${ID}/${action}${query}`);
+    const req = new Request(url, { method, ...(method === 'GET' ? {} : { body: JSON.stringify(body) }) });
+    const r = await handleWerkstatt(req, { GITHUB_TOKEN: 'x', GITHUB_REPO: 'a/b' }, url, url.pathname, method, { username: 'root', role: 'root_admin' }, 'k', {});
+    z.status = r.status;
+    z.json = await r.json();
+    return z;
+  } finally {
+    globalThis.fetch = alt;
+  }
+}
+
+test('live view: newest lines first time, only new ones after that', async () => {
+  const erst = await befehl('verlauf', { method: 'GET', events: [{ id: 2 }, { id: 1 }] });
+  assert.deepEqual(erst.json.events.map((e) => e.id), [1, 2]);
+  assert.equal(erst.json.request.id, ID);
+  const dann = await befehl('verlauf', { method: 'GET', query: '?nach=2', events: [{ id: 3 }] });
+  assert.ok(dann.urls.some((u) => u.includes('id=gt.2')));
+});
+
+test('a message reaches the running build, a question never changes the order', async () => {
+  const laeuft = await befehl('nachricht', { body: { text: 'Bitte größer' } });
+  assert.deepEqual(laeuft.events.map((e) => [e.kind, e.text]), [['nachricht', 'Bitte größer']]);
+  assert.deepEqual(laeuft.labels, []);
+  assert.equal((await befehl('nachricht', { row: { status: 'ready' }, body: { text: 'Hallo' } })).status, 409);
+  const frage = await befehl('frage', { row: { status: 'ready' }, body: { text: 'Warum so?' } });
+  assert.equal(frage.events[0].kind, 'frage');
+  assert.deepEqual(frage.labels, ['7:werkstatt-frage']);
+  assert.deepEqual(frage.patches, []);
+});
+
+test('answer while Claude waits continues without a new run', async () => {
+  const body = { answers: [{ frage: 'A?', antwort: 'Ja' }], note: 'kurz' };
+  const live = await befehl('answers', { row: { status: 'awaiting_answers', warte_bis: new Date(Date.now() + 60_000).toISOString() }, body });
+  assert.deepEqual(live.labels, []);
+  assert.equal(live.patches[0].status, 'building');
+  assert.equal(live.patches[0].answers[0].antwort, 'Ja');
+  assert.equal(live.events[0].kind, 'nachricht');
+  const spaet = await befehl('answers', { row: { status: 'awaiting_answers' }, body });
+  assert.deepEqual(spaet.labels, ['7:werkstatt-build']);
+});
+
+test('parts: the first starts, the others wait for the one before', async () => {
+  const parts = [1, 2, 3].map((n) => ({ titel: `Teil ${n}`, auftrag: `Baue ${n}` }));
+  const r = await befehl('teilen', { row: { status: 'awaiting_answers', parts }, body: {} });
+  assert.equal(r.status, 200, JSON.stringify(r.json));
+  assert.deepEqual(r.labels, ['7:werkstatt-build']);
+  assert.deepEqual(r.created.map((c) => [c.title, c.status, c.part_no]), [['Teil 2', 'paused', 2], ['Teil 3', 'paused', 3]]);
+  assert.equal(r.created[0].after_id, ID);
+  assert.equal(r.created[1].after_id, r.created[0].id);
+  assert.equal((await befehl('teilen', { row: { status: 'awaiting_answers' } })).status, 409);
+});
+
+test('a suggested rule is kept only after a yes', async () => {
+  const ja = await befehl('regel', { row: { rule_suggestion: 'Immer gold' }, body: { ja: true } });
+  assert.equal(ja.rules[0].rule, 'Immer gold');
+  assert.equal(ja.patches[0].rule_suggestion, null);
+  const nein = await befehl('regel', { row: { rule_suggestion: 'Immer gold' }, body: { ja: false } });
+  assert.deepEqual(nein.rules, []);
+});
+
+test('going live starts the next part, a conflict goes back to Claude', async () => {
+  const row = { status: 'ready', pr_number: 9 };
+  const gut = await befehl('live', { row, next: { id: 'n2', issue_number: 8, part_no: 2 } });
+  assert.equal(gut.patches[0].status, 'merged');
+  assert.equal(gut.patches[0].merge_sha, 'abc');
+  assert.equal(gut.patches[0].live_check, 'laeuft');
+  assert.deepEqual(gut.labels, ['8:werkstatt-build']);
+  const streit = await befehl('live', { row, merge: 409 });
+  assert.equal(streit.patches[0].status, 'building');
+  assert.deepEqual(streit.labels, ['7:werkstatt-build']);
 });
