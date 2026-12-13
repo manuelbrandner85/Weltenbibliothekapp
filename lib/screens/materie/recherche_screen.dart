@@ -3,7 +3,6 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../models/search_history.dart';
 import '../../services/search_history_service.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
-import '../../widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_tabs.dart';
 import 'kaninchenbau/kaninchenbau_screen.dart';
