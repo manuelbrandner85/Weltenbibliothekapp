@@ -8,6 +8,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../services/live_room.dart' show liveRoomLabel, worldNames;
 import '../../services/live_schedule_service.dart';
 import '../../services/world_today.dart' show dayAndTime;
+import 'compact_icon_button.dart';
 import 'live_picture.dart';
 
 /// Sign of a world, the same in the live head and in the live room.
@@ -60,7 +61,9 @@ class LiveStreamHeader extends StatelessWidget {
     final link = TextButton.styleFrom(
       foregroundColor: Colors.white,
       padding: const EdgeInsets.symmetric(horizontal: 4),
-      minimumSize: const Size(48, 48),
+      // 36 px visible, padded to a 48 px touch target.
+      minimumSize: const Size(44, LiveControlSizes.visual),
+      tapTargetSize: MaterialTapTargetSize.padded,
       alignment: Alignment.centerLeft,
     );
     final date = next;
@@ -79,20 +82,21 @@ class LiveStreamHeader extends StatelessWidget {
                     Semantics(
                       label: 'Welt ${worldNames[world] ?? world}',
                       child: Container(
-                        width: 44,
-                        height: 44,
+                        width: LiveControlSizes.visual,
+                        height: LiveControlSizes.visual,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: Colors.black.withValues(alpha: 0.55),
                           border: Border.all(
                             color: accent.withValues(alpha: 0.8),
-                            width: 1.5,
+                            width: LiveControlSizes.border,
                           ),
                         ),
                         child: Icon(
                           liveWorldIcon(world),
                           color: accent,
-                          size: 22,
+                          // World emblem, not a control: keeps its art.
+                          size: 20,
                         ),
                       ),
                     ),
@@ -157,17 +161,28 @@ class LiveStreamHeader extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    FilledButton(
-                      style: FilledButton.styleFrom(
-                        backgroundColor: accent,
-                        foregroundColor: Colors.black,
-                        minimumSize: const Size(48, 48),
-                      ),
-                      onPressed: onJoin,
-                      child: Semantics(
-                        label: live ? 'Live beitreten' : 'Live starten',
-                        excludeSemantics: true,
-                        child: Text(live ? 'Beitreten' : 'Live starten'),
+                    LiveTooltip(
+                      world: world,
+                      excludeFromSemantics: true,
+                      message: live
+                          ? 'Dem laufenden Gespräch beitreten'
+                          : 'Selbst ein Live-Gespräch beginnen',
+                      child: FilledButton(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: accent,
+                          foregroundColor: Colors.black,
+                          // 36 px visible, padded to a 48 px touch target.
+                          minimumSize: const Size(64, LiveControlSizes.visual),
+                          padding: const EdgeInsets.symmetric(horizontal: 14),
+                          tapTargetSize: MaterialTapTargetSize.padded,
+                          visualDensity: VisualDensity.standard,
+                        ),
+                        onPressed: onJoin,
+                        child: Semantics(
+                          label: live ? 'Live beitreten' : 'Live starten',
+                          excludeSemantics: true,
+                          child: Text(live ? 'Beitreten' : 'Live starten'),
+                        ),
                       ),
                     ),
                   ],
@@ -175,28 +190,38 @@ class LiveStreamHeader extends StatelessWidget {
                 Wrap(
                   spacing: 16,
                   children: [
-                    TextButton(
-                      style: link,
-                      onPressed: onDates,
-                      child: Semantics(
-                        label: date == null
-                            ? 'Termin planen'
-                            : 'Termine ansehen. Nächster Termin: '
-                                '${date.topic}, ${dayAndTime(date.when, now)}',
-                        excludeSemantics: true,
-                        child: PlainText(
-                          date == null
+                    LiveTooltip(
+                      world: world,
+                      excludeFromSemantics: true,
+                      message: 'Geplante Gespräche ansehen oder eins planen',
+                      child: TextButton(
+                        style: link,
+                        onPressed: onDates,
+                        child: Semantics(
+                          label: date == null
                               ? 'Termin planen'
-                              : 'Nächster Termin: ${dayAndTime(date.when, now)}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                              : 'Termine ansehen. Nächster Termin: '
+                                  '${date.topic}, ${dayAndTime(date.when, now)}',
+                          excludeSemantics: true,
+                          child: PlainText(
+                            date == null
+                                ? 'Termin planen'
+                                : 'Nächster Termin: ${dayAndTime(date.when, now)}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                       ),
                     ),
-                    TextButton(
-                      style: link,
-                      onPressed: onReplays,
-                      child: const Text('Aufzeichnungen ansehen'),
+                    LiveTooltip(
+                      world: world,
+                      excludeFromSemantics: true,
+                      message: 'Frühere Gespräche nachschauen',
+                      child: TextButton(
+                        style: link,
+                        onPressed: onReplays,
+                        child: const Text('Aufzeichnungen ansehen'),
+                      ),
                     ),
                   ],
                 ),

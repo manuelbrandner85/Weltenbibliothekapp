@@ -75,11 +75,17 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            // Compact coin: 36 px visible, the padded InkWell keeps the
+            // touch area well above 44 px.
             Container(
-              width: 56,
-              height: 56,
+              width: LiveControlSizes.visual,
+              height: LiveControlSizes.visual,
               decoration: WBCoinDecoration(color),
-              child: Icon(icon, color: WBCoinDecoration.ink, size: 28),
+              child: Icon(
+                icon,
+                color: WBCoinDecoration.ink,
+                size: LiveControlSizes.icon,
+              ),
             ),
             const SizedBox(height: 8),
             Text(
@@ -570,9 +576,13 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
               ],
             ),
           ),
-          IconButton(
+          CompactIconButton(
             tooltip: 'Antwort abbrechen',
-            icon: const Icon(Icons.close, color: Colors.grey),
+            world: 'energie',
+            icon: Icons.close_rounded,
+            iconColor: Colors.white70,
+            outlined: false,
+            background: Colors.transparent,
             onPressed: () {
               if (mounted) {
                 setState(() {

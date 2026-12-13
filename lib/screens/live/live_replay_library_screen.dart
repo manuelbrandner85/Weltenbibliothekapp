@@ -30,6 +30,7 @@ import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
+import '../../widgets/live/compact_icon_button.dart';
 import '../../widgets/wb_cached_image.dart';
 import '../../widgets/wb_empty_text.dart';
 
@@ -244,7 +245,16 @@ extension _ReplayFilterLabel on _ReplayFilter {
 
 class LiveReplayLibraryScreen extends StatefulWidget {
   final String world; // 'materie' | 'energie' | 'neutral'
-  const LiveReplayLibraryScreen({super.key, this.world = 'neutral'});
+
+  /// Fixed list for previews/tests; skips the server call when set.
+  @visibleForTesting
+  final List<LiveRecording>? preview;
+
+  const LiveReplayLibraryScreen({
+    super.key,
+    this.world = 'neutral',
+    this.preview,
+  });
 
   @override
   State<LiveReplayLibraryScreen> createState() =>
@@ -282,6 +292,15 @@ class _LiveReplayLibraryScreenState extends State<LiveReplayLibraryScreen> {
 
   Future<void> _bootstrap() async {
     await _loadWatchedState();
+    final preview = widget.preview;
+    if (preview != null) {
+      if (!mounted) return;
+      setState(() {
+        _recordings = preview;
+        _loading = false;
+      });
+      return;
+    }
     await _loadRecordings();
   }
 
@@ -457,11 +476,14 @@ class _LiveReplayLibraryScreenState extends State<LiveReplayLibraryScreen> {
           ],
         ),
         actions: [
-          IconButton(
-            tooltip: 'Aktualisieren',
-            icon: const Icon(Icons.refresh_rounded, color: Colors.white70),
+          CompactIconButton(
+            tooltip: 'Liste neu laden',
+            world: _theme.key,
+            icon: Icons.refresh_rounded,
+            iconColor: Colors.white70,
             onPressed: _loading ? null : _loadRecordings,
           ),
+          const SizedBox(width: 6),
         ],
       ),
       body: Stack(
@@ -566,13 +588,13 @@ class _LiveReplayLibraryScreenState extends State<LiveReplayLibraryScreen> {
                 ),
                 suffixIcon: _searchCtrl.text.isEmpty
                     ? null
-                    : IconButton(
-                        tooltip: 'Schließen',
-                        icon: Icon(
-                          Icons.close_rounded,
-                          color: Colors.white.withValues(alpha: 0.55),
-                          size: 18,
-                        ),
+                    : CompactIconButton(
+                        tooltip: 'Suche leeren',
+                        world: _theme.key,
+                        icon: Icons.close_rounded,
+                        outlined: false,
+                        background: Colors.transparent,
+                        iconColor: Colors.white70,
                         onPressed: () => _searchCtrl.clear(),
                       ),
                 border: InputBorder.none,
@@ -889,6 +911,7 @@ class _ReplayCard extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         _RoundIconButton(
+          world: theme.key,
           icon: Icons.play_arrow_rounded,
           color: Colors.white,
           background: theme.primary.withValues(alpha: 0.9),
@@ -897,8 +920,8 @@ class _ReplayCard extends StatelessWidget {
           tooltip:
               recording.hasRecording ? 'Abspielen' : 'Kein Video verfügbar',
         ),
-        const SizedBox(height: 8),
         _RoundIconButton(
+          world: theme.key,
           icon: Icons.description_outlined,
           color: recording.hasTranscript
               ? Colors.white
@@ -949,17 +972,17 @@ class _Thumbnail extends StatelessWidget {
             // PERF-FIX (#3): CachedNetworkImage statt Image.network --
             // Thumbnails in der Replay-Liste werden nicht mehr bei jedem
             // Scroll neu geladen.
-            if (url != null)
-              WbCachedImage(
-                url,
-                fit: BoxFit.cover,
-                errorWidget: _AvatarFallback(initials: initials, theme: theme),
-              )
-            else if (recording.hostAvatarUrl != null)
-              WbCachedImage(
-                recording.hostAvatarUrl!,
-                fit: BoxFit.cover,
-                errorWidget: _AvatarFallback(initials: initials, theme: theme),
+            // Lazy: the picture is fetched after the first frame; until
+            // then the initials keep the tile stable.
+            if (url != null || recording.hostAvatarUrl != null)
+              LiveDeferred(
+                placeholder: _AvatarFallback(initials: initials, theme: theme),
+                child: WbCachedImage(
+                  url ?? recording.hostAvatarUrl!,
+                  fit: BoxFit.cover,
+                  errorWidget:
+                      _AvatarFallback(initials: initials, theme: theme),
+                ),
               )
             else
               _AvatarFallback(initials: initials, theme: theme),
@@ -1057,6 +1080,7 @@ class _MetaPill extends StatelessWidget {
   }
 }
 
+/// Tile action: a [CompactIconButton] (36 px visible, 44 px touch target).
 class _RoundIconButton extends StatelessWidget {
   final IconData icon;
   final Color color;
@@ -1064,6 +1088,7 @@ class _RoundIconButton extends StatelessWidget {
   final bool enabled;
   final VoidCallback onTap;
   final String tooltip;
+  final String world;
 
   const _RoundIconButton({
     required this.icon,
@@ -1072,32 +1097,18 @@ class _RoundIconButton extends StatelessWidget {
     required this.enabled,
     required this.onTap,
     required this.tooltip,
+    required this.world,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip,
-      child: GestureDetector(
-        onTap: enabled ? onTap : null,
-        behavior: HitTestBehavior.opaque,
-        child: Opacity(
-          opacity: enabled ? 1.0 : 0.45,
-          child: Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: background,
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: Colors.white.withValues(alpha: 0.12),
-                width: 1,
-              ),
-            ),
-            child: Icon(icon, color: color, size: 20),
-          ),
-        ),
-      ),
+    return CompactIconButton(
+      icon: icon,
+      tooltip: tooltip,
+      world: world,
+      iconColor: color,
+      background: background,
+      onPressed: enabled ? onTap : null,
     );
   }
 }
