@@ -6,6 +6,7 @@ import '../../config/wb_design.dart';
 import '../../services/live_room.dart' show liveRoomLabel, worldNames;
 import '../../services/live_transcript.dart';
 import '../../services/world_today.dart' show dayAndTime;
+import '../../widgets/live/compact_icon_button.dart';
 
 class LiveTranscriptScreen extends StatefulWidget {
   const LiveTranscriptScreen({super.key, required this.transcript});
@@ -70,11 +71,14 @@ class _LiveTranscriptScreenState extends State<LiveTranscriptScreen> {
         title: PlainText(t.title, maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           if (t.mine)
-            IconButton(
+            CompactIconButton(
               tooltip: 'Untertitel löschen',
-              icon: const Icon(Icons.delete_outline_rounded),
+              world: t.world,
+              color: accent,
+              icon: Icons.delete_outline_rounded,
               onPressed: _busy ? null : _remove,
             ),
+          const SizedBox(width: 8),
         ],
       ),
       body: ListView(

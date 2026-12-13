@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cleanAnswers, cleanImagePaths, handleWerkstatt, isSafeStoragePath } from './src/routes/admin/werkstatt.js';
 import { handleAdminTools } from './src/routes/admin/tools.js';
-import { entscheide, liveUrteil } from './src/cron/werkstatt-wache.js';
+import { entscheide, ersetzte, liveUrteil } from './src/cron/werkstatt-wache.js';
 
 test('only Werkstatt storage paths are served', () => {
   assert.equal(isSafeStoragePath('uploads/0f8fad5b-d9cb-469f-a165-70867728950e.jpg'), true);
@@ -202,4 +202,15 @@ test('an accepted tool becomes a real order, or stays open with a reason', async
   assert.match(schlecht.json.error, /GitHub/);
   assert.deepEqual(schlecht.patches, []);
   assert.equal((await annehmen(201, 'accepted')).status, 409);
+});
+
+test('an update replaced by a newer one counts as that newer one', () => {
+  const now = Date.parse('2026-12-13T19:30:00Z');
+  const lauf = (id, min, status, conclusion) => ({ id, event: 'push', workflow_id: 5, status, conclusion, created_at: `2026-12-13T18:${min}:00Z` });
+  const alt = lauf(1, 10, 'completed', 'cancelled');
+  const urteil = (spaeter) => liveUrteil(ersetzte([alt], spaeter), '2026-12-13T18:10:00Z', now);
+  assert.equal(urteil([lauf(2, 20, 'in_progress', null), alt]), null);
+  assert.equal(urteil([lauf(3, 30, 'completed', 'success'), lauf(2, 20, 'completed', 'cancelled')]), 'ok');
+  assert.equal(urteil([lauf(2, 20, 'completed', 'failure')]), 'fehler');
+  assert.equal(urteil([]), 'fehler');
 });

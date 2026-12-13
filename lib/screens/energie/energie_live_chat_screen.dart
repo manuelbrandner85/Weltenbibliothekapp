@@ -89,6 +89,7 @@ import '../../widgets/live/live_picture.dart';
 import '../../widgets/live/pins_polls_header.dart';
 import '../../widgets/chat/chat_tools.dart';
 import '../../widgets/live/message_bar_v2.dart';
+import '../../widgets/live/compact_icon_button.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
@@ -647,7 +648,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                           color: _avatar == avatar
                               ? Colors.white
                               : Colors.white.withValues(alpha: 0.3),
-                          width: 2,
+                          width: 1,
                         ),
                       ),
                       child: Center(
@@ -750,19 +751,22 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
           // LiveChatHero (single entry point). Doppelter AppBar-Kamera-Button
           // entfernt, um den Live-Einstieg eindeutig zu machen.
           if (_username.isNotEmpty)
-            IconButton(
-              icon: const Icon(Icons.alternate_email, color: Colors.white),
-              tooltip: 'Erwähnungen',
+            CompactIconButton(
+              icon: Icons.alternate_email_rounded,
+              world: 'energie',
+              iconColor: Colors.white,
+              tooltip: 'Erwähnungen von dir ansehen',
               onPressed: _showMentionsInbox,
             ),
-          IconButton(
-            icon: Icon(
-              _showSearch ? Icons.close : Icons.search,
-              color: _showSearch ? const Color(0xFFA951FB) : Colors.white,
-            ),
+          CompactIconButton(
+            icon: _showSearch ? Icons.close_rounded : Icons.search_rounded,
+            world: 'energie',
+            iconColor: _showSearch ? null : Colors.white,
+            tooltip:
+                _showSearch ? 'Suche schließen' : 'Nachrichten durchsuchen',
             onPressed: _toggleSearch,
-            tooltip: 'Suchen',
           ),
+          const SizedBox(width: 6),
         ],
       ),
       body: SafeArea(
@@ -813,9 +817,12 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                         )
                       else
                         // 📌 Legacy Sticky-Banner für angepinnte Nachrichten (E2)
-                        PinnedBannerV2(
-                          roomId: _fullRoomId,
-                          accent: const Color(0xFFA951FB),
+                        // Lazy: built after the first frame (loads pins on its own).
+                        LiveDeferred(
+                          child: PinnedBannerV2(
+                            roomId: _fullRoomId,
+                            accent: const Color(0xFFA951FB),
+                          ),
                         ),
                       // 🔍 SEARCH MODE
                       if (_showSearch)
@@ -832,17 +839,19 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                           // ✨ STORIES BAR — Online-User als glühende Avatar-Kreise
                           _buildStoriesBar(),
                           // 📌 PINNED MESSAGE BANNER (shrinkt selbst auf 0 wenn leer)
-                          PinnedMessageBanner(
-                            room: _room,
-                            onRefresh: () {
-                              _loadMessages(silent: true);
-                            },
-                            onTap: () {
-                              // ✅ Scroll to bottom when pinned message tapped
-                              _scrollToBottom();
-                            },
-                            worldColor:
-                                const Color(0xFFA951FB), // ENERGIE Purple
+                          LiveDeferred(
+                            child: PinnedMessageBanner(
+                              room: _room,
+                              onRefresh: () {
+                                _loadMessages(silent: true);
+                              },
+                              onTap: () {
+                                // ✅ Scroll to bottom when pinned message tapped
+                                _scrollToBottom();
+                              },
+                              worldColor:
+                                  const Color(0xFFA951FB), // ENERGIE Purple
+                            ),
                           ),
 
                           // ✅ REMOVED: VoiceChatBanner (redundant - use VoiceParticipantHeaderBar instead)
@@ -1091,21 +1100,23 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                   child: SizedBox(
                                     width: MediaQuery.of(context).size.width *
                                         0.8, // 📱 Mobile: 80% screen width
-                                    child: PollWidget(
-                                      poll: poll,
-                                      currentUserId: _userId,
-                                      currentUsername: _username,
-                                      worldColor: const Color(
-                                          0xFFA951FB), // ENERGIE Purple
-                                      onVote: (pollId, optionIndex) async {
-                                        await _api.voteOnPoll(
-                                          pollId: pollId,
-                                          userId: _userId,
-                                          username: _username,
-                                          optionIndex: optionIndex,
-                                        );
-                                        _loadPolls();
-                                      },
+                                    child: LiveDeferred(
+                                      child: PollWidget(
+                                        poll: poll,
+                                        currentUserId: _userId,
+                                        currentUsername: _username,
+                                        worldColor: const Color(
+                                            0xFFA951FB), // ENERGIE Purple
+                                        onVote: (pollId, optionIndex) async {
+                                          await _api.voteOnPoll(
+                                            pollId: pollId,
+                                            userId: _userId,
+                                            username: _username,
+                                            optionIndex: optionIndex,
+                                          );
+                                          _loadPolls();
+                                        },
+                                      ),
                                     ),
                                   ),
                                 );
@@ -1225,24 +1236,22 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
                                     // ➕ ATTACH-BUTTON (Bild / Mood / Avatar hinter "+"-Menü)
-                                    IconButton(
-                                      icon: const Icon(Icons.add_circle_outline,
-                                          color: Color(0xFFA951FB), size: 28),
+                                    CompactIconButton(
+                                      icon: Icons.add_rounded,
+                                      world: 'energie',
+                                      color: const Color(0xFFA951FB),
+                                      tooltip: 'Bild, Stimmung oder Avatar',
                                       onPressed: _showAttachmentSheet,
-                                      tooltip: 'Anhänge & Profil',
-                                      padding: EdgeInsets.zero,
-                                      constraints: const BoxConstraints(
-                                          minWidth: 40, minHeight: 40),
                                     ),
-
-                                    IconButton(
-                                      icon: const Icon(Icons.build,
-                                          color: Color(0xFFA951FB), size: 22),
+                                    CompactIconButton(
+                                      icon: Icons.build_rounded,
+                                      world: 'energie',
+                                      color: const Color(0xFFA951FB),
+                                      outlined: false,
+                                      background: Colors.transparent,
+                                      tooltip:
+                                          'Werkzeuge: Würfel, Umfrage und mehr',
                                       onPressed: _useTool,
-                                      tooltip: 'Werkzeuge',
-                                      padding: EdgeInsets.zero,
-                                      constraints: const BoxConstraints(
-                                          minWidth: 40, minHeight: 40),
                                     ),
 
                                     // ✨ EMOJI-PICKER (inline)
@@ -1299,62 +1308,38 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                             TextInputAction.newline,
                                       ),
                                     ),
-                                    const SizedBox(width: 8),
+                                    const SizedBox(width: 4),
 
                                     // ➤ SEND / MIC BUTTON (swap bei Text-Eingabe)
-                                    Container(
-                                      decoration: WBBoxDecoration(
-                                        world: WBWorld.energie,
-                                        gradient: LinearGradient(
-                                          colors: _hasText
-                                              ? [
-                                                  const Color(0xFFA951FB),
-                                                  const Color(0xFF6A5ACD)
-                                                ]
-                                              : [
-                                                  const Color(0xFF6B4FA8),
-                                                  const Color(0xFF4A3580)
-                                                ],
-                                        ),
-                                        borderRadius: BorderRadius.circular(20),
-                                      ),
-                                      child: Material(
-                                        color: Colors.transparent,
-                                        child: InkWell(
-                                          onTap: _isSending
-                                              ? null
-                                              : (_hasText
-                                                  ? _sendMessage
-                                                  : _openVoiceRecorder),
-                                          onLongPress: _hasText
-                                              ? _showScheduleMessageDialog
-                                              : null,
-                                          borderRadius:
-                                              BorderRadius.circular(20),
-                                          child: Container(
-                                            width: 40,
-                                            height: 40,
-                                            alignment: Alignment.center,
-                                            child: _isSending
-                                                ? const SizedBox(
-                                                    width: 20,
-                                                    height: 20,
-                                                    child:
-                                                        CircularProgressIndicator(
-                                                      color: Colors.white,
-                                                      strokeWidth: 2,
-                                                    ),
-                                                  )
-                                                : Icon(
-                                                    _hasText
-                                                        ? Icons.send
-                                                        : Icons.mic_none,
-                                                    color: Colors.white,
-                                                    size: 20,
-                                                  ),
-                                          ),
-                                        ),
-                                      ),
+                                    CompactIconButton(
+                                      icon: _hasText
+                                          ? Icons.send_rounded
+                                          : Icons.mic_none_rounded,
+                                      world: 'energie',
+                                      color: const Color(0xFFA951FB),
+                                      filled: true,
+                                      outlined: false,
+                                      tooltip: _hasText
+                                          ? 'Senden (lange drücken: später senden)'
+                                          : 'Sprachnachricht aufnehmen',
+                                      onPressed: _isSending
+                                          ? null
+                                          : (_hasText
+                                              ? _sendMessage
+                                              : _openVoiceRecorder),
+                                      onLongPress: _hasText
+                                          ? _showScheduleMessageDialog
+                                          : null,
+                                      child: _isSending
+                                          ? const SizedBox(
+                                              width: 18,
+                                              height: 18,
+                                              child: CircularProgressIndicator(
+                                                color: Colors.white,
+                                                strokeWidth: 2,
+                                              ),
+                                            )
+                                          : null,
                                     ),
                                   ],
                                 ), // Row Ende

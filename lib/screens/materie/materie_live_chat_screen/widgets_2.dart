@@ -130,22 +130,21 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 // ➕ ATTACH-BUTTON (öffnet BottomSheet mit Bild/Mood/Avatar)
-                IconButton(
-                  icon: Icon(Icons.add_circle_outline, color: _blue, size: 28),
+                CompactIconButton(
+                  icon: Icons.add_rounded,
+                  world: _w,
+                  color: _blue,
+                  tooltip: 'Bild, Stimmung oder Avatar',
                   onPressed: _showAttachmentSheet,
-                  tooltip: 'Anhänge & Profil',
-                  padding: EdgeInsets.zero,
-                  constraints:
-                      const BoxConstraints(minWidth: 40, minHeight: 40),
                 ),
-
-                IconButton(
-                  icon: Icon(Icons.build, color: _blue, size: 22),
+                CompactIconButton(
+                  icon: Icons.build_rounded,
+                  world: _w,
+                  color: _blue,
+                  outlined: false,
+                  background: Colors.transparent,
+                  tooltip: 'Werkzeuge: Würfel, Umfrage und mehr',
                   onPressed: _useTool,
-                  tooltip: 'Werkzeuge',
-                  padding: EdgeInsets.zero,
-                  constraints:
-                      const BoxConstraints(minWidth: 40, minHeight: 40),
                 ),
 
                 // ✨ EMOJI-PICKER (inline)
@@ -192,40 +191,20 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: 4),
 
                 // ➤ SEND / MIC BUTTON (swap bei Text-Eingabe)
-                Container(
-                  decoration: WBBoxDecoration(
-                    world: widget.world,
-                    gradient: LinearGradient(
-                      colors: _hasText
-                          ? [Colors.red, _red]
-                          : [
-                              Color.lerp(_blue, Colors.black, 0.2)!,
-                              Color.lerp(_blue, Colors.black, 0.4)!
-                            ],
-                    ),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      onTap: _hasText ? _sendMessage : _openVoiceRecorder,
-                      onLongPress: _hasText ? _showScheduleMessageDialog : null,
-                      borderRadius: BorderRadius.circular(20),
-                      child: Container(
-                        width: 40,
-                        height: 40,
-                        alignment: Alignment.center,
-                        child: Icon(
-                          _hasText ? Icons.send : Icons.mic_none,
-                          color: Colors.white,
-                          size: 20,
-                        ),
-                      ),
-                    ),
-                  ),
+                CompactIconButton(
+                  icon: _hasText ? Icons.send_rounded : Icons.mic_none_rounded,
+                  world: _w,
+                  color: _hasText ? _red : _blue,
+                  filled: true,
+                  outlined: false,
+                  tooltip: _hasText
+                      ? 'Senden (lange drücken: später senden)'
+                      : 'Sprachnachricht aufnehmen',
+                  onPressed: _hasText ? _sendMessage : _openVoiceRecorder,
+                  onLongPress: _hasText ? _showScheduleMessageDialog : null,
                 ),
               ],
             ),
@@ -306,11 +285,17 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            // Compact coin: 36 px visible, the padded InkWell keeps the
+            // touch area well above 44 px.
             Container(
-              width: 56,
-              height: 56,
+              width: LiveControlSizes.visual,
+              height: LiveControlSizes.visual,
               decoration: WBCoinDecoration(color),
-              child: Icon(icon, color: WBCoinDecoration.ink, size: 28),
+              child: Icon(
+                icon,
+                color: WBCoinDecoration.ink,
+                size: LiveControlSizes.icon,
+              ),
             ),
             const SizedBox(height: 8),
             Text(
@@ -577,9 +562,13 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
               ],
             ),
           ),
-          IconButton(
+          CompactIconButton(
             tooltip: 'Antwort abbrechen',
-            icon: const Icon(Icons.close, color: Colors.grey),
+            world: _w,
+            icon: Icons.close_rounded,
+            iconColor: Colors.white70,
+            outlined: false,
+            background: Colors.transparent,
             onPressed: () {
               if (mounted) {
                 setState(() {

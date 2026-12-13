@@ -22,12 +22,26 @@ export function entscheide(row, lauf, now = Date.now()) {
   return frisch && (row.attempts || 0) < 2 ? 'neu' : 'fehler';
 }
 
+/**
+ * A newer push cancels the running app update and delivers both changes. So a
+ * cancelled run counts as its newest successor; [spaetere] are later runs on main.
+ */
+export function ersetzte(runs, spaetere) {
+  return (Array.isArray(runs) ? runs : []).map((r) => {
+    if (r?.conclusion !== 'cancelled') return r;
+    const neuer = (Array.isArray(spaetere) ? spaetere : [])
+      .filter((s) => s.workflow_id === r.workflow_id && Date.parse(s.created_at) > Date.parse(r.created_at))
+      .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+    return neuer.find((s) => s.conclusion !== 'cancelled') || r;
+  });
+}
+
 /** 'ok', 'fehler' or null (still running) for the runs of one live commit. */
 export function liveUrteil(runs, mergedAt, now = Date.now()) {
   const alter = now - (Date.parse(mergedAt) || now);
   const eigene = (Array.isArray(runs) ? runs : []).filter((r) => r && r.event === 'push');
   if (!eigene.length) return alter > 90 * MIN ? 'fehler' : null;
-  if (eigene.some((r) => ['failure', 'timed_out', 'startup_failure'].includes(r.conclusion))) return 'fehler';
+  if (eigene.some((r) => ['failure', 'timed_out', 'startup_failure', 'cancelled'].includes(r.conclusion))) return 'fehler';
   if (eigene.some((r) => r.status !== 'completed')) return alter > 180 * MIN ? 'fehler' : null;
   return alter > 3 * MIN ? 'ok' : null;
 }
@@ -81,7 +95,13 @@ export async function runWerkstattWache(env, pushAuth) {
     if (!row.merge_sha) { await patchRow(svc, row.id, { live_check: null }); continue; }
     const r = await ghApi(pat, 'GET', `/repos/${repo}/actions/runs?head_sha=${row.merge_sha}&per_page=50`);
     if (!r.ok) continue;
-    const urteil = liveUrteil(r.data?.workflow_runs, row.merged_at);
+    let laeufe = r.data?.workflow_runs || [];
+    if (laeufe.some((l) => l.conclusion === 'cancelled')) {
+      const s = await ghApi(pat, 'GET', `/repos/${repo}/actions/runs?branch=main&event=push&per_page=100`);
+      if (!s.ok) continue;
+      laeufe = ersetzte(laeufe, s.data?.workflow_runs);
+    }
+    const urteil = liveUrteil(laeufe, row.merged_at);
     if (!urteil) continue;
     zahl.live++;
     const gut = urteil === 'ok';

@@ -21,6 +21,7 @@ import 'dart:ui';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import '../../utils/wb_network_image.dart';
+import 'compact_icon_button.dart';
 
 /// Vorschlag fuer den Mention-Picker (`@user`).
 class MentionSuggestion {
@@ -232,6 +233,7 @@ class _MessageBarV2State extends State<MessageBarV2>
         children: [
           if (smartReplies.isNotEmpty && !widget.isRecordingVoice)
             _SmartReplyRow(
+              world: widget.world,
               suggestions: smartReplies,
               tokens: tokens,
               onTap: widget.onSmartReplyTap,
@@ -259,9 +261,11 @@ class _MessageBarV2State extends State<MessageBarV2>
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           _CircleIconButton(
+            world: widget.world,
             tooltip: 'Anhang & Aktionen',
             color: tokens.primary,
-            child: const Icon(Icons.add_rounded, color: Colors.white, size: 24),
+            child: const Icon(Icons.add_rounded,
+                color: Colors.white, size: LiveControlSizes.icon),
             onTap: () => _openPlusSheet(context, tokens),
           ),
           const SizedBox(width: 8),
@@ -289,7 +293,8 @@ class _MessageBarV2State extends State<MessageBarV2>
             ),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-          alignment: Alignment.centerLeft,
+          // No alignment here: an Align would stretch the field to its
+          // 140 px max height even when it holds one line.
           child: TextField(
             controller: widget.controller,
             focusNode: widget.focusNode,
@@ -317,11 +322,12 @@ class _MessageBarV2State extends State<MessageBarV2>
   Widget _buildTrailingAction(_WorldTokens tokens) {
     if (_hasText) {
       return _CircleIconButton(
+        world: widget.world,
         tooltip: 'Senden',
         color: tokens.primary,
         filled: true,
         child: const Icon(Icons.arrow_upward_rounded,
-            color: Colors.white, size: 22),
+            color: Colors.white, size: LiveControlSizes.icon),
         onTap: () {
           HapticFeedback.selectionClick();
           widget.onSendText();
@@ -331,6 +337,7 @@ class _MessageBarV2State extends State<MessageBarV2>
     // Leeres Textfeld → Mic-Icon (tap = onAttachVoice)
     final hasVoice = widget.onAttachVoice != null;
     return _CircleIconButton(
+      world: widget.world,
       tooltip: hasVoice ? 'Sprachnachricht' : 'Senden deaktiviert',
       color: tokens.primary,
       filled: hasVoice,
@@ -343,7 +350,7 @@ class _MessageBarV2State extends State<MessageBarV2>
       child: Icon(
         Icons.mic_rounded,
         color: hasVoice ? Colors.white : Colors.white38,
-        size: 22,
+        size: LiveControlSizes.icon,
       ),
     );
   }
@@ -372,11 +379,12 @@ class _MessageBarV2State extends State<MessageBarV2>
             child: Row(
               children: [
                 _CircleIconButton(
-                  tooltip: 'Abbrechen',
+                  world: widget.world,
+                  tooltip: 'Aufnahme abbrechen',
                   color: Colors.redAccent,
                   onTap: widget.onCancelVoiceRecording,
                   child: const Icon(Icons.close_rounded,
-                      color: Colors.white, size: 22),
+                      color: Colors.white, size: LiveControlSizes.icon),
                 ),
                 const SizedBox(width: 10),
                 const _PulsingRecordDot(),
@@ -649,10 +657,12 @@ class _PlusTile extends StatelessWidget {
 class _SmartReplyRow extends StatelessWidget {
   final List<String> suggestions;
   final _WorldTokens tokens;
+  final String world;
   final ValueChanged<String>? onTap;
   final VoidCallback? onDismiss;
 
   const _SmartReplyRow({
+    required this.world,
     required this.suggestions,
     required this.tokens,
     this.onTap,
@@ -690,12 +700,14 @@ class _SmartReplyRow extends StatelessWidget {
             ),
           ),
           if (onDismiss != null)
-            IconButton(
+            CompactIconButton(
               tooltip: 'Vorschläge ausblenden',
-              iconSize: 18,
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints.tightFor(width: 32, height: 32),
-              icon: const Icon(Icons.close_rounded, color: Colors.white54),
+              world: world,
+              color: tokens.primary,
+              outlined: false,
+              background: Colors.transparent,
+              iconColor: Colors.white70,
+              icon: Icons.close_rounded,
               onPressed: onDismiss,
             ),
         ],
@@ -896,46 +908,36 @@ class _MentionAvatar extends StatelessWidget {
 // Helpers: CircleIconButton, Pulsing Dot, Wave Painter
 // ---------------------------------------------------------------------------
 
+/// Thin adapter: every round control of the bar is a [CompactIconButton]
+/// (36 px visible, 1 px rim, 44 px touch target, world-tinted hint).
 class _CircleIconButton extends StatelessWidget {
   final Widget child;
   final Color color;
+  final String world;
   final bool filled;
   final VoidCallback? onTap;
-  final String? tooltip;
+  final String tooltip;
 
   const _CircleIconButton({
     required this.child,
     required this.color,
+    required this.world,
+    required this.tooltip,
     this.filled = false,
     this.onTap,
-    this.tooltip,
   });
 
   @override
   Widget build(BuildContext context) {
-    final btn = Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        customBorder: const CircleBorder(),
-        child: Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            color: filled ? color : color.withOpacity(0.18),
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: filled ? color.withOpacity(0.0) : color.withOpacity(0.4),
-              width: 1,
-            ),
-          ),
-          alignment: Alignment.center,
-          child: child,
-        ),
-      ),
+    return CompactIconButton(
+      tooltip: tooltip,
+      world: world,
+      color: color,
+      filled: filled,
+      outlined: !filled,
+      onPressed: onTap,
+      child: child,
     );
-    if (tooltip == null) return btn;
-    return Tooltip(message: tooltip!, child: btn);
   }
 }
 
