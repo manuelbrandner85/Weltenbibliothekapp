@@ -110,17 +110,23 @@ class GodModeSuggestResult {
   /// KI-Quelle: groq | openrouter | gemini | workers-ai | fallback.
   final String source;
 
+  /// Warum keine Vorschlaege kamen, in einem Satz.
+  final String? fehler;
+
   const GodModeSuggestResult(
     this.suggestions,
     this.learnedTopics, {
     this.source = '',
+    this.fehler,
   });
 
   /// true, wenn echte KI geantwortet hat (kein Standard-Fallback).
   bool get isAi => source.isNotEmpty && source != 'fallback';
 
-  static const GodModeSuggestResult empty =
-      GodModeSuggestResult(<GodModeSuggestion>[], <String>[]);
+  const GodModeSuggestResult.ohne(String this.fehler)
+      : suggestions = const [],
+        learnedTopics = const [],
+        source = '';
 }
 
 /// Selbstgelernter / manueller Themen-Bereich.
@@ -678,7 +684,7 @@ class GodModeService {
           if (world != null && world.isNotEmpty) 'world': world,
           if (vote) 'vote': true,
         },
-        timeout: const Duration(seconds: 50),
+        timeout: const Duration(seconds: 90),
       );
       final list = data['suggestions'];
       final topics = data['learnedTopics'];
@@ -697,10 +703,11 @@ class GodModeService {
       if (kDebugMode) {
         debugPrint('godmode.suggest: ${e.statusCode} ${e.bodySnippet}');
       }
-      return GodModeSuggestResult.empty;
+      return GodModeSuggestResult.ohne(e.grund);
     } catch (e) {
       if (kDebugMode) debugPrint('godmode.suggest: $e');
-      return GodModeSuggestResult.empty;
+      return const GodModeSuggestResult.ohne(
+          'Die Antwort des Servers war nicht lesbar. Bitte nochmal versuchen.');
     }
   }
 

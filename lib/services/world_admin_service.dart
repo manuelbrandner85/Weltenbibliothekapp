@@ -1971,16 +1971,19 @@ extension WorldAdminServiceV162 on WorldAdminService {
     }
   }
 
-  static Future<int> scanTools(String world) async {
+  /// Anzahl neuer Vorschlaege oder der Grund, warum keine kamen.
+  static Future<Object> scanTools(String world) async {
     try {
       final data = await AdminApiClient.instance.postJson(
           '/api/admin/tools/scan',
           body: {'world': world},
-          timeout: const Duration(seconds: 60));
+          timeout: const Duration(seconds: 120));
       return (data['created'] as num?)?.toInt() ?? 0;
+    } on AdminApiException catch (e) {
+      return e.grund;
     } catch (e) {
       if (kDebugMode) debugPrint('scanTools: $e');
-      return 0;
+      return 'Die Antwort des Servers war nicht lesbar. Bitte nochmal versuchen.';
     }
   }
 

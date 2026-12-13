@@ -2142,7 +2142,11 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
     final n = await WorldAdminServiceV162.scanTools(widget.world);
     if (!mounted) return;
     setState(() => _scanningTools = false);
-    _snack(n > 0 ? '$n neue Tool-Vorschläge' : 'Keine neuen Vorschläge');
+    _snack(n is String
+        ? n
+        : n == 0
+            ? 'Gerade gibt es keine neuen Vorschläge.'
+            : '$n neue Tool-Vorschläge');
     await _loadToolSuggestions();
   }
 

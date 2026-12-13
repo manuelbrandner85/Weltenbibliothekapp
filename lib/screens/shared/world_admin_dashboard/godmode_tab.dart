@@ -407,7 +407,7 @@ class _GodModeTabState extends State<_GodModeTab>
       _suggesting = false;
     });
     if (res.suggestions.isEmpty) {
-      _snack('Keine Vorschläge -- später erneut versuchen',
+      _snack(res.fehler ?? 'Gerade gibt es keine neuen Vorschläge.',
           color: Colors.orange);
     }
     if (res.learnedTopics.isNotEmpty) _loadTopics();
@@ -431,6 +431,10 @@ class _GodModeTabState extends State<_GodModeTab>
       if (res.learnedTopics.isNotEmpty) _learnedFromLast = res.learnedTopics;
       _loadingMore = false;
     });
+    if (res.suggestions.isEmpty) {
+      _snack(res.fehler ?? 'Gerade gibt es keine neuen Vorschläge.',
+          color: Colors.orange);
+    }
   }
 
   // ───────────────────────────────────────────────────── chat
