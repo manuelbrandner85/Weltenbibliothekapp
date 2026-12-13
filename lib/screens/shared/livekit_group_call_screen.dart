@@ -40,7 +40,10 @@ import '../../widgets/cowatch_panel.dart';
 import '../../widgets/incall_chat_panel.dart';
 import '../../widgets/live_caption_overlay.dart';
 import '../../widgets/live/live_picture.dart';
+import '../../widgets/live/live_stream_header.dart' show liveWorldIcon;
 import '../../widgets/live/live_tools_panels.dart';
+import '../../widgets/live/live_world_panels.dart';
+import '../ursprung/quantenphysik_screen.dart';
 import '../../widgets/livekit_invite_sheet.dart';
 import '../../widgets/livekit_mini_bar.dart';
 import '../../widgets/livekit_reactions_overlay.dart';
@@ -125,7 +128,8 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
   StreamSubscription<CoWatchEvent>? _coWatchSub;
   // 💬 In-Call-Chat
   bool _chatVisible = false;
-  // Open shared tool panel: 'people', 'board', 'check', 'read' or null.
+  // Open shared tool panel: 'people', 'board', 'poll', 'fakten', 'check',
+  // 'breath', 'read', 'captions' or null. Built only while open.
   String? _toolPanel;
   // 📺 B10.3: PiP
   bool _pipActive = false;
@@ -159,8 +163,10 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
       vsync: this,
       duration: const Duration(seconds: 6),
     )..repeat(reverse: true);
-    _bgAnimation =
-        CurvedAnimation(parent: _bgController, curve: Curves.easeInOut);
+    _bgAnimation = CurvedAnimation(
+      parent: _bgController,
+      curve: Curves.easeInOut,
+    );
 
     // Mini-Bar wird ausgeblendet solange dieser Screen sichtbar ist
     LiveKitScreenVisibility.instance.setVisible(true);
@@ -274,8 +280,10 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: Text('Abbrechen',
-                  style: TextStyle(color: WbDesign.textTertiary)),
+              child: Text(
+                'Abbrechen',
+                style: TextStyle(color: WbDesign.textTertiary),
+              ),
             ),
             FilledButton.icon(
               onPressed: () => Navigator.pop(ctx, true),
@@ -359,9 +367,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
             fit: StackFit.expand,
             children: [
               // Fixed picture of the world behind the room.
-              RepaintBoundary(
-                child: _RoomBackground(world: widget.world),
-              ),
+              RepaintBoundary(child: _RoomBackground(world: widget.world)),
               child!,
               // 💖 Bundle 4: Floating-Reactions-Overlay liegt ÜBER allem
               // (Body + ControlBar) damit Emojis durchgängig nach oben
@@ -375,7 +381,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
                 Positioned(
                   left: 12,
                   right: 12,
-                  bottom: 100,
+                  bottom: 156,
                   height: MediaQuery.of(context).size.height * 0.55,
                   child: CoWatchPanel(
                     videoId: _coWatchVideoId!,
@@ -392,7 +398,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
                 Positioned(
                   left: 12,
                   right: 12,
-                  bottom: 100,
+                  bottom: 156,
                   height: MediaQuery.of(context).size.height * 0.52,
                   child: InCallChatPanel(
                     world: widget.world,
@@ -406,7 +412,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
                 Positioned(
                   left: 12,
                   right: 12,
-                  bottom: 100,
+                  bottom: 156,
                   height: MediaQuery.of(context).size.height * 0.62,
                   child: _buildToolPanel(svc),
                 ),
@@ -450,6 +456,11 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
                   },
                   onPeople: () => _openTool('people'),
                   onTool: _openTool,
+                  onQuanten: () => Navigator.of(context).push<void>(
+                    MaterialPageRoute(
+                      builder: (_) => const QuantenphysikScreen(),
+                    ),
+                  ),
                   onSelectHeilHz: (hz) async {
                     setState(() => _heilHz = hz);
                     await SoundscapeService.instance.toggleHeilfrequenz(hz: hz);
@@ -457,8 +468,10 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
                   },
                   service: svc,
                   onCoWatch: () async {
-                    final url =
-                        await showCoWatchInputDialog(context, widget.world);
+                    final url = await showCoWatchInputDialog(
+                      context,
+                      widget.world,
+                    );
                     if (url == null || !mounted) return;
                     await CoWatchService.instance.loadVideo(url);
                     final vid = CoWatchService.instance.currentVideoId;
@@ -467,7 +480,8 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text(
-                                'Video konnte nicht erkannt werden. Bitte gültigen YouTube-Link verwenden.'),
+                              'Video konnte nicht erkannt werden. Bitte gültigen YouTube-Link verwenden.',
+                            ),
                             behavior: SnackBarBehavior.floating,
                           ),
                         );
@@ -508,6 +522,8 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
                     });
                   },
                   chatVisible: _chatVisible,
+                  pollsVisible: _toolPanel == 'poll',
+                  onPolls: () => _openTool('poll'),
                   onLeave: () async {
                     if (await _confirmLeave()) await _leaveAndPop();
                   },
@@ -534,6 +550,59 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
     final tools = LiveToolsService.instance;
     void close() => setState(() => _toolPanel = null);
     return switch (_toolPanel) {
+      'poll' => LivePanelFrame(
+          world: widget.world,
+          icon: Icons.how_to_vote_outlined,
+          title: 'Umfragen',
+          onClose: close,
+          child: LiveBoardPanel(
+            tools: tools,
+            world: widget.world,
+            sources: false,
+          ),
+        ),
+      'fakten' => LivePanelFrame(
+          world: widget.world,
+          icon: Icons.fact_check_rounded,
+          title: 'Faktencheck',
+          onClose: close,
+          child: const LiveFactPanel(),
+        ),
+      'breath' => LivePanelFrame(
+          world: widget.world,
+          icon: Icons.self_improvement_rounded,
+          title: 'Gemeinsam atmen',
+          onClose: close,
+          child: LiveBreathPanel(
+            world: widget.world,
+            heilOn: _heilEnabled,
+            heilHz: _heilHz,
+            onSelectHz: (hz) async {
+              final sound = SoundscapeService.instance;
+              // Choosing the running tone again keeps it on.
+              if (sound.heilEnabled && sound.heilHz == hz) return;
+              setState(() => _heilHz = hz);
+              final on = await sound.toggleHeilfrequenz(hz: hz);
+              if (mounted) setState(() => _heilEnabled = on);
+            },
+            onStopHz: () async {
+              await SoundscapeService.instance.stopHeilfrequenz();
+              if (mounted) setState(() => _heilEnabled = false);
+            },
+          ),
+        ),
+      'captions' => LivePanelFrame(
+          world: widget.world,
+          icon: Icons.closed_caption_rounded,
+          title: 'Untertitel',
+          onClose: close,
+          child: LiveTranscriptPanel(
+            world: widget.world,
+            transcript: LiveCaptionService.instance.transcript,
+            localIdentity: LiveCaptionService.instance.localIdentity,
+            canLead: tools.canLead,
+          ),
+        ),
       'board' => LivePanelFrame(
           world: widget.world,
           icon: Icons.how_to_vote_outlined,
