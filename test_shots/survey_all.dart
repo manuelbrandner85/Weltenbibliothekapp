@@ -239,7 +239,9 @@ import 'package:weltenbibliothek/services/recherche_abo_service.dart' as rt_abo;
 import 'package:weltenbibliothek/services/recherche_tief_service.dart' as rt_svc;
 import 'package:weltenbibliothek/services/youtube_service.dart' as rt_yt;
 import 'tief_fixture.dart';
+import 'package:flutter/painting.dart' show debugNetworkImageHttpClientProvider;
 import 'buecher_fixture.dart';
+import 'seiten_bilder.dart';
 import 'package:weltenbibliothek/data/buecher/buch_katalog.dart' as bk;
 import 'package:weltenbibliothek/screens/shared/unified_knowledge_tab.dart' as bwt;
 import 'package:weltenbibliothek/screens/wissen/buecher/buchseite.dart' as bs;
@@ -1049,6 +1051,7 @@ void main() {
 
   screens.forEach((name, build) {
     testWidgets(name, (tester) async {
+      debugNetworkImageHttpClientProvider = SeitenBilderClient.new;
       final report = FlutterError.onError;
       FlutterError.onError = (d) {
         if (!d.exceptionAsString().contains('overflowed')) return;
@@ -1117,6 +1120,9 @@ void main() {
         'botschaft_bernard_bianca', 'botschaft_arielle_cover',
         'botschaft_loewen_staub', 'botschaft_sehtafel', 'botschaft_club_33',
         'botschaft_kiste_abiff',
+        'akten_vorhang', 'akten_ursprung', 'akten_geheime_orte',
+        'akten_fabelwesen', 'akten_bewusstsein', 'akten_thema_orte',
+        'akten_thema_orden', 'akten_thema_meerjungfrau',
       }.contains(name)) {
         tester.view.physicalSize = const Size(1080, 6000);
         for (var i = 0; i < 4; i++) {
@@ -1168,6 +1174,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 30));
       FlutterError.onError = report;
+      debugNetworkImageHttpClientProvider = null;
     }, timeout: const Timeout(Duration(seconds: 40)));
   });
 }
