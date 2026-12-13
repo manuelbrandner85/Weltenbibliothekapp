@@ -8,6 +8,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../../data/akten/akten_katalog.dart';
 import '../../../data/unseen.dart';
 import '../../../data/unseen_world.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
@@ -17,6 +18,7 @@ import '../../../widgets/live/live_picture.dart';
 import '../../../widgets/wb/wb_photo_tile.dart';
 import '../../../widgets/wb/wb_satellite_map.dart';
 import '../../../widgets/wb/wb_world_home.dart';
+import '../../shared/akten/akten_screen.dart';
 import 'unseen_archive_screen.dart';
 import 'unseen_checker_screen.dart';
 import 'unseen_people_screen.dart';
@@ -131,6 +133,17 @@ class _UnseenScreenState extends State<UnseenScreen> {
           head('Nachschlagen'),
           list('yurei', Icons.public, 'Lexikon der Wesen',
               '${unseenBeings.length} Wesen aus aller Welt', unseenBeings),
+          WBPhotoRow(
+            photo: aktenUebernatuerlich.first.foto,
+            icon: Icons.article_outlined,
+            label: 'Fabelwesen',
+            sub: 'Meerjungfrau, Drache, Einhorn und ihre Funde',
+            onTap: () => _go(
+                context,
+                AktenBereichScreen(
+                    world: WBWorld.vorhang,
+                    bereich: aktenUebernatuerlich.first)),
+          ),
           way('banshee', Icons.hub, 'Wesen im Vergleich',
               'Ferne Völker, dieselbe Gestalt', const SameBeingsScreen()),
           list('poltergeist', Icons.history_edu, 'Berühmte Fälle',

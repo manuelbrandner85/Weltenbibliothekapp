@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../data/akten/akten_katalog.dart';
 import '../../data/moon_day_advice.dart';
 import '../../services/moon_calculator.dart';
 import '../../services/tabbar_service.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import '../shared/akten/akten_screen.dart';
 import '../shared/world_news_screen.dart';
 import '../shared/world_saved_screen.dart';
 import 'calculators/audio_meditation_screen.dart';
@@ -101,6 +103,14 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5> {
           label: 'Meditation',
           sub: 'Geführt zur Ruhe kommen',
           onTap: () => _go(const AudioMeditationScreen()),
+        ),
+        WBWay(
+          photo: wbToolPhoto('ursprung_realitaet'),
+          icon: Icons.psychology_outlined,
+          label: 'Bewusstsein',
+          sub: 'Simulation, Höhle, Stimmen im Rauschen',
+          onTap: () => _go(AktenBereichScreen(
+              world: WBWorld.energie, bereich: aktenEnergie.first)),
         ),
         WBWay(
           photo: wbToolPhoto('energie_gespeichert'),

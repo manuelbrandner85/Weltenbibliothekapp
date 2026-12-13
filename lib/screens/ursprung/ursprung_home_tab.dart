@@ -1,5 +1,6 @@
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../data/akten/akten_katalog.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_turntable.dart';
 import '../../widgets/daily_practice_card.dart';
@@ -7,6 +8,7 @@ import '../../widgets/daily_revelation_card.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import '../shared/akten/akten_screen.dart';
 import '../shared/world_learn_home.dart';
 import 'quantenphysik_screen.dart';
 import 'tools/breath_hold_timer_screen.dart';
@@ -158,6 +160,16 @@ class UrsprungHomeTab extends StatelessWidget {
               onTap: () => go(const IndigenousLanguagesScreen()),
             ),
           ]),
+        ),
+        WBWay(
+          photo: wbToolPhoto('ursprung_zeitleiste'),
+          icon: Icons.article_outlined,
+          label: 'Akten',
+          sub: 'Versunkene Welten, verborgene Religion, Vorsorge',
+          onTap: () => go(const AktenUebersichtScreen(
+              world: WBWorld.ursprung,
+              title: 'Akten',
+              bereiche: aktenUrsprung)),
         ),
         WBWay(
           photo: wbToolPhoto('ursprung_entdecken'),

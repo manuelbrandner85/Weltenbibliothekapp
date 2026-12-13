@@ -773,6 +773,15 @@ void main() {
     'botschaften': () => const vb2.BotschaftenScreen(ohneTor: true),
     'akten_vorhang': () => const ak2.AktenUebersichtScreen(
         world: lt.WBWorld.vorhang, title: 'Akten', bereiche: ak1.aktenVorhang),
+    'akten_ursprung': () => const ak2.AktenUebersichtScreen(
+        world: lt.WBWorld.ursprung, title: 'Akten', bereiche: ak1.aktenUrsprung),
+    'akten_fabelwesen': () => ak2.AktenBereichScreen(
+        world: lt.WBWorld.vorhang, bereich: ak1.aktenUebernatuerlich.first),
+    'akten_bewusstsein': () => ak2.AktenBereichScreen(
+        world: lt.WBWorld.energie, bereich: ak1.aktenEnergie.first),
+    'akten_thema_meerjungfrau': () => ak2.AktenThemaScreen(
+        world: lt.WBWorld.vorhang,
+        thema: ak1.aktenUebernatuerlich.first.themen.first),
     'akten_geheime_orte': () => ak2.AktenBereichScreen(
         world: lt.WBWorld.materie, bereich: ak1.aktenMaterie.first),
     'akten_thema_orte': () => ak2.AktenThemaScreen(
