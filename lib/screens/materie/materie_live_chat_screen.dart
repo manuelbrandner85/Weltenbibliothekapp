@@ -22,6 +22,7 @@ import '../../widgets/live/live_picture.dart';
 import '../../widgets/live/pins_polls_header.dart';
 import '../../widgets/chat/chat_tools.dart';
 import '../../widgets/live/message_bar_v2.dart';
+import '../../widgets/live/compact_icon_button.dart';
 import '../../widgets/user_quick_profile_sheet.dart'; // 👤 Avatar-Quick-View
 import 'package:image_picker/image_picker.dart'; // 📷 Image Picker
 // 👤 PROFIL
@@ -674,19 +675,22 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
           // LiveChatHero (single entry point). Doppelter AppBar-Kamera-Button
           // entfernt, um den Live-Einstieg eindeutig zu machen.
           if (_username.isNotEmpty)
-            IconButton(
-              icon: const Icon(Icons.alternate_email, color: Colors.white),
-              tooltip: 'Erwähnungen',
+            CompactIconButton(
+              icon: Icons.alternate_email_rounded,
+              world: _w,
+              iconColor: Colors.white,
+              tooltip: 'Erwähnungen von dir ansehen',
               onPressed: _showMentionsInbox,
             ),
-          IconButton(
-            icon: Icon(
-              _showSearch ? Icons.close : Icons.search,
-              color: _showSearch ? _blue : Colors.white,
-            ),
+          CompactIconButton(
+            icon: _showSearch ? Icons.close_rounded : Icons.search_rounded,
+            world: _w,
+            iconColor: _showSearch ? null : Colors.white,
+            tooltip:
+                _showSearch ? 'Suche schließen' : 'Nachrichten durchsuchen',
             onPressed: _toggleSearch,
-            tooltip: 'Suchen',
           ),
+          const SizedBox(width: 6),
         ],
       ),
       body: SafeArea(
@@ -733,9 +737,12 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                         )
                       else
                         // 📌 Legacy Sticky-Banner für angepinnte Nachrichten (E2)
-                        PinnedBannerV2(
-                          roomId: _fullRoomId,
-                          accent: _blue,
+                        // Lazy: built after the first frame (loads pins on its own).
+                        LiveDeferred(
+                          child: PinnedBannerV2(
+                            roomId: _fullRoomId,
+                            accent: _blue,
+                          ),
                         ),
                       // 🔍 SEARCH MODE
                       if (_showSearch)
@@ -752,16 +759,18 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                           // ✨ STORIES BAR — Online-User als glühende Avatar-Kreise
                           _buildStoriesBar(),
                           // 📌 PINNED MESSAGE BANNER (shrinkt selbst auf 0 wenn leer)
-                          PinnedMessageBanner(
-                            room: _room,
-                            onRefresh: () {
-                              _loadMessages();
-                            },
-                            onTap: () {
-                              // ✅ Scroll to bottom (pinned message visible)
-                              _scrollToBottom();
-                            },
-                            worldColor: _red, // MATERIE Red
+                          LiveDeferred(
+                            child: PinnedMessageBanner(
+                              room: _room,
+                              onRefresh: () {
+                                _loadMessages();
+                              },
+                              onTap: () {
+                                // ✅ Scroll to bottom (pinned message visible)
+                                _scrollToBottom();
+                              },
+                              worldColor: _red, // MATERIE Red
+                            ),
                           ),
                           // ✅ REMOVED: VoiceChatBanner (redundant - use VoiceParticipantHeaderBar instead)
                           // 🎥 Voice-Header-Bar entfernt — kommt im LiveKit-Folge-PR.
@@ -806,20 +815,22 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                                   child: SizedBox(
                                     width: MediaQuery.of(context).size.width *
                                         0.8, // 📱 Mobile: 80% screen width
-                                    child: PollWidget(
-                                      poll: poll,
-                                      currentUserId: _userId,
-                                      currentUsername: _username,
-                                      worldColor: _red, // MATERIE Red
-                                      onVote: (pollId, optionIndex) async {
-                                        await _api.voteOnPoll(
-                                          pollId: pollId,
-                                          userId: _userId,
-                                          username: _username,
-                                          optionIndex: optionIndex,
-                                        );
-                                        _loadPolls();
-                                      },
+                                    child: LiveDeferred(
+                                      child: PollWidget(
+                                        poll: poll,
+                                        currentUserId: _userId,
+                                        currentUsername: _username,
+                                        worldColor: _red, // MATERIE Red
+                                        onVote: (pollId, optionIndex) async {
+                                          await _api.voteOnPoll(
+                                            pollId: pollId,
+                                            userId: _userId,
+                                            username: _username,
+                                            optionIndex: optionIndex,
+                                          );
+                                          _loadPolls();
+                                        },
+                                      ),
                                     ),
                                   ),
                                 );
@@ -1067,7 +1078,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                           color: _avatar == avatar
                               ? Colors.white
                               : Colors.white.withValues(alpha: 0.3),
-                          width: 2,
+                          width: 1,
                         ),
                       ),
                       child: Center(
