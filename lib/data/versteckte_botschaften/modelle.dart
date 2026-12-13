@@ -21,9 +21,8 @@ class BotschaftLink {
   final String hinweis;
 }
 
-/// Own drawings for what only tapping explains: timelines, the route of the
-/// journey, the letters of the eye chart read as words.
-enum BotschaftBild { rueckruf, geruecht, sehtafel, reise }
+/// Events in order, told as dated lines.
+enum BotschaftAblauf { rueckruf, geruecht, reise }
 
 /// Protected pictures are quoted: small, unchanged, next to the text about
 /// them, and never as a preview.
@@ -61,7 +60,7 @@ class BotschaftFall {
 
   /// Photos and picture quotations, with author and licence.
   final List<AktenBild> originale;
-  final List<BotschaftBild> bilder;
+  final List<BotschaftAblauf> bilder;
 
   /// Small picture for the list, null if there are only quotations.
   AktenBild? get vorschau {
@@ -107,7 +106,7 @@ class DokumentThema {
   final List<DokumentAbschnitt> abschnitte;
   final List<BotschaftLink> links;
   final List<AktenBild> originale;
-  final List<BotschaftBild> bilder;
+  final List<BotschaftAblauf> bilder;
   final bool mitCiaPapier;
 }
 

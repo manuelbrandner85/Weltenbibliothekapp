@@ -404,7 +404,19 @@ const themaSuedamerika = DokumentThema(
   titel: 'Die Reise nach Südamerika',
   kurz: 'Micky als Botschafter der Regierung, 1941',
   foto: 'assets/images/tools/materie_reise.webp',
-  bilder: [BotschaftBild.reise],
+  originale: [
+    AktenBild(
+      datei: 'botschaften/reise_suedamerika.webp',
+      breite: 792,
+      hoehe: 1100,
+      text: 'Südamerika aus dem All. Die Gruppe reiste 1941 von Rio de Janeiro '
+          'über Argentinien bis an die Küste am Pazifik.',
+      herkunft: 'NASA, Blue Marble, gemeinfrei',
+      url:
+          'https://commons.wikimedia.org/wiki/File:South_America_-_Blue_Marble_orthographic.jpg',
+    ),
+  ],
+  bilder: [BotschaftAblauf.reise],
   abschnitte: [
     DokumentAbschnitt(
       'Wer sie wollte',

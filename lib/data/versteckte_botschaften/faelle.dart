@@ -59,7 +59,7 @@ const filmFaelle = <BotschaftFall>[
       BotschaftQuelle('Wikipedia (englisch): The Rescuers',
           'https://en.wikipedia.org/wiki/The_Rescuers'),
     ],
-    bilder: [BotschaftBild.rueckruf],
+    bilder: [BotschaftAblauf.rueckruf],
   ),
   BotschaftFall(
     id: 'arielle_cover',
@@ -188,7 +188,7 @@ const filmFaelle = <BotschaftFall>[
     danach: 'Die Zeitschrift Movieguide verbreitete den Vorwurf im März 1995 '
         'und nahm ihn im Juli zurück. Der Herausgeber räumte ein, man hätte '
         'vorher selbst hinhören müssen. Das Wall Street Journal verfolgte den '
-        'Weg der Geschichte zurück. Die Stationen zeigt die Zeichnung.',
+        'Weg der Geschichte zurück. Die Stationen stehen unten.',
     originale: [
       AktenBild(
         datei: 'botschaften/aladdin_balkon.webp',
@@ -207,7 +207,7 @@ const filmFaelle = <BotschaftFall>[
       _seattle1995,
       _huffSito,
     ],
-    bilder: [BotschaftBild.geruecht],
+    bilder: [BotschaftAblauf.geruecht],
   ),
   BotschaftFall(
     id: 'roger_rabbit',
@@ -434,7 +434,6 @@ const filmFaelle = <BotschaftFall>[
       BotschaftQuelle('Wikipedia (englisch): Folgen von DuckTales',
           'https://en.wikipedia.org/wiki/List_of_DuckTales_(1987_TV_series)_episodes'),
     ],
-    bilder: [BotschaftBild.sehtafel],
   ),
 ];
 

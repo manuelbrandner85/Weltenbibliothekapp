@@ -18,7 +18,7 @@ import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import '../../shared/akten/akten_screen.dart';
 import 'botschaft_abstimmung.dart';
-import 'botschaft_zeichnungen.dart';
+import 'botschaft_stationen.dart';
 import 'cia_papier_screen.dart';
 
 const _gold = Color(0xFFEBBE3A);
@@ -226,9 +226,8 @@ class _BotschaftenScreenState extends State<BotschaftenScreen> {
         const Text(botschaftenHinweis, style: _sub),
         const SizedBox(height: 6),
         const Text(
-            'Unter jedem Bild steht, woher es kommt. Nur die Landkarte, die '
-            'Zeitleisten und die abgeschriebene Sehtafel sind Zeichnungen '
-            'von uns. Nachgestellte Bilder sind als solche benannt.',
+            'Unter jedem Bild steht, woher es kommt. Nachgestellte Bilder '
+            'sind als solche benannt.',
             style: _sub),
       ];
 }
@@ -349,7 +348,7 @@ class BotschaftFallScreen extends StatelessWidget {
           Text(fall.sehen, style: _text),
           const SizedBox(height: 18),
           for (final b in fall.originale) AktenBildKarte(WBWorld.vorhang, b),
-          for (final b in fall.bilder) BotschaftZeichnung(b),
+          for (final b in fall.bilder) BotschaftStationen(b),
           _Seite(titel: 'Was behauptet wird', text: fall.behauptung),
           const SizedBox(height: 12),
           _Seite(
@@ -406,7 +405,7 @@ class BotschaftThemaScreen extends StatelessWidget {
           if (thema.originale.isNotEmpty || thema.bilder.isNotEmpty)
             const SizedBox(height: 18),
           for (final b in thema.originale) AktenBildKarte(WBWorld.vorhang, b),
-          for (final b in thema.bilder) BotschaftZeichnung(b),
+          for (final b in thema.bilder) BotschaftStationen(b),
           for (final a in thema.abschnitte) ...[
             WissenTitel(a.titel),
             Text(a.text, style: _text),

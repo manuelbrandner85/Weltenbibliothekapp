@@ -10,7 +10,7 @@ import 'package:weltenbibliothek/data/akten/akten_modell.dart';
 import 'package:weltenbibliothek/data/versteckte_botschaften/faelle.dart';
 import 'package:weltenbibliothek/data/versteckte_botschaften/kapitel.dart';
 import 'package:weltenbibliothek/data/versteckte_botschaften/modelle.dart';
-import 'package:weltenbibliothek/screens/vorhang/botschaften/botschaft_zeichnungen.dart';
+import 'package:weltenbibliothek/screens/vorhang/botschaften/botschaft_stationen.dart';
 import 'package:weltenbibliothek/screens/vorhang/botschaften/botschaften_screen.dart';
 import 'package:weltenbibliothek/services/botschaften_service.dart';
 
@@ -250,30 +250,23 @@ void main() {
     }
   });
 
-  testWidgets('Zeichnungen reagieren auf Antippen', (tester) async {
-    for (final b in BotschaftBild.values) {
+  testWidgets('Abläufe nennen jede Station und zeichnen nichts', (tester) async {
+    for (final b in BotschaftAblauf.values) {
       await _show(
         tester,
         Scaffold(
           body: SingleChildScrollView(
-              key: ValueKey(b), child: BotschaftZeichnung(b)),
+              key: ValueKey(b), child: BotschaftStationen(b)),
         ),
-        size: const Size(360, 800),
       );
-      expect(find.text('Schematische Zeichnung, kein Originalbild.'),
-          findsOneWidget);
-      final texts = tester
-          .widgetList<Text>(find.byType(Text))
-          .map((t) => t.data)
-          .join('|');
-      await tester.tapAt(const Offset(120, 150));
-      await tester.pump();
-      await tester.pump(const Duration(seconds: 1));
-      final after = tester
-          .widgetList<Text>(find.byType(Text))
-          .map((t) => t.data)
-          .join('|');
-      expect(after, isNot(texts), reason: '$b');
+      final stationen = switch (b) {
+        BotschaftAblauf.rueckruf => rueckrufStationen,
+        BotschaftAblauf.geruecht => geruechtStationen,
+        BotschaftAblauf.reise => reiseStationen,
+      };
+      for (final s in stationen) {
+        expect(find.text(s.text), findsOneWidget, reason: '$b');
+      }
       expect(tester.takeException(), isNull, reason: '$b');
     }
   });
