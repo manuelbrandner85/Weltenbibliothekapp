@@ -5,6 +5,7 @@ clausewitz_vom_kriege: 10 Kapitel, 138866 Zeichen
 einstein_planck: 2 Kapitel, 62891 Zeichen
 tabula_smaragdina: 1 Kapitel, 1835 Zeichen
 tao_te_king: 81 Kapitel, 109970 Zeichen
+i_ging: 64 Kapitel, 64453 Zeichen
 platon_atlantis: 27 Kapitel, 270668 Zeichen
 upanishaden: 70 Kapitel, 258759 Zeichen
 rosenkreuzer: 7 Kapitel, 194714 Zeichen
@@ -12,4 +13,3 @@ humboldt_kosmos: 87 Kapitel, 845162 Zeichen
 gracian_handorakel: 300 Kapitel, 232696 Zeichen
 schopenhauer_recht: 37 Kapitel, 63315 Zeichen
 le_bon_massen: 15 Kapitel, 300422 Zeichen
-i_ging: 64 Kapitel, 64453 Zeichen
