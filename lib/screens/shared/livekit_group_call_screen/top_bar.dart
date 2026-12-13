@@ -73,6 +73,8 @@ class _TopBar extends StatelessWidget {
   // Shared tools of this world: 'board' (Materie), 'check' (Vorhang),
   // 'read' (Ursprung). Null in worlds without one.
   final void Function(String tool) onTool;
+  // Ursprung: the quantum physics page next to reading together.
+  final VoidCallback onQuanten;
   // 🎛️ Konsolidiertes Optionen-Sheet — Service + Co-Watch nötig für sekundäre Aktionen
   final LiveKitCallService service;
   final VoidCallback onCoWatch;
@@ -99,6 +101,7 @@ class _TopBar extends StatelessWidget {
     required this.onCoWatch,
     required this.onPeople,
     required this.onTool,
+    required this.onQuanten,
   });
 
   static String _formatDuration(int s) {
@@ -155,11 +158,14 @@ class _TopBar extends StatelessWidget {
             ),
             decoration: WBBoxDecoration(
               color: WbDesign.surface(world).withValues(alpha: 0.96),
-              borderRadius:
-                  const BorderRadius.vertical(top: Radius.circular(20)),
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(20),
+              ),
               border: Border(
-                top:
-                    BorderSide(color: accent.withValues(alpha: 0.25), width: 1),
+                top: BorderSide(
+                  color: accent.withValues(alpha: 0.25),
+                  width: 1,
+                ),
               ),
             ),
             child: Column(
@@ -201,20 +207,32 @@ class _TopBar extends StatelessWidget {
                       children: [
                         // ── Teilen ────────────────────────────────────────
                         // ── Gemeinsam (per world) ─────────────────────────
-                        if (_worldTool() != null) ...[
-                          const _MoreSectionHeader('Gemeinsam'),
+                        const _MoreSectionHeader('Gemeinsam'),
+                        for (final tool in _worldTools())
                           _MoreOptionTile(
-                            icon: _worldTool()!.$2,
-                            title: _worldTool()!.$3,
-                            subtitle: _worldTool()!.$4,
+                            icon: tool.$2,
+                            title: tool.$3,
+                            subtitle: tool.$4,
                             active: false,
                             accent: accent,
                             onTap: () {
                               Navigator.pop(ctx);
-                              onTool(_worldTool()!.$1);
+                              onTool(tool.$1);
                             },
                           ),
-                        ],
+                        if (world == 'ursprung')
+                          _MoreOptionTile(
+                            icon: Icons.science_outlined,
+                            title: 'Quantenphysik ansehen',
+                            subtitle: 'Bilder und Versuche zum Mitdenken, '
+                                'das Gespräch läuft weiter',
+                            active: false,
+                            accent: accent,
+                            onTap: () {
+                              Navigator.pop(ctx);
+                              onQuanten();
+                            },
+                          ),
                         if (world != 'ursprung')
                           _MoreOptionTile(
                             icon: Icons.menu_book_rounded,
@@ -337,8 +355,9 @@ class _TopBar extends StatelessWidget {
                                 if (isRec) {
                                   RecordingService.instance.stopRecording();
                                 } else {
-                                  RecordingService.instance
-                                      .startRecording(roomName);
+                                  RecordingService.instance.startRecording(
+                                    roomName,
+                                  );
                                 }
                               },
                             );
@@ -378,6 +397,19 @@ class _TopBar extends StatelessWidget {
                           onTap: () {
                             Navigator.pop(ctx);
                             onToggleCaptions();
+                          },
+                        ),
+                        // Subtitles of this talk: read, correct, share.
+                        _MoreOptionTile(
+                          icon: Icons.edit_note_rounded,
+                          title: 'Untertitel ansehen',
+                          subtitle: 'Alles Gesagte nachlesen und eigene '
+                              'Zeilen korrigieren',
+                          active: false,
+                          accent: accent,
+                          onTap: () {
+                            Navigator.pop(ctx);
+                            onTool('captions');
                           },
                         ),
                         // Audio-Only-Modus (Kamera aus → Anzeige-Aspekt)
@@ -427,27 +459,46 @@ class _TopBar extends StatelessWidget {
     );
   }
 
-  /// (tool, icon, title, subtitle) of the shared tool of this world.
-  (String, IconData, String, String)? _worldTool() => switch (world) {
-        'materie' => (
-            'board',
-            Icons.how_to_vote_outlined,
-            'Recherche-Tafel und Abstimmung',
-            'Quellen teilen und kurz abstimmen'
-          ),
-        'vorhang' => (
-            'check',
-            Icons.shield_outlined,
-            'Gemeinsam prüfen',
-            'Einen Text auf Druckmittel prüfen, alle sehen das Ergebnis'
-          ),
-        'ursprung' => (
-            'read',
-            Icons.menu_book_rounded,
-            'Gemeinsam lesen',
-            'Einer liest vor, alle sehen dieselbe Stelle'
-          ),
-        _ => null,
+  /// (tool, icon, title, subtitle) of the shared tools of this world.
+  List<(String, IconData, String, String)> _worldTools() => switch (world) {
+        'materie' => const [
+            (
+              'board',
+              Icons.how_to_vote_outlined,
+              'Recherche-Tafel und Abstimmung',
+              'Quellen teilen und kurz abstimmen',
+            ),
+            (
+              'fakten',
+              Icons.fact_check_rounded,
+              'Faktencheck',
+              'Was veröffentlichte Faktenchecks zu einer Aussage sagen',
+            ),
+          ],
+        'vorhang' => const [
+            (
+              'check',
+              Icons.shield_outlined,
+              'Gemeinsam prüfen',
+              'Einen Text auf Druckmittel prüfen, alle sehen das Ergebnis',
+            ),
+          ],
+        'ursprung' => const [
+            (
+              'read',
+              Icons.menu_book_rounded,
+              'Gemeinsam lesen',
+              'Einer liest vor, alle sehen dieselbe Stelle',
+            ),
+          ],
+        _ => const [
+            (
+              'breath',
+              Icons.self_improvement_rounded,
+              'Gemeinsam atmen',
+              'Ein ruhiger Atemtakt für alle, auf Wunsch mit Heil-Frequenz',
+            ),
+          ],
       };
 
   String _klangLabel() {
@@ -485,11 +536,14 @@ class _TopBar extends StatelessWidget {
                 ),
                 decoration: WBBoxDecoration(
                   color: WbDesign.surface(world).withValues(alpha: 0.96),
-                  borderRadius:
-                      const BorderRadius.vertical(top: Radius.circular(20)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(20),
+                  ),
                   border: Border(
                     top: BorderSide(
-                        color: accent.withValues(alpha: 0.25), width: 1),
+                      color: accent.withValues(alpha: 0.25),
+                      width: 1,
+                    ),
                   ),
                 ),
                 child: Column(
@@ -509,8 +563,11 @@ class _TopBar extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       child: Row(
                         children: [
-                          Icon(Icons.graphic_eq_rounded,
-                              color: accent, size: 20),
+                          Icon(
+                            Icons.graphic_eq_rounded,
+                            color: accent,
+                            size: 20,
+                          ),
                           const SizedBox(width: 10),
                           const Text(
                             'Klang',
@@ -532,16 +589,21 @@ class _TopBar extends StatelessWidget {
                           SwitchListTile(
                             value: bgOn,
                             activeColor: accent,
-                            title: const Text('Hintergrundklang',
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w600)),
+                            title: const Text(
+                              'Hintergrundklang',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                             subtitle: Text(
-                                'Ruhiges Geräusch, passend zur Welt. '
-                                'Nur du hörst es.',
-                                style: TextStyle(
-                                    color: WbDesign.textSecondary,
-                                    fontSize: 14)),
+                              'Ruhiges Geräusch, passend zur Welt. '
+                              'Nur du hörst es.',
+                              style: TextStyle(
+                                color: WbDesign.textSecondary,
+                                fontSize: 14,
+                              ),
+                            ),
                             onChanged: (_) async {
                               await onToggleSoundscape();
                               setSheet(() {});
@@ -569,10 +631,13 @@ class _TopBar extends StatelessWidget {
                                       await onToggleHeil();
                                       setSheet(() {});
                                     },
-                                    child: Text('Aus',
-                                        style: TextStyle(
-                                            color: WbDesign.textTertiary,
-                                            fontSize: 14)),
+                                    child: Text(
+                                      'Aus',
+                                      style: TextStyle(
+                                        color: WbDesign.textTertiary,
+                                        fontSize: 14,
+                                      ),
+                                    ),
                                   ),
                               ],
                             ),
@@ -584,10 +649,13 @@ class _TopBar extends StatelessWidget {
                                 },
                                 borderRadius: BorderRadius.circular(12),
                                 child: Container(
-                                  margin:
-                                      const EdgeInsets.symmetric(vertical: 3),
+                                  margin: const EdgeInsets.symmetric(
+                                    vertical: 3,
+                                  ),
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 16, vertical: 12),
+                                    horizontal: 16,
+                                    vertical: 12,
+                                  ),
                                   decoration: WBBoxDecoration(
                                     color: heilOn && entry.hz == hz
                                         ? accent.withValues(alpha: 0.18)
@@ -620,8 +688,11 @@ class _TopBar extends StatelessWidget {
                                         ),
                                       ),
                                       if (heilOn && entry.hz == hz)
-                                        Icon(Icons.volume_up_rounded,
-                                            color: accent, size: 16),
+                                        Icon(
+                                          Icons.volume_up_rounded,
+                                          color: accent,
+                                          size: 16,
+                                        ),
                                     ],
                                   ),
                                 ),
@@ -644,7 +715,6 @@ class _TopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = WbDesign.accent(world);
-    final isMaterie = world == 'materie';
     return ClipRect(
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
@@ -691,7 +761,7 @@ class _TopBar extends StatelessWidget {
                     Navigator.of(context).pop();
                   }
                 },
-                constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
                 padding: EdgeInsets.zero,
               ),
               const SizedBox(width: 4),
@@ -712,12 +782,7 @@ class _TopBar extends StatelessWidget {
                 ),
                 child: Center(
                   child: Icon(
-                    switch (world) {
-                      'materie' => Icons.hexagon_rounded,
-                      'vorhang' => Icons.nights_stay_rounded,
-                      'ursprung' => Icons.eco_rounded,
-                      _ => Icons.auto_awesome_rounded,
-                    },
+                    liveWorldIcon(world),
                     size: 20,
                     color: Colors.white,
                   ),
@@ -786,27 +851,33 @@ class _TopBar extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 6),
-                        Builder(builder: (_) {
-                          final staticLabel = _staticStateLabel();
-                          final labelStyle = TextStyle(
-                            color: state == LiveKitConnectionState.connected
-                                ? const Color(0xFF4CAF50)
-                                : WbDesign.textTertiary,
-                            fontSize: 12,
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                            fontWeight: FontWeight.w600,
-                          );
-                          if (staticLabel != null) {
-                            return Text(staticLabel, style: labelStyle);
-                          }
-                          // Bundle 4.5: NUR die Sekundenanzeige rebuildet
-                          // pro Tick, nicht der ganze Screen.
-                          return ValueListenableBuilder<int>(
-                            valueListenable: durationNotifier,
-                            builder: (_, secs, __) =>
-                                Text(_formatDuration(secs), style: labelStyle),
-                          );
-                        }),
+                        Builder(
+                          builder: (_) {
+                            final staticLabel = _staticStateLabel();
+                            final labelStyle = TextStyle(
+                              color: state == LiveKitConnectionState.connected
+                                  ? const Color(0xFF4CAF50)
+                                  : WbDesign.textTertiary,
+                              fontSize: 12,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                              fontWeight: FontWeight.w600,
+                            );
+                            if (staticLabel != null) {
+                              return Text(staticLabel, style: labelStyle);
+                            }
+                            // Bundle 4.5: NUR die Sekundenanzeige rebuildet
+                            // pro Tick, nicht der ganze Screen.
+                            return ValueListenableBuilder<int>(
+                              valueListenable: durationNotifier,
+                              builder: (_, secs, __) => Text(
+                                _formatDuration(secs),
+                                style: labelStyle,
+                              ),
+                            );
+                          },
+                        ),
                       ],
                     ),
                   ],
@@ -821,14 +892,16 @@ class _TopBar extends StatelessWidget {
                   }
                   return Container(
                     margin: const EdgeInsets.only(right: 6),
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 5,
+                    ),
                     decoration: WBBoxDecoration(
                       color: const Color(0xFFFF1744).withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(WbDesign.radiusPill),
                       border: Border.all(
-                          color:
-                              const Color(0xFFFF1744).withValues(alpha: 0.5)),
+                        color: const Color(0xFFFF1744).withValues(alpha: 0.5),
+                      ),
                     ),
                     child: const Row(
                       mainAxisSize: MainAxisSize.min,
@@ -851,50 +924,64 @@ class _TopBar extends StatelessWidget {
               ),
               // Teilnehmer-Badge: opens people and raised hands.
               if (participantCount > 0)
-                GestureDetector(
-                  onTap: onPeople,
-                  child: Container(
-                    margin: const EdgeInsets.only(right: 4),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
-                    ),
-                    decoration: WBBoxDecoration(
-                      color: accent.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(WbDesign.radiusPill),
-                      border: Border.all(color: accent.withValues(alpha: 0.25)),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.people_rounded, size: 13, color: accent),
-                        const SizedBox(width: 4),
-                        Text(
-                          '$participantCount',
-                          style: TextStyle(
-                            color: accent,
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                          ),
+                Semantics(
+                  button: true,
+                  label: '$participantCount im Raum, Leute ansehen',
+                  excludeSemantics: true,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: onPeople,
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 48),
+                      alignment: Alignment.center,
+                      margin: const EdgeInsets.only(right: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: WBBoxDecoration(
+                        color: accent.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(
+                          WbDesign.radiusPill,
                         ),
-                      ],
+                        border: Border.all(
+                          color: accent.withValues(alpha: 0.25),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.people_rounded, size: 13, color: accent),
+                          const SizedBox(width: 4),
+                          Text(
+                            '$participantCount',
+                            style: TextStyle(
+                              color: accent,
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               // ⋮ Alle sekundären Optionen (Ansicht, Hand, Bildschirm, Aufnahme,
               // Reaktion, Co-Watch, Untertitel, Atmosphäre, Heilfrequenz, etc.)
               Builder(
-                  builder: (ctx) => _TopBarBtn(
-                        icon: Icons.more_vert_rounded,
-                        label: 'Mehr',
-                        active: soundscapeEnabled ||
-                            heilEnabled ||
-                            captionsEnabled ||
-                            service.handRaised ||
-                            service.screenShareEnabled,
-                        accent: accent,
-                        onTap: () => _showMoreOptions(ctx),
-                      )),
+                builder: (ctx) => _TopBarBtn(
+                  icon: Icons.more_vert_rounded,
+                  label: 'Mehr',
+                  semanticLabel: 'Mehr Werkzeuge öffnen',
+                  active: soundscapeEnabled ||
+                      heilEnabled ||
+                      captionsEnabled ||
+                      service.handRaised ||
+                      service.screenShareEnabled,
+                  accent: accent,
+                  onTap: () => _showMoreOptions(ctx),
+                ),
+              ),
             ],
           ),
         ),
@@ -912,6 +999,7 @@ class _TopBarBtn extends StatelessWidget {
   final bool active;
   final Color accent;
   final VoidCallback onTap;
+  final String? semanticLabel;
 
   const _TopBarBtn({
     required this.icon,
@@ -919,32 +1007,39 @@ class _TopBarBtn extends StatelessWidget {
     required this.active,
     required this.accent,
     required this.onTap,
+    this.semanticLabel,
   });
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              icon,
-              size: 19,
-              color: active ? accent : WbDesign.textTertiary,
-            ),
-            const SizedBox(height: 2),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 12,
-                color: active ? accent : WbDesign.textTertiary,
-                fontWeight: active ? FontWeight.w700 : FontWeight.w400,
+    // Brighter than textTertiary so the label stays readable (WCAG AA).
+    final color = active ? accent : WbDesign.textSecondary;
+    return Semantics(
+      button: true,
+      label: semanticLabel ?? label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 19, color: color),
+              const SizedBox(height: 2),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: color,
+                  fontWeight: active ? FontWeight.w700 : FontWeight.w400,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -986,8 +1081,11 @@ class _MoreOptionTile extends StatelessWidget {
                     : WbDesign.borderMedium.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon,
-                  size: 22, color: active ? accent : WbDesign.textTertiary),
+              child: Icon(
+                icon,
+                size: 22,
+                color: active ? accent : WbDesign.textTertiary,
+              ),
             ),
             const SizedBox(width: 14),
             Expanded(

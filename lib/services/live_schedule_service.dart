@@ -60,3 +60,22 @@ class LiveScheduleService {
   Future<void> remove(String id) =>
       _db.from('live_schedules').delete().eq('id', id);
 }
+
+/// Countdown text for a coming talk, rounded to whole minutes.
+/// Talks that began less than an hour ago say "Beginnt jetzt".
+String startsInText(DateTime when, DateTime now) {
+  final diff = when.difference(now);
+  if (diff.inSeconds <= 0) return 'Beginnt jetzt';
+  // Round up so that 30 seconds still read as one minute.
+  final minutes = (diff.inSeconds + 59) ~/ 60;
+  if (minutes < 60) return 'Beginnt in $minutes Min.';
+  final hours = minutes ~/ 60;
+  if (hours < 24) {
+    final rest = minutes % 60;
+    return rest == 0
+        ? 'Beginnt in $hours Std.'
+        : 'Beginnt in $hours Std. $rest Min.';
+  }
+  final days = hours ~/ 24;
+  return days == 1 ? 'Beginnt in 1 Tag' : 'Beginnt in $days Tagen';
+}

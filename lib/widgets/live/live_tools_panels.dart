@@ -23,10 +23,16 @@ import '../../screens/shared/lehre_screens.dart' show ladeVolltext;
 const _gold = Color(0xFFEBBE3A);
 
 TextStyle _soft([double size = 14]) => TextStyle(
-    color: Colors.white.withValues(alpha: 0.72), fontSize: size, height: 1.4);
+      color: Colors.white.withValues(alpha: 0.72),
+      fontSize: size,
+      height: 1.4,
+    );
 
-const _strong =
-    TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w600);
+const _strong = TextStyle(
+  color: Colors.white,
+  fontSize: 15,
+  fontWeight: FontWeight.w600,
+);
 
 /// Frame of a floating panel, same look as the call chat.
 class LivePanelFrame extends StatelessWidget {
@@ -69,19 +75,25 @@ class LivePanelFrame extends StatelessWidget {
                     Icon(icon, color: accent, size: 18),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 15)),
+                      child: Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
+                        ),
+                      ),
                     ),
                     if (onClose != null)
                       IconButton(
                         tooltip: 'Schließen',
-                        icon: const Icon(Icons.close_rounded,
-                            size: 20, color: Colors.white70),
+                        icon: const Icon(
+                          Icons.close_rounded,
+                          size: 20,
+                          color: Colors.white70,
+                        ),
                         onPressed: onClose,
                       ),
                   ],
@@ -100,20 +112,25 @@ Future<void> _openLink(BuildContext context, String url) async {
   final link = safeLink(url);
   final messenger = ScaffoldMessenger.maybeOf(context);
   if (link == null) return;
-  final ok =
-      await launchUrl(Uri.parse(link), mode: LaunchMode.externalApplication)
-          .catchError((Object _) => false);
+  final ok = await launchUrl(
+    Uri.parse(link),
+    mode: LaunchMode.externalApplication,
+  ).catchError((Object _) => false);
   if (!ok) {
-    messenger?.showSnackBar(const SnackBar(
+    messenger?.showSnackBar(
+      const SnackBar(
         content: Text('Der Link ließ sich nicht öffnen.'),
-        behavior: SnackBarBehavior.floating));
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 }
 
 void _say(BuildContext context, String? msg) {
   if (msg == null) return;
   ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      SnackBar(content: Text(msg), behavior: SnackBarBehavior.floating));
+    SnackBar(content: Text(msg), behavior: SnackBarBehavior.floating),
+  );
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -157,23 +174,33 @@ class LiveNetNotice extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(weak ? Icons.wifi_off_rounded : Icons.headset_rounded,
-                color: _gold, size: 18),
+            Icon(
+              weak ? Icons.wifi_off_rounded : Icons.headset_rounded,
+              color: _gold,
+              size: 18,
+            ),
             const SizedBox(width: 10),
             Expanded(
-                child: Text(title,
-                    style: const TextStyle(color: Colors.white, fontSize: 14))),
+              child: Text(
+                title,
+                style: const TextStyle(color: Colors.white, fontSize: 14),
+              ),
+            ),
             if (autoAudioOnly) ...[
               TextButton(
                 onPressed: onPictureBack,
-                child: const Text('Bild wieder an',
-                    style: TextStyle(color: _gold)),
+                child: const Text(
+                  'Bild wieder an',
+                  style: TextStyle(color: _gold),
+                ),
               ),
               if (!recovered)
                 TextButton(
                   onPressed: onKeep,
-                  child:
-                      const Text('Ok', style: TextStyle(color: Colors.white70)),
+                  child: const Text(
+                    'Ok',
+                    style: TextStyle(color: Colors.white70),
+                  ),
                 ),
             ],
           ],
@@ -220,29 +247,36 @@ class LiveHandStrip extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               onTap: onOpen,
               child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 9,
+                ),
                 child: Row(
                   children: [
                     Icon(
-                        mine
-                            ? Icons.record_voice_over_rounded
-                            : Icons.front_hand_rounded,
-                        color: _gold,
-                        size: 18),
+                      mine
+                          ? Icons.record_voice_over_rounded
+                          : Icons.front_hand_rounded,
+                      color: _gold,
+                      size: 18,
+                    ),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: Text(parts.join(' · '),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 14,
-                              fontWeight:
-                                  mine ? FontWeight.w700 : FontWeight.w500)),
+                      child: Text(
+                        parts.join(' · '),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                          fontWeight: mine ? FontWeight.w700 : FontWeight.w500,
+                        ),
+                      ),
                     ),
-                    Text('Reihenfolge',
-                        style: _soft(13).copyWith(color: _gold)),
+                    Text(
+                      'Reihenfolge',
+                      style: _soft(13).copyWith(color: _gold),
+                    ),
                   ],
                 ),
               ),
@@ -298,31 +332,43 @@ class LivePeopleList extends StatelessWidget {
                   isMe: hands[i].identity == me,
                   hasTurn: hands[i].identity == turn,
                   canGive: tools.canLead,
-                  onGive: () async => _say(
-                      context,
-                      await tools.lead(LeadAction.turn, hands[i].identity) ??
-                          '${hands[i].name} ist jetzt dran.'),
+                  onGive: () async {
+                    final msg = await tools.lead(
+                      LeadAction.turn,
+                      hands[i].identity,
+                    );
+                    if (!context.mounted) return;
+                    _say(context, msg ?? '${hands[i].name} ist jetzt dran.');
+                  },
                 ),
             if (turn != null) ...[
               const SizedBox(height: 6),
               Row(
                 children: [
-                  const Icon(Icons.record_voice_over_rounded,
-                      color: _gold, size: 18),
+                  const Icon(
+                    Icons.record_voice_over_rounded,
+                    color: _gold,
+                    size: 18,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                        turn == me
-                            ? 'Du bist dran.'
-                            : '${tools.nameOf(turn)} ist dran.',
-                        style: _strong),
+                      turn == me
+                          ? 'Du bist dran.'
+                          : '${tools.nameOf(turn)} ist dran.',
+                      style: _strong,
+                    ),
                   ),
                   if (tools.canLead)
                     TextButton(
-                      onPressed: () async =>
-                          _say(context, await tools.lead(LeadAction.turn, '')),
-                      child:
-                          const Text('Fertig', style: TextStyle(color: _gold)),
+                      onPressed: () async {
+                        final msg = await tools.lead(LeadAction.turn, '');
+                        if (context.mounted) _say(context, msg);
+                      },
+                      child: const Text(
+                        'Fertig',
+                        style: TextStyle(color: _gold),
+                      ),
                     ),
                 ],
               ),
@@ -342,9 +388,10 @@ class LivePeopleList extends StatelessWidget {
               ),
             const SizedBox(height: 10),
             Text(
-                'Geleitet wird das Live von der angemeldeten Person, die am '
-                'längsten da ist. Lautstärke gilt nur auf deinem Handy.',
-                style: _soft(13)),
+              'Geleitet wird das Live von der angemeldeten Person, die am '
+              'längsten da ist. Lautstärke gilt nur auf deinem Handy.',
+              style: _soft(13),
+            ),
           ],
         );
       },
@@ -377,13 +424,22 @@ class _HandRow extends StatelessWidget {
         children: [
           SizedBox(
             width: 28,
-            child: Text('$place.',
-                style: const TextStyle(
-                    color: _gold, fontSize: 15, fontWeight: FontWeight.w700)),
+            child: Text(
+              '$place.',
+              style: const TextStyle(
+                color: _gold,
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ),
           Expanded(
-            child: Text(isMe ? '${person.name} (du)' : person.name,
-                maxLines: 1, overflow: TextOverflow.ellipsis, style: _strong),
+            child: Text(
+              isMe ? '${person.name} (du)' : person.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: _strong,
+            ),
           ),
           if (canGive && !hasTurn)
             OutlinedButton(
@@ -441,14 +497,19 @@ class _PersonRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(isMe ? '${person.name} (du)' : person.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: _strong),
+                    Text(
+                      isMe ? '${person.name} (du)' : person.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: _strong,
+                    ),
                     if (tags.isNotEmpty)
-                      Text(tags.join(' · '),
-                          style: _soft(13)
-                              .copyWith(color: isLeader ? _gold : null)),
+                      Text(
+                        tags.join(' · '),
+                        style: _soft(
+                          13,
+                        ).copyWith(color: isLeader ? _gold : null),
+                      ),
                   ],
                 ),
               ),
@@ -460,17 +521,25 @@ class _PersonRow extends StatelessWidget {
                   onSelected: (a) => _runLead(context, a),
                   itemBuilder: (_) => const [
                     PopupMenuItem(
-                        value: LeadAction.turn, child: Text('Du bist dran')),
+                      value: LeadAction.turn,
+                      child: Text('Du bist dran'),
+                    ),
                     PopupMenuItem(
-                        value: LeadAction.mute, child: Text('Stummschalten')),
+                      value: LeadAction.mute,
+                      child: Text('Stummschalten'),
+                    ),
                     PopupMenuItem(
-                        value: LeadAction.unmute,
-                        child: Text('Stummschaltung aufheben')),
+                      value: LeadAction.unmute,
+                      child: Text('Stummschaltung aufheben'),
+                    ),
                     PopupMenuItem(
-                        value: LeadAction.kick,
-                        child: Text('Aus dem Live entfernen')),
+                      value: LeadAction.kick,
+                      child: Text('Aus dem Live entfernen'),
+                    ),
                     PopupMenuItem(
-                        value: LeadAction.report, child: Text('Melden')),
+                      value: LeadAction.report,
+                      child: Text('Melden'),
+                    ),
                   ],
                 ),
             ],
@@ -479,11 +548,12 @@ class _PersonRow extends StatelessWidget {
             Row(
               children: [
                 Icon(
-                    volume <= 0
-                        ? Icons.volume_off_rounded
-                        : Icons.volume_up_rounded,
-                    color: Colors.white60,
-                    size: 18),
+                  volume <= 0
+                      ? Icons.volume_off_rounded
+                      : Icons.volume_up_rounded,
+                  color: Colors.white60,
+                  size: 18,
+                ),
                 Expanded(
                   child: Slider(
                     value: volume.clamp(0.0, 2.0).toDouble(),
@@ -498,8 +568,11 @@ class _PersonRow extends StatelessWidget {
                 ),
                 SizedBox(
                   width: 48,
-                  child: Text('${(volume * 100).round()} %',
-                      textAlign: TextAlign.right, style: _soft(13)),
+                  child: Text(
+                    '${(volume * 100).round()} %',
+                    textAlign: TextAlign.right,
+                    style: _soft(13),
+                  ),
                 ),
               ],
             ),
@@ -518,39 +591,46 @@ class _PersonRow extends StatelessWidget {
     final err = await tools.lead(a, person.identity, reason: reason);
     if (!context.mounted) return;
     _say(
-        context,
-        err ??
-            switch (a) {
-              LeadAction.turn => '${person.name} ist jetzt dran.',
-              LeadAction.mute => '${person.name} ist stummgeschaltet.',
-              LeadAction.unmute => '${person.name} darf wieder sprechen.',
-              LeadAction.kick => '${person.name} wurde entfernt.',
-              LeadAction.report => 'Danke, die Meldung ist angekommen.',
-            });
+      context,
+      err ??
+          switch (a) {
+            LeadAction.turn => '${person.name} ist jetzt dran.',
+            LeadAction.mute => '${person.name} ist stummgeschaltet.',
+            LeadAction.unmute => '${person.name} darf wieder sprechen.',
+            LeadAction.kick => '${person.name} wurde entfernt.',
+            LeadAction.report => 'Danke, die Meldung ist angekommen.',
+          },
+    );
   }
 }
 
 /// Asks before removing or reporting. Returns the reason, null = cancelled.
 Future<String?> showLeadConfirm(
-    BuildContext context, String name, LeadAction a) {
+  BuildContext context,
+  String name,
+  LeadAction a,
+) {
   final ctrl = TextEditingController();
   final kick = a == LeadAction.kick;
   return showDialog<String>(
     context: context,
     builder: (ctx) => AlertDialog(
       backgroundColor: const Color(0xFF15131C),
-      title: Text(kick ? '$name entfernen?' : '$name melden?',
-          style: const TextStyle(color: Colors.white)),
+      title: Text(
+        kick ? '$name entfernen?' : '$name melden?',
+        style: const TextStyle(color: Colors.white),
+      ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-              kick
-                  ? 'Die Person verlässt das Live und kann '
-                      '30 Minuten lang nicht zurück.'
-                  : 'Das Team der Weltenbibliothek sieht sich die Meldung an.',
-              style: _soft()),
+            kick
+                ? 'Die Person verlässt das Live und kann '
+                    '30 Minuten lang nicht zurück.'
+                : 'Das Team der Weltenbibliothek sieht sich die Meldung an.',
+            style: _soft(),
+          ),
           if (!kick) ...[
             const SizedBox(height: 10),
             TextField(
@@ -567,8 +647,9 @@ Future<String?> showLeadConfirm(
       ),
       actions: [
         TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Abbrechen')),
+          onPressed: () => Navigator.pop(ctx),
+          child: const Text('Abbrechen'),
+        ),
         FilledButton(
           onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
           child: Text(kick ? 'Entfernen' : 'Melden'),
@@ -583,10 +664,18 @@ Future<String?> showLeadConfirm(
 // ═══════════════════════════════════════════════════════════════════════════
 
 class LiveBoardPanel extends StatefulWidget {
-  const LiveBoardPanel({super.key, required this.tools, required this.world});
+  const LiveBoardPanel({
+    super.key,
+    required this.tools,
+    required this.world,
+    this.sources = true,
+  });
 
   final LiveToolsService tools;
   final String world;
+
+  /// False shows only the votes, for the "Umfrage" button of every world.
+  final bool sources;
 
   @override
   State<LiveBoardPanel> createState() => _LiveBoardPanelState();
@@ -623,8 +712,9 @@ class _LiveBoardPanelState extends State<LiveBoardPanel> {
   }
 
   void _addPoll() {
-    final err = widget.tools
-        .startPoll(_question.text, [for (final c in _options) c.text]);
+    final err = widget.tools.startPoll(_question.text, [
+      for (final c in _options) c.text,
+    ]);
     if (err != null) {
       _say(context, err);
       return;
@@ -648,48 +738,63 @@ class _LiveBoardPanelState extends State<LiveBoardPanel> {
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
           children: [
-            Row(
-              children: [
-                Expanded(
-                    child: Text('Quellen',
-                        style: _soft(13).copyWith(color: _gold))),
-                TextButton.icon(
-                  onPressed: () =>
-                      setState(() => _addingSource = !_addingSource),
-                  icon: Icon(
+            if (widget.sources) ...[
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Quellen',
+                      style: _soft(13).copyWith(color: _gold),
+                    ),
+                  ),
+                  TextButton.icon(
+                    onPressed: () =>
+                        setState(() => _addingSource = !_addingSource),
+                    icon: Icon(
                       _addingSource ? Icons.close_rounded : Icons.add_rounded,
                       size: 18,
-                      color: _gold),
-                  label: Text(_addingSource ? 'Abbrechen' : 'Quelle teilen',
-                      style: const TextStyle(color: _gold)),
-                ),
-              ],
-            ),
-            if (_addingSource) _sourceForm(accent),
-            if (sources.isEmpty && !_addingSource)
-              Text(
-                  'Noch keine Quelle. Teile einen Link, alle sehen ihn sofort.',
-                  style: _soft()),
-            for (final s in sources)
-              _SourceRow(
-                source: s,
-                canRemove: s.byIdentity == t.localIdentity || t.isLeader,
-                onRemove: () => t.removeSource(s),
+                      color: _gold,
+                    ),
+                    label: Text(
+                      _addingSource ? 'Abbrechen' : 'Quelle teilen',
+                      style: const TextStyle(color: _gold),
+                    ),
+                  ),
+                ],
               ),
-            const SizedBox(height: 18),
+              if (_addingSource) _sourceForm(accent),
+              if (sources.isEmpty && !_addingSource)
+                Text(
+                  'Noch keine Quelle. Teile einen Link, alle sehen ihn sofort.',
+                  style: _soft(),
+                ),
+              for (final s in sources)
+                _SourceRow(
+                  source: s,
+                  canRemove: s.byIdentity == t.localIdentity || t.isLeader,
+                  onRemove: () => t.removeSource(s),
+                ),
+            ],
+            if (widget.sources) const SizedBox(height: 18),
             Row(
               children: [
                 Expanded(
-                    child: Text('Abstimmungen',
-                        style: _soft(13).copyWith(color: _gold))),
+                  child: Text(
+                    'Abstimmungen',
+                    style: _soft(13).copyWith(color: _gold),
+                  ),
+                ),
                 TextButton.icon(
                   onPressed: () => setState(() => _addingPoll = !_addingPoll),
                   icon: Icon(
-                      _addingPoll ? Icons.close_rounded : Icons.add_rounded,
-                      size: 18,
-                      color: _gold),
-                  label: Text(_addingPoll ? 'Abbrechen' : 'Frage stellen',
-                      style: const TextStyle(color: _gold)),
+                    _addingPoll ? Icons.close_rounded : Icons.add_rounded,
+                    size: 18,
+                    color: _gold,
+                  ),
+                  label: Text(
+                    _addingPoll ? 'Abbrechen' : 'Frage stellen',
+                    style: const TextStyle(color: _gold),
+                  ),
                 ),
               ],
             ),
@@ -723,7 +828,9 @@ class _LiveBoardPanelState extends State<LiveBoardPanel> {
             ),
             const SizedBox(height: 10),
             FilledButton(
-                onPressed: _addSource, child: const Text('Mit allen teilen')),
+              onPressed: _addSource,
+              child: const Text('Mit allen teilen'),
+            ),
           ],
         ),
       );
@@ -745,14 +852,17 @@ class _LiveBoardPanelState extends State<LiveBoardPanel> {
                 maxLength: maxPollOption,
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
-                    labelText: i < 2
-                        ? 'Antwort ${i + 1}'
-                        : 'Antwort ${i + 1} (freiwillig)',
-                    counterText: ''),
+                  labelText: i < 2
+                      ? 'Antwort ${i + 1}'
+                      : 'Antwort ${i + 1} (freiwillig)',
+                  counterText: '',
+                ),
               ),
             const SizedBox(height: 8),
             FilledButton(
-                onPressed: _addPoll, child: const Text('Abstimmung starten')),
+              onPressed: _addPoll,
+              child: const Text('Abstimmung starten'),
+            ),
           ],
         ),
       );
@@ -784,25 +894,33 @@ class _SourceRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(source.title, style: _strong),
-                  Text('$host · geteilt von ${source.byName}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: _soft(13)),
+                  Text(
+                    '$host · geteilt von ${source.byName}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: _soft(13),
+                  ),
                 ],
               ),
             ),
           ),
           IconButton(
             tooltip: 'Link öffnen',
-            icon: const Icon(Icons.open_in_new_rounded,
-                size: 18, color: Colors.white70),
+            icon: const Icon(
+              Icons.open_in_new_rounded,
+              size: 18,
+              color: Colors.white70,
+            ),
             onPressed: () => _openLink(context, source.url),
           ),
           if (canRemove)
             IconButton(
               tooltip: 'Von der Tafel nehmen',
-              icon: const Icon(Icons.delete_outline_rounded,
-                  size: 18, color: Colors.white54),
+              icon: const Icon(
+                Icons.delete_outline_rounded,
+                size: 18,
+                color: Colors.white54,
+              ),
               onPressed: onRemove,
             ),
         ],
@@ -812,8 +930,11 @@ class _SourceRow extends StatelessWidget {
 }
 
 class _PollCard extends StatelessWidget {
-  const _PollCard(
-      {required this.poll, required this.tools, required this.accent});
+  const _PollCard({
+    required this.poll,
+    required this.tools,
+    required this.accent,
+  });
 
   final LivePoll poll;
   final LiveToolsService tools;
@@ -838,9 +959,10 @@ class _PollCard extends StatelessWidget {
         children: [
           Text(poll.question, style: _strong),
           Text(
-              '${poll.closed ? 'Beendet' : 'Läuft'} · gefragt von ${poll.byName} · '
-              '${total == 1 ? '1 Stimme' : '$total Stimmen'}',
-              style: _soft(13)),
+            '${poll.closed ? 'Beendet' : 'Läuft'} · gefragt von ${poll.byName} · '
+            '${total == 1 ? '1 Stimme' : '$total Stimmen'}',
+            style: _soft(13),
+          ),
           const SizedBox(height: 8),
           for (var i = 0; i < poll.options.length; i++)
             InkWell(
@@ -854,21 +976,28 @@ class _PollCard extends StatelessWidget {
                     Row(
                       children: [
                         Icon(
-                            mine == i
-                                ? Icons.check_circle_rounded
-                                : Icons.radio_button_unchecked_rounded,
-                            size: 18,
-                            color: mine == i ? _gold : Colors.white54),
+                          mine == i
+                              ? Icons.check_circle_rounded
+                              : Icons.radio_button_unchecked_rounded,
+                          size: 18,
+                          color: mine == i ? _gold : Colors.white54,
+                        ),
                         const SizedBox(width: 8),
                         Expanded(
-                            child: Text(poll.options[i],
-                                style: const TextStyle(
-                                    color: Colors.white, fontSize: 14))),
+                          child: Text(
+                            poll.options[i],
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
                         Text(
-                            total == 0
-                                ? '0 %'
-                                : '${(counts[i] * 100 / total).round()} %',
-                            style: _soft(13)),
+                          total == 0
+                              ? '0 %'
+                              : '${(counts[i] * 100 / total).round()} %',
+                          style: _soft(13),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 4),
@@ -891,13 +1020,19 @@ class _PollCard extends StatelessWidget {
               children: [
                 if (!poll.closed)
                   TextButton(
-                      onPressed: () => tools.closePoll(poll),
-                      child: const Text('Beenden',
-                          style: TextStyle(color: _gold))),
+                    onPressed: () => tools.closePoll(poll),
+                    child: const Text(
+                      'Beenden',
+                      style: TextStyle(color: _gold),
+                    ),
+                  ),
                 TextButton(
-                    onPressed: () => tools.removePoll(poll),
-                    child: const Text('Entfernen',
-                        style: TextStyle(color: Colors.white60))),
+                  onPressed: () => tools.removePoll(poll),
+                  child: const Text(
+                    'Entfernen',
+                    style: TextStyle(color: Colors.white60),
+                  ),
+                ),
               ],
             ),
         ],
@@ -976,9 +1111,12 @@ class _LiveCheckPanelState extends State<LiveCheckPanel> {
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
-                      onPressed: t.clearCheck,
-                      child: const Text('Ergebnis schließen',
-                          style: TextStyle(color: Colors.white60))),
+                    onPressed: t.clearCheck,
+                    child: const Text(
+                      'Ergebnis schließen',
+                      style: TextStyle(color: Colors.white60),
+                    ),
+                  ),
                 ),
               const Divider(color: Colors.white12, height: 24),
             ],
@@ -997,12 +1135,13 @@ class _LiveCheckPanelState extends State<LiveCheckPanel> {
             Row(
               children: [
                 Switch(
-                    value: _withAi,
-                    onChanged:
-                        _busy ? null : (v) => setState(() => _withAi = v)),
+                  value: _withAi,
+                  onChanged: _busy ? null : (v) => setState(() => _withAi = v),
+                ),
                 const SizedBox(width: 8),
                 Expanded(
-                    child: Text('KI schaut zusätzlich drauf', style: _soft())),
+                  child: Text('KI schaut zusätzlich drauf', style: _soft()),
+                ),
               ],
             ),
             const SizedBox(height: 6),
@@ -1012,9 +1151,10 @@ class _LiveCheckPanelState extends State<LiveCheckPanel> {
             ),
             const SizedBox(height: 8),
             Text(
-                'Jedes Handy prüft den Text selbst. Das Ergebnis ist ein '
-                'Hinweis, kein Beweis.',
-                style: _soft(13)),
+              'Jedes Handy prüft den Text selbst. Das Ergebnis ist ein '
+              'Hinweis, kein Beweis.',
+              style: _soft(13),
+            ),
           ],
         );
       },
@@ -1046,11 +1186,14 @@ class _CheckResult extends StatelessWidget {
             color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Text.rich(_marked(r),
-              style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.88),
-                  fontSize: 14,
-                  height: 1.5)),
+          child: Text.rich(
+            _marked(r),
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: 0.88),
+              fontSize: 14,
+              height: 1.5,
+            ),
+          ),
         ),
         const SizedBox(height: 10),
         Text(level, style: _strong),
@@ -1061,12 +1204,14 @@ class _CheckResult extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                    '${f.technique.name}${f.fromAi ? ' (KI)' : ''}'
-                    ' · ${f.hits.length == 1 ? '1 Stelle' : '${f.hits.length} Stellen'}',
-                    style: const TextStyle(
-                        color: _gold,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600)),
+                  '${f.technique.name}${f.fromAi ? ' (KI)' : ''}'
+                  ' · ${f.hits.length == 1 ? '1 Stelle' : '${f.hits.length} Stellen'}',
+                  style: const TextStyle(
+                    color: _gold,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
                 Text(f.reason ?? f.technique.explain, style: _soft()),
                 Text('Schutz: ${f.technique.protect}', style: _soft(13)),
               ],
@@ -1085,13 +1230,15 @@ class _CheckResult extends StatelessWidget {
       if (m.hit.start > at) {
         spans.add(TextSpan(text: text.substring(at, m.hit.start)));
       }
-      spans.add(TextSpan(
-        text: text.substring(m.hit.start, m.hit.end),
-        style: TextStyle(
-          backgroundColor: _gold.withValues(alpha: 0.28),
-          color: Colors.white,
+      spans.add(
+        TextSpan(
+          text: text.substring(m.hit.start, m.hit.end),
+          style: TextStyle(
+            backgroundColor: _gold.withValues(alpha: 0.28),
+            color: Colors.white,
+          ),
         ),
-      ));
+      );
       at = m.hit.end;
     }
     if (at < text.length) spans.add(TextSpan(text: text.substring(at)));
@@ -1105,8 +1252,15 @@ class _CheckResult extends StatelessWidget {
 
 /// A text to read together: the original of a teaching or a whole book.
 class LiveWork {
-  const LiveWork(this.id, this.title, this.author, this.world, this.asset,
-      {this.source, this.book = false});
+  const LiveWork(
+    this.id,
+    this.title,
+    this.author,
+    this.world,
+    this.asset, {
+    this.source,
+    this.book = false,
+  });
 
   final String id;
   final String title;
@@ -1125,8 +1279,15 @@ final List<LiveWork> _works = [
       LiveWork(l.id, l.title, l.author, l.world, asset, source: l.source),
   for (final b in buchKatalog)
     if (!alleLehren.any((l) => l.id == b.id))
-      LiveWork(b.id, b.titel, b.autor, b.welt, 'buch:${b.id}',
-          source: b.quelle, book: true),
+      LiveWork(
+        b.id,
+        b.titel,
+        b.autor,
+        b.welt,
+        'buch:${b.id}',
+        source: b.quelle,
+        book: true,
+      ),
 ];
 
 /// Works offered in the room of one world.
@@ -1203,23 +1364,30 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
       children: [
         if (unknownWork)
-          Text('Diese App kennt den Text noch nicht. Bitte aktualisieren.',
-              style: _soft()),
+          Text(
+            'Diese App kennt den Text noch nicht. Bitte aktualisieren.',
+            style: _soft(),
+          ),
         if (pick == null) ...[
           Text(
-              'Wähle einen Text. Alle sehen dieselbe Stelle und blättern '
-              'mit, wenn du weiterliest.',
-              style: _soft()),
+            'Wähle einen Text. Alle sehen dieselbe Stelle und blättern '
+            'mit, wenn du weiterliest.',
+            style: _soft(),
+          ),
           const SizedBox(height: 8),
           for (final l in liveReadingWorks(widget.world))
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.menu_book_rounded, color: _gold),
               title: Text(l.title, style: _strong),
-              subtitle: Text(l.book ? 'Ganzes Buch · ${l.author}' : l.author,
-                  style: _soft(14)),
-              trailing: const Icon(Icons.chevron_right_rounded,
-                  color: Colors.white54),
+              subtitle: Text(
+                l.book ? 'Ganzes Buch · ${l.author}' : l.author,
+                style: _soft(14),
+              ),
+              trailing: const Icon(
+                Icons.chevron_right_rounded,
+                color: Colors.white54,
+              ),
               onTap: () => setState(() => _pickWork = l.id),
             ),
         ] else
@@ -1238,15 +1406,18 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                        'Der Text ließ sich nicht laden. Prüfe die '
-                        'Verbindung und versuch es noch einmal.',
-                        style: _soft()),
+                      'Der Text ließ sich nicht laden. Prüfe die '
+                      'Verbindung und versuch es noch einmal.',
+                      style: _soft(),
+                    ),
                     TextButton(
                       onPressed: () => setState(() {
                         _texts.remove(pick.id);
                       }),
-                      child: const Text('Noch einmal',
-                          style: TextStyle(color: _gold)),
+                      child: const Text(
+                        'Noch einmal',
+                        style: TextStyle(color: _gold),
+                      ),
                     ),
                   ],
                 );
@@ -1256,10 +1427,15 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
                 children: [
                   TextButton.icon(
                     onPressed: () => setState(() => _pickWork = null),
-                    icon: const Icon(Icons.arrow_back_rounded,
-                        size: 18, color: _gold),
-                    label: const Text('Andere Texte',
-                        style: TextStyle(color: _gold)),
+                    icon: const Icon(
+                      Icons.arrow_back_rounded,
+                      size: 18,
+                      color: _gold,
+                    ),
+                    label: const Text(
+                      'Andere Texte',
+                      style: TextStyle(color: _gold),
+                    ),
                   ),
                   Text(pick.title, style: _strong),
                   const SizedBox(height: 6),
@@ -1267,11 +1443,17 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(
-                          ch[i].$1.isEmpty ? 'Abschnitt ${i + 1}' : ch[i].$1,
-                          style: const TextStyle(
-                              color: Colors.white, fontSize: 14)),
-                      trailing: const Icon(Icons.record_voice_over_rounded,
-                          color: _gold, size: 18),
+                        ch[i].$1.isEmpty ? 'Abschnitt ${i + 1}' : ch[i].$1,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                        ),
+                      ),
+                      trailing: const Icon(
+                        Icons.record_voice_over_rounded,
+                        color: _gold,
+                        size: 18,
+                      ),
                       onTap: () {
                         if (!t.readAt(pick.id, i, 0)) {
                           _say(context, 'Gerade liest jemand anderes vor.');
@@ -1299,15 +1481,18 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
             child: Padding(
               padding: const EdgeInsets.all(20),
               child: Text(
-                  'Der Text ließ sich nicht laden. Prüfe die Verbindung.',
-                  style: _soft()),
+                'Der Text ließ sich nicht laden. Prüfe die Verbindung.',
+                style: _soft(),
+              ),
             ),
           );
         }
         final chapter = ch[r.chapter];
         final passages = readingPassages(chapter.$2);
-        final p =
-            r.paragraph.clamp(0, passages.isEmpty ? 0 : passages.length - 1);
+        final p = r.paragraph.clamp(
+          0,
+          passages.isEmpty ? 0 : passages.length - 1,
+        );
         final reader = t.isReader;
         final canMove = reader || t.isLeader;
         final lastChapter = r.chapter >= ch.length - 1;
@@ -1324,18 +1509,22 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
                       children: [
                         Text(work.title, style: _strong),
                         Text(
-                            '${chapter.$1.isEmpty ? 'Abschnitt ${r.chapter + 1}' : chapter.$1}'
-                            ' · Stelle ${p + 1} von ${passages.length}'
-                            ' · ${reader ? 'du liest vor' : 'liest: ${r.byName}'}',
-                            style: _soft(13)),
+                          '${chapter.$1.isEmpty ? 'Abschnitt ${r.chapter + 1}' : chapter.$1}'
+                          ' · Stelle ${p + 1} von ${passages.length}'
+                          ' · ${reader ? 'du liest vor' : 'liest: ${r.byName}'}',
+                          style: _soft(13),
+                        ),
                       ],
                     ),
                   ),
                   if (canMove)
                     TextButton(
-                        onPressed: t.stopReading,
-                        child: const Text('Beenden',
-                            style: TextStyle(color: Colors.white60))),
+                      onPressed: t.stopReading,
+                      child: const Text(
+                        'Beenden',
+                        style: TextStyle(color: Colors.white60),
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -1345,19 +1534,22 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
                 child: Text(
                   passages.isEmpty ? '' : passages[p],
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.92),
-                      fontSize: 18,
-                      height: 1.6),
+                    color: Colors.white.withValues(alpha: 0.92),
+                    fontSize: 18,
+                    height: 1.6,
+                  ),
                 ),
               ),
             ),
             if (work.source != null)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text('Quelle: ${work.source}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: _soft(12)),
+                child: Text(
+                  'Quelle: ${work.source}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: _soft(12),
+                ),
               ),
             if (canMove)
               Padding(
@@ -1371,10 +1563,14 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
                               if (p > 0) {
                                 t.readAt(work.id, r.chapter, p - 1);
                               } else {
-                                final prev =
-                                    readingPassages(ch[r.chapter - 1].$2);
-                                t.readAt(work.id, r.chapter - 1,
-                                    prev.isEmpty ? 0 : prev.length - 1);
+                                final prev = readingPassages(
+                                  ch[r.chapter - 1].$2,
+                                );
+                                t.readAt(
+                                  work.id,
+                                  r.chapter - 1,
+                                  prev.isEmpty ? 0 : prev.length - 1,
+                                );
                               }
                             },
                       icon: const Icon(Icons.arrow_back_rounded, size: 18),
@@ -1400,8 +1596,10 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
             else
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 6, 16, 12),
-                child: Text('Du folgst automatisch, wenn weitergelesen wird.',
-                    style: _soft(13)),
+                child: Text(
+                  'Du folgst automatisch, wenn weitergelesen wird.',
+                  style: _soft(13),
+                ),
               ),
           ],
         );

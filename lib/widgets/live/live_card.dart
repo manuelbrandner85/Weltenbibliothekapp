@@ -11,7 +11,7 @@ import '../../services/live_schedule_service.dart';
 import '../../services/shared_answers.dart';
 import '../../services/voice_session_service.dart';
 import '../../services/world_today.dart' show dayAndTime;
-import 'live_picture.dart';
+import 'live_stream_header.dart';
 
 class LiveCard extends StatefulWidget {
   const LiveCard({super.key, required this.world, required this.accent});
@@ -62,29 +62,31 @@ class _LiveCardState extends State<LiveCard> {
   }
 
   Future<void> _load() async {
-    final sessions =
-        await VoiceSessionService.instance.getActiveSessions(widget.world);
+    var present = _present;
+    try {
+      final sessions = await VoiceSessionService.instance.getActiveSessions(
+        widget.world,
+      );
+      present = [
+        for (final Map<dynamic, dynamic> p
+            in sessions[liveRoomName(widget.world)] ?? const [])
+          '${p['display_name'] ?? p['username'] ?? 'Mitglied'}',
+      ];
+    } catch (e) {
+      debugPrint('live people: $e');
+    }
     var dates = _dates;
     try {
       dates = await LiveScheduleService.instance.next(widget.world);
     } catch (e) {
       debugPrint('live dates: $e');
     }
+    // Also redraws the countdown once a minute.
     if (!mounted) return;
     setState(() {
-      _present = [
-        for (final p in sessions[liveRoomName(widget.world)] ?? const [])
-          '${p['display_name'] ?? p['username'] ?? 'Mitglied'}',
-      ];
+      _present = present;
       _dates = dates;
     });
-  }
-
-  String get _who {
-    if (_present.isEmpty) return 'Gerade ist niemand live.';
-    final names = _present.take(3).join(', ');
-    final more = _present.length - 3;
-    return more > 0 ? 'Live: $names und $more weitere' : 'Live: $names';
   }
 
   Future<void> _openDates() async {
@@ -95,95 +97,24 @@ class _LiveCardState extends State<LiveCard> {
       builder: (_) =>
           LiveDatesSheet(world: widget.world, accent: widget.accent),
     );
-    _load();
+    await _load();
   }
 
   @override
-  Widget build(BuildContext context) {
-    const small = TextStyle(color: Colors.white70, fontSize: 14);
-    final link = TextButton.styleFrom(
-      foregroundColor: Colors.white,
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      minimumSize: const Size(48, 48),
-      alignment: Alignment.centerLeft,
-    );
-    return ClipRect(
-      child: Stack(
-        children: [
-          Positioned.fill(child: LivePicture.room(widget.world, shade: 0.45)),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            liveRoomLabel(widget.world),
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          PlainText(_who,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: small),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    FilledButton(
-                      style: FilledButton.styleFrom(
-                        backgroundColor: widget.accent,
-                        foregroundColor: Colors.black,
-                        minimumSize: const Size(48, 48),
-                      ),
-                      onPressed: () => openLive(context, widget.world),
-                      child:
-                          Text(_present.isEmpty ? 'Live starten' : 'Beitreten'),
-                    ),
-                  ],
-                ),
-                Wrap(
-                  spacing: 16,
-                  children: [
-                    TextButton(
-                      style: link,
-                      onPressed: _openDates,
-                      child: PlainText(
-                        _dates.isEmpty
-                            ? 'Termin planen'
-                            : 'Nächster Termin: ${dayAndTime(_dates.first.when)}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    TextButton(
-                      style: link,
-                      onPressed: () => Navigator.of(context).push<void>(
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              LiveReplayLibraryScreen(world: widget.world),
-                        ),
-                      ),
-                      child: const Text('Aufzeichnungen ansehen'),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+  Widget build(BuildContext context) => LiveStreamHeader(
+        world: widget.world,
+        accent: widget.accent,
+        present: _present,
+        next: _dates.isEmpty ? null : _dates.first,
+        now: DateTime.now(),
+        onJoin: () => openLive(context, widget.world),
+        onDates: _openDates,
+        onReplays: () => Navigator.of(context).push<void>(
+          MaterialPageRoute(
+            builder: (_) => LiveReplayLibraryScreen(world: widget.world),
           ),
-        ],
-      ),
-    );
-  }
+        ),
+      );
 }
 
 /// Coming dates: say you are coming, add one, remove your own.
@@ -244,8 +175,15 @@ class _LiveDatesSheetState extends State<LiveDatesSheet> {
       initialTime: const TimeOfDay(hour: 20, minute: 0),
     );
     if (time == null || !mounted) return;
-    setState(() =>
-        _when = DateTime(day.year, day.month, day.day, time.hour, time.minute));
+    setState(
+      () => _when = DateTime(
+        day.year,
+        day.month,
+        day.day,
+        time.hour,
+        time.minute,
+      ),
+    );
   }
 
   Future<void> _change(Future<void> Function() action) async {
@@ -286,7 +224,11 @@ class _LiveDatesSheetState extends State<LiveDatesSheet> {
     return SafeArea(
       child: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(
-            20, 20, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
+          20,
+          20,
+          20,
+          20 + MediaQuery.viewInsetsOf(context).bottom,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
@@ -294,9 +236,10 @@ class _LiveDatesSheetState extends State<LiveDatesSheet> {
             Text(
               'Termine: ${liveRoomLabel(widget.world)}',
               style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600),
+                color: Colors.white,
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+              ),
             ),
             const SizedBox(height: 8),
             if (dates == null)
@@ -305,8 +248,10 @@ class _LiveDatesSheetState extends State<LiveDatesSheet> {
                 child: Center(child: CircularProgressIndicator()),
               )
             else if (dates.isEmpty)
-              const Text('Noch ist nichts geplant.',
-                  style: TextStyle(color: Colors.white70, fontSize: 16))
+              const Text(
+                'Noch ist nichts geplant.',
+                style: TextStyle(color: Colors.white70, fontSize: 16),
+              )
             else
               for (final d in dates)
                 _DateRow(
@@ -315,7 +260,8 @@ class _LiveDatesSheetState extends State<LiveDatesSheet> {
                   accent: widget.accent,
                   onRemove: d.mine && !_busy
                       ? () => _change(
-                          () => LiveScheduleService.instance.remove(d.id))
+                            () => LiveScheduleService.instance.remove(d.id),
+                          )
                       : null,
                 ),
             const SizedBox(height: 16),
@@ -330,12 +276,13 @@ class _LiveDatesSheetState extends State<LiveDatesSheet> {
             ),
             OutlinedButton(
               style: OutlinedButton.styleFrom(
-                  foregroundColor: Colors.white,
-                  minimumSize: const Size(48, 48)),
+                foregroundColor: Colors.white,
+                minimumSize: const Size(48, 48),
+              ),
               onPressed: _busy ? null : _pick,
-              child: Text(_when == null
-                  ? 'Tag und Uhrzeit wählen'
-                  : dayAndTime(_when!)),
+              child: Text(
+                _when == null ? 'Tag und Uhrzeit wählen' : dayAndTime(_when!),
+              ),
             ),
             const SizedBox(height: 8),
             FilledButton(
@@ -350,8 +297,10 @@ class _LiveDatesSheetState extends State<LiveDatesSheet> {
             if (_error != null)
               Padding(
                 padding: const EdgeInsets.only(top: 12),
-                child: Text(_error!,
-                    style: const TextStyle(color: Colors.orangeAccent)),
+                child: Text(
+                  _error!,
+                  style: const TextStyle(color: Colors.orangeAccent),
+                ),
               ),
           ],
         ),
@@ -361,8 +310,12 @@ class _LiveDatesSheetState extends State<LiveDatesSheet> {
 }
 
 class _DateRow extends StatefulWidget {
-  const _DateRow(
-      {super.key, required this.date, required this.accent, this.onRemove});
+  const _DateRow({
+    super.key,
+    required this.date,
+    required this.accent,
+    this.onRemove,
+  });
 
   final LiveSchedule date;
   final Color accent;
@@ -411,23 +364,28 @@ class _DateRowState extends State<_DateRow> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      PlainText(widget.date.topic,
-                          style: const TextStyle(
-                              color: Colors.white, fontSize: 16)),
+                      PlainText(
+                        widget.date.topic,
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 16),
+                      ),
                       PlainText(
                         '${dayAndTime(widget.date.when)}, '
                         'von ${widget.date.by.isEmpty ? 'einem Mitglied' : widget.date.by}',
                         style: const TextStyle(
                             color: Colors.white70, fontSize: 14),
                       ),
-                      Text(people,
-                          style: const TextStyle(
-                              color: Colors.white60, fontSize: 14)),
+                      Text(
+                        people,
+                        style: const TextStyle(
+                            color: Colors.white60, fontSize: 14),
+                      ),
                       if (widget.onRemove != null)
                         TextButton(
                           style: TextButton.styleFrom(
-                              padding: EdgeInsets.zero,
-                              foregroundColor: Colors.white70),
+                            padding: EdgeInsets.zero,
+                            foregroundColor: Colors.white70,
+                          ),
                           onPressed: widget.onRemove,
                           child: const Text('Termin löschen'),
                         ),
@@ -436,8 +394,9 @@ class _DateRowState extends State<_DateRow> {
                 ),
                 OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                      foregroundColor: coming ? widget.accent : Colors.white,
-                      minimumSize: const Size(48, 48)),
+                    foregroundColor: coming ? widget.accent : Colors.white,
+                    minimumSize: const Size(48, 48),
+                  ),
                   onPressed: () => _toggle(coming),
                   child: Text(coming ? 'Wird erinnert' : 'Erinnern'),
                 ),
