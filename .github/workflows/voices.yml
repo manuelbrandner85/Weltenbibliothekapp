@@ -31,19 +31,17 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {path: out, merge-multiple: true}
       - run: |
-          cd out && git init -q -b voices-ref && git add -A
+          cd out && git init -q -b voices-ref-neu && git add -A
           git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Stimmen"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voices-ref
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voices-ref-neu
   lines:
-    needs: save
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
     steps:
       - uses: actions/checkout@v4
-      - run: git fetch -q --depth 1 origin voices-ref && git archive FETCH_HEAD | tar -x -C ref
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: |
@@ -53,7 +51,7 @@ jobs:
           pip install -q qwen-tts==0.1.1 faster-whisper soundfile
       - run: |
           set -o pipefail
-          python make.py ${{ matrix.shard }} 16 lines 2>&1 | tee log.txt || { tail -n 12 log.txt | cut -c1-600 | while read -r l; do echo "::error::$l"; done; exit 1; }
+          python make.py ${{ matrix.shard }} 10 lines 2>&1 | tee log.txt || { tail -n 12 log.txt | cut -c1-600 | while read -r l; do echo "::error::$l"; done; exit 1; }
       - if: always()
         uses: actions/upload-artifact@v4
         with: {name: 'lines-${{ matrix.shard }}', path: out}
@@ -65,6 +63,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {path: out, pattern: lines-*, merge-multiple: true}
       - run: |
-          cd out && rm -f *.wav && git init -q -b voices-out && git add -A
+          cd out && rm -f *.wav && git init -q -b voices-out-neu && git add -A
           git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Stimmen"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voices-out
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voices-out-neu
