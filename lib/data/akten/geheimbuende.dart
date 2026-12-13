@@ -7,13 +7,13 @@ const _ilLmu = AktenQuelle(
 
 const _ilEngel = AktenQuelle(
   'Leopold Engel: Geschichte des Illuminaten-Ordens, 1906, mit dem Wortlaut '
-  'der Verbote',
+      'der Verbote',
   'https://de.wikisource.org/wiki/Geschichte_des_Illuminaten-Ordens/Die_Ordensverfolgung_in_Bayern',
 );
 
 const _ilErfurt = AktenQuelle(
   'Universität Erfurt, Forschungszentrum Gotha: 250 Jahre Illuminatenorden, '
-  '2026',
+      '2026',
   'https://www.uni-erfurt.de/universitaet/arbeiten-an-der-universitaet/personal-und-kompetenzentwicklung/veranstaltungen/event-detail/250-jahre-illuminatenorden-neue-forschung-rueckt-gotha-ins-zentrum',
 );
 
@@ -39,7 +39,7 @@ const _frUshmm = AktenQuelle(
 
 const _frVat = AktenQuelle(
   'Vatikan, Kongregation für die Glaubenslehre: Erklärung vom 26. November '
-  '1983',
+      '1983',
   'https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19831126_declaration-masonic_ge.html',
 );
 
@@ -55,7 +55,7 @@ const _frAllg = AktenQuelle(
 
 const _frProt = AktenQuelle(
   'United States Holocaust Memorial Museum: Die „Protokolle der Weisen von '
-  'Zion“',
+      'Zion“',
   'https://encyclopedia.ushmm.org/content/en/article/protocols-of-the-elders-of-zion',
 );
 
@@ -106,7 +106,7 @@ const _saHilfe = AktenQuelle(
 
 const _saLan = AktenQuelle(
   'FBI, Kenneth Lanning: Investigator’s Guide to Allegations of „Ritual“ '
-  'Child Abuse, Januar 1992',
+      'Child Abuse, Januar 1992',
   'https://www.ojp.gov/pdffiles1/Digitization/136592NCJRS.pdf',
 );
 
@@ -146,8 +146,7 @@ const geheimbuendeBereich = AktenBereich(
       titel: 'Der Illuminatenorden',
       zeit: '1776 bis 1787',
       kurz: 'Elf Jahre Orden, 250 Jahre Erzählung',
-      erzaehlt:
-          'Kaum ein Name taucht in Videos so oft auf. Erzählt wird, der '
+      erzaehlt: 'Kaum ein Name taucht in Videos so oft auf. Erzählt wird, der '
           'Orden sei nach dem Verbot nur abgetaucht und lenke seither '
           'Revolutionen, Banken und Popmusik. Die ersten, die so etwas '
           'schrieben, waren der frühere Jesuit Augustin Barruel und der '
@@ -156,8 +155,7 @@ const geheimbuendeBereich = AktenBereich(
           'Auge und Pyramide auf der Ein-Dollar-Note als ihr Zeichen. Viele '
           'Erzähler verweisen auch auf das Gründungsdatum 1. Mai 1776, zwei '
           'Monate vor der Unabhängigkeitserklärung der USA.',
-      unterlagen:
-          'Adam Weishaupt, Professor für Kirchenrecht in Ingolstadt, '
+      unterlagen: 'Adam Weishaupt, Professor für Kirchenrecht in Ingolstadt, '
           'gründete den Bund am 1. Mai 1776 mit fünf Studenten. Die '
           'Universität München beschreibt sein Ziel so: Eine durch Erziehung '
           'und Überwachung geformte Elite sollte Schlüsselstellen im Staat '
@@ -174,8 +172,7 @@ const geheimbuendeBereich = AktenBereich(
         datei: 'akten/geheimbuende_1.webp',
         breite: 670,
         hoehe: 1327,
-        text:
-            'Titelblatt von Weishaupts Verteidigungsschrift, 1788. Die Eule '
+        text: 'Titelblatt von Weishaupts Verteidigungsschrift, 1788. Die Eule '
             'auf dem Buch war das Zeichen des Ordens.',
         herkunft: 'Adam Weishaupt, 1788, gemeinfrei',
         url: 'https://commons.wikimedia.org/wiki/File:Minerval_insignia.png',
@@ -184,12 +181,12 @@ const geheimbuendeBereich = AktenBereich(
         AktenStation(
           '1. Mai 1776',
           'Weishaupt gründet den Bund der Perfektibilisten, der später '
-          'Illuminatenorden heißt.',
+              'Illuminatenorden heißt.',
         ),
         AktenStation(
           '1780',
           'Etwa 60 Mitglieder. Adolph Freiherr Knigge tritt ein und wirbt '
-          'erfolgreich unter Freimaurern.',
+              'erfolgreich unter Freimaurern.',
         ),
         AktenStation(
           '1784',
@@ -202,12 +199,12 @@ const geheimbuendeBereich = AktenBereich(
         AktenStation(
           '2. März 1785',
           'Das zweite Edikt nennt Illuminaten und Freimaurer. Weishaupt '
-          'verliert seinen Lehrstuhl und flieht.',
+              'verliert seinen Lehrstuhl und flieht.',
         ),
         AktenStation(
           'März 1787',
           'Die Regierung veröffentlicht die „Originalschriften“ aus den '
-          'Hausdurchsuchungen.',
+              'Hausdurchsuchungen.',
         ),
         AktenStation(
           '16. August 1787',
@@ -218,11 +215,11 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Wie der Orden arbeitete',
           'Neue Mitglieder kamen in Minervalkirchen, lasen vorgeschriebene '
-          'Bücher und schrieben Berichte über sich und andere. Alle trugen '
-          'Decknamen, Weishaupt hieß Spartacus. Niederlassungen oder '
-          'einzelne Mitglieder sind an etwa 90 Orten bekannt, allein in Wien '
-          'waren es vier Gruppen. Auch Goethe, Herder und Herzog Ernst von '
-          'Sachsen-Gotha gehörten zeitweise dazu.',
+              'Bücher und schrieben Berichte über sich und andere. Alle trugen '
+              'Decknamen, Weishaupt hieß Spartacus. Niederlassungen oder '
+              'einzelne Mitglieder sind an etwa 90 Orten bekannt, allein in Wien '
+              'waren es vier Gruppen. Auch Goethe, Herder und Herzog Ernst von '
+              'Sachsen-Gotha gehörten zeitweise dazu.',
           quellen: [
             _ilWiki,
           ],
@@ -231,8 +228,7 @@ const geheimbuendeBereich = AktenBereich(
               datei: 'akten/geheimbuende_3.webp',
               breite: 452,
               hoehe: 596,
-              text:
-                  'Adolph Freiherr Knigge, der erfolgreichste Werber des '
+              text: 'Adolph Freiherr Knigge, der erfolgreichste Werber des '
                   'Ordens.',
               herkunft: 'Unbekannter Maler, Wikimedia Commons, gemeinfrei',
               url:
@@ -243,10 +239,10 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Der Wortlaut der Verbote',
           'Das Edikt vom 22. Juni 1784 erklärt jede Verbindung ohne '
-          '„öffentliche Authorität“ für verdächtig und gefährlich. Am 16. '
-          'August 1785 folgten Strafen für Beamte, die sich nicht meldeten, '
-          'und Belohnungen für Anzeigen. Wer anzeigte, dessen Name blieb '
-          'geheim. Der Text steht in der Darstellung von Leopold Engel.',
+              '„öffentliche Authorität“ für verdächtig und gefährlich. Am 16. '
+              'August 1785 folgten Strafen für Beamte, die sich nicht meldeten, '
+              'und Belohnungen für Anzeigen. Wer anzeigte, dessen Name blieb '
+              'geheim. Der Text steht in der Darstellung von Leopold Engel.',
           quellen: [
             _ilEngel,
           ],
@@ -255,8 +251,7 @@ const geheimbuendeBereich = AktenBereich(
               datei: 'akten/geheimbuende_2.webp',
               breite: 395,
               hoehe: 553,
-              text:
-                  'Kurfürst Karl Theodor von Bayern, der die geheimen '
+              text: 'Kurfürst Karl Theodor von Bayern, der die geheimen '
                   'Verbindungen verbot.',
               herkunft: 'Heinrich Carl Brandt, gemeinfrei',
               url:
@@ -267,10 +262,10 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Die beschlagnahmten Papiere',
           'Bei dem Hofrat Franz Xaver von Zwackh fanden die Behörden Briefe, '
-          'Gradtexte und Listen. Die Regierung druckte sie, damit jeder sie '
-          'prüfen konnte. Eine zweite große Sammlung, die Schwedenkiste, kam '
-          'aus Gotha und ist seit 1990 zugänglich. Aus ihr stammt viel von '
-          'dem, was Forscher heute über die letzten Jahre wissen.',
+              'Gradtexte und Listen. Die Regierung druckte sie, damit jeder sie '
+              'prüfen konnte. Eine zweite große Sammlung, die Schwedenkiste, kam '
+              'aus Gotha und ist seit 1990 zugänglich. Aus ihr stammt viel von '
+              'dem, was Forscher heute über die letzten Jahre wissen.',
           quellen: [
             _ilWiki,
             _ilErfurt,
@@ -279,10 +274,10 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Auge und Pyramide',
           'Die Verbindung zur Ein-Dollar-Note ist vor allem durch Romane '
-          'bekannt geworden, ebenso die Zahl 23. In den überlieferten '
-          'Papieren des Ordens kommen diese Zeichen nicht vor. Dort steht '
-          'nur die Eule der Minerva, das Tier der römischen Göttin der '
-          'Weisheit.',
+              'bekannt geworden, ebenso die Zahl 23. In den überlieferten '
+              'Papieren des Ordens kommen diese Zeichen nicht vor. Dort steht '
+              'nur die Eule der Minerva, das Tier der römischen Göttin der '
+              'Weisheit.',
           quellen: [
             _ilWiki,
           ],
@@ -372,13 +367,13 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Was im Pergament von Chinon steht',
           'Das Blatt trägt im Archiv die Nummer D 217, eine Abschrift D 218. '
-          'De Molay sagte aus, er sei nicht durch Drohung zum Geständnis '
-          'gebracht worden. Mehrere Befragte gaben zu, Christus bei der '
-          'Aufnahme verleugnet zu haben, aber nur mit Worten. Nur Hugues de '
-          'Pairaud wollte den Kopf eines Götzen gesehen haben. Die Kardinäle '
-          'nahmen sie wieder in die Gemeinschaft der Kirche auf. Schon 1693 '
-          'hatte Étienne Baluze einen Brief der Kardinäle gedruckt, in dem '
-          'sie dem König von der Lossprechung berichten.',
+              'De Molay sagte aus, er sei nicht durch Drohung zum Geständnis '
+              'gebracht worden. Mehrere Befragte gaben zu, Christus bei der '
+              'Aufnahme verleugnet zu haben, aber nur mit Worten. Nur Hugues de '
+              'Pairaud wollte den Kopf eines Götzen gesehen haben. Die Kardinäle '
+              'nahmen sie wieder in die Gemeinschaft der Kirche auf. Schon 1693 '
+              'hatte Étienne Baluze einen Brief der Kardinäle gedruckt, in dem '
+              'sie dem König von der Lossprechung berichten.',
           quellen: [
             _teChinon,
           ],
@@ -386,10 +381,10 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Warum der König zugriff',
           'Die Templer verwalteten Geld und erfanden eine Art Kreditbrief. '
-          'Rund 15.000 Mitglieder betreuten etwa 9.000 Besitzungen in ganz '
-          'Europa. Viele sehen in diesem Reichtum das Motiv des Königs. '
-          'Todesurteile wurden nur in Frankreich vollstreckt, am Papstsitz '
-          'Avignon kein einziges.',
+              'Rund 15.000 Mitglieder betreuten etwa 9.000 Besitzungen in ganz '
+              'Europa. Viele sehen in diesem Reichtum das Motiv des Königs. '
+              'Todesurteile wurden nur in Frankreich vollstreckt, am Papstsitz '
+              'Avignon kein einziges.',
           quellen: [
             _teWiki,
           ],
@@ -398,8 +393,7 @@ const geheimbuendeBereich = AktenBereich(
               datei: 'akten/geheimbuende_4.webp',
               breite: 500,
               hoehe: 370,
-              text:
-                  'Verbrennung von Templern, Zeichnung aus einer Chronik des '
+              text: 'Verbrennung von Templern, Zeichnung aus einer Chronik des '
                   '14. Jahrhunderts.',
               herkunft: 'Unbekannter Zeichner, 14. Jahrhundert, gemeinfrei',
               url:
@@ -410,18 +404,17 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Was aus den Templern wurde',
           'Überlebende Brüder schlossen sich anderen Orden an, in '
-          'Deutschland teilweise dem Deutschen Orden. In Portugal ging aus '
-          'ehemaligen Templern der Christusorden hervor. Dass Freimaurer von '
-          'ihnen abstammen, schrieb im 18. Jahrhundert als einer der Ersten '
-          'der Freiherr von Hund. Er berief sich auf unbekannte Obere, die '
-          'nur er kenne.',
+              'Deutschland teilweise dem Deutschen Orden. In Portugal ging aus '
+              'ehemaligen Templern der Christusorden hervor. Dass Freimaurer von '
+              'ihnen abstammen, schrieb im 18. Jahrhundert als einer der Ersten '
+              'der Freiherr von Hund. Er berief sich auf unbekannte Obere, die '
+              'nur er kenne.',
           quellen: [
             _teWiki,
           ],
         ),
       ],
-      frage:
-          'Wem würdest du ein Geständnis glauben, das unter Folter entstand '
+      frage: 'Wem würdest du ein Geständnis glauben, das unter Folter entstand '
           'und später widerrufen wurde?',
       quellen: [
         _teChinon,
@@ -458,8 +451,7 @@ const geheimbuendeBereich = AktenBereich(
         datei: 'akten/geheimbuende_6.webp',
         breite: 852,
         hoehe: 1137,
-        text:
-            'Das Londoner Wirtshaus „Goose and Gridiron“, in dem 1717 die '
+        text: 'Das Londoner Wirtshaus „Goose and Gridiron“, in dem 1717 die '
             'Großloge gegründet wurde.',
         herkunft: 'Unbekannter Zeichner, Wikimedia Commons, gemeinfrei',
         url: 'https://commons.wikimedia.org/wiki/File:Goose_and_Gridiron.jpg',
@@ -480,7 +472,7 @@ const geheimbuendeBereich = AktenBereich(
         AktenStation(
           'Anfang 1934',
           'Das Parteigericht der NSDAP schließt Freimaurer aus, die 1933 '
-          'noch in einer Loge waren.',
+              'noch in einer Loge waren.',
         ),
         AktenStation(
           '17. August 1935',
@@ -489,7 +481,7 @@ const geheimbuendeBereich = AktenBereich(
         AktenStation(
           '1940 und 1941',
           'In Paris und Brüssel zeigen die Besatzer Ausstellungen mit '
-          'geraubtem Logenbesitz.',
+              'geraubtem Logenbesitz.',
         ),
         AktenStation(
           '26. November 1983',
@@ -500,10 +492,10 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Drei Grade und mehr',
           'Alle Systeme beginnen mit Lehrling, Geselle und Meister. Manche '
-          'kennen neun Stufen, die schottischen 33. Etwa einmal im Monat '
-          'kommen die Mitglieder zu ihrer Zeremonie zusammen, der '
-          'Tempelarbeit. Wie eine Aufnahme ablief, zeigten schon im 18. '
-          'Jahrhundert gedruckte Verräterschriften und Kupferstiche.',
+              'kennen neun Stufen, die schottischen 33. Etwa einmal im Monat '
+              'kommen die Mitglieder zu ihrer Zeremonie zusammen, der '
+              'Tempelarbeit. Wie eine Aufnahme ablief, zeigten schon im 18. '
+              'Jahrhundert gedruckte Verräterschriften und Kupferstiche.',
           quellen: [
             _frWiki,
             _frAllg,
@@ -513,8 +505,7 @@ const geheimbuendeBereich = AktenBereich(
               datei: 'akten/geheimbuende_7.webp',
               breite: 945,
               hoehe: 594,
-              text:
-                  'Aufnahme eines Bewerbers, farbiger Stich um 1805 nach '
+              text: 'Aufnahme eines Bewerbers, farbiger Stich um 1805 nach '
                   'einer französischen Vorlage von 1745.',
               herkunft: 'Unbekannter Künstler, um 1805, gemeinfrei',
               url:
@@ -525,12 +516,12 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Die Logen im NS-Staat',
           'Einige konservative Logen versuchten sich anzupassen und '
-          'bestanden dadurch nur wenig länger. Viele Beamte wurden in den '
-          'Ruhestand gedrängt, Soldaten wurde die Mitgliedschaft im Mai 1934 '
-          'verboten. Die Gestapo beschlagnahmte Bibliotheken und Archive, '
-          'und der Sicherheitsdienst richtete eine eigene Abteilung gegen '
-          'Freimaurer ein. Das Vergissmeinnicht gilt vielen Freimaurern als '
-          'Erinnerungszeichen an diese Zeit.',
+              'bestanden dadurch nur wenig länger. Viele Beamte wurden in den '
+              'Ruhestand gedrängt, Soldaten wurde die Mitgliedschaft im Mai 1934 '
+              'verboten. Die Gestapo beschlagnahmte Bibliotheken und Archive, '
+              'und der Sicherheitsdienst richtete eine eigene Abteilung gegen '
+              'Freimaurer ein. Das Vergissmeinnicht gilt vielen Freimaurern als '
+              'Erinnerungszeichen an diese Zeit.',
           quellen: [
             _frUshmm,
             _frWiki,
@@ -539,13 +530,13 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Eine Fälschung und ihr Prozess',
           'Die NS-Propaganda behauptete eine Verschwörung von Juden und '
-          'Freimaurern und stützte sich auf die „Protokolle der Weisen von '
-          'Zion“. Jüdische Gemeinden klagten in Bern gegen Verbreiter der '
-          'Schrift. Der Richter Walter Meyer stufte sie 1935 als Fälschung '
-          'ein, nachdem Gutachter gezeigt hatten, dass sie aus älteren '
-          'Texten abgeschrieben war. Das Obergericht hob die Strafen 1937 '
-          'aus formalen Gründen auf und ließ die Verbreiter trotzdem eigene '
-          'Kosten tragen.',
+              'Freimaurern und stützte sich auf die „Protokolle der Weisen von '
+              'Zion“. Jüdische Gemeinden klagten in Bern gegen Verbreiter der '
+              'Schrift. Der Richter Walter Meyer stufte sie 1935 als Fälschung '
+              'ein, nachdem Gutachter gezeigt hatten, dass sie aus älteren '
+              'Texten abgeschrieben war. Das Obergericht hob die Strafen 1937 '
+              'aus formalen Gründen auf und ließ die Verbreiter trotzdem eigene '
+              'Kosten tragen.',
           quellen: [
             _frProt,
             _frBern,
@@ -555,8 +546,7 @@ const geheimbuendeBereich = AktenBereich(
               datei: 'akten/geheimbuende_13.webp',
               breite: 732,
               hoehe: 768,
-              text:
-                  'Der Gutachter Carl Albert Loosli im Berner Prozess, 10. '
+              text: 'Der Gutachter Carl Albert Loosli im Berner Prozess, 10. '
                   'Mai 1935.',
               herkunft:
                   'Staatsarchiv des Kantons Bern, FN Jost N 9895, CC BY-SA '
@@ -569,9 +559,9 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Der Einspruch der Kirche',
           'Die Erklärung von 1983 trägt die Unterschrift von Kardinal Joseph '
-          'Ratzinger. Sie nennt die Prinzipien der Logen mit der Lehre der '
-          'Kirche unvereinbar. Gläubige, die beitreten, befinden sich '
-          'demnach im Stand der schweren Sünde.',
+              'Ratzinger. Sie nennt die Prinzipien der Logen mit der Lehre der '
+              'Kirche unvereinbar. Gläubige, die beitreten, befinden sich '
+              'demnach im Stand der schweren Sünde.',
           quellen: [
             _frVat,
           ],
@@ -643,17 +633,17 @@ const geheimbuendeBereich = AktenBereich(
         AktenStation(
           '1888',
           'In Paris und London gründen sich neue Orden mit Bezug auf das '
-          'Rosenkreuz.',
+              'Rosenkreuz.',
         ),
       ],
       abschnitte: [
         AktenAbschnitt(
           'Ein Aufruf und viele Antworten',
           'Die Schriften luden Gelehrte ein, sich zu melden, nannten aber '
-          'keine Adresse. Bald erschienen Antworten, Anfragen und '
-          'Gegenschriften. Bis 1625 waren es mehr als vierhundert Drucke. '
-          'Weil niemand wusste, wohin man schreiben sollte, lief das ganze '
-          'Gespräch öffentlich.',
+              'keine Adresse. Bald erschienen Antworten, Anfragen und '
+              'Gegenschriften. Bis 1625 waren es mehr als vierhundert Drucke. '
+              'Weil niemand wusste, wohin man schreiben sollte, lief das ganze '
+              'Gespräch öffentlich.',
           quellen: [
             _roWiki,
           ],
@@ -661,10 +651,10 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Das Haus auf Rädern',
           '1618 erschien unter dem Namen Theophilus Schweighardt der '
-          '„Rosenkreuzerische Weisheitsspiegel“. Dazu gehört ein Kupferstich '
-          'des „Collegium Fraternitatis“. Er zeigt ein Haus auf Rädern mit '
-          'Flügeln, das am Himmel hängt. Ein Ort, zu dem man reisen könnte, '
-          'ist das nicht.',
+              '„Rosenkreuzerische Weisheitsspiegel“. Dazu gehört ein Kupferstich '
+              'des „Collegium Fraternitatis“. Er zeigt ein Haus auf Rädern mit '
+              'Flügeln, das am Himmel hängt. Ein Ort, zu dem man reisen könnte, '
+              'ist das nicht.',
           quellen: [
             _roSpec,
           ],
@@ -673,8 +663,7 @@ const geheimbuendeBereich = AktenBereich(
               datei: 'akten/geheimbuende_9.webp',
               breite: 751,
               hoehe: 937,
-              text:
-                  'Das „Collegium Fraternitatis“, Kupferstich zu '
+              text: 'Das „Collegium Fraternitatis“, Kupferstich zu '
                   'Schweighardts Buch von 1618.',
               herkunft: 'Theophilus Schweighardt, 1618, gemeinfrei',
               url:
@@ -685,9 +674,9 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Macht am Hof',
           'In Preußen gewannen die Gold- und Rosenkreuzer unter König '
-          'Friedrich Wilhelm II. für kurze Zeit Einfluss. Sie verstanden '
-          'sich als Gegenpol zur Aufklärung und damit auch zu den '
-          'Illuminaten. Schon 1787 endete der Orden.',
+              'Friedrich Wilhelm II. für kurze Zeit Einfluss. Sie verstanden '
+              'sich als Gegenpol zur Aufklärung und damit auch zu den '
+              'Illuminaten. Schon 1787 endete der Orden.',
           quellen: [
             _roWiki,
           ],
@@ -696,8 +685,7 @@ const geheimbuendeBereich = AktenBereich(
               datei: 'akten/geheimbuende_17.webp',
               breite: 700,
               hoehe: 695,
-              text:
-                  'Blatt aus den „Geheimen Figuren der Rosenkreuzer“, Altona '
+              text: 'Blatt aus den „Geheimen Figuren der Rosenkreuzer“, Altona '
                   '1785.',
               herkunft: 'Foto Christophe Dioux, Vorlage gemeinfrei',
               url:
@@ -708,10 +696,10 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Was die „Fama“ selbst verspricht',
           'Wer genau liest, findet eine Warnung vor Goldmachern, die '
-          'Einfältigen das Geld abnehmen. Die Brüder sollen Kranke '
-          'unentgeltlich heilen, kein besonderes Kleid tragen und sich '
-          'einmal im Jahr treffen. Thomas Vaughan übersetzte die Schrift '
-          '1652 ins Englische.',
+              'Einfältigen das Geld abnehmen. Die Brüder sollen Kranke '
+              'unentgeltlich heilen, kein besonderes Kleid tragen und sich '
+              'einmal im Jahr treffen. Thomas Vaughan übersetzte die Schrift '
+              '1652 ins Englische.',
           quellen: [
             _roFama,
             _roWiki,
@@ -741,8 +729,7 @@ const geheimbuendeBereich = AktenBereich(
           'John Kerry sagte auf die Frage, was das bedeute: nicht viel, denn '
           'es sei ein Geheimnis. Dazu kommen Geschichten über gestohlene '
           'Schädel im Keller.',
-      unterlagen:
-          'Gegründet wurde die Verbindung im Dezember 1832 von William '
+      unterlagen: 'Gegründet wurde die Verbindung im Dezember 1832 von William '
           'Huntington Russell und Alphonso Taft nach einem Streit zwischen '
           'Debattierklubs. Jedes Jahr kommen fünfzehn Studenten des letzten '
           'Jahrgangs dazu. Rechtsträger ist die Russell Trust Association, '
@@ -769,22 +756,22 @@ const geheimbuendeBereich = AktenBereich(
         AktenStation(
           '1856',
           'Der Verein Russell Trust Association wird eingetragen. Im selben '
-          'Jahr entsteht das Haus, das „Tomb“ heißt.',
+              'Jahr entsteht das Haus, das „Tomb“ heißt.',
         ),
         AktenStation(
           '1871',
           'Lyman Bagg beschreibt die Gruppe ausführlich in einem Buch über '
-          'Yale.',
+              'Yale.',
         ),
         AktenStation(
           '1985',
           'Die Tochter eines Mitglieds gibt Antony Sutton Listen und '
-          'Unterlagen ihres Vaters.',
+              'Unterlagen ihres Vaters.',
         ),
         AktenStation(
           '1991',
           'In einer Briefwahl stimmen 368 Mitglieder für und 320 gegen die '
-          'Aufnahme von Frauen. Gegner ziehen vor Gericht.',
+              'Aufnahme von Frauen. Gegner ziehen vor Gericht.',
         ),
         AktenStation(
           '1992',
@@ -795,10 +782,10 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Der Streit um die Frauen',
           '1991 wählten die scheidenden Mitglieder sieben Frauen aus. Der '
-          'Trägerverein tauschte daraufhin die Schlösser aus. Eine Gruppe um '
-          'William F. Buckley erwirkte eine einstweilige Verfügung. Nach '
-          'einer zweiten Abstimmung wurde die Klage zurückgezogen. Auch die '
-          'New York Times schrieb darüber.',
+              'Trägerverein tauschte daraufhin die Schlösser aus. Eine Gruppe um '
+              'William F. Buckley erwirkte eine einstweilige Verfügung. Nach '
+              'einer zweiten Abstimmung wurde die Klage zurückgezogen. Auch die '
+              'New York Times schrieb darüber.',
           quellen: [
             _skWiki,
           ],
@@ -817,10 +804,10 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Schädel als Trophäen',
           'Mitgliedern wird nachgesagt, Andenken aus anderen Gebäuden '
-          'mitzunehmen. Der Gruppe wurde auch vorgeworfen, den Schädel des '
-          'Apachen Geronimo zu besitzen. Im Januar 2010 zog das Auktionshaus '
-          'Christie’s einen Schädel mit Bezug zur Verbindung vor der '
-          'Versteigerung zurück.',
+              'mitzunehmen. Der Gruppe wurde auch vorgeworfen, den Schädel des '
+              'Apachen Geronimo zu besitzen. Im Januar 2010 zog das Auktionshaus '
+              'Christie’s einen Schädel mit Bezug zur Verbindung vor der '
+              'Versteigerung zurück.',
           quellen: [
             _skWiki,
           ],
@@ -836,8 +823,7 @@ const geheimbuendeBereich = AktenBereich(
       titel: 'Die Loge P2',
       zeit: '1966 bis 1996',
       kurz: '962 Namen in einem Tresor bei Arezzo',
-      erzaehlt:
-          'In italienischen Büchern und Filmen heißt die Loge „Staat im '
+      erzaehlt: 'In italienischen Büchern und Filmen heißt die Loge „Staat im '
           'Staat“. Ihr Chef Licio Gelli sagte in einem Interview, als Kind '
           'habe er Puppenspieler werden wollen. Erzählt wird, die Loge habe '
           'hinter Anschlägen, Morden und dem Zusammenbruch der Bank Banco '
@@ -862,11 +848,9 @@ const geheimbuendeBereich = AktenBereich(
         datei: 'akten/geheimbuende_12.webp',
         breite: 864,
         hoehe: 1087,
-        text:
-            'Titelseite des Berichts der Kommission, dem Parlament vorgelegt '
+        text: 'Titelseite des Berichts der Kommission, dem Parlament vorgelegt '
             'am 12. Juli 1984.',
-        herkunft:
-            'Repubblica Italiana, Quirinale.it, freie Nutzung mit '
+        herkunft: 'Repubblica Italiana, Quirinale.it, freie Nutzung mit '
             'Namensnennung',
         url:
             'https://commons.wikimedia.org/wiki/File:Relazione_della_Commissione_parlamentare_di_inchiesta_sulla_Loggia_P2.pdf',
@@ -879,7 +863,7 @@ const geheimbuendeBereich = AktenBereich(
         AktenStation(
           '1976',
           'Der Großorient von Italien entzieht ihr die Zulassung. Gelli '
-          'macht weiter.',
+              'macht weiter.',
         ),
         AktenStation(
           '17. März 1981',
@@ -892,29 +876,29 @@ const geheimbuendeBereich = AktenBereich(
         AktenStation(
           '25. Januar 1982',
           'Das Gesetz Nr. 17 löst die Loge auf und verbietet geheime '
-          'Vereinigungen.',
+              'Vereinigungen.',
         ),
         AktenStation(
           'Juli 1982',
           'Am Flughafen Fiumicino findet die Polizei im doppelten Boden '
-          'eines Koffers weitere Papiere.',
+              'eines Koffers weitere Papiere.',
         ),
         AktenStation(
           '12. Juli 1984',
           'Der Mehrheitsbericht geht an die Präsidenten beider Kammern. '
-          'Insgesamt entstehen sechs Berichte.',
+              'Insgesamt entstehen sechs Berichte.',
         ),
       ],
       abschnitte: [
         AktenAbschnitt(
           'Was der Bericht über die Freimaurer sagt',
           'Die Kommission sah den Großorient von Italien in einer doppelten '
-          'Rolle, als Mittäter und als Opfer. Die einfachen Mitglieder '
-          'wussten demnach nichts, die Spitze duldete das Treiben. Für die '
-          'geheime Loge gab es eine Sonderregel: Der Großmeister konnte '
-          'Männer direkt aufnehmen, ohne Abstimmung und ohne Wissen der '
-          'anderen. Von pauschalen Schuldzuweisungen grenzt sich der Bericht '
-          'ausdrücklich ab.',
+              'Rolle, als Mittäter und als Opfer. Die einfachen Mitglieder '
+              'wussten demnach nichts, die Spitze duldete das Treiben. Für die '
+              'geheime Loge gab es eine Sonderregel: Der Großmeister konnte '
+              'Männer direkt aufnehmen, ohne Abstimmung und ohne Wissen der '
+              'anderen. Von pauschalen Schuldzuweisungen grenzt sich der Bericht '
+              'ausdrücklich ab.',
           quellen: [
             _p2Rel,
           ],
@@ -922,9 +906,9 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Geheimdienste und Presse',
           'Auf der Liste standen die Leiter der drei italienischen Dienste. '
-          '1977 gewann die Loge Einfluss auf den Verlag des Corriere della '
-          'Sera, der in Geldnot war. Die Kommission ließ die '
-          'Besitzverhältnisse der Zeitung eigens prüfen.',
+              '1977 gewann die Loge Einfluss auf den Verlag des Corriere della '
+              'Sera, der in Geldnot war. Die Kommission ließ die '
+              'Besitzverhältnisse der Zeitung eigens prüfen.',
           quellen: [
             _p2Rel,
             _p2Wiki,
@@ -933,10 +917,10 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Bologna und die Gerichte',
           'Beim Anschlag auf den Bahnhof von Bologna starben am 2. August '
-          '1980 85 Menschen. Gelli wurde wegen Irreführung der Ermittler '
-          'verurteilt. In den 2020er Jahren kamen Ermittler und Gerichte in '
-          'Bologna zu dem Ergebnis, dass er zu den Auftraggebern gehörte. Da '
-          'war er schon tot.',
+              '1980 85 Menschen. Gelli wurde wegen Irreführung der Ermittler '
+              'verurteilt. In den 2020er Jahren kamen Ermittler und Gerichte in '
+              'Bologna zu dem Ergebnis, dass er zu den Auftraggebern gehörte. Da '
+              'war er schon tot.',
           quellen: [
             _p2Wiki,
           ],
@@ -944,9 +928,9 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Sechs Berichte, sechs Sichten',
           'Die Mehrheit sah in der Loge einen Auswuchs an einem sonst '
-          'gesunden Staat. Der Abgeordnete Massimo Teodori widersprach in '
-          'einem eigenen Bericht: P2 sei ein fester Teil des Systems '
-          'gewesen. Der Originaltext der Mehrheit ist online frei lesbar.',
+              'gesunden Staat. Der Abgeordnete Massimo Teodori widersprach in '
+              'einem eigenen Bericht: P2 sei ein fester Teil des Systems '
+              'gewesen. Der Originaltext der Mehrheit ist online frei lesbar.',
           quellen: [
             _p2Rel,
             _p2Wiki,
@@ -963,8 +947,7 @@ const geheimbuendeBereich = AktenBereich(
           ],
         ),
       ],
-      frage:
-          'Wie sollte ein Staat mit Menschen umgehen, deren Name auf einer '
+      frage: 'Wie sollte ein Staat mit Menschen umgehen, deren Name auf einer '
           'geheimen Liste steht?',
       quellen: [
         _p2Rel,
@@ -987,8 +970,7 @@ const geheimbuendeBereich = AktenBereich(
           'warum sich so viele Menschen dasselbe ausdenken sollten. Andere '
           'sprechen heute von einer modernen Hexenjagd. Bis in die Gegenwart '
           'tauchen dieselben Bilder in neuen Erzählungen auf.',
-      unterlagen:
-          'Der FBI-Beamte Kenneth Lanning befasste sich elf Jahre lang '
+      unterlagen: 'Der FBI-Beamte Kenneth Lanning befasste sich elf Jahre lang '
           'hauptberuflich mit sexueller Gewalt gegen Kinder. Im Januar 1992 '
           'schrieb er, für organisierte satanische Kulte, die Tausende '
           'Menschen töten, gebe es wenig oder keine bestätigenden Hinweise. '
@@ -1018,17 +1000,17 @@ const geheimbuendeBereich = AktenBereich(
         AktenStation(
           'September 1983',
           'Die Polizei in Manhattan Beach schreibt nach einer Anzeige an die '
-          'Eltern der Vorschule und bittet sie, ihre Kinder zu befragen.',
+              'Eltern der Vorschule und bittet sie, ihre Kinder zu befragen.',
         ),
         AktenStation(
           'Frühjahr 1984',
           'Eine Beratungsstelle meldet 360 betroffene Kinder. Sieben '
-          'Beschäftigte werden angeklagt.',
+              'Beschäftigte werden angeklagt.',
         ),
         AktenStation(
           '1987 bis 1990',
           'Zwei Hauptverfahren. Alle Anklagepunkte enden mit Freispruch oder '
-          'Einstellung.',
+              'Einstellung.',
         ),
         AktenStation(
           'Januar 1992',
@@ -1043,10 +1025,10 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Wie die Kinder befragt wurden',
           'Die Gespräche wurden gefilmt. Ein Psychologe sah sich die '
-          'Aufnahmen für das Gericht an und nannte die Methode lenkend und '
-          'drängend. Die Erwachsenen hätten vorgegeben, worum es geht. Viele '
-          'Kinder nahmen ihre Aussagen später zurück. Der Fall hat '
-          'verändert, wie Kinder in solchen Verfahren befragt werden.',
+              'Aufnahmen für das Gericht an und nannte die Methode lenkend und '
+              'drängend. Die Erwachsenen hätten vorgegeben, worum es geht. Viele '
+              'Kinder nahmen ihre Aussagen später zurück. Der Fall hat '
+              'verändert, wie Kinder in solchen Verfahren befragt werden.',
           quellen: [
             _saMc,
           ],
@@ -1054,11 +1036,11 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Was Lanning Ermittlern riet',
           'Er empfahl, zuzuhören und jede Aussage ernst zu nehmen, aber jede '
-          'einzeln zu prüfen. Zwischen „alles ist wahr“ und „alles ist '
-          'gelogen“ liege viel: Ängste, Missverständnisse, Täuschung durch '
-          'Täter und Einfluss von Befragern. Er warnte, dass echte Täter '
-          'davonkommen, wenn Ermittler nach einem Kult suchen statt nach der '
-          'Tat.',
+              'einzeln zu prüfen. Zwischen „alles ist wahr“ und „alles ist '
+              'gelogen“ liege viel: Ängste, Missverständnisse, Täuschung durch '
+              'Täter und Einfluss von Befragern. Er warnte, dass echte Täter '
+              'davonkommen, wenn Ermittler nach einem Kult suchen statt nach der '
+              'Tat.',
           quellen: [
             _saLan,
             _saAbs,
@@ -1067,10 +1049,10 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Die offene Beweisfrage',
           'Lanning schrieb auch, niemand könne mit letzter Sicherheit '
-          'zeigen, dass so etwas nie geschehen ist. Die Beweislast liege '
-          'aber bei dem, der es behauptet, wie in jedem Strafverfahren. Seit '
-          'mindestens acht Jahren habe die Polizei damals gezielt danach '
-          'gesucht.',
+              'zeigen, dass so etwas nie geschehen ist. Die Beweislast liege '
+              'aber bei dem, der es behauptet, wie in jedem Strafverfahren. Seit '
+              'mindestens acht Jahren habe die Polizei damals gezielt danach '
+              'gesucht.',
           quellen: [
             _saLan,
           ],
@@ -1078,12 +1060,12 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Was die Vorwürfe anrichteten',
           'Ein Angeklagter saß fünf Jahre in Haft, ohne je verurteilt zu '
-          'werden. Die Vorschule schloss, das Haus wurde abgerissen. Auch '
-          'das Rollenspiel Dungeons & Dragons geriet unter Verdacht. 1990 '
-          'ließen Eltern unter dem Grundstück nach Tunneln graben. Ihr '
-          'Archäologe meinte Spuren gefunden zu haben, andere Grabungen '
-          'fanden nur Reste älterer Bebauung. Hier nennen wir bewusst keine '
-          'Namen von damals Beschuldigten.',
+              'werden. Die Vorschule schloss, das Haus wurde abgerissen. Auch '
+              'das Rollenspiel Dungeons & Dragons geriet unter Verdacht. 1990 '
+              'ließen Eltern unter dem Grundstück nach Tunneln graben. Ihr '
+              'Archäologe meinte Spuren gefunden zu haben, andere Grabungen '
+              'fanden nur Reste älterer Bebauung. Hier nennen wir bewusst keine '
+              'Namen von damals Beschuldigten.',
           quellen: [
             _saWiki,
             _saMc,

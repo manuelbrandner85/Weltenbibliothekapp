@@ -27,7 +27,7 @@ const _jtFhq = AktenQuelle(
 
 const _jtPtb = AktenQuelle(
   'Strahlentelex Nr. 460-461/2006 zur Messung der Physikalisch-Technischen '
-  'Bundesanstalt',
+      'Bundesanstalt',
   'https://strahlentelex.hier-im-netz.de/Stx_06_460_S05-06.pdf',
 );
 
@@ -83,7 +83,7 @@ const _nsHighjump = AktenQuelle(
 
 const _wwFrus = AktenQuelle(
   'US-Außenministerium: Memorandum zu Wetterversuchen in Laos (FRUS 1964 bis '
-  '1968, Band XXVIII, Dokument 274)',
+      '1968, Band XXVIII, Dokument 274)',
   'https://history.state.gov/historicaldocuments/frus1964-68v28/d274',
 );
 
@@ -144,7 +144,7 @@ const _abWiki = AktenQuelle(
 
 const _abRebstock = AktenQuelle(
   'Heimatjahrbuch Kreis Ahrweiler 2024: Manfred Grieger zu den Lagern '
-  '„Rebstock“',
+      '„Rebstock“',
   'https://heimatjahrbuch.kreis-ahrweiler.de/wp-content/uploads/2025/02/2024-126-129.pdf',
 );
 
@@ -173,8 +173,7 @@ const geheimeOrteBereich = AktenBereich(
       'niemand sehen sollte. Hier stehen die Erzählungen neben den Akten, '
       'Gedenkstätten und Messungen.',
   foto: 'assets/images/tools/materie_spurensuche.webp',
-  hinweis:
-      'Viele dieser Anlagen wurden von Häftlingen der Konzentrationslager '
+  hinweis: 'Viele dieser Anlagen wurden von Häftlingen der Konzentrationslager '
       'gebaut. Die alten Stollen sind lebensgefährlich und nur dort zu '
       'betreten, wo es Führungen gibt.',
   themen: [
@@ -213,8 +212,7 @@ const geheimeOrteBereich = AktenBereich(
         datei: 'akten/geheime_orte_2.webp',
         breite: 1083,
         hoehe: 710,
-        text:
-            'Gedenkstätte im Jonastal für die Häftlinge, die hier arbeiten '
+        text: 'Gedenkstätte im Jonastal für die Häftlinge, die hier arbeiten '
             'mussten.',
         herkunft: 'Jøra, Wikimedia Commons, CC BY 3.0',
         url:
@@ -224,51 +222,51 @@ const geheimeOrteBereich = AktenBereich(
         AktenStation(
           '1936 bis 1938',
           'Auf dem Übungsplatz Ohrdruf entsteht das unterirdische '
-          'Nachrichtenamt „Amt 10“ mit dem Decknamen Olga.',
+              'Nachrichtenamt „Amt 10“ mit dem Decknamen Olga.',
         ),
         AktenStation(
           'November 1944',
           'Die SS richtet das Außenlager Ohrdruf ein. Die Häftlinge treiben '
-          'im Jonastal Stollen in den Fels.',
+              'im Jonastal Stollen in den Fels.',
         ),
         AktenStation(
           '12. Januar 1945',
           '1.400 Kranke werden als arbeitsunfähig nach Buchenwald geschickt. '
-          '175 von ihnen streicht die Verwaltung am 24. Januar als '
-          '„unbekannte Tote“.',
+              '175 von ihnen streicht die Verwaltung am 24. Januar als '
+              '„unbekannte Tote“.',
         ),
         AktenStation(
           'Ab 1. April 1945',
           'Die SS treibt mehr als 13.000 Menschen auf Todesmärsche. Über '
-          '1.000 werden unterwegs ermordet.',
+              '1.000 werden unterwegs ermordet.',
         ),
         AktenStation(
           '4. April 1945',
           'Soldaten der 3. US-Armee erreichen das Lager. Es ist das erste, '
-          'das die westlichen Alliierten befreien.',
+              'das die westlichen Alliierten befreien.',
         ),
         AktenStation(
           '12. April 1945',
           'General Eisenhower besucht Ohrdruf und lässt den Zustand '
-          'festhalten.',
+              'festhalten.',
         ),
         AktenStation(
           'Juli 1945',
           'Die sowjetische Armee übernimmt das Gebiet. Die Stolleneingänge '
-          'wurden gesprengt.',
+              'wurden gesprengt.',
         ),
       ],
       abschnitte: [
         AktenAbschnitt(
           'Wer hier arbeiten musste',
           'Die Häftlinge kamen aus der Sowjetunion, Polen, Ungarn, '
-          'Frankreich, der Tschechoslowakei, Italien, Belgien, Griechenland, '
-          'Jugoslawien und Deutschland. Viele der Ungarn und Polen waren '
-          'Juden. Sie schliefen in Baracken, in einem Lager bei Crawinkel '
-          'und im Zeltlager Espenfeld. Die Schichten dauerten zunächst zehn '
-          'bis elf, später bis zu vierzehn Stunden. Heute erinnern eine '
-          'Gedenkstätte im Tal und zwei Gedenksteine auf dem '
-          'Truppenübungsplatz an sie.',
+              'Frankreich, der Tschechoslowakei, Italien, Belgien, Griechenland, '
+              'Jugoslawien und Deutschland. Viele der Ungarn und Polen waren '
+              'Juden. Sie schliefen in Baracken, in einem Lager bei Crawinkel '
+              'und im Zeltlager Espenfeld. Die Schichten dauerten zunächst zehn '
+              'bis elf, später bis zu vierzehn Stunden. Heute erinnern eine '
+              'Gedenkstätte im Tal und zwei Gedenksteine auf dem '
+              'Truppenübungsplatz an sie.',
           quellen: [
             _jtBuchenwald,
             _jtTransport,
@@ -278,12 +276,12 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Was die Baupläne zeigen',
           'In das Tal wurden 25 Stollen getrieben. Geleitet wurde das '
-          'Vorhaben von SS-General Hans Kammler, in den Akten heißt es '
-          '„Sonderelbe Jasmin“. Der Ingenieur Karl Fiebinger wurde nach dem '
-          'Krieg dazu vernommen, sein Verhörbericht ist seit 2005 '
-          'freigegeben. Am 2. April 1945 endeten die Arbeiten. Amerikanische '
-          'Fachleute untersuchten die Anlage, bevor das Gebiet an die '
-          'sowjetische Besatzung ging.',
+              'Vorhaben von SS-General Hans Kammler, in den Akten heißt es '
+              '„Sonderelbe Jasmin“. Der Ingenieur Karl Fiebinger wurde nach dem '
+              'Krieg dazu vernommen, sein Verhörbericht ist seit 2005 '
+              'freigegeben. Am 2. April 1945 endeten die Arbeiten. Amerikanische '
+              'Fachleute untersuchten die Anlage, bevor das Gebiet an die '
+              'sowjetische Besatzung ging.',
           quellen: [
             _jtFhq,
             _jtWiki,
@@ -292,12 +290,12 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Die Bodenproben von 2006',
           'Nach dem Erscheinen von Karlschs Buch beauftragte das ZDF die '
-          'Physikalisch-Technische Bundesanstalt. Die Proben enthielten '
-          'Cäsium 137, das die Behörde den oberirdischen Atomtests der '
-          '1950er und 1960er Jahre und dem Unglück von Tschernobyl zuordnet. '
-          'Das Verhältnis der Uran-Isotope entsprach dem natürlichen. '
-          'Karlsch selbst verwies auf Zeugen und Aktenfunde. Fachkollegen '
-          'stritten in Rezensionen über deren Aussagekraft.',
+              'Physikalisch-Technische Bundesanstalt. Die Proben enthielten '
+              'Cäsium 137, das die Behörde den oberirdischen Atomtests der '
+              '1950er und 1960er Jahre und dem Unglück von Tschernobyl zuordnet. '
+              'Das Verhältnis der Uran-Isotope entsprach dem natürlichen. '
+              'Karlsch selbst verwies auf Zeugen und Aktenfunde. Fachkollegen '
+              'stritten in Rezensionen über deren Aussagekraft.',
           quellen: [
             _jtPtb,
             _jtKarlsch,
@@ -306,17 +304,16 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Was Eisenhower wollte',
           'Eisenhower schrieb nach Washington, er habe den Besuch bewusst '
-          'gemacht, um Zeugnis aus erster Hand geben zu können, falls solche '
-          'Berichte eines Tages als Propaganda abgetan würden. Er bat darum, '
-          'Abgeordnete und Journalisten herzuschicken. General Patton hielt '
-          'seine Eindrücke in seinem Tagebuch fest.',
+              'gemacht, um Zeugnis aus erster Hand geben zu können, falls solche '
+              'Berichte eines Tages als Propaganda abgetan würden. Er bat darum, '
+              'Abgeordnete und Journalisten herzuschicken. General Patton hielt '
+              'seine Eindrücke in seinem Tagebuch fest.',
           quellen: [
             _jtUshmm,
           ],
         ),
       ],
-      frage:
-          'Warum wird im Jonastal öfter nach geheimer Technik gefragt als '
+      frage: 'Warum wird im Jonastal öfter nach geheimer Technik gefragt als '
           'nach den Menschen, die dort gestorben sind?',
       quellen: [
         _jtBuchenwald,
@@ -360,8 +357,7 @@ const geheimeOrteBereich = AktenBereich(
         datei: 'akten/geheime_orte_4.webp',
         breite: 1232,
         hoehe: 821,
-        text:
-            'Roher, unverkleideter Stollen im Komplex Osówka, der heute '
+        text: 'Roher, unverkleideter Stollen im Komplex Osówka, der heute '
             'besichtigt werden kann.',
         herkunft: 'Aneta Pawska, Wikimedia Commons, CC BY 3.0',
         url:
@@ -371,7 +367,7 @@ const geheimeOrteBereich = AktenBereich(
         AktenStation(
           'September 1943',
           'Speer und die Organisation Todt besprechen ein neues '
-          'Hauptquartier in Niederschlesien.',
+              'Hauptquartier in Niederschlesien.',
         ),
         AktenStation(
           'Herbst 1943',
@@ -384,7 +380,7 @@ const geheimeOrteBereich = AktenBereich(
         AktenStation(
           'April 1944',
           'Die Organisation Todt übernimmt. Das Lager Groß-Rosen richtet das '
-          'Arbeitslager Riese mit 13 Teillagern ein.',
+              'Arbeitslager Riese mit 13 Teillagern ein.',
         ),
         AktenStation(
           'Februar 1945',
@@ -399,10 +395,10 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Die Häftlinge von Riese',
           'Historiker konnten 8.995 Menschen mit Namen ermitteln. Sie trugen '
-          'Zement, bohrten in Gneis und bauten Straßen und Bahnlinien. 14 '
-          'Hinrichtungen nach Fluchtversuchen sind dokumentiert. Das Museum '
-          'Groß-Rosen in Rogoźnica führt die Lager im Verzeichnis der '
-          'Außenlager auf und bewahrt die Unterlagen.',
+              'Zement, bohrten in Gneis und bauten Straßen und Bahnlinien. 14 '
+              'Hinrichtungen nach Fluchtversuchen sind dokumentiert. Das Museum '
+              'Groß-Rosen in Rogoźnica führt die Lager im Verzeichnis der '
+              'Außenlager auf und bewahrt die Unterlagen.',
           quellen: [
             _rsWiki,
             _rsMuseum,
@@ -411,10 +407,10 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Was die Zahlen sagen',
           'Ein Vermerk mit der Nummer „Geheime Reichssache 91/44“ nennt '
-          'Kosten von 130 Millionen Reichsmark. Das war mehr, als andere '
-          'Hauptquartiere gekostet hatten. Trotzdem blieb der Bau weit '
-          'hinter den Plänen zurück. Betoniert wurde nur ein kleiner Teil '
-          'der Gänge, der Rest steht als roher Fels.',
+              'Kosten von 130 Millionen Reichsmark. Das war mehr, als andere '
+              'Hauptquartiere gekostet hatten. Trotzdem blieb der Bau weit '
+              'hinter den Plänen zurück. Betoniert wurde nur ein kleiner Teil '
+              'der Gänge, der Rest steht als roher Fels.',
           quellen: [
             _rsWiki,
             _rsWikiDe,
@@ -434,11 +430,11 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Der Goldene Zug',
           'Ein Team der Bergakademie AGH in Krakau untersuchte die 2015 '
-          'gemeldete Stelle mit Magnetik, Schwerkraftmessung und Georadar. '
-          'Eine Abschlussarbeit an der Hochschule wertete die Radardaten '
-          '2018 noch einmal aus. Sie fand keine Auffälligkeit, die zu einem '
-          'Tunnel mit einem Zug passt. Der Verfasser merkt an, dass der '
-          'lehmige Boden die Wellen stark dämpft.',
+              'gemeldete Stelle mit Magnetik, Schwerkraftmessung und Georadar. '
+              'Eine Abschlussarbeit an der Hochschule wertete die Radardaten '
+              '2018 noch einmal aus. Sie fand keine Auffälligkeit, die zu einem '
+              'Tunnel mit einem Zug passt. Der Verfasser merkt an, dass der '
+              'lehmige Boden die Wellen stark dämpft.',
           quellen: [
             _rsAgh,
           ],
@@ -446,9 +442,9 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Was heute offen ist',
           'Besichtigen kann man Osówka, Włodarz, Rzeczka und die Stollen '
-          'unter Schloss Fürstenstein, polnisch Książ. Dort arbeitet auch '
-          'eine Erdbebenstation. Andere Teile sind verschüttet oder '
-          'gesperrt.',
+              'unter Schloss Fürstenstein, polnisch Książ. Dort arbeitet auch '
+              'eine Erdbebenstation. Andere Teile sind verschüttet oder '
+              'gesperrt.',
           quellen: [
             _rsWiki,
           ],
@@ -495,8 +491,7 @@ const geheimeOrteBereich = AktenBereich(
         datei: 'akten/geheime_orte_6.webp',
         breite: 1400,
         hoehe: 1113,
-        text:
-            'Luftbild der Station Little America IV, des Lagers der '
+        text: 'Luftbild der Station Little America IV, des Lagers der '
             'Operation Highjump, 1947.',
         herkunft: 'US Navy, gemeinfrei',
         url:
@@ -510,7 +505,7 @@ const geheimeOrteBereich = AktenBereich(
         AktenStation(
           '14. Januar 1939',
           'Norwegen erklärt seinen Anspruch auf das Gebiet, das heute '
-          'Königin-Maud-Land heißt.',
+              'Königin-Maud-Land heißt.',
         ),
         AktenStation(
           '19. Januar bis 5. Februar 1939',
@@ -527,7 +522,7 @@ const geheimeOrteBereich = AktenBereich(
         AktenStation(
           '30. Dezember 1946',
           'Ein Flugboot der US-Marine stürzt über der Thurston-Insel ab, '
-          'drei Männer sterben.',
+              'drei Männer sterben.',
         ),
         AktenStation(
           '15. Januar 1947',
@@ -542,12 +537,12 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Was die Deutschen taten',
           'Hermann Görings Vierjahresplanbehörde mit Helmuth Wohlthat plante '
-          'die Reise geheim. Die Flugboote Boreas und Passat flogen Streifen '
-          'ab, an der Küste wurden Markierungen gesetzt. Nach der '
-          'Darstellung der Expedition drang niemand zu Fuß weit ins '
-          'Landesinnere vor. Von den Bildern überdauerten etwa 1.100 den '
-          'Krieg, sie wurden 1982 wiedergefunden. Lebende Pinguine kamen in '
-          'den Zoo von Berlin.',
+              'die Reise geheim. Die Flugboote Boreas und Passat flogen Streifen '
+              'ab, an der Küste wurden Markierungen gesetzt. Nach der '
+              'Darstellung der Expedition drang niemand zu Fuß weit ins '
+              'Landesinnere vor. Von den Bildern überdauerten etwa 1.100 den '
+              'Krieg, sie wurden 1982 wiedergefunden. Lebende Pinguine kamen in '
+              'den Zoo von Berlin.',
           quellen: [
             _nsWiki,
           ],
@@ -555,9 +550,9 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Highjump in Zahlen',
           'Beteiligt waren 4.700 Männer und 13 Schiffe unter Admiral Richard '
-          'Cruzen, Byrd leitete das wissenschaftliche Programm. Vier Männer '
-          'starben, drei beim Absturz und einer bei einem Arbeitsunfall am '
-          '21. Januar 1947. Die Berichte der Marine nennen keine Gefechte.',
+              'Cruzen, Byrd leitete das wissenschaftliche Programm. Vier Männer '
+              'starben, drei beim Absturz und einer bei einem Arbeitsunfall am '
+              '21. Januar 1947. Die Berichte der Marine nennen keine Gefechte.',
           quellen: [
             _nsHighjump,
             _nsNature,
@@ -567,8 +562,7 @@ const geheimeOrteBereich = AktenBereich(
               datei: 'akten/geheime_orte_7.webp',
               breite: 1400,
               hoehe: 1047,
-              text:
-                  'Das U-Boot USS Sennet im Packeis während der Operation '
+              text: 'Das U-Boot USS Sennet im Packeis während der Operation '
                   'Highjump, 1947.',
               herkunft: 'US Navy, gemeinfrei',
               url:
@@ -579,17 +573,16 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Was geheim war',
           'Teile der Operation waren als vertraulich eingestuft. 1958 '
-          'zündeten die USA im Projekt Argus drei Atomsprengköpfe hoch über '
-          'dem Südatlantik. Summerhayes und Beeching gehen auch der '
-          'Erzählung nach, diese Explosionen hätten der Antarktis gegolten, '
-          'und verorten sie weit nördlich davon.',
+              'zündeten die USA im Projekt Argus drei Atomsprengköpfe hoch über '
+              'dem Südatlantik. Summerhayes und Beeching gehen auch der '
+              'Erzählung nach, diese Explosionen hätten der Antarktis gegolten, '
+              'und verorten sie weit nördlich davon.',
           quellen: [
             _nsPolar,
           ],
         ),
       ],
-      frage:
-          'Wie würdest du prüfen, ob ein Schiff im Winter bis an die Küste '
+      frage: 'Wie würdest du prüfen, ob ein Schiff im Winter bis an die Küste '
           'der Antarktis kommt?',
       quellen: [
         _nsPolar,
@@ -629,8 +622,7 @@ const geheimeOrteBereich = AktenBereich(
         datei: 'akten/geheime_orte_8.webp',
         breite: 960,
         hoehe: 1277,
-        text:
-            'Titelseite des Berichts „History of Project Cirrus“ vom Juli '
+        text: 'Titelseite des Berichts „History of Project Cirrus“ vom Juli '
             '1952.',
         herkunft: 'Barrington S. Havens, General Electric, 1952, gemeinfrei',
         url:
@@ -640,12 +632,12 @@ const geheimeOrteBereich = AktenBereich(
         AktenStation(
           '13. Oktober 1947',
           'Project Cirrus: Ein Bomber B-17 streut rund 80 Kilogramm '
-          'Trockeneis in einen Hurrikan vor Florida.',
+              'Trockeneis in einen Hurrikan vor Florida.',
         ),
         AktenStation(
           '1962 bis 1983',
           'Im Project Stormfury versuchen Forscher der USA, Hurrikane '
-          'abzuschwächen.',
+              'abzuschwächen.',
         ),
         AktenStation(
           '20. März 1967',
@@ -676,10 +668,10 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Der Hurrikan von 1947',
           'Nach dem Abwurf drehte der Sturm und traf die Küste bei Savannah '
-          'in Georgia. Betroffene drohten mit Klagen. Spätere Auswertungen '
-          'zeigten, dass die Drehung schon vor dem Abwurf begonnen hatte und '
-          'ein früherer Sturm fast denselben Weg genommen hatte. Langmuir '
-          'blieb bei seiner Sicht.',
+              'in Georgia. Betroffene drohten mit Klagen. Spätere Auswertungen '
+              'zeigten, dass die Drehung schon vor dem Abwurf begonnen hatte und '
+              'ein früherer Sturm fast denselben Weg genommen hatte. Langmuir '
+              'blieb bei seiner Sicht.',
           quellen: [
             _wwEarth,
             _wwSmith,
@@ -689,11 +681,11 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'So lief Popeye ab',
           'Drei Wetterflugzeuge WC-130 und zwei Aufklärer RF-4C starteten '
-          'von Thailand. Geflogen wurde in der Regenzeit von März bis '
-          'November, damit Straßen und Furten im Schlamm versanken. Das '
-          'Motto der Staffel lautete „make mud, not war“. Der Regierungschef '
-          'von Laos, Souvanna Phouma, war laut dem Schreiben von 1967 nicht '
-          'unterrichtet.',
+              'von Thailand. Geflogen wurde in der Regenzeit von März bis '
+              'November, damit Straßen und Furten im Schlamm versanken. Das '
+              'Motto der Staffel lautete „make mud, not war“. Der Regierungschef '
+              'von Laos, Souvanna Phouma, war laut dem Schreiben von 1967 nicht '
+              'unterrichtet.',
           quellen: [
             _wwFrus,
             _wwHear,
@@ -704,8 +696,7 @@ const geheimeOrteBereich = AktenBereich(
               datei: 'akten/geheime_orte_17.webp',
               breite: 901,
               hoehe: 1400,
-              text:
-                  'Titelseite der Anhörung „Weather Modification“ im '
+              text: 'Titelseite der Anhörung „Weather Modification“ im '
                   'US-Senat, gedruckt 1974.',
               herkunft: 'US-Senat, 1974, gemeinfrei',
               url:
@@ -716,8 +707,8 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Ein Regen auf die eigenen Leute',
           'Das Schreiben an den Außenminister nennt auch einen Zwischenfall. '
-          'Auf ein Lager amerikanischer Spezialkräfte fielen in vier Stunden '
-          'neun Zoll Regen, das sind etwa 23 Zentimeter.',
+              'Auf ein Lager amerikanischer Spezialkräfte fielen in vier Stunden '
+              'neun Zoll Regen, das sind etwa 23 Zentimeter.',
           quellen: [
             _wwFrus,
           ],
@@ -725,19 +716,18 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Was der Vertrag sagt',
           'Für den Vertrag stimmten in der Vollversammlung 96 Staaten, acht '
-          'waren dagegen und 30 enthielten sich. 2022 zählte er 78 '
-          'Vertragsstaaten. Artikel II nennt als Beispiele Eingriffe in '
-          'Aufbau und Dynamik der Erde, der Atmosphäre und des Weltraums. '
-          'Chemtrails und HAARP findest du in der Welt Materie als eigene '
-          'Einträge.',
+              'waren dagegen und 30 enthielten sich. 2022 zählte er 78 '
+              'Vertragsstaaten. Artikel II nennt als Beispiele Eingriffe in '
+              'Aufbau und Dynamik der Erde, der Atmosphäre und des Weltraums. '
+              'Chemtrails und HAARP findest du in der Welt Materie als eigene '
+              'Einträge.',
           quellen: [
             _wwEnmod,
             _wwEnmodW,
           ],
         ),
       ],
-      frage:
-          'Warum schließen Staaten einen Vertrag über etwas, das noch kaum '
+      frage: 'Warum schließen Staaten einen Vertrag über etwas, das noch kaum '
           'jemand beherrscht?',
       quellen: [
         _wwFrus,
@@ -751,8 +741,7 @@ const geheimeOrteBereich = AktenBereich(
       titel: 'Cheyenne Mountain und Greenbrier',
       zeit: '1958 bis heute',
       kurz: 'Amerikas Bunker unter Granit und Grandhotel',
-      erzaehlt:
-          'Um den Berg in Colorado ranken sich Filme, Serien und viele '
+      erzaehlt: 'Um den Berg in Colorado ranken sich Filme, Serien und viele '
           'Erzählungen. Besucher berichten von einer Stadt unter dem Fels, '
           'mit Läden und einem eigenen See. In Videos heißt es, die bekannte '
           'Anlage sei nur der sichtbare Teil eines Netzes, das unter den '
@@ -776,8 +765,7 @@ const geheimeOrteBereich = AktenBereich(
         datei: 'akten/geheime_orte_9.webp',
         breite: 1400,
         hoehe: 1050,
-        text:
-            'Eine der Stahltüren im Cheyenne Mountain wird geschlossen, '
+        text: 'Eine der Stahltüren im Cheyenne Mountain wird geschlossen, '
             '2012.',
         herkunft: 'Joann Missey, US Air Force, gemeinfrei',
         url:
@@ -791,7 +779,7 @@ const geheimeOrteBereich = AktenBereich(
         AktenStation(
           '16. Oktober 1962',
           'Der Bunker unter dem Greenbrier ist fertig. Am selben Tag erfährt '
-          'Präsident Kennedy von den Raketen auf Kuba.',
+              'Präsident Kennedy von den Raketen auf Kuba.',
         ),
         AktenStation(
           '6. Februar 1967',
@@ -804,7 +792,7 @@ const geheimeOrteBereich = AktenBereich(
         AktenStation(
           '1992',
           'Ted Gup beschreibt den Kongressbunker in der Washington Post. '
-          'Damit ist er als Versteck verloren.',
+              'Damit ist er als Versteck verloren.',
         ),
         AktenStation(
           '2008',
@@ -815,9 +803,9 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Gebaut auf Federn',
           'Die Häuser im Berg berühren den Fels nicht. Die Federn sollen den '
-          'Stoß einer Explosion schlucken. Die Grundfläche der Hohlräume '
-          'beträgt etwa zwei Hektar. Wasser wird in großen Becken im Fels '
-          'gespeichert, was die Berichte über einen See erklären könnte.',
+              'Stoß einer Explosion schlucken. Die Grundfläche der Hohlräume '
+              'beträgt etwa zwei Hektar. Wasser wird in großen Becken im Fels '
+              'gespeichert, was die Berichte über einen See erklären könnte.',
           quellen: [
             _cmWiki,
           ],
@@ -826,8 +814,7 @@ const geheimeOrteBereich = AktenBereich(
               datei: 'akten/geheime_orte_10.webp',
               breite: 1084,
               hoehe: 864,
-              text:
-                  'Bauarbeiten im Tunnel des Cheyenne Mountain Anfang der '
+              text: 'Bauarbeiten im Tunnel des Cheyenne Mountain Anfang der '
                   '1960er Jahre.',
               herkunft: 'US-Regierung, gemeinfrei',
               url:
@@ -838,10 +825,10 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Das Versteck hinter der Tapete',
           'Das Vorhaben hieß Project X, dann Casper und Greek Island. Hinter '
-          'einer bewegten Wand im Ausstellungssaal lag eine Stahltür, die '
-          'größten Türen wogen 28 und 20 Tonnen. Der Bunker misst 112.544 '
-          'Quadratfuß, das sind rund 10.500 Quadratmeter. Techniker, die '
-          'sich als Fernsehmonteure des Hotels ausgaben, hielten ihn bereit.',
+              'einer bewegten Wand im Ausstellungssaal lag eine Stahltür, die '
+              'größten Türen wogen 28 und 20 Tonnen. Der Bunker misst 112.544 '
+              'Quadratfuß, das sind rund 10.500 Quadratmeter. Techniker, die '
+              'sich als Fernsehmonteure des Hotels ausgaben, hielten ihn bereit.',
           quellen: [
             _cmGreen,
           ],
@@ -850,8 +837,7 @@ const geheimeOrteBereich = AktenBereich(
               datei: 'akten/geheime_orte_11.webp',
               breite: 1084,
               hoehe: 813,
-              text:
-                  'Die falsche Wand im Hotel Greenbrier, hinter der eine '
+              text: 'Die falsche Wand im Hotel Greenbrier, hinter der eine '
                   'Bunkertür lag.',
               herkunft: 'Z22, Wikimedia Commons, CC BY-SA 4.0',
               url:
@@ -872,8 +858,7 @@ const geheimeOrteBereich = AktenBereich(
       titel: 'Der Regierungsbunker im Ahrtal',
       zeit: '1960 bis 2008',
       kurz: '17 Kilometer Tunnel für 3.000 Menschen',
-      erzaehlt:
-          'Im Tal der Ahr wusste fast jeder, dass unter den Weinbergen '
+      erzaehlt: 'Im Tal der Ahr wusste fast jeder, dass unter den Weinbergen '
           'gebaut wurde, und doch sprach kaum jemand darüber. Anwohner '
           'erzählten von Lastwagen in der Nacht und von Türen im Hang. In '
           'Büchern und Filmen gilt der Bunker als Beispiel dafür, dass eine '
@@ -922,7 +907,7 @@ const geheimeOrteBereich = AktenBereich(
         AktenStation(
           'Oktober 1966',
           'Die Übung FALLEX 66 spielt mit einem Notparlament den Ernstfall '
-          'durch.',
+              'durch.',
         ),
         AktenStation(
           'März 1989',
@@ -941,12 +926,12 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Die Lager „Rebstock“',
           'In den Tunneln bei Dernau und Marienthal baute die Firma Gollnow '
-          'und Sohn Fahrzeuge für die Rakete A4, die als V2 bekannt wurde. '
-          '500 italienische Militärinternierte mussten beim Ausbau helfen. '
-          'Im August und September 1944 kamen 206 Häftlinge aus Buchenwald, '
-          'darunter 96 Franzosen und 87 Polen. 300 jüdische Häftlinge '
-          'arbeiteten drei Wochen für das Volkswagenwerk. Am 21. September '
-          '1944 wurden sie nach Dora bei Nordhausen gebracht.',
+              'und Sohn Fahrzeuge für die Rakete A4, die als V2 bekannt wurde. '
+              '500 italienische Militärinternierte mussten beim Ausbau helfen. '
+              'Im August und September 1944 kamen 206 Häftlinge aus Buchenwald, '
+              'darunter 96 Franzosen und 87 Polen. 300 jüdische Häftlinge '
+              'arbeiteten drei Wochen für das Volkswagenwerk. Am 21. September '
+              '1944 wurden sie nach Dora bei Nordhausen gebracht.',
           quellen: [
             _abRebstock,
           ],
@@ -954,12 +939,12 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Streit um die Erinnerung',
           'Über die Lager stritten Heimatforscher jahrelang. Einer ging von '
-          'vielen Toten aus, ein anderer meinte, es habe dort gar kein '
-          'Konzentrationslager gegeben. Der Historiker Manfred Grieger '
-          'wertete die Unterlagen der einzelnen Häftlinge aus. Danach waren '
-          'beide Lager Außenlager von Buchenwald, und in der kurzen Zeit '
-          'starb dort keiner der Häftlinge. Für viele folgte der Weg nach '
-          'Dora.',
+              'vielen Toten aus, ein anderer meinte, es habe dort gar kein '
+              'Konzentrationslager gegeben. Der Historiker Manfred Grieger '
+              'wertete die Unterlagen der einzelnen Häftlinge aus. Danach waren '
+              'beide Lager Außenlager von Buchenwald, und in der kurzen Zeit '
+              'starb dort keiner der Häftlinge. Für viele folgte der Weg nach '
+              'Dora.',
           quellen: [
             _abRebstock,
           ],
@@ -967,10 +952,10 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Was man heute sieht',
           'Im Museum stehen die Schleuse, die Kommandozentrale, ein '
-          'Friseursalon und das Zimmer für den Bundeskanzler. 2009 erhielt '
-          'der Ort das Europäische Kulturerbe-Siegel. Die Zahl der '
-          'Geheimnisträger war groß, trotzdem stand die genaue Nutzung lange '
-          'in keiner amtlichen Auskunft.',
+              'Friseursalon und das Zimmer für den Bundeskanzler. 2009 erhielt '
+              'der Ort das Europäische Kulturerbe-Siegel. Die Zahl der '
+              'Geheimnisträger war groß, trotzdem stand die genaue Nutzung lange '
+              'in keiner amtlichen Auskunft.',
           quellen: [
             _abMuseum,
             _abWiki,
@@ -980,8 +965,7 @@ const geheimeOrteBereich = AktenBereich(
               datei: 'akten/geheime_orte_13.webp',
               breite: 1400,
               hoehe: 911,
-              text:
-                  'Eingangsbereich des früheren Regierungsbunkers, heute '
+              text: 'Eingangsbereich des früheren Regierungsbunkers, heute '
                   'Dokumentationsstätte.',
               herkunft: 'Bodow, Wikimedia Commons, CC BY-SA 4.0',
               url:
@@ -1011,8 +995,7 @@ const geheimeOrteBereich = AktenBereich(
       titel: 'Tresore im Berg',
       zeit: '1975 bis heute',
       kurz: 'Saatgut auf Spitzbergen, Akten im Schwarzwald',
-      erzaehlt:
-          'Der Saatgutspeicher auf Spitzbergen heißt in vielen Berichten '
+      erzaehlt: 'Der Saatgutspeicher auf Spitzbergen heißt in vielen Berichten '
           '„Tresor für den Tag des Jüngsten Gerichts“. Videos fragen, wovor '
           'sich die Geldgeber schützen und ob sie mehr wissen, als sie '
           'sagen. Manche vermuten, wer die Samen besitzt, wolle später die '
@@ -1065,16 +1048,16 @@ const geheimeOrteBereich = AktenBereich(
         AktenStation(
           '3. Oktober 2016',
           'Das Grundgesetz kommt als milliardste Aufnahme in den '
-          'Barbarastollen.',
+              'Barbarastollen.',
         ),
       ],
       abschnitte: [
         AktenAbschnitt(
           'Was im Schwarzwald liegt',
           'In mehr als 2.000 Edelstahlbehältern liegen Filme von Urkunden, '
-          'Akten und Plänen. Darunter sind auch Aufnahmen aus der DDR. Film '
-          'braucht zum Lesen nur Licht und eine Lupe. Drei blau-weiße '
-          'Schilde am Eingang zeigen den Sonderschutz an.',
+              'Akten und Plänen. Darunter sind auch Aufnahmen aus der DDR. Film '
+              'braucht zum Lesen nur Licht und eine Lupe. Drei blau-weiße '
+              'Schilde am Eingang zeigen den Sonderschutz an.',
           quellen: [
             _svBarb,
           ],
@@ -1093,9 +1076,9 @@ const geheimeOrteBereich = AktenBereich(
         AktenAbschnitt(
           'Wem die Samen gehören',
           'Der Speicher arbeitet wie ein Schließfach. Die Kisten werden '
-          'ungeöffnet gelagert und nur an den Einlieferer herausgegeben. '
-          'Norwegen hat die Anlage gebaut, der Crop Trust und das '
-          'Genbankzentrum NordGen führen sie gemeinsam mit dem Staat.',
+              'ungeöffnet gelagert und nur an den Einlieferer herausgegeben. '
+              'Norwegen hat die Anlage gebaut, der Crop Trust und das '
+              'Genbankzentrum NordGen führen sie gemeinsam mit dem Staat.',
           quellen: [
             _svVault,
             _svCrop,

@@ -8,8 +8,7 @@ import 'package:weltenbibliothek/data/akten/akten_modell.dart';
 import 'package:weltenbibliothek/screens/shared/akten/akten_screen.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_world_home.dart';
 
-Iterable<AktenThema> get _themen =>
-    alleAktenBereiche.expand((b) => b.themen);
+Iterable<AktenThema> get _themen => alleAktenBereiche.expand((b) => b.themen);
 
 Iterable<AktenBild> _bilder(AktenThema t) => [
       if (t.titelbild != null) t.titelbild!,

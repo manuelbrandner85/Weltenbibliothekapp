@@ -118,9 +118,7 @@ class VorhangHomeTab extends StatelessWidget {
           label: 'Akten',
           sub: 'Massenlenkung und Geheimbünde',
           onTap: () => go(const AktenUebersichtScreen(
-              world: WBWorld.vorhang,
-              title: 'Akten',
-              bereiche: aktenVorhang)),
+              world: WBWorld.vorhang, title: 'Akten', bereiche: aktenVorhang)),
         ),
       ],
     );

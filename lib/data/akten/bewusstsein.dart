@@ -7,7 +7,7 @@ const _qBostrom = AktenQuelle(
 
 const _qBeane = AktenQuelle(
   'Beane, Davoudi, Savage, Constraints on the Universe as a Numerical '
-  'Simulation, 2012',
+      'Simulation, 2012',
   'https://arxiv.org/abs/1210.1847',
 );
 
@@ -33,7 +33,7 @@ const _qWikiTonband = AktenQuelle(
 
 const _qPlosEvp = AktenQuelle(
   'Williams und Blagrove, Paranormal experiences and the priming of '
-  'pareidolia, PLOS ONE 2022',
+      'pareidolia, PLOS ONE 2022',
   'https://pmc.ncbi.nlm.nih.gov/articles/PMC9473424/',
 );
 
@@ -44,7 +44,7 @@ const _qWikiEvp = AktenQuelle(
 
 const _qWaterland = AktenQuelle(
   'Waterland und Jirtle, Transposable Elements, Molecular and Cellular '
-  'Biology 2003',
+      'Biology 2003',
   'https://pmc.ncbi.nlm.nih.gov/articles/PMC165709/',
 );
 
@@ -80,7 +80,7 @@ const _qWikiSamadhi = AktenQuelle(
 
 const _qLutz = AktenQuelle(
   'Lutz und andere, Long-term meditators self-induce high-amplitude gamma '
-  'synchrony, PNAS 2004',
+      'synchrony, PNAS 2004',
   'https://pmc.ncbi.nlm.nih.gov/articles/PMC526201/',
 );
 
@@ -112,7 +112,7 @@ const _qAgricola = AktenQuelle(
 const _qEnright = AktenQuelle(
   'J. T. Enright, Testing Dowsing: The Failure of the Munich Experiments, 1999',
   'https://skepticalinquirer.org/1999/01/testing-dowsing-the-failure-of-the-m'
-  'unich-experiments/',
+      'unich-experiments/',
 );
 
 const _qWikiRute = AktenQuelle(
@@ -128,13 +128,13 @@ const _qUsgsDowsing = AktenQuelle(
 const _qWikiDrm = AktenQuelle(
   'Wikipedia, Deese-Roediger-McDermott paradigm',
   'https://en.wikipedia.org/wiki/Deese%E2%80%93Roediger%E2%80%93McDermott_par'
-  'adigm',
+      'adigm',
 );
 
 const _qChicago = AktenQuelle(
   'University of Chicago, Visual Mandela Effect, 15. Juli 2022',
   'https://news.uchicago.edu/story/visual-mandela-effect-false-memories-psych'
-  'ology-neuroscience-pikachu-mr-monopoly-waldo',
+      'ology-neuroscience-pikachu-mr-monopoly-waldo',
 );
 
 const _qMandela = AktenQuelle(
@@ -151,8 +151,7 @@ const _bBewusstsein2 = AktenBild(
   datei: 'akten/bewusstsein_2.webp',
   breite: 546,
   hoehe: 498,
-  text:
-      'Der Philosoph Nick Bostrom, dessen Aufsatz von 2003 die Debatte '
+  text: 'Der Philosoph Nick Bostrom, dessen Aufsatz von 2003 die Debatte '
       'ausgelöst hat.',
   herkunft: 'Future of Humanity Institute, CC BY-SA 4.0, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Nick_Bostrom.jpg',
@@ -162,8 +161,7 @@ const _bBewusstsein1 = AktenBild(
   datei: 'akten/bewusstsein_1.webp',
   breite: 1000,
   hoehe: 729,
-  text:
-      'Platons Höhle, Kupferstich von Jan Saenredam nach Cornelis van '
+  text: 'Platons Höhle, Kupferstich von Jan Saenredam nach Cornelis van '
       'Haarlem, 1604: Gefesselte deuten Schatten, wenige steigen ins Licht.',
   herkunft:
       'Jan Saenredam nach Cornelis van Haarlem, gemeinfrei, Wikimedia Commons',
@@ -174,12 +172,10 @@ const _bBewusstsein3 = AktenBild(
   datei: 'akten/bewusstsein_3.webp',
   breite: 900,
   hoehe: 1200,
-  text:
-      'Holztafel an einer Schule in Asūne, Lettland: Hier begann Konstantin '
+  text: 'Holztafel an einer Schule in Asūne, Lettland: Hier begann Konstantin '
       'Raudive seine Schulzeit.',
   herkunft: 'Dedris, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Commemorative_plaque_to_Konsta'
+  url: 'https://commons.wikimedia.org/wiki/File:Commemorative_plaque_to_Konsta'
       'ntins_Raudive.jpg',
 );
 
@@ -205,8 +201,7 @@ const _bBewusstsein11 = AktenBild(
   datei: 'akten/bewusstsein_11.webp',
   breite: 1200,
   hoehe: 941,
-  text:
-      'Zwei Mäuse mit gleichem Erbgut. Wie stark das Agouti-Gen abgelesen '
+  text: 'Zwei Mäuse mit gleichem Erbgut. Wie stark das Agouti-Gen abgelesen '
       'wird, entscheidet über die Fellfarbe und auch über das Gewicht.',
   herkunft: 'Randy Jirtle and Dana Dolinoy, CC BY 3.0, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Agouti_Mice.jpg',
@@ -216,12 +211,10 @@ const _bBewusstsein5 = AktenBild(
   datei: 'akten/bewusstsein_5.webp',
   breite: 986,
   hoehe: 639,
-  text:
-      'Zwei Menschen auf Hungermarsch im niederländischen Hungerwinter 1944 '
+  text: 'Zwei Menschen auf Hungermarsch im niederländischen Hungerwinter 1944 '
       'auf 1945. So suchten viele auf dem Land nach Essen.',
   herkunft: 'Fotograf unbekannt, Anefo, CC BY-SA 3.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Twee_deelnemers_aan_de_hongert'
+  url: 'https://commons.wikimedia.org/wiki/File:Twee_deelnemers_aan_de_hongert'
       'ochten_tijdens_de_hongerwinter.jpg',
 );
 
@@ -229,8 +222,7 @@ const _bBewusstsein6 = AktenBild(
   datei: 'akten/bewusstsein_6.webp',
   breite: 1200,
   hoehe: 973,
-  text:
-      'Buddha in tiefer Versenkung, aus dem Fels gehauen im Gal Vihara in '
+  text: 'Buddha in tiefer Versenkung, aus dem Fels gehauen im Gal Vihara in '
       'Polonnaruwa, Sri Lanka, 12. Jahrhundert.',
   herkunft: 'Bernard Gagnon, CC BY-SA 3.0, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Gal_Viharaya_02.jpg',
@@ -240,12 +232,10 @@ const _bBewusstsein9 = AktenBild(
   datei: 'akten/bewusstsein_9.webp',
   breite: 1400,
   hoehe: 560,
-  text:
-      'Die erhaltenen Bruchstücke der Übungstafel Daoyin tu auf Seide. Sie '
+  text: 'Die erhaltenen Bruchstücke der Übungstafel Daoyin tu auf Seide. Sie '
       'lag in einem Grab von Mawangdui und ist über 2.100 Jahre alt.',
   herkunft: 'Wellcome Collection, CC BY 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Daoyin_tu_-_chart_for_leading_'
+  url: 'https://commons.wikimedia.org/wiki/File:Daoyin_tu_-_chart_for_leading_'
       'and_guiding_people_in_exercise_Wellcome_L0040263.jpg',
 );
 
@@ -253,12 +243,10 @@ const _bBewusstsein7 = AktenBild(
   datei: 'akten/bewusstsein_7.webp',
   breite: 1000,
   hoehe: 919,
-  text:
-      'Rutengänger suchen nach Erz. Holzschnitt aus Georg Agricolas De re '
+  text: 'Rutengänger suchen nach Erz. Holzschnitt aus Georg Agricolas De re '
       'metallica, 1556.',
   herkunft: 'Georg Agricola, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:De_re_metallica_-_dowsing_(125'
+  url: 'https://commons.wikimedia.org/wiki/File:De_re_metallica_-_dowsing_(125'
       '711292).jpg',
 );
 
@@ -267,8 +255,7 @@ const _bBewusstsein8 = AktenBild(
   breite: 1082,
   hoehe: 1400,
   text: 'Nelson Mandela im Jahr 1994, als er Präsident Südafrikas wurde.',
-  herkunft:
-      'Kingkongphoto, www.celebrity-photos.com, CC BY-SA 2.0, Wikimedia '
+  herkunft: 'Kingkongphoto, www.celebrity-photos.com, CC BY-SA 2.0, Wikimedia '
       'Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg',
 );
@@ -276,8 +263,7 @@ const _bBewusstsein8 = AktenBild(
 const bewusstseinBereich = AktenBereich(
   id: 'bewusstsein',
   titel: 'Bewusstsein',
-  kurz:
-      'Simulation, Höhle, Stimmen im Rauschen und Erinnerungen, die viele '
+  kurz: 'Simulation, Höhle, Stimmen im Rauschen und Erinnerungen, die viele '
       'teilen.',
   einleitung:
       'Was ist wirklich, und wer nimmt es wahr? Philosophen, Yogis, Tüftler '
@@ -285,8 +271,7 @@ const bewusstseinBereich = AktenBereich(
       'sechs Themen findest du einen kleinen Versuch, den du ohne Vorwissen '
       'zu Hause machen kannst.',
   foto: 'assets/images/tools/energie_gespeichert.webp',
-  hinweis:
-      'Die Versuche sind harmlos und ersetzen keine Behandlung. Wenn dir '
+  hinweis: 'Die Versuche sind harmlos und ersetzen keine Behandlung. Wenn dir '
       'dabei unwohl wird, hör einfach auf. Bei seelischer Belastung ist die '
       'Telefonseelsorge rund um die Uhr kostenfrei da: 0800 1110111.',
   themen: [
@@ -294,12 +279,10 @@ const bewusstseinBereich = AktenBereich(
       id: 'bewusstsein_simulation',
       titel: 'Leben wir in einer Simulation?',
       zeit: '2003 bis heute',
-      kurz:
-          'Ein Philosoph in Oxford stellt drei Möglichkeiten auf, von denen '
+      kurz: 'Ein Philosoph in Oxford stellt drei Möglichkeiten auf, von denen '
           'eine zutreffen soll.',
       titelbild: _bBewusstsein2,
-      erzaehlt:
-          'Die Welt sei gerechnet, nicht gewachsen. Als Hinweise nennen '
+      erzaehlt: 'Die Welt sei gerechnet, nicht gewachsen. Als Hinweise nennen '
           'Anhänger die Lichtgeschwindigkeit als Taktgrenze und die kleinsten '
           'Einheiten der Quantenphysik als Bildpunkte. Auch dass Teilchen '
           'sich erst festlegen, wenn sie gemessen werden, erinnert sie an ein '
@@ -350,23 +333,23 @@ const bewusstseinBereich = AktenBereich(
         AktenAbschnitt(
           'Wo das Argument ansetzt',
           'Bostrom setzt voraus, dass Bewusstsein auch auf anderen Trägern '
-          'als dem Gehirn entstehen kann. Wenn spätere Menschen viele Welten '
-          'ihrer Vorfahren berechnen, gäbe es weit mehr berechnete als '
-          'ursprüngliche Menschen. Dann wäre es wahrscheinlicher, zu den '
-          'berechneten zu gehören. Wer die Voraussetzung nicht teilt, kommt '
-          'nicht zu diesem Schluss. Das Argument ist also eine Rechnung mit '
-          'Annahmen und keine Beobachtung.',
+              'als dem Gehirn entstehen kann. Wenn spätere Menschen viele Welten '
+              'ihrer Vorfahren berechnen, gäbe es weit mehr berechnete als '
+              'ursprüngliche Menschen. Dann wäre es wahrscheinlicher, zu den '
+              'berechneten zu gehören. Wer die Voraussetzung nicht teilt, kommt '
+              'nicht zu diesem Schluss. Das Argument ist also eine Rechnung mit '
+              'Annahmen und keine Beobachtung.',
           quellen: [_qBostrom],
         ),
         AktenAbschnitt(
           'Das Gitter im Himmel',
           'Wer heute im Kleinen Teilchenphysik berechnet, legt die Welt auf '
-          'ein Gitter. Beane und Kollegen fragten: Was wäre, wenn auch unsere '
-          'Welt so berechnet würde? Dann dürften sehr energiereiche Strahlen '
-          'aus dem All nicht aus allen Richtungen gleich kommen. Aus den '
-          'vorhandenen Messungen leiteten sie ab, wie fein ein solches Gitter '
-          'mindestens sein müsste. Campbells Gruppe fragt dagegen, ob ein '
-          'Ergebnis davon abhängt, ob jemand es überhaupt erfahren kann.',
+              'ein Gitter. Beane und Kollegen fragten: Was wäre, wenn auch unsere '
+              'Welt so berechnet würde? Dann dürften sehr energiereiche Strahlen '
+              'aus dem All nicht aus allen Richtungen gleich kommen. Aus den '
+              'vorhandenen Messungen leiteten sie ab, wie fein ein solches Gitter '
+              'mindestens sein müsste. Campbells Gruppe fragt dagegen, ob ein '
+              'Ergebnis davon abhängt, ob jemand es überhaupt erfahren kann.',
           quellen: [_qBeane, _qCampbell],
         ),
       ],
@@ -406,34 +389,34 @@ const bewusstseinBereich = AktenBereich(
         AktenAbschnitt(
           'Im Wortlaut',
           '„Stell dir Menschen vor, die in einer unterirdischen Höhle leben“, '
-          'beginnt Sokrates. „Von Kindheit an sind ihre Beine und Hälse '
-          'gefesselt, so dass sie sich nicht rühren und nur nach vorn sehen '
-          'können.“ Glaukon antwortet, das sei ein seltsames Bild und es '
-          'seien seltsame Gefangene. „Sie gleichen uns“, sagt Sokrates. Für '
-          'sie wäre die Wahrheit nichts anderes als die Schatten der Figuren. '
-          'Die Übertragung folgt der englischen Fassung von Benjamin Jowett.',
+              'beginnt Sokrates. „Von Kindheit an sind ihre Beine und Hälse '
+              'gefesselt, so dass sie sich nicht rühren und nur nach vorn sehen '
+              'können.“ Glaukon antwortet, das sei ein seltsames Bild und es '
+              'seien seltsame Gefangene. „Sie gleichen uns“, sagt Sokrates. Für '
+              'sie wäre die Wahrheit nichts anderes als die Schatten der Figuren. '
+              'Die Übertragung folgt der englischen Fassung von Benjamin Jowett.',
           quellen: [_qPlatonStaat],
         ),
         AktenAbschnitt(
           'Der Weg zurück',
           'Der Befreite hat Mitleid mit den anderen und steigt wieder hinab. '
-          'Seine Augen sind das Dunkel nicht mehr gewohnt, er erkennt die '
-          'Schatten schlechter als zuvor. Die anderen schließen daraus, der '
-          'Aufstieg habe ihm die Augen verdorben. Wer sie losbinden wollte, '
-          'den würden sie umbringen. Platon spielt damit wohl auf das Ende '
-          'seines Lehrers Sokrates an, der 399 v. Chr. in Athen hingerichtet '
-          'wurde.',
+              'Seine Augen sind das Dunkel nicht mehr gewohnt, er erkennt die '
+              'Schatten schlechter als zuvor. Die anderen schließen daraus, der '
+              'Aufstieg habe ihm die Augen verdorben. Wer sie losbinden wollte, '
+              'den würden sie umbringen. Platon spielt damit wohl auf das Ende '
+              'seines Lehrers Sokrates an, der 399 v. Chr. in Athen hingerichtet '
+              'wurde.',
           quellen: [_qPlatonStaat],
         ),
         AktenAbschnitt(
           'Selbst ausprobieren: Schatten an der Wand',
           'Stell abends eine Taschenlampe auf einen Tisch und setz dich mit '
-          'dem Rücken dazu vor eine helle Wand. Eine zweite Person bewegt '
-          'zwischen Lampe und Wand Alltagsdinge, ohne sie zu nennen, etwa '
-          'eine Schere, einen Becher oder eine Gabel von der Seite. Schreib '
-          'auf, was du siehst. Dreh dich erst danach um und vergleiche. Achte '
-          'darauf, wie sicher du dir bei den Dingen warst, die du falsch '
-          'erkannt hast.',
+              'dem Rücken dazu vor eine helle Wand. Eine zweite Person bewegt '
+              'zwischen Lampe und Wand Alltagsdinge, ohne sie zu nennen, etwa '
+              'eine Schere, einen Becher oder eine Gabel von der Seite. Schreib '
+              'auf, was du siehst. Dreh dich erst danach um und vergleiche. Achte '
+              'darauf, wie sicher du dir bei den Dingen warst, die du falsch '
+              'erkannt hast.',
         ),
       ],
       frage: 'Welchen Schatten hast du lange für die Sache selbst gehalten?',
@@ -478,7 +461,7 @@ const bewusstseinBereich = AktenBereich(
         AktenStation(
           '1964',
           'Das Freiburger Institut unter Hans Bender beginnt mit '
-          'Untersuchungen.',
+              'Untersuchungen.',
         ),
         AktenStation(
           '1967',
@@ -501,36 +484,36 @@ const bewusstseinBereich = AktenBereich(
         AktenAbschnitt(
           'Raudives Sammlung',
           'Raudive lebte von 1909 bis 1974 und hatte in Uppsala gelehrt. Wie '
-          'Jürgenson wollte er das Phänomen unter kontrollierten Bedingungen '
-          'zeigen. Er nahm in stillen Räumen mit dem Mikrofon auf und nutzte '
-          'auch Radios ohne eingestellten Sender. Für ihn waren es '
-          'Mitteilungen Verstorbener. Als technische Ursachen werden '
-          'Bandgeräusche, der Kopiereffekt zwischen Bandlagen und '
-          'eingestreute Rundfunksender genannt.',
+              'Jürgenson wollte er das Phänomen unter kontrollierten Bedingungen '
+              'zeigen. Er nahm in stillen Räumen mit dem Mikrofon auf und nutzte '
+              'auch Radios ohne eingestellten Sender. Für ihn waren es '
+              'Mitteilungen Verstorbener. Als technische Ursachen werden '
+              'Bandgeräusche, der Kopiereffekt zwischen Bandlagen und '
+              'eingestreute Rundfunksender genannt.',
           quellen: [_qWikiTonband],
           bilder: [_bBewusstsein10],
         ),
         AktenAbschnitt(
           'Was die Erwartung tut',
           'Die Studie von 2022 verglich vier Arten von Geräuschen: angebliche '
-          'Geisterstimmen, verfremdete Sprache, klare Sprache und weißes '
-          'Rauschen. Dreißig Personen dachten an Geisterstimmen, '
-          'einunddreißig an Stimmen in lauter Umgebung. Anders als in einer '
-          'früheren Untersuchung hörte die erste Gruppe insgesamt nicht mehr '
-          'Stimmen als die zweite. Nur innerhalb der Gruppe verschob sich, wo '
-          'sie sie hörte. Eine einzelne Erklärung reicht also vermutlich '
-          'nicht.',
+              'Geisterstimmen, verfremdete Sprache, klare Sprache und weißes '
+              'Rauschen. Dreißig Personen dachten an Geisterstimmen, '
+              'einunddreißig an Stimmen in lauter Umgebung. Anders als in einer '
+              'früheren Untersuchung hörte die erste Gruppe insgesamt nicht mehr '
+              'Stimmen als die zweite. Nur innerhalb der Gruppe verschob sich, wo '
+              'sie sie hörte. Eine einzelne Erklärung reicht also vermutlich '
+              'nicht.',
           quellen: [_qPlosEvp],
         ),
         AktenAbschnitt(
           'Selbst ausprobieren: Hören mit und ohne Vorgabe',
           'Nimm mit dem Handy eine Minute lang ein gleichmäßiges Geräusch '
-          'auf, etwa einen laufenden Wasserhahn oder einen Ventilator. Spiel '
-          'es einer Person vor und frag nur, was sie hört. Einer zweiten '
-          'Person sagst du vorher, dass irgendwo ein Wort versteckt sei, und '
-          'nennst ein bestimmtes. Vergleiche die Antworten und verrate '
-          'danach, dass nichts versteckt war. Mach den Versuch nicht mit '
-          'jemandem, der gerade trauert.',
+              'auf, etwa einen laufenden Wasserhahn oder einen Ventilator. Spiel '
+              'es einer Person vor und frag nur, was sie hört. Einer zweiten '
+              'Person sagst du vorher, dass irgendwo ein Wort versteckt sei, und '
+              'nennst ein bestimmtes. Vergleiche die Antworten und verrate '
+              'danach, dass nichts versteckt war. Mach den Versuch nicht mit '
+              'jemandem, der gerade trauert.',
           quellen: [_qPlosEvp],
         ),
       ],
@@ -541,12 +524,10 @@ const bewusstseinBereich = AktenBereich(
       id: 'bewusstsein_epigenetik',
       titel: 'Bruce Lipton und die Epigenetik',
       zeit: '2005 bis heute',
-      kurz:
-          'Ein Zellbiologe schreibt, dass Überzeugungen die Zellen lenken. '
+      kurz: 'Ein Zellbiologe schreibt, dass Überzeugungen die Zellen lenken. '
           'Was Studien zur Epigenetik messen.',
       titelbild: _bBewusstsein4,
-      erzaehlt:
-          '„Die Gene steuern uns nicht“, so lässt sich die Botschaft des '
+      erzaehlt: '„Die Gene steuern uns nicht“, so lässt sich die Botschaft des '
           'amerikanischen Zellbiologen Bruce Lipton zusammenfassen. Die '
           'Zellhaut sei das eigentliche Gehirn der Zelle, sie empfange '
           'Signale aus der Umgebung. Zur Umgebung zählt er auch Gedanken und '
@@ -576,7 +557,7 @@ const bewusstseinBereich = AktenBereich(
         AktenStation(
           '2003',
           'Waterland und Jirtle beschreiben den Einfluss der Nahrung bei '
-          'Mäusen.',
+              'Mäusen.',
         ),
         AktenStation(
           '2005',
@@ -595,37 +576,37 @@ const bewusstseinBereich = AktenBereich(
         AktenAbschnitt(
           'Gelbe und braune Mäuse',
           'Robert Waterland und Randy Jirtle gaben trächtigen Mäusen 2003 ein '
-          'Futter mit zusätzlicher Folsäure und anderen Nährstoffen. Ihre '
-          'Jungen hatten häufiger ein braunes Fell statt eines gelben. Das '
-          'Erbgut war dasselbe, verändert waren die chemischen Markierungen '
-          'an einer Stelle neben dem Agouti-Gen. Der Versuch gilt seither als '
-          'anschauliches Beispiel dafür, dass Einflüsse vor der Geburt lange '
-          'nachwirken können. Auf Menschen lässt er sich nicht einfach '
-          'übertragen.',
+              'Futter mit zusätzlicher Folsäure und anderen Nährstoffen. Ihre '
+              'Jungen hatten häufiger ein braunes Fell statt eines gelben. Das '
+              'Erbgut war dasselbe, verändert waren die chemischen Markierungen '
+              'an einer Stelle neben dem Agouti-Gen. Der Versuch gilt seither als '
+              'anschauliches Beispiel dafür, dass Einflüsse vor der Geburt lange '
+              'nachwirken können. Auf Menschen lässt er sich nicht einfach '
+              'übertragen.',
           quellen: [_qWaterland],
           bilder: [_bBewusstsein11],
         ),
         AktenAbschnitt(
           'Der Hungerwinter',
           'Im Winter 1944 auf 1945 lagen die amtlichen Rationen im Westen der '
-          'Niederlande im Schnitt bei 667 Kilokalorien am Tag. Forscher aus '
-          'Leiden verglichen später Menschen, die damals gezeugt wurden, mit '
-          'ihren Geschwistern. Am Gen IGF2 fanden sie weniger Markierungen. '
-          'Bei Menschen, die der Hunger erst gegen Ende der Schwangerschaft '
-          'traf, zeigte sich das nicht. Was der Unterschied für die '
-          'Gesundheit bedeutet, ließ die Studie offen.',
+              'Niederlande im Schnitt bei 667 Kilokalorien am Tag. Forscher aus '
+              'Leiden verglichen später Menschen, die damals gezeugt wurden, mit '
+              'ihren Geschwistern. Am Gen IGF2 fanden sie weniger Markierungen. '
+              'Bei Menschen, die der Hunger erst gegen Ende der Schwangerschaft '
+              'traf, zeigte sich das nicht. Was der Unterschied für die '
+              'Gesundheit bedeutet, ließ die Studie offen.',
           quellen: [_qHeijmans],
           bilder: [_bBewusstsein5],
         ),
         AktenAbschnitt(
           'Tabletten ohne Wirkstoff',
           'In Boston bekamen 2010 achtzig Menschen mit Reizdarm entweder '
-          'keine Tabletten oder offen gekennzeichnete Placebos. Man sagte '
-          'ihnen, dass kein Wirkstoff enthalten ist. Nach drei Wochen '
-          'berichtete die Placebogruppe über mehr Besserung als die andere. '
-          'Untersucht wurden Beschwerden, die die Teilnehmenden selbst '
-          'einschätzten. Auf Gene oder andere Krankheiten lässt sich das '
-          'nicht übertragen.',
+              'keine Tabletten oder offen gekennzeichnete Placebos. Man sagte '
+              'ihnen, dass kein Wirkstoff enthalten ist. Nach drei Wochen '
+              'berichtete die Placebogruppe über mehr Besserung als die andere. '
+              'Untersucht wurden Beschwerden, die die Teilnehmenden selbst '
+              'einschätzten. Auf Gene oder andere Krankheiten lässt sich das '
+              'nicht übertragen.',
           quellen: [_qKaptchuk],
         ),
       ],
@@ -638,8 +619,7 @@ const bewusstseinBereich = AktenBereich(
       id: 'bewusstsein_samadhi',
       titel: 'Samadhi',
       zeit: '1. Jahrtausend v. Chr. bis heute',
-      kurz:
-          'Wenn zwischen dem, der schaut, und dem, was er sieht, nichts mehr '
+      kurz: 'Wenn zwischen dem, der schaut, und dem, was er sieht, nichts mehr '
           'steht.',
       titelbild: _bBewusstsein6,
       erzaehlt:
@@ -667,36 +647,35 @@ const bewusstseinBereich = AktenBereich(
         AktenAbschnitt(
           'Das achte Glied',
           'Patanjali nennt acht Glieder: Verhalten nach außen, Verhalten nach '
-          'innen, Sitz, Atem, Zurückziehen der Sinne, Konzentration, '
-          'Meditation und Samadhi. Die letzten drei gehen ineinander über. '
-          'Erst richtet sich der Geist auf eine Sache, dann bleibt er dabei, '
-          'dann leuchtet nur noch die Sache selbst. Patanjali unterscheidet '
-          'außerdem eine Versenkung mit Gegenstand von einer ohne. Yoga ist '
-          'bei ihm das Zur-Ruhe-Kommen der Bewegungen im Geist.',
+              'innen, Sitz, Atem, Zurückziehen der Sinne, Konzentration, '
+              'Meditation und Samadhi. Die letzten drei gehen ineinander über. '
+              'Erst richtet sich der Geist auf eine Sache, dann bleibt er dabei, '
+              'dann leuchtet nur noch die Sache selbst. Patanjali unterscheidet '
+              'außerdem eine Versenkung mit Gegenstand von einer ohne. Yoga ist '
+              'bei ihm das Zur-Ruhe-Kommen der Bewegungen im Geist.',
           quellen: [_qYogasutra, _qWikiSamadhi],
         ),
         AktenAbschnitt(
           'Im Scanner',
           'Die acht Meditierenden der Studie von 2004 hatten 10.000 bis '
-          '50.000 Stunden Übung. Sie übten ein Mitgefühl ohne bestimmtes '
-          'Ziel. Ihr Gammamuster war schon vor der Übung anders als das der '
-          'Vergleichsgruppe von zehn Studierenden. Ob die Übung das bewirkt '
-          'hat oder ob solche Menschen eher dabeibleiben, lässt eine so '
-          'kleine Studie offen. Die Untersuchung von 2013 beruht auf einer '
-          'einzigen Person, darauf weisen die Autoren selbst hin.',
+              '50.000 Stunden Übung. Sie übten ein Mitgefühl ohne bestimmtes '
+              'Ziel. Ihr Gammamuster war schon vor der Übung anders als das der '
+              'Vergleichsgruppe von zehn Studierenden. Ob die Übung das bewirkt '
+              'hat oder ob solche Menschen eher dabeibleiben, lässt eine so '
+              'kleine Studie offen. Die Untersuchung von 2013 beruht auf einer '
+              'einzigen Person, darauf weisen die Autoren selbst hin.',
           quellen: [_qLutz, _qHagerty],
         ),
         AktenAbschnitt(
           'Selbst ausprobieren: Zehn Atemzüge',
           'Setz dich bequem hin und atme, wie es von selbst geht. Zähle beim '
-          'Ausatmen von eins bis zehn und fang dann wieder bei eins an. Wenn '
-          'du merkst, dass du an etwas anderes denkst, beginne ohne Ärger '
-          'wieder bei eins. Mach das fünf Minuten lang. Die meisten kommen am '
-          'Anfang selten bis zehn, und genau dieses Bemerken ist die Übung.',
+              'Ausatmen von eins bis zehn und fang dann wieder bei eins an. Wenn '
+              'du merkst, dass du an etwas anderes denkst, beginne ohne Ärger '
+              'wieder bei eins. Mach das fünf Minuten lang. Die meisten kommen am '
+              'Anfang selten bis zehn, und genau dieses Bemerken ist die Übung.',
         ),
       ],
-      frage:
-          'Wann hast du zuletzt vergessen, dass es dich gibt, weil du ganz '
+      frage: 'Wann hast du zuletzt vergessen, dass es dich gibt, weil du ganz '
           'bei einer Sache warst?',
       quellen: [_qWikiSamadhi],
     ),
@@ -704,8 +683,7 @@ const bewusstseinBereich = AktenBereich(
       id: 'bewusstsein_qigong',
       titel: 'Qigong',
       zeit: 'über 2.100 Jahre',
-      kurz:
-          'Eine bemalte Seide aus einem Grab, ein neues Wort von 1949 und '
+      kurz: 'Eine bemalte Seide aus einem Grab, ein neues Wort von 1949 und '
           'Übungen, die Millionen machen.',
       titelbild: _bBewusstsein9,
       erzaehlt:
@@ -759,22 +737,22 @@ const bewusstseinBereich = AktenBereich(
         AktenAbschnitt(
           'Was die Forschung prüft',
           'Geprüft wurden vor allem ruhige Formen bei Schmerzen im Rücken, '
-          'Nacken und Knie, bei Bluthochdruck und für das Gleichgewicht. Nach '
-          'Angaben des NCCIH gilt Qigong als sicher, Verletzungen sind '
-          'selten. Manchmal treten Muskelkater oder Schmerzen auf. Schwangere '
-          'und Menschen mit Vorerkrankungen sollten vorher nachfragen. Schwer '
-          'zu prüfen ist, welcher Anteil von der Bewegung kommt und welcher '
-          'von Ruhe, Gruppe und Erwartung.',
+              'Nacken und Knie, bei Bluthochdruck und für das Gleichgewicht. Nach '
+              'Angaben des NCCIH gilt Qigong als sicher, Verletzungen sind '
+              'selten. Manchmal treten Muskelkater oder Schmerzen auf. Schwangere '
+              'und Menschen mit Vorerkrankungen sollten vorher nachfragen. Schwer '
+              'zu prüfen ist, welcher Anteil von der Bewegung kommt und welcher '
+              'von Ruhe, Gruppe und Erwartung.',
           quellen: [_qNccihQigong, _qNccihTaichi],
         ),
         AktenAbschnitt(
           'Selbst ausprobieren: Stehen wie ein Baum',
           'Stell dich hüftbreit hin, die Knie locker, eine Stuhllehne in '
-          'Reichweite. Heb die Arme, als würdest du einen großen Ball vor dem '
-          'Bauch halten. Atme ruhig und bleib zwei Minuten so. Beobachte, wo '
-          'du Spannung hältst, die du nicht brauchst. Wenn dir schwindlig '
-          'wird, setz dich hin. Danach reib die Handflächen, halte sie zwei '
-          'Fingerbreit auseinander und achte darauf, was du fühlst.',
+              'Reichweite. Heb die Arme, als würdest du einen großen Ball vor dem '
+              'Bauch halten. Atme ruhig und bleib zwei Minuten so. Beobachte, wo '
+              'du Spannung hältst, die du nicht brauchst. Wenn dir schwindlig '
+              'wird, setz dich hin. Danach reib die Handflächen, halte sie zwei '
+              'Fingerbreit auseinander und achte darauf, was du fühlst.',
         ),
       ],
       frage: 'Woran merkst du, dass in dir etwas stockt oder fließt?',
@@ -784,12 +762,10 @@ const bewusstseinBereich = AktenBereich(
       id: 'bewusstsein_radiaesthesie',
       titel: 'Wünschelrute und Radiästhesie',
       zeit: '1517 bis heute',
-      kurz:
-          'Fünfhundert Rutengänger, eine Scheune bei München und ein Wagen '
+      kurz: 'Fünfhundert Rutengänger, eine Scheune bei München und ein Wagen '
           'mit Wasserrohr.',
       titelbild: _bBewusstsein7,
-      erzaehlt:
-          'Über einer Wasserader schlägt die Rute aus. Das berichten '
+      erzaehlt: 'Über einer Wasserader schlägt die Rute aus. Das berichten '
           'Rutengänger seit Jahrhunderten, und viele Bauern ließen ihre '
           'Brunnen so setzen. Manche meinen, der Mensch spüre feine '
           'Veränderungen im Magnetfeld, die Rute zeige nur das Zucken der '
@@ -813,7 +789,7 @@ const bewusstseinBereich = AktenBereich(
         AktenStation(
           '1517',
           'Martin Luther zählt die Rute zu den Verstößen gegen das erste '
-          'Gebot.',
+              'Gebot.',
         ),
         AktenStation(
           '1556',
@@ -836,38 +812,37 @@ const bewusstseinBereich = AktenBereich(
         AktenAbschnitt(
           'Agricola und die Bergleute',
           'Agricola schildert 1556 den Streit unter Bergleuten. Die einen '
-          'schwören auf Haselruten, andere nehmen für jedes Metall ein '
-          'anderes Holz oder Eisen. Er selbst rät dem ernsthaften Bergmann, '
-          'sich an natürliche Zeichen im Gelände zu halten. Das Bild in '
-          'seinem Buch zeigt Männer mit gegabelten Zweigen neben anderen, die '
-          'graben. Es ist eine der bekanntesten frühen Darstellungen.',
+              'schwören auf Haselruten, andere nehmen für jedes Metall ein '
+              'anderes Holz oder Eisen. Er selbst rät dem ernsthaften Bergmann, '
+              'sich an natürliche Zeichen im Gelände zu halten. Das Bild in '
+              'seinem Buch zeigt Männer mit gegabelten Zweigen neben anderen, die '
+              'graben. Es ist eine der bekanntesten frühen Darstellungen.',
           quellen: [_qAgricola],
         ),
         AktenAbschnitt(
           'Zwei Lesarten derselben Zahlen',
           'Die Münchner Forscher suchten die besten Reihen heraus und '
-          'rechneten aus, wie selten so etwas durch Zufall wäre. Enright '
-          'fragte, ob dieselben Personen das wiederholen konnten. Sein '
-          'Vergleich: Wer einfach immer auf die Mitte der zehn Meter langen '
-          'Strecke getippt hätte, hätte im Mittel fast ebenso gut '
-          'abgeschnitten. Beide Seiten stützen sich auf dasselbe Material. In '
-          'Kassel waren 1990 alle Rutengänger vorher mit den Regeln '
-          'einverstanden. Sie trafen dort nicht öfter, als zu erwarten war.',
+              'rechneten aus, wie selten so etwas durch Zufall wäre. Enright '
+              'fragte, ob dieselben Personen das wiederholen konnten. Sein '
+              'Vergleich: Wer einfach immer auf die Mitte der zehn Meter langen '
+              'Strecke getippt hätte, hätte im Mittel fast ebenso gut '
+              'abgeschnitten. Beide Seiten stützen sich auf dasselbe Material. In '
+              'Kassel waren 1990 alle Rutengänger vorher mit den Regeln '
+              'einverstanden. Sie trafen dort nicht öfter, als zu erwarten war.',
           quellen: [_qEnright, _qWikiRute],
         ),
         AktenAbschnitt(
           'Selbst ausprobieren: Der verdeckte Becher',
           'Nimm fünf gleiche, undurchsichtige Becher und fülle einen mit '
-          'Wasser. Eine zweite Person stellt sie auf, deckt sie ab und '
-          'verlässt den Raum. Du suchst mit Rute, Pendel oder nur mit der '
-          'Hand und schreibst deinen Tipp auf. Wiederholt das zwanzigmal und '
-          'lost den Platz jedes Mal mit einem Würfel aus, bei einer Sechs '
-          'wird neu gewürfelt. Durch Zufall sind etwa vier Treffer zu '
-          'erwarten. Schaut erst am Ende nach.',
+              'Wasser. Eine zweite Person stellt sie auf, deckt sie ab und '
+              'verlässt den Raum. Du suchst mit Rute, Pendel oder nur mit der '
+              'Hand und schreibst deinen Tipp auf. Wiederholt das zwanzigmal und '
+              'lost den Platz jedes Mal mit einem Würfel aus, bei einer Sechs '
+              'wird neu gewürfelt. Durch Zufall sind etwa vier Treffer zu '
+              'erwarten. Schaut erst am Ende nach.',
         ),
       ],
-      frage:
-          'Würdest du einem Rutengänger vertrauen, wenn er sich nie geirrt '
+      frage: 'Würdest du einem Rutengänger vertrauen, wenn er sich nie geirrt '
           'hätte, aber nicht sagen kann, warum?',
       quellen: [_qUsgsDowsing, _qWikiRute],
     ),
@@ -911,7 +886,7 @@ const bewusstseinBereich = AktenBereich(
         AktenStation(
           '1995',
           'Henry Roediger und Kathleen McDermott veröffentlichen ihren '
-          'Wortlisten-Versuch.',
+              'Wortlisten-Versuch.',
         ),
         AktenStation(
           'um 2009',
@@ -930,36 +905,35 @@ const bewusstseinBereich = AktenBereich(
         AktenAbschnitt(
           'Wörter, die nie genannt wurden',
           'James Deese las schon 1959 Versuchspersonen Listen verwandter '
-          'Wörter vor. Viele erinnerten sich danach an ein passendes Wort, '
-          'das gar nicht dabei war. Roediger und McDermott wiederholten das '
-          '1995, das nie genannte Wort tauchte in bis zu 44 Prozent der Fälle '
-          'auf. Viele waren sich dabei ganz sicher. Das Gedächtnis arbeitet '
-          'also eher wie ein Erzähler als wie eine Kamera.',
+              'Wörter vor. Viele erinnerten sich danach an ein passendes Wort, '
+              'das gar nicht dabei war. Roediger und McDermott wiederholten das '
+              '1995, das nie genannte Wort tauchte in bis zu 44 Prozent der Fälle '
+              'auf. Viele waren sich dabei ganz sicher. Das Gedächtnis arbeitet '
+              'also eher wie ein Erzähler als wie eine Kamera.',
           quellen: [_qWikiDrm],
         ),
         AktenAbschnitt(
           'Das Monokel, das es nicht gab',
           'Das Männchen auf dem Monopoly-Karton trug nie ein Monokel. Auch '
-          'der Schwanz der Figur Pikachu endet gelb, braun ist nur der '
-          'Ansatz. Erstaunlich fanden die Forscherinnen den Fall des '
-          'Obst-Logos von Fruit of the Loom. Viele erinnern sich an ein '
-          'Füllhorn, obwohl kaum jemand im Alltag Füllhörner sieht. Auch beim '
-          'Nachzeichnen aus dem Kopf machten Menschen dieselben Fehler.',
+              'der Schwanz der Figur Pikachu endet gelb, braun ist nur der '
+              'Ansatz. Erstaunlich fanden die Forscherinnen den Fall des '
+              'Obst-Logos von Fruit of the Loom. Viele erinnern sich an ein '
+              'Füllhorn, obwohl kaum jemand im Alltag Füllhörner sieht. Auch beim '
+              'Nachzeichnen aus dem Kopf machten Menschen dieselben Fehler.',
           quellen: [_qChicago],
         ),
         AktenAbschnitt(
           'Selbst ausprobieren: Zwölf Wörter',
           'Lies jemandem langsam vor: Bett, Ruhe, wach, müde, Traum, Nacht, '
-          'Decke, Kissen, dösen, schnarchen, gähnen, Nickerchen. Sprecht dann '
-          'zwei Minuten über etwas anderes. Danach soll die Person alle '
-          'Wörter aufschreiben, die sie noch weiß. Schau nach, ob das Wort '
-          'Schlaf auf dem Zettel steht. Es kam nicht vor. Frag auch, wie '
-          'sicher sie sich bei jedem Wort ist.',
+              'Decke, Kissen, dösen, schnarchen, gähnen, Nickerchen. Sprecht dann '
+              'zwei Minuten über etwas anderes. Danach soll die Person alle '
+              'Wörter aufschreiben, die sie noch weiß. Schau nach, ob das Wort '
+              'Schlaf auf dem Zettel steht. Es kam nicht vor. Frag auch, wie '
+              'sicher sie sich bei jedem Wort ist.',
           quellen: [_qWikiDrm],
         ),
       ],
-      frage:
-          'Bei welcher Erinnerung wärst du bereit, alles zu verwetten, und '
+      frage: 'Bei welcher Erinnerung wärst du bereit, alles zu verwetten, und '
           'hast du sie je nachgeprüft?',
       quellen: [_qMandela, _qWikiFalse],
     ),
