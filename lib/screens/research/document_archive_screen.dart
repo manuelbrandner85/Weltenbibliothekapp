@@ -383,7 +383,9 @@ class _DocDetailSheetState extends State<_DocDetailSheet> {
             ),
           const SizedBox(height: 12),
           SelectableText(
-            text.isEmpty ? 'Zu diesem Dokument gibt es noch keinen Text.' : text,
+            text.isEmpty
+                ? 'Zu diesem Dokument gibt es noch keinen Text.'
+                : text,
             style: const TextStyle(
                 color: Colors.white70, fontSize: 14, height: 1.5),
           ),

@@ -25,10 +25,10 @@ class UrsprungMapTab extends StatelessWidget {
               Icons.local_fire_department, Color(0xFFFFCA28)),
           KartenKategorie('consciousness', 'Bewusstsein und Klang',
               Icons.psychology, Color(0xFF00E9BB)),
-          KartenKategorie('rv', 'Fernwahrnehmung', Icons.remove_red_eye,
-              Color(0xFFD98BE8)),
-          KartenKategorie('ufo', 'Ufos und Rätselhaftes', Icons.flight,
-              Color(0xFF7FC4FF)),
+          KartenKategorie(
+              'rv', 'Fernwahrnehmung', Icons.remove_red_eye, Color(0xFFD98BE8)),
+          KartenKategorie(
+              'ufo', 'Ufos und Rätselhaftes', Icons.flight, Color(0xFF7FC4FF)),
         ],
       );
 }

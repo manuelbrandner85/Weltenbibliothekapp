@@ -62,8 +62,7 @@ class ArchiveItem {
 }
 
 class ArchiveSound {
-  const ArchiveSound(
-      this.title, this.sub, this.text, this.by, this.url);
+  const ArchiveSound(this.title, this.sub, this.text, this.by, this.url);
 
   final String title;
   final String sub;
@@ -100,8 +99,7 @@ const archivePictures = [
       'assets/archive/a02.webp',
       'A couple with a young female spirit.jpg',
       loesung: 'Gefälscht',
-      frage:
-          'Über einem Paar schwebt das Gesicht einer jungen Frau.'),
+      frage: 'Über einem Paar schwebt das Gesicht einer jungen Frau.'),
   ArchivePicture(
       'Henri Robin und das Gespenst',
       '1863, Frankreich',
@@ -299,8 +297,7 @@ const archivePictures = [
       'assets/archive/a25.webp',
       'William Marriott with fake materializations.png',
       loesung: 'Gefälscht',
-      frage:
-          'Ein Mann sitzt ruhig zwischen drei Geistern.'),
+      frage: 'Ein Mann sitzt ruhig zwischen drei Geistern.'),
   ArchivePicture(
       'Houdini deckt auf',
       'Um 1925, New York',
@@ -756,78 +753,172 @@ const archiveAudiobooks = [
     ('37 - Der eiserne Armleuchter', 'dschinnistan_37_wieland_64kb.mp3'),
     ('38 - Der Greif vom Gebürge Kaf', 'dschinnistan_38_wieland_64kb.mp3')
   ]),
-  ArchiveItem('hebel_kalendergeschichten_1005_librivox', 'Unverhofftes Wiedersehen und andere',
-      'Johann Peter Hebel', 'Kurze Kalendergeschichten. In „Unverhofftes Wiedersehen“ erkennt eine alte Frau ihren Verlobten wieder, der fünfzig Jahre im Bergwerk lag.', [
-    ('1 - Kannitverstan', '1_Hebel_Kannitverstan_64kb.mp3'),
-    ('2 - Der Barbierjunge von Segringen', '2_Hebel_Der_Barbierjunge_von_Segringen_64kb.mp3'),
-    ('3 - Der Heiner und der Brassenheimer Mueller', '3_Hebel_Der_Heiner_und_der_Brassenheimer_Mueller_64kb.mp3'),
-    ('4 - Herr Charles', '4_Hebel_Herr_Charles_64kb.mp3'),
-    ('5 - Lange Kriegsfuhr', '5_Hebel_Lange_Kriegsfuhr_64kb.mp3'),
-    ('6 - Unverhofftes Wiedersehen', '6_Hebel_Unverhofftes_Wiedersehen_64kb.mp3'),
+  ArchiveItem(
+      'hebel_kalendergeschichten_1005_librivox',
+      'Unverhofftes Wiedersehen und andere',
+      'Johann Peter Hebel',
+      'Kurze Kalendergeschichten. In „Unverhofftes Wiedersehen“ erkennt eine alte Frau ihren Verlobten wieder, der fünfzig Jahre im Bergwerk lag.',
+      [
+        ('1 - Kannitverstan', '1_Hebel_Kannitverstan_64kb.mp3'),
+        (
+          '2 - Der Barbierjunge von Segringen',
+          '2_Hebel_Der_Barbierjunge_von_Segringen_64kb.mp3'
+        ),
+        (
+          '3 - Der Heiner und der Brassenheimer Mueller',
+          '3_Hebel_Der_Heiner_und_der_Brassenheimer_Mueller_64kb.mp3'
+        ),
+        ('4 - Herr Charles', '4_Hebel_Herr_Charles_64kb.mp3'),
+        ('5 - Lange Kriegsfuhr', '5_Hebel_Lange_Kriegsfuhr_64kb.mp3'),
+        (
+          '6 - Unverhofftes Wiedersehen',
+          '6_Hebel_Unverhofftes_Wiedersehen_64kb.mp3'
+        ),
+      ]),
+  ArchiveItem(
+      'bulemanns_haus_hok_librivox',
+      'Bulemanns Haus',
+      'Theodor Storm',
+      'Ein Geizhals sitzt mit zwei riesigen Katzen in seinem Haus fest und wird immer kleiner.',
+      [
+        ('01 - Bulemanns Haus', 'bulemannshaus_01_storm_64kb.mp3'),
+      ]),
+  ArchiveItem(
+      'dergolem_hok_librivox',
+      'Der Golem',
+      'Gustav Meyrink',
+      'Ein Mann im alten Prag verliert sich zwischen Traum und Wirklichkeit. Der Roman erschien 1915.',
+      [
+        ('01 - Schlaf', 'dergolem_01_meyrink_64kb.mp3'),
+        ('02 - Schlaf', 'dergolem_02_meyrink_64kb.mp3'),
+        ('03 - I', 'dergolem_03_meyrink_64kb.mp3'),
+        ('04 - Prag', 'dergolem_04_meyrink_64kb.mp3'),
+        ('05 - Punsch', 'dergolem_05_meyrink_64kb.mp3'),
+        ('06 - Nacht', 'dergolem_06_meyrink_64kb.mp3'),
+        ('07 - Wach', 'dergolem_07_meyrink_64kb.mp3'),
+        ('08 - Schnee', 'dergolem_08_meyrink_64kb.mp3'),
+        ('09 - Spuk', 'dergolem_09_meyrink_64kb.mp3'),
+        ('10 - Licht', 'dergolem_10_meyrink_64kb.mp3'),
+        ('11 - Not', 'dergolem_11_meyrink_64kb.mp3'),
+        ('12 - Angst', 'dergolem_12_meyrink_64kb.mp3'),
+        ('13 - Leid', 'dergolem_13_meyrink_64kb.mp3'),
+        ('14 - Weib', 'dergolem_14_meyrink_64kb.mp3'),
+        ('15 - List', 'dergolem_15_meyrink_64kb.mp3'),
+        ('16 - Qual', 'dergolem_16_meyrink_64kb.mp3'),
+        ('17 - Mai', 'dergolem_17_meyrink_64kb.mp3'),
+        ('18 - Mond', 'dergolem_18_meyrink_64kb.mp3'),
+        ('19 - Frei', 'dergolem_19_meyrink_64kb.mp3'),
+        ('20 - Schluss', 'dergolem_20_meyrink_64kb.mp3'),
+      ]),
+  ArchiveItem(
+      'indergeisterstundeuasg_2507_librivox',
+      'In der Geisterstunde',
+      'Paul Heyse',
+      'Nach Mitternacht erzählt sich eine Gesellschaft Spukgeschichten.', [
+    (
+      '01 - In der Geisterstunde – Die schöne Abigail – Teil 1',
+      'geisterstundespukgeschichten_01_heyse_64kb.mp3'
+    ),
+    (
+      '02 - Die schöne Abigail – Teil 2',
+      'geisterstundespukgeschichten_02_heyse_64kb.mp3'
+    ),
+    (
+      '03 - Die schöne Abigail – Teil 3',
+      'geisterstundespukgeschichten_03_heyse_64kb.mp3'
+    ),
+    (
+      '04 - In der Geisterstunde – Mittagszauber – Teil 1',
+      'geisterstundespukgeschichten_04_heyse_64kb.mp3'
+    ),
+    (
+      '05 - Mittagszauber – Teil 2',
+      'geisterstundespukgeschichten_05_heyse_64kb.mp3'
+    ),
+    (
+      '06 - In der Geisterstunde – ʼs Lisabethle',
+      'geisterstundespukgeschichten_06_heyse_64kb.mp3'
+    ),
+    (
+      '07 - In der Geisterstunde – Das Waldlachen – Teil 1',
+      'geisterstundespukgeschichten_07_heyse_64kb.mp3'
+    ),
+    (
+      '08 - Das Waldlachen – Teil 2',
+      'geisterstundespukgeschichten_08_heyse_64kb.mp3'
+    ),
+    (
+      '09 - Martin der Streber – Teil 1',
+      'geisterstundespukgeschichten_09_heyse_64kb.mp3'
+    ),
+    (
+      '10 - Martin der Streber – Teil 2',
+      'geisterstundespukgeschichten_10_heyse_64kb.mp3'
+    ),
+    (
+      '11 - Das Haus zum unglaubigen Thomas, oder des Spirits Rache – Teil 1',
+      'geisterstundespukgeschichten_11_heyse_64kb.mp3'
+    ),
+    (
+      '12 - Das Haus zum unglaubigen Thomas, oder des Spirits Rache – Teil 2',
+      'geisterstundespukgeschichten_12_heyse_64kb.mp3'
+    ),
+    (
+      '13 - Das Haus zum unglaubigen Thomas, oder des Spirits Rache – Teil 3',
+      'geisterstundespukgeschichten_13_heyse_64kb.mp3'
+    ),
+    (
+      '14 - Das Haus zum unglaubigen Thomas, oder des Spirits Rache – Teil 4',
+      'geisterstundespukgeschichten_14_heyse_64kb.mp3'
+    ),
   ]),
-  ArchiveItem('bulemanns_haus_hok_librivox', 'Bulemanns Haus',
-      'Theodor Storm', 'Ein Geizhals sitzt mit zwei riesigen Katzen in seinem Haus fest und wird immer kleiner.', [
-    ('01 - Bulemanns Haus', 'bulemannshaus_01_storm_64kb.mp3'),
-  ]),
-  ArchiveItem('dergolem_hok_librivox', 'Der Golem',
-      'Gustav Meyrink', 'Ein Mann im alten Prag verliert sich zwischen Traum und Wirklichkeit. Der Roman erschien 1915.', [
-    ('01 - Schlaf', 'dergolem_01_meyrink_64kb.mp3'),
-    ('02 - Schlaf', 'dergolem_02_meyrink_64kb.mp3'),
-    ('03 - I', 'dergolem_03_meyrink_64kb.mp3'),
-    ('04 - Prag', 'dergolem_04_meyrink_64kb.mp3'),
-    ('05 - Punsch', 'dergolem_05_meyrink_64kb.mp3'),
-    ('06 - Nacht', 'dergolem_06_meyrink_64kb.mp3'),
-    ('07 - Wach', 'dergolem_07_meyrink_64kb.mp3'),
-    ('08 - Schnee', 'dergolem_08_meyrink_64kb.mp3'),
-    ('09 - Spuk', 'dergolem_09_meyrink_64kb.mp3'),
-    ('10 - Licht', 'dergolem_10_meyrink_64kb.mp3'),
-    ('11 - Not', 'dergolem_11_meyrink_64kb.mp3'),
-    ('12 - Angst', 'dergolem_12_meyrink_64kb.mp3'),
-    ('13 - Leid', 'dergolem_13_meyrink_64kb.mp3'),
-    ('14 - Weib', 'dergolem_14_meyrink_64kb.mp3'),
-    ('15 - List', 'dergolem_15_meyrink_64kb.mp3'),
-    ('16 - Qual', 'dergolem_16_meyrink_64kb.mp3'),
-    ('17 - Mai', 'dergolem_17_meyrink_64kb.mp3'),
-    ('18 - Mond', 'dergolem_18_meyrink_64kb.mp3'),
-    ('19 - Frei', 'dergolem_19_meyrink_64kb.mp3'),
-    ('20 - Schluss', 'dergolem_20_meyrink_64kb.mp3'),
-  ]),
-  ArchiveItem('indergeisterstundeuasg_2507_librivox', 'In der Geisterstunde',
-      'Paul Heyse', 'Nach Mitternacht erzählt sich eine Gesellschaft Spukgeschichten.', [
-    ('01 - In der Geisterstunde – Die schöne Abigail – Teil 1', 'geisterstundespukgeschichten_01_heyse_64kb.mp3'),
-    ('02 - Die schöne Abigail – Teil 2', 'geisterstundespukgeschichten_02_heyse_64kb.mp3'),
-    ('03 - Die schöne Abigail – Teil 3', 'geisterstundespukgeschichten_03_heyse_64kb.mp3'),
-    ('04 - In der Geisterstunde – Mittagszauber – Teil 1', 'geisterstundespukgeschichten_04_heyse_64kb.mp3'),
-    ('05 - Mittagszauber – Teil 2', 'geisterstundespukgeschichten_05_heyse_64kb.mp3'),
-    ('06 - In der Geisterstunde – ʼs Lisabethle', 'geisterstundespukgeschichten_06_heyse_64kb.mp3'),
-    ('07 - In der Geisterstunde – Das Waldlachen – Teil 1', 'geisterstundespukgeschichten_07_heyse_64kb.mp3'),
-    ('08 - Das Waldlachen – Teil 2', 'geisterstundespukgeschichten_08_heyse_64kb.mp3'),
-    ('09 - Martin der Streber – Teil 1', 'geisterstundespukgeschichten_09_heyse_64kb.mp3'),
-    ('10 - Martin der Streber – Teil 2', 'geisterstundespukgeschichten_10_heyse_64kb.mp3'),
-    ('11 - Das Haus zum unglaubigen Thomas, oder des Spirits Rache – Teil 1', 'geisterstundespukgeschichten_11_heyse_64kb.mp3'),
-    ('12 - Das Haus zum unglaubigen Thomas, oder des Spirits Rache – Teil 2', 'geisterstundespukgeschichten_12_heyse_64kb.mp3'),
-    ('13 - Das Haus zum unglaubigen Thomas, oder des Spirits Rache – Teil 3', 'geisterstundespukgeschichten_13_heyse_64kb.mp3'),
-    ('14 - Das Haus zum unglaubigen Thomas, oder des Spirits Rache – Teil 4', 'geisterstundespukgeschichten_14_heyse_64kb.mp3'),
-  ]),
-  ArchiveItem('teufelsmauer_2002_librivox', 'Die Teufelsmauer',
-      'Hans Hoffmann', 'Vier Erzählungen aus dem Harz und von der See mit unheimlichem Ausgang.', [
-    ('01 - Die Teufelsmauer - 1. Abschnitt', 'teufelsmauer_1_hoffmann_64kb.mp3'),
-    ('02 - Die Teufelsmauer - 2. Abschnitt', 'teufelsmauer_2_hoffmann_64kb.mp3'),
-    ('03 - Die Teufelsmauer - 3. Abschnitt', 'teufelsmauer_3_hoffmann_64kb.mp3'),
-    ('04 - Wasser! - 1. Abschnitt', 'teufelsmauer_4_hoffmann_64kb.mp3'),
-    ('05 - Wasser! - 2. Abschnitt', 'teufelsmauer_5_hoffmann_64kb.mp3'),
-    ('06 - Wasser! - 3. Abschnitt', 'teufelsmauer_6_hoffmann_64kb.mp3'),
-    ('07 - Schattenseite - 1. Abschnitt', 'teufelsmauer_7_hoffmann_64kb.mp3'),
-    ('08 - Schattenseite - 2. Abschnitt', 'teufelsmauer_8_hoffmann_64kb.mp3'),
-    ('09 - Der Toten Sehnsucht', 'teufelsmauer_9_hoffmann_64kb.mp3'),
-  ]),
-  ArchiveItem('totenhochzeit_1501_librivox', 'Die Totenhochzeit',
-      'Nathaniel Hawthorne', 'Vier dunkle Erzählungen aus Neuengland, übersetzt von Franz Blei.', [
+  ArchiveItem(
+      'teufelsmauer_2002_librivox',
+      'Die Teufelsmauer',
+      'Hans Hoffmann',
+      'Vier Erzählungen aus dem Harz und von der See mit unheimlichem Ausgang.',
+      [
+        (
+          '01 - Die Teufelsmauer - 1. Abschnitt',
+          'teufelsmauer_1_hoffmann_64kb.mp3'
+        ),
+        (
+          '02 - Die Teufelsmauer - 2. Abschnitt',
+          'teufelsmauer_2_hoffmann_64kb.mp3'
+        ),
+        (
+          '03 - Die Teufelsmauer - 3. Abschnitt',
+          'teufelsmauer_3_hoffmann_64kb.mp3'
+        ),
+        ('04 - Wasser! - 1. Abschnitt', 'teufelsmauer_4_hoffmann_64kb.mp3'),
+        ('05 - Wasser! - 2. Abschnitt', 'teufelsmauer_5_hoffmann_64kb.mp3'),
+        ('06 - Wasser! - 3. Abschnitt', 'teufelsmauer_6_hoffmann_64kb.mp3'),
+        (
+          '07 - Schattenseite - 1. Abschnitt',
+          'teufelsmauer_7_hoffmann_64kb.mp3'
+        ),
+        (
+          '08 - Schattenseite - 2. Abschnitt',
+          'teufelsmauer_8_hoffmann_64kb.mp3'
+        ),
+        ('09 - Der Toten Sehnsucht', 'teufelsmauer_9_hoffmann_64kb.mp3'),
+      ]),
+  ArchiveItem(
+      'totenhochzeit_1501_librivox',
+      'Die Totenhochzeit',
+      'Nathaniel Hawthorne',
+      'Vier dunkle Erzählungen aus Neuengland, übersetzt von Franz Blei.', [
     ('01 - Die Höhle der drei Hügel', 'totenhochzeit_01_hawthorne_64kb.mp3'),
     ('02 - Der große Karfunkel', 'totenhochzeit_02_hawthorne_64kb.mp3'),
     ('03 - Die Totenhochzeit', 'totenhochzeit_03_hawthorne_64kb.mp3'),
-    ('04 - Peter Goldthwaite’s Schatz - Teil 1', 'totenhochzeit_04_hawthorne_64kb.mp3'),
-    ('05 - Peter Goldthwaite’s Schatz - Teil 2', 'totenhochzeit_05_hawthorne_64kb.mp3'),
+    (
+      '04 - Peter Goldthwaite’s Schatz - Teil 1',
+      'totenhochzeit_04_hawthorne_64kb.mp3'
+    ),
+    (
+      '05 - Peter Goldthwaite’s Schatz - Teil 2',
+      'totenhochzeit_05_hawthorne_64kb.mp3'
+    ),
   ]),
 ];
 

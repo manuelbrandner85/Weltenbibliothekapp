@@ -24,14 +24,14 @@ const lektionVideos = <String, List<LektionVideo>>{
       'Sternengeschichten Folge 538: Das holografische Universum',
       'Sternengeschichten',
       'Was Physiker mit dem Wort Hologramm meinen. Gut als Gegenstück zum '
-      'Gateway-Bericht.',
+          'Gateway-Bericht.',
     ),
     LektionVideo(
       'https://www.youtube.com/watch?v=WvpqD3NymQo',
       'Analyse und Bewertung des Gateway-Prozesses, deutsche Lesefassung',
       'Harmonic Brainwave Meditations',
       'Der Bericht von 1983, auf Deutsch vorgelesen. Das Original findest du '
-      'in der Lektion als Seiten.',
+          'in der Lektion als Seiten.',
     ),
   ],
   'U-QC-02': [
@@ -101,7 +101,7 @@ const lektionVideos = <String, List<LektionVideo>>{
       'What Happens Between Lifetimes?',
       'Monroe Institute',
       'Das Institut spricht über Erfahrungen, die es diesen Stufen zuordnet. '
-      'Prüfen lassen sie sich von außen nicht.',
+          'Prüfen lassen sie sich von außen nicht.',
       englisch: true,
     ),
   ],
@@ -172,7 +172,7 @@ const lektionVideos = <String, List<LektionVideo>>{
       'Gateway Tapes Patterning: What Actually Happened',
       'A Boy Named Sue',
       'Ein Anwender berichtet, was bei ihm geschah. Ein Bericht, kein '
-      'Versuch.',
+          'Versuch.',
       englisch: true,
     ),
   ],
@@ -182,7 +182,7 @@ const lektionVideos = <String, List<LektionVideo>>{
       'The Gateway Process: the CIA’s Classified Space & Time Travel System',
       'The Why Files',
       'Unterhaltsam erzählt, mit der fehlenden Seite 25. Prüfe es am '
-      'Original in der Lektion.',
+          'Original in der Lektion.',
       englisch: true,
     ),
   ],
@@ -213,7 +213,7 @@ const lektionVideos = <String, List<LektionVideo>>{
     LektionVideo(
       'https://www.youtube.com/watch?v=bZzsatv9uPo',
       'Fragerunde Gabriele Oettingen: Mentale Schlüsselfaktoren für die '
-      'Zukunft',
+          'Zukunft',
       'BildungsTV',
       'Wunsch, Ergebnis, Hindernis, Plan: Fragen an die Forscherin.',
     ),
@@ -238,10 +238,10 @@ const lektionVideos = <String, List<LektionVideo>>{
     LektionVideo(
       'https://www.youtube.com/watch?v=4XAicmPRHUA',
       'Controlled Remote Viewing Training With Ingo Swann, and the Origin of '
-      'the CRV „Manuals“',
+          'the CRV „Manuals“',
       'Dr. Paul H. Smith',
       'Paul H. Smith war selbst in der Einheit und erzählt von der '
-      'Ausbildung.',
+          'Ausbildung.',
       englisch: true,
     ),
   ],

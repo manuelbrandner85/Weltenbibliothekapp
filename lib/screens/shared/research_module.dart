@@ -37,7 +37,6 @@ class ResearchItem {
   final String? sourceLabel;
   final String? sourceUrl;
 
-
   const ResearchItem({
     required this.id,
     required this.title,

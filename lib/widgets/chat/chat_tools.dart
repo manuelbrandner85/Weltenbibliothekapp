@@ -54,10 +54,7 @@ final _tools = <String, List<_Tool>>{
         if (t.geo.isNotEmpty) 'geo:${t.geo}',
       ].join('\n');
     }),
-    _Tool(
-        Icons.help_outline,
-        'Frage des Tages',
-        'Eine Frage, alle antworten',
+    _Tool(Icons.help_outline, 'Frage des Tages', 'Eine Frage, alle antworten',
         (_) async => 'Frage des Tages: ${materieFrage(DateTime.now())}'),
     const _Tool(Icons.description_outlined, 'Originaldokument teilen',
         'Ein freigegebenes Papier aus den Akten', _document),

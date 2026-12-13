@@ -28,8 +28,8 @@ class RunenSchatzScreen extends StatelessWidget {
           TextSpan(children: [
             TextSpan(
                 text: '$wort  ',
-                style: const TextStyle(
-                    color: _gold, fontWeight: FontWeight.w700)),
+                style:
+                    const TextStyle(color: _gold, fontWeight: FontWeight.w700)),
             TextSpan(text: erklaerung),
           ]),
           style: _text,

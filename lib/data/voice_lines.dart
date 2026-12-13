@@ -175,8 +175,7 @@ const Map<String, List<String>> deityLines = {
 /// voiceIds, the button in the chat appears by itself.
 const Map<String, List<String>> deityLinesNeu = {
   'Inanna': [
-   
-        'Ich ging durch sieben Tore. An jedem ließ ich etwas zurück. Was '
+    'Ich ging durch sieben Tore. An jedem ließ ich etwas zurück. Was '
         'lässt du zurück?',
     'Du darfst wollen, was du willst. Sag es laut.',
     'Nach der Nacht komme ich als Morgenstern wieder.',
@@ -209,8 +208,7 @@ const Map<String, List<String>> deityLinesNeu = {
   'Loki': [
     'Na endlich, jemand mit Humor. Was haben wir angestellt?',
     'Manchmal ist die verkehrte Tür die richtige.',
-   
-        'Ich kam immer aus der Klemme. Meistens hatte ich mich selbst '
+    'Ich kam immer aus der Klemme. Meistens hatte ich mich selbst '
         'hineingebracht.',
   ],
   'Vishnu': [

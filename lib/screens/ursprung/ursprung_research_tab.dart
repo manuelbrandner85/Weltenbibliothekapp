@@ -63,8 +63,8 @@ class _UrsprungResearchTabState extends State<UrsprungResearchTab> {
         ]);
   }
 
-  void _auf(Widget seite) => Navigator.push<void>(
-      context, MaterialPageRoute(builder: (_) => seite));
+  void _auf(Widget seite) =>
+      Navigator.push<void>(context, MaterialPageRoute(builder: (_) => seite));
 
   void _eigene() {
     final t = _frage.text.trim();

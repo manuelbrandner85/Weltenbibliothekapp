@@ -258,8 +258,12 @@ void main() {
     expect(
       orteAus({
         'results': [
-          {'name': 'Aachen', 'country': 'Deutschland', 'latitude': 50.8,
-            'longitude': 6},
+          {
+            'name': 'Aachen',
+            'country': 'Deutschland',
+            'latitude': 50.8,
+            'longitude': 6
+          },
           {'name': 'ohne Ort'},
         ],
       }),

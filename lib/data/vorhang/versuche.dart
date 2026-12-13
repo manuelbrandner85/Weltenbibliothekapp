@@ -113,8 +113,7 @@ const versuchZuschauer = Gespraech(
         [
           GespraechAntwort('Weitergehen. Die anderen sehen ihn ja auch.',
               'Genau das denken die anderen über dich.'),
-          GespraechAntwort(
-              'Ihn ansprechen: „Geht es Ihnen gut?“',
+          GespraechAntwort('Ihn ansprechen: „Geht es Ihnen gut?“',
               'Antwortet er, ist alles in Ordnung. Antwortet er nicht, wählst du die 112. Mehr als zehn Sekunden kostet das nicht.',
               klar: true),
           GespraechAntwort('Ihn fotografieren und in die Gruppe stellen.',

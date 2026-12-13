@@ -214,8 +214,7 @@ class _FaktSeiteState extends State<FaktSeite> {
             tooltip: an ? 'Nicht mehr merken' : 'Merken',
             icon: Icon(an ? Icons.star : Icons.star_border,
                 color: an ? erklaertGold : Colors.white70),
-            onPressed: () =>
-                setState(() => widget.onMerken(widget.liste[_i])),
+            onPressed: () => setState(() => widget.onMerken(widget.liste[_i])),
           ),
         ],
       ),
@@ -278,8 +277,7 @@ class _Geschichte extends StatelessWidget {
                   height: 1.25,
                   fontWeight: FontWeight.w600)),
           const SizedBox(height: 14),
-          if (fakt.bild case final bild?)
-            AktenBildKarte(WBWorld.neutral, bild),
+          if (fakt.bild case final bild?) AktenBildKarte(WBWorld.neutral, bild),
           Text(fakt.text, style: erklaertText),
           const SizedBox(height: 10),
           QuelleLink(fakt.quelle.name, fakt.quelle.url),

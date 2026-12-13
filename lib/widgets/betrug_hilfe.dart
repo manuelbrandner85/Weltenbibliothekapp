@@ -43,7 +43,8 @@ class BetrugHilfe extends StatelessWidget {
             'https://www.polizei-beratung.de/themen-und-tipps/betrug/enkeltrick/'),
         const QuelleLink('Polizei, Liebesbetrug im Internet',
             'https://www.polizei-beratung.de/themen-und-tipps/betrug/scamming/'),
-        const QuelleLink('Sperr-Notruf 116 116', 'https://www.sperr-notruf.de/'),
+        const QuelleLink(
+            'Sperr-Notruf 116 116', 'https://www.sperr-notruf.de/'),
         const QuelleLink('Verbraucherzentrale, aktuelle Warnungen',
             'https://www.verbraucherzentrale.de/wissen/digitale-welt/phishingradar/phishingradar-aktuelle-warnungen-6059'),
         const QuelleLink('BaFin, Warnungen vor unerlaubten Geldanlagen',

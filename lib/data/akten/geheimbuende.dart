@@ -132,9 +132,9 @@ const _qNwoWilson = AktenQuelle(
 
 const _qNwoBush = AktenQuelle(
   'American Presidency Project: Rede von George Bush vor dem Kongress, 11. '
-  'September 1990',
+      'September 1990',
   'https://www.presidency.ucsb.edu/documents/address-before-joint-session-the'
-  '-congress-the-persian-gulf-crisis-and-the-federal-budget',
+      '-congress-the-persian-gulf-crisis-and-the-federal-budget',
 );
 
 const _qNwoKiss = AktenQuelle(
@@ -160,13 +160,13 @@ const _qNwoErz = AktenQuelle(
 const _qNwoUshmm = AktenQuelle(
   'United States Holocaust Memorial Museum: Die Protokolle der Weisen von Zion',
   'https://encyclopedia.ushmm.org/content/de/article/protocols-of-the-elders-'
-  'of-zion',
+      'of-zion',
 );
 
 const _qNwoObama = AktenQuelle(
   'Weißes Haus (Archiv): Rede von Barack Obama in Brüssel, 26. März 2014',
   'https://obamawhitehouse.archives.gov/the-press-office/2014/03/26/remarks-p'
-  'resident-address-european-youth',
+      'resident-address-european-youth',
 );
 
 const _qNwoCharta = AktenQuelle(
@@ -193,12 +193,10 @@ const _bGeheimbuende22 = AktenBild(
   datei: 'akten/geheimbuende_22.webp',
   breite: 872,
   hoehe: 569,
-  text:
-      'Woodrow Wilson und sein vierzehnter Punkt auf einem Plakat des '
+  text: 'Woodrow Wilson und sein vierzehnter Punkt auf einem Plakat des '
       'Völkerbunds, um 1920.',
   herkunft: 'Völkerbund, Urheber unbekannt, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Origin_of_the_League_of_Nation'
+  url: 'https://commons.wikimedia.org/wiki/File:Origin_of_the_League_of_Nation'
       's.png',
 );
 
@@ -206,8 +204,7 @@ const _bGeheimbuende23 = AktenBild(
   datei: 'akten/geheimbuende_23.webp',
   breite: 573,
   hoehe: 800,
-  text:
-      'Der Schriftsteller H. G. Wells, porträtiert von George Charles '
+  text: 'Der Schriftsteller H. G. Wells, porträtiert von George Charles '
       'Beresford.',
   herkunft: 'George Charles Beresford, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:H.G._Wells_by_Beresford.jpg',
@@ -311,8 +308,7 @@ const _bGeheimbuende26 = AktenBild(
   hoehe: 1400,
   text: 'Il Gesù in Rom, die Mutterkirche der Jesuiten.',
   herkunft: 'Alessio Damato, CC BY-SA 3.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Church_of_the_Ges%C3%B9,_Rome.'
+  url: 'https://commons.wikimedia.org/wiki/File:Church_of_the_Ges%C3%B9,_Rome.'
       'jpg',
 );
 
@@ -320,13 +316,11 @@ const _bGeheimbuende27 = AktenBild(
   datei: 'akten/geheimbuende_27.webp',
   breite: 1200,
   hoehe: 900,
-  text:
-      'Paul III. bestätigt die Regel der Jesuiten. Fresko von Johann '
+  text: 'Paul III. bestätigt die Regel der Jesuiten. Fresko von Johann '
       'Christoph Handke in der Kirche Maria Schnee.',
   herkunft:
       'Johann Christoph Handke / Michal Maňas, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Regimini_militantis_Ecclesiae.'
+  url: 'https://commons.wikimedia.org/wiki/File:Regimini_militantis_Ecclesiae.'
       'jpg',
 );
 
@@ -345,12 +339,10 @@ const _bGeheimbuende29 = AktenBild(
   datei: 'akten/geheimbuende_29.webp',
   breite: 1280,
   hoehe: 850,
-  text:
-      'Die Ruinen der Jesuitensiedlung La Santísima Trinidad de Paraná in '
+  text: 'Die Ruinen der Jesuitensiedlung La Santísima Trinidad de Paraná in '
       'Paraguay.',
   herkunft: 'Josep M. Gracia, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:General_view_of_the_Jesuit_mis'
+  url: 'https://commons.wikimedia.org/wiki/File:General_view_of_the_Jesuit_mis'
       'sion_of_La_Sant%C3%ADsima_Trinidad_de_Paran%C3%A1,_Paraguay.jpg',
 );
 
@@ -358,12 +350,10 @@ const _bGeheimbuende28 = AktenBild(
   datei: 'akten/geheimbuende_28.webp',
   breite: 908,
   hoehe: 755,
-  text:
-      'Erste Seite des Breve Dominus ac Redemptor vom 21. Juli 1773, '
+  text: 'Erste Seite des Breve Dominus ac Redemptor vom 21. Juli 1773, '
       'lateinisch und französisch.',
   herkunft: 'Grentidez (Aufnahme), gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Brief_%27Dominus_ac_Redemptor%'
+  url: 'https://commons.wikimedia.org/wiki/File:Brief_%27Dominus_ac_Redemptor%'
       '27.jpg',
 );
 
@@ -1336,8 +1326,7 @@ const geheimbuendeBereich = AktenBereich(
       id: 'geheimbuende_weltordnung',
       titel: 'Die neue Weltordnung',
       zeit: '1918 bis heute',
-      kurz:
-          'Wer das Wort benutzte, was gemeint war und wie daraus eine '
+      kurz: 'Wer das Wort benutzte, was gemeint war und wie daraus eine '
           'Erzählung wurde.',
       titelbild: _bGeheimbuende22,
       erzaehlt:
@@ -1365,7 +1354,7 @@ const geheimbuendeBereich = AktenBereich(
         AktenStation(
           '8. Januar 1918',
           'Wilson nennt als letzten seiner Vierzehn Punkte einen Bund der '
-          'Nationen.',
+              'Nationen.',
         ),
         AktenStation(
           'Januar 1940',
@@ -1374,12 +1363,12 @@ const geheimbuendeBereich = AktenBereich(
         AktenStation(
           '26. Juni 1945',
           'In San Francisco wird die Charta der Vereinten Nationen '
-          'unterzeichnet.',
+              'unterzeichnet.',
         ),
         AktenStation(
           '7. Dezember 1988',
           'Michail Gorbatschow wirbt vor der UNO für eine neue Ordnung der '
-          'Welt.',
+              'Welt.',
         ),
         AktenStation(
           '11. September 1990',
@@ -1388,7 +1377,7 @@ const geheimbuendeBereich = AktenBereich(
         AktenStation(
           '1991',
           'Der Fernsehprediger Pat Robertson macht daraus in einem Buch einen '
-          'geheimen Plan.',
+              'geheimen Plan.',
         ),
         AktenStation(
           'September 2015',
@@ -1399,75 +1388,75 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Was Wilson, Bush und Kissinger meinten',
           'Wilson dachte an einen Verein von Staaten, die sich gegenseitig '
-          'Schutz zusagen. Sein eigener Senat lehnte den Beitritt ab. Bush '
-          'zählte vier Ziele im Golfkrieg auf und nannte die neue Weltordnung '
-          'das fünfte: eine Zeit, in der das Recht statt des Dschungels gilt. '
-          'Henry Kissinger schrieb im Januar 2009 in der Finanzkrise, die '
-          'Alternative zu einer neuen internationalen Ordnung sei das Chaos. '
-          'Er meinte damit Absprachen über Geld und Handel, ähnlich wie 1944 '
-          'in Bretton Woods. Seine Telefonprotokolle liegen im Akten-Schrank.',
+              'Schutz zusagen. Sein eigener Senat lehnte den Beitritt ab. Bush '
+              'zählte vier Ziele im Golfkrieg auf und nannte die neue Weltordnung '
+              'das fünfte: eine Zeit, in der das Recht statt des Dschungels gilt. '
+              'Henry Kissinger schrieb im Januar 2009 in der Finanzkrise, die '
+              'Alternative zu einer neuen internationalen Ordnung sei das Chaos. '
+              'Er meinte damit Absprachen über Geld und Handel, ähnlich wie 1944 '
+              'in Bretton Woods. Seine Telefonprotokolle liegen im Akten-Schrank.',
           quellen: [_qNwoWilson, _qNwoBush, _qNwoKiss, _qNwoPolitik],
         ),
         AktenAbschnitt(
           'Das Buch von H. G. Wells',
           'Wells war kein Politiker, er schrieb Romane wie Der Krieg der '
-          'Welten. Nach seiner Ansicht konnten einzelne Staaten mit modernen '
-          'Waffen nur noch Kriege führen. Er wollte Weltregeln, eine geplante '
-          'Wirtschaft und eine Erklärung der Menschenrechte. Viele würden '
-          'diese Ordnung hassen und im Protest gegen sie sterben, schrieb er. '
-          'Dieser Satz wird oft zitiert. Im selben Buch heißt es, kein '
-          'Einzelner und keine Gruppe werde je ihr Gründer sein.',
+              'Welten. Nach seiner Ansicht konnten einzelne Staaten mit modernen '
+              'Waffen nur noch Kriege führen. Er wollte Weltregeln, eine geplante '
+              'Wirtschaft und eine Erklärung der Menschenrechte. Viele würden '
+              'diese Ordnung hassen und im Protest gegen sie sterben, schrieb er. '
+              'Dieser Satz wird oft zitiert. Im selben Buch heißt es, kein '
+              'Einzelner und keine Gruppe werde je ihr Gründer sein.',
           quellen: [_qNwoWells],
           bilder: [_bGeheimbuende23],
         ),
         AktenAbschnitt(
           'Wie daraus eine Erzählung wurde',
           'In den USA warnten Gruppen wie die John Birch Society ab den '
-          '1960er Jahren vor einer Weltregierung hinter den Kulissen. Nach '
-          'Bushs Rede verbanden Prediger und Milizen den Ausdruck mit der '
-          'Endzeit. Filme, Radio und später das Netz trugen ihn weiter. '
-          'Historiker weisen auf eine ältere Schicht hin: das Bild einer '
-          'kleinen Gruppe, die im Geheimen alles lenkt, wurde lange gegen '
-          'Juden gerichtet. Dazu dienten die Protokolle der Weisen von Zion, '
-          'eine Fälschung aus Russland. Wer Macht kritisieren will, kommt '
-          'ohne dieses Bild aus.',
+              '1960er Jahren vor einer Weltregierung hinter den Kulissen. Nach '
+              'Bushs Rede verbanden Prediger und Milizen den Ausdruck mit der '
+              'Endzeit. Filme, Radio und später das Netz trugen ihn weiter. '
+              'Historiker weisen auf eine ältere Schicht hin: das Bild einer '
+              'kleinen Gruppe, die im Geheimen alles lenkt, wurde lange gegen '
+              'Juden gerichtet. Dazu dienten die Protokolle der Weisen von Zion, '
+              'eine Fälschung aus Russland. Wer Macht kritisieren will, kommt '
+              'ohne dieses Bild aus.',
           quellen: [_qNwoErz, _qNwoUshmm],
         ),
         AktenAbschnitt(
           'Ein Satz aus einer Rede',
           'In einem Video sagt Barack Obama, einfache Leute seien zu '
-          'kleingeistig, um sich selbst zu regieren, und müssten ihre Rechte '
-          'an einen allmächtigen Herrscher abgeben. Der Satz stammt aus '
-          'Brüssel, vom 26. März 2014. Im vollständigen Text beschreibt er '
-          'damit eine ältere Vorstellung von Macht, der er die Freiheit des '
-          'Einzelnen gegenüberstellt. Das Video lässt die Sätze davor und '
-          'danach weg.',
+              'kleingeistig, um sich selbst zu regieren, und müssten ihre Rechte '
+              'an einen allmächtigen Herrscher abgeben. Der Satz stammt aus '
+              'Brüssel, vom 26. März 2014. Im vollständigen Text beschreibt er '
+              'damit eine ältere Vorstellung von Macht, der er die Freiheit des '
+              'Einzelnen gegenüberstellt. Das Video lässt die Sätze davor und '
+              'danach weg.',
           quellen: [_qNwoObama],
         ),
         AktenAbschnitt(
           'Was UNO und Agenda 2030 selbst schreiben',
           'Artikel 2 der Charta nennt die souveräne Gleichheit aller '
-          'Mitglieder. In innere Angelegenheiten darf die UNO nicht '
-          'eingreifen, ausgenommen sind Zwangsmaßnahmen des Sicherheitsrats. '
-          'Die Agenda 2030 enthält 17 Ziele und 169 Unterziele, etwa gegen '
-          'Hunger und Armut. In Absatz 18 bekräftigt sie die volle '
-          'Souveränität jedes Staates, in Absatz 74 nennt sie die Überprüfung '
-          'freiwillig. Kritiker wenden ein, dass solche Ziele über Fördergeld '
-          'und Gesetze trotzdem Druck ausüben. Darüber lässt sich anhand der '
-          'Texte streiten.',
+              'Mitglieder. In innere Angelegenheiten darf die UNO nicht '
+              'eingreifen, ausgenommen sind Zwangsmaßnahmen des Sicherheitsrats. '
+              'Die Agenda 2030 enthält 17 Ziele und 169 Unterziele, etwa gegen '
+              'Hunger und Armut. In Absatz 18 bekräftigt sie die volle '
+              'Souveränität jedes Staates, in Absatz 74 nennt sie die Überprüfung '
+              'freiwillig. Kritiker wenden ein, dass solche Ziele über Fördergeld '
+              'und Gesetze trotzdem Druck ausüben. Darüber lässt sich anhand der '
+              'Texte streiten.',
           quellen: [_qNwoCharta, _qNwoAgenda],
         ),
         AktenAbschnitt(
           'Davos und der Satz vom Besitz',
           'Das Weltwirtschaftsforum stellte im Juni 2020 unter dem Titel '
-          'Great Reset Vorschläge für die Zeit nach der Pandemie vor. Kritik '
-          'kam von vielen Seiten. Die Autorin Naomi Klein sah darin alte '
-          'Ideen des Forums in neuer Verpackung. Der Satz, man werde nichts '
-          'besitzen und glücklich sein, geht auf einen Text der dänischen '
-          'Politikerin Ida Auken von 2016 zurück. Sie schrieb, das sei nicht '
-          'ihre Wunschwelt, sie wolle eine Debatte anstoßen. Die Seiten des '
-          'Forums selbst konnten wir nicht abrufen. Die '
-          'Bilderberg-Konferenzen haben im Akten-Schrank ein eigenes Thema.',
+              'Great Reset Vorschläge für die Zeit nach der Pandemie vor. Kritik '
+              'kam von vielen Seiten. Die Autorin Naomi Klein sah darin alte '
+              'Ideen des Forums in neuer Verpackung. Der Satz, man werde nichts '
+              'besitzen und glücklich sein, geht auf einen Text der dänischen '
+              'Politikerin Ida Auken von 2016 zurück. Sie schrieb, das sei nicht '
+              'ihre Wunschwelt, sie wolle eine Debatte anstoßen. Die Seiten des '
+              'Forums selbst konnten wir nicht abrufen. Die '
+              'Bilderberg-Konferenzen haben im Akten-Schrank ein eigenes Thema.',
           quellen: [_qNwoReset, _qNwoAuken],
         ),
       ],
@@ -1488,8 +1477,7 @@ const geheimbuendeBereich = AktenBereich(
       id: 'geheimbuende_jesuiten',
       titel: 'Der Jesuitenorden',
       zeit: '1540 bis heute',
-      kurz:
-          'Ein Orden mit Papst im Rücken, verboten, wieder erlaubt und bis '
+      kurz: 'Ein Orden mit Papst im Rücken, verboten, wieder erlaubt und bis '
           'heute von Legenden umgeben.',
       titelbild: _bGeheimbuende26,
       erzaehlt:
@@ -1551,86 +1539,86 @@ const geheimbuendeBereich = AktenBereich(
         AktenAbschnitt(
           'Auftrag und schwarzer Papst',
           'Der Orden sollte den Glauben verbreiten, lehren und Beichte hören. '
-          'Anfangs durfte er nur 60 Mitglieder haben, 1550 fiel die Grenze. '
-          '2025 waren es 13.768. An der Spitze steht der Generalobere, '
-          'gewählt von der Generalkongregation, in der Regel auf Lebenszeit. '
-          'Drei Generalobere in Folge traten zurück, seit 2016 hat Arturo '
-          'Sosa das Amt. Schwarzer Papst ist ein Spitzname, er kommt vom '
-          'schlichten schwarzen Gewand und aus der Sorge protestantischer '
-          'Länder vor der Macht des Ordens. Nach seinen Regeln ist der Orden '
-          'dem Papst verpflichtet, nicht umgekehrt. Wer die Illuminaten 1776 '
-          'gründete, steht im Thema Der Illuminatenorden.',
+              'Anfangs durfte er nur 60 Mitglieder haben, 1550 fiel die Grenze. '
+              '2025 waren es 13.768. An der Spitze steht der Generalobere, '
+              'gewählt von der Generalkongregation, in der Regel auf Lebenszeit. '
+              'Drei Generalobere in Folge traten zurück, seit 2016 hat Arturo '
+              'Sosa das Amt. Schwarzer Papst ist ein Spitzname, er kommt vom '
+              'schlichten schwarzen Gewand und aus der Sorge protestantischer '
+              'Länder vor der Macht des Ordens. Nach seinen Regeln ist der Orden '
+              'dem Papst verpflichtet, nicht umgekehrt. Wer die Illuminaten 1776 '
+              'gründete, steht im Thema Der Illuminatenorden.',
           quellen: [_qJsRegim, _qJsWiki, _qJsGeneral],
           bilder: [_bGeheimbuende27],
         ),
         AktenAbschnitt(
           'Geheime Anweisungen und ein erfundener Eid',
           'Die Monita Secreta geben sich als Befehle des Generals Acquaviva '
-          'aus. Ihr Verfasser Hieronim Zahorowski hatte den Orden verlassen. '
-          'Er ahmte den Ton echter Anweisungen gut nach, der Bischof von '
-          'Krakau ließ die Schrift 1615 untersuchen und verurteilte sie. Auch '
-          'scharfe Kritiker der Jesuiten wie Blaise Pascal und Ignaz von '
-          'Döllinger hielten sie für unecht. Nachgedruckt wurde sie trotzdem, '
-          'allein im 17. Jahrhundert 22 Mal. Den Eid druckte Robert Ware 1689 '
-          'in einem Buch gegen die Katholiken, 1890 wurden seine Fälschungen '
-          'aufgedeckt. An Bord der Titanic war tatsächlich ein Jesuit, der '
-          'spätere Priester Francis Browne. Er stieg in Irland aus und '
-          'hinterließ berühmte Fotos vom Schiff.',
+              'aus. Ihr Verfasser Hieronim Zahorowski hatte den Orden verlassen. '
+              'Er ahmte den Ton echter Anweisungen gut nach, der Bischof von '
+              'Krakau ließ die Schrift 1615 untersuchen und verurteilte sie. Auch '
+              'scharfe Kritiker der Jesuiten wie Blaise Pascal und Ignaz von '
+              'Döllinger hielten sie für unecht. Nachgedruckt wurde sie trotzdem, '
+              'allein im 17. Jahrhundert 22 Mal. Den Eid druckte Robert Ware 1689 '
+              'in einem Buch gegen die Katholiken, 1890 wurden seine Fälschungen '
+              'aufgedeckt. An Bord der Titanic war tatsächlich ein Jesuit, der '
+              'spätere Priester Francis Browne. Er stieg in Irland aus und '
+              'hinterließ berühmte Fotos vom Schiff.',
           quellen: [_qJsMonita, _qJsMonitaCe, _qJsWare, _qJsErz, _qJsBrowne],
           bilder: [_bGeheimbuende32],
         ),
         AktenAbschnitt(
           'Die Siedlungen in Paraguay',
           'Ab 1609 gründeten Jesuiten am Río de la Plata Siedlungen für die '
-          'Guaraní, Reduktionen genannt. Sie schützten vor Sklavenjägern aus '
-          'São Paulo und vor Zwangsarbeit für spanische Siedler. 1641 schlug '
-          'eine Miliz der Guaraní die Angreifer bei Mbororé zurück. 1732 '
-          'lebten in 30 Orten rund 141.000 Menschen. Die einen lobten sie als '
-          'gerechte Gemeinschaft, andere kritisierten die strenge Aufsicht '
-          'über jeden Tag. Das enge Zusammenleben begünstigte Seuchen, an '
-          'denen Tausende starben. 1767 wies der spanische König die Jesuiten '
-          'aus. Trinidad und Jesús in Paraguay gehören zum Welterbe.',
+              'Guaraní, Reduktionen genannt. Sie schützten vor Sklavenjägern aus '
+              'São Paulo und vor Zwangsarbeit für spanische Siedler. 1641 schlug '
+              'eine Miliz der Guaraní die Angreifer bei Mbororé zurück. 1732 '
+              'lebten in 30 Orten rund 141.000 Menschen. Die einen lobten sie als '
+              'gerechte Gemeinschaft, andere kritisierten die strenge Aufsicht '
+              'über jeden Tag. Das enge Zusammenleben begünstigte Seuchen, an '
+              'denen Tausende starben. 1767 wies der spanische König die Jesuiten '
+              'aus. Trinidad und Jesús in Paraguay gehören zum Welterbe.',
           quellen: [_qJsRedu, _qJsUnesco],
           bilder: [_bGeheimbuende29],
         ),
         AktenAbschnitt(
           'Aufgehoben und wieder zugelassen',
           'Portugal wies die Jesuiten 1759 aus, Frankreich verbot sie 1764, '
-          'Spanien folgte 1767. In Portugal machte der Minister Pombal sie '
-          'für einen Anschlag auf den König verantwortlich. In Frankreich kam '
-          'der Bankrott einer Handelsmission auf Martinique hinzu, für deren '
-          'Schulden der Orden nicht einstehen wollte. Gesandte der Königshöfe '
-          'drängten den Papst, bis Clemens XIV. 1773 nachgab. Friedrich II. '
-          'von Preußen und Katharina die Große ließen den Erlass nicht '
-          'verkünden, weil sie die Schulen brauchten. So überlebte der Orden '
-          'in Russland bis zur Wiederzulassung 1814.',
+              'Spanien folgte 1767. In Portugal machte der Minister Pombal sie '
+              'für einen Anschlag auf den König verantwortlich. In Frankreich kam '
+              'der Bankrott einer Handelsmission auf Martinique hinzu, für deren '
+              'Schulden der Orden nicht einstehen wollte. Gesandte der Königshöfe '
+              'drängten den Papst, bis Clemens XIV. 1773 nachgab. Friedrich II. '
+              'von Preußen und Katharina die Große ließen den Erlass nicht '
+              'verkünden, weil sie die Schulen brauchten. So überlebte der Orden '
+              'in Russland bis zur Wiederzulassung 1814.',
           quellen: [_qJsVerbot, _qJsBreve, _qJsWieder],
           bilder: [_bGeheimbuende28],
         ),
         AktenAbschnitt(
           'Das Verbot im Kaiserreich',
           'Paragraf 1 des Gesetzes von 1872 schloss den Orden vom '
-          'Reichsgebiet aus und gab den Häusern höchstens sechs Monate bis '
-          'zur Auflösung. Ausländische Jesuiten konnten ausgewiesen werden, '
-          'deutschen durfte man Wohnorte verbieten. Befürworter sahen in '
-          'ihnen die Speerspitze einer Kirche, die mehr auf Rom als auf '
-          'Berlin hörte. Eduard Lasker und Ludwig Bamberger stimmten dagegen, '
-          'weil es ein Ausnahmegesetz gegen eine einzelne Gruppe war. 1904 '
-          'wurde es gemildert, 1917 aufgehoben. Den größeren Streit erzählt '
-          'das Thema Kaiserreich, Kulturkampf und Vatikan in der '
-          'Deutschland-Akte.',
+              'Reichsgebiet aus und gab den Häusern höchstens sechs Monate bis '
+              'zur Auflösung. Ausländische Jesuiten konnten ausgewiesen werden, '
+              'deutschen durfte man Wohnorte verbieten. Befürworter sahen in '
+              'ihnen die Speerspitze einer Kirche, die mehr auf Rom als auf '
+              'Berlin hörte. Eduard Lasker und Ludwig Bamberger stimmten dagegen, '
+              'weil es ein Ausnahmegesetz gegen eine einzelne Gruppe war. 1904 '
+              'wurde es gemildert, 1917 aufgehoben. Den größeren Streit erzählt '
+              'das Thema Kaiserreich, Kulturkampf und Vatikan in der '
+              'Deutschland-Akte.',
           quellen: [_qJsGesetz, _qJsGesetzw],
         ),
         AktenAbschnitt(
           'Kalender und Sternwarten',
           'Der Jesuit Christoph Clavius arbeitete am Kalender mit, der seit '
-          '1582 nach Papst Gregor XIII. heißt. Angelo Secchi leitete ab 1850 '
-          'die Sternwarte des Ordens in Rom. Er zerlegte das Licht der Sterne '
-          'in seine Farben und erklärte als einer der Ersten, dass die Sonne '
-          'ein Stern ist. 1891 gründete Leo XIII. die Vatikanische Sternwarte '
-          'neu. Sie sitzt heute in Castel Gandolfo, wo Jesuiten und andere '
-          'Geistliche forschen. Seit 1993 betreibt sie auch ein Teleskop auf '
-          'dem Mount Graham in Arizona.',
+              '1582 nach Papst Gregor XIII. heißt. Angelo Secchi leitete ab 1850 '
+              'die Sternwarte des Ordens in Rom. Er zerlegte das Licht der Sterne '
+              'in seine Farben und erklärte als einer der Ersten, dass die Sonne '
+              'ein Stern ist. 1891 gründete Leo XIII. die Vatikanische Sternwarte '
+              'neu. Sie sitzt heute in Castel Gandolfo, wo Jesuiten und andere '
+              'Geistliche forschen. Seit 1993 betreibt sie auch ein Teleskop auf '
+              'dem Mount Graham in Arizona.',
           quellen: [_qJsStern, _qJsSternw, _qJsSecchi],
           bilder: [_bGeheimbuende30],
         ),

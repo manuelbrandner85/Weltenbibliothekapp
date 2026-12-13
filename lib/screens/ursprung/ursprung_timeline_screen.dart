@@ -122,8 +122,7 @@ class ZeitEintragScreen extends StatelessWidget {
       world: WBWorld.ursprung,
       title: e.titel,
       children: [
-        Text(e.wann,
-            style: const TextStyle(color: erklaertGold, fontSize: 16)),
+        Text(e.wann, style: const TextStyle(color: erklaertGold, fontSize: 16)),
         const SizedBox(height: 4),
         Text(e.kurz, style: erklaertSub),
         if (zeitEintrag(e.id) != null) MerkKnopf(quelle: 'urzeit', id: e.id),

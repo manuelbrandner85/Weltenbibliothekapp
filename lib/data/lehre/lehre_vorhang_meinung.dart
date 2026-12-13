@@ -35,8 +35,7 @@ const List<Lehre> lehrenVorhangMeinung = [
       ),
       Lektion(
         title: "Was eine Gruppe zusammenhält",
-        kern:
-            "„Eine Panik entsteht, wenn eine solche Masse sich zersetzt.“",
+        kern: "„Eine Panik entsteht, wenn eine solche Masse sich zersetzt.“",
         erklaerung:
             "Als Beispiele nimmt Freud die Kirche und das Heer. In beiden glauben alle, dass einer an der Spitze sie gleich liebt. Daran hängt auch das Band untereinander. Fällt dieser Glaube weg, hört niemand mehr auf Befehle, und jeder sorgt nur noch für sich. Freud achtet also auf die Bindung und nicht nur auf die Parolen.",
         schritte: [
@@ -121,8 +120,7 @@ const List<Lehre> lehrenVorhangMeinung = [
     lessons: [
       Lektion(
         title: "Fest, flüssig und luftig",
-        kern:
-            "„Der Grad ihrer Festigkeit ist der Grad ihrer Einheitlichkeit.“",
+        kern: "„Der Grad ihrer Festigkeit ist der Grad ihrer Einheitlichkeit.“",
         erklaerung:
             "Tönnies vergleicht Meinungen mit Eis, Wasser und Dampf. Feste Meinungen teilen fast alle, und man denkt kaum darüber nach. Flüssige sind in Bewegung, um sie wird gestritten. Luftige kommen mit den Nachrichten des Tages und sind nächste Woche vergessen. Wer das unterscheidet, regt sich seltener umsonst auf.",
         schritte: [

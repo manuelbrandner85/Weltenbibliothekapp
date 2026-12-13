@@ -12,7 +12,7 @@ class TarotCard {
   final String nameEn; // English name (fuer AI-Lesungs-Prompt)
   final TarotSuit suit;
   final String emoji;
-  
+
   /// Element of the suit. Major arcana: the sign of the Golden Dawn (1888).
   final String element;
   final String meaning; // Aufrechte Bedeutung

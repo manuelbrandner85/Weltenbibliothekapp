@@ -93,8 +93,10 @@ class FragenSpur extends ChangeNotifier {
   bool warSchon(String frage, int ebene) =>
       _punkte.any((p) => p.frage == frage && p.ebene == ebene);
 
-  int tiefe(String frage) =>
-      {for (final p in _punkte) if (p.frage == frage) p.ebene}.length;
+  int tiefe(String frage) => {
+        for (final p in _punkte)
+          if (p.frage == frage) p.ebene
+      }.length;
 
   SpurPunkt? punkt(String schluessel) {
     for (final p in _punkte) {

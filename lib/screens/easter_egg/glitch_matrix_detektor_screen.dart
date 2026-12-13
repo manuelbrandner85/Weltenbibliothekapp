@@ -425,7 +425,8 @@ class _GlitchMatrixDetektorScreenState
     if (diff.inMinutes < 2) return 'jetzt';
     if (diff.inHours < 1) return 'vor ${diff.inMinutes} Min.';
     if (diff.inHours < 24) return 'vor ${diff.inHours} Std.';
-    if (diff.inDays < 7) return diff.inDays == 1 ? 'gestern' : 'vor ${diff.inDays} Tagen';
+    if (diff.inDays < 7)
+      return diff.inDays == 1 ? 'gestern' : 'vor ${diff.inDays} Tagen';
     return '${dt.day}.${dt.month}.';
   }
 }

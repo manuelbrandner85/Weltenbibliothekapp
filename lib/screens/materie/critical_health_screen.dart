@@ -1126,8 +1126,7 @@ class _ErrorCard extends StatelessWidget {
                   height: 1.5,
                 ),
               ),
-              TextButton(
-                  onPressed: onRetry, child: const Text('Noch einmal')),
+              TextButton(onPressed: onRetry, child: const Text('Noch einmal')),
             ],
           ),
         ),

@@ -572,8 +572,7 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
               ),
             ),
             if (l.why.isNotEmpty) PlainText(l.why, style: rtGrey),
-            for (final s in l.sources.take(2))
-              RtSourceLine(s.source, s.url),
+            for (final s in l.sources.take(2)) RtSourceLine(s.source, s.url),
           ],
         ),
       );

@@ -13,8 +13,7 @@ final List<MaterieLocationDetail> allMaterieLocations = [
     name: 'Göbekli Tepe - Ältester Tempel',
     description:
         'Älteste bekannte megalithische Tempelanlage der Welt (ca. 9600 v.Chr.)',
-    detailedInfo:
-        '''Was Forschung und Behörden sagen
+    detailedInfo: '''Was Forschung und Behörden sagen
 Göbekli Tepe in der heutigen Türkei ist die älteste bekannte Tempelanlage der Menschheit. Erbaut um 9600 v.Chr., noch vor der Erfindung der Landwirtschaft. Monumentale T-förmige Steinpfeiler mit Tierreliefs. Der Fund zeigte, dass Menschen schon vor der Landwirtschaft gemeinsam große Bauten errichteten.
 
 Was andere vermuten
@@ -60,8 +59,7 @@ Klaus Schmidt Ausgrabungen (1995-2014); Radiokarbondatierung auf rund 9600 v.Chr
     name: 'Stonehenge Megalithen',
     description:
         'Prähistorisches Monument mit astronomischer Bedeutung (ca. 3000-2000 v.Chr.)',
-    detailedInfo:
-        '''Was Forschung und Behörden sagen
+    detailedInfo: '''Was Forschung und Behörden sagen
 Stonehenge wurde zwischen 3000-2000 v.Chr. in mehreren Phasen erbaut. Monumentale Steinkreise mit Sarsen-Steinen (bis 25 Tonnen) und Blausteinen (aus Wales, 240km entfernt). Astronomische Ausrichtung zur Sommersonnenwende. UNESCO Weltkulturerbe.
 
 Was andere vermuten
@@ -100,8 +98,7 @@ Radiokarbondatierung 3000-2000 v.Chr.; Sarsen-Steine 25 Tonnen; Blausteine aus P
   MaterieLocationDetail(
     name: 'Große Pyramide von Gizeh',
     description: 'Einziges erhaltenes Weltwunder der Antike (ca. 2560 v.Chr.)',
-    detailedInfo:
-        '''Was Forschung und Behörden sagen
+    detailedInfo: '''Was Forschung und Behörden sagen
 Die Cheops-Pyramide wurde um 2560 v.Chr. als Grabmal für Pharao Cheops erbaut. Höhe ursprünglich 146,6m. Ca. 2,3 Millionen Steinblöcke (durchschnittlich 2,5 Tonnen). Bauzeit laut Herodot: 20 Jahre. Präzise astronomische Ausrichtung. UNESCO Weltkulturerbe.
 
 Was andere vermuten
@@ -148,8 +145,7 @@ Radiokarbondatierung ~2550 v.Chr.; 2,3 Millionen Steinblöcke; Präzision: Abwei
     name: 'Untergang von Atlantis',
     description:
         'Legendäre versunkene Zivilisation nach Platon (ca. 9600 v.Chr.)',
-    detailedInfo:
-        '''Was Platon schreibt
+    detailedInfo: '''Was Platon schreibt
 Platon beschrieb Atlantis in "Timaios" und "Kritias" (ca. 360 v.Chr.). Fortgeschrittene Inselzivilisation westlich der "Säulen des Herakles" (Gibraltar). Untergang durch Katastrophe "in einem Tag und einer Nacht". Moderne Wissenschaft: Möglicherweise Allegorie oder Erinnerung an Thera-Eruption (Santorin).
 
 Was andere vermuten
@@ -192,8 +188,7 @@ Platon Dialoge "Timaios" & "Kritias" (360 v.Chr.); Archäologen fanden bisher ke
     name: 'Sumerische Zivilisation - Uruk',
     description:
         'Erste Hochkultur der Menschheit in Mesopotamien (ca. 4000 v.Chr.)',
-    detailedInfo:
-        '''Was Forschung und Behörden sagen
+    detailedInfo: '''Was Forschung und Behörden sagen
 Sumer in Mesopotamien (heute Irak) gilt als erste Hochkultur. Entstehung um 4000 v.Chr. Erfindung der Keilschrift (~3200 v.Chr.). Stadt Uruk war das erste urbane Zentrum (50.000 Einwohner). Entwicklung von Recht, Verwaltung, Astronomie, Mathematik.
 
 Was andere vermuten
@@ -240,8 +235,7 @@ Keilschrift-Tafeln 3200 v.Chr.; Uruk größte Stadt der Welt (~3000 v.Chr.); Gil
     name: 'Exodus aus Ägypten',
     description:
         'Biblischer Auszug der Israeliten unter Moses (ca. 1300 v.Chr.)',
-    detailedInfo:
-        '''Was die Bibel erzählt
+    detailedInfo: '''Was die Bibel erzählt
 Der Exodus beschreibt die Befreiung der Israeliten aus ägyptischer Sklaverei durch Moses. 10 Plagen zwingen Pharao zur Freilassung. Teilung des Roten Meeres. 40 Jahre Wüstenwanderung. Empfang der 10 Gebote am Berg Sinai. Zentrales Ereignis des Judentums.
 
 Was Historiker sagen
@@ -275,8 +269,7 @@ Torah/Altes Testament (Exodus-Buch); keine ägyptischen Quellen; archäologische
     name: 'Geburt Buddha - Lumbini',
     description:
         'Geburt von Siddhartha Gautama, Begründer des Buddhismus (ca. 563 v.Chr.)',
-    detailedInfo:
-        '''Was Forschung und Behörden sagen
+    detailedInfo: '''Was Forschung und Behörden sagen
 Siddhartha Gautama wurde als Prinz in Lumbini (Nepal) geboren. Verließ mit 29 Jahren den Palast, suchte Erleuchtung. Erlangung der Erleuchtung unter Bodhi-Baum in Bodh Gaya (ca. 528 v.Chr.). Gründung des Buddhismus. 45 Jahre Lehrtätigkeit. Tod mit 80 Jahren.
 
 Bedeutung für Buddhisten
@@ -307,8 +300,7 @@ Ashoka-Säule in Lumbini (249 v.Chr., UNESCO Weltkulturerbe); Pali-Kanon (buddhi
     name: 'Kreuzigung Jesu Christi',
     description:
         'Kreuzigung und Auferstehung von Jesus Christus (ca. 33 n.Chr.)',
-    detailedInfo:
-        '''Was das Neue Testament erzählt
+    detailedInfo: '''Was das Neue Testament erzählt
 Jesus von Nazareth wurde unter Pontius Pilatus in Jerusalem gekreuzigt (ca. 30-33 n.Chr.). Auferstehung nach drei Tagen. Gründung des Christentums. Apostel verbreiten Lehre. Heute größte Weltreligion (2,4 Milliarden Christen).
 
 Was Historiker sagen
@@ -350,8 +342,7 @@ Evangelien (Matthäus, Markus, Lukas, Johannes, ca. 70-100 n.Chr.); Tacitus "Ann
     name: 'Offenbarung Mohammed - Mekka',
     description:
         'Erste Offenbarung des Korans an den Propheten Mohammed (610 n.Chr.)',
-    detailedInfo:
-        '''Was der Islam überliefert
+    detailedInfo: '''Was der Islam überliefert
 Mohammed erhielt 610 n.Chr. in der Höhle Hira bei Mekka die erste Offenbarung durch Erzengel Gabriel. Beginn der Verkündung des Islam. Hidschra (Auswanderung nach Medina) 622 n.Chr. markiert Beginn islamischer Zeitrechnung. Tod 632 n.Chr. Heute 1,9 Milliarden Muslime weltweit.
 
 Was Historiker sagen
@@ -386,8 +377,7 @@ Koran (Sammlung unter Kalif Uthman, 650 n.Chr.); Hadith-Sammlungen (Bukhari, Mus
     name: 'Ermordung Julius Caesar',
     description:
         'Attentat auf Julius Caesar im römischen Senat (15. März 44 v.Chr.)',
-    detailedInfo:
-        '''Was Forschung und Behörden sagen
+    detailedInfo: '''Was Forschung und Behörden sagen
 Julius Caesar wurde am 15. März 44 v.Chr. (Iden des März) im Theater des Pompeius von einer Gruppe Senatoren ermordet. Angeführt von Marcus Brutus und Cassius Longinus. 23 Messerstiche. Das berühmte "Auch du, Brutus?" stammt aus Shakespeares Drama. Sueton schreibt, Caesar sei stumm gestorben, nach anderen habe er auf Griechisch gesagt: "Auch du, mein Kind?" Beginn der Bürgerkriege, die zur Gründung des Römischen Kaiserreichs führten.
 
 Die Verschwörer
@@ -423,8 +413,7 @@ Sueton "De Vita Caesarum" (121 n.Chr.); Plutarch "Bioi Paralleloi" (ca. 100 n.Ch
     name: 'Französische Revolution',
     description:
         'Sturm auf die Bastille - Beginn der Französischen Revolution (14. Juli 1789)',
-    detailedInfo:
-        '''Was Forschung und Behörden sagen
+    detailedInfo: '''Was Forschung und Behörden sagen
 Am 14. Juli 1789 stürmten Pariser Bürger die Bastille-Festung, Symbol königlicher Willkür. Auslöser: Wirtschaftskrise, Hungersnöte, politische Repression. Forderungen: Freiheit, Gleichheit, Brüderlichkeit. Abschaffung der Monarchie (1792). Hinrichtung Ludwig XVI. (1793). Terrorherrschaft unter Robespierre. Aufstieg Napoleons.
 
 Was sich änderte
@@ -458,8 +447,7 @@ Sturm auf Bastille 14. Juli 1789 (heute Nationalfeiertag); "Déclaration des Dro
   MaterieLocationDetail(
     name: 'Amerikanische Unabhängigkeit',
     description: 'Unabhängigkeitserklärung der USA (4. Juli 1776)',
-    detailedInfo:
-        '''Was Forschung und Behörden sagen
+    detailedInfo: '''Was Forschung und Behörden sagen
 Am 4. Juli 1776 verabschiedete der Kontinentalkongress in Philadelphia die Unabhängigkeitserklärung. Hauptautor: Thomas Jefferson. 13 britische Kolonien erklären Trennung von Großbritannien. "Life, Liberty and the pursuit of Happiness". Amerikanischer Unabhängigkeitskrieg (1775-1783). Sieg bei Yorktown 1781. USA als erste moderne Demokratie.
 
 Was sich änderte
@@ -495,8 +483,7 @@ Unabhängigkeitserklärung 4. Juli 1776 (Originalurkunde in Washington D.C.); US
     name: 'Erster Weltkrieg Beginn',
     description:
         'Beginn des Ersten Weltkriegs nach Attentat auf Franz Ferdinand (1914)',
-    detailedInfo:
-        '''Was Forschung und Behörden sagen
+    detailedInfo: '''Was Forschung und Behörden sagen
 Am 28. Juni 1914 wurde Erzherzog Franz Ferdinand in Sarajevo von Gavrilo Princip erschossen. Österreich-Ungarn stellt Ultimatum an Serbien. Ablehnung führt zu Kriegserklärung (28. Juli 1914). Bündnissysteme führen zu Kettenreaktion. Erster Weltkrieg: 17 Millionen Tote. Der Waffenstillstand kam am 11. November 1918, der Versailler Vertrag im Juni 1919.
 
 Wie es dazu kam
@@ -541,8 +528,7 @@ Attentat Sarajevo 28. Juni 1914; Österreichisches Ultimatum 23. Juli; Kriegserk
   MaterieLocationDetail(
     name: 'Hiroshima Atombombe',
     description: 'Erster Atombombenabwurf auf Hiroshima (6. August 1945)',
-    detailedInfo:
-        '''Was Forschung und Behörden sagen
+    detailedInfo: '''Was Forschung und Behörden sagen
 Am 6. August 1945 warf die USA die Atombombe "Little Boy" über Hiroshima ab. 70.000-80.000 Tote sofort. Bis Ende 1945: 140.000 Tote. Zweite Bombe auf Nagasaki am 9. August (70.000 Tote). Japan kapituliert am 15. August 1945. Ende des Zweiten Weltkriegs.
 
 Worüber gestritten wird
@@ -3474,8 +3460,7 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Zorro Ranch - Epsteins New Mexico Anwesen',
-    description:
-        'Epsteins große Ranch in New Mexico, verkauft 2023',
+    description: 'Epsteins große Ranch in New Mexico, verkauft 2023',
     detailedInfo:
         '''Zorro Ranch war Jeffrey Epsteins riesiges Anwesen in New Mexico. Rund 3.000 Hektar gehörten ihm, weiteres Land pachtete er vom Bundesstaat. Die Ranch wurde selten erwähnt, aber Überlebende berichten, dass auch dort Missbrauch stattfand. Laut New York Times erzählte Epstein Bekannten, er wolle dort mit vielen Frauen Kinder zeugen. Dass es dazu kam, ist nicht bekannt.
 
@@ -3648,7 +3633,8 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Nord-Stream-Sprengung - Ostsee bei Bornholm',
-    description: 'Vier Explosionen, ein Prozess in Hamburg und viele offene Fragen',
+    description:
+        'Vier Explosionen, ein Prozess in Hamburg und viele offene Fragen',
     detailedInfo:
         'In der Nacht zum 26. September 2022 zeichneten Erdbebenstationen eine Explosion in der Ostsee auf, am Abend folgten weitere. Danach sprudelte tagelang Gas an die Oberfläche, auf einer Fläche von bis zu einem Kilometer. Beide Stränge von Nord Stream 1 und einer von Nord Stream 2 waren zerstört. Rund eine halbe Million Tonnen Methan entwich.\n\nZuerst verdächtigten sich alle gegenseitig. Manche sahen Russland am Werk. Der Journalist Seymour Hersh schrieb im Februar 2023, US-Taucher hätten die Ladungen gelegt. Er berief sich auf eine einzige Quelle, die er nicht nannte. Das Weiße Haus wies das zurück. Dänemark und Schweden stellten ihre Ermittlungen 2024 ein.\n\nDie deutsche Bundesanwaltschaft verfolgt eine andere Spur. Eine Gruppe von Ukrainern soll die Sprengsätze von der Segeljacht Andromeda aus angebracht haben. Ein Verdächtiger wurde im August 2025 in Italien festgenommen und nach Deutschland gebracht. Ein polnisches Gericht ließ einen anderen frei. Im Juni 2026 wurde in Hamburg Anklage erhoben, seit Oktober 2026 läuft der Prozess.\n\nBis zu einem Urteil gilt der Angeklagte als unschuldig. Offen ist auch, wer den Auftrag gab und welche Dienste vorher davon wussten.',
     position: const LatLng(55.5370, 15.6980),
@@ -3678,7 +3664,8 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Putsch in Chile - La Moneda 1973',
-    description: 'Das Militär stürzt den gewählten Präsidenten Salvador Allende',
+    description:
+        'Das Militär stürzt den gewählten Präsidenten Salvador Allende',
     detailedInfo:
         'Am Morgen des 11. September 1973 warfen Flugzeuge der eigenen Luftwaffe Bomben auf den Präsidentenpalast. Salvador Allende sprach noch einmal im Radio zu seinem Volk. Als Soldaten eindrangen, nahm er sich das Leben. General Augusto Pinochet regierte das Land danach bis 1990.\n\nAllende war 1970 gewählt worden. Er verstaatlichte den Kupferbergbau und verteilte Land. Das Land war tief gespalten, die Preise stiegen, und Streiks legten alles lahm.\n\nDie Rolle der USA ist durch ihre eigenen Akten bekannt. Präsident Nixon gab der CIA schon 1970 zehn Millionen Dollar, um Allende als Präsidenten zu verhindern. Das Projekt hieß FUBELT. Später floss Geld an Gegner der Regierung und an Streikende. Dass US-Soldaten am Putschtag selbst mitwirkten, zeigen die Akten nicht.\n\nUnter der Militärregierung wurden rund 3000 Menschen ermordet oder verschleppt und Zehntausende gefoltert. Viele Familien suchen noch heute nach ihren Angehörigen. Zur gleichen Zeit bauten junge Ökonomen, die in Chicago studiert hatten, die Wirtschaft radikal um. Die einen loben das spätere Wachstum, die anderen erinnern an die Armut und daran, dass niemand widersprechen durfte.',
     position: const LatLng(-33.4429, -70.6540),
@@ -3710,7 +3697,8 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Contergan - Stolberg und der Prozess in Alsdorf',
-    description: 'Ein Schlafmittel, Tausende geschädigte Kinder und kein Urteil',
+    description:
+        'Ein Schlafmittel, Tausende geschädigte Kinder und kein Urteil',
     detailedInfo:
         'Ab Oktober 1957 verkaufte die Firma Grünenthal aus Stolberg bei Aachen ein Schlafmittel ohne Rezept. Es galt als besonders harmlos und half auch gegen die Übelkeit in der Schwangerschaft. Dann kamen in vielen Ländern Kinder mit stark verkürzten Armen und Beinen zur Welt.\n\n1961 erkannten der Hamburger Kinderarzt Widukind Lenz und der australische Arzt William McBride unabhängig voneinander den Zusammenhang. Am 27. November 1961 nahm die Firma das Mittel vom Markt. Weltweit waren etwa 5000 bis 10.000 Kinder betroffen. Viele starben früh.\n\nDer Prozess begann 1968. Kein Saal in Aachen war groß genug, deshalb tagte das Gericht im Casino der Zeche Anna in Alsdorf. 1970 stellte es das Verfahren gegen Auflagen ein, ohne dass jemand verurteilt wurde. Die Familien erhielten 100 Millionen Mark und verzichteten dafür auf weitere Klagen.\n\nIn den USA verweigerte die Prüferin Frances Kelsey die Zulassung, weil ihr Nachweise fehlten. Das ersparte dort vielen Familien dieses Leid. In Deutschland entstand danach ein strengeres Arzneimittelgesetz. Wie es den Betroffenen geht und was in den Unterlagen steht, liest du in der Akte.',
     position: const LatLng(50.7710, 6.2270),
@@ -3775,7 +3763,8 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Abhörstation Bad Aibling',
-    description: 'Weiße Kugeln in Oberbayern, erst für die NSA, heute für den BND',
+    description:
+        'Weiße Kugeln in Oberbayern, erst für die NSA, heute für den BND',
     detailedInfo:
         'Die weißen Kugeln bei Mietraching sehen aus wie riesige Golfbälle. Unter ihnen drehen sich Antennen, die Satelliten abhören. Nach dem Krieg zog die US-Armee auf den alten Flugplatz, ab 1971 führte dort die NSA die Aufsicht. Zeitweise arbeiteten hier 1800 Menschen. Die Station gehörte zum Netz Echelon, mit dem die USA und ihre Partner weltweit Gespräche mitlasen. Ein Ausschuss des Europäischen Parlaments kritisierte das 2001 auch wegen möglicher Wirtschaftsspionage.\n\nAm 30. September 2004 schlossen die Amerikaner den Standort offiziell. Der Bundesnachrichtendienst übernahm die Antennen und arbeitete dort weiter mit der NSA zusammen. Nach den Enthüllungen von Edward Snowden fragte ein Untersuchungsausschuss des Bundestags nach.\n\nDabei kam heraus, dass die NSA dem BND Suchbegriffe schickte, insgesamt rund 800.000. Das waren zum Beispiel Telefonnummern und E-Mail-Adressen. Ein Teil richtete sich gegen europäische Behörden und Firmen. Der BND vertrat außerdem die Ansicht, Daten von Satelliten würden im Weltraum erhoben und fielen deshalb nicht unter das Grundgesetz. Darüber haben damals viele den Kopf geschüttelt.\n\nDas Gelände ist gesperrt, von der Straße aus sind die Kugeln gut zu sehen.',
     position: const LatLng(47.8796, 11.9843),
@@ -3836,7 +3825,8 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Wardenclyffe - Teslas Turm auf Long Island',
-    description: 'Ein Turm, der Nachrichten und vielleicht Strom ohne Draht senden sollte',
+    description:
+        'Ein Turm, der Nachrichten und vielleicht Strom ohne Draht senden sollte',
     detailedInfo:
         '1901 begann Nikola Tesla auf Long Island mit dem Bau eines mächtigen Sendeturms. Er wollte Nachrichten über den Atlantik schicken und träumte davon, später auch Strom ohne Draht zu übertragen. Der Bankier J. P. Morgan gab Geld, weigerte sich dann aber, mehr zu zahlen. 1906 ruhte die Arbeit, 1917 wurde der Turm abgerissen, um Schulden zu begleichen.\n\nDas Backsteingebäude von Stanford White steht noch. 2013 kauften es Freunde Teslas mit Spenden aus aller Welt und planen dort ein Museum.\n\nWarum der Turm wirklich fiel und was im Patent steht, erzählt die Akte.',
     position: const LatLng(40.9476, -72.8982),

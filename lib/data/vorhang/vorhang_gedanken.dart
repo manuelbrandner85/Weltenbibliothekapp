@@ -41,8 +41,7 @@ const vorhangGedanken = <Principle>[
   ),
   Principle(
     title: 'Schmeicheln',
-    body:
-        'Lob tut gut. Achte nur darauf, ob gleich danach eine Bitte kommt.',
+    body: 'Lob tut gut. Achte nur darauf, ob gleich danach eine Bitte kommt.',
   ),
   Principle(
     title: 'Fuß in der Tür',

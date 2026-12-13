@@ -132,8 +132,7 @@ const List<CrystalEntry> crystalLibrary = [
       careNote:
           'Bleicht in der Sonne langsam aus. Such ihm einen Platz, an dem '
           'kein direktes Licht steht.',
-      howToUse:
-          'Auf die Stirn legen, unter das Kissen schieben oder beim '
+      howToUse: 'Auf die Stirn legen, unter das Kissen schieben oder beim '
           'Meditieren in die Hand nehmen.',
       birthMonths: [2],
       zodiac: ['Fische', 'Wassermann', 'Steinbock'],
@@ -166,8 +165,7 @@ const List<CrystalEntry> crystalLibrary = [
           'Rosenquarz ist fast immer etwas trüb.',
       wiki: 'Rosenquarz',
       careNote: 'Verblasst bei langer Sonne. Nicht auf die Fensterbank legen.',
-      howToUse:
-          'Auf die Brust legen, ins Schlafzimmer stellen oder in der '
+      howToUse: 'Auf die Brust legen, ins Schlafzimmer stellen oder in der '
           'Hosentasche tragen.',
       birthMonths: [1],
       zodiac: ['Stier', 'Waage', 'Krebs'],
@@ -196,18 +194,14 @@ const List<CrystalEntry> crystalLibrary = [
       ],
       emoji: '🤍',
       displayColor: Color(0xFFE0E0E0),
-      charging:
-          'Ins Mondlicht oder kurz ins frühe Morgenlicht legen, nie '
+      charging: 'Ins Mondlicht oder kurz ins frühe Morgenlicht legen, nie '
           'unbeaufsichtigt in die pralle Sonne.',
-      fakes:
-          'Eine klare Kugel ohne jeden Schleier ist oft Glas. Glas enthält '
+      fakes: 'Eine klare Kugel ohne jeden Schleier ist oft Glas. Glas enthält '
           'häufig runde Luftbläschen und fühlt sich schneller warm an.',
       wiki: 'Bergkristall',
-      careNote:
-          'Verträgt Wasser gut. Klare Kugeln bündeln das Sonnenlicht und '
+      careNote: 'Verträgt Wasser gut. Klare Kugeln bündeln das Sonnenlicht und '
           'können etwas in Brand setzen, also weg vom Fenster.',
-      howToUse:
-          'Halte ihn in der Hand, sag dir dreimal in Ruhe, was du dir '
+      howToUse: 'Halte ihn in der Hand, sag dir dreimal in Ruhe, was du dir '
           'vornimmst, und trag ihn dann bei dir.',
       birthMonths: [4],
       zodiac: ['Löwe', 'Steinbock', 'alle'],
@@ -236,12 +230,12 @@ const List<CrystalEntry> crystalLibrary = [
       ],
       emoji: '💛',
       displayColor: Color(0xFFFFC107),
-      fakes:
-          'Die meisten Citrine im Handel sind gebrannte Amethyste. Sie sind '
+      fakes: 'Die meisten Citrine im Handel sind gebrannte Amethyste. Sie sind '
           'kräftig orange und an der Wurzel weiß. Natürlicher Citrin ist '
           'selten und blassgelb.',
       wiki: 'Citrin',
-      careNote: 'Kann in starker Sonne heller werden. Wasser schadet ihm nicht.',
+      careNote:
+          'Kann in starker Sonne heller werden. Wasser schadet ihm nicht.',
       howToUse:
           'Auf den Solarplexus legen, in der Geldbörse tragen, am Schreibtisch für Motivation.',
       birthMonths: [11],
@@ -271,13 +265,13 @@ const List<CrystalEntry> crystalLibrary = [
       ],
       emoji: '🟤',
       displayColor: Color(0xFF5D4037),
-      fakes:
-          'Fast schwarze Stücke sind häufig nachträglich bestrahlter '
+      fakes: 'Fast schwarze Stücke sind häufig nachträglich bestrahlter '
           'Bergkristall. Natürliche Steine sind meist braun und '
           'durchscheinend.',
       wiki: 'Rauchquarz',
       careNote: 'Wird in langer, starker Sonne blasser. Sonst ist er robust.',
-      howToUse: 'In der Hosentasche tragen oder beim Sitzen zu den Füßen legen.',
+      howToUse:
+          'In der Hosentasche tragen oder beim Sitzen zu den Füßen legen.',
       birthMonths: [10],
       zodiac: ['Steinbock', 'Skorpion', 'Schütze'],
       lifePathNumber: 8),
@@ -304,8 +298,7 @@ const List<CrystalEntry> crystalLibrary = [
       ],
       emoji: '🍀',
       displayColor: Color(0xFF66BB6A),
-      fakes:
-          'Der glitzernde braune oder blaue „Goldfluss“ ist kein Aventurin, '
+      fakes: 'Der glitzernde braune oder blaue „Goldfluss“ ist kein Aventurin, '
           'sondern Glas mit Metallflittern.',
       wiki: 'Aventurin-Quarz',
       careNote:
@@ -338,15 +331,13 @@ const List<CrystalEntry> crystalLibrary = [
       ],
       emoji: '🐯',
       displayColor: Color(0xFFB8860B),
-      fakes:
-          'Rotes Tigerauge ist meist durch Erhitzen gefärbt. Grelles Grün '
+      fakes: 'Rotes Tigerauge ist meist durch Erhitzen gefärbt. Grelles Grün '
           'oder Pink ist Farbstoff.',
       wiki: 'Tigerauge',
       careNote:
           'Verträgt Wasser und Licht. Rohe, faserige Stücke nicht schleifen '
           'oder bohren, der Staub gehört nicht in die Lunge.',
-      howToUse:
-          'Bei einer wichtigen Entscheidung in der Hand halten oder als '
+      howToUse: 'Bei einer wichtigen Entscheidung in der Hand halten oder als '
           'Anhänger tragen.',
       birthMonths: [11],
       zodiac: ['Löwe', 'Steinbock', 'Stier'],
@@ -374,8 +365,7 @@ const List<CrystalEntry> crystalLibrary = [
       ],
       emoji: '⬛',
       displayColor: Color(0xFF212121),
-      fakes:
-          'Tiefschwarzer Onyx ist fast immer gefärbter Achat, und das schon '
+      fakes: 'Tiefschwarzer Onyx ist fast immer gefärbter Achat, und das schon '
           'seit der Antike. „Onyxmarmor“ ist ein anderer, viel weicherer '
           'Stein aus Kalk.',
       wiki: 'Onyx',
@@ -404,12 +394,10 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Balance', 'Beruhigung', 'Stabilität', 'Erdung'],
       emoji: '🪨',
       displayColor: Color(0xFF8D6E63),
-      fakes:
-          'Leuchtendes Blau, Pink oder Grün bei Achatscheiben ist Farbe. '
+      fakes: 'Leuchtendes Blau, Pink oder Grün bei Achatscheiben ist Farbe. '
           'Natürlicher Achat ist grau, braun, rötlich oder weiß gebändert.',
       wiki: 'Achat',
-      careNote:
-          'Unempfindlich. Gefärbte Scheiben aus der Sonne halten, sonst '
+      careNote: 'Unempfindlich. Gefärbte Scheiben aus der Sonne halten, sonst '
           'bleichen sie aus.',
       howToUse:
           'Beim Spazierengehen in der Hand halten oder neben das Bett legen.',
@@ -439,8 +427,7 @@ const List<CrystalEntry> crystalLibrary = [
           'ein Stein von allen Seiten gleich, ist es meist Kunststoff oder '
           'Glas.',
       wiki: 'Labradorit',
-      careNote:
-          'Hat feine Spaltflächen. Vor Stößen und Ultraschallreinigern '
+      careNote: 'Hat feine Spaltflächen. Vor Stößen und Ultraschallreinigern '
           'schützen, Wasser nur kurz.',
       howToUse:
           'Als Anhänger über dem Herzchakra. Bei Traumarbeit unter das Kissen. Bei energetischer Erschöpfung tragen.',
@@ -465,14 +452,13 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Intuition', 'Sanftheit', 'Traumarbeit'],
       emoji: '🌙',
       displayColor: Color(0xFFF5F5F5),
-      fakes:
-          '„Regenbogenmondstein“ ist meist ein heller Labradorit. Milchiges '
+      fakes: '„Regenbogenmondstein“ ist meist ein heller Labradorit. Milchiges '
           'Opalglas zeigt einen gleichmäßigen Schimmer ohne Schichten.',
       wiki: 'Mondstein (Mineral)',
-      careNote:
-          'Empfindlich gegen Stöße und große Hitze. Einzeln in ein Tuch '
+      careNote: 'Empfindlich gegen Stöße und große Hitze. Einzeln in ein Tuch '
           'wickeln.',
-      howToUse: 'Als Anhänger tragen oder bei Vollmond auf die Fensterbank legen.',
+      howToUse:
+          'Als Anhänger tragen oder bei Vollmond auf die Fensterbank legen.',
       birthMonths: [6],
       zodiac: ['Krebs', 'Fische', 'Skorpion'],
       lifePathNumber: 2),
@@ -493,14 +479,14 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Kreativität', 'Freude', 'Antrieb', 'Selbstvertrauen'],
       emoji: '☀️',
       displayColor: Color(0xFFFF9800),
-      fakes:
-          'Goldfluss aus Glas wird oft als Sonnenstein verkauft. Seine '
+      fakes: 'Goldfluss aus Glas wird oft als Sonnenstein verkauft. Seine '
           'Flitter sind sehr dicht und völlig gleichmäßig.',
       wiki: 'Sonnenstein',
       careNote:
           'Vor Stößen schützen, denn er spaltet leicht. Warme Seifenlauge '
           'verträgt er.',
-      howToUse: 'Morgens in die Hand nehmen und dabei kurz ans Tageslicht gehen.',
+      howToUse:
+          'Morgens in die Hand nehmen und dabei kurz ans Tageslicht gehen.',
       birthMonths: [8],
       zodiac: ['Löwe', 'Widder', 'Schütze'],
       lifePathNumber: 1),
@@ -521,8 +507,7 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Schatten-Arbeit', 'Wahrheit', 'Schutz', 'Loslassen'],
       emoji: '⚫',
       displayColor: Color(0xFF000000),
-      fakes:
-          'Durchsichtiges grünes oder blaues „Obsidian“ ist meist '
+      fakes: 'Durchsichtiges grünes oder blaues „Obsidian“ ist meist '
           'Flaschenglas oder Schlacke. Echter Obsidian ist dunkel.',
       wiki: 'Obsidian',
       careNote:
@@ -557,8 +542,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '💚',
       displayColor: Color(0xFF388E3C),
       cleansing: _trocken,
-      fakes:
-          'Nachahmungen aus Kunststoff sind leicht, warm und haben gleich '
+      fakes: 'Nachahmungen aus Kunststoff sind leicht, warm und haben gleich '
           'breite, schwarze Streifen. Echte Bänder sind verschieden breit und '
           'nur grün.',
       wiki: 'Malachit',
@@ -592,8 +576,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '💙',
       displayColor: Color(0xFF1A237E),
       cleansing: _trocken,
-      fakes:
-          'Gefärbter Howlith, Magnesit oder Jaspis färbt auf ein Tuch mit '
+      fakes: 'Gefärbter Howlith, Magnesit oder Jaspis färbt auf ein Tuch mit '
           'etwas Nagellackentferner ab. Goldene Pyritpunkte in echtem Stein '
           'sind unregelmäßig.',
       wiki: 'Lapislazuli',
@@ -653,8 +636,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🪙',
       displayColor: Color(0xFF455A64),
       cleansing: _trocken,
-      fakes:
-          'Stark magnetische schwarze Perlen sind kein Hämatit, sondern '
+      fakes: 'Stark magnetische schwarze Perlen sind kein Hämatit, sondern '
           'gepresste Magnetkeramik. Echter Hämatit hinterlässt auf '
           'unglasiertem Porzellan einen rotbraunen Strich.',
       wiki: 'Hämatit',
@@ -717,8 +699,7 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Mut', 'Klarheit-sprechen', 'Beruhigung', 'Stressabbau'],
       emoji: '🌊',
       displayColor: Color(0xFF4FC3F7),
-      fakes:
-          'Kräftig blauer „Aquamarin“ ist oft blauer Topas oder gefärbtes '
+      fakes: 'Kräftig blauer „Aquamarin“ ist oft blauer Topas oder gefärbtes '
           'Glas. Natürliche Steine sind meist zart blaugrün.',
       wiki: 'Aquamarin',
       careNote:
@@ -747,15 +728,13 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '💚',
       displayColor: Color(0xFF1B5E20),
       cleansing: _trocken,
-      fakes:
-          'Ein großer, völlig reiner Smaragd für wenig Geld ist Glas oder '
+      fakes: 'Ein großer, völlig reiner Smaragd für wenig Geld ist Glas oder '
           'gezüchtet. Feine Einschlüsse gehören dazu.',
       wiki: 'Smaragd',
       careNote:
           'Viele Smaragde sind mit Öl gefüllt, damit Risse weniger auffallen. '
           'Kein Ultraschall, kein heißes Wasser, keine Seife.',
-      howToUse:
-          'Als Schmuck tragen oder in der Hand halten, wenn du über eine '
+      howToUse: 'Als Schmuck tragen oder in der Hand halten, wenn du über eine '
           'Beziehung nachdenkst.',
       birthMonths: [5],
       zodiac: ['Stier', 'Krebs', 'Waage'],
@@ -777,8 +756,7 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Weisheit', 'Konzentration', 'Loyalität', 'Klarheit'],
       emoji: '🔵',
       displayColor: Color(0xFF0549B4),
-      fakes:
-          'Die meisten Saphire im Handel sind zur Farbverbesserung erhitzt. '
+      fakes: 'Die meisten Saphire im Handel sind zur Farbverbesserung erhitzt. '
           'Gezüchtete Steine erkennt sicher nur ein Labor.',
       wiki: 'Saphir',
       careNote:
@@ -805,8 +783,7 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Leidenschaft', 'Mut', 'Liebe', 'Vitalität'],
       emoji: '❤️',
       displayColor: Color(0xFFC62828),
-      fakes:
-          'Günstige große Rubine sind oft mit Bleiglas gefüllt oder '
+      fakes: 'Günstige große Rubine sind oft mit Bleiglas gefüllt oder '
           'gezüchtet. Bei teuren Stücken gehört ein Prüfbericht dazu.',
       wiki: 'Rubin',
       careNote:
@@ -834,14 +811,13 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Manifestation', 'Klarheit', 'Wohlstand', 'Selbstvertrauen'],
       emoji: '💎',
       displayColor: Color(0xFFFFB300),
-      fakes:
-          'Blauer Topas ist fast immer bestrahlter und erhitzter farbloser '
+      fakes: 'Blauer Topas ist fast immer bestrahlter und erhitzter farbloser '
           'Topas. „Rauchtopas“ ist Rauchquarz.',
       wiki: 'Topas',
-      careNote:
-          'Hart, aber in eine Richtung leicht spaltbar. Vor Stößen und '
+      careNote: 'Hart, aber in eine Richtung leicht spaltbar. Vor Stößen und '
           'Temperatursprüngen schützen.',
-      howToUse: 'Beim Planen in die Hand nehmen oder auf den Schreibtisch legen.',
+      howToUse:
+          'Beim Planen in die Hand nehmen oder auf den Schreibtisch legen.',
       birthMonths: [11],
       zodiac: ['Schütze', 'Löwe', 'Skorpion'],
       lifePathNumber: 3),
@@ -854,15 +830,15 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Schwarz'],
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Sri Lanka', 'USA'],
-      spiritualEffect: 'Gilt als der klassische Schutzstein. Er steht für klare Grenzen.',
+      spiritualEffect:
+          'Gilt als der klassische Schutzstein. Er steht für klare Grenzen.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Schutz', 'Erdung', 'Elektrosmog', 'Reinigung'],
       intentions: ['Schutz', 'Energiereinigung', 'Erdung'],
       emoji: '🛡️',
       displayColor: Color(0xFF1B1B1B),
-      fakes:
-          'Echte Kristalle haben Längsrillen und einen dreieckig gerundeten '
+      fakes: 'Echte Kristalle haben Längsrillen und einen dreieckig gerundeten '
           'Querschnitt. Glatte, schwarze Stäbe sind oft Glas oder Obsidian.',
       wiki: 'Schörl (Mineral)',
       careNote:
@@ -895,8 +871,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🪙',
       displayColor: Color(0xFFFFB300),
       cleansing: _trocken,
-      fakes:
-          'Pyrit heißt auch Katzengold. Gold ist weich und lässt sich '
+      fakes: 'Pyrit heißt auch Katzengold. Gold ist weich und lässt sich '
           'drücken, Pyrit ist hart und spröde.',
       wiki: 'Pyrit',
       careNote:
@@ -933,8 +908,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '✨',
       displayColor: Color(0xFFF5F5F5),
       cleansing: _trocken,
-      fakes:
-          'Die weißen, seidig glänzenden Stäbe aus Marokko sind Fasergips. '
+      fakes: 'Die weißen, seidig glänzenden Stäbe aus Marokko sind Fasergips. '
           'Echter Selenit im engeren Sinn ist durchsichtig und in Tafeln '
           'gewachsen.',
       wiki: 'Gips',
@@ -969,8 +943,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🟦',
       displayColor: Color(0xFF1EDCF4),
       cleansing: _trocken,
-      fakes:
-          'Neonblauer Apatit wird mit dem viel teureren Paraíba-Turmalin '
+      fakes: 'Neonblauer Apatit wird mit dem viel teureren Paraíba-Turmalin '
           'verwechselt. Apatit lässt sich mit einem Messer ritzen.',
       wiki: 'Apatit',
       careNote:
@@ -1002,8 +975,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🔷',
       displayColor: Color(0xFF1565C0),
       cleansing: _trocken,
-      fakes:
-          'Wird oft als Lapislazuli verkauft. Sodalith hat weiße Adern und '
+      fakes: 'Wird oft als Lapislazuli verkauft. Sodalith hat weiße Adern und '
           'keine goldenen Pyritpunkte.',
       wiki: 'Sodalith',
       careNote: 'Nicht in Säure oder Salzwasser legen. Sonst pflegeleicht.',
@@ -1030,8 +1002,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '💠',
       displayColor: Color(0xFF9575CD),
       cleansing: _trocken,
-      fakes:
-          'Gefärbtes Glas ist härter und leichter. Fluorit lässt sich mit '
+      fakes: 'Gefärbtes Glas ist härter und leichter. Fluorit lässt sich mit '
           'einem Messer ritzen und leuchtet oft unter UV-Licht.',
       wiki: 'Fluorit',
       careNote:
@@ -1094,12 +1065,10 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🪨',
       displayColor: Color(0xFF1B1B1B),
       cleansing: _trocken,
-      fakes:
-          'Edel-Schungit ist sehr leicht, glänzt fast metallisch und leitet '
+      fakes: 'Edel-Schungit ist sehr leicht, glänzt fast metallisch und leitet '
           'Strom. Polierte schwarze Würfel aus anderem Gestein tun das nicht.',
       wiki: 'Schungit',
-      careNote:
-          'Roher Stein färbt schwarz ab. Auf einen Untersetzer legen und '
+      careNote: 'Roher Stein färbt schwarz ab. Auf einen Untersetzer legen und '
           'trocken abwischen.',
       howToUse: 'Auf den Schreibtisch oder an einen ruhigen Platz legen.',
       birthMonths: [],
@@ -1121,8 +1090,7 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Stressabbau', 'Hoffnung', 'Mut-zur-Wahrheit', 'Sanftheit'],
       emoji: '🟢',
       displayColor: Color(0xFF66BB6A),
-      fakes:
-          'Gefärbter Quarzit ist gleichmäßig grün. Amazonit hat fast immer '
+      fakes: 'Gefärbter Quarzit ist gleichmäßig grün. Amazonit hat fast immer '
           'feine weiße Streifen.',
       wiki: 'Amazonit',
       careNote:
@@ -1150,12 +1118,12 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '⚪',
       displayColor: Color(0xFFEEEEEE),
       cleansing: _trocken,
-      fakes:
-          'Was als Howlith verkauft wird, ist oft Magnesit. Blau gefärbt '
+      fakes: 'Was als Howlith verkauft wird, ist oft Magnesit. Blau gefärbt '
           'dient beides als Nachahmung von Türkis.',
       wiki: 'Howlith',
       careNote: 'Porös und weich. Kein Öl, kein Parfüm, nicht einweichen.',
-      howToUse: 'In die Hand nehmen, wenn du merkst, dass du gleich laut wirst.',
+      howToUse:
+          'In die Hand nehmen, wenn du merkst, dass du gleich laut wirst.',
       birthMonths: [],
       zodiac: ['Zwillinge', 'Krebs']),
 
@@ -1176,8 +1144,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🌿',
       displayColor: Color(0xFFC5E1A5),
       cleansing: _trocken,
-      fakes:
-          'Wird mit Jade oder Chrysopras verwechselt. Prehnit ist '
+      fakes: 'Wird mit Jade oder Chrysopras verwechselt. Prehnit ist '
           'durchscheinend, meist gelbgrün und wirkt innen wie leicht neblig.',
       wiki: 'Prehnit',
       careNote:
@@ -1233,8 +1200,7 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Selbstliebe', 'Göttliche-Liebe', 'Hingabe', 'Sanftheit'],
       emoji: '🌺',
       displayColor: Color(0xFFF8BBD0),
-      fakes:
-          'Rosa Glas ist wärmer in der Hand. Kunzit zeigt beim Drehen zwei '
+      fakes: 'Rosa Glas ist wärmer in der Hand. Kunzit zeigt beim Drehen zwei '
           'verschieden starke Farbtöne.',
       wiki: 'Kunzit',
       careNote:
@@ -1266,11 +1232,11 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🟣',
       displayColor: Color(0xFF871AB5),
       cleansing: _trocken,
-      fakes:
-          'Echter Charoit hat wirbelnde, faserige Muster. Er kommt nur aus '
+      fakes: 'Echter Charoit hat wirbelnde, faserige Muster. Er kommt nur aus '
           'einem Gebiet in Sibirien, billige Massenware ist meist gefärbt.',
       wiki: 'Charoit',
-      careNote: 'Feucht abwischen genügt. Nicht in Säure oder Ultraschall geben.',
+      careNote:
+          'Feucht abwischen genügt. Nicht in Säure oder Ultraschall geben.',
       howToUse: 'In einer Zeit des Umbruchs bei dir tragen.',
       birthMonths: [],
       zodiac: ['Skorpion', 'Schütze']),
@@ -1331,8 +1297,7 @@ const List<CrystalEntry> crystalLibrary = [
           'Die Pyramiden werden mit Bergkristall verwechselt. Apophyllit hat '
           'eine perlmuttartig glänzende Fläche und ist viel weicher.',
       wiki: 'Apophyllitgruppe',
-      careNote:
-          'Enthält Wasser im Kristall und wird durch Hitze trüb. Spitzen '
+      careNote: 'Enthält Wasser im Kristall und wird durch Hitze trüb. Spitzen '
           'brechen leicht ab.',
       howToUse: 'Auf den Platz stellen, an dem du meditierst oder betest.',
       birthMonths: [],
@@ -1363,8 +1328,7 @@ const List<CrystalEntry> crystalLibrary = [
       ],
       emoji: '🟠',
       displayColor: Color(0xFFFF6F00),
-      fakes:
-          'Viele kräftig rote Steine sind gefärbter oder gebrannter Achat. '
+      fakes: 'Viele kräftig rote Steine sind gefärbter oder gebrannter Achat. '
           'Gegen das Licht zeigt Achat Streifen, Karneol eher Wolken.',
       wiki: 'Karneol',
       careNote: 'Robust. Gefärbte Stücke nicht in Seifenlauge legen.',
@@ -1391,15 +1355,13 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Visionssuche', 'Mut-zur-Veränderung', 'Klarheit'],
       emoji: '🌪️',
       displayColor: Color(0xFF3F54CB),
-      fakes:
-          'Sieht aus wie zerbrochenes und neu verwachsenes Tigerauge. '
+      fakes: 'Sieht aus wie zerbrochenes und neu verwachsenes Tigerauge. '
           'Parallele, ruhige Streifen sprechen für gewöhnliches Tigerauge.',
       wiki: 'Pietersit',
       careNote:
           'Unempfindlich. Vor dem Schleifen gilt wie beim Tigerauge: Staub '
           'meiden.',
-      howToUse:
-          'Vor einer großen Entscheidung in die Hand nehmen und in Ruhe '
+      howToUse: 'Vor einer großen Entscheidung in die Hand nehmen und in Ruhe '
           'nachdenken.',
       birthMonths: [],
       zodiac: ['Löwe', 'Schütze']),
@@ -1427,15 +1389,15 @@ const List<CrystalEntry> crystalLibrary = [
       ],
       emoji: '☄️',
       displayColor: Color(0xFF2E7D32),
-      fakes:
-          'Wird sehr oft aus Flaschenglas nachgegossen. Echte Stücke haben '
+      fakes: 'Wird sehr oft aus Flaschenglas nachgegossen. Echte Stücke haben '
           'längliche Blasen und feine Schlieren, nie eine feucht glänzende, '
           'weiche Oberfläche. Kaufe nur mit Fundort.',
       wiki: 'Moldavit',
       careNote:
           'Ein Naturglas und spröde. Die feinen Rillen nicht bürsten, nur '
           'abspülen.',
-      howToUse: 'In der Hand halten und an die lange Reise dieses Glases denken.',
+      howToUse:
+          'In der Hand halten und an die lange Reise dieses Glases denken.',
       birthMonths: [],
       zodiac: ['Skorpion']),
 
@@ -1456,8 +1418,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🔵',
       displayColor: Color(0xFF1A237E),
       cleansing: _trocken,
-      fakes:
-          'Kräftig blaue Ketten für wenig Geld sind meist gefärbt oder aus '
+      fakes: 'Kräftig blaue Ketten für wenig Geld sind meist gefärbt oder aus '
           'gepresstem Pulver. Azurit ist weich und wird leicht stumpf.',
       wiki: 'Azurit',
       careNote:
@@ -1483,8 +1444,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '💜',
       displayColor: Color(0xFF7316AC),
       cleansing: _trocken,
-      fakes:
-          'Selten und teuer. Billige violette Ketten sind meist gefärbter '
+      fakes: 'Selten und teuer. Billige violette Ketten sind meist gefärbter '
           'Jaspis oder Chalcedon.',
       wiki: 'Sugilith',
       careNote:
@@ -1509,8 +1469,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '💗',
       displayColor: Color(0xFFE91E63),
       cleansing: _trocken,
-      fakes:
-          'Wird mit Rhodochrosit verwechselt. Rhodonit hat schwarze Adern, '
+      fakes: 'Wird mit Rhodochrosit verwechselt. Rhodonit hat schwarze Adern, '
           'Rhodochrosit helle Bänder.',
       wiki: 'Rhodonit',
       careNote:
@@ -1538,12 +1497,10 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🌷',
       displayColor: Color(0xFFEC407A),
       cleansing: _trocken,
-      fakes:
-          'Rosa Glas hat keine Bänder. Echte Scheiben zeigen rosa und weiße '
+      fakes: 'Rosa Glas hat keine Bänder. Echte Scheiben zeigen rosa und weiße '
           'Ringe wie ein Baumstamm.',
       wiki: 'Rhodochrosit',
-      careNote:
-          'Ein weicher Karbonatstein. Säure, Schweiß und heißes Wasser '
+      careNote: 'Ein weicher Karbonatstein. Säure, Schweiß und heißes Wasser '
           'greifen ihn an.',
       howToUse: 'Bei einer Übung zum inneren Kind auf die Brust legen.',
       birthMonths: [],
@@ -1594,7 +1551,8 @@ const List<CrystalEntry> crystalLibrary = [
           'ist weicher und saugt Wasser auf.',
       wiki: 'Jaspis',
       careNote: 'Robust und für den Alltag gemacht.',
-      howToUse: 'In die Hosentasche stecken oder beim Gehen in der Hand halten.',
+      howToUse:
+          'In die Hosentasche stecken oder beim Gehen in der Hand halten.',
       birthMonths: [],
       zodiac: ['Widder', 'Stier']),
 
@@ -1615,8 +1573,7 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Freude', 'Stressabbau', 'Sanftheit', 'Heilung'],
       emoji: '🏖️',
       displayColor: Color(0xFFB2DFDB),
-      fakes:
-          'Kommt aus Madagaskar. Typisch sind kleine runde Augen. '
+      fakes: 'Kommt aus Madagaskar. Typisch sind kleine runde Augen. '
           'Aufgedruckte Muster wiederholen sich.',
       wiki: 'Jaspis',
       careNote:
@@ -1658,8 +1615,7 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Klar', 'Champagner', 'Pink', 'Blau (selten)'],
       crystalSystem: 'Kubisch',
       origins: ['Südafrika', 'Russland', 'Australien', 'Kanada'],
-      spiritualEffect:
-          'Gilt als Stein der Klarheit und der Unbesiegbarkeit.',
+      spiritualEffect: 'Gilt als Stein der Klarheit und der Unbesiegbarkeit.',
       chakra: 'Krone',
       element: 'Äther',
       tags: ['Klarheit', 'Unbesiegbarkeit', 'Verstärker', 'Reinheit'],
@@ -1702,8 +1658,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🍯',
       displayColor: Color(0xFFFFAB00),
       cleansing: _trocken,
-      fakes:
-          'Bernstein schwimmt in stark gesalzenem Wasser, Glas und die '
+      fakes: 'Bernstein schwimmt in stark gesalzenem Wasser, Glas und die '
           'meisten Kunststoffe gehen unter. Junges Harz, Kopal genannt, wird '
           'bei etwas Alkohol klebrig.',
       wiki: 'Bernstein',
@@ -1741,12 +1696,10 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🟫',
       displayColor: Color(0xFF8D6E63),
       cleansing: _trocken,
-      fakes:
-          'Wird mit Calcit verwechselt, der denselben Stoff in anderer Form '
+      fakes: 'Wird mit Calcit verwechselt, der denselben Stoff in anderer Form '
           'enthält. Bunt leuchtende Aragonitstufen sind gefärbt.',
       wiki: 'Aragonit',
-      careNote:
-          'Aus Kalk und damit empfindlich gegen Säure und Wasser. '
+      careNote: 'Aus Kalk und damit empfindlich gegen Säure und Wasser. '
           'Sternförmige Stufen sind zerbrechlich, nur mit dem Pinsel '
           'entstauben.',
       howToUse:
@@ -1776,8 +1729,7 @@ const List<CrystalEntry> crystalLibrary = [
           'Honiggelber Calcit wird auch als „Honigonyx“ verkauft. Durch klare '
           'Stücke siehst du Schrift doppelt.',
       wiki: 'Calcit',
-      careNote:
-          'Sehr weich. Schon Zitronensaft löst ihn auf, Wasser macht die '
+      careNote: 'Sehr weich. Schon Zitronensaft löst ihn auf, Wasser macht die '
           'Politur stumpf.',
       howToUse: 'In der Hand halten oder auf den Bauch legen.',
       birthMonths: [],
@@ -1799,8 +1751,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🔵',
       displayColor: Color(0xFF107EEB),
       cleansing: _trocken,
-      fakes:
-          'Gefärbte Glasstäbe haben keine feinen Längsfasern. Echter Kyanit '
+      fakes: 'Gefärbte Glasstäbe haben keine feinen Längsfasern. Echter Kyanit '
           'ist meist ungleichmäßig blau.',
       wiki: 'Disthen',
       careNote:
@@ -1826,8 +1777,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🌸',
       displayColor: Color(0xFFB2DFDB),
       cleansing: _trocken,
-      fakes:
-          'Wird mit Hemimorphit und Chrysopras verwechselt. Smithsonit ist '
+      fakes: 'Wird mit Hemimorphit und Chrysopras verwechselt. Smithsonit ist '
           'für seine Größe erstaunlich schwer.',
       wiki: 'Smithsonit',
       careNote:
@@ -1878,8 +1828,7 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Lernerfolg', 'Konzentration', 'Prüfungen'],
       emoji: '📚',
       displayColor: Color(0xFF283593),
-      fakes:
-          'Meist ist es Quarz mit feinen Dumortieritfasern. Gefärbter Quarz '
+      fakes: 'Meist ist es Quarz mit feinen Dumortieritfasern. Gefärbter Quarz '
           'ist innen gleichmäßig blau, ohne dunkle Fasern.',
       wiki: 'Dumortierit',
       careNote: 'Hart und pflegeleicht.',
@@ -1904,12 +1853,10 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Hoffnung', 'Neuanfang', 'Frische', 'Liebe'],
       emoji: '🍏',
       displayColor: Color(0xFF7CB342),
-      fakes:
-          'Grün gefärbter Achat ist häufig. Unter dem Licht zeigt Achat '
+      fakes: 'Grün gefärbter Achat ist häufig. Unter dem Licht zeigt Achat '
           'Streifen, Chrysopras nicht.',
       wiki: 'Chrysopras',
-      careNote:
-          'Kann in Sonne und Wärme blasser werden. Dunkel und nicht zu '
+      careNote: 'Kann in Sonne und Wärme blasser werden. Dunkel und nicht zu '
           'trocken lagern.',
       howToUse: 'In die Hand nehmen, wenn du dich nach etwas Neuem sehnst.',
       birthMonths: [5],
@@ -1923,19 +1870,18 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Hellgrün', 'Olivgrün'],
       crystalSystem: 'Orthorhombisch',
       origins: ['Pakistan', 'USA', 'China'],
-      spiritualEffect: 'Gilt als Stein, der beim Loslassen von Schuldgefühlen begleitet.',
+      spiritualEffect:
+          'Gilt als Stein, der beim Loslassen von Schuldgefühlen begleitet.',
       chakra: 'Herz',
       element: 'Erde',
       tags: ['Heilung', 'Schuld-Lösung', 'Wohlstand'],
       intentions: ['Schuldgefühl-Lösung', 'Selbstvergebung', 'Wohlstand'],
       emoji: '🌱',
       displayColor: Color(0xFF9CCC65),
-      fakes:
-          'Flaschenglas wird gern dafür ausgegeben. In einem echten Peridot '
+      fakes: 'Flaschenglas wird gern dafür ausgegeben. In einem echten Peridot '
           'siehst du die hinteren Kanten durch die Lupe doppelt.',
       wiki: 'Olivin',
-      careNote:
-          'Säure, auch die im Schweiß, greift ihn an. Nach dem Tragen '
+      careNote: 'Säure, auch die im Schweiß, greift ihn an. Nach dem Tragen '
           'abwischen.',
       howToUse: 'In die Hand nehmen, wenn du zu streng mit dir bist.',
       birthMonths: [8],
@@ -1957,14 +1903,13 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Erneuerung', 'Comeback', 'Mut', 'Kraft'],
       emoji: '🔺',
       displayColor: Color(0xFFAD1457),
-      fakes:
-          'Gezüchteter Spinell wird seit über hundert Jahren als Ersatz für '
+      fakes: 'Gezüchteter Spinell wird seit über hundert Jahren als Ersatz für '
           'andere Edelsteine verkauft. Frag bei blauen Steinen nach einem '
           'Prüfbericht.',
       wiki: 'Spinell',
-      careNote: 'Hart und unempfindlich, einer der pflegeleichtesten Edelsteine.',
-      howToUse:
-          'Nach einer Niederlage als Erinnerung tragen, dass du wieder '
+      careNote:
+          'Hart und unempfindlich, einer der pflegeleichtesten Edelsteine.',
+      howToUse: 'Nach einer Niederlage als Erinnerung tragen, dass du wieder '
           'aufstehst.',
       birthMonths: [8],
       zodiac: ['Schütze', 'Löwe']),
@@ -1990,8 +1935,7 @@ const List<CrystalEntry> crystalLibrary = [
           'Fast jeder blaue Tansanit wurde aus braunem Zoisit erhitzt. Dreht '
           'man ihn, wechselt er zwischen Blau und Violett, Glas tut das nicht.',
       wiki: 'Tansanit',
-      careNote:
-          'Weicher als er aussieht und empfindlich gegen Stöße und '
+      careNote: 'Weicher als er aussieht und empfindlich gegen Stöße und '
           'Temperatursprünge. Eher als Anhänger als im Ring tragen.',
       howToUse: 'Beim Nachdenken über eine große Frage in die Hand nehmen.',
       birthMonths: [12],
@@ -2042,8 +1986,7 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Höchste Schwingung', 'Channeling', 'Visionen'],
       emoji: '⭐',
       displayColor: Color(0xFFE0E0E0),
-      fakes:
-          'Der Name kommt vom griechischen Wort für Betrüger, weil er so '
+      fakes: 'Der Name kommt vom griechischen Wort für Betrüger, weil er so '
           'leicht mit Bergkristall verwechselt wird. Kauf ihn nur mit Fundort.',
       wiki: 'Phenakit',
       careNote:
@@ -2094,8 +2037,7 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Herz-Heilung', 'Selbstliebe', 'Großzügigkeit'],
       emoji: '🍉',
       displayColor: Color(0xFFE91E63),
-      fakes:
-          'Zusammengeklebte oder gefärbte Scheiben haben eine ganz scharfe '
+      fakes: 'Zusammengeklebte oder gefärbte Scheiben haben eine ganz scharfe '
           'Farbgrenze. Von Natur aus geht Rosa weich in Grün über.',
       wiki: 'Turmalingruppe',
       careNote:
@@ -2123,8 +2065,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🎨',
       displayColor: Color(0xFF8D6E63),
       cleansing: _trocken,
-      fakes:
-          'Jedes Muster ist einmalig. Gleiche Linien auf mehreren Steinen '
+      fakes: 'Jedes Muster ist einmalig. Gleiche Linien auf mehreren Steinen '
           'sind aufgedruckt.',
       wiki: 'Marmor',
       careNote:
@@ -2161,8 +2102,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🥚',
       displayColor: Color(0xFFFFB74D),
       cleansing: _trocken,
-      fakes:
-          'Echte Knollen haben innen gelbe Kristalle und braune Wände. Das '
+      fakes: 'Echte Knollen haben innen gelbe Kristalle und braune Wände. Das '
           'Muster läuft durch den ganzen Stein und sitzt nicht nur außen.',
       wiki: 'Septarie',
       careNote:

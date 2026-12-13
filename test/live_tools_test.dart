@@ -219,13 +219,9 @@ void main() {
   group('shared tools service', () {
     test('sources: own ones can be added, bad links are refused', () {
       final s = _room();
-      expect(
-          s.addSource('Studie', 'https://example.org/s'),
-          isNull);
-      expect(s.addSource('Kaputt', 'javascript:alert(1)'),
-          isNotNull);
-      expect(s.addSource('', 'https://example.org'),
-          isNotNull);
+      expect(s.addSource('Studie', 'https://example.org/s'), isNull);
+      expect(s.addSource('Kaputt', 'javascript:alert(1)'), isNotNull);
+      expect(s.addSource('', 'https://example.org'), isNotNull);
       expect(s.sources, hasLength(1));
       expect(s.sources.single.byIdentity, 'ana');
     });
@@ -233,11 +229,9 @@ void main() {
     test('each person may put at most ten sources on the board', () {
       final s = _room();
       for (var i = 0; i < maxSourcesPerPerson; i++) {
-        expect(s.addSource('Q$i', 'https://e.org/$i'),
-            isNull);
+        expect(s.addSource('Q$i', 'https://e.org/$i'), isNull);
       }
-      expect(s.addSource('zu viel', 'https://e.org/x'),
-          isNotNull);
+      expect(s.addSource('zu viel', 'https://e.org/x'), isNotNull);
     });
 
     test('a vote counts once per person, the last choice wins', () {

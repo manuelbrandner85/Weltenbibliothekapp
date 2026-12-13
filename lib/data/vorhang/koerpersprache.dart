@@ -94,8 +94,8 @@ const koerperZeichen = [
     grenze:
         'Lange hieß es, dieses Lächeln könne man nicht spielen. Versuche zeigten, dass es vielen Menschen doch gelingt. Ein schönes Lächeln ist also kein Beweis.',
     tipp: 'Probier es vor dem Spiegel. Danach kannst du unten das Quiz machen.',
-    quelle: AktenQuelle('Wikipedia, Smile (englisch)',
-        'https://en.wikipedia.org/wiki/Smile'),
+    quelle: AktenQuelle(
+        'Wikipedia, Smile (englisch)', 'https://en.wikipedia.org/wiki/Smile'),
     bild: AktenBild(
       datei: 'vorhang/laecheln_echt.webp',
       breite: 602,
@@ -123,8 +123,7 @@ const koerperZeichen = [
       datei: 'vorhang/gefuehl_ekel.webp',
       breite: 414,
       hoehe: 760,
-      text:
-          'Der Fotograf Rejlander stellte für Darwins Buch selbst Ekel dar.',
+      text: 'Der Fotograf Rejlander stellte für Darwins Buch selbst Ekel dar.',
       herkunft: 'Oscar Gustave Rejlander, $_darwin, gemeinfrei',
       url: '${_tafel}V.png',
     ),
@@ -162,8 +161,7 @@ const koerperZeichen = [
         'Sind die Pupillen plötzlich verschieden groß, etwa nach einem Sturz, ist das ein Notfall. Ruf dann die 112.',
     quelle: AktenQuelle('Wikipedia, Pupillary response (englisch)',
         'https://en.wikipedia.org/wiki/Pupillary_response'),
-    kiText:
-        'Nachgestellt mit KI: Ein Auge aus der Nähe mit weiter Pupille.',
+    kiText: 'Nachgestellt mit KI: Ein Auge aus der Nähe mit weiter Pupille.',
   ),
   KoerperZeichen(
     id: 'blickrichtung',
@@ -178,8 +176,7 @@ const koerperZeichen = [
     tipp: 'Vergiss die Richtung und hör lieber auf den Inhalt.',
     quelle: AktenQuelle('Wiseman und andere, 2012 (englisch)',
         'https://pmc.ncbi.nlm.nih.gov/articles/PMC3394779'),
-    kiText:
-        'Nachgestellt mit KI: Eine Frau schaut beim Nachdenken nach oben.',
+    kiText: 'Nachgestellt mit KI: Eine Frau schaut beim Nachdenken nach oben.',
   ),
   KoerperZeichen(
     id: 'handflaechen',
@@ -193,8 +190,8 @@ const koerperZeichen = [
     grenze:
         'Wer das weiß, kann es üben. Auch ein Betrüger kann offene Hände zeigen.',
     tipp: 'Lass deine Hände beim Sprechen einfach mitreden.',
-    quelle: AktenQuelle('Wikipedia, Gestik',
-        'https://de.wikipedia.org/wiki/Gestik'),
+    quelle: AktenQuelle(
+        'Wikipedia, Gestik', 'https://de.wikipedia.org/wiki/Gestik'),
     kiText:
         'Nachgestellt mit KI: Eine Person spricht mit offenen Händen am Tisch.',
   ),
@@ -209,7 +206,8 @@ const koerperZeichen = [
     ],
     grenze:
         'Es kann auch nur eine Gewohnheit sein. Ob jemand recht hat, steht nicht in seinen Fingern.',
-    tipp: 'Wenn du nicht weißt, wohin mit den Händen, ist das eine gute Haltung.',
+    tipp:
+        'Wenn du nicht weißt, wohin mit den Händen, ist das eine gute Haltung.',
     quelle: AktenQuelle('Wikipedia, Merkel-Raute',
         'https://de.wikipedia.org/wiki/Merkel-Raute'),
     kiText:
@@ -227,8 +225,8 @@ const koerperZeichen = [
     grenze:
         'Ob schnell oder langsam gerieben wird, verrät keinen geheimen Plan. Dafür gibt es keinen Nachweis.',
     tipp: 'Frag, ob du die Heizung anmachen sollst. Meist ist das die Lösung.',
-    quelle: AktenQuelle('Wikipedia, Gestik',
-        'https://de.wikipedia.org/wiki/Gestik'),
+    quelle: AktenQuelle(
+        'Wikipedia, Gestik', 'https://de.wikipedia.org/wiki/Gestik'),
     kiText: 'Nachgestellt mit KI: Ein Mann reibt sich im Freien die Hände.',
   ),
   KoerperZeichen(
@@ -259,8 +257,7 @@ const koerperZeichen = [
     ],
     grenze:
         'Manche Verkäufer machen es mit Absicht. Und viele Menschen spiegeln wenig, obwohl sie dich mögen.',
-    tipp:
-        'Kopiere niemanden absichtlich. Hör zu, dann kommt es von allein.',
+    tipp: 'Kopiere niemanden absichtlich. Hör zu, dann kommt es von allein.',
     quelle: AktenQuelle('Wikipedia, Mirroring (englisch)',
         'https://en.wikipedia.org/wiki/Mirroring'),
     kiText:
@@ -275,8 +272,7 @@ const koerperZeichen = [
       'Es kann Abstand bedeuten.',
       'Genauso oft ist es kalt, der Stuhl hat keine Lehnen, oder es ist einfach bequem.',
     ],
-    grenze:
-        'Verschränkte Arme allein heißen nicht Nein.',
+    grenze: 'Verschränkte Arme allein heißen nicht Nein.',
     tipp: 'Achte darauf, ob sich gleichzeitig der Ton ändert.',
     quelle: AktenQuelle('Wikipedia, Posture (englisch)',
         'https://en.wikipedia.org/wiki/Posture_(psychology)'),
@@ -293,7 +289,8 @@ const koerperZeichen = [
     ],
     grenze:
         'In manchen Gegenden hebt man die Stimme am Satzende ganz selbstverständlich. Das sagt nichts über Unsicherheit.',
-    tipp: 'Sprich den wichtigsten Satz langsam und lass die Stimme am Ende sinken.',
+    tipp:
+        'Sprich den wichtigsten Satz langsam und lass die Stimme am Ende sinken.',
     quelle: AktenQuelle('Wikipedia, High rising terminal (englisch)',
         'https://en.wikipedia.org/wiki/High_rising_terminal'),
     kiText: 'Nachgestellt mit KI: Eine Frau spricht vor einer kleinen Gruppe.',
@@ -327,8 +324,7 @@ const koerperZeichen = [
     grenze:
         'Dass ein Griff ans Ohr bedeutet, jemand wolle etwas nicht hören, ist nicht nachgewiesen. Das Gleiche gilt für die Nase und das Lügen.',
     tipp: 'Wird jemand immer unruhiger, biete eine kurze Pause an.',
-    quelle: AktenQuelle(
-        'Bond und DePaulo 2006: Lügen erkennen (englisch)',
+    quelle: AktenQuelle('Bond und DePaulo 2006: Lügen erkennen (englisch)',
         'https://doi.org/10.1207/s15327957pspr1003_2'),
     kiText:
         'Nachgestellt mit KI: Eine Frau fasst sich beim Zuhören an den Hals.',
@@ -424,9 +420,8 @@ const landZeichen = [
 
 /// One question of the picture quiz.
 class GesichtFrage {
-  const GesichtFrage(
-      this.frage, this.datei, this.breite, this.hoehe, this.antworten,
-      this.richtig, this.erklaerung, this.tafel);
+  const GesichtFrage(this.frage, this.datei, this.breite, this.hoehe,
+      this.antworten, this.richtig, this.erklaerung, this.tafel);
   final String frage;
   final String datei;
   final int breite;

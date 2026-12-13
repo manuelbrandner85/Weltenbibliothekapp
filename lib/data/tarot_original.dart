@@ -133,7 +133,7 @@ const tarotDeutungen = <String, TarotDeutung>{
     'weiße Rose, und ein weißer Hund springt neben ihm.',
     TarotRat(
       'Eine frische Begegnung oder ein neuer Ton in der Beziehung. Geh offen '
-      'darauf zu.',
+          'darauf zu.',
       'Du darfst etwas ausprobieren, das du noch nie gemacht hast.',
       'Geh los, aber schau auch auf den Weg.',
     ),
@@ -164,9 +164,9 @@ const tarotDeutungen = <String, TarotDeutung>{
     'zu ihren Füßen ein Halbmond.',
     TarotRat(
       'Zwischen euch ist etwas, das noch niemand ausgesprochen hat. Lass ihm '
-      'Zeit.',
+          'Zeit.',
       'Beobachte erst und sprich später. Es gibt noch etwas, das du nicht '
-      'weißt.',
+          'weißt.',
       'Vertrau deiner leisen Ahnung.',
     ),
     TarotRat(
@@ -181,7 +181,7 @@ const tarotDeutungen = <String, TarotDeutung>{
     'der Venus lehnt an ihrem Sitz.',
     TarotRat(
       'Zärtlichkeit, Nähe und Genuss haben Platz. Auch Familie kann ein '
-      'Thema werden.',
+          'Thema werden.',
       'Ein Vorhaben gedeiht, wenn du es pflegst wie einen Garten.',
       'Gönn dir etwas Schönes und gib den Dingen Zeit zum Wachsen.',
     ),
@@ -231,7 +231,7 @@ const tarotDeutungen = <String, TarotDeutung>{
     ),
     TarotRat(
       'Ihr wollt gerade Verschiedenes. Sprecht es aus, bevor es Abstand '
-      'schafft.',
+          'schafft.',
       'Eine Aufgabe oder ein Team passt nicht zu deinen Werten.',
       'Frag dich, was du wählen würdest, wenn niemand zuschaut.',
     ),
@@ -329,7 +329,7 @@ const tarotDeutungen = <String, TarotDeutung>{
     'schaut zu ihm auf, und am Horizont steht die Sonne.',
     TarotRat(
       'Ein Abschnitt endet. Das kann auch eine alte Art sein, miteinander '
-      'umzugehen.',
+          'umzugehen.',
       'Eine Aufgabe ist vorbei und macht Platz für die nächste.',
       'Verabschiede dich bewusst von dem, was vorbei ist.',
     ),
@@ -360,7 +360,7 @@ const tarotDeutungen = <String, TarotDeutung>{
     'hängen locker um ihren Hals.',
     TarotRat(
       'Starke Anziehung, vielleicht auch Abhängigkeit. Schau genau hin, was '
-      'dich hält.',
+          'dich hält.',
       'Geld oder Druck hält dich an einem Platz, der dir nicht guttut.',
       'Benenne, was dich festhält. Damit lockert sich die Kette schon.',
     ),

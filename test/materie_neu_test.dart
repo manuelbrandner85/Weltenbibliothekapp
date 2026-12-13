@@ -55,8 +55,8 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   test('Enthüllungen: eindeutig, der Reihe nach, mit Dokument', () {
-    expect({for (final e in enthuellungen) e.id},
-        hasLength(enthuellungen.length));
+    expect(
+        {for (final e in enthuellungen) e.id}, hasLength(enthuellungen.length));
     for (final e in enthuellungen) {
       expect(e.dokument.url, startsWith('https://'), reason: e.id);
       expect(e.filter, isNotEmpty, reason: e.id);

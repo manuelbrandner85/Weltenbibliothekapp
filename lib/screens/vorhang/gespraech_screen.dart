@@ -94,8 +94,7 @@ class _GespraechScreenState extends State<GespraechScreen> {
             onPressed: () => Navigator.maybePop(context),
             child: Text(widget.zurueck),
           ),
-          TextButton(
-              onPressed: () => _zu(0), child: const Text('Noch einmal')),
+          TextButton(onPressed: () => _zu(0), child: const Text('Noch einmal')),
         ],
       );
     }
@@ -127,8 +126,7 @@ class _GespraechScreenState extends State<GespraechScreen> {
           if (_wahl == a)
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 10, 4, 4),
-              child: Text(
-                  a.klar ? '${widget.lob} ${a.folge}' : a.folge,
+              child: Text(a.klar ? '${widget.lob} ${a.folge}' : a.folge,
                   style: _text),
             ),
           const SizedBox(height: 10),

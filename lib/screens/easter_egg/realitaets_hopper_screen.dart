@@ -283,7 +283,8 @@ const List<QuizQuestion> _kQuestions = <QuizQuestion>[
     prompt: 'Welcher Satz beschreibt dich am besten?',
     options: <QuizOption>[
       QuizOption(
-        label: '"Ich glaube nicht alles, was ich sehe, nicht einmal mir selbst."',
+        label:
+            '"Ich glaube nicht alles, was ich sehe, nicht einmal mir selbst."',
         world: QuizWorld.glitch,
       ),
       QuizOption(

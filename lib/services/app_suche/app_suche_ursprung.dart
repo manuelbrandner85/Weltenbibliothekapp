@@ -20,8 +20,8 @@ List<SuchTreffer> ursprungErklaert() => [
           untertitel: mitWelt('ursprung', b.kurz),
           welt: 'ursprung',
           worte: b.einleitung,
-          oeffnen: suchSeite(() =>
-              ErklaertBereichScreen(world: WBWorld.ursprung, bereich: b)),
+          oeffnen: suchSeite(
+              () => ErklaertBereichScreen(world: WBWorld.ursprung, bereich: b)),
         ),
         for (final t in b.themen)
           SuchTreffer(
@@ -59,8 +59,8 @@ List<SuchTreffer> alteTexteTreffer() => [
         SuchTreffer(
           id: w.text.info.id,
           titel: w.text.info.titel,
-          untertitel: mitWelt('ursprung',
-              '${w.text.info.sprachName}, ${w.text.info.stelle}'),
+          untertitel: mitWelt(
+              'ursprung', '${w.text.info.sprachName}, ${w.text.info.stelle}'),
           welt: 'ursprung',
           worte: '${w.text.info.kultur} ${w.kurz} '
               '${w.text.uebersetzung.join(' ')}',

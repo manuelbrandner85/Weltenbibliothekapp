@@ -35,7 +35,10 @@ void main() {
     expect(vorhangBegriffe, hasLength(24));
     expect({for (final b in vorhangBegriffe) b.name}, hasLength(24));
     final sql = [
-      for (final n in const ['57_lektionen_vorhang_1', '58_lektionen_vorhang_2'])
+      for (final n in const [
+        '57_lektionen_vorhang_1',
+        '58_lektionen_vorhang_2'
+      ])
         File('supabase/migrations/20261213_v1$n.sql').readAsStringSync(),
     ].join();
     for (final b in vorhangBegriffe) {
@@ -71,7 +74,8 @@ void main() {
         expect(s.antworten, hasLength(3), reason: s.satz);
         expect(s.antworten.where((a) => a.klar), hasLength(1), reason: s.satz);
         for (final a in s.antworten) {
-          expect(_verboten.hasMatch('${s.satz} ${a.sagen} ${a.folge}'), isFalse);
+          expect(
+              _verboten.hasMatch('${s.satz} ${a.sagen} ${a.folge}'), isFalse);
         }
       }
     }

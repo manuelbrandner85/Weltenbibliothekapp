@@ -64,8 +64,7 @@ class VierLinsenScreen extends StatelessWidget {
             ),
           ),
         for (final w in _welten)
-          if (topic.lenses[w] case final text?)
-            _blick(w, text, linse?.wege[w]),
+          if (topic.lenses[w] case final text?) _blick(w, text, linse?.wege[w]),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton.icon(

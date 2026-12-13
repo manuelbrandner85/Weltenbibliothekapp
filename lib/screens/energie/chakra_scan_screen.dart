@@ -294,8 +294,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
         ),
         TextButton(
           onPressed: _restart,
-          child:
-              const Text('Neu', style: TextStyle(color: Color(0xFF7C4DFF))),
+          child: const Text('Neu', style: TextStyle(color: Color(0xFF7C4DFF))),
         ),
       ],
     );
@@ -366,9 +365,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
                 color: color,
                 shape: BoxShape.circle,
                 boxShadow: [
-                  BoxShadow(
-                      color: color.withValues(alpha: 0.5),
-                      blurRadius: 8)
+                  BoxShadow(color: color.withValues(alpha: 0.5), blurRadius: 8)
                 ],
               ),
             );
@@ -380,8 +377,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
           style: ElevatedButton.styleFrom(
             backgroundColor: accent,
             foregroundColor: Colors.white,
-            padding: const EdgeInsets.symmetric(
-                horizontal: 48, vertical: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 16),
             shape: WBSlabShape(
               borderRadius: BorderRadius.circular(50),
             ),
@@ -452,8 +448,8 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: color.withValues(alpha: 0.15),
-                border: Border.all(
-                    color: color.withValues(alpha: 0.4), width: 2),
+                border:
+                    Border.all(color: color.withValues(alpha: 0.4), width: 2),
               ),
               child: Center(
                 child: WBEmojiIcon(chakra['emoji'] as String, size: 32),
@@ -479,8 +475,8 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
                   margin: const EdgeInsets.only(bottom: 10),
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 20, vertical: 14),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
                   decoration: WBBoxDecoration(
                     world: WBWorld.energie,
                     color: isSelected
@@ -519,9 +515,8 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
                         style: TextStyle(
                           color: isSelected ? Colors.white : Colors.white70,
                           fontSize: 16,
-                          fontWeight: isSelected
-                              ? FontWeight.w600
-                              : FontWeight.normal,
+                          fontWeight:
+                              isSelected ? FontWeight.w600 : FontWeight.normal,
                         ),
                       ),
                     ],

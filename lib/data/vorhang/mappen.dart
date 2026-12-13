@@ -26,9 +26,12 @@ const vorhangMappen = AktenBereich(
         datei: 'vorhang/gefuehl_schreck.webp',
         breite: 630,
         hoehe: 760,
-        text: 'Duchenne reizte 1862 Gesichtsmuskeln mit Strom. Zwölf von fünfzehn Menschen, denen Darwin dieses Bild zeigte, erkannten darin Schrecken.',
-        herkunft: 'Duchenne de Boulogne, abgedruckt bei Charles Darwin 1872, gemeinfrei',
-        url: 'https://commons.wikimedia.org/wiki/File:Expression_of_the_Emotions_Plate_VII.png',
+        text:
+            'Duchenne reizte 1862 Gesichtsmuskeln mit Strom. Zwölf von fünfzehn Menschen, denen Darwin dieses Bild zeigte, erkannten darin Schrecken.',
+        herkunft:
+            'Duchenne de Boulogne, abgedruckt bei Charles Darwin 1872, gemeinfrei',
+        url:
+            'https://commons.wikimedia.org/wiki/File:Expression_of_the_Emotions_Plate_VII.png',
       ),
       abschnitte: [
         AktenAbschnitt(
@@ -67,7 +70,8 @@ const vorhangMappen = AktenBereich(
         hoehe: 1216,
         text: 'Frau vor dem Spiegel, gemalt von Frederick Carl Frieseke.',
         herkunft: 'Frederick Carl Frieseke, CC0',
-        url: 'https://commons.wikimedia.org/wiki/File:Woman_with_a_Mirror_(Femme_qui_se_mire)_MET_DP161210.jpg',
+        url:
+            'https://commons.wikimedia.org/wiki/File:Woman_with_a_Mirror_(Femme_qui_se_mire)_MET_DP161210.jpg',
       ),
       abschnitte: [
         AktenAbschnitt(
@@ -91,7 +95,8 @@ const vorhangMappen = AktenBereich(
           'Frag dich: Würde ich heute wieder so entscheiden, wenn ich noch nichts bezahlt oder gesagt hätte? Was du schon gegeben hast, bekommst du durch Weitermachen nicht zurück.',
         ),
       ],
-      frage: 'Wo hast du zuletzt etwas verteidigt, das dir eigentlich nicht gefiel?',
+      frage:
+          'Wo hast du zuletzt etwas verteidigt, das dir eigentlich nicht gefiel?',
     ),
     AktenThema(
       id: 'mappe_schuldumkehr',
@@ -108,17 +113,19 @@ const vorhangMappen = AktenBereich(
         datei: 'lektionen/v-07.webp',
         breite: 718,
         hoehe: 894,
-        text: 'Ingrid Bergman spielte 1944 im Film „Gaslight“ eine Frau, der ihr Mann die eigene Wahrnehmung ausredet.',
+        text:
+            'Ingrid Bergman spielte 1944 im Film „Gaslight“ eine Frau, der ihr Mann die eigene Wahrnehmung ausredet.',
         herkunft: 'MGM, gemeinfrei',
-        url: 'https://commons.wikimedia.org/wiki/File:Ingrid_Bergman,_Gaslight_1944.jpg',
+        url:
+            'https://commons.wikimedia.org/wiki/File:Ingrid_Bergman,_Gaslight_1944.jpg',
       ),
       abschnitte: [
         AktenAbschnitt(
           'Woran du es erkennst',
           'Das Gespräch springt vom Geschehen zu deinem Charakter. Aus „Was ist passiert?“ wird „Was stimmt mit dir nicht?“. Am Ende redet niemand mehr über den Anfang. Nicht jeder, der sich verteidigt, macht das mit Absicht, und manchmal ist ein Vorwurf auch falsch. Entscheidend ist, ob ihr zur Sache zurückfindet.',
           quellen: [
-            AktenQuelle('Wikipedia, DARVO',
-                'https://de.wikipedia.org/wiki/DARVO'),
+            AktenQuelle(
+                'Wikipedia, DARVO', 'https://de.wikipedia.org/wiki/DARVO'),
           ],
         ),
         AktenAbschnitt(
@@ -132,7 +139,8 @@ const vorhangMappen = AktenBereich(
           ],
         ),
       ],
-      frage: 'Wann hast du dich zuletzt für etwas entschuldigt, das gar nicht deine Schuld war?',
+      frage:
+          'Wann hast du dich zuletzt für etwas entschuldigt, das gar nicht deine Schuld war?',
     ),
     AktenThema(
       id: 'mappe_gehorsam',
@@ -149,9 +157,11 @@ const vorhangMappen = AktenBereich(
         datei: 'lektionen/v-34.webp',
         breite: 500,
         hoehe: 781,
-        text: 'Mit dieser Anzeige suchte Milgram 1961 Teilnehmer: vier Dollar für eine Stunde Zeit.',
+        text:
+            'Mit dieser Anzeige suchte Milgram 1961 Teilnehmer: vier Dollar für eine Stunde Zeit.',
         herkunft: 'Olivier Hammam, gemeinfrei',
-        url: 'https://commons.wikimedia.org/wiki/File:Milgram_Experiment_advertising.gif',
+        url:
+            'https://commons.wikimedia.org/wiki/File:Milgram_Experiment_advertising.gif',
       ),
       abschnitte: [
         AktenAbschnitt(
@@ -192,7 +202,8 @@ const vorhangMappen = AktenBereich(
         datei: 'lektionen/v-32.webp',
         breite: 814,
         hoehe: 1216,
-        text: 'Jim Jones, der Gründer des Peoples Temple, bei einer Ehrung im Jahr 1977.',
+        text:
+            'Jim Jones, der Gründer des Peoples Temple, bei einer Ehrung im Jahr 1977.',
         herkunft: 'Nancy Wong, CC BY-SA 3.0',
         url: 'https://commons.wikimedia.org/wiki/File:Jim_Jones,_1977.jpg',
       ),
@@ -212,7 +223,8 @@ const vorhangMappen = AktenBereich(
       ],
       frage: 'In welcher Gruppe könntest du heute offen widersprechen?',
       quellen: [
-        AktenQuelle('Wikipedia, Thought Reform and the Psychology of Totalism (englisch)',
+        AktenQuelle(
+            'Wikipedia, Thought Reform and the Psychology of Totalism (englisch)',
             'https://en.wikipedia.org/wiki/Thought_Reform_and_the_Psychology_of_Totalism'),
         AktenQuelle('Wikipedia, Love Bombing',
             'https://de.wikipedia.org/wiki/Love_Bombing'),
@@ -233,7 +245,8 @@ const vorhangMappen = AktenBereich(
         datei: 'lektionen/v-25.webp',
         breite: 856,
         hoehe: 1216,
-        text: 'Die Titelseite einer Zeitung zeigt, was an diesem Tag wichtig sein soll. Hier die Straits Times vom 10. August 1965.',
+        text:
+            'Die Titelseite einer Zeitung zeigt, was an diesem Tag wichtig sein soll. Hier die Straits Times vom 10. August 1965.',
         herkunft: 'The Straits Times, gemeinfrei',
         url: 'https://commons.wikimedia.org/wiki/File:ST10August1965.jpg',
       ),
@@ -280,9 +293,11 @@ const vorhangMappen = AktenBereich(
         datei: 'lektionen/v-01.webp',
         breite: 871,
         hoehe: 1216,
-        text: 'Ludwig XIV. im Krönungsmantel, gemalt von Hyacinthe Rigaud und seiner Werkstatt. Jeder Zentimeter zeigt Rang.',
+        text:
+            'Ludwig XIV. im Krönungsmantel, gemalt von Hyacinthe Rigaud und seiner Werkstatt. Jeder Zentimeter zeigt Rang.',
         herkunft: 'Hyacinthe Rigaud und Werkstatt, gemeinfrei',
-        url: 'https://commons.wikimedia.org/wiki/File:Hyacinthe_Rigaud_-_Louis_XIV,_roi_de_France_(1638-1715)_-_Google_Art_Project.jpg',
+        url:
+            'https://commons.wikimedia.org/wiki/File:Hyacinthe_Rigaud_-_Louis_XIV,_roi_de_France_(1638-1715)_-_Google_Art_Project.jpg',
       ),
       abschnitte: [
         AktenAbschnitt(
@@ -298,7 +313,8 @@ const vorhangMappen = AktenBereich(
           'Wenn sich jemand groß macht, musst du nicht größer werden. Sprich langsam, nenn die Sache und lass die Bühne stehen. Achte darauf, wie jemand mit Menschen umgeht, die ihm nichts nützen. Daran erkennst du mehr als an seiner Haltung.',
         ),
       ],
-      frage: 'Wem hörst du zu, weil er etwas kann, und wem nur, weil er laut ist?',
+      frage:
+          'Wem hörst du zu, weil er etwas kann, und wem nur, weil er laut ist?',
       quellen: [
         AktenQuelle('Wikipedia, Rangordnung',
             'https://de.wikipedia.org/wiki/Rangordnung_(Biologie)'),

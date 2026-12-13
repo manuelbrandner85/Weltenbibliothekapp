@@ -792,8 +792,8 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         InkWell(
-          onTap: () => launchUrl(Uri.parse(v.url),
-              mode: LaunchMode.externalApplication),
+          onTap: () =>
+              launchUrl(Uri.parse(v.url), mode: LaunchMode.externalApplication),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
             child: Row(children: [
@@ -1066,10 +1066,10 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
           ),
         if (begleiter)
           LektionBild(world: WBWorld.ursprung, code: widget.moduleCode),
-          OriginalSeiten(
-            titel: 'Die Originalseite dazu',
-            bilder: originalseitenZurLektion[widget.moduleCode] ?? const [],
-          ),
+        OriginalSeiten(
+          titel: 'Die Originalseite dazu',
+          bilder: originalseitenZurLektion[widget.moduleCode] ?? const [],
+        ),
         ..._richTextBloecke(text),
         if (begleiter) LektionQuellen(_module?['sources'], farbe: _gold),
         // Reading companion below the theory.

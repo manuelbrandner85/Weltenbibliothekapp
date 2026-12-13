@@ -77,8 +77,8 @@ void main() {
       expect(z.linien, hasLength(i < 2 ? 7 : 6), reason: '${i + 1}');
     }
     expect(zeichen[2].gefallene([7, 8, 7, 8, 7, 8]), isEmpty);
-    expect(zeichen[2].gefallene([6, 8, 7, 8, 9, 8]).map((l) => l.stelle),
-        [0, 4]);
+    expect(
+        zeichen[2].gefallene([6, 8, 7, 8, 9, 8]).map((l) => l.stelle), [0, 4]);
     expect(zeichen[0].gefallene([9, 9, 9, 9, 9, 9]).single.stelle, isNull);
     expect(zeichen[2].gefallene([9, 6, 9, 6, 9, 6]), hasLength(6));
   });
@@ -161,8 +161,7 @@ void main() {
     expect(e.gleichauf, [4]);
     // Type 9 and type 1 are neighbours.
     final rund = enneagrammAuswerten({
-      for (var i = 0; i < 36; i++)
-        i: switch (i % 9) { 8 => 3, 0 => 2, _ => 0 }
+      for (var i = 0; i < 36; i++) i: switch (i % 9) { 8 => 3, 0 => 2, _ => 0 }
     }, DateTime(2026, 12, 13));
     expect((rund.typ, rund.fluegel), (9, 1));
   });
@@ -226,7 +225,8 @@ void main() {
       await zeige(const HandlinienScreen());
       await tester.tap(find.text(handlinien.first.merkmale.first.form));
       await tester.pump();
-      expect(find.text(handlinien.first.merkmale.first.deutung), findsOneWidget);
+      expect(
+          find.text(handlinien.first.merkmale.first.deutung), findsOneWidget);
       await zeige(const EnneagrammScreen());
       expect(find.text(enneagrammAussage(0)), findsOneWidget);
       await zeige(const IkigaiScreen());
@@ -239,8 +239,8 @@ void main() {
       await zeige(const AstralJournalScreen());
       expect(find.text('Deine Einträge'), findsOneWidget);
       for (final k in ueberlieferungen.keys) {
-        await zeige(Scaffold(
-            body: SingleChildScrollView(child: HerkunftKarte(k))));
+        await zeige(
+            Scaffold(body: SingleChildScrollView(child: HerkunftKarte(k))));
       }
     });
   }

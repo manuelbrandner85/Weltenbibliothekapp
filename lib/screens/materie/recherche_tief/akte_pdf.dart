@@ -98,8 +98,7 @@ List<RtAkteSection> rtAkteSections(RtAkte a) {
     for (final i in items)
       '${i.kindLabel}: ${_short(i.title, 160)} – ${i.source} – ${i.url}',
     if (a.counter != null)
-      for (final p in a.counter!.points)
-        'Gegenseite: ${p.source} – ${p.url}',
+      for (final p in a.counter!.points) 'Gegenseite: ${p.source} – ${p.url}',
   ];
 
   return [

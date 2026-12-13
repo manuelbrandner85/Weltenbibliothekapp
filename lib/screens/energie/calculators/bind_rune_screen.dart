@@ -266,8 +266,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
                     for (final b in echteBinderunen)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 14),
-                        child:
-                            AktenBildKarte(WBWorld.energie, b),
+                        child: AktenBildKarte(WBWorld.energie, b),
                       ),
                   ],
                 ],

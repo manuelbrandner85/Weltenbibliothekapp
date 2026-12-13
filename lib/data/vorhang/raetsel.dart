@@ -32,7 +32,8 @@ const raetselUfo = AktenBereich(
             'https://commons.wikimedia.org/wiki/File:Himmelserscheinung_%C3%BCber_N%C3%BCrnberg_vom_14._April_1561.jpg',
       ),
       quellen: [
-        AktenQuelle('Wikipedia, 1561 celestial phenomenon over Nuremberg (englisch)',
+        AktenQuelle(
+            'Wikipedia, 1561 celestial phenomenon over Nuremberg (englisch)',
             'https://en.wikipedia.org/wiki/1561_celestial_phenomenon_over_Nuremberg'),
       ],
     ),
@@ -40,13 +41,15 @@ const raetselUfo = AktenBereich(
       id: 'raetsel_arnold',
       titel: 'Kenneth Arnold und die fliegenden Untertassen',
       zeit: '24. Juni 1947',
-      kurz: 'Ein Pilot sieht neun glänzende Dinger, und ein neues Wort entsteht.',
+      kurz:
+          'Ein Pilot sieht neun glänzende Dinger, und ein neues Wort entsteht.',
       erzaehlt:
           'Der Privatpilot Kenneth Arnold flog am Mount Rainier vorbei. Er sah neun glänzende Objekte in einer langen Kette. Er schätzte, dass sie schneller flogen als jedes Flugzeug dieser Zeit.',
       unterlagenTitel: 'Was man weiß',
       unterlagen:
           'Arnold sagte später, er habe die Bewegung mit Untertassen verglichen, die über Wasser springen. Die Zeitungen machten daraus „fliegende Untertassen“. In den Wochen danach meldeten sehr viele Menschen Ähnliches. Arnold zeichnete für die Luftwaffe auf, was er gesehen hatte. Was es war, ist nie geklärt worden.',
-      frage: 'Was hättest du gesehen, wenn du das Wort Untertasse nie gehört hättest?',
+      frage:
+          'Was hättest du gesehen, wenn du das Wort Untertasse nie gehört hättest?',
       quellen: [
         AktenQuelle('Wikipedia, Kenneth Arnold UFO sighting (englisch)',
             'https://en.wikipedia.org/wiki/Kenneth_Arnold_UFO_sighting'),
@@ -83,7 +86,8 @@ const raetselUfo = AktenBereich(
         datei: 'vorhang/ufo_rendlesham.webp',
         breite: 1216,
         hoehe: 809,
-        text: 'Der Wald von Rendlesham an der Stelle, von der die Soldaten erzählten.',
+        text:
+            'Der Wald von Rendlesham an der Stelle, von der die Soldaten erzählten.',
         herkunft: 'Simon Leatherdale, geograph.org.uk, CC BY-SA 2.0',
         url:
             'https://commons.wikimedia.org/wiki/File:Supposed_UFO_landing_site_-_Rendlesham_Forest_-_geograph.org.uk_-_263104.jpg',
@@ -103,7 +107,8 @@ const raetselUfo = AktenBereich(
       unterlagenTitel: 'Was man weiß',
       unterlagen:
           'Die Piloten sahen nichts. Ein Teil der Radarzeichen gilt als Störung durch die Luft. Das berühmteste Foto dieser Zeit war eine Fälschung. Der Mann, der es gemacht hatte, gab das 2011 im Fernsehen zu. Der Physiker Auguste Meessen hält die Welle trotzdem für ungeklärt.',
-      frage: 'Ändert ein gefälschtes Foto, was du über die anderen Zeugen denkst?',
+      frage:
+          'Ändert ein gefälschtes Foto, was du über die anderen Zeugen denkst?',
       quellen: [
         AktenQuelle('Wikipedia, Belgian UFO wave (englisch)',
             'https://en.wikipedia.org/wiki/Belgian_UFO_wave'),
@@ -267,10 +272,10 @@ const raetselZeit = AktenBereich(
         datei: 'vorhang/zeit_ibm5100.webp',
         breite: 1216,
         hoehe: 890,
-        text: 'Ein IBM 5100 im Museum für Kommunikation in Bern. Nach diesem Computer suchte John Titor angeblich.',
+        text:
+            'Ein IBM 5100 im Museum für Kommunikation in Bern. Nach diesem Computer suchte John Titor angeblich.',
         herkunft: 'Sandstein, CC BY-SA 3.0',
-        url:
-            'https://commons.wikimedia.org/wiki/File:IBM_5100_-_MfK_Bern.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:IBM_5100_-_MfK_Bern.jpg',
       ),
       quellen: [
         AktenQuelle('Wikipedia, John Titor (englisch)',
@@ -309,7 +314,8 @@ const raetselZeit = AktenBereich(
             'https://en.wikipedia.org/wiki/Stephen_Hawking'),
         AktenQuelle('Wikipedia, Time travel (englisch)',
             'https://en.wikipedia.org/wiki/Time_travel'),
-        AktenQuelle('Spektrum der Wissenschaft, Quantenphysik erlaubt die Zeitreise',
+        AktenQuelle(
+            'Spektrum der Wissenschaft, Quantenphysik erlaubt die Zeitreise',
             'https://www.spektrum.de/news/quantenphysik-erlaubt-die-zeitreise/1313448'),
       ],
     ),
@@ -341,8 +347,7 @@ const raetselWelten = AktenBereich(
         hoehe: 1216,
         text: 'Das Ortsschild von Woolpit zeigt die beiden grünen Kinder.',
         herkunft: 'Rod Bacon, CC BY-SA 2.0',
-        url:
-            'https://commons.wikimedia.org/wiki/File:WoolpitSign.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:WoolpitSign.jpg',
       ),
       quellen: [
         AktenQuelle('Wikipedia, Green children of Woolpit (englisch)',
@@ -359,7 +364,8 @@ const raetselWelten = AktenBereich(
       unterlagenTitel: 'Was man weiß',
       unterlagen:
           'Den Mann gab es. Er nannte sich John Zegrus und reiste 1959 mit einem selbst gemachten Pass nach Japan ein. Er wurde aber nicht unsichtbar: Am 10. August 1960 verurteilte ihn ein Gericht in Tokio zu einem Jahr Haft. Danach wurde er nach Hongkong gebracht. Die Geschichte vom Verschwinden kam erst später dazu.',
-      frage: 'Welcher Teil der Geschichte gefällt dir besser, der wahre oder der erfundene?',
+      frage:
+          'Welcher Teil der Geschichte gefällt dir besser, der wahre oder der erfundene?',
       quellen: [
         AktenQuelle('Wikipedia, John Zegrus (englisch)',
             'https://en.wikipedia.org/wiki/Man_from_Taured'),
@@ -434,8 +440,7 @@ const raetselWunder = AktenBereich(
         hoehe: 1216,
         text: 'Bernadette Soubirous, um 1861 oder 1862.',
         herkunft: 'Abbé P. Bernadou, gemeinfrei',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Bernadette_Soubirous.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Bernadette_Soubirous.jpg',
       ),
       quellen: [
         AktenQuelle('Wikipedia, Lourdes apparitions (englisch)',
@@ -470,7 +475,8 @@ const raetselWunder = AktenBereich(
       unterlagenTitel: 'Was man weiß',
       unterlagen:
           '1988 bestimmten drei Labore in Oxford, Zürich und Arizona das Alter. Das Ergebnis: zwischen 1260 und 1390. Einige Forscher meinten, die Probe stamme von einer geflickten Stelle. Nachprüfungen stützten diesen Einwand nicht. Wie das Bild genau entstand, ist weiter unklar.',
-      frage: 'Verliert das Tuch für Gläubige seinen Wert, wenn es aus dem Mittelalter stammt?',
+      frage:
+          'Verliert das Tuch für Gläubige seinen Wert, wenn es aus dem Mittelalter stammt?',
       quellen: [
         AktenQuelle('Wikipedia, Shroud of Turin (englisch)',
             'https://en.wikipedia.org/wiki/Shroud_of_Turin'),
@@ -516,9 +522,11 @@ const raetselStjoseph = AktenBereich(
       unterlagen:
           'Danach prüfte eine Arbeitsgruppe aus Polizei, Stadt und Staatsanwaltschaft alles neu. Am 14. Dezember 2020 erschien ihr Bericht. Sie hielt fest, dass Kinder in dem Heim misshandelt wurden und dass Behörden damals zu wenig taten. Für einen Mord fand sie keine ausreichenden Beweise, auch nicht in hunderten Sterbeurkunden. Die anderen Taten waren verjährt. Später konnten die Betroffenen in einem eigenen Verfahren gemeinsam sagen, was sie brauchen.',
       quellen: [
-        AktenQuelle('Generalstaatsanwalt von Vermont, Bericht der Arbeitsgruppe 2020, Teil 1',
+        AktenQuelle(
+            'Generalstaatsanwalt von Vermont, Bericht der Arbeitsgruppe 2020, Teil 1',
             'https://ago.vermont.gov/sites/ago/files/wp-content/uploads/2020/12/Task-Force-Report-Part-1.pdf'),
-        AktenQuelle('Seven Days, Bericht über die Untersuchung, Dezember 2020 (englisch)',
+        AktenQuelle(
+            'Seven Days, Bericht über die Untersuchung, Dezember 2020 (englisch)',
             'https://www.sevendaysvt.com/news/orphanage-task-force-finds-credible-evidence-of-abuse-but-not-murder-31886588/'),
       ],
     ),

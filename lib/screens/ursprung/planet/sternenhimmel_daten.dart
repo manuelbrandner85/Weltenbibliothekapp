@@ -378,7 +378,8 @@ final List<Eclipse> kEclipses = [
       maximumUtc: DateTime.utc(2030, 6, 1, 6, 28),
       type: 'Ringförmig',
       visibility: 'Europa, Nordafrika, Naher Osten, Asien, Arktis, Alaska',
-      centralPath: 'Algerien, Tunesien, Griechenland, Türkei, Russland, Nordchina, '
+      centralPath:
+          'Algerien, Tunesien, Griechenland, Türkei, Russland, Nordchina, '
           'Japan',
       europe: true),
   Eclipse(
@@ -411,7 +412,8 @@ final List<Eclipse> kEclipses = [
       maximumUtc: DateTime.utc(2031, 5, 21, 7, 14),
       type: 'Ringförmig',
       visibility: 'Afrika, Südasien, Indonesien, Australien',
-      centralPath: 'Angola, Kongo, Sambia, Tansania, Südindien, Malaysia, Indonesien'),
+      centralPath:
+          'Angola, Kongo, Sambia, Tansania, Südindien, Malaysia, Indonesien'),
   Eclipse(
       kind: EclipseKind.lunar,
       maximumUtc: DateTime.utc(2031, 6, 5, 11, 44),
@@ -426,7 +428,8 @@ final List<Eclipse> kEclipses = [
       kind: EclipseKind.solar,
       maximumUtc: DateTime.utc(2031, 11, 14, 21, 6),
       type: 'Hybrid',
-      visibility: 'Pazifik, Süden der USA, Mittelamerika, nordwestliches Südamerika',
+      visibility:
+          'Pazifik, Süden der USA, Mittelamerika, nordwestliches Südamerika',
       centralPath: 'Pazifik, Panama'),
   Eclipse(
       kind: EclipseKind.lunar,
@@ -477,7 +480,8 @@ final List<Eclipse> kEclipses = [
       maximumUtc: DateTime.utc(2034, 3, 20, 10, 17),
       type: 'Total',
       visibility: 'Afrika, Europa, Westasien',
-      centralPath: 'Nigeria, Kamerun, Tschad, Sudan, Ägypten, Saudi-Arabien, Iran, '
+      centralPath:
+          'Nigeria, Kamerun, Tschad, Sudan, Ägypten, Saudi-Arabien, Iran, '
           'Afghanistan, Pakistan, Indien, China',
       europe: true),
   Eclipse(

@@ -405,7 +405,8 @@ class _LektionScreenState extends State<LektionScreen> {
         ),
         if (l.schutz != null)
           part('So schützt du dich', Text(l.schutz!, style: text)),
-        if (lektionWege['${widget.lehre.id}/${widget.index}'] case final w?) ...[
+        if (lektionWege['${widget.lehre.id}/${widget.index}']
+            case final w?) ...[
           VerweisListe(w, titel: 'Mehr dazu'),
           const SizedBox(height: 18),
         ],

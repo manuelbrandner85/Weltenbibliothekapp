@@ -22,8 +22,7 @@ Future<void> rtOpen(String url) async {
 
 /// "Quelle: name ↗" — tapping opens the link outside the app.
 class RtSourceLine extends StatelessWidget {
-  const RtSourceLine(this.name, this.url,
-      {super.key, this.extra = ''});
+  const RtSourceLine(this.name, this.url, {super.key, this.extra = ''});
 
   final String name;
   final String url;

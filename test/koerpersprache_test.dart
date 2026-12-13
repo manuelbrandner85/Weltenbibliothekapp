@@ -37,8 +37,8 @@ void main() {
       expect(z.grenze.length, greaterThan(30), reason: z.id);
       expect(Uri.parse(z.quelle.url).scheme, 'https', reason: z.id);
       expect(
-          verboten.hasMatch(
-              '${z.name} ${z.kurz} ${z.kann} ${z.grenze} ${z.tipp}'),
+          verboten
+              .hasMatch('${z.name} ${z.kurz} ${z.kann} ${z.grenze} ${z.tipp}'),
           isFalse,
           reason: z.id);
       if (z.bild case final b?) {

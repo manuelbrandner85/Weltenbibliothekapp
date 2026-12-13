@@ -32,8 +32,7 @@ const lehreWege = <String, List<Verweis>>{
     Verweis('Rhetorik nach Aristoteles', 'lehre', 'rhetorik_aristoteles'),
   ],
   'machiavelli_fuerst': [
-    Verweis('Nietzsche über Macht als ganzes Buch', 'buch',
-        'nietzsche_macht'),
+    Verweis('Nietzsche über Macht als ganzes Buch', 'buch', 'nietzsche_macht'),
     Verweis('Sunzi: Die Kunst des Krieges', 'lehre', 'sunzi'),
   ],
   'geldwissen': [
@@ -52,8 +51,8 @@ const lehreWege = <String, List<Verweis>>{
     Verweis('Als droben der Himmel', 'alter_text', 'enuma'),
   ],
   'humboldt_kosmos': [
-    Verweis('Humboldts große Reise als ganzes Buch', 'buch',
-        'humboldt_reise_1'),
+    Verweis(
+        'Humboldts große Reise als ganzes Buch', 'buch', 'humboldt_reise_1'),
   ],
   'mark_aurel': [
     Verweis('Stoische Tagesübungen', 'lehre', 'stoische_uebungen'),

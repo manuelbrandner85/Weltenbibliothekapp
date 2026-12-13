@@ -798,20 +798,20 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'strömung',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Für Jung ist Wasser das häufigste Bild für das Unbewusste. '
+        'jungian': 'Für Jung ist Wasser das häufigste Bild für das Unbewusste. '
             'Trübes Wasser kann zeigen, dass du etwas noch nicht siehst, '
             'klares, dass du näher dran bist.',
         'freudian':
             'Freud verband Wasser mit der Geburt. Wer im Traum ins Wasser '
-            'geht, steigt für ihn oft aus ihm heraus.',
-        'spiritual': 'Viele deuten Wasser als Gefühle, die fließen oder sich stauen.',
+                'geht, steigt für ihn oft aus ihm heraus.',
+        'spiritual':
+            'Viele deuten Wasser als Gefühle, die fließen oder sich stauen.',
         'shamanic':
             'Bei den Maori gehört zu jeder Familie ein Fluss, ein See oder '
-            'eine Küste, von der man sagt: Das bin ich.',
+                'eine Küste, von der man sagt: Das bin ich.',
         'germanic':
             'An der Wurzel des Weltenbaums liegt der Urdbrunnen. Dort sitzen '
-            'die Nornen und bestimmen das Schicksal.',
+                'die Nornen und bestimmen das Schicksal.',
       },
       'sort_order': 10,
     },
@@ -832,18 +832,16 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Jung sah im Meer das Bild für alles, was Menschen seit jeher '
-            'gemeinsam in sich tragen.',
+                'gemeinsam in sich tragen.',
         'freudian':
             'Freud führt einen Traum vom Meeresufer an und liest ihn als '
-            'Traum von einer Geburt.',
+                'Traum von einer Geburt.',
         'spiritual':
             'Das Meer steht oft für Weite und für Gefühle, die größer sind '
-            'als man selbst.',
-        'shamanic':
-            'Bei den Inuit wohnt am Meeresgrund Sedna, die Mutter der '
+                'als man selbst.',
+        'shamanic': 'Bei den Inuit wohnt am Meeresgrund Sedna, die Mutter der '
             'Seetiere. Schamanen reisten zu ihr, wenn die Jagd ausblieb.',
-        'germanic':
-            'Das Meer gehört dem Riesen Ägir und seiner Frau Ran, die '
+        'germanic': 'Das Meer gehört dem Riesen Ägir und seiner Frau Ran, die '
             'Ertrunkene mit einem Netz zu sich holt.',
       },
       'sort_order': 11,
@@ -864,19 +862,19 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Ein Fluss kann deinen Lebensweg zeigen. Gegen die Strömung zu '
-            'schwimmen ist dann ein Bild für inneren Widerstand.',
+                'schwimmen ist dann ein Bild für inneren Widerstand.',
         'freudian':
             'Freud sah in fließendem Wasser ein Bild für Geburt und für '
-            'körperliche Bedürfnisse.',
+                'körperliche Bedürfnisse.',
         'spiritual':
             'Im alten China rät das Tao Te King, sich am Wasser ein Beispiel '
-            'zu nehmen. Es gibt nach und kommt trotzdem ans Ziel.',
+                'zu nehmen. Es gibt nach und kommt trotzdem ans Ziel.',
         'shamanic':
             'Bei den Ewenken in Sibirien verbindet ein großer Fluss die '
-            'obere, die mittlere und die untere Welt.',
+                'obere, die mittlere und die untere Welt.',
         'germanic':
             'Auf dem Weg ins Totenreich muss man in der Edda über den Fluss '
-            'Gjöll.',
+                'Gjöll.',
       },
       'sort_order': 12,
     },
@@ -895,10 +893,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Regen nach langer Trockenheit kann heißen, dass sich etwas löst '
-            'und wieder wächst.',
-        'spiritual': 'Viele verbinden Regen mit Weinen und mit dem Aufatmen danach.',
-        'shamanic':
-            'Die Hopi tanzen mit den Kachinas für Regen, denn ohne ihn '
+                'und wieder wächst.',
+        'spiritual':
+            'Viele verbinden Regen mit Weinen und mit dem Aufatmen danach.',
+        'shamanic': 'Die Hopi tanzen mit den Kachinas für Regen, denn ohne ihn '
             'wächst in der Wüste kein Mais.',
         'germanic': 'Der Donnergott Thor bringt auch den Regen für die Felder.',
       },
@@ -920,19 +918,19 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Feuer verwandelt alles, was es berührt. Jung las es als Bild '
-            'für starke Gefühle und für Wandel.',
+                'für starke Gefühle und für Wandel.',
         'freudian':
             'Freud verweist auf das Verbot, mit Feuer zu spielen, und auf '
-            'das nächtliche Bettnässen der Kindheit.',
+                'das nächtliche Bettnässen der Kindheit.',
         'spiritual':
             'Feuer kann wärmen oder verbrennen. Frag dich, was davon dein '
-            'Traum gezeigt hat.',
+                'Traum gezeigt hat.',
         'shamanic':
             'Bei vielen Völkern Sibiriens gibt man dem Feuer vom Essen ab, '
-            'weil darin eine Schutzgeistin wohnt.',
+                'weil darin eine Schutzgeistin wohnt.',
         'germanic':
             'In der Edda beginnt die Welt aus Eis und aus dem Feuer von '
-            'Muspelheim.',
+                'Muspelheim.',
       },
       'sort_order': 20,
     },
@@ -951,13 +949,13 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Ein kleines Licht im Dunkeln kann für deine eigene Einsicht '
-            'stehen, auch wenn ringsum vieles unklar ist.',
+                'stehen, auch wenn ringsum vieles unklar ist.',
         'spiritual':
             'Eine ruhige Flamme steht oft für Frieden, eine flackernde für '
-            'Unruhe.',
+                'Unruhe.',
         'germanic':
             'In vielen Gegenden stellte man an Allerseelen Lichter für die '
-            'Verstorbenen auf.',
+                'Verstorbenen auf.',
       },
       'sort_order': 21,
     },
@@ -976,17 +974,17 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Fester Boden kann zeigen, dass du in dir selbst Halt findest. '
-            'Jung verband die Erde mit der Mutter.',
+                'Jung verband die Erde mit der Mutter.',
         'freudian':
             'Die Erde als Mutter kennt auch Freud, dazu das Grab, in das '
-            'alles zurückkehrt.',
+                'alles zurückkehrt.',
         'spiritual': 'Erde steht für Ruhe und für das Nahe und Wirkliche.',
         'shamanic':
             'In den Anden heißt die Erde Pachamama. Vor dem Trinken gießt '
-            'man ihr den ersten Schluck hin.',
+                'man ihr den ersten Schluck hin.',
         'germanic':
             'Tacitus berichtet von der Göttin Nerthus, der Mutter Erde. Ihr '
-            'Wagen fuhr durch das Land, und solange ruhten die Waffen.',
+                'Wagen fuhr durch das Land, und solange ruhten die Waffen.',
       },
       'sort_order': 30,
     },
@@ -1006,19 +1004,19 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Ein Aufstieg ist ein Bild für den Weg zu dir selbst. Er kostet '
-            'Kraft, aber oben siehst du weiter.',
+                'Kraft, aber oben siehst du weiter.',
         'freudian':
             'Freud deutete Landschaften mit bewaldeten Bergen als Bilder des '
-            'Körpers.',
+                'Körpers.',
         'spiritual':
             'Auf Bergen suchten Menschen in fast allen Religionen die Nähe '
-            'zu Gott.',
+                'zu Gott.',
         'shamanic':
             'In den Anden sind die Berge selbst lebendig. Sie heißen Apus '
-            'und beschützen die Täler.',
+                'und beschützen die Täler.',
         'germanic':
             'In den Bergen wohnen die Riesen. Der Dichtermet lag bei dem '
-            'Riesen Suttung im Berg verborgen.',
+                'Riesen Suttung im Berg verborgen.',
       },
       'sort_order': 31,
     },
@@ -1037,12 +1035,13 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Stein verändert sich kaum. Jung baute selbst mit Steinen, um '
-            'zur Ruhe zu kommen, und sah darin das Bleibende im Menschen.',
+                'zur Ruhe zu kommen, und sah darin das Bleibende im Menschen.',
         'spiritual': 'Ein Stein kann Last sein oder Halt. Beides ist möglich.',
         'shamanic':
             'Für die Samen in Nordeuropa sind besondere Felsen heilig. Sie '
-            'heißen Sieidi, und man brachte ihnen Gaben.',
-        'germanic': 'In Steine ritzte man Runen für die Toten, damit ihr Name bleibt.',
+                'heißen Sieidi, und man brachte ihnen Gaben.',
+        'germanic':
+            'In Steine ritzte man Runen für die Toten, damit ihr Name bleibt.',
       },
       'sort_order': 32,
     },
@@ -1061,13 +1060,13 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Luft steht für Gedanken und für Freiheit. Schwere Luft im Traum '
-            'kann heißen, dass dir etwas zu eng wird.',
+                'kann heißen, dass dir etwas zu eng wird.',
         'spiritual':
             'In Indien heißt der Atem Prana, in China Qi. Beides meint '
-            'zugleich Lebenskraft.',
+                'zugleich Lebenskraft.',
         'shamanic':
             'Im Navajo heißt der Wind Nilchi. Er bewegt sich in allem, was '
-            'atmet.',
+                'atmet.',
         'germanic': 'Odin gab den ersten Menschen Ask und Embla den Atem.',
       },
       'sort_order': 40,
@@ -1089,20 +1088,20 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Ein Sturm kann zeigen, dass in dir zwei Dinge gegeneinander '
-            'ziehen.',
+                'ziehen.',
         'freudian':
             'Freud kam zu einem Traum der Untergang der spanischen Flotte in '
-            'den Sinn. Auf einer alten Medaille steht, ein Wind habe sie '
-            'zerstreut.',
+                'den Sinn. Auf einer alten Medaille steht, ein Wind habe sie '
+                'zerstreut.',
         'spiritual':
             'Im Hebräischen bedeutet ein und dasselbe Wort Wind, Atem und '
-            'Geist.',
+                'Geist.',
         'shamanic':
             'Bei den Lakota kommt aus jeder der vier Himmelsrichtungen ein '
-            'eigener Wind.',
+                'eigener Wind.',
         'germanic':
             'In stürmischen Winternächten zieht die Wilde Jagd durch die '
-            'Luft, in manchen Gegenden führt Wodan sie an.',
+                'Luft, in manchen Gegenden führt Wodan sie an.',
       },
       'sort_order': 41,
     },
@@ -1121,11 +1120,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Wolken verdecken die Sonne, aber sie ziehen weiter. Vielleicht '
-            'ist gerade etwas unklar.',
-        'spiritual': 'Wer Wolken betrachtet, sieht oft genau das, was ihn beschäftigt.',
+                'ist gerade etwas unklar.',
+        'spiritual':
+            'Wer Wolken betrachtet, sieht oft genau das, was ihn beschäftigt.',
         'germanic':
             'Die Edda erzählt, dass die Götter die Wolken aus dem Gehirn des '
-            'Riesen Ymir machten.',
+                'Riesen Ymir machten.',
       },
       'sort_order': 42,
     },
@@ -1142,16 +1142,15 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'wetterleuchten',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Ein Blitz macht für einen Augenblick alles hell. So kommt '
+        'jungian': 'Ein Blitz macht für einen Augenblick alles hell. So kommt '
             'manchmal auch eine Einsicht.',
         'spiritual': 'Blitze stehen oft für Überraschung und Schreck.',
         'shamanic':
             'Viele Völker Nordamerikas erzählen vom Donnervogel. Seine Augen '
-            'blitzen, und seine Flügel donnern.',
+                'blitzen, und seine Flügel donnern.',
         'germanic':
             'Wenn Thor mit seinem Wagen über den Himmel fährt und den Hammer '
-            'wirft, blitzt und donnert es.',
+                'wirft, blitzt und donnert es.',
       },
       'sort_order': 43,
     },
@@ -1171,17 +1170,16 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Die Schlange wirft ihre Haut ab und bleibt doch dieselbe. Für '
-            'Jung ist sie ein Bild für Wandel und für etwas Fremdes in uns.',
+                'Jung ist sie ein Bild für Wandel und für etwas Fremdes in uns.',
         'freudian': 'Freud hielt sie für ein Bild der männlichen Sexualität.',
-        'spiritual':
-            'Im Yoga schläft die Kraft Kundalini wie eine Schlange am '
+        'spiritual': 'Im Yoga schläft die Kraft Kundalini wie eine Schlange am '
             'unteren Ende der Wirbelsäule.',
         'shamanic':
             'In Australien erzählen viele Völker von der Regenbogenschlange, '
-            'die Flüsse und Täler geformt hat.',
+                'die Flüsse und Täler geformt hat.',
         'germanic':
             'Die Midgardschlange liegt im Meer rund um die ganze Erde und '
-            'beißt sich in den Schwanz.',
+                'beißt sich in den Schwanz.',
       },
       'sort_order': 100,
     },
@@ -1199,17 +1197,18 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Der Wolf kann für eine wilde Kraft in dir stehen, die du lange '
-            'gezähmt hast.',
+                'gezähmt hast.',
         'freudian':
             'Ein Patient Freuds träumte als Kind von weißen Wölfen im Baum. '
-            'Freud las darin die Angst vor dem Vater.',
-        'spiritual': 'Viele verbinden ihn mit Freiheit und mit der Treue zum Rudel.',
+                'Freud las darin die Angst vor dem Vater.',
+        'spiritual':
+            'Viele verbinden ihn mit Freiheit und mit der Treue zum Rudel.',
         'shamanic':
             'In Geschichten der Pawnee und anderer Völker der Prärie ist der '
-            'Wolf ein Lehrer der Jagd.',
+                'Wolf ein Lehrer der Jagd.',
         'germanic':
             'Der Wolf Fenrir verschlingt am Ende der Zeit Odin. Zwei andere '
-            'Wölfe, Geri und Freki, sitzen an seinem Tisch.',
+                'Wölfe, Geri und Freki, sitzen an seinem Tisch.',
       },
       'sort_order': 101,
     },
@@ -1227,14 +1226,14 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Der Adler sieht von oben das Ganze. Vielleicht tut dir gerade '
-            'Abstand gut.',
+                'Abstand gut.',
         'spiritual': 'Er steht oft für Mut und für einen weiten Blick.',
         'shamanic':
             'Bei vielen Völkern Nordamerikas sind Adlerfedern heilig. Man '
-            'bekommt sie als Ehre geschenkt.',
+                'bekommt sie als Ehre geschenkt.',
         'germanic':
             'In der Krone des Weltenbaums sitzt ein Adler, und zwischen '
-            'seinen Augen ein Habicht.',
+                'seinen Augen ein Habicht.',
       },
       'sort_order': 102,
     },
@@ -1253,13 +1252,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Ein Löwe kann deine eigene Stärke zeigen, auch die, vor der du '
-            'dich fürchtest.',
+                'dich fürchtest.',
         'freudian':
             'Freud erzählt von einem Mann, dem ein gelber Löwe im Traum '
-            'erschien. Es war eine Porzellanfigur aus seiner Kindheit.',
+                'erschien. Es war eine Porzellanfigur aus seiner Kindheit.',
         'spiritual': 'Er steht für Mut und für ein großes Herz.',
-        'germanic':
-            'Löwen kannte man im Norden nur vom Hörensagen. Auf den '
+        'germanic': 'Löwen kannte man im Norden nur vom Hörensagen. Auf den '
             'Runenstein von Jelling ließ König Harald ein großes Tier mit '
             'Mähne setzen.',
       },
@@ -1281,17 +1279,16 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Das Pferd trägt dich, aber es hat einen eigenen Willen. Jung '
-            'sah darin die Kraft des Körpers.',
+                'sah darin die Kraft des Körpers.',
         'freudian':
             'Wilde Pferde, vor denen man im Traum flieht, deutete Freud als '
-            'eigene Triebe.',
+                'eigene Triebe.',
         'spiritual': 'Es steht für Kraft und für den Wunsch nach Freiheit.',
-        'shamanic':
-            'Bei den Burjaten und Jakuten nennt man die Trommel des '
+        'shamanic': 'Bei den Burjaten und Jakuten nennt man die Trommel des '
             'Schamanen sein Pferd. Auf ihr reist er in andere Welten.',
         'germanic':
             'Odins Pferd Sleipnir hat acht Beine. Tacitus erzählt, dass man '
-            'aus dem Wiehern weißer Pferde die Zukunft las.',
+                'aus dem Wiehern weißer Pferde die Zukunft las.',
       },
       'sort_order': 104,
     },
@@ -1309,16 +1306,16 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'schule',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Ein Fisch kommt aus der Tiefe an die Oberfläche. So taucht '
+        'jungian': 'Ein Fisch kommt aus der Tiefe an die Oberfläche. So taucht '
             'manchmal etwas auf, das lange verborgen war.',
-        'spiritual': 'Für die ersten Christen war der Fisch ein Erkennungszeichen.',
+        'spiritual':
+            'Für die ersten Christen war der Fisch ein Erkennungszeichen.',
         'shamanic':
             'An der Nordwestküste Amerikas begrüßt man den ersten Lachs des '
-            'Jahres mit einem Fest und gibt seine Gräten dem Fluss zurück.',
+                'Jahres mit einem Fest und gibt seine Gräten dem Fluss zurück.',
         'germanic':
             'Auf der Flucht vor den Göttern verwandelte sich Loki in einen '
-            'Lachs.',
+                'Lachs.',
       },
       'sort_order': 105,
     },
@@ -1336,14 +1333,15 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Die Eule sieht im Dunkeln. Sie kann für ein Wissen stehen, das '
-            'du noch nicht ausgesprochen hast.',
-        'spiritual': 'In Griechenland gehörte sie zu Athene, der Göttin der Klugheit.',
+                'du noch nicht ausgesprochen hast.',
+        'spiritual':
+            'In Griechenland gehörte sie zu Athene, der Göttin der Klugheit.',
         'shamanic':
             'Bei den Navajo und manchen anderen Völkern gilt ihr Ruf als '
-            'Warnung vor einem Tod.',
+                'Warnung vor einem Tod.',
         'germanic':
             'Im deutschen Volksglauben rief der Steinkauz am Krankenzimmer '
-            'angeblich: Komm mit.',
+                'angeblich: Komm mit.',
       },
       'sort_order': 106,
     },
@@ -1363,13 +1361,13 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Der Rabe bringt manchmal eine unbequeme Nachricht. Vielleicht '
-            'weißt du sie schon.',
-        'spiritual': 'Er steht für Klugheit und für das, was im Schatten liegt.',
+                'weißt du sie schon.',
+        'spiritual':
+            'Er steht für Klugheit und für das, was im Schatten liegt.',
         'shamanic':
             'Bei den Haida und Tlingit stahl der Rabe das Licht und schenkte '
-            'es den Menschen.',
-        'germanic':
-            'Hugin und Munin fliegen jeden Tag um die Welt und erzählen '
+                'es den Menschen.',
+        'germanic': 'Hugin und Munin fliegen jeden Tag um die Welt und erzählen '
             'Odin, was geschieht. Ihre Namen bedeuten Gedanke und Erinnerung.',
       },
       'sort_order': 107,
@@ -1387,11 +1385,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'hündin',
       ],
       'meanings': <String, dynamic>{
-        'jungian': 'Der Hund steht für einen Instinkt, dem du vertrauen kannst.',
+        'jungian':
+            'Der Hund steht für einen Instinkt, dem du vertrauen kannst.',
         'spiritual': 'Er steht für Treue und Freundschaft.',
         'shamanic':
             'Im alten Mexiko führte ein Hund die Toten über einen Fluss in '
-            'die Unterwelt.',
+                'die Unterwelt.',
         'germanic': 'Vor dem Totenreich bellt der Hund Garm.',
       },
       'sort_order': 108,
@@ -1411,10 +1410,9 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Eine Katze kommt und geht, wie sie will. Vielleicht braucht '
-            'auch ein Teil von dir mehr Eigensinn.',
+                'auch ein Teil von dir mehr Eigensinn.',
         'spiritual': 'Sie steht für Unabhängigkeit und feine Wahrnehmung.',
-        'shamanic':
-            'In Ägypten war die Katze das Tier der Göttin Bastet. '
+        'shamanic': 'In Ägypten war die Katze das Tier der Göttin Bastet. '
             'Verstorbene Katzen wurden einbalsamiert.',
         'germanic': 'Zwei Katzen ziehen den Wagen der Göttin Freya.',
       },
@@ -1435,15 +1433,16 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Die Spinne webt geduldig. Ihr Netz kann ein Werk sein, auf das '
-            'du stolz bist, oder etwas, in dem du festhängst.',
+                'du stolz bist, oder etwas, in dem du festhängst.',
         'freudian':
             'Freud deutete sie später als Bild einer Mutter, vor der man '
-            'Angst hat.',
-        'spiritual': 'Sie steht für Geduld und dafür, dass alles zusammenhängt.',
+                'Angst hat.',
+        'spiritual':
+            'Sie steht für Geduld und dafür, dass alles zusammenhängt.',
         'shamanic':
             'Bei den Navajo lehrte die Spinnenfrau die Menschen das Weben. '
-            'In Westafrika ist Anansi, die Spinne, der Held vieler '
-            'Geschichten.',
+                'In Westafrika ist Anansi, die Spinne, der Held vieler '
+                'Geschichten.',
       },
       'sort_order': 110,
     },
@@ -1461,14 +1460,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Aus der Raupe wird etwas ganz anderes. Der Schmetterling ist '
-            'das bekannteste Bild für Wandlung.',
-        'freudian':
-            'In einem Kindertraum wachsen Geschwistern Flügel. Freud '
+                'das bekannteste Bild für Wandlung.',
+        'freudian': 'In einem Kindertraum wachsen Geschwistern Flügel. Freud '
             'erinnert daran, dass die alten Griechen sich die Seele mit '
             'Schmetterlingsflügeln dachten.',
         'spiritual': 'Er steht für Leichtigkeit und einen neuen Abschnitt.',
-        'shamanic':
-            'Im alten Mexiko glaubte man, dass gefallene Krieger als '
+        'shamanic': 'Im alten Mexiko glaubte man, dass gefallene Krieger als '
             'Schmetterlinge und Kolibris wiederkehren.',
       },
       'sort_order': 111,
@@ -1489,19 +1486,19 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Die Mutter im Traum ist nicht nur deine Mutter. Jung sah in ihr '
-            'auch das Nährende und das Festhaltende.',
+                'auch das Nährende und das Festhaltende.',
         'freudian':
             'Für Freud geht es um die frühe Nähe zu ihr, auch um Ärger, den '
-            'man sich nicht eingesteht.',
+                'man sich nicht eingesteht.',
         'spiritual':
             'Sie steht für Schutz und für die Frage, wie gut du für dich '
-            'selbst sorgst.',
+                'selbst sorgst.',
         'shamanic':
             'Die Irokesen zählen ihre Familie über die Mutter. Die ältesten '
-            'Frauen bestimmen, wer sprechen darf.',
+                'Frauen bestimmen, wer sprechen darf.',
         'germanic':
             'In der Edda weckt der junge Svipdag seine tote Mutter Groa, und '
-            'sie singt ihm neun Schutzlieder.',
+                'sie singt ihm neun Schutzlieder.',
       },
       'sort_order': 200,
     },
@@ -1521,16 +1518,15 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Der Vater steht oft für Regeln und für den eigenen Platz in der '
-            'Welt.',
+                'Welt.',
         'freudian':
             'Freud sah in solchen Träumen den alten Wettstreit zwischen Sohn '
-            'und Vater.',
-        'spiritual':
-            'Er kann für Halt stehen oder für eine Erwartung, die du '
+                'und Vater.',
+        'spiritual': 'Er kann für Halt stehen oder für eine Erwartung, die du '
             'erfüllen möchtest.',
         'germanic':
             'Odin heißt Allvater. Er gibt viel für sein Wissen her und lässt '
-            'seine Kinder oft allein.',
+                'seine Kinder oft allein.',
       },
       'sort_order': 201,
     },
@@ -1549,13 +1545,13 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Jung schrieb über das göttliche Kind. Es zeigt etwas Neues in '
-            'dir, das noch wachsen will.',
+                'dir, das noch wachsen will.',
         'freudian':
             'Freud fand in Träumen viele Wünsche aus der eigenen Kindheit '
-            'wieder.',
+                'wieder.',
         'spiritual':
             'Ein fröhliches Kind erinnert an Leichtigkeit, ein weinendes an '
-            'etwas, das Trost braucht.',
+                'etwas, das Trost braucht.',
       },
       'sort_order': 202,
     },
@@ -1573,14 +1569,14 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Ein Säugling kann für einen Anfang stehen, zum Beispiel für '
-            'eine Idee oder eine neue Aufgabe.',
+                'eine Idee oder eine neue Aufgabe.',
         'freudian':
             'Freud las manche dieser Träume als Wunsch nach einem Kind oder '
-            'als Erinnerung an eine Geburt.',
+                'als Erinnerung an eine Geburt.',
         'spiritual': 'Etwas ist noch zart und braucht deinen Schutz.',
         'germanic':
             'Im Norden wurde ein Kind mit Wasser übergossen und bekam einen '
-            'Namen. Erst dann gehörte es zur Familie.',
+                'Namen. Erst dann gehörte es zur Familie.',
       },
       'sort_order': 203,
     },
@@ -1602,19 +1598,19 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Die Person im Traum ist das Bild, das du von ihr in dir trägst. '
-            'Ein Gespräch mit ihr kann trotzdem guttun.',
+                'Ein Gespräch mit ihr kann trotzdem guttun.',
         'freudian':
             'Freud unterschied, ob man im Traum trauert oder nicht. Trauer '
-            'im Traum deutete er als alten, verborgenen Wunsch.',
+                'im Traum deutete er als alten, verborgenen Wunsch.',
         'spiritual':
             'Viele Menschen erleben solche Träume als Besuch. Niemand kann '
-            'dir sagen, was es war, aber der Trost ist echt.',
+                'dir sagen, was es war, aber der Trost ist echt.',
         'shamanic':
             'In Mexiko stellt man am Tag der Toten Blumen und Essen auf, '
-            'damit die Verstorbenen den Weg finden.',
+                'damit die Verstorbenen den Weg finden.',
         'germanic':
             'In den isländischen Sagas kommen Tote oft im Traum und warnen '
-            'ihre Verwandten.',
+                'ihre Verwandten.',
       },
       'sort_order': 204,
     },
@@ -1633,16 +1629,15 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Der Fremde zeigt oft eine Seite, die du an dir nicht magst oder '
-            'noch nicht kennst.',
-        'freudian':
-            'Freud bemerkte, dass in manchen Träumen fremde Leute dort '
+                'noch nicht kennst.',
+        'freudian': 'Freud bemerkte, dass in manchen Träumen fremde Leute dort '
             'stehen, wo eine vertraute Person gemeint ist.',
         'spiritual':
             'Im Hebräerbrief steht, dass mancher ohne es zu wissen einen '
-            'Engel beherbergt hat.',
+                'Engel beherbergt hat.',
         'germanic':
             'Odin zieht als einäugiger Wanderer durch das Land und klopft an '
-            'fremde Türen.',
+                'fremde Türen.',
       },
       'sort_order': 205,
     },
@@ -1661,14 +1656,14 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'lover',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Für Jung trägt jeder Mensch ein inneres Bild vom anderen '
+        'jungian': 'Für Jung trägt jeder Mensch ein inneres Bild vom anderen '
             'Geschlecht in sich. Im Traum bekommt es ein Gesicht.',
-        'freudian': 'Freud fragte, an wen aus früheren Jahren die Person erinnert.',
+        'freudian':
+            'Freud fragte, an wen aus früheren Jahren die Person erinnert.',
         'spiritual': 'Solche Träume sprechen von Nähe, die da ist oder fehlt.',
         'germanic':
             'Freya suchte ihren verschwundenen Mann in vielen Ländern und '
-            'weinte goldene Tränen.',
+                'weinte goldene Tränen.',
       },
       'sort_order': 206,
     },
@@ -1688,10 +1683,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Vielleicht geht es weniger um die Person als um das, was du mit '
-            'ihr gelebt hast.',
+                'ihr gelebt hast.',
         'spiritual':
             'Das heißt nicht, dass ihr wieder zusammenkommen sollt. Oft '
-            'verabschiedet sich der Traum nur noch einmal.',
+                'verabschiedet sich der Traum nur noch einmal.',
       },
       'sort_order': 207,
     },
@@ -1712,11 +1707,11 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'jungian': 'Was du an ihm schätzt, hast du oft auch in dir.',
         'freudian':
             'In Freuds eigenen Träumen treten seine Freunde oft für jemand '
-            'anderen auf.',
+                'anderen auf.',
         'spiritual': 'Vielleicht wartet jemand darauf, dass du dich meldest.',
         'germanic':
             'Das alte Lied der Edda sagt: Geh oft zum Freund, denn auf dem '
-            'Weg, den keiner geht, wächst Gestrüpp.',
+                'Weg, den keiner geht, wächst Gestrüpp.',
       },
       'sort_order': 208,
     },
@@ -1737,7 +1732,7 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Jung nannte diese Gestalt den alten Weisen. Sie sagt oft etwas, '
-            'das du tief in dir schon weißt.',
+                'das du tief in dir schon weißt.',
         'freudian': 'Hinter einem Lehrer sah Freud häufig den eigenen Vater.',
         'spiritual': 'Frag dich, welchen Rat du gern bekommen würdest.',
         'germanic': 'Odin holte sich Rat bei Mimir und gab dafür ein Auge.',
@@ -1757,16 +1752,16 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'mein-doppel',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Du begegnest dir selbst. Vielleicht tut die andere Person '
+        'jungian': 'Du begegnest dir selbst. Vielleicht tut die andere Person '
             'etwas, das du dir nicht erlaubst.',
-        'freudian': 'Für Freud kehrt darin zurück, was man von sich abgespalten hat.',
+        'freudian':
+            'Für Freud kehrt darin zurück, was man von sich abgespalten hat.',
         'spiritual':
             'Es kann um eine Entscheidung gehen, bei der du beide Wege in '
-            'dir hast.',
+                'dir hast.',
         'germanic':
             'Im Norden hatte jeder Mensch eine Folgegeistin, die Fylgja. Man '
-            'sah sie im Traum, oft als Tier.',
+                'sah sie im Traum, oft als Tier.',
       },
       'sort_order': 210,
     },
@@ -1783,16 +1778,15 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'silhouette',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Jung nannte die ungeliebte Seite eines Menschen seinen '
+        'jungian': 'Jung nannte die ungeliebte Seite eines Menschen seinen '
             'Schatten. Er rät, sie kennenzulernen, statt vor ihr wegzulaufen.',
         'freudian': 'Freud sah darin eigene Wünsche, die man nicht haben will.',
         'spiritual':
             'Viele Menschen sehen dunkle Gestalten kurz vor dem Einschlafen '
-            'oder beim Aufwachen. Das ist häufig und ungefährlich.',
+                'oder beim Aufwachen. Das ist häufig und ungefährlich.',
         'germanic':
             'Im deutschen Volksglauben setzt sich nachts der Alb auf die '
-            'Brust. Davon kommt das Wort Albtraum.',
+                'Brust. Davon kommt das Wort Albtraum.',
       },
       'sort_order': 211,
     },
@@ -1812,17 +1806,17 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'jungian': 'Wer fliegt, löst sich für einen Moment von allem Schweren.',
         'freudian':
             'Freud erinnerte an das Kind, das von Erwachsenen durch das '
-            'Zimmer getragen wird. Jeder Mensch meint damit aber etwas '
-            'anderes.',
+                'Zimmer getragen wird. Jeder Mensch meint damit aber etwas '
+                'anderes.',
         'spiritual':
             'Viele nutzen Flugträume, um zu merken, dass sie träumen. Das '
-            'nennt man luzides Träumen.',
+                'nennt man luzides Träumen.',
         'shamanic':
             'Schamanen der Tungusen und anderer Völker Sibiriens berichten '
-            'von Reisen durch die Luft in eine obere Welt.',
+                'von Reisen durch die Luft in eine obere Welt.',
         'germanic':
             'Freya besitzt ein Kleid aus Falkenfedern. Wer es trägt, kann '
-            'fliegen.',
+                'fliegen.',
       },
       'sort_order': 300,
     },
@@ -1841,13 +1835,13 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Im Fallen verlierst du den Halt. Vielleicht war etwas zu hoch '
-            'angesetzt.',
+                'angesetzt.',
         'freudian':
             'Freud hielt diese Träume für Angstträume und dachte bei Frauen '
-            'an die Versuchung.',
+                'an die Versuchung.',
         'spiritual':
             'Kurz nach dem Einschlafen zucken oft die Muskeln. Auch daraus '
-            'entsteht ein Fallen im Traum.',
+                'entsteht ein Fallen im Traum.',
       },
       'sort_order': 301,
     },
@@ -1867,14 +1861,14 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Was dich jagt, gehört oft zu dir. Jung rät, stehen zu bleiben '
-            'und zu fragen, was es will.',
+                'und zu fragen, was es will.',
         'freudian':
             'Auch Freud sah im Verfolger einen eigenen Trieb, vor dem man '
-            'Angst hat.',
+                'Angst hat.',
         'spiritual': 'Vielleicht schiebst du gerade etwas vor dir her.',
         'germanic':
             'Die Wilde Jagd zieht in den Raunächten über das Land. Wer ihr '
-            'begegnet, soll sich flach auf den Boden legen.',
+                'begegnet, soll sich flach auf den Boden legen.',
       },
       'sort_order': 302,
     },
@@ -1893,14 +1887,13 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Ohne Kleidung fehlt der Schutz vor den Blicken der anderen. Es '
-            'geht darum, wie viel du von dir zeigst.',
-        'freudian':
-            'Freud fiel auf, dass die anderen im Traum meist gar nicht '
+                'geht darum, wie viel du von dir zeigst.',
+        'freudian': 'Freud fiel auf, dass die anderen im Traum meist gar nicht '
             'hinschauen. Er sah darin eine Erinnerung an die Kindheit ohne '
             'Scham.',
         'spiritual':
             'Der Traum kann auch heißen, dass du dich nicht mehr verstellen '
-            'magst.',
+                'magst.',
       },
       'sort_order': 303,
     },
@@ -1920,16 +1913,16 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Als Kind verliert man Zähne, wenn man größer wird. Der Traum '
-            'kann einen solchen Übergang zeigen.',
+                'kann einen solchen Übergang zeigen.',
         'freudian':
             'Freud brachte ihn mit Sexualität und mit Angst vor Verlust in '
-            'Verbindung.',
+                'Verbindung.',
         'spiritual':
             'Manche Menschen pressen nachts die Zähne zusammen. Dann träumt '
-            'der Körper mit.',
+                'der Körper mit.',
         'germanic':
             'Im Volksglauben vieler Länder kündigte ein ausfallender Zahn '
-            'einen Todesfall an. Das hat sich nie bestätigt.',
+                'einen Todesfall an. Das hat sich nie bestätigt.',
       },
       'sort_order': 304,
     },
@@ -1947,7 +1940,8 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       ],
       'meanings': <String, dynamic>{
         'jungian': 'Die Frage ist, wer gerade am Steuer deines Lebens sitzt.',
-        'spiritual': 'Vielleicht läuft etwas zu schnell. Dann hilft eine Pause.',
+        'spiritual':
+            'Vielleicht läuft etwas zu schnell. Dann hilft eine Pause.',
       },
       'sort_order': 305,
     },
@@ -1965,14 +1959,15 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'abschlussprüfung',
       ],
       'meanings': <String, dynamic>{
-        'jungian': 'Der Traum fragt, ob du dich einer Aufgabe gewachsen fühlst.',
+        'jungian':
+            'Der Traum fragt, ob du dich einer Aufgabe gewachsen fühlst.',
         'freudian':
             'Freud bemerkte, dass man fast immer von Prüfungen träumt, die '
-            'man längst bestanden hat. Er las darin einen Trost.',
+                'man längst bestanden hat. Er las darin einen Trost.',
         'spiritual': 'Solche Träume kommen oft vor einem wichtigen Tag.',
         'germanic':
             'Odin prüft sich im Rätselstreit mit dem Riesen Wafthrudnir. Wer '
-            'verliert, verliert seinen Kopf.',
+                'verliert, verliert seinen Kopf.',
       },
       'sort_order': 306,
     },
@@ -1992,10 +1987,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Dein eigenes Tempo passt vielleicht nicht zu dem, was andere '
-            'erwarten.',
+                'erwarten.',
         'freudian':
             'Freud nannte Träume vom verpassten Zug Trostträume. Abreisen '
-            'steht für ihn für den Tod, und du bist eben nicht abgereist.',
+                'steht für ihn für den Tod, und du bist eben nicht abgereist.',
         'spiritual': 'Frag dich, ob die Eile von dir kommt oder von anderen.',
       },
       'sort_order': 307,
@@ -2015,11 +2010,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Etwas wächst in dir heran. Das kann ein Plan sein oder eine '
-            'neue Seite.',
-        'freudian': 'Freud dachte an einen Kinderwunsch oder an die Angst davor.',
+                'neue Seite.',
+        'freudian':
+            'Freud dachte an einen Kinderwunsch oder an die Angst davor.',
         'spiritual':
             'Auch Männer und ältere Menschen träumen davon. Fast immer geht '
-            'es um etwas Neues.',
+                'es um etwas Neues.',
       },
       'sort_order': 308,
     },
@@ -2038,12 +2034,11 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Der alte Weg passt nicht mehr, und der neue ist noch nicht zu '
-            'sehen.',
+                'sehen.',
         'spiritual':
             'Bleib im Traum ruhig stehen und schau dich um. Das hilft auch '
-            'am Tag.',
-        'germanic':
-            'Im Märchen beginnt vieles damit, dass sich jemand im Wald '
+                'am Tag.',
+        'germanic': 'Im Märchen beginnt vieles damit, dass sich jemand im Wald '
             'verirrt.',
       },
       'sort_order': 309,
@@ -2061,18 +2056,17 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'eigenes-haus',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Jung träumte selbst von einem Haus mit immer älteren '
+        'jungian': 'Jung träumte selbst von einem Haus mit immer älteren '
             'Stockwerken. Er sah darin ein Bild der Seele.',
         'freudian':
             'Für Freud steht das Haus für den Körper und das Zimmer oft für '
-            'eine Frau.',
+                'eine Frau.',
         'spiritual':
             'Wie es im Haus aussieht, sagt oft etwas darüber, wie es dir '
-            'geht.',
+                'geht.',
         'germanic':
             'In vielen Häusern wohnte nach altem Glauben ein Kobold oder '
-            'Hausgeist. Man stellte ihm ein Schälchen Milch hin.',
+                'Hausgeist. Man stellte ihm ein Schälchen Milch hin.',
       },
       'sort_order': 310,
     },
@@ -2090,12 +2084,14 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'schwelle',
       ],
       'meanings': <String, dynamic>{
-        'jungian': 'Eine offene Tür lädt ein, eine verschlossene bittet um Geduld.',
+        'jungian':
+            'Eine offene Tür lädt ein, eine verschlossene bittet um Geduld.',
         'freudian': 'Freud hielt verschlossene Türen für ein sexuelles Bild.',
-        'spiritual': 'Eine Tür steht für einen Übergang. Du entscheidest, ob du gehst.',
+        'spiritual':
+            'Eine Tür steht für einen Übergang. Du entscheidest, ob du gehst.',
         'germanic':
             'Das alte Lied der Edda rät, vor jedem Eintritt die Türen genau '
-            'anzuschauen, weil man nie weiß, wer drinnen sitzt.',
+                'anzuschauen, weil man nie weiß, wer drinnen sitzt.',
       },
       'sort_order': 311,
     },
@@ -2113,19 +2109,20 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'abstieg-treppe',
       ],
       'meanings': <String, dynamic>{
-        'jungian': 'Hinauf geht es zu neuen Einsichten, hinab zu alten Erinnerungen.',
+        'jungian':
+            'Hinauf geht es zu neuen Einsichten, hinab zu alten Erinnerungen.',
         'freudian':
             'Freud las das Treppensteigen fast immer als sexuelles Bild, '
-            'wegen des Rhythmus.',
+                'wegen des Rhythmus.',
         'spiritual':
             'Jakob sah im Traum eine Leiter bis in den Himmel, auf der Engel '
-            'auf und ab gingen.',
+                'auf und ab gingen.',
         'shamanic':
             'Schamanen der Altaier steigen im Ritual auf eine Birke mit '
-            'eingeschnittenen Stufen.',
+                'eingeschnittenen Stufen.',
         'germanic':
             'Am Stamm des Weltenbaums läuft das Eichhörnchen Ratatöskr auf '
-            'und ab.',
+                'und ab.',
       },
       'sort_order': 312,
     },
@@ -2145,15 +2142,14 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Der Tod im Traum meint selten einen wirklichen Tod. Meist endet '
-            'etwas, damit etwas anderes beginnen kann.',
-        'freudian':
-            'Freud fiel auf, dass Kinder unter Totsein nur Fortsein '
+                'etwas, damit etwas anderes beginnen kann.',
+        'freudian': 'Freud fiel auf, dass Kinder unter Totsein nur Fortsein '
             'verstehen. Daraus erklärte er manche Träume vom Tod naher '
             'Menschen.',
         'spiritual': 'Solche Träume erschrecken, aber sie sagen nichts voraus.',
         'germanic':
             'Im Norden zogen die Toten zu Hel, zu Ran ins Meer, zu Freya '
-            'oder nach Walhall.',
+                'oder nach Walhall.',
       },
       'sort_order': 400,
     },
@@ -2169,15 +2165,13 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'blutig',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Blut ist Lebenskraft. Wer im Traum blutet, gibt vielleicht '
+        'jungian': 'Blut ist Lebenskraft. Wer im Traum blutet, gibt vielleicht '
             'mehr, als ihm guttut.',
-        'spiritual':
-            'Es kann auch für Familie stehen, denn wir sprechen von '
+        'spiritual': 'Es kann auch für Familie stehen, denn wir sprechen von '
             'Blutsverwandten.',
         'germanic':
             'Siegfried badet im Blut des Drachen und wird unverwundbar, bis '
-            'auf eine Stelle an der Schulter.',
+                'auf eine Stelle an der Schulter.',
       },
       'sort_order': 401,
     },
@@ -2196,15 +2190,13 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'schulden',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Geld steht für Wert. Vielleicht geht es darum, was du dir '
+        'jungian': 'Geld steht für Wert. Vielleicht geht es darum, was du dir '
             'selbst wert bist.',
         'freudian': 'Freud verband Geld später mit Festhalten und Hergeben.',
         'spiritual':
             'Wer Geld findet, entdeckt vielleicht etwas Wertvolles an sich. '
-            'Wer es verliert, hat oft Sorge um Sicherheit.',
-        'germanic':
-            'Die erste Rune heißt Fehu. Das bedeutet Vieh und zugleich '
+                'Wer es verliert, hat oft Sorge um Sicherheit.',
+        'germanic': 'Die erste Rune heißt Fehu. Das bedeutet Vieh und zugleich '
             'Besitz.',
       },
       'sort_order': 402,
@@ -2224,17 +2216,18 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Der Mond leuchtet in der Nacht und verändert sich ständig. Er '
-            'steht für Gefühle, die kommen und gehen.',
+                'steht für Gefühle, die kommen und gehen.',
         'freudian':
             'In einem von Freud erzählten Traum spiegelt sich der Mond im '
-            'Wasser. Er deutete ihn mit einem französischen Wortspiel.',
-        'spiritual': 'Viele verbinden ihn mit Intuition und mit dem Weiblichen.',
+                'Wasser. Er deutete ihn mit einem französischen Wortspiel.',
+        'spiritual':
+            'Viele verbinden ihn mit Intuition und mit dem Weiblichen.',
         'shamanic':
             'Im Inuit-Mythos jagt der Mond seine Schwester, die Sonne, über '
-            'den Himmel.',
+                'den Himmel.',
         'germanic':
             'Im Deutschen und Nordischen ist der Mond ein Mann. Er heißt '
-            'Mani und flieht vor einem Wolf.',
+                'Mani und flieht vor einem Wolf.',
       },
       'sort_order': 403,
     },
@@ -2253,14 +2246,14 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Die Sonne steht für Bewusstsein. Im Licht siehst du, was vorher '
-            'dunkel war.',
+                'dunkel war.',
         'spiritual': 'Sie steht für Wärme und Zuversicht.',
         'shamanic':
             'Bei vielen Völkern der Prärie ist der Sonnentanz das wichtigste '
-            'Fest des Jahres.',
+                'Fest des Jahres.',
         'germanic':
             'Die Sonne heißt Sol und ist eine Frau. Zwei Pferde ziehen ihren '
-            'Wagen.',
+                'Wagen.',
       },
       'sort_order': 404,
     },
@@ -2278,16 +2271,15 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Eine Brücke verbindet zwei Seiten. Vielleicht bringst du gerade '
-            'etwas zusammen.',
-        'freudian':
-            'Freud zählte Landschaften mit Brücken zu den Bildern des '
+                'etwas zusammen.',
+        'freudian': 'Freud zählte Landschaften mit Brücken zu den Bildern des '
             'Körpers.',
         'spiritual':
             'Sie steht für einen Übergang, bei dem du noch beide Ufer sehen '
-            'kannst.',
+                'kannst.',
         'germanic':
             'Der Regenbogen Bifröst ist die Brücke zwischen der Welt der '
-            'Menschen und der Götter.',
+                'Menschen und der Götter.',
       },
       'sort_order': 405,
     },
@@ -2306,13 +2298,13 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'straßenbahn',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Ein Zug fährt auf festen Schienen, mit vielen anderen. Du '
+        'jungian': 'Ein Zug fährt auf festen Schienen, mit vielen anderen. Du '
             'bestimmst das Ziel, aber nicht den Weg.',
         'freudian':
             'Für Freud ist das Abreisen eines der sichersten Bilder für den '
-            'Tod. Den Zug zu verpassen ist dann ein Trost.',
-        'spiritual': 'Frag dich, ob du in deinem Zug sitzt oder in dem der anderen.',
+                'Tod. Den Zug zu verpassen ist dann ein Trost.',
+        'spiritual':
+            'Frag dich, ob du in deinem Zug sitzt oder in dem der anderen.',
       },
       'sort_order': 406,
     },
@@ -2331,13 +2323,13 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Du kommst schnell voran und hast doch keinen Boden unter den '
-            'Füßen.',
+                'Füßen.',
         'freudian':
             'Zu Freuds Zeit war es das Luftschiff. Er nannte es ein ganz '
-            'neues Traumsymbol für das Männliche.',
+                'neues Traumsymbol für das Männliche.',
         'spiritual':
             'Ein Start zeigt oft Vorfreude, ein Absturz die Sorge, dass ein '
-            'großer Plan scheitert.',
+                'großer Plan scheitert.',
       },
       'sort_order': 407,
     },
@@ -2354,17 +2346,15 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'verschlossen',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Ein Schlüssel heißt, dass es eine Lösung gibt. Vielleicht '
+        'jungian': 'Ein Schlüssel heißt, dass es eine Lösung gibt. Vielleicht '
             'hältst du sie schon in der Hand.',
         'freudian':
             'Schlüssel und Schloss waren für Freud ein Bild für Mann und '
-            'Frau.',
+                'Frau.',
         'spiritual':
             'Wer einen Schlüssel verliert, sucht oft den Zugang zu sich '
-            'selbst.',
-        'germanic':
-            'Im Norden trug die Hausherrin die Schlüssel am Gürtel. In '
+                'selbst.',
+        'germanic': 'Im Norden trug die Hausherrin die Schlüssel am Gürtel. In '
             'Frauengräbern der Wikingerzeit fand man sie oft.',
       },
       'sort_order': 408,
@@ -2385,18 +2375,17 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'ehering',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Zwei Seiten kommen zusammen. Jung sah darin auch eine '
+        'jungian': 'Zwei Seiten kommen zusammen. Jung sah darin auch eine '
             'Verbindung in dir selbst.',
         'freudian':
             'Freud erzählt solche Träume als Wunsch, manchmal auch als Angst '
-            'vor der Bindung.',
+                'vor der Bindung.',
         'spiritual':
             'Es kann um ein Versprechen gehen, auch um eines, das du dir '
-            'selbst gibst.',
+                'selbst gibst.',
         'germanic':
             'Um seinen Hammer zurückzuholen, zog Thor ein Brautkleid an und '
-            'ließ sich als Freya verheiraten.',
+                'ließ sich als Freya verheiraten.',
       },
       'sort_order': 409,
     },
@@ -2413,16 +2402,14 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'bärin',
       ],
       'meanings': <String, dynamic>{
-        'jungian':
-            'Der Bär ist stark und zieht sich doch monatelang zurück. '
+        'jungian': 'Der Bär ist stark und zieht sich doch monatelang zurück. '
             'Vielleicht brauchst du beides.',
         'spiritual': 'Er steht für Kraft, Ruhe und Schutz.',
         'shamanic':
             'Die Ainu in Japan und die Chanten in Sibirien feierten für ihn '
-            'große Feste. Sie sahen in ihm einen Gast aus der Welt der '
-            'Götter.',
-        'germanic':
-            'Berserker heißt wahrscheinlich Bärenhemd. So nannte man '
+                'große Feste. Sie sahen in ihm einen Gast aus der Welt der '
+                'Götter.',
+        'germanic': 'Berserker heißt wahrscheinlich Bärenhemd. So nannte man '
             'Krieger, die wie im Rausch kämpften.',
       },
       'sort_order': 410,
@@ -2442,11 +2429,11 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Eine kleine Sorge kann überall hinkommen. Schau hin, bevor es '
-            'viele werden.',
+                'viele werden.',
         'spiritual': 'Mäuse stehen für das Kleine, das man leicht übersieht.',
         'germanic':
             'In deutschen Sagen schlüpft die Seele eines Schlafenden als '
-            'Maus aus dem Mund.',
+                'Maus aus dem Mund.',
       },
       'sort_order': 411,
     },
@@ -2465,10 +2452,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Auch die Seele muss etwas loswerden. Fehlt die Tür, fehlt dir '
-            'vielleicht ein geschützter Raum.',
+                'vielleicht ein geschützter Raum.',
         'freudian':
             'Freud hielt diese Träume meist für einen Weckreiz. Der Körper '
-            'meldet sich, und der Traum will weiterschlafen.',
+                'meldet sich, und der Traum will weiterschlafen.',
         'spiritual': 'Oft musst du nur wirklich auf die Toilette.',
       },
       'sort_order': 412,
@@ -2489,10 +2476,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Du lernst noch etwas. Vielleicht meldet sich auch eine alte '
-            'Regel, an die du dich noch hältst.',
+                'Regel, an die du dich noch hältst.',
         'freudian':
             'Freud verband Schulträume mit der Angst vor Strafe, die man als '
-            'Kind hatte.',
+                'Kind hatte.',
         'spiritual': 'Oft kommt der Traum, wenn man bewertet wird.',
       },
       'sort_order': 413,
@@ -2513,10 +2500,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Jemand will dich erreichen, oder du ihn. Es kann auch ein Teil '
-            'von dir selbst sein.',
+                'von dir selbst sein.',
         'spiritual':
             'Geht das Telefon nicht, fehlt vielleicht gerade das richtige '
-            'Wort.',
+                'Wort.',
       },
       'sort_order': 414,
     },
@@ -2532,15 +2519,13 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Im Spiegel siehst du dich, wie du dir selbst vorkommst. Das '
-            'Bild im Traum ist oft strenger als die Wirklichkeit.',
+                'Bild im Traum ist oft strenger als die Wirklichkeit.',
         'spiritual':
             'Viele nutzen Spiegel als Zeichen, dass sie träumen, denn im '
-            'Traum stimmt das Spiegelbild oft nicht.',
-        'shamanic':
-            'Bei den Mongolen und Mandschu trugen Schamanen runde '
+                'Traum stimmt das Spiegelbild oft nicht.',
+        'shamanic': 'Bei den Mongolen und Mandschu trugen Schamanen runde '
             'Metallspiegel auf dem Gewand, um böse Kräfte abzuwehren.',
-        'germanic':
-            'Nach einem Todesfall verhängte man in vielen Häusern die '
+        'germanic': 'Nach einem Todesfall verhängte man in vielen Häusern die '
             'Spiegel.',
       },
       'sort_order': 415,
@@ -2560,14 +2545,15 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'soldat',
       ],
       'meanings': <String, dynamic>{
-        'jungian': 'Zwei Seiten in dir kämpfen. Oft hilft es schon, beide anzuhören.',
+        'jungian':
+            'Zwei Seiten in dir kämpfen. Oft hilft es schon, beide anzuhören.',
         'spiritual':
             'Auch Nachrichten und Filme wandern in Träume. Wer selbst Krieg '
-            'erlebt hat, träumt oft noch lange davon. Dann kann eine '
-            'Beratung guttun.',
+                'erlebt hat, träumt oft noch lange davon. Dann kann eine '
+                'Beratung guttun.',
         'germanic':
             'Auf dem Feld von Vigrid kämpfen am Ende der Zeit Götter und '
-            'Riesen. Danach steigt eine neue, grüne Erde auf.',
+                'Riesen. Danach steigt eine neue, grüne Erde auf.',
       },
       'sort_order': 416,
     },
@@ -2586,15 +2572,15 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Haare zeigen, wie du gesehen werden willst. Ein neuer Schnitt '
-            'steht oft für einen neuen Abschnitt.',
+                'steht oft für einen neuen Abschnitt.',
         'freudian': 'Das Abschneiden der Haare las Freud als Bild für Verlust.',
         'spiritual': 'In der Bibel verliert Simson mit den Haaren seine Kraft.',
         'shamanic':
             'Bei vielen Völkern Nordamerikas ist langes Haar ein Zeichen der '
-            'Verbundenheit. Man schneidet es in der Trauer ab.',
+                'Verbundenheit. Man schneidet es in der Trauer ab.',
         'germanic':
             'Loki schor der Göttin Sif das Haar. Zur Strafe musste er ihr '
-            'neues aus Gold besorgen.',
+                'neues aus Gold besorgen.',
       },
       'sort_order': 417,
     },
@@ -2615,11 +2601,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Ein heiliger Raum kann für das stehen, was dir wirklich wichtig '
-            'ist.',
+                'ist.',
         'freudian':
             'In einem Traum, den Freud abdruckt, steht die Kirche für den '
-            'Körper einer Frau.',
-        'spiritual': 'Der Traum fragt, woran du glaubst und wo du Stille findest.',
+                'Körper einer Frau.',
+        'spiritual':
+            'Der Traum fragt, woran du glaubst und wo du Stille findest.',
       },
       'sort_order': 418,
     },
@@ -2638,11 +2625,11 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Hier liegt etwas, das vorbei ist. Vielleicht möchtest du es '
-            'noch einmal besuchen.',
+                'noch einmal besuchen.',
         'spiritual': 'Der Traum kann Trauer zeigen, aber auch Frieden.',
         'germanic':
             'Auf den Gräbern der Vorfahren saßen Menschen im Norden manchmal '
-            'die ganze Nacht und hofften auf Rat.',
+                'die ganze Nacht und hofften auf Rat.',
       },
       'sort_order': 419,
     },
@@ -2659,10 +2646,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Auf einer Insel bist du für dich. Das kann Erholung sein oder '
-            'Einsamkeit.',
+                'Einsamkeit.',
         'spiritual':
             'Viele Kulturen erzählen von glücklichen Inseln im Westen, auf '
-            'denen niemand alt wird.',
+                'denen niemand alt wird.',
       },
       'sort_order': 420,
     },
@@ -2680,10 +2667,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Im Keller liegt, was man weggeräumt hat. In Jungs berühmtem '
-            'Haustraum lagen ganz unten uralte Schädel.',
+                'Haustraum lagen ganz unten uralte Schädel.',
         'spiritual':
             'Nimm im Traum ein Licht mit. Oft ist dort weniger Schlimmes, '
-            'als man denkt.',
+                'als man denkt.',
       },
       'sort_order': 421,
     },
@@ -2703,14 +2690,14 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Ein Schiff trägt dich über etwas Tiefes. Es zeigt, wie sicher '
-            'du dich dabei fühlst.',
+                'du dich dabei fühlst.',
         'freudian':
             'Freud erwähnt Schiffe in Wunschträumen von Polarforschern, die '
-            'auf Nachricht warteten.',
+                'auf Nachricht warteten.',
         'spiritual': 'Es steht für eine Reise, die Zeit braucht.',
         'germanic':
             'In Oseberg in Norwegen fand man zwei Frauen, die man mit ihrem '
-            'Schiff begraben hatte.',
+                'Schiff begraben hatte.',
       },
       'sort_order': 422,
     },
@@ -2727,11 +2714,13 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'gemüsegarten',
       ],
       'meanings': <String, dynamic>{
-        'jungian': 'Ein Garten zeigt, was du pflegst. Auch das Unkraut gehört dazu.',
+        'jungian':
+            'Ein Garten zeigt, was du pflegst. Auch das Unkraut gehört dazu.',
         'spiritual':
             'Das Wort Paradies bedeutete im alten Persischen einen umzäunten '
-            'Garten.',
-        'germanic': 'Die Göttin Idun hütet die Äpfel, die die Götter jung halten.',
+                'Garten.',
+        'germanic':
+            'Die Göttin Idun hütet die Äpfel, die die Götter jung halten.',
       },
       'sort_order': 423,
     },
@@ -2752,7 +2741,7 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'jungian': 'Die Uhr fragt, wie du mit deiner Zeit umgehst.',
         'spiritual':
             'In Träumen springt die Zeit oft hin und her. Schau zweimal hin, '
-            'dann merkst du vielleicht, dass du träumst.',
+                'dann merkst du vielleicht, dass du träumst.',
       },
       'sort_order': 424,
     },
@@ -2768,14 +2757,15 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'briefumschlag',
       ],
       'meanings': <String, dynamic>{
-        'jungian': 'Eine Nachricht ist unterwegs, vielleicht von dir an dich selbst.',
+        'jungian':
+            'Eine Nachricht ist unterwegs, vielleicht von dir an dich selbst.',
         'freudian':
             'Freud nennt den Brief als Beispiel dafür, wie alte Traumbücher '
-            'jedes Bild mit einer festen Bedeutung versehen. Er hielt das '
-            'für falsch.',
+                'jedes Bild mit einer festen Bedeutung versehen. Er hielt das '
+                'für falsch.',
         'spiritual':
             'Ein ungeöffneter Brief zeigt oft etwas, das du lieber nicht '
-            'wissen möchtest.',
+                'wissen möchtest.',
       },
       'sort_order': 425,
     },
@@ -2794,16 +2784,16 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Jung nannte das Gesicht, das wir anderen zeigen, Persona. Das '
-            'Wort kommt von der Maske im Theater.',
+                'Wort kommt von der Maske im Theater.',
         'spiritual':
             'Es kann angenehm sein, eine Rolle zu spielen. Anstrengend wird '
-            'es, wenn man sie nie ablegt.',
+                'es, wenn man sie nie ablegt.',
         'shamanic':
             'Bei den Yupik in Alaska stellten Holzmasken die Geister der '
-            'Tiere dar, die man im Tanz einlud.',
+                'Tiere dar, die man im Tanz einlud.',
         'germanic':
             'Im Alpenraum laufen im Winter die Perchten mit geschnitzten '
-            'Masken.',
+                'Masken.',
       },
       'sort_order': 426,
     },
@@ -2823,16 +2813,16 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Im Wald sieht man nicht weit. Er steht für das, was in dir noch '
-            'unerforscht ist.',
-        'freudian': 'In einem Traum bei Freud steht ein dichter Wald für den Körper.',
+                'unerforscht ist.',
+        'freudian':
+            'In einem Traum bei Freud steht ein dichter Wald für den Körper.',
         'spiritual':
             'Für viele ist er ein Ort der Erholung. Achte darauf, wie er '
-            'sich angefühlt hat.',
+                'sich angefühlt hat.',
         'shamanic':
             'Die Mbuti im Kongo nennen den Wald Vater und Mutter, weil er '
-            'ihnen alles gibt.',
-        'germanic':
-            'Tacitus schreibt, dass die Germanen keine Tempel bauten, '
+                'ihnen alles gibt.',
+        'germanic': 'Tacitus schreibt, dass die Germanen keine Tempel bauten, '
             'sondern Haine für heilig hielten.',
       },
       'sort_order': 427,
@@ -2853,14 +2843,15 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Schnee macht alles still. Vielleicht ruht etwas, vielleicht ist '
-            'ein Gefühl eingefroren.',
+                'ein Gefühl eingefroren.',
         'freudian':
             'Freud berichtet von einem Forscher, der von zwei Eidechsen im '
-            'Schnee träumte und sich später an die Vorlage erinnerte.',
+                'Schnee träumte und sich später an die Vorlage erinnerte.',
         'spiritual':
             'Er steht für einen neuen Anfang, weil noch keine Spur zu sehen '
-            'ist.',
-        'germanic': 'Die Riesin Skadi jagt auf Skiern durch die verschneiten Berge.',
+                'ist.',
+        'germanic':
+            'Die Riesin Skadi jagt auf Skiern durch die verschneiten Berge.',
       },
       'sort_order': 428,
     },
@@ -2878,10 +2869,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'meanings': <String, dynamic>{
         'jungian':
             'Es geht schnell hinauf oder hinab, ohne dass du etwas tust. '
-            'Bleibt er stecken, geht es vielleicht gerade nicht weiter.',
+                'Bleibt er stecken, geht es vielleicht gerade nicht weiter.',
         'spiritual':
             'Enge und Höhe machen vielen Menschen Angst. Dann träumt die '
-            'Angst mit.',
+                'Angst mit.',
       },
       'sort_order': 429,
     },

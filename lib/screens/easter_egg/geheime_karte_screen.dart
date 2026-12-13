@@ -82,7 +82,9 @@ class _GeheimeKarteScreenState extends State<GeheimeKarteScreen> {
         ),
         const SizedBox(height: 6),
         Text(
-          war == 1 ? 'An einem Ort warst du schon' : 'An $war Orten warst du schon',
+          war == 1
+              ? 'An einem Ort warst du schon'
+              : 'An $war Orten warst du schon',
           style: erklaertSub,
         ),
         const SizedBox(height: 12),

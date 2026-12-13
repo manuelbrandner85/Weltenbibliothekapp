@@ -1631,9 +1631,7 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
                 children: [
                   Row(children: [
                     Icon(
-                        solar
-                            ? Icons.wb_sunny_rounded
-                            : Icons.nightlight_round,
+                        solar ? Icons.wb_sunny_rounded : Icons.nightlight_round,
                         color: color,
                         size: 18),
                     const SizedBox(width: 8),
@@ -1670,8 +1668,7 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
                           builder: (_) => _KarteScreen(
                               e, '$kind am ${_date(e.maximumUtc)}')),
                     ),
-                    icon: const Icon(Icons.map,
-                        color: _kCyan, size: 18),
+                    icon: const Icon(Icons.map, color: _kCyan, size: 18),
                     label: const Text('Karte ansehen',
                         style: TextStyle(color: _kCyan, fontSize: 14)),
                   ),

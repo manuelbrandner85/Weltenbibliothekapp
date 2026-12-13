@@ -191,8 +191,8 @@ class _KartenTabState extends State<KartenTab>
           right: 0,
           child: SlideTransition(
             position: Tween(begin: const Offset(0, 1), end: Offset.zero)
-                .animate(
-                    CurvedAnimation(parent: _blatt, curve: Curves.easeOutCubic)),
+                .animate(CurvedAnimation(
+                    parent: _blatt, curve: Curves.easeOutCubic)),
             child: _detail(o),
           ),
         ),
@@ -273,8 +273,7 @@ class _KartenTabState extends State<KartenTab>
                 tooltip: 'Nach Land filtern',
                 initialValue: _land ?? '',
                 color: widget.flaeche,
-                onSelected: (l) =>
-                    setState(() => _land = l.isEmpty ? null : l),
+                onSelected: (l) => setState(() => _land = l.isEmpty ? null : l),
                 itemBuilder: (_) => [
                   const PopupMenuItem(value: '', child: Text('Alle Länder')),
                   for (final l in _laender)
@@ -308,8 +307,8 @@ class _KartenTabState extends State<KartenTab>
                       const Padding(
                         padding: EdgeInsets.symmetric(vertical: 12),
                         child: Text('Dazu steht kein Ort auf der Karte.',
-                            style: TextStyle(
-                                color: Colors.white70, fontSize: 14)),
+                            style:
+                                TextStyle(color: Colors.white70, fontSize: 14)),
                       ),
                     for (final o in orte)
                       KartenWeg(
@@ -351,8 +350,8 @@ class _KartenTabState extends State<KartenTab>
           margin: const EdgeInsets.only(right: 14),
           decoration: BoxDecoration(
             border: Border(
-              bottom: BorderSide(
-                  color: an ? farbe : Colors.transparent, width: 2),
+              bottom:
+                  BorderSide(color: an ? farbe : Colors.transparent, width: 2),
             ),
           ),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -434,7 +433,8 @@ class _KartenTabState extends State<KartenTab>
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(children: [
-            for (final (i, t) in const ['Überblick', 'Bilder', 'Videos'].indexed)
+            for (final (i, t)
+                in const ['Überblick', 'Bilder', 'Videos'].indexed)
               Expanded(child: _reiterKnopf(t, i, art.farbe)),
           ]),
         ),

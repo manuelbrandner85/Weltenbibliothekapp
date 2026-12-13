@@ -408,7 +408,7 @@ const _qOffMiller = AktenQuelle(
 
 const _qOffWacht = AktenQuelle(
   'Wikipedia (englisch): Nicht eingetroffene Vorhersagen der '
-  'Wachtturm-Gesellschaft',
+      'Wachtturm-Gesellschaft',
   'https://en.wikipedia.org/wiki/Unfulfilled_Watch_Tower_Society_predictions',
 );
 
@@ -421,12 +421,10 @@ const _bVerborgeneReligion13 = AktenBild(
   datei: 'akten/verborgene_religion_13.webp',
   breite: 760,
   hoehe: 746,
-  text:
-      'Ein Blatt des Codex Sinaiticus aus dem 4. Jahrhundert mit Versen aus '
+  text: 'Ein Blatt des Codex Sinaiticus aus dem 4. Jahrhundert mit Versen aus '
       'dem Matthäusevangelium.',
   herkunft: 'Urheber unbekannt, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Codex_Sinaiticus_Matthew_6,4-3'
+  url: 'https://commons.wikimedia.org/wiki/File:Codex_Sinaiticus_Matthew_6,4-3'
       '2.JPG',
 );
 
@@ -436,8 +434,7 @@ const _bVerborgeneReligion14 = AktenBild(
   hoehe: 1200,
   text: 'Das Konzil von Nizäa auf einer Ikone von Michael Damaskinos, 1591.',
   herkunft: 'Foto C messier, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:%CE%9C%CE%B9%CF%87%CE%B1%CE%AE'
+  url: 'https://commons.wikimedia.org/wiki/File:%CE%9C%CE%B9%CF%87%CE%B1%CE%AE'
       '%CE%BB_%CE%94%CE%B1%CE%BC%CE%B1%CF%83%CE%BA%CE%B7%CE%BD%CF%8C%CF%82_-_'
       '%CE%91%CE%84_%CE%9F%CE%B9%CE%BA%CE%BF%CF%85%CE%BC%CE%B5%CE%BD%CE%B9%CE'
       '%BA%CE%AE_%CE%A3%CF%8D%CE%BD%CE%BF%CE%B4%CE%BF%CF%82_7741.jpg',
@@ -447,8 +444,7 @@ const _bVerborgeneReligion15 = AktenBild(
   datei: 'akten/verborgene_religion_15.webp',
   breite: 500,
   hoehe: 377,
-  text:
-      'Der Kanon Muratori, eine sehr frühe Liste der Bücher des Neuen '
+  text: 'Der Kanon Muratori, eine sehr frühe Liste der Bücher des Neuen '
       'Testaments, in der Biblioteca Ambrosiana in Mailand.',
   herkunft: 'Urheber unbekannt, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Muratorian_Fragment.jpg',
@@ -460,8 +456,7 @@ const _bVerborgeneReligion17 = AktenBild(
   hoehe: 1200,
   text: 'Johannes auf Patmos, gemalt von Hieronymus Bosch.',
   herkunft: 'Hieronymus Bosch, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Johannes_op_Patmos_Saint_John_'
+  url: 'https://commons.wikimedia.org/wiki/File:Johannes_op_Patmos_Saint_John_'
       'on_Patmos_Berlin,_Staatlichen_Museen_zu_Berlin,_Gemaldegalerie_HR.jpg',
 );
 
@@ -472,8 +467,7 @@ const _bVerborgeneReligion16 = AktenBild(
   text:
       'Ausschnitt aus Papyrus 115. In der Zeile steht als Zahl des Tieres 616.',
   herkunft: 'Urheber unbekannt, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_LXI'
+  url: 'https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_LXI'
       'V_4499_(Papyrus_115)_Plate_3_verso_crop_Number_of_the_Beast_%CF%87%CE%'
       'B9%CF%9B_616.jpg',
 );
@@ -482,8 +476,7 @@ const _bVerborgeneReligion18 = AktenBild(
   datei: 'akten/verborgene_religion_18.webp',
   breite: 772,
   hoehe: 1000,
-  text:
-      'Schautafel der Anhänger William Millers von 1843 mit den Berechnungen '
+  text: 'Schautafel der Anhänger William Millers von 1843 mit den Berechnungen '
       'zum Weltende.',
   herkunft: 'Joshua V. Himes, 1843, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Millerite_1843_chart_2.jpg',
@@ -495,8 +488,7 @@ const _bVerborgeneReligion19 = AktenBild(
   hoehe: 960,
   text: 'Ein Bus mit der Ankündigung des Jüngsten Tages in New Orleans, 2011.',
   herkunft: 'Bart Everson, CC BY 2.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Judgment_Bus_New_Orleans_2011.'
+  url: 'https://commons.wikimedia.org/wiki/File:Judgment_Bus_New_Orleans_2011.'
       'jpg',
 );
 
@@ -1170,12 +1162,10 @@ const verborgeneReligionBereich = AktenBereich(
       id: 'verborgene_religion_bibel',
       titel: 'Wie die Bibel zusammenkam',
       zeit: '2. bis 16. Jahrhundert',
-      kurz:
-          'Wer entschied, welche Schriften in die Bibel kamen, und welche '
+      kurz: 'Wer entschied, welche Schriften in die Bibel kamen, und welche '
           'blieben draußen?',
       titelbild: _bVerborgeneReligion13,
-      erzaehlt:
-          'Eine verbreitete Erzählung geht so: Im Jahr 325 rief Kaiser '
+      erzaehlt: 'Eine verbreitete Erzählung geht so: Im Jahr 325 rief Kaiser '
           'Konstantin die Bischöfe nach Nizäa, und dort wurde abgestimmt, '
           'welche Evangelien gelten. Was nicht zur Macht des Kaisers passte, '
           'habe man verbrannt. In einer anderen Fassung legte man alle Bücher '
@@ -1201,7 +1191,7 @@ const verborgeneReligionBereich = AktenBereich(
         AktenStation(
           'um 170 bis 200',
           'Der Kanon Muratori nennt die meisten heutigen Bücher des Neuen '
-          'Testaments.',
+              'Testaments.',
         ),
         AktenStation(
           '325',
@@ -1210,7 +1200,7 @@ const verborgeneReligionBereich = AktenBereich(
         AktenStation(
           '331',
           'Konstantin bestellt bei Eusebius 50 Bibeln für die Kirchen seiner '
-          'Hauptstadt.',
+              'Hauptstadt.',
         ),
         AktenStation(
           '367',
@@ -1227,70 +1217,69 @@ const verborgeneReligionBereich = AktenBereich(
         AktenStation(
           '8. April 1546',
           'Das Konzil von Trient legt die Liste für die katholische Kirche '
-          'verbindlich fest.',
+              'verbindlich fest.',
         ),
       ],
       abschnitte: [
         AktenAbschnitt(
           'Was in Nizäa besprochen wurde',
           'Je nach Quelle kamen zwischen 200 und 318 Bischöfe, die meisten '
-          'aus dem Osten des Reiches. Die Geschichte von den Büchern am Altar '
-          'steht erst im Synodicon Vetus, einer Sammlung aus dem späten 9. '
-          'Jahrhundert. Gedruckt erschien sie 1601. Der französische '
-          'Schriftsteller Voltaire machte sie im 18. Jahrhundert bekannt. In '
-          'den Akten und Berichten der Zeitgenossen kommt sie nicht vor.',
+              'aus dem Osten des Reiches. Die Geschichte von den Büchern am Altar '
+              'steht erst im Synodicon Vetus, einer Sammlung aus dem späten 9. '
+              'Jahrhundert. Gedruckt erschien sie 1601. Der französische '
+              'Schriftsteller Voltaire machte sie im 18. Jahrhundert bekannt. In '
+              'den Akten und Berichten der Zeitgenossen kommt sie nicht vor.',
           quellen: [_qBibNiz, _qBibKanones, _qBibSyno],
           bilder: [_bVerborgeneReligion14],
         ),
         AktenAbschnitt(
           'Anerkannt, umstritten, abgelehnt',
           'Eusebius beschrieb kurz vor dem Konzil den Stand der Diskussion. '
-          'Als anerkannt nennt er die vier Evangelien, die Apostelgeschichte '
-          'und die Briefe des Paulus. Umstritten waren der Jakobusbrief, der '
-          'Judasbrief, der zweite Petrusbrief und zwei Johannesbriefe. Zu den '
-          'nicht anerkannten zählt er den Hirten des Hermas, den '
-          'Barnabasbrief und die Offenbarung des Petrus. Evangelien unter den '
-          'Namen Petrus, Thomas und Matthias ordnet er den Ketzern zu.',
+              'Als anerkannt nennt er die vier Evangelien, die Apostelgeschichte '
+              'und die Briefe des Paulus. Umstritten waren der Jakobusbrief, der '
+              'Judasbrief, der zweite Petrusbrief und zwei Johannesbriefe. Zu den '
+              'nicht anerkannten zählt er den Hirten des Hermas, den '
+              'Barnabasbrief und die Offenbarung des Petrus. Evangelien unter den '
+              'Namen Petrus, Thomas und Matthias ordnet er den Ketzern zu.',
           quellen: [_qBibEuseb, _qBibMurat, _qBibAthan],
           bilder: [_bVerborgeneReligion15],
         ),
         AktenAbschnitt(
           'Was ausgeschlossen wurde und was man wiederfand',
           'Athanasius schrieb 367, niemand solle den 27 Büchern etwas '
-          'hinzufügen oder wegnehmen. Viele andere Schriften wurden danach '
-          'nicht mehr abgeschrieben und gingen verloren. Ein Teil tauchte '
-          'wieder auf, vor allem 1945 bei Nag Hammadi. Davon erzählt das '
-          'Thema Gnosis und der Fund von Nag Hammadi, und das Buch Henoch hat '
-          'ein eigenes Thema. Auch im Codex Sinaiticus stehen hinter dem '
-          'Neuen Testament noch der Barnabasbrief und der Hirte des Hermas.',
+              'hinzufügen oder wegnehmen. Viele andere Schriften wurden danach '
+              'nicht mehr abgeschrieben und gingen verloren. Ein Teil tauchte '
+              'wieder auf, vor allem 1945 bei Nag Hammadi. Davon erzählt das '
+              'Thema Gnosis und der Fund von Nag Hammadi, und das Buch Henoch hat '
+              'ein eigenes Thema. Auch im Codex Sinaiticus stehen hinter dem '
+              'Neuen Testament noch der Barnabasbrief und der Hirte des Hermas.',
           quellen: [_qBibEuseb, _qBibAthan, _qBibSinai],
         ),
         AktenAbschnitt(
           'Wie viel am Text verändert wurde',
           'Abschriften von Hand enthalten Abweichungen. Im Codex Sinaiticus '
-          'zählten Forscher rund 23.000 Korrekturen, von Rechtschreibung bis '
-          'zu ganzen Sätzen. So endet das Markusevangelium dort mit dem '
-          'leeren Grab, die späteren Verse fehlen. Weil sehr viele '
-          'Handschriften erhalten sind, lassen sich solche Stellen '
-          'vergleichen. Ausgaben für die Wissenschaft führen sie am '
-          'Seitenrand auf. Ob der Codex zu den 50 Bibeln Konstantins gehört, '
-          'ist unter Forschern offen.',
+              'zählten Forscher rund 23.000 Korrekturen, von Rechtschreibung bis '
+              'zu ganzen Sätzen. So endet das Markusevangelium dort mit dem '
+              'leeren Grab, die späteren Verse fehlen. Weil sehr viele '
+              'Handschriften erhalten sind, lassen sich solche Stellen '
+              'vergleichen. Ausgaben für die Wissenschaft führen sie am '
+              'Seitenrand auf. Ob der Codex zu den 50 Bibeln Konstantins gehört, '
+              'ist unter Forschern offen.',
           quellen: [_qBibHier, _qBibSinai, _qBibFuenfzig],
         ),
         AktenAbschnitt(
           'Warum die Bibeln bis heute verschieden sind',
           'Katholische Bibeln führen im Alten Testament Bücher wie Tobit, '
-          'Judit und die Makkabäer, die in evangelischen Bibeln fehlen oder '
-          'in einem Anhang stehen. Luther nahm sie als nützlich zu lesen auf, '
-          'stellte sie aber in einen eigenen Teil. Den Jakobusbrief nannte er '
-          '1522 eine stroherne Epistel, gestrichen hat er ihn nicht. Die '
-          'Liste von Trient stimmt mit einer des Konzils von Florenz aus dem '
-          'Jahr 1442 überein.',
+              'Judit und die Makkabäer, die in evangelischen Bibeln fehlen oder '
+              'in einem Anhang stehen. Luther nahm sie als nützlich zu lesen auf, '
+              'stellte sie aber in einen eigenen Teil. Den Jakobusbrief nannte er '
+              '1522 eine stroherne Epistel, gestrichen hat er ihn nicht. Die '
+              'Liste von Trient stimmt mit einer des Konzils von Florenz aus dem '
+              'Jahr 1442 überein.',
           quellen: [_qBibTrient, _qBibLuther],
         ),
       ],
-      frage:
-          'Welche Schrift von außerhalb der Bibel würdest du gern einmal '
+      frage: 'Welche Schrift von außerhalb der Bibel würdest du gern einmal '
           'neben den vier Evangelien lesen?',
       quellen: [
         _qBibNiz,
@@ -1305,8 +1294,7 @@ const verborgeneReligionBereich = AktenBereich(
       id: 'verborgene_religion_offenbarung',
       titel: 'Die Offenbarung und die Endzeit',
       zeit: 'um 95 bis heute',
-      kurz:
-          'Ein Buch voller Bilder, die Zahl 666 und viele Daten, an denen '
+      kurz: 'Ein Buch voller Bilder, die Zahl 666 und viele Daten, an denen '
           'nichts geschah.',
       titelbild: _bVerborgeneReligion17,
       erzaehlt:
@@ -1338,7 +1326,7 @@ const verborgeneReligionBereich = AktenBereich(
         AktenStation(
           'um 180',
           'Irenäus warnt davor, hinter der Zahl einen bestimmten Namen zu '
-          'vermuten.',
+              'vermuten.',
         ),
         AktenStation(
           '19. Oktober 1533',
@@ -1347,7 +1335,7 @@ const verborgeneReligionBereich = AktenBereich(
         AktenStation(
           '22. Oktober 1844',
           'Die Anhänger von William Miller warten in den USA vergeblich auf '
-          'Christus.',
+              'Christus.',
         ),
         AktenStation(
           '1914, 1925 und 1975',
@@ -1356,63 +1344,62 @@ const verborgeneReligionBereich = AktenBereich(
         AktenStation(
           '21. Mai 2011',
           'Der von dem Radioprediger Harold Camping genannte Tag vergeht, '
-          'ebenso der 21. Oktober.',
+              'ebenso der 21. Oktober.',
         ),
       ],
       abschnitte: [
         AktenAbschnitt(
           'Ein Buch, das fast fehlte',
           'Um die Offenbarung wurde lange gestritten. Bischof Dionysius von '
-          'Alexandria verglich im 3. Jahrhundert Sprache und Stil und '
-          'schloss, sie stamme nicht vom Verfasser des Johannesevangeliums. '
-          'Eine Bücherliste aus Laodizea um 363 führt sie nicht auf. In den '
-          'Kirchen des Ostens blieb sie lange unsicher. Luther schrieb 1522, '
-          'er halte sie weder für apostolisch noch für prophetisch. 1530 '
-          'urteilte er in einer neuen Vorrede milder.',
+              'Alexandria verglich im 3. Jahrhundert Sprache und Stil und '
+              'schloss, sie stamme nicht vom Verfasser des Johannesevangeliums. '
+              'Eine Bücherliste aus Laodizea um 363 führt sie nicht auf. In den '
+              'Kirchen des Ostens blieb sie lange unsicher. Luther schrieb 1522, '
+              'er halte sie weder für apostolisch noch für prophetisch. 1530 '
+              'urteilte er in einer neuen Vorrede milder.',
           quellen: [_qOffWiki, _qOffDion],
         ),
         AktenAbschnitt(
           '666 oder 616',
           'In Sprachen, deren Buchstaben zugleich Zahlen sind, lässt sich '
-          'jeder Name als Summe schreiben. Den Bezug auf Nero schlugen '
-          'Gelehrte in den 1830er Jahren vor. Papyrus 115 aus dem 3. '
-          'Jahrhundert, gefunden in Oxyrhynchos in Ägypten, nennt 616. '
-          'Irenäus kannte diese Lesart schon und hielt sie für einen '
-          'Schreibfehler. Er nannte selbst einige mögliche Namen, riet aber '
-          'zum Abwarten statt zum Raten. Was die 666 sonst bedeutet, steht im '
-          'Symbol-Lexikon dieser App.',
+              'jeder Name als Summe schreiben. Den Bezug auf Nero schlugen '
+              'Gelehrte in den 1830er Jahren vor. Papyrus 115 aus dem 3. '
+              'Jahrhundert, gefunden in Oxyrhynchos in Ägypten, nennt 616. '
+              'Irenäus kannte diese Lesart schon und hielt sie für einen '
+              'Schreibfehler. Er nannte selbst einige mögliche Namen, riet aber '
+              'zum Abwarten statt zum Raten. Was die 666 sonst bedeutet, steht im '
+              'Symbol-Lexikon dieser App.',
           quellen: [_qOffZahl, _qOffPap, _qOffIren],
           bilder: [_bVerborgeneReligion16],
         ),
         AktenAbschnitt(
           'Die Frau auf den sieben Hügeln',
           'Das 17. Kapitel beschreibt eine Frau auf einem Tier mit sieben '
-          'Köpfen und erklärt sie selbst als sieben Berge und als die große '
-          'Stadt. Sieben Hügel waren für Leser der Antike ein gängiges '
-          'Zeichen für Rom. In der Reformation wurde daraus ein Bild für das '
-          'Papsttum. Die Lutherbibel zeigt die Frau auf einem Holzschnitt mit '
-          'der dreifachen Krone des Papstes. Katholische Ausleger blieben '
-          'beim alten Rom. Die Stelle diente also schon im 16. Jahrhundert '
-          'als Waffe im Streit der Konfessionen.',
+              'Köpfen und erklärt sie selbst als sieben Berge und als die große '
+              'Stadt. Sieben Hügel waren für Leser der Antike ein gängiges '
+              'Zeichen für Rom. In der Reformation wurde daraus ein Bild für das '
+              'Papsttum. Die Lutherbibel zeigt die Frau auf einem Holzschnitt mit '
+              'der dreifachen Krone des Papstes. Katholische Ausleger blieben '
+              'beim alten Rom. Die Stelle diente also schon im 16. Jahrhundert '
+              'als Waffe im Streit der Konfessionen.',
           quellen: [_qOffBabylon, _qOffWiki],
         ),
         AktenAbschnitt(
           'Wenn der Tag vorbeigeht',
           'Stifel war ein tüchtiger Rechner und Freund Luthers. Luther hatte '
-          'ihn noch im September 1533 gebeten, seine Vorstellungen nicht '
-          'weiter zu verbreiten. Nach dem stillen Morgen trat er trotzdem für '
-          'ihn ein, und Stifel schrieb fortan nüchterne Rechenbücher. Aus der '
-          'Bewegung um Miller gingen später die Siebenten-Tags-Adventisten '
-          'hervor. Sie deuteten das Jahr 1844 neu, als Beginn eines '
-          'Geschehens im Himmel. Für Campings Datum standen 2011 weltweit '
-          'mehr als 5.000 Plakatwände. Im März 2012 gab er zu, sich geirrt zu '
-          'haben, und wollte keine Daten mehr nennen.',
+              'ihn noch im September 1533 gebeten, seine Vorstellungen nicht '
+              'weiter zu verbreiten. Nach dem stillen Morgen trat er trotzdem für '
+              'ihn ein, und Stifel schrieb fortan nüchterne Rechenbücher. Aus der '
+              'Bewegung um Miller gingen später die Siebenten-Tags-Adventisten '
+              'hervor. Sie deuteten das Jahr 1844 neu, als Beginn eines '
+              'Geschehens im Himmel. Für Campings Datum standen 2011 weltweit '
+              'mehr als 5.000 Plakatwände. Im März 2012 gab er zu, sich geirrt zu '
+              'haben, und wollte keine Daten mehr nennen.',
           quellen: [_qOffStifel, _qOffMiller, _qOffWacht, _qOffCamping],
           bilder: [_bVerborgeneReligion18, _bVerborgeneReligion19],
         ),
       ],
-      frage:
-          'Was macht es so verlockend, die eigene Zeit für die letzte zu '
+      frage: 'Was macht es so verlockend, die eigene Zeit für die letzte zu '
           'halten?',
       quellen: [
         _qOffWiki,

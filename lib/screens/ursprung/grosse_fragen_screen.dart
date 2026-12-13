@@ -400,8 +400,8 @@ class _SpurenkarteScreenState extends State<SpurenkarteScreen> {
     if (mounted) setState(() {});
   }
 
-  void _auf(Widget seite) => Navigator.push<void>(
-      context, MaterialPageRoute(builder: (_) => seite));
+  void _auf(Widget seite) =>
+      Navigator.push<void>(context, MaterialPageRoute(builder: (_) => seite));
 
   String _tag(DateTime d) => '${d.day}.${d.month}.${d.year}';
 

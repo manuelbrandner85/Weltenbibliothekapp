@@ -49,12 +49,12 @@ const naturePlaces = [
     quellen: [
       (
         'Geräusch, Wasserfall Siklawica in der Tatra, alas23/sala, '
-        'gemeinfrei, radio aporee',
+            'gemeinfrei, radio aporee',
         'https://archive.org/details/aporee_70170_81768'
       ),
       (
         'Foto, Der Wasserfall von Triberg im Schwarzwald. MargaritaGagina, '
-        'CC BY-SA 4.0, Wikimedia Commons',
+            'CC BY-SA 4.0, Wikimedia Commons',
         'https://commons.wikimedia.org/wiki/File:Triberg_waterfall.jpg'
       ),
     ],
@@ -66,14 +66,14 @@ const naturePlaces = [
     quellen: [
       (
         'Geräusch, Waldkauz in Suffolk, Peter Cusack, gemeinfrei, radio '
-        'aporee',
+            'aporee',
         'https://archive.org/details/aporee_40802_46577'
       ),
       (
         'Foto, Die Milchstraße über einem Wald. Andy Schneider '
-        'andyschneider, CC0, Wikimedia Commons',
+            'andyschneider, CC0, Wikimedia Commons',
         'https://commons.wikimedia.org/wiki/File:Milky_Way_above_trees_1_(Uns'
-        'plash).jpg'
+            'plash).jpg'
       ),
     ],
   ),
@@ -84,12 +84,12 @@ const naturePlaces = [
     quellen: [
       (
         'Geräusch, Grillen in der Wüste von Arizona, John Hopkins, CC BY-SA '
-        '3.0, radio aporee, gekürzt',
+            '3.0, radio aporee, gekürzt',
         'https://archive.org/details/aporee_4491_5870'
       ),
       (
         'Foto, Dünen im Sossusvlei in Namibia. Ikiwaner, GFDL 1.2, Wikimedia '
-        'Commons',
+            'Commons',
         'https://commons.wikimedia.org/wiki/File:Sossusvlei.jpg'
       ),
     ],
@@ -101,14 +101,14 @@ const naturePlaces = [
     quellen: [
       (
         'Geräusch, Tropfen in einer Lavahöhle in Neuseeland, '
-        'eleanor.l.cooper, gemeinfrei, radio aporee',
+            'eleanor.l.cooper, gemeinfrei, radio aporee',
         'https://archive.org/details/aporee_51675_58977'
       ),
       (
         'Foto, Tropfsteine in der Kolbinger Höhle auf der Schwäbischen Alb. '
-        'Olga Ernst, CC BY-SA 4.0, Wikimedia Commons',
+            'Olga Ernst, CC BY-SA 4.0, Wikimedia Commons',
         'https://commons.wikimedia.org/wiki/File:Kolbinger_H%C3%B6hle,_Tropfs'
-        'teinh%C3%B6hle_(Schw%C3%A4bische_Alb).jpg'
+            'teinh%C3%B6hle_(Schw%C3%A4bische_Alb).jpg'
       ),
     ],
   ),
@@ -119,12 +119,12 @@ const naturePlaces = [
     quellen: [
       (
         'Geräusch, Rohrdommel und Vögel in einem Moor in Estland, John '
-        'Grzinich, CC BY-SA 3.0, radio aporee, gekürzt',
+            'Grzinich, CC BY-SA 3.0, radio aporee, gekürzt',
         'https://archive.org/details/aporee_10176_12127'
       ),
       (
         'Foto, Das Oppenweher Moor in Nordrhein-Westfalen. Fährtenleser, CC '
-        'BY-SA 4.0, Wikimedia Commons',
+            'BY-SA 4.0, Wikimedia Commons',
         'https://commons.wikimedia.org/wiki/File:Oppenweher_Moor_NRW,_01.jpg'
       ),
     ],
@@ -328,7 +328,8 @@ class _NaturePlaceScreenState extends State<NaturePlaceScreen> {
                           ),
                       ],
                     ),
-                    for (final q in widget.place.quellen) QuelleLink(q.$1, q.$2),
+                    for (final q in widget.place.quellen)
+                      QuelleLink(q.$1, q.$2),
                   ],
                 ),
               ),

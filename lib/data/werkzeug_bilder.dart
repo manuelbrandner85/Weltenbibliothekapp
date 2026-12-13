@@ -7,8 +7,7 @@ const handkarteBild = AktenBild(
   datei: 'werkzeuge/hand_karte.webp',
   breite: 721,
   hoehe: 1100,
-  text:
-      'Eine rechte Hand mit den Linien, wie sie Handleser benennen. Alter '
+  text: 'Eine rechte Hand mit den Linien, wie sie Handleser benennen. Alter '
       'Kupferstich.',
   herkunft: 'Francis Hermann van Houe, gemeinfrei',
   url:
@@ -23,8 +22,7 @@ const werkzeugBilder = <String, List<AktenBild>>{
       datei: 'werkzeuge/hand_buch.webp',
       breite: 701,
       hoehe: 1100,
-      text:
-          'Ein Mann lässt sich die Hand lesen. Holzschnitt aus „Die Kunst '
+      text: 'Ein Mann lässt sich die Hand lesen. Holzschnitt aus „Die Kunst '
           'der Chiromantzey“ von Johannes Indagine, deutsch zuerst 1523.',
       herkunft: 'unbekannt, CC BY 4.0',
       url:
@@ -45,8 +43,7 @@ const werkzeugBilder = <String, List<AktenBild>>{
       datei: 'werkzeuge/aura_mensch.webp',
       breite: 500,
       hoehe: 929,
-      text:
-          'So stellte sich Charles Webster Leadbeater die Aura eines '
+      text: 'So stellte sich Charles Webster Leadbeater die Aura eines '
           'gewöhnlichen Menschen vor. Tafel aus seinem Buch „Man Visible and '
           'Invisible“.',
       herkunft: 'Charles Webster Leadbeater (1847-1934), gemeinfrei',
@@ -68,8 +65,7 @@ const werkzeugBilder = <String, List<AktenBild>>{
       datei: 'werkzeuge/traum_fuessli.webp',
       breite: 960,
       hoehe: 771,
-      text:
-          '„Der Nachtmahr“ von Johann Heinrich Füssli, 1781. Auf der '
+      text: '„Der Nachtmahr“ von Johann Heinrich Füssli, 1781. Auf der '
           'Schläferin hockt ein Alb, von ihm hat der Albtraum seinen Namen.',
       herkunft: 'Henry Fuseli, gemeinfrei',
       url:
@@ -81,8 +77,7 @@ const werkzeugBilder = <String, List<AktenBild>>{
       datei: 'werkzeuge/tarot_narr.webp',
       breite: 330,
       hoehe: 656,
-      text:
-          'Der Narr aus dem Visconti-Sforza-Tarot, um 1450. Diese Karten '
+      text: 'Der Narr aus dem Visconti-Sforza-Tarot, um 1450. Diese Karten '
           'wurden für den Hof in Mailand von Hand gemalt.',
       herkunft: 'Bonifacio Bembo, Antonio Cicognara, gemeinfrei',
       url:
@@ -94,8 +89,7 @@ const werkzeugBilder = <String, List<AktenBild>>{
       datei: 'werkzeuge/schamane_witsen.webp',
       breite: 500,
       hoehe: 264,
-      text:
-          'Eine der ältesten Darstellungen eines Schamanen in Europa, von '
+      text: 'Eine der ältesten Darstellungen eines Schamanen in Europa, von '
           'Nicolaas Witsen, Ende des 17. Jahrhunderts.',
       herkunft: 'unbekannt, gemeinfrei',
       url: 'https://commons.wikimedia.org/wiki/File:Witsen%27s_Shaman.JPG',
@@ -106,8 +100,7 @@ const werkzeugBilder = <String, List<AktenBild>>{
       datei: 'werkzeuge/nine.webp',
       breite: 960,
       hoehe: 640,
-      text:
-          'Der Steinkreis Nine Ladies in England. Neun Steine aus der '
+      text: 'Der Steinkreis Nine Ladies in England. Neun Steine aus der '
           'Bronzezeit stehen hier im Kreis, wie die neun Punkte des '
           'Enneagramms.',
       herkunft: 'PaleCloudedWhite, CC BY-SA 4.0',

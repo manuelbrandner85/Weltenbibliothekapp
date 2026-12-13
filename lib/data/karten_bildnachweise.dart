@@ -732,7 +732,8 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
       KartenBildnachweis('ajay_suresh', 'CC BY 2.0'),
   'The_Eagle,_Bene\'t_Street_-_geograph.org.uk_-_797013.jpg':
       KartenBildnachweis('Keith Edkins', 'CC BY-SA 2.0'),
-  'The_Gate_of_All_Nations_also_known_as_the_Gate_of_Xerxes,_Persepolis,_Iran_(47779515191).jpg': KartenBildnachweis(
+  'The_Gate_of_All_Nations_also_known_as_the_Gate_of_Xerxes,_Persepolis,_Iran_(47779515191).jpg':
+      KartenBildnachweis(
     'Carole Raddato from Frankfurt, Germany',
     'CC BY-SA 2.0',
   ),

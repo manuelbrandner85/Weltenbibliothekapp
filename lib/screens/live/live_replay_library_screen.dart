@@ -906,9 +906,8 @@ class _ReplayCard extends StatelessWidget {
           background: Colors.white.withValues(alpha: 0.08),
           enabled: recording.hasTranscript,
           onTap: onTap,
-          tooltip: recording.hasTranscript
-              ? 'Mit Text zum Mitlesen'
-              : 'Ohne Text',
+          tooltip:
+              recording.hasTranscript ? 'Mit Text zum Mitlesen' : 'Ohne Text',
         ),
       ],
     );
@@ -1460,7 +1459,8 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
       _positionTimer =
           Timer.periodic(const Duration(seconds: 5), (_) => _persistPosition());
     } catch (e) {
-      setState(() => _videoError = 'Prüf deine Verbindung und versuch es noch einmal.');
+      setState(() =>
+          _videoError = 'Prüf deine Verbindung und versuch es noch einmal.');
     }
   }
 
@@ -1573,7 +1573,8 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
         });
       } else {
         setState(() {
-          _summaryError = 'Das hat nicht geklappt. Bitte versuch es später noch einmal.';
+          _summaryError =
+              'Das hat nicht geklappt. Bitte versuch es später noch einmal.';
           _summaryLoading = false;
         });
       }
@@ -1912,7 +1913,8 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
         Row(
           children: [
             Expanded(
-              child: _SectionLabel(text: 'Text zum Mitlesen', theme: widget.theme),
+              child:
+                  _SectionLabel(text: 'Text zum Mitlesen', theme: widget.theme),
             ),
             GestureDetector(
               onTap: () =>

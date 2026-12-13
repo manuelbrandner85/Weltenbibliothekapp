@@ -163,12 +163,11 @@ void main() {
   });
 
   test('v161: jede Übung ist kurz und hat höchstens eine lange Fassung', () {
-    final sql = File(
-            'supabase/migrations/20261213_v161_vorhang_uebungen.sql')
+    final sql = File('supabase/migrations/20261213_v161_vorhang_uebungen.sql')
         .readAsStringSync();
     final bloecke = [
-      for (final m in RegExp(r'\$lek\$(.*?)\$lek\$', dotAll: true)
-          .allMatches(sql))
+      for (final m
+          in RegExp(r'\$lek\$(.*?)\$lek\$', dotAll: true).allMatches(sql))
         jsonDecode(m.group(1)!) as Map,
     ];
     expect(bloecke, hasLength(34));

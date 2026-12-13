@@ -45,8 +45,8 @@ class _VorhangResearchTabState extends State<VorhangResearchTab> {
     GlobalSearchSheet.open(context, frage: q);
   }
 
-  void _geh(Widget seite) => Navigator.push<void>(
-      context, MaterialPageRoute(builder: (_) => seite));
+  void _geh(Widget seite) =>
+      Navigator.push<void>(context, MaterialPageRoute(builder: (_) => seite));
 
   @override
   Widget build(BuildContext context) {

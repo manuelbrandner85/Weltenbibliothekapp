@@ -86,10 +86,12 @@ class YoutubeService {
     final bekannt = _weg[id];
     if (bekannt != null) return bekannt;
     try {
-      final res = await http.get(Uri.https('www.youtube.com', '/oembed', {
-        'format': 'json',
-        'url': 'https://www.youtube.com/watch?v=$id',
-      })).timeout(const Duration(seconds: 8));
+      final res = await http
+          .get(Uri.https('www.youtube.com', '/oembed', {
+            'format': 'json',
+            'url': 'https://www.youtube.com/watch?v=$id',
+          }))
+          .timeout(const Duration(seconds: 8));
       if (res.statusCode == 200) return _weg[id] = false;
       if (const {400, 401, 403, 404}.contains(res.statusCode)) {
         return _weg[id] = true;

@@ -485,9 +485,9 @@ const _bVersunkeneWelten23 = AktenBild(
 
 const _qPolNasa = AktenQuelle(
   'NASA: Warum Schwankungen des Magnetfelds nicht das Klima von heute '
-  'bestimmen',
+      'bestimmen',
   'https://science.nasa.gov/science-research/earth-science/flip-flop-why-vari'
-  'ations-in-earths-magnetic-field-arent-causing-todays-climate-change/',
+      'ations-in-earths-magnetic-field-arent-causing-todays-climate-change/',
 );
 
 const _qPolNoaa = AktenQuelle(
@@ -498,7 +498,7 @@ const _qPolNoaa = AktenQuelle(
 const _qPolEsa = AktenQuelle(
   'ESA: Die Satelliten Swarm und die Schwächung des Magnetfelds',
   'https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm/Swarm_'
-  'probes_weakening_of_Earth_s_magnetic_field',
+      'probes_weakening_of_Earth_s_magnetic_field',
 );
 
 const _qPolUsgs = AktenQuelle(
@@ -535,12 +535,10 @@ const _bVersunkeneWelten25 = AktenBild(
   datei: 'akten/versunkene_welten_25.webp',
   breite: 1280,
   hoehe: 1280,
-  text:
-      'Gemessene und berechnete Orte des magnetischen Nordpols von 1590 bis '
+  text: 'Gemessene und berechnete Orte des magnetischen Nordpols von 1590 bis '
       '2030.',
   herkunft: 'Ecrusized, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Magnetic_North_Pole_Positions_'
+  url: 'https://commons.wikimedia.org/wiki/File:Magnetic_North_Pole_Positions_'
       '2025.svg',
 );
 
@@ -548,13 +546,11 @@ const _bVersunkeneWelten24 = AktenBild(
   datei: 'akten/versunkene_welten_24.webp',
   breite: 969,
   hoehe: 1400,
-  text:
-      'Stärke des Magnetfelds an der Erdoberfläche 2014 und 2025, gemessen '
+  text: 'Stärke des Magnetfelds an der Erdoberfläche 2014 und 2025, gemessen '
       'von den Swarm-Satelliten. Dunkel liegt die schwache Zone über dem '
       'Südatlantik.',
   herkunft: 'C.C. Finlay, C. Kloss, N. Gillet, CC BY 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Magnetic_field_intensity_at_Ea'
+  url: 'https://commons.wikimedia.org/wiki/File:Magnetic_field_intensity_at_Ea'
       'rth%E2%80%99s_surface_in_2014_and_2025,_as_measured_by_ESA%27s_SWARM_s'
       'atellite_constellation.jpg',
 );
@@ -563,12 +559,10 @@ const _bVersunkeneWelten28 = AktenBild(
   datei: 'akten/versunkene_welten_28.webp',
   breite: 1280,
   hoehe: 853,
-  text:
-      'Der Puy de Dôme, gesehen von der Ebene bei Laschamps. Nach dem Dorf '
+  text: 'Der Puy de Dôme, gesehen von der Ebene bei Laschamps. Nach dem Dorf '
       'ist das Ereignis benannt.',
   herkunft: 'Renaud Camus, CC BY 2.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Le_Jour_ni_l%E2%80%99Heure_552'
+  url: 'https://commons.wikimedia.org/wiki/File:Le_Jour_ni_l%E2%80%99Heure_552'
       '5_,_le_puy_de_D%C3%B4me_vu_de_la_plaine_de_Laschamps,_Puy-de-D%C3%B4me'
       ',_Auvergne,_mardi_5_mars_2019,_12-07-43_-_Flickr_-_Renaud_Camus.jpg',
 );
@@ -577,12 +571,10 @@ const _bVersunkeneWelten26 = AktenBild(
   datei: 'akten/versunkene_welten_26.webp',
   breite: 448,
   hoehe: 245,
-  text:
-      'Rechenmodell der NASA: links das Feld zwischen zwei Umkehrungen, '
+  text: 'Rechenmodell der NASA: links das Feld zwischen zwei Umkehrungen, '
       'rechts während einer Umkehr.',
   herkunft: 'NASA, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:NASA_54559main_comparison1_str'
+  url: 'https://commons.wikimedia.org/wiki/File:NASA_54559main_comparison1_str'
       'ip.gif',
 );
 
@@ -1403,12 +1395,12 @@ const versunkeneWeltenBereich = AktenBereich(
         AktenStation(
           'vor rund 42.000 Jahren',
           'Beim Laschamp-Ereignis kehrt sich das Feld für einige Jahrhunderte '
-          'um.',
+              'um.',
         ),
         AktenStation(
           '1. Juni 1831',
           'James Clark Ross erreicht den magnetischen Nordpol in der '
-          'kanadischen Arktis.',
+              'kanadischen Arktis.',
         ),
         AktenStation(
           '1958',
@@ -1417,68 +1409,67 @@ const versunkeneWeltenBereich = AktenBereich(
         AktenStation(
           '1963',
           'Chan Thomas beschreibt in einem Buch eine Katastrophe durch einen '
-          'Polsprung.',
+              'Polsprung.',
         ),
         AktenStation(
           '2020',
           'Die ESA meldet nach Messungen der Swarm-Satelliten eine zweite '
-          'schwache Stelle vor Afrika.',
+              'schwache Stelle vor Afrika.',
         ),
       ],
       abschnitte: [
         AktenAbschnitt(
           'Der Nordpol auf Wanderschaft',
           'Der magnetische Nordpol ist der Ort, an dem eine Kompassnadel '
-          'senkrecht nach unten zeigt. Seit 1831 hat er sich um rund 1.100 '
-          'Kilometer verschoben, von Kanada in Richtung Sibirien. Sein Tempo '
-          'stieg von etwa 16 auf 55 Kilometer im Jahr. Ursache sind '
-          'Strömungen aus flüssigem Eisen im äußeren Erdkern. Karten und '
-          'Navigationsgeräte werden deshalb alle paar Jahre angepasst. Der '
-          'geografische Nordpol, um den sich die Erde dreht, bleibt dabei an '
-          'seinem Platz.',
+              'senkrecht nach unten zeigt. Seit 1831 hat er sich um rund 1.100 '
+              'Kilometer verschoben, von Kanada in Richtung Sibirien. Sein Tempo '
+              'stieg von etwa 16 auf 55 Kilometer im Jahr. Ursache sind '
+              'Strömungen aus flüssigem Eisen im äußeren Erdkern. Karten und '
+              'Navigationsgeräte werden deshalb alle paar Jahre angepasst. Der '
+              'geografische Nordpol, um den sich die Erde dreht, bleibt dabei an '
+              'seinem Platz.',
           quellen: [_qPolNasa, _qPolNoaa],
         ),
         AktenAbschnitt(
           'Die Schwachstelle über dem Südatlantik',
           'Zwischen Südamerika und Afrika ist das Feld besonders schwach. '
-          'Dort sank die geringste Stärke zwischen 1970 und 2020 von 24.000 '
-          'auf 22.000 Nanotesla. Satelliten werden in dieser Gegend öfter von '
-          'geladenen Teilchen gestört, für Menschen am Boden schützt '
-          'weiterhin die Lufthülle. Ob daraus eine Umpolung folgt, kann nach '
-          'Auskunft der US-Geologiebehörde niemand vorhersagen. Die ESA sieht '
-          'keinen Grund zur Sorge, solche Schwankungen kamen schon früher vor.',
+              'Dort sank die geringste Stärke zwischen 1970 und 2020 von 24.000 '
+              'auf 22.000 Nanotesla. Satelliten werden in dieser Gegend öfter von '
+              'geladenen Teilchen gestört, für Menschen am Boden schützt '
+              'weiterhin die Lufthülle. Ob daraus eine Umpolung folgt, kann nach '
+              'Auskunft der US-Geologiebehörde niemand vorhersagen. Die ESA sieht '
+              'keinen Grund zur Sorge, solche Schwankungen kamen schon früher vor.',
           quellen: [_qPolEsa, _qPolUsgs],
           bilder: [_bVersunkeneWelten24],
         ),
         AktenAbschnitt(
           'Was vor 42.000 Jahren geschah',
           'Lavaströme bei Clermont-Ferrand in Frankreich sind verkehrt herum '
-          'magnetisiert. Dort entdeckte man das Laschamp-Ereignis. Das Feld '
-          'fiel auf wenige Prozent seiner Stärke, der Zustand der Umkehr '
-          'dauerte rund 440 Jahre. Eine Gruppe um Alan Cooper brachte 2021 '
-          'damit Klimawandel, Höhlenmalerei und das Ende der Neandertaler in '
-          'Verbindung. Archäologen um Andrea Picin widersprachen in derselben '
-          'Zeitschrift: Die Daten passten zeitlich nicht zusammen, und der '
-          'moderne Mensch habe die Zeit ohne Einbruch überlebt.',
+              'magnetisiert. Dort entdeckte man das Laschamp-Ereignis. Das Feld '
+              'fiel auf wenige Prozent seiner Stärke, der Zustand der Umkehr '
+              'dauerte rund 440 Jahre. Eine Gruppe um Alan Cooper brachte 2021 '
+              'damit Klimawandel, Höhlenmalerei und das Ende der Neandertaler in '
+              'Verbindung. Archäologen um Andrea Picin widersprachen in derselben '
+              'Zeitschrift: Die Daten passten zeitlich nicht zusammen, und der '
+              'moderne Mensch habe die Zeit ohne Einbruch überlebt.',
           quellen: [_qPolLasch, _qPolPicin],
           bilder: [_bVersunkeneWelten28, _bVersunkeneWelten26],
         ),
         AktenAbschnitt(
           'Hapgood, Einstein und Chan Thomas',
           'Hapgood war Geschichtslehrer an einem College. Er vermutete, die '
-          'Erdkruste könne als Ganzes verrutschen. Einstein fand den Gedanken '
-          'anregend und schrieb das Vorwort, hatte aber Einwände zur Physik. '
-          'Hapgood räumte das später ein und schrieb das Buch 1970 um. Die '
-          'Bewegung der Kontinentalplatten, die er ablehnte, wurde wenige '
-          'Jahre nach 1958 allgemein anerkannt. Das Buch von Chan Thomas lag '
-          'in einer Akte der CIA, die 2013 Auszüge freigab. Was Hapgood über '
-          'alte Karten der Antarktis schrieb, steht im Thema Antarktis unter '
-          'dem Eis.',
+              'Erdkruste könne als Ganzes verrutschen. Einstein fand den Gedanken '
+              'anregend und schrieb das Vorwort, hatte aber Einwände zur Physik. '
+              'Hapgood räumte das später ein und schrieb das Buch 1970 um. Die '
+              'Bewegung der Kontinentalplatten, die er ablehnte, wurde wenige '
+              'Jahre nach 1958 allgemein anerkannt. Das Buch von Chan Thomas lag '
+              'in einer Akte der CIA, die 2013 Auszüge freigab. Was Hapgood über '
+              'alte Karten der Antarktis schrieb, steht im Thema Antarktis unter '
+              'dem Eis.',
           quellen: [_qPolHap, _qPolThese, _qPolThomas],
         ),
       ],
-      frage:
-          'Wie würdest du prüfen, ob eine Warnung vor einer Katastrophe auf '
+      frage: 'Wie würdest du prüfen, ob eine Warnung vor einer Katastrophe auf '
           'Messungen beruht oder auf einer Geschichte?',
       quellen: [
         _qPolNasa,

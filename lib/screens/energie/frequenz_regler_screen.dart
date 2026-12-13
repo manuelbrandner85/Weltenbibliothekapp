@@ -16,8 +16,7 @@ class FrequenzReglerScreen extends StatefulWidget {
   const FrequenzReglerScreen({super.key});
 
   @override
-  State<FrequenzReglerScreen> createState() =>
-      _FrequenzReglerScreenState();
+  State<FrequenzReglerScreen> createState() => _FrequenzReglerScreenState();
 }
 
 class _FrequenzReglerScreenState extends State<FrequenzReglerScreen>

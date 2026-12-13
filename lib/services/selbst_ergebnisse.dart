@@ -103,6 +103,6 @@ Future<EnneagrammErgebnis?> ladeEnneagramm() async {
       if (int.tryParse(t) case final n? when n >= 1 && n <= 9) n
   ];
   if (vorn.isEmpty) return null;
-  return EnneagrammErgebnis(vorn.first,
-      int.tryParse(notiz.werte['fluegel'] ?? ''), vorn, notiz.at);
+  return EnneagrammErgebnis(
+      vorn.first, int.tryParse(notiz.werte['fluegel'] ?? ''), vorn, notiz.at);
 }

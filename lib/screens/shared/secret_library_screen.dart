@@ -89,8 +89,8 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen> {
   }
 
   void _waehle(String name) {
-    final key = _keys
-        .firstWhere((k) => SecretLibraryScreen.kategorien[k] == name);
+    final key =
+        _keys.firstWhere((k) => SecretLibraryScreen.kategorien[k] == name);
     setState(() => _key = key);
     if (!_buecher.containsKey(key)) _lade(key);
   }

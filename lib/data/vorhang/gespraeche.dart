@@ -37,8 +37,7 @@ const vorhangGespraeche = [
           [
             GespraechAntwort('„Dann schnell, wo muss ich unterschreiben?“',
                 'Du unterschreibst, ohne die Papiere gelesen zu haben. Ob es den anderen Käufer gibt, erfährst du nie.'),
-            GespraechAntwort(
-                '„Dann soll er ihn haben. Ich entscheide morgen.“',
+            GespraechAntwort('„Dann soll er ihn haben. Ich entscheide morgen.“',
                 'Der Verkäufer wird freundlicher und bietet an, den Wagen bis morgen Mittag zurückzustellen.',
                 klar: true),
             GespraechAntwort('„Das sagen Sie doch zu jedem!“',
@@ -226,8 +225,7 @@ const vorhangGespraeche = [
       GespraechSchritt('„Wer zögert, bleibt arm. Sei doch einmal mutig!“', [
         GespraechAntwort('„Stimmt, ich bin immer zu vorsichtig.“',
             'Aus einer Geldfrage wurde eine Frage nach deinem Charakter.'),
-        GespraechAntwort(
-            '„Ich prüfe erst, ob die Firma eine Erlaubnis hat.“',
+        GespraechAntwort('„Ich prüfe erst, ob die Firma eine Erlaubnis hat.“',
             'In Deutschland kannst du das bei der Finanzaufsicht BaFin nachsehen. Vor vielen solcher Angebote warnt sie dort.',
             klar: true),
         GespraechAntwort('„Ich habe kein Geld.“',

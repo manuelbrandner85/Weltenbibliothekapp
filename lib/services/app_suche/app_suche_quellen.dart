@@ -255,8 +255,8 @@ List<SuchTreffer> _akten() => [
           untertitel: mitWelt(weltDerAkte(b), b.kurz),
           welt: weltDerAkte(b),
           worte: b.einleitung,
-          oeffnen: suchSeite(() => AktenBereichScreen(
-              world: weltAus(weltDerAkte(b)), bereich: b)),
+          oeffnen: suchSeite(() =>
+              AktenBereichScreen(world: weltAus(weltDerAkte(b)), bereich: b)),
         ),
         for (final t in b.themen)
           SuchTreffer(
@@ -291,8 +291,8 @@ List<SuchTreffer> _erklaert() => [
           untertitel: mitWelt('materie', b.kurz),
           welt: 'materie',
           worte: b.einleitung,
-          oeffnen: suchSeite(() =>
-              ErklaertBereichScreen(world: WBWorld.materie, bereich: b)),
+          oeffnen: suchSeite(
+              () => ErklaertBereichScreen(world: WBWorld.materie, bereich: b)),
         ),
         for (final t in b.themen)
           SuchTreffer(
@@ -433,8 +433,8 @@ List<SuchTreffer> _orte() {
           id: '${m.layerId}/${m.name}',
           alteIds: [for (final n in m.alteNamen) '${m.layerId}/$n'],
           titel: m.name,
-          untertitel: mitWelt(
-              MapLayers.byId(m.layerId).world, 'Ort auf der Karte'),
+          untertitel:
+              mitWelt(MapLayers.byId(m.layerId).world, 'Ort auf der Karte'),
           welt: MapLayers.byId(m.layerId).world,
           worte: [m.description, ...m.alteNamen].join(' '),
           oeffnen: suchSeite(() => UnifiedWorldMapScreen(

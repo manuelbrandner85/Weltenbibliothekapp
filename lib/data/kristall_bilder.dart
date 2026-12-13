@@ -101,7 +101,8 @@ const kristallBilder = <String, AktenBild>{
     breite: 254,
     hoehe: 190,
     text: 'Roher Sonnenstein.',
-    herkunft: 'John Bailey , incorrectly uploaded by Donsimpson under, gemeinfrei',
+    herkunft:
+        'John Bailey , incorrectly uploaded by Donsimpson under, gemeinfrei',
     url: 'https://commons.wikimedia.org/wiki/File:Sunstone1.jpg',
   ),
   'Obsidian': AktenBild(
@@ -295,8 +296,7 @@ const kristallBilder = <String, AktenBild>{
     breite: 800,
     hoehe: 618,
     text: 'Polierter Larimar.',
-    herkunft:
-        'No machine-readable author provided. Vassil assumed (based, '
+    herkunft: 'No machine-readable author provided. Vassil assumed (based, '
         'gemeinfrei',
     url: 'https://commons.wikimedia.org/wiki/File:Larimar.jpg',
   ),

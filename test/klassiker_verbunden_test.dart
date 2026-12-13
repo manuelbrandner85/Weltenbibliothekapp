@@ -35,8 +35,7 @@ void main() {
       expect(Uri.parse(l.sourceUrl!).scheme, 'https', reason: l.id);
       expect(l.source, isNotNull, reason: l.id);
     }
-    expect(
-        alleLehren.singleWhere((l) => l.id == 'hebel_ueberzeugung').title,
+    expect(alleLehren.singleWhere((l) => l.id == 'hebel_ueberzeugung').title,
         contains('sieben'));
   });
 

@@ -27,16 +27,16 @@ class VorhangMapTab extends StatelessWidget {
         onNetz: (context, ort) =>
             openMaterieTool(context, 'netz', query: ort.name),
         kategorien: const [
-          KartenKategorie('thinktank', 'Denkfabriken und Politik',
-              Icons.groups, Color(0xFFFFDE66)),
-          KartenKategorie('finance', 'Geld', Icons.account_balance,
-              Color(0xFFFFB300)),
+          KartenKategorie('thinktank', 'Denkfabriken und Politik', Icons.groups,
+              Color(0xFFFFDE66)),
+          KartenKategorie(
+              'finance', 'Geld', Icons.account_balance, Color(0xFFFFB300)),
           KartenKategorie(
               'media', 'Medien', Icons.newspaper, Color(0xFFE57368)),
           KartenKategorie('intel', 'Geheimdienste und Militär', Icons.shield,
               Color(0xFF90A4AE)),
-          KartenKategorie('secret', 'Bünde und Orden', Icons.lock,
-              Color(0xFFA98BE0)),
+          KartenKategorie(
+              'secret', 'Bünde und Orden', Icons.lock, Color(0xFFA98BE0)),
           KartenKategorie('tech', 'Technik und Stiftungen', Icons.hub_rounded,
               Color(0xFF6FA8FF)),
           KartenKategorie(

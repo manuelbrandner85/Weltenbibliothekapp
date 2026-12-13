@@ -149,7 +149,8 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
               '${d.reversed ? " — umgekehrt/merkstave" : ""}: ${d.reversed ? d.rune.reversedMeaning : d.rune.meaning}')
           .join('\n');
       final prompt = StringBuffer()
-        ..writeln('Deute diesen Runenwurf in der Tradition des älteren Futhark:')
+        ..writeln(
+            'Deute diesen Runenwurf in der Tradition des älteren Futhark:')
         ..writeln(
             'Frage: "${_question.isEmpty ? "Was zeigt das Wyrd?" : _question}"')
         ..writeln('Spread: ${_spread.name}')

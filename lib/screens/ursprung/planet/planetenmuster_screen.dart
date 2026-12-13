@@ -100,8 +100,7 @@ class _PlanetenMusterScreenState extends State<PlanetenMusterScreen> {
   @override
   Widget build(BuildContext context) {
     const text = TextStyle(color: Colors.white70, fontSize: 16, height: 1.55);
-    final jahre =
-        (_p.jahre * _teil).toStringAsFixed(1).replaceAll('.', ',');
+    final jahre = (_p.jahre * _teil).toStringAsFixed(1).replaceAll('.', ',');
     return WBSubPage(
       world: WBWorld.ursprung,
       title: 'Muster der Planeten',

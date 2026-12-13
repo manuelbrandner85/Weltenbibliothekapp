@@ -50,9 +50,7 @@ class WBAmbient {
     double speed = 1,
   }) =>
       _loop(
-        sound == WBSound.stille
-            ? null
-            : () => wbSetAudio(_player, sound.asset),
+        sound == WBSound.stille ? null : () => wbSetAudio(_player, sound.asset),
         volume,
         speed,
       );

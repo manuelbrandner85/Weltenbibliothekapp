@@ -7,8 +7,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/zeus.webp',
     breite: 631,
     hoehe: 960,
-    text:
-        'Der Zeus von Otricoli. Der römische Marmorkopf entstand nach einem '
+    text: 'Der Zeus von Otricoli. Der römische Marmorkopf entstand nach einem '
         'griechischen Vorbild und steht heute in den Vatikanischen Museen.',
     herkunft: 'unbekannt, gemeinfrei',
     url:
@@ -18,8 +17,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/hera.webp',
     breite: 526,
     hoehe: 960,
-    text:
-        'Die Hera Campana im Louvre, eine römische Marmorfigur des 2. '
+    text: 'Die Hera Campana im Louvre, eine römische Marmorfigur des 2. '
         'Jahrhunderts.',
     herkunft: 'Marie-Lan Nguyen, gemeinfrei',
     url:
@@ -29,8 +27,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/poseidon.webp',
     breite: 640,
     hoehe: 960,
-    text:
-        'Poseidon von der Insel Milos, Marmor, 125 bis 100 vor Christus. Er '
+    text: 'Poseidon von der Insel Milos, Marmor, 125 bis 100 vor Christus. Er '
         'steht im Nationalmuseum in Athen.',
     herkunft: 'George E. Koronaios, CC0',
     url:
@@ -40,8 +37,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/demeter.webp',
     breite: 500,
     hoehe: 836,
-    text:
-        'Demeter aus ihrem Heiligtum in Knidos, um 350 vor Christus, heute '
+    text: 'Demeter aus ihrem Heiligtum in Knidos, um 350 vor Christus, heute '
         'im British Museum.',
     herkunft: 'Andres Rueda, CC BY 2.0',
     url:
@@ -60,8 +56,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/artemis.webp',
     breite: 720,
     hoehe: 960,
-    text:
-        'Die Diana von Versailles im Louvre. Artemis greift nach einem '
+    text: 'Die Diana von Versailles im Louvre. Artemis greift nach einem '
         'Pfeil, neben ihr springt ein Hirsch.',
     herkunft: 'Shonagon, CC0',
     url:
@@ -71,8 +66,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/ares.webp',
     breite: 600,
     hoehe: 960,
-    text:
-        'Der Ares Ludovisi in Rom, eine römische Kopie nach einem '
+    text: 'Der Ares Ludovisi in Rom, eine römische Kopie nach einem '
         'griechischen Werk.',
     herkunft: 'unbekannt, gemeinfrei',
     url:
@@ -82,8 +76,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/aphrodite.webp',
     breite: 572,
     hoehe: 960,
-    text:
-        'Die Venus von Milo im Louvre, griechischer Marmor, gefunden 1820 '
+    text: 'Die Venus von Milo im Louvre, griechischer Marmor, gefunden 1820 '
         'auf der Insel Milos.',
     herkunft: 'unbekannt, gemeinfrei',
     url:
@@ -93,8 +86,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/hephaistos.webp',
     breite: 960,
     hoehe: 957,
-    text:
-        'Hephaistos gibt der Göttin Thetis die neuen Waffen für ihren Sohn '
+    text: 'Hephaistos gibt der Göttin Thetis die neuen Waffen für ihren Sohn '
         'Achill. Bemalte Trinkschale aus Athen, um 490 vor Christus.',
     herkunft: 'Foundry Painter (name vase), gemeinfrei',
     url:
@@ -104,8 +96,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/athene.webp',
     breite: 540,
     hoehe: 960,
-    text:
-        'Die Athena Varvakeion in Athen. Sie ist eine kleine römische Kopie '
+    text: 'Die Athena Varvakeion in Athen. Sie ist eine kleine römische Kopie '
         'der riesigen Goldstatue im Parthenon.',
     herkunft: 'Nikos Kitsakis, CC BY 4.0',
     url: 'https://commons.wikimedia.org/wiki/File:Varvakeion_Athena.jpg',
@@ -114,8 +105,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/hermes.webp',
     breite: 541,
     hoehe: 960,
-    text:
-        'Hermes mit dem kleinen Dionysos, gefunden 1877 in Olympia. Die '
+    text: 'Hermes mit dem kleinen Dionysos, gefunden 1877 in Olympia. Die '
         'Figur wird dem Bildhauer Praxiteles zugeschrieben.',
     herkunft: 'Dwaisman, CC BY-SA 4.0',
     url:
@@ -125,8 +115,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/dionysos.webp',
     breite: 858,
     hoehe: 960,
-    text:
-        'Dionysos im Schiff, umgeben von Delfinen und Weintrauben. '
+    text: 'Dionysos im Schiff, umgeben von Delfinen und Weintrauben. '
         'Trinkschale des Exekias, um 530 vor Christus.',
     herkunft: 'Exekias, CC BY 2.5',
     url:
@@ -136,8 +125,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/hekate.webp',
     breite: 348,
     hoehe: 960,
-    text:
-        'Hekate mit drei Körpern, römische Marmorfigur in den Vatikanischen '
+    text: 'Hekate mit drei Körpern, römische Marmorfigur in den Vatikanischen '
         'Museen.',
     herkunft: 'unbekannt, gemeinfrei',
     url:
@@ -147,8 +135,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/persephone.webp',
     breite: 796,
     hoehe: 960,
-    text:
-        'Persephone und Hades auf ihrem Thron. Tontafel aus dem Heiligtum '
+    text: 'Persephone und Hades auf ihrem Thron. Tontafel aus dem Heiligtum '
         'der Persephone in Lokri in Süditalien.',
     herkunft: 'AlMare, CC BY-SA 4.0',
     url:
@@ -158,8 +145,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/isis.webp',
     breite: 520,
     hoehe: 960,
-    text:
-        'Isis stillt den kleinen Horus. Ägyptische Statuette im Metropolitan '
+    text: 'Isis stillt den kleinen Horus. Ägyptische Statuette im Metropolitan '
         'Museum.',
     herkunft: 'unbekannt, CC0',
     url:
@@ -169,8 +155,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/osiris.webp',
     breite: 723,
     hoehe: 960,
-    text:
-        'Osiris als Herrscher des Jenseits, Wandbild im Grab des Sennedjem '
+    text: 'Osiris als Herrscher des Jenseits, Wandbild im Grab des Sennedjem '
         'bei Luxor.',
     herkunft: 'Ignati, gemeinfrei',
     url:
@@ -180,8 +165,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/bastet.webp',
     breite: 640,
     hoehe: 960,
-    text:
-        'Die Gayer-Anderson-Katze im British Museum, Bronze aus der '
+    text: 'Die Gayer-Anderson-Katze im British Museum, Bronze aus der '
         'ägyptischen Spätzeit.',
     herkunft: 'unbekannt, CC BY 2.5',
     url:
@@ -191,8 +175,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/thoth.webp',
     breite: 768,
     hoehe: 960,
-    text:
-        'Thoth in Gestalt eines Pavians. Ägyptische Figur im Metropolitan '
+    text: 'Thoth in Gestalt eines Pavians. Ägyptische Figur im Metropolitan '
         'Museum.',
     herkunft: 'unbekannt, CC0',
     url:
@@ -202,8 +185,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/maat.webp',
     breite: 723,
     hoehe: 960,
-    text:
-        'Maat mit ihrer Feder auf dem Kopf. Relief aus dem Grab des Königs '
+    text: 'Maat mit ihrer Feder auf dem Kopf. Relief aus dem Grab des Königs '
         'Sethos I., heute in Florenz.',
     herkunft: 'NeverBeGameOver, CC BY 4.0',
     url:
@@ -257,8 +239,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/inanna.webp',
     breite: 720,
     hoehe: 960,
-    text:
-        'Das Burney-Relief, um 1800 vor Christus. Viele Forscher erkennen '
+    text: 'Das Burney-Relief, um 1800 vor Christus. Viele Forscher erkennen '
         'darin Ischtar, andere ihre Schwester Ereschkigal.',
     herkunft: 'Gennadii Saus i Segura, CC BY-SA 4.0',
     url:
@@ -268,8 +249,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/loki.webp',
     breite: 500,
     hoehe: 623,
-    text:
-        'Loki mit einem Fischernetz. Isländische Handschrift des 18. '
+    text: 'Loki mit einem Fischernetz. Isländische Handschrift des 18. '
         'Jahrhunderts.',
     herkunft: 'unbekannt, gemeinfrei',
     url: 'https://commons.wikimedia.org/wiki/File:Processed_SAM_loki.jpg',
@@ -287,8 +267,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/freya.webp',
     breite: 500,
     hoehe: 843,
-    text:
-        'Freya betrachtet ihre Halskette Brisingamen. Gemälde von James '
+    text: 'Freya betrachtet ihre Halskette Brisingamen. Gemälde von James '
         'Doyle Penrose, 1890.',
     herkunft: 'James Doyle Penrose (1862-1932), gemeinfrei',
     url:
@@ -315,8 +294,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/quan_yin.webp',
     breite: 500,
     hoehe: 774,
-    text:
-        'Guanyin, Holzfigur aus China, um 1025. Sie steht im Kunstmuseum von '
+    text: 'Guanyin, Holzfigur aus China, um 1025. Sie steht im Kunstmuseum von '
         'Honolulu.',
     herkunft: 'Haa900, gemeinfrei',
     url:
@@ -326,8 +304,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/schamasch.webp',
     breite: 330,
     hoehe: 499,
-    text:
-        'Die Tafel des Schamasch aus Sippar, 9. Jahrhundert vor Christus. '
+    text: 'Die Tafel des Schamasch aus Sippar, 9. Jahrhundert vor Christus. '
         'Der Sonnengott sitzt rechts, vor ihm steht die Sonnenscheibe.',
     herkunft: 'Katolophyromai, CC0',
     url: 'https://commons.wikimedia.org/wiki/File:Tablet_of_Shamash_(2).jpg',
@@ -344,8 +321,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/krishna.webp',
     breite: 500,
     hoehe: 731,
-    text:
-        'Krishna hält den Berg Govardhan wie einen Schirm über die Hirten. '
+    text: 'Krishna hält den Berg Govardhan wie einen Schirm über die Hirten. '
         'Indische Miniatur im Metropolitan Museum.',
     herkunft: 'Miskin, CC0',
     url:
@@ -355,8 +331,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/quetzalc_atl.webp',
     breite: 960,
     hoehe: 702,
-    text:
-        'Quetzalcóatl als gefiederte Schlange und als Gott des Windes. '
+    text: 'Quetzalcóatl als gefiederte Schlange und als Gott des Windes. '
         'Mexikanische Bilderhandschrift des 16. Jahrhunderts.',
     herkunft: 'unbekannt, gemeinfrei',
     url:
@@ -383,8 +358,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/marduk.webp',
     breite: 960,
     hoehe: 708,
-    text:
-        'Ein Gott mit Blitzen jagt ein Mischwesen. Zeichnung von 1853 nach '
+    text: 'Ein Gott mit Blitzen jagt ein Mischwesen. Zeichnung von 1853 nach '
         'einem Relief aus Nimrud. Früher hielt man die beiden für Marduk und '
         'Tiamat. Wahrscheinlich ist es der Gott Ninurta mit dem Löwenadler '
         'Anzu.',
@@ -396,8 +370,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/tezcatlipoca.webp',
     breite: 960,
     hoehe: 960,
-    text:
-        'Tezcatlipoca auf Seite 17 des Codex Borgia, einer mexikanischen '
+    text: 'Tezcatlipoca auf Seite 17 des Codex Borgia, einer mexikanischen '
         'Bilderhandschrift aus der Zeit vor den Spaniern. Um ihn herum '
         'stehen die zwanzig Tageszeichen.',
     herkunft: 'unbekannt, gemeinfrei',
@@ -407,8 +380,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/anubis.webp',
     breite: 500,
     hoehe: 375,
-    text:
-        'Anubis als liegender Schakal. Holzfigur aus dem Grab des '
+    text: 'Anubis als liegender Schakal. Holzfigur aus dem Grab des '
         'Tutanchamun, um 1325 vor Christus.',
     herkunft: 'Jon Bodsworth, frei verwendbar',
     url: 'https://commons.wikimedia.org/wiki/File:Tutankhamun_jackal.jpg',
@@ -417,8 +389,7 @@ const goetterBilder = <String, AktenBild>{
     datei: 'goetter/horus.webp',
     breite: 631,
     hoehe: 960,
-    text:
-        'Horus als Falke mit der Doppelkrone. Granitstatue im Tempel von '
+    text: 'Horus als Falke mit der Doppelkrone. Granitstatue im Tempel von '
         'Edfu.',
     herkunft: 'Marc Ryckaert, CC BY-SA 4.0',
     url: 'https://commons.wikimedia.org/wiki/File:Edfu_Horus_R02.jpg',

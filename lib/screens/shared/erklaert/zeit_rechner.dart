@@ -19,8 +19,7 @@ double nachgangProJahr(double kmProSekunde) {
 }
 
 String dauerText(double s) {
-  String z(double v) =>
-      v.toStringAsFixed(v < 10 ? 1 : 0).replaceAll('.', ',');
+  String z(double v) => v.toStringAsFixed(v < 10 ? 1 : 0).replaceAll('.', ',');
   if (s < 1e-3) return '${z(s * 1e6)} Millionstel Sekunden';
   if (s < 1) return '${z(s * 1000)} Tausendstel Sekunden';
   if (s < 120) return '${z(s)} Sekunden';

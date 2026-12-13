@@ -79,8 +79,7 @@ const krafttierBilder = <String, AktenBild>{
     breite: 500,
     hoehe: 344,
     text: 'Pferd (Equus ferus caballus).',
-    herkunft:
-        'Nokota_Horses.jpg : François Marchal derivative work: Dana, CC '
+    herkunft: 'Nokota_Horses.jpg : François Marchal derivative work: Dana, CC '
         'BY-SA 3.0',
     url: 'https://commons.wikimedia.org/wiki/File:Nokota_Horses_cropped.jpg',
   ),
@@ -453,7 +452,8 @@ const krafttierBilder = <String, AktenBild>{
     breite: 800,
     hoehe: 800,
     text: 'Marienkäfer (Coccinella septempunctata).',
-    herkunft: 'Photographer: Dominik Stodulski Graphic Processing:, CC BY-SA 3.0',
+    herkunft:
+        'Photographer: Dominik Stodulski Graphic Processing:, CC BY-SA 3.0',
     url:
         'https://commons.wikimedia.org/wiki/File:7-Spotted-Ladybug-Coccinella-septempunctata-sq1.jpg',
   ),

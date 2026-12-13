@@ -401,8 +401,8 @@ const toolHintergrund = <String, List<Verweis>>{
   'netz': [Verweis('Netzwerke der Macht', 'erklaert', 'netzwerke')],
   'power_network': [Verweis('Netzwerke der Macht', 'erklaert', 'netzwerke')],
   'medien': [
-    Verweis('Wem gehören Zeitungen und Sender?', 'erklaert',
-        'netzwerke/medien'),
+    Verweis(
+        'Wem gehören Zeitungen und Sender?', 'erklaert', 'netzwerke/medien'),
     Verweis('Woher die Nachrichten kommen', 'erklaert', 'netzwerke/agenturen'),
   ],
   'propaganda': [

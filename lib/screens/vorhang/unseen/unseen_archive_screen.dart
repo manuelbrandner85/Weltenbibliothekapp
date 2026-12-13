@@ -431,8 +431,7 @@ class ArchiveReadScreen extends StatefulWidget {
 class _ArchiveReadScreenState extends State<ArchiveReadScreen> {
   int _at = 0;
 
-  void _to(int n) =>
-      setState(() => _at = n.clamp(0, widget.item.seiten - 1));
+  void _to(int n) => setState(() => _at = n.clamp(0, widget.item.seiten - 1));
 
   @override
   Widget build(BuildContext context) {

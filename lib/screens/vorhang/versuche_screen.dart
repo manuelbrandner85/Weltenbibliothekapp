@@ -28,8 +28,8 @@ ButtonStyle get _rand => OutlinedButton.styleFrom(
       side: const BorderSide(color: Colors.white38),
     );
 
-void _geh(BuildContext context, Widget seite) => Navigator.push<void>(
-    context, MaterialPageRoute(builder: (_) => seite));
+void _geh(BuildContext context, Widget seite) =>
+    Navigator.push<void>(context, MaterialPageRoute(builder: (_) => seite));
 
 List<Widget> _quellen(String id) => [
       const WissenTitel('Woher das stammt'),

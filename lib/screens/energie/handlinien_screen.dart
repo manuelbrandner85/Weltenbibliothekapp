@@ -156,8 +156,7 @@ class _HandlinienScreenState extends State<HandlinienScreen> {
               onPressed: _wahl.isEmpty || _laeuft ? null : _speichern,
               child: const Text('Ins Tagebuch speichern'),
             ),
-            const QuelleLink(
-                'Cheiro: Palmistry for All (englisch)', cheiroUrl),
+            const QuelleLink('Cheiro: Palmistry for All (englisch)', cheiroUrl),
           ],
         ),
       );

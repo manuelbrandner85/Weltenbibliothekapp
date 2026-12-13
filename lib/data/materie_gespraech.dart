@@ -23,8 +23,7 @@ class Gespraechsthema {
 final List<List<Gespraechsthema>> gespraechsthemen = [
   [
     for (final a in materieKnowledgeComplete)
-      Gespraechsthema(
-          a.title, a.description,
+      Gespraechsthema(a.title, a.description,
           weg: Verweis(a.title, 'artikel', a.id)),
   ],
   [
@@ -134,16 +133,16 @@ const freieDokus = <FreieDoku>[
   FreieDoku('Geld und Macht', 'qDWRPFwPsWw',
       'Whistleblower Rudolf Elmer: der Kampf gegen Steueroasen', 'DW Deutsch'),
   FreieDoku('Pharma', 'rWvV65JI0Fo', 'Medikamente: Ein globaler Markt', 'ARTE'),
-  FreieDoku('Pharma', 'Hru0npm2inQ',
-      'Wenn Krebstherapien unbezahlbar werden', 'SRF Dok'),
+  FreieDoku('Pharma', 'Hru0npm2inQ', 'Wenn Krebstherapien unbezahlbar werden',
+      'SRF Dok'),
   FreieDoku('Pharma', 'QLy81cMxjkc',
       'Hightech oder Hausapotheke: Droht ein Medikamenten-Notstand?', 'SWR'),
-  FreieDoku('Zeit und Weltall', 'Rw3A2ZancpQ', 'Können wir Zeit fühlen?',
-      'ARTE'),
-  FreieDoku('Zeit und Weltall', 'MG9IVDRBCx0', 'Was war vor dem Urknall?',
-      'ARTE'),
-  FreieDoku('Zeit und Weltall', 'Wbfp4_HQQPM',
-      'Die Reise zum Rand der Welt', 'Terra X, ZDF'),
+  FreieDoku(
+      'Zeit und Weltall', 'Rw3A2ZancpQ', 'Können wir Zeit fühlen?', 'ARTE'),
+  FreieDoku(
+      'Zeit und Weltall', 'MG9IVDRBCx0', 'Was war vor dem Urknall?', 'ARTE'),
+  FreieDoku('Zeit und Weltall', 'Wbfp4_HQQPM', 'Die Reise zum Rand der Welt',
+      'Terra X, ZDF'),
   FreieDoku('Erster Weltkrieg', 'QbzNPFJ-PMQ',
       'Die Jahre 1910 bis 1919: Sommerzeit und Weltkrieg', 'Terra X, ZDF'),
   FreieDoku('Erster Weltkrieg', 'jzT2vtnppZM', 'Die Schlacht von Verdun 1916',
@@ -152,8 +151,8 @@ const freieDokus = <FreieDoku>[
       'Deutsche und Franzosen: vom Erbfeind zum Verbündeten', 'Terra X, ZDF'),
   FreieDoku('Blackout', '900V7NEzHno', 'Droht uns wirklich ein Blackout?',
       'Quarks, WDR'),
-  FreieDoku('Blackout', 'zhea0oirCl0',
-      'Wenn in Deutschland der Strom ausfällt', 'ZDFheute'),
+  FreieDoku('Blackout', 'zhea0oirCl0', 'Wenn in Deutschland der Strom ausfällt',
+      'ZDFheute'),
   FreieDoku('Blackout', 'o5cMVXqVjK0', 'Bricht unser Stromnetz zusammen?',
       'Terra X, ZDF'),
   FreieDoku('Bilder und Wahrheit', 'HZ8a77MpAFk',

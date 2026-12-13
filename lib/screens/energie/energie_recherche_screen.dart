@@ -56,108 +56,103 @@ class _PubMedResult {
 // ═══════════════════════════════════════════════════════════════════════════
 
 const Map<String, String> _spiritualContexts = {
-  'meditation':
-      'Meditieren heißt, die Aufmerksamkeit zu sammeln. Buddhisten und '
+  'meditation': 'Meditieren heißt, die Aufmerksamkeit zu sammeln. Buddhisten und '
       'Hindus kennen dafür viele Wege, Christen nennen es Kontemplation, und '
       'im Islam üben es die Sufis.',
   'manifestation':
       'Beim Manifestieren stellt man sich einen Wunsch so vor, als wäre er '
-      'schon erfüllt. Die Idee kommt aus der Neugeist-Bewegung in Amerika im '
-      '19. Jahrhundert. Anhänger nennen sie das Gesetz der Anziehung.',
-  'karma':
-      'Karma ist Sanskrit und heißt Tat. Hindus, Buddhisten und Jainas '
+          'schon erfüllt. Die Idee kommt aus der Neugeist-Bewegung in Amerika im '
+          '19. Jahrhundert. Anhänger nennen sie das Gesetz der Anziehung.',
+  'karma': 'Karma ist Sanskrit und heißt Tat. Hindus, Buddhisten und Jainas '
       'lehren, dass jede Tat Folgen hat, in diesem oder in einem späteren '
       'Leben.',
   'chakren':
       'Chakra ist Sanskrit und heißt Rad. Indische Schriften beschreiben '
-      'damit Punkte im Körper, an denen sich Energie sammelt. Bekannt sind '
-      'heute vor allem sieben, von der Wurzel bis zum Scheitel.',
-  'akasha':
-      'Akasha ist Sanskrit und heißt Äther oder Himmel. Theosophen und '
+          'damit Punkte im Körper, an denen sich Energie sammelt. Bekannt sind '
+          'heute vor allem sieben, von der Wurzel bis zum Scheitel.',
+  'akasha': 'Akasha ist Sanskrit und heißt Äther oder Himmel. Theosophen und '
       'später Rudolf Steiner nannten so ein Gedächtnis der Welt, in dem '
       'alles aufgeschrieben ist, was je geschah.',
   'astralreise':
       'So nennen viele das Gefühl, den eigenen Körper zu verlassen und sich '
-      'von außen zu sehen. Esoteriker sagen, der Astralleib gehe dabei auf '
-      'Reisen. Forscher suchen die Erklärung im Gehirn.',
+          'von außen zu sehen. Esoteriker sagen, der Astralleib gehe dabei auf '
+          'Reisen. Forscher suchen die Erklärung im Gehirn.',
   'mondphasen':
       'Viele Bräuche richten sich nach dem Mond. Der Neumond gilt als guter '
-      'Anfang, der Vollmond als Zeit der Fülle. Ebbe und Flut bewegt der '
-      'Mond wirklich.',
+          'Anfang, der Vollmond als Zeit der Fülle. Ebbe und Flut bewegt der '
+          'Mond wirklich.',
   'heilung':
       'Gebet, Handauflegen und die Arbeit der Schamanen sollen heilen, so '
-      'sehen es viele Traditionen. Dass man damit Krankheiten heilen kann, '
-      'hat noch niemand nachgewiesen, auch nicht mit Quantenphysik. Geh mit '
-      'Beschwerden zur Ärztin oder zum Arzt.',
+          'sehen es viele Traditionen. Dass man damit Krankheiten heilen kann, '
+          'hat noch niemand nachgewiesen, auch nicht mit Quantenphysik. Geh mit '
+          'Beschwerden zur Ärztin oder zum Arzt.',
   'quantenbewusstsein':
       'Der Physiker Roger Penrose und der Arzt Stuart Hameroff vermuten, '
-      'dass Bewusstsein durch Quantenvorgänge in winzigen Röhren der '
-      'Nervenzellen entsteht. Die meisten Hirnforscher halten das für '
-      'unwahrscheinlich.',
+          'dass Bewusstsein durch Quantenvorgänge in winzigen Röhren der '
+          'Nervenzellen entsteht. Die meisten Hirnforscher halten das für '
+          'unwahrscheinlich.',
   'dreifältige göttin':
       'Viele Anhänger von Wicca verehren eine Göttin als Jungfrau, Mutter '
-      'und alte Weise. Bekannt machte dieses Bild der Dichter Robert Graves '
-      '1948 mit seinem Buch „Die weiße Göttin“.',
-  'reiki':
-      'Der Japaner Mikao Usui begründete Reiki um 1920. Durch '
+          'und alte Weise. Bekannt machte dieses Bild der Dichter Robert Graves '
+          '1948 mit seinem Buch „Die weiße Göttin“.',
+  'reiki': 'Der Japaner Mikao Usui begründete Reiki um 1920. Durch '
       'aufgelegte Hände soll Lebensenergie fließen. Viele empfinden es als '
       'entspannend. Dass es Krankheiten heilt, ist nicht nachgewiesen.',
   'schamanismus':
       'Das Wort Schamane kommt aus Sibirien. Schamanen gehen mit Trommel und '
-      'Gesang in Trance, um für ihre Gemeinschaft bei den Geistern Rat und '
-      'Hilfe zu holen.',
+          'Gesang in Trance, um für ihre Gemeinschaft bei den Geistern Rat und '
+          'Hilfe zu holen.',
   'numerologie':
       'In der Numerologie steht jede Zahl für eine Eigenschaft. Auch '
-      'Buchstaben bekommen Zahlen, und daraus liest man etwas über einen '
-      'Menschen und seinen Weg.',
+          'Buchstaben bekommen Zahlen, und daraus liest man etwas über einen '
+          'Menschen und seinen Weg.',
   'astrologie':
       'Die Astrologie liest aus dem Stand von Sonne, Mond und Planeten. '
-      'Grundlage ist das Geburtshoroskop, ein Bild des Himmels zum Zeitpunkt '
-      'deiner Geburt.',
-  'tarot':
-      'Tarot hat 78 Karten: 22 große und 56 kleine. Im 15. Jahrhundert '
+          'Grundlage ist das Geburtshoroskop, ein Bild des Himmels zum Zeitpunkt '
+          'deiner Geburt.',
+  'tarot': 'Tarot hat 78 Karten: 22 große und 56 kleine. Im 15. Jahrhundert '
       'spielte man damit in Norditalien. Zum Kartenlegen dienen sie erst '
       'seit dem 18. Jahrhundert.',
   'kristalle':
       'Seit Jahrtausenden tragen Menschen Steine als Schmuck und als Schutz. '
-      'In der Esoterik hat jeder Stein seine eigene Schwingung und gehört zu '
-      'einem Chakra. Messen konnte das bisher niemand.',
+          'In der Esoterik hat jeder Stein seine eigene Schwingung und gehört zu '
+          'einem Chakra. Messen konnte das bisher niemand.',
   'kabbala':
       'Die Kabbala ist die Mystik des Judentums. Ihr Lebensbaum zeigt zehn '
-      'Sefirot und 22 Pfade. So beschreibt sie, wie Gott in der Welt wirkt.',
+          'Sefirot und 22 Pfade. So beschreibt sie, wie Gott in der Welt wirkt.',
   'hermetik':
       'Die Hermetik beruft sich auf Hermes Trismegistos. In ihm verbinden '
-      'sich der griechische Gott Hermes und der ägyptische Gott Thot. Die '
-      'sieben Gesetze, die heute viele kennen, stammen aus dem Buch '
-      '„Kybalion“ von 1908.',
+          'sich der griechische Gott Hermes und der ägyptische Gott Thot. Die '
+          'sieben Gesetze, die heute viele kennen, stammen aus dem Buch '
+          '„Kybalion“ von 1908.',
   'yoga':
       'Yoga kommt aus Indien, und das Wort bedeutet Verbindung. Dazu gehören '
-      'Körperhaltungen, Atemübungen und Meditation. Das alte Ziel war, sich '
-      'vom Kreislauf der Wiedergeburt zu lösen.',
+          'Körperhaltungen, Atemübungen und Meditation. Das alte Ziel war, sich '
+          'vom Kreislauf der Wiedergeburt zu lösen.',
   'human design':
       'Human Design verbindet Astrologie, I-Ging, Kabbala und Chakren. Alan '
-      'Robert Krakower nannte sich Ra Uru Hu und erzählte, er habe es 1987 '
-      'von einer Stimme gehört. Dass Neutrinos aus dem All den Charakter '
-      'prägen, wie er schrieb, hat niemand nachgewiesen.',
+          'Robert Krakower nannte sich Ra Uru Hu und erzählte, er habe es 1987 '
+          'von einer Stimme gehört. Dass Neutrinos aus dem All den Charakter '
+          'prägen, wie er schrieb, hat niemand nachgewiesen.',
   'enneagramm':
       'Das Enneagramm ordnet Menschen neun Typen zu. Das Zeichen machte '
-      'Georges Gurdjieff bekannt, die neun Typen stammen von Óscar Ichazo '
-      'und Claudio Naranjo. Als Persönlichkeitstest ist es wissenschaftlich '
-      'umstritten.',
+          'Georges Gurdjieff bekannt, die neun Typen stammen von Óscar Ichazo '
+          'und Claudio Naranjo. Als Persönlichkeitstest ist es wissenschaftlich '
+          'umstritten.',
   'mudras':
       'Mudras sind Gesten mit den Händen. Du kennst sie von Buddha-Statuen, '
-      'aus dem indischen Tanz und aus dem Yoga. Die bekannteste ist Namaste, '
-      'bei der man die Hände vor der Brust zusammenlegt.',
+          'aus dem indischen Tanz und aus dem Yoga. Die bekannteste ist Namaste, '
+          'bei der man die Hände vor der Brust zusammenlegt.',
   'meridiane':
       'In der chinesischen Medizin sind Meridiane Bahnen, in denen die '
-      'Lebensenergie Qi fließt. Es gibt zwölf Hauptbahnen, und auf ihnen '
-      'liegen die Punkte der Akupunktur. Im Körper gefunden hat sie noch '
-      'niemand.',
+          'Lebensenergie Qi fließt. Es gibt zwölf Hauptbahnen, und auf ihnen '
+          'liegen die Punkte der Akupunktur. Im Körper gefunden hat sie noch '
+          'niemand.',
   'ikigai':
       'Ikigai ist japanisch und meint das, wofür es sich zu leben lohnt. In '
-      'Japan können das auch kleine Dinge sein. Die vier Kreise, die man oft '
-      'im Internet sieht, kamen erst später dazu und stammen nicht aus '
-      'Japan.',
+          'Japan können das auch kleine Dinge sein. Die vier Kreise, die man oft '
+          'im Internet sieht, kamen erst später dazu und stammen nicht aus '
+          'Japan.',
 };
 
 /// What the topic means for the user, a step for today and the fitting tool.

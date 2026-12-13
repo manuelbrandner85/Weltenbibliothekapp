@@ -169,8 +169,8 @@ class _VolkDetailScreenState extends State<VolkDetailScreen> {
           ..._stimmen(v),
           VerweisListe([
             ...?volkWege[v.id],
-            const Verweis('Was wirklich überliefert ist', 'erklaert',
-                'voelkerwissen'),
+            const Verweis(
+                'Was wirklich überliefert ist', 'erklaert', 'voelkerwissen'),
             const Verweis('Weisheit der Urvölker, acht Lektionen', 'lehre',
                 'weisheit_urvoelker'),
           ], titel: 'Weiter in der App'),

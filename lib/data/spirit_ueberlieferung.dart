@@ -202,8 +202,7 @@ const ueberlieferungen = <String, Ueberlieferung>{
         'gesungene Runenlaute, eine Binderune verbindet mehrere Runen an '
         'einem Stab. Wyrd ist das altenglische Wort für das, was einem '
         'geschieht.',
-    herkunft:
-        'Runen sind die Schrift der germanischen Völker, die ältesten '
+    herkunft: 'Runen sind die Schrift der germanischen Völker, die ältesten '
         'Inschriften sind aus dem 2. Jahrhundert. Die Namen kennen wir aus '
         'Gedichten des Mittelalters. Wie man vor 1500 Jahren mit Runen ein '
         'Orakel befragte, hat niemand aufgeschrieben. Die heutigen Deutungen '
@@ -217,8 +216,7 @@ const ueberlieferungen = <String, Ueberlieferung>{
     url: 'https://de.wikipedia.org/wiki/Runen',
   ),
   'iging': Ueberlieferung(
-    tradition:
-        'Aus sechs Würfen entsteht ein Zeichen aus durchgezogenen und '
+    tradition: 'Aus sechs Würfen entsteht ein Zeichen aus durchgezogenen und '
         'geteilten Linien. Es gibt 64 davon. Jedes beschreibt eine Lage, zum '
         'Beispiel den Anfang, das Warten oder den Streit, und rät zu einem '
         'Verhalten. Linien, die sich wandeln, zeigen auf ein zweites Zeichen.',
@@ -280,14 +278,12 @@ const ueberlieferungen = <String, Ueberlieferung>{
         'Menschen, die eine Aura sehen, beschreiben farbiges Licht um den '
         'Körper. Jede Farbe soll für eine Stimmung oder eine Anlage stehen, '
         'Rot etwa für Kraft und Blau für Ruhe.',
-    herkunft:
-        'Verbreitet hat die Vorstellung der Theosoph Charles Webster '
+    herkunft: 'Verbreitet hat die Vorstellung der Theosoph Charles Webster '
         'Leadbeater. Er ließ kurz nach 1900 in seinem Buch „Man Visible and '
         'Invisible“ farbige Tafeln der Aura drucken und verband sie später '
         'mit den Chakren. Die Reihe in Regenbogenfarben von heute geht auf '
         'ein Buch von Christopher Hills aus dem Jahr 1977 zurück.',
-    wirkung:
-        'In Versuchen konnten Menschen, die Auren sehen, nicht sagen, ob '
+    wirkung: 'In Versuchen konnten Menschen, die Auren sehen, nicht sagen, ob '
         'hinter einer Trennwand jemand stand. Dieses Quiz misst nichts. Es '
         'ordnet deine Antworten einer Farbe zu.',
     quelle: 'Wikipedia (englisch): Aura',
@@ -298,8 +294,7 @@ const ueberlieferungen = <String, Ueberlieferung>{
         'Nach dieser Lehre bleibt alles, was je gedacht und getan wurde, in '
         'einem großen Gedächtnis erhalten. Wer sich darauf einlässt, soll '
         'darin lesen können wie in einem Buch, auch über sein eigenes Leben.',
-    herkunft:
-        'Akasha ist das Sanskritwort für Himmel oder Äther. Die Chronik '
+    herkunft: 'Akasha ist das Sanskritwort für Himmel oder Äther. Die Chronik '
         'selbst ist aber keine indische Lehre. Helena Blavatsky sprach 1877 '
         'von Tafeln im Astrallicht, Charles Webster Leadbeater benutzte den '
         'Namen 1899. Bekannt machte ihn bei uns Rudolf Steiner mit seiner '
@@ -311,8 +306,7 @@ const ueberlieferungen = <String, Ueberlieferung>{
     url: 'https://de.wikipedia.org/wiki/Akasha-Chronik',
   ),
   'frequenzen': Ueberlieferung(
-    tradition:
-        'Bestimmte Töne sollen beruhigen, wach machen oder heilen. Oft '
+    tradition: 'Bestimmte Töne sollen beruhigen, wach machen oder heilen. Oft '
         'genannt werden 432 Hertz, 528 Hertz und die sogenannten '
         'Solfeggio-Töne. Binaurale Töne spielen rechts und links zwei leicht '
         'verschiedene Töne, das Gehirn hört daraus ein Schweben.',
@@ -392,8 +386,7 @@ const ueberlieferungen = <String, Ueberlieferung>{
     url: 'https://de.wikipedia.org/wiki/Yoga',
   ),
   'mantras': Ueberlieferung(
-    tradition:
-        'Ein Mantra ist eine Silbe, ein Wort oder ein Vers, den man '
+    tradition: 'Ein Mantra ist eine Silbe, ein Wort oder ein Vers, den man '
         'wiederholt, laut, leise oder nur in Gedanken. Der Klang soll den '
         'Geist sammeln und mit einer Gottheit oder Kraft verbinden.',
     herkunft:
@@ -402,20 +395,17 @@ const ueberlieferungen = <String, Ueberlieferung>{
         'Im Hinduismus ist Om die wichtigste Silbe, im Buddhismus und im '
         'Sikhismus gibt es eigene Mantras. Auch das Christentum kennt '
         'wiederholte Gebete, zum Beispiel das Jesusgebet.',
-    wirkung:
-        'Wiederholtes Sprechen macht den Atem ruhig und hält die Gedanken '
+    wirkung: 'Wiederholtes Sprechen macht den Atem ruhig und hält die Gedanken '
         'fest. Dafür musst du nichts Bestimmtes glauben.',
     quelle: 'Wikipedia: Mantra',
     url: 'https://de.wikipedia.org/wiki/Mantra',
   ),
   'enneagramm': Ueberlieferung(
-    tradition:
-        'Das Enneagramm beschreibt neun Typen. Jeder achtet auf etwas '
+    tradition: 'Das Enneagramm beschreibt neun Typen. Jeder achtet auf etwas '
         'anderes zuerst, zum Beispiel auf Fehler, auf andere Menschen oder '
         'auf Gefahr. Die Zahl daneben, die stärker ist, heißt Flügel. Eine '
         'Linie zeigt, von welchem Typ man sich etwas abschauen kann.',
-    herkunft:
-        'Das Zeichen mit den neun Punkten zeigte Georges Gurdjieff 1916 '
+    herkunft: 'Das Zeichen mit den neun Punkten zeigte Georges Gurdjieff 1916 '
         'seinen Schülern. Er sagte, er habe es bei Sufis gefunden, '
         'nachprüfen ließ sich das nicht. Mit neun Persönlichkeiten verband '
         'es erst in den 1960er-Jahren der Bolivianer Óscar Ichazo. Der '
@@ -432,15 +422,13 @@ const ueberlieferungen = <String, Ueberlieferung>{
         'Ikigai heißt ungefähr: das, wofür es sich zu leben lohnt. In Japan '
         'meint man damit oft kleine Dinge wie die Enkel, den Garten oder die '
         'Musik.',
-    herkunft:
-        'Das Wort steht schon im 14. Jahrhundert in einer japanischen '
+    herkunft: 'Das Wort steht schon im 14. Jahrhundert in einer japanischen '
         'Kriegschronik. Die Psychiaterin Mieko Kamiya schrieb 1966 ein viel '
         'gelesenes Buch darüber. Das Bild mit den vier Kreisen stammt nicht '
         'aus Japan. Es zeigte zuerst etwas anderes, den Lebenssinn nach '
         'Andrés Zuzunaga (2011), und Marc Winn schrieb das Wort Ikigai '
         'hinein.',
-    wirkung:
-        'Vier Fragen geben dir noch keinen Lebenssinn. Sie helfen dir, in '
+    wirkung: 'Vier Fragen geben dir noch keinen Lebenssinn. Sie helfen dir, in '
         'Ruhe zu sehen, was dir wichtig ist.',
     quelle: 'Wikipedia: Ikigai',
     url: 'https://de.wikipedia.org/wiki/Ikigai',
@@ -450,8 +438,7 @@ const ueberlieferungen = <String, Ueberlieferung>{
         'In der Handlesekunst steht die Herzlinie für Gefühle, die Kopflinie '
         'für das Denken, die Lebenslinie für die Kraft und die '
         'Schicksalslinie für den eigenen Weg.',
-    herkunft:
-        'Aus der Hand las man schon im alten Indien und in Babylon. Der '
+    herkunft: 'Aus der Hand las man schon im alten Indien und in Babylon. Der '
         'Pfarrer Johannes Indagine aus Steinheim am Main veröffentlichte '
         '1522 ein Lehrbuch, das auf Deutsch „Die Kunst der Chiromantzey“ '
         'hieß und lange nachgedruckt wurde. Die Deutungen in diesem Werkzeug '
@@ -467,8 +454,7 @@ const ueberlieferungen = <String, Ueberlieferung>{
     url: 'https://de.wikipedia.org/wiki/Handlesen',
   ),
   'krafttiere': Ueberlieferung(
-    tradition:
-        'Ein Krafttier ist in dieser Vorstellung ein Tier, das einen '
+    tradition: 'Ein Krafttier ist in dieser Vorstellung ein Tier, das einen '
         'Menschen begleitet und ihm eine Stärke zeigt. Man findet es im '
         'Traum, auf einer Trommelreise oder weil es einem immer wieder '
         'begegnet.',

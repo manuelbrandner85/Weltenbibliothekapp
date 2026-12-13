@@ -195,16 +195,15 @@ const tricks = {
 };
 
 /// The trick that fits a technique of the detector, null without one.
-Trick? trickFuer(String technik) =>
-    tricks[const {
-          'knappheit': 'knapp',
-          'sozial': 'gruppe',
-          'autoritaet': 'amt',
-          'schmeichelei': 'lob',
-          'geldanlage': 'prominente',
-          'nachgemacht': 'notlage',
-        }[technik] ??
-        technik];
+Trick? trickFuer(String technik) => tricks[const {
+      'knappheit': 'knapp',
+      'sozial': 'gruppe',
+      'autoritaet': 'amt',
+      'schmeichelei': 'lob',
+      'geldanlage': 'prominente',
+      'nachgemacht': 'notlage',
+    }[technik] ??
+    technik];
 
 class TrickScene {
   const TrickScene(

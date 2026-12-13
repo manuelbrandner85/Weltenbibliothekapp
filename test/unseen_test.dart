@@ -148,8 +148,8 @@ void main() {
   });
 
   test('quiz, files and sounds of the archive', () {
-    expect(archivePictures.where((p) => p.quiz).length,
-        greaterThanOrEqualTo(25));
+    expect(
+        archivePictures.where((p) => p.quiz).length, greaterThanOrEqualTo(25));
     expect(archiveFiles.length, 20);
     expect({for (final f in archiveFiles) f.seite(0)}.length, 20);
     for (final p in archivePictures) {
@@ -162,10 +162,11 @@ void main() {
   });
 
   for (final (name, screen) in <(String, Widget)>[
-    ('beings', const UnseenListScreen(
-        title: 'Lexikon der Wesen',
-        entries: unseenBeings,
-        arten: unseenArten)),
+    (
+      'beings',
+      const UnseenListScreen(
+          title: 'Lexikon der Wesen', entries: unseenBeings, arten: unseenArten)
+    ),
     ('file', ArchiveReadScreen(item: archiveFiles.first)),
     ('entry', UnseenEntryScreen(entry: unseenMore.first)),
   ]) {

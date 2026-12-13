@@ -211,8 +211,7 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
   ),
   'Krafttiere': SpiritToolInfo(
     subtitle: 'Tiere und ihre Bedeutung',
-    help:
-        'Such ein Tier und lies, was verschiedene Völker über es erzählen.',
+    help: 'Such ein Tier und lies, was verschiedene Völker über es erzählen.',
     words: 'tier totem schamane wolf adler bär',
   ),
   'Astralreisen': SpiritToolInfo(

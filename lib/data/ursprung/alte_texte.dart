@@ -52,43 +52,46 @@ const alteWerke = <AltesWerk>[
       original: [
         'בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ׃',
         'וְהָאָ֗רֶץ הָיְתָ֥ה תֹ֙הוּ֙ וָבֹ֔הוּ וְחֹ֖שֶׁךְ עַל־פְּנֵ֣י תְה֑וֹם '
-        'וְר֣וּחַ אֱלֹהִ֔ים מְרַחֶ֖פֶת עַל־פְּנֵ֥י הַמָּֽיִם׃',
+            'וְר֣וּחַ אֱלֹהִ֔ים מְרַחֶ֖פֶת עַל־פְּנֵ֥י הַמָּֽיִם׃',
         'וַיֹּ֥אמֶר אֱלֹהִ֖ים יְהִ֣י א֑וֹר וַֽיְהִי־אֽוֹר׃',
         'וַיַּ֧רְא אֱלֹהִ֛ים אֶת־הָא֖וֹר כִּי־ט֑וֹב וַיַּבְדֵּ֣ל אֱלֹהִ֔ים '
-        'בֵּ֥ין הָא֖וֹר וּבֵ֥ין הַחֹֽשֶׁךְ׃',
+            'בֵּ֥ין הָא֖וֹר וּבֵ֥ין הַחֹֽשֶׁךְ׃',
         'וַיִּקְרָ֨א אֱלֹהִ֤ים ׀ לָאוֹר֙ י֔וֹם וְלַחֹ֖שֶׁךְ קָ֣רָא לָ֑יְלָה '
-        'וַֽיְהִי־עֶ֥רֶב וַֽיְהִי־בֹ֖קֶר י֥וֹם אֶחָֽד׃',
+            'וַֽיְהִי־עֶ֥רֶב וַֽיְהִי־בֹ֖קֶר י֥וֹם אֶחָֽד׃',
       ],
       uebersetzung: [
         'Im Anfang schuf Gott den Himmel und die Erde.',
         'Und die Erde war öde und wüst, und Finsternis über dem Abgrund, und '
-        'Gottes Odem schwebte über den Wassern.',
+            'Gottes Odem schwebte über den Wassern.',
         'Da sprach Gott: Es werde Licht! Und es ward Licht.',
         'Und Gott sah, dass das Licht gut war. Und Gott schied zwischen dem '
-        'Licht und der Finsternis.',
+            'Licht und der Finsternis.',
         'Und Gott nannte das Licht Tag, und die Finsternis nannte er Nacht. '
-        'Und es ward Abend, und es ward Morgen, ein Tag.',
+            'Und es ward Abend, und es ward Morgen, ein Tag.',
       ],
-      quelleOriginal: QuelleInfo('Hebräische Wikisource, Text nach der Masora', 'https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C'
-        '_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94', lizenz: 'CC BY-SA'),
-      quelleUebersetzung: QuelleInfo('Joseph Wohlgemuth, 1899, bei Sefaria', 'https://www.sefaria.org/Genesis.1.1-5', lizenz: 'gemeinfrei'),
+      quelleOriginal: QuelleInfo(
+          'Hebräische Wikisource, Text nach der Masora',
+          'https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C'
+              '_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94',
+          lizenz: 'CC BY-SA'),
+      quelleUebersetzung: QuelleInfo('Joseph Wohlgemuth, 1899, bei Sefaria',
+          'https://www.sefaria.org/Genesis.1.1-5',
+          lizenz: 'gemeinfrei'),
     ),
     bild: AktenBild(
       datei: 'ursprung/texte/leningrad.webp',
       breite: 1018,
       hoehe: 1216,
-      text:
-          'Ein geschmücktes Blatt aus dem Codex Leningradensis von 1008, der '
+      text: 'Ein geschmücktes Blatt aus dem Codex Leningradensis von 1008, der '
           'ältesten vollständigen Handschrift der hebräischen Bibel.',
       herkunft: 'Shmuel ben Ya\'akov, gemeinfrei, Wikimedia Commons',
-      url:
-          'https://commons.wikimedia.org/wiki/File:Leningrad_Codex_Folio_474a'
+      url: 'https://commons.wikimedia.org/wiki/File:Leningrad_Codex_Folio_474a'
           '.jpg',
     ),
   ),
   AltesWerk(
     kurz: 'Das Schma ist das wichtigste Gebet im Judentum. Viele sprechen es '
-      'morgens und abends.',
+        'morgens und abends.',
     text: AltText(
       info: AltTextInfo(
         id: 'schma',
@@ -101,50 +104,54 @@ const alteWerke = <AltesWerk>[
       original: [
         'שְׁמַ֖ע יִשְׂרָאֵ֑ל יְהֹוָ֥ה אֱלֹהֵ֖ינוּ יְהֹוָ֥ה ׀ אֶחָֽד׃',
         'וְאָ֣הַבְתָּ֔ אֵ֖ת יְהֹוָ֣ה אֱלֹהֶ֑יךָ בְּכׇל־לְבָבְךָ֥ '
-        'וּבְכׇל־נַפְשְׁךָ֖ וּבְכׇל־מְאֹדֶֽךָ׃',
+            'וּבְכׇל־נַפְשְׁךָ֖ וּבְכׇל־מְאֹדֶֽךָ׃',
         'וְהָי֞וּ הַדְּבָרִ֣ים הָאֵ֗לֶּה אֲשֶׁ֨ר אָנֹכִ֧י מְצַוְּךָ֛ '
-        'הַיּ֖וֹם עַל־לְבָבֶֽךָ׃',
+            'הַיּ֖וֹם עַל־לְבָבֶֽךָ׃',
         'וְשִׁנַּנְתָּ֣ם לְבָנֶ֔יךָ וְדִבַּרְתָּ֖ בָּ֑ם בְּשִׁבְתְּךָ֤ '
-        'בְּבֵיתֶ֙ךָ֙ וּבְלֶכְתְּךָ֣ בַדֶּ֔רֶךְ וּֽבְשׇׁכְבְּךָ֖ '
-        'וּבְקוּמֶֽךָ׃',
+            'בְּבֵיתֶ֙ךָ֙ וּבְלֶכְתְּךָ֣ בַדֶּ֔רֶךְ וּֽבְשׇׁכְבְּךָ֖ '
+            'וּבְקוּמֶֽךָ׃',
         'וּקְשַׁרְתָּ֥ם לְא֖וֹת עַל־יָדֶ֑ךָ וְהָי֥וּ לְטֹטָפֹ֖ת בֵּ֥ין '
-        'עֵינֶֽיךָ׃',
+            'עֵינֶֽיךָ׃',
         'וּכְתַבְתָּ֛ם עַל־מְזֻז֥וֹת בֵּיתֶ֖ךָ וּבִשְׁעָרֶֽיךָ׃',
       ],
       uebersetzung: [
         'Höre, Israel, der Herr, unser Gott, ist ein einiges ewiges Wesen.',
         'Du sollst lieben den Herrn, deinen Gott, mit deinem ganzen Herzen, '
-        'mit deiner ganzen Seele und mit deiner ganzen Kraft.',
+            'mit deiner ganzen Seele und mit deiner ganzen Kraft.',
         'Diese Worte, die ich dir heute gebiete, sollen in deinem Herzen '
-        'sein.',
+            'sein.',
         'Du sollst sie einschärfen deinen Kindern und davon reden, wenn du '
-        'sitzest in deinem Hause und wenn du gehest auf dem Wege, wenn du '
-        'dich hinlegst und wenn du aufstehst.',
+            'sitzest in deinem Hause und wenn du gehest auf dem Wege, wenn du '
+            'dich hinlegst und wenn du aufstehst.',
         'Du sollst sie binden zum Wahrzeichen an deine Hand, und sie sollen '
-        'sein zum Denkmal zwischen deinen Augen.',
+            'sein zum Denkmal zwischen deinen Augen.',
         'Du sollst sie schreiben auf die Pfosten deines Hauses und an deine '
-        'Tore.',
+            'Tore.',
       ],
-      quelleOriginal: QuelleInfo('Hebräische Wikisource, Text nach der Masora', 'https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C'
-        '_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94', lizenz: 'CC BY-SA'),
-      quelleUebersetzung: QuelleInfo('Simon Bernfeld, 1902, bei Sefaria', 'https://www.sefaria.org/Deuteronomy.6.4-9', lizenz: 'gemeinfrei'),
+      quelleOriginal: QuelleInfo(
+          'Hebräische Wikisource, Text nach der Masora',
+          'https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C'
+              '_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94',
+          lizenz: 'CC BY-SA'),
+      quelleUebersetzung: QuelleInfo('Simon Bernfeld, 1902, bei Sefaria',
+          'https://www.sefaria.org/Deuteronomy.6.4-9',
+          lizenz: 'gemeinfrei'),
     ),
     bild: AktenBild(
       datei: 'ursprung/texte/nash.webp',
       breite: 751,
       hoehe: 1216,
-      text:
-          'Der Papyrus Nash aus Ägypten, etwa 2. Jahrhundert v. Chr. Unter '
+      text: 'Der Papyrus Nash aus Ägypten, etwa 2. Jahrhundert v. Chr. Unter '
           'den Zehn Geboten beginnt das Schma.',
       herkunft: 'gemeinfrei, Wikimedia Commons',
-      url:
-          'https://commons.wikimedia.org/wiki/File:2nd_century_Hebrew_decalog'
+      url: 'https://commons.wikimedia.org/wiki/File:2nd_century_Hebrew_decalog'
           'ue.jpg',
     ),
   ),
   AltesWerk(
-    kurz: 'Ein Lied des Vertrauens, das Menschen seit über zweitausend Jahren in '
-      'schweren Stunden sprechen.',
+    kurz:
+        'Ein Lied des Vertrauens, das Menschen seit über zweitausend Jahren in '
+        'schweren Stunden sprechen.',
     text: AltText(
       info: AltTextInfo(
         id: 'psalm23',
@@ -158,37 +165,42 @@ const alteWerke = <AltesWerk>[
         'מִזְמ֥וֹר לְדָוִ֑ד יְהֹוָ֥ה רֹ֝עִ֗י לֹ֣א אֶחְסָֽר׃',
         'בִּנְא֣וֹת דֶּ֭שֶׁא יַרְבִּיצֵ֑נִי עַל־מֵ֖י מְנֻח֣וֹת יְנַהֲלֵֽנִי׃',
         'נַפְשִׁ֥י יְשׁוֹבֵ֑ב יַֽנְחֵ֥נִי בְמַעְגְּלֵי־צֶ֝֗דֶק לְמַ֣עַן '
-        'שְׁמֽוֹ׃',
+            'שְׁמֽוֹ׃',
         'גַּ֤ם כִּֽי־אֵלֵ֨ךְ בְּגֵ֪יא צַלְמָ֡וֶת לֹא־אִ֘ירָ֤א רָ֗ע '
-        'כִּי־אַתָּ֥ה עִמָּדִ֑י שִׁבְטְךָ֥ וּ֝מִשְׁעַנְתֶּ֗ךָ הֵ֣מָּה '
-        'יְנַֽחֲמֻֽנִי׃',
+            'כִּי־אַתָּ֥ה עִמָּדִ֑י שִׁבְטְךָ֥ וּ֝מִשְׁעַנְתֶּ֗ךָ הֵ֣מָּה '
+            'יְנַֽחֲמֻֽנִי׃',
         'תַּעֲרֹ֬ךְ לְפָנַ֨י ׀ שֻׁלְחָ֗ן נֶ֥גֶד צֹרְרָ֑י דִּשַּׁ֥נְתָּ '
-        'בַשֶּׁ֥מֶן רֹ֝אשִׁ֗י כּוֹסִ֥י רְוָיָֽה׃',
+            'בַשֶּׁ֥מֶן רֹ֝אשִׁ֗י כּוֹסִ֥י רְוָיָֽה׃',
         'אַ֤ךְ ׀ ט֤וֹב וָחֶ֣סֶד יִ֭רְדְּפוּנִי כׇּל־יְמֵ֣י חַיָּ֑י '
-        'וְשַׁבְתִּ֥י בְּבֵית־יְ֝הֹוָ֗ה לְאֹ֣רֶךְ יָמִֽים׃',
+            'וְשַׁבְתִּ֥י בְּבֵית־יְ֝הֹוָ֗ה לְאֹ֣רֶךְ יָמִֽים׃',
       ],
       uebersetzung: [
         'Ein Psalm Davids. Der Herr ist mein Hirt, ich darbe nicht.',
         'Auf grasigen Auen lässt er mich lagern, an stillen Wassern gewährt '
-        'er mir Ruhe.',
+            'er mir Ruhe.',
         'Meine Seele labt er, er führt mich auf den Weg des Heils um seines '
-        'Namens willen.',
+            'Namens willen.',
         'Auch wenn ich im Tale des Todesschattens gehe, fürchte ich kein '
-        'Leid, denn du bist mit mir. Dein Stab und deine Krücke, sie flößen '
-        'mir Vertrauen ein.',
+            'Leid, denn du bist mit mir. Dein Stab und deine Krücke, sie flößen '
+            'mir Vertrauen ein.',
         'Du richtest vor mir einen Tisch an trotz meiner Bedränger; du '
-        'tränkst in Öl mein Haupt, mein Kelch fließt über.',
+            'tränkst in Öl mein Haupt, mein Kelch fließt über.',
         'Ja, nur Glück und Gnade folgen mir nach all meine Lebenstage, und '
-        'ich weile im Hause des Herrn für lange Zeit.',
+            'ich weile im Hause des Herrn für lange Zeit.',
       ],
-      quelleOriginal: QuelleInfo('Hebräische Wikisource, Text nach der Masora', 'https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C'
-        '_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94', lizenz: 'CC BY-SA'),
-      quelleUebersetzung: QuelleInfo('Simon Bernfeld, 1902, bei Sefaria', 'https://www.sefaria.org/Psalms.23.1-6', lizenz: 'gemeinfrei'),
+      quelleOriginal: QuelleInfo(
+          'Hebräische Wikisource, Text nach der Masora',
+          'https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C'
+              '_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94',
+          lizenz: 'CC BY-SA'),
+      quelleUebersetzung: QuelleInfo('Simon Bernfeld, 1902, bei Sefaria',
+          'https://www.sefaria.org/Psalms.23.1-6',
+          lizenz: 'gemeinfrei'),
     ),
   ),
   AltesWerk(
     kurz: 'Der Prediger zählt auf, was zum Leben gehört, das Schöne und das '
-      'Schwere.',
+        'Schwere.',
     text: AltText(
       info: AltTextInfo(
         id: 'kohelet3',
@@ -201,41 +213,46 @@ const alteWerke = <AltesWerk>[
       original: [
         'לַכֹּ֖ל זְמָ֑ן וְעֵ֥ת לְכׇל־חֵ֖פֶץ תַּ֥חַת הַשָּׁמָֽיִם׃',
         'עֵ֥ת לָלֶ֖דֶת וְעֵ֣ת לָמ֑וּת עֵ֣ת לָטַ֔עַת וְעֵ֖ת לַעֲק֥וֹר '
-        'נָטֽוּעַ׃',
+            'נָטֽוּעַ׃',
         'עֵ֤ת לַהֲרוֹג֙ וְעֵ֣ת לִרְפּ֔וֹא עֵ֥ת לִפְר֖וֹץ וְעֵ֥ת לִבְנֽוֹת׃',
         'עֵ֤ת לִבְכּוֹת֙ וְעֵ֣ת לִשְׂח֔וֹק עֵ֥ת סְפ֖וֹד וְעֵ֥ת רְקֽוֹד׃',
         'עֵ֚ת לְהַשְׁלִ֣יךְ אֲבָנִ֔ים וְעֵ֖ת כְּנ֣וֹס אֲבָנִ֑ים עֵ֣ת '
-        'לַחֲב֔וֹק וְעֵ֖ת לִרְחֹ֥ק מֵחַבֵּֽק׃',
+            'לַחֲב֔וֹק וְעֵ֖ת לִרְחֹ֥ק מֵחַבֵּֽק׃',
         'עֵ֤ת לְבַקֵּשׁ֙ וְעֵ֣ת לְאַבֵּ֔ד עֵ֥ת לִשְׁמ֖וֹר וְעֵ֥ת '
-        'לְהַשְׁלִֽיךְ׃',
+            'לְהַשְׁלִֽיךְ׃',
         'עֵ֤ת לִקְר֙וֹעַ֙ וְעֵ֣ת לִתְפּ֔וֹר עֵ֥ת לַחֲשׁ֖וֹת וְעֵ֥ת לְדַבֵּֽר׃',
         'עֵ֤ת לֶֽאֱהֹב֙ וְעֵ֣ת לִשְׂנֹ֔א עֵ֥ת מִלְחָמָ֖ה וְעֵ֥ת שָׁלֽוֹם׃',
       ],
       uebersetzung: [
         'Alles hat seine Zeit; seine Zeit hat jedes Ding unter dem Himmel.',
         'Es ist eine bestimmte Zeit für das Gebären und für das Sterben; '
-        'eine Zeit für das Pflanzen und für das Ausreißen des Gepflanzten.',
+            'eine Zeit für das Pflanzen und für das Ausreißen des Gepflanzten.',
         'Eine Zeit für das Erschlagen und für das Heilen, eine Zeit für das '
-        'Einreißen und für das Aufbauen.',
+            'Einreißen und für das Aufbauen.',
         'Eine Zeit zum Weinen und eine Zeit zum Lachen, eine Zeit zum Klagen '
-        'und eine Zeit zum Tanzen.',
+            'und eine Zeit zum Tanzen.',
         'Eine Zeit um Steine wegzuwerfen und eine um Steine aufzulesen; eine '
-        'Zeit zum Umarmen und eine Zeit sich von Umarmungen fern zu halten.',
+            'Zeit zum Umarmen und eine Zeit sich von Umarmungen fern zu halten.',
         'Eine Zeit zum Aufsuchen und eine Zeit zum Verlorengeben; eine Zeit '
-        'zum Aufbewahren und eine Zeit zum Wegwerfen.',
+            'zum Aufbewahren und eine Zeit zum Wegwerfen.',
         'Eine Zeit zum Zerreißen und eine zum Heften; eine Zeit zum '
-        'Schweigen und eine Zeit zum Reden.',
+            'Schweigen und eine Zeit zum Reden.',
         'Eine Zeit zum Lieben und eine Zeit zum Hassen, eine Zeit Krieg zu '
-        'führen und eine Zeit des Friedens.',
+            'führen und eine Zeit des Friedens.',
       ],
-      quelleOriginal: QuelleInfo('Hebräische Wikisource, Text nach der Masora', 'https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C'
-        '_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94', lizenz: 'CC BY-SA'),
-      quelleUebersetzung: QuelleInfo('Simon Bernfeld, 1902, bei Sefaria', 'https://www.sefaria.org/Ecclesiastes.3.1-8', lizenz: 'gemeinfrei'),
+      quelleOriginal: QuelleInfo(
+          'Hebräische Wikisource, Text nach der Masora',
+          'https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C'
+              '_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94',
+          lizenz: 'CC BY-SA'),
+      quelleUebersetzung: QuelleInfo('Simon Bernfeld, 1902, bei Sefaria',
+          'https://www.sefaria.org/Ecclesiastes.3.1-8',
+          lizenz: 'gemeinfrei'),
     ),
   ),
   AltesWerk(
     kurz: 'Babylon erzählte so von der Schöpfung. Süßwasser und Salzwasser '
-      'mischten sich, und daraus wurden die ersten Götter.',
+        'mischten sich, und daraus wurden die ersten Götter.',
     text: AltText(
       info: AltTextInfo(
         id: 'enuma',
@@ -269,16 +286,21 @@ const alteWerke = <AltesWerk>[
         'Da wurden gebildet die Götter in ihrer Mitte;',
         'Lachmu und Lachamu wurden ins Dasein gerufen.',
       ],
-      quelleOriginal: QuelleInfo('Umschrift der Keilschrift bei der SOAS in London', 'https://www.soas.ac.uk/baplar/recordings/babylonian-epic-creation-en'
-        'uma-elis-tablet-i-lines-1-20-read-ivan-hrusa'),
-      quelleUebersetzung: QuelleInfo('Arthur Ungnad, 1921', 'https://archive.org/details/diereligionderba00ungnuoft', lizenz: 'gemeinfrei'),
+      quelleOriginal: QuelleInfo(
+          'Umschrift der Keilschrift bei der SOAS in London',
+          'https://www.soas.ac.uk/baplar/recordings/babylonian-epic-creation-en'
+              'uma-elis-tablet-i-lines-1-20-read-ivan-hrusa'),
+      quelleUebersetzung: QuelleInfo('Arthur Ungnad, 1921',
+          'https://archive.org/details/diereligionderba00ungnuoft',
+          lizenz: 'gemeinfrei'),
     ),
-    hoeren: 'https://www.soas.ac.uk/baplar/recordings/babylonian-epic-creation-enum'
-      'a-elis-tablet-i-lines-1-20-read-ivan-hrusa',
+    hoeren:
+        'https://www.soas.ac.uk/baplar/recordings/babylonian-epic-creation-enum'
+        'a-elis-tablet-i-lines-1-20-read-ivan-hrusa',
   ),
   AltesWerk(
     kurz: 'Nach der Flut sitzt das Schiff auf einem Berg. Utnapischtim schickt '
-      'Vögel aus, wie später Noah in der Bibel.',
+        'Vögel aus, wie später Noah in der Bibel.',
     text: AltText(
       info: AltTextInfo(
         id: 'sintflut',
@@ -312,30 +334,33 @@ const alteWerke = <AltesWerk>[
         'der Rabe zog fort, sah das Versiegen des Wassers,',
         'frißt, wühlt, krächzt, kehrte nicht um!',
       ],
-      quelleOriginal: QuelleInfo('Umschrift der Keilschrift bei der SOAS in London', 'https://www.soas.ac.uk/baplar/recordings/epic-gilgames-standard-vers'
-        'ion-tablet-xi-lines-1-163-read-karl-hecker'),
-      quelleUebersetzung: QuelleInfo('Arthur Ungnad, 1911', 'https://archive.org/details/dasgilgameschepo00ungn', lizenz: 'gemeinfrei'),
+      quelleOriginal: QuelleInfo(
+          'Umschrift der Keilschrift bei der SOAS in London',
+          'https://www.soas.ac.uk/baplar/recordings/epic-gilgames-standard-vers'
+              'ion-tablet-xi-lines-1-163-read-karl-hecker'),
+      quelleUebersetzung: QuelleInfo('Arthur Ungnad, 1911',
+          'https://archive.org/details/dasgilgameschepo00ungn',
+          lizenz: 'gemeinfrei'),
     ),
     bild: AktenBild(
       datei: 'ursprung/zeit/fluttafel.webp',
       breite: 928,
       hoehe: 1000,
-      text:
-          'Die elfte Tafel des Gilgamesch-Epos aus Ninive mit der Erzählung '
+      text: 'Die elfte Tafel des Gilgamesch-Epos aus Ninive mit der Erzählung '
           'von der Flut.',
       herkunft: 'Photograph by Mike Peel (www.mikepeel.net)., CC BY-SA 4.0, '
           'Wikimedia Commons',
-      url:
-          'https://commons.wikimedia.org/wiki/File:British_Museum_Flood_Table'
+      url: 'https://commons.wikimedia.org/wiki/File:British_Museum_Flood_Table'
           't_1.jpg',
     ),
-    hoeren: 'https://www.soas.ac.uk/baplar/recordings/epic-gilgames-standard-versio'
-      'n-tablet-xi-lines-1-163-read-karl-hecker',
+    hoeren:
+        'https://www.soas.ac.uk/baplar/recordings/epic-gilgames-standard-versio'
+        'n-tablet-xi-lines-1-163-read-karl-hecker',
   ),
   AltesWerk(
     kurz: 'Vor dem Gericht des Osiris zählt der Tote auf, was er nicht getan '
-      'hat. Dabei liegt sein Herz auf der Waage gegenüber der Wahrheit. Den '
-      'Text in Hieroglyphen siehst du auf dem Papyrus.',
+        'hat. Dabei liegt sein Herz auf der Waage gegenüber der Wahrheit. Den '
+        'Text in Hieroglyphen siehst du auf dem Papyrus.',
     text: AltText(
       info: AltTextInfo(
         id: 'totenbuch',
@@ -345,12 +370,11 @@ const alteWerke = <AltesWerk>[
         sprachName: 'Ägyptisch',
         kultur: 'Altes Ägypten',
       ),
-      original: [
-      ],
+      original: [],
       uebersetzung: [
         'Gelobt seist du, du großer Gott, du Herr der beiden Wahrheiten.',
         'Ich bin zu dir gekommen, o mein Herr, damit ich deine Schönheit '
-        'schaue.',
+            'schaue.',
         'Ich habe keine Sünde gegen Menschen getan.',
         'Ich habe niemand bei seinem Vorgesetzten schlecht gemacht.',
         'Ich habe nicht hungern lassen.',
@@ -362,25 +386,27 @@ const alteWerke = <AltesWerk>[
         'Ich habe dem Hungrigen Brot gegeben und Wasser dem Durstigen',
         'und Kleider dem Nackten und eine Fähre dem Schiffslosen.',
       ],
-      quelleUebersetzung: QuelleInfo('Adolf Erman, Die ägyptische Religion, 1909', 'https://archive.org/details/agyptische-religion', lizenz: 'gemeinfrei'),
+      quelleUebersetzung: QuelleInfo(
+          'Adolf Erman, Die ägyptische Religion, 1909',
+          'https://archive.org/details/agyptische-religion',
+          lizenz: 'gemeinfrei'),
     ),
     bild: AktenBild(
       datei: 'ursprung/texte/totenbuch.webp',
       breite: 960,
       hoehe: 604,
-      text:
-          'Das Herz des Schreibers Hunefer wird gegen die Feder der Wahrheit '
+      text: 'Das Herz des Schreibers Hunefer wird gegen die Feder der Wahrheit '
           'gewogen, um 1275 v. Chr.',
       herkunft: 'Hunefer, gemeinfrei, Wikimedia Commons',
-      url:
-          'https://commons.wikimedia.org/wiki/File:El_pesado_del_coraz%C3%B3n'
+      url: 'https://commons.wikimedia.org/wiki/File:El_pesado_del_coraz%C3%B3n'
           '_en_el_Papiro_de_Hunefer.jpg',
     ),
     auszug: true,
   ),
   AltesWerk(
-    kurz: 'Ein sehr altes Lied über den Anfang der Welt. Es endet mit der Frage, '
-      'ob überhaupt jemand die Antwort kennt.',
+    kurz:
+        'Ein sehr altes Lied über den Anfang der Welt. Es endet mit der Frage, '
+        'ob überhaupt jemand die Antwort kennt.',
     text: AltText(
       info: AltTextInfo(
         id: 'nasadiya',
@@ -427,26 +453,29 @@ const alteWerke = <AltesWerk>[
         'Der auf sie schaut im höchsten Himmelsraume,',
         'der weiß allein es, oder weiß ers auch nicht?',
       ],
-      quelleOriginal: QuelleInfo('Sanskrit-Wikisource', 'https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%'
-        'E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A'
-        '4%A4%E0%A4%82_%E0%A5%A7%E0%A5%A6.%E0%A5%A7%E0%A5%A8%E0%A5%AF', lizenz: 'gemeinfrei'),
-      quelleUebersetzung: QuelleInfo('Hermann Graßmann, 1877', 'https://archive.org/details/india.history.resource.77386', lizenz: 'gemeinfrei'),
+      quelleOriginal: QuelleInfo(
+          'Sanskrit-Wikisource',
+          'https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%'
+              'E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A'
+              '4%A4%E0%A4%82_%E0%A5%A7%E0%A5%A6.%E0%A5%A7%E0%A5%A8%E0%A5%AF',
+          lizenz: 'gemeinfrei'),
+      quelleUebersetzung: QuelleInfo('Hermann Graßmann, 1877',
+          'https://archive.org/details/india.history.resource.77386',
+          lizenz: 'gemeinfrei'),
     ),
     bild: AktenBild(
       datei: 'ursprung/zeit/rigveda.webp',
       breite: 960,
       hoehe: 922,
-      text:
-          'Eine Handschrift des Rigveda aus dem frühen 19. Jahrhundert.',
+      text: 'Eine Handschrift des Rigveda aus dem frühen 19. Jahrhundert.',
       herkunft: 'gemeinfrei, Wikimedia Commons',
-      url:
-          'https://commons.wikimedia.org/wiki/File:Rigveda_MS2097.jpg',
+      url: 'https://commons.wikimedia.org/wiki/File:Rigveda_MS2097.jpg',
     ),
     auszug: true,
   ),
   AltesWerk(
     kurz: 'Das erste Lied des Rigveda. Agni ist das Feuer, das die Gaben der '
-      'Menschen zu den Göttern trägt.',
+        'Menschen zu den Göttern trägt.',
     text: AltText(
       info: AltTextInfo(
         id: 'agni',
@@ -513,25 +542,28 @@ const alteWerke = <AltesWerk>[
         'sowie der Vater seinem Sohn,',
         'Geleite uns zum Wohlergehn.',
       ],
-      quelleOriginal: QuelleInfo('Sanskrit-Wikisource', 'https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%'
-        'E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A'
-        '4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%A7', lizenz: 'gemeinfrei'),
-      quelleUebersetzung: QuelleInfo('Hermann Graßmann, 1877', 'https://archive.org/details/india.history.resource.77386', lizenz: 'gemeinfrei'),
+      quelleOriginal: QuelleInfo(
+          'Sanskrit-Wikisource',
+          'https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%'
+              'E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A'
+              '4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%A7',
+          lizenz: 'gemeinfrei'),
+      quelleUebersetzung: QuelleInfo('Hermann Graßmann, 1877',
+          'https://archive.org/details/india.history.resource.77386',
+          lizenz: 'gemeinfrei'),
     ),
     bild: AktenBild(
       datei: 'ursprung/zeit/rigveda.webp',
       breite: 960,
       hoehe: 922,
-      text:
-          'Eine Handschrift des Rigveda aus dem frühen 19. Jahrhundert.',
+      text: 'Eine Handschrift des Rigveda aus dem frühen 19. Jahrhundert.',
       herkunft: 'gemeinfrei, Wikimedia Commons',
-      url:
-          'https://commons.wikimedia.org/wiki/File:Rigveda_MS2097.jpg',
+      url: 'https://commons.wikimedia.org/wiki/File:Rigveda_MS2097.jpg',
     ),
   ),
   AltesWerk(
     kurz: 'Zarathustra stellt dem Weisen Herrn Fragen über die Welt. Das Lied '
-      'gehört zu den ältesten Texten des Avesta.',
+        'gehört zu den ältesten Texten des Avesta.',
     text: AltText(
       info: AltTextInfo(
         id: 'avesta',
@@ -559,30 +591,31 @@ const alteWerke = <AltesWerk>[
       ],
       uebersetzung: [
         'Das frage ich dich, sage mir aufrichtig, o Herr: Wer war der erste '
-        'Erzeuger und Vater des Asha (Gesetzes)? Wer machte der Sonne und '
-        'den Sternen ihre Bahn? Wer, daß der Mond zunimmt und bald abnimmt?',
+            'Erzeuger und Vater des Asha (Gesetzes)? Wer machte der Sonne und '
+            'den Sternen ihre Bahn? Wer, daß der Mond zunimmt und bald abnimmt?',
         '',
         'Das frage ich dich, sage mir aufrichtig, o Herr: Wer befestigte die '
-        'Erde unten und das Gewölk, auf daß es nicht herabfalle, wer (schuf) '
-        'Wasser und Pflanzen? Wer schirrte dem Wind und den Wolken die '
-        'beiden Renner?',
+            'Erde unten und das Gewölk, auf daß es nicht herabfalle, wer (schuf) '
+            'Wasser und Pflanzen? Wer schirrte dem Wind und den Wolken die '
+            'beiden Renner?',
         '',
         'Das frage ich dich, sage mir aufrichtig, o Herr: Welcher Künstler '
-        'schuf das Licht und die Finsternis? Welcher Künstler schuf den '
-        'Schlaf und das Wachen? Wer den Morgen, Mittag und die Nacht?',
+            'schuf das Licht und die Finsternis? Welcher Künstler schuf den '
+            'Schlaf und das Wachen? Wer den Morgen, Mittag und die Nacht?',
       ],
-      quelleOriginal: QuelleInfo('Umschrift bei avesta.org', 'http://www.avesta.org/yasna/y43to46.htm'),
-      quelleUebersetzung: QuelleInfo('Karl Friedrich Geldner, 1908', 'https://archive.org/details/religionsgeschi00geldgoog', lizenz: 'gemeinfrei'),
+      quelleOriginal: QuelleInfo('Umschrift bei avesta.org',
+          'http://www.avesta.org/yasna/y43to46.htm'),
+      quelleUebersetzung: QuelleInfo('Karl Friedrich Geldner, 1908',
+          'https://archive.org/details/religionsgeschi00geldgoog',
+          lizenz: 'gemeinfrei'),
     ),
     bild: AktenBild(
       datei: 'ursprung/texte/avesta.webp',
       breite: 1216,
       hoehe: 809,
-      text:
-          'Eine Handschrift des Avesta aus Yazd im Iran, 1647.',
+      text: 'Eine Handschrift des Avesta aus Yazd im Iran, 1647.',
       herkunft: 'Daderot, CC0, Wikimedia Commons',
-      url:
-          'https://commons.wikimedia.org/wiki/File:Videvdad_Sadah_(Zoroastria'
+      url: 'https://commons.wikimedia.org/wiki/File:Videvdad_Sadah_(Zoroastria'
           'n_religious_code),_opened_to_first_chapter,_unknown_copyist,_Yazd,'
           '_Iran,_1647_AD_-_British_Library,_London_-_DSC00550.jpg',
     ),
@@ -590,7 +623,7 @@ const alteWerke = <AltesWerk>[
   ),
   AltesWerk(
     kurz: 'Mit dem Wort Zorn beginnt die älteste lange Dichtung Europas. Sie '
-      'erzählt vom Krieg um Troja.',
+        'erzählt vom Krieg um Troja.',
     text: AltText(
       info: AltTextInfo(
         id: 'ilias1',
@@ -618,24 +651,26 @@ const alteWerke = <AltesWerk>[
         'Seit dem Tag, als erst durch bitteren Zank sich entzweiten',
         'Atreus’ Sohn, der Herrscher des Volks, und der edle Achilleus.',
       ],
-      quelleOriginal: QuelleInfo('Griechische Wikisource', 'https://el.wikisource.org/wiki/%CE%99%CE%BB%CE%B9%CE%AC%CF%82/%CE%91', lizenz: 'gemeinfrei'),
-      quelleUebersetzung: QuelleInfo('Johann Heinrich Voß, 1793, bei Zeno', 'http://www.zeno.org/Literatur/M/Homer/Epen/Ilias/1.+Gesang', lizenz: 'gemeinfrei'),
+      quelleOriginal: QuelleInfo('Griechische Wikisource',
+          'https://el.wikisource.org/wiki/%CE%99%CE%BB%CE%B9%CE%AC%CF%82/%CE%91',
+          lizenz: 'gemeinfrei'),
+      quelleUebersetzung: QuelleInfo('Johann Heinrich Voß, 1793, bei Zeno',
+          'http://www.zeno.org/Literatur/M/Homer/Epen/Ilias/1.+Gesang',
+          lizenz: 'gemeinfrei'),
     ),
     bild: AktenBild(
       datei: 'ursprung/texte/venetus.webp',
       breite: 561,
       hoehe: 782,
-      text:
-          'Ein Blatt der Handschrift Venetus A aus dem 10. Jahrhundert, der '
+      text: 'Ein Blatt der Handschrift Venetus A aus dem 10. Jahrhundert, der '
           'wichtigsten Abschrift der Ilias.',
       herkunft: 'gemeinfrei, Wikimedia Commons',
-      url:
-          'https://commons.wikimedia.org/wiki/File:VA024RN-0025.jpg',
+      url: 'https://commons.wikimedia.org/wiki/File:VA024RN-0025.jpg',
     ),
   ),
   AltesWerk(
     kurz: 'Zehn Jahre irrt Odysseus übers Meer, bis er nach Hause findet. So '
-      'ruft der Dichter die Muse an.',
+        'ruft der Dichter die Muse an.',
     text: AltText(
       info: AltTextInfo(
         id: 'odyssee1',
@@ -669,17 +704,23 @@ const alteWerke = <AltesWerk>[
         'Schlachteten; siehe, der Gott nahm ihnen den Tag der Zurückkunft.',
         'Sage hievon auch uns ein weniges, Tochter Kronions.',
       ],
-      quelleOriginal: QuelleInfo('Griechische Wikisource', 'https://el.wikisource.org/wiki/%CE%9F%CE%B4%CF%8D%CF%83%CF%83%CE%B5%'
-        'CE%B9%CE%B1/%CE%B1', lizenz: 'gemeinfrei'),
-      quelleUebersetzung: QuelleInfo('Johann Heinrich Voß, 1781, bei Zeno', 'http://www.zeno.org/Literatur/M/Homer/Epen/Odyssee/1.+Gesang', lizenz: 'gemeinfrei'),
+      quelleOriginal: QuelleInfo(
+          'Griechische Wikisource',
+          'https://el.wikisource.org/wiki/%CE%9F%CE%B4%CF%8D%CF%83%CF%83%CE%B5%'
+              'CE%B9%CE%B1/%CE%B1',
+          lizenz: 'gemeinfrei'),
+      quelleUebersetzung: QuelleInfo('Johann Heinrich Voß, 1781, bei Zeno',
+          'http://www.zeno.org/Literatur/M/Homer/Epen/Odyssee/1.+Gesang',
+          lizenz: 'gemeinfrei'),
     ),
   ),
   AltesWerk(
-    kurz: 'Das Buch Henoch erzählt von Engeln, die zu den Menschen herabsteigen. '
-      'Vollständig blieb es nur in Äthiopien erhalten. Der griechische Text '
-      'hier stammt aus einem Fund in Achmim in Ägypten, die deutsche Fassung '
-      'folgt dem äthiopischen. Darum weichen beide an einigen Stellen '
-      'voneinander ab.',
+    kurz:
+        'Das Buch Henoch erzählt von Engeln, die zu den Menschen herabsteigen. '
+        'Vollständig blieb es nur in Äthiopien erhalten. Der griechische Text '
+        'hier stammt aus einem Fund in Achmim in Ägypten, die deutsche Fassung '
+        'folgt dem äthiopischen. Darum weichen beide an einigen Stellen '
+        'voneinander ab.',
     text: AltText(
       info: AltTextInfo(
         id: 'henoch',
@@ -691,40 +732,43 @@ const alteWerke = <AltesWerk>[
       ),
       original: [
         'Λόγος εὐλογίας Ἑνώχ, καθὼς εὐλόγησεν ἐκλεκτοὺς δικαίους οἵτινες '
-        'ἔσονται εἰς ἡμέραν ἀνάγκης ἐξᾶραι πάντας τοὺς ἐχθρούς, καὶ '
-        'σωθήσονται δίκαιοι.',
+            'ἔσονται εἰς ἡμέραν ἀνάγκης ἐξᾶραι πάντας τοὺς ἐχθρούς, καὶ '
+            'σωθήσονται δίκαιοι.',
         'Καὶ ἀναλαβὼν τὴν παραβολὴν αὐτοῦ εἶπεν Ἑνώχ· ἄνθρωπος δίκαιός '
-        'ἐστιν, ὅρασις ἐκ θεοῦ αὐτῷ ἀνεῳγμένη ἦν.',
+            'ἐστιν, ὅρασις ἐκ θεοῦ αὐτῷ ἀνεῳγμένη ἦν.',
         'ὅτι ἔρχεται σὺν ταῖς μυριάσιν αὐτοῦ καὶ τοῖς ἁγίοις αὐτοῦ, ποιῆσαι '
-        'κρίσιν κατὰ πάντων.',
+            'κρίσιν κατὰ πάντων.',
       ],
       uebersetzung: [
         'Segenswort Henochs, wie er die Auserwählten und Gerechten segnete, '
-        'die am Tage der Trübsal vorhanden sein werden, der bestimmt ist, '
-        'alle Bösen und Gottlosen zu entfernen.',
+            'die am Tage der Trübsal vorhanden sein werden, der bestimmt ist, '
+            'alle Bösen und Gottlosen zu entfernen.',
         'Und Henoch hob nun an und sprach, ein gerechter Mann, dem die Augen '
-        'von Gott geöffnet waren.',
+            'von Gott geöffnet waren.',
         'Und siehe! er ist gekommen mit zehntausend Heiligen, Gericht zu '
-        'halten über sie.',
+            'halten über sie.',
       ],
-      quelleOriginal: QuelleInfo('Griechische Wikisource', 'https://el.wikisource.org/wiki/%CE%95%CE%BD%CF%8E%CF%87_%CE%91%27', lizenz: 'gemeinfrei'),
-      quelleUebersetzung: QuelleInfo('Johannes Flemming, 1901', 'https://archive.org/details/dasbuchhenochhrs00flemuoft', lizenz: 'gemeinfrei'),
+      quelleOriginal: QuelleInfo('Griechische Wikisource',
+          'https://el.wikisource.org/wiki/%CE%95%CE%BD%CF%8E%CF%87_%CE%91%27',
+          lizenz: 'gemeinfrei'),
+      quelleUebersetzung: QuelleInfo('Johannes Flemming, 1901',
+          'https://archive.org/details/dasbuchhenochhrs00flemuoft',
+          lizenz: 'gemeinfrei'),
     ),
     bild: AktenBild(
       datei: 'ursprung/texte/henoch.webp',
       breite: 686,
       hoehe: 888,
-      text:
-          'Eine äthiopische Handschrift des Buches Henoch.',
+      text: 'Eine äthiopische Handschrift des Buches Henoch.',
       herkunft: 'gemeinfrei, Wikimedia Commons',
-      url:
-          'https://commons.wikimedia.org/wiki/File:BL_Or_485_f._102r.png',
+      url: 'https://commons.wikimedia.org/wiki/File:BL_Or_485_f._102r.png',
     ),
     auszug: true,
   ),
   AltesWerk(
-    kurz: 'Vergil gab Rom seine Gründungssage. Aeneas flieht aus dem brennenden '
-      'Troja und findet in Italien eine neue Heimat.',
+    kurz:
+        'Vergil gab Rom seine Gründungssage. Aeneas flieht aus dem brennenden '
+        'Troja und findet in Italien eine neue Heimat.',
     text: AltText(
       info: AltTextInfo(
         id: 'aeneis1',
@@ -752,25 +796,28 @@ const alteWerke = <AltesWerk>[
         'Götter nach Latium führte: woher der Latiner Geschlecht ward,',
         'Und albanische Väter, und du, hochragende Roma.',
       ],
-      quelleOriginal: QuelleInfo('Lateinische Wikisource', 'https://la.wikisource.org/wiki/Aeneis/Liber_I', lizenz: 'gemeinfrei'),
-      quelleUebersetzung: QuelleInfo('Johann Heinrich Voß, 1799, bei Projekt Gutenberg-DE', 'https://projekt-gutenberg.org/authors/vergil/books/aeneis/chapter/2', lizenz: 'gemeinfrei'),
+      quelleOriginal: QuelleInfo('Lateinische Wikisource',
+          'https://la.wikisource.org/wiki/Aeneis/Liber_I',
+          lizenz: 'gemeinfrei'),
+      quelleUebersetzung: QuelleInfo(
+          'Johann Heinrich Voß, 1799, bei Projekt Gutenberg-DE',
+          'https://projekt-gutenberg.org/authors/vergil/books/aeneis/chapter/2',
+          lizenz: 'gemeinfrei'),
     ),
     bild: AktenBild(
       datei: 'ursprung/texte/vergil.webp',
       breite: 568,
       hoehe: 374,
-      text:
-          'Ein Bild aus dem Vergilius Vaticanus, einer Handschrift um das '
+      text: 'Ein Bild aus dem Vergilius Vaticanus, einer Handschrift um das '
           'Jahr 400.',
       herkunft: 'gemeinfrei, Wikimedia Commons',
-      url:
-          'https://commons.wikimedia.org/wiki/File:VaticanVergilFol073vTrojan'
+      url: 'https://commons.wikimedia.org/wiki/File:VaticanVergilFol073vTrojan'
           'Council.jpg',
     ),
   ),
   AltesWerk(
     kurz: 'Ovid sammelte rund 250 Sagen, in denen sich jemand verwandelt, in '
-      'einen Baum, einen Stern oder eine Blume.',
+        'einen Baum, einen Stern oder eine Blume.',
     text: AltText(
       info: AltTextInfo(
         id: 'metamorphosen1',
@@ -792,25 +839,28 @@ const alteWerke = <AltesWerk>[
         'Meinem Beginnen geneigt, und vom Uranfange der Schöpfung',
         'Führt bis auf unsere Zeit des Gedichts fortlaufenden Faden.',
       ],
-      quelleOriginal: QuelleInfo('Lateinische Wikisource', 'https://la.wikisource.org/wiki/Metamorphoses_(Ovidius)/Liber_I', lizenz: 'gemeinfrei'),
-      quelleUebersetzung: QuelleInfo('Reinhart Suchier, bei Zeno', 'http://www.zeno.org/Literatur/M/Ovid/Epos/Metamorphosen/Erstes+Buch', lizenz: 'gemeinfrei'),
+      quelleOriginal: QuelleInfo('Lateinische Wikisource',
+          'https://la.wikisource.org/wiki/Metamorphoses_(Ovidius)/Liber_I',
+          lizenz: 'gemeinfrei'),
+      quelleUebersetzung: QuelleInfo('Reinhart Suchier, bei Zeno',
+          'http://www.zeno.org/Literatur/M/Ovid/Epos/Metamorphosen/Erstes+Buch',
+          lizenz: 'gemeinfrei'),
     ),
     bild: AktenBild(
       datei: 'ursprung/texte/ovid.webp',
       breite: 814,
       hoehe: 1216,
-      text:
-          'Der Anfang der Metamorphosen in einem Druck aus Venedig von 1497.',
+      text: 'Der Anfang der Metamorphosen in einem Druck aus Venedig von 1497.',
       herkunft: 'Ovidius Naso, Publius, gemeinfrei, Wikimedia Commons',
-      url:
-          'https://commons.wikimedia.org/wiki/File:Ovidius_Naso_-_Metamorphos'
+      url: 'https://commons.wikimedia.org/wiki/File:Ovidius_Naso_-_Metamorphos'
           'es,_del_MCCCCLXXXXVII_Adi_X_del_mese_di_aprile_-_1583162_Carta_a1r'
           '.jpeg',
     ),
   ),
   AltesWerk(
-    kurz: 'Das einzige Heldenlied, das in althochdeutscher Sprache erhalten ist. '
-      'Zwei Mönche schrieben es auf die leeren Seiten eines anderen Buches.',
+    kurz:
+        'Das einzige Heldenlied, das in althochdeutscher Sprache erhalten ist. '
+        'Zwei Mönche schrieben es auf die leeren Seiten eines anderen Buches.',
     text: AltText(
       info: AltTextInfo(
         id: 'hildebrand',
@@ -844,24 +894,26 @@ const alteWerke = <AltesWerk>[
         'Mit wenigen Worten, wer sein Vater wäre',
         'Der Helden im Volke.',
       ],
-      quelleOriginal: QuelleInfo('Deutsche Wikisource', 'https://de.wikisource.org/wiki/Hildebrandslied', lizenz: 'gemeinfrei'),
-      quelleUebersetzung: QuelleInfo('Gotthold Bötticher, 1891', 'https://archive.org/details/hildebrandsliedundwaltharilied2ed', lizenz: 'gemeinfrei'),
+      quelleOriginal: QuelleInfo('Deutsche Wikisource',
+          'https://de.wikisource.org/wiki/Hildebrandslied',
+          lizenz: 'gemeinfrei'),
+      quelleUebersetzung: QuelleInfo('Gotthold Bötticher, 1891',
+          'https://archive.org/details/hildebrandsliedundwaltharilied2ed',
+          lizenz: 'gemeinfrei'),
     ),
     bild: AktenBild(
       datei: 'ursprung/texte/hildebrand.webp',
       breite: 800,
       hoehe: 1090,
-      text:
-          'Die erste Seite des Hildebrandsliedes, geschrieben um 830 in '
+      text: 'Die erste Seite des Hildebrandsliedes, geschrieben um 830 in '
           'Fulda.',
       herkunft: 'gemeinfrei, Wikimedia Commons',
-      url:
-          'https://commons.wikimedia.org/wiki/File:Hildebrandslied1.jpg',
+      url: 'https://commons.wikimedia.org/wiki/File:Hildebrandslied1.jpg',
     ),
   ),
   AltesWerk(
     kurz: 'Eine Seherin erzählt Odin, wie die Welt entstand und wie sie '
-      'untergehen wird. Das Lied eröffnet die Edda.',
+        'untergehen wird. Das Lied eröffnet die Edda.',
     text: AltText(
       info: AltTextInfo(
         id: 'voluspa',
@@ -901,27 +953,31 @@ const alteWerke = <AltesWerk>[
         'Nicht Erde fand sich noch Überhimmel,',
         'Gähnender Abgrund und Gras nirgend.',
       ],
-      quelleOriginal: QuelleInfo('Isländische Wikisource, Text nach Sophus Bugge', 'https://is.wikisource.org/wiki/V%C3%B6lusp%C3%A1', lizenz: 'gemeinfrei'),
-      quelleUebersetzung: QuelleInfo('Karl Simrock, 1876', 'https://de.wikisource.org/wiki/Die_Edda_(Simrock_1876)/%C3%84ltere_E'
-        'dda/V%C3%B6lusp%C3%A2', lizenz: 'gemeinfrei'),
+      quelleOriginal: QuelleInfo(
+          'Isländische Wikisource, Text nach Sophus Bugge',
+          'https://is.wikisource.org/wiki/V%C3%B6lusp%C3%A1',
+          lizenz: 'gemeinfrei'),
+      quelleUebersetzung: QuelleInfo(
+          'Karl Simrock, 1876',
+          'https://de.wikisource.org/wiki/Die_Edda_(Simrock_1876)/%C3%84ltere_E'
+              'dda/V%C3%B6lusp%C3%A2',
+          lizenz: 'gemeinfrei'),
     ),
     bild: AktenBild(
       datei: 'ursprung/texte/edda.webp',
       breite: 800,
       hoehe: 525,
-      text:
-          'Der Codex Regius aus Island, geschrieben um 1270. In ihm stehen '
+      text: 'Der Codex Regius aus Island, geschrieben um 1270. In ihm stehen '
           'die Lieder der Edda.',
       herkunft: 'gemeinfrei, Wikimedia Commons',
-      url:
-          'https://commons.wikimedia.org/wiki/File:Codex_Regius_of_Eddaic_Poe'
+      url: 'https://commons.wikimedia.org/wiki/File:Codex_Regius_of_Eddaic_Poe'
           'ms.jpg',
     ),
   ),
   AltesWerk(
     kurz: 'Das Buch der K’iche’ in Guatemala. Um 1701 schrieb ein spanischer '
-      'Mönch den Text ab, seither steht er in zwei Spalten. Die K’iche’ '
-      'leben heute noch dort und sprechen ihre Sprache.',
+        'Mönch den Text ab, seither steht er in zwei Spalten. Die K’iche’ '
+        'leben heute noch dort und sprechen ihre Sprache.',
     text: AltText(
       info: AltTextInfo(
         id: 'popolvuh',
@@ -946,24 +1002,27 @@ const alteWerke = <AltesWerk>[
         'Und dies ist das erste Wort, die erste Rede.',
         'Noch gab es keinen Menschen, kein Tier, keine Vögel, Fische, Krebse,',
         'keinen Baum, keinen Stein, keine Schlucht, kein Gras und keinen '
-        'Wald.',
+            'Wald.',
         'Nur der Himmel war da. Noch zeigte sich das Gesicht der Erde nicht.',
         'Nur das stille Meer war da und der ganze Raum des Himmels.',
       ],
-      quelleOriginal: QuelleInfo('Ausgabe von Charles Brasseur de Bourbourg, 1861', 'https://archive.org/details/popolvuhlelivres00bras', lizenz: 'gemeinfrei'),
-      quelleUebersetzung: QuelleInfo('Für diese App übertragen nach der spanischen Fassung von Francisco '
-        'Ximénez', 'https://archive.org/details/lashistoriasdelo00xim'),
+      quelleOriginal: QuelleInfo(
+          'Ausgabe von Charles Brasseur de Bourbourg, 1861',
+          'https://archive.org/details/popolvuhlelivres00bras',
+          lizenz: 'gemeinfrei'),
+      quelleUebersetzung: QuelleInfo(
+          'Für diese App übertragen nach der spanischen Fassung von Francisco '
+              'Ximénez',
+          'https://archive.org/details/lashistoriasdelo00xim'),
     ),
     bild: AktenBild(
       datei: 'ursprung/texte/popolvuh.webp',
       breite: 699,
       hoehe: 1000,
-      text:
-          'Die Abschrift des Popol Vuh von Francisco Ximénez, um 1701. Links '
+      text: 'Die Abschrift des Popol Vuh von Francisco Ximénez, um 1701. Links '
           'steht der Text auf K’iche’, rechts auf Spanisch.',
       herkunft: 'Francisco Ximénez, gemeinfrei, Wikimedia Commons',
-      url:
-          'https://commons.wikimedia.org/wiki/File:Popol_vuh.jpg',
+      url: 'https://commons.wikimedia.org/wiki/File:Popol_vuh.jpg',
     ),
   ),
 ];

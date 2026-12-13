@@ -283,7 +283,8 @@ const allVorhangCenters = <KartenOrt>[
   KartenOrt(
     name: 'Mont Pelerin Society',
     badge: 'MPS',
-    founded: 'April 1947 am Mont Pèlerin in der Schweiz, Friedrich August von Hayek',
+    founded:
+        'April 1947 am Mont Pèlerin in der Schweiz, Friedrich August von Hayek',
     influence: 'Wirtschaftsdenken',
     description:
         '1947 lud der Ökonom Friedrich von Hayek 36 Gleichgesinnte in ein Hotel über dem Genfersee ein. Sie waren überzeugt, dass der Staat nach dem Krieg zu viel lenkt, und wollten dem freien Markt wieder Geltung verschaffen. Daraus wurde ein dauerhaftes Netz von heute über 1000 Wissenschaftlern, Unternehmern und Publizisten.\n\nBeschlüsse fasst die Gesellschaft nicht, sie wirkt über Ideen und Bekanntschaften. Acht Mitglieder bekamen bis 2014 den Wirtschaftspreis im Gedenken an Alfred Nobel, unter ihnen Hayek und Milton Friedman. Ihre Gedanken prägten ab 1979 die Politik von Margaret Thatcher und Ronald Reagan.',
@@ -594,7 +595,8 @@ const allVorhangCenters = <KartenOrt>[
   KartenOrt(
     name: 'Atlantik-Brücke',
     badge: 'Atlantik-Brücke',
-    founded: '1952 in Hamburg, Eric M. Warburg, Marion Gräfin Dönhoff und andere',
+    founded:
+        '1952 in Hamburg, Eric M. Warburg, Marion Gräfin Dönhoff und andere',
     influence: 'Verbindung zwischen Deutschland und den USA',
     description:
         'Der Verein bringt deutsche und amerikanische Entscheider zusammen: Abgeordnete, Vorstände, Chefredakteure, Offiziere. Aufgenommen wirst du nur auf Vorschlag. Etwa 800 Menschen gehören dazu, dazu kommt ein Programm für junge Führungskräfte.\n\nKritisch gesehen wird vor allem, dass auch führende Journalisten Mitglied sind und damit denen nahestehen, über die sie berichten. Der Verein sagt, er diene dem Gespräch und vertrete keine Firmen. Vor der Wahl 2021 wurde bekannt, dass mehrere Parteispitzen dazugehörten. Den Vorstand und die Jahresberichte veröffentlicht der Verein selbst.',
@@ -2880,7 +2882,8 @@ const allVorhangCenters = <KartenOrt>[
   KartenOrt(
     name: 'ZDF',
     badge: 'ZDF',
-    founded: '1961 durch einen Vertrag der Bundesländer, Sendestart 1. April 1963',
+    founded:
+        '1961 durch einen Vertrag der Bundesländer, Sendestart 1. April 1963',
     influence: 'Zweites Deutsches Fernsehen',
     description:
         'Bundeskanzler Konrad Adenauer wollte einen Fernsehsender unter Einfluss der Bundesregierung. Das Bundesverfassungsgericht verbot das 1961. Danach gründeten die Länder das ZDF. Die Regel dahinter gilt noch heute: Rundfunk muss vom Staat unabhängig sein.\n\n2009 verhinderten Politiker im Verwaltungsrat, dass Chefredakteur Nikolaus Brender einen neuen Vertrag bekam. Das Gericht entschied 2014, dass zu viele Politiker in den Gremien saßen. Seither müssen mindestens zwei Drittel der Plätze an andere gehen.',

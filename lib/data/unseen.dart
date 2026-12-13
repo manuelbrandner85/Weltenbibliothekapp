@@ -885,13 +885,9 @@ const unseenBeings = [
       'Der Mensch hat zwei Seelen. Eine kann als Duppy zurückbleiben.',
       'Der Glaube kam mit verschleppten Menschen aus Westafrika. Neun Nächte Totenwache sollen helfen.',
       photo: 'assets/ghosts/duppy.webp'),
-  UnseenEntry(
-      'Alb',
-      'Deutschland',
-      'Sitzt nachts auf der Brust und drückt.',
+  UnseenEntry('Alb', 'Deutschland', 'Sitzt nachts auf der Brust und drückt.',
       'Daher kommt das Wort Albtraum. Dahinter steckt meist Schlafstarre.',
-      ki: 'vorhang/wesen_alb.webp',
-      wiki: 'Nachtalb'),
+      ki: 'vorhang/wesen_alb.webp', wiki: 'Nachtalb'),
   UnseenEntry(
       'Aufhocker',
       'Deutschland',
@@ -939,10 +935,7 @@ const unseenBeings = [
       'Schuppiges Tier mit kurzen Beinen und Katzenkopf.',
       'Viele Sichtungen, kein einziger Fund.',
       wiki: 'en:Tatzelwurm'),
-  UnseenEntry(
-      'Wolpertinger',
-      'Bayern',
-      'Hase mit Geweih und Flügeln.',
+  UnseenEntry('Wolpertinger', 'Bayern', 'Hase mit Geweih und Flügeln.',
       'Ein Scherz von Tierpräparatoren, den man Gästen zeigte.',
       wiki: 'Wolpertinger'),
   UnseenEntry(
@@ -1060,10 +1053,7 @@ const unseenBeings = [
       'Der Ruf ziehender Gänse klingt ähnlich.',
       ki: 'vorhang/wesen_cwn_annwn.webp',
       wiki: 'Cŵn Annwn'),
-  UnseenEntry(
-      'Ankou',
-      'Bretagne',
-      'Knecht des Todes mit knarrendem Wagen.',
+  UnseenEntry('Ankou', 'Bretagne', 'Knecht des Todes mit knarrendem Wagen.',
       'In bretonischen Kirchen ist er als Skelett dargestellt.',
       wiki: 'Ankou'),
   UnseenEntry(
@@ -1112,25 +1102,16 @@ const unseenBeings = [
   UnseenEntry('Nymphe', 'Griechenland', 'Geist von Quellen, Bäumen und Bergen.',
       'Ihnen waren echte Höhlen und Quellen geweiht.',
       wiki: 'Nymphe'),
-  UnseenEntry(
-      'Sirene',
-      'Griechenland',
-      'Ihr Gesang lockt Seeleute an.',
+  UnseenEntry('Sirene', 'Griechenland', 'Ihr Gesang lockt Seeleute an.',
       'In der Antike hatte sie einen Vogelleib, erst später einen Fischschwanz.',
       wiki: 'Sirene (Mythologie)'),
-  UnseenEntry(
-      'Vampir',
-      'Balkan',
-      'Toter, der Lebenden Blut nimmt.',
+  UnseenEntry('Vampir', 'Balkan', 'Toter, der Lebenden Blut nimmt.',
       'Um 1730 untersuchten österreichische Ärzte in Serbien Gräber und schrieben Berichte.',
       wiki: 'Vampir'),
   UnseenEntry('Vila', 'Slawische Völker', 'Schöne Frau der Wälder und Wolken.',
       'Sie hilft Helden, aber straft Wortbruch.',
       wiki: 'en:Supernatural beings in Slavic religion'),
-  UnseenEntry(
-      'Baba Jaga',
-      'Russland',
-      'Wohnt in einer Hütte auf Hühnerbeinen.',
+  UnseenEntry('Baba Jaga', 'Russland', 'Wohnt in einer Hütte auf Hühnerbeinen.',
       'Kann helfen oder fressen, je nachdem, wie man sich benimmt.',
       wiki: 'Baba Jaga'),
   UnseenEntry(
@@ -1186,10 +1167,7 @@ const unseenBeings = [
       'Dämon des Windes. Sein Bild schützte vor Schlimmerem.',
       'Kleine Figuren von ihm liegen in großen Museen.',
       wiki: 'Pazuzu'),
-  UnseenEntry(
-      'Edimmu',
-      'Mesopotamien',
-      'Geist eines Toten ohne Begräbnis.',
+  UnseenEntry('Edimmu', 'Mesopotamien', 'Geist eines Toten ohne Begräbnis.',
       'Steht auf Tontafeln und ist damit einer der ältesten Geister der Welt.',
       wiki: 'en:Edimmu'),
   UnseenEntry(
@@ -1198,13 +1176,9 @@ const unseenBeings = [
       'Teil der Seele, als Vogel mit Menschenkopf dargestellt.',
       'Auf unzähligen Grabbildern zu sehen.',
       wiki: 'en:Ancient Egyptian conception of the soul'),
-  UnseenEntry(
-      'Al',
-      'Kaukasus und Iran',
-      'Bedroht Mütter nach der Geburt.',
+  UnseenEntry('Al', 'Kaukasus und Iran', 'Bedroht Mütter nach der Geburt.',
       'Geburt war lange lebensgefährlich. Die Sage gab der Angst ein Gesicht.',
-      ki: 'vorhang/wesen_al.webp',
-      wiki: 'en:Al (folklore)'),
+      ki: 'vorhang/wesen_al.webp', wiki: 'en:Al (folklore)'),
   UnseenEntry(
       'Karakoncolos',
       'Türkei',
@@ -1272,13 +1246,9 @@ const unseenBeings = [
   UnseenEntry('Leyak', 'Bali', 'Nachtwesen mit fliegendem Kopf.',
       'Gehört zum Tanz um Rangda und Barong.',
       wiki: 'en:Leyak'),
-  UnseenEntry(
-      'Aswang',
-      'Philippinen',
-      'Am Tag Nachbar, in der Nacht Jäger.',
+  UnseenEntry('Aswang', 'Philippinen', 'Am Tag Nachbar, in der Nacht Jäger.',
       'In den 1950ern nutzte die US-Armee die Angst davor als Waffe.',
-      ki: 'vorhang/wesen_aswang.webp',
-      wiki: 'Aswang'),
+      ki: 'vorhang/wesen_aswang.webp', wiki: 'Aswang'),
   UnseenEntry(
       'Tikbalang',
       'Philippinen',
@@ -1297,16 +1267,12 @@ const unseenBeings = [
       'Fuchs, der nach langem Leben Mensch wird.',
       'In Japan heißt er Kitsune, in Korea Gumiho.',
       wiki: 'en:Huli jing'),
-  UnseenEntry(
-      'Nian',
-      'China',
-      'Untier, das zu Neujahr kommt.',
+  UnseenEntry('Nian', 'China', 'Untier, das zu Neujahr kommt.',
       'Rot, Lärm und Feuer vertreiben es, so erklärt man das Feuerwerk.',
       wiki: 'en:Nian'),
   UnseenEntry('Gumiho', 'Korea', 'Fuchs mit neun Schwänzen in Frauengestalt.',
       'Heute oft in koreanischen Serien.',
-      ki: 'vorhang/wesen_gumiho.webp',
-      wiki: 'Kumiho'),
+      ki: 'vorhang/wesen_gumiho.webp', wiki: 'Kumiho'),
   UnseenEntry('Dokkaebi', 'Korea', 'Kobold mit Zauberkeule, der gern ringt.',
       'Entsteht aus alten Dingen wie Besen.',
       wiki: 'Dokkaebi'),
@@ -1316,10 +1282,7 @@ const unseenBeings = [
   UnseenEntry('Tengu', 'Japan', 'Bergwesen mit langer Nase oder Schnabel.',
       'Galt als Lehrer der Schwertkunst.',
       wiki: 'Tengu'),
-  UnseenEntry(
-      'Kappa',
-      'Japan',
-      'Flusswesen mit Wasserschale auf dem Kopf.',
+  UnseenEntry('Kappa', 'Japan', 'Flusswesen mit Wasserschale auf dem Kopf.',
       'Verbeugt man sich, verbeugt es sich auch und verliert sein Wasser.',
       wiki: 'Kappa (Mythologie)'),
   UnseenEntry('Yuki Onna', 'Japan', 'Schneefrau, die Wanderer erfrieren lässt.',
@@ -1337,10 +1300,7 @@ const unseenBeings = [
   UnseenEntry('Baku', 'Japan', 'Frisst schlechte Träume.',
       'Kinder riefen es nach einem Albtraum dreimal.',
       wiki: 'en:Baku (mythology)'),
-  UnseenEntry(
-      'Bunyip',
-      'Australien',
-      'Wesen der Sümpfe mit lautem Ruf.',
+  UnseenEntry('Bunyip', 'Australien', 'Wesen der Sümpfe mit lautem Ruf.',
       'Vielleicht eine Erinnerung an ausgestorbene große Tiere. Sicher weiß das niemand.',
       wiki: 'Bunyip'),
   UnseenEntry('Patupaiarehe', 'Neuseeland', 'Hellhäutige Nebelwesen der Maori.',
@@ -1381,10 +1341,7 @@ const unseenBeings = [
   UnseenEntry('Egungun', 'Nigeria', 'Ahnen kehren in Masken zurück.',
       'Die Feste der Yoruba gibt es heute noch.',
       wiki: 'Egungun'),
-  UnseenEntry(
-      'Skinwalker',
-      'Navajo, USA',
-      'Mensch, der Tiergestalt annimmt.',
+  UnseenEntry('Skinwalker', 'Navajo, USA', 'Mensch, der Tiergestalt annimmt.',
       'Viele Navajo sprechen darüber nicht mit Fremden. Das achten wir.',
       wiki: 'en:Skin-walker'),
   UnseenEntry(
@@ -1399,16 +1356,10 @@ const unseenBeings = [
       'Geflügeltes Wesen in den Wäldern von New Jersey.',
       '1909 meldeten sich in einer Woche Hunderte Zeugen. Ein Teil war Schwindel.',
       wiki: 'Jersey Devil'),
-  UnseenEntry(
-      'Bigfoot',
-      'Nordamerika',
-      'Großer behaarter Waldmensch.',
+  UnseenEntry('Bigfoot', 'Nordamerika', 'Großer behaarter Waldmensch.',
       'Viele Spuren, kein Fund. Einige Spuren waren nachweislich gefälscht.',
       wiki: 'Bigfoot'),
-  UnseenEntry(
-      'Zombie',
-      'Haiti',
-      'Toter ohne eigenen Willen.',
+  UnseenEntry('Zombie', 'Haiti', 'Toter ohne eigenen Willen.',
       'Dahinter steht die Angst, auch nach dem Tod Sklave zu bleiben.',
       wiki: 'Zombie'),
   UnseenEntry('Loa', 'Haiti', 'Geister des Voodoo, die in Menschen einkehren.',
@@ -1448,8 +1399,7 @@ const unseenBeings = [
       wiki: 'en:Sedna (mythology)'),
   UnseenEntry('Qalupalik', 'Inuit', 'Wesen unter dem Eis, das Kinder mitnimmt.',
       'Warnte vor dünnem Eis.',
-      ki: 'vorhang/wesen_qalupalik.webp',
-      wiki: 'en:Qalupalik'),
+      ki: 'vorhang/wesen_qalupalik.webp', wiki: 'en:Qalupalik'),
 ];
 
 const unseenNearDeath = [
@@ -1462,7 +1412,8 @@ const unseenNearDeath = [
       quellen: [
         AktenQuelle('Nahtoderfahrung (Wikipedia)',
             'https://de.wikipedia.org/wiki/Nahtoderfahrung'),
-        AktenQuelle('Universität von Virginia, Abteilung für Wahrnehmungsforschung',
+        AktenQuelle(
+            'Universität von Virginia, Abteilung für Wahrnehmungsforschung',
             'https://med.virginia.edu/perceptual-studies/'),
       ]),
   UnseenEntry(
@@ -1559,8 +1510,7 @@ const unseenMore = [
       'Ein eigener Stoff oder ein eigenes Feld wurde bisher nicht gemessen. Dass Atem, Haltung und Ruhe auf Puls und Nerven wirken, zeigen Messungen.',
       wiki: 'Qi',
       quellen: [
-        AktenQuelle('Qi (Wikipedia)',
-            'https://de.wikipedia.org/wiki/Qi'),
+        AktenQuelle('Qi (Wikipedia)', 'https://de.wikipedia.org/wiki/Qi'),
       ]),
   UnseenEntry(
       'Aura und Chakren',
@@ -1589,7 +1539,8 @@ const unseenMore = [
       'Die Universität von Virginia sammelte seit den 1960er-Jahren über 2500 Fälle, begonnen von Ian Stevenson. Kritiker sehen Fehler bei Befragung und Übersetzung.',
       wiki: 'en:Reincarnation',
       quellen: [
-        AktenQuelle('Universität von Virginia, Abteilung für Wahrnehmungsforschung',
+        AktenQuelle(
+            'Universität von Virginia, Abteilung für Wahrnehmungsforschung',
             'https://med.virginia.edu/perceptual-studies/'),
       ]),
   UnseenEntry(
@@ -1655,8 +1606,8 @@ const unseenCalm = [
       'Alles wirkt größer und näher als am Tag.',
       'Licht an, beide Füße auf den Boden. Nenne laut fünf Dinge, die du siehst. Atme vier Sekunden ein und sechs Sekunden aus, zwei Minuten lang. Danach etwas Warmes trinken.',
       quellen: [
-        AktenQuelle('Telefonseelsorge Deutschland',
-            'https://www.telefonseelsorge.de/'),
+        AktenQuelle(
+            'Telefonseelsorge Deutschland', 'https://www.telefonseelsorge.de/'),
       ]),
   UnseenEntry(
       'Mit jemandem reden',
@@ -1665,8 +1616,8 @@ const unseenCalm = [
       'Deutschland: Telefonseelsorge 0800 111 0 111. Österreich: 142. Schweiz: 143. Wenn Stimmen dir etwas befehlen oder du in Gefahr bist: 112.',
       wiki: 'Telefonseelsorge',
       quellen: [
-        AktenQuelle('Telefonseelsorge Deutschland',
-            'https://www.telefonseelsorge.de/'),
+        AktenQuelle(
+            'Telefonseelsorge Deutschland', 'https://www.telefonseelsorge.de/'),
       ]),
   UnseenEntry(
       'Räuchern',
@@ -1688,15 +1639,12 @@ const unseenCalm = [
         AktenQuelle('Speisesalz (Wikipedia)',
             'https://de.wikipedia.org/wiki/Speisesalz'),
       ]),
-  UnseenEntry(
-      'Glocken und Lärm',
-      'Brauch',
-      'Lärm vertreibt böse Geister.',
+  UnseenEntry('Glocken und Lärm', 'Brauch', 'Lärm vertreibt böse Geister.',
       'Daher kommen Perchtenläufe und wohl auch der Lärm an Silvester.',
       wiki: 'Percht',
       quellen: [
-        AktenQuelle('Percht (Wikipedia)',
-            'https://de.wikipedia.org/wiki/Percht'),
+        AktenQuelle(
+            'Percht (Wikipedia)', 'https://de.wikipedia.org/wiki/Percht'),
       ]),
   UnseenEntry(
       'Abschied nehmen',

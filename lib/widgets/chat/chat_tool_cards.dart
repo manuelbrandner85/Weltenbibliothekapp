@@ -71,8 +71,7 @@ ToolKind? toolKind(String text) {
 
 /// Page of the app named by a line "app:source/id".
 Verweis? toolPage(String text, String label) {
-  final m =
-      RegExp(r'^app:([a-z]+)/(\S+)$', multiLine: true).firstMatch(text);
+  final m = RegExp(r'^app:([a-z]+)/(\S+)$', multiLine: true).firstMatch(text);
   if (m == null) return null;
   final v = Verweis(label, m.group(1)!, m.group(2)!);
   return verweisGibtEs(v) ? v : null;
@@ -161,8 +160,7 @@ class _ChatToolCardState extends State<ChatToolCard> {
         // Materie has its own question, so its answers stay apart too.
         '${widget.world == 'materie' ? 'materie-frage' : 'frage'}:'
             '${day.year}-${two(day.month)}-${two(day.day)}',
-      ToolKind.topic =>
-        'thema:${day.year}-${two(day.month)}-${two(day.day)}',
+      ToolKind.topic => 'thema:${day.year}-${two(day.month)}-${two(day.day)}',
       _ => null,
     };
     if (topic != null) _answers = SharedAnswers(topic)..addListener(_changed);
@@ -371,8 +369,8 @@ class _ChatToolCardState extends State<ChatToolCard> {
       for (final f in r.findings)
         Padding(
           padding: const EdgeInsets.only(top: 6),
-          child: Text('${f.technique.name}. ${f.technique.explain}',
-              style: _grey),
+          child:
+              Text('${f.technique.name}. ${f.technique.explain}', style: _grey),
         ),
       if (r.betrug) ...[
         const SizedBox(height: 12),
@@ -454,10 +452,8 @@ class _ChatToolCardState extends State<ChatToolCard> {
       Wrap(
         spacing: 8,
         children: [
-          if (url != null)
-            _button('Dokument öffnen', () => openSource(url)),
-          if (page != null)
-            _button(label, () => oeffneVerweis(context, page)),
+          if (url != null) _button('Dokument öffnen', () => openSource(url)),
+          if (page != null) _button(label, () => oeffneVerweis(context, page)),
           if (place != null)
             _button(
               'Auf der Karte zeigen',

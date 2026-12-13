@@ -38,7 +38,13 @@ Such dir beim nächsten Waldspaziergang einen frischen Baumstumpf. Zähle von au
 ''',
     category: 'Ausgraben und Datieren',
     type: 'research',
-    tags: ['Archäologie', 'Datierung', 'Ötzi', 'Jahresringe', 'Radiokohlenstoff'],
+    tags: [
+      'Archäologie',
+      'Datierung',
+      'Ötzi',
+      'Jahresringe',
+      'Radiokohlenstoff'
+    ],
     createdAt: DateTime(2026, 12, 13),
   ),
   KnowledgeEntry(
@@ -69,15 +75,20 @@ In den Museen liegen noch sehr viele Tafeln, die niemand übersetzt hat. Die mei
 ''',
     category: 'Schrift und Sprache',
     type: 'article',
-    tags: ['Keilschrift', 'Entzifferung', 'Gilgamesch', 'Mesopotamien', 'Schrift'],
+    tags: [
+      'Keilschrift',
+      'Entzifferung',
+      'Gilgamesch',
+      'Mesopotamien',
+      'Schrift'
+    ],
     createdAt: DateTime(2026, 12, 13),
   ),
   KnowledgeEntry(
     id: 'urs_003',
     world: 'ursprung',
     title: 'Das Sternchen vor dem Wort',
-    description:
-        'Vater, pater, pitar: Wer Wörter nebeneinanderlegt, hört eine '
+    description: 'Vater, pater, pitar: Wer Wörter nebeneinanderlegt, hört eine '
         'Sprache, die nie jemand aufgeschrieben hat. Wie das geht und wo die '
         'Grenzen liegen.',
     fullContent: '''

@@ -18,8 +18,8 @@ const _gold = Color(0xFFEBBE3A);
 const _text = TextStyle(color: Colors.white, fontSize: 16, height: 1.5);
 const _leise = TextStyle(color: Colors.white70, fontSize: 15, height: 1.5);
 
-void _geh(BuildContext context, Widget seite) => Navigator.push<void>(
-    context, MaterialPageRoute(builder: (_) => seite));
+void _geh(BuildContext context, Widget seite) =>
+    Navigator.push<void>(context, MaterialPageRoute(builder: (_) => seite));
 
 class KoerperspracheDecoderScreen extends StatefulWidget {
   const KoerperspracheDecoderScreen({super.key});
@@ -82,8 +82,10 @@ class _KoerperspracheDecoderScreenState
         if (treffer.isEmpty)
           const Padding(
             padding: EdgeInsets.only(top: 20),
-            child: Text('Dazu gibt es hier kein Zeichen. Versuch ein anderes '
-                'Wort, zum Beispiel „Hände“.', style: _text),
+            child: Text(
+                'Dazu gibt es hier kein Zeichen. Versuch ein anderes '
+                'Wort, zum Beispiel „Hände“.',
+                style: _text),
           ),
         for (final g in koerperGruppen)
           if (treffer.any((z) => z.gruppe == g)) ...[
@@ -120,8 +122,8 @@ class _KoerperspracheDecoderScreenState
               icon: Icons.school_outlined,
               label: 'Lügen erkennen',
               sub: 'Die Lektion dazu: was geht und was nicht',
-              onTap: () => _geh(
-                  context, const VorhangLessonScreen(moduleCode: 'V-17')),
+              onTap: () =>
+                  _geh(context, const VorhangLessonScreen(moduleCode: 'V-17')),
             ),
           ),
         ],
@@ -237,8 +239,10 @@ class _GesichterQuizScreenState extends State<GesichterQuizScreen> {
         world: WBWorld.vorhang,
         title: 'Gesichter lesen',
         children: [
-          Text('Du lagst bei $_richtig von ${gesichtFragen.length} Bildern '
-              'richtig.', style: _text.copyWith(fontSize: 18)),
+          Text(
+              'Du lagst bei $_richtig von ${gesichtFragen.length} Bildern '
+              'richtig.',
+              style: _text.copyWith(fontSize: 18)),
           const SizedBox(height: 10),
           const Text(
               'Im echten Leben ist es schwerer. Dort fehlt die Auswahl, und das '
@@ -290,9 +294,8 @@ class _GesichterQuizScreenState extends State<GesichterQuizScreen> {
                     i == f.richtig ? Colors.white : Colors.white60,
                 side: BorderSide(
                   width: _wahl != null && i == f.richtig ? 2 : 1,
-                  color: _wahl != null && i == f.richtig
-                      ? _gold
-                      : Colors.white24,
+                  color:
+                      _wahl != null && i == f.richtig ? _gold : Colors.white24,
                 ),
               ),
               onPressed: _wahl == null ? () => _waehle(i) : null,
@@ -306,8 +309,8 @@ class _GesichterQuizScreenState extends State<GesichterQuizScreen> {
         if (_wahl != null) ...[
           const SizedBox(height: 14),
           Text(f.erklaerung, style: _text),
-          QuelleLink('Tafel ${f.tafel} in Darwins Buch, 1872, gemeinfrei',
-              f.url),
+          QuelleLink(
+              'Tafel ${f.tafel} in Darwins Buch, 1872, gemeinfrei', f.url),
           const SizedBox(height: 14),
           FilledButton(
             style: knopf,

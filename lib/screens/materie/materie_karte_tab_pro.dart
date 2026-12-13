@@ -920,7 +920,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
         ],
 
         KartenAkten(location.akten,
-            world: WBWorld.materie, farbe: _getCategoryColor(location.category)),
+            world: WBWorld.materie,
+            farbe: _getCategoryColor(location.category)),
         KartenAuch(location.auch, farbe: _getCategoryColor(location.category)),
         KartenQuellen(location.sources),
 

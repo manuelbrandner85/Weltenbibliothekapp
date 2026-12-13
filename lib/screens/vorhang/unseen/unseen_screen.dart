@@ -182,12 +182,10 @@ class _UnseenScreenState extends State<UnseenScreen> {
           for (final (name, label, sub) in _materieFaelle)
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading:
-                  const Icon(Icons.location_on, color: Color(0xFFE8D6A0)),
+              leading: const Icon(Icons.location_on, color: Color(0xFFE8D6A0)),
               title: Text(label, style: _text),
               subtitle: Text(sub, style: _quiet),
-              trailing:
-                  const Icon(Icons.chevron_right, color: Colors.white38),
+              trailing: const Icon(Icons.chevron_right, color: Colors.white38),
               onTap: () => kartenOrtOeffnen(context, 'materie', name),
             ),
           head('Nachschlagen'),
@@ -222,8 +220,7 @@ class _UnseenScreenState extends State<UnseenScreen> {
             'bewusstsein_radiaesthesie',
             'bewusstsein_mandela',
           ])
-            if (aktenThema(id) case final AktenThema t)
-              _AktenZeile(t),
+            if (aktenThema(id) case final AktenThema t) _AktenZeile(t),
           head('Originale'),
           way('gespensterschiff', Icons.photo_library, 'Bilder, Filme, Akten',
               'Echte Aufnahmen mit Herkunft', const UnseenArchiveScreen()),
@@ -308,8 +305,8 @@ class _AktenZeile extends StatelessWidget {
       title: Text(thema.titel, style: _text),
       subtitle: Text(thema.kurz, style: _quiet),
       trailing: const Icon(Icons.chevron_right, color: Colors.white38),
-      onTap: () => _go(
-          context, AktenThemaScreen(world: WBWorld.vorhang, thema: thema)),
+      onTap: () =>
+          _go(context, AktenThemaScreen(world: WBWorld.vorhang, thema: thema)),
     );
   }
 }
@@ -541,8 +538,8 @@ class UnseenEntryScreen extends StatelessWidget {
             title: Text(akte.titel, style: _text),
             subtitle: const Text('Mehr dazu in den Akten', style: _quiet),
             trailing: const Icon(Icons.chevron_right, color: Colors.white38),
-            onTap: () => _go(context,
-                AktenThemaScreen(world: WBWorld.vorhang, thema: akte)),
+            onTap: () => _go(
+                context, AktenThemaScreen(world: WBWorld.vorhang, thema: akte)),
           ),
         ],
         if (related.isNotEmpty) ...[

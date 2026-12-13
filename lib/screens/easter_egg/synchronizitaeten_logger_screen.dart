@@ -150,7 +150,8 @@ class _SynchronizitaetenLoggerScreenState
       } else {
         if (mounted) {
           setState(() {
-            _aiInsight = 'Das hat nicht geklappt. Bitte versuch es später noch einmal.';
+            _aiInsight =
+                'Das hat nicht geklappt. Bitte versuch es später noch einmal.';
             _loadingAi = false;
           });
         }

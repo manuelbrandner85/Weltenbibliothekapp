@@ -13,8 +13,7 @@ const List<Lehre> lehrenNeu = [
     lessons: [
       Lektion(
         title: "Was genau wird behauptet?",
-        kern:
-            "Du kannst nur prüfen, was als klarer Satz dasteht.",
+        kern: "Du kannst nur prüfen, was als klarer Satz dasteht.",
         erklaerung:
             "Viele Nachrichten bestehen aus Stimmung und Andeutung. „Sie wollen uns alles nehmen“ lässt sich nicht nachsehen. „Das Gesetz verbietet ab Januar Bargeld über 1.000 Euro“ dagegen schon. Wenn du die Aussage in einen einfachen Satz mit Wer, Was und Wann übersetzt, merkst du oft sofort, ob überhaupt etwas Prüfbares übrig bleibt.",
         schritte: [
@@ -30,8 +29,7 @@ const List<Lehre> lehrenNeu = [
       ),
       Lektion(
         title: "Wer hat es zuerst gesagt?",
-        kern:
-            "Geh zurück, bis du beim Ursprung stehst.",
+        kern: "Geh zurück, bis du beim Ursprung stehst.",
         erklaerung:
             "Hundert Seiten mit derselben Meldung sind oft nur eine Quelle, hundertmal abgeschrieben. Wichtig ist das Original: die Studie, das Gesetz, die Rede, das Aktenblatt. Dort steht häufig etwas anderes oder Vorsichtigeres als in der Überschrift. Fehlt jeder Hinweis auf den Ursprung, ist das selbst schon eine Auskunft.",
         schritte: [
@@ -115,8 +113,7 @@ const List<Lehre> lehrenNeu = [
       ),
       Lektion(
         title: "Wenn etwas offen bleibt",
-        kern:
-            "„Das weiß ich nicht“ ist eine gute Antwort.",
+        kern: "„Das weiß ich nicht“ ist eine gute Antwort.",
         erklaerung:
             "Nicht alles lässt sich klären. Akten sind gesperrt, Zeugen widersprechen sich, Messungen fehlen. Dann ist es ehrlicher, die Frage offenzulassen, als eine Lücke mit einer Geschichte zu füllen. Aus „Es wurde nie erklärt“ folgt nicht, dass eine bestimmte Erklärung stimmt. Es folgt nur, dass man weiter fragen darf.",
         schritte: [
@@ -206,8 +203,7 @@ const List<Lehre> lehrenNeu = [
       ),
       Lektion(
         title: "Der Punkt, an dem es kippt",
-        kern:
-            "Manches ändert sich lange kaum und dann auf einmal.",
+        kern: "Manches ändert sich lange kaum und dann auf einmal.",
         erklaerung:
             "Wasser wird bei 99 Grad immer heißer und bei 100 Grad zu Dampf. Ein Waldsee bleibt jahrelang klar, obwohl Dünger hineinläuft, und wird dann in einem Sommer trüb. Zurück geht es oft nicht auf demselben Weg. Man muss viel mehr Dünger weglassen, als vorher nötig war, damit er klar geblieben wäre.",
         schritte: [
@@ -266,8 +262,7 @@ const List<Lehre> lehrenNeu = [
       ),
       Lektion(
         title: "Mischen statt am Stück",
-        kern:
-            "Wer Aufgaben mischt, lernt, das Richtige auszuwählen.",
+        kern: "Wer Aufgaben mischt, lernt, das Richtige auszuwählen.",
         erklaerung:
             "Zwanzig gleiche Aufgaben hintereinander gehen schnell leicht von der Hand. In der Prüfung oder im Leben steht aber niemand daneben und sagt, welcher Weg jetzt gefragt ist. Wechselst du beim Üben zwischen verschiedenen Arten, machst du zuerst mehr Fehler und kannst es am Ende besser.",
         schritte: [
@@ -278,8 +273,7 @@ const List<Lehre> lehrenNeu = [
         ],
         beispiel:
             "Ein Gitarrist übt nicht eine Stunde denselben Griff, sondern wechselt zwischen drei Liedern. Nach zwei Wochen greift er sicherer um.",
-        uebung:
-            "Misch heute zwei Dinge, die du sonst getrennt übst.",
+        uebung: "Misch heute zwei Dinge, die du sonst getrennt übst.",
       ),
       Lektion(
         title: "Fehler sind das Signal",
@@ -295,8 +289,7 @@ const List<Lehre> lehrenNeu = [
         ],
         beispiel:
             "Vor dem Museumsbesuch raten Kinder, wie schwer ein Mammutzahn ist. Die Zahl an der Tafel vergessen sie danach nie wieder.",
-        uebung:
-            "Rate heute bei drei Dingen zuerst, bevor du sie nachsiehst.",
+        uebung: "Rate heute bei drei Dingen zuerst, bevor du sie nachsiehst.",
       ),
       Lektion(
         title: "Eins nach dem anderen",
@@ -317,8 +310,7 @@ const List<Lehre> lehrenNeu = [
       ),
       Lektion(
         title: "Bewegung und Pausen",
-        kern:
-            "Lernen geht nach dem Lernen weiter.",
+        kern: "Lernen geht nach dem Lernen weiter.",
         erklaerung:
             "Beim Sitzen und Starren ermüdet die Aufmerksamkeit. Ein kurzer Gang an der frischen Luft bringt sie oft zurück. In einer ruhigen Pause spielt das Gehirn gerade Gelerntes noch einmal ab, so zeigen es Messungen. Wer die Pause mit neuen Bildern am Telefon füllt, nimmt ihm diese Zeit.",
         schritte: [
@@ -365,8 +357,7 @@ const List<Lehre> lehrenNeu = [
     lessons: [
       Lektion(
         title: "Der unsichtbare Ring",
-        kern:
-            "Wärst du auch dann gerecht, wenn es niemand sehen könnte?",
+        kern: "Wärst du auch dann gerecht, wenn es niemand sehen könnte?",
         erklaerung:
             "Im zweiten Buch erzählt Glaukon von dem Hirten Gyges. Er findet einen Ring, der unsichtbar macht, verführt die Königin, tötet den König und nimmt sich das Reich. Glaukon behauptet: Jeder würde so handeln. Menschen seien nur gerecht, weil sie Strafe fürchten. Platon braucht das ganze Buch, um darauf zu antworten. Für ihn ist Unrecht wie eine Krankheit der Seele, auch wenn es keiner merkt.",
         schritte: [
@@ -377,13 +368,11 @@ const List<Lehre> lehrenNeu = [
         ],
         beispiel:
             "Im leeren Bus liegt eine Geldbörse. Niemand sieht zu. Was du jetzt tust, sagt dir mehr über dich als jedes Lob.",
-        uebung:
-            "Tu heute etwas Gutes und erzähl niemandem davon.",
+        uebung: "Tu heute etwas Gutes und erzähl niemandem davon.",
       ),
       Lektion(
         title: "Die Höhle",
-        kern:
-            "Wir halten leicht die Schatten für die Welt.",
+        kern: "Wir halten leicht die Schatten für die Welt.",
         erklaerung:
             "Menschen sitzen gefesselt in einer Höhle und sehen nur Schatten an der Wand. Einer wird befreit, dreht sich um und steigt hinauf ins Licht. Es blendet ihn, und er braucht lange, bis er etwas erkennt. Als er zurückkehrt und davon erzählt, lachen ihn die anderen aus. Das steht am Anfang des siebenten Buches. Es erklärt, warum Lernen wehtun kann und warum man dabei Geduld mit anderen braucht.",
         schritte: [
@@ -433,8 +422,7 @@ const List<Lehre> lehrenNeu = [
       ),
       Lektion(
         title: "Die edle Lüge und die Zensur",
-        kern:
-            "Auch ein großer Denker kann Gefährliches vorschlagen.",
+        kern: "Auch ein großer Denker kann Gefährliches vorschlagen.",
         erklaerung:
             "Platons beste Stadt ist kein Ort, an dem du leben möchtest. Dichter werden zensiert, Kinder den Eltern genommen, und den Bürgern erzählt man im dritten Buch eine Lüge, damit sie ihren Platz annehmen. Manche lesen das als ernsten Plan, andere als Gedankenspiel. Karl Popper sah darin 1945 einen Vorläufer der Diktatur.",
         schritte: [

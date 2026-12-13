@@ -28,8 +28,7 @@ const zeitleiste = <ZeitEintrag>[
         'kann die Physik nicht sagen. Genau dort beginnen auch die '
         'Schöpfungsgeschichten der Völker.',
     quellen: [
-      AktenQuelle(
-          'Europäische Weltraumagentur: Planck und das erste Licht',
+      AktenQuelle('Europäische Weltraumagentur: Planck und das erste Licht',
           'https://sci.esa.int/web/planck'),
     ],
     bilder: [
@@ -37,12 +36,10 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'lektionen/u-01.webp',
         breite: 1216,
         hoehe: 608,
-        text:
-            'Das älteste Licht des Weltalls als Karte des ganzen Himmels. '
+        text: 'Das älteste Licht des Weltalls als Karte des ganzen Himmels. '
             'Rot ist es eine Spur wärmer, blau eine Spur kälter.',
         herkunft: 'ESA, Planck Collaboration, CC BY 4.0',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Cosmic_Microwave_Backgro'
+        url: 'https://commons.wikimedia.org/wiki/File:Cosmic_Microwave_Backgro'
             'und_(CMB).jpeg',
       ),
     ],
@@ -62,8 +59,7 @@ const zeitleiste = <ZeitEintrag>[
         'solchen Sternen. Jeder kleine rote Punkt auf dem Bild des '
         'Webb-Teleskops ist eine ganze Galaxie aus früher Zeit.',
     quellen: [
-      AktenQuelle(
-          'NASA: Das Webb-Teleskop und die ersten Sterne',
+      AktenQuelle('NASA: Das Webb-Teleskop und die ersten Sterne',
           'https://science.nasa.gov/mission/webb/'),
     ],
     bilder: [
@@ -71,12 +67,10 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/jwst.webp',
         breite: 1192,
         hoehe: 1216,
-        text:
-            'Das erste tiefe Bild des Webb-Teleskops von 2022. Fast jeder '
+        text: 'Das erste tiefe Bild des Webb-Teleskops von 2022. Fast jeder '
             'Punkt ist eine Galaxie.',
         herkunft: 'NASA, ESA, CSA, and STScI, gemeinfrei, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Webb%27s_First_Deep_Fiel'
+        url: 'https://commons.wikimedia.org/wiki/File:Webb%27s_First_Deep_Fiel'
             'd.jpg',
       ),
     ],
@@ -96,8 +90,7 @@ const zeitleiste = <ZeitEintrag>[
         'Tauri. In den dunklen Ringen entstehen wahrscheinlich gerade '
         'Planeten.',
     quellen: [
-      AktenQuelle(
-          'Europäische Südsternwarte: Planeten im Entstehen',
+      AktenQuelle('Europäische Südsternwarte: Planeten im Entstehen',
           'https://www.eso.org/public/germany/news/eso1436/'),
     ],
     bilder: [
@@ -105,12 +98,10 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/hltau.webp',
         breite: 1216,
         hoehe: 1216,
-        text:
-            'Die Scheibe um den jungen Stern HL Tauri, aufgenommen mit der '
+        text: 'Die Scheibe um den jungen Stern HL Tauri, aufgenommen mit der '
             'Anlage ALMA in Chile.',
         herkunft: 'ALMA (ESO/NAOJ/NRAO), CC BY 4.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:HL_Tau_protoplanetary_di'
+        url: 'https://commons.wikimedia.org/wiki/File:HL_Tau_protoplanetary_di'
             'sk.jpg',
       ),
     ],
@@ -128,8 +119,7 @@ const zeitleiste = <ZeitEintrag>[
         'Erde zusammenstieß. Aus den Trümmern wurde der Mond.\n\nEr hält die '
         'Erdachse ruhig. Ohne ihn würden die Jahreszeiten stark schwanken.',
     quellen: [
-      AktenQuelle(
-          'NASA: Wie der Mond entstand',
+      AktenQuelle('NASA: Wie der Mond entstand',
           'https://science.nasa.gov/moon/formation/'),
     ],
     bilder: [
@@ -137,18 +127,14 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/mond.webp',
         breite: 1216,
         hoehe: 1155,
-        text:
-            'Der Vollmond von der Erde aus.',
+        text: 'Der Vollmond von der Erde aus.',
         herkunft: 'Gregory H. Revera, CC BY-SA 3.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg',
       ),
     ],
     verweise: [
       Verweis(
-          'Sternenhimmel heute',
-          'werkzeug',
-          'ursprung/Sternenhimmel heute'),
+          'Sternenhimmel heute', 'werkzeug', 'ursprung/Sternenhimmel heute'),
     ],
   ),
   ZeitEintrag(
@@ -165,8 +151,7 @@ const zeitleiste = <ZeitEintrag>[
         'solche Matten noch heute. Wie aus Stoffen ohne Leben das erste '
         'Lebewesen wurde, ist offen.',
     quellen: [
-      AktenQuelle(
-          'UNESCO: Shark Bay in Westaustralien',
+      AktenQuelle('UNESCO: Shark Bay in Westaustralien',
           'https://whc.unesco.org/en/list/578/'),
     ],
     bilder: [
@@ -174,12 +159,10 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/stromatolith.webp',
         breite: 1216,
         hoehe: 857,
-        text:
-            'Ein Stromatolith aus Westaustralien, rund 3,5 Milliarden Jahre '
+        text: 'Ein Stromatolith aus Westaustralien, rund 3,5 Milliarden Jahre '
             'alt.',
         herkunft: 'Didier Descouens, CC BY-SA 4.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Stromatolithe_Pal%C3%A9o'
+        url: 'https://commons.wikimedia.org/wiki/File:Stromatolithe_Pal%C3%A9o'
             'arch%C3%A9en_-_MNHT.PAL.2009.10.1.jpg',
       ),
     ],
@@ -199,8 +182,7 @@ const zeitleiste = <ZeitEintrag>[
         'Lebewesen war das Gas giftig. Für uns ist es der Grund, dass wir '
         'atmen.',
     quellen: [
-      AktenQuelle(
-          'Lyons und andere 2014: Der Aufstieg des Sauerstoffs',
+      AktenQuelle('Lyons und andere 2014: Der Aufstieg des Sauerstoffs',
           'https://doi.org/10.1038/nature13068'),
     ],
     bilder: [
@@ -208,11 +190,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/baendererz.webp',
         breite: 1000,
         hoehe: 664,
-        text:
-            'Gebändertes Eisenerz in der Dales-Schlucht in Westaustralien.',
+        text: 'Gebändertes Eisenerz in der Dales-Schlucht in Westaustralien.',
         herkunft: 'Graeme Churchard, CC BY 2.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Banded_iron_formation_Da'
+        url: 'https://commons.wikimedia.org/wiki/File:Banded_iron_formation_Da'
             'les_Gorge.jpg',
       ),
     ],
@@ -234,18 +214,16 @@ const zeitleiste = <ZeitEintrag>[
       AktenQuelle(
           'Smithsonian: Die Kambrische Explosion',
           'https://naturalhistory.si.edu/education/teaching-resources/life-sc'
-          'ience/early-life-earth-animal-origins'),
+              'ience/early-life-earth-animal-origins'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/anomalocaris.webp',
         breite: 855,
         hoehe: 1216,
-        text:
-            'Versteinerter Anomalocaris aus Kanada.',
+        text: 'Versteinerter Anomalocaris aus Kanada.',
         herkunft: 'Chris Woodrich, CC BY-SA 4.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Anomalocaris_canadensis_'
+        url: 'https://commons.wikimedia.org/wiki/File:Anomalocaris_canadensis_'
             '(TMP_2023.003.0003),_Royal_Tyrrell_Museum,_Drumheller,_Alberta,_'
             '2025-07-13.jpg',
       ),
@@ -267,8 +245,7 @@ const zeitleiste = <ZeitEintrag>[
         'überlebten und hatten nun Platz. Auch die Vögel sind Nachkommen der '
         'Dinosaurier.',
     quellen: [
-      AktenQuelle(
-          'Alvarez und andere 1980: Ein Einschlag als Ursache',
+      AktenQuelle('Alvarez und andere 1980: Ein Einschlag als Ursache',
           'https://doi.org/10.1126/science.208.4448.1095'),
     ],
     bilder: [
@@ -276,12 +253,10 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/chicxulub.webp',
         breite: 715,
         hoehe: 799,
-        text:
-            'Karte der Halbinsel Yucatán nach Radardaten der NASA. Die '
+        text: 'Karte der Halbinsel Yucatán nach Radardaten der NASA. Die '
             'gestrichelte Linie folgt dem Rand des Kraters von Chicxulub.',
         herkunft: 'NASA/JPL-Caltech, modified b, gemeinfrei, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Yucatan_chix_crater.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Yucatan_chix_crater.jpg',
       ),
     ],
   ),
@@ -299,8 +274,7 @@ const zeitleiste = <ZeitEintrag>[
         'hatten ein kleines Gehirn und gingen trotzdem auf zwei Beinen wie '
         'wir. Das aufrechte Gehen kam also lange vor dem großen Kopf.',
     quellen: [
-      AktenQuelle(
-          'Masao und andere 2016: Neue Fußspuren in Laetoli',
+      AktenQuelle('Masao und andere 2016: Neue Fußspuren in Laetoli',
           'https://doi.org/10.7554/eLife.19568'),
     ],
     bilder: [
@@ -308,11 +282,10 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/laetoli.webp',
         breite: 667,
         hoehe: 1000,
-        text:
-            'Fußspuren in Laetoli, freigelegt 2015.',
-        herkunft: 'Fidelis T Masao and colleagues, CC BY 4.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Test-pit_L8_at_Laetoli_S'
+        text: 'Fußspuren in Laetoli, freigelegt 2015.',
+        herkunft:
+            'Fidelis T Masao and colleagues, CC BY 4.0, Wikimedia Commons',
+        url: 'https://commons.wikimedia.org/wiki/File:Test-pit_L8_at_Laetoli_S'
             'ite_S.jpg',
       ),
     ],
@@ -331,8 +304,7 @@ const zeitleiste = <ZeitEintrag>[
         'häufig.\n\nMit einer scharfen Kante konnte man Fleisch schneiden '
         'und Knochen öffnen. Die Form blieb eine Million Jahre fast gleich.',
     quellen: [
-      AktenQuelle(
-          'Harmand und andere 2015: Werkzeuge aus Lomekwi',
+      AktenQuelle('Harmand und andere 2015: Werkzeuge aus Lomekwi',
           'https://doi.org/10.1038/nature14464'),
     ],
     bilder: [
@@ -340,12 +312,10 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/geroellgeraet.webp',
         breite: 1216,
         hoehe: 912,
-        text:
-            'Ein einfaches Werkzeug aus der Olduvai-Schlucht. Wenige Schläge '
+        text: 'Ein einfaches Werkzeug aus der Olduvai-Schlucht. Wenige Schläge '
             'gaben dem Stein eine scharfe Kante.',
         herkunft: 'Archaeomoonwalker, CC BY 3.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Olduvai_Chopper.JPG',
+        url: 'https://commons.wikimedia.org/wiki/File:Olduvai_Chopper.JPG',
       ),
     ],
   ),
@@ -363,8 +333,7 @@ const zeitleiste = <ZeitEintrag>[
         'Meter groß. Sie ging aufrecht und konnte wahrscheinlich noch gut '
         'klettern. Ihr Original liegt in Addis Abeba.',
     quellen: [
-      AktenQuelle(
-          'UNESCO: Das untere Tal des Awash',
+      AktenQuelle('UNESCO: Das untere Tal des Awash',
           'https://whc.unesco.org/en/list/10/'),
     ],
     bilder: [
@@ -372,12 +341,10 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/lucy.webp',
         breite: 504,
         hoehe: 1216,
-        text:
-            'Die gefundenen Knochen von Lucy als Nachbildung. Etwa zwei '
+        text: 'Die gefundenen Knochen von Lucy als Nachbildung. Etwa zwei '
             'Fünftel des Skeletts sind erhalten.',
         herkunft: '120, CC BY 2.5, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Reconstruction_of_the_fo'
+        url: 'https://commons.wikimedia.org/wiki/File:Reconstruction_of_the_fo'
             'ssil_skeleton_of_%22Lucy%22_the_Australopithecus_afarensis.jpg',
       ),
     ],
@@ -396,8 +363,7 @@ const zeitleiste = <ZeitEintrag>[
         'seiner Art waren die ersten, die Afrika verließen. Ihre Spuren '
         'findet man bis nach Java.',
     quellen: [
-      AktenQuelle(
-          'UNESCO: Die Nationalparks am Turkana-See',
+      AktenQuelle('UNESCO: Die Nationalparks am Turkana-See',
           'https://whc.unesco.org/en/list/801/'),
     ],
     bilder: [
@@ -405,11 +371,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/turkana.webp',
         breite: 426,
         hoehe: 1216,
-        text:
-            'Das Skelett des Jungen vom Turkana-See in einem Museum.',
+        text: 'Das Skelett des Jungen vom Turkana-See in einem Museum.',
         herkunft: 'Claire Houck, CC BY-SA 2.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Turkana_Boy.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Turkana_Boy.jpg',
       ),
     ],
   ),
@@ -427,8 +391,7 @@ const zeitleiste = <ZeitEintrag>[
         'weich. Vor allem schenkte es den Abend: Man saß zusammen. Viele '
         'vermuten, dass dort das Erzählen begann.',
     quellen: [
-      AktenQuelle(
-          'Berna und andere 2012: Feuer in der Wonderwerk-Höhle',
+      AktenQuelle('Berna und andere 2012: Feuer in der Wonderwerk-Höhle',
           'https://doi.org/10.1073/pnas.1117620109'),
     ],
   ),
@@ -446,11 +409,9 @@ const zeitleiste = <ZeitEintrag>[
         'ihnen Kinder. Menschen, deren Familien nicht allein aus Afrika '
         'stammen, tragen bis heute etwa zwei Prozent ihres Erbguts in sich.',
     quellen: [
-      AktenQuelle(
-          'Green und andere 2010: Das Erbgut der Neandertaler',
+      AktenQuelle('Green und andere 2010: Das Erbgut der Neandertaler',
           'https://doi.org/10.1126/science.1188021'),
-      AktenQuelle(
-          'Neanderthal Museum in Mettmann',
+      AktenQuelle('Neanderthal Museum in Mettmann',
           'https://www.neanderthal.de/de/start.html'),
     ],
     bilder: [
@@ -458,12 +419,10 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/neandertaler.webp',
         breite: 1216,
         hoehe: 912,
-        text:
-            'Das Schädeldach aus dem Neandertal, gefunden 1856. Nach ihm ist '
+        text: 'Das Schädeldach aus dem Neandertal, gefunden 1856. Nach ihm ist '
             'die Menschenart benannt.',
         herkunft: 'Eunostos, CC BY-SA 4.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Calotte_cr%C3%A2nienne,_'
+        url: 'https://commons.wikimedia.org/wiki/File:Calotte_cr%C3%A2nienne,_'
             'type_de_l%27esp%C3%A8ce_Homo_neanderthalensis,_vall%C3%A9e_de_N%'
             'C3%A9ander.jpg',
       ),
@@ -483,8 +442,7 @@ const zeitleiste = <ZeitEintrag>[
         'denken viele, dass unsere Art in mehreren Gegenden Afrikas zugleich '
         'entstand und sich immer wieder mischte.',
     quellen: [
-      AktenQuelle(
-          'Hublin und andere 2017: Neue Funde aus Jebel Irhoud',
+      AktenQuelle('Hublin und andere 2017: Neue Funde aus Jebel Irhoud',
           'https://doi.org/10.1038/nature22336'),
     ],
     bilder: [
@@ -492,12 +450,10 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/irhoud.webp',
         breite: 1143,
         hoehe: 1216,
-        text:
-            'Schädel aus Jebel Irhoud in Marokko, ausgestellt in einem '
+        text: 'Schädel aus Jebel Irhoud in Marokko, ausgestellt in einem '
             'Museum in Washington.',
         herkunft: 'Jonathan Chen, CC BY-SA 4.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Jebel_Irhoud-1_NMNH.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Jebel_Irhoud-1_NMNH.jpg',
       ),
     ],
   ),
@@ -516,14 +472,11 @@ const zeitleiste = <ZeitEintrag>[
         'kommt auf rund 200.000 Jahre. Wer so etwas baut, plant voraus und '
         'jagt gemeinsam.',
     quellen: [
-      AktenQuelle(
-          'Hutson und andere 2025: Das neue Alter der Speere',
+      AktenQuelle('Hutson und andere 2025: Das neue Alter der Speere',
           'https://doi.org/10.1126/sciadv.adv0752'),
-      AktenQuelle(
-          'Leder und andere 2024: Das Holzhandwerk von Schöningen',
+      AktenQuelle('Leder und andere 2024: Das Holzhandwerk von Schöningen',
           'https://doi.org/10.1073/pnas.2320484121'),
-      AktenQuelle(
-          'Forschungsmuseum Schöningen',
+      AktenQuelle('Forschungsmuseum Schöningen',
           'https://forschungsmuseum-schoeningen.de/'),
     ],
     bilder: [
@@ -531,11 +484,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/schoeningen.webp',
         breite: 944,
         hoehe: 1216,
-        text:
-            'Speere und Wurfhölzer aus Schöningen.',
+        text: 'Speere und Wurfhölzer aus Schöningen.',
         herkunft: 'Matthias Vogel, CC BY 4.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Sch%C3%B6ningen_wooden_a'
+        url: 'https://commons.wikimedia.org/wiki/File:Sch%C3%B6ningen_wooden_a'
             'rtifacts_Lower_Palaeolithic.jpg',
       ),
     ],
@@ -554,11 +505,9 @@ const zeitleiste = <ZeitEintrag>[
         'Jemand wollte etwas zeigen. Was das Muster hieß, werden wir nie '
         'erfahren.',
     quellen: [
-      AktenQuelle(
-          'UNESCO: Die Entstehung des modernen menschlichen Verhaltens',
+      AktenQuelle('UNESCO: Die Entstehung des modernen menschlichen Verhaltens',
           'https://whc.unesco.org/en/list/1723/'),
-      AktenQuelle(
-          'Henshilwood und andere 2018: Eine Zeichnung aus Blombos',
+      AktenQuelle('Henshilwood und andere 2018: Eine Zeichnung aus Blombos',
           'https://doi.org/10.1038/s41586-018-0514-3'),
     ],
     bilder: [
@@ -566,11 +515,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/blombos.webp',
         breite: 800,
         hoehe: 1200,
-        text:
-            'Die Blombos-Höhle an der Küste Südafrikas.',
+        text: 'Die Blombos-Höhle an der Küste Südafrikas.',
         herkunft: 'Vincent Mourre / Inrap, CC BY-SA 3.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Blombos.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Blombos.jpg',
       ),
     ],
   ),
@@ -596,11 +543,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/toba.webp',
         breite: 1216,
         hoehe: 810,
-        text:
-            'Der Tobasee auf Sumatra liegt im Krater des alten Vulkans.',
+        text: 'Der Tobasee auf Sumatra liegt im Krater des alten Vulkans.',
         herkunft: 'Bisajunisa, CC BY-SA 4.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Lake_Toba_and_the_surrou'
+        url: 'https://commons.wikimedia.org/wiki/File:Lake_Toba_and_the_surrou'
             'nding_hills.jpg',
       ),
     ],
@@ -628,12 +573,10 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/sulawesi.webp',
         breite: 1216,
         hoehe: 912,
-        text:
-            'Hände in der Höhle Pettakere auf Sulawesi. Die Farbe wurde um '
+        text: 'Hände in der Höhle Pettakere auf Sulawesi. Die Farbe wurde um '
             'die aufgelegte Hand gesprüht.',
         herkunft: 'Cahyo, CC BY-SA 3.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Hands_in_Pettakere_Cave.'
+        url: 'https://commons.wikimedia.org/wiki/File:Hands_in_Pettakere_Cave.'
             'jpg',
       ),
     ],
@@ -653,32 +596,25 @@ const zeitleiste = <ZeitEintrag>[
         'dieser Menschen leben bis heute dort. Sie sagen von sich selbst, '
         'dass sie schon immer da waren.',
     quellen: [
-      AktenQuelle(
-          'Clarkson und andere 2017: Madjedbebe',
+      AktenQuelle('Clarkson und andere 2017: Madjedbebe',
           'https://doi.org/10.1038/nature22968'),
       AktenQuelle(
-          'UNESCO: Die Willandra-Seen',
-          'https://whc.unesco.org/en/list/167/'),
+          'UNESCO: Die Willandra-Seen', 'https://whc.unesco.org/en/list/167/'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/mungo.webp',
         breite: 1216,
         hoehe: 912,
-        text:
-            'Der trockene Mungo-See in Australien. An seinem Ufer lebten '
+        text: 'Der trockene Mungo-See in Australien. An seinem Ufer lebten '
             'schon vor über 40.000 Jahren Menschen.',
         herkunft: 'RegionVisitor90, CC0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Mungo_National_Park,_Mun'
+        url: 'https://commons.wikimedia.org/wiki/File:Mungo_National_Park,_Mun'
             'go,_New_South_Wales,_2715_-_RV90_-_16_February_2025.jpg',
       ),
     ],
     verweise: [
-      Verweis(
-          'Die Yolngu',
-          'volk',
-          'yolngu'),
+      Verweis('Die Yolngu', 'volk', 'yolngu'),
     ],
   ),
   ZeitEintrag(
@@ -695,8 +631,7 @@ const zeitleiste = <ZeitEintrag>[
         'kennt man ähnliche Figuren in ganz Europa. Erklärt hat sie uns '
         'niemand.',
     quellen: [
-      AktenQuelle(
-          'Conard 2009: Eine Frauenfigur vom Hohle Fels',
+      AktenQuelle('Conard 2009: Eine Frauenfigur vom Hohle Fels',
           'https://doi.org/10.1038/nature07995'),
     ],
     bilder: [
@@ -704,11 +639,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/venus.webp',
         breite: 813,
         hoehe: 1216,
-        text:
-            'Die Frauenfigur vom Hohle Fels.',
+        text: 'Die Frauenfigur vom Hohle Fels.',
         herkunft: 'Ramessos, CC BY-SA 3.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:VenusHohlefels2.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:VenusHohlefels2.jpg',
       ),
     ],
   ),
@@ -726,23 +659,19 @@ const zeitleiste = <ZeitEintrag>[
         'sich richtige Melodien spielen. Musik gehört also von Anfang an zu '
         'uns.',
     quellen: [
-      AktenQuelle(
-          'Conard und andere 2009: Neue Flöten aus der Eiszeit',
+      AktenQuelle('Conard und andere 2009: Neue Flöten aus der Eiszeit',
           'https://doi.org/10.1038/nature08169'),
       AktenQuelle(
-          'Urgeschichtliches Museum Blaubeuren',
-          'https://www.urmu.de/'),
+          'Urgeschichtliches Museum Blaubeuren', 'https://www.urmu.de/'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/floete.webp',
         breite: 811,
         hoehe: 1216,
-        text:
-            'Die Flöte aus dem Flügelknochen eines Gänsegeiers.',
+        text: 'Die Flöte aus dem Flügelknochen eines Gänsegeiers.',
         herkunft: 'Marco Ciaramella, CC BY-SA 4.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Super_alte_Fl%C3%B6te.jp'
+        url: 'https://commons.wikimedia.org/wiki/File:Super_alte_Fl%C3%B6te.jp'
             'g',
       ),
     ],
@@ -762,11 +691,8 @@ const zeitleiste = <ZeitEintrag>[
         'lang. Viele sehen darin ein frühes Zeichen für Glauben oder für die '
         'Reise eines Schamanen.',
     quellen: [
-      AktenQuelle(
-          'Museum Ulm',
-          'https://museumulm.de/'),
-      AktenQuelle(
-          'UNESCO: Höhlen und Eiszeitkunst der Schwäbischen Alb',
+      AktenQuelle('Museum Ulm', 'https://museumulm.de/'),
+      AktenQuelle('UNESCO: Höhlen und Eiszeitkunst der Schwäbischen Alb',
           'https://whc.unesco.org/en/list/1527/'),
     ],
     bilder: [
@@ -774,11 +700,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/loewenmensch.webp',
         breite: 684,
         hoehe: 1216,
-        text:
-            'Der Löwenmensch aus der Höhle Hohlenstein-Stadel.',
+        text: 'Der Löwenmensch aus der Höhle Hohlenstein-Stadel.',
         herkunft: 'Dagmar Hollmann, CC BY-SA 4.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Loewenmensch1.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Loewenmensch1.jpg',
       ),
     ],
   ),
@@ -798,10 +722,8 @@ const zeitleiste = <ZeitEintrag>[
         'schadet. Du kannst aber genaue Nachbauten besuchen.',
     quellen: [
       AktenQuelle(
-          'UNESCO: Die Höhle Chauvet',
-          'https://whc.unesco.org/en/list/1426/'),
-      AktenQuelle(
-          'UNESCO: Höhlen im Tal der Vézère',
+          'UNESCO: Die Höhle Chauvet', 'https://whc.unesco.org/en/list/1426/'),
+      AktenQuelle('UNESCO: Höhlen im Tal der Vézère',
           'https://whc.unesco.org/en/list/85/'),
     ],
     bilder: [
@@ -809,23 +731,19 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/chauvet.webp',
         breite: 1206,
         hoehe: 1216,
-        text:
-            'Pferde und Nashörner aus der Höhle von Chauvet, Nachbildung in '
+        text: 'Pferde und Nashörner aus der Höhle von Chauvet, Nachbildung in '
             'einem Museum.',
         herkunft: 'HTO, gemeinfrei, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Paintings_from_the_Chauv'
+        url: 'https://commons.wikimedia.org/wiki/File:Paintings_from_the_Chauv'
             'et_cave_(museum_replica).jpg',
       ),
       AktenBild(
         datei: 'ursprung/zeit/lascaux.webp',
         breite: 720,
         hoehe: 472,
-        text:
-            'Stiere, Pferde und Hirsche in der Höhle von Lascaux.',
+        text: 'Stiere, Pferde und Hirsche in der Höhle von Lascaux.',
         herkunft: 'EU, gemeinfrei, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Lascaux_painting.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Lascaux_painting.jpg',
       ),
     ],
   ),
@@ -845,10 +763,9 @@ const zeitleiste = <ZeitEintrag>[
     quellen: [
       AktenQuelle(
           'Bennett und andere 2021: Menschen in Nordamerika während der '
-          'Eiszeit',
+              'Eiszeit',
           'https://doi.org/10.1126/science.abg7586'),
-      AktenQuelle(
-          'Pigati und andere 2023: Das Alter ist bestätigt',
+      AktenQuelle('Pigati und andere 2023: Das Alter ist bestätigt',
           'https://doi.org/10.1126/science.adh5007'),
     ],
     bilder: [
@@ -856,11 +773,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/whitesands.webp',
         breite: 1000,
         hoehe: 666,
-        text:
-            'Menschliche Fußspuren im Nationalpark White Sands.',
+        text: 'Menschliche Fußspuren im Nationalpark White Sands.',
         herkunft: 'NPS, gemeinfrei, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Footprints_of_Human_Adol'
+        url: 'https://commons.wikimedia.org/wiki/File:Footprints_of_Human_Adol'
             'escent_and_Teen_(b47488a1-0f52-4d94-9da3-b7b8fea91d0e).JPG',
       ),
     ],
@@ -888,14 +803,12 @@ const zeitleiste = <ZeitEintrag>[
         'Wespennester über solchen Bildern haben ein Alter von rund 12.000 '
         'Jahren ergeben.',
     quellen: [
-      AktenQuelle(
-          'Finch und andere 2020: Das Alter der Gwion-Bilder',
+      AktenQuelle('Finch und andere 2020: Das Alter der Gwion-Bilder',
           'https://doi.org/10.1126/sciadv.aay3922'),
       AktenQuelle(
           'Mowanjum: Kunst und Kultur der Worrorra, Wunambal und Ngarinyin',
           'https://www.mowanjumarts.com/'),
-      AktenQuelle(
-          'Im Kanal: Höhlenzeichnungen in Australien',
+      AktenQuelle('Im Kanal: Höhlenzeichnungen in Australien',
           'https://t.me/weltenbibliothekbilder/1480'),
     ],
     bilder: [
@@ -903,20 +816,15 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/gwion.webp',
         breite: 1024,
         hoehe: 683,
-        text:
-            'Gwion-Figuren in der Kimberley in Westaustralien. Manche tragen '
+        text: 'Gwion-Figuren in der Kimberley in Westaustralien. Manche tragen '
             'hohen Kopfschmuck und Quasten.',
         herkunft: 'TimJN1, CC BY-SA 2.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Bradshaw_rock_paintings.'
+        url: 'https://commons.wikimedia.org/wiki/File:Bradshaw_rock_paintings.'
             'jpg',
       ),
     ],
     verweise: [
-      Verweis(
-          'Die Yolngu',
-          'volk',
-          'yolngu'),
+      Verweis('Die Yolngu', 'volk', 'yolngu'),
     ],
   ),
   ZeitEintrag(
@@ -934,8 +842,7 @@ const zeitleiste = <ZeitEintrag>[
         'leben Erinnerungen an solche Zeiten in den vielen Geschichten von '
         'der großen Flut weiter. Nachweisen lässt sich das nicht.',
     quellen: [
-      AktenQuelle(
-          'Walker und andere 2020: Doggerland und die große Flutwelle',
+      AktenQuelle('Walker und andere 2020: Doggerland und die große Flutwelle',
           'https://doi.org/10.15184/aqy.2020.49'),
     ],
     bilder: [
@@ -943,23 +850,17 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/doggerland.webp',
         breite: 1142,
         hoehe: 1216,
-        text:
-            'So schrumpfte das Doggerland in der heutigen Nordsee. Karte der '
+        text: 'So schrumpfte das Doggerland in der heutigen Nordsee. Karte der '
             'Forschungsgruppe von James Walker.',
-        herkunft: 'James Walker, Vincent Gaffney,Simon Fitch,Merle Muru, Andrew, '
+        herkunft:
+            'James Walker, Vincent Gaffney,Simon Fitch,Merle Muru, Andrew, '
             'CC BY 4.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Doggerland.png',
+        url: 'https://commons.wikimedia.org/wiki/File:Doggerland.png',
       ),
     ],
     verweise: [
-      Verweis(
-          'Sintflut-Erzählungen im Vergleich',
-          'urzeit',
-          'sintflut'),
-      Verweis(
-          'Versunkene Welten: Atlantis',
-          'akte',
+      Verweis('Sintflut-Erzählungen im Vergleich', 'urzeit', 'sintflut'),
+      Verweis('Versunkene Welten: Atlantis', 'akte',
           'versunkene_welten/versunkene_welten_atlantis'),
     ],
   ),
@@ -980,19 +881,16 @@ const zeitleiste = <ZeitEintrag>[
         'auch Wohnhäuser. Erst ein kleiner Teil ist ausgegraben.',
     quellen: [
       AktenQuelle(
-          'UNESCO: Göbekli Tepe',
-          'https://whc.unesco.org/en/list/1572/'),
+          'UNESCO: Göbekli Tepe', 'https://whc.unesco.org/en/list/1572/'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/goebekli.webp',
         breite: 1216,
         hoehe: 808,
-        text:
-            'Der Steinkreis von Göbekli Tepe während der Grabung.',
+        text: 'Der Steinkreis von Göbekli Tepe während der Grabung.',
         herkunft: 'Teomancimit, CC BY-SA 3.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:G%C3%B6bekli_Tepe,_Urfa.'
+        url: 'https://commons.wikimedia.org/wiki/File:G%C3%B6bekli_Tepe,_Urfa.'
             'jpg',
       ),
     ],
@@ -1012,8 +910,7 @@ const zeitleiste = <ZeitEintrag>[
         'ernährte mehr Menschen. Es brachte aber auch mehr Arbeit, '
         'einseitiges Essen und neue Krankheiten.',
     quellen: [
-      AktenQuelle(
-          'Zeder 2011: Die Ursprünge des Ackerbaus im Nahen Osten',
+      AktenQuelle('Zeder 2011: Die Ursprünge des Ackerbaus im Nahen Osten',
           'https://doi.org/10.1086/659307'),
     ],
     bilder: [
@@ -1021,11 +918,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/einkorn.webp',
         breite: 480,
         hoehe: 640,
-        text:
-            'Einkorn, eines der ersten Getreide.',
+        text: 'Einkorn, eines der ersten Getreide.',
         herkunft: 'CC BY-SA 3.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Triticum_monococcum0.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Triticum_monococcum0.jpg',
       ),
     ],
   ),
@@ -1044,19 +939,16 @@ const zeitleiste = <ZeitEintrag>[
         'verschiedene Meinungen.',
     quellen: [
       AktenQuelle(
-          'UNESCO: Das alte Jericho',
-          'https://whc.unesco.org/en/list/1687/'),
+          'UNESCO: Das alte Jericho', 'https://whc.unesco.org/en/list/1687/'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/jericho.webp',
         breite: 746,
         hoehe: 1000,
-        text:
-            'Der Turm von Jericho.',
+        text: 'Der Turm von Jericho.',
         herkunft: 'Salamandra123, CC BY-SA 3.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Ziko.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Ziko.jpg',
       ),
     ],
   ),
@@ -1076,18 +968,16 @@ const zeitleiste = <ZeitEintrag>[
       AktenQuelle(
           'Smithsonian: Die Figuren von Ain Ghazal',
           'https://asia-archive.si.edu/exhibition/preserving-ancient-statues-'
-          'from-jordan/'),
+              'from-jordan/'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/ainghazal.webp',
         breite: 721,
         hoehe: 1216,
-        text:
-            'Eine Figur aus Ain Ghazal in Jordanien.',
+        text: 'Eine Figur aus Ain Ghazal in Jordanien.',
         herkunft: 'ALFGRN, CC BY-SA 2.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Ain_Ghazal_statue.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Ain_Ghazal_statue.jpg',
       ),
     ],
   ),
@@ -1105,8 +995,7 @@ const zeitleiste = <ZeitEintrag>[
         'Einen Palast hat man nicht gefunden. Es sieht so aus, als hätte '
         'niemand über die anderen geherrscht.',
     quellen: [
-      AktenQuelle(
-          'UNESCO: Die Jungsteinzeitliche Stätte Çatalhöyük',
+      AktenQuelle('UNESCO: Die Jungsteinzeitliche Stätte Çatalhöyük',
           'https://whc.unesco.org/en/list/1405/'),
     ],
     bilder: [
@@ -1114,11 +1003,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/catal.webp',
         breite: 1216,
         hoehe: 560,
-        text:
-            'Die Ausgrabung von Çatalhöyük unter einem Schutzdach.',
+        text: 'Die Ausgrabung von Çatalhöyük unter einem Schutzdach.',
         herkunft: 'Murat Özsoy 1958, CC BY-SA 4.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:%C3%87atalh%C3%B6y%C3%BC'
+        url: 'https://commons.wikimedia.org/wiki/File:%C3%87atalh%C3%B6y%C3%BC'
             'k,_7400_BC,_Konya,_Turkey_-_UNESCO_World_Heritage_Site,_08.jpg',
       ),
     ],
@@ -1137,8 +1024,7 @@ const zeitleiste = <ZeitEintrag>[
         'zogen viele an den Nil. Einige ihrer Bräuche könnten in das alte '
         'Ägypten eingegangen sein.',
     quellen: [
-      AktenQuelle(
-          'Malville und andere 1998: Megalithen in Nabta',
+      AktenQuelle('Malville und andere 1998: Megalithen in Nabta',
           'https://doi.org/10.1038/33131'),
     ],
     bilder: [
@@ -1146,11 +1032,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/nabta.webp',
         breite: 1216,
         hoehe: 808,
-        text:
-            'Der Steinkreis von Nabta Playa, wieder aufgebaut in Assuan.',
+        text: 'Der Steinkreis von Nabta Playa, wieder aufgebaut in Assuan.',
         herkunft: 'Raymbetz, CC BY-SA 3.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Calendar_aswan.JPG',
+        url: 'https://commons.wikimedia.org/wiki/File:Calendar_aswan.JPG',
       ),
     ],
   ),
@@ -1169,8 +1053,7 @@ const zeitleiste = <ZeitEintrag>[
         'aufgebaut. Zur Wintersonnenwende kannst du dort stehen und es '
         'selbst sehen.',
     quellen: [
-      AktenQuelle(
-          'Sonnenobservatorium Goseck',
+      AktenQuelle('Sonnenobservatorium Goseck',
           'https://www.sonnenobservatorium-goseck.info/'),
     ],
     bilder: [
@@ -1178,11 +1061,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/goseck.webp',
         breite: 1216,
         hoehe: 912,
-        text:
-            'Der nachgebaute Kreis von Goseck.',
+        text: 'Der nachgebaute Kreis von Goseck.',
         herkunft: 'Kreuzschnabel, CC BY-SA 3.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:2013-Sonnenobservatorium'
+        url: 'https://commons.wikimedia.org/wiki/File:2013-Sonnenobservatorium'
             '-Goseck.jpg',
       ),
     ],
@@ -1201,8 +1082,7 @@ const zeitleiste = <ZeitEintrag>[
         'römischen Legion, die zu Stein wurde. Wozu sie wirklich dienten, '
         'ist offen.',
     quellen: [
-      AktenQuelle(
-          'UNESCO: Die Megalithen von Carnac',
+      AktenQuelle('UNESCO: Die Megalithen von Carnac',
           'https://whc.unesco.org/en/list/1725/'),
     ],
     bilder: [
@@ -1210,11 +1090,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/carnac.webp',
         breite: 1216,
         hoehe: 912,
-        text:
-            'Die Reihen von Le Ménec bei Carnac.',
+        text: 'Die Reihen von Le Ménec bei Carnac.',
         herkunft: 'Steffen Heilfort, CC BY-SA 3.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:4748.1099_Menhire,_bis_z'
+        url: 'https://commons.wikimedia.org/wiki/File:4748.1099_Menhire,_bis_z'
             'u_4_Meter_hoch,_von_OstnachWest_in_1167_Meter_Langen_Alignements'
             '_(Granit-Steinreihen)_in_einem_Halbkreis_endend_Le_M%C3%A9nec,_C'
             'arnac,_Departement_Morbihan,_Bretagne_Steffen_Heilfort.jpg',
@@ -1235,8 +1113,7 @@ const zeitleiste = <ZeitEintrag>[
         'die anderen. Um 4.200 v. Chr. endete diese Kultur. Warum, ist nicht '
         'geklärt.',
     quellen: [
-      AktenQuelle(
-          'Higham und andere 2007: Das Alter des Gräberfelds von Varna',
+      AktenQuelle('Higham und andere 2007: Das Alter des Gräberfelds von Varna',
           'https://doi.org/10.1017/S0003598X00095636'),
     ],
     bilder: [
@@ -1244,11 +1121,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/varna.webp',
         breite: 667,
         hoehe: 1000,
-        text:
-            'Ein goldenes Amulett mit Perlen aus dem Gräberfeld von Varna.',
+        text: 'Ein goldenes Amulett mit Perlen aus dem Gräberfeld von Varna.',
         herkunft: 'Zde, CC BY-SA 4.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Golden_amulet,_4600-4200'
+        url: 'https://commons.wikimedia.org/wiki/File:Golden_amulet,_4600-4200'
             '_BC,_AM_Varna,_Varm22.jpg',
       ),
     ],
@@ -1267,8 +1142,7 @@ const zeitleiste = <ZeitEintrag>[
         'die Steine auf dem Kopf getragen. Um 2.500 v. Chr. endet die Kultur '
         'der Tempelbauer, und der Grund ist nicht sicher bekannt.',
     quellen: [
-      AktenQuelle(
-          'UNESCO: Die Megalithtempel von Malta',
+      AktenQuelle('UNESCO: Die Megalithtempel von Malta',
           'https://whc.unesco.org/en/list/132/'),
     ],
     bilder: [
@@ -1276,11 +1150,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/malta.webp',
         breite: 908,
         hoehe: 1024,
-        text:
-            'Ein Durchgang im Tempel von Mnajdra auf Malta.',
+        text: 'Ein Durchgang im Tempel von Mnajdra auf Malta.',
         herkunft: 'Sudika, CC BY-SA 3.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Sudika_Mnajdra_porthole.'
+        url: 'https://commons.wikimedia.org/wiki/File:Sudika_Mnajdra_porthole.'
             'jpg',
       ),
     ],
@@ -1300,26 +1172,21 @@ const zeitleiste = <ZeitEintrag>[
         'oder Anunnaki.',
     quellen: [
       AktenQuelle(
-          'UNESCO: Uruk, Ur und Eridu',
-          'https://whc.unesco.org/en/list/1481/'),
+          'UNESCO: Uruk, Ur und Eridu', 'https://whc.unesco.org/en/list/1481/'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/standarte.webp',
         breite: 1216,
         hoehe: 912,
-        text:
-            'Die Standarte von Ur, Seite des Friedens.',
+        text: 'Die Standarte von Ur, Seite des Friedens.',
         herkunft: 'Denis Bourez, CC BY 2.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Denis_Bourez_-_British_M'
+        url: 'https://commons.wikimedia.org/wiki/File:Denis_Bourez_-_British_M'
             'useum,_London_(8747049029)_(2).jpg',
       ),
     ],
     verweise: [
-      Verweis(
-          'Akte: Die Anunnaki',
-          'akte',
+      Verweis('Akte: Die Anunnaki', 'akte',
           'verborgene_religion/verborgene_religion_anunnaki'),
     ],
   ),
@@ -1337,8 +1204,7 @@ const zeitleiste = <ZeitEintrag>[
         'eigene Zeichen, in China und bei den Maya später noch einmal ganz '
         'unabhängig.',
     quellen: [
-      AktenQuelle(
-          'Cuneiform Digital Library: Frühe Keilschrift',
+      AktenQuelle('Cuneiform Digital Library: Frühe Keilschrift',
           'https://cdli.mpiwg-berlin.mpg.de/'),
     ],
     bilder: [
@@ -1346,13 +1212,12 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/uruktafel.webp',
         breite: 1216,
         hoehe: 813,
-        text:
-            'Tontafel aus der Zeit von Uruk, eine Liste über ausgegebene '
+        text: 'Tontafel aus der Zeit von Uruk, eine Liste über ausgegebene '
             'Rationen.',
-        herkunft: 'Osama Shukir Muhammed Amin FRCP(Glasg), CC BY-SA 4.0, Wikimedia '
+        herkunft:
+            'Osama Shukir Muhammed Amin FRCP(Glasg), CC BY-SA 4.0, Wikimedia '
             'Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Clay_tablet,_late_Uruk_p'
+        url: 'https://commons.wikimedia.org/wiki/File:Clay_tablet,_late_Uruk_p'
             'eriod,_3300-3100_BCE._Proto-cuneiform_signs,_food_issue_list_%22'
             '_rations%22_written_by_combining_a_human_head_and_a_bowl._Purcha'
             'sed_via_Christie%27s_in_1989,_with_contribution_from_the_British'
@@ -1360,9 +1225,7 @@ const zeitleiste = <ZeitEintrag>[
       ),
     ],
     verweise: [
-      Verweis(
-          'Alte Texte im Original',
-          'werkzeug',
+      Verweis('Alte Texte im Original', 'werkzeug',
           'ursprung/Alte Texte im Original'),
     ],
   ),
@@ -1381,19 +1244,16 @@ const zeitleiste = <ZeitEintrag>[
         'Schulter. Er wurde ermordet. Von wem, bleibt sein Geheimnis.',
     quellen: [
       AktenQuelle(
-          'Südtiroler Archäologiemuseum: Ötzi',
-          'https://www.iceman.it/'),
+          'Südtiroler Archäologiemuseum: Ötzi', 'https://www.iceman.it/'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/oetzi.webp',
         breite: 633,
         hoehe: 1000,
-        text:
-            'Ötzis Kupferbeil, nachgebaut. Das Original liegt in Bozen.',
+        text: 'Ötzis Kupferbeil, nachgebaut. Das Original liegt in Bozen.',
         herkunft: 'Bullenwächter, CC BY 3.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:ReconstructedOetziAxe.jp'
+        url: 'https://commons.wikimedia.org/wiki/File:ReconstructedOetziAxe.jp'
             'g',
       ),
     ],
@@ -1412,19 +1272,16 @@ const zeitleiste = <ZeitEintrag>[
         'Stein vor dem Eingang sind große Spiralen eingemeißelt.',
     quellen: [
       AktenQuelle(
-          'UNESCO: Brú na Bóinne',
-          'https://whc.unesco.org/en/list/659/'),
+          'UNESCO: Brú na Bóinne', 'https://whc.unesco.org/en/list/659/'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/newgrange.webp',
         breite: 1216,
         hoehe: 912,
-        text:
-            'Das Hügelgrab von Newgrange in Irland.',
+        text: 'Das Hügelgrab von Newgrange in Irland.',
         herkunft: 'Tjp finn, CC BY-SA 4.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Irelands_history.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Irelands_history.jpg',
       ),
     ],
   ),
@@ -1442,19 +1299,16 @@ const zeitleiste = <ZeitEintrag>[
         'sich so schnell, dass man den Ort nicht mehr erkennen kann.',
     quellen: [
       AktenQuelle(
-          'Stadtmuseum Laibach: Das Rad',
-          'https://mgml.si/en/city-museum/'),
+          'Stadtmuseum Laibach: Das Rad', 'https://mgml.si/en/city-museum/'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/rad.webp',
         breite: 1216,
         hoehe: 931,
-        text:
-            'Das Rad mit Achse aus dem Laibacher Moor.',
+        text: 'Das Rad mit Achse aus dem Laibacher Moor.',
         herkunft: 'Petar Milošević, CC BY-SA 4.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Ljubljana_Marshes_Wheel_'
+        url: 'https://commons.wikimedia.org/wiki/File:Ljubljana_Marshes_Wheel_'
             'with_axle_(oldest_wooden_wheel_yet_discovered).jpg',
       ),
     ],
@@ -1477,29 +1331,23 @@ const zeitleiste = <ZeitEintrag>[
         'wird sogar ein Fest im Jahr 4772 angekündigt. Zeit war für die Maya '
         'ein Kreis, der neu beginnt.',
     quellen: [
-      AktenQuelle(
-          'UNESCO: Archäologischer Park Quiriguá',
+      AktenQuelle('UNESCO: Archäologischer Park Quiriguá',
           'https://whc.unesco.org/en/list/149/'),
       AktenQuelle(
-          'Smithsonian: Die Maya und ihre Zeit',
-          'https://maya.nmai.si.edu/'),
+          'Smithsonian: Die Maya und ihre Zeit', 'https://maya.nmai.si.edu/'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/stelec.webp',
         breite: 480,
         hoehe: 640,
-        text:
-            'Die Stele C in Quiriguá, aufgestellt im Jahr 775.',
+        text: 'Die Stele C in Quiriguá, aufgestellt im Jahr 775.',
         herkunft: 'Renata Avila, CC BY 2.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Quirigua_Stela_C.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Quirigua_Stela_C.jpg',
       ),
     ],
     verweise: [
-      Verweis(
-          'Atlantis in der Akte „Versunkene Welten“',
-          'akte',
+      Verweis('Atlantis in der Akte „Versunkene Welten“', 'akte',
           'versunkene_welten/versunkene_welten_atlantis'),
     ],
   ),
@@ -1519,19 +1367,16 @@ const zeitleiste = <ZeitEintrag>[
         'Wort.',
     quellen: [
       AktenQuelle(
-          'Ägyptisches Museum Kairo',
-          'https://egyptianmuseumcairo.eg/'),
+          'Ägyptisches Museum Kairo', 'https://egyptianmuseumcairo.eg/'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/narmer.webp',
         breite: 1216,
         hoehe: 857,
-        text:
-            'Die Palette des Königs Narmer, Vorder- und Rückseite.',
+        text: 'Die Palette des Königs Narmer, Vorder- und Rückseite.',
         herkunft: 'anonymous, gemeinfrei, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Narmer_Palette.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Narmer_Palette.jpg',
       ),
     ],
   ),
@@ -1550,20 +1395,17 @@ const zeitleiste = <ZeitEintrag>[
         'frühen Yogi oder den Gott Shiva sehen. Sicher ist das nicht.',
     quellen: [
       AktenQuelle(
-          'UNESCO: Mohenjo-Daro',
-          'https://whc.unesco.org/en/list/138/'),
+          'UNESCO: Mohenjo-Daro', 'https://whc.unesco.org/en/list/138/'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/mohenjodaro.webp',
         breite: 1216,
         hoehe: 912,
-        text:
-            'Mohenjo-Daro. Der runde Bau auf dem Hügel kam erst viele '
+        text: 'Mohenjo-Daro. Der runde Bau auf dem Hügel kam erst viele '
             'Jahrhunderte später dazu.',
         herkunft: 'Saqib Qayyum, CC BY-SA 3.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Mohenjodaro_-_view_of_th'
+        url: 'https://commons.wikimedia.org/wiki/File:Mohenjodaro_-_view_of_th'
             'e_stupa_mound.JPG',
       ),
     ],
@@ -1581,8 +1423,7 @@ const zeitleiste = <ZeitEintrag>[
         'der Küste.\n\nWaffen oder Mauern fand man kaum, dafür 32 Flöten aus '
         'Knochen von Pelikan und Kondor.',
     quellen: [
-      AktenQuelle(
-          'UNESCO: Die heilige Stadt Caral-Supe',
+      AktenQuelle('UNESCO: Die heilige Stadt Caral-Supe',
           'https://whc.unesco.org/en/list/1269/'),
     ],
     bilder: [
@@ -1590,11 +1431,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/caral.webp',
         breite: 1216,
         hoehe: 666,
-        text:
-            'Die große Pyramide von Caral mit dem runden Platz davor.',
+        text: 'Die große Pyramide von Caral mit dem runden Platz davor.',
         herkunft: 'Jon Gudorf Photography, CC BY-SA 2.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Mayor_Pyramid_and_circul'
+        url: 'https://commons.wikimedia.org/wiki/File:Mayor_Pyramid_and_circul'
             'ar_enclosure._Caral,_Peru.jpg',
       ),
     ],
@@ -1614,23 +1453,19 @@ const zeitleiste = <ZeitEintrag>[
         'die Siedlung der Arbeiter mit Bäckereien und Gräbern. Wie genau die '
         'Blöcke nach oben kamen, ist noch nicht in allen Schritten geklärt.',
     quellen: [
-      AktenQuelle(
-          'UNESCO: Memphis und seine Totenstadt',
+      AktenQuelle('UNESCO: Memphis und seine Totenstadt',
           'https://whc.unesco.org/en/list/86/'),
       AktenQuelle(
-          'Ausgrabung der Arbeiterstadt in Gizeh',
-          'https://aeraweb.org/'),
+          'Ausgrabung der Arbeiterstadt in Gizeh', 'https://aeraweb.org/'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/cheops.webp',
         breite: 1216,
         hoehe: 684,
-        text:
-            'Die Pyramide des Cheops.',
+        text: 'Die Pyramide des Cheops.',
         herkunft: 'Douwe C. van der Zee, CC BY-SA 4.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_-_'
+        url: 'https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_-_'
             'Pyramid_of_Khufu.jpg',
       ),
     ],
@@ -1649,23 +1484,18 @@ const zeitleiste = <ZeitEintrag>[
         'Sommer und zum Sonnenuntergang im Winter. Druiden haben Stonehenge '
         'nicht gebaut, sie lebten mehr als tausend Jahre später.',
     quellen: [
-      AktenQuelle(
-          'Clarke und andere 2024: Der Altarstein aus Schottland',
+      AktenQuelle('Clarke und andere 2024: Der Altarstein aus Schottland',
           'https://doi.org/10.1038/s41586-024-07652-1'),
-      AktenQuelle(
-          'UNESCO: Stonehenge',
-          'https://whc.unesco.org/en/list/373/'),
+      AktenQuelle('UNESCO: Stonehenge', 'https://whc.unesco.org/en/list/373/'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/stonehenge.webp',
         breite: 1216,
         hoehe: 912,
-        text:
-            'Stonehenge in Südengland.',
+        text: 'Stonehenge in Südengland.',
         herkunft: 'garethwiscombe, CC BY 2.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg',
       ),
     ],
   ),
@@ -1686,25 +1516,21 @@ const zeitleiste = <ZeitEintrag>[
       AktenQuelle(
           'University College London: Pyramid Texts Online',
           'https://www.ucl.ac.uk/museums-static/digitalegypt/literature/relig'
-          'ious/pyramidtexts.html'),
+              'ious/pyramidtexts.html'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/pyramidentext.webp',
         breite: 1216,
         hoehe: 912,
-        text:
-            'Pyramidentexte in der Pyramide des Königs Teti.',
+        text: 'Pyramidentexte in der Pyramide des Königs Teti.',
         herkunft: 'Chipdawes, gemeinfrei, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Hieroglyph_Text_from_Tet'
+        url: 'https://commons.wikimedia.org/wiki/File:Hieroglyph_Text_from_Tet'
             'i_I_pyramid.jpg',
       ),
     ],
     verweise: [
-      Verweis(
-          'Alte Texte: Aus dem Totenbuch',
-          'werkzeug',
+      Verweis('Alte Texte: Aus dem Totenbuch', 'werkzeug',
           'ursprung/Alte Texte im Original'),
     ],
   ),
@@ -1724,8 +1550,7 @@ const zeitleiste = <ZeitEintrag>[
         'Abschriften der Lieder sind jünger, deshalb wird darüber '
         'gestritten, wie viel davon sie selbst schrieb.',
     quellen: [
-      AktenQuelle(
-          'The Morgan Library: Enheduanna und die Frauen Mesopotamiens',
+      AktenQuelle('The Morgan Library: Enheduanna und die Frauen Mesopotamiens',
           'https://www.themorgan.org/exhibitions/she-who-wrote'),
     ],
     bilder: [
@@ -1733,12 +1558,10 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/enheduanna.webp',
         breite: 677,
         hoehe: 1216,
-        text:
-            'Die Scheibe der Enheduanna. Sie ist die dritte Gestalt von '
+        text: 'Die Scheibe der Enheduanna. Sie ist die dritte Gestalt von '
             'rechts mit dem hohen Hut.',
         herkunft: 'Mefman00, CC0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Enheduanna,_daughter_of_'
+        url: 'https://commons.wikimedia.org/wiki/File:Enheduanna,_daughter_of_'
             'Sargon_of_Akkad.jpg',
       ),
     ],
@@ -1769,11 +1592,9 @@ const zeitleiste = <ZeitEintrag>[
         'alle aus derselben Zeit. Spuren einer Flut, die die ganze Erde '
         'bedeckte, hat man nicht gefunden.',
     quellen: [
-      AktenQuelle(
-          'British Museum: Die Fluttafel K 3375',
+      AktenQuelle('British Museum: Die Fluttafel K 3375',
           'https://www.britishmuseum.org/collection/object/W_K-3375'),
-      AktenQuelle(
-          'Electronic Babylonian Library: Gilgamesch',
+      AktenQuelle('Electronic Babylonian Library: Gilgamesch',
           'https://www.ebl.lmu.de/corpus/L/1/4'),
     ],
     bilder: [
@@ -1781,25 +1602,18 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/fluttafel.webp',
         breite: 928,
         hoehe: 1000,
-        text:
-            'Die elfte Tafel des Gilgamesch-Epos aus Ninive mit der '
+        text: 'Die elfte Tafel des Gilgamesch-Epos aus Ninive mit der '
             'Erzählung von der Flut.',
         herkunft: 'Photograph by Mike Peel (www.mikepeel.net)., CC BY-SA 4.0, '
             'Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:British_Museum_Flood_Tab'
+        url: 'https://commons.wikimedia.org/wiki/File:British_Museum_Flood_Tab'
             'let_1.jpg',
       ),
     ],
     verweise: [
-      Verweis(
-          'Alte Texte: Die Fluttafel',
-          'werkzeug',
+      Verweis('Alte Texte: Die Fluttafel', 'werkzeug',
           'ursprung/Alte Texte im Original'),
-      Verweis(
-          'Lehre: Das Gilgamesch-Epos',
-          'lehre',
-          'gilgamesch'),
+      Verweis('Lehre: Das Gilgamesch-Epos', 'lehre', 'gilgamesch'),
     ],
   ),
   ZeitEintrag(
@@ -1817,8 +1631,7 @@ const zeitleiste = <ZeitEintrag>[
         'Diskos von Phaistos mit seinen eingestempelten Zeichen hat sein '
         'Geheimnis behalten.',
     quellen: [
-      AktenQuelle(
-          'UNESCO: Die Paläste der Minoer',
+      AktenQuelle('UNESCO: Die Paläste der Minoer',
           'https://whc.unesco.org/en/list/1733/'),
     ],
     bilder: [
@@ -1826,23 +1639,19 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/stiersprung.webp',
         breite: 1216,
         hoehe: 656,
-        text:
-            'Das Bild vom Stiersprung aus Knossos. Die helleren Teile sind '
+        text: 'Das Bild vom Stiersprung aus Knossos. Die helleren Teile sind '
             'ergänzt.',
         herkunft: 'Gleb Simonov, gemeinfrei, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Knossos_bull_leaping_fre'
+        url: 'https://commons.wikimedia.org/wiki/File:Knossos_bull_leaping_fre'
             'sco.jpg',
       ),
       AktenBild(
         datei: 'ursprung/zeit/phaistos.webp',
         breite: 1216,
         hoehe: 811,
-        text:
-            'Der Diskos von Phaistos.',
+        text: 'Der Diskos von Phaistos.',
         herkunft: 'Gleb Simonov, gemeinfrei, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Phaistos_Disc_%E2%80%94_'
+        url: 'https://commons.wikimedia.org/wiki/File:Phaistos_Disc_%E2%80%94_'
             'Side_A.jpg',
       ),
     ],
@@ -1861,8 +1670,7 @@ const zeitleiste = <ZeitEintrag>[
         'konnte damit wohl erkennen, wann ein Schaltmonat nötig war. Um '
         '1.600 v. Chr. wurde sie mit Schwertern vergraben.',
     quellen: [
-      AktenQuelle(
-          'Landesmuseum für Vorgeschichte Halle',
+      AktenQuelle('Landesmuseum für Vorgeschichte Halle',
           'https://www.landesmuseum-vorgeschichte.de/himmelsscheibe-von-nebra'),
     ],
     bilder: [
@@ -1870,11 +1678,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/nebra.webp',
         breite: 1216,
         hoehe: 985,
-        text:
-            'Die Himmelsscheibe von Nebra.',
+        text: 'Die Himmelsscheibe von Nebra.',
         herkunft: 'Frank Vincentz, gemeinfrei, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Nebra_disc_1.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Nebra_disc_1.jpg',
       ),
     ],
   ),
@@ -1892,8 +1698,7 @@ const zeitleiste = <ZeitEintrag>[
         'den Kopf, dann siehst du den Stier noch. Fast alle Alphabete der '
         'Welt gehen auf diese Zeichen zurück.',
     quellen: [
-      AktenQuelle(
-          'Goldwasser 2010: Wie das Alphabet aus Hieroglyphen entstand',
+      AktenQuelle('Goldwasser 2010: Wie das Alphabet aus Hieroglyphen entstand',
           'https://www.baslibrary.org/biblical-archaeology-review/36/2/6'),
     ],
     bilder: [
@@ -1901,18 +1706,14 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/serabit.webp',
         breite: 600,
         hoehe: 398,
-        text:
-            'Kleine Sphinx aus Serabit el-Chadim. Die Zeichen an der Seite '
+        text: 'Kleine Sphinx aus Serabit el-Chadim. Die Zeichen an der Seite '
             'gehören zu den ältesten Buchstaben.',
         herkunft: 'unknown, gemeinfrei, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Ba%60alat.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Ba%60alat.jpg',
       ),
     ],
     verweise: [
-      Verweis(
-          'Ursprungs-Linie: Woher ein Wort kommt',
-          'werkzeug',
+      Verweis('Ursprungs-Linie: Woher ein Wort kommt', 'werkzeug',
           'ursprung/Ursprungs-Linie'),
     ],
   ),
@@ -1933,8 +1734,7 @@ const zeitleiste = <ZeitEintrag>[
         'immer nur eine Stadt zu Recht herrscht. Was es mit den Anunnaki auf '
         'sich hat, steht ausführlich in der Akte.',
     quellen: [
-      AktenQuelle(
-          'Ashmolean Museum Oxford: Die sumerische Königsliste',
+      AktenQuelle('Ashmolean Museum Oxford: Die sumerische Königsliste',
           'https://www.ashmolean.org/sumerian-king-list'),
     ],
     bilder: [
@@ -1942,20 +1742,17 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/koenigsliste.webp',
         breite: 946,
         hoehe: 1000,
-        text:
-            'Das Prisma mit der Königsliste und die Abschrift von Stephen '
+        text: 'Das Prisma mit der Königsliste und die Abschrift von Stephen '
             'Langdon.',
-        herkunft: 'Photograph: unknown> Transcription: Stephen Herbert Langdon, '
+        herkunft:
+            'Photograph: unknown> Transcription: Stephen Herbert Langdon, '
             'gemeinfrei, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Weld-Blundell_Prism_with'
+        url: 'https://commons.wikimedia.org/wiki/File:Weld-Blundell_Prism_with'
             '_transcription_by_Stephen_Herbert_Langdon_(1876-1937).jpg',
       ),
     ],
     verweise: [
-      Verweis(
-          'Akte: Die Anunnaki',
-          'akte',
+      Verweis('Akte: Die Anunnaki', 'akte',
           'verborgene_religion/verborgene_religion_anunnaki'),
     ],
   ),
@@ -1973,8 +1770,7 @@ const zeitleiste = <ZeitEintrag>[
         'gleich.\n\nEs gibt noch ältere Sammlungen, zum Beispiel die des '
         'Königs Ur-Nammu aus Ur.',
     quellen: [
-      AktenQuelle(
-          'Louvre: Der Codex des Hammurabi',
+      AktenQuelle('Louvre: Der Codex des Hammurabi',
           'https://collections.louvre.fr/en/ark:/53355/cl010174436'),
     ],
     bilder: [
@@ -1982,12 +1778,10 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/hammurabi.webp',
         breite: 739,
         hoehe: 1216,
-        text:
-            'Hammurabi steht vor dem Sonnengott Schamasch. Oberer Teil der '
+        text: 'Hammurabi steht vor dem Sonnengott Schamasch. Oberer Teil der '
             'Säule im Louvre.',
         herkunft: 'Mbzt, CC BY 3.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:P1050763_Louvre_code_Ham'
+        url: 'https://commons.wikimedia.org/wiki/File:P1050763_Louvre_code_Ham'
             'murabi_face_rwk.JPG',
       ),
     ],
@@ -2007,20 +1801,16 @@ const zeitleiste = <ZeitEintrag>[
         'Viele davon kann man noch heute lesen, weil die chinesische Schrift '
         'aus ihnen gewachsen ist.',
     quellen: [
-      AktenQuelle(
-          'UNESCO: Yin Xu',
-          'https://whc.unesco.org/en/list/1114/'),
+      AktenQuelle('UNESCO: Yin Xu', 'https://whc.unesco.org/en/list/1114/'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/orakel.webp',
         breite: 800,
         hoehe: 800,
-        text:
-            'Ein Orakelknochen aus der Zeit der Shang.',
+        text: 'Ein Orakelknochen aus der Zeit der Shang.',
         herkunft: 'CC BY-SA 3.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Orakelknochen.JPG',
+        url: 'https://commons.wikimedia.org/wiki/File:Orakelknochen.JPG',
       ),
     ],
   ),
@@ -2039,20 +1829,17 @@ const zeitleiste = <ZeitEintrag>[
         'Ballspiel und der Jaguar als heiliges Tier.',
     quellen: [
       AktenQuelle(
-          'The Met: Die Olmeken',
-          'https://www.metmuseum.org/essays/olmec-art'),
+          'The Met: Die Olmeken', 'https://www.metmuseum.org/essays/olmec-art'),
     ],
     bilder: [
       AktenBild(
         datei: 'ursprung/zeit/olmeken.webp',
         breite: 807,
         hoehe: 1152,
-        text:
-            'Ein Kopf der Olmeken aus San Lorenzo.',
+        text: 'Ein Kopf der Olmeken aus San Lorenzo.',
         herkunft: 'Marshall Astor (Life on the Edge), CC BY-SA 2.0, Wikimedia '
             'Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:San_Lorenzo_Monument_4_c'
+        url: 'https://commons.wikimedia.org/wiki/File:San_Lorenzo_Monument_4_c'
             'rop.jpg',
       ),
     ],
@@ -2071,8 +1858,7 @@ const zeitleiste = <ZeitEintrag>[
         'der von oben zuschaut.\n\nDie UNESCO zählt die alten Handschriften '
         'zum Gedächtnis der Menschheit.',
     quellen: [
-      AktenQuelle(
-          'UNESCO: Rigveda, Gedächtnis der Menschheit',
+      AktenQuelle('UNESCO: Rigveda, Gedächtnis der Menschheit',
           'https://www.unesco.org/en/memory-world/rigveda'),
     ],
     bilder: [
@@ -2080,17 +1866,13 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/rigveda.webp',
         breite: 960,
         hoehe: 922,
-        text:
-            'Eine Handschrift des Rigveda aus dem frühen 19. Jahrhundert.',
+        text: 'Eine Handschrift des Rigveda aus dem frühen 19. Jahrhundert.',
         herkunft: 'gemeinfrei, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Rigveda_MS2097.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Rigveda_MS2097.jpg',
       ),
     ],
     verweise: [
-      Verweis(
-          'Alte Texte im Original',
-          'werkzeug',
+      Verweis('Alte Texte im Original', 'werkzeug',
           'ursprung/Alte Texte im Original'),
     ],
   ),
@@ -2110,8 +1892,7 @@ const zeitleiste = <ZeitEintrag>[
         'stehen. Das Bild zeigt ein Relief aus Nimrud, das oft dazugestellt '
         'wird.',
     quellen: [
-      AktenQuelle(
-          'Electronic Babylonian Library: Enuma Elisch',
+      AktenQuelle('Electronic Babylonian Library: Enuma Elisch',
           'https://www.ebl.lmu.de/corpus/L/1/2'),
     ],
     bilder: [
@@ -2119,13 +1900,12 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/marduk.webp',
         breite: 1000,
         hoehe: 738,
-        text:
-            'Ein Gott kämpft mit einem Ungeheuer. Zeichnung von 1853 nach '
+        text: 'Ein Gott kämpft mit einem Ungeheuer. Zeichnung von 1853 nach '
             'einem Relief aus Nimrud.',
-        herkunft: 'editor Austen Henry Layard , drawing by L. Gruner, gemeinfrei, '
+        herkunft:
+            'editor Austen Henry Layard , drawing by L. Gruner, gemeinfrei, '
             'Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Chaos_Monster_and_Sun_Go'
+        url: 'https://commons.wikimedia.org/wiki/File:Chaos_Monster_and_Sun_Go'
             'd.png',
       ),
     ],
@@ -2152,13 +1932,11 @@ const zeitleiste = <ZeitEintrag>[
     quellen: [
       AktenQuelle(
           'Nicolussi und andere 2015: Das genaue Alter des Bergsturzes von '
-          'Köfels',
+              'Köfels',
           'https://doi.org/10.1016/j.geomorph.2015.05.001'),
-      AktenQuelle(
-          'British Museum: Die Tafel K 8538',
+      AktenQuelle('British Museum: Die Tafel K 8538',
           'https://www.britishmuseum.org/collection/object/W_K-8538'),
-      AktenQuelle(
-          'Im Kanal: 5.500 Jahre alte sumerische Sternenkarte',
+      AktenQuelle('Im Kanal: 5.500 Jahre alte sumerische Sternenkarte',
           'https://t.me/weltenbibliothekbilder/1391'),
     ],
     bilder: [
@@ -2166,11 +1944,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/k8538.webp',
         breite: 960,
         hoehe: 976,
-        text:
-            'Die Himmelskarte K 8538 aus Ninive im Britischen Museum.',
+        text: 'Die Himmelskarte K 8538 aus Ninive im Britischen Museum.',
         herkunft: 'CC0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:British_Museum_Cuneiform'
+        url: 'https://commons.wikimedia.org/wiki/File:British_Museum_Cuneiform'
             '_planisphere_K8538.jpg',
       ),
     ],
@@ -2200,19 +1976,15 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/genesis.webp',
         breite: 1216,
         hoehe: 810,
-        text:
-            'Der Anfang der Schöpfungsgeschichte auf einem Stück der '
+        text: 'Der Anfang der Schöpfungsgeschichte auf einem Stück der '
             'Schriftrollen vom Toten Meer.',
         herkunft: 'KetefHinnomFan, CC0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Genesis_1_Dead_Sea_Scrol'
+        url: 'https://commons.wikimedia.org/wiki/File:Genesis_1_Dead_Sea_Scrol'
             'l.jpg',
       ),
     ],
     verweise: [
-      Verweis(
-          'Alte Texte im Original',
-          'werkzeug',
+      Verweis('Alte Texte im Original', 'werkzeug',
           'ursprung/Alte Texte im Original'),
     ],
   ),
@@ -2233,10 +2005,8 @@ const zeitleiste = <ZeitEintrag>[
         'Millionen Menschen eine ihrer Sprachen.',
     quellen: [
       AktenQuelle(
-          'UNESCO: Nationalpark Tikal',
-          'https://whc.unesco.org/en/list/64/'),
-      AktenQuelle(
-          'Canuto und andere 2018: Die Maya-Städte unter dem Wald',
+          'UNESCO: Nationalpark Tikal', 'https://whc.unesco.org/en/list/64/'),
+      AktenQuelle('Canuto und andere 2018: Die Maya-Städte unter dem Wald',
           'https://doi.org/10.1126/science.aau0137'),
     ],
     bilder: [
@@ -2244,11 +2014,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/tikal.webp',
         breite: 1216,
         hoehe: 810,
-        text:
-            'Ein Tempel in Tikal in Guatemala.',
+        text: 'Ein Tempel in Tikal in Guatemala.',
         herkunft: 'Mundo Maya, CC BY-SA 4.0, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Tikal_3.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Tikal_3.jpg',
       ),
     ],
   ),
@@ -2268,11 +2036,9 @@ const zeitleiste = <ZeitEintrag>[
         'Erbguts finden keinen solchen Zusammenbruch. Der kam erst im 19. '
         'Jahrhundert, als Sklavenhändler und Krankheiten die Insel trafen.',
     quellen: [
-      AktenQuelle(
-          'UNESCO: Nationalpark Rapa Nui',
+      AktenQuelle('UNESCO: Nationalpark Rapa Nui',
           'https://whc.unesco.org/en/list/715/'),
-      AktenQuelle(
-          'Moreno-Mayar und andere 2024: Erbgut aus Rapa Nui',
+      AktenQuelle('Moreno-Mayar und andere 2024: Erbgut aus Rapa Nui',
           'https://doi.org/10.1038/s41586-024-07881-4'),
     ],
     bilder: [
@@ -2280,11 +2046,9 @@ const zeitleiste = <ZeitEintrag>[
         datei: 'ursprung/zeit/moai.webp',
         breite: 800,
         hoehe: 600,
-        text:
-            'Die Moai von Ahu Tongariki.',
+        text: 'Die Moai von Ahu Tongariki.',
         herkunft: 'Ian Sewell, CC BY 2.5, Wikimedia Commons',
-        url:
-            'https://commons.wikimedia.org/wiki/File:AhuTongariki.JPG',
+        url: 'https://commons.wikimedia.org/wiki/File:AhuTongariki.JPG',
       ),
     ],
   ),
@@ -2304,17 +2068,13 @@ const zeitleiste = <ZeitEintrag>[
         'eigene Gebärdensprache mit fester Grammatik, ohne dass es ihnen '
         'jemand beibrachte.',
     quellen: [
-      AktenQuelle(
-          'Krause und andere 2007: Das Sprachgen der Neandertaler',
+      AktenQuelle('Krause und andere 2007: Das Sprachgen der Neandertaler',
           'https://doi.org/10.1016/j.cub.2007.10.008'),
-      AktenQuelle(
-          'Senghas und andere 2004: Kinder schaffen eine Sprache',
+      AktenQuelle('Senghas und andere 2004: Kinder schaffen eine Sprache',
           'https://doi.org/10.1126/science.1100199'),
     ],
     verweise: [
-      Verweis(
-          'Ursprungs-Linie: Woher ein Wort kommt',
-          'werkzeug',
+      Verweis('Ursprungs-Linie: Woher ein Wort kommt', 'werkzeug',
           'ursprung/Ursprungs-Linie'),
     ],
   ),
@@ -2334,14 +2094,11 @@ const zeitleiste = <ZeitEintrag>[
         'Lehren sagen, dass am Anfang nicht der Stoff war, sondern der '
         'Geist. Entscheiden lässt sich das bisher nicht.',
     quellen: [
-      AktenQuelle(
-          'Chalmers 1995: Das Problem des Bewusstseins',
+      AktenQuelle('Chalmers 1995: Das Problem des Bewusstseins',
           'https://consc.net/papers/facing.html'),
     ],
     verweise: [
-      Verweis(
-          'Tiefer gehen: Bewusstsein und Wirklichkeit',
-          'werkzeug',
+      Verweis('Tiefer gehen: Bewusstsein und Wirklichkeit', 'werkzeug',
           'ursprung/Große Fragen'),
     ],
   ),

@@ -1766,7 +1766,8 @@ class _NodeDetailSheet extends StatelessWidget {
           // Where this one connection comes from.
           IconButton(
             tooltip: 'Quelle öffnen',
-            icon: const Icon(Icons.open_in_new, color: Colors.white54, size: 18),
+            icon:
+                const Icon(Icons.open_in_new, color: Colors.white54, size: 18),
             onPressed: () => launchUrl(
                 Uri.parse(switch (r.propertyId) {
                   'LS' => 'https://littlesis.org/search?q='

@@ -412,8 +412,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                       Align(
                         alignment: Alignment.centerLeft,
                         child: TextButton(
-                          onPressed: () =>
-                              setState(() => _category = b.titel),
+                          onPressed: () => setState(() => _category = b.titel),
                           child: Text(
                             'Alle ${b.themen.length} ansehen',
                             style: TextStyle(
@@ -499,8 +498,8 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                             padding: const EdgeInsets.only(bottom: 10),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(8),
-                              child: PagesBild(bild.datei,
-                                  width: 168, height: 96),
+                              child:
+                                  PagesBild(bild.datei, width: 168, height: 96),
                             ),
                           ),
                         Text(t.title, style: _body),

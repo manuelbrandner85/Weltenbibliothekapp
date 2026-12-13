@@ -95,8 +95,8 @@ class HerkunftKarte extends StatefulWidget {
 }
 
 class _HerkunftKarteState extends State<HerkunftKarte> {
-  static const _text = TextStyle(
-      color: Color(0xFFF3ECE0), fontSize: 16, height: 1.5);
+  static const _text =
+      TextStyle(color: Color(0xFFF3ECE0), fontSize: 16, height: 1.5);
   List<ArchiveVideo> _videos = const [];
 
   @override
