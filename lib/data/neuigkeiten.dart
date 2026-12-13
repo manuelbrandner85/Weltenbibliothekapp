@@ -11,6 +11,24 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-16",
+      "titel": "Elf Götter sprechen, Mantras zum Anhören",
+      "items": [
+        {
+          "titel": "Elf Götter mit eigener Stimme",
+          "was": "Inanna, Schamasch, Marduk, Tiamat, Anubis, Horus, Loki, Vishnu, Krishna, Mithras und Tezcatlipoca sprechen jetzt zu dir. Die Stimmen sind erfunden und mit KI erzeugt.",
+          "wo": "Energie › Spirit › Götter-Dialog",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Mantras anhören",
+          "was": "Bei zwölf Mantras hörst du, wie man sie ausspricht, von Om bis Gayatri.",
+          "wo": "Energie › Spirit › Mantra-Guide",
+          "foto": "ursprung_gateway"
+        }
+      ]
+    },
+    {
       "id": "2026-12-15",
       "titel": "Heilkunde, Mudras und neue Meditationen",
       "items": [
