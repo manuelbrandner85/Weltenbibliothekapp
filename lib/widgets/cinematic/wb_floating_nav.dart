@@ -129,7 +129,7 @@ class _NavTab extends StatelessWidget {
         curve: Curves.easeOutCubic,
         // Slim sides leave the label as much width as possible, so long
         // names like "Community" are not shrunk below the others.
-        margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 8),
+        margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
         padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 4),
         decoration: WBBoxDecoration(
           color: active
