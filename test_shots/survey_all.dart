@@ -28,6 +28,15 @@ import 'package:weltenbibliothek/screens/energie/deine_muster_screen.dart' as ww
 import 'package:weltenbibliothek/screens/vorhang/quellen_muster_screen.dart' as ww2;
 import 'package:weltenbibliothek/screens/vorhang/symbol_ursprung_screen.dart' as ww3;
 import 'package:weltenbibliothek/data/akten/akten_katalog.dart' as ak1;
+import 'package:weltenbibliothek/data/heilkunde/pflanzen.dart' as hk7;
+import 'package:weltenbibliothek/data/heilkunde/hausmittel.dart' as hk8;
+import 'package:weltenbibliothek/screens/energie/mudras_screen.dart' as hk9;
+import 'package:weltenbibliothek/screens/ursprung/heilkunde/heilkunde_screen.dart' as hk1;
+import 'package:weltenbibliothek/screens/ursprung/heilkunde/pflanzen_screen.dart' as hk2;
+import 'package:weltenbibliothek/screens/ursprung/heilkunde/hausmittel_screen.dart' as hk3;
+import 'package:weltenbibliothek/screens/ursprung/heilkunde/wissen_screens.dart' as hk4;
+import 'package:weltenbibliothek/screens/ursprung/heilkunde/hausapotheke_screen.dart' as hk5;
+import 'package:weltenbibliothek/screens/ursprung/heilkunde/tagesplan_screen.dart' as hk6;
 import 'package:weltenbibliothek/data/vorhang/mappen.dart' as vh1;
 import 'package:weltenbibliothek/screens/vorhang/bilder_luegen_screen.dart' as vh6;
 import 'package:weltenbibliothek/screens/vorhang/versuche_screen.dart' as vh5;
@@ -1012,6 +1021,18 @@ void main() {
     'vorhang_research_tab': () => const s161.VorhangResearchTab(),
     'vorhang_mappe': () => ak2.AktenThemaScreen(world: lt.WBWorld.vorhang, thema: vh1.vorhangMappen.themen.first),
     'vorhang_bilder_luegen': () => const vh6.BilderLuegenScreen(),
+    'heil_start': () => const hk1.HeilkundeScreen(),
+    'heil_pflanzen': () => const hk2.PflanzenScreen(),
+    'heil_baerlauch': () => hk2.PflanzeScreen(
+        pflanze: hk7.heilPflanzen.firstWhere((p) => p.id == 'baerlauch')),
+    'heil_jahr': () => const hk2.KraeuterJahrScreen(monat: 5),
+    'heil_hausmittel': () =>
+        hk3.HausmittelThemaScreen(thema: hk8.hausmittelThemen.first),
+    'heil_voelker': () => const hk4.TraditionenScreen(),
+    'heil_essen': () => const hk4.ErnaehrungScreen(),
+    'heil_apotheke': () => const hk5.HausapothekeScreen(),
+    'heil_tagesplan': () => const hk6.TagesplanScreen(),
+    'mudras': () => const hk9.MudrasScreen(),
     'vorhang_versuche': () => const vh5.VersucheScreen(),
     'vorhang_milgram': () => const vh5.MilgramScreen(),
     'vorhang_asch': () => const vh5.AschScreen(),

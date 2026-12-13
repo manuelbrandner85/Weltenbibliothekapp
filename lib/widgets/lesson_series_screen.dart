@@ -23,6 +23,9 @@ class LessonSeriesEntry {
   final String meaning;
   final String reflection;
 
+  /// One small thing to do on this day.
+  final String? uebung;
+
   /// Deity of this day, adds its picture and story.
   final String? gott;
 
@@ -33,6 +36,7 @@ class LessonSeriesEntry {
     required this.subtitle,
     required this.meaning,
     required this.reflection,
+    this.uebung,
     this.gott,
   });
 }
@@ -412,6 +416,10 @@ class _EntryDetailSheetState extends State<_EntryDetailSheet> {
               GottWissenKarte(entry.gott!),
               const SizedBox(height: 16),
             ],
+            if (entry.uebung != null) ...[
+              _section('Übung für heute', entry.uebung!, accent),
+              const SizedBox(height: 16),
+            ],
             _section('Frage an dich', entry.reflection, accent),
             const SizedBox(height: 10),
             TextField(
@@ -438,13 +446,15 @@ class _EntryDetailSheetState extends State<_EntryDetailSheet> {
                 ),
               ),
             ),
-            const SizedBox(height: 16),
-            SpiritForYou(
-              meaning: 'Heute geht es um „${entry.title}“. Nimm dir davon nur '
-                  'einen Gedanken mit, das reicht.',
-              today: 'Achte im Alltag auf einen Moment, der dazu passt, und '
-                  'schreib ihn heute Abend zu deiner Antwort.',
-            ),
+            if (entry.uebung == null) ...[
+              const SizedBox(height: 16),
+              SpiritForYou(
+                meaning: 'Heute geht es um „${entry.title}“. Nimm dir davon '
+                    'nur einen Gedanken mit, das reicht.',
+                today: 'Achte im Alltag auf einen Moment, der dazu passt, und '
+                    'schreib ihn heute Abend zu deiner Antwort.',
+              ),
+            ],
             const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,
@@ -490,7 +500,7 @@ class _EntryDetailSheetState extends State<_EntryDetailSheet> {
           Text(body,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 14,
+                fontSize: 16,
                 height: 1.6,
               )),
         ],

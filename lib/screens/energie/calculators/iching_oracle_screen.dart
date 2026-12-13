@@ -756,8 +756,15 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
     );
   }
 
-  /// The title without the day of the lesson series.
-  static String _title(LessonSeriesEntry hex) => hex.title.split(' — ').last;
+  /// Number and Chinese name. The subtitle holds name, Chinese name and the
+  /// two signs, separated by dots.
+  static String _title(LessonSeriesEntry hex) =>
+      '${ichingKingWen64.indexOf(hex) + 1} · ${hex.subtitle.split(' · ')[1]}';
+
+  static String _zeichen(LessonSeriesEntry hex) {
+    final p = hex.subtitle.split(' · ');
+    return '${p.first} · ${p.last}';
+  }
 
   Widget _hexCard(String label, LessonSeriesEntry hex, List<int> lines,
       {required bool isChanging}) {
@@ -807,7 +814,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                       color: Colors.white,
                       fontSize: 20,
                       fontWeight: FontWeight.bold)),
-              Text(hex.subtitle,
+              Text(_zeichen(hex),
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                       color: Colors.white70,

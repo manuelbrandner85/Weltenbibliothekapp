@@ -146,7 +146,7 @@ class _LernreihenIndexScreenState extends State<LernreihenIndexScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Tagesweise Lernpfade',
+            'Jeden Tag ein kleiner Text',
             style: TextStyle(
               color: Colors.white,
               fontSize: 16,
@@ -155,8 +155,9 @@ class _LernreihenIndexScreenState extends State<LernreihenIndexScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Jeder Pfad ist 7–64 Tage lang. Lies eine Lektion pro Tag, '
-            'beantworte die Reflexionsfrage, hake ab. Fortschritt bleibt lokal.',
+            'Eine Reihe dauert zwischen 7 und 64 Tagen. Lies die Lektion, '
+            'probier die Übung und beantworte die Frage, wenn du magst. Deine '
+            'Antworten bleiben auf diesem Gerät.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.65),
               fontSize: 14,

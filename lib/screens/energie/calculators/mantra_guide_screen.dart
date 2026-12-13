@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../data/mantras_extended.dart';
 import '../../../services/streak_tracking_service.dart';
+import '../../../widgets/mantra_stimme.dart';
 import '../../../widgets/mantra_theme_picker.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
@@ -962,6 +963,7 @@ class _MantraCardState extends State<_MantraCard> {
               const SizedBox(height: 12),
               _row('Sanskrit', m.sanskrit, true),
               _row('Aussprache', m.pronunciation, false),
+              MantraStimmeButton(m),
               const SizedBox(height: 8),
               Container(
                 padding: const EdgeInsets.all(12),

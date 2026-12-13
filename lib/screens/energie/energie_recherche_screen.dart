@@ -264,7 +264,7 @@ const _topicSteps = {
   'mudras': [
     'Deine Hände können dir helfen, dich zu sammeln.',
     'Leg die Hände vor der Brust zusammen und atme fünfmal ruhig.',
-    'Yoga Asanas',
+    'Mudras',
   ],
   'meridiane': [
     'Die Bahnen erinnern dich daran, dass im Körper alles zusammenhängt.',

@@ -22,6 +22,7 @@ import 'tools/rv_trainer_screen.dart';
 import 'ursprung_timeline_screen.dart';
 import 'nature_place_screen.dart';
 import 'alte_texte_screen.dart';
+import 'heilkunde/heilkunde_screen.dart';
 import 'draussen_screen.dart';
 import 'wortlinie_screen.dart';
 import '../shared/lehre_screens.dart';
@@ -166,6 +167,13 @@ class UrsprungHomeTab extends StatelessWidget {
             erklaert(entdeckerBereich, 'assets/live/nature_wald.webp',
                 Icons.explore_outlined),
           ]),
+        ),
+        WBWay(
+          photo: wbToolPhoto('ursprung_heilkunde'),
+          icon: Icons.spa,
+          label: 'Heilkunde',
+          sub: 'Pflanzen, Hausmittel, Gesundheit',
+          onTap: () => go(const HeilkundeScreen()),
         ),
         WBWay(
           photo: wbToolPhoto('ursprung_zeitleiste'),

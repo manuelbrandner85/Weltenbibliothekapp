@@ -41,6 +41,13 @@ import '../../screens/shared/world_saved_screen.dart';
 import '../../screens/ursprung/alte_texte_screen.dart';
 import '../../screens/ursprung/draussen_screen.dart';
 import '../../screens/ursprung/grosse_fragen_screen.dart';
+import '../../screens/ursprung/heilkunde/hausapotheke_screen.dart';
+import '../../screens/ursprung/heilkunde/hausmittel_screen.dart';
+import '../../screens/ursprung/heilkunde/heilkunde_screen.dart';
+import '../../screens/ursprung/heilkunde/pflanzen_screen.dart';
+import '../../screens/ursprung/heilkunde/studien_screen.dart';
+import '../../screens/ursprung/heilkunde/tagesplan_screen.dart';
+import '../../screens/ursprung/heilkunde/wissen_screens.dart';
 import '../../screens/ursprung/nature_place_screen.dart';
 import '../../screens/ursprung/planet/artenvielfalt_screen.dart';
 import '../../screens/ursprung/planet/naturphaenomene_screen.dart';
@@ -314,6 +321,24 @@ List<SuchTreffer> _ursprung() => [
           () => const SpurenkarteScreen(), 'Notizen'),
       _w('ursprung', 'Muster der Planeten', 'Der Fünfstern der Venus',
           () => const PlanetenMusterScreen(), 'Blume der Venus Merkur Mars'),
+      _w('ursprung', 'Heilkunde', 'Pflanzen, Hausmittel, Gesundheit',
+          () => const HeilkundeScreen(), 'Naturheilkunde Gesundheit Medizin'),
+      _w('ursprung', 'Heilpflanzen', 'Erkennen, verwechseln, anwenden',
+          () => const PflanzenScreen(), 'Kräuter Lexikon Heilkräuter'),
+      _w('ursprung', 'Kräuter-Jahr', 'Was du in welchem Monat sammelst',
+          () => const KraeuterJahrScreen(), 'Wildkräuter sammeln Kalender'),
+      _w('ursprung', 'Hausmittel', 'Beschwerden, und wann du zum Arzt gehst',
+          () => const HausmittelScreen(), 'Krank Wickel Tee'),
+      _w('ursprung', 'Heilkunde der Völker', 'Von Ägypten bis Australien',
+          () => const TraditionenScreen(), 'Ayurveda TCM Klostermedizin'),
+      _w('ursprung', 'Natürlich essen', 'Einfache Küche und Saisonkalender',
+          () => const ErnaehrungScreen(), 'Ernährung Gemüse Obst'),
+      _w('ursprung', 'Mein Tagesplan', 'Kleine Gewohnheiten zum Abhaken',
+          () => const TagesplanScreen(), 'Gesundheit Alltag Kneipp'),
+      _w('ursprung', 'Hausapotheke', 'Was du im Haus haben solltest',
+          () => const HausapothekeScreen(), 'Giftnotruf Verbandszeug'),
+      _w('ursprung', 'Studien zu Heilpflanzen', 'Neueste Forschungsarbeiten',
+          () => const StudienScreen(), 'Europe PMC Forschung'),
       _w('ursprung', 'Naturorte', 'Wald, Meer, Moor und Höhle hören',
           () => const NaturePlacesScreen(), 'Übungen'),
       _w('ursprung', 'Draußen, jetzt', 'Wetter, Himmel und Arten bei dir',

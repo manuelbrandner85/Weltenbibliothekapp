@@ -106,8 +106,7 @@ void main() {
         await dienst(() async => throw const SocketException('x')).laden(_id);
     expect(text(alt), 'Thiere');
     final neu = await dienst(() async =>
-            http.Response.bytes(_fassung(buchFassung, 'Tiere'), 200))
-        .laden(_id);
+        http.Response.bytes(_fassung(buchFassung, 'Tiere'), 200)).laden(_id);
     expect(text(neu), 'Tiere');
     abrufe = 0;
     final wieder =

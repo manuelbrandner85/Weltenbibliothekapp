@@ -41,6 +41,7 @@ const Map<String, String> kSpiritToolPhotos = {
   'Vor/Nach-Foto': 'vor_nach_foto',
   'Heilige Symbole': 'heilige_symbole',
   'Yoga Asanas': 'yoga',
+  'Mudras': 'mudras',
   'Götter-Orakel': 'goetter_orakel',
   'Götter-Dialog': 'goetter_dialog',
   'Traumdeutung': 'traumdeutung',

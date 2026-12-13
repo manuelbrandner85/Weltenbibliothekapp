@@ -11,6 +11,50 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-15",
+      "titel": "Heilkunde, Mudras und neue Meditationen",
+      "items": [
+        {
+          "titel": "Heilkunde",
+          "was": "80 Heilpflanzen mit Foto und ihren giftigen Doppelgängern, Hausmittel für 22 Beschwerden und die Heilkunst der Völker. Dazu ein Tagesplan, deine Hausapotheke und neue Studien.",
+          "wo": "Ursprung › Start › Heilkunde",
+          "foto": "ursprung_heilkunde",
+          "ziel": "heilkunde"
+        },
+        {
+          "titel": "Mudras",
+          "was": "Handhaltungen mit Fotos echter Hände und alter Figuren. Du liest, woher jede kommt und wie du sie machst.",
+          "wo": "Energie › Spirit › Mudras",
+          "foto": "ursprung_uebungen",
+          "ziel": "mudras"
+        },
+        {
+          "titel": "Zwölf neue Meditationen",
+          "was": "Jetzt gibt es 17 gesprochene Meditationen, jede mit eigenem Foto.",
+          "wo": "Energie › Spirit",
+          "foto": "ursprung_gateway"
+        },
+        {
+          "titel": "Lernreihen neu geschrieben",
+          "was": "308 Lektionen in 17 Reihen, jede mit einer kleinen Übung für den Tag.",
+          "wo": "Energie › Spirit › Lernreihen",
+          "foto": "ursprung_lernen"
+        },
+        {
+          "titel": "Bücher ohne Lesefehler",
+          "was": "Viele alte Bücher waren beim Einlesen voller Fehler. 30 davon sind jetzt sauber und in heutiger Schreibung, auch beim gemeinsamen Lesen im Livestream.",
+          "wo": "Reiter Wissen in jeder Welt",
+          "foto": "materie_lesezeichen"
+        },
+        {
+          "titel": "Alte Tafeln im Original",
+          "was": "Kabbala, Hermetik, Klang und Geometrie zeigen jetzt die echten alten Bilder. Die Suche findet außerdem auch Versuche, Gespräche und Zeichen der Körpersprache.",
+          "wo": "Energie › Spirit und Lupe oben in jeder Welt",
+          "foto": "intro_halle"
+        }
+      ]
+    },
+    {
       "id": "2026-12-14",
       "titel": "Neue Karten, alte Originale und Versuche zum Mitmachen",
       "items": [

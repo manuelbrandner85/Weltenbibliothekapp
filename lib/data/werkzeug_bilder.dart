@@ -16,6 +16,134 @@ const handkarteBild = AktenBild(
 
 /// Key as in [ueberlieferungen].
 const werkzeugBilder = <String, List<AktenBild>>{
+  'kabbala': [
+    AktenBild(
+      datei: 'werkzeuge/kabbala_1516.webp',
+      breite: 673,
+      hoehe: 891,
+      text: 'Ein Gelehrter hält den Baum des Lebens mit seinen zehn '
+          'Kreisen, den Sephiroth. Titelbild von „Portae Lucis“, den '
+          '„Pforten des Lichts“, gedruckt 1516 in Augsburg. Es ist eines '
+          'der ältesten gedruckten Bilder des Baums.',
+      herkunft: 'Leonhard Beck (um 1480-1542), gemeinfrei',
+      url: 'https://commons.wikimedia.org/wiki/File:Tree_of_life.png',
+    ),
+    AktenBild(
+      datei: 'werkzeuge/kabbala_adam.webp',
+      breite: 807,
+      hoehe: 1100,
+      text: 'Der Urmensch Adam Kadmon und die Bäume, die aus ihm '
+          'hervorgehen. Tafel aus „Kabbala denudata“ von Christian Knorr '
+          'von Rosenroth, 17. Jahrhundert.',
+      herkunft: 'Wellcome Collection, CC BY 4.0',
+      url:
+          'https://commons.wikimedia.org/wiki/File:Christian_Knorr_von_Rosenroth%2C_Kabbala_denudata._Wellcome_L0007909.jpg',
+    ),
+  ],
+  'hermetik': [
+    AktenBild(
+      datei: 'werkzeuge/hermetik_siena.webp',
+      breite: 891,
+      hoehe: 887,
+      text: 'Hermes Trismegistos übergibt sein Wissen. Bild aus Marmor im '
+          'Fußboden des Doms von Siena, 1488. Die Schrift unten nennt ihn '
+          'einen Zeitgenossen des Moses.',
+      herkunft: 'Giovanni di Stefano, gemeinfrei',
+      url:
+          'https://commons.wikimedia.org/wiki/File:Hermes_Trismegistus_Sienna_Cathedral_Mosaic.jpg',
+    ),
+    AktenBild(
+      datei: 'werkzeuge/hermetik_smaragd.webp',
+      breite: 891,
+      hoehe: 695,
+      text: 'Die Smaragdtafel als Felsen, beschrieben auf Latein und '
+          'Deutsch. Kupferstich aus Heinrich Khunraths „Amphitheatrum '
+          'sapientiae aeternae“, 1606.',
+      herkunft: 'Heinrich Khunrath, gemeinfrei',
+      url:
+          'https://commons.wikimedia.org/wiki/File:Smaragdtafel_-_Amphitheatrum_sapientiae_aeternae.jpg',
+    ),
+    AktenBild(
+      datei: 'werkzeuge/hermetik_labor.webp',
+      breite: 787,
+      hoehe: 801,
+      text: 'Links das Zelt zum Beten, rechts das Labor, dazwischen '
+          'Musikinstrumente: So sah Khunrath die Arbeit des Alchemisten. '
+          'Stich von 1595.',
+      herkunft: 'Hans Vredeman de Vries, gemeinfrei',
+      url:
+          'https://commons.wikimedia.org/wiki/File:Amphitheatrum_sapientiae_aeternae_-_Alchemist%27s_Laboratory.jpg',
+    ),
+  ],
+  'frequenzen': [
+    AktenBild(
+      datei: 'werkzeuge/klang_kircher.webp',
+      breite: 747,
+      hoehe: 1100,
+      text: 'Die Musik thront über der Weltkugel, Engel singen oben im '
+          'Himmel. Unten links sitzt Pythagoras, in der Höhle klingen die '
+          'Hämmer der Schmiede. Titelbild der „Musurgia Universalis“, '
+          '1650.',
+      herkunft: 'Athanasius Kircher (1602-1680), gemeinfrei',
+      url:
+          'https://commons.wikimedia.org/wiki/File:Frontispiece%2Cvolume_one_of_%22Musurgia_Universalis%22_by_Athanasius_Kircher%2C_1650.png',
+    ),
+  ],
+  'geometrie': [
+    AktenBild(
+      datei: 'werkzeuge/formen_kepler.webp',
+      breite: 962,
+      hoehe: 1100,
+      text: 'Johannes Kepler setzte die fünf platonischen Körper ineinander '
+          'und suchte darin die Abstände der Planeten. Tafel aus '
+          '„Mysterium Cosmographicum“, zuerst 1596.',
+      herkunft: 'Johannes Kepler (1571-1630), gemeinfrei',
+      url:
+          'https://commons.wikimedia.org/wiki/File:Mysterium_Cosmographicum_solar_system_model.jpg',
+    ),
+    AktenBild(
+      datei: 'werkzeuge/formen_leonardo.webp',
+      breite: 1072,
+      hoehe: 1100,
+      text: 'Ein Oktaeder mit abgeschnittenen Ecken, als offenes Gerüst '
+          'gezeichnet. Leonardo da Vinci schuf die Vorlagen für Luca '
+          'Paciolis Buch „De divina proportione“, gedruckt 1509.',
+      herkunft: 'Leonardo da Vinci (1452-1519), gemeinfrei',
+      url:
+          'https://commons.wikimedia.org/wiki/File:De_divina_proportione_-_Illustration_23.jpg',
+    ),
+    AktenBild(
+      datei: 'werkzeuge/formen_jamnitzer.webp',
+      breite: 1100,
+      hoehe: 707,
+      text: 'Sternkörper auf kleinen Sockeln. Der Nürnberger Goldschmied '
+          'Wenzel Jamnitzer ließ sie 1568 in Kupfer stechen.',
+      herkunft: 'Jost Amman nach Wenzel Jamnitzer, gemeinfrei (CC0)',
+      url:
+          'https://commons.wikimedia.org/wiki/File:Perspectiva_Corporum_Regularium_MET_DP239933.jpg',
+    ),
+    AktenBild(
+      datei: 'werkzeuge/formen_haeckel.webp',
+      breite: 775,
+      hoehe: 1100,
+      text: 'Formen, die im Meer von selbst wachsen: Skelette winziger '
+          'Strahlentierchen. Tafel aus Ernst Haeckels „Kunstformen der '
+          'Natur“, 1904.',
+      herkunft: 'Ernst Haeckel (1834-1919), gemeinfrei',
+      url:
+          'https://commons.wikimedia.org/wiki/File:Haeckel_Stephoidea_edit.jpg',
+    ),
+    AktenBild(
+      datei: 'werkzeuge/formen_merkaba.webp',
+      breite: 990,
+      hoehe: 737,
+      text: 'Der Prophet Ezechiel sieht den himmlischen Wagen mit den '
+          'Rädern. Aus dieser Erzählung stammt die Merkaba. Kupferstich '
+          'aus den „Icones Biblicae“, vor 1650.',
+      herkunft: 'Matthäus Merian (1593-1650), gemeinfrei',
+      url: 'https://commons.wikimedia.org/wiki/File:Ezekiel-Vision-Merkaba.jpg',
+    ),
+  ],
   'handlinien': [
     handkarteBild,
     AktenBild(

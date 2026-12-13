@@ -115,6 +115,17 @@ void main() {
     }
   });
 
+  test('Versuche, Körpersprache und Mudras werden gefunden', () async {
+    for (final (quelle, wort) in const [
+      ('vorhang_mehr', 'Milgram'),
+      ('vorhang_mehr', 'Stanford-Experiment'),
+      ('vorhang_mehr', 'Retusche'),
+      ('spirit', 'Mudra'),
+    ]) {
+      expect(await _quelle(quelle).suche(wort), isNotEmpty, reason: wort);
+    }
+  });
+
   test('die Karten-Verweise der besonderen Orte führen zu einem Ort', () {
     final wege = [
       for (final o in besondereOrte)

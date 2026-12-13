@@ -457,6 +457,12 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     words: 'körper dehnen sport rücken',
     name: 'Yoga',
   ),
+  'Mudras': SpiritToolInfo(
+    subtitle: 'Handhaltungen mit Fotos und Anleitung',
+    help:
+        'Wähle eine Handhaltung. Auf dem Foto siehst du die Finger, darunter steht Schritt für Schritt, wie es geht.',
+    words: 'hände finger geste yoga buddha meditation namaste',
+  ),
   'Götter-Orakel': SpiritToolInfo(
     subtitle: '30 Gottheiten',
     help: 'Zieh eine Gottheit und lies ihre Botschaft für dich.',

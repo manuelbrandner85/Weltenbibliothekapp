@@ -84,6 +84,7 @@ import 'calculators/shamanic_guided_journey_screen.dart'; // 🥁 AI-Guided cine
 import 'frequency_generator_screen.dart'; // 🎵 FREQUENCY GENERATOR
 import 'frequenz_regler_screen.dart';
 import 'merkaba_screen.dart';
+import 'mudras_screen.dart';
 // 🆕 V115 MEGA UPDATE TOOLS
 import 'planetary_transit_screen.dart'; // 🪐 Planeten & Transite
 import 'energie_recherche_screen.dart'; // 🔮 Spirituelle Recherche
@@ -453,6 +454,14 @@ final List<Map<String, dynamic>> _spiritTools = [
     'color': const Color(0xFF00695C),
     'category': 'meditation',
     'screen': const YogaAsanaGuideScreen(),
+  },
+  {
+    'icon': Icons.front_hand_outlined,
+    'iconEmoji': '🙏',
+    'title': 'Mudras',
+    'color': const Color(0xFF8D6E3F),
+    'category': 'meditation',
+    'screen': const MudrasScreen(),
   },
 
   // 🌺 Göttinnen & Götter Orakel

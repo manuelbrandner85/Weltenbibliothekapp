@@ -15,6 +15,7 @@ import '../../data/erklaert/enthuellungen.dart';
 import '../../data/erklaert/erklaert_katalog.dart';
 import '../../data/lehre/lehre_katalog.dart';
 import '../../data/mantras_extended.dart';
+import '../../data/mudras.dart';
 import '../../data/symbole/symbol_lexikon.dart';
 import '../../data/tarot_minor_arcana.dart';
 import '../../data/unified_map_data.dart';
@@ -22,6 +23,7 @@ import '../../data/unseen_archive.dart';
 import '../../data/unseen_world.dart';
 import '../../data/vorhang/begriffe.dart';
 import '../../data/versteckte_botschaften/kapitel.dart';
+import '../../screens/energie/mudras_screen.dart';
 import '../../screens/energie/spirit_tab_modern.dart';
 import '../../screens/research/timeline_screen.dart';
 import '../../screens/shared/akten/akten_screen.dart';
@@ -49,8 +51,10 @@ import '../../widgets/wb/wb_box_decoration.dart' show WBWorld;
 import '../learning_module_service.dart';
 import '../live_room.dart' show worldNames;
 import 'app_suche.dart';
+import 'app_suche_heilkunde.dart';
 import 'app_suche_netz.dart';
 import 'app_suche_ursprung.dart';
+import 'app_suche_vorhang.dart';
 import 'app_suche_werkzeuge.dart';
 
 /// The search of the app. Lists are built on the first search.
@@ -123,6 +127,12 @@ List<SuchQuelle> _baueQuellen() => [
         eintraege: _botschaften,
       ),
       LokaleQuelle(
+        id: 'vorhang_mehr',
+        name: 'Versuche, Gespräche und Zeichen',
+        icon: Icons.psychology_alt_rounded,
+        eintraege: vorhangTreffer,
+      ),
+      LokaleQuelle(
         id: 'unseen',
         name: 'Übernatürliches',
         icon: Icons.nights_stay_outlined,
@@ -139,6 +149,12 @@ List<SuchQuelle> _baueQuellen() => [
         name: 'Völker und Sprachen',
         icon: Icons.groups,
         eintraege: _voelker,
+      ),
+      LokaleQuelle(
+        id: 'heilkunde',
+        name: 'Heilkunde',
+        icon: Icons.spa,
+        eintraege: heilkundeTreffer,
       ),
       LokaleQuelle(
         id: 'frage',
@@ -536,6 +552,15 @@ List<SuchTreffer> _spiritInhalte() => [
           welt: 'energie',
           worte: '${m.sanskrit} ${m.effects.join(' ')}',
           oeffnen: _spirit('Mantra-Guide'),
+        ),
+      for (final m in mudras)
+        SuchTreffer(
+          id: 'mudra/${m.id}',
+          titel: m.name,
+          untertitel: 'Energie · Mudra: ${m.sinn}',
+          welt: 'energie',
+          worte: 'Mudra Handhaltung Fingeryoga ${m.kurz} ${m.geschichte}',
+          oeffnen: suchSeite(() => MudraScreen(mudra: m)),
         ),
       for (final r in LearningModuleService.instance.modules) ...[
         SuchTreffer(
