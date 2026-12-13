@@ -228,8 +228,7 @@ class AppSuche {
 
     Future<void> frage(SuchQuelle s) async {
       try {
-        treffer[s] =
-            await Future.sync(() => s.suche(eingabe)).timeout(geduld);
+        treffer[s] = await Future.sync(() => s.suche(eingabe)).timeout(geduld);
       } catch (e) {
         debugPrint('Suche in ${s.id}: $e');
         weg.add(s);

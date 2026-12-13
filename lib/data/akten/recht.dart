@@ -3,8 +3,8 @@ import 'akten_modell.dart';
 const _qLsg = AktenQuelle(
   'beck-aktuell: Landessozialgericht Berlin-Brandenburg, L 22 R 571/23 B ER',
   'https://www.beck-aktuell.de/heute-im-recht/rechtsprechung/lsg-berlin-brand'
-  'enburg-ohne-gueltigen-personalausweis-reichsbuerger-erhaelt-keine-rente-20'
-  '23-11-22',
+      'enburg-ohne-gueltigen-personalausweis-reichsbuerger-erhaelt-keine-rente-20'
+      '23-11-22',
 );
 
 const _qPausw1 = AktenQuelle(
@@ -30,7 +30,7 @@ const _qWdrb = AktenQuelle(
 const _qFinag = AktenQuelle(
   'Wikipedia: Bundesrepublik Deutschland, Finanzagentur',
   'https://de.wikipedia.org/wiki/Bundesrepublik_Deutschland_%E2%80%93_Finanza'
-  'gentur',
+      'gentur',
 );
 
 const _qGg133 = AktenQuelle(
@@ -46,7 +46,7 @@ const _qBizone = AktenQuelle(
 const _qFgms = AktenQuelle(
   'Finanzgericht Münster: Urteil vom 14. April 2015, 1 K 3123/14 F',
   'https://www.justiz.nrw.de/nrwe/fgs/muenster/j2015/1_K_3123_14_F_Urteil_201'
-  '50414.html',
+      '50414.html',
 );
 
 const _qAo355 = AktenQuelle(
@@ -57,13 +57,13 @@ const _qAo355 = AktenQuelle(
 const _qCaspar = AktenQuelle(
   'Handbuch: Reichsbürger und öffentliche Verwaltung, 2022',
   'https://gemeinwesenberatung-demos.de/wp-content/uploads/2024/10/Caspar_ua_'
-  'Reichsbuerger_und_oeffentliche_Verwaltung_2022.pdf',
+      'Reichsbuerger_und_oeffentliche_Verwaltung_2022.pdf',
 );
 
 const _qAgdu = AktenQuelle(
   'Amtsgericht Duisburg: Beschluss vom 26. Januar 2006, 46 K 361/04',
   'https://www.justiz.nrw.de/nrwe/lgs/duisburg/ag_duisburg/j2006/46_K_361_04b'
-  'eschluss20060126.html',
+      'eschluss20060126.html',
 );
 
 const _qHlko = AktenQuelle(
@@ -74,7 +74,7 @@ const _qHlko = AktenQuelle(
 const _qAnsb = AktenQuelle(
   'Verwaltungsgericht Ansbach: Urteil vom 26. Januar 2024, AN 4 K 23.2588',
   'https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2024-N-110'
-  '98',
+      '98',
 );
 
 const _qGg146 = AktenQuelle(
@@ -85,7 +85,7 @@ const _qGg146 = AktenQuelle(
 const _qWdart23 = AktenQuelle(
   'Wikipedia: Artikel 23 des Grundgesetzes',
   'https://de.wikipedia.org/wiki/Artikel_23_des_Grundgesetzes_f%C3%BCr_die_Bu'
-  'ndesrepublik_Deutschland',
+      'ndesrepublik_Deutschland',
 );
 
 const _qZweiv = AktenQuelle(
@@ -105,15 +105,15 @@ const _qBvwrfb = AktenQuelle(
 
 const _qVgh7 = AktenQuelle(
   'Verwaltungsgerichtshof München: Beschluss vom 12. Dezember 2022, 7 ZB '
-  '20.1120',
+      '20.1120',
   'https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2022-N-389'
-  '66?hl=true',
+      '66?hl=true',
 );
 
 const _qBefr = AktenQuelle(
   'Beitragsservice: Befreiung bei Sozialleistungen',
   'https://www.rundfunkbeitrag.de/buergerinnen_und_buerger/informationen/empf'
-  'aenger_von_sozialleistungen/index_ger.html',
+      'aenger_von_sozialleistungen/index_ger.html',
 );
 
 const _qVwgo70 = AktenQuelle(
@@ -129,7 +129,7 @@ const _qWdrfb = AktenQuelle(
 const _qBvrfb = AktenQuelle(
   'Bundesverfassungsgericht: Urteil vom 18. Juli 2018, 1 BvR 1675/16',
   'https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2018/'
-  '07/rs20180718_1bvr167516.html',
+      '07/rs20180718_1bvr167516.html',
 );
 
 const _qZpo802 = AktenQuelle(
@@ -145,7 +145,7 @@ const _qZpo882 = AktenQuelle(
 const _qLto64 = AktenQuelle(
   'Legal Tribune Online: Bericht zum Beschluss I ZB 64/14',
   'https://www.lto.de/recht/nachrichten/n/bgh-beschluss-izb6414-rundfunkbeitr'
-  'aege-glaeubiger-zwangsvollstreckung-schuldnerverzeichnis',
+      'aege-glaeubiger-zwangsvollstreckung-schuldnerverzeichnis',
 );
 
 const _qBgh64 = AktenQuelle(
@@ -191,13 +191,13 @@ const _qBgb1 = AktenQuelle(
 const _qAachen = AktenQuelle(
   'Legal Tribune Online: Verwaltungsgericht Aachen, 9 K 1885/18',
   'https://www.lto.de/recht/nachrichten/n/vg-aachen-9k1885-18-festellung-staa'
-  'tsangehoerigkeit-preussen-anwalt',
+      'tsangehoerigkeit-preussen-anwalt',
 );
 
 const _qVgh24 = AktenQuelle(
   'Verwaltungsgerichtshof München: Urteil vom 11. August 2022, 24 B 20.1363',
   'https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2022-N-222'
-  '68',
+      '68',
 );
 
 const _qSachs = AktenQuelle(
@@ -259,14 +259,12 @@ const _bRecht1 = AktenBild(
   datei: 'akten/recht_1.webp',
   breite: 960,
   hoehe: 610,
-  text:
-      'Amtliches Muster des Personalausweises in der Fassung von 2010, '
+  text: 'Amtliches Muster des Personalausweises in der Fassung von 2010, '
       'ausgestellt auf eine erfundene Person.',
   herkunft:
       'Bundesrepublik Deutschland, Bundesministerium des Innern, gemeinfrei, '
       'Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Deutscher_Personalausweis_(201'
+  url: 'https://commons.wikimedia.org/wiki/File:Deutscher_Personalausweis_(201'
       '0_Version).jpg',
 );
 
@@ -274,12 +272,10 @@ const _bRecht2 = AktenBild(
   datei: 'akten/recht_2.webp',
   breite: 1200,
   hoehe: 698,
-  text:
-      'Das Finanzgericht Münster im Jahr 2020. Hier wurde 2015 über die '
+  text: 'Das Finanzgericht Münster im Jahr 2020. Hier wurde 2015 über die '
       'Behauptung entschieden, der Staat sei eine Firma.',
   herkunft: 'Stefan Didam, Schmallenberg, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Finanzgericht_M%C3%BCnster,_20'
+  url: 'https://commons.wikimedia.org/wiki/File:Finanzgericht_M%C3%BCnster,_20'
       '20.jpg',
 );
 
@@ -296,12 +292,10 @@ const _bRecht10 = AktenBild(
   datei: 'akten/recht_10.webp',
   breite: 1280,
   hoehe: 907,
-  text:
-      'Aufnahme von der Zweiten Haager Friedenskonferenz 1907 vor dem '
+  text: 'Aufnahme von der Zweiten Haager Friedenskonferenz 1907 vor dem '
       'Rittersaal in Den Haag.',
   herkunft: 'Mundaneum, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Deuxi%C3%A8me_Conf%C3%A9rence_'
+  url: 'https://commons.wikimedia.org/wiki/File:Deuxi%C3%A8me_Conf%C3%A9rence_'
       'de_la_paix_de_La_Haye.jpg',
 );
 
@@ -309,12 +303,10 @@ const _bRecht4 = AktenBild(
   datei: 'akten/recht_4.webp',
   breite: 1280,
   hoehe: 640,
-  text:
-      'Sitzungssaal V im Bundesverwaltungsgericht in Leipzig, als Rundumbild '
+  text: 'Sitzungssaal V im Bundesverwaltungsgericht in Leipzig, als Rundumbild '
       'aufgenommen.',
   herkunft: 'Tim Rademacher, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:2024-04-06_150618_Leipzig_Bund'
+  url: 'https://commons.wikimedia.org/wiki/File:2024-04-06_150618_Leipzig_Bund'
       'esverwaltungsgericht_Sitzungssaal.jpg',
 );
 
@@ -324,8 +316,7 @@ const _bRecht5 = AktenBild(
   hoehe: 681,
   text: 'Das Palais des Bundesgerichtshofs in Karlsruhe.',
   herkunft: 'Sitacuisses, CC BY-SA 3.0 de, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Bundesgerichtshof,_Erbgro%C3%9'
+  url: 'https://commons.wikimedia.org/wiki/File:Bundesgerichtshof,_Erbgro%C3%9'
       'Fherzogliches_Palais_Karlsruhe_2014-03-12_IMGP6688.jpg',
 );
 
@@ -333,12 +324,10 @@ const _bRecht6 = AktenBild(
   datei: 'akten/recht_6.webp',
   breite: 1280,
   hoehe: 1024,
-  text:
-      'Das Gerichtsgebäude in Edmonton, Alberta. Das Urteil im Fall Meads '
+  text: 'Das Gerichtsgebäude in Edmonton, Alberta. Das Urteil im Fall Meads '
       'stammt von einem Gericht dieser kanadischen Provinz.',
   herkunft: 'D. Benjamin Miller, CC0, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Edmonton_Law_Courts_Building,_'
+  url: 'https://commons.wikimedia.org/wiki/File:Edmonton_Law_Courts_Building,_'
       'June_6,_2024_(1).jpg',
 );
 
@@ -346,12 +335,10 @@ const _bRecht7 = AktenBild(
   datei: 'akten/recht_7.webp',
   breite: 1018,
   hoehe: 1400,
-  text:
-      'Ein Staatsangehörigkeitsausweis von 2009 mit unkenntlich gemachten '
+  text: 'Ein Staatsangehörigkeitsausweis von 2009 mit unkenntlich gemachten '
       'Angaben. Wegen seiner Farbe heißt er oft gelber Schein.',
   herkunft: 'Bundesdruckerei, 2009, freie Nutzung erlaubt, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Staatsangehoerigkeitsausweis_D'
+  url: 'https://commons.wikimedia.org/wiki/File:Staatsangehoerigkeitsausweis_D'
       'eutschland.jpg',
 );
 
@@ -359,12 +346,10 @@ const _bRecht8 = AktenBild(
   datei: 'akten/recht_8.webp',
   breite: 1280,
   hoehe: 720,
-  text:
-      'Schild eines Finanzamts in Rheinland-Pfalz. Automatisch erstellte '
+  text: 'Schild eines Finanzamts in Rheinland-Pfalz. Automatisch erstellte '
       'Steuerbescheide dürfen ohne Unterschrift kommen.',
   herkunft: 'Marco Loch, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Finanzamt_Idar-Oberstein_Schil'
+  url: 'https://commons.wikimedia.org/wiki/File:Finanzamt_Idar-Oberstein_Schil'
       'd.jpg',
 );
 
@@ -393,8 +378,7 @@ const rechtBereich = AktenBereich(
       id: 'recht_ausweis',
       titel: 'Personalausweis: Bin ich Personal?',
       zeit: '1916 bis heute',
-      kurz:
-          'Ein Wort, das nach Firma klingt, steht seit mehr als hundert '
+      kurz: 'Ein Wort, das nach Firma klingt, steht seit mehr als hundert '
           'Jahren in deutschen Gesetzen.',
       titelbild: _bRecht1,
       erzaehlt:
@@ -418,41 +402,40 @@ const rechtBereich = AktenBereich(
         AktenAbschnitt(
           'Ein Rentner ohne Papiere',
           'Ein Mann aus Brandenburg wollte seine Altersrente bar ausgezahlt '
-          'bekommen. Er hatte ein Papier einer selbst ernannten Regierung des '
-          'Freistaats Preußen, aber keinen gültigen Ausweis. Eine Sparkasse '
-          'hatte ihm damit kein Konto eröffnet. Das Landessozialgericht '
-          'Berlin-Brandenburg lehnte seinen Eilantrag ab, Aktenzeichen L 22 R '
-          '571/23 B ER. Rentenversicherung und Post dürfen prüfen, wer das '
-          'Geld bekommt. Der Mann könne das Problem selbst lösen, indem er '
-          'ein gültiges Dokument vorlegt.',
+              'bekommen. Er hatte ein Papier einer selbst ernannten Regierung des '
+              'Freistaats Preußen, aber keinen gültigen Ausweis. Eine Sparkasse '
+              'hatte ihm damit kein Konto eröffnet. Das Landessozialgericht '
+              'Berlin-Brandenburg lehnte seinen Eilantrag ab, Aktenzeichen L 22 R '
+              '571/23 B ER. Rentenversicherung und Post dürfen prüfen, wer das '
+              'Geld bekommt. Der Mann könne das Problem selbst lösen, indem er '
+              'ein gültiges Dokument vorlegt.',
           quellen: [_qLsg],
         ),
         AktenAbschnitt(
           'Was das Gesetz dir zugesteht',
           'Das Gesetz schützt auch den Inhaber. Niemand darf verlangen, dass '
-          'du den Ausweis als Pfand hinterlegst, ausgenommen sind nur '
-          'bestimmte Behörden. Vorzeigen musst du ihn gegenüber Behörden, die '
-          'deine Identität feststellen dürfen. Was auf der Karte stehen darf, '
-          'zählt Paragraf 5 einzeln auf. Wer voraussichtlich dauerhaft im '
-          'Pflegeheim lebt, kann von der Ausweispflicht befreit werden. Wer '
-          'ohne Befreiung weder Ausweis noch Pass hat, begeht eine '
-          'Ordnungswidrigkeit.',
+              'du den Ausweis als Pfand hinterlegst, ausgenommen sind nur '
+              'bestimmte Behörden. Vorzeigen musst du ihn gegenüber Behörden, die '
+              'deine Identität feststellen dürfen. Was auf der Karte stehen darf, '
+              'zählt Paragraf 5 einzeln auf. Wer voraussichtlich dauerhaft im '
+              'Pflegeheim lebt, kann von der Ausweispflicht befreit werden. Wer '
+              'ohne Befreiung weder Ausweis noch Pass hat, begeht eine '
+              'Ordnungswidrigkeit.',
           quellen: [_qPausw1, _qPausw5, _qPausw32],
         ),
         AktenAbschnitt(
           'Was passiert, wenn man es versucht',
           'Im Fall aus Brandenburg erkannten weder Sparkasse noch '
-          'Rentenversicherung das Papier an. Die Meldebehörde wollte ihm '
-          'einen echten Ausweis ausstellen, aber nicht mit dem Eintrag '
-          'Freistaat Preußen. Mit solchen Papieren verdienen die Gruppen, die '
-          'sie ausgeben, oft Geld. Wer sich am Wort stört, kann einen '
-          'Reisepass verwenden. Das ist der einfache Weg, den das Gesetz '
-          'selbst vorsieht.',
+              'Rentenversicherung das Papier an. Die Meldebehörde wollte ihm '
+              'einen echten Ausweis ausstellen, aber nicht mit dem Eintrag '
+              'Freistaat Preußen. Mit solchen Papieren verdienen die Gruppen, die '
+              'sie ausgeben, oft Geld. Wer sich am Wort stört, kann einen '
+              'Reisepass verwenden. Das ist der einfache Weg, den das Gesetz '
+              'selbst vorsieht.',
           quellen: [_qWdrb, _qLsg],
         ),
       ],
-      frage:
-          'Welches andere Wort aus einem Formular hat dich schon einmal '
+      frage: 'Welches andere Wort aus einem Formular hat dich schon einmal '
           'stutzig gemacht?',
       quellen: [_qPausw1, _qWdrb, _qLsg],
     ),
@@ -460,12 +443,10 @@ const rechtBereich = AktenBereich(
       id: 'recht_firma',
       titel: 'Ist Deutschland eine GmbH?',
       zeit: '1990 bis 2015',
-      kurz:
-          'Es gibt eine GmbH mit dem Namen der Bundesrepublik. Was sie tut, '
+      kurz: 'Es gibt eine GmbH mit dem Namen der Bundesrepublik. Was sie tut, '
           'steht im Handelsregister und im Gesetz.',
       titelbild: _bRecht2,
-      erzaehlt:
-          'Wer im Handelsregister sucht, findet eine Firma mit dem Namen '
+      erzaehlt: 'Wer im Handelsregister sucht, findet eine Firma mit dem Namen '
           'Bundesrepublik Deutschland und dem Zusatz Finanzagentur GmbH. Für '
           'viele ist das der Nachweis, dass der Staat in Wahrheit ein '
           'Unternehmen ist. Dazu kommen Verzeichnisse wie UPIK, in denen '
@@ -487,7 +468,7 @@ const rechtBereich = AktenBereich(
         AktenStation(
           '29. August 1990',
           'Eintragung der leeren Gesellschaft, die später zur Finanzagentur '
-          'wird.',
+              'wird.',
         ),
         AktenStation(
           '19. September 2000',
@@ -506,32 +487,32 @@ const rechtBereich = AktenBereich(
         AktenAbschnitt(
           'Die Firma in Frankfurt',
           'Der Bund leiht sich Geld, indem er Wertpapiere ausgibt. Früher '
-          'erledigten das mehrere Stellen, seit 2001 bündelt es die '
-          'Finanzagentur. Sie wurde aus einem schon eingetragenen '
-          'Firmenmantel vom 29. August 1990 gebildet, deshalb taucht in '
-          'Videos das Jahr der Wiedervereinigung auf. Sie gehört vollständig '
-          'der Bundesrepublik. Das Verhältnis ist also das eines Eigentümers '
-          'zu seinem Dienstleister.',
+              'erledigten das mehrere Stellen, seit 2001 bündelt es die '
+              'Finanzagentur. Sie wurde aus einem schon eingetragenen '
+              'Firmenmantel vom 29. August 1990 gebildet, deshalb taucht in '
+              'Videos das Jahr der Wiedervereinigung auf. Sie gehört vollständig '
+              'der Bundesrepublik. Das Verhältnis ist also das eines Eigentümers '
+              'zu seinem Dienstleister.',
           quellen: [_qFinag],
         ),
         AktenAbschnitt(
           'Was in Artikel 133 steht',
           'Der Artikel besteht aus einem Satz: Der Bund tritt in die Rechte '
-          'und Pflichten der Verwaltung des Vereinigten Wirtschaftsgebietes '
-          'ein. Gemeint ist die gemeinsame Verwaltung der amerikanischen und '
-          'britischen Zone vor 1949. Der neue Bund trat also an die Stelle '
-          'dieser Verwaltung. Von einer Firma ist dort nicht die Rede.',
+              'und Pflichten der Verwaltung des Vereinigten Wirtschaftsgebietes '
+              'ein. Gemeint ist die gemeinsame Verwaltung der amerikanischen und '
+              'britischen Zone vor 1949. Der neue Bund trat also an die Stelle '
+              'dieser Verwaltung. Von einer Firma ist dort nicht die Rede.',
           quellen: [_qGg133, _qBizone],
         ),
         AktenAbschnitt(
           'Was der Einwand vor Gericht kostet',
           'Der Kläger in Münster bestritt, dass Bund, Land und Finanzamt ihm '
-          'gegenüber etwas zu sagen haben. Das Gericht wies die Klage schon '
-          'als unzulässig ab, weil er ein Gericht anrief, dessen Grundlage er '
-          'zugleich bestritt. Er musste die Kosten des Verfahrens tragen. Wer '
-          'einen Fehler im Steuerbescheid vermutet, hat einen anderen Weg: '
-          'den Einspruch. Er muss innerhalb eines Monats nach der Bekanntgabe '
-          'eingelegt sein.',
+              'gegenüber etwas zu sagen haben. Das Gericht wies die Klage schon '
+              'als unzulässig ab, weil er ein Gericht anrief, dessen Grundlage er '
+              'zugleich bestritt. Er musste die Kosten des Verfahrens tragen. Wer '
+              'einen Fehler im Steuerbescheid vermutet, hat einen anderen Weg: '
+              'den Einspruch. Er muss innerhalb eines Monats nach der Bekanntgabe '
+              'eingelegt sein.',
           quellen: [_qFgms, _qAo355],
         ),
       ],
@@ -544,8 +525,7 @@ const rechtBereich = AktenBereich(
       id: 'recht_grundgesetz',
       titel: 'Grundgesetz, Artikel 23 und die Landkriegsordnung',
       zeit: '1907 bis heute',
-      kurz:
-          'Ein gestrichener Artikel, ein halbes Zitat und ein Abkommen über '
+      kurz: 'Ein gestrichener Artikel, ein halbes Zitat und ein Abkommen über '
           'besetzte Gebiete.',
       titelbild: _bRecht3,
       erzaehlt:
@@ -597,53 +577,52 @@ const rechtBereich = AktenBereich(
         AktenAbschnitt(
           'Versteigerung in Duisburg',
           'Ein Grundstückseigentümer schrieb dem Amtsgericht 28 Seiten. Das '
-          'Grundgesetz sei am 17. Juli 1990 außer Kraft getreten, also sei '
-          'die Zwangsversteigerung seines Grundstücks rechtswidrig. Das '
-          'Gericht wies ihn unter dem Aktenzeichen 46 K 361/04 ab und legte '
-          'ihm die Kosten auf. Das Grundgesetz sei unverändert in Kraft, und '
-          'die Bundesrepublik sei als Staat mit dem früheren Reich identisch. '
-          'Wer vor einer Versteigerung steht, sollte früh mit der Gläubigerin '
-          'und einer Schuldnerberatung sprechen.',
+              'Grundgesetz sei am 17. Juli 1990 außer Kraft getreten, also sei '
+              'die Zwangsversteigerung seines Grundstücks rechtswidrig. Das '
+              'Gericht wies ihn unter dem Aktenzeichen 46 K 361/04 ab und legte '
+              'ihm die Kosten auf. Das Grundgesetz sei unverändert in Kraft, und '
+              'die Bundesrepublik sei als Staat mit dem früheren Reich identisch. '
+              'Wer vor einer Versteigerung steht, sollte früh mit der Gläubigerin '
+              'und einer Schuldnerberatung sprechen.',
           quellen: [_qAgdu],
         ),
         AktenAbschnitt(
           'Wann ein Gebiet besetzt ist',
           'Die Landkriegsordnung schützt Menschen im Krieg. Nach Artikel 42 '
-          'gilt ein Gebiet nur dann als besetzt, wenn es tatsächlich in der '
-          'Gewalt eines feindlichen Heeres steht. Artikel 43 verpflichtet die '
-          'Besatzungsmacht, die öffentliche Ordnung aufrechtzuerhalten und '
-          'die Landesgesetze möglichst zu achten. Selbst unter einer '
-          'Besatzung wären Gesetze also nicht aufgehoben. Für Streit mit '
-          'einer Behörde im heutigen Deutschland enthält der Text keine Regel.',
+              'gilt ein Gebiet nur dann als besetzt, wenn es tatsächlich in der '
+              'Gewalt eines feindlichen Heeres steht. Artikel 43 verpflichtet die '
+              'Besatzungsmacht, die öffentliche Ordnung aufrechtzuerhalten und '
+              'die Landesgesetze möglichst zu achten. Selbst unter einer '
+              'Besatzung wären Gesetze also nicht aufgehoben. Für Streit mit '
+              'einer Behörde im heutigen Deutschland enthält der Text keine Regel.',
           quellen: [_qHlko],
           bilder: [_bRecht10],
         ),
         AktenAbschnitt(
           'Was ein Gericht 2024 dazu schrieb',
           'Eine Selbständige schrieb ihrer Behörde, Artikel 23 sei '
-          'gestrichen, deshalb hätten die Gesetze keinen Geltungsbereich. Die '
-          'Behörde hatte ihr das Gewerbe untersagt. Das Verwaltungsgericht '
-          'Ansbach bestätigte das am 26. Januar 2024, Aktenzeichen AN 4 K '
-          '23.2588. Die Geltung des deutschen Rechts sei eine reale und im '
-          'Alltag erfahrbare Praxis, heißt es im Urteil. Das Gericht nennt '
-          'den Verweis auf die Landkriegsordnung als typisches Muster solcher '
-          'Schreiben. Für die Klägerin blieb es beim Verbot jeder '
-          'selbständigen Tätigkeit.',
+              'gestrichen, deshalb hätten die Gesetze keinen Geltungsbereich. Die '
+              'Behörde hatte ihr das Gewerbe untersagt. Das Verwaltungsgericht '
+              'Ansbach bestätigte das am 26. Januar 2024, Aktenzeichen AN 4 K '
+              '23.2588. Die Geltung des deutschen Rechts sei eine reale und im '
+              'Alltag erfahrbare Praxis, heißt es im Urteil. Das Gericht nennt '
+              'den Verweis auf die Landkriegsordnung als typisches Muster solcher '
+              'Schreiben. Für die Klägerin blieb es beim Verbot jeder '
+              'selbständigen Tätigkeit.',
           quellen: [_qAnsb],
         ),
         AktenAbschnitt(
           'Die offene Frage nach der Verfassung',
           'Artikel 146 lässt eine Verfassung zu, die das deutsche Volk in '
-          'freier Entscheidung beschließt. Bisher ist das nicht geschehen, '
-          'die Einheit kam über den Beitritt nach Artikel 23. Wer das '
-          'bedauert, vertritt eine politische Meinung, die jeder haben darf. '
-          'Man kann sie mit Petitionen, Wahlen und Parteien verfolgen. An der '
-          'Gültigkeit eines Bescheids ändert sie nichts.',
+              'freier Entscheidung beschließt. Bisher ist das nicht geschehen, '
+              'die Einheit kam über den Beitritt nach Artikel 23. Wer das '
+              'bedauert, vertritt eine politische Meinung, die jeder haben darf. '
+              'Man kann sie mit Petitionen, Wahlen und Parteien verfolgen. An der '
+              'Gültigkeit eines Bescheids ändert sie nichts.',
           quellen: [_qGg146, _qWdart23, _qZweiv],
         ),
       ],
-      frage:
-          'Würdest du über eine neue Verfassung abstimmen wollen, und was '
+      frage: 'Würdest du über eine neue Verfassung abstimmen wollen, und was '
           'stünde darin?',
       quellen: [_qBvgrund, _qZweiv, _qAgdu],
     ),
@@ -651,12 +630,10 @@ const rechtBereich = AktenBereich(
       id: 'recht_rundfunkbeitrag',
       titel: 'Rundfunkbeitrag: Was die Gerichte offenließen',
       zeit: '2013 bis heute',
-      kurz:
-          'Die höchsten Gerichte halten den Beitrag für zulässig. Seit 2025 '
+      kurz: 'Die höchsten Gerichte halten den Beitrag für zulässig. Seit 2025 '
           'gibt es aber einen neuen Maßstab für die Kritik am Programm.',
       titelbild: _bRecht4,
-      erzaehlt:
-          'Für viele ist der Rundfunkbeitrag ein Vertrag, den sie nie '
+      erzaehlt: 'Für viele ist der Rundfunkbeitrag ein Vertrag, den sie nie '
           'geschlossen haben. Sie sagen, wer nicht schaut, müsse nicht '
           'zahlen. Andere halten das Programm für einseitig und wollen es '
           'deshalb nicht bezahlen. Im Netz kursieren Vorlagen, mit denen man '
@@ -686,7 +663,7 @@ const rechtBereich = AktenBereich(
         AktenStation(
           '12. Dezember 2022',
           'Der Verwaltungsgerichtshof München entscheidet über Bargeld und '
-          'Unterschrift.',
+              'Unterschrift.',
         ),
         AktenStation(
           '15. Oktober 2025',
@@ -697,35 +674,35 @@ const rechtBereich = AktenBereich(
         AktenAbschnitt(
           'Das Urteil vom Oktober 2025',
           'Eine Klägerin aus Bayern wollte nicht zahlen, weil das Programm '
-          'aus ihrer Sicht nicht vielfältig und nicht staatsfern ist. Der '
-          'Verwaltungsgerichtshof in München war dieser Frage nicht '
-          'nachgegangen. Das Bundesverwaltungsgericht hob sein Urteil auf und '
-          'verwies die Sache zurück. Geprüft werden muss danach das '
-          'Gesamtprogramm aller Sender über mindestens zwei Jahre. Nötig sind '
-          'dafür in der Regel wissenschaftliche Gutachten. Das Gericht '
-          'schrieb zugleich, ein Erfolg der Klägerin sei nach ihrem '
-          'bisherigen Vortrag überaus zweifelhaft. Die Zahlungspflicht läuft '
-          'währenddessen weiter.',
+              'aus ihrer Sicht nicht vielfältig und nicht staatsfern ist. Der '
+              'Verwaltungsgerichtshof in München war dieser Frage nicht '
+              'nachgegangen. Das Bundesverwaltungsgericht hob sein Urteil auf und '
+              'verwies die Sache zurück. Geprüft werden muss danach das '
+              'Gesamtprogramm aller Sender über mindestens zwei Jahre. Nötig sind '
+              'dafür in der Regel wissenschaftliche Gutachten. Das Gericht '
+              'schrieb zugleich, ein Erfolg der Klägerin sei nach ihrem '
+              'bisherigen Vortrag überaus zweifelhaft. Die Zahlungspflicht läuft '
+              'währenddessen weiter.',
           quellen: [_qBvwrfb],
         ),
         AktenAbschnitt(
           'Die Sache mit dem Bargeld',
           'Auch bei der Barzahlung hatten Kläger zum Teil recht. Der '
-          'Verwaltungsgerichtshof München stellte am 12. Dezember 2022 fest, '
-          'dass ein vollständiger Ausschluss Menschen ohne Girokonto '
-          'benachteiligt. Wer kein Konto eröffnen kann, muss deshalb bar '
-          'zahlen dürfen. Den Bescheid selbst hielt das Gericht für wirksam.',
+              'Verwaltungsgerichtshof München stellte am 12. Dezember 2022 fest, '
+              'dass ein vollständiger Ausschluss Menschen ohne Girokonto '
+              'benachteiligt. Wer kein Konto eröffnen kann, muss deshalb bar '
+              'zahlen dürfen. Den Bescheid selbst hielt das Gericht für wirksam.',
           quellen: [_qVgh7],
         ),
         AktenAbschnitt(
           'Wege, die es gibt',
           'Wer Grundsicherung, BAföG oder bestimmte andere Leistungen '
-          'bekommt, kann sich auf Antrag befreien lassen, auch bis zu drei '
-          'Jahre rückwirkend. Einen Antrag als Härtefall gibt es, wenn das '
-          'Einkommen den Bedarf um weniger als 18,36 Euro überschreitet. '
-          'Gegen einen Festsetzungsbescheid kannst du innerhalb eines Monats '
-          'Widerspruch einlegen. Danach wird der Bescheid bestandskräftig, '
-          'auch wenn er falsch war.',
+              'bekommt, kann sich auf Antrag befreien lassen, auch bis zu drei '
+              'Jahre rückwirkend. Einen Antrag als Härtefall gibt es, wenn das '
+              'Einkommen den Bedarf um weniger als 18,36 Euro überschreitet. '
+              'Gegen einen Festsetzungsbescheid kannst du innerhalb eines Monats '
+              'Widerspruch einlegen. Danach wird der Bescheid bestandskräftig, '
+              'auch wenn er falsch war.',
           quellen: [_qBefr, _qVwgo70, _qWdrfb],
         ),
       ],
@@ -737,8 +714,7 @@ const rechtBereich = AktenBereich(
       id: 'recht_vollstreckung',
       titel: 'Wenn der Gerichtsvollzieher klingelt',
       zeit: '2014 bis heute',
-      kurz:
-          'Ein Landgericht gab einem Beitragszahler recht, der '
+      kurz: 'Ein Landgericht gab einem Beitragszahler recht, der '
           'Bundesgerichtshof hob die Entscheidung auf. Seitdem ist der Ablauf '
           'geklärt.',
       titelbild: _bRecht5,
@@ -775,51 +751,50 @@ const rechtBereich = AktenBereich(
         AktenStation(
           'Stufe 4',
           'Der Gerichtsvollzieher verlangt die Zahlung oder eine '
-          'Vermögensauskunft.',
+              'Vermögensauskunft.',
         ),
         AktenStation(
           'Stufe 5',
           'Wer unentschuldigt fehlt, kommt ins Schuldnerverzeichnis. Auf '
-          'Antrag ergeht ein Haftbefehl.',
+              'Antrag ergeht ein Haftbefehl.',
         ),
       ],
       abschnitte: [
         AktenAbschnitt(
           'Warum Ignorieren teuer wird',
           'Wer die Vermögensauskunft verweigert, gegen den erlässt das '
-          'Gericht nach Paragraf 802g der Zivilprozessordnung auf Antrag '
-          'einen Haftbefehl. Er soll die Auskunft erzwingen, die Schulden '
-          'bleiben bestehen. Nach Paragraf 882c folgt außerdem ein Eintrag im '
-          'Schuldnerverzeichnis. Auch im Fall aus Baden-Württemberg ging es '
-          'am Ende genau um diesen Eintrag.',
+              'Gericht nach Paragraf 802g der Zivilprozessordnung auf Antrag '
+              'einen Haftbefehl. Er soll die Auskunft erzwingen, die Schulden '
+              'bleiben bestehen. Nach Paragraf 882c folgt außerdem ein Eintrag im '
+              'Schuldnerverzeichnis. Auch im Fall aus Baden-Württemberg ging es '
+              'am Ende genau um diesen Eintrag.',
           quellen: [_qZpo802, _qZpo882, _qLto64],
         ),
         AktenAbschnitt(
           'Was der Bundesgerichtshof genau prüfte',
           'Nach Ansicht des Landgerichts war auf dem Ersuchen der Gläubiger '
-          'nicht klar zu erkennen. Der Bundesgerichtshof las das Schreiben '
-          'anders: Der Sender stand darauf, und der Beitragsservice war als '
-          'Stelle für den Einzug erkennbar. Einwände gegen den Beitrag selbst '
-          'gehören vor die Verwaltungsgerichte. Die Reihenfolge ist also '
-          'wichtig: Erst gegen den Bescheid vorgehen, nicht erst gegen den '
-          'Gerichtsvollzieher.',
+              'nicht klar zu erkennen. Der Bundesgerichtshof las das Schreiben '
+              'anders: Der Sender stand darauf, und der Beitragsservice war als '
+              'Stelle für den Einzug erkennbar. Einwände gegen den Beitrag selbst '
+              'gehören vor die Verwaltungsgerichte. Die Reihenfolge ist also '
+              'wichtig: Erst gegen den Bescheid vorgehen, nicht erst gegen den '
+              'Gerichtsvollzieher.',
           quellen: [_qBgh64],
         ),
         AktenAbschnitt(
           'Was in jeder Stufe noch hilft',
           'Am Anfang stehen Widerspruch und der Antrag auf Befreiung. Später '
-          'kann der Gerichtsvollzieher Raten gestatten, wenn die Zahlungen '
-          'glaubhaft möglich sind und der Gläubiger nicht widerspricht. Die '
-          'Schuld soll dann binnen zwölf Monaten getilgt sein. Solange der '
-          'Plan eingehalten wird, ruht die Vollstreckung. Wer sich keinen '
-          'Anwalt leisten kann, kann Beratungshilfe beantragen. '
-          'Schuldnerberatungen helfen, wenn mehrere Forderungen '
-          'zusammenkommen.',
+              'kann der Gerichtsvollzieher Raten gestatten, wenn die Zahlungen '
+              'glaubhaft möglich sind und der Gläubiger nicht widerspricht. Die '
+              'Schuld soll dann binnen zwölf Monaten getilgt sein. Solange der '
+              'Plan eingehalten wird, ruht die Vollstreckung. Wer sich keinen '
+              'Anwalt leisten kann, kann Beratungshilfe beantragen. '
+              'Schuldnerberatungen helfen, wenn mehrere Forderungen '
+              'zusammenkommen.',
           quellen: [_qBerhg, _qBefr, _qZpo802b],
         ),
       ],
-      frage:
-          'Hast du schon einmal einen Brief lieber nicht geöffnet, und was '
+      frage: 'Hast du schon einmal einen Brief lieber nicht geöffnet, und was '
           'hat dir am Ende geholfen?',
       quellen: [_qBgh64, _qLto64, _qZpo802, _qZpo882],
     ),
@@ -827,8 +802,7 @@ const rechtBereich = AktenBereich(
       id: 'recht_strohmann',
       titel: 'Geburtsurkunde, Strohmann und Seerecht',
       zeit: '1999 bis heute',
-      kurz:
-          'Die Idee vom zweiten Ich auf dem Papier stammt aus Nordamerika. '
+      kurz: 'Die Idee vom zweiten Ich auf dem Papier stammt aus Nordamerika. '
           'Dort gibt es auch das Urteil, das sie am gründlichsten behandelt.',
       titelbild: _bRecht6,
       erzaehlt:
@@ -864,50 +838,49 @@ const rechtBereich = AktenBereich(
         AktenStation(
           'Oktober 2017',
           'Eine Gruppe, die Seerecht rund um Gemeinden behauptet, will in '
-          'Berlin-Zehlendorf das Rathaus übernehmen. Die Polizei wartet schon.',
+              'Berlin-Zehlendorf das Rathaus übernehmen. Die Polizei wartet schon.',
         ),
         AktenStation(
           '9. November 2021',
           'Das Verwaltungsgericht Cottbus entscheidet im Eilverfahren über '
-          'eine Waffenerlaubnis.',
+              'eine Waffenerlaubnis.',
         ),
       ],
       abschnitte: [
         AktenAbschnitt(
           'Ein Scheidungsverfahren in Alberta',
           'In einem Streit um Scheidung und Unterhalt erklärte der Ehemann, '
-          'er sei ein Kind Gottes und unterstehe dem Gericht nicht. Dann '
-          'verließ er den Saal. Der Richter nutzte den Fall, um die ganze '
-          'Lehre zu ordnen. Wer so argumentiere, bleibe vor Gericht immer '
-          'erfolglos und schade am Ende sich selbst. Besonders scharf urteilt '
-          'er über Anbieter, die solche Texte verkaufen. Möglich seien höhere '
-          'Verfahrenskosten und Strafzahlungen.',
+              'er sei ein Kind Gottes und unterstehe dem Gericht nicht. Dann '
+              'verließ er den Saal. Der Richter nutzte den Fall, um die ganze '
+              'Lehre zu ordnen. Wer so argumentiere, bleibe vor Gericht immer '
+              'erfolglos und schade am Ende sich selbst. Besonders scharf urteilt '
+              'er über Anbieter, die solche Texte verkaufen. Möglich seien höhere '
+              'Verfahrenskosten und Strafzahlungen.',
           quellen: [_qMeads, _qMeads2],
         ),
         AktenAbschnitt(
           'Was in Deutschland geschieht',
           'Auch deutsche Behörden bekommen Lebenderklärungen. In einem Fall '
-          'gab ein Waffenbesitzer eine solche Erklärung unter Eid ab und '
-          'verlor seine Waffenerlaubnis. Das Verwaltungsgericht Cottbus '
-          'entschied darüber am 9. November 2021 unter 3 L 343/21. Das '
-          'Oberverwaltungsgericht bestätigte es unter OVG 6 S 53/21. Der Mann '
-          'sagte später, er wisse selbst nicht, was er da genau '
-          'unterschrieben habe. Geholfen hat ihm das nicht mehr.',
+              'gab ein Waffenbesitzer eine solche Erklärung unter Eid ab und '
+              'verlor seine Waffenerlaubnis. Das Verwaltungsgericht Cottbus '
+              'entschied darüber am 9. November 2021 unter 3 L 343/21. Das '
+              'Oberverwaltungsgericht bestätigte es unter OVG 6 S 53/21. Der Mann '
+              'sagte später, er wisse selbst nicht, was er da genau '
+              'unterschrieben habe. Geholfen hat ihm das nicht mehr.',
           quellen: [_qCaspar],
         ),
         AktenAbschnitt(
           'Woher die Großbuchstaben kommen',
           'In den USA stehen Namen auf vielen Urkunden, Führerscheinen und '
-          'Rechnungen in Großbuchstaben. Daran knüpft die Lehre an. Gerichte '
-          'haben sie dort durchweg zurückgewiesen, das FBI warnt vor '
-          'Anbietern, die sie verkaufen. Der Kern ist fast immer der Wunsch, '
-          'Schulden oder Steuern loszuwerden. Wer in Deutschland überschuldet '
-          'ist, kann sich an eine Schuldnerberatung wenden.',
+              'Rechnungen in Großbuchstaben. Daran knüpft die Lehre an. Gerichte '
+              'haben sie dort durchweg zurückgewiesen, das FBI warnt vor '
+              'Anbietern, die sie verkaufen. Der Kern ist fast immer der Wunsch, '
+              'Schulden oder Steuern loszuwerden. Wer in Deutschland überschuldet '
+              'ist, kann sich an eine Schuldnerberatung wenden.',
           quellen: [_qStraw, _qPstg, _qBgb1],
         ),
       ],
-      frage:
-          'Warum glaubst du, klingt die Idee eines geheimen Kontos für so '
+      frage: 'Warum glaubst du, klingt die Idee eines geheimen Kontos für so '
           'viele tröstlich?',
       quellen: [_qMeads, _qMeads2, _qBgb1, _qPstg, _qStraw],
     ),
@@ -915,8 +888,7 @@ const rechtBereich = AktenBereich(
       id: 'recht_gelber_schein',
       titel: 'Der gelbe Schein',
       zeit: '2015 bis heute',
-      kurz:
-          'Ein echtes Dokument mit einem engen Zweck, das in manchen Kreisen '
+      kurz: 'Ein echtes Dokument mit einem engen Zweck, das in manchen Kreisen '
           'als Schlüssel zu alten Rechten gilt.',
       titelbild: _bRecht7,
       erzaehlt:
@@ -927,8 +899,7 @@ const rechtBereich = AktenBereich(
           'Königreich Preußen einträgt und sich auf ein Gesetz von 1913 '
           'beruft, bekomme Rechte zurück, die andere verloren haben. Ohne den '
           'Schein sei man praktisch staatenlos.',
-      unterlagen:
-          'Das Dokument ist amtlich und in Paragraf 30 des '
+      unterlagen: 'Das Dokument ist amtlich und in Paragraf 30 des '
           'Staatsangehörigkeitsgesetzes geregelt. Es stellt die deutsche '
           'Staatsangehörigkeit verbindlich fest, in diesem Punkt stimmt die '
           'Behauptung. Wer es beantragt, muss nach dem heutigen Wortlaut ein '
@@ -961,38 +932,37 @@ const rechtBereich = AktenBereich(
         AktenAbschnitt(
           'Preußen kann niemand feststellen',
           'Ein Rechtsanwalt wollte sich bescheinigen lassen, dass er dem '
-          'Bundesstaat Königreich Preußen angehört. Das Verwaltungsgericht '
-          'Aachen wies die Klage unter 9 K 1885/18 ab. Eine deutsche Behörde '
-          'könne eine preußische Staatsangehörigkeit ebenso wenig feststellen '
-          'wie eine brasilianische. Auch den gewöhnlichen Ausweis bekam er '
-          'nicht, weil niemand an seiner deutschen Staatsangehörigkeit '
-          'zweifelte.',
+              'Bundesstaat Königreich Preußen angehört. Das Verwaltungsgericht '
+              'Aachen wies die Klage unter 9 K 1885/18 ab. Eine deutsche Behörde '
+              'könne eine preußische Staatsangehörigkeit ebenso wenig feststellen '
+              'wie eine brasilianische. Auch den gewöhnlichen Ausweis bekam er '
+              'nicht, weil niemand an seiner deutschen Staatsangehörigkeit '
+              'zweifelte.',
           quellen: [_qAachen],
         ),
         AktenAbschnitt(
           'Wenn der Antrag zum Problem wird',
           'In einem Fall aus Bayern stand im Antrag als Geburts- und '
-          'Wohnsitzstaat das Königreich Bayern. Der Verwaltungsgerichtshof '
-          'München wertete das im Urteil 24 B 20.1363 als Hinweis auf eine '
-          'Ablehnung des Staates und bestätigte den Entzug der '
-          'Waffenbesitzkarten. In Sachsen verlor ein Bundespolizist im '
-          'Ruhestand seine Pension. Dort zählte sein gesamtes Verhalten, der '
-          'Antrag war ein Teil davon.',
+              'Wohnsitzstaat das Königreich Bayern. Der Verwaltungsgerichtshof '
+              'München wertete das im Urteil 24 B 20.1363 als Hinweis auf eine '
+              'Ablehnung des Staates und bestätigte den Entzug der '
+              'Waffenbesitzkarten. In Sachsen verlor ein Bundespolizist im '
+              'Ruhestand seine Pension. Dort zählte sein gesamtes Verhalten, der '
+              'Antrag war ein Teil davon.',
           quellen: [_qVgh24, _qSachs],
         ),
         AktenAbschnitt(
           'Wann du den Schein wirklich brauchst',
           'Sinnvoll ist er, wenn eine Behörde einen förmlichen Nachweis '
-          'verlangt oder wenn die Abstammung unklar ist. Als Nachweis reichen '
-          'Urkunden und Auszüge aus dem Melderegister, aus denen sich die '
-          'Staatsangehörigkeit mit hinreichender Wahrscheinlichkeit ergibt. '
-          'In Potsdam setzte das Gericht den Streitwert auf 10.000 Euro fest, '
-          'danach richten sich die Kosten. Wer verliert, zahlt sie.',
+              'verlangt oder wenn die Abstammung unklar ist. Als Nachweis reichen '
+              'Urkunden und Auszüge aus dem Melderegister, aus denen sich die '
+              'Staatsangehörigkeit mit hinreichender Wahrscheinlichkeit ergibt. '
+              'In Potsdam setzte das Gericht den Streitwert auf 10.000 Euro fest, '
+              'danach richten sich die Kosten. Wer verliert, zahlt sie.',
           quellen: [_qStag30, _qStag3, _qPotsd],
         ),
       ],
-      frage:
-          'Was macht für dich Zugehörigkeit aus: ein Papier, ein Ort oder '
+      frage: 'Was macht für dich Zugehörigkeit aus: ein Papier, ein Ort oder '
           'etwas anderes?',
       quellen: [_qStag30, _qStag3, _qPotsd],
     ),
@@ -1000,8 +970,7 @@ const rechtBereich = AktenBereich(
       id: 'recht_unterschrift',
       titel: 'Ohne Unterschrift ungültig?',
       zeit: 'Post vom Amt',
-      kurz:
-          'Unter vielen Bescheiden steht keine Unterschrift. Für einige '
+      kurz: 'Unter vielen Bescheiden steht keine Unterschrift. Für einige '
           'Schreiben ist das ein Fehler, für die meisten nicht.',
       titelbild: _bRecht8,
       erzaehlt:
@@ -1011,8 +980,7 @@ const rechtBereich = AktenBereich(
           'nur gedruckte Namen von Richtern. Also habe nie jemand die '
           'Verantwortung übernommen. Man solle die Post zurückschicken und '
           'eine handschriftliche Unterschrift mit vollem Namen verlangen.',
-      unterlagen:
-          'Das Gesetz kennt beide Fälle. Nach Paragraf 37 des '
+      unterlagen: 'Das Gesetz kennt beide Fälle. Nach Paragraf 37 des '
           'Verwaltungsverfahrensgesetzes braucht ein schriftlicher Bescheid '
           'die Unterschrift oder den gedruckten Namen der zuständigen Person. '
           'Wird er automatisch erstellt, darf beides fehlen. Für '
@@ -1025,43 +993,43 @@ const rechtBereich = AktenBereich(
         AktenAbschnitt(
           'Das unterschriebene Urteil liegt in der Akte',
           'Richter müssen ihr Urteil tatsächlich unterschreiben, das verlangt '
-          'zum Beispiel Paragraf 117 der Verwaltungsgerichtsordnung. Dieses '
-          'Original bleibt beim Gericht. Verschickt wird nach Paragraf 317 '
-          'der Zivilprozessordnung eine Abschrift. Eine Ausfertigung gibt es '
-          'auf Antrag, sie trägt die Unterschrift der Geschäftsstelle und das '
-          'Siegel des Gerichts. Wer zweifelt, kann als Beteiligter die Akte '
-          'einsehen.',
+              'zum Beispiel Paragraf 117 der Verwaltungsgerichtsordnung. Dieses '
+              'Original bleibt beim Gericht. Verschickt wird nach Paragraf 317 '
+              'der Zivilprozessordnung eine Abschrift. Eine Ausfertigung gibt es '
+              'auf Antrag, sie trägt die Unterschrift der Geschäftsstelle und das '
+              'Siegel des Gerichts. Wer zweifelt, kann als Beteiligter die Akte '
+              'einsehen.',
           quellen: [_qVwgo117, _qZpo317, _qVwgo100],
         ),
         AktenAbschnitt(
           'Wann eine Unterschrift wirklich fehlt',
           'Es gibt Bescheide, die eine Person von Hand schreibt. Steht dort '
-          'weder eine Unterschrift noch ein Name, kann das ein Fehler sein. '
-          'Ist nicht einmal die Behörde zu erkennen, ist der Bescheid '
-          'nichtig. Auch solche Fälle klärt man am sichersten mit einem '
-          'Widerspruch innerhalb der Frist. Den Brief zurückzuschicken '
-          'ersetzt keinen Widerspruch.',
+              'weder eine Unterschrift noch ein Name, kann das ein Fehler sein. '
+              'Ist nicht einmal die Behörde zu erkennen, ist der Bescheid '
+              'nichtig. Auch solche Fälle klärt man am sichersten mit einem '
+              'Widerspruch innerhalb der Frist. Den Brief zurückzuschicken '
+              'ersetzt keinen Widerspruch.',
           quellen: [_qVwvfg, _qVwvfg44],
         ),
         AktenAbschnitt(
           'Was die Gerichte dazu sagten',
           'In Cottbus meinte der Kläger, der Bescheid sei nichtig, und der '
-          'Beitragsservice sei ein Unternehmen. Das Gericht antwortete knapp: '
-          'Eine Unterschrift war nicht nötig, weil der Bescheid automatisch '
-          'erstellt wurde. Der Verwaltungsgerichtshof München entschied 2022 '
-          'ebenso. Das Finanzgericht Münster sagte dasselbe für '
-          'Steuerbescheide. Alle drei Entscheidungen sind im Netz frei lesbar.',
+              'Beitragsservice sei ein Unternehmen. Das Gericht antwortete knapp: '
+              'Eine Unterschrift war nicht nötig, weil der Bescheid automatisch '
+              'erstellt wurde. Der Verwaltungsgerichtshof München entschied 2022 '
+              'ebenso. Das Finanzgericht Münster sagte dasselbe für '
+              'Steuerbescheide. Alle drei Entscheidungen sind im Netz frei lesbar.',
           quellen: [_qCottb, _qVgh7, _qFgms],
         ),
         AktenAbschnitt(
           'So legst du wirksam Widerspruch ein',
           'Am Ende eines Bescheids steht meist, bei wem und bis wann du dich '
-          'wehren kannst. Für den Widerspruch ist das ein Monat ab '
-          'Bekanntgabe. Er muss schriftlich oder in einer zugelassenen '
-          'elektronischen Form eingehen, eine einfache Mail genügt meist '
-          'nicht. Ob Widerspruch oder gleich eine Klage der richtige Weg ist, '
-          'steht in der Belehrung. Bei kleinem Einkommen hilft die '
-          'Beratungshilfe.',
+              'wehren kannst. Für den Widerspruch ist das ein Monat ab '
+              'Bekanntgabe. Er muss schriftlich oder in einer zugelassenen '
+              'elektronischen Form eingehen, eine einfache Mail genügt meist '
+              'nicht. Ob Widerspruch oder gleich eine Klage der richtige Weg ist, '
+              'steht in der Belehrung. Bei kleinem Einkommen hilft die '
+              'Beratungshilfe.',
           quellen: [_qVwgo70, _qBerhg],
         ),
       ],

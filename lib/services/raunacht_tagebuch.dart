@@ -62,8 +62,8 @@ class RaunachtTagebuch {
       int jahr, Kalendernacht n, RaunachtEintrag e) async {
     final p = await SharedPreferences.getInstance();
     if (e.leer) return p.remove(_key(jahr, n));
-    return p.setString(_key(jahr, n),
-        jsonEncode({'traum': e.traum, 'wichtig': e.wichtig}));
+    return p.setString(
+        _key(jahr, n), jsonEncode({'traum': e.traum, 'wichtig': e.wichtig}));
   }
 
   /// Seasons with at least one entry, the newest first.

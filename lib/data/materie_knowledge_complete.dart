@@ -206,8 +206,7 @@ Wenn jemand einen Sturm mit HAARP erklärt, frag nach zwei Dingen: War die Anlag
     id: 'mat_022',
     world: 'materie',
     title: 'Area 51 und die Geschichte von Bob Lazar',
-    description:
-        'Auf einem Salzsee in Nevada testeten die USA ihre geheimsten '
+    description: 'Auf einem Salzsee in Nevada testeten die USA ihre geheimsten '
         'Flugzeuge. Ein Mann sagt, er habe dort an Raumschiffen gearbeitet.',
     fullContent: '''
 Am trockenen Salzsee Groom Lake in Nevada liegt ein Testgelände der US-Luftwaffe. Jahrzehntelang bestritt die Regierung, dass es dort etwas Besonderes gibt. 2013 gab die CIA nach einer Anfrage des National Security Archive eine Chronik frei. Darin stehen der Name Area 51 und eine Karte.
@@ -483,8 +482,7 @@ Mehrere amerikanische Untersuchungen fanden keinen Beweis für Absicht. Eine eig
     id: 'mat_031',
     world: 'materie',
     title: 'Der Anschlag von Oklahoma City',
-    description:
-        '1995 tötete eine Autobombe 168 Menschen. Zwei Täter wurden '
+    description: '1995 tötete eine Autobombe 168 Menschen. Zwei Täter wurden '
         'verurteilt. Ob sie weitere Helfer hatten, fragten sich auch Beamte '
         'und Abgeordnete.',
     fullContent: '''
@@ -514,8 +512,7 @@ Auf dem Gelände stehen heute 168 leere Stühle. Die kleinen stehen für die Kin
     id: 'mat_032',
     world: 'materie',
     title: 'SV40: Das Affenvirus im Polio-Impfstoff',
-    description:
-        'Zwischen 1955 und 1963 enthielt ein Teil der Impfungen gegen '
+    description: 'Zwischen 1955 und 1963 enthielt ein Teil der Impfungen gegen '
         'Kinderlähmung ein unbekanntes Virus. Was man über die Folgen weiß.',
     fullContent: '''
 In den 1950er Jahren lähmte und tötete Polio jedes Jahr Tausende Kinder. 1955 kam der erste Impfstoff. Die Viren dafür vermehrte man in Nierenzellen von Rhesusaffen. 1960 entdeckten die Forscher Ben Sweet und Maurice Hilleman in solchen Zellen ein bis dahin unbekanntes Virus. Es bekam den Namen SV40, weil es das vierzigste gefundene Affenvirus war.
@@ -572,8 +569,7 @@ Der ganze Bericht ist im Netz lesbar. Schau dir das Kapitel über einen einzelne
     id: 'mat_034',
     world: 'materie',
     title: 'Royal Rife: Das Mikroskop und die Frequenzen',
-    description:
-        'Ein Erfinder aus San Diego glaubte, Krankheitserreger mit '
+    description: 'Ein Erfinder aus San Diego glaubte, Krankheitserreger mit '
         'Schwingungen zerstören zu können. Was davon bleibt und warum '
         'Rife-Geräte gefährlich sein können.',
     fullContent: '''
@@ -667,8 +663,7 @@ Inzwischen ist er vor Gericht geklärt. Mallove hatte gerade die Mieter des Haus
     id: 'mat_037',
     world: 'materie',
     title: 'Das Federal Reserve System: Wem gehört die Notenbank?',
-    description:
-        'Ein geheimes Treffen auf einer Insel, private Banken als '
+    description: 'Ein geheimes Treffen auf einer Insel, private Banken als '
         'Anteilseigner und ein Zitat, das es nie gab. So funktioniert die '
         'Notenbank der USA.',
     fullContent: '''

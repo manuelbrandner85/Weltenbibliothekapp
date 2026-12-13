@@ -25,7 +25,8 @@ class HaeuserScreen extends StatelessWidget {
         title: 'Die zwölf Häuser',
         children: [
           const Text(astrologyHousesIntro, style: _text),
-          const QuelleLink('Wikipedia: Haus (Astrologie)', astrologyHousesSource),
+          const QuelleLink(
+              'Wikipedia: Haus (Astrologie)', astrologyHousesSource),
           const SizedBox(height: 10),
           for (final h in astrologyHouses) ...[
             _haus(h),

@@ -150,7 +150,6 @@ String abschnittZurFrage(String theorie, LektionsFrage frage) {
 }
 
 Set<String> _woerter(String text) => {
-      for (final m
-          in RegExp('[a-zäöüß0-9]{4,}').allMatches(text.toLowerCase()))
+      for (final m in RegExp('[a-zäöüß0-9]{4,}').allMatches(text.toLowerCase()))
         m.group(0)!,
     };

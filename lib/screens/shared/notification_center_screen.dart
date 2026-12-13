@@ -285,9 +285,8 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
     if (confirmed != true) return;
     await NeuesImBestand.instance.loesche();
     if (mounted) {
-      setState(() => _notifs
-          .removeWhere(
-              (n) => '${n['id']}'.startsWith(NeuesImBestand.vorsilbe)));
+      setState(() => _notifs.removeWhere(
+          (n) => '${n['id']}'.startsWith(NeuesImBestand.vorsilbe)));
     }
     final uid =
         _supabase.auth.currentUser?.id ?? UnifiedProfileService.instance.userId;
@@ -507,8 +506,8 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
     final body = m.text;
     final time = _relativeTime(m.wann);
     final id = n['id'] as String?;
-    final herkunft = [worldNames[m.welt] ?? 'Ganze Bibliothek', m.artName]
-        .join(' · ');
+    final herkunft =
+        [worldNames[m.welt] ?? 'Ganze Bibliothek', m.artName].join(' · ');
 
     return Dismissible(
       key: ValueKey(id),

@@ -294,9 +294,8 @@ KbResult<T> parseKb<T>(
 /// Adresse für Quellen, die Browser nicht direkt abrufen dürfen: In der
 /// Web-App und bei „Über unseren Server recherchieren“ läuft der Abruf über
 /// unseren Server, sonst direkt.
-Uri kbSourceUri(String url, {bool always = false}) => kIsWeb ||
-        always ||
-        PrivacyModeService.instance.enabled
-    ? Uri.parse('${ApiConfig.workerUrl}/api/osint/proxy'
-        '?url=${Uri.encodeQueryComponent(url)}')
-    : Uri.parse(url);
+Uri kbSourceUri(String url, {bool always = false}) =>
+    kIsWeb || always || PrivacyModeService.instance.enabled
+        ? Uri.parse('${ApiConfig.workerUrl}/api/osint/proxy'
+            '?url=${Uri.encodeQueryComponent(url)}')
+        : Uri.parse(url);

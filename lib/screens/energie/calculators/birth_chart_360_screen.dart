@@ -426,7 +426,8 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
               sub: 'Woher die Namen und die Wochentage kommen',
               onTap: () => Navigator.push(
                 context,
-                MaterialPageRoute<void>(builder: (_) => const SternnamenScreen()),
+                MaterialPageRoute<void>(
+                    builder: (_) => const SternnamenScreen()),
               ),
             ),
           ),
@@ -1018,8 +1019,9 @@ class _ZodiacWheelPainter extends CustomPainter {
                 p1,
                 p2,
                 Paint()
-                  ..color = Color.lerp(aspectColor, const Color(0xFF6E5A3A), 0.3)!
-                      .withValues(alpha: (aspectAlpha + 0.25) * reveal)
+                  ..color =
+                      Color.lerp(aspectColor, const Color(0xFF6E5A3A), 0.3)!
+                          .withValues(alpha: (aspectAlpha + 0.25) * reveal)
                   ..strokeWidth = 1.3);
         }
       }
@@ -1045,8 +1047,8 @@ class _ZodiacWheelPainter extends CustomPainter {
         final tPos =
             center + Offset(math.cos(angle), math.sin(angle)) * transitR;
         // Today's planets stand on a narrow ring in the accent colour.
-        canvas.drawCircle(tPos, 11,
-            Paint()..color = accent.withValues(alpha: 0.85 * reveal));
+        canvas.drawCircle(
+            tPos, 11, Paint()..color = accent.withValues(alpha: 0.85 * reveal));
         if (!craftPlanet(canvas, e.key, tPos, 9, opacity: reveal)) {
           canvas.drawCircle(
               tPos,

@@ -8,7 +8,7 @@ const _qWdcon = AktenQuelle(
 const _qBvcon = AktenQuelle(
   'Bundesverfassungsgericht: Beschluss vom 26. Februar 2010, 1 BvR 1541/09',
   'https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2010/'
-  '02/rk20100226_1bvr154109.html',
+      '02/rk20100226_1bvr154109.html',
 );
 
 const _qBvcon76 = AktenQuelle(
@@ -24,7 +24,7 @@ const _qConstg = AktenQuelle(
 const _qKelsey = AktenQuelle(
   'National Library of Medicine: Frances Kelsey',
   'https://www.nlm.nih.gov/exhibition/changing-the-face-of-medicine/physician'
-  's/biography_frances_kelsey.html',
+      's/biography_frances_kelsey.html',
 );
 
 const _qDojvx = AktenQuelle(
@@ -35,7 +35,7 @@ const _qDojvx = AktenQuelle(
 const _qGraham = AktenQuelle(
   'Aussage von David Graham im US-Senat, 18. November 2004',
   'https://advocacy.consumerreports.org/press_release/testimony-of-david-j-gr'
-  'aham-md-mph-nov-18-2004',
+      'aham-md-mph-nov-18-2004',
 );
 
 const _qPbsvx = AktenQuelle(
@@ -81,7 +81,7 @@ const _qWktus = AktenQuelle(
 const _qBelmont = AktenQuelle(
   'Belmont-Bericht vom 18. April 1979',
   'https://www.hhs.gov/ohrp/sites/default/files/the-belmont-report-508c_FINAL'
-  '.pdf',
+      '.pdf',
 );
 
 const _qNaratus = AktenQuelle(
@@ -92,12 +92,12 @@ const _qNaratus = AktenQuelle(
 const _qClinton = AktenQuelle(
   'Rede von Präsident Clinton, 16. Mai 1997',
   'https://clintonwhitehouse4.archives.gov/textonly/New/Remarks/Fri/19970516-'
-  '898.html',
+      '898.html',
 );
 
 const _qBtschw = AktenQuelle(
   'Bundestag, Drucksache 17/365: Antwort zu den Impfstoffverträgen, 22. '
-  'Dezember 2009',
+      'Dezember 2009',
   'https://dserver.bundestag.de/btd/17/003/1700365.pdf',
 );
 
@@ -124,25 +124,25 @@ const _qNarko = AktenQuelle(
 const _qEmapan = AktenQuelle(
   'Europäische Arzneimittelagentur zu Pandemrix, 21. Juli 2011',
   'https://www.ema.europa.eu/en/news/european-medicines-agency-recommends-res'
-  'tricting-use-pandemrix',
+      'tricting-use-pandemrix',
 );
 
 const _qBghimpf = AktenQuelle(
   'Bundesgerichtshof: Urteil vom 9. Oktober 2025, III ZR 180/24',
   'https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2025/202'
-  '5185.html',
+      '5185.html',
 );
 
 const _qLtoaz = AktenQuelle(
   'Legal Tribune Online: Bundesgerichtshof zur Auskunft, VI ZR 335/24',
   'https://www.lto.de/recht/hintergruende/h/bgh-vizr33524-corona-impfung-impf'
-  'schaden-klage-astrazeneca-urteil',
+      'schaden-klage-astrazeneca-urteil',
 );
 
 const _qWebimpf = AktenQuelle(
   'web.de: Anträge wegen Corona-Impfschäden, Stand Juli 2025',
   'https://web.de/magazine/wissen/psychologie/antraege-corona-impfschaeden-41'
-  '277972',
+      '277972',
 );
 
 const _qHviid = AktenQuelle(
@@ -153,7 +153,7 @@ const _qHviid = AktenQuelle(
 const _qWhoimpf = AktenQuelle(
   'Weltgesundheitsorganisation: 50 Jahre Impfprogramme, 24. April 2024',
   'https://www.who.int/news/item/24-04-2024-global-immunization-efforts-have-'
-  'saved-at-least-154-million-lives-over-the-past-50-years',
+      'saved-at-least-154-million-lives-over-the-past-50-years',
 );
 
 const _qSgb24 = AktenQuelle(
@@ -164,7 +164,7 @@ const _qSgb24 = AktenQuelle(
 const _qAebl = AktenQuelle(
   'Deutsches Ärzteblatt: Sicherheitsbericht des Paul-Ehrlich-Instituts',
   'https://www.aerzteblatt.de/themen/covid-19/covid-19-impfungen-pei-legt-neu'
-  'en-sicherheitsbericht-vor-c69bad53-d593-498e-a10a-718dc9b8a11d',
+      'en-sicherheitsbericht-vor-c69bad53-d593-498e-a10a-718dc9b8a11d',
 );
 
 const _qHazell = AktenQuelle(
@@ -185,7 +185,7 @@ const _qSafevac = AktenQuelle(
 const _qBfarm = AktenQuelle(
   'Bundesinstitut für Arzneimittel: Risiken melden',
   'https://www.bfarm.de/DE/Arzneimittel/Pharmakovigilanz/Risiken-melden/_node'
-  '.html',
+      '.html',
 );
 
 const _qIdwreb = AktenQuelle(
@@ -211,7 +211,7 @@ const _qTurner = AktenQuelle(
 const _qKirsch = AktenQuelle(
   'Kirsch und andere: Antidepressiva und Schweregrad, PLoS Medicine 2008',
   'https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.005'
-  '0045',
+      '0045',
 );
 
 const _qTseel = AktenQuelle(
@@ -223,8 +223,7 @@ const _bPharma1 = AktenBild(
   datei: 'akten/pharma_1.webp',
   breite: 1280,
   hoehe: 960,
-  text:
-      'Ein Fläschchen Kevadon von 1960. Unter diesem Namen sollte der '
+  text: 'Ein Fläschchen Kevadon von 1960. Unter diesem Namen sollte der '
       'Contergan-Wirkstoff Thalidomid in den USA verkauft werden.',
   herkunft:
       'The U.S. Food and Drug Administration, gemeinfrei, Wikimedia Commons',
@@ -236,13 +235,11 @@ const _bPharma2 = AktenBild(
   datei: 'akten/pharma_2.webp',
   breite: 1280,
   hoehe: 856,
-  text:
-      'Präsident Kennedy überreicht Frances Kelsey am 10. Oktober 1962 einen '
+  text: 'Präsident Kennedy überreicht Frances Kelsey am 10. Oktober 1962 einen '
       'Stift, mit dem er das strengere Arzneimittelgesetz unterzeichnet hat.',
   herkunft:
       'The U.S. Food and Drug Administration, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:President_Kennedy_%26_Frances_'
+  url: 'https://commons.wikimedia.org/wiki/File:President_Kennedy_%26_Frances_'
       'O._Kelsey_(FDA_172)_(8212346106).jpg',
 );
 
@@ -250,13 +247,11 @@ const _bPharma3 = AktenBild(
   datei: 'akten/pharma_3.webp',
   breite: 1280,
   hoehe: 853,
-  text:
-      'Ein Standort des Vioxx-Herstellers Merck in Upper Gwynedd, '
+  text: 'Ein Standort des Vioxx-Herstellers Merck in Upper Gwynedd, '
       'Pennsylvania.',
   herkunft:
       'Montgomery County Planning Commission, CC BY-SA 2.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Merck_office_Upper_Gwynedd_Tow'
+  url: 'https://commons.wikimedia.org/wiki/File:Merck_office_Upper_Gwynedd_Tow'
       'nship_Montgomery_County.jpg',
 );
 
@@ -264,12 +259,10 @@ const _bPharma4 = AktenBild(
   datei: 'akten/pharma_4.webp',
   breite: 1280,
   hoehe: 960,
-  text:
-      'Eine Tablette OxyContin mit zehn Milligramm Wirkstoff. Die Prägung OC '
+  text: 'Eine Tablette OxyContin mit zehn Milligramm Wirkstoff. Die Prägung OC '
       'steht für den Markennamen.',
   herkunft: 'Psiĥedelisto, CC0, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:OxyContin_branded_oxycodone_10'
+  url: 'https://commons.wikimedia.org/wiki/File:OxyContin_branded_oxycodone_10'
       'mg_(OC_side).jpg',
 );
 
@@ -277,8 +270,7 @@ const _bPharma5 = AktenBild(
   datei: 'akten/pharma_5.webp',
   breite: 1280,
   hoehe: 1024,
-  text:
-      'One Stamford Forum in Stamford, Connecticut, lange der Firmensitz von '
+  text: 'One Stamford Forum in Stamford, Connecticut, lange der Firmensitz von '
       'Purdue Pharma.',
   herkunft: 'John9474, CC BY-SA 4.0, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:One_Stamford_Forum.jpg',
@@ -288,14 +280,12 @@ const _bPharma6 = AktenBild(
   datei: 'akten/pharma_6.webp',
   breite: 1280,
   hoehe: 922,
-  text:
-      'Ein Arzt nimmt einem Teilnehmer der Tuskegee-Studie Blut ab. Die '
+  text: 'Ein Arzt nimmt einem Teilnehmer der Tuskegee-Studie Blut ab. Die '
       'Aufnahme liegt im Nationalarchiv der USA in Atlanta.',
   herkunft:
       'National Archives Atlanta, GA (U.S. government), gemeinfrei, Wikimedia '
       'Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Tuskegee-syphilis-study_doctor'
+  url: 'https://commons.wikimedia.org/wiki/File:Tuskegee-syphilis-study_doctor'
       '-injecting-subject.jpg',
 );
 
@@ -303,12 +293,10 @@ const _bPharma7 = AktenBild(
   datei: 'akten/pharma_7.webp',
   breite: 960,
   hoehe: 1226,
-  text:
-      'Urkunde des US-Gesundheitsdienstes von 1958: Dank für 25 Jahre '
+  text: 'Urkunde des US-Gesundheitsdienstes von 1958: Dank für 25 Jahre '
       'Teilnahme an der Tuskegee-Studie.',
   herkunft: 'US-Gesundheitsdienst, 1958, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Tuskegee-syphilis-experiment_t'
+  url: 'https://commons.wikimedia.org/wiki/File:Tuskegee-syphilis-experiment_t'
       'hank-you-letter.gif',
 );
 
@@ -327,8 +315,7 @@ const _bPharma9 = AktenBild(
   hoehe: 993,
   text: 'Eine Kapsel des Grippemittels Tamiflu auf ihrer Verpackung.',
   herkunft: 'Mk2010, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:A_Tamiflu_(oseltamivir)_capsul'
+  url: 'https://commons.wikimedia.org/wiki/File:A_Tamiflu_(oseltamivir)_capsul'
       'e.jpg',
 );
 
@@ -338,8 +325,7 @@ const _bPharma10 = AktenBild(
   hoehe: 1000,
   text: 'Eingang zum Corona-Impfzentrum der Stadt Köln in den Messehallen.',
   herkunft: 'Raimond Spekking, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:COVID-19_vaccination_center,_f'
+  url: 'https://commons.wikimedia.org/wiki/File:COVID-19_vaccination_center,_f'
       'air_grounds_Cologne-06731.jpg',
 );
 
@@ -347,14 +333,12 @@ const _bPharma11 = AktenBild(
   datei: 'akten/pharma_11.webp',
   breite: 960,
   hoehe: 1219,
-  text:
-      'Erste Seite einer Presseerklärung des US-Gesundheitsdienstes zum '
+  text: 'Erste Seite einer Presseerklärung des US-Gesundheitsdienstes zum '
       'Polio-Impfstoff der Firma Cutter, 30. April 1955.',
   herkunft:
       'US-Gesundheitsdienst, 1955, Nachlass Oveta Culp Hobby, gemeinfrei, '
       'Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Press_Release_Regarding_the_Cu'
+  url: 'https://commons.wikimedia.org/wiki/File:Press_Release_Regarding_the_Cu'
       'tter_Laboratory_Vaccine_-_DPLA_-_2be48b68fb9e97225e5aa9560a5136f8_(pag'
       'e_1).jpg',
 );
@@ -363,12 +347,10 @@ const _bPharma12 = AktenBild(
   datei: 'akten/pharma_12.webp',
   breite: 1280,
   hoehe: 895,
-  text:
-      'Das Bundesinstitut für Arzneimittel und Medizinprodukte in Bonn. Hier '
+  text: 'Das Bundesinstitut für Arzneimittel und Medizinprodukte in Bonn. Hier '
       'gehen Meldungen über Nebenwirkungen ein.',
   herkunft: 'Sir James, CC BY 3.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:2012-05-20_Bonn_Bundesinstitut'
+  url: 'https://commons.wikimedia.org/wiki/File:2012-05-20_Bonn_Bundesinstitut'
       '_f%C3%BCr_Arzneimittel_und_Medizinprodukte.jpg',
 );
 
@@ -378,8 +360,7 @@ const _bPharma13 = AktenBild(
   hoehe: 853,
   text: 'Das Paul-Ehrlich-Institut in Langen, zuständig für Impfstoffe.',
   herkunft: 'Stadt Langen, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Paul-Ehrlich-Institut_Langen.J'
+  url: 'https://commons.wikimedia.org/wiki/File:Paul-Ehrlich-Institut_Langen.J'
       'PG',
 );
 
@@ -387,8 +368,7 @@ const _bPharma14 = AktenBild(
   datei: 'akten/pharma_14.webp',
   breite: 1280,
   hoehe: 960,
-  text:
-      'Kapseln mit Fluoxetin, einem der vier Antidepressiva, deren Studien '
+  text: 'Kapseln mit Fluoxetin, einem der vier Antidepressiva, deren Studien '
       'Irving Kirsch auswertete.',
   herkunft: 'Tom Varco, CC BY-SA 3.0, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Prozac_pills.jpg',
@@ -407,8 +387,7 @@ const pharmaBereich = AktenBereich(
       'andere sind bis heute offen, wieder andere lassen sich in den Papieren '
       'nicht finden.',
   foto: 'assets/images/tools/materie_studien.webp',
-  hinweis:
-      'Diese Seiten beschreiben Akten und Studien. Sie sind keine '
+  hinweis: 'Diese Seiten beschreiben Akten und Studien. Sie sind keine '
       'medizinische Beratung und kein Grund, ein Medikament abzusetzen oder '
       'eine Behandlung zu ändern. Dafür ist die ärztliche Praxis oder die '
       'Apotheke da.',
@@ -417,8 +396,7 @@ const pharmaBereich = AktenBereich(
       id: 'pharma_contergan',
       titel: 'Contergan und das Strafverfahren ohne Urteil',
       zeit: '1957 bis heute',
-      kurz:
-          'Ein Schlafmittel ohne Rezept, Tausende geschädigte Kinder und ein '
+      kurz: 'Ein Schlafmittel ohne Rezept, Tausende geschädigte Kinder und ein '
           'Prozess, der am 283. Verhandlungstag eingestellt wurde.',
       titelbild: _bPharma1,
       erzaehlt:
@@ -447,7 +425,7 @@ const pharmaBereich = AktenBereich(
         AktenStation(
           '1954',
           'Der Wirkstoff Thalidomid wird bei Grünenthal in Stolberg '
-          'entwickelt.',
+              'entwickelt.',
         ),
         AktenStation(
           '1. Oktober 1957',
@@ -476,45 +454,45 @@ const pharmaBereich = AktenBereich(
         AktenStation(
           '8. Juli 1976',
           'Das Bundesverfassungsgericht billigt die Stiftungslösung mit einer '
-          'Auflage.',
+              'Auflage.',
         ),
       ],
       abschnitte: [
         AktenAbschnitt(
           'Warum niemand verurteilt wurde',
           'Im Prozess sagten rund 120 Zeugen und Sachverständige aus. '
-          'Gestritten wurde darüber, ob sich die Ursache im einzelnen Fall '
-          'sicher nachweisen lässt und wer im Unternehmen wann was wusste. '
-          'Die Einstellung nach Paragraf 153 der Strafprozessordnung kam, '
-          'nachdem der Vergleich über 100 Millionen Mark geschlossen war. Für '
-          'die Eltern hieß das Geld ohne Schuldspruch. In der DDR kam das '
-          'Mittel nicht in den Handel, weil der Gutachterausschuss es '
-          'ablehnte.',
+              'Gestritten wurde darüber, ob sich die Ursache im einzelnen Fall '
+              'sicher nachweisen lässt und wer im Unternehmen wann was wusste. '
+              'Die Einstellung nach Paragraf 153 der Strafprozessordnung kam, '
+              'nachdem der Vergleich über 100 Millionen Mark geschlossen war. Für '
+              'die Eltern hieß das Geld ohne Schuldspruch. In der DDR kam das '
+              'Mittel nicht in den Handel, weil der Gutachterausschuss es '
+              'ablehnte.',
           quellen: [_qWdcon],
         ),
         AktenAbschnitt(
           'Was mit den Ansprüchen geschah',
           'Ein Gesetz vom 17. Dezember 1971 richtete eine Stiftung ein. Mit '
-          'seinem Inkrafttreten am 31. Oktober 1972 erloschen die Ansprüche '
-          'der Kinder gegen Grünenthal. Das Bundesverfassungsgericht billigte '
-          'das 1976, verpflichtete den Gesetzgeber aber, die Höhe der '
-          'Leistungen im Blick zu behalten. Anfangs lagen die Renten zwischen '
-          '100 und 450 Mark im Monat, heute nennt das Gesetz 662 bis 7.480 '
-          'Euro. 2009 zahlte das Unternehmen weitere 50 Millionen Euro. Eine '
-          'neue Verfassungsbeschwerde nahm das Gericht am 26. Februar 2010 '
-          'nicht zur Entscheidung an.',
+              'seinem Inkrafttreten am 31. Oktober 1972 erloschen die Ansprüche '
+              'der Kinder gegen Grünenthal. Das Bundesverfassungsgericht billigte '
+              'das 1976, verpflichtete den Gesetzgeber aber, die Höhe der '
+              'Leistungen im Blick zu behalten. Anfangs lagen die Renten zwischen '
+              '100 und 450 Mark im Monat, heute nennt das Gesetz 662 bis 7.480 '
+              'Euro. 2009 zahlte das Unternehmen weitere 50 Millionen Euro. Eine '
+              'neue Verfassungsbeschwerde nahm das Gericht am 26. Februar 2010 '
+              'nicht zur Entscheidung an.',
           quellen: [_qBvcon, _qBvcon76, _qConstg],
         ),
         AktenAbschnitt(
           'Die Frau, die nicht unterschrieb',
           'Frances Kelsey prüfte 1960 bei der US-Arzneimittelbehörde den '
-          'Zulassungsantrag für Thalidomid. Sie hielt die vorgelegten '
-          'Nachweise zur Sicherheit für zu dünn und verweigerte die '
-          'Zustimmung, obwohl der Anbieter viel versuchte, um sie zu umgehen. '
-          'So kam das Mittel in den USA nie regulär auf den Markt. Präsident '
-          'Kennedy zeichnete sie am 7. August 1962 aus. Im Oktober desselben '
-          'Jahres traten strengere Regeln für neue Arzneimittel in den USA in '
-          'Kraft.',
+              'Zulassungsantrag für Thalidomid. Sie hielt die vorgelegten '
+              'Nachweise zur Sicherheit für zu dünn und verweigerte die '
+              'Zustimmung, obwohl der Anbieter viel versuchte, um sie zu umgehen. '
+              'So kam das Mittel in den USA nie regulär auf den Markt. Präsident '
+              'Kennedy zeichnete sie am 7. August 1962 aus. Im Oktober desselben '
+              'Jahres traten strengere Regeln für neue Arzneimittel in den USA in '
+              'Kraft.',
           quellen: [_qKelsey],
           bilder: [_bPharma2],
         ),
@@ -528,8 +506,7 @@ const pharmaBereich = AktenBereich(
       id: 'pharma_vioxx',
       titel: 'Vioxx und die Herzinfarkte',
       zeit: '1999 bis 2011',
-      kurz:
-          'Ein Schmerzmittel mit Milliardenumsatz wurde 2004 zurückgezogen. '
+      kurz: 'Ein Schmerzmittel mit Milliardenumsatz wurde 2004 zurückgezogen. '
           'Wie viele Menschen Schaden nahmen, ist eine Rechnung mit großer '
           'Spanne.',
       titelbild: _bPharma3,
@@ -588,36 +565,36 @@ const pharmaBereich = AktenBereich(
         AktenAbschnitt(
           'Das Schuldbekenntnis genau gelesen',
           'Laut US-Justizministerium bewarb Merck das Mittel gegen '
-          'rheumatoide Arthritis, bevor es dafür im April 2002 zugelassen '
-          'war. Schon im September 2001 hatte die Arzneimittelbehörde '
-          'deswegen eine Warnung geschickt. Rund 322 Millionen Dollar waren '
-          'eine Strafe, rund 628 Millionen gingen in einen zivilrechtlichen '
-          'Vergleich. Dort ging es auch um Aussagen zur Sicherheit für das '
-          'Herz. Eine Verurteilung wegen der Todesfälle gab es nicht.',
+              'rheumatoide Arthritis, bevor es dafür im April 2002 zugelassen '
+              'war. Schon im September 2001 hatte die Arzneimittelbehörde '
+              'deswegen eine Warnung geschickt. Rund 322 Millionen Dollar waren '
+              'eine Strafe, rund 628 Millionen gingen in einen zivilrechtlichen '
+              'Vergleich. Dort ging es auch um Aussagen zur Sicherheit für das '
+              'Herz. Eine Verurteilung wegen der Todesfälle gab es nicht.',
           quellen: [_qDojvx],
         ),
         AktenAbschnitt(
           'Wie die große Zahl entsteht',
           'Grahams Team verglich Patientendaten eines großen '
-          'Krankenversicherers und übertrug das gemessene Risiko auf alle '
-          'verkauften Packungen. Die kleinere Zahl von rund 28.000 stand in '
-          'einem Bericht der Behörde, die größere ergab sich aus den Risiken '
-          'in Mercks eigenen Studien. Graham schätzte, dass 30 bis 40 Prozent '
-          'der Betroffenen starben. Solche Rechnungen zeigen eine '
-          'Größenordnung. Sie nennen keine Namen, und im Einzelfall bleibt '
-          'offen, ob das Mittel der Auslöser war.',
+              'Krankenversicherers und übertrug das gemessene Risiko auf alle '
+              'verkauften Packungen. Die kleinere Zahl von rund 28.000 stand in '
+              'einem Bericht der Behörde, die größere ergab sich aus den Risiken '
+              'in Mercks eigenen Studien. Graham schätzte, dass 30 bis 40 Prozent '
+              'der Betroffenen starben. Solche Rechnungen zeigen eine '
+              'Größenordnung. Sie nennen keine Namen, und im Einzelfall bleibt '
+              'offen, ob das Mittel der Auslöser war.',
           quellen: [_qGraham, _qPbsvx, _qApprove],
         ),
         AktenAbschnitt(
           'Der Streit um eine Studie',
           'Schon die Studie VIGOR hatte im Jahr 2000 mehr Herzinfarkte unter '
-          'Vioxx gezeigt als unter dem Vergleichsmittel Naproxen. Merck '
-          'deutete das so, dass Naproxen das Herz schütze. Im Dezember 2005 '
-          'veröffentlichten die Herausgeber des New England Journal of '
-          'Medicine eine Rüge: In dem Artikel hätten drei Herzinfarkte '
-          'gefehlt, die den Autoren bekannt gewesen seien. Die Autoren '
-          'widersprachen und verwiesen auf den vereinbarten Stichtag der '
-          'Auswertung.',
+              'Vioxx gezeigt als unter dem Vergleichsmittel Naproxen. Merck '
+              'deutete das so, dass Naproxen das Herz schütze. Im Dezember 2005 '
+              'veröffentlichten die Herausgeber des New England Journal of '
+              'Medicine eine Rüge: In dem Artikel hätten drei Herzinfarkte '
+              'gefehlt, die den Autoren bekannt gewesen seien. Die Autoren '
+              'widersprachen und verwiesen auf den vereinbarten Stichtag der '
+              'Auswertung.',
           quellen: [_qWkvx],
         ),
       ],
@@ -630,13 +607,11 @@ const pharmaBereich = AktenBereich(
       id: 'pharma_opioide',
       titel: 'OxyContin und die Opioidkrise',
       zeit: '1996 bis 2026',
-      kurz:
-          'Ein Schmerzmittelhersteller bekannte sich zweimal schuldig. Der '
+      kurz: 'Ein Schmerzmittelhersteller bekannte sich zweimal schuldig. Der '
           'Oberste Gerichtshof der USA kippte 2024 den Schutz für die '
           'Eigentümerfamilie.',
       titelbild: _bPharma4,
-      erzaehlt:
-          'Über die Opioidkrise wird gesagt, sie sei nicht über Nacht '
+      erzaehlt: 'Über die Opioidkrise wird gesagt, sie sei nicht über Nacht '
           'entstanden, sondern verkauft worden. Vertreter hätten Ärzten '
           'erklärt, das neue Schmerzmittel mache kaum abhängig. Der '
           'Hersteller habe gewusst, dass das nicht stimmt. Als die Klagen '
@@ -693,40 +668,39 @@ const pharmaBereich = AktenBereich(
         AktenAbschnitt(
           'Eine kurze Zuschrift und ihre Folgen',
           'Als Nachweis für das geringe Suchtrisiko diente unter anderem eine '
-          'kurze Zuschrift von Porter und Jick aus dem Jahr 1980. Sie zählte '
-          'vier Fälle von Abhängigkeit unter 11.882 behandelten Patienten. '
-          'Für eine monatelange Einnahme gegen Dauerschmerzen ließ sich '
-          'daraus wenig ableiten. Auch der erste Beipacktext nannte '
-          'Abhängigkeit sehr selten. Im Juli 2001 wurde die Aussage geändert.',
+              'kurze Zuschrift von Porter und Jick aus dem Jahr 1980. Sie zählte '
+              'vier Fälle von Abhängigkeit unter 11.882 behandelten Patienten. '
+              'Für eine monatelange Einnahme gegen Dauerschmerzen ließ sich '
+              'daraus wenig ableiten. Auch der erste Beipacktext nannte '
+              'Abhängigkeit sehr selten. Im Juli 2001 wurde die Aussage geändert.',
           quellen: [_qPurart],
         ),
         AktenAbschnitt(
           'Harrington gegen Purdue Pharma',
           'Der Vergleich sah vor, dass die Eigentümerfamilie mehrere '
-          'Milliarden zahlt und dafür vor allen Klagen geschützt ist, auch '
-          'vor Klagen von Menschen, die dem Plan nie zugestimmt haben. Der '
-          'Oberste Gerichtshof entschied am 27. Juni 2024 unter dem '
-          'Aktenzeichen 23-124 mit fünf zu vier Stimmen: Das Insolvenzrecht '
-          'erlaubt einen solchen Schutz ohne Zustimmung der Betroffenen '
-          'nicht. Die Minderheit warnte, das Urteil verzögere die Auszahlung '
-          'an die Opfer.',
+              'Milliarden zahlt und dafür vor allen Klagen geschützt ist, auch '
+              'vor Klagen von Menschen, die dem Plan nie zugestimmt haben. Der '
+              'Oberste Gerichtshof entschied am 27. Juni 2024 unter dem '
+              'Aktenzeichen 23-124 mit fünf zu vier Stimmen: Das Insolvenzrecht '
+              'erlaubt einen solchen Schutz ohne Zustimmung der Betroffenen '
+              'nicht. Die Minderheit warnte, das Urteil verzögere die Auszahlung '
+              'an die Opfer.',
           quellen: [_qScpur],
           bilder: [_bPharma5],
         ),
         AktenAbschnitt(
           'Das Ende der Firma',
           'Nach einem neuen Vergleich verhängte ein Bundesgericht am 28. '
-          'April 2026 die Strafe aus dem Schuldbekenntnis von 2020: 3,5 '
-          'Milliarden Dollar Geldstrafe und 2 Milliarden Dollar Abschöpfung. '
-          'Die Firma musste sich auflösen. Am 1. Mai 2026 endete Purdue '
-          'Pharma. Das Geschäft mit Opioiden führt die neue Gesellschaft Knoa '
-          'Pharma weiter. Sie gehört einer Stiftung und soll zugleich helfen, '
-          'die Krise zu bekämpfen.',
+              'April 2026 die Strafe aus dem Schuldbekenntnis von 2020: 3,5 '
+              'Milliarden Dollar Geldstrafe und 2 Milliarden Dollar Abschöpfung. '
+              'Die Firma musste sich auflösen. Am 1. Mai 2026 endete Purdue '
+              'Pharma. Das Geschäft mit Opioiden führt die neue Gesellschaft Knoa '
+              'Pharma weiter. Sie gehört einer Stiftung und soll zugleich helfen, '
+              'die Krise zu bekämpfen.',
           quellen: [_qWkpur],
         ),
       ],
-      frage:
-          'Soll eine Firma zahlen, oder sollen Menschen vor Gericht stehen: '
+      frage: 'Soll eine Firma zahlen, oder sollen Menschen vor Gericht stehen: '
           'Was wäre für dich Gerechtigkeit?',
       quellen: [_qScpur, _qPurart, _qWkpur],
     ),
@@ -734,12 +708,10 @@ const pharmaBereich = AktenBereich(
       id: 'pharma_tuskegee',
       titel: 'Nach Tuskegee: Wie die Einwilligung Gesetz wurde',
       zeit: '1972 bis 1997',
-      kurz:
-          'Die Studie selbst ist bekannt. Hier geht es um die Klage, den '
+      kurz: 'Die Studie selbst ist bekannt. Hier geht es um die Klage, den '
           'Vergleich und die Regeln, die daraus entstanden.',
       titelbild: _bPharma6,
-      erzaehlt:
-          'Viele Menschen nennen Tuskegee, wenn sie erklären, warum sie '
+      erzaehlt: 'Viele Menschen nennen Tuskegee, wenn sie erklären, warum sie '
           'staatlicher Medizin misstrauen. Der Gesundheitsdienst der USA habe '
           'schwarze Männer vierzig Jahre lang beobachtet, ohne sie zu '
           'behandeln. Alle Verantwortlichen seien ungeschoren geblieben. '
@@ -761,7 +733,7 @@ const pharmaBereich = AktenBereich(
         AktenStation(
           '1966',
           'Der Mitarbeiter Peter Buxtun schreibt seinen ersten Einspruch an '
-          'die Behörde.',
+              'die Behörde.',
         ),
         AktenStation(
           '25. Juli 1972',
@@ -788,40 +760,39 @@ const pharmaBereich = AktenBereich(
         AktenAbschnitt(
           'Der Kläger Charlie Pollard',
           'Charlie Pollard war einer der Teilnehmer. Als er 1972 erfuhr, '
-          'worum es in der Studie ging, wandte er sich an Fred Gray, der '
-          'schon Rosa Parks vertreten hatte. Zum Vergleich gehörte neben dem '
-          'Geld auch die kostenlose medizinische Versorgung der Überlebenden '
-          'und der angesteckten Angehörigen. Pollard saß 1997 im Weißen Haus, '
-          'als der Präsident um Verzeihung bat.',
+              'worum es in der Studie ging, wandte er sich an Fred Gray, der '
+              'schon Rosa Parks vertreten hatte. Zum Vergleich gehörte neben dem '
+              'Geld auch die kostenlose medizinische Versorgung der Überlebenden '
+              'und der angesteckten Angehörigen. Pollard saß 1997 im Weißen Haus, '
+              'als der Präsident um Verzeihung bat.',
           quellen: [_qGray, _qWktus],
         ),
         AktenAbschnitt(
           'Drei Grundsätze auf wenigen Seiten',
           'Der Belmont-Bericht nennt drei Pflichten für Forschung am '
-          'Menschen: die Person achten, Schaden vermeiden und Nutzen suchen, '
-          'Lasten gerecht verteilen. Er erwähnt Tuskegee ausdrücklich als '
-          'Beispiel dafür, wie benachteiligte Männer für eine Krankheit '
-          'herangezogen wurden, die keineswegs nur sie traf. Aus dem ersten '
-          'Grundsatz folgt die informierte Einwilligung. Wer an einer Studie '
-          'teilnimmt, muss wissen, worum es geht, und jederzeit aussteigen '
-          'dürfen.',
+              'Menschen: die Person achten, Schaden vermeiden und Nutzen suchen, '
+              'Lasten gerecht verteilen. Er erwähnt Tuskegee ausdrücklich als '
+              'Beispiel dafür, wie benachteiligte Männer für eine Krankheit '
+              'herangezogen wurden, die keineswegs nur sie traf. Aus dem ersten '
+              'Grundsatz folgt die informierte Einwilligung. Wer an einer Studie '
+              'teilnimmt, muss wissen, worum es geht, und jederzeit aussteigen '
+              'dürfen.',
           quellen: [_qBelmont],
           bilder: [_bPharma7],
         ),
         AktenAbschnitt(
           'Was in den Akten im Archiv liegt',
           'Das Nationalarchiv führt die Unterlagen in der Aktengruppe 442 der '
-          'Gesundheitsbehörde CDC. Eine Akte enthält meist Vorgeschichte, '
-          'Untersuchungen, Herzstromkurven und Laborwerte, manchmal auch '
-          'Briefe an Angehörige und Zahlungsnachweise. Clinton sagte bei der '
-          'Entschuldigung, was geschehen sei, lasse sich nicht ungeschehen '
-          'machen, aber das Schweigen könne man beenden. Von den Teilnehmern '
-          'lebten damals noch acht.',
+              'Gesundheitsbehörde CDC. Eine Akte enthält meist Vorgeschichte, '
+              'Untersuchungen, Herzstromkurven und Laborwerte, manchmal auch '
+              'Briefe an Angehörige und Zahlungsnachweise. Clinton sagte bei der '
+              'Entschuldigung, was geschehen sei, lasse sich nicht ungeschehen '
+              'machen, aber das Schweigen könne man beenden. Von den Teilnehmern '
+              'lebten damals noch acht.',
           quellen: [_qNaratus, _qClinton],
         ),
       ],
-      frage:
-          'Was müsste eine Forscherin dir zeigen, damit du an einer Studie '
+      frage: 'Was müsste eine Forscherin dir zeigen, damit du an einer Studie '
           'teilnehmen würdest?',
       quellen: [_qWktus, _qBelmont, _qNaratus],
     ),
@@ -829,8 +800,7 @@ const pharmaBereich = AktenBereich(
       id: 'pharma_schweinegrippe',
       titel: 'Schweinegrippe: geheime Verträge und Tamiflu',
       zeit: '2007 bis 2014',
-      kurz:
-          'Deutschland kaufte Impfstoff für Millionen, der liegen blieb. Um '
+      kurz: 'Deutschland kaufte Impfstoff für Millionen, der liegen blieb. Um '
           'die Daten zu Tamiflu stritten Forscher jahrelang mit dem '
           'Hersteller.',
       titelbild: _bPharma8,
@@ -879,43 +849,42 @@ const pharmaBereich = AktenBereich(
         AktenAbschnitt(
           'Was im Vertrag stand',
           'Die Antwort der Bundesregierung auf Drucksache 17/365 ist eine der '
-          'wenigen amtlichen Quellen. Demnach war der Vertrag für die '
-          'Vogelgrippe H5N1 entworfen und ließ sich auf andere Erreger '
-          'anwenden. Beginn und Ende der Pandemie richteten sich nach der '
-          'Weltgesundheitsorganisation. Wäre sie früh beendet worden, hätte '
-          'eine Pauschale von bis zu 224 Millionen Euro angestanden. Die '
-          'Fragesteller kritisierten außerdem, dass der Hersteller von der '
-          'Haftung weitgehend befreit worden sei.',
+              'wenigen amtlichen Quellen. Demnach war der Vertrag für die '
+              'Vogelgrippe H5N1 entworfen und ließ sich auf andere Erreger '
+              'anwenden. Beginn und Ende der Pandemie richteten sich nach der '
+              'Weltgesundheitsorganisation. Wäre sie früh beendet worden, hätte '
+              'eine Pauschale von bis zu 224 Millionen Euro angestanden. Die '
+              'Fragesteller kritisierten außerdem, dass der Hersteller von der '
+              'Haftung weitgehend befreit worden sei.',
           quellen: [_qBtschw],
         ),
         AktenAbschnitt(
           'Die Kritik aus Straßburg',
           'Im Europarat stieß der Arzt und Abgeordnete Wolfgang Wodarg eine '
-          'Untersuchung an. Er warf der Weltgesundheitsorganisation vor, ihr '
-          'Pandemieplan von 1999 sei von Fachleuten mit Geld aus der '
-          'Industrie verfasst worden. Der Gesundheitsausschuss des Europarats '
-          'rügte fehlende Transparenz und schrieb, die Organisation habe '
-          'Vertrauen verspielt. Die Organisation hatte mit dem Ausrufen der '
-          'Pandemie wegen der geringen Gefährlichkeit des Virus bis zum 11. '
-          'Juni 2009 gezögert.',
+              'Untersuchung an. Er warf der Weltgesundheitsorganisation vor, ihr '
+              'Pandemieplan von 1999 sei von Fachleuten mit Geld aus der '
+              'Industrie verfasst worden. Der Gesundheitsausschuss des Europarats '
+              'rügte fehlende Transparenz und schrieb, die Organisation habe '
+              'Vertrauen verspielt. Die Organisation hatte mit dem Ausrufen der '
+              'Pandemie wegen der geringen Gefährlichkeit des Virus bis zum 11. '
+              'Juni 2009 gezögert.',
           quellen: [_qWdschw],
         ),
         AktenAbschnitt(
           'Vier Jahre um die Tamiflu-Daten',
           'Ein Forscherteam um Tom Jefferson forderte vom Hersteller Roche '
-          'die vollständigen Studienberichte und machte den Schriftwechsel '
-          'öffentlich. Nach rund vier Jahren lagen sie vor. Von 83 Studien '
-          'flossen 20 in die Auswertung ein. Bei Erwachsenen verkürzte das '
-          'Mittel die Beschwerden im Mittel um 16,8 Stunden, dafür traten '
-          'Übelkeit und Erbrechen häufiger auf. Für weniger schwere '
-          'Komplikationen fand das Team keinen sicheren Nachweis. Wer Grippe '
-          'hat und sich schlechter fühlt, sollte ärztlichen Rat suchen.',
+              'die vollständigen Studienberichte und machte den Schriftwechsel '
+              'öffentlich. Nach rund vier Jahren lagen sie vor. Von 83 Studien '
+              'flossen 20 in die Auswertung ein. Bei Erwachsenen verkürzte das '
+              'Mittel die Beschwerden im Mittel um 16,8 Stunden, dafür traten '
+              'Übelkeit und Erbrechen häufiger auf. Für weniger schwere '
+              'Komplikationen fand das Team keinen sicheren Nachweis. Wer Grippe '
+              'hat und sich schlechter fühlt, sollte ärztlichen Rat suchen.',
           quellen: [_qBmjtam],
           bilder: [_bPharma9],
         ),
       ],
-      frage:
-          'Sollen Verträge des Staates mit Arzneimittelherstellern sofort '
+      frage: 'Sollen Verträge des Staates mit Arzneimittelherstellern sofort '
           'öffentlich sein, auch wenn das den Preis treibt?',
       quellen: [_qBtschw, _qWdschw, _qBmjtam],
     ),
@@ -923,8 +892,7 @@ const pharmaBereich = AktenBereich(
       id: 'pharma_impfungen',
       titel: 'Impfungen: anerkannte Schäden und große Studien',
       zeit: '1955 bis 2026',
-      kurz:
-          'Es gibt anerkannte Impfschäden, Urteile und Entschädigungen. Und '
+      kurz: 'Es gibt anerkannte Impfschäden, Urteile und Entschädigungen. Und '
           'es gibt Studien mit Hunderttausenden Kindern. Beides steht hier '
           'nebeneinander.',
       titelbild: _bPharma10,
@@ -962,7 +930,7 @@ const pharmaBereich = AktenBereich(
         AktenStation(
           '21. Juli 2011',
           'Die europäische Behörde schränkt Pandemrix für unter '
-          'Zwanzigjährige ein.',
+              'Zwanzigjährige ein.',
         ),
         AktenStation(
           '1. Januar 2024',
@@ -975,58 +943,58 @@ const pharmaBereich = AktenBereich(
         AktenStation(
           '9. März 2026',
           'Der Bundesgerichtshof stärkt den Auskunftsanspruch gegen '
-          'Hersteller.',
+              'Hersteller.',
         ),
       ],
       abschnitte: [
         AktenAbschnitt(
           'Cutter 1955: ein Fehler mit Folgen',
           'Kurz nach dem Start der Polio-Impfung erkrankten in den USA '
-          'geimpfte Kinder. In mehreren Chargen der Cutter Laboratories war '
-          'das Virus nicht vollständig abgetötet. Mehr als 200.000 Kinder '
-          'hatten ihn bekommen, etwa 40.000 entwickelten eine leichte Form '
-          'der Kinderlähmung, rund 200 blieben unterschiedlich schwer gelähmt '
-          'und 10 starben. Ein Gericht sprach die Firma von Fahrlässigkeit '
-          'frei, verurteilte sie aber trotzdem zu Schadensersatz. Danach '
-          'wurde die staatliche Kontrolle jeder Charge deutlich strenger.',
+              'geimpfte Kinder. In mehreren Chargen der Cutter Laboratories war '
+              'das Virus nicht vollständig abgetötet. Mehr als 200.000 Kinder '
+              'hatten ihn bekommen, etwa 40.000 entwickelten eine leichte Form '
+              'der Kinderlähmung, rund 200 blieben unterschiedlich schwer gelähmt '
+              'und 10 starben. Ein Gericht sprach die Firma von Fahrlässigkeit '
+              'frei, verurteilte sie aber trotzdem zu Schadensersatz. Danach '
+              'wurde die staatliche Kontrolle jeder Charge deutlich strenger.',
           quellen: [_qCutter],
           bilder: [_bPharma11],
         ),
         AktenAbschnitt(
           'Pandemrix und Narkolepsie',
           'Nach der Schweinegrippe meldeten Finnland und Schweden auffällig '
-          'viele Fälle der Schlafkrankheit Narkolepsie bei geimpften Kindern '
-          'und Jugendlichen. Eine englische Studie bestätigte 2013 den '
-          'Zusammenhang und schätzte einen Fall auf 52.000 bis 57.500 Dosen. '
-          'Die europäische Arzneimittelagentur empfahl schon im Juli 2011, '
-          'unter Zwanzigjährige nur noch in Ausnahmen mit diesem Impfstoff zu '
-          'impfen. Das Signal kam aus dem Meldesystem, die Bestätigung aus '
-          'den Studien.',
+              'viele Fälle der Schlafkrankheit Narkolepsie bei geimpften Kindern '
+              'und Jugendlichen. Eine englische Studie bestätigte 2013 den '
+              'Zusammenhang und schätzte einen Fall auf 52.000 bis 57.500 Dosen. '
+              'Die europäische Arzneimittelagentur empfahl schon im Juli 2011, '
+              'unter Zwanzigjährige nur noch in Ausnahmen mit diesem Impfstoff zu '
+              'impfen. Das Signal kam aus dem Meldesystem, die Bestätigung aus '
+              'den Studien.',
           quellen: [_qNarko, _qEmapan],
         ),
         AktenAbschnitt(
           'Zwei Urteile des Bundesgerichtshofs',
           'Am 9. Oktober 2025 entschied das Gericht unter dem Aktenzeichen '
-          'III ZR 180/24, dass Ärzte bei Corona-Impfungen bis zum 7. April '
-          '2023 ein öffentliches Amt ausübten. Für Fehler haftet daher '
-          'möglicherweise der Staat, nicht die Praxis. Ob die Impfung den '
-          'Kläger krank gemacht hatte, klärte das Gericht nicht. Am 9. März '
-          '2026 hob es im Verfahren VI ZR 335/24 ein Urteil aus Koblenz auf: '
-          'Für eine Auskunft des Herstellers genügt, dass ein Zusammenhang '
-          'plausibel ist. Über Schadensersatz war damit noch nicht '
-          'entschieden.',
+              'III ZR 180/24, dass Ärzte bei Corona-Impfungen bis zum 7. April '
+              '2023 ein öffentliches Amt ausübten. Für Fehler haftet daher '
+              'möglicherweise der Staat, nicht die Praxis. Ob die Impfung den '
+              'Kläger krank gemacht hatte, klärte das Gericht nicht. Am 9. März '
+              '2026 hob es im Verfahren VI ZR 335/24 ein Urteil aus Koblenz auf: '
+              'Für eine Auskunft des Herstellers genügt, dass ein Zusammenhang '
+              'plausibel ist. Über Schadensersatz war damit noch nicht '
+              'entschieden.',
           quellen: [_qBghimpf, _qLtoaz],
         ),
         AktenAbschnitt(
           'Wie die großen Zahlen zu lesen sind',
           'Anerkannt wird ein Impfschaden, wenn mehr dafür als dagegen '
-          'spricht. Die 633 anerkannten Fälle stehen neben weit über 180 '
-          'Millionen Dosen. Eine Ablehnung heißt nicht immer, dass nichts '
-          'war, oft fehlte der Nachweis. Die dänische Studie verglich '
-          'geimpfte mit ungeimpften Kindern über Jahre und fand ein '
-          'Verhältnis von 0,93, also keinen Anstieg. Die Zahl von 154 '
-          'Millionen geretteten Leben ist eine Modellrechnung, rund 94 '
-          'Millionen davon entfallen auf die Masernimpfung.',
+              'spricht. Die 633 anerkannten Fälle stehen neben weit über 180 '
+              'Millionen Dosen. Eine Ablehnung heißt nicht immer, dass nichts '
+              'war, oft fehlte der Nachweis. Die dänische Studie verglich '
+              'geimpfte mit ungeimpften Kindern über Jahre und fand ein '
+              'Verhältnis von 0,93, also keinen Anstieg. Die Zahl von 154 '
+              'Millionen geretteten Leben ist eine Modellrechnung, rund 94 '
+              'Millionen davon entfallen auf die Masernimpfung.',
           quellen: [_qWebimpf, _qHviid, _qWhoimpf, _qSgb24],
         ),
       ],
@@ -1039,8 +1007,7 @@ const pharmaBereich = AktenBereich(
       id: 'pharma_nebenwirkungen',
       titel: 'Nebenwirkungen: Was gemeldet wird und was fehlt',
       zeit: '2006 bis 2026',
-      kurz:
-          'Jeder darf melden. Trotzdem gehen nach Schätzungen die meisten '
+      kurz: 'Jeder darf melden. Trotzdem gehen nach Schätzungen die meisten '
           'Nebenwirkungen nie in eine Akte ein.',
       titelbild: _bPharma12,
       erzaehlt:
@@ -1067,46 +1034,46 @@ const pharmaBereich = AktenBereich(
         AktenAbschnitt(
           'Was die Zahl 3.023 bedeutet',
           'Bei vielen Millionen Geimpften, darunter sehr viele alte Menschen, '
-          'sterben in den Wochen danach Menschen auch aus anderen Gründen. '
-          'Das Institut vergleicht deshalb, ob es mehr Todesfälle sind, als '
-          'ohne Impfung zu erwarten wären. Auf 1.000 Impfungen kamen 1,8 '
-          'Meldungen, davon 0,3 schwere. Das sagt etwas über die Gesamtheit. '
-          'Im einzelnen Fall muss trotzdem geprüft werden, was die Ursache '
-          'war.',
+              'sterben in den Wochen danach Menschen auch aus anderen Gründen. '
+              'Das Institut vergleicht deshalb, ob es mehr Todesfälle sind, als '
+              'ohne Impfung zu erwarten wären. Auf 1.000 Impfungen kamen 1,8 '
+              'Meldungen, davon 0,3 schwere. Das sagt etwas über die Gesamtheit. '
+              'Im einzelnen Fall muss trotzdem geprüft werden, was die Ursache '
+              'war.',
           quellen: [_qAebl],
         ),
         AktenAbschnitt(
           'Warum so wenig gemeldet wird',
           'Die beiden Forscher Hazell und Shakir fanden in 37 Studien aus 12 '
-          'Ländern eine mittlere Lücke von 94 Prozent. In Hausarztpraxen lag '
-          'sie bei schweren Nebenwirkungen mit 80 Prozent niedriger, aber '
-          'immer noch hoch. Das amerikanische System VAERS warnt auf seiner '
-          'Seite vor dem umgekehrten Fehler: Die Zahl der Meldungen allein '
-          'sagt nicht, ob ein Impfstoff die Ursache war und wie häufig ein '
-          'Problem ist.',
+              'Ländern eine mittlere Lücke von 94 Prozent. In Hausarztpraxen lag '
+              'sie bei schweren Nebenwirkungen mit 80 Prozent niedriger, aber '
+              'immer noch hoch. Das amerikanische System VAERS warnt auf seiner '
+              'Seite vor dem umgekehrten Fehler: Die Zahl der Meldungen allein '
+              'sagt nicht, ob ein Impfstoff die Ursache war und wie häufig ein '
+              'Problem ist.',
           quellen: [_qHazell, _qVaers],
         ),
         AktenAbschnitt(
           'Die Studie SafeVac 2.0',
           'Mit einer App befragte das Paul-Ehrlich-Institut Geimpfte über '
-          'ihre Beschwerden. Fast 740.000 Menschen machten mit, weit mehr als '
-          'erwartet. Im Februar 2026 teilte die Bundesregierung auf Anfrage '
-          'mit, dass die Auswertung noch andauert und eine Veröffentlichung '
-          'in Vorbereitung ist. Die Fragesteller im Bundestag wollten wissen, '
-          'warum die Ergebnisse so lange fehlen. Die Regierung verweist auf '
-          'die Datenmenge und darauf, dass Meldungen aus der App schon '
-          'während der Studie in die Sicherheitsbewertung einflossen.',
+              'ihre Beschwerden. Fast 740.000 Menschen machten mit, weit mehr als '
+              'erwartet. Im Februar 2026 teilte die Bundesregierung auf Anfrage '
+              'mit, dass die Auswertung noch andauert und eine Veröffentlichung '
+              'in Vorbereitung ist. Die Fragesteller im Bundestag wollten wissen, '
+              'warum die Ergebnisse so lange fehlen. Die Regierung verweist auf '
+              'die Datenmenge und darauf, dass Meldungen aus der App schon '
+              'während der Studie in die Sicherheitsbewertung einflossen.',
           quellen: [_qSafevac],
         ),
         AktenAbschnitt(
           'So läuft eine Meldung',
           'Patienten und Angehörige können eine Nebenwirkung über das Portal '
-          'nebenwirkungen.bund.de melden, ebenso Ärzte und Apotheken. Gefragt '
-          'wird nach dem Mittel, der Zeit und den Beschwerden. Zuständig sind '
-          'das Bundesinstitut für Arzneimittel und das Paul-Ehrlich-Institut, '
-          'das sich um Impfstoffe und Blutprodukte kümmert. Im Oktober 2026 '
-          'fiel das Portal einige Tage aus, die Behörden baten damals um '
-          'erneute Eingabe der Meldungen.',
+              'nebenwirkungen.bund.de melden, ebenso Ärzte und Apotheken. Gefragt '
+              'wird nach dem Mittel, der Zeit und den Beschwerden. Zuständig sind '
+              'das Bundesinstitut für Arzneimittel und das Paul-Ehrlich-Institut, '
+              'das sich um Impfstoffe und Blutprodukte kümmert. Im Oktober 2026 '
+              'fiel das Portal einige Tage aus, die Behörden baten damals um '
+              'erneute Eingabe der Meldungen.',
           quellen: [_qBfarm],
           bilder: [_bPharma13],
         ),
@@ -1120,8 +1087,7 @@ const pharmaBereich = AktenBereich(
       id: 'pharma_placebo',
       titel: 'Placebo und die verschwundenen Studien',
       zeit: '2008 bis 2010',
-      kurz:
-          'Wenn nur die guten Studien erscheinen, sieht ein Mittel besser '
+      kurz: 'Wenn nur die guten Studien erscheinen, sieht ein Mittel besser '
           'aus, als es ist. Zwei Fälle zeigen, wie groß der Unterschied sein '
           'kann.',
       titelbild: _bPharma14,
@@ -1161,7 +1127,7 @@ const pharmaBereich = AktenBereich(
         AktenStation(
           '16. September 2010',
           'Der Gemeinsame Bundesausschuss beschließt den Ausschluss von '
-          'Reboxetin.',
+              'Reboxetin.',
         ),
         AktenStation(
           'Oktober 2010',
@@ -1172,33 +1138,33 @@ const pharmaBereich = AktenBereich(
         AktenAbschnitt(
           'Der Fall Reboxetin',
           'Von 16 Studien fehlten dem IQWiG bei neun wichtige Angaben. '
-          'Nutzbar waren zunächst Daten von rund 1.600 Patienten, zu '
-          'mindestens 3.000 weiteren fehlten sie. Nach dem öffentlichen Druck '
-          'lieferte Pfizer nach. Die Auswertung von 13 Studien mit 4.098 '
-          'Patienten ergab keinen Vorteil gegenüber Placebo, aber mehr '
-          'Nebenwirkungen. Daraufhin beschloss der Gemeinsame '
-          'Bundesausschuss, dass die gesetzlichen Kassen das Mittel nicht '
-          'mehr bezahlen.',
+              'Nutzbar waren zunächst Daten von rund 1.600 Patienten, zu '
+              'mindestens 3.000 weiteren fehlten sie. Nach dem öffentlichen Druck '
+              'lieferte Pfizer nach. Die Auswertung von 13 Studien mit 4.098 '
+              'Patienten ergab keinen Vorteil gegenüber Placebo, aber mehr '
+              'Nebenwirkungen. Daraufhin beschloss der Gemeinsame '
+              'Bundesausschuss, dass die gesetzlichen Kassen das Mittel nicht '
+              'mehr bezahlen.',
           quellen: [_qIdwreb, _qBmjreb, _qGbareb],
         ),
         AktenAbschnitt(
           'Was die Zeitschriften nicht zeigten',
           'Ein Team um Erick Turner verglich 74 dort gemeldete Studien zu '
-          'zwölf Antidepressiva mit dem, was in Fachzeitschriften stand. 31 '
-          'Prozent waren nie erschienen. In den Zeitschriften wirkten 94 '
-          'Prozent der Studien erfolgreich, nach der Bewertung der Behörde '
-          'waren es 51 Prozent. Ob die Firmen nicht einreichten oder die '
-          'Zeitschriften ablehnten, konnte das Team nicht klären.',
+              'zwölf Antidepressiva mit dem, was in Fachzeitschriften stand. 31 '
+              'Prozent waren nie erschienen. In den Zeitschriften wirkten 94 '
+              'Prozent der Studien erfolgreich, nach der Bewertung der Behörde '
+              'waren es 51 Prozent. Ob die Firmen nicht einreichten oder die '
+              'Zeitschriften ablehnten, konnte das Team nicht klären.',
           quellen: [_qTurner],
         ),
         AktenAbschnitt(
           'Was Kirsch wirklich schrieb',
           'Das Team um Irving Kirsch nutzte Unterlagen der US-Behörde zu vier '
-          'neueren Mitteln. Der Abstand zum Placebo war im Mittel klein und '
-          'wuchs bei sehr schweren Depressionen. Die Autoren erklärten das '
-          'damit, dass schwer Erkrankte schwächer auf Placebo reagieren. Über '
-          'den Einzelnen sagt ein Mittelwert wenig. Auch unter Placebo ging '
-          'es vielen Teilnehmern besser.',
+              'neueren Mitteln. Der Abstand zum Placebo war im Mittel klein und '
+              'wuchs bei sehr schweren Depressionen. Die Autoren erklärten das '
+              'damit, dass schwer Erkrankte schwächer auf Placebo reagieren. Über '
+              'den Einzelnen sagt ein Mittelwert wenig. Auch unter Placebo ging '
+              'es vielen Teilnehmern besser.',
           quellen: [_qKirsch],
         ),
       ],

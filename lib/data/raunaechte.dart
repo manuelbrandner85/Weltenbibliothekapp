@@ -89,8 +89,8 @@ const _sbg = AktenQuelle('SalzburgerLand: Rauhnächte',
 const _evang = AktenQuelle(
     'evangelisch.de: Kirchlich begleitet durch die Rauhnächte',
     'https://www.evangelisch.de/inhalte/250902/25-12-2025/von-geistern-und-wuenschen-kirchlich-begleitet-durch-die-rauhnaechte');
-const _wiki =
-    AktenQuelle('Wikipedia: Rauhnacht', 'https://de.wikipedia.org/wiki/Rauhnacht');
+const _wiki = AktenQuelle(
+    'Wikipedia: Rauhnacht', 'https://de.wikipedia.org/wiki/Rauhnacht');
 const _thomas = AktenQuelle(
     'Wikipedia: Thomastag', 'https://de.wikipedia.org/wiki/Thomastag');
 const _perchta =
@@ -234,8 +234,7 @@ const kalendernaechte = [
     name: 'Die Christnacht',
     bild: _bGeburt,
     gross: true,
-    brauch:
-        'Am Heiligen Abend gingen viele Familien mit der Räucherpfanne und '
+    brauch: 'Am Heiligen Abend gingen viele Familien mit der Räucherpfanne und '
         'Weihwasser durch Haus und Stall, und alle mussten dabei sein. In dieser '
         'Nacht, so wurde erzählt, können die Tiere sprechen. Wer sie belauscht, '
         'hört aber nichts Gutes. Im Erdinger Land erzählte man von einem Knecht, '
@@ -308,8 +307,7 @@ const kalendernaechte = [
     tag: 29,
     name: 'Die Nacht der Frau Percht',
     bild: _bMilch,
-    brauch:
-        'Frau Percht schaut nach, ob Haus und Arbeit in Ordnung sind. Den '
+    brauch: 'Frau Percht schaut nach, ob Haus und Arbeit in Ordnung sind. Den '
         'Fleißigen schenkt sie volle Spulen und goldene Fäden, die Faulen '
         'bestraft sie hart. In Tirol stellte man ihr Milch und Brot vor die Tür.',
     quellen: [_perchta, _uibk],
@@ -521,7 +519,7 @@ const _bSpinnrad = AktenBild(
   hoehe: 876,
   text: 'Spinnrad in einer Stube der Marksburg in Braubach.',
   herkunft: 'Dguendel, CC BY 3.0, Wikimedia Commons',
-  url: 
+  url:
       'https://commons.wikimedia.org/wiki/File:Braubach,_Marksburg,_Zimmer_mit_Spinnrad.jpg',
 );
 
@@ -629,8 +627,7 @@ const _bGloeckler = AktenBild(
   hoehe: 810,
   text: 'Leuchtende Kappe eines Glöcklers in Ebensee am 5. Januar 2015.',
   herkunft: 'Oe5sbp, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:2015_01_Ebensee.jpeg',
+  url: 'https://commons.wikimedia.org/wiki/File:2015_01_Ebensee.jpeg',
 );
 
 const _bThomas = AktenBild(
@@ -650,8 +647,7 @@ const _bOfen = AktenBild(
   hoehe: 912,
   text: 'Feuer in einem Kachelofen. Aus seinem Geräusch las man, was kommt.',
   herkunft: 'Magnus Gertkemper, CC BY-SA 3.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Feuer_im_Kachelofen.jpg',
+  url: 'https://commons.wikimedia.org/wiki/File:Feuer_im_Kachelofen.jpg',
 );
 
 const _bGeburt = AktenBild(
@@ -672,8 +668,7 @@ const _bBlei = AktenBild(
   text: 'Metall schmilzt auf einem Löffel über der Kerze, danach kommt es ins '
       'kalte Wasser.',
   herkunft: 'Micha L. Rieser, frei mit Namensnennung, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Bleigiessen-Vorgang.jpg',
+  url: 'https://commons.wikimedia.org/wiki/File:Bleigiessen-Vorgang.jpg',
 );
 
 const _bInnozenz = AktenBild(
@@ -692,6 +687,5 @@ const _bBaeume = AktenBild(
   hoehe: 912,
   text: 'Apfelbäume im Schnee.',
   herkunft: 'Steve Groom, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Apple_trees_in_winter.jpg',
+  url: 'https://commons.wikimedia.org/wiki/File:Apple_trees_in_winter.jpg',
 );

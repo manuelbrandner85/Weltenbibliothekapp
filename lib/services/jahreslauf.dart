@@ -10,7 +10,8 @@ import 'moon_calculator.dart';
 DateTime sonnenpunkt(int jahr, int grad) {
   // 315 degrees lies in February, before the spring equinox.
   final ab = grad > 280 ? grad - 360 : grad;
-  var jd = julianDayFromUtc(DateTime.utc(jahr, 3, 20, 12)) + ab / 360 * 365.2422;
+  var jd =
+      julianDayFromUtc(DateTime.utc(jahr, 3, 20, 12)) + ab / 360 * 365.2422;
   for (var i = 0; i < 12; i++) {
     final rest = (grad - sunEclipticLongitude(jd) + 540) % 360 - 180;
     jd += rest * 365.2422 / 360;
@@ -68,8 +69,8 @@ List<Raunacht> raunaechte(RaunachtZaehlung zaehlung, int jahr) => [
 Raunacht _nacht(int i, DateTime abend) => Raunacht(
       i + 1,
       abend,
-      kalendernaechte.firstWhere(
-          (n) => n.monat == abend.month && n.tag == abend.day),
+      kalendernaechte
+          .firstWhere((n) => n.monat == abend.month && n.tag == abend.day),
       losmonate[i],
     );
 
@@ -110,6 +111,7 @@ String nachtText(Raunacht n) => n.abend.month == n.morgen.month
 /// Clock time rounded to a quarter of an hour, the accuracy of the formula.
 String ungefaehreUhrzeit(DateTime utc) {
   final t = utc.toLocal();
-  final r = DateTime(t.year, t.month, t.day, t.hour, (t.minute / 15).round() * 15);
+  final r =
+      DateTime(t.year, t.month, t.day, t.hour, (t.minute / 15).round() * 15);
   return '${r.hour}:${r.minute.toString().padLeft(2, '0')} Uhr';
 }

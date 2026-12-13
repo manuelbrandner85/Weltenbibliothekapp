@@ -315,8 +315,7 @@ const _choices = [
   _WorldChoice(
     key: 'ursprung',
     title: 'Ursprung & Verbindung',
-    prompt:
-        'Wo kommen wir her? Alte Texte, Völker, Sterne und Natur.',
+    prompt: 'Wo kommen wir her? Alte Texte, Völker, Sterne und Natur.',
     color: Color(0xFF00E9BB),
     icon: Icons.all_inclusive,
     wrapper: UrsprungWorldWrapper(),

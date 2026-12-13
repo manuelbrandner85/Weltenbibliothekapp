@@ -261,8 +261,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
       child: AnimatedBuilder(
         animation: _scaleCtrl,
         builder: (_, __) {
-          final scale =
-              _running ? (0.55 + 0.45 * _scaleCtrl.value) : 0.7;
+          final scale = _running ? (0.55 + 0.45 * _scaleCtrl.value) : 0.7;
           return WBStoneBall(
             size: 240 * scale,
             color: pattern.color,
@@ -331,7 +330,8 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
                     ElevatedButton(
                       onPressed: _stop,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.redAccent.withValues(alpha: 0.8),
+                        backgroundColor:
+                            Colors.redAccent.withValues(alpha: 0.8),
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                       ),
@@ -393,7 +393,8 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
                                 const SizedBox(width: 12),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         p.name,
@@ -408,8 +409,8 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
                                             ? '${p.subtitle}\n${p.herkunft}'
                                             : p.subtitle,
                                         style: TextStyle(
-                                          color:
-                                              Colors.white.withValues(alpha: 0.7),
+                                          color: Colors.white
+                                              .withValues(alpha: 0.7),
                                           fontSize: 14,
                                           height: 1.4,
                                         ),

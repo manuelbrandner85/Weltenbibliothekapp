@@ -135,8 +135,8 @@ class NeuesImBestand {
       },
     };
     await _sichern(prefs, [zeile, ..._liste(prefs)].take(_hoechstens).toList());
-    await prefs.setStringList(_kOffen,
-        [...?prefs.getStringList(_kOffen), zeile['id'] as String]);
+    await prefs.setStringList(
+        _kOffen, [...?prefs.getStringList(_kOffen), zeile['id'] as String]);
   }
 
   Future<void> _melden(SharedPreferences prefs) async {

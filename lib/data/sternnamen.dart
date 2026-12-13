@@ -3,8 +3,8 @@
 import 'akten/akten_modell.dart';
 
 class Wandelstern {
-  const Wandelstern(this.name, this.zeichen, this.gott, this.babylon, this.tag,
-      this.tagText);
+  const Wandelstern(
+      this.name, this.zeichen, this.gott, this.babylon, this.tag, this.tagText);
   final String name;
 
   /// Symbol, shown in the app font for signs.
@@ -27,25 +27,45 @@ const wandelsterne = [
       'Der Tag der Sonne. Kaiser Konstantin machte ihn im Jahr 321 zum Ruhetag.'),
   Wandelstern('Mond', '☽', 'Luna', 'Sin, der Mondgott', 'Montag',
       'Der Tag des Mondes. Im Französischen heißt er lundi, nach Luna.'),
-  Wandelstern('Mars', '♂', 'Mars, Gott des Krieges', 'Nergal, Gott des Krieges',
+  Wandelstern(
+      'Mars',
+      '♂',
+      'Mars, Gott des Krieges',
+      'Nergal, Gott des Krieges',
       'Dienstag',
       'Die Römer nannten ihn Tag des Mars, französisch mardi. Die Germanen '
           'setzten ihren Gott Tyr ein, der auch Ziu heißt.'),
-  Wandelstern('Merkur', '☿', 'Merkur, der Götterbote',
-      'Nabu, Gott der Schreibkunst und der Weisheit', 'Mittwoch',
+  Wandelstern(
+      'Merkur',
+      '☿',
+      'Merkur, der Götterbote',
+      'Nabu, Gott der Schreibkunst und der Weisheit',
+      'Mittwoch',
       'Der Tag des Merkur, französisch mercredi. Im Englischen steckt Wotan in '
           'Wednesday. Bei uns wollten die Missionare den Gott nicht im Kalender '
           'haben, deshalb heißt der Tag schlicht Mitte der Woche.'),
-  Wandelstern('Jupiter', '♃', 'Jupiter, der höchste Gott',
-      'Marduk, der höchste Gott von Babylon', 'Donnerstag',
+  Wandelstern(
+      'Jupiter',
+      '♃',
+      'Jupiter, der höchste Gott',
+      'Marduk, der höchste Gott von Babylon',
+      'Donnerstag',
       'Der Tag des Jupiter, französisch jeudi. Die Germanen nahmen ihren '
           'Donnergott Donar, im Norden Thor.'),
-  Wandelstern('Venus', '♀', 'Venus, Göttin der Liebe',
-      'Ischtar, Göttin der Liebe', 'Freitag',
+  Wandelstern(
+      'Venus',
+      '♀',
+      'Venus, Göttin der Liebe',
+      'Ischtar, Göttin der Liebe',
+      'Freitag',
       'Der Tag der Venus, französisch vendredi. Bei den Germanen wurde daraus '
           'der Tag der Göttin Frija, im Norden Frigg.'),
-  Wandelstern('Saturn', '♄', 'Saturn, Gott des Ackerbaus',
-      'Ninurta, Gott des Ackerbaus', 'Samstag',
+  Wandelstern(
+      'Saturn',
+      '♄',
+      'Saturn, Gott des Ackerbaus',
+      'Ninurta, Gott des Ackerbaus',
+      'Samstag',
       'Im Englischen heißt er noch nach Saturn: Saturday. Unser Wort Samstag '
           'kommt vom Sabbat, dem Ruhetag der Juden. Im Nordosten sagt man '
           'Sonnabend.'),
@@ -74,8 +94,7 @@ const sternnamenQuellen = [
   AktenQuelle('Wikipedia: Planet', 'https://de.wikipedia.org/wiki/Planet'),
   AktenQuelle('Wikipedia: Planetenstunde',
       'https://de.wikipedia.org/wiki/Planetenstunde'),
-  AktenQuelle(
-      'Wikipedia: Dienstag', 'https://de.wikipedia.org/wiki/Dienstag'),
+  AktenQuelle('Wikipedia: Dienstag', 'https://de.wikipedia.org/wiki/Dienstag'),
   AktenQuelle('Wikipedia: Freitag', 'https://de.wikipedia.org/wiki/Freitag'),
 ];
 

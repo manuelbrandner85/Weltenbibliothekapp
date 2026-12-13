@@ -103,7 +103,7 @@ const _qWkmey = AktenQuelle(
 const _qErp = AktenQuelle(
   'Pepijn van Erp: Recherche zum Tod von Stanley Meyer, 2020',
   'https://pepijnvanerp.nl/2020/11/stanley-meyer-the-inventor-of-the-water-po'
-  'wered-car-was-not-killed-by-belgian-investors/',
+      'wered-car-was-not-killed-by-belgian-investors/',
 );
 
 const _qPatmey = AktenQuelle(
@@ -154,7 +154,7 @@ const _qReichmus = AktenQuelle(
 const _qSmith = AktenQuelle(
   'Smithsonian Institution: Jahresbericht 1944, Aufsatz über neue Mikroskope',
   'https://archive.org/stream/annualreportofbo1944smit/annualreportofbo1944sm'
-  'it_djvu.txt',
+      'it_djvu.txt',
 );
 
 const _qQuack = AktenQuelle(
@@ -176,8 +176,7 @@ const _bTesla1 = AktenBild(
   datei: 'akten/tesla_1.webp',
   breite: 1280,
   hoehe: 720,
-  text:
-      'Das Türschild an Zimmer 3327 im Hotel New Yorker in Manhattan. Hier '
+  text: 'Das Türschild an Zimmer 3327 im Hotel New Yorker in Manhattan. Hier '
       'starb Nikola Tesla im Januar 1943.',
   herkunft: 'Spaceboyjosh, CC BY-SA 4.0, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Room3327HotelNewYorker.jpg',
@@ -187,8 +186,7 @@ const _bTesla2 = AktenBild(
   datei: 'akten/tesla_2.webp',
   breite: 1074,
   hoehe: 1400,
-  text:
-      'Nikola Tesla am 13. Oktober 1933, ein Jahr vor seiner Ankündigung '
+  text: 'Nikola Tesla am 13. Oktober 1933, ein Jahr vor seiner Ankündigung '
       'einer Strahlenwaffe. Aufnahme aus dem Tesla-Museum in Belgrad.',
   herkunft: 'The Nikola Tesla Museum, CC BY-SA 4.0, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Nikola_Tesla_1933.png',
@@ -198,11 +196,9 @@ const _bTesla12 = AktenBild(
   datei: 'akten/tesla_12.webp',
   breite: 976,
   hoehe: 1400,
-  text:
-      'Zeichnung aus dem Patent 613.809 vom 8. November 1898: ein Boot, das '
+  text: 'Zeichnung aus dem Patent 613.809 vom 8. November 1898: ein Boot, das '
       'sich ohne Kabel steuern lässt.',
-  herkunft:
-      'N. Tesla, US-Patent 613.809, 1898, gemeinfrei, Patentschrift bei '
+  herkunft: 'N. Tesla, US-Patent 613.809, 1898, gemeinfrei, Patentschrift bei '
       'Google Patents',
   url: 'https://patents.google.com/patent/US613809A/en',
 );
@@ -211,12 +207,10 @@ const _bTesla3 = AktenBild(
   datei: 'akten/tesla_3.webp',
   breite: 1280,
   hoehe: 960,
-  text:
-      'Nachbau von Teslas ferngesteuertem Boot im Nikola-Tesla-Museum in '
+  text: 'Nachbau von Teslas ferngesteuertem Boot im Nikola-Tesla-Museum in '
       'Belgrad.',
   herkunft: 'Boban Markovic, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Bateau_t%C3%A9l%C3%A9commande_'
+  url: 'https://commons.wikimedia.org/wiki/File:Bateau_t%C3%A9l%C3%A9commande_'
       'de_Nikola_Tesla_(mus%C3%A9e_de_Belgrade).jpg',
 );
 
@@ -235,8 +229,7 @@ const _bTesla11 = AktenBild(
   datei: 'akten/tesla_11.webp',
   breite: 868,
   hoehe: 1400,
-  text:
-      'Zeichnung aus Teslas Patent 1.119.732, angemeldet 1902, erteilt am 1. '
+  text: 'Zeichnung aus Teslas Patent 1.119.732, angemeldet 1902, erteilt am 1. '
       'Dezember 1914. Der Turm ist deutlich zu erkennen.',
   herkunft:
       'N. Tesla, US-Patent 1.119.732, 1914, gemeinfrei, Patentschrift bei '
@@ -254,8 +247,7 @@ const _bTesla5 = AktenBild(
   herkunft:
       'J.F. Jarvis, Publisher, 135 Penn. Ave., Washington, D.C., gemeinfrei, '
       'Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Old_Patent_Office_Building,_Wa'
+  url: 'https://commons.wikimedia.org/wiki/File:Old_Patent_Office_Building,_Wa'
       'shington,_D.C.jpg',
 );
 
@@ -263,8 +255,7 @@ const _bTesla14 = AktenBild(
   datei: 'akten/tesla_14.webp',
   breite: 1299,
   hoehe: 1400,
-  text:
-      'Zeichnung aus dem Patent 4.936.961 von Stanley Meyer, erteilt am 26. '
+  text: 'Zeichnung aus dem Patent 4.936.961 von Stanley Meyer, erteilt am 26. '
       'Juni 1990.',
   herkunft:
       'S. A. Meyer, US-Patent 4.936.961, 1990, gemeinfrei, Patentschrift bei '
@@ -298,12 +289,10 @@ const _bTesla7 = AktenBild(
   datei: 'akten/tesla_7.webp',
   breite: 1280,
   hoehe: 960,
-  text:
-      'Ein Orgon-Akkumulator mit geöffneter Tür. Der Versand solcher Kästen '
+  text: 'Ein Orgon-Akkumulator mit geöffneter Tür. Der Versand solcher Kästen '
       'über Staatsgrenzen wurde 1954 gerichtlich verboten.',
   herkunft: 'Gulpen, CC BY-SA 3.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Orgone_Energy_Accumulator_(wid'
+  url: 'https://commons.wikimedia.org/wiki/File:Orgone_Energy_Accumulator_(wid'
       'e-angle,_open).JPG',
 );
 
@@ -311,12 +300,10 @@ const _bTesla8 = AktenBild(
   datei: 'akten/tesla_8.webp',
   breite: 1280,
   hoehe: 960,
-  text:
-      'Das Laborgebäude auf Orgonon in Maine, Reichs früherem Anwesen. Heute '
+  text: 'Das Laborgebäude auf Orgonon in Maine, Reichs früherem Anwesen. Heute '
       'gehört es zum Wilhelm-Reich-Museum.',
   herkunft: 'Hans-Jürgen Hübner, CC BY-SA 3.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Laboratorium_im_Wilhelm-Reich-'
+  url: 'https://commons.wikimedia.org/wiki/File:Laboratorium_im_Wilhelm-Reich-'
       'Museum.jpg',
 );
 
@@ -326,8 +313,7 @@ const _bTesla10 = AktenBild(
   hoehe: 1047,
   text: 'Royal Raymond Rife in seinem Labor, November 1929.',
   herkunft: 'Urheber unbekannt, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Royal_Raymond_Rife_in_his_Lab_'
+  url: 'https://commons.wikimedia.org/wiki/File:Royal_Raymond_Rife_in_his_Lab_'
       '-_November_1929.jpg',
 );
 
@@ -358,7 +344,7 @@ const _qHffda = AktenQuelle(
 
 const _qHffda4319 = AktenQuelle(
   'National Library of Medicine: Vereinigte Staaten gegen Master Appliances, '
-  'Akte 4319',
+      'Akte 4319',
   'https://fdanj.nlm.nih.gov/catalog/ddnj04319',
 );
 
@@ -384,15 +370,15 @@ const _qHflak = AktenQuelle(
 
 const _qHfnisv = AktenQuelle(
   'Verordnung zum Schutz vor nichtionisierender Strahlung bei der Anwendung '
-  'am Menschen',
+      'am Menschen',
   'https://www.gesetze-im-internet.de/nisv/BJNR218700018.html',
 );
 
 const _qHftesla = AktenQuelle(
   'Tesla: High Frequency Oscillators for Electro-therapeutic and Other '
-  'Purposes, 1898',
+      'Purposes, 1898',
   'https://teslauniverse.com/nikola-tesla/articles/high-frequency-oscillators'
-  '-electro-therapeutic-and-other-purposes',
+      '-electro-therapeutic-and-other-purposes',
 );
 
 const _qImrel = AktenQuelle(
@@ -408,13 +394,13 @@ const _qImbh = AktenQuelle(
 const _qImaap = AktenQuelle(
   'Nachrichtenagentur AAP: Nachfrage beim Tesla-Museum in Belgrad',
   'https://www.aap.com.au/factcheck/nikola-teslas-death-and-light-quote-dims-'
-  'under-closer-scrutiny/',
+      'under-closer-scrutiny/',
 );
 
 const _qImpesic = AktenQuelle(
   'Wikipedia (serbisch): Stevan Pešić',
   'https://sr.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D0%B2%D0%B0%D0%BD_%D0%9F%'
-  'D0%B5%D1%88%D0%B8%D1%9B',
+      'D0%B5%D1%88%D0%B8%D1%9B',
 );
 
 const _qDrinv = AktenQuelle(
@@ -451,14 +437,12 @@ const _bTesla22 = AktenBild(
   datei: 'akten/tesla_22.webp',
   breite: 804,
   hoehe: 538,
-  text:
-      'Zehn Generatoren von Westinghouse im Kraftwerk Edward Dean Adams an '
+  text: 'Zehn Generatoren von Westinghouse im Kraftwerk Edward Dean Adams an '
       'den Niagarafällen.',
   herkunft:
       'Westinghouse Electric & Manufacturing Company, gemeinfrei, Wikimedia '
       'Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Westinghouse_Generators_at_Nia'
+  url: 'https://commons.wikimedia.org/wiki/File:Westinghouse_Generators_at_Nia'
       'gara_Falls.jpg',
 );
 
@@ -477,12 +461,10 @@ const _bTesla15 = AktenBild(
   datei: 'akten/tesla_15.webp',
   breite: 918,
   hoehe: 1400,
-  text:
-      'Ein Violettstrahler der Marke Uvral im Koffer mit Glaselektroden. Das '
+  text: 'Ein Violettstrahler der Marke Uvral im Koffer mit Glaselektroden. Das '
       'Gerät gehört zur Sammlung Wellcome in London.',
   herkunft: 'Wellcome Images, CC BY 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:High-frequency_(%27violet_ray%'
+  url: 'https://commons.wikimedia.org/wiki/File:High-frequency_(%27violet_ray%'
       '27)_apparatus,_cased,_by_Uvral,_En_Wellcome_L0057831.jpg',
 );
 
@@ -490,12 +472,10 @@ const _bTesla16 = AktenBild(
   datei: 'akten/tesla_16.webp',
   breite: 1280,
   hoehe: 1005,
-  text:
-      'Wärmebehandlung mit Hochfrequenzstrom in einem Londoner Lazarett im '
+  text: 'Wärmebehandlung mit Hochfrequenzstrom in einem Londoner Lazarett im '
       'Ersten Weltkrieg.',
   herkunft: 'George P. Lewis, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:The_Medical_Services_on_the_Ho'
+  url: 'https://commons.wikimedia.org/wiki/File:The_Medical_Services_on_the_Ho'
       'me_Front,_1914-1918_Q27807.jpg',
 );
 
@@ -503,14 +483,12 @@ const _bTesla17 = AktenBild(
   datei: 'akten/tesla_17.webp',
   breite: 960,
   hoehe: 511,
-  text:
-      'Hochfrequenzapparat nach d’Arsonval, Stich aus einem Handbuch der '
+  text: 'Hochfrequenzapparat nach d’Arsonval, Stich aus einem Handbuch der '
       'Elektrotechnik von 1903.',
   herkunft:
       'Rankin Kennedy, Electrical Installations, Band V, 1903, gemeinfrei, '
       'Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Tesla_high-frequency_equipment'
+  url: 'https://commons.wikimedia.org/wiki/File:Tesla_high-frequency_equipment'
       '_(Rankin_Kennedy,_Electrical_Installations,_Vol_V,_1903).jpg',
 );
 
@@ -518,12 +496,10 @@ const _bTesla19 = AktenBild(
   datei: 'akten/tesla_19.webp',
   breite: 1045,
   hoehe: 1400,
-  text:
-      'Teslas Versuchsstation in Colorado Springs, errichtet 1899. Dort '
+  text: 'Teslas Versuchsstation in Colorado Springs, errichtet 1899. Dort '
       'spielt das angebliche Interview.',
   herkunft: 'Charles Alley, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Tesla_Colorado_Springs_laborat'
+  url: 'https://commons.wikimedia.org/wiki/File:Tesla_Colorado_Springs_laborat'
       'ory_exterior.jpg',
 );
 
@@ -545,8 +521,7 @@ const _bTesla18 = AktenBild(
       'Das Nationaltheater in Belgrad. Hier hatte das Stück über Tesla am 24. '
       'März 1995 Premiere.',
   herkunft: 'Simon Legner, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:National_Theatre_in_Belgrade_('
+  url: 'https://commons.wikimedia.org/wiki/File:National_Theatre_in_Belgrade_('
       'DSC04616).jpg',
 );
 
@@ -562,8 +537,7 @@ const _bTesla21 = AktenBild(
 const teslaBereich = AktenBereich(
   id: 'tesla',
   titel: 'Tesla und verschwundene Erfindungen',
-  kurz:
-      'Zwölf Akten über Nachlässe, Patente, geheime Anordnungen und '
+  kurz: 'Zwölf Akten über Nachlässe, Patente, geheime Anordnungen und '
       'Gerichtsverfahren. Von Teslas Hotelzimmer bis zum Auto, das mit Wasser '
       'fahren sollte.',
   einleitung:
@@ -582,12 +556,10 @@ const teslaBereich = AktenBereich(
       id: 'tesla_nachlass',
       titel: 'Zimmer 3327: Was mit Teslas Papieren geschah',
       zeit: '1943 bis 2003',
-      kurz:
-          'Zwei Tage im Lagerhaus, ein Gutachten und eine Kopie, deren Spur '
+      kurz: 'Zwei Tage im Lagerhaus, ein Gutachten und eine Kopie, deren Spur '
           'sich verliert.',
       titelbild: _bTesla1,
-      erzaehlt:
-          'Viele sind überzeugt, dass die US-Regierung Teslas wichtigste '
+      erzaehlt: 'Viele sind überzeugt, dass die US-Regierung Teslas wichtigste '
           'Erfindung an sich nahm. Kaum war er tot, seien seine Koffer '
           'beschlagnahmt worden. Sein Neffe habe bemerkt, dass ein Notizbuch '
           'fehlte. Ein Gutachter habe dann alles für wertlos erklärt, damit '
@@ -633,32 +605,32 @@ const teslaBereich = AktenBereich(
         AktenAbschnitt(
           'Was Trump auf seiner Liste hatte',
           'Dem Gutachten hängen kurze Beschreibungen einzelner Papiere an. '
-          'Ein Brief an Westinghouse vom 12. Juni 1940 über Schwingungen im '
-          'Boden gilt dort als völlig visionär und nicht umsetzbar. Eine '
-          'Schrift über gebündelte Energie ist ebenfalls genannt. Trump '
-          'urteilte, die Angaben reichten nicht aus, um daraus ein '
-          'funktionierendes Gerät zu bauen. Das Papier, um das es in den '
-          'Erzählungen geht, war also bekannt und wurde beschrieben.',
+              'Ein Brief an Westinghouse vom 12. Juni 1940 über Schwingungen im '
+              'Boden gilt dort als völlig visionär und nicht umsetzbar. Eine '
+              'Schrift über gebündelte Energie ist ebenfalls genannt. Trump '
+              'urteilte, die Angaben reichten nicht aus, um daraus ein '
+              'funktionierendes Gerät zu bauen. Das Papier, um das es in den '
+              'Erzählungen geht, war also bekannt und wurde beschrieben.',
           quellen: [_qFbi175, _qFbi176, _qFbiw],
         ),
         AktenAbschnitt(
           'Die Spur nach Dayton',
           'Der Sender PBS berichtet, dass Kopien der Waffenpapiere später an '
-          'den Luftwaffenstützpunkt Patterson in Ohio gingen. Dort habe ein '
-          'Versuch mit dem Namen Project Nick die Idee prüfen sollen. '
-          'Ergebnisse wurden nicht veröffentlicht, und der Verbleib der '
-          'Kopien ist laut PBS ungeklärt. Das ist die eigentliche Lücke in '
-          'dieser Akte. Sie sagt, dass Papiere fehlen, sie sagt nicht, dass '
-          'darin eine fertige Waffe beschrieben war.',
+              'den Luftwaffenstützpunkt Patterson in Ohio gingen. Dort habe ein '
+              'Versuch mit dem Namen Project Nick die Idee prüfen sollen. '
+              'Ergebnisse wurden nicht veröffentlicht, und der Verbleib der '
+              'Kopien ist laut PBS ungeklärt. Das ist die eigentliche Lücke in '
+              'dieser Akte. Sie sagt, dass Papiere fehlen, sie sagt nicht, dass '
+              'darin eine fertige Waffe beschrieben war.',
           quellen: [_qPbsmis],
         ),
         AktenAbschnitt(
           'Wo der Nachlass heute liegt',
           'Das Archiv gehört heute dem Nikola-Tesla-Museum in Belgrad und '
-          'steht im Weltdokumentenerbe der UNESCO. Das FBI hat seine Akte ins '
-          'Netz gestellt, dort lässt sich auch das Gutachten finden. Trump '
-          'arbeitete am MIT an Hochspannung und Strahlentherapie. Er kannte '
-          'das Fachgebiet also gut, hatte für die Sichtung aber nur zwei Tage.',
+              'steht im Weltdokumentenerbe der UNESCO. Das FBI hat seine Akte ins '
+              'Netz gestellt, dort lässt sich auch das Gutachten finden. Trump '
+              'arbeitete am MIT an Hochspannung und Strahlentherapie. Er kannte '
+              'das Fachgebiet also gut, hatte für die Sichtung aber nur zwei Tage.',
           quellen: [_qUnesco, _qFbiv, _qWktrump],
         ),
       ],
@@ -671,12 +643,10 @@ const teslaBereich = AktenBereich(
       id: 'tesla_todesstrahl',
       titel: 'Der Todesstrahl, der keiner sein sollte',
       zeit: '1934 bis 1940',
-      kurz:
-          'Eine Schlagzeile zum 78. Geburtstag, ein Aufsatz für mehrere '
+      kurz: 'Eine Schlagzeile zum 78. Geburtstag, ein Aufsatz für mehrere '
           'Regierungen und ein Kasten mit überraschendem Inhalt.',
       titelbild: _bTesla2,
-      erzaehlt:
-          'Es heißt, Tesla habe einen Strahl gebaut, der ganze '
+      erzaehlt: 'Es heißt, Tesla habe einen Strahl gebaut, der ganze '
           'Flugzeugflotten vom Himmel holt. Er selbst erklärte 1937 vor '
           'Journalisten, er habe das Gerät gebaut, vorgeführt und benutzt. '
           'Regierungen hätten sich dafür interessiert, aber niemand habe '
@@ -720,33 +690,33 @@ const teslaBereich = AktenBereich(
         AktenAbschnitt(
           'Was in dem Kasten lag',
           'Unter Teslas Sachen war ein Kasten, der einen Teil der Waffe '
-          'enthalten sollte. John G. Trump ließ ihn nach Teslas Tod öffnen. '
-          'Er fand darin einen rund 45 Jahre alten Messwiderstand, ein '
-          'gewöhnliches Laborgerät. Tesla lebte damals in einem Hotelzimmer, '
-          'dessen Miete die Firma Westinghouse zahlte. Eine eigene Werkstatt, '
-          'in der er ein solches Gerät hätte bauen können, beschreibt keine '
-          'der Quellen für diese Zeit.',
+              'enthalten sollte. John G. Trump ließ ihn nach Teslas Tod öffnen. '
+              'Er fand darin einen rund 45 Jahre alten Messwiderstand, ein '
+              'gewöhnliches Laborgerät. Tesla lebte damals in einem Hotelzimmer, '
+              'dessen Miete die Firma Westinghouse zahlte. Eine eigene Werkstatt, '
+              'in der er ein solches Gerät hätte bauen können, beschreibt keine '
+              'der Quellen für diese Zeit.',
           quellen: [_qWktele, _qWktesla],
         ),
         AktenAbschnitt(
           'Wofür Moskau bezahlte',
           'Die Firma Amtorg kaufte in New York für die Sowjetunion ein. Über '
-          'das Jahr der Zahlung sind die Quellen uneins: Wikipedia nennt '
-          '1935, PBS berichtet von einem Plan aus dem Jahr 1937 und einem '
-          'Scheck nach einem Teilversuch 1939. Beide nennen dieselbe Summe. '
-          'Ob in der Sowjetunion wirklich ein Teil erprobt wurde, lässt sich '
-          'aus diesen Quellen nicht prüfen.',
+              'das Jahr der Zahlung sind die Quellen uneins: Wikipedia nennt '
+              '1935, PBS berichtet von einem Plan aus dem Jahr 1937 und einem '
+              'Scheck nach einem Teilversuch 1939. Beide nennen dieselbe Summe. '
+              'Ob in der Sowjetunion wirklich ein Teil erprobt wurde, lässt sich '
+              'aus diesen Quellen nicht prüfen.',
           quellen: [_qPbswar, _qWktele],
         ),
         AktenAbschnitt(
           'Das Boot, das es wirklich gab',
           'Eine andere Idee für den Krieg führte Tesla tatsächlich vor. Im '
-          'November 1898 erhielt er das Patent 613.809 für ein Boot, das sich '
-          'ohne Kabel steuern lässt. In der Patentschrift nennt er '
-          'Lotsenboote, Briefverkehr und Forschung als Zweck. Er schreibt '
-          'auch, die größte Wirkung werde die Erfindung auf den Krieg haben, '
-          'weil ihre sichere Zerstörungskraft Frieden erzwinge. Derselbe '
-          'Gedanke steckt 36 Jahre später in seiner Strahlenwaffe.',
+              'November 1898 erhielt er das Patent 613.809 für ein Boot, das sich '
+              'ohne Kabel steuern lässt. In der Patentschrift nennt er '
+              'Lotsenboote, Briefverkehr und Forschung als Zweck. Er schreibt '
+              'auch, die größte Wirkung werde die Erfindung auf den Krieg haben, '
+              'weil ihre sichere Zerstörungskraft Frieden erzwinge. Derselbe '
+              'Gedanke steckt 36 Jahre später in seiner Strahlenwaffe.',
           quellen: [_qPat613],
           bilder: [_bTesla12, _bTesla3],
         ),
@@ -758,8 +728,7 @@ const teslaBereich = AktenBereich(
       id: 'tesla_wardenclyffe',
       titel: 'Wardenclyffe: Patent, Schulden, Sprengung',
       zeit: '1901 bis 2018',
-      kurz:
-          'Warum der Turm fiel, steht in Pfandbriefen und Gerichtsakten. Was '
+      kurz: 'Warum der Turm fiel, steht in Pfandbriefen und Gerichtsakten. Was '
           'er sollte, steht in einem Patent.',
       titelbild: _bTesla4,
       erzaehlt:
@@ -813,39 +782,38 @@ const teslaBereich = AktenBereich(
         AktenAbschnitt(
           'Das Patent zum Turm',
           'Die Anmeldung stammt vom 18. Januar 1902, erteilt wurde das Patent '
-          'mit der Nummer 1.119.732 erst zwölf Jahre später. Die Zeichnung '
-          'zeigt den Turm mit seiner runden Haube. Laut PBS ragte der echte '
-          'Bau 187 Fuß auf, etwa 57 Meter, und eiserne Rohre reichten tief in '
-          'den Boden. Die Patentschrift ist seit mehr als hundert Jahren '
-          'öffentlich. Wer behauptet, die Idee sei versteckt worden, muss '
-          'erklären, warum sie in jeder Patentbibliothek steht.',
+              'mit der Nummer 1.119.732 erst zwölf Jahre später. Die Zeichnung '
+              'zeigt den Turm mit seiner runden Haube. Laut PBS ragte der echte '
+              'Bau 187 Fuß auf, etwa 57 Meter, und eiserne Rohre reichten tief in '
+              'den Boden. Die Patentschrift ist seit mehr als hundert Jahren '
+              'öffentlich. Wer behauptet, die Idee sei versteckt worden, muss '
+              'erklären, warum sie in jeder Patentbibliothek steht.',
           quellen: [_qPat1119, _qPbsturm],
           bilder: [_bTesla11],
         ),
         AktenAbschnitt(
           'Wem gehört das Radio',
           '1943 entschied der Oberste Gerichtshof der USA über eine Klage der '
-          'Marconi-Gesellschaft gegen die Regierung. Ein wichtiges '
-          'Marconi-Patent von 1904 wurde in mehreren Ansprüchen für ungültig '
-          'erklärt, unter anderem weil Arbeiten von Lodge, Stone und Tesla '
-          'vorausgegangen waren. Oft wird daraus der Satz, Tesla sei vor '
-          'Gericht zum Erfinder des Radios erklärt worden. Das Gericht '
-          'schrieb aber ausdrücklich, Marconis Ruf als erster erfolgreicher '
-          'Funker stehe nicht in Frage.',
+              'Marconi-Gesellschaft gegen die Regierung. Ein wichtiges '
+              'Marconi-Patent von 1904 wurde in mehreren Ansprüchen für ungültig '
+              'erklärt, unter anderem weil Arbeiten von Lodge, Stone und Tesla '
+              'vorausgegangen waren. Oft wird daraus der Satz, Tesla sei vor '
+              'Gericht zum Erfinder des Radios erklärt worden. Das Gericht '
+              'schrieb aber ausdrücklich, Marconis Ruf als erster erfolgreicher '
+              'Funker stehe nicht in Frage.',
           quellen: [_qMarconi],
         ),
         AktenAbschnitt(
           'Was heute dort steht',
           'Nach dem Abbruch nutzte eine Firma für Fotobedarf das Gelände, '
-          'später AGFA bis 1992. Der Boden musste gereinigt werden. Das '
-          'Backsteingebäude des Architekten Stanford White blieb erhalten. '
-          '2018 wurde der Ort in das nationale Verzeichnis historischer '
-          'Stätten aufgenommen.',
+              'später AGFA bis 1992. Der Boden musste gereinigt werden. Das '
+              'Backsteingebäude des Architekten Stanford White blieb erhalten. '
+              '2018 wurde der Ort in das nationale Verzeichnis historischer '
+              'Stätten aufgenommen.',
           quellen: [_qWkward],
         ),
       ],
-      frage:
-          'Hättest du Tesla noch einmal Geld gegeben, nachdem er den Plan '
+      frage: 'Hättest du Tesla noch einmal Geld gegeben, nachdem er den Plan '
           'ohne Absprache geändert hatte?',
       quellen: [_qWkward, _qMarconi, _qPat1119],
     ),
@@ -882,7 +850,7 @@ const teslaBereich = AktenBereich(
         AktenStation(
           '1940 bis 1945',
           'Tausende Anträge werden gesperrt, die meisten nach dem Krieg '
-          'freigegeben.',
+              'freigegeben.',
         ),
         AktenStation(
           '1. Februar 1952',
@@ -901,41 +869,40 @@ const teslaBereich = AktenBereich(
         AktenAbschnitt(
           'Wer betroffen ist',
           'Das hat sich mit der Zeit verändert. 1991 entfielen mehr als drei '
-          'Viertel der neuen Sperren auf private Erfinder, es ging um Laser, '
-          'Keramik, Halbleiter und Programme. 2015 gab es 95 neue Sperren, '
-          'die meisten für Arbeiten im Auftrag von Militär und Behörden. Die '
-          'Federation of American Scientists sammelt dazu Formulare, Listen '
-          'und Gerichtsakten. Dort finden sich auch Patente, die nach '
-          'Jahrzehnten freigegeben wurden. Welche Themen heute gesperrt sind, '
-          'lässt sich von außen nicht prüfen.',
+              'Viertel der neuen Sperren auf private Erfinder, es ging um Laser, '
+              'Keramik, Halbleiter und Programme. 2015 gab es 95 neue Sperren, '
+              'die meisten für Arbeiten im Auftrag von Militär und Behörden. Die '
+              'Federation of American Scientists sammelt dazu Formulare, Listen '
+              'und Gerichtsakten. Dort finden sich auch Patente, die nach '
+              'Jahrzehnten freigegeben wurden. Welche Themen heute gesperrt sind, '
+              'lässt sich von außen nicht prüfen.',
           quellen: [_qFas, _qWkisa],
         ),
         AktenAbschnitt(
           'Ein Paar klagt gegen die Luftwaffe',
           'Budimir und Desanka Damnjanovic meldeten ein Verfahren an, das '
-          'Flugzeuge vor wärmesuchenden Raketen schützen sollte. Die '
-          'US-Luftwaffe ließ es sperren. Im Mai 2014 klagten sie auf '
-          'Entschädigung. Das Gericht ließ die Klage im September 2015 '
-          'teilweise zu. Am 1. Dezember 2015 endete der Fall mit einem '
-          'Vergleich über 63.000 Dollar. Ihr Fall zeigt beides: Die Sperre '
-          'gibt es, und man kann sich vor Gericht dagegen wehren.',
+              'Flugzeuge vor wärmesuchenden Raketen schützen sollte. Die '
+              'US-Luftwaffe ließ es sperren. Im Mai 2014 klagten sie auf '
+              'Entschädigung. Das Gericht ließ die Klage im September 2015 '
+              'teilweise zu. Am 1. Dezember 2015 endete der Fall mit einem '
+              'Vergleich über 63.000 Dollar. Ihr Fall zeigt beides: Die Sperre '
+              'gibt es, und man kann sich vor Gericht dagegen wehren.',
           quellen: [_qFas, _qWkisa],
         ),
         AktenAbschnitt(
           'Geht es um Energie',
           'Der Gesetzestext nennt nur die nationale Sicherheit als Grund. '
-          '2012 fragte das Patentamt öffentlich, ob auch wirtschaftlich '
-          'bedeutende Erfindungen gesperrt werden sollten. Dieser Vorstoß '
-          'wird oft als Zeichen für unterdrückte Energietechnik genannt. In '
-          'den hier gelesenen Quellen ist kein freigegebener Antrag genannt, '
-          'der eine Maschine mit mehr Abgabe als Aufnahme von Energie '
-          'beschreibt. Ausschließen lässt sich über geheime Akten naturgemäß '
-          'nichts.',
+              '2012 fragte das Patentamt öffentlich, ob auch wirtschaftlich '
+              'bedeutende Erfindungen gesperrt werden sollten. Dieser Vorstoß '
+              'wird oft als Zeichen für unterdrückte Energietechnik genannt. In '
+              'den hier gelesenen Quellen ist kein freigegebener Antrag genannt, '
+              'der eine Maschine mit mehr Abgabe als Aufnahme von Energie '
+              'beschreibt. Ausschließen lässt sich über geheime Akten naturgemäß '
+              'nichts.',
           quellen: [_qUsc, _qWkisa],
         ),
       ],
-      frage:
-          'Wie viel Geheimhaltung würdest du einem Staat bei Erfindungen '
+      frage: 'Wie viel Geheimhaltung würdest du einem Staat bei Erfindungen '
           'zugestehen?',
       quellen: [_qFas, _qUsc, _qPatg],
     ),
@@ -989,49 +956,48 @@ const teslaBereich = AktenBereich(
         AktenAbschnitt(
           'Der Gutachter, der nicht messen durfte',
           'Im Prozess sollte der Londoner Professor Michael Laughton das Auto '
-          'untersuchen. Meyer ließ den Termin platzen und nannte einen Grund, '
-          'den Laughton als lahme Ausrede bezeichnete. Geprüft wurde daher '
-          'nur die Zelle. Wasser zu spalten kostet mindestens so viel '
-          'Energie, wie beim Verbrennen des Gases wieder frei wird. Eine '
-          'unabhängige Messung, die bei Meyers Gerät etwas anderes zeigte, '
-          'ist nicht überliefert.',
+              'untersuchen. Meyer ließ den Termin platzen und nannte einen Grund, '
+              'den Laughton als lahme Ausrede bezeichnete. Geprüft wurde daher '
+              'nur die Zelle. Wasser zu spalten kostet mindestens so viel '
+              'Energie, wie beim Verbrennen des Gases wieder frei wird. Eine '
+              'unabhängige Messung, die bei Meyers Gerät etwas anderes zeigte, '
+              'ist nicht überliefert.',
           quellen: [_qWkmey],
         ),
         AktenAbschnitt(
           'Was der Geldgeber erzählt',
           'Der niederländische Autor Pepijn van Erp bekam 2020 Antwort von '
-          'dem belgischen Geldgeber, der mit am Tisch saß. Dieser schrieb, er '
-          'sei Meyers Freund gewesen und halte das Projekt bis heute für '
-          'echt. Gesehen habe er aber nur die offiziellen Vorführungen. Ganz '
-          'sicher sei er nicht, ob der Tod ein Zufall war, er selbst habe ihn '
-          'jedenfalls nicht getötet. In mehr als zwanzig Jahren habe niemand '
-          'die Technik nachbauen können.',
+              'dem belgischen Geldgeber, der mit am Tisch saß. Dieser schrieb, er '
+              'sei Meyers Freund gewesen und halte das Projekt bis heute für '
+              'echt. Gesehen habe er aber nur die offiziellen Vorführungen. Ganz '
+              'sicher sei er nicht, ob der Tod ein Zufall war, er selbst habe ihn '
+              'jedenfalls nicht getötet. In mehr als zwanzig Jahren habe niemand '
+              'die Technik nachbauen können.',
           quellen: [_qErp],
         ),
         AktenAbschnitt(
           'Patente sind kein Prüfsiegel',
           'Meyers Patente sind frei einsehbar und abgelaufen. Jeder darf sie '
-          'seit Jahren nutzen, ein Serienfahrzeug ist daraus nicht '
-          'entstanden. Ein Patentamt prüft vor allem, ob eine Idee neu und '
-          'beschrieben ist. Ob ein Gerät die versprochene Leistung bringt, '
-          'wird dabei in der Regel nicht gemessen. Deshalb sagt eine '
-          'Patentnummer wenig darüber aus, ob etwas funktioniert.',
+              'seit Jahren nutzen, ein Serienfahrzeug ist daraus nicht '
+              'entstanden. Ein Patentamt prüft vor allem, ob eine Idee neu und '
+              'beschrieben ist. Ob ein Gerät die versprochene Leistung bringt, '
+              'wird dabei in der Regel nicht gemessen. Deshalb sagt eine '
+              'Patentnummer wenig darüber aus, ob etwas funktioniert.',
           quellen: [_qPatmey],
         ),
         AktenAbschnitt(
           'Der Wundervergaser von 1935',
           'Eine ältere Geschichte klingt ähnlich. Der Kanadier Charles Nelson '
-          'Pogue meldete in den 1930er Jahren Vergaser an, mit denen ein Auto '
-          '200 Meilen mit einer Gallone fahren sollte. Es heißt, die '
-          'Ölkonzerne hätten die Patente gekauft. Nachprüfbare Tests gab es '
-          'nicht, und die Patentschriften lagen die ganze Zeit offen. Auch '
-          'sie sind längst abgelaufen.',
+              'Pogue meldete in den 1930er Jahren Vergaser an, mit denen ein Auto '
+              '200 Meilen mit einer Gallone fahren sollte. Es heißt, die '
+              'Ölkonzerne hätten die Patente gekauft. Nachprüfbare Tests gab es '
+              'nicht, und die Patentschriften lagen die ganze Zeit offen. Auch '
+              'sie sind längst abgelaufen.',
           quellen: [_qWkpog, _qPatpog],
           bilder: [_bTesla13],
         ),
       ],
-      frage:
-          'Was müsste dir jemand zeigen, bevor du Geld in eine solche '
+      frage: 'Was müsste dir jemand zeigen, bevor du Geld in eine solche '
           'Erfindung steckst?',
       quellen: [_qWkmey, _qErp, _qPatmey],
     ),
@@ -1039,8 +1005,7 @@ const teslaBereich = AktenBereich(
       id: 'tesla_schauberger',
       titel: 'Viktor Schauberger und die Kraft des Wirbels',
       zeit: '1885 bis 1958',
-      kurz:
-          'Ein Förster baute Wasserrinnen, die Holz billiger ins Tal '
+      kurz: 'Ein Förster baute Wasserrinnen, die Holz billiger ins Tal '
           'brachten. Seine Maschinen für Auftrieb und Energie sind eine '
           'andere Geschichte.',
       titelbild: _bTesla6,
@@ -1084,7 +1049,7 @@ const teslaBereich = AktenBereich(
         AktenStation(
           '1945',
           'US-Truppen nehmen Geräte und Unterlagen vorübergehend unter '
-          'Verschluss.',
+              'Verschluss.',
         ),
         AktenStation(
           '1952',
@@ -1099,41 +1064,40 @@ const teslaBereich = AktenBereich(
         AktenAbschnitt(
           'Was an den Rinnen neu war',
           'Schauberger berief sich auf Beobachtungen an Gebirgsbächen und auf '
-          'das alte Wissen der Holzflößer. Seine Rinnen sah er als praktische '
-          'Bestätigung für eine eigene Gesetzmäßigkeit der Wasserbewegung. '
-          'Das Ministerium holte ihn von 1924 bis 1926 als Berater, und der '
-          'Wasserbauer Philipp Forchheimer half ihm bei Veröffentlichungen. '
-          'Auch Patente meldete er an, darunter eines auf eine Turbine, das '
-          '1930 erteilt wurde. Für diese Arbeiten gibt es Bauwerke, Akten und '
-          'sogar einen Film.',
+              'das alte Wissen der Holzflößer. Seine Rinnen sah er als praktische '
+              'Bestätigung für eine eigene Gesetzmäßigkeit der Wasserbewegung. '
+              'Das Ministerium holte ihn von 1924 bis 1926 als Berater, und der '
+              'Wasserbauer Philipp Forchheimer half ihm bei Veröffentlichungen. '
+              'Auch Patente meldete er an, darunter eines auf eine Turbine, das '
+              '1930 erteilt wurde. Für diese Arbeiten gibt es Bauwerke, Akten und '
+              'sogar einen Film.',
           quellen: [_qWdschau, _qPatschau],
         ),
         AktenAbschnitt(
           'Die Arbeit im Krieg',
           '1944 wurde Schauberger nach eigener Darstellung nach Mauthausen '
-          'bestellt. Dort wurden ihm fünf gefangene Fachleute zugeteilt, zwei '
-          'Tschechen, zwei Deutsche und ein Pole. Mit ihnen arbeitete er an '
-          'Antrieben für Flugzeuge und U-Boote, erst in Wien, dann in '
-          'Leonstein. Er selbst schrieb, er habe an die SS eine Gebühr für '
-          'die Männer zahlen müssen. In vielen Erzählungen über die Scheibe '
-          'fehlt dieser Teil. Es war Zwangsarbeit.',
+              'bestellt. Dort wurden ihm fünf gefangene Fachleute zugeteilt, zwei '
+              'Tschechen, zwei Deutsche und ein Pole. Mit ihnen arbeitete er an '
+              'Antrieben für Flugzeuge und U-Boote, erst in Wien, dann in '
+              'Leonstein. Er selbst schrieb, er habe an die SS eine Gebühr für '
+              'die Männer zahlen müssen. In vielen Erzählungen über die Scheibe '
+              'fehlt dieser Teil. Es war Zwangsarbeit.',
           quellen: [_qWdschau],
         ),
         AktenAbschnitt(
           'Zwei Berichte über dasselbe Leben',
           'Das Institut der Familie beschreibt die Stuttgarter Versuche von '
-          '1952 als Bestätigung, dass Form und Material eines Rohres die '
-          'Reibung verändern. Es berichtet auch, dass der Antrieb für den '
-          'Hausgebrauch beim ersten Lauf zerstört wurde und sich die Drehzahl '
-          'nie regeln ließ. Der Wikipedia-Artikel weist selbst darauf hin, '
-          'dass seine Quellen überarbeitet werden müssen. Eine Anlage, die '
-          'mehr Energie abgibt, als sie aufnimmt, zeigt keine der beiden '
-          'Seiten.',
+              '1952 als Bestätigung, dass Form und Material eines Rohres die '
+              'Reibung verändern. Es berichtet auch, dass der Antrieb für den '
+              'Hausgebrauch beim ersten Lauf zerstört wurde und sich die Drehzahl '
+              'nie regeln ließ. Der Wikipedia-Artikel weist selbst darauf hin, '
+              'dass seine Quellen überarbeitet werden müssen. Eine Anlage, die '
+              'mehr Energie abgibt, als sie aufnimmt, zeigt keine der beiden '
+              'Seiten.',
           quellen: [_qPks, _qWdschau],
         ),
       ],
-      frage:
-          'Wo hat dich eine Beobachtung in der Natur schon einmal auf eine '
+      frage: 'Wo hat dich eine Beobachtung in der Natur schon einmal auf eine '
           'Idee gebracht?',
       quellen: [_qWdschau, _qPks, _qPatschau],
     ),
@@ -1141,8 +1105,7 @@ const teslaBereich = AktenBereich(
       id: 'tesla_reich',
       titel: 'Wilhelm Reich: Wie Bücher im Ofen landeten',
       zeit: '1947 bis 1957',
-      kurz:
-          'Ein Kasten gegen Krankheiten, eine gerichtliche Verfügung und '
+      kurz: 'Ein Kasten gegen Krankheiten, eine gerichtliche Verfügung und '
           'sechs Tonnen Papier in einer Müllverbrennung.',
       titelbild: _bTesla7,
       erzaehlt:
@@ -1200,49 +1163,48 @@ const teslaBereich = AktenBereich(
         AktenAbschnitt(
           'Was das Gericht prüfte und was nicht',
           'Das Berufungsgericht in Boston sagte deutlich, worum es ging: Eine '
-          'Verfügung muss befolgt werden, solange sie gilt. Ob das Orgon '
-          'existiert, war nicht Gegenstand des Verfahrens. Reich hatte '
-          'vorgebracht, die Behörde habe das Verbot durch Täuschung erwirkt. '
-          'Das Gericht antwortete, dafür hätte er gegen die Verfügung selbst '
-          'vorgehen müssen. Ärzte aus seinem Umfeld hatten das versucht, ihr '
-          'Antrag wurde im November 1954 abgelehnt.',
+              'Verfügung muss befolgt werden, solange sie gilt. Ob das Orgon '
+              'existiert, war nicht Gegenstand des Verfahrens. Reich hatte '
+              'vorgebracht, die Behörde habe das Verbot durch Täuschung erwirkt. '
+              'Das Gericht antwortete, dafür hätte er gegen die Verfügung selbst '
+              'vorgehen müssen. Ärzte aus seinem Umfeld hatten das versucht, ihr '
+              'Antrag wurde im November 1954 abgelehnt.',
           quellen: [_qReichurt],
         ),
         AktenAbschnitt(
           'Warum auch Bücher betroffen waren',
           'Die Verfügung stufte Schriften, die das Orgon erwähnten, als '
-          'Werbung für die Kästen ein. So traf es auch Bücher wie die '
-          'Massenpsychologie des Faschismus, die lange vorher erschienen '
-          'waren. Reich hatte in den englischen Ausgaben Hinweise auf das '
-          'Orgon ergänzt. Die Bürgerrechtsorganisation ACLU protestierte in '
-          'einer Presseerklärung, über die kaum eine Zeitung berichtete. Auch '
-          'in England gab es Proteste.',
+              'Werbung für die Kästen ein. So traf es auch Bücher wie die '
+              'Massenpsychologie des Faschismus, die lange vorher erschienen '
+              'waren. Reich hatte in den englischen Ausgaben Hinweise auf das '
+              'Orgon ergänzt. Die Bürgerrechtsorganisation ACLU protestierte in '
+              'einer Presseerklärung, über die kaum eine Zeitung berichtete. Auch '
+              'in England gab es Proteste.',
           quellen: [_qWkreich],
         ),
         AktenAbschnitt(
           'Einstein und das Thermometer',
           'Im Januar 1941 sprach Reich fast fünf Stunden mit Einstein und '
-          'überließ ihm einen kleinen Kasten. Einstein maß zehn Tage lang in '
-          'seinem Keller und fand tatsächlich eine etwas höhere Temperatur. '
-          'Er führte sie darauf zurück, dass die Luft im Raum oben wärmer ist '
-          'als unten. Am 7. Februar 1941 schrieb er, die Sache sei für ihn '
-          'vollständig gelöst. Reich widersprach in einem Brief von 25 Seiten '
-          'und veröffentlichte den Schriftwechsel später.',
+              'überließ ihm einen kleinen Kasten. Einstein maß zehn Tage lang in '
+              'seinem Keller und fand tatsächlich eine etwas höhere Temperatur. '
+              'Er führte sie darauf zurück, dass die Luft im Raum oben wärmer ist '
+              'als unten. Am 7. Februar 1941 schrieb er, die Sache sei für ihn '
+              'vollständig gelöst. Reich widersprach in einem Brief von 25 Seiten '
+              'und veröffentlichte den Schriftwechsel später.',
           quellen: [_qWkreich],
         ),
         AktenAbschnitt(
           'Das Ende in Lewisburg',
           'Reich kam im März 1957 erst nach Danbury, dann nach Lewisburg. In '
-          'einem Brief an seinen Sohn schrieb er, er sei ruhig und '
-          'beschäftige sich mit Mathematik. Sein Anwesen Orgonon ist heute '
-          'ein Museum, das seine Sicht bewahrt. Dort lässt sich nachlesen, '
-          'wie seine Anhänger den Fall bewerten.',
+              'einem Brief an seinen Sohn schrieb er, er sei ruhig und '
+              'beschäftige sich mit Mathematik. Sein Anwesen Orgonon ist heute '
+              'ein Museum, das seine Sicht bewahrt. Dort lässt sich nachlesen, '
+              'wie seine Anhänger den Fall bewerten.',
           quellen: [_qReichmus, _qWkreich],
           bilder: [_bTesla8],
         ),
       ],
-      frage:
-          'Darf ein Gericht Bücher vernichten lassen, wenn sie für ein '
+      frage: 'Darf ein Gericht Bücher vernichten lassen, wenn sie für ein '
           'wirkungsloses Gerät werben?',
       quellen: [_qReichurt, _qWkreich, _qReichmus],
     ),
@@ -1250,8 +1212,7 @@ const teslaBereich = AktenBereich(
       id: 'tesla_rife',
       titel: 'Royal Rife: Das Mikroskop und der Handel danach',
       zeit: '1929 bis 2009',
-      kurz:
-          'Über Rife wird viel behauptet. Hier geht es darum, was er selbst '
+      kurz: 'Über Rife wird viel behauptet. Hier geht es darum, was er selbst '
           'sagte und was Gerichte über spätere Geräte entschieden.',
       titelbild: _bTesla10,
       erzaehlt:
@@ -1262,8 +1223,7 @@ const teslaBereich = AktenBereich(
           'Diese Darstellung stammt vor allem aus einem Buch von Barry Lynes '
           'aus dem Jahr 1987. Heute werben Händler mit seinem Namen für '
           'Geräte gegen fast jede Krankheit.',
-      unterlagen:
-          'Rifes Mikroskope gab es. Der Jahresbericht der Smithsonian '
+      unterlagen: 'Rifes Mikroskope gab es. Der Jahresbericht der Smithsonian '
           'Institution von 1944 beschreibt ein großes Gerät aus 5.682 Teilen '
           'und lobt es sehr. Die dort genannte Vergrößerung liegt über dem, '
           'was nach heutigem Wissen mit sichtbarem Licht an Einzelheiten '
@@ -1304,41 +1264,40 @@ const teslaBereich = AktenBereich(
         AktenAbschnitt(
           'Was im Bericht von 1944 steht',
           'Der Aufsatz stammt von Seidel und Winter und wurde im '
-          'Jahresbericht nachgedruckt. Er beschreibt Linsen und Prismen aus '
-          'Quarz und einen Versuch mit Typhusbakterien aus dem Jahr 1931. '
-          'Auch die Aussage, dass Erreger unter bestimmten Frequenzen '
-          'absterben, steht darin, beobachtet unter dem Mikroskop. Krebs '
-          'führt der Text auf einen Erreger zurück, den Rifes eigenes Labor '
-          'gefunden haben wollte. Von geheilten Menschen berichtet er nicht. '
-          'Eine eigene Prüfung durch die Smithsonian Institution ist nicht '
-          'erwähnt.',
+              'Jahresbericht nachgedruckt. Er beschreibt Linsen und Prismen aus '
+              'Quarz und einen Versuch mit Typhusbakterien aus dem Jahr 1931. '
+              'Auch die Aussage, dass Erreger unter bestimmten Frequenzen '
+              'absterben, steht darin, beobachtet unter dem Mikroskop. Krebs '
+              'führt der Text auf einen Erreger zurück, den Rifes eigenes Labor '
+              'gefunden haben wollte. Von geheilten Menschen berichtet er nicht. '
+              'Eine eigene Prüfung durch die Smithsonian Institution ist nicht '
+              'erwähnt.',
           quellen: [_qSmith],
         ),
         AktenAbschnitt(
           'Urteile über spätere Geräte',
           'Im Februar 2009 sprach eine Jury in den USA einen Händler in 26 '
-          'Anklagepunkten schuldig. Er hatte von 1997 bis 2008 Geräte unter '
-          'Namen wie NatureTronics und AstroPulse verkauft, ohne Zulassung '
-          'und mit falscher Kennzeichnung. Schon 1996 waren andere Händler '
-          'wegen Gesundheitsbetrugs verurteilt worden. In den USA und '
-          'Australien starben Krebskranke, die ihre Behandlung zugunsten '
-          'solcher Geräte abgebrochen hatten.',
+              'Anklagepunkten schuldig. Er hatte von 1997 bis 2008 Geräte unter '
+              'Namen wie NatureTronics und AstroPulse verkauft, ohne Zulassung '
+              'und mit falscher Kennzeichnung. Schon 1996 waren andere Händler '
+              'wegen Gesundheitsbetrugs verurteilt worden. In den USA und '
+              'Australien starben Krebskranke, die ihre Behandlung zugunsten '
+              'solcher Geräte abgebrochen hatten.',
           quellen: [_qQuack, _qWkrife],
         ),
         AktenAbschnitt(
           'Unterdrückt oder nicht bestätigt',
           'Rife selbst machte am Ende seines Lebens den Ärzteverband und die '
-          'Gesundheitsbehörden für sein Scheitern verantwortlich. Die '
-          'Amerikanische Krebsgesellschaft schrieb 1994, das Buch von Lynes '
-          'mische Dokumente und Vermutungen so dicht, dass sich kaum etwas '
-          'prüfen lasse. Einige seiner Beobachtungen widersprechen dem '
-          'heutigen Wissen über Bakterien. Eine saubere klinische Studie mit '
-          'seinen Geräten ist nicht überliefert.',
+              'Gesundheitsbehörden für sein Scheitern verantwortlich. Die '
+              'Amerikanische Krebsgesellschaft schrieb 1994, das Buch von Lynes '
+              'mische Dokumente und Vermutungen so dicht, dass sich kaum etwas '
+              'prüfen lasse. Einige seiner Beobachtungen widersprechen dem '
+              'heutigen Wissen über Bakterien. Eine saubere klinische Studie mit '
+              'seinen Geräten ist nicht überliefert.',
           quellen: [_qWkrife, _qKrebs],
         ),
       ],
-      frage:
-          'Woran würdest du erkennen, ob ein altes Gerät vergessen oder nur '
+      frage: 'Woran würdest du erkennen, ob ein altes Gerät vergessen oder nur '
           'nicht bestätigt wurde?',
       quellen: [_qWkrife, _qSmith, _qQuack, _qKrebs],
     ),
@@ -1346,8 +1305,7 @@ const teslaBereich = AktenBereich(
       id: 'tesla_werkstatt',
       titel: 'Chicago, Niagara und der Brand im Labor',
       zeit: '1891 bis 1935',
-      kurz:
-          'Ein verzichteter Anspruch, ein Kraftwerk am Wasserfall und eine '
+      kurz: 'Ein verzichteter Anspruch, ein Kraftwerk am Wasserfall und eine '
           'Nacht, in der fast alles verloren ging.',
       titelbild: _bTesla22,
       erzaehlt:
@@ -1395,49 +1353,48 @@ const teslaBereich = AktenBereich(
         AktenStation(
           '1916',
           'Tesla erhält die Edison-Medaille der amerikanischen '
-          'Elektroingenieure.',
+              'Elektroingenieure.',
         ),
       ],
       abschnitte: [
         AktenAbschnitt(
           'Strom vom Wasserfall',
           'Die Kommission für das Projekt hatte zuerst alle Vorschläge '
-          'abgelehnt, darunter Druckluft und Seilzüge. Ihr Vorsitzender Lord '
-          'Kelvin war lange gegen Wechselstrom und änderte nach der '
-          'Ausstellung in Chicago seine Meinung. Der erste Abnehmer in '
-          'Buffalo war die Straßenbahn mit 1.000 Pferdestärken. Im Mai 1900 '
-          'liefen zehn Generatoren mit je 5.000 Pferdestärken. General '
-          'Electric baute die Leitungen und Transformatoren, es war also kein '
-          'Werk eines einzelnen Mannes.',
+              'abgelehnt, darunter Druckluft und Seilzüge. Ihr Vorsitzender Lord '
+              'Kelvin war lange gegen Wechselstrom und änderte nach der '
+              'Ausstellung in Chicago seine Meinung. Der erste Abnehmer in '
+              'Buffalo war die Straßenbahn mit 1.000 Pferdestärken. Im Mai 1900 '
+              'liefen zehn Generatoren mit je 5.000 Pferdestärken. General '
+              'Electric baute die Leitungen und Transformatoren, es war also kein '
+              'Werk eines einzelnen Mannes.',
           quellen: [_qNiapbs, _qNiaieee, _qNiakrieg],
           bilder: [_bTesla22],
         ),
         AktenAbschnitt(
           'Die Nacht im März 1895',
           'Tesla sagte der New York Times nach dem Brand: „Ich bin zu '
-          'traurig, um zu reden. Was kann ich sagen?“ Unter den laufenden '
-          'Arbeiten waren Versuche mit Strahlen, die Wilhelm Conrad Röntgen '
-          'im Dezember 1895 bekannt machte. Bei einer Aufnahme von Mark Twain '
-          'zeigte die Platte nur die Metallschraube der Kamera. Womöglich war '
-          'das schon ein Röntgenbild, einige Wochen vor Röntgens Mitteilung. '
-          'Erkannt hat Tesla es damals nicht.',
+              'traurig, um zu reden. Was kann ich sagen?“ Unter den laufenden '
+              'Arbeiten waren Versuche mit Strahlen, die Wilhelm Conrad Röntgen '
+              'im Dezember 1895 bekannt machte. Bei einer Aufnahme von Mark Twain '
+              'zeigte die Platte nur die Metallschraube der Kamera. Womöglich war '
+              'das schon ein Röntgenbild, einige Wochen vor Röntgens Mitteilung. '
+              'Erkannt hat Tesla es damals nicht.',
           quellen: [_qWktesla],
           bilder: [_bTesla23],
         ),
         AktenAbschnitt(
           'Das Gerät, das das Haus wackeln ließ',
           'Die Geschichte vom künstlichen Erdbeben erzählte Tesla selbst, und '
-          'zwar 1935 an seinem 79. Geburtstag. Ein kleiner mechanischer '
-          'Schwinger habe 1898 das Haus an der East Houston Street 46 in '
-          'Bewegung gesetzt, auch die Straßen ringsum hätten gebebt. Mit '
-          'etwas Luftdruck könne er sogar das Empire State Building '
-          'zerstören. Berichte aus dem Jahr 1898 dazu sind in den gelesenen '
-          'Quellen nicht genannt.',
+              'zwar 1935 an seinem 79. Geburtstag. Ein kleiner mechanischer '
+              'Schwinger habe 1898 das Haus an der East Houston Street 46 in '
+              'Bewegung gesetzt, auch die Straßen ringsum hätten gebebt. Mit '
+              'etwas Luftdruck könne er sogar das Empire State Building '
+              'zerstören. Berichte aus dem Jahr 1898 dazu sind in den gelesenen '
+              'Quellen nicht genannt.',
           quellen: [_qWktesla],
         ),
       ],
-      frage:
-          'Was würdest du nach einem Brand zuerst aus dem Gedächtnis neu '
+      frage: 'Was würdest du nach einem Brand zuerst aus dem Gedächtnis neu '
           'aufschreiben?',
       quellen: [_qWktesla, _qNiapbs, _qNiaieee],
     ),
@@ -1445,8 +1402,7 @@ const teslaBereich = AktenBereich(
       id: 'tesla_hochfrequenz',
       titel: 'Violettstrahler: Strom als Medizin',
       zeit: '1891 bis heute',
-      kurz:
-          'Glasröhren, die violett leuchten, ein Koffer für jedes Leiden und '
+      kurz: 'Glasröhren, die violett leuchten, ein Koffer für jedes Leiden und '
           'Gerichte, die sich damit befassten.',
       titelbild: _bTesla15,
       erzaehlt:
@@ -1481,7 +1437,7 @@ const teslaBereich = AktenBereich(
         AktenStation(
           '17. November 1898',
           'Sein Vortrag über Geräte für Ärzte erscheint im Electrical '
-          'Engineer.',
+              'Engineer.',
         ),
         AktenStation(
           '1907',
@@ -1490,7 +1446,7 @@ const teslaBereich = AktenBereich(
         AktenStation(
           '1. Oktober 1926',
           'In Boston wird erstmals mit dem Hochfrequenzgerät von William '
-          'Bovie operiert.',
+              'Bovie operiert.',
         ),
         AktenStation(
           '1951 und 1952',
@@ -1509,61 +1465,60 @@ const teslaBereich = AktenBereich(
         AktenAbschnitt(
           'Was die Geräte waren',
           'Ein Violettstrahler besteht aus einer Spule, die hohe Spannung bei '
-          'sehr kleinem Strom erzeugt, und einer Glasröhre mit verdünntem '
-          'Gas. Das Gas leuchtet violett, daher der Name. Mit ultraviolettem '
-          'Licht hat das wenig zu tun. Verkauft wurden die Koffer unter Namen '
-          'wie Renulife, Fisher und Master. Die Anleitungen zählten Leiden '
-          'von Kopfschmerz bis Haarausfall auf.',
+              'sehr kleinem Strom erzeugt, und einer Glasröhre mit verdünntem '
+              'Gas. Das Gas leuchtet violett, daher der Name. Mit ultraviolettem '
+              'Licht hat das wenig zu tun. Verkauft wurden die Koffer unter Namen '
+              'wie Renulife, Fisher und Master. Die Anleitungen zählten Leiden '
+              'von Kopfschmerz bis Haarausfall auf.',
           quellen: [_qHfviolet],
           bilder: [_bTesla15],
         ),
         AktenAbschnitt(
           'Die Akte Master Appliances',
           'In der Sammlung der National Library of Medicine stehen sieben '
-          'Verfahren zum Stichwort Violettstrahler. Eines trägt die Nummer '
-          '4319. Die Firma Master Appliances aus Marion in Indiana bekannte '
-          'sich schuldig, Geräte falsch beworben zu haben, und zahlte 2.000 '
-          'Dollar Strafe. Das letzte der Verfahren wurde im Februar 1963 '
-          'veröffentlicht. Es ging in diesen Akten um die Werbung und die '
-          'Kennzeichnung, ein allgemeines Verbot der Technik steht dort nicht.',
+              'Verfahren zum Stichwort Violettstrahler. Eines trägt die Nummer '
+              '4319. Die Firma Master Appliances aus Marion in Indiana bekannte '
+              'sich schuldig, Geräte falsch beworben zu haben, und zahlte 2.000 '
+              'Dollar Strafe. Das letzte der Verfahren wurde im Februar 1963 '
+              'veröffentlicht. Es ging in diesen Akten um die Werbung und die '
+              'Kennzeichnung, ein allgemeines Verbot der Technik steht dort nicht.',
           quellen: [_qHffda, _qHffda4319],
         ),
         AktenAbschnitt(
           'Was der Flexner-Bericht tat',
           'Abraham Flexner prüfte 1910 im Auftrag der Carnegie-Stiftung 155 '
-          'medizinische Schulen in den USA und Kanada. Er verlangte '
-          'Laborunterricht und strengere Aufnahme. Viele Schulen schlossen '
-          'danach, darunter solche für Elektrotherapie, Naturheilkunde und '
-          'Homöopathie. Auch Schulen für schwarze Ärzte und für Frauen traf '
-          'es hart. Ein Gesetz war der Bericht nicht, er wirkte über '
-          'Anerkennung und Geld.',
+              'medizinische Schulen in den USA und Kanada. Er verlangte '
+              'Laborunterricht und strengere Aufnahme. Viele Schulen schlossen '
+              'danach, darunter solche für Elektrotherapie, Naturheilkunde und '
+              'Homöopathie. Auch Schulen für schwarze Ärzte und für Frauen traf '
+              'es hart. Ein Gesetz war der Bericht nicht, er wirkte über '
+              'Anerkennung und Geld.',
           quellen: [_qHfflex],
         ),
         AktenAbschnitt(
           'Was geblieben ist',
           'Aus derselben Technik wurde die Diathermie, also Wärme tief im '
-          'Gewebe. Physiotherapien nutzen sie bis heute. Im Operationssaal '
-          'schneidet Hochfrequenzstrom Gewebe und stillt Blutungen. In der '
-          'Krebsmedizin wird Überwärmung in manchen Fällen zusätzlich zur '
-          'Bestrahlung eingesetzt. Die frühen Geräte mit Funkenstrecke '
-          'konnten Verbrennungen verursachen.',
+              'Gewebe. Physiotherapien nutzen sie bis heute. Im Operationssaal '
+              'schneidet Hochfrequenzstrom Gewebe und stillt Blutungen. In der '
+              'Krebsmedizin wird Überwärmung in manchen Fällen zusätzlich zur '
+              'Bestrahlung eingesetzt. Die frühen Geräte mit Funkenstrecke '
+              'konnten Verbrennungen verursachen.',
           quellen: [_qHfdia, _qHfchir],
           bilder: [_bTesla16, _bTesla17],
         ),
         AktenAbschnitt(
           'Lakhovsky und die Regeln von heute',
           'Der Ingenieur Georges Lakhovsky baute in Paris einen Apparat, der '
-          'viele Wellenlängen zugleich aussenden sollte. Er ging 1940 in die '
-          'USA und starb 1942 in New York. Mit Tesla wird er oft in einem '
-          'Atemzug genannt. In Deutschland müssen gewerbliche Anbieter starke '
-          'Hochfrequenzgeräte zwei Wochen vor dem Start anmelden und '
-          'Fachkunde nachweisen. Eingriffe, die die Oberhaut verletzen, sind '
-          'Ärzten vorbehalten.',
+              'viele Wellenlängen zugleich aussenden sollte. Er ging 1940 in die '
+              'USA und starb 1942 in New York. Mit Tesla wird er oft in einem '
+              'Atemzug genannt. In Deutschland müssen gewerbliche Anbieter starke '
+              'Hochfrequenzgeräte zwei Wochen vor dem Start anmelden und '
+              'Fachkunde nachweisen. Eingriffe, die die Oberhaut verletzen, sind '
+              'Ärzten vorbehalten.',
           quellen: [_qHflak, _qHfnisv],
         ),
       ],
-      frage:
-          'Wie prüfst du, ob ein Gerät hilft oder ob nur die Werbung gut '
+      frage: 'Wie prüfst du, ob ein Gerät hilft oder ob nur die Werbung gut '
           'klingt?',
       quellen: [_qHftesla, _qHfviolet, _qHffda, _qHfdia, _qHfnisv, _qKrebs],
     ),
@@ -1571,8 +1526,7 @@ const teslaBereich = AktenBereich(
       id: 'tesla_immortality',
       titel: 'Das Interview mit der Zeitschrift Immortality',
       zeit: '1899 und 1995',
-      kurz:
-          '„Alles ist Licht“: Ein Gespräch, das im Netz als Teslas '
+      kurz: '„Alles ist Licht“: Ein Gespräch, das im Netz als Teslas '
           'Vermächtnis gilt, und die Suche nach seiner ersten Seite.',
       titelbild: _bTesla19,
       erzaehlt:
@@ -1616,39 +1570,38 @@ const teslaBereich = AktenBereich(
         AktenAbschnitt(
           'Wörter, die es 1899 nicht gab',
           'Im Text greift Tesla Einstein und die Relativitätstheorie an. '
-          'Einstein veröffentlichte sie 1905. Auch Schwarze Löcher kommen '
-          'vor, dieser Ausdruck setzte sich nach 1967 durch. Das Gespräch '
-          'verlegt Teslas Fenster in den 33. Stock des Waldorf-Astoria. Das '
-          'Haus auf dem Foto von 1899 hat sichtbar weniger Stockwerke, und '
-          'Tesla zog erst 1900 dort ein.',
+              'Einstein veröffentlichte sie 1905. Auch Schwarze Löcher kommen '
+              'vor, dieser Ausdruck setzte sich nach 1967 durch. Das Gespräch '
+              'verlegt Teslas Fenster in den 33. Stock des Waldorf-Astoria. Das '
+              'Haus auf dem Foto von 1899 hat sichtbar weniger Stockwerke, und '
+              'Tesla zog erst 1900 dort ein.',
           quellen: [_qImrel, _qImbh, _qWktesla],
           bilder: [_bTesla20],
         ),
         AktenAbschnitt(
           'Vom Theater ins Netz',
           'Pešić schrieb Romane, Stücke für Kinder und Reisebücher über Nepal '
-          'und Tibet. Der Bezug auf den Himalaja im angeblichen Interview '
-          'passt dazu. Auf der Bühne war das Gespräch als Dichtung erkennbar. '
-          'Später liefen die Dialoge ohne Angabe des Autors um, übersetzt und '
-          'auf das Jahr 1899 datiert. Wer den ersten Schritt machte, ist '
-          'nicht bekannt.',
+              'und Tibet. Der Bezug auf den Himalaja im angeblichen Interview '
+              'passt dazu. Auf der Bühne war das Gespräch als Dichtung erkennbar. '
+              'Später liefen die Dialoge ohne Angabe des Autors um, übersetzt und '
+              'auf das Jahr 1899 datiert. Wer den ersten Schritt machte, ist '
+              'nicht bekannt.',
           quellen: [_qImaap, _qImpesic],
           bilder: [_bTesla18],
         ),
         AktenAbschnitt(
           'Was Tesla wirklich über solche Fragen schrieb',
           'In seinen Erinnerungen von 1919 nennt Tesla sich selbst einen '
-          'Automaten, der auf äußere Eindrücke antwortet. In Colorado Springs '
-          'führte er ein Tagebuch, es endet am 7. Januar 1900. Im Dezember '
-          '1899 schrieb er einem Reporter von Signalen, die er für eine '
-          'Nachricht von einem anderen Planeten hielt. Auch der bekannte Satz '
-          'über Energie, Frequenz und Schwingung steht bei Wikiquote unter '
-          'den umstrittenen Zitaten.',
+              'Automaten, der auf äußere Eindrücke antwortet. In Colorado Springs '
+              'führte er ein Tagebuch, es endet am 7. Januar 1900. Im Dezember '
+              '1899 schrieb er einem Reporter von Signalen, die er für eine '
+              'Nachricht von einem anderen Planeten hielt. Auch der bekannte Satz '
+              'über Energie, Frequenz und Schwingung steht bei Wikiquote unter '
+              'den umstrittenen Zitaten.',
           quellen: [_qDrinv, _qImcolo, _qImquote],
         ),
       ],
-      frage:
-          'Ändert sich für dich ein Satz, wenn du erfährst, dass ihn ein '
+      frage: 'Ändert sich für dich ein Satz, wenn du erfährst, dass ihn ein '
           'Dichter geschrieben hat?',
       quellen: [_qImaap, _qImpesic, _qImquote],
     ),
@@ -1656,12 +1609,10 @@ const teslaBereich = AktenBereich(
       id: 'tesla_369',
       titel: '3, 6 und 9: Teslas Schlüssel zum Universum',
       zeit: '1919 bis heute',
-      kurz:
-          'Ein Satz, den alle kennen, und eine Gewohnheit, die Tesla selbst '
+      kurz: 'Ein Satz, den alle kennen, und eine Gewohnheit, die Tesla selbst '
           'beschrieben hat.',
       titelbild: _bTesla21,
-      erzaehlt:
-          '„Wenn du die Großartigkeit der 3, 6 und 9 kennst, hast du den '
+      erzaehlt: '„Wenn du die Großartigkeit der 3, 6 und 9 kennst, hast du den '
           'Schlüssel zum Universum.“ Dieser Satz wird überall Tesla '
           'zugeschrieben. Dazu heißt es, er sei vor jedem Betreten dreimal um '
           'ein Gebäude gegangen und habe 18 Servietten benutzt. Sein letztes '
@@ -1683,32 +1634,32 @@ const teslaBereich = AktenBereich(
         AktenAbschnitt(
           'Teslas eigene Liste',
           'Tesla zählte auf Spaziergängen seine Schritte. Er berechnete den '
-          'Rauminhalt von Suppentellern, Kaffeetassen und Bissen, sonst '
-          'schmeckte es ihm nicht. Ohrringe an Frauen waren ihm zuwider, der '
-          'Anblick einer Perle traf ihn fast wie ein Anfall. In Paris schwamm '
-          'er jeden Morgen 27 Bahnen, auch das ist durch drei teilbar. Über 6 '
-          'und 9 als besondere Zahlen schreibt er an dieser Stelle nichts.',
+              'Rauminhalt von Suppentellern, Kaffeetassen und Bissen, sonst '
+              'schmeckte es ihm nicht. Ohrringe an Frauen waren ihm zuwider, der '
+              'Anblick einer Perle traf ihn fast wie ein Anfall. In Paris schwamm '
+              'er jeden Morgen 27 Bahnen, auch das ist durch drei teilbar. Über 6 '
+              'und 9 als besondere Zahlen schreibt er an dieser Stelle nichts.',
           quellen: [_qDrinv],
         ),
         AktenAbschnitt(
           'Woher das Muster kommt',
           'Das Muster beim Verdoppeln lässt sich erklären, und man kann es '
-          'auf Papier nachrechnen. Es hängt daran, dass wir mit zehn Ziffern '
-          'zählen. Die Quersumme zeigt dann den Rest beim Teilen durch neun. '
-          'Eine Zahl ohne den Teiler drei kann durch Verdoppeln nie durch '
-          'drei teilbar werden. Zählt man mit zwölf Ziffern, geht es um den '
-          'Rest beim Teilen durch elf, und dann tauchen beim Verdoppeln auch '
-          '3, 6 und 9 auf.',
+              'auf Papier nachrechnen. Es hängt daran, dass wir mit zehn Ziffern '
+              'zählen. Die Quersumme zeigt dann den Rest beim Teilen durch neun. '
+              'Eine Zahl ohne den Teiler drei kann durch Verdoppeln nie durch '
+              'drei teilbar werden. Zählt man mit zwölf Ziffern, geht es um den '
+              'Rest beim Teilen durch elf, und dann tauchen beim Verdoppeln auch '
+              '3, 6 und 9 auf.',
           quellen: [_qDrquer],
         ),
         AktenAbschnitt(
           'Wo du weiterlesen kannst',
           'Was die Drei, die Sechs und die Neun in Religionen und Märchen '
-          'bedeuten, steht im Symbol-Lexikon dieser App. Wie die Numerologie '
-          'mit ihnen rechnet, zeigt die Zahlenlehre. Neu ist die Methode, '
-          'einen Wunsch morgens dreimal, mittags sechsmal und abends neunmal '
-          'aufzuschreiben. Sie beruft sich auf den Satz über den Schlüssel '
-          'und verbreitete sich über soziale Netzwerke.',
+              'bedeuten, steht im Symbol-Lexikon dieser App. Wie die Numerologie '
+              'mit ihnen rechnet, zeigt die Zahlenlehre. Neu ist die Methode, '
+              'einen Wunsch morgens dreimal, mittags sechsmal und abends neunmal '
+              'aufzuschreiben. Sie beruft sich auf den Satz über den Schlüssel '
+              'und verbreitete sich über soziale Netzwerke.',
           quellen: [_qDrfloss],
         ),
       ],

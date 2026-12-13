@@ -276,9 +276,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         backgroundColor: _bgBlack,
         appBar: WBGlassAppBar(
           world: WBWorld.vorhang,
-          title: _module != null
-              ? '${_module!['title']}'
-              : 'Lektion',
+          title: _module != null ? '${_module!['title']}' : 'Lektion',
           leading: IconButton(
             tooltip: 'Zurück',
             icon: const Icon(Icons.arrow_back, color: _gold),
@@ -1582,87 +1580,87 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
                     ),
                     child: SingleChildScrollView(
                       child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Frage',
-                          style: TextStyle(
-                            color: accent.withValues(alpha: 0.7),
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 0,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Frage',
+                            style: TextStyle(
+                              color: accent.withValues(alpha: 0.7),
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 0,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          q.frage,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            height: 1.5,
-                            fontWeight: FontWeight.w500,
+                          const SizedBox(height: 12),
+                          Text(
+                            q.frage,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              height: 1.5,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 24),
-                        if (_revealed) ...[
-                          Divider(color: accent.withValues(alpha: 0.2)),
-                          const SizedBox(height: 16),
-                          Row(
-                            children: [
-                              Icon(
-                                Icons.check_circle,
-                                color: Colors.greenAccent,
-                                size: 18,
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                'Antwort',
-                                style: TextStyle(
-                                  color: Colors.greenAccent.withValues(
-                                    alpha: 0.9,
+                          const SizedBox(height: 24),
+                          if (_revealed) ...[
+                            Divider(color: accent.withValues(alpha: 0.2)),
+                            const SizedBox(height: 16),
+                            Row(
+                              children: [
+                                Icon(
+                                  Icons.check_circle,
+                                  color: Colors.greenAccent,
+                                  size: 18,
+                                ),
+                                const SizedBox(width: 8),
+                                Text(
+                                  'Antwort',
+                                  style: TextStyle(
+                                    color: Colors.greenAccent.withValues(
+                                      alpha: 0.9,
+                                    ),
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: 0,
                                   ),
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
-                                  letterSpacing: 0,
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              q.loesung,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            if (q.erklaerung.isNotEmpty) ...[
+                              const SizedBox(height: 12),
+                              Text(
+                                q.erklaerung,
+                                style: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.65),
+                                  fontSize: 14,
+                                  height: 1.4,
                                 ),
                               ),
                             ],
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            q.loesung,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          if (q.erklaerung.isNotEmpty) ...[
-                            const SizedBox(height: 12),
-                            Text(
-                              q.erklaerung,
-                              style: TextStyle(
-                                color: Colors.white.withValues(alpha: 0.65),
-                                fontSize: 14,
-                                height: 1.4,
-                              ),
-                            ),
-                          ],
-                        ] else
-                          Center(
-                            child: Padding(
-                              padding: const EdgeInsets.only(top: 20),
-                              child: Text(
-                                'Tippe, um die Antwort aufzudecken',
-                                style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.4),
-                                  fontSize: 14,
-                                  fontStyle: FontStyle.italic,
+                          ] else
+                            Center(
+                              child: Padding(
+                                padding: const EdgeInsets.only(top: 20),
+                                child: Text(
+                                  'Tippe, um die Antwort aufzudecken',
+                                  style: TextStyle(
+                                    color: Colors.white.withValues(alpha: 0.4),
+                                    fontSize: 14,
+                                    fontStyle: FontStyle.italic,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                      ],
+                        ],
                       ),
                     ),
                   ),

@@ -175,8 +175,7 @@ class _GlobalSearchViewState extends State<GlobalSearchView> {
   void _zeige(Widget seite) {
     _focus.unfocus();
     unawaited(_merke(_frage));
-    Navigator.of(context)
-        .push<void>(MaterialPageRoute(builder: (_) => seite));
+    Navigator.of(context).push<void>(MaterialPageRoute(builder: (_) => seite));
   }
 
   @override
@@ -218,9 +217,8 @@ class _GlobalSearchViewState extends State<GlobalSearchView> {
                     child: ListView(
                       shrinkWrap: true,
                       padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
-                      children: _ergebnis == null
-                          ? _anfang()
-                          : _treffer(_ergebnis!),
+                      children:
+                          _ergebnis == null ? _anfang() : _treffer(_ergebnis!),
                     ),
                   ),
                 ),

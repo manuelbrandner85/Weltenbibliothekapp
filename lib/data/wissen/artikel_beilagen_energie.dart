@@ -44,8 +44,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_009.webp',
         breite: 960,
         hoehe: 1105,
-        text:
-            'Die Chakren entlang der Körpermitte, aus einer indischen '
+        text: 'Die Chakren entlang der Körpermitte, aus einer indischen '
             'Yoga-Handschrift von 1899. Nach der Überlieferung steigt die '
             'Kundalini durch sie auf.',
         herkunft: 'Urheber unbekannt, gemeinfrei, Wikimedia Commons',
@@ -79,8 +78,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_003.webp',
         breite: 1216,
         hoehe: 977,
-        text:
-            '„Der Nachtmahr“ von Johann Heinrich Füssli, 1781. Das Bild wird '
+        text: '„Der Nachtmahr“ von Johann Heinrich Füssli, 1781. Das Bild wird '
             'oft mit der Schlafstarre verbunden.',
         herkunft: 'Johann Heinrich Füssli, gemeinfrei, Wikimedia Commons',
         url:
@@ -90,7 +88,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
     quellen: [
       AktenQuelle(
         'Blanke u. a.: Außerkörperliche Erfahrung durch Reizung des Gehirns '
-        '(Nature, 2002)',
+            '(Nature, 2002)',
         'https://pubmed.ncbi.nlm.nih.gov/12239558/',
       ),
       AktenQuelle(
@@ -118,8 +116,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_004.webp',
         breite: 661,
         hoehe: 1000,
-        text:
-            'Francisco de Goya: „Der Schlaf der Vernunft gebiert Ungeheuer“, '
+        text: 'Francisco de Goya: „Der Schlaf der Vernunft gebiert Ungeheuer“, '
             '1799.',
         herkunft: 'Francisco de Goya, gemeinfrei, Wikimedia Commons',
         url:
@@ -216,8 +213,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_007.webp',
         breite: 734,
         hoehe: 1216,
-        text:
-            'Stehender Buddha aus Gandhara, 1. bis 2. Jahrhundert, '
+        text: 'Stehender Buddha aus Gandhara, 1. bis 2. Jahrhundert, '
             'Nationalmuseum Tokio.',
         herkunft: 'World Imaging, gemeinfrei, Wikimedia Commons',
         url:
@@ -249,8 +245,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_008.webp',
         breite: 1216,
         hoehe: 802,
-        text:
-            'Maharishi Mahesh Yogi, rechts, am 1. September 1967 im '
+        text: 'Maharishi Mahesh Yogi, rechts, am 1. September 1967 im '
             'Concertgebouw in Amsterdam.',
         herkunft: 'Ben Merk, Anefo, Nationaal Archief, CC0, Wikimedia Commons',
         url:
@@ -282,8 +277,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_009.webp',
         breite: 960,
         hoehe: 1105,
-        text:
-            'Ein Yogi mit den Chakren, aus einer indischen Yoga-Handschrift '
+        text: 'Ein Yogi mit den Chakren, aus einer indischen Yoga-Handschrift '
             'von 1899. Sie zeigt sieben Chakren, aber ganz andere Farben als '
             'heutige Tafeln.',
         herkunft: 'Urheber unbekannt, gemeinfrei, Wikimedia Commons',
@@ -495,8 +489,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_016.webp',
         breite: 859,
         hoehe: 1216,
-        text:
-            'Holzschnitt von Erhard Schön zum Horoskop des Leonhard Reymann, '
+        text: 'Holzschnitt von Erhard Schön zum Horoskop des Leonhard Reymann, '
             '1515. In der Mitte die Erde, darum die Planeten, der Tierkreis '
             'und die zwölf Häuser.',
         herkunft: 'Erhard Schön, gemeinfrei, Wikimedia Commons',
@@ -526,8 +519,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_017.webp',
         breite: 912,
         hoehe: 1216,
-        text:
-            'Mond, Jupiter und Venus in der Abenddämmerung über Madrid, 20. '
+        text: 'Mond, Jupiter und Venus in der Abenddämmerung über Madrid, 20. '
             'Juni 2015.',
         herkunft: 'Jorge Simonet, CC BY-SA 4.0, Wikimedia Commons',
         url: 'https://commons.wikimedia.org/wiki/File:Moon_Jupiter_Venus.JPG',
@@ -554,8 +546,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_018.webp',
         breite: 1216,
         hoehe: 1216,
-        text:
-            'Der Vollmond vom 3. August 2020, aufgenommen durch ein '
+        text: 'Der Vollmond vom 3. August 2020, aufgenommen durch ein '
             'Spiegelteleskop.',
         herkunft: 'Achituv, CC BY-SA 4.0, Wikimedia Commons',
         url: 'https://commons.wikimedia.org/wiki/File:FullMoon2020.jpg',
@@ -614,8 +605,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_020.webp',
         breite: 1216,
         hoehe: 486,
-        text:
-            'Saturn mit seinen Ringen, aufgenommen von der Raumsonde Cassini '
+        text: 'Saturn mit seinen Ringen, aufgenommen von der Raumsonde Cassini '
             'im Juli 2008.',
         herkunft:
             'NASA, JPL-Caltech, SSI, Gordan Ugarkovic, gemeinfrei, Wikimedia '
@@ -645,8 +635,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_021.webp',
         breite: 1216,
         hoehe: 486,
-        text:
-            'Sandro Botticelli: „Venus und Mars“, um 1485, National Gallery '
+        text: 'Sandro Botticelli: „Venus und Mars“, um 1485, National Gallery '
             'London.',
         herkunft: 'Sandro Botticelli, gemeinfrei, Wikimedia Commons',
         url:
@@ -674,8 +663,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_022.webp',
         breite: 1216,
         hoehe: 705,
-        text:
-            'Die neun Himmelskörper der indischen Astrologie als Figuren. '
+        text: 'Die neun Himmelskörper der indischen Astrologie als Figuren. '
             'Relief aus Bihar, 10. Jahrhundert, San Diego Museum of Art.',
         herkunft: 'Daderot, CC0, Wikimedia Commons',
         url:
@@ -711,8 +699,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_023.webp',
         breite: 1000,
         hoehe: 993,
-        text:
-            'Der Kentaur Chiron lehrt den jungen Achill das Spiel auf der '
+        text: 'Der Kentaur Chiron lehrt den jungen Achill das Spiel auf der '
             'Lyra. Wandbild aus Herculaneum.',
         herkunft: 'Wikimedia-Nutzer muesse, gemeinfrei, Wikimedia Commons',
         url: 'https://commons.wikimedia.org/wiki/File:Achilleus_Lyra.jpg',
@@ -739,8 +726,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_024.webp',
         breite: 912,
         hoehe: 1216,
-        text:
-            'Das Burney-Relief aus Babylonien, um 1800 v. Chr. Ob es Lilith '
+        text: 'Das Burney-Relief aus Babylonien, um 1800 v. Chr. Ob es Lilith '
             'zeigt, ist umstritten. Viele sehen darin Ischtar oder Ereschkigal.',
         herkunft: 'Gennadii Saus i Segura, CC BY-SA 4.0, Wikimedia Commons',
         url:
@@ -768,8 +754,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_025.webp',
         breite: 1216,
         hoehe: 1170,
-        text:
-            'Der Tierkreis von der Decke des Tempels in Dendera in Ägypten, '
+        text: 'Der Tierkreis von der Decke des Tempels in Dendera in Ägypten, '
             'heute im Louvre in Paris.',
         herkunft: 'Shonagon, CC0, Wikimedia Commons',
         url:
@@ -822,8 +807,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_027.webp',
         breite: 1216,
         hoehe: 1197,
-        text:
-            'Die totale Sonnenfinsternis vom August 1999, aufgenommen in '
+        text: 'Die totale Sonnenfinsternis vom August 1999, aufgenommen in '
             'Frankreich.',
         herkunft: 'Luc Viatour, CC BY-SA 3.0, Wikimedia Commons',
         url: 'https://commons.wikimedia.org/wiki/File:Solar_eclipse_1999_4.jpg',
@@ -855,8 +839,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_028.webp',
         breite: 812,
         hoehe: 1216,
-        text:
-            'Die astronomische Uhr am Rathaus in Prag zeigt die Stellung von '
+        text: 'Die astronomische Uhr am Rathaus in Prag zeigt die Stellung von '
             'Sonne und Mond im Tierkreis.',
         herkunft: 'Steve Collis, CC BY 2.0, Wikimedia Commons',
         url:
@@ -881,8 +864,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_029.webp',
         breite: 836,
         hoehe: 1200,
-        text:
-            'Johannes Kepler. Er berechnete Planetenbahnen und stellte auch '
+        text: 'Johannes Kepler. Er berechnete Planetenbahnen und stellte auch '
             'Horoskope.',
         herkunft: 'August Köhler, gemeinfrei, Wikimedia Commons',
         url: 'https://commons.wikimedia.org/wiki/File:JKepler.jpg',
@@ -926,8 +908,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         breite: 500,
         hoehe: 491,
         text: 'Der Zwergplanet Ceres, aufgenommen von der Raumsonde Dawn.',
-        herkunft:
-            'NASA, JPL-Caltech, UCLA, MPS, DLR, IDA, Justin Cowart, '
+        herkunft: 'NASA, JPL-Caltech, UCLA, MPS, DLR, IDA, Justin Cowart, '
             'gemeinfrei, Wikimedia Commons',
         url:
             'https://commons.wikimedia.org/wiki/File:Ceres_-_RC3_-_Haulani_Crater_(22381131691)_(cropped).jpg',
@@ -990,8 +971,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'akten/bewusstsein_9.webp',
         breite: 1400,
         hoehe: 560,
-        text:
-            'Die erhaltenen Bruchstücke der Übungstafel Daoyin tu auf Seide. '
+        text: 'Die erhaltenen Bruchstücke der Übungstafel Daoyin tu auf Seide. '
             'Sie lag in einem Grab von Mawangdui und ist über 2.100 Jahre alt.',
         herkunft: 'Wellcome Collection, CC BY 4.0, Wikimedia Commons',
         url:
@@ -1055,8 +1035,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_034.webp',
         breite: 811,
         hoehe: 1216,
-        text:
-            'Druck auf den Punkt Hegu zwischen Daumen und Zeigefinger. Das '
+        text: 'Druck auf den Punkt Hegu zwischen Daumen und Zeigefinger. Das '
             'Klopfen bei EFT benutzt Stellen aus derselben Lehre.',
         herkunft: 'Mk2010, CC BY-SA 3.0, Wikimedia Commons',
         url:
@@ -1143,8 +1122,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_037.webp',
         breite: 500,
         hoehe: 561,
-        text:
-            'Sand auf einer schwingenden Metallplatte ordnet sich zu einer '
+        text: 'Sand auf einer schwingenden Metallplatte ordnet sich zu einer '
             'Klangfigur nach Chladni.',
         herkunft: 'High Contrast, CC BY-SA 3.0, Wikimedia Commons',
         url:
@@ -1213,8 +1191,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_039.webp',
         breite: 811,
         hoehe: 1216,
-        text:
-            'Akupunkturpunkte an der Seite des Kopfes. Chinesischer '
+        text: 'Akupunkturpunkte an der Seite des Kopfes. Chinesischer '
             'Holzschnitt aus einem Druck von 1591.',
         herkunft: 'Wellcome Collection, CC BY 4.0, Wikimedia Commons',
         url:
@@ -1279,11 +1256,9 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_041.webp',
         breite: 850,
         hoehe: 1216,
-        text:
-            'Mönche steigen auf der Himmelsleiter empor. Ikone aus dem '
+        text: 'Mönche steigen auf der Himmelsleiter empor. Ikone aus dem '
             'Katharinenkloster am Sinai, 12. Jahrhundert.',
-        herkunft:
-            'Urheber unbekannt, Katharinenkloster, gemeinfrei, Wikimedia '
+        herkunft: 'Urheber unbekannt, Katharinenkloster, gemeinfrei, Wikimedia '
             'Commons',
         url:
             'https://commons.wikimedia.org/wiki/File:The_Ladder_of_Divine_Ascent_Monastery_of_St_Catherine_Sinai_12th_century.jpg',
@@ -1310,8 +1285,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_042.webp',
         breite: 800,
         hoehe: 790,
-        text:
-            'Ein Tonbandgerät von Sony. Mit solcher Technik arbeitete Robert '
+        text: 'Ein Tonbandgerät von Sony. Mit solcher Technik arbeitete Robert '
             'Monroe an seinen Klängen.',
         herkunft: 'Nixdorf, CC BY-SA 3.0, Wikimedia Commons',
         url:
@@ -1345,8 +1319,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_043.webp',
         breite: 1216,
         hoehe: 698,
-        text:
-            'Der Sitz von SRI International in Menlo Park. Hier begann die '
+        text: 'Der Sitz von SRI International in Menlo Park. Hier begann die '
             'Forschung in den 1970er Jahren.',
         herkunft: 'Coolcaesar, CC BY-SA 3.0, Wikimedia Commons',
         url: 'https://commons.wikimedia.org/wiki/File:SRI_International_HQ.jpg',
@@ -1408,8 +1381,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_045.webp',
         breite: 862,
         hoehe: 1216,
-        text:
-            'Edgar Cayce im Oktober 1910. Das Foto erschien in der New York '
+        text: 'Edgar Cayce im Oktober 1910. Das Foto erschien in der New York '
             'Times.',
         herkunft: 'Fotograf unbekannt, gemeinfrei, Wikimedia Commons',
         url: 'https://commons.wikimedia.org/wiki/File:Cayce_1910.jpg',
@@ -1466,8 +1438,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_047.webp',
         breite: 960,
         hoehe: 1131,
-        text:
-            'Keplers Modell des Sonnensystems aus ineinander gesetzten '
+        text: 'Keplers Modell des Sonnensystems aus ineinander gesetzten '
             'Körpern, aus seinem Werk „Mysterium Cosmographicum“.',
         herkunft: 'Johannes Kepler, gemeinfrei, Wikimedia Commons',
         url:
@@ -1553,8 +1524,7 @@ const Map<String, ArtikelBeilage> energieBeilagen = {
         datei: 'artikel/ene_049_3.webp',
         breite: 768,
         hoehe: 512,
-        text:
-            'Der Frosch Phyllomedusa bicolor, aus dessen Hautgift Kambo '
+        text: 'Der Frosch Phyllomedusa bicolor, aus dessen Hautgift Kambo '
             'gewonnen wird.',
         herkunft: 'Jean-Marc Hero, CC BY-SA 2.5, Wikimedia Commons',
         url:

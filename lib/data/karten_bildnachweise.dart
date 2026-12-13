@@ -294,11 +294,13 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
       KartenBildnachweis('Jörg Braukmann', 'CC BY-SA 4.0'),
   'Findhorn-Foundation-and-Community.jpg':
       KartenBildnachweis('Findhorn Foundation', 'CC BY-SA 4.0'),
-  'Flickr_-_World_Economic_Forum_-_Congress_Centre_-_-_World_Economic_Forum_Annual_Meeting_Davos_2005.jpg': KartenBildnachweis(
+  'Flickr_-_World_Economic_Forum_-_Congress_Centre_-_-_World_Economic_Forum_Annual_Meeting_Davos_2005.jpg':
+      KartenBildnachweis(
     'World Economic Forum from Cologny, Switzerland',
     'CC BY-SA 2.0',
   ),
-  'Flickr_-_World_Economic_Forum_-_Congress_Centre_-_World_Economic_Forum_Annual_Meeting_Davos_2005.jpg': KartenBildnachweis(
+  'Flickr_-_World_Economic_Forum_-_Congress_Centre_-_World_Economic_Forum_Annual_Meeting_Davos_2005.jpg':
+      KartenBildnachweis(
     'World Economic Forum from Cologny, Switzerland',
     'CC BY-SA 2.0',
   ),
@@ -349,7 +351,8 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
       KartenBildnachweis('Douwe C. van der Zee', 'CC BY-SA 4.0'),
   'Grotte_Massabielle.jpg':
       KartenBildnachweis('BRUNNER Emmanuel, Manu25', 'CC BY-SA 3.0'),
-  'Grumman_TBF-1_Avengers_of_VGS-29_in_flight_over_Norfolk,_Virginia_(USA),_on_1_September_1942_(80-G-427475).jpg': KartenBildnachweis(
+  'Grumman_TBF-1_Avengers_of_VGS-29_in_flight_over_Norfolk,_Virginia_(USA),_on_1_September_1942_(80-G-427475).jpg':
+      KartenBildnachweis(
     'Lt. Comdr. Horace Bristol, U.S. Navy photo 80-G-427475',
     'gemeinfrei',
   ),
@@ -417,7 +420,8 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
   'Jabal_Nur.JPG': KartenBildnachweis('Adiput', 'gemeinfrei'),
   'Jarwa_reserve_forest_,Andaman_Islands,_India.JPG':
       KartenBildnachweis('Harvinder Chandigarh', 'CC BY-SA 4.0'),
-  'John_D._Rockefeller,_full-length_portrait,_walking_on_street_with_John_D._Rockefeller,_Jr._LCCN2005685460.tif': KartenBildnachweis(
+  'John_D._Rockefeller,_full-length_portrait,_walking_on_street_with_John_D._Rockefeller,_Jr._LCCN2005685460.tif':
+      KartenBildnachweis(
     'Miscellaneous Items in High Demand, PPOC, Library of Congress',
     'gemeinfrei',
   ),
@@ -478,7 +482,8 @@ const kartenBildnachweise = <String, KartenBildnachweis>{
       KartenBildnachweis('unbekannt', 'gemeinfrei'),
   'Marcel-roswell-debris_0.jpg':
       KartenBildnachweis('Fort Worth Star-Telegram', 'gemeinfrei'),
-  'Merneptah_Steli_(cropped).jpg': KartenBildnachweis('𐰇𐱅𐰚𐰤', 'CC BY-SA 4.0'),
+  'Merneptah_Steli_(cropped).jpg':
+      KartenBildnachweis('𐰇𐱅𐰚𐰤', 'CC BY-SA 4.0'),
   'Messages_of_Hope_and_Pray_for_MH370.jpg':
       KartenBildnachweis('مانفی', 'CC BY-SA 3.0'),
   'Meta_Platforms_Headquarters_Menlo_Park_California.jpg':

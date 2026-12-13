@@ -271,7 +271,8 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
       case 2:
         return _stepWrap(
           title: 'In der Gegenwart',
-          subtitle: 'Schreib den Satz so, als wäre es schon so weit: Ich bin oder '
+          subtitle:
+              'Schreib den Satz so, als wäre es schon so weit: Ich bin oder '
               'ich habe',
           child: _input(_presentCtrl, 'Ich bin …', 3),
         );
@@ -642,7 +643,8 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
     if (!ok && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-            content: Text('Das ließ sich nicht speichern. Versuch es nochmal.')),
+            content:
+                Text('Das ließ sich nicht speichern. Versuch es nochmal.')),
       );
     }
     await _load();

@@ -82,8 +82,7 @@ const jahresfeste = [
         'erwähnt sind sie seit dem 17. Jahrhundert. Bei uns werden an '
         'Lichtmess Kerzen geweiht. Für Knechte und Mägde endete an diesem Tag '
         'das Arbeitsjahr, sie bekamen ihren Lohn und konnten den Hof wechseln.',
-    heute:
-        'In Irland ist rund um den Brigidtag seit 2023 ein gesetzlicher '
+    heute: 'In Irland ist rund um den Brigidtag seit 2023 ein gesetzlicher '
         'Feiertag. In Sachsen und im Erzgebirge löschen manche Orte an Lichtmess '
         'die Weihnachtslichter und essen noch einmal festlich zusammen.',
     uebung:
@@ -91,8 +90,7 @@ const jahresfeste = [
         'Vergleiche es mit Weihnachten. Der Tag ist schon spürbar länger.',
     frage: 'Was beginnt sich bei dir gerade leise zu regen?',
     quellen: [
-      AktenQuelle(
-          'Wikipedia: Imbolg', 'https://de.wikipedia.org/wiki/Imbolg'),
+      AktenQuelle('Wikipedia: Imbolg', 'https://de.wikipedia.org/wiki/Imbolg'),
       AktenQuelle('Wikipedia: Darstellung des Herrn',
           'https://de.wikipedia.org/wiki/Darstellung_des_Herrn'),
       AktenQuelle('Wikipedia (englisch): Brigid’s cross',
@@ -115,8 +113,7 @@ const jahresfeste = [
         'stützte sich auf den Mönch Beda, der im 8. Jahrhundert eine Göttin '
         'Eostrae erwähnt. Ob es eine germanische Göttin Ostara gab, bezweifeln '
         'die meisten Fachleute heute.',
-    brauch:
-        'Ein altes gemeinsames Fest zu diesem Tag ist bei uns nicht '
+    brauch: 'Ein altes gemeinsames Fest zu diesem Tag ist bei uns nicht '
         'überliefert. Die bekannten Frühlingsbräuche gehören zu Fastnacht und '
         'Ostern. An der Pyramide von Chichén Itzá in Mexiko wirft die Treppe um '
         'diese Tage herum einen Schatten, der aussieht wie eine Schlange, die '
@@ -132,8 +129,7 @@ const jahresfeste = [
     quellen: [
       AktenQuelle('Wikipedia: Äquinoktium',
           'https://de.wikipedia.org/wiki/%C3%84quinoktium'),
-      AktenQuelle(
-          'Wikipedia: Ostara', 'https://de.wikipedia.org/wiki/Ostara'),
+      AktenQuelle('Wikipedia: Ostara', 'https://de.wikipedia.org/wiki/Ostara'),
       AktenQuelle('Wikipedia: Nouruz', 'https://de.wikipedia.org/wiki/Nouruz'),
       AktenQuelle('Wikipedia: Chichén Itzá',
           'https://de.wikipedia.org/wiki/Chich%C3%A9n_Itz%C3%A1'),
@@ -155,8 +151,7 @@ const jahresfeste = [
         'bleibt. Die Walpurgisnacht heißt nach der heiligen Walburga. Ihr Tag war '
         'im Mittelalter der 1. Mai. Dass Hexen in dieser Nacht auf den Brocken '
         'fliegen, ist eine Sage. Goethe hat sie in „Faust“ weltberühmt gemacht.',
-    brauch:
-        'In Bayern und Österreich stellt man den Maibaum auf, im Rheinland '
+    brauch: 'In Bayern und Österreich stellt man den Maibaum auf, im Rheinland '
         'bekommt die Liebste eine geschmückte Birke vor das Haus. Eine Stange '
         'oder ein Baum zum Mai ist seit dem 16. Jahrhundert bekannt. Dass der '
         'Maibaum von den Kelten stammt, wird oft gesagt, ist aber nur eine '
@@ -164,8 +159,7 @@ const jahresfeste = [
     heute:
         'Viele tanzen in den Mai. In Edinburgh zieht seit 1988 am Vorabend ein '
         'großer Umzug mit Feuer und Trommeln über den Calton Hill.',
-    uebung:
-        'Geh in den ersten Maitagen früh am Morgen barfuß über eine Wiese. '
+    uebung: 'Geh in den ersten Maitagen früh am Morgen barfuß über eine Wiese. '
         'Zähle fünf Dinge, die gerade blühen.',
     frage: 'Wofür brennst du?',
     quellen: [
@@ -234,8 +228,7 @@ const jahresfeste = [
         'Patrick. In Killorglin krönt man im August einen Ziegenbock zum König '
         'des Puck Fair. Beide Feste werden oft mit Lughnasadh in '
         'Verbindung gebracht.',
-    heute:
-        'Bei uns segnet man zwei Wochen später, an Mariä Himmelfahrt am 15. '
+    heute: 'Bei uns segnet man zwei Wochen später, an Mariä Himmelfahrt am 15. '
         'August, Kräuterbuschen. Einige davon kamen später in den Raunächten in '
         'die Räucherpfanne.',
     uebung:
@@ -344,8 +337,7 @@ const jahresfeste = [
         'In Skandinavien heißt Weihnachten bis heute Jul. Bei uns liegt die alte '
         'Thomasnacht direkt an der Sonnenwende. Für manche Gegenden beginnen '
         'hier die Raunächte.',
-    heute:
-        'In Stonehenge treffen sich jedes Jahr Hunderte Menschen zum '
+    heute: 'In Stonehenge treffen sich jedes Jahr Hunderte Menschen zum '
         'Sonnenaufgang. Andere zünden zu Hause ein Feuer oder eine Kerze an.',
     uebung:
         'Mach am Abend für zehn Minuten alle Lichter aus. Sitz im Dunkeln. Zünde '
@@ -367,10 +359,10 @@ const _bImbolg = AktenBild(
   datei: 'raunaechte/imbolg.webp',
   breite: 1216,
   hoehe: 1180,
-  text: 'Ein Brigidkreuz aus frischen Binsen aus der Grafschaft Down in Irland.',
+  text:
+      'Ein Brigidkreuz aus frischen Binsen aus der Grafschaft Down in Irland.',
   herkunft: 'Culnacreann, CC BY 3.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Saint_Brigid%27s_cross.jpg',
+  url: 'https://commons.wikimedia.org/wiki/File:Saint_Brigid%27s_cross.jpg',
 );
 
 const _bFruehling = AktenBild(
@@ -380,8 +372,7 @@ const _bFruehling = AktenBild(
   text: 'Chichén Itzá in Mexiko im März 2009: Licht und Schatten bilden an der '
       'Treppe den Leib einer Schlange.',
   herkunft: 'ATSZ56, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:ChichenItzaEquinox.jpg',
+  url: 'https://commons.wikimedia.org/wiki/File:ChichenItzaEquinox.jpg',
 );
 
 const _bBeltane = AktenBild(
@@ -400,8 +391,7 @@ const _bSommer = AktenBild(
   hoehe: 912,
   text: 'Ein Sonnwendfeuer in Neckarweihingen im Juni 2011.',
   herkunft: 'Max Siegmayer, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Sonnwendfeuer.jpg',
+  url: 'https://commons.wikimedia.org/wiki/File:Sonnwendfeuer.jpg',
 );
 
 const _bLughnasadh = AktenBild(

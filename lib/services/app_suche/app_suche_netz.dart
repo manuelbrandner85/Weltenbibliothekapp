@@ -120,9 +120,8 @@ SupabaseClient get _db => Supabase.instance.client;
 /// Letters, numbers and spaces only, so nothing can change the filter.
 /// Empty when there is nothing left to ask for.
 String suchMuster(String eingabe) {
-  final worte = eingabe
-      .replaceAll(RegExp(r'[^\p{L}\p{N}]+', unicode: true), ' ')
-      .trim();
+  final worte =
+      eingabe.replaceAll(RegExp(r'[^\p{L}\p{N}]+', unicode: true), ' ').trim();
   return worte.length < 2 ? '' : '%${worte.replaceAll(' ', '%')}%';
 }
 

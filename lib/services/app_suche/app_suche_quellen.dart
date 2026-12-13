@@ -216,8 +216,8 @@ List<SuchTreffer> _akten() => [
           untertitel: mitWelt(weltDerAkte(b), b.kurz),
           welt: weltDerAkte(b),
           worte: b.einleitung,
-          oeffnen: suchSeite(() => AktenBereichScreen(
-              world: weltAus(weltDerAkte(b)), bereich: b)),
+          oeffnen: suchSeite(() =>
+              AktenBereichScreen(world: weltAus(weltDerAkte(b)), bereich: b)),
         ),
         for (final t in b.themen)
           SuchTreffer(
@@ -343,8 +343,8 @@ List<SuchTreffer> _orte() {
         SuchTreffer(
           id: '${m.layerId}/${m.name}',
           titel: m.name,
-          untertitel: mitWelt(
-              MapLayers.byId(m.layerId).world, 'Ort auf der Karte'),
+          untertitel:
+              mitWelt(MapLayers.byId(m.layerId).world, 'Ort auf der Karte'),
           welt: MapLayers.byId(m.layerId).world,
           worte: m.description,
           oeffnen: suchSeite(() => UnifiedWorldMapScreen(

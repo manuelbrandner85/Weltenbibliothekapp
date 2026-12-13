@@ -1121,7 +1121,6 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
   Widget _buildImagesTab(EnergieLocationDetail location) {
     final allImages = [...location.imageUrls, ..._wikiImages];
 
-
     if (_wikiLoading && allImages.isEmpty) {
       return const Center(
         child: Column(

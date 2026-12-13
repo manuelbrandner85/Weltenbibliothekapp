@@ -140,8 +140,8 @@ class ManifestationService {
           .eq('user_id', uid)
           .order('created_at', ascending: false);
       return (res as List)
-          .map((r) => ManifestationGoal.ausMuster(
-              Map<String, dynamic>.from(r as Map)))
+          .map((r) =>
+              ManifestationGoal.ausMuster(Map<String, dynamic>.from(r as Map)))
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Muster list: $e');

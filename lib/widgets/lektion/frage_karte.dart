@@ -85,9 +85,8 @@ class FrageKarte extends StatelessWidget {
   Widget _antwort(int i) {
     final gewaehltHier = gewaehlt == i;
     var rand = gewaehltHier ? farbe : Colors.white24;
-    var icon = gewaehltHier
-        ? Icons.radio_button_checked
-        : Icons.radio_button_off;
+    var icon =
+        gewaehltHier ? Icons.radio_button_checked : Icons.radio_button_off;
     var hinweis = '';
     if (ausgewertet && i == frage.richtig) {
       rand = _gruen;

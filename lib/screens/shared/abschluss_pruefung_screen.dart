@@ -74,8 +74,8 @@ class AbschlussKarte extends StatelessWidget {
     final farbe = context.wb.palette(world).primary;
     return WBPanel(
       world: world,
-      onTap: () => oeffneAbschluss(context,
-          world: world, branch: branch, titel: titel),
+      onTap: () =>
+          oeffneAbschluss(context, world: world, branch: branch, titel: titel),
       child: Row(
         children: [
           Expanded(

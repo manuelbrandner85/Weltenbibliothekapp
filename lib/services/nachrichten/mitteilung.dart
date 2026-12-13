@@ -49,8 +49,7 @@ class Mitteilung {
     };
   }
 
-  String get text =>
-      ohneSymbole('${zeile['body'] ?? zeile['message'] ?? ''}');
+  String get text => ohneSymbole('${zeile['body'] ?? zeile['message'] ?? ''}');
 
   DateTime? get wann =>
       DateTime.tryParse('${zeile['created_at'] ?? ''}')?.toLocal();
@@ -160,8 +159,8 @@ Future<bool> oeffneMitteilung(
         final w = await _weltDesBeitrags(id);
         return w.isEmpty
             ? false
-            : seite(WorldPostsScreen(
-                world: weltAus(w), postId: id, ownPage: true));
+            : seite(
+                WorldPostsScreen(world: weltAus(w), postId: id, ownPage: true));
       }
       final id = '${data['article_id'] ?? ''}';
       return id.isEmpty

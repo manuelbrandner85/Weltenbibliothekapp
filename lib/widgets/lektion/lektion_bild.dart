@@ -14,8 +14,6 @@ class LektionBild extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bild = lektionBilder[code];
-    return bild == null
-        ? const SizedBox.shrink()
-        : AktenBildKarte(world, bild);
+    return bild == null ? const SizedBox.shrink() : AktenBildKarte(world, bild);
   }
 }

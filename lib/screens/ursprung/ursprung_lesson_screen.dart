@@ -248,9 +248,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
         backgroundColor: _bgBlack,
         appBar: WBGlassAppBar(
           world: WBWorld.ursprung,
-          title: _module != null
-              ? '${_module!['title']}'
-              : 'Lektion',
+          title: _module != null ? '${_module!['title']}' : 'Lektion',
           leading: IconButton(
             tooltip: 'Zurück',
             icon: const Icon(Icons.arrow_back, color: _gold),

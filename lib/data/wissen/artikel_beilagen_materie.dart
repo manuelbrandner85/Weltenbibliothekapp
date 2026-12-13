@@ -40,8 +40,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_002.webp',
         breite: 897,
         hoehe: 1216,
-        text:
-            'Die erste Seite des Papiers vom 13. März 1962, mit dem die '
+        text: 'Die erste Seite des Papiers vom 13. März 1962, mit dem die '
             'Stabschefs dem Verteidigungsminister Vorwände für einen Krieg '
             'gegen Kuba vorschlugen.',
         herkunft:
@@ -52,7 +51,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
     quellen: [
       AktenQuelle(
         'National Security Archive: Pentagon Proposed Pretexts for Cuba '
-        'Invasion in 1962',
+            'Invasion in 1962',
         'https://nsarchive2.gwu.edu/news/20010430/',
       ),
       AktenQuelle(
@@ -70,8 +69,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_003.webp',
         breite: 500,
         hoehe: 589,
-        text:
-            'Der anonyme Brief, den das FBI 1964 an Martin Luther King '
+        text: 'Der anonyme Brief, den das FBI 1964 an Martin Luther King '
             'schickte, in der Fassung mit geschwärzten Stellen.',
         herkunft: 'FBI, gemeinfrei, Wikimedia Commons',
         url: 'https://commons.wikimedia.org/wiki/File:Mlk-suicide-letter.JPG',
@@ -98,8 +96,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_004.webp',
         breite: 1216,
         hoehe: 797,
-        text:
-            'Helfer am Bahnhof von Bologna nach dem Anschlag vom 2. August '
+        text: 'Helfer am Bahnhof von Bologna nach dem Anschlag vom 2. August '
             '1980.',
         herkunft:
             'Beppe Briguglio, Patrizia Pulga, Medardo Pedrini, Marco Vaccari, '
@@ -125,8 +122,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_005.webp',
         breite: 912,
         hoehe: 1216,
-        text:
-            'Der Sprachforscher Noam Chomsky am 8. Dezember 1977, gut zehn '
+        text: 'Der Sprachforscher Noam Chomsky am 8. Dezember 1977, gut zehn '
             'Jahre vor dem Erscheinen des Buches.',
         herkunft:
             'Hans Peters, Anefo, Nationaal Archief, CC0, Wikimedia Commons',
@@ -196,8 +192,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_007.webp',
         breite: 472,
         hoehe: 512,
-        text:
-            'Der Sendeturm von Wardenclyffe auf Long Island im Jahr 1904. Er '
+        text: 'Der Sendeturm von Wardenclyffe auf Long Island im Jahr 1904. Er '
             'wurde nie fertig.',
         herkunft: 'Fotograf unbekannt, gemeinfrei, Wikimedia Commons',
         url:
@@ -235,8 +230,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_008.webp',
         breite: 1216,
         hoehe: 912,
-        text:
-            'Ein Weltempfänger von Grundig, gebaut um 1985. Mit solchen '
+        text: 'Ein Weltempfänger von Grundig, gebaut um 1985. Mit solchen '
             'Geräten hörte man Sendungen über Kurzwelle.',
         herkunft: 'Mattes, CC BY-SA 3.0, Wikimedia Commons',
         url:
@@ -250,7 +244,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
       ),
       AktenQuelle(
         'United States Holocaust Memorial Museum: Die Protokolle der Weisen '
-        'von Zion',
+            'von Zion',
         'https://encyclopedia.ushmm.org/content/de/article/protocols-of-the-elders-of-zion',
       ),
     ],
@@ -392,8 +386,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_013.webp',
         breite: 1216,
         hoehe: 912,
-        text:
-            'Haus 1 der früheren Stasi-Zentrale in Berlin-Lichtenberg. Heute '
+        text: 'Haus 1 der früheren Stasi-Zentrale in Berlin-Lichtenberg. Heute '
             'ist hier ein Museum.',
         herkunft: 'Nick-D, CC BY-SA 4.0, Wikimedia Commons',
         url:
@@ -429,8 +422,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_016.webp',
         breite: 1216,
         hoehe: 946,
-        text:
-            'Das Ehepaar Kennedy und der Gouverneur John Connally im offenen '
+        text: 'Das Ehepaar Kennedy und der Gouverneur John Connally im offenen '
             'Wagen in Dallas, 22. November 1963.',
         herkunft:
             'Walt Cisco, Dallas Morning News, gemeinfrei, Wikimedia Commons',
@@ -445,7 +437,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
       ),
       AktenQuelle(
         'Nationalarchiv der USA: Ergebnisse des Untersuchungsausschusses von '
-        '1979',
+            '1979',
         'https://www.archives.gov/research/jfk/select-committee-report/summary.html',
       ),
       AktenQuelle(
@@ -467,8 +459,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_017.webp',
         breite: 863,
         hoehe: 1216,
-        text:
-            'Das Gebäude 7 in der Mitte, aufgenommen im August 1992 von der '
+        text: 'Das Gebäude 7 in der Mitte, aufgenommen im August 1992 von der '
             'Aussichtsplattform des World Trade Center.',
         herkunft: 'Fanghong, gemeinfrei, Wikimedia Commons',
         url:
@@ -499,8 +490,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_018.webp',
         breite: 1216,
         hoehe: 854,
-        text:
-            'Die Bühne am See im Bohemian Grove. Links zwischen den Bäumen '
+        text: 'Die Bühne am See im Bohemian Grove. Links zwischen den Bäumen '
             'steht die große Eule.',
         herkunft: 'Aarkwilde, CC BY-SA 3.0, Wikimedia Commons',
         url: 'https://commons.wikimedia.org/wiki/File:Owl_Shrine.jpg',
@@ -627,8 +617,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_022.webp',
         breite: 1216,
         hoehe: 687,
-        text:
-            'Die ausgetrockneten Seen Groom Lake und Papoose Lake in Nevada, '
+        text: 'Die ausgetrockneten Seen Groom Lake und Papoose Lake in Nevada, '
             'aus einem Flugzeug aufgenommen.',
         herkunft: 'Doc Searls, CC BY 2.0, Wikimedia Commons',
         url:
@@ -663,8 +652,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_023.webp',
         breite: 1216,
         hoehe: 863,
-        text:
-            'Pearl Harbor am 7. Dezember 1941, fotografiert aus einem '
+        text: 'Pearl Harbor am 7. Dezember 1941, fotografiert aus einem '
             'japanischen Flugzeug zu Beginn des Angriffs.',
         herkunft: 'Kaiserlich Japanische Marine, gemeinfrei, Wikimedia Commons',
         url:
@@ -727,8 +715,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_025.webp',
         breite: 1065,
         hoehe: 722,
-        text:
-            'Ein Airbus A340 und die Kondensstreifen seiner vier Triebwerke '
+        text: 'Ein Airbus A340 und die Kondensstreifen seiner vier Triebwerke '
             'über London, März 2007.',
         herkunft: 'Adrian Pingstone, gemeinfrei, Wikimedia Commons',
         url:
@@ -767,8 +754,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_026.webp',
         breite: 1216,
         hoehe: 745,
-        text:
-            'Das Hotel de Bilderberg in Oosterbeek. Hier fand 1954 das erste '
+        text: 'Das Hotel de Bilderberg in Oosterbeek. Hier fand 1954 das erste '
             'Treffen statt.',
         herkunft: 'Michiel1972, CC BY-SA 4.0, Wikimedia Commons',
         url:
@@ -934,8 +920,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_032.webp',
         breite: 899,
         hoehe: 1216,
-        text:
-            'Jonas Salk, der den ersten Impfstoff gegen Kinderlähmung '
+        text: 'Jonas Salk, der den ersten Impfstoff gegen Kinderlähmung '
             'entwickelte, am Flughafen von Kopenhagen.',
         herkunft: 'SAS Scandinavian Airlines, gemeinfrei, Wikimedia Commons',
         url: 'https://commons.wikimedia.org/wiki/File:Jonas_Salk_candid.jpg',
@@ -1027,8 +1012,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_035.webp',
         breite: 1216,
         hoehe: 1066,
-        text:
-            'Strom aus einer Batterie zerlegt Wasser in Wasserstoff und '
+        text: 'Strom aus einer Batterie zerlegt Wasser in Wasserstoff und '
             'Sauerstoff. Dafür braucht man mehr Energie, als man später '
             'zurückbekommt.',
         herkunft: 'Rhetos, CC0, Wikimedia Commons',
@@ -1058,8 +1042,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_036.webp',
         breite: 960,
         hoehe: 637,
-        text:
-            'Schweres Wasser des Herstellers Norsk Hydro in einer '
+        text: 'Schweres Wasser des Herstellers Norsk Hydro in einer '
             'zugeschmolzenen Glasampulle. Solches schwere Wasser brauchten '
             'auch Fleischmann und Pons für ihren Versuch.',
         herkunft: 'Alchemist-hp, Freie Kunst Lizenz (FAL), Wikimedia Commons',
@@ -1087,8 +1070,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_037.webp',
         breite: 1216,
         hoehe: 827,
-        text:
-            'Das Eccles-Gebäude in Washington, der Sitz der amerikanischen '
+        text: 'Das Eccles-Gebäude in Washington, der Sitz der amerikanischen '
             'Notenbank.',
         herkunft: 'Federal Reserve, gemeinfrei, Wikimedia Commons',
         url:
@@ -1160,8 +1142,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_039_2.webp',
         breite: 1216,
         hoehe: 832,
-        text:
-            'Die „Olympic“, das Schwesterschiff, bei ihrer ersten Ankunft in '
+        text: 'Die „Olympic“, das Schwesterschiff, bei ihrer ersten Ankunft in '
             'New York 1911.',
         herkunft: 'Paul Thompson, gemeinfrei, Wikimedia Commons',
         url:
@@ -1188,8 +1169,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_040.webp',
         breite: 960,
         hoehe: 543,
-        text:
-            'Der amerikanische Wasserstoffbombentest Castle Bravo auf dem '
+        text: 'Der amerikanische Wasserstoffbombentest Castle Bravo auf dem '
             'Bikini-Atoll am 1. März 1954.',
         herkunft: 'US-Regierung, gemeinfrei, Wikimedia Commons',
         url: 'https://commons.wikimedia.org/wiki/File:Castle_Bravo_005.jpg',
@@ -1198,7 +1178,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
     quellen: [
       AktenQuelle(
         'Beratender Ausschuss zu Strahlenversuchen an Menschen: '
-        'Abschlussbericht, Kapitel 13',
+            'Abschlussbericht, Kapitel 13',
         'https://bioethicsarchive.georgetown.edu/achre/final/chap13_2.html',
       ),
       AktenQuelle(
@@ -1245,8 +1225,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_042.webp',
         breite: 1216,
         hoehe: 761,
-        text:
-            'Straßenbahnen der Pacific Electric warten 1956 auf Terminal '
+        text: 'Straßenbahnen der Pacific Electric warten 1956 auf Terminal '
             'Island bei Los Angeles auf die Verschrottung.',
         herkunft: 'Los Angeles Times, CC BY 4.0, Wikimedia Commons',
         url:
@@ -1328,8 +1307,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_045.webp',
         breite: 500,
         hoehe: 375,
-        text:
-            'Folie der NSA, die Edward Snowden 2013 weitergab. Links stehen '
+        text: 'Folie der NSA, die Edward Snowden 2013 weitergab. Links stehen '
             'die Firmen, rechts die Arten von Daten.',
         herkunft: 'NSA, gemeinfrei, Wikimedia Commons',
         url:
@@ -1366,8 +1344,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'akten/versunkene_welten_4.webp',
         breite: 1000,
         hoehe: 758,
-        text:
-            'Die Karte Tartariae sive Magni Chami Regni typus von Abraham '
+        text: 'Die Karte Tartariae sive Magni Chami Regni typus von Abraham '
             'Ortelius zeigt das Land des Großen Khans von Osteuropa bis Japan.',
         herkunft:
             'Abraham Ortelius, Jan Baptista Vrients, gemeinfrei, Wikimedia '
@@ -1461,8 +1438,7 @@ const Map<String, ArtikelBeilage> materieBeilagen = {
         datei: 'artikel/mat_049.webp',
         breite: 960,
         hoehe: 643,
-        text:
-            'Das Kongresszentrum in Davos, in dem sich das '
+        text: 'Das Kongresszentrum in Davos, in dem sich das '
             'Weltwirtschaftsforum trifft, Januar 2005.',
         herkunft: 'World Economic Forum, CC BY-SA 2.0, Wikimedia Commons',
         url:

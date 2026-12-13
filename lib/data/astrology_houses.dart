@@ -32,8 +32,7 @@ const astrologyHousesIntro =
     'im 4. Jahrhundert. Sie ist ein Deutungsbild, keine Messung. Nimm, was dir '
     'etwas sagt.';
 
-const astrologyHousesSource =
-    'https://de.wikipedia.org/wiki/Haus_(Astrologie)';
+const astrologyHousesSource = 'https://de.wikipedia.org/wiki/Haus_(Astrologie)';
 
 const List<HouseInterpretation> astrologyHouses = [
   HouseInterpretation(
@@ -42,12 +41,14 @@ const List<HouseInterpretation> astrologyHouses = [
     'Selbst, Erscheinung, Identität. Wie du in die Welt eintrittst.',
     'Aszendent',
     oldName: 'Vita, das Leben',
-    text: 'Hier geht es um den ersten Eindruck: wie du einen Raum betrittst, wie '
+    text:
+        'Hier geht es um den ersten Eindruck: wie du einen Raum betrittst, wie '
         'du dich bewegst und womit andere dich gleich verbinden. Es ist auch '
         'das Haus des Anfangs. Planeten hier sieht man dir meist an, noch bevor '
         'du etwas gesagt hast. Wer vor Sonnenaufgang geboren ist, hat oft die '
         'Sonne in diesem Haus.',
-    question: 'Was sollen Menschen spüren, wenn sie dir zum ersten Mal begegnen?',
+    question:
+        'Was sollen Menschen spüren, wenn sie dir zum ersten Mal begegnen?',
   ),
   HouseInterpretation(
     2,
@@ -55,11 +56,13 @@ const List<HouseInterpretation> astrologyHouses = [
     'Besitz, Werte, Ressourcen, Selbstwert. Was dir wirklich gehört.',
     'Werte',
     oldName: 'Spes, die Hoffnung',
-    text: 'Dieses Haus erzählt, was dir Sicherheit gibt: Geld, ein Zuhause voller '
+    text:
+        'Dieses Haus erzählt, was dir Sicherheit gibt: Geld, ein Zuhause voller '
         'vertrauter Dinge, dein Können. Es zeigt auch, wie leicht es dir fällt, '
         'deinen eigenen Wert zu sehen. Planeten hier färben, wie du verdienst, '
         'sparst und genießt. Ob jemand reich wird, steht darin nicht.',
-    question: 'Was würdest du behalten, wenn du nur fünf Dinge behalten dürftest?',
+    question:
+        'Was würdest du behalten, wenn du nur fünf Dinge behalten dürftest?',
   ),
   HouseInterpretation(
     3,
@@ -79,7 +82,8 @@ const List<HouseInterpretation> astrologyHouses = [
     'Heim, Familie, Wurzeln, innere Basis. Wo du dich geborgen fühlst.',
     'Wurzeln',
     oldName: 'Parentes, die Eltern',
-    text: 'Hier liegt der tiefste Punkt des Himmels, wie das Fundament unter einem '
+    text:
+        'Hier liegt der tiefste Punkt des Himmels, wie das Fundament unter einem '
         'Haus. Es geht um Herkunft, Eltern, Vorfahren und um den Ort, an dem du '
         'die Tür hinter dir zumachst. Planeten hier erzählen, was du von '
         'zu Hause mitbekommen hast und was du für dein eigenes Zuhause brauchst.',
@@ -91,7 +95,8 @@ const List<HouseInterpretation> astrologyHouses = [
     'Kreativität, Romantik, Kinder, Spielfreude. Wo du dich ausdrückst.',
     'Kreativität',
     oldName: 'Filii, die Kinder',
-    text: 'In diesem Haus wird gespielt. Es steht für alles, was aus dir kommt und '
+    text:
+        'In diesem Haus wird gespielt. Es steht für alles, was aus dir kommt und '
         'Freude macht: Kinder, Verliebtheit, Musik, Feste, ein selbst gebauter '
         'Tisch. Es geht nicht um Leistung, sondern um das Leuchten dabei. '
         'Planeten hier zeigen, wobei du die Zeit vergisst.',
@@ -103,7 +108,8 @@ const List<HouseInterpretation> astrologyHouses = [
     'Gesundheit, Alltag, Dienst, Arbeit, Routinen.',
     'Alltag',
     oldName: 'Valetudo, das Befinden',
-    text: 'Hier steht der ganz normale Tag: Aufstehen, Arbeiten, Essen, Aufräumen, '
+    text:
+        'Hier steht der ganz normale Tag: Aufstehen, Arbeiten, Essen, Aufräumen, '
         'Schlafen. Es zeigt, wie du dich um Aufgaben kümmerst und um deinen '
         'Körper. Planeten hier erzählen von deinem Rhythmus. Über Krankheiten '
         'sagt ein Horoskop nichts aus. Wenn dir etwas fehlt, geh bitte zum Arzt.',
@@ -115,7 +121,8 @@ const List<HouseInterpretation> astrologyHouses = [
     'Partnerschaften, Ehe, offene Feinde. Spiegel des Selbst.',
     'Partnerschaft',
     oldName: 'Coniunx, der Ehepartner',
-    text: 'Gegenüber vom Ich liegt das Du. Dieses Haus steht für Liebe, Ehe, enge '
+    text:
+        'Gegenüber vom Ich liegt das Du. Dieses Haus steht für Liebe, Ehe, enge '
         'Zusammenarbeit und auch für Streit, der offen ausgetragen wird. Oft '
         'ziehen uns Menschen an, die etwas leben, das wir uns selbst nicht '
         'zutrauen. Planeten hier zeigen, was du beim anderen suchst.',
@@ -127,7 +134,8 @@ const List<HouseInterpretation> astrologyHouses = [
     'Transformation, geteilte Ressourcen, Tod/Wiedergeburt, Okkultismus.',
     'Transformation',
     oldName: 'Mors, der Tod',
-    text: 'Früher las man hier vom Tod und vom Erbe. Heute deutet man es als das '
+    text:
+        'Früher las man hier vom Tod und vom Erbe. Heute deutet man es als das '
         'Haus der großen Wandlungen: Abschied, tiefe Nähe, gemeinsames Geld, '
         'Geheimnisse und Krisen, aus denen man anders herauskommt. Niemand '
         'kann aus einem Horoskop ablesen, wann ein Mensch stirbt.',
@@ -139,7 +147,8 @@ const List<HouseInterpretation> astrologyHouses = [
     'Philosophie, Fernreisen, höhere Bildung, Spiritualität.',
     'Sinn',
     oldName: 'Deus, das Haus Gottes',
-    text: 'Das dritte Haus kennt die Nachbarschaft, das neunte will in die Ferne. '
+    text:
+        'Das dritte Haus kennt die Nachbarschaft, das neunte will in die Ferne. '
         'Es geht um Reisen, Studium, Glauben, Recht und um die Frage, wofür '
         'das alles gut ist. Planeten hier zeigen, was deinen Blick weitet und '
         'woran du glaubst, auch wenn du es nicht beweisen kannst.',
@@ -151,7 +160,8 @@ const List<HouseInterpretation> astrologyHouses = [
     'Karriere, Berufung, öffentliches Ansehen. Was du der Welt zeigst.',
     'Berufung',
     oldName: 'Medium Caelum, die Himmelsmitte',
-    text: 'Das ist der höchste Punkt im Horoskop, von allen Seiten zu sehen. Hier '
+    text:
+        'Das ist der höchste Punkt im Horoskop, von allen Seiten zu sehen. Hier '
         'steht, wofür man dich kennt: Beruf, Verantwortung, ein Amt, ein Lebenswerk. '
         'Es muss keine Karriere sein. Auch wer eine Familie trägt oder einen '
         'Verein zusammenhält, lebt dieses Haus. Wer mittags geboren ist, hat '
@@ -164,7 +174,8 @@ const List<HouseInterpretation> astrologyHouses = [
     'Freundschaften, Gruppen, Zukunftsvisionen, Hoffnungen.',
     'Vision',
     oldName: 'Bonus Daemon, der gute Geist',
-    text: 'Hier sitzen die Freunde mit am Tisch. Es geht um Gruppen, gemeinsame '
+    text:
+        'Hier sitzen die Freunde mit am Tisch. Es geht um Gruppen, gemeinsame '
         'Ziele und um Ideen, die größer sind als du allein. In der Antike galt '
         'es als eines der glücklichsten Häuser. Planeten hier zeigen, welche '
         'Rolle du in einer Gemeinschaft übernimmst.',
@@ -176,7 +187,8 @@ const List<HouseInterpretation> astrologyHouses = [
     'Unterbewusstsein, Rückzug, Karma, verborgene Feinde, Spiritualität.',
     'Unterbewusstes',
     oldName: 'Malus Daemon, der böse Geist',
-    text: 'Der alte Name klingt hart, weil dieses Feld nah am Horizont schlecht zu '
+    text:
+        'Der alte Name klingt hart, weil dieses Feld nah am Horizont schlecht zu '
         'sehen ist. Es steht für alles, was im Stillen geschieht: Träume, '
         'Gebet, Alleinsein, Sorgen, über die man nicht spricht, und Hilfe, die '
         'niemand bemerkt. Planeten hier brauchen Ruhe, dann werden sie zu einer '

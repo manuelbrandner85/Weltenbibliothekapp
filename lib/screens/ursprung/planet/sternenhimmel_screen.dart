@@ -1666,8 +1666,7 @@ class _MoonPainter extends CustomPainter {
     const steps = 48;
     for (var i = 0; i <= steps; i++) {
       final a = math.pi * i / steps;
-      dark.lineTo(
-          c.dx - side * (r + 3) * math.sin(a), c.dy - r * math.cos(a));
+      dark.lineTo(c.dx - side * (r + 3) * math.sin(a), c.dy - r * math.cos(a));
     }
     for (var i = steps; i >= 0; i--) {
       final a = math.pi * i / steps;

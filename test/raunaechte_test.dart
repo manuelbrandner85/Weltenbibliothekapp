@@ -19,7 +19,8 @@ import 'package:weltenbibliothek/services/jahreslauf.dart';
 import 'package:weltenbibliothek/services/natal_astrology_service.dart';
 import 'package:weltenbibliothek/services/raunacht_tagebuch.dart';
 
-Future<void> _show(WidgetTester tester, Widget page, {double schrift = 1}) async {
+Future<void> _show(WidgetTester tester, Widget page,
+    {double schrift = 1}) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = const Size(360, 9000);
   addTearDown(tester.view.reset);
@@ -207,8 +208,7 @@ void main() {
       expect(alle, hasLength(12));
       expect(alle.first.$2, DateTime(2026, 12, 24, 18));
       expect(alle.last.$2, DateTime(2027, 1, 4, 18));
-      expect(
-          RaunachtErinnerung.termine(z, 18 * 60, DateTime(2027, 1, 3, 19)),
+      expect(RaunachtErinnerung.termine(z, 18 * 60, DateTime(2027, 1, 3, 19)),
           hasLength(1));
       expect(
           RaunachtErinnerung.termine(z, 18 * 60, DateTime(2027, 1, 5)).first.$2,

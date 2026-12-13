@@ -47,8 +47,7 @@ class KnowledgeEntry {
     this.viewCount = 0,
     this.rating = 0.0,
     int? readingTimeMinutes,
-  }) : readingTimeMinutes =
-            readingTimeMinutes ?? lesezeitMinuten(fullContent);
+  }) : readingTimeMinutes = readingTimeMinutes ?? lesezeitMinuten(fullContent);
 
   Map<String, dynamic> toJson() {
     return {

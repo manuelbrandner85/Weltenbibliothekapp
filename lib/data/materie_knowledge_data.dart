@@ -39,8 +39,7 @@ Die Versuche gab es, ebenso den Schaden, den sie angerichtet haben. Dass die CIA
     id: 'mat_002',
     world: 'materie',
     title: 'Operation Northwoods: Der Plan, den Kennedy nicht ausführte',
-    description:
-        '1962 schlugen die höchsten Militärs der USA vor, Anschläge '
+    description: '1962 schlugen die höchsten Militärs der USA vor, Anschläge '
         'vorzutäuschen, um in Kuba einmarschieren zu können. Das Papier ist '
         'erhalten.',
     fullContent: '''

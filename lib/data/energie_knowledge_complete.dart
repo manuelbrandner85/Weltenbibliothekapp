@@ -113,8 +113,7 @@ Der Arzt Herbert Benson untersuchte die Methode und beschrieb danach eine schlic
     id: 'ene_009',
     world: 'energie',
     title: 'Die Chakren: Alte Lehre und neue Farben',
-    description:
-        'Sieben Räder vom Becken bis zum Scheitel. Die bekannten '
+    description: 'Sieben Räder vom Becken bis zum Scheitel. Die bekannten '
         'Regenbogenfarben stammen allerdings nicht aus Indien. Eine kleine '
         'Geschichte mit Übung.',
     fullContent: '''
@@ -795,8 +794,7 @@ Zeichne eine Linie für dein Leben und teile sie in Abschnitte von etwa sieben J
     id: 'ene_029',
     world: 'energie',
     title: 'Transite: Der Himmel von heute',
-    description:
-        'Was geschieht, wenn ein Planet über einen Punkt deines '
+    description: 'Was geschieht, wenn ein Planet über einen Punkt deines '
         'Geburtshoroskops zieht, und wie man Vorhersagen gelassen liest.',
     fullContent: '''
 Die Planeten wandern weiter, nachdem du geboren bist. Steht einer heute an einer Stelle, die in deinem Geburtshoroskop wichtig ist, nennt man das einen Transit. So entstehen die meisten persönlichen Vorhersagen.
@@ -833,8 +831,7 @@ Schau dir in der App an, was gerade läuft, und übersetze es in eine Frage. Aus
     id: 'ene_030',
     world: 'energie',
     title: 'Die Asteroidengöttinnen: Ceres, Pallas, Juno, Vesta',
-    description:
-        'Lange fehlten im Horoskop die Frauen. 1973 kamen vier kleine '
+    description: 'Lange fehlten im Horoskop die Frauen. 1973 kamen vier kleine '
         'Himmelskörper mit großen Namen hinzu.',
     fullContent: '''
 Am 1. Januar 1801 fand der Priester Giuseppe Piazzi in Palermo einen neuen Wandelstern zwischen Mars und Jupiter. Er nannte ihn Ceres. Bis 1807 folgten Pallas, Juno und Vesta. Ein halbes Jahrhundert lang standen sie in Büchern als Planeten. Dann fand man immer mehr davon, und sie wurden zu Asteroiden. Ceres gilt seit 2006 als Zwergplanet. Die Raumsonde Dawn hat Vesta und Ceres aus der Nähe fotografiert.
@@ -863,8 +860,7 @@ Welche der vier Geschichten berührt dich gerade am meisten? Die trauernde Mutte
     id: 'ene_031',
     world: 'energie',
     title: 'Pranayama: Die Kunst des Atmens',
-    description:
-        'Der Atem ist die einzige Verbindung zum Nervensystem, die du '
+    description: 'Der Atem ist die einzige Verbindung zum Nervensystem, die du '
         'jederzeit bewusst lenken kannst. Vier sanfte Übungen und die Grenzen.',
     fullContent: '''
 Prana heißt auf Sanskrit Atem und zugleich Lebenskraft. Das Wort Pranayama verbindet es mit „ausdehnen“ oder „zügeln“. In den Yoga-Sutras des Patanjali ist es die vierte von acht Stufen. Erst der ruhige Sitz, dann der Atem, danach die Meditation.
@@ -1123,8 +1119,7 @@ Atme zehn Minuten lang einfach ohne Pause ein und aus, in deinem normalen Tempo 
     id: 'ene_039',
     world: 'energie',
     title: 'Leitbahnen und Akupunktur',
-    description:
-        'Zwölf Bahnen, Hunderte Punkte und feine Nadeln. Was die alte '
+    description: 'Zwölf Bahnen, Hunderte Punkte und feine Nadeln. Was die alte '
         'chinesische Medizin darunter versteht und wobei Akupunktur helfen '
         'kann.',
     fullContent: '''
