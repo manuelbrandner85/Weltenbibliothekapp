@@ -2000,9 +2000,10 @@ extension WorldAdminServiceV162 on WorldAdminService {
 
   static Future<Map<String, dynamic>> acceptToolSuggestion(String id) async {
     try {
-      final data = await AdminApiClient.instance
-          .postJson('/api/admin/tools/suggestions/$id/accept',
-              body: {}, timeout: const Duration(seconds: 45));
+      final data = await AdminApiClient.instance.postJson(
+          '/api/admin/tools/suggestions/$id/accept',
+          body: {},
+          timeout: const Duration(seconds: 45));
       return Map<String, dynamic>.from(data);
     } on AdminApiException catch (e) {
       return {'success': false, 'error': e.grund};

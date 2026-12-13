@@ -52,8 +52,10 @@ class AdminApiException implements Exception {
   /// Der Grund in einem Satz: was der Server sagt, sonst eine klare Erklaerung.
   /// Nie eine nackte Nummer.
   String get grund {
-    final m = RegExp(r'"error"\s*:\s*"((?:[^"\\]|\\.)*)').firstMatch(bodySnippet);
-    final text = m?.group(1)?.replaceAll(r'\"', '"').replaceAll(r'\n', ' ').trim();
+    final m =
+        RegExp(r'"error"\s*:\s*"((?:[^"\\]|\\.)*)').firstMatch(bodySnippet);
+    final text =
+        m?.group(1)?.replaceAll(r'\"', '"').replaceAll(r'\n', ' ').trim();
     if (text != null && text.length > 3) return text;
     if (statusCode == 0) {
       return bodySnippet.startsWith('Timeout')
