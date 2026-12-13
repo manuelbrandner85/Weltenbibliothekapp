@@ -10,14 +10,16 @@ const symboleAmerika = <Symbolzeichen>[
     weitere: ['Medicine Wheel'],
     gruppe: 'amerika',
     kultur: SymbolKultur.amerika,
-    herkunft: 'Nordamerikanische Plains, Steinkreise bis zu mehrere tausend Jahre '
+    herkunft:
+        'Nordamerikanische Plains, Steinkreise bis zu mehrere tausend Jahre '
         'alt',
     bedeutung: 'Ein Kreis mit vier Speichen steht für Himmelsrichtungen, '
         'Jahreszeiten und Lebensalter. Jedes Volk hat eigene Farben und '
         'Lehren dazu.',
     heute: 'In Zeremonien und Beratungsarbeit.',
     wo: 'Am Medicine Mountain in Wyoming',
-    bekannt: 'Das farbige Rad als allgemeines „indianisches“ Zeichen verbreitete '
+    bekannt:
+        'Das farbige Rad als allgemeines „indianisches“ Zeichen verbreitete '
         'sich erst im 20. Jahrhundert.',
     aehnlich: ['radkreuz', 'mandala', 'traumfaenger'],
     such: ['himmelsrichtungen', 'plains', 'kreis'],
@@ -25,7 +27,8 @@ const symboleAmerika = <Symbolzeichen>[
     wikidata: 'Q1060893',
     bild: Symbolbild(
       'MedicineWheel.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/MedicineWheel.jpg/500px-MedicineWheel.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/MedicineWheel.jpg/500px-MedicineWheel.jpg',
       urheber: 'U.S. Forest Service Photo',
       lizenz: 'Public domain',
       foto: true,
@@ -53,7 +56,8 @@ const symboleAmerika = <Symbolzeichen>[
     wikidata: 'Q257179',
     bild: Symbolbild(
       'Atrapasuenos.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Atrapasuenos.jpg/500px-Atrapasuenos.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Atrapasuenos.jpg/500px-Atrapasuenos.jpg',
       urheber: 'Jorge Barrios',
       lizenz: 'Public domain',
       foto: true,
@@ -66,7 +70,8 @@ const symboleAmerika = <Symbolzeichen>[
     kultur: SymbolKultur.amerika,
     herkunft: 'Nordwestküste Nordamerikas',
     zeichen: '🗿',
-    bedeutung: 'Geschnitzte Figuren erzählen die Geschichte einer Familie, etwa '
+    bedeutung:
+        'Geschnitzte Figuren erzählen die Geschichte einer Familie, etwa '
         'Rabe, Bär oder Orca. Es sind Wappen und Denkmäler, keine Götter.',
     heute: 'In Kanada und Alaska.',
     wo: 'In Vancouver und auf Haida Gwaii',
@@ -79,7 +84,8 @@ const symboleAmerika = <Symbolzeichen>[
     wikidata: 'Q83809',
     bild: Symbolbild(
       'Totempfähle im Stanley Park P5270309.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Totempf%C3%A4hle_im_Stanley_Park_P5270309.JPG/500px-Totempf%C3%A4hle_im_Stanley_Park_P5270309.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Totempf%C3%A4hle_im_Stanley_Park_P5270309.JPG/500px-Totempf%C3%A4hle_im_Stanley_Park_P5270309.JPG',
       urheber: 'Hans-Peter Eckhardt 16:14, 21. Jun. 2007 (CEST)',
       lizenz: 'CC BY-SA 2.0 de',
       foto: true,
@@ -95,7 +101,8 @@ const symboleAmerika = <Symbolzeichen>[
     herkunft: 'Viele Völker Nordamerikas',
     zeichen: '🦅',
     asset: 'assets/images/icons3d/cab_eagle.webp',
-    bedeutung: 'Der riesige Vogel macht mit den Flügeln Donner und mit den Augen '
+    bedeutung:
+        'Der riesige Vogel macht mit den Flügeln Donner und mit den Augen '
         'Blitze. Er kämpft gegen Wesen der Tiefe.',
     heute: 'In Kunst, Vereins- und Automarken.',
     wo: 'Auf Totempfählen und Felsbildern',
@@ -105,7 +112,8 @@ const symboleAmerika = <Symbolzeichen>[
     wikidata: 'Q264471',
     bild: Symbolbild(
       'Thunderbird on Totem Pole.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Thunderbird_on_Totem_Pole.jpg/500px-Thunderbird_on_Totem_Pole.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Thunderbird_on_Totem_Pole.jpg/500px-Thunderbird_on_Totem_Pole.jpg',
       urheber: 'Dr Haggis',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -121,7 +129,8 @@ const symboleAmerika = <Symbolzeichen>[
     herkunft: 'Mexiko, seit Teotihuacan, 3. Jahrhundert',
     zeichen: '🐍',
     asset: 'assets/images/icons3d/cab_snake.webp',
-    bedeutung: 'Vogel und Schlange verbinden Himmel und Erde. Der Gott brachte den '
+    bedeutung:
+        'Vogel und Schlange verbinden Himmel und Erde. Der Gott brachte den '
         'Menschen Wind, Mais und Wissen.',
     heute: 'In Kunst und Tourismus Mexikos.',
     wo: 'In Teotihuacan und Chichén Itzá',
@@ -135,7 +144,8 @@ const symboleAmerika = <Symbolzeichen>[
     wikidata: 'Q179818',
     bild: Symbolbild(
       'Teotihuacan Feathered Serpent (Jami Dwyer).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Teotihuacan_Feathered_Serpent_%28Jami_Dwyer%29.jpg/500px-Teotihuacan_Feathered_Serpent_%28Jami_Dwyer%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Teotihuacan_Feathered_Serpent_%28Jami_Dwyer%29.jpg/500px-Teotihuacan_Feathered_Serpent_%28Jami_Dwyer%29.jpg',
       urheber: 'Jami Dwyer',
       lizenz: 'CC BY-SA 2.0',
       zeigt: 'Gefiederte Schlange in Teotihuacán',
@@ -155,7 +165,8 @@ const symboleAmerika = <Symbolzeichen>[
     heute: 'Auf Münzen und Andenken Mexikos.',
     wo: 'Im Anthropologischen Museum in Mexiko-Stadt',
     erzaehlt: '2012 sollte nach diesem Stein die Welt untergehen.',
-    bekannt: 'Der Stein ist aztekisch. Das Datum 2012 kam aus der Langen Zählung '
+    bekannt:
+        'Der Stein ist aztekisch. Das Datum 2012 kam aus der Langen Zählung '
         'der Maya, dort endete nur ein Abschnitt und der nächste begann.',
     aehnlich: ['quetzalcoatl', 'maya_zahlen'],
     such: ['kalender', 'azteken', '2012'],
@@ -163,7 +174,8 @@ const symboleAmerika = <Symbolzeichen>[
     wikidata: 'Q786806',
     bild: Symbolbild(
       '1479 Stein der fünften Sonne, sog. Aztekenkalender, Ollin Tonatiuh anagoria.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/1479_Stein_der_f%C3%BCnften_Sonne%2C_sog._Aztekenkalender%2C_Ollin_Tonatiuh_anagoria.JPG/500px-1479_Stein_der_f%C3%BCnften_Sonne%2C_sog._Aztekenkalender%2C_Ollin_Tonatiuh_anagoria.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/1479_Stein_der_f%C3%BCnften_Sonne%2C_sog._Aztekenkalender%2C_Ollin_Tonatiuh_anagoria.JPG/500px-1479_Stein_der_f%C3%BCnften_Sonne%2C_sog._Aztekenkalender%2C_Ollin_Tonatiuh_anagoria.JPG',
       urheber: 'Anagoria',
       lizenz: 'CC BY 3.0',
       zeigt: 'Sonnenstein der Azteken, 1479',
@@ -178,7 +190,8 @@ const symboleAmerika = <Symbolzeichen>[
     gruppe: 'amerika',
     kultur: SymbolKultur.amerika,
     herkunft: 'Mittelamerika, seit etwa 4. Jahrhundert',
-    bedeutung: 'Punkte zählen eins, Striche fünf, eine Muschel bedeutet null. Die '
+    bedeutung:
+        'Punkte zählen eins, Striche fünf, eine Muschel bedeutet null. Die '
         'Maya rechneten mit der Null unabhängig von Indien.',
     heute: 'In Museen und Unterricht.',
     wo: 'Auf Stelen und in Handschriften',
@@ -188,7 +201,8 @@ const symboleAmerika = <Symbolzeichen>[
     wikidata: 'Q335109',
     bild: Symbolbild(
       'Maya Hieroglyphs Plate 32.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Maya_Hieroglyphs_Plate_32.jpg/500px-Maya_Hieroglyphs_Plate_32.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Maya_Hieroglyphs_Plate_32.jpg/500px-Maya_Hieroglyphs_Plate_32.jpg',
       urheber: 'Sylvanus Morley',
       lizenz: 'Public domain',
       zeigt: 'Seite aus dem Dresdner Codex. Punkte und Balken sind die Zahlen',
@@ -197,7 +211,8 @@ const symboleAmerika = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Mayan00 19.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Mayan00_19.svg/500px-Mayan00_19.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Mayan00_19.svg/500px-Mayan00_19.svg.png',
       urheber: 'sarang',
       lizenz: 'Public domain',
       gross: true,
@@ -212,7 +227,8 @@ const symboleAmerika = <Symbolzeichen>[
     herkunft: 'Mexica, Gründung von Tenochtitlan 1325',
     zeichen: '🦅',
     asset: 'assets/images/icons3d/cab_eagle.webp',
-    bedeutung: 'Ein Gott versprach den Mexica eine Heimat, wo ein Adler auf einem '
+    bedeutung:
+        'Ein Gott versprach den Mexica eine Heimat, wo ein Adler auf einem '
         'Kaktus sitzt. Dort gründeten sie die Stadt, auf der heute '
         'Mexiko-Stadt liegt.',
     heute: 'Auf der Flagge Mexikos.',
@@ -224,7 +240,8 @@ const symboleAmerika = <Symbolzeichen>[
     wikidata: 'Q170867',
     bild: Symbolbild(
       'Codex Mendoza folio 2r.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Codex_Mendoza_folio_2r.jpg/500px-Codex_Mendoza_folio_2r.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Codex_Mendoza_folio_2r.jpg/500px-Codex_Mendoza_folio_2r.jpg',
       urheber: 'Unbekannt',
       lizenz: 'Public domain',
       zeigt: 'Gründung von Tenochtitlan im Codex Mendoza, 16. Jahrhundert',
@@ -232,8 +249,10 @@ const symboleAmerika = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Coat of arms of Mexico.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Coat_of_arms_of_Mexico.svg/500px-Coat_of_arms_of_Mexico.svg.png',
-      urheber: 'Omar Alejandro Covarrubias Neri based on the arms by Francisco Eppens Helguera (',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Coat_of_arms_of_Mexico.svg/500px-Coat_of_arms_of_Mexico.svg.png',
+      urheber:
+          'Omar Alejandro Covarrubias Neri based on the arms by Francisco Eppens Helguera (',
       lizenz: 'Public domain',
       gross: true,
     ),
@@ -245,11 +264,13 @@ const symboleAmerika = <Symbolzeichen>[
     gruppe: 'amerika',
     kultur: SymbolKultur.amerika,
     herkunft: 'Peru, etwa 200 v. Chr. bis 600 n. Chr.',
-    bedeutung: 'Riesige Tiere und Linien wurden in den Wüstenboden gescharrt. Sie '
+    bedeutung:
+        'Riesige Tiere und Linien wurden in den Wüstenboden gescharrt. Sie '
         'hängen vermutlich mit Wasser, Prozessionen und Göttern zusammen.',
     heute: 'Welterbe und Wahrzeichen Perus.',
     wo: 'In der Wüste zwischen Nazca und Palpa',
-    erzaehlt: 'Erich von Däniken deutete sie als Landebahnen für Außerirdische.',
+    erzaehlt:
+        'Erich von Däniken deutete sie als Landebahnen für Außerirdische.',
     bekannt: 'Der weiche Boden eignet sich nicht zum Landen. Mit Pflöcken und '
         'Schnüren lassen sich die Figuren gut übertragen.',
     aehnlich: ['chakana', 'sphinx'],
@@ -258,7 +279,8 @@ const symboleAmerika = <Symbolzeichen>[
     wikidata: 'Q2620036',
     bild: Symbolbild(
       'Líneas de Nazca, Nazca, Perú, 2015-07-29, DD 52.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_52.JPG/500px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_52.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_52.JPG/500px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_52.JPG',
       urheber: 'Diego Delso',
       lizenz: 'CC BY-SA 4.0',
       zeigt: 'Kolibri der Nazca-Linien, Peru',
@@ -273,7 +295,8 @@ const symboleAmerika = <Symbolzeichen>[
     gruppe: 'amerika',
     kultur: SymbolKultur.amerika,
     herkunft: 'Andenraum, Formen seit Tiwanaku',
-    bedeutung: 'Das Stufenkreuz wird als Verbindung von Unterwelt, Erde und Himmel '
+    bedeutung:
+        'Das Stufenkreuz wird als Verbindung von Unterwelt, Erde und Himmel '
         'gelesen. Der Name wird mit „Brücke“ übersetzt.',
     heute: 'Zeichen der Andenvölker.',
     wo: 'An Steinen in Bolivien und Peru',
@@ -285,7 +308,8 @@ const symboleAmerika = <Symbolzeichen>[
     wikidata: 'Q490394',
     bild: Symbolbild(
       'CruzzersChakana.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/CruzzersChakana.jpg/500px-CruzzersChakana.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/CruzzersChakana.jpg/500px-CruzzersChakana.jpg',
       urheber: 'Cruzzer2',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Anhänger aus Stein in Form der Chakana',
@@ -293,7 +317,8 @@ const symboleAmerika = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Tawa chakana.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Tawa_chakana.svg/500px-Tawa_chakana.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Tawa_chakana.svg/500px-Tawa_chakana.svg.png',
       urheber: 'Huhsunqu',
       lizenz: 'CC BY-SA 2.5',
       gross: true,
@@ -306,7 +331,8 @@ const symboleAmerika = <Symbolzeichen>[
     gruppe: 'amerika',
     kultur: SymbolKultur.amerika,
     herkunft: 'Tohono O’odham, Arizona',
-    bedeutung: 'Eine Figur steht am Eingang eines Labyrinths. Der Weg zeigt das '
+    bedeutung:
+        'Eine Figur steht am Eingang eines Labyrinths. Der Weg zeigt das '
         'Leben mit seinen Wendungen bis zur Mitte.',
     heute: 'Siegel der Tohono O’odham Nation.',
     wo: 'Auf Körben und Silberschmuck',
@@ -324,7 +350,8 @@ const symboleAmerika = <Symbolzeichen>[
     gruppe: 'amerika',
     kultur: SymbolKultur.amerika,
     herkunft: 'Südwesten der USA, Felsbilder seit etwa 1000 Jahren',
-    bedeutung: 'Ein buckliger Flötenspieler bringt Regen, Fruchtbarkeit und Musik.',
+    bedeutung:
+        'Ein buckliger Flötenspieler bringt Regen, Fruchtbarkeit und Musik.',
     heute: 'Auf Andenken und Schmuck.',
     wo: 'Auf Felsbildern und Keramik',
     bekannt: 'Der Name kommt von einer Figur der Hopi. Ob die alten Bilder '
@@ -335,7 +362,8 @@ const symboleAmerika = <Symbolzeichen>[
     wikidata: 'Q1364569',
     bild: Symbolbild(
       'Kokopelli 1.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Kokopelli_1.jpg/500px-Kokopelli_1.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Kokopelli_1.jpg/500px-Kokopelli_1.jpg',
       urheber: 'Carptrash ( talk ) aka Einar Einarsson Kvaran',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -348,7 +376,8 @@ const symboleAmerika = <Symbolzeichen>[
     gruppe: 'amerika',
     kultur: SymbolKultur.amerika,
     herkunft: 'Haiti, westafrikanische und indigene Wurzeln',
-    bedeutung: 'Mit Maismehl zeichnet man auf den Boden das Zeichen eines Geistes '
+    bedeutung:
+        'Mit Maismehl zeichnet man auf den Boden das Zeichen eines Geistes '
         'und lädt ihn ein. Das Herz gehört Erzulie, das Kreuz Papa Legba '
         'oder Baron Samedi.',
     heute: 'Im haitianischen Vodou.',
@@ -362,7 +391,8 @@ const symboleAmerika = <Symbolzeichen>[
     wikidata: 'Q947041',
     bild: Symbolbild(
       'Collectie Nationaal Museum van Wereldculturen AM-670-9 Dambala Haiti.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Collectie_Nationaal_Museum_van_Wereldculturen_AM-670-9_Dambala_Haiti.jpg/500px-Collectie_Nationaal_Museum_van_Wereldculturen_AM-670-9_Dambala_Haiti.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Collectie_Nationaal_Museum_van_Wereldculturen_AM-670-9_Dambala_Haiti.jpg/500px-Collectie_Nationaal_Museum_van_Wereldculturen_AM-670-9_Dambala_Haiti.jpg',
       urheber: 'Unbekannt',
       lizenz: 'Public domain',
       zeigt: 'Bestickte Fahne für den Geist Damballa aus Haiti, Wereldmuseum',
@@ -371,7 +401,8 @@ const symboleAmerika = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Vevé Ezili Dantor.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Vev%C3%A9_Ezili_Dantor.jpg/500px-Vev%C3%A9_Ezili_Dantor.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Vev%C3%A9_Ezili_Dantor.jpg/500px-Vev%C3%A9_Ezili_Dantor.jpg',
       urheber: 'Oficinalis',
       lizenz: 'CC BY-SA 4.0',
     ),
@@ -385,11 +416,13 @@ const symboleAmerika = <Symbolzeichen>[
     herkunft: 'Mexiko, Tag der Toten',
     zeichen: '💀',
     asset: 'assets/images/icons3d/cab_skull.webp',
-    bedeutung: 'Bunte Schädel aus Zucker begrüßen die Verstorbenen, die in dieser '
+    bedeutung:
+        'Bunte Schädel aus Zucker begrüßen die Verstorbenen, die in dieser '
         'Nacht zu Besuch kommen. Der Tod gehört hier zum Leben.',
     heute: 'Am 1. und 2. November.',
     wo: 'Auf Hausaltären und Märkten',
-    bekannt: 'Die elegante Dame „La Catrina“ zeichnete José Guadalupe Posada um '
+    bekannt:
+        'Die elegante Dame „La Catrina“ zeichnete José Guadalupe Posada um '
         '1910 als Spott auf die Reichen.',
     aehnlich: ['totenkopf', 'totenkopf_loge'],
     such: ['mexiko', 'schädel', 'ahnen'],
@@ -397,7 +430,8 @@ const symboleAmerika = <Symbolzeichen>[
     wikidata: 'Q309256',
     bild: Symbolbild(
       'Alfeñiques 3.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Alfe%C3%B1iques_3.jpg/500px-Alfe%C3%B1iques_3.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Alfe%C3%B1iques_3.jpg/500px-Alfe%C3%B1iques_3.jpg',
       urheber: 'Tomás Castelazo',
       lizenz: 'CC BY-SA 2.5',
       foto: true,
@@ -423,7 +457,8 @@ const symboleAmerika = <Symbolzeichen>[
     wikidata: 'Q189388',
     bild: Symbolbild(
       'Didgeridoo player.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Didgeridoo_player.jpg/500px-Didgeridoo_player.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Didgeridoo_player.jpg/500px-Didgeridoo_player.jpg',
       urheber: '-jkb-',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -438,7 +473,8 @@ const symboleAmerika = <Symbolzeichen>[
     herkunft: 'Australien, Aborigines',
     zeichen: '🌈',
     asset: 'assets/images/icons3d/cab_rainbow_cloud.webp',
-    bedeutung: 'Das Schöpferwesen formte Flüsse und Täler, als es über das Land '
+    bedeutung:
+        'Das Schöpferwesen formte Flüsse und Täler, als es über das Land '
         'zog. Es lebt in Wasserlöchern und steht für Regen und '
         'Fruchtbarkeit.',
     heute: 'In Kunst und Erzählungen.',
@@ -449,7 +485,8 @@ const symboleAmerika = <Symbolzeichen>[
     wikidata: 'Q1476490',
     bild: Symbolbild(
       'RainbowSerpent.jpg',
-      klein: 'https://upload.wikimedia.org/wikipedia/commons/a/a7/RainbowSerpent.jpg',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/a/a7/RainbowSerpent.jpg',
       urheber: 'The original uploader was Digitaltribes at English Wikipedia .',
       lizenz: 'CC BY 2.5',
       foto: true,
@@ -464,7 +501,8 @@ const symboleAmerika = <Symbolzeichen>[
     herkunft: 'Neuseeland, Māori',
     zeichen: '🌿',
     asset: 'assets/images/icons3d/spiral.webp',
-    bedeutung: 'Der junge Farn rollt sich auf. Das Zeichen steht für neues Leben, '
+    bedeutung:
+        'Der junge Farn rollt sich auf. Das Zeichen steht für neues Leben, '
         'Wachstum und Frieden.',
     heute: 'In Schnitzerei, Schmuck und im Logo von Air New Zealand.',
     wo: 'An Versammlungshäusern und als Anhänger',
@@ -474,7 +512,8 @@ const symboleAmerika = <Symbolzeichen>[
     wikidata: 'Q3108354',
     bild: Symbolbild(
       'Koru Unfurling.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Koru_Unfurling.JPG/500px-Koru_Unfurling.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Koru_Unfurling.JPG/500px-Koru_Unfurling.JPG',
       urheber: 'Jon Radoff',
       lizenz: 'CC BY 2.5',
       foto: true,

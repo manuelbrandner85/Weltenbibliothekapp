@@ -14,7 +14,8 @@ const symbolePlaneten = <Symbolzeichen>[
         'üblich',
     zeichen: '☉',
     asset: 'assets/images/icons3d/sun.webp',
-    bedeutung: 'Der Kreis mit Punkt steht in der Astrologie für Kern, Wille und '
+    bedeutung:
+        'Der Kreis mit Punkt steht in der Astrologie für Kern, Wille und '
         'Lebenskraft. Schon die ägyptische Hieroglyphe für den Sonnengott '
         'Re sah so aus.',
     heute: 'In Astronomie und Astrologie.',
@@ -25,7 +26,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q525',
     bild: Symbolbild(
       'Sun920607.jpg',
-      klein: 'https://upload.wikimedia.org/wikipedia/commons/a/aa/Sun920607.jpg',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/a/aa/Sun920607.jpg',
       urheber: 'NASA',
       lizenz: 'Public domain',
       foto: true,
@@ -40,13 +42,15 @@ const symbolePlaneten = <Symbolzeichen>[
     herkunft: 'Antike Himmelskunde',
     zeichen: '☽',
     asset: 'assets/images/icons3d/moon_sickle.webp',
-    bedeutung: 'Die Sichel steht für Wechsel, Gefühl und Rhythmus. Viele Kulturen '
+    bedeutung:
+        'Die Sichel steht für Wechsel, Gefühl und Rhythmus. Viele Kulturen '
         'zählten ihre Monate nach dem Mond.',
     heute: 'In Kalendern, Astrologie und Astronomie.',
     wo: 'In Horoskopen und Kalendern',
     erzaehlt: 'Bei Vollmond sollen mehr Kinder geboren werden und Menschen '
         'schlechter schlafen.',
-    bekannt: 'Auswertungen von Geburtszahlen finden keinen Zusammenhang mit den '
+    bekannt:
+        'Auswertungen von Geburtszahlen finden keinen Zusammenhang mit den '
         'Mondphasen. Beim Schlaf gibt es einzelne Studien mit kleinen '
         'Unterschieden und andere ohne.',
     aehnlich: ['silber_mond', 'halbmond_stern', 'triple_moon'],
@@ -55,7 +59,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q405',
     bild: Symbolbild(
       'Full Moon Luc Viatour.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Full_Moon_Luc_Viatour.jpg/500px-Full_Moon_Luc_Viatour.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Full_Moon_Luc_Viatour.jpg/500px-Full_Moon_Luc_Viatour.jpg',
       urheber: 'Luc Viatour',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -68,7 +73,8 @@ const symbolePlaneten = <Symbolzeichen>[
     weitere: ['Merkurzeichen'],
     gruppe: 'planeten',
     kultur: SymbolKultur.antike,
-    herkunft: 'Griechische Planetenzeichen der Spätantike, Kreuz später ergänzt',
+    herkunft:
+        'Griechische Planetenzeichen der Spätantike, Kreuz später ergänzt',
     zeichen: '☿',
     asset: 'assets/images/icons3d/planet_mercury.webp',
     bedeutung: 'Das Zeichen geht auf den Stab des Götterboten zurück. In der '
@@ -85,8 +91,10 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q308',
     bild: Symbolbild(
       'Mercury in color - Prockter07-edit1.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Mercury_in_color_-_Prockter07-edit1.jpg/500px-Mercury_in_color_-_Prockter07-edit1.jpg',
-      urheber: 'National Aeronautics and Space Administration / Johns Hopkins University Applied',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Mercury_in_color_-_Prockter07-edit1.jpg/500px-Mercury_in_color_-_Prockter07-edit1.jpg',
+      urheber:
+          'National Aeronautics and Space Administration / Johns Hopkins University Applied',
       lizenz: 'Public domain',
       foto: true,
       gross: true,
@@ -101,7 +109,8 @@ const symbolePlaneten = <Symbolzeichen>[
     herkunft: 'Griechische Planetenzeichen der Spätantike',
     zeichen: '♀',
     asset: 'assets/images/icons3d/planet_venus.webp',
-    bedeutung: 'In der Astrologie steht die Venus für Liebe, Schönheit und Werte. '
+    bedeutung:
+        'In der Astrologie steht die Venus für Liebe, Schönheit und Werte. '
         'Seit Carl von Linné bezeichnet das Zeichen in der Biologie das '
         'Weibliche.',
     heute: 'Zeichen für Frauen und die Frauenbewegung.',
@@ -115,7 +124,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q313',
     bild: Symbolbild(
       'PIA23791-Venus-RealAndEnhancedContrastViews-20200608 (cropped).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/PIA23791-Venus-RealAndEnhancedContrastViews-20200608_%28cropped%29.jpg/500px-PIA23791-Venus-RealAndEnhancedContrastViews-20200608_%28cropped%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/PIA23791-Venus-RealAndEnhancedContrastViews-20200608_%28cropped%29.jpg/500px-PIA23791-Venus-RealAndEnhancedContrastViews-20200608_%28cropped%29.jpg',
       urheber: 'NASA/JPL-Caltech',
       lizenz: 'Public domain',
       foto: true,
@@ -142,8 +152,10 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q2',
     bild: Symbolbild(
       'The Blue Marble (remastered).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/The_Blue_Marble_%28remastered%29.jpg/500px-The_Blue_Marble_%28remastered%29.jpg',
-      urheber: 'NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/The_Blue_Marble_%28remastered%29.jpg/500px-The_Blue_Marble_%28remastered%29.jpg',
+      urheber:
+          'NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans',
       lizenz: 'Public domain',
       foto: true,
       gross: true,
@@ -158,7 +170,8 @@ const symbolePlaneten = <Symbolzeichen>[
     herkunft: 'Griechische Planetenzeichen der Spätantike',
     zeichen: '♂',
     asset: 'assets/images/icons3d/planet_mars.webp',
-    bedeutung: 'In der Astrologie steht Mars für Tatkraft und Streit. Seit Carl '
+    bedeutung:
+        'In der Astrologie steht Mars für Tatkraft und Streit. Seit Carl '
         'von Linné bezeichnet das Zeichen in der Biologie das Männliche.',
     heute: 'Zeichen für Männer.',
     wo: 'In Horoskopen, an Türen und in der Biologie',
@@ -172,7 +185,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q111',
     bild: Symbolbild(
       'Mars - August 30 2021 - Flickr - Kevin M. Gill.png',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png/500px-Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png/500px-Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png',
       urheber: 'Kevin Gill from Los Angeles, CA, United States',
       lizenz: 'CC BY 2.0',
       foto: true,
@@ -188,7 +202,8 @@ const symbolePlaneten = <Symbolzeichen>[
     herkunft: 'Griechische Planetenzeichen der Spätantike',
     zeichen: '♃',
     asset: 'assets/images/icons3d/planet_jupiter.webp',
-    bedeutung: 'In der Astrologie steht Jupiter für Wachstum, Glück und Weite. Das '
+    bedeutung:
+        'In der Astrologie steht Jupiter für Wachstum, Glück und Weite. Das '
         'Zeichen gilt als Z mit Strich, der Anfangsbuchstabe von Zeus.',
     heute: 'In Astronomie und Astrologie.',
     wo: 'In Horoskopen und Sternkarten',
@@ -201,7 +216,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q319',
     bild: Symbolbild(
       'Jupiter OPAL 2024 (cropped).png',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Jupiter_OPAL_2024_%28cropped%29.png/500px-Jupiter_OPAL_2024_%28cropped%29.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Jupiter_OPAL_2024_%28cropped%29.png/500px-Jupiter_OPAL_2024_%28cropped%29.png',
       urheber: 'NASA/STSCI (S.T.A.R.S)',
       lizenz: 'Public domain',
       foto: true,
@@ -221,7 +237,8 @@ const symbolePlaneten = <Symbolzeichen>[
         'Später las man das Zeichen als Sichel des Gottes.',
     heute: 'In Astronomie und Astrologie.',
     wo: 'In Horoskopen und Sternkarten',
-    erzaehlt: 'Im Internet wird ein geheimer „Saturnkult“ mit schwarzen Würfeln '
+    erzaehlt:
+        'Im Internet wird ein geheimer „Saturnkult“ mit schwarzen Würfeln '
         'behauptet.',
     bekannt: 'Das Sechseck am Nordpol des Saturn ist eine echte Wolkenform, '
         'entdeckt auf Bildern der Voyager-Sonden. Einen Beleg für einen '
@@ -232,7 +249,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q193',
     bild: Symbolbild(
       'Saturn from Cassini Orbiter (2004-10-06).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Saturn_from_Cassini_Orbiter_%282004-10-06%29.jpg/500px-Saturn_from_Cassini_Orbiter_%282004-10-06%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Saturn_from_Cassini_Orbiter_%282004-10-06%29.jpg/500px-Saturn_from_Cassini_Orbiter_%282004-10-06%29.jpg',
       urheber: 'NASA/JPL/Space Science Institute',
       lizenz: 'Public domain',
       zeigt: 'Aufnahme der Raumsonde Cassini, 2004',
@@ -249,7 +267,8 @@ const symbolePlaneten = <Symbolzeichen>[
     herkunft: 'Zeichen nach der Entdeckung 1781',
     zeichen: '♅',
     asset: 'assets/images/icons3d/planet_uranus.webp',
-    bedeutung: 'Wilhelm Herschel entdeckte den Planeten 1781. Ein Zeichen enthält '
+    bedeutung:
+        'Wilhelm Herschel entdeckte den Planeten 1781. Ein Zeichen enthält '
         'das H seines Namens, ein zweites verbindet Sonne und Marszeichen. '
         'In der Astrologie steht Uranus für Umbruch.',
     heute: 'In Astronomie und Astrologie.',
@@ -260,7 +279,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q324',
     bild: Symbolbild(
       'Uranus Voyager2 color calibrated.png',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Uranus_Voyager2_color_calibrated.png/500px-Uranus_Voyager2_color_calibrated.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Uranus_Voyager2_color_calibrated.png/500px-Uranus_Voyager2_color_calibrated.png',
       urheber: 'Ardenau4',
       lizenz: 'CC0',
       foto: true,
@@ -275,7 +295,8 @@ const symbolePlaneten = <Symbolzeichen>[
     herkunft: 'Zeichen nach der Entdeckung 1846',
     zeichen: '♆',
     asset: 'assets/images/icons3d/planet_neptune.webp',
-    bedeutung: 'Das Zeichen ist der Dreizack des Meeresgottes. In der Astrologie '
+    bedeutung:
+        'Das Zeichen ist der Dreizack des Meeresgottes. In der Astrologie '
         'steht Neptun für Traum, Sehnsucht und Täuschung.',
     heute: 'In Astronomie und Astrologie.',
     wo: 'In Horoskopen und Sternkarten',
@@ -285,7 +306,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q332',
     bild: Symbolbild(
       'Neptune Voyager2 color calibrated.png',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Neptune_Voyager2_color_calibrated.png/500px-Neptune_Voyager2_color_calibrated.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Neptune_Voyager2_color_calibrated.png/500px-Neptune_Voyager2_color_calibrated.png',
       urheber: 'NASA / Voyager 2 / PDS / OPUS / Ardenau4',
       lizenz: 'CC0',
       foto: true,
@@ -300,7 +322,8 @@ const symbolePlaneten = <Symbolzeichen>[
     kultur: SymbolKultur.europa,
     herkunft: 'Zeichen nach der Entdeckung 1930',
     zeichen: '♇',
-    bedeutung: 'P und L bilden das Zeichen: die ersten Buchstaben von Pluto und '
+    bedeutung:
+        'P und L bilden das Zeichen: die ersten Buchstaben von Pluto und '
         'zugleich die Initialen von Percival Lowell, der nach dem '
         'Himmelskörper suchen ließ.',
     heute: 'In der Astrologie steht Pluto für Wandlung.',
@@ -313,8 +336,10 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q339',
     bild: Symbolbild(
       'Pluto in True Color - High-Res.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Pluto_in_True_Color_-_High-Res.jpg/500px-Pluto_in_True_Color_-_High-Res.jpg',
-      urheber: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Inst',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Pluto_in_True_Color_-_High-Res.jpg/500px-Pluto_in_True_Color_-_High-Res.jpg',
+      urheber:
+          'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Inst',
       lizenz: 'Public domain',
       foto: true,
       gross: true,
@@ -333,7 +358,8 @@ const symbolePlaneten = <Symbolzeichen>[
         'Frühlingsanfang und gilt als Bild für Anfang und Mut.',
     heute: 'In Horoskopen, Geburtszeit etwa 21. März bis 20. April.',
     wo: 'In Zeitschriften und auf Schmuck',
-    bekannt: 'Durch das Wandern der Erdachse steht die Sonne am Frühlingsanfang '
+    bekannt:
+        'Durch das Wandern der Erdachse steht die Sonne am Frühlingsanfang '
         'heute im Sternbild Fische, nicht mehr im Widder. Westliche '
         'Horoskope rechnen mit den alten Abschnitten.',
     aehnlich: ['stier', 'waage', 'feuer_element'],
@@ -342,7 +368,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q32067',
     bild: Symbolbild(
       'Sebald Beham, Mars, NGA 4281.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Sebald_Beham%2C_Mars%2C_NGA_4281.jpg/500px-Sebald_Beham%2C_Mars%2C_NGA_4281.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Sebald_Beham%2C_Mars%2C_NGA_4281.jpg/500px-Sebald_Beham%2C_Mars%2C_NGA_4281.jpg',
       urheber: 'Sebald Beham',
       lizenz: 'CC0',
       foto: true,
@@ -368,7 +395,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q164016',
     bild: Symbolbild(
       'Sebald Beham, Venus, NGA 4283.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Sebald_Beham%2C_Venus%2C_NGA_4283.jpg/500px-Sebald_Beham%2C_Venus%2C_NGA_4283.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Sebald_Beham%2C_Venus%2C_NGA_4283.jpg/500px-Sebald_Beham%2C_Venus%2C_NGA_4283.jpg',
       urheber: 'Sebald Beham',
       lizenz: 'CC0',
       foto: true,
@@ -421,7 +449,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q161701',
     bild: Symbolbild(
       'Diana (Luna) met sterrenbeeld Kreeft Lvna (titel op object) Zeven planeten en sterrenbeelden (serietitel), RP-P-OB-10.833.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Diana_%28Luna%29_met_sterrenbeeld_Kreeft_Lvna_%28titel_op_object%29_Zeven_planeten_en_sterrenbeelden_%28serietitel%29%2C_RP-P-OB-10.833.jpg/500px-Diana_%28Luna%29_met_sterrenbeeld_Kreeft_Lvna_%28titel_op_object%29_Zeven_planeten_en_sterrenbeelden_%28serietitel%29%2C_RP-P-OB-10.833.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Diana_%28Luna%29_met_sterrenbeeld_Kreeft_Lvna_%28titel_op_object%29_Zeven_planeten_en_sterrenbeelden_%28serietitel%29%2C_RP-P-OB-10.833.jpg/500px-Diana_%28Luna%29_met_sterrenbeeld_Kreeft_Lvna_%28titel_op_object%29_Zeven_planeten_en_sterrenbeelden_%28serietitel%29%2C_RP-P-OB-10.833.jpg',
       urheber: 'Rijksmuseum',
       lizenz: 'CC0',
       foto: true,
@@ -447,7 +476,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q159816',
     bild: Symbolbild(
       'Apollo (Sol) met sterrenbeeld Leeuw Sol (titel op object) Zeven planeten en sterrenbeelden (serietitel), RP-P-H-H-1037.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Apollo_%28Sol%29_met_sterrenbeeld_Leeuw_Sol_%28titel_op_object%29_Zeven_planeten_en_sterrenbeelden_%28serietitel%29%2C_RP-P-H-H-1037.jpg/500px-Apollo_%28Sol%29_met_sterrenbeeld_Leeuw_Sol_%28titel_op_object%29_Zeven_planeten_en_sterrenbeelden_%28serietitel%29%2C_RP-P-H-H-1037.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Apollo_%28Sol%29_met_sterrenbeeld_Leeuw_Sol_%28titel_op_object%29_Zeven_planeten_en_sterrenbeelden_%28serietitel%29%2C_RP-P-H-H-1037.jpg/500px-Apollo_%28Sol%29_met_sterrenbeeld_Leeuw_Sol_%28titel_op_object%29_Zeven_planeten_en_sterrenbeelden_%28serietitel%29%2C_RP-P-H-H-1037.jpg',
       urheber: 'Rijksmuseum',
       lizenz: 'CC0',
       foto: true,
@@ -463,7 +493,8 @@ const symbolePlaneten = <Symbolzeichen>[
     herkunft: 'Babylonischer und griechischer Tierkreis',
     zeichen: '♍',
     asset: 'assets/images/icons3d/zodiac_virgo.webp',
-    bedeutung: 'Das Sternbild zeigt eine Frau mit Kornähre. Das Zeichen steht für '
+    bedeutung:
+        'Das Sternbild zeigt eine Frau mit Kornähre. Das Zeichen steht für '
         'Ernte, Sorgfalt und Ordnung.',
     heute: 'In Horoskopen, etwa 24. August bis 23. September.',
     wo: 'In Zeitschriften und auf Schmuck',
@@ -499,7 +530,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q134394',
     bild: Symbolbild(
       'Fotothek df tg 0004434 Astrologie ^ Sternzeichen ^ Kalender.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Fotothek_df_tg_0004434_Astrologie_%5E_Sternzeichen_%5E_Kalender.jpg/500px-Fotothek_df_tg_0004434_Astrologie_%5E_Sternzeichen_%5E_Kalender.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Fotothek_df_tg_0004434_Astrologie_%5E_Sternzeichen_%5E_Kalender.jpg/500px-Fotothek_df_tg_0004434_Astrologie_%5E_Sternzeichen_%5E_Kalender.jpg',
       urheber: 'Unbekannt',
       lizenz: 'Public domain',
       foto: true,
@@ -514,7 +546,8 @@ const symbolePlaneten = <Symbolzeichen>[
     herkunft: 'Babylonischer und griechischer Tierkreis',
     zeichen: '♏',
     asset: 'assets/images/icons3d/zodiac_scorpio.webp',
-    bedeutung: 'Ein M mit Stachel zeigt das Tier. Das Zeichen steht für Tiefe, Tod '
+    bedeutung:
+        'Ein M mit Stachel zeigt das Tier. Das Zeichen steht für Tiefe, Tod '
         'und Neubeginn.',
     heute: 'In Horoskopen, etwa 24. Oktober bis 22. November.',
     wo: 'In Zeitschriften und auf Schmuck',
@@ -539,7 +572,8 @@ const symbolePlaneten = <Symbolzeichen>[
     herkunft: 'Babylonischer und griechischer Tierkreis',
     zeichen: '♐',
     asset: 'assets/images/icons3d/zodiac_sagittarius.webp',
-    bedeutung: 'Der Pfeil gehört einem Kentauren mit Bogen. Das Zeichen steht für '
+    bedeutung:
+        'Der Pfeil gehört einem Kentauren mit Bogen. Das Zeichen steht für '
         'Ziele, Reisen und Weite.',
     heute: 'In Horoskopen, etwa 23. November bis 21. Dezember.',
     wo: 'In Zeitschriften und auf Schmuck',
@@ -554,7 +588,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q2194186',
     bild: Symbolbild(
       'Fotothek df tg 0004436 Astrologie ^ Sternzeichen ^ Kalender.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Fotothek_df_tg_0004436_Astrologie_%5E_Sternzeichen_%5E_Kalender.jpg/500px-Fotothek_df_tg_0004436_Astrologie_%5E_Sternzeichen_%5E_Kalender.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Fotothek_df_tg_0004436_Astrologie_%5E_Sternzeichen_%5E_Kalender.jpg/500px-Fotothek_df_tg_0004436_Astrologie_%5E_Sternzeichen_%5E_Kalender.jpg',
       urheber: 'Unbekannt',
       lizenz: 'Public domain',
       foto: true,
@@ -569,7 +604,8 @@ const symbolePlaneten = <Symbolzeichen>[
     herkunft: 'Babylonischer und griechischer Tierkreis',
     zeichen: '♑',
     asset: 'assets/images/icons3d/zodiac_capricorn.webp',
-    bedeutung: 'Das Wesen ist halb Ziege, halb Fisch und stammt aus Babylonien. Es '
+    bedeutung:
+        'Das Wesen ist halb Ziege, halb Fisch und stammt aus Babylonien. Es '
         'steht für Ausdauer, Pflicht und langen Atem.',
     heute: 'In Horoskopen, etwa 22. Dezember bis 20. Januar.',
     wo: 'In Zeitschriften und auf Schmuck',
@@ -579,7 +615,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q164272',
     bild: Symbolbild(
       'Miscellanea Astronomica - Mermen and Capricorn BldK.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Miscellanea_Astronomica_-_Mermen_and_Capricorn_BldK.jpg/500px-Miscellanea_Astronomica_-_Mermen_and_Capricorn_BldK.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Miscellanea_Astronomica_-_Mermen_and_Capricorn_BldK.jpg/500px-Miscellanea_Astronomica_-_Mermen_and_Capricorn_BldK.jpg',
       urheber: 'Unbekannt',
       lizenz: 'Public domain',
       foto: true,
@@ -595,7 +632,8 @@ const symbolePlaneten = <Symbolzeichen>[
     herkunft: 'Babylonischer und griechischer Tierkreis',
     zeichen: '♒',
     asset: 'assets/images/icons3d/zodiac_aquarius.webp',
-    bedeutung: 'Zwei Wellen zeigen das Wasser, das der Mann ausgießt. Das Zeichen '
+    bedeutung:
+        'Zwei Wellen zeigen das Wasser, das der Mann ausgießt. Das Zeichen '
         'steht für Freiheit und Gemeinsinn und zählt trotz der Wellen zu '
         'den Luftzeichen.',
     heute: 'In Horoskopen, etwa 21. Januar bis 19. Februar.',
@@ -611,7 +649,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q162119',
     bild: Symbolbild(
       'Aquarius2.jpg',
-      klein: 'https://upload.wikimedia.org/wikipedia/commons/c/c8/Aquarius2.jpg',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/c/c8/Aquarius2.jpg',
       urheber: 'Unbekannt',
       lizenz: 'Public domain',
       foto: true,
@@ -626,7 +665,8 @@ const symbolePlaneten = <Symbolzeichen>[
     herkunft: 'Babylonischer und griechischer Tierkreis',
     zeichen: '♓',
     asset: 'assets/images/icons3d/zodiac_pisces.webp',
-    bedeutung: 'Zwei Fische schwimmen in verschiedene Richtungen und sind durch '
+    bedeutung:
+        'Zwei Fische schwimmen in verschiedene Richtungen und sind durch '
         'ein Band verbunden. Das Zeichen steht für Mitgefühl und Traum.',
     heute: 'In Horoskopen, etwa 20. Februar bis 20. März.',
     wo: 'In Zeitschriften und auf Schmuck',
@@ -657,7 +697,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wo: 'In Horoskopen und Finsternistafeln',
     erzaehlt: 'In vielen Kulturen hieß es, ein Drache verschlinge bei einer '
         'Finsternis die Sonne.',
-    bekannt: 'Finsternisse entstehen nur, wenn Voll- oder Neumond nahe an einem '
+    bekannt:
+        'Finsternisse entstehen nur, wenn Voll- oder Neumond nahe an einem '
         'Knoten steht. Daher kommt der Name „drakonitischer Monat“.',
     aehnlich: ['mond', 'sonne', 'drache'],
     such: ['finsternis', 'rahu', 'ketu'],
@@ -665,7 +706,8 @@ const symbolePlaneten = <Symbolzeichen>[
     wikidata: 'Q937943',
     bild: Symbolbild(
       'Les 9 devas.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Les_9_devas.jpg/500px-Les_9_devas.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Les_9_devas.jpg/500px-Les_9_devas.jpg',
       urheber: 'Ddalbiez',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Sandsteinrelief der neun indischen Himmelsgötter, Kambodscha, um '
@@ -682,7 +724,8 @@ const symbolePlaneten = <Symbolzeichen>[
     kultur: SymbolKultur.europa,
     herkunft: 'Astrologie des 20. Jahrhunderts',
     asset: 'assets/images/icons3d/moon_new.webp',
-    bedeutung: 'Gemeint ist meist der erdfernste Punkt der Mondbahn. Er steht in '
+    bedeutung:
+        'Gemeint ist meist der erdfernste Punkt der Mondbahn. Er steht in '
         'der Astrologie für das Verdrängte und für Eigenständigkeit.',
     heute: 'In neueren Horoskopen.',
     wo: 'In Horoskopen',

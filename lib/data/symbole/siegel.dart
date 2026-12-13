@@ -10,7 +10,8 @@ const symboleSiegel = <Symbolzeichen>[
     weitere: ['Ring Salomos'],
     gruppe: 'siegel',
     kultur: SymbolKultur.orient,
-    herkunft: 'Jüdische und islamische Überlieferung, Spätantike und Mittelalter',
+    herkunft:
+        'Jüdische und islamische Überlieferung, Spätantike und Mittelalter',
     zeichen: '✡',
     asset: 'assets/images/icons3d/hexagram.webp',
     bedeutung: 'König Salomo soll mit einem Ring Geister befohlen haben. Das '
@@ -24,7 +25,8 @@ const symboleSiegel = <Symbolzeichen>[
     wikidata: 'Q2594210',
     bild: Symbolbild(
       'Talismanic Scroll MET h1 1978.546.32.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Talismanic_Scroll_MET_h1_1978.546.32.jpg/500px-Talismanic_Scroll_MET_h1_1978.546.32.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Talismanic_Scroll_MET_h1_1978.546.32.jpg/500px-Talismanic_Scroll_MET_h1_1978.546.32.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC0',
       zeigt: 'Talismanrolle aus Papier, Metropolitan Museum',
@@ -33,8 +35,10 @@ const symboleSiegel = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Seal of Solomon (Simple Version).svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Seal_of_Solomon_%28Simple_Version%29.svg/500px-Seal_of_Solomon_%28Simple_Version%29.svg.png',
-      urheber: 'User Securiger on en.wikipedia , SVG version User Pitoutom on fr.wikipedia',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Seal_of_Solomon_%28Simple_Version%29.svg/500px-Seal_of_Solomon_%28Simple_Version%29.svg.png',
+      urheber:
+          'User Securiger on en.wikipedia , SVG version User Pitoutom on fr.wikipedia',
       lizenz: 'CC BY-SA 3.0',
       gross: true,
     ),
@@ -46,11 +50,13 @@ const symboleSiegel = <Symbolzeichen>[
     gruppe: 'siegel',
     kultur: SymbolKultur.europa,
     herkunft: 'Zauberbücher der frühen Neuzeit, modern seit Austin Osman Spare',
-    bedeutung: 'Ein Zeichen fasst einen Namen oder einen Wunsch zusammen. Magier '
+    bedeutung:
+        'Ein Zeichen fasst einen Namen oder einen Wunsch zusammen. Magier '
         'zeichnen es, um sich ganz darauf zu sammeln.',
     heute: 'In Magie und Kunst.',
     wo: 'In Büchern wie der Lemegeton',
-    bekannt: 'Heute bildet man Sigillen oft, indem man doppelte Buchstaben eines '
+    bekannt:
+        'Heute bildet man Sigillen oft, indem man doppelte Buchstaben eines '
         'Wunsches streicht. Das geht auf Spare zurück, frühes 20. '
         'Jahrhundert.',
     aehnlich: ['salomonsiegel', 'leviathankreuz', 'aegishjalmur'],
@@ -59,7 +65,8 @@ const symboleSiegel = <Symbolzeichen>[
     wikidata: 'Q1758446',
     bild: Symbolbild(
       'La Clavicule ou La Clef de Salomon, the Key of Solomon Wellcome L0043445.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/La_Clavicule_ou_La_Clef_de_Salomon%2C_the_Key_of_Solomon_Wellcome_L0043445.jpg/500px-La_Clavicule_ou_La_Clef_de_Salomon%2C_the_Key_of_Solomon_Wellcome_L0043445.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/La_Clavicule_ou_La_Clef_de_Salomon%2C_the_Key_of_Solomon_Wellcome_L0043445.jpg/500px-La_Clavicule_ou_La_Clef_de_Salomon%2C_the_Key_of_Solomon_Wellcome_L0043445.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC BY 4.0',
       zeigt: 'Handschrift des „Schlüssels Salomos“, Wellcome Collection',
@@ -75,7 +82,8 @@ const symboleSiegel = <Symbolzeichen>[
     kultur: SymbolKultur.europa,
     herkunft: 'Name aus Templerprozessen 1307, Bild von Éliphas Lévi 1856',
     asset: 'assets/images/icons3d/cab_devil_mask.webp',
-    bedeutung: 'Lévis Figur mit Ziegenkopf, Flügeln und Fackel sollte Gegensätze '
+    bedeutung:
+        'Lévis Figur mit Ziegenkopf, Flügeln und Fackel sollte Gegensätze '
         'vereinen: Mensch und Tier, Mann und Frau, oben und unten.',
     heute: 'Bei der Church of Satan und dem Satanic Temple, dort als '
         'Protestfigur.',
@@ -89,7 +97,8 @@ const symboleSiegel = <Symbolzeichen>[
     wikidata: 'Q243362',
     bild: Symbolbild(
       'Baphomet by Éliphas Lévi.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Baphomet_by_%C3%89liphas_L%C3%A9vi.jpg/500px-Baphomet_by_%C3%89liphas_L%C3%A9vi.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Baphomet_by_%C3%89liphas_L%C3%A9vi.jpg/500px-Baphomet_by_%C3%89liphas_L%C3%A9vi.jpg',
       urheber: 'Eliphas Levi',
       lizenz: 'Public domain',
       zeigt: 'Zeichnung von Éliphas Lévi, 1856',
@@ -116,7 +125,8 @@ const symboleSiegel = <Symbolzeichen>[
     wikidata: 'Q11680940',
     bild: Symbolbild(
       'Black sulfur symbol.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Black_sulfur_symbol.svg/500px-Black_sulfur_symbol.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Black_sulfur_symbol.svg/500px-Black_sulfur_symbol.svg.png',
       urheber: 'Own work',
       lizenz: 'Public domain',
       gross: true,
@@ -139,7 +149,8 @@ const symboleSiegel = <Symbolzeichen>[
     wikidata: 'Q7884806',
     bild: Symbolbild(
       'Silver ring with symbol "unicursal hexagram" on fabric (cropped).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Silver_ring_with_symbol_%22unicursal_hexagram%22_on_fabric_%28cropped%29.jpg/500px-Silver_ring_with_symbol_%22unicursal_hexagram%22_on_fabric_%28cropped%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Silver_ring_with_symbol_%22unicursal_hexagram%22_on_fabric_%28cropped%29.jpg/500px-Silver_ring_with_symbol_%22unicursal_hexagram%22_on_fabric_%28cropped%29.jpg',
       urheber: 'Pittigrilli',
       lizenz: 'CC BY-SA 4.0',
       zeigt: 'Silberring mit dem Zeichen',
@@ -148,7 +159,8 @@ const symboleSiegel = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Solid unicursal hexagram.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Solid_unicursal_hexagram.svg/500px-Solid_unicursal_hexagram.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Solid_unicursal_hexagram.svg/500px-Solid_unicursal_hexagram.svg.png',
       urheber: 'Elembis',
       lizenz: 'Public domain',
       gross: true,
@@ -173,7 +185,8 @@ const symboleSiegel = <Symbolzeichen>[
     wikidata: 'Q908061',
     bild: Symbolbild(
       'Monas hieroglyphica Wellcome L0068354.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Monas_hieroglyphica_Wellcome_L0068354.jpg/500px-Monas_hieroglyphica_Wellcome_L0068354.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Monas_hieroglyphica_Wellcome_L0068354.jpg/500px-Monas_hieroglyphica_Wellcome_L0068354.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC BY 4.0',
       zeigt: 'Seite aus John Dees Buch „Monas hieroglyphica“',
@@ -182,7 +195,8 @@ const symboleSiegel = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Dee glyph (fixed width).svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Dee_glyph_%28fixed_width%29.svg/500px-Dee_glyph_%28fixed_width%29.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Dee_glyph_%28fixed_width%29.svg/500px-Dee_glyph_%28fixed_width%29.svg.png',
       urheber: 'Kwamikagami',
       lizenz: 'CC BY-SA 4.0',
       gross: true,
@@ -195,7 +209,8 @@ const symboleSiegel = <Symbolzeichen>[
     gruppe: 'siegel',
     kultur: SymbolKultur.china,
     herkunft: 'China, später arabische und europäische Magie',
-    bedeutung: 'Alle Reihen, Spalten und Diagonalen ergeben dieselbe Summe. Den '
+    bedeutung:
+        'Alle Reihen, Spalten und Diagonalen ergeben dieselbe Summe. Den '
         'Planeten ordnete man eigene Quadrate zu.',
     heute: 'In Mathematik und Rätseln.',
     wo: 'In Albrecht Dürers Kupferstich „Melencolia I“',
@@ -206,7 +221,8 @@ const symboleSiegel = <Symbolzeichen>[
     wikidata: 'Q192089',
     bild: Symbolbild(
       'Albrecht Dürer - Melencolia I (detail).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Albrecht_D%C3%BCrer_-_Melencolia_I_%28detail%29.jpg/500px-Albrecht_D%C3%BCrer_-_Melencolia_I_%28detail%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Albrecht_D%C3%BCrer_-_Melencolia_I_%28detail%29.jpg/500px-Albrecht_D%C3%BCrer_-_Melencolia_I_%28detail%29.jpg',
       urheber: 'Albrecht Dürer',
       lizenz: 'Public domain',
       zeigt: 'Ausschnitt aus Albrecht Dürers „Melencolia I“, 1514',
@@ -214,7 +230,8 @@ const symboleSiegel = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Magicsquareexample.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Magicsquareexample.svg/500px-Magicsquareexample.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Magicsquareexample.svg/500px-Magicsquareexample.svg.png',
       urheber: 'User:Phidauex',
       lizenz: 'Public domain',
       gross: true,
@@ -228,11 +245,13 @@ const symboleSiegel = <Symbolzeichen>[
     kultur: SymbolKultur.europa,
     herkunft: 'Mittelalter, John Dee, 16. Jahrhundert',
     asset: 'assets/images/icons3d/scroll.webp',
-    bedeutung: 'Auf einer Wachsscheibe liegen Siebenecke, Sterne und Gottesnamen '
+    bedeutung:
+        'Auf einer Wachsscheibe liegen Siebenecke, Sterne und Gottesnamen '
         'ineinander. Dee stellte seinen Sehstein darauf.',
     heute: 'In der Ritualmagie.',
     wo: 'Im British Museum',
-    bekannt: 'Die „Engelssprache“ gaben Dee und Edward Kelley als Botschaft aus. '
+    bekannt:
+        'Die „Engelssprache“ gaben Dee und Edward Kelley als Botschaft aus. '
         'Sprachforscher finden darin englischen Satzbau.',
     aehnlich: ['monas', 'sigille', 'zahl_7'],
     such: ['engel', 'magie', 'kristall'],
@@ -240,7 +259,8 @@ const symboleSiegel = <Symbolzeichen>[
     wikidata: 'Q2284769',
     bild: Symbolbild(
       'John Dee\'s Seal of God British Museum 26 07 2013.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/John_Dee%27s_Seal_of_God_British_Museum_26_07_2013.jpg/500px-John_Dee%27s_Seal_of_God_British_Museum_26_07_2013.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/John_Dee%27s_Seal_of_God_British_Museum_26_07_2013.jpg/500px-John_Dee%27s_Seal_of_God_British_Museum_26_07_2013.jpg',
       urheber: 'Vassil',
       lizenz: 'CC0',
       zeigt: 'Wachssiegel von John Dee, British Museum',

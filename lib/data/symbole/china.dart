@@ -10,7 +10,8 @@ const symboleChina = <Symbolzeichen>[
     weitere: ['Taijitu'],
     gruppe: 'china',
     kultur: SymbolKultur.china,
-    herkunft: 'China, Gedanke im 1. Jahrtausend v. Chr., heutiges Bild seit der '
+    herkunft:
+        'China, Gedanke im 1. Jahrtausend v. Chr., heutiges Bild seit der '
         'Song- und Ming-Zeit',
     zeichen: '☯',
     asset: 'assets/images/icons3d/yin_yang.webp',
@@ -27,7 +28,8 @@ const symboleChina = <Symbolzeichen>[
     wikidata: 'Q62744',
     bild: Symbolbild(
       'Daoist-symbols Qingyanggong Chengdu.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Daoist-symbols_Qingyanggong_Chengdu.jpg/500px-Daoist-symbols_Qingyanggong_Chengdu.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Daoist-symbols_Qingyanggong_Chengdu.jpg/500px-Daoist-symbols_Qingyanggong_Chengdu.jpg',
       urheber: 'Felix Andrews ( Floybix )',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Steinrelief im Tempel Qingyang Gong in Chengdu, China',
@@ -36,7 +38,8 @@ const symboleChina = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Yin and yang.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Yin_and_yang.svg/500px-Yin_and_yang.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Yin_and_yang.svg/500px-Yin_and_yang.svg.png',
       urheber: 'Iruka13',
       lizenz: 'Public domain',
       gross: true,
@@ -49,7 +52,8 @@ const symboleChina = <Symbolzeichen>[
     gruppe: 'china',
     kultur: SymbolKultur.china,
     herkunft: 'China, I Ging, 1. Jahrtausend v. Chr.',
-    bedeutung: 'Durchgezogene und unterbrochene Linien bilden acht Zeichen, etwa '
+    bedeutung:
+        'Durchgezogene und unterbrochene Linien bilden acht Zeichen, etwa '
         'Himmel, Erde, Feuer und Wasser. Aus ihnen entstehen die 64 Bilder '
         'des I Ging.',
     heute: 'In Feng Shui, Kampfkunst und Orakel.',
@@ -62,7 +66,8 @@ const symboleChina = <Symbolzeichen>[
     wikidata: 'Q340846',
     bild: Symbolbild(
       'Song Bronze Bagua Mirror with Eight Trigrams Decor.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Song_Bronze_Bagua_Mirror_with_Eight_Trigrams_Decor.jpg/500px-Song_Bronze_Bagua_Mirror_with_Eight_Trigrams_Decor.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Song_Bronze_Bagua_Mirror_with_Eight_Trigrams_Decor.jpg/500px-Song_Bronze_Bagua_Mirror_with_Eight_Trigrams_Decor.jpg',
       urheber: '八卦鏡。國立故宮博物院，台北， www.npm.gov.tw',
       lizenz: 'CC0',
       zeigt: 'Bronzespiegel der Song-Zeit, Palastmuseum Taipeh',
@@ -70,7 +75,8 @@ const symboleChina = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Ba Gua pósN.png',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Ba_Gua_p%C3%B3sN.png/500px-Ba_Gua_p%C3%B3sN.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Ba_Gua_p%C3%B3sN.png/500px-Ba_Gua_p%C3%B3sN.png',
       urheber: 'TarcísioTS at Portuguese Wikipedia',
       lizenz: 'Public domain',
     ),
@@ -84,7 +90,8 @@ const symboleChina = <Symbolzeichen>[
     herkunft: 'China, seit der Jungsteinzeit',
     zeichen: '🐉',
     asset: 'assets/images/icons3d/cab_dragon.webp',
-    bedeutung: 'Der Drache bringt Regen und Glück und stand für den Kaiser. Anders '
+    bedeutung:
+        'Der Drache bringt Regen und Glück und stand für den Kaiser. Anders '
         'als in Europa ist er kein Ungeheuer.',
     heute: 'Bei Neujahrsfesten und Bootsrennen.',
     wo: 'An Palästen, Tempeln und Gewändern',
@@ -95,7 +102,8 @@ const symboleChina = <Symbolzeichen>[
     wikidata: 'Q215605',
     bild: Symbolbild(
       'DatongJiulongBi.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/DatongJiulongBi.jpg/500px-DatongJiulongBi.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/DatongJiulongBi.jpg/500px-DatongJiulongBi.jpg',
       urheber: 'User:Doron',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Neun-Drachen-Mauer in Datong',
@@ -110,7 +118,8 @@ const symboleChina = <Symbolzeichen>[
     gruppe: 'china',
     kultur: SymbolKultur.china,
     herkunft: 'China',
-    bedeutung: 'Der Vogel zeigt sich nur in guten Zeiten. Neben dem Drachen steht '
+    bedeutung:
+        'Der Vogel zeigt sich nur in guten Zeiten. Neben dem Drachen steht '
         'er für die Kaiserin und für die Braut.',
     heute: 'Auf Hochzeiten.',
     wo: 'Auf Gewändern und Porzellan',
@@ -122,7 +131,8 @@ const symboleChina = <Symbolzeichen>[
     wikidata: 'Q527525',
     bild: Symbolbild(
       'Fenghuang.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fenghuang.JPG/500px-Fenghuang.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fenghuang.JPG/500px-Fenghuang.JPG',
       urheber: 'Unbekannt',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -140,14 +150,16 @@ const symboleChina = <Symbolzeichen>[
         'Herrscher an. Es soll beim Gehen kein Gras zertreten.',
     heute: 'Als Glücksfigur.',
     wo: 'Vor Palästen; in Japan auf Bierflaschen',
-    bekannt: 'Als 1414 eine Giraffe an den Hof kam, begrüßte man sie als Qilin.',
+    bekannt:
+        'Als 1414 eine Giraffe an den Hof kam, begrüßte man sie als Qilin.',
     aehnlich: ['einhorn', 'drache_china'],
     such: ['fabelwesen', 'glück', 'giraffe'],
     wiki: 'Qilin',
     wikidata: 'Q14138',
     bild: Symbolbild(
       'QingQilin.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/QingQilin.jpg/500px-QingQilin.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/QingQilin.jpg/500px-QingQilin.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC SA 1.0',
       foto: true,
@@ -161,7 +173,8 @@ const symboleChina = <Symbolzeichen>[
     kultur: SymbolKultur.china,
     herkunft: 'China',
     zeichen: '福',
-    bedeutung: 'Das Schriftzeichen bedeutet Glück und Segen. Zum Neujahr hängt man '
+    bedeutung:
+        'Das Schriftzeichen bedeutet Glück und Segen. Zum Neujahr hängt man '
         'es an die Tür, oft auf dem Kopf.',
     heute: 'Zu Neujahr.',
     wo: 'An Türen und auf roten Umschlägen',
@@ -172,7 +185,8 @@ const symboleChina = <Symbolzeichen>[
     wikidata: 'Q5506869',
     bild: Symbolbild(
       'Chinese New Year decorations 2005.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Chinese_New_Year_decorations_2005.jpg/500px-Chinese_New_Year_decorations_2005.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Chinese_New_Year_decorations_2005.jpg/500px-Chinese_New_Year_decorations_2005.jpg',
       urheber: 'Helanhuaren',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -187,7 +201,8 @@ const symboleChina = <Symbolzeichen>[
     kultur: SymbolKultur.china,
     herkunft: 'China',
     zeichen: '囍',
-    bedeutung: 'Das Zeichen für Freude steht zweimal nebeneinander. Es wünscht dem '
+    bedeutung:
+        'Das Zeichen für Freude steht zweimal nebeneinander. Es wünscht dem '
         'Brautpaar gemeinsames Glück.',
     heute: 'Bei Hochzeiten.',
     wo: 'Auf Einladungen, Laternen und Geschirr',
@@ -197,7 +212,8 @@ const symboleChina = <Symbolzeichen>[
     wikidata: 'Q39737',
     bild: Symbolbild(
       'Double Happiness Lantern.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Double_Happiness_Lantern.JPG/500px-Double_Happiness_Lantern.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Double_Happiness_Lantern.JPG/500px-Double_Happiness_Lantern.JPG',
       urheber: 'Mk2010',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Laterne mit dem Doppelzeichen',
@@ -206,7 +222,8 @@ const symboleChina = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Shuangxi Button.png',
-      klein: 'https://upload.wikimedia.org/wikipedia/commons/d/d3/Shuangxi_Button.png',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/d/d3/Shuangxi_Button.png',
       urheber: 'Tinette .',
       lizenz: 'CC BY-SA 3.0',
     ),
@@ -219,7 +236,8 @@ const symboleChina = <Symbolzeichen>[
     kultur: SymbolKultur.china,
     herkunft: 'China',
     zeichen: '壽',
-    bedeutung: 'Das Schriftzeichen steht für ein langes Leben. Es gibt hunderte '
+    bedeutung:
+        'Das Schriftzeichen steht für ein langes Leben. Es gibt hunderte '
         'Zierformen, häufig als rundes Emblem.',
     heute: 'Zu Geburtstagen Älterer.',
     wo: 'Auf Seide und Porzellan',
@@ -229,7 +247,8 @@ const symboleChina = <Symbolzeichen>[
     wikidata: 'Q2633257',
     bild: Symbolbild(
       'Chinese - Pilgrim Bottle with the Character "Shou" (Long Life) - Walters 491685 - Side A.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Chinese_-_Pilgrim_Bottle_with_the_Character_%22Shou%22_%28Long_Life%29_-_Walters_491685_-_Side_A.jpg/500px-Chinese_-_Pilgrim_Bottle_with_the_Character_%22Shou%22_%28Long_Life%29_-_Walters_491685_-_Side_A.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Chinese_-_Pilgrim_Bottle_with_the_Character_%22Shou%22_%28Long_Life%29_-_Walters_491685_-_Side_A.jpg/500px-Chinese_-_Pilgrim_Bottle_with_the_Character_%22Shou%22_%28Long_Life%29_-_Walters_491685_-_Side_A.jpg',
       urheber: 'Walters Art Museum',
       lizenz: 'Public domain',
       zeigt: 'Chinesische Pilgerflasche mit dem Zeichen in der Mitte, Walters '
@@ -245,7 +264,8 @@ const symboleChina = <Symbolzeichen>[
     gruppe: 'china',
     kultur: SymbolKultur.china,
     herkunft: 'China, seit etwa 4. Jahrhundert v. Chr.',
-    bedeutung: 'Holz, Feuer, Erde, Metall und Wasser bringen einander hervor und '
+    bedeutung:
+        'Holz, Feuer, Erde, Metall und Wasser bringen einander hervor und '
         'halten einander in Schach. Gemeint sind Vorgänge, keine Stoffe.',
     heute: 'In Medizin, Kampfkunst und Feng Shui.',
     wo: 'In Schaubildern mit fünfzackigem Stern',
@@ -255,7 +275,8 @@ const symboleChina = <Symbolzeichen>[
     wikidata: 'Q218652',
     bild: Symbolbild(
       'Taijitu 06075171.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Taijitu_06075171.jpg/500px-Taijitu_06075171.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Taijitu_06075171.jpg/500px-Taijitu_06075171.jpg',
       urheber: '（宋）朱震',
       lizenz: 'Public domain',
       zeigt: 'Alter chinesischer Druck. In der Mitte sind die fünf '
@@ -265,8 +286,10 @@ const symboleChina = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Wuxing de.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Wuxing_de.svg/500px-Wuxing_de.svg.png',
-      urheber: 'File:Wuxing_fr.svg : Benoît Stella alias User:BenduKiwi derivative work: Ju gats',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Wuxing_de.svg/500px-Wuxing_de.svg.png',
+      urheber:
+          'File:Wuxing_fr.svg : Benoît Stella alias User:BenduKiwi derivative work: Ju gats',
       lizenz: 'CC BY-SA 3.0',
       gross: true,
     ),
@@ -280,7 +303,8 @@ const symboleChina = <Symbolzeichen>[
     herkunft: 'China, seit der Han-Zeit',
     zeichen: '🦁',
     asset: 'assets/images/icons3d/cab_lion.webp',
-    bedeutung: 'Ein Paar bewacht den Eingang. Das Männchen legt die Pfote auf eine '
+    bedeutung:
+        'Ein Paar bewacht den Eingang. Das Männchen legt die Pfote auf eine '
         'Kugel, das Weibchen auf ein Junges.',
     heute: 'Vor Banken, Tempeln und Restaurants.',
     wo: 'In der Verbotenen Stadt',
@@ -292,7 +316,8 @@ const symboleChina = <Symbolzeichen>[
     wikidata: 'Q1069772',
     bild: Symbolbild(
       'Chinese lion-Summer Palace, Beijing.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Chinese_lion-Summer_Palace%2C_Beijing.JPG/500px-Chinese_lion-Summer_Palace%2C_Beijing.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Chinese_lion-Summer_Palace%2C_Beijing.JPG/500px-Chinese_lion-Summer_Palace%2C_Beijing.JPG',
       urheber: 'Unbekannt',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Löwe am Sommerpalast, Peking',
@@ -317,7 +342,8 @@ const symboleChina = <Symbolzeichen>[
     wikidata: 'Q670887',
     bild: Symbolbild(
       'Bamboo Richelieu.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Bamboo_Richelieu.jpg/500px-Bamboo_Richelieu.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Bamboo_Richelieu.jpg/500px-Bamboo_Richelieu.jpg',
       urheber: 'Manfred Heyde',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -331,7 +357,8 @@ const symboleChina = <Symbolzeichen>[
     gruppe: 'china',
     kultur: SymbolKultur.china,
     herkunft: 'China, seit der Qin-Zeit, 3. Jahrhundert v. Chr.',
-    bedeutung: 'Der runde Rand steht für den Himmel, das eckige Loch für die Erde. '
+    bedeutung:
+        'Der runde Rand steht für den Himmel, das eckige Loch für die Erde. '
         'Mit rotem Band verbunden, gelten die Münzen als Geldbringer.',
     heute: 'Als Glücksbringer und im Feng Shui.',
     wo: 'An Schlüsselanhängern und Kassen',
@@ -343,7 +370,8 @@ const symboleChina = <Symbolzeichen>[
     wikidata: 'Q6279611',
     bild: Symbolbild(
       'Tang Kaiyuan Coin (14251544611).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Tang_Kaiyuan_Coin_%2814251544611%29.jpg/500px-Tang_Kaiyuan_Coin_%2814251544611%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Tang_Kaiyuan_Coin_%2814251544611%29.jpg/500px-Tang_Kaiyuan_Coin_%2814251544611%29.jpg',
       urheber: 'Gary Todd from Xinzheng, China',
       lizenz: 'CC0',
       zeigt: 'Münze der Tang-Zeit',
@@ -357,7 +385,8 @@ const symboleChina = <Symbolzeichen>[
     gruppe: 'china',
     kultur: SymbolKultur.china,
     herkunft: 'Korea',
-    bedeutung: 'Rot und Blau greifen im Kreis ineinander und stehen für Himmel und '
+    bedeutung:
+        'Rot und Blau greifen im Kreis ineinander und stehen für Himmel und '
         'Erde. In der Flagge stehen daneben vier Trigramme.',
     heute: 'Flagge Südkoreas und Taekwondo.',
     wo: 'Auf Fahnen und Tempeltoren',
@@ -367,7 +396,8 @@ const symboleChina = <Symbolzeichen>[
     wikidata: 'Q2084954',
     bild: Symbolbild(
       'Taegeuk in Naju Hyanggyo.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Taegeuk_in_Naju_Hyanggyo.jpg/500px-Taegeuk_in_Naju_Hyanggyo.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Taegeuk_in_Naju_Hyanggyo.jpg/500px-Taegeuk_in_Naju_Hyanggyo.jpg',
       urheber: 'Mar del Este',
       lizenz: 'CC BY-SA 4.0',
       zeigt: 'Tor der alten Konfuziusschule in Naju, Südkorea',
@@ -376,7 +406,8 @@ const symboleChina = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Taegeuk variation 1.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Taegeuk_variation_1.svg/500px-Taegeuk_variation_1.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Taegeuk_variation_1.svg/500px-Taegeuk_variation_1.svg.png',
       urheber: 'Sangjinhwa',
       lizenz: 'Public domain',
       gross: true,

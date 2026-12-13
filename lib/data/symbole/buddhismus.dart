@@ -25,16 +25,19 @@ const symboleBuddhismus = <Symbolzeichen>[
     wikidata: 'Q665056',
     bild: Symbolbild(
       'The Buddha preaching to the nobles of Kapilavastu, represented by a 32-spoked wheel. Sanchi, Western gateway architrave.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/The_Buddha_preaching_to_the_nobles_of_Kapilavastu%2C_represented_by_a_32-spoked_wheel._Sanchi%2C_Western_gateway_architrave.jpg/500px-The_Buddha_preaching_to_the_nobles_of_Kapilavastu%2C_represented_by_a_32-spoked_wheel._Sanchi%2C_Western_gateway_architrave.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/The_Buddha_preaching_to_the_nobles_of_Kapilavastu%2C_represented_by_a_32-spoked_wheel._Sanchi%2C_Western_gateway_architrave.jpg/500px-The_Buddha_preaching_to_the_nobles_of_Kapilavastu%2C_represented_by_a_32-spoked_wheel._Sanchi%2C_Western_gateway_architrave.jpg',
       urheber: 'Bernard Gagnon',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Relief am Westtor von Sanchi, Indien. Das Rad steht für den Buddha',
+      zeigt:
+          'Relief am Westtor von Sanchi, Indien. Das Rad steht für den Buddha',
       foto: true,
       gross: true,
     ),
     zeichnung: Symbolbild(
       'Dharma Wheel.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Dharma_Wheel.svg/500px-Dharma_Wheel.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Dharma_Wheel.svg/500px-Dharma_Wheel.svg.png',
       urheber: 'Shazz ( Commons / pl.wiki )',
       lizenz: 'GFDL',
       gross: true,
@@ -47,7 +50,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     gruppe: 'buddhismus',
     kultur: SymbolKultur.buddhismus,
     herkunft: 'Indien und Tibet',
-    bedeutung: 'Ein Band ohne Anfang und Ende steht für die Verbindung aller Dinge '
+    bedeutung:
+        'Ein Band ohne Anfang und Ende steht für die Verbindung aller Dinge '
         'und für Weisheit und Mitgefühl.',
     heute: 'Auf Stoffen, Schmuck und Karten.',
     wo: 'In tibetischen Klöstern',
@@ -58,7 +62,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     wikidata: 'Q1361740',
     bild: Symbolbild(
       'Sanga60%-wiki.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Sanga60%25-wiki.jpg/500px-Sanga60%25-wiki.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Sanga60%25-wiki.jpg/500px-Sanga60%25-wiki.jpg',
       urheber: 'Kosigrim',
       lizenz: 'Public domain',
       zeigt: 'Vorhänge am Kloster Sanga in Tibet. Links und rechts ist der '
@@ -68,7 +73,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Faith Buddhism Endless Knot v1.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Faith_Buddhism_Endless_Knot_v1.svg/500px-Faith_Buddhism_Endless_Knot_v1.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Faith_Buddhism_Endless_Knot_v1.svg/500px-Faith_Buddhism_Endless_Knot_v1.svg.png',
       urheber: 'Madboy74',
       lizenz: 'CC BY-SA 4.0',
       gross: true,
@@ -81,7 +87,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     gruppe: 'buddhismus',
     kultur: SymbolKultur.buddhismus,
     herkunft: 'Indien und Tibet',
-    bedeutung: 'Schirm, Fische, Vase, Lotos, Muschel, Knoten, Siegesbanner und Rad '
+    bedeutung:
+        'Schirm, Fische, Vase, Lotos, Muschel, Knoten, Siegesbanner und Rad '
         'bilden eine Gruppe. Jedes steht für eine Eigenschaft des Weges.',
     heute: 'Als Wandschmuck und auf Geschenken.',
     wo: 'In Klöstern und Häusern Tibets und Nepals',
@@ -91,7 +98,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     wikidata: 'Q1911739',
     bild: Symbolbild(
       'Ashtamangala.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Ashtamangala.jpg/500px-Ashtamangala.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Ashtamangala.jpg/500px-Ashtamangala.jpg',
       urheber: 'Redtigerxyz',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -105,7 +113,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     gruppe: 'buddhismus',
     kultur: SymbolKultur.buddhismus,
     herkunft: 'Indien und Tibet',
-    bedeutung: 'Der Gegenstand heißt zugleich „Donnerkeil“ und „Diamant“. Er steht '
+    bedeutung:
+        'Der Gegenstand heißt zugleich „Donnerkeil“ und „Diamant“. Er steht '
         'für unzerstörbare Klarheit und wird im Ritual mit einer Glocke '
         'verwendet.',
     heute: 'In tibetischen Ritualen.',
@@ -116,7 +125,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     wikidata: 'Q695709',
     bild: Symbolbild(
       'Vajra.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Vajra.jpg/500px-Vajra.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Vajra.jpg/500px-Vajra.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -141,7 +151,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     wikidata: 'Q241652',
     bild: Symbolbild(
       'Om mani padme hum 2.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Om_mani_padme_hum_2.jpg/500px-Om_mani_padme_hum_2.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Om_mani_padme_hum_2.jpg/500px-Om_mani_padme_hum_2.jpg',
       urheber: 'Morpheus2309',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Mantra in tibetischer Schrift',
@@ -150,7 +161,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Om-mani-padme-hum 02.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Om-mani-padme-hum_02.svg/500px-Om-mani-padme-hum_02.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Om-mani-padme-hum_02.svg/500px-Om-mani-padme-hum_02.svg.png',
       urheber: 'Christopher J. Fynn',
       lizenz: 'CC BY-SA 3.0',
       gross: true,
@@ -163,7 +175,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     gruppe: 'buddhismus',
     kultur: SymbolKultur.buddhismus,
     herkunft: 'Tibet',
-    bedeutung: 'Fünf Farben stehen für Himmel, Luft, Feuer, Wasser und Erde. Der '
+    bedeutung:
+        'Fünf Farben stehen für Himmel, Luft, Feuer, Wasser und Erde. Der '
         'Wind soll die aufgedruckten Wünsche verteilen.',
     heute: 'An Pässen, Häusern und Brücken.',
     wo: 'Im Himalaja',
@@ -174,7 +187,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     wikidata: 'Q1422079',
     bild: Symbolbild(
       'Leh, Prayer flags, Tibetan writing, Ladakh, India.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Leh%2C_Prayer_flags%2C_Tibetan_writing%2C_Ladakh%2C_India.jpg/500px-Leh%2C_Prayer_flags%2C_Tibetan_writing%2C_Ladakh%2C_India.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Leh%2C_Prayer_flags%2C_Tibetan_writing%2C_Ladakh%2C_India.jpg/500px-Leh%2C_Prayer_flags%2C_Tibetan_writing%2C_Ladakh%2C_India.jpg',
       urheber: 'Vyacheslav Argenberg',
       lizenz: 'CC BY 4.0',
       foto: true,
@@ -194,7 +208,8 @@ const symboleBuddhismus = <Symbolzeichen>[
         'herzförmige Blatt steht für Erkenntnis.',
     heute: 'Als Andenken und Schmuck.',
     wo: 'In Bodhgaya und Anuradhapura',
-    bekannt: 'Der Baum in Anuradhapura auf Sri Lanka wurde als Ableger gepflanzt '
+    bekannt:
+        'Der Baum in Anuradhapura auf Sri Lanka wurde als Ableger gepflanzt '
         'und wird seit über 2000 Jahren gepflegt.',
     aehnlich: ['lotus', 'lebensbaum'],
     such: ['baum', 'erleuchtung', 'buddha'],
@@ -202,7 +217,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     wikidata: 'Q3071706',
     bild: Symbolbild(
       'Ficus religiosa Bo.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Ficus_religiosa_Bo.jpg/500px-Ficus_religiosa_Bo.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Ficus_religiosa_Bo.jpg/500px-Ficus_religiosa_Bo.jpg',
       urheber: 'Eric Guinther',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -227,7 +243,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     wikidata: 'Q12946982',
     bild: Symbolbild(
       'Swayambhunath Main Stupa.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Swayambhunath_Main_Stupa.jpg/500px-Swayambhunath_Main_Stupa.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Swayambhunath_Main_Stupa.jpg/500px-Swayambhunath_Main_Stupa.jpg',
       urheber: 'Kondephy',
       lizenz: 'CC BY-SA 4.0',
       zeigt: 'Stupa von Swayambhunath, Nepal',
@@ -242,7 +259,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     gruppe: 'buddhismus',
     kultur: SymbolKultur.buddhismus,
     herkunft: 'Indien, seit etwa 1. Jahrhundert v. Chr.',
-    bedeutung: 'Bevor man Buddha als Menschen darstellte, zeigten Fußspuren seine '
+    bedeutung:
+        'Bevor man Buddha als Menschen darstellte, zeigten Fußspuren seine '
         'Gegenwart. In der Sohle stehen oft Räder und Glückszeichen.',
     heute: 'In Tempeln Südostasiens.',
     wo: 'In Sri Lanka, Thailand und Indien',
@@ -252,7 +270,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     wikidata: 'Q583098',
     bild: Symbolbild(
       'Footprints of the Buddha (2nd century, Yale University Art Gallery).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Footprints_of_the_Buddha_%282nd_century%2C_Yale_University_Art_Gallery%29.jpg/500px-Footprints_of_the_Buddha_%282nd_century%2C_Yale_University_Art_Gallery%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Footprints_of_the_Buddha_%282nd_century%2C_Yale_University_Art_Gallery%29.jpg/500px-Footprints_of_the_Buddha_%282nd_century%2C_Yale_University_Art_Gallery%29.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -271,7 +290,8 @@ const symboleBuddhismus = <Symbolzeichen>[
         'Vollendung und den Augenblick.',
     heute: 'In Kunst und Meditation.',
     wo: 'Auf Rollbildern und Logos',
-    bekannt: 'Manche Maler lassen den Kreis offen, andere schließen ihn. Beides '
+    bekannt:
+        'Manche Maler lassen den Kreis offen, andere schließen ihn. Beides '
         'gilt als richtig.',
     aehnlich: ['yin_yang', 'ouroboros'],
     such: ['zen', 'kreis', 'pinsel'],
@@ -279,7 +299,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     wikidata: 'Q1344426',
     bild: Symbolbild(
       'Enso.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Enso.jpg/500px-Enso.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Enso.jpg/500px-Enso.jpg',
       urheber: 'Kanjuro Shibata XX "Ensō ( 円相 )"',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -309,7 +330,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     wikidata: 'Q208030',
     bild: Symbolbild(
       'Goddess Saraswati with Abhaya Mudra.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Goddess_Saraswati_with_Abhaya_Mudra.JPG/500px-Goddess_Saraswati_with_Abhaya_Mudra.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Goddess_Saraswati_with_Abhaya_Mudra.JPG/500px-Goddess_Saraswati_with_Abhaya_Mudra.JPG',
       urheber: 'Christina Kundu',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -333,7 +355,8 @@ const symboleBuddhismus = <Symbolzeichen>[
     wikidata: 'Q80876',
     bild: Symbolbild(
       'Prayer wheels in Samye.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Prayer_wheels_in_Samye.jpg/500px-Prayer_wheels_in_Samye.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Prayer_wheels_in_Samye.jpg/500px-Prayer_wheels_in_Samye.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC BY-SA 2.0',
       foto: true,

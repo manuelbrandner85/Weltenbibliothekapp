@@ -30,8 +30,8 @@ Future<void> _zeig(WidgetTester tester, Widget seite,
 }
 
 SymboleService _dienst(Object body) => SymboleService(
-    client: MockClient((_) async =>
-        http.Response.bytes(utf8.encode(jsonEncode(body)), 200)));
+    client: MockClient(
+        (_) async => http.Response.bytes(utf8.encode(jsonEncode(body)), 200)));
 
 void main() {
   setUp(() {
@@ -96,8 +96,7 @@ void main() {
 
   testWidgets('verbotenes Zeichen mit Hinweis und ohne Weg zu Bildern',
       (tester) async {
-    await _zeig(
-        tester, SymbolDetailScreen(symbol: symbolNachId('extrem_ss')!));
+    await _zeig(tester, SymbolDetailScreen(symbol: symbolNachId('extrem_ss')!));
     expect(find.textContaining('§ 86a StGB'), findsWidgets);
     expect(find.text('Ursprung ansehen'), findsNothing);
     expect(tester.takeException(), isNull);
@@ -106,8 +105,7 @@ void main() {
   testWidgets('Liste lässt sich nach Kultur filtern und umschalten',
       (tester) async {
     final g = symbolGruppe('tiere')!;
-    await _zeig(
-        tester, SymbolListeScreen(titel: g.name, symbole: g.symbole));
+    await _zeig(tester, SymbolListeScreen(titel: g.name, symbole: g.symbole));
     expect(find.text('${g.symbole.length} Symbole'), findsOneWidget);
     final kultur = g.symbole.first.kultur;
     final n = g.symbole.where((s) => s.kultur == kultur).length;

@@ -222,8 +222,8 @@ class KulturFilter extends StatelessWidget {
         selectedColor: symbolGold.withValues(alpha: 0.25),
         labelStyle:
             TextStyle(color: aktiv ? symbolGold : Colors.white70, fontSize: 14),
-        side: BorderSide(
-            color: symbolGold.withValues(alpha: aktiv ? 0.6 : 0.15)),
+        side:
+            BorderSide(color: symbolGold.withValues(alpha: aktiv ? 0.6 : 0.15)),
       ),
     );
   }

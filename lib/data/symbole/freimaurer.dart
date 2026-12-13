@@ -19,7 +19,8 @@ const symboleFreimaurer = <Symbolzeichen>[
         'sie die Arbeit an sich selbst.',
     heute: 'Erkennungszeichen der Freimaurer in aller Welt, oft als Anstecker.',
     wo: 'An Logenhäusern, Grabsteinen und Ringen',
-    erzaehlt: 'Das Zeichen gilt manchen als Siegel einer geheimen Weltregierung.',
+    erzaehlt:
+        'Das Zeichen gilt manchen als Siegel einer geheimen Weltregierung.',
     bekannt: 'Die Werkzeuge stammen aus dem Bauhandwerk. Es gibt keine '
         'gemeinsame Weltleitung, jede Großloge ist selbstständig, und viele '
         'Logen nennen ihre Adresse öffentlich.',
@@ -29,7 +30,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     wikidata: 'Q2297776',
     bild: Symbolbild(
       'Cimetière vieux de Béziers - tombe Jean Labarthe - relief.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Cimeti%C3%A8re_vieux_de_B%C3%A9ziers_-_tombe_Jean_Labarthe_-_relief.jpg/500px-Cimeti%C3%A8re_vieux_de_B%C3%A9ziers_-_tombe_Jean_Labarthe_-_relief.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Cimeti%C3%A8re_vieux_de_B%C3%A9ziers_-_tombe_Jean_Labarthe_-_relief.jpg/500px-Cimeti%C3%A8re_vieux_de_B%C3%A9ziers_-_tombe_Jean_Labarthe_-_relief.jpg',
       urheber: 'Sukkoria',
       lizenz: 'CC BY-SA 4.0',
       zeigt: 'Grabmal auf dem alten Friedhof von Béziers, Frankreich',
@@ -38,7 +40,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Square and Compasses no G.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Square_and_Compasses_no_G.svg/500px-Square_and_Compasses_no_G.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Square_and_Compasses_no_G.svg/500px-Square_and_Compasses_no_G.svg.png',
       urheber: 'SgtShyGuy',
       lizenz: 'CC0',
       gross: true,
@@ -65,7 +68,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     wikidata: 'Q41726',
     bild: Symbolbild(
       'Loja Maçônica Fraternidade Nº 3, Pelotas, Brasil7.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Loja_Ma%C3%A7%C3%B4nica_Fraternidade_N%C2%BA_3%2C_Pelotas%2C_Brasil7.JPG/500px-Loja_Ma%C3%A7%C3%B4nica_Fraternidade_N%C2%BA_3%2C_Pelotas%2C_Brasil7.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Loja_Ma%C3%A7%C3%B4nica_Fraternidade_N%C2%BA_3%2C_Pelotas%2C_Brasil7.JPG/500px-Loja_Ma%C3%A7%C3%B4nica_Fraternidade_N%C2%BA_3%2C_Pelotas%2C_Brasil7.JPG',
       urheber: 'Eugenio Hansen, OFS',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Giebel einer Loge in Pelotas, Brasilien',
@@ -74,7 +78,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Masonic SquareCompassesG.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Masonic_SquareCompassesG.svg/500px-Masonic_SquareCompassesG.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Masonic_SquareCompassesG.svg/500px-Masonic_SquareCompassesG.svg.png',
       urheber: 'EricCable at English Wikipedia',
       lizenz: 'Public domain',
       gross: true,
@@ -88,7 +93,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     kultur: SymbolKultur.europa,
     herkunft: 'Steinmetzhandwerk, Logen seit dem 18. Jahrhundert',
     asset: 'assets/images/icons3d/rock.webp',
-    bedeutung: 'Der unbehauene Stein steht für den Menschen mit Ecken und Fehlern. '
+    bedeutung:
+        'Der unbehauene Stein steht für den Menschen mit Ecken und Fehlern. '
         'Der behauene Würfel passt in den Bau und steht für das, was durch '
         'Arbeit an sich selbst entsteht.',
     heute: 'Sinnbild des Lehrlings und des Gesellen.',
@@ -99,7 +105,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     wikidata: 'Q41726',
     bild: Symbolbild(
       'RoughAshlar.JPG',
-      klein: 'https://upload.wikimedia.org/wikipedia/commons/3/3f/RoughAshlar.JPG',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/3/3f/RoughAshlar.JPG',
       urheber: 'Comason',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Rauer Stein als Lehrstück der Freimaurer',
@@ -112,7 +119,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     gruppe: 'freimaurer',
     kultur: SymbolKultur.europa,
     herkunft: 'Bauhandwerk, Logen seit dem 18. Jahrhundert',
-    bedeutung: 'Mit der Kelle wird Mörtel verstrichen, der die Steine verbindet. '
+    bedeutung:
+        'Mit der Kelle wird Mörtel verstrichen, der die Steine verbindet. '
         'In der Loge steht sie deshalb für Verschwiegenheit, Güte und das '
         'Verbindende unter Menschen.',
     heute: 'Werkzeug des Meistergrades in vielen Lehrarten.',
@@ -123,7 +131,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     wikidata: 'Q3918600',
     bild: Symbolbild(
       'Masonic trowel used to lay the cornerstone of the Bennington Battle Monument on August 16, 1887, silver - Bennington Museum - Bennington, VT - DSC08690.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Masonic_trowel_used_to_lay_the_cornerstone_of_the_Bennington_Battle_Monument_on_August_16%2C_1887%2C_silver_-_Bennington_Museum_-_Bennington%2C_VT_-_DSC08690.JPG/500px-Masonic_trowel_used_to_lay_the_cornerstone_of_the_Bennington_Battle_Monument_on_August_16%2C_1887%2C_silver_-_Bennington_Museum_-_Bennington%2C_VT_-_DSC08690.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Masonic_trowel_used_to_lay_the_cornerstone_of_the_Bennington_Battle_Monument_on_August_16%2C_1887%2C_silver_-_Bennington_Museum_-_Bennington%2C_VT_-_DSC08690.JPG/500px-Masonic_trowel_used_to_lay_the_cornerstone_of_the_Bennington_Battle_Monument_on_August_16%2C_1887%2C_silver_-_Bennington_Museum_-_Bennington%2C_VT_-_DSC08690.JPG',
       urheber: 'Daderot',
       lizenz: 'Public domain',
       zeigt: 'Silberne Kelle von der Grundsteinlegung des Denkmals in '
@@ -140,7 +149,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     kultur: SymbolKultur.europa,
     herkunft: 'Arbeitskleidung der Steinmetze, seit dem 18. Jahrhundert '
         'Logentracht',
-    bedeutung: 'Der weiße Schurz erinnert an die Arbeitsschürze der Bauleute. Er '
+    bedeutung:
+        'Der weiße Schurz erinnert an die Arbeitsschürze der Bauleute. Er '
         'steht für Arbeit, und seine Farbe für eine reine Absicht. '
         'Verzierungen zeigen Grad und Amt an.',
     heute: 'Wird bei Logentreffen getragen.',
@@ -151,7 +161,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     wikidata: 'Q1340150',
     bild: Symbolbild(
       'Masonic Apron of Meriwether Lewis.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Masonic_Apron_of_Meriwether_Lewis.jpg/500px-Masonic_Apron_of_Meriwether_Lewis.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Masonic_Apron_of_Meriwether_Lewis.jpg/500px-Masonic_Apron_of_Meriwether_Lewis.jpg',
       urheber: 'Unbekannt',
       lizenz: 'Public domain',
       zeigt: 'Schurz von Meriwether Lewis',
@@ -167,13 +178,15 @@ const symboleFreimaurer = <Symbolzeichen>[
     kultur: SymbolKultur.judentum,
     herkunft: 'Tempel Salomos nach der Bibel, 1. Buch der Könige 7',
     asset: 'assets/images/icons3d/temple.webp',
-    bedeutung: 'Zwei Bronzesäulen standen nach der Bibel vor dem Tempel Salomos. '
+    bedeutung:
+        'Zwei Bronzesäulen standen nach der Bibel vor dem Tempel Salomos. '
         'Die Namen werden meist als „er richtet auf“ und „in ihm ist '
         'Stärke“ gedeutet. In Logen rahmen sie den Eingang.',
     heute: 'Säulenpaar in Logenräumen, auch auf der Tarotkarte der '
         'Hohepriesterin.',
     wo: 'An Logeneingängen und im Tarot',
-    erzaehlt: 'Säulen mit diesen Namen im Würzburger Dom sollen beweisen, dass es '
+    erzaehlt:
+        'Säulen mit diesen Namen im Würzburger Dom sollen beweisen, dass es '
         'schon im Mittelalter Freimaurer gab.',
     bekannt: 'Die beiden Säulen gibt es wirklich. Sie beziehen sich auf die '
         'Bibel; Logen im heutigen Sinn entstanden erst später.',
@@ -183,7 +196,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     wikidata: 'Q379458',
     bild: Symbolbild(
       'Jachin and Boaz; or, an authentic key to the door of free-masonry, both ancient and modern Fleuron T130392-1.png',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Jachin_and_Boaz%3B_or%2C_an_authentic_key_to_the_door_of_free-masonry%2C_both_ancient_and_modern_Fleuron_T130392-1.png/500px-Jachin_and_Boaz%3B_or%2C_an_authentic_key_to_the_door_of_free-masonry%2C_both_ancient_and_modern_Fleuron_T130392-1.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Jachin_and_Boaz%3B_or%2C_an_authentic_key_to_the_door_of_free-masonry%2C_both_ancient_and_modern_Fleuron_T130392-1.png/500px-Jachin_and_Boaz%3B_or%2C_an_authentic_key_to_the_door_of_free-masonry%2C_both_ancient_and_modern_Fleuron_T130392-1.png',
       urheber: 'R. S.',
       lizenz: 'Public domain',
       zeigt: 'Druck aus dem Buch „Jachin and Boaz“, 18. Jahrhundert',
@@ -198,13 +212,16 @@ const symboleFreimaurer = <Symbolzeichen>[
     gruppe: 'freimaurer',
     kultur: SymbolKultur.europa,
     herkunft: 'Logenräume seit dem 18. Jahrhundert',
-    bedeutung: 'Der schwarz und weiß gewürfelte Boden steht für die Gegensätze des '
+    bedeutung:
+        'Der schwarz und weiß gewürfelte Boden steht für die Gegensätze des '
         'Lebens: Licht und Dunkel, Freude und Leid. Man geht über beides.',
     heute: 'Boden oder Teppich im Logenraum.',
     wo: 'In Logenhäusern',
-    erzaehlt: 'Schachbrettböden in Filmen und Musikvideos werden oft als geheimes '
+    erzaehlt:
+        'Schachbrettböden in Filmen und Musikvideos werden oft als geheimes '
         'Logenzeichen gedeutet.',
-    bekannt: 'Das Muster ist seit der Antike ein üblicher Bodenbelag und findet '
+    bekannt:
+        'Das Muster ist seit der Antike ein üblicher Bodenbelag und findet '
         'sich in Kirchen, Schlössern und Küchen.',
     aehnlich: ['jachin_boas', 'yin_yang'],
     such: ['schachbrett', 'boden', 'schwarz weiß'],
@@ -212,7 +229,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     wikidata: 'Q41726',
     bild: Symbolbild(
       'Masonic Lodge interior, Town, Beamish Museum, 20 October 2007 (2).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Masonic_Lodge_interior%2C_Town%2C_Beamish_Museum%2C_20_October_2007_%282%29.jpg/500px-Masonic_Lodge_interior%2C_Town%2C_Beamish_Museum%2C_20_October_2007_%282%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Masonic_Lodge_interior%2C_Town%2C_Beamish_Museum%2C_20_October_2007_%282%29.jpg/500px-Masonic_Lodge_interior%2C_Town%2C_Beamish_Museum%2C_20_October_2007_%282%29.jpg',
       urheber: 'Richard Corfield',
       lizenz: 'CC BY 2.0',
       zeigt: 'Logenraum im Freilichtmuseum Beamish, England',
@@ -232,7 +250,8 @@ const symboleFreimaurer = <Symbolzeichen>[
         'für Hoffnung.',
     heute: 'Beigabe bei Trauerfeiern von Logen.',
     wo: 'Auf Todesanzeigen und Grabsteinen von Freimaurern',
-    bekannt: 'Die Geschichte vom erschlagenen Baumeister ist eine Erzählung der '
+    bekannt:
+        'Die Geschichte vom erschlagenen Baumeister ist eine Erzählung der '
         'Logen. Die Bibel kennt Hiram, aber nicht diesen Mord.',
     aehnlich: ['lebensbaum', 'lorbeerkranz'],
     such: ['zweig', 'hiram', 'grab'],
@@ -240,7 +259,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     wikidata: 'Q5861969',
     bild: Symbolbild(
       'Acacia aulacocarpa tree.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Acacia_aulacocarpa_tree.jpg/500px-Acacia_aulacocarpa_tree.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Acacia_aulacocarpa_tree.jpg/500px-Acacia_aulacocarpa_tree.jpg',
       urheber: 'Ethel Aardvark',
       lizenz: 'CC BY 3.0',
       foto: true,
@@ -266,7 +286,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     wikidata: 'Q350060',
     bild: Symbolbild(
       'Level (Senior Warden) collar jewel, Liskeard Masonic Hall, Cornwall - September 2026.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Level_%28Senior_Warden%29_collar_jewel%2C_Liskeard_Masonic_Hall%2C_Cornwall_-_September_2026.jpg/500px-Level_%28Senior_Warden%29_collar_jewel%2C_Liskeard_Masonic_Hall%2C_Cornwall_-_September_2026.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Level_%28Senior_Warden%29_collar_jewel%2C_Liskeard_Masonic_Hall%2C_Cornwall_-_September_2026.jpg/500px-Level_%28Senior_Warden%29_collar_jewel%2C_Liskeard_Masonic_Hall%2C_Cornwall_-_September_2026.jpg',
       urheber: 'Mutney',
       lizenz: 'CC BY 4.0',
       zeigt: 'Amtszeichen einer Loge in Liskeard, Cornwall',
@@ -281,7 +302,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     kultur: SymbolKultur.europa,
     herkunft: 'Logen des 18. Jahrhunderts',
     zeichen: '★',
-    bedeutung: 'Ein fünfzackiger Stern mit Flammen oder Strahlen, häufig mit einem '
+    bedeutung:
+        'Ein fünfzackiger Stern mit Flammen oder Strahlen, häufig mit einem '
         'G in der Mitte. Er gilt als Licht, das dem Gesellen den Weg zeigt.',
     heute: 'Schmuck in Logenräumen.',
     wo: 'Auf Logenteppichen und Lampen',
@@ -291,7 +313,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     wikidata: 'Q182186',
     bild: Symbolbild(
       'Vlammende Ster.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Vlammende_Ster.svg/500px-Vlammende_Ster.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Vlammende_Ster.svg/500px-Vlammende_Ster.svg.png',
       urheber: 'Rinke 80',
       lizenz: 'CC0',
       gross: true,
@@ -304,12 +327,14 @@ const symboleFreimaurer = <Symbolzeichen>[
     gruppe: 'freimaurer',
     kultur: SymbolKultur.europa,
     herkunft: 'Antikes Bild des Fleißes, Logen im 18. Jahrhundert',
-    bedeutung: 'Viele Bienen schaffen zusammen, was keine allein kann. Der Korb '
+    bedeutung:
+        'Viele Bienen schaffen zusammen, was keine allein kann. Der Korb '
         'steht deshalb für Fleiß und Gemeinschaft.',
     heute: 'Wappenzeichen von Utah und altes Logo von Sparkassen und '
         'Genossenschaften.',
     wo: 'Auf Logenbildern, Wappen und alten Bankgebäuden',
-    bekannt: 'Utah übernahm den Korb von den Mormonen, die ihr Gebiet „Deseret“ '
+    bekannt:
+        'Utah übernahm den Korb von den Mormonen, die ihr Gebiet „Deseret“ '
         'nannten. Das Wort steht im Buch Mormon für die Honigbiene.',
     aehnlich: ['biene'],
     such: ['honig', 'fleiß', 'utah'],
@@ -317,7 +342,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     wikidata: 'Q165107',
     bild: Symbolbild(
       'Washington Monument Deseret Stone in 2000.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Washington_Monument_Deseret_Stone_in_2000.jpg/500px-Washington_Monument_Deseret_Stone_in_2000.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Washington_Monument_Deseret_Stone_in_2000.jpg/500px-Washington_Monument_Deseret_Stone_in_2000.jpg',
       urheber: 'National Park Service',
       lizenz: 'Public domain',
       zeigt: 'Gedenkstein aus Utah im Washington Monument, 1853',
@@ -332,7 +358,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     gruppe: 'freimaurer',
     kultur: SymbolKultur.judentum,
     herkunft: 'Bibel, 1. Buch Mose 28',
-    bedeutung: 'Jakob sieht im Traum eine Leiter zum Himmel, auf der Engel auf und '
+    bedeutung:
+        'Jakob sieht im Traum eine Leiter zum Himmel, auf der Engel auf und '
         'ab steigen. Sie steht für die Verbindung von Erde und Himmel. Auf '
         'Logenteppichen tragen die Sprossen Tugenden wie Glaube, Hoffnung '
         'und Liebe.',
@@ -344,7 +371,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     wikidata: 'Q607715',
     bild: Symbolbild(
       'Blake jacobsladder.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Blake_jacobsladder.jpg/500px-Blake_jacobsladder.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Blake_jacobsladder.jpg/500px-Blake_jacobsladder.jpg',
       urheber: 'William Blake',
       lizenz: 'Public domain',
       zeigt: 'William Blake: Jakobs Traum',
@@ -376,7 +404,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     wikidata: 'Q273383',
     bild: Symbolbild(
       'Skull mural, Camborne Masonic Hall, Cornwall - April 2024.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Skull_mural%2C_Camborne_Masonic_Hall%2C_Cornwall_-_April_2024.jpg/500px-Skull_mural%2C_Camborne_Masonic_Hall%2C_Cornwall_-_April_2024.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Skull_mural%2C_Camborne_Masonic_Hall%2C_Cornwall_-_April_2024.jpg/500px-Skull_mural%2C_Camborne_Masonic_Hall%2C_Cornwall_-_April_2024.jpg',
       urheber: 'Mutney',
       lizenz: 'CC0',
       zeigt: 'Wandmalerei im Logenhaus von Camborne, Cornwall',
@@ -392,7 +421,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     kultur: SymbolKultur.europa,
     herkunft: 'Englische und französische Logen, 18. Jahrhundert',
     asset: 'assets/images/icons3d/scroll.webp',
-    bedeutung: 'Der Teppich in der Mitte des Raums zeigt die Werkzeuge und Bilder '
+    bedeutung:
+        'Der Teppich in der Mitte des Raums zeigt die Werkzeuge und Bilder '
         'eines Grades. Früher zeichnete man sie mit Kreide auf den Boden '
         'und wischte sie danach weg.',
     heute: 'Liegt bei der Arbeit in der Loge aus.',
@@ -402,7 +432,8 @@ const symboleFreimaurer = <Symbolzeichen>[
     wikidata: 'Q4284138',
     bild: Symbolbild(
       'Unknown artist - Tracing Board - D2008-51 - Museum of Freemasonry.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Unknown_artist_-_Tracing_Board_-_D2008-51_-_Museum_of_Freemasonry.jpg/500px-Unknown_artist_-_Tracing_Board_-_D2008-51_-_Museum_of_Freemasonry.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Unknown_artist_-_Tracing_Board_-_D2008-51_-_Museum_of_Freemasonry.jpg/500px-Unknown_artist_-_Tracing_Board_-_D2008-51_-_Museum_of_Freemasonry.jpg',
       urheber: 'anonymous',
       lizenz: 'Public domain',
       zeigt: 'Alte Arbeitstafel, Museum of Freemasonry, London',

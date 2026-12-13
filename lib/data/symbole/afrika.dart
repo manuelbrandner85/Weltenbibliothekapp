@@ -22,7 +22,8 @@ const symboleAfrika = <Symbolzeichen>[
     wikidata: 'Q1413952',
     bild: Symbolbild(
       'Akan MHNT.ETH.2010.25.161.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Akan_MHNT.ETH.2010.25.161.jpg/500px-Akan_MHNT.ETH.2010.25.161.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Akan_MHNT.ETH.2010.25.161.jpg/500px-Akan_MHNT.ETH.2010.25.161.jpg',
       urheber: 'Roger Culos',
       lizenz: 'CC BY-SA 4.0',
       zeigt: 'Goldgewicht der Akan, Museum Toulouse',
@@ -37,7 +38,8 @@ const symboleAfrika = <Symbolzeichen>[
     gruppe: 'afrika',
     kultur: SymbolKultur.afrika,
     herkunft: 'Ghana, Akan',
-    bedeutung: 'Das Zeichen sagt: Nur Gott. Es steht für die Allmacht Gottes und '
+    bedeutung:
+        'Das Zeichen sagt: Nur Gott. Es steht für die Allmacht Gottes und '
         'ist das beliebteste Adinkra-Zeichen.',
     heute: 'Auf Schmuck, Stoffen und an Kirchen Ghanas.',
     wo: 'Auf Geld, Möbeln und Plastikstühlen',
@@ -46,17 +48,20 @@ const symboleAfrika = <Symbolzeichen>[
     wikidata: 'Q97141628',
     bild: Symbolbild(
       'Djembe.Ghana.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Djembe.Ghana.jpg/500px-Djembe.Ghana.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Djembe.Ghana.jpg/500px-Djembe.Ghana.jpg',
       urheber: 'ZSM',
       lizenz: 'CC BY 3.0',
-      zeigt: 'Geschnitzte Trommel aus Ahwiaa, Ghana. Das Zeichen sitzt unten am '
+      zeigt:
+          'Geschnitzte Trommel aus Ahwiaa, Ghana. Das Zeichen sitzt unten am '
           'Fuß',
       foto: true,
       gross: true,
     ),
     zeichnung: Symbolbild(
       'Gye Nyame (Adinkra Symbol).svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Gye_Nyame_%28Adinkra_Symbol%29.svg/500px-Gye_Nyame_%28Adinkra_Symbol%29.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Gye_Nyame_%28Adinkra_Symbol%29.svg/500px-Gye_Nyame_%28Adinkra_Symbol%29.svg.png',
       urheber: 'kasahorow from Openclipart',
       lizenz: 'CC0',
       gross: true,
@@ -79,7 +84,8 @@ const symboleAfrika = <Symbolzeichen>[
     wikidata: 'Q97155923',
     bild: Symbolbild(
       'Adinkra 1825.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Adinkra_1825.jpg/500px-Adinkra_1825.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Adinkra_1825.jpg/500px-Adinkra_1825.jpg',
       urheber: 'Unbekannt',
       lizenz: 'Public domain',
       zeigt: 'Adinkra-Tuch mit vielen Zeichen aus Ghana',
@@ -89,7 +95,8 @@ const symboleAfrika = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Adinkrahene.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Adinkrahene.svg/500px-Adinkrahene.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Adinkrahene.svg/500px-Adinkrahene.svg.png',
       urheber: 'Pablo Busatto',
       lizenz: 'Public domain',
       gross: true,
@@ -102,7 +109,8 @@ const symboleAfrika = <Symbolzeichen>[
     gruppe: 'afrika',
     kultur: SymbolKultur.afrika,
     herkunft: 'Ghana, Akan',
-    bedeutung: 'Vier eingerollte Widderhörner stehen für Stärke, die bescheiden '
+    bedeutung:
+        'Vier eingerollte Widderhörner stehen für Stärke, die bescheiden '
         'bleibt. Der Widder kämpft hart und lässt sich doch führen.',
     heute: 'Auf Stoffen und in Schulwappen.',
     wo: 'Auf Adinkra-Tüchern',
@@ -111,7 +119,8 @@ const symboleAfrika = <Symbolzeichen>[
     wikidata: 'Q97104489',
     bild: Symbolbild(
       'AdinkraCalabashStamps.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/AdinkraCalabashStamps.jpg/500px-AdinkraCalabashStamps.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/AdinkraCalabashStamps.jpg/500px-AdinkraCalabashStamps.jpg',
       urheber: 'ArtProf',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Druckstempel aus Kalebassen in Ntonso, Ghana',
@@ -120,7 +129,8 @@ const symboleAfrika = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Dwennimmen.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Dwennimmen.svg/500px-Dwennimmen.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Dwennimmen.svg/500px-Dwennimmen.svg.png',
       urheber: 'Pablo Busatto',
       lizenz: 'Public domain',
       gross: true,
@@ -133,7 +143,8 @@ const symboleAfrika = <Symbolzeichen>[
     gruppe: 'afrika',
     kultur: SymbolKultur.afrika,
     herkunft: 'Ghana, Akan',
-    bedeutung: 'Der Holzkamm steht für Schönheit, Pflege und weibliche Güter wie '
+    bedeutung:
+        'Der Holzkamm steht für Schönheit, Pflege und weibliche Güter wie '
         'Geduld und Fürsorge.',
     heute: 'Auf Stoffen und Schmuck.',
     wo: 'Auf Adinkra-Tüchern',
@@ -142,7 +153,8 @@ const symboleAfrika = <Symbolzeichen>[
     wikidata: 'Q98690329',
     bild: Symbolbild(
       'Brooklyn Museum 77.79.2 Comb with Head Sankofa Bird and Clenched Fist.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Brooklyn_Museum_77.79.2_Comb_with_Head_Sankofa_Bird_and_Clenched_Fist.jpg/500px-Brooklyn_Museum_77.79.2_Comb_with_Head_Sankofa_Bird_and_Clenched_Fist.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Brooklyn_Museum_77.79.2_Comb_with_Head_Sankofa_Bird_and_Clenched_Fist.jpg/500px-Brooklyn_Museum_77.79.2_Comb_with_Head_Sankofa_Bird_and_Clenched_Fist.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC BY 3.0',
       zeigt: 'Kamm der Akan, Brooklyn Museum',
@@ -151,7 +163,8 @@ const symboleAfrika = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Duafe.png',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Duafe.png/500px-Duafe.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Duafe.png/500px-Duafe.png',
       urheber: 'Cropped by Pablo Busatto . Original file: Bosomba Amosah .',
       lizenz: 'Public domain',
     ),
@@ -172,7 +185,8 @@ const symboleAfrika = <Symbolzeichen>[
     wikidata: 'Q357360',
     bild: Symbolbild(
       'Adinkra printing.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Adinkra_printing.jpg/500px-Adinkra_printing.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Adinkra_printing.jpg/500px-Adinkra_printing.jpg',
       urheber: 'ZSM',
       lizenz: 'CC BY 3.0',
       zeigt: 'Druck von Adinkra-Zeichen auf Stoff in Ghana',
@@ -182,7 +196,8 @@ const symboleAfrika = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Eban (Adinkra).png',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Eban_%28Adinkra%29.png/500px-Eban_%28Adinkra%29.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Eban_%28Adinkra%29.png/500px-Eban_%28Adinkra%29.png',
       urheber: 'Cropped by Pablo Busatto . Original file: Bosomba Amosah .',
       lizenz: 'CC BY-SA 4.0',
     ),
@@ -194,7 +209,8 @@ const symboleAfrika = <Symbolzeichen>[
     gruppe: 'afrika',
     kultur: SymbolKultur.afrika,
     herkunft: 'Ghana, Akan',
-    bedeutung: 'Zwei Krokodile teilen einen Bauch und streiten doch ums Futter. '
+    bedeutung:
+        'Zwei Krokodile teilen einen Bauch und streiten doch ums Futter. '
         'Das Zeichen mahnt zu Gemeinschaft und Einigkeit.',
     heute: 'In Politik und Kunst Ghanas.',
     wo: 'Auf Goldgewichten und Stoffen',
@@ -203,7 +219,8 @@ const symboleAfrika = <Symbolzeichen>[
     wikidata: 'Q98690338',
     bild: Symbolbild(
       'Akan MHNT.ETH.2010.25.094.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Akan_MHNT.ETH.2010.25.094.jpg/500px-Akan_MHNT.ETH.2010.25.094.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Akan_MHNT.ETH.2010.25.094.jpg/500px-Akan_MHNT.ETH.2010.25.094.jpg',
       urheber: 'Roger Culos',
       lizenz: 'CC BY-SA 4.0',
       zeigt: 'Goldgewicht der Akan mit zwei verbundenen Krokodilen, Museum '
@@ -213,7 +230,8 @@ const symboleAfrika = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Funtunfunefu denkyemfunefu.png',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Funtunfunefu_denkyemfunefu.png/500px-Funtunfunefu_denkyemfunefu.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Funtunfunefu_denkyemfunefu.png/500px-Funtunfunefu_denkyemfunefu.png',
       urheber: 'Cropped by Pablo Busatto . Original file: Bosomba Amosah .',
       lizenz: 'Public domain',
     ),
@@ -235,7 +253,8 @@ const symboleAfrika = <Symbolzeichen>[
     wikidata: 'Q97141006',
     bild: Symbolbild(
       'Brooklyn Museum 74.218.24 Sword Gold Weight.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Brooklyn_Museum_74.218.24_Sword_Gold_Weight.jpg/500px-Brooklyn_Museum_74.218.24_Sword_Gold_Weight.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Brooklyn_Museum_74.218.24_Sword_Gold_Weight.jpg/500px-Brooklyn_Museum_74.218.24_Sword_Gold_Weight.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC BY 3.0',
       zeigt: 'Goldgewicht der Akan in Form eines Schwerts, Brooklyn Museum',
@@ -244,7 +263,8 @@ const symboleAfrika = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Akofena.png',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Akofena.png/500px-Akofena.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Akofena.png/500px-Akofena.png',
       urheber: 'Cropped by Pablo Busatto . Original file: Bosomba Amosah .',
       lizenz: 'Public domain',
     ),
@@ -256,11 +276,13 @@ const symboleAfrika = <Symbolzeichen>[
     gruppe: 'afrika',
     kultur: SymbolKultur.afrika,
     herkunft: 'Ghana, Aschanti, um 1700',
-    bedeutung: 'Der Stuhl soll vom Himmel gefallen sein und die Seele des Volkes '
+    bedeutung:
+        'Der Stuhl soll vom Himmel gefallen sein und die Seele des Volkes '
         'enthalten. Niemand sitzt darauf, nicht einmal der König.',
     heute: 'Bei Festen der Aschanti.',
     wo: 'Auf der Flagge der Aschanti',
-    bekannt: 'Als der britische Gouverneur sich 1900 daraufsetzen wollte, begann '
+    bekannt:
+        'Als der britische Gouverneur sich 1900 daraufsetzen wollte, begann '
         'ein Aufstand, geführt von Yaa Asantewaa.',
     aehnlich: ['akofena', 'krone'],
     such: ['aschanti', 'thron', 'seele'],
@@ -268,7 +290,8 @@ const symboleAfrika = <Symbolzeichen>[
     wikidata: 'Q1471870',
     bild: Symbolbild(
       'Golden stool 31 January 1935.jpg',
-      klein: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Golden_stool_31_January_1935.jpg',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/a/a3/Golden_stool_31_January_1935.jpg',
       urheber: 'UK gov',
       lizenz: 'Public domain',
       foto: true,
@@ -293,7 +316,8 @@ const symboleAfrika = <Symbolzeichen>[
     wikidata: 'Q180084',
     bild: Symbolbild(
       'Ife Kings Head.jpg',
-      klein: 'https://upload.wikimedia.org/wikipedia/commons/b/b2/Ife_Kings_Head.jpg',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/b/b2/Ife_Kings_Head.jpg',
       urheber: 'User:Ukabia',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -310,14 +334,16 @@ const symboleAfrika = <Symbolzeichen>[
         'Einen Teil kannten nur Mitglieder des Ekpe-Bundes.',
     heute: 'In Kunst und Mode, im Film „Black Panther“.',
     wo: 'Auf Stoffen, Kalebassen und Haut',
-    bekannt: 'Zeichen aus dieser Schrift gelangten mit Verschleppten nach Kuba.',
+    bekannt:
+        'Zeichen aus dieser Schrift gelangten mit Verschleppten nach Kuba.',
     aehnlich: ['sankofa', 'veve'],
     such: ['schrift', 'geheimbund', 'nigeria'],
     wiki: 'Nsibidi-Schrift',
     wikidata: 'Q1707730',
     bild: Symbolbild(
       'Brooklyn Museum 1990.132.6 Ukara Cloth.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Brooklyn_Museum_1990.132.6_Ukara_Cloth.jpg/500px-Brooklyn_Museum_1990.132.6_Ukara_Cloth.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Brooklyn_Museum_1990.132.6_Ukara_Cloth.jpg/500px-Brooklyn_Museum_1990.132.6_Ukara_Cloth.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC BY 3.0',
       zeigt: 'Ukara-Tuch der Igbo, Brooklyn Museum',
@@ -326,7 +352,8 @@ const symboleAfrika = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Nsibidi autonym.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Nsibidi_autonym.svg/500px-Nsibidi_autonym.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Nsibidi_autonym.svg/500px-Nsibidi_autonym.svg.png',
       urheber: 'Elphinstone Dayrell',
       lizenz: 'Public domain',
       gross: true,
@@ -338,7 +365,8 @@ const symboleAfrika = <Symbolzeichen>[
     gruppe: 'afrika',
     kultur: SymbolKultur.afrika,
     herkunft: 'Kongo, etwa 20.000 Jahre alt',
-    bedeutung: 'Auf einem Knochen stehen Kerben in Gruppen. Er gilt als eines der '
+    bedeutung:
+        'Auf einem Knochen stehen Kerben in Gruppen. Er gilt als eines der '
         'ältesten Zeugnisse des Zählens.',
     heute: 'In Museen und Büchern zur Mathematik.',
     wo: 'In Brüssel',
@@ -351,7 +379,8 @@ const symboleAfrika = <Symbolzeichen>[
     wikidata: 'Q1077717',
     bild: Symbolbild(
       'Os d\'Ishango IRSNB.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Os_d%27Ishango_IRSNB.JPG/500px-Os_d%27Ishango_IRSNB.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Os_d%27Ishango_IRSNB.JPG/500px-Os_d%27Ishango_IRSNB.JPG',
       urheber: 'Ben2',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Knochen von Ishango',
@@ -366,7 +395,8 @@ const symboleAfrika = <Symbolzeichen>[
     gruppe: 'afrika',
     kultur: SymbolKultur.afrika,
     herkunft: 'Südliches Afrika, Jahrtausende alt',
-    bedeutung: 'Die größte Antilope spielt in Ritualen der San eine Hauptrolle. '
+    bedeutung:
+        'Die größte Antilope spielt in Ritualen der San eine Hauptrolle. '
         'Ihr Bild steht für Kraft, die Heiler im Trancetanz suchen.',
     heute: 'Das Wappen Südafrikas greift die Felskunst der San auf.',
     wo: 'In den Drakensbergen',
@@ -376,7 +406,8 @@ const symboleAfrika = <Symbolzeichen>[
     wikidata: 'Q216815',
     bild: Symbolbild(
       'ELANDS - San rock paintings at Eland Cave, Cathedral Peak, South Africa, 2017.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/ELANDS_-_San_rock_paintings_at_Eland_Cave%2C_Cathedral_Peak%2C_South_Africa%2C_2017.jpg/500px-ELANDS_-_San_rock_paintings_at_Eland_Cave%2C_Cathedral_Peak%2C_South_Africa%2C_2017.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/ELANDS_-_San_rock_paintings_at_Eland_Cave%2C_Cathedral_Peak%2C_South_Africa%2C_2017.jpg/500px-ELANDS_-_San_rock_paintings_at_Eland_Cave%2C_Cathedral_Peak%2C_South_Africa%2C_2017.jpg',
       urheber: 'Josep M. Gracia',
       lizenz: 'CC BY-SA 4.0',
       zeigt: 'Felsbilder der San in der Eland Cave, Drakensberge',
@@ -403,7 +434,8 @@ const symboleAfrika = <Symbolzeichen>[
     wikidata: 'Q129962',
     bild: Symbolbild(
       'National Museum of Ethnology, Osaka - Love letter made of beads - Zulu people in South Africa - Collected in 1996.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/National_Museum_of_Ethnology%2C_Osaka_-_Love_letter_made_of_beads_-_Zulu_people_in_South_Africa_-_Collected_in_1996.jpg/500px-National_Museum_of_Ethnology%2C_Osaka_-_Love_letter_made_of_beads_-_Zulu_people_in_South_Africa_-_Collected_in_1996.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/National_Museum_of_Ethnology%2C_Osaka_-_Love_letter_made_of_beads_-_Zulu_people_in_South_Africa_-_Collected_in_1996.jpg/500px-National_Museum_of_Ethnology%2C_Osaka_-_Love_letter_made_of_beads_-_Zulu_people_in_South_Africa_-_Collected_in_1996.jpg',
       urheber: 'Yanajin33',
       lizenz: 'CC BY-SA 3.0',
       foto: true,

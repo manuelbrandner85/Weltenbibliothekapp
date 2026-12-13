@@ -261,8 +261,8 @@ class _SymbolDesTages extends StatelessWidget {
         child: WBPanel(
           world: WBWorld.vorhang,
           padding: const EdgeInsets.all(14),
-          onTap: () => unawaited(
-              symbolGeh(context, SymbolDetailScreen(symbol: symbol))),
+          onTap: () =>
+              unawaited(symbolGeh(context, SymbolDetailScreen(symbol: symbol))),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             SymbolBildFlaeche.klein(symbol, width: 96, height: 96),
             const SizedBox(width: 14),

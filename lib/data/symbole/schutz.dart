@@ -20,7 +20,8 @@ const symboleSchutz = <Symbolzeichen>[
     heute: 'Bei Wicca, in Flaggen wie der Marokkos und als Schmuck.',
     wo: 'An Kirchen, Haustüren und Wiegen',
     erzaehlt: 'Der Stern soll von jeher Teufelszeichen sein.',
-    bekannt: 'Die Deutung „Spitze oben gut, Spitze unten böse“ geht auf Éliphas '
+    bekannt:
+        'Die Deutung „Spitze oben gut, Spitze unten böse“ geht auf Éliphas '
         'Lévi im 19. Jahrhundert zurück. Leonardos berühmter Mann steht in '
         'Kreis und Quadrat; in einen Fünfstern zeichnete Agrippa von '
         'Nettesheim den Menschen.',
@@ -30,7 +31,8 @@ const symboleSchutz = <Symbolzeichen>[
     wikidata: 'Q182186',
     bild: Symbolbild(
       'Drudenfuss 1639.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Drudenfuss_1639.jpg/500px-Drudenfuss_1639.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Drudenfuss_1639.jpg/500px-Drudenfuss_1639.jpg',
       urheber: 'Ramessos',
       lizenz: 'Public domain',
       zeigt: 'Drudenfuß an einem Haus in Ahrweiler, 1639',
@@ -39,7 +41,8 @@ const symboleSchutz = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Pentagram.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Pentagram.svg/500px-Pentagram.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Pentagram.svg/500px-Pentagram.svg.png',
       urheber: 'ineligible',
       lizenz: 'Public domain',
       gross: true,
@@ -54,7 +57,8 @@ const symboleSchutz = <Symbolzeichen>[
     herkunft: 'Mittelmeerraum, Augenperlen seit dem 1. Jahrtausend v. Chr.',
     zeichen: '🧿',
     asset: 'assets/images/icons3d/eye.webp',
-    bedeutung: 'Das blaue Glasauge wirft den bösen Blick zurück. Man glaubt, dass '
+    bedeutung:
+        'Das blaue Glasauge wirft den bösen Blick zurück. Man glaubt, dass '
         'Neid und übermäßiges Lob schaden können.',
     heute: 'An Türen, Autos und Babykleidung.',
     wo: 'In der Türkei, Griechenland und Nordafrika',
@@ -65,7 +69,8 @@ const symboleSchutz = <Symbolzeichen>[
     wikidata: 'Q582742',
     bild: Symbolbild(
       'Blue eyes.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Blue_eyes.JPG/500px-Blue_eyes.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Blue_eyes.JPG/500px-Blue_eyes.JPG',
       urheber: 'FocalPoint',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -78,11 +83,13 @@ const symboleSchutz = <Symbolzeichen>[
     gruppe: 'schutz',
     kultur: SymbolKultur.europa,
     herkunft: 'Europa, seit dem Mittelalter',
-    bedeutung: 'Eisen galt als Schutz gegen Geister, und ein Pferd war wertvoll. '
+    bedeutung:
+        'Eisen galt als Schutz gegen Geister, und ein Pferd war wertvoll. '
         'Das gefundene Hufeisen brachte deshalb Glück.',
     heute: 'An Türen, Autos und auf Glückwunschkarten.',
     wo: 'Über Stalltüren',
-    erzaehlt: 'Nur mit der Öffnung nach oben soll das Glück nicht herausfallen.',
+    erzaehlt:
+        'Nur mit der Öffnung nach oben soll das Glück nicht herausfallen.',
     bekannt: 'In manchen Gegenden hängt man es genau andersherum, damit das '
         'Glück auf die Eintretenden fließt.',
     aehnlich: ['pferd', 'kleeblatt', 'glueckscent'],
@@ -91,8 +98,10 @@ const symboleSchutz = <Symbolzeichen>[
     wikidata: 'Q192130',
     bild: Symbolbild(
       'Horseshoe lucky on door.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Horseshoe_lucky_on_door.jpg/500px-Horseshoe_lucky_on_door.jpg',
-      urheber: 'No machine-readable author provided. Man vyi assumed (based on copyright claims)',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Horseshoe_lucky_on_door.jpg/500px-Horseshoe_lucky_on_door.jpg',
+      urheber:
+          'No machine-readable author provided. Man vyi assumed (based on copyright claims)',
       lizenz: 'Public domain',
       foto: true,
       gross: true,
@@ -110,7 +119,8 @@ const symboleSchutz = <Symbolzeichen>[
     heute: 'Bei Zauberkünstlern.',
     wo: 'Auf alten Amuletten',
     erzaehlt: 'Es soll aramäisch sein: „Ich erschaffe, während ich spreche“.',
-    bekannt: 'Das wird oft erzählt, sicher ist es nicht. Die Herkunft des Wortes '
+    bekannt:
+        'Das wird oft erzählt, sicher ist es nicht. Die Herkunft des Wortes '
         'ist ungeklärt.',
     aehnlich: ['salomonsiegel', 'sator'],
     such: ['zauberwort', 'fieber', 'amulett'],
@@ -118,10 +128,12 @@ const symboleSchutz = <Symbolzeichen>[
     wikidata: 'Q205177',
     bild: Symbolbild(
       'Hebrew MS 19 Wellcome L0023928.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Hebrew_MS_19_Wellcome_L0023928.jpg/500px-Hebrew_MS_19_Wellcome_L0023928.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Hebrew_MS_19_Wellcome_L0023928.jpg/500px-Hebrew_MS_19_Wellcome_L0023928.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC BY 4.0',
-      zeigt: 'Hebräische Handschrift mit Amulett-Rezepten. Rechts steht das Wort '
+      zeigt:
+          'Hebräische Handschrift mit Amulett-Rezepten. Rechts steht das Wort '
           'als Schwindform',
       foto: true,
       gross: true,
@@ -134,12 +146,14 @@ const symboleSchutz = <Symbolzeichen>[
     gruppe: 'schutz',
     kultur: SymbolKultur.antike,
     herkunft: 'Pompeji, vor 79 n. Chr.',
-    bedeutung: 'Fünf lateinische Wörter lassen sich von allen Seiten gleich lesen. '
+    bedeutung:
+        'Fünf lateinische Wörter lassen sich von allen Seiten gleich lesen. '
         'Im Mittelalter schützte das Quadrat vor Feuer und Krankheit.',
     heute: 'In Schmuck und im Film „Tenet“.',
     wo: 'An Kirchen und Häusern',
     erzaehlt: 'Es soll ein geheimes „Vaterunser“ der ersten Christen sein.',
-    bekannt: 'Die Buchstaben ergeben tatsächlich zweimal „Paternoster“ mit A und '
+    bekannt:
+        'Die Buchstaben ergeben tatsächlich zweimal „Paternoster“ mit A und '
         'O. Da das Quadrat schon in Pompeji stand, bleibt offen, ob das '
         'Absicht war.',
     aehnlich: ['abrakadabra', 'magisches_quadrat'],
@@ -148,7 +162,8 @@ const symboleSchutz = <Symbolzeichen>[
     wikidata: 'Q41898',
     bild: Symbolbild(
       'Rotas square from Cirencester.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Rotas_square_from_Cirencester.jpg/500px-Rotas_square_from_Cirencester.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Rotas_square_from_Cirencester.jpg/500px-Rotas_square_from_Cirencester.jpg',
       urheber: 'Throwawayhack',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Wandputz aus dem römischen Cirencester, England',
@@ -157,7 +172,8 @@ const symboleSchutz = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Palindrom TENET.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Palindrom_TENET.svg/500px-Palindrom_TENET.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Palindrom_TENET.svg/500px-Palindrom_TENET.svg.png',
       urheber: 'odder',
       lizenz: 'Public domain',
       gross: true,
@@ -170,13 +186,15 @@ const symboleSchutz = <Symbolzeichen>[
     gruppe: 'schutz',
     kultur: SymbolKultur.europa,
     herkunft: 'Alpenraum und Süddeutschland',
-    bedeutung: 'An die Tür schreibt man im Januar die Jahreszahl mit C, M und B. '
+    bedeutung:
+        'An die Tür schreibt man im Januar die Jahreszahl mit C, M und B. '
         'Es heißt „Christus mansionem benedicat“, Christus segne dieses '
         'Haus.',
     heute: 'Beim Sternsingen.',
     wo: 'Über Haustüren',
     erzaehlt: 'Die Buchstaben sollen Caspar, Melchior und Balthasar heißen.',
-    bekannt: 'Beide Deutungen sind verbreitet. Die Sternsinger selbst nennen den '
+    bekannt:
+        'Beide Deutungen sind verbreitet. Die Sternsinger selbst nennen den '
         'lateinischen Segen.',
     aehnlich: ['pentagramm', 'kreuz_lateinisch'],
     such: ['segen', 'kreide', 'dreikönig'],
@@ -184,7 +202,8 @@ const symboleSchutz = <Symbolzeichen>[
     wikidata: 'Q1591299',
     bild: Symbolbild(
       'Haussegen EO5P2833-2.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Haussegen_EO5P2833-2.jpg/500px-Haussegen_EO5P2833-2.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Haussegen_EO5P2833-2.jpg/500px-Haussegen_EO5P2833-2.jpg',
       urheber: 'Frank Liebig',
       lizenz: 'CC BY-SA 3.0 de',
       foto: true,
@@ -202,9 +221,11 @@ const symboleSchutz = <Symbolzeichen>[
         'erscheint er in einer Handschrift von 1451.',
     heute: 'Zu Halloween und in Märchen.',
     wo: 'Vor Haustüren als Schutz',
-    erzaehlt: 'Hexen sollen sich Salben auf Besenstiele gestrichen haben und so '
+    erzaehlt:
+        'Hexen sollen sich Salben auf Besenstiele gestrichen haben und so '
         '„geflogen“ sein.',
-    bekannt: 'Berichte über Salben mit Nachtschattengewächsen gibt es, meist von '
+    bekannt:
+        'Berichte über Salben mit Nachtschattengewächsen gibt es, meist von '
         'Gegnern der Hexen. Ob sie so benutzt wurden, ist unsicher.',
     aehnlich: ['katze', 'kessel'],
     such: ['hexe', 'haushalt', 'fliegen'],
@@ -212,7 +233,8 @@ const symboleSchutz = <Symbolzeichen>[
     wikidata: 'Q20181630',
     bild: Symbolbild(
       'Champion des dames Vaudoises.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Champion_des_dames_Vaudoises.JPG/500px-Champion_des_dames_Vaudoises.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Champion_des_dames_Vaudoises.JPG/500px-Champion_des_dames_Vaudoises.JPG',
       urheber: 'Martin Le France (1410-1461)',
       lizenz: 'Public domain',
       zeigt: 'Bild aus einer Handschrift des „Champion des dames“',
@@ -227,7 +249,8 @@ const symboleSchutz = <Symbolzeichen>[
     gruppe: 'schutz',
     kultur: SymbolKultur.kelten,
     herkunft: 'Keltische Sagen und europäische Märchen',
-    bedeutung: 'In irischen und walisischen Sagen nährt der Kessel alle oder macht '
+    bedeutung:
+        'In irischen und walisischen Sagen nährt der Kessel alle oder macht '
         'Tote lebendig. Im Märchen kochen Hexen darin.',
     heute: 'Bei Wicca und zu Halloween.',
     wo: 'In Museen, etwa der Kessel von Gundestrup',
@@ -237,7 +260,8 @@ const symboleSchutz = <Symbolzeichen>[
     wikidata: 'Q721657',
     bild: Symbolbild(
       'Gundestrupkarret F.I.7074b.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Gundestrupkarret_F.I.7074b.jpg/500px-Gundestrupkarret_F.I.7074b.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Gundestrupkarret_F.I.7074b.jpg/500px-Gundestrupkarret_F.I.7074b.jpg',
       urheber: 'Nationalmuseet',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Kessel von Gundestrup, Dänemark',
@@ -267,7 +291,8 @@ const symboleSchutz = <Symbolzeichen>[
     wikidata: 'Q13623710',
     bild: Symbolbild(
       'Hekate Hecate Statue of Liberty inspiration.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hekate_Hecate_Statue_of_Liberty_inspiration.jpg/500px-Hekate_Hecate_Statue_of_Liberty_inspiration.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hekate_Hecate_Statue_of_Liberty_inspiration.jpg/500px-Hekate_Hecate_Statue_of_Liberty_inspiration.jpg',
       urheber: 'Unbekannt',
       lizenz: 'Public domain',
       zeigt: 'Dreigestaltige Hekate, römische Kopie aus Marmor',
@@ -275,7 +300,8 @@ const symboleSchutz = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Triple Goddess Symbol Filled.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Triple_Goddess_Symbol_Filled.svg/500px-Triple_Goddess_Symbol_Filled.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Triple_Goddess_Symbol_Filled.svg/500px-Triple_Goddess_Symbol_Filled.svg.png',
       urheber: 'AnonMoos (first non-vector file version by Switchercat)',
       lizenz: 'Public domain',
       gross: true,
@@ -290,7 +316,8 @@ const symboleSchutz = <Symbolzeichen>[
     herkunft: 'Höhlenbilder, über 40.000 Jahre alt',
     zeichen: '✋',
     asset: 'assets/images/icons3d/cab_paw.webp',
-    bedeutung: 'Menschen legten die Hand an den Fels und bliesen Farbe darüber. Es '
+    bedeutung:
+        'Menschen legten die Hand an den Fels und bliesen Farbe darüber. Es '
         'sind die ältesten persönlichen Zeichen, die wir kennen.',
     heute: 'In Museen und als Bild gegen Gewalt.',
     wo: 'In Höhlen in Indonesien, Frankreich und Argentinien',
@@ -301,7 +328,8 @@ const symboleSchutz = <Symbolzeichen>[
     wikidata: 'Q214334',
     bild: Symbolbild(
       'SantaCruz-CuevaManos-P2210651b.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/SantaCruz-CuevaManos-P2210651b.jpg/500px-SantaCruz-CuevaManos-P2210651b.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/SantaCruz-CuevaManos-P2210651b.jpg/500px-SantaCruz-CuevaManos-P2210651b.jpg',
       urheber: 'Mariano',
       lizenz: 'Public domain',
       zeigt: 'Höhle der Hände, Argentinien',
@@ -315,7 +343,8 @@ const symboleSchutz = <Symbolzeichen>[
     gruppe: 'schutz',
     kultur: SymbolKultur.antike,
     herkunft: 'Phrygien, Sage um Alexander den Großen, 333 v. Chr.',
-    bedeutung: 'Wer den Knoten löse, werde Asien beherrschen, hieß es. Alexander '
+    bedeutung:
+        'Wer den Knoten löse, werde Asien beherrschen, hieß es. Alexander '
         'zerschlug ihn mit dem Schwert. Er steht für ein Problem, das man '
         'mit einem Streich löst.',
     heute: 'Als Redensart.',
@@ -328,7 +357,8 @@ const symboleSchutz = <Symbolzeichen>[
     wikidata: 'Q193373',
     bild: Symbolbild(
       'Alexander cuts the Gordian Knot.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Alexander_cuts_the_Gordian_Knot.jpg/500px-Alexander_cuts_the_Gordian_Knot.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Alexander_cuts_the_Gordian_Knot.jpg/500px-Alexander_cuts_the_Gordian_Knot.jpg',
       urheber: 'Jean-Simon Berthélemy',
       lizenz: 'Public domain',
       zeigt: 'Gemälde: Alexander durchschlägt den Knoten',
@@ -342,13 +372,15 @@ const symboleSchutz = <Symbolzeichen>[
     gruppe: 'schutz',
     kultur: SymbolKultur.weltweit,
     herkunft: 'Volksglaube vieler Länder',
-    bedeutung: 'Salz macht haltbar und galt deshalb als Mittel gegen Verfall und '
+    bedeutung:
+        'Salz macht haltbar und galt deshalb als Mittel gegen Verfall und '
         'Geister. Man streute es auf die Schwelle und schenkt es mit Brot '
         'zum Einzug.',
     heute: 'Zum Einzug und beim Sumo-Ringen.',
     wo: 'An Türen und in Küchen',
     erzaehlt: 'Verschüttetes Salz bringt Unglück.',
-    bekannt: 'Salz war früher teuer. Auf Leonardos Abendmahl liegt vor Judas ein '
+    bekannt:
+        'Salz war früher teuer. Auf Leonardos Abendmahl liegt vor Judas ein '
         'umgestoßenes Salzfass.',
     aehnlich: ['salz', 'hufeisen'],
     such: ['brot', 'einzug', 'geister'],
@@ -356,7 +388,8 @@ const symboleSchutz = <Symbolzeichen>[
     wikidata: 'Q11254',
     bild: Symbolbild(
       'Table salt with salt shaker V1.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Table_salt_with_salt_shaker_V1.jpg/500px-Table_salt_with_salt_shaker_V1.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Table_salt_with_salt_shaker_V1.jpg/500px-Table_salt_with_salt_shaker_V1.jpg',
       urheber: 'Poyraz 72',
       lizenz: 'CC BY-SA 4.0',
       foto: true,
@@ -370,7 +403,8 @@ const symboleSchutz = <Symbolzeichen>[
     gruppe: 'schutz',
     kultur: SymbolKultur.judentum,
     herkunft: 'Jüdischer und östlicher Volksglaube',
-    bedeutung: 'Ein roter Faden am Handgelenk soll Neid und bösen Blick abhalten. '
+    bedeutung:
+        'Ein roter Faden am Handgelenk soll Neid und bösen Blick abhalten. '
         'In Indien und China gibt es ähnliche Bänder.',
     heute: 'Als Armband.',
     wo: 'An Handgelenken und Kinderwagen',

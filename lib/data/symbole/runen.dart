@@ -13,7 +13,8 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Älteres Futhark, etwa 2. bis 8. Jahrhundert',
     zeichen: 'ᚠ',
     asset: 'assets/images/icons3d/futhark_fehu.webp',
-    bedeutung: 'Die Rune steht für den Laut F und den Namen „Vieh“. Vieh war der '
+    bedeutung:
+        'Die Rune steht für den Laut F und den Namen „Vieh“. Vieh war der '
         'Besitz der Bauern, daher die Deutung als Reichtum, der geteilt '
         'werden will.',
     heute: 'In Esoterik, Schmuck und Spielen.',
@@ -27,7 +28,8 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1401388',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland. Fehu ist die erste '
@@ -57,10 +59,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1399086',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland. Uruz ist die zweite '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland. Uruz ist die zweite '
           'Rune',
       foto: true,
       uebersicht: true,
@@ -87,7 +91,8 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1399068',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland. Thurisaz ist die '
@@ -116,10 +121,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q570438',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland. Ansuz ist die vierte '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland. Ansuz ist die vierte '
           'Rune',
       foto: true,
       uebersicht: true,
@@ -145,10 +152,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1399093',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland. Raido ist die fünfte '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland. Raido ist die fünfte '
           'Rune',
       foto: true,
       uebersicht: true,
@@ -176,7 +185,8 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1399039',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland. Kenaz ist die '
@@ -187,7 +197,8 @@ const symboleRunen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Runic letter kauna.png',
-      klein: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Runic_letter_kauna.png',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/a/a3/Runic_letter_kauna.png',
       urheber: 'BK',
       lizenz: 'Public domain',
     ),
@@ -201,7 +212,8 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Älteres Futhark',
     zeichen: 'ᚷ',
     asset: 'assets/images/icons3d/futhark_gebo.webp',
-    bedeutung: 'Laut G, Name „Gabe“. Das Kreuz aus zwei gleichen Strichen steht '
+    bedeutung:
+        'Laut G, Name „Gabe“. Das Kreuz aus zwei gleichen Strichen steht '
         'für Geben und Nehmen.',
     heute: 'In Esoterik und Schmuck.',
     wo: 'Auf Runeninschriften',
@@ -213,10 +225,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q371339',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland. Gebo ist das siebte '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland. Gebo ist das siebte '
           'Zeichen, ein Kreuz wie ein X',
       foto: true,
       uebersicht: true,
@@ -242,10 +256,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1398644',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
           'des älteren Futhark',
       foto: true,
       uebersicht: true,
@@ -274,10 +290,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1399096',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
           'des älteren Futhark',
       foto: true,
       uebersicht: true,
@@ -293,7 +311,8 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Älteres Futhark',
     zeichen: 'ᚾ',
     asset: 'assets/images/icons3d/futhark_nauthiz.webp',
-    bedeutung: 'Laut N, Name „Not“. Sie steht für Mangel, Zwang und die Kraft, die '
+    bedeutung:
+        'Laut N, Name „Not“. Sie steht für Mangel, Zwang und die Kraft, die '
         'daraus wächst.',
     heute: 'In Esoterik und Schmuck.',
     wo: 'Auf Runeninschriften',
@@ -305,10 +324,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q657539',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
           'des älteren Futhark',
       foto: true,
       uebersicht: true,
@@ -324,7 +345,8 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Älteres Futhark',
     zeichen: 'ᛁ',
     asset: 'assets/images/icons3d/futhark_isa.webp',
-    bedeutung: 'Laut I, Name „Eis“. Der einzelne Strich steht für Stillstand, Ruhe '
+    bedeutung:
+        'Laut I, Name „Eis“. Der einzelne Strich steht für Stillstand, Ruhe '
         'und Sammlung.',
     heute: 'In Esoterik und Schmuck.',
     wo: 'Auf Runeninschriften',
@@ -334,10 +356,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q953750',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
           'des älteren Futhark',
       foto: true,
       uebersicht: true,
@@ -353,7 +377,8 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Älteres Futhark',
     zeichen: 'ᛃ',
     asset: 'assets/images/icons3d/futhark_jera.webp',
-    bedeutung: 'Laut J, Name „Jahr“, gemeint ist das gute Erntejahr. Sie steht für '
+    bedeutung:
+        'Laut J, Name „Jahr“, gemeint ist das gute Erntejahr. Sie steht für '
         'den Lohn geduldiger Arbeit.',
     heute: 'In Esoterik und Schmuck.',
     wo: 'Auf Runeninschriften',
@@ -363,10 +388,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q178392',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
           'des älteren Futhark',
       foto: true,
       uebersicht: true,
@@ -382,7 +409,8 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Älteres Futhark',
     zeichen: 'ᛇ',
     asset: 'assets/images/icons3d/futhark_eihwaz.webp',
-    bedeutung: 'Der Name bedeutet „Eibe“. Der giftige, immergrüne Baum steht für '
+    bedeutung:
+        'Der Name bedeutet „Eibe“. Der giftige, immergrüne Baum steht für '
         'Tod und Dauer, aus seinem Holz machte man Bögen.',
     heute: 'In Esoterik und Schmuck.',
     wo: 'Auf Runeninschriften',
@@ -393,10 +421,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1398023',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
           'des älteren Futhark',
       foto: true,
       uebersicht: true,
@@ -412,7 +442,8 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Älteres Futhark',
     zeichen: 'ᛈ',
     asset: 'assets/images/icons3d/futhark_perthro.webp',
-    bedeutung: 'Laut P. Das angelsächsische Gedicht spricht von Spiel und Lachen '
+    bedeutung:
+        'Laut P. Das angelsächsische Gedicht spricht von Spiel und Lachen '
         'in der Halle. Heute deutet man sie als Würfelbecher, Schicksal und '
         'Geheimnis.',
     heute: 'In Esoterik und Schmuck.',
@@ -424,10 +455,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q203993',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
           'des älteren Futhark',
       foto: true,
       uebersicht: true,
@@ -443,7 +476,8 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Älteres Futhark',
     zeichen: 'ᛉ',
     asset: 'assets/images/icons3d/futhark_algiz.webp',
-    bedeutung: 'Der Laut war ein z, das zu r wurde. Der Name wird mit „Elch“ oder '
+    bedeutung:
+        'Der Laut war ein z, das zu r wurde. Der Name wird mit „Elch“ oder '
         '„Schutz“ verbunden. Heute gilt sie als Schutzrune.',
     heute: 'In Esoterik und Schmuck.',
     wo: 'Auf Runeninschriften',
@@ -457,10 +491,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1328812',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
           'des älteren Futhark',
       foto: true,
       uebersicht: true,
@@ -476,7 +512,8 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Älteres Futhark',
     zeichen: 'ᛊ',
     asset: 'assets/images/icons3d/futhark_sowilo.webp',
-    bedeutung: 'Laut S, Name „Sonne“. Sie steht für Licht, Erfolg und Orientierung '
+    bedeutung:
+        'Laut S, Name „Sonne“. Sie steht für Licht, Erfolg und Orientierung '
         'auf See.',
     heute: 'In Esoterik und Schmuck.',
     wo: 'Auf Runeninschriften',
@@ -488,10 +525,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1398029',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
           'des älteren Futhark',
       foto: true,
       uebersicht: true,
@@ -499,8 +538,10 @@ const symboleRunen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Long-branch Sol.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Long-branch_Sol.svg/500px-Long-branch_Sol.svg.png',
-      urheber: 'File:Long-branch_Sol.png : User:Skadinaujo vectorization: Own work',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Long-branch_Sol.svg/500px-Long-branch_Sol.svg.png',
+      urheber:
+          'File:Long-branch_Sol.png : User:Skadinaujo vectorization: Own work',
       lizenz: 'Public domain',
       gross: true,
     ),
@@ -514,7 +555,8 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Älteres Futhark',
     zeichen: 'ᛏ',
     asset: 'assets/images/icons3d/futhark_tiwaz.webp',
-    bedeutung: 'Laut T, Name des Gottes Tyr, der für Recht und Kampf steht. Der '
+    bedeutung:
+        'Laut T, Name des Gottes Tyr, der für Recht und Kampf steht. Der '
         'Pfeil wird als Mut und Opferbereitschaft gedeutet.',
     heute: 'In Esoterik und Schmuck.',
     wo: 'Auf Waffen und Runeninschriften',
@@ -527,10 +569,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1398014',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
           'des älteren Futhark',
       foto: true,
       uebersicht: true,
@@ -538,7 +582,8 @@ const symboleRunen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Runic letter tiwaz.png',
-      klein: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Runic_letter_tiwaz.png',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/a/a3/Runic_letter_tiwaz.png',
       urheber: 'BK',
       lizenz: 'Public domain',
     ),
@@ -565,10 +610,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q820808',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
           'des älteren Futhark',
       foto: true,
       uebersicht: true,
@@ -584,7 +631,8 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Älteres Futhark',
     zeichen: 'ᛖ',
     asset: 'assets/images/icons3d/futhark_ehwaz.webp',
-    bedeutung: 'Laut E, Name „Pferd“. Sie steht für Vertrauen, Bewegung und das '
+    bedeutung:
+        'Laut E, Name „Pferd“. Sie steht für Vertrauen, Bewegung und das '
         'Zusammenspiel von Ross und Reiter.',
     heute: 'In Esoterik und Schmuck.',
     wo: 'Auf Runeninschriften',
@@ -594,10 +642,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1301022',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
           'des älteren Futhark',
       foto: true,
       uebersicht: true,
@@ -623,10 +673,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1595801',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
           'des älteren Futhark',
       foto: true,
       uebersicht: true,
@@ -634,8 +686,10 @@ const symboleRunen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Long-branch m rune.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Long-branch_m_rune.svg/500px-Long-branch_m_rune.svg.png',
-      urheber: 'File:Long-branch_m_rune.png : User:Skadinaujo vectorization: Own work',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Long-branch_m_rune.svg/500px-Long-branch_m_rune.svg.png',
+      urheber:
+          'File:Long-branch_m_rune.png : User:Skadinaujo vectorization: Own work',
       lizenz: 'Public domain',
       gross: true,
     ),
@@ -649,11 +703,13 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Älteres Futhark',
     zeichen: 'ᛚ',
     asset: 'assets/images/icons3d/futhark_laguz.webp',
-    bedeutung: 'Laut L, Name „Wasser“ oder „See“. Sie steht für Gefühl, Fluss und '
+    bedeutung:
+        'Laut L, Name „Wasser“ oder „See“. Sie steht für Gefühl, Fluss und '
         'das Unbekannte.',
     heute: 'In Esoterik und Schmuck.',
     wo: 'Auf Runeninschriften',
-    bekannt: 'Eine andere Überlieferung liest „Lauch“. Das Wort laukaz steht auf '
+    bekannt:
+        'Eine andere Überlieferung liest „Lauch“. Das Wort laukaz steht auf '
         'vielen Goldanhängern der Völkerwanderungszeit.',
     aehnlich: ['wasser_element', 'mannaz'],
     such: ['rune', 'wasser', 'lauch'],
@@ -661,10 +717,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1238803',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
           'des älteren Futhark',
       foto: true,
       uebersicht: true,
@@ -672,7 +730,8 @@ const symboleRunen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Runic letter laukaz.png',
-      klein: 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Runic_letter_laukaz.png',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/a/a9/Runic_letter_laukaz.png',
       urheber: 'BK',
       lizenz: 'Public domain',
     ),
@@ -686,7 +745,8 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Älteres Futhark',
     zeichen: 'ᛜ',
     asset: 'assets/images/icons3d/futhark_ingwaz.webp',
-    bedeutung: 'Laut ng, Name des Gottes Ing, der mit Freyr gleichgesetzt wird. '
+    bedeutung:
+        'Laut ng, Name des Gottes Ing, der mit Freyr gleichgesetzt wird. '
         'Sie steht für Fruchtbarkeit und Ruhe vor dem Neubeginn.',
     heute: 'In Esoterik und Schmuck.',
     wo: 'Auf Runeninschriften',
@@ -696,10 +756,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1398073',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
           'des älteren Futhark',
       foto: true,
       uebersicht: true,
@@ -707,8 +769,10 @@ const symboleRunen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Runic letter ingwaz variant2.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Runic_letter_ingwaz_variant2.svg/500px-Runic_letter_ingwaz_variant2.svg.png',
-      urheber: 'File:Runic_letter_ingwaz_variant.png : User:Dbachmann vectorization: Own work',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Runic_letter_ingwaz_variant2.svg/500px-Runic_letter_ingwaz_variant2.svg.png',
+      urheber:
+          'File:Runic_letter_ingwaz_variant.png : User:Dbachmann vectorization: Own work',
       lizenz: 'Public domain',
       gross: true,
     ),
@@ -722,7 +786,8 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Älteres Futhark',
     zeichen: 'ᛞ',
     asset: 'assets/images/icons3d/futhark_dagaz.webp',
-    bedeutung: 'Laut D, Name „Tag“. Sie steht für Durchbruch und den Wechsel vom '
+    bedeutung:
+        'Laut D, Name „Tag“. Sie steht für Durchbruch und den Wechsel vom '
         'Dunkel zum Licht.',
     heute: 'In Esoterik und Schmuck.',
     wo: 'Auf Runeninschriften',
@@ -732,10 +797,12 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1157187',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
+      zeigt:
+          'Runenreihe auf dem Stein von Kylver, Gotland, mit allen 24 Zeichen '
           'des älteren Futhark',
       foto: true,
       uebersicht: true,
@@ -751,7 +818,8 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Älteres Futhark',
     zeichen: 'ᛟ',
     asset: 'assets/images/icons3d/futhark_othala.webp',
-    bedeutung: 'Laut O, Name „Erbbesitz“ oder „Stammgut“. Sie steht für Herkunft, '
+    bedeutung:
+        'Laut O, Name „Erbbesitz“ oder „Stammgut“. Sie steht für Herkunft, '
         'Familie und Haus.',
     heute: 'In Esoterik und Schmuck.',
     wo: 'Auf Runeninschriften',
@@ -764,7 +832,8 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1401643',
     bild: Symbolbild(
       'Kylverstenens futhark-inskrift 1384-1385.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kylverstenens_futhark-inskrift_1384-1385.jpg/500px-Kylverstenens_futhark-inskrift_1384-1385.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Runenreihe auf dem Stein von Kylver, Gotland. Othala ist das '
@@ -783,14 +852,16 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Skandinavien, Anhänger vor allem aus dem 10. Jahrhundert',
     zeichen: '🔨',
     asset: 'assets/images/icons3d/cab_hammer.webp',
-    bedeutung: 'Der Hammer des Donnergottes Thor schützt Götter und Menschen und '
+    bedeutung:
+        'Der Hammer des Donnergottes Thor schützt Götter und Menschen und '
         'weiht Ehen und Verstorbene. Anhänger wurden in Wikingergräbern '
         'gefunden.',
     heute: 'Schmuck bei Neuheiden, Metal-Fans und Geschichtsfreunden.',
     wo: 'In Museen von Kopenhagen und Stockholm',
     erzaehlt: 'Ob die Anhänger wirklich Thors Hammer zeigen, wurde lange '
         'bezweifelt.',
-    bekannt: 'Ein Fund von der Insel Lolland trägt die Runeninschrift „Dies ist '
+    bekannt:
+        'Ein Fund von der Insel Lolland trägt die Runeninschrift „Dies ist '
         'ein Hammer“. Auch Rechtsextreme tragen das Zeichen, es ist deshalb '
         'nicht von sich aus extremistisch.',
     aehnlich: ['blitz', 'valknut', 'thurisaz'],
@@ -799,7 +870,8 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q193813',
     bild: Symbolbild(
       'Torshammer fra Mandemark (Muller, Vor oldtid (1897)).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Torshammer_fra_Mandemark_%28Muller%2C_Vor_oldtid_%281897%29%29.jpg/500px-Torshammer_fra_Mandemark_%28Muller%2C_Vor_oldtid_%281897%29%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Torshammer_fra_Mandemark_%28Muller%2C_Vor_oldtid_%281897%29%29.jpg/500px-Torshammer_fra_Mandemark_%28Muller%2C_Vor_oldtid_%281897%29%29.jpg',
       urheber: 'Sophus Müller',
       lizenz: 'Public domain',
       zeigt: 'Anhänger aus Mandemark, Dänemark, Aufnahme von 1897',
@@ -833,7 +905,8 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1515477',
     bild: Symbolbild(
       'Sacrificial scene on Hammars - Valknut.png',
-      klein: 'https://upload.wikimedia.org/wikipedia/commons/9/9c/Sacrificial_scene_on_Hammars_-_Valknut.png',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/9/9c/Sacrificial_scene_on_Hammars_-_Valknut.png',
       urheber: 'Wikimedia Commons, siehe Bildseite',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Ausschnitt eines Bildsteins aus Stora Hammars, Gotland',
@@ -841,7 +914,8 @@ const symboleRunen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Valknut variations.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Valknut_variations.svg/500px-Valknut_variations.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Valknut_variations.svg/500px-Valknut_variations.svg.png',
       urheber: 'Enyavar',
       lizenz: 'CC BY-SA 4.0',
       gross: true,
@@ -860,7 +934,8 @@ const symboleRunen = <Symbolzeichen>[
     heute: 'Auf Tätowierungen und Schmuck.',
     wo: 'In Island-Andenken und Serien',
     erzaehlt: 'Es gilt als Kompass der Wikinger.',
-    bekannt: 'Der älteste Beleg ist eine isländische Sammlung von 1860, rund 800 '
+    bekannt:
+        'Der älteste Beleg ist eine isländische Sammlung von 1860, rund 800 '
         'Jahre nach der Wikingerzeit.',
     aehnlich: ['aegishjalmur', 'kompassrose'],
     such: ['island', 'magie', 'weg'],
@@ -868,7 +943,8 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q3491729',
     bild: Symbolbild(
       'Vegvisir-huld-p60.png',
-      klein: 'https://upload.wikimedia.org/wikipedia/commons/8/8f/Vegvisir-huld-p60.png',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/8/8f/Vegvisir-huld-p60.png',
       urheber: 'Geir Vigfússon',
       lizenz: 'Public domain',
       zeigt: 'Seite 60 der isländischen Huld-Handschrift',
@@ -882,7 +958,8 @@ const symboleRunen = <Symbolzeichen>[
     gruppe: 'runen',
     kultur: SymbolKultur.nordeuropa,
     herkunft: 'Island, Zauberbücher seit dem 17. Jahrhundert',
-    bedeutung: 'Acht Arme mit Querstrichen gehen von einem Punkt aus. Das Zeichen '
+    bedeutung:
+        'Acht Arme mit Querstrichen gehen von einem Punkt aus. Das Zeichen '
         'soll Feinde in Furcht versetzen und den Träger schützen.',
     heute: 'Auf Tätowierungen und Schmuck.',
     wo: 'Im isländischen Galdrabók',
@@ -896,7 +973,8 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q3481008',
     bild: Symbolbild(
       'Kat nr 062 Svartkonstbok, från Island - KMB - 16000300015520.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Kat_nr_062_Svartkonstbok%2C_fr%C3%A5n_Island_-_KMB_-_16000300015520.jpg/500px-Kat_nr_062_Svartkonstbok%2C_fr%C3%A5n_Island_-_KMB_-_16000300015520.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Kat_nr_062_Svartkonstbok%2C_fr%C3%A5n_Island_-_KMB_-_16000300015520.jpg/500px-Kat_nr_062_Svartkonstbok%2C_fr%C3%A5n_Island_-_KMB_-_16000300015520.jpg',
       urheber: 'Bengt A. Lundberg',
       lizenz: 'CC BY 2.5',
       zeigt: 'Seite aus einem isländischen Zauberbuch',
@@ -904,7 +982,8 @@ const symboleRunen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Aegishjalmr.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Aegishjalmr.svg/500px-Aegishjalmr.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Aegishjalmr.svg/500px-Aegishjalmr.svg.png',
       urheber: 'Dbh2ppa',
       lizenz: 'Public domain',
       gross: true,
@@ -931,7 +1010,8 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q131135',
     bild: Symbolbild(
       'Yggdrasil AM 738 4to.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Yggdrasil_AM_738_4to.jpg/500px-Yggdrasil_AM_738_4to.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Yggdrasil_AM_738_4to.jpg/500px-Yggdrasil_AM_738_4to.jpg',
       urheber: 'Wikimedia Commons, hochgeladen von Cornischong',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Isländische Handschrift AM 738 4to',
@@ -960,7 +1040,8 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q76386',
     bild: Symbolbild(
       'Externsteine Reliëf Kruisafname van Christus (37246942191).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Externsteine_Reli%C3%ABf_Kruisafname_van_Christus_%2837246942191%29.jpg/500px-Externsteine_Reli%C3%ABf_Kruisafname_van_Christus_%2837246942191%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Externsteine_Reli%C3%ABf_Kruisafname_van_Christus_%2837246942191%29.jpg/500px-Externsteine_Reli%C3%ABf_Kruisafname_van_Christus_%2837246942191%29.jpg',
       urheber: 'm66roepers from Nederland',
       lizenz: 'CC BY 2.0',
       zeigt: 'Relief an den Externsteinen. Der gebogene Gegenstand steht links '
@@ -978,7 +1059,8 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Nordische Mythologie',
     zeichen: '🐍',
     asset: 'assets/images/icons3d/cab_snake.webp',
-    bedeutung: 'Die Riesenschlange liegt im Meer um die ganze Welt und beißt sich '
+    bedeutung:
+        'Die Riesenschlange liegt im Meer um die ganze Welt und beißt sich '
         'in den Schwanz. Am Ende der Zeiten kämpft sie gegen Thor, beide '
         'sterben.',
     heute: 'In Spielen, Filmen und Schmuck.',
@@ -989,7 +1071,8 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q181227',
     bild: Symbolbild(
       'Altunastenen U 1161 (Raä-nr Altuna 42-1) Tors fiskafänge 0646.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Altunastenen_U_1161_%28Ra%C3%A4-nr_Altuna_42-1%29_Tors_fiskaf%C3%A4nge_0646.jpg/500px-Altunastenen_U_1161_%28Ra%C3%A4-nr_Altuna_42-1%29_Tors_fiskaf%C3%A4nge_0646.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Altunastenen_U_1161_%28Ra%C3%A4-nr_Altuna_42-1%29_Tors_fiskaf%C3%A4nge_0646.jpg/500px-Altunastenen_U_1161_%28Ra%C3%A4-nr_Altuna_42-1%29_Tors_fiskaf%C3%A4nge_0646.jpg',
       urheber: 'Gunnar Creutz',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Runenstein von Altuna, Schweden: Thor beim Fischfang',
@@ -1006,7 +1089,8 @@ const symboleRunen = <Symbolzeichen>[
     herkunft: 'Nordische Mythologie, Bilder seit der Vendelzeit',
     zeichen: '🐦',
     asset: 'assets/images/icons3d/cab_raven.webp',
-    bedeutung: 'Zwei Raben fliegen jeden Tag um die Welt und berichten Odin. Ihre '
+    bedeutung:
+        'Zwei Raben fliegen jeden Tag um die Welt und berichten Odin. Ihre '
         'Namen werden als „Gedanke“ und „Erinnerung“ übersetzt.',
     heute: 'Auf Schmuck und in Spielen.',
     wo: 'Auf Helmen und Goldanhängern',
@@ -1016,7 +1100,8 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q207041',
     bild: Symbolbild(
       'Germanic bracteate from Funen, Denmark (DR BR42).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Germanic_bracteate_from_Funen%2C_Denmark_%28DR_BR42%29.jpg/500px-Germanic_bracteate_from_Funen%2C_Denmark_%28DR_BR42%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Germanic_bracteate_from_Funen%2C_Denmark_%28DR_BR42%29.jpg/500px-Germanic_bracteate_from_Funen%2C_Denmark_%28DR_BR42%29.jpg',
       urheber: ':bloodofox:',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Goldanhänger aus Fünen, Dänemark, Völkerwanderungszeit',
@@ -1043,7 +1128,8 @@ const symboleRunen = <Symbolzeichen>[
     wikidata: 'Q1756136',
     bild: Symbolbild(
       'Ekenberg i Norrköping juni 2009 (2).JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Ekenberg_i_Norrk%C3%B6ping_juni_2009_%282%29.JPG/500px-Ekenberg_i_Norrk%C3%B6ping_juni_2009_%282%29.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Ekenberg_i_Norrk%C3%B6ping_juni_2009_%282%29.JPG/500px-Ekenberg_i_Norrk%C3%B6ping_juni_2009_%282%29.JPG',
       urheber: 'Phlanx',
       lizenz: 'CC BY 3.0',
       zeigt: 'Felsbild von Ekenberg in Norrköping, Schweden, mit Farbe '
@@ -1053,7 +1139,8 @@ const symboleRunen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Crossed circle.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Crossed_circle.svg/500px-Crossed_circle.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Crossed_circle.svg/500px-Crossed_circle.svg.png',
       urheber: 'Silsor',
       lizenz: 'Public domain',
       gross: true,

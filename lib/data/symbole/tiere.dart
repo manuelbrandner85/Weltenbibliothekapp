@@ -12,7 +12,8 @@ const symboleTiere = <Symbolzeichen>[
     herkunft: 'Alte Kulturen weltweit',
     zeichen: '🐍',
     asset: 'assets/images/icons3d/cab_snake.webp',
-    bedeutung: 'Weil sie sich häutet, steht sie für Erneuerung, wegen ihres Gifts '
+    bedeutung:
+        'Weil sie sich häutet, steht sie für Erneuerung, wegen ihres Gifts '
         'für Gefahr. In der Bibel verführt sie, in Griechenland heilt sie.',
     heute: 'In Medizin, Religion und Mode.',
     wo: 'An Apotheken und in Paradiesbildern',
@@ -22,8 +23,10 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q2102',
     bild: Symbolbild(
       'Snakes Diversity.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Snakes_Diversity.jpg/500px-Snakes_Diversity.jpg',
-      urheber: 'Termininja Victorrocha ( File:Crotalus cerastes mesquite springs CA-2.jpg ) Erik',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Snakes_Diversity.jpg/500px-Snakes_Diversity.jpg',
+      urheber:
+          'Termininja Victorrocha ( File:Crotalus cerastes mesquite springs CA-2.jpg ) Erik',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
       gross: true,
@@ -51,7 +54,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q7559',
     bild: Symbolbild(
       'Pergamonmuseum Ishtartor 02.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Pergamonmuseum_Ishtartor_02.jpg/500px-Pergamonmuseum_Ishtartor_02.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Pergamonmuseum_Ishtartor_02.jpg/500px-Pergamonmuseum_Ishtartor_02.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC BY-SA 2.5',
       zeigt: 'Ischtar-Tor, Pergamonmuseum Berlin',
@@ -67,7 +71,8 @@ const symboleTiere = <Symbolzeichen>[
     herkunft: 'Ägyptischer Benu, griechische Überlieferung seit Herodot',
     zeichen: '🔥',
     asset: 'assets/images/icons3d/fire.webp',
-    bedeutung: 'Der Vogel verbrennt und entsteht neu aus der Asche. Er steht für '
+    bedeutung:
+        'Der Vogel verbrennt und entsteht neu aus der Asche. Er steht für '
         'Auferstehung und Neubeginn.',
     heute: 'Als Stadtwappen nach Bränden und in Filmen.',
     wo: 'In Wappen von San Francisco und Atlanta',
@@ -77,7 +82,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q48444',
     bild: Symbolbild(
       'Phoenix detail from Aberdeen Bestiary.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Phoenix_detail_from_Aberdeen_Bestiary.jpg/500px-Phoenix_detail_from_Aberdeen_Bestiary.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Phoenix_detail_from_Aberdeen_Bestiary.jpg/500px-Phoenix_detail_from_Aberdeen_Bestiary.jpg',
       urheber: 'Unbekannt',
       lizenz: 'Public domain',
       zeigt: 'Bestiarium von Aberdeen',
@@ -105,7 +111,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q18498',
     bild: Symbolbild(
       'The Capitoline Wolf, Musei Capitolini, Rome (13840968834).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/The_Capitoline_Wolf%2C_Musei_Capitolini%2C_Rome_%2813840968834%29.jpg/500px-The_Capitoline_Wolf%2C_Musei_Capitolini%2C_Rome_%2813840968834%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/The_Capitoline_Wolf%2C_Musei_Capitolini%2C_Rome_%2813840968834%29.jpg/500px-The_Capitoline_Wolf%2C_Musei_Capitolini%2C_Rome_%2813840968834%29.jpg',
       urheber: 'Carole Raddato from FRANKFURT, Germany',
       lizenz: 'CC BY-SA 2.0',
       zeigt: 'Kapitolinische Wölfin, Rom',
@@ -121,12 +128,14 @@ const symboleTiere = <Symbolzeichen>[
     herkunft: 'Norden, Bibel und Nordwestküste Amerikas',
     zeichen: '🐦',
     asset: 'assets/images/icons3d/cab_raven.webp',
-    bedeutung: 'Der Rabe gilt als klug und als Vorbote. Bei den Haida stahl er das '
+    bedeutung:
+        'Der Rabe gilt als klug und als Vorbote. Bei den Haida stahl er das '
         'Licht, bei Odin bringt er Nachrichten.',
     heute: 'In Wappen, Gedichten und Märchen.',
     wo: 'Im Tower von London',
     erzaehlt: 'Verlassen die Raben den Tower, geht England unter.',
-    bekannt: 'Die Geschichte wird Karl II. zugeschrieben, ist aber erst seit dem '
+    bekannt:
+        'Die Geschichte wird Karl II. zugeschrieben, ist aber erst seit dem '
         '19. und 20. Jahrhundert belegt. Raben lösen Aufgaben, für die man '
         'Planung braucht.',
     aehnlich: ['odins_raben', 'totempfahl', 'schwan'],
@@ -135,7 +144,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q25357',
     bild: Symbolbild(
       'Tower of London raven.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Tower_of_London_raven.jpg/500px-Tower_of_London_raven.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Tower_of_London_raven.jpg/500px-Tower_of_London_raven.jpg',
       urheber: 'Tyler Brenot',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Rabe am Tower in London',
@@ -152,7 +162,8 @@ const symboleTiere = <Symbolzeichen>[
     herkunft: 'Ägypten und europäischer Volksglaube',
     zeichen: '🐈',
     asset: 'assets/images/icons3d/cab_cat.webp',
-    bedeutung: 'In Ägypten gehörte sie der Göttin Bastet. In Europa galt sie als '
+    bedeutung:
+        'In Ägypten gehörte sie der Göttin Bastet. In Europa galt sie als '
         'Begleiterin von Hexen. In Japan bringt sie Glück.',
     heute: 'In Aberglauben, Kunst und Internet.',
     wo: 'In Museen und Wohnzimmern',
@@ -165,7 +176,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q146',
     bild: Symbolbild(
       'Gayer-Anderson Cat 01.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Gayer-Anderson_Cat_01.jpg/500px-Gayer-Anderson_Cat_01.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Gayer-Anderson_Cat_01.jpg/500px-Gayer-Anderson_Cat_01.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC BY 2.5',
       zeigt: 'Ägyptische Bronzekatze, British Museum',
@@ -191,7 +203,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q1427313',
     bild: Symbolbild(
       'Bull leaping minoan fresco archmus Heraklion.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Bull_leaping_minoan_fresco_archmus_Heraklion.jpg/500px-Bull_leaping_minoan_fresco_archmus_Heraklion.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Bull_leaping_minoan_fresco_archmus_Heraklion.jpg/500px-Bull_leaping_minoan_fresco_archmus_Heraklion.jpg',
       urheber: 'Jebulon',
       lizenz: 'CC0',
       zeigt: 'Stiersprung, Fresko aus Kreta, Museum Heraklion',
@@ -208,11 +221,13 @@ const symboleTiere = <Symbolzeichen>[
     herkunft: 'Steppenvölker, Europa und Asien',
     zeichen: '🐎',
     asset: 'assets/images/icons3d/cab_horse.webp',
-    bedeutung: 'Das Pferd steht für Freiheit, Schnelligkeit und Adel. In vielen '
+    bedeutung:
+        'Das Pferd steht für Freiheit, Schnelligkeit und Adel. In vielen '
         'Sagen trägt es die Seele oder zieht den Sonnenwagen.',
     heute: 'In Wappen, etwa von Niedersachsen, und Marken.',
     wo: 'Auf Denkmälern',
-    erzaehlt: 'Die erhobenen Hufe eines Reiterdenkmals sollen verraten, wie der '
+    erzaehlt:
+        'Die erhobenen Hufe eines Reiterdenkmals sollen verraten, wie der '
         'Reiter starb.',
     bekannt: 'Das ist keine feste Regel, viele Denkmäler widersprechen ihr.',
     aehnlich: ['ehwaz', 'hufeisen', 'einhorn'],
@@ -221,7 +236,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q726',
     bild: Symbolbild(
       'White horse from air.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/White_horse_from_air.jpg/500px-White_horse_from_air.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/White_horse_from_air.jpg/500px-White_horse_from_air.jpg',
       urheber: 'Dan Huby',
       lizenz: 'Public domain',
       zeigt: 'Weißes Pferd von Uffington, England, aus der Luft',
@@ -236,7 +252,8 @@ const symboleTiere = <Symbolzeichen>[
     herkunft: 'Nordeuropa, Steppe und Christentum',
     zeichen: '🦌',
     asset: 'assets/images/icons3d/cab_deer.webp',
-    bedeutung: 'Das Geweih fällt ab und wächst neu. Der Hirsch steht deshalb für '
+    bedeutung:
+        'Das Geweih fällt ab und wächst neu. Der Hirsch steht deshalb für '
         'Wiederkehr. Dem heiligen Hubertus erschien einer mit Kreuz.',
     heute: 'Bei Jägern und in Wappen.',
     wo: 'Auf Likörflaschen, an Forsthäusern und auf Höhlenbildern',
@@ -246,7 +263,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q79794',
     bild: Symbolbild(
       'Medieval conical seal matrix, stag (impression) (FindID 155584).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Medieval_conical_seal_matrix%2C_stag_%28impression%29_%28FindID_155584%29.jpg/500px-Medieval_conical_seal_matrix%2C_stag_%28impression%29_%28FindID_155584%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Medieval_conical_seal_matrix%2C_stag_%28impression%29_%28FindID_155584%29.jpg/500px-Medieval_conical_seal_matrix%2C_stag_%28impression%29_%28FindID_155584%29.jpg',
       urheber: 'Winchester Museum Service, Robert Webley',
       lizenz: 'CC BY-SA 4.0',
       zeigt: 'Abdruck eines mittelalterlichen Siegels, England',
@@ -261,11 +279,13 @@ const symboleTiere = <Symbolzeichen>[
     herkunft: 'Nordeuropa, Sibirien und Nordamerika',
     zeichen: '🐻',
     asset: 'assets/images/icons3d/cab_bear.webp',
-    bedeutung: 'Der Bär schläft im Winter und kommt im Frühling wieder. Er steht '
+    bedeutung:
+        'Der Bär schläft im Winter und kommt im Frühling wieder. Er steht '
         'für Kraft und Mutterschaft.',
     heute: 'In Wappen von Bern und Berlin.',
     wo: 'In Wappen und Kinderzimmern',
-    bekannt: 'Das deutsche Wort bedeutet wohl „der Braune“. Vermutlich mied man '
+    bekannt:
+        'Das deutsche Wort bedeutet wohl „der Braune“. Vermutlich mied man '
         'den eigentlichen Namen aus Scheu.',
     aehnlich: ['baer_berlin', 'totempfahl'],
     such: ['kraft', 'winterschlaf', 'name'],
@@ -273,7 +293,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q36341',
     bild: Symbolbild(
       'Kamchatka Brown Bear near Dvuhyurtochnoe on 2015-07-23.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Kamchatka_Brown_Bear_near_Dvuhyurtochnoe_on_2015-07-23.jpg/500px-Kamchatka_Brown_Bear_near_Dvuhyurtochnoe_on_2015-07-23.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Kamchatka_Brown_Bear_near_Dvuhyurtochnoe_on_2015-07-23.jpg/500px-Kamchatka_Brown_Bear_near_Dvuhyurtochnoe_on_2015-07-23.jpg',
       urheber: 'Robert F. Tobler',
       lizenz: 'CC BY-SA 4.0',
       foto: true,
@@ -288,7 +309,8 @@ const symboleTiere = <Symbolzeichen>[
     herkunft: 'Ägypten, Griechenland und Frankreich',
     zeichen: '🐝',
     asset: 'assets/images/icons3d/cab_bee.webp',
-    bedeutung: 'Die Biene steht für Fleiß, Ordnung und Seele. In Ägypten gehörte '
+    bedeutung:
+        'Die Biene steht für Fleiß, Ordnung und Seele. In Ägypten gehörte '
         'sie zum Titel des Königs, Napoleon wählte sie statt der Lilie.',
     heute: 'In Wappen und beim Naturschutz.',
     wo: 'In Hieroglyphen und auf dem Krönungsmantel Napoleons',
@@ -300,7 +322,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q30034',
     bild: Symbolbild(
       'Archaeological Museum of Heraklion – Bee pendant.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Archaeological_Museum_of_Heraklion_%E2%80%93_Bee_pendant.jpg/500px-Archaeological_Museum_of_Heraklion_%E2%80%93_Bee_pendant.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Archaeological_Museum_of_Heraklion_%E2%80%93_Bee_pendant.jpg/500px-Archaeological_Museum_of_Heraklion_%E2%80%93_Bee_pendant.jpg',
       urheber: 'Cayambe',
       lizenz: 'CC BY-SA 4.0',
       zeigt: 'Goldanhänger aus Malia, Kreta, 1800 bis 1700 v. Chr.',
@@ -316,13 +339,16 @@ const symboleTiere = <Symbolzeichen>[
     herkunft: 'Griechenland, Mexiko und Japan',
     zeichen: '🦋',
     asset: 'assets/images/icons3d/cab_butterfly.webp',
-    bedeutung: 'Aus der Raupe wird ein Falter. Im Griechischen heißt er wie die '
+    bedeutung:
+        'Aus der Raupe wird ein Falter. Im Griechischen heißt er wie die '
         'Seele: psyche. Er steht für Verwandlung.',
     heute: 'Auf Grabsteinen und Tätowierungen.',
     wo: 'In Kunst und Trauerkarten',
-    erzaehlt: 'Monarchfalter-Tätowierungen sollen auf ein geheimes Programm zur '
+    erzaehlt:
+        'Monarchfalter-Tätowierungen sollen auf ein geheimes Programm zur '
         'Gedankenkontrolle hinweisen.',
-    bekannt: '„Monarch“ ist eine Erzählung aus den 1990er Jahren. Belegt ist das '
+    bekannt:
+        '„Monarch“ ist eine Erzählung aus den 1990er Jahren. Belegt ist das '
         'CIA-Programm MKULTRA, das 1975 öffentlich untersucht wurde. Ein '
         'Teilprojekt mit Schmetterlingen ist darin nicht nachgewiesen.',
     aehnlich: ['phoenix', 'skarabaeus'],
@@ -331,7 +357,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q28319',
     bild: Symbolbild(
       'Mignon Vanitas (detail) 01.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Mignon_Vanitas_%28detail%29_01.jpg/500px-Mignon_Vanitas_%28detail%29_01.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Mignon_Vanitas_%28detail%29_01.jpg/500px-Mignon_Vanitas_%28detail%29_01.jpg',
       urheber: 'Abraham Mignon',
       lizenz: 'Public domain',
       zeigt: 'Ausschnitt aus einem Vanitas-Bild von Abraham Mignon',
@@ -347,7 +374,8 @@ const symboleTiere = <Symbolzeichen>[
     herkunft: 'Griechenland, Westafrika und Nordamerika',
     zeichen: '🕷',
     asset: 'assets/images/icons3d/cab_spider.webp',
-    bedeutung: 'Die Spinne steht für Geschick, Schicksal und Geduld. In Westafrika '
+    bedeutung:
+        'Die Spinne steht für Geschick, Schicksal und Geduld. In Westafrika '
         'ist Anansi ein schlauer Erzähler.',
     heute: 'In Märchen, Comics und zu Halloween.',
     wo: 'In Kunst wie „Maman“ von Louise Bourgeois',
@@ -357,7 +385,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q1357',
     bild: Symbolbild(
       'Líneas de Nazca, Nazca, Perú, 2015-07-29, DD 54.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_54.JPG/500px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_54.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_54.JPG/500px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_54.JPG',
       urheber: 'Diego Delso',
       lizenz: 'CC BY-SA 4.0',
       zeigt: 'Spinne der Nazca-Linien, Peru',
@@ -373,7 +402,8 @@ const symboleTiere = <Symbolzeichen>[
     herkunft: 'Indien und Afrika',
     zeichen: '🐘',
     asset: 'assets/images/icons3d/cab_elephant.webp',
-    bedeutung: 'Der Elefant steht für Gedächtnis, Kraft und Ruhe. In Indien trägt '
+    bedeutung:
+        'Der Elefant steht für Gedächtnis, Kraft und Ruhe. In Indien trägt '
         'er Götter und Könige.',
     heute: 'Wappentier der Republikaner in den USA.',
     wo: 'In Tempeln, Märchen und auf Schmuck',
@@ -386,7 +416,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q2372824',
     bild: Symbolbild(
       'Serengeti Elefantenherde1.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Serengeti_Elefantenherde1.jpg/500px-Serengeti_Elefantenherde1.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Serengeti_Elefantenherde1.jpg/500px-Serengeti_Elefantenherde1.jpg',
       urheber: 'Ikiwaner',
       lizenz: 'GFDL 1.2',
       foto: true,
@@ -402,7 +433,8 @@ const symboleTiere = <Symbolzeichen>[
     herkunft: 'Europa und Ostasien',
     zeichen: '🐇',
     asset: 'assets/images/icons3d/cab_rabbit.webp',
-    bedeutung: 'Der Hase steht für Fruchtbarkeit und Frühling. In China lebt er im '
+    bedeutung:
+        'Der Hase steht für Fruchtbarkeit und Frühling. In China lebt er im '
         'Mond. Drei Hasen mit nur drei Ohren laufen im Kreis und haben doch '
         'jeder zwei.',
     heute: 'Zu Ostern.',
@@ -416,7 +448,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q447201',
     bild: Symbolbild(
       'Paderborn Dom asv2024-05 img05.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Paderborn_Dom_asv2024-05_img05.jpg/500px-Paderborn_Dom_asv2024-05_img05.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Paderborn_Dom_asv2024-05_img05.jpg/500px-Paderborn_Dom_asv2024-05_img05.jpg',
       urheber: 'A.Savin',
       lizenz: 'FAL',
       zeigt: 'Dreihasenfenster am Paderborner Dom',
@@ -435,7 +468,8 @@ const symboleTiere = <Symbolzeichen>[
     heute: 'In Märchen, Ballett und auf lutherischen Kirchen.',
     wo: 'In Norddeutschland auf Kirchtürmen',
     erzaehlt: 'Vor dem Tod soll er besonders schön singen.',
-    bekannt: 'Der „Schwanengesang“ ist eine antike Erzählung. Singschwäne rufen '
+    bekannt:
+        'Der „Schwanengesang“ ist eine antike Erzählung. Singschwäne rufen '
         'tatsächlich melodisch, aber nicht vor dem Tod.',
     aehnlich: ['rabe', 'lutherrose'],
     such: ['treue', 'lohengrin', 'gesang'],
@@ -443,7 +477,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q25402',
     bild: Symbolbild(
       'Mute.swan.cygnets.750pix.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Mute.swan.cygnets.750pix.jpg/500px-Mute.swan.cygnets.750pix.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Mute.swan.cygnets.750pix.jpg/500px-Mute.swan.cygnets.750pix.jpg',
       urheber: 'Unbekannt',
       lizenz: 'Public domain',
       foto: true,
@@ -457,7 +492,8 @@ const symboleTiere = <Symbolzeichen>[
     herkunft: 'Griechische Berichte über Indien, Mittelalter',
     zeichen: '🦄',
     asset: 'assets/images/icons3d/cab_unicorn.webp',
-    bedeutung: 'Das scheue Tier lässt sich nur von einer Jungfrau fangen. Es steht '
+    bedeutung:
+        'Das scheue Tier lässt sich nur von einer Jungfrau fangen. Es steht '
         'für Reinheit und in der Kirche für Christus.',
     heute: 'Wappentier Schottlands und Liebling der Kinder.',
     wo: 'In Wappen und auf Wandteppichen in Paris',
@@ -469,8 +505,10 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q7246',
     bild: Symbolbild(
       'San Giovanni Evangelista in Ravenna, unicorn.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/San_Giovanni_Evangelista_in_Ravenna%2C_unicorn.jpg/500px-San_Giovanni_Evangelista_in_Ravenna%2C_unicorn.jpg',
-      urheber: 'Watchduck You can name the author as "T. Piesk", "Tilman Piesk" or "Watchduck".',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/San_Giovanni_Evangelista_in_Ravenna%2C_unicorn.jpg/500px-San_Giovanni_Evangelista_in_Ravenna%2C_unicorn.jpg',
+      urheber:
+          'Watchduck You can name the author as "T. Piesk", "Tilman Piesk" or "Watchduck".',
       lizenz: 'Public domain',
       zeigt: 'Mosaik in San Giovanni Evangelista, Ravenna',
       foto: true,
@@ -484,12 +522,14 @@ const symboleTiere = <Symbolzeichen>[
     gruppe: 'tiere',
     kultur: SymbolKultur.weltweit,
     herkunft: 'Syrien, Griechenland und europäische Küsten',
-    bedeutung: 'Halb Frau, halb Fisch lockt sie Seeleute. Sie steht für Sehnsucht '
+    bedeutung:
+        'Halb Frau, halb Fisch lockt sie Seeleute. Sie steht für Sehnsucht '
         'und Gefahr.',
     heute: 'Wappen Warschaus und Wahrzeichen Kopenhagens.',
     wo: 'An Kirchen, Häfen und in Märchen',
     erzaehlt: 'Seeleute sollen Seekühe für Meerjungfrauen gehalten haben.',
-    bekannt: 'Kolumbus schrieb 1493, er habe drei gesehen, sie seien aber nicht '
+    bekannt:
+        'Kolumbus schrieb 1493, er habe drei gesehen, sie seien aber nicht '
         'so schön wie gemalt. Vermutlich waren es Seekühe.',
     aehnlich: ['starbucks', 'fische'],
     such: ['meer', 'nixe', 'warschau'],
@@ -497,7 +537,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q182559',
     bild: Symbolbild(
       'St Laurence mermaid misericord.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/St_Laurence_mermaid_misericord.JPG/500px-St_Laurence_mermaid_misericord.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/St_Laurence_mermaid_misericord.JPG/500px-St_Laurence_mermaid_misericord.JPG',
       urheber: 'Charlesdrakew',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Geschnitzter Kirchensitz in Ludlow, England',
@@ -525,7 +566,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q8036370',
     bild: Symbolbild(
       'PSM V10 D562 The hindoo earth.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/PSM_V10_D562_The_hindoo_earth.jpg/500px-PSM_V10_D562_The_hindoo_earth.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/PSM_V10_D562_The_hindoo_earth.jpg/500px-PSM_V10_D562_The_hindoo_earth.jpg',
       urheber: 'Unbekannt',
       lizenz: 'Public domain',
       foto: true,
@@ -551,7 +593,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q688973',
     bild: Symbolbild(
       'Hallstadt St. Kilian Wetterhahn-20210720-RM-102230.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Hallstadt_St._Kilian_Wetterhahn-20210720-RM-102230.jpg/500px-Hallstadt_St._Kilian_Wetterhahn-20210720-RM-102230.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Hallstadt_St._Kilian_Wetterhahn-20210720-RM-102230.jpg/500px-Hallstadt_St._Kilian_Wetterhahn-20210720-RM-102230.jpg',
       urheber: 'Ermell',
       lizenz: 'CC BY-SA 4.0',
       zeigt: 'Wetterhahn auf einem Kirchturm',
@@ -560,7 +603,8 @@ const symboleTiere = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'DEU Hähnlein COA.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/DEU_H%C3%A4hnlein_COA.svg/500px-DEU_H%C3%A4hnlein_COA.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/DEU_H%C3%A4hnlein_COA.svg/500px-DEU_H%C3%A4hnlein_COA.svg.png',
       urheber: 'Unbekannt',
       lizenz: 'Public domain',
       gross: true,
@@ -580,7 +624,8 @@ const symboleTiere = <Symbolzeichen>[
     heute: 'In Schmuck und Tätowierungen.',
     wo: 'Auf ägyptischen Särgen',
     erzaehlt: 'Von Feuer umringt soll er sich selbst erstechen.',
-    bekannt: 'Gegen das eigene Gift sind Skorpione weitgehend unempfindlich. Was '
+    bekannt:
+        'Gegen das eigene Gift sind Skorpione weitgehend unempfindlich. Was '
         'man sah, sind Krämpfe durch die Hitze.',
     aehnlich: ['skorpion', 'uraeus'],
     such: ['gift', 'ägypten', 'wüste'],
@@ -588,7 +633,8 @@ const symboleTiere = <Symbolzeichen>[
     wikidata: 'Q207636',
     bild: Symbolbild(
       'Ägyptisches Museum Kairo 2016-03-29 Tutanchamun Grabschatz 02.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/%C3%84gyptisches_Museum_Kairo_2016-03-29_Tutanchamun_Grabschatz_02.jpg/500px-%C3%84gyptisches_Museum_Kairo_2016-03-29_Tutanchamun_Grabschatz_02.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/%C3%84gyptisches_Museum_Kairo_2016-03-29_Tutanchamun_Grabschatz_02.jpg/500px-%C3%84gyptisches_Museum_Kairo_2016-03-29_Tutanchamun_Grabschatz_02.jpg',
       urheber: 'Djehouty',
       lizenz: 'CC BY-SA 4.0',
       zeigt: 'Göttin Selket aus dem Grab Tutanchamuns',

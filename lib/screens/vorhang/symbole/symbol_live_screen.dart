@@ -215,8 +215,8 @@ class _SymbolLiveScreenState extends State<SymbolLiveScreen> {
         actions: [SymbolMerkKnopf(id: t.id, name: t.name)],
       ),
       body: ListView(
-        padding: EdgeInsets.fromLTRB(
-            kWBMargin, 12, kWBMargin, 32 + MediaQuery.paddingOf(context).bottom),
+        padding: EdgeInsets.fromLTRB(kWBMargin, 12, kWBMargin,
+            32 + MediaQuery.paddingOf(context).bottom),
         children: [
           SymbolBildVergleich(
             name: t.name,

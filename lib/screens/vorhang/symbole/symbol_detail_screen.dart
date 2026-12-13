@@ -55,8 +55,8 @@ class SymbolDetailScreen extends StatelessWidget {
         ],
       ),
       body: ListView(
-        padding: EdgeInsets.fromLTRB(
-            kWBMargin, 12, kWBMargin, 32 + MediaQuery.paddingOf(context).bottom),
+        padding: EdgeInsets.fromLTRB(kWBMargin, 12, kWBMargin,
+            32 + MediaQuery.paddingOf(context).bottom),
         children: [
           SymbolBildVergleich(
             name: s.name,
@@ -108,7 +108,8 @@ class SymbolDetailScreen extends StatelessWidget {
           SymbolKopf(
             name: s.name,
             weitere: s.weitere,
-            zeile: {if (gruppe != null) gruppe.name, s.kultur.label}.join(' · '),
+            zeile:
+                {if (gruppe != null) gruppe.name, s.kultur.label}.join(' · '),
           ),
           if (s.ohneBild || s.rechtshinweis) ...[
             const SizedBox(height: 16),

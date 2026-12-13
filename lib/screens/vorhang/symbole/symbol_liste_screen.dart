@@ -57,8 +57,7 @@ class _SymbolListeScreenState extends State<SymbolListeScreen> {
       ),
       body: LayoutBuilder(builder: (context, box) {
         final n = symbolSpalten(context, box.maxWidth - 2 * kWBMargin);
-        final reihen =
-            _liste ? symbole.length : (symbole.length + n - 1) ~/ n;
+        final reihen = _liste ? symbole.length : (symbole.length + n - 1) ~/ n;
         return ListView.builder(
           padding: EdgeInsets.fromLTRB(kWBMargin, 12, kWBMargin,
               32 + MediaQuery.paddingOf(context).bottom),

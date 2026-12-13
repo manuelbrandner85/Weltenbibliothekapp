@@ -19,7 +19,8 @@ const symboleGeld = <Symbolzeichen>[
         'steht die Jahreszahl 1776 in römischen Ziffern.',
     heute: 'Auf der Rückseite der Ein-Dollar-Note.',
     wo: 'Auf dem Dollar und in amtlichen Siegeln',
-    erzaehlt: '„Novus ordo seclorum“ soll „Neue Weltordnung“ heißen und von den '
+    erzaehlt:
+        '„Novus ordo seclorum“ soll „Neue Weltordnung“ heißen und von den '
         'Illuminaten stammen.',
     bekannt: 'Der Satz geht auf Vergil zurück und heißt „eine neue Ordnung der '
         'Zeitalter“. 1776 ist das Jahr der Unabhängigkeitserklärung. Dass '
@@ -31,7 +32,8 @@ const symboleGeld = <Symbolzeichen>[
     wikidata: 'Q171663',
     bild: Symbolbild(
       'Dollarnote siegel hq.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Dollarnote_siegel_hq.jpg/500px-Dollarnote_siegel_hq.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Dollarnote_siegel_hq.jpg/500px-Dollarnote_siegel_hq.jpg',
       urheber: 'de:Benutzer:Verwüstung',
       lizenz: 'Public domain',
       zeigt: 'Rückseite der Ein-Dollar-Note',
@@ -39,7 +41,8 @@ const symboleGeld = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Great Seal of the United States (reverse).svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Great_Seal_of_the_United_States_%28reverse%29.svg/500px-Great_Seal_of_the_United_States_%28reverse%29.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Great_Seal_of_the_United_States_%28reverse%29.svg/500px-Great_Seal_of_the_United_States_%28reverse%29.svg.png',
       urheber: 'Ipankonin',
       lizenz: 'Public domain',
       gross: true,
@@ -53,7 +56,8 @@ const symboleGeld = <Symbolzeichen>[
     kultur: SymbolKultur.amerika,
     herkunft: 'Spanisch-Amerika und USA, spätes 18. Jahrhundert',
     zeichen: '\$',
-    bedeutung: 'Das Zeichen entstand sehr wahrscheinlich aus der Abkürzung „Ps“ '
+    bedeutung:
+        'Das Zeichen entstand sehr wahrscheinlich aus der Abkürzung „Ps“ '
         'für den spanischen Peso, deren Buchstaben ineinander geschrieben '
         'wurden.',
     heute: 'Für viele Dollar- und Pesowährungen.',
@@ -68,7 +72,8 @@ const symboleGeld = <Symbolzeichen>[
     wikidata: 'Q11110',
     bild: Symbolbild(
       'Dollar sign in letter from 1778 by Oliver Pollock to George Roger Clark.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Dollar_sign_in_letter_from_1778_by_Oliver_Pollock_to_George_Roger_Clark.jpg/500px-Dollar_sign_in_letter_from_1778_by_Oliver_Pollock_to_George_Roger_Clark.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Dollar_sign_in_letter_from_1778_by_Oliver_Pollock_to_George_Roger_Clark.jpg/500px-Dollar_sign_in_letter_from_1778_by_Oliver_Pollock_to_George_Roger_Clark.jpg',
       urheber: 'Oliver Pollock, reproduced by Florian Cajori',
       lizenz: 'Public domain',
       zeigt: 'Brief von Oliver Pollock, 1778, mit einem frühen Dollarzeichen',
@@ -77,7 +82,8 @@ const symboleGeld = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Cifrão symbol.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Cifr%C3%A3o_symbol.svg/500px-Cifr%C3%A3o_symbol.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Cifr%C3%A3o_symbol.svg/500px-Cifr%C3%A3o_symbol.svg.png',
       urheber: 'Patcre',
       lizenz: 'Public domain',
       gross: true,
@@ -92,7 +98,8 @@ const symboleGeld = <Symbolzeichen>[
     herkunft: 'Europäische Kommission, 1996',
     zeichen: '€',
     asset: 'assets/images/icons3d/coin.webp',
-    bedeutung: 'Es erinnert an das griechische Epsilon und den ersten Buchstaben '
+    bedeutung:
+        'Es erinnert an das griechische Epsilon und den ersten Buchstaben '
         'Europas. Die zwei Striche stehen für Stabilität.',
     heute: 'Währungszeichen von 350 Millionen Menschen.',
     wo: 'Auf Preisen, Scheinen und Tastaturen',
@@ -102,7 +109,8 @@ const symboleGeld = <Symbolzeichen>[
     wikidata: 'Q18100',
     bild: Symbolbild(
       '20230103 Euro-Skulptur Ottmar Hörl.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/20230103_Euro-Skulptur_Ottmar_H%C3%B6rl.jpg/500px-20230103_Euro-Skulptur_Ottmar_H%C3%B6rl.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/20230103_Euro-Skulptur_Ottmar_H%C3%B6rl.jpg/500px-20230103_Euro-Skulptur_Ottmar_H%C3%B6rl.jpg',
       urheber: 'Flocci Nivis',
       lizenz: 'CC BY 4.0',
       zeigt: 'Euro-Skulptur in Frankfurt am Main',
@@ -118,7 +126,8 @@ const symboleGeld = <Symbolzeichen>[
     kultur: SymbolKultur.europa,
     herkunft: 'Entwurf von Robert Kalina, 1996',
     asset: 'assets/images/icons3d/coin.webp',
-    bedeutung: 'Fenster und Tore auf der Vorderseite stehen für Offenheit, Brücken '
+    bedeutung:
+        'Fenster und Tore auf der Vorderseite stehen für Offenheit, Brücken '
         'auf der Rückseite für Verbindung. Jeder Schein zeigt einen '
         'Baustil.',
     heute: 'Auf allen Euroscheinen.',
@@ -132,7 +141,8 @@ const symboleGeld = <Symbolzeichen>[
     wikidata: 'Q338071',
     bild: Symbolbild(
       'Spijkenisse 10€ Eurobrug 2015.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Spijkenisse_10%E2%82%AC_Eurobrug_2015.jpg/500px-Spijkenisse_10%E2%82%AC_Eurobrug_2015.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Spijkenisse_10%E2%82%AC_Eurobrug_2015.jpg/500px-Spijkenisse_10%E2%82%AC_Eurobrug_2015.jpg',
       urheber: 'Roel van Deursen',
       lizenz: 'CC BY 2.0',
       zeigt: 'Brücke in Spijkenisse, Niederlande, nach dem Entwurf vom '
@@ -148,7 +158,8 @@ const symboleGeld = <Symbolzeichen>[
     gruppe: 'geld',
     kultur: SymbolKultur.weltweit,
     herkunft: 'Banknoten seit 1996',
-    bedeutung: 'Fünf kleine Ringe liegen in einem festen Muster. Viele Kopierer '
+    bedeutung:
+        'Fünf kleine Ringe liegen in einem festen Muster. Viele Kopierer '
         'und Programme erkennen daran Geldscheine und verweigern die '
         'Arbeit.',
     heute: 'Auf Banknoten in aller Welt.',
@@ -161,7 +172,8 @@ const symboleGeld = <Symbolzeichen>[
     wikidata: 'Q282208',
     bild: Symbolbild(
       'EURion twenty.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/EURion_twenty.jpg/500px-EURion_twenty.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/EURion_twenty.jpg/500px-EURion_twenty.jpg',
       urheber: 'w:en:user:Dunnce',
       lizenz: 'Public domain',
       zeigt: 'Rückseite eines 20-Dollar-Scheins. Die blauen Linien wurden '
@@ -171,7 +183,8 @@ const symboleGeld = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'EURion.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/EURion.svg/500px-EURion.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/EURion.svg/500px-EURion.svg.png',
       urheber: 'Ed g2s , simplified by Metrónomo',
       lizenz: 'Public domain',
       gross: true,
@@ -188,7 +201,8 @@ const symboleGeld = <Symbolzeichen>[
         'Farblaserdrucks. Mit bloßem Auge sieht man sie kaum.',
     heute: 'In vielen Farblaserdruckern.',
     wo: 'Unter blauem Licht und mit der Lupe',
-    erzaehlt: 'Es klang lange wie eine Verschwörungserzählung, dass Drucker ihre '
+    erzaehlt:
+        'Es klang lange wie eine Verschwörungserzählung, dass Drucker ihre '
         'Besitzer verraten.',
     bekannt: 'Es stimmt. Die Bürgerrechtsgruppe EFF entschlüsselte 2005 ein '
         'solches Muster.',
@@ -198,7 +212,8 @@ const symboleGeld = <Symbolzeichen>[
     wikidata: 'Q1692554',
     bild: Symbolbild(
       'Printermarkrp.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Printermarkrp.jpg/500px-Printermarkrp.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Printermarkrp.jpg/500px-Printermarkrp.jpg',
       urheber: 'Anton',
       lizenz: 'CC BY-SA 2.5',
       foto: true,
@@ -222,7 +237,8 @@ const symboleGeld = <Symbolzeichen>[
     wikidata: 'Q249306',
     bild: Symbolbild(
       '15 BoE issue I400.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/15_BoE_issue_I400.jpg/500px-15_BoE_issue_I400.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/15_BoE_issue_I400.jpg/500px-15_BoE_issue_I400.jpg',
       urheber: 'Bank of England',
       lizenz: 'Public domain',
       zeigt: 'Banknote der Bank of England über 15 Pfund, 1804',
@@ -231,7 +247,8 @@ const symboleGeld = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Pound sign fonts.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Pound_sign_fonts.svg/500px-Pound_sign_fonts.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Pound_sign_fonts.svg/500px-Pound_sign_fonts.svg.png',
       urheber: 'Kes47',
       lizenz: 'Public domain',
       gross: true,
@@ -258,7 +275,8 @@ const symboleGeld = <Symbolzeichen>[
     wikidata: 'Q131723',
     bild: Symbolbild(
       'Bitcoin ATM Sign (48206534512).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Bitcoin_ATM_Sign_%2848206534512%29.jpg/500px-Bitcoin_ATM_Sign_%2848206534512%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Bitcoin_ATM_Sign_%2848206534512%29.jpg/500px-Bitcoin_ATM_Sign_%2848206534512%29.jpg',
       urheber: 'Ajay Suresh from New York, NY, USA',
       lizenz: 'CC BY 2.0',
       zeigt: 'Schild an einem Geldautomaten in New York',
@@ -267,7 +285,8 @@ const symboleGeld = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'BitcoinSign.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/BitcoinSign.svg/500px-BitcoinSign.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/BitcoinSign.svg/500px-BitcoinSign.svg.png',
       urheber: 'Satoshi Nakamoto',
       lizenz: 'Public domain',
       gross: true,
@@ -282,7 +301,8 @@ const symboleGeld = <Symbolzeichen>[
     herkunft: 'Europäisches Brauchtum',
     zeichen: '🪙',
     asset: 'assets/images/icons3d/coin.webp',
-    bedeutung: 'Wer eine kleine Münze findet, soll Glück haben. Metall galt als '
+    bedeutung:
+        'Wer eine kleine Münze findet, soll Glück haben. Metall galt als '
         'Schutz, und ein gefundener Pfennig war ein Geschenk des Zufalls.',
     heute: 'Zu Neujahr und Hochzeiten.',
     wo: 'In Geldbörsen und Brautschuhen',
@@ -292,7 +312,8 @@ const symboleGeld = <Symbolzeichen>[
     wikidata: 'Q165717',
     bild: Symbolbild(
       'Nürnberger Silberpfennig 1683.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/N%C3%BCrnberger_Silberpfennig_1683.JPG/500px-N%C3%BCrnberger_Silberpfennig_1683.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/N%C3%BCrnberger_Silberpfennig_1683.JPG/500px-N%C3%BCrnberger_Silberpfennig_1683.JPG',
       urheber: 'HJunghans',
       lizenz: 'CC BY-SA 4.0',
       zeigt: 'Nürnberger Silberpfennig, 1683',
@@ -307,12 +328,14 @@ const symboleGeld = <Symbolzeichen>[
     gruppe: 'geld',
     kultur: SymbolKultur.europa,
     herkunft: 'Börsensprache, seit dem 18. Jahrhundert',
-    bedeutung: 'Der Bulle stößt mit den Hörnern nach oben und steht für steigende '
+    bedeutung:
+        'Der Bulle stößt mit den Hörnern nach oben und steht für steigende '
         'Kurse. Der Bär schlägt mit der Tatze nach unten und steht für '
         'fallende.',
     heute: 'In Wirtschaftsnachrichten.',
     wo: 'Vor der Frankfurter Börse',
-    bekannt: 'Die Erklärung mit Hörnern und Tatze ist anschaulich, entstand aber '
+    bekannt:
+        'Die Erklärung mit Hörnern und Tatze ist anschaulich, entstand aber '
         'wohl nachträglich. Der Ausdruck „Bär“ geht vermutlich auf Händler '
         'zurück, die das Fell verkauften, bevor sie es hatten.',
     aehnlich: ['stier_tier', 'baer'],
@@ -321,7 +344,8 @@ const symboleGeld = <Symbolzeichen>[
     wikidata: 'Q1004322',
     bild: Symbolbild(
       'Bulle und Bär Frankfurt.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Bulle_und_B%C3%A4r_Frankfurt.jpg/500px-Bulle_und_B%C3%A4r_Frankfurt.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Bulle_und_B%C3%A4r_Frankfurt.jpg/500px-Bulle_und_B%C3%A4r_Frankfurt.jpg',
       urheber: 'Eva K.',
       lizenz: 'CC BY-SA 2.5',
       zeigt: 'Bulle und Bär in Frankfurt am Main',
@@ -350,7 +374,8 @@ const symboleGeld = <Symbolzeichen>[
     wikidata: 'Q134566',
     bild: Symbolbild(
       'Marinus van Reymerswale-el cambista y su mujer-dresde.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Marinus_van_Reymerswale-el_cambista_y_su_mujer-dresde.jpg/500px-Marinus_van_Reymerswale-el_cambista_y_su_mujer-dresde.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Marinus_van_Reymerswale-el_cambista_y_su_mujer-dresde.jpg/500px-Marinus_van_Reymerswale-el_cambista_y_su_mujer-dresde.jpg',
       urheber: 'Marinus van Reymerswaele',
       lizenz: 'Public domain',
       zeigt: 'Marinus van Reymerswaele: Der Geldwechsler und seine Frau',

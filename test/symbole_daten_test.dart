@@ -177,8 +177,7 @@ void main() {
 
   test('Symbol des Tages wechselt und ist nie ein verbotenes Zeichen', () {
     final tage = [
-      for (var i = 0; i < 400; i++)
-        symbolDesTages(DateTime(2026, 12, 13 + i)),
+      for (var i = 0; i < 400; i++) symbolDesTages(DateTime(2026, 12, 13 + i)),
     ];
     expect(tage.any((s) => s.ohneBild || s.rechtshinweis), isFalse);
     expect(tage.take(60).map((s) => s.id).toSet(), hasLength(60));
@@ -208,8 +207,8 @@ void main() {
     expect(db.verweise['ouroboros'], {'energie': 'Wiedergeburt'});
     expect(db.weitere.single.id, 'db_neu');
     expect(db.weitere.single.bedeutung, 'Kurz\nLang');
-    expect(sucheSymbole('Neues Zeichen', weitere: db.weitere).first.id,
-        'db_neu');
+    expect(
+        sucheSymbole('Neues Zeichen', weitere: db.weitere).first.id, 'db_neu');
   });
 
   group('Live-Suche', () {

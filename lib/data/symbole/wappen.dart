@@ -12,7 +12,8 @@ const symboleWappen = <Symbolzeichen>[
     herkunft: 'Westeuropa, 12. Jahrhundert',
     zeichen: '🛡',
     asset: 'assets/images/icons3d/cab_shield.webp',
-    bedeutung: 'Bemalte Schilde machten Ritter in Rüstung erkennbar. Bald standen '
+    bedeutung:
+        'Bemalte Schilde machten Ritter in Rüstung erkennbar. Bald standen '
         'die Zeichen für Familien, Städte und Länder.',
     heute: 'Bei Städten, Ländern, Vereinen und Familien.',
     wo: 'An Rathäusern und Ortstafeln',
@@ -25,7 +26,8 @@ const symboleWappen = <Symbolzeichen>[
     wikidata: 'Q14659',
     bild: Symbolbild(
       'Siebmacher134.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Siebmacher134.jpg/500px-Siebmacher134.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Siebmacher134.jpg/500px-Siebmacher134.jpg',
       urheber: 'Johann Siebmacher',
       lizenz: 'Public domain',
       foto: true,
@@ -41,7 +43,8 @@ const symboleWappen = <Symbolzeichen>[
     herkunft: 'Rom, später Kaiser und viele Staaten',
     zeichen: '🦅',
     asset: 'assets/images/icons3d/cab_eagle.webp',
-    bedeutung: 'Der Adler war das Zeichen der römischen Legionen und des Gottes '
+    bedeutung:
+        'Der Adler war das Zeichen der römischen Legionen und des Gottes '
         'Jupiter. Er steht für Herrschaft und Weitblick.',
     heute: 'Wappen Deutschlands, Österreichs und Polens, Siegel der USA.',
     wo: 'Auf Pässen, Münzen und im Bundestag',
@@ -53,7 +56,8 @@ const symboleWappen = <Symbolzeichen>[
     wikidata: 'Q358148',
     bild: Symbolbild(
       'Codex Manesse Heinrich VI. (HRR).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Codex_Manesse_Heinrich_VI._%28HRR%29.jpg/500px-Codex_Manesse_Heinrich_VI._%28HRR%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Codex_Manesse_Heinrich_VI._%28HRR%29.jpg/500px-Codex_Manesse_Heinrich_VI._%28HRR%29.jpg',
       urheber: 'Meister des Codex Manesse',
       lizenz: 'Public domain',
       zeigt: 'Kaiser Heinrich im Codex Manesse, um 1300 bis 1340. Der Adler '
@@ -62,8 +66,10 @@ const symboleWappen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Bundesadler.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Bundesadler.svg/500px-Bundesadler.svg.png',
-      urheber: 'Original: Siegmund v. Weech, Berlin 1921 / Federal Government of Germany Vector:',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Bundesadler.svg/500px-Bundesadler.svg.png',
+      urheber:
+          'Original: Siegmund v. Weech, Berlin 1921 / Federal Government of Germany Vector:',
       lizenz: 'Public domain',
       gross: true,
     ),
@@ -77,7 +83,8 @@ const symboleWappen = <Symbolzeichen>[
         'Römisches Reich und Russland',
     zeichen: '🦅',
     asset: 'assets/live/symbol_adler.webp',
-    bedeutung: 'Zwei Köpfe blicken in zwei Richtungen. Das wird oft als Herrschaft '
+    bedeutung:
+        'Zwei Köpfe blicken in zwei Richtungen. Das wird oft als Herrschaft '
         'über Ost und West gelesen.',
     heute: 'Wappen von Russland, Serbien, Montenegro und Albanien.',
     wo: 'Auf Flaggen, Fußballtrikots und Kirchen',
@@ -91,7 +98,8 @@ const symboleWappen = <Symbolzeichen>[
     wikidata: 'Q622964',
     bild: Symbolbild(
       'A floor pattern (2667804172).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/A_floor_pattern_%282667804172%29.jpg/500px-A_floor_pattern_%282667804172%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/A_floor_pattern_%282667804172%29.jpg/500px-A_floor_pattern_%282667804172%29.jpg',
       urheber: 'Chadica from Jerusalem, Israel',
       lizenz: 'CC BY 2.0',
       zeigt: 'Fußboden in der Grabeskirche, Jerusalem',
@@ -100,7 +108,8 @@ const symboleWappen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Byzantine Palaiologos Eagle.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Byzantine_Palaiologos_Eagle.svg/500px-Byzantine_Palaiologos_Eagle.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Byzantine_Palaiologos_Eagle.svg/500px-Byzantine_Palaiologos_Eagle.svg.png',
       urheber: 'Goran tek-en',
       lizenz: 'CC BY-SA 4.0',
       gross: true,
@@ -125,7 +134,8 @@ const symboleWappen = <Symbolzeichen>[
     wikidata: 'Q338814',
     bild: Symbolbild(
       'P2030113 Goldener Löwe Schwarza 3.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/P2030113_Goldener_L%C3%B6we_Schwarza_3.jpg/500px-P2030113_Goldener_L%C3%B6we_Schwarza_3.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/P2030113_Goldener_L%C3%B6we_Schwarza_3.jpg/500px-P2030113_Goldener_L%C3%B6we_Schwarza_3.jpg',
       urheber: 'NoRud',
       lizenz: 'CC BY-SA 4.0',
       zeigt: 'Hauszeichen „Goldener Löwe“ in Rudolstadt-Schwarza',
@@ -134,7 +144,8 @@ const symboleWappen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Lion rampant - outline.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Lion_rampant_-_outline.svg/500px-Lion_rampant_-_outline.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Lion_rampant_-_outline.svg/500px-Lion_rampant_-_outline.svg.png',
       urheber: 'Sette-quattro',
       lizenz: 'CC BY-SA 4.0',
       gross: true,
@@ -158,7 +169,8 @@ const symboleWappen = <Symbolzeichen>[
     wikidata: 'Q170984',
     bild: Symbolbild(
       'Reichskrone Schatzkammer.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Reichskrone_Schatzkammer.jpg/500px-Reichskrone_Schatzkammer.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Reichskrone_Schatzkammer.jpg/500px-Reichskrone_Schatzkammer.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Reichskrone, Schatzkammer Wien',
@@ -173,12 +185,14 @@ const symboleWappen = <Symbolzeichen>[
     gruppe: 'wappen',
     kultur: SymbolKultur.europa,
     herkunft: 'Römische und christliche Kaiser',
-    bedeutung: 'Eine Kugel mit Kreuz zeigt die Welt unter christlicher Herrschaft.',
+    bedeutung:
+        'Eine Kugel mit Kreuz zeigt die Welt unter christlicher Herrschaft.',
     heute: 'In Kronschätzen und Wappen.',
     wo: 'In Wien und London',
     erzaehlt: 'Weil man die Erde als Kugel darstellte, könne das Mittelalter '
         'nicht an eine Scheibe geglaubt haben.',
-    bekannt: 'Das ist richtig: Gelehrte des Mittelalters wussten, dass die Erde '
+    bekannt:
+        'Das ist richtig: Gelehrte des Mittelalters wussten, dass die Erde '
         'eine Kugel ist. Die Legende von der Scheibe kam im 19. Jahrhundert '
         'auf.',
     aehnlich: ['krone', 'erde_planet'],
@@ -187,7 +201,8 @@ const symboleWappen = <Symbolzeichen>[
     wikidata: 'Q461585',
     bild: Symbolbild(
       'Imperial Orb of the HRE.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Imperial_Orb_of_the_HRE.jpg/500px-Imperial_Orb_of_the_HRE.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Imperial_Orb_of_the_HRE.jpg/500px-Imperial_Orb_of_the_HRE.jpg',
       urheber: 'Arnoldius',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Reichsapfel des Heiligen Römischen Reiches',
@@ -207,14 +222,16 @@ const symboleWappen = <Symbolzeichen>[
     heute: 'Wappen Berlins.',
     wo: 'Auf Filmpreisen und Straßenschildern',
     erzaehlt: 'Der Name Berlin soll vom Bären kommen.',
-    bekannt: 'Sprachforscher leiten ihn von einem slawischen Wort für Sumpf ab.',
+    bekannt:
+        'Sprachforscher leiten ihn von einem slawischen Wort für Sumpf ab.',
     aehnlich: ['baer', 'adler'],
     such: ['berlin', 'wappen', 'siegel'],
     wiki: 'Berliner Bär',
     wikidata: 'Q884928',
     bild: Symbolbild(
       'Rathaus Schoeneberg Wappen Berlin.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Rathaus_Schoeneberg_Wappen_Berlin.jpg/500px-Rathaus_Schoeneberg_Wappen_Berlin.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Rathaus_Schoeneberg_Wappen_Berlin.jpg/500px-Rathaus_Schoeneberg_Wappen_Berlin.jpg',
       urheber: 'Axel Mauruszat',
       lizenz: 'Attribution',
       zeigt: 'Wappen am Rathaus Schöneberg, Berlin',
@@ -223,7 +240,8 @@ const symboleWappen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Berliner Baer.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Berliner_Baer.svg/500px-Berliner_Baer.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Berliner_Baer.svg/500px-Berliner_Baer.svg.png',
       urheber: 'Unbekannt',
       lizenz: 'Public domain',
       gross: true,
@@ -249,7 +267,8 @@ const symboleWappen = <Symbolzeichen>[
     wikidata: 'Q170266',
     bild: Symbolbild(
       'A.P.Apinis.Medal.png',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/A.P.Apinis.Medal.png/500px-A.P.Apinis.Medal.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/A.P.Apinis.Medal.png/500px-A.P.Apinis.Medal.png',
       urheber: 'Kalnroze',
       lizenz: 'Public domain',
       zeigt: 'Medaille aus der Lettischen Sowjetrepublik, 1965',
@@ -257,7 +276,8 @@ const symboleWappen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Hammer and sickle.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Hammer_and_sickle.svg/500px-Hammer_and_sickle.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Hammer_and_sickle.svg/500px-Hammer_and_sickle.svg.png',
       urheber: 'Russia',
       lizenz: 'Public domain',
       gross: true,
@@ -271,7 +291,8 @@ const symboleWappen = <Symbolzeichen>[
     kultur: SymbolKultur.europa,
     herkunft: 'Rote Armee, 1918',
     zeichen: '★',
-    bedeutung: 'Der fünfzackige Stern gehörte zur Roten Armee. Die Zacken wurden '
+    bedeutung:
+        'Der fünfzackige Stern gehörte zur Roten Armee. Die Zacken wurden '
         'als fünf Kontinente oder fünf Finger der Arbeiterhand erklärt.',
     heute: 'Auf alten Flugzeugen, Kremltürmen und Marken wie Heineken.',
     wo: 'Auf Denkmälern in Osteuropa',
@@ -281,7 +302,8 @@ const symboleWappen = <Symbolzeichen>[
     wikidata: 'Q208578',
     bild: Symbolbild(
       'The Soviet Union 1969 CPA 3825 stamp (Kremlin Red Star and USSR Arms).png',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/The_Soviet_Union_1969_CPA_3825_stamp_%28Kremlin_Red_Star_and_USSR_Arms%29.png/500px-The_Soviet_Union_1969_CPA_3825_stamp_%28Kremlin_Red_Star_and_USSR_Arms%29.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/The_Soviet_Union_1969_CPA_3825_stamp_%28Kremlin_Red_Star_and_USSR_Arms%29.png/500px-The_Soviet_Union_1969_CPA_3825_stamp_%28Kremlin_Red_Star_and_USSR_Arms%29.png',
       urheber: 'USSR Post',
       lizenz: 'Public domain',
       zeigt: 'Sowjetische Briefmarke, 1969',
@@ -289,7 +311,8 @@ const symboleWappen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Red star.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Red_star.svg/500px-Red_star.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Red_star.svg/500px-Red_star.svg.png',
       urheber: 'Zscout370 and F l a n k e r',
       lizenz: 'Public domain',
       gross: true,
@@ -302,7 +325,8 @@ const symboleWappen = <Symbolzeichen>[
     gruppe: 'wappen',
     kultur: SymbolKultur.europa,
     herkunft: 'Großbritannien, heutige Form 1801',
-    bedeutung: 'Drei Kreuze liegen übereinander: Georg für England, Andreas für '
+    bedeutung:
+        'Drei Kreuze liegen übereinander: Georg für England, Andreas für '
         'Schottland und Patrick für Irland.',
     heute: 'Staatsflagge des Vereinigten Königreichs.',
     wo: 'Auf Flaggen von Australien und Neuseeland',
@@ -313,7 +337,8 @@ const symboleWappen = <Symbolzeichen>[
     wikidata: 'Q83278',
     bild: Symbolbild(
       'Union Jack Flag flying high 276 (7294563900).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Union_Jack_Flag_flying_high_276_%287294563900%29.jpg/500px-Union_Jack_Flag_flying_high_276_%287294563900%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Union_Jack_Flag_flying_high_276_%287294563900%29.jpg/500px-Union_Jack_Flag_flying_high_276_%287294563900%29.jpg',
       urheber: 'Rian (Ree) Saunders',
       lizenz: 'CC BY 2.0',
       zeigt: 'Wehende Flagge des Vereinigten Königreichs',
@@ -322,7 +347,8 @@ const symboleWappen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Flag of the United Kingdom (3-5).svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Flag_of_the_United_Kingdom_%283-5%29.svg/500px-Flag_of_the_United_Kingdom_%283-5%29.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Flag_of_the_United_Kingdom_%283-5%29.svg/500px-Flag_of_the_United_Kingdom_%283-5%29.svg.png',
       urheber: 'Original: Acts of Union 1800 Vector: Yaddah',
       lizenz: 'Public domain',
       gross: true,
@@ -335,7 +361,8 @@ const symboleWappen = <Symbolzeichen>[
     gruppe: 'wappen',
     kultur: SymbolKultur.europa,
     herkunft: 'Überlieferung zum Apostel Andreas',
-    bedeutung: 'Der Apostel soll an einem schrägen Kreuz gestorben sein. Es steht '
+    bedeutung:
+        'Der Apostel soll an einem schrägen Kreuz gestorben sein. Es steht '
         'auf der Flagge Schottlands.',
     heute: 'Auf Flaggen und an Bahnübergängen.',
     wo: 'An Bahnübergängen',
@@ -346,7 +373,8 @@ const symboleWappen = <Symbolzeichen>[
     wikidata: 'Q201960',
     bild: Symbolbild(
       'The Saltire, National Flag of Scotland. - geograph.org.uk - 817671.jpg',
-      klein: 'https://upload.wikimedia.org/wikipedia/commons/d/d8/The_Saltire%2C_National_Flag_of_Scotland._-_geograph.org.uk_-_817671.jpg',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/d/d8/The_Saltire%2C_National_Flag_of_Scotland._-_geograph.org.uk_-_817671.jpg',
       urheber: 'james denham',
       lizenz: 'CC BY-SA 2.0',
       zeigt: 'Schottische Flagge in Athelstaneford',
@@ -354,7 +382,8 @@ const symboleWappen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Saint Andrew\'s cross.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Saint_Andrew%27s_cross.svg/500px-Saint_Andrew%27s_cross.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Saint_Andrew%27s_cross.svg/500px-Saint_Andrew%27s_cross.svg.png',
       urheber: 'Offnfopt',
       lizenz: 'Public domain',
       gross: true,
@@ -367,7 +396,8 @@ const symboleWappen = <Symbolzeichen>[
     gruppe: 'wappen',
     kultur: SymbolKultur.europa,
     herkunft: 'Kiewer Rus, Münzen um 1000',
-    bedeutung: 'Das Zeichen der Fürsten der Kiewer Rus ist seit 1918 und wieder '
+    bedeutung:
+        'Das Zeichen der Fürsten der Kiewer Rus ist seit 1918 und wieder '
         'seit 1992 Staatswappen der Ukraine.',
     heute: 'Auf Pässen, Uniformen und Münzen.',
     wo: 'Auf Gold- und Silbermünzen Wolodymyrs des Großen',
@@ -379,7 +409,8 @@ const symboleWappen = <Symbolzeichen>[
     wikidata: 'Q199433',
     bild: Symbolbild(
       'Coin of Volodymyr the Great.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Coin_of_Volodymyr_the_Great.jpg/500px-Coin_of_Volodymyr_the_Great.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Coin_of_Volodymyr_the_Great.jpg/500px-Coin_of_Volodymyr_the_Great.jpg',
       urheber: 'Unbekannt',
       lizenz: 'Public domain',
       zeigt: 'Silbermünze von Fürst Wolodymyr, um 980 bis 1015',
@@ -387,7 +418,8 @@ const symboleWappen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Coat of Arms of Ukraine.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Coat_of_Arms_of_Ukraine.svg/500px-Coat_of_Arms_of_Ukraine.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Coat_of_Arms_of_Ukraine.svg/500px-Coat_of_Arms_of_Ukraine.svg.png',
       urheber: 'Андрей Перцев',
       lizenz: 'Public domain',
       gross: true,
@@ -405,7 +437,8 @@ const symboleWappen = <Symbolzeichen>[
     heute: 'Flagge der EU und des Europarats.',
     wo: 'An Grenzen, Baustellen und auf Geldscheinen',
     erzaehlt: 'Es soll der Sternenkranz der Maria aus der Offenbarung sein.',
-    bekannt: 'Der Zeichner Arsène Heitz sagte später, er habe daran gedacht. Der '
+    bekannt:
+        'Der Zeichner Arsène Heitz sagte später, er habe daran gedacht. Der '
         'Beschluss selbst nennt nur Vollkommenheit. Mit der Zahl der '
         'Mitgliedsländer hat die Zwölf nichts zu tun.',
     aehnlich: ['zahl_12', 'venus'],
@@ -414,7 +447,8 @@ const symboleWappen = <Symbolzeichen>[
     wikidata: 'Q122482',
     bild: Symbolbild(
       'Brussels 23 March 2016 - Gathering at the Bourse (25706889600).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Brussels_23_March_2016_-_Gathering_at_the_Bourse_%2825706889600%29.jpg/500px-Brussels_23_March_2016_-_Gathering_at_the_Bourse_%2825706889600%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Brussels_23_March_2016_-_Gathering_at_the_Bourse_%2825706889600%29.jpg/500px-Brussels_23_March_2016_-_Gathering_at_the_Bourse_%2825706889600%29.jpg',
       urheber: 'Valentina Calà',
       lizenz: 'CC BY-SA 2.0',
       zeigt: 'Belgische und europäische Flagge am Brüsseler Rathausplatz, auf '
@@ -424,8 +458,10 @@ const symboleWappen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Flag of Europe.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Europe.svg/500px-Flag_of_Europe.svg.png',
-      urheber: 'User:Verdy p , User:-xfi- , User:Paddu , User:Nightstallion , User:Funakoshi , U',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Europe.svg/500px-Flag_of_Europe.svg.png',
+      urheber:
+          'User:Verdy p , User:-xfi- , User:Paddu , User:Nightstallion , User:Funakoshi , U',
       lizenz: 'Public domain',
       gross: true,
     ),
@@ -449,7 +485,8 @@ const symboleWappen = <Symbolzeichen>[
     wikidata: 'Q172446',
     bild: Symbolbild(
       'Flag-of-the-United-Nations.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Flag-of-the-United-Nations.jpg/500px-Flag-of-the-United-Nations.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Flag-of-the-United-Nations.jpg/500px-Flag-of-the-United-Nations.jpg',
       urheber: 'Makaristos',
       lizenz: 'Public domain',
       zeigt: 'Flagge an der United Nations Plaza in San Francisco',
@@ -458,8 +495,10 @@ const symboleWappen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Flag of the United Nations.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_United_Nations.svg/500px-Flag_of_the_United_Nations.svg.png',
-      urheber: 'See File history below for details. Denelson83 , Zscout370 ve Madden',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_United_Nations.svg/500px-Flag_of_the_United_Nations.svg.png',
+      urheber:
+          'See File history below for details. Denelson83 , Zscout370 ve Madden',
       lizenz: 'Public domain',
       gross: true,
     ),
@@ -472,7 +511,8 @@ const symboleWappen = <Symbolzeichen>[
     herkunft: 'Robert Baden-Powell, um 1907',
     zeichen: '⚜',
     asset: 'assets/images/icons3d/fleur.webp',
-    bedeutung: 'Die drei Blätter erinnern an das dreifache Versprechen. Die Form '
+    bedeutung:
+        'Die drei Blätter erinnern an das dreifache Versprechen. Die Form '
         'kommt von der Nordnadel auf alten Kompassen.',
     heute: 'Bei Pfadfindern weltweit.',
     wo: 'Auf Hemden und Halstüchern',
@@ -482,7 +522,8 @@ const symboleWappen = <Symbolzeichen>[
     wikidata: 'Q834113',
     bild: Symbolbild(
       'Badge and pin (AM 626443-2) (cropped).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Badge_and_pin_%28AM_626443-2%29_%28cropped%29.jpg/500px-Badge_and_pin_%28AM_626443-2%29_%28cropped%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Badge_and_pin_%28AM_626443-2%29_%28cropped%29.jpg/500px-Badge_and_pin_%28AM_626443-2%29_%28cropped%29.jpg',
       urheber: 'JA Wylie & Co.',
       lizenz: 'CC BY 4.0',
       zeigt: 'Verdienstabzeichen der Pfadfinder, Auckland Museum',
@@ -491,7 +532,8 @@ const symboleWappen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'World Scout Emblem.png',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/World_Scout_Emblem.png/500px-World_Scout_Emblem.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/World_Scout_Emblem.png/500px-World_Scout_Emblem.png',
       urheber: 'Srsharpe33',
       lizenz: 'CC BY-SA 4.0',
       gross: true,
@@ -506,7 +548,8 @@ const symboleWappen = <Symbolzeichen>[
     herkunft: 'Seekarten des Mittelmeers, 14. Jahrhundert',
     zeichen: '🧭',
     asset: 'assets/images/icons3d/compass.webp',
-    bedeutung: 'Der Stern zeigt die Himmelsrichtungen. Im übertragenen Sinn steht '
+    bedeutung:
+        'Der Stern zeigt die Himmelsrichtungen. Im übertragenen Sinn steht '
         'er für Orientierung.',
     heute: 'Auf Karten, Logos und Tätowierungen.',
     wo: 'Auf Seekarten, bei der NATO und der CIA',
@@ -518,7 +561,8 @@ const symboleWappen = <Symbolzeichen>[
     wikidata: 'Q640047',
     bild: Symbolbild(
       'Center compass rose in 1543 France, from- Guillaume Brouscon. World chart, which includes America and a large Terra Java (Australia). HM 46. PORTOLAN ATLAS and NAUTICAL ALMANAC. France, 1543 (cropped).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Center_compass_rose_in_1543_France%2C_from-_Guillaume_Brouscon._World_chart%2C_which_includes_America_and_a_large_Terra_Java_%28Australia%29._HM_46._PORTOLAN_ATLAS_and_NAUTICAL_ALMANAC._France%2C_1543_%28cropped%29.jpg/500px-thumbnail.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Center_compass_rose_in_1543_France%2C_from-_Guillaume_Brouscon._World_chart%2C_which_includes_America_and_a_large_Terra_Java_%28Australia%29._HM_46._PORTOLAN_ATLAS_and_NAUTICAL_ALMANAC._France%2C_1543_%28cropped%29.jpg/500px-thumbnail.jpg',
       urheber: 'Guillaume Brouscon',
       lizenz: 'Public domain',
       zeigt: 'Seekarte von Guillaume Brouscon, Frankreich, 1543',
@@ -526,7 +570,8 @@ const symboleWappen = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Compass rose german.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Compass_rose_german.svg/500px-Compass_rose_german.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Compass_rose_german.svg/500px-Compass_rose_german.svg.png',
       urheber: 'Soeren Gasch',
       lizenz: 'Public domain',
       gross: true,

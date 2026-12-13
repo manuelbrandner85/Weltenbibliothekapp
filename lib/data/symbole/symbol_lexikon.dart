@@ -288,7 +288,9 @@ final List<Symbolzeichen> alleSymbole = List.unmodifiable([
   for (final g in symbolGruppen) ...g.symbole,
 ]);
 
-final Map<String, Symbolzeichen> _nachId = {for (final s in alleSymbole) s.id: s};
+final Map<String, Symbolzeichen> _nachId = {
+  for (final s in alleSymbole) s.id: s
+};
 
 Symbolzeichen? symbolNachId(String id) => _nachId[id];
 
@@ -353,7 +355,8 @@ class _Eintrag {
 final List<_Eintrag> _index = [for (final s in alleSymbole) _Eintrag(s)];
 
 /// Best hits first. A single sign such as "☯" finds its symbol as well.
-List<Symbolzeichen> sucheSymbole(String eingabe, {List<Symbolzeichen> weitere = const []}) {
+List<Symbolzeichen> sucheSymbole(String eingabe,
+    {List<Symbolzeichen> weitere = const []}) {
   final roh = eingabe.trim();
   if (roh.isEmpty) return const [];
   final zeichen = roh.replaceAll('\uFE0F', '');
@@ -386,8 +389,7 @@ Symbolzeichen symbolDesTages(DateTime tag) {
           s.gruppe != 'marken')
         s,
   ];
-  final n = DateTime.utc(tag.year, tag.month, tag.day)
-          .millisecondsSinceEpoch ~/
+  final n = DateTime.utc(tag.year, tag.month, tag.day).millisecondsSinceEpoch ~/
       Duration.millisecondsPerDay;
   // 7919 is prime, so every symbol gets its turn before one comes again.
   return wahl[n * 7919 % wahl.length];

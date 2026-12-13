@@ -20,7 +20,8 @@ const symboleKelten = <Symbolzeichen>[
     heute: 'Auf Schmuck und in der Flagge keltischer Vereine.',
     wo: 'Auf Steinen in Newgrange und auf keltischem Metallschmuck',
     erzaehlt: 'Die Triskele von Newgrange gilt oft als keltisches Zeichen.',
-    bekannt: 'Das Grab ist über 2000 Jahre älter als die Kelten. Was die Erbauer '
+    bekannt:
+        'Das Grab ist über 2000 Jahre älter als die Kelten. Was die Erbauer '
         'damit meinten, ist nicht überliefert. Eckige Dreierhaken dienen '
         'auch rechtsextremen Gruppen als Zeichen.',
     aehnlich: ['triquetra', 'triskele_sizilien', 'spirale'],
@@ -29,7 +30,8 @@ const symboleKelten = <Symbolzeichen>[
     wikidata: 'Q183534',
     bild: Symbolbild(
       'Newgrange, Ireland.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Newgrange%2C_Ireland.jpg/500px-Newgrange%2C_Ireland.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Newgrange%2C_Ireland.jpg/500px-Newgrange%2C_Ireland.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Newgrange, Irland',
@@ -44,7 +46,8 @@ const symboleKelten = <Symbolzeichen>[
     gruppe: 'kelten',
     kultur: SymbolKultur.kelten,
     herkunft: 'Inselkeltische und germanische Kunst, 7. bis 9. Jahrhundert',
-    bedeutung: 'Drei verschlungene Bögen ergeben eine Linie ohne Ende. Christlich '
+    bedeutung:
+        'Drei verschlungene Bögen ergeben eine Linie ohne Ende. Christlich '
         'gelesen steht sie für die Dreifaltigkeit, in neuheidnischen '
         'Gruppen für die dreifache Göttin.',
     heute: 'Auf Schmuck und in Serien wie „Charmed“.',
@@ -57,7 +60,8 @@ const symboleKelten = <Symbolzeichen>[
     wikidata: 'Q1258081',
     bild: Symbolbild(
       'Trikvetra.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Trikvetra.JPG/500px-Trikvetra.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Trikvetra.JPG/500px-Trikvetra.JPG',
       urheber: 'Wiglaf at English Wikipedia',
       lizenz: 'Public domain',
       zeigt: 'Runenstein im Universitätspark von Uppsala, Schweden',
@@ -65,7 +69,8 @@ const symboleKelten = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Triquetra Black.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Triquetra_Black.svg/500px-Triquetra_Black.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Triquetra_Black.svg/500px-Triquetra_Black.svg.png',
       urheber: 'F ASTILY',
       lizenz: 'Public domain',
       gross: true,
@@ -83,7 +88,8 @@ const symboleKelten = <Symbolzeichen>[
     heute: 'Auf Schmuck, Eheringen und Tätowierungen.',
     wo: 'Im Book of Kells und auf Hochkreuzen',
     erzaehlt: 'Jeder Knoten soll eine feste uralte Bedeutung haben.',
-    bekannt: 'Solche Listen stammen aus neuerer Zeit. Flechtbänder gab es vorher '
+    bekannt:
+        'Solche Listen stammen aus neuerer Zeit. Flechtbänder gab es vorher '
         'schon in römischen Mosaiken und koptischen Handschriften.',
     aehnlich: ['triquetra', 'endlosknoten', 'keltenkreuz'],
     such: ['band', 'ewigkeit', 'irland'],
@@ -91,7 +97,8 @@ const symboleKelten = <Symbolzeichen>[
     wikidata: 'Q242009',
     bild: Symbolbild(
       'Celtic Cross, Eyam churchyard - geograph.org.uk - 50830.jpg',
-      klein: 'https://upload.wikimedia.org/wikipedia/commons/9/9f/Celtic_Cross%2C_Eyam_churchyard_-_geograph.org.uk_-_50830.jpg',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/9/9f/Celtic_Cross%2C_Eyam_churchyard_-_geograph.org.uk_-_50830.jpg',
       urheber: 'Dave Dunford',
       lizenz: 'CC BY-SA 2.0',
       zeigt: 'Steinkreuz auf dem Friedhof von Eyam, England',
@@ -99,8 +106,10 @@ const symboleKelten = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Celtic-knot-basic-linear.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Celtic-knot-basic-linear.svg/500px-Celtic-knot-basic-linear.svg.png',
-      urheber: 'AnonMoos (PostScript source and PNG); Erin Silversmith (first SVG conversion)',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Celtic-knot-basic-linear.svg/500px-Celtic-knot-basic-linear.svg.png',
+      urheber:
+          'AnonMoos (PostScript source and PNG); Erin Silversmith (first SVG conversion)',
       lizenz: 'Public domain',
       gross: true,
     ),
@@ -126,7 +135,8 @@ const symboleKelten = <Symbolzeichen>[
     wikidata: 'Q229788',
     bild: Symbolbild(
       'Ireland-High-Cross.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Ireland-High-Cross.jpg/500px-Ireland-High-Cross.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Ireland-High-Cross.jpg/500px-Ireland-High-Cross.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -139,7 +149,8 @@ const symboleKelten = <Symbolzeichen>[
     gruppe: 'kelten',
     kultur: SymbolKultur.kelten,
     herkunft: 'Irland, Galway, seit dem 17. Jahrhundert',
-    bedeutung: 'Zwei Hände halten ein gekröntes Herz. Sie stehen für Freundschaft, '
+    bedeutung:
+        'Zwei Hände halten ein gekröntes Herz. Sie stehen für Freundschaft, '
         'das Herz für Liebe und die Krone für Treue.',
     heute: 'Als Freundschafts- und Ehering.',
     wo: 'Im Schmuckhandel, besonders in Irland',
@@ -152,7 +163,8 @@ const symboleKelten = <Symbolzeichen>[
     wikidata: 'Q965753',
     bild: Symbolbild(
       'Claddaghring.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Claddaghring.jpg/500px-Claddaghring.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Claddaghring.jpg/500px-Claddaghring.jpg',
       urheber: 'Royalcladdagh',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -166,7 +178,8 @@ const symboleKelten = <Symbolzeichen>[
     gruppe: 'kelten',
     kultur: SymbolKultur.kelten,
     herkunft: 'Irland, Wappen seit dem Spätmittelalter',
-    bedeutung: 'Die Harfe steht für die Kunst der Barden und für Irland selbst. '
+    bedeutung:
+        'Die Harfe steht für die Kunst der Barden und für Irland selbst. '
         'Sie ist Staatswappen und Siegel des Präsidenten.',
     heute: 'Auf irischen Euromünzen und Reisepässen.',
     wo: 'Auf Pässen, Münzen und Biergläsern',
@@ -179,7 +192,8 @@ const symboleKelten = <Symbolzeichen>[
     wikidata: 'Q1288250',
     bild: Symbolbild(
       'Celtic harp dsc05425.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Celtic_harp_dsc05425.jpg/500px-Celtic_harp_dsc05425.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Celtic_harp_dsc05425.jpg/500px-Celtic_harp_dsc05425.jpg',
       urheber: 'David Monniaux',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Alte keltische Harfe',
@@ -201,14 +215,16 @@ const symboleKelten = <Symbolzeichen>[
         'haben. Das seltene vierblättrige Blatt gilt als Glücksbringer.',
     heute: 'Am St. Patrick’s Day und als Glückszeichen zu Neujahr.',
     wo: 'Auf Trikots, Flugzeugen und Glückwunschkarten',
-    bekannt: 'In frühen Lebensbeschreibungen Patricks kommt der Klee nicht vor.',
+    bekannt:
+        'In frühen Lebensbeschreibungen Patricks kommt der Klee nicht vor.',
     aehnlich: ['irische_harfe', 'hufeisen'],
     such: ['glück', 'patrick', 'irland'],
     wiki: 'Shamrock',
     wikidata: 'Q1247368',
     bild: Symbolbild(
       'Irish clover.jpg',
-      klein: 'https://upload.wikimedia.org/wikipedia/commons/0/0c/Irish_clover.jpg',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/0/0c/Irish_clover.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -221,12 +237,14 @@ const symboleKelten = <Symbolzeichen>[
     gruppe: 'kelten',
     kultur: SymbolKultur.europa,
     herkunft: 'Römische und mittelalterliche Bauplastik',
-    bedeutung: 'Ein Gesicht besteht aus Blättern oder speit Ranken. Heute gilt es '
+    bedeutung:
+        'Ein Gesicht besteht aus Blättern oder speit Ranken. Heute gilt es '
         'als Bild für Natur und Wiederkehr des Frühlings.',
     heute: 'In Gärten, an Gasthäusern und bei Naturreligionen.',
     wo: 'An Kirchen wie dem Bamberger Dom',
     erzaehlt: 'Die Figur soll ein heimlich überlebender heidnischer Gott sein.',
-    bekannt: 'Den Namen „Green Man“ prägte Lady Raglan 1939. Dass die Steinmetze '
+    bekannt:
+        'Den Namen „Green Man“ prägte Lady Raglan 1939. Dass die Steinmetze '
         'an einen Gott dachten, ist nicht belegt.',
     aehnlich: ['cernunnos', 'lebensbaum'],
     such: ['natur', 'blätter', 'gesicht'],
@@ -234,7 +252,8 @@ const symboleKelten = <Symbolzeichen>[
     wikidata: 'Q14552314',
     bild: Symbolbild(
       'Domreiter, Blattmaske.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Domreiter%2C_Blattmaske.jpg/500px-Domreiter%2C_Blattmaske.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Domreiter%2C_Blattmaske.jpg/500px-Domreiter%2C_Blattmaske.jpg',
       urheber: 'Unbekannt',
       lizenz: 'Public domain',
       zeigt: 'Blattmaske am Bamberger Reiter',
@@ -249,12 +268,14 @@ const symboleKelten = <Symbolzeichen>[
     gruppe: 'kelten',
     kultur: SymbolKultur.kelten,
     herkunft: 'Gallien, Nautenpfeiler in Paris, 1. Jahrhundert',
-    bedeutung: 'Ein sitzender Gott mit Hirschgeweih, umgeben von Tieren. Er wird '
+    bedeutung:
+        'Ein sitzender Gott mit Hirschgeweih, umgeben von Tieren. Er wird '
         'mit Natur, Reichtum und Tieren verbunden.',
     heute: 'Im Neuheidentum als „gehörnter Gott“.',
     wo: 'Auf dem Kessel von Gundestrup in Kopenhagen',
     erzaehlt: 'Aus ihm soll das Bild des Teufels mit Hörnern entstanden sein.',
-    bekannt: 'Der Name steht nur auf dem Pariser Pfeiler. Eine direkte Linie zum '
+    bekannt:
+        'Der Name steht nur auf dem Pariser Pfeiler. Eine direkte Linie zum '
         'Teufel lässt sich nicht nachweisen.',
     aehnlich: ['hirsch', 'gruener_mann', 'baphomet'],
     such: ['geweih', 'gott', 'gundestrup'],
@@ -262,7 +283,8 @@ const symboleKelten = <Symbolzeichen>[
     wikidata: 'Q739737',
     bild: Symbolbild(
       'Gundestrupkarret2.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Gundestrupkarret2.jpg/500px-Gundestrupkarret2.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Gundestrupkarret2.jpg/500px-Gundestrupkarret2.jpg',
       urheber: 'Unbekannt',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Kessel von Gundestrup, Dänemark',
@@ -282,7 +304,8 @@ const symboleKelten = <Symbolzeichen>[
     heute: 'Zeichen heutiger Druiden.',
     wo: 'Auf Roben und Schmuck',
     erzaehlt: 'Es soll ein Zeichen der alten Druiden sein.',
-    bekannt: 'Das Zeichen stammt von dem Dichter Iolo Morganwg, der viele „alte“ '
+    bekannt:
+        'Das Zeichen stammt von dem Dichter Iolo Morganwg, der viele „alte“ '
         'walisische Texte selbst schrieb.',
     aehnlich: ['triskele', 'triquetra'],
     such: ['druide', 'wales', 'inspiration'],
@@ -290,7 +313,8 @@ const symboleKelten = <Symbolzeichen>[
     wikidata: 'Q2737164',
     bild: Symbolbild(
       'USVA headstone emb-65 (Druid - Awen).svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/USVA_headstone_emb-65_%28Druid_-_Awen%29.svg/500px-USVA_headstone_emb-65_%28Druid_-_Awen%29.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/USVA_headstone_emb-65_%28Druid_-_Awen%29.svg/500px-USVA_headstone_emb-65_%28Druid_-_Awen%29.svg.png',
       urheber: 'US Department of Veteran\'s Affairs',
       lizenz: 'Public domain',
       gross: true,

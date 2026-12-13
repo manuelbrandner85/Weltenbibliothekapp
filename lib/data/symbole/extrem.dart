@@ -19,7 +19,8 @@ const symboleExtrem = <Symbolzeichen>[
         'Berichterstattung.',
     wo: 'In Museen, Gedenkstätten und Geschichtsbüchern',
     erzaehlt: 'Es soll ein altgermanisches Zeichen der Überlegenheit sein.',
-    bekannt: 'Das Zeichen gibt es in vielen Kulturen, eine „arische Rasse“ gibt '
+    bekannt:
+        'Das Zeichen gibt es in vielen Kulturen, eine „arische Rasse“ gibt '
         'es nicht. Durchgestrichene Hakenkreuze gegen Nazis sind nach einem '
         'Urteil des Bundesgerichtshofs von 2007 erlaubt.',
     aehnlich: ['swastika', 'extrem_ss', 'extrem_sonne'],
@@ -40,7 +41,8 @@ const symboleExtrem = <Symbolzeichen>[
         'Konzentrationslager betrieb und Massenmorde verübte.',
     heute: 'In Deutschland nach § 86a StGB verboten.',
     wo: 'In Museen und Gedenkstätten',
-    bekannt: 'Der Grafiker Walter Heck zeichnete das Abzeichen Anfang der 1930er '
+    bekannt:
+        'Der Grafiker Walter Heck zeichnete das Abzeichen Anfang der 1930er '
         'Jahre. Es hat keine germanische Geschichte.',
     aehnlich: ['sowilo', 'extrem_hakenkreuz', 'totenkopf'],
     such: ['verboten', 'runen', '86a'],
@@ -78,7 +80,8 @@ const symboleExtrem = <Symbolzeichen>[
     gruppe: 'extrem',
     kultur: SymbolKultur.europa,
     herkunft: 'NS-Organisationen, später Wiking-Jugend',
-    bedeutung: 'Eine veränderte Odalrune stand im Nationalsozialismus für „Blut '
+    bedeutung:
+        'Eine veränderte Odalrune stand im Nationalsozialismus für „Blut '
         'und Boden“. Die Wiking-Jugend übernahm sie.',
     heute: 'Als Kennzeichen der 1994 verbotenen Wiking-Jugend nach § 86a StGB '
         'strafbar.',
@@ -99,7 +102,8 @@ const symboleExtrem = <Symbolzeichen>[
     gruppe: 'extrem',
     kultur: SymbolKultur.weltweit,
     herkunft: 'Rechtsextreme Szene, seit dem 20. Jahrhundert',
-    bedeutung: 'Ein gleicharmiges Kreuz in einem Kreis steht in der Szene für die '
+    bedeutung:
+        'Ein gleicharmiges Kreuz in einem Kreis steht in der Szene für die '
         'angebliche Überlegenheit „weißer“ Menschen.',
     heute: 'In Deutschland kann es strafbar sein, denn es war Zeichen einer '
         'verbotenen Organisation. Der Bundesgerichtshof bestätigte das '
@@ -120,7 +124,8 @@ const symboleExtrem = <Symbolzeichen>[
     gruppe: 'extrem',
     kultur: SymbolKultur.europa,
     herkunft: 'Jagdgerät und Forstzeichen, Wappen seit dem Mittelalter',
-    bedeutung: 'Der Haken diente zum Fang von Wölfen und stand auf Grenzsteinen '
+    bedeutung:
+        'Der Haken diente zum Fang von Wölfen und stand auf Grenzsteinen '
         'und in Wappen. Im Krieg nutzte ihn eine SS-Division.',
     heute: 'In Ortswappen erlaubt. Als Kennzeichen verbotener Gruppen wie der '
         'Jungen Front nach § 86a StGB strafbar.',
@@ -148,7 +153,8 @@ const symboleExtrem = <Symbolzeichen>[
         'trotzdem strafbar sein; viele Zulassungsstellen vergeben solche '
         'Kennzeichen nicht.',
     wo: 'Auf Kleidung, Trikots und im Netz',
-    bekannt: 'Nicht jede 88 ist ein Code: In China ist sie eine Glückszahl, und '
+    bekannt:
+        'Nicht jede 88 ist ein Code: In China ist sie eine Glückszahl, und '
         'viele Menschen sind 1988 geboren.',
     aehnlich: ['zahl_8', 'extrem_hakenkreuz'],
     such: ['88', '18', 'code'],
@@ -184,7 +190,8 @@ const symboleExtrem = <Symbolzeichen>[
     gruppe: 'extrem',
     kultur: SymbolKultur.europa,
     herkunft: 'Norddeutscher Bund 1867, Kaiserreich, spätere Fassungen',
-    bedeutung: 'Es gab mehrere Fassungen. Schwarz, Weiß und Rot waren die Farben '
+    bedeutung:
+        'Es gab mehrere Fassungen. Schwarz, Weiß und Rot waren die Farben '
         'des Kaiserreichs; Rechtsextreme und „Reichsbürger“ zeigen sie '
         'heute als Absage an die Bundesrepublik.',
     heute: 'Die Fassung von 1935 mit Hakenkreuz ist verboten. Ältere Fassungen '
@@ -262,7 +269,8 @@ const symboleExtrem = <Symbolzeichen>[
     wikidata: 'Q486334',
     bild: Symbolbild(
       'Anarchy A Stencil.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Anarchy_A_Stencil.jpg/500px-Anarchy_A_Stencil.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Anarchy_A_Stencil.jpg/500px-Anarchy_A_Stencil.jpg',
       urheber: 'Dfrg.msc',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Schablonenbild an einer Wand',
@@ -271,7 +279,8 @@ const symboleExtrem = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Anarchy-symbol.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Anarchy-symbol.svg/500px-Anarchy-symbol.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Anarchy-symbol.svg/500px-Anarchy-symbol.svg.png',
       urheber: 'Linuxerist , Froztbyte , Arcy',
       lizenz: 'Public domain',
       gross: true,
@@ -297,7 +306,8 @@ const symboleExtrem = <Symbolzeichen>[
     wikidata: 'Q42791778',
     bild: Symbolbild(
       'Antifa-Fahne auf Demo in Kiel.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Antifa-Fahne_auf_Demo_in_Kiel.jpg/500px-Antifa-Fahne_auf_Demo_in_Kiel.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Antifa-Fahne_auf_Demo_in_Kiel.jpg/500px-Antifa-Fahne_auf_Demo_in_Kiel.jpg',
       urheber: 'Michael Brandtner',
       lizenz: 'CC BY 4.0',
       zeigt: 'Fahne auf einer Demonstration in Kiel, 2025',
@@ -311,7 +321,8 @@ const symboleExtrem = <Symbolzeichen>[
     gruppe: 'extrem',
     kultur: SymbolKultur.weltweit,
     herkunft: 'Anarchismus, seit den 1880er Jahren',
-    bedeutung: 'Die Fahne ohne Wappen verneint jeden Staat. Schwarz steht dabei '
+    bedeutung:
+        'Die Fahne ohne Wappen verneint jeden Staat. Schwarz steht dabei '
         'auch für Trauer und Hunger.',
     heute: 'Bei anarchistischen Gruppen und in der Schifffahrt als Warnung.',
     wo: 'Auf Demonstrationen',
@@ -321,7 +332,8 @@ const symboleExtrem = <Symbolzeichen>[
     wikidata: 'Q1436739',
     bild: Symbolbild(
       'Black flag protesters.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Black_flag_protesters.jpg/500px-Black_flag_protesters.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Black_flag_protesters.jpg/500px-Black_flag_protesters.jpg',
       urheber: 'Sage Ross',
       lizenz: 'CC BY-SA 2.0',
       zeigt: 'Demonstrierende mit schwarzer Fahne',
@@ -330,7 +342,8 @@ const symboleExtrem = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'BlackFlag.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/BlackFlag.svg/500px-BlackFlag.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/BlackFlag.svg/500px-BlackFlag.svg.png',
       urheber: 'Stevo (vectorization)',
       lizenz: 'Public domain',
       gross: true,
@@ -346,7 +359,8 @@ const symboleExtrem = <Symbolzeichen>[
         'Widerstand und Zusammenhalt.',
     heute: 'Bei Gewerkschaften, Frauenbewegung und Black Lives Matter.',
     wo: 'Auf Plakaten und bei den Olympischen Spielen 1968',
-    bekannt: 'Tommie Smith und John Carlos hoben 1968 in Mexiko die Faust gegen '
+    bekannt:
+        'Tommie Smith und John Carlos hoben 1968 in Mexiko die Faust gegen '
         'Rassismus und mussten abreisen.',
     aehnlich: ['handschlag', 'roter_stern'],
     such: ['protest', 'solidarität', '1968'],
@@ -354,7 +368,8 @@ const symboleExtrem = <Symbolzeichen>[
     wikidata: 'Q2543966',
     bild: Symbolbild(
       'Spanish War Children (restored).png',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Spanish_War_Children_%28restored%29.png/500px-Spanish_War_Children_%28restored%29.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Spanish_War_Children_%28restored%29.png/500px-Spanish_War_Children_%28restored%29.png',
       urheber: 'Locospotter',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -369,7 +384,8 @@ const symboleExtrem = <Symbolzeichen>[
     kultur: SymbolKultur.weltweit,
     herkunft: 'Gilbert Baker, San Francisco, 1978',
     asset: 'assets/images/icons3d/cab_rainbow_cloud.webp',
-    bedeutung: 'Die Farben stehen für die Vielfalt von Menschen und Lebensweisen. '
+    bedeutung:
+        'Die Farben stehen für die Vielfalt von Menschen und Lebensweisen. '
         'Jede Farbe hatte bei Baker einen eigenen Sinn, etwa Rot für Leben '
         'und Grün für Natur.',
     heute: 'Bei der queeren Bewegung.',
@@ -382,7 +398,8 @@ const symboleExtrem = <Symbolzeichen>[
     wikidata: 'Q7676378',
     bild: Symbolbild(
       'Rainbow flag in San Francisco.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Rainbow_flag_in_San_Francisco.jpg/500px-Rainbow_flag_in_San_Francisco.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Rainbow_flag_in_San_Francisco.jpg/500px-Rainbow_flag_in_San_Francisco.jpg',
       urheber: 'Burkhard Mücke',
       lizenz: 'CC BY-SA 4.0',
       zeigt: 'Flagge am Harvey Milk Plaza in San Francisco',
@@ -391,7 +408,8 @@ const symboleExtrem = <Symbolzeichen>[
     ),
     zeichnung: Symbolbild(
       'Gay Pride Flag.svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Gay_Pride_Flag.svg/500px-Gay_Pride_Flag.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Gay_Pride_Flag.svg/500px-Gay_Pride_Flag.svg.png',
       urheber: 'Guanaco and subsequent editors',
       lizenz: 'Copyrighted free use',
       gross: true,
@@ -413,16 +431,19 @@ const symboleExtrem = <Symbolzeichen>[
     wikidata: 'Q786772',
     bild: Symbolbild(
       'Parasztok támadása.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Parasztok_t%C3%A1mad%C3%A1sa.jpg/500px-Parasztok_t%C3%A1mad%C3%A1sa.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Parasztok_t%C3%A1mad%C3%A1sa.jpg/500px-Parasztok_t%C3%A1mad%C3%A1sa.jpg',
       urheber: 'Egy XVI. századi augsburgi fametszet után.',
       lizenz: 'Public domain',
-      zeigt: 'Holzschnitt aus dem 16. Jahrhundert: Bauern mit der Bundschuhfahne '
+      zeigt:
+          'Holzschnitt aus dem 16. Jahrhundert: Bauern mit der Bundschuhfahne '
           'umringen einen Ritter',
       foto: true,
     ),
     zeichnung: Symbolbild(
       'Bundschuhfahne (brown-on-white version).svg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Bundschuhfahne_%28brown-on-white_version%29.svg/500px-Bundschuhfahne_%28brown-on-white_version%29.svg.png',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Bundschuhfahne_%28brown-on-white_version%29.svg/500px-Bundschuhfahne_%28brown-on-white_version%29.svg.png',
       urheber: 'Dahn',
       lizenz: 'CC BY-SA 4.0',
       gross: true,

@@ -13,12 +13,14 @@ const symboleVerschwoerung = <Symbolzeichen>[
     herkunft: 'Internet, seit den 2000er Jahren',
     zeichen: '◼',
     asset: 'assets/images/icons3d/gem_black.webp',
-    bedeutung: 'In Videos gilt der schwarze Würfel als Zeichen eines Saturnkults. '
+    bedeutung:
+        'In Videos gilt der schwarze Würfel als Zeichen eines Saturnkults. '
         'Als Belege dienen Kunstwerke, die Kaaba und jüdische Gebetsriemen.',
     heute: 'In Verschwörungsvideos.',
     wo: 'Vor Gebäuden als Kunst, etwa in New York',
     erzaehlt: 'Alle schwarzen Würfel der Welt sollen zusammengehören.',
-    bekannt: 'Jeder dieser Würfel hat eine eigene, gut bekannte Geschichte. Die '
+    bekannt:
+        'Jeder dieser Würfel hat eine eigene, gut bekannte Geschichte. Die '
         'Behauptung knüpft an alte judenfeindliche Bilder an.',
     aehnlich: ['saturn', 'kaaba', 'davidstern'],
     such: ['saturnkult', 'würfel', 'internet'],
@@ -26,7 +28,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     wikidata: 'Q134388',
     bild: Symbolbild(
       'Black cube water sculpture adelaide botanic gardens.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Black_cube_water_sculpture_adelaide_botanic_gardens.JPG/500px-Black_cube_water_sculpture_adelaide_botanic_gardens.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Black_cube_water_sculpture_adelaide_botanic_gardens.JPG/500px-Black_cube_water_sculpture_adelaide_botanic_gardens.JPG',
       urheber: 'Peripitus',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Brunnenskulptur im Botanischen Garten von Adelaide, Australien',
@@ -48,7 +51,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     heute: 'Auf Plakaten und in Foren.',
     wo: 'Am Himmel über Flugrouten',
     erzaehlt: 'Streifen, die lange bleiben, sollen Chemikalien enthalten.',
-    bekannt: 'Kondensstreifen bestehen aus Eis. Ist die Luft in der Höhe feucht '
+    bekannt:
+        'Kondensstreifen bestehen aus Eis. Ist die Luft in der Höhe feucht '
         'und kalt, bleiben sie lange. In einer Umfrage von 2016 fanden 76 '
         'von 77 befragten Fachleuten keinen Hinweis auf ein geheimes '
         'Programm.',
@@ -58,7 +62,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     wikidata: 'Q727908',
     bild: Symbolbild(
       'Contrails near Frankfurt (Germany), 2012.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Contrails_near_Frankfurt_%28Germany%29%2C_2012.jpg/500px-Contrails_near_Frankfurt_%28Germany%29%2C_2012.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Contrails_near_Frankfurt_%28Germany%29%2C_2012.jpg/500px-Contrails_near_Frankfurt_%28Germany%29%2C_2012.jpg',
       urheber: 'Prashanta',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -79,7 +84,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     heute: 'In sozialen Netzwerken.',
     wo: 'Auf Landkarten der Bewegung',
     erzaehlt: 'Raumfahrtbehörden sollen die wahre Form verheimlichen.',
-    bekannt: 'Schon Eratosthenes berechnete im 3. Jahrhundert v. Chr. den Umfang '
+    bekannt:
+        'Schon Eratosthenes berechnete im 3. Jahrhundert v. Chr. den Umfang '
         'der Kugel. Schiffe, Zeitzonen und der runde Schatten bei '
         'Mondfinsternissen zeigen es jedem.',
     aehnlich: ['vereinte_nationen', 'reichsapfel'],
@@ -88,7 +94,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     wikidata: 'Q660936',
     bild: Symbolbild(
       'Gleason\'s new standard map of the world - on the projection of J. S. Christopher, Modern College, Blackheath, England; scientifically and practically correct; as "it is." (10143175716).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Gleason%27s_new_standard_map_of_the_world_-_on_the_projection_of_J._S._Christopher%2C_Modern_College%2C_Blackheath%2C_England%3B_scientifically_and_practically_correct%3B_as_%22it_is.%22_%2810143175716%29.jpg/500px-thumbnail.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Gleason%27s_new_standard_map_of_the_world_-_on_the_projection_of_J._S._Christopher%2C_Modern_College%2C_Blackheath%2C_England%3B_scientifically_and_practically_correct%3B_as_%22it_is.%22_%2810143175716%29.jpg/500px-thumbnail.jpg',
       urheber: 'Norman B. Leventhal Map Center at the BPL',
       lizenz: 'Public domain',
       zeigt: 'Gleasons Weltkarte',
@@ -109,7 +116,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     wo: 'Im Netz',
     erzaehlt: 'Politiker und Königshäuser sollen sich auf Aufnahmen kurz '
         'verwandeln.',
-    bekannt: 'Die verzerrten Augen entstehen durch Videokompression. David Icke '
+    bekannt:
+        'Die verzerrten Augen entstehen durch Videokompression. David Icke '
         'verband die Erzählung mit judenfeindlichen Schriften.',
     aehnlich: ['drache', 'auge_vorsehung'],
     such: ['echsen', 'icke', 'elite'],
@@ -125,7 +133,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     herkunft: 'Lewis Carroll, 1865',
     zeichen: '🐇',
     asset: 'assets/images/icons3d/cab_rabbit.webp',
-    bedeutung: 'Alice folgt dem Kaninchen in seinen Bau und gerät in eine andere '
+    bedeutung:
+        'Alice folgt dem Kaninchen in seinen Bau und gerät in eine andere '
         'Welt. Im Film „Matrix“ führt es zur Wahrheit.',
     heute: 'In Filmen, Musik und bei QAnon.',
     wo: 'In Büchern und auf Tätowierungen',
@@ -139,7 +148,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     wikidata: 'Q92640',
     bild: Symbolbild(
       'The White Rabbit (Tenniel) - The Nursery Alice (1890) - BL.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/The_White_Rabbit_%28Tenniel%29_-_The_Nursery_Alice_%281890%29_-_BL.jpg/500px-The_White_Rabbit_%28Tenniel%29_-_The_Nursery_Alice_%281890%29_-_BL.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/The_White_Rabbit_%28Tenniel%29_-_The_Nursery_Alice_%281890%29_-_BL.jpg/500px-The_White_Rabbit_%28Tenniel%29_-_The_Nursery_Alice_%281890%29_-_BL.jpg',
       urheber: 'John Tenniel',
       lizenz: 'CC0',
       zeigt: 'Zeichnung von John Tenniel, 1890',
@@ -170,7 +180,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     wikidata: 'Q7305365',
     bild: Symbolbild(
       'Red and blue pill.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Red_and_blue_pill.jpg/500px-Red_and_blue_pill.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Red_and_blue_pill.jpg/500px-Red_and_blue_pill.jpg',
       urheber: 'W.carter',
       lizenz: 'CC BY-SA 4.0',
       foto: true,
@@ -185,7 +196,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     kultur: SymbolKultur.amerika,
     herkunft: 'USA, seit Oktober 2017',
     zeichen: 'Q',
-    bedeutung: 'Ein anonymer Schreiber namens Q gab sich als Geheimnisträger der '
+    bedeutung:
+        'Ein anonymer Schreiber namens Q gab sich als Geheimnisträger der '
         'US-Regierung aus. Der Buchstabe wurde Erkennungszeichen seiner '
         'Anhänger.',
     heute: 'Auf Kleidung und Schildern.',
@@ -199,7 +211,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     wikidata: 'Q51213808',
     bild: Symbolbild(
       'Virginia 2nd Amendment Rally (2020 Jan) - 49416341132.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Virginia_2nd_Amendment_Rally_%282020_Jan%29_-_49416341132.jpg/500px-Virginia_2nd_Amendment_Rally_%282020_Jan%29_-_49416341132.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Virginia_2nd_Amendment_Rally_%282020_Jan%29_-_49416341132.jpg/500px-Virginia_2nd_Amendment_Rally_%282020_Jan%29_-_49416341132.jpg',
       urheber: 'Anthony Crider',
       lizenz: 'CC BY 2.0',
       zeigt: 'Flagge auf einer Kundgebung in Richmond, USA, 2020',
@@ -222,7 +235,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     heute: 'Beim Bohemian Club.',
     wo: 'Im Wald bei Monte Rio',
     erzaehlt: 'Die Teilnehmer sollen dem Gott Moloch Menschen opfern.',
-    bekannt: 'Die Zeremonie ist Theater mit Puppe, Alex Jones filmte sie im Jahr '
+    bekannt:
+        'Die Zeremonie ist Theater mit Puppe, Alex Jones filmte sie im Jahr '
         '2000. Dass dort Mächtige unter sich sind, stimmt und wird zu Recht '
         'kritisiert. Für Opfer gibt es keinen Beleg.',
     aehnlich: ['eule', 'skull_and_bones'],
@@ -231,7 +245,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     wikidata: 'Q890783',
     bild: Symbolbild(
       'Owl Shrine.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Owl_Shrine.jpg/500px-Owl_Shrine.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Owl_Shrine.jpg/500px-Owl_Shrine.jpg',
       urheber: 'Aarkwilde',
       lizenz: 'CC BY-SA 3.0',
       foto: true,
@@ -260,7 +275,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     wikidata: 'Q3699867',
     bild: Symbolbild(
       'Martian face viking.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Martian_face_viking.jpg/500px-Martian_face_viking.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Martian_face_viking.jpg/500px-Martian_face_viking.jpg',
       urheber: 'Viking 1, NASA',
       lizenz: 'Public domain',
       zeigt: 'Aufnahme der Marssonde Viking 1 von 1976',
@@ -280,7 +296,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     wo: 'Früher bei Elberton in Georgia',
     erzaehlt: 'Sie sollen der Plan einer Elite zur Verringerung der Menschheit '
         'gewesen sein.',
-    bekannt: 'Der Auftraggeber nannte sich R. C. Christian, seinen wahren Namen '
+    bekannt:
+        'Der Auftraggeber nannte sich R. C. Christian, seinen wahren Namen '
         'behielt er für sich. Wer den Sprengsatz legte, ist offen.',
     aehnlich: ['pyramide_dollar', 'obelisk'],
     such: ['granit', 'gebote', 'bevölkerung'],
@@ -288,7 +305,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     wikidata: 'Q958391',
     bild: Symbolbild(
       'Georgia Guidestones, Elbert County, GA, US (05).jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Georgia_Guidestones%2C_Elbert_County%2C_GA%2C_US_%2805%29.jpg/500px-Georgia_Guidestones%2C_Elbert_County%2C_GA%2C_US_%2805%29.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Georgia_Guidestones%2C_Elbert_County%2C_GA%2C_US_%2805%29.jpg/500px-Georgia_Guidestones%2C_Elbert_County%2C_GA%2C_US_%2805%29.jpg',
       urheber: 'Bubba73',
       lizenz: 'Public domain',
       zeigt: 'Georgia Guidestones vor der Zerstörung',
@@ -304,7 +322,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     kultur: SymbolKultur.amerika,
     herkunft: 'USA, seit den 1960er Jahren',
     asset: 'assets/images/icons3d/cab_ufo.webp',
-    bedeutung: 'Großer Kopf, schwarze Augen, kleiner Mund: So stellen sich heute '
+    bedeutung:
+        'Großer Kopf, schwarze Augen, kleiner Mund: So stellen sich heute '
         'viele einen Außerirdischen vor.',
     heute: 'In Filmen und auf Andenken aus Roswell.',
     wo: 'In Roswell und im Netz',
@@ -318,7 +337,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     wikidata: 'Q327137',
     bild: Symbolbild(
       'Alienigena.jpg',
-      klein: 'https://upload.wikimedia.org/wikipedia/commons/3/32/Alienigena.jpg',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/3/32/Alienigena.jpg',
       urheber: 'Unbekannt',
       lizenz: 'Public domain',
       foto: true,
@@ -332,7 +352,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     kultur: SymbolKultur.amerika,
     herkunft: 'Nevada, USA, seit 1955',
     asset: 'assets/images/icons3d/cab_ufo.webp',
-    bedeutung: 'Der Name eines Sperrgebiets wurde zum Symbol für alles, was der '
+    bedeutung:
+        'Der Name eines Sperrgebiets wurde zum Symbol für alles, was der '
         'Staat verheimlicht.',
     heute: 'In Filmen, Spielen und Witzen.',
     wo: 'Auf Warnschildern in Nevada',
@@ -368,7 +389,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     wikidata: 'Q330015',
     bild: Symbolbild(
       'DIA Roof and Hotel.jpg',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/DIA_Roof_and_Hotel.jpg/500px-DIA_Roof_and_Hotel.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/DIA_Roof_and_Hotel.jpg/500px-DIA_Roof_and_Hotel.jpg',
       urheber: 'Denver International Airport',
       lizenz: 'Attribution',
       zeigt: 'Zeltdach des Flughafens vor den Rocky Mountains',
@@ -385,12 +407,14 @@ const symboleVerschwoerung = <Symbolzeichen>[
     herkunft: 'Chrétien de Troyes, um 1180',
     zeichen: '🏆',
     asset: 'assets/images/icons3d/cab_trophy.webp',
-    bedeutung: 'Das geheimnisvolle Gefäß spendet Speise und Heil. Später wurde es '
+    bedeutung:
+        'Das geheimnisvolle Gefäß spendet Speise und Heil. Später wurde es '
         'zum Kelch des Abendmahls und zum Ziel der Ritter um Artus.',
     heute: 'In Romanen und Filmen.',
     wo: 'Ein Kelch in Valencia wird als Gral verehrt',
     erzaehlt: 'Er soll die Blutlinie von Jesus und Maria Magdalena meinen.',
-    bekannt: 'Diese Deutung verbreiteten ein Sachbuch von 1982 und „Der Da Vinci '
+    bekannt:
+        'Diese Deutung verbreiteten ein Sachbuch von 1982 und „Der Da Vinci '
         'Code“. Die Urkunden dazu, die „Dossiers Secrets“, waren gefälscht.',
     aehnlich: ['templerkreuz', 'kessel', 'rosenkreuz'],
     such: ['artus', 'kelch', 'da vinci code'],
@@ -398,7 +422,8 @@ const symboleVerschwoerung = <Symbolzeichen>[
     wikidata: 'Q162808',
     bild: Symbolbild(
       'Chalice of Valencia.JPG',
-      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Chalice_of_Valencia.JPG/500px-Chalice_of_Valencia.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Chalice_of_Valencia.JPG/500px-Chalice_of_Valencia.JPG',
       urheber: 'Vitold Muratov',
       lizenz: 'CC BY-SA 3.0',
       zeigt: 'Kelch von Valencia',
