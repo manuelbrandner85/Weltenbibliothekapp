@@ -190,6 +190,394 @@ const List<GuidedSession> guidedMeditations = [
       ),
     ],
   ),
+  GuidedSession(
+    key: 'einschlafen',
+    title: 'Einschlafen',
+    subtitle: 'Den Tag ablegen und müde werden',
+    stepSeconds: 75,
+    steps: [
+      GuidedStep(
+        'Hinlegen',
+        'Leg dich so hin, dass nichts drückt. Deck dich zu. Für heute musst du nichts mehr tun.',
+      ),
+      GuidedStep(
+        'Schwer werden',
+        'Spüre, wie die Matratze dich trägt. Lass die Beine schwer werden. Dann die Arme. Und dann den Kopf.',
+      ),
+      GuidedStep(
+        'Der Atem',
+        'Atme ruhig ein, und etwas länger wieder aus. Mit jedem Ausatmen sinkst du ein kleines Stück tiefer.',
+      ),
+      GuidedStep(
+        'Der Tag',
+        'Was heute offen geblieben ist, darf bis morgen warten. Leg es in Gedanken auf einen Stuhl neben dem Bett.',
+      ),
+      GuidedStep(
+        'Ein ruhiger Ort',
+        'Stell dir einen Ort vor, an dem du gern bist. Es ist Abend dort, und ganz still. Schau dich in Ruhe um.',
+      ),
+      GuidedStep(
+        'Treiben lassen',
+        'Du musst nicht einschlafen. Es reicht, hier zu liegen und auszuruhen. Der Schlaf kommt von allein.',
+      ),
+      GuidedStep(
+        'Gute Nacht',
+        'Ich werde jetzt still. Schlaf gut.',
+      ),
+    ],
+  ),
+  GuidedSession(
+    key: 'morgen',
+    title: 'Guten Morgen',
+    subtitle: 'Wach und freundlich in den Tag',
+    stepSeconds: 50,
+    steps: [
+      GuidedStep(
+        'Aufwachen',
+        'Guten Morgen. Bleib noch einen Moment sitzen, bevor der Tag losgeht.',
+      ),
+      GuidedStep(
+        'Strecken',
+        'Streck die Arme nach oben, so weit es angenehm ist. Gähne, wenn dir danach ist. Und lass die Arme wieder sinken.',
+      ),
+      GuidedStep(
+        'Frische Luft',
+        'Atme dreimal tief ein, und hörbar wieder aus. Stell dir vor, du machst innen ein Fenster auf.',
+      ),
+      GuidedStep(
+        'Wie geht es dir?',
+        'Frag dich kurz: Wie geht es mir heute? Nimm die erste Antwort, die kommt. Sie muss nicht schön sein.',
+      ),
+      GuidedStep(
+        'Eine Sache',
+        'Überleg dir eine einzige Sache, die heute gut werden soll. Eine kleine genügt.',
+      ),
+      GuidedStep(
+        'Los',
+        'Stell beide Füße auf den Boden. Und steh auf, wenn du so weit bist. Hab einen guten Tag.',
+      ),
+    ],
+  ),
+  GuidedSession(
+    key: 'pause',
+    title: 'Drei Minuten Pause',
+    subtitle: 'Kurz durchatmen, mitten am Tag',
+    stepSeconds: 45,
+    steps: [
+      GuidedStep(
+        'Anhalten',
+        'Halt kurz an. Leg aus der Hand, was du gerade hältst.',
+      ),
+      GuidedStep(
+        'Schultern',
+        'Zieh die Schultern hoch bis zu den Ohren. Halt sie dort. Und lass sie fallen.',
+      ),
+      GuidedStep(
+        'Vier Atemzüge',
+        'Atme jetzt viermal langsam aus. Ganz langsam. Das Einatmen kommt von selbst.',
+      ),
+      GuidedStep(
+        'Weiter',
+        'Schau dich einmal im Raum um. Such dir etwas Schönes. Und dann geh in Ruhe weiter.',
+      ),
+    ],
+  ),
+  GuidedSession(
+    key: 'gehen',
+    title: 'Achtsam gehen',
+    subtitle: 'Schritt für Schritt, drinnen oder draußen',
+    stepSeconds: 75,
+    steps: [
+      GuidedStep(
+        'Stehen',
+        'Such dir eine freie Strecke, zehn Schritte reichen. Lass die Augen offen. Steh erst einmal einfach da.',
+      ),
+      GuidedStep(
+        'Der erste Schritt',
+        'Heb langsam einen Fuß. Schieb ihn nach vorn. Und setz ihn wieder auf. Mehr ist es nicht.',
+      ),
+      GuidedStep(
+        'Die Füße',
+        'Spüre, wie der Fuß abrollt. Erst die Ferse, dann der Ballen, dann die Zehen.',
+      ),
+      GuidedStep(
+        'Umdrehen',
+        'Am Ende der Strecke bleib kurz stehen. Dreh dich langsam um. Und geh wieder zurück.',
+      ),
+      GuidedStep(
+        'Die Umgebung',
+        'Was hörst du beim Gehen? Was riechst du? Lass es kommen, ohne stehen zu bleiben.',
+      ),
+      GuidedStep(
+        'Dein eigenes Tempo',
+        'Geh nun so schnell, wie es sich für dich richtig anfühlt. Du musst nirgendwo ankommen.',
+      ),
+      GuidedStep(
+        'Stehen bleiben',
+        'Bleib noch einmal stehen. Spüre den Boden unter dir. Und nimm das Gehen mit in den Tag.',
+      ),
+    ],
+  ),
+  GuidedSession(
+    key: 'hoeren',
+    title: 'Nur hören',
+    subtitle: 'Geräusche kommen und gehen lassen',
+    stepSeconds: 70,
+    steps: [
+      GuidedStep(
+        'Still werden',
+        'Setz dich bequem hin, und schließ die Augen. Heute brauchst du nur deine Ohren.',
+      ),
+      GuidedStep(
+        'Weit weg',
+        'Horch ganz weit hinaus. Was ist das entfernteste Geräusch, das du hören kannst?',
+      ),
+      GuidedStep(
+        'Ganz nah',
+        'Und jetzt komm näher. Was hörst du hier im Raum? Vielleicht ein Summen, oder eine Uhr.',
+      ),
+      GuidedStep(
+        'Ohne Namen',
+        'Versuch, die Geräusche nicht zu benennen. Hör nur, ob sie hoch sind oder tief, kurz oder lang.',
+      ),
+      GuidedStep(
+        'Die Stille dazwischen',
+        'Zwischen zwei Geräuschen ist eine Pause. Achte einmal nur auf diese Pausen.',
+      ),
+      GuidedStep(
+        'Zurückkommen',
+        'Spüre wieder deinen Körper. Und öffne die Augen. Die Welt klingt jetzt vielleicht ein wenig anders.',
+      ),
+    ],
+  ),
+  GuidedSession(
+    key: 'wurzeln',
+    title: 'Wurzeln',
+    subtitle: 'Festen Boden spüren',
+    stepSeconds: 70,
+    steps: [
+      GuidedStep(
+        'Die Füße',
+        'Stell beide Füße flach auf den Boden. Drück sie einmal kurz nach unten. Und lass wieder locker.',
+      ),
+      GuidedStep(
+        'Wurzeln wachsen',
+        'Stell dir vor, aus deinen Sohlen wachsen Wurzeln. Sie suchen sich langsam ihren Weg in die Erde.',
+      ),
+      GuidedStep(
+        'Tiefer',
+        'Sie wachsen durch dunkle, kühle Erde. An Steinen vorbei. Bis sie ganz fest sitzen.',
+      ),
+      GuidedStep(
+        'Halt',
+        'Nun zieh einmal sanft daran. Sie halten. Du kannst dich bewegen wie ein Baum im Wind, und bleibst doch stehen.',
+      ),
+      GuidedStep(
+        'Kraft holen',
+        'Mit jedem Einatmen steigt etwas Kraft durch die Wurzeln nach oben. In die Beine, in den Bauch, in die Brust.',
+      ),
+      GuidedStep(
+        'Mitnehmen',
+        'Öffne langsam die Augen. Der Boden ist noch da. Er trägt dich auch beim nächsten Schritt.',
+      ),
+    ],
+  ),
+  GuidedSession(
+    key: 'kerze',
+    title: 'Kerzenlicht',
+    subtitle: 'Den Blick zur Ruhe bringen',
+    stepSeconds: 60,
+    steps: [
+      GuidedStep(
+        'Die Kerze',
+        'Stell eine Kerze etwa einen Meter vor dich hin, weg von allem, was brennen kann. Und zünde sie an.',
+      ),
+      GuidedStep(
+        'Schauen',
+        'Schau in Ruhe auf die Flamme. Blinzle, wann immer du willst. Du musst nichts erzwingen.',
+      ),
+      GuidedStep(
+        'Farben',
+        'Welche Farben siehst du? Unten am Docht ist es dunkler, fast blau. Nach oben wird es hell.',
+      ),
+      GuidedStep(
+        'Augen zu',
+        'Schließ nun die Augen. Vielleicht siehst du die Flamme noch als hellen Fleck. Schau ihm nach, bis er verblasst.',
+      ),
+      GuidedStep(
+        'Noch einmal',
+        'Öffne die Augen, und schau wieder auf die Flamme. Und dann schließ sie noch einmal.',
+      ),
+      GuidedStep(
+        'Ausmachen',
+        'Bedank dich bei dem kleinen Licht. Und puste die Kerze aus, bevor du aufstehst.',
+      ),
+    ],
+  ),
+  GuidedSession(
+    key: 'see',
+    title: 'Der stille See',
+    subtitle: 'Wellen dürfen sich legen',
+    stepSeconds: 70,
+    steps: [
+      GuidedStep(
+        'Am Ufer',
+        'Stell dir vor, du sitzt an einem See, hoch in den Bergen. Das Wasser ist klar und kalt.',
+      ),
+      GuidedStep(
+        'Wind',
+        'Ein Wind zieht über das Wasser. Es kräuselt sich, und du siehst nur noch kleine Wellen.',
+      ),
+      GuidedStep(
+        'Deine Wellen',
+        'So ist es manchmal auch in dir. Vieles bewegt sich gleichzeitig. Das darf so sein.',
+      ),
+      GuidedStep(
+        'Ruhe',
+        'Der Wind lässt nach. Du musst das Wasser nicht glatt streichen. Es wird von allein ruhig.',
+      ),
+      GuidedStep(
+        'Der Grund',
+        'Nun ist der See ganz still. Du kannst bis auf den Grund sehen. Was liegt dort?',
+      ),
+      GuidedStep(
+        'Zurück',
+        'Nimm das Bild mit. Wenn es später wieder stürmt, denk an die Stille unten am Grund.',
+      ),
+    ],
+  ),
+  GuidedSession(
+    key: 'schwer',
+    title: 'Wenn es schwer ist',
+    subtitle: 'Freundlich mit dir an schlechten Tagen',
+    stepSeconds: 75,
+    steps: [
+      GuidedStep(
+        'Da sein',
+        'Heute ist es schwer. Gut, dass du dir einen Moment nimmst. Du musst hier nichts leisten.',
+      ),
+      GuidedStep(
+        'Benennen',
+        'Gib dem, was du fühlst, einen Namen. Traurig, wütend, müde, einsam. Ein Wort genügt.',
+      ),
+      GuidedStep(
+        'Wo im Körper?',
+        'Wo spürst du es? Im Hals, in der Brust, im Bauch? Leg deine Hand dorthin.',
+      ),
+      GuidedStep(
+        'Wie ein guter Freund',
+        'Was würdest du einem guten Freund sagen, dem es genauso geht? Sag es jetzt dir selbst.',
+      ),
+      GuidedStep(
+        'Atmen',
+        'Atme in deine Hand hinein. Das Gefühl darf da sein. Und es wird sich wieder verändern.',
+      ),
+      GuidedStep(
+        'Ein kleiner Schritt',
+        'Was tut dir in der nächsten Stunde gut? Ein Glas Wasser, frische Luft, ein Anruf. Such dir eins aus.',
+      ),
+      GuidedStep(
+        'Nicht allein',
+        'Und wenn es zu viel wird, sprich mit jemandem. Du musst das nicht allein tragen.',
+      ),
+    ],
+  ),
+  GuidedSession(
+    key: 'abend',
+    title: 'Rückblick am Abend',
+    subtitle: 'Den Tag noch einmal ansehen',
+    stepSeconds: 65,
+    steps: [
+      GuidedStep(
+        'Ankommen',
+        'Der Tag ist fast vorbei. Setz dich hin, und lass die Schultern sinken.',
+      ),
+      GuidedStep(
+        'Rückwärts',
+        'Geh den Tag in Gedanken rückwärts durch. Vom Abend zum Mittag, und vom Mittag zum Morgen.',
+      ),
+      GuidedStep(
+        'Ein guter Moment',
+        'Bei welchem Moment möchtest du kurz stehen bleiben? Schau ihn dir noch einmal in Ruhe an.',
+      ),
+      GuidedStep(
+        'Was schwierig war',
+        'War auch etwas schwierig? Schau kurz hin. Was würdest du beim nächsten Mal anders machen?',
+      ),
+      GuidedStep(
+        'Abschließen',
+        'Dann klapp den Tag zu wie ein Buch. Du hast getan, was heute möglich war.',
+      ),
+      GuidedStep(
+        'Feierabend',
+        'Atme noch einmal tief aus. Jetzt beginnt der Feierabend.',
+      ),
+    ],
+  ),
+  GuidedSession(
+    key: 'entscheidung',
+    title: 'Vor einer Entscheidung',
+    subtitle: 'Kopf und Bauch zusammen fragen',
+    stepSeconds: 75,
+    steps: [
+      GuidedStep(
+        'Die Frage',
+        'Denk an die Entscheidung, die vor dir liegt. Fass sie in einen kurzen Satz.',
+      ),
+      GuidedStep(
+        'Der erste Weg',
+        'Stell dir vor, du hast dich für den ersten Weg entschieden. Es ist ein Jahr später. Wie sieht dein Morgen aus?',
+      ),
+      GuidedStep(
+        'Der Körper',
+        'Was macht dein Körper bei diesem Bild? Wird er weit, oder wird er eng?',
+      ),
+      GuidedStep(
+        'Der zweite Weg',
+        'Nun der andere Weg. Wieder ein Jahr später. Wie sieht hier dein Morgen aus?',
+      ),
+      GuidedStep(
+        'Vergleichen',
+        'Und was spürst du jetzt? Nimm es nur wahr. Du musst noch nichts beschließen.',
+      ),
+      GuidedStep(
+        'Abwarten',
+        'Das Gefühl ist ein Hinweis, kein Befehl. Schau dir auch die Fakten an. Und schlaf eine Nacht darüber.',
+      ),
+    ],
+  ),
+  GuidedSession(
+    key: 'sterne',
+    title: 'Unter den Sternen',
+    subtitle: 'Weit werden und klein sein dürfen',
+    stepSeconds: 75,
+    steps: [
+      GuidedStep(
+        'Die Nacht',
+        'Stell dir vor, du liegst auf einer Wiese. Es ist eine warme Nacht. Über dir ist nur der Himmel.',
+      ),
+      GuidedStep(
+        'Die ersten Sterne',
+        'Erst siehst du ein paar helle Sterne. Dann gewöhnen sich die Augen, und es werden immer mehr.',
+      ),
+      GuidedStep(
+        'Altes Licht',
+        'Manches von diesem Licht war viele hundert Jahre unterwegs. Und heute Nacht kommt es bei dir an.',
+      ),
+      GuidedStep(
+        'Klein sein',
+        'Vor diesem Himmel ist jede Sorge klein. Du darfst auch einmal klein sein. Das kann leicht machen.',
+      ),
+      GuidedStep(
+        'Sternenstaub',
+        'Das Eisen in deinem Blut entstand einst in Sternen. Du liegst nicht nur unter dem Himmel. Du gehörst dazu.',
+      ),
+      GuidedStep(
+        'Heimkommen',
+        'Spüre wieder das Gras unter dir. Und dann den Stuhl, oder das Bett. Komm langsam zurück.',
+      ),
+    ],
+  ),
 ];
 
 const GuidedSession guidedBodyScan = GuidedSession(

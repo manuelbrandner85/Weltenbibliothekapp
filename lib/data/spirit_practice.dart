@@ -95,6 +95,66 @@ const Map<String, PracticeWords> guidedWords = {
     'Sag heute einem Menschen für etwas Bestimmtes danke.',
     'Wofür bist du heute dankbar?',
   ),
+  'einschlafen': PracticeWords(
+    'Du hast dem Tag ein Ende gesetzt. Auch wer nur ruhig daliegt, erholt sich.',
+    'Leg das Handy heute eine halbe Stunde vor dem Schlafen weg.',
+    'Was möchtest du morgen nicht mehr mit ins Bett nehmen?',
+  ),
+  'morgen': PracticeWords(
+    'Du hast den Tag selbst begonnen, statt gleich loszurennen.',
+    'Schreib die eine Sache auf einen Zettel und leg ihn dorthin, wo du ihn siehst.',
+    'Was soll heute Abend gut gewesen sein?',
+  ),
+  'pause': PracticeWords(
+    'Drei Minuten reichen oft, um wieder klar zu denken.',
+    'Stell dir für morgen eine feste Uhrzeit für diese Pause.',
+    'Woran merkst du, dass du eine Pause brauchst?',
+  ),
+  'gehen': PracticeWords(
+    'Du hast beim Gehen geübt, bei einer Sache zu bleiben.',
+    'Geh heute einen bekannten Weg ohne Handy.',
+    'Was ist dir unterwegs aufgefallen, das sonst untergeht?',
+  ),
+  'hoeren': PracticeWords(
+    'Du hast zugehört, ohne gleich zu urteilen. Das hilft auch in Gesprächen.',
+    'Lass heute jemanden ganz ausreden, bevor du antwortest.',
+    'Welches Geräusch hättest du sonst nie bemerkt?',
+  ),
+  'wurzeln': PracticeWords(
+    'Du hast dir in Gedanken festen Boden verschafft. Das hilft, wenn vieles zugleich auf dich einprasselt.',
+    'Geh heute ein paar Schritte barfuß, wenn es möglich ist.',
+    'Was gibt dir in deinem Leben Halt?',
+  ),
+  'kerze': PracticeWords(
+    'Du hast den Blick an einer Stelle ruhen lassen. Im Yoga heißt diese Übung Trataka.',
+    'Zünde heute beim Essen eine Kerze an und lass das Handy im Nebenraum.',
+    'Wie lange blieb dein Blick bei der Flamme, bevor die Gedanken kamen?',
+  ),
+  'see': PracticeWords(
+    'Du hast geübt zu warten, statt gegen die Unruhe zu kämpfen.',
+    'Schlaf eine Nacht über die Frage, die dich gerade umtreibt.',
+    'Was hast du auf dem Grund des Sees gesehen?',
+  ),
+  'schwer': PracticeWords(
+    'Du hast hingeschaut, statt es wegzuschieben. Das kostet Kraft.',
+    'Ruf heute einen Menschen an, dem du vertraust. Die Telefonseelsorge erreichst du Tag und Nacht kostenlos unter 0800 1110111.',
+    'Was hat dir früher schon einmal geholfen?',
+  ),
+  'abend': PracticeWords(
+    'Wer den Tag kurz anschaut, nimmt ihn seltener mit ins Bett.',
+    'Schreib den einen guten Moment in dein Tagebuch.',
+    'Für welchen Moment von heute bist du dankbar?',
+  ),
+  'entscheidung': PracticeWords(
+    'Du hast beide Wege einmal ausprobiert, ohne einen zu gehen.',
+    'Schreib zu jedem Weg auf, was du noch nicht weißt, und frag nach.',
+    'Bei welchem Bild konntest du leichter atmen?',
+  ),
+  'sterne': PracticeWords(
+    'Du hast deine Sorgen neben etwas sehr Großes gestellt.',
+    'Geh heute Abend kurz vor die Tür und such drei Sterne.',
+    'Was wird kleiner, wenn du es von weit weg ansiehst?',
+  ),
   'koerper': PracticeWords(
     'Du hast deinem Körper einmal in Ruhe zugehört. Oft merkt man erst so, '
         'wo man anspannt.',

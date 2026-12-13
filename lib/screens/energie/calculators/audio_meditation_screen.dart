@@ -6,7 +6,7 @@ import '../../../widgets/wb/wb_photo_tile.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import 'guided_session_screen.dart';
 
-/// The five guided meditations.
+/// The guided meditations.
 class AudioMeditationScreen extends StatelessWidget {
   const AudioMeditationScreen({super.key});
 
@@ -16,6 +16,18 @@ class AudioMeditationScreen extends StatelessWidget {
     'berg': 'erdung',
     'vergebung': 'transformation',
     'dank': 'meditation',
+    'einschlafen': 'medi_einschlafen',
+    'morgen': 'medi_morgen',
+    'pause': 'medi_pause',
+    'gehen': 'medi_gehen',
+    'hoeren': 'medi_hoeren',
+    'wurzeln': 'medi_wurzeln',
+    'kerze': 'medi_kerze',
+    'see': 'medi_see',
+    'schwer': 'medi_schwer',
+    'abend': 'medi_abend',
+    'entscheidung': 'medi_entscheidung',
+    'sterne': 'medi_sterne',
   };
 
   @override

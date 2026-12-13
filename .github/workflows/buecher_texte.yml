@@ -22,7 +22,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Zerlegung testen
-        run: python tools/buecher/test_fetch_books.py
+        run: |
+          python tools/buecher/test_fetch_books.py
+          python tools/buecher/test_schreibung.py
       - name: Buecher holen
         id: holen
         continue-on-error: true  # keep the books that worked, fail below

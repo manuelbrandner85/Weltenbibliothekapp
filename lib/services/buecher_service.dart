@@ -70,6 +70,7 @@ class BuchInhalt {
     this.quelleUrl = '',
     required this.zeichen,
     required this.kapitel,
+    this.fassung = 1,
   });
 
   final String id;
@@ -82,6 +83,9 @@ class BuchInhalt {
   final String quelleUrl;
   final int zeichen;
   final List<BuchKapitel> kapitel;
+
+  /// Counts up when the text was corrected, see [korrigierteBuecher].
+  final int fassung;
 
   /// How far [kapitel]/[zeichen] is into the book, 0 to 1.
   double anteil(int kapitel, int zeichen) {
@@ -150,6 +154,7 @@ class BuchInhalt {
       quelleUrl: s('sourceUrl'),
       zeichen: start,
       kapitel: kapitel,
+      fassung: json['rev'] is int ? json['rev'] as int : 1,
     );
   }
 }
@@ -247,6 +252,33 @@ class LeseEinstellung {
       );
 }
 
+/// Books that were put into today's spelling after they had been delivered
+/// (`tools/buecher/schreibung.py`, the same list as there).
+const korrigierteBuecher = {
+  'buddha_1',
+  'buddha_2',
+  'buddha_3',
+  'darwin_arten',
+  'edda_simrock',
+  'golther_mythologie',
+  'grimm_maerchen_1',
+  'grimm_maerchen_2',
+  'grimm_sagen',
+  'humboldt_reise_1',
+  'humboldt_reise_2',
+  'humboldt_reise_3',
+  'humboldt_reise_4',
+  'kant_frieden',
+  'kneipp_leben',
+  'nibelungenlied',
+  'nietzsche_jenseits',
+  'nietzsche_zarathustra',
+  'schopenhauer_aphorismen',
+  'soldan_hexen_2',
+  'steiner_freiheit',
+};
+const buchFassung = 2;
+
 /// Something went wrong, in words for the reader.
 class BuchFehler implements Exception {
   const BuchFehler(this.meldung);
@@ -294,7 +326,7 @@ class BuecherService {
     if (offen != null) return Future.value(offen);
     return _laeuft.putIfAbsent(id, () async {
       try {
-        final buch = await _vomHandy(id) ?? await _ausDemNetz(id);
+        final buch = await _neueste(id);
         // The last two books stay open, more would only cost memory.
         _offen.remove(id);
         _offen[id] = buch;
@@ -307,6 +339,20 @@ class BuecherService {
         _laeuft.remove(id);
       }
     });
+  }
+
+  /// The copy on the phone, unless the book was corrected since then. Without
+  /// a connection the old copy stays readable.
+  Future<BuchInhalt> _neueste(String id) async {
+    final alt = await _vomHandy(id);
+    if (alt == null) return _ausDemNetz(id);
+    final gebraucht = korrigierteBuecher.contains(id) ? buchFassung : 1;
+    if (alt.fassung >= gebraucht) return alt;
+    try {
+      return await _ausDemNetz(id);
+    } on BuchFehler {
+      return alt;
+    }
   }
 
   Future<bool> istAufDemHandy(String id) async {

@@ -26,6 +26,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Callable, Optional
 
+import schreibung
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / "pages_extra" / "buecher" / "texte"
 STATUS_FILE = ROOT / "pages_extra" / "buecher" / "status.json"
@@ -1294,6 +1296,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         target = args.out / f"{book.id}.json"
         try:
             data, size = build(book, fetch)
+            if book.id in schreibung.BOOKS:
+                schreibung.convert(data)
             target.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")),
                               encoding="utf-8", newline="")
             status[book.id] = {"chars": data["chars"], "chapters": len(data["chapters"]),

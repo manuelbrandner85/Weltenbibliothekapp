@@ -74,6 +74,24 @@ class WBRemoteAsset {
     return file;
   }
 
+  /// The published copy of a text that was corrected after the app was
+  /// installed. The bundle still holds the old one, so it is not asked here.
+  /// [isNew] looks at the bytes: an older copy does not stay in the cache.
+  static Future<Uint8List> corrected(
+    String assetPath,
+    int rev,
+    bool Function(Uint8List bytes) isNew,
+  ) async {
+    final url = '${urlFor(assetPath)}?rev=$rev';
+    final file = await DefaultCacheManager().getSingleFile(url);
+    final bytes = await file.readAsBytes();
+    if (!isNew(bytes)) {
+      await DefaultCacheManager().removeFile(url);
+      throw StateError('Not published yet: $assetPath');
+    }
+    return bytes;
+  }
+
   /// Uninitialised controller for a video: bundle first, then the cached copy.
   static Future<VideoPlayerController> video(String assetPath) async {
     final path = await fileIfNotBundled(assetPath);

@@ -22,6 +22,8 @@ import unicodedata
 import urllib.parse
 import urllib.request
 
+import formeln
+
 UA = {"User-Agent": "public-domain-text-fetcher/1.0"}
 CHUNK = 9000  # characters per part when a text has no chapters
 
@@ -199,10 +201,8 @@ def wikisource_text(page):
                 "sup.reference", ".mw-editsection", "style", "script", ".references"]:
         for t in soup.select(sel):
             t.decompose()
-    for m in soup.select(".mwe-math-element"):
-        alt = m.find("img")
-        tex = (alt.get("alt") if alt else m.get_text(" ")) or ""
-        m.replace_with(" " + tex.strip() + " ")
+    for m in soup.select("math"):
+        m.replace_with(" " + formeln.line(m) + " ")
     for br in soup.find_all("br"):
         br.replace_with("\n")
     blocks = []
@@ -212,6 +212,9 @@ def wikisource_text(page):
         # no separator: links inside words must not get a space ("Maxwell s")
         t = re.sub(r"\s+", " ", el.get_text("")).strip()
         t = re.sub(r"\[\s*\d+\s*\]", "", t).strip()
+        t = re.sub(r"(?<=[\w)\]′²³]) (?=[.,;:](\s|$))", "", t)
+        t = re.sub(r"(?<=„) | (?=-[A-ZÄÖÜ][a-zäöü])", "", t)
+        t = re.sub(rf" *{formeln.ROW} *", "\n", t)
         if t:
             blocks.append(("h" if el.name in ("h2", "h3", "h4") else "p", t))
     return blocks
@@ -830,6 +833,11 @@ def main():
     os.makedirs(out, exist_ok=True)
     failed, report = [], []
     for tid in want:
+        path = os.path.join(out, tid + ".json")
+        if os.path.exists(path) and json.load(open(path, encoding="utf-8")).get("rev"):
+            # Proofread by hand (see schreibung.py): never replaced by a raw text.
+            report.append(f"{tid}: geprüfte Fassung, bleibt")
+            continue
         try:
             doc = TEXTS[tid]()
             doc["license"] = "gemeinfrei"

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:weltenbibliothek/data/lehre/lehre_48_gesetze.dart';
 import 'package:weltenbibliothek/data/lehre/lehre_katalog.dart';
@@ -63,5 +65,25 @@ void main() {
     expect(k.first.title, 'Erstes');
     expect(k.last.title, '');
     expect(parseVolltext('{"x":1}'), isEmpty);
+  });
+
+  test('old copies of corrected texts are recognised', () {
+    expect(istKorrigiert('{"title": "A", "rev": 2}'), isTrue);
+    expect(istKorrigiert('{"title": "A", "rev": 1}'), isFalse);
+    expect(istKorrigiert('{"title": "A"}'), isFalse);
+  });
+
+  test('corrected texts are in the project without remains of the scan', () {
+    for (final id in korrigierteTexte) {
+      final raw = File('assets/bibliothek/$id.json').readAsStringSync();
+      expect(istKorrigiert(raw), isTrue, reason: id);
+      final text = parseVolltext(raw).map((k) => k.text).join('\n');
+      for (final rest in [RegExp('[|~•■\\\\]'), RegExp(r'\bvnd\b')]) {
+        expect(rest.firstMatch(text)?[0], isNull, reason: id);
+      }
+      expect(RegExp(r'\b(Theile?|giebt|seyn)\b').allMatches(text).length,
+          lessThan(3),
+          reason: id);
+    }
   });
 }

@@ -9,7 +9,22 @@ import 'package:weltenbibliothek/services/buecher_service.dart';
 
 const _id = 'darwin_arten';
 
+List<int> _fassung(int rev, String erstes) => utf8.encode(jsonEncode({
+      'id': _id,
+      'title': 'Über die Entstehung der Arten',
+      'rev': rev,
+      'chapters': [
+        {
+          'title': 'Einleitung',
+          'blocks': [
+            {'t': 'p', 'x': erstes},
+          ],
+        },
+      ],
+    }));
+
 final _buch = utf8.encode(jsonEncode({
+  'rev': buchFassung,
   'id': _id,
   'title': 'Über die Entstehung der Arten',
   'subtitle': '',
@@ -80,6 +95,34 @@ void main() {
         'Ursachen der Veränderlichkeit.');
     expect(await offline.aufDemHandy(), {_id});
     expect(abrufe, 1);
+  });
+
+  test('a corrected book replaces the copy on the phone', () async {
+    String text(BuchInhalt b) => b.kapitel.first.bloecke.first.text;
+    await dienst(() async => http.Response.bytes(_fassung(1, 'Thiere'), 200))
+        .laden(_id);
+    // Without internet the old copy stays readable.
+    final alt =
+        await dienst(() async => throw const SocketException('x')).laden(_id);
+    expect(text(alt), 'Thiere');
+    final neu = await dienst(() async =>
+            http.Response.bytes(_fassung(buchFassung, 'Tiere'), 200))
+        .laden(_id);
+    expect(text(neu), 'Tiere');
+    abrufe = 0;
+    final wieder =
+        await dienst(() async => throw const SocketException('x')).laden(_id);
+    expect(text(wieder), 'Tiere');
+    expect(abrufe, 0);
+  });
+
+  test('exactly the corrected books carry the new number', () {
+    for (final f in Directory('pages_extra/buecher/texte').listSync()) {
+      final id = f.uri.pathSegments.last.split('.').first;
+      final b = leseBuch((f as File).readAsBytesSync());
+      expect(b.fassung >= buchFassung, korrigierteBuecher.contains(id),
+          reason: id);
+    }
   });
 
   test('the start page of the site with status 200 is no book', () async {

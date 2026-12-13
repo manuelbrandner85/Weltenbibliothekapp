@@ -451,12 +451,48 @@ class VolltextKapitel {
 
 /// Loads `{"chapters":[{"title":..,"text":..}]}`. Null if not available.
 Future<List<VolltextKapitel>?> ladeVolltext(String asset) async {
+  String? alt;
   try {
-    final raw = utf8.decode(await WBRemoteAsset.bytes(asset));
-    return parseVolltext(raw);
+    alt = utf8.decode(await WBRemoteAsset.bytes(asset));
   } catch (_) {
-    return null;
+    // Neither bundled nor reachable; maybe the corrected copy is there.
   }
+  if (korrigierteTexte.contains(asset.split('/').last.split('.').first) &&
+      (alt == null || !istKorrigiert(alt))) {
+    // Apps installed before the correction still carry the old file.
+    try {
+      final neu = await WBRemoteAsset.corrected(
+        asset,
+        textFassung,
+        (bytes) => istKorrigiert(utf8.decode(bytes, allowMalformed: true)),
+      );
+      return parseVolltext(utf8.decode(neu));
+    } catch (_) {
+      // Offline: the old text is better than none.
+    }
+  }
+  return alt == null ? null : parseVolltext(alt);
+}
+
+/// Texts that were proofread and put into today's spelling after they had
+/// been delivered (`tools/buecher/schreibung.py`).
+const korrigierteTexte = {
+  'einstein_planck',
+  'epiktet_handbuechlein',
+  'gracian_handorakel',
+  'humboldt_kosmos',
+  'le_bon_massen',
+  'machiavelli_fuerst',
+  'rosenkreuzer',
+  'schopenhauer_recht',
+  'tabula_smaragdina',
+};
+const textFassung = 2;
+
+/// True for a file with `"rev": 2` or newer.
+bool istKorrigiert(String raw) {
+  final rev = RegExp(r'"rev":\s*(\d+)').firstMatch(raw)?[1];
+  return rev != null && int.parse(rev) >= textFassung;
 }
 
 /// Pure parser, tested.
