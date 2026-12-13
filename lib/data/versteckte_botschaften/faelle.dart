@@ -1,6 +1,7 @@
 // Cases from films and series. Every page in [quellen] was opened and read in
 // December 2026. The worker knows the same ids (workers/src/routes/botschaften.js).
 
+import '../akten/akten_modell.dart';
 import 'modelle.dart';
 
 const _seattleRueckruf = BotschaftQuelle('Seattle Times, 9.1.1999',
@@ -38,6 +39,18 @@ const filmFaelle = <BotschaftFall>[
         'für Bild angesehen hatte. In den Kinos von 1977, 1983 und 1989 war '
         'nichts aufgefallen. Die Kassette von 1992 enthielt die Bilder nicht, '
         'sie stammte von einer anderen Vorlage.',
+    originale: [
+      AktenBild(
+        datei: 'botschaften/bernard_flug.webp',
+        breite: 480,
+        hoehe: 256,
+        text: 'Aus derselben Flugszene: Der Albatros fliegt zwischen den '
+            'Häusern der Stadt. Die beiden zurückgerufenen Einzelbilder '
+            'zeigen wir nicht.',
+        herkunft: 'Bildzitat: „The Rescuers“, 1977, © Disney',
+        url: 'https://www.youtube.com/watch?v=PDnA_l9k4aM',
+      ),
+    ],
     quellen: [
       BotschaftQuelle('Deseret News, 9.1.1999',
           'https://www.deseret.com/1999/1/9/19425841/disney-recalls-videos-after-objectionable-frames-discovered'),
@@ -46,11 +59,7 @@ const filmFaelle = <BotschaftFall>[
       BotschaftQuelle('Wikipedia (englisch): The Rescuers',
           'https://en.wikipedia.org/wiki/The_Rescuers'),
     ],
-    bilder: [
-      BotschaftBild.hochhaus,
-      BotschaftBild.filmstreifen,
-      BotschaftBild.rueckruf,
-    ],
+    bilder: [BotschaftBild.rueckruf],
   ),
   BotschaftFall(
     id: 'arielle_cover',
@@ -71,13 +80,24 @@ const filmFaelle = <BotschaftFall>[
         'und verkaufte sie dann weiter. Spätere Ausgaben ab 1997/98 bekamen '
         'ein anderes Titelbild. Oft ist von einer verbotenen Hülle die Rede. '
         'Ein Verbot haben wir in den Quellen nicht gefunden.',
+    originale: [
+      AktenBild(
+        datei: 'botschaften/arielle_huelle.webp',
+        breite: 600,
+        hoehe: 800,
+        text: 'Die Hülle der US-Kassette von 1990, gemalt von Bill Morrison. '
+            'Besprochen werden die Türme des Schlosses in der Mitte.',
+        herkunft: 'Bildzitat: Hülle „The Little Mermaid“, 1990, © Disney',
+        url:
+            'https://scalar.usc.edu/works/diving-into-fishnet-stockings/media/closeup-of-movie-poster',
+      ),
+    ],
     quellen: [
       BotschaftQuelle('Lunchmeat VHS, Gespräch mit Bill Morrison',
           'https://lunchmeatvhs.com/blogs/blog/the-truth-about-the-banned-vhs-cover-for-the-little-mermaid-exclusive-interview-with-original-video-cover-artist-bill-morrison'),
       BotschaftQuelle('SlashFilm: Geschichte der Hülle',
           'https://www.slashfilm.com/1909001/the-little-mermaid-1990-vhs-cover-ban-explained'),
     ],
-    bilder: [BotschaftBild.schloss],
   ),
   BotschaftFall(
     id: 'arielle_hochzeit',
@@ -96,6 +116,18 @@ const filmFaelle = <BotschaftFall>[
     danach: 'Der Vorwurf ging im September 1995 durch die US-Presse, zusammen '
         'mit denen zu Aladdin und zum König der Löwen. Einen Verkaufsstopp '
         'verlangte die Gruppe nicht.',
+    originale: [
+      AktenBild(
+        datei: 'botschaften/arielle_hochzeit.webp',
+        breite: 480,
+        hoehe: 360,
+        text: 'Die Hochzeit im Film. Rechts steht der Geistliche im Profil '
+            'auf einem Hocker.',
+        herkunft: 'Bildzitat: „The Little Mermaid“, 1989, © Disney',
+        url:
+            'https://huffingtonpost.co.uk/entry/disney-sexual-messages_n_6452666',
+      ),
+    ],
     quellen: [_huffRegie, _seattle1995, _deseret1995, _huffSito],
   ),
   BotschaftFall(
@@ -115,6 +147,18 @@ const filmFaelle = <BotschaftFall>[
     danach: 'Einen Rückruf gab es nicht. Nach Presseberichten wurde die '
         'Stelle in späteren Fassungen für IMAX (2002) und DVD (2003) '
         'verändert.',
+    originale: [
+      AktenBild(
+        datei: 'botschaften/loewen_staub.webp',
+        breite: 780,
+        hoehe: 438,
+        text: 'Das Filmbild: Simba liegt auf dem Felsen, links über ihm zieht '
+            'der Staub durch den Himmel.',
+        herkunft: 'Bildzitat: „The Lion King“, 1994, © Disney',
+        url:
+            'https://looper.com/1614418/disney-the-lion-king-poster-steamy-secret',
+      ),
+    ],
     quellen: [
       _seattle1995,
       _deseret1995,
@@ -126,7 +170,6 @@ const filmFaelle = <BotschaftFall>[
       BotschaftQuelle('Looper: spätere Fassungen',
           'https://looper.com/1614418/disney-the-lion-king-poster-steamy-secret'),
     ],
-    bilder: [BotschaftBild.staub],
   ),
   BotschaftFall(
     id: 'aladdin_balkon',
@@ -146,6 +189,16 @@ const filmFaelle = <BotschaftFall>[
         'und nahm ihn im Juli zurück. Der Herausgeber räumte ein, man hätte '
         'vorher selbst hinhören müssen. Das Wall Street Journal verfolgte den '
         'Weg der Geschichte zurück. Die Stationen zeigt die Zeichnung.',
+    originale: [
+      AktenBild(
+        datei: 'botschaften/aladdin_balkon.webp',
+        breite: 480,
+        hoehe: 268,
+        text: 'Aladdin als Prinz Ali in der Balkonszene, um deren Ton es geht.',
+        herkunft: 'Bildzitat: „Aladdin“, 1992, © Disney',
+        url: 'https://www.youtube.com/watch?v=-YYHfvTMcNk',
+      ),
+    ],
     quellen: [
       BotschaftQuelle(
           'Neatorama: Weg des Gerüchts, nach dem Wall Street Journal',
@@ -177,6 +230,19 @@ const filmFaelle = <BotschaftFall>[
     danach: 'Im März 1994 berichteten Variety und CNN, danach war die '
         'Laserdisc in Läden ausverkauft. Auf der DVD wurde die Stelle '
         'farblich korrigiert, 2002 noch einmal überarbeitet.',
+    originale: [
+      AktenBild(
+        datei: 'botschaften/laserdisc.webp',
+        breite: 1280,
+        hoehe: 1108,
+        text: 'Eine Laserdisc im Abspielgerät, um 1989. Auf solchen Scheiben '
+            'ließ sich Bild für Bild schalten. Die Scheibe im Foto ist nicht '
+            'die mit dem Film.',
+        herkunft: 'Dillan Payne, CC BY-SA 4.0',
+        url:
+            'https://commons.wikimedia.org/wiki/File:Pioneer_CLD-1030_Laserdisc_Player_(Open_tray_with_disc).jpg',
+      ),
+    ],
     quellen: [
       BotschaftQuelle('MousePlanet: Jessica Rabbit',
           'https://mouseplanet.com/jessica-rabbit-drawn-to-be-bad/6636'),
@@ -202,6 +268,16 @@ const filmFaelle = <BotschaftFall>[
     danach: 'Die American Family Association beschwerte sich. Die Kette '
         'Wal-Mart nahm die Kassette „Fun on the Job!“ aus dem Verkauf, laut '
         'Wikipedia 1994. Später wurde der Ton nach Angaben von TCM überdeckt.',
+    originale: [
+      AktenBild(
+        datei: 'botschaften/clock_cleaners.webp',
+        breite: 480,
+        hoehe: 360,
+        text: 'Donald Duck auf der Uhrfeder, mit der er gleich streitet.',
+        herkunft: 'Bildzitat: „Clock Cleaners“, 1937, © Disney',
+        url: 'https://www.youtube.com/watch?v=PnQ3GcqjxcU',
+      ),
+    ],
     quellen: [
       BotschaftQuelle('Turner Classic Movies: Clock Cleaners',
           'https://www.tcm.com/articles/1222589/clock-cleaners'),
@@ -225,6 +301,17 @@ const filmFaelle = <BotschaftFall>[
     danach: '2019 fehlte die Szene ohne Ankündigung auf der neuen Blu-ray und '
         'in der digitalen Fassung. Medien brachten das mit der MeToo-Bewegung '
         'in Verbindung.',
+    originale: [
+      AktenBild(
+        datei: 'botschaften/toy_story_abspann.webp',
+        breite: 367,
+        hoehe: 268,
+        text: 'Die entfernte Szene: Woody schaut in die Schachtel, in der '
+            'Stinke-Piet mit den beiden Puppen spricht.',
+        herkunft: 'Bildzitat: „Toy Story 2“, 1999, © Disney/Pixar',
+        url: 'https://www.youtube.com/watch?v=zFwsJtqr9Ew',
+      ),
+    ],
     quellen: [
       BotschaftQuelle('CBS News, 2019',
           'https://www.cbsnews.com/news/disney-deletes-toy-story-2-scene-that-jokes-about-casting-couch-sex'),
@@ -249,6 +336,17 @@ const filmFaelle = <BotschaftFall>[
         'Bildes aus dem Ausschnitt gerückt waren.',
     danach: 'Im Fernsehen waren die alten Bilder 1963 noch einmal zu sehen. '
         'Für die Kinofassung von 1969 wurden sie herausgeschnitten.',
+    originale: [
+      AktenBild(
+        datei: 'botschaften/ki_fantasia.webp',
+        breite: 1216,
+        hoehe: 832,
+        text: 'Ein Filmstreifen am Schneidetisch. So wurden Szenen früher aus '
+            'einer Kopie entfernt.',
+        herkunft: 'Nachgestellt mit KI, kein freies Original',
+        url: '',
+      ),
+    ],
     quellen: [
       BotschaftQuelle('Cartoon Research: die verschwundene Figur',
           'https://cartoonresearch.com/index.php/lost-fantasia-the-disappearance-of-sunflower/'),
@@ -272,6 +370,18 @@ const filmFaelle = <BotschaftFall>[
         'Gestalter.',
     danach: 'Über das Bild wird im Netz bis heute gesprochen. Dass es '
         'zurückgezogen worden wäre, steht in unserer Quelle nicht.',
+    originale: [
+      AktenBild(
+        datei: 'botschaften/loewen_plakat.webp',
+        breite: 541,
+        hoehe: 800,
+        text: 'Das Plakat zur Wiederaufführung im Dezember 2002. Besprochen '
+            'werden Nase und Maul des Löwen in den Wolken.',
+        herkunft: 'Bildzitat: Filmplakat „The Lion King“ (IMAX), 2002, © '
+            'Disney',
+        url: 'https://lionking.org/imgarchive/4',
+      ),
+    ],
     quellen: [
       BotschaftQuelle('Looper: das Plakat',
           'https://looper.com/1614418/disney-the-lion-king-poster-steamy-secret'),
@@ -296,6 +406,26 @@ const filmFaelle = <BotschaftFall>[
         'auch, ob der Ausschnitt im Netz verändert wurde.',
     danach: 'Der Ausschnitt verbreitete sich 2015 im Netz, über 25 Jahre nach '
         'der Sendung.',
+    originale: [
+      AktenBild(
+        datei: 'botschaften/sehtafel_1.webp',
+        breite: 480,
+        hoehe: 360,
+        text: 'Dagobert Duck beim Arzt. Rechts hängt die Tafel mit den Zeilen '
+            'A, SKA, BOUT, ILLUM, INATI.',
+        herkunft: 'Bildzitat: „DuckTales“, Folge „Yuppy Ducks“, 1989, © Disney',
+        url: 'https://www.youtube.com/watch?v=RNu-wBcL5CE',
+      ),
+      AktenBild(
+        datei: 'botschaften/sehtafel_2.webp',
+        breite: 480,
+        hoehe: 360,
+        text: 'Eine andere Einstellung derselben Folge. Hier fehlt die Zeile '
+            'BOUT, und die unteren Zeilen lauten anders.',
+        herkunft: 'Bildzitat: „DuckTales“, Folge „Yuppy Ducks“, 1989, © Disney',
+        url: 'https://www.youtube.com/watch?v=RNu-wBcL5CE',
+      ),
+    ],
     quellen: [
       BotschaftQuelle('Mental Floss: Versteckte Bedeutungen',
           'https://www.mentalfloss.com/entertainment/disney/disney-movies-and-tv-shows-hidden-meanings'),

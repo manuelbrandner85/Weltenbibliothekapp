@@ -5,15 +5,18 @@
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../../data/akten/akten_modell.dart';
 import '../../../data/versteckte_botschaften/kapitel.dart';
 import '../../../data/versteckte_botschaften/modelle.dart';
 import '../../../services/botschaften_service.dart';
 import '../../../services/storage_service.dart';
+import '../../../widgets/cinematic/wb_remote_asset.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/wb/wb_photo_tile.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
+import '../../shared/akten/akten_screen.dart';
 import 'botschaft_abstimmung.dart';
 import 'botschaft_zeichnungen.dart';
 import 'cia_papier_screen.dart';
@@ -25,7 +28,9 @@ const _sub = TextStyle(color: Color(0xFFB9B6BE), fontSize: 14, height: 1.4);
 const botschaftenMindestalter = 16;
 const botschaftenZustimmungKey = 'botschaften_ab16_ok';
 const botschaftenHinweis =
-    'Dieser Bereich gehört nicht zu Disney und ist nicht mit Disney verbunden.';
+    'Dieser Bereich gehört nicht zu Disney und ist nicht mit Disney verbunden. '
+    'Bilder aus Filmen, Hüllen, Plakate und Logos sind Bildzitate: Sie stehen '
+    'nur da, wo der Text genau dieses Bild bespricht.';
 
 /// Whole years between [birth] and [now].
 int botschaftenAlter(DateTime birth, DateTime now) {
@@ -131,7 +136,8 @@ class _BotschaftenScreenState extends State<BotschaftenScreen> {
             const Text(
                 'Hier geht es um angebliche Anspielungen auf Sex in '
                 'Kinderfilmen, um Krieg, Propaganda und Geheimbünde. Wir '
-                'beschreiben die Vorwürfe sachlich und zeigen keine Szenen.',
+                'beschreiben die Vorwürfe sachlich. Zu manchen siehst du das '
+                'besprochene Bild, nie ein Nacktbild.',
                 style: _text),
             const SizedBox(height: 10),
             const Text(botschaftenHinweis, style: _sub),
@@ -220,8 +226,9 @@ class _BotschaftenScreenState extends State<BotschaftenScreen> {
         const Text(botschaftenHinweis, style: _sub),
         const SizedBox(height: 6),
         const Text(
-            'Alle Zeichnungen sind von uns. Bilder aus den Filmen zeigen wir '
-            'nicht.',
+            'Unter jedem Bild steht, woher es kommt. Nur die Landkarte, die '
+            'Zeitleisten und die abgeschriebene Sehtafel sind Zeichnungen '
+            'von uns. Nachgestellte Bilder sind als solche benannt.',
             style: _sub),
       ];
 }
@@ -268,6 +275,10 @@ class _FallZeile extends StatelessWidget {
               border: Border(bottom: BorderSide(color: Color(0x1FFFFFFF))),
             ),
             child: Row(children: [
+              if (fall.vorschau case final bild?) ...[
+                _Vorschau(bild),
+                const SizedBox(width: 14),
+              ],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -285,6 +296,31 @@ class _FallZeile extends StatelessWidget {
               const SizedBox(width: 8),
               const Icon(Icons.chevron_right_rounded, color: Colors.white38),
             ]),
+          ),
+        ),
+      );
+}
+
+/// Small cut of a picture. The row beside it says what it is about.
+class _Vorschau extends StatelessWidget {
+  const _Vorschau(this.bild);
+  final AktenBild bild;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: SizedBox(
+          width: 68,
+          height: 68,
+          child: Image.network(
+            '${WBRemoteAsset.pagesBase}/${bild.datei}',
+            fit: BoxFit.cover,
+            cacheWidth: 400,
+            excludeFromSemantics: true,
+            errorBuilder: (_, __, ___) => const ColoredBox(
+              color: Color(0xFF15161A),
+              child: Icon(Icons.image_outlined, color: Colors.white38),
+            ),
           ),
         ),
       );
@@ -312,6 +348,7 @@ class BotschaftFallScreen extends StatelessWidget {
           WissenTitel(fall.sehenTitel),
           Text(fall.sehen, style: _text),
           const SizedBox(height: 18),
+          for (final b in fall.originale) AktenBildKarte(WBWorld.vorhang, b),
           for (final b in fall.bilder) BotschaftZeichnung(b),
           _Seite(titel: 'Was behauptet wird', text: fall.behauptung),
           const SizedBox(height: 12),
@@ -366,11 +403,15 @@ class BotschaftThemaScreen extends StatelessWidget {
         title: thema.titel,
         children: [
           Text(thema.kurz, style: _sub),
-          if (thema.bilder.isNotEmpty) const SizedBox(height: 18),
+          if (thema.originale.isNotEmpty || thema.bilder.isNotEmpty)
+            const SizedBox(height: 18),
+          for (final b in thema.originale) AktenBildKarte(WBWorld.vorhang, b),
           for (final b in thema.bilder) BotschaftZeichnung(b),
           for (final a in thema.abschnitte) ...[
             WissenTitel(a.titel),
             Text(a.text, style: _text),
+            if (a.originale.isNotEmpty) const SizedBox(height: 14),
+            for (final b in a.originale) AktenBildKarte(WBWorld.vorhang, b),
             const SizedBox(height: 4),
             for (final q in a.quellen) QuelleLink(q.name, q.url),
           ],

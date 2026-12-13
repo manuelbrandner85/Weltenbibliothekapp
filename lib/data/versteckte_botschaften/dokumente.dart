@@ -1,6 +1,7 @@
 // Topics about war, state, boycotts and subliminal messages. Pages under [quellen] were opened and
 // read in December 2026; [links] say themselves what we could not check.
 
+import '../akten/akten_modell.dart';
 import 'modelle.dart';
 
 /// The six pages of the CIA paper, served from pages_extra/botschaften/.
@@ -31,6 +32,18 @@ const themaFbi = DokumentThema(
             'https://www.deseret.com/1993/5/7/19045538/disney-was-an-fbi-informant-for-3-decades-biographer-says'),
         BotschaftQuelle('Euronews, 10.11.2023',
             'https://www.euronews.com/culture/2023/11/10/did-you-know-that-walt-disney-was-a-spy-for-the-fbi'),
+      ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/hoover_1940.webp',
+          breite: 500,
+          hoehe: 625,
+          text: 'J. Edgar Hoover, Leiter des FBI, im April 1940 in seinem '
+              'Büro.',
+          herkunft: 'Harris & Ewing, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:J._Edgar_Hoover,_Dir._of_F.B.I.,_in_his_office,_April_1940_LCCN2016877385.jpg',
+        ),
       ],
     ),
     DokumentAbschnitt(
@@ -81,6 +94,19 @@ const themaKrieg = DokumentThema(
           'Dollar. Später arbeiteten über 90 Prozent der Belegschaft für '
           'Aufträge aus dem Krieg.',
       [_kriegsproduktion],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/abzeichen.webp',
+          breite: 500,
+          hoehe: 594,
+          text: 'Entwurf von Disney für ein Abzeichen der '
+              'US-Marineinfanterie, 17. Flugabwehrbataillon.',
+          herkunft: 'Bildzitat: Abzeichen, Walt Disney Studio, Zweiter '
+              'Weltkrieg, © Disney, Archiv des US Marine Corps, CC BY 2.0',
+          url:
+              'https://commons.wikimedia.org/wiki/File:17th_AAA_Battalion_insignia.jpg',
+        ),
+      ],
     ),
     DokumentAbschnitt(
       'Steuern zahlen mit Donald Duck',
@@ -95,6 +121,19 @@ const themaKrieg = DokumentThema(
         _kriegsproduktion,
         BotschaftQuelle('Wikipedia (englisch): The New Spirit',
             'https://en.wikipedia.org/wiki/The_New_Spirit'),
+      ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/spirit_43.webp',
+          breite: 800,
+          hoehe: 600,
+          text: 'Filmbild aus „The Spirit of ’43“: Die sparsame Ente im '
+              'Schottenrock mahnt Donald, Geld für die Steuern zurückzulegen.',
+          herkunft: 'Bildzitat: „The Spirit of ’43“, 1943, Disney für das '
+              'US-Finanzministerium, in den USA gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Spirit_43_-_Scrooge_-_Oncle_Picsou_-_Garrepa.JPG',
+        ),
       ],
     ),
     DokumentAbschnitt(
@@ -128,6 +167,44 @@ const themaKrieg = DokumentThema(
         BotschaftQuelle('Wikipedia (englisch): Victory Through Air Power',
             'https://en.wikipedia.org/wiki/Victory_Through_Air_Power_(film)'),
       ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/quebec_1943.webp',
+          breite: 1280,
+          hoehe: 1008,
+          text: 'Quebec, August 1943: Roosevelt und Churchill mit ihren '
+              'Gastgebern. Ob sie dort den Film sahen, ist die Frage.',
+          herkunft: 'War Office, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:The_Quebec_Conference,_Canada,_August_1943_TR1347.jpg',
+        ),
+      ],
+    ),
+    DokumentAbschnitt(
+      'Mit Wernher von Braun ins All',
+      'Ab 1954 beriet der Raketeningenieur Wernher von Braun das Studio bei '
+          'drei Fernsehfilmen über die Raumfahrt. Den ersten, „Man in Space“, '
+          'sahen am 9. März 1955 rund 40 Millionen Menschen. Im Krieg hatte '
+          'von Braun für Nazi-Deutschland die Rakete V2 entwickelt, bei deren '
+          'Bau Tausende Zwangsarbeiter starben. Danach holten ihn die USA '
+          'heimlich ins Land. Für ihn waren die Filme eine Gelegenheit, für '
+          'die Raumfahrt zu werben.',
+      [
+        BotschaftQuelle('Wikipedia (englisch): Wernher von Braun',
+            'https://en.wikipedia.org/wiki/Wernher_von_Braun'),
+      ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/braun_1954.webp',
+          breite: 1009,
+          hoehe: 1280,
+          text: 'Walt Disney und Wernher von Braun 1954 mit dem Modell eines '
+              'Raumschiffs.',
+          herkunft: 'NASA, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Walt_Disney_and_Dr._Wernher_von_Braun_-_GPN-2000-000060.jpg',
+        ),
+      ],
     ),
   ],
   links: [
@@ -159,6 +236,19 @@ const themaBoykott = DokumentThema(
             'https://www.sbc.net/resource-library/resolutions/resolution-on-moral-stewardship-and-the-disney-company/'),
         BotschaftQuelle('Southern Baptist Convention: Beschluss zum Ende',
             'https://www.sbc.net/resource-library/resolutions/on-the-disney-boycott/'),
+      ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/baptisten_1978.webp',
+          breite: 1280,
+          hoehe: 877,
+          text: 'Eine große Versammlung der Baptisten in Atlanta, Juni 1978, '
+              'mit Präsident Jimmy Carter. Knapp 20 Jahre später beschlossen '
+              'die Southern Baptists den Boykott.',
+          herkunft: 'Weißes Haus, Nationalarchiv der USA, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Jimmy_Carter_and_Rosalynn_Carter_at_the_Southern_Baptist_Convention_in_Atlanta,_GA._-_NARA_-_179897.tif',
+        ),
       ],
     ),
     DokumentAbschnitt(
@@ -204,6 +294,17 @@ const themaUnterschwellig = DokumentThema(
         BotschaftQuelle('Wikipedia (englisch): James Vicary',
             'https://en.wikipedia.org/wiki/James_Vicary'),
       ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/ki_popcorn.webp',
+          breite: 1120,
+          hoehe: 832,
+          text: 'Popcorn an der Kinokasse, wie es um 1957 ausgesehen haben '
+              'kann. Ein Foto von Vicarys Versuch gibt es nicht.',
+          herkunft: 'Nachgestellt mit KI, kein freies Original',
+          url: '',
+        ),
+      ],
     ),
     DokumentAbschnitt(
       'Was Versuche im Labor fanden',
@@ -247,6 +348,27 @@ const themaUnterschwellig = DokumentThema(
         BotschaftQuelle(
             'Wardle u. a. 2020, Nature Communications (Kurzfassung)',
             'https://ideas.repec.org/a/nat/natcom/v11y2020i1d10.1038_s41467-020-18325-8.html'),
+      ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/mars_1976.webp',
+          breite: 500,
+          hoehe: 369,
+          text: 'Aufnahme der Raumsonde Viking 1 vom 25. Juli 1976. Viele '
+              'sahen im Hügel oben ein Gesicht.',
+          herkunft: 'NASA, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Martian_face_viking.jpg',
+        ),
+        AktenBild(
+          datei: 'botschaften/steckdose.webp',
+          breite: 809,
+          hoehe: 838,
+          text: 'Eine alte Steckdose an einer Scheune in Göttingen.',
+          herkunft: 'Nadar13a, CC BY-SA 4.0',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Historische_Steckdose_an_der_Au%C3%9Fenmauer_einer_alten_Scheune_zu_G%C3%B6ttingen.jpg',
+        ),
       ],
     ),
   ],
@@ -295,6 +417,27 @@ const themaSuedamerika = DokumentThema(
         BotschaftQuelle('Wikipedia (englisch): Saludos Amigos',
             'https://en.wikipedia.org/wiki/Saludos_Amigos'),
       ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/rockefeller.webp',
+          breite: 1280,
+          hoehe: 985,
+          text: 'Nelson Rockefeller 1940, im Jahr seiner Berufung.',
+          herkunft: 'Royden Dixon, US-Regierung, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:OCIAA-Nelson-Rockefeller.jpg',
+        ),
+        AktenBild(
+          datei: 'botschaften/disney_argentinien.webp',
+          breite: 500,
+          hoehe: 371,
+          text: 'Walt Disney rechts, als Gaucho gekleidet, im September 1941 '
+              'in Argentinien. In der Mitte jemand im Kostüm von Donald Duck.',
+          herkunft: 'Unbekannt, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Disney_argentina_1941.jpg',
+        ),
+      ],
     ),
     DokumentAbschnitt(
       'Was daraus wurde',
@@ -303,6 +446,27 @@ const themaSuedamerika = DokumentThema(
           'tragen. Disney sagte später, das sei nicht nötig gewesen, weil die '
           'Filme genug einspielten.',
       [_familienmuseumReise],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/disney_molina.webp',
+          breite: 1280,
+          hoehe: 901,
+          text: 'Walt Disney und der argentinische Maler Florencio Molina '
+              'Campos, 1941.',
+          herkunft: 'Unbekannt, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Walt_Disney_Molina_Campos.jpg',
+        ),
+        AktenBild(
+          datei: 'botschaften/disney_villa_lobos.webp',
+          breite: 956,
+          hoehe: 1280,
+          text: 'Walt Disney und der Komponist Heitor Villa-Lobos, 1941.',
+          herkunft: 'Correio da Manhã, Nationalarchiv Brasilien, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Villa-Lobos_e_Walt_Disney,_1941.tif',
+        ),
+      ],
     ),
     DokumentAbschnitt(
       'Freundschaft oder Werbung?',
@@ -333,6 +497,28 @@ const themaStreik = DokumentThema(
       [
         BotschaftQuelle('Wikipedia (englisch): Disney animators’ strike',
             'https://en.wikipedia.org/wiki/Disney_animators%27_strike'),
+      ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/streik_tor.webp',
+          breite: 960,
+          hoehe: 754,
+          text: 'Streikende vor dem Studio, 1941. Das große Schild verspottet '
+              'Walt Disney als Drachen.',
+          herkunft: 'Unbekannt, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Sign_of_Walt_Disney_on_strike_at_Disney_film_studios.jpg',
+        ),
+        AktenBild(
+          datei: 'botschaften/streik_zug.webp',
+          breite: 1280,
+          hoehe: 961,
+          text: 'Der erste Streiktag, 29. Mai 1941. Ein Schild spielt auf '
+              'Pinocchio an: „There are no strings on me“.',
+          herkunft: 'Los Angeles Times, CC BY 4.0',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Screen_Cartoonist%27s_Guild_strike_at_Disney.jpg',
+        ),
       ],
     ),
     DokumentAbschnitt(

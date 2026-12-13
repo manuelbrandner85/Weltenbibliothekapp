@@ -1,10 +1,12 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:weltenbibliothek/data/akten/akten_modell.dart';
 import 'package:weltenbibliothek/data/versteckte_botschaften/faelle.dart';
 import 'package:weltenbibliothek/data/versteckte_botschaften/kapitel.dart';
 import 'package:weltenbibliothek/data/versteckte_botschaften/modelle.dart';
@@ -25,6 +27,14 @@ Future<void> _show(WidgetTester tester, Widget page,
     await tester.pump(const Duration(milliseconds: 300));
   }
 }
+
+List<AktenBild> _alleOriginale() => [
+      for (final f in alleFaelle) ...f.originale,
+      for (final t in alleThemen) ...[
+        ...t.originale,
+        for (final a in t.abschnitte) ...a.originale,
+      ],
+    ];
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -73,12 +83,42 @@ void main() {
             for (final q in a.quellen) q.url,
           for (final l in t.links) l.url,
         ],
+        for (final b in _alleOriginale())
+          if (b.url.isNotEmpty) b.url,
       ];
       for (final u in urls) {
         final uri = Uri.tryParse(u);
         expect(uri?.scheme, 'https', reason: u);
         expect(uri!.host, contains('.'), reason: u);
         expect(u.contains(' '), isFalse, reason: u);
+      }
+    });
+
+    test('jeder Fall hat ein Bild, jedes Bild Datei, Text und Herkunft', () {
+      for (final f in alleFaelle) {
+        expect(f.originale, isNotEmpty, reason: f.id);
+      }
+      final bilder = _alleOriginale();
+      expect({for (final b in bilder) b.datei}, hasLength(bilder.length));
+      for (final b in bilder) {
+        expect(File('pages_extra/${b.datei}').existsSync(), isTrue,
+            reason: b.datei);
+        expect(b.text.trim(), isNotEmpty, reason: b.datei);
+        expect(b.herkunft.trim(), isNotEmpty, reason: b.datei);
+        final lang = b.breite > b.hoehe ? b.breite : b.hoehe;
+        expect(lang, inInclusiveRange(1, istBildzitat(b) ? 800 : 1400),
+            reason: b.datei);
+        // Only our own re-creations have no page to link to.
+        expect(b.url.isEmpty, b.herkunft.startsWith('Nachgestellt mit KI'),
+            reason: b.datei);
+      }
+    });
+
+    test('Bildzitate stehen nie als Vorschau in der Liste', () {
+      for (final f in alleFaelle) {
+        final v = f.vorschau;
+        if (v != null) expect(istBildzitat(v), isFalse, reason: f.id);
+        expect(v == null, f.originale.every(istBildzitat), reason: f.id);
       }
     });
 
@@ -92,6 +132,7 @@ void main() {
           for (final a in t.abschnitte) '${a.titel} ${a.text}',
           for (final l in t.links) '${l.name} ${l.hinweis}',
         ],
+        for (final b in _alleOriginale()) b.text,
       ].join('\n').toLowerCase();
       for (final word in [
         'belegt', 'gerücht', 'umstritten', 'pädophil', 'missbrauch', //

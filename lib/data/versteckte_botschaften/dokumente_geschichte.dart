@@ -1,6 +1,7 @@
 // Topics about Walt Disney himself, the parks, child stars, nature films and
 // fairy tales. Pages under [quellen] were opened and read in December 2026.
 
+import '../akten/akten_modell.dart';
 import 'modelle.dart';
 
 const _mouseplanetDemolay = BotschaftQuelle('MousePlanet: Walt und DeMolay',
@@ -29,6 +30,28 @@ const themaLogen = DokumentThema(
         BotschaftQuelle('Wikipedia (englisch): DeMolay',
             'https://en.wikipedia.org/wiki/DeMolay'),
       ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/disney_1931.webp',
+          breite: 1280,
+          hoehe: 968,
+          text: 'Walt Disney zeichnet 1931 Micky Maus, in dem Jahr, in dem '
+              'ihn der Orden ehrte.',
+          herkunft: 'Harris & Ewing, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Walt_Disney_with_Mickey_Mouse_drawing.jpg',
+        ),
+        AktenBild(
+          datei: 'botschaften/demolay_betreuer.webp',
+          breite: 1280,
+          hoehe: 898,
+          text: 'Betreuer von DeMolay-Gruppen beim ersten nationalen Lager '
+              'für Leiter. Walt Disney ist nicht dabei.',
+          herkunft: 'F. W. Byerly, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:De_Molay_Advisers_-_DPLA_-_45768695cc83e6fbb2bfa0d1dbc4d33f.jpg',
+        ),
+      ],
     ),
     DokumentAbschnitt(
       'Micky gründet eine Ordensgruppe',
@@ -39,6 +62,18 @@ const themaLogen = DokumentThema(
           'Unterschrieben ist er mit „Walt Disney“. Das Disney-Archiv hat '
           'keine Unterlagen dazu.',
       [_mouseplanetDemolay],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/demolay_comic.webp',
+          breite: 800,
+          hoehe: 357,
+          text: 'Zwei Bilder aus dem Comic: Micky lässt über eine Gruppe des '
+              'Ordens auf dem Bauernhof abstimmen. Unten steht „By Fred '
+              'Spencer of Walt Disney Studio“.',
+          herkunft: 'Bildzitat: Comic für DeMolay, 1930er Jahre, © Disney',
+          url: 'https://www.lambiek.net/artists/s/spencer_fred.htm',
+        ),
+      ],
     ),
     DokumentAbschnitt(
       'Und die Freimaurer?',
@@ -75,6 +110,17 @@ const themaLogen = DokumentThema(
         BotschaftQuelle('Wikipedia (englisch): Sign of the horns',
             'https://en.wikipedia.org/wiki/Sign_of_the_horns'),
       ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/geste_hoerner.webp',
+          breite: 1279,
+          hoehe: 1280,
+          text: 'Die Geste: Zeigefinger und kleiner Finger gestreckt.',
+          herkunft: 'Pogrebnoj-Alexandroff, CC BY-SA 3.0',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Index_and_little_fingers_open.JPG',
+        ),
+      ],
     ),
   ],
 );
@@ -106,6 +152,18 @@ const themaParks = DokumentThema(
       [
         BotschaftQuelle('Wikipedia (englisch): Vorfälle in Disneyland',
             'https://en.wikipedia.org/wiki/List_of_incidents_at_Disneyland_Resort'),
+      ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/columbia_1959.webp',
+          breite: 1152,
+          hoehe: 1128,
+          text: 'Das Segelschiff Columbia in Disneyland, fotografiert im '
+              'November 1959. Hier geschah der Unfall von 1998.',
+          herkunft: 'Orange County Archives, CC BY 2.0',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Sailing_Ship_Columbia,_Disneyland,_11-26-1959.jpg',
+        ),
       ],
     ),
     DokumentAbschnitt(
@@ -139,6 +197,17 @@ const themaKinderstars = DokumentThema(
       [
         BotschaftQuelle('Wikipedia (englisch): The Mickey Mouse Club',
             'https://en.wikipedia.org/wiki/The_All-New_Mickey_Mouse_Club'),
+      ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/mouseketeers.webp',
+          breite: 1095,
+          hoehe: 1280,
+          text: 'Die Mouseketeers der ersten Staffeln, um 1956.',
+          herkunft: 'Macfadden Publications, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Mickey_Mouse_Club_Mouseketeers_1957.jpg',
+        ),
       ],
     ),
     DokumentAbschnitt(
@@ -175,6 +244,17 @@ const themaKinderstars = DokumentThema(
         BotschaftQuelle('Jugendarbeitsschutzgesetz, Paragraf 6',
             'https://www.gesetze-im-internet.de/jarbschg/__6.html'),
       ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/coogan.webp',
+          breite: 947,
+          hoehe: 1280,
+          text: 'Jackie Coogan mit Charlie Chaplin im Film „The Kid“ von 1921.',
+          herkunft: 'Unbekannt, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Chaplin_The_Kid_edit.jpg',
+        ),
+      ],
     ),
   ],
 );
@@ -196,6 +276,18 @@ const themaNatur = DokumentThema(
         _arizona,
         BotschaftQuelle('Wikipedia (englisch): The Living Desert',
             'https://en.wikipedia.org/wiki/The_Living_Desert'),
+      ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/rotluchs.webp',
+          breite: 866,
+          hoehe: 1280,
+          text: 'Ein Rotluchs im Saguaro-Nationalpark in Arizona. Eine solche '
+              'Katze sitzt im Film auf dem Kaktus.',
+          herkunft: 'Saguaro National Park, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Bobcat_(7)_(50615257951).jpg',
+        ),
       ],
     ),
     DokumentAbschnitt(
@@ -225,6 +317,17 @@ const themaNatur = DokumentThema(
         BotschaftQuelle('Fisch- und Wildbehörde von Alaska',
             'https://www.adfg.alaska.gov/index.cfm?adfg=wildlifenews.view_article&articles_id=56'),
       ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/lemming.webp',
+          breite: 1036,
+          hoehe: 777,
+          text: 'Ein Brauner Lemming in Fort Ross im Norden Kanadas.',
+          herkunft: 'Robert McLeod, CC0',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Lemmus_trimucronatus_85585318.jpg',
+        ),
+      ],
     ),
   ],
 );
@@ -245,6 +348,17 @@ const themaMaerchen = DokumentThema(
       [
         BotschaftQuelle('Wikipedia (englisch): The Adventures of Pinocchio',
             'https://en.wikipedia.org/wiki/The_Adventures_of_Pinocchio'),
+      ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/grille_1883.webp',
+          breite: 256,
+          hoehe: 352,
+          text: 'Die sprechende Grille in der ersten Buchausgabe von 1883.',
+          herkunft: 'Enrico Mazzanti, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:File-Grillo_parlante.jpg',
+        ),
       ],
     ),
     DokumentAbschnitt(
@@ -278,6 +392,27 @@ const themaMaerchen = DokumentThema(
             'Wikipedia: Schneewittchen und die sieben Zwerge (1937)',
             'https://de.wikipedia.org/wiki/Schneewittchen_und_die_sieben_Zwerge_(1937)'),
       ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/schneewittchen_apfel.webp',
+          breite: 960,
+          hoehe: 742,
+          text: 'Die verkleidete Königin hat Schneewittchen vergiftet. '
+              'Buchbild, um 1905.',
+          herkunft: 'Franz Jüttner, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Franz_J%C3%BCttner_Schneewittchen_6.jpg',
+        ),
+        AktenBild(
+          datei: 'botschaften/schneewittchen_sarg.webp',
+          breite: 960,
+          hoehe: 742,
+          text: 'Der gläserne Sarg und der Königssohn. Buchbild, um 1905.',
+          herkunft: 'Franz Jüttner, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Franz_J%C3%BCttner_Schneewittchen_7.jpg',
+        ),
+      ],
     ),
     DokumentAbschnitt(
       'Pocahontas',
@@ -295,6 +430,18 @@ const themaMaerchen = DokumentThema(
         BotschaftQuelle('Wikipedia (englisch): Pocahontas (Film)',
             'https://en.wikipedia.org/wiki/Pocahontas_(1995_film)'),
       ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/pocahontas_1616.webp',
+          breite: 640,
+          hoehe: 932,
+          text: 'Pocahontas in London, 1616. Das Bild entstand zu ihren '
+              'Lebzeiten.',
+          herkunft: 'Simon van de Passe, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Pocahontas_by_Simon_van_de_Passe_(1616).png',
+        ),
+      ],
     ),
     DokumentAbschnitt(
       'Peter Pan',
@@ -310,6 +457,18 @@ const themaMaerchen = DokumentThema(
             'https://en.wikipedia.org/wiki/Peter_and_Wendy'),
         BotschaftQuelle('Wikipedia (englisch): Peter Pan (Film)',
             'https://en.wikipedia.org/wiki/Peter_Pan_(1953_film)'),
+      ],
+      originale: [
+        AktenBild(
+          datei: 'botschaften/peter_pan_1911.webp',
+          breite: 500,
+          hoehe: 715,
+          text: 'Peter Pan kämpft gegen Hook. Bild aus der Romanausgabe von '
+              '1911.',
+          herkunft: 'Francis Donkin Bedford, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:This_Man_is_Mine.jpg',
+        ),
       ],
     ),
   ],

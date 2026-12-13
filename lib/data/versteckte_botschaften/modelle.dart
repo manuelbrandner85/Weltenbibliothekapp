@@ -3,6 +3,8 @@
 // No verdict anywhere: the claim and the answer of the people involved stand
 // side by side, each with its sources, and the reader decides.
 
+import '../akten/akten_modell.dart';
+
 /// A page we opened and read ourselves.
 class BotschaftQuelle {
   const BotschaftQuelle(this.name, this.url);
@@ -19,19 +21,13 @@ class BotschaftLink {
   final String hinweis;
 }
 
-/// Own schematic drawings. None shows a film picture, a cover or a character.
-enum BotschaftBild {
-  hochhaus,
-  filmstreifen,
-  staub,
-  schloss,
-  rueckruf,
-  geruecht,
-  sehtafel,
-  tuerschild,
-  kiste,
-  reise,
-}
+/// Own drawings for what only tapping explains: timelines, the route of the
+/// journey, the letters of the eye chart read as words.
+enum BotschaftBild { rueckruf, geruecht, sehtafel, reise }
+
+/// Protected pictures are quoted: small, unchanged, next to the text about
+/// them, and never as a preview.
+bool istBildzitat(AktenBild bild) => bild.herkunft.startsWith('Bildzitat');
 
 class BotschaftFall {
   const BotschaftFall({
@@ -45,6 +41,7 @@ class BotschaftFall {
     required this.stellungnahme,
     required this.danach,
     required this.quellen,
+    this.originale = const [],
     this.bilder = const [],
     this.abstimmung = true,
   });
@@ -61,7 +58,18 @@ class BotschaftFall {
   final String stellungnahme;
   final String danach;
   final List<BotschaftQuelle> quellen;
+
+  /// Photos and picture quotations, with author and licence.
+  final List<AktenBild> originale;
   final List<BotschaftBild> bilder;
+
+  /// Small picture for the list, null if there are only quotations.
+  AktenBild? get vorschau {
+    for (final b in originale) {
+      if (!istBildzitat(b)) return b;
+    }
+    return null;
+  }
 
   /// Only cases whose reading is open are put to the vote. The worker knows
   /// exactly these ids.
@@ -69,10 +77,12 @@ class BotschaftFall {
 }
 
 class DokumentAbschnitt {
-  const DokumentAbschnitt(this.titel, this.text, this.quellen);
+  const DokumentAbschnitt(this.titel, this.text, this.quellen,
+      {this.originale = const []});
   final String titel;
   final String text;
   final List<BotschaftQuelle> quellen;
+  final List<AktenBild> originale;
 }
 
 class DokumentThema {
@@ -83,6 +93,7 @@ class DokumentThema {
     required this.foto,
     required this.abschnitte,
     this.links = const [],
+    this.originale = const [],
     this.bilder = const [],
     this.mitCiaPapier = false,
   });
@@ -95,6 +106,7 @@ class DokumentThema {
   final String foto;
   final List<DokumentAbschnitt> abschnitte;
   final List<BotschaftLink> links;
+  final List<AktenBild> originale;
   final List<BotschaftBild> bilder;
   final bool mitCiaPapier;
 }

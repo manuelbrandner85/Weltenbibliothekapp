@@ -1,6 +1,7 @@
 // Signs around Walt Disney and in the parks. Same rules as faelle.dart: every
 // page in [quellen] was opened and read in December 2026.
 
+import '../akten/akten_modell.dart';
 import 'modelle.dart';
 
 const _freimaurerei = BotschaftQuelle(
@@ -26,6 +27,40 @@ const logenFaelle = <BotschaftFall>[
     danach: 'Die Handschuhe blieben. Auch Minnie und viele spätere Figuren '
         'tragen sie. Die Verbindung zu den Minstrel-Shows wird in der '
         'Filmgeschichte bis heute besprochen.',
+    originale: [
+      AktenBild(
+        datei: 'botschaften/micky_1928.webp',
+        breite: 800,
+        hoehe: 697,
+        text: '1928, „Steamboat Willie“: Micky hat noch schwarze Hände ohne '
+            'Handschuhe.',
+        herkunft: 'Bildzitat: „Steamboat Willie“, 1928, © Disney, in den USA '
+            'gemeinfrei',
+        url:
+            'https://commons.wikimedia.org/wiki/File:Mickey_Mouse_-_Steamboat_Willie_(1928).jpg',
+      ),
+      AktenBild(
+        datei: 'botschaften/micky_1929.webp',
+        breite: 500,
+        hoehe: 389,
+        text: '1929, „The Opry House“: Micky spielt Klavier und trägt weiße '
+            'Handschuhe.',
+        herkunft: 'Bildzitat: „The Opry House“, 1929, © Disney, in den USA '
+            'gemeinfrei',
+        url:
+            'https://commons.wikimedia.org/wiki/File:Opry_house_mickey_mouse.jpg',
+      ),
+      AktenBild(
+        datei: 'botschaften/logen_handschuhe.webp',
+        breite: 1152,
+        hoehe: 864,
+        text: 'Weiße Baumwollhandschuhe einer Freimaurerloge in Straßburg, '
+            'getragen bei Zeremonien.',
+        herkunft: 'Ji-Elle, CC BY-SA 3.0',
+        url:
+            'https://commons.wikimedia.org/wiki/File:Franc-ma%C3%A7onnerie_%C3%A0_Strasbourg-Gants_blancs.jpg',
+      ),
+    ],
     quellen: [
       BotschaftQuelle('D23, Fanclub von Disney: Frage an das Archiv',
           'https://d23.com/?p=37565'),
@@ -56,6 +91,28 @@ const logenFaelle = <BotschaftFall>[
         'erste Liste, 1991 erfuhr es die Öffentlichkeit. D23 schreibt, '
         'Besucher sähen die Form inzwischen auch dort, wo niemand sie geplant '
         'hat.',
+    originale: [
+      AktenBild(
+        datei: 'botschaften/kreise_epcot.webp',
+        breite: 1280,
+        hoehe: 960,
+        text: 'Drei Teller an einer Ladentür im marokkanischen Pavillon von '
+            'Epcot, Florida.',
+        herkunft: 'UpstateNYer, CC BY-SA 3.0',
+        url:
+            'https://commons.wikimedia.org/wiki/File:HiddenMickeyEpcot.JPG',
+      ),
+      AktenBild(
+        datei: 'botschaften/kreise_teppich.webp',
+        breite: 864,
+        hoehe: 1152,
+        text: 'Kreise im Teppich eines Disney-Hotels in Florida. Einige '
+            'bilden die bekannte Form.',
+        herkunft: 'zannaland, CC BY-SA 2.0',
+        url:
+            'https://commons.wikimedia.org/wiki/File:Disney%27s_Art_of_Animation_Resort_-_Hidden_Mickey_in_hallway_carpet_(7135534121).jpg',
+      ),
+    ],
     quellen: [
       BotschaftQuelle(
           'D23: Hidden Mickeys', 'https://d23.com/a-to-z/hidden-mickeys/'),
@@ -79,8 +136,30 @@ const logenFaelle = <BotschaftFall>[
         'berichtet auch, dass Walt Disneys eigene Unterschrift anders aussah. '
         'Einige Angestellte durften für ihn Autogramme schreiben, und der '
         'Schriftzug wirke wie eine verzierte Form davon.',
-    danach: 'Der geschwungene Schriftzug blieb das Zeichen des Unternehmens. '
-        'Wir zeigen ihn hier nicht, weil er eine geschützte Marke ist.',
+    danach: 'Der geschwungene Schriftzug blieb das Zeichen des Unternehmens.',
+    originale: [
+      AktenBild(
+        datei: 'botschaften/schriftzug.webp',
+        breite: 330,
+        hoehe: 185,
+        text: 'Der Schriftzug, wie ihn das Unternehmen 2024 verwendet. Achte '
+            'auf das W, den Punkt über dem i und das y.',
+        herkunft: 'Bildzitat: Wortmarke The Walt Disney Studios, 2024, © '
+            'Disney',
+        url:
+            'https://commons.wikimedia.org/wiki/File:The_Walt_Disney_Studios_stacked_logo_(2024).png',
+      ),
+      AktenBild(
+        datei: 'botschaften/brief_1921.webp',
+        breite: 1280,
+        hoehe: 882,
+        text: 'Ein Briefumschlag von Walt Disney aus Kansas City, um 1921. '
+            'Sein Name ist hier anders geschrieben.',
+        herkunft: 'Walt Disney, in den USA gemeinfrei',
+        url:
+            'https://commons.wikimedia.org/wiki/File:Walt_Disney_envelope_ca._1921.jpg',
+      ),
+    ],
     quellen: [
       BotschaftQuelle('Mental Floss: Versteckte Bedeutungen',
           'https://www.mentalfloss.com/entertainment/disney/disney-movies-and-tv-shows-hidden-meanings'),
@@ -111,6 +190,26 @@ const parkFaelle = <BotschaftFall>[
         'Disneys Tod. 2014 wurde er stark vergrößert. Preise veröffentlicht '
         'Disney nicht. Berichtet wurden für 2025 rund 65.000 Dollar Aufnahme '
         'und gut 20.000 Dollar im Jahr.',
+    originale: [
+      AktenBild(
+        datei: 'botschaften/club_33_tuer.webp',
+        breite: 1280,
+        hoehe: 960,
+        text: 'Die alte Tür in der Royal Street. Rechts das Schild mit der '
+            '33, links das des Restaurants Blue Bayou.',
+        herkunft: 'Mxreb0, CC BY-SA 3.0',
+        url:
+            'https://commons.wikimedia.org/wiki/File:Club_33,_Disney_Land.jpg',
+      ),
+      AktenBild(
+        datei: 'botschaften/club_33_innen.webp',
+        breite: 960,
+        hoehe: 1280,
+        text: 'Innen im Eingang, 2013: das Treppenhaus mit dem alten Aufzug.',
+        herkunft: 'Patrick Pelletier, CC BY-SA 3.0',
+        url: 'https://commons.wikimedia.org/wiki/File:Club_33_2013_01.jpg',
+      ),
+    ],
     quellen: [
       BotschaftQuelle('D23: Club 33', 'https://d23.com/?p=962'),
       BotschaftQuelle('Wikipedia (englisch): Club 33',
@@ -122,7 +221,6 @@ const parkFaelle = <BotschaftFall>[
       BotschaftQuelle('Wikipedia (englisch): Scottish Rite',
           'https://en.wikipedia.org/wiki/Scottish_Rite'),
     ],
-    bilder: [BotschaftBild.tuerschild],
   ),
   BotschaftFall(
     id: 'kiste_abiff',
@@ -141,6 +239,29 @@ const parkFaelle = <BotschaftFall>[
         'Freimaurern zu tun hatte, den Grund kenne er nicht.',
     danach: 'Besucher fotografieren die Kiste bis heute. Wer sie '
         'aufgestellt hat und wann, haben wir nicht herausgefunden.',
+    originale: [
+      AktenBild(
+        datei: 'botschaften/kiste_abiff.webp',
+        breite: 800,
+        hoehe: 533,
+        text: 'Die Kiste auf dem Steg. Vorn steht „H. Abiff’s Working Tools“, '
+            'auf der Seite sind Werkzeuge aufgemalt.',
+        herkunft: 'Bildzitat: Foto der Kiste im Magic Kingdom, 2011, © Inside '
+            'the Magic',
+        url:
+            'https://insidethemagic.net/2016/01/d-tales-14-hidden-disney-history-at-big-thunder-mountain-railroad/',
+      ),
+      AktenBild(
+        datei: 'botschaften/zirkel_winkel.webp',
+        breite: 1280,
+        hoehe: 854,
+        text: 'Zum Vergleich: Winkel und Zirkel der Freimaurer, eingeritzt in '
+            'einen alten Pfosten der Green Tree Tavern, USA.',
+        herkunft: 'National Park Service, gemeinfrei',
+        url:
+            'https://commons.wikimedia.org/wiki/File:Square_and_compass_carving_(57e2eeb4-3ea6-4067-b2ef-f5136979b5b2).jpg',
+      ),
+    ],
     quellen: [
       BotschaftQuelle('Inside the Magic: versteckte Geschichten im Park',
           'https://insidethemagic.net/2016/01/d-tales-14-hidden-disney-history-at-big-thunder-mountain-railroad/'),
@@ -148,7 +269,6 @@ const parkFaelle = <BotschaftFall>[
           'https://en.wikipedia.org/wiki/Hiram_Abiff'),
       _freimaurerei,
     ],
-    bilder: [BotschaftBild.kiste],
   ),
   BotschaftFall(
     id: 'zwei_finger',
@@ -168,6 +288,18 @@ const parkFaelle = <BotschaftFall>[
         'unsere Quelle nicht.',
     danach: 'Die Regel gilt weiter. Zum Rauchen hält das Unternehmen heute '
         'Abstand.',
+    originale: [
+      AktenBild(
+        datei: 'botschaften/zwei_finger.webp',
+        breite: 853,
+        hoehe: 1280,
+        text: 'Ein Angestellter in Disneyland lenkt 2015 die Besucher mit '
+            'zwei Fingern.',
+        herkunft: 'Anna Fox, CC BY 2.0',
+        url:
+            'https://commons.wikimedia.org/wiki/File:Disney_cast_member_directs_crowd_during_Pixar_Play_Parade.jpg',
+      ),
+    ],
     quellen: [
       BotschaftQuelle('Fox News: Warum mit zwei Fingern?',
           'https://www.foxnews.com/travel/why-disney-staffers-reportedly-point-with-two-fingers'),
