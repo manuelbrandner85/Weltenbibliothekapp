@@ -9,6 +9,7 @@ import '../../screens/materie/recherche_tief/beobachten_screen.dart';
 import '../../screens/shared/world_posts_screen.dart';
 import '../../screens/wissen/wissen_ort.dart';
 import '../../widgets/user_quick_profile_sheet.dart';
+import '../../widgets/werkstatt/werkstatt_auftrag_ansicht.dart';
 import '../app_suche/app_suche_netz.dart';
 import '../app_suche/app_suche_quellen.dart';
 import '../live_room.dart';
@@ -66,6 +67,7 @@ class Mitteilung {
         'research_watch' => 'Beobachtetes Thema',
         'livekit_invite' || 'voice_join' || 'voice_started' => 'Livestream',
         'live_reminder' => 'Termin',
+        'werkstatt' => 'Werkstatt',
         'neu_buch' => 'Neues Buch',
         'neu_akte' => 'Neue Akte',
         'neu_ort' => 'Neuer Ort',
@@ -88,6 +90,7 @@ class Mitteilung {
         'voice_started' ||
         'live_reminder' =>
           Icons.sensors_rounded,
+        'werkstatt' => Icons.construction_rounded,
         'neu_buch' => Icons.menu_book_rounded,
         'neu_akte' => Icons.folder_open_rounded,
         'neu_ort' => Icons.place_outlined,
@@ -147,6 +150,9 @@ Future<bool> oeffneMitteilung(
       return true;
     case 'research_watch':
       return seite(const BeobachtenScreen());
+    case 'werkstatt':
+      final id = '${data['request_id'] ?? ''}';
+      return id.isEmpty ? false : seite(WerkstattAuftragScreen(id: id));
     case 'new_article':
       final id = '${data['article_id'] ?? ''}';
       return id.isEmpty

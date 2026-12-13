@@ -5,7 +5,7 @@
 - KEINE benannten Dart-3-Records (`({int a})`, `(a: 1)`): sie lassen den Web-Bau abstürzen. Positionale Records oder Klassen.
 - Nur Icons verwenden, die im Code schon vorkommen (`git grep -ho 'Icons\.[a-z0-9_]*' -- lib`). Neue Icons fehlen auf installierten Handys.
 - Neue Tabellen immer mit RLS. Service-Schlüssel nur im Worker, nie in der App.
-- Migrationen: neue Datei, mehrfach ausführbar (`IF NOT EXISTS`), keine Daten löschen.
+- Migrationen: neue Datei, mehrfach ausführbar (`IF NOT EXISTS`), keine Daten löschen. Name `JJJJMMTT_v<nächste Nummer>_<thema>.sql`: sie läuft beim Livegang von selbst, ein Eintrag in einer Liste ist nicht nötig.
 - Nur kostenlose Dienste: Workers AI, die Gratis-Kette in `workers/src/lib/ai.js`, offene APIs. Keine bezahlten Schlüssel, keine neuen Secrets.
 - Secrets nie in Code, Logs oder Commits.
 - Commits nur ASCII, Form `type(scope): text`.

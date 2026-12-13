@@ -569,6 +569,14 @@ jobs:
           run_sql "v174 Fehlende Tabellen" \
             supabase/migrations/20261213_v174_missing_tables.sql
 
+          # Ab v175 laeuft jede neue Datei von selbst, nach Nummer sortiert. Eine
+          # Datei, die hier vergessen wurde, fehlte sonst unbemerkt.
+          while read -r nr file; do
+            [ "$nr" -ge 175 ] || continue
+            run_sql "v$nr $(basename "$file" .sql)" "$file"
+          done < <(ls supabase/migrations/*_v[0-9]*_*.sql \
+            | sed -E 's|^(.*_v0*([0-9]+)_.*)$|\2 \1|' | sort -k1,1n -k2)
+
           echo ""
           if [ "$MIGRATION_FAILED" = "1" ]; then
             # Nur Namen, damit der Stand auch ohne Anmeldung sichtbar ist

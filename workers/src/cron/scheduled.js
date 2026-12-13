@@ -1,3 +1,4 @@
+import { runWerkstattWache } from './werkstatt-wache.js';
 import { queueScheduledAnnouncements } from './announcements.js';
 import { runAutoScanCron } from './auto-scan.js';
 import { runGodmodeWeeklyReport } from './godmode-report.js';
@@ -73,6 +74,12 @@ export async function runScheduled(event, env, ctx) {
       await queueScheduledAnnouncements(pushAuth);
     } catch (e) {
       console.error('cron announcements failed:', e.message);
+    }
+    try {
+      const res = await runWerkstattWache(env, pushAuth);
+      if (Object.values(res).some(Boolean)) console.log('cron werkstatt:', JSON.stringify(res));
+    } catch (e) {
+      console.error('cron werkstatt failed:', e.message);
     }
     try {
       const result = await dispatchPushQueue(env, pushAuth);

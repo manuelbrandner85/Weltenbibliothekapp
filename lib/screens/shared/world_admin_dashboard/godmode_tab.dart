@@ -83,6 +83,7 @@ class _GodModeTabState extends State<_GodModeTab>
     'planning',
     'building',
     'checking',
+    'paused',
   };
 
   // C3: Voice-Input fuer den Chat.
@@ -338,7 +339,7 @@ class _GodModeTabState extends State<_GodModeTab>
           r.title.length > 42 ? '${r.title.substring(0, 42)}...' : r.title;
       switch (r.status) {
         case 'merged':
-          _snack('[OK] "$short" ist live -- kommt beim nächsten App-Start.',
+          _snack('"$short" ist live und kommt beim nächsten App-Start an.',
               color: Colors.green.shade700);
           break;
         case 'failed':
@@ -349,6 +350,10 @@ class _GodModeTabState extends State<_GodModeTab>
         case 'ready':
           _snack('"$short": Vorschau bereit -- ansehen und live bringen.',
               color: Colors.green.shade800);
+          break;
+        case 'paused':
+          _snack('"$short": kurze Pause, es geht von selbst weiter.',
+              color: Colors.blueGrey.shade700);
           break;
         case 'awaiting_answers':
           _snack('"$short": Claude wartet auf deine Freigabe.',
@@ -518,7 +523,23 @@ class _GodModeTabState extends State<_GodModeTab>
       title: o.title,
       description: o.description,
       source: 'chat',
+      eigeneWorte: _eigeneWorte(),
     );
+  }
+
+  static const _uebergeben = 'Auftrag übergeben:';
+
+  /// Was der Admin seit dem letzten Auftrag selbst geschrieben hat. Claude
+  /// bekommt genau diese Worte, nicht nur die Zusammenfassung.
+  String _eigeneWorte() {
+    final ab = _chat.lastIndexWhere(
+        (m) => !m.isUser && m.content.startsWith(_uebergeben));
+    final worte = _chat
+        .skip(ab + 1)
+        .where((m) => m.isUser)
+        .map((m) => m.content.trim())
+        .join('\n\n');
+    return worte.length > 5500 ? worte.substring(worte.length - 5500) : worte;
   }
 
   void _declinePendingOrder() {
@@ -565,6 +586,7 @@ class _GodModeTabState extends State<_GodModeTab>
     required String source,
     bool skipPlan = false,
     List<String> images = const [],
+    String eigeneWorte = '',
   }) async {
     setState(() => _submitting = true);
     final res = await GodModeService.submit(
@@ -575,10 +597,15 @@ class _GodModeTabState extends State<_GodModeTab>
       source: source,
       skipPlan: skipPlan,
       images: images,
+      eigeneWorte: eigeneWorte,
     );
     if (!mounted) return;
     setState(() => _submitting = false);
     if (res.success) {
+      if (source == 'chat') {
+        _chat.add(GodModeChatMessage('assistant', '$_uebergeben $title'));
+        _persistChat();
+      }
       _snack(res.message, color: Colors.green.shade700);
       _loadRequests();
       _tc.animateTo(3);
@@ -705,6 +732,7 @@ class _GodModeTabState extends State<_GodModeTab>
     required String title,
     required String description,
     required String source,
+    String eigeneWorte = '',
   }) async {
     final titleCtrl = TextEditingController(text: title);
     final descCtrl = TextEditingController(text: description);
@@ -739,8 +767,11 @@ class _GodModeTabState extends State<_GodModeTab>
                       fontWeight: FontWeight.w600)),
             ]),
             const SizedBox(height: 4),
-            const Text('Passe den Prompt an -- genau das setzt Claude um.',
-                style: TextStyle(color: Colors.white38, fontSize: 11)),
+            Text(
+                eigeneWorte.isEmpty
+                    ? 'Genau diese Worte bekommt Claude.'
+                    : 'Claude bekommt deine eigenen Worte aus dem Gespräch und diese Zusammenfassung.',
+                style: const TextStyle(color: Colors.white38, fontSize: 11)),
             const SizedBox(height: 12),
             TextField(
               controller: titleCtrl,
@@ -754,7 +785,7 @@ class _GodModeTabState extends State<_GodModeTab>
               maxLines: 10,
               style: const TextStyle(
                   color: Colors.white, fontSize: 13, height: 1.4),
-              decoration: _editDecoration('Prompt / Beschreibung'),
+              decoration: _editDecoration('Was soll Claude machen?'),
             ),
             const SizedBox(height: 6),
             // Werkstatt: erst Plan mit Rueckfragen (Standard) oder direkt bauen;
@@ -860,6 +891,7 @@ class _GodModeTabState extends State<_GodModeTab>
                       source: source,
                       skipPlan: skipPlan,
                       images: List.of(images),
+                      eigeneWorte: eigeneWorte,
                     );
                   },
                   icon: const Icon(Icons.rocket_launch_rounded, size: 16),

@@ -4,8 +4,10 @@
 // can slip instructions into a build.
 import fs from 'node:fs';
 import { ISSUE, REPO, download, getRow, getRules, gh, setRow } from './lib.mjs';
+import { saubereSchritte, saubereWuensche } from './klartext.mjs';
 
-const MODE = process.env.MODE === 'plan' ? 'plan' : 'build';
+const MODE = process.env.MODE || 'build';
+const HIER = new URL('.', import.meta.url);
 fs.mkdirSync('.werkstatt/bilder', { recursive: true });
 
 const me = await gh('GET', '/user');
@@ -47,18 +49,28 @@ if (saved.length) {
 }
 fs.writeFileSync('.werkstatt/auftrag.md', parts.join('\n'));
 
-const base = fs.readFileSync('.github/werkstatt/regeln.md', 'utf8');
+const base = fs.readFileSync(new URL('regeln.md', HIER), 'utf8');
 const extra = await getRules();
 fs.writeFileSync('.werkstatt/regeln.md', base +
   (extra.length ? '\n\n## Zusätzliche Regeln aus der Werkstatt\n' + extra.map((r) => `- ${r}`).join('\n') : ''));
 
-await setRow({
-  run_id: Number(process.env.GITHUB_RUN_ID || 0) || null,
-  status: MODE === 'plan' ? 'planning' : 'building',
-  progress: MODE === 'plan' ? 5 : 10,
-  step: MODE === 'plan' ? 'Claude liest den Code und plant' : 'Claude baut',
-  error: null,
-  questions: [],
-  branch: `claude/werkstatt-${ISSUE}`,
-});
+const steps = saubereSchritte(row?.steps);
+if (steps.length) fs.writeFileSync('.werkstatt/schritte.json', JSON.stringify(steps, null, 1));
+const wishes = saubereWuensche(row?.wishes);
+if (wishes.length) fs.writeFileSync('.werkstatt/wuensche.json', JSON.stringify(wishes.map((w) => w.wunsch), null, 1));
+if (row?.handover) fs.writeFileSync('.werkstatt/uebergabe.md', String(row.handover));
+
+if (MODE !== 'frage') {
+  await setRow({
+    run_id: Number(process.env.GITHUB_RUN_ID || 0) || null,
+    status: MODE === 'plan' ? 'planning' : 'building',
+    progress: MODE === 'plan' ? 5 : 15,
+    step: MODE === 'plan' ? 'Claude liest sich ein' : 'Claude fängt an',
+    error: null,
+    questions: [],
+    resume_at: null,
+    heartbeat_at: new Date().toISOString(),
+    branch: `claude/werkstatt-${ISSUE}`,
+  });
+}
 console.log(`Auftrag gesammelt: ${trusted.length} Nachträge, ${saved.length} Bilder, ${extra.length} Zusatzregeln.`);
