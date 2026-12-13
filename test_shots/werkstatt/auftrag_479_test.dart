@@ -15,26 +15,26 @@ import 'package:weltenbibliothek/widgets/live/live_world_panels.dart';
 import 'shot.dart';
 
 Widget _page(String world, Widget child) => Scaffold(
-  backgroundColor: WbDesign.surface(world),
-  body: SafeArea(child: child),
-);
+      backgroundColor: WbDesign.surface(world),
+      body: SafeArea(child: child),
+    );
 
 Widget _panel(String world, IconData icon, String title, Widget child) => _page(
-  world,
-  Padding(
-    padding: const EdgeInsets.all(12),
-    child: SizedBox(
-      height: 640,
-      child: LivePanelFrame(
-        world: world,
-        icon: icon,
-        title: title,
-        onClose: () {},
-        child: child,
+      world,
+      Padding(
+        padding: const EdgeInsets.all(12),
+        child: SizedBox(
+          height: 640,
+          child: LivePanelFrame(
+            world: world,
+            icon: icon,
+            title: title,
+            onClose: () {},
+            child: child,
+          ),
+        ),
       ),
-    ),
-  ),
-);
+    );
 
 Widget _head(String world, List<String> present, DateTime when) {
   final now = DateTime.now();
@@ -74,12 +74,15 @@ void main() {
               now.add(const Duration(hours: 2, minutes: 15)),
             ),
             const SizedBox(height: 12),
-            _head('energie', const [
-              'Anna',
-              'Ben',
-              'Clara',
-              'David',
-            ], now.add(const Duration(minutes: 30))),
+            _head(
+                'energie',
+                const [
+                  'Anna',
+                  'Ben',
+                  'Clara',
+                  'David',
+                ],
+                now.add(const Duration(minutes: 30))),
             const SizedBox(height: 12),
             _head('vorhang', const [], now.add(const Duration(minutes: 45))),
             const SizedBox(height: 12),

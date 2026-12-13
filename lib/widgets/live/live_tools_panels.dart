@@ -15,6 +15,7 @@ import '../../data/buecher/buch_katalog.dart';
 import '../../data/lehre/lehre_katalog.dart';
 import '../../services/buecher_service.dart';
 import '../../services/live_tools.dart';
+import 'live_text.dart';
 import '../../services/live_tools_service.dart';
 import '../../services/manipulation_ai_service.dart';
 import '../../services/manipulation_detector.dart';
@@ -22,7 +23,7 @@ import '../../screens/shared/lehre_screens.dart' show ladeVolltext;
 
 const _gold = Color(0xFFEBBE3A);
 
-TextStyle _soft([double size = 14]) => TextStyle(
+TextStyle _soft([double size = kLiveTextSize]) => TextStyle(
       color: Colors.white.withValues(alpha: 0.72),
       fontSize: size,
       height: 1.4,
@@ -30,7 +31,7 @@ TextStyle _soft([double size = 14]) => TextStyle(
 
 const _strong = TextStyle(
   color: Colors.white,
-  fontSize: 15,
+  fontSize: kLiveTextSize,
   fontWeight: FontWeight.w600,
 );
 
@@ -82,7 +83,7 @@ class LivePanelFrame extends StatelessWidget {
                         style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
-                          fontSize: 15,
+                          fontSize: kLiveTextSize,
                         ),
                       ),
                     ),
@@ -268,14 +269,14 @@ class LiveHandStrip extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 14,
+                          fontSize: kLiveTextSize,
                           fontWeight: mine ? FontWeight.w700 : FontWeight.w500,
                         ),
                       ),
                     ),
                     Text(
                       'Reihenfolge',
-                      style: _soft(13).copyWith(color: _gold),
+                      style: _soft().copyWith(color: _gold),
                     ),
                   ],
                 ),
@@ -320,7 +321,7 @@ class LivePeopleList extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
           children: [
-            Text('Handzeichen', style: _soft(13).copyWith(color: _gold)),
+            Text('Handzeichen', style: _soft().copyWith(color: _gold)),
             const SizedBox(height: 6),
             if (hands.isEmpty)
               Text('Gerade hat niemand die Hand gehoben.', style: _soft())
@@ -374,7 +375,7 @@ class LivePeopleList extends StatelessWidget {
               ),
             ],
             const SizedBox(height: 18),
-            Text('Im Live', style: _soft(13).copyWith(color: _gold)),
+            Text('Im Live', style: _soft().copyWith(color: _gold)),
             for (final p in people)
               _PersonRow(
                 person: p,
@@ -390,7 +391,7 @@ class LivePeopleList extends StatelessWidget {
             Text(
               'Geleitet wird das Live von der angemeldeten Person, die am '
               'längsten da ist. Lautstärke gilt nur auf deinem Handy.',
-              style: _soft(13),
+              style: _soft(),
             ),
           ],
         );
@@ -428,7 +429,7 @@ class _HandRow extends StatelessWidget {
               '$place.',
               style: const TextStyle(
                 color: _gold,
-                fontSize: 15,
+                fontSize: kLiveTextSize,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -507,7 +508,7 @@ class _PersonRow extends StatelessWidget {
                       Text(
                         tags.join(' · '),
                         style: _soft(
-                          13,
+                          kLiveMetaSize,
                         ).copyWith(color: isLeader ? _gold : null),
                       ),
                   ],
@@ -571,7 +572,7 @@ class _PersonRow extends StatelessWidget {
                   child: Text(
                     '${(volume * 100).round()} %',
                     textAlign: TextAlign.right,
-                    style: _soft(13),
+                    style: _soft(kLiveMetaSize),
                   ),
                 ),
               ],
@@ -744,7 +745,7 @@ class _LiveBoardPanelState extends State<LiveBoardPanel> {
                   Expanded(
                     child: Text(
                       'Quellen',
-                      style: _soft(13).copyWith(color: _gold),
+                      style: _soft().copyWith(color: _gold),
                     ),
                   ),
                   TextButton.icon(
@@ -781,7 +782,7 @@ class _LiveBoardPanelState extends State<LiveBoardPanel> {
                 Expanded(
                   child: Text(
                     'Abstimmungen',
-                    style: _soft(13).copyWith(color: _gold),
+                    style: _soft().copyWith(color: _gold),
                   ),
                 ),
                 TextButton.icon(
@@ -898,7 +899,7 @@ class _SourceRow extends StatelessWidget {
                     '$host · geteilt von ${source.byName}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: _soft(13),
+                    style: _soft(kLiveMetaSize),
                   ),
                 ],
               ),
@@ -961,7 +962,7 @@ class _PollCard extends StatelessWidget {
           Text(
             '${poll.closed ? 'Beendet' : 'Läuft'} · gefragt von ${poll.byName} · '
             '${total == 1 ? '1 Stimme' : '$total Stimmen'}',
-            style: _soft(13),
+            style: _soft(kLiveMetaSize),
           ),
           const SizedBox(height: 8),
           for (var i = 0; i < poll.options.length; i++)
@@ -988,7 +989,7 @@ class _PollCard extends StatelessWidget {
                             poll.options[i],
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 14,
+                              fontSize: kLiveTextSize,
                             ),
                           ),
                         ),
@@ -996,7 +997,7 @@ class _PollCard extends StatelessWidget {
                           total == 0
                               ? '0 %'
                               : '${(counts[i] * 100 / total).round()} %',
-                          style: _soft(13),
+                          style: _soft(kLiveMetaSize),
                         ),
                       ],
                     ),
@@ -1120,7 +1121,7 @@ class _LiveCheckPanelState extends State<LiveCheckPanel> {
                 ),
               const Divider(color: Colors.white12, height: 24),
             ],
-            Text('Text zum Prüfen', style: _soft(13).copyWith(color: _gold)),
+            Text('Text zum Prüfen', style: _soft().copyWith(color: _gold)),
             const SizedBox(height: 6),
             TextField(
               controller: _text,
@@ -1153,7 +1154,7 @@ class _LiveCheckPanelState extends State<LiveCheckPanel> {
             Text(
               'Jedes Handy prüft den Text selbst. Das Ergebnis ist ein '
               'Hinweis, kein Beweis.',
-              style: _soft(13),
+              style: _soft(),
             ),
           ],
         );
@@ -1178,7 +1179,7 @@ class _CheckResult extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Geteilt von ${check.byName}', style: _soft(13)),
+        Text('Geteilt von ${check.byName}', style: _soft(kLiveMetaSize)),
         const SizedBox(height: 6),
         Container(
           padding: const EdgeInsets.all(10),
@@ -1190,7 +1191,7 @@ class _CheckResult extends StatelessWidget {
             _marked(r),
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.88),
-              fontSize: 14,
+              fontSize: kLiveTextSize,
               height: 1.5,
             ),
           ),
@@ -1208,12 +1209,12 @@ class _CheckResult extends StatelessWidget {
                   ' · ${f.hits.length == 1 ? '1 Stelle' : '${f.hits.length} Stellen'}',
                   style: const TextStyle(
                     color: _gold,
-                    fontSize: 14,
+                    fontSize: kLiveTextSize,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 Text(f.reason ?? f.technique.explain, style: _soft()),
-                Text('Schutz: ${f.technique.protect}', style: _soft(13)),
+                Text('Schutz: ${f.technique.protect}', style: _soft()),
               ],
             ),
           ),
@@ -1382,7 +1383,7 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
               title: Text(l.title, style: _strong),
               subtitle: Text(
                 l.book ? 'Ganzes Buch · ${l.author}' : l.author,
-                style: _soft(14),
+                style: _soft(),
               ),
               trailing: const Icon(
                 Icons.chevron_right_rounded,
@@ -1446,7 +1447,7 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
                         ch[i].$1.isEmpty ? 'Abschnitt ${i + 1}' : ch[i].$1,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 14,
+                          fontSize: kLiveTextSize,
                         ),
                       ),
                       trailing: const Icon(
@@ -1512,7 +1513,7 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
                           '${chapter.$1.isEmpty ? 'Abschnitt ${r.chapter + 1}' : chapter.$1}'
                           ' · Stelle ${p + 1} von ${passages.length}'
                           ' · ${reader ? 'du liest vor' : 'liest: ${r.byName}'}',
-                          style: _soft(13),
+                          style: _soft(kLiveMetaSize),
                         ),
                       ],
                     ),
@@ -1535,7 +1536,7 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
                   passages.isEmpty ? '' : passages[p],
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.92),
-                    fontSize: 18,
+                    fontSize: kLiveTitleSize,
                     height: 1.6,
                   ),
                 ),
@@ -1548,7 +1549,7 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
                   'Quelle: ${work.source}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: _soft(12),
+                  style: _soft(kLiveMetaSize),
                 ),
               ),
             if (canMove)
@@ -1598,7 +1599,7 @@ class _LiveReadingPanelState extends State<LiveReadingPanel> {
                 padding: const EdgeInsets.fromLTRB(16, 6, 16, 12),
                 child: Text(
                   'Du folgst automatisch, wenn weitergelesen wird.',
-                  style: _soft(13),
+                  style: _soft(),
                 ),
               ),
           ],

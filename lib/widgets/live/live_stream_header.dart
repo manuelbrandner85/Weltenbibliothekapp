@@ -10,6 +10,7 @@ import '../../services/live_schedule_service.dart';
 import '../../services/world_today.dart' show dayAndTime;
 import 'compact_icon_button.dart';
 import 'live_picture.dart';
+import 'live_text.dart';
 
 /// Sign of a world, the same in the live head and in the live room.
 IconData liveWorldIcon(String world) => switch (world) {
@@ -57,9 +58,13 @@ class LiveStreamHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const small = TextStyle(color: Colors.white, fontSize: 14);
+    const small = TextStyle(color: Colors.white, fontSize: kLiveTextSize);
     final link = TextButton.styleFrom(
       foregroundColor: Colors.white,
+      textStyle: Theme.of(context)
+          .textTheme
+          .labelLarge
+          ?.copyWith(fontSize: kLiveTextSize),
       padding: const EdgeInsets.symmetric(horizontal: 4),
       // 36 px visible, padded to a 48 px touch target.
       minimumSize: const Size(44, LiveControlSizes.visual),
@@ -114,7 +119,7 @@ class LiveStreamHeader extends StatelessWidget {
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 18,
+                                    fontSize: kLiveTitleSize,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
@@ -149,7 +154,7 @@ class LiveStreamHeader extends StatelessWidget {
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         color: accent,
-                                        fontSize: 14,
+                                        fontSize: kLiveTextSize,
                                         fontWeight: FontWeight.w600,
                                       ),
                                     ),

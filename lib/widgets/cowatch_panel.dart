@@ -23,6 +23,7 @@ import 'youtube_embed_origin.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../utils/wb_network_image.dart';
+import 'live/live_text.dart';
 import 'wb_empty_text.dart';
 
 class CoWatchPanel extends StatefulWidget {
@@ -190,7 +191,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
                       'Zusammen schauen',
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 14,
+                        fontSize: kLiveTextSize,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -207,7 +208,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
                           'Du steuerst',
                           style: TextStyle(
                             color: accent,
-                            fontSize: 12,
+                            fontSize: kLiveMetaSize,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -252,7 +253,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     color: Colors.white,
-                                    fontSize: 14,
+                                    fontSize: kLiveTextSize,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
@@ -262,7 +263,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     color: Colors.white.withValues(alpha: 0.6),
-                                    fontSize: 14,
+                                    fontSize: kLiveTextSize,
                                   ),
                                 ),
                                 const SizedBox(height: 16),
@@ -299,7 +300,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
                               'Wer das Video gestartet hat, steuert es.',
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.7),
-                                fontSize: 14,
+                                fontSize: kLiveTextSize,
                               ),
                             ),
                           ),
@@ -495,21 +496,23 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
           const Text('Dokus direkt von den Sendern',
               style: TextStyle(
                   color: Colors.white,
-                  fontSize: 15,
+                  fontSize: kLiveTextSize,
                   fontWeight: FontWeight.w600)),
           for (final (i, d) in freieDokus.indexed) ...[
             if (i == 0 || freieDokus[i - 1].thema != d.thema)
               Padding(
                 padding: const EdgeInsets.only(top: 12),
                 child: Text(d.thema,
-                    style: TextStyle(color: _accent, fontSize: 14)),
+                    style: TextStyle(color: _accent, fontSize: kLiveTextSize)),
               ),
             ListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(d.titel,
-                  style: const TextStyle(color: Colors.white, fontSize: 15)),
+                  style: const TextStyle(
+                      color: Colors.white, fontSize: kLiveTextSize)),
               subtitle: Text(d.sender,
-                  style: const TextStyle(color: Colors.white70, fontSize: 14)),
+                  style: const TextStyle(
+                      color: Colors.white70, fontSize: kLiveMetaSize)),
               trailing: Icon(Icons.play_arrow_rounded, color: _accent),
               onTap: () => Navigator.pop(context, d.videoId),
             ),
@@ -546,7 +549,7 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                         'Zusammen schauen',
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 16,
+                          fontSize: kLiveTitleSize,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -566,7 +569,7 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                   'Gib ein Thema ein oder füg einen YouTube-Link ein. Alle sehen dasselbe Video, das Gespräch läuft weiter.',
                   style: TextStyle(
                     color: WbDesign.textSecondary,
-                    fontSize: 14,
+                    fontSize: kLiveTextSize,
                     height: 1.4,
                   ),
                 ),
@@ -668,7 +671,8 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                           Text(
                             'Ich suche auf YouTube …',
                             style: TextStyle(
-                                color: WbDesign.textTertiary, fontSize: 14),
+                                color: WbDesign.textTertiary,
+                                fontSize: kLiveTextSize),
                           ),
                         ],
                       ),
@@ -679,8 +683,9 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     child: WBEmptyText(
                       'Dazu kam nichts zurück. Versuch ein anderes Wort oder füg einen Link ein.',
-                      style:
-                          TextStyle(color: WbDesign.textTertiary, fontSize: 14),
+                      style: TextStyle(
+                          color: WbDesign.textTertiary,
+                          fontSize: kLiveTextSize),
                     ),
                   )
                 else if (_results != null && _results!.isNotEmpty)
@@ -770,7 +775,7 @@ class _SearchResultTile extends StatelessWidget {
                     video.title,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 14,
+                      fontSize: kLiveTextSize,
                       fontWeight: FontWeight.w600,
                     ),
                     maxLines: 2,
@@ -779,7 +784,8 @@ class _SearchResultTile extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     video.channel,
-                    style: const TextStyle(color: Colors.white54, fontSize: 12),
+                    style: const TextStyle(
+                        color: Colors.white54, fontSize: kLiveMetaSize),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
