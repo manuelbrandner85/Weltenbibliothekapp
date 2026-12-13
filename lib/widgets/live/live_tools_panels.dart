@@ -184,7 +184,8 @@ class LiveNetNotice extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                style: const TextStyle(color: Colors.white, fontSize: 14),
+                style: const TextStyle(
+                    color: Colors.white, fontSize: kLiveTextSize),
               ),
             ),
             if (autoAudioOnly) ...[

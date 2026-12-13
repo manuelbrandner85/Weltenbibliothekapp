@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:weltenbibliothek/config/wb_design.dart';
 import 'package:weltenbibliothek/services/incall_chat_service.dart';
 import 'package:weltenbibliothek/services/live_schedule_service.dart';
+import 'package:weltenbibliothek/services/live_tools.dart' show LivePerson;
 import 'package:weltenbibliothek/services/live_tools_service.dart';
 import 'package:weltenbibliothek/services/live_transcript.dart';
 import 'package:weltenbibliothek/widgets/incall_chat_panel.dart';
@@ -94,7 +95,27 @@ void main() {
   });
 
   testWidgets('votes in every world', (tester) async {
-    final tools = LiveToolsService.detached();
+    final tools = LiveToolsService.detached()
+      ..preview(
+        me: 'u1',
+        people: const [
+          LivePerson(identity: 'u1', name: 'Mira', joinedAtMs: 0),
+          LivePerson(identity: 'u2', name: 'Jonas', joinedAtMs: 1000),
+          LivePerson(identity: 'u3', name: 'Selin', joinedAtMs: 2000),
+        ],
+        packets: const [
+          {
+            '_from': 'u2',
+            'kind': 'poll',
+            'id': 'p1',
+            'q': 'Sollen wir das Thema nächste Woche vertiefen?',
+            'options': ['Ja, gern', 'Lieber etwas Neues', 'Egal'],
+            'closed': false,
+          },
+        ],
+      )
+      ..previewVote('u1', 'u2', 'p1', 0)
+      ..previewVote('u3', 'u2', 'p1', 1);
     await werkstattShot(
       tester,
       'auftrag_479_umfrage',
