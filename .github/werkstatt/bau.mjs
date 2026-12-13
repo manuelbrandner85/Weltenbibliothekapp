@@ -10,8 +10,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { Sitzung } from './claude.mjs';
+import { Sitzung, umgebung } from './claude.mjs';
 import { starteErsatz } from './ersatz.mjs';
+import { baueHuelle } from './huelle.mjs';
 import * as k from './klartext.mjs';
 import * as db from './lib.mjs';
 import * as p from './prompts.mjs';
@@ -26,6 +27,7 @@ const START = Date.now();
 const FRIST = START + Number(process.env.FRIST_MIN || 200) * 60_000;
 const WARTEN_MS = Number(process.env.WARTEN_MS || 15 * 60_000);
 const TAKT = Number(process.env.TAKT_MS || 3000);
+const HUELLE = baueHuelle(CWD, HIER);
 const exec = promisify(execFile);
 const schlaf = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -43,6 +45,13 @@ async function git(...args) {
   return stdout.trim();
 }
 const gitOk = (...args) => git(...args).then(() => true, () => false);
+
+/** Runs code of the order: in the closed room and without any key. */
+function fremd(befehl, args, o = {}) {
+  const { CLAUDE_CODE_OAUTH_TOKEN: _abo, ...env } = umgebung(process.env);
+  const [prog, ...vorn] = [...(HUELLE || []), befehl];
+  return exec(prog, [...vorn, ...args], { cwd: CWD, maxBuffer: 64 * 1024 * 1024, env, ...o });
+}
 
 // ── Live: diary, steps, pictures, messages ──────────────────────────────
 
@@ -157,13 +166,15 @@ let claudeAb = 0; // until then Claude is known to be away
 
 function sitzung(art, still = false) {
   return new Sitzung({
-    art, cwd: CWD, befehl: BEFEHL, ruhe: process.env.RUHE_MS ? Number(process.env.RUHE_MS) : undefined,
+    art, cwd: CWD, befehl: BEFEHL, huelle: HUELLE || [], ruhe: process.env.RUHE_MS ? Number(process.env.RUHE_MS) : undefined,
     ...(!still && { beiText: text, beiWerkzeug: tat }),
   }, ersatz && Date.now() < claudeAb ? ersatz.env : null);
 }
 
 async function holeErsatz() {
   if (ersatz) return true;
+  // Free models are strangers: they only work inside the closed room.
+  if (!HUELLE) { console.log('Ersatz: keine Huelle'); return false; }
   try {
     ersatz = await starteErsatz({
       modelle: process.env.WERKSTATT_ERSATZ ? JSON.parse(process.env.WERKSTATT_ERSATZ) : undefined,
@@ -226,14 +237,14 @@ async function vorschauBilder() {
   const tests = fs.existsSync('test_shots/werkstatt') &&
     fs.readdirSync('test_shots/werkstatt').some((f) => f.startsWith(`auftrag_${ISSUE}`) && f.endsWith('_test.dart'));
   if (!tests) return;
-  await exec('flutter', ['test', `test_shots/werkstatt/auftrag_${ISSUE}_test.dart`], { cwd: CWD, maxBuffer: 64 * 1024 * 1024, timeout: 10 * 60_000 }).catch(() => {});
+  await fremd('flutter', ['test', `test_shots/werkstatt/auftrag_${ISSUE}_test.dart`], { timeout: 10 * 60_000 }).catch(() => {});
 }
 
 /** Runs all checks. Returns {gruen, checks}. */
 async function pruefung() {
   fs.rmSync('build/shots/werkstatt', { recursive: true, force: true });
   weg('fehler.log');
-  await exec('bash', [path.join(HIER, 'gate.sh')], { cwd: CWD, maxBuffer: 64 * 1024 * 1024, env: { ...process.env, GIT_TOKEN: '', GH_PAT: '', SUPABASE_SERVICE_ROLE_KEY: '' } }).catch(() => {});
+  await fremd('bash', [path.join(HIER, 'gate.sh')]).catch(() => {});
   const checks = json('checks.json') || {};
   const werte = Object.values(checks);
   return { checks, gruen: werte.length > 0 && werte.every((v) => v === 'ok' || v === 'übersprungen') };

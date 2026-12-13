@@ -281,7 +281,7 @@ Antworte in exakt diesem JSON-Format:
   "sources": [{"claim": "...", "source": "...", "rating": "...", "url": ""}]
 }`;
 
-          const aiReply = (await frageKis(env, [{ role: 'user', content: fcPrompt }], { maxTokens: 800, temperature: 0.3 })).wert || '';
+          const aiReply = (await frageKis(env, [{ role: 'user', content: fcPrompt }], { maxTokens: 800, temperature: 0.3, privat: true })).wert || '';
 
           // JSON aus der KI-Antwort parsen
           if (aiReply) {
@@ -401,7 +401,7 @@ Antworte in exakt diesem JSON-Format:
   "relatedTopics": ["Thema 1", "Thema 2", ...]
 }`;
 
-        const ki = await frageKis(env, [{ role: 'user', content: investigatePrompt }], { maxTokens: 2048, temperature: 0.5 });
+        const ki = await frageKis(env, [{ role: 'user', content: investigatePrompt }], { maxTokens: 2048, temperature: 0.5, privat: true });
         const aiReply = ki.wert || '';
         const modelUsed = ki.modell || '';
 

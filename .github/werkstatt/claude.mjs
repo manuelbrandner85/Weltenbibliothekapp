@@ -25,7 +25,7 @@ export function umgebung(env) {
 
 export class Sitzung {
   /**
-   * @param {{art: 'lesen'|'planen'|'bauen', cwd?: string, befehl?: string[],
+   * @param {{art: 'lesen'|'planen'|'bauen', cwd?: string, befehl?: string[], huelle?: string[],
    *   ruhe?: number, beiText?: Function, beiWerkzeug?: Function}} o
    * @param {Object<string, string>=} ersatz environment of the stand-in, see ersatz.mjs
    */
@@ -49,7 +49,8 @@ export class Sitzung {
       delete env.CLAUDE_CODE_OAUTH_TOKEN;
       Object.assign(env, ersatz);
     }
-    const p = spawn(befehl[0], [...befehl.slice(1),
+    const [prog, ...vorn] = [...(o.huelle || []), ...befehl];
+    const p = spawn(prog, [...vorn,
       '-p', '--model', 'claude-opus-5-5',
       '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose',
       '--setting-sources', 'project', '--strict-mcp-config',

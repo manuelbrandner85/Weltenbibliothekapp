@@ -58,6 +58,12 @@ jobs:
           mkdir -p .werkstatt && cp .github/werkstatt/regeln.md .werkstatt/regeln.md
           npm install -g --silent @anthropic-ai/claude-code@2
 
+      # What an order runs stays in a closed room (.github/werkstatt/huelle.mjs).
+      - name: "Abgeschotteter Raum"
+        run: |
+          sudo apt-get install -y -q bubblewrap > /dev/null || { sudo apt-get update -q > /dev/null; sudo apt-get install -y -q bubblewrap > /dev/null; } || true
+          sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+
       - name: "Auftrag sammeln"
         if: env.MODE != 'ideen'
         env:

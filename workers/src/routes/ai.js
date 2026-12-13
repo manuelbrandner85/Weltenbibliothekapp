@@ -41,7 +41,7 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
         const ki = await frageKis(env, [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userMsg },
-        ], { maxTokens: 900, temperature: 0.3, pruefe: extractJson });
+        ], { maxTokens: 900, temperature: 0.3, privat: true, pruefe: extractJson });
         if (!ki.wert) return errorResponse(AI_BUSY_MSG, 503);
         // Only connections between nodes that exist, each one once.
         const ids = new Set(nodes.map((n) => String(n.id)));
