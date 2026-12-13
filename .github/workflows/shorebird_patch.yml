@@ -35,13 +35,14 @@ on:
 permissions:
   contents: read
 
-# Patches dürfen NICHT parallel laufen — Shorebird nimmt den zuletzt
-# hochgeladenen Patch als aktiv, d.h. wenn ein älterer Lauf später fertig wird
-# überschreibt er den neueren Stand. Daher: pro Branch nur ein Patch gleichzeitig,
-# ältere laufende Jobs werden beim neuen Push gecancelt.
+# Patches dürfen NICHT parallel laufen: Shorebird nimmt den zuletzt
+# hochgeladenen Patch als aktiv. Sie laufen darum nacheinander. Ein laufender
+# Patch wird NICHT abgebrochen: er braucht rund 17 Minuten, und wer in dieser
+# Zeit wieder etwas live bringt, hielte das Update sonst immer weiter auf.
+# Wartet schon ein Lauf, ersetzt ihn der neueste; der enthält alles davor.
 concurrency:
   group: shorebird-patch-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   # Guard-Job: Version-Bumps in pubspec.yaml signalisieren native Aenderungen --
