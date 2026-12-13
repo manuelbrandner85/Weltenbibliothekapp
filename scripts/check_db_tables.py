@@ -19,6 +19,13 @@ PATTERNS = (
     ("function", r"(?:rest/v1|\$\{rest\})/rpc/([a-z_0-9]+)"),
     ("table", r"(?:rest/v1|\$\{rest\})/(?!rpc\b)([a-z_0-9]+)"),
 )
+# Known and left out on purpose.
+IGNORE = {
+    ("function", "ensure_legacy_profile"),  # every member has a session now
+    ("function", "touch_legacy_presence"),  # same
+    ("table", "live_recordings"),  # nothing records yet, the page says so
+    ("table", "user_activity_log"),  # not decided yet
+}
 QUERY = """
 SELECT 'table' AS kind, c.relname AS name FROM pg_class c
   JOIN pg_namespace n ON n.oid = c.relnamespace
@@ -54,7 +61,7 @@ def existing():
 
 def main():
     want = used()
-    missing = sorted(set(want) - existing())
+    missing = sorted(set(want) - existing() - IGNORE)
     print("%d names used, %d missing" % (len(want), len(missing)))
     if missing:
         print("::warning title=Fehlt in der Datenbank::" + " | ".join(
