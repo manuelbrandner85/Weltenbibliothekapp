@@ -89,6 +89,27 @@ class WBGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
     // im Light-Mode dunkel (sonst unsichtbar auf weiss-frosted Glas).
     final isLight = Theme.of(context).brightness == Brightness.light;
     final onGlassColor = isLight ? const Color(0xFF1A1A2E) : Colors.white;
+    final titleArea = Align(
+      alignment: centerTitle ? Alignment.center : Alignment.centerLeft,
+      child: _oneLine(titleWidget) ??
+          (title == null
+              ? const SizedBox.shrink()
+              : Text(
+                  title!,
+                  style: GoogleFonts.inter(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 20,
+                    color: onGlassColor,
+                  ),
+                )),
+    );
+    final trailing = <Widget>[
+      ...actions,
+      if (showMentor && _worldKey != null) MentorKnopf(world: world),
+      if (showWorldSwitcher && _worldKey != null)
+        WorldSwitcherPill(currentWorld: _worldKey!),
+      const SizedBox(width: WBSpace.sm),
+    ];
 
     return ClipRect(
       child: BackdropFilter(
@@ -123,31 +144,18 @@ class WBGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
                           else
                             const SizedBox(width: WBSpace.lg),
                           Expanded(
-                            child: Align(
-                              alignment: centerTitle
-                                  ? Alignment.center
-                                  : Alignment.centerLeft,
-                              child: _oneLine(titleWidget) ??
-                                  (title == null
-                                      ? const SizedBox.shrink()
-                                      : Text(
-                                          title!,
-                                          style: GoogleFonts.inter(
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 20,
-                                            color: onGlassColor,
-                                          ),
-                                        )),
-                            ),
+                            child: showWorldSwitcher && _worldKey != null
+                                ? _TitleAndTrailing(
+                                    title: titleArea,
+                                    trailing: trailing,
+                                  )
+                                : Row(
+                                    children: [
+                                      Expanded(child: titleArea),
+                                      ...trailing,
+                                    ],
+                                  ),
                           ),
-                          ...actions,
-                          if (showMentor && _worldKey != null)
-                            MentorKnopf(world: world),
-                          if (showWorldSwitcher && _worldKey != null) ...[
-                            const SizedBox(width: WBSpace.sm),
-                            WorldSwitcherPill(currentWorld: _worldKey!),
-                          ],
-                          const SizedBox(width: WBSpace.sm),
                         ],
                       ),
                     ),
@@ -174,6 +182,36 @@ class WBGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Title on the left, actions + mentor + world switcher on the right. The
+/// right group keeps its natural size and is only scaled down as a whole on
+/// phones too narrow for it, so the head bar never overflows; the title
+/// takes what is left (and is hidden by [WBGlassAppBar._oneLine] when tiny).
+class _TitleAndTrailing extends StatelessWidget {
+  final Widget title;
+  final List<Widget> trailing;
+
+  const _TitleAndTrailing({required this.title, required this.trailing});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, box) => Row(
+        children: [
+          Expanded(child: title),
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: box.maxWidth),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerRight,
+              child: Row(mainAxisSize: MainAxisSize.min, children: trailing),
+            ),
+          ),
+        ],
       ),
     );
   }
