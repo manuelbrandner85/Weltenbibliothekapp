@@ -49,6 +49,26 @@ class AdminApiException implements Exception {
   String toString() =>
       'AdminApiException($method $path -> $statusCode: $bodySnippet)';
 
+  /// Der Grund in einem Satz: was der Server sagt, sonst eine klare Erklaerung.
+  /// Nie eine nackte Nummer.
+  String get grund {
+    final m = RegExp(r'"error"\s*:\s*"((?:[^"\\]|\\.)*)').firstMatch(bodySnippet);
+    final text = m?.group(1)?.replaceAll(r'\"', '"').replaceAll(r'\n', ' ').trim();
+    if (text != null && text.length > 3) return text;
+    if (statusCode == 0) {
+      return bodySnippet.startsWith('Timeout')
+          ? 'Das hat zu lange gedauert. Sieh gleich nach, ob es trotzdem geklappt hat.'
+          : 'Keine Verbindung. Bitte nochmal versuchen.';
+    }
+    if (statusCode >= 200 && statusCode < 300) {
+      return 'Die Antwort kam nicht vollständig an. Sieh nach, ob es trotzdem geklappt hat.';
+    }
+    if (statusCode == 401 || statusCode == 403) {
+      return 'Dafür fehlt dir die Berechtigung. Melde dich neu als Admin an.';
+    }
+    return 'Der Server hat gerade ein Problem. Bitte gleich nochmal versuchen.';
+  }
+
   /// User-freundliche Meldung in Deutsch.
   String get userMessage {
     switch (statusCode) {
@@ -104,7 +124,7 @@ class AdminApiClient {
   // 20s statt 12s: KI-Endpunkte (Themen-Vorschlaege, Triage, Tool-Idee, Scan)
   // brauchen laenger; einzelne sehr schwere Generatoren setzen explizit mehr.
   static const Duration _defaultTimeout = Duration(seconds: 20);
-  static const int _bodySnippetMax = 240;
+  static const int _bodySnippetMax = 900;
 
   /// Ring-Buffer der letzten 10 Calls (success + failed). Wird vom
   /// Diagnose-Button im Dashboard angezeigt.

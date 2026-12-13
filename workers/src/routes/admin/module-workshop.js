@@ -3,7 +3,7 @@ import { logAudit } from '../../lib/admin-helpers.js';
 import { aiJson } from '../../lib/ai.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
-import { MIN_LENGTH, WORKSHOP_BRANCHES, WORKSHOP_WORLDS, WORLD_CODE_PREFIX, contentErrors, ensureTestQuestions, fetchExistingBranches, matchExistingBranch, normSources, normTestQuestions, releaseErrors, normWorld, snapshotModule, tableForWorld } from '../../lib/workshop.js';
+import { MIN_LENGTH, WORKSHOP_BRANCHES, WORKSHOP_WORLDS, WORLD_CODE_PREFIX, contentErrors, ensureTestQuestions, ergaenzeModul, fetchExistingBranches, matchExistingBranch, normSources, normTestQuestions, releaseErrors, normWorld, snapshotModule, tableForWorld } from '../../lib/workshop.js';
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -816,27 +816,34 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
             { headers: svcHeaders },
           );
           const arr = sr.ok ? await sr.json().catch(() => []) : [];
-          const sug = Array.isArray(arr) && arr[0];
-          if (!sug) return errorResponse('Vorschlag nicht gefunden', 404);
-          if (sug.status !== 'pending') return errorResponse('Vorschlag bereits bearbeitet', 409);
+          let sug = Array.isArray(arr) && arr[0];
+          if (!sug) return errorResponse('Den Vorschlag gibt es nicht mehr. Die Liste wird neu geladen.', 404);
+          if (sug.status !== 'pending') return errorResponse('Dieser Vorschlag ist schon bearbeitet.', 409);
 
           const world = sug.world;
           const tbl = tableForWorld(world);
 
-          // Quality-Findings haben keinen Inhalt -> nur als erledigt markieren.
+          // A quality finding carries no text of its own: the lesson itself is
+          // what gets completed.
           if (sug.kind === 'quality') {
-            await fetch(`${SUPABASE_URL}/rest/v1/module_suggestions?id=eq.${encodeURIComponent(id)}`, {
-              method: 'PATCH',
-              headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
-              body: JSON.stringify({ status: 'accepted', reviewed_at: new Date().toISOString(), reviewed_by: caller.username }),
-            });
-            return jsonResponse({ success: true, action: 'quality_acknowledged' });
+            const mr = await fetch(
+              `${SUPABASE_URL}/rest/v1/${tbl}?module_code=eq.${encodeURIComponent(sug.target_module_code || '')}&limit=1`,
+              { headers: svcHeaders },
+            );
+            const cur = mr.ok ? (await mr.json().catch(() => []))[0] : null;
+            if (!cur) return errorResponse('Die Lektion zu diesem Hinweis gibt es nicht mehr. Tippe auf „Ablehnen“, dann ist er weg.', 404);
+            sug = { ...cur, id: sug.id, world, kind: 'quality', target_module_code: cur.module_code };
           }
 
-          // new/improve: in die Modul-Tabelle schreiben.
-          const branches = WORKSHOP_BRANCHES[world];
-          // Branch darf bestehend ODER neues Thema (Freitext aus dem Vorschlag) sein.
-          const accBranch = String(sug.branch || '').trim() || branches[0];
+          const fertig = await ergaenzeModul(env, world, sug);
+          if (fertig.errors.length > 0) {
+            return jsonResponse({
+              success: false, errors: fertig.errors,
+              error: `Noch nicht übernommen. Das konnte ich nicht selbst ergänzen: ${fertig.errors.join(' ')} Versuche es gleich noch einmal.`,
+            }, 422);
+          }
+          sug = { ...sug, ...fertig.mod };
+          const accBranch = sug.branch;
           const prefix = WORLD_CODE_PREFIX[world] || 'V-';
           const exR = await fetch(
             `${SUPABASE_URL}/rest/v1/${tbl}?select=module_code,branch,branch_order`,
@@ -860,17 +867,6 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
               .map(e => Number(e.branch_order)).filter(n => Number.isFinite(n));
             accBranchOrder = inBranch.length > 0 ? Math.max(...inBranch) + 1 : 1;
           }
-          // Tests fuer Vorhang/Ursprung garantieren (Pflicht).
-          let accTests = normTestQuestions(sug.test_questions);
-          if (accTests.length < 3) {
-            accTests = await ensureTestQuestions(env, accTests, {
-              title: sug.title || moduleCode, theory_content: sug.theory_content || '',
-            });
-          }
-          const errors = await releaseErrors(world, { ...sug, branch: accBranch, test_questions: accTests });
-          if (errors.length > 0) {
-            return jsonResponse({ success: false, error: errors.join(' '), errors }, 400);
-          }
           const row = {
             module_code: moduleCode,
             branch: accBranch,
@@ -884,8 +880,8 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
             case_study: sug.case_study || '',
             exercise_description: sug.exercise_description || '',
             // test_questions ist NOT NULL -> immer ein Array mitschicken.
-            test_questions: accTests,
-            sources: normSources(sug.sources),
+            test_questions: sug.test_questions,
+            sources: sug.sources,
           };
           // W5: Bei 'improve' (Ueberschreiben) vorher Snapshot sichern.
           if (sug.target_module_code) {
@@ -893,12 +889,17 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
           }
           const saveR = await fetch(`${SUPABASE_URL}/rest/v1/${tbl}?on_conflict=module_code`, {
             method: 'POST',
-            headers: { ...svcHeaders, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+            headers: { ...svcHeaders, 'Prefer': 'resolution=merge-duplicates,return=representation' },
             body: JSON.stringify(row),
           });
           if (!saveR.ok) {
             const t = await saveR.text().catch(() => '');
-            return errorResponse(`Modul speichern fehlgeschlagen: ${saveR.status} ${t.slice(0, 200)}`);
+            console.warn(`[accept] ${saveR.status} ${t.slice(0, 200)}`);
+            return errorResponse('Die Lektion konnte nicht gespeichert werden. Bitte gleich noch einmal versuchen.', 502, 'save_failed');
+          }
+          const gespeichert = await saveR.json().catch(() => []);
+          if (!Array.isArray(gespeichert) || !gespeichert.length) {
+            return errorResponse('Die Datenbank hat die Lektion nicht übernommen. Bitte gleich noch einmal versuchen.', 502, 'save_failed');
           }
           await fetch(`${SUPABASE_URL}/rest/v1/module_suggestions?id=eq.${encodeURIComponent(id)}`, {
             method: 'PATCH',
@@ -907,11 +908,16 @@ export async function handleAdminModuleWorkshop(request, env, ctx, url, path, me
           });
           logAudit(svcHeaders, {
             admin_username: caller.username,
-            action: sug.kind === 'new' ? 'suggestion_accept_new' : 'suggestion_accept_improve',
+            action: `suggestion_accept_${sug.kind}`,
             target_id: moduleCode,
             details: { world, suggestion_id: id },
           });
-          return jsonResponse({ success: true, action: sug.target_module_code ? 'updated' : 'created', module_code: moduleCode });
+          return jsonResponse({
+            success: true, action: sug.target_module_code ? 'updated' : 'created', module_code: moduleCode,
+            message: sug.target_module_code
+              ? `„${row.title}“ ist verbessert und in der App.`
+              : `„${row.title}“ ist jetzt als neue Lektion in der App.`,
+          });
         } catch (e) {
           return errorResponse(`suggestion accept Fehler: ${e.message}`);
         }

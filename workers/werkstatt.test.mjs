@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cleanAnswers, cleanImagePaths, handleWerkstatt, isSafeStoragePath } from './src/routes/admin/werkstatt.js';
+import { handleAdminTools } from './src/routes/admin/tools.js';
 import { entscheide, liveUrteil } from './src/cron/werkstatt-wache.js';
 
 test('only Werkstatt storage paths are served', () => {
@@ -44,7 +45,9 @@ test('watch restarts stuck orders, leaves living ones alone', () => {
   assert.equal(entscheide(bau, { status: 'in_progress' }, now), null);
   assert.equal(entscheide(bau, { status: 'completed' }, now), 'neu');
   assert.equal(entscheide({ ...bau, attempts: 2 }, null, now), 'fehler');
-  assert.equal(entscheide({ status: 'planning', created_at: vor(900) }, null, now), 'fehler');
+  // Never started: last days' orders start by themselves, old ones do not.
+  assert.equal(entscheide({ status: 'planning', created_at: vor(900) }, null, now), 'neu');
+  assert.equal(entscheide({ status: 'planning', created_at: vor(60 * 24 * 9) }, null, now), 'fehler');
   assert.equal(entscheide({ status: 'paused', resume_at: vor(1) }, null, now), 'weiter');
   assert.equal(entscheide({ status: 'paused', resume_at: vor(-60) }, null, now), null);
   assert.equal(entscheide({ status: 'paused', resume_at: null }, null, now), null);
@@ -163,4 +166,40 @@ test('going live starts the next part, a conflict goes back to Claude', async ()
   const streit = await befehl('live', { row, merge: 409 });
   assert.equal(streit.patches[0].status, 'building');
   assert.deepEqual(streit.labels, ['7:werkstatt-build']);
+});
+
+test('an accepted tool becomes a real order, or stays open with a reason', async () => {
+  const annehmen = async (ghStatus, status = 'pending') => {
+    const alt = globalThis.fetch;
+    const z = { patches: [], orders: [], labels: [] };
+    const gib = (o, s = 200) => new Response(JSON.stringify(o), { status: s });
+    globalThis.fetch = async (u, o = {}) => {
+      const url = String(u);
+      const m = o.method || 'GET';
+      if (url.endsWith('/issues') && m === 'POST') return gib({ number: 5, html_url: 'https://x/5' }, ghStatus);
+      if (/\/labels$/.test(url) && m === 'POST') { z.labels.push(JSON.parse(o.body).labels[0]); return gib([]); }
+      if (url.includes('/tool_suggestions')) {
+        if (m === 'PATCH') { z.patches.push(JSON.parse(o.body)); return gib([]); }
+        return gib([{ id: 's', status, name: 'Mondrechner', world: 'energie', description: 'Rechnet.' }]);
+      }
+      if (url.includes('/godmode_requests') && m === 'POST') { z.orders.push(JSON.parse(o.body)); return gib([{ id: 'o', ...JSON.parse(o.body) }]); }
+      return gib([]);
+    };
+    try {
+      const url = new URL('https://w/api/admin/tools/suggestions/s/accept');
+      const r = await handleAdminTools(new Request(url, { method: 'POST', body: '{}' }), { GITHUB_TOKEN: 'x' }, {}, url,
+        url.pathname, 'POST', { isRootAdmin: true, role: 'root_admin', username: 'root' }, 'k', {}, () => {});
+      return { ...z, status: r.status, json: await r.json() };
+    } finally { globalThis.fetch = alt; }
+  };
+  const gut = await annehmen(201);
+  assert.equal(gut.status, 200, JSON.stringify(gut.json));
+  assert.equal(gut.orders[0].title, 'Neues Tool: Mondrechner');
+  assert.deepEqual(gut.labels, ['werkstatt-plan']);
+  assert.equal(gut.patches[0].status, 'accepted');
+  const schlecht = await annehmen(500);
+  assert.equal(schlecht.status, 502);
+  assert.match(schlecht.json.error, /GitHub/);
+  assert.deepEqual(schlecht.patches, []);
+  assert.equal((await annehmen(201, 'accepted')).status, 409);
 });

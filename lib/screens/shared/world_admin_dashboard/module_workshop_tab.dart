@@ -176,13 +176,13 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     if (!mounted) return;
     setState(() => _suggestionBusy.remove(id));
     if (res['success'] == true) {
-      _snack(
-          'Übernommen: ${res['module_code'] ?? res['action'] ?? 'erledigt'}');
-      await _loadSuggestions();
-      await _loadExisting();
+      _snack('${res['message'] ?? 'Übernommen und in der App.'}');
     } else {
-      _snack('Annehmen fehlgeschlagen: ${res['error'] ?? ''}');
+      _snack('${res['error'] ?? 'Hat nicht geklappt. Bitte nochmal tippen.'}');
     }
+    // Auch nach einem Fehler: die Liste zeigt immer den echten Stand.
+    await _loadSuggestions();
+    await _loadExisting();
   }
 
   Future<void> _rejectSuggestion(String id) async {
@@ -1667,7 +1667,11 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                         child: CircularProgressIndicator(
                             strokeWidth: 2, color: Colors.white))
                     : const Icon(Icons.check, size: 15),
-                label: Text(kind == 'quality' ? 'Erledigt' : 'Übernehmen'),
+                label: Text(busy
+                    ? 'Wird ergänzt und geprüft …'
+                    : kind == 'quality'
+                        ? 'Jetzt verbessern'
+                        : 'Übernehmen'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.green.shade700,
                   foregroundColor: Colors.white,
@@ -2149,15 +2153,15 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
     if (!mounted) return;
     setState(() => _toolSugBusy.remove(id));
     if (res['success'] == true) {
-      _snack(res['auto_created'] == true
-          ? 'Angenommen — Claude baut "${s['name']}".'
-          : 'Angenommen (Issue manuell erstellen).');
-      await _loadToolSuggestions();
-      await _loadToolRequests();
-      await _loadTools();
+      _snack('Claude plant jetzt „${s['name']}“. Du findest es bei den '
+          'Aufträgen im God Mode.');
     } else {
-      _snack('Annehmen fehlgeschlagen', c: Colors.redAccent);
+      _snack('${res['error'] ?? 'Hat nicht geklappt. Bitte nochmal tippen.'}',
+          c: Colors.redAccent);
     }
+    await _loadToolSuggestions();
+    await _loadToolRequests();
+    await _loadTools();
   }
 
   Future<void> _rejectToolSuggestion(Map<String, dynamic> s) async {

@@ -896,10 +896,7 @@ class GodModeService {
       if (kDebugMode) {
         debugPrint('godmode.submit: ${e.statusCode} ${e.bodySnippet}');
       }
-      final msg = e.bodySnippet.contains('godmode_pat_missing')
-          ? 'GitHub-PAT fehlt im Worker -- bitte GH_PAT setzen + Worker deployen.'
-          : 'Auftrag fehlgeschlagen (${e.statusCode}).';
-      return GodModeSubmitResult(success: false, message: msg);
+      return GodModeSubmitResult(success: false, message: e.grund);
     } catch (e) {
       if (kDebugMode) debugPrint('godmode.submit: $e');
       return const GodModeSubmitResult(
@@ -1144,8 +1141,7 @@ class GodModeService {
       if (kDebugMode) {
         debugPrint('godmode.retryRequest: ${e.statusCode} ${e.bodySnippet}');
       }
-      return GodModeSubmitResult(
-          success: false, message: 'Fehler (${e.statusCode}).');
+      return GodModeSubmitResult(success: false, message: e.grund);
     } catch (e) {
       if (kDebugMode) debugPrint('godmode.retryRequest: $e');
       return const GodModeSubmitResult(
@@ -1154,14 +1150,6 @@ class GodModeService {
   }
 
   // ─────────────── Werkstatt (v150) ───────────────────────────────────
-
-  /// Fehlertext des Workers lesbar machen ({"error": "..."}).
-  static String _workerMessage(AdminApiException e, String fallback) {
-    final m = RegExp(r'"error"\s*:\s*"([^"]+)"').firstMatch(e.bodySnippet);
-    if (m != null) return m.group(1)!;
-    if (e.statusCode == 0) return 'Keine Verbindung. Bitte nochmal versuchen.';
-    return '$fallback (${e.statusCode}).';
-  }
 
   static Future<WerkstattErgebnis> _action(
       String path, Map<String, dynamic> body, String okText) async {
@@ -1172,7 +1160,7 @@ class GodModeService {
       return WerkstattErgebnis(true, m is String && m.isNotEmpty ? m : okText);
     } on AdminApiException catch (e) {
       if (kDebugMode) debugPrint('werkstatt $path: ${e.statusCode}');
-      return WerkstattErgebnis(false, _workerMessage(e, 'Hat nicht geklappt'));
+      return WerkstattErgebnis(false, e.grund);
     } catch (_) {
       return const WerkstattErgebnis(
           false, 'Keine Verbindung. Bitte nochmal versuchen.');

@@ -17,8 +17,9 @@ export function entscheide(row, lauf, now = Date.now()) {
   const zeichen = Date.parse(row.heartbeat_at || row.created_at) || 0;
   if (now - zeichen < 12 * MIN) return null;
   if (lauf && lauf.status !== 'completed') return null;
-  // Orders from before the heartbeat existed are never started on their own.
-  return row.heartbeat_at && (row.attempts || 0) < 2 ? 'neu' : 'fehler';
+  // An order nobody looked after for a week is not started on its own.
+  const frisch = row.heartbeat_at || now - zeichen < 7 * 24 * 60 * MIN;
+  return frisch && (row.attempts || 0) < 2 ? 'neu' : 'fehler';
 }
 
 /** 'ok', 'fehler' or null (still running) for the runs of one live commit. */
@@ -58,7 +59,7 @@ export async function runWerkstattWache(env, pushAuth) {
     if (was === 'fehler') {
       const error = row.heartbeat_at
         ? 'Der Auftrag ist mehrmals stehen geblieben. Was fertig war, ist gesichert. Tippe „Nochmal“.'
-        : 'Dieser Auftrag ist nie gestartet. Der Grund ist behoben. Tippe „Nochmal“, wenn du ihn noch willst.';
+        : 'Dieser Auftrag ist nie gestartet. Tippe „Nochmal“, wenn du ihn noch willst.';
       await patchRow(svc, row.id, { status: 'failed', step: null, error });
       await ereignis(svc, row.id, 'fehler', error);
       await push(row, 'Werkstatt: braucht dich', String(row.title || '').slice(0, 140));
@@ -84,6 +85,12 @@ export async function runWerkstattWache(env, pushAuth) {
     if (!urteil) continue;
     zahl.live++;
     const gut = urteil === 'ok';
+    if (gut && row.kind === 'tool') {
+      const name = String(row.title || '').replace(/^(Neues Tool|Tool-Erweiterung): /, '');
+      await fetch(`${SUPABASE_URL}/rest/v1/app_tools?status=eq.im_bau&name=eq.${encodeURIComponent(name)}`, {
+        method: 'PATCH', headers: { ...svc, Prefer: 'return=minimal' }, body: JSON.stringify({ status: 'live' }),
+      }).catch(() => null);
+    }
     const text = gut
       ? 'Das Update ist angekommen. Öffne die App neu, dann siehst du es.'
       : 'Beim Verteilen ist etwas schiefgegangen. Nicht alle Handys bekommen die Änderung. Mit „Rückgängig machen“ stellst du den alten Stand wieder her.';

@@ -99,7 +99,8 @@ export async function createWerkstattOrder(env, svcHeaders, o) {
     labels: ['godmode'].concat(o.extraLabels || []),
   });
   if (!issue.ok) {
-    throw new Error(`GitHub hat den Auftrag nicht angenommen (HTTP ${issue.status}).`);
+    console.warn(`[werkstatt] issue ${issue.status}`);
+    throw new Error('GitHub nimmt den Auftrag gerade nicht an. Bitte gleich nochmal tippen.');
   }
   const issueNumber = issue.data.number;
   const issueUrl = issue.data.html_url;

@@ -260,7 +260,7 @@ export async function handleAdminTools(request, env, ctx, url, path, method, cal
             });
             return jsonResponse({ success: true, action: 'rejected' });
           }
-          // approve -> Issue erstellen (-> Auto-Build + Auto-Merge greifen).
+          // Without an order nothing would be built: the request stays open then.
           const issue = await createToolIssue(env, {
             title: req.title, world: req.world, mode: req.mode || 'new',
             target: req.target, description: req.description, spec: req.spec,
@@ -268,16 +268,16 @@ export async function handleAdminTools(request, env, ctx, url, path, method, cal
           await fetch(`${SUPABASE_URL}/rest/v1/tool_requests?id=eq.${encodeURIComponent(id)}`, {
             method: 'PATCH', headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
             body: JSON.stringify({
-              status: issue ? 'issue_created' : 'open',
-              github_issue_url: issue?.url || null,
+              status: 'issue_created',
+              github_issue_url: issue.url,
             }),
           }).catch(() => {});
           logAudit(svcHeaders, {
             admin_username: caller.username, action: 'tool_request_approved', target_id: req.title,
-            details: { world: req.world, requested_by: req.requested_by, issue: issue?.url || null },
+            details: { world: req.world, requested_by: req.requested_by, issue: issue.url },
           });
-          return jsonResponse({ success: true, action: 'approved', issue_url: issue?.url || null });
-        } catch (e) { return errorResponse(`tool-approval Fehler: ${e.message}`); }
+          return jsonResponse({ success: true, action: 'approved', issue_url: issue.url });
+        } catch (e) { return errorResponse(e.message, 502, 'werkstatt_order_failed'); }
       }
 
       // ════════════════════════════════════════════════════════════════
@@ -406,18 +406,14 @@ export async function handleAdminTools(request, env, ctx, url, path, method, cal
           '- Erst planen (nur lesen), dann bauen. Regeln: .github/werkstatt/regeln.md und CLAUDE.md.',
           '- Kein automatischer Livegang: der Admin bringt es nach der Vorschau live.',
         ].filter((l) => l !== '').join('\n');
-        try {
-          const order = await createWerkstattOrder(env, svcHeaders, {
-            title: `${mode === 'extend' ? 'Tool-Erweiterung' : 'Neues Tool'}: ${title}`,
-            description: `${description || ''}${spec ? '\n\n' + spec : ''}`,
-            body: issueBody, kind: 'tool', category: 'feature', source: 'ai_suggestion',
-            requestedBy: caller.username || 'root-admin',
-            wbType: mode === 'extend' ? 'erweiterung' : 'neuerung',
-          });
-          return { url: order.issueUrl, number: order.issueNumber };
-        } catch (_) {
-          return null;
-        }
+        const order = await createWerkstattOrder(env, svcHeaders, {
+          title: `${mode === 'extend' ? 'Tool-Erweiterung' : 'Neues Tool'}: ${title}`,
+          description: `${description || ''}${spec ? '\n\n' + spec : ''}`,
+          body: issueBody, kind: 'tool', category: 'feature', source: 'ai_suggestion',
+          requestedBy: caller.username || 'root-admin',
+          wbType: mode === 'extend' ? 'erweiterung' : 'neuerung',
+        });
+        return { url: order.issueUrl, number: order.issueNumber };
       }
 
       // ── GET /api/admin/tools?world=  (T1: Verzeichnis) ──
@@ -570,20 +566,21 @@ export async function handleAdminTools(request, env, ctx, url, path, method, cal
               { method: 'PATCH', headers: { ...svcHeaders, 'Prefer': 'return=minimal' }, body: JSON.stringify({ status: 'rejected' }) });
             return jsonResponse({ success: true, action: 'rejected' });
           }
-          // accept -> Issue auto-erstellen (Vollautomatik) + in app_tools als 'im_bau'
+          if (sug.status !== 'pending') return errorResponse('Dieser Vorschlag ist schon bearbeitet. Du findest ihn bei den Aufträgen.', 409);
+          // Without an order nothing would be built: the suggestion stays open then.
           const issue = await createToolIssue(env, {
             title: sug.name, world: sug.world, mode: 'new',
             description: sug.description, spec: sug.rationale,
           });
           await fetch(`${SUPABASE_URL}/rest/v1/tool_suggestions?id=eq.${encodeURIComponent(id)}`,
-            { method: 'PATCH', headers: { ...svcHeaders, 'Prefer': 'return=minimal' }, body: JSON.stringify({ status: 'accepted', github_issue_url: issue?.url || null }) });
+            { method: 'PATCH', headers: { ...svcHeaders, 'Prefer': 'return=minimal' }, body: JSON.stringify({ status: 'accepted', github_issue_url: issue.url }) });
           // im Verzeichnis als geplant/im_bau vermerken
           await fetch(`${SUPABASE_URL}/rest/v1/app_tools?on_conflict=world,name`,
             { method: 'POST', headers: { ...svcHeaders, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-              body: JSON.stringify({ world: sug.world, category: sug.category || 'Allgemein', name: sug.name, description: sug.description || '', status: issue ? 'im_bau' : 'geplant' }) }).catch(() => {});
-          logAudit(svcHeaders, { admin_username: caller.username, action: 'tool_suggestion_accept', target_id: sug.name, details: { world: sug.world, auto_issue: !!issue } });
-          return jsonResponse({ success: true, action: 'accepted', auto_created: !!issue, issue_url: issue?.url || null });
-        } catch (e) { return errorResponse(`tool-suggestion accept Fehler: ${e.message}`); }
+              body: JSON.stringify({ world: sug.world, category: sug.category || 'Allgemein', name: sug.name, description: sug.description || '', status: 'im_bau' }) }).catch(() => {});
+          logAudit(svcHeaders, { admin_username: caller.username, action: 'tool_suggestion_accept', target_id: sug.name, details: { world: sug.world, auto_issue: true } });
+          return jsonResponse({ success: true, action: 'accepted', auto_created: true, issue_url: issue.url });
+        } catch (e) { return errorResponse(e.message, 502, 'werkstatt_order_failed'); }
       }
 
       // ── GET /api/admin/tools/requests?world=  (T3: Status der Anfragen) ──
