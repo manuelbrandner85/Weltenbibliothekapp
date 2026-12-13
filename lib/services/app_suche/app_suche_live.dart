@@ -10,6 +10,7 @@ import '../live_schedule_service.dart' show startsInText;
 import '../live_transcript.dart';
 import '../world_today.dart' show dayAndTime;
 import 'app_suche.dart';
+import 'app_suche_netz.dart' show auszug;
 import 'app_suche_quellen.dart' show mitWelt, suchSeite;
 
 String _s(Object? v) => v?.toString() ?? '';
@@ -42,22 +43,12 @@ SuchTreffer liveUntertitelTreffer(SharedTranscript t, String q) => SuchTreffer(
       titel: t.title,
       untertitel: mitWelt(
         t.world,
-        'Untertitel, ${dayAndTime(t.when)}: ${_auszug(t.body, q)}',
+        'Untertitel, ${dayAndTime(t.when)}: ${auszug(t.body, q, laenge: 80)}',
       ),
       welt: t.world,
       worte: t.body,
       oeffnen: suchSeite(() => LiveTranscriptScreen(transcript: t)),
     );
-
-String _auszug(String text, String q) {
-  final glatt = text.replaceAll(RegExp(r'\s+'), ' ').trim();
-  final wort = q.trim().split(RegExp(r'\s+')).first.toLowerCase();
-  final i = wort.isEmpty ? -1 : glatt.toLowerCase().indexOf(wort);
-  final von = i < 30 ? 0 : i - 30;
-  final bis = (von + 80).clamp(0, glatt.length);
-  return '${von > 0 ? '… ' : ''}${glatt.substring(von, bis)}'
-      '${bis < glatt.length ? ' …' : ''}';
-}
 
 /// Asks the server. Dates must work; subtitles are skipped when their
 /// table is not there yet.
