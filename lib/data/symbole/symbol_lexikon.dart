@@ -244,7 +244,7 @@ const symbolGruppen = <SymbolGruppe>[
     'zahlen',
     'Zahlen',
     symboleZahlen,
-    icon: Icons.numbers,
+    icon: Icons.tag,
     asset: 'assets/images/icons3d/numbers.webp',
   ),
   SymbolGruppe(
@@ -258,7 +258,7 @@ const symbolGruppen = <SymbolGruppe>[
     'hand',
     'Handzeichen und Gesten',
     symboleHand,
-    icon: Icons.back_hand_outlined,
+    icon: Icons.front_hand_outlined,
     zeichen: '✋',
   ),
   SymbolGruppe(
