@@ -585,9 +585,9 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
             'ready' => 'Fertig gebaut, sieh dir die Vorschau an',
             'awaiting_answers' => 'Claude braucht deine Antwort',
             'failed' => 'Hat nicht geklappt',
-            'cancelled' => 'Von dir beendet',
+            'cancelled' || 'rejected' => 'Von dir beendet',
             'reverted' => 'Der alte Stand ist wieder da',
-            _ => 'Claude arbeitet …',
+            _ => r.isRunning ? 'Claude arbeitet …' : 'Wartet auf den Start',
           };
     return Container(
       padding: const EdgeInsets.all(14),
