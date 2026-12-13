@@ -20,6 +20,16 @@ const _note = TextStyle(color: Colors.white60, fontSize: 14, height: 1.4);
 
 String _day(DateTime d) => '${d.day}.${d.month}.${d.year}';
 
+/// Shared guard for redraws after an `await`: the user may have left the
+/// page meanwhile, so the redraw only happens while the state is mounted.
+/// Runs synchronously, exactly like a plain `setState`, so nothing flickers.
+mixin _SafeSetState<T extends StatefulWidget> on State<T> {
+  void _safeSetState(VoidCallback fn) {
+    if (!mounted) return;
+    setState(fn);
+  }
+}
+
 /// Research tab of Materie: search, history, statistics.
 class RechercheScreen extends StatefulWidget {
   const RechercheScreen({super.key});
@@ -28,7 +38,7 @@ class RechercheScreen extends StatefulWidget {
   State<RechercheScreen> createState() => _RechercheScreenState();
 }
 
-class _RechercheScreenState extends State<RechercheScreen> {
+class _RechercheScreenState extends State<RechercheScreen> with _SafeSetState {
   int _index = 0;
 
   /// A new key starts the research anew with [_topic].
@@ -37,7 +47,7 @@ class _RechercheScreenState extends State<RechercheScreen> {
 
   Future<void> _select(int i) async {
     if (i > 0) await KbHistoryService.load();
-    if (mounted) setState(() => _index = i);
+    _safeSetState(() => _index = i);
   }
 
   void _replay(String query) => setState(() {
@@ -98,13 +108,13 @@ class _HistoryTab extends StatefulWidget {
   State<_HistoryTab> createState() => _HistoryTabState();
 }
 
-class _HistoryTabState extends State<_HistoryTab> {
+class _HistoryTabState extends State<_HistoryTab> with _SafeSetState {
   String _filter = '';
   bool _oldestFirst = false;
 
   Future<void> _delete(SearchHistoryEntry e) async {
     await SearchHistoryService.deleteEntry(e.id);
-    if (mounted) setState(() {});
+    _safeSetState(() {});
   }
 
   Future<void> _clear() async {
@@ -127,7 +137,7 @@ class _HistoryTabState extends State<_HistoryTab> {
     );
     if (ok != true) return;
     await SearchHistoryService.clearAllHistory();
-    if (mounted) setState(() {});
+    _safeSetState(() {});
   }
 
   @override
