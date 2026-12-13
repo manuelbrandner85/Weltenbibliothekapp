@@ -200,7 +200,8 @@ class _WerkstattTagebuchState extends State<WerkstattTagebuch> {
       if (offen)
         Padding(
           padding: const EdgeInsets.only(left: 23, bottom: 8),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             for (final e in g)
               Padding(
                 padding: const EdgeInsets.only(bottom: 5),
@@ -275,9 +276,8 @@ class _WerkstattTagebuchState extends State<WerkstattTagebuch> {
                   style: TextStyle(
                       color: e.kind == 'fehler' ? col : Colors.white,
                       fontSize: 13.5,
-                      fontWeight: e.kind == 'phase'
-                          ? FontWeight.w600
-                          : FontWeight.w400,
+                      fontWeight:
+                          e.kind == 'phase' ? FontWeight.w600 : FontWeight.w400,
                       height: 1.45))),
           const SizedBox(width: 8),
           _zeit(e),

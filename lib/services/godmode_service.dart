@@ -1196,9 +1196,10 @@ class GodModeService {
   }
 
   /// Nachricht an Claude, waehrend er arbeitet.
-  static Future<WerkstattErgebnis> nachricht(String id, String text) =>
-      _action('/api/admin/godmode/request/$id/nachricht', {'text': text},
-          'Claude liest es beim nächsten Schritt.');
+  static Future<WerkstattErgebnis> nachricht(String id, String text) => _action(
+      '/api/admin/godmode/request/$id/nachricht',
+      {'text': text},
+      'Claude liest es beim nächsten Schritt.');
 
   /// Frage zum Auftrag. Aendert nichts.
   static Future<WerkstattErgebnis> frage(String id, String text) => _action(
@@ -1220,9 +1221,10 @@ class GodModeService {
           'Freigegeben. Claude fängt mit Teil 1 an.');
 
   /// Vorgeschlagene Regel merken oder verwerfen.
-  static Future<WerkstattErgebnis> regel(String id, bool ja) =>
-      _action('/api/admin/godmode/request/$id/regel', {'ja': ja},
-          ja ? 'Gemerkt.' : 'In Ordnung.');
+  static Future<WerkstattErgebnis> regel(String id, bool ja) => _action(
+      '/api/admin/godmode/request/$id/regel',
+      {'ja': ja},
+      ja ? 'Gemerkt.' : 'In Ordnung.');
 
   /// Plan freigeben: Antworten auf die Fragen, danach baut Claude.
   static Future<WerkstattErgebnis> answer(String id, List<WerkstattFrage> a,

@@ -50,7 +50,8 @@ class WerkstattAenderungen extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
           ),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(a.titel,
                 style: const TextStyle(
                     color: Colors.white,
@@ -162,7 +163,8 @@ class WerkstattWuensche extends StatelessWidget {
             color: w.erledigt ? werkstattGruen : const Color(0xFFF2C66D)),
         const SizedBox(width: 10),
         Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(w.wunsch,
                 style: const TextStyle(
                     color: Colors.white, fontSize: 13.5, height: 1.4)),

@@ -133,13 +133,14 @@ void main() {
     expect(api.calls, ['cancel', 'revert']);
   });
 
-  Future<void> zeige(WidgetTester tester, GodModeRequest r, FakeWerkstattApi api,
+  Future<void> zeige(
+      WidgetTester tester, GodModeRequest r, FakeWerkstattApi api,
       {Duration poll = const Duration(days: 1)}) async {
     tester.view.physicalSize = const Size(900, 4200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(_wrap(
-        WerkstattAuftragAnsicht(request: r, api: api, pollEvery: poll)));
+    await tester.pumpWidget(
+        _wrap(WerkstattAuftragAnsicht(request: r, api: api, pollEvery: poll)));
     await tester.pump();
     await tester.pump();
   }
@@ -211,10 +212,8 @@ void main() {
   testWidgets('report: changes, wishes, rule and questions afterwards',
       (tester) async {
     final api = FakeWerkstattApi();
-    await zeige(
-        tester,
-        werkstattBeispiel('ready', regel: 'Menüs immer oben rechts.'),
-        api);
+    await zeige(tester,
+        werkstattBeispiel('ready', regel: 'Menüs immer oben rechts.'), api);
     expect(find.text('Merkliste lässt sich sortieren'), findsOneWidget);
     expect(find.text('Zu finden: Bibliothek, dann Merkliste'), findsOneWidget);
     expect(find.text('Vorher'), findsWidgets);
@@ -254,8 +253,8 @@ void main() {
         home: WerkstattAuftragScreen(id: 'x', api: api)));
     await tester.pump();
     await tester.pump();
-    expect(find.text('Der Auftrag konnte nicht geladen werden.'),
-        findsOneWidget);
+    expect(
+        find.text('Der Auftrag konnte nicht geladen werden.'), findsOneWidget);
     api.next = werkstattBeispiel('merged');
     await tester.tap(find.text('Nochmal versuchen'));
     await tester.pump();
