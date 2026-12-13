@@ -12,6 +12,7 @@ import '../../services/shared_answers.dart';
 import '../../services/voice_session_service.dart';
 import '../../services/world_today.dart' show dayAndTime;
 import 'live_stream_header.dart';
+import 'live_text.dart';
 
 class LiveCard extends StatefulWidget {
   const LiveCard({super.key, required this.world, required this.accent});
@@ -94,8 +95,9 @@ class _LiveCardState extends State<LiveCard> {
       context: context,
       isScrollControlled: true,
       backgroundColor: const Color(0xFF14100E),
-      builder: (_) =>
-          LiveDatesSheet(world: widget.world, accent: widget.accent),
+      builder: (_) => LiveTextTheme(
+        child: LiveDatesSheet(world: widget.world, accent: widget.accent),
+      ),
     );
     await _load();
   }
@@ -237,7 +239,7 @@ class _LiveDatesSheetState extends State<LiveDatesSheet> {
               'Termine: ${liveRoomLabel(widget.world)}',
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 20,
+                fontSize: kLiveTitleSize,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -250,7 +252,8 @@ class _LiveDatesSheetState extends State<LiveDatesSheet> {
             else if (dates.isEmpty)
               const Text(
                 'Noch ist nichts geplant.',
-                style: TextStyle(color: Colors.white70, fontSize: 16),
+                style:
+                    TextStyle(color: Colors.white70, fontSize: kLiveTextSize),
               )
             else
               for (final d in dates)
@@ -366,19 +369,19 @@ class _DateRowState extends State<_DateRow> {
                     children: [
                       PlainText(
                         widget.date.topic,
-                        style:
-                            const TextStyle(color: Colors.white, fontSize: 16),
+                        style: const TextStyle(
+                            color: Colors.white, fontSize: kLiveTextSize),
                       ),
                       PlainText(
                         '${dayAndTime(widget.date.when)}, '
                         'von ${widget.date.by.isEmpty ? 'einem Mitglied' : widget.date.by}',
                         style: const TextStyle(
-                            color: Colors.white70, fontSize: 14),
+                            color: Colors.white70, fontSize: kLiveTextSize),
                       ),
                       Text(
                         people,
                         style: const TextStyle(
-                            color: Colors.white60, fontSize: 14),
+                            color: Colors.white60, fontSize: kLiveTextSize),
                       ),
                       if (widget.onRemove != null)
                         TextButton(

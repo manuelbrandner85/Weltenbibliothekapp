@@ -170,7 +170,8 @@ class _LiveBreathPanelState extends State<LiveBreathPanel>
               final (phase, open) = breathAt(
                 DateTime.now().millisecondsSinceEpoch,
               );
-              final size = 70 + 90 * open;
+              // Smallest circle still fits the phase word at reading size.
+              final size = 92 + 68 * open;
               return Semantics(
                 liveRegion: true,
                 label: phase,
@@ -274,7 +275,8 @@ class LiveTranscriptPanel extends StatelessWidget {
     final ctrl = TextEditingController(text: line.text);
     final text = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => LiveTextTheme(
+          child: AlertDialog(
         title: const Text('Zeile bearbeiten'),
         content: TextField(
           controller: ctrl,
@@ -293,7 +295,7 @@ class LiveTranscriptPanel extends StatelessWidget {
             child: const Text('Speichern'),
           ),
         ],
-      ),
+      )),
     );
     ctrl.dispose();
     if (text != null) transcript.edit(line, text);
@@ -304,7 +306,8 @@ class LiveTranscriptPanel extends StatelessWidget {
     final ctrl = TextEditingController(text: liveRoomLabel(world));
     final title = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => LiveTextTheme(
+          child: AlertDialog(
         title: const Text('Untertitel teilen'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -333,7 +336,7 @@ class LiveTranscriptPanel extends StatelessWidget {
             child: const Text('Teilen'),
           ),
         ],
-      ),
+      )),
     );
     ctrl.dispose();
     if (title == null) return;

@@ -72,7 +72,8 @@ class LiveStreamHeader extends StatelessWidget {
       alignment: Alignment.centerLeft,
     );
     final date = next;
-    return ClipRect(
+    return LiveTextTheme(
+        child: ClipRect(
       child: Stack(
         children: [
           Positioned.fill(child: LivePicture.room(world, shade: 0.6)),
@@ -235,7 +236,7 @@ class LiveStreamHeader extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }
 

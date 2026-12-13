@@ -100,7 +100,7 @@ class LivePanelFrame extends StatelessWidget {
                   ],
                 ),
               ),
-              Expanded(child: child),
+              Expanded(child: LiveTextTheme(child: child)),
             ],
           ),
         ),
@@ -616,7 +616,8 @@ Future<String?> showLeadConfirm(
   final kick = a == LeadAction.kick;
   return showDialog<String>(
     context: context,
-    builder: (ctx) => AlertDialog(
+    builder: (ctx) => LiveTextTheme(
+        child: AlertDialog(
       backgroundColor: const Color(0xFF15131C),
       title: Text(
         kick ? '$name entfernen?' : '$name melden?',
@@ -657,7 +658,7 @@ Future<String?> showLeadConfirm(
           child: Text(kick ? 'Entfernen' : 'Melden'),
         ),
       ],
-    ),
+    )),
   );
 }
 

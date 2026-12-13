@@ -101,4 +101,24 @@ void main() {
         .first);
     expect(label.style.fontSize, kLiveTextSize);
   });
+  testWidgets('button labels in the live area use the reading size',
+      (tester) async {
+    late ThemeData theme;
+    await tester.pumpWidget(_app(LiveTextTheme(
+      child: Builder(builder: (context) {
+        theme = Theme.of(context);
+        return const SizedBox();
+      }),
+    )));
+    for (final style in [
+      theme.textButtonTheme.style,
+      theme.filledButtonTheme.style,
+      theme.outlinedButtonTheme.style,
+      theme.elevatedButtonTheme.style,
+    ]) {
+      expect(style?.textStyle?.resolve({})?.fontSize, kLiveTextSize);
+    }
+    expect(theme.chipTheme.labelStyle?.fontSize, kLiveTextSize);
+    expect(theme.popupMenuTheme.textStyle?.fontSize, kLiveTextSize);
+  });
 }

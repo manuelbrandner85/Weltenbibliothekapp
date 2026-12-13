@@ -161,7 +161,8 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
   @override
   Widget build(BuildContext context) {
     final accent = WbDesign.accent(widget.world);
-    return ClipRRect(
+    return LiveTextTheme(
+        child: ClipRRect(
       borderRadius: BorderRadius.circular(16),
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
@@ -313,7 +314,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
           ),
         ),
       ),
-    );
+    ));
   }
 
   String _buildHtml(String rawId) => _html(safeYoutubeId(rawId));
@@ -428,7 +429,7 @@ Future<String?> showCoWatchInputDialog(
   return showDialog<String>(
     context: context,
     barrierColor: Colors.black.withValues(alpha: 0.7),
-    builder: (ctx) => _CoWatchPickerDialog(world: world),
+    builder: (ctx) => LiveTextTheme(child: _CoWatchPickerDialog(world: world)),
   );
 }
 

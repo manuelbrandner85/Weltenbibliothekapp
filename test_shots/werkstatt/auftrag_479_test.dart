@@ -9,7 +9,9 @@ import 'package:weltenbibliothek/services/live_tools.dart' show LivePerson;
 import 'package:weltenbibliothek/services/live_tools_service.dart';
 import 'package:weltenbibliothek/services/live_transcript.dart';
 import 'package:weltenbibliothek/widgets/incall_chat_panel.dart';
+import 'package:weltenbibliothek/widgets/live/live_card.dart';
 import 'package:weltenbibliothek/widgets/live/live_stream_header.dart';
+import 'package:weltenbibliothek/widgets/live/live_text.dart';
 import 'package:weltenbibliothek/widgets/live/live_tools_panels.dart';
 import 'package:weltenbibliothek/widgets/live/live_world_panels.dart';
 
@@ -219,5 +221,18 @@ void main() {
       ),
     );
     chat.detachRoom();
+  });
+  testWidgets('dates of the live room', (tester) async {
+    await werkstattShot(
+      tester,
+      'auftrag_479_termine',
+      _page(
+        'energie',
+        LiveTextTheme(
+          child: LiveDatesSheet(
+              world: 'energie', accent: WbDesign.accent('energie')),
+        ),
+      ),
+    );
   });
 }
