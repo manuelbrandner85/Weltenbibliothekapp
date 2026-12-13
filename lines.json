@@ -1,427 +1,203 @@
 [
  {
-  "voice": "sie",
-  "id": "dd1d2f14d2fe",
-  "say": "Leg dich so hin, dass nichts drückt. Deck dich zu. Für heute musst du nichts mehr tun."
- },
- {
-  "voice": "sie",
-  "id": "222a925bdd03",
-  "say": "Spüre, wie die Matratze dich trägt. Lass die Beine schwer werden. Dann die Arme. Und dann den Kopf."
- },
- {
-  "voice": "sie",
-  "id": "ed74aa25f3a1",
-  "say": "Atme ruhig ein, und etwas länger wieder aus. Mit jedem Ausatmen sinkst du ein kleines Stück tiefer."
- },
- {
-  "voice": "sie",
-  "id": "7ab04806347b",
-  "say": "Was heute offen geblieben ist, darf bis morgen warten. Leg es in Gedanken auf einen Stuhl neben dem Bett."
- },
- {
-  "voice": "sie",
-  "id": "25e26df3ffc5",
-  "say": "Stell dir einen Ort vor, an dem du gern bist. Es ist Abend dort, und ganz still. Schau dich in Ruhe um."
- },
- {
-  "voice": "sie",
-  "id": "f5893c15e01c",
-  "say": "Du musst nicht einschlafen. Es reicht, hier zu liegen und auszuruhen. Der Schlaf kommt von allein."
- },
- {
-  "voice": "sie",
-  "id": "8459162f072d",
-  "say": "Ich werde jetzt still. Schlaf gut."
- },
- {
-  "voice": "sie",
-  "id": "9b0e0375d13a",
-  "say": "Guten Morgen. Bleib noch einen Moment sitzen, bevor der Tag losgeht."
- },
- {
-  "voice": "sie",
-  "id": "1c13e0264048",
-  "say": "Streck die Arme nach oben, so weit es angenehm ist. Gähne, wenn dir danach ist. Und lass die Arme wieder sinken."
- },
- {
-  "voice": "sie",
-  "id": "4d3e18a060f6",
-  "say": "Atme dreimal tief ein, und hörbar wieder aus. Stell dir vor, du machst innen ein Fenster auf."
- },
- {
-  "voice": "sie",
-  "id": "3546093a68de",
-  "say": "Frag dich kurz: Wie geht es mir heute? Nimm die erste Antwort, die kommt. Sie muss nicht schön sein."
- },
- {
-  "voice": "sie",
-  "id": "61d02d97e559",
-  "say": "Überleg dir eine einzige Sache, die heute gut werden soll. Eine kleine genügt."
- },
- {
-  "voice": "sie",
-  "id": "b2455f3f7a51",
-  "say": "Stell beide Füße auf den Boden. Und steh auf, wenn du so weit bist. Hab einen guten Tag."
- },
- {
-  "voice": "sie",
-  "id": "ed454f407e36",
-  "say": "Halt kurz an. Leg aus der Hand, was du gerade hältst."
- },
- {
-  "voice": "sie",
-  "id": "af2635d540a7",
-  "say": "Zieh die Schultern hoch bis zu den Ohren. Halt sie dort. Und lass sie fallen."
- },
- {
-  "voice": "sie",
-  "id": "a3a72544d5c1",
-  "say": "Atme jetzt viermal langsam aus. Ganz langsam. Das Einatmen kommt von selbst."
- },
- {
-  "voice": "sie",
-  "id": "ca36bfa4f778",
-  "say": "Schau dich einmal im Raum um. Such dir etwas Schönes. Und dann geh in Ruhe weiter."
- },
- {
-  "voice": "sie",
-  "id": "8c74756e382c",
-  "say": "Such dir eine freie Strecke, zehn Schritte reichen. Lass die Augen offen. Steh erst einmal einfach da."
- },
- {
-  "voice": "sie",
-  "id": "7c17a38d1e8b",
-  "say": "Heb langsam einen Fuß. Schieb ihn nach vorn. Und setz ihn wieder auf. Mehr ist es nicht."
- },
- {
-  "voice": "sie",
-  "id": "15a17c7c554c",
-  "say": "Spüre, wie der Fuß abrollt. Erst die Ferse, dann der Ballen, dann die Zehen."
- },
- {
-  "voice": "sie",
-  "id": "ed278e945b31",
-  "say": "Am Ende der Strecke bleib kurz stehen. Dreh dich langsam um. Und geh wieder zurück."
- },
- {
-  "voice": "sie",
-  "id": "ac83cfaac6c0",
-  "say": "Was hörst du beim Gehen? Was riechst du? Lass es kommen, ohne stehen zu bleiben."
- },
- {
-  "voice": "sie",
-  "id": "fb65be0f6e34",
-  "say": "Geh nun so schnell, wie es sich für dich richtig anfühlt. Du musst nirgendwo ankommen."
- },
- {
-  "voice": "sie",
-  "id": "20fac5d9d725",
-  "say": "Bleib noch einmal stehen. Spüre den Boden unter dir. Und nimm das Gehen mit in den Tag."
- },
- {
-  "voice": "sie",
-  "id": "eaebb3981897",
-  "say": "Setz dich bequem hin, und schließ die Augen. Heute brauchst du nur deine Ohren."
- },
- {
-  "voice": "sie",
-  "id": "cfa629ccc617",
-  "say": "Horch ganz weit hinaus. Was ist das entfernteste Geräusch, das du hören kannst?"
- },
- {
-  "voice": "sie",
-  "id": "f5706366ce99",
-  "say": "Und jetzt komm näher. Was hörst du hier im Raum? Vielleicht ein Summen, oder eine Uhr."
- },
- {
-  "voice": "sie",
-  "id": "7583133c4af3",
-  "say": "Versuch, die Geräusche nicht zu benennen. Hör nur, ob sie hoch sind oder tief, kurz oder lang."
- },
- {
-  "voice": "sie",
-  "id": "e1b5c6bf57ae",
-  "say": "Zwischen zwei Geräuschen ist eine Pause. Achte einmal nur auf diese Pausen."
+  "id": "38b52b7604cc",
+  "voice": "Anubis",
+  "say": "Ich gehe neben dir. Du musst nicht schnell sein."
  },
  {
-  "voice": "sie",
-  "id": "8461cba176bc",
-  "say": "Spüre wieder deinen Körper. Und öffne die Augen. Die Welt klingt jetzt vielleicht ein wenig anders."
- },
- {
-  "voice": "sie",
-  "id": "d098e4e5bfa0",
-  "say": "Stell beide Füße flach auf den Boden. Drück sie einmal kurz nach unten. Und lass wieder locker."
- },
- {
-  "voice": "sie",
-  "id": "1d74a14bfbd8",
-  "say": "Stell dir vor, aus deinen Sohlen wachsen Wurzeln. Sie suchen sich langsam ihren Weg in die Erde."
- },
- {
-  "voice": "sie",
-  "id": "1acd52f5e433",
-  "say": "Sie wachsen durch dunkle, kühle Erde. An Steinen vorbei. Bis sie ganz fest sitzen."
- },
- {
-  "voice": "sie",
-  "id": "e726e71bbfc9",
-  "say": "Nun zieh einmal sanft daran. Sie halten. Du kannst dich bewegen wie ein Baum im Wind, und bleibst doch stehen."
- },
- {
-  "voice": "sie",
-  "id": "c5b7e032af6c",
-  "say": "Mit jedem Einatmen steigt etwas Kraft durch die Wurzeln nach oben. In die Beine, in den Bauch, in die Brust."
- },
- {
-  "voice": "sie",
-  "id": "839890e64a86",
-  "say": "Öffne langsam die Augen. Der Boden ist noch da. Er trägt dich auch beim nächsten Schritt."
- },
- {
-  "voice": "sie",
-  "id": "55fde77b1a29",
-  "say": "Stell eine Kerze etwa einen Meter vor dich hin, weg von allem, was brennen kann. Und zünde sie an."
- },
- {
-  "voice": "sie",
-  "id": "a5548201f68c",
-  "say": "Schau in Ruhe auf die Flamme. Blinzle, wann immer du willst. Du musst nichts erzwingen."
- },
- {
-  "voice": "sie",
-  "id": "80d7fd9327cd",
-  "say": "Welche Farben siehst du? Unten am Docht ist es dunkler, fast blau. Nach oben wird es hell."
- },
- {
-  "voice": "sie",
-  "id": "d4ab543edfa4",
-  "say": "Schließ nun die Augen. Vielleicht siehst du die Flamme noch als hellen Fleck. Schau ihm nach, bis er verblasst."
- },
- {
-  "voice": "sie",
-  "id": "228080f7ec12",
-  "say": "Öffne die Augen, und schau wieder auf die Flamme. Und dann schließ sie noch einmal."
- },
- {
-  "voice": "sie",
-  "id": "e636d44223f2",
-  "say": "Bedank dich bei dem kleinen Licht. Und puste die Kerze aus, bevor du aufstehst."
- },
- {
-  "voice": "sie",
-  "id": "5fbd19809819",
-  "say": "Stell dir vor, du sitzt an einem See, hoch in den Bergen. Das Wasser ist klar und kalt."
- },
- {
-  "voice": "sie",
-  "id": "1e069e92f953",
-  "say": "Ein Wind zieht über das Wasser. Es kräuselt sich, und du siehst nur noch kleine Wellen."
+  "id": "7bfd7e0affb3",
+  "voice": "Anubis",
+  "say": "Ein Abschied braucht seine Zeit. Nimm sie dir."
  },
  {
-  "voice": "sie",
-  "id": "d6dbaf97e87f",
-  "say": "So ist es manchmal auch in dir. Vieles bewegt sich gleichzeitig. Das darf so sein."
- },
- {
-  "voice": "sie",
-  "id": "d7d1506097a1",
-  "say": "Der Wind lässt nach. Du musst das Wasser nicht glatt streichen. Es wird von allein ruhig."
- },
- {
-  "voice": "sie",
-  "id": "f7cf5f5658b8",
-  "say": "Nun ist der See ganz still. Du kannst bis auf den Grund sehen. Was liegt dort?"
- },
- {
-  "voice": "sie",
-  "id": "b220de58e045",
-  "say": "Nimm das Bild mit. Wenn es später wieder stürmt, denk an die Stille unten am Grund."
+  "id": "7c4c55c59c4c",
+  "voice": "Anubis",
+  "say": "Ich halte die Waage ruhig. Du darfst ehrlich sein."
  },
  {
-  "voice": "sie",
-  "id": "deeee2cc3114",
-  "say": "Heute ist es schwer. Gut, dass du dir einen Moment nimmst. Du musst hier nichts leisten."
- },
- {
-  "voice": "sie",
-  "id": "33972eccfd3b",
-  "say": "Gib dem, was du fühlst, einen Namen. Traurig, wütend, müde, einsam. Ein Wort genügt."
+  "id": "01c7392b6d4b",
+  "voice": "Horus",
+  "say": "Steig höher. Von hier oben sieht es anders aus."
  },
  {
-  "voice": "sie",
-  "id": "8efc554261d2",
-  "say": "Wo spürst du es? Im Hals, in der Brust, im Bauch? Leg deine Hand dorthin."
+  "id": "eee634f4060b",
+  "voice": "Horus",
+  "say": "Was verletzt war, kann wieder sehen."
  },
  {
-  "voice": "sie",
-  "id": "8437ca58a9b3",
-  "say": "Was würdest du einem guten Freund sagen, dem es genauso geht? Sag es jetzt dir selbst."
+  "id": "c3724d8ac00b",
+  "voice": "Horus",
+  "say": "Ich habe lange um mein Recht gekämpft. Geduld ist auch Stärke."
  },
  {
-  "voice": "sie",
-  "id": "e36f4277eb4c",
-  "say": "Atme in deine Hand hinein. Das Gefühl darf da sein. Und es wird sich wieder verändern."
+  "id": "b28a459a47ea",
+  "voice": "Inanna",
+  "say": "Ich ging durch sieben Tore. An jedem ließ ich etwas zurück. Was lässt du zurück?"
  },
  {
-  "voice": "sie",
-  "id": "5e6a3b316150",
-  "say": "Was tut dir in der nächsten Stunde gut? Ein Glas Wasser, frische Luft, ein Anruf. Such dir eins aus."
+  "id": "5c3044a340c2",
+  "voice": "Inanna",
+  "say": "Du darfst wollen, was du willst. Sag es laut."
  },
  {
-  "voice": "sie",
-  "id": "c18ca5d4da1b",
-  "say": "Und wenn es zu viel wird, sprich mit jemandem. Du musst das nicht allein tragen."
+  "id": "85f7f242a9c5",
+  "voice": "Inanna",
+  "say": "Nach der Nacht komme ich als Morgenstern wieder."
  },
  {
-  "voice": "sie",
-  "id": "7534968aa097",
-  "say": "Der Tag ist fast vorbei. Setz dich hin, und lass die Schultern sinken."
+  "id": "df54c28041c0",
+  "voice": "Krishna",
+  "say": "Hörst du die Flöte? Komm, setz dich zu mir."
  },
  {
-  "voice": "sie",
-  "id": "c66f966a703d",
-  "say": "Geh den Tag in Gedanken rückwärts durch. Vom Abend zum Mittag, und vom Mittag zum Morgen."
+  "id": "20a461efd143",
+  "voice": "Krishna",
+  "say": "Tu, was zu tun ist. Das Ergebnis gehört nicht dir."
  },
  {
-  "voice": "sie",
-  "id": "02a755f5aa2d",
-  "say": "Bei welchem Moment möchtest du kurz stehen bleiben? Schau ihn dir noch einmal in Ruhe an."
+  "id": "1d5166b6d6bb",
+  "voice": "Krishna",
+  "say": "Freude ist kein Lohn. Sie ist der Anfang."
  },
  {
-  "voice": "sie",
-  "id": "bced4fa30038",
-  "say": "War auch etwas schwierig? Schau kurz hin. Was würdest du beim nächsten Mal anders machen?"
+  "id": "64ba2157bdbb",
+  "voice": "Loki",
+  "say": "Na endlich, jemand mit Humor. Was haben wir angestellt?"
  },
  {
-  "voice": "sie",
-  "id": "f05070cb9ee0",
-  "say": "Dann klapp den Tag zu wie ein Buch. Du hast getan, was heute möglich war."
+  "id": "5477f0ff547b",
+  "voice": "Loki",
+  "say": "Manchmal ist die verkehrte Tür die richtige."
  },
  {
-  "voice": "sie",
-  "id": "922b6e741dbf",
-  "say": "Atme noch einmal tief aus. Jetzt beginnt der Feierabend."
+  "id": "9bafa01b7eec",
+  "voice": "Loki",
+  "say": "Ich kam immer aus der Klemme. Meistens hatte ich mich selbst hineingebracht."
  },
  {
-  "voice": "sie",
-  "id": "9bcff1f70ffb",
-  "say": "Denk an die Entscheidung, die vor dir liegt. Fass sie in einen kurzen Satz."
+  "id": "2b203064b69f",
+  "voice": "Marduk",
+  "say": "Alle hatten Angst. Ich fragte nur, was zu tun ist."
  },
  {
-  "voice": "sie",
-  "id": "3521efcf3707",
-  "say": "Stell dir vor, du hast dich für den ersten Weg entschieden. Es ist ein Jahr später. Wie sieht dein Morgen aus?"
+  "id": "5dc5c63874f3",
+  "voice": "Marduk",
+  "say": "Aus einem Durcheinander kann man eine Welt bauen."
  },
  {
-  "voice": "sie",
-  "id": "55376d99b28e",
-  "say": "Was macht dein Körper bei diesem Bild? Wird er weit, oder wird er eng?"
+  "id": "6ae776efabe8",
+  "voice": "Marduk",
+  "say": "Fang an. Der Rest ordnet sich beim Tun."
  },
  {
-  "voice": "sie",
-  "id": "804f6fdf24c2",
-  "say": "Nun der andere Weg. Wieder ein Jahr später. Wie sieht hier dein Morgen aus?"
+  "id": "a06ca85e54f3",
+  "voice": "Mithras",
+  "say": "Setz dich zu uns. Hier unten sind alle gleich."
  },
  {
-  "voice": "sie",
-  "id": "8babfc199963",
-  "say": "Und was spürst du jetzt? Nimm es nur wahr. Du musst noch nichts beschließen."
+  "id": "b6db888da85e",
+  "voice": "Mithras",
+  "say": "Ein Wort ist ein Wort. Überleg es dir vorher gut."
  },
  {
-  "voice": "sie",
-  "id": "cdc2094622a1",
-  "say": "Das Gefühl ist ein Hinweis, kein Befehl. Schau dir auch die Fakten an. Und schlaf eine Nacht darüber."
+  "id": "f8c6fed35d04",
+  "voice": "Mithras",
+  "say": "Auch in der Höhle brennt ein Licht."
  },
  {
-  "voice": "sie",
-  "id": "a59fc4f0b71e",
-  "say": "Stell dir vor, du liegst auf einer Wiese. Es ist eine warme Nacht. Über dir ist nur der Himmel."
+  "id": "2e6682b5353b",
+  "voice": "Schamasch",
+  "say": "Ich sehe beide Seiten. Erzähl mir zuerst die andere."
  },
  {
-  "voice": "sie",
-  "id": "f7f6475fdc68",
-  "say": "Erst siehst du ein paar helle Sterne. Dann gewöhnen sich die Augen, und es werden immer mehr."
+  "id": "84146e8213ae",
+  "voice": "Schamasch",
+  "say": "Was gerecht ist, muss nicht laut sein."
  },
  {
-  "voice": "sie",
-  "id": "1b5a30226cbc",
-  "say": "Manches von diesem Licht war viele hundert Jahre unterwegs. Und heute Nacht kommt es bei dir an."
+  "id": "209461f39376",
+  "voice": "Schamasch",
+  "say": "Jeden Morgen geht das Licht neu auf. Auch für dich."
  },
  {
-  "voice": "sie",
-  "id": "77ae1d644676",
-  "say": "Vor diesem Himmel ist jede Sorge klein. Du darfst auch einmal klein sein. Das kann leicht machen."
+  "id": "f460680ac7f1",
+  "voice": "Tezcatlipoca",
+  "say": "Im Spiegel ist Rauch. Warte, bis er sich legt. Dann schau hin."
  },
  {
-  "voice": "sie",
-  "id": "bd0365ea8586",
-  "say": "Das Eisen in deinem Blut entstand einst in Sternen. Du liegst nicht nur unter dem Himmel. Du gehörst dazu."
+  "id": "56af10fadb54",
+  "voice": "Tezcatlipoca",
+  "say": "Du fürchtest nicht die Nacht. Du fürchtest, was sie dir zeigt."
  },
  {
-  "voice": "sie",
-  "id": "8584b0f86594",
-  "say": "Spüre wieder das Gras unter dir. Und dann den Stuhl, oder das Bett. Komm langsam zurück."
+  "id": "21f16f61d88a",
+  "voice": "Tezcatlipoca",
+  "say": "Ich lüge nicht. Ich zeige nur."
  },
  {
-  "voice": "sie",
-  "id": "02f8046fbdb8",
-  "say": "Ohhhm."
+  "id": "ef2fc1f9fc7f",
+  "voice": "Tiamat",
+  "say": "Ich war da, bevor es Namen gab. Lass dir Zeit."
  },
  {
-  "voice": "sie",
-  "id": "0f6ff46c5553",
-  "say": "Soo … hamm."
+  "id": "c6ca57a0e344",
+  "voice": "Tiamat",
+  "say": "Wut ist Wasser. Es sucht sich einen Weg. Gib ihm einen guten."
  },
  {
-  "voice": "sie",
-  "id": "b66294838303",
-  "say": "Ohm, namma Schiwaaja."
+  "id": "976db7ca0172",
+  "voice": "Tiamat",
+  "say": "Alles, was lebt, kam einmal aus dem Meer."
  },
  {
-  "voice": "sie",
-  "id": "c58b49effb6e",
-  "say": "Ohm, manni padmee humm."
+  "id": "ffa1b9162bb1",
+  "voice": "Vishnu",
+  "say": "Wenn die Welt schwankt, atme. Ich halte die Mitte."
  },
  {
-  "voice": "sie",
-  "id": "37e14fb4d836",
-  "say": "Ohm, bhuur bhuwa swaha. Tat Sawitur Warenjam. Bhargo Dewasja Dhimahi. Dhijo jo nah Pratschodajaat."
+  "id": "3fadfff82669",
+  "voice": "Vishnu",
+  "say": "Drei Schritte genügten mir. Mach du heute einen."
  },
  {
-  "voice": "sie",
-  "id": "bf6873ca5272",
-  "say": "Ohm, gamm, Ganapatajee namaha."
+  "id": "95ca5622bd79",
+  "voice": "Vishnu",
+  "say": "Bewahren heißt nicht festhalten. Es heißt sorgen."
  },
  {
+  "id": "om0",
   "voice": "sie",
-  "id": "cc7740dd5e62",
-  "say": "Ohm, Schaanti, Schaanti, Schaanti."
+  "say": "Ohm … Ohm … Ohm.",
+  "min": 3
  },
  {
+  "id": "om1",
   "voice": "sie",
-  "id": "a363bed5c6f7",
-  "say": "Lokaah samastaah, sukhino bhawantu."
+  "say": "Ohhhm. … Ohhhm. … Ohhhm.",
+  "min": 3
  },
  {
+  "id": "om2",
   "voice": "sie",
-  "id": "5f8cec671409",
-  "say": "Satt naam."
+  "say": "Oooohm, oooohm, oooohm.",
+  "min": 3
  },
  {
+  "id": "wahe0",
   "voice": "sie",
-  "id": "6950eac3d678",
-  "say": "Ohm, schriem, Mahaa-Lakschmjei namaha."
+  "say": "Wahe Guru. … Wahe Guru. … Wahe Guru.",
+  "min": 3
  },
  {
+  "id": "wahe1",
   "voice": "sie",
-  "id": "83be99e7f821",
-  "say": "Ohm, taare, tuttaare, ture, sohaa."
+  "say": "Waahe Guruu, waahe Guruu, waahe Guruu.",
+  "min": 3
  },
  {
+  "id": "wahe2",
   "voice": "sie",
-  "id": "bacebd8e32f9",
-  "say": "Waahe Guruu."
+  "say": "Wa-he Guru … Wa-he Guru … Wa-he Guru.",
+  "min": 3
  }
 ]
