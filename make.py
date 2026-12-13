@@ -25,7 +25,7 @@ def heard(path, text):
     return difflib.SequenceMatcher(None, letters(said), letters(text), autojunk=False).ratio()
 
 
-def best(make, text, path, strict=True):
+def best(make, text, path, strict=True, least=0):
     """Up to four tries, keeps the one that is understood best."""
     top = -1
     for n in range(4 if strict else 1):
@@ -36,6 +36,8 @@ def best(make, text, path, strict=True):
         long = len(wavs[0]) / rate
         score = heard('try.wav', text)
         if long > 4 + len(text) / 7:
+            score -= 0.5
+        if long < least:
             score -= 0.5
         print(f'{path} {long:.1f}s in {time.time() - t:.0f}s score {score:.2f}', flush=True)
         if score > top:
@@ -67,7 +69,7 @@ else:
             prompts[v] = model.create_voice_clone_prompt(ref_audio=f'ref/{v}.wav', ref_text=gods[v][2] if v in gods else MED)
         wav = f"out/{l['id']}.wav"
         report[l['id']] = best(lambda: model.generate_voice_clone(text=l['say'], language='German', voice_clone_prompt=prompts[v],
-                                                                  max_new_tokens=600), l['say'], wav)
+                                                                  max_new_tokens=600), l['say'], wav, least=l.get('min', 0))
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-af', 'loudnorm=I=-19:TP=-2,aresample=24000', '-c:a', 'aac',
                         '-b:a', '48k', '-movflags', '+faststart', wav[:-3] + 'm4a'], check=True)
         os.remove(wav)
