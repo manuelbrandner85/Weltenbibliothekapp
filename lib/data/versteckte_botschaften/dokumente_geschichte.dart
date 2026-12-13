@@ -466,8 +466,7 @@ const themaMaerchen = DokumentThema(
           text: 'Peter Pan kämpft gegen Hook. Bild aus der Romanausgabe von '
               '1911.',
           herkunft: 'Francis Donkin Bedford, gemeinfrei',
-          url:
-              'https://commons.wikimedia.org/wiki/File:This_Man_is_Mine.jpg',
+          url: 'https://commons.wikimedia.org/wiki/File:This_Man_is_Mine.jpg',
         ),
       ],
     ),

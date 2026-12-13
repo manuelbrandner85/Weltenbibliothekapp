@@ -16,8 +16,8 @@ const _gold = Color(0xFFEBBE3A);
 const _text = TextStyle(color: Colors.white, fontSize: 16, height: 1.5);
 const _sub = TextStyle(color: Color(0xFFB9B6BE), fontSize: 14, height: 1.4);
 
-void _geh(BuildContext context, Widget screen) => Navigator.push<void>(
-    context, MaterialPageRoute(builder: (_) => screen));
+void _geh(BuildContext context, Widget screen) =>
+    Navigator.push<void>(context, MaterialPageRoute(builder: (_) => screen));
 
 /// All areas of one world.
 class AktenUebersichtScreen extends StatelessWidget {

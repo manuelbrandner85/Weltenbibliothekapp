@@ -99,8 +99,7 @@ const logenFaelle = <BotschaftFall>[
         text: 'Drei Teller an einer Ladentür im marokkanischen Pavillon von '
             'Epcot, Florida.',
         herkunft: 'UpstateNYer, CC BY-SA 3.0',
-        url:
-            'https://commons.wikimedia.org/wiki/File:HiddenMickeyEpcot.JPG',
+        url: 'https://commons.wikimedia.org/wiki/File:HiddenMickeyEpcot.JPG',
       ),
       AktenBild(
         datei: 'botschaften/kreise_teppich.webp',
@@ -198,8 +197,7 @@ const parkFaelle = <BotschaftFall>[
         text: 'Die alte Tür in der Royal Street. Rechts das Schild mit der '
             '33, links das des Restaurants Blue Bayou.',
         herkunft: 'Mxreb0, CC BY-SA 3.0',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Club_33,_Disney_Land.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Club_33,_Disney_Land.jpg',
       ),
       AktenBild(
         datei: 'botschaften/club_33_innen.webp',
