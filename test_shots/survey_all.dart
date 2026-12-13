@@ -27,6 +27,8 @@ import 'package:weltenbibliothek/config/enhanced_app_themes.dart';
 import 'package:weltenbibliothek/screens/energie/deine_muster_screen.dart' as ww1;
 import 'package:weltenbibliothek/screens/vorhang/quellen_muster_screen.dart' as ww2;
 import 'package:weltenbibliothek/screens/vorhang/symbol_ursprung_screen.dart' as ww3;
+import 'package:weltenbibliothek/data/akten/akten_katalog.dart' as ak1;
+import 'package:weltenbibliothek/screens/shared/akten/akten_screen.dart' as ak2;
 import 'package:weltenbibliothek/data/versteckte_botschaften/kapitel.dart' as vb1;
 import 'package:weltenbibliothek/data/versteckte_botschaften/dokumente.dart' as vb4;
 import 'package:weltenbibliothek/screens/vorhang/botschaften/botschaften_screen.dart' as vb2;
@@ -769,6 +771,14 @@ void main() {
           ),
         ),
     'botschaften': () => const vb2.BotschaftenScreen(ohneTor: true),
+    'akten_vorhang': () => const ak2.AktenUebersichtScreen(
+        world: lt.WBWorld.vorhang, title: 'Akten', bereiche: ak1.aktenVorhang),
+    'akten_geheime_orte': () => ak2.AktenBereichScreen(
+        world: lt.WBWorld.materie, bereich: ak1.aktenMaterie.first),
+    'akten_thema_orte': () => ak2.AktenThemaScreen(
+        world: lt.WBWorld.materie, thema: ak1.aktenMaterie.first.themen.first),
+    'akten_thema_orden': () => ak2.AktenThemaScreen(
+        world: lt.WBWorld.vorhang, thema: ak1.aktenVorhang.last.themen.first),
     'botschaften_tor': () => vb2.BotschaftenScreen(geburt: () async => null),
     'botschaften_logen': () =>
         vb2.BotschaftKapitelScreen(kapitel: vb1.disneyKapitel[1]),

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../data/akten/akten_katalog.dart';
 import '../../services/ambient_service.dart';
 import '../../widgets/daily_path_widget.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import '../shared/akten/akten_screen.dart';
 import '../shared/world_news_screen.dart';
 import '../shared/world_saved_screen.dart';
 import '../vorhang/tools/power_tools.dart';
@@ -121,6 +123,16 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
           label: 'Spurensuche',
           sub: 'Zeitleiste zu Person oder Firma',
           onTap: () => _go(const SpurensucheScreen()),
+        ),
+        WBWay(
+          photo: wbToolPhoto('materie_faelle'),
+          icon: Icons.article_outlined,
+          label: 'Akten',
+          sub: 'Geheime Orte mit Originaldokumenten',
+          onTap: () => _go(const AktenUebersichtScreen(
+              world: WBWorld.materie,
+              title: 'Akten',
+              bereiche: aktenMaterie)),
         ),
         WBWay(
           photo: wbToolPhoto('materie_netz'),

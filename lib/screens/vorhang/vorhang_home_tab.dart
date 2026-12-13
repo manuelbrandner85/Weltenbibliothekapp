@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../data/akten/akten_katalog.dart';
 import '../../widgets/daily_practice_card.dart';
 import '../../widgets/daily_revelation_card.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import '../shared/akten/akten_screen.dart';
 import '../shared/world_learn_home.dart';
 import 'botschaften/botschaften_screen.dart';
 import 'tools/koerpersprache_decoder_screen.dart';
@@ -109,6 +111,16 @@ class VorhangHomeTab extends StatelessWidget {
           label: 'Versteckte Botschaften',
           sub: 'Disney: Filme, Logen, Club 33, Propaganda',
           onTap: () => go(const BotschaftenScreen()),
+        ),
+        WBWay(
+          photo: wbToolPhoto('materie_propaganda'),
+          icon: Icons.article_outlined,
+          label: 'Akten',
+          sub: 'Massenlenkung und Geheimbünde',
+          onTap: () => go(const AktenUebersichtScreen(
+              world: WBWorld.vorhang,
+              title: 'Akten',
+              bereiche: aktenVorhang)),
         ),
       ],
     );
