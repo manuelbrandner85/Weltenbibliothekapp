@@ -53,7 +53,6 @@ const symboleAegypten = <Symbolzeichen>[
     kultur: SymbolKultur.aegypten,
     herkunft: 'Altes Ägypten, seit dem Alten Reich',
     zeichen: '𓂀',
-    asset: 'assets/images/icons3d/eye.webp',
     bedeutung:
         'Das Auge des Falkengottes wurde im Kampf gegen Seth verletzt und '
         'wieder geheilt. Udjat heißt „das Heile“. Es schützt Lebende und '

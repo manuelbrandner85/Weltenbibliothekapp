@@ -312,7 +312,6 @@ const symboleChristentum = <Symbolzeichen>[
     herkunft: 'Christliche Kunst seit der Renaissance, im Dreieck seit dem 17. '
         'Jahrhundert',
     zeichen: '👁',
-    asset: 'assets/images/icons3d/eye.webp',
     bedeutung:
         'Das Auge im Dreieck steht für Gott, der alles sieht und für die '
         'Menschen sorgt. Das Dreieck bedeutet die Dreifaltigkeit. Für '
