@@ -578,7 +578,16 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
     final col = werkstattStatusColor(r.status, widget.accent);
     final schritt = (r.step ?? '').isNotEmpty
         ? r.step!
-        : (r.isRunning ? 'Claude arbeitet …' : werkstattStatusLabel(r.status));
+        : switch (r.status) {
+            'paused' => 'Geht später von selbst weiter',
+            'merged' => 'In der App angekommen, sobald du sie neu öffnest',
+            'ready' => 'Fertig gebaut, sieh dir die Vorschau an',
+            'awaiting_answers' => 'Claude braucht deine Antwort',
+            'failed' => 'Hat nicht geklappt',
+            'cancelled' => 'Von dir beendet',
+            'reverted' => 'Der alte Stand ist wieder da',
+            _ => 'Claude arbeitet …',
+          };
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: WBBoxDecoration(
