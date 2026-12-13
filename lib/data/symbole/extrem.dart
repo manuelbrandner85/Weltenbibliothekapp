@@ -1,0 +1,431 @@
+// Symbol-Lexikon, Gruppe „Politische und verbotene Zeichen“. Eigene Texte; Titel und Wikidata-Nummern sind
+// gegen Wikipedia und Wikidata geprüft, Bilder von Wikimedia Commons.
+
+import 'symbol_modell.dart';
+
+const symboleExtrem = <Symbolzeichen>[
+  Symbolzeichen(
+    id: 'extrem_hakenkreuz',
+    name: 'Hakenkreuz',
+    weitere: ['NS-Symbol'],
+    gruppe: 'extrem',
+    kultur: SymbolKultur.europa,
+    herkunft: 'Völkische Bewegung um 1900, NSDAP seit 1920',
+    bedeutung: 'Völkische Gruppen deuteten die alte Swastika als „arisches“ '
+        'Zeichen um. Als Symbol der NSDAP steht es für Diktatur, Krieg und '
+        'den Mord an sechs Millionen Juden und vielen weiteren Menschen.',
+    heute: 'In Deutschland nach § 86a StGB verboten. Erlaubt ist die '
+        'Verwendung zur Aufklärung, in Kunst, Wissenschaft und '
+        'Berichterstattung.',
+    wo: 'In Museen, Gedenkstätten und Geschichtsbüchern',
+    erzaehlt: 'Es soll ein altgermanisches Zeichen der Überlegenheit sein.',
+    bekannt: 'Das Zeichen gibt es in vielen Kulturen, eine „arische Rasse“ gibt '
+        'es nicht. Durchgestrichene Hakenkreuze gegen Nazis sind nach einem '
+        'Urteil des Bundesgerichtshofs von 2007 erlaubt.',
+    aehnlich: ['swastika', 'extrem_ss', 'extrem_sonne'],
+    such: ['verboten', 'nationalsozialismus', '86a'],
+    wiki: 'Swastika',
+    wikidata: 'Q45513',
+    ohneBild: true,
+    rechtshinweis: true,
+  ),
+  Symbolzeichen(
+    id: 'extrem_ss',
+    name: 'SS-Runen',
+    weitere: ['Doppelte Sigrune'],
+    gruppe: 'extrem',
+    kultur: SymbolKultur.europa,
+    herkunft: 'SS, 1930er Jahre',
+    bedeutung: 'Zwei gezackte S-Runen waren das Abzeichen der SS, die '
+        'Konzentrationslager betrieb und Massenmorde verübte.',
+    heute: 'In Deutschland nach § 86a StGB verboten.',
+    wo: 'In Museen und Gedenkstätten',
+    bekannt: 'Der Grafiker Walter Heck zeichnete das Abzeichen Anfang der 1930er '
+        'Jahre. Es hat keine germanische Geschichte.',
+    aehnlich: ['sowilo', 'extrem_hakenkreuz', 'totenkopf'],
+    such: ['verboten', 'runen', '86a'],
+    wiki: 'Schutzstaffel',
+    wikidata: 'Q44687',
+    ohneBild: true,
+    rechtshinweis: true,
+  ),
+  Symbolzeichen(
+    id: 'extrem_sonne',
+    name: 'Schwarze Sonne',
+    weitere: ['Sonnenrad mit zwölf Sigrunen'],
+    gruppe: 'extrem',
+    kultur: SymbolKultur.europa,
+    herkunft: 'Wewelsburg, SS, 1930er und 1940er Jahre',
+    bedeutung: 'Das Bodenornament im Nordturm der Wewelsburg besteht aus zwölf '
+        'Sigrunen. Rechtsextreme nutzen es als Ersatz für das Hakenkreuz.',
+    heute: 'In Deutschland kann die Verwendung je nach Zusammenhang nach § 86a '
+        'StGB strafbar sein.',
+    wo: 'Auf der Wewelsburg, dort mit Erklärung im Museum',
+    erzaehlt: 'Sie gilt als uraltes Geheimzeichen mit magischer Kraft.',
+    bekannt: 'Wie die SS das Ornament nannte, ist nicht bekannt. Den Namen '
+        '„Schwarze Sonne“ bekam es erst durch einen Roman von 1991.',
+    aehnlich: ['extrem_ss', 'sonne'],
+    such: ['wewelsburg', 'sigrune', '86a'],
+    wiki: 'Schwarze Sonne',
+    wikidata: 'Q69264',
+    ohneBild: true,
+    rechtshinweis: true,
+  ),
+  Symbolzeichen(
+    id: 'extrem_odal',
+    name: 'Odalrune mit Füßen',
+    weitere: ['Zeichen der Wiking-Jugend'],
+    gruppe: 'extrem',
+    kultur: SymbolKultur.europa,
+    herkunft: 'NS-Organisationen, später Wiking-Jugend',
+    bedeutung: 'Eine veränderte Odalrune stand im Nationalsozialismus für „Blut '
+        'und Boden“. Die Wiking-Jugend übernahm sie.',
+    heute: 'Als Kennzeichen der 1994 verbotenen Wiking-Jugend nach § 86a StGB '
+        'strafbar.',
+    wo: 'In Verfassungsschutzberichten',
+    bekannt: 'Als Buchstabe in echten alten Inschriften ist die Rune nicht '
+        'verboten. Es kommt auf Form und Zusammenhang an.',
+    aehnlich: ['othala', 'extrem_ss'],
+    such: ['rune', 'verboten', '86a'],
+    wiki: 'Wiking-Jugend',
+    wikidata: 'Q883437',
+    ohneBild: true,
+    rechtshinweis: true,
+  ),
+  Symbolzeichen(
+    id: 'extrem_keltenkreuz',
+    name: 'Keltenkreuz der extremen Rechten',
+    weitere: ['White-Power-Kreuz'],
+    gruppe: 'extrem',
+    kultur: SymbolKultur.weltweit,
+    herkunft: 'Rechtsextreme Szene, seit dem 20. Jahrhundert',
+    bedeutung: 'Ein gleicharmiges Kreuz in einem Kreis steht in der Szene für die '
+        'angebliche Überlegenheit „weißer“ Menschen.',
+    heute: 'In Deutschland kann es strafbar sein, denn es war Zeichen einer '
+        'verbotenen Organisation. Der Bundesgerichtshof bestätigte das '
+        '2008.',
+    wo: 'In Verfassungsschutzberichten',
+    bekannt: 'Irische Hochkreuze und Schmuck ohne diesen Bezug sind nicht '
+        'gemeint.',
+    aehnlich: ['keltenkreuz', 'extrem_hakenkreuz'],
+    such: ['verboten', 'rassismus', '86a'],
+    wiki: 'White Power',
+    wikidata: 'Q27204840',
+    ohneBild: true,
+    rechtshinweis: true,
+  ),
+  Symbolzeichen(
+    id: 'wolfsangel',
+    name: 'Wolfsangel',
+    gruppe: 'extrem',
+    kultur: SymbolKultur.europa,
+    herkunft: 'Jagdgerät und Forstzeichen, Wappen seit dem Mittelalter',
+    bedeutung: 'Der Haken diente zum Fang von Wölfen und stand auf Grenzsteinen '
+        'und in Wappen. Im Krieg nutzte ihn eine SS-Division.',
+    heute: 'In Ortswappen erlaubt. Als Kennzeichen verbotener Gruppen wie der '
+        'Jungen Front nach § 86a StGB strafbar.',
+    wo: 'In Wappen, etwa von Wolfstein',
+    erzaehlt: 'Sie soll eine alte Rune sein.',
+    bekannt: 'In keinem alten Runenalphabet kommt sie vor.',
+    aehnlich: ['eihwaz', 'extrem_odal'],
+    such: ['wolf', 'jagd', '86a'],
+    wiki: 'Wolfsangel',
+    wikidata: 'Q1753856',
+    ohneBild: true,
+    rechtshinweis: true,
+  ),
+  Symbolzeichen(
+    id: 'extrem_zahlen',
+    name: 'Zahlencodes 18, 28 und 88',
+    weitere: ['Szene-Codes'],
+    gruppe: 'extrem',
+    kultur: SymbolKultur.weltweit,
+    herkunft: 'Neonaziszene, seit den 1980er und 1990er Jahren',
+    bedeutung: 'Die Zahlen stehen für Buchstaben im Alphabet: 1 und 8 für die '
+        'Initialen Hitlers, 88 für den verbotenen Gruß, 28 für die '
+        'verbotene Gruppe „Blood and Honour“.',
+    heute: 'Die Codes umgehen Verbote. Je nach Zusammenhang können sie '
+        'trotzdem strafbar sein; viele Zulassungsstellen vergeben solche '
+        'Kennzeichen nicht.',
+    wo: 'Auf Kleidung, Trikots und im Netz',
+    bekannt: 'Nicht jede 88 ist ein Code: In China ist sie eine Glückszahl, und '
+        'viele Menschen sind 1988 geboren.',
+    aehnlich: ['zahl_8', 'extrem_hakenkreuz'],
+    such: ['88', '18', 'code'],
+    wiki: 'Rechtsextreme Symbole und Zeichen',
+    wikidata: 'Q4481602',
+    ohneBild: true,
+    rechtshinweis: true,
+  ),
+  Symbolzeichen(
+    id: 'extrem_is',
+    name: 'Schwarze Fahne des IS',
+    weitere: ['Siegel-Fahne'],
+    gruppe: 'extrem',
+    kultur: SymbolKultur.orient,
+    herkunft: 'Terrororganisation „Islamischer Staat“, seit etwa 2006',
+    bedeutung: 'Die Fahne zeigt einen Teil des Glaubensbekenntnisses und einen '
+        'Kreis, der das Siegel des Propheten nachahmen soll.',
+    heute: 'In Deutschland seit 2014 verboten.',
+    wo: 'In Berichten über Terror',
+    bekannt: 'Muslime in aller Welt lehnen es ab, dass Terroristen ihr '
+        'Bekenntnis benutzen.',
+    aehnlich: ['schahada'],
+    such: ['terror', 'verboten', 'fahne'],
+    wiki: 'Islamischer Staat (Terrororganisation)',
+    wikidata: 'Q2429253',
+    ohneBild: true,
+    rechtshinweis: true,
+  ),
+  Symbolzeichen(
+    id: 'extrem_reichsflagge',
+    name: 'Reichskriegsflagge',
+    weitere: ['Schwarz-weiß-rote Fahnen'],
+    gruppe: 'extrem',
+    kultur: SymbolKultur.europa,
+    herkunft: 'Norddeutscher Bund 1867, Kaiserreich, spätere Fassungen',
+    bedeutung: 'Es gab mehrere Fassungen. Schwarz, Weiß und Rot waren die Farben '
+        'des Kaiserreichs; Rechtsextreme und „Reichsbürger“ zeigen sie '
+        'heute als Absage an die Bundesrepublik.',
+    heute: 'Die Fassung von 1935 mit Hakenkreuz ist verboten. Ältere Fassungen '
+        'sind nicht strafbar, können aber als Ordnungswidrigkeit eingezogen '
+        'werden.',
+    wo: 'Auf Demonstrationen und in Museen',
+    bekannt: 'Die Farben der Demokratie sind Schwarz, Rot und Gold, getragen '
+        'schon 1832 beim Hambacher Fest.',
+    aehnlich: ['adler', 'eisernes_kreuz'],
+    such: ['reichsbürger', 'kaiserreich', 'fahne'],
+    wiki: 'Reichskriegsflagge',
+    wikidata: 'Q527072',
+    ohneBild: true,
+    rechtshinweis: true,
+  ),
+  Symbolzeichen(
+    id: 'extrem_konfoederierte',
+    name: 'Konföderiertenflagge',
+    weitere: ['Südstaatenflagge'],
+    gruppe: 'extrem',
+    kultur: SymbolKultur.amerika,
+    herkunft: 'USA, Bürgerkrieg 1861 bis 1865',
+    bedeutung: 'Ein blaues Kreuz mit Sternen auf Rot war die Kriegsfahne der '
+        'Südstaaten, die für den Erhalt der Sklaverei kämpften.',
+    heute: 'In Deutschland erlaubt, aber oft als rassistisches Zeichen '
+        'gemeint.',
+    wo: 'Auf Konzerten, Motorrädern und Kundgebungen',
+    erzaehlt: 'Sie stehe nur für Heimat und Rebellion.',
+    bekannt: 'Die Südstaaten nannten in ihren Erklärungen selbst die Sklaverei '
+        'als Grund. Im 20. Jahrhundert wurde die Fahne Zeichen gegen die '
+        'Gleichberechtigung.',
+    aehnlich: ['andreaskreuz'],
+    such: ['südstaaten', 'sklaverei', 'rassismus'],
+    wiki: 'Kriegsflaggen der Konföderierten Staaten von Amerika',
+    wikidata: 'Q1788743',
+    ohneBild: true,
+  ),
+  Symbolzeichen(
+    id: 'extrem_graue_woelfe',
+    name: 'Wolfsgruß',
+    weitere: ['Graue Wölfe'],
+    gruppe: 'extrem',
+    kultur: SymbolKultur.orient,
+    herkunft: 'Türkische Ultranationalisten, 1960er Jahre',
+    bedeutung: 'Zeige- und kleiner Finger stehen hoch wie Ohren, die anderen '
+        'bilden die Schnauze. Der Gruß gehört zur rechtsextremen '
+        'Ülkücü-Bewegung.',
+    heute: 'In Österreich verboten, in Deutschland erlaubt und vom '
+        'Verfassungsschutz beobachtet.',
+    wo: 'Auf Kundgebungen und bei Fußballspielen',
+    bekannt: 'Grundschulen nutzen dieselbe Handform als „Leisefuchs“. Viele '
+        'ersetzen ihn deshalb.',
+    aehnlich: ['wolf', 'hand_hoerner'],
+    such: ['türkei', 'nationalismus', 'leisefuchs'],
+    wiki: 'Graue Wölfe',
+    wikidata: 'Q116467884',
+    ohneBild: true,
+  ),
+  Symbolzeichen(
+    id: 'anarchie',
+    name: 'Anarchiezeichen',
+    weitere: ['A im Kreis'],
+    gruppe: 'extrem',
+    kultur: SymbolKultur.europa,
+    herkunft: 'Frankreich und Italien, 1964',
+    bedeutung: 'Das A steht für Anarchie, der Kreis wird als O für Ordnung '
+        'gelesen: Ordnung ohne Herrschaft.',
+    heute: 'Bei anarchistischen Gruppen und im Punk.',
+    wo: 'An Hauswänden und Jacken',
+    erzaehlt: 'Es soll aus dem Spanischen Bürgerkrieg stammen.',
+    bekannt: 'Die heutige Verwendung begann 1964 in einem Pariser Jugendblatt.',
+    aehnlich: ['antifa', 'schwarze_flagge'],
+    such: ['punk', 'freiheit', 'kreis'],
+    wiki: 'Anarchistische Symbolik',
+    wikidata: 'Q486334',
+    bild: Symbolbild(
+      'Anarchy A Stencil.jpg',
+      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Anarchy_A_Stencil.jpg/500px-Anarchy_A_Stencil.jpg',
+      urheber: 'Dfrg.msc',
+      lizenz: 'CC BY-SA 3.0',
+      zeigt: 'Schablonenbild an einer Wand',
+      foto: true,
+      gross: true,
+    ),
+    zeichnung: Symbolbild(
+      'Anarchy-symbol.svg',
+      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Anarchy-symbol.svg/500px-Anarchy-symbol.svg.png',
+      urheber: 'Linuxerist , Froztbyte , Arcy',
+      lizenz: 'Public domain',
+      gross: true,
+    ),
+  ),
+  Symbolzeichen(
+    id: 'antifa',
+    name: 'Antifaschistische Aktion',
+    weitere: ['Zwei Fahnen'],
+    gruppe: 'extrem',
+    kultur: SymbolKultur.europa,
+    herkunft: 'Deutschland, 1932, Neufassung in den 1980er Jahren',
+    bedeutung: 'Zwei Fahnen wehen in einem Ring. Ursprünglich waren beide rot, '
+        'heute steht meist eine schwarze neben einer roten.',
+    heute: 'Bei antifaschistischen Gruppen.',
+    wo: 'Auf Aufklebern und Demonstrationen',
+    erzaehlt: '„Die Antifa“ soll ein Verein mit Vorstand und Bezahlung sein.',
+    bekannt: 'Es gibt viele unabhängige Gruppen und Einzelne, aber keine '
+        'gemeinsame Organisation.',
+    aehnlich: ['anarchie', 'hammer_sichel'],
+    such: ['links', 'fahnen', 'widerstand'],
+    wiki: 'Antifaschistische Aktion',
+    wikidata: 'Q42791778',
+    bild: Symbolbild(
+      'Antifa-Fahne auf Demo in Kiel.jpg',
+      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Antifa-Fahne_auf_Demo_in_Kiel.jpg/500px-Antifa-Fahne_auf_Demo_in_Kiel.jpg',
+      urheber: 'Michael Brandtner',
+      lizenz: 'CC BY 4.0',
+      zeigt: 'Fahne auf einer Demonstration in Kiel, 2025',
+      foto: true,
+      gross: true,
+    ),
+  ),
+  Symbolzeichen(
+    id: 'schwarze_flagge',
+    name: 'Schwarze Flagge',
+    gruppe: 'extrem',
+    kultur: SymbolKultur.weltweit,
+    herkunft: 'Anarchismus, seit den 1880er Jahren',
+    bedeutung: 'Die Fahne ohne Wappen verneint jeden Staat. Schwarz steht dabei '
+        'auch für Trauer und Hunger.',
+    heute: 'Bei anarchistischen Gruppen und in der Schifffahrt als Warnung.',
+    wo: 'Auf Demonstrationen',
+    aehnlich: ['anarchie', 'farbe_schwarz'],
+    such: ['anarchismus', 'trauer'],
+    wiki: 'Schwarze Fahne',
+    wikidata: 'Q1436739',
+    bild: Symbolbild(
+      'Black flag protesters.jpg',
+      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Black_flag_protesters.jpg/500px-Black_flag_protesters.jpg',
+      urheber: 'Sage Ross',
+      lizenz: 'CC BY-SA 2.0',
+      zeigt: 'Demonstrierende mit schwarzer Fahne',
+      foto: true,
+      gross: true,
+    ),
+    zeichnung: Symbolbild(
+      'BlackFlag.svg',
+      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/BlackFlag.svg/500px-BlackFlag.svg.png',
+      urheber: 'Stevo (vectorization)',
+      lizenz: 'Public domain',
+      gross: true,
+    ),
+  ),
+  Symbolzeichen(
+    id: 'erhobene_faust',
+    name: 'Erhobene Faust',
+    gruppe: 'extrem',
+    kultur: SymbolKultur.weltweit,
+    herkunft: 'Arbeiterbewegung, frühes 20. Jahrhundert',
+    bedeutung: 'Fünf Finger werden zusammen zur Kraft. Die Faust steht für '
+        'Widerstand und Zusammenhalt.',
+    heute: 'Bei Gewerkschaften, Frauenbewegung und Black Lives Matter.',
+    wo: 'Auf Plakaten und bei den Olympischen Spielen 1968',
+    bekannt: 'Tommie Smith und John Carlos hoben 1968 in Mexiko die Faust gegen '
+        'Rassismus und mussten abreisen.',
+    aehnlich: ['handschlag', 'roter_stern'],
+    such: ['protest', 'solidarität', '1968'],
+    wiki: 'Erhobene Faust',
+    wikidata: 'Q2543966',
+    bild: Symbolbild(
+      'Spanish War Children (restored).png',
+      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Spanish_War_Children_%28restored%29.png/500px-Spanish_War_Children_%28restored%29.png',
+      urheber: 'Locospotter',
+      lizenz: 'CC BY-SA 3.0',
+      foto: true,
+      gross: true,
+    ),
+  ),
+  Symbolzeichen(
+    id: 'regenbogenfahne',
+    name: 'Regenbogenfahne',
+    weitere: ['Pride-Flagge'],
+    gruppe: 'extrem',
+    kultur: SymbolKultur.weltweit,
+    herkunft: 'Gilbert Baker, San Francisco, 1978',
+    asset: 'assets/images/icons3d/cab_rainbow_cloud.webp',
+    bedeutung: 'Die Farben stehen für die Vielfalt von Menschen und Lebensweisen. '
+        'Jede Farbe hatte bei Baker einen eigenen Sinn, etwa Rot für Leben '
+        'und Grün für Natur.',
+    heute: 'Bei der queeren Bewegung.',
+    wo: 'Auf Paraden und an Rathäusern',
+    bekannt: 'Regenbogenfahnen nutzten auch Bauern im 16. Jahrhundert und die '
+        'italienische Friedensbewegung.',
+    aehnlich: ['taube', 'peace'],
+    such: ['vielfalt', 'liebe', 'pride'],
+    wiki: 'Regenbogenflagge',
+    wikidata: 'Q7676378',
+    bild: Symbolbild(
+      'Rainbow flag in San Francisco.jpg',
+      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Rainbow_flag_in_San_Francisco.jpg/500px-Rainbow_flag_in_San_Francisco.jpg',
+      urheber: 'Burkhard Mücke',
+      lizenz: 'CC BY-SA 4.0',
+      zeigt: 'Flagge am Harvey Milk Plaza in San Francisco',
+      foto: true,
+      gross: true,
+    ),
+    zeichnung: Symbolbild(
+      'Gay Pride Flag.svg',
+      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Gay_Pride_Flag.svg/500px-Gay_Pride_Flag.svg.png',
+      urheber: 'Guanaco and subsequent editors',
+      lizenz: 'Copyrighted free use',
+      gross: true,
+    ),
+  ),
+  Symbolzeichen(
+    id: 'bundschuh',
+    name: 'Bundschuh',
+    gruppe: 'extrem',
+    kultur: SymbolKultur.europa,
+    herkunft: 'Südwestdeutschland, 1493 bis 1517',
+    bedeutung: 'Der geschnürte Schuh des Bauern stand gegen den Stiefel der '
+        'Ritter. Aufständische malten ihn auf ihre Fahnen.',
+    heute: 'In Museen und Ortswappen.',
+    wo: 'In Bruchsal und im Elsass',
+    aehnlich: ['erhobene_faust', 'sense'],
+    such: ['bauernkrieg', 'aufstand', 'schuh'],
+    wiki: 'Bundschuh-Bewegung',
+    wikidata: 'Q786772',
+    bild: Symbolbild(
+      'Parasztok támadása.jpg',
+      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Parasztok_t%C3%A1mad%C3%A1sa.jpg/500px-Parasztok_t%C3%A1mad%C3%A1sa.jpg',
+      urheber: 'Egy XVI. századi augsburgi fametszet után.',
+      lizenz: 'Public domain',
+      zeigt: 'Holzschnitt aus dem 16. Jahrhundert: Bauern mit der Bundschuhfahne '
+          'umringen einen Ritter',
+      foto: true,
+    ),
+    zeichnung: Symbolbild(
+      'Bundschuhfahne (brown-on-white version).svg',
+      klein: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Bundschuhfahne_%28brown-on-white_version%29.svg/500px-Bundschuhfahne_%28brown-on-white_version%29.svg.png',
+      urheber: 'Dahn',
+      lizenz: 'CC BY-SA 4.0',
+      gross: true,
+    ),
+  ),
+];

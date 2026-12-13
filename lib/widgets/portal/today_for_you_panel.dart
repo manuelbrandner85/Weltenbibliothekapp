@@ -64,7 +64,7 @@ class _TodayForYouPanelState extends State<TodayForYouPanel> {
   static const _featureTitles = [
     'OSINT-Recherche',
     'Chakra-Balance',
-    'Symbol-Decoder',
+    'Symbol-Lexikon',
     'Bewusstseins-Atlas',
   ];
   static const _featureSubtitles = [

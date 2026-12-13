@@ -1,5 +1,3 @@
-import 'package:weltenbibliothek/widgets/wb/wb_remote_picture.dart';
-import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
@@ -9,8 +7,8 @@ import '../../../widgets/intel/intel_list_screen.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Tools for Materie and Vorhang. Lobby radar & leaks search (open feeds, key-free) plus two curated
-// knowledge tools: power networks and a symbol database.
+// Tools for Materie and Vorhang. Lobby radar & leaks search (open feeds,
+// key-free) plus curated knowledge about power networks.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const Color _kGold = Color(0xFFFFDE66);
@@ -148,56 +146,6 @@ const List<_Entry> _powerNetworks = [
           'Bekannt für das ritualisierte "Cremation of Care".'),
 ];
 
-const List<_Entry> _symbols = [
-  _Entry(
-      'Auge der Vorsehung',
-      'Allsehendes Auge',
-      'Dreieck mit Auge, umgeben von Strahlen. Ursprünglich christliches '
-          'Dreifaltigkeitssymbol (Gottes Allwissenheit). Später in Freimaurerei '
-          'und auf der US-Dollarnote (Grosses Siegel) verwendet.'),
-  _Entry(
-      'Pyramide / Obelisk',
-      'Macht & Ewigkeit',
-      'Altägyptisches Symbol für Aufstieg, Hierarchie und Unsterblichkeit. '
-          'Die unvollendete Pyramide auf dem Dollar steht für ein "work in progress". '
-          'Obelisken (z.B. Washington Monument) als Macht-Marker im Stadtraum.'),
-  _Entry(
-      'Zirkel & Winkel',
-      'Freimaurerei',
-      'Wichtigstes Symbol der Freimaurer: Winkel (Materie/Erde) und Zirkel '
-          '(Geist/Himmel), oft mit "G" (Geometrie/Gott). Steht für den moralischen '
-          'Selbstbau des Menschen.'),
-  _Entry(
-      'Eule',
-      'Weisheit & Geheimnis',
-      'Symbol der Weisheit (Athene/Minerva), aber auch des Verborgenen und der '
-          'Nacht. Im Bohemian Grove zentrale Figur (Moloch-Eule). Auf dem Dollar '
-          'als verstecktes Detail.'),
-  _Entry(
-      'Pentagramm',
-      'Fünf Elemente',
-      'Fünfzackiger Stern. Aufrecht: Schutz, die fünf Elemente, der Mensch '
-          '(Leonardos vitruvianischer Mann). Umgekehrt: in manchen Strömungen '
-          'als Inversion gedeutet.'),
-  _Entry(
-      'Doppeladler',
-      'Souveränität',
-      'Zweiköpfiger Adler: Herrschaft über Ost und West. Wappen von '
-          'Byzanz, Habsburg, Russland - und Grad 33 des Schottischen Ritus '
-          'der Freimaurerei.'),
-  _Entry(
-      'Ouroboros',
-      'Ewiger Kreislauf',
-      'Sich in den Schwanz beissende Schlange. Symbol für Unendlichkeit, '
-          'zyklische Erneuerung und Einheit von Anfang und Ende. Alchemistisch '
-          'für die Einheit der Materie.'),
-  _Entry(
-      'Hexagramm',
-      'Wie oben so unten',
-      'Sechszackiger Stern aus zwei Dreiecken (Feuer/Wasser, Himmel/Erde). '
-          'Hermetisches Prinzip der Entsprechung; im Judentum Davidstern.'),
-];
-
 /// Macht-Netzwerke — kuratierte Wissens-Datenbank einflussreicher Netzwerke.
 class PowerNetworksScreen extends StatelessWidget {
   const PowerNetworksScreen({super.key});
@@ -213,25 +161,6 @@ class PowerNetworksScreen extends StatelessWidget {
           'Kuratierte Wissens-Datenbank zu real existierenden, einflussreichen '
           'Netzwerken und Organisationen. Sachliche Darstellung - keine '
           'Verschwörungs-Behauptungen. Bilde dir deine eigene Meinung.',
-    );
-  }
-}
-
-/// Symbol-Datenbank — kuratierte Symbol-Bedeutungen.
-class SymbolDatabaseScreen extends StatelessWidget {
-  const SymbolDatabaseScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return _CuratedListScreen(
-      world: WBWorld.vorhang,
-      title: 'Symbol-Datenbank',
-      icon: Icons.auto_awesome_rounded,
-      entries: _symbols,
-      banner:
-          'Kuratierte Sammlung historischer Symbole und ihrer dokumentierten '
-          'Bedeutungen aus Religion, Mythologie und Geheimbünden. '
-          'Kulturhistorischer Kontext - keine Wertung.',
     );
   }
 }
@@ -296,7 +225,6 @@ class _CuratedListScreen extends StatelessWidget {
           collapsedIconColor: _accent,
           tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-          leading: _symbolPicture(e.title),
           title: Text(e.title,
               style: const TextStyle(
                   color: Colors.white,
@@ -322,54 +250,4 @@ class _CuratedListScreen extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Photo or object for a symbol; null for entries without one.
-Widget? _symbolPicture(String title) {
-  if (title == 'Zirkel & Winkel') {
-    return const SizedBox.square(
-      dimension: 48,
-      child: CustomPaint(painter: _SquareAndCompasses()),
-    );
-  }
-  final asset = switch (title) {
-    'Auge der Vorsehung' => 'assets/images/icons3d/eye.webp',
-    'Pyramide / Obelisk' => 'assets/images/icons3d/cab_pyramid.webp',
-    'Eule' => 'assets/images/icons3d/cab_owl.webp',
-    'Pentagramm' => 'assets/images/icons3d/pentagram.webp',
-    'Doppeladler' => 'assets/live/symbol_adler.webp',
-    'Ouroboros' => 'assets/live/symbol_ouro.webp',
-    'Hexagramm' => 'assets/images/icons3d/hexagram.webp',
-    _ => null,
-  };
-  if (asset == null) return null;
-  return ClipRRect(
-    borderRadius: BorderRadius.circular(8),
-    child: WBRemotePicture(
-      asset,
-      width: 48,
-      height: 48,
-      fit: BoxFit.cover,
-      fallback: const SizedBox.square(dimension: 48),
-    ),
-  );
-}
-
-/// Laid out of brass rods.
-class _SquareAndCompasses extends CustomPainter {
-  const _SquareAndCompasses();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    Path line(List<double> p) => Path()
-      ..moveTo(p[0] * size.width, p[1] * size.height)
-      ..lineTo(p[2] * size.width, p[3] * size.height)
-      ..lineTo(p[4] * size.width, p[5] * size.height);
-    craftRod(canvas, line([0.08, 0.42, 0.5, 0.92, 0.92, 0.42]), 5,
-        metal: WBMetal.silber);
-    craftRod(canvas, line([0.18, 0.88, 0.5, 0.08, 0.82, 0.88]), 5);
-  }
-
-  @override
-  bool shouldRepaint(_SquareAndCompasses old) => false;
 }

@@ -153,7 +153,7 @@ class ResearchHubScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, color: color, size: 54),
+            Icon(icon, color: color, size: 40),
             const Spacer(),
             Text(
               title,

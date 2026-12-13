@@ -8,12 +8,10 @@ import '../../widgets/wb/wb_world_home.dart';
 import '../shared/world_learn_home.dart';
 import 'botschaften/botschaften_screen.dart';
 import 'tools/koerpersprache_decoder_screen.dart';
-import 'tools/power_tools.dart';
 import 'vorhang_symbol_decoder_screen.dart';
 import 'see_through_screen.dart';
 import 'manipulation_detector_screen.dart';
 import 'quellen_muster_screen.dart';
-import 'symbol_ursprung_screen.dart';
 import 'unseen/unseen_screen.dart';
 import '../shared/lehre_screens.dart';
 
@@ -60,7 +58,7 @@ class VorhangHomeTab extends StatelessWidget {
           photo: wbToolPhoto('vorhang_decoder'),
           icon: Icons.visibility_outlined,
           label: 'Symbole',
-          sub: 'Zeichen und Logos deuten',
+          sub: 'Lexikon mit Herkunft und Bedeutung',
           onTap: () => go(const VorhangSymbolDecoderScreen()),
         ),
         WBWay(
@@ -74,7 +72,7 @@ class VorhangHomeTab extends StatelessWidget {
           photo: wbToolPhoto('vorhang_werkzeuge'),
           icon: Icons.manage_search_rounded,
           label: 'Werkzeuge',
-          sub: 'Tricks erkennen, Symbole nachschlagen',
+          sub: 'Tricks und Druckmittel erkennen',
           onTap: () => go(
             WBWayList(
               world: WBWorld.vorhang,
@@ -86,20 +84,6 @@ class VorhangHomeTab extends StatelessWidget {
                   label: 'Durchschaut?',
                   sub: 'Tricks aus dem Alltag erkennen',
                   onTap: () => go(const SeeThroughScreen()),
-                ),
-                WBWay(
-                  photo: wbToolPhoto('vorhang_symbole'),
-                  icon: Icons.category_outlined,
-                  label: 'Symbol-Datenbank',
-                  sub: 'Historische Symbole zum Nachschlagen',
-                  onTap: () => go(const SymbolDatabaseScreen()),
-                ),
-                WBWay(
-                  photo: wbToolPhoto('vorhang_symbole'),
-                  icon: Icons.account_tree_outlined,
-                  label: 'Symbol-Ursprung',
-                  sub: 'Woher ein Zeichen kommt, mit Quellen',
-                  onTap: () => go(const SymbolUrsprungScreen()),
                 ),
                 WBWay(
                   photo: wbToolPhoto('vorhang_detektor'),

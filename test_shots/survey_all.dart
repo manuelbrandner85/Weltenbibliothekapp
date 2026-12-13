@@ -203,6 +203,9 @@ import 'package:weltenbibliothek/screens/vorhang/vorhang_map_tab.dart' as s159;
 import 'package:weltenbibliothek/screens/vorhang/vorhang_modules_screen.dart' as s160;
 import 'package:weltenbibliothek/screens/vorhang/vorhang_research_tab.dart' as s161;
 import 'package:weltenbibliothek/screens/vorhang/vorhang_symbol_decoder_screen.dart' as s162;
+import 'package:weltenbibliothek/data/symbole/symbol_lexikon.dart' as sy1;
+import 'package:weltenbibliothek/screens/vorhang/symbole/symbol_liste_screen.dart' as sy2;
+import 'package:weltenbibliothek/screens/vorhang/symbole/symbol_detail_screen.dart' as sy3;
 import 'package:weltenbibliothek/screens/vorhang_modul_screen.dart' as s163;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -866,13 +869,28 @@ void main() {
     'power_tools_lobbyradarscreen': () => const s156.LobbyRadarScreen(),
     'power_tools_leakssearchscreen': () => const s156.LeaksSearchScreen(),
     'power_tools_powernetworksscreen': () => const s156.PowerNetworksScreen(),
-    'power_tools_symboldatabasescreen': () => const s156.SymbolDatabaseScreen(),
     'vorhang_community_tab': () => const s157.VorhangCommunityTab(),
     'vorhang_home_tab': () => const s158.VorhangHomeTab(),
     'vorhang_map_tab': () => const s159.VorhangMapTab(),
     'vorhang_modules': () => const s160.VorhangModulesScreen(),
     'vorhang_research_tab': () => const s161.VorhangResearchTab(),
     'vorhang_symbol_decoder': () => const s162.VorhangSymbolDecoderScreen(),
+    'symbole_gruppe': () => sy2.SymbolListeScreen(
+        titel: sy1.symbolGruppe('aegypten')!.name,
+        symbole: sy1.symbolGruppe('aegypten')!.symbole),
+    'symbole_kultur_liste': () => sy2.SymbolListeScreen(
+        titel: 'Nordeuropa',
+        alsListe: true,
+        symbole: [
+          for (final s in sy1.alleSymbole)
+            if (s.kultur == sy1.SymbolKultur.nordeuropa) s,
+        ]),
+    'symbole_detail': () =>
+        sy3.SymbolDetailScreen(symbol: sy1.symbolNachId('auge_vorsehung')!),
+    'symbole_detail_ohne_bild': () =>
+        sy3.SymbolDetailScreen(symbol: sy1.symbolNachId('wolfsangel')!),
+    'symbole_detail_zirkel': () =>
+        sy3.SymbolDetailScreen(symbol: sy1.symbolNachId('zirkel_winkel')!),
     'vorhang_modul': () => const s163.VorhangModulScreen(),
     for (final welt in const ['materie', 'energie', 'vorhang', 'ursprung'])
       'buecher_regal_$welt': () => _regal(welt),
@@ -1071,6 +1089,8 @@ void main() {
         'gematria_calculator', 'chakra_calculator', 'kabbalah_calculator',
         'archetype_calculator', 'hermetic_calculator', 'energie_day',
         'deine_muster', 'uebung_tag', 'god_chat_isis', 'symbol_ursprung',
+        'vorhang_symbol_decoder', 'symbole_gruppe', 'symbole_kultur_liste',
+        'symbole_detail', 'symbole_detail_ohne_bild', 'symbole_detail_zirkel',
         'alt_text', 'wortlinie', 'draussen', 'wissenskarte',
         'buecher_regal_materie', 'buecher_regal_energie',
         'buecher_regal_vorhang', 'buecher_regal_ursprung', 'buecher_liste',

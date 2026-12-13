@@ -76,6 +76,7 @@ import { handlePushRoutes } from './src/routes/push.js';
 import { handleRechercheRoutes } from './src/routes/recherche.js';
 import { handleRechercheTiefRoutes } from './src/routes/recherche_tief.js';
 import { handleStatisticsRoutes } from './src/routes/statistics.js';
+import { handleSymboleRoutes } from './src/routes/symbole.js';
 import { handleVorhangDetectorRoutes } from './src/routes/vorhang_detector.js';
 import { handleSpurensucheRoutes } from './src/routes/spurensuche.js';
 import { handleWissenRoutes } from './src/routes/wissen.js';
@@ -219,6 +220,12 @@ export default {
     // "Lebendiger Planet": species, sky, APOD, natural events, quakes, volcanoes, languages.
     {
       const _r = await handlePlanetRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
+
+    // Symbol lexicon: live lookup (Wikidata, Wikipedia, Commons).
+    {
+      const _r = await handleSymboleRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;
     }
 
