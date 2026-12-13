@@ -1,15 +1,15 @@
 mark_aurel: 13 Kapitel, 251513 Zeichen
 angelus_silesius: 4 Kapitel, 32095 Zeichen
-machiavelli_fuerst: 28 Kapitel, 230825 Zeichen, geprüfte Fassung
+machiavelli_fuerst: geprüfte Fassung, bleibt
 clausewitz_vom_kriege: 10 Kapitel, 138866 Zeichen
-einstein_planck: 2 Kapitel, 61781 Zeichen, geprüfte Fassung
-tabula_smaragdina: 1 Kapitel, 1811 Zeichen, geprüfte Fassung
+einstein_planck: geprüfte Fassung, bleibt
+tabula_smaragdina: geprüfte Fassung, bleibt
 tao_te_king: 81 Kapitel, 109970 Zeichen
 i_ging: 64 Kapitel, 64453 Zeichen
 platon_atlantis: 27 Kapitel, 270668 Zeichen
 upanishaden: 70 Kapitel, 258759 Zeichen
-rosenkreuzer: 7 Kapitel, 197033 Zeichen, geprüfte Fassung
-humboldt_kosmos: 61 Kapitel, 606859 Zeichen, geprüfte Fassung
-gracian_handorakel: 300 Kapitel, 231577 Zeichen, geprüfte Fassung
-schopenhauer_recht: 37 Kapitel, 65084 Zeichen, geprüfte Fassung
-le_bon_massen: 15 Kapitel, 282520 Zeichen, geprüfte Fassung
+rosenkreuzer: geprüfte Fassung, bleibt
+humboldt_kosmos: geprüfte Fassung, bleibt
+gracian_handorakel: geprüfte Fassung, bleibt
+schopenhauer_recht: geprüfte Fassung, bleibt
+le_bon_massen: geprüfte Fassung, bleibt
