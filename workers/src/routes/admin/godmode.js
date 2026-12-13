@@ -1369,166 +1369,10 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
             ? 'KI-Vorschlag'
             : (source === 'chat' ? 'Chat-Dialog' : 'Manuell');
 
-          // KI expandiert die Beschreibung zu praezisen Implementierungsdetails
-          // damit Claude Code den Auftrag ohne Rueckfragen umsetzen kann.
-          // Robuste Multi-Provider-Kette (Groq -> Cerebras -> OpenRouter ->
-          // Workers-AI) + garantierter Fallback: der Auftrag MUSS immer praezise
-          // formuliert sein, sonst bricht der Builder mit "Auftrag praezisieren" ab.
-          let implDetails = null;
-          // Balanced-brace Extraktion (robuster als Regex bei verschachteltem JSON).
-          const extractJsonObject = (raw) => {
-            if (!raw) return null;
-            const s = String(raw);
-            const a = s.indexOf('{');
-            const b = s.lastIndexOf('}');
-            if (a === -1 || b <= a) return null;
-            try { return JSON.parse(s.slice(a, b + 1)); } catch (_) { return null; }
-          };
-          // Volles Codebase-Verstaendnis: Live-Dateibaum (lib/) vom Repo holen,
-          // damit die KI die betroffenen Dateien praezise + real benennt.
-          let appStructure = '';
-          try {
-            const tr = await fetch(
-              `https://api.github.com/repos/${ghRepo}/git/trees/HEAD?recursive=1`,
-              {
-                headers: {
-                  Authorization: `Bearer ${ghPat}`,
-                  Accept: 'application/vnd.github+json',
-                  'User-Agent': 'weltenbibliothek-godmode/1.0',
-                },
-              });
-            if (tr.ok) {
-              const td = await tr.json().catch(() => null);
-              const paths = (td?.tree || [])
-                .map((n) => n && n.path)
-                .filter((p) => typeof p === 'string' && p.startsWith('lib/') && p.endsWith('.dart'));
-              const screens = paths.filter((p) => p.startsWith('lib/screens/')).slice(0, 140);
-              const services = paths.filter((p) => p.startsWith('lib/services/')).slice(0, 90);
-              if (screens.length || services.length) {
-                appStructure = 'Screens:\n' + screens.join('\n') +
-                  '\nServices:\n' + services.join('\n');
-              }
-            }
-          } catch (_) {}
-
-          try {
-            const implPrompt =
-              GODMODE_ARCHITECT_PERSONA +
-              'Analysiere diesen God-Mode-Auftrag und generiere praezise ' +
-              'Implementierungsdetails damit Claude Code autonom umsetzen kann.\n\n' +
-              `Titel: ${title}\nTyp: ${TYPE_LABELS[wbType] || 'Verbesserung'}\n` +
-              `Bereich: ${CAT_LABELS[category]}\nBeschreibung:\n${(description || title).slice(0, 800)}\n\n` +
-              (appStructure
-                ? ('Echte Projektdateien (live, waehle affected_files NUR hieraus):\n' +
-                    appStructure + '\n\n')
-                : ('Vorhandene Screens (lib/screens/): energie/chakra_hub_screen.dart, ' +
-                    'vorhang/vorhang_modul_screen.dart, materie/recherche_screen.dart, ' +
-                    'ursprung/ (mehrere), shared/world_admin_dashboard.dart.\n' +
-                    'Vorhandene Services (lib/services/): mentor_service.dart, ' +
-                    'gamification_service.dart, godmode_service.dart, admin_api_client.dart.\n\n')) +
-              'Sei konkret und umsetzbar. Wenn der Auftrag vage ist, triff sinnvolle, zum ' +
-              'bestehenden Code passende Annahmen statt Platzhalter. Mindestens 3 testbare ' +
-              'Abnahmekriterien -- davon MINDESTENS eines aus Sicht des Menschen, der die App ' +
-              'nutzt (was sieht/kann er danach konkret, nicht nur "Code kompiliert").\n' +
-              'Antworte NUR als JSON ohne Markdown, keine Erklaerungen:\n' +
-              '{"affected_files":["lib/pfad/datei.dart","lib/pfad/datei2.dart"],' +
-              '"acceptance_criteria":["[ ] Konkretes Kriterium 1 (testbar)",' +
-              '"[ ] Konkretes Kriterium 2","[ ] Konkretes Kriterium 3"],' +
-              '"implementation_notes":"2-3 Saetze wichtige Hinweise zur Umsetzung",' +
-              '"out_of_scope":"Was explizit NICHT geaendert werden soll"}';
-
-            // OpenAI-kompatibler Aufruf (Mistral bewusst NICHT in der Kette).
-            const oaiEnrich = async (url, key, model) => {
-              if (!key) return null;
-              try {
-                const r = await fetch(url, {
-                  method: 'POST',
-                  headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    model,
-                    messages: [{ role: 'user', content: implPrompt }],
-                    max_tokens: 800, temperature: 0.2,
-                    ...(model === GROQ_MODEL && groqOptions(800)),
-                  }),
-                });
-                if (!r.ok) return null;
-                const d = await r.json().catch(() => null);
-                return d?.choices?.[0]?.message?.content || null;
-              } catch (_) { return null; }
-            };
-
-            const attempts = [
-              () => oaiEnrich('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL),
-              () => oaiEnrich('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, 'llama-3.3-70b'),
-              () => oaiEnrich('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct:free'),
-              async () => {
-                if (!env.AI) return null;
-                try {
-                  const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-                    messages: [{ role: 'user', content: implPrompt }],
-                    max_tokens: 800,
-                  });
-                  return ar?.response || null;
-                } catch (_) { return null; }
-              },
-            ];
-
-            for (const attempt of attempts) {
-              const parsed = extractJsonObject(await attempt());
-              if (parsed &&
-                  (Array.isArray(parsed.affected_files) ||
-                   Array.isArray(parsed.acceptance_criteria))) {
-                implDetails = parsed;
-                break;
-              }
-            }
-          } catch (_) {}
-
-          // Garantierter Fallback: auch wenn ALLE LLMs ausfallen, bekommt der
-          // Builder eine praezise, testbare Struktur statt nur den Rohtext --
-          // damit nie "Auftrag praezisieren" zurueckkommt.
-          if (!implDetails || (!Array.isArray(implDetails.acceptance_criteria) &&
-                               !Array.isArray(implDetails.affected_files))) {
-            implDetails = {
-              acceptance_criteria: [
-                '[ ] Auftrag wie im Abschnitt "Auftrag" beschrieben vollstaendig umgesetzt',
-                '[ ] Neue/geaenderte UI in der App registriert und erreichbar (Route/Tab/Button)',
-                '[ ] flutter analyze = 0 Errors, dart format . angewendet',
-                '[ ] Aenderung manuell nachvollziehbar (Fundort im PR-Body genannt)',
-              ],
-              implementation_notes:
-                'Fehlende Details mit sinnvollen, zum bestehenden Code passenden Annahmen ' +
-                'fuellen, diese im PR-Body dokumentieren und TROTZDEM vollstaendig umsetzen. ' +
-                'Keine Rueckfragen, kein Abbruch wegen Unklarheit.',
-            };
-          }
-
-          // Kontext-Anreicherung (RAG-light): relevante Datei-Ausschnitte aus dem
-          // Repo anhaengen, damit Claude zielgenau baut (weniger Fehlversuche).
-          let codeContext = '';
-          try {
-            const files = Array.isArray(implDetails?.affected_files)
-              ? implDetails.affected_files.slice(0, 3)
-              : [];
-            for (const f of files) {
-              if (typeof f !== 'string' || !f.startsWith('lib/')) continue;
-              const cr = await fetch(
-                `https://api.github.com/repos/${ghRepo}/contents/${f.split('/').map(encodeURIComponent).join('/')}`,
-                {
-                  headers: {
-                    Authorization: `Bearer ${ghPat}`,
-                    Accept: 'application/vnd.github.raw',
-                    'User-Agent': 'weltenbibliothek-godmode/1.0',
-                  },
-                });
-              if (!cr.ok) continue;
-              let txt = await cr.text().catch(() => '');
-              if (!txt) continue;
-              // Auf die ersten ~120 Zeilen / 4000 Zeichen kuerzen (Issue-Limit schonen).
-              txt = txt.split('\n').slice(0, 120).join('\n').slice(0, 4000);
-              codeContext += `\n### ${f}\n\`\`\`dart\n${txt}\n\`\`\`\n`;
-            }
-          } catch (_) {}
+          // Claude bekommt die eigenen Worte des Admins. Frueher hat eine kleine
+          // Gratis-KI Dateien und Wuensche dazuerfunden; Claude sieht selbst im
+          // Code nach.
+          const eigeneWorte = String(body.eigene_worte || '').trim().slice(0, 6000);
 
           // Lernender Feedback-Loop: aus der Historie lernen. Zieht zuletzt
           // erfolgreich gemergte (Vorbilder) + gescheiterte Auftraege (Fehler
@@ -1570,39 +1414,14 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
             `**Bereich:** ${CAT_LABELS[category]}`,
             `**Quelle:** ${srcLabel}`,
             '',
-            '## Auftrag',
-            description || title,
+            ...(source === 'ai_suggestion'
+              ? ['## Vorschlag, den der Admin ausgewählt hat', description || title]
+              : ['## Eigene Worte des Admins', eigeneWorte || description || title]),
             '',
+            ...(eigeneWorte && description && description !== eigeneWorte
+              ? ['## KI-Zusammenfassung des Gesprächs (nur eine Deutung)', description, '']
+              : []),
           ];
-          if (Array.isArray(implDetails?.affected_files) && implDetails.affected_files.length) {
-            bodyParts.push('## Betroffene Dateien');
-            for (const f of implDetails.affected_files) bodyParts.push(`- \`${f}\``);
-            bodyParts.push('');
-          }
-          if (Array.isArray(implDetails?.acceptance_criteria) && implDetails.acceptance_criteria.length) {
-            bodyParts.push('## Abnahmekriterien');
-            for (const c of implDetails.acceptance_criteria) bodyParts.push(String(c));
-            bodyParts.push('');
-          }
-          if (implDetails?.implementation_notes) {
-            bodyParts.push('## Implementierungshinweise');
-            bodyParts.push(String(implDetails.implementation_notes));
-            bodyParts.push('');
-          }
-          if (implDetails?.out_of_scope) {
-            bodyParts.push('## Nicht aendern (Out of Scope)');
-            bodyParts.push(String(implDetails.out_of_scope));
-            bodyParts.push('');
-          }
-          if (codeContext) {
-            bodyParts.push(
-              '## Code-Kontext (Auszug, Stand bei Auftragserstellung)',
-              'Nutze diese vorhandenen Dateien als Ausgangspunkt -- passe dich dem ' +
-                'bestehenden Stil an, erfinde keine Strukturen neu:',
-              codeContext,
-              '',
-            );
-          }
           if (historyContext) {
             bodyParts.push(historyContext, '');
           }
@@ -1692,7 +1511,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
           if (!orig.issue_number) return errorResponse('Auftrag hat kein Issue.', 409, 'no_issue');
           const planApproved = orig.skip_plan === true ||
             (Array.isArray(orig.answers) && orig.answers.length > 0) ||
-            ['failed', 'ready', 'pr_open', 'cancelled'].includes(orig.status) && !!orig.plan;
+            ['failed', 'ready', 'pr_open', 'cancelled', 'paused'].includes(orig.status) && !!orig.plan;
           await fetch(`https://api.github.com/repos/${repo}/issues/${orig.issue_number}`, {
             method: 'PATCH',
             headers: {
@@ -1708,7 +1527,8 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
               headers: { ...svcHeaders, Prefer: 'return=minimal' },
               body: JSON.stringify({
                 status: planApproved ? 'building' : 'planning',
-                progress: 2, step: 'Startet neu', error: null,
+                progress: planApproved ? 15 : 2, step: 'Startet neu', error: null,
+                attempts: 0, resume_at: null, heartbeat_at: new Date().toISOString(),
               }),
             }
           ).catch(() => {});

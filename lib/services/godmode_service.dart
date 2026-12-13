@@ -219,6 +219,16 @@ class GodModeRequest {
   final List<String> images;
   final bool skipPlan;
   final int? revertPr;
+  // v175: Schritte, Wuensche und Aenderungen in Alltagssprache, Teile, Pause.
+  final List<WerkstattSchritt> steps;
+  final List<WerkstattWunsch> wishes;
+  final List<WerkstattAenderung> changes;
+  final List<WerkstattTeil> parts;
+  final String? ruleSuggestion;
+  final String? liveCheck;
+  final DateTime? resumeAt;
+  final DateTime? warteBis;
+  final int? partNo;
 
   const GodModeRequest({
     required this.id,
@@ -245,6 +255,15 @@ class GodModeRequest {
     this.images = const [],
     this.skipPlan = false,
     this.revertPr,
+    this.steps = const [],
+    this.wishes = const [],
+    this.changes = const [],
+    this.parts = const [],
+    this.ruleSuggestion,
+    this.liveCheck,
+    this.resumeAt,
+    this.warteBis,
+    this.partNo,
   });
 
   factory GodModeRequest.fromJson(Map<String, dynamic> j) => GodModeRequest(
@@ -272,7 +291,19 @@ class GodModeRequest {
         images: WerkstattBild.listFrom(j['images']).map((b) => b.path).toList(),
         skipPlan: j['skip_plan'] == true,
         revertPr: j['revert_pr'] is int ? j['revert_pr'] as int : null,
+        steps: WerkstattSchritt.listFrom(j['steps']),
+        wishes: WerkstattWunsch.listFrom(j['wishes']),
+        changes: WerkstattAenderung.listFrom(j['changes']),
+        parts: WerkstattTeil.listFrom(j['parts']),
+        ruleSuggestion: _text(j['rule_suggestion']),
+        liveCheck: _text(j['live_check']),
+        resumeAt: DateTime.tryParse('${j['resume_at'] ?? ''}')?.toLocal(),
+        warteBis: DateTime.tryParse('${j['warte_bis'] ?? ''}')?.toLocal(),
+        partNo: j['part_no'] is int ? j['part_no'] as int : null,
       );
+
+  static String? _text(dynamic v) =>
+      v is String && v.trim().isNotEmpty ? v.trim() : null;
 
   static int _int(dynamic v) {
     if (v is int) return v.clamp(0, 100);
@@ -289,6 +320,14 @@ class GodModeRequest {
         'checking'
       }.contains(status);
   bool get waitsForAnswers => status == 'awaiting_answers';
+  bool get isPaused => status == 'paused';
+
+  /// Claude ist noch da und macht nach der Antwort sofort weiter.
+  bool get wartetLive =>
+      waitsForAnswers && (warteBis?.isAfter(DateTime.now()) ?? false);
+
+  /// Das Update ist unterwegs, die Kontrolle laeuft noch.
+  bool get wirdVerteilt => isLive && liveCheck == 'laeuft';
   bool get isReady => status == 'ready';
   bool get isLive => status == 'merged';
   bool get isFailed => status == 'failed' || status == 'rejected';
@@ -307,8 +346,14 @@ class WerkstattFrage {
   final String frage;
   final String vorschlag;
   final String antwort;
+
+  /// Fertige Antworten zum Antippen (kann leer sein).
+  final List<String> optionen;
   const WerkstattFrage(
-      {required this.frage, this.vorschlag = '', this.antwort = ''});
+      {required this.frage,
+      this.vorschlag = '',
+      this.antwort = '',
+      this.optionen = const []});
 
   static List<WerkstattFrage> listFrom(dynamic raw) {
     if (raw is! List) return const [];
@@ -318,6 +363,12 @@ class WerkstattFrage {
               frage: '${m['frage'] ?? ''}'.trim(),
               vorschlag: '${m['vorschlag'] ?? ''}'.trim(),
               antwort: '${m['antwort'] ?? ''}'.trim(),
+              optionen: m['optionen'] is List
+                  ? (m['optionen'] as List)
+                      .map((o) => '$o'.trim())
+                      .where((o) => o.isNotEmpty)
+                      .toList()
+                  : const [],
             ))
         .where((q) => q.frage.isNotEmpty)
         .toList();
@@ -357,20 +408,135 @@ class WerkstattCheck {
 class WerkstattBild {
   final String name;
   final String path;
-  const WerkstattBild(this.name, this.path);
+
+  /// So sah es vor der Aenderung aus.
+  final bool vorher;
+  const WerkstattBild(this.name, this.path, {this.vorher = false});
 
   static List<WerkstattBild> listFrom(dynamic raw) {
     if (raw is! List) return const [];
     final out = <WerkstattBild>[];
     for (final e in raw) {
       if (e is Map && e['path'] is String) {
-        out.add(WerkstattBild('${e['name'] ?? ''}', e['path'] as String));
+        out.add(WerkstattBild('${e['name'] ?? ''}', e['path'] as String,
+            vorher: e['vorher'] == true));
       } else if (e is String && e.isNotEmpty) {
         out.add(WerkstattBild('', e));
       }
     }
     return out;
   }
+}
+
+List<Map<String, dynamic>> _maps(dynamic raw) => raw is List
+    ? raw.whereType<Map>().map((m) => Map<String, dynamic>.from(m)).toList()
+    : const [];
+
+String _s(dynamic v) => v == null ? '' : '$v'.trim();
+
+/// Ein Schritt der Liste zum Abhaken: offen | laeuft | fertig.
+class WerkstattSchritt {
+  final String text;
+  final String status;
+  const WerkstattSchritt(this.text, this.status);
+  bool get fertig => status == 'fertig';
+  bool get laeuft => status == 'laeuft';
+
+  static List<WerkstattSchritt> listFrom(dynamic raw) => _maps(raw)
+      .map((m) => WerkstattSchritt(_s(m['text']), _s(m['status'])))
+      .where((s) => s.text.isNotEmpty)
+      .toList();
+}
+
+/// Ein Wunsch aus dem Auftrag und ob er erfuellt ist.
+class WerkstattWunsch {
+  final String wunsch;
+  final String status; // erledigt | teilweise | offen
+  final String grund;
+  final String bild;
+  const WerkstattWunsch(this.wunsch, this.status,
+      {this.grund = '', this.bild = ''});
+  bool get erledigt => status == 'erledigt';
+
+  static List<WerkstattWunsch> listFrom(dynamic raw) => _maps(raw)
+      .map((m) => WerkstattWunsch(_s(m['wunsch']), _s(m['status']),
+          grund: _s(m['grund']), bild: _s(m['bild'])))
+      .where((w) => w.wunsch.isNotEmpty)
+      .toList();
+}
+
+/// Eine Aenderung in Alltagssprache: was war, was ist jetzt, wo.
+class WerkstattAenderung {
+  final String titel;
+  final String vorher;
+  final String jetzt;
+  final String wo;
+  final String bild;
+  const WerkstattAenderung(
+      {required this.titel,
+      this.vorher = '',
+      this.jetzt = '',
+      this.wo = '',
+      this.bild = ''});
+
+  static List<WerkstattAenderung> listFrom(dynamic raw) => _maps(raw)
+      .map((m) => WerkstattAenderung(
+          titel: _s(m['titel']),
+          vorher: _s(m['vorher']),
+          jetzt: _s(m['jetzt']),
+          wo: _s(m['wo']),
+          bild: _s(m['bild'])))
+      .where((a) => a.titel.isNotEmpty)
+      .toList();
+}
+
+/// Ein Teil eines grossen Auftrags.
+class WerkstattTeil {
+  final String titel;
+  final String auftrag;
+  const WerkstattTeil(this.titel, this.auftrag);
+
+  static List<WerkstattTeil> listFrom(dynamic raw) => _maps(raw)
+      .map((m) => WerkstattTeil(_s(m['titel']), _s(m['auftrag'])))
+      .where((x) => x.titel.isNotEmpty)
+      .toList();
+}
+
+/// Eine Zeile im Tagebuch eines Auftrags.
+class WerkstattEreignis {
+  final int id;
+  final String kind;
+  final String text;
+  final String detail;
+  final DateTime? wann;
+  final bool gelesen;
+  const WerkstattEreignis(
+      {required this.id,
+      required this.kind,
+      required this.text,
+      this.detail = '',
+      this.wann,
+      this.gelesen = false});
+
+  bool get vonMir => kind == 'nachricht' || kind == 'frage';
+
+  static List<WerkstattEreignis> listFrom(dynamic raw) => _maps(raw)
+      .map((m) => WerkstattEreignis(
+          id: m['id'] is num ? (m['id'] as num).toInt() : 0,
+          kind: _s(m['kind']),
+          text: _s(m['text']),
+          detail: _s(m['detail']),
+          wann: DateTime.tryParse(_s(m['created_at']))?.toLocal(),
+          gelesen: m['gelesen_at'] != null))
+      .where((e) => e.text.isNotEmpty)
+      .toList();
+}
+
+/// Auftrag und neue Tagebuchzeilen in einem Abruf.
+class WerkstattVerlauf {
+  final GodModeRequest request;
+  final List<WerkstattEreignis> events;
+  const WerkstattVerlauf(this.request, [this.events = const []]);
 }
 
 /// Projektregel, die jeder Werkstatt-Auftrag beachtet.
@@ -702,6 +868,7 @@ class GodModeService {
     String source = 'manual',
     bool skipPlan = false,
     List<String> images = const [],
+    String eigeneWorte = '',
   }) async {
     try {
       final data = await AdminApiClient.instance.postJson(
@@ -715,6 +882,7 @@ class GodModeService {
           'source': source,
           if (skipPlan) 'skip_plan': true,
           if (images.isNotEmpty) 'images': images,
+          if (eigeneWorte.trim().isNotEmpty) 'eigene_worte': eigeneWorte.trim(),
         },
         timeout: const Duration(seconds: 30),
       );
@@ -728,10 +896,7 @@ class GodModeService {
       if (kDebugMode) {
         debugPrint('godmode.submit: ${e.statusCode} ${e.bodySnippet}');
       }
-      final msg = e.bodySnippet.contains('godmode_pat_missing')
-          ? 'GitHub-PAT fehlt im Worker -- bitte GH_PAT setzen + Worker deployen.'
-          : 'Auftrag fehlgeschlagen (${e.statusCode}).';
-      return GodModeSubmitResult(success: false, message: msg);
+      return GodModeSubmitResult(success: false, message: e.grund);
     } catch (e) {
       if (kDebugMode) debugPrint('godmode.submit: $e');
       return const GodModeSubmitResult(
@@ -976,8 +1141,7 @@ class GodModeService {
       if (kDebugMode) {
         debugPrint('godmode.retryRequest: ${e.statusCode} ${e.bodySnippet}');
       }
-      return GodModeSubmitResult(
-          success: false, message: 'Fehler (${e.statusCode}).');
+      return GodModeSubmitResult(success: false, message: e.grund);
     } catch (e) {
       if (kDebugMode) debugPrint('godmode.retryRequest: $e');
       return const GodModeSubmitResult(
@@ -987,28 +1151,68 @@ class GodModeService {
 
   // ─────────────── Werkstatt (v150) ───────────────────────────────────
 
-  /// Fehlertext des Workers lesbar machen ({"error": "..."}).
-  static String _workerMessage(AdminApiException e, String fallback) {
-    final m = RegExp(r'"error"\s*:\s*"([^"]+)"').firstMatch(e.bodySnippet);
-    if (m != null) return m.group(1)!;
-    if (e.statusCode == 0) return 'Keine Verbindung. Bitte nochmal versuchen.';
-    return '$fallback (${e.statusCode}).';
-  }
-
   static Future<WerkstattErgebnis> _action(
       String path, Map<String, dynamic> body, String okText) async {
     try {
-      await AdminApiClient.instance.postJson(path,
+      final data = await AdminApiClient.instance.postJson(path,
           role: _role, body: body, timeout: const Duration(seconds: 45));
-      return WerkstattErgebnis(true, okText);
+      final m = data['message'];
+      return WerkstattErgebnis(true, m is String && m.isNotEmpty ? m : okText);
     } on AdminApiException catch (e) {
       if (kDebugMode) debugPrint('werkstatt $path: ${e.statusCode}');
-      return WerkstattErgebnis(false, _workerMessage(e, 'Hat nicht geklappt'));
+      return WerkstattErgebnis(false, e.grund);
     } catch (_) {
       return const WerkstattErgebnis(
           false, 'Keine Verbindung. Bitte nochmal versuchen.');
     }
   }
+
+  /// Auftrag und Tagebuch. [nach] = letzte bekannte Zeile, 0 = von vorn.
+  static Future<WerkstattVerlauf?> verlauf(String id, {int nach = 0}) async {
+    try {
+      final data = await AdminApiClient.instance.getJson(
+          '/api/admin/godmode/request/$id/verlauf${nach > 0 ? '?nach=$nach' : ''}',
+          role: _role);
+      final row = data['request'];
+      if (row is! Map<String, dynamic>) return null;
+      return WerkstattVerlauf(GodModeRequest.fromJson(row),
+          WerkstattEreignis.listFrom(data['events']));
+    } catch (e) {
+      if (kDebugMode) debugPrint('werkstatt.verlauf: $e');
+      return null;
+    }
+  }
+
+  /// Nachricht an Claude, waehrend er arbeitet.
+  static Future<WerkstattErgebnis> nachricht(String id, String text) => _action(
+      '/api/admin/godmode/request/$id/nachricht',
+      {'text': text},
+      'Claude liest es beim nächsten Schritt.');
+
+  /// Frage zum Auftrag. Aendert nichts.
+  static Future<WerkstattErgebnis> frage(String id, String text) => _action(
+      '/api/admin/godmode/request/$id/frage',
+      {'text': text},
+      'Claude sieht nach.');
+
+  /// Grossen Auftrag in Teilen bauen, einer nach dem anderen.
+  static Future<WerkstattErgebnis> teilen(String id, List<WerkstattFrage> a,
+          {String note = ''}) =>
+      _action(
+          '/api/admin/godmode/request/$id/teilen',
+          {
+            'answers': [
+              for (final q in a) {'frage': q.frage, 'antwort': q.antwort}
+            ],
+            if (note.trim().isNotEmpty) 'note': note.trim(),
+          },
+          'Freigegeben. Claude fängt mit Teil 1 an.');
+
+  /// Vorgeschlagene Regel merken oder verwerfen.
+  static Future<WerkstattErgebnis> regel(String id, bool ja) => _action(
+      '/api/admin/godmode/request/$id/regel',
+      {'ja': ja},
+      ja ? 'Gemerkt.' : 'In Ordnung.');
 
   /// Plan freigeben: Antworten auf die Fragen, danach baut Claude.
   static Future<WerkstattErgebnis> answer(String id, List<WerkstattFrage> a,

@@ -1,7 +1,7 @@
 // Werkstatt: Detailansicht eines Auftrags.
 //
-// Zeigt Fortschritt in Prozent, den Plan mit Rueckfragen (Antwortfelder mit
-// Vorschlag), die Pruefergebnisse, die Vorschaubilder und die Aktionen
+// Zeigt Fortschritt in Prozent, die Schritte zum Abhaken, das Tagebuch live,
+// Fragen zum Antippen, den Bericht (vorher, jetzt, Wuensche) und die Aktionen
 // "Live bringen", "Nachbessern", "Abbrechen" und "Rueckgaengig". Nichts geht
 // ohne Knopfdruck live. Die Daten kommen ueber [WerkstattApi], damit die
 // Ansicht ohne Netz getestet und abgebildet werden kann.
@@ -10,13 +10,21 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../services/godmode_service.dart';
 import '../wb/wb_box_decoration.dart';
+import 'werkstatt_bericht.dart';
+import 'werkstatt_live.dart';
 
 /// Schnittstelle zum Worker (austauschbar fuer Tests).
 abstract class WerkstattApi {
-  Future<GodModeRequest?> reload(String id);
+  Future<WerkstattVerlauf?> verlauf(String id, {int nach});
+  Future<WerkstattErgebnis> nachricht(String id, String text);
+  Future<WerkstattErgebnis> frage(String id, String text);
+  Future<WerkstattErgebnis> teilen(String id, List<WerkstattFrage> answers,
+      {String note});
+  Future<WerkstattErgebnis> regel(String id, bool ja);
   Future<WerkstattErgebnis> answer(String id, List<WerkstattFrage> answers,
       {String note});
   Future<WerkstattErgebnis> followup(String id, String text,
@@ -34,13 +42,25 @@ class GodModeWerkstattApi implements WerkstattApi {
   const GodModeWerkstattApi();
 
   @override
-  Future<GodModeRequest?> reload(String id) async {
-    final list = await GodModeService.listRequests();
-    for (final r in list) {
-      if (r.id == id) return r;
-    }
-    return null;
-  }
+  Future<WerkstattVerlauf?> verlauf(String id, {int nach = 0}) =>
+      GodModeService.verlauf(id, nach: nach);
+
+  @override
+  Future<WerkstattErgebnis> nachricht(String id, String text) =>
+      GodModeService.nachricht(id, text);
+
+  @override
+  Future<WerkstattErgebnis> frage(String id, String text) =>
+      GodModeService.frage(id, text);
+
+  @override
+  Future<WerkstattErgebnis> teilen(String id, List<WerkstattFrage> answers,
+          {String note = ''}) =>
+      GodModeService.teilen(id, answers, note: note);
+
+  @override
+  Future<WerkstattErgebnis> regel(String id, bool ja) =>
+      GodModeService.regel(id, ja);
 
   @override
   Future<WerkstattErgebnis> answer(String id, List<WerkstattFrage> answers,
@@ -89,6 +109,8 @@ String werkstattStatusLabel(String s) {
       return 'Baut';
     case 'checking':
       return 'Prüft';
+    case 'paused':
+      return 'Pause';
     case 'ready':
     case 'pr_open':
       return 'Vorschau bereit';
@@ -148,7 +170,7 @@ class WerkstattAuftragAnsicht extends StatefulWidget {
     this.onOpenUrl,
     this.onEdit,
     this.onChanged,
-    this.pollEvery = const Duration(seconds: 8),
+    this.pollEvery = const Duration(seconds: 3),
   });
 
   @override
@@ -168,6 +190,13 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
   bool _nachbessernOffen = false;
   final List<String> _neueBilder = [];
   final Map<String, Future<Uint8List?>> _bildCache = {};
+  final TextEditingController _schreiben = TextEditingController();
+  final List<WerkstattEreignis> _events = [];
+
+  /// Fragen, auf die eine eigene Antwort geschrieben wird.
+  final Set<int> _eigene = {};
+  int _takt = 0;
+  bool _laedt = false;
 
   @override
   void initState() {
@@ -175,10 +204,12 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
     _r = widget.request;
     _fragenUebernehmen();
     _pollSteuern();
+    _neuLaden();
   }
 
   @override
   void dispose() {
+    _schreiben.dispose();
     _poll?.cancel();
     for (final c in _antworten) {
       c.dispose();
@@ -192,15 +223,38 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
     for (final c in _antworten) {
       c.dispose();
     }
+    _eigene.clear();
     _antworten
       ..clear()
       ..addAll(
           _r.questions.map((q) => TextEditingController(text: q.vorschlag)));
   }
 
+  /// Eine Frage ist gestellt, die Antwort steht noch aus.
+  bool get _antwortOffen {
+    for (final e in _events.reversed) {
+      if (e.kind == 'antwort') return false;
+      if (e.kind == 'frage') {
+        final w = e.wann;
+        return w == null ||
+            DateTime.now().difference(w) < const Duration(minutes: 20);
+      }
+    }
+    return false;
+  }
+
+  /// Solange Claude arbeitet, kommt alle paar Sekunden Neues. Sonst nur ab und
+  /// zu, zum Beispiel waehrend einer Pause oder bis das Update verteilt ist.
   void _pollSteuern() {
-    if (_r.isRunning) {
-      _poll ??= Timer.periodic(widget.pollEvery, (_) => _neuLaden());
+    if (_r.isRunning ||
+        _r.isPaused ||
+        _r.waitsForAnswers ||
+        _r.wirdVerteilt ||
+        _antwortOffen) {
+      _poll ??= Timer.periodic(widget.pollEvery, (_) {
+        _takt++;
+        if (_r.isRunning || _antwortOffen || _takt % 10 == 0) _neuLaden();
+      });
     } else {
       _poll?.cancel();
       _poll = null;
@@ -208,15 +262,52 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
   }
 
   Future<void> _neuLaden() async {
-    final fresh = await widget.api.reload(_r.id);
-    if (!mounted || fresh == null) return;
-    final fragenNeu = fresh.questions.length != _r.questions.length ||
-        fresh.status != _r.status;
+    if (_laedt) return;
+    _laedt = true;
+    // Eine eigene Nachricht wird erst spaeter als gelesen markiert, darum
+    // holt der Abruf ab der ersten ungelesenen Zeile alles noch einmal.
+    var ab = _events.isEmpty ? 0 : _events.last.id;
+    // Nur die letzten 100 Zeilen, ein Abruf liefert hoechstens 200.
+    for (final e
+        in _events.skip(_events.length > 100 ? _events.length - 100 : 0)) {
+      if (e.vonMir && !e.gelesen) {
+        ab = e.id > 1 ? e.id - 1 : 0;
+        break;
+      }
+    }
+    final WerkstattVerlauf? v;
+    try {
+      v = await widget.api.verlauf(_r.id, nach: ab);
+    } finally {
+      _laedt = false;
+    }
+    if (!mounted || v == null) return;
+    final fresh = v.request;
+    final neu = v.events;
+    final statusNeu = fresh.status != _r.status;
+    final fragenNeu = statusNeu ||
+        fresh.questions.map((q) => q.frage).join('|') !=
+            _r.questions.map((q) => q.frage).join('|');
     setState(() {
       _r = fresh;
       if (fragenNeu) _fragenUebernehmen();
+      final ids = neu.map((e) => e.id).toSet();
+      _events
+        ..removeWhere((e) => ids.contains(e.id))
+        ..addAll(neu)
+        ..sort((a, b) => a.id.compareTo(b.id));
     });
+    if (statusNeu) widget.onChanged?.call();
     _pollSteuern();
+  }
+
+  Future<void> _absenden() async {
+    final text = _schreiben.text.trim();
+    if (text.length < 2) return;
+    await _ausfuehren(() => _r.isRunning
+        ? widget.api.nachricht(_r.id, text)
+        : widget.api.frage(_r.id, text));
+    if (mounted && _meldungOk) _schreiben.clear();
   }
 
   Future<void> _ausfuehren(Future<WerkstattErgebnis> Function() fn) async {
@@ -325,27 +416,68 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
           const SizedBox(height: 20),
           ..._planUndFragen(r),
         ],
-        if (r.shots.isNotEmpty) ...[
+        if (r.steps.isNotEmpty && !r.waitsForAnswers && !r.isLive) ...[
           const SizedBox(height: 20),
-          _abschnitt('VORSCHAU'),
-          const SizedBox(height: 8),
-          _vorschau(r),
-        ],
-        if (r.checks.isNotEmpty) ...[
-          const SizedBox(height: 20),
-          _abschnitt('PRÜFUNGEN'),
+          _abschnitt('SCHRITTE, '
+              '${r.steps.where((s) => s.fertig).length} VON ${r.steps.length} FERTIG'),
           const SizedBox(height: 6),
-          ...r.checks.map(_pruefung),
+          WerkstattSchritte(steps: r.steps, accent: widget.accent),
+        ],
+        if (r.changes.isNotEmpty && !r.isRunning) ...[
+          const SizedBox(height: 20),
+          _abschnitt('DAS HAT SICH GEÄNDERT'),
+          const SizedBox(height: 8),
+          WerkstattAenderungen(
+              changes: r.changes,
+              shots: r.shots,
+              accent: widget.accent,
+              bild: _bild,
+              gross: _bildGross),
+        ],
+        if (r.wishes.isNotEmpty && !r.isRunning && !r.waitsForAnswers) ...[
+          const SizedBox(height: 12),
+          _abschnitt('DEINE WÜNSCHE'),
+          const SizedBox(height: 4),
+          WerkstattWuensche(
+              wishes: r.wishes,
+              shots: r.shots,
+              accent: widget.accent,
+              gross: _bildGross),
+        ],
+        if (r.shots.any((s) => !s.vorher)) ...[
+          const SizedBox(height: 20),
+          _abschnitt('ALLE BILDER'),
+          const SizedBox(height: 8),
+          _vorschau(r.shots.where((s) => !s.vorher).toList()),
         ],
         if (r.isFailed && (r.error ?? '').isNotEmpty) ...[
           const SizedBox(height: 16),
           _hinweisBox(_fehlerText(r.error!), ok: false),
+        ],
+        if (r.ruleSuggestion != null) ...[
+          const SizedBox(height: 20),
+          _regelKarte(r.ruleSuggestion!),
         ],
         const SizedBox(height: 20),
         ..._aktionen(r),
         if (_nachbessernOffen) ...[
           const SizedBox(height: 14),
           _nachbessernFeld(),
+        ],
+        if (_events.isNotEmpty) ...[
+          const SizedBox(height: 22),
+          _abschnitt(r.isRunning ? 'LIVE' : 'WAS BISHER GESCHAH'),
+          const SizedBox(height: 4),
+          WerkstattTagebuch(
+              events: _events,
+              laeuft: r.isRunning,
+              accent: widget.accent,
+              bild: _bild,
+              gross: _bildGross),
+        ],
+        if (_kannSchreiben(r)) ...[
+          const SizedBox(height: 12),
+          _schreibfeld(r),
         ],
         const SizedBox(height: 22),
         _abschnitt('AUFTRAG'),
@@ -361,7 +493,7 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
           const SizedBox(height: 6),
           ...r.answers.map((a) => Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: Text('${a.frage}\n→ ${a.antwort}',
+                child: Text('${a.frage}\nAntwort: ${a.antwort}',
                     style: const TextStyle(
                         color: Colors.white60, fontSize: 12.5, height: 1.45)),
               )),
@@ -382,6 +514,26 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
             ),
           ),
         ],
+        if (r.checks.isNotEmpty)
+          Theme(
+            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+            child: Material(
+              type: MaterialType.transparency,
+              child: ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                iconColor: widget.accent,
+                collapsedIconColor: Colors.white38,
+                title: _abschnitt('PRÜFUNGEN'),
+                subtitle: Text(
+                    r.checks.every((c) => c.ok || c.skipped)
+                        ? 'Alles in Ordnung'
+                        : 'Nicht alles in Ordnung',
+                    style:
+                        const TextStyle(color: Colors.white54, fontSize: 12)),
+                children: r.checks.map(_pruefung).toList(),
+              ),
+            ),
+          ),
         const SizedBox(height: 14),
         _links(r),
       ],
@@ -427,7 +579,16 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
     final col = werkstattStatusColor(r.status, widget.accent);
     final schritt = (r.step ?? '').isNotEmpty
         ? r.step!
-        : (r.isRunning ? 'Claude arbeitet …' : werkstattStatusLabel(r.status));
+        : switch (r.status) {
+            'paused' => 'Geht später von selbst weiter',
+            'merged' => 'In der App angekommen, sobald du sie neu öffnest',
+            'ready' => 'Fertig gebaut, sieh dir die Vorschau an',
+            'awaiting_answers' => 'Claude braucht deine Antwort',
+            'failed' => 'Hat nicht geklappt',
+            'cancelled' || 'rejected' => 'Von dir beendet',
+            'reverted' => 'Der alte Stand ist wieder da',
+            _ => r.isRunning ? 'Claude arbeitet …' : 'Wartet auf den Start',
+          };
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: WBBoxDecoration(
@@ -465,8 +626,11 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
         ),
         if (r.isRunning) ...[
           const SizedBox(height: 8),
-          const Text('Aktualisiert sich von selbst.',
-              style: TextStyle(color: Colors.white38, fontSize: 11)),
+          const Text(
+              'Du kannst die App schließen. Claude arbeitet weiter und '
+              'schreibt dir aufs Handy, wenn er dich braucht.',
+              style: TextStyle(
+                  color: Colors.white54, fontSize: 11.5, height: 1.4)),
         ],
       ]),
     );
@@ -476,7 +640,7 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
     final fragen = r.questions;
     return [
       if ((r.plan ?? '').isNotEmpty) ...[
-        _abschnitt('PLAN VON CLAUDE'),
+        _abschnitt('DAS HAT CLAUDE VOR'),
         const SizedBox(height: 8),
         Container(
           padding: const EdgeInsets.all(14),
@@ -492,9 +656,13 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
       if (fragen.isNotEmpty) ...[
         _abschnitt('FRAGEN AN DICH'),
         const SizedBox(height: 4),
-        const Text(
-            'Der Vorschlag steht schon drin. Lass ihn so oder schreib deine Antwort.',
-            style: TextStyle(color: Colors.white38, fontSize: 11.5)),
+        Text(
+            r.wartetLive
+                ? 'Claude wartet noch bis ${werkstattUhr(r.warteBis)} Uhr und '
+                    'macht dann sofort weiter. Später antworten geht auch.'
+                : 'Sein Vorschlag ist schon ausgewählt. Du kannst ihn ändern.',
+            style: const TextStyle(
+                color: Colors.white54, fontSize: 11.5, height: 1.4)),
         const SizedBox(height: 10),
         for (var i = 0; i < fragen.length && i < _antworten.length; i++)
           Padding(
@@ -505,14 +673,7 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
                   style: const TextStyle(
                       color: Colors.white, fontSize: 13.5, height: 1.4)),
               const SizedBox(height: 6),
-              TextField(
-                controller: _antworten[i],
-                minLines: 1,
-                maxLines: 4,
-                maxLength: 1000,
-                style: const TextStyle(color: Colors.white, fontSize: 13),
-                decoration: _feld('Antwort'),
-              ),
+              _antwortWahl(i, fragen[i]),
             ]),
           ),
       ],
@@ -525,33 +686,215 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
         decoration: _feld('Noch etwas dazu? (freiwillig)'),
       ),
       const SizedBox(height: 6),
-      SizedBox(
-        width: double.infinity,
-        height: 48,
-        child: FilledButton.icon(
-          onPressed: _busy
-              ? null
-              : () => _ausfuehren(() {
-                    final a = <WerkstattFrage>[];
-                    for (var i = 0;
-                        i < fragen.length && i < _antworten.length;
-                        i++) {
-                      final t = _antworten[i].text.trim();
-                      if (t.isNotEmpty) {
-                        a.add(
-                            WerkstattFrage(frage: fragen[i].frage, antwort: t));
-                      }
-                    }
-                    return widget.api.answer(_r.id, a, note: _hinweis.text);
-                  }),
-          icon: _busy ? _lader() : const Icon(Icons.check_rounded, size: 18),
-          label: const Text('Freigeben und bauen'),
-          style: FilledButton.styleFrom(
-              backgroundColor: widget.accent,
-              foregroundColor: const Color(0xFF1A1408)),
-        ),
-      ),
+      if (r.parts.length >= 2) ...[
+        _teileListe(r.parts),
+        const SizedBox(height: 12),
+        _breiterKnopf(
+            'In ${r.parts.length} Teilen bauen',
+            () => widget.api
+                .teilen(_r.id, _gegeben(fragen), note: _hinweis.text)),
+        const SizedBox(height: 8),
+        _breiterKnopf('Alles auf einmal bauen', _freigeben, haupt: false),
+      ] else
+        _breiterKnopf(r.wartetLive ? 'Antwort senden' : 'Freigeben und bauen',
+            _freigeben),
     ];
+  }
+
+  Future<WerkstattErgebnis> _freigeben() =>
+      widget.api.answer(_r.id, _gegeben(_r.questions), note: _hinweis.text);
+
+  List<WerkstattFrage> _gegeben(List<WerkstattFrage> fragen) => [
+        for (var i = 0; i < fragen.length && i < _antworten.length; i++)
+          if (_antworten[i].text.trim().isNotEmpty)
+            WerkstattFrage(
+                frage: fragen[i].frage, antwort: _antworten[i].text.trim()),
+      ];
+
+  Widget _breiterKnopf(String text, Future<WerkstattErgebnis> Function() fn,
+      {bool haupt = true}) {
+    final onTap = _busy ? null : () => _ausfuehren(fn);
+    return SizedBox(
+      width: double.infinity,
+      height: 48,
+      child: haupt
+          ? FilledButton.icon(
+              onPressed: onTap,
+              icon:
+                  _busy ? _lader() : const Icon(Icons.check_rounded, size: 18),
+              label: Text(text),
+              style: FilledButton.styleFrom(
+                  backgroundColor: widget.accent,
+                  foregroundColor: const Color(0xFF1A1408)))
+          : OutlinedButton(
+              onPressed: onTap,
+              style: OutlinedButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  side:
+                      BorderSide(color: widget.accent.withValues(alpha: 0.45))),
+              child: Text(text)),
+    );
+  }
+
+  /// Fertige Antworten zum Antippen, dazu immer "Etwas anderes".
+  Widget _antwortWahl(int i, WerkstattFrage f) {
+    final feld = TextField(
+      controller: _antworten[i],
+      minLines: 1,
+      maxLines: 4,
+      maxLength: 1000,
+      style: const TextStyle(color: Colors.white, fontSize: 13),
+      decoration: _feld('Deine Antwort'),
+    );
+    if (f.optionen.isEmpty) return feld;
+    final eigene = _eigene.contains(i);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      for (final o in f.optionen)
+        _wahlZeile(o, !eigene && _antworten[i].text == o, () {
+          setState(() {
+            _eigene.remove(i);
+            _antworten[i].text = o;
+          });
+        }, vorschlag: o == f.vorschlag),
+      _wahlZeile('Etwas anderes', eigene, () {
+        if (eigene) return;
+        setState(() {
+          _eigene.add(i);
+          _antworten[i].clear();
+        });
+      }),
+      if (eigene) ...[const SizedBox(height: 6), feld],
+    ]);
+  }
+
+  Widget _wahlZeile(String text, bool an, VoidCallback onTap,
+          {bool vorschlag = false}) =>
+      Semantics(
+        button: true,
+        selected: an,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(10),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 48),
+            margin: const EdgeInsets.only(bottom: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            decoration: WBBoxDecoration(
+              color: an
+                  ? widget.accent.withValues(alpha: 0.12)
+                  : Colors.white.withValues(alpha: 0.03),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                  color: an
+                      ? widget.accent.withValues(alpha: 0.7)
+                      : Colors.white12),
+            ),
+            child: Row(children: [
+              Icon(
+                  an
+                      ? Icons.radio_button_checked
+                      : Icons.radio_button_unchecked_rounded,
+                  size: 18,
+                  color: an ? widget.accent : Colors.white38),
+              const SizedBox(width: 10),
+              Expanded(
+                  child: Text(text,
+                      style: const TextStyle(
+                          color: Colors.white, fontSize: 13.5, height: 1.35))),
+              if (vorschlag) ...[
+                const SizedBox(width: 8),
+                Text('Vorschlag',
+                    style: TextStyle(color: widget.accent, fontSize: 11)),
+              ],
+            ]),
+          ),
+        ),
+      );
+
+  Widget _teileListe(List<WerkstattTeil> teile) =>
+      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        _abschnitt('IN TEILEN BAUEN'),
+        const SizedBox(height: 4),
+        const Text(
+            'Der Auftrag ist groß, darum schlägt Claude Teile vor. Du siehst '
+            'jeden Teil einzeln an und bringst ihn einzeln live.',
+            style:
+                TextStyle(color: Colors.white54, fontSize: 12, height: 1.45)),
+        const SizedBox(height: 8),
+        for (var i = 0; i < teile.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 5),
+            child: Text('Teil ${i + 1}: ${teile[i].titel}',
+                style: const TextStyle(
+                    color: Colors.white, fontSize: 13, height: 1.4)),
+          ),
+      ]);
+
+  Widget _regelKarte(String regel) => Container(
+        padding: const EdgeInsets.all(14),
+        decoration: WBBoxDecoration(
+          color: widget.accent.withValues(alpha: 0.06),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: widget.accent.withValues(alpha: 0.25)),
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          _abschnitt('SOLL CLAUDE SICH DAS MERKEN?'),
+          const SizedBox(height: 6),
+          Text(regel,
+              style: const TextStyle(
+                  color: Colors.white, fontSize: 13.5, height: 1.45)),
+          const SizedBox(height: 10),
+          Wrap(spacing: 10, runSpacing: 8, children: [
+            _hauptKnopf('Ja, immer so', Icons.check_rounded,
+                () => _ausfuehren(() => widget.api.regel(_r.id, true))),
+            _nebenKnopf('Nein, nur hier', Icons.close_rounded,
+                () => _ausfuehren(() => widget.api.regel(_r.id, false))),
+          ]),
+        ]),
+      );
+
+  /// Waehrend des Baus liest Claude mit, danach beantwortet er Fragen. Solange
+  /// er auf eine Antwort wartet, ist das Antwortfeld oben der richtige Ort.
+  bool _kannSchreiben(GodModeRequest r) =>
+      r.issueNumber != null &&
+      !r.wartetLive &&
+      !const {'queued', 'issue_created', 'rejected'}.contains(r.status);
+
+  Widget _schreibfeld(GodModeRequest r) {
+    final String hinweis;
+    if (r.isRunning) {
+      hinweis = 'Er liest es zwischen zwei Arbeitsschritten.';
+    } else if (_antwortOffen) {
+      hinweis = 'Claude sieht nach. Das dauert ein bis drei Minuten.';
+    } else {
+      hinweis = 'Eine Frage ändert nichts an der App.';
+    }
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Expanded(
+          child: TextField(
+            controller: _schreiben,
+            minLines: 1,
+            maxLines: 5,
+            style: const TextStyle(color: Colors.white, fontSize: 13.5),
+            decoration: _feld(r.isRunning
+                ? 'Schreib Claude etwas dazu'
+                : 'Frag Claude etwas dazu'),
+          ),
+        ),
+        const SizedBox(width: 6),
+        IconButton(
+          tooltip: 'Senden',
+          onPressed: _busy ? null : _absenden,
+          icon: const Icon(Icons.send_rounded, size: 20),
+          color: widget.accent,
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+        ),
+      ]),
+      const SizedBox(height: 4),
+      Text(hinweis,
+          style: const TextStyle(color: Colors.white54, fontSize: 11.5)),
+    ]);
   }
 
   Widget _planText(String md) {
@@ -592,15 +935,15 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
         crossAxisAlignment: CrossAxisAlignment.start, children: kinder);
   }
 
-  Widget _vorschau(GodModeRequest r) {
+  Widget _vorschau(List<WerkstattBild> shots) {
     return SizedBox(
       height: 230,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        itemCount: r.shots.length,
+        itemCount: shots.length,
         separatorBuilder: (context, index) => const SizedBox(width: 10),
         itemBuilder: (ctx, i) {
-          final s = r.shots[i];
+          final s = shots[i];
           return Semantics(
             button: true,
             label: 'Vorschaubild ${s.name}, groß ansehen',
@@ -718,7 +1061,14 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
       ));
       knoepfe.add(_nebenKnopf('Nachbessern', Icons.edit_note_rounded,
           () => setState(() => _nachbessernOffen = !_nachbessernOffen)));
-    } else if (r.isRunning || r.waitsForAnswers) {
+    } else if (r.isRunning || r.waitsForAnswers || r.isPaused) {
+      if (r.isPaused) {
+        // Ohne Uhrzeit wartet der Auftrag auf den vorigen Teil.
+        knoepfe.add(_hauptKnopf(
+            r.resumeAt != null ? 'Jetzt weitermachen' : 'Jetzt schon bauen',
+            Icons.refresh_rounded,
+            () => _ausfuehren(() => widget.api.retry(_r.id))));
+      }
       knoepfe
           .add(_nebenKnopf('Abbrechen', Icons.stop_circle_outlined, () async {
         if (await _bestaetigen(
@@ -950,4 +1300,65 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
 
   Widget _lader() => const SizedBox(
       width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2));
+}
+
+/// Ein Auftrag als eigene Seite, zum Beispiel aus einer Nachricht am Handy.
+/// Der Server gibt ihn nur dem Root-Admin heraus.
+class WerkstattAuftragScreen extends StatefulWidget {
+  final String id;
+  final WerkstattApi api;
+  const WerkstattAuftragScreen(
+      {super.key, required this.id, this.api = const GodModeWerkstattApi()});
+
+  @override
+  State<WerkstattAuftragScreen> createState() => _WerkstattAuftragScreenState();
+}
+
+class _WerkstattAuftragScreenState extends State<WerkstattAuftragScreen> {
+  late Future<WerkstattVerlauf?> _laden;
+
+  @override
+  void initState() {
+    super.initState();
+    _laden = widget.api.verlauf(widget.id, nach: 0);
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        backgroundColor: const Color(0xFF161311),
+        appBar: AppBar(
+            backgroundColor: const Color(0xFF161311),
+            title: const Text('Werkstatt')),
+        body: SafeArea(
+          child: FutureBuilder<WerkstattVerlauf?>(
+            future: _laden,
+            builder: (ctx, snap) {
+              if (snap.connectionState != ConnectionState.done) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              final v = snap.data;
+              if (v != null) {
+                return WerkstattAuftragAnsicht(
+                  request: v.request,
+                  api: widget.api,
+                  onOpenUrl: (u) => launchUrl(Uri.parse(u),
+                      mode: LaunchMode.externalApplication),
+                );
+              }
+              return Center(
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  const Text('Der Auftrag konnte nicht geladen werden.',
+                      style: TextStyle(color: Colors.white70)),
+                  const SizedBox(height: 12),
+                  FilledButton(
+                      onPressed: () => setState(() {
+                            _laden = widget.api.verlauf(widget.id, nach: 0);
+                          }),
+                      child: const Text('Nochmal versuchen')),
+                ]),
+              );
+            },
+          ),
+        ),
+      );
 }

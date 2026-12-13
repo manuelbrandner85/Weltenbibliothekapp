@@ -5,6 +5,7 @@ import '../../data/everyday_tricks.dart';
 import '../../data/vorhang/bilder_luegen.dart';
 import '../../data/vorhang/gespraeche.dart';
 import '../../data/vorhang/koerpersprache.dart';
+import '../../data/vorhang/verhandlungen.dart';
 import '../../data/vorhang/versuche.dart';
 import '../../screens/vorhang/bilder_luegen_screen.dart';
 import '../../screens/vorhang/botschaften/cia_papier_screen.dart';
@@ -12,6 +13,7 @@ import '../../screens/vorhang/gespraech_screen.dart';
 import '../../screens/vorhang/see_through_screen.dart';
 import '../../screens/vorhang/tools/koerpersprache_decoder_screen.dart';
 import '../../screens/vorhang/unseen/unseen_people_screen.dart';
+import '../../screens/vorhang/verhandlung_screen.dart';
 import '../../screens/vorhang/versuche_screen.dart';
 import 'app_suche.dart';
 import 'app_suche_quellen.dart';
@@ -81,6 +83,13 @@ List<SuchTreffer> vorhangTreffer() => [
       for (final g in vorhangGespraeche)
         _v('gespraech/${g.id}', g.titel, 'Gespräch zum Durchspielen',
             suchSeite(() => GespraechScreen(g)), '${g.lage} ${g.merke}'),
+      for (final v in verhandlungen)
+        _v(
+            'verhandlung/${v.id}',
+            'Verhandeln: ${v.titel}',
+            'Verhandlung zum Üben',
+            suchSeite(() => VerhandlungScreen(v)),
+            '${v.lage} ${v.taktik} Verhandlung Plan B'),
       for (final z in koerperZeichen)
         _v(
             'koerper/${z.id}',
