@@ -1,4 +1,5 @@
-import { aiText, extractAiText, groqOptions, runWorkersAiVision } from '../lib/ai.js';
+import { AI_BUSY_MSG, aiText, extractJson, runWorkersAiVision } from '../lib/ai.js';
+import { frageKis } from '../lib/ki-kette.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 import { fetchSource, parseFeed, parseTagesschau, USER_AGENT } from '../lib/research.js';
@@ -37,25 +38,20 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
           .join('\n');
         const systemPrompt = 'Du erkennst nicht-triviale Verbindungen zwischen Wissens-Knoten. Antworte AUSSCHLIESSLICH als JSON-Array mit Objekten {"from": "<id>", "to": "<id>", "reason": "<kurzer Grund>"}, maximal 8 Verbindungen, keine Erklärungen drumherum.';
         const userMsg = `Knoten:\n${list}\n\nWelche Verbindungen siehst du?`;
-        const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: userMsg },
-          ],
-          max_tokens: 500,
-        });
-        const raw = extractAiText(res).trim();
-        let suggestions = [];
-        try {
-          const m = raw.match(/\[[\s\S]*\]/);
-          if (m) {
-            const arr = JSON.parse(m[0]);
-            suggestions = arr
-              .filter((s) => s && s.from && s.to && s.from !== s.to)
-              .slice(0, 8);
-          }
-        } catch (_) { /* empty fallback */ }
-        return jsonResponse({ suggestions, model: 'llama-3.1-8b-instruct' });
+        const ki = await frageKis(env, [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userMsg },
+        ], { maxTokens: 900, temperature: 0.3, pruefe: extractJson });
+        if (!ki.wert) return errorResponse(AI_BUSY_MSG, 503);
+        // Only connections between nodes that exist, each one once.
+        const ids = new Set(nodes.map((n) => String(n.id)));
+        const paare = new Set();
+        const suggestions = (Array.isArray(ki.wert) ? ki.wert : []).filter((s) => {
+          if (!s || !ids.has(String(s.from)) || !ids.has(String(s.to)) || s.from === s.to) return false;
+          const paar = [String(s.from), String(s.to)].sort().join('|');
+          return !paare.has(paar) && paare.add(paar);
+        }).slice(0, 8);
+        return jsonResponse({ suggestions, model: ki.modell });
       } catch (e) {
         return errorResponse(`Connect-Suggest fehlgeschlagen: ${e.message}`);
       }
@@ -102,17 +98,12 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
           .map((r) => `[${r.tool}] ${r.summary}`)
           .join('\n');
         const systemPrompt = 'Du bist ein erfahrener spiritueller Mentor und Synthesizer. Aus mehreren Tool-Ergebnissen erkennst du das übergreifende Thema, die zentrale Lebensaufgabe und einen konkreten nächsten Schritt für die Person. Antworte auf Deutsch, maximal 4 Absätze, warmherzig aber präzise.';
-        const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: `Hier sind meine letzten Readings:\n\n${text}\n\nWas sagen sie zusammen?` },
-          ],
-          max_tokens: 600,
-        });
-        return jsonResponse({
-          synthesis: extractAiText(res).trim(),
-          model: 'llama-3.1-8b-instruct',
-        });
+        const { wert, modell } = await frageKis(env, [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: `Hier sind meine letzten Readings:\n\n${text}\n\nWas sagen sie zusammen?` },
+        ], { maxTokens: 900, privat: true });
+        if (!wert) return errorResponse(AI_BUSY_MSG, 503);
+        return jsonResponse({ synthesis: wert, model: modell });
       } catch (e) {
         return errorResponse(`Synthese fehlgeschlagen: ${e.message}`);
       }
@@ -214,14 +205,10 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
         const max = Math.min(parseInt(limit || 8, 10) || 8, 20);
         const systemPrompt = 'Du extrahierst die wichtigsten Schlagworte (Substantive, Eigennamen, Themen) aus deutschsprachigen Recherche-Texten. Antworte AUSSCHLIESSLICH als JSON-Array von Strings, sortiert nach Wichtigkeit, lowercase, ohne Erklärungen.';
         const userMsg = `Extrahiere max ${max} Tags aus diesem Text:\n\n${text.substring(0, 4000)}`;
-        const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: userMsg },
-          ],
-          max_tokens: 200,
-        });
-        const raw = extractAiText(res).trim();
+        const { wert: raw = '', modell } = await frageKis(env, [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userMsg },
+        ], { maxTokens: 200, temperature: 0.2, privat: true });
         let tags = [];
         try {
           // Llama gibt oft ```json\n[...]\n``` zurück — säubern.
@@ -235,7 +222,7 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
               confidence: parseFloat((1 - i / (max * 2)).toFixed(2)),
             }));
         } catch (_) { /* fall through with empty tags */ }
-        return jsonResponse({ tags, model: 'llama-3.1-8b-instruct' });
+        return jsonResponse({ tags, model: modell });
       } catch (e) {
         return errorResponse(`Tag-Extraktion fehlgeschlagen: ${e.message}`);
       }
@@ -249,14 +236,12 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
         if (!question) return errorResponse('question fehlt', 400);
         const systemPrompt = system ||
           'Du bist ein hilfreicher Assistent der Weltenbibliothek. Antworte präzise auf Deutsch.';
-        const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: question },
-          ],
-          max_tokens: Math.min(max_tokens || 400, 800),
-        });
-        return jsonResponse({ answer: extractAiText(res), model: 'llama-3.1-8b-instruct' });
+        const { wert, modell } = await frageKis(env, [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: question },
+        ], { maxTokens: Math.min(max_tokens || 400, 800), privat: true });
+        if (!wert) return errorResponse(AI_BUSY_MSG, 503);
+        return jsonResponse({ answer: wert, model: modell });
       } catch (e) {
         return errorResponse(`Workers AI Fehler: ${e.message}`);
       }
@@ -444,7 +429,6 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
     }
 
     // ── Batch-Übersetzung Englisch→Deutsch ──
-    // Priority: Groq (1 Call) -> Workers-AI llama (1 Call) -> Items unuebersetzt
     if (path === '/api/translate/batch' && method === 'POST') {
       try {
         const { items } = await request.json();
@@ -458,49 +442,13 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
           return match ? match[1].trim() : orig;
         });
 
-        // 1) Primary: Groq (am schnellsten + akkuratesten)
-        if (env.GROQ_API_KEY) {
-          try {
-            const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-              method: 'POST',
-              headers: {
-                'Authorization': `Bearer ${env.GROQ_API_KEY}`,
-                'Content-Type': 'application/json',
-              },
-              body: JSON.stringify({
-                ...groqOptions(1500),
-                messages: [
-                  { role: 'system', content: systemMsg },
-                  { role: 'user', content: numbered },
-                ],
-                temperature: 0.3,
-              }),
-              signal: AbortSignal.timeout(20000),
-            });
-            if (r.ok) {
-              const data = await r.json();
-              const text = data?.choices?.[0]?.message?.content || '';
-              if (text) return jsonResponse({ translated: parseNumbered(text), model: 'groq-gpt-oss-120b' });
-            }
-          } catch (_) { /* fall through */ }
-        }
+        const ki = await frageKis(env, [
+          { role: 'system', content: systemMsg },
+          { role: 'user', content: numbered },
+        ], { maxTokens: 1500, temperature: 0.3, privat: true, gesamt: 40_000, pruefe: (t) => (/^\s*\d+\./m.test(t) ? t : null) });
+        if (ki.wert) return jsonResponse({ translated: parseNumbered(ki.wert), model: ki.modell });
 
-        // 2) Fallback: Workers-AI llama-3.1-8b (kostenlos)
-        if (env.AI) {
-          try {
-            const aiRes = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-              messages: [
-                { role: 'system', content: systemMsg },
-                { role: 'user', content: numbered },
-              ],
-              max_tokens: 1500,
-            });
-            const text = extractAiText(aiRes);
-            if (text) return jsonResponse({ translated: parseNumbered(text), model: 'workers-ai-llama-3.1-8b' });
-          } catch (_) { /* fall through */ }
-        }
-
-        // 3) Letzte Option: unuebersetzt zurueck
+        // Letzte Option: unuebersetzt zurueck
         return jsonResponse({ translated: items, fallback: true });
       } catch (e) {
         return errorResponse(`Translate-Fehler: ${e.message}`);

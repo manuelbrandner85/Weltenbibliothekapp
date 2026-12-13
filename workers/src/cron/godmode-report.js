@@ -1,4 +1,4 @@
-import { GROQ_MODEL, groqOptions, OPENROUTER_MODEL } from '../lib/ai.js';
+import { frageKis } from '../lib/ki-kette.js';
 import { notifyAdmins } from '../lib/admin-helpers.js';
 
 
@@ -15,37 +15,10 @@ export async function runGodmodeWeeklyReport(env, pushAuth) {
     'Massnahmen mit echtem Bezug (Datei/Feature) -- KEINE generischen Floskeln ' +
     'wie "Dark Mode" oder "Performance optimieren". Antworte als kurze Liste, ' +
     'je 1 Zeile im Format: "<Emoji> <Titel> - <1 Satz Nutzen>". Keine Einleitung.';
-  let text = '';
-  const ask = async (url, key, model) => {
-    try {
-      const r = await fetch(url, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model,
-          messages: [
-            { role: 'system', content: sys },
-            { role: 'user', content: 'Die 3 wichtigsten Massnahmen diese Woche.' },
-          ],
-          max_tokens: 400, temperature: 0.7,
-          ...(model === GROQ_MODEL && groqOptions(400)),
-        }),
-      });
-      if (r.ok) {
-        const d = await r.json().catch(() => null);
-        return String(d?.choices?.[0]?.message?.content || '').trim();
-      }
-    } catch (_) {}
-    return '';
-  };
-  if (env.GROQ_API_KEY) {
-    text = await ask('https://api.groq.com/openai/v1/chat/completions',
-      env.GROQ_API_KEY, GROQ_MODEL);
-  }
-  if (!text && env.OPENROUTER_API_KEY) {
-    text = await ask('https://openrouter.ai/api/v1/chat/completions',
-      env.OPENROUTER_API_KEY, OPENROUTER_MODEL);
-  }
+  let text = (await frageKis(env, [
+    { role: 'system', content: sys },
+    { role: 'user', content: 'Die 3 wichtigsten Massnahmen diese Woche.' },
+  ], { maxTokens: 400, temperature: 0.7, offen: true })).wert || '';
   if (!text) {
     text = 'Oeffne God Mode -> KI-Ideen und generiere die Vorschlaege fuer diese Woche.';
   }

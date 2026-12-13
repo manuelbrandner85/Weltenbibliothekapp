@@ -1,5 +1,6 @@
 import { logAudit } from '../../lib/admin-helpers.js';
-import { aiJson, extractAiText, groqOptions } from '../../lib/ai.js';
+import { aiJson } from '../../lib/ai.js';
+import { frageKis } from '../../lib/ki-kette.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 import { WORKSHOP_BRANCHES, normWorld } from '../../lib/workshop.js';
@@ -182,51 +183,13 @@ export async function handleAdminVideos(request, env, ctx, url, path, method, ca
           }
         };
 
-        // 1) GROQ
-        if (env.GROQ_API_KEY) {
-          try {
-            const r = await fetch(
-              'https://api.groq.com/openai/v1/chat/completions',
-              {
-                method: 'POST',
-                headers: {
-                  Authorization: `Bearer ${env.GROQ_API_KEY}`,
-                  'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                  ...groqOptions(120),
-                  messages: [
-                    { role: 'system', content: systemPrompt },
-                    { role: 'user', content: `Video: "${text}"` },
-                  ],
-                  temperature: 0.2,
-                }),
-              }
-            );
-            if (r.ok) {
-              const d = await r.json().catch(() => null);
-              const parsed = parseAi(d?.choices?.[0]?.message?.content);
-              if (parsed) return { ...parsed, source: 'groq' };
-            }
-          } catch (_) {}
-        }
+        const ki = await frageKis(env, [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: `Video: "${text}"` },
+        ], { maxTokens: 120, temperature: 0.2, offen: true, pruefe: parseAi });
+        if (ki.wert) return { ...ki.wert, source: ki.modell.split(':')[0] };
 
-        // 2) Workers AI
-        if (env.AI) {
-          try {
-            const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-              messages: [
-                { role: 'system', content: systemPrompt },
-                { role: 'user', content: `Video: "${text}"` },
-              ],
-              max_tokens: 120,
-            });
-            const parsed = parseAi(extractAiText(res));
-            if (parsed) return { ...parsed, source: 'workers-ai' };
-          } catch (_) {}
-        }
-
-        // 3) Heuristik
+        // Heuristik
         return { ...heuristicClassify(text), source: 'heuristic' };
       };
 

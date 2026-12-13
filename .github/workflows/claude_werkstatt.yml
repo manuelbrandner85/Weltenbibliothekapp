@@ -6,6 +6,9 @@ name: "Werkstatt -- Claude plant und baut"
 #                      alle Tests, Vorschaubilder, Pull Request. Live geht es erst
 #                      mit "Live bringen" in der App.
 #   werkstatt-frage -> Claude beantwortet eine Frage zum Auftrag (nur lesen)
+#   werkstatt-ideen -> Claude fuellt den Vorrat an Vorschlaegen auf (nur lesen)
+# Ist das Abo aufgebraucht oder Claude nicht erreichbar, uebernimmt eine
+# dauerhaft kostenlose KI (.github/werkstatt/ersatz.mjs).
 # Alles Weitere steht in .github/werkstatt/bau.mjs. Was Claude sagt, landet nur
 # in der App, nie in diesem oeffentlichen Protokoll.
 #
@@ -36,7 +39,7 @@ jobs:
     timeout-minutes: 240
     env:
       ISSUE_NUMBER: ${{ github.event.issue.number }}
-      MODE: ${{ github.event.label.name == 'werkstatt-plan' && 'plan' || github.event.label.name == 'werkstatt-frage' && 'frage' || 'build' }}
+      MODE: ${{ github.event.label.name == 'werkstatt-plan' && 'plan' || github.event.label.name == 'werkstatt-frage' && 'frage' || github.event.label.name == 'werkstatt-ideen' && 'ideen' || 'build' }}
       BRANCH: claude/werkstatt-${{ github.event.issue.number }}
       SUPABASE_URL_FB: https://adtviduaftdquvfjpojb.supabase.co
 
@@ -51,16 +54,19 @@ jobs:
       - name: "Ablauf bereitlegen"
         run: |
           cp -r .github/werkstatt "$RUNNER_TEMP/werkstatt"
+          cp workers/src/lib/ki-modelle.js "$RUNNER_TEMP/werkstatt/ki-modelle.mjs"
+          mkdir -p .werkstatt && cp .github/werkstatt/regeln.md .werkstatt/regeln.md
           npm install -g --silent @anthropic-ai/claude-code@2
 
       - name: "Auftrag sammeln"
+        if: env.MODE != 'ideen'
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: node "$RUNNER_TEMP/werkstatt/auftrag.mjs"
 
       - name: "Zweig vorbereiten"
-        if: env.MODE != 'plan'
+        if: env.MODE != 'plan' && env.MODE != 'ideen'
         run: |
           git config user.name "Claude"
           git config user.email "noreply@anthropic.com"
@@ -97,10 +103,14 @@ jobs:
           GH_PAT: ${{ secrets.GH_PAT }}
           GIT_TOKEN: ${{ github.token }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          # Only for the stand-in, all free of charge.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
         run: node "$RUNNER_TEMP/werkstatt/bau.mjs"
 
       - name: "Status bei Abbruch"
-        if: (failure() || cancelled()) && env.MODE != 'frage'
+        if: (failure() || cancelled()) && env.MODE != 'frage' && env.MODE != 'ideen'
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

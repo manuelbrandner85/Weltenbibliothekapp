@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { extractAiText } from './src/lib/ai.js';
-import { anbieter, holeVorschlaege, liesVorschlaege, ohneBekannte } from './src/lib/vorschlaege.js';
+import { holeVorschlaege, liesVorschlaege, ohneBekannte } from './src/lib/vorschlaege.js';
+import { vergiss } from './src/lib/ki-kette.js';
 import { handleAdminGodmode } from './src/routes/admin/godmode.js';
 
 const idee = (title, impact = 4, effort = 2) => ({ type: 'neuerung', category: 'feature', title, description: 'Was sich ändert.', reason: 'Hilft.', impact, effort });
 const json = (...namen) => JSON.stringify({ suggestions: namen.map((n) => idee(n)), learnedTopics: ['Mond'] });
-const ki = (name, f) => ({ name, frage: f });
-const nein = (m) => async () => { throw new Error(m); };
+const ki = (name, f) => ({ name, modell: 'm', frage: f });
+const nein = (m) => async () => { throw Object.assign(new Error(m), /^Gratis/.test(m) && { grund: m }); };
 
 test('an answer that Workers AI already parsed is read as text again', () => {
   assert.equal(extractAiText({ response: [{ from: 'a' }] }), '[{"from":"a"}]');
@@ -54,6 +55,7 @@ test('voting combines both answers, best first, without doubles', async () => {
 });
 
 async function rufe(env, antworten) {
+  vergiss();
   const alt = globalThis.fetch;
   const gesendet = [];
   globalThis.fetch = async (u, o = {}) => {
@@ -65,7 +67,9 @@ async function rufe(env, antworten) {
   try {
     const url = new URL('https://x/api/admin/godmode/suggest');
     const request = new Request(url, { method: 'POST', body: JSON.stringify({ world: 'energie' }) });
-    const res = await handleAdminGodmode(request, env, {}, url, url.pathname, 'POST', { isRootAdmin: true, username: 'x' }, 'k', {});
+    const warten = [];
+    const res = await handleAdminGodmode(request, env, { waitUntil: (p) => warten.push(p) }, url, url.pathname, 'POST', { isRootAdmin: true, username: 'x' }, 'k', {});
+    await Promise.all(warten);
     return { status: res.status, data: await res.json(), gesendet };
   } finally { globalThis.fetch = alt; }
 }
@@ -80,7 +84,7 @@ test('route: real suggestions from the second AI, prompt fits the free quota', a
   assert.equal(status, 200);
   assert.equal(data.suggestions[0].title, 'Abendritual');
   assert.equal(data.source, 'workers-ai');
-  const groq = JSON.parse(gesendet.find((g) => g.adresse.includes('groq')).body);
+  const groq = JSON.parse(gesendet.find((g) => g.adresse.includes('groq') && g.body).body);
   const zeichen = groq.messages.reduce((n, m) => n + m.content.length, 0);
   // Groq's free plan: 8000 tokens a minute for question and answer together.
   assert.ok(zeichen / 2.7 + groq.max_tokens < 8000, `${zeichen} Zeichen, ${groq.max_tokens} Tokens`);
@@ -93,5 +97,23 @@ test('route: when every AI fails the app gets the reason, not made-up ideas', as
   assert.equal(status, 503);
   assert.match(data.error, /groq: Gratis-Limit erreicht/);
   assert.match(data.error, /workers-ai: Gratis-Limit erreicht/);
-  assert.deepEqual(anbieter({}), []);
+});
+
+test('route: Claude\'s own ideas come first, mixed, and the stock is filled up', async () => {
+  const idee2 = (id, world) => ({ id, world, ...idee(`Idee ${id}`) });
+  const vorrat = [idee2(9, 'materie'), idee2(8, 'materie'), idee2(7, 'energie'), { ...idee2(6, 'energie'), title: 'Gibt es' }];
+  const env = { GROQ_API_KEY: 'a', GITHUB_TOKEN: 'g', R2_BUCKET: { get: async () => null, put: async () => {} } };
+  const { data, gesendet } = await rufe(env, {
+    werkstatt_ideen: () => Response.json(vorrat),
+    'godmode_requests?select': () => Response.json([{ title: '[Werkstatt] Gibt es' }]),
+    '/labels': () => new Response('[]'),
+    '/issues/': () => new Response('{}'),
+    '/issues?': () => new Response('[]'),
+    '/issues': () => Response.json({ number: 77 }),
+  });
+  assert.equal(data.source, 'claude');
+  assert.deepEqual(data.suggestions.map((s) => s.title), ['Idee 9', 'Idee 7', 'Idee 8']);
+  assert.ok(gesendet.some((g) => g.adresse.includes('id=in.(9,7,8,6)') && g.body.includes('gezeigt_at')));
+  assert.ok(!gesendet.some((g) => g.adresse.includes('groq')));
+  assert.ok(gesendet.some((g) => g.adresse.endsWith('/issues/77/labels') && g.body.includes('werkstatt-ideen')));
 });

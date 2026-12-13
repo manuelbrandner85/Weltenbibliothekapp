@@ -1,4 +1,5 @@
-import { groqOptions } from '../lib/ai.js';
+import { extractJson } from '../lib/ai.js';
+import { frageKis } from '../lib/ki-kette.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 import { USER_AGENT } from '../lib/research.js';
@@ -329,7 +330,7 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
       }
     }
 
-    // F — KI-Content-Detektor: Groq Llama-3 Heuristik
+    // F — KI-Content-Detektor
     if (path === '/api/tools/ai-detect' && method === 'POST') {
       try {
         const body = await request.json();
@@ -337,37 +338,17 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
         if (text.length < 50) return errorResponse('Text zu kurz (min. 50 Zeichen)', 400);
         const excerpt = text.slice(0, 3000); // Kosten begrenzen
 
-        if (env.GROQ_API_KEY) {
-          const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              'Authorization': `Bearer ${env.GROQ_API_KEY}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              ...groqOptions(300),
-              messages: [{
-                role: 'user',
-                content: `Analysiere ob dieser Text von einer KI oder einem Menschen geschrieben wurde. Antworte NUR mit valide JSON (kein Markdown), folgendes Format: {"score": <0-100>, "indicators": ["<Merkmal1>", "<Merkmal2>"], "verdict": "<Human-verfasst|KI-generiert|Unklar>"}. Score 0=Mensch, 100=KI. Maximal 5 Indikatoren auf Deutsch.\n\nText:\n${excerpt}`,
-              }],
-              temperature: 0.2,
-            }),
+        const { wert: parsed, modell } = await frageKis(env, [{
+          role: 'user',
+          content: `Analysiere ob dieser Text von einer KI oder einem Menschen geschrieben wurde. Antworte NUR mit valide JSON (kein Markdown), folgendes Format: {"score": <0-100>, "indicators": ["<Merkmal1>", "<Merkmal2>"], "verdict": "<Human-verfasst|KI-generiert|Unklar>"}. Score 0=Mensch, 100=KI. Maximal 5 Indikatoren auf Deutsch.\n\nText:\n${excerpt}`,
+        }], { maxTokens: 300, temperature: 0.2, privat: true, pruefe: extractJson });
+        if (parsed) {
+          return jsonResponse({
+            score: Math.min(100, Math.max(0, parseInt(parsed.score) || 50)),
+            indicators: Array.isArray(parsed.indicators) ? parsed.indicators.slice(0, 5) : [],
+            verdict: parsed.verdict || 'Unklar',
+            model: modell,
           });
-          if (r.ok) {
-            const data = await r.json();
-            const raw = data?.choices?.[0]?.message?.content || '{}';
-            // JSON aus Antwort extrahieren (falls Markdown-Block)
-            const jsonMatch = raw.match(/\{[\s\S]*\}/);
-            if (jsonMatch) {
-              const parsed = JSON.parse(jsonMatch[0]);
-              return jsonResponse({
-                score: Math.min(100, Math.max(0, parseInt(parsed.score) || 50)),
-                indicators: Array.isArray(parsed.indicators) ? parsed.indicators.slice(0, 5) : [],
-                verdict: parsed.verdict || 'Unklar',
-                model: 'groq-gpt-oss-120b',
-              });
-            }
-          }
         }
 
         // Fallback: einfache Heuristik ohne KI

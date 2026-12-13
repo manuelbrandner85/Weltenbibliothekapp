@@ -20,7 +20,7 @@
 //   POST   request/:id/revert
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 
-export const WERKSTATT_LABELS = ['werkstatt-plan', 'werkstatt-build', 'werkstatt-frage'];
+export const WERKSTATT_LABELS = ['werkstatt-plan', 'werkstatt-build', 'werkstatt-frage', 'werkstatt-ideen'];
 const LAEUFT = ['planning', 'building', 'checking'];
 const jetzt = () => new Date().toISOString();
 const MAX_IMAGE_BYTES = 3_500_000;
@@ -51,12 +51,12 @@ export async function ghApi(pat, method, path, body) {
   return { ok: r.ok, status: r.status, data };
 }
 
-/** Removes the Werkstatt labels and sets the one for [mode] ('plan'|'build'|'frage'). */
+/** Removes the Werkstatt labels and sets the one for [mode] ('plan'|'build'|'frage'|'ideen'). */
 export async function triggerRun(pat, repo, issueNumber, mode) {
   for (const l of WERKSTATT_LABELS) {
     await ghApi(pat, 'DELETE', `/repos/${repo}/issues/${issueNumber}/labels/${l}`).catch(() => {});
   }
-  const label = `werkstatt-${mode === 'plan' || mode === 'frage' ? mode : 'build'}`;
+  const label = `werkstatt-${['plan', 'frage', 'ideen'].includes(mode) ? mode : 'build'}`;
   const r = await ghApi(pat, 'POST', `/repos/${repo}/issues/${issueNumber}/labels`, { labels: [label] });
   return r.ok;
 }

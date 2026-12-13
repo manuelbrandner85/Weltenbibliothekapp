@@ -1,6 +1,8 @@
-import { CEREBRAS_MODEL, extractAiText, GROQ_MODEL, groqOptions, OPENROUTER_MODEL, runWorkersAiVision } from '../../lib/ai.js';
+import { extractJson, runWorkersAiVision } from '../../lib/ai.js';
+import { frageKis } from '../../lib/ki-kette.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
+import { fuelleVorrat, nimmIdeen } from '../../lib/ideen-vorrat.js';
 import { holeVorschlaege } from '../../lib/vorschlaege.js';
 import { WORLD_TOOL_CONTEXT } from '../../lib/workshop.js';
 import { createWerkstattOrder, ghConfig, handleWerkstatt, triggerRun } from './werkstatt.js';
@@ -123,6 +125,14 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
             ...titel(issues.filter((i) => !i.pull_request), (x) => x.title),
             ...titel(werkzeuge, (x) => x.name),
           ];
+
+          // Claude first: he has read the code. The free AIs only step in when
+          // his stock is empty, for one chosen area, or when several shall vote.
+          if (!area && body?.vote !== true) {
+            const { ideen, rest } = await nimmIdeen(svcHeaders, { world, bekannt });
+            if (rest < 8) ctx?.waitUntil?.(fuelleVorrat(env).catch((e) => console.warn('ideen:', e.message)));
+            if (ideen.length) return jsonResponse({ success: true, source: 'claude', suggestions: ideen, learnedTopics: [] });
+          }
           const zuletzt = titel(commits, (c) => c?.commit?.message).filter((m) => !/^Merge /.test(m)).slice(0, 10);
           // Das Gratis-Kontingent der KI fasst nur kurze Anfragen.
           const punkte = (l, max) => [...new Set(l)].map((x) => `- ${x}`).join('\n').slice(0, max);
@@ -307,51 +317,8 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
             '**Nutzer-Effekt:** 1 Satz -- was der Mensch am Ende konkret spuert/kann.\n' +
             '**Aufwand:** S / M / L.';
           const planUser = `Auftrag: ${title}\n\n${desc}`;
-          let plan = '';
-
-          if (env.GROQ_API_KEY) {
-            try {
-              const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-                method: 'POST',
-                headers: { Authorization: `Bearer ${env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  ...groqOptions(800),
-                  messages: [{ role: 'system', content: planSys }, { role: 'user', content: planUser }],
-                  temperature: 0.4,
-                }),
-              });
-              if (r.ok) {
-                const d = await r.json().catch(() => null);
-                plan = String(d?.choices?.[0]?.message?.content || '').trim();
-              }
-            } catch (_) {}
-          }
-          if (!plan && env.OPENROUTER_API_KEY) {
-            try {
-              const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-                method: 'POST',
-                headers: { Authorization: `Bearer ${env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  model: OPENROUTER_MODEL,
-                  messages: [{ role: 'system', content: planSys }, { role: 'user', content: planUser }],
-                  max_tokens: 800, temperature: 0.4,
-                }),
-              });
-              if (r.ok) {
-                const d = await r.json().catch(() => null);
-                plan = String(d?.choices?.[0]?.message?.content || '').trim();
-              }
-            } catch (_) {}
-          }
-          if (!plan && env.AI) {
-            try {
-              const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-                messages: [{ role: 'system', content: planSys }, { role: 'user', content: planUser }],
-                max_tokens: 800,
-              });
-              plan = extractAiText(res).trim();
-            } catch (_) {}
-          }
+          const plan = (await frageKis(env, [{ role: 'system', content: planSys }, { role: 'user', content: planUser }],
+            { maxTokens: 800, temperature: 0.4, offen: true })).wert || '';
 
           // B1: passende pub.dev-Packages vorschlagen (kostenlos, kein Key).
           let packages = [];
@@ -451,33 +418,8 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
           if (!chatMessages.length) {
             reply = 'Hallo! Was soll ich fuer die Weltenbibliothek bauen, verbessern oder fixen? Beschreib einfach deine Idee.';
           } else {
-            if (env.GROQ_API_KEY) {
-              try {
-                const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-                  method: 'POST',
-                  headers: { Authorization: `Bearer ${env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    ...groqOptions(700),
-                    messages: [{ role: 'system', content: chatSys }, ...chatMessages],
-                    temperature: 0.5,
-                  }),
-                });
-                if (r.ok) {
-                  const d = await r.json().catch(() => null);
-                  reply = String(d?.choices?.[0]?.message?.content || '').trim();
-                }
-              } catch (_) {}
-            }
-
-            if (!reply && env.AI) {
-              try {
-                const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-                  messages: [{ role: 'system', content: chatSys }, ...chatMessages],
-                  max_tokens: 700,
-                });
-                reply = extractAiText(res).trim();
-              } catch (_) {}
-            }
+            reply = (await frageKis(env, [{ role: 'system', content: chatSys }, ...chatMessages],
+              { maxTokens: 700, temperature: 0.5, offen: true })).wert || '';
 
             if (!reply) {
               reply = 'Bitte beschreibe deinen Auftrag genauer -- was soll gebaut, gefixt oder verbessert werden?';
@@ -728,34 +670,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
             'niedriger Aufwand) zuerst, nenne je Eintrag kurz Nutzen + geschaetzten Aufwand (S/M/L). ' +
             'Schliesse mit "## Naechste Schritte" (3-5 empfohlene Auftraege in Reihenfolge). ' +
             'Deutsch, kompakt.';
-          const oaiRoad = async (url, key, model) => {
-            if (!key) return null;
-            try {
-              const rr = await fetch(url, {
-                method: 'POST',
-                headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  model, messages: [{ role: 'user', content: rp }],
-                  max_tokens: 1000, temperature: 0.3,
-                  ...(model === GROQ_MODEL && groqOptions(1000)),
-                }),
-              });
-              if (!rr.ok) return null;
-              const d = await rr.json().catch(() => null);
-              return d?.choices?.[0]?.message?.content || null;
-            } catch (_) { return null; }
-          };
-          let text = await oaiRoad('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL);
-          if (!text) text = await oaiRoad('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, CEREBRAS_MODEL);
-          if (!text) text = await oaiRoad('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, OPENROUTER_MODEL);
-          if (!text && env.AI) {
-            try {
-              const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-                messages: [{ role: 'user', content: rp }], max_tokens: 1000,
-              });
-              text = extractAiText(ar) || null;
-            } catch (_) {}
-          }
+          const text = (await frageKis(env, [{ role: 'user', content: rp }], { maxTokens: 1000, temperature: 0.3, offen: true })).wert;
           return jsonResponse({
             success: true,
             roadmap: text ? String(text).trim().slice(0, 6000) : '',
@@ -897,43 +812,8 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
             `Auftrag: ${dTitle}\n${dDesc}\n\n` +
             'Antworte NUR als JSON ohne Markdown: ' +
             '{"subtasks":[{"title":"...","description":"..."}]}';
-          const extractObj = (raw) => {
-            if (!raw) return null;
-            const s = String(raw);
-            const a = s.indexOf('{');
-            const b = s.lastIndexOf('}');
-            if (a === -1 || b <= a) return null;
-            try { return JSON.parse(s.slice(a, b + 1)); } catch (_) { return null; }
-          };
-          const oaiDec = async (url, key, model) => {
-            if (!key) return null;
-            try {
-              const r = await fetch(url, {
-                method: 'POST',
-                headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  model, messages: [{ role: 'user', content: dp }],
-                  max_tokens: 1200, temperature: 0.3,
-                  ...(model === GROQ_MODEL && groqOptions(1200)),
-                }),
-              });
-              if (!r.ok) return null;
-              const d = await r.json().catch(() => null);
-              return d?.choices?.[0]?.message?.content || null;
-            } catch (_) { return null; }
-          };
-          let raw = await oaiDec('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL);
-          if (!raw) raw = await oaiDec('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, CEREBRAS_MODEL);
-          if (!raw) raw = await oaiDec('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, OPENROUTER_MODEL);
-          if (!raw && env.AI) {
-            try {
-              const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-                messages: [{ role: 'user', content: dp }], max_tokens: 1200,
-              });
-              raw = extractAiText(ar) || null;
-            } catch (_) {}
-          }
-          const parsed = extractObj(raw);
+          const parsed = (await frageKis(env, [{ role: 'user', content: dp }],
+            { maxTokens: 1200, temperature: 0.3, offen: true, pruefe: extractJson })).wert;
           const subs = Array.isArray(parsed?.subtasks)
             ? parsed.subtasks
                 .filter((s) => s && String(s.title || '').trim().length > 2)

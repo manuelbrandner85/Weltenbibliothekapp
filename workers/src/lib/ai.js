@@ -1,23 +1,7 @@
 
-// ══════════════════════════════════════════════════════════════════════════
-// SHARED AI CORE (2026-06-07) -- 5-Quellen-Kette fuer ALLE Endpunkte.
-// Groq -> Gemini 2.0 Flash -> OpenRouter -> Workers-AI 70b -> 8b.
-// Top-Level damit /recherche, /api/virgil/chat, Modul-Werkstatt, Video-KI,
-// Moderation etc. dieselbe robuste Pipeline teilen.
-// ══════════════════════════════════════════════════════════════════════════
-
-// Groq model of all chat calls. It thinks first, and those tokens count
-// towards the limit, so it gets some on top.
-export const GROQ_MODEL = 'openai/gpt-oss-120b';
-// Free chat models of the other providers. Both lists change now and then: a
-// model that is gone answers 404 and that provider silently drops out.
-export const OPENROUTER_MODEL = 'google/gemma-4-31b-it:free';
-export const CEREBRAS_MODEL = 'gpt-oss-120b';
-export const groqOptions = (maxTokens) => ({
-  model: GROQ_MODEL,
-  reasoning_effort: 'low',
-  ...(maxTokens && { max_tokens: maxTokens + 1000 }),
-});
+// Questions to the free AIs. Which models are asked stands in ki-modelle.js,
+// the order and the time limits in ki-kette.js.
+import { frageKis } from './ki-kette.js';
 
 // Robuste JSON-Extraktion: schneidet das erste balancierte {} oder [] aus
 // einem KI-Text heraus (auch wenn Prosa/Markdown drumherum steht).
@@ -48,97 +32,17 @@ export function extractJson(text) {
   return null;
 }
 
-// Interner Multi-Quellen-Call. jsonMode=true -> Gemini responseMimeType JSON
-// + extractJson; jsonMode=false -> roher Text-Output. Gibt bei JSON-Mode das
-// geparste Objekt zurueck, sonst den String. null/'' bei Totalausfall.
-export async function _aiCall(env, systemMsg, userMsg, maxTokens, jsonMode) {
+// opts: privat / offen / ms / gesamt, see ki-kette.js.
+async function aiCall(env, systemMsg, userMsg, maxTokens, jsonMode, opts) {
   const sys = jsonMode
     ? systemMsg + '\n\nWICHTIG: Antworte AUSSCHLIESSLICH mit gueltigem JSON. ' +
         'Kein Markdown, keine Code-Fences, keine Erklaerung, kein Text davor oder danach.'
     : systemMsg;
-  const pick = (content) => jsonMode ? extractJson(content) : (content || '').trim() || null;
-
-  const tryOpenAi = async (apiUrl, apiKey, model, extraHeaders = {}, extraBody = {}) => {
-    try {
-      const r = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json', ...extraHeaders },
-        body: JSON.stringify({
-          model,
-          messages: [{ role: 'system', content: sys }, { role: 'user', content: userMsg }],
-          temperature: 0.6,
-          max_tokens: maxTokens,
-          ...extraBody,
-        }),
-        signal: AbortSignal.timeout(28000),
-      });
-      if (r.ok) {
-        const data = await r.json();
-        return pick(data?.choices?.[0]?.message?.content || '');
-      }
-    } catch (_) { /* fall through */ }
-    return null;
-  };
-
-  // 1) Groq
-  if (env.GROQ_API_KEY) {
-    const out = await tryOpenAi('https://api.groq.com/openai/v1/chat/completions',
-      env.GROQ_API_KEY, GROQ_MODEL, {}, groqOptions(maxTokens));
-    if (out) return out;
-  }
-  // 2) Gemini 2.0 Flash
-  if (env.GEMINI_API_KEY) {
-    try {
-      const genConfig = { temperature: 0.6, maxOutputTokens: maxTokens };
-      if (jsonMode) genConfig.responseMimeType = 'application/json';
-      const r = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: sys }] },
-            contents: [{ role: 'user', parts: [{ text: userMsg }] }],
-            generationConfig: genConfig,
-          }),
-          signal: AbortSignal.timeout(28000),
-        },
-      );
-      if (r.ok) {
-        const data = await r.json();
-        const out = pick(data?.candidates?.[0]?.content?.parts?.[0]?.text || '');
-        if (out) return out;
-      }
-    } catch (_) { /* fall through */ }
-  }
-  // 3) OpenRouter (free)
-  if (env.OPENROUTER_API_KEY) {
-    const out = await tryOpenAi('https://openrouter.ai/api/v1/chat/completions',
-      env.OPENROUTER_API_KEY, OPENROUTER_MODEL,
-      { 'HTTP-Referer': 'https://weltenbibliothek-api.brandy13062.workers.dev', 'X-Title': 'Weltenbibliothek' });
-    if (out) return out;
-  }
-  // 4+5) Workers-AI
-  if (env.AI) {
-    const models = [
-      '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
-      '@cf/google/gemma-4-26b-a4b-it',
-      '@cf/meta/llama-3.1-8b-instruct-fast',
-    ];
-    for (const model of models) {
-      try {
-        const input = {
-          messages: [{ role: 'system', content: sys }, { role: 'user', content: userMsg }],
-          max_tokens: maxTokens,
-        };
-        if (model.includes('gemma-4')) input.chat_template_kwargs = { enable_thinking: false };
-        const res = await env.AI.run(model, input);
-        const out = pick(extractAiText(res));
-        if (out) return out;
-      } catch (_) { /* next model */ }
-    }
-  }
-  return null;
+  const r = await frageKis(env, [{ role: 'system', content: sys }, { role: 'user', content: userMsg }], {
+    maxTokens, ...(jsonMode && { pruefe: extractJson }), ...opts,
+  });
+  if (r.gruende) console.warn('ai:', r.gruende.join(' | '));
+  return r.wert ?? null;
 }
 
 // Workers AI chat models answer either legacy-style ({response}) or
@@ -218,13 +122,13 @@ export async function runWorkersAiVision(env, base64, mime, prompt, maxTokens) {
 // A4: verstaendliche Fehlermeldung statt technischem Text -- propagiert in
 // alle KI-Endpunkte (Modul-/Tool-Generierung, Dossier, Uebersetzung ...).
 export const AI_BUSY_MSG = 'Die KI ist gerade ausgelastet oder nicht erreichbar. Bitte in ein paar Sekunden erneut versuchen.';
-export async function aiJson(env, systemMsg, userMsg, maxTokens = 1200) {
-  const out = await _aiCall(env, systemMsg, userMsg, maxTokens, true);
+export async function aiJson(env, systemMsg, userMsg, maxTokens = 1200, opts = {}) {
+  const out = await aiCall(env, systemMsg, userMsg, maxTokens, true, opts);
   if (out == null) throw new Error(AI_BUSY_MSG);
   return out;
 }
-export async function aiText(env, systemMsg, userMsg, maxTokens = 800) {
-  const out = await _aiCall(env, systemMsg, userMsg, maxTokens, false);
+export async function aiText(env, systemMsg, userMsg, maxTokens = 800, opts = {}) {
+  const out = await aiCall(env, systemMsg, userMsg, maxTokens, false, opts);
   if (out == null) throw new Error(AI_BUSY_MSG);
   return out;
 }

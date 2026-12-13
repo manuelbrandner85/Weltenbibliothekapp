@@ -1,7 +1,9 @@
-// The Werkstatt run: node bau.mjs with MODE = plan | build | frage.
+// The Werkstatt run: node bau.mjs with MODE = plan | build | frage | ideen.
 // Drives Claude like the Claude app does: live diary, ticked steps, pictures
 // while building, messages in between, questions without losing the thread,
-// up to three repair rounds, and a pause when the subscription limit is hit.
+// up to three repair rounds. Claude always works first; when the subscription
+// is used up or Claude is away, a free model takes over (ersatz.mjs), and only
+// when that is not there either the order pauses.
 // Only this script holds the keys. Claude itself cannot push or reach the
 // database (see claude.mjs).
 import fs from 'node:fs';
@@ -9,6 +11,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { Sitzung } from './claude.mjs';
+import { starteErsatz } from './ersatz.mjs';
 import * as k from './klartext.mjs';
 import * as db from './lib.mjs';
 import * as p from './prompts.mjs';
@@ -149,18 +152,56 @@ async function abschnitt(name, patch, zeile) {
 
 // ── Talking to Claude ───────────────────────────────────────────────────
 
-function sitzung(art) {
-  return new Sitzung({ art, cwd: CWD, befehl: BEFEHL, ruhe: process.env.RUHE_MS ? Number(process.env.RUHE_MS) : undefined, beiText: text, beiWerkzeug: tat });
+let ersatz = null; // the running stand-in
+let claudeAb = 0; // until then Claude is known to be away
+
+function sitzung(art, still = false) {
+  return new Sitzung({
+    art, cwd: CWD, befehl: BEFEHL, ruhe: process.env.RUHE_MS ? Number(process.env.RUHE_MS) : undefined,
+    ...(!still && { beiText: text, beiWerkzeug: tat }),
+  }, ersatz && Date.now() < claudeAb ? ersatz.env : null);
+}
+
+async function holeErsatz() {
+  if (ersatz) return true;
+  try {
+    ersatz = await starteErsatz({
+      modelle: process.env.WERKSTATT_ERSATZ ? JSON.parse(process.env.WERKSTATT_ERSATZ) : undefined,
+      beiWechsel: (n) => { if (MODE !== 'frage') melde('phase', `Jetzt arbeitet die kostenlose KI ${n}. Sie ist langsamer als Claude.`); },
+    });
+  } catch (e) {
+    console.log(`Ersatz: ${e.message}`);
+  }
+  return !!ersatz;
+}
+
+/** One turn. Claude first; if that cannot work, the stand-in does the same task. */
+async function zug(s, prompt) {
+  let r = await s.sende(prompt);
+  if (Date.now() > FRIST) return { r };
+  let bis = k.abolimit(r, s.limit);
+  let weg = s.ersatz ? !!r.is_error : !!bis || k.nichtErreichbar(r);
+  if (weg && !s.ersatz) {
+    claudeAb = bis ? bis.getTime() : Date.now() + 30 * 60_000;
+    if (await holeErsatz()) {
+      const ab = bis ? `Dein Claude-Kontingent ist aufgebraucht (neu: ${k.uhrzeit(bis)}).` : 'Claude ist gerade nicht erreichbar.';
+      if (MODE !== 'frage') await melde('phase', `${ab} Eine kostenlose KI übernimmt, ab dem nächsten Abschnitt danach wieder Claude.`);
+      s.wechsle(ersatz.env);
+      r = await s.sende(p.uebernahme(s.auftrag, prompt));
+      weg = !!r.is_error;
+    }
+  }
+  if (weg) bis = new Date(Math.min(Math.max(claudeAb, Date.now() + 10 * 60_000), Date.now() + 60 * 60_000));
+  return { r, weg, bis };
 }
 
 let gewarnt = false;
 async function frage(s, prompt) {
   aktiv = s;
-  const r = await s.sende(prompt);
+  const { r, weg, bis } = await zug(s, prompt);
   aktiv = null;
   if (Date.now() > FRIST) throw new Halt('zeit');
-  const bis = k.abolimit(r, s.limit);
-  if (bis) throw new Halt('limit', '', bis);
+  if (weg) throw new Halt('limit', '', bis);
   const warnung = gewarnt ? '' : k.abowarnung(s.limit);
   if (warnung) { gewarnt = true; await melde('phase', warnung); }
   if (r.is_error && r.beendet) throw new Halt('fehler', 'Claude ist unterwegs stehen geblieben. Was schon fertig war, ist gesichert.');
@@ -381,13 +422,24 @@ async function nachfrage() {
   const diff = await git('diff', '--stat', '--patch', 'origin/main...HEAD', '--', 'lib', 'workers', 'supabase').catch(() => '');
   fs.writeFileSync('.werkstatt/aenderungen.diff', diff.slice(0, 400_000));
   phase = 'frage';
-  const s = new Sitzung({ art: 'lesen', cwd: CWD, befehl: BEFEHL, ruhe: process.env.RUHE_MS ? Number(process.env.RUHE_MS) : undefined });
-  const r = await s.sende(p.frage(offeneFragen.map((f) => f.text)));
+  const s = sitzung('lesen', true);
+  const { r, weg, bis } = await zug(s, p.frage(offeneFragen.map((f) => f.text)));
   s.schliessen();
   await db.alsGelesen(offeneFragen.map((f) => f.id));
-  const bis = k.abolimit(r, s.limit);
-  if (bis) return melde('antwort', `Dein Claude-Abo macht gerade Pause. Frag mich nach ${k.uhrzeit(bis)} noch einmal.`);
+  if (weg) return melde('antwort', `Claude und die kostenlosen KIs sind gerade nicht erreichbar. Frag mich nach ${k.uhrzeit(bis)} noch einmal.`);
   await melde('antwort', r.is_error ? 'Das konnte ich gerade nicht beantworten. Bitte frag noch einmal.' : k.ohneMarkup(r.result || s.letzterText));
+}
+
+// ── Ideas: a stock written by Claude, shown by "Generieren" in the app ──
+
+async function ideen() {
+  const s = sitzung('planen', true);
+  const r = await s.sende(p.ideen(await db.bekannteTitel()));
+  s.schliessen();
+  // Without Claude there is nothing to do: the worker asks the free AIs itself.
+  const liste = r.is_error ? [] : k.saubereIdeen(json('ideen.json')?.suggestions);
+  console.log(`Ideen: ${liste.length}`);
+  if (liste.length) await db.neueIdeen(liste);
 }
 
 // ── Run ─────────────────────────────────────────────────────────────────
@@ -402,9 +454,9 @@ async function halten(h) {
   if (row?.status === 'cancelled') return;
   const mal = Number(row?.attempts || 0) + 1;
   if (h.art === 'limit') {
-    await setRow({ status: 'paused', resume_at: h.bis.toISOString(), step: `Dein Claude-Abo macht Pause. Es geht von selbst weiter: ${k.uhrzeit(h.bis)}.` });
-    await melde('phase', `Das Limit deines Claude-Abos ist erreicht. Alles ist gesichert. Ich mache von selbst weiter: ${k.uhrzeit(h.bis)}.`);
-    await db.handy('Werkstatt: Pause', `Das Abo-Limit ist erreicht. Weiter geht es von selbst: ${k.uhrzeit(h.bis)}.`);
+    await setRow({ status: 'paused', resume_at: h.bis.toISOString(), step: `Gerade ist keine KI frei. Es geht von selbst weiter: ${k.uhrzeit(h.bis)}.` });
+    await melde('phase', `Claude und die kostenlosen KIs sind gerade nicht verfügbar. Alles ist gesichert. Es geht von selbst weiter: ${k.uhrzeit(h.bis)}.`);
+    await db.handy('Werkstatt: Pause', `Gerade ist keine KI frei. Weiter geht es von selbst: ${k.uhrzeit(h.bis)}.`);
     return;
   }
   if (h.art === 'zeit' && mal <= 3) {
@@ -418,18 +470,20 @@ async function halten(h) {
   await db.handy('Werkstatt: braucht dich', error.slice(0, 160));
 }
 
-const uhr = setInterval(takt, TAKT);
+const uhr = MODE === 'ideen' ? null : setInterval(takt, TAKT);
 try {
   if (MODE === 'plan') await planen();
   else if (MODE === 'frage') await nachfrage();
+  else if (MODE === 'ideen') await ideen();
   else await bauen();
-  await takt();
+  if (MODE !== 'ideen') await takt();
 } catch (e) {
   if (!(e instanceof Halt)) console.log(`::error::${e.message}`);
   if (MODE === 'frage') await melde('antwort', 'Das konnte ich gerade nicht beantworten. Bitte frag noch einmal.');
-  else await halten(e instanceof Halt ? e : new Halt('fehler', 'Unterwegs ist etwas schiefgegangen. Was schon fertig war, ist gesichert. Tippe „Nochmal“, dann geht es dort weiter.'));
+  else if (MODE !== 'ideen') await halten(e instanceof Halt ? e : new Halt('fehler', 'Unterwegs ist etwas schiefgegangen. Was schon fertig war, ist gesichert. Tippe „Nochmal“, dann geht es dort weiter.'));
 } finally {
   clearInterval(uhr);
+  ersatz?.schliessen();
   await melde('', '');
 }
 process.exit(0);

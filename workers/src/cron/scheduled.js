@@ -2,6 +2,7 @@ import { runWerkstattWache } from './werkstatt-wache.js';
 import { queueScheduledAnnouncements } from './announcements.js';
 import { runAutoScanCron } from './auto-scan.js';
 import { runGodmodeWeeklyReport } from './godmode-report.js';
+import { erneuereModelle } from '../lib/ki-kette.js';
 import { runWissenIndex } from '../lib/wissen.js';
 import { dispatchDailyNumerology } from './numerology.js';
 import { runResearchWatches } from './watch.js';
@@ -86,6 +87,16 @@ export async function runScheduled(event, env, ctx) {
       console.log('cron dispatch ok:', JSON.stringify(result));
     } catch (e) {
       console.error('cron dispatch failed:', e.message);
+    }
+    // Which free AI models exist today (they come and go): once a day, and once
+    // more at noon in case a provider was away.
+    try {
+      const nowUTC = new Date();
+      if ([4, 12].includes(nowUTC.getUTCHours()) && nowUTC.getUTCMinutes() >= 40 && nowUTC.getUTCMinutes() < 45) {
+        console.log('cron ki-modelle:', JSON.stringify(await erneuereModelle(env)));
+      }
+    } catch (e) {
+      console.error('cron ki-modelle failed:', e.message);
     }
     // 🔢 Tagesenergie (Verbesserung 5): einmal pro UTC-Tag um ~07:00.
     // Cron schiesst alle 5 min, also nur in der 07:00..07:04-Slot pruefen.

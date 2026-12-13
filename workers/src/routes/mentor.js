@@ -1,4 +1,4 @@
-import { extractAiText, groqOptions } from '../lib/ai.js';
+import { frageKis } from '../lib/ki-kette.js';
 import { fundstellenBlock, wissenKontext } from '../lib/wissen.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
@@ -178,43 +178,11 @@ Empfehle immer weiterführende Quellen und Bücher.`,
           { role: 'user', content: message },
         ];
 
-        // PRIMÄR: Groq API
-        let modelUsed = '';
-        let reply = '';
-
-        if (env.GROQ_API_KEY) {
-          try {
-            const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-              method: 'POST',
-              headers: {
-                'Authorization': `Bearer ${env.GROQ_API_KEY}`,
-                'Content-Type': 'application/json',
-              },
-              body: JSON.stringify({
-                ...groqOptions(1024),
-                messages,
-                temperature: 0.7,
-              }),
-            });
-            if (groqRes.ok) {
-              const data = await groqRes.json();
-              reply = data?.choices?.[0]?.message?.content || '';
-              modelUsed = 'groq-gpt-oss-120b';
-            }
-          } catch (_) { /* Fallback unten */ }
-        }
-
-        // FALLBACK: Workers AI (Llama 3.1 8B, kostenlos)
-        if (!reply && env.AI) {
-          try {
-            const aiRes = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-              messages,
-              max_tokens: 1024,
-            });
-            reply = extractAiText(aiRes);
-            modelUsed = 'workers-ai-llama-3.1-8b';
-          } catch (_) { /* Beide fehlgeschlagen */ }
-        }
+        // What somebody tells the mentor only goes to providers that do not
+        // train on it.
+        const ki = await frageKis(env, messages, { maxTokens: 1024, temperature: 0.7, privat: true });
+        const reply = ki.wert || '';
+        const modelUsed = ki.modell || '';
 
         if (!reply) {
           return errorResponse('Kein AI-Backend verfügbar. Bitte versuche es später.', 503);
@@ -313,33 +281,7 @@ Antworte in exakt diesem JSON-Format:
   "sources": [{"claim": "...", "source": "...", "rating": "...", "url": ""}]
 }`;
 
-          let aiReply = '';
-          if (env.GROQ_API_KEY) {
-            try {
-              const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-                method: 'POST',
-                headers: { 'Authorization': `Bearer ${env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  ...groqOptions(800),
-                  messages: [{ role: 'user', content: fcPrompt }],
-                  temperature: 0.3,
-                }),
-              });
-              if (r.ok) {
-                const data = await r.json();
-                aiReply = data?.choices?.[0]?.message?.content || '';
-              }
-            } catch (_) {}
-          }
-          if (!aiReply && env.AI) {
-            try {
-              const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-                messages: [{ role: 'user', content: fcPrompt }],
-                max_tokens: 800,
-              });
-              aiReply = extractAiText(res);
-            } catch (_) {}
-          }
+          const aiReply = (await frageKis(env, [{ role: 'user', content: fcPrompt }], { maxTokens: 800, temperature: 0.3 })).wert || '';
 
           // JSON aus der KI-Antwort parsen
           if (aiReply) {
@@ -459,40 +401,9 @@ Antworte in exakt diesem JSON-Format:
   "relatedTopics": ["Thema 1", "Thema 2", ...]
 }`;
 
-        let aiReply = '';
-        let modelUsed = '';
-
-        // Primär: Groq
-        if (env.GROQ_API_KEY) {
-          try {
-            const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-              method: 'POST',
-              headers: { 'Authorization': `Bearer ${env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                ...groqOptions(2048),
-                messages: [{ role: 'user', content: investigatePrompt }],
-                temperature: 0.5,
-              }),
-            });
-            if (r.ok) {
-              const data = await r.json();
-              aiReply = data?.choices?.[0]?.message?.content || '';
-              modelUsed = 'groq-gpt-oss-120b';
-            }
-          } catch (_) {}
-        }
-
-        // Fallback: Workers AI
-        if (!aiReply && env.AI) {
-          try {
-            const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-              messages: [{ role: 'user', content: investigatePrompt }],
-              max_tokens: 2048,
-            });
-            aiReply = extractAiText(res);
-            modelUsed = 'workers-ai-llama-3.1-8b';
-          } catch (_) {}
-        }
+        const ki = await frageKis(env, [{ role: 'user', content: investigatePrompt }], { maxTokens: 2048, temperature: 0.5 });
+        const aiReply = ki.wert || '';
+        const modelUsed = ki.modell || '';
 
         if (!aiReply) {
           return errorResponse('Recherche konnte nicht durchgeführt werden', 503);

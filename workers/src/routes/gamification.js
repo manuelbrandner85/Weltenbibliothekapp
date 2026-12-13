@@ -1,4 +1,5 @@
-import { extractAiText, groqOptions } from '../lib/ai.js';
+import { extractJson } from '../lib/ai.js';
+import { frageKis } from '../lib/ki-kette.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 
@@ -966,37 +967,10 @@ Wichtig:
 - Auf Deutsch, prägnant, mystisch-poetisch im Weltenbibliothek-Stil`;
 
         let aiResponse = null;
-        const groqKey = env.GROQ_API_KEY;
-        if (groqKey) {
-          try {
-            const gRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-              method: 'POST',
-              headers: { 'Authorization': `Bearer ${groqKey}`, 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                ...groqOptions(),
-                messages: [{ role: 'user', content: prompt }],
-                temperature: 0.7,
-                response_format: { type: 'json_object' },
-              }),
-              signal: AbortSignal.timeout(6000),
-            });
-            const gData = await gRes.json().catch(() => ({}));
-            const content = gData.choices?.[0]?.message?.content;
-            if (content) aiResponse = JSON.parse(content);
-          } catch (_) {}
-        }
-
-        // Workers AI Fallback
-        if (!aiResponse && env.AI) {
-          try {
-            const aiRes = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-              messages: [{ role: 'user', content: prompt }],
-              max_tokens: 800,
-            });
-            const text = extractAiText(aiRes);
-            const match = text.match(/\{[\s\S]*\}/);
-            if (match) aiResponse = JSON.parse(match[0]);
-          } catch (_) {}
+        if (!aiResponse) {
+          aiResponse = (await frageKis(env, [{ role: 'user', content: prompt }], {
+            maxTokens: 800, temperature: 0.7, privat: true, gesamt: 20_000, pruefe: extractJson,
+          })).wert || null;
         }
 
         // Fallback wenn AI nicht verfügbar

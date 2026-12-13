@@ -1739,20 +1739,20 @@ class _GodModeTabState extends State<_GodModeTab>
     }).toList();
   }
 
-  // F4: zeigt, ob echte KI geantwortet hat oder der Standard-Fallback griff.
+  // Zeigt, von welcher KI die Vorschläge stammen.
   Widget _buildSourceBadge() {
-    final ai = _lastSource.isNotEmpty && _lastSource != 'fallback';
-    final color = ai ? Colors.tealAccent : Colors.orangeAccent;
-    final label = ai
-        ? 'KI aktiv ($_lastSource)'
-        : 'Standard-Vorschläge (KI nicht erreichbar)';
+    const color = Colors.tealAccent;
+    final label = switch (_lastSource) {
+      'claude' => 'Von Claude, nach einem Blick in den Code der App',
+      'voting' => 'Von mehreren kostenlosen KIs gemeinsam',
+      _ => 'Von einer kostenlosen KI ($_lastSource)',
+    };
     return Row(children: [
-      Icon(ai ? Icons.smart_toy_rounded : Icons.warning_amber_rounded,
-          size: 14, color: color),
+      const Icon(Icons.smart_toy_rounded, size: 14, color: color),
       const SizedBox(width: 6),
       Expanded(
         child: Text(label,
-            style: TextStyle(
+            style: const TextStyle(
                 color: color, fontSize: 11, fontWeight: FontWeight.w500)),
       ),
     ]);

@@ -174,13 +174,36 @@ export function abolimit(result, info, now = new Date()) {
   return new Date(now.getTime() + 60 * 60_000);
 }
 
+/** True when Claude itself is away (server, network, sign-in), not the work wrong. */
+export function nichtErreichbar(result) {
+  return !!result?.is_error && /API Error|overloaded|internal server error|unable to connect|connection (error|refused)|fetch failed|ENOTFOUND|ECONN|socket hang up|timed? ?out|authenticat|invalid.{0,20}(token|credential)|oauth|not logged in|credit balance|\b(401|403|5\d\d)\b/i
+    .test(String(result.result || result.error || ''));
+}
+
 /** One plain line when the subscription is nearly used up, else ''. */
 export function abowarnung(info) {
   const p = Math.floor(Number(info?.utilization || 0) * 100);
   const at = Number(info?.resetsAt || 0);
   if (info?.status === 'rejected' || p < 90 || !at) return '';
   const art = info.rateLimitType === 'seven_day' ? 'Wochenlimit' : 'Limit';
-  return `Dein Claude-Abo ist fast aufgebraucht: ${p} % vom ${art}. Neu wird es ${uhrzeit(at * 1000)}. Reicht es nicht, sichere ich alles und mache dann von selbst weiter.`;
+  return `Dein Claude-Abo ist fast aufgebraucht: ${p} % vom ${art}. Neu wird es ${uhrzeit(at * 1000)}. Reicht es nicht, macht eine kostenlose KI weiter.`;
+}
+
+const TYPEN = ['bug', 'neuerung', 'erweiterung', 'verbesserung', 'performance', 'ux'];
+const KATEGORIEN = ['ui_ux', 'feature', 'module', 'bugfix', 'performance', 'other'];
+const WELTEN = ['materie', 'energie', 'vorhang', 'ursprung'];
+
+/** Ideas for the app, only complete ones. */
+export function saubereIdeen(liste) {
+  const stufe = (v) => Math.max(1, Math.min(5, Math.round(Number(v)) || 3));
+  const gesehen = new Set();
+  return (Array.isArray(liste) ? liste : []).map((s) => ({
+    world: WELTEN.includes(s?.world) ? s.world : '',
+    type: TYPEN.includes(s?.type) ? s.type : 'verbesserung',
+    category: KATEGORIEN.includes(s?.category) ? s.category : 'other',
+    title: ohneMarkup(s?.title, 120), description: ohneMarkup(s?.description, 600), reason: ohneMarkup(s?.reason, 300),
+    impact: stufe(s?.impact), effort: stufe(s?.effort),
+  })).filter((s) => s.title && s.description && !gesehen.has(s.title.toLowerCase()) && gesehen.add(s.title.toLowerCase())).slice(0, 30);
 }
 
 export function uhrzeit(date) {

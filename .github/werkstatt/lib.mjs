@@ -110,6 +110,19 @@ export async function getRow() {
   }
 }
 
+/** Titles of everything ordered so far, so ideas do not repeat it. */
+export async function bekannteTitel() {
+  try {
+    const listen = await Promise.all(['godmode_requests', 'werkstatt_ideen'].map((t) => rest('GET', `${t}?select=title&order=created_at.desc&limit=80`)));
+    return listen.flat().map((r) => String(r.title || '')).filter(Boolean);
+  } catch (e) {
+    console.log(`titel: ${e.message}`);
+    return [];
+  }
+}
+
+export const neueIdeen = (liste) => rest('POST', 'werkstatt_ideen', liste);
+
 export async function getRules() {
   if (!KEY) return [];
   try {

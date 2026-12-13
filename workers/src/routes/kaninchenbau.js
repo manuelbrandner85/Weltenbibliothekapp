@@ -1,4 +1,5 @@
-import { groqOptions, aiJson, aiText } from '../lib/ai.js';
+import { aiJson, aiText, extractJson } from '../lib/ai.js';
+import { frageKis } from '../lib/ki-kette.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 import { fetchSource, getEnglishTopic, normalizeTopicForSearch, stripHtml } from '../lib/research.js';
@@ -260,8 +261,8 @@ Höchstens fünf Mittel je Text. Wenn ein Text sachlich ist, bleibt "means" leer
         } catch (_) {}
       }
 
-      // Fallback: Groq-basierte Faktenanalyse (kein Google-Key nötig)
-      if (env.GROQ_API_KEY) {
+      // Fallback: Faktenanalyse der Gratis-KIs (kein Google-Key nötig)
+      {
         try {
           const prompt = `Du bist ein Faktenprüfer. Analysiere die folgende Suchanfrage auf bekannte Falschinformationen und Fakten auf Deutsch.
 Suchanfrage: "${q}"
@@ -276,24 +277,9 @@ Antworte NUR als gültiges JSON-Array mit bis zu 5 Einträgen im Format:
 ]
 Erfinde nichts. Falls keine konkreten Behauptungen bekannt sind, antworte mit [].`;
 
-          const gr = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${env.GROQ_API_KEY}` },
-            body: JSON.stringify({
-              ...groqOptions(800),
-              messages: [{ role: 'user', content: prompt }],
-              temperature: 0.2,
-            }),
-            signal: AbortSignal.timeout(20000),
-          });
-          if (gr.ok) {
-            const gd = await gr.json();
-            const raw = gd?.choices?.[0]?.message?.content?.trim() || '[]';
-            const jsonStr = raw.replace(/^```json?\s*/i, '').replace(/\s*```$/, '');
-            const claims = JSON.parse(jsonStr);
-            if (Array.isArray(claims) && claims.length > 0) {
-              return jsonResponse({ claims, source: 'groq_analysis' });
-            }
+          const { wert: claims } = await frageKis(env, [{ role: 'user', content: prompt }], { maxTokens: 800, temperature: 0.2, pruefe: extractJson });
+          if (Array.isArray(claims) && claims.length > 0) {
+            return jsonResponse({ claims, source: 'groq_analysis' });
           }
         } catch (_) {}
       }

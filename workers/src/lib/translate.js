@@ -1,4 +1,4 @@
-import { extractAiText } from './ai.js';
+import { frageKis } from './ki-kette.js';
 
 
 export const DE_WORDS = /\b(und|der|die|das|ist|von|auf|zu|für|nicht|mit|einen|einem|eine|des|den|wird|wurde|sind|hat|haben|kann|dass|als|aber|auch|nach|bei|über|durch|im|am|es|er|sie|wir|ihr|was|wie|wenn|dann|noch|nur|alle|sehr|mehr|so|da|hier|jetzt|schon|ihm|ihn|dem|diesem|seiner|ihrer|eines|welche|andere|andere)\b/i;
@@ -56,14 +56,10 @@ export async function translateItems(items, fields, env) {
   if (strings.length === 0) return items;
   try {
     const numbered = strings.map((s, i) => `${i + 1}. ${s}`).join('\n');
-    const aiRes = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-      messages: [
-        { role: 'system', content: 'Du übersetzt nummerierte englische Texte ins Deutsche. Gib NUR die Übersetzungen in der gleichen Nummerierung zurück, ohne Kommentare. Behalte Eigennamen und Firmennamen unverändert.' },
-        { role: 'user', content: numbered },
-      ],
-      max_tokens: 1500,
-    });
-    const text = extractAiText(aiRes);
+    const { wert: text = '' } = await frageKis(env, [
+      { role: 'system', content: 'Du übersetzt nummerierte englische Texte ins Deutsche. Gib NUR die Übersetzungen in der gleichen Nummerierung zurück, ohne Kommentare. Behalte Eigennamen und Firmennamen unverändert.' },
+      { role: 'user', content: numbered },
+    ], { maxTokens: 1500, temperature: 0.2, gesamt: 25_000, pruefe: (x) => (/^\s*\d+\./m.test(x) ? x : null) });
     const out = items.map(it => ({ ...it }));
     refs.forEach((ref, i) => {
       const match = text.match(new RegExp(`(?:^|\\n)\\s*${i + 1}\\.\\s*(.+?)(?=(?:\\n\\s*\\d+\\.)|$)`, 's'));

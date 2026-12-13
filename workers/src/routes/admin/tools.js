@@ -1,5 +1,6 @@
 import { logAudit } from '../../lib/admin-helpers.js';
-import { aiJson, aiText, CEREBRAS_MODEL, extractAiText, GROQ_MODEL, groqOptions, OPENROUTER_MODEL } from '../../lib/ai.js';
+import { aiJson, aiText } from '../../lib/ai.js';
+import { frageKis } from '../../lib/ki-kette.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 import { WORLD_TOOL_CONTEXT } from '../../lib/workshop.js';
@@ -30,35 +31,7 @@ export async function handleAdminTools(request, env, ctx, url, path, method, cal
           '## Logik / Ablauf (Schritt fuer Schritt)\n## UI-Aufbau\n' +
           '## Beispiel-Durchlauf\n## Edge-Cases & Validierung\n\n' +
           'Konkret, umsetzbar, deutsch. Keine Code-Bloecke, nur klare Beschreibung. Max ~400 Woerter.';
-        const oaiSpec = async (url, key, model) => {
-          if (!key) return null;
-          try {
-            const r = await fetch(url, {
-              method: 'POST',
-              headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                model,
-                messages: [{ role: 'user', content: sp }],
-                max_tokens: 900, temperature: 0.4,
-                ...(model === GROQ_MODEL && groqOptions(900)),
-              }),
-            });
-            if (!r.ok) return null;
-            const d = await r.json().catch(() => null);
-            return d?.choices?.[0]?.message?.content || null;
-          } catch (_) { return null; }
-        };
-        let spec = await oaiSpec('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL);
-        if (!spec) spec = await oaiSpec('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, CEREBRAS_MODEL);
-        if (!spec) spec = await oaiSpec('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, OPENROUTER_MODEL);
-        if (!spec && env.AI) {
-          try {
-            const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
-              messages: [{ role: 'user', content: sp }], max_tokens: 900,
-            });
-            spec = extractAiText(ar) || null;
-          } catch (_) {}
-        }
+        const spec = (await frageKis(env, [{ role: 'user', content: sp }], { maxTokens: 900, temperature: 0.4, offen: true })).wert;
         if (!spec) return jsonResponse({ success: false, spec: '', message: 'Keine KI verfuegbar.' });
         return jsonResponse({ success: true, spec: String(spec).trim().slice(0, 4000) });
       }

@@ -102,6 +102,16 @@ ${text}
 Antworte zuerst mit einem kurzen einfachen Satz darauf. Ist es eine Frage, beantworte sie und arbeite
 weiter. Ist es ein Wunsch, setze ihn um und ergänze ihn in .werkstatt/schritte.json.`;
 
+/** For the stand-in: it takes over without knowing the talk so far. */
+export const uebernahme = (auftrag, jetzt) => `Du übernimmst mitten in der Arbeit von einer anderen KI. Sieh dir ZUERST an, was schon da ist:
+git log --oneline -15, git status, git diff origin/main...HEAD --stat, dazu .werkstatt/uebergabe.md und
+.werkstatt/schritte.json, falls vorhanden. Baue nichts noch einmal und wirf nichts weg, was funktioniert.
+Arbeite in kleinen Schritten, lies jede Datei, bevor du sie änderst, und prüfe jede Änderung sofort.
+Kannst du ein Bild nicht ansehen, sag das, statt zu raten.
+
+Der Auftrag, an dem gearbeitet wird:
+${auftrag}${jetzt && jetzt !== auftrag ? `\n\nGENAU DAS IST JETZT DRAN:\n${jetzt}` : ''}`;
+
 const BERICHT = `Schreibe .werkstatt/bericht.json, gültiges JSON, einfaches Deutsch ohne Dateinamen und Fachwörter:
 {"aenderungen": [{"titel": "kurz", "vorher": "wie es war, leer bei etwas ganz Neuem", "jetzt": "was der Nutzer nun sieht und kann", "wo": "Weg in der App, z. B. Energie > Chat > oben", "bild": "Name des passenden Bildes ohne Endung oder leer"}],
  "wuensche": [{"wunsch": "...", "status": "erledigt|teilweise|offen", "grund": "bei teilweise und offen: ehrlich und einfach, warum", "bild": "Name eines Bildes als Beleg oder leer"}]}
@@ -136,6 +146,29 @@ export const reparieren = (versuch) => `Die automatische Prüfung ist noch nicht
 stehen in .werkstatt/fehler.log. Sage zuerst in einem einfachen Satz, was nicht stimmt. Behebe dann ALLE
 Fehler an der Ursache: nichts abschalten, keine Tests löschen oder aufweichen. Prüfe gezielt nach und
 committe (ASCII, "fix(werkstatt): ...").`;
+
+const WELTEN = `- materie: Recherche, Wirtschaft, Politik, Geschichte, Wissenschaft
+- energie: Spirit, Meditation, Berechnungen, Götter, Symbole
+- vorhang: Machtstrukturen, Manipulation erkennen, Verhandeln, Geister und Übernatürliches
+- ursprung: Natur, Heilkunde, Frequenzen, Völker, lebendiger Planet`;
+
+export const ideen = (bekannt) => `Du kennst den ganzen Code der App "Weltenbibliothek" und suchst die besten nächsten Verbesserungen.
+Du änderst KEINEN Code. Lies CLAUDE.md und .werkstatt/regeln.md und sieh dir dann lib/ und workers/src/ genau an:
+Was wirkt unfertig, umständlich oder doppelt? Welcher Knopf führt zu wenig? Was würden Nutzer vermissen?
+Die vier Welten:
+${WELTEN}
+
+Schon beauftragt oder vorgeschlagen, nicht noch einmal und auch nicht ähnlich:
+${bekannt.map((b) => `- ${b}`).join('\n').slice(0, 6000) || '- nichts'}
+
+Schreibe als EINZIGE Datei .werkstatt/ideen.json, gültiges JSON, 20 Vorschläge, fünf je Welt:
+{"suggestions": [{"world": "materie|energie|vorhang|ursprung", "type": "bug|neuerung|erweiterung|verbesserung|performance|ux",
+ "category": "ui_ux|feature|module|bugfix|performance|other", "title": "höchstens 8 Wörter",
+ "description": "2 bis 3 Sätze: wo in der App, was sich ändert, was man danach tun kann",
+ "reason": "1 Satz: warum das den Nutzern hilft", "impact": 1-5, "effort": 1-5}]}
+Jeder Vorschlag beruht auf etwas, das du im Code gesehen hast, ist in einem Auftrag baubar, kostet nichts und
+braucht kein neues Konto. "bug" nur bei einem Fehler, den du wirklich gefunden hast. Der Leser ist kein Programmierer:
+einfaches Deutsch mit echten Umlauten, keine Dateinamen, keine Fachwörter, keine Werbesprache.`;
 
 export const frage = (fragen) => `Der Admin hat eine Frage zu einem Auftrag, den du gebaut oder geplant hast. Du änderst NICHTS.
 ${AUFTRAG}
