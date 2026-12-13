@@ -654,7 +654,7 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
 
       // ── POST /api/activity/log  (v95 Echtzeit Activity Tracking) ──
       // Body: { user_id?, username?, kind, world, label, metadata?, xp, ts }
-      // Schreibt in user_activity_log + addiert xp via fn_add_xp (RPC).
+      // Schreibt in user_activity_log. Punkte zaehlt add_points.
       // Idempotenz: keine -- die App soll selbst dedupen (z.B. tool_open
       // pro Session max 1x).
       if (method === 'POST' && path === '/api/activity/log') {
@@ -691,23 +691,6 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
           });
           const inserted = insertRes.ok;
 
-          // 2) XP addieren -- nur wenn user_id (UUID) vorhanden.
-          let xpAdded = false;
-          if (xp > 0 && userId) {
-            try {
-              const rpcRes = await fetch(
-                  `${SUPABASE_URL}/rest/v1/rpc/fn_add_user_xp`, {
-                method: 'POST',
-                headers: auth,
-                body: JSON.stringify({
-                  p_user_id: userId,
-                  p_amount: xp,
-                  p_source: data.label || data.kind || 'activity',
-                }),
-              });
-              xpAdded = rpcRes.ok;
-            } catch (_) { /* RPC fehlt eventuell -- okay */ }
-          }
           // v124: pseudonymer Device-Fingerprint fuer Multi-Account-Erkennung.
           // Best-effort -- blockiert nie das Activity-Log.
           if (userId) {
@@ -717,7 +700,7 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
           }
           return jsonResponse({
             success: inserted,
-            xp_added: xpAdded,
+            xp_added: false, // points are counted by add_points
           });
         } catch (e) {
           return errorResponse(`Activity-Log-Fehler: ${e.message}`);
