@@ -98,7 +98,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
   )
   SELECT left(p.username, 60) AS username,
          array(SELECT DISTINCT lower(btrim(t)) FROM unnest(o.topics) t
-               WHERE lower(btrim(t)) = ANY ((SELECT me.topics FROM me))) AS shared
+               WHERE lower(btrim(t)) = ANY (ARRAY(SELECT unnest(me.topics) FROM me))) AS shared
   FROM public.research_interests o
   JOIN public.profiles p ON p.id = o.user_id
   WHERE o.opted_in
@@ -106,9 +106,9 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
     AND EXISTS (SELECT 1 FROM me)
     AND COALESCE(p.is_banned, false) = false
     AND COALESCE(p.username, '') <> ''
-    AND EXISTS (SELECT 1 FROM unnest(o.topics) t WHERE lower(btrim(t)) = ANY ((SELECT me.topics FROM me)))
+    AND EXISTS (SELECT 1 FROM unnest(o.topics) t WHERE lower(btrim(t)) = ANY (ARRAY(SELECT unnest(me.topics) FROM me)))
   ORDER BY cardinality(array(SELECT DISTINCT lower(btrim(t)) FROM unnest(o.topics) t
-               WHERE lower(btrim(t)) = ANY ((SELECT me.topics FROM me)))) DESC,
+               WHERE lower(btrim(t)) = ANY (ARRAY(SELECT unnest(me.topics) FROM me)))) DESC,
            o.updated_at DESC
   LIMIT 30;
 $$;

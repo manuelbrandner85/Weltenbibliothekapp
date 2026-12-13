@@ -24,13 +24,17 @@ CREATE INDEX IF NOT EXISTS godmode_requests_created_idx
 CREATE INDEX IF NOT EXISTS godmode_requests_status_idx
   ON godmode_requests (status);
 
-ALTER TABLE godmode_requests
-  DROP CONSTRAINT IF EXISTS godmode_requests_status_check;
-ALTER TABLE godmode_requests
-  ADD CONSTRAINT godmode_requests_status_check
-  CHECK (status IN (
-    'queued','issue_created','building','pr_open','merged','failed','rejected'
-  ));
+-- Only when missing: v150 replaces it with a longer list of states.
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint
+                 WHERE conname = 'godmode_requests_status_check'
+                   AND conrelid = 'godmode_requests'::regclass) THEN
+    ALTER TABLE godmode_requests ADD CONSTRAINT godmode_requests_status_check
+      CHECK (status IN (
+        'queued','issue_created','building','pr_open','merged','failed','rejected'
+      ));
+  END IF;
+END $$;
 
 ALTER TABLE godmode_requests
   DROP CONSTRAINT IF EXISTS godmode_requests_category_check;

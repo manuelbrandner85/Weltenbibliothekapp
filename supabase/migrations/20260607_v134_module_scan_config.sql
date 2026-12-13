@@ -7,5 +7,6 @@ CREATE TABLE IF NOT EXISTS module_scan_config (
   updated_by  text
 );
 ALTER TABLE module_scan_config ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Service rw module_scan_config" ON module_scan_config;
 CREATE POLICY "Service rw module_scan_config" ON module_scan_config FOR ALL USING (auth.role() = 'service_role');
 INSERT INTO module_scan_config (id) VALUES (1) ON CONFLICT (id) DO NOTHING;

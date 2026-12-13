@@ -317,8 +317,8 @@ jobs:
           run_sql "v59 Gamification-Tabellen (user_skill_tree, artifacts, user_artifacts, user_titles, daily_destiny_cards)" \
             supabase/migrations/20260512_v59_gamification_tables.sql
 
-          run_sql "v60 Vorhang Module System (30 Module, 6 Branches, Boss-Module)" \
-            supabase/migrations/20260512_v60_vorhang_modules.sql
+          # v60, v73 and v77 are not run any more: their tables exist, and the
+          # lessons (v157-v161) and later versions of the rules replaced them.
 
           run_sql "v61 Ursprung Tables (gateway_sessions, rv_trainer, frequency_generator, etc.)" \
             supabase/migrations/20260513_v61_ursprung_tables.sql
@@ -358,17 +358,9 @@ jobs:
           run_sql_critical "v72 Chat FK nuclear drop + GRANT-Absicherung (permission denied fix)" \
             supabase/migrations/20260517_v72_chat_fk_nuclear_drop.sql
 
-          # v73: Vorhang Reseed + Schema-Fix (UNIQUE-Constraint + module_code in user_vorhang_progress)
-          run_sql "v73 Vorhang Module Reseed + Schema-Fix (UNIQUE, module_code, 30 Module)" \
-            supabase/migrations/20260517_v73_vorhang_reseed_schema_fix.sql
-
           # v76: Admin Audit Log (Action-Tracking für alle Admin-Operationen)
           run_sql "v76 Admin Audit Log (Action-Tracking)" \
             supabase/migrations/20260517_v76_admin_audit_log.sql
-
-          # v77: Research Pins + Edge Confidence
-          run_sql "v77 Research Pins + Edge Confidence" \
-            supabase/migrations/20260517_v77_research_pins_and_edge_confidence.sql
 
           # v78–v87: Cluster-Migrationen (Research, Chat, Energie, Spirit, Wellness, Vorhang, Ursprung, Gamification, Knowledge, Admin)
           run_sql "v78 Cluster C: Research Tools" \
@@ -581,4 +573,5 @@ jobs:
             echo "⚠️  Einige frühe Migrationen schlugen fehl (siehe Warnungen oben)."
             echo "   Chat-kritische Migrationen (v50/v51) wurden trotzdem angewendet."
           fi
+          PROJECT_REF="$PROJECT_REF" python3 scripts/check_db_tables.py || echo "::warning::Tabellen-Abgleich nicht moeglich"
           echo "🎉 Alle Migrationen durchgelaufen"

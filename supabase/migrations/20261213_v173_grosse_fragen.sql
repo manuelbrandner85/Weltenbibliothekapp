@@ -2,6 +2,41 @@
 -- The six seed topics of v97 get corrected texts, the others are added.
 -- Repeatable; rows an admin wrote or already changed stay as they are.
 
+-- The table of v97, which was never part of the automatic run.
+CREATE TABLE IF NOT EXISTS ursprung_topics (
+  id                UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  title             TEXT NOT NULL,
+  icon_name         TEXT,
+  summary           TEXT NOT NULL,
+  detail_markdown   TEXT NOT NULL,
+  source_label      TEXT,
+  source_url        TEXT,
+  sort_order        INTEGER NOT NULL DEFAULT 0,
+  is_active         BOOLEAN NOT NULL DEFAULT true,
+  created_at        TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_ursprung_topics_sort
+  ON ursprung_topics(sort_order, created_at);
+
+ALTER TABLE ursprung_topics ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "ursprung_topics_select_active" ON ursprung_topics;
+CREATE POLICY "ursprung_topics_select_active" ON ursprung_topics
+  FOR SELECT
+  USING (is_active = true);
+
+DROP POLICY IF EXISTS "ursprung_topics_admin_all" ON ursprung_topics;
+CREATE POLICY "ursprung_topics_admin_all" ON ursprung_topics
+  FOR ALL
+  USING (
+    EXISTS (
+      SELECT 1 FROM profiles p
+      WHERE p.id = auth.uid()
+      AND p.role IN ('admin','root_admin')
+    )
+  );
+
 ALTER TABLE ursprung_topics ADD COLUMN IF NOT EXISTS slug text;
 CREATE UNIQUE INDEX IF NOT EXISTS ursprung_topics_slug_idx
   ON ursprung_topics(slug) WHERE slug IS NOT NULL;

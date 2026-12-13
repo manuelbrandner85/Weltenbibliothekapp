@@ -20,7 +20,9 @@ CREATE TABLE IF NOT EXISTS materie_modules (
 );
 
 ALTER TABLE materie_modules ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Public read materie_modules" ON materie_modules;
 CREATE POLICY "Public read materie_modules" ON materie_modules FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Service write materie_modules" ON materie_modules;
 CREATE POLICY "Service write materie_modules" ON materie_modules FOR ALL USING (auth.role() = 'service_role');
 
 CREATE TABLE IF NOT EXISTS energie_modules (
@@ -43,7 +45,9 @@ CREATE TABLE IF NOT EXISTS energie_modules (
 );
 
 ALTER TABLE energie_modules ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Public read energie_modules" ON energie_modules;
 CREATE POLICY "Public read energie_modules" ON energie_modules FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Service write energie_modules" ON energie_modules;
 CREATE POLICY "Service write energie_modules" ON energie_modules FOR ALL USING (auth.role() = 'service_role');
 
 CREATE TABLE IF NOT EXISTS user_materie_progress (
@@ -57,6 +61,7 @@ CREATE TABLE IF NOT EXISTS user_materie_progress (
   UNIQUE(user_id, module_code)
 );
 ALTER TABLE user_materie_progress ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Service rw user_materie_progress" ON user_materie_progress;
 CREATE POLICY "Service rw user_materie_progress" ON user_materie_progress FOR ALL USING (auth.role() = 'service_role');
 
 CREATE TABLE IF NOT EXISTS user_energie_progress (
@@ -70,6 +75,7 @@ CREATE TABLE IF NOT EXISTS user_energie_progress (
   UNIQUE(user_id, module_code)
 );
 ALTER TABLE user_energie_progress ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Service rw user_energie_progress" ON user_energie_progress;
 CREATE POLICY "Service rw user_energie_progress" ON user_energie_progress FOR ALL USING (auth.role() = 'service_role');
 
 ALTER TABLE admin_module_access DROP CONSTRAINT IF EXISTS admin_module_access_module_type_check;

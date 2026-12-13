@@ -16,4 +16,5 @@ CREATE TABLE IF NOT EXISTS module_versions (
 CREATE INDEX IF NOT EXISTS idx_module_versions_lookup
   ON module_versions (world, module_code, created_at DESC);
 ALTER TABLE module_versions ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Service rw module_versions" ON module_versions;
 CREATE POLICY "Service rw module_versions" ON module_versions FOR ALL USING (auth.role() = 'service_role');
