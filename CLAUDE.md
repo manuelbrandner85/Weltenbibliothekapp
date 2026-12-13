@@ -74,7 +74,7 @@ Detaillierte Instruktionen in `.claude/skills/` (142 installiert, via `npx skill
 2. **LiveKit 3D-Avatar (B10.7)** noch nicht implementiert.
 3. **LiveKit Egress Runner** für Recording auf VPS deployen.
 4. **Mentor-Worker-Secrets:** `GROQ_API_KEY`, `YOUTUBE_API_KEY`, `GOOGLE_FACTCHECK_API_KEY` setzen (Fallback Workers-AI funktioniert).
-5. **`/api/vorhang/modules` Payload 264 KB** — Mobile-Performance, evtl. Markdown lazy laden.
+5. ~~**`/api/vorhang/modules` Payload 264 KB**~~ — erledigt: `VorhangService.fetchModules` laedt seit v5.44.2 nur die schlanke Liste (~35 KB), Details beim Antippen.
 
 ### 🟡 Sollte
 1. info-level Analyzer-Issues: `use_build_context_synchronously`, `unused_field`, `deprecated_member_use`.

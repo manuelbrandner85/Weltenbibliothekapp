@@ -13,6 +13,8 @@ import 'package:flutter/foundation.dart';
 import 'package:livekit_client/livekit_client.dart' as lk;
 import 'package:speech_to_text/speech_to_text.dart';
 
+import 'live_transcript.dart';
+
 /// Ein empfangenes Caption-Event.
 class CaptionEvent {
   final String identity;
@@ -45,6 +47,13 @@ class LiveCaptionService {
       StreamController<CaptionEvent>.broadcast();
   Stream<CaptionEvent> get captionsStream => _captionsCtrl.stream;
 
+  /// All lines of the current talk, kept on this phone only.
+  final LiveTranscript transcript = LiveTranscript();
+  String? _roomName;
+
+  /// Identity of this phone in the room, for "own lines".
+  String? get localIdentity => _localIdentity;
+
   // Referenz auf den aktiven LiveKit-Raum für DataChannel-Broadcast
   lk.Room? _room;
   String? _localIdentity;
@@ -52,6 +61,9 @@ class LiveCaptionService {
 
   /// Muss aufgerufen werden wenn ein Raum beigetreten wird.
   void attachRoom(lk.Room room, String identity, String name) {
+    // A new room starts a new transcript; a reconnect keeps it.
+    if (_roomName != room.name) transcript.clear();
+    _roomName = room.name;
     _room = room;
     _localIdentity = identity;
     _localName = name;
@@ -73,12 +85,16 @@ class LiveCaptionService {
       final identity = data['identity'] as String? ?? from?.identity ?? '?';
       final name = data['name'] as String? ??
           (from?.name.isNotEmpty == true ? from!.name : identity);
-      _captionsCtrl.add(CaptionEvent(
-        identity: identity,
-        name: name,
-        text: text,
-        timestamp: DateTime.now(),
-      ));
+      final now = DateTime.now();
+      transcript.add(identity, name, text, now);
+      _captionsCtrl.add(
+        CaptionEvent(
+          identity: identity,
+          name: name,
+          text: text,
+          timestamp: now,
+        ),
+      );
     } catch (e) {
       if (kDebugMode) debugPrint('live_caption_service: silent catch -> $e');
     }
@@ -152,12 +168,16 @@ class LiveCaptionService {
     if (lp == null) return;
 
     // Lokal sofort anzeigen
-    _captionsCtrl.add(CaptionEvent(
-      identity: _localIdentity ?? 'local',
-      name: _localName ?? 'Du',
-      text: text,
-      timestamp: DateTime.now(),
-    ));
+    final now = DateTime.now();
+    transcript.add(_localIdentity ?? 'local', _localName ?? 'Du', text, now);
+    _captionsCtrl.add(
+      CaptionEvent(
+        identity: _localIdentity ?? 'local',
+        name: _localName ?? 'Du',
+        text: text,
+        timestamp: now,
+      ),
+    );
 
     // Via DataChannel broadcasten
     final payload = jsonEncode({

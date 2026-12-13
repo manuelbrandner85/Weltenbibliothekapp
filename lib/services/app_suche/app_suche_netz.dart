@@ -23,6 +23,7 @@ import '../cross_world_topics_service.dart';
 import '../live_room.dart' show worldNames;
 import '../unified_knowledge_service.dart';
 import 'app_suche.dart';
+import 'app_suche_live.dart';
 import 'app_suche_quellen.dart' show mitWelt, suchSeite;
 
 List<SuchQuelle> netzQuellen() => [
@@ -42,15 +43,23 @@ List<SuchQuelle> netzQuellen() => [
         id: 'vorhang_modul',
         name: 'Lektionen im Vorhang',
         icon: Icons.school_rounded,
-        frage: (q) => _module('vorhang_modules', 'vorhang', q,
-            (code) => VorhangLessonScreen(moduleCode: code)),
+        frage: (q) => _module(
+          'vorhang_modules',
+          'vorhang',
+          q,
+          (code) => VorhangLessonScreen(moduleCode: code),
+        ),
       ),
       NetzQuelle(
         id: 'ursprung_modul',
         name: 'Lektionen im Ursprung',
         icon: Icons.school_rounded,
-        frage: (q) => _module('ursprung_modules', 'ursprung', q,
-            (code) => UrsprungLessonScreen(moduleCode: code)),
+        frage: (q) => _module(
+          'ursprung_modules',
+          'ursprung',
+          q,
+          (code) => UrsprungLessonScreen(moduleCode: code),
+        ),
       ),
       const NetzQuelle(
         id: 'originalquelle',
@@ -75,6 +84,13 @@ List<SuchQuelle> netzQuellen() => [
         name: 'Videos',
         icon: Icons.play_circle_outline,
         frage: _videos,
+      ),
+      NetzQuelle(
+        id: 'live',
+        name: 'Live-Termine und Untertitel',
+        icon: Icons.schedule_rounded,
+        hoechstens: 6,
+        frage: (q) => liveSuche(suchMuster(q), q, chat: chatDerWelt),
       ),
       const NetzQuelle(
         id: 'beitrag',
@@ -149,9 +165,11 @@ Future<List<SuchTreffer>> _appArtikel(String q) async => _titelZuerst([
           titel: e.title,
           untertitel: mitWelt(e.world, e.description),
           welt: e.world,
-          oeffnen: suchSeite(() => e.type == 'book'
-              ? CinematicBookReaderScreen(book: e)
-              : KnowledgeReaderMode(entry: e, world: e.world)),
+          oeffnen: suchSeite(
+            () => e.type == 'book'
+                ? CinematicBookReaderScreen(book: e)
+                : KnowledgeReaderMode(entry: e, world: e.world),
+          ),
         ),
     ], q);
 
@@ -171,21 +189,32 @@ Future<List<SuchTreffer>> _artikel(String q) async {
         titel: _s(r['title']),
         untertitel: mitWelt(_s(r['world']), 'Artikel'),
         welt: _s(r['world']),
-        oeffnen: suchSeite(() => WissenArtikelScreen(
-            id: _s(r['id']), titel: _s(r['title']), welt: _s(r['world']))),
+        oeffnen: suchSeite(
+          () => WissenArtikelScreen(
+            id: _s(r['id']),
+            titel: _s(r['title']),
+            welt: _s(r['world']),
+          ),
+        ),
       ),
   ], q);
 }
 
-Future<List<SuchTreffer>> _module(String tabelle, String welt, String q,
-    Widget Function(String code) seite) async {
+Future<List<SuchTreffer>> _module(
+  String tabelle,
+  String welt,
+  String q,
+  Widget Function(String code) seite,
+) async {
   final like = suchMuster(q);
   if (like.isEmpty) return const [];
   final rows = await _db
       .from(tabelle)
       .select('module_code,title,subtitle')
-      .or('title.ilike.$like,subtitle.ilike.$like,'
-          'theory_content.ilike.$like,module_code.ilike.$like')
+      .or(
+        'title.ilike.$like,subtitle.ilike.$like,'
+        'theory_content.ilike.$like,module_code.ilike.$like',
+      )
       .order('module_code', ascending: true)
       .limit(20);
   return _titelZuerst([
@@ -194,10 +223,11 @@ Future<List<SuchTreffer>> _module(String tabelle, String welt, String q,
         id: _s(r['module_code']),
         titel: _s(r['title']),
         untertitel: mitWelt(
-            welt,
-            _s(r['subtitle']).isEmpty
-                ? 'Lektion ${_s(r['module_code'])}'
-                : _s(r['subtitle'])),
+          welt,
+          _s(r['subtitle']).isEmpty
+              ? 'Lektion ${_s(r['module_code'])}'
+              : _s(r['subtitle']),
+        ),
         welt: welt,
         oeffnen: suchSeite(() => seite(_s(r['module_code']))),
       ),
@@ -221,7 +251,8 @@ Future<List<SuchTreffer>> _originalquellen(String q) async {
         untertitel: mitWelt('ursprung', 'Quelle von ${_s(r['author'])}'),
         welt: 'ursprung',
         oeffnen: suchSeite(
-            () => BookDetailScreen(book: Map<String, dynamic>.from(r))),
+          () => BookDetailScreen(book: Map<String, dynamic>.from(r)),
+        ),
       ),
   ], q);
 }
@@ -286,10 +317,9 @@ Future<List<SuchTreffer>> _videos(String q) async {
         titel: v.title,
         untertitel: mitWelt(v.worlds.isEmpty ? '' : v.worlds.first, 'Video'),
         welt: v.worlds.isEmpty ? '' : v.worlds.first,
-        oeffnen: suchSeite(() => ArchivVideoScreen(
-              video: v,
-              primary: const Color(0xFFEBBE3A),
-            )),
+        oeffnen: suchSeite(
+          () => ArchivVideoScreen(video: v, primary: const Color(0xFFEBBE3A)),
+        ),
       ),
   ];
 }
@@ -310,11 +340,13 @@ Future<List<SuchTreffer>> _beitraege(String q) async {
         titel: auszug(_s(r['content']), q),
         untertitel: mitWelt(_s(r['world']), 'Beitrag'),
         welt: _s(r['world']),
-        oeffnen: suchSeite(() => WorldPostsScreen(
-              world: weltAus(_s(r['world'])),
-              postId: _s(r['id']),
-              ownPage: true,
-            )),
+        oeffnen: suchSeite(
+          () => WorldPostsScreen(
+            world: weltAus(_s(r['world'])),
+            postId: _s(r['id']),
+            ownPage: true,
+          ),
+        ),
       ),
   ];
 }
@@ -334,8 +366,10 @@ Future<List<SuchTreffer>> _nachrichten(String q) async {
       SuchTreffer(
         id: _s(r['id']),
         titel: auszug(_s(r['message']), q),
-        untertitel: mitWelt(weltDesRaums(_s(r['room_id'])),
-            'Nachricht von ${_s(r['username'])}'),
+        untertitel: mitWelt(
+          weltDesRaums(_s(r['room_id'])),
+          'Nachricht von ${_s(r['username'])}',
+        ),
         welt: weltDesRaums(_s(r['room_id'])),
         oeffnen: suchSeite(() => chatDerWelt(weltDesRaums(_s(r['room_id'])))),
       ),
