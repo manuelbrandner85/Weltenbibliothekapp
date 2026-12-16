@@ -9,6 +9,7 @@ import 'dart:collection';
 import 'package:flutter/material.dart';
 
 import '../services/live_caption_service.dart';
+import 'live/live_text.dart';
 
 class LiveCaptionOverlay extends StatefulWidget {
   final LiveCaptionService service;
@@ -114,14 +115,14 @@ class _CaptionLine extends StatelessWidget {
               style: TextStyle(
                 color: Colors.white.withValues(alpha: isPartial ? 0.55 : 0.80),
                 fontWeight: FontWeight.bold,
-                fontSize: 14,
+                fontSize: kLiveTextSize,
               ),
             ),
             TextSpan(
               text: text,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: isPartial ? 0.55 : 0.95),
-                fontSize: 14,
+                fontSize: kLiveTextSize,
                 fontStyle: isPartial ? FontStyle.italic : FontStyle.normal,
               ),
             ),

@@ -778,7 +778,7 @@ class _ParticipantTileState extends State<_ParticipantTile>
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 14,
+                        fontSize: kLiveTextSize,
                         fontWeight: FontWeight.w700,
                         shadows: [
                           Shadow(color: Colors.black54, blurRadius: 4),

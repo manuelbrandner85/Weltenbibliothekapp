@@ -11,6 +11,7 @@ import 'dart:math' as math;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../config/wb_design.dart';
+import 'live_text.dart';
 
 /// Shared sizes of the compact live controls.
 class LiveControlSizes {
@@ -107,7 +108,7 @@ class LiveTooltip extends StatelessWidget {
       showDuration: LiveControlSizes.tooltipShow,
       excludeFromSemantics: excludeFromSemantics,
       decoration: liveTooltipDecoration(world),
-      textStyle: const TextStyle(color: Colors.white, fontSize: 13),
+      textStyle: const TextStyle(color: Colors.white, fontSize: kLiveTextSize),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       child: child,
     );

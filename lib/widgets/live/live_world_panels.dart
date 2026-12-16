@@ -12,10 +12,11 @@ import '../../services/live_room.dart' show liveRoomLabel;
 import '../../services/live_transcript.dart';
 import '../../services/soundscape_service.dart' show kHeilfrequenzen;
 import '../../services/world_today.dart' show two;
+import 'live_text.dart';
 
 const _gold = Color(0xFFEBBE3A);
 
-TextStyle _soft([double size = 14]) => TextStyle(
+TextStyle _soft([double size = kLiveTextSize]) => TextStyle(
       color: Colors.white.withValues(alpha: 0.78),
       fontSize: size,
       height: 1.4,
@@ -75,7 +76,7 @@ class _LiveFactPanelState extends State<LiveFactPanel> {
           maxLength: 200,
           textInputAction: TextInputAction.search,
           onSubmitted: (_) => _ask(),
-          style: const TextStyle(color: Colors.white),
+          style: const TextStyle(color: Colors.white, fontSize: kLiveTextSize),
           decoration: const InputDecoration(labelText: 'Aussage'),
         ),
         Align(
@@ -169,7 +170,8 @@ class _LiveBreathPanelState extends State<LiveBreathPanel>
               final (phase, open) = breathAt(
                 DateTime.now().millisecondsSinceEpoch,
               );
-              final size = 70 + 90 * open;
+              // Smallest circle still fits the phase word at reading size.
+              final size = 92 + 68 * open;
               return Semantics(
                 liveRegion: true,
                 label: phase,
@@ -188,7 +190,7 @@ class _LiveBreathPanelState extends State<LiveBreathPanel>
                       phase,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 16,
+                        fontSize: kLiveTextSize,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -206,7 +208,7 @@ class _LiveBreathPanelState extends State<LiveBreathPanel>
                 widget.heilOn
                     ? 'Heil-Frequenz: ${widget.heilHz} Hz'
                     : 'Heil-Frequenz dazu',
-                style: _soft(13).copyWith(color: _gold),
+                style: _soft().copyWith(color: _gold),
               ),
             ),
             if (widget.heilOn)
@@ -222,7 +224,7 @@ class _LiveBreathPanelState extends State<LiveBreathPanel>
         ),
         Text(
           'Nur du hörst sie, sie geht nicht ins Gespräch.',
-          style: _soft(13),
+          style: _soft(),
         ),
         const SizedBox(height: 6),
         Wrap(
@@ -273,7 +275,8 @@ class LiveTranscriptPanel extends StatelessWidget {
     final ctrl = TextEditingController(text: line.text);
     final text = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => LiveTextTheme(
+          child: AlertDialog(
         title: const Text('Zeile bearbeiten'),
         content: TextField(
           controller: ctrl,
@@ -292,7 +295,7 @@ class LiveTranscriptPanel extends StatelessWidget {
             child: const Text('Speichern'),
           ),
         ],
-      ),
+      )),
     );
     ctrl.dispose();
     if (text != null) transcript.edit(line, text);
@@ -303,7 +306,8 @@ class LiveTranscriptPanel extends StatelessWidget {
     final ctrl = TextEditingController(text: liveRoomLabel(world));
     final title = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => LiveTextTheme(
+          child: AlertDialog(
         title: const Text('Untertitel teilen'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -332,7 +336,7 @@ class LiveTranscriptPanel extends StatelessWidget {
             child: const Text('Teilen'),
           ),
         ],
-      ),
+      )),
     );
     ctrl.dispose();
     if (title == null) return;
@@ -390,7 +394,7 @@ class LiveTranscriptPanel extends StatelessWidget {
                   ),
                 )
               else
-                Text('Teilen kann nur, wer den Raum leitet.', style: _soft(13)),
+                Text('Teilen kann nur, wer den Raum leitet.', style: _soft()),
               const SizedBox(height: 8),
               if (lines.isEmpty)
                 Text(
@@ -441,11 +445,12 @@ class _TranscriptRow extends StatelessWidget {
                   PlainText(
                     '${line.name}, ${two(line.time.hour)}:'
                     '${two(line.time.minute)}',
-                    style: _soft(13).copyWith(color: _gold),
+                    style: _soft().copyWith(color: _gold),
                   ),
                   PlainText(
                     line.text,
-                    style: const TextStyle(color: Colors.white, fontSize: 15),
+                    style: const TextStyle(
+                        color: Colors.white, fontSize: kLiveTextSize),
                   ),
                 ],
               ),

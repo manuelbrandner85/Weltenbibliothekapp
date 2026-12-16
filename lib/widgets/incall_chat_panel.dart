@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 
 import '../config/wb_design.dart';
 import '../services/incall_chat_service.dart';
+import 'live/live_text.dart';
 import 'wb_empty_text.dart';
 
 class InCallChatPanel extends StatefulWidget {
@@ -113,7 +114,7 @@ class _InCallChatPanelState extends State<InCallChatPanel> {
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
-                        fontSize: 14,
+                        fontSize: kLiveTextSize,
                       ),
                     ),
                     const Spacer(),
@@ -145,7 +146,7 @@ class _InCallChatPanelState extends State<InCallChatPanel> {
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: WbDesign.textTertiary,
-                                fontSize: 14,
+                                fontSize: kLiveTextSize,
                                 height: 1.6,
                               ),
                             ),
@@ -177,8 +178,8 @@ class _InCallChatPanelState extends State<InCallChatPanel> {
                       child: TextField(
                         controller: _controller,
                         focusNode: _focusNode,
-                        style:
-                            const TextStyle(color: Colors.white, fontSize: 14),
+                        style: const TextStyle(
+                            color: Colors.white, fontSize: kLiveTextSize),
                         maxLines: null,
                         maxLength: 300,
                         buildCounter: (_,
@@ -189,7 +190,8 @@ class _InCallChatPanelState extends State<InCallChatPanel> {
                         decoration: InputDecoration(
                           hintText: 'Nachricht …',
                           hintStyle: TextStyle(
-                              color: WbDesign.textTertiary, fontSize: 14),
+                              color: WbDesign.textTertiary,
+                              fontSize: kLiveTextSize),
                           filled: true,
                           fillColor: Colors.white.withValues(alpha: 0.06),
                           border: WBInsetBorder(
@@ -272,9 +274,11 @@ class _MessageBubble extends StatelessWidget {
               padding: const EdgeInsets.only(left: 4, bottom: 2),
               child: Text(
                 msg.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: accent,
-                  fontSize: 14,
+                  fontSize: kLiveTextSize,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -302,7 +306,7 @@ class _MessageBubble extends StatelessWidget {
               msg.text,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 14,
+                fontSize: kLiveTextSize,
                 height: 1.4,
               ),
             ),
@@ -313,7 +317,7 @@ class _MessageBubble extends StatelessWidget {
               _timeLabel(msg.timestamp),
               style: TextStyle(
                 color: WbDesign.textTertiary.withValues(alpha: 0.6),
-                fontSize: 12,
+                fontSize: kLiveMetaSize,
               ),
             ),
           ),
