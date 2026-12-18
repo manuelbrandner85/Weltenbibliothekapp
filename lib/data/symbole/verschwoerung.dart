@@ -400,9 +400,10 @@ const symboleVerschwoerung = <Symbolzeichen>[
     wo: 'In Denver, Colorado',
     erzaehlt: 'Darunter soll ein Bunker der Neuen Weltordnung liegen.',
     bekannt: 'Der Grundstein wurde tatsächlich von zwei Großlogen gelegt, das '
-        'ist in den USA ein alter Brauch. Die Wandbilder von Leo Tanguma '
-        'enden mit Frieden. Die Tunnel gehörten zu einer gescheiterten '
-        'Gepäckanlage.',
+        'ist in den USA ein alter Brauch, den schon George Washington 1793 '
+        'beim Kapitol pflegte. Es ist eine öffentliche Feier, kein geheimer '
+        'Plan. Die Wandbilder von Leo Tanguma enden mit Frieden. Die Tunnel '
+        'gehörten zu einer gescheiterten Gepäckanlage.',
     aehnlich: ['zirkel_winkel', 'pferd'],
     such: ['flughafen', 'freimaurer', 'bunker'],
     wiki: 'Denver International Airport',

@@ -322,8 +322,12 @@ const symboleChristentum = <Symbolzeichen>[
         'Es soll das Zeichen der Illuminaten sein, das sie auf den Dollar '
         'gesetzt haben.',
     bekannt: 'Der Illuminatenorden von 1776 hatte als Zeichen die Eule der '
-        'Minerva. Das Auge auf dem Siegel der USA wurde 1782 beschlossen, '
-        'die Freimaurer verwendeten es erst danach allgemein.',
+        'Minerva. Das Auge auf dem Siegel der USA wurde 1782 beschlossen '
+        'und ist kein Freimaurerzeichen. Vorgeschlagen hatte es 1776 der '
+        'Zeichner Pierre Eugène du Simitière. Von den Beteiligten war nur '
+        'Benjamin Franklin Freimaurer, und sein Entwurf wurde nicht '
+        'übernommen. Logen verwenden das Auge erst seit dem Ende des 18. '
+        'Jahrhunderts allgemein, als Bild für Gott, der alles sieht.',
     aehnlich: ['pyramide_dollar', 'horusauge', 'illuminaten_eule'],
     such: [
       'dreieck',

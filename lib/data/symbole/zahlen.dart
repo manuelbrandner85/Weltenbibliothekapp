@@ -416,10 +416,13 @@ const symboleZahlen = <Symbolzeichen>[
         '33. Im Schottischen Ritus ist der 33. Grad eine Ehrung.',
     heute: 'In Literatur und Logen.',
     wo: 'In der „Göttlichen Komödie“',
-    erzaehlt: 'Der 33. Grad soll die geheime Weltregierung bilden.',
+    erzaehlt: 'Im Netz heißt es, die Träger des 33. Grades bildeten eine '
+        'geheime Weltregierung.',
     bekannt:
-        'Der Ritus ist ein Zusatzangebot für Freimaurermeister. Der höchste '
-        'Grad der Freimaurerei ist der dritte, der Meister.',
+        'Der Schottische Ritus ist ein Zusatzangebot für Freimaurermeister. '
+        'Der höchste Grad der Freimaurerei ist der dritte, der Meister. Den '
+        '33. Grad verleiht ein Oberster Rat als Ehrung für langjährige '
+        'Mitarbeit. Er gibt keine Befehlsgewalt über Logen.',
     aehnlich: ['doppeladler', 'zirkel_winkel'],
     such: ['grad', 'jesus', 'dante'],
     wiki: 'Grad (Freimaurerei)',

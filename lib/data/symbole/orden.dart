@@ -20,7 +20,9 @@ const symboleOrden = <Symbolzeichen>[
         'haben und in den Freimaurern weiterleben.',
     bekannt: '1307 ließ der hoch verschuldete König Philipp IV. sie verhaften, '
         '1312 löste der Papst den Orden auf. Ein Fortbestehen bis zu den '
-        'Logen ist nicht belegt.',
+        'Logen ist nicht belegt. Die Freimaurerei entstand erst im 17. und '
+        '18. Jahrhundert. Die Idee einer Abstammung von den Templern kam '
+        'erst um 1750 in einzelnen Logen auf.',
     aehnlich: ['johanniterkreuz', 'eisernes_kreuz', 'baphomet'],
     such: ['templer', 'kreuzzug', 'gral'],
     wiki: 'Templerorden',

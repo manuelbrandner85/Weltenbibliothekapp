@@ -184,7 +184,9 @@ const parkFaelle = <BotschaftFall>[
     stellungnahme: 'Disneys Fanclub D23 schreibt, der Name komme allein von '
         'der Adresse, alle anderen Geschichten seien unwahr. Das Restaurant '
         'nebenan hat die Nummer 31. Andere Autoren nennen als Ursprung die '
-        'Lounges für Geldgeber auf der Weltausstellung 1964 in New York.',
+        'Lounges für Geldgeber auf der Weltausstellung 1964 in New York. '
+        'Der 33. Grad im Schottischen Ritus ist eine Ehrung für langjährige '
+        'Mitarbeit und kein Rang mit Macht über andere Logen.',
     danach: 'Der Club öffnete am 15. Juni 1967, ein halbes Jahr nach Walt '
         'Disneys Tod. 2014 wurde er stark vergrößert. Preise veröffentlicht '
         'Disney nicht. Berichtet wurden für 2025 rund 65.000 Dollar Aufnahme '

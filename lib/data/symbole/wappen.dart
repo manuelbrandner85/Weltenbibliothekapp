@@ -89,9 +89,10 @@ const symboleWappen = <Symbolzeichen>[
     heute: 'Wappen von Russland, Serbien, Montenegro und Albanien.',
     wo: 'Auf Flaggen, Fußballtrikots und Kirchen',
     erzaehlt: 'Er gilt als Geheimzeichen der Freimaurer.',
-    bekannt: 'Der Schottische Ritus führt ihn im 33. Grad, übernommen aus der '
-        'Wappenkunst. Die ältesten Bilder sind über 3000 Jahre älter und '
-        'stehen in Alaca Höyük und Yazılıkaya.',
+    bekannt: 'Der Schottische Ritus führt ihn offen als Abzeichen der '
+        'höchsten Grade, übernommen aus der Wappenkunst. Geheim ist daran '
+        'nichts. Die ältesten Bilder sind über 3000 Jahre älter und stehen '
+        'in Alaca Höyük und Yazılıkaya.',
     aehnlich: ['adler', 'zahl_33', 'lilie'],
     such: ['byzanz', 'habsburg', 'russland'],
     wiki: 'Doppeladler',

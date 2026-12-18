@@ -20,10 +20,14 @@ const symboleFreimaurer = <Symbolzeichen>[
     heute: 'Erkennungszeichen der Freimaurer in aller Welt, oft als Anstecker.',
     wo: 'An Logenhäusern, Grabsteinen und Ringen',
     erzaehlt:
-        'Das Zeichen gilt manchen als Siegel einer geheimen Weltregierung.',
+        'Im Netz wird das Zeichen oft als Siegel einer geheimen Weltregierung '
+        'gedeutet. Diese Deutung geht auf Streitschriften gegen die Logen '
+        'zurück, etwa von Augustin Barruel aus dem Jahr 1797.',
     bekannt: 'Die Werkzeuge stammen aus dem Bauhandwerk. Es gibt keine '
         'gemeinsame Weltleitung, jede Großloge ist selbstständig, und viele '
-        'Logen nennen ihre Adresse öffentlich.',
+        'Logen nennen ihre Adresse öffentlich. In Deutschland sind Logen '
+        'eingetragene Vereine. Ihre Ziele sind Menschlichkeit, Toleranz, '
+        'Brüderlichkeit und Hilfe für andere.',
     aehnlich: ['buchstabe_g', 'winkelwaage', 'auge_vorsehung'],
     such: ['loge', 'werkzeug', 'geometrie'],
     wiki: 'Freimaurerei',
@@ -186,10 +190,12 @@ const symboleFreimaurer = <Symbolzeichen>[
         'Hohepriesterin.',
     wo: 'An Logeneingängen und im Tarot',
     erzaehlt:
-        'Säulen mit diesen Namen im Würzburger Dom sollen beweisen, dass es '
+        'Säulen mit diesen Namen im Würzburger Dom sollen zeigen, dass es '
         'schon im Mittelalter Freimaurer gab.',
-    bekannt: 'Die beiden Säulen gibt es wirklich. Sie beziehen sich auf die '
-        'Bibel; Logen im heutigen Sinn entstanden erst später.',
+    bekannt: 'Die beiden Säulen im Dom gibt es wirklich. Sie beziehen sich '
+        'auf die Bibel. Logen im heutigen Sinn gibt es erst seit 1717, als '
+        'sich in London die erste Großloge bildete. In der Loge stehen die '
+        'Säulen für Stärke und Beständigkeit.',
     aehnlich: ['zirkel_winkel', 'musivisches_pflaster', 'menora'],
     such: ['säule', 'tempel', 'salomo'],
     wiki: 'Jachin und Boas',
@@ -222,7 +228,9 @@ const symboleFreimaurer = <Symbolzeichen>[
         'Logenzeichen gedeutet.',
     bekannt:
         'Das Muster ist seit der Antike ein üblicher Bodenbelag und findet '
-        'sich in Kirchen, Schlössern und Küchen.',
+        'sich in Kirchen, Schlössern und Küchen. Ein Boden in diesem Muster '
+        'zeigt nicht, dass Freimaurer dahinterstehen. In der Loge erinnert '
+        'er daran, mit Gutem und Schwerem im Leben gelassen umzugehen.',
     aehnlich: ['jachin_boas', 'yin_yang'],
     such: ['schachbrett', 'boden', 'schwarz weiß'],
     wiki: 'Freimaurerei',
@@ -393,7 +401,10 @@ const symboleFreimaurer = <Symbolzeichen>[
     erzaehlt: 'Der Schädel wird oft als Beleg für Teufelskult oder Opfer '
         'angeführt.',
     bekannt: 'Der Gedanke „Bedenke, dass du stirbst“ ist christlich-antik. '
-        'Schädelbilder waren im Barock auf Gräbern und Gemälden üblich.',
+        'Schädelbilder waren im Barock auf Gräbern und Gemälden üblich. '
+        'Die Erzählung vom Teufelskult der Logen stammt vor allem von Léo '
+        'Taxil. Er verbreitete sie ab 1885 und gab 1897 in Paris öffentlich '
+        'zu, alles erfunden zu haben.',
     aehnlich: ['totenkopf', 'sanduhr', 'skull_and_bones'],
     such: ['tod', 'schädel', 'vergänglichkeit'],
     wiki: 'Memento mori',

@@ -144,7 +144,9 @@ class VorhangSymbolsService {
         'In Verschwörungs-Narrativen: verborgene Kontrolle / Überwachung',
       ],
       origin:
-          'Christliche Ikonografie (Auge der Vorsehung); aufgegriffen in Freimaurer-Symbolik.',
+          'Christliche Ikonografie (Auge der Vorsehung, 17. Jh.). Auf dem Siegel '
+          'der USA seit 1782, kein Entwurf von Freimaurern. Logen nutzen es '
+          'erst seit dem späten 18. Jh. als Bild für Gott, der alles sieht.',
       crossWorldRefs: {
         'materie': 'Überwachungsstaat und Panopticon',
         'energie': 'Drittes Auge / Ajna-Chakra',

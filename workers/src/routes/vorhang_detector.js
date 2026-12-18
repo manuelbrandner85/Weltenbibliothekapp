@@ -4,6 +4,7 @@
 // rules cannot see. Nothing is stored.
 
 import { extractAiText, extractJson, runWorkersAiVision, AI_BUSY_MSG } from '../lib/ai.js';
+import { mitFreimaurerRegel } from '../lib/freimaurer-regel.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 import { rateLimitKey } from '../../media.mjs';
@@ -85,7 +86,7 @@ async function workersAiJson(env, system, user) {
   for (const model of TEXT_MODELS) {
     try {
       const input = {
-        messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+        messages: mitFreimaurerRegel([{ role: 'system', content: system }, { role: 'user', content: user }]),
         max_tokens: 900,
       };
       if (model.includes('gemma-4')) input.chat_template_kwargs = { enable_thinking: false };

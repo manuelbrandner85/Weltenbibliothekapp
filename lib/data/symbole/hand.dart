@@ -202,8 +202,11 @@ const symboleHand = <Symbolzeichen>[
     wo: 'Auf Grabsteinen, Verträgen und im Zeichen der SED',
     erzaehlt: 'Freimaurer sollen sich am Händedruck erkennen.',
     bekannt:
-        'Es gibt tatsächlich Griffe der drei Grade. Sie stehen seit dem 18. '
-        'Jahrhundert in gedruckten Enthüllungsschriften.',
+        'Es gibt tatsächlich Griffe der drei Grade. Sie dienen als '
+        'Erkennungszeichen in der Loge, ähnlich wie Gesten in anderen '
+        'Vereinen, und stehen seit dem 18. Jahrhundert in gedruckten '
+        'Enthüllungsschriften. Ein Händedruck in der Öffentlichkeit sagt '
+        'nichts über eine Mitgliedschaft.',
     aehnlich: ['gebo', 'zirkel_winkel', 'claddagh'],
     such: ['vertrag', 'begrüßung', 'loge'],
     wiki: 'Händeschütteln',

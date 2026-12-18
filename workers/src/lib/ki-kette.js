@@ -1,6 +1,7 @@
 // One question to the free AIs. The next one starts when the current one fails
 // or needs longer than a few seconds, the first usable answer wins.
 import { ANBIETER, antwortText, holeModelle, zusatz } from './ki-modelle.js';
+import { mitFreimaurerRegel } from './freimaurer-regel.js';
 import { extractAiText } from './ai.js';
 
 const DATEI = 'ki/modelle.json';
@@ -94,7 +95,7 @@ export async function kandidaten(env, { privat = false, offen = false } = {}) {
 /** Asks one AI and remembers how long to leave it alone. Throws {grund}. */
 export async function frageEine(k, messages, o) {
   try {
-    return await k.frage(messages, { maxTokens: 1200, temperature: 0.6, ms: 25_000, ...o });
+    return await k.frage(mitFreimaurerRegel(messages), { maxTokens: 1200, temperature: 0.6, ms: 25_000, ...o });
   } catch (e) {
     const grund = e?.grund || (e?.name === 'TimeoutError' || e?.name === 'AbortError' ? 'zu langsam' : 'antwortet nicht');
     if (e?.pause) pausen.set(`${k.name}/${k.modell}`, Date.now() + e.pause);

@@ -64,6 +64,42 @@ const _frBern = AktenQuelle(
   'https://en.wikipedia.org/wiki/Berne_Trial',
 );
 
+const _frTaxil = AktenQuelle(
+  'Wikipedia: Léo Taxil',
+  'https://de.wikipedia.org/wiki/L%C3%A9o_Taxil',
+);
+
+const _frBarruel = AktenQuelle(
+  'Wikipedia: Augustin Barruel',
+  'https://de.wikipedia.org/wiki/Augustin_Barruel',
+);
+
+const _frAnti = AktenQuelle(
+  'Wikipedia: Anti-Freimaurerei',
+  'https://de.wikipedia.org/wiki/Anti-Freimaurerei',
+);
+
+const _frMuseum = AktenQuelle(
+  'Deutsches Freimaurermuseum Bayreuth',
+  'https://www.freimaurermuseum.de/',
+);
+
+const _frVgl = AktenQuelle(
+  'Vereinigte Großlogen von Deutschland: Freimaurerei in Deutschland',
+  'https://www.freimaurer.org/',
+);
+
+const _frAfam = AktenQuelle(
+  'Wikipedia: Großloge der Alten Freien und Angenommenen Maurer von '
+      'Deutschland',
+  'https://de.wikipedia.org/wiki/Gro%C3%9Floge_der_Alten_Freien_und_Angenommenen_Maurer_von_Deutschland',
+);
+
+const _frListe = AktenQuelle(
+  'Wikipedia: Liste bekannter Freimaurer',
+  'https://de.wikipedia.org/wiki/Liste_bekannter_Freimaurer',
+);
+
 const _roWiki = AktenQuelle(
   'Wikipedia: Rosenkreuzer',
   'https://de.wikipedia.org/wiki/Rosenkreuzer',
@@ -669,18 +705,21 @@ const geheimbuendeBereich = AktenBereich(
       kurz: 'Warum Päpste und Diktatoren die Logen verboten',
       erzaehlt:
           'Videos erzählen von einem inneren Kreis, der erst ab dem 33. Grad '
-          'die Wahrheit erfahre. Die unteren Mitglieder wüssten nicht, wem '
-          'sie dienen. Als Hinweise gelten Handschläge, Winkel und Zirkel an '
-          'Gebäuden und berühmte Brüder wie George Washington. Frühere '
-          'Mitglieder haben ganze Bücher über Rituale veröffentlicht. '
-          'Freimaurer antworten, ihre Arbeit sei nicht geheim, sondern '
+          'die Wahrheit erfahre und im Verborgenen Politik lenke. Als '
+          'Hinweise gelten Handschläge, Winkel und Zirkel an Gebäuden und '
+          'berühmte Brüder wie George Washington. Diese Erzählungen sind '
+          'alt. Augustin Barruel erklärte 1797 die Französische Revolution '
+          'zum Plan der Logen, und Léo Taxil erfand ab 1885 einen Teufelskult '
+          'der Freimaurer, den er 1897 selbst als Schwindel enthüllte. '
+          'Freimaurer sagen, ihre Arbeit sei nicht geheim, sondern '
           'vertraulich. Sie beschreiben sie als Schule der Selbsterziehung '
           'mit Symbolen aus dem Bauhandwerk.',
       unterlagen:
           'Am 24. Juni 1717 schlossen sich vier Londoner Logen zusammen, '
           '1723 erschienen ihre Regeln als Buch. Zwischen 1720 und 1730 '
           'entstanden die drei Grade Lehrling, Geselle und Meister. Weitere '
-          'Stufen wie der 33. Grad gehören zu zusätzlichen Systemen. Papst '
+          'Stufen wie der 33. Grad gehören zu zusätzlichen Systemen und sind '
+          'Ehrungen, keine Befehlsebene. Papst '
           'Clemens XII. verbot Katholiken 1738 den Beitritt, und der Vatikan '
           'bestätigte 1983, dass sich sein negatives Urteil nicht geändert '
           'hat. Das NS-Regime erklärte die Logen am 28. Oktober 1934 für '
@@ -731,6 +770,23 @@ const geheimbuendeBereich = AktenBereich(
       ],
       abschnitte: [
         AktenAbschnitt(
+          'Was in einer Loge geschieht',
+          'In Deutschland sind Logen eingetragene Vereine. Die Großlogen '
+              'nennen ihre Anschrift und Ansprechpartner öffentlich. Die '
+              'Mitglieder verstehen ihren Bund als Weg zu Menschlichkeit, '
+              'Toleranz und Brüderlichkeit. Über Parteipolitik und Glauben '
+              'wird bei den Treffen nicht gestritten. Viele Logen sammeln '
+              'Geld für soziale Zwecke und laden zu offenen Gästeabenden ein. '
+              'Das Deutsche Freimaurermuseum in Bayreuth zeigt '
+              'Ritualgegenstände, Schmuck und Dokumente aus drei '
+              'Jahrhunderten.',
+          quellen: [
+            _frVgl,
+            _frAfam,
+            _frMuseum,
+          ],
+        ),
+        AktenAbschnitt(
           'Drei Grade und mehr',
           'Alle Systeme beginnen mit Lehrling, Geselle und Meister. Manche '
               'kennen neun Stufen, die schottischen 33. Etwa einmal im Monat '
@@ -766,6 +822,50 @@ const geheimbuendeBereich = AktenBereich(
           quellen: [
             _frUshmm,
             _frWiki,
+          ],
+        ),
+        AktenAbschnitt(
+          'Verfolgt in vielen Diktaturen',
+          'Nicht nur das NS-Regime ging gegen die Logen vor. In Italien '
+              'wurden sie unter Mussolini 1925 aufgelöst. In Spanien verfolgte '
+              'Franco Freimaurer ab 1936, 1940 kam ein eigenes Gesetz mit '
+              'einem Sondergericht hinzu. In der Sowjetunion waren Logen ab '
+              'den 1920er Jahren verboten, und auch die DDR ließ keine zu. '
+              'Erst nach dem Ende dieser Regierungen konnten sich Logen '
+              'wieder treffen.',
+          quellen: [
+            _frAnti,
+            _frWiki,
+          ],
+        ),
+        AktenAbschnitt(
+          'Woher die Vorwürfe kommen',
+          'Der frühere Jesuit Augustin Barruel schrieb 1797 und 1798 in vier '
+              'Bänden, Logen und Illuminaten hätten die Französische '
+              'Revolution geplant. Historiker sehen ihre Ursachen in '
+              'Staatsschulden, Hunger und den Ideen der Aufklärung. Der '
+              'Franzose Léo Taxil veröffentlichte ab 1885 Bücher über '
+              'angebliche Teufelsmessen in Logen und erfand dafür eine Zeugin '
+              'namens Diana Vaughan. Am 19. April 1897 erklärte er in Paris '
+              'vor Publikum, alles sei ein Schwindel gewesen. Seine Texte '
+              'werden trotzdem bis heute zitiert.',
+          quellen: [
+            _frBarruel,
+            _frTaxil,
+            _frAnti,
+          ],
+        ),
+        AktenAbschnitt(
+          'Bekannte Mitglieder',
+          'Zu den Freimaurern gehörten Wolfgang Amadeus Mozart, Johann '
+              'Wolfgang von Goethe, Gotthold Ephraim Lessing, George '
+              'Washington und Benjamin Franklin. Mozart schrieb Musik für '
+              'seine Wiener Loge, Lessing verfasste mit „Ernst und Falk“ '
+              'Gespräche über die Freimaurerei. Viele von ihnen standen der '
+              'Aufklärung nahe. Dass eine Loge ihre Entscheidungen gelenkt '
+              'hätte, zeigen ihre Briefe und Schriften nicht.',
+          quellen: [
+            _frListe,
           ],
         ),
         AktenAbschnitt(
@@ -814,6 +914,8 @@ const geheimbuendeBereich = AktenBereich(
         _frVat,
         _frWiki,
         _frBern,
+        _frTaxil,
+        _frMuseum,
       ],
     ),
     AktenThema(
