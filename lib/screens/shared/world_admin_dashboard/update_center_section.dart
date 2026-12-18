@@ -119,7 +119,8 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
   static String _reasonText(String r) {
     if (r == 'no_space') return 'zu wenig Speicher';
     final attempt = RegExp(r'^attempt (\d+)$').firstMatch(r);
-    if (attempt != null) return 'Installation abgebrochen (${attempt[1]}. Versuch)';
+    if (attempt != null)
+      return 'Installation abgebrochen (${attempt[1]}. Versuch)';
     const dio = {
       'connectionTimeout': 'Verbindung zu langsam',
       'receiveTimeout': 'Download stockte',
@@ -131,7 +132,8 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
     };
     final head = r.split(' ').first;
     if (dio.containsKey(head)) {
-      final code = r.length > head.length ? r.substring(head.length).trim() : '';
+      final code =
+          r.length > head.length ? r.substring(head.length).trim() : '';
       return code.isEmpty ? dio[head]! : '${dio[head]} ($code)';
     }
     return r;
