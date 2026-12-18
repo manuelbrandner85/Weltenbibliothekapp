@@ -5,8 +5,11 @@ part of '../world_admin_dashboard.dart';
 // the latest build/patch history. Data from GET /api/admin/updates.
 class _UpdateCenterSection extends StatefulWidget {
   final Color accent, accentBright;
+
+  /// Replaces the worker request (preview pictures only).
+  final Future<Map<String, dynamic>> Function()? loader;
   const _UpdateCenterSection(
-      {required this.accent, required this.accentBright});
+      {required this.accent, required this.accentBright, this.loader});
   @override
   State<_UpdateCenterSection> createState() => _UpdateCenterSectionState();
 }
@@ -39,7 +42,8 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
       _error = null;
     });
     try {
-      final d = await AdminApiClient.instance.getJson('/api/admin/updates');
+      final d = await (widget.loader?.call() ??
+          AdminApiClient.instance.getJson('/api/admin/updates'));
       if (!mounted) return;
       setState(() {
         _data = d;
@@ -335,3 +339,11 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
     ]);
   }
 }
+
+/// The update centre with fixed data, for preview pictures.
+@visibleForTesting
+Widget updateCenterPreview(Map<String, dynamic> data,
+        {Color accent = const Color(0xFFC9A24A),
+        Color accentBright = const Color(0xFFE8C77A)}) =>
+    _UpdateCenterSection(
+        accent: accent, accentBright: accentBright, loader: () async => data);
