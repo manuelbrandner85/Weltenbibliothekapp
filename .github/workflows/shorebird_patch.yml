@@ -305,6 +305,10 @@ jobs:
             echo "------------------------------------------------"
             echo "📡 Patch -> $v"
             echo "------------------------------------------------"
+            # Network hiccups of package servers (HTTP 429, timeouts) are
+            # retried up to 3 times; real build errors fail at once.
+            ok=false
+            for attempt in 1 2 3; do
             if shorebird patch android \
               --allow-asset-diffs \
               --release-version="$v" \
@@ -316,6 +320,16 @@ jobs:
               "--dart-define=LIVEKIT_URL=${{ secrets.LIVEKIT_URL || 'wss://livekit-wb.srv1438024.hstgr.cloud' }}" \
               "--dart-define=UPDATE_PUBKEY=$UPDATE_PUBKEY" \
               "--dart-define=ADMIN_AUTH_SECRET=${{ secrets.ADMIN_AUTH_SECRET }}" 2>&1 | tee /tmp/patch.log; then
+              ok=true; break
+            fi
+            if [ $attempt -lt 3 ] && grep -qiE 'Too Many Requests|status code (429|5[0-9][0-9])|downloading artifacts from the network|Connection reset|timed out' /tmp/patch.log; then
+              echo "::warning::$v: Netzproblem beim Laden von Bausteinen, neuer Versuch in $((attempt*60)) s"
+              sleep $((attempt*60))
+            else
+              break
+            fi
+            done
+            if [ "$ok" = true ]; then
               echo "✅ $v - Patch erfolgreich"
               SUCCESS_COUNT=$((SUCCESS_COUNT+1))
             else
