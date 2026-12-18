@@ -1,0 +1,159 @@
+// Podcast per world: prompt, script parsing and the fixed Weltenbibliothek
+// mention. Pure functions, tested in workers/podcast.test.mjs.
+// The speaker list must match tools/podcast/sprecher.json (the voices the
+// GitHub workflow builds); the test checks that.
+
+export const PODCAST_WELTEN = ['materie', 'energie', 'vorhang', 'ursprung'];
+export const WELT_NAME = { materie: 'Materie', energie: 'Energie', vorhang: 'Vorhang', ursprung: 'Ursprung' };
+export const SPRECHER = ['Lena', 'Jonas', 'Mira', 'Paul'];
+export const FORMATE = {
+  gespraech: 'ein lockeres Zwiegespräch, in dem sich die Sprecher Fragen stellen und abwechselnd erklären',
+  interview: 'ein Interview: die erste Person fragt, die anderen antworten als gut vorbereitete Kenner',
+  pro_contra: 'ein faires Pro und Contra: eine Seite stellt die Behauptungen vor, die andere die Gegenbelege, am Ende eine ruhige Einordnung',
+  nachrichten: 'eine ruhige Nachrichtensendung mit kurzen Meldungen und einer kurzen Einordnung je Meldung',
+};
+export const WOERTER_JE_MINUTE = 130;
+const MARKE = /weltenbibliothek/i;
+
+/** Speaker names for an episode: 2 to 4 known names, in the given order. */
+export function waehleSprecher(liste) {
+  const namen = (Array.isArray(liste) ? liste : [])
+    .map((s) => String((s && s.name) || s || '').trim())
+    .filter((n, i, a) => SPRECHER.includes(n) && a.indexOf(n) === i);
+  return namen.length >= 2 ? namen.slice(0, 4) : SPRECHER.slice(0, 2);
+}
+
+/** Cleans admin input for sources: links (http/https) and pasted texts. */
+export function bereinigeQuellen(liste) {
+  return (Array.isArray(liste) ? liste : [])
+    .map((q) => {
+      const art = q && q.art === 'text' ? 'text' : 'link';
+      const wert = String((q && q.wert) || '').trim();
+      if (!wert) return null;
+      if (art === 'link') {
+        if (!/^https?:\/\/[^\s]{3,}$/i.test(wert) || wert.length > 600) return null;
+        return { art, wert, titel: String((q && q.titel) || '').slice(0, 160) };
+      }
+      return { art, wert: wert.slice(0, 12000), titel: String((q && q.titel) || wert.split('\n')[0]).slice(0, 160) };
+    })
+    .filter(Boolean)
+    .slice(0, 8);
+}
+
+/** Plain text out of an HTML page, without scripts, styles and tags. */
+export function htmlZuText(html) {
+  return String(html || '')
+    .replace(/<(script|style|noscript|nav|footer|header)[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<br\s*\/?>|<\/p>|<\/h\d>|<\/li>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n\s*\n+/g, '\n')
+    .trim();
+}
+
+/** The chat messages that ask an AI for the script. */
+export function baueSkriptAnfrage({ welt, thema, folge, format, minuten, ton, sprecher, quellenText, vorher, naechstes }) {
+  const woerter = Math.round(minuten * WOERTER_JE_MINUTE);
+  const weltName = WELT_NAME[welt] || welt;
+  const einstieg = folge <= 1
+    ? `Das ist Folge 1 zum Thema "${thema}". Beginne mit einem typischen Podcast-Intro: ${sprecher[0]} begrüßt die Hörer ` +
+      `beim Podcast der Weltenbibliothek, Welt ${weltName}, stellt sich und die anderen Sprecher kurz vor und sagt, worum es geht.`
+    : `Das ist Folge ${folge} zum Thema "${thema}". ${sprecher[0]} begrüßt die Hörer beim Podcast der Weltenbibliothek, ` +
+      `Welt ${weltName}, und gibt einen kurzen Rückblick auf die letzte Folge` +
+      (vorher ? ` ("${vorher.titel}": ${vorher.zusammenfassung})` : '') + '.';
+  const schluss = `Zum Schluss ein kurzer Ausblick` + (naechstes ? ` auf die nächste Folge: ${naechstes}` : ' darauf, wie es in der Reihe weitergeht') +
+    `. Die letzte Zeile sagt ausdrücklich, dass das ein Podcast der Weltenbibliothek war, und verabschiedet sich.`;
+  const system = [
+    'Du schreibst Skripte für den Podcast der Weltenbibliothek. Sprache: Deutsch, natürlich gesprochen, kurze Sätze,',
+    'wie echte Menschen reden, mit kleinen Rückfragen und Reaktionen. Keine Regieanweisungen, keine Geräusche, keine Musik,',
+    'keine Klammern, keine Emojis, kein Markdown. Zahlen und Jahreszahlen so, wie man sie spricht.',
+    'Halte dich an die Quellen. Erfinde keine Zitate, Zahlen oder Namen. Was unsicher oder umstritten ist, sag ehrlich so.',
+    'Stelle Behauptungen als Behauptungen dar und nenne, was dafür und was dagegen spricht. Keine Urteile über Gruppen von Menschen.',
+  ].join(' ');
+  const user = [
+    `Format: ${FORMATE[format] || FORMATE.gespraech}.`,
+    `Ton: ${ton || 'ruhig'}. Länge: etwa ${woerter} Wörter (rund ${minuten} Minuten).`,
+    `Sprecher: ${sprecher.join(', ')}. Jede Zeile beginnt mit dem Namen und einem Doppelpunkt, zum Beispiel "${sprecher[0]}: ...".`,
+    einstieg,
+    schluss,
+    'Antworte genau so:',
+    'TITEL: <kurzer Titel der Folge>',
+    'ZUSAMMENFASSUNG: <zwei bis drei Sätze für die Shownotes>',
+    'SKRIPT:',
+    `${sprecher[0]}: ...`,
+    `${sprecher[1]}: ...`,
+    '',
+    'Quellen:',
+    quellenText || '(keine Quellen angegeben, bleib bei gesichertem Allgemeinwissen)',
+  ].join('\n');
+  return [{ role: 'system', content: system }, { role: 'user', content: user }];
+}
+
+const ohneZierrat = (t) => String(t || '')
+  .replace(/\*\*|__|`/g, '')
+  .replace(/\[[^\]]*\]|\([^)]*(lacht|pause|musik|seufzt|räuspert)[^)]*\)/gi, '')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+/** Parses the AI answer into {titel, zusammenfassung, zeilen:[{sprecher, text}]}; null if unusable. */
+export function leseSkript(text, sprecher) {
+  const namen = sprecher.map((n) => n.toLowerCase());
+  let titel = '', zusammenfassung = '';
+  const zeilen = [];
+  for (const roh of String(text || '').split('\n')) {
+    const z = roh.replace(/^[\s>*#-]+/, '').trim();
+    if (!z) continue;
+    const t = z.match(/^titel\s*:\s*(.+)$/i);
+    if (t) { titel = ohneZierrat(t[1]).replace(/^["„]|["“]$/g, ''); continue; }
+    const s = z.match(/^zusammenfassung\s*:\s*(.+)$/i);
+    if (s) { zusammenfassung = ohneZierrat(s[1]); continue; }
+    if (/^skript\s*:?\s*$/i.test(z)) continue;
+    const m = z.match(/^\**([A-Za-zÄÖÜäöüß]+)\**\s*:\s*(.*)$/);
+    if (m && namen.includes(m[1].toLowerCase())) {
+      const wer = sprecher[namen.indexOf(m[1].toLowerCase())];
+      const satz = ohneZierrat(m[2]);
+      if (satz) zeilen.push({ sprecher: wer, text: satz });
+      continue;
+    }
+    if (zeilen.length) {
+      const satz = ohneZierrat(z);
+      if (satz) zeilen[zeilen.length - 1].text += ` ${satz}`;
+    }
+  }
+  if (zeilen.length < 6) return null;
+  return { titel: titel.slice(0, 160), zusammenfassung: zusammenfassung.slice(0, 2000), zeilen: zeilen.slice(0, 400) };
+}
+
+/** Guarantees that intro and outro name the Weltenbibliothek. */
+export function mitMarke(zeilen, welt, sprecher) {
+  const liste = (Array.isArray(zeilen) ? zeilen : []).filter((z) => z && String(z.text || '').trim());
+  const weltName = WELT_NAME[welt] || welt;
+  const erster = sprecher[0] || SPRECHER[0];
+  const vorn = liste.slice(0, 2).some((z) => MARKE.test(z.text));
+  const hinten = liste.slice(-2).some((z) => MARKE.test(z.text));
+  const neu = [...liste];
+  if (!vorn) neu.unshift({ sprecher: erster, text: `Willkommen beim Podcast der Weltenbibliothek, Welt ${weltName}.` });
+  if (!hinten) neu.push({ sprecher: erster, text: 'Das war ein Podcast der Weltenbibliothek. Danke fürs Zuhören und bis zum nächsten Mal.' });
+  return neu;
+}
+
+/** Validates an edited script from the admin screen. */
+export function pruefeSkript(zeilen, sprecher) {
+  if (!Array.isArray(zeilen) || zeilen.length < 2 || zeilen.length > 400) return null;
+  const out = [];
+  for (const z of zeilen) {
+    const wer = String((z && z.sprecher) || '').trim();
+    const text = ohneZierrat(z && z.text).slice(0, 1500);
+    if (!sprecher.includes(wer) || !text) return null;
+    out.push({ sprecher: wer, text });
+  }
+  return out;
+}
+
+/** Rough spoken length in seconds. */
+export function geschaetzteDauer(zeilen) {
+  const woerter = (zeilen || []).reduce((n, z) => n + String(z.text || '').split(/\s+/).filter(Boolean).length, 0);
+  return Math.round((woerter / WOERTER_JE_MINUTE) * 60);
+}

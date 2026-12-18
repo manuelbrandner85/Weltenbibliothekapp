@@ -92,8 +92,8 @@ jobs:
           # released Tag (dessen pubspec.yaml-Build-Nummer), nur wenn wir tatsächlich
           # bauen und einen Vorgänger haben.
           if [ "$SHOULD_BUILD" = "true" ]; then
-            LAST_RELEASED_TAG=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 \
-              --json tagName --jq '.[0].tagName // empty' 2>/dev/null || true)
+            LAST_RELEASED_TAG=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 30 --exclude-pre-releases \
+              --json tagName --jq '[.[] | select(.tagName | test("^v[0-9]"))][0].tagName // empty' 2>/dev/null || true)
             if [ -n "$LAST_RELEASED_TAG" ]; then
               LAST_BUILD=$(git show "$LAST_RELEASED_TAG:pubspec.yaml" 2>/dev/null \
                 | grep '^version:' | sed 's/.*+//' || echo "")
@@ -112,8 +112,8 @@ jobs:
           # AUTO min_version: letzte veröffentlichte GitHub-Release-Version.
           # User unter dieser Version sehen den Force-Update-Screen.
           # Fallback (erster Release überhaupt): aktuelle VERSION (→ keine Force-Updates).
-          PREV_VERSION=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 \
-            --json tagName --jq '.[0].tagName // empty' 2>/dev/null | sed 's/^v//' || true)
+          PREV_VERSION=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 30 --exclude-pre-releases \
+            --json tagName --jq '[.[] | select(.tagName | test("^v[0-9]"))][0].tagName // empty' 2>/dev/null | sed 's/^v//' || true)
           if [ -z "$PREV_VERSION" ]; then
             PREV_VERSION="$VERSION"
             echo "ℹ️  Kein vorheriger Release gefunden → prev_version=$PREV_VERSION"

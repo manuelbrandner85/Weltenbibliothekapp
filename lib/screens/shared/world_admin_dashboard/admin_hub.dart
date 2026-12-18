@@ -113,6 +113,12 @@ class _AdminHubState extends State<_AdminHub> {
         subtitle: 'Module, Artikel, Videos',
         section: 'content',
       ));
+      areas.add(const _AdminAreaDef(
+        icon: Icons.podcasts_rounded,
+        title: 'Podcast',
+        subtitle: 'Folgen je Welt erstellen und freigeben',
+        section: 'podcast',
+      ));
       // Werkstatt (v150): God Mode und Modul-Werkstatt in einer Karte. Root-
       // Admin sieht beide Bereiche (Bauen + Inhalte & Werkzeuge), alle anderen
       // mit Inhalts-Rechten die Modul-Werkstatt wie bisher.

@@ -5,6 +5,7 @@ import { handleAdminConfig } from './config.js';
 import { handleAdminContent } from './content.js';
 import { handleAdminGodmode } from './godmode.js';
 import { handleAdminMisc } from './misc.js';
+import { handleAdminPodcast } from './podcast.js';
 import { handleAdminModuleWorkshop } from './module-workshop.js';
 import { handleAdminTools } from './tools.js';
 import { handleAdminUserActions } from './user-actions.js';
@@ -73,6 +74,11 @@ export async function handleAdminRoutes(request, env, ctx, url, path, method) {
           }).catch(() => {}),
         ]);
       };
+      {
+        const _r = await handleAdminPodcast(request, env, ctx, url, path, method, caller, svcKey, svcHeaders);
+        if (_r !== NO_MATCH) return _r;
+      }
+
       {
         const _r = await handleAdminVideos(request, env, ctx, url, path, method, caller, svcKey, svcHeaders, pushNotif);
         if (_r !== NO_MATCH) return _r;

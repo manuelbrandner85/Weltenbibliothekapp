@@ -1,0 +1,163 @@
+name: "Podcast vertonen"
+
+# Started by the worker (admin "Vertonen" / "Hoerprobe"). Speaks the script of
+# one episode with made-up voices (Qwen3-TTS on CPU, 0 Euro), joins the parts
+# to one MP3 and puts it as asset on the pre-release "podcast" (never "latest",
+# so app updates ignore it). The row in podcast_episodes gets the link.
+# Voices live on branch podcast-ref and are built once, on the first run.
+# Secret: SUPABASE_SERVICE_ROLE_KEY (already set for the Werkstatt).
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: 'Folge (UUID)', required: true}
+      probe: {description: 'Hoerprobe (ja/nein)', required: false, default: 'nein'}
+  repository_dispatch:
+    types: [podcast]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: podcast-${{ github.event.inputs.episode || github.event.client_payload.episode }}
+  cancel-in-progress: false
+
+env:
+  EPISODE: ${{ github.event.inputs.episode || github.event.client_payload.episode }}
+  PROBE: ${{ github.event.inputs.probe || github.event.client_payload.probe || 'nein' }}
+  SB_URL: https://adtviduaftdquvfjpojb.supabase.co
+  SB_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+  TTS_PIP: torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+
+jobs:
+  vorbereiten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: "Folge laden"
+        run: |
+          [[ "$EPISODE" =~ ^[0-9a-f-]{36}$ ]] || { echo "::error::ungueltige Folge"; exit 1; }
+          curl -fsS "$SB_URL/rest/v1/podcast_episodes?id=eq.$EPISODE&select=*" \
+            -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY" \
+            | python -c "import json,sys; a=json.load(sys.stdin); assert a, 'Folge fehlt'; json.dump(a[0], open('ep.json','w'))"
+          cd tools/podcast && python sprechen.py vorbereiten ../../ep.json "$PROBE" && mv zeilen.json ../../
+      - name: "Stimmen holen oder einmal bauen"
+        run: |
+          mkdir -p ref
+          if git fetch -q origin podcast-ref 2>/dev/null; then git --work-tree=ref checkout FETCH_HEAD -- . 2>/dev/null || true; fi
+          fehlt=$(python -c "import json,os; print(sum(not os.path.exists('ref/'+s['name']+'.wav') for s in json.load(open('tools/podcast/sprecher.json'))))")
+          if [ "$fehlt" != "0" ]; then
+            sudo apt-get update -q && sudo apt-get install -yq ffmpeg sox
+            pip install -q $TTS_PIP && pip install -q qwen-tts==0.1.1 faster-whisper soundfile
+            python tools/podcast/sprechen.py ref
+            cd ref && rm -f ../try.wav && git init -q -b podcast-ref && git add -A
+            git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Podcast-Stimmen"
+            git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" podcast-ref
+          fi
+      - id: plan
+        name: "Aufteilen"
+        run: |
+          n=$(python -c "import json; print(len(json.load(open('zeilen.json'))))")
+          s=$(( (n + 9) / 10 )); [ $s -gt 8 ] && s=8; [ $s -lt 1 ] && s=1
+          echo "shards=$(python -c "print(list(range($s)))")" >> "$GITHUB_OUTPUT"
+          echo "$n Teile auf $s Rechner"
+      - uses: actions/upload-artifact@v4
+        with: {name: grundlage, path: "zeilen.json\nref/*.wav\nep.json"}
+
+  sprechen:
+    needs: vorbereiten
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: ${{ fromJSON(needs.vorbereiten.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {name: grundlage, path: work}
+      - run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg sox
+          pip install -q $TTS_PIP && pip install -q qwen-tts==0.1.1 faster-whisper soundfile
+      - run: |
+          cd work && python ../tools/podcast/sprechen.py zeilen ${{ matrix.shard }} ${{ strategy.job-total }}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'teile-${{ matrix.shard }}', path: work/out, if-no-files-found: ignore}
+
+  fertig:
+    needs: [vorbereiten, sprechen]
+    if: always() && needs.vorbereiten.result == 'success'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {name: grundlage, path: work}
+      - uses: actions/download-artifact@v4
+        if: needs.sprechen.result == 'success'
+        with: {path: work/out, pattern: teile-*, merge-multiple: true}
+      - name: "Zusammenfuegen und ablegen"
+        if: needs.sprechen.result == 'success'
+        run: |
+          set -e
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+          cd work
+          WELT=$(python -c "import json; print({'materie':'Materie','energie':'Energie','vorhang':'Vorhang','ursprung':'Ursprung'}[json.load(open('ep.json'))['world']])")
+          TITEL=$(python -c "import json; e=json.load(open('ep.json')); print(e['title'] or e['topic'])")
+          if [ "$PROBE" = "ja" ]; then NAME="$EPISODE-probe-$GITHUB_RUN_ID.mp3"; else NAME="$EPISODE-$GITHUB_RUN_ID.mp3"; fi
+          python ../tools/podcast/sprechen.py mischen "$NAME" "$TITEL" "Weltenbibliothek Podcast - $WELT"
+          gh release view podcast >/dev/null 2>&1 || gh release create podcast --prerelease --latest=false \
+            --title "Podcast-Audio" --notes "Audiodateien des Weltenbibliothek-Podcasts. Keine App-Version."
+          gh release upload podcast "$NAME" --clobber
+          ASSET=$(gh api "repos/${{ github.repository }}/releases/tags/podcast" --jq ".assets[] | select(.name==\"$NAME\") | .id")
+          URL="https://github.com/${{ github.repository }}/releases/download/podcast/$NAME"
+          DAUER=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$NAME" | cut -d. -f1)
+          GROESSE=$(stat -c %s "$NAME")
+          python - "$ASSET" "$URL" "$DAUER" "$GROESSE" <<'PY'
+          import json, sys
+          asset, url, dauer, groesse = sys.argv[1:]
+          ep = json.load(open('ep.json'))
+          import os
+          if os.environ['PROBE'] == 'ja':
+              p = {'probe_url': url, 'probe_asset_id': int(asset), 'status': 'fertig' if ep.get('audio_url') else 'skript'}
+              alt = ep.get('probe_asset_id')
+          else:
+              p = {'audio_url': url, 'audio_asset_id': int(asset), 'duration_sec': int(dauer), 'size_bytes': int(groesse), 'status': 'fertig'}
+              alt = ep.get('audio_asset_id')
+          p['error'] = None
+          json.dump(p, open('patch.json', 'w'))
+          open('alt.txt', 'w').write(str(alt or ''))
+          PY
+          curl -fsS -X PATCH "$SB_URL/rest/v1/podcast_episodes?id=eq.$EPISODE" -H "apikey: $SB_KEY" \
+            -H "Authorization: Bearer $SB_KEY" -H "Content-Type: application/json" --data @patch.json
+          ALT=$(cat alt.txt); [ -n "$ALT" ] && gh api -X DELETE "repos/${{ github.repository }}/releases/assets/$ALT" || true
+          echo "Fertig: $NAME (${DAUER}s)"
+      - name: "Fehler melden"
+        if: failure() || needs.sprechen.result != 'success'
+        run: |
+          cd work
+          python -c "import json; e=json.load(open('ep.json')); print(json.dumps({'status': 'fertig' if e.get('audio_url') else 'skript', 'error': 'Vertonung fehlgeschlagen (Lauf ${{ github.run_id }}). Bitte erneut starten.'}))" > f.json
+          curl -fsS -X PATCH "$SB_URL/rest/v1/podcast_episodes?id=eq.$EPISODE" -H "apikey: $SB_KEY" \
+            -H "Authorization: Bearer $SB_KEY" -H "Content-Type: application/json" --data @f.json
+
+  ohne-grundlage:
+    needs: vorbereiten
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          [[ "$EPISODE" =~ ^[0-9a-f-]{36}$ ]] || exit 0
+          curl -fsS -X PATCH "$SB_URL/rest/v1/podcast_episodes?id=eq.$EPISODE" -H "apikey: $SB_KEY" \
+            -H "Authorization: Bearer $SB_KEY" -H "Content-Type: application/json" \
+            --data '{"status":"skript","error":"Vertonung konnte nicht vorbereitet werden. Bitte erneut starten."}'

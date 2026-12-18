@@ -43,6 +43,7 @@ import '../../services/update_manifest.dart' show UpdateRollout;
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/responsive_web_container.dart';
 import '../wissen/wissen_luecken_section.dart';
+import 'admin/podcast_admin_section.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
@@ -549,6 +550,8 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
             accent: _accent, accentBright: _accentBright, admin: admin);
       case 'wissen_luecken':
         return WissenLueckenSection(accent: _accentBright);
+      case 'podcast':
+        return PodcastAdminSection(accent: _accentBright);
       case 'control':
         return _ControlTab(
             accent: _accent, accentBright: _accentBright, admin: admin);

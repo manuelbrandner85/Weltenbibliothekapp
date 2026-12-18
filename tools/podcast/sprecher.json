@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Lena",
+    "art": "Woman around 35, warm clear voice, curious and friendly, speaks like a good podcast host.",
+    "probe": "Hallo und schön, dass du da bist. Heute schauen wir uns etwas an, das mich selbst lange beschäftigt hat."
+  },
+  {
+    "name": "Jonas",
+    "art": "Man around 40, calm warm baritone, thoughtful, relaxed, likes to explain things simply.",
+    "probe": "Ich habe dazu einiges gelesen. Und ehrlich gesagt war ich am Ende überraschter als am Anfang."
+  },
+  {
+    "name": "Mira",
+    "art": "Woman around 55, soft low voice, wise and patient, speaks slowly and kindly.",
+    "probe": "Manchmal hilft es, einen Schritt zurückzugehen. Dann sieht man, wie alles zusammenhängt."
+  },
+  {
+    "name": "Paul",
+    "art": "Man around 60, deep quiet voice, a little grainy, friendly and grounded.",
+    "probe": "Das klingt erst einmal unglaublich. Aber schauen wir uns an, was man wirklich weiß."
+  }
+]

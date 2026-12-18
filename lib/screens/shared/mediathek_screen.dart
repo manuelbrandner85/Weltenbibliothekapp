@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 import '../../services/archive_video_service.dart';
+import 'podcast/podcast_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
@@ -45,6 +46,8 @@ class _MediathekScreenState extends State<MediathekScreen> {
   List<_CategoryChip> _chips = [];
   String? _activeCategory;
   bool _isLoading = true;
+  // Embedded tab: Videos or Podcast of this world.
+  bool _podcast = false;
 
   // ── world accent ────────────────────────────────────────────────────────────
   Color get _primary {
@@ -156,9 +159,13 @@ class _MediathekScreenState extends State<MediathekScreen> {
       return Column(
         children: [
           _buildEmbeddedHeader(),
-          _buildSearchBar(),
-          if (_chips.isNotEmpty) _buildCategoryChips(),
-          Expanded(child: _isLoading ? _buildSpinner() : _buildGrid()),
+          if (_podcast)
+            Expanded(child: PodcastListe(world: widget.world, primary: _primary))
+          else ...[
+            _buildSearchBar(),
+            if (_chips.isNotEmpty) _buildCategoryChips(),
+            Expanded(child: _isLoading ? _buildSpinner() : _buildGrid()),
+          ],
         ],
       );
     }
@@ -173,6 +180,23 @@ class _MediathekScreenState extends State<MediathekScreen> {
           icon: Icon(Icons.arrow_back_ios_new_rounded, color: _primary),
           onPressed: () => Navigator.pop(context),
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Podcast',
+            icon: Icon(Icons.podcasts_rounded, color: _primary),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => Scaffold(
+                backgroundColor: const Color(0xFF0A0A0A),
+                appBar: AppBar(
+                  backgroundColor: const Color(0xFF0A0A0A),
+                  foregroundColor: Colors.white,
+                  title: const Text('Podcast'),
+                ),
+                body: PodcastListe(world: widget.world, primary: _primary),
+              ),
+            )),
+          ),
+        ],
         title: Text(
           'Mediathek',
           style: TextStyle(
@@ -212,22 +236,49 @@ class _MediathekScreenState extends State<MediathekScreen> {
             ),
           ),
           const SizedBox(width: 10),
-          Text(
-            'Videos',
-            style: TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.w300,
-              fontSize: 26,
-              letterSpacing: 0,
-              shadows: [
-                Shadow(color: _primary.withValues(alpha: 0.4), blurRadius: 20),
-              ],
-            ),
-          ),
+          _headerSwitch('Videos', !_podcast, () => setState(() => _podcast = false)),
+          const SizedBox(width: 18),
+          _headerSwitch('Podcast', _podcast, () => setState(() => _podcast = true)),
           const Spacer(),
-          Icon(Icons.play_circle_outline_rounded,
-              color: _primary.withValues(alpha: 0.6), size: 22),
+          Icon(
+              _podcast
+                  ? Icons.podcasts_rounded
+                  : Icons.play_circle_outline_rounded,
+              color: _primary.withValues(alpha: 0.6),
+              size: 22),
         ],
+      ),
+    );
+  }
+
+  // Videos | Podcast: the selected one reads as the title, the other is quieter.
+  Widget _headerSwitch(String label, bool on, VoidCallback tap) {
+    return Semantics(
+      button: true,
+      selected: on,
+      child: InkWell(
+        onTap: tap,
+        borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: AnimatedDefaultTextStyle(
+            duration: const Duration(milliseconds: 180),
+            style: TextStyle(
+              color: on ? Colors.white : Colors.white38,
+              fontWeight: FontWeight.w300,
+              fontSize: on ? 26 : 20,
+              letterSpacing: 0,
+              shadows: on
+                  ? [
+                      Shadow(
+                          color: _primary.withValues(alpha: 0.4),
+                          blurRadius: 20),
+                    ]
+                  : const [],
+            ),
+            child: Text(label),
+          ),
+        ),
       ),
     );
   }

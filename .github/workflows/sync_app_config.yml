@@ -54,8 +54,8 @@ jobs:
 
           # AUTO min_version: letzter GitHub-Release-Tag (ohne "v").
           # Fallback auf aktuelle VERSION falls noch kein Release existiert.
-          PREV_VERSION=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 \
-            --json tagName --jq '.[0].tagName // empty' 2>/dev/null | sed 's/^v//' || true)
+          PREV_VERSION=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 30 --exclude-pre-releases \
+            --json tagName --jq '[.[] | select(.tagName | test("^v[0-9]"))][0].tagName // empty' 2>/dev/null | sed 's/^v//' || true)
           if [ -z "$PREV_VERSION" ]; then
             PREV_VERSION="$VERSION"
           fi
