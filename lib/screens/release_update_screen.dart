@@ -33,7 +33,14 @@ import '../utils/changelog_translator.dart';
 import '../theme/wb_cinematic_tokens.dart';
 import '../widgets/wb/wb_emoji_icon.dart';
 
-enum _UpdateStage { idle, downloading, downloaded, permission, installing, error }
+enum _UpdateStage {
+  idle,
+  downloading,
+  downloaded,
+  permission,
+  installing,
+  error
+}
 
 class ReleaseUpdateScreen extends StatefulWidget {
   final UpdateCheckResult info;

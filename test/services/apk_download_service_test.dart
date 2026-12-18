@@ -24,8 +24,8 @@ class FakeAdapter implements HttpClientAdapter {
   final requests = <Map<String, dynamic>>[];
 
   @override
-  Future<ResponseBody> fetch(RequestOptions o, Stream<Uint8List>? body,
-      Future<void>? cancel) async {
+  Future<ResponseBody> fetch(
+      RequestOptions o, Stream<Uint8List>? body, Future<void>? cancel) async {
     requests.add(Map.of(o.headers));
     return handler(o);
   }
@@ -85,8 +85,7 @@ void main() {
     expect(await f.readAsBytes(), data);
   });
 
-  test('a full 200 answer to a range request replaces the part file',
-      () async {
+  test('a full 200 answer to a range request replaces the part file', () async {
     final data = apk(6000);
     await part().writeAsBytes(data.sublist(0, 2500));
     final a = FakeAdapter((_) => antwort(200, data));
@@ -116,10 +115,7 @@ void main() {
     final a = FakeAdapter((_) => antwort(200, data));
     await expectLater(
         svc(a).downloadApk(
-            url: url,
-            version: '9.9.9',
-            sha256: 'a' * 64,
-            onProgress: (_) {}),
+            url: url, version: '9.9.9', sha256: 'a' * 64, onProgress: (_) {}),
         throwsA(isA<ApkVerificationException>()));
     expect(await part().exists(), isFalse);
     expect(

@@ -182,9 +182,8 @@ class UpdateService {
         apkDownloadUrl: url,
         changelog: changelog,
         releaseNotesUrl: notesUrl,
-        apkSha256: sha != null && RegExp(r'^[0-9a-f]{64}$').hasMatch(sha)
-            ? sha
-            : null,
+        apkSha256:
+            sha != null && RegExp(r'^[0-9a-f]{64}$').hasMatch(sha) ? sha : null,
         apkSize: size != null && size > 0 ? size : null,
       );
     } catch (e) {

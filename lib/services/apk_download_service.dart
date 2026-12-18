@@ -142,7 +142,10 @@ class ApkDownloadService {
         await _verify(file, soll, expectedSize);
         final n = await file.length();
         onProgress(ApkDownloadProgress(
-            receivedBytes: n, totalBytes: n, percent: 100, speedBytesPerSec: 0));
+            receivedBytes: n,
+            totalBytes: n,
+            percent: 100,
+            speedBytesPerSec: 0));
         return file;
       } on ApkVerificationException {
         await file.delete();
@@ -163,16 +166,16 @@ class ApkDownloadService {
     }
 
     final resp = await dio.get<ResponseBody>(
-        url,
-        options: Options(
-          responseType: ResponseType.stream,
-          headers: {
-            if (start > 0) 'Range': 'bytes=$start-',
-            if (start > 0 && etag.isNotEmpty) 'If-Range': etag,
-          },
-          validateStatus: (s) => s != null && (s == 200 || s == 206 || s == 416),
-        ),
-        cancelToken: token,
+      url,
+      options: Options(
+        responseType: ResponseType.stream,
+        headers: {
+          if (start > 0) 'Range': 'bytes=$start-',
+          if (start > 0 && etag.isNotEmpty) 'If-Range': etag,
+        },
+        validateStatus: (s) => s != null && (s == 200 || s == 206 || s == 416),
+      ),
+      cancelToken: token,
     );
 
     final status = resp.statusCode ?? 0;
@@ -227,7 +230,8 @@ class ApkDownloadService {
       await etagFile.writeAsString(neueEtag, flush: true);
     }
 
-    final sink = part.openWrite(mode: append ? FileMode.append : FileMode.write);
+    final sink =
+        part.openWrite(mode: append ? FileMode.append : FileMode.write);
     var received = append ? start : 0;
     final sw = Stopwatch()..start();
     var lastBytes = received;
@@ -304,8 +308,8 @@ class ApkDownloadService {
 
   /// "bytes 100-199/1234" -> (100, 1234); total may be "*" -> null.
   static (int, int?)? _contentRange(String? v) {
-    final m = RegExp(r'^bytes\s+(\d+)-(\d+)/(\d+|\*)$')
-        .firstMatch((v ?? '').trim());
+    final m =
+        RegExp(r'^bytes\s+(\d+)-(\d+)/(\d+|\*)$').firstMatch((v ?? '').trim());
     if (m == null) return null;
     return (int.parse(m.group(1)!), int.tryParse(m.group(3)!));
   }
