@@ -38,7 +38,7 @@ Map<String, dynamic> _sample({bool paused = false}) {
         },
         'topReasons': [
           {'reason': 'attempt 3', 'count': 2},
-          {'reason': 'no space', 'count': 1},
+          {'reason': 'no_space', 'count': 1},
         ],
         'last': now.subtract(const Duration(minutes: 12)).toIso8601String(),
       },

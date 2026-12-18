@@ -115,6 +115,28 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
     if (picked != null && picked != current) _setRollout(percent: picked);
   }
 
+  /// German wording for the technical reasons the app reports.
+  static String _reasonText(String r) {
+    if (r == 'no_space') return 'zu wenig Speicher';
+    final attempt = RegExp(r'^attempt (\d+)$').firstMatch(r);
+    if (attempt != null) return 'Installation abgebrochen (${attempt[1]}. Versuch)';
+    const dio = {
+      'connectionTimeout': 'Verbindung zu langsam',
+      'receiveTimeout': 'Download stockte',
+      'sendTimeout': 'Verbindung zu langsam',
+      'connectionError': 'keine Verbindung',
+      'badResponse': 'Server-Antwort fehlerhaft',
+      'cancel': 'abgebrochen',
+      'unknown': 'unbekannter Netzfehler',
+    };
+    final head = r.split(' ').first;
+    if (dio.containsKey(head)) {
+      final code = r.length > head.length ? r.substring(head.length).trim() : '';
+      return code.isEmpty ? dio[head]! : '${dio[head]} ($code)';
+    }
+    return r;
+  }
+
   String _date(Object? iso) {
     final d = DateTime.tryParse('${iso ?? ''}')?.toLocal();
     if (d == null) return '–';
@@ -330,7 +352,7 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
         const Text('Häufigste Gründe',
             style: TextStyle(color: Colors.white54, fontSize: 11)),
         for (final r in reasons)
-          Text('• ${r['reason']} (${r['count']})',
+          Text('• ${_reasonText('${r['reason']}')} (${r['count']})',
               style: const TextStyle(color: Colors.white70, fontSize: 11)),
       ],
       _line('Zuletzt', _date(v['last'])),
