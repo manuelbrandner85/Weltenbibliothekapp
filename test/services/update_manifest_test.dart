@@ -3,11 +3,16 @@ import 'package:weltenbibliothek/services/update_manifest.dart';
 
 // Made with .github/scripts/update_manifest.mjs and a test secret, so this
 // test also proves that the workflow script and the app agree.
-const pub = 'BGXOKDRFIspjvCabU904j7eM4afZOn/EbM26jKe0vu0WFNgmL6zHvlKtkG0svyFMPXKZ0kado5pMUVv+5RK+FHg=';
-const otherPub = 'BFymM4FyKcOskg9SZLzNvCKf753kquBDK8Qcve3+90raVLaSbZUcp2W8th9VYvJ6bysJqVVpLAFM9WjCCFjrdU4=';
-const text = '{"package":"com.myapp.mobile","version":"9.9.9","versionCode":99,"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","size":5000,"url":"https://github.com/x.apk","releasedAt":"2026-12-18T20:00:00Z"}';
-const sig = 'rJ/U32EIhxbY3ODjT+7VyBHbPgZJe2x7znYiy4CTOWyhE5CRxTfskeKXadFjCjz2DToBgGLOGFYggp1824goPw==';
-const sig2 = 'rbqmxmzV5kjEDubxUtw17jS3oKG00Y2sR2BxduBTEp7SDDoX8yx40F2NryTxF4KvMeQBBpGX8hhUOb8aZawG5A==';
+const pub =
+    'BGXOKDRFIspjvCabU904j7eM4afZOn/EbM26jKe0vu0WFNgmL6zHvlKtkG0svyFMPXKZ0kado5pMUVv+5RK+FHg=';
+const otherPub =
+    'BFymM4FyKcOskg9SZLzNvCKf753kquBDK8Qcve3+90raVLaSbZUcp2W8th9VYvJ6bysJqVVpLAFM9WjCCFjrdU4=';
+const text =
+    '{"package":"com.myapp.mobile","version":"9.9.9","versionCode":99,"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","size":5000,"url":"https://github.com/x.apk","releasedAt":"2026-12-18T20:00:00Z"}';
+const sig =
+    'rJ/U32EIhxbY3ODjT+7VyBHbPgZJe2x7znYiy4CTOWyhE5CRxTfskeKXadFjCjz2DToBgGLOGFYggp1824goPw==';
+const sig2 =
+    'rbqmxmzV5kjEDubxUtw17jS3oKG00Y2sR2BxduBTEp7SDDoX8yx40F2NryTxF4KvMeQBBpGX8hhUOb8aZawG5A==';
 
 void main() {
   test('signature from the workflow script is accepted', () {
@@ -36,9 +41,12 @@ void main() {
   test('rollout stages 5, 25, 50, 100 percent', () {
     final t0 = DateTime.utc(2026, 12, 18);
     expect(UpdateRollout.stagePercent(t0, t0.add(const Duration(hours: 1))), 5);
-    expect(UpdateRollout.stagePercent(t0, t0.add(const Duration(hours: 7))), 25);
-    expect(UpdateRollout.stagePercent(t0, t0.add(const Duration(hours: 30))), 50);
-    expect(UpdateRollout.stagePercent(t0, t0.add(const Duration(days: 3))), 100);
+    expect(
+        UpdateRollout.stagePercent(t0, t0.add(const Duration(hours: 7))), 25);
+    expect(
+        UpdateRollout.stagePercent(t0, t0.add(const Duration(hours: 30))), 50);
+    expect(
+        UpdateRollout.stagePercent(t0, t0.add(const Duration(days: 3))), 100);
   });
 
   test('rollout respects bucket, cap, pause and forced updates', () {
