@@ -4,8 +4,8 @@
 //   was interrupted (app closed, phone restarted) continues where it stopped.
 // - After the new version starts, it confirms the update once.
 // - Sends short anonymous reports (versions + outcome, no user id, no
-//   device id) to update_reports. Many failures for one version pause the
-//   staged rollout on the server (trigger in migration v179).
+//   device id) to update_reports, as statistics for the admin. They never
+//   change the rollout by themselves: anonymous reports could be faked.
 
 import 'dart:convert';
 

@@ -1,6 +1,7 @@
 // Signs the update manifest the app checks before it installs an APK.
 // Key: ECDSA P-256, derived from the secret in MANIFEST_SECRET with
-// HMAC-SHA256 (domain "weltenbibliothek-update-manifest-v1"). Nothing is
+// HMAC-SHA256 (domain "weltenbibliothek-update-manifest-v1"); the secret is
+// the repository secret UPDATE_SIGNING_KEY, used for nothing else. Nothing is
 // stored: the same secret always gives the same key pair.
 //
 //   node update_manifest.mjs pubkey          -> base64 public key (65 bytes)

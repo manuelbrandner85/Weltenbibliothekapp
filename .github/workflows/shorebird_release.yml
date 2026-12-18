@@ -90,10 +90,13 @@ jobs:
 
       - name: 🔏 Update-Schluessel (oeffentlicher Teil) ableiten
         env:
-          MANIFEST_SECRET: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          # Own secret, used for nothing else. Not set: builds stay without
+          # signature check (the app then relies on the SHA-256 only).
+          MANIFEST_SECRET: ${{ secrets.UPDATE_SIGNING_KEY }}
         run: |
           set -euo pipefail
-          PUB=$(node .github/scripts/update_manifest.mjs pubkey)
+          PUB=""
+          if [ -n "${MANIFEST_SECRET:-}" ]; then PUB=$(node .github/scripts/update_manifest.mjs pubkey); fi
           echo "UPDATE_PUBKEY=$PUB" >> "$GITHUB_ENV"
           echo "Oeffentlicher Update-Schluessel: $PUB"
 

@@ -264,10 +264,13 @@ jobs:
 
       - name: 🔏 Update-Schluessel (oeffentlicher Teil) ableiten
         env:
-          MANIFEST_SECRET: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          # Own secret, used for nothing else. Not set: builds stay without
+          # signature check (the app then relies on the SHA-256 only).
+          MANIFEST_SECRET: ${{ secrets.UPDATE_SIGNING_KEY }}
         run: |
           set -euo pipefail
-          PUB=$(node .github/scripts/update_manifest.mjs pubkey)
+          PUB=""
+          if [ -n "${MANIFEST_SECRET:-}" ]; then PUB=$(node .github/scripts/update_manifest.mjs pubkey); fi
           echo "UPDATE_PUBKEY=$PUB" >> "$GITHUB_ENV"
           echo "Oeffentlicher Update-Schluessel: $PUB"
 
@@ -435,6 +438,7 @@ jobs:
         # Erstellt die Zeile automatisch falls sie fehlt (frische DB / erster Release).
         env:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
           VERSION: ${{ steps.version.outputs.version }}
           MIN_VERSION: ${{ needs.check.outputs.prev_version }}
           CHANGELOG: ${{ needs.check.outputs.changelog }}
@@ -468,7 +472,10 @@ jobs:
             --arg sha "$APK_SHA256" --argjson size "$APK_SIZE" --arg url "$APK_URL" \
             --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             '{package:"com.myapp.mobile", version:$v, versionCode:$code, sha256:$sha, size:$size, url:$url, releasedAt:$at}')
-          SIGNATURE=$(MANIFEST_SECRET="$SUPABASE_SERVICE_ROLE_KEY" node .github/scripts/update_manifest.mjs sign "$MANIFEST")
+          SIGNATURE=""
+          if [ -n "${UPDATE_SIGNING_KEY:-}" ]; then
+            SIGNATURE=$(MANIFEST_SECRET="$UPDATE_SIGNING_KEY" node .github/scripts/update_manifest.mjs sign "$MANIFEST")
+          fi
 
           BODY=$(jq -n \
             --arg lv "$VERSION" \
