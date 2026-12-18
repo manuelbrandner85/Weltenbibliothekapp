@@ -16,6 +16,15 @@ on:
       - 'android/**'
       - '.github/workflows/verify_branch.yml'
   workflow_dispatch:
+    inputs:
+      alle_screens:
+        description: 'Grossen Rundgang durch alle Screens machen'
+        type: boolean
+        default: true
+  # Nightly: the full tour of all screens runs once a night on main
+  # instead of on every push.
+  schedule:
+    - cron: '30 2 * * *'
 
 permissions:
   contents: read
@@ -170,21 +179,45 @@ jobs:
 
   # Bilder der App zum Anschauen vor dem Live-Gang. Gleiche Trennung wie oben:
   # Projektcode nur mit Leserechten, der Schreib-Job legt nur PNGs ab.
+  # Pictures only when something visible changed (screens, widgets, theme,
+  # assets) or on the nightly / manual run. Logic-only changes skip them.
   shots:
-    if: startsWith(github.ref, 'refs/heads/claude/')
+    if: startsWith(github.ref, 'refs/heads/claude/') || github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 50
+    outputs:
+      ran: ${{ steps.v.outputs.run }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+          fetch-depth: 0
+      - name: Aussehen geaendert?
+        id: v
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" != "push" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git fetch -q origin main
+          if git diff --quiet origin/main...HEAD -- lib/screens lib/widgets lib/theme \
+              lib/features lib/animations lib/painters lib/main.dart assets test_shots \
+              pubspec.yaml .github/workflows/verify_branch.yml; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Nur Logik geaendert, keine Bilder noetig"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.v.outputs.run == 'true'
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: '3.44.4'
           channel: 'stable'
           cache: true
-      - run: flutter pub get
-      - shell: bash
+      - if: steps.v.outputs.run == 'true'
+        run: flutter pub get
+      - if: steps.v.outputs.run == 'true'
+        shell: bash
         run: |
           flutter test test_shots > shots.txt 2>&1 && rc=0 || rc=$?
           echo $rc > shots_rc.txt
@@ -193,31 +226,37 @@ jobs:
             grep -A 14 'EXCEPTION CAUGHT' shots.txt | grep -vE '^\s*$' | head -n 60 | sed 's/^ */::error::/'
           fi
       - name: Uebersicht der Hauptseiten (nur zum Ansehen)
+        if: steps.v.outputs.run == 'true'
         shell: bash
         run: |
           timeout 600 flutter test test_shots/survey.dart > survey.txt 2>&1 || true
           grep -E 'Error:|rror •' survey.txt | head -n 8 | sed 's/^ */::warning::/' || true
           tail -n 60 survey.txt
       - name: Alle Screens mit Beispielprofil (nur zum Ansehen)
+        # Full tour: nightly or by hand only, it alone takes about 10 minutes.
+        if: >-
+          steps.v.outputs.run == 'true' && (github.event_name == 'schedule' ||
+          (github.event_name == 'workflow_dispatch' && inputs.alle_screens))
         shell: bash
         run: |
           timeout 1700 flutter test test_shots/survey_all.dart > all.txt 2>&1 || true
           grep -E 'Error:|rror •' all.txt | grep -v google_fonts | head -n 8 | sed 's/^ */::warning::/' || true
           tail -n 5 all.txt
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.v.outputs.run == 'true'
         with:
           name: shots
           path: build/shots/*
           retention-days: 1
       - name: Ergebnis der Werkstatt-Bilder
+        if: steps.v.outputs.run == 'true'
         shell: bash
         run: exit $(cat shots_rc.txt 2>/dev/null || echo 1)
 
   shots-commit:
     needs: shots
     # Pictures are committed even when a single picture test failed.
-    if: ${{ !cancelled() && startsWith(github.ref, 'refs/heads/claude/') }}
+    if: ${{ !cancelled() && needs.shots.outputs.ran == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
