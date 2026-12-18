@@ -17,6 +17,7 @@ import 'package:flutter/material.dart';
 
 import '../screens/release_update_screen.dart';
 import '../services/update_confirmation_service.dart';
+import '../services/update_report_service.dart';
 import '../services/update_service.dart';
 import 'patch_download_indicator.dart';
 import 'patch_ready_dialog.dart';
@@ -81,6 +82,8 @@ class _UpdateGateState extends State<UpdateGate> with WidgetsBindingObserver {
   }
 
   Future<void> _checkUpdateConfirmation() async {
+    // Confirms an APK update after the new version started (anonymous).
+    UpdateReportService.instance.confirmAfterStart();
     final result = await UpdateConfirmationService.instance.checkAndConfirm();
     if (!mounted || !result.wasUpdated) return;
     setState(() => _confirmationResult = result);

@@ -157,6 +157,17 @@ jobs:
             --arg notes "$NOTES_URL" \
             '{platform:"android", latest_version:$lv, min_version:$mv, apk_download_url:$url, changelog:$cl, release_notes_url:$notes}')
 
+          # Keep the existing minimum version (no forced update on every push);
+          # a forced update is set on purpose via .github/min_version.txt.
+          if [ -f .github/min_version.txt ]; then
+            MIN_VERSION=$(tr -d '[:space:]' < .github/min_version.txt)
+          else
+            CUR_MIN=$(curl -sS --max-time 15 "${SUPABASE_URL}/rest/v1/app_config?platform=eq.android&select=min_version" \
+              -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" \
+              -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" | jq -r '.[0].min_version // empty' || true)
+            if [ -n "$CUR_MIN" ]; then MIN_VERSION="$CUR_MIN"; fi
+          fi
+          BODY=$(echo "$BODY" | jq --arg mv "$MIN_VERSION" '.min_version=$mv')
           echo "→ UPSERT app_config: latest=$VERSION min=$MIN_VERSION"
           # ?on_conflict=platform: PostgREST-UPSERT auf UNIQUE-Spalte (nicht PK).
           # Ohne diesen Parameter gibt PostgREST 409 wenn die Zeile bereits existiert.

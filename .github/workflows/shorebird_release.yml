@@ -88,6 +88,15 @@ jobs:
           echo "APP_VERSION = $VERSION"
           echo "FULL = $FULL_VERSION"
 
+      - name: 🔏 Update-Schluessel (oeffentlicher Teil) ableiten
+        env:
+          MANIFEST_SECRET: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          PUB=$(node .github/scripts/update_manifest.mjs pubkey)
+          echo "UPDATE_PUBKEY=$PUB" >> "$GITHUB_ENV"
+          echo "Oeffentlicher Update-Schluessel: $PUB"
+
       - name: 🔑 Supabase-Credentials ableiten (nur aus GitHub Secrets)
         env:
           SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
@@ -176,6 +185,7 @@ jobs:
             "--dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY" \
             "--dart-define=CLOUDFLARE_WORKER_URL=https://weltenbibliothek-api.brandy13062.workers.dev" \
             "--dart-define=LIVEKIT_URL=${{ secrets.LIVEKIT_URL || 'wss://livekit-wb.srv1438024.hstgr.cloud' }}" \
+            "--dart-define=UPDATE_PUBKEY=$UPDATE_PUBKEY" \
             "--dart-define=ADMIN_AUTH_SECRET=${{ secrets.ADMIN_AUTH_SECRET }}"
 
           echo "✅ Release $FULL_VERSION publiziert"

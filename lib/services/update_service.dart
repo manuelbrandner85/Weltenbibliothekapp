@@ -12,12 +12,17 @@
 // fälschlich einen Force-Update-Screen zeigen.
 
 import 'dart:async';
+import 'dart:math';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shorebird_code_push/shorebird_code_push.dart'
     if (dart.library.html) '../stubs/shorebird_stub.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'update_manifest.dart';
+import 'update_report_service.dart';
 
 /// Ergebnis des Release-Update-Checks (Supabase app_config vs. APP_VERSION).
 class UpdateCheckResult {
@@ -174,23 +179,77 @@ class UpdateService {
           minV.isNotEmpty &&
           _compareSemver(currentAppVersion, minV) < 0;
 
+      // Signed manifest: in builds with a pinned key nothing is offered
+      // unless the signature and the content match.
+      var apkUrl = url;
+      var apkSha =
+          sha != null && RegExp(r'^[0-9a-f]{64}$').hasMatch(sha) ? sha : null;
+      var apkSize = size != null && size > 0 ? size : null;
+      DateTime? releasedAt;
+      if (UpdateManifest.enforced) {
+        final m = UpdateManifest.verify(
+          row['update_manifest'] as String?,
+          row['update_signature'] as String?,
+        );
+        if (m == null ||
+            m.package != UpdateManifest.expectedPackage ||
+            m.version != latest) {
+          // A missing manifest is normal for a moment while a release is
+          // published; only a present but wrong one is reported.
+          if (row['update_manifest'] != null) {
+            UpdateReportService.instance
+                .report(toVersion: latest, outcome: 'manifest_invalid');
+          }
+          return UpdateCheckResult.empty;
+        }
+        apkUrl = m.url;
+        apkSha = m.sha256;
+        apkSize = m.size;
+        releasedAt = m.releasedAt;
+      }
+
+      final allowed = UpdateRollout.allowed(
+        bucket: await _rolloutBucket(),
+        releasedAt: releasedAt,
+        now: DateTime.now().toUtc(),
+        maxPercent: (row['rollout_percent'] as num?)?.toInt() ?? 100,
+        paused: row['rollout_paused'] == true,
+        forced: forced,
+      );
+      if (!allowed) return UpdateCheckResult.empty;
+
       return UpdateCheckResult(
         releaseUpdateAvailable: true,
         isForced: forced,
         latestVersion: latest,
         currentVersion: currentAppVersion,
-        apkDownloadUrl: url,
+        apkDownloadUrl: apkUrl,
         changelog: changelog,
         releaseNotesUrl: notesUrl,
-        apkSha256:
-            sha != null && RegExp(r'^[0-9a-f]{64}$').hasMatch(sha) ? sha : null,
-        apkSize: size != null && size > 0 ? size : null,
+        apkSha256: apkSha,
+        apkSize: apkSize,
       );
     } catch (e) {
       if (kDebugMode) {
         debugPrint('⚠️  [UpdateService] Release-Check fehlgeschlagen: $e');
       }
       return UpdateCheckResult.empty;
+    }
+  }
+
+  /// Stable random number 0..99 of this device for the staged rollout.
+  /// Not linked to the user, stays on the device.
+  static Future<int> _rolloutBucket() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      var b = prefs.getInt('update_rollout_bucket');
+      if (b == null || b < 0 || b > 99) {
+        b = Random.secure().nextInt(100);
+        await prefs.setInt('update_rollout_bucket', b);
+      }
+      return b;
+    } catch (_) {
+      return 0;
     }
   }
 

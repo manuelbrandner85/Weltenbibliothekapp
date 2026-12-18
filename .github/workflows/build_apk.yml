@@ -262,6 +262,15 @@ jobs:
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "apk_name=weltenbibliothek-v${VERSION}-universal.apk" >> $GITHUB_OUTPUT
 
+      - name: 🔏 Update-Schluessel (oeffentlicher Teil) ableiten
+        env:
+          MANIFEST_SECRET: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          PUB=$(node .github/scripts/update_manifest.mjs pubkey)
+          echo "UPDATE_PUBKEY=$PUB" >> "$GITHUB_ENV"
+          echo "Oeffentlicher Update-Schluessel: $PUB"
+
       - name: 🔑 Supabase-Credentials ableiten (nur aus GitHub Secrets)
         env:
           SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
@@ -328,7 +337,8 @@ jobs:
             "--dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY" \
             "--dart-define=CLOUDFLARE_WORKER_URL=https://weltenbibliothek-api.brandy13062.workers.dev" \
             "--dart-define=LIVEKIT_URL=${{ secrets.LIVEKIT_URL || 'wss://livekit-wb.srv1438024.hstgr.cloud' }}" \
-            "--dart-define=ADMIN_AUTH_SECRET=${{ secrets.ADMIN_AUTH_SECRET }}"
+            "--dart-define=ADMIN_AUTH_SECRET=${{ secrets.ADMIN_AUTH_SECRET }}" \
+            "--dart-define=UPDATE_PUBKEY=$UPDATE_PUBKEY"
           SHOREBIRD_EXIT=$?
           echo "shorebird release exit: $SHOREBIRD_EXIT"
 
@@ -364,7 +374,8 @@ jobs:
               "--dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY" \
               "--dart-define=CLOUDFLARE_WORKER_URL=https://weltenbibliothek-api.brandy13062.workers.dev" \
               "--dart-define=LIVEKIT_URL=${{ secrets.LIVEKIT_URL || 'wss://livekit-wb.srv1438024.hstgr.cloud' }}" \
-              "--dart-define=ADMIN_AUTH_SECRET=${{ secrets.ADMIN_AUTH_SECRET }}"
+              "--dart-define=ADMIN_AUTH_SECRET=${{ secrets.ADMIN_AUTH_SECRET }}" \
+            "--dart-define=UPDATE_PUBKEY=$UPDATE_PUBKEY"
             echo "[OK] Fallback APK-Build abgeschlossen."
           else
             echo "[OK] APK von shorebird vorhanden: $APK"
@@ -451,6 +462,14 @@ jobs:
           fi
           NOTES_URL="https://github.com/manuelbrandner85/Weltenbibliothekapp/releases/tag/v${VERSION}"
 
+          # Signed manifest: the app only installs what this text describes.
+          BUILD_NUMBER=$(grep '^version:' pubspec.yaml | sed 's/.*+//')
+          MANIFEST=$(jq -cn --arg v "$VERSION" --argjson code "$BUILD_NUMBER" \
+            --arg sha "$APK_SHA256" --argjson size "$APK_SIZE" --arg url "$APK_URL" \
+            --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            '{package:"com.myapp.mobile", version:$v, versionCode:$code, sha256:$sha, size:$size, url:$url, releasedAt:$at}')
+          SIGNATURE=$(MANIFEST_SECRET="$SUPABASE_SERVICE_ROLE_KEY" node .github/scripts/update_manifest.mjs sign "$MANIFEST")
+
           BODY=$(jq -n \
             --arg lv "$VERSION" \
             --arg mv "$MIN_VERSION" \
@@ -459,7 +478,9 @@ jobs:
             --arg notes "$NOTES_URL" \
             --arg sha "$APK_SHA256" \
             --argjson size "$APK_SIZE" \
-            '{platform:"android", latest_version:$lv, min_version:$mv, apk_download_url:$url, changelog:$cl, release_notes_url:$notes, apk_sha256:$sha, apk_size:$size}')
+            --arg man "$MANIFEST" \
+            --arg sig "$SIGNATURE" \
+            '{platform:"android", latest_version:$lv, min_version:$mv, apk_download_url:$url, changelog:$cl, release_notes_url:$notes, apk_sha256:$sha, apk_size:$size, update_manifest:$man, update_signature:$sig, rollout_paused:false, rollout_paused_reason:null}')
 
           # Keep the existing minimum version: a normal release must not force
           # everybody on older versions to update. A forced update is only set

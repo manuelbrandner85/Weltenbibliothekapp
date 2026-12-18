@@ -26,7 +26,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:permission_handler/permission_handler.dart';
 
+import 'package:connectivity_plus/connectivity_plus.dart';
+
 import '../services/apk_download_service.dart';
+import '../services/update_report_service.dart';
 import '../services/update_service.dart';
 import '../utils/changelog_translator.dart';
 
@@ -79,7 +82,12 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
   int _installAttempts = 0;
   // Auto-Retry bei 404: Countdown-Sekunden bis zum nächsten Versuch.
   int? _retryCountdown;
+  int _retryTotal = 60;
   Timer? _retryTimer;
+  // Automatic retries after network errors (5 s, 15 s, 45 s).
+  int _autoRetries = 0;
+  StreamSubscription<List<ConnectivityResult>>? _netSub;
+  final _report = UpdateReportService.instance;
 
   @override
   void initState() {
@@ -89,18 +97,38 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
     if (url != null && url.isNotEmpty) {
       _apkSizeFuture = ApkDownloadService.instance.getApkFileSize(url);
     }
+    // An update that was interrupted (app closed, phone restarted) goes on
+    // by itself; the part file is reused.
+    final v = widget.info.latestVersion;
+    if (v != null) {
+      _report.shouldResume(v).then((resume) {
+        if (resume && mounted && _stage == _UpdateStage.idle) _startDownload();
+      });
+    }
+    // Network back after an error: try again at once.
+    _netSub = Connectivity().onConnectivityChanged.listen((r) {
+      final online = r.any((x) => x != ConnectivityResult.none);
+      if (online && mounted && _stage == _UpdateStage.error && _waitingForNet) {
+        _waitingForNet = false;
+        _startDownload();
+      }
+    });
   }
+
+  bool _waitingForNet = false;
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _retryTimer?.cancel();
+    _netSub?.cancel();
     super.dispose();
   }
 
-  void _startRetryCountdown() {
+  void _startRetryCountdown([int seconds = 60]) {
     _retryTimer?.cancel();
-    setState(() => _retryCountdown = 60);
+    _retryTotal = seconds;
+    setState(() => _retryCountdown = seconds);
     _retryTimer = Timer.periodic(const Duration(seconds: 1), (t) {
       if (!mounted) {
         t.cancel();
@@ -139,6 +167,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
       _errorMsg = null;
     });
 
+    await _report.save(UpdateState.downloading, version);
     try {
       final file = await ApkDownloadService.instance.downloadApk(
         url: url,
@@ -150,6 +179,8 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
           setState(() => _progress = p);
         },
       );
+      _autoRetries = 0;
+      await _report.save(UpdateState.readyToInstall, version);
       if (!mounted) return;
       setState(() {
         _stage = _UpdateStage.downloaded;
@@ -158,6 +189,21 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
       // Automatisch Installer öffnen
       await _installApk();
     } catch (e) {
+      final network = _isNetworkError(e);
+      if (e is ApkVerificationException) {
+        await _report.save(UpdateState.error, version);
+        _report.report(
+            toVersion: version, outcome: 'verify_failed', reason: e.message);
+      } else if (!(e is DioException && e.type == DioExceptionType.cancel)) {
+        // Part file stays; the next try continues it.
+        await _report.save(UpdateState.downloadPaused, version);
+        if (!network || _autoRetries >= 3) {
+          _report.report(
+              toVersion: version,
+              outcome: 'download_failed',
+              reason: _reasonOf(e));
+        }
+      }
       if (!mounted) return;
       final msg = _friendlyError(e);
       setState(() {
@@ -169,12 +215,63 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
           e.type == DioExceptionType.badResponse &&
           e.response?.statusCode == 404) {
         _startRetryCountdown();
+      } else if (network && _autoRetries < 3) {
+        // 5 s, 15 s, 45 s; when the network is gone we wait for it instead.
+        final online = await _online();
+        if (!mounted) return;
+        if (online) {
+          _startRetryCountdown(const [5, 15, 45][_autoRetries]);
+          _autoRetries++;
+        } else {
+          _waitingForNet = true;
+        }
       }
+    }
+  }
+
+  static bool _isNetworkError(Object e) {
+    if (e is DioException) {
+      return e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.receiveTimeout ||
+          e.type == DioExceptionType.sendTimeout ||
+          e.type == DioExceptionType.connectionError ||
+          (e.type == DioExceptionType.badResponse &&
+              (e.response?.statusCode ?? 0) >= 500);
+    }
+    return e is SocketException || e is HttpException;
+  }
+
+  static bool _noSpace(Object e) =>
+      e is FileSystemException && (e.osError?.errorCode == 28);
+
+  static String _reasonOf(Object e) {
+    if (_noSpace(e)) return 'no_space';
+    if (e is DioException) {
+      final s = e.response?.statusCode;
+      return s != null ? '${e.type.name} $s' : e.type.name;
+    }
+    return e.runtimeType.toString();
+  }
+
+  static Future<bool> _online() async {
+    try {
+      final r = await Connectivity().checkConnectivity();
+      return r.any((x) => x != ConnectivityResult.none);
+    } catch (_) {
+      return true;
     }
   }
 
   static String _friendlyError(Object e) {
     if (e is ApkVerificationException) return e.message;
+    if (_noSpace(e)) {
+      return 'Zu wenig freier Speicher für das Update.\n'
+          'Bitte etwas Platz schaffen und erneut versuchen.';
+    }
+    if (e is SocketException || e is HttpException) {
+      return 'Die Verbindung ist abgebrochen.\n'
+          'Der Download geht weiter, sobald das Netz wieder da ist.';
+    }
     if (e is DioException) {
       switch (e.type) {
         case DioExceptionType.connectionTimeout:
@@ -238,16 +335,25 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
   Future<void> _installApk() async {
     final file = _apkFile;
     if (file == null) return;
+    final version = widget.info.latestVersion ?? '';
     if (!await _installAllowed()) {
+      await _report.save(UpdateState.permissionRequired, version);
+      _report.report(toVersion: version, outcome: 'permission_missing');
       if (mounted) setState(() => _stage = _UpdateStage.permission);
       return;
     }
+    if (!mounted) return;
+    await _report.save(UpdateState.installing, version);
     if (!mounted) return;
     _installAttempts++;
     setState(() => _stage = _UpdateStage.installing);
     final ok = await ApkDownloadService.instance.installApk(file);
     if (!mounted) return;
     if (!ok) {
+      _report.report(
+          toVersion: version,
+          outcome: 'install_failed',
+          reason: 'attempt $_installAttempts');
       setState(() {
         _stage = _UpdateStage.error;
         if (_installAttempts >= 2) {
@@ -271,6 +377,8 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
 
   void _cancelDownload() {
     ApkDownloadService.instance.cancel();
+    // Cancelled on purpose: do not resume by itself next time.
+    _report.save(UpdateState.idle, widget.info.latestVersion ?? '');
     setState(() {
       _stage = _UpdateStage.idle;
       _progress = null;
@@ -716,7 +824,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
                     width: 20,
                     height: 20,
                     child: CircularProgressIndicator(
-                      value: _retryCountdown! / 60,
+                      value: _retryCountdown! / _retryTotal,
                       strokeWidth: 2.5,
                       color: _cyan,
                       backgroundColor: Colors.white.withValues(alpha: 0.1),
