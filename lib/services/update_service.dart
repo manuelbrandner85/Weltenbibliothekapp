@@ -29,6 +29,12 @@ class UpdateCheckResult {
   final String? changelog;
   final String? releaseNotesUrl;
 
+  /// SHA-256 of the APK (hex), set by the release workflow.
+  final String? apkSha256;
+
+  /// Exact size of the APK in bytes.
+  final int? apkSize;
+
   const UpdateCheckResult({
     this.releaseUpdateAvailable = false,
     this.isForced = false,
@@ -37,6 +43,8 @@ class UpdateCheckResult {
     this.apkDownloadUrl,
     this.changelog,
     this.releaseNotesUrl,
+    this.apkSha256,
+    this.apkSize,
   });
 
   static const empty = UpdateCheckResult();
@@ -152,6 +160,8 @@ class UpdateService {
       final url = (row['apk_download_url'] as String?)?.trim();
       final changelog = row['changelog'] as String?;
       final notesUrl = row['release_notes_url'] as String?;
+      final sha = (row['apk_sha256'] as String?)?.trim().toLowerCase();
+      final size = (row['apk_size'] as num?)?.toInt();
 
       if (latest == null || latest.isEmpty || url == null || url.isEmpty) {
         return UpdateCheckResult.empty;
@@ -172,6 +182,10 @@ class UpdateService {
         apkDownloadUrl: url,
         changelog: changelog,
         releaseNotesUrl: notesUrl,
+        apkSha256: sha != null && RegExp(r'^[0-9a-f]{64}$').hasMatch(sha)
+            ? sha
+            : null,
+        apkSize: size != null && size > 0 ? size : null,
       );
     } catch (e) {
       if (kDebugMode) {

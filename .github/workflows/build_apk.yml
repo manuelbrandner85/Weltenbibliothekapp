@@ -435,6 +435,20 @@ jobs:
           fi
 
           APK_URL="https://github.com/manuelbrandner85/Weltenbibliothekapp/releases/download/v${VERSION}/weltenbibliothek-v${VERSION}-universal.apk"
+          APK_FILE="build/app/outputs/flutter-apk/weltenbibliothek-v${VERSION}-universal.apk"
+          # The app checks size and SHA-256 before it installs anything.
+          APK_SHA256=$(sha256sum "$APK_FILE" | cut -d' ' -f1)
+          APK_SIZE=$(stat -c %s "$APK_FILE")
+          # Only announce the update when the published file is really there
+          # and is the same file.
+          for i in $(seq 1 20); do
+            DL_SHA=$(curl -sSfL "$APK_URL" | sha256sum | cut -d' ' -f1) && [ "$DL_SHA" = "$APK_SHA256" ] && break
+            echo "APK noch nicht abrufbar ($i) ..."; sleep 15
+          done
+          if [ "${DL_SHA:-}" != "$APK_SHA256" ]; then
+            echo "Veroeffentlichte APK stimmt nicht mit dem Build ueberein -- app_config bleibt unveraendert"
+            exit 1
+          fi
           NOTES_URL="https://github.com/manuelbrandner85/Weltenbibliothekapp/releases/tag/v${VERSION}"
 
           BODY=$(jq -n \
@@ -443,8 +457,22 @@ jobs:
             --arg url "$APK_URL" \
             --arg cl "$CHANGELOG" \
             --arg notes "$NOTES_URL" \
-            '{platform:"android", latest_version:$lv, min_version:$mv, apk_download_url:$url, changelog:$cl, release_notes_url:$notes}')
+            --arg sha "$APK_SHA256" \
+            --argjson size "$APK_SIZE" \
+            '{platform:"android", latest_version:$lv, min_version:$mv, apk_download_url:$url, changelog:$cl, release_notes_url:$notes, apk_sha256:$sha, apk_size:$size}')
 
+          # Keep the existing minimum version: a normal release must not force
+          # everybody on older versions to update. A forced update is only set
+          # on purpose via .github/min_version.txt.
+          if [ -f .github/min_version.txt ]; then
+            MIN_VERSION=$(tr -d '[:space:]' < .github/min_version.txt)
+          else
+            CUR_MIN=$(curl -sS "${SUPABASE_URL}/rest/v1/app_config?platform=eq.android&select=min_version" \
+              -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" \
+              -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" | jq -r '.[0].min_version // empty')
+            if [ -n "$CUR_MIN" ]; then MIN_VERSION="$CUR_MIN"; fi
+          fi
+          BODY=$(echo "$BODY" | jq --arg mv "$MIN_VERSION" '.min_version=$mv')
           echo "→ UPSERT app_config: latest=$VERSION min=$MIN_VERSION"
           # ?on_conflict=platform: PostgREST-UPSERT auf UNIQUE-Spalte (nicht PK).
           HTTP_CODE=$(curl -sS -o /tmp/resp.json -w "%{http_code}" \

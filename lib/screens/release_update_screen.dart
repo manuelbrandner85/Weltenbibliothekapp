@@ -130,6 +130,8 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
       final file = await ApkDownloadService.instance.downloadApk(
         url: url,
         version: version,
+        sha256: widget.info.apkSha256,
+        expectedSize: widget.info.apkSize,
         onProgress: (p) {
           if (!mounted) return;
           setState(() => _progress = p);
@@ -159,6 +161,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
   }
 
   static String _friendlyError(Object e) {
+    if (e is ApkVerificationException) return e.message;
     if (e is DioException) {
       switch (e.type) {
         case DioExceptionType.connectionTimeout:
