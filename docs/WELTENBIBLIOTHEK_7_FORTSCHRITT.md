@@ -1,6 +1,6 @@
 # Weltenbibliothek 7.0 - Fortschritt
 
-Stand: 18.12.2026 (2. Etappe). Alle Punkte freigegeben ausser Nr. 31.
+Stand: 18.12.2026 (3. Etappe). Alle Punkte freigegeben ausser Nr. 31.
 Statuswerte: Nicht begonnen, Analysiert, In Entwicklung, Implementiert,
 Getestet, Freigabebereit, Blockiert, Ausgeschlossen.
 Ein Punkt ist erst fertig, wenn seine Tests gruen sind.
@@ -45,11 +45,11 @@ Reihenfolge: Phase 1 Analyse - 2 Update-Engine - 3 LiveKit - 4 Live 3.0 -
 | 18 | Shots.So | Nicht begonnen |  |
 | 19 | Smartmockups-Alternative | Nicht begonnen |  |
 | 20 | Have I Been Pwned | Nicht begonnen | E-Mail-Prüfung braucht bezahlten Schlüssel: nur freie Passwort-Bereichsprüfung, Passwort verlässt das Gerät nie |
-| 21 | Automatische Kleinere Updates | Analysiert | Shorebird-Patches laufen bereits im Hintergrund mit Neustart-Hinweis. Offen: Rücksicht auf laufende Livestreams/Anrufe beim Neustart-Hinweis |
+| 21 | Automatische Kleinere Updates | In Entwicklung | Shorebird-Patches laden im Hintergrund; Update-Bildschirm und Neustart-Hinweis warten, solange ein Live-Raum oder Anruf läuft, und erscheinen danach von selbst. Offen: Neustart-Zeitpunkt wählbar ("später") |
 | 22 | Intelligente Apk-Installation | In Entwicklung | Geprüfte APK geht an den Android-Installer, Fortsetzen nach Rückkehr. Offen: nativer PackageInstaller-Session-Dienst (braucht neues Release) |
 | 23 | Intelligenter Berechtigungsassistent | Getestet | Prüft canRequestPackageInstalls (permission_handler), öffnet die passende Einstellung, macht nach Rückkehr ohne neuen Download weiter. Offen: Gerätedaten (Hersteller, Speicher) für Hinweise |
 | 24 | Self-Healing Update Engine | Getestet | Teildatei + nur geprüfte 206, If-Range/ETag, HTTPS + feste Adressen, Größe, ZIP-Kopf, SHA-256, atomar, Aufräumen; gespeicherter Zustand, Fortsetzen nach Abbruch, Neuversuche 5/15/45 s, Warten aufs Netz, Speicher-voll-Meldung; signiertes Manifest (ECDSA P-256, Paketname, Version). Blockiert: Signatur aktiv erst, wenn das Geheimnis UPDATE_SIGNING_KEY gesetzt ist; Signatur-/VersionCode-Prüfung der APK selbst braucht neues Release |
-| 25 | Live Update Control Center | Analysiert | Anonyme Rückmeldungen (update_reports, v179) als Datengrundlage. Offen: Anzeige in der Administration |
+| 25 | Live Update Control Center | In Entwicklung | Update-Zentrale in der Verwaltung (System, nur Root-Admin): Release, Mindestversion, Größe, Prüfsumme, Unterschrift, aktuelle Rollout-Stufe, Anhalten/Fortsetzen, Höchstanteil, Rückmeldungen je Version mit Fehlerquote und Gründen, letzte Releases/Patches; Änderungen im Admin-Protokoll. Offen: Live-Ansicht laufender Downloads |
 | 26 | Intelligenter Release-Manager | In Entwicklung | SHA-256, Größe, signiertes Manifest beim Release; Bekanntgabe erst nach Prüfung der veröffentlichten APK; Mindestversion bleibt (auch im Sync); Stufen-Rollout 5/25/50/100 % + Pause/Deckel in app_config. Kein automatischer Stopp aus anonymen Meldungen (fälschbar), Stopp setzt der Admin. Offen: automatischer Stopp nach Anmelde-Umbau |
 | 27 | App-Grössenoptimierung | Nicht begonnen |  |
 | 28 | Vier-Welten-Intelligenz | Nicht begonnen |  |

@@ -38,6 +38,7 @@ import '../../services/godmode_service.dart';
 import '../../widgets/werkstatt/werkstatt_auftrag_ansicht.dart';
 import '../../services/supabase_service.dart';
 import '../../services/world_admin_service.dart';
+import '../../services/update_manifest.dart' show UpdateRollout;
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/responsive_web_container.dart';
 import '../wissen/wissen_luecken_section.dart';
@@ -68,6 +69,7 @@ part 'world_admin_dashboard/search_sheet.dart';
 part 'world_admin_dashboard/sensitive_sheets.dart';
 part 'world_admin_dashboard/module_workshop_tab.dart';
 part 'world_admin_dashboard/godmode_tab.dart';
+part 'world_admin_dashboard/update_center_section.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // WORLD ADMIN DASHBOARD – V2 PREMIUM

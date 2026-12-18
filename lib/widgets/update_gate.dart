@@ -16,6 +16,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../screens/release_update_screen.dart';
+import '../services/live_audio_state.dart';
 import '../services/update_confirmation_service.dart';
 import '../services/update_report_service.dart';
 import '../services/update_service.dart';
@@ -37,6 +38,24 @@ class _UpdateGateState extends State<UpdateGate> with WidgetsBindingObserver {
   Timer? _periodicTimer;
   StreamSubscription<PatchCheckResult>? _patchSub;
   UpdateConfirmationResult? _confirmationResult;
+  Timer? _callWait;
+
+  /// Runs [action] once no live room or call is active any more. Update
+  /// screens and the restart prompt never interrupt a running live session.
+  void _afterCall(VoidCallback action) {
+    _callWait?.cancel();
+    _callWait = Timer.periodic(const Duration(seconds: 15), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
+      if (!LiveAudioState.active) {
+        timer.cancel();
+        _callWait = null;
+        action();
+      }
+    });
+  }
 
   @override
   void initState() {
@@ -69,6 +88,7 @@ class _UpdateGateState extends State<UpdateGate> with WidgetsBindingObserver {
     if (!kIsWeb) {
       _periodicTimer?.cancel();
       _patchSub?.cancel();
+      _callWait?.cancel();
       WidgetsBinding.instance.removeObserver(this);
     }
     super.dispose();
@@ -98,12 +118,22 @@ class _UpdateGateState extends State<UpdateGate> with WidgetsBindingObserver {
   }
 
   void _showPatchDialog(PatchCheckResult result) {
+    if (LiveAudioState.active) {
+      _afterCall(() {
+        if (mounted && !_patchDialogShown) _showPatchDialog(result);
+      });
+      return;
+    }
     _patchDialogShown = true;
     PatchReadyDialog.show(context, result);
   }
 
   Future<void> _runChecks() async {
     if (!mounted) return;
+    if (LiveAudioState.active) {
+      _afterCall(_runChecks);
+      return;
+    }
 
     // 1) Release-Update? (Supabase app_config vs. APP_VERSION)
     //    Debug-Builds (APP_VERSION='0.0.0') werden im Service abgefangen.

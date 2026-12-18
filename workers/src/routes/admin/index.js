@@ -10,6 +10,7 @@ import { handleAdminTools } from './tools.js';
 import { handleAdminUserActions } from './user-actions.js';
 import { handleAdminUserRestrictions } from './user-restrictions.js';
 import { handleAdminUsers } from './users.js';
+import { handleAdminUpdates } from './updates.js';
 import { handleAdminVideos } from './videos.js';
 
 // Body of the `if (path.startsWith('/api/admin/'))` block from api-worker.js.
@@ -36,6 +37,11 @@ export async function handleAdminRoutes(request, env, ctx, url, path, method) {
         'apikey': svcKey,
         'Authorization': `Bearer ${svcKey}`,
       };
+
+      {
+        const _r = await handleAdminUpdates(request, env, ctx, url, path, method, caller, svcKey, svcHeaders);
+        if (_r !== NO_MATCH) return _r;
+      }
 
       {
         const _r = await handleAdminGodmode(request, env, ctx, url, path, method, caller, svcKey, svcHeaders);
