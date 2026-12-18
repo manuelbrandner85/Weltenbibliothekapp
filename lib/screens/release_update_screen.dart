@@ -23,6 +23,9 @@ import 'package:dio/dio.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:permission_handler/permission_handler.dart';
+
 import '../services/apk_download_service.dart';
 import '../services/update_service.dart';
 import '../utils/changelog_translator.dart';
@@ -30,7 +33,7 @@ import '../utils/changelog_translator.dart';
 import '../theme/wb_cinematic_tokens.dart';
 import '../widgets/wb/wb_emoji_icon.dart';
 
-enum _UpdateStage { idle, downloading, downloaded, installing, error }
+enum _UpdateStage { idle, downloading, downloaded, permission, installing, error }
 
 class ReleaseUpdateScreen extends StatefulWidget {
   final UpdateCheckResult info;
@@ -40,7 +43,8 @@ class ReleaseUpdateScreen extends StatefulWidget {
   State<ReleaseUpdateScreen> createState() => _ReleaseUpdateScreenState();
 }
 
-class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
+class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
+    with WidgetsBindingObserver {
   // Home-Dashboard-Farben
   static const Color _bgDark = Color(0xFF090706);
 
@@ -73,6 +77,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     final url = widget.info.apkDownloadUrl;
     if (url != null && url.isNotEmpty) {
       _apkSizeFuture = ApkDownloadService.instance.getApkFileSize(url);
@@ -81,6 +86,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _retryTimer?.cancel();
     super.dispose();
   }
@@ -188,9 +194,48 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
     return 'Download fehlgeschlagen.\nBitte Verbindung prüfen und erneut versuchen.';
   }
 
+  /// Back from the Android settings: if the permission is now there,
+  /// continue with the file we already have (no new download).
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed &&
+        _stage == _UpdateStage.permission) {
+      _continueIfAllowed();
+    }
+  }
+
+  Future<bool> _installAllowed() async {
+    if (kIsWeb || !Platform.isAndroid) return true;
+    try {
+      return await Permission.requestInstallPackages.isGranted;
+    } catch (_) {
+      // Unknown on this device: let the system installer decide.
+      return true;
+    }
+  }
+
+  Future<void> _continueIfAllowed() async {
+    if (await _installAllowed() && mounted) await _installApk();
+  }
+
+  /// Opens the exact Android page for this app ("Install unknown apps").
+  Future<void> _askPermission() async {
+    try {
+      await Permission.requestInstallPackages.request();
+    } catch (_) {
+      await openAppSettings();
+    }
+    if (mounted) await _continueIfAllowed();
+  }
+
   Future<void> _installApk() async {
     final file = _apkFile;
     if (file == null) return;
+    if (!await _installAllowed()) {
+      if (mounted) setState(() => _stage = _UpdateStage.permission);
+      return;
+    }
+    if (!mounted) return;
     _installAttempts++;
     setState(() => _stage = _UpdateStage.installing);
     final ok = await ApkDownloadService.instance.installApk(file);
@@ -413,6 +458,8 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
       case _UpdateStage.downloaded:
       case _UpdateStage.installing:
         return _buildInstallingInfo();
+      case _UpdateStage.permission:
+        return _buildPermissionInfo();
       case _UpdateStage.error:
         return _buildErrorState();
     }
@@ -554,6 +601,56 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
             icon: const Icon(Icons.refresh, size: 18),
             label: const Text('Installer erneut öffnen'),
             style: TextButton.styleFrom(foregroundColor: _green),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPermissionInfo() {
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: WBBoxDecoration(
+        color: _cyan.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _cyan.withValues(alpha: 0.35)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Row(
+            children: [
+              Icon(Icons.verified_user_outlined, color: _cyan, size: 22),
+              SizedBox(width: 10),
+              Expanded(
+                child: Text('Eine Freigabe fehlt noch',
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700)),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'Das Update ist geladen und geprüft. Android fragt einmalig, '
+            'ob die Weltenbibliothek Updates installieren darf.\n\n'
+            'Tippe unten, schalte „Dieser Quelle vertrauen“ bzw. '
+            '„Aus dieser Quelle zulassen“ ein und komm zurück. '
+            'Die Installation geht dann von selbst weiter, '
+            'ohne neuen Download.',
+            style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.85),
+                fontSize: 14,
+                height: 1.45),
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: _askPermission,
+            icon: const Icon(Icons.settings_outlined, size: 18),
+            label: const Text('Freigabe öffnen'),
+            style: FilledButton.styleFrom(
+                backgroundColor: _cyan, foregroundColor: Colors.black),
           ),
         ],
       ),
