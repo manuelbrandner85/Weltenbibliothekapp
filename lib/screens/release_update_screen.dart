@@ -620,7 +620,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
         children: [
           const Row(
             children: [
-              Icon(Icons.verified_user_outlined, color: _cyan, size: 22),
+              Icon(Icons.verified_user, color: _cyan, size: 22),
               SizedBox(width: 10),
               Expanded(
                 child: Text('Eine Freigabe fehlt noch',

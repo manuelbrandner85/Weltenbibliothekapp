@@ -48,9 +48,12 @@ class ApkVerificationException implements Exception {
 class ApkDownloadService {
   ApkDownloadService._({Dio? dio, Future<Directory> Function()? cacheDir})
       : _dioOverride = dio,
-        _cacheDir = cacheDir ?? getApplicationCacheDirectory;
+        _cacheDir = cacheDir ?? _appCacheDir;
 
   static final instance = ApkDownloadService._();
+
+  static Future<Directory> _appCacheDir() async =>
+      Directory((await getApplicationCacheDirectory()).path);
 
   /// For tests: fake network and folder.
   @visibleForTesting
@@ -292,7 +295,7 @@ class ApkDownloadService {
         final name = e.path.split(RegExp(r'[\\/]')).last;
         if (!name.startsWith('weltenbibliothek-v')) continue;
         if (e.path == keep || e.path.startsWith('$keep.')) continue;
-        if (e is File) await e.delete();
+        if (e is File) await File(e.path).delete();
       }
     } catch (_) {
       // Cleanup is best effort; the download itself does not depend on it.
