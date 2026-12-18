@@ -201,8 +201,7 @@ const symboleHand = <Symbolzeichen>[
     heute: 'Bei Begrüßung und Geschäft.',
     wo: 'Auf Grabsteinen, Verträgen und im Zeichen der SED',
     erzaehlt: 'Freimaurer sollen sich am Händedruck erkennen.',
-    bekannt:
-        'Es gibt tatsächlich Griffe der drei Grade. Sie dienen als '
+    bekannt: 'Es gibt tatsächlich Griffe der drei Grade. Sie dienen als '
         'Erkennungszeichen in der Loge, ähnlich wie Gesten in anderen '
         'Vereinen, und stehen seit dem 18. Jahrhundert in gedruckten '
         'Enthüllungsschriften. Ein Händedruck in der Öffentlichkeit sagt '
