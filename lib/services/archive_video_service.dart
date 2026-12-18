@@ -100,6 +100,26 @@ class ArchiveVideoService {
     }
   }
 
+  /// Videos linked to one page of the app ("Videos dazu"), by exact code.
+  Future<List<ArchiveVideo>> fetchForPage(String code) async {
+    try {
+      final res = await _db
+          .from('archive_videos')
+          .select()
+          .eq('status', 'confirmed')
+          .eq('module_code', code)
+          .order('created_at', ascending: true)
+          .limit(6);
+      return (res as List)
+          .map(
+              (e) => ArchiveVideo.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList();
+    } catch (e) {
+      if (kDebugMode) debugPrint('ArchiveVideoService.fetchForPage: $e');
+      return [];
+    }
+  }
+
   Future<List<ArchiveVideo>> fetchByCategory({
     required String world,
     required String category,

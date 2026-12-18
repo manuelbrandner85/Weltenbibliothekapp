@@ -18,6 +18,7 @@ import '../../../widgets/wb/wb_wiki_picture.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/ki_bild.dart';
 import '../../../widgets/welten/pages_bild.dart';
+import '../../../widgets/welten/themen_videos.dart';
 import '../../../widgets/welten/wissen_bausteine.dart' show QuelleLink;
 import '../../materie/ufo_sightings_screen.dart';
 import '../../shared/akten/akten_screen.dart';
@@ -529,6 +530,7 @@ class UnseenEntryScreen extends StatelessWidget {
           const SizedBox(height: 12),
           for (final q in e.quellen) QuelleLink(q.name, q.url),
         ],
+        ThemenVideos(code: 'unseen:${e.title}'),
         if (akte != null) ...[
           const SizedBox(height: 12),
           ListTile(

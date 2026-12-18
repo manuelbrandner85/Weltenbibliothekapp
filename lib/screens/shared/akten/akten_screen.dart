@@ -11,6 +11,7 @@ import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/wb/wb_photo_tile.dart';
 import '../../../widgets/wb/wb_world_home.dart';
+import '../../../widgets/welten/themen_videos.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 
 const _gold = Color(0xFFEBBE3A);
@@ -142,6 +143,7 @@ class AktenThemaScreen extends StatelessWidget {
           _Seite(world, thema.erzaehltTitel, thema.erzaehlt),
           const SizedBox(height: 12),
           _Seite(world, thema.unterlagenTitel, thema.unterlagen),
+          ThemenVideos(code: 'akte:${thema.id}'),
           if (thema.stationen.isNotEmpty) ...[
             const WissenTitel('Der Reihe nach'),
             for (var i = 0; i < thema.stationen.length; i++)
