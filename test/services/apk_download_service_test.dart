@@ -161,6 +161,22 @@ void main() {
     expect(await part().length(), 1500);
   });
 
+  test('cancel stops the download and keeps the part file', () async {
+    final data = apk(4000);
+    final ctrl = StreamController<Uint8List>();
+    final s = svc(FakeAdapter((_) => ResponseBody(ctrl.stream, 200, headers: {
+          'content-length': ['4000'],
+        })));
+    final f = s.downloadApk(url: url, version: '9.9.9', onProgress: (_) {});
+    ctrl.add(Uint8List.fromList(data.sublist(0, 1000)));
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    s.cancel();
+    ctrl.add(Uint8List.fromList(data.sublist(1000, 2000)));
+    await ctrl.close();
+    await expectLater(f, throwsA(isA<DioException>()));
+    expect(await part().exists(), isTrue);
+  });
+
   test('old files of other versions are cleaned up', () async {
     final alt = File('${dir.path}/weltenbibliothek-v1.0.0.apk');
     await alt.writeAsBytes([1, 2, 3]);

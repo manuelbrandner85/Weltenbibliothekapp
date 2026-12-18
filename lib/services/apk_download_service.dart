@@ -146,7 +146,8 @@ class ApkDownloadService {
       }
     }
 
-    _cancelToken = CancelToken();
+    final token = CancelToken();
+    _cancelToken = token;
     final dio = _dio();
     var start = await part.exists() ? await part.length() : 0;
     final etag = start > 0 && await etagFile.exists()
@@ -168,7 +169,7 @@ class ApkDownloadService {
           },
           validateStatus: (s) => s != null && (s == 200 || s == 206 || s == 416),
         ),
-        cancelToken: _cancelToken,
+        cancelToken: token,
     );
 
     final status = resp.statusCode ?? 0;
@@ -230,7 +231,7 @@ class ApkDownloadService {
     var speed = 0.0;
     try {
       await for (final chunk in resp.data!.stream) {
-        if (_cancelToken?.isCancelled ?? false) break;
+        if (token.isCancelled) break;
         sink.add(chunk);
         received += chunk.length;
         if (total > 0 && received > total) {
@@ -257,7 +258,7 @@ class ApkDownloadService {
     } finally {
       await sink.close().catchError((_) {});
     }
-    if (_cancelToken?.isCancelled ?? false) {
+    if (token.isCancelled) {
       throw DioException(
           requestOptions: resp.requestOptions, type: DioExceptionType.cancel);
     }
