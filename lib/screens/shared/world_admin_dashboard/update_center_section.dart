@@ -67,11 +67,11 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
   Future<void> _setRollout({bool? paused, int? percent}) async {
     setState(() => _saving = true);
     try {
-      await AdminApiClient.instance.postJson('/api/admin/updates/rollout',
-          body: {
-            if (paused != null) 'paused': paused,
-            if (percent != null) 'percent': percent,
-          });
+      await AdminApiClient.instance
+          .postJson('/api/admin/updates/rollout', body: {
+        if (paused != null) 'paused': paused,
+        if (percent != null) 'percent': percent,
+      });
       await _load();
       _snack(paused == null
           ? 'Höchstanteil auf $percent % gesetzt.'
@@ -89,8 +89,7 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
 
   void _snack(String text) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(text)));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
   }
 
   Future<void> _pickPercent(int current) async {
@@ -288,9 +287,8 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
         ),
       ),
       if (history.isNotEmpty) ...[
-        _SectionLabel(
-            'Letzte Releases und Patches', Icons.rocket_launch_rounded,
-            widget.accent),
+        _SectionLabel('Letzte Releases und Patches',
+            Icons.rocket_launch_rounded, widget.accent),
         const SizedBox(height: 8),
         _card([
           for (final h in history.take(8))
