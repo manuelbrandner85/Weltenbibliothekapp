@@ -436,7 +436,5 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
 /// Escapes `\`, `%` and `_` so a value can be used as a literal (still
 /// case-insensitive) ILIKE pattern; otherwise `_` and `%` in usernames act
 /// as wildcards and can match a different profile.
-String escapeLikePattern(String value) => value
-    .replaceAll(r'\', r'\\')
-    .replaceAll('%', r'\%')
-    .replaceAll('_', r'\_');
+String escapeLikePattern(String value) =>
+    value.replaceAll(r'\', r'\\').replaceAll('%', r'\%').replaceAll('_', r'\_');
