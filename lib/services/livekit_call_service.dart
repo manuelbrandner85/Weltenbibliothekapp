@@ -40,6 +40,7 @@ import 'voice_session_service.dart';
 import 'live_audio_state.dart';
 import 'live_foreground.dart';
 import 'live_tools.dart';
+import 'live_community_service.dart';
 import 'live_show_service.dart';
 import 'live_tools_service.dart';
 
@@ -249,6 +250,7 @@ class LiveKitCallService extends ChangeNotifier {
       if (kDebugMode) debugPrint('⚠️ sendReaction failed: $e');
     }
     // Selbst-Echo damit der Sender die eigene Reaction sieht
+    LiveCommunityService.instance.noteReaction(lp.identity);
     _reactionsCtrl.add(ReactionEvent(
       emoji: emoji,
       fromIdentity: lp.identity,
@@ -770,6 +772,13 @@ class LiveKitCallService extends ChangeNotifier {
         );
         // Questions, question of the show, pin, quiz and welcome.
         LiveShowService.instance.attachRoom(room, lp2.identity, world);
+        // Shared goal, loyalty levels and the leaderboard.
+        final community = LiveCommunityService.instance;
+        unawaited(community.attachRoom(room, lp2.identity, world));
+        LiveShowService.instance
+          ..onQuestion = community.noteQuestion
+          ..onQuizResult =
+              (who, right) => community.noteQuizAnswer(who, right: right);
       }
 
       // 🔁 Bundle 3.1: Token-Refresh-Loop starten — verhindert Auth-Verlust
@@ -865,6 +874,8 @@ class LiveKitCallService extends ChangeNotifier {
       LiveToolsService.instance.onParticipantJoined(event.participant.identity);
       LiveShowService.instance.onParticipantJoined(
           event.participant.identity, event.participant.name);
+      LiveCommunityService.instance
+          .onParticipantJoined(event.participant.identity);
       notifyListeners();
     });
     listener.on<ParticipantDisconnectedEvent>((event) {
@@ -874,6 +885,8 @@ class LiveKitCallService extends ChangeNotifier {
       }
       LiveToolsService.instance.onParticipantLeft(event.participant.identity);
       LiveShowService.instance.onParticipantLeft(event.participant.identity);
+      LiveCommunityService.instance
+          .onParticipantLeft(event.participant.identity);
       notifyListeners();
     });
     // Track-Events damit UI auf Cam-On/Off + Audio reagiert
@@ -997,6 +1010,11 @@ class LiveKitCallService extends ChangeNotifier {
           LiveShowService.instance.handleIncomingData(data, event.participant);
           return;
         }
+        if (type == liveCommunityType) {
+          LiveCommunityService.instance
+              .handleIncomingData(data, event.participant);
+          return;
+        }
         // 💬 In-Call-Chat-Event
         if (type == 'incall_chat') {
           InCallChatService.instance
@@ -1008,6 +1026,9 @@ class LiveKitCallService extends ChangeNotifier {
         final emoji = data['emoji'];
         if (emoji is! String || emoji.isEmpty) return;
         final from = event.participant;
+        if (from != null) {
+          LiveCommunityService.instance.noteReaction(from.identity);
+        }
         _reactionsCtrl.add(ReactionEvent(
           emoji: emoji,
           fromIdentity: from?.identity ?? '?',
@@ -1134,6 +1155,7 @@ class LiveKitCallService extends ChangeNotifier {
     InCallChatService.instance.detachRoom();
     LiveToolsService.instance.detachRoom();
     LiveShowService.instance.detachRoom();
+    unawaited(LiveCommunityService.instance.detachRoom());
     // 🔊 B10.8: AudioFeedback-Service trennen
     AudioFeedbackService.instance.detachRoom();
     // 🎤 Voice-Session beenden (Live-Banner + Push)

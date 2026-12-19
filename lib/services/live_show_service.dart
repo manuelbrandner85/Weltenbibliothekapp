@@ -135,6 +135,10 @@ class LiveShowService extends ChangeNotifier {
   /// Leader of the room as the shared tools see it (overridable in tests).
   String? Function() leaderOf = () => LiveToolsService.instance.leader;
 
+  /// Taking part, for the leaderboard (set by the call service).
+  void Function(String identity)? onQuestion;
+  void Function(String identity, bool right)? onQuizResult;
+
   final Map<String, LiveQuestion> _questions = {};
   String? _shownKey; // question of the show: owner|id
   String? _shownText;
@@ -232,6 +236,7 @@ class LiveShowService extends ChangeNotifier {
             byIdentity: by,
             byName: byName,
             atMs: nowMs ?? DateTime.now().millisecondsSinceEpoch);
+        onQuestion?.call(by);
         return true;
       case 'q_del':
         final id = cleanId(data['id']);
@@ -292,6 +297,7 @@ class LiveShowService extends ChangeNotifier {
         q.correct = c;
         q.answers.forEach((who, a) {
           if (a == c) _scores[who] = (_scores[who] ?? 0) + 1;
+          onQuizResult?.call(who, a == c);
         });
         _quizTick?.cancel();
         return true;

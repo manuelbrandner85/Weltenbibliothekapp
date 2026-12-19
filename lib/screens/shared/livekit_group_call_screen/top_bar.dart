@@ -485,6 +485,12 @@ class _TopBar extends StatelessWidget {
       'Live-Quiz',
       'Quizfrage mit Zeitlimit und Punkten',
     ),
+    (
+      'mitmachen',
+      Icons.leaderboard_rounded,
+      'Mitmachen',
+      'Gemeinsames Ziel, Treuestufe und Rangliste',
+    ),
   ];
 
   /// (tool, icon, title, subtitle) of the shared tools of this world.
