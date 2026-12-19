@@ -26,7 +26,10 @@ void main() {
       final until = DateTime.utc(2026, 12, 19, 21);
       final end = DateTime.utc(2026, 12, 19, 22, 30);
       final raw = NoticeValue(
-              text: 'Server-Umzug', kind: NoticeKind.warn, until: until, end: end)
+              text: 'Server-Umzug',
+              kind: NoticeKind.warn,
+              until: until,
+              end: end)
           .encode();
       expect(raw.startsWith('Server-Umzug'), isTrue);
       expect(raw.contains(NoticeValue.metaMark), isTrue);
@@ -121,8 +124,7 @@ void main() {
         },
       ]);
       expect(rs.noticeFor('ursprung', now: now)?.text, 'Bald vorbei');
-      expect(
-          rs.noticeFor('ursprung', now: now.add(const Duration(hours: 1))),
+      expect(rs.noticeFor('ursprung', now: now.add(const Duration(hours: 1))),
           isNull);
     });
 
@@ -151,7 +153,8 @@ void main() {
           'key': 'maintenance',
           'enabled': true,
           'value': NoticeValue(
-                  text: 'Wartung', until: now.subtract(const Duration(minutes: 1)))
+                  text: 'Wartung',
+                  until: now.subtract(const Duration(minutes: 1)))
               .encode(),
         },
         {'key': 'banner_materie', 'enabled': true, 'value': 'Welt'},
@@ -164,8 +167,7 @@ void main() {
 
     test('a changed value gets a new id so a closed notice comes back', () {
       final a = RemoteNotice.fromValue('banner_materie', 'Eins')!;
-      final b = RemoteNotice.fromValue(
-          'banner_materie',
+      final b = RemoteNotice.fromValue('banner_materie',
           const NoticeValue(text: 'Eins', kind: NoticeKind.good).encode())!;
       expect(a.id == b.id, isFalse);
       expect(RemoteNotice.fromValue('banner_materie', 'Eins')!.id, a.id);

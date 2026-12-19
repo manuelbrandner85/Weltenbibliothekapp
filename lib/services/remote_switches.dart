@@ -21,8 +21,7 @@ class NoticeKind {
 
   static const List<String> worldKinds = [info, warn, good];
 
-  static String normalize(String? k) =>
-      (k == warn || k == good) ? k! : info;
+  static String normalize(String? k) => (k == warn || k == good) ? k! : info;
 
   /// German label shown to the admin.
   static String label(String k) {
@@ -81,7 +80,8 @@ class NoticeValue {
 
   static NoticeValue _fromMap(String text, Map m) => NoticeValue(
         text: text.trim(),
-        kind: NoticeKind.normalize(m['type'] is String ? m['type'] as String : null),
+        kind: NoticeKind.normalize(
+            m['type'] is String ? m['type'] as String : null),
         until: _date(m['until']),
         end: _date(m['end']),
       );

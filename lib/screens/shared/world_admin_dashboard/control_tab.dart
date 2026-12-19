@@ -408,7 +408,8 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
       padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
       child: Row(children: [
         Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(title,
                 style: TextStyle(
                     color: widget.accentBright,
@@ -440,16 +441,16 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
     final lines = <Widget>[];
     if (v.text.isNotEmpty) {
       lines.add(Text(v.text,
-          style:
-              const TextStyle(color: Colors.white, fontSize: 14, height: 1.35)));
+          style: const TextStyle(
+              color: Colors.white, fontSize: 14, height: 1.35)));
     } else if (isMaintenance) {
       lines.add(const Text(
           'Kein eigener Text: Nutzer sehen den Standardtext '
           '"${RemoteSwitches.maintenanceText}"',
           style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.35)));
     } else {
-      lines.add(const _FlagWarning(
-          'Kein Text eingetragen – Nutzer sehen nichts'));
+      lines.add(
+          const _FlagWarning('Kein Text eingetragen – Nutzer sehen nichts'));
     }
     final status = <String>[
       if (!isMaintenance && v.text.isNotEmpty) NoticeKind.label(v.kind),
@@ -504,20 +505,18 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(_title(key),
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 15)),
-                  Text(key,
-                      style:
-                          const TextStyle(color: Colors.white38, fontSize: 11)),
-                  const SizedBox(height: 6),
-                  ...lines,
-                ]),
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(_title(key),
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 15)),
+              Text(key,
+                  style: const TextStyle(color: Colors.white38, fontSize: 11)),
+              const SizedBox(height: 6),
+              ...lines,
+            ]),
           ),
           if (isRoot)
             Semantics(
@@ -643,7 +642,8 @@ class _FlagWarning extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const Icon(Icons.warning_amber_rounded, color: Color(0xFFFFD25E), size: 18),
+      const Icon(Icons.warning_amber_rounded,
+          color: Color(0xFFFFD25E), size: 18),
       const SizedBox(width: 6),
       Expanded(
         child: Text(text,
@@ -716,8 +716,7 @@ class _NoticeEditorDialogState extends State<_NoticeEditorDialog> {
   @override
   Widget build(BuildContext context) {
     final preview = RemoteNotice.fromValue(
-        widget.maintenance ? 'maintenance' : 'banner_preview',
-        _value.encode());
+        widget.maintenance ? 'maintenance' : 'banner_preview', _value.encode());
     return WBAlertDialog(
       backgroundColor: const Color(0xFF161311),
       shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
@@ -779,7 +778,8 @@ class _NoticeEditorDialogState extends State<_NoticeEditorDialog> {
               if (preview != null)
                 WbRemoteNoticeCard(notice: preview)
               else
-                const _FlagWarning('Kein Text eingetragen – Nutzer sehen nichts'),
+                const _FlagWarning(
+                    'Kein Text eingetragen – Nutzer sehen nichts'),
             ],
           ),
         ),
@@ -868,8 +868,8 @@ class _NoticeTimeChoiceState extends State<_NoticeTimeChoice> {
         chip('hour', '1 Std.',
             () => _set('hour', DateTime.now().add(const Duration(hours: 1)))),
         if (now.isBefore(tonight))
-          chip('tonight', 'heute Abend (22:00)',
-              () => _set('tonight', tonight)),
+          chip(
+              'tonight', 'heute Abend (22:00)', () => _set('tonight', tonight)),
         chip('midnight', 'morgen 0:00', () => _set('midnight', midnight)),
         chip('pick', 'Datum + Uhrzeit wählen', _pick),
       ]),
