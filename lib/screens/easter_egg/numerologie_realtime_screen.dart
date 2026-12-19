@@ -64,8 +64,8 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
     super.dispose();
   }
 
-  void _toggle(String key) => setState(
-      () => _open.contains(key) ? _open.remove(key) : _open.add(key));
+  void _toggle(String key) =>
+      setState(() => _open.contains(key) ? _open.remove(key) : _open.add(key));
 
   @override
   Widget build(BuildContext context) {
@@ -247,80 +247,80 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
           '${open ? explanation : 'Antippen für die Erklärung.'}',
       excludeSemantics: true,
       child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () => _toggle(key),
-      child: ClipRRect(
-      borderRadius: BorderRadius.circular(12),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: WBBoxDecoration(
-            color: Colors.white.withValues(alpha: 0.04),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.white12),
-          ),
-          child: Row(children: [
-            Container(
-              width: 50,
-              height: 50,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: _primary.withValues(alpha: 0.25),
-                border: Border.all(color: _primary.withValues(alpha: 0.6)),
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _toggle(key),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+            child: Container(
+              padding: const EdgeInsets.all(12),
+              decoration: WBBoxDecoration(
+                color: Colors.white.withValues(alpha: 0.04),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.white12),
               ),
-              child: Center(
-                child: Text('$num',
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold)),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(label,
-                        style: const TextStyle(
-                            color: _gold,
-                            fontSize: 12,
-                            letterSpacing: 2,
-                            fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 2),
-                    Text(detail,
-                        style: const TextStyle(
-                            color: Colors.white60, fontSize: 14)),
-                    Text(meaningOf(num),
+              child: Row(children: [
+                Container(
+                  width: 50,
+                  height: 50,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: _primary.withValues(alpha: 0.25),
+                    border: Border.all(color: _primary.withValues(alpha: 0.6)),
+                  ),
+                  child: Center(
+                    child: Text('$num',
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600)),
-                    const SizedBox(height: 4),
-                    Text('So gerechnet: $path',
-                        style: const TextStyle(
-                            color: Colors.white70, fontSize: 13)),
-                    if (open) ...[
-                      const SizedBox(height: 6),
-                      Text(explanation,
-                          style: const TextStyle(
-                              color: Colors.white70,
-                              fontSize: 14,
-                              height: 1.5)),
-                    ],
-                  ]),
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold)),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(label,
+                            style: const TextStyle(
+                                color: _gold,
+                                fontSize: 12,
+                                letterSpacing: 2,
+                                fontWeight: FontWeight.w700)),
+                        const SizedBox(height: 2),
+                        Text(detail,
+                            style: const TextStyle(
+                                color: Colors.white60, fontSize: 14)),
+                        Text(meaningOf(num),
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600)),
+                        const SizedBox(height: 4),
+                        Text('So gerechnet: $path',
+                            style: const TextStyle(
+                                color: Colors.white70, fontSize: 13)),
+                        if (open) ...[
+                          const SizedBox(height: 6),
+                          Text(explanation,
+                              style: const TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 14,
+                                  height: 1.5)),
+                        ],
+                      ]),
+                ),
+                Icon(
+                    open
+                        ? Icons.expand_less_rounded
+                        : Icons.info_outline_rounded,
+                    color: Colors.white54,
+                    size: 20),
+              ]),
             ),
-            Icon(
-                open
-                    ? Icons.expand_less_rounded
-                    : Icons.info_outline_rounded,
-                color: Colors.white54,
-                size: 20),
-          ]),
+          ),
         ),
-      ),
-      ),
       ),
     );
   }

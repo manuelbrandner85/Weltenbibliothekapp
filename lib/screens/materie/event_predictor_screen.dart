@@ -202,7 +202,8 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
     if (saved != true || !mounted) return;
     _archiveVersion.value++;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Ausgang gespeichert. Steht jetzt im Archiv.')),
+      const SnackBar(
+          content: Text('Ausgang gespeichert. Steht jetzt im Archiv.')),
     );
   }
 

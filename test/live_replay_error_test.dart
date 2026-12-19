@@ -10,7 +10,8 @@ void main() {
   });
 
   test('network errors ask to check the connection', () {
-    expect(replayLoadErrorText(Exception('SocketException: Failed host lookup')),
+    expect(
+        replayLoadErrorText(Exception('SocketException: Failed host lookup')),
         contains('Internet'));
   });
 

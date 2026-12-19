@@ -51,7 +51,8 @@ String _dateDigits(DateTime t) =>
     '${t.year.toString().padLeft(4, '0')}';
 
 /// Day number: all digits of the date added up, then reduced.
-int dayNumber(DateTime t) => reduceNumber(_digitTotal(int.parse(_dateDigits(t))));
+int dayNumber(DateTime t) =>
+    reduceNumber(_digitTotal(int.parse(_dateDigits(t))));
 
 int hourNumber(DateTime t) => reduceNumber(countedHour(t));
 
@@ -67,7 +68,8 @@ String dayPath(DateTime t) {
   final total = digits.map(int.parse).fold(0, (a, b) => a + b);
   final tail = _reductionTail(total);
   final head = '${digits.join('+')} = $total';
-  return (tail.isEmpty ? head : '$head → $tail') + _finalNote(reduceNumber(total));
+  return (tail.isEmpty ? head : '$head → $tail') +
+      _finalNote(reduceNumber(total));
 }
 
 String _singlePath(int n) {
@@ -91,7 +93,8 @@ String nowPath(DateTime t) {
   final total = d + h + m;
   final tail = _reductionTail(total);
   final head = 'Tag $d + Stunde $h + Minute $m = $total';
-  return (tail.isEmpty ? head : '$head → $tail') + _finalNote(reduceNumber(total));
+  return (tail.isEmpty ? head : '$head → $tail') +
+      _finalNote(reduceNumber(total));
 }
 
 /// What each number is, in plain words.

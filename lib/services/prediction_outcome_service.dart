@@ -70,7 +70,8 @@ class PredictionOutcomeService {
           'Keine Verbindung. Bitte später noch einmal versuchen.');
     }
     if (res.statusCode == 200) return;
-    throw PredictionOutcomeException(outcomeErrorText(res.statusCode, res.body));
+    throw PredictionOutcomeException(
+        outcomeErrorText(res.statusCode, res.body));
   }
 }
 
