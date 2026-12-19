@@ -186,11 +186,12 @@ class _AdminHubState extends State<_AdminHub> {
 
   Widget _hero() {
     final ok = widget.serverAnswers;
+    // AppRoles.isAdmin is true for every staff role, so name roles exactly.
     final roleLabel = AppRoles.isRootAdmin(widget.role)
         ? 'Haupt-Admin'
-        : AppRoles.isAdmin(widget.role)
+        : widget.role == AppRoles.admin
             ? 'Admin'
-            : widget.role == 'content_editor'
+            : widget.role == AppRoles.contentEditor
                 ? 'Redaktion'
                 : 'Moderation';
     return ClipRRect(

@@ -11,7 +11,7 @@ void main() {
 
   testWidgets('admin start page with open tasks', (tester) async {
     await werkstattShot(tester, 'admin_start', adminStartPreview(),
-        height: 4200, folder: 'admin');
+        height: 4900, folder: 'admin');
   });
 
   testWidgets('admin start page, all done', (tester) async {
@@ -23,7 +23,7 @@ void main() {
   testWidgets('admin start page as moderator', (tester) async {
     await werkstattShot(tester, 'admin_start_moderator',
         adminStartPreview(role: 'moderator'),
-        height: 3400, folder: 'admin');
+        height: 4600, folder: 'admin');
   });
 
   for (final g in adminGroupKeys()) {
