@@ -4040,8 +4040,10 @@ Worauf sich das stützt
   ),
   MaterieLocationDetail(
     name: 'Bletchley Park - Enigma-Entschlüsselung',
-    description: 'Hier wurde im Zweiten Weltkrieg der Code der deutschen Enigma geknackt (1939-1945)',
-    detailedInfo: 'Was geschah\nIn einem Landhaus nördlich von London arbeiteten im Zweiten Weltkrieg bis zu 10.000 Menschen, die meisten davon Frauen, an der Entschlüsselung deutscher Funksprüche. Alan Turing baute mit anderen die Maschine „Bombe“, die die täglichen Schlüssel der Enigma fand. Mit Colossus entstand hier einer der ersten elektronischen Rechner.\n\nWas man heute weiß\nAlles blieb bis in die 1970er-Jahre geheim, die Beteiligten durften nicht einmal ihren Familien davon erzählen. Historiker schätzen, dass die Arbeit den Krieg um Monate verkürzt hat. Turing wurde 1952 wegen seiner Homosexualität verurteilt und starb 1954. 2013 wurde er begnadigt.',
+    description:
+        'Hier wurde im Zweiten Weltkrieg der Code der deutschen Enigma geknackt (1939-1945)',
+    detailedInfo:
+        'Was geschah\nIn einem Landhaus nördlich von London arbeiteten im Zweiten Weltkrieg bis zu 10.000 Menschen, die meisten davon Frauen, an der Entschlüsselung deutscher Funksprüche. Alan Turing baute mit anderen die Maschine „Bombe“, die die täglichen Schlüssel der Enigma fand. Mit Colossus entstand hier einer der ersten elektronischen Rechner.\n\nWas man heute weiß\nAlles blieb bis in die 1970er-Jahre geheim, die Beteiligten durften nicht einmal ihren Familien davon erzählen. Historiker schätzen, dass die Arbeit den Krieg um Monate verkürzt hat. Turing wurde 1952 wegen seiner Homosexualität verurteilt und starb 1954. 2013 wurde er begnadigt.',
     position: const LatLng(51.9969, -0.7419),
     category: LocationCategory.technology,
     keywords: const [
@@ -4051,7 +4053,9 @@ Worauf sich das stützt
       'Zweiter Weltkrieg',
       'Computer',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Bletchley_Park_Mansion.jpg/960px-Bletchley_Park_Mansion.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Bletchley_Park_Mansion.jpg/960px-Bletchley_Park_Mansion.jpg'
+    ],
     videoUrls: const ['5j09jnWQZqw'],
     sources: const [
       'Wikipedia: Bletchley Park | https://de.wikipedia.org/wiki/Bletchley_Park',
@@ -4081,8 +4085,10 @@ Worauf sich das stützt
   ),
   MaterieLocationDetail(
     name: 'Los Alamos - Manhattan-Projekt',
-    description: 'Geheimes Labor, in dem die ersten Atombomben gebaut wurden (ab 1943)',
-    detailedInfo: 'Was geschah\nAuf einer abgelegenen Hochebene in New Mexico ließ die US-Armee 1943 eine geheime Stadt bauen. Unter Robert Oppenheimer entwickelten hier Physiker aus vielen Ländern die Atombombe, aus Angst, Deutschland könnte schneller sein. Am 16. Juli 1945 explodierte beim Trinity-Test die erste Bombe.\n\nWas man heute weiß\nDrei Wochen später fielen die Bomben auf Hiroshima und Nagasaki. Mit Klaus Fuchs arbeitete ein Spion der Sowjetunion im Labor, er gab die Baupläne weiter. Das Labor forscht bis heute an Atomwaffen. Viele Beteiligte setzten sich später gegen das Wettrüsten ein.',
+    description:
+        'Geheimes Labor, in dem die ersten Atombomben gebaut wurden (ab 1943)',
+    detailedInfo:
+        'Was geschah\nAuf einer abgelegenen Hochebene in New Mexico ließ die US-Armee 1943 eine geheime Stadt bauen. Unter Robert Oppenheimer entwickelten hier Physiker aus vielen Ländern die Atombombe, aus Angst, Deutschland könnte schneller sein. Am 16. Juli 1945 explodierte beim Trinity-Test die erste Bombe.\n\nWas man heute weiß\nDrei Wochen später fielen die Bomben auf Hiroshima und Nagasaki. Mit Klaus Fuchs arbeitete ein Spion der Sowjetunion im Labor, er gab die Baupläne weiter. Das Labor forscht bis heute an Atomwaffen. Viele Beteiligte setzten sich später gegen das Wettrüsten ein.',
     position: const LatLng(35.8758, -106.3228),
     category: LocationCategory.science,
     keywords: const [
@@ -4092,7 +4098,9 @@ Worauf sich das stützt
       'Kernforschung',
       'New Mexico',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/0/0b/Los_Alamos_Tech_Area_annotated.jpg'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/0/0b/Los_Alamos_Tech_Area_annotated.jpg'
+    ],
     videoUrls: const ['A9eyn6_sFm4'],
     sources: const [
       'Wikipedia: Los Alamos National Laboratory | https://de.wikipedia.org/wiki/Los_Alamos_National_Laboratory',
@@ -4120,8 +4128,10 @@ Worauf sich das stützt
   ),
   MaterieLocationDetail(
     name: 'Villa der Wannsee-Konferenz - Berlin',
-    description: 'Hier planten Spitzenbeamte am 20. Januar 1942 den Mord an den Juden Europas',
-    detailedInfo: 'Was geschah\nAm 20. Januar 1942 lud Reinhard Heydrich 15 hohe Beamte aus Ministerien, Partei und SS in diese Villa am Wannsee. In knapp zwei Stunden besprachen sie, wie die Ermordung von elf Millionen Juden in Europa organisiert werden sollte. Adolf Eichmann schrieb das Protokoll.\n\nWas man heute weiß\nEine einzige Abschrift des Protokolls überstand den Krieg. Ein amerikanischer Ermittler fand sie 1947 in Akten des Auswärtigen Amtes. Sie ist eines der wichtigsten Dokumente über den Holocaust. Seit 1992 ist die Villa eine Gedenkstätte mit freiem Eintritt.',
+    description:
+        'Hier planten Spitzenbeamte am 20. Januar 1942 den Mord an den Juden Europas',
+    detailedInfo:
+        'Was geschah\nAm 20. Januar 1942 lud Reinhard Heydrich 15 hohe Beamte aus Ministerien, Partei und SS in diese Villa am Wannsee. In knapp zwei Stunden besprachen sie, wie die Ermordung von elf Millionen Juden in Europa organisiert werden sollte. Adolf Eichmann schrieb das Protokoll.\n\nWas man heute weiß\nEine einzige Abschrift des Protokolls überstand den Krieg. Ein amerikanischer Ermittler fand sie 1947 in Akten des Auswärtigen Amtes. Sie ist eines der wichtigsten Dokumente über den Holocaust. Seit 1992 ist die Villa eine Gedenkstätte mit freiem Eintritt.',
     position: const LatLng(52.4329, 13.1655),
     category: LocationCategory.wars,
     keywords: const [
@@ -4131,7 +4141,9 @@ Worauf sich das stützt
       'Nationalsozialismus',
       'Protokoll',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Haus_der_Wannsee-Konferenz_02-2014.jpg/960px-Haus_der_Wannsee-Konferenz_02-2014.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Haus_der_Wannsee-Konferenz_02-2014.jpg/960px-Haus_der_Wannsee-Konferenz_02-2014.jpg'
+    ],
     videoUrls: const ['YEF9Mccrsrg'],
     sources: const [
       'Wikipedia: Wannseekonferenz | https://de.wikipedia.org/wiki/Wannseekonferenz',
@@ -4159,8 +4171,10 @@ Worauf sich das stützt
   ),
   MaterieLocationDetail(
     name: 'Justizpalast Nürnberg - Prozesse 1945',
-    description: 'Im Saal 600 standen ab 1945 die Hauptkriegsverbrecher vor Gericht',
-    detailedInfo: 'Was geschah\nVom 20. November 1945 bis zum 1. Oktober 1946 verhandelten Richter aus den USA, Großbritannien, Frankreich und der Sowjetunion gegen 24 Männer der NS-Führung. Erstmals wurden Führer eines Staates für Angriffskrieg und Verbrechen gegen die Menschlichkeit verurteilt. Zwölf erhielten die Todesstrafe.\n\nWas man heute weiß\nDie Prozesse schufen Grundsätze, auf denen heute der Internationale Strafgerichtshof in Den Haag steht. Kritiker sprachen damals von Siegerjustiz, weil Taten der Alliierten nicht verhandelt wurden. Der Saal 600 ist heute ein Museum und war bis 2020 noch ein Gerichtssaal.',
+    description:
+        'Im Saal 600 standen ab 1945 die Hauptkriegsverbrecher vor Gericht',
+    detailedInfo:
+        'Was geschah\nVom 20. November 1945 bis zum 1. Oktober 1946 verhandelten Richter aus den USA, Großbritannien, Frankreich und der Sowjetunion gegen 24 Männer der NS-Führung. Erstmals wurden Führer eines Staates für Angriffskrieg und Verbrechen gegen die Menschlichkeit verurteilt. Zwölf erhielten die Todesstrafe.\n\nWas man heute weiß\nDie Prozesse schufen Grundsätze, auf denen heute der Internationale Strafgerichtshof in Den Haag steht. Kritiker sprachen damals von Siegerjustiz, weil Taten der Alliierten nicht verhandelt wurden. Der Saal 600 ist heute ein Museum und war bis 2020 noch ein Gerichtssaal.',
     position: const LatLng(49.4547, 11.0464),
     category: LocationCategory.wars,
     keywords: const [
@@ -4170,7 +4184,9 @@ Worauf sich das stützt
       'Göring',
       'Saal 600',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Nuremberg_Aerial_Justizpalast.JPG/960px-Nuremberg_Aerial_Justizpalast.JPG'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Nuremberg_Aerial_Justizpalast.JPG/960px-Nuremberg_Aerial_Justizpalast.JPG'
+    ],
     videoUrls: const ['mu3sZtjPmfE'],
     sources: const [
       'Wikipedia: Justizpalast (Nürnberg) | https://de.wikipedia.org/wiki/Justizpalast_(N%C3%BCrnberg)',
@@ -4198,8 +4214,10 @@ Worauf sich das stützt
   ),
   MaterieLocationDetail(
     name: 'Sender Gleiwitz - Überfall 1939',
-    description: 'Ein von der SS vorgetäuschter Angriff diente als Vorwand für den Zweiten Weltkrieg',
-    detailedInfo: 'Was geschah\nAm Abend des 31. August 1939 überfielen SS-Männer in polnischer Kleidung den deutschen Radiosender in Gleiwitz und sendeten einen kurzen Aufruf auf Polnisch. Sie ließen einen ermordeten Häftling als angeblichen Angreifer zurück. Am nächsten Morgen behauptete Hitler, Polen habe Deutschland angegriffen.\n\nWas man heute weiß\nDer Überfall ist eines der bekanntesten Beispiele für eine Aktion unter falscher Flagge. Der Leiter, Alfred Naujocks, beschrieb sie nach dem Krieg vor Gericht. Der Holzturm des Senders steht noch, er ist der höchste Holzturm Europas.',
+    description:
+        'Ein von der SS vorgetäuschter Angriff diente als Vorwand für den Zweiten Weltkrieg',
+    detailedInfo:
+        'Was geschah\nAm Abend des 31. August 1939 überfielen SS-Männer in polnischer Kleidung den deutschen Radiosender in Gleiwitz und sendeten einen kurzen Aufruf auf Polnisch. Sie ließen einen ermordeten Häftling als angeblichen Angreifer zurück. Am nächsten Morgen behauptete Hitler, Polen habe Deutschland angegriffen.\n\nWas man heute weiß\nDer Überfall ist eines der bekanntesten Beispiele für eine Aktion unter falscher Flagge. Der Leiter, Alfred Naujocks, beschrieb sie nach dem Krieg vor Gericht. Der Holzturm des Senders steht noch, er ist der höchste Holzturm Europas.',
     position: const LatLng(50.3133, 18.6888),
     category: LocationCategory.falseFlags,
     keywords: const [
@@ -4209,7 +4227,9 @@ Worauf sich das stützt
       'Polen',
       'Propaganda',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Radiostacja-gliwicka-2012.jpg/960px-Radiostacja-gliwicka-2012.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Radiostacja-gliwicka-2012.jpg/960px-Radiostacja-gliwicka-2012.jpg'
+    ],
     videoUrls: const ['51Ccoe8FEf8'],
     sources: const [
       'Wikipedia: Sender Gleiwitz | https://de.wikipedia.org/wiki/Sender_Gleiwitz',
@@ -4236,8 +4256,10 @@ Worauf sich das stützt
   ),
   MaterieLocationDetail(
     name: 'Reichstagsbrand - Berlin 1933',
-    description: 'Der Brand des Parlaments diente den Nationalsozialisten zur Abschaffung der Grundrechte',
-    detailedInfo: 'Was geschah\nAm Abend des 27. Februar 1933 brannte der Plenarsaal des Reichstags. Die Polizei fand den Niederländer Marinus van der Lubbe im Gebäude. Schon am nächsten Tag setzte die Regierung Hitler mit der Reichstagsbrandverordnung die Grundrechte außer Kraft. Tausende Kommunisten und Sozialdemokraten wurden verhaftet.\n\nWas man heute weiß\nOb van der Lubbe allein handelte oder die SA beteiligt war, streiten Historiker bis heute. Die These vom Einzeltäter vertrat vor allem Fritz Tobias. Andere Forscher halten den Brand für zu groß für einen Einzelnen. Sicher ist, dass die Nazis ihn sofort für ihre Diktatur nutzten. Van der Lubbe wurde 2007 nachträglich freigesprochen.',
+    description:
+        'Der Brand des Parlaments diente den Nationalsozialisten zur Abschaffung der Grundrechte',
+    detailedInfo:
+        'Was geschah\nAm Abend des 27. Februar 1933 brannte der Plenarsaal des Reichstags. Die Polizei fand den Niederländer Marinus van der Lubbe im Gebäude. Schon am nächsten Tag setzte die Regierung Hitler mit der Reichstagsbrandverordnung die Grundrechte außer Kraft. Tausende Kommunisten und Sozialdemokraten wurden verhaftet.\n\nWas man heute weiß\nOb van der Lubbe allein handelte oder die SA beteiligt war, streiten Historiker bis heute. Die These vom Einzeltäter vertrat vor allem Fritz Tobias. Andere Forscher halten den Brand für zu groß für einen Einzelnen. Sicher ist, dass die Nazis ihn sofort für ihre Diktatur nutzten. Van der Lubbe wurde 2007 nachträglich freigesprochen.',
     position: const LatLng(52.5186, 13.3761),
     category: LocationCategory.revolution,
     keywords: const [
@@ -4246,7 +4268,9 @@ Worauf sich das stützt
       'Marinus van der Lubbe',
       'Nationalsozialismus',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Reichstagsbrand.jpg/960px-Reichstagsbrand.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Reichstagsbrand.jpg/960px-Reichstagsbrand.jpg'
+    ],
     videoUrls: const ['Segmz0KJPqc'],
     sources: const [
       'Wikipedia: Reichstagsbrand | https://de.wikipedia.org/wiki/Reichstagsbrand',
@@ -4279,8 +4303,10 @@ Worauf sich das stützt
   ),
   MaterieLocationDetail(
     name: 'Golf von Tonkin - Zwischenfall 1964',
-    description: 'Ein zweiter Angriff, den es so nicht gab, führte die USA in den Vietnamkrieg',
-    detailedInfo: 'Was geschah\nAm 2. August 1964 lieferte sich der Zerstörer USS Maddox ein Gefecht mit nordvietnamesischen Booten. Am 4. August meldete die Besatzung einen zweiten Angriff. Präsident Johnson ließ Ziele bombardieren, der Kongress gab ihm mit der Tonkin-Resolution fast freie Hand für den Krieg.\n\nWas man heute weiß\nEine Studie der NSA, freigegeben 2005, zeigt, dass es den zweiten Angriff nicht gab. Funksprüche wurden falsch gedeutet und weitergegeben. Schon damals zweifelte der Kapitän an den Meldungen. Der Fall gilt als Beispiel, wie ein Krieg auf falschen Angaben begann.',
+    description:
+        'Ein zweiter Angriff, den es so nicht gab, führte die USA in den Vietnamkrieg',
+    detailedInfo:
+        'Was geschah\nAm 2. August 1964 lieferte sich der Zerstörer USS Maddox ein Gefecht mit nordvietnamesischen Booten. Am 4. August meldete die Besatzung einen zweiten Angriff. Präsident Johnson ließ Ziele bombardieren, der Kongress gab ihm mit der Tonkin-Resolution fast freie Hand für den Krieg.\n\nWas man heute weiß\nEine Studie der NSA, freigegeben 2005, zeigt, dass es den zweiten Angriff nicht gab. Funksprüche wurden falsch gedeutet und weitergegeben. Schon damals zweifelte der Kapitän an den Meldungen. Der Fall gilt als Beispiel, wie ein Krieg auf falschen Angaben begann.',
     position: const LatLng(19.7833, 106.5183),
     category: LocationCategory.falseFlags,
     keywords: const [
@@ -4290,7 +4316,9 @@ Worauf sich das stützt
       'NSA',
       'Kriegsgrund',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/b/b4/USS_Maddox_%28DD-731%29_is_refueled_in_the_South_China_Sea_in_1964.jpg'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/b/b4/USS_Maddox_%28DD-731%29_is_refueled_in_the_South_China_Sea_in_1964.jpg'
+    ],
     sources: const [
       'Wikipedia: Tonkin-Zwischenfall | https://de.wikipedia.org/wiki/Tonkin-Zwischenfall',
       'NSA: Skunks, Bogies, Silent Hounds and the Flying Fish (2005) | https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/gulf-of-tonkin/articles/release-1/rel1_skunks_bogies.pdf',
@@ -4324,8 +4352,10 @@ Worauf sich das stützt
   ),
   MaterieLocationDetail(
     name: 'Platz des Himmlischen Friedens - 1989',
-    description: 'Die Armee schlug am 4. Juni 1989 die Demokratiebewegung in Peking nieder',
-    detailedInfo: 'Was geschah\nIm Frühjahr 1989 versammelten sich Hunderttausende Studenten und Arbeiter auf dem Platz in Peking. Sie forderten Meinungsfreiheit und ein Ende der Korruption. In der Nacht zum 4. Juni rückte die Armee mit Panzern ein und schoss auf Menschen in den Straßen rund um den Platz.\n\nWas man heute weiß\nWie viele starben, ist bis heute nicht bekannt, Schätzungen reichen von mehreren Hundert bis zu Tausenden. Das Bild eines Mannes, der sich allein vor eine Kolonne Panzer stellt, ging um die Welt. In China ist das Thema zensiert, viele junge Menschen kennen das Bild nicht.',
+    description:
+        'Die Armee schlug am 4. Juni 1989 die Demokratiebewegung in Peking nieder',
+    detailedInfo:
+        'Was geschah\nIm Frühjahr 1989 versammelten sich Hunderttausende Studenten und Arbeiter auf dem Platz in Peking. Sie forderten Meinungsfreiheit und ein Ende der Korruption. In der Nacht zum 4. Juni rückte die Armee mit Panzern ein und schoss auf Menschen in den Straßen rund um den Platz.\n\nWas man heute weiß\nWie viele starben, ist bis heute nicht bekannt, Schätzungen reichen von mehreren Hundert bis zu Tausenden. Das Bild eines Mannes, der sich allein vor eine Kolonne Panzer stellt, ging um die Welt. In China ist das Thema zensiert, viele junge Menschen kennen das Bild nicht.',
     position: const LatLng(39.9033, 116.3917),
     category: LocationCategory.revolution,
     keywords: const [
@@ -4335,7 +4365,9 @@ Worauf sich das stützt
       'Zensur',
       'China',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/e/e7/Ud%C3%A1losti_na_n%C3%A1m%C4%9Bst%C3%AD_Tian_an_men%2C_%C4%8C%C3%ADna_1989%2C_foto_Ji%C5%99%C3%AD_Tondl.jpg'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/e/e7/Ud%C3%A1losti_na_n%C3%A1m%C4%9Bst%C3%AD_Tian_an_men%2C_%C4%8C%C3%ADna_1989%2C_foto_Ji%C5%99%C3%AD_Tondl.jpg'
+    ],
     videoUrls: const ['2Gpod1FBwcU'],
     sources: const [
       'Wikipedia: Tian’anmen-Massaker | https://de.wikipedia.org/wiki/Tian%E2%80%99anmen-Massaker',
@@ -4362,8 +4394,10 @@ Worauf sich das stützt
   ),
   MaterieLocationDetail(
     name: 'Bhopal - Giftgas-Katastrophe 1984',
-    description: 'Aus einer Fabrik strömte giftiges Gas und tötete Tausende Menschen (1984)',
-    detailedInfo: 'Was geschah\nIn der Nacht zum 3. Dezember 1984 traten aus einem Tank der Pestizidfabrik von Union Carbide rund 40 Tonnen Methylisocyanat aus. Die Wolke zog über die schlafende Stadt. Tausende Menschen starben in wenigen Tagen, Hunderttausende wurden verletzt.\n\nWas man heute weiß\nSicherheitsanlagen waren abgeschaltet oder kaputt, um Kosten zu sparen. Union Carbide zahlte 1989 rund 470 Millionen Dollar, nach Ansicht der Opfer viel zu wenig. Der Chef der Firma, Warren Anderson, kam nie vor ein indisches Gericht. Der Boden um die Fabrik ist bis heute vergiftet.',
+    description:
+        'Aus einer Fabrik strömte giftiges Gas und tötete Tausende Menschen (1984)',
+    detailedInfo:
+        'Was geschah\nIn der Nacht zum 3. Dezember 1984 traten aus einem Tank der Pestizidfabrik von Union Carbide rund 40 Tonnen Methylisocyanat aus. Die Wolke zog über die schlafende Stadt. Tausende Menschen starben in wenigen Tagen, Hunderttausende wurden verletzt.\n\nWas man heute weiß\nSicherheitsanlagen waren abgeschaltet oder kaputt, um Kosten zu sparen. Union Carbide zahlte 1989 rund 470 Millionen Dollar, nach Ansicht der Opfer viel zu wenig. Der Chef der Firma, Warren Anderson, kam nie vor ein indisches Gericht. Der Boden um die Fabrik ist bis heute vergiftet.',
     position: const LatLng(23.2808, 77.4106),
     category: LocationCategory.disasters,
     keywords: const [
@@ -4372,7 +4406,9 @@ Worauf sich das stützt
       'Industrieunfall',
       'Indien',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Bhopal-Union_Carbide_1.jpg/960px-Bhopal-Union_Carbide_1.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Bhopal-Union_Carbide_1.jpg/960px-Bhopal-Union_Carbide_1.jpg'
+    ],
     videoUrls: const ['d2oq9lgBp_A'],
     sources: const [
       'Wikipedia: Katastrophe von Bhopal | https://de.wikipedia.org/wiki/Katastrophe_von_Bhopal',
@@ -4398,8 +4434,10 @@ Worauf sich das stützt
   ),
   MaterieLocationDetail(
     name: 'Three Mile Island - Reaktorunfall 1979',
-    description: 'Teilweise Kernschmelze in Pennsylvania, der schwerste Atomunfall der USA (1979)',
-    detailedInfo: 'Was geschah\nAm 28. März 1979 fiel in Block 2 die Kühlung aus, ein Ventil blieb offen, und die Mannschaft deutete die Anzeigen falsch. Etwa die Hälfte des Reaktorkerns schmolz. Radioaktives Gas wurde abgelassen, Schwangere und Kinder im Umkreis sollten die Gegend verlassen.\n\nWas man heute weiß\nDie Untersuchungen fanden keine messbare Zunahme von Krebs in der Umgebung, einige Bewohner bezweifeln das. Der Unfall stoppte in den USA für Jahrzehnte den Bau neuer Reaktoren. Zwölf Tage vorher war der Film „Das China-Syndrom“ über einen solchen Unfall ins Kino gekommen.',
+    description:
+        'Teilweise Kernschmelze in Pennsylvania, der schwerste Atomunfall der USA (1979)',
+    detailedInfo:
+        'Was geschah\nAm 28. März 1979 fiel in Block 2 die Kühlung aus, ein Ventil blieb offen, und die Mannschaft deutete die Anzeigen falsch. Etwa die Hälfte des Reaktorkerns schmolz. Radioaktives Gas wurde abgelassen, Schwangere und Kinder im Umkreis sollten die Gegend verlassen.\n\nWas man heute weiß\nDie Untersuchungen fanden keine messbare Zunahme von Krebs in der Umgebung, einige Bewohner bezweifeln das. Der Unfall stoppte in den USA für Jahrzehnte den Bau neuer Reaktoren. Zwölf Tage vorher war der Film „Das China-Syndrom“ über einen solchen Unfall ins Kino gekommen.',
     position: const LatLng(40.1547, -76.725),
     category: LocationCategory.disasters,
     keywords: const [
@@ -4408,7 +4446,9 @@ Worauf sich das stützt
       'Pennsylvania',
       'Reaktor',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/7/7e/Three_Mile_Island_%28color%29-2.jpg'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/7/7e/Three_Mile_Island_%28color%29-2.jpg'
+    ],
     videoUrls: const ['i6I1XVwlvXc'],
     sources: const [
       'Wikipedia: Kernkraftwerk Three Mile Island | https://de.wikipedia.org/wiki/Kernkraftwerk_Three_Mile_Island',
@@ -4440,8 +4480,10 @@ Worauf sich das stützt
   ),
   MaterieLocationDetail(
     name: 'Sturm auf das Kapitol - Washington 2021',
-    description: 'Anhänger Donald Trumps stürmten am 6. Januar 2021 das Parlament der USA',
-    detailedInfo: 'Was geschah\nAm 6. Januar 2021 sollte der Kongress den Wahlsieg von Joe Biden bestätigen. Nach einer Rede Donald Trumps zogen Tausende zum Kapitol, viele drangen ein. Abgeordnete flohen, fünf Menschen starben im Umfeld, über 140 Polizisten wurden verletzt.\n\nWas man heute weiß\nTrump hatte behauptet, die Wahl sei gestohlen. Über 60 Gerichte fanden dafür keine Belege. Mehr als 1.500 Menschen wurden angeklagt. Ein Ausschuss des Kongresses untersuchte den Tag ausführlich. Nach seiner Rückkehr ins Amt 2025 begnadigte Trump fast alle Verurteilten.',
+    description:
+        'Anhänger Donald Trumps stürmten am 6. Januar 2021 das Parlament der USA',
+    detailedInfo:
+        'Was geschah\nAm 6. Januar 2021 sollte der Kongress den Wahlsieg von Joe Biden bestätigen. Nach einer Rede Donald Trumps zogen Tausende zum Kapitol, viele drangen ein. Abgeordnete flohen, fünf Menschen starben im Umfeld, über 140 Polizisten wurden verletzt.\n\nWas man heute weiß\nTrump hatte behauptet, die Wahl sei gestohlen. Über 60 Gerichte fanden dafür keine Belege. Mehr als 1.500 Menschen wurden angeklagt. Ein Ausschuss des Kongresses untersuchte den Tag ausführlich. Nach seiner Rückkehr ins Amt 2025 begnadigte Trump fast alle Verurteilten.',
     position: const LatLng(38.8897, -77.0092),
     category: LocationCategory.geopolitics,
     keywords: const [
@@ -4451,7 +4493,9 @@ Worauf sich das stützt
       '6. Januar',
       'Demokratie',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/2021_storming_of_the_United_States_Capitol_09.jpg/960px-2021_storming_of_the_United_States_Capitol_09.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/2021_storming_of_the_United_States_Capitol_09.jpg/960px-2021_storming_of_the_United_States_Capitol_09.jpg'
+    ],
     videoUrls: const ['MXLEhAx3GQY'],
     sources: const [
       'Wikipedia: Sturm auf das Kapitol in Washington 2021 | https://de.wikipedia.org/wiki/Sturm_auf_das_Kapitol_in_Washington_2021',
@@ -4479,8 +4523,10 @@ Worauf sich das stützt
   ),
   MaterieLocationDetail(
     name: 'Lockerbie - Anschlag auf Pan Am 103',
-    description: 'Eine Bombe zerstörte am 21. Dezember 1988 ein Flugzeug über Schottland',
-    detailedInfo: 'Was geschah\nAm 21. Dezember 1988 explodierte eine Bombe im Gepäckraum des Pan-Am-Flugs 103 von London nach New York. Alle 259 Menschen an Bord und elf Bewohner von Lockerbie starben, als Teile des Flugzeugs auf die Stadt fielen.\n\nWas man heute weiß\n2001 wurde der libysche Agent Abdelbaset al-Megrahi verurteilt. Libyen übernahm 2003 die Verantwortung und zahlte Entschädigung. Angehörige zweifeln bis heute, ob al-Megrahi wirklich der Täter war, eine Prüfkommission ließ 2020 eine neue Berufung zu, die scheiterte. Seit 2022 steht ein weiterer Libyer in den USA vor Gericht.',
+    description:
+        'Eine Bombe zerstörte am 21. Dezember 1988 ein Flugzeug über Schottland',
+    detailedInfo:
+        'Was geschah\nAm 21. Dezember 1988 explodierte eine Bombe im Gepäckraum des Pan-Am-Flugs 103 von London nach New York. Alle 259 Menschen an Bord und elf Bewohner von Lockerbie starben, als Teile des Flugzeugs auf die Stadt fielen.\n\nWas man heute weiß\n2001 wurde der libysche Agent Abdelbaset al-Megrahi verurteilt. Libyen übernahm 2003 die Verantwortung und zahlte Entschädigung. Angehörige zweifeln bis heute, ob al-Megrahi wirklich der Täter war, eine Prüfkommission ließ 2020 eine neue Berufung zu, die scheiterte. Seit 2022 steht ein weiterer Libyer in den USA vor Gericht.',
     position: const LatLng(55.1156, -3.3586),
     category: LocationCategory.disasters,
     keywords: const [
@@ -4490,7 +4536,9 @@ Worauf sich das stützt
       'Gaddafi',
       'Flugzeug',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Pan_American_World_Airways_-_Pan_Am_Boeing_747-121_N739PA_%22Clipper_Maid_of_the_Seas%22_%2825017912834%29.jpg/960px-Pan_American_World_Airways_-_Pan_Am_Boeing_747-121_N739PA_%22Clipper_Maid_of_the_Seas%22_%2825017912834%29.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Pan_American_World_Airways_-_Pan_Am_Boeing_747-121_N739PA_%22Clipper_Maid_of_the_Seas%22_%2825017912834%29.jpg/960px-Pan_American_World_Airways_-_Pan_Am_Boeing_747-121_N739PA_%22Clipper_Maid_of_the_Seas%22_%2825017912834%29.jpg'
+    ],
     sources: const [
       'Wikipedia: Lockerbie-Anschlag | https://de.wikipedia.org/wiki/Lockerbie-Anschlag',
       'BBC: Lockerbie bombing timeline | https://www.bbc.com/news/uk-scotland-south-scotland-11935295',
@@ -4517,8 +4565,10 @@ Worauf sich das stützt
   ),
   MaterieLocationDetail(
     name: 'Tuskegee - Syphilis-Studie',
-    description: 'Kranken schwarzen Männern wurde 40 Jahre lang eine Behandlung verweigert (1932-1972)',
-    detailedInfo: 'Was geschah\nVon 1932 bis 1972 beobachtete der Gesundheitsdienst der USA in Alabama 399 schwarze Männer mit Syphilis, ohne sie zu behandeln. Man sagte ihnen, sie hätten „schlechtes Blut“. Selbst als ab 1947 Penicillin als Heilmittel bereitstand, bekamen sie es nicht.\n\nWas man heute weiß\nEin Mitarbeiter, Peter Buxtun, machte die Studie 1972 öffentlich. Viele der Männer waren gestorben, Frauen und Kinder angesteckt. Präsident Clinton entschuldigte sich 1997. Der Fall führte zu strengen Regeln für Versuche an Menschen und erklärt bis heute das Misstrauen vieler schwarzer Amerikaner gegenüber der Medizin.',
+    description:
+        'Kranken schwarzen Männern wurde 40 Jahre lang eine Behandlung verweigert (1932-1972)',
+    detailedInfo:
+        'Was geschah\nVon 1932 bis 1972 beobachtete der Gesundheitsdienst der USA in Alabama 399 schwarze Männer mit Syphilis, ohne sie zu behandeln. Man sagte ihnen, sie hätten „schlechtes Blut“. Selbst als ab 1947 Penicillin als Heilmittel bereitstand, bekamen sie es nicht.\n\nWas man heute weiß\nEin Mitarbeiter, Peter Buxtun, machte die Studie 1972 öffentlich. Viele der Männer waren gestorben, Frauen und Kinder angesteckt. Präsident Clinton entschuldigte sich 1997. Der Fall führte zu strengen Regeln für Versuche an Menschen und erklärt bis heute das Misstrauen vieler schwarzer Amerikaner gegenüber der Medizin.',
     position: const LatLng(32.4303, -85.7078),
     category: LocationCategory.medicine,
     keywords: const [
@@ -4528,7 +4578,9 @@ Worauf sich das stützt
       'Ethik',
       'Medizin',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/e/ef/Tuskegee_study.jpg'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/e/ef/Tuskegee_study.jpg'
+    ],
     videoUrls: const ['TfqSi1FoK-U'],
     sources: const [
       'Wikipedia: Tuskegee-Syphilis-Studie | https://de.wikipedia.org/wiki/Tuskegee-Syphilis-Studie',
@@ -4556,8 +4608,10 @@ Worauf sich das stützt
   ),
   MaterieLocationDetail(
     name: 'Kubakrise - Raketenstellungen bei San Cristóbal',
-    description: 'Sowjetische Atomraketen auf Kuba brachten die Welt an den Rand eines Atomkriegs (1962)',
-    detailedInfo: 'Was geschah\nAm 14. Oktober 1962 fotografierte ein Aufklärungsflugzeug der USA bei San Cristóbal Stellungen für sowjetische Atomraketen. Präsident Kennedy ließ Kuba mit Schiffen absperren. Dreizehn Tage lang drohte ein Atomkrieg.\n\nWas man heute weiß\nErst Jahrzehnte später wurde bekannt, wie knapp es war: Am 27. Oktober wollte die Besatzung eines sowjetischen U-Boots einen Atomtorpedo abfeuern. Der Offizier Wassili Archipow stimmte dagegen. Die Krise endete mit dem Abzug der Raketen und, geheim, dem Abzug amerikanischer Raketen aus der Türkei.',
+    description:
+        'Sowjetische Atomraketen auf Kuba brachten die Welt an den Rand eines Atomkriegs (1962)',
+    detailedInfo:
+        'Was geschah\nAm 14. Oktober 1962 fotografierte ein Aufklärungsflugzeug der USA bei San Cristóbal Stellungen für sowjetische Atomraketen. Präsident Kennedy ließ Kuba mit Schiffen absperren. Dreizehn Tage lang drohte ein Atomkrieg.\n\nWas man heute weiß\nErst Jahrzehnte später wurde bekannt, wie knapp es war: Am 27. Oktober wollte die Besatzung eines sowjetischen U-Boots einen Atomtorpedo abfeuern. Der Offizier Wassili Archipow stimmte dagegen. Die Krise endete mit dem Abzug der Raketen und, geheim, dem Abzug amerikanischer Raketen aus der Türkei.',
     position: const LatLng(23.1166, -82.3885),
     category: LocationCategory.geopolitics,
     keywords: const [
@@ -4567,7 +4621,9 @@ Worauf sich das stützt
       'Atomraketen',
       'Kalter Krieg',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Cuban_missiles.jpg/960px-Cuban_missiles.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Cuban_missiles.jpg/960px-Cuban_missiles.jpg'
+    ],
     videoUrls: const ['oTxSomaC-j8'],
     sources: const [
       'Wikipedia: Kubakrise | https://de.wikipedia.org/wiki/Kubakrise',

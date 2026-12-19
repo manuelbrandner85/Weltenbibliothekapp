@@ -1734,7 +1734,8 @@ const allUrsprungSites = <KartenOrt>[
     badge: 'Çatalhöyük',
     founded: 'um 7400 bis 6000 v. Chr. bewohnt, Konya-Ebene',
     influence: 'Eine der ersten Städte',
-    description: 'In Çatalhöyük lebten vor rund 9.000 Jahren bis zu 8.000 Menschen dicht an dicht. Es gab keine Straßen. Man stieg über Leitern durch das Dach in die Häuser, die Wände waren bemalt, die Toten lagen unter dem Fußboden.\n\nAuffällig ist, dass alle Häuser etwa gleich groß sind. Paläste oder Tempel fanden die Forscher nicht. Ian Hodder, der die Grabung zwanzig Jahre leitete, schließt daraus, dass hier Menschen ohne Herrscher zusammenlebten. Gefunden wurden auch Figuren üppiger Frauen, die oft als Muttergöttin gedeutet werden. Ob sie verehrt wurden, weiß man nicht sicher.',
+    description:
+        'In Çatalhöyük lebten vor rund 9.000 Jahren bis zu 8.000 Menschen dicht an dicht. Es gab keine Straßen. Man stieg über Leitern durch das Dach in die Häuser, die Wände waren bemalt, die Toten lagen unter dem Fußboden.\n\nAuffällig ist, dass alle Häuser etwa gleich groß sind. Paläste oder Tempel fanden die Forscher nicht. Ian Hodder, der die Grabung zwanzig Jahre leitete, schließt daraus, dass hier Menschen ohne Herrscher zusammenlebten. Gefunden wurden auch Figuren üppiger Frauen, die oft als Muttergöttin gedeutet werden. Ob sie verehrt wurden, weiß man nicht sicher.',
     category: 'archaeology',
     land: 'Türkei',
     lat: 37.6675,
@@ -1773,14 +1774,16 @@ const allUrsprungSites = <KartenOrt>[
       'UNESCO: Neolithic Site of Çatalhöyük | https://whc.unesco.org/en/list/1405',
     ],
     videos: ['mrxh2H7JlP8'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/CatalHoyukSouthArea.JPG/960px-CatalHoyukSouthArea.JPG',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/CatalHoyukSouthArea.JPG/960px-CatalHoyukSouthArea.JPG',
   ),
   KartenOrt(
     name: 'Tell es-Sultan in Jericho',
     badge: 'Jericho',
     founded: 'ab etwa 9000 v. Chr. besiedelt, Westjordanland',
     influence: 'Ältester Turm, frühe Stadtmauer',
-    description: 'Unter dem Hügel bei Jericho liegen mehr als 10.000 Jahre Geschichte. Schon um 8000 v. Chr. bauten die Bewohner eine Steinmauer und einen runden Turm mit Treppe innen, der noch acht Meter hoch steht. Er gilt als eines der ältesten Bauwerke der Welt.\n\nDie Bibel erzählt, die Mauern Jerichos seien beim Klang der Posaunen eingestürzt. Die Archäologin Kathleen Kenyon fand in den 1950er-Jahren heraus, dass die Stadt zur Zeit, in die man Josua meist setzt, kaum bewohnt war. Wie Bibel und Grabung zusammenpassen, wird bis heute diskutiert.',
+    description:
+        'Unter dem Hügel bei Jericho liegen mehr als 10.000 Jahre Geschichte. Schon um 8000 v. Chr. bauten die Bewohner eine Steinmauer und einen runden Turm mit Treppe innen, der noch acht Meter hoch steht. Er gilt als eines der ältesten Bauwerke der Welt.\n\nDie Bibel erzählt, die Mauern Jerichos seien beim Klang der Posaunen eingestürzt. Die Archäologin Kathleen Kenyon fand in den 1950er-Jahren heraus, dass die Stadt zur Zeit, in die man Josua meist setzt, kaum bewohnt war. Wie Bibel und Grabung zusammenpassen, wird bis heute diskutiert.',
     category: 'archaeology',
     land: 'Palästina',
     lat: 31.8717,
@@ -1813,14 +1816,16 @@ const allUrsprungSites = <KartenOrt>[
       'UNESCO: Ancient Jericho/Tell es-Sultan | https://whc.unesco.org/en/list/1687',
     ],
     videos: ['4e4EOB2rB4Q'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Tell_es-sultan.jpg/960px-Tell_es-sultan.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Tell_es-sultan.jpg/960px-Tell_es-sultan.jpg',
   ),
   KartenOrt(
     name: 'Mohenjo-Daro',
     badge: 'Indus-Kultur',
     founded: 'um 2500 v. Chr., Industal',
     influence: 'Geplante Stadt mit Abwasser',
-    description: 'Mohenjo-Daro war eine der größten Städte der Bronzezeit. Die Straßen liefen schnurgerade, fast jedes Haus hatte ein Bad, und unter den Gassen lagen gemauerte Abwasserkanäle. Mitten in der Stadt steht das „Große Bad“, ein wasserdichtes Becken.\n\nDie Schrift der Indus-Kultur kann bis heute niemand lesen. Deshalb weiß man nicht, wie die Stadt regiert wurde oder woran ihre Bewohner glaubten. Um 1900 v. Chr. wurde sie verlassen. Forscher vermuten Veränderungen des Klimas und der Flüsse, Spuren eines Krieges fanden sie nicht.',
+    description:
+        'Mohenjo-Daro war eine der größten Städte der Bronzezeit. Die Straßen liefen schnurgerade, fast jedes Haus hatte ein Bad, und unter den Gassen lagen gemauerte Abwasserkanäle. Mitten in der Stadt steht das „Große Bad“, ein wasserdichtes Becken.\n\nDie Schrift der Indus-Kultur kann bis heute niemand lesen. Deshalb weiß man nicht, wie die Stadt regiert wurde oder woran ihre Bewohner glaubten. Um 1900 v. Chr. wurde sie verlassen. Forscher vermuten Veränderungen des Klimas und der Flüsse, Spuren eines Krieges fanden sie nicht.',
     category: 'archaeology',
     land: 'Pakistan',
     lat: 27.3292,
@@ -1859,14 +1864,16 @@ const allUrsprungSites = <KartenOrt>[
       'UNESCO: Archaeological Ruins at Moenjodaro | https://whc.unesco.org/en/list/138',
     ],
     videos: ['01Bd-JD_lc8'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Dancing_Girl_of_Mohenjo-daro.jpg/960px-Dancing_Girl_of_Mohenjo-daro.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Dancing_Girl_of_Mohenjo-daro.jpg/960px-Dancing_Girl_of_Mohenjo-daro.jpg',
   ),
   KartenOrt(
     name: 'Sacsayhuamán',
     badge: 'Inka',
     founded: 'ab etwa 1440 unter dem Inka Pachacútec, oberhalb von Cusco',
     influence: 'Riesige Steine ohne Mörtel',
-    description: 'Die Zickzackmauern von Sacsayhuamán bestehen aus Steinblöcken bis über 100 Tonnen, so genau aneinandergefügt, dass kein Messer dazwischenpasst. Gebaut wurden sie ohne Mörtel und ohne Eisenwerkzeug.\n\nWie die Inka das schafften, erklären Archäologen mit Rampen, Seilen, Hebeln und viel Arbeitskraft. Spanische Chronisten berichten von 20.000 Arbeitern. Andere vermuten eine viel ältere Kultur oder verloren gegangenes Wissen. In Steinbrüchen der Umgebung liegen aber halb fertige Blöcke mit Spuren genau dieser Arbeit.',
+    description:
+        'Die Zickzackmauern von Sacsayhuamán bestehen aus Steinblöcken bis über 100 Tonnen, so genau aneinandergefügt, dass kein Messer dazwischenpasst. Gebaut wurden sie ohne Mörtel und ohne Eisenwerkzeug.\n\nWie die Inka das schafften, erklären Archäologen mit Rampen, Seilen, Hebeln und viel Arbeitskraft. Spanische Chronisten berichten von 20.000 Arbeitern. Andere vermuten eine viel ältere Kultur oder verloren gegangenes Wissen. In Steinbrüchen der Umgebung liegen aber halb fertige Blöcke mit Spuren genau dieser Arbeit.',
     category: 'archaeology',
     land: 'Peru',
     lat: -13.5078,
@@ -1897,14 +1904,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Sacsayhuamán | https://de.wikipedia.org/wiki/Sacsayhuam%C3%A1n',
       'UNESCO: City of Cuzco | https://whc.unesco.org/en/list/273',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Sacsayhuam%C3%A1n%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_25.JPG/960px-Sacsayhuam%C3%A1n%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_25.JPG',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Sacsayhuam%C3%A1n%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_25.JPG/960px-Sacsayhuam%C3%A1n%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_25.JPG',
   ),
   KartenOrt(
     name: 'Groß-Simbabwe',
     badge: 'Great Zimbabwe',
     founded: 'etwa 1100 bis 1450, bei Masvingo',
     influence: 'Steinstadt im südlichen Afrika',
-    description: 'Die Ruinen von Groß-Simbabwe sind die größten alten Steinbauten südlich der Sahara. Bis zu 18.000 Menschen lebten hier. Die Mauern aus Granit sind ohne Mörtel aufgeschichtet und bis zu elf Meter hoch.\n\nDie weißen Kolonialherren behaupteten lange, Afrikaner könnten so etwas nicht gebaut haben, und sprachen von Phöniziern oder der Königin von Saba. Archäologen wiesen schon 1905 nach, dass die Vorfahren der Shona die Stadt erbauten. Das Land benannte sich 1980 nach ihr.',
+    description:
+        'Die Ruinen von Groß-Simbabwe sind die größten alten Steinbauten südlich der Sahara. Bis zu 18.000 Menschen lebten hier. Die Mauern aus Granit sind ohne Mörtel aufgeschichtet und bis zu elf Meter hoch.\n\nDie weißen Kolonialherren behaupteten lange, Afrikaner könnten so etwas nicht gebaut haben, und sprachen von Phöniziern oder der Königin von Saba. Archäologen wiesen schon 1905 nach, dass die Vorfahren der Shona die Stadt erbauten. Das Land benannte sich 1980 nach ihr.',
     category: 'archaeology',
     land: 'Simbabwe',
     lat: -20.2731,
@@ -1936,14 +1945,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Groß-Simbabwe | https://de.wikipedia.org/wiki/Gro%C3%9F-Simbabwe',
       'UNESCO: Great Zimbabwe National Monument | https://whc.unesco.org/en/list/364',
     ],
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/d9/Great-Zimbabwe-2.jpg',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/d/d9/Great-Zimbabwe-2.jpg',
   ),
   KartenOrt(
     name: 'Felsenkirchen von Lalibela',
     badge: 'Lalibela',
     founded: 'um 1200 unter König Lalibela',
     influence: 'Kirchen aus dem Fels geschlagen',
-    description: 'In Lalibela stehen elf Kirchen, die nicht gebaut, sondern aus dem Felsen herausgehauen wurden, von oben nach unten. Die bekannteste, Bete Giyorgis, hat die Form eines Kreuzes und liegt in einer zwölf Meter tiefen Grube.\n\nDie Überlieferung sagt, König Lalibela habe ein neues Jerusalem schaffen wollen, Engel hätten nachts mitgeholfen. Archäologen gehen davon aus, dass die Kirchen über längere Zeit entstanden und manche älter sind. Bis heute sind sie lebendige Kirchen, in denen täglich gebetet wird.',
+    description:
+        'In Lalibela stehen elf Kirchen, die nicht gebaut, sondern aus dem Felsen herausgehauen wurden, von oben nach unten. Die bekannteste, Bete Giyorgis, hat die Form eines Kreuzes und liegt in einer zwölf Meter tiefen Grube.\n\nDie Überlieferung sagt, König Lalibela habe ein neues Jerusalem schaffen wollen, Engel hätten nachts mitgeholfen. Archäologen gehen davon aus, dass die Kirchen über längere Zeit entstanden und manche älter sind. Bis heute sind sie lebendige Kirchen, in denen täglich gebetet wird.',
     category: 'archaeology',
     land: 'Äthiopien',
     lat: 12.0333,
@@ -1973,14 +1984,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Felsenkirchen von Lalibela | https://de.wikipedia.org/wiki/Felsenkirchen_von_Lalibela',
       'UNESCO: Rock-Hewn Churches, Lalibela | https://whc.unesco.org/en/list/18',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Bet_Giyorgis_church_Lalibela_01.jpg/960px-Bet_Giyorgis_church_Lalibela_01.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Bet_Giyorgis_church_Lalibela_01.jpg/960px-Bet_Giyorgis_church_Lalibela_01.jpg',
   ),
   KartenOrt(
     name: 'Aksum',
     badge: 'Aksum',
     founded: 'ab etwa 100 n. Chr. Hauptstadt eines Reiches, Nordäthiopien',
     influence: 'Stelen, Bundeslade, frühes Christentum',
-    description: 'Aksum war die Hauptstadt eines Handelsreiches, das Münzen prägte und mit Rom und Indien handelte. Um 330 wurde König Ezana Christ. Erhalten sind riesige Stelen aus Granit, die größte, heute umgestürzt, war 33 Meter lang.\n\nDie äthiopische Kirche sagt, in einer Kapelle in Aksum liege die Bundeslade aus der Bibel. Nur ein einziger Mönch darf sie sehen, er verlässt die Kapelle nie. Prüfen lässt sich das nicht. Historiker halten es für eine Überlieferung, die die Bedeutung Äthiopiens als christliches Land zeigt.',
+    description:
+        'Aksum war die Hauptstadt eines Handelsreiches, das Münzen prägte und mit Rom und Indien handelte. Um 330 wurde König Ezana Christ. Erhalten sind riesige Stelen aus Granit, die größte, heute umgestürzt, war 33 Meter lang.\n\nDie äthiopische Kirche sagt, in einer Kapelle in Aksum liege die Bundeslade aus der Bibel. Nur ein einziger Mönch darf sie sehen, er verlässt die Kapelle nie. Prüfen lässt sich das nicht. Historiker halten es für eine Überlieferung, die die Bedeutung Äthiopiens als christliches Land zeigt.',
     category: 'archaeology',
     land: 'Äthiopien',
     lat: 14.1213,
@@ -2011,14 +2024,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Aksum | https://de.wikipedia.org/wiki/Aksum',
       'UNESCO: Aksum | https://whc.unesco.org/en/list/15',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Maryam_Sion_in_Axum_Nebenbau_mit_der_Bundeslade_2010.jpg/960px-Maryam_Sion_in_Axum_Nebenbau_mit_der_Bundeslade_2010.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Maryam_Sion_in_Axum_Nebenbau_mit_der_Bundeslade_2010.jpg/960px-Maryam_Sion_in_Axum_Nebenbau_mit_der_Bundeslade_2010.jpg',
   ),
   KartenOrt(
     name: 'Skara Brae',
     badge: 'Orkney',
     founded: 'um 3180 bis 2500 v. Chr., Westküste von Mainland, Orkney',
     influence: 'Steinzeitdorf mit Möbeln',
-    description: 'Ein Sturm riss 1850 die Düne weg und legte ein Dorf aus der Steinzeit frei. Die acht Häuser sind so gut erhalten, dass man noch die Betten, Regale und Feuerstellen aus Stein sieht. Gänge mit Dächern verbinden die Häuser.\n\nSkara Brae ist älter als die Pyramiden von Gizeh. Die Bewohner lebten von Vieh, Fisch und Muscheln. Warum sie das Dorf verließen, ist unklar. Zur gleichen Zeit entstanden auf Orkney große Steinkreise, die zeigen, dass hier eine reiche Kultur lebte.',
+    description:
+        'Ein Sturm riss 1850 die Düne weg und legte ein Dorf aus der Steinzeit frei. Die acht Häuser sind so gut erhalten, dass man noch die Betten, Regale und Feuerstellen aus Stein sieht. Gänge mit Dächern verbinden die Häuser.\n\nSkara Brae ist älter als die Pyramiden von Gizeh. Die Bewohner lebten von Vieh, Fisch und Muscheln. Warum sie das Dorf verließen, ist unklar. Zur gleichen Zeit entstanden auf Orkney große Steinkreise, die zeigen, dass hier eine reiche Kultur lebte.',
     category: 'archaeology',
     land: 'Schottland',
     lat: 59.0486,
@@ -2050,14 +2065,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Skara Brae | https://de.wikipedia.org/wiki/Skara_Brae',
       'UNESCO: Heart of Neolithic Orkney | https://whc.unesco.org/en/list/514',
     ],
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/3/31/Orkney_Skara_Brae.jpg',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/3/31/Orkney_Skara_Brae.jpg',
   ),
   KartenOrt(
     name: 'Ring of Brodgar',
     badge: 'Orkney',
     founded: 'um 2500 bis 2000 v. Chr., zwischen zwei Seen auf Orkney',
     influence: 'Großer Steinkreis',
-    description: 'Der Ring of Brodgar ist einer der größten Steinkreise Großbritanniens. Ursprünglich standen hier etwa 60 Steine, 36 sind erhalten. Ein tiefer Graben, aus dem Fels gehauen, umgibt den Kreis.\n\nGleich daneben fanden Archäologen ab 2003 bei Ness of Brodgar große Gebäude mit bemalten Wänden. Manche nennen den Ort deshalb die Kathedrale der Steinzeit. Wozu der Kreis diente, ist offen. Viele vermuten Feste zu Sonnenwenden, sichere Belege für eine Ausrichtung gibt es aber nicht.',
+    description:
+        'Der Ring of Brodgar ist einer der größten Steinkreise Großbritanniens. Ursprünglich standen hier etwa 60 Steine, 36 sind erhalten. Ein tiefer Graben, aus dem Fels gehauen, umgibt den Kreis.\n\nGleich daneben fanden Archäologen ab 2003 bei Ness of Brodgar große Gebäude mit bemalten Wänden. Manche nennen den Ort deshalb die Kathedrale der Steinzeit. Wozu der Kreis diente, ist offen. Viele vermuten Feste zu Sonnenwenden, sichere Belege für eine Ausrichtung gibt es aber nicht.',
     category: 'archaeology',
     land: 'Schottland',
     lat: 59.0015,
@@ -2093,14 +2110,16 @@ const allUrsprungSites = <KartenOrt>[
       'Historic Environment Scotland: Ring of Brodgar | https://www.historicenvironment.scot/visit-a-place/places/ring-of-brodgar-stone-circle-and-henge/',
     ],
     videos: ['m2gMo7Q61Rk'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Orkney_Ring_of_Brodgar_03.jpg/960px-Orkney_Ring_of_Brodgar_03.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Orkney_Ring_of_Brodgar_03.jpg/960px-Orkney_Ring_of_Brodgar_03.jpg',
   ),
   KartenOrt(
     name: 'Chauvet-Höhle',
     badge: 'Chauvet',
     founded: 'Bilder vor etwa 36.000 Jahren, Ardèche',
     influence: 'Älteste große Höhlenmalerei',
-    description: 'Drei Höhlenforscher entdeckten 1994 in der Ardèche Bilder von Löwen, Nashörnern, Mammuts und Pferden. Datierungen ergaben ein Alter von rund 36.000 Jahren. Damit sind sie etwa doppelt so alt wie die Bilder von Lascaux und erstaunlich lebendig gemalt.\n\nDie Höhle ist für Besucher geschlossen, damit die Bilder erhalten bleiben. In der Nähe wurde 2015 eine genaue Nachbildung eröffnet. Was die Menschen der Eiszeit mit den Bildern ausdrücken wollten, weiß niemand. Manche Forscher denken an Rituale, andere an Geschichten oder an Jagd.',
+    description:
+        'Drei Höhlenforscher entdeckten 1994 in der Ardèche Bilder von Löwen, Nashörnern, Mammuts und Pferden. Datierungen ergaben ein Alter von rund 36.000 Jahren. Damit sind sie etwa doppelt so alt wie die Bilder von Lascaux und erstaunlich lebendig gemalt.\n\nDie Höhle ist für Besucher geschlossen, damit die Bilder erhalten bleiben. In der Nähe wurde 2015 eine genaue Nachbildung eröffnet. Was die Menschen der Eiszeit mit den Bildern ausdrücken wollten, weiß niemand. Manche Forscher denken an Rituale, andere an Geschichten oder an Jagd.',
     category: 'archaeology',
     land: 'Frankreich',
     lat: 44.3881,
@@ -2133,14 +2152,16 @@ const allUrsprungSites = <KartenOrt>[
       'UNESCO: Decorated Cave of Pont d’Arc, known as Grotte Chauvet | https://whc.unesco.org/en/list/1426',
     ],
     videos: ['GGEimzf1Ppg'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Chauvet%C2%B4s_cave_horses.jpg/960px-Chauvet%C2%B4s_cave_horses.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Chauvet%C2%B4s_cave_horses.jpg/960px-Chauvet%C2%B4s_cave_horses.jpg',
   ),
   KartenOrt(
     name: 'Höhle von Lascaux',
     badge: 'Lascaux',
     founded: 'Bilder vor etwa 17.000 Jahren, Vézère-Tal',
     influence: 'Höhlenbilder der Eiszeit',
-    description: 'Vier Jugendliche fanden die Höhle 1940, als ihr Hund in ein Loch fiel. An den Wänden sind fast 2.000 Bilder: Stiere, Hirsche, Pferde und rätselhafte Zeichen. Der Saal der Stiere zeigt Tiere von bis zu fünf Metern Länge.\n\nNach der Öffnung kamen so viele Besucher, dass Schimmel und Algen die Bilder angriffen. Seit 1963 ist die Höhle geschlossen. Besucher sehen eine genaue Kopie. Manche Forscher deuten einige Punkte als Sternbilder, etwa die Plejaden. Das ist eine Deutung, die nicht alle teilen.',
+    description:
+        'Vier Jugendliche fanden die Höhle 1940, als ihr Hund in ein Loch fiel. An den Wänden sind fast 2.000 Bilder: Stiere, Hirsche, Pferde und rätselhafte Zeichen. Der Saal der Stiere zeigt Tiere von bis zu fünf Metern Länge.\n\nNach der Öffnung kamen so viele Besucher, dass Schimmel und Algen die Bilder angriffen. Seit 1963 ist die Höhle geschlossen. Besucher sehen eine genaue Kopie. Manche Forscher deuten einige Punkte als Sternbilder, etwa die Plejaden. Das ist eine Deutung, die nicht alle teilen.',
     category: 'archaeology',
     land: 'Frankreich',
     lat: 45.0538,
@@ -2179,14 +2200,16 @@ const allUrsprungSites = <KartenOrt>[
       'UNESCO: Prehistoric Sites and Decorated Caves of the Vézère Valley | https://whc.unesco.org/en/list/85',
     ],
     videos: ['GSHMLy8kAJA'],
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/07/Lascaux2.jpg',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/0/07/Lascaux2.jpg',
   ),
   KartenOrt(
     name: 'Höhle von Altamira',
     badge: 'Altamira',
     founded: 'Bilder vor etwa 36.000 bis 13.000 Jahren, Kantabrien',
     influence: 'Die Sixtinische Kapelle der Eiszeit',
-    description: 'Die neunjährige María entdeckte 1879 mit ihrem Vater an der Decke der Höhle rote Bisons. Der Vater, Marcelino Sanz de Sautuola, veröffentlichte den Fund. Die Fachwelt hielt ihn für einen Fälscher, so gut waren die Bilder. Erst nach seinem Tod gaben die Forscher zu, dass er recht hatte.\n\nDie Bisons sind über Felsbuckel gemalt, so dass sie fast plastisch wirken. Die ältesten Zeichen sind rund 36.000 Jahre alt. Die Höhle ist für den Besucherstrom geschlossen. Nebenan steht ein Museum mit einer Kopie.',
+    description:
+        'Die neunjährige María entdeckte 1879 mit ihrem Vater an der Decke der Höhle rote Bisons. Der Vater, Marcelino Sanz de Sautuola, veröffentlichte den Fund. Die Fachwelt hielt ihn für einen Fälscher, so gut waren die Bilder. Erst nach seinem Tod gaben die Forscher zu, dass er recht hatte.\n\nDie Bisons sind über Felsbuckel gemalt, so dass sie fast plastisch wirken. Die ältesten Zeichen sind rund 36.000 Jahre alt. Die Höhle ist für den Besucherstrom geschlossen. Nebenan steht ein Museum mit einer Kopie.',
     category: 'archaeology',
     land: 'Spanien',
     lat: 43.3775,
@@ -2219,14 +2242,16 @@ const allUrsprungSites = <KartenOrt>[
       'UNESCO: Cave of Altamira and Paleolithic Cave Art of Northern Spain | https://whc.unesco.org/en/list/310',
     ],
     videos: ['dChXZMloYKk'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/18_Entrada_principal_del_Museo_de_Altamira.jpg/960px-18_Entrada_principal_del_Museo_de_Altamira.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/18_Entrada_principal_del_Museo_de_Altamira.jpg/960px-18_Entrada_principal_del_Museo_de_Altamira.jpg',
   ),
   KartenOrt(
     name: 'Nabta Playa',
     badge: 'Nabta',
     founded: 'Steinsetzung um 5000 v. Chr., Westwüste Ägyptens',
     influence: 'Steinkreis in der Wüste',
-    description: 'In der Wüste, rund 100 Kilometer westlich von Abu Simbel, legten Hirten vor etwa 7.000 Jahren einen kleinen Kreis aus Steinen und Reihen von Steinplatten an. Damals regnete es hier im Sommer, und ein flacher See füllte sich.\n\nForscher wie Fred Wendorf deuteten den Kreis als Kalender für die Sommersonnenwende. Damit wäre er älter als Stonehenge. Andere Fachleute halten die Ausrichtung für zu ungenau, um sie sicher zu deuten. Fest steht, dass die Menschen hier Rinder hielten und begruben.',
+    description:
+        'In der Wüste, rund 100 Kilometer westlich von Abu Simbel, legten Hirten vor etwa 7.000 Jahren einen kleinen Kreis aus Steinen und Reihen von Steinplatten an. Damals regnete es hier im Sommer, und ein flacher See füllte sich.\n\nForscher wie Fred Wendorf deuteten den Kreis als Kalender für die Sommersonnenwende. Damit wäre er älter als Stonehenge. Andere Fachleute halten die Ausrichtung für zu ungenau, um sie sicher zu deuten. Fest steht, dass die Menschen hier Rinder hielten und begruben.',
     category: 'archaeology',
     land: 'Ägypten',
     lat: 22.508,
@@ -2257,14 +2282,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Nabta Playa | https://en.wikipedia.org/wiki/Nabta_Playa',
       'Nature: Megaliths and Neolithic astronomy in southern Egypt (1998) | https://doi.org/10.1038/32898',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Calendar_aswan.JPG/960px-Calendar_aswan.JPG',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Calendar_aswan.JPG/960px-Calendar_aswan.JPG',
   ),
   KartenOrt(
     name: 'Sanxingdui',
     badge: 'Sanxingdui',
     founded: 'um 1200 v. Chr., bei Guanghan in Sichuan',
     influence: 'Bronzemasken einer unbekannten Kultur',
-    description: 'Bauern fanden 1929 Jadestücke, 1986 stießen Archäologen auf zwei Gruben voller Schätze: Masken aus Bronze mit weit vorstehenden Augen, ein vier Meter hoher Bronzebaum und Goldblech. Nichts davon gleicht der Kunst des übrigen alten China.\n\nDie Kultur hinterließ keine Schrift. Wer diese Menschen waren und warum sie ihre Schätze zerbrachen und vergruben, ist offen. Wegen der fremd wirkenden Gesichter tauchen sie oft in Videos über Außerirdische auf. Die Forscher sehen darin Bilder von Ahnen oder Göttern einer eigenen Kultur in Sichuan.',
+    description:
+        'Bauern fanden 1929 Jadestücke, 1986 stießen Archäologen auf zwei Gruben voller Schätze: Masken aus Bronze mit weit vorstehenden Augen, ein vier Meter hoher Bronzebaum und Goldblech. Nichts davon gleicht der Kunst des übrigen alten China.\n\nDie Kultur hinterließ keine Schrift. Wer diese Menschen waren und warum sie ihre Schätze zerbrachen und vergruben, ist offen. Wegen der fremd wirkenden Gesichter tauchen sie oft in Videos über Außerirdische auf. Die Forscher sehen darin Bilder von Ahnen oder Göttern einer eigenen Kultur in Sichuan.',
     category: 'archaeology',
     land: 'China',
     lat: 30.9936,
@@ -2296,14 +2323,16 @@ const allUrsprungSites = <KartenOrt>[
       'Sanxingdui Museum | https://www.sxd.cn/',
     ],
     videos: ['8i3CZW7RIyc'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Gold_Mask_%28%E9%BB%84%E9%87%91%E9%9D%A2%E7%BD%A9%29.jpg/960px-Gold_Mask_%28%E9%BB%84%E9%87%91%E9%9D%A2%E7%BD%A9%29.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Gold_Mask_%28%E9%BB%84%E9%87%91%E9%9D%A2%E7%BD%A9%29.jpg/960px-Gold_Mask_%28%E9%BB%84%E9%87%91%E9%9D%A2%E7%BD%A9%29.jpg',
   ),
   KartenOrt(
     name: 'Palast von Knossos',
     badge: 'Minoer',
     founded: 'Palast ab etwa 1900 v. Chr., Kreta',
     influence: 'Labyrinth und Minotaurus',
-    description: 'Knossos war das Zentrum der minoischen Kultur, der ersten Hochkultur Europas. Der Palast hatte Hunderte Räume, Wasserleitungen und bunte Wandbilder von Delfinen und Stierspringern. Aus ihm wurde in der Sage das Labyrinth des Minotaurus.\n\nArthur Evans grub ab 1900 und baute Teile des Palastes mit Beton wieder auf, so wie er ihn sich vorstellte. Das wird heute kritisiert, weil schwer zu sagen ist, was echt und was nachgebaut ist. Die Schrift Linear A der Minoer ist bis heute nicht entziffert.',
+    description:
+        'Knossos war das Zentrum der minoischen Kultur, der ersten Hochkultur Europas. Der Palast hatte Hunderte Räume, Wasserleitungen und bunte Wandbilder von Delfinen und Stierspringern. Aus ihm wurde in der Sage das Labyrinth des Minotaurus.\n\nArthur Evans grub ab 1900 und baute Teile des Palastes mit Beton wieder auf, so wie er ihn sich vorstellte. Das wird heute kritisiert, weil schwer zu sagen ist, was echt und was nachgebaut ist. Die Schrift Linear A der Minoer ist bis heute nicht entziffert.',
     category: 'archaeology',
     land: 'Griechenland',
     lat: 35.2979,
@@ -2336,14 +2365,16 @@ const allUrsprungSites = <KartenOrt>[
       'Griechisches Kulturministerium: Knossos | https://odysseus.culture.gr/h/3/eh351.jsp?obj_id=2369',
     ],
     videos: ['YVjCUXDGkTU'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Knossos_-_North_Portico_02.jpg/960px-Knossos_-_North_Portico_02.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Knossos_-_North_Portico_02.jpg/960px-Knossos_-_North_Portico_02.jpg',
   ),
   KartenOrt(
     name: 'Caral',
     badge: 'Caral',
     founded: 'um 2600 v. Chr., Supe-Tal nördlich von Lima',
     influence: 'Älteste Stadt Amerikas',
-    description: 'Caral ist so alt wie die Pyramiden von Gizeh. In der Wüste stehen sechs große Pyramiden aus Stein, runde vertiefte Plätze und Wohnviertel. Hier lebten etwa 3.000 Menschen, ohne Keramik und, soweit man weiß, ohne Krieg.\n\nGefunden wurden 32 Flöten aus Knochen von Pelikanen und Knoten-Schnüre, die vielleicht Zahlen festhielten. Die Archäologin Ruth Shady hat die Stadt seit 1994 freigelegt. Ihr Fund zeigt, dass in Amerika Städte genauso früh entstanden wie in Mesopotamien und Ägypten.',
+    description:
+        'Caral ist so alt wie die Pyramiden von Gizeh. In der Wüste stehen sechs große Pyramiden aus Stein, runde vertiefte Plätze und Wohnviertel. Hier lebten etwa 3.000 Menschen, ohne Keramik und, soweit man weiß, ohne Krieg.\n\nGefunden wurden 32 Flöten aus Knochen von Pelikanen und Knoten-Schnüre, die vielleicht Zahlen festhielten. Die Archäologin Ruth Shady hat die Stadt seit 1994 freigelegt. Ihr Fund zeigt, dass in Amerika Städte genauso früh entstanden wie in Mesopotamien und Ägypten.',
     category: 'archaeology',
     land: 'Peru',
     lat: -10.8917,
@@ -2381,14 +2412,16 @@ const allUrsprungSites = <KartenOrt>[
       'UNESCO: Sacred City of Caral-Supe | https://whc.unesco.org/en/list/1269',
     ],
     videos: ['iL3Y81HPh3I'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/PeruCaral01.jpg/960px-PeruCaral01.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/PeruCaral01.jpg/960px-PeruCaral01.jpg',
   ),
   KartenOrt(
     name: 'Cahokia',
     badge: 'Mississippi-Kultur',
     founded: 'um 1050 bis 1350, bei St. Louis',
     influence: 'Größte Stadt nördlich von Mexiko',
-    description: 'Um 1100 lebten in Cahokia vermutlich mehr Menschen als damals in London. Über 100 Erdhügel standen hier, der größte, Monks Mound, ist 30 Meter hoch und hat eine größere Grundfläche als die Cheops-Pyramide.\n\nArchäologen fanden Kreise aus Holzpfosten, die nach Sonnenaufgängen ausgerichtet waren, man nennt sie „Woodhenge“. In einem Grab lagen Hunderte Menschen, wohl Opfer bei einer Bestattung. Um 1350 war die Stadt verlassen. Die Gründe werden noch erforscht, vermutet werden Überschwemmungen und Streit.',
+    description:
+        'Um 1100 lebten in Cahokia vermutlich mehr Menschen als damals in London. Über 100 Erdhügel standen hier, der größte, Monks Mound, ist 30 Meter hoch und hat eine größere Grundfläche als die Cheops-Pyramide.\n\nArchäologen fanden Kreise aus Holzpfosten, die nach Sonnenaufgängen ausgerichtet waren, man nennt sie „Woodhenge“. In einem Grab lagen Hunderte Menschen, wohl Opfer bei einer Bestattung. Um 1350 war die Stadt verlassen. Die Gründe werden noch erforscht, vermutet werden Überschwemmungen und Streit.',
     category: 'archaeology',
     land: 'USA',
     lat: 38.6547,
@@ -2420,14 +2453,16 @@ const allUrsprungSites = <KartenOrt>[
       'UNESCO: Cahokia Mounds State Historic Site | https://whc.unesco.org/en/list/198',
     ],
     videos: ['UwFPCbIZUdA'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Monks_Mound_in_July.JPG/960px-Monks_Mound_in_July.JPG',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Monks_Mound_in_July.JPG/960px-Monks_Mound_in_July.JPG',
   ),
   KartenOrt(
     name: 'Nan Madol',
     badge: 'Nan Madol',
     founded: 'ab etwa 1180, vor der Insel Pohnpei',
     influence: 'Stadt aus Basaltsäulen im Meer',
-    description: 'Vor der Küste von Pohnpei liegen fast 100 künstliche Inseln, gebaut aus Säulen von Basalt, die wie Baumstämme kreuzweise gestapelt sind. Hier herrschten die Saudeleur über die Insel. Die Bauten wiegen zusammen mehr als 700.000 Tonnen.\n\nWie die Steine von der anderen Seite der Insel herkamen, erzählt eine Sage: Zwei Zauberer hätten sie fliegen lassen. Archäologen vermuten Flöße und viel Arbeit über Generationen. Daten zeigen, dass die großen Bauten ab dem 12. Jahrhundert entstanden. Die Anlage zerfällt, Mangroven wachsen in die Kanäle.',
+    description:
+        'Vor der Küste von Pohnpei liegen fast 100 künstliche Inseln, gebaut aus Säulen von Basalt, die wie Baumstämme kreuzweise gestapelt sind. Hier herrschten die Saudeleur über die Insel. Die Bauten wiegen zusammen mehr als 700.000 Tonnen.\n\nWie die Steine von der anderen Seite der Insel herkamen, erzählt eine Sage: Zwei Zauberer hätten sie fliegen lassen. Archäologen vermuten Flöße und viel Arbeit über Generationen. Daten zeigen, dass die großen Bauten ab dem 12. Jahrhundert entstanden. Die Anlage zerfällt, Mangroven wachsen in die Kanäle.',
     category: 'archaeology',
     land: 'Mikronesien',
     lat: 6.8447,
@@ -2457,14 +2492,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Nan Madol | https://de.wikipedia.org/wiki/Nan_Madol',
       'UNESCO: Nan Madol | https://whc.unesco.org/en/list/1503',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Nan_madol.jpg/960px-Nan_madol.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Nan_madol.jpg/960px-Nan_madol.jpg',
   ),
   KartenOrt(
     name: 'Unterirdische Stadt Derinkuyu',
     badge: 'Kappadokien',
     founded: 'erste Gänge wohl vor etwa 2.800 Jahren, Kappadokien',
     influence: 'Zuflucht unter der Erde',
-    description: 'Unter dem Ort Derinkuyu reichen Gänge und Räume über 18 Stockwerke bis zu 85 Meter tief. Bis zu 20.000 Menschen konnten sich hier mit ihren Tieren verstecken. Es gibt Ställe, Weinpressen, Brunnen, eine Kapelle und Schächte für frische Luft.\n\nDer weiche Tuffstein ließ sich leicht aushöhlen. Wer begann, ist unklar, genannt werden die Phryger. Im byzantinischen Reich flohen Christen hier vor Überfällen. Entdeckt wurde die Stadt 1963, als ein Mann beim Umbau seines Hauses eine Wand durchbrach.',
+    description:
+        'Unter dem Ort Derinkuyu reichen Gänge und Räume über 18 Stockwerke bis zu 85 Meter tief. Bis zu 20.000 Menschen konnten sich hier mit ihren Tieren verstecken. Es gibt Ställe, Weinpressen, Brunnen, eine Kapelle und Schächte für frische Luft.\n\nDer weiche Tuffstein ließ sich leicht aushöhlen. Wer begann, ist unklar, genannt werden die Phryger. Im byzantinischen Reich flohen Christen hier vor Überfällen. Entdeckt wurde die Stadt 1963, als ein Mann beim Umbau seines Hauses eine Wand durchbrach.',
     category: 'archaeology',
     land: 'Türkei',
     lat: 38.3735,
@@ -2495,14 +2532,16 @@ const allUrsprungSites = <KartenOrt>[
       'UNESCO: Göreme National Park and the Rock Sites of Cappadocia | https://whc.unesco.org/en/list/357',
     ],
     videos: ['Qc5B7mq5EcE'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Derinkuyu%2C_Underground_City_27.jpg/960px-Derinkuyu%2C_Underground_City_27.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Derinkuyu%2C_Underground_City_27.jpg/960px-Derinkuyu%2C_Underground_City_27.jpg',
   ),
   KartenOrt(
     name: 'Kreisgrabenanlage von Goseck',
     badge: 'Goseck',
     founded: 'um 4800 v. Chr., bei Weißenfels in Sachsen-Anhalt',
     influence: 'Sonnenkalender der Jungsteinzeit',
-    description: 'Auf einem Acker in Sachsen-Anhalt fiel 1991 bei Luftbildern ein Kreis auf. Grabungen zeigten eine Anlage aus Graben und zwei Palisaden mit drei Toren. Zwei davon zeigen genau dorthin, wo zur Wintersonnenwende die Sonne auf- und untergeht.\n\nDamit gilt Goseck als einer der ältesten bekannten Sonnenkalender der Welt, rund 7.000 Jahre alt. Die Palisaden wurden 2005 nachgebaut. Gefunden wurden auch Knochen und Reste von Feuern, die auf Feste oder Opfer hindeuten.',
+    description:
+        'Auf einem Acker in Sachsen-Anhalt fiel 1991 bei Luftbildern ein Kreis auf. Grabungen zeigten eine Anlage aus Graben und zwei Palisaden mit drei Toren. Zwei davon zeigen genau dorthin, wo zur Wintersonnenwende die Sonne auf- und untergeht.\n\nDamit gilt Goseck als einer der ältesten bekannten Sonnenkalender der Welt, rund 7.000 Jahre alt. Die Palisaden wurden 2005 nachgebaut. Gefunden wurden auch Knochen und Reste von Feuern, die auf Feste oder Opfer hindeuten.',
     category: 'archaeology',
     land: 'Deutschland',
     lat: 51.1983,
@@ -2534,14 +2573,16 @@ const allUrsprungSites = <KartenOrt>[
       'Sonnenobservatorium Goseck | https://www.sonnenobservatorium-goseck.info/',
     ],
     videos: ['nq7mU2K7HQE'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Tafeln-Goseck.jpg/960px-Tafeln-Goseck.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Tafeln-Goseck.jpg/960px-Tafeln-Goseck.jpg',
   ),
   KartenOrt(
     name: 'Mittelberg und die Himmelsscheibe von Nebra',
     badge: 'Nebra',
     founded: 'vergraben um 1600 v. Chr., Mittelberg bei Nebra',
     influence: 'Älteste konkrete Darstellung des Himmels',
-    description: 'Raubgräber fanden 1999 auf dem Mittelberg eine Bronzescheibe mit Sonne, Mond und Sternen aus Gold. Die Polizei stellte sie 2002 bei einer fingierten Übergabe in Basel sicher. Die Scheibe gilt als älteste konkrete Darstellung des Himmels.\n\nDie sieben Punkte werden als Plejaden gedeutet. Zwei goldene Bögen am Rand zeigen die Spanne zwischen den Sonnenuntergängen zur Sommer- und Wintersonnenwende, gesehen vom Mittelberg. Ein Streit über das Alter wurde 2020 geführt. Die meisten Forscher bleiben bei der Bronzezeit.',
+    description:
+        'Raubgräber fanden 1999 auf dem Mittelberg eine Bronzescheibe mit Sonne, Mond und Sternen aus Gold. Die Polizei stellte sie 2002 bei einer fingierten Übergabe in Basel sicher. Die Scheibe gilt als älteste konkrete Darstellung des Himmels.\n\nDie sieben Punkte werden als Plejaden gedeutet. Zwei goldene Bögen am Rand zeigen die Spanne zwischen den Sonnenuntergängen zur Sommer- und Wintersonnenwende, gesehen vom Mittelberg. Ein Streit über das Alter wurde 2020 geführt. Die meisten Forscher bleiben bei der Bronzezeit.',
     category: 'archaeology',
     land: 'Deutschland',
     lat: 51.2839,
@@ -2573,14 +2614,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Himmelsscheibe von Nebra | https://de.wikipedia.org/wiki/Himmelsscheibe_von_Nebra',
       'Landesmuseum für Vorgeschichte Halle: Himmelsscheibe | https://www.landesmuseum-vorgeschichte.de/himmelsscheibe-von-nebra.html',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Himmelsscheibe.Nebra.vorne.P1034154.jpg/960px-Himmelsscheibe.Nebra.vorne.P1034154.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Himmelsscheibe.Nebra.vorne.P1034154.jpg/960px-Himmelsscheibe.Nebra.vorne.P1034154.jpg',
   ),
   KartenOrt(
     name: 'Hypogäum von Ħal Saflieni',
     badge: 'Hypogäum',
     founded: 'um 4000 bis 2500 v. Chr., Paola auf Malta',
     influence: 'Unterirdischer Tempel mit Klang',
-    description: 'Arbeiter stießen 1902 beim Bau einer Zisterne auf eine unterirdische Anlage, aus dem Fels gehauen, auf drei Ebenen. Sie war Grab und Heiligtum zugleich, man fand Reste von etwa 7.000 Menschen und die Figur der „Schlafenden Frau“.\n\nIn einem Raum, dem „Orakelraum“, trägt eine tiefe Stimme weit durch die Anlage. Manche Forscher messen Klang um 110 Hertz und vermuten, dass er die Menschen in einen anderen Zustand versetzte. Das ist eine Deutung, nicht gesichert. Nur zehn Besucher pro Stunde dürfen hinein.',
+    description:
+        'Arbeiter stießen 1902 beim Bau einer Zisterne auf eine unterirdische Anlage, aus dem Fels gehauen, auf drei Ebenen. Sie war Grab und Heiligtum zugleich, man fand Reste von etwa 7.000 Menschen und die Figur der „Schlafenden Frau“.\n\nIn einem Raum, dem „Orakelraum“, trägt eine tiefe Stimme weit durch die Anlage. Manche Forscher messen Klang um 110 Hertz und vermuten, dass er die Menschen in einen anderen Zustand versetzte. Das ist eine Deutung, nicht gesichert. Nur zehn Besucher pro Stunde dürfen hinein.',
     category: 'archaeology',
     land: 'Malta',
     lat: 35.8696,
@@ -2617,14 +2660,16 @@ const allUrsprungSites = <KartenOrt>[
       'UNESCO: Ħal Saflieni Hypogeum | https://whc.unesco.org/en/list/130',
     ],
     videos: ['d8pelF6kT0k'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Malta_04_Hypogeum_Hal_Saflieni.jpg/960px-Malta_04_Hypogeum_Hal_Saflieni.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Malta_04_Hypogeum_Hal_Saflieni.jpg/960px-Malta_04_Hypogeum_Hal_Saflieni.jpg',
   ),
   KartenOrt(
     name: 'Blombos-Höhle',
     badge: 'Blombos',
     founded: 'Funde vor etwa 100.000 bis 70.000 Jahren, Südküste Südafrikas',
     influence: 'Älteste Zeichnung der Menschheit',
-    description: 'In einer kleinen Höhle über dem Meer fanden Forscher Ocker-Stücke mit eingeritztem Gittermuster, rund 75.000 Jahre alt. 2018 berichteten sie von einem Stein mit einer Zeichnung aus roten Linien, etwa 73.000 Jahre alt, die älteste bekannte Zeichnung.\n\nAuch eine Werkstatt für Farbe wurde gefunden, 100.000 Jahre alt, und durchbohrte Muscheln, die als Schmuck getragen wurden. Die Funde zeigen, dass Menschen in Afrika lange vor der Eiszeitkunst Europas in Zeichen dachten.',
+    description:
+        'In einer kleinen Höhle über dem Meer fanden Forscher Ocker-Stücke mit eingeritztem Gittermuster, rund 75.000 Jahre alt. 2018 berichteten sie von einem Stein mit einer Zeichnung aus roten Linien, etwa 73.000 Jahre alt, die älteste bekannte Zeichnung.\n\nAuch eine Werkstatt für Farbe wurde gefunden, 100.000 Jahre alt, und durchbohrte Muscheln, die als Schmuck getragen wurden. Die Funde zeigen, dass Menschen in Afrika lange vor der Eiszeitkunst Europas in Zeichen dachten.',
     category: 'archaeology',
     land: 'Südafrika',
     lat: -34.4141,
@@ -2662,7 +2707,8 @@ const allUrsprungSites = <KartenOrt>[
     badge: 'Mungo',
     founded: 'Gräber vor etwa 40.000 Jahren, New South Wales',
     influence: 'Älteste Bestattungen Australiens',
-    description: 'Am ausgetrockneten Mungo-See fand der Geologe Jim Bowler 1968 und 1974 die Reste von zwei Menschen, „Mungo Lady“ und „Mungo Man“, beide etwa 40.000 Jahre alt. Der Mann war mit rotem Ocker bestreut worden, eines der ältesten Zeichen für einen Totenbrauch.\n\nFür die Aborigines ist der Fund ein Beweis dafür, wie lange ihre Vorfahren schon hier leben. Nach langem Streit wurden die Gebeine 2017 und 2022 an die Gemeinschaften zurückgegeben und wieder in der Erde bestattet.',
+    description:
+        'Am ausgetrockneten Mungo-See fand der Geologe Jim Bowler 1968 und 1974 die Reste von zwei Menschen, „Mungo Lady“ und „Mungo Man“, beide etwa 40.000 Jahre alt. Der Mann war mit rotem Ocker bestreut worden, eines der ältesten Zeichen für einen Totenbrauch.\n\nFür die Aborigines ist der Fund ein Beweis dafür, wie lange ihre Vorfahren schon hier leben. Nach langem Streit wurden die Gebeine 2017 und 2022 an die Gemeinschaften zurückgegeben und wieder in der Erde bestattet.',
     category: 'archaeology',
     land: 'Australien',
     lat: -33.7489,
@@ -2693,14 +2739,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Mungo-Nationalpark | https://de.wikipedia.org/wiki/Mungo-Nationalpark',
       'UNESCO: Willandra Lakes Region | https://whc.unesco.org/en/list/167',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Mungo_Great_Wall.JPG/960px-Mungo_Great_Wall.JPG',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Mungo_Great_Wall.JPG/960px-Mungo_Great_Wall.JPG',
   ),
   KartenOrt(
     name: 'Dogon in Bandiagara',
     badge: 'Dogon',
     founded: 'seit etwa dem 15. Jahrhundert an der Felswand von Bandiagara',
     influence: 'Masken, Sterne, Sirius',
-    description: 'Die Dogon leben in Dörfern an und unter einer 150 Kilometer langen Felswand. Bekannt sind ihre Maskentänze und ihre Speicher aus Lehm. Alle 60 Jahre feiern sie das große Fest Sigui.\n\nDie französischen Forscher Marcel Griaule und Germaine Dieterlen schrieben 1950, die Dogon wüssten von einem unsichtbaren Begleitstern des Sirius. Daraus entstand die Behauptung, Außerirdische hätten es ihnen erzählt. Der Forscher Walter van Beek fand bei späteren Besuchen kein solches Wissen. Vermutlich floss Wissen der Forscher selbst in die Gespräche ein.',
+    description:
+        'Die Dogon leben in Dörfern an und unter einer 150 Kilometer langen Felswand. Bekannt sind ihre Maskentänze und ihre Speicher aus Lehm. Alle 60 Jahre feiern sie das große Fest Sigui.\n\nDie französischen Forscher Marcel Griaule und Germaine Dieterlen schrieben 1950, die Dogon wüssten von einem unsichtbaren Begleitstern des Sirius. Daraus entstand die Behauptung, Außerirdische hätten es ihnen erzählt. Der Forscher Walter van Beek fand bei späteren Besuchen kein solches Wissen. Vermutlich floss Wissen der Forscher selbst in die Gespräche ein.',
     category: 'tradition',
     land: 'Mali',
     lat: 14.1675,
@@ -2733,14 +2781,16 @@ const allUrsprungSites = <KartenOrt>[
       'van Beek: Dogon Restudied (1991) | https://doi.org/10.1086/203945',
     ],
     videos: ['cqWARAmwO2U'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Landscape_Dogon_Mali.png/960px-Landscape_Dogon_Mali.png',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Landscape_Dogon_Mali.png/960px-Landscape_Dogon_Mali.png',
   ),
   KartenOrt(
     name: 'Kogi in der Sierra Nevada de Santa Marta',
     badge: 'Kogi',
     founded: 'Nachfahren der Tairona, Gebirge an der Karibikküste',
     influence: 'Die „älteren Brüder“',
-    description: 'Die Kogi leben in einem Gebirge, das vom Meer bis auf fast 5.800 Meter steigt. Sie nennen sich die älteren Brüder der Menschheit und sehen ihre Aufgabe darin, die Welt im Gleichgewicht zu halten. Ihre Priester, die Mamos, lernen dafür von klein auf in Dunkelheit.\n\n1990 ließen sie den Filmer Alan Ereira zu sich kommen, um eine Warnung zu senden: Die jüngeren Brüder zerstörten die Natur, das zeige sich an ihren Bergen. Die Gletscher dort schmelzen tatsächlich. Den Zugang zu ihrem Land halten die Kogi eng.',
+    description:
+        'Die Kogi leben in einem Gebirge, das vom Meer bis auf fast 5.800 Meter steigt. Sie nennen sich die älteren Brüder der Menschheit und sehen ihre Aufgabe darin, die Welt im Gleichgewicht zu halten. Ihre Priester, die Mamos, lernen dafür von klein auf in Dunkelheit.\n\n1990 ließen sie den Filmer Alan Ereira zu sich kommen, um eine Warnung zu senden: Die jüngeren Brüder zerstörten die Natur, das zeige sich an ihren Bergen. Die Gletscher dort schmelzen tatsächlich. Den Zugang zu ihrem Land halten die Kogi eng.',
     category: 'tradition',
     land: 'Kolumbien',
     lat: 10.8664,
@@ -2770,14 +2820,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Kogi | https://de.wikipedia.org/wiki/Kogi',
       'BBC: From the Heart of the World (1990), Hintergrund | https://www.bbc.co.uk/programmes/',
     ],
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/4d/Kogisiedlung.jpg',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/4/4d/Kogisiedlung.jpg',
   ),
   KartenOrt(
     name: 'Wirikuta der Wixárika',
     badge: 'Wixárika',
     founded: 'Pilgerweg seit Jahrhunderten, Wüste von San Luis Potosí',
     influence: 'Heilige Wüste, Peyote',
-    description: 'Jedes Jahr pilgern die Wixárika, früher Huichol genannt, Hunderte Kilometer aus den Bergen in die Wüste von Wirikuta. Hier ist nach ihrem Glauben die Sonne geboren. Sie sammeln Peyote, einen Kaktus, der für sie heilig ist und in ihren Festen gegessen wird.\n\n2010 erhielt eine kanadische Firma Rechte zum Silberabbau in Wirikuta. Nach Protesten im ganzen Land wurde ein Teil des Gebiets geschützt. Die Wixárika sind auch bekannt für ihre Bilder aus Garn und Perlen, die Visionen zeigen.',
+    description:
+        'Jedes Jahr pilgern die Wixárika, früher Huichol genannt, Hunderte Kilometer aus den Bergen in die Wüste von Wirikuta. Hier ist nach ihrem Glauben die Sonne geboren. Sie sammeln Peyote, einen Kaktus, der für sie heilig ist und in ihren Festen gegessen wird.\n\n2010 erhielt eine kanadische Firma Rechte zum Silberabbau in Wirikuta. Nach Protesten im ganzen Land wurde ein Teil des Gebiets geschützt. Die Wixárika sind auch bekannt für ihre Bilder aus Garn und Perlen, die Visionen zeigen.',
     category: 'tradition',
     land: 'Mexiko',
     lat: 23.6897,
@@ -2807,14 +2859,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Wirikuta | https://en.wikipedia.org/wiki/Wirikuta',
       'UNESCO Tentative List: Huichol Route through the Sacred Sites to Huiricuta | https://whc.unesco.org/en/tentativelists/5170/',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/La_peregrinaci%C3%B3n_a_Wirikuta_de_los_wixaritari.jpg/960px-La_peregrinaci%C3%B3n_a_Wirikuta_de_los_wixaritari.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/La_peregrinaci%C3%B3n_a_Wirikuta_de_los_wixaritari.jpg/960px-La_peregrinaci%C3%B3n_a_Wirikuta_de_los_wixaritari.jpg',
   ),
   KartenOrt(
     name: 'Sámi in Kautokeino',
     badge: 'Sámi',
     founded: 'Rentierzucht seit Jahrhunderten, Finnmark',
     influence: 'Joik, Rentiere, Noaidi',
-    description: 'Kautokeino ist das Herz Sápmis, des Landes der Sámi in Norwegen. Fast alle Einwohner sprechen Samisch, viele leben von Rentieren. Hier sitzen die samische Hochschule und ein samisches Theater.\n\nDie alten Schamanen hießen Noaidi. Sie trommelten auf bemalten Trommeln, um mit den Geistern zu reden. Missionare verbrannten im 17. und 18. Jahrhundert viele dieser Trommeln. Erhalten blieb der Joik, ein Gesang, der nicht über jemanden singt, sondern ihn darstellt. Er war lange verboten.',
+    description:
+        'Kautokeino ist das Herz Sápmis, des Landes der Sámi in Norwegen. Fast alle Einwohner sprechen Samisch, viele leben von Rentieren. Hier sitzen die samische Hochschule und ein samisches Theater.\n\nDie alten Schamanen hießen Noaidi. Sie trommelten auf bemalten Trommeln, um mit den Geistern zu reden. Missionare verbrannten im 17. und 18. Jahrhundert viele dieser Trommeln. Erhalten blieb der Joik, ein Gesang, der nicht über jemanden singt, sondern ihn darstellt. Er war lange verboten.',
     category: 'tradition',
     land: 'Norwegen',
     lat: 69.0097,
@@ -2845,14 +2899,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Kautokeino | https://de.wikipedia.org/wiki/Kautokeino',
       'Sámediggi, samisches Parlament | https://sametinget.no/',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/DSC02291_%2830833676408%29.jpg/960px-DSC02291_%2830833676408%29.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/DSC02291_%2830833676408%29.jpg/960px-DSC02291_%2830833676408%29.jpg',
   ),
   KartenOrt(
     name: 'Upopoy der Ainu',
     badge: 'Ainu',
     founded: '2020 eröffnet, am Poroto-See in Shiraoi auf Hokkaidō',
     influence: 'Kultur der Ainu',
-    description: 'Die Ainu lebten lange vor den Japanern auf Hokkaidō. Sie verehrten Kamuy, Wesen in Tieren, Pflanzen und Dingen. Der Bär galt als besonderer Gast der Götter. Japan verbot ihre Sprache und Bräuche im 19. Jahrhundert.\n\nErst 2019 erkannte Japan die Ainu per Gesetz als eigenes Volk an. 2020 eröffnete Upopoy, ein Museum und Ort der Begegnung, wo Ainu Tänze, Lieder und Handwerk zeigen. Ihre Sprache sprechen nur noch wenige. Ainu-Verbände fordern auch die Rückgabe von Gebeinen aus Universitäten.',
+    description:
+        'Die Ainu lebten lange vor den Japanern auf Hokkaidō. Sie verehrten Kamuy, Wesen in Tieren, Pflanzen und Dingen. Der Bär galt als besonderer Gast der Götter. Japan verbot ihre Sprache und Bräuche im 19. Jahrhundert.\n\nErst 2019 erkannte Japan die Ainu per Gesetz als eigenes Volk an. 2020 eröffnete Upopoy, ein Museum und Ort der Begegnung, wo Ainu Tänze, Lieder und Handwerk zeigen. Ihre Sprache sprechen nur noch wenige. Ainu-Verbände fordern auch die Rückgabe von Gebeinen aus Universitäten.',
     category: 'tradition',
     land: 'Japan',
     lat: 42.5613,
@@ -2883,14 +2939,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: National Ainu Museum | https://en.wikipedia.org/wiki/National_Ainu_Museum',
       'Upopoy, eigene Seite | https://ainu-upopoy.jp/en/',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/National_Ainu_Museum_20260822a.jpg/960px-National_Ainu_Museum_20260822a.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/National_Ainu_Museum_20260822a.jpg/960px-National_Ainu_Museum_20260822a.jpg',
   ),
   KartenOrt(
     name: 'Schamanen in Tuwa',
     badge: 'Tuwa',
     founded: 'Gesellschaft Dungur 1993 in Kysyl gegründet',
     influence: 'Kehlgesang, Schamanentum',
-    description: 'Tuwa liegt in Südsibirien an der Grenze zur Mongolei. In der Sowjetzeit wurden Schamanen verfolgt. Nach 1991 kehrten sie zurück. In der Hauptstadt Kysyl gibt es heute Häuser, in denen Schamanen offen beraten und heilen.\n\nWeltberühmt ist der Kehlgesang Chöömej, bei dem ein Sänger zwei Töne zugleich erzeugt. Er ahmt Wind, Wasser und Tiere nach. Der Ethnologe Mongusch Kenin-Lopsan sammelte die alten Gesänge und gründete die Gesellschaft der Schamanen.',
+    description:
+        'Tuwa liegt in Südsibirien an der Grenze zur Mongolei. In der Sowjetzeit wurden Schamanen verfolgt. Nach 1991 kehrten sie zurück. In der Hauptstadt Kysyl gibt es heute Häuser, in denen Schamanen offen beraten und heilen.\n\nWeltberühmt ist der Kehlgesang Chöömej, bei dem ein Sänger zwei Töne zugleich erzeugt. Er ahmt Wind, Wasser und Tiere nach. Der Ethnologe Mongusch Kenin-Lopsan sammelte die alten Gesänge und gründete die Gesellschaft der Schamanen.',
     category: 'tradition',
     land: 'Russland',
     lat: 51.7167,
@@ -2920,14 +2978,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Kysyl | https://de.wikipedia.org/wiki/Kysyl',
       'Wikipedia: Tuwinischer Kehlgesang | https://de.wikipedia.org/wiki/Ch%C3%B6%C3%B6mej',
     ],
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/7/74/Jurte_der_tuvinischen_Reiternomaden_in_der_Steppe_bei_Kyzyl.jpg',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/7/74/Jurte_der_tuvinischen_Reiternomaden_in_der_Steppe_bei_Kyzyl.jpg',
   ),
   KartenOrt(
     name: 'Haida Gwaii',
     badge: 'Haida',
     founded: 'Land der Haida seit mindestens 12.500 Jahren',
     influence: 'Totempfähle, Rabe',
-    description: 'Auf den Inseln vor der Küste British Columbias leben die Haida. Bekannt sind sie für ihre Totempfähle und Langhäuser. In ihren Geschichten bringt der Rabe den Menschen das Licht und öffnet eine Muschel, aus der die ersten Menschen kriechen.\n\nIn SGang Gwaay stehen noch alte Pfähle, die man langsam verfallen lässt, so wie es die Haida wollen. Die Pocken töteten im 19. Jahrhundert die meisten Haida. Heute verwalten sie ihre Inseln gemeinsam mit Kanada, 2010 wurde der alte Name offiziell.',
+    description:
+        'Auf den Inseln vor der Küste British Columbias leben die Haida. Bekannt sind sie für ihre Totempfähle und Langhäuser. In ihren Geschichten bringt der Rabe den Menschen das Licht und öffnet eine Muschel, aus der die ersten Menschen kriechen.\n\nIn SGang Gwaay stehen noch alte Pfähle, die man langsam verfallen lässt, so wie es die Haida wollen. Die Pocken töteten im 19. Jahrhundert die meisten Haida. Heute verwalten sie ihre Inseln gemeinsam mit Kanada, 2010 wurde der alte Name offiziell.',
     category: 'tradition',
     land: 'Kanada',
     lat: 53.25,
@@ -2958,14 +3018,16 @@ const allUrsprungSites = <KartenOrt>[
       'UNESCO: SGang Gwaay | https://whc.unesco.org/en/list/157',
     ],
     videos: ['BTZ9Fwu-l00'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Haida_Gwaii_%28Queen_Charlotte_Islands%29_-_Graham_Island_-_scenes_around_the_Haida_Heritage_centre_-_the_museum_buildings_-_%2821533671266%29.jpg/960px-Haida_Gwaii_%28Queen_Charlotte_Islands%29_-_Graham_Island_-_scenes_around_the_Haida_Heritage_centre_-_the_museum_buildings_-_%2821533671266%29.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Haida_Gwaii_%28Queen_Charlotte_Islands%29_-_Graham_Island_-_scenes_around_the_Haida_Heritage_centre_-_the_museum_buildings_-_%2821533671266%29.jpg/960px-Haida_Gwaii_%28Queen_Charlotte_Islands%29_-_Graham_Island_-_scenes_around_the_Haida_Heritage_centre_-_the_museum_buildings_-_%2821533671266%29.jpg',
   ),
   KartenOrt(
     name: 'Canyon de Chelly der Diné',
     badge: 'Navajo',
     founded: 'Heimat der Diné seit dem 18. Jahrhundert, Arizona',
     influence: 'Heilige Schlucht, Sandbilder',
-    description: 'Im Canyon de Chelly leben bis heute Familien der Diné, wie sich die Navajo selbst nennen. Der Felsturm Spider Rock ist nach ihrer Überlieferung das Haus der Spinnenfrau, die den Menschen das Weben lehrte. In den Felswänden liegen ältere Dörfer der Anasazi.\n\n1864 trieb die US-Armee die Diné aus dem Canyon. Auf dem „Langen Marsch“ starben Hunderte. Vier Jahre später durften sie zurück. Ihre Heiler legen Sandbilder für Heilungen und zerstören sie danach wieder. Den Canyon darf man nur mit einem Führer der Diné betreten.',
+    description:
+        'Im Canyon de Chelly leben bis heute Familien der Diné, wie sich die Navajo selbst nennen. Der Felsturm Spider Rock ist nach ihrer Überlieferung das Haus der Spinnenfrau, die den Menschen das Weben lehrte. In den Felswänden liegen ältere Dörfer der Anasazi.\n\n1864 trieb die US-Armee die Diné aus dem Canyon. Auf dem „Langen Marsch“ starben Hunderte. Vier Jahre später durften sie zurück. Ihre Heiler legen Sandbilder für Heilungen und zerstören sie danach wieder. Den Canyon darf man nur mit einem Führer der Diné betreten.',
     category: 'tradition',
     land: 'USA',
     lat: 36.1454,
@@ -2997,14 +3059,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Canyon de Chelly National Monument | https://de.wikipedia.org/wiki/Canyon_de_Chelly_National_Monument',
       'National Park Service: Canyon de Chelly | https://www.nps.gov/cach/',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Canyon_de_Chelly%2C_Navajo.jpg/960px-Canyon_de_Chelly%2C_Navajo.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Canyon_de_Chelly%2C_Navajo.jpg/960px-Canyon_de_Chelly%2C_Navajo.jpg',
   ),
   KartenOrt(
     name: 'Institut für Grenzgebiete der Psychologie in Freiburg',
     badge: 'IGPP',
     founded: '1950 von Hans Bender gegründet, Freiburg im Breisgau',
     influence: 'Spuk, Telepathie, Beratung',
-    description: 'Hans Bender untersuchte Spukfälle, Hellsehen und Telepathie, damals einmalig an einer deutschen Universität. Bekannt wurde der Fall Rosenheim 1967: In einer Kanzlei drehten sich Lampen, Telefone wählten von allein. Bender und Physiker untersuchten das Büro.\n\nHeute ist das Institut die größte Einrichtung dieser Art in Europa. Es forscht zu Bewusstsein, Wahrnehmung und Geschichte der Parapsychologie und berät Menschen, die Ungewöhnliches erleben und Angst haben. Die Beratung ist kostenlos.',
+    description:
+        'Hans Bender untersuchte Spukfälle, Hellsehen und Telepathie, damals einmalig an einer deutschen Universität. Bekannt wurde der Fall Rosenheim 1967: In einer Kanzlei drehten sich Lampen, Telefone wählten von allein. Bender und Physiker untersuchten das Büro.\n\nHeute ist das Institut die größte Einrichtung dieser Art in Europa. Es forscht zu Bewusstsein, Wahrnehmung und Geschichte der Parapsychologie und berät Menschen, die Ungewöhnliches erleben und Angst haben. Die Beratung ist kostenlos.',
     category: 'consciousness',
     land: 'Deutschland',
     lat: 47.9932,
@@ -3035,14 +3099,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Institut für Grenzgebiete der Psychologie und Psychohygiene | https://de.wikipedia.org/wiki/Institut_f%C3%BCr_Grenzgebiete_der_Psychologie_und_Psychohygiene',
       'IGPP, eigene Seite | https://www.igpp.de/',
     ],
-    imageUrl: 'assets/images/karten/ursprung_institut_fur_grenzgebiete_der_psychologi.jpg',
+    imageUrl:
+        'assets/images/karten/ursprung_institut_fur_grenzgebiete_der_psychologi.jpg',
   ),
   KartenOrt(
     name: 'Society for Psychical Research',
     badge: 'SPR',
     founded: '1882 in London gegründet',
     influence: 'Älteste Gesellschaft zur Erforschung des Übersinnlichen',
-    description: 'Die SPR wurde von Gelehrten aus Cambridge gegründet, um Berichte über Geister, Gedankenübertragung und Medien nüchtern zu prüfen. Zu den Mitgliedern gehörten der Physiker William Crookes, der Philosoph William James und später Sigmund Freud.\n\nIhre Forscher deckten viele Betrüger auf, etwa das Medium Eusapia Palladino bei Tricks. 1886 erschien ihr Buch „Phantasms of the Living“ mit über 700 Berichten. Bis heute sammelt die Gesellschaft Berichte und veröffentlicht eine eigene Zeitschrift.',
+    description:
+        'Die SPR wurde von Gelehrten aus Cambridge gegründet, um Berichte über Geister, Gedankenübertragung und Medien nüchtern zu prüfen. Zu den Mitgliedern gehörten der Physiker William Crookes, der Philosoph William James und später Sigmund Freud.\n\nIhre Forscher deckten viele Betrüger auf, etwa das Medium Eusapia Palladino bei Tricks. 1886 erschien ihr Buch „Phantasms of the Living“ mit über 700 Berichten. Bis heute sammelt die Gesellschaft Berichte und veröffentlicht eine eigene Zeitschrift.',
     category: 'consciousness',
     land: 'England',
     lat: 51.4941,
@@ -3074,14 +3140,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Society for Psychical Research | https://de.wikipedia.org/wiki/Society_for_Psychical_Research',
       'Society for Psychical Research, eigene Seite | https://www.spr.ac.uk/',
     ],
-    imageUrl: 'assets/images/karten/ursprung_society_for_psychical_research.jpg',
+    imageUrl:
+        'assets/images/karten/ursprung_society_for_psychical_research.jpg',
   ),
   KartenOrt(
     name: 'Zentrum für psychedelische Forschung an der Johns Hopkins',
     badge: 'Johns Hopkins',
     founded: '2019 gegründet, Baltimore',
     influence: 'Psilocybin, Bewusstsein, Therapie',
-    description: 'Roland Griffiths gab 2006 Freiwilligen Psilocybin, den Wirkstoff aus Zauberpilzen, unter strenger Aufsicht. Viele beschrieben danach eines der bedeutsamsten Erlebnisse ihres Lebens. Die Studie gilt als Neubeginn der psychedelischen Forschung.\n\n2019 gründete die Universität ein eigenes Zentrum. Es prüft, ob Psilocybin bei Depressionen, Sucht und Angst vor dem Tod helfen kann. Die Forscher warnen, dass die Stoffe ohne Begleitung gefährlich sein können. Zugelassene Behandlungen gibt es in den meisten Ländern noch nicht.',
+    description:
+        'Roland Griffiths gab 2006 Freiwilligen Psilocybin, den Wirkstoff aus Zauberpilzen, unter strenger Aufsicht. Viele beschrieben danach eines der bedeutsamsten Erlebnisse ihres Lebens. Die Studie gilt als Neubeginn der psychedelischen Forschung.\n\n2019 gründete die Universität ein eigenes Zentrum. Es prüft, ob Psilocybin bei Depressionen, Sucht und Angst vor dem Tod helfen kann. Die Forscher warnen, dass die Stoffe ohne Begleitung gefährlich sein können. Zugelassene Behandlungen gibt es in den meisten Ländern noch nicht.',
     category: 'consciousness',
     land: 'USA',
     lat: 39.2929,
@@ -3111,14 +3179,16 @@ const allUrsprungSites = <KartenOrt>[
     quellen: [
       'Johns Hopkins: Center for Psychedelic and Consciousness Research | https://hopkinspsychedelic.org/',
     ],
-    imageUrl: 'assets/images/karten/ursprung_zentrum_fur_psychedelische_forschung_an_.jpg',
+    imageUrl:
+        'assets/images/karten/ursprung_zentrum_fur_psychedelische_forschung_an_.jpg',
   ),
   KartenOrt(
     name: 'Plum Village',
     badge: 'Plum Village',
     founded: '1982 von Thích Nhất Hạnh gegründet, Dordogne',
     influence: 'Achtsamkeit im Alltag',
-    description: 'Der vietnamesische Mönch Thích Nhất Hạnh durfte nach dem Vietnamkrieg nicht in seine Heimat zurück. In Südfrankreich gründete er ein Kloster, das heute das größte buddhistische Kloster Europas ist. Martin Luther King schlug ihn 1967 für den Friedensnobelpreis vor.\n\nIn Plum Village lernen Menschen jeden Glaubens, achtsam zu essen, zu gehen und zuzuhören. Eine Glocke erinnert regelmäßig daran, innezuhalten. Forscher untersuchen solche Achtsamkeit heute an vielen Universitäten, etwa bei Stress und Angst.',
+    description:
+        'Der vietnamesische Mönch Thích Nhất Hạnh durfte nach dem Vietnamkrieg nicht in seine Heimat zurück. In Südfrankreich gründete er ein Kloster, das heute das größte buddhistische Kloster Europas ist. Martin Luther King schlug ihn 1967 für den Friedensnobelpreis vor.\n\nIn Plum Village lernen Menschen jeden Glaubens, achtsam zu essen, zu gehen und zuzuhören. Eine Glocke erinnert regelmäßig daran, innezuhalten. Forscher untersuchen solche Achtsamkeit heute an vielen Universitäten, etwa bei Stress und Angst.',
     category: 'consciousness',
     land: 'Frankreich',
     lat: 44.7436,
@@ -3149,14 +3219,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Plum Village | https://de.wikipedia.org/wiki/Plum_Village',
       'Plum Village, eigene Seite | https://plumvillage.org/',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/New_Hamlet_-_Plum_Village4.jpg/960px-New_Hamlet_-_Plum_Village4.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/New_Hamlet_-_Plum_Village4.jpg/960px-New_Hamlet_-_Plum_Village4.jpg',
   ),
   KartenOrt(
     name: 'Auroville',
     badge: 'Auroville',
     founded: '1968 gegründet, bei Puducherry',
     influence: 'Stadt für ein neues Bewusstsein',
-    description: 'Mirra Alfassa, „die Mutter“ genannt, gründete Auroville nach den Ideen des Philosophen Sri Aurobindo. Bei der Gründung brachten Jugendliche aus 124 Ländern Erde in eine Urne. Rund 3.300 Menschen aus über 60 Ländern leben heute hier.\n\nIn der Mitte steht das Matrimandir, eine goldene Kugel mit einem Raum für Stille, in dem ein Lichtstrahl auf einen Kristall fällt. Auroville pflanzte Millionen Bäume auf trockenem Land. Es gibt auch Streit, etwa um Bauprojekte und darum, wie viel die indische Regierung zu sagen hat.',
+    description:
+        'Mirra Alfassa, „die Mutter“ genannt, gründete Auroville nach den Ideen des Philosophen Sri Aurobindo. Bei der Gründung brachten Jugendliche aus 124 Ländern Erde in eine Urne. Rund 3.300 Menschen aus über 60 Ländern leben heute hier.\n\nIn der Mitte steht das Matrimandir, eine goldene Kugel mit einem Raum für Stille, in dem ein Lichtstrahl auf einen Kristall fällt. Auroville pflanzte Millionen Bäume auf trockenem Land. Es gibt auch Streit, etwa um Bauprojekte und darum, wie viel die indische Regierung zu sagen hat.',
     category: 'consciousness',
     land: 'Indien',
     lat: 12.007,
@@ -3188,14 +3260,16 @@ const allUrsprungSites = <KartenOrt>[
       'Auroville, eigene Seite | https://auroville.org/',
     ],
     videos: ['21heuqJG3vY'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Auroville_Township_1.jpg/960px-Auroville_Township_1.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Auroville_Township_1.jpg/960px-Auroville_Township_1.jpg',
   ),
   KartenOrt(
     name: 'Zentrum für psychedelische Forschung am Imperial College',
     badge: 'Imperial',
     founded: '2019 gegründet, London',
     influence: 'Gehirn unter Psychedelika',
-    description: 'Robin Carhart-Harris und David Nutt zeigten mit Bildern aus dem Hirnscanner, was LSD und Psilocybin im Gehirn bewirken: Bereiche, die sonst getrennt arbeiten, sprechen plötzlich miteinander. Das „Netzwerk des Ich“ wird ruhiger.\n\n2019 gründete das Imperial College das erste Zentrum dieser Art. Eine Studie verglich Psilocybin mit einem gängigen Mittel gegen Depression. Die Ergebnisse waren ermutigend, aber nicht eindeutig. Die Forscher betonen, dass es sich um Behandlung mit Begleitung handelt, nicht um Selbstversuche.',
+    description:
+        'Robin Carhart-Harris und David Nutt zeigten mit Bildern aus dem Hirnscanner, was LSD und Psilocybin im Gehirn bewirken: Bereiche, die sonst getrennt arbeiten, sprechen plötzlich miteinander. Das „Netzwerk des Ich“ wird ruhiger.\n\n2019 gründete das Imperial College das erste Zentrum dieser Art. Eine Studie verglich Psilocybin mit einem gängigen Mittel gegen Depression. Die Ergebnisse waren ermutigend, aber nicht eindeutig. Die Forscher betonen, dass es sich um Behandlung mit Begleitung handelt, nicht um Selbstversuche.',
     category: 'consciousness',
     land: 'England',
     lat: 51.5163,
@@ -3226,14 +3300,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Imperial College London | https://en.wikipedia.org/wiki/Imperial_College_London',
       'NEJM: Trial of Psilocybin versus Escitalopram for Depression (2021) | https://doi.org/10.1056/NEJMoa2032994',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Hammersmith_Hospital%2C_London_in_spring_2013_%281%29.JPG/960px-Hammersmith_Hospital%2C_London_in_spring_2013_%281%29.JPG',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Hammersmith_Hospital%2C_London_in_spring_2013_%281%29.JPG/960px-Hammersmith_Hospital%2C_London_in_spring_2013_%281%29.JPG',
   ),
   KartenOrt(
     name: 'Hessdalen',
     badge: 'Hessdalen',
     founded: 'Lichter seit 1981 gemeldet, Mittelnorwegen',
     influence: 'Lichter, die Forscher messen',
-    description: 'In einem Tal in Mittelnorwegen tauchen seit 1981 Lichter auf, weiß, gelb oder rot, manchmal minutenlang. Anfangs sahen Bewohner sie mehrmals pro Woche. Seit 1998 steht hier eine automatische Messstation, Studenten aus Norwegen und Italien kommen regelmäßig.\n\nDie Forscher haben die Lichter fotografiert und mit Radar erfasst. Eine Erklärung ist Staub mit Eisen und Zink aus den Bergen, der in der Luft glüht. Bewiesen ist keine Erklärung. Hessdalen ist einer der wenigen Orte, an denen solche Lichter mit Geräten erforscht werden.',
+    description:
+        'In einem Tal in Mittelnorwegen tauchen seit 1981 Lichter auf, weiß, gelb oder rot, manchmal minutenlang. Anfangs sahen Bewohner sie mehrmals pro Woche. Seit 1998 steht hier eine automatische Messstation, Studenten aus Norwegen und Italien kommen regelmäßig.\n\nDie Forscher haben die Lichter fotografiert und mit Radar erfasst. Eine Erklärung ist Staub mit Eisen und Zink aus den Bergen, der in der Luft glüht. Bewiesen ist keine Erklärung. Hessdalen ist einer der wenigen Orte, an denen solche Lichter mit Geräten erforscht werden.',
     category: 'ufo',
     land: 'Norwegen',
     lat: 62.9261,
@@ -3271,7 +3347,8 @@ const allUrsprungSites = <KartenOrt>[
     badge: 'Marfa',
     founded: 'erste Berichte 1957, bei Marfa in Texas',
     influence: 'Lichter in der Wüste',
-    description: 'Östlich von Marfa gibt es einen Aussichtsplatz, von dem man nachts Lichter über der Ebene schweben sieht. Sie teilen sich, verschwinden und tauchen wieder auf. Die Stadt feiert sie jedes Jahr mit einem Fest.\n\nStudenten der Universität Texas beobachteten 2004 vier Nächte lang mit Kameras. Sie fanden, dass die meisten Lichter Scheinwerfer von Autos auf einer weit entfernten Straße sind, verzerrt durch Luftschichten. Ob das alle Lichter erklärt, bleibt offen. Erste Berichte von 1957 sind älter als viel Verkehr auf dieser Straße.',
+    description:
+        'Östlich von Marfa gibt es einen Aussichtsplatz, von dem man nachts Lichter über der Ebene schweben sieht. Sie teilen sich, verschwinden und tauchen wieder auf. Die Stadt feiert sie jedes Jahr mit einem Fest.\n\nStudenten der Universität Texas beobachteten 2004 vier Nächte lang mit Kameras. Sie fanden, dass die meisten Lichter Scheinwerfer von Autos auf einer weit entfernten Straße sind, verzerrt durch Luftschichten. Ob das alle Lichter erklärt, bleibt offen. Erste Berichte von 1957 sind älter als viel Verkehr auf dieser Straße.',
     category: 'ufo',
     land: 'USA',
     lat: 30.3119,
@@ -3301,14 +3378,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Marfa-Lichter | https://de.wikipedia.org/wiki/Marfa-Lichter',
       'Texas State Historical Association: Marfa Lights | https://www.tshaonline.org/handbook/entries/marfa-lights',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/The_Marfa_Mystery_Lights_%283525821502%29.jpg/960px-The_Marfa_Mystery_Lights_%283525821502%29.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/The_Marfa_Mystery_Lights_%283525821502%29.jpg/960px-The_Marfa_Mystery_Lights_%283525821502%29.jpg',
   ),
   KartenOrt(
     name: 'Varginha',
     badge: 'Varginha',
     founded: 'Januar 1996, Minas Gerais',
     influence: 'Das Wesen von Varginha',
-    description: 'Am 20. Januar 1996 sagten drei junge Frauen, sie hätten in Varginha ein Wesen mit roten Augen und brauner Haut gesehen. Bald hieß es, Feuerwehr und Armee hätten Außerirdische gefangen und in ein Krankenhaus gebracht. Ein Polizist starb kurz darauf an einer Infektion.\n\nDie Armee untersuchte den Fall und erklärte 1997, die Frauen hätten einen verwirrten Mann gesehen, der mit Schlamm bedeckt war. Viele in der Stadt glauben das nicht. Varginha hat heute einen Wasserturm in Form eines Ufos und eine Bushaltestelle mit Ufo.',
+    description:
+        'Am 20. Januar 1996 sagten drei junge Frauen, sie hätten in Varginha ein Wesen mit roten Augen und brauner Haut gesehen. Bald hieß es, Feuerwehr und Armee hätten Außerirdische gefangen und in ein Krankenhaus gebracht. Ein Polizist starb kurz darauf an einer Infektion.\n\nDie Armee untersuchte den Fall und erklärte 1997, die Frauen hätten einen verwirrten Mann gesehen, der mit Schlamm bedeckt war. Viele in der Stadt glauben das nicht. Varginha hat heute einen Wasserturm in Form eines Ufos und eine Bushaltestelle mit Ufo.',
     category: 'ufo',
     land: 'Brasilien',
     lat: -21.5514,
@@ -3339,14 +3418,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Varginha UFO incident | https://en.wikipedia.org/wiki/Varginha_UFO_incident',
       'Wikipedia (englisch): Varginha UFO incident | https://en.wikipedia.org/wiki/Varginha_UFO_incident',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Nave_espacial_iluminada_Varginha.JPG/960px-Nave_espacial_iluminada_Varginha.JPG',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Nave_espacial_iluminada_Varginha.JPG/960px-Nave_espacial_iluminada_Varginha.JPG',
   ),
   KartenOrt(
     name: 'Ariel-Schule in Ruwa',
     badge: 'Ruwa',
     founded: '16. September 1994, Ruwa bei Harare',
     influence: '62 Kinder erzählen das Gleiche',
-    description: 'In einer Pause sagten 62 Schulkinder, ein silbernes Fahrzeug sei neben dem Schulhof gelandet, Wesen mit großen Augen seien herausgekommen. Viele malten danach ähnliche Bilder. Einige sagten, die Wesen hätten ihnen Gedanken über die Zerstörung der Erde gezeigt.\n\nDer Harvard-Psychiater John Mack befragte die Kinder kurz danach. Er war überzeugt, dass sie ehrlich sprachen. Skeptiker halten eine Massenerregung für möglich, angeregt durch Meldungen über einen Meteor in den Tagen davor. Viele der Kinder bleiben als Erwachsene bei ihrer Geschichte.',
+    description:
+        'In einer Pause sagten 62 Schulkinder, ein silbernes Fahrzeug sei neben dem Schulhof gelandet, Wesen mit großen Augen seien herausgekommen. Viele malten danach ähnliche Bilder. Einige sagten, die Wesen hätten ihnen Gedanken über die Zerstörung der Erde gezeigt.\n\nDer Harvard-Psychiater John Mack befragte die Kinder kurz danach. Er war überzeugt, dass sie ehrlich sprachen. Skeptiker halten eine Massenerregung für möglich, angeregt durch Meldungen über einen Meteor in den Tagen davor. Viele der Kinder bleiben als Erwachsene bei ihrer Geschichte.',
     category: 'ufo',
     land: 'Simbabwe',
     lat: -17.8897,
@@ -3385,7 +3466,8 @@ const allUrsprungSites = <KartenOrt>[
     badge: 'Kecksburg',
     founded: '9. Dezember 1965, Pennsylvania',
     influence: 'Die Eichel aus dem Wald',
-    description: 'Am Abend des 9. Dezember 1965 sahen Menschen in mehreren Staaten einen Feuerball. Bei Kecksburg soll etwas in den Wald gestürzt sein. Zeugen beschrieben ein Objekt in Form einer Eichel mit Schriftzeichen. Soldaten sperrten das Gebiet und brachten etwas auf einem Lastwagen weg, sagen sie.\n\nDie Luftwaffe meldete, es sei nichts gefunden worden. Fachleute halten den Feuerball für einen Meteor. Andere vermuten eine abgestürzte sowjetische Raumsonde. Die NASA gab nach einer Klage 2009 Akten heraus, sie lösten den Fall nicht.',
+    description:
+        'Am Abend des 9. Dezember 1965 sahen Menschen in mehreren Staaten einen Feuerball. Bei Kecksburg soll etwas in den Wald gestürzt sein. Zeugen beschrieben ein Objekt in Form einer Eichel mit Schriftzeichen. Soldaten sperrten das Gebiet und brachten etwas auf einem Lastwagen weg, sagen sie.\n\nDie Luftwaffe meldete, es sei nichts gefunden worden. Fachleute halten den Feuerball für einen Meteor. Andere vermuten eine abgestürzte sowjetische Raumsonde. Die NASA gab nach einer Klage 2009 Akten heraus, sie lösten den Fall nicht.',
     category: 'ufo',
     land: 'USA',
     lat: 40.1847,
@@ -3416,14 +3498,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia (englisch): Kecksburg UFO incident | https://en.wikipedia.org/wiki/Kecksburg_UFO_incident',
     ],
     videos: ['H0G0YGZfnDM'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Kecksburg_UFO.JPG/960px-Kecksburg_UFO.JPG',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Kecksburg_UFO.JPG/960px-Kecksburg_UFO.JPG',
   ),
   KartenOrt(
     name: 'Westall',
     badge: 'Westall',
     founded: '6. April 1966, Vorort von Melbourne',
     influence: 'Hunderte Schüler als Zeugen',
-    description: 'Am Vormittag des 6. April 1966 sahen Schüler und Lehrer der Westall-Schule ein graues, rundes Objekt, das in einem Feld landete und wieder aufstieg. Mehr als 200 Menschen sollen es gesehen haben. Kleine Flugzeuge kreisten darum.\n\nDie Schule soll den Kindern verboten haben, darüber zu reden. Akten des Militärs wurden nie gefunden. Ein Forscher meinte 2022, es könnte ein Ballon aus einem geheimen Messprogramm gewesen sein. Die Zeugen von damals treffen sich bis heute, an dem Feld steht ein Spielplatz mit Ufo.',
+    description:
+        'Am Vormittag des 6. April 1966 sahen Schüler und Lehrer der Westall-Schule ein graues, rundes Objekt, das in einem Feld landete und wieder aufstieg. Mehr als 200 Menschen sollen es gesehen haben. Kleine Flugzeuge kreisten darum.\n\nDie Schule soll den Kindern verboten haben, darüber zu reden. Akten des Militärs wurden nie gefunden. Ein Forscher meinte 2022, es könnte ein Ballon aus einem geheimen Messprogramm gewesen sein. Die Zeugen von damals treffen sich bis heute, an dem Feld steht ein Spielplatz mit Ufo.',
     category: 'ufo',
     land: 'Australien',
     lat: -37.9411,
@@ -3461,7 +3545,8 @@ const allUrsprungSites = <KartenOrt>[
     badge: 'Socorro',
     founded: '24. April 1964, New Mexico',
     influence: 'Der Polizist Lonnie Zamora',
-    description: 'Der Polizist Lonnie Zamora verfolgte einen Raser, als er eine Flamme und ein glänzendes eiförmiges Objekt sah, daneben zwei kleine Gestalten. Das Objekt stieg mit Lärm auf und flog weg. Am Boden fanden sich Abdrücke und versengte Büsche.\n\nDas Projekt Blue Book der Luftwaffe untersuchte den Fall und konnte ihn nicht erklären. Zamora galt als ehrlich und nüchtern. Später tauchten Hinweise auf einen Streich von Studenten auf, auch ein geheimer Test einer Mondfähre wurde vermutet. Gesichert ist keine dieser Erklärungen.',
+    description:
+        'Der Polizist Lonnie Zamora verfolgte einen Raser, als er eine Flamme und ein glänzendes eiförmiges Objekt sah, daneben zwei kleine Gestalten. Das Objekt stieg mit Lärm auf und flog weg. Am Boden fanden sich Abdrücke und versengte Büsche.\n\nDas Projekt Blue Book der Luftwaffe untersuchte den Fall und konnte ihn nicht erklären. Zamora galt als ehrlich und nüchtern. Später tauchten Hinweise auf einen Streich von Studenten auf, auch ein geheimer Test einer Mondfähre wurde vermutet. Gesichert ist keine dieser Erklärungen.',
     category: 'ufo',
     land: 'USA',
     lat: 34.0514,
@@ -3499,14 +3584,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia (englisch): Lonnie Zamora incident | https://en.wikipedia.org/wiki/Lonnie_Zamora_incident',
     ],
     videos: ['MUztj1zorQg'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Lonnie_Zamora-tuig_van_24_April_1964_te_Secorro%2C_NM%2C_a.jpg/960px-Lonnie_Zamora-tuig_van_24_April_1964_te_Secorro%2C_NM%2C_a.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Lonnie_Zamora-tuig_van_24_April_1964_te_Secorro%2C_NM%2C_a.jpg/960px-Lonnie_Zamora-tuig_van_24_April_1964_te_Secorro%2C_NM%2C_a.jpg',
   ),
   KartenOrt(
     name: 'Shag Harbour',
     badge: 'Shag Harbour',
     founded: '4. Oktober 1967, Nova Scotia',
     influence: 'Licht stürzt ins Meer',
-    description: 'Fischer und Polizisten sahen in der Nacht, wie Lichter über dem Meer kreisten und etwas ins Wasser stürzte. Sie fuhren hinaus und fanden einen gelben Schaum auf dem Wasser, aber kein Wrack. Die Marine suchte tagelang mit Tauchern.\n\nDie kanadische Regierung nannte den Fall in ihren Akten ungeklärt. Das ist ungewöhnlich, weil Behörden solche Fälle meist mit Flugzeugen oder Meteoren erklären. Gefunden wurde nichts. Shag Harbour hat heute ein kleines Museum zu dem Vorfall.',
+    description:
+        'Fischer und Polizisten sahen in der Nacht, wie Lichter über dem Meer kreisten und etwas ins Wasser stürzte. Sie fuhren hinaus und fanden einen gelben Schaum auf dem Wasser, aber kein Wrack. Die Marine suchte tagelang mit Tauchern.\n\nDie kanadische Regierung nannte den Fall in ihren Akten ungeklärt. Das ist ungewöhnlich, weil Behörden solche Fälle meist mit Flugzeugen oder Meteoren erklären. Gefunden wurde nichts. Shag Harbour hat heute ein kleines Museum zu dem Vorfall.',
     category: 'ufo',
     land: 'Kanada',
     lat: 43.4942,
@@ -3536,14 +3623,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia (englisch): Shag Harbour UFO incident | https://en.wikipedia.org/wiki/Shag_Harbour_UFO_incident',
     ],
     videos: ['UZaMbXghrpM'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Shag_Harbour.jpg/960px-Shag_Harbour.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Shag_Harbour.jpg/960px-Shag_Harbour.jpg',
   ),
   KartenOrt(
     name: 'Projekt Blue Book in Wright-Patterson',
     badge: 'Blue Book',
     founded: '1952 bis 1969, Luftwaffenstützpunkt Wright-Patterson bei Dayton',
     influence: 'Die Ufo-Akten der Luftwaffe',
-    description: 'Von Wright-Patterson aus untersuchte die Luftwaffe der USA mehr als 12.000 Ufo-Berichte. Die meisten erklärte sie mit Flugzeugen, Ballons, Sternen oder Wetter. 701 Fälle blieben ungeklärt.\n\nDer Astronom J. Allen Hynek war zwanzig Jahre lang Berater. Er begann als Skeptiker und warf der Luftwaffe später vor, Fälle vorschnell abzutun. 1969 endete das Projekt nach dem Bericht der Universität Colorado. Hartnäckig hält sich die Behauptung, im Hangar 18 des Stützpunkts lägen Trümmer aus Roswell. Belege dafür gibt es nicht.',
+    description:
+        'Von Wright-Patterson aus untersuchte die Luftwaffe der USA mehr als 12.000 Ufo-Berichte. Die meisten erklärte sie mit Flugzeugen, Ballons, Sternen oder Wetter. 701 Fälle blieben ungeklärt.\n\nDer Astronom J. Allen Hynek war zwanzig Jahre lang Berater. Er begann als Skeptiker und warf der Luftwaffe später vor, Fälle vorschnell abzutun. 1969 endete das Projekt nach dem Bericht der Universität Colorado. Hartnäckig hält sich die Behauptung, im Hangar 18 des Stützpunkts lägen Trümmer aus Roswell. Belege dafür gibt es nicht.',
     category: 'ufo',
     land: 'USA',
     lat: 39.8231,
@@ -3580,14 +3669,16 @@ const allUrsprungSites = <KartenOrt>[
       'Wikipedia: Project Blue Book | https://de.wikipedia.org/wiki/Project_Blue_Book',
       'National Archives: Project Blue Book | https://www.archives.gov/research/military/air-force/ufos',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Wright-Patterson_Air_Force_Base_from_70%C2%BA.jpg/960px-Wright-Patterson_Air_Force_Base_from_70%C2%BA.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Wright-Patterson_Air_Force_Base_from_70%C2%BA.jpg/960px-Wright-Patterson_Air_Force_Base_from_70%C2%BA.jpg',
   ),
   KartenOrt(
     name: 'GEIPAN in Toulouse',
     badge: 'GEIPAN',
     founded: '1977 bei der Raumfahrtbehörde CNES gegründet, Toulouse',
     influence: 'Staatliche Ufo-Stelle Frankreichs',
-    description: 'Frankreich ist eines der wenigen Länder, das dauerhaft eine Stelle für Ufo-Berichte unterhält. Das GEIPAN gehört zur Raumfahrtbehörde CNES. Jeder kann melden, was er gesehen hat. Fachleute prüfen die Berichte und stellen sie mit ihrer Einschätzung ins Netz.\n\nRund drei Prozent der Fälle stuft das GEIPAN als ungeklärt ein. Bekannt ist der Fall Trans-en-Provence 1981, bei dem Pflanzen an einer Landestelle verändert gewesen sein sollen. Das GEIPAN betont, ungeklärt heiße nicht außerirdisch, sondern dass die Daten nicht reichen.',
+    description:
+        'Frankreich ist eines der wenigen Länder, das dauerhaft eine Stelle für Ufo-Berichte unterhält. Das GEIPAN gehört zur Raumfahrtbehörde CNES. Jeder kann melden, was er gesehen hat. Fachleute prüfen die Berichte und stellen sie mit ihrer Einschätzung ins Netz.\n\nRund drei Prozent der Fälle stuft das GEIPAN als ungeklärt ein. Bekannt ist der Fall Trans-en-Provence 1981, bei dem Pflanzen an einer Landestelle verändert gewesen sein sollen. Das GEIPAN betont, ungeklärt heiße nicht außerirdisch, sondern dass die Daten nicht reichen.',
     category: 'ufo',
     land: 'Frankreich',
     lat: 43.5618,

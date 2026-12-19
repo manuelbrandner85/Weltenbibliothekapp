@@ -1675,7 +1675,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'St Michael’s Mount',
     description: 'Gezeiteninsel in Cornwall, Anfang der Michaelslinie',
-    detailedInfo: 'Bei Ebbe läuft man über einen Damm aus Steinen zur Insel, bei Flut ist sie vom Meer umgeben. Fischer sollen hier im Jahr 495 den Erzengel Michael gesehen haben. Im 12. Jahrhundert bauten Mönche eine Kirche, heute lebt die Familie St Aubyn auf der Burg.\n\nWer an Ley-Linien glaubt, sieht hier den Anfang der Michaelslinie, die quer durch England bis Norfolk läuft. Der Schriftsteller John Michell beschrieb sie 1969. Die Linie führt über Glastonbury und Avebury, dort heißt sie in manchen Büchern auch Mary-Linie, wo sie sich mit einer zweiten Linie kreuzt.',
+    detailedInfo:
+        'Bei Ebbe läuft man über einen Damm aus Steinen zur Insel, bei Flut ist sie vom Meer umgeben. Fischer sollen hier im Jahr 495 den Erzengel Michael gesehen haben. Im 12. Jahrhundert bauten Mönche eine Kirche, heute lebt die Familie St Aubyn auf der Burg.\n\nWer an Ley-Linien glaubt, sieht hier den Anfang der Michaelslinie, die quer durch England bis Norfolk läuft. Der Schriftsteller John Michell beschrieb sie 1969. Die Linie führt über Glastonbury und Avebury, dort heißt sie in manchen Büchern auch Mary-Linie, wo sie sich mit einer zweiten Linie kreuzt.',
     position: const LatLng(50.1169, -5.478),
     category: EnergieCategory.leyLines,
     keywords: const [
@@ -1684,7 +1685,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Gezeiteninsel',
       'Erzengel Michael',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/St_michaels_mount.jpg/960px-St_michaels_mount.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/St_michaels_mount.jpg/960px-St_michaels_mount.jpg'
+    ],
     sources: const [
       'Wikipedia: St Michael’s Mount | https://de.wikipedia.org/wiki/St_Michael%E2%80%99s_Mount',
       'National Trust: St Michael’s Mount | https://www.nationaltrust.org.uk/visit/cornwall/st-michaels-mount',
@@ -1712,8 +1715,10 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   ),
   EnergieLocationDetail(
     name: 'Monte Sant’Angelo',
-    description: 'Michaelsgrotte auf dem Gargano, Wallfahrt seit dem 5. Jahrhundert',
-    detailedInfo: 'Auf dem Gargano in Apulien steigt man über 86 Stufen hinab in eine Höhle. Hier soll der Erzengel Michael um das Jahr 490 erschienen sein. Die Grotte ist seit dem Mittelalter eines der großen Pilgerziele Europas, auch Kreuzfahrer beteten hier vor dem Aufbruch.\n\nIn esoterischen Büchern liegt Monte Sant’Angelo auf einer Linie von sieben Michaelsheiligtümern, die von Irland bis Israel reichen soll. Ein Schwert des Engels, so heißt es, habe sie in die Erde geschnitten. Ausgemessen liegen die Orte nur ungefähr auf einer Linie.',
+    description:
+        'Michaelsgrotte auf dem Gargano, Wallfahrt seit dem 5. Jahrhundert',
+    detailedInfo:
+        'Auf dem Gargano in Apulien steigt man über 86 Stufen hinab in eine Höhle. Hier soll der Erzengel Michael um das Jahr 490 erschienen sein. Die Grotte ist seit dem Mittelalter eines der großen Pilgerziele Europas, auch Kreuzfahrer beteten hier vor dem Aufbruch.\n\nIn esoterischen Büchern liegt Monte Sant’Angelo auf einer Linie von sieben Michaelsheiligtümern, die von Irland bis Israel reichen soll. Ein Schwert des Engels, so heißt es, habe sie in die Erde geschnitten. Ausgemessen liegen die Orte nur ungefähr auf einer Linie.',
     position: const LatLng(41.7, 15.9667),
     category: EnergieCategory.leyLines,
     keywords: const [
@@ -1722,7 +1727,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Grotte',
       'Wallfahrt',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Monte_Sant%27Angelo_-_Comune_di_Monte_Sant%27Angelo_-_2024-09-22_20-09-30_001.jpg/960px-Monte_Sant%27Angelo_-_Comune_di_Monte_Sant%27Angelo_-_2024-09-22_20-09-30_001.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Monte_Sant%27Angelo_-_Comune_di_Monte_Sant%27Angelo_-_2024-09-22_20-09-30_001.jpg/960px-Monte_Sant%27Angelo_-_Comune_di_Monte_Sant%27Angelo_-_2024-09-22_20-09-30_001.jpg'
+    ],
     videoUrls: const ['h0r2V2t7SH8'],
     sources: const [
       'Wikipedia: Monte Sant’Angelo | https://de.wikipedia.org/wiki/Monte_Sant%E2%80%99Angelo',
@@ -1752,7 +1759,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Kloster Panormitis auf Symi',
     description: 'Michaelskloster an einer Bucht der Insel Symi',
-    detailedInfo: 'In einer stillen Bucht der Insel Symi steht das Kloster des Erzengels Michael. Seeleute in der Ägäis verehren ihn als ihren Schutzpatron. Die Ikone in der Kirche ist mit Silber bedeckt, Pilger schicken Wünsche manchmal in Flaschen über das Meer.\n\nAuf der Karte der Michaelslinie liegt Symi zwischen Italien und dem Heiligen Land. Für die Menschen hier zählt mehr die Erzählung, dass die Ikone nach jedem Versuch, sie wegzubringen, von allein zurückkehrte.',
+    detailedInfo:
+        'In einer stillen Bucht der Insel Symi steht das Kloster des Erzengels Michael. Seeleute in der Ägäis verehren ihn als ihren Schutzpatron. Die Ikone in der Kirche ist mit Silber bedeckt, Pilger schicken Wünsche manchmal in Flaschen über das Meer.\n\nAuf der Karte der Michaelslinie liegt Symi zwischen Italien und dem Heiligen Land. Für die Menschen hier zählt mehr die Erzählung, dass die Ikone nach jedem Versuch, sie wegzubringen, von allein zurückkehrte.',
     position: const LatLng(36.5486, 27.8456),
     category: EnergieCategory.leyLines,
     keywords: const [
@@ -1761,7 +1769,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Kloster',
       'Ägäis',
     ],
-    imageUrls: const ['assets/images/karten/energie_kloster_panormitis_auf_symi.jpg'],
+    imageUrls: const [
+      'assets/images/karten/energie_kloster_panormitis_auf_symi.jpg'
+    ],
     sources: const [
       'Wikipedia: Symi | https://en.wikipedia.org/wiki/Symi',
       'Gemeinde Symi | https://www.symi.gr/',
@@ -1789,7 +1799,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Stella-Maris-Kloster auf dem Karmel',
     description: 'Kloster der Karmeliten über Haifa, Ende der Michaelslinie',
-    detailedInfo: 'Der Berg Karmel ist in der Bibel der Ort, an dem der Prophet Elija gegen die Priester des Baal antrat. Unter der Kirche liegt eine Grotte, in der er gelebt haben soll. Hier entstand im 12. Jahrhundert der Orden der Karmeliten.\n\nIn der Vorstellung einer Michaelslinie ist der Karmel ihr Ende im Osten. Juden, Christen, Muslime und Drusen verehren Elija gleichermaßen. Gleich daneben liegt der Garten der Bahai, die ihren Sitz in Haifa haben.',
+    detailedInfo:
+        'Der Berg Karmel ist in der Bibel der Ort, an dem der Prophet Elija gegen die Priester des Baal antrat. Unter der Kirche liegt eine Grotte, in der er gelebt haben soll. Hier entstand im 12. Jahrhundert der Orden der Karmeliten.\n\nIn der Vorstellung einer Michaelslinie ist der Karmel ihr Ende im Osten. Juden, Christen, Muslime und Drusen verehren Elija gleichermaßen. Gleich daneben liegt der Garten der Bahai, die ihren Sitz in Haifa haben.',
     position: const LatLng(32.8267, 34.9703),
     category: EnergieCategory.leyLines,
     keywords: const [
@@ -1798,7 +1809,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Karmeliten',
       'Haifa',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/97599_stella_maris_monastery_PikiWiki_Israel.jpg/960px-97599_stella_maris_monastery_PikiWiki_Israel.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/97599_stella_maris_monastery_PikiWiki_Israel.jpg/960px-97599_stella_maris_monastery_PikiWiki_Israel.jpg'
+    ],
     sources: const [
       'Wikipedia: Stella Maris Monastery | https://en.wikipedia.org/wiki/Stella_Maris_Monastery',
       'Custodia Terrae Sanctae: Stella Maris | https://www.custodia.org/',
@@ -1820,7 +1833,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Rollright Stones',
     description: 'Steinkreis der Königsmänner in Oxfordshire',
-    detailedInfo: 'Die „King’s Men“ sind ein Kreis aus rund 70 verwitterten Steinen. Die Sage erzählt, eine Hexe habe einen König und sein Heer zu Stein verwandelt. Niemand könne die Steine zweimal gleich zählen.\n\nIn den 1970er-Jahren maß das Dragon Project hier Strahlung und Ultraschall, um Kräfte in Steinkreisen nachzuweisen. Paul Devereux, der das Projekt leitete, fand einige Auffälligkeiten, aber keinen klaren Beweis. Heute treffen sich hier Wünschelrutengänger und Menschen zu den Sonnenwenden.',
+    detailedInfo:
+        'Die „King’s Men“ sind ein Kreis aus rund 70 verwitterten Steinen. Die Sage erzählt, eine Hexe habe einen König und sein Heer zu Stein verwandelt. Niemand könne die Steine zweimal gleich zählen.\n\nIn den 1970er-Jahren maß das Dragon Project hier Strahlung und Ultraschall, um Kräfte in Steinkreisen nachzuweisen. Paul Devereux, der das Projekt leitete, fand einige Auffälligkeiten, aber keinen klaren Beweis. Heute treffen sich hier Wünschelrutengänger und Menschen zu den Sonnenwenden.',
     position: const LatLng(51.9755, -1.5708),
     category: EnergieCategory.leyLines,
     keywords: const [
@@ -1829,7 +1843,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Dowsing',
       'Sage',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/3/39/Rollright_Stones_%28part%29%2C_Oxfordshire_-_geograph.org.uk_-_605694.jpg'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/3/39/Rollright_Stones_%28part%29%2C_Oxfordshire_-_geograph.org.uk_-_605694.jpg'
+    ],
     sources: const [
       'Wikipedia: Rollright Stones | https://de.wikipedia.org/wiki/Rollright_Stones',
       'The Rollright Stones Trust | https://www.rollrightstones.co.uk/',
@@ -1850,8 +1866,10 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   ),
   EnergieLocationDetail(
     name: 'Steine von Callanish',
-    description: 'Steinkreuz auf der Insel Lewis mit Blick auf den Mondstillstand',
-    detailedInfo: 'Auf der Insel Lewis stehen 13 Steine in einem Kreis, von dem Reihen in vier Richtungen ausgehen, so dass ein Kreuz entsteht. In der Mitte liegt ein Grab. Gebaut wurde die Anlage vor etwa 5.000 Jahren.\n\nAlle 18,6 Jahre steht der Mond so tief, dass er von Callanish aus gesehen über den Hügeln im Süden entlangzurollen scheint. Forscher wie Alexander Thom deuteten die Anlage deshalb als Mondobservatorium. Ob die Erbauer das so planten, ist nicht sicher. Viele erleben den Ort bei diesem Schauspiel als besonders kraftvoll.',
+    description:
+        'Steinkreuz auf der Insel Lewis mit Blick auf den Mondstillstand',
+    detailedInfo:
+        'Auf der Insel Lewis stehen 13 Steine in einem Kreis, von dem Reihen in vier Richtungen ausgehen, so dass ein Kreuz entsteht. In der Mitte liegt ein Grab. Gebaut wurde die Anlage vor etwa 5.000 Jahren.\n\nAlle 18,6 Jahre steht der Mond so tief, dass er von Callanish aus gesehen über den Hügeln im Süden entlangzurollen scheint. Forscher wie Alexander Thom deuteten die Anlage deshalb als Mondobservatorium. Ob die Erbauer das so planten, ist nicht sicher. Viele erleben den Ort bei diesem Schauspiel als besonders kraftvoll.',
     position: const LatLng(58.1975, -6.7451),
     category: EnergieCategory.leyLines,
     keywords: const [
@@ -1860,7 +1878,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Mond',
       'Steinkreis',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/7/7f/Calanais_Stones_-_geograph.org.uk_-_1236575.jpg'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/7/7f/Calanais_Stones_-_geograph.org.uk_-_1236575.jpg'
+    ],
     videoUrls: const ['S6_ngfjqXhc'],
     sources: const [
       'Wikipedia: Callanish Stones | https://en.wikipedia.org/wiki/Callanish_Stones',
@@ -1890,7 +1910,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Castlerigg',
     description: 'Steinkreis im Lake District, umgeben von Bergen',
-    detailedInfo: 'Castlerigg ist einer der ältesten Steinkreise Großbritanniens. Die 38 Steine stehen auf einer Anhöhe, ringsum Berge. Wer hier steht, hat das Gefühl, in einem natürlichen Kreis aus Gipfeln zu sein.\n\nDer Dichter John Keats schrieb 1818 von einem „trüben Kreis aus Druidensteinen“. Manche Forscher sehen Ausrichtungen auf Sonnenaufgänge über bestimmten Bergen. Für Wanderer ist der Kreis am frühen Morgen ein stiller Ort.',
+    detailedInfo:
+        'Castlerigg ist einer der ältesten Steinkreise Großbritanniens. Die 38 Steine stehen auf einer Anhöhe, ringsum Berge. Wer hier steht, hat das Gefühl, in einem natürlichen Kreis aus Gipfeln zu sein.\n\nDer Dichter John Keats schrieb 1818 von einem „trüben Kreis aus Druidensteinen“. Manche Forscher sehen Ausrichtungen auf Sonnenaufgänge über bestimmten Bergen. Für Wanderer ist der Kreis am frühen Morgen ein stiller Ort.',
     position: const LatLng(54.6025, -3.0969),
     category: EnergieCategory.leyLines,
     keywords: const [
@@ -1899,7 +1920,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Berge',
       'Sonnenaufgang',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/5/55/CastleriggStoneCircle%28SimonLedingham%29Jul2005.jpg'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/5/55/CastleriggStoneCircle%28SimonLedingham%29Jul2005.jpg'
+    ],
     sources: const [
       'Wikipedia: Steinkreis von Castlerigg | https://de.wikipedia.org/wiki/Steinkreis_von_Castlerigg',
       'English Heritage: Castlerigg Stone Circle | https://www.english-heritage.org.uk/visit/places/castlerigg-stone-circle/',
@@ -1921,7 +1944,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Santiago de Compostela',
     description: 'Ziel des Jakobswegs mit dem Grab des Apostels',
-    detailedInfo: 'Um 830 soll ein Einsiedler hier durch ein Licht das Grab des Apostels Jakobus gefunden haben. Seitdem pilgern Menschen aus ganz Europa nach Santiago, heute über 400.000 im Jahr. In der Kathedrale schwingt bei großen Messen das Botafumeiro, ein riesiges Weihrauchfass.\n\nViele gehen den Weg nicht aus Glauben, sondern um zu sich zu kommen. Wochenlanges Gehen, einfache Herbergen und Gespräche mit Fremden verändern etwas. Der Jakobsweg ist seit 1993 Welterbe der UNESCO.',
+    detailedInfo:
+        'Um 830 soll ein Einsiedler hier durch ein Licht das Grab des Apostels Jakobus gefunden haben. Seitdem pilgern Menschen aus ganz Europa nach Santiago, heute über 400.000 im Jahr. In der Kathedrale schwingt bei großen Messen das Botafumeiro, ein riesiges Weihrauchfass.\n\nViele gehen den Weg nicht aus Glauben, sondern um zu sich zu kommen. Wochenlanges Gehen, einfache Herbergen und Gespräche mit Fremden verändern etwas. Der Jakobsweg ist seit 1993 Welterbe der UNESCO.',
     position: const LatLng(42.8833, -8.5333),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -1930,7 +1954,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Kathedrale',
       'Apostel Jakobus',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Collage_de_Santiago_de_Compostela.jpg/960px-Collage_de_Santiago_de_Compostela.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Collage_de_Santiago_de_Compostela.jpg/960px-Collage_de_Santiago_de_Compostela.jpg'
+    ],
     videoUrls: const ['3ZGOE3P0kvQ'],
     sources: const [
       'Wikipedia: Santiago de Compostela | https://de.wikipedia.org/wiki/Santiago_de_Compostela',
@@ -1955,7 +1981,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Rila-Kloster',
     description: 'Kloster im Rila-Gebirge, gegründet von einem Einsiedler',
-    detailedInfo: 'Im 10. Jahrhundert zog sich der Mönch Iwan von Rila in eine Höhle in den Bergen zurück. Um ihn sammelten sich Schüler, daraus entstand das größte Kloster Bulgariens. Die bunten Fresken im Hof zeigen Himmel und Hölle, Heilige und Bauern.\n\nIn den Jahrhunderten der osmanischen Herrschaft bewahrte das Kloster Sprache und Glauben der Bulgaren. Heute ist es Welterbe. Viele Besucher wandern zur Höhle des Iwan, wo man durch einen engen Felsspalt kriecht. Wer hindurchkommt, sei ohne Sünde, sagt man.',
+    detailedInfo:
+        'Im 10. Jahrhundert zog sich der Mönch Iwan von Rila in eine Höhle in den Bergen zurück. Um ihn sammelten sich Schüler, daraus entstand das größte Kloster Bulgariens. Die bunten Fresken im Hof zeigen Himmel und Hölle, Heilige und Bauern.\n\nIn den Jahrhunderten der osmanischen Herrschaft bewahrte das Kloster Sprache und Glauben der Bulgaren. Heute ist es Welterbe. Viele Besucher wandern zur Höhle des Iwan, wo man durch einen engen Felsspalt kriecht. Wer hindurchkommt, sei ohne Sünde, sagt man.',
     position: const LatLng(42.1333, 23.3403),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -1964,7 +1991,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Einsiedler',
       'Fresken',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Rila_Monastery%2C_August_2013.jpg/960px-Rila_Monastery%2C_August_2013.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Rila_Monastery%2C_August_2013.jpg/960px-Rila_Monastery%2C_August_2013.jpg'
+    ],
     sources: const [
       'Wikipedia: Kloster Rila | https://de.wikipedia.org/wiki/Kloster_Rila',
       'UNESCO: Rila Monastery | https://whc.unesco.org/en/list/216',
@@ -1987,7 +2016,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Meteora',
     description: 'Klöster auf Felssäulen in Thessalien',
-    detailedInfo: 'Auf riesigen Säulen aus Sandstein sitzen Klöster, als schwebten sie in der Luft. Im 14. Jahrhundert suchten Mönche hier Schutz und Stille. Lange erreichte man sie nur über Strickleitern oder in Netzen, die mit Seilen hochgezogen wurden.\n\nVon einst 24 Klöstern sind sechs bewohnt. Die Felsen entstanden aus Ablagerungen eines Flussdeltas, die Wind und Wasser über Millionen Jahre formten. Meteora heißt „in der Luft schwebend“. Viele Besucher kommen zum Sonnenuntergang, wenn sich die Felsen rot färben.',
+    detailedInfo:
+        'Auf riesigen Säulen aus Sandstein sitzen Klöster, als schwebten sie in der Luft. Im 14. Jahrhundert suchten Mönche hier Schutz und Stille. Lange erreichte man sie nur über Strickleitern oder in Netzen, die mit Seilen hochgezogen wurden.\n\nVon einst 24 Klöstern sind sechs bewohnt. Die Felsen entstanden aus Ablagerungen eines Flussdeltas, die Wind und Wasser über Millionen Jahre formten. Meteora heißt „in der Luft schwebend“. Viele Besucher kommen zum Sonnenuntergang, wenn sich die Felsen rot färben.',
     position: const LatLng(39.7125, 21.6267),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -1996,7 +2026,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Felsen',
       'Orthodox',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Meteora_with_view_over_Kastraki.jpg/960px-Meteora_with_view_over_Kastraki.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Meteora_with_view_over_Kastraki.jpg/960px-Meteora_with_view_over_Kastraki.jpg'
+    ],
     videoUrls: const ['gzvmagM9-ME'],
     sources: const [
       'Wikipedia: Meteora | https://de.wikipedia.org/wiki/Meteora',
@@ -2020,7 +2052,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Fátima',
     description: 'Marienwallfahrt seit den Erscheinungen von 1917',
-    detailedInfo: 'Drei Hirtenkinder sagten 1917, ihnen sei sechsmal eine leuchtende Frau erschienen. Am 13. Oktober versammelten sich rund 50.000 Menschen. Viele berichteten, die Sonne habe getanzt und sei auf die Erde zugestürzt, das „Sonnenwunder“.\n\nDie katholische Kirche erkannte die Erscheinungen 1930 an. Fachleute erklären das Sonnenwunder mit Wirkungen auf das Auge beim Blick in die Sonne, Zeugen blieben bei ihrer Schilderung. Heute kommen jedes Jahr Millionen Pilger, viele rutschen auf Knien über den Platz.',
+    detailedInfo:
+        'Drei Hirtenkinder sagten 1917, ihnen sei sechsmal eine leuchtende Frau erschienen. Am 13. Oktober versammelten sich rund 50.000 Menschen. Viele berichteten, die Sonne habe getanzt und sei auf die Erde zugestürzt, das „Sonnenwunder“.\n\nDie katholische Kirche erkannte die Erscheinungen 1930 an. Fachleute erklären das Sonnenwunder mit Wirkungen auf das Auge beim Blick in die Sonne, Zeugen blieben bei ihrer Schilderung. Heute kommen jedes Jahr Millionen Pilger, viele rutschen auf Knien über den Platz.',
     position: const LatLng(39.6321, -8.6718),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -2029,7 +2062,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Sonnenwunder',
       'Wallfahrt',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Sanctuary_of_Fatima.jpg/960px-Sanctuary_of_Fatima.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Sanctuary_of_Fatima.jpg/960px-Sanctuary_of_Fatima.jpg'
+    ],
     sources: const [
       'Wikipedia: Sanctuary of Fátima | https://en.wikipedia.org/wiki/Sanctuary_of_F%C3%A1tima',
       'Heiligtum Fátima | https://www.fatima.pt/de',
@@ -2058,7 +2093,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Jasna Góra in Tschenstochau',
     description: 'Kloster mit dem Bild der Schwarzen Madonna',
-    detailedInfo: 'Das Kloster der Pauliner bewahrt eine Ikone der Maria mit dunklem Gesicht und zwei Narben auf der Wange. Räuber sollen sie 1430 mit dem Schwert verletzt haben. Für viele Polen ist sie die Königin ihres Landes.\n\n1655 hielt das Kloster einer schwedischen Belagerung stand, was als Wunder galt. In der kommunistischen Zeit war Jasna Góra ein Ort des stillen Widerstands. Jedes Jahr pilgern Hunderttausende zu Fuß aus ganz Polen hierher, manche zwei Wochen lang.',
+    detailedInfo:
+        'Das Kloster der Pauliner bewahrt eine Ikone der Maria mit dunklem Gesicht und zwei Narben auf der Wange. Räuber sollen sie 1430 mit dem Schwert verletzt haben. Für viele Polen ist sie die Königin ihres Landes.\n\n1655 hielt das Kloster einer schwedischen Belagerung stand, was als Wunder galt. In der kommunistischen Zeit war Jasna Góra ein Ort des stillen Widerstands. Jedes Jahr pilgern Hunderttausende zu Fuß aus ganz Polen hierher, manche zwei Wochen lang.',
     position: const LatLng(50.8125, 19.0972),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -2067,7 +2103,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Pauliner',
       'Wallfahrt',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Jasna_G%C3%B3ra_-_widok_do_NE.jpg/960px-Jasna_G%C3%B3ra_-_widok_do_NE.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Jasna_G%C3%B3ra_-_widok_do_NE.jpg/960px-Jasna_G%C3%B3ra_-_widok_do_NE.jpg'
+    ],
     sources: const [
       'Wikipedia: Jasna Góra | https://de.wikipedia.org/wiki/Jasna_G%C3%B3ra',
       'Jasna Góra, eigene Seite | https://jasnagora.pl/',
@@ -2102,7 +2140,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Sarnath',
     description: 'Hier hielt Buddha seine erste Lehrrede',
-    detailedInfo: 'Nach seinem Erwachen in Bodhgaya ging Siddhartha Gautama in den Hirschpark von Sarnath. Hier sprach er zu fünf früheren Gefährten über die vier edlen Wahrheiten. Buddhisten nennen das „das Rad der Lehre in Bewegung setzen“.\n\nKaiser Ashoka ließ im 3. Jahrhundert v. Chr. eine Säule mit vier Löwen errichten, heute das Wappen Indiens. Die große Dhamekh-Stupa markiert den Ort der Rede. Mönche aus vielen Ländern beten hier, abends hört man die Gesänge aus den Klöstern.',
+    detailedInfo:
+        'Nach seinem Erwachen in Bodhgaya ging Siddhartha Gautama in den Hirschpark von Sarnath. Hier sprach er zu fünf früheren Gefährten über die vier edlen Wahrheiten. Buddhisten nennen das „das Rad der Lehre in Bewegung setzen“.\n\nKaiser Ashoka ließ im 3. Jahrhundert v. Chr. eine Säule mit vier Löwen errichten, heute das Wappen Indiens. Die große Dhamekh-Stupa markiert den Ort der Rede. Mönche aus vielen Ländern beten hier, abends hört man die Gesänge aus den Klöstern.',
     position: const LatLng(25.3811, 83.0214),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -2111,7 +2150,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Hirschpark',
       'Buddhismus',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/7/78/Sarnath1.jpg'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/7/78/Sarnath1.jpg'
+    ],
     videoUrls: const ['t1UmtBd9TCI'],
     sources: const [
       'Wikipedia: Sarnath | https://de.wikipedia.org/wiki/Sarnath',
@@ -2135,7 +2176,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Arunachala',
     description: 'Heiliger Berg in Tiruvannamalai, Ort des Ramana Maharshi',
-    detailedInfo: 'Arunachala gilt den Hindus als Shiva selbst in Gestalt eines Berges. Bei Vollmond gehen Hunderttausende barfuß die 14 Kilometer um ihn herum. Am Fuß steht einer der größten Tempel Indiens.\n\n1896 kam der junge Ramana Maharshi hierher und blieb bis zu seinem Tod 1950. Er lehrte vor allem eine Frage: „Wer bin ich?“ Viele Suchende aus dem Westen kamen zu ihm, darunter Paul Brunton, der ihn in Europa bekannt machte. Sein Ashram steht allen offen.',
+    detailedInfo:
+        'Arunachala gilt den Hindus als Shiva selbst in Gestalt eines Berges. Bei Vollmond gehen Hunderttausende barfuß die 14 Kilometer um ihn herum. Am Fuß steht einer der größten Tempel Indiens.\n\n1896 kam der junge Ramana Maharshi hierher und blieb bis zu seinem Tod 1950. Er lehrte vor allem eine Frage: „Wer bin ich?“ Viele Suchende aus dem Westen kamen zu ihm, darunter Paul Brunton, der ihn in Europa bekannt machte. Sein Ashram steht allen offen.',
     position: const LatLng(12.2403, 79.0576),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -2144,7 +2186,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Shiva',
       'Selbsterforschung',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/3/37/Arunachala.JPG'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/3/37/Arunachala.JPG'
+    ],
     videoUrls: const ['HoW7Je6Liwg'],
     sources: const [
       'Wikipedia: Arunachala | https://de.wikipedia.org/wiki/Arunachala',
@@ -2168,7 +2212,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Shwedagon-Pagode',
     description: 'Goldene Pagode in Rangun mit Reliquien Buddhas',
-    detailedInfo: 'Die Shwedagon ist fast 100 Meter hoch und mit Tonnen Gold bedeckt. An der Spitze sitzen Tausende Diamanten. Nach der Überlieferung liegen darin acht Haare Buddhas. Historiker setzen den Bau zwischen das 6. und 10. Jahrhundert.\n\nGläubige gehen im Uhrzeigersinn um die Pagode und gießen Wasser über die Figur ihres Wochentags. 1988 und 2007 sammelten sich hier Mönche und Menschen zu Protesten gegen die Militärregierung. Für Myanmar ist die Pagode Herz und Zeichen zugleich.',
+    detailedInfo:
+        'Die Shwedagon ist fast 100 Meter hoch und mit Tonnen Gold bedeckt. An der Spitze sitzen Tausende Diamanten. Nach der Überlieferung liegen darin acht Haare Buddhas. Historiker setzen den Bau zwischen das 6. und 10. Jahrhundert.\n\nGläubige gehen im Uhrzeigersinn um die Pagode und gießen Wasser über die Figur ihres Wochentags. 1988 und 2007 sammelten sich hier Mönche und Menschen zu Protesten gegen die Militärregierung. Für Myanmar ist die Pagode Herz und Zeichen zugleich.',
     position: const LatLng(16.7983, 96.1494),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -2177,7 +2222,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Gold',
       'Buddhismus',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/9/95/Burma_Rangun_Shwedagon_Pagode_200302160384.JPG'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/9/95/Burma_Rangun_Shwedagon_Pagode_200302160384.JPG'
+    ],
     sources: const [
       'Wikipedia: Shwedagon | https://de.wikipedia.org/wiki/Shwedagon',
       'Wikipedia: Shwedagon-Pagode | https://de.wikipedia.org/wiki/Shwedagon-Pagode',
@@ -2212,7 +2259,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Goldener Fels von Kyaiktiyo',
     description: 'Vergoldeter Fels am Rand eines Abgrunds',
-    detailedInfo: 'Auf einem Berg in Myanmar liegt ein großer Felsblock auf der Kante eines Felsens. Er ist mit Blattgold bedeckt, oben steht eine kleine Pagode. Nach der Überlieferung hält ihn ein Haar Buddhas im Gleichgewicht.\n\nGeologen sehen einen Block aus Granit, der auf einer kleinen Auflage ruht und durch Verwitterung so geformt wurde. Er bewegt sich nicht. Pilger kleben Blättchen aus Gold auf den Stein, Frauen dürfen ihn nach alter Regel nicht berühren. Besonders voll ist es in der Nacht zum Vollmond.',
+    detailedInfo:
+        'Auf einem Berg in Myanmar liegt ein großer Felsblock auf der Kante eines Felsens. Er ist mit Blattgold bedeckt, oben steht eine kleine Pagode. Nach der Überlieferung hält ihn ein Haar Buddhas im Gleichgewicht.\n\nGeologen sehen einen Block aus Granit, der auf einer kleinen Auflage ruht und durch Verwitterung so geformt wurde. Er bewegt sich nicht. Pilger kleben Blättchen aus Gold auf den Stein, Frauen dürfen ihn nach alter Regel nicht berühren. Besonders voll ist es in der Nacht zum Vollmond.',
     position: const LatLng(17.4815, 97.0982),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -2221,7 +2269,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Pilger',
       'Haar Buddhas',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Myanmar_Kyaiktiyo_Golden_Rock_Pilgrim_Season.jpg/960px-Myanmar_Kyaiktiyo_Golden_Rock_Pilgrim_Season.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Myanmar_Kyaiktiyo_Golden_Rock_Pilgrim_Season.jpg/960px-Myanmar_Kyaiktiyo_Golden_Rock_Pilgrim_Season.jpg'
+    ],
     sources: const [
       'Wikipedia: Goldener Fels | https://de.wikipedia.org/wiki/Goldener_Fels',
       'Wikipedia: Goldener Felsen | https://de.wikipedia.org/wiki/Goldener_Felsen',
@@ -2243,7 +2293,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Ise-Schrein',
     description: 'Höchster Schrein des Shintō, alle 20 Jahre neu gebaut',
-    detailedInfo: 'Im Ise-Schrein wird Amaterasu verehrt, die Göttin der Sonne. Alle 20 Jahre bauen Zimmerleute die Schreine neben dem alten Platz genau gleich wieder auf, aus frischem Zypressenholz. Zuletzt geschah das 2013 zum 62. Mal.\n\nSo bleibt das Wissen der Handwerker lebendig, und das Heiligtum ist immer neu und immer alt zugleich. Den innersten Bereich dürfen nur Priester und die kaiserliche Familie betreten. Der Weg durch den alten Wald zum Schrein gilt vielen als Ort tiefer Ruhe.',
+    detailedInfo:
+        'Im Ise-Schrein wird Amaterasu verehrt, die Göttin der Sonne. Alle 20 Jahre bauen Zimmerleute die Schreine neben dem alten Platz genau gleich wieder auf, aus frischem Zypressenholz. Zuletzt geschah das 2013 zum 62. Mal.\n\nSo bleibt das Wissen der Handwerker lebendig, und das Heiligtum ist immer neu und immer alt zugleich. Den innersten Bereich dürfen nur Priester und die kaiserliche Familie betreten. Der Weg durch den alten Wald zum Schrein gilt vielen als Ort tiefer Ruhe.',
     position: const LatLng(34.455, 136.7259),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -2252,7 +2303,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Japan',
       'Erneuerung',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Ise_Grand_Shrine%2C_Mie_Prefecture%3B_November_2016_%2801%29.jpg/960px-Ise_Grand_Shrine%2C_Mie_Prefecture%3B_November_2016_%2801%29.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Ise_Grand_Shrine%2C_Mie_Prefecture%3B_November_2016_%2801%29.jpg/960px-Ise_Grand_Shrine%2C_Mie_Prefecture%3B_November_2016_%2801%29.jpg'
+    ],
     sources: const [
       'Wikipedia: Ise-jingū | https://de.wikipedia.org/wiki/Ise-jing%C5%AB',
       'Ise Jingu, eigene Seite | https://www.isejingu.or.jp/en/',
@@ -2275,7 +2328,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Fushimi Inari-Taisha',
     description: 'Tausende rote Tore auf dem Berg Inari in Kyoto',
-    detailedInfo: 'Über den Berg Inari ziehen sich Wege, gesäumt von rund 10.000 roten Toren. Jedes wurde von einer Firma oder Familie gestiftet, ihr Name steht auf der Rückseite. Inari ist der Gott des Reises und des Wohlstands, Füchse sind seine Boten.\n\nDer Weg bis zum Gipfel dauert zwei bis drei Stunden. Je höher man steigt, desto ruhiger wird es. Viele Besucher erleben das Gehen durch die Tore wie ein langsames Durchschreiten von Schwellen.',
+    detailedInfo:
+        'Über den Berg Inari ziehen sich Wege, gesäumt von rund 10.000 roten Toren. Jedes wurde von einer Firma oder Familie gestiftet, ihr Name steht auf der Rückseite. Inari ist der Gott des Reises und des Wohlstands, Füchse sind seine Boten.\n\nDer Weg bis zum Gipfel dauert zwei bis drei Stunden. Je höher man steigt, desto ruhiger wird es. Viele Besucher erleben das Gehen durch die Tore wie ein langsames Durchschreiten von Schwellen.',
     position: const LatLng(34.9672, 135.7732),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -2284,7 +2338,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Fuchs',
       'Shintō',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/KyotoFushimiInariLarge.jpg/960px-KyotoFushimiInariLarge.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/KyotoFushimiInariLarge.jpg/960px-KyotoFushimiInariLarge.jpg'
+    ],
     videoUrls: const ['fnxwLMaZ34I'],
     sources: const [
       'Wikipedia: Fushimi Inari-Taisha | https://de.wikipedia.org/wiki/Fushimi_Inari-Taisha',
@@ -2313,7 +2369,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Kōya-san',
     description: 'Klosterstadt des Shingon-Buddhismus in den Bergen',
-    detailedInfo: 'Der Mönch Kūkai gründete 816 auf einer Hochebene eine Stadt aus Klöstern. Heute gibt es über 100 Tempel, in vielen kann man übernachten und morgens an der Meditation teilnehmen. Gegessen wird nach der Küche der Mönche, ohne Fleisch.\n\nDer Friedhof Okunoin ist der größte Japans, unter alten Zedern stehen über 200.000 Grabsteine. Nach dem Glauben der Shingon ist Kūkai nicht gestorben, sondern sitzt in tiefer Meditation in seinem Grab. Mönche bringen ihm zweimal täglich Essen.',
+    detailedInfo:
+        'Der Mönch Kūkai gründete 816 auf einer Hochebene eine Stadt aus Klöstern. Heute gibt es über 100 Tempel, in vielen kann man übernachten und morgens an der Meditation teilnehmen. Gegessen wird nach der Küche der Mönche, ohne Fleisch.\n\nDer Friedhof Okunoin ist der größte Japans, unter alten Zedern stehen über 200.000 Grabsteine. Nach dem Glauben der Shingon ist Kūkai nicht gestorben, sondern sitzt in tiefer Meditation in seinem Grab. Mönche bringen ihm zweimal täglich Essen.',
     position: const LatLng(34.2125, 135.5864),
     category: EnergieCategory.meditationCenters,
     keywords: const [
@@ -2322,7 +2379,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Tempel',
       'Meditation',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Kongobuji-Koyasan-Portal.JPG/960px-Kongobuji-Koyasan-Portal.JPG'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Kongobuji-Koyasan-Portal.JPG/960px-Kongobuji-Koyasan-Portal.JPG'
+    ],
     sources: const [
       'Wikipedia: Kōya-san | https://de.wikipedia.org/wiki/K%C5%8Dya-san',
       'UNESCO: Sacred Sites and Pilgrimage Routes in the Kii Mountain Range | https://whc.unesco.org/en/list/1142',
@@ -2357,7 +2416,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Katharinenkloster am Sinai',
     description: 'Ältestes durchgehend bewohntes Kloster der Christenheit',
-    detailedInfo: 'Am Fuß des Berges, auf dem Moses die Zehn Gebote empfangen haben soll, ließ Kaiser Justinian um 550 ein Kloster bauen. Seitdem leben hier ununterbrochen Mönche. Im Hof wächst ein Busch, der als Nachfahre des brennenden Dornbuschs gilt.\n\nDie Bibliothek ist nach der vatikanischen eine der bedeutendsten der Welt, mit sehr alten Ikonen und Handschriften. Pilger steigen nachts die 3.750 Stufen auf den Gipfel, um den Sonnenaufgang zu sehen. Das Kloster steht auch unter dem Schutz von Muslimen, ein Brief Mohammeds soll das zusagen.',
+    detailedInfo:
+        'Am Fuß des Berges, auf dem Moses die Zehn Gebote empfangen haben soll, ließ Kaiser Justinian um 550 ein Kloster bauen. Seitdem leben hier ununterbrochen Mönche. Im Hof wächst ein Busch, der als Nachfahre des brennenden Dornbuschs gilt.\n\nDie Bibliothek ist nach der vatikanischen eine der bedeutendsten der Welt, mit sehr alten Ikonen und Handschriften. Pilger steigen nachts die 3.750 Stufen auf den Gipfel, um den Sonnenaufgang zu sehen. Das Kloster steht auch unter dem Schutz von Muslimen, ein Brief Mohammeds soll das zusagen.',
     position: const LatLng(28.5558, 33.9756),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -2366,7 +2426,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'brennender Dornbusch',
       'Kloster',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Katharinenkloster_Sinai_BW_2.jpg/960px-Katharinenkloster_Sinai_BW_2.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Katharinenkloster_Sinai_BW_2.jpg/960px-Katharinenkloster_Sinai_BW_2.jpg'
+    ],
     videoUrls: const ['Wxype_PzoBg'],
     sources: const [
       'Wikipedia: Katharinenkloster (Sinai) | https://de.wikipedia.org/wiki/Katharinenkloster_(Sinai)',
@@ -2390,7 +2452,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Adam’s Peak',
     description: 'Berg mit Fußabdruck, heilig für vier Religionen',
-    detailedInfo: 'Auf dem Gipfel des Sri Pada liegt eine Vertiefung im Fels, die wie ein großer Fußabdruck aussieht. Buddhisten sehen darin den Fuß Buddhas, Hindus den Fuß Shivas, Muslime und Christen den Fuß Adams.\n\nIn der Pilgerzeit von Dezember bis Mai steigen Menschen in der Nacht über mehr als 5.000 Stufen hinauf, um bei Sonnenaufgang oben zu sein. Dann wirft der Berg einen dreieckigen Schatten über das Land. Vielen bedeutet dieser Moment, an dem sich alle Religionen einen Gipfel teilen, besonders viel.',
+    detailedInfo:
+        'Auf dem Gipfel des Sri Pada liegt eine Vertiefung im Fels, die wie ein großer Fußabdruck aussieht. Buddhisten sehen darin den Fuß Buddhas, Hindus den Fuß Shivas, Muslime und Christen den Fuß Adams.\n\nIn der Pilgerzeit von Dezember bis Mai steigen Menschen in der Nacht über mehr als 5.000 Stufen hinauf, um bei Sonnenaufgang oben zu sein. Dann wirft der Berg einen dreieckigen Schatten über das Land. Vielen bedeutet dieser Moment, an dem sich alle Religionen einen Gipfel teilen, besonders viel.',
     position: const LatLng(6.8083, 80.5),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -2399,7 +2462,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Pilger',
       'Sri Lanka',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Sri_Pada_04.jpg/960px-Sri_Pada_04.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Sri_Pada_04.jpg/960px-Sri_Pada_04.jpg'
+    ],
     sources: const [
       'Wikipedia: Adam’s Peak | https://de.wikipedia.org/wiki/Adam%E2%80%99s_Peak',
       'Wikipedia: Adam’s Peak | https://de.wikipedia.org/wiki/Adam%E2%80%99s_Peak',
@@ -2421,7 +2486,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Montserrat',
     description: 'Kloster im gezackten Berg bei Barcelona',
-    detailedInfo: 'Der Berg Montserrat sieht aus wie eine Säge aus rosa Fels. Mitten in der Wand liegt ein Benediktinerkloster mit der „Moreneta“, einer Schwarzen Madonna aus dem 12. Jahrhundert. Täglich singt der Knabenchor Escolania, einer der ältesten Chöre Europas.\n\nWagner soll hier die Idee zur Gralsburg seines „Parsifal“ bekommen haben. Wanderwege führen zu Einsiedeleien hoch in den Felsen. Für viele Katalanen ist der Berg ein Ort, an dem Glaube und Heimat zusammengehören.',
+    detailedInfo:
+        'Der Berg Montserrat sieht aus wie eine Säge aus rosa Fels. Mitten in der Wand liegt ein Benediktinerkloster mit der „Moreneta“, einer Schwarzen Madonna aus dem 12. Jahrhundert. Täglich singt der Knabenchor Escolania, einer der ältesten Chöre Europas.\n\nWagner soll hier die Idee zur Gralsburg seines „Parsifal“ bekommen haben. Wanderwege führen zu Einsiedeleien hoch in den Felsen. Für viele Katalanen ist der Berg ein Ort, an dem Glaube und Heimat zusammengehören.',
     position: const LatLng(41.597, 1.8309),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -2430,7 +2496,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Katalonien',
       'Escolania',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/2/28/Montserrat2.jpeg'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/2/28/Montserrat2.jpeg'
+    ],
     sources: const [
       'Wikipedia: Montserrat (Berg) | https://de.wikipedia.org/wiki/Montserrat_(Berg)',
       'Abadia de Montserrat | https://abadiamontserrat.net/',
@@ -2453,7 +2521,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Iona',
     description: 'Insel des Columban, Wiege des Christentums in Schottland',
-    detailedInfo: 'Im Jahr 563 landete der irische Mönch Columban mit zwölf Gefährten auf der kleinen Insel. Von hier aus brachten sie das Christentum nach Schottland und Nordengland. Im Kloster entstand vermutlich das prächtige Book of Kells.\n\nWikinger überfielen die Insel mehrmals. Im 20. Jahrhundert baute die Iona Community die Abtei wieder auf, sie lädt Menschen jeden Glaubens zu Gebet und Arbeit ein. Viele schottische Könige liegen hier begraben. Der Ort gilt als „dünner Ort“, an dem Himmel und Erde nah sind.',
+    detailedInfo:
+        'Im Jahr 563 landete der irische Mönch Columban mit zwölf Gefährten auf der kleinen Insel. Von hier aus brachten sie das Christentum nach Schottland und Nordengland. Im Kloster entstand vermutlich das prächtige Book of Kells.\n\nWikinger überfielen die Insel mehrmals. Im 20. Jahrhundert baute die Iona Community die Abtei wieder auf, sie lädt Menschen jeden Glaubens zu Gebet und Arbeit ein. Viele schottische Könige liegen hier begraben. Der Ort gilt als „dünner Ort“, an dem Himmel und Erde nah sind.',
     position: const LatLng(56.33, -6.41),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -2462,7 +2531,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Abtei',
       'Kelten',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Iona_Abbey_-_July_2011.jpeg/960px-Iona_Abbey_-_July_2011.jpeg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Iona_Abbey_-_July_2011.jpeg/960px-Iona_Abbey_-_July_2011.jpeg'
+    ],
     sources: const [
       'Wikipedia: Iona | https://de.wikipedia.org/wiki/Iona',
       'Historic Environment Scotland: Iona Abbey | https://www.historicenvironment.scot/visit-a-place/places/iona-abbey-and-nunnery/',
@@ -2497,7 +2568,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Croagh Patrick',
     description: 'Heiliger Berg Irlands, Pilgerweg am letzten Sonntag im Juli',
-    detailedInfo: 'Der Heilige Patrick soll 441 vierzig Tage auf dem Gipfel gefastet und gebetet haben. Am „Reek Sunday“, dem letzten Sonntag im Juli, steigen bis zu 25.000 Menschen hinauf, manche barfuß. Oben steht eine kleine Kapelle.\n\nSchon vor dem Christentum war der Berg heilig. Zur Erntezeit feierten Kelten hier das Fest Lughnasa. Von oben sieht man die Clew Bay mit ihren vielen kleinen Inseln. Der Aufstieg über Geröll ist steil und dauert zwei Stunden.',
+    detailedInfo:
+        'Der Heilige Patrick soll 441 vierzig Tage auf dem Gipfel gefastet und gebetet haben. Am „Reek Sunday“, dem letzten Sonntag im Juli, steigen bis zu 25.000 Menschen hinauf, manche barfuß. Oben steht eine kleine Kapelle.\n\nSchon vor dem Christentum war der Berg heilig. Zur Erntezeit feierten Kelten hier das Fest Lughnasa. Von oben sieht man die Clew Bay mit ihren vielen kleinen Inseln. Der Aufstieg über Geröll ist steil und dauert zwei Stunden.',
     position: const LatLng(53.7608, -9.6597),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -2506,7 +2578,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Pilgerberg',
       'Reek Sunday',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Croagh_Patrick_Irland%4020160531_04.jpg/960px-Croagh_Patrick_Irland%4020160531_04.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Croagh_Patrick_Irland%4020160531_04.jpg/960px-Croagh_Patrick_Irland%4020160531_04.jpg'
+    ],
     videoUrls: const ['bak9toPu8cA'],
     sources: const [
       'Wikipedia: Croagh Patrick | https://de.wikipedia.org/wiki/Croagh_Patrick',
@@ -2530,7 +2604,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Altötting',
     description: 'Gnadenkapelle mit der Schwarzen Madonna, Herz Bayerns',
-    detailedInfo: 'Die achteckige Gnadenkapelle ist eines der ältesten Gotteshäuser Bayerns. 1489 soll ein ertrunkenes Kind nach dem Gebet seiner Mutter vor dem Marienbild wieder lebendig geworden sein. Seitdem kommen Pilger, heute rund eine Million im Jahr.\n\nDie Wände der Kapelle sind mit Tausenden Votivtafeln bedeckt, gemalten Dankesbildern für Rettung aus Not. In silbernen Urnen liegen die Herzen bayerischer Könige. Papst Benedikt XVI. stammte aus der Gegend und kam als Kind oft hierher.',
+    detailedInfo:
+        'Die achteckige Gnadenkapelle ist eines der ältesten Gotteshäuser Bayerns. 1489 soll ein ertrunkenes Kind nach dem Gebet seiner Mutter vor dem Marienbild wieder lebendig geworden sein. Seitdem kommen Pilger, heute rund eine Million im Jahr.\n\nDie Wände der Kapelle sind mit Tausenden Votivtafeln bedeckt, gemalten Dankesbildern für Rettung aus Not. In silbernen Urnen liegen die Herzen bayerischer Könige. Papst Benedikt XVI. stammte aus der Gegend und kam als Kind oft hierher.',
     position: const LatLng(48.2267, 12.6783),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -2539,7 +2614,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Gnadenkapelle',
       'Schwarze Madonna',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/360alt%C3%B6tting_Kopie.jpg/960px-360alt%C3%B6tting_Kopie.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/360alt%C3%B6tting_Kopie.jpg/960px-360alt%C3%B6tting_Kopie.jpg'
+    ],
     sources: const [
       'Wikipedia: Altötting | https://de.wikipedia.org/wiki/Alt%C3%B6tting',
       'Wallfahrt Altötting | https://www.altoetting.de/',
@@ -2562,7 +2639,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Odilienberg',
     description: 'Kloster der Heiligen Odilie über dem Elsass, mit Heidenmauer',
-    detailedInfo: 'Auf dem Berg über dem Elsass gründete die Heilige Odilie um 690 ein Kloster. Sie wurde blind geboren und soll bei ihrer Taufe sehend geworden sein, deshalb kommen Menschen mit Augenleiden zu ihrer Quelle.\n\nUm den Gipfel zieht sich die „Heidenmauer“, über zehn Kilometer lang, aus Steinblöcken mit Klammern aus Holz. Wer sie baute, ist offen, Forscher setzen sie meist ins 7. Jahrhundert. In esoterischen Büchern gilt der Berg als Kraftort, an dem sich Linien kreuzen. Seit 1931 wird hier Tag und Nacht ununterbrochen gebetet.',
+    detailedInfo:
+        'Auf dem Berg über dem Elsass gründete die Heilige Odilie um 690 ein Kloster. Sie wurde blind geboren und soll bei ihrer Taufe sehend geworden sein, deshalb kommen Menschen mit Augenleiden zu ihrer Quelle.\n\nUm den Gipfel zieht sich die „Heidenmauer“, über zehn Kilometer lang, aus Steinblöcken mit Klammern aus Holz. Wer sie baute, ist offen, Forscher setzen sie meist ins 7. Jahrhundert. In esoterischen Büchern gilt der Berg als Kraftort, an dem sich Linien kreuzen. Seit 1931 wird hier Tag und Nacht ununterbrochen gebetet.',
     position: const LatLng(48.4377, 7.4049),
     category: EnergieCategory.kraftorte,
     keywords: const [
@@ -2571,7 +2649,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Odilie',
       'Kloster',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Mont_Sainte_Odile.jpg/960px-Mont_Sainte_Odile.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Mont_Sainte_Odile.jpg/960px-Mont_Sainte_Odile.jpg'
+    ],
     videoUrls: const ['Slfr0ORJhfk'],
     sources: const [
       'Wikipedia: Odilienberg | https://de.wikipedia.org/wiki/Odilienberg',
@@ -2594,7 +2674,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Emei Shan',
     description: 'Heiliger Berg des Buddhismus in Sichuan',
-    detailedInfo: 'Der Emei ist einer der vier heiligen Berge des chinesischen Buddhismus, geweiht dem Bodhisattva Samantabhadra. Seit dem 1. Jahrhundert entstanden hier Klöster, heute stehen noch rund 30. Eine goldene Figur auf dem Gipfel ist 48 Meter hoch.\n\nVom Gipfel sieht man oft auf ein Meer aus Wolken. Manchmal erscheint darin ein Regenbogenkreis mit dem eigenen Schatten in der Mitte, das „Buddhalicht“. Physiker nennen es eine Glorie. Pilger sahen darin früher eine Einladung ins Paradies, manche sprangen.',
+    detailedInfo:
+        'Der Emei ist einer der vier heiligen Berge des chinesischen Buddhismus, geweiht dem Bodhisattva Samantabhadra. Seit dem 1. Jahrhundert entstanden hier Klöster, heute stehen noch rund 30. Eine goldene Figur auf dem Gipfel ist 48 Meter hoch.\n\nVom Gipfel sieht man oft auf ein Meer aus Wolken. Manchmal erscheint darin ein Regenbogenkreis mit dem eigenen Schatten in der Mitte, das „Buddhalicht“. Physiker nennen es eine Glorie. Pilger sahen darin früher eine Einladung ins Paradies, manche sprangen.',
     position: const LatLng(29.51, 103.3317),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -2603,7 +2684,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Wolkenmeer',
       'Klöster',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/8/83/EmeiShanTop.jpg'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/8/83/EmeiShanTop.jpg'
+    ],
     sources: const [
       'Wikipedia: Emei Shan | https://de.wikipedia.org/wiki/Emei_Shan',
       'UNESCO: Mount Emei Scenic Area | https://whc.unesco.org/en/list/779',
@@ -2632,7 +2715,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Tai Shan',
     description: 'Der östliche heilige Berg, Opferstätte der Kaiser',
-    detailedInfo: 'Seit über 3.000 Jahren gilt der Tai Shan als heiligster der fünf Berge Chinas. Kaiser stiegen hinauf, um dem Himmel zu opfern und ihre Herrschaft bestätigen zu lassen. Der erste Kaiser Qin Shihuangdi tat es 219 v. Chr.\n\nVom Fuß bis zum Gipfel führen über 6.000 Stufen, vorbei an Tempeln und Inschriften im Fels. Viele steigen in der Nacht, um den Sonnenaufgang über dem Osten zu sehen. Ein chinesisches Sprichwort sagt, wer den Tai Shan besteigt, lebt hundert Jahre.',
+    detailedInfo:
+        'Seit über 3.000 Jahren gilt der Tai Shan als heiligster der fünf Berge Chinas. Kaiser stiegen hinauf, um dem Himmel zu opfern und ihre Herrschaft bestätigen zu lassen. Der erste Kaiser Qin Shihuangdi tat es 219 v. Chr.\n\nVom Fuß bis zum Gipfel führen über 6.000 Stufen, vorbei an Tempeln und Inschriften im Fels. Viele steigen in der Nacht, um den Sonnenaufgang über dem Osten zu sehen. Ein chinesisches Sprichwort sagt, wer den Tai Shan besteigt, lebt hundert Jahre.',
     position: const LatLng(36.2569, 117.1019),
     category: EnergieCategory.sacredSites,
     keywords: const [
@@ -2641,7 +2725,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Daoismus',
       'Sonnenaufgang',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/50304-Taishan_%2849055660366%29.jpg/960px-50304-Taishan_%2849055660366%29.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/50304-Taishan_%2849055660366%29.jpg/960px-50304-Taishan_%2849055660366%29.jpg'
+    ],
     sources: const [
       'Wikipedia: Tai Shan | https://de.wikipedia.org/wiki/Tai_Shan',
       'UNESCO: Mount Taishan | https://whc.unesco.org/en/list/437',
@@ -2669,7 +2755,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Brocken',
     description: 'Höchster Berg des Harzes, Berg der Walpurgisnacht',
-    detailedInfo: 'In der Walpurgisnacht sollen auf dem Brocken die Hexen tanzen. Goethe ließ hier im „Faust“ die Walpurgisnacht spielen, er selbst stieg 1777 im Winter hinauf. Bis heute feiern Tausende in der Nacht zum 1. Mai im Harz.\n\nBei Nebel und tiefer Sonne sehen Wanderer manchmal ihren riesigen Schatten mit einem bunten Ring im Nebel, das „Brockengespenst“. Es ist eine Erscheinung des Lichts, nach diesem Berg benannt. Zu DDR-Zeiten war der Gipfel Sperrgebiet mit Abhöranlagen, seit 1989 ist er wieder frei.',
+    detailedInfo:
+        'In der Walpurgisnacht sollen auf dem Brocken die Hexen tanzen. Goethe ließ hier im „Faust“ die Walpurgisnacht spielen, er selbst stieg 1777 im Winter hinauf. Bis heute feiern Tausende in der Nacht zum 1. Mai im Harz.\n\nBei Nebel und tiefer Sonne sehen Wanderer manchmal ihren riesigen Schatten mit einem bunten Ring im Nebel, das „Brockengespenst“. Es ist eine Erscheinung des Lichts, nach diesem Berg benannt. Zu DDR-Zeiten war der Gipfel Sperrgebiet mit Abhöranlagen, seit 1989 ist er wieder frei.',
     position: const LatLng(51.7991, 10.6156),
     category: EnergieCategory.kraftorte,
     keywords: const [
@@ -2678,7 +2765,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Brockengespenst',
       'Goethe',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Brocken_vom_Torfhaus_neu.jpg/960px-Brocken_vom_Torfhaus_neu.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Brocken_vom_Torfhaus_neu.jpg/960px-Brocken_vom_Torfhaus_neu.jpg'
+    ],
     sources: const [
       'Wikipedia: Brocken | https://de.wikipedia.org/wiki/Brocken',
       'Nationalpark Harz: Brocken | https://www.nationalpark-harz.de/',
@@ -2701,7 +2790,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Devils Tower',
     description: 'Felsturm in Wyoming, heilig für viele Völker der Prärie',
-    detailedInfo: 'Der Turm aus Säulen von Phonolith ragt 265 Meter über das Land. Die Lakota nennen ihn Bärenhütte. Ihre Erzählung sagt, ein Bär habe Mädchen gejagt, der Felsen sei mit ihnen in den Himmel gewachsen und die Kratzspuren des Bären seien die Rillen.\n\n1906 wurde er das erste Nationaldenkmal der USA. Im Juni klettern viele Menschen hinauf, obwohl der Park bittet, das in diesem Monat aus Achtung vor den Zeremonien der Ureinwohner zu lassen. Im Film „Unheimliche Begegnung der dritten Art“ landet hier ein Raumschiff.',
+    detailedInfo:
+        'Der Turm aus Säulen von Phonolith ragt 265 Meter über das Land. Die Lakota nennen ihn Bärenhütte. Ihre Erzählung sagt, ein Bär habe Mädchen gejagt, der Felsen sei mit ihnen in den Himmel gewachsen und die Kratzspuren des Bären seien die Rillen.\n\n1906 wurde er das erste Nationaldenkmal der USA. Im Juni klettern viele Menschen hinauf, obwohl der Park bittet, das in diesem Monat aus Achtung vor den Zeremonien der Ureinwohner zu lassen. Im Film „Unheimliche Begegnung der dritten Art“ landet hier ein Raumschiff.',
     position: const LatLng(44.5906, -104.7156),
     category: EnergieCategory.kraftorte,
     keywords: const [
@@ -2710,7 +2800,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Basaltsäulen',
       'Wyoming',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Jeff_Fennell_-_Devils_Tower_%28by%29.jpg/960px-Jeff_Fennell_-_Devils_Tower_%28by%29.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Jeff_Fennell_-_Devils_Tower_%28by%29.jpg/960px-Jeff_Fennell_-_Devils_Tower_%28by%29.jpg'
+    ],
     sources: const [
       'Wikipedia: Devils Tower National Monument | https://de.wikipedia.org/wiki/Devils_Tower_National_Monument',
       'National Park Service: Devils Tower | https://www.nps.gov/deto/',
@@ -2733,7 +2825,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Haleakalā',
     description: 'Vulkan auf Maui, Haus der Sonne',
-    detailedInfo: 'Haleakalā heißt „Haus der Sonne“. Nach der Sage fing hier der Halbgott Māui die Sonne mit einem Seil, damit sie langsamer über den Himmel zieht und die Menschen mehr Licht haben. Der Krater ist so groß, dass Manhattan hineinpassen würde.\n\nZum Sonnenaufgang stehen Hunderte am Rand, über den Wolken, in über 3.000 Metern Höhe. Hawaiianer singen dort oft einen Gruß an die Sonne. Weil die Luft so klar ist, stehen auf dem Gipfel auch große Teleskope.',
+    detailedInfo:
+        'Haleakalā heißt „Haus der Sonne“. Nach der Sage fing hier der Halbgott Māui die Sonne mit einem Seil, damit sie langsamer über den Himmel zieht und die Menschen mehr Licht haben. Der Krater ist so groß, dass Manhattan hineinpassen würde.\n\nZum Sonnenaufgang stehen Hunderte am Rand, über den Wolken, in über 3.000 Metern Höhe. Hawaiianer singen dort oft einen Gruß an die Sonne. Weil die Luft so klar ist, stehen auf dem Gipfel auch große Teleskope.',
     position: const LatLng(20.7133, -156.2575),
     category: EnergieCategory.kraftorte,
     keywords: const [
@@ -2742,7 +2835,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Sonnenaufgang',
       'Hawaii',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Haleakal%C4%81_2017%289%29.jpg/960px-Haleakal%C4%81_2017%289%29.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Haleakal%C4%81_2017%289%29.jpg/960px-Haleakal%C4%81_2017%289%29.jpg'
+    ],
     videoUrls: const ['yYDhq79j_TQ'],
     sources: const [
       'Wikipedia: Haleakalā | https://de.wikipedia.org/wiki/Haleakal%C4%81',
@@ -2766,7 +2861,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Isla del Sol',
     description: 'Sonneninsel im Titicacasee, Geburtsort der Sonne der Inka',
-    detailedInfo: 'Nach der Überlieferung der Inka stieg hier die Sonne aus dem See empor, und die ersten Inka, Manco Cápac und Mama Ocllo, wurden auf die Erde geschickt. Auf der Insel stehen Ruinen von Tempeln und eine Treppe mit einer Quelle, die ewige Jugend schenken soll.\n\nDer Titicacasee liegt auf 3.800 Metern Höhe. Es gibt keine Autos auf der Insel, die Wege führen über alte Terrassen. Taucher fanden 2000 im See Reste eines alten Tempels, gebaut lange vor den Inka.',
+    detailedInfo:
+        'Nach der Überlieferung der Inka stieg hier die Sonne aus dem See empor, und die ersten Inka, Manco Cápac und Mama Ocllo, wurden auf die Erde geschickt. Auf der Insel stehen Ruinen von Tempeln und eine Treppe mit einer Quelle, die ewige Jugend schenken soll.\n\nDer Titicacasee liegt auf 3.800 Metern Höhe. Es gibt keine Autos auf der Insel, die Wege führen über alte Terrassen. Taucher fanden 2000 im See Reste eines alten Tempels, gebaut lange vor den Inka.',
     position: const LatLng(-16.0206, -69.1764),
     category: EnergieCategory.kraftorte,
     keywords: const [
@@ -2775,7 +2871,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Sonne',
       'Bolivien',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Lago_Titicaca_y_Las_ruinas_chinkana.jpg/960px-Lago_Titicaca_y_Las_ruinas_chinkana.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Lago_Titicaca_y_Las_ruinas_chinkana.jpg/960px-Lago_Titicaca_y_Las_ruinas_chinkana.jpg'
+    ],
     sources: const [
       'Wikipedia: Isla del Sol | https://de.wikipedia.org/wiki/Isla_del_Sol',
       'Wikipedia: Isla del Sol | https://de.wikipedia.org/wiki/Isla_del_Sol',
@@ -2797,7 +2895,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Roraima',
     description: 'Tafelberg im Regenwald, Vorbild für die vergessene Welt',
-    detailedInfo: 'Der Roraima ist ein Tafelberg mit senkrechten Wänden und einem flachen Gipfel aus schwarzem Fels. Auf ihm wachsen Pflanzen, die es nirgends sonst gibt. Arthur Conan Doyle schrieb nach Berichten darüber „Die vergessene Welt“ mit Dinosauriern auf einem solchen Berg.\n\nFür die Pemón ist der Berg der Stumpf eines riesigen Baumes, aus dem alle Früchte der Welt kamen. Wer hinaufsteigt, wandert durch Nebel und Felsen in seltsamen Formen. Der Gipfel ist rund zwei Milliarden Jahre alt.',
+    detailedInfo:
+        'Der Roraima ist ein Tafelberg mit senkrechten Wänden und einem flachen Gipfel aus schwarzem Fels. Auf ihm wachsen Pflanzen, die es nirgends sonst gibt. Arthur Conan Doyle schrieb nach Berichten darüber „Die vergessene Welt“ mit Dinosauriern auf einem solchen Berg.\n\nFür die Pemón ist der Berg der Stumpf eines riesigen Baumes, aus dem alle Früchte der Welt kamen. Wer hinaufsteigt, wandert durch Nebel und Felsen in seltsamen Formen. Der Gipfel ist rund zwei Milliarden Jahre alt.',
     position: const LatLng(5.1433, -60.7625),
     category: EnergieCategory.kraftorte,
     keywords: const [
@@ -2806,7 +2905,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Venezuela',
       'Pemón',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Abismo_com_fim.jpg/960px-Abismo_com_fim.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Abismo_com_fim.jpg/960px-Abismo_com_fim.jpg'
+    ],
     sources: const [
       'Wikipedia: Mount Roraima | https://en.wikipedia.org/wiki/Mount_Roraima',
       'UNESCO: Canaima National Park | https://whc.unesco.org/en/list/701',
@@ -2828,7 +2929,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Kata Tjuta',
     description: 'Die vielen Köpfe neben dem Uluru',
-    detailedInfo: 'Kata Tjuta heißt „viele Köpfe“. 36 rote Kuppeln aus Konglomerat stehen nahe dem Uluru in der Wüste. Für die Anangu ist der Ort so heilig, dass vieles darüber nur eingeweihten Männern erzählt werden darf.\n\nDurch das „Tal der Winde“ führt ein Weg zwischen den Kuppeln. Bei Wind singen die Felsen manchmal. Der Ort gehört zum Welterbe Uluru-Kata Tjuta, das die Anangu seit 1985 wieder besitzen und gemeinsam mit dem Staat verwalten.',
+    detailedInfo:
+        'Kata Tjuta heißt „viele Köpfe“. 36 rote Kuppeln aus Konglomerat stehen nahe dem Uluru in der Wüste. Für die Anangu ist der Ort so heilig, dass vieles darüber nur eingeweihten Männern erzählt werden darf.\n\nDurch das „Tal der Winde“ führt ein Weg zwischen den Kuppeln. Bei Wind singen die Felsen manchmal. Der Ort gehört zum Welterbe Uluru-Kata Tjuta, das die Anangu seit 1985 wieder besitzen und gemeinsam mit dem Staat verwalten.',
     position: const LatLng(-25.2992, 130.7581),
     category: EnergieCategory.kraftorte,
     keywords: const [
@@ -2837,7 +2939,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Australien',
       'Tjukurpa',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Kata_Tju%E1%B9%AFa1.jpg/960px-Kata_Tju%E1%B9%AFa1.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Kata_Tju%E1%B9%AFa1.jpg/960px-Kata_Tju%E1%B9%AFa1.jpg'
+    ],
     sources: const [
       'Wikipedia: Kata Tjuṯa | https://de.wikipedia.org/wiki/Kata_Tju%E1%B9%AFa',
       'Parks Australia: Uluru-Kata Tjuta National Park | https://parksaustralia.gov.au/uluru/',
@@ -2859,7 +2963,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Blautopf',
     description: 'Tiefblaue Quelle in Blaubeuren',
-    detailedInfo: 'Der Blautopf ist eine Quelle, deren Wasser so blau leuchtet, dass man es für gefärbt halten könnte. Die Farbe entsteht, weil das sehr klare Wasser rotes Licht schluckt. Eduard Mörike erzählte die Geschichte der schönen Lau, einer Nixe, die hier wohnt und lachen lernen muss.\n\nUnter dem Topf beginnt ein riesiges Höhlensystem. Taucher erforschen es seit den 1980er-Jahren, 2010 fanden sie eine gewaltige Halle, den „Apokalypse-Dom“. Wer am Ufer steht, spürt die Ruhe des tiefen Wassers.',
+    detailedInfo:
+        'Der Blautopf ist eine Quelle, deren Wasser so blau leuchtet, dass man es für gefärbt halten könnte. Die Farbe entsteht, weil das sehr klare Wasser rotes Licht schluckt. Eduard Mörike erzählte die Geschichte der schönen Lau, einer Nixe, die hier wohnt und lachen lernen muss.\n\nUnter dem Topf beginnt ein riesiges Höhlensystem. Taucher erforschen es seit den 1980er-Jahren, 2010 fanden sie eine gewaltige Halle, den „Apokalypse-Dom“. Wer am Ufer steht, spürt die Ruhe des tiefen Wassers.',
     position: const LatLng(48.4161, 9.7839),
     category: EnergieCategory.kraftorte,
     keywords: const [
@@ -2868,7 +2973,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Höhle',
       'Schöne Lau',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Blautopf_juni_2020.jpg/960px-Blautopf_juni_2020.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Blautopf_juni_2020.jpg/960px-Blautopf_juni_2020.jpg'
+    ],
     videoUrls: const ['FF2kfmw9Zc0'],
     sources: const [
       'Wikipedia: Blautopf | https://de.wikipedia.org/wiki/Blautopf',
@@ -2892,7 +2999,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Insel im Bleder See',
     description: 'Kircheninsel mit Wunschglocke in den Julischen Alpen',
-    detailedInfo: 'Mitten im See liegt die einzige natürliche Insel Sloweniens. Schon vor dem Christentum stand hier ein Heiligtum der Göttin Živa. Heute führt eine Treppe mit 99 Stufen zur Marienkirche. Bräutigame tragen ihre Braut hinauf, so will es der Brauch.\n\nIm Turm hängt eine Wunschglocke. Wer sie läutet, dessen Wunsch soll sich erfüllen. Hinüber kommt man mit den Holzbooten der Pletna-Fahrer, deren Recht seit Kaiserin Maria Theresia an einige Familien vererbt wird.',
+    detailedInfo:
+        'Mitten im See liegt die einzige natürliche Insel Sloweniens. Schon vor dem Christentum stand hier ein Heiligtum der Göttin Živa. Heute führt eine Treppe mit 99 Stufen zur Marienkirche. Bräutigame tragen ihre Braut hinauf, so will es der Brauch.\n\nIm Turm hängt eine Wunschglocke. Wer sie läutet, dessen Wunsch soll sich erfüllen. Hinüber kommt man mit den Holzbooten der Pletna-Fahrer, deren Recht seit Kaiserin Maria Theresia an einige Familien vererbt wird.',
     position: const LatLng(46.3644, 14.0947),
     category: EnergieCategory.kraftorte,
     keywords: const [
@@ -2901,7 +3009,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Insel',
       'Slowenien',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Bled-Island-Castle-2021-Luka-Peternel.jpg/960px-Bled-Island-Castle-2021-Luka-Peternel.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Bled-Island-Castle-2021-Luka-Peternel.jpg/960px-Bled-Island-Castle-2021-Luka-Peternel.jpg'
+    ],
     sources: const [
       'Wikipedia: Lake Bled | https://en.wikipedia.org/wiki/Lake_Bled',
       'Bled, Tourismus | https://www.bled.si/de/',
@@ -2924,7 +3034,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Eisriesenwelt',
     description: 'Größte Eishöhle der Welt im Tennengebirge',
-    detailedInfo: 'Die Eisriesenwelt ist über 40 Kilometer lang, die ersten Kilometer sind mit Eis gefüllt. Im Winter strömt kalte Luft hinein und lässt Schmelzwasser zu Säulen, Vorhängen und Wasserfällen aus Eis gefrieren.\n\nDurch die Höhle geht man mit Karbidlampen, elektrisches Licht gibt es nicht. Die Einheimischen hielten den Eingang früher für den Weg zur Hölle und mieden ihn. Erst 1879 wagte sich Anton von Posselt hinein. Heute ist sie eine der meistbesuchten Höhlen Europas.',
+    detailedInfo:
+        'Die Eisriesenwelt ist über 40 Kilometer lang, die ersten Kilometer sind mit Eis gefüllt. Im Winter strömt kalte Luft hinein und lässt Schmelzwasser zu Säulen, Vorhängen und Wasserfällen aus Eis gefrieren.\n\nDurch die Höhle geht man mit Karbidlampen, elektrisches Licht gibt es nicht. Die Einheimischen hielten den Eingang früher für den Weg zur Hölle und mieden ihn. Erst 1879 wagte sich Anton von Posselt hinein. Heute ist sie eine der meistbesuchten Höhlen Europas.',
     position: const LatLng(47.511, 13.1931),
     category: EnergieCategory.crystalCaves,
     keywords: const [
@@ -2933,7 +3044,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Eis',
       'Salzburg',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Eisriesenwelt_Werfen_Austria_02.jpg/960px-Eisriesenwelt_Werfen_Austria_02.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Eisriesenwelt_Werfen_Austria_02.jpg/960px-Eisriesenwelt_Werfen_Austria_02.jpg'
+    ],
     videoUrls: const ['MjiXSMzteAs'],
     sources: const [
       'Wikipedia: Eisriesenwelt | https://de.wikipedia.org/wiki/Eisriesenwelt',
@@ -2963,7 +3076,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Höhlen von Škocjan',
     description: 'Unterirdische Schlucht mit tosendem Fluss',
-    detailedInfo: 'Der Fluss Reka verschwindet hier in den Karst und hat eine unterirdische Schlucht von über 140 Metern Tiefe gegraben. Besucher gehen auf einer Brücke hoch über dem tosenden Wasser. Es ist eine der größten unterirdischen Schluchten der Welt.\n\nIn der Steinzeit und der Bronzezeit opferten Menschen am Eingang Schmuck und Waffen. Vielleicht sahen sie in dem Loch, das einen Fluss verschluckt, einen Eingang zur Unterwelt. Seit 1986 sind die Höhlen Welterbe.',
+    detailedInfo:
+        'Der Fluss Reka verschwindet hier in den Karst und hat eine unterirdische Schlucht von über 140 Metern Tiefe gegraben. Besucher gehen auf einer Brücke hoch über dem tosenden Wasser. Es ist eine der größten unterirdischen Schluchten der Welt.\n\nIn der Steinzeit und der Bronzezeit opferten Menschen am Eingang Schmuck und Waffen. Vielleicht sahen sie in dem Loch, das einen Fluss verschluckt, einen Eingang zur Unterwelt. Seit 1986 sind die Höhlen Welterbe.',
     position: const LatLng(45.6622, 13.9883),
     category: EnergieCategory.crystalCaves,
     keywords: const [
@@ -2972,7 +3086,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Schlucht',
       'Slowenien',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/SkocjanskeJame_2013jpg.jpg/960px-SkocjanskeJame_2013jpg.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/SkocjanskeJame_2013jpg.jpg/960px-SkocjanskeJame_2013jpg.jpg'
+    ],
     videoUrls: const ['2tCC7HABCbo'],
     sources: const [
       'Wikipedia: Höhlen von Škocjan | https://de.wikipedia.org/wiki/H%C3%B6hlen_von_%C5%A0kocjan',
@@ -3002,7 +3118,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Glühwürmchenhöhle Waitomo',
     description: 'Sternenhimmel aus Glühwürmchen unter der Erde',
-    detailedInfo: 'In der Höhle gleitet man im Boot lautlos durch die Dunkelheit. An der Decke leuchten Tausende blaugrüne Punkte wie Sterne. Es sind Larven einer Mücke, die mit ihrem Licht Insekten in klebrige Fäden locken.\n\nDer Māori-Häuptling Tane Tinorau erkundete die Höhle 1887 mit dem Landvermesser Fred Mace. Heute gehört sie wieder zum Teil seinen Nachkommen. Wer spricht, lässt die Lichter erlöschen, deshalb ist es in der Höhle sehr still.',
+    detailedInfo:
+        'In der Höhle gleitet man im Boot lautlos durch die Dunkelheit. An der Decke leuchten Tausende blaugrüne Punkte wie Sterne. Es sind Larven einer Mücke, die mit ihrem Licht Insekten in klebrige Fäden locken.\n\nDer Māori-Häuptling Tane Tinorau erkundete die Höhle 1887 mit dem Landvermesser Fred Mace. Heute gehört sie wieder zum Teil seinen Nachkommen. Wer spricht, lässt die Lichter erlöschen, deshalb ist es in der Höhle sehr still.',
     position: const LatLng(-38.2607, 175.1033),
     category: EnergieCategory.crystalCaves,
     keywords: const [
@@ -3011,7 +3128,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Māori',
       'Höhle',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Waitomo_Cave_Entrance_n.jpg/960px-Waitomo_Cave_Entrance_n.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Waitomo_Cave_Entrance_n.jpg/960px-Waitomo_Cave_Entrance_n.jpg'
+    ],
     videoUrls: const ['MmTit3KI71A'],
     sources: const [
       'Wikipedia: Waitomo Caves | https://de.wikipedia.org/wiki/Waitomo_Caves',
@@ -3035,7 +3154,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Jeita-Grotte',
     description: 'Tropfsteinhöhle mit unterirdischem Fluss bei Beirut',
-    detailedInfo: 'Die Jeita-Grotte besteht aus zwei Teilen: unten fließt ein Fluss, den man im Boot befährt, oben liegt eine trockene Halle mit Tropfsteinen. Einer davon ist über acht Meter lang und gehört zu den längsten der Welt.\n\nDer Amerikaner William Thomson fand den Eingang 1836. Im Bürgerkrieg diente die Höhle als Lager für Munition. Aus ihrem Wasser trinkt heute ein großer Teil von Beirut. Die Stille der Tropfsteinhalle ist ein starker Gegensatz zur lauten Hauptstadt.',
+    detailedInfo:
+        'Die Jeita-Grotte besteht aus zwei Teilen: unten fließt ein Fluss, den man im Boot befährt, oben liegt eine trockene Halle mit Tropfsteinen. Einer davon ist über acht Meter lang und gehört zu den längsten der Welt.\n\nDer Amerikaner William Thomson fand den Eingang 1836. Im Bürgerkrieg diente die Höhle als Lager für Munition. Aus ihrem Wasser trinkt heute ein großer Teil von Beirut. Die Stille der Tropfsteinhalle ist ein starker Gegensatz zur lauten Hauptstadt.',
     position: const LatLng(33.9434, 35.6414),
     category: EnergieCategory.crystalCaves,
     keywords: const [
@@ -3044,7 +3164,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Fluss',
       'Grotte',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/0/09/Upper_Jeita_Grotto.jpg'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/0/09/Upper_Jeita_Grotto.jpg'
+    ],
     videoUrls: const ['XzIZw0P4Bgg'],
     sources: const [
       'Wikipedia: Jeita-Grotte | https://de.wikipedia.org/wiki/Jeita-Grotte',
@@ -3068,7 +3190,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Fingalshöhle',
     description: 'Höhle aus Basaltsäulen auf Staffa, die singt',
-    detailedInfo: 'Die Höhle auf der unbewohnten Insel Staffa ist aus sechseckigen Säulen gebaut, als hätte ein Architekt sie entworfen. Das Meer schlägt hinein, und der Klang hallt wie in einer Kathedrale. Die Gälen nannten sie „Höhle der Melodie“.\n\nFelix Mendelssohn besuchte sie 1829 und schrieb danach die Ouvertüre „Die Hebriden“. Die Säulen entstanden, als Lava vor rund 60 Millionen Jahren langsam abkühlte. In der irischen Sage baute der Riese Fionn eine Brücke von hier bis zum Giant’s Causeway.',
+    detailedInfo:
+        'Die Höhle auf der unbewohnten Insel Staffa ist aus sechseckigen Säulen gebaut, als hätte ein Architekt sie entworfen. Das Meer schlägt hinein, und der Klang hallt wie in einer Kathedrale. Die Gälen nannten sie „Höhle der Melodie“.\n\nFelix Mendelssohn besuchte sie 1829 und schrieb danach die Ouvertüre „Die Hebriden“. Die Säulen entstanden, als Lava vor rund 60 Millionen Jahren langsam abkühlte. In der irischen Sage baute der Riese Fionn eine Brücke von hier bis zum Giant’s Causeway.',
     position: const LatLng(56.4339, -6.3361),
     category: EnergieCategory.crystalCaves,
     keywords: const [
@@ -3077,7 +3200,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Mendelssohn',
       'Hebriden',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Fingals_cave_2022.jpg/960px-Fingals_cave_2022.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Fingals_cave_2022.jpg/960px-Fingals_cave_2022.jpg'
+    ],
     sources: const [
       'Wikipedia: Fingalshöhle | https://de.wikipedia.org/wiki/Fingalsh%C3%B6hle',
       'National Trust for Scotland: Staffa | https://www.nts.org.uk/visit/places/staffa',
@@ -3100,7 +3225,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Höhle von Postojna',
     description: 'Tropfsteinhöhle mit Eisenbahn und Grottenolm',
-    detailedInfo: 'In der Höhle von Postojna fährt man mit einer kleinen Bahn kilometerweit in den Berg. Dort öffnen sich Hallen voller weißer Tropfsteine, der bekannteste heißt „Brillant“. Seit 1818 kommen Besucher, über 40 Millionen bisher.\n\nIn den Becken lebt der Grottenolm, ein blasses Tier ohne Augen, das bis zu 100 Jahre alt wird. Die Menschen früher hielten ihn für ein Drachenbaby. 2016 legte ein Olm im Aquarium der Höhle Eier, die Geburt wurde live übertragen.',
+    detailedInfo:
+        'In der Höhle von Postojna fährt man mit einer kleinen Bahn kilometerweit in den Berg. Dort öffnen sich Hallen voller weißer Tropfsteine, der bekannteste heißt „Brillant“. Seit 1818 kommen Besucher, über 40 Millionen bisher.\n\nIn den Becken lebt der Grottenolm, ein blasses Tier ohne Augen, das bis zu 100 Jahre alt wird. Die Menschen früher hielten ihn für ein Drachenbaby. 2016 legte ein Olm im Aquarium der Höhle Eier, die Geburt wurde live übertragen.',
     position: const LatLng(45.7828, 14.2039),
     category: EnergieCategory.crystalCaves,
     keywords: const [
@@ -3109,7 +3235,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Karst',
       'Höhlenbahn',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/7/72/Burger_PostojnskaJama.jpg'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/7/72/Burger_PostojnskaJama.jpg'
+    ],
     videoUrls: const ['i3uyxDWewOU'],
     sources: const [
       'Wikipedia: Höhlen von Postojna | https://de.wikipedia.org/wiki/H%C3%B6hlen_von_Postojna',
@@ -3133,7 +3261,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Rishikesh',
     description: 'Welthauptstadt des Yoga am Ganges',
-    detailedInfo: 'Rishikesh liegt dort, wo der Ganges aus dem Himalaya kommt. Seit Jahrhunderten leben hier Weise und Asketen. Jeden Abend werden am Ufer Lichter zum Fluss geschwenkt, die Zeremonie heißt Ganga Aarti.\n\n1968 kamen die Beatles in den Ashram von Maharishi Mahesh Yogi, um Meditation zu lernen. Sie schrieben hier viele Lieder des „Weißen Albums“. Seitdem strömen Menschen aus aller Welt nach Rishikesh. Der alte Ashram steht leer und ist als Park zu besuchen.',
+    detailedInfo:
+        'Rishikesh liegt dort, wo der Ganges aus dem Himalaya kommt. Seit Jahrhunderten leben hier Weise und Asketen. Jeden Abend werden am Ufer Lichter zum Fluss geschwenkt, die Zeremonie heißt Ganga Aarti.\n\n1968 kamen die Beatles in den Ashram von Maharishi Mahesh Yogi, um Meditation zu lernen. Sie schrieben hier viele Lieder des „Weißen Albums“. Seitdem strömen Menschen aus aller Welt nach Rishikesh. Der alte Ashram steht leer und ist als Park zu besuchen.',
     position: const LatLng(30.1003, 78.3028),
     category: EnergieCategory.meditationCenters,
     keywords: const [
@@ -3142,7 +3271,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Beatles',
       'Ashram',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/A_temple_on_the_east_banks_of_Ganges%2C_Rishikesh.jpg/960px-A_temple_on_the_east_banks_of_Ganges%2C_Rishikesh.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/A_temple_on_the_east_banks_of_Ganges%2C_Rishikesh.jpg/960px-A_temple_on_the_east_banks_of_Ganges%2C_Rishikesh.jpg'
+    ],
     videoUrls: const ['psvW8NgtTb4'],
     sources: const [
       'Wikipedia: Rishikesh | https://de.wikipedia.org/wiki/Rishikesh',
@@ -3165,7 +3296,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Tsuglagkhang in Dharamsala',
     description: 'Tempel des Dalai Lama im Exil',
-    detailedInfo: 'Nach seiner Flucht aus Tibet 1959 ließ sich der Dalai Lama in McLeod Ganj oberhalb von Dharamsala nieder. Der Tempel neben seiner Wohnung ist das Zentrum des tibetischen Buddhismus im Exil. Hier unterrichtet er, wenn er nicht reist.\n\nRund um den Tempel leben Tausende Tibeter, Mönche diskutieren im Hof über Philosophie, laut und mit Klatschen. Seit den 1980er-Jahren treffen sich der Dalai Lama und westliche Forscher zu Gesprächen über Geist und Gehirn. Daraus entstand Forschung zur Meditation.',
+    detailedInfo:
+        'Nach seiner Flucht aus Tibet 1959 ließ sich der Dalai Lama in McLeod Ganj oberhalb von Dharamsala nieder. Der Tempel neben seiner Wohnung ist das Zentrum des tibetischen Buddhismus im Exil. Hier unterrichtet er, wenn er nicht reist.\n\nRund um den Tempel leben Tausende Tibeter, Mönche diskutieren im Hof über Philosophie, laut und mit Klatschen. Seit den 1980er-Jahren treffen sich der Dalai Lama und westliche Forscher zu Gesprächen über Geist und Gehirn. Daraus entstand Forschung zur Meditation.',
     position: const LatLng(32.2326, 76.3243),
     category: EnergieCategory.meditationCenters,
     keywords: const [
@@ -3174,7 +3306,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Exil',
       'Meditation',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Interior_of_Main_Monks%27_Hall_-_Tsuglagkhang_Complex_-_McLeod_Ganj_-_Himachal_Pradesh_-_India_%2826171197073%29.jpg/960px-Interior_of_Main_Monks%27_Hall_-_Tsuglagkhang_Complex_-_McLeod_Ganj_-_Himachal_Pradesh_-_India_%2826171197073%29.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Interior_of_Main_Monks%27_Hall_-_Tsuglagkhang_Complex_-_McLeod_Ganj_-_Himachal_Pradesh_-_India_%2826171197073%29.jpg/960px-Interior_of_Main_Monks%27_Hall_-_Tsuglagkhang_Complex_-_McLeod_Ganj_-_Himachal_Pradesh_-_India_%2826171197073%29.jpg'
+    ],
     sources: const [
       'Wikipedia: McLeod Ganj | https://en.wikipedia.org/wiki/McLeod_Ganj',
       'Central Tibetan Administration | https://tibet.net/',
@@ -3197,7 +3331,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Kloster Shaolin',
     description: 'Kloster am Berg Song, Wiege des Chan und des Kung Fu',
-    detailedInfo: 'Das Kloster wurde 495 gegründet. Hier soll der indische Mönch Bodhidharma neun Jahre in einer Höhle vor einer Wand meditiert haben. Er gilt als Begründer des Chan-Buddhismus, in Japan Zen genannt.\n\nDie Mönche entwickelten Übungen, um nach langem Sitzen den Körper zu stärken. Daraus wurde das Kung Fu von Shaolin. Heute ist das Kloster auch ein großes Geschäft mit Shows und Schulen. Der Abt Shi Yongxin musste 2025 wegen Vorwürfen der Veruntreuung sein Amt aufgeben.',
+    detailedInfo:
+        'Das Kloster wurde 495 gegründet. Hier soll der indische Mönch Bodhidharma neun Jahre in einer Höhle vor einer Wand meditiert haben. Er gilt als Begründer des Chan-Buddhismus, in Japan Zen genannt.\n\nDie Mönche entwickelten Übungen, um nach langem Sitzen den Körper zu stärken. Daraus wurde das Kung Fu von Shaolin. Heute ist das Kloster auch ein großes Geschäft mit Shows und Schulen. Der Abt Shi Yongxin musste 2025 wegen Vorwürfen der Veruntreuung sein Amt aufgeben.',
     position: const LatLng(34.502, 112.93),
     category: EnergieCategory.meditationCenters,
     keywords: const [
@@ -3206,7 +3341,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Chan',
       'Bodhidharma',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/0/09/Shaolinsi.JPG'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/0/09/Shaolinsi.JPG'
+    ],
     videoUrls: const ['kNRBcReXWLg'],
     sources: const [
       'Wikipedia: Shaolin | https://de.wikipedia.org/wiki/Shaolin',
@@ -3231,7 +3368,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Eihei-ji',
     description: 'Hauptkloster des Sōtō-Zen in den Bergen von Fukui',
-    detailedInfo: 'Der Mönch Dōgen gründete das Kloster 1244 in einem Wald voller Zedern. Er lehrte, dass einfaches Sitzen, Zazen, schon das Erwachen selbst ist. Bis heute üben hier rund 150 Mönche nach seinen strengen Regeln.\n\nDer Tag beginnt um drei Uhr morgens. Auch Putzen, Kochen und Essen sind Übung, jede Bewegung hat ihre Form. Besucher können an kurzen Aufenthalten teilnehmen. Dōgens Schriften gehören zu den wichtigsten Texten des Zen.',
+    detailedInfo:
+        'Der Mönch Dōgen gründete das Kloster 1244 in einem Wald voller Zedern. Er lehrte, dass einfaches Sitzen, Zazen, schon das Erwachen selbst ist. Bis heute üben hier rund 150 Mönche nach seinen strengen Regeln.\n\nDer Tag beginnt um drei Uhr morgens. Auch Putzen, Kochen und Essen sind Übung, jede Bewegung hat ihre Form. Besucher können an kurzen Aufenthalten teilnehmen. Dōgens Schriften gehören zu den wichtigsten Texten des Zen.',
     position: const LatLng(36.0561, 136.3555),
     category: EnergieCategory.meditationCenters,
     keywords: const [
@@ -3240,7 +3378,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Zazen',
       'Kloster',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Eiheiji08bs3200.jpg/960px-Eiheiji08bs3200.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Eiheiji08bs3200.jpg/960px-Eiheiji08bs3200.jpg'
+    ],
     sources: const [
       'Wikipedia: Eihei-ji | https://de.wikipedia.org/wiki/Eihei-ji',
       'Daihonzan Eiheiji | https://daihonzan-eiheiji.com/en/',
@@ -3262,7 +3402,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Taizé',
     description: 'Ökumenische Brüdergemeinschaft im Burgund',
-    detailedInfo: 'Frère Roger kam 1940 in das kleine Dorf und versteckte Flüchtlinge vor den Nazis. Daraus entstand eine Gemeinschaft von Brüdern aus verschiedenen Kirchen. Jede Woche kommen Tausende junge Menschen, schlafen in Zelten und beten dreimal am Tag.\n\nBekannt sind die einfachen Gesänge, die viele Male wiederholt werden, bis sie still im Inneren weiterklingen. Dazwischen gibt es lange Stille. Frère Roger wurde 2005 während eines Gebets von einer verwirrten Frau getötet.',
+    detailedInfo:
+        'Frère Roger kam 1940 in das kleine Dorf und versteckte Flüchtlinge vor den Nazis. Daraus entstand eine Gemeinschaft von Brüdern aus verschiedenen Kirchen. Jede Woche kommen Tausende junge Menschen, schlafen in Zelten und beten dreimal am Tag.\n\nBekannt sind die einfachen Gesänge, die viele Male wiederholt werden, bis sie still im Inneren weiterklingen. Dazwischen gibt es lange Stille. Frère Roger wurde 2005 während eines Gebets von einer verwirrten Frau getötet.',
     position: const LatLng(46.5136, 4.6769),
     category: EnergieCategory.meditationCenters,
     keywords: const [
@@ -3271,7 +3412,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Jugend',
       'Gebet',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Altarkreuz_in_der_Kirche_der_Vers%C3%B6hnung_in_Taiz%C3%A9.jpg/960px-Altarkreuz_in_der_Kirche_der_Vers%C3%B6hnung_in_Taiz%C3%A9.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Altarkreuz_in_der_Kirche_der_Vers%C3%B6hnung_in_Taiz%C3%A9.jpg/960px-Altarkreuz_in_der_Kirche_der_Vers%C3%B6hnung_in_Taiz%C3%A9.jpg'
+    ],
     videoUrls: const ['-QMcjjLjbZw'],
     sources: const [
       'Wikipedia: Communauté de Taizé | https://de.wikipedia.org/wiki/Communaut%C3%A9_de_Taiz%C3%A9',
@@ -3294,8 +3437,10 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   ),
   EnergieLocationDetail(
     name: 'Abu Simbel',
-    description: 'Felsentempel Ramses II., in den die Sonne zweimal im Jahr scheint',
-    detailedInfo: 'Vier Figuren von Ramses II., jede 20 Meter hoch, sitzen vor dem Felsentempel. Zweimal im Jahr, um den 22. Februar und den 22. Oktober, fällt die aufgehende Sonne 60 Meter tief bis in das Allerheiligste und beleuchtet drei der vier Götterbilder.\n\nIn den 1960er-Jahren drohte der Stausee von Assuan den Tempel zu überfluten. Ingenieure zerlegten ihn in über 1.000 Blöcke und bauten ihn 65 Meter höher wieder auf. Das Sonnenwunder trifft seitdem einen Tag später ein.',
+    description:
+        'Felsentempel Ramses II., in den die Sonne zweimal im Jahr scheint',
+    detailedInfo:
+        'Vier Figuren von Ramses II., jede 20 Meter hoch, sitzen vor dem Felsentempel. Zweimal im Jahr, um den 22. Februar und den 22. Oktober, fällt die aufgehende Sonne 60 Meter tief bis in das Allerheiligste und beleuchtet drei der vier Götterbilder.\n\nIn den 1960er-Jahren drohte der Stausee von Assuan den Tempel zu überfluten. Ingenieure zerlegten ihn in über 1.000 Blöcke und bauten ihn 65 Meter höher wieder auf. Das Sonnenwunder trifft seitdem einen Tag später ein.',
     position: const LatLng(22.3458, 31.6153),
     category: EnergieCategory.ancientTemples,
     keywords: const [
@@ -3304,7 +3449,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Nubien',
       'Tempel',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/e/ea/%D9%85%D8%B9%D8%A8%D8%AF_%D8%A7%D8%A8%D9%88%D8%B3%D9%85%D8%A8%D9%84.jpg'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/e/ea/%D9%85%D8%B9%D8%A8%D8%AF_%D8%A7%D8%A8%D9%88%D8%B3%D9%85%D8%A8%D9%84.jpg'
+    ],
     videoUrls: const ['_2KGxE4rrwY'],
     sources: const [
       'Wikipedia: Abu Simbel | https://de.wikipedia.org/wiki/Abu_Simbel',
@@ -3335,7 +3482,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Philae',
     description: 'Tempel der Isis auf einer Insel im Nil',
-    detailedInfo: 'Auf Philae wurde die Göttin Isis verehrt, die Mutter des Horus, länger als an jedem anderen Ort Ägyptens. Noch im 5. Jahrhundert, als das Land längst christlich war, beteten hier Priester. Hier steht auch die letzte bekannte Inschrift in Hieroglyphen, aus dem Jahr 394.\n\nDer Stausee hätte die Insel unter Wasser gesetzt. Zwischen 1972 und 1980 wurden alle Tempel abgebaut und auf die höhere Nachbarinsel Agilkia gebracht. Abends gibt es eine Licht- und Klangschau.',
+    detailedInfo:
+        'Auf Philae wurde die Göttin Isis verehrt, die Mutter des Horus, länger als an jedem anderen Ort Ägyptens. Noch im 5. Jahrhundert, als das Land längst christlich war, beteten hier Priester. Hier steht auch die letzte bekannte Inschrift in Hieroglyphen, aus dem Jahr 394.\n\nDer Stausee hätte die Insel unter Wasser gesetzt. Zwischen 1972 und 1980 wurden alle Tempel abgebaut und auf die höhere Nachbarinsel Agilkia gebracht. Abends gibt es eine Licht- und Klangschau.',
     position: const LatLng(24.0208, 32.8894),
     category: EnergieCategory.ancientTemples,
     keywords: const [
@@ -3344,7 +3492,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Assuan',
       'Tempel',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Philae_Temple_R05.jpg/960px-Philae_Temple_R05.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Philae_Temple_R05.jpg/960px-Philae_Temple_R05.jpg'
+    ],
     sources: const [
       'Wikipedia: Philae | https://de.wikipedia.org/wiki/Philae',
       'UNESCO: Nubian Monuments from Abu Simbel to Philae | https://whc.unesco.org/en/list/88',
@@ -3373,7 +3523,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Prambanan',
     description: 'Hindutempel auf Java, Shiva geweiht',
-    detailedInfo: 'Der Haupttempel von Prambanan ist 47 Meter hoch und Shiva geweiht, daneben stehen Tempel für Brahma und Vishnu. An den Wänden erzählen Reliefs die Geschichte des Ramayana. Gebaut wurde die Anlage um 850, nur wenige Kilometer vom buddhistischen Borobudur entfernt.\n\nEin Erdbeben 2006 beschädigte viele Tempel. In Vollmondnächten wird auf einer Bühne vor den Türmen das Ramayana getanzt. Eine Sage erzählt von einer Prinzessin, die zu Stein wurde und als Figur im Tempel steht.',
+    detailedInfo:
+        'Der Haupttempel von Prambanan ist 47 Meter hoch und Shiva geweiht, daneben stehen Tempel für Brahma und Vishnu. An den Wänden erzählen Reliefs die Geschichte des Ramayana. Gebaut wurde die Anlage um 850, nur wenige Kilometer vom buddhistischen Borobudur entfernt.\n\nEin Erdbeben 2006 beschädigte viele Tempel. In Vollmondnächten wird auf einer Bühne vor den Türmen das Ramayana getanzt. Eine Sage erzählt von einer Prinzessin, die zu Stein wurde und als Figur im Tempel steht.',
     position: const LatLng(-7.752, 110.4914),
     category: EnergieCategory.ancientTemples,
     keywords: const [
@@ -3382,7 +3533,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Ramayana',
       'Hindu',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Prambanan_09N8007.jpg/960px-Prambanan_09N8007.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Prambanan_09N8007.jpg/960px-Prambanan_09N8007.jpg'
+    ],
     videoUrls: const ['rzjypDLjTgo'],
     sources: const [
       'Wikipedia: Prambanan | https://de.wikipedia.org/wiki/Prambanan',
@@ -3407,7 +3560,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Sonnentempel von Konark',
     description: 'Tempel in Form eines Sonnenwagens',
-    detailedInfo: 'Der Tempel ist als riesiger Wagen des Sonnengottes Surya gebaut, mit 24 Rädern aus Stein und sieben Pferden. Die Räder dienen zugleich als Sonnenuhren, ihr Schatten zeigt die Zeit genau an.\n\nSeeleute nannten den Turm, der damals über 60 Meter hoch war, die „Schwarze Pagode“, weil er ihnen als Wegmarke diente. Der Turm stürzte ein. Was steht, ist die Vorhalle, die zum Schutz mit Sand gefüllt wurde. Die Reliefs zeigen Musik, Tanz und Liebe.',
+    detailedInfo:
+        'Der Tempel ist als riesiger Wagen des Sonnengottes Surya gebaut, mit 24 Rädern aus Stein und sieben Pferden. Die Räder dienen zugleich als Sonnenuhren, ihr Schatten zeigt die Zeit genau an.\n\nSeeleute nannten den Turm, der damals über 60 Meter hoch war, die „Schwarze Pagode“, weil er ihnen als Wegmarke diente. Der Turm stürzte ein. Was steht, ist die Vorhalle, die zum Schutz mit Sand gefüllt wurde. Die Reliefs zeigen Musik, Tanz und Liebe.',
     position: const LatLng(19.8874, 86.0946),
     category: EnergieCategory.ancientTemples,
     keywords: const [
@@ -3416,7 +3570,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Odisha',
       'Sonnenuhr',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/KONARK_SUN_Temple.jpg/960px-KONARK_SUN_Temple.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/KONARK_SUN_Temple.jpg/960px-KONARK_SUN_Temple.jpg'
+    ],
     sources: const [
       'Wikipedia: Sonnentempel von Konark | https://de.wikipedia.org/wiki/Sonnentempel_von_Konark',
       'UNESCO: Sun Temple, Konârak | https://whc.unesco.org/en/list/246',
@@ -3445,7 +3601,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Tempel von Khajuraho',
     description: 'Tempel der Chandella mit Figuren der Liebe',
-    detailedInfo: 'Die Herrscher der Chandella bauten zwischen 950 und 1050 über 80 Tempel, 25 sind erhalten. Die Wände sind voller Figuren: Götter, Tänzerinnen, Musiker und Paare in Umarmung. Die Liebesbilder machten den Ort im Westen berühmt.\n\nSie machen nur einen kleinen Teil der Figuren aus. Gelehrte deuten sie als Zeichen, dass das Weltliche zum Heiligen gehört, manche verbinden sie mit Lehren des Tantra. Ein britischer Offizier fand die überwucherten Tempel 1838 wieder.',
+    detailedInfo:
+        'Die Herrscher der Chandella bauten zwischen 950 und 1050 über 80 Tempel, 25 sind erhalten. Die Wände sind voller Figuren: Götter, Tänzerinnen, Musiker und Paare in Umarmung. Die Liebesbilder machten den Ort im Westen berühmt.\n\nSie machen nur einen kleinen Teil der Figuren aus. Gelehrte deuten sie als Zeichen, dass das Weltliche zum Heiligen gehört, manche verbinden sie mit Lehren des Tantra. Ein britischer Offizier fand die überwucherten Tempel 1838 wieder.',
     position: const LatLng(24.8517, 79.9261),
     category: EnergieCategory.ancientTemples,
     keywords: const [
@@ -3454,7 +3611,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Skulpturen',
       'Hindu',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Kandariya_Mahadeva_Temple%2C_Khajuraho%2C_Madhya_Pradesh%2C_India_002.jpg/960px-Kandariya_Mahadeva_Temple%2C_Khajuraho%2C_Madhya_Pradesh%2C_India_002.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Kandariya_Mahadeva_Temple%2C_Khajuraho%2C_Madhya_Pradesh%2C_India_002.jpg/960px-Kandariya_Mahadeva_Temple%2C_Khajuraho%2C_Madhya_Pradesh%2C_India_002.jpg'
+    ],
     sources: const [
       'Wikipedia: Khajuraho | https://de.wikipedia.org/wiki/Khajuraho',
       'UNESCO: Khajuraho Group of Monuments | https://whc.unesco.org/en/list/240',
@@ -3477,7 +3636,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Meenakshi-Tempel',
     description: 'Tempelstadt in Madurai mit bunten Tortürmen',
-    detailedInfo: 'Der Tempel in Madurai ist der Göttin Meenakshi und ihrem Gatten Shiva geweiht. 14 Tortürme sind mit Tausenden bunten Figuren bedeckt, der höchste ist über 50 Meter hoch. Jeden Tag kommen bis zu 15.000 Menschen.\n\nJeden Abend tragen Priester Shiva in einer Sänfte zu Meenakshi, damit beide die Nacht zusammen verbringen. Im April feiert die Stadt ihre Hochzeit mit einem großen Fest. Der Tempel ist Mittelpunkt der Stadt, die Straßen sind in Ringen um ihn angelegt.',
+    detailedInfo:
+        'Der Tempel in Madurai ist der Göttin Meenakshi und ihrem Gatten Shiva geweiht. 14 Tortürme sind mit Tausenden bunten Figuren bedeckt, der höchste ist über 50 Meter hoch. Jeden Tag kommen bis zu 15.000 Menschen.\n\nJeden Abend tragen Priester Shiva in einer Sänfte zu Meenakshi, damit beide die Nacht zusammen verbringen. Im April feiert die Stadt ihre Hochzeit mit einem großen Fest. Der Tempel ist Mittelpunkt der Stadt, die Straßen sind in Ringen um ihn angelegt.',
     position: const LatLng(9.9194, 78.1195),
     category: EnergieCategory.ancientTemples,
     keywords: const [
@@ -3486,7 +3646,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Parvati',
       'Gopuram',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Madurai_meenakshi_temple.jpg/960px-Madurai_meenakshi_temple.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Madurai_meenakshi_temple.jpg/960px-Madurai_meenakshi_temple.jpg'
+    ],
     sources: const [
       'Wikipedia: Minakshi-Tempel | https://de.wikipedia.org/wiki/Minakshi-Tempel',
       'Meenakshi Amman Temple | https://maduraimeenakshi.hrce.tn.gov.in/',
@@ -3514,7 +3676,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Virupaksha-Tempel in Hampi',
     description: 'Lebender Tempel in den Ruinen von Vijayanagara',
-    detailedInfo: 'Hampi war Hauptstadt des Reiches Vijayanagara, eine der größten Städte der Welt um 1500. Heute liegen ihre Ruinen zwischen riesigen runden Felsblöcken. Mittendrin steht der Virupaksha-Tempel, der seit über 1.000 Jahren benutzt wird.\n\nIn einem dunklen Raum wirft ein kleines Loch das Bild des Torturms auf den Kopf gestellt an die Wand, eine natürliche Lochkamera. Der Tempelelefant Lakshmi segnet Besucher mit dem Rüssel. 1565 wurde die Stadt nach einer Schlacht geplündert und verlassen.',
+    detailedInfo:
+        'Hampi war Hauptstadt des Reiches Vijayanagara, eine der größten Städte der Welt um 1500. Heute liegen ihre Ruinen zwischen riesigen runden Felsblöcken. Mittendrin steht der Virupaksha-Tempel, der seit über 1.000 Jahren benutzt wird.\n\nIn einem dunklen Raum wirft ein kleines Loch das Bild des Torturms auf den Kopf gestellt an die Wand, eine natürliche Lochkamera. Der Tempelelefant Lakshmi segnet Besucher mit dem Rüssel. 1565 wurde die Stadt nach einer Schlacht geplündert und verlassen.',
     position: const LatLng(15.3352, 76.4587),
     category: EnergieCategory.ancientTemples,
     keywords: const [
@@ -3523,7 +3686,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Shiva',
       'Felsen',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/004_Virupaksha_Temple_surrounding.jpg/960px-004_Virupaksha_Temple_surrounding.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/004_Virupaksha_Temple_surrounding.jpg/960px-004_Virupaksha_Temple_surrounding.jpg'
+    ],
     sources: const [
       'Wikipedia: Virupaksha Temple, Hampi | https://en.wikipedia.org/wiki/Virupaksha_Temple,_Hampi',
       'UNESCO: Group of Monuments at Hampi | https://whc.unesco.org/en/list/241',
@@ -3547,7 +3712,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Akropolis von Athen',
     description: 'Burgberg mit dem Parthenon der Athena',
-    detailedInfo: 'Auf dem Felsen über Athen ließ Perikles im 5. Jahrhundert v. Chr. den Parthenon für die Göttin Athena bauen. Seine Säulen sind leicht nach innen geneigt und in der Mitte etwas dicker, damit sie für das Auge vollkommen gerade wirken.\n\nIm Lauf der Zeit war der Parthenon Kirche, Moschee und Pulverlager. 1687 explodierte bei einer Belagerung das Pulver und zerriss das Dach. Viele Figuren brachte Lord Elgin um 1800 nach London. Griechenland fordert sie bis heute zurück.',
+    detailedInfo:
+        'Auf dem Felsen über Athen ließ Perikles im 5. Jahrhundert v. Chr. den Parthenon für die Göttin Athena bauen. Seine Säulen sind leicht nach innen geneigt und in der Mitte etwas dicker, damit sie für das Auge vollkommen gerade wirken.\n\nIm Lauf der Zeit war der Parthenon Kirche, Moschee und Pulverlager. 1687 explodierte bei einer Belagerung das Pulver und zerriss das Dach. Viele Figuren brachte Lord Elgin um 1800 nach London. Griechenland fordert sie bis heute zurück.',
     position: const LatLng(37.9715, 23.7265),
     category: EnergieCategory.ancientTemples,
     keywords: const [
@@ -3556,7 +3722,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Perikles',
       'Antike',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg/960px-Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg/960px-Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg'
+    ],
     videoUrls: const ['YnQqbWYZFyE'],
     sources: const [
       'Wikipedia: Akropolis (Athen) | https://de.wikipedia.org/wiki/Akropolis_(Athen)',
@@ -3581,7 +3749,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Ephesos',
     description: 'Stadt des Artemistempels, eines der sieben Weltwunder',
-    detailedInfo: 'In Ephesos stand der Tempel der Artemis, eines der sieben Weltwunder der Antike. Heute ragt von ihm nur eine Säule aus einem Sumpf. Die Stadt selbst gehört zu den besten erhaltenen Städten der Römer, mit der Fassade der Celsus-Bibliothek und einem Theater für 25.000 Menschen.\n\nDer Apostel Paulus predigte hier, nach christlicher Überlieferung verbrachte Maria ihre letzten Jahre in einem Haus auf dem Berg in der Nähe. Seit 1895 graben österreichische Archäologen in Ephesos.',
+    detailedInfo:
+        'In Ephesos stand der Tempel der Artemis, eines der sieben Weltwunder der Antike. Heute ragt von ihm nur eine Säule aus einem Sumpf. Die Stadt selbst gehört zu den besten erhaltenen Städten der Römer, mit der Fassade der Celsus-Bibliothek und einem Theater für 25.000 Menschen.\n\nDer Apostel Paulus predigte hier, nach christlicher Überlieferung verbrachte Maria ihre letzten Jahre in einem Haus auf dem Berg in der Nähe. Seit 1895 graben österreichische Archäologen in Ephesos.',
     position: const LatLng(37.9397, 27.3486),
     category: EnergieCategory.ancientTemples,
     keywords: const [
@@ -3590,7 +3759,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Celsus-Bibliothek',
       'Maria',
     ],
-    imageUrls: const ['https://upload.wikimedia.org/wikipedia/commons/d/d0/Efes_1.jpg'],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/d/d0/Efes_1.jpg'
+    ],
     sources: const [
       'Wikipedia: Ephesos | https://de.wikipedia.org/wiki/Ephesos',
       'UNESCO: Ephesus | https://whc.unesco.org/en/list/1018',
@@ -3614,7 +3785,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Himmelstempel in Peking',
     description: 'Hier betete der Kaiser für eine gute Ernte',
-    detailedInfo: 'Zweimal im Jahr ging der Kaiser von China in feierlichem Zug hierher, um für eine gute Ernte zu beten. Die runde Halle mit drei blauen Dächern wurde ohne einen einzigen Nagel gebaut. Rund ist hier der Himmel, eckig die Erde.\n\nAn der Echomauer hört man ein Flüstern auf der anderen Seite des Hofes. Auf dem runden Altar spricht man in der Mitte und hört die eigene Stimme verstärkt. Heute treffen sich im Park jeden Morgen Menschen zu Tai-Chi, Gesang und Spiel.',
+    detailedInfo:
+        'Zweimal im Jahr ging der Kaiser von China in feierlichem Zug hierher, um für eine gute Ernte zu beten. Die runde Halle mit drei blauen Dächern wurde ohne einen einzigen Nagel gebaut. Rund ist hier der Himmel, eckig die Erde.\n\nAn der Echomauer hört man ein Flüstern auf der anderen Seite des Hofes. Auf dem runden Altar spricht man in der Mitte und hört die eigene Stimme verstärkt. Heute treffen sich im Park jeden Morgen Menschen zu Tai-Chi, Gesang und Spiel.',
     position: const LatLng(39.8823, 116.4068),
     category: EnergieCategory.ancientTemples,
     keywords: const [
@@ -3623,7 +3795,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Peking',
       'Himmel',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Temple_of_Heaven_20160323_01.jpg/960px-Temple_of_Heaven_20160323_01.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Temple_of_Heaven_20160323_01.jpg/960px-Temple_of_Heaven_20160323_01.jpg'
+    ],
     videoUrls: const ['dcjY3FAcE_M'],
     sources: const [
       'Wikipedia: Himmelstempel | https://de.wikipedia.org/wiki/Himmelstempel',
@@ -3647,7 +3821,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Uxmal',
     description: 'Maya-Stadt mit der Pyramide des Zauberers',
-    detailedInfo: 'Die Pyramide des Zauberers hat einen ovalen Grundriss, das ist bei den Maya einmalig. Die Sage erzählt, ein Zwerg habe sie in einer Nacht gebaut. Tatsächlich entstand sie in fünf Bauphasen über Jahrhunderte.\n\nDie Fassaden der Gebäude sind mit Mosaiken aus Stein bedeckt, oft mit Masken des Regengottes Chaac. Wasser war hier knapp, die Menschen sammelten Regen in Zisternen. Wer in die Hände klatscht, hört vor der Pyramide ein Echo, das wie der Ruf eines Vogels klingt.',
+    detailedInfo:
+        'Die Pyramide des Zauberers hat einen ovalen Grundriss, das ist bei den Maya einmalig. Die Sage erzählt, ein Zwerg habe sie in einer Nacht gebaut. Tatsächlich entstand sie in fünf Bauphasen über Jahrhunderte.\n\nDie Fassaden der Gebäude sind mit Mosaiken aus Stein bedeckt, oft mit Masken des Regengottes Chaac. Wasser war hier knapp, die Menschen sammelten Regen in Zisternen. Wer in die Hände klatscht, hört vor der Pyramide ein Echo, das wie der Ruf eines Vogels klingt.',
     position: const LatLng(20.3594, -89.7714),
     category: EnergieCategory.ancientTemples,
     keywords: const [
@@ -3656,7 +3831,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Pyramide',
       'Puuc',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Uxmal_totale.jpg/960px-Uxmal_totale.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Uxmal_totale.jpg/960px-Uxmal_totale.jpg'
+    ],
     videoUrls: const ['8ETJc13-gis'],
     sources: const [
       'Wikipedia: Uxmal | https://de.wikipedia.org/wiki/Uxmal',
@@ -3680,7 +3857,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Chavín de Huántar',
     description: 'Tempel mit Gängen voller Klang in den Anden',
-    detailedInfo: 'Unter dem Tempel von Chavín liegen dunkle Gänge aus Stein. In ihrer Mitte steht der Lanzón, ein Stein mit einem Gesicht halb Mensch, halb Jaguar. Die Priester lenkten Licht und Wasser durch Schächte und bliesen auf Muschelhörnern.\n\nForscher der Universität Stanford maßen den Klang in den Gängen und fanden, dass er Besucher verwirren und ergreifen konnte. Auf Steinen sieht man Figuren mit dem Kaktus San Pedro, der Visionen auslöst. Chavín war vor 3.000 Jahren ein Ort der Pilger.',
+    detailedInfo:
+        'Unter dem Tempel von Chavín liegen dunkle Gänge aus Stein. In ihrer Mitte steht der Lanzón, ein Stein mit einem Gesicht halb Mensch, halb Jaguar. Die Priester lenkten Licht und Wasser durch Schächte und bliesen auf Muschelhörnern.\n\nForscher der Universität Stanford maßen den Klang in den Gängen und fanden, dass er Besucher verwirren und ergreifen konnte. Auf Steinen sieht man Figuren mit dem Kaktus San Pedro, der Visionen auslöst. Chavín war vor 3.000 Jahren ein Ort der Pilger.',
     position: const LatLng(-9.5939, -77.1778),
     category: EnergieCategory.ancientTemples,
     keywords: const [
@@ -3689,7 +3867,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Lanzón',
       'Muschelhörner',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Chav%C3%ADn_de_Huantar_Ao%C3%BBt_2007_-_Plaza_%28bannerportada_esvoy%29.jpg/960px-Chav%C3%ADn_de_Huantar_Ao%C3%BBt_2007_-_Plaza_%28bannerportada_esvoy%29.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Chav%C3%ADn_de_Huantar_Ao%C3%BBt_2007_-_Plaza_%28bannerportada_esvoy%29.jpg/960px-Chav%C3%ADn_de_Huantar_Ao%C3%BBt_2007_-_Plaza_%28bannerportada_esvoy%29.jpg'
+    ],
     videoUrls: const ['qCVNgXSYn4M'],
     sources: const [
       'Wikipedia: Chavín de Huántar | https://de.wikipedia.org/wiki/Chav%C3%ADn_de_Hu%C3%A1ntar',
@@ -3713,7 +3893,8 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   EnergieLocationDetail(
     name: 'Bagan',
     description: 'Ebene mit über 2.000 Tempeln am Irrawaddy',
-    detailedInfo: 'Zwischen 1044 und 1287 ließen die Könige von Bagan über 10.000 Tempel und Pagoden bauen. Über 2.000 stehen noch auf der weiten Ebene am Fluss Irrawaddy. Wer bei Sonnenaufgang auf einen Tempel steigt, sieht die Spitzen aus dem Dunst ragen.\n\nKönig Anawrahta machte den Theravada-Buddhismus hier zur Religion des Reiches. Erdbeben beschädigten viele Tempel, zuletzt 2016. Seit 2019 ist Bagan Welterbe.',
+    detailedInfo:
+        'Zwischen 1044 und 1287 ließen die Könige von Bagan über 10.000 Tempel und Pagoden bauen. Über 2.000 stehen noch auf der weiten Ebene am Fluss Irrawaddy. Wer bei Sonnenaufgang auf einen Tempel steigt, sieht die Spitzen aus dem Dunst ragen.\n\nKönig Anawrahta machte den Theravada-Buddhismus hier zur Religion des Reiches. Erdbeben beschädigten viele Tempel, zuletzt 2016. Seit 2019 ist Bagan Welterbe.',
     position: const LatLng(21.1319, 94.8624),
     category: EnergieCategory.ancientTemples,
     keywords: const [
@@ -3722,7 +3903,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Pagoden',
       'Ballon',
     ],
-    imageUrls: const ['https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Bagan01.jpg/960px-Bagan01.jpg'],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Bagan01.jpg/960px-Bagan01.jpg'
+    ],
     videoUrls: const ['2NB1vnLL_10'],
     sources: const [
       'Wikipedia: Bagan | https://de.wikipedia.org/wiki/Bagan',

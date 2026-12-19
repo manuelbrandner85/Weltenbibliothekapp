@@ -46,7 +46,8 @@ void main() {
       ];
       expect(kartenImZeitraum(orte, 500, 1499).map((o) => o.name), ['Mitte']);
       expect(kartenImZeitraum(orte, -100000, 2100).length, 3);
-      expect(kartenImZeitraum(orte, 1900, 1999, ohneJahr: true).map((o) => o.name),
+      expect(
+          kartenImZeitraum(orte, 1900, 1999, ohneJahr: true).map((o) => o.name),
           ['Neu', 'Ohne']);
       expect(kartenJahrText(-2500), '2500 v. Chr.');
     });
@@ -99,7 +100,9 @@ void main() {
         final orte = kartenOrteDerWelt(t.welt);
         final gefunden = kartenTourOrte(orte, t.orte);
         expect(gefunden.length, t.orte.length,
-            reason: '${t.id}: ${t.orte.where((n) => kartenTourOrte(orte, [n]).isEmpty)}');
+            reason: '${t.id}: ${t.orte.where((n) => kartenTourOrte(orte, [
+                      n
+                    ]).isEmpty)}');
         expect(t.orte.length, inInclusiveRange(5, 8), reason: t.id);
       }
       for (final w in ['materie', 'energie', 'vorhang', 'ursprung']) {
@@ -163,7 +166,8 @@ void main() {
 
     test('only a few first visits per world and day earn points', () {
       expect(kartenPunkteFuerBesuch(0), kartenBesuchPunkte);
-      expect(kartenPunkteFuerBesuch(kartenBesucheProTag - 1), kartenBesuchPunkte);
+      expect(
+          kartenPunkteFuerBesuch(kartenBesucheProTag - 1), kartenBesuchPunkte);
       expect(kartenPunkteFuerBesuch(kartenBesucheProTag), 0);
     });
 
@@ -178,8 +182,18 @@ void main() {
 
   group('Vorschläge und Videos', () {
     test('a suggestion needs name, text, https source and position', () {
-      String? f({String name = 'Kloster Maulbronn', String text = '', String q = 'https://de.wikipedia.org/wiki/Kloster_Maulbronn', double? lat = 49, double? lng = 8.8}) =>
-          kartenVorschlagFehler(name: name, beschreibung: text.isEmpty ? 'x' * 50 : text, quelle: q, lat: lat, lng: lng);
+      String? f(
+              {String name = 'Kloster Maulbronn',
+              String text = '',
+              String q = 'https://de.wikipedia.org/wiki/Kloster_Maulbronn',
+              double? lat = 49,
+              double? lng = 8.8}) =>
+          kartenVorschlagFehler(
+              name: name,
+              beschreibung: text.isEmpty ? 'x' * 50 : text,
+              quelle: q,
+              lat: lat,
+              lng: lng);
       expect(f(), isNull);
       expect(f(name: 'A'), isNotNull);
       expect(f(text: 'zu kurz'), isNotNull);
@@ -230,8 +244,7 @@ void main() {
       }
     });
 
-    test('names are unique, positions valid, sources and pictures present',
-        () {
+    test('names are unique, positions valid, sources and pictures present', () {
       for (final w in welten) {
         final orte = kartenOrteDerWelt(w);
         final namen = orte.map((o) => o.name).toList();
