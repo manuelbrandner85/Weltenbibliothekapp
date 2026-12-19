@@ -533,7 +533,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
-                icon: const Icon(Icons.fact_check_outlined, size: 14),
+                icon: const Icon(Icons.edit_note, size: 14),
                 label: const Text('Ausgang eintragen (Admin)'),
                 style: TextButton.styleFrom(
                     foregroundColor: Colors.amber,
