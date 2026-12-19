@@ -5,15 +5,15 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:weltenbibliothek/data/karten_videos.dart';
-import 'package:weltenbibliothek/data/materie_locations.dart';
 import 'package:weltenbibliothek/screens/shared/admin/karten_admin_section.dart';
 import 'package:weltenbibliothek/services/karten_daten_service.dart';
 import 'package:weltenbibliothek/widgets/karten/karten_tab.dart';
 import 'package:weltenbibliothek/widgets/karten/karten_welten.dart';
-import 'package:weltenbibliothek/screens/vorhang/vorhang_map_tab.dart';
+import 'package:weltenbibliothek/data/vorhang_power_centers.dart';
 import 'package:weltenbibliothek/theme/wb_cinematic_tokens.dart';
 
 import 'werkstatt/shot.dart';
@@ -63,9 +63,31 @@ Future<void> _shot(WidgetTester tester, String name, Widget screen,
   await tester.pump(const Duration(seconds: 30));
 }
 
-Widget _vorhangKarte() => const Scaffold(
-      backgroundColor: Color(0xFF0D0B0A),
-      body: VorhangMapTab(),
+Widget _vorhangKarte() => Scaffold(
+      backgroundColor: const Color(0xFF0D0B0A),
+      body: KartenTab(
+        world: WBWorld.vorhang,
+        titel: 'Machtzentren',
+        orte: allVorhangCenters,
+        farbe: const Color(0xFFFFDE66),
+        flaeche: const Color(0xFF0F0809),
+        punkteTitel: 'Zahlen und Eigentümer',
+        leuteTitel: 'Personen',
+        netzLaden: false,
+        kacheln: false,
+        kategorien: const [
+          KartenKategorie('thinktank', 'Denkfabriken und Politik', Icons.groups,
+              Color(0xFFFFDE66)),
+          KartenKategorie(
+              'finance', 'Geld', Icons.account_balance, Color(0xFFFFB300)),
+          KartenKategorie(
+              'media', 'Medien', Icons.newspaper, Color(0xFFE57368)),
+          KartenKategorie('intel', 'Geheimdienste und Militär', Icons.shield,
+              Color(0xFF90A4AE)),
+          KartenKategorie(
+              'secret', 'Bünde und Orden', Icons.lock, Color(0xFFA98BE0)),
+        ],
+      ),
     );
 
 Widget _materieKarte() => Scaffold(
@@ -82,11 +104,20 @@ Widget _materieKarte() => Scaffold(
         startMitte: const LatLng(50, 10),
         startZoom: 4,
         netzLaden: false,
+        kacheln: false,
       ),
     );
 
 void main() {
-  setUpAll(werkstattSetUp);
+  setUpAll(() async {
+    await werkstattSetUp();
+    // Pictures are cached on disk; tests have no real folders.
+    final tmp = Directory.systemTemp.createTempSync('karten_shots');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+            const MethodChannel('plugins.flutter.io/path_provider'),
+            (call) async => tmp.path);
+  });
 
   testWidgets('map with markers and lines', (tester) async {
     await _shot(tester, 'karte_vorhang', _vorhangKarte(),

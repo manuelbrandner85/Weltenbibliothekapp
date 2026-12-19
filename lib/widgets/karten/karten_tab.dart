@@ -59,6 +59,7 @@ class KartenTab extends StatefulWidget {
     this.alteMerkIds,
     this.suchHinweis = 'Name oder Person',
     this.netzLaden = true,
+    this.kacheln = true,
   });
 
   final WBWorld world;
@@ -94,6 +95,10 @@ class KartenTab extends StatefulWidget {
   /// Loads approved suggestions and chosen videos. Off in preview pictures.
   final bool netzLaden;
 
+  /// Map pictures from the tile servers. Off only in preview tests,
+  /// which have no network.
+  final bool kacheln;
+
   @override
   State<KartenTab> createState() => _KartenTabState();
 }
@@ -105,10 +110,9 @@ class _KartenTabState extends State<KartenTab>
   final _karte = MapController();
   final _suche = TextEditingController();
   final LayerHitNotifier<KartenLinie> _treffer = ValueNotifier(null);
-  late final AnimationController _blatt = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 280),
-  );
+  // Created in initState: a lazy controller would first be built in
+  // dispose() and ask a deactivated element for its ticker.
+  late final AnimationController _blatt;
 
   KartenOrt? _ort;
   String? _kategorie;
@@ -177,6 +181,10 @@ class _KartenTabState extends State<KartenTab>
   @override
   void initState() {
     super.initState();
+    _blatt = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 280),
+    );
     KartenBesucheService.instance.laden();
     _stilLaden();
     if (widget.netzLaden) _netzLaden();
@@ -459,7 +467,7 @@ class _KartenTabState extends State<KartenTab>
                 : null,
           ),
           children: [
-            ...kartenStilLagen(context, _stil),
+            if (widget.kacheln) ...kartenStilLagen(context, _stil),
             if (widget.livePins)
               LivePinsLayer(world: _welt, accent: widget.farbe),
             ...widget.zusatzLagen,

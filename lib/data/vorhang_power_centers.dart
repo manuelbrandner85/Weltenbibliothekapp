@@ -3422,7 +3422,7 @@ const allVorhangCenters = <KartenOrt>[
     ],
     quellen: [
       'Wikipedia: Chinesische Volksbank | https://de.wikipedia.org/wiki/Chinesische_Volksbank',
-      'People’s Bank of China, englische Seite | http://www.pbc.gov.cn/en/3688006/index.html',
+      'People’s Bank of China, englische Seite | https://www.pbc.gov.cn/en/3688006/index.html',
     ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/People%27s_Bank_of_China_Headquarter%2C_Beijing.jpg/960px-People%27s_Bank_of_China_Headquarter%2C_Beijing.jpg',

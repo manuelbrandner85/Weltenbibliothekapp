@@ -229,8 +229,18 @@ List<String> kartenSuchwoerter(String frage) => [
       for (final w in frage
           .toLowerCase()
           .split(RegExp(r'[^a-zäöüß0-9-]+', unicode: true)))
-        if (w.length > 2 && !_fuellwoerter.contains(w)) w,
+        if (w.length > 2 && !_fuellwoerter.contains(w)) _stamm(w),
     ];
+
+/// Cuts common German plural and case endings so "Steinkreise" finds
+/// "Steinkreis". Short words stay as they are.
+String _stamm(String w) {
+  if (w.length <= 5) return w;
+  for (final e in const ['en', 'er', 'e', 'n', 's']) {
+    if (w.endsWith(e)) return w.substring(0, w.length - e.length);
+  }
+  return w;
+}
 
 /// Local guide without the network: scores every place by how many words
 /// of the question it contains. Name and keywords count more than the text.

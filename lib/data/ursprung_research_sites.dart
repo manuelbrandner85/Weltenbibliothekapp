@@ -3338,7 +3338,7 @@ const allUrsprungSites = <KartenOrt>[
     ],
     quellen: [
       'Wikipedia: Hessdalen-Lichter | https://de.wikipedia.org/wiki/Hessdalen-Lichter',
-      'Project Hessdalen | http://www.hessdalen.org/',
+      'Project Hessdalen | https://www.hessdalen.org/',
     ],
     imageUrl: 'assets/images/karten/ursprung_hessdalen.jpg',
   ),
