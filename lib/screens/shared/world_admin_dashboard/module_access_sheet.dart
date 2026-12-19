@@ -104,7 +104,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _loadError = 'Fehler beim Laden: $e';
+        _loadError = _adminErr(e, what: 'Das Laden der Module');
       });
     }
   }

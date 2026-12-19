@@ -1,0 +1,387 @@
+// ADMIN SECTIONS: part of world_admin_dashboard library.
+//
+// The one place where admin areas are registered. The start page, the group
+// pages, the global search jumps and the back button all read this list.
+//
+// ADD A NEW SECTION (e.g. "Karten"): append ONE _AdminSectionDef to
+// [_adminSectionRegistry] below with a unique key, a group key from
+// [_adminGroups], a role check and a builder. If the widget lives in a new
+// file of this folder, also add `part 'world_admin_dashboard/<file>.dart';`
+// to lib/screens/shared/world_admin_dashboard.dart. Nothing else is needed.
+part of '../world_admin_dashboard.dart';
+
+/// A task group on the start page (photo card -> list of its sections).
+/// Plain class (no Dart 3 named record types -- those crash dart2js).
+class _AdminGroupDef {
+  final String key;
+  final String title;
+  final String subtitle;
+  final IconData icon;
+
+  /// Real photo from assets/images used as the group header.
+  final String image;
+  const _AdminGroupDef({
+    required this.key,
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.image,
+  });
+}
+
+/// Live numbers shown as badges on the start page and on section tiles.
+class _AdminBadges {
+  final int openReports;
+  final int pendingUsernameRequests;
+  final int failedPushes;
+  final int pendingVideos;
+  final bool maintenanceFlag;
+  const _AdminBadges({
+    this.openReports = 0,
+    this.pendingUsernameRequests = 0,
+    this.failedPushes = 0,
+    this.pendingVideos = 0,
+    this.maintenanceFlag = false,
+  });
+}
+
+/// Everything a section builder may need.
+class _AdminSectionCtx {
+  final AdminState admin;
+  final Color accent;
+  final Color accentBright;
+
+  /// Pre-filled user search (from the start page search field).
+  final String userQuery;
+
+  /// Call after an action that changes a badge number (report solved ...).
+  final VoidCallback onBadgesChanged;
+
+  /// Open another section by key.
+  final void Function(String key) open;
+  const _AdminSectionCtx({
+    required this.admin,
+    required this.accent,
+    required this.accentBright,
+    required this.userQuery,
+    required this.onBadgesChanged,
+    required this.open,
+  });
+}
+
+class _AdminSectionDef {
+  final String key;
+  final String group;
+  final IconData icon;
+  final String title;
+
+  /// One short line in simple German: what you can do here.
+  final String subtitle;
+  final bool Function(String? role) visible;
+  final Widget Function(_AdminSectionCtx c) build;
+
+  /// Optional badge number for the tile (0 = no badge).
+  final int Function(_AdminBadges b)? badge;
+  const _AdminSectionDef({
+    required this.key,
+    required this.group,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.visible,
+    required this.build,
+    this.badge,
+  });
+}
+
+const List<_AdminGroupDef> _adminGroups = [
+  _AdminGroupDef(
+    key: 'inhalte',
+    title: 'Inhalte',
+    subtitle: 'Module, Artikel, Videos, Podcast und Werkstatt',
+    icon: Icons.menu_book_rounded,
+    image: 'assets/images/geheim/archiv.jpg',
+  ),
+  _AdminGroupDef(
+    key: 'mitglieder',
+    title: 'Mitglieder',
+    subtitle: 'Nutzer, Namens-Anträge, wer online ist, Zahlen',
+    icon: Icons.people_rounded,
+    image: 'assets/images/tools/materie_personen.webp',
+  ),
+  _AdminGroupDef(
+    key: 'moderation',
+    title: 'Moderation',
+    subtitle: 'Meldungen prüfen und erledigen',
+    icon: Icons.gpp_good_rounded,
+    image: 'assets/images/geheim/hueter.jpg',
+  ),
+  _AdminGroupDef(
+    key: 'live',
+    title: 'Live & Chat',
+    subtitle: 'Chaträume beobachten und eingreifen',
+    icon: Icons.forum_rounded,
+    image: 'assets/images/tools/vorhang_livestream.webp',
+  ),
+  _AdminGroupDef(
+    key: 'kommunikation',
+    title: 'Kommunikation',
+    subtitle: 'Mitteilungen aufs Handy und Ankündigungen',
+    icon: Icons.notifications_active_rounded,
+    image: 'assets/images/tools/materie_telefon.webp',
+  ),
+  _AdminGroupDef(
+    key: 'system',
+    title: 'System',
+    subtitle: 'Zustand, Updates, Schalter und Protokoll',
+    icon: Icons.monitor_heart_rounded,
+    image: 'assets/images/tools/materie_werkzeuge.webp',
+  ),
+];
+
+bool _canModerate(String? r) =>
+    AppRoles.canDeleteMessages(r) || AppRoles.canViewModTools(r);
+bool _canSeeAudit(String? r) => AppRoles.canViewAuditLog(r) || AppRoles.isAdmin(r);
+
+final List<_AdminSectionDef> _adminSectionRegistry = [
+  // ── Inhalte ────────────────────────────────────────────────────────────
+  _AdminSectionDef(
+    key: 'content',
+    group: 'inhalte',
+    icon: Icons.article_rounded,
+    title: 'Module, Artikel, Videos',
+    subtitle: 'Lernmodule bearbeiten, Artikel und Videos pflegen',
+    visible: AppRoles.canEditContent,
+    build: (c) =>
+        _ContentInsightsTab(accent: c.accent, accentBright: c.accentBright),
+  ),
+  _AdminSectionDef(
+    key: 'videos',
+    group: 'inhalte',
+    icon: Icons.play_circle_outline_rounded,
+    title: 'Videos',
+    subtitle: 'Videos der Welten verwalten',
+    // Moderators without content rights only get the video list.
+    visible: (r) =>
+        AppRoles.canAccessAdminDashboard(r) && !AppRoles.canEditContent(r),
+    build: (c) => _ContentInsightsTab(
+        accent: c.accent, accentBright: c.accentBright, videosOnly: true),
+  ),
+  _AdminSectionDef(
+    key: 'video_queue',
+    group: 'inhalte',
+    icon: Icons.playlist_add_check_rounded,
+    title: 'Videos freigeben',
+    subtitle: 'Neue Vorschläge ansehen und freigeben oder ablehnen',
+    visible: AppRoles.canCreateAnnouncements,
+    badge: (b) => b.pendingVideos,
+    build: (c) => _ContentQueuePanel(
+        accent: c.accent, accentBright: c.accentBright, admin: c.admin),
+  ),
+  _AdminSectionDef(
+    key: 'werkstatt',
+    group: 'inhalte',
+    icon: Icons.auto_awesome,
+    title: 'Werkstatt',
+    subtitle: 'Module und Werkzeuge mit KI bauen',
+    visible: (r) => AppRoles.canEditContent(r) || AppRoles.isRootAdmin(r),
+    build: (c) => c.admin.isRootAdmin
+        ? _WerkstattTab(accent: c.accent, accentBright: c.accentBright)
+        : _ModuleWorkshopTab(
+            accent: c.accent,
+            accentBright: c.accentBright,
+            isRootAdmin: false),
+  ),
+  _AdminSectionDef(
+    key: 'podcast',
+    group: 'inhalte',
+    icon: Icons.mic_rounded,
+    title: 'Podcast',
+    subtitle: 'Folgen je Welt erstellen und freigeben',
+    visible: AppRoles.canEditContent,
+    build: (c) => PodcastAdminSection(accent: c.accentBright),
+  ),
+  _AdminSectionDef(
+    key: 'wissen_luecken',
+    group: 'inhalte',
+    icon: Icons.help_outline_rounded,
+    title: 'Wissenslücken',
+    subtitle: 'Fragen, auf die die Bibliothek noch keine Antwort hat',
+    visible: AppRoles.isAdmin,
+    build: (c) => WissenLueckenSection(accent: c.accentBright),
+  ),
+
+  // ── Mitglieder ─────────────────────────────────────────────────────────
+  _AdminSectionDef(
+    key: 'users',
+    group: 'mitglieder',
+    icon: Icons.manage_accounts_rounded,
+    title: 'Nutzer',
+    subtitle: 'Suchen, sperren, Rollen und Notizen',
+    visible: AppRoles.canViewUserList,
+    build: (c) => _UsersTab(
+        key: ValueKey('users-${c.userQuery.isEmpty ? '_' : c.userQuery}'),
+        world: 'all',
+        admin: c.admin,
+        accent: c.accent,
+        accentBright: c.accentBright,
+        initialQuery: c.userQuery),
+  ),
+  _AdminSectionDef(
+    key: 'username_requests',
+    group: 'mitglieder',
+    icon: Icons.badge_rounded,
+    title: 'Namens-Anträge',
+    subtitle: 'Wünsche nach einem neuen Nutzernamen annehmen oder ablehnen',
+    visible: _canSeeAudit,
+    badge: (b) => b.pendingUsernameRequests,
+    build: (c) => _UsernameRequestsTab(
+        world: 'all',
+        accent: c.accent,
+        accentBright: c.accentBright,
+        onChanged: c.onBadgesChanged),
+  ),
+  _AdminSectionDef(
+    key: 'online',
+    group: 'mitglieder',
+    icon: Icons.sensors_rounded,
+    title: 'Online & Rollen',
+    subtitle: 'Wer gerade da ist und was jede Rolle darf',
+    visible: AppRoles.canAccessAdminDashboard,
+    build: (c) => _OverviewTab(
+        world: 'all',
+        admin: c.admin,
+        accent: c.accent,
+        accentBright: c.accentBright),
+  ),
+  _AdminSectionDef(
+    key: 'insights',
+    group: 'mitglieder',
+    icon: Icons.insights_rounded,
+    title: 'Zahlen & Entwicklung',
+    subtitle: 'Wachstum, aktive Zeiten, Welten im Vergleich',
+    visible: AppRoles.isAdmin,
+    build: (c) => _InsightsTab(
+        accent: c.accent, accentBright: c.accentBright, admin: c.admin),
+  ),
+
+  // ── Moderation ─────────────────────────────────────────────────────────
+  _AdminSectionDef(
+    key: 'reports',
+    group: 'moderation',
+    icon: Icons.flag_rounded,
+    title: 'Meldungen',
+    subtitle: 'Gemeldete Nutzer, Beiträge und Nachrichten',
+    visible: _canModerate,
+    badge: (b) => b.openReports,
+    build: (c) => _ReportsInboxTab(
+      accent: c.accent,
+      accentBright: c.accentBright,
+      isRootAdmin: c.admin.isRootAdmin,
+      canDelete: AppRoles.isAdmin(c.admin.role),
+      onChanged: c.onBadgesChanged,
+    ),
+  ),
+
+  // ── Live & Chat ────────────────────────────────────────────────────────
+  _AdminSectionDef(
+    key: 'chat',
+    group: 'live',
+    icon: Icons.chat_bubble_rounded,
+    title: 'Chat-Aufsicht',
+    subtitle: 'Nachrichten aller Räume lesen, löschen, Nutzer stummschalten',
+    visible: _canModerate,
+    build: (c) => _ChatModerationTab(
+        world: 'all',
+        admin: c.admin,
+        accent: c.accent,
+        accentBright: c.accentBright),
+  ),
+
+  // ── Kommunikation ──────────────────────────────────────────────────────
+  _AdminSectionDef(
+    key: 'push',
+    group: 'kommunikation',
+    icon: Icons.notifications_active_rounded,
+    title: 'Mitteilungen',
+    subtitle: 'Nachricht aufs Handy an alle oder an eine Person',
+    visible: AppRoles.canCreateAnnouncements,
+    badge: (b) => b.failedPushes,
+    build: (c) =>
+        _PushBroadcastTab(accent: c.accent, accentBright: c.accentBright),
+  ),
+  _AdminSectionDef(
+    key: 'announcements',
+    group: 'kommunikation',
+    icon: Icons.announcement_rounded,
+    title: 'Ankündigungen',
+    subtitle: 'Hinweise in der App planen und verwalten',
+    visible: AppRoles.canCreateAnnouncements,
+    build: (c) => _AnnouncementsPanel(
+        accent: c.accent, accentBright: c.accentBright, admin: c.admin),
+  ),
+
+  // ── System ─────────────────────────────────────────────────────────────
+  _AdminSectionDef(
+    key: 'system',
+    group: 'system',
+    icon: Icons.monitor_heart_rounded,
+    title: 'Zustand & Updates',
+    subtitle: 'Server prüfen, Profile abgleichen, Update-Zentrale',
+    visible: AppRoles.isAdmin,
+    build: (c) =>
+        _SystemTab(accent: c.accent, accentBright: c.accentBright, admin: c.admin),
+  ),
+  _AdminSectionDef(
+    key: 'flags',
+    group: 'system',
+    icon: Icons.toggle_on_rounded,
+    title: 'Schalter',
+    subtitle: 'Gespeicherte Ein/Aus-Schalter mit Protokoll',
+    visible: AppRoles.canCreateAnnouncements,
+    build: (c) => _FeatureFlagsPanel(
+        accent: c.accent, accentBright: c.accentBright, admin: c.admin),
+  ),
+  _AdminSectionDef(
+    key: 'audit',
+    group: 'system',
+    icon: Icons.history_rounded,
+    title: 'Protokoll',
+    subtitle: 'Wer hat wann was im Admin-Bereich getan',
+    visible: _canSeeAudit,
+    build: (c) => _AuditLogTab(
+        world: 'all',
+        accent: c.accent,
+        accentBright: c.accentBright,
+        isRootAdmin: c.admin.isRootAdmin),
+  ),
+];
+
+/// Old section keys (search jumps, older code) -> current key.
+const Map<String, String> _adminSectionAliases = {
+  'moderation': 'reports',
+  'overview': 'online',
+  'module_workshop': 'werkstatt',
+  'godmode': 'werkstatt',
+  'control': 'announcements',
+};
+
+_AdminSectionDef? _findAdminSection(String key) {
+  final k = _adminSectionAliases[key] ?? key;
+  for (final s in _adminSectionRegistry) {
+    if (s.key == k) return s;
+  }
+  return null;
+}
+
+List<_AdminSectionDef> _visibleSections(String? role, {String? group}) =>
+    _adminSectionRegistry
+        .where((s) => s.visible(role) && (group == null || s.group == group))
+        .toList();
+
+_AdminGroupDef? _findAdminGroup(String key) {
+  for (final g in _adminGroups) {
+    if (g.key == key) return g;
+  }
+  return null;
+}

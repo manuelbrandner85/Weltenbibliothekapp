@@ -3042,7 +3042,10 @@ extension WorldAdminServiceV162 on WorldAdminService {
 
   // ── v123: Feature Flags ────────────────────────────────────────────────────
 
-  static Future<List<Map<String, dynamic>>> getFeatureFlags() async {
+  /// [throwOnError]: rethrow instead of returning [] so a list screen can
+  /// show an error instead of "nothing there".
+  static Future<List<Map<String, dynamic>>> getFeatureFlags(
+      {bool throwOnError = false}) async {
     try {
       final data =
           await AdminApiClient.instance.getJson('/api/admin/feature-flags');
@@ -3050,6 +3053,7 @@ extension WorldAdminServiceV162 on WorldAdminService {
       return list.map((e) => Map<String, dynamic>.from(e as Map)).toList();
     } catch (e) {
       if (kDebugMode) debugPrint('❌ getFeatureFlags: $e');
+      if (throwOnError) rethrow;
       return [];
     }
   }
@@ -3083,7 +3087,10 @@ extension WorldAdminServiceV162 on WorldAdminService {
 
   // ── v123: Scheduled Announcements ─────────────────────────────────────────
 
-  static Future<List<Map<String, dynamic>>> getAnnouncements() async {
+  /// [throwOnError]: rethrow instead of returning [] so a list screen can
+  /// show an error instead of "nothing there".
+  static Future<List<Map<String, dynamic>>> getAnnouncements(
+      {bool throwOnError = false}) async {
     try {
       final data =
           await AdminApiClient.instance.getJson('/api/admin/announcements');
@@ -3091,6 +3098,7 @@ extension WorldAdminServiceV162 on WorldAdminService {
       return list.map((e) => Map<String, dynamic>.from(e as Map)).toList();
     } catch (e) {
       if (kDebugMode) debugPrint('❌ getAnnouncements: $e');
+      if (throwOnError) rethrow;
       return [];
     }
   }
@@ -3138,7 +3146,10 @@ extension WorldAdminServiceV162 on WorldAdminService {
 
   // ── v123: Content Approval Queue ──────────────────────────────────────────
 
-  static Future<List<Map<String, dynamic>>> getPendingVideos() async {
+  /// [throwOnError]: rethrow instead of returning [] so a list screen can
+  /// show an error instead of "nothing there".
+  static Future<List<Map<String, dynamic>>> getPendingVideos(
+      {bool throwOnError = false}) async {
     try {
       final data = await AdminApiClient.instance
           .getJson('/api/admin/videos?status=pending');
@@ -3146,18 +3157,21 @@ extension WorldAdminServiceV162 on WorldAdminService {
       return list.map((e) => Map<String, dynamic>.from(e as Map)).toList();
     } catch (e) {
       if (kDebugMode) debugPrint('❌ getPendingVideos: $e');
+      if (throwOnError) rethrow;
       return [];
     }
   }
 
   // ── v123: Insights / Analytics ────────────────────────────────────────────
 
-  static Future<Map<String, dynamic>> getInsights() async {
+  static Future<Map<String, dynamic>> getInsights(
+      {bool throwOnError = false}) async {
     try {
       final data = await AdminApiClient.instance.getJson('/api/admin/insights');
       return data;
     } catch (e) {
       if (kDebugMode) debugPrint('❌ getInsights: $e');
+      if (throwOnError) rethrow;
       return {};
     }
   }

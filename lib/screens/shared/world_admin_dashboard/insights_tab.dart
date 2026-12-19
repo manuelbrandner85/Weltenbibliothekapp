@@ -23,6 +23,8 @@ class _InsightsTabState extends State<_InsightsTab> {
   int _onlineNow = 0;
   final List<String> _activeWorlds = [];
   Timer? _refreshTimer;
+  String? _error;
+  bool _analyticsFailed = false;
 
   @override
   void initState() {
@@ -42,7 +44,7 @@ class _InsightsTabState extends State<_InsightsTab> {
 
   Future<void> _load() async {
     try {
-      final data = await WorldAdminServiceV162.getInsights();
+      final data = await WorldAdminServiceV162.getInsights(throwOnError: true);
       // Analytics zusaetzlich laden (Nutzer/Nachrichten/Interaktionen 7 Tage).
       Map<String, dynamic> analytics = const {};
       try {
@@ -60,11 +62,22 @@ class _InsightsTabState extends State<_InsightsTab> {
           ..clear()
           ..addAll(((data['online_worlds'] as List?) ?? const [])
               .map((w) => w.toString()));
+        // getAnalytics answers {'error': ...} instead of throwing.
+        _analyticsFailed = analytics.isEmpty || analytics['error'] != null;
         _analytics = analytics;
         _loading = false;
+        _error = null;
       });
     } catch (e) {
-      if (mounted) setState(() => _loading = false);
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          // Keep older numbers visible on a failed auto refresh.
+          if (_data.isEmpty) {
+            _error = _adminErr(e, what: 'Das Laden der Zahlen');
+          }
+        });
+      }
     }
   }
 
@@ -73,6 +86,9 @@ class _InsightsTabState extends State<_InsightsTab> {
     if (_loading) {
       return const WBLoading();
     }
+    if (_error != null) {
+      return _AdminLoadError(message: _error!, onRetry: _load);
+    }
     return RefreshIndicator(
       onRefresh: _load,
       color: widget.accent,
@@ -80,7 +96,7 @@ class _InsightsTabState extends State<_InsightsTab> {
         padding: const EdgeInsets.all(16),
         children: [
           // ── Live Online Counter ──────────────────────────────────────
-          _SectionHeader(Icons.sensors_rounded, 'Live', widget.accent),
+          _SectionHeader(Icons.sensors_rounded, 'Jetzt', widget.accent),
           const SizedBox(height: 8),
           Row(children: [
             Expanded(
@@ -114,10 +130,16 @@ class _InsightsTabState extends State<_InsightsTab> {
           // ── Statistiken (aus Uebersicht verschoben) ─────────────────
           _SectionHeader(Icons.analytics_rounded, 'Statistiken', widget.accent),
           const SizedBox(height: 8),
-          _AnalyticsSection(
-              analytics: _analytics,
-              accent: widget.accent,
-              accentBright: widget.accentBright),
+          if (_analyticsFailed)
+            const Text(
+                'Diese Zahlen ließen sich gerade nicht laden. Bitte später '
+                'nach unten ziehen.',
+                style: TextStyle(color: Colors.white70, fontSize: 14))
+          else
+            _AnalyticsSection(
+                analytics: _analytics,
+                accent: widget.accent,
+                accentBright: widget.accentBright),
           const SizedBox(height: 16),
 
           // ── Growth ──────────────────────────────────────────────────
@@ -131,7 +153,7 @@ class _InsightsTabState extends State<_InsightsTab> {
 
           // ── Activity Heatmap ─────────────────────────────────────────
           _SectionHeader(
-              Icons.grid_on_rounded, 'Aktivitäts-Heatmap', widget.accent),
+              Icons.grid_on_rounded, 'Wann ist am meisten los?', widget.accent),
           const SizedBox(height: 8),
           _HeatmapSection(data: _data, accent: widget.accent),
           const SizedBox(height: 16),
@@ -147,7 +169,7 @@ class _InsightsTabState extends State<_InsightsTab> {
           const SizedBox(height: 16),
 
           // ── Top Content ─────────────────────────────────────────────
-          _SectionHeader(Icons.star_rounded, 'Top-Inhalte', widget.accent),
+          _SectionHeader(Icons.star_rounded, 'Neue Inhalte', widget.accent),
           const SizedBox(height: 8),
           _TopContentSection(data: _data, accent: widget.accent),
           const SizedBox(height: 16),
@@ -354,11 +376,12 @@ class _HeatmapSection extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             const SizedBox(width: 22),
+            // One label per 3 hours = 3 cells of 12 px (10 + 2 margin).
             for (int h = 0; h < 24; h += 3)
               SizedBox(
-                width: 24,
-                child: Text('${h}h',
-                    style: const TextStyle(color: Colors.white38, fontSize: 7)),
+                width: 36,
+                child: Text('$h Uhr',
+                    style: const TextStyle(color: Colors.white70, fontSize: 10)),
               ),
           ]),
           for (int wd = 1; wd <= 7; wd++)
@@ -366,7 +389,7 @@ class _HeatmapSection extends StatelessWidget {
               SizedBox(
                 width: 22,
                 child: Text(days[wd - 1],
-                    style: const TextStyle(color: Colors.white38, fontSize: 9)),
+                    style: const TextStyle(color: Colors.white70, fontSize: 10)),
               ),
               for (int h = 0; h < 24; h++)
                 Builder(builder: (ctx) {
@@ -387,7 +410,7 @@ class _HeatmapSection extends StatelessWidget {
           Row(children: [
             const SizedBox(width: 22),
             const Text('wenig ',
-                style: TextStyle(color: Colors.white30, fontSize: 9)),
+                style: TextStyle(color: Colors.white70, fontSize: 10)),
             for (double a in [0.1, 0.3, 0.5, 0.75, 1.0])
               Container(
                 width: 10,
@@ -398,8 +421,8 @@ class _HeatmapSection extends StatelessWidget {
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
-            const Text(' viel',
-                style: TextStyle(color: Colors.white30, fontSize: 9)),
+            const Text(' viel  (deutsche Zeit, letzte 7 Tage)',
+                style: TextStyle(color: Colors.white70, fontSize: 10)),
           ]),
         ]),
       ),
@@ -439,20 +462,23 @@ class _WorldComparisonSection extends StatelessWidget {
           ),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
-              Text(_worldLabel(w),
-                  style: TextStyle(
-                      color: wColor,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 13)),
-              const Spacer(),
-              Text('$users Nutzer',
-                  style: const TextStyle(color: Colors.white54, fontSize: 11)),
-              const SizedBox(width: 8),
-              Text('$active heute aktiv',
-                  style: TextStyle(
-                      color: wColor.withValues(alpha: 0.8), fontSize: 11)),
-            ]),
+            Wrap(
+              spacing: 12,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(_worldLabel(w),
+                    style: TextStyle(
+                        color: wColor,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14)),
+                Text('$users Nutzer',
+                    style:
+                        const TextStyle(color: Colors.white70, fontSize: 13)),
+                Text('$active heute aktiv',
+                    style: const TextStyle(color: Colors.white, fontSize: 13)),
+              ],
+            ),
             if (topTool != '–') ...[
               const SizedBox(height: 6),
               Text('Top-Tool: $topTool',
@@ -523,7 +549,7 @@ class _TopContentSection extends StatelessWidget {
         const SizedBox(height: 12),
       ],
       if (topVideos.isNotEmpty) ...[
-        Text('Neueste Videos',
+        Text('Zuletzt freigegebene Videos',
             style: TextStyle(
                 color: accent, fontSize: 11, fontWeight: FontWeight.w600)),
         const SizedBox(height: 6),
@@ -531,8 +557,9 @@ class _TopContentSection extends StatelessWidget {
           final m = v as Map;
           return _TopItem(
             label: m['title']?.toString() ?? '–',
+            // The worker sends no play counts, so none are shown.
             count: (m['plays'] as num?)?.toInt(),
-            unit: 'Plays',
+            unit: 'Aufrufe',
             accent: accent,
           );
         }),
@@ -543,8 +570,8 @@ class _TopContentSection extends StatelessWidget {
           decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.04),
               borderRadius: BorderRadius.circular(12)),
-          child: const Text('Noch keine Content-Statistiken verfügbar',
-              style: TextStyle(color: Colors.white38, fontSize: 12)),
+          child: const Text('Noch keine freigegebenen Inhalte',
+              style: TextStyle(color: Colors.white70, fontSize: 14)),
         ),
     ]);
   }
@@ -667,20 +694,25 @@ class _MiniBarChart extends StatelessWidget {
     final maxVal = values.reduce((a, b) => a > b ? a : b);
     if (maxVal == 0) return const SizedBox.shrink();
     return SizedBox(
-      height: 60,
+      // Room for count (10 px), bar (max 40 px) and date (9 px) text.
+      height: 76,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: List.generate(items.length, (i) {
           final m = items[i] as Map;
           final count = values[i];
-          final label = m['date']?.toString().substring(5) ?? '$i'; // MM-DD
+          // 'YYYY-MM-DD' -> 'MM-DD'; short or odd values stay as they are
+          // (substring(5) threw a RangeError on them).
+          final raw = m['date']?.toString() ?? '$i';
+          final label = raw.length >= 10 ? raw.substring(5, 10) : raw;
           final frac = count / maxVal;
           return Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 2),
               child:
                   Column(mainAxisAlignment: MainAxisAlignment.end, children: [
-                Text('$count', style: TextStyle(color: accent, fontSize: 7)),
+                Text('$count',
+                    style: const TextStyle(color: Colors.white, fontSize: 10)),
                 const SizedBox(height: 2),
                 Container(
                   height: (40 * frac).clamp(2.0, 40.0),
@@ -691,7 +723,7 @@ class _MiniBarChart extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(label,
-                    style: const TextStyle(color: Colors.white30, fontSize: 7)),
+                    style: const TextStyle(color: Colors.white70, fontSize: 9)),
               ]),
             ),
           );

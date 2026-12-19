@@ -18,7 +18,7 @@ class _ControlTab extends StatefulWidget {
 class _ControlTabState extends State<_ControlTab>
     with SingleTickerProviderStateMixin {
   late TabController _tabCtrl;
-  static const _tabs = ['Flags', 'Ankündigungen', 'Inhalte'];
+  static const _tabs = ['Schalter', 'Ankündigungen', 'Inhalte'];
 
   @override
   void initState() {
@@ -80,6 +80,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
   List<Map<String, dynamic>> _flags = [];
   bool _loading = true;
   bool _processing = false;
+  String? _error;
 
   @override
   void initState() {
@@ -89,14 +90,21 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
 
   Future<void> _load() async {
     try {
-      final flags = await WorldAdminServiceV162.getFeatureFlags();
+      final flags =
+          await WorldAdminServiceV162.getFeatureFlags(throwOnError: true);
       if (mounted)
         setState(() {
           _flags = flags;
           _loading = false;
+          _error = null;
         });
-    } catch (_) {
-      if (mounted) setState(() => _loading = false);
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _error = _adminErr(e, what: 'Das Laden der Schalter');
+        });
+      }
     }
   }
 
@@ -114,14 +122,14 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
     if (ok) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(enable
-            ? '✅ ${flag['key']} aktiviert'
-            : '🔴 ${flag['key']} deaktiviert'),
+            ? '${flag['key']} ist jetzt an'
+            : '${flag['key']} ist jetzt aus'),
         backgroundColor: const Color(0xFF201B18),
       ));
       _load();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Fehler beim Setzen des Flags'),
+        content: Text('Schalter ließ sich nicht umstellen.'),
         backgroundColor: Colors.red,
       ));
     }
@@ -137,13 +145,13 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
         builder: (ctx2, setDs) => WBAlertDialog(
           backgroundColor: const Color(0xFF161311),
           shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
-          title: const Text('Neues Feature-Flag',
+          title: const Text('Neuer Schalter',
               style: TextStyle(color: Colors.white)),
           content: Column(mainAxisSize: MainAxisSize.min, children: [
             TextField(
               controller: keyCtrl,
               style: const TextStyle(color: Colors.white),
-              decoration: _inputDeco('Key (z.B. beta_feature)'),
+              decoration: _inputDeco('Name (z.B. beta_feature)'),
             ),
             const SizedBox(height: 10),
             TextField(
@@ -206,7 +214,14 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
     );
     if (!mounted) return;
     setState(() => _processing = false);
-    if (ok) _load();
+    if (ok) {
+      _load();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('Schalter ließ sich nicht anlegen: ${_lastAdminError()}'),
+        backgroundColor: Colors.orange.shade800,
+      ));
+    }
   }
 
   InputDecoration _inputDeco(String hint) => InputDecoration(
@@ -222,16 +237,43 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
   @override
   Widget build(BuildContext context) {
     if (_loading) return const WBLoading();
+    if (_error != null) return _AdminLoadError(message: _error!, onRetry: _load);
     final isRoot = widget.admin.isRootAdmin;
     return Stack(children: [
       ListView(
         padding: const EdgeInsets.all(12),
         children: [
+          // Honest note: the switches are stored and logged by the server,
+          // but no app screen reads the feature_flags table yet.
+          Container(
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFF17140F),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: const Color(0x55D4AF37)),
+            ),
+            child: const Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.info_outline_rounded,
+                      color: Color(0xFFF2D27A), size: 20),
+                  SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                        'Schalter werden gespeichert und im Protokoll '
+                        'vermerkt. Die App liest sie noch nicht aus: Ein '
+                        'Schalter wirkt erst, wenn eine Funktion ihn abfragt.',
+                        style: TextStyle(
+                            color: Colors.white, fontSize: 14, height: 1.4)),
+                  ),
+                ]),
+          ),
           if (!isRoot)
             const Padding(
               padding: EdgeInsets.all(12),
-              child: Text('Nur Root-Admin kann Feature-Flags ändern.',
-                  style: TextStyle(color: Colors.white38, fontSize: 12),
+              child: Text('Nur der Haupt-Admin kann Schalter ändern.',
+                  style: TextStyle(color: Colors.white70, fontSize: 14),
                   textAlign: TextAlign.center),
             ),
           ..._flags.map((flag) {
@@ -318,8 +360,8 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
             const Center(
               child: Padding(
                 padding: EdgeInsets.all(24),
-                child: Text('Keine Flags konfiguriert',
-                    style: TextStyle(color: Colors.white38)),
+                child: Text('Noch keine Schalter angelegt',
+                    style: TextStyle(color: Colors.white70, fontSize: 15)),
               ),
             ),
           const SizedBox(height: 80),
@@ -332,7 +374,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
           child: FloatingActionButton.extended(
             onPressed: _addFlag,
             backgroundColor: widget.accent,
-            label: const Text('Neues Flag'),
+            label: const Text('Neuer Schalter'),
             icon: const Icon(Icons.add_rounded),
           ),
         ),
@@ -355,6 +397,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
   List<Map<String, dynamic>> _items = [];
   bool _loading = true;
   bool _processing = false;
+  String? _error;
 
   @override
   void initState() {
@@ -364,14 +407,21 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
 
   Future<void> _load() async {
     try {
-      final items = await WorldAdminServiceV162.getAnnouncements();
+      final items =
+          await WorldAdminServiceV162.getAnnouncements(throwOnError: true);
       if (mounted)
         setState(() {
           _items = items;
           _loading = false;
+          _error = null;
         });
-    } catch (_) {
-      if (mounted) setState(() => _loading = false);
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _error = _adminErr(e, what: 'Das Laden der Ankündigungen');
+        });
+      }
     }
   }
 
@@ -440,7 +490,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
                   activeColor: widget.accent,
                   onChanged: (v) => setDs(() => push = v ?? false),
                 ),
-                const Text('Push-Notification senden',
+                const Text('Mitteilung aufs Handy senden',
                     style: TextStyle(color: Colors.white70, fontSize: 12)),
               ]),
               DropdownButtonFormField<String?>(
@@ -501,17 +551,59 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
     if (!mounted) return;
     setState(() => _processing = false);
     if (created) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Ankündigung geplant'),
-        backgroundColor: Colors.green,
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: const Text('Ankündigung geplant'),
+        backgroundColor: Colors.green.shade800,
       ));
       _load();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('Planen hat nicht geklappt: ${_lastAdminError()}'),
+        backgroundColor: Colors.orange.shade800,
+      ));
     }
   }
 
   Future<void> _delete(String id) async {
+    // Deleting cannot be undone, so ask first (before: one tap deleted).
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => WBAlertDialog(
+        backgroundColor: const Color(0xFF161311),
+        title: const Text('Ankündigung löschen?',
+            style: TextStyle(color: Colors.white)),
+        content: const Text(
+            'Die Ankündigung wird entfernt und nicht mehr gezeigt. Das lässt '
+            'sich nicht rückgängig machen.',
+            style: TextStyle(color: Colors.white70, fontSize: 15)),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Abbrechen')),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red.shade700,
+                foregroundColor: Colors.white),
+            child: const Text('Löschen'),
+          ),
+        ],
+      ),
+    );
+    if (sure != true || !mounted) return;
     final ok = await WorldAdminServiceV162.deleteAnnouncement(id);
-    if (ok && mounted) _load();
+    if (!mounted) return;
+    if (ok) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('Ankündigung gelöscht'),
+      ));
+      _load();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('Löschen hat nicht geklappt: ${_lastAdminError()}'),
+        backgroundColor: Colors.orange.shade800,
+      ));
+    }
   }
 
   InputDecoration _inputDeco(String hint) => InputDecoration(
@@ -527,6 +619,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
   @override
   Widget build(BuildContext context) {
     if (_loading) return const WBLoading();
+    if (_error != null) return _AdminLoadError(message: _error!, onRetry: _load);
     return Stack(children: [
       ListView(
         padding: const EdgeInsets.all(12),
@@ -655,6 +748,7 @@ class _ContentQueuePanelState extends State<_ContentQueuePanel> {
   List<Map<String, dynamic>> _pending = [];
   bool _loading = true;
   bool _processing = false;
+  String? _error;
 
   @override
   void initState() {
@@ -664,14 +758,21 @@ class _ContentQueuePanelState extends State<_ContentQueuePanel> {
 
   Future<void> _load() async {
     try {
-      final videos = await WorldAdminServiceV162.getPendingVideos();
+      final videos =
+          await WorldAdminServiceV162.getPendingVideos(throwOnError: true);
       if (mounted)
         setState(() {
           _pending = videos;
           _loading = false;
+          _error = null;
         });
-    } catch (_) {
-      if (mounted) setState(() => _loading = false);
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _error = _adminErr(e, what: 'Das Laden der Videos');
+        });
+      }
     }
   }
 
@@ -679,12 +780,18 @@ class _ContentQueuePanelState extends State<_ContentQueuePanel> {
     setState(() => _processing = true);
     final ok = await WorldAdminServiceV162.confirmArchiveVideo(id);
     if (mounted) setState(() => _processing = false);
-    if (ok && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Video freigeschaltet'),
-        backgroundColor: Colors.green,
+    if (!mounted) return;
+    if (ok) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: const Text('Video freigeschaltet'),
+        backgroundColor: Colors.green.shade800,
       ));
       _load();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('Freischalten hat nicht geklappt: ${_lastAdminError()}'),
+        backgroundColor: Colors.orange.shade800,
+      ));
     }
   }
 
@@ -692,18 +799,25 @@ class _ContentQueuePanelState extends State<_ContentQueuePanel> {
     setState(() => _processing = true);
     final ok = await WorldAdminServiceV162.rejectArchiveVideo(id);
     if (mounted) setState(() => _processing = false);
-    if (ok && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Video abgelehnt'),
-        backgroundColor: Colors.red,
+    if (!mounted) return;
+    if (ok) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: const Text('Video abgelehnt'),
+        backgroundColor: Colors.red.shade800,
       ));
       _load();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('Ablehnen hat nicht geklappt: ${_lastAdminError()}'),
+        backgroundColor: Colors.orange.shade800,
+      ));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     if (_loading) return const WBLoading();
+    if (_error != null) return _AdminLoadError(message: _error!, onRetry: _load);
     if (_pending.isEmpty) {
       return const Center(
         child: Padding(
@@ -712,8 +826,8 @@ class _ContentQueuePanelState extends State<_ContentQueuePanel> {
             Icon(Icons.check_circle_rounded,
                 color: Colors.greenAccent, size: 40),
             SizedBox(height: 12),
-            Text('Keine ausstehenden Videos',
-                style: TextStyle(color: Colors.white54, fontSize: 14)),
+            Text('Keine Videos warten auf Freigabe',
+                style: TextStyle(color: Colors.white70, fontSize: 15)),
           ]),
         ),
       );

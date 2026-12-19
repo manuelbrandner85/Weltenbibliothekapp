@@ -69,7 +69,7 @@ class _SpiritStatsTabState extends State<_SpiritStatsTab> {
         if (mounted) {
           setState(() {
             _error =
-                'HTTP ${res.statusCode}: ${res.body.substring(0, res.body.length > 120 ? 120 : res.body.length)}';
+                _adminHttpErr(res.statusCode, res.body);
             _loading = false;
           });
         }
@@ -77,7 +77,7 @@ class _SpiritStatsTabState extends State<_SpiritStatsTab> {
     } catch (e) {
       if (mounted) {
         setState(() {
-          _error = 'Netzwerk: $e';
+          _error = _adminErr(e, what: 'Das Laden');
           _loading = false;
         });
       }
@@ -437,7 +437,7 @@ class _ModuleProgressTabState extends State<_ModuleProgressTab>
         if (mounted) {
           setState(() {
             _error =
-                'HTTP ${res.statusCode}: ${res.body.substring(0, res.body.length > 120 ? 120 : res.body.length)}';
+                _adminHttpErr(res.statusCode, res.body);
             _loading = false;
           });
         }
@@ -445,7 +445,7 @@ class _ModuleProgressTabState extends State<_ModuleProgressTab>
     } catch (e) {
       if (mounted) {
         setState(() {
-          _error = 'Netzwerk: $e';
+          _error = _adminErr(e, what: 'Das Laden');
           _loading = false;
         });
       }

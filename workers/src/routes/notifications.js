@@ -152,7 +152,7 @@ export async function handleNotificationRoutes(request, env, ctx, url, path, met
         const uname = url.searchParams.get('username');
         if (!uid && !uname) return jsonResponse({ success: true, restrictions: [] });
         const resolved = uid ? (await resolveProfileUuid(uid, pubHeaders) ?? uid) : null;
-        const scopes = await getActiveRestrictionScopes(pubHeaders, { userId: resolved, username: uname });
+        const scopes = await getActiveRestrictionScopes(pubHeaders, { userId: resolved, username: uname, hideShadowFlag: true });
         // Detail-Zeilen (Grund + Ablauf) fuer die Anzeige.
         const ors = [];
         if (resolved) ors.push(`user_id.eq.${encodeURIComponent(resolved)}`);

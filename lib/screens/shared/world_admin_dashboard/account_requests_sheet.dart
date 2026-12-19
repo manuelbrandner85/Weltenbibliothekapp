@@ -259,8 +259,14 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
                       style:
                           const TextStyle(color: Colors.white, fontSize: 13)),
                   const SizedBox(height: 2),
-                  Text('Status: $status',
-                      style: TextStyle(color: statusColor, fontSize: 10)),
+                  Text(
+                      'Status: ${const {
+                            'requested': 'Antrag gestellt',
+                            'approved': 'freigegeben',
+                            'rejected': 'abgelehnt',
+                            'blocked': 'gesperrt',
+                          }[status] ?? status}',
+                      style: TextStyle(color: statusColor, fontSize: 12)),
                   if (b['reason'] != null)
                     Text('Grund: ${b['reason']}',
                         style: const TextStyle(

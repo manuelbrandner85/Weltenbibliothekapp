@@ -29,6 +29,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
   // Push delivery stats
   Map<String, dynamic>? _pushStats;
   bool _loadingStats = true;
+  String? _historyError;
   bool _clearingQueue = false;
 
   @override
@@ -131,11 +132,23 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
           setState(() {
             _history = list.cast<Map<String, dynamic>>();
             _loadingHistory = false;
+            _historyError = null;
           });
         }
+      } else if (mounted) {
+        // Before, a failed answer left the spinner running forever.
+        setState(() {
+          _loadingHistory = false;
+          _historyError = _adminHttpErr(res.statusCode, res.body);
+        });
       }
-    } catch (_) {
-      if (mounted) setState(() => _loadingHistory = false);
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _loadingHistory = false;
+          _historyError = _adminErr(e, what: 'Das Laden des Verlaufs');
+        });
+      }
     }
   }
 
@@ -148,7 +161,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
         title: const Text('Verlauf leeren',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         content: const Text(
-            'Alle gesendeten Broadcasts aus dem Verlauf löschen?\nDie Nachrichten wurden bereits zugestellt.',
+            'Alle gesendeten Mitteilungen aus dem Verlauf löschen?\nDie Nachrichten wurden bereits zugestellt.',
             style: TextStyle(color: Colors.white70)),
         actions: [
           TextButton(
@@ -179,11 +192,12 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
           setState(() => _history = []);
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: const Text('Verlauf geleert'),
-            backgroundColor: widget.accent,
+            backgroundColor: const Color(0xFF3A3220),
           ));
         } else {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text('Fehler ${res.statusCode}'),
+            content: Text('Leeren hat nicht geklappt: '
+                '${_adminHttpErr(res.statusCode, res.body)}'),
             backgroundColor: Colors.redAccent,
           ));
         }
@@ -191,7 +205,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Netzwerkfehler'),
+          content: Text('Keine Verbindung. Bitte nochmal versuchen.'),
           backgroundColor: Colors.redAccent,
         ));
       }
@@ -201,7 +215,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
   Future<void> _send() async {
     if (_title.text.trim().isEmpty || _body.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Titel und Body sind pflicht'),
+        content: Text('Bitte Titel und Text ausfüllen.'),
         backgroundColor: Colors.redAccent,
       ));
       return;
@@ -234,8 +248,8 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
           if (enq == 0) {
             ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
               content: Text(
-                '⚠️ 0 Empfänger eingereiht - keine aktiven Push-Subscriptions '
-                'oder falscher Zielbereich gewahlt.',
+                'Niemand erreicht: In dieser Gruppe hat gerade niemand '
+                'Mitteilungen eingeschaltet.',
               ),
               backgroundColor: Colors.orange,
               duration: Duration(seconds: 5),
@@ -243,8 +257,9 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
           } else {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
               content: Text(
-                  '✅ $enq Empfänger in Queue - Cron sendet via FCM (max 5min)'),
-              backgroundColor: widget.accent,
+                  '$enq Empfänger eingeplant. Die Mitteilung kommt in den '
+                  'nächsten 5 Minuten an.'),
+              backgroundColor: const Color(0xFF3A3220),
             ));
           }
           _title.clear();
@@ -255,7 +270,8 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
       } else {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text('❌ Fehler ${res.statusCode}: ${res.body}'),
+            content: Text('Senden hat nicht geklappt: '
+                '${_adminHttpErr(res.statusCode, res.body)}'),
             backgroundColor: Colors.redAccent,
           ));
         }
@@ -376,6 +392,29 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
           if (fcmStatus != null && fcmStatus != 'ok')
             const SizedBox(height: 12),
           // ── Push-Zustellstatistik ─────────────────────────────────
+          // Without stats (error) the cards would show 0/0/0 as if real.
+          if (stats == null && !_loadingStats)
+            Container(
+              padding: const EdgeInsets.all(12),
+              margin: const EdgeInsets.only(bottom: 8),
+              decoration: BoxDecoration(
+                color: Colors.orange.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.orange.withValues(alpha: 0.5)),
+              ),
+              child: Row(children: [
+                const Icon(Icons.warning_amber_rounded, color: Colors.orange),
+                const SizedBox(width: 10),
+                const Expanded(
+                  child: Text(
+                      'Die Zahlen ließen sich nicht laden. Die Nullen unten '
+                      'sind deshalb nicht echt.',
+                      style: TextStyle(color: Colors.white, fontSize: 14)),
+                ),
+                TextButton(
+                    onPressed: _loadStats, child: const Text('Nochmal')),
+              ]),
+            ),
           Row(children: [
             Expanded(
                 child: _PushStatCard('Zugestellt', totalSent.toString(),
@@ -475,7 +514,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('PUSH BROADCAST',
+                const Text('MITTEILUNG AN ALLE',
                     style: TextStyle(
                         color: Colors.white70,
                         fontSize: 11,
@@ -516,14 +555,14 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                   style: const TextStyle(color: Colors.white),
                   maxLines: 3,
                   maxLength: 200,
-                  decoration: _inputDeco('Body (max 200 Zeichen)'),
+                  decoration: _inputDeco('Text (höchstens 200 Zeichen)'),
                 ),
                 const SizedBox(height: 10),
                 TextField(
                   controller: _deeplink,
                   style: const TextStyle(color: Colors.white),
                   decoration:
-                      _inputDeco('Deeplink (optional, z.B. /vorhang/module)'),
+                      _inputDeco('Ziel in der App (freiwillig, z.B. /vorhang/module)'),
                 ),
                 const SizedBox(height: 14),
                 SizedBox(
@@ -537,7 +576,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2, color: Colors.white))
                         : const Icon(Icons.send),
-                    label: Text(_sending ? 'Sende…' : 'BROADCAST SENDEN',
+                    label: Text(_sending ? 'Sende …' : 'AN ALLE SENDEN',
                         style: const TextStyle(
                             fontWeight: FontWeight.w800, letterSpacing: 1.5)),
                     style: ElevatedButton.styleFrom(
@@ -622,7 +661,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
           const SizedBox(height: 18),
 
           Row(children: [
-            Text('VERLAUF · ${_history.length} Broadcasts',
+            Text('VERLAUF · ${_history.length} Mitteilungen',
                 style: TextStyle(
                     color: widget.accentBright,
                     fontSize: 11,
@@ -646,11 +685,13 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
           const SizedBox(height: 8),
           if (_loadingHistory)
             const WBLoading()
+          else if (_historyError != null)
+            _AdminLoadError(message: _historyError!, onRetry: _loadHistory)
           else if (_history.isEmpty)
             const Center(
               child: Padding(
                 padding: EdgeInsets.all(24),
-                child: Text('Noch keine Broadcasts',
+                child: Text('Noch keine Mitteilungen gesendet',
                     style: TextStyle(color: Colors.white60)),
               ),
             )

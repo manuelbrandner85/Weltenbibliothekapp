@@ -64,6 +64,7 @@ part 'world_admin_dashboard/user_detail_sheet.dart';
 part 'world_admin_dashboard/restriction_sheet.dart';
 part 'world_admin_dashboard/account_requests_sheet.dart';
 part 'world_admin_dashboard/admin_hub.dart';
+part 'world_admin_dashboard/admin_sections.dart';
 part 'world_admin_dashboard/insights_tab.dart';
 part 'world_admin_dashboard/control_tab.dart';
 part 'world_admin_dashboard/search_sheet.dart';
@@ -73,8 +74,9 @@ part 'world_admin_dashboard/godmode_tab.dart';
 part 'world_admin_dashboard/update_center_section.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// WORLD ADMIN DASHBOARD – V2 PREMIUM
-// Alle Klicks funktionieren · Bestätigungsdialoge · Intelligente UX
+// WORLD ADMIN DASHBOARD
+// Start page -> task group -> section. Sections are registered once in
+// world_admin_dashboard/admin_sections.dart (_adminSectionRegistry).
 // ─────────────────────────────────────────────────────────────────────────────
 class WorldAdminDashboard extends ConsumerStatefulWidget {
   final String world;
@@ -85,150 +87,142 @@ class WorldAdminDashboard extends ConsumerStatefulWidget {
       _WorldAdminDashboardState();
 }
 
-class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
-    with SingleTickerProviderStateMixin {
-  TabController? _tabController;
-  int _tabsLen = 0;
-
-  // HUB navigation: null = hub landing, otherwise a section key
-  // (matches _sectionBody). The hub is the default entry surface.
+class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
+  // Navigation: both null = start page. A group without a section = group
+  // page. A section opened from the start page has no group set, so back
+  // returns straight to the start page.
+  String? _activeGroup;
   String? _activeSection;
 
-  // Pre-filled search query when the hub global search opens the Users section.
+  // Pre-filled search query when the start page search opens the user list.
   String _pendingUserSearch = '';
 
-  // Best-effort "Zu erledigen" badge counts (default 0, never block/crash).
-  int _badgeOpenReports = 0;
-  int _badgePendingUsernameRequests = 0;
-  int _badgeFailedPushes = 0;
-  // v123: pending content (videos waiting for confirm) + maintenance-flag.
-  int _badgePendingVideos = 0;
-  bool _badgeMaintenanceActive = false;
+  _AdminBadges _badges = const _AdminBadges();
+  _AdminStartStatus _status = const _AdminStartStatus();
 
-  // v103: Dashboard ist ein globales Tool fuer ALLE Welten gleichzeitig.
-  // Kein Welt-Filter, kein Welt-Switcher, keine welt-spezifischen Farben.
-  // widget.world bleibt nur als Cache-Key fuer adminStateProvider erhalten
-  // (damit Rolle/Username aus dem bereits geladenen World-Wrapper-State
-  // gelesen werden kann -- sonst muesste das Dashboard neu laden).
-  static const Color _primary = Color(0xFF7316AC);
-  static const Color _accent = Color(0xFFE091EE);
-  static const Color _accentBright = Color(0xFFEA80FC);
+  // v103: the dashboard is one global tool for ALL worlds. widget.world only
+  // keys adminStateProvider so the role from the world wrapper is reused.
+  // Gold on dark, like the rest of the app. _accent is the bronze used for
+  // solid fills behind white text (>= 5:1); _accentBright is the gold used
+  // for text and icons on the dark background.
+  static const Color _accent = _kAdminBronze;
+  static const Color _accentBright = _kAdminGoldBright;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _waitForState();
-      if (mounted) _loadHubBadges();
+      if (!mounted) return;
+      _waitForState();
+      _loadHubBadges();
+      _loadStartStatus();
     });
   }
 
-  /// Best-effort hub badge fetch. Reuses the SAME endpoints the existing tabs
-  /// use (overview_tab.dart:236 / audit_tabs.dart:47/65, push_broadcast_tab
-  /// .dart:43). Each count is wrapped in try/catch and defaults to 0 -- never
-  /// blocks the UI or crashes. No heavy/new backend calls are introduced.
+  /// Badge numbers for the start page. Same endpoints the sections use. Each
+  /// number is loaded on its own: a failing one stays 0 and never blocks.
   Future<void> _loadHubBadges() async {
-    // Open reports (moderation queue) -> /api/admin/reports?status=open.
-    try {
-      final reportsData =
-          await WorldAdminServiceV162.getReports(status: 'open', limit: 1);
-      final open = reportsData == null
-          ? 0
-          : ((reportsData['counts'] as Map?)?['open'] as num?)?.toInt() ?? 0;
-      if (mounted) setState(() => _badgeOpenReports = open);
-    } catch (_) {/* degrade gracefully */}
+    var reports = _badges.openReports;
+    var names = _badges.pendingUsernameRequests;
+    var pushes = _badges.failedPushes;
+    var videos = _badges.pendingVideos;
+    var maint = _badges.maintenanceFlag;
+    await Future.wait([
+      () async {
+        try {
+          final d =
+              await WorldAdminServiceV162.getReports(status: 'open', limit: 1);
+          if (d != null) {
+            reports = ((d['counts'] as Map?)?['open'] as num?)?.toInt() ?? 0;
+          }
+        } catch (_) {/* stays as before */}
+      }(),
+      () async {
+        try {
+          final d = await AdminApiClient.instance
+              .getJson('/api/admin/username-change-requests');
+          names = (d['total'] as num?)?.toInt() ??
+              (d['requests'] as List?)?.length ??
+              0;
+        } catch (_) {/* stays as before */}
+      }(),
+      () async {
+        try {
+          final st = await WorldAdminServiceV162.getPushStats();
+          if (st != null) pushes = (st['total_failed'] as num?)?.toInt() ?? 0;
+        } catch (_) {/* stays as before */}
+      }(),
+      () async {
+        try {
+          videos = (await WorldAdminServiceV162.getPendingVideos()).length;
+        } catch (_) {/* stays as before */}
+      }(),
+      () async {
+        try {
+          final flags = await WorldAdminServiceV162.getFeatureFlags();
+          maint = flags.any((f) =>
+              (f['key'] as String?) == 'maintenance' &&
+              (f['enabled'] as bool? ?? false));
+        } catch (_) {/* stays as before */}
+      }(),
+    ]);
+    if (!mounted) return;
+    setState(() => _badges = _AdminBadges(
+          openReports: reports,
+          pendingUsernameRequests: names,
+          failedPushes: pushes,
+          pendingVideos: videos,
+          maintenanceFlag: maint,
+        ));
+  }
 
-    // Pending username-change requests -> /api/admin/username-change-requests.
+  /// Server health and update state for the "Zustand" tiles.
+  Future<void> _loadStartStatus() async {
+    final health = HealthCheckService();
     try {
-      final headers = await AdminAuthService.instance.headers();
-      final res = await http
-          .get(
-              Uri.parse(
-                  '${ApiConfig.workerUrl}/api/admin/username-change-requests'),
-              headers: headers)
-          .timeout(const Duration(seconds: 8));
-      if (res.statusCode == 200) {
-        final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final total =
-            (data['total'] as int?) ?? (data['requests'] as List?)?.length ?? 0;
-        if (mounted) setState(() => _badgePendingUsernameRequests = total);
+      await health.checkAllServices();
+    } catch (_) {/* overallStatus stays unknown */}
+    var next = _AdminStartStatus(
+        health: health.overallStatus, healthChecked: true);
+    if (mounted) setState(() => _status = next);
+    try {
+      final d = await AdminApiClient.instance.getJson('/api/admin/updates');
+      final cfg = (d['config'] as Map?) ?? const {};
+      next = _AdminStartStatus(
+        health: next.health,
+        healthChecked: true,
+        latestVersion: cfg['latestVersion'] as String?,
+        rolloutPercent: (cfg['rolloutPercent'] as num?)?.toInt(),
+        rolloutPaused: cfg['rolloutPaused'] == true,
+        updatesLoaded: true,
+      );
+    } catch (_) {
+      next = _AdminStartStatus(
+          health: next.health, healthChecked: true, updatesFailed: true);
+    }
+    if (mounted) setState(() => _status = next);
+  }
+
+  void _openSection(String key) {
+    final def = _findAdminSection(key);
+    if (def == null) return;
+    setState(() {
+      _activeSection = def.key;
+      // Keep the group when coming from its page, otherwise back -> start.
+      if (_activeGroup != def.group) _activeGroup = null;
+    });
+  }
+
+  void _goBack() {
+    setState(() {
+      if (_activeSection != null) {
+        _activeSection = null;
+        // Badge numbers may have changed inside the section.
+        _loadHubBadges();
+      } else {
+        _activeGroup = null;
       }
-    } catch (_) {/* degrade gracefully */}
-
-    // Failed pushes -> /api/admin/push/stats -> total_failed.
-    try {
-      final stats = await WorldAdminServiceV162.getPushStats();
-      final failed = (stats?['total_failed'] as num?)?.toInt() ?? 0;
-      if (mounted) setState(() => _badgeFailedPushes = failed);
-    } catch (_) {/* degrade gracefully */}
-
-    // v123: pending content videos awaiting approval.
-    try {
-      final pending = await WorldAdminServiceV162.getPendingVideos();
-      if (mounted) setState(() => _badgePendingVideos = pending.length);
-    } catch (_) {/* degrade gracefully */}
-
-    // v123: maintenance flag active -> show warning chip.
-    try {
-      final flags = await WorldAdminServiceV162.getFeatureFlags();
-      final maint = flags.any((f) =>
-          (f['key'] as String?) == 'maintenance' &&
-          (f['enabled'] as bool? ?? false));
-      if (mounted) setState(() => _badgeMaintenanceActive = maint);
-    } catch (_) {/* degrade gracefully */}
-  }
-
-  /// v103: Ermittelt erlaubte Tabs anhand der Rolle.
-  /// Moderator sieht nur Uebersicht/Chat/Audit, Admin+ alles.
-  List<_AdminTabDef> _availableTabs(String? role) {
-    final tabs = <_AdminTabDef>[
-      const _AdminTabDef(
-          icon: Icons.dashboard_rounded, label: 'Übersicht', kind: 'overview'),
-    ];
-    if (AppRoles.canViewUserList(role)) {
-      tabs.add(const _AdminTabDef(
-          icon: Icons.people_rounded, label: 'Nutzer', kind: 'users'));
-    }
-    tabs.add(const _AdminTabDef(
-        icon: Icons.chat_bubble_rounded, label: 'Chat', kind: 'chat'));
-    if (AppRoles.canEditContent(role)) {
-      // Volle Content-Rechte (Root-Admin + Content-Editor): kompletter
-      // Content-Tab inkl. Module/Editor/Meldungen/Artikel/Videos.
-      tabs.add(const _AdminTabDef(
-          icon: Icons.analytics_rounded, label: 'Content', kind: 'content'));
-      // v128 (Task 3): KI-gestuetzte Modul-Werkstatt (Admin+ kann Lern-
-      // Module ohne Code erstellen + editieren).
-      tabs.add(_AdminTabDef(
-          icon: Icons.auto_awesome,
-          label: 'Werkstatt',
-          kind: AppRoles.isRootAdmin(role) ? 'werkstatt' : 'module_workshop'));
-    } else if (AppRoles.canAccessAdminDashboard(role)) {
-      // Moderator: nur Video-Verwaltung, keine sonstigen Content-Funktionen.
-      tabs.add(const _AdminTabDef(
-          icon: Icons.play_circle_outline_rounded,
-          label: 'Videos',
-          kind: 'videos'));
-    }
-    if (AppRoles.canCreateAnnouncements(role)) {
-      tabs.add(const _AdminTabDef(
-          icon: Icons.notifications_active_rounded,
-          label: 'Push',
-          kind: 'push'));
-    }
-    tabs.add(const _AdminTabDef(
-        icon: Icons.history_rounded, label: 'Audit', kind: 'audit'));
-    if (AppRoles.isAdmin(role)) {
-      tabs.add(const _AdminTabDef(
-          icon: Icons.monitor_heart_rounded, label: 'System', kind: 'system'));
-    }
-    return tabs;
-  }
-
-  void _ensureTabController(int length) {
-    if (_tabController != null && _tabsLen == length) return;
-    _tabController?.dispose();
-    _tabController = TabController(length: length, vsync: this);
-    _tabsLen = length;
+    });
   }
 
   /// True when the server accepted this admin: at sign-in or with any of the
@@ -312,320 +306,206 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
   }
 
   @override
-  void dispose() {
-    _tabController?.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    // v101: Rolle/Zugriff IMMER aus der Original-Welt lesen.
-    // _selectedWorld wird nur an die Tabs weitergegeben fuer Daten-Filter,
-    // beeinflusst aber nie die Auth-State-Resolution.
+    // v101: role/access ALWAYS from the original world.
     final providerAdmin = ref.watch(adminStateProvider(widget.world));
-
-    // v102: Lokaler Fallback falls Provider noch nicht geladen oder
-    // Backend nicht erreichbar. Pruft Materie/Energie-Username gegen
-    // den hardcoded Root-Admin-Username sowie das lokale role-Feld.
     final admin = _resolveLocalFallback(providerAdmin);
 
-    // ⚠️ Supabase-Session NICHT mehr Pflicht — Root-Admin via InvisibleAuth
-    // oder Web-Login (WebAuthGate) hat keine Supabase-Session, ist aber
-    // trotzdem berechtigt (AdminResolver erkennt via Username).
-    // Operationen die echte Auth brauchen, gehen über Worker mit SERVICE_ROLE.
+    // Supabase session is not required: root admin via InvisibleAuth has
+    // none. Calls that need real auth go through the worker.
     if (admin.username == null || admin.username!.isEmpty) {
       return _loadingScaffold();
     }
-    // Access gate: role-based only. Username-based bypasses removed to
-    // prevent privilege escalation via locally-manipulated profile data.
+    // Access gate: role-based only (no username bypass).
     final hasAccess = admin.isAdmin ||
         admin.isRootAdmin ||
         admin.isModerator ||
         AppRoles.canAccessAdminDashboard(admin.role ?? '');
     if (!hasAccess) return _accessDeniedScaffold();
 
-    // HUB-first entry: the default surface is the _AdminHub landing (see body
-    // below). The legacy TabBar/TabController wiring is intentionally no longer
-    // built here; _availableTabs/_ensureTabController/_buildTabBody remain in
-    // the file (unused by build) to avoid touching unrelated references.
-    return WBScaffold(
-      backgroundColor: const Color(0xFF0A0A0A),
-      appBar: WBGlassAppBar(
-        world: WBWorld.neutral,
-        titleWidget: Row(children: [
-          Container(
-            padding: const EdgeInsets.all(7),
-            decoration: WBBoxDecoration(
-              gradient: LinearGradient(colors: [_primary, _accent]),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: const Icon(Icons.admin_panel_settings,
-                color: Colors.white, size: 18),
-          ),
-          const SizedBox(width: 10),
-          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Admin-Dashboard',
-                style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white)),
-            Row(mainAxisSize: MainAxisSize.min, children: [
-              Text(admin.username ?? '',
-                  style: const TextStyle(fontSize: 10, color: _accent)),
-              const SizedBox(width: 6),
-              if (AppRoles.getBadgeEmoji(admin.role).isNotEmpty)
-                WBEmojiIcon(AppRoles.getBadgeEmoji(admin.role), size: 10),
-            ]),
-          ]),
-        ]),
-        actions: [
-          // Backend-Verifikations-Badge
-          Container(
-            margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: WBBoxDecoration(
-              color: _serverAnswers(admin)
-                  ? Colors.green.withValues(alpha: 0.15)
-                  : Colors.orange.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: _serverAnswers(admin)
-                    ? Colors.green.withValues(alpha: 0.5)
-                    : Colors.orange.withValues(alpha: 0.5),
-              ),
-            ),
-            child: Row(children: [
-              Icon(
-                _serverAnswers(admin)
-                    ? Icons.verified_rounded
-                    : Icons.sync_rounded,
-                size: 11,
-                color: _serverAnswers(admin) ? Colors.green : Colors.orange,
-              ),
-              const SizedBox(width: 3),
-              Text(
-                _serverAnswers(admin) ? 'Live' : 'Offline',
-                style: TextStyle(
-                    fontSize: 9,
-                    fontWeight: FontWeight.bold,
-                    color:
-                        _serverAnswers(admin) ? Colors.green : Colors.orange),
-              ),
-            ]),
-          ),
-          if (admin.isRootAdmin)
-            Container(
-              margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: WBBoxDecoration(
-                gradient: LinearGradient(
-                    colors: [Colors.amber.shade700, Colors.orange.shade600]),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: const Row(children: [
-                Icon(Icons.shield, size: 12, color: Colors.white),
-                SizedBox(width: 4),
-                Text('ROOT',
-                    style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white)),
-              ]),
-            ),
-          IconButton(
-            icon: Icon(Icons.refresh_rounded, color: _accentBright),
-            tooltip: 'Alles neu laden',
-            onPressed: () {
-              ref.read(adminStateProvider(widget.world).notifier).refresh();
-              _loadHubBadges();
-              setState(() {});
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: const Text('Daten werden aktualisiert…'),
-                  backgroundColor: _primary,
-                  duration: const Duration(seconds: 2),
-                ),
-              );
-            },
-          ),
-        ],
-        // Back button: from a section -> return to hub; from hub -> leave.
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_rounded,
-              color: Colors.white70, size: 20),
-          onPressed: () {
-            if (_activeSection != null) {
-              setState(() => _activeSection = null);
-            } else {
-              Navigator.pop(context);
-            }
-          },
-          tooltip: _activeSection != null ? 'Zur Übersicht' : 'Zurück',
+    var section =
+        _activeSection == null ? null : _findAdminSection(_activeSection!);
+    // 'videos' (moderators) and 'content' (editors) show the same video list;
+    // a search jump picks whichever this role may open.
+    if (section != null && !section.visible(admin.role)) {
+      const twin = {'videos': 'content', 'content': 'videos'};
+      final other = twin[section.key] == null
+          ? null
+          : _findAdminSection(twin[section.key]!);
+      if (other != null && other.visible(admin.role)) section = other;
+    }
+    final group = _activeGroup == null ? null : _findAdminGroup(_activeGroup!);
+    final atStart = section == null && group == null;
+    final title = section?.title ?? group?.title ?? 'Admin-Bereich';
+    final live = _serverAnswers(admin);
+
+    final base = Theme.of(context);
+    final theme = base.copyWith(
+      colorScheme: base.colorScheme.copyWith(
+        primary: _accent,
+        onPrimary: Colors.white,
+        secondary: _accentBright,
+        onSecondary: _kAdminInk,
+      ),
+      // Large touch targets for every button in the admin area.
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: (base.elevatedButtonTheme.style ?? const ButtonStyle()).copyWith(
+          minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
         ),
       ),
-      // null -> hub landing, otherwise the selected section widget.
-      // Responsive: constrain content width on tablet/desktop so the dashboard
-      // does not stretch edge-to-edge (mobile <= 600 px stays untouched).
-      body: ResponsiveWebContainer(
-        child: _activeSection == null
-            ? _AdminHub(
-                role: admin.role,
-                accent: _accent,
-                accentBright: _accentBright,
-                openReports: _badgeOpenReports,
-                pendingUsernameRequests: _badgePendingUsernameRequests,
-                failedPushes: _badgeFailedPushes,
-                pendingVideos: _badgePendingVideos,
-                maintenanceActive: _badgeMaintenanceActive,
-                onOpen: (section) => setState(() => _activeSection = section),
-                onSearch: (query) => setState(() {
-                  _pendingUserSearch = query;
-                  _activeSection = 'users';
-                }),
-                onOpenGlobalSearch: () => showGlobalAdminSearch(
-                  context,
-                  accent: _accent,
-                  accentBright: _accentBright,
-                  onJump: (section, {String? query}) {
-                    setState(() {
-                      if (query != null) _pendingUserSearch = query;
-                      _activeSection = section;
-                    });
-                  },
+    );
+
+    return PopScope(
+      // System back walks the same path as the arrow: section -> group ->
+      // start -> leave.
+      canPop: atStart,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _goBack();
+      },
+      child: Theme(
+        data: theme,
+        child: WBScaffold(
+          backgroundColor: _kAdminBg,
+          appBar: WBGlassAppBar(
+            world: WBWorld.neutral,
+            titleWidget: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white)),
+                if (!atStart)
+                  Text(
+                    section != null && group != null
+                        ? 'Admin · ${group.title}'
+                        : 'Admin-Bereich',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        fontSize: 12, color: _kAdminGoldBright),
+                  ),
+              ],
+            ),
+            actions: [
+              Tooltip(
+                message: live
+                    ? 'Der Server hat geantwortet'
+                    : 'Noch keine Antwort vom Server',
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: Icon(
+                    live ? Icons.verified_rounded : Icons.sync_rounded,
+                    size: 20,
+                    color: live ? _kAdminOk : _kAdminAlert,
+                  ),
                 ),
-              )
-            : _sectionBody(_activeSection!, admin),
+              ),
+              IconButton(
+                icon: const Icon(Icons.refresh_rounded, color: _accentBright),
+                tooltip: 'Alles neu laden',
+                onPressed: () {
+                  ref.read(adminStateProvider(widget.world).notifier).refresh();
+                  _loadHubBadges();
+                  _loadStartStatus();
+                  setState(() {});
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Daten werden neu geladen …'),
+                      backgroundColor: _kAdminCard,
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+                },
+              ),
+            ],
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back_ios_rounded,
+                  color: Colors.white, size: 20),
+              tooltip: atStart
+                  ? 'Admin-Bereich verlassen'
+                  : (section != null && group != null
+                      ? 'Zurück zu ${group.title}'
+                      : 'Zurück zur Startseite'),
+              onPressed: () {
+                if (atStart) {
+                  Navigator.pop(context);
+                } else {
+                  _goBack();
+                }
+              },
+            ),
+          ),
+          // Constrain width on tablets; phones stay edge to edge.
+          body: ResponsiveWebContainer(child: _body(admin, section, group)),
+        ),
       ),
     );
   }
 
-  /// Maps a hub section key to the existing (unchanged) section widget.
-  /// Reuses exactly the same constructors as [_buildTabBody]; 'moderation'
-  /// uses the [_ModerationHub] wrapper (Chat + Meldungen sub-tabs).
-  Widget _sectionBody(String section, AdminState admin) {
-    switch (section) {
-      case 'overview':
-        return _OverviewTab(
-            world: 'all',
-            admin: admin,
-            accent: _accent,
-            accentBright: _accentBright);
-      case 'users':
-        return _UsersTab(
-            key: ValueKey(
-                'users-${_pendingUserSearch.isEmpty ? '_' : _pendingUserSearch}'),
-            world: 'all',
-            admin: admin,
-            accent: _accent,
-            accentBright: _accentBright,
-            initialQuery: _pendingUserSearch);
-      case 'moderation':
-        return _ModerationHub(
-            world: 'all',
-            admin: admin,
-            accent: _accent,
-            accentBright: _accentBright);
-      case 'content':
-        return _ContentInsightsTab(
-            accent: _accent, accentBright: _accentBright);
-      case 'videos':
-        return _ContentInsightsTab(
-            accent: _accent, accentBright: _accentBright, videosOnly: true);
-      case 'module_workshop':
-        return _ModuleWorkshopTab(
-            accent: _accent,
-            accentBright: _accentBright,
-            isRootAdmin: admin.isRootAdmin);
-      case 'push':
-        return _PushBroadcastTab(accent: _accent, accentBright: _accentBright);
-      case 'audit':
-        return _AuditReportsWrapper(
-            world: 'all',
-            accent: _accent,
-            accentBright: _accentBright,
-            isRootAdmin: admin.isRootAdmin);
-      case 'insights':
-        return _InsightsTab(
-            accent: _accent, accentBright: _accentBright, admin: admin);
-      case 'wissen_luecken':
-        return WissenLueckenSection(accent: _accentBright);
-      case 'podcast':
-        return PodcastAdminSection(accent: _accentBright);
-      case 'control':
-        return _ControlTab(
-            accent: _accent, accentBright: _accentBright, admin: admin);
-      case 'system':
-        return _SystemTab(
-            accent: _accent, accentBright: _accentBright, admin: admin);
-      case 'godmode':
-        if (!admin.isRootAdmin) return const SizedBox.shrink();
-        return _GodModeTab(accent: _accent, accentBright: _accentBright);
-      case 'werkstatt':
-        if (!admin.isRootAdmin) {
-          return _ModuleWorkshopTab(
-              accent: _accent, accentBright: _accentBright, isRootAdmin: false);
-        }
-        return _WerkstattTab(accent: _accent, accentBright: _accentBright);
-      default:
-        return const SizedBox.shrink();
+  Widget _body(
+      AdminState admin, _AdminSectionDef? section, _AdminGroupDef? group) {
+    if (section != null) {
+      // A section is only built when the role may see it.
+      if (!section.visible(admin.role)) {
+        return _accessDeniedBody();
+      }
+      return section.build(_AdminSectionCtx(
+        admin: admin,
+        accent: _accent,
+        accentBright: _accentBright,
+        userQuery: _pendingUserSearch,
+        onBadgesChanged: _loadHubBadges,
+        open: _openSection,
+      ));
     }
+    if (group != null) {
+      return _AdminGroupPage(
+        group: group,
+        role: admin.role,
+        badges: _badges,
+        onOpen: _openSection,
+      );
+    }
+    return _AdminHub(
+      role: admin.role,
+      username: admin.username,
+      serverAnswers: _serverAnswers(admin),
+      badges: _badges,
+      status: _status,
+      onOpen: _openSection,
+      onOpenGroup: (g) => setState(() {
+        _activeGroup = g;
+        _activeSection = null;
+      }),
+      onSearch: (query) {
+        _pendingUserSearch = query;
+        _openSection('users');
+      },
+      onOpenGlobalSearch: () => showGlobalAdminSearch(
+        context,
+        accent: _accent,
+        accentBright: _accentBright,
+        onJump: (key, {String? query}) {
+          if (query != null) _pendingUserSearch = query;
+          _openSection(key);
+        },
+      ),
+    );
   }
 
-  Widget _buildTabBody(String kind, AdminState admin) {
-    switch (kind) {
-      case 'overview':
-        return _OverviewTab(
-            world: 'all',
-            admin: admin,
-            accent: _accent,
-            accentBright: _accentBright);
-      case 'users':
-        return _UsersTab(
-            world: 'all',
-            admin: admin,
-            accent: _accent,
-            accentBright: _accentBright);
-      case 'chat':
-        return _ChatModerationTab(
-            world: 'all',
-            admin: admin,
-            accent: _accent,
-            accentBright: _accentBright);
-      case 'content':
-        return _ContentInsightsTab(
-            accent: _accent, accentBright: _accentBright);
-      case 'videos':
-        return _ContentInsightsTab(
-            accent: _accent, accentBright: _accentBright, videosOnly: true);
-      case 'module_workshop':
-        return _ModuleWorkshopTab(
-            accent: _accent,
-            accentBright: _accentBright,
-            isRootAdmin: admin.isRootAdmin);
-      case 'push':
-        return _PushBroadcastTab(accent: _accent, accentBright: _accentBright);
-      case 'audit':
-        return _AuditReportsWrapper(
-            world: 'all',
-            accent: _accent,
-            accentBright: _accentBright,
-            isRootAdmin: admin.isRootAdmin);
-      case 'system':
-        return _SystemTab(
-            accent: _accent, accentBright: _accentBright, admin: admin);
-      case 'godmode':
-        if (!admin.isRootAdmin) return const SizedBox.shrink();
-        return _GodModeTab(accent: _accent, accentBright: _accentBright);
-      case 'werkstatt':
-        if (!admin.isRootAdmin) {
-          return _ModuleWorkshopTab(
-              accent: _accent, accentBright: _accentBright, isRootAdmin: false);
-        }
-        return _WerkstattTab(accent: _accent, accentBright: _accentBright);
-      default:
-        return const SizedBox.shrink();
-    }
-  }
+  Widget _accessDeniedBody() => const Center(
+        child: Padding(
+          padding: EdgeInsets.all(24),
+          child: Text('Für diesen Bereich fehlt dir die Berechtigung.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.white, fontSize: 15)),
+        ),
+      );
 
   Widget _loadingScaffold() => WBScaffold(
         backgroundColor: const Color(0xFF0A0907),
@@ -690,12 +570,4 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
           ]),
         ),
       );
-}
-
-class _AdminTabDef {
-  final IconData icon;
-  final String label;
-  final String kind;
-  const _AdminTabDef(
-      {required this.icon, required this.label, required this.kind});
 }

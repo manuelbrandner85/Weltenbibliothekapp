@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import '../config/api_config.dart';
 import 'local_chat_storage_service.dart';
 import 'upload_auth.dart';
+import 'admin_auth_service.dart';
 import 'voice_message_sender.dart' show VoiceUploadException;
 import 'supabase_service.dart'; // 🔥 Supabase Client für Direct Fallback
 
@@ -107,6 +108,17 @@ class CloudflareApiService {
   /// vom Worker verifizieren (Chat-Send/Edit/Delete/Get).
   /// Header `X-Supabase-Auth` damit der bestehende `Authorization`-Header
   /// (Cloudflare-API-Token) nicht überschrieben wird.
+  /// Headers for chat edit/delete. A moderator action also carries the signed
+  /// admin headers -- the worker no longer trusts the body flag alone.
+  Future<Map<String, String>> _moderationHeaders(bool asAdmin) async {
+    final headers = _authedHeaders;
+    if (!asAdmin) return headers;
+    try {
+      headers.addAll(await AdminAuthService.instance.headers());
+    } catch (_) {/* worker answers 403 without them */}
+    return headers;
+  }
+
   Map<String, String> get _authedHeaders {
     final headers = Map<String, String>.from(_headers);
     try {
@@ -450,7 +462,7 @@ class CloudflareApiService {
     if (kDebugMode) debugPrint('🔧 [Chat] Edit via Worker: $messageId');
     final response = await _put(
       Uri.parse('$baseUrl/api/chat/messages/$messageId'),
-      headers: _authedHeaders,
+      headers: await _moderationHeaders(isAdmin == true),
       body: jsonEncode({
         'roomId': roomId,
         'realm': realm,
@@ -484,7 +496,7 @@ class CloudflareApiService {
     if (kDebugMode) debugPrint('🗑️ [Chat] Delete via Worker: $messageId');
     final response = await _delete(
       Uri.parse('$baseUrl/api/chat/messages/$messageId'),
-      headers: _authedHeaders,
+      headers: await _moderationHeaders(isAdmin == true),
       body: jsonEncode({
         'roomId': roomId,
         'realm': realm,

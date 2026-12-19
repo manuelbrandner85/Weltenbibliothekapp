@@ -528,15 +528,14 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
         });
       } else if (mounted) {
         setState(() {
-          _error =
-              'HTTP ${res.statusCode}: ${res.body.length > 120 ? res.body.substring(0, 120) : res.body}';
+          _error = _adminHttpErr(res.statusCode, res.body);
           _loading = false;
         });
       }
     } catch (e) {
       if (mounted) {
         setState(() {
-          _error = 'Netzwerk: $e';
+          _error = _adminErr(e, what: 'Das Laden der Module');
           _loading = false;
         });
       }
@@ -556,7 +555,8 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
       if (!mounted) return;
       if (res.statusCode != 200) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('❌ Modul laden: HTTP ${res.statusCode}'),
+          content: Text('Das Modul ließ sich nicht laden: '
+              '${_adminHttpErr(res.statusCode, res.body)}'),
           backgroundColor: Colors.redAccent,
         ));
         return;
@@ -754,14 +754,14 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                                 ScaffoldMessenger.of(context)
                                     .showSnackBar(SnackBar(
                                   content: Text('✅ $moduleCode gespeichert'),
-                                  backgroundColor: widget.accent,
+                                  backgroundColor: const Color(0xFF3A3220),
                                 ));
                                 _load();
                               } else {
                                 setSheet(() => saving = false);
                                 ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(
-                                  content: Text(
-                                      '❌ HTTP ${res.statusCode}: ${res.body.length > 100 ? res.body.substring(0, 100) : res.body}'),
+                                  content: Text('Speichern hat nicht geklappt: '
+                                      '${_adminHttpErr(res.statusCode, res.body)}'),
                                   backgroundColor: Colors.redAccent,
                                 ));
                               }
