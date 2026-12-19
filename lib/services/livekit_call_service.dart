@@ -43,6 +43,8 @@ import 'live_tools.dart';
 import 'live_community_service.dart';
 import 'live_show_service.dart';
 import 'live_tools_service.dart';
+import 'live_stage.dart';
+import 'live_stage_service.dart';
 
 /// Verbindungs-Phasen — granular damit die UI passende Indicator zeigen kann.
 enum LiveKitConnectionState {
@@ -56,7 +58,7 @@ enum LiveKitConnectionState {
 /// 🔁 Bundle 2 (B2): Layout-Modus für den Group-Call-Screen.
 ///   - gallery: alle Teilnehmer gleich groß im Grid (Standard, gut für 2-6)
 ///   - speaker: aktiver Sprecher GROSS, andere als kleiner Strip unten
-enum LiveKitViewMode { gallery, speaker }
+enum LiveKitViewMode { gallery, speaker, circle }
 
 /// 📶 Bundle 2 (B2): Verbindungs-Qualität pro Teilnehmer.
 enum LiveKitParticipantQuality {
@@ -176,7 +178,8 @@ class LiveKitCallService extends ChangeNotifier {
   bool get audioOnlyMode => _audioOnlyMode;
 
   // 🔁 Bundle 2: Layout-Modus (gallery vs. speaker-view)
-  LiveKitViewMode _viewMode = LiveKitViewMode.gallery;
+  // The circle stage is the room's own look; gallery and speaker stay.
+  LiveKitViewMode _viewMode = LiveKitViewMode.circle;
   LiveKitViewMode get viewMode => _viewMode;
   void setViewMode(LiveKitViewMode mode) {
     if (_viewMode == mode) return;
@@ -185,9 +188,11 @@ class LiveKitCallService extends ChangeNotifier {
   }
 
   void toggleViewMode() {
-    setViewMode(_viewMode == LiveKitViewMode.gallery
-        ? LiveKitViewMode.speaker
-        : LiveKitViewMode.gallery);
+    setViewMode(switch (_viewMode) {
+      LiveKitViewMode.circle => LiveKitViewMode.speaker,
+      LiveKitViewMode.speaker => LiveKitViewMode.gallery,
+      LiveKitViewMode.gallery => LiveKitViewMode.circle,
+    });
   }
 
   /// Avatar-URL des lokalen Users — wird beim Connect via setAttributes
@@ -793,6 +798,10 @@ class LiveKitCallService extends ChangeNotifier {
         // Shared goal, loyalty levels and the leaderboard.
         final community = LiveCommunityService.instance;
         unawaited(community.attachRoom(room, lp2.identity, world));
+        // Talk show / event stage, thanks, tours, board, moments.
+        LiveStageService.instance
+          ..isAdmin = LiveToolsService.instance.isAdmin
+          ..attachRoom(room, lp2.identity, world, token: () => _currentToken);
         LiveShowService.instance
           ..onQuestion = community.noteQuestion
           ..onQuizResult =
@@ -838,10 +847,13 @@ class LiveKitCallService extends ChangeNotifier {
     final listener = room.createListener();
     _listener = listener;
 
+    // Recording by the egress runner: every phone shows the REC badge.
+    listener.on<RoomRecordingStatusChanged>((_) => notifyListeners());
     listener.on<RoomReconnectingEvent>((_) {
       _setState(LiveKitConnectionState.reconnecting);
     });
     listener.on<RoomReconnectedEvent>((_) {
+      _reconnects++;
       _setState(LiveKitConnectionState.connected);
       // Speakerphone nach Reconnect wiederherstellen — sonst Audio über Hörmuschel
       Hardware.instance
@@ -896,6 +908,7 @@ class LiveKitCallService extends ChangeNotifier {
           event.participant.identity, event.participant.name);
       LiveCommunityService.instance
           .onParticipantJoined(event.participant.identity);
+      LiveStageService.instance.onParticipantJoined(event.participant.identity);
       notifyListeners();
     });
     listener.on<ParticipantDisconnectedEvent>((event) {
@@ -907,6 +920,7 @@ class LiveKitCallService extends ChangeNotifier {
       LiveShowService.instance.onParticipantLeft(event.participant.identity);
       LiveCommunityService.instance
           .onParticipantLeft(event.participant.identity);
+      LiveStageService.instance.onParticipantLeft(event.participant.identity);
       notifyListeners();
     });
     // Track-Events damit UI auf Cam-On/Off + Audio reagiert
@@ -1030,6 +1044,10 @@ class LiveKitCallService extends ChangeNotifier {
           LiveShowService.instance.handleIncomingData(data, event.participant);
           return;
         }
+        if (type == liveStageType) {
+          LiveStageService.instance.handleIncomingData(data, event.participant);
+          return;
+        }
         if (type == liveCommunityType) {
           LiveCommunityService.instance
               .handleIncomingData(data, event.participant);
@@ -1066,6 +1084,7 @@ class LiveKitCallService extends ChangeNotifier {
     listener.on<RoomMetadataChangedEvent>((event) {
       final tools = LiveToolsService.instance;
       tools.onRoomMetadata(event.metadata);
+      LiveStageService.instance.onRoomMetadata(event.metadata);
       final me = _room?.localParticipant?.identity;
       if (me != null && tools.turn == me && _handRaised) {
         toggleHandRaised();
@@ -1108,20 +1127,12 @@ class LiveKitCallService extends ChangeNotifier {
       // 🔊 B10.8: Spatial Ducking — nicht-aktive Sprecher leiser schalten
       AudioFeedbackService.instance.updateActiveSpeakers(_activeSpeakers);
 
-      if (_autoSpeakerFocus && event.speakers.isNotEmpty) {
-        final lp = _room?.localParticipant;
-        // Ersten Remote-Sprecher finden (lokalen ignorieren)
-        final firstRemote = event.speakers.firstWhere(
-          (p) => p.identity != (lp?.identity ?? ''),
-          orElse: () => event.speakers.first,
-        );
-        if (firstRemote.identity != (lp?.identity ?? '')) {
-          if (_pinnedIdentity != firstRemote.identity) {
-            _pinnedIdentity = firstRemote.identity;
-            notifyListeners();
-          }
-        }
-      }
+      final me = _room?.localParticipant?.identity ?? '';
+      _remoteSpeaking = [
+        for (final p in event.speakers)
+          if (p.identity != me) p.identity,
+      ];
+      _refocus();
     });
   }
 
@@ -1175,6 +1186,7 @@ class LiveKitCallService extends ChangeNotifier {
     InCallChatService.instance.detachRoom();
     LiveToolsService.instance.detachRoom();
     LiveShowService.instance.detachRoom();
+    LiveStageService.instance.detachRoom();
     unawaited(LiveCommunityService.instance.detachRoom());
     // 🔊 B10.8: AudioFeedback-Service trennen
     AudioFeedbackService.instance.detachRoom();
@@ -1215,6 +1227,13 @@ class LiveKitCallService extends ChangeNotifier {
     _netWatch.update(NetGrade.unknown, DateTime.now());
     _currentToken = '';
     _cameraIndex = 0; // 🔄 Bundle 3.4: Index für nächsten Join resetten
+    _reconnects = 0;
+    _zoom = 1.0;
+    _torch = false;
+    _backgroundSaving = false;
+    _focusTimer?.cancel();
+    _focus.reset();
+    _remoteSpeaking = const [];
     _activeSpeakers = {};
     speakersNotifier.value = const <String>{};
     durationNotifier.value = 0;
@@ -1265,8 +1284,9 @@ class LiveKitCallService extends ChangeNotifier {
       // Listening only (muted by the leader, or a guest in a room with
       // rules): say how to get the word instead of a technical error.
       if (target && !lp.permissions.canPublish) {
-        _errorMessage = 'Du hörst gerade nur zu. Heb die Hand, dann kann '
-            'die Leitung dich sprechen lassen.';
+        _errorMessage = LiveStageService.instance.micBlockedReason ??
+            'Du hörst gerade nur zu. Heb die Hand, dann kann '
+                'die Leitung dich sprechen lassen.';
         notifyListeners();
         return;
       }
@@ -1631,6 +1651,26 @@ class LiveKitCallService extends ChangeNotifier {
 
   /// Liefert die Avatar-URL eines Remote-Teilnehmers (aus Attributes).
   /// Returns null wenn nicht gesetzt.
+  int _reconnects = 0;
+
+  /// True while the room is being recorded (set by the LiveKit server).
+  bool get roomRecording => _room?.isRecording ?? false;
+
+  /// How often this live came back after a short break (health panel).
+  int get reconnectCount => _reconnects;
+
+  /// Loudness 0..1 of a participant (own or remote), from LiveKit.
+  double audioLevelOf(String identity) {
+    final r = _room;
+    if (r == null) return 0;
+    final lp = r.localParticipant;
+    if (lp != null && lp.identity == identity) return lp.audioLevel;
+    for (final p in r.remoteParticipants.values) {
+      if (p.identity == identity) return p.audioLevel;
+    }
+    return 0;
+  }
+
   String? remoteAvatarUrl(String identity) {
     final r = _room;
     if (r == null) return null;
@@ -1741,6 +1781,108 @@ class LiveKitCallService extends ChangeNotifier {
     _pinnedIdentity = identity;
     _autoSpeakerFocus = identity == null;
     notifyListeners();
+  }
+
+  // ── Speaker focus with a calm hold ─────────────────────────────────────────
+
+  final SpeakerFocus _focus = SpeakerFocus();
+  List<String> _remoteSpeaking = const [];
+  Timer? _focusTimer;
+
+  /// Follows the remote speaker, but only after they talked for a moment
+  /// and not more often than every few seconds, so the view stays calm.
+  void _refocus() {
+    _focusTimer?.cancel();
+    if (!_autoSpeakerFocus) return;
+    final r = _room;
+    if (r == null) return;
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final present = r.remoteParticipants.values.map((p) => p.identity).toSet();
+    final f = _focus.update(_remoteSpeaking, now, present: present);
+    if (f != null && f != _pinnedIdentity) {
+      _pinnedIdentity = f;
+      notifyListeners();
+    }
+    final again = _focus.recheckIn(_remoteSpeaking, now);
+    if (again != null) {
+      _focusTimer = Timer(Duration(milliseconds: again), _refocus);
+    }
+  }
+
+  // ── Background: no remote pictures while the app is not visible ───────────
+
+  bool _backgroundSaving = false;
+  bool get backgroundSaving => _backgroundSaving;
+
+  /// In the background only the sound is needed: remote pictures are paused
+  /// to save data and battery, and come back when the app is seen again.
+  Future<void> setBackgroundSaving(bool on) async {
+    if (_backgroundSaving == on) return;
+    _backgroundSaving = on;
+    final r = _room;
+    if (r == null) return;
+    for (final p in r.remoteParticipants.values) {
+      for (final pub in p.videoTrackPublications) {
+        try {
+          if (on) {
+            await pub.disable();
+          } else {
+            await pub.enable();
+          }
+        } catch (e) {
+          if (kDebugMode) debugPrint('background video: $e');
+        }
+      }
+    }
+  }
+
+  // ── Camera control: zoom and light ────────────────────────────────────────
+
+  double _zoom = 1.0;
+  bool _torch = false;
+  double get cameraZoom => _zoom;
+  bool get torchOn => _torch;
+
+  LocalVideoTrack? get _cameraTrack {
+    final lp = _room?.localParticipant;
+    if (lp == null) return null;
+    for (final pub in lp.videoTrackPublications) {
+      if (pub.source == TrackSource.camera && pub.track != null) {
+        return pub.track as LocalVideoTrack;
+      }
+    }
+    return null;
+  }
+
+  /// Zoom 1 to 4. Null when it worked, else a message.
+  Future<String?> setCameraZoom(double zoom) async {
+    final t = _cameraTrack;
+    if (t == null) return 'Schalte zuerst die Kamera ein.';
+    final z = zoom.clamp(1.0, 4.0).toDouble();
+    try {
+      await rtc.Helper.setZoom(t.mediaStreamTrack, z);
+      _zoom = z;
+      notifyListeners();
+      return null;
+    } catch (_) {
+      return 'Diese Kamera kann nicht zoomen.';
+    }
+  }
+
+  /// Light of the back camera. Null when it worked, else a message.
+  Future<String?> toggleTorch() async {
+    final t = _cameraTrack;
+    if (t == null) return 'Schalte zuerst die Kamera ein.';
+    try {
+      final has = await t.mediaStreamTrack.hasTorch();
+      if (!has) return 'Diese Kamera hat kein Licht. Wechsle zur Rückkamera.';
+      await t.mediaStreamTrack.setTorch(!_torch);
+      _torch = !_torch;
+      notifyListeners();
+      return null;
+    } catch (_) {
+      return 'Das Licht ließ sich nicht schalten.';
+    }
   }
 
   // ── Internals ──────────────────────────────────────────────────────────────
@@ -2054,6 +2196,7 @@ class LiveKitCallService extends ChangeNotifier {
   @override
   void dispose() {
     LiveAudioState.release(this);
+    _focusTimer?.cancel();
     _stopDurationTimer();
     _cancelTokenRefresh();
     _cancelAutoReconnect();

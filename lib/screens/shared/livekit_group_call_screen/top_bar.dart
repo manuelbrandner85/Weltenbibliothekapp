@@ -338,61 +338,62 @@ class _TopBar extends StatelessWidget {
                             onCoWatch();
                           },
                         ),
-                        // Aufnahme
-                        ValueListenableBuilder<RecordingState>(
-                          valueListenable:
-                              RecordingService.instance.stateNotifier,
-                          builder: (_, recState, __) {
-                            final isRec = recState == RecordingState.recording;
-                            final isBusy =
-                                recState == RecordingState.starting ||
-                                    recState == RecordingState.stopping;
-                            return _MoreOptionTile(
-                              icon: isRec
-                                  ? Icons.stop_circle_rounded
-                                  : Icons.fiber_manual_record_rounded,
-                              title: isRec
-                                  ? 'Aufnahme stoppen'
-                                  : 'Aufnahme starten',
-                              subtitle: isRec
-                                  ? 'Laufende Aufnahme beenden'
-                                  : isBusy
-                                      ? 'Bitte warten…'
-                                      : 'Das Gespräch als Video aufnehmen',
-                              active: isRec,
-                              accent: const Color(0xFFFF1744),
-                              onTap: () {
-                                if (isBusy) return;
-                                Navigator.pop(ctx);
-                                if (isRec) {
-                                  RecordingService.instance.stopRecording();
-                                } else {
-                                  RecordingService.instance.startRecording(
-                                    roomName,
-                                  );
-                                }
-                              },
-                            );
-                          },
-                        ),
+                        // Recording and streaming out live in the control
+                        // room: only the leader starts them, checked by the
+                        // server.
+                        if (LiveStageService.instance.canLead)
+                          _MoreOptionTile(
+                            icon: Icons.tune_rounded,
+                            title: 'Regieraum',
+                            subtitle: 'Talkshow oder Veranstaltung, Gäste, '
+                                'Aufnahme, Mitsenden, Technik',
+                            active: false,
+                            accent: accent,
+                            onTap: () {
+                              Navigator.pop(ctx);
+                              onTool('regie');
+                            },
+                          ),
                         // ── Anzeige ───────────────────────────────────────
                         const _MoreSectionHeader('Anzeige'),
                         // Ansicht wechseln (Gallery ↔ Speaker)
                         _MoreOptionTile(
-                          icon: viewMode == LiveKitViewMode.speaker
-                              ? Icons.grid_view_rounded
-                              : Icons.account_box_rounded,
-                          title: viewMode == LiveKitViewMode.speaker
-                              ? 'Rasteransicht'
-                              : 'Sprecheransicht',
-                          subtitle: viewMode == LiveKitViewMode.speaker
-                              ? 'Alle Teilnehmer als gleichgroße Kacheln'
-                              : 'Aktiven Sprecher groß hervorheben',
-                          active: viewMode == LiveKitViewMode.speaker,
+                          // Cycles circle stage -> speaker -> grid.
+                          icon: switch (viewMode) {
+                            LiveKitViewMode.circle => Icons.account_box_rounded,
+                            LiveKitViewMode.speaker => Icons.grid_view_rounded,
+                            LiveKitViewMode.gallery =>
+                              Icons.blur_circular_rounded,
+                          },
+                          title: switch (viewMode) {
+                            LiveKitViewMode.circle => 'Sprecheransicht',
+                            LiveKitViewMode.speaker => 'Rasteransicht',
+                            LiveKitViewMode.gallery => 'Bühne im Kreis',
+                          },
+                          subtitle: switch (viewMode) {
+                            LiveKitViewMode.circle =>
+                              'Wer spricht, groß im Bild',
+                            LiveKitViewMode.speaker =>
+                              'Alle als gleich große Kacheln',
+                            LiveKitViewMode.gallery =>
+                              'Bühne in der Mitte, Publikum davor',
+                          },
+                          active: false,
                           accent: accent,
                           onTap: () {
                             Navigator.pop(ctx);
                             onToggleViewMode();
+                          },
+                        ),
+                        _MoreOptionTile(
+                          icon: Icons.videocam_rounded,
+                          title: 'Kamera: Zoom und Licht',
+                          subtitle: 'Näher heran, Licht der Rückkamera',
+                          active: service.torchOn,
+                          accent: accent,
+                          onTap: () {
+                            Navigator.pop(ctx);
+                            onTool('kamera');
                           },
                         ),
                         // Untertitel
@@ -490,6 +491,24 @@ class _TopBar extends StatelessWidget {
       Icons.leaderboard_rounded,
       'Mitmachen',
       'Gemeinsames Ziel, Treuestufe und Rangliste',
+    ),
+    (
+      'tafel',
+      Icons.draw,
+      'Gemeinsame Tafel',
+      'Zeichnen und erklären, alle sehen mit',
+    ),
+    (
+      'ki',
+      Icons.smart_toy_rounded,
+      'KI-Hilfe',
+      'Zusammenfassung, Fragen zum Gespräch, Untertitel übersetzen',
+    ),
+    (
+      'tour',
+      Icons.map_rounded,
+      'Rundgang',
+      'Spukorte, Mythen-Karte und Zeitstrahl gemeinsam ansehen',
     ),
   ];
 
@@ -918,10 +937,11 @@ class _TopBar extends StatelessWidget {
                 ),
               ),
               // 🔴 Recording-Indikator
-              ValueListenableBuilder<RecordingState>(
-                valueListenable: RecordingService.instance.stateNotifier,
-                builder: (_, recState, __) {
-                  if (recState != RecordingState.recording) {
+              ListenableBuilder(
+                listenable: LiveStageService.instance,
+                builder: (_, __) {
+                  if (!service.roomRecording &&
+                      !LiveStageService.instance.recording) {
                     return const SizedBox.shrink();
                   }
                   return Container(

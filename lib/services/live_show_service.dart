@@ -15,6 +15,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:livekit_client/livekit_client.dart' as lk;
 
+import 'chat/chat_word_filter_service.dart';
 import 'live_tools.dart' show clipText, cleanId;
 import 'live_tools_service.dart';
 
@@ -224,6 +225,8 @@ class LiveShowService extends ChangeNotifier {
         final id = cleanId(data['id']);
         final text = clipText(data['text'], maxQuestionText);
         if (id == null || text.length < 3) return false;
+        // Moderation: questions with blocked words never reach the stage.
+        if (ChatWordFilterService.instance.firstHit(text) != null) return false;
         final key = '$by|$id';
         if (_questions.containsKey(key)) return false;
         final own = _questions.values.where((q) => q.byIdentity == by).length;
@@ -405,6 +408,10 @@ class LiveShowService extends ChangeNotifier {
     if (_me == null) return 'Du bist gerade nicht im Live.';
     final t = clipText(text, maxQuestionText);
     if (t.length < 3) return 'Bitte schreib eine Frage.';
+    final hit = ChatWordFilterService.instance.firstHit(t);
+    if (hit != null) {
+      return 'Die Frage enthält ein gesperrtes Wort: "${hit.trim()}".';
+    }
     final own = _questions.values.where((q) => q.byIdentity == _me).length;
     if (own >= maxQuestionsPerPerson) {
       return 'Du hast schon $maxQuestionsPerPerson offene Fragen.';

@@ -13,6 +13,12 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:livekit_client/livekit_client.dart' as lk;
 
+import 'chat/chat_word_filter_service.dart';
+import 'live_tools.dart' show clipText;
+
+/// Longest chat line in a live room.
+const maxInCallText = 500;
+
 class InCallMessage {
   final String identity;
   final String name;
@@ -75,11 +81,15 @@ class InCallChatService {
   /// Verarbeitet eingehende DataChannel-Pakete.
   void handleIncomingData(Map<dynamic, dynamic> data, lk.Participant? from) {
     try {
-      final text = data['text'] as String?;
-      if (text == null || text.isEmpty) return;
-      final identity = data['identity'] as String? ?? from?.identity ?? '?';
-      final name = data['name'] as String? ??
-          (from?.name.isNotEmpty == true ? from!.name : identity);
+      // Who sent it comes from LiveKit, never from the packet.
+      if (from == null || from.identity.isEmpty) return;
+      final text = clipText(data['text'], maxInCallText);
+      if (text.isEmpty) return;
+      // Lines with blocked words are not shown (the sender's phone stops
+      // them too, this catches changed apps).
+      if (ChatWordFilterService.instance.firstHit(text) != null) return;
+      final identity = from.identity;
+      final name = from.name.isNotEmpty ? clipText(from.name, 60) : 'Mitglied';
 
       final msg = InCallMessage(
         identity: identity,
@@ -97,12 +107,16 @@ class InCallChatService {
     }
   }
 
-  /// Sendet eine Nachricht an alle Teilnehmer.
-  Future<void> sendMessage(String text) async {
-    final trimmed = text.trim();
-    if (trimmed.isEmpty) return;
+  /// Sends a line to everybody. Null when it went out, else a message.
+  Future<String?> sendMessage(String text) async {
+    final trimmed = clipText(text, maxInCallText);
+    if (trimmed.isEmpty) return null;
+    final hit = ChatWordFilterService.instance.firstHit(trimmed);
+    if (hit != null) {
+      return 'Die Nachricht enthält ein gesperrtes Wort: "${hit.trim()}".';
+    }
     final lp = _room?.localParticipant;
-    if (lp == null) return;
+    if (lp == null) return 'Du bist gerade nicht im Live.';
 
     final msg = InCallMessage(
       identity: _localIdentity ?? 'local',
@@ -126,7 +140,9 @@ class InCallChatService {
       );
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ InCallChat send error: $e');
+      return 'Die Nachricht kam nicht an. Bitte noch einmal.';
     }
+    return null;
   }
 
   void dispose() {

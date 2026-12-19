@@ -75,7 +75,15 @@ class _InCallChatPanelState extends State<InCallChatPanel> {
     final text = _controller.text.trim();
     if (text.isEmpty) return;
     _controller.clear();
-    await widget.service.sendMessage(text);
+    final err = await widget.service.sendMessage(text);
+    if (!mounted) return;
+    if (err != null) {
+      _controller.text = text;
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(content: Text(err), behavior: SnackBarBehavior.floating),
+      );
+      return;
+    }
     _scrollToBottom();
   }
 
