@@ -720,7 +720,7 @@ class _CallRow extends StatelessWidget {
                             color: dirColor),
                         const SizedBox(width: 6),
                         Flexible(
-                          child: Text('${callLine(e)} · $times',
+                          child: Text('${callLine(e)} · $times Uhr',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
