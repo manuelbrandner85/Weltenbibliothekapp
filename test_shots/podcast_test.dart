@@ -106,7 +106,7 @@ void main() {
     await werkstattShot(
         tester,
         'podcast_eigene_stimme',
-        podcastNewEpisodePreview('vorhang', speakers: const ['Manuel', 'Trendonix']),
+        podcastNewEpisodePreview('vorhang', speakers: const ['Manuel', 'Lena']),
         height: 3400,
         folder: 'podcast');
   });

@@ -277,7 +277,7 @@ class _PodcastAdminSectionState extends State<PodcastAdminSection> {
     if (choice == 'wondercraft') {
       await _upload();
     } else {
-      await _create(speakers: choice.split('+'));
+      await _create(speakers: [choice]);
     }
   }
 
@@ -691,24 +691,17 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
                     () => setState(() => _tone = t)),
             ]),
             if (_own) ...[
-              _label('Stimme (deine eigene, runder Knopf = anhören)'),
+              _label('Deine Stimme (runder Knopf = anhören)'),
               for (final s in podcastOwnVoices)
                 Row(children: [
                   _SampleButton(voice: s, color: c),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: CheckboxListTile(
-                      value: _speakers.contains(s),
-                      onChanged: (on) => setState(() {
-                        if (on == true && !_speakers.contains(s)) {
-                          _speakers.add(s);
-                        }
-                        if (on == false && _speakers.length > 1) {
-                          _speakers.remove(s);
-                        }
-                      }),
+                    child: RadioListTile<String>(
+                      value: s,
+                      groupValue: _speakers.first,
+                      onChanged: (v) => setState(() => _speakers[0] = v!),
                       activeColor: c,
-                      checkColor: Colors.black,
                       contentPadding: EdgeInsets.zero,
                       title:
                           Text(s, style: const TextStyle(color: Colors.white)),
@@ -718,9 +711,41 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
                     ),
                   ),
                 ]),
+              _label('Weitere Stimmen (optional, bis zu 3)'),
+              for (final s in _speakerInfo.keys)
+                Row(children: [
+                  _SampleButton(voice: s, color: c, url: _madeUpSample(s)),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: CheckboxListTile(
+                      value: _speakers.contains(s),
+                      onChanged: (on) => setState(() {
+                        if (on == true && _speakers.length < 4) {
+                          _speakers.add(s);
+                        }
+                        if (on == false) _speakers.remove(s);
+                      }),
+                      activeColor: c,
+                      checkColor: Colors.black,
+                      contentPadding: EdgeInsets.zero,
+                      title:
+                          Text(s, style: const TextStyle(color: Colors.white)),
+                      subtitle: Text(_speakerInfo[s]!,
+                          style: const TextStyle(
+                              color: Colors.white54, fontSize: 12)),
+                    ),
+                  ),
+                ]),
+              Text(
+                  _speakers.length == 1
+                      ? '${_speakers.first} spricht allein.'
+                      : '${_speakers.first} spricht mit ${_speakers.skip(1).join(', ')}.',
+                  style: TextStyle(color: c, fontSize: 13)),
+              const SizedBox(height: 4),
               const Text(
-                  'Beide gewählt = Zwiegespräch. Die Stimme ist künstlich '
-                  'aus deiner Aufnahme erzeugt; das steht auch bei der Folge.',
+                  'Manuel und Trendonix sind beide deine Stimme, darum nie '
+                  'zusammen in einer Folge. Die Stimmen sind künstlich erzeugt; '
+                  'das steht auch bei der Folge.',
                   style: TextStyle(color: Colors.white38, fontSize: 12)),
             ],
             if (!_own) _label('Sprecher (2 bis 4, die Reihenfolge zählt)'),
@@ -1724,10 +1749,16 @@ class _UploadPageState extends State<_UploadPage> {
 // ═════════════════════════════════════════════════════════════════════════════
 
 const _ownVoiceInfo = {
-  'Manuel': 'Deine eigene Stimme. In der Folge stellst du dich als Manuel vor.',
-  'Trendonix':
-      'Deine eigene Stimme. In der Folge stellst du dich als Trendonix vor.',
+  'Manuel': 'Deine eigene Stimme. In der Folge stellst du dich als Manuel '
+      'vor, allein oder mit weiteren Stimmen.',
+  'Trendonix': 'Deine eigene Stimme. In der Folge stellst du dich als '
+      'Trendonix vor, allein oder mit weiteren Stimmen.',
 };
+
+/// Samples of the made-up voices (built once by podcast.yml, public).
+String _madeUpSample(String name) =>
+    'https://raw.githubusercontent.com/manuelbrandner85/Weltenbibliothekapp/'
+    'podcast-ref/$name.wav';
 
 /// Plays a voice sample; tap again to stop. Own voices load their private
 /// sample through the worker, Wondercraft plays its newest episode.
@@ -1769,7 +1800,9 @@ class _SampleButtonState extends State<_SampleButton> {
       if (widget.url != null) {
         await p.setUrl(widget.url!);
         // A whole episode is long: the first 25 seconds are enough to judge.
-        await p.setClip(end: const Duration(seconds: 25));
+        if (widget.url!.endsWith('.mp3')) {
+          await p.setClip(end: const Duration(seconds: 25));
+        }
       } else {
         final f = await PodcastService.instance.adminVoiceSample(widget.voice);
         await p.setFilePath(f.path);
@@ -1843,7 +1876,7 @@ class _SampleButtonState extends State<_SampleButton> {
 }
 
 /// First step of a new episode: which voice speaks it. Returns
-/// 'wondercraft' or a list of own voice names joined by '+'.
+/// 'wondercraft' or the own voice name (Manuel or Trendonix).
 class _VoiceChoicePage extends StatefulWidget {
   final String world;
   final Color color;
@@ -2007,16 +2040,6 @@ class _VoiceChoicePageState extends State<_VoiceChoicePage> {
                         sample: _SampleButton(
                             voice: n, color: c, available: v.own[n] == true),
                       ),
-                    _tile(
-                      title: 'Manuel und Trendonix',
-                      text: 'Zwiegespräch mit deiner Stimme: beide Namen '
-                          'sprechen abwechselnd.',
-                      result: podcastOwnVoices.join('+'),
-                      sample: _SampleButton(
-                          voice: 'Manuel',
-                          color: c,
-                          available: v.own['Manuel'] == true),
-                    ),
                     _tile(
                       title: 'Wondercraft-Stimmen',
                       text: 'KI-Stimmen von der Wondercraft-Seite: dort '

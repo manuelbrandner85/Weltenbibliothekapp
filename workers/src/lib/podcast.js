@@ -19,11 +19,19 @@ export const FORMATE = {
 export const WOERTER_JE_MINUTE = 130;
 const MARKE = /weltenbibliothek/i;
 
-/** Speaker names for an episode: 2 to 4 known names in the given order, or one own voice alone. */
+/** Speaker names for an episode: 2 to 4 known names in the given order, or one own voice alone.
+ *  Manuel and Trendonix are the same voice, so an episode has at most one of them. */
 export function waehleSprecher(liste) {
+  let eigen = false;
   const namen = (Array.isArray(liste) ? liste : [])
     .map((s) => String((s && s.name) || s || '').trim())
-    .filter((n, i, a) => SPRECHER.includes(n) && a.indexOf(n) === i);
+    .filter((n, i, a) => SPRECHER.includes(n) && a.indexOf(n) === i)
+    .filter((n) => {
+      if (!EIGENE_STIMMEN.includes(n)) return true;
+      if (eigen) return false;
+      eigen = true;
+      return true;
+    });
   if (namen.length === 1 && EIGENE_STIMMEN.includes(namen[0])) return namen;
   return namen.length >= 2 ? namen.slice(0, 4) : SPRECHER.slice(0, 2);
 }
