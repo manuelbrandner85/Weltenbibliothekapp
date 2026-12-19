@@ -161,6 +161,8 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
     }
     final scorePercent = (correct / questions.length * 100).round();
     final passed = scorePercent >= 80;
+    // A passed lesson counts today for the run of days.
+    if (passed) GamificationService().checkAndUpdateStreak('ursprung').ignore();
     setState(() {
       _quizSubmitted = true;
       _correctCount = correct;

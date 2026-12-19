@@ -14,6 +14,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../services/portal_spiel_lohn.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
@@ -188,6 +189,12 @@ class _PortalDefenseGameScreenState extends State<PortalDefenseGameScreen>
   int _totalGames = 0;
   bool _isNewHighscore = false;
 
+  /// Points the last finished round earned (null = still being counted).
+  int? _lohn;
+
+  /// Rounds of today that already earned points.
+  int _lohnRundenHeute = 0;
+
   // ── Combo-System ──────────────────────────────────────────────────────────
   final List<DateTime> _recentKills = [];
   int _comboMultiplier = 1;
@@ -264,18 +271,20 @@ class _PortalDefenseGameScreenState extends State<PortalDefenseGameScreen>
   Future<void> _loadStats() async {
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
+    final runden = await PortalSpielLohn.rundenHeute();
+    if (!mounted) return;
     setState(() {
       _highScore = prefs.getInt('portal_defense_highscore') ?? 0;
       _totalGames = prefs.getInt('portal_defense_total_games') ?? 0;
       _orbsKilledTotal = prefs.getInt('portal_defense_total_orbs_killed') ?? 0;
+      _lohnRundenHeute = runden;
     });
   }
 
   Future<void> _persistStats({required bool gameFinished}) async {
     final prefs = await SharedPreferences.getInstance();
-    if (_score > _highScore) {
-      _highScore = _score;
-      _isNewHighscore = true;
+    // The best score of this phone; _endGameOver has already raised it.
+    if (_isNewHighscore) {
       await prefs.setInt('portal_defense_highscore', _highScore);
     }
     if (gameFinished) {
@@ -305,6 +314,7 @@ class _PortalDefenseGameScreenState extends State<PortalDefenseGameScreen>
       _slowTimeRemaining = 0;
       _paused = false;
       _isNewHighscore = false;
+      _lohn = null;
       _phase = _PhaseKind.breakPause;
       _breakRemaining = 2.0;
       _powerUpChoices = const [];
@@ -371,7 +381,13 @@ class _PortalDefenseGameScreenState extends State<PortalDefenseGameScreen>
     if (!mounted) return;
     _spawnTimer?.cancel();
     _phaseTimer?.cancel();
-    _persistStats(gameFinished: true);
+    // Decided before the overlay shows, so it can say "neuer Bestwert".
+    if (_score > _highScore) {
+      _highScore = _score;
+      _isNewHighscore = true;
+    }
+    unawaited(_persistStats(gameFinished: true));
+    unawaited(_belohne());
     HapticFeedback.heavyImpact();
     setState(() {
       _phase = _PhaseKind.gameOver;
@@ -382,6 +398,23 @@ class _PortalDefenseGameScreenState extends State<PortalDefenseGameScreen>
     _overlayCtrl
       ..reset()
       ..forward();
+  }
+
+  /// Points for the finished round through the one points path, at most
+  /// [PortalSpielLohn.rundenProTag] rounds a day.
+  Future<void> _belohne() async {
+    var lohn = 0;
+    try {
+      lohn = await PortalSpielLohn.belohne(score: _score, wave: _wave);
+    } catch (_) {
+      // Not counted; the overlay then says that nothing was added.
+    }
+    final runden = await PortalSpielLohn.rundenHeute();
+    if (!mounted) return;
+    setState(() {
+      _lohn = lohn;
+      _lohnRundenHeute = runden;
+    });
   }
 
   // ── Wave-Difficulty-Kurve ─────────────────────────────────────────────────
@@ -718,7 +751,7 @@ class _PortalDefenseGameScreenState extends State<PortalDefenseGameScreen>
       backgroundColor: _kBg,
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
-        title: 'PORTAL  DEFENSE',
+        title: 'PORTAL VERTEIDIGEN',
         actions: [
           if (_phase == _PhaseKind.wave)
             IconButton(
@@ -737,7 +770,26 @@ class _PortalDefenseGameScreenState extends State<PortalDefenseGameScreen>
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Hintergrund: Radial-Gradient zur Portal-Mitte.
+          // Background: the stone gate of the secret stage (same photo as the
+          // stage card), darkened so the orbs stay easy to see.
+          Image.asset(
+            'assets/images/geheim/portal.jpg',
+            fit: BoxFit.cover,
+            alignment: Alignment.center,
+            excludeFromSemantics: true,
+            errorBuilder: (_, __, ___) => const ColoredBox(color: _kBg),
+          ),
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xCC030212), Color(0x66030212), Color(0xDD030212)],
+                stops: [0, 0.5, 1],
+              ),
+            ),
+          ),
+          // Light from the gate, pulsing towards the portal centre.
           AnimatedBuilder(
             animation: _backgroundCtrl,
             builder: (context, _) => CustomPaint(
@@ -793,6 +845,7 @@ class _PortalDefenseGameScreenState extends State<PortalDefenseGameScreen>
                 maxHp: _maxHp,
                 wave: _wave,
                 score: _score,
+                best: _highScore,
                 hasLightning: _hasLightningCharge,
                 slowSeconds: _slowTimeRemaining,
                 combo: _comboMultiplier,
@@ -820,6 +873,7 @@ class _PortalDefenseGameScreenState extends State<PortalDefenseGameScreen>
               highScore: _highScore,
               totalGames: _totalGames,
               orbsKilled: _orbsKilledTotal,
+              lohnRundenHeute: _lohnRundenHeute,
               onStart: _startNewGame,
             ),
           if (_phase == _PhaseKind.breakPause && _wave > 0)
@@ -840,6 +894,8 @@ class _PortalDefenseGameScreenState extends State<PortalDefenseGameScreen>
               wave: _wave,
               highScore: _highScore,
               isNewHighscore: _isNewHighscore,
+              lohn: _lohn,
+              lohnRundenHeute: _lohnRundenHeute,
               onRetry: _startNewGame,
               onLeave: () => Navigator.of(context).maybePop(),
               fadeIn: _overlayCtrl,
@@ -861,6 +917,7 @@ class _HudBar extends StatelessWidget {
   final int maxHp;
   final int wave;
   final int score;
+  final int best;
   final bool hasLightning;
   final double slowSeconds;
   final int combo;
@@ -871,6 +928,7 @@ class _HudBar extends StatelessWidget {
     required this.maxHp,
     required this.wave,
     required this.score,
+    required this.best,
     required this.hasLightning,
     required this.slowSeconds,
     required this.combo,
@@ -931,6 +989,17 @@ class _HudBar extends StatelessWidget {
                           letterSpacing: 1.0,
                           fontFamilyFallback: ['Inter'],
                         ),
+                      ),
+                    ),
+                    Text(
+                      score > best && best > 0
+                          ? 'NEUER BESTWERT'
+                          : 'BESTWERT  ${math.max(best, score)}',
+                      style: const TextStyle(
+                        color: Color(0xB3FFFFFF),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 1.5,
                       ),
                     ),
                     if (combo > 1)
@@ -1077,12 +1146,14 @@ class _IntroOverlay extends StatelessWidget {
   final int highScore;
   final int totalGames;
   final int orbsKilled;
+  final int lohnRundenHeute;
   final VoidCallback onStart;
 
   const _IntroOverlay({
     required this.highScore,
     required this.totalGames,
     required this.orbsKilled,
+    required this.lohnRundenHeute,
     required this.onStart,
   });
 
@@ -1103,12 +1174,13 @@ class _IntroOverlay extends StatelessWidget {
                     colors: [_kPortalGold, Color(0xFFFFB347)],
                   ).createShader(r),
                   child: const Text(
-                    'PORTAL  DEFENSE',
+                    'PORTAL  VERTEIDIGEN',
+                    textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 24,
+                      fontSize: 22,
                       fontWeight: FontWeight.w300,
-                      letterSpacing: 6,
+                      letterSpacing: 4,
                     ),
                   ),
                 ),
@@ -1124,12 +1196,22 @@ class _IntroOverlay extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 24),
-                _StatChip(label: 'HIGHSCORE', value: '$highScore'),
+                _StatChip(label: 'BESTWERT', value: '$highScore'),
                 const SizedBox(height: 6),
                 _StatChip(label: 'SPIELE', value: '$totalGames'),
                 const SizedBox(height: 6),
                 _StatChip(label: 'BESIEGT', value: '$orbsKilled'),
-                const SizedBox(height: 28),
+                const SizedBox(height: 16),
+                Text(
+                  _lohnText(lohnRundenHeute),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Color(0xCCFFFFFF),
+                    fontSize: 14,
+                    height: 1.4,
+                  ),
+                ),
+                const SizedBox(height: 24),
                 _GoldButton(
                   label: 'SPIEL  STARTEN',
                   onTap: onStart,
@@ -1141,6 +1223,18 @@ class _IntroOverlay extends StatelessWidget {
       ),
     );
   }
+}
+
+/// What the next rounds can still earn today, in simple words.
+String _lohnText(int rundenHeute) {
+  final offen = PortalSpielLohn.rundenProTag - rundenHeute;
+  if (offen <= 0) {
+    return 'Heute hast du schon ${PortalSpielLohn.rundenProTag} Runden mit '
+        'Punkten gespielt. Morgen gibt es wieder Punkte.';
+  }
+  return 'Ab ${PortalSpielLohn.mindestScore} Spielpunkten bringt eine Runde '
+      'bis zu ${PortalSpielLohn.maxProRunde} Punkte. '
+      'Heute noch $offen ${offen == 1 ? 'Runde' : 'Runden'}.';
 }
 
 class _PreparingOverlay extends StatelessWidget {
@@ -1356,6 +1450,8 @@ class _GameOverOverlay extends StatefulWidget {
   final int wave;
   final int highScore;
   final bool isNewHighscore;
+  final int? lohn;
+  final int lohnRundenHeute;
   final VoidCallback onRetry;
   final VoidCallback onLeave;
   final AnimationController fadeIn;
@@ -1365,6 +1461,8 @@ class _GameOverOverlay extends StatefulWidget {
     required this.wave,
     required this.highScore,
     required this.isNewHighscore,
+    required this.lohn,
+    required this.lohnRundenHeute,
     required this.onRetry,
     required this.onLeave,
     required this.fadeIn,
@@ -1455,11 +1553,15 @@ class _GameOverOverlayState extends State<_GameOverOverlay>
                     const SizedBox(height: 8),
                     _StatChip(
                       label: widget.isNewHighscore
-                          ? '⭐  NEUER  HIGHSCORE'
-                          : 'HIGHSCORE',
+                          ? '⭐  NEUER  BESTWERT'
+                          : 'BESTWERT',
                       value: '${widget.highScore}',
                       highlight: widget.isNewHighscore,
                     ),
+                    const SizedBox(height: 8),
+                    _LohnZeile(
+                        lohn: widget.lohn,
+                        rundenHeute: widget.lohnRundenHeute),
                     const SizedBox(height: 36),
                     _GoldButton(
                       label: 'NOCHMAL',
@@ -1485,6 +1587,36 @@ class _GameOverOverlayState extends State<_GameOverOverlay>
           ),
         );
       },
+    );
+  }
+}
+
+/// What the round brought for the points total.
+class _LohnZeile extends StatelessWidget {
+  final int? lohn;
+  final int rundenHeute;
+  const _LohnZeile({required this.lohn, required this.rundenHeute});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = lohn;
+    if (l == null) return const SizedBox(height: 36);
+    if (l > 0) {
+      return _StatChip(
+          label: 'FÜR DEINE PUNKTE', value: '+$l', highlight: true);
+    }
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 320),
+      child: Text(
+        rundenHeute >= PortalSpielLohn.rundenProTag
+            ? 'Für heute sind die Punkte aus dem Spiel schon vergeben. '
+                'Morgen gibt es wieder welche.'
+            : 'Ab ${PortalSpielLohn.mindestScore} Spielpunkten bringt eine '
+                'Runde Punkte.',
+        textAlign: TextAlign.center,
+        style: const TextStyle(
+            color: Color(0xCCFFFFFF), fontSize: 14, height: 1.4),
+      ),
     );
   }
 }
@@ -1626,7 +1758,7 @@ class _BackgroundPainter extends CustomPainter {
         ],
         stops: const [0.0, 0.35, 1.0],
       ).createShader(rect);
-    canvas.drawRect(Offset.zero & size, Paint()..color = _kBg);
+    // Drawn over the photo, so only the glow, no solid fill.
     canvas.drawRect(Offset.zero & size, paint);
   }
 

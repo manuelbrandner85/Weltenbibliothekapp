@@ -179,7 +179,7 @@ class AmbientService {
     const worlds = ['materie', 'energie', 'noir', 'genesis'];
     int s = 0;
     for (final w in worlds) {
-      final cur = g.getProgress(w).streakDays;
+      final cur = g.getProgress(w).liveStreakDays;
       if (cur > s) s = cur;
     }
     return s;

@@ -8,6 +8,7 @@ import '../../data/lehre/lehre.dart';
 import '../../data/lehre/lehre_bilder.dart';
 import '../../data/lehre/lehre_katalog.dart';
 import '../../data/lehre/lehre_wege.dart';
+import '../../services/gamification_service.dart';
 import '../../services/lehre_progress.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_remote_asset.dart';
@@ -311,8 +312,13 @@ class _LektionScreenState extends State<LektionScreen> {
   Future<void> _toggle() async {
     setState(() => _saving = true);
     try {
-      await LehreProgress.set(widget.lehre.id, widget.index, !_done);
-      if (mounted) setState(() => _done = !_done);
+      final nowDone = !_done;
+      await LehreProgress.set(widget.lehre.id, widget.index, nowDone);
+      // A finished lesson counts today for the run of days.
+      if (nowDone) {
+        GamificationService().checkAndUpdateStreak(widget.lehre.world).ignore();
+      }
+      if (mounted) setState(() => _done = nowDone);
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(

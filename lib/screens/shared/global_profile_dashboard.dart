@@ -86,7 +86,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
 
     var bestStreak = StreakTrackingService().currentStreak;
     for (final w in GamificationService.allWorlds) {
-      final s = _gam.getProgress(w).streakDays;
+      final s = _gam.getProgress(w).liveStreakDays;
       if (s > bestStreak) bestStreak = s;
     }
 

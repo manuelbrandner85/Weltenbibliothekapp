@@ -1,11 +1,13 @@
 // Previews of the hidden area: each stage reveal, the stage overview, the
-// riddle path and the star chamber.
+// riddle path, the star chamber and the portal game.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/screens/easter_egg/easter_egg_unlock.dart';
 import 'package:weltenbibliothek/screens/easter_egg/geheimnis_stufen.dart';
 import 'package:weltenbibliothek/screens/easter_egg/geheimnisse_screen.dart';
+import 'package:weltenbibliothek/screens/easter_egg/portal_defense_game_screen.dart';
 import 'package:weltenbibliothek/screens/easter_egg/raetselpfad_screen.dart';
 import 'package:weltenbibliothek/screens/easter_egg/sternenkammer_screen.dart';
 import 'package:weltenbibliothek/services/points_service.dart';
@@ -50,6 +52,16 @@ void main() {
 
   testWidgets('star chamber', (tester) async {
     await werkstattShot(tester, 'sternenkammer', const SternenkammerScreen(),
+        folder: 'easteregg');
+  });
+
+  testWidgets('portal game', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'portal_defense_highscore': 1240,
+      'portal_defense_total_games': 7,
+      'portal_defense_total_orbs_killed': 312,
+    });
+    await werkstattShot(tester, 'portal_spiel', const PortalDefenseGameScreen(),
         folder: 'easteregg');
   });
 }

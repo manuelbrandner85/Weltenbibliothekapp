@@ -22,6 +22,7 @@ import '../../../config/api_config.dart';
 import '../../../core/storage/unified_storage_service.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
+import '../../../utils/calendar_days.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
@@ -104,27 +105,16 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
     await prefs.setStringList(_kvKey, list);
   }
 
-  int get _currentStreak {
-    if (_entries.isEmpty) return 0;
-    final sorted = [..._entries]
-      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
-    int streak = 0;
-    var checkDay = DateTime.now();
-    for (final e in sorted) {
-      final eDay = DateTime.parse(e.createdAt);
-      // Same day or yesterday from checkDay
-      final diff = checkDay.difference(eDay).inDays;
-      if (diff == 0) {
-        if (streak == 0) streak = 1;
-      } else if (diff == 1 && streak > 0) {
-        streak++;
-        checkDay = eDay;
-      } else if (diff > 1) {
-        break;
-      }
-    }
-    return streak;
-  }
+  /// Days in a row with an entry, by calendar day. A run that ended
+  /// yesterday still counts, since today is not over yet.
+  int get _currentStreak => runOfDays(
+        [
+          for (final e in _entries)
+            if (DateTime.tryParse(e.createdAt) != null)
+              DateTime.parse(e.createdAt).toLocal(),
+        ],
+        DateTime.now(),
+      );
 
   Future<void> _addEntry() async {
     final text = _textCtrl.text.trim();

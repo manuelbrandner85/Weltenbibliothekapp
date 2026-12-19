@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/ursprung_uebungen.dart';
 import '../data/vorhang/vorhang_gedanken.dart';
+import '../services/gamification_service.dart';
 import 'wb/wb_box_decoration.dart';
 import 'wb/wb_panel.dart';
 
@@ -44,6 +45,10 @@ class _DailyPracticeCardState extends State<DailyPracticeCard> {
     setState(() => _done = !_done);
     final prefs = await SharedPreferences.getInstance();
     _done ? await prefs.setString(_key, _day) : await prefs.remove(_key);
+    // A finished practice counts today for the run of days.
+    if (_done) {
+      GamificationService().checkAndUpdateStreak(widget.world.name).ignore();
+    }
   }
 
   @override

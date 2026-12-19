@@ -187,6 +187,8 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
     }
     final scorePercent = (correct / questions.length * 100).round();
     final passed = scorePercent >= 80;
+    // A passed lesson counts today for the run of days.
+    if (passed) GamificationService().checkAndUpdateStreak('vorhang').ignore();
     setState(() {
       _quizSubmitted = true;
       _correctCount = correct;

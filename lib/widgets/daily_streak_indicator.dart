@@ -41,8 +41,8 @@ class _DailyStreakIndicatorState extends State<DailyStreakIndicator>
       int max = 0;
       for (final w in const ['materie', 'energie', 'vorhang', 'ursprung']) {
         final p = svc.getProgress(w);
-        if (p.streakDays > max) {
-          max = p.streakDays;
+        if (p.liveStreakDays > max) {
+          max = p.liveStreakDays;
           _world = w;
         }
       }
