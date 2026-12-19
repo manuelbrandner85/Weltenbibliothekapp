@@ -48,9 +48,13 @@ const _topics = {
   ],
 };
 
-/// Worlds whose new articles can be announced; the server keeps the
-/// subscriptions only for these.
-const _alerts = {WBWorld.materie, WBWorld.energie};
+/// Worlds whose new articles can be announced (all four since v204).
+const _alerts = {
+  WBWorld.materie,
+  WBWorld.energie,
+  WBWorld.vorhang,
+  WBWorld.ursprung,
+};
 
 class WorldNewsScreen extends StatefulWidget {
   const WorldNewsScreen({super.key, required this.world});
