@@ -97,6 +97,20 @@ type         = "ratelimit"
 namespace_id = "1007"
 simple       = { limit = 10, period = 60 }
 
+# Chat link previews per IP address (/64 for IPv6) and minute.
+[[unsafe.bindings]]
+name         = "CHAT_LINK_LIMITER"
+type         = "ratelimit"
+namespace_id = "1021"
+simple       = { limit = 30, period = 60 }
+
+# Private chat rooms: messages and room changes per person and minute.
+[[unsafe.bindings]]
+name         = "PRIVATE_CHAT_LIMITER"
+type         = "ratelimit"
+namespace_id = "1022"
+simple       = { limit = 40, period = 60 }
+
 # ⏰ Cron Trigger — Dispatcher drained notification_queue alle 5 Min an FCM.
 # Frequenz: */5 statt jede Minute → 288/Tag statt 1440/Tag, schont Workers
 # Free-Plan-Quota (100k/Tag). Notification-Latenz: Worst Case 5 Min,

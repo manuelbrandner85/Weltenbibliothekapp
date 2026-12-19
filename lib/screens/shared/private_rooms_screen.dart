@@ -1,0 +1,989 @@
+// Private chat rooms: list of my rooms, open invitations (accept or
+// decline), a new room with invited people and the chat of one room. Nobody
+// is added without saying yes; only members see a room; messages disappear
+// after 6 hours like in the live chat.
+
+import 'dart:async';
+
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../services/chat/chat_image_pick.dart';
+import '../../services/chat/chat_theme_service.dart';
+import '../../services/chat/private_room_service.dart';
+import '../../services/cloudflare_api_service.dart';
+import '../../services/voice_message_sender.dart';
+import '../../widgets/android_voice_recorder.dart';
+import '../../widgets/chat/chat_atmosphere_background.dart';
+import '../../widgets/chat/chat_avatar.dart';
+import '../../widgets/chat/chat_floating_bar.dart';
+import '../../widgets/chat/chat_message_bubble.dart';
+import '../../widgets/chat/chat_reply_quote.dart';
+import '../../widgets/chat/chat_world_style.dart';
+import '../../widgets/chat/voice_send_status_bar.dart';
+import '../calls/call_people_sheet.dart';
+
+String? _myId() {
+  try {
+    return Supabase.instance.client.auth.currentUser?.id;
+  } catch (_) {
+    return null;
+  }
+}
+
+void _toast(BuildContext context, String text) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(text)));
+}
+
+/// Opens the room list, or a new room with [startWith] when given.
+Future<void> openPrivateRooms(
+  BuildContext context, {
+  required String world,
+  PrivateRoomMember? startWith,
+}) {
+  return Navigator.of(context).push(MaterialPageRoute<void>(
+    builder: (_) => PrivateRoomsScreen(world: world, startWith: startWith),
+  ));
+}
+
+class PrivateRoomsScreen extends StatefulWidget {
+  const PrivateRoomsScreen({
+    super.key,
+    required this.world,
+    this.startWith,
+    this.service,
+  });
+
+  final String world;
+  final PrivateRoomMember? startWith;
+  final PrivateRoomService? service;
+
+  @override
+  State<PrivateRoomsScreen> createState() => _PrivateRoomsScreenState();
+}
+
+class _PrivateRoomsScreenState extends State<PrivateRoomsScreen> {
+  PrivateRoomService get _svc => widget.service ?? PrivateRoomService.instance;
+  ChatWorldStyle get _style => ChatWorldStyle.byName(widget.world);
+
+  List<PrivateRoom> _rooms = const [];
+  List<PrivateRoomInvitation> _invites = const [];
+  final Set<String> _answering = {};
+  bool _loading = true;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+    if (widget.startWith != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _create(preset: [widget.startWith!]);
+      });
+    }
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final rooms = await _svc.rooms();
+      List<PrivateRoomInvitation> invites = const [];
+      try {
+        invites = await _svc.invitations();
+      } on PrivateRoomError catch (_) {/* rooms still show */}
+      if (!mounted) return;
+      setState(() {
+        _rooms = rooms;
+        _invites = invites;
+        _loading = false;
+      });
+    } on PrivateRoomError catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _error = e.message;
+        _loading = false;
+      });
+    }
+  }
+
+  Future<void> _create({List<PrivateRoomMember> preset = const []}) async {
+    final nameCtrl = TextEditingController(
+        text: preset.length == 1 ? 'Mit ${preset.first.name}' : '');
+    final people = <PrivateRoomMember>[...preset];
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setD) => AlertDialog(
+          backgroundColor: _style.pageTone,
+          title: const Text('Neuer privater Raum',
+              style: TextStyle(color: Colors.white)),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                controller: nameCtrl,
+                autofocus: preset.isEmpty,
+                maxLength: 60,
+                style: const TextStyle(color: Colors.white),
+                decoration: const InputDecoration(
+                  labelText: 'Name des Raums',
+                  labelStyle: TextStyle(color: Colors.white70),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Wrap(spacing: 6, runSpacing: 6, children: [
+                for (final p in people)
+                  InputChip(
+                    label: Text(p.name),
+                    onDeleted: () => setD(() => people.remove(p)),
+                    deleteButtonTooltipMessage: '${p.name} entfernen',
+                  ),
+              ]),
+              TextButton.icon(
+                onPressed: () async {
+                  final picked = await showCallPeopleSheet(ctx,
+                      title: 'Wer darf in den Raum?',
+                      exclude: {
+                        ...people.map((p) => p.id),
+                        if (_myId() != null) _myId()!,
+                      });
+                  if (picked == null) return;
+                  setD(() {
+                    for (final m in picked) {
+                      if (!people.any((p) => p.id == m.id)) {
+                        people.add(PrivateRoomMember(
+                            id: m.id, name: m.name, avatar: m.avatar));
+                      }
+                    }
+                  });
+                },
+                icon: const Icon(Icons.person_add_rounded),
+                label: const Text('Personen einladen'),
+              ),
+              const Text(
+                'Eingeladene bekommen eine Einladung und entscheiden selbst. '
+                'Nur wer annimmt, sieht den Raum. '
+                'Nachrichten verschwinden nach 6 Stunden.',
+                style: TextStyle(color: Colors.white70, fontSize: 13),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const Text('Abbrechen')),
+            FilledButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: const Text('Anlegen')),
+          ],
+        ),
+      ),
+    );
+    final name = nameCtrl.text.trim();
+    nameCtrl.dispose();
+    if (ok != true || !mounted) return;
+    if (name.isEmpty) {
+      _toast(context, 'Bitte gib dem Raum einen Namen.');
+      return;
+    }
+    try {
+      final room = await _svc.create(
+          name, widget.world, people.map((p) => p.id).toList());
+      if (!mounted) return;
+      await _open(room);
+    } on PrivateRoomError catch (e) {
+      if (mounted) _toast(context, e.message);
+    }
+  }
+
+  Future<void> _answer(PrivateRoomInvitation inv, bool accept) async {
+    setState(() => _answering.add(inv.roomId));
+    try {
+      final room = await _svc.respond(inv.roomId, accept: accept);
+      if (!mounted) return;
+      setState(() =>
+          _invites = _invites.where((i) => i.roomId != inv.roomId).toList());
+      if (accept && room != null) {
+        await _open(room);
+      } else {
+        _toast(context, 'Einladung abgelehnt.');
+      }
+    } on PrivateRoomError catch (e) {
+      if (mounted) _toast(context, e.message);
+    } finally {
+      if (mounted) setState(() => _answering.remove(inv.roomId));
+    }
+  }
+
+  Widget _inviteCard(PrivateRoomInvitation inv) {
+    final rs = ChatWorldStyle.byName(inv.world);
+    final busy = _answering.contains(inv.roomId);
+    return Container(
+      decoration: BoxDecoration(
+        color: rs.otherBubble,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: rs.accent.withValues(alpha: 0.7)),
+      ),
+      padding: const EdgeInsets.all(12),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          ChatAvatar(
+              name: inv.invitedBy,
+              style: rs,
+              imageUrl: inv.invitedByAvatar,
+              size: 42),
+          const SizedBox(width: 12),
+          Expanded(
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(inv.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700)),
+              Text('${inv.invitedBy} lädt dich ein · ${inv.members} im Raum',
+                  style: TextStyle(color: rs.nameColor, fontSize: 14)),
+            ]),
+          ),
+        ]),
+        const SizedBox(height: 10),
+        Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+          TextButton(
+            onPressed: busy ? null : () => _answer(inv, false),
+            style: TextButton.styleFrom(foregroundColor: Colors.white70),
+            child: const Text('Ablehnen'),
+          ),
+          const SizedBox(width: 8),
+          FilledButton(
+            onPressed: busy ? null : () => _answer(inv, true),
+            style: FilledButton.styleFrom(
+              backgroundColor: rs.ownBubble.first,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Annehmen'),
+          ),
+        ]),
+      ]),
+    );
+  }
+
+  Future<void> _open(PrivateRoom room) async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => PrivateRoomChatScreen(room: room, service: _svc),
+    ));
+    if (mounted) _load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = _style;
+    return Scaffold(
+      backgroundColor: s.pageTone,
+      appBar: AppBar(
+        backgroundColor: s.pageTone,
+        foregroundColor: Colors.white,
+        title: const Text('Private Räume'),
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: s.ownBubble.first,
+        foregroundColor: Colors.white,
+        onPressed: _myId() == null ? null : () => _create(),
+        icon: const Icon(Icons.add_rounded),
+        label: const Text('Neuer Raum'),
+      ),
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: ChatAtmosphereBackground(
+              style: s,
+              theme: const ChatPersonalTheme(dim: 0.82, motion: false),
+            ),
+          ),
+          _body(s),
+        ],
+      ),
+    );
+  }
+
+  Widget _body(ChatWorldStyle s) {
+    if (_myId() == null) {
+      return const _Notice(
+          'Bitte starte die App neu, damit dein Profil angemeldet ist.');
+    }
+    if (_loading && _rooms.isEmpty) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (_error != null && _rooms.isEmpty) {
+      return _Notice(_error!, onRetry: _load);
+    }
+    if (_rooms.isEmpty && _invites.isEmpty) {
+      return const _Notice(
+          'Noch kein privater Raum. Lege einen an und lade Menschen ein, '
+          'mit denen du in Ruhe schreiben möchtest. Sie entscheiden selbst, '
+          'ob sie beitreten.');
+    }
+    final head = <Widget>[
+      if (_invites.isNotEmpty)
+        const Padding(
+          padding: EdgeInsets.fromLTRB(4, 4, 4, 2),
+          child: Text('Einladungen',
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700)),
+        ),
+      for (final inv in _invites) _inviteCard(inv),
+      if (_invites.isNotEmpty && _rooms.isNotEmpty)
+        const Padding(
+          padding: EdgeInsets.fromLTRB(4, 8, 4, 2),
+          child: Text('Meine Räume',
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700)),
+        ),
+    ];
+    return RefreshIndicator(
+      onRefresh: _load,
+      child: ListView.separated(
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
+        itemCount: head.length + _rooms.length,
+        separatorBuilder: (_, __) => const SizedBox(height: 8),
+        itemBuilder: (_, i) {
+          if (i < head.length) return head[i];
+          final r = _rooms[i - head.length];
+          final rs = ChatWorldStyle.byName(r.world);
+          final lead = r.members.isNotEmpty ? r.members.first : null;
+          return Material(
+            color: rs.otherBubble,
+            borderRadius: BorderRadius.circular(18),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(18),
+              onTap: () => _open(r),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(children: [
+                  ChatAvatar(
+                    name: r.name,
+                    style: rs,
+                    imageUrl: r.members.length == 2
+                        ? r.members
+                            .firstWhere((m) => m.id != _myId(),
+                                orElse: () => lead!)
+                            .avatar
+                        : null,
+                    size: 46,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(r.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700)),
+                        const SizedBox(height: 2),
+                        Text(r.preview,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                                color: Colors.white70, fontSize: 14)),
+                        Text('${r.joined.length} Mitglieder',
+                            style:
+                                TextStyle(color: rs.nameColor, fontSize: 13)),
+                      ],
+                    ),
+                  ),
+                  if (r.unread > 0)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: rs.accent,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text('${r.unread}',
+                          semanticsLabel: '${r.unread} neue Nachrichten',
+                          style: TextStyle(
+                              color: rs.accent.computeLuminance() > 0.4
+                                  ? Colors.black
+                                  : Colors.white,
+                              fontWeight: FontWeight.w700)),
+                    ),
+                ]),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _Notice extends StatelessWidget {
+  const _Notice(this.text, {this.onRetry});
+  final String text;
+  final VoidCallback? onRetry;
+
+  @override
+  Widget build(BuildContext context) => Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            const Icon(Icons.lock_rounded, color: Colors.white70, size: 40),
+            const SizedBox(height: 12),
+            Text(text,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white, fontSize: 16)),
+            if (onRetry != null) ...[
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: onRetry,
+                icon: const Icon(Icons.refresh_rounded),
+                label: const Text('Nochmal versuchen'),
+              ),
+            ],
+          ]),
+        ),
+      );
+}
+
+class PrivateRoomChatScreen extends StatefulWidget {
+  const PrivateRoomChatScreen({super.key, required this.room, this.service});
+
+  final PrivateRoom room;
+  final PrivateRoomService? service;
+
+  @override
+  State<PrivateRoomChatScreen> createState() => _PrivateRoomChatScreenState();
+}
+
+class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
+  PrivateRoomService get _svc => widget.service ?? PrivateRoomService.instance;
+  late PrivateRoom _room = widget.room;
+  ChatWorldStyle get _style => ChatWorldStyle.byName(_room.world);
+
+  final _input = TextEditingController();
+  final _scroll = ScrollController();
+  final _api = CloudflareApiService();
+  List<Map<String, dynamic>> _messages = [];
+  Map<String, dynamic>? _replyTo;
+  bool _loading = true;
+  bool _sending = false;
+  String? _error;
+  RealtimeChannel? _channel;
+  Timer? _poll;
+
+  late final VoiceMessageSender _voice = VoiceMessageSender(
+    upload: (path, onProgress) => _api.uploadVoiceMessage(
+      filePath: path,
+      userId: _myId() ?? '',
+      roomId: 'private-${_room.id}',
+      realm: _room.world,
+      onProgress: onProgress,
+    ),
+    post: (url, d) async {
+      final m = await _svc.send(_room.id,
+          text: '🎤 Sprachnachricht (${d.inSeconds}s)',
+          type: 'voice',
+          mediaUrl: url);
+      _add(m);
+    },
+    cleanup: deleteVoiceRecording,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    ChatThemeService.instance.load(_room.world);
+    _input.addListener(() => setState(() {}));
+    _load();
+    _subscribe();
+    // Safety net for missed live events and deleted messages.
+    _poll =
+        Timer.periodic(const Duration(seconds: 20), (_) => _load(quiet: true));
+  }
+
+  @override
+  void dispose() {
+    _poll?.cancel();
+    final ch = _channel;
+    if (ch != null) {
+      Supabase.instance.client.removeChannel(ch).catchError((Object _) => '');
+    }
+    _input.dispose();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _subscribe() {
+    try {
+      _channel = Supabase.instance.client
+          .channel('private-room-${_room.id}')
+          .onPostgresChanges(
+            event: PostgresChangeEvent.insert,
+            schema: 'public',
+            table: 'private_room_messages',
+            filter: PostgresChangeFilter(
+              type: PostgresChangeFilterType.eq,
+              column: 'room_id',
+              value: _room.id,
+            ),
+            callback: (payload) {
+              final r = payload.newRecord;
+              final sender = _room.members
+                  .where((m) => m.id == '${r['profile_id']}')
+                  .toList();
+              _add({
+                'id': r['id'],
+                'room_id': r['room_id'],
+                'user_id': r['profile_id'],
+                'username': sender.isEmpty ? 'Mitglied' : sender.first.name,
+                'avatar_url': sender.isEmpty ? null : sender.first.avatar,
+                'content': r['content'],
+                'message': r['content'],
+                'message_type': r['message_type'],
+                'media_url': r['media_url'],
+                'reply_to_id': r['reply_to_id'],
+                'reply_to_content': r['reply_to_content'],
+                'reply_to_sender_name': r['reply_to_sender_name'],
+                'created_at': r['created_at'],
+              });
+              if (sender.isEmpty) _load(quiet: true); // new member
+            },
+          )
+          .subscribe();
+    } catch (e) {
+      if (kDebugMode) debugPrint('[PrivateRoom] realtime off: $e');
+    }
+  }
+
+  void _add(Map<String, dynamic> m) {
+    if (!mounted) return;
+    final id = m['id']?.toString();
+    if (id != null && _messages.any((x) => x['id']?.toString() == id)) return;
+    final atEnd = !_scroll.hasClients ||
+        _scroll.position.pixels >= _scroll.position.maxScrollExtent - 120;
+    setState(() => _messages = [..._messages, m]);
+    if (atEnd) _toEnd();
+  }
+
+  void _toEnd() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scroll.hasClients) {
+        _scroll.animateTo(_scroll.position.maxScrollExtent,
+            duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+      }
+    });
+  }
+
+  Future<void> _load({bool quiet = false}) async {
+    if (!quiet) {
+      setState(() {
+        _loading = true;
+        _error = null;
+      });
+    }
+    try {
+      final page = await _svc.messages(_room.id);
+      if (!mounted) return;
+      final grow = page.messages.length > _messages.length;
+      setState(() {
+        _messages = page.messages;
+        if (page.room != null) _room = page.room!;
+        _loading = false;
+        _error = null;
+      });
+      if (!quiet || grow) _toEnd();
+    } on PrivateRoomError catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        if (!quiet || _messages.isEmpty) _error = e.message;
+      });
+    }
+  }
+
+  Future<void> _send() async {
+    final text = _input.text.trim();
+    if (text.isEmpty || _sending) return;
+    setState(() => _sending = true);
+    try {
+      final m = await _svc.send(_room.id,
+          text: text, replyTo: _replyTo?['id']?.toString());
+      _input.clear();
+      setState(() => _replyTo = null);
+      _add(m);
+    } on PrivateRoomError catch (e) {
+      if (mounted) _toast(context, e.message);
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
+
+  Future<void> _sendImage(ImageSource source) async {
+    try {
+      final file = await pickChatImage(context,
+          source: source, maxSide: 1600, quality: 80);
+      if (file == null) return;
+      final bytes = await file.readAsBytes();
+      if (bytes.length > 5 * 1024 * 1024) {
+        if (mounted) _toast(context, 'Das Bild ist größer als 5 MB.');
+        return;
+      }
+      if (mounted) _toast(context, 'Bild wird gesendet …');
+      final res = await _api.uploadFile(
+        fileBytes: bytes,
+        fileName: file.name,
+        contentType: 'image/jpeg',
+        type: 'image',
+        userId: _myId() ?? '',
+      );
+      final url = (res['url'] ?? res['media_url'])?.toString();
+      if (url == null) throw const PrivateRoomError('Upload fehlgeschlagen');
+      final m = await _svc.send(_room.id,
+          text: '📷 Bild', type: 'image', mediaUrl: url);
+      _add(m);
+      if (mounted) ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    } on PrivateRoomError catch (e) {
+      if (mounted) _toast(context, e.message);
+    } catch (e) {
+      if (kDebugMode) debugPrint('[PrivateRoom] image failed: $e');
+      if (mounted) {
+        _toast(context,
+            'Das Bild konnte nicht gesendet werden. Bitte versuche es noch einmal.');
+      }
+    }
+  }
+
+  Future<void> _attach() async {
+    final source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      backgroundColor: _style.pageTone,
+      builder: (ctx) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          ListTile(
+            leading: Icon(Icons.image, color: _style.nameColor),
+            title: const Text('Bild aus der Galerie',
+                style: TextStyle(color: Colors.white)),
+            onTap: () => Navigator.pop(ctx, ImageSource.gallery),
+          ),
+          ListTile(
+            leading: Icon(Icons.photo_camera, color: _style.nameColor),
+            title: const Text('Foto aufnehmen',
+                style: TextStyle(color: Colors.white)),
+            onTap: () => Navigator.pop(ctx, ImageSource.camera),
+          ),
+        ]),
+      ),
+    );
+    if (source != null) await _sendImage(source);
+  }
+
+  Future<void> _voiceRecord() async {
+    if (_voice.busy) {
+      _toast(context, 'Die letzte Sprachnachricht wird noch gesendet.');
+      return;
+    }
+    final rec = await showVoiceRecorderSheet(context);
+    if (rec == null || !mounted) return;
+    await _voice.send(rec);
+  }
+
+  Future<void> _messageActions(Map<String, dynamic> m) async {
+    final own = m['user_id']?.toString() == _myId();
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: _style.pageTone,
+      builder: (ctx) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          ListTile(
+            leading: Icon(Icons.reply, color: _style.nameColor),
+            title:
+                const Text('Antworten', style: TextStyle(color: Colors.white)),
+            onTap: () => Navigator.pop(ctx, 'reply'),
+          ),
+          ListTile(
+            leading: Icon(Icons.content_copy, color: _style.nameColor),
+            title: const Text('Text kopieren',
+                style: TextStyle(color: Colors.white)),
+            onTap: () => Navigator.pop(ctx, 'copy'),
+          ),
+          if (own)
+            ListTile(
+              leading: const Icon(Icons.delete_outline_rounded,
+                  color: Color(0xFFFF8A80)),
+              title:
+                  const Text('Löschen', style: TextStyle(color: Colors.white)),
+              onTap: () => Navigator.pop(ctx, 'delete'),
+            ),
+        ]),
+      ),
+    );
+    if (!mounted || choice == null) return;
+    if (choice == 'reply') setState(() => _replyTo = m);
+    if (choice == 'copy') {
+      await Clipboard.setData(
+          ClipboardData(text: (m['content'] ?? m['message'] ?? '').toString()));
+      if (mounted) _toast(context, 'Kopiert');
+    }
+    if (choice == 'delete') {
+      try {
+        await _svc.deleteMessage(_room.id, m['id'].toString());
+        if (mounted) {
+          setState(() =>
+              _messages = _messages.where((x) => x['id'] != m['id']).toList());
+        }
+      } on PrivateRoomError catch (e) {
+        if (mounted) _toast(context, e.message);
+      }
+    }
+  }
+
+  Future<void> _invite() async {
+    final picked = await showCallPeopleSheet(context,
+        title: 'Wen möchtest du einladen?',
+        exclude: _room.members.map((m) => m.id).toSet());
+    if (picked == null || picked.isEmpty) return;
+    try {
+      final r = await _svc.invite(_room.id, picked.map((m) => m.id).toList());
+      if (mounted) {
+        setState(() => _room = r);
+        _toast(
+            context,
+            'Einladung geschickt an ${picked.map((m) => m.name).join(', ')}. '
+            'Sie treten bei, wenn sie annehmen.');
+      }
+    } on PrivateRoomError catch (e) {
+      if (mounted) _toast(context, e.message);
+    }
+  }
+
+  Future<void> _members() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: _style.pageTone,
+      builder: (ctx) => SafeArea(
+        child: ListView(shrinkWrap: true, children: [
+          const Padding(
+            padding: EdgeInsets.fromLTRB(20, 16, 20, 6),
+            child: Text('Mitglieder',
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700)),
+          ),
+          for (final m in _room.members)
+            ListTile(
+              leading: ChatAvatar(
+                  name: m.name, style: _style, imageUrl: m.avatar, size: 40),
+              title: Text(m.name, style: const TextStyle(color: Colors.white)),
+              subtitle: m.isOwner
+                  ? Text('hat den Raum angelegt',
+                      style: TextStyle(color: _style.nameColor))
+                  : (m.isPending
+                      ? const Text('eingeladen, hat noch nicht angenommen',
+                          style: TextStyle(color: Colors.white70))
+                      : null),
+              trailing: _room.iAmOwner && m.id != _myId()
+                  ? IconButton(
+                      tooltip: '${m.name} entfernen',
+                      icon: const Icon(Icons.person_remove_rounded,
+                          color: Colors.white70),
+                      onPressed: () async {
+                        Navigator.pop(ctx);
+                        try {
+                          final r = await _svc.remove(_room.id, m.id);
+                          if (mounted) setState(() => _room = r);
+                        } on PrivateRoomError catch (e) {
+                          if (mounted) _toast(context, e.message);
+                        }
+                      },
+                    )
+                  : null,
+            ),
+          ListTile(
+            leading: const Icon(Icons.exit_to_app, color: Color(0xFFFF8A80)),
+            title: const Text('Raum verlassen',
+                style: TextStyle(color: Colors.white)),
+            onTap: () async {
+              Navigator.pop(ctx);
+              final sure = await showDialog<bool>(
+                context: context,
+                builder: (d) => AlertDialog(
+                  title: const Text('Raum verlassen?'),
+                  content: const Text(
+                      'Du siehst den Raum danach nicht mehr. Jemand kann dich wieder einladen.'),
+                  actions: [
+                    TextButton(
+                        onPressed: () => Navigator.pop(d, false),
+                        child: const Text('Bleiben')),
+                    FilledButton(
+                        onPressed: () => Navigator.pop(d, true),
+                        child: const Text('Verlassen')),
+                  ],
+                ),
+              );
+              if (sure != true) return;
+              try {
+                await _svc.leave(_room.id);
+                if (mounted) Navigator.of(context).pop();
+              } on PrivateRoomError catch (e) {
+                if (mounted) _toast(context, e.message);
+              }
+            },
+          ),
+        ]),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = _style;
+    final theme = ChatThemeService.instance.of(_room.world);
+    final me = _myId() ?? '';
+    return Scaffold(
+      backgroundColor: s.pageTone,
+      resizeToAvoidBottomInset: true,
+      appBar: AppBar(
+        backgroundColor: s.pageTone.withValues(alpha: 0.92),
+        foregroundColor: Colors.white,
+        title: GestureDetector(
+          onTap: _members,
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(_room.name, overflow: TextOverflow.ellipsis),
+            Text('${_room.joined.length} Mitglieder · privat',
+                style: const TextStyle(fontSize: 13, color: Colors.white70)),
+          ]),
+        ),
+        actions: [
+          if (_room.iAmOwner)
+            IconButton(
+              tooltip: 'Personen einladen',
+              onPressed: _invite,
+              icon: const Icon(Icons.person_add_rounded),
+            ),
+          IconButton(
+            tooltip: 'Mitglieder',
+            onPressed: _members,
+            icon: const Icon(Icons.people_rounded),
+          ),
+        ],
+      ),
+      body: Stack(children: [
+        Positioned.fill(
+          child: ChatAtmosphereBackground(
+              style: s, theme: theme, activity: _messages.length ~/ 4),
+        ),
+        Column(children: [
+          Expanded(child: _list(s, me, theme)),
+          VoiceSendStatusBar(sender: _voice),
+          ChatFloatingBar(
+            style: s,
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              if (_replyTo != null)
+                ChatReplyQuote(
+                  style: s,
+                  label: 'Antwort an',
+                  senderName: _replyTo!['username']?.toString(),
+                  content: _replyTo!['content']?.toString(),
+                  onClose: () => setState(() => _replyTo = null),
+                ),
+              Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                IconButton(
+                  tooltip: 'Bild oder Foto senden',
+                  onPressed: _attach,
+                  icon: Icon(Icons.add_rounded, color: s.nameColor),
+                ),
+                Expanded(
+                  child: TextField(
+                    controller: _input,
+                    minLines: 1,
+                    maxLines: 5,
+                    maxLength: 2000,
+                    style: const TextStyle(color: Colors.white),
+                    decoration: const InputDecoration(
+                      hintText: 'Nachricht an den Raum',
+                      hintStyle: TextStyle(color: Colors.white60),
+                      border: InputBorder.none,
+                      counterText: '',
+                      isDense: true,
+                      contentPadding:
+                          EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+                    ),
+                  ),
+                ),
+                IconButton(
+                  tooltip: _input.text.trim().isEmpty
+                      ? 'Sprachnachricht aufnehmen'
+                      : 'Senden',
+                  onPressed: _sending
+                      ? null
+                      : (_input.text.trim().isEmpty ? _voiceRecord : _send),
+                  icon: Icon(
+                    _input.text.trim().isEmpty
+                        ? Icons.mic_none_rounded
+                        : Icons.send_rounded,
+                    color: s.nameColor,
+                  ),
+                ),
+              ]),
+            ]),
+          ),
+        ]),
+      ]),
+    );
+  }
+
+  Widget _list(ChatWorldStyle s, String me, ChatPersonalTheme theme) {
+    if (_loading && _messages.isEmpty) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (_error != null && _messages.isEmpty) {
+      return _Notice(_error!, onRetry: _load);
+    }
+    if (_messages.isEmpty) {
+      return const _Notice('Hier ist es noch still. Nur Mitglieder lesen mit, '
+          'Nachrichten verschwinden nach 6 Stunden.');
+    }
+    return ListView.builder(
+      controller: _scroll,
+      padding: const EdgeInsets.fromLTRB(4, 12, 4, 12),
+      itemCount: _messages.length,
+      itemBuilder: (_, i) {
+        final m = _messages[i];
+        final prev = i > 0 ? _messages[i - 1] : null;
+        final grouped = prev != null &&
+            prev['user_id']?.toString() == m['user_id']?.toString();
+        return ChatMessageBubble(
+          key: ValueKey(m['id']),
+          msg: m,
+          own: m['user_id']?.toString() == me,
+          grouped: grouped,
+          style: s,
+          ownUserId: me,
+          textScale: theme.textScale,
+          compact: theme.compact,
+          onLongPress: () => _messageActions(m),
+        );
+      },
+    );
+  }
+}

@@ -108,26 +108,26 @@ Reihenfolge: Phase 1 Analyse - 2 Update-Engine - 3 LiveKit - 4 Live 3.0 -
 | 81 | Dynamische Teilnehmeranordnung | Implementiert | Platzwechsel gleitet (650 ms), Sprechende und Handzeichen ruecken nach vorn |
 | 82 | Premium-3D-Oberfläche | Implementiert | Raumtiefe: hintere Reihen kleiner und dunkler, Kontaktschatten, Lichtkante der Buehne (2D, kein 3D-Modell) |
 | 83 | Intelligent Camera Control | Implementiert | Kamera-Zoom 1-4x und Licht der Rueckkamera ueber flutter_webrtc (kein neues Paket) |
-| 84 | Vier Individuelle Chat-Designs | Nicht begonnen |  |
-| 85 | Premium-Chat-Oberfläche | Nicht begonnen |  |
-| 86 | Circular Avatar Design | Nicht begonnen |  |
-| 87 | Premium-Sprechblasen | Nicht begonnen |  |
-| 88 | Dynamische Chat-Hintergründe | Nicht begonnen |  |
-| 89 | Floating Message Bar | Nicht begonnen |  |
-| 90 | Stimme 2.0 | Nicht begonnen |  |
-| 91 | Kamera-Integration | Nicht begonnen |  |
-| 92 | Multimedia-Galerie | Nicht begonnen |  |
-| 93 | Intelligente Link-Vorschau | Nicht begonnen |  |
-| 94 | Antwortdesign | Nicht begonnen |  |
-| 95 | Reaktionen 2.0 | Nicht begonnen |  |
-| 96 | Live-Verbindung | Nicht begonnen |  |
-| 97 | Persönliche Chat-Themen | Nicht begonnen |  |
-| 98 | Smart Chat Navigation | Nicht begonnen |  |
-| 99 | Professionelle Profilkarten | Nicht begonnen |  |
-| 100 | Private Chat-Räume | Nicht begonnen |  |
-| 101 | Einheitliches Chat-System | Nicht begonnen |  |
-| 102 | Responsive Chat Engine | Nicht begonnen |  |
-| 103 | Atmosphärische Chat-Hintergründe | Nicht begonnen |  |
+| 84 | Vier Individuelle Chat-Designs | Getestet | ChatWorldStyle: Labor (Materie), Aura (Energie), Samtbühne (Vorhang), Steinkreis (Ursprung) - eigene Farben, Ecken, Licht, Teilchen; beide Chat-Screens nutzen es |
+| 85 | Premium-Chat-Oberfläche | Getestet | Gemeinsame Bausteine in lib/widgets/chat (Blase, Avatar, Leiste, Kompass); Kontrast AA per Test geprüft |
+| 86 | Circular Avatar Design | Getestet | ChatAvatar: Ring im Weltton, Foto/Emoji/Initialen, Online-Punkt, 44-px-Tippfläche |
+| 87 | Premium-Sprechblasen | Getestet | ChatMessageBubble: Weltform, Gruppierung, Zeit, bearbeitet, Lesehaken, Hervorheben nach Sprung |
+| 88 | Dynamische Chat-Hintergründe | Getestet | ChatAtmosphereBackground: Raumfoto je Welt, Licht nach Tageszeit und Betrieb, ruhige Teilchen (aus bei "Bewegung reduzieren") |
+| 89 | Floating Message Bar | Getestet | ChatFloatingBar: schwebende Glasleiste über dem Raum, Eingabe, Antwort-Zitat, Sprachstatus |
+| 90 | Stimme 2.0 | Getestet | Sprachnachrichten: Tempo 1x/1,5x/2x (gemerkt), Spulen per Tippen/Ziehen, Kontrast; Senden über bestehenden Upload |
+| 91 | Kamera-Integration | Getestet | Kamera im Anhang-Menü beider Chats und in privaten Räumen, Kamera-Erlaubnis wird erfragt; bestehender Bild-Upload (5 MB) |
+| 92 | Multimedia-Galerie | Getestet | Chat-Kompass: Reiter Bilder (Großansicht, lange drücken = im Chat zeigen), Sprache, Links |
+| 93 | Intelligente Link-Vorschau | Getestet | Worker /api/chat/link-preview mit SSRF-Schutz (nur öffentliche Ziele, IPv6-Allowlist, jede Weiterleitung neu geprüft, Bild-Host geprüft, 5 s / 256 KB), Karte mit Video/PDF/Lexikon-Kennung; node-Tests |
+| 94 | Antwortdesign | Getestet | ChatReplyQuote im Zitat und über der Eingabe; Tippen springt zum Original (mit Hinweis, wenn nach 6 h gelöscht) |
+| 95 | Reaktionen 2.0 | Getestet | ChatReactionsBar: sortiert, eigene hervorgehoben, lange drücken = wer hat reagiert |
+| 96 | Live-Verbindung | Getestet | ChatConnectionLine unter dem Titel: Live / verbindet neu / offline mit Punkt und Text |
+| 97 | Persönliche Chat-Themen | Getestet | Aussehen je Welt: Hintergrund (Welt, Bibliothek, 4 Naturorte), Schriftgröße, Helligkeit, Bewegung, kompakt; gespeichert |
+| 98 | Smart Chat Navigation | Getestet | Chat-Kompass: Ganz nach oben, Erste neue, vor 1/3/5 Std., Neueste, Erwähnungen, Antworten an dich; genauer Sprung statt Schätzung |
+| 99 | Professionelle Profilkarten | Getestet | Profilkarte: neuer Knopf "Privat schreiben" (öffnet Einladung in privaten Raum) |
+| 100 | Private Chat-Räume | Getestet | Migration v197 + Worker /api/private/*: nur Eingeladene, die annehmen, lesen (RLS); nur Besitzer lädt ein; Sperren/Bann beachtet; Annehmen/Ablehnen; Bild + Sprache; 6-h-Löschung. Migration läuft erst nach Merge auf main |
+| 101 | Einheitliches Chat-System | In Entwicklung | Beide Chat-Screens nutzen dieselben Bausteine (Blase, Reaktionen, Zitat, Hintergrund, Leiste, Kompass, Sprung). Die zwei Screens sind noch nicht zu einem zusammengelegt; Flag sharedWeltLiveChat bleibt aus |
+| 102 | Responsive Chat Engine | Getestet | Blasenbreite nach Bildschirm (Handy 80 %, Tablet 62 %, max. 560 px), Leiste max. 760 px mittig, Schriftgröße wählbar |
+| 103 | Atmosphärische Chat-Hintergründe | Getestet | Siehe 88: Licht atmet langsam, stärker bei viel Betrieb, nachts dunkler; fotoreale Raumbilder je Welt |
 
 ## Live nach TikTok-Vorbild (19.12.2026, 26 Ja, ohne Geld, ohne Battles)
 

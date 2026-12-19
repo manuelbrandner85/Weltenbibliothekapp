@@ -20,6 +20,8 @@ import '../services/livestream_invite_service.dart';
 import '../services/user_service.dart';
 import 'xp_avatar_ring.dart';
 import '../utils/wb_network_image.dart';
+import '../screens/shared/private_rooms_screen.dart';
+import '../services/chat/private_room_service.dart' show PrivateRoomMember;
 
 class UserQuickProfileSheet {
   static Future<void> show(
@@ -29,6 +31,7 @@ class UserQuickProfileSheet {
     String? displayName,
     Color accent = const Color(0xFFEBBE3A),
     void Function(String username)? onMention,
+    String? privateWorld,
   }) {
     return showModalBottomSheet(
       context: context,
@@ -42,6 +45,7 @@ class UserQuickProfileSheet {
         initialDisplayName: displayName,
         accent: accent,
         onMention: onMention,
+        privateWorld: privateWorld,
       ),
     );
   }
@@ -54,12 +58,16 @@ class _QuickProfileContent extends StatefulWidget {
   final Color accent;
   final void Function(String username)? onMention;
 
+  /// World of the chat; when set, "Privat schreiben" opens a private room.
+  final String? privateWorld;
+
   const _QuickProfileContent({
     required this.username,
     required this.initialAvatarUrl,
     required this.initialDisplayName,
     required this.accent,
     required this.onMention,
+    this.privateWorld,
   });
 
   @override
@@ -337,6 +345,39 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
                 style: FilledButton.styleFrom(
                   backgroundColor: widget.accent,
                   foregroundColor: Colors.black,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  shape: WBSlabShape(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+            ),
+          ],
+          if (widget.privateWorld != null &&
+              _userId != null &&
+              _userId != Supabase.instance.client.auth.currentUser?.id) ...[
+            SizedBox(height: hasActiveCall ? 10 : 18),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () {
+                  final nav = Navigator.of(context);
+                  final member = PrivateRoomMember(
+                    id: _userId!,
+                    name: _displayName ?? widget.username,
+                    avatar: _avatarUrl,
+                  );
+                  nav.pop();
+                  nav.push(MaterialPageRoute<void>(
+                    builder: (_) => PrivateRoomsScreen(
+                        world: widget.privateWorld!, startWith: member),
+                  ));
+                },
+                icon: const Icon(Icons.lock_outline_rounded, size: 18),
+                label: const Text('Privat schreiben'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: widget.accent,
+                  side: BorderSide(color: widget.accent.withValues(alpha: 0.5)),
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(12),

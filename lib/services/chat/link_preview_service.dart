@@ -1,25 +1,29 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../../config/api_config.dart';
 import '../../models/link_preview.dart';
 
-/// Zieht Open-Graph / Twitter-Meta-Tags aus dem `<head>` einer URL und
-/// liefert eine [LinkPreview]. In-Memory gecached, damit eine URL pro
-/// Session nur einmal gefetcht wird.
+/// Loads link previews (title, text, picture) for chat messages.
 ///
-/// Keine externen Dienste — direkter HTTP-Fetch mit generischem User-Agent
-/// (viele CDNs blocken Dart-Default-UA).
+/// The worker fetches the page (`/api/chat/link-preview`), so the phone never
+/// contacts the linked site itself and internal addresses can never be
+/// reached. Results are cached in memory per session.
 class LinkPreviewService {
-  LinkPreviewService._();
+  LinkPreviewService._({http.Client? client})
+      : _client = client ?? http.Client();
   static final LinkPreviewService instance = LinkPreviewService._();
 
-  static const Duration _timeout = Duration(seconds: 6);
-  static const int _maxBytes = 262144; // 256 KB reichen fürs <head>
-  static const String _userAgent =
-      'Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 '
-      '(KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36';
+  /// For tests: a service with its own HTTP client.
+  @visibleForTesting
+  factory LinkPreviewService.withClient(http.Client client) =>
+      LinkPreviewService._(client: client);
+
+  final http.Client _client;
+  static const Duration _timeout = Duration(seconds: 8);
 
   final Map<String, LinkPreview?> _cache = <String, LinkPreview?>{};
   final Map<String, Future<LinkPreview?>> _inflight =
@@ -30,21 +34,32 @@ class LinkPreviewService {
     caseSensitive: false,
   );
 
-  /// Erste HTTP/HTTPS-URL in [text] oder null.
+  /// First http/https link in [text], or null.
   static String? firstUrl(String text) {
     final m = _urlRegex.firstMatch(text);
     if (m == null) return null;
     var u = m.group(0)!;
-    // Trailing Satzzeichen abschneiden (häufig am Ende von Sätzen)
+    // Strip trailing punctuation (common at the end of sentences).
     while (u.isNotEmpty && '.,;:!?)]}'.contains(u[u.length - 1])) {
       u = u.substring(0, u.length - 1);
     }
     return u;
   }
 
-  /// Preview für [url] holen. Synchroner Cache-Hit liefert sofort, sonst
-  /// läuft der Fetch im Hintergrund und bei Fertigstellung pusht der Caller
-  /// via Rebuild.
+  /// All http/https links in [text], in order, without duplicates.
+  static List<String> allUrls(String text) {
+    final out = <String>[];
+    for (final m in _urlRegex.allMatches(text)) {
+      var u = m.group(0)!;
+      while (u.isNotEmpty && '.,;:!?)]}'.contains(u[u.length - 1])) {
+        u = u.substring(0, u.length - 1);
+      }
+      if (u.isNotEmpty && !out.contains(u)) out.add(u);
+    }
+    return out;
+  }
+
+  /// Synchronous cache hit, or null.
   LinkPreview? cached(String url) => _cache[url];
 
   Future<LinkPreview?> fetch(String url) {
@@ -60,139 +75,32 @@ class LinkPreviewService {
   }
 
   Future<LinkPreview?> _doFetch(String url) async {
-    try {
-      final uri = Uri.tryParse(url);
-      if (uri == null || !uri.hasAuthority) {
-        _cache[url] = null;
-        return null;
-      }
-      final res = await http.get(
-        uri,
-        headers: <String, String>{
-          'User-Agent': _userAgent,
-          'Accept':
-              'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        },
-      ).timeout(_timeout);
-
-      if (res.statusCode < 200 || res.statusCode >= 400) {
-        _cache[url] = null;
-        return null;
-      }
-
-      // Nur das erste Stück — <head> reicht.
-      final body = res.body.length > _maxBytes
-          ? res.body.substring(0, _maxBytes)
-          : res.body;
-
-      final preview =
-          _parse(url: url, html: body, finalUri: res.request?.url ?? uri);
-      _cache[url] = preview;
-      return preview;
-    } catch (e) {
-      if (kDebugMode) debugPrint('[LinkPreview] fetch failed for $url: $e');
+    final parsed = Uri.tryParse(url);
+    if (parsed == null ||
+        !parsed.hasAuthority ||
+        (parsed.scheme != 'http' && parsed.scheme != 'https')) {
       _cache[url] = null;
       return null;
     }
-  }
-
-  LinkPreview? _parse({
-    required String url,
-    required String html,
-    required Uri finalUri,
-  }) {
-    final head = _extractHead(html);
-    if (head == null) return null;
-
-    String? ogTitle = _meta(head, property: 'og:title');
-    String? ogDesc = _meta(head, property: 'og:description');
-    String? ogImg = _meta(head, property: 'og:image');
-    final String? ogSite = _meta(head, property: 'og:site_name');
-
-    ogTitle ??= _meta(head, name: 'twitter:title');
-    ogDesc ??= _meta(head, name: 'twitter:description');
-    ogImg ??= _meta(head, name: 'twitter:image');
-
-    ogTitle ??= _titleTag(head);
-    ogDesc ??= _meta(head, name: 'description');
-
-    final absImg = ogImg != null ? _absolute(finalUri, ogImg) : null;
-
-    final preview = LinkPreview(
-      url: url,
-      title: _clean(ogTitle),
-      description: _clean(ogDesc),
-      imageUrl: absImg,
-      siteName: _clean(ogSite) ?? finalUri.host,
-    );
-    return preview.hasContent ? preview : null;
-  }
-
-  String? _extractHead(String html) {
-    final lower = html.toLowerCase();
-    final start = lower.indexOf('<head');
-    final end = lower.indexOf('</head>');
-    if (start == -1 || end == -1 || end <= start) {
-      // Manche Seiten liefern Meta-Tags ausserhalb — nimm den ganzen String.
-      return html.length > 16384 ? html.substring(0, 16384) : html;
-    }
-    return html.substring(start, end + 7);
-  }
-
-  String? _meta(String head, {String? property, String? name}) {
-    RegExp regex;
-    if (property != null) {
-      regex = RegExp(
-        r'<meta[^>]+property\s*=\s*["\x27]' +
-            RegExp.escape(property) +
-            r'["\x27][^>]*>',
-        caseSensitive: false,
-      );
-    } else {
-      regex = RegExp(
-        r'<meta[^>]+name\s*=\s*["\x27]' +
-            RegExp.escape(name!) +
-            r'["\x27][^>]*>',
-        caseSensitive: false,
-      );
-    }
-    final tag = regex.firstMatch(head)?.group(0);
-    if (tag == null) return null;
-    final contentMatch = RegExp(
-      r'content\s*=\s*["\x27]([^"\x27]*)["\x27]',
-      caseSensitive: false,
-    ).firstMatch(tag);
-    return contentMatch?.group(1);
-  }
-
-  String? _titleTag(String head) {
-    final m =
-        RegExp(r'<title[^>]*>(.*?)</title>', caseSensitive: false, dotAll: true)
-            .firstMatch(head);
-    return m?.group(1);
-  }
-
-  String? _clean(String? s) {
-    if (s == null) return null;
-    final t = s
-        .replaceAll(RegExp(r'\s+'), ' ')
-        .replaceAll('&amp;', '&')
-        .replaceAll('&quot;', '"')
-        .replaceAll('&#39;', "'")
-        .replaceAll('&lt;', '<')
-        .replaceAll('&gt;', '>')
-        .trim();
-    return t.isEmpty ? null : t;
-  }
-
-  String? _absolute(Uri base, String url) {
-    final u = url.trim();
-    if (u.isEmpty) return null;
     try {
-      final parsed = Uri.parse(u);
-      if (parsed.hasScheme) return parsed.toString();
-      return base.resolve(u).toString();
-    } catch (_) {
+      final uri = Uri.parse('${ApiConfig.workerUrl}/api/chat/link-preview')
+          .replace(queryParameters: <String, String>{'url': url});
+      final res = await _client.get(uri).timeout(_timeout);
+      if (res.statusCode == 429) return null; // try again later, no cache
+      if (res.statusCode != 200) {
+        _cache[url] = null;
+        return null;
+      }
+      final body = json.decode(res.body);
+      final p = body is Map ? body['preview'] : null;
+      final preview =
+          p is Map ? LinkPreview.fromJson(Map<String, dynamic>.from(p)) : null;
+      final result = (preview != null && preview.hasContent) ? preview : null;
+      _cache[url] = result;
+      return result;
+    } catch (e) {
+      // Network trouble: no cache entry, the next build tries again.
+      if (kDebugMode) debugPrint('[LinkPreview] fetch failed for $url: $e');
       return null;
     }
   }

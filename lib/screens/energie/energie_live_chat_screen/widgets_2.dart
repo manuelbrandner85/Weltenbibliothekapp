@@ -32,6 +32,15 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                     },
                   ),
                   _attachOption(
+                    icon: Icons.photo_camera,
+                    label: 'Kamera',
+                    color: const Color(0xFFA951FB),
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      _pickAndUploadImage(source: ImageSource.camera);
+                    },
+                  ),
+                  _attachOption(
                     icon: Icons.mood,
                     label: 'Stimmung',
                     color: const Color(0xFFBB86FC),
@@ -534,101 +543,18 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
 
   Widget _buildReplyPreview() {
     if (_replyingTo == null) return const SizedBox.shrink();
-
-    return Container(
-      padding: const EdgeInsets.all(12),
-      margin: const EdgeInsets.only(bottom: 8),
-      decoration: WBBoxDecoration(
-        world: WBWorld.energie,
-        color: const Color(0xFF302836),
-        borderRadius: BorderRadius.circular(12),
-        border: const Border(
-          left: BorderSide(
-            color: Color(0xFFA951FB),
-            width: 3,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Antwort an ${_replyingTo!['username']}',
-                  style: const TextStyle(
-                    color: Color(0xFFA951FB),
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                PlainText(
-                  _replyingTo!['message']?.toString() ?? '',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: Colors.grey[400],
-                    fontSize: 14,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          CompactIconButton(
-            tooltip: 'Antwort abbrechen',
-            world: 'energie',
-            icon: Icons.close_rounded,
-            iconColor: Colors.white70,
-            outlined: false,
-            background: Colors.transparent,
-            onPressed: () {
-              if (mounted) {
-                setState(() {
-                  _replyingTo = null;
-                });
-              }
-            },
-          ),
-        ],
-      ),
-    );
-  }
-
-  // Feature #14: inline reply quote block inside bubble
-  Widget _buildInlineReplyQuote(
-      {String? senderName, String? content, required Color color}) {
-    final name =
-        (senderName ?? '').trim().isEmpty ? 'Nachricht' : senderName!.trim();
-    final snippet = (content ?? '').trim();
-    return Container(
-      margin: const EdgeInsets.only(bottom: 6),
-      padding: const EdgeInsets.fromLTRB(8, 5, 8, 5),
-      decoration: WBBoxDecoration(
-        world: WBWorld.energie,
-        color: Colors.black.withValues(alpha: 0.3),
-        borderRadius: BorderRadius.circular(8),
-        border: Border(left: BorderSide(color: color, width: 3)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(name,
-              style: TextStyle(
-                  fontSize: 14, fontWeight: FontWeight.w700, color: color)),
-          if (snippet.isNotEmpty) ...[
-            const SizedBox(height: 2),
-            Text(
-              snippet,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                  fontSize: 14, color: Colors.white.withValues(alpha: 0.65)),
-            ),
-          ],
-        ],
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: ChatReplyQuote(
+        style: _chatStyle,
+        label: 'Antwort an',
+        senderName: _replyingTo!['username']?.toString(),
+        content:
+            (_replyingTo!['message'] ?? _replyingTo!['content'])?.toString(),
+        onTap: () => _jumpToMessage(_replyingTo!),
+        onClose: () {
+          if (mounted) setState(() => _replyingTo = null);
+        },
       ),
     );
   }
