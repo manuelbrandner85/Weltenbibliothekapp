@@ -27,7 +27,7 @@ import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 import {
   EIGENE_STIMMEN, FORMATE, PODCAST_WELTEN, SPRECHER, baueSkriptAnfrage, bereinigeQuellen, geschaetzteDauer,
-  htmlZuText, leseSkript, mitMarke, passendesFormat, pruefeSkript, waehleSprecher,
+  htmlZuText, leseSkript, mitMarke, englischeBegriffe, ausspracheAnfrage, leseAussprache, mitAussprache, passendesFormat, pruefeSkript, waehleSprecher,
 } from '../../lib/podcast.js';
 import { ghApi, ghConfig } from './werkstatt.js';
 
@@ -156,6 +156,21 @@ export async function handleAdminPodcast(request, env, ctx, url, path, method, c
     const a = r.ok ? await r.json() : [];
     return a[0] ? { titel: a[0].title, zusammenfassung: a[0].summary } : null;
   };
+  // English terms («») get a German spelling of their English sound, so the
+  // sentence stays German and only these words sound English. Known ones are reused.
+  const sprechbar = async (zeilen, alteZeilen) => {
+    const karte = {};
+    for (const z of alteZeilen || []) Object.assign(karte, z && z.aussprache);
+    const fehlt = englischeBegriffe(zeilen).filter((t) => !karte[t]).slice(0, 60);
+    if (fehlt.length) {
+      const ki = await frageKis(env, ausspracheAnfrage(fehlt), {
+        maxTokens: 900, temperature: 0.2, ms: 20_000, gesamt: 25_000, staffel: 8_000, offen: true,
+        pruefe: (t) => leseAussprache(t, fehlt),
+      }).catch(() => ({}));
+      Object.assign(karte, ki.wert || {});
+    }
+    return mitAussprache(zeilen, karte);
+  };
   // Writes the script with a free AI; returns the saved row or an error text.
   const schreibe = async (ep, naechstes) => {
     const sprecher = waehleSprecher(ep.speakers);
@@ -172,7 +187,7 @@ export async function handleAdminPodcast(request, env, ctx, url, path, method, c
       await speichere(ep.id, { status: ep.script?.length ? ep.status : 'entwurf', error: 'Skript: ' + (ki.gruende || []).slice(0, 3).join('; ') });
       return { fehler: 'Die kostenlosen KIs haben gerade kein brauchbares Skript geliefert. Bitte gleich noch einmal versuchen.' };
     }
-    const zeilen = mitMarke(ki.wert.zeilen, ep.world, sprecher);
+    const zeilen = await sprechbar(mitMarke(ki.wert.zeilen, ep.world, sprecher), ep.script);
     const zeile = await speichere(ep.id, {
       title: ki.wert.titel || `${ep.topic} – Folge ${ep.episode_no}`,
       summary: ki.wert.zusammenfassung, script: zeilen, status: 'skript', error: null,
@@ -387,7 +402,7 @@ export async function handleAdminPodcast(request, env, ctx, url, path, method, c
       const sprecher = waehleSprecher(ep.speakers);
       const zeilen = pruefeSkript(b.script, sprecher);
       if (!zeilen) return errorResponse('Skript ungültig: jede Zeile braucht einen bekannten Sprecher und Text', 400);
-      felder.script = mitMarke(zeilen, ep.world, sprecher);
+      felder.script = await sprechbar(mitMarke(zeilen, ep.world, sprecher), ep.script);
       // Changed words need a new recording before the episode can go out again.
       if (JSON.stringify(felder.script) !== JSON.stringify(ep.script) && ['fertig', 'freigegeben', 'zurueckgezogen'].includes(ep.status)) {
         felder.status = 'skript';

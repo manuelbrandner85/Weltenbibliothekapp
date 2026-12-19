@@ -644,7 +644,7 @@ class _PodcastPlayerScreenState extends State<PodcastPlayerScreen> {
                             style: TextStyle(
                                 color: p.withValues(alpha: 0.9),
                                 fontWeight: FontWeight.w600)),
-                        TextSpan(text: l.text),
+                        TextSpan(text: l.readable),
                       ]),
                       style: const TextStyle(
                           color: Colors.white70, fontSize: 14, height: 1.5)),

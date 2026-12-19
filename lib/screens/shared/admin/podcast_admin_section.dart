@@ -889,8 +889,10 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
 
 class _EditLine {
   String speaker;
+  String mood;
   final TextEditingController text;
-  _EditLine(this.speaker, String t) : text = TextEditingController(text: t);
+  _EditLine(this.speaker, String t, [this.mood = 'neutral'])
+      : text = TextEditingController(text: t);
 }
 
 class _EpisodeEditor extends StatefulWidget {
@@ -930,7 +932,7 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
     for (final l in _lines) {
       l.text.dispose();
     }
-    _lines = e.script.map((l) => _EditLine(l.speaker, l.text)).toList();
+    _lines = e.script.map((l) => _EditLine(l.speaker, l.text, l.mood)).toList();
     for (final l in _lines) {
       l.text.addListener(() => _dirty = true);
     }
@@ -986,7 +988,7 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
 
   List<PodcastLine> _script() => _lines
       .where((l) => l.text.text.trim().isNotEmpty)
-      .map((l) => PodcastLine(l.speaker, l.text.text.trim()))
+      .map((l) => PodcastLine(l.speaker, l.text.text.trim(), l.mood))
       .toList();
 
   Future<bool> _saveIfDirty() async {
@@ -1388,6 +1390,26 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
               onChanged: enabled
                   ? (v) => setState(() {
                         l.speaker = v ?? l.speaker;
+                        _dirty = true;
+                      })
+                  : null,
+            ),
+            const SizedBox(width: 10),
+            DropdownButton<String>(
+              value: podcastMoods.containsKey(l.mood) ? l.mood : 'neutral',
+              dropdownColor: _card,
+              underline: const SizedBox.shrink(),
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall!
+                  .copyWith(color: Colors.white60),
+              items: [
+                for (final m in podcastMoods.keys)
+                  DropdownMenuItem(value: m, child: Text(podcastMoods[m]!)),
+              ],
+              onChanged: enabled
+                  ? (v) => setState(() {
+                        l.mood = v ?? l.mood;
                         _dirty = true;
                       })
                   : null,

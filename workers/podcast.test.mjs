@@ -158,3 +158,25 @@ test('probe files in storage can be removed too', () => {
   const u = 'https://x.supabase.co/storage/v1/object/public/podcast/0b7c1f8e-1111-2222-3333-444455556666-p123.mp3';
   assert.equal(speicherPfad(u), '0b7c1f8e-1111-2222-3333-444455556666-p123.mp3');
 });
+
+import { englischeBegriffe, gefuehl, leseAussprache, mitAussprache } from './src/lib/podcast.js';
+
+test('script lines carry a mood, unknown moods become neutral', () => {
+  const text = ['SKRIPT:', 'Lena [lachend]: Haha, ja genau!', 'Jonas (überrascht): Oh, wirklich?', 'Lena: Ja.',
+    'Jonas [wütend]: Hm.', 'Lena [ernst]: Das ist schwierig.', 'Jonas [ruhig]: Gut.'].join('\n');
+  const z = leseSkript(text, ['Lena', 'Jonas']).zeilen;
+  assert.deepEqual(z.map((x) => x.gefuehl), ['lachend', 'ueberrascht', 'neutral', 'neutral', 'ernst', 'ruhig']);
+  assert.equal(z[0].text, 'Haha, ja genau!');
+  assert.equal(gefuehl('Schmunzelnd'), 'schmunzelnd');
+});
+
+test('English terms get their spoken form, German words stay untouched', () => {
+  const zeilen = [{ sprecher: 'Lena', text: 'Der «Deep State» und «Area 51» – und Mut.' }, { sprecher: 'Jonas', text: 'Ja.' }];
+  assert.deepEqual(englischeBegriffe(zeilen), ['Deep State', 'Area 51']);
+  const karte = leseAussprache('{"Deep State": "Diep Steit", "Area 51": "Äria fifti-wan", "Mut": "x"}', ['Deep State', 'Area 51']);
+  assert.deepEqual(karte, { 'Deep State': 'Diep Steit', 'Area 51': 'Äria fifti-wan' });
+  const neu = mitAussprache(zeilen, karte);
+  assert.deepEqual(neu[0].aussprache, karte);
+  assert.equal(neu[1].aussprache, undefined);
+  assert.equal(leseAussprache('{"Deep State": "<script>"}', ['Deep State']), null);
+});

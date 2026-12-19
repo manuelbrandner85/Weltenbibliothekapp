@@ -3,6 +3,7 @@ voice ("eigen": true in sprecher.json, recording only in private storage).
 
   python sprechen.py ref                 builds missing made-up voices in ref/
   python sprechen.py eigen               cuts ref/eigen-quelle.wav into the own voices' reference
+  python sprechen.py gefuehle NAME...    builds the mood references of these voices (ref/NAME-MOOD.wav)
   python sprechen.py stimmprobe          speaks the sample sentence of every own voice into probe-NAME.mp3
   python sprechen.py zeilen SHARD SHARDS speaks this shard of zeilen.json into out/
   python sprechen.py mischen OUT.mp3 TITLE ALBUM [MUSIK]   joins out/*.wav into one MP3, with intro/outro melody
@@ -11,6 +12,10 @@ import difflib, json, os, re, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SPRECHER = {s['name']: s for s in json.load(open(os.path.join(ROOT, 'sprecher.json'), encoding='utf8'))}
+# One sentence per mood. Each voice speaks it once in its own timbre; that take is the reference for
+# lines with this mood, so laughter, joy or seriousness carry over while the voice stays the same.
+GEFUEHLE = json.load(open(os.path.join(ROOT, 'gefuehle.json'), encoding='utf8'))
+ENGLISCH = re.compile(r'«([^«»]{1,60})»')
 NATURAL = (' Native German speaker, standard German without accent. Sounds like a real person talking in a quiet '
            'room, natural breaths and small pauses, uneven rhythm, not a narrator, not an announcer, no music.')
 letters = lambda t: re.sub(r'[^a-zäöüß]', '', t.lower())
@@ -75,8 +80,10 @@ def teile(text, grenze=220):
 
 def ref():
     os.makedirs('ref', exist_ok=True)
-    fehlt = [n for n in SPRECHER if not SPRECHER[n].get('eigen') and not os.path.exists(f'ref/{n}.wav')]
+    erfunden = [n for n in SPRECHER if not SPRECHER[n].get('eigen')]
+    fehlt = [n for n in erfunden if not os.path.exists(f'ref/{n}.wav')]
     if not fehlt:
+        gefuehle(erfunden)
         print('alle Stimmen vorhanden')
         return
     model, ear = lade_tts('VoiceDesign'), ohr()
@@ -84,12 +91,48 @@ def ref():
         s = SPRECHER[n]
         beste(ear, lambda: model.generate_voice_design(text=s['probe'], language='German', instruct=s['art'] + NATURAL,
                                                        max_new_tokens=300), s['probe'], f'ref/{n}.wav', 4)
+    del model
+    gefuehle(erfunden, ear=ear)
 
 
 def referenztext(name):
     """What is said in ref/NAME.wav (own voices: transcribed, never logged)."""
     t = f'ref/{name}.txt'
     return open(t, encoding='utf8').read().strip() if os.path.exists(t) else SPRECHER[name]['probe']
+
+
+def lesetext(text):
+    """Text as listeners read it: without the «» marks of English terms."""
+    return ENGLISCH.sub(lambda m: m.group(1), text)
+
+
+def sprechtext(text, aussprache):
+    """Text for the voice: German as written, English terms in their German spelling of the English sound."""
+    return ENGLISCH.sub(lambda m: (aussprache or {}).get(m.group(1).strip(), m.group(1)), text)
+
+
+def vorlage(name, gefuehl):
+    """Reference file and its text for a voice in a mood; neutral when that mood has none."""
+    if gefuehl in GEFUEHLE and os.path.exists(f'ref/{name}-{gefuehl}.wav'):
+        return f'ref/{name}-{gefuehl}.wav', GEFUEHLE[gefuehl]
+    return f'ref/{name}.wav', referenztext(name)
+
+
+def fehlende_gefuehle(namen):
+    return [(n, g) for n in namen for g in GEFUEHLE if not os.path.exists(f'ref/{n}-{g}.wav')]
+
+
+def gefuehle(namen, model=None, ear=None):
+    fehlt = fehlende_gefuehle(namen)
+    if not fehlt:
+        return
+    model, ear = model or lade_tts('Base'), ear or ohr()
+    prompts = {}
+    for n, g in fehlt:
+        if n not in prompts:
+            prompts[n] = model.create_voice_clone_prompt(ref_audio=f'ref/{n}.wav', ref_text=referenztext(n))
+        beste(ear, lambda: model.generate_voice_clone(text=GEFUEHLE[g], language='German', voice_clone_prompt=prompts[n],
+                                                      max_new_tokens=500), GEFUEHLE[g], f'ref/{n}-{g}.wav', 3)
 
 
 def eigen():
@@ -139,11 +182,13 @@ def zeilen(shard, shards):
     model, ear = lade_tts('Base'), ohr()
     prompts = {}
     for z in meine:
-        v = z['sprecher']
-        if v not in prompts:
-            prompts[v] = model.create_voice_clone_prompt(ref_audio=f'ref/{v}.wav', ref_text=referenztext(v))
-        beste(ear, lambda: model.generate_voice_clone(text=z['text'], language='German', voice_clone_prompt=prompts[v],
-                                                      max_new_tokens=700), z['text'], f"out/{z['nr']:05d}.wav", 2)
+        datei, text = vorlage(z['sprecher'], z.get('gefuehl', 'neutral'))
+        if datei not in prompts:
+            prompts[datei] = model.create_voice_clone_prompt(ref_audio=datei, ref_text=text)
+        sagen = sprechtext(z['text'], z.get('aussprache'))
+        # Checked against what listeners read (English spelling): Whisper hears English terms as English.
+        beste(ear, lambda: model.generate_voice_clone(text=sagen, language='German', voice_clone_prompt=prompts[datei],
+                                                      max_new_tokens=700), lesetext(z['text']), f"out/{z['nr']:05d}.wav", 3)
 
 
 def mischen(ziel, titel, album, musik=None):
@@ -206,7 +251,8 @@ def vorbereiten(ep_json, probe):
     out, nr = [], 0
     for turn, z in enumerate(skript):
         for stueck in teile(z['text']):
-            out.append({'nr': nr, 'turn': turn, 'sprecher': z['sprecher'], 'text': stueck})
+            out.append({'nr': nr, 'turn': turn, 'sprecher': z['sprecher'], 'text': stueck,
+                        'gefuehl': z.get('gefuehl', 'neutral'), 'aussprache': z.get('aussprache') or {}})
             nr += 1
     json.dump(out, open('zeilen.json', 'w', encoding='utf8'), ensure_ascii=False)
     print(f'{len(out)} Teile')
@@ -218,6 +264,8 @@ if __name__ == '__main__':
         ref()
     elif art == 'eigen':
         eigen()
+    elif art == 'gefuehle':
+        gefuehle(sys.argv[2:])
     elif art == 'stimmprobe':
         stimmprobe()
     elif art == 'vorbereiten':
