@@ -40,7 +40,7 @@ class _ChatThemeSheetState extends State<ChatThemeSheet> {
     setState(() {});
   }
 
-  static const _sizeLabels = <double, String>{
+  static final _sizeLabels = <double, String>{
     0.9: 'Klein',
     1.0: 'Normal',
     1.15: 'Groß',
