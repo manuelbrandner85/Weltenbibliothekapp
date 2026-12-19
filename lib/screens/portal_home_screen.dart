@@ -936,11 +936,11 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                 // CINEMA-MODE v6: Heute entdecken — daily feature card.
                                 const TodayForYouPanel(),
                                 // Our Telegram channels, visible on the start screen.
-                                const Center(
+                                Center(
                                   child: ConstrainedBox(
-                                    constraints:
-                                        BoxConstraints(maxWidth: kWbColumn),
-                                    child: WbTelegramBanner(),
+                                    constraints: const BoxConstraints(
+                                        maxWidth: kWbColumn),
+                                    child: const WbTelegramBanner(),
                                   ),
                                 ),
                                 const SizedBox(height: 12),
