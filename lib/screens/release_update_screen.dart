@@ -29,6 +29,8 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 
 import '../services/apk_download_service.dart';
+import '../services/native_apk_installer.dart';
+import '../services/update_device_hints.dart';
 import '../services/update_report_service.dart';
 import '../services/update_service.dart';
 import '../utils/changelog_translator.dart';
@@ -88,6 +90,14 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
   int _autoRetries = 0;
   StreamSubscription<List<ConnectivityResult>>? _netSub;
   final _report = UpdateReportService.instance;
+  // Device facts for hints (manufacturer, free storage); null on old APKs.
+  UpdateDeviceInfo? _device;
+  StreamSubscription<NativeInstallStatus>? _installSub;
+  // True while the native PackageInstaller session runs (items 22-24).
+  bool _nativeInstall = false;
+  // Only uninstalling helps (other signing key).
+  bool _needsUninstall = false;
+  String? _installHint;
 
   @override
   void initState() {
@@ -105,6 +115,10 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
         if (resume && mounted && _stage == _UpdateStage.idle) _startDownload();
       });
     }
+    NativeApkInstaller.instance.deviceInfo().then((d) {
+      if (mounted && d != null) setState(() => _device = d);
+    });
+    _installSub = NativeApkInstaller.instance.statuses.listen(_onInstallStatus);
     // Network back after an error: try again at once.
     _netSub = Connectivity().onConnectivityChanged.listen((r) {
       final online = r.any((x) => x != ConnectivityResult.none);
@@ -122,6 +136,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
     WidgetsBinding.instance.removeObserver(this);
     _retryTimer?.cancel();
     _netSub?.cancel();
+    _installSub?.cancel();
     super.dispose();
   }
 
@@ -175,6 +190,8 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
         sha256: widget.info.apkSha256,
         expectedSize: widget.info.apkSize,
         onProgress: (p) {
+          // Anonymous live steps for the admin (started, 20/40/60/80 %).
+          _report.progress(version, p.percent);
           if (!mounted) return;
           setState(() => _progress = p);
         },
@@ -302,10 +319,72 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
   /// continue with the file we already have (no new download).
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed &&
-        _stage == _UpdateStage.permission) {
+    if (state != AppLifecycleState.resumed) return;
+    if (_stage == _UpdateStage.permission) {
       _continueIfAllowed();
+    } else if (_stage == _UpdateStage.installing && _nativeInstall) {
+      // Android could not show its confirmation while we were away.
+      NativeApkInstaller.instance.confirmPending();
     }
+  }
+
+  /// Result of the native installation (PackageInstaller session).
+  void _onInstallStatus(NativeInstallStatus s) {
+    if (!mounted || !_nativeInstall) return;
+    final version = widget.info.latestVersion ?? '';
+    if (s.isPending) {
+      setState(() => _installHint = s.userMessage);
+      return;
+    }
+    if (s.isSuccess) return; // Android replaces the app now.
+    _nativeInstall = false;
+    _installHint = null;
+    if (s.isCancelled) {
+      // File is still there and checked: one tap starts it again.
+      setState(() => _stage = _UpdateStage.downloaded);
+      return;
+    }
+    _report.report(
+        toVersion: version, outcome: 'install_failed', reason: s.reason);
+    if (s.status == InstallStatus.invalid) {
+      // Broken file: delete it, the next try loads it again.
+      final f = _apkFile;
+      _apkFile = null;
+      f?.delete().catchError((_) => f);
+    }
+    setState(() {
+      _stage = _UpdateStage.error;
+      _errorMsg = s.userMessage;
+      _needsUninstall = s.isSignatureConflict;
+      if (s.isSignatureConflict && _installAttempts < 2) _installAttempts = 2;
+    });
+  }
+
+  /// Reads the APK before installing (package, version, signer). Returns
+  /// false when it must not be installed. Old APKs skip this check.
+  Future<bool> _inspectOk(File file, String version) async {
+    final insp = await NativeApkInstaller.instance.inspect(file.path);
+    if (insp == null) return true;
+    final problem = NativeApkInstaller.check(insp, expectedVersion: version);
+    if (problem == null) return true;
+    await _report.save(UpdateState.error, version);
+    _report.report(
+        toVersion: version, outcome: 'verify_failed', reason: problem.reason);
+    if (!problem.needsUninstall) {
+      _apkFile = null;
+      await file.delete().catchError((_) => file);
+    }
+    if (mounted) {
+      setState(() {
+        _stage = _UpdateStage.error;
+        _errorMsg = problem.message;
+        _needsUninstall = problem.needsUninstall;
+        if (problem.needsUninstall && _installAttempts < 2) {
+          _installAttempts = 2;
+        }
+      });
+    }
+    return false;
   }
 
   Future<bool> _installAllowed() async {
@@ -343,10 +422,34 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
       return;
     }
     if (!mounted) return;
+    if (!await _inspectOk(file, version)) return;
     await _report.save(UpdateState.installing, version);
     if (!mounted) return;
     _installAttempts++;
-    setState(() => _stage = _UpdateStage.installing);
+    setState(() {
+      _stage = _UpdateStage.installing;
+      _needsUninstall = false;
+      _installHint = null;
+    });
+    // Native session first; the status comes in _onInstallStatus.
+    final start = await NativeApkInstaller.instance.install(file.path);
+    if (!mounted) return;
+    if (start == InstallStart.nativeStarted) {
+      _nativeInstall = true;
+      return;
+    }
+    if (start == InstallStart.failed &&
+        NativeApkInstaller.instance.lastError == 'no_space') {
+      _report.report(
+          toVersion: version, outcome: 'install_failed', reason: 'no_space');
+      setState(() {
+        _stage = _UpdateStage.error;
+        _errorMsg = NativeApkInstaller.messageFor(InstallStatus.storage);
+      });
+      return;
+    }
+    // Old APK without the native installer, or the session failed:
+    // hand the file to the Android installer as before.
     final ok = await ApkDownloadService.instance.installApk(file);
     if (!mounted) return;
     if (!ok) {
@@ -587,7 +690,10 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
         final sizeLabel = snap.hasData && snap.data != null
             ? ' (~${_formatBytes(snap.data!)})'
             : '';
-        return SizedBox(
+        final warning = UpdateDeviceHints.storageWarning(
+            freeBytes: _device?.freeBytes,
+            apkSize: widget.info.apkSize ?? snap.data);
+        final button = SizedBox(
           height: 58,
           child: ElevatedButton.icon(
             onPressed: _startDownload,
@@ -603,6 +709,27 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
               elevation: 0,
             ),
           ),
+        );
+        if (warning == null) return button;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(14),
+              margin: const EdgeInsets.only(bottom: 12),
+              decoration: WBBoxDecoration(
+                color: _red.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: _red.withValues(alpha: 0.35)),
+              ),
+              child: Text(warning,
+                  style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.85),
+                      fontSize: 14,
+                      height: 1.45)),
+            ),
+            button,
+          ],
         );
       },
     );
@@ -703,8 +830,9 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
           ),
           const SizedBox(height: 10),
           Text(
-            'Der Android-Installer öffnet sich automatisch. '
-            'Bitte auf "Installieren" tippen, um das Update abzuschließen.',
+            _installHint ??
+                'Der Android-Installer öffnet sich automatisch. '
+                    'Bitte auf "Installieren" tippen, um das Update abzuschließen.',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.8),
                 fontSize: 14,
@@ -759,6 +887,14 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
                 fontSize: 14,
                 height: 1.45),
           ),
+          const SizedBox(height: 10),
+          Text(
+            _permissionHelp(),
+            style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.7),
+                fontSize: 14,
+                height: 1.45),
+          ),
           const SizedBox(height: 16),
           FilledButton.icon(
             onPressed: _askPermission,
@@ -770,6 +906,15 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
         ],
       ),
     );
+  }
+
+  /// Where the switch is on this phone (manufacturer from the device).
+  String _permissionHelp() {
+    final m = _device?.manufacturer;
+    final note = UpdateDeviceHints.manufacturerNote(m);
+    return 'Falls sich nichts öffnet, findest du den Schalter meist hier:\n'
+        '${UpdateDeviceHints.permissionPath(m)}'
+        '${note == null ? '' : '\n\n$note'}';
   }
 
   Widget _buildErrorState() {
@@ -863,6 +1008,19 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
+              ),
+            ),
+          ],
+          if (_needsUninstall) ...[
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              // Android's page of this app, where "Deinstallieren" is.
+              onPressed: () => openAppSettings(),
+              icon: const Icon(Icons.settings_outlined, size: 18),
+              label: const Text('App-Einstellungen öffnen (Deinstallieren)'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Colors.white.withValues(alpha: 0.85),
+                padding: const EdgeInsets.symmetric(vertical: 12),
               ),
             ),
           ],

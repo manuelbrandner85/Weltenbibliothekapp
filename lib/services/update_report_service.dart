@@ -6,8 +6,13 @@
 // - Sends short anonymous reports (versions + outcome, no user id, no
 //   device id) to update_reports, as statistics for the admin. They never
 //   change the rollout by themselves: anonymous reports could be faked.
+// - Live view (item 25): a running download sends "download_started" and a
+//   few progress steps (20/40/60/80 %). They carry a random run id that only
+//   ties the steps of this one update together; it is made new for every
+//   update and says nothing about the user or the phone.
 
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -40,6 +45,14 @@ class UpdateReportService {
 
   static const _keyState = 'update_engine_state';
   static const _keySent = 'update_engine_sent';
+  static const _keyRun = 'update_engine_run';
+
+  /// Progress steps that are reported while downloading.
+  static const progressSteps = [20, 40, 60, 80];
+
+  /// Last step already sent for the running run (0 = only "started").
+  int _sentStep = -1;
+  String? _sentRunVersion;
 
   /// Allowed outcomes, same list as the CHECK in the table.
   static const outcomes = {
@@ -50,6 +63,77 @@ class UpdateReportService {
     'permission_missing',
     'manifest_invalid',
   };
+
+  /// The next step to send for [percent], or null when nothing is new.
+  /// [lastSent] is -1 before "started", 0 after it, then 20, 40, ...
+  static int? nextStep(double percent, int lastSent) {
+    if (lastSent < 0) return 0;
+    int? out;
+    for (final s in progressSteps) {
+      if (percent >= s && s > lastSent) out = s;
+    }
+    return out;
+  }
+
+  /// Random version-4 UUID, made on the device.
+  static String newRunId([Random? random]) {
+    final r = random ?? Random.secure();
+    final b = List<int>.generate(16, (_) => r.nextInt(256));
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    final h = b.map((x) => x.toRadixString(16).padLeft(2, '0')).join();
+    return '${h.substring(0, 8)}-${h.substring(8, 12)}-${h.substring(12, 16)}-'
+        '${h.substring(16, 20)}-${h.substring(20)}';
+  }
+
+  /// Run id of the update to [version]; the same one while it is resumed.
+  Future<String?> runId(String version, {bool create = true}) async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      final raw = p.getString(_keyRun);
+      if (raw != null) {
+        final m = jsonDecode(raw) as Map<String, dynamic>;
+        if (m['v'] == version && m['id'] is String) return m['id'] as String;
+      }
+      if (!create) return null;
+      final id = newRunId();
+      await p.setString(_keyRun, jsonEncode({'v': version, 'id': id}));
+      return id;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Sends "started" and the progress steps of a running download.
+  /// Cheap to call on every progress event: it only sends new steps.
+  Future<void> progress(String version, double percent) async {
+    if (_sentRunVersion != version) {
+      _sentRunVersion = version;
+      _sentStep = -1;
+    }
+    final step = nextStep(percent, _sentStep);
+    if (step == null) return;
+    _sentStep = step;
+    final id = await runId(version);
+    if (id == null) return;
+    await _insert({
+      'to_version': version,
+      'outcome': step == 0 ? 'download_started' : 'download_progress',
+      'progress': step,
+      'run_id': id,
+    });
+  }
+
+  Future<void> _insert(Map<String, dynamic> row) async {
+    const from = UpdateService.currentAppVersion;
+    if (from == '0.0.0') return;
+    try {
+      await Supabase.instance.client.from('update_reports').insert(
+          {'from_version': from, ...row}).timeout(const Duration(seconds: 8));
+    } catch (e) {
+      if (kDebugMode) debugPrint('[UpdateReport] nicht gesendet: $e');
+    }
+  }
 
   Future<void> save(UpdateState state, String version) async {
     try {
@@ -79,6 +163,13 @@ class UpdateReportService {
     }
   }
 
+  Future<void> _clearRun() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.remove(_keyRun);
+    } catch (_) {}
+  }
+
   Future<void> clear() async {
     try {
       final p = await SharedPreferences.getInstance();
@@ -96,6 +187,7 @@ class UpdateReportService {
     if (s.version == current) {
       await clear();
       await report(toVersion: current, outcome: 'installed');
+      await _clearRun();
       return true;
     }
     // Stored update is older than what runs now: nothing left to do.
@@ -129,12 +221,14 @@ class UpdateReportService {
           DateTime.now().toUtc().difference(last) < const Duration(days: 1)) {
         return;
       }
+      final run = await runId(toVersion, create: false);
       await Supabase.instance.client.from('update_reports').insert({
         'from_version': from,
         'to_version': toVersion,
         'outcome': outcome,
         if (reason != null && reason.isNotEmpty)
           'reason': reason.length > 120 ? reason.substring(0, 120) : reason,
+        if (run != null) 'run_id': run,
       }).timeout(const Duration(seconds: 8));
       sent[key] = DateTime.now().toUtc().toIso8601String();
       // Keep the list small.

@@ -3,6 +3,8 @@ part of '../world_admin_dashboard.dart';
 // Update control centre (Weltenbibliothek 7.0, item 25): current release,
 // staged rollout with pause/cap, anonymous update reports per version and
 // the latest build/patch history. Data from GET /api/admin/updates.
+// Live view of running downloads from GET /api/admin/updates/live, refreshed
+// every 15 seconds while the section is open (anonymous steps only).
 class _UpdateCenterSection extends StatefulWidget {
   final Color accent, accentBright;
 
@@ -19,6 +21,8 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
   String? _error;
   bool _loading = false;
   bool _saving = false;
+  Map<String, dynamic>? _live;
+  Timer? _liveTimer;
 
   static const _outcomeLabels = {
     'installed': 'installiert',
@@ -29,10 +33,47 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
     'manifest_invalid': 'Unterschrift ungültig',
   };
 
+  static const _liveStates = {
+    'running': 'lädt gerade',
+    'stalled': 'steht still',
+    'waiting': 'wartet auf Erlaubnis',
+    'done': 'installiert',
+    'failed': 'fehlgeschlagen',
+  };
+
   @override
   void initState() {
     super.initState();
     _load();
+    _loadLive();
+    _liveTimer =
+        Timer.periodic(const Duration(seconds: 15), (_) => _loadLive());
+  }
+
+  @override
+  void dispose() {
+    _liveTimer?.cancel();
+    super.dispose();
+  }
+
+  /// Running downloads. Errors keep the last picture; the next tick retries.
+  Future<void> _loadLive() async {
+    try {
+      final Map<String, dynamic> d;
+      if (widget.loader != null) {
+        // Preview: the live part comes with the sample data.
+        final all = await widget.loader!();
+        d = Map<String, dynamic>.from(all['live'] as Map? ?? const {});
+      } else {
+        d = await AdminApiClient.instance.getJson('/api/admin/updates/live');
+      }
+      if (mounted) setState(() => _live = d);
+    } catch (_) {
+      // Shown as "not readable" only if there never was a picture.
+      if (mounted && _live == null) {
+        setState(() => _live = const {'available': false});
+      }
+    }
   }
 
   Future<void> _load() async {
@@ -118,6 +159,28 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
   /// German wording for the technical reasons the app reports.
   static String _reasonText(String r) {
     if (r == 'no_space') return 'zu wenig Speicher';
+    const inspect = {
+      'signer_mismatch': 'anderer Signatur-Schlüssel',
+      'package_mismatch': 'falsches Paket',
+      'version_mismatch': 'falsche Version in der Datei',
+      'version_older': 'Datei älter als die App',
+      'apk_unreadable': 'Datei nicht lesbar',
+    };
+    if (inspect.containsKey(r)) return inspect[r]!;
+    final status = RegExp(r'^status (-?\d+)$').firstMatch(r);
+    if (status != null) {
+      const codes = {
+        '1': 'Android-Installer: Fehler',
+        '2': 'Android-Installer: blockiert',
+        '3': 'Android-Installer: abgebrochen',
+        '4': 'Android-Installer: Datei ungültig',
+        '5': 'Android-Installer: Signatur passt nicht',
+        '6': 'Android-Installer: zu wenig Speicher',
+        '7': 'Android-Installer: Gerät passt nicht',
+        '8': 'Android-Installer: Zeitüberschreitung',
+      };
+      return codes[status[1]] ?? 'Android-Installer (${status[1]})';
+    }
     final attempt = RegExp(r'^attempt (\d+)$').firstMatch(r);
     if (attempt != null)
       return 'Installation abgebrochen (${attempt[1]}. Versuch)';
@@ -292,6 +355,10 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
           ),
         ]),
       ]),
+      _SectionLabel(
+          'Gerade laufende Updates', Icons.download_rounded, widget.accent),
+      const SizedBox(height: 8),
+      ..._liveContent(),
       _SectionLabel('Rückmeldungen der Geräte (14 Tage)',
           Icons.check_circle_rounded, widget.accent),
       const SizedBox(height: 8),
@@ -326,6 +393,86 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
     ];
   }
 
+  /// Live view: counts and the latest runs with their progress.
+  List<Widget> _liveContent() {
+    final l = _live;
+    if (l == null) return [const WBLoading()];
+    if (l['available'] == false) {
+      return [_EmptyHint('Live-Daten gerade nicht lesbar.')];
+    }
+    final counts = Map<String, dynamic>.from(l['counts'] as Map? ?? const {});
+    final runs = (l['runs'] as List? ?? const [])
+        .map((e) => Map<String, dynamic>.from(e as Map))
+        .toList();
+    final running = (counts['running'] as num?)?.toInt() ?? 0;
+    if (runs.isEmpty) {
+      return [
+        _EmptyHint('In den letzten 6 Stunden hat kein Gerät ein Release-Update '
+            'geladen.'),
+      ];
+    }
+    return [
+      _card([
+        Text(
+          running == 1 ? '1 Gerät lädt gerade' : '$running Geräte laden gerade',
+          style: TextStyle(
+              color: widget.accentBright,
+              fontWeight: FontWeight.bold,
+              fontSize: 13),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          [
+            for (final k in const ['stalled', 'waiting', 'done', 'failed'])
+              if (((counts[k] as num?)?.toInt() ?? 0) > 0)
+                '${counts[k]} ${_liveStates[k]}',
+          ].join(' · '),
+          style: const TextStyle(color: Colors.white54, fontSize: 11),
+        ),
+        const SizedBox(height: 10),
+        for (final r in runs.take(12)) _liveRow(r),
+        const Text(
+          'Anonym: ohne Nutzer- oder Gerätekennung, letzte 6 Stunden, '
+          'alle 15 Sekunden neu.',
+          style: TextStyle(color: Colors.white38, fontSize: 11),
+        ),
+      ]),
+    ];
+  }
+
+  Widget _liveRow(Map<String, dynamic> r) {
+    final state = '${r['state'] ?? ''}';
+    final p = ((r['progress'] as num?)?.toDouble() ?? 0).clamp(0, 100);
+    final color = state == 'failed'
+        ? Colors.orangeAccent
+        : (state == 'done' ? widget.accentBright : widget.accent);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Expanded(
+            child: Text('${r['fromVersion'] ?? '?'} → ${r['toVersion'] ?? '?'}',
+                style: const TextStyle(color: Colors.white, fontSize: 12)),
+          ),
+          Text(
+              '${_liveStates[state] ?? state} · ${p.round()} % · '
+              '${_date(r['lastAt'])}',
+              style: TextStyle(color: color, fontSize: 11)),
+        ]),
+        const SizedBox(height: 4),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(4),
+          child: LinearProgressIndicator(
+            value: p / 100,
+            minHeight: 4,
+            backgroundColor: Colors.white.withValues(alpha: 0.08),
+            valueColor: AlwaysStoppedAnimation(color),
+          ),
+        ),
+      ]),
+    );
+  }
+
   Widget _versionCard(Map<String, dynamic> v) {
     final outcomes = Map<String, dynamic>.from(v['outcomes'] as Map? ?? {});
     final reasons = (v['topReasons'] as List? ?? const [])
@@ -347,6 +494,8 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
                 fontSize: 11)),
       ]),
       const SizedBox(height: 6),
+      if (((v['started'] as num?)?.toInt() ?? 0) > 0)
+        _line('Download gestartet', '${v['started']}'),
       for (final e in outcomes.entries)
         _line(_outcomeLabels[e.key] ?? e.key, '${e.value}'),
       if (reasons.isNotEmpty) ...[

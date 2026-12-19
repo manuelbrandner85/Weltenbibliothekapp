@@ -11,6 +11,42 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-19",
+      "titel": "Neue Karten, Wissensräume und ein neuer Chat",
+      "items": [
+        {
+          "titel": "Weltkarten mit über 400 Orten",
+          "was": "Jeder Ort hat ein Foto, viele ein Video, eine Zeitleiste und Verbindungen. Dazu ein Zeitregler, Touren zum Anhören und „In meiner Nähe“.",
+          "wo": "Karte in jeder Welt",
+          "foto": "ursprung_entdecken"
+        },
+        {
+          "titel": "Mein Wissen",
+          "was": "Dein Weg durch die vier Welten, Vorschläge mit Begründung, Zeitreise, Forschungsräume und ein Wissenstresor. Was du liest, bleibt auf deinem Handy.",
+          "wo": "Startseite › Mein Wissen",
+          "foto": "materie_lesezeichen"
+        },
+        {
+          "titel": "Wissensräume",
+          "was": "Ein Thema durch alle vier Welten, das Geschichtsbuch, Symbol-DNA und das Wahrheitslabor zum Prüfen von Behauptungen.",
+          "wo": "Wissen › Wissensräume",
+          "foto": "materie_recherche"
+        },
+        {
+          "titel": "Neuer Chat und neues Live",
+          "was": "Jede Welt hat ihren eigenen Chat-Look, dazu private Räume nur mit Einladung. Im Live gibt es die Kreisbühne, Talkshow mit Gästen und eine gemeinsame Tafel.",
+          "wo": "Chat und Live in jeder Welt",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Freie Werkzeuge",
+          "was": "Bücher und Artikel frei lesen, Bilder bearbeiten, Rechner, Mockups und 45 kostenlose Programme.",
+          "wo": "Materie › Werkzeuge",
+          "foto": "materie_spurensuche"
+        }
+      ]
+    },
+    {
       "id": "2026-12-16",
       "titel": "Elf Götter sprechen, Mantras zum Anhören",
       "items": [

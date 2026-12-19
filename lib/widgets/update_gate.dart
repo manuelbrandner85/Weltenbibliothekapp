@@ -17,6 +17,7 @@ import 'package:flutter/material.dart';
 
 import '../screens/release_update_screen.dart';
 import '../services/live_audio_state.dart';
+import '../services/patch_restart_reminder.dart';
 import '../services/update_confirmation_service.dart';
 import '../services/update_report_service.dart';
 import '../services/update_service.dart';
@@ -39,6 +40,7 @@ class _UpdateGateState extends State<UpdateGate> with WidgetsBindingObserver {
   StreamSubscription<PatchCheckResult>? _patchSub;
   UpdateConfirmationResult? _confirmationResult;
   Timer? _callWait;
+  Timer? _reminderTimer;
 
   /// Runs [action] once no live room or call is active any more. Update
   /// screens and the restart prompt never interrupt a running live session.
@@ -72,6 +74,8 @@ class _UpdateGateState extends State<UpdateGate> with WidgetsBindingObserver {
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // A reminder from the last session is over: the patch is active now.
+      await PatchRestartReminder.instance.clear();
       await _checkUpdateConfirmation();
       _runChecks();
     });
@@ -89,6 +93,7 @@ class _UpdateGateState extends State<UpdateGate> with WidgetsBindingObserver {
       _periodicTimer?.cancel();
       _patchSub?.cancel();
       _callWait?.cancel();
+      _reminderTimer?.cancel();
       WidgetsBinding.instance.removeObserver(this);
     }
     super.dispose();
@@ -117,15 +122,42 @@ class _UpdateGateState extends State<UpdateGate> with WidgetsBindingObserver {
     }
   }
 
-  void _showPatchDialog(PatchCheckResult result) {
+  Future<void> _showPatchDialog(PatchCheckResult result) async {
     if (LiveAudioState.active) {
       _afterCall(() {
         if (mounted && !_patchDialogShown) _showPatchDialog(result);
       });
       return;
     }
+    // The user chose a later restart time: wait for it.
+    if (_patchDialogShown) return;
+    // Taken at once, so two checks at the same moment show one dialog.
     _patchDialogShown = true;
-    PatchReadyDialog.show(context, result);
+    final now = DateTime.now();
+    final reminder = await PatchRestartReminder.instance.load();
+    if (!mounted) return;
+    if (!reminder.mayShow(now)) {
+      _patchDialogShown = reminder.nextStart;
+      _planReminder(reminder.waitFrom(now), result);
+      return;
+    }
+    final choice = await PatchReadyDialog.show(context, result);
+    if (!mounted || choice == null) return;
+    final due =
+        await PatchRestartReminder.instance.choose(choice, DateTime.now());
+    if (due == null) return; // next start: no reminder in this session
+    _patchDialogShown = false;
+    _planReminder(due.difference(DateTime.now()), result);
+  }
+
+  /// Shows the restart dialog again after [wait]. Coming back to the app
+  /// (resume) also checks it, so a sleeping timer does not matter.
+  void _planReminder(Duration? wait, PatchCheckResult result) {
+    _reminderTimer?.cancel();
+    if (wait == null) return;
+    _reminderTimer = Timer(wait + const Duration(seconds: 1), () {
+      if (mounted && !_patchDialogShown) _showPatchDialog(result);
+    });
   }
 
   Future<void> _runChecks() async {

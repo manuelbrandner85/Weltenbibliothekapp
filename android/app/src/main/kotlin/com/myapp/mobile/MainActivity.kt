@@ -64,6 +64,42 @@ class MainActivity : FlutterActivity() {
             }
         }
 
+        // ── Native APK update (ApkInstaller.kt) ───────────────────────────
+        val apkChannel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "weltenbibliothek/apk_installer",
+        )
+        ApkInstaller.listener = { status -> apkChannel.invokeMethod("onStatus", status) }
+        apkChannel.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "available" -> result.success(true)
+                "deviceInfo" -> result.success(ApkInstaller.deviceInfo(this))
+                "inspect" -> {
+                    val path = call.argument<String>("path")
+                    if (path == null) {
+                        result.error("bad_args", "path missing", null)
+                    } else {
+                        Thread {
+                            val info = ApkInstaller.inspect(applicationContext, path)
+                            runOnUiThread { result.success(info) }
+                        }.start()
+                    }
+                }
+                "install" -> {
+                    val path = call.argument<String>("path")
+                    if (path == null) {
+                        result.error("bad_args", "path missing", null)
+                    } else {
+                        ApkInstaller.install(this, path) { r -> result.success(r) }
+                    }
+                }
+                "confirmPending" -> result.success(ApkInstaller.confirmPending(this))
+                "hasPendingConfirm" -> result.success(ApkInstaller.hasPendingConfirm())
+                "lastStatus" -> result.success(ApkInstaller.lastStatus)
+                else -> result.notImplemented()
+            }
+        }
+
         // ── Restart-Channel (Phase 2 — bereits vorhanden) ──────────────────
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
@@ -92,6 +128,11 @@ class MainActivity : FlutterActivity() {
                 result.notImplemented()
             }
         }
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        ApkInstaller.listener = null
+        super.cleanUpFlutterEngine(flutterEngine)
     }
 
     // Wenn User Home-Taste drückt während Call aktiv → Flutter informieren
