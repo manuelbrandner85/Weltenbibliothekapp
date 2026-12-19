@@ -152,8 +152,7 @@ class GifService {
         'q': query.trim(),
         'limit': '$limit',
       });
-      final response =
-          await http.get(uri).timeout(const Duration(seconds: 12));
+      final response = await http.get(uri).timeout(const Duration(seconds: 12));
       return _parse(response);
     } on GifUnavailableException {
       rethrow;

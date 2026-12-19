@@ -297,57 +297,61 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
                         ),
                       )
                     : GridView.builder(
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 3,
-                      crossAxisSpacing: 8,
-                      mainAxisSpacing: 8,
-                      childAspectRatio: 1.0,
-                    ),
-                    itemCount: _gifs.length,
-                    itemBuilder: (context, index) {
-                      final gif = _gifs[index];
-                      return InkWell(
-                        onTap: () {
-                          widget.onGifSelected(gif['url']);
-                          Navigator.pop(context);
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 3,
+                          crossAxisSpacing: 8,
+                          mainAxisSpacing: 8,
+                          childAspectRatio: 1.0,
+                        ),
+                        itemCount: _gifs.length,
+                        itemBuilder: (context, index) {
+                          final gif = _gifs[index];
+                          return InkWell(
+                            onTap: () {
+                              widget.onGifSelected(gif['url']);
+                              Navigator.pop(context);
+                            },
+                            // PERF-FIX (#3): GIF-Picker-Thumbnails cachen.
+                            child: gif['url'] != null &&
+                                    (gif['url'] as String).startsWith('http')
+                                ? WbCachedImage(
+                                    (gif['preview'] ?? gif['url']) as String?,
+                                    fit: BoxFit.cover,
+                                    borderRadius: BorderRadius.circular(12),
+                                    errorWidget: Container(
+                                      color:
+                                          Colors.white.withValues(alpha: 0.1),
+                                      child: Center(
+                                        child: Text(
+                                          gif['title'] ?? 'GIF',
+                                          textAlign: TextAlign.center,
+                                          style: const TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 12),
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                : ClipRRect(
+                                    borderRadius: BorderRadius.circular(12),
+                                    child: Container(
+                                      color:
+                                          Colors.white.withValues(alpha: 0.1),
+                                      child: Center(
+                                        child: Text(
+                                          gif['title'] ?? 'GIF',
+                                          textAlign: TextAlign.center,
+                                          style: const TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 12),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                          );
                         },
-                        // PERF-FIX (#3): GIF-Picker-Thumbnails cachen.
-                        child: gif['url'] != null &&
-                                (gif['url'] as String).startsWith('http')
-                            ? WbCachedImage(
-                                (gif['preview'] ?? gif['url']) as String?,
-                                fit: BoxFit.cover,
-                                borderRadius: BorderRadius.circular(12),
-                                errorWidget: Container(
-                                  color: Colors.white.withValues(alpha: 0.1),
-                                  child: Center(
-                                    child: Text(
-                                      gif['title'] ?? 'GIF',
-                                      textAlign: TextAlign.center,
-                                      style: const TextStyle(
-                                          color: Colors.white, fontSize: 12),
-                                    ),
-                                  ),
-                                ),
-                              )
-                            : ClipRRect(
-                                borderRadius: BorderRadius.circular(12),
-                                child: Container(
-                                  color: Colors.white.withValues(alpha: 0.1),
-                                  child: Center(
-                                    child: Text(
-                                      gif['title'] ?? 'GIF',
-                                      textAlign: TextAlign.center,
-                                      style: const TextStyle(
-                                          color: Colors.white, fontSize: 12),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                      );
-                    },
-                  ),
+                      ),
           ),
         ],
       ),
