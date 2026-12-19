@@ -3,6 +3,7 @@ import { fundstellenBlock, wissenKontext } from '../lib/wissen.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 
+import { searchYouTube } from '../lib/youtube_search.js';
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
 // with the next group in the original order.
@@ -320,6 +321,13 @@ Antworte in exakt diesem JSON-Format:
       if (!q) return errorResponse('q ist ein Pflichtfeld', 400, 'MISSING_PARAM');
 
       try {
+        // YouTube's own web search first (free, no key, no quota).
+        const yt = (await searchYouTube(q, { max: maxResults })).map((v) => ({
+          title: v.title, videoId: v.video_id, thumbnail: v.thumbnail_url,
+          channel: v.channel_title || '', description: v.description || '',
+        }));
+        if (yt.length > 0) return jsonResponse({ videos: yt });
+
         // Primär: Piped API (kostenlos, kein Key)
         try {
           const pipedRes = await fetch(

@@ -2757,18 +2757,33 @@ extension WorldAdminServiceV162 on WorldAdminService {
   /// C1: KI-Video-Vorschlaege fuer eine Welt (sucht passende YouTube-Videos).
   static Future<List<Map<String, dynamic>>> aiSuggestVideos(
       {required String world}) async {
+    lastVideoSuggestNote = null;
     try {
       final data = await AdminApiClient.instance.postJson(
         '/api/admin/videos/ai-suggest',
         body: {'world': world},
+        timeout: const Duration(seconds: 60),
       );
+      final note = data['note'];
+      if (note is String && note.trim().isNotEmpty) {
+        lastVideoSuggestNote = note.trim();
+      }
       final list = (data['candidates'] as List?) ?? const [];
       return list.map((e) => Map<String, dynamic>.from(e as Map)).toList();
+    } on AdminApiException catch (e) {
+      lastVideoSuggestNote =
+          'Der Server hat nicht geantwortet (${e.statusCode}). Bitte gleich noch einmal versuchen.';
+      return const [];
     } catch (e) {
       if (kDebugMode) debugPrint('❌ aiSuggestVideos: $e');
+      lastVideoSuggestNote =
+          'Keine Verbindung zum Server. Bitte Internet prüfen und noch einmal versuchen.';
       return const [];
     }
   }
+
+  /// Why the last [aiSuggestVideos] found nothing, in plain words.
+  static String? lastVideoSuggestNote;
 
   /// C2: Batch-Aktion fuer mehrere Videos. action = confirm|reject|delete.
   static Future<int> batchVideos({

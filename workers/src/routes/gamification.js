@@ -3,6 +3,7 @@ import { frageKis } from '../lib/ki-kette.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 
+import { searchYouTube } from '../lib/youtube_search.js';
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
 // with the next group in the original order.
@@ -410,6 +411,19 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
             return errorResponse(`Modul '${moduleCode}' nicht gefunden`, 404, 'MODULE_NOT_FOUND');
           }
           const q = modArr[0].youtube_search_query || modArr[0].title || moduleCode;
+
+          // YouTube's own web search first (free, no key, no quota).
+
+          const yt = (await searchYouTube(q, { max: maxResults })).map((v) => ({
+
+            title: v.title, videoId: v.video_id, thumbnail: v.thumbnail_url,
+
+            channel: v.channel_title || '', description: v.description || '',
+
+          }));
+
+          if (yt.length > 0) return jsonResponse({ success: true, query: q, videos: yt });
+
 
           // Primary: Piped API (no key required)
           try {

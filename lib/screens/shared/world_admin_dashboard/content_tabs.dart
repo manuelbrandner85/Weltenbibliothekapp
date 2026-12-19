@@ -1739,7 +1739,10 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
     if (!mounted) return;
     setState(() => _suggestBusy = false);
     if (candidates.isEmpty) {
-      _snack('Keine Vorschläge gefunden', color: Colors.orange);
+      _snack(
+          WorldAdminServiceV162.lastVideoSuggestNote ??
+              'Keine Vorschläge gefunden',
+          color: Colors.orange);
       return;
     }
     await showModalBottomSheet<void>(

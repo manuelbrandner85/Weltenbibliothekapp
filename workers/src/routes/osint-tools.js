@@ -4,6 +4,7 @@ import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 import { USER_AGENT } from '../lib/research.js';
 
+import { searchYouTube } from '../lib/youtube_search.js';
 // Tools that this group answers before the table tools of the media group.
 export const OSINT_TOOL_PATHS = new Set(
   ['image-analysis', 'crypto', 'domain', 'phone', 'ai-detect', 'geo'].map((n) => `/api/tools/${n}`),
@@ -467,6 +468,14 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
       const q = url.searchParams.get('q') || '';
       const max = parseInt(url.searchParams.get('max') || '6', 10);
       if (!q) return jsonResponse({ items: [] });
+
+      // YouTube's own web search first (free, no key, no quota).
+      const yt = (await searchYouTube(`${q} deutsch`, { max })).map((v) => ({
+        videoId: v.video_id, title: v.title, channel: v.channel_title || '',
+        thumbnail: v.thumbnail_url, published: '', description: v.description || '',
+        isSubtitled: false,
+      }));
+      if (yt.length > 0) return jsonResponse({ items: yt });
 
       // Primär: Piped API (kostenlos, kein API-Key) ─────────────
       try {

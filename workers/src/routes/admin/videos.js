@@ -5,6 +5,7 @@ import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 import { WORKSHOP_BRANCHES, normWorld } from '../../lib/workshop.js';
 
+import { searchYouTube } from '../../lib/youtube_search.js';
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
 // with the next group in the original order.
@@ -277,7 +278,8 @@ export async function handleAdminVideos(request, env, ctx, url, path, method, ca
             return errorResponse('Suchbegriff erforderlich', 400, 'missing_query');
           }
 
-          let videos = [];
+          // 0) YouTube's own web search (free, no key, no quota).
+          let videos = await searchYouTube(q, { max: maxResults });
 
           // 1) Piped API (kostenlos, kein API-Key). Mehrere Spiegel, da
           //    einzelne Instanzen zeitweise down/rate-limited sein koennen.
@@ -286,7 +288,7 @@ export async function handleAdminVideos(request, env, ctx, url, path, method, ca
             'https://pipedapi.adminforge.de',
             'https://api-piped.mha.fi',
           ];
-          for (const host of pipedHosts) {
+          for (const host of (videos.length ? [] : pipedHosts)) {
             try {
               const pr = await fetch(
                 `${host}/search?q=${encodeURIComponent(q)}&filter=videos`,
@@ -378,6 +380,12 @@ export async function handleAdminVideos(request, env, ctx, url, path, method, ca
           // Findet 1 noch nicht vorhandenes Video fuer eine Suche.
           // 1) Piped (kostenlos), 2) YouTube Data API (Fallback wenn Key gesetzt).
           const searchOne = async (q) => {
+            for (const v of await searchYouTube(q, { max: 10 })) {
+              if (!existIds.has(v.video_id)) {
+                return { video_id: v.video_id, title: v.title, thumbnail_url: v.thumbnail_url,
+                  channel_title: v.channel_title, query: q };
+              }
+            }
             for (const host of pipedHosts) {
               try {
                 const pr = await fetch(`${host}/search?q=${encodeURIComponent(q)}&filter=videos`,
@@ -425,7 +433,8 @@ export async function handleAdminVideos(request, env, ctx, url, path, method, ca
           }
           // Diagnose-Hinweis wenn gar nichts gefunden (Piped down + kein YT-Key).
           const note = candidates.length === 0
-            ? (env.YOUTUBE_API_KEY ? 'Keine neuen Treffer' : 'Piped nicht erreichbar und kein YOUTUBE_API_KEY gesetzt')
+            ? (queries.length === 0 ? 'Die KI hat keine Suchbegriffe geliefert.'
+              : 'Keine neuen Videos gefunden: alle Treffer sind schon im Archiv oder YouTube war nicht erreichbar.')
             : null;
           return jsonResponse({ success: true, world, candidates, note });
         } catch (e) { return errorResponse(`Video-KI-Vorschlag-Fehler: ${e.message}`); }
