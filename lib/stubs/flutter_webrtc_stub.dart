@@ -26,4 +26,17 @@ class Helper {
 
   /// No camera zoom in the web check build.
   static Future<void> setZoom(Object? track, double zoom) async {}
+
+  /// Phone audio settings exist only on Android.
+  static Future<void> setAndroidAudioConfiguration(
+      AndroidAudioConfiguration config) async {}
+
+  static Future<void> clearAndroidCommunicationDevice() async {}
+}
+
+/// Web stand-in for the Android audio presets.
+class AndroidAudioConfiguration {
+  const AndroidAudioConfiguration._();
+  static const communication = AndroidAudioConfiguration._();
+  static const media = AndroidAudioConfiguration._();
 }

@@ -24,6 +24,7 @@ import 'package:http/http.dart' as http;
 import 'package:livekit_client/livekit_client.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart'
     if (dart.library.html) '../stubs/flutter_webrtc_stub.dart' as rtc;
+import 'package:audioplayers/audioplayers.dart' as ap;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -626,6 +627,10 @@ class LiveKitCallService extends ChangeNotifier {
       // Creds sind public (auch im Repo) — abuse-mitigated via coturn
       // Rate-Limits + denied-peer-ip für private Subnetze.
       // L10: ICE-Gathering-Duration messen für Diagnose
+      // Phone audio in call mode before connecting: the call stream, voice
+      // processing of the phone and the volume keys work on the call.
+      await _usePhoneCallAudio();
+
       final iceStart = DateTime.now();
 
       await room
@@ -1211,6 +1216,10 @@ class LiveKitCallService extends ChangeNotifier {
     }
     _room = null;
     _connectionState = LiveKitConnectionState.disconnected;
+    // Without this the phone stays in call mode after the call: other apps
+    // (voice messages, recorders) then record nothing or very quietly.
+    LiveAudioState.release(this);
+    await _givePhoneAudioBack();
     _roomName = null;
     _world = null;
     _errorMessage = null;
@@ -2193,9 +2202,49 @@ class LiveKitCallService extends ChangeNotifier {
     return s.replaceFirst('Exception: ', '');
   }
 
+  /// Android: call mode for the microphone and the speaker.
+  Future<void> _usePhoneCallAudio() async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    try {
+      await rtc.Helper.setAndroidAudioConfiguration(
+          rtc.AndroidAudioConfiguration.communication);
+    } catch (e) {
+      if (kDebugMode) debugPrint('⚠️ call audio mode: $e');
+    }
+  }
+
+  /// Android: back to normal phone audio once no call is running any more,
+  /// so other apps get the microphone and the normal mode again.
+  Future<void> _givePhoneAudioBack() async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    if (LiveAudioState.active) return;
+    try {
+      await rtc.Helper.clearAndroidCommunicationDevice();
+    } catch (e) {
+      if (kDebugMode) debugPrint('⚠️ clear call device: $e');
+    }
+    // audioplayers applies the stored context on the next call, so it is set
+    // twice: the second call puts normal mode and the earpiece default back.
+    final normal = ap.AudioContext(
+      android: const ap.AudioContextAndroid(
+        isSpeakerphoneOn: false,
+        stayAwake: false,
+        audioFocus: ap.AndroidAudioFocus.none,
+        audioMode: ap.AndroidAudioMode.normal,
+      ),
+    );
+    try {
+      await ap.AudioPlayer.global.setAudioContext(normal);
+      await ap.AudioPlayer.global.setAudioContext(normal);
+    } catch (e) {
+      if (kDebugMode) debugPrint('⚠️ normal audio mode: $e');
+    }
+  }
+
   @override
   void dispose() {
     LiveAudioState.release(this);
+    unawaited(_givePhoneAudioBack());
     _focusTimer?.cancel();
     _stopDurationTimer();
     _cancelTokenRefresh();
