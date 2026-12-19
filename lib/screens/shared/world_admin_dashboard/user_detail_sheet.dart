@@ -144,7 +144,8 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
     }
     if (!mounted) return;
     setState(() => _linking = false);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
     await _load();
   }
 
@@ -185,8 +186,8 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
             caseSensitive: false)
         .hasMatch(uid);
     if (!valid) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Das ist keine gültige Anmelde-ID.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Das ist keine gültige Anmelde-ID.')));
       return;
     }
     await _link(uid);
@@ -197,8 +198,8 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 16),
-        _SectionLabel('Altes Profil verknüpfen', Icons.link_rounded,
-            widget.accentBright),
+        _SectionLabel(
+            'Altes Profil verknüpfen', Icons.link_rounded, widget.accentBright),
         const SizedBox(height: 6),
         const Text(
           'Dieses Profil stammt aus der Zeit vor der Anmeldung und gehört '

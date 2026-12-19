@@ -47,10 +47,10 @@ class ProfileSyncService {
 
   static void _noteSaveError(Object e) {
     final text = e.toString();
-    lastSyncNotice = text.contains('einmalig verknüpft') ||
-            text.contains('link_required')
-        ? linkRequiredText
-        : null;
+    lastSyncNotice =
+        text.contains('einmalig verknüpft') || text.contains('link_required')
+            ? linkRequiredText
+            : null;
   }
 
   /// The old client-made device id (`user_<ts>_<rand>`), or null.
