@@ -51,7 +51,7 @@ class _StatusView extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: WbDesign.textTertiary,
-                fontSize: 14,
+                fontSize: kLiveTextSize,
                 height: 1.5,
               ),
             ),
@@ -395,7 +395,8 @@ void _showParticipantSheet(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
     isScrollControlled: true,
-    builder: (_) => SingleChildScrollView(
+    builder: (_) => LiveTextTheme(
+        child: SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
         child: Column(
@@ -415,7 +416,7 @@ void _showParticipantSheet(
               child: Text(name,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 14,
+                    fontSize: kLiveTextSize,
                     fontWeight: FontWeight.w600,
                   )),
             ),
@@ -508,7 +509,7 @@ void _showParticipantSheet(
           ],
         ),
       ),
-    ),
+    )),
   );
 }
 
@@ -735,7 +736,8 @@ class _VolumeRow extends ConsumerWidget {
           child: Text('${(v * 100).round()} %',
               textAlign: TextAlign.right,
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.7), fontSize: 13)),
+                  color: Colors.white.withValues(alpha: 0.7),
+                  fontSize: kLiveMetaSize)),
         ),
       ],
     );
@@ -779,7 +781,8 @@ class _LeadActions extends StatelessWidget {
           dense: true,
           leading: Icon(icon, color: gold),
           title: Text(title,
-              style: const TextStyle(color: Colors.white, fontSize: 15)),
+              style: const TextStyle(
+                  color: Colors.white, fontSize: kLiveTextSize)),
           onTap: onTap,
         );
 

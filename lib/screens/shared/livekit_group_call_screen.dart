@@ -49,6 +49,7 @@ import '../../widgets/cowatch_panel.dart';
 import '../../widgets/incall_chat_panel.dart';
 import '../../widgets/live_caption_overlay.dart';
 import '../../widgets/live/live_picture.dart';
+import '../../widgets/live/live_text.dart';
 import '../../widgets/live/live_stream_header.dart' show liveWorldIcon;
 import '../../widgets/live/live_tools_panels.dart';
 import '../../widgets/live/live_world_panels.dart';
@@ -290,12 +291,15 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
             style: TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.bold,
-              fontSize: 16,
+              fontSize: kLiveTextSize,
             ),
           ),
           content: Text(
             'Möchtest du den laufenden Anruf wirklich verlassen?',
-            style: TextStyle(color: WbDesign.textSecondary, height: 1.5),
+            style: TextStyle(
+                color: WbDesign.textSecondary,
+                fontSize: kLiveTextSize,
+                height: 1.5),
           ),
           actions: [
             TextButton(

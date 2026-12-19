@@ -148,7 +148,8 @@ class _TopBar extends StatelessWidget {
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (ctx) => ClipRRect(
+      builder: (ctx) => LiveTextTheme(
+          child: ClipRRect(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
@@ -468,7 +469,7 @@ class _TopBar extends StatelessWidget {
             ),
           ),
         ),
-      ),
+      )),
     );
   }
 
@@ -574,7 +575,7 @@ class _TopBar extends StatelessWidget {
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (ctx) => StatefulBuilder(
+      builder: (ctx) => LiveTextTheme(child: StatefulBuilder(
         builder: (ctx, setSheet) {
           final bgOn = sound.soundscapeEnabled;
           final heilOn = sound.heilEnabled;
@@ -654,7 +655,7 @@ class _TopBar extends StatelessWidget {
                               'Nur du hörst es.',
                               style: TextStyle(
                                 color: WbDesign.textSecondary,
-                                fontSize: 14,
+                                fontSize: kLiveTextSize,
                               ),
                             ),
                             onChanged: (_) async {
@@ -673,7 +674,7 @@ class _TopBar extends StatelessWidget {
                                         : 'Heil-Frequenz',
                                     style: const TextStyle(
                                       color: Colors.white,
-                                      fontSize: 15,
+                                      fontSize: kLiveTextSize,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -688,7 +689,7 @@ class _TopBar extends StatelessWidget {
                                       'Aus',
                                       style: TextStyle(
                                         color: WbDesign.textTertiary,
-                                        fontSize: 14,
+                                        fontSize: kLiveTextSize,
                                       ),
                                     ),
                                   ),
@@ -718,7 +719,7 @@ class _TopBar extends StatelessWidget {
                                   child: Row(
                                     children: [
                                       SizedBox(
-                                        width: 60,
+                                        width: 64,
                                         child: Text(
                                           entry.label,
                                           style: TextStyle(
@@ -726,7 +727,7 @@ class _TopBar extends StatelessWidget {
                                                 ? accent
                                                 : Colors.white,
                                             fontWeight: FontWeight.bold,
-                                            fontSize: 14,
+                                            fontSize: kLiveTextSize,
                                           ),
                                         ),
                                       ),
@@ -736,7 +737,7 @@ class _TopBar extends StatelessWidget {
                                           entry.description,
                                           style: TextStyle(
                                             color: WbDesign.textSecondary,
-                                            fontSize: 14,
+                                            fontSize: kLiveTextSize,
                                           ),
                                         ),
                                       ),
@@ -761,7 +762,7 @@ class _TopBar extends StatelessWidget {
             ),
           );
         },
-      ),
+      )),
     );
   }
 
@@ -1152,7 +1153,7 @@ class _MoreOptionTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: active ? accent : Colors.white,
-                      fontSize: 14,
+                      fontSize: kLiveTextSize,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -1163,7 +1164,7 @@ class _MoreOptionTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: WbDesign.textSecondary,
-                      fontSize: 14,
+                      fontSize: kLiveTextSize,
                     ),
                   ),
                 ],
@@ -1202,7 +1203,7 @@ class _MoreSectionHeader extends StatelessWidget {
           label,
           style: TextStyle(
             color: WbDesign.textTertiary,
-            fontSize: 14,
+            fontSize: kLiveTextSize,
             fontWeight: FontWeight.w700,
             letterSpacing: 0,
           ),

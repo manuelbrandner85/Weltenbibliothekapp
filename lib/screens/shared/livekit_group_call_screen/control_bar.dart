@@ -225,7 +225,8 @@ void _showReactionsPicker(
   showModalBottomSheet(
     context: context,
     backgroundColor: Colors.transparent,
-    builder: (ctx) => ClipRRect(
+    builder: (ctx) => LiveTextTheme(
+        child: ClipRRect(
       borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
@@ -285,7 +286,7 @@ void _showReactionsPicker(
           ),
         ),
       ),
-    ),
+    )),
   );
 }
 
