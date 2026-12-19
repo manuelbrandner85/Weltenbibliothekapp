@@ -62,7 +62,12 @@ void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     GoogleFonts.config.allowRuntimeFetching = false;
-    SharedPreferences.setMockInitialValues({});
+    // Returning user: first-launch tour and tutorial already seen, so the
+    // start screen itself is pictured.
+    SharedPreferences.setMockInitialValues({
+      'mentor_tour_completed': true,
+      'tutorial_shown': true,
+    });
     for (final family in [
       'Roboto',
       'Inter',
