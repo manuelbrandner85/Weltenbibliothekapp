@@ -304,6 +304,8 @@ const List<QuizQuestion> _kQuestions = <QuizQuestion>[
   ),
 ];
 
+enum _ScreenPhase { intro, quiz, result }
+
 class RealitaetsHopperScreen extends StatefulWidget {
   const RealitaetsHopperScreen({super.key});
 
