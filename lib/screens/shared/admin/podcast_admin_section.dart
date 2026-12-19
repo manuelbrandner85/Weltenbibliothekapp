@@ -691,7 +691,7 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
                     () => setState(() => _tone = t)),
             ]),
             if (_own) ...[
-              _label('Stimme (deine eigene, mit ▶ anhören)'),
+              _label('Stimme (deine eigene, runder Knopf = anhören)'),
               for (final s in podcastOwnVoices)
                 Row(children: [
                   _SampleButton(voice: s, color: c),
@@ -1991,8 +1991,8 @@ class _VoiceChoicePageState extends State<_VoiceChoicePage> {
                             fontWeight: FontWeight.w600)),
                     const SizedBox(height: 6),
                     const Text(
-                        'Mit ▶ hörst du jede Stimme sofort an. Tippe dann '
-                        'auf die Karte, um sie zu wählen.',
+                        'Mit dem runden Knopf hörst du jede Stimme sofort an. Tippe '
+                        'dann auf die Karte, um sie zu wählen.',
                         style: TextStyle(
                             color: Colors.white60, fontSize: 13, height: 1.5)),
                     const SizedBox(height: 16),
