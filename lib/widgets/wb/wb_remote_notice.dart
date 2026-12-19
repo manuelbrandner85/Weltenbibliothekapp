@@ -110,7 +110,9 @@ class _WbRemoteNoticeState extends State<WbRemoteNotice> {
                           const SizedBox(height: 3),
                           Text(n.text,
                               style: const TextStyle(
-                                  color: Colors.white, fontSize: 14, height: 1.35)),
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                  height: 1.35)),
                         ],
                       ),
                     ),

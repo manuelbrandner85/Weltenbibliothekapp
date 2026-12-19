@@ -88,6 +88,7 @@ class _UrsprungWorldWrapperState extends State<UrsprungWorldWrapper> {
     // (AdminDashboardButton) oben im World-Screen — kein FAB-Doppel.
     if (kDebugMode) debugPrint('👑 URSPRUNG → admin=$_isAdmin');
     // Admin notice (maintenance or this world's banner) on top.
-    return const WbRemoteNotice(world: 'ursprung', child: UrsprungWorldScreen());
+    return const WbRemoteNotice(
+        world: 'ursprung', child: UrsprungWorldScreen());
   }
 }
