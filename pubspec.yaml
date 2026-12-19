@@ -60,6 +60,7 @@ dependencies:
   http: 1.5.0
   xml: ^6.5.0  # RSS Feed parsing
   crypto: ^3.0.3  # Hashing for image consistency
+  image: ^4.5.4  # Bildwerkstatt: decode, resize, encode on the device
   pointycastle: ^4.0.0  # ECDSA check of the signed update manifest
   url_launcher: ^6.3.1  # URL Launcher (Web-kompatibel)
   shorebird_code_push: ^2.0.5  # 🔔 OTA-Patch-Status (Patch-Ready-Dialog)

@@ -2,9 +2,11 @@
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../../data/erklaert/erklaert_modell.dart';
+import '../../../services/frei/frei_links.dart';
 import '../../../services/osint_history_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -27,6 +29,13 @@ import 'economic_indicators_screen.dart';
 import 'email_osint_tool.dart';
 import 'eu_parliament_tracker_screen.dart';
 import 'flight_tracker_screen.dart';
+import 'frei/bildwerkstatt_tools.dart';
+import 'frei/film_tool.dart';
+import 'frei/frei_lesen_screens.dart';
+import 'frei/freie_programme_tool.dart';
+import 'frei/gestalten_tools.dart';
+import 'frei/passwort_tool.dart';
+import 'frei/rechner_tool.dart';
 import 'gdelt_tone_screen.dart';
 import 'geo_analysis_tool.dart';
 import 'image_analysis_tool.dart';
@@ -123,6 +132,13 @@ final kMaterieTools = <MaterieToolTile>[
             'lesen kannst. Die meisten sind auf Englisch, deshalb finden '
             'englische Wörter mehr.',
         (_) => const ResearchArchiveScreen(roomId: 'recherche'),
+      ),
+      MaterieTool(
+        'frei_studien',
+        'Offene Zeitschriften',
+        'Sucht in offenen Fachzeitschriften (DOAJ) und bei Vorabdrucken '
+            '(arXiv). Alles darfst du ganz und kostenlos lesen.',
+        (q) => FreieStudienTool(query: q),
       ),
       MaterieTool(
         'gesundheit',
@@ -349,10 +365,18 @@ final kMaterieTools = <MaterieToolTile>[
         'Seekabel',
         'Karte der Kabel am Meeresgrund, über die fast der gesamte '
             'Datenverkehr zwischen den Kontinenten läuft.',
-        (_) => const _WebPageTool(
+        (_) => const MaterieWebSeite(
           'Seekabel',
           'https://www.submarinecablemap.com',
         ),
+      ),
+      MaterieTool(
+        'passwort',
+        'Passwort',
+        'Prüft, ob ein Passwort in einem bekannten Datenleck steckt. Das '
+            'Passwort verlässt dein Handy nicht: Abgefragt werden nur fünf '
+            'Zeichen eines daraus berechneten Prüfwerts.',
+        (_) => const PasswortTool(),
       ),
     ],
   ),
@@ -391,6 +415,152 @@ final kMaterieTools = <MaterieToolTile>[
             'darauf setzen. Quelle: Polymarket. Hier kannst du nur lesen, '
             'nicht wetten.',
         (_) => const PredictionMarketsScreen(),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'frei_lesen',
+    Icons.menu_book_rounded,
+    'Frei lesen',
+    'Bücher, Artikel und PDFs, legal und kostenlos',
+    [
+      MaterieTool(
+        'frei_artikel',
+        'Artikel frei',
+        'Füge den Link oder die DOI eines Artikels ein. Du bekommst eine '
+            'freie, erlaubte Fassung, falls es eine gibt, oder eine '
+            'gespeicherte Kopie im Internet-Archiv. Bezahlschranken werden '
+            'nicht umgangen.',
+        (q) => ArtikelFreiTool(query: q),
+      ),
+      MaterieTool(
+        'frei_buecher',
+        'Bücher',
+        'Sucht ganze Bücher, die frei sind oder kostenlos ausgeliehen werden '
+            'dürfen: Project Gutenberg, Open Library und Internet Archive.',
+        (q) => FreieBuecherTool(query: q),
+      ),
+      MaterieTool(
+        'frei_pdf',
+        'PDFs',
+        'Zeigt nur Bücher und Studien, die du direkt und erlaubt als PDF '
+            'laden kannst.',
+        (q) => FreiePdfTool(query: q),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'freie_kultur',
+    Icons.movie_filter_outlined,
+    'Freie Kultur',
+    'Archiv, Hörbücher und wo ein Film läuft',
+    [
+      MaterieTool(
+        'filme',
+        'Wo läuft das?',
+        'Gib einen Film oder eine Serie ein. Du siehst Streamingdienste laut '
+            'Wikidata, die Mediatheken von ARD, ZDF und arte und alte Filme, '
+            'die frei im Internet Archive liegen.',
+        (q) => FilmFinderTool(query: q),
+      ),
+      MaterieTool(
+        'hoerbuecher',
+        'Hörbücher',
+        'Gemeinfreie Bücher, von Freiwilligen vorgelesen, von LibriVox und '
+            'aus dem Internet Archive.',
+        (q) => HoerbuecherTool(query: q),
+      ),
+      MaterieTool(
+        'archiv',
+        'Internet Archive',
+        'Durchsucht Texte, Filme und Tonaufnahmen im Internet Archive.',
+        (q) => ArchivSucheTool(query: q),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'rechnen',
+    Icons.calculate_outlined,
+    'Rechnen',
+    'Aufgaben, Prozente, Einheiten',
+    [
+      MaterieTool(
+        'rechner',
+        'Rechner',
+        'Schreib eine Aufgabe wie „19 % von 249“ oder „5 km in Meilen“. '
+            'Der Rechner arbeitet auf deinem Handy, ohne Internet.',
+        (q) => RechnerTool(query: q),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'bildwerkstatt',
+    Icons.tune_rounded,
+    'Bildwerkstatt',
+    'Bearbeiten, verkleinern, freistellen',
+    [
+      MaterieTool(
+        'bild_bearbeiten',
+        'Bearbeiten',
+        'Helligkeit, Kontrast, Farben, Filter, Drehen und Zuschneiden. Das '
+            'Foto bleibt auf deinem Handy.',
+        (_) => const BildBearbeitenTool(),
+      ),
+      MaterieTool(
+        'bild_verkleinern',
+        'Verkleinern',
+        'Macht Fotos kleiner. Du siehst vorher, wie groß die Datei wird.',
+        (_) => const BildVerkleinernTool(),
+      ),
+      MaterieTool(
+        'freistellen',
+        'Freistellen',
+        'Entfernt einen ruhigen Hintergrund wie eine Wand oder den Himmel. '
+            'Tippe auf Reste, um sie auch zu entfernen.',
+        (_) => const FreistellenTool(),
+      ),
+      MaterieTool(
+        'wegmalen',
+        'Wegmalen',
+        'Male über etwas Störendes. Die Stelle wird aus der Umgebung '
+            'aufgefüllt.',
+        (_) => const WegmalenTool(),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'gestalten',
+    Icons.image_outlined,
+    'Gestalten',
+    'Code als Bild, Mockups',
+    [
+      MaterieTool(
+        'code_bild',
+        'Code als Bild',
+        'Macht aus Programmcode ein schönes Bild zum Teilen.',
+        (_) => const CodeBildTool(),
+      ),
+      MaterieTool(
+        'mockup',
+        'Mockup',
+        'Setzt einen Screenshot oder ein Foto in ein Handy, einen Laptop, '
+            'einen Bilderrahmen oder als Poster an die Wand.',
+        (_) => const MockupTool(),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'programme',
+    Icons.apps_rounded,
+    'Freie Programme',
+    'Kostenlose Alternativen zu bekannten Programmen',
+    [
+      MaterieTool(
+        'freie_programme',
+        'Freie Programme',
+        'Gib ein Programm ein, das du kennst. Du bekommst freie Alternativen '
+            'ohne Abo, mit offenem Quelltext.',
+        (q) => FreieProgrammeTool(query: q),
       ),
     ],
   ),
@@ -743,16 +913,21 @@ class _MaterieToolHistoryScreenState extends State<MaterieToolHistoryScreen> {
 }
 
 /// A public web page shown inside the app.
-class _WebPageTool extends StatefulWidget {
-  const _WebPageTool(this.title, this.url);
+class MaterieWebSeite extends StatefulWidget {
+  const MaterieWebSeite(this.title, this.url, {super.key, this.nurHosts});
   final String title;
   final String url;
 
+  /// When set, only https pages of these hosts (and their subdomains) open
+  /// here; other links go to the system browser. Used for links that come
+  /// from third-party answers.
+  final Set<String>? nurHosts;
+
   @override
-  State<_WebPageTool> createState() => _WebPageToolState();
+  State<MaterieWebSeite> createState() => _MaterieWebSeiteState();
 }
 
-class _WebPageToolState extends State<_WebPageTool> {
+class _MaterieWebSeiteState extends State<MaterieWebSeite> {
   late final WebViewController _ctrl;
   bool _loading = true;
   bool _failed = false;
@@ -763,6 +938,23 @@ class _WebPageToolState extends State<_WebPageTool> {
     _ctrl = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(NavigationDelegate(
+        onNavigationRequest: (r) {
+          final hosts = widget.nurHosts;
+          if (hosts == null) return NavigationDecision.navigate;
+          if (hostErlaubt(r.url, hosts)) return NavigationDecision.navigate;
+          // Frames of other sites may load only over https; main pages of
+          // other sites open outside, other schemes never.
+          if (!r.isMainFrame) {
+            return r.url.startsWith('https://')
+                ? NavigationDecision.navigate
+                : NavigationDecision.prevent;
+          }
+          if (externErlaubt(r.url)) {
+            launchUrl(Uri.parse(r.url), mode: LaunchMode.externalApplication)
+                .catchError((Object _) => false);
+          }
+          return NavigationDecision.prevent;
+        },
         onPageFinished: (_) {
           if (mounted) setState(() => _loading = false);
         },
