@@ -208,7 +208,8 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
   @override
   Widget build(BuildContext context) {
     final accent = context.wb.palette(widget.world).primary;
-    final topics = _trending.isEmpty ? (_topics[widget.world] ?? const <String>[])
+    final topics = _trending.isEmpty
+        ? (_topics[widget.world] ?? const <String>[])
         : _trending;
     return WBSubPage(
       world: widget.world,
@@ -220,17 +221,17 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
             const Expanded(child: WbSectionHeader(label: 'Artikel')),
             if (_alerts.contains(widget.world))
               IconButton(
-              tooltip: _subscribed
-                  ? 'Nicht mehr benachrichtigen'
-                  : 'Bei neuen Artikeln benachrichtigen',
-              icon: Icon(
-                _subscribed
-                    ? Icons.notifications_active
-                    : Icons.notifications_none,
-                color: accent,
+                tooltip: _subscribed
+                    ? 'Nicht mehr benachrichtigen'
+                    : 'Bei neuen Artikeln benachrichtigen',
+                icon: Icon(
+                  _subscribed
+                      ? Icons.notifications_active
+                      : Icons.notifications_none,
+                  color: accent,
+                ),
+                onPressed: _toggleSubscription,
               ),
-              onPressed: _toggleSubscription,
-            ),
           ],
         ),
         if (_loading)

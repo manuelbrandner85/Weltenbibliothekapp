@@ -84,8 +84,7 @@ class UrsprungHomeTab extends StatelessWidget {
           icon: Icons.menu_book_rounded,
           label: 'Bibliothek',
           sub: 'Verborgenes Wissen als Lehre',
-          onTap: () =>
-              go(const LehreBibliothekScreen(world: WBWorld.ursprung)),
+          onTap: () => go(const LehreBibliothekScreen(world: WBWorld.ursprung)),
         ),
         WBWay(
           photo: wbToolPhoto('ursprung_entdecken'),
