@@ -28,9 +28,9 @@ const _worldColors = {
 
 const _statusNames = {
   'entwurf': 'Entwurf',
-  'skript': 'Skript bereit',
+  'skript': 'Noch keine MP3',
   'vertonung': 'Wird vertont …',
-  'fertig': 'Vertont, nicht freigegeben',
+  'fertig': 'MP3 da, nicht freigegeben',
   'freigegeben': 'Freigegeben',
   'zurueckgezogen': 'Zurückgezogen',
   'fehler': 'Fehler',
