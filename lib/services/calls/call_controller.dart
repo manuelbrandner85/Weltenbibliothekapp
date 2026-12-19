@@ -11,6 +11,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../config/api_config.dart';
 import '../../core/app_navigator_key.dart';
 import 'call_api.dart';
+import 'call_reminders.dart';
 import 'call_ringer.dart';
 import 'call_session.dart';
 
@@ -270,6 +271,12 @@ class CallController {
   Future<void> open(CallRequest request) async {
     final builder = screenBuilder;
     if (builder == null) return;
+    if (request.targets.isNotEmpty) {
+      // Called back: a planned reminder for these people is done.
+      unawaited(CallReminders.instance
+          .doneWith(request.targets.map((m) => m.id))
+          .catchError((Object _) {}));
+    }
     for (var i = 0; i < 50; i++) {
       final nav = appNavigatorKey.currentState;
       if (nav != null) {

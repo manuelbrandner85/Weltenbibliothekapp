@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../services/calls/call_api.dart';
+import '../../services/calls/call_favourites.dart';
 import '../../services/livestream_invite_service.dart';
 import 'call_screen.dart' show CallAvatar;
 
@@ -14,6 +15,7 @@ Future<List<CallMember>?> showCallPeopleSheet(
   Set<String> exclude = const {},
   bool multiple = true,
   LivestreamInviteService? people,
+  CallFavourites? favourites,
 }) =>
     showModalBottomSheet<List<CallMember>>(
       context: context,
@@ -26,6 +28,7 @@ Future<List<CallMember>?> showCallPeopleSheet(
         exclude: exclude,
         multiple: multiple,
         people: people ?? LivestreamInviteService.instance,
+        favourites: favourites ?? CallFavourites.instance,
       ),
     );
 
@@ -36,11 +39,15 @@ class CallPeopleSheet extends StatefulWidget {
     required this.exclude,
     required this.multiple,
     required this.people,
+    required this.favourites,
   });
   final String title;
   final Set<String> exclude;
   final bool multiple;
   final LivestreamInviteService people;
+
+  /// Starred people, shown on top with a star to change it.
+  final CallFavourites favourites;
 
   @override
   State<CallPeopleSheet> createState() => _CallPeopleSheetState();
@@ -58,11 +65,29 @@ class _CallPeopleSheetState extends State<CallPeopleSheet> {
   @override
   void initState() {
     super.initState();
+    widget.favourites.people.addListener(_onFavs);
+    widget.favourites.loadLocal().then((_) => _onFavs());
     _load('');
+  }
+
+  void _onFavs() {
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _star(InviteUser u) async {
+    try {
+      await widget.favourites.toggle(
+          FavouritePerson(id: u.userId, name: u.username, avatar: u.avatarUrl));
+    } on CallError catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.maybeOf(context)
+          ?.showSnackBar(SnackBar(content: Text(e.message)));
+    }
   }
 
   @override
   void dispose() {
+    widget.favourites.people.removeListener(_onFavs);
     _debounce?.cancel();
     _query.dispose();
     super.dispose();
@@ -159,19 +184,7 @@ class _CallPeopleSheetState extends State<CallPeopleSheet> {
                 ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 14, 20, 4),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  searching ? 'Suchergebnis' : 'Gerade in der App',
-                  style: const TextStyle(
-                      color: Color(0xFFE8C98A),
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600),
-                ),
-              ),
-            ),
+            const SizedBox(height: 8),
             Expanded(child: _body(searching)),
             if (widget.multiple && _picked.isNotEmpty)
               SafeArea(
@@ -183,7 +196,7 @@ class _CallPeopleSheetState extends State<CallPeopleSheet> {
                     height: 52,
                     child: FilledButton.icon(
                       style: FilledButton.styleFrom(
-                          backgroundColor: const Color(0xFF3DDC84),
+                          backgroundColor: const Color(0xFFE8C98A),
                           foregroundColor: const Color(0xFF0E0B16)),
                       onPressed: () => _done(_picked.values.toList()),
                       icon: const Icon(Icons.phone_in_talk_rounded),
@@ -200,71 +213,126 @@ class _CallPeopleSheetState extends State<CallPeopleSheet> {
     );
   }
 
+  /// Starred people first (when not searching), then the online list.
+  List<InviteUser> _favourites() => widget.favourites.people.value
+      .where((f) => !widget.exclude.contains(f.id))
+      .map((f) => InviteUser(
+          userId: f.id,
+          username: f.name,
+          avatarUrl: f.avatar,
+          isOnline: _list.any((u) => u.userId == f.id && u.isOnline)))
+      .toList();
+
+  Widget _label(String text) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+        child: Text(text,
+            style: const TextStyle(
+                color: Color(0x80F4EFE6),
+                fontSize: 13,
+                fontWeight: FontWeight.w500)),
+      );
+
   Widget _body(bool searching) {
-    if (_loading) {
+    final favs = searching ? const <InviteUser>[] : _favourites();
+    final favIds = favs.map((f) => f.userId).toSet();
+    final rest = _list.where((u) => !favIds.contains(u.userId)).toList();
+    if (_loading && favs.isEmpty) {
       return const Center(
           child: CircularProgressIndicator(color: Color(0xFFE8C98A)));
     }
-    if (_list.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(28),
-          child: Text(
-            searching
-                ? 'Niemand mit diesem Namen gefunden.'
-                : _failed
-                    ? 'Gerade ist niemand online. Suche oben nach einem Namen – angerufen werden kann jeder, auch wenn die App zu ist.'
-                    : 'Niemand gefunden.',
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white70, height: 1.4),
-          ),
-        ),
-      );
-    }
-    return ListView.builder(
+    final empty = rest.isEmpty && !_loading
+        ? Padding(
+            padding: const EdgeInsets.all(28),
+            child: Text(
+              searching
+                  ? 'Niemand mit diesem Namen gefunden.'
+                  : _failed
+                      ? 'Gerade ist niemand online. Suche oben nach einem Namen. Angerufen werden kann jeder, auch wenn die App zu ist.'
+                      : 'Niemand gefunden.',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white70, height: 1.4),
+            ),
+          )
+        : null;
+    return ListView(
       padding: const EdgeInsets.only(bottom: 8),
-      itemCount: _list.length,
-      itemBuilder: (_, i) {
-        final u = _list[i];
-        final picked = _picked.containsKey(u.userId);
-        return ListTile(
-          leading: Stack(
-            children: [
-              CallAvatar(name: u.username, url: u.avatarUrl, size: 44),
-              if (u.isOnline)
-                Positioned(
-                  right: 0,
-                  bottom: 0,
-                  child: Container(
-                    width: 12,
-                    height: 12,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF3DDC84),
-                      shape: BoxShape.circle,
-                      border:
-                          Border.all(color: const Color(0xFF15111D), width: 2),
-                    ),
-                  ),
+      children: [
+        if (favs.isNotEmpty) ...[
+          _label('Favoriten'),
+          for (final u in favs) _person(u, true),
+        ],
+        _label(searching ? 'Suchergebnis' : 'Gerade in der App'),
+        if (_loading)
+          const Padding(
+            padding: EdgeInsets.all(24),
+            child: Center(
+                child: CircularProgressIndicator(color: Color(0xFFE8C98A))),
+          )
+        else if (empty != null)
+          empty
+        else
+          for (final u in rest) _person(u, widget.favourites.isFavourite(u.userId)),
+      ],
+    );
+  }
+
+  Widget _person(InviteUser u, bool favourite) {
+    final picked = _picked.containsKey(u.userId);
+    return ListTile(
+      leading: Stack(
+        children: [
+          CallAvatar(name: u.username, url: u.avatarUrl, size: 44),
+          if (u.isOnline)
+            Positioned(
+              right: 0,
+              bottom: 0,
+              child: Container(
+                width: 12,
+                height: 12,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF3DDC84),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: const Color(0xFF15111D), width: 2),
                 ),
-            ],
+              ),
+            ),
+        ],
+      ),
+      title: Text(u.username,
+          style: const TextStyle(
+              color: Colors.white, fontWeight: FontWeight.w500)),
+      subtitle: Text(
+          u.isOnline ? 'Gerade online' : 'Bekommt den Anruf aufs Handy',
+          style: const TextStyle(color: Colors.white54, fontSize: 12)),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            tooltip: favourite ? 'Aus den Favoriten nehmen' : 'Zu den Favoriten',
+            onPressed: () => _star(u),
+            icon: Icon(
+                favourite ? Icons.star_rounded : Icons.star_border_rounded,
+                size: 22,
+                color: favourite
+                    ? const Color(0xFFE8C98A)
+                    : const Color(0x80F4EFE6)),
           ),
-          title: Text(u.username,
-              style: const TextStyle(
-                  color: Colors.white, fontWeight: FontWeight.w600)),
-          subtitle: Text(
-              u.isOnline ? 'Gerade online' : 'Bekommt den Anruf aufs Handy',
-              style: const TextStyle(color: Colors.white54, fontSize: 12)),
-          trailing: widget.multiple
-              ? Checkbox(
-                  value: picked,
-                  activeColor: const Color(0xFF3DDC84),
-                  onChanged: (_) => _toggle(u),
-                )
-              : const Icon(Icons.phone_in_talk_rounded,
-                  color: Color(0xFF3DDC84)),
-          onTap: () => widget.multiple ? _toggle(u) : _done([u]),
-        );
-      },
+          if (widget.multiple)
+            Checkbox(
+              value: picked,
+              activeColor: const Color(0xFFE8C98A),
+              checkColor: const Color(0xFF0E0B16),
+              onChanged: (_) => _toggle(u),
+            )
+          else
+            const Padding(
+              padding: EdgeInsets.only(right: 8),
+              child: Icon(Icons.phone_in_talk_rounded,
+                  color: Color(0xFFE8C98A)),
+            ),
+        ],
+      ),
+      onTap: () => widget.multiple ? _toggle(u) : _done([u]),
     );
   }
 

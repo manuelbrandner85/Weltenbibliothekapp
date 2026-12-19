@@ -210,6 +210,23 @@ class CallApi {
         .toList();
   }
 
+  /// Before ringing one person: 'dnd' (Nicht stören), 'live' (in a live
+  /// room) or 'free'. Never throws and never waits long: a failed check
+  /// must not stop a call, so it reads as 'free'.
+  Future<String> reach(String personId) async {
+    try {
+      final res = await _client
+          .get(_uri('reach', {'id': personId}), headers: _headers)
+          .timeout(const Duration(seconds: 3));
+      if (res.statusCode != 200) return 'free';
+      final d = json.decode(res.body);
+      final s = d is Map ? '${d['state'] ?? ''}' : '';
+      return s == 'dnd' || s == 'live' ? s : 'free';
+    } catch (_) {
+      return 'free';
+    }
+  }
+
   Future<bool> forget(String callId) async {
     final body = await _send(() => _client.post(_uri('forget'),
         headers: _headers, body: json.encode({'call_id': callId})));

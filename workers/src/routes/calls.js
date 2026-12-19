@@ -6,6 +6,7 @@ import { verifyAnonJwt } from '../lib/auth.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { sendDataToProfiles } from '../lib/push.js';
+import { accountIdOf, roomAdminJwt } from '../lib/live_lead.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const RING_SECONDS = 45;
@@ -14,7 +15,51 @@ const BUSY = 'Anrufe sind gerade nicht möglich. Bitte gleich noch einmal.';
 export const CALL_PATHS = [
   '/api/call/start', '/api/call/invite', '/api/call/answer', '/api/call/leave',
   '/api/call/state', '/api/call/history', '/api/call/forget', '/api/call/forget-all',
+  '/api/call/reach',
 ];
+
+/// The live room of every world (lib/services/live_room.dart).
+export const LIVE_ROOMS = ['materie', 'energie', 'ursprung', 'vorhang'].map((w) => `wb-${w}-live`);
+
+/// True when [target] is a visible participant of a live room.
+export function inLive(participants, target) {
+  return (Array.isArray(participants) ? participants : []).some((p) =>
+    p && typeof p.identity === 'string' && !p.permission?.hidden && !p.permission?.recorder
+      && accountIdOf(p.identity) === target);
+}
+
+/// What the caller is told before ringing: only a state, never details.
+/// "Nicht stören" wins over the live room: it is what the person chose.
+export function reachState({ quiet, live }) {
+  if (quiet === true) return 'dnd';
+  if (live === true) return 'live';
+  return 'free';
+}
+
+/// Whether [target] is in one of the world live rooms right now. Unknown
+/// (no LiveKit settings, server down) counts as not live.
+async function targetInLive(env, target) {
+  const apiKey = env.LIVEKIT_API_KEY;
+  const apiSecret = env.LIVEKIT_API_SECRET;
+  const base = (env.LIVEKIT_URL || '').replace(/^wss?:\/\//, 'https://');
+  if (!apiKey || !apiSecret || !base) return false;
+  const one = async (room) => {
+    try {
+      const jwt = await roomAdminJwt(apiKey, apiSecret, room, 'reach-check');
+      const r = await fetch(`${base}/twirp/livekit.RoomService/ListParticipants`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${jwt}` },
+        body: JSON.stringify({ room }),
+        signal: AbortSignal.timeout(2500),
+      });
+      if (!r.ok) return false;
+      return inLive((await r.json().catch(() => ({}))).participants, target);
+    } catch (_) {
+      return false;
+    }
+  };
+  return (await Promise.all(LIVE_ROOMS.map(one))).some(Boolean);
+}
 
 /// Up to [max] distinct profile ids from a request body.
 export function cleanTargets(list, max = 7) {
@@ -91,7 +136,8 @@ export async function mayJoinCall(env, identity, roomName) {
 
 export async function handleCallRoutes(request, env, ctx, url, path, method) {
   if (!CALL_PATHS.includes(path)) return NO_MATCH;
-  const isGet = path === '/api/call/state' || path === '/api/call/history';
+  const isGet = path === '/api/call/state' || path === '/api/call/history'
+    || path === '/api/call/reach';
   if (method !== (isGet ? 'GET' : 'POST')) return errorResponse('Methode nicht erlaubt', 405);
   if (!env.SUPABASE_SERVICE_ROLE_KEY) return errorResponse(BUSY, 503);
 
@@ -104,6 +150,21 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
       const lim = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '60', 10) || 60, 1), 200);
       const calls = await rpc(env, 'call_history', { p_me: me, p_limit: lim });
       return jsonResponse({ calls: Array.isArray(calls) ? calls : [] });
+    }
+    if (path === '/api/call/reach') {
+      // Before ringing: "Nicht stören" or in a live room. Only the state
+      // goes back. Limited per caller so nobody can watch someone.
+      const target = url.searchParams.get('id') || '';
+      if (!UUID_RE.test(target) || target === me) return jsonResponse({ state: 'free' });
+      if (env.LIVE_GUEST_LIMITER) {
+        const ok = await env.LIVE_GUEST_LIMITER.limit({ key: `reach:${me}` });
+        if (!ok.success) return jsonResponse({ state: 'free' });
+      }
+      const [quiet, live] = await Promise.all([
+        rpc(env, 'call_target_quiet', { p_target: target }).catch(() => false),
+        targetInLive(env, target),
+      ]);
+      return jsonResponse({ state: reachState({ quiet: quiet === true, live }) });
     }
     if (path === '/api/call/state') {
       const id = url.searchParams.get('id') || '';

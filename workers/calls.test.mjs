@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
 import worker from './api-worker.js';
-import { cleanTargets, isCallRoom, ringData } from './src/routes/calls.js';
+import { cleanTargets, inLive, isCallRoom, reachState, ringData } from './src/routes/calls.js';
 
 const realFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = realFetch; });
@@ -129,5 +129,71 @@ test('the whole call log can be emptied, only for me', async () => {
 
 test('emptying the call log needs a signed-in person', async () => {
   const res = await worker.fetch(new Request('https://w.test/api/call/forget-all', { method: 'POST' }), env(), ctx);
+  assert.equal(res.status, 401);
+});
+
+test('reachState: Nicht stoeren first, then live, else free', () => {
+  assert.equal(reachState({ quiet: true, live: true }), 'dnd');
+  assert.equal(reachState({ quiet: false, live: true }), 'live');
+  assert.equal(reachState({ quiet: false, live: false }), 'free');
+  assert.equal(reachState({}), 'free');
+});
+
+test('inLive finds the person, also signed in anonymously, never hidden ones', () => {
+  assert.equal(inLive([{ identity: YOU }], YOU), true);
+  assert.equal(inLive([{ identity: `anon-${YOU}` }], YOU), true);
+  assert.equal(inLive([{ identity: YOU, permission: { hidden: true } }], YOU), false);
+  assert.equal(inLive([{ identity: ME }], YOU), false);
+  assert.equal(inLive(null, YOU), false);
+});
+
+test('reach returns only a state and asks the database for Nicht stoeren', async () => {
+  const seen = [];
+  globalThis.fetch = async (url, init) => {
+    seen.push(String(url));
+    if (String(url).endsWith('/rest/v1/rpc/call_target_quiet')) {
+      assert.deepEqual(JSON.parse(init.body), { p_target: YOU });
+      return new Response('true', { status: 200 });
+    }
+    if (String(url).includes('ListParticipants')) {
+      return new Response(JSON.stringify({ participants: [{ identity: YOU }] }), { status: 200 });
+    }
+    throw new Error(`unexpected ${url}`);
+  };
+  const res = await worker.fetch(new Request(`https://w.test/api/call/reach?id=${YOU}`, {
+    headers: { 'X-Supabase-Token': await token(ME) },
+  }), env({ LIVEKIT_API_KEY: 'k', LIVEKIT_API_SECRET: 's', LIVEKIT_URL: 'wss://lk.test' }), ctx);
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { state: 'dnd' });
+  assert.equal(seen.filter((u) => u.includes('ListParticipants')).length, 4);
+});
+
+test('reach says live when only the live room matches', async () => {
+  globalThis.fetch = async (url, init) => {
+    if (String(url).endsWith('/rest/v1/rpc/call_target_quiet')) return new Response('false', { status: 200 });
+    const room = JSON.parse(init.body).room;
+    const people = room === 'wb-energie-live' ? [{ identity: YOU }] : [];
+    return new Response(JSON.stringify({ participants: people }), { status: 200 });
+  };
+  const res = await worker.fetch(new Request(`https://w.test/api/call/reach?id=${YOU}`, {
+    headers: { 'X-Supabase-Token': await token(ME) },
+  }), env({ LIVEKIT_API_KEY: 'k', LIVEKIT_API_SECRET: 's', LIVEKIT_URL: 'wss://lk.test' }), ctx);
+  assert.deepEqual(await res.json(), { state: 'live' });
+});
+
+test('reach never blocks a call: limits and failures read as free', async () => {
+  globalThis.fetch = async () => { throw new Error('down'); };
+  const ok = await worker.fetch(new Request(`https://w.test/api/call/reach?id=${YOU}`, {
+    headers: { 'X-Supabase-Token': await token(ME) },
+  }), env(), ctx);
+  assert.deepEqual(await ok.json(), { state: 'free' });
+  const limited = await worker.fetch(new Request(`https://w.test/api/call/reach?id=${YOU}`, {
+    headers: { 'X-Supabase-Token': await token(ME) },
+  }), env({ LIVE_GUEST_LIMITER: { limit: async () => ({ success: false }) } }), ctx);
+  assert.deepEqual(await limited.json(), { state: 'free' });
+});
+
+test('reach needs a signed-in person', async () => {
+  const res = await worker.fetch(new Request(`https://w.test/api/call/reach?id=${YOU}`), env(), ctx);
   assert.equal(res.status, 401);
 });
