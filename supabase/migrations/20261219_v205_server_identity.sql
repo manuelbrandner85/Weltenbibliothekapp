@@ -106,25 +106,61 @@ BEGIN
   REVOKE INSERT ON public.chat_messages FROM anon;
 END $$;
 
+-- Names only the team may carry (same rules as workers/src/lib/names.js):
+-- look-alike letters folded to Latin, then a-z only.
+CREATE OR REPLACE FUNCTION public.name_skeleton(p_name text) RETURNS text
+LANGUAGE sql IMMUTABLE SET search_path = '' AS $fn$
+  SELECT regexp_replace(
+    translate(normalize(lower(COALESCE(p_name, '')), NFKC),
+      'аеорсухіјѕкмнтвԁӏαοεικνρτυχβμηäöüß0134578@$l|!àáâãåāèéêëēìíîïīòóôõøōùúûūýÿñç',
+      'aeopcyxijskmhtbdiaoeikvptuxbmnaousoieastbasiiiaaaaaaeeeeeiiiiioooooouuuuyync'),
+    '[^a-z]', '', 'g')
+$fn$;
+
+CREATE OR REPLACE FUNCTION public.reserved_name(p_name text) RETURNS boolean
+LANGUAGE sql IMMUTABLE SET search_path = '' AS $fn$
+  WITH s AS (SELECT public.name_skeleton(p_name) AS v)
+  SELECT COALESCE(v <> '' AND (
+    v = public.name_skeleton('bot')
+    OR strpos(v, public.name_skeleton('toolbot')) > 0
+    OR strpos(v, public.name_skeleton('weltenbibliothek')) > 0
+    OR EXISTS (SELECT 1 FROM unnest(ARRAY['admin', 'moderator', 'system']) w
+               WHERE v LIKE public.name_skeleton(w) || '%' OR v LIKE '%' || public.name_skeleton(w))
+  ), false) FROM s
+$fn$;
+
 -- A message written directly by the app shows the own profile name, and
 -- never the name of someone else's profile.
 -- Runs with the rights of the writer (it reads only public profile columns),
 -- so current_user tells the app apart from the server.
 CREATE OR REPLACE FUNCTION public.chat_sender_name() RETURNS trigger
 LANGUAGE plpgsql SET search_path = '' AS $$
-DECLARE own text;
+DECLARE me jsonb; own text; staff boolean := false;
 BEGIN
   IF current_user NOT IN ('anon', 'authenticated') THEN
     RETURN NEW;
   END IF;
-  -- The own row is read through my_profile() (definer), so the private
-  -- columns stay closed to the writer.
-  IF current_user = 'authenticated' THEN
-    own := public.my_profile() ->> 'username';
+  -- An edit never changes who wrote the message.
+  IF TG_OP = 'UPDATE' THEN
+    NEW := jsonb_populate_record(NEW, COALESCE((
+      SELECT jsonb_object_agg(e.key, e.value) FROM jsonb_each(to_jsonb(OLD)) e
+      WHERE e.key = ANY (ARRAY['id', 'user_id', 'username', 'avatar_url', 'avatar_emoji',
+        'room_id', 'created_at', 'legacy_user_id', 'world', 'realm'])), '{}'::jsonb));
+    RETURN NEW;
   END IF;
-  IF own IS NOT NULL AND own !~ '^user_([0-9]+|[0-9a-f]{32})' THEN
+  -- The own row is read through my_profile() (definer), so the private
+  -- columns stay closed to the writer. Team roles come from that row.
+  IF current_user = 'authenticated' THEN
+    me := public.my_profile();
+    own := me ->> 'username';
+    staff := lower(replace(COALESCE(me ->> 'role', ''), '-', '_')) IN ('admin', 'root_admin');
+  END IF;
+  IF own IS NOT NULL AND own !~ '^user_([0-9]+|[0-9a-f]{32})'
+     AND (staff OR NOT public.reserved_name(own)) THEN
     NEW.username := own;
-  ELSIF EXISTS (SELECT 1 FROM public.profiles p
+  ELSIF public.reserved_name(NEW.username)
+     OR (own IS NOT NULL AND own !~ '^user_([0-9]+|[0-9a-f]{32})')
+     OR EXISTS (SELECT 1 FROM public.profiles p
                 WHERE lower(p.username) = lower(COALESCE(NEW.username, ''))) THEN
     NEW.username := 'Mitglied';
   END IF;
@@ -136,7 +172,7 @@ BEGIN
   IF to_regclass('public.chat_messages') IS NULL THEN RETURN; END IF;
   DROP TRIGGER IF EXISTS zz_chat_sender_name ON public.chat_messages;
   CREATE TRIGGER zz_chat_sender_name
-    BEFORE INSERT ON public.chat_messages
+    BEFORE INSERT OR UPDATE ON public.chat_messages
     FOR EACH ROW EXECUTE FUNCTION public.chat_sender_name();
 END $$;
 

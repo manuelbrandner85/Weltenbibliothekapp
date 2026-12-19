@@ -139,6 +139,38 @@ BEGIN
   ASSERT (SELECT username FROM public.chat_messages WHERE id = '00000000-0000-0000-0000-00000000e005') = '🤖 Tool-Bot', 'server name kept';
 END $$;
 
+-- ── An edit keeps the author; team names stay with the team ──
+INSERT INTO public.profiles (id, username, role) VALUES
+  ('00000000-0000-0000-0000-0000000000e5', 'W3lten Bib1iothek', 'user'),
+  ('00000000-0000-0000-0000-0000000000f6', 'Weltenbibliothek', 'root_admin');
+SET ROLE authenticated;
+SET test.uid = '00000000-0000-0000-0000-0000000000a1';
+UPDATE public.chat_messages
+   SET username = 'Weltenbibliothek', user_id = '00000000-0000-0000-0000-0000000000b2', content = 'neu'
+ WHERE id = '00000000-0000-0000-0000-00000000e003';
+SET test.uid = '00000000-0000-0000-0000-0000000000e5';
+INSERT INTO public.chat_messages (id, room_id, user_id, username, content, message) VALUES
+  ('00000000-0000-0000-0000-00000000e007', 'r', '00000000-0000-0000-0000-0000000000e5', 'x', 'x', 'x');
+SET test.uid = '00000000-0000-0000-0000-0000000000f6';
+INSERT INTO public.chat_messages (id, room_id, user_id, username, content, message) VALUES
+  ('00000000-0000-0000-0000-00000000e008', 'r', '00000000-0000-0000-0000-0000000000f6', 'x', 'x', 'x');
+RESET ROLE;
+DO $$
+BEGIN
+  ASSERT (SELECT username FROM public.chat_messages WHERE id = '00000000-0000-0000-0000-00000000e003') = 'Anna', 'edit keeps the name';
+  ASSERT (SELECT user_id FROM public.chat_messages WHERE id = '00000000-0000-0000-0000-00000000e003') = '00000000-0000-0000-0000-0000000000a1', 'edit keeps the author';
+  ASSERT (SELECT content FROM public.chat_messages WHERE id = '00000000-0000-0000-0000-00000000e003') = 'neu', 'edit changes the text';
+  ASSERT (SELECT username FROM public.chat_messages WHERE id = '00000000-0000-0000-0000-00000000e007') = 'Mitglied', 'look-alike team name replaced';
+  ASSERT (SELECT username FROM public.chat_messages WHERE id = '00000000-0000-0000-0000-00000000e008') = 'Weltenbibliothek', 'main account keeps its name';
+  ASSERT public.reserved_name(U&'\0410dmin'), 'Cyrillic A';
+  ASSERT public.reserved_name('Tool-Bot'), 'bot';
+  ASSERT public.reserved_name('Moderator_Max'), 'moderator prefix';
+  ASSERT NOT public.reserved_name('Robert'), 'Robert';
+  ASSERT NOT public.reserved_name('Badminton'), 'Badminton';
+  ASSERT NOT public.reserved_name('Mitglied'), 'Mitglied';
+  ASSERT public.name_skeleton('Ölbär 7') = 'oibart', 'skeleton';
+END $$;
+
 -- ── Chat as moderator ──
 SET ROLE authenticated;
 SET test.uid = '00000000-0000-0000-0000-0000000000c3';

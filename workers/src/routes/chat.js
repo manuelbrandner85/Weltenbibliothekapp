@@ -4,6 +4,7 @@ import { getActiveRestrictionScopes } from '../lib/admin-helpers.js';
 import { chatMessageType } from '../lib/chat-media.js';
 import { verifyAdminCaller, verifyAnonJwt } from '../lib/auth.js';
 import { allowed, clampInt, pgValue, resolveActor } from '../lib/actor.js';
+import { isStaffRole, reservedName } from '../lib/names.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { CORS_HEADERS, SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { proxyToSupabase } from '../lib/supabase.js';
@@ -44,16 +45,14 @@ export function cleanChatText(raw) {
 }
 
 /** Name a sender may show: the own profile name, or a free name nobody owns. */
-// Names only the server or the team may use (normalised: lower case,
-// letters and digits only).
-const RESERVED_NAME_RE = /(toolbot|weltenbibliothek|admin|moderator|system)/;
-export function reservedName(name) {
-  const plain = String(name || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
-  return plain === 'bot' || RESERVED_NAME_RE.test(plain);
-}
+export { reservedName };
 
 export async function senderName(env, actor, wanted, headers) {
-  if (actor.username && !/^user_([0-9]+|[0-9a-f]{32})/.test(actor.username)) return { name: actor.username };
+  if (actor.username && !/^user_([0-9]+|[0-9a-f]{32})/.test(actor.username)) {
+    // Team names stay with the team (role from the database row).
+    if (reservedName(actor.username) && !isStaffRole(actor.profile?.role)) return { name: 'Mitglied' };
+    return { name: actor.username };
+  }
   const name = String(wanted || '').trim().slice(0, 40);
   if (!name || reservedName(name)) return { name: actor.username || 'Mitglied' };
   try {

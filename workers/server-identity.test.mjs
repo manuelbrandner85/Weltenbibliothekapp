@@ -16,6 +16,8 @@ import { handleGamificationRoutes } from './src/routes/gamification.js';
 import { handleProfileRoutes, publicProfile, ownsProfile } from './src/routes/profile.js';
 import { clampInt, berlinDate, berlinHour, pgValue } from './src/lib/actor.js';
 import { unhandledErrorResponse } from './api-worker.js';
+import { senderName } from './src/routes/chat.js';
+import { nameSkeleton, newUsernameProblem } from './src/lib/names.js';
 
 const ORIGIN = 'https://api.example.test';
 const ME = '11111111-1111-4111-8111-111111111111';
@@ -148,6 +150,21 @@ test('the bot name is not for members', async () => {
   assert.ok(reservedName('🤖 Tool-Bot'));
   assert.ok(reservedName('Welten Bibliothek'.replace(' ', '')));
   assert.ok(!reservedName('Robert'));
+});
+
+test('team names stay with the team', async () => {
+  const actorOf = (username, role) => ({ uid: ME, profileId: ME, username, profile: { ...MY_PROFILE, username, role } });
+  assert.equal((await senderName(ENV, actorOf('Weltenbibliothek', 'root_admin'), '', {})).name, 'Weltenbibliothek');
+  assert.equal((await senderName(ENV, actorOf('W3ltenbib1iothek', 'user'), '', {})).name, 'Mitglied');
+  assert.equal((await senderName(ENV, actorOf('Anna', 'user'), 'Admin', {})).name, 'Anna');
+  assert.ok(reservedName('\u0410dmin'), 'Cyrillic look-alike');
+  assert.ok(reservedName('M0derator'));
+  assert.ok(!reservedName('Badminton'));
+  assert.equal(nameSkeleton('Ölbär 7'), 'oibart');
+  assert.ok(newUsernameProblem('Systembot', 'user'));
+  assert.equal(newUsernameProblem('Systembot', 'admin'), null);
+  assert.ok(newUsernameProblem('Ann\u0430', 'user'), 'mixed script refused');
+  assert.equal(newUsernameProblem('Jürgen B.', 'user'), null);
 });
 
 // ── Push ─────────────────────────────────────────────────────────────────
@@ -347,6 +364,20 @@ test('an old profile is not taken over by its device id', async () => {
     assert.ok(!f.seen.some((s) => s.init.method === 'PATCH'), 'no change to the old row');
     assert.ok(!f.seen.some((s) => s.init.method === 'POST' && s.url.includes('/rest/v1/profiles')), 'no copy made');
   } finally { f.restore(); }
+});
+
+test('a new profile cannot take a team name', async () => {
+  const f = stubFetch(() => new Response('[]', { status: 200 }), null);
+  try {
+    const res = await call(handleProfileRoutes, '/api/profile/materie', 'POST', { body: { username: 'W3ltenbibliothek', display_name: 'x' } });
+    assert.equal(res.status, 400);
+    assert.ok(!f.seen.some((s) => s.init.method === 'POST' && s.url.includes('/rest/v1/profiles')), 'not created');
+  } finally { f.restore(); }
+  const g = stubFetch();
+  try {
+    const res = await call(handleProfileRoutes, '/api/profile/username-change-request', 'POST', { body: { requested_username: 'Admin_Team' } });
+    assert.equal(res.status, 400);
+  } finally { g.restore(); }
 });
 
 test('username change is asked for the own profile only', async () => {
