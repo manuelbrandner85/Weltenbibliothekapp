@@ -363,20 +363,28 @@ DO $$
 DECLARE
   l1 uuid := '00000000-0000-0000-0000-0000000000c1';
   l2 uuid := '00000000-0000-0000-0000-0000000000c4';
+  r text;
 BEGIN
   ASSERT NOT has_function_privilege('anon', 'public.link_profile_auth_uid(uuid,uuid)', 'EXECUTE'), 'anon cannot link';
   ASSERT NOT has_function_privilege('authenticated', 'public.link_profile_auth_uid(uuid,uuid)', 'EXECUTE'), 'members cannot link';
-  ASSERT public.link_profile_auth_uid(l1, '00000000-0000-0000-0000-0000000000c3') = 'linked', 'link';
+  r := public.link_profile_auth_uid(l1, '00000000-0000-0000-0000-0000000000c3');
+  ASSERT r = 'linked', 'link: ' || r;
   ASSERT (SELECT auth_uid FROM public.profiles WHERE id = l1) = '00000000-0000-0000-0000-0000000000c3', 'auth_uid set';
-  ASSERT public.link_profile_auth_uid(l1, '00000000-0000-0000-0000-0000000000c5') = 'already_linked', 'no relink';
+  r := public.link_profile_auth_uid(l1, '00000000-0000-0000-0000-0000000000c5');
+  ASSERT r = 'already_linked', 'no relink: ' || r;
   ASSERT (SELECT auth_uid FROM public.profiles WHERE id = l1) = '00000000-0000-0000-0000-0000000000c3', 'first link kept';
-  ASSERT public.link_profile_auth_uid(l2, '00000000-0000-0000-0000-0000000000c2') = 'uid_has_profile', 'sign-in with own row';
-  ASSERT public.link_profile_auth_uid(l2, '00000000-0000-0000-0000-0000000000c3') = 'uid_has_profile', 'sign-in already linked';
-  ASSERT public.link_profile_auth_uid('00000000-0000-0000-0000-0000000000c2',
-    '00000000-0000-0000-0000-0000000000c5') = 'not_legacy', 'only older rows';
-  ASSERT public.link_profile_auth_uid('00000000-0000-0000-0000-0000000000ff',
-    '00000000-0000-0000-0000-0000000000c5') = 'not_found', 'missing row';
-  ASSERT public.link_profile_auth_uid(l2, '00000000-0000-0000-0000-0000000000fe') = 'no_user', 'unknown sign-in';
+  r := public.link_profile_auth_uid(l2, '00000000-0000-0000-0000-0000000000c2');
+  ASSERT r = 'uid_has_profile', 'sign-in with own row: ' || r;
+  r := public.link_profile_auth_uid(l2, '00000000-0000-0000-0000-0000000000c3');
+  ASSERT r = 'uid_has_profile', 'sign-in already linked: ' || r;
+  r := public.link_profile_auth_uid('00000000-0000-0000-0000-0000000000c2',
+    '00000000-0000-0000-0000-0000000000c5');
+  ASSERT r = 'not_legacy', 'only older rows: ' || r;
+  r := public.link_profile_auth_uid('00000000-0000-0000-0000-0000000000ff',
+    '00000000-0000-0000-0000-0000000000c5');
+  ASSERT r = 'not_found', 'missing row: ' || r;
+  r := public.link_profile_auth_uid(l2, '00000000-0000-0000-0000-0000000000fe');
+  ASSERT r = 'no_user', 'unknown sign-in: ' || r;
   ASSERT (SELECT auth_uid FROM public.profiles WHERE id = l2) IS NULL, 'refusals change nothing';
   -- Requests: the new type is allowed, one open request per sign-in and row.
   INSERT INTO public.account_requests (type, user_id, target_profile_id)
