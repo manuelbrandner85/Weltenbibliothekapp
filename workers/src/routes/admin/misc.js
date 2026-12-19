@@ -16,6 +16,21 @@ export function parseMuteMinutes(value) {
 }
 
 /** PostgREST query for the filtered audit search. Inputs are encoded. */
+// Longest stored switch value: 300 characters of notice text plus the
+// settings trailer (kind, automatic end, expected end) the admin app adds.
+export const FLAG_VALUE_MAX = 1000;
+
+// Checks the value of a feature flag: a string (or empty = cleared) of at
+// most FLAG_VALUE_MAX characters. Returns { ok, value } or { ok, error }.
+export function parseFlagValue(raw) {
+  if (raw === undefined || raw === null || raw === '') return { ok: true, value: null };
+  if (typeof raw !== 'string') return { ok: false, error: 'value muss Text sein' };
+  if (raw.length > FLAG_VALUE_MAX) {
+    return { ok: false, error: `value zu lang (max. ${FLAG_VALUE_MAX} Zeichen)` };
+  }
+  return { ok: true, value: raw };
+}
+
 export function buildAuditLogQuery(params) {
   const clean = (v) => String(v || '').replace(/[*,()]/g, ' ').trim().slice(0, 80);
   const limit = Math.max(1, Math.min(500, parseInt(params.get('limit') || '100', 10) || 100));
@@ -220,7 +235,9 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
           const body = await request.json().catch(() => ({}));
           const enabled = body.enabled !== false;
           const world = body.world || null;
-          const value = body.value || null;
+          const checked = parseFlagValue(body.value);
+          if (!checked.ok) return errorResponse(checked.error, 400);
+          const value = checked.value;
           const upsertRes = await fetch(`${SUPABASE_URL}/rest/v1/feature_flags`, {
             method: 'POST',
             headers: { ...svcHeaders, 'Prefer': 'resolution=merge-duplicates,return=minimal' },

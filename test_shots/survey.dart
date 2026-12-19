@@ -78,7 +78,10 @@ void main() {
           'key': 'banner_materie',
           'enabled': true,
           'world': 'materie',
-          'value': 'Heute ab 20 Uhr Live-Fragestunde im Materie-Chat.',
+          'value': const NoticeValue(
+                  text: 'Heute ab 20 Uhr Live-Fragestunde im Materie-Chat.',
+                  kind: NoticeKind.good)
+              .encode(),
         },
       ]);
       return const WbRemoteNotice(
