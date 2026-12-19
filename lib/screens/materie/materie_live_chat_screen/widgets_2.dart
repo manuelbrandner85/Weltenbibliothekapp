@@ -74,18 +74,9 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
   }
 
   Widget _buildMessageInput() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFF0F1011), // home-dashboard card
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.2),
-            blurRadius: 4,
-            offset: const Offset(0, -2),
-          ),
-        ],
-      ),
+    // Sits inside ChatFloatingBar (glass, rounded, world accent).
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -134,7 +125,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                   icon: Icons.add_rounded,
                   world: _w,
                   color: _blue,
-                  tooltip: 'Bild, Stimmung oder Avatar',
+                  tooltip: 'Bild, Foto, Stimmung oder Avatar',
                   onPressed: _showAttachmentSheet,
                 ),
                 CompactIconButton(
@@ -239,6 +230,15 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                     onTap: () {
                       Navigator.pop(ctx);
                       _pickAndUploadImage();
+                    },
+                  ),
+                  _attachOption(
+                    icon: Icons.photo_camera,
+                    label: 'Kamera',
+                    color: _blue,
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      _pickAndUploadImage(source: ImageSource.camera);
                     },
                   ),
                   _attachOption(
@@ -520,104 +520,22 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
 
   Widget _buildReplyPreview() {
     if (_replyingTo == null) return const SizedBox.shrink();
-
-    return Container(
-      padding: const EdgeInsets.all(12),
-      margin: const EdgeInsets.only(bottom: 8, left: 16, right: 16),
-      decoration: WBBoxDecoration(
-        world: widget.world,
-        color: Colors.grey[850],
-        borderRadius: BorderRadius.circular(12),
-        border: const Border(
-          left: BorderSide(
-            color: Colors.red,
-            width: 3,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Antwort an ${_replyingTo!['username']}',
-                  style: const TextStyle(
-                    color: Colors.red,
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                PlainText(
-                  _replyingTo!['message']?.toString() ?? '',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: Colors.grey[400],
-                    fontSize: 14,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          CompactIconButton(
-            tooltip: 'Antwort abbrechen',
-            world: _w,
-            icon: Icons.close_rounded,
-            iconColor: Colors.white70,
-            outlined: false,
-            background: Colors.transparent,
-            onPressed: () {
-              if (mounted) {
-                setState(() {
-                  _replyingTo = null;
-                });
-              }
-            },
-          ),
-        ],
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(6, 0, 6, 6),
+      child: ChatReplyQuote(
+        style: _chatStyle,
+        label: 'Antwort an',
+        senderName: _replyingTo!['username']?.toString(),
+        content: (_replyingTo!['message'] ?? _replyingTo!['content'])
+            ?.toString(),
+        onTap: () => _jumpToMessage(_replyingTo!),
+        onClose: () {
+          if (mounted) setState(() => _replyingTo = null);
+        },
       ),
     );
   }
 
-  // Feature #14: inline reply quote block inside bubble
-  Widget _buildInlineReplyQuote(
-      {String? senderName, String? content, required Color color}) {
-    final name =
-        (senderName ?? '').trim().isEmpty ? 'Nachricht' : senderName!.trim();
-    final snippet = (content ?? '').trim();
-    return Container(
-      margin: const EdgeInsets.only(bottom: 6),
-      padding: const EdgeInsets.fromLTRB(8, 5, 8, 5),
-      decoration: WBBoxDecoration(
-        world: widget.world,
-        color: Colors.black.withValues(alpha: 0.3),
-        borderRadius: BorderRadius.circular(8),
-        border: Border(left: BorderSide(color: color, width: 3)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(name,
-              style: TextStyle(
-                  fontSize: 14, fontWeight: FontWeight.w700, color: color)),
-          if (snippet.isNotEmpty) ...[
-            const SizedBox(height: 2),
-            Text(
-              snippet,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                  fontSize: 14, color: Colors.white.withValues(alpha: 0.65)),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
 
   // Feature #11: date separator chip between days
   Widget _buildDateSeparator(DateTime date, Color color) {

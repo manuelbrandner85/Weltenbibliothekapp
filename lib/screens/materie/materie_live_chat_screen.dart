@@ -3,7 +3,6 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint, kIsWeb;
-import 'package:cached_network_image/cached_network_image.dart';
 import 'dart:async';
 import '../../services/supabase_service.dart'; // 🔥 supabase Auth
 import 'package:supabase_flutter/supabase_flutter.dart' show RealtimeChannel;
@@ -18,7 +17,6 @@ import '../../services/feature_flags.dart';
 import '../../widgets/live/chat_intelligence_widgets.dart'
     show CatchupCard, TopicCloud, SmartReplyComputer;
 import '../../widgets/live/live_card.dart';
-import '../../widgets/live/live_picture.dart';
 import '../../widgets/live/pins_polls_header.dart';
 import '../../widgets/chat/chat_tools.dart';
 import '../../widgets/live/message_bar_v2.dart';
@@ -44,7 +42,8 @@ import '../../services/moderation_service.dart'; // 🔧 ADMIN MODERATION
 import '../../core/constants/roles.dart'; // 🔐 ADMIN SYSTEM (v103)
 import '../../widgets/error_display_widget.dart'; // 🎨 ERROR DISPLAY (NEW)
 // 💬 Enhanced Message Bubble
-import '../../widgets/message_reactions_widget.dart'; // 😀 Message Reactions
+import '../../widgets/message_reactions_widget.dart'
+    show ReactionPickerSheet; // 😀 Reaction picker
 import '../../widgets/message_edit_widget.dart'; // ✏️ Message Edit
 // 🗑️ Message Delete
 import '../../widgets/message_search_widget.dart'; // 🔍 Message Search
@@ -65,25 +64,35 @@ import '../../widgets/android_voice_recorder.dart'; // 🎤 Android Voice Record
 // 🎵 Telegram Voice Player
 import '../../services/voice_message_sender.dart';
 import '../../widgets/chat/voice_send_status_bar.dart';
-import '../../widgets/voice_message_player.dart'
-    show ChatVoicePlayer; // 🎤 Chat Voice Player (New)
 // 🛸 UFO-Sichtungen
 // 🎭 Geopolitik-Kartierung
 // 👁️ Verbindungsnetz
 // 🔬 Forschungs-Archiv
 // 💊 Kritische Gesundheitsforschung
 // ✨ Batch-1 Chat-Erweiterungen
-import '../../widgets/chat/chat_markdown_text.dart';
 import '../../widgets/chat/chat_emoji_picker_button.dart';
 import 'recherche_tief/live_rueckblick_screen.dart';
 import '../../widgets/chat/chat_status_banner.dart';
 import '../../widgets/chat/chat_new_messages_fab.dart';
+import '../../widgets/chat/chat_world_style.dart';
+import '../../widgets/chat/chat_reply_quote.dart';
+import '../../widgets/chat/chat_message_bubble.dart';
+import '../../widgets/chat/chat_reactions_bar.dart';
+import '../../widgets/chat/chat_atmosphere_background.dart';
+import '../../widgets/chat/chat_floating_bar.dart';
+import '../../widgets/chat/chat_compass_sheet.dart';
+import '../../widgets/chat/chat_theme_sheet.dart';
+import '../../widgets/chat/chat_jump_controller.dart';
+import '../../widgets/chat/chat_connection_line.dart';
+import '../../services/chat/chat_theme_service.dart';
+import '../../services/chat/chat_navigator.dart';
+import '../../services/chat/chat_image_pick.dart';
+import '../shared/private_rooms_screen.dart';
 import '../../widgets/chat/chat_unread_badge.dart';
 import '../../widgets/chat/chat_room_info_sheet.dart';
 import '../../widgets/chat/chat_read_receipt_indicator.dart';
 import '../../widgets/chat/chat_link_preview_card.dart';
 import '../../widgets/chat/bouncing_dots_bubble.dart';
-import '../../widgets/chat/chat_image_viewer.dart';
 import '../../services/chat/presence_service.dart';
 import '../../services/chat/read_receipt_service.dart';
 import '../../services/chat/link_preview_service.dart';
@@ -140,10 +149,6 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
   bool get _isMaterie => widget.world == WBWorld.materie;
   Color get _blue => _isMaterie ? const Color(0xFF2979FF) : WbDesign.accent(_w);
   Color get _red => _isMaterie ? const Color(0xFFE53935) : WbDesign.accent(_w);
-
-  Color _shade(double by) => _isMaterie
-      ? Color.lerp(const Color(0xFFEF4444), const Color(0xFFB91C1C), by * 4)!
-      : Color.lerp(_red, Colors.black, 0.45 + by)!;
 
   /// Every world has one room.
   final String _room = 'allgemein';
@@ -263,6 +268,10 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
   bool _hasMoreOlder = true;
   bool _reconnecting = false;
 
+  // Chat 7.0: shared look per world, jump-to-message with highlight.
+  final ChatJumpController _jump = ChatJumpController();
+  ChatWorldStyle get _chatStyle => ChatWorldStyle.byName(_w);
+
   // ✨ Chat UX Redesign: Animationen + Mood
   late AnimationController _headerAuraCtrl;
   late AnimationController _headerOrbitCtrl;
@@ -272,6 +281,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
   @override
   void initState() {
     super.initState();
+    ChatThemeService.instance.load(_w);
 
     // ✨ Chat UX Redesign: Header-Animationen starten
     _headerAuraCtrl =
@@ -451,6 +461,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
   @override
   void dispose() {
+    _jump.dispose();
     _voiceSender.dispose();
     _headerAuraCtrl.dispose();
     _headerOrbitCtrl.dispose();
@@ -658,14 +669,15 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                     const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
               ),
               ListenableBuilder(
-                listenable: PresenceService.instance,
-                builder: (_, __) {
-                  final count = PresenceService.instance.onlineCount;
-                  return Text(
-                    count > 0 ? '$count online' : 'Chat für alle',
-                    style: const TextStyle(fontSize: 14, color: Colors.white60),
-                  );
-                },
+                listenable: Listenable.merge(
+                    [PresenceService.instance, OfflineSyncService()]),
+                builder: (_, __) => ChatConnectionLine(
+                  link: ChatConnectionLine.linkOf(
+                    reconnecting: _reconnecting,
+                    offline: OfflineSyncService().isOffline,
+                  ),
+                  online: PresenceService.instance.onlineCount,
+                ),
               ),
             ],
           ),
@@ -683,6 +695,13 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
               onPressed: _showMentionsInbox,
             ),
           CompactIconButton(
+            icon: Icons.explore,
+            world: _w,
+            iconColor: Colors.white,
+            tooltip: 'Chat-Kompass: springen, Bilder, Sprache, Links',
+            onPressed: _openChatCompass,
+          ),
+          CompactIconButton(
             icon: _showSearch ? Icons.close_rounded : Icons.search_rounded,
             world: _w,
             iconColor: _showSearch ? null : Colors.white,
@@ -696,7 +715,16 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       body: SafeArea(
         child: Stack(
           children: [
-            Positioned.fill(child: LivePicture.room(_w, shade: 0.72)),
+            Positioned.fill(
+              child: ListenableBuilder(
+                listenable: ChatThemeService.instance,
+                builder: (_, __) => ChatAtmosphereBackground(
+                  style: _chatStyle,
+                  theme: ChatThemeService.instance.of(_w),
+                  activity: _recentActivity(),
+                ),
+              ),
+            ),
 
             // Main content
             Builder(
@@ -839,7 +867,10 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                           ),
                       ], // END else (search mode)
                       if (!_showSearch) // Hide input when searching
-                        _buildMessageInput(),
+                        ChatFloatingBar(
+                          style: _chatStyle,
+                          child: _buildMessageInput(),
+                        ),
                     ], // End Column children
                   ), // End Column
                 ); // End GestureDetector
@@ -1002,7 +1033,10 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
             final message = item['msg'] as Map<String, dynamic>;
             return RepaintBoundary(
               key: ValueKey(message['message_id'] ?? message['id']),
-              child: _buildSwipeableMessage(message),
+              child: KeyedSubtree(
+                key: _jump.keyFor(ChatJumpController.idOf(message)),
+                child: _buildSwipeableMessage(message),
+              ),
             );
           },
         );
@@ -1292,14 +1326,62 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
   }
 
   void _jumpToMessage(Map<String, dynamic> msg) {
-    final index = _messages.indexOf(msg);
-    if (index == -1) return;
+    final id = ChatJumpController.idOf(msg);
+    final visible =
+        UserBlockService.instance.filterMessages(_messages).toList();
+    final index = visible.indexWhere((m) => ChatJumpController.idOf(m) == id);
+    if (index == -1) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Diese Nachricht ist nicht mehr im Chat.')));
+      return;
+    }
+    _jump.jump(_scrollController, id, index: index, total: visible.length);
+  }
 
-    final scrollPosition = index * 80.0;
-    _scrollController.animateTo(
-      scrollPosition,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
+  /// Messages of the last 10 minutes: the room glows a bit more when busy.
+  int _recentActivity() {
+    final since = DateTime.now().subtract(const Duration(minutes: 10));
+    var n = 0;
+    for (final m in _messages.reversed) {
+      final t = ChatNavigator.timeOf(m);
+      if (t == null || t.isBefore(since)) break;
+      n++;
+    }
+    return n;
+  }
+
+  /// Chat compass: jump to mentions, answers, times; pictures, voice, links.
+  void _openChatCompass() {
+    FocusScope.of(context).unfocus();
+    ChatCompassSheet.show(
+      context,
+      style: _chatStyle,
+      messages: UserBlockService.instance.filterMessages(_messages).toList(),
+      ownUsername: _username,
+      lastSeen: _unreadSeparatorTime,
+      onJump: _jumpToMessage,
+      onAppearance: () => ChatThemeSheet.show(context, _chatStyle),
+      onPrivateRooms: () => openPrivateRooms(context, world: _w),
+    );
+  }
+
+  void _openQuickProfile(Map<String, dynamic> msg) {
+    UserQuickProfileSheet.show(
+      context,
+      username: msg['username']?.toString() ?? '',
+      displayName:
+          msg['display_name']?.toString() ?? msg['displayName']?.toString(),
+      avatarUrl: msg['avatar_url']?.toString() ?? msg['avatarUrl']?.toString(),
+      accent: _chatStyle.accent,
+      privateWorld: _w,
+      onMention: (u) {
+        final cur = _messageController.text;
+        final sep = cur.isEmpty || cur.endsWith(' ') ? '' : ' ';
+        _messageController.text = '$cur$sep@$u ';
+        _messageController.selection = TextSelection.fromPosition(
+          TextPosition(offset: _messageController.text.length),
+        );
+      },
     );
   }
 
@@ -1508,11 +1590,12 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
         if (!isEditing)
           Padding(
-            padding: const EdgeInsets.only(left: 60, top: 4),
-            child: MessageReactionsWidget(
+            padding: const EdgeInsets.only(left: 52, right: 12, top: 2),
+            child: ChatReactionsBar(
               message: msg,
-              onReact: (emoji) => _addReaction(msg, emoji),
               currentUsername: _username,
+              style: _chatStyle,
+              onReact: (emoji) => _addReaction(msg, emoji),
             ),
           ),
         // ✨ Batch-3.1: Link-Preview-Karte unter Nachrichten mit URL.
@@ -1529,10 +1612,10 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     final url = LinkPreviewService.firstUrl(text);
     if (url == null) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(left: 60, right: 16, top: 4),
+      padding: const EdgeInsets.only(left: 52, right: 16, top: 4),
       child: ChatLinkPreviewCard(
         url: url,
-        accent: _red,
+        accent: _chatStyle.accent,
       ),
     );
   }
@@ -1975,264 +2058,44 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     );
   }
 
-  // 🆕 ENHANCED MESSAGE BUBBLE (Modern Design)
+  // Chat 7.0: one shared bubble for all worlds (ChatMessageBubble) with the
+  // world's own design; voice, pictures, tools, answers and read state.
   Widget _buildEnhancedMessageBubble(Map<String, dynamic> msg) {
-    // ✅ isOwn: vergleiche userId (camelCase) und user_id (snake_case) + username als Fallback
+    // isOwn: compare userId (camelCase) and user_id (snake_case), username
+    // as fallback.
     final msgUserId =
         msg['userId']?.toString() ?? msg['user_id']?.toString() ?? '';
     final isOwn = (msgUserId.isNotEmpty && msgUserId == _userId) ||
         (msg['username']?.toString() == _username && _username.isNotEmpty);
-    // Feature #10: iMessage-style grouping
-    final isGrouped = msg['_isGrouped'] == true;
-
-    return Padding(
-      padding: EdgeInsets.only(
-        left: isOwn ? 60 : 12,
-        right: isOwn ? 12 : 60,
-        bottom: isGrouped ? 2 : 8,
-        top: isGrouped ? 0 : 2,
-      ),
-      child: Row(
-        mainAxisAlignment:
-            isOwn ? MainAxisAlignment.end : MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          // Avatar placeholder keeps alignment; hidden when grouped
-          if (!isOwn) ...[
-            if (!isGrouped)
-              GestureDetector(
-                onTap: () => UserQuickProfileSheet.show(
-                  context,
-                  username: msg['username']?.toString() ?? '',
-                  displayName: msg['display_name']?.toString() ??
-                      msg['displayName']?.toString(),
-                  avatarUrl: msg['avatar_url']?.toString() ??
-                      msg['avatarUrl']?.toString(),
-                  accent: _blue,
-                  onMention: (u) {
-                    final cur = _messageController.text;
-                    final sep = cur.isEmpty || cur.endsWith(' ') ? '' : ' ';
-                    _messageController.text = '$cur$sep@$u ';
-                    _messageController.selection = TextSelection.fromPosition(
-                      TextPosition(offset: _messageController.text.length),
-                    );
-                  },
-                ),
-                child: CircleAvatar(
-                  radius: 18,
-                  backgroundColor: Colors.red.withValues(alpha: 0.2),
-                  child: Text(
-                    msg['avatarEmoji']?.toString() ??
-                        msg['avatar_emoji']?.toString() ??
-                        '👤',
-                    style: const TextStyle(fontSize: 16),
-                  ),
-                ),
-              )
-            else
-              const SizedBox(width: 36),
-            const SizedBox(width: 8),
-          ],
-
-          // Bubble mit Tail
-          Flexible(
-            child: InkWell(
-              onLongPress: () => _showMessageOptions(context, msg),
-              borderRadius: BorderRadius.circular(16),
-              child: Container(
-                padding: const EdgeInsets.all(12),
-                decoration: WBBoxDecoration(
-                  world: widget.world,
-                  gradient: isOwn
-                      ? LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [_shade(0), _shade(0.25)],
-                        )
-                      : null,
-                  color: isOwn ? null : const Color(0xCC1A1A24),
-                  border: isOwn
-                      ? null
-                      : Border.all(color: Colors.white.withValues(alpha: 0.07)),
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(isGrouped && !isOwn ? 4 : 16),
-                    topRight: Radius.circular(isGrouped && isOwn ? 4 : 16),
-                    bottomLeft: isOwn
-                        ? const Radius.circular(16)
-                        : const Radius.circular(4),
-                    bottomRight: isOwn
-                        ? const Radius.circular(4)
-                        : const Radius.circular(16),
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.32),
-                      blurRadius: 8,
-                      offset: const Offset(0, 4),
-                    ),
-                    if (isOwn)
-                      BoxShadow(
-                        color: _red.withValues(alpha: 0.30),
-                        blurRadius: 18,
-                        offset: const Offset(0, 6),
-                      ),
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Username (nur bei anderen, nicht wenn gruppiert)
-                    if (!isOwn && !isGrouped)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 4),
-                        child: PlainText(
-                          msg['username']?.toString() ?? 'Unbekannt',
-                          style: const TextStyle(
-                            color: Colors.redAccent,
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-
-                    // Feature #14: Reply chain visualization
-                    if ((msg['reply_to_id']?.toString().isNotEmpty ?? false))
-                      _buildInlineReplyQuote(
-                        senderName: msg['reply_to_sender_name']?.toString(),
-                        content: msg['reply_to_content']?.toString(),
-                        color: _red,
-                      ),
-
-                    // 🎤 VOICE MESSAGE or 📷 IMAGE or 💬 TEXT
-                    // FIX: sowohl camelCase (lokal optimistisch) als auch
-                    // snake_case (Realtime) berücksichtigen — vorher 100%
-                    // Mismatch bei Realtime → leerer/grauer Container.
-                    if (() {
-                      final t =
-                          (msg['mediaType'] ?? msg['message_type'])?.toString();
-                      final url =
-                          (msg['mediaUrl'] ?? msg['media_url'])?.toString();
-                      return t == 'voice' && url != null && url.isNotEmpty;
-                    }())
-                      // 🎵 VOICE MESSAGE PLAYER
-                      ChatVoicePlayer(
-                        audioUrl: (msg['mediaUrl'] ?? msg['media_url'] ?? '')
-                            .toString(),
-                        duration: Duration(
-                            seconds: int.tryParse(msg['message']
-                                        ?.toString()
-                                        .replaceAll('🎤 Sprachnachricht (', '')
-                                        .replaceAll('s)', '')
-                                        .replaceAll(')', '') ??
-                                    '0') ??
-                                0),
-                        accentColor: _blue,
-                      )
-                    else if (() {
-                      final t =
-                          (msg['mediaType'] ?? msg['message_type'])?.toString();
-                      final url =
-                          (msg['mediaUrl'] ?? msg['media_url'])?.toString();
-                      return t == 'image' && url != null && url.isNotEmpty;
-                    }())
-                      // Feature #15: Tappable image with hero → fullscreen viewer
-                      Builder(builder: (_) {
-                        final url =
-                            (msg['mediaUrl'] ?? msg['media_url']).toString();
-                        return GestureDetector(
-                          onTap: () => ChatImageViewer.open(
-                            context,
-                            imageUrl: url,
-                            heroTag:
-                                'chat-img-${msg['id'] ?? msg['timestamp']}',
-                            accentColor: _red,
-                          ),
-                          child: Hero(
-                            tag: 'chat-img-${msg['id'] ?? msg['timestamp']}',
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(8),
-                              child: CachedNetworkImage(
-                                imageUrl: url,
-                                width: 200,
-                                height: 200,
-                                fit: BoxFit.cover,
-                                errorWidget: (context, _, __) => Container(
-                                  width: 200,
-                                  height: 150,
-                                  color: Colors.grey[700],
-                                  child:
-                                      const Icon(Icons.broken_image, size: 48),
-                                ),
-                              ),
-                            ),
-                          ),
-                        );
-                      })
-                    else
-                      // Regular Text Message (Markdown-Light + klickbare Links)
-                      chatToolCard(msg, _w, _blue) ??
-                          ChatMarkdownText(
-                            msg['message']?.toString() ?? '',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
-                              height: 1.35,
-                            ),
-                          ),
-
-                    const SizedBox(height: 4),
-
-                    // Timestamp & Status
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          _formatTime(msg['timestamp'] ?? msg['created_at']),
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.6),
-                            fontSize: 14,
-                          ),
-                        ),
-                        if (isOwn) ...[
-                          const SizedBox(width: 4),
-                          Builder(builder: (_) {
-                            // Bundle 5.5: Optimistisch gequeuete Nachricht
-                            // zeigt Clock — sonst Doppelhaken. Server schreibt
-                            // read_by als Array; blau wenn jemand anderes
-                            // gelesen hat.
-                            if (msg['is_pending'] == true) {
-                              return Icon(
-                                Icons.access_time_rounded,
-                                size: 14,
-                                color: Colors.white.withValues(alpha: 0.6),
-                              );
-                            }
-                            final readBy = msg['read_by'];
-                            final readers = readBy is List
-                                ? readBy
-                                    .where((r) =>
-                                        r != null && r.toString() != _userId)
-                                    .length
-                                : 0;
-                            final isRead = readers > 0 || msg['read'] == true;
-                            return Icon(
-                              Icons.done_all,
-                              size: 14,
-                              color: isRead
-                                  ? Colors.blue
-                                  : Colors.white.withValues(alpha: 0.6),
-                            );
-                          }),
-                        ],
-                      ],
-                    ),
-                  ],
-                ),
-              ), // Container
-            ), // InkWell
-          ), // Flexible
-        ],
-      ),
+    final id = ChatJumpController.idOf(msg);
+    return ListenableBuilder(
+      listenable: Listenable.merge([_jump, ChatThemeService.instance]),
+      builder: (context, _) {
+        final theme = ChatThemeService.instance.of(_w);
+        return ChatMessageBubble(
+          msg: msg,
+          own: isOwn,
+          grouped: msg['_isGrouped'] == true,
+          style: _chatStyle,
+          ownUserId: _userId,
+          textScale: theme.textScale,
+          compact: theme.compact,
+          highlighted: _jump.highlighted == id,
+          timeText: _formatTime(msg['timestamp'] ?? msg['created_at']),
+          onLongPress: () => _showMessageOptions(context, msg),
+          onAvatarTap: isOwn ? null : () => _openQuickProfile(msg),
+          onQuoteTap: () {
+            final original = ChatNavigator.originalOf(_messages, msg);
+            if (original != null) {
+              _jumpToMessage(original);
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                  content: Text('Die beantwortete Nachricht ist schon weg '
+                      '(nach 6 Stunden gelöscht).')));
+            }
+          },
+        );
+      },
     );
   }
 

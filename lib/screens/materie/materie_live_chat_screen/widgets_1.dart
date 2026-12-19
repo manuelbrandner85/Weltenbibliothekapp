@@ -428,15 +428,10 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
   }
 
   /// 📷 IMAGE UPLOAD
-  Future<void> _pickAndUploadImage() async {
+  Future<void> _pickAndUploadImage(
+      {ImageSource source = ImageSource.gallery}) async {
     try {
-      final ImagePicker picker = ImagePicker();
-      final XFile? image = await picker.pickImage(
-        source: ImageSource.gallery,
-        maxWidth: 1280,
-        maxHeight: 1280,
-        imageQuality: 75,
-      );
+      final XFile? image = await pickChatImage(context, source: source);
 
       if (image == null) return;
 
