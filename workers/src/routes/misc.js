@@ -1,6 +1,8 @@
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { proxyToSupabase } from '../lib/supabase.js';
+import { requireAdmin, verifyAnonJwt } from '../lib/auth.js';
+import { chatFlagId, fileChatReport, listChatFlags, updateReportStatus } from '../lib/reports.js';
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -88,51 +90,47 @@ export async function handleMiscRoutes(request, env, ctx, url, path, method) {
       const svcKey = env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY || '';
       const svcHeaders = { 'Content-Type': 'application/json', 'apikey': svcKey, 'Authorization': `Bearer ${svcKey}` };
       try {
-        // GET /api/moderation/flagged-content/:world
-        // Flutter erwartet Key "flagged_content" (nicht "flagged")
+        // GET /api/moderation/flagged-content/:world -- reported chat
+        // messages from reported_messages (admins only).
         if (method === 'GET' && path.includes('/flagged-content')) {
-          const world = path.split('/')[4] || 'materie';
-          const status = url.searchParams.get('status') || 'pending';
-          const limit = url.searchParams.get('limit') || '50';
-          // Lade neueste Chat-Nachrichten als gemeldete Inhalte (Proxy)
-          const res = await fetch(
-            `${SUPABASE_URL}/rest/v1/chat_messages?select=id,room_id,username,content,created_at&order=created_at.desc&limit=${limit}`,
-            { headers: svcHeaders }
-          );
-          const data = await res.json().catch(() => []);
-          const flagged_content = (Array.isArray(data) ? data : []).map((m, i) => ({
-            id: i + 1,
-            flag_id: `flag_${m.id || i}`,
-            content_id: (m.id || '').toString(),
-            content_type: 'chat_message',
-            content_text: m.content || '',
-            reported_by: 'system',
-            flagged_by_id: 'system',
-            flagged_by_username: 'system',
-            flagged_by_role: 'admin',
-            reason: 'review',
-            status: status === 'all' ? 'pending' : status,
-            created_at: m.created_at || new Date().toISOString(),
-            author_username: m.username || '',
-            content_author_username: m.username || '',
-            world: world,
-          }));
-          return jsonResponse({ success: true, flagged_content, count: flagged_content.length });
+          const auth = await requireAdmin(request, env);
+          if (auth.response) return auth.response;
+          const world = path.split('/')[4] || 'all';
+          const list = await listChatFlags(svcHeaders, {
+            world,
+            status: url.searchParams.get('status') || 'pending',
+            limit: url.searchParams.get('limit') || '50',
+          });
+          if (list.error) return errorResponse(list.error, list.status);
+          return jsonResponse({ success: true, flagged_content: list.flagged_content, count: list.flagged_content.length });
         }
-        // POST /api/moderation/resolve-flag
-        if (method === 'POST' && path.includes('/resolve-flag')) {
+        // POST /api/moderation/resolve-flag | dismiss-flag (admins only).
+        if (method === 'POST' && (path.includes('/resolve-flag') || path.includes('/dismiss-flag'))) {
+          const auth = await requireAdmin(request, env);
+          if (auth.response) return auth.response;
           const body = await request.json().catch(() => ({}));
-          return jsonResponse({ success: true, message: 'Flag resolved', flag_id: body.flag_id });
+          const resolving = path.includes('/resolve-flag');
+          const action = resolving ? String(body.resolution_action || '').slice(0, 60) : '';
+          const text = String((resolving ? body.resolution_notes : body.notes) || '').slice(0, 400);
+          const note = [action, text].filter(Boolean).join(': ') || null;
+          const done = await updateReportStatus(svcHeaders, chatFlagId(body.flag_id),
+            resolving ? 'resolved' : 'dismissed', auth.caller.username, note);
+          if (done.error) return errorResponse(done.error, done.status);
+          return jsonResponse({ success: true, flag_id: chatFlagId(body.flag_id), status: resolving ? 'resolved' : 'dismissed' });
         }
-        // POST /api/moderation/dismiss-flag
-        if (method === 'POST' && path.includes('/dismiss-flag')) {
-          const body = await request.json().catch(() => ({}));
-          return jsonResponse({ success: true, message: 'Flag dismissed', flag_id: body.flag_id });
-        }
-        // POST /api/moderation/flag-content
+        // POST /api/moderation/flag-content -- a member reports a chat
+        // message. Stored in reported_messages with a copy of the text.
         if (method === 'POST' && path.includes('/flag-content')) {
+          if (!env.SUPABASE_SERVICE_ROLE_KEY) return errorResponse('Melden ist gerade nicht moeglich.', 503);
           const body = await request.json().catch(() => ({}));
-          return jsonResponse({ success: true, message: 'Content flagged', flag_id: `flag_${Date.now()}` });
+          const jwt = await verifyAnonJwt(request, env);
+          const reporter = {
+            id: (jwt && jwt.sub) || String(body.reporter_id || '').trim(),
+            name: String(body.reporter_name || '').trim(),
+          };
+          const saved = await fileChatReport(svcHeaders, body, reporter);
+          if (saved.error) return errorResponse(saved.error, saved.status);
+          return jsonResponse({ success: true, message: 'Content flagged', flag_id: saved.flag_id, already: saved.already === true });
         }
         // POST /api/moderation/mute-user
         if (method === 'POST' && path.includes('/mute-user')) {

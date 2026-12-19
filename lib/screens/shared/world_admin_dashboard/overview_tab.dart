@@ -358,10 +358,11 @@ class _OverviewTabState extends State<_OverviewTab> {
                 MaterialPageRoute(
                   builder: (_) => _ModerationQueueScreen(
                     accent: widget.accent,
-                    adminUsername: widget.admin.username ?? 'admin',
+                    isRootAdmin: widget.admin.isRootAdmin,
+                    canDelete: AppRoles.isAdmin(widget.admin.role),
                   ),
                 ),
-              ),
+              ).then((_) => _load()),
             ),
           ],
 

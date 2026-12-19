@@ -2,6 +2,8 @@ import { logAudit } from '../../lib/admin-helpers.js';
 import { aiJson } from '../../lib/ai.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
+import { chatMessageTotals, fetchNamedProfiles, interactionCount, joinedWithinDays, statWorld } from '../../lib/admin-stats.js';
+import { clearReports, deleteReport, loadReportInbox, updateReportStatus } from '../../lib/reports.js';
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -305,24 +307,30 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
       // ── GET /api/admin/analytics/:world ────────────────────
       if (method === 'GET' && path.includes('/analytics')) {
         try {
-          // newUsers / interactions count only the last `days` days
-          // (default 7); before, both were the all-time totals.
+          // People: the same named-profile filter as /api/admin/insights.
+          // Messages: chat_message_counts, because chat_messages is emptied
+          // after 6 hours. Interactions: point_events of the period.
+          // /api/admin/analytics/<world>; "all" (or anything else) = all worlds.
           const days = Math.max(1, Math.min(365, parseInt(url.searchParams.get('days') || '7', 10) || 7));
-          const since = new Date(Date.now() - days * 86400000).toISOString();
-          const countH = { headers: { ...svcHeaders, 'Prefer': 'count=exact' } };
-          const count = (r) => parseInt(r.headers.get('content-range')?.split('/')[1] || '0', 10) || 0;
-          const [msgRes, userRes, newUserRes, recentMsgRes] = await Promise.all([
-            fetch(`${SUPABASE_URL}/rest/v1/chat_messages?select=id&limit=1`, countH),
-            fetch(`${SUPABASE_URL}/rest/v1/profiles?select=id&limit=1`, countH),
-            fetch(`${SUPABASE_URL}/rest/v1/profiles?select=id&limit=1&created_at=gte.${since}`, countH),
-            fetch(`${SUPABASE_URL}/rest/v1/chat_messages?select=id&limit=1&created_at=gte.${since}`, countH),
+          const world = statWorld(path.split('/')[4]);
+          const [people, msgs, acts] = await Promise.all([
+            fetchNamedProfiles(svcHeaders, { world }),
+            chatMessageTotals(svcHeaders, { world, days }),
+            interactionCount(svcHeaders, { world, days }),
           ]);
-          const totalMessages = count(msgRes);
-          const totalUsers = count(userRes);
-          const newUsers = count(newUserRes);
-          const recentMessages = count(recentMsgRes);
-          return jsonResponse({ success: true, days, views: totalMessages, interactions: recentMessages, newUsers, totalUsers, totalMessages });
-        } catch (e) { return jsonResponse({ success: true, views: 0, interactions: 0, newUsers: 0 }); }
+          return jsonResponse({
+            success: true,
+            days,
+            world: world || 'all',
+            views: msgs.total,
+            interactions: acts.count,
+            newUsers: joinedWithinDays(people, days),
+            totalUsers: people.length,
+            totalMessages: msgs.total,
+            recentMessages: msgs.recent,
+            sources: { messages: msgs.ok, interactions: acts.ok },
+          });
+        } catch (e) { return errorResponse(`Analytics Fehler: ${e.message}`); }
       }
 
       // ── GET /api/admin/reports ──────────────────────────────
@@ -333,29 +341,10 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
           const status = url.searchParams.get('status');
           const type = url.searchParams.get('type');
           const limit = Math.max(1, Math.min(200, parseInt(url.searchParams.get('limit') || '50')));
-          let q = `${SUPABASE_URL}/rest/v1/user_reports?select=*&order=created_at.desc&limit=${limit}`;
-          if (status && status !== 'all') q += `&status=eq.${encodeURIComponent(status)}`;
-          if (type && type !== 'all') q += `&type=eq.${encodeURIComponent(type)}`;
-          const r = await fetch(q, { headers: svcHeaders });
-          if (!r.ok) {
-            const txt = await r.text().catch(() => '');
-            return errorResponse(`Supabase ${r.status}: ${txt.substring(0, 200)}`);
-          }
-          const rows = await r.json().catch(() => []);
-
-          // Counts pro Status für Filter-Badges
-          const countsRes = await fetch(
-            `${SUPABASE_URL}/rest/v1/user_reports?select=status,type&limit=2000`,
-            { headers: svcHeaders }
-          );
-          const allRows = countsRes.ok ? (await countsRes.json().catch(() => [])) : [];
-          const counts = { open: 0, reviewing: 0, resolved: 0, dismissed: 0 };
-          const byType = { bug: 0, content: 0, feedback: 0, voice: 0 };
-          for (const x of allRows) {
-            if (counts[x.status] != null) counts[x.status]++;
-            if (byType[x.type] != null) byType[x.type]++;
-          }
-          return jsonResponse({ success: true, reports: rows, counts, by_type: byType });
+          // One queue: user_reports + reported_posts + reported_messages.
+          const inbox = await loadReportInbox(svcHeaders, { status, type, limit });
+          if (inbox.error) return errorResponse(inbox.error);
+          return jsonResponse({ success: true, ...inbox });
         } catch (e) { return errorResponse(`Reports-Fehler: ${e.message}`); }
       }
 
@@ -400,33 +389,15 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
       // ── PATCH /api/admin/reports/:id  (Status setzen + reviewer) ──
       if (method === 'PATCH' && path.startsWith('/api/admin/reports/')) {
         try {
-          const reportId = path.split('/')[4];
+          const reportId = decodeURIComponent(path.split('/')[4] || '');
           if (!reportId) return errorResponse('reportId fehlt', 400);
           const body = await request.json().catch(() => ({}));
           const newStatus = String(body.status || '').trim();
           const note = body.resolution_note ? String(body.resolution_note).slice(0, 500) : null;
           const reviewer = caller.username; // AUDIT-FIX B1: aus verifiziertem Header
-          if (!['open','reviewing','resolved','dismissed'].includes(newStatus)) {
-            return errorResponse('status invalid', 400);
-          }
-          const patch = {
-            status: newStatus,
-            reviewed_by: reviewer,
-            reviewed_at: new Date().toISOString(),
-          };
-          if (note) patch.resolution_note = note;
-          const r = await fetch(
-            `${SUPABASE_URL}/rest/v1/user_reports?id=eq.${encodeURIComponent(reportId)}`,
-            {
-              method: 'PATCH',
-              headers: { ...svcHeaders, 'Prefer': 'return=representation' },
-              body: JSON.stringify(patch),
-            }
-          );
-          if (!r.ok) {
-            const txt = await r.text().catch(() => '');
-            return errorResponse(`Supabase ${r.status}: ${txt.substring(0, 200)}`);
-          }
+          // Works for user_reports, post_<id> and chat_<id>.
+          const done = await updateReportStatus(svcHeaders, reportId, newStatus, reviewer, note);
+          if (done.error) return errorResponse(done.error, done.status);
           // Audit-Log
           fetch(`${SUPABASE_URL}/rest/v1/admin_audit_log`, {
             method: 'POST',
@@ -453,28 +424,15 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
           const parts = path.split('/');
           const reportId = parts[4]; // undefined bei /api/admin/reports
           if (reportId) {
-            const r = await fetch(
-              `${SUPABASE_URL}/rest/v1/user_reports?id=eq.${encodeURIComponent(reportId)}`,
-              { method: 'DELETE', headers: { ...svcHeaders, 'Prefer': 'return=minimal' } });
-            if (!r.ok) {
-              const t = await r.text().catch(() => '');
-              return errorResponse(`Report-Delete-Fehler: ${r.status} ${t.slice(0, 200)}`);
-            }
+            const done = await deleteReport(svcHeaders, decodeURIComponent(reportId));
+            if (done.error) return errorResponse(done.error, done.status);
             logAudit(svcHeaders, { admin_username: caller.username, action: 'report_delete_one', target_id: reportId, details: {} });
             return jsonResponse({ success: true, action: 'deleted', id: reportId });
           }
           if (url.searchParams.get('all') === 'true') {
             const status = url.searchParams.get('status');
-            const filter = (status && status !== 'all')
-              ? `status=eq.${encodeURIComponent(status)}`
-              : 'id=not.is.null';
-            const r = await fetch(
-              `${SUPABASE_URL}/rest/v1/user_reports?${filter}`,
-              { method: 'DELETE', headers: { ...svcHeaders, 'Prefer': 'return=minimal' } });
-            if (!r.ok) {
-              const t = await r.text().catch(() => '');
-              return errorResponse(`Reports-Clear-Fehler: ${r.status} ${t.slice(0, 200)}`);
-            }
+            const done = await clearReports(svcHeaders, status);
+            if (done.error) return errorResponse(done.error, done.status);
             logAudit(svcHeaders, { admin_username: caller.username, action: 'report_clear', target_id: status || 'all', details: {} });
             return jsonResponse({ success: true, action: 'cleared' });
           }

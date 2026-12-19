@@ -2,6 +2,7 @@ import '../config/api_config.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import '../core/network/http_helper.dart';
+import 'upload_auth.dart';
 
 /// Moderation Service für Admin Content Moderation
 ///
@@ -29,17 +30,24 @@ class ModerationService {
     required String contentId,
     String? contentAuthorId,
     String? contentAuthorUsername,
+    String? contentText,
+    String? roomId,
+    String? reporterId,
+    String? reporterName,
     required String reason,
     required String adminToken,
   }) async {
     try {
       final url = Uri.parse('$_baseUrl/api/moderation/flag-content');
 
+      // The worker takes the reporter from the Supabase session token and
+      // keeps a copy of the message text (chat rows are deleted after 6 h).
       return await HttpHelper.post<Map<String, dynamic>>(
         uri: url,
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $adminToken',
+          ...uploadAuthHeaders(),
         },
         body: {
           'world': world,
@@ -47,6 +55,10 @@ class ModerationService {
           'content_id': contentId,
           'content_author_id': contentAuthorId,
           'content_author_username': contentAuthorUsername,
+          'content_text': contentText,
+          'room_id': roomId,
+          'reporter_id': reporterId,
+          'reporter_name': reporterName,
           'reason': reason,
         },
         parseResponse: (body) {
@@ -122,7 +134,7 @@ class ModerationService {
 
   /// Resolve Flag (Root Admin only)
   Future<Map<String, dynamic>> resolveFlag({
-    required int flagId,
+    required String flagId,
     required String world,
     required String resolutionAction,
     String? resolutionNotes,
@@ -165,7 +177,7 @@ class ModerationService {
 
   /// Dismiss Flag (Root Admin only)
   Future<Map<String, dynamic>> dismissFlag({
-    required int flagId,
+    required String flagId,
     required String world,
     String? notes,
     required String adminToken,

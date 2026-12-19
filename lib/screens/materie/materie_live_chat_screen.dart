@@ -2317,16 +2317,30 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
               try {
                 final moderation = ModerationService();
-                await moderation.flagContent(
+                final result = await moderation.flagContent(
                   world: _w,
-                  contentType: 'comment',
+                  contentType: 'chat_message',
                   contentId: msg['id']?.toString() ?? '',
+                  contentAuthorId: msg['user_id']?.toString(),
+                  contentAuthorUsername: msg['username']?.toString(),
+                  contentText:
+                      (msg['message'] ?? msg['content'] ?? '').toString(),
+                  roomId: _fullRoomId,
+                  reporterId: _userId,
+                  reporterName: _username,
                   reason: reasonController.text.trim(),
                   adminToken: _username,
                 );
 
                 if (mounted) {
-                  _showSnackBar('✅ Inhalt wurde gemeldet', Colors.green);
+                  if (result['success'] == true) {
+                    _showSnackBar(
+                        '✅ Danke, die Meldung ist angekommen', Colors.green);
+                  } else {
+                    _showSnackBar(
+                        '❌ Die Meldung ging nicht durch. Versuch es erneut.',
+                        Colors.red);
+                  }
                 }
               } catch (e) {
                 if (mounted) {

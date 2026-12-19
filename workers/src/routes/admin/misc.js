@@ -1,4 +1,5 @@
 import { callerLevel, canonicalUserId, checkOutranks, logAudit, resolveProfileUuid, roleLevel } from '../../lib/admin-helpers.js';
+import { berlinDay, fetchNamedProfiles, joinedWithinDays } from '../../lib/admin-stats.js';
 import { recordProfileSession } from '../../lib/auth.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
@@ -359,22 +360,18 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
           // Parallel fetch for all insights data.
           // People with a profile of their own, as in the user list.
           const DAY = 86400000;
-          const berlinDay = (ms) => new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
           const today = berlinDay(Date.now());
           const weekAgo = new Date(Date.now() - 7 * DAY).toISOString();
-          const [people, activityRows, videos] = await Promise.all([
-            `profiles?select=id,username,display_name,world,created_at,last_seen_at&or=(username.not.is.null,display_name.not.is.null)&order=created_at.desc&limit=1000`,
-            `user_activity_log?select=world,created_at&created_at=gte.${weekAgo}&order=created_at.desc&limit=1000`,
-            `archive_videos?select=youtube_title,worlds&status=eq.confirmed&order=created_at.desc&limit=5`,
-          ].map(async (q, i) => {
-            const r = await fetch(`${SUPABASE_URL}/rest/v1/${q}`, { headers: svcHeaders });
-            if (r.ok) return r.json();
-            if (i === 0) throw new Error(`Supabase ${r.status}`);
-            return [];
-          }));
-          const auto = /^user_([0-9]+|[0-9a-f]{32})$/;
-          const named = people.filter((p) => !p.id.startsWith('00000000-') &&
-            [p.username, p.display_name].some((n) => n && !auto.test(n)));
+          const [named, activityRows, videos] = await Promise.all([
+            fetchNamedProfiles(svcHeaders),
+            ...[
+              `user_activity_log?select=world,created_at&created_at=gte.${weekAgo}&order=created_at.desc&limit=1000`,
+              `archive_videos?select=youtube_title,worlds&status=eq.confirmed&order=created_at.desc&limit=5`,
+            ].map(async (q) => {
+              const r = await fetch(`${SUPABASE_URL}/rest/v1/${q}`, { headers: svcHeaders });
+              return r.ok ? r.json() : [];
+            }),
+          ]);
           const seen = (p) => (p.last_seen_at ? Date.parse(p.last_seen_at) : 0);
           const online = named.filter((p) => Date.now() - seen(p) < 5 * 60000);
           const daily = [];
@@ -416,7 +413,7 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
             growth: {
               total_users: named.length,
               users_today: daily[6].count,
-              users_week: daily.reduce((n, d) => n + d.count, 0),
+              users_week: joinedWithinDays(named, 7),
               daily_new: daily,
             },
             online_now: online.length,

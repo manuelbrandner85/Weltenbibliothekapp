@@ -32,7 +32,6 @@ import '../../services/admin_auth_service.dart';
 import '../../services/activity_heatmap_service.dart'; // 🔥 M2
 import '../../services/cloudflare_api_service.dart';
 import '../../services/health_check_service.dart';
-import '../../services/moderation_queue_service.dart'; // 🚨 M3
 import '../../services/push_notification_helper.dart';
 import '../../services/storage_service.dart';
 import '../../services/godmode_service.dart';
