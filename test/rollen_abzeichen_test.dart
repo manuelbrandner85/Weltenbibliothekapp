@@ -27,13 +27,13 @@ void main() {
       expect(wbRoleOf('Content Editor'), WbRole.editor);
     });
 
-    test('canonical spelling matches worker and database guard', () {
+    test('canonical spelling', () {
       expect(wbCanonicalRole(' Root-Admin '), 'root_admin');
       expect(wbCanonicalRole('content  editor'), 'content_editor');
       expect(wbCanonicalRole(null), '');
     });
 
-    test('non-canonical aliases get no badge (server would still guard them)',
+    test('non-canonical aliases get no badge',
         () {
       for (final r in ['administrator', 'mod', 'editor', 'rootadmin', 'root']) {
         expect(wbRoleOf(r), isNull, reason: r);

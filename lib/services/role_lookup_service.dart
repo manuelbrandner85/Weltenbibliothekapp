@@ -2,10 +2,10 @@
 //
 // The role is never taken from a chat message or LiveKit metadata the
 // sender wrote. It is read from profiles.role, which only the server may
-// change (trigger keep_managed_profile_columns, v145). The key is the
-// profile id: chat_messages.user_id (the worker and the database drop it
-// for staff accounts without a matching session, v207) or the LiveKit
-// identity the worker signed into the token.
+// change (trigger keep_managed_profile_columns, v145). The key is a proven
+// profile id: chat_messages.user_id (the worker and the database keep it
+// only when the sender's own session proves it, else NULL -- v207) or the
+// LiveKit identity the worker signed into the token.
 //
 // Lookups are batched (one query per frame for all new ids) and cached for
 // ten minutes, so a long chat costs a handful of small queries.

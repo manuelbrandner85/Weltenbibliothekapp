@@ -17,15 +17,13 @@ enum WbRole { root, admin, moderator, editor }
 
 /// profiles.role in its canonical spelling: trimmed, lower case, runs of
 /// spaces and dashes as one underscore ('Root-Admin' -> 'root_admin').
-/// The worker (workers/src/lib/chat-sender.js) and the database guard
-/// (v207) normalise the same way.
 String wbCanonicalRole(String? raw) =>
     (raw ?? '').trim().toLowerCase().replaceAll(RegExp(r'[\s-]+'), '_');
 
 /// Role from a profiles.role value; null for members and unknown values.
-/// Only the canonical staff roles get a badge. The server guards are
-/// stricter (every role except '', 'user', 'member' counts as staff there),
-/// so whatever shows a badge here is also protected there.
+/// Only the canonical staff roles get a badge. The server does not look at
+/// the role at all: it keeps a chat user_id only with the sender's own
+/// session (v207), so any badge belongs to a proven sender.
 WbRole? wbRoleOf(String? raw) {
   switch (wbCanonicalRole(raw)) {
     case 'root_admin':
