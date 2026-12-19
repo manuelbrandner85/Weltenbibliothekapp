@@ -4,7 +4,12 @@
 
 import 'dart:async';
 
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:just_audio/just_audio.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../services/admin_api_client.dart';
 import '../../../services/podcast_service.dart';
@@ -38,6 +43,142 @@ const _speakerInfo = {
   'Paul': 'Mann, um die 60, tief und geerdet',
 };
 
+/// Episodes are made on Wondercraft by hand and uploaded here. The own
+/// GitHub voicing stays in the code but is hidden (owner's choice).
+const _githubVoicing = false;
+const _wondercraftUrl = 'https://www.wondercraft.ai/tools/ai-podcast-generator';
+
+/// Text for the Wondercraft box, so every episode names the Weltenbibliothek.
+String podcastWondercraftPrompt(
+    {required String world,
+    required String topic,
+    required int episodeNo,
+    String previousTitle = ''}) {
+  final b = StringBuffer(
+      'Ein deutschsprachiger Podcast der Weltenbibliothek, Welt '
+      '${podcastWorldNames[world] ?? world}, zum Thema „$topic“, Folge $episodeNo. ');
+  if (previousTitle.isNotEmpty) {
+    b.write('Kurzer Rückblick auf die letzte Folge „$previousTitle“. ');
+  }
+  b.write('Beginne mit: „Willkommen beim Podcast der Weltenbibliothek.“ '
+      'Ende mit: „Das war ein Podcast der Weltenbibliothek.“ '
+      'Sachlich, ruhig, belegte Fakten und was offen bleibt.');
+  if (topic.toLowerCase().contains('freimaurer')) {
+    b.write(' Bei Freimaurern nur belegte Fakten und Gegenbelege, keine '
+        'Verschwörungserzählungen.');
+  }
+  return b.toString();
+}
+
+/// Lets the admin pick an MP3 and reads its length. Null when cancelled.
+Future<_Mp3?> _pickMp3(BuildContext context) async {
+  final r = await FilePicker.platform.pickFiles(
+      type: FileType.custom, allowedExtensions: const ['mp3'], withData: true);
+  if (r == null || r.files.isEmpty) return null;
+  final f = r.files.first;
+  final bytes = f.bytes;
+  if (bytes == null || bytes.isEmpty) return null;
+  int? sec;
+  if (!kIsWeb && f.path != null) {
+    final p = AudioPlayer();
+    try {
+      sec = (await p.setFilePath(f.path!))?.inSeconds;
+    } catch (_) {
+      sec = null;
+    } finally {
+      await p.dispose();
+    }
+  }
+  return _Mp3(f.name, bytes, sec);
+}
+
+class _Mp3 {
+  final String name;
+  final Uint8List bytes;
+  final int? seconds;
+  const _Mp3(this.name, this.bytes, this.seconds);
+}
+
+/// Cover picture with OK / new picture. Shown in the editor.
+class _CoverBox extends StatelessWidget {
+  final PodcastEpisode episode;
+  final Color color;
+  final bool busy;
+  final VoidCallback onOk;
+  final VoidCallback onNew;
+  const _CoverBox(
+      {required this.episode,
+      required this.color,
+      required this.busy,
+      required this.onOk,
+      required this.onNew});
+
+  @override
+  Widget build(BuildContext context) {
+    final cand = episode.coverCandidate;
+    final shown = (cand ?? '').isNotEmpty ? cand! : (episode.coverUrl ?? '');
+    final waiting = (cand ?? '').isNotEmpty;
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: _card,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+            color: waiting ? color : color.withValues(alpha: 0.25)),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(
+            waiting
+                ? 'Bildvorschlag – passt es?'
+                : shown.isEmpty
+                    ? 'Noch kein Bild'
+                    : 'Bild bestätigt',
+            style: TextStyle(color: color, fontWeight: FontWeight.w600)),
+        const SizedBox(height: 10),
+        if (shown.isNotEmpty)
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: Image.network(shown,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => const ColoredBox(
+                      color: _field,
+                      child: Center(
+                          child: Icon(Icons.broken_image,
+                              color: Colors.white38)))),
+            ),
+          )
+        else
+          const Text(
+              'Die KI malt ein Bild passend zu Thema und Titel. Nutzer sehen '
+              'es erst, wenn du es bestätigst.',
+              style: TextStyle(color: Colors.white54, fontSize: 13)),
+        const SizedBox(height: 10),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          if (waiting)
+            FilledButton.icon(
+              onPressed: busy ? null : onOk,
+              icon: const Icon(Icons.check_rounded, size: 18),
+              label: const Text('OK, dieses Bild'),
+              style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF6FCF97),
+                  foregroundColor: Colors.black),
+            ),
+          OutlinedButton.icon(
+            onPressed: busy ? null : onNew,
+            icon: const Icon(Icons.refresh_rounded, size: 18),
+            label: Text(shown.isEmpty ? 'Bild erzeugen' : 'Neues Bild'),
+            style: OutlinedButton.styleFrom(
+                foregroundColor: color,
+                side: BorderSide(color: color.withValues(alpha: 0.45))),
+          ),
+        ]),
+      ]),
+    );
+  }
+}
+
 const _tones = ['ruhig', 'sachlich', 'spannend', 'warm', 'nachdenklich'];
 
 String _reason(Object e) => e is AdminApiException
@@ -45,6 +186,11 @@ String _reason(Object e) => e is AdminApiException
     : 'Keine Verbindung zum Server. Bitte erneut versuchen.';
 
 /// Preview pictures only: the editor and the form without a backend.
+Widget podcastUploadPreview(String world, List<PodcastEpisode> existing) =>
+    _UploadPage(
+        world: world,
+        color: _worldColors[world] ?? Colors.amber,
+        existing: existing);
 Widget podcastEditorPreview(PodcastEpisode e) =>
     _EpisodeEditor(episode: e, color: _worldColors[e.world] ?? Colors.amber);
 Widget podcastNewEpisodePreview(String world) => _NewEpisodePage(
@@ -135,6 +281,16 @@ class _PodcastAdminSectionState extends State<PodcastAdminSection> {
     if (mounted) _edit(made);
   }
 
+  Future<void> _upload() async {
+    final made = await Navigator.of(context).push<PodcastEpisode>(
+        MaterialPageRoute(
+            builder: (_) =>
+                _UploadPage(world: _world, color: _c, existing: _list)));
+    if (made == null || !mounted) return;
+    await _load(quiet: true);
+    if (mounted) _edit(made);
+  }
+
   Future<void> _edit(PodcastEpisode e) async {
     await Navigator.of(context).push(MaterialPageRoute(
         builder: (_) => _EpisodeEditor(episode: e, color: _c)));
@@ -157,9 +313,11 @@ class _PodcastAdminSectionState extends State<PodcastAdminSection> {
                 fontWeight: FontWeight.w600)),
         const SizedBox(height: 4),
         const Text(
-            'Folgen je Welt und Thema anlegen. Die KI schreibt das Skript, du '
-            'liest und änderst es, GitHub vertont es kostenlos. Nutzer sehen '
-            'eine Folge erst nach deiner Freigabe.',
+            'Folgen entstehen auf Wondercraft: Thema eingeben, die App '
+            'kopiert den Text und öffnet die Seite. Dort erstellen, MP3 '
+            'herunterladen und hier hochladen. Die KI schlägt ein Bild vor, '
+            'du bestätigst es. Nutzer sehen eine Folge erst nach deiner '
+            'Freigabe.',
             style: TextStyle(color: Colors.white60, fontSize: 13, height: 1.5)),
         const SizedBox(height: 14),
         Wrap(
@@ -189,7 +347,7 @@ class _PodcastAdminSectionState extends State<PodcastAdminSection> {
         ),
         const SizedBox(height: 14),
         FilledButton.icon(
-          onPressed: _create,
+          onPressed: _githubVoicing ? _create : _upload,
           icon: const Icon(Icons.add_rounded),
           label: Text('Neue Folge in ${podcastWorldNames[_world]}'),
           style: FilledButton.styleFrom(
@@ -784,6 +942,18 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
             : 'Vertonung gestartet. Die Liste zeigt, wenn sie fertig ist.');
   }
 
+  Future<void> _replaceAudio() async {
+    if (!await _saveIfDirty()) return;
+    if (!mounted) return;
+    final f = await _pickMp3(context);
+    if (f == null) return;
+    await _run(
+        'MP3 wird hochgeladen',
+        () => _svc.adminReplaceAudio(_e.id, f.bytes,
+            durationSec: f.seconds),
+        done: 'MP3 gespeichert.');
+  }
+
   void _listen(String url) {
     Navigator.of(context).push(MaterialPageRoute(
         builder: (_) => PodcastPlayerScreen(
@@ -858,7 +1028,15 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
               if ((_e.audioUrl ?? '').isNotEmpty)
                 _action(Icons.play_circle_outline_rounded, 'Folge anhören',
                     () => _listen(_e.audioUrl!)),
-              if (!speaking && st != 'freigegeben' && _lines.isNotEmpty) ...[
+              if (!speaking && st != 'freigegeben')
+                _action(
+                    Icons.upload_file,
+                    (_e.audioUrl ?? '').isEmpty ? 'MP3 hochladen' : 'MP3 ersetzen',
+                    _replaceAudio),
+              if (_githubVoicing &&
+                  !speaking &&
+                  st != 'freigegeben' &&
+                  _lines.isNotEmpty) ...[
                 _action(Icons.record_voice_over_rounded, 'Hörprobe erstellen',
                     () => _voice(true)),
                 _action(
@@ -876,6 +1054,10 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
                   (_e.audioUrl ?? '').isNotEmpty &&
                   st != 'freigegeben')
                 _action(Icons.check_circle_rounded, 'Freigeben', () async {
+                  if ((_e.coverUrl ?? '').isEmpty) {
+                    _snack('Bitte zuerst das Bild bestätigen.');
+                    return;
+                  }
                   if (!await _saveIfDirty()) return;
                   if (!await _confirm(
                       'Für alle freigeben?',
@@ -902,14 +1084,26 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
                       done: 'Zurückgezogen.');
                 }),
             ]),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
+            _CoverBox(
+              episode: _e,
+              color: c,
+              busy: _busy != null,
+              onOk: () => _run('Bild bestätigen',
+                  () => _svc.adminAction(_e.id, 'bild-ok'),
+                  done: 'Bild bestätigt.'),
+              onNew: () => _run('Neues Bild wird gemalt',
+                  () => _svc.adminAction(_e.id, 'bild')),
+            ),
+            const SizedBox(height: 4),
             _label('Titel'),
             _box(_title, enabled: !speaking),
             _label('Zusammenfassung (Shownotes)'),
             _box(_summary, lines: 3, enabled: !speaking),
+            if (_githubVoicing || _lines.isNotEmpty)
             Row(children: [
               Expanded(child: _label('Skript (${_lines.length} Zeilen)')),
-              if (!speaking)
+              if (!speaking && _githubVoicing)
                 TextButton.icon(
                   onPressed: _busy != null
                       ? null
@@ -930,7 +1124,7 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
                   label: Text('Neu schreiben', style: TextStyle(color: c)),
                 ),
             ]),
-            if (_lines.isEmpty)
+            if (_githubVoicing && _lines.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
@@ -940,7 +1134,7 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
               ),
             for (var i = 0; i < _lines.length; i++)
               _lineEditor(i, speakers, c, !speaking),
-            if (!speaking)
+            if (!speaking && _githubVoicing)
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(
@@ -1009,7 +1203,8 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
             'nach. Du kannst sie auch schließen.';
         break;
       case 'fertig':
-        text = 'Vertont. Hör sie dir an und gib sie frei, wenn alles passt.';
+        text = 'MP3 ist da. Hör sie dir an, bestätige das Bild und gib sie '
+            'frei, wenn alles passt.';
         break;
       case 'freigegeben':
         text = 'Freigegeben. Nutzer können die Folge hören, herunterladen und '
@@ -1022,8 +1217,8 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
         text = 'Entwurf ohne Skript.';
         break;
       default:
-        text = 'Skript bereit. Lies es durch, ändere was nötig ist, und '
-            'starte erst eine Hörprobe.';
+        text = 'Noch keine MP3. Erstelle die Folge auf Wondercraft und lade '
+            'sie mit „MP3 hochladen“ hoch.';
     }
     return Container(
       padding: const EdgeInsets.all(14),
@@ -1059,8 +1254,13 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
           ],
           const SizedBox(height: 6),
           Text(
-              'Format: ${podcastFormatNames[_e.format] ?? _e.format} · '
-              'etwa ${_e.minutes} Min. · Sprecher: ${_e.speakers.join(', ')}',
+              [
+                if (_githubVoicing)
+                  'Format: ${podcastFormatNames[_e.format] ?? _e.format}',
+                if (podcastLength(_e.durationSec).isNotEmpty)
+                  podcastLength(_e.durationSec),
+                'Stimmen: ${_e.speakers.join(', ')}',
+              ].join(' · '),
               style: const TextStyle(color: Colors.white38, fontSize: 12)),
         ],
       ),
@@ -1162,6 +1362,283 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
         maxLines: lines == 1 ? 2 : 8,
         style: const TextStyle(color: Colors.white),
         decoration: InputDecoration(
+          filled: true,
+          fillColor: _field,
+          border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: BorderSide.none),
+        ),
+      );
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// NEW EPISODE FROM WONDERCRAFT
+// ═════════════════════════════════════════════════════════════════════════════
+
+class _UploadPage extends StatefulWidget {
+  final String world;
+  final Color color;
+  final List<PodcastEpisode> existing;
+  const _UploadPage(
+      {required this.world, required this.color, required this.existing});
+
+  @override
+  State<_UploadPage> createState() => _UploadPageState();
+}
+
+class _UploadPageState extends State<_UploadPage> {
+  final _topic = TextEditingController();
+  final _title = TextEditingController();
+  final _summary = TextEditingController();
+  _Mp3? _file;
+  bool _busy = false;
+  bool _opened = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _topic.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _topic.dispose();
+    _title.dispose();
+    _summary.dispose();
+    super.dispose();
+  }
+
+  List<String> get _topics {
+    final t = <String>[];
+    for (final e in widget.existing) {
+      if (!t.contains(e.topic)) t.add(e.topic);
+    }
+    return t;
+  }
+
+  PodcastEpisode? get _previous {
+    final same = widget.existing
+        .where((e) => e.topic.toLowerCase() == _topic.text.trim().toLowerCase())
+        .toList()
+      ..sort((a, b) => b.episodeNo.compareTo(a.episodeNo));
+    return same.isEmpty ? null : same.first;
+  }
+
+  int get _nextNo => (_previous?.episodeNo ?? 0) + 1;
+
+  Future<void> _openWondercraft() async {
+    final t = _topic.text.trim();
+    if (t.length < 2) {
+      setState(() => _error = 'Bitte zuerst ein Thema angeben.');
+      return;
+    }
+    await Clipboard.setData(ClipboardData(
+        text: podcastWondercraftPrompt(
+            world: widget.world,
+            topic: t,
+            episodeNo: _nextNo,
+            previousTitle: _previous?.displayTitle ?? '')));
+    final ok = await launchUrl(Uri.parse(_wondercraftUrl),
+        mode: LaunchMode.externalApplication);
+    if (!mounted) return;
+    setState(() {
+      _opened = true;
+      _error = ok ? null : 'Die Seite ließ sich nicht öffnen.';
+    });
+    if (ok) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Text kopiert – auf Wondercraft ins Feld einfügen, '
+              'Sprache auf Deutsch stellen, Generate, dann Download.')));
+    }
+  }
+
+  Future<void> _pick() async {
+    final f = await _pickMp3(context);
+    if (!mounted || f == null) return;
+    setState(() {
+      _file = f;
+      _error = null;
+    });
+  }
+
+  Future<void> _submit() async {
+    final t = _topic.text.trim();
+    if (t.length < 2) {
+      setState(() => _error = 'Bitte ein Thema angeben.');
+      return;
+    }
+    if (_file == null) {
+      setState(() => _error = 'Bitte die MP3 von Wondercraft auswählen.');
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final e = await PodcastService.instance.adminUpload(
+        world: widget.world,
+        topic: t,
+        title: _title.text.trim(),
+        summary: _summary.text.trim(),
+        bytes: _file!.bytes,
+        durationSec: _file!.seconds,
+      );
+      if (mounted) Navigator.of(context).pop(e);
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _error = _reason(e);
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.color;
+    final prev = _previous;
+    return Scaffold(
+      backgroundColor: _bg,
+      appBar: AppBar(
+        backgroundColor: _bg,
+        foregroundColor: Colors.white,
+        title: Text('Neue Folge · ${podcastWorldNames[widget.world]}'),
+      ),
+      body: AbsorbPointer(
+        absorbing: _busy,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
+          children: [
+            _step('1', 'Thema'),
+            _input(_topic, 'z. B. Spukorte'),
+            if (_topics.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Wrap(spacing: 6, runSpacing: 6, children: [
+                for (final t in _topics)
+                  ActionChip(
+                    label: Text(t),
+                    backgroundColor: _card,
+                    labelStyle:
+                        const TextStyle(color: Colors.white70, fontSize: 12),
+                    side: BorderSide(color: c.withValues(alpha: 0.3)),
+                    onPressed: () => _topic.text = t,
+                  ),
+              ]),
+            ],
+            const SizedBox(height: 6),
+            Text(
+                prev == null
+                    ? 'Wird Folge 1 dieses Themas.'
+                    : 'Wird Folge $_nextNo der Reihe (davor: „${prev.displayTitle}“).',
+                style: const TextStyle(color: Colors.white38, fontSize: 12)),
+            _step('2', 'Auf Wondercraft erstellen'),
+            const Text(
+                'Die App kopiert einen fertigen Text (mit „Podcast der '
+                'Weltenbibliothek“) und öffnet die Seite. Dort einfügen, '
+                'Sprache Deutsch wählen, „Generate“ und danach „Download“.',
+                style: TextStyle(
+                    color: Colors.white54, fontSize: 13, height: 1.45)),
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              onPressed: _openWondercraft,
+              icon: const Icon(Icons.open_in_new_rounded),
+              label: Text(_opened
+                  ? 'Text erneut kopieren und Wondercraft öffnen'
+                  : 'Text kopieren und Wondercraft öffnen'),
+              style: OutlinedButton.styleFrom(
+                  foregroundColor: c,
+                  minimumSize: const Size.fromHeight(48),
+                  side: BorderSide(color: c.withValues(alpha: 0.5))),
+            ),
+            _step('3', 'MP3 auswählen'),
+            OutlinedButton.icon(
+              onPressed: _pick,
+              icon: const Icon(Icons.music_note_rounded),
+              label: Text(_file == null
+                  ? 'MP3 aus Downloads wählen'
+                  : [
+                      _file!.name,
+                      if (podcastLength(_file!.seconds).isNotEmpty)
+                        podcastLength(_file!.seconds),
+                    ].join(' · ')),
+              style: OutlinedButton.styleFrom(
+                  foregroundColor: _file == null ? c : const Color(0xFF6FCF97),
+                  minimumSize: const Size.fromHeight(48),
+                  side: BorderSide(color: c.withValues(alpha: 0.5))),
+            ),
+            _step('4', 'Titel und Zusammenfassung (optional)'),
+            _input(_title, 'Titel der Folge'),
+            const SizedBox(height: 8),
+            _input(_summary, 'Worum es geht – erscheint in den Shownotes',
+                lines: 3),
+            if (_error != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 14),
+                child: Text(_error!,
+                    style: const TextStyle(color: Color(0xFFEB5757))),
+              ),
+            const SizedBox(height: 20),
+            FilledButton.icon(
+              onPressed: _busy ? null : _submit,
+              icon: _busy
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(
+                          strokeWidth: 2, color: Colors.black))
+                  : const Icon(Icons.upload_file),
+              label: Text(_busy
+                  ? 'Wird hochgeladen, Bild wird gemalt …'
+                  : 'Hochladen und Bild vorschlagen'),
+              style: FilledButton.styleFrom(
+                  backgroundColor: c,
+                  foregroundColor: Colors.black,
+                  disabledBackgroundColor: c.withValues(alpha: 0.6),
+                  minimumSize: const Size.fromHeight(52)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _step(String nr, String t) => Padding(
+        padding: const EdgeInsets.only(top: 24, bottom: 10),
+        child: Row(children: [
+          Container(
+            width: 24,
+            height: 24,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: widget.color)),
+            child: Text(nr,
+                style: TextStyle(
+                    color: widget.color,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600)),
+          ),
+          const SizedBox(width: 10),
+          Text(t,
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600)),
+        ]),
+      );
+
+  Widget _input(TextEditingController ctrl, String hint, {int lines = 1}) =>
+      TextField(
+        controller: ctrl,
+        minLines: lines,
+        maxLines: lines == 1 ? 1 : 8,
+        style: const TextStyle(color: Colors.white),
+        decoration: InputDecoration(
+          hintText: hint,
+          hintStyle: const TextStyle(color: Colors.white30),
           filled: true,
           fillColor: _field,
           border: OutlineInputBorder(

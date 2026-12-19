@@ -2,6 +2,7 @@
 // (RLS: status 'freigegeben'); the admin side talks to the worker
 // (/api/admin/podcast). Audio files are MP3 release assets in the public repo.
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -65,6 +66,12 @@ class PodcastEpisode {
   final String status;
   final String? audioUrl;
   final String? probeUrl;
+
+  /// Confirmed cover picture (users see only this one).
+  final String? coverUrl;
+
+  /// Picture the AI suggested, waiting for the admin's OK.
+  final String? coverCandidate;
   final int? durationSec;
   final int? sizeBytes;
   final String? error;
@@ -87,6 +94,8 @@ class PodcastEpisode {
     required this.status,
     this.audioUrl,
     this.probeUrl,
+    this.coverUrl,
+    this.coverCandidate,
     this.durationSec,
     this.sizeBytes,
     this.error,
@@ -114,6 +123,8 @@ class PodcastEpisode {
       status: j['status']?.toString() ?? 'freigegeben',
       audioUrl: j['audio_url']?.toString(),
       probeUrl: j['probe_url']?.toString(),
+      coverUrl: j['cover_url']?.toString(),
+      coverCandidate: j['cover_candidate']?.toString(),
       durationSec: (j['duration_sec'] as num?)?.toInt(),
       sizeBytes: (j['size_bytes'] as num?)?.toInt(),
       error: j['error']?.toString(),
@@ -162,7 +173,8 @@ class PodcastService {
 
   static const _publicColumns =
       'id,world,topic,episode_no,title,summary,format,minutes,speakers,'
-      'sources,script,audio_url,duration_sec,size_bytes,released_at,created_at';
+      'sources,script,audio_url,cover_url,duration_sec,size_bytes,released_at,'
+      'created_at';
 
   /// Released episodes of one world, newest series first, episodes in order.
   Future<List<PodcastEpisode>> fetchReleased(String world) async {
@@ -308,6 +320,38 @@ class PodcastService {
       {Map<String, dynamic>? body}) async {
     final r = await _api.postJson('/api/admin/podcast/$id/$action',
         body: body ?? const {});
+    return PodcastEpisode.fromJson(Map<String, dynamic>.from(r['episode']));
+  }
+
+  /// New finished episode from an MP3 made on Wondercraft.
+  Future<PodcastEpisode> adminUpload({
+    required String world,
+    required String topic,
+    required String title,
+    required String summary,
+    required Uint8List bytes,
+    int? durationSec,
+  }) async {
+    final r = await _api.postJson('/api/admin/podcast/upload',
+        body: {
+          'world': world,
+          'topic': topic,
+          'title': title,
+          'summary': summary,
+          'durationSec': durationSec,
+          'data': base64Encode(bytes),
+        },
+        timeout: const Duration(seconds: 180));
+    return PodcastEpisode.fromJson(Map<String, dynamic>.from(r['episode']));
+  }
+
+  /// Replaces the MP3 of an episode that is not released.
+  Future<PodcastEpisode> adminReplaceAudio(String id, Uint8List bytes,
+      {int? durationSec}) async {
+    final r = await _api.postJson('/api/admin/podcast/$id/audio',
+        body: {'durationSec': durationSec, 'data': base64Encode(bytes)},
+        timeout: const Duration(seconds: 180));
+    await removeDownload(id);
     return PodcastEpisode.fromJson(Map<String, dynamic>.from(r['episode']));
   }
 

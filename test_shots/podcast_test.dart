@@ -24,6 +24,8 @@ PodcastEpisode _ep(String id, String topic, int no, String title,
       'minutes': 12,
       'speakers': ['Lena', 'Jonas'],
       'status': status,
+      'cover_url': 'https://example.org/c.png',
+      if (status == 'fertig') 'cover_candidate': 'https://example.org/n.png',
       'audio_url': status == 'skript' ? null : 'https://example.org/a.mp3',
       'duration_sec': sec,
       'sources': [
@@ -90,8 +92,8 @@ void main() {
         folder: 'podcast');
   });
 
-  testWidgets('admin new episode', (tester) async {
-    await werkstattShot(tester, 'podcast_neu', podcastNewEpisodePreview('vorhang'),
+  testWidgets('admin upload from Wondercraft', (tester) async {
+    await werkstattShot(tester, 'podcast_neu', podcastUploadPreview('vorhang', _list),
         height: 4200, folder: 'podcast');
   });
 }

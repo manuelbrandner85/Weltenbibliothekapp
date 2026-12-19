@@ -73,3 +73,32 @@ test('edited scripts need known speakers and text', () => {
 test('html to text drops scripts and tags', () => {
   assert.equal(htmlZuText('<p>Hallo <b>Welt</b></p><script>x()</script>'), 'Hallo Welt');
 });
+
+import { leseMp3, speicherPfad } from './src/routes/admin/podcast.js';
+
+test('mp3 upload is checked', () => {
+  const id3 = new Uint8Array(3000); id3.set([0x49, 0x44, 0x33]);
+  const b64 = (u) => Buffer.from(u).toString('base64');
+  assert.equal(leseMp3(b64(id3)).bytes.length, 3000);
+  const frame = new Uint8Array(3000); frame.set([0xff, 0xfb]);
+  assert.ok(leseMp3(b64(frame)).bytes);
+  assert.ok(leseMp3(b64(new Uint8Array(3000))).fehler);
+  assert.ok(leseMp3('kurz').fehler);
+  assert.ok(leseMp3(undefined).fehler);
+});
+
+test('only own storage files are deleted', () => {
+  const id = '0f8fad5b-d9cb-469f-a165-70867728950e';
+  assert.equal(speicherPfad(`https://x.supabase.co/storage/v1/object/public/podcast/${id}-1734567.mp3`), `${id}-1734567.mp3`);
+  assert.equal(speicherPfad('https://github.com/o/r/releases/download/podcast/a.mp3'), null);
+  assert.equal(speicherPfad('https://x.supabase.co/storage/v1/object/public/podcast/../avatars/x.mp3'), null);
+});
+
+import { bildAnfrage } from './src/routes/admin/podcast.js';
+
+test('cover prompt names the topic and forbids text', () => {
+  const p = bildAnfrage({ world: 'vorhang', topic: 'Poveglia', title: 'Die Insel', summary: 'Spuk' });
+  assert.match(p, /Poveglia/);
+  assert.match(p, /no text/);
+  assert.match(p, /dark cinematic/);
+});

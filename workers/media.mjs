@@ -10,7 +10,7 @@ const FORM_OVERHEAD_BYTES = 64 * 1024;
 export const MEDIA_ROUTE = '/api/media/file/';
 // Only keys written by this version. Older objects in the bucket carry a content
 // type chosen by the client, so they could be HTML.
-const PUBLIC_KEY = /^((media|voice)\/[\w-]+\/[0-9a-f-]{36}\.\w+|module-covers\/\w+\/[\w-]+\.png)$/;
+const PUBLIC_KEY = /^((media|voice)\/[\w-]+\/[0-9a-f-]{36}\.\w+|module-covers\/\w+\/[\w-]+\.png|podcast-covers\/[0-9a-f-]{36}-\d+\.png)$/;
 
 class UploadError extends Error {
   constructor(message, status) {

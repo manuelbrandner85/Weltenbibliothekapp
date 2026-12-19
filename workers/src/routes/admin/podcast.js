@@ -6,9 +6,16 @@
 //   PUT    :id {title, summary, topic, script}  saves the admin's edits
 //   POST   :id/vertonen {probe}       GitHub Actions speaks it (podcast.yml)
 //   POST   :id/freigeben | :id/zurueckziehen | :id/abbrechen
+//   POST   upload {world, topic, title, summary, durationSec, data}
+//                                     new finished episode from an MP3 made on
+//                                     Wondercraft (base64), stored in Supabase
+//   POST   :id/audio {durationSec, data}  replaces the MP3 of an episode
+//   POST   :id/bild                   the AI suggests a new cover picture
+//   POST   :id/bild-ok                confirms the suggested picture
 //   DELETE :id                        removes the episode and its audio files
 // Users read released episodes straight from Supabase (RLS: status
 // 'freigegeben'). The audio lives as release asset in the public repo.
+import { publicMediaUrl } from '../../../media.mjs';
 import { logAudit } from '../../lib/admin-helpers.js';
 import { frageKis } from '../../lib/ki-kette.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
@@ -22,6 +29,48 @@ import { ghApi, ghConfig } from './werkstatt.js';
 const ROLLEN = ['admin', 'root_admin', 'content_editor'];
 const ID = /^[0-9a-f-]{36}$/;
 const jetzt = () => new Date().toISOString();
+const MAX_MP3 = 25 * 1024 * 1024;
+const SPEICHER = '/storage/v1/object/public/podcast/';
+
+/** Decodes base64 and checks that the bytes look like an MP3 file. */
+export function leseMp3(data) {
+  if (typeof data !== 'string' || data.length < 2000) return { fehler: 'Keine MP3-Datei erhalten.' };
+  let bytes;
+  try {
+    const bin = atob(data.replace(/^data:[^,]*,/, ''));
+    bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  } catch (_) { return { fehler: 'Die Datei konnte nicht gelesen werden.' }; }
+  if (bytes.length > MAX_MP3) return { fehler: 'Die Datei ist zu groß (höchstens 25 MB).' };
+  const id3 = bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33;
+  const frame = bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0;
+  if (!id3 && !frame) return { fehler: 'Das ist keine MP3-Datei.' };
+  return { bytes };
+}
+
+const BILDSTIL = {
+  materie: 'documentary photograph, natural daylight, muted earthy tones, real place, archival mood',
+  energie: 'calm spiritual photograph, warm golden and turquoise light, soft glow, serene',
+  vorhang: 'dark cinematic photograph, mysterious, dramatic low light, fog, deep shadows',
+  ursprung: 'ancient history photograph, archaeological site, golden hour, sense of deep time',
+};
+
+/** Prompt for a cover picture that fits the episode. */
+export function bildAnfrage(ep) {
+  const worum = [ep.topic, ep.title, String(ep.summary || '').slice(0, 300)].filter(Boolean).join('. ');
+  return `Square podcast cover picture about: ${worum}. ` +
+    `Style: ${BILDSTIL[ep.world] || BILDSTIL.vorhang}. Photorealistic, one clear subject, ` +
+    'everything rests naturally on the ground or its support, correct anatomy if people appear, ' +
+    'no text, no letters, no logos, no watermark, high detail.';
+}
+
+/** Storage path of an uploaded file, or null for GitHub assets. */
+export function speicherPfad(url) {
+  const i = String(url || '').indexOf(SPEICHER);
+  if (i < 0) return null;
+  const p = url.slice(i + SPEICHER.length).split('?')[0];
+  return /^[0-9a-f-]{36}-\d+\.mp3$/.test(p) ? p : null;
+}
 
 async function quellenText(quellen) {
   const teile = [];
@@ -90,6 +139,35 @@ export async function handleAdminPodcast(request, env, ctx, url, path, method, c
     return { zeile, modell: ki.modell };
   };
 
+  const svcStorage = { apikey: svcKey, Authorization: `Bearer ${svcKey}` };
+  const legeAb = async (epId, bytes) => {
+    const datei = `${epId}-${Date.now()}.mp3`;
+    const r = await fetch(`${SUPABASE_URL}/storage/v1/object/podcast/${datei}`, {
+      method: 'POST', headers: { ...svcStorage, 'Content-Type': 'audio/mpeg', 'x-upsert': 'true' }, body: bytes,
+    }).catch(() => null);
+    return r && r.ok ? `${SUPABASE_URL}${SPEICHER}${datei}` : null;
+  };
+  const entferne = async (audioUrl) => {
+    const p = speicherPfad(audioUrl);
+    if (p) await fetch(`${SUPABASE_URL}/storage/v1/object/podcast/${p}`, { method: 'DELETE', headers: svcStorage }).catch(() => {});
+  };
+  const malen = async (ep) => {
+    if (!env.AI || !env.R2_BUCKET) return null;
+    try {
+      const r = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', { prompt: bildAnfrage(ep).slice(0, 2000), steps: 8 });
+      if (!r?.image) return null;
+      const bin = Uint8Array.from(atob(r.image), (c) => c.charCodeAt(0));
+      const key = `podcast-covers/${ep.id}-${Date.now()}.png`;
+      await env.R2_BUCKET.put(key, bin, { httpMetadata: { contentType: 'image/png' } });
+      return publicMediaUrl(request, key);
+    } catch (_) { return null; }
+  };
+  const bildWeg = async (u) => {
+    const m = String(u || '').match(/podcast-covers\/[0-9a-f-]{36}-\d+\.png$/);
+    if (m && env.R2_BUCKET) await env.R2_BUCKET.delete(m[0]).catch(() => {});
+  };
+  const dauer = (v) => { const n = parseInt(v, 10); return n > 0 && n < 6 * 3600 ? n : null; };
+
   const teile = path.replace(/^\/api\/admin\/podcast\/?/, '').split('/').filter(Boolean);
   const id = teile[0];
   const aktion = teile[1] || '';
@@ -130,6 +208,45 @@ export async function handleAdminPodcast(request, env, ctx, url, path, method, c
     return jsonResponse({ episode: s.zeile, model: s.modell });
   }
 
+  // ── upload from Wondercraft ──
+  if (method === 'POST' && id === 'upload') {
+    const b = await request.json().catch(() => ({}));
+    const welt = String(b.world || '');
+    const thema = String(b.topic || '').trim().slice(0, 80);
+    if (!PODCAST_WELTEN.includes(welt)) return errorResponse('Unbekannte Welt', 400);
+    if (thema.length < 2) return errorResponse('Bitte ein Thema angeben', 400);
+    const mp3 = leseMp3(b.data);
+    if (mp3.fehler) return errorResponse(mp3.fehler, 400, 'bad_audio');
+    const nrR = await fetch(`${rest}?world=eq.${welt}&topic=eq.${encodeURIComponent(thema)}&select=episode_no&order=episode_no.desc&limit=1`,
+      { headers: svcHeaders });
+    const nrA = nrR.ok ? await nrR.json() : [];
+    const nr = (nrA[0]?.episode_no || 0) + 1;
+    const sek = dauer(b.durationSec);
+    const zeile = {
+      world: welt, topic: thema, episode_no: nr,
+      title: String(b.title || '').trim().slice(0, 160) || `${thema} – Folge ${nr}`,
+      summary: String(b.summary || '').trim().slice(0, 2000),
+      format: 'gespraech', minutes: Math.max(3, Math.min(30, Math.ceil((sek || 120) / 60))), tone: 'ruhig',
+      speakers: ['KI-Stimmen von Wondercraft'],
+      sources: bereinigeQuellen(b.sources), status: 'entwurf', created_by: caller.username,
+    };
+    const r = await fetch(rest, { method: 'POST', headers: { ...svcHeaders, Prefer: 'return=representation' }, body: JSON.stringify(zeile) });
+    if (!r.ok) return errorResponse('Folge konnte nicht angelegt werden', 502, null, (await r.text()).slice(0, 300));
+    const ep = (await r.json())[0];
+    const audio = await legeAb(ep.id, mp3.bytes);
+    if (!audio) {
+      await fetch(`${rest}?id=eq.${ep.id}`, { method: 'DELETE', headers: svcHeaders });
+      return errorResponse('Die MP3 konnte nicht gespeichert werden. Bitte erneut versuchen.', 502, 'upload_failed');
+    }
+    const bild = await malen(ep);
+    const neu = await speichere(ep.id, {
+      audio_url: audio, duration_sec: sek, size_bytes: mp3.bytes.length, status: 'fertig', error: null,
+      cover_candidate: bild,
+    });
+    logAudit(svcHeaders, { admin_username: caller.username, action: 'podcast_upload', details: { id: ep.id, world: welt, topic: thema } });
+    return jsonResponse({ episode: neu });
+  }
+
   if (!id || !ID.test(id)) return errorResponse('Unbekannte Folge', 404);
   const ep = await lade(id);
   if (!ep) return errorResponse('Folge nicht gefunden', 404);
@@ -162,6 +279,41 @@ export async function handleAdminPodcast(request, env, ctx, url, path, method, c
     return neu ? jsonResponse({ episode: neu }) : errorResponse('Speichern fehlgeschlagen', 502);
   }
 
+  if (method === 'POST' && aktion === 'audio') {
+    if (ep.status === 'vertonung') return errorResponse('Die Folge wird gerade vertont', 409);
+    if (ep.status === 'freigegeben') return errorResponse('Erst zurückziehen, dann die MP3 ersetzen', 409);
+    const b = await request.json().catch(() => ({}));
+    const mp3 = leseMp3(b.data);
+    if (mp3.fehler) return errorResponse(mp3.fehler, 400, 'bad_audio');
+    const audio = await legeAb(id, mp3.bytes);
+    if (!audio) return errorResponse('Die MP3 konnte nicht gespeichert werden. Bitte erneut versuchen.', 502, 'upload_failed');
+    const alt = ep.audio_url;
+    const neu = await speichere(id, {
+      audio_url: audio, audio_asset_id: null, duration_sec: dauer(b.durationSec), size_bytes: mp3.bytes.length,
+      status: 'fertig', error: null,
+    });
+    if (alt && alt !== audio) await entferne(alt);
+    logAudit(svcHeaders, { admin_username: caller.username, action: 'podcast_audio', details: { id } });
+    return jsonResponse({ episode: neu });
+  }
+
+  if (method === 'POST' && aktion === 'bild') {
+    const bild = await malen(ep);
+    if (!bild) return errorResponse('Die Bild-KI hat gerade kein Bild geliefert. Bitte gleich noch einmal versuchen.', 503, 'ai_busy');
+    if (ep.cover_candidate) await bildWeg(ep.cover_candidate);
+    const neu = await speichere(id, { cover_candidate: bild });
+    return jsonResponse({ episode: neu });
+  }
+
+  if (method === 'POST' && aktion === 'bild-ok') {
+    if (!ep.cover_candidate) return errorResponse('Kein neues Bild zum Bestätigen', 400);
+    const alt = ep.cover_url;
+    const neu = await speichere(id, { cover_url: ep.cover_candidate, cover_candidate: null });
+    if (alt) await bildWeg(alt);
+    logAudit(svcHeaders, { admin_username: caller.username, action: 'podcast_cover', details: { id } });
+    return jsonResponse({ episode: neu });
+  }
+
   if (method === 'POST' && aktion === 'vertonen') {
     if (!Array.isArray(ep.script) || ep.script.length < 2) return errorResponse('Erst ein Skript schreiben', 400);
     if (ep.status === 'vertonung') return errorResponse('Läuft bereits', 409);
@@ -187,7 +339,8 @@ export async function handleAdminPodcast(request, env, ctx, url, path, method, c
   }
 
   if (method === 'POST' && aktion === 'freigeben') {
-    if (!ep.audio_url) return errorResponse('Erst vertonen, dann freigeben', 400);
+    if (!ep.audio_url) return errorResponse('Erst die MP3 hochladen, dann freigeben', 400);
+    if (!ep.cover_url) return errorResponse('Bitte zuerst das Bild bestätigen', 400, 'no_cover');
     if (ep.status === 'vertonung') return errorResponse('Die Folge wird gerade vertont', 409);
     const neu = await speichere(id, { status: 'freigegeben', released_at: ep.released_at || jetzt() });
     logAudit(svcHeaders, { admin_username: caller.username, action: 'podcast_release', details: { id, world: ep.world, topic: ep.topic } });
@@ -205,6 +358,9 @@ export async function handleAdminPodcast(request, env, ctx, url, path, method, c
     for (const asset of [ep.audio_asset_id, ep.probe_asset_id]) {
       if (asset && pat) await ghApi(pat, 'DELETE', `/repos/${repo}/releases/assets/${asset}`).catch(() => {});
     }
+    await entferne(ep.audio_url);
+    await bildWeg(ep.cover_url);
+    await bildWeg(ep.cover_candidate);
     const r = await fetch(`${rest}?id=eq.${id}`, { method: 'DELETE', headers: svcHeaders });
     if (!r.ok) return errorResponse('Löschen fehlgeschlagen', 502);
     logAudit(svcHeaders, { admin_username: caller.username, action: 'podcast_delete', details: { id, title: ep.title } });

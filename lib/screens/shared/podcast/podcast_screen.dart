@@ -224,15 +224,8 @@ class _EpisodeTile extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: primary.withValues(alpha: 0.14),
-                  ),
-                  child: Icon(Icons.play_arrow_rounded, color: primary),
-                ),
+                _PodcastCover(
+                    url: episode.coverUrl, primary: primary, size: 72),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -546,6 +539,16 @@ class _PodcastPlayerScreenState extends State<PodcastPlayerScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
         children: [
+          if ((_e.coverUrl ?? '').isNotEmpty) ...[
+            Center(
+              child: _PodcastCover(
+                  url: _e.coverUrl,
+                  primary: p,
+                  size: MediaQuery.sizeOf(context).width * 0.62,
+                  play: false),
+            ),
+            const SizedBox(height: 18),
+          ],
           Text('Ein Podcast der Weltenbibliothek',
               style: TextStyle(
                   color: p,
@@ -830,6 +833,54 @@ class _PodcastPlayerScreenState extends State<PodcastPlayerScreen> {
                     decoration: TextDecoration.underline,
                     decorationColor: p.withValues(alpha: 0.4))),
           ),
+        ]),
+      ),
+    );
+  }
+}
+
+/// Square cover picture of an episode, with a play mark in the list.
+class _PodcastCover extends StatelessWidget {
+  final String? url;
+  final Color primary;
+  final double size;
+  final bool play;
+  const _PodcastCover(
+      {required this.url,
+      required this.primary,
+      required this.size,
+      this.play = true});
+
+  @override
+  Widget build(BuildContext context) {
+    final fallback = Container(
+      color: primary.withValues(alpha: 0.14),
+      child: Icon(Icons.play_arrow_rounded, color: primary),
+    );
+    return SizedBox(
+      width: size,
+      height: size,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(size > 100 ? 16 : 10),
+        child: Stack(fit: StackFit.expand, children: [
+          if ((url ?? '').isEmpty)
+            fallback
+          else
+            Image.network(url!,
+                fit: BoxFit.cover,
+                cacheWidth: (size * 3).round(),
+                errorBuilder: (_, __, ___) => fallback),
+          if (play && (url ?? '').isNotEmpty)
+            Center(
+              child: Container(
+                width: 30,
+                height: 30,
+                decoration: const BoxDecoration(
+                    shape: BoxShape.circle, color: Color(0x99000000)),
+                child: const Icon(Icons.play_arrow_rounded,
+                    color: Colors.white, size: 20),
+              ),
+            ),
         ]),
       ),
     );
