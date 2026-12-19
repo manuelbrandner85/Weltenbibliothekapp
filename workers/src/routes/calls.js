@@ -1,0 +1,183 @@
+// Private calls: ring a person (also when the app is closed), answer,
+// add people during the call, call log. The database functions of
+// migration v191 keep the state; this route checks who is calling and
+// sends the pushes that make the phones ring.
+import { verifyAnonJwt } from '../lib/auth.js';
+import { NO_MATCH } from '../lib/dispatch.js';
+import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
+import { sendDataToProfiles } from '../lib/push.js';
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const RING_SECONDS = 45;
+const BUSY = 'Anrufe sind gerade nicht möglich. Bitte gleich noch einmal.';
+
+export const CALL_PATHS = [
+  '/api/call/start', '/api/call/invite', '/api/call/answer', '/api/call/leave',
+  '/api/call/state', '/api/call/history', '/api/call/forget',
+];
+
+/// Up to [max] distinct profile ids from a request body.
+export function cleanTargets(list, max = 7) {
+  const out = [];
+  for (const v of Array.isArray(list) ? list : []) {
+    const id = String(v || '').trim();
+    if (UUID_RE.test(id) && !out.includes(id)) out.push(id);
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+/// What a ringing phone needs: who calls, which call, voice or video.
+export function ringData(call, callerId) {
+  const members = Array.isArray(call?.members) ? call.members : [];
+  const caller = members.find((m) => m.id === callerId) || {};
+  const active = members.filter((m) => ['calling', 'ringing', 'accepted'].includes(m.state));
+  return {
+    type: 'call_incoming',
+    call_id: call.id,
+    room_name: call.room_name,
+    caller_id: callerId,
+    caller_name: String(caller.name || 'Mitglied').slice(0, 60),
+    caller_avatar: caller.avatar || '',
+    video: call.video ? '1' : '0',
+    group: active.length > 2 ? '1' : '0',
+    ring_seconds: String(RING_SECONDS),
+    sent_at: String(Date.now()),
+    // Shown by app versions that cannot ring yet.
+    title: `Anruf von ${String(caller.name || 'Mitglied').slice(0, 60)}`,
+    body: 'Aktualisiere die Weltenbibliothek, um Anrufe annehmen zu können.',
+  };
+}
+
+async function rpc(env, name, args) {
+  const key = env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!key) throw new Error('no key');
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+    method: 'POST',
+    headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(args),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!r.ok) throw new Error(`supabase ${r.status}`);
+  return r.json();
+}
+
+function pushAuthOf(env) {
+  const key = env.SUPABASE_SERVICE_ROLE_KEY;
+  return { apikey: key, Authorization: `Bearer ${key}` };
+}
+
+/// Profiles whose phones must ring now.
+function ringingIds(call, onlyThese) {
+  const members = Array.isArray(call?.members) ? call.members : [];
+  return members
+    .filter((m) => m.state === 'ringing' && (!onlyThese || onlyThese.includes(m.id)))
+    .map((m) => m.id);
+}
+
+/// Room names of private calls; the token route lets only members in.
+export function isCallRoom(roomName) {
+  return /^call_[0-9a-f]{32}$/.test(String(roomName || ''));
+}
+
+export async function mayJoinCall(env, identity, roomName) {
+  if (!UUID_RE.test(String(identity || ''))) return false;
+  try {
+    return (await rpc(env, 'call_may_join', { p_me: identity, p_room: roomName })) === true;
+  } catch (_) {
+    return false;
+  }
+}
+
+export async function handleCallRoutes(request, env, ctx, url, path, method) {
+  if (!CALL_PATHS.includes(path)) return NO_MATCH;
+  const isGet = path === '/api/call/state' || path === '/api/call/history';
+  if (method !== (isGet ? 'GET' : 'POST')) return errorResponse('Methode nicht erlaubt', 405);
+  if (!env.SUPABASE_SERVICE_ROLE_KEY) return errorResponse(BUSY, 503);
+
+  const user = await verifyAnonJwt(request, env);
+  const me = user?.sub;
+  if (!me || !UUID_RE.test(me)) return errorResponse('Bitte melde dich neu an, dann klappt der Anruf.', 401);
+
+  try {
+    if (path === '/api/call/history') {
+      const lim = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '60', 10) || 60, 1), 200);
+      const calls = await rpc(env, 'call_history', { p_me: me, p_limit: lim });
+      return jsonResponse({ calls: Array.isArray(calls) ? calls : [] });
+    }
+    if (path === '/api/call/state') {
+      const id = url.searchParams.get('id') || '';
+      if (!UUID_RE.test(id)) return errorResponse('Kein Anruf.', 400);
+      const call = await rpc(env, 'call_state', { p_me: me, p_call: id });
+      if (!call) return errorResponse('Kein Anruf.', 404);
+      return jsonResponse({ call });
+    }
+
+    const body = await request.json().catch(() => ({}));
+    const callId = String(body?.call_id || '');
+
+    if (path === '/api/call/start' || path === '/api/call/invite') {
+      if (env.LIVE_GUEST_LIMITER) {
+        const ok = await env.LIVE_GUEST_LIMITER.limit({ key: `call:${me}` });
+        if (!ok.success) return errorResponse('Zu viele Anrufe in kurzer Zeit. Bitte warte eine Minute.', 429);
+      }
+      const targets = cleanTargets(body?.to);
+      if (targets.length === 0) return errorResponse('Wen möchtest du anrufen?', 400);
+      let call;
+      if (path === '/api/call/start') {
+        call = await rpc(env, 'call_start', { p_me: me, p_targets: targets, p_video: body?.video === true });
+      } else {
+        if (!UUID_RE.test(callId)) return errorResponse('Kein Anruf.', 400);
+        call = await rpc(env, 'call_invite', { p_me: me, p_call: callId, p_targets: targets });
+      }
+      if (!call || call.error) return errorResponse(call?.error || BUSY, 409);
+      const added = Array.isArray(call.added) ? call.added : null;
+      const ring = ringingIds(call, added);
+      const data = ringData(call, me);
+      // The caller of an added person is whoever added them.
+      const reached = ring.length
+        ? await sendDataToProfiles(env, pushAuthOf(env), ring, data, RING_SECONDS)
+        : 0;
+      return jsonResponse({ call, rang: ring.length, reached });
+    }
+
+    if (!UUID_RE.test(callId)) return errorResponse('Kein Anruf.', 400);
+
+    if (path === '/api/call/answer') {
+      const action = String(body?.action || '');
+      const call = await rpc(env, 'call_answer', { p_me: me, p_call: callId, p_action: action });
+      if (!call || call.error) return errorResponse(call?.error || BUSY, 409);
+      // My other phones stop ringing.
+      ctx?.waitUntil?.(sendDataToProfiles(env, pushAuthOf(env), [me],
+        { type: 'call_cancel', call_id: callId, reason: 'answered',
+          title: 'Anruf angenommen', body: 'Der Anruf läuft auf einem anderen Gerät.' }, 30));
+      return jsonResponse({ call });
+    }
+
+    if (path === '/api/call/leave') {
+      const call = await rpc(env, 'call_leave', { p_me: me, p_call: callId });
+      if (!call || call.error) return errorResponse(call?.error || 'Kein Anruf.', 404);
+      const stop = Array.isArray(call.stop) ? call.stop.filter((id) => UUID_RE.test(id)) : [];
+      if (stop.length) {
+        const caller = (call.members || []).find((m) => m.id === me);
+        const send = sendDataToProfiles(env, pushAuthOf(env), stop, {
+          type: 'call_cancel', call_id: callId, reason: 'missed',
+          caller_id: me, caller_name: String(caller?.name || 'Mitglied').slice(0, 60),
+          video: call.video ? '1' : '0',
+          title: `Verpasster Anruf von ${String(caller?.name || 'Mitglied').slice(0, 60)}`,
+          body: 'Tippe, um die Weltenbibliothek zu öffnen.',
+        }, 60 * 60);
+        if (ctx?.waitUntil) ctx.waitUntil(send); else await send;
+      }
+      return jsonResponse({ call });
+    }
+
+    if (path === '/api/call/forget') {
+      const ok = await rpc(env, 'call_forget', { p_me: me, p_call: callId });
+      return jsonResponse({ removed: ok === true });
+    }
+  } catch (_) {
+    return errorResponse(BUSY, 503);
+  }
+  return NO_MATCH;
+}

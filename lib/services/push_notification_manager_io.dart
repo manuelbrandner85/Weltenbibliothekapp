@@ -17,6 +17,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:http/http.dart' as http;
+import 'calls/call_controller.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -151,6 +152,15 @@ Future<void> fcmBackgroundHandler(RemoteMessage message) async {
     if (kDebugMode) {
       debugPrint('⚠️ fcmBackgroundHandler Firebase.initializeApp: $e');
     }
+  }
+  // Calls ring like a phone call, also with other pushes switched off.
+  try {
+    if (await handleCallPush(Map<String, dynamic>.from(message.data),
+        foreground: false)) {
+      return;
+    }
+  } catch (e) {
+    if (kDebugMode) debugPrint('⚠️ fcmBackgroundHandler call: $e');
   }
   if (message.notification == null) {
     final data = message.data;
@@ -846,6 +856,12 @@ class PushNotificationManager with WidgetsBindingObserver {
   // ── FCM Foreground / Opened ──────────────────────────────────────────────────
 
   void _onFcmForeground(RemoteMessage message) {
+    final type0 = message.data['type']?.toString() ?? '';
+    if (type0 == 'call_incoming' || type0 == 'call_cancel') {
+      unawaited(handleCallPush(Map<String, dynamic>.from(message.data),
+          foreground: true));
+      return;
+    }
     // Bundle P-E2: Dedup gegen In-App-Polling — wenn dieselbe Notif via
     // FCM und 30s-Polling kommt, doppelt in der UI vermeiden.
     final dedupKey = message.data['id']?.toString() ?? message.messageId;

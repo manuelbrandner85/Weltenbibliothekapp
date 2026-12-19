@@ -1,4 +1,4 @@
-import { getFcmAccessToken, sendFcmMessage } from './fcm.js';
+import { getFcmAccessToken, sendFcmData, sendFcmMessage } from './fcm.js';
 import { SUPABASE_URL } from './http.js';
 
 
@@ -317,4 +317,58 @@ export async function dispatchPushQueue(env, pushAuth) {
   }
 
   return { drained: list.length, sent, failed, fcmEnabled: true };
+}
+
+/// All push tokens of one profile (both device tables, also the old
+/// account id the profile carried before).
+export async function tokensOfProfile(pushAuth, profileId) {
+  const id = encodeURIComponent(profileId);
+  const tokens = new Set();
+  const urls = [
+    `${SUPABASE_URL}/rest/v1/user_devices?profile_id=eq.${id}&fcm_token=not.is.null&select=fcm_token`,
+    `${SUPABASE_URL}/rest/v1/push_subscriptions?user_id=eq.${id}&fcm_token=not.is.null&is_active=eq.true&select=fcm_token`,
+  ];
+  try {
+    const pr = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${id}&select=legacy_user_id&limit=1`,
+      { headers: pushAuth });
+    const rows = pr.ok ? await pr.json().catch(() => []) : [];
+    const legacy = Array.isArray(rows) && rows[0] ? rows[0].legacy_user_id : null;
+    if (legacy) {
+      urls.push(`${SUPABASE_URL}/rest/v1/user_devices?legacy_user_id=eq.${encodeURIComponent(legacy)}`
+        + '&fcm_token=not.is.null&select=fcm_token');
+    }
+  } catch (_) { /* the profile id alone still works */ }
+  for (const u of urls) {
+    try {
+      const r = await fetch(u, { headers: pushAuth });
+      const arr = r.ok ? await r.json().catch(() => []) : [];
+      for (const row of (Array.isArray(arr) ? arr : [])) if (row.fcm_token) tokens.add(row.fcm_token);
+    } catch (_) { /* next table */ }
+  }
+  return [...tokens];
+}
+
+/// Sends a data-only push to every device of the given profiles. Returns
+/// how many profiles got at least one message. Dead tokens are removed.
+export async function sendDataToProfiles(env, pushAuth, profileIds, data, ttlSeconds = 40) {
+  let fcm = null;
+  try { fcm = await getFcmAccessToken(env); } catch (_) { fcm = null; }
+  if (!fcm) return 0;
+  let reached = 0;
+  for (const pid of profileIds) {
+    const tokens = await tokensOfProfile(pushAuth, pid);
+    let ok = false;
+    for (const token of tokens) {
+      try {
+        const r = await sendFcmData(fcm.accessToken, fcm.projectId, token, data, ttlSeconds);
+        if (r.ok) ok = true;
+        else if (r.status === 404 || r.status === 410) {
+          await fetch(`${SUPABASE_URL}/rest/v1/user_devices?fcm_token=eq.${encodeURIComponent(token)}`,
+            { method: 'DELETE', headers: pushAuth }).catch(() => {});
+        }
+      } catch (_) { /* next device */ }
+    }
+    if (ok) reached++;
+  }
+  return reached;
 }

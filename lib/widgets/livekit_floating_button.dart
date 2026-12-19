@@ -17,6 +17,9 @@
 /// versteckt während der Vollbild-Screen offen ist.
 library;
 
+import 'dart:async';
+import '../services/calls/call_controller.dart';
+import '../services/calls/livekit_call_media.dart' show callWorld;
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -92,6 +95,10 @@ class _LiveKitFloatingButtonState extends ConsumerState<LiveKitFloatingButton>
   /// push through the global [appNavigatorKey] instead.
   void _expandToFull(LiveKitCallService svc) {
     if (LiveKitScreenVisibility.instance.visible) return;
+    if (svc.world == callWorld) {
+      unawaited(CallController.instance.open(const CallRequest.resume()));
+      return;
+    }
     final world = svc.world ?? 'materie';
     final roomName = svc.roomName ?? '';
     if (roomName.isEmpty) return;
@@ -163,7 +170,11 @@ class _LiveKitFloatingButtonState extends ConsumerState<LiveKitFloatingButton>
                 ),
                 onTap: () {
                   Navigator.of(sheetContext).pop();
-                  svc.leaveRoom();
+                  if (svc.world == callWorld) {
+                    CallController.instance.current?.hangUp();
+                  } else {
+                    svc.leaveRoom();
+                  }
                 },
               ),
               const SizedBox(height: 4),
@@ -444,7 +455,7 @@ class _FabVisual extends StatelessWidget {
               ),
             ),
             child: Text(
-              'Live · $durationLabel',
+              '${svc.world == callWorld ? 'Anruf' : 'Live'} · $durationLabel',
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 12,

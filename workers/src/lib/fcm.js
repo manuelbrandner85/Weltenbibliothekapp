@@ -132,3 +132,27 @@ export async function sendFcmMessage(accessToken, projectId, token, title, body,
   const respText = await res.text();
   return { ok: res.ok, status: res.status, body: respText };
 }
+
+/// Data-only message with high priority: the app itself shows the ringing
+/// screen (also when it is closed). [ttlSeconds] keeps a late message from
+/// ringing after the call is over.
+export async function sendFcmData(accessToken, projectId, token, data, ttlSeconds = 40) {
+  const payload = {
+    message: {
+      token,
+      data: Object.fromEntries(
+        Object.entries(data || {}).map(([k, v]) => [k, String(v ?? '')])
+      ),
+      android: { priority: 'high', ttl: `${Math.max(1, Math.trunc(ttlSeconds))}s` },
+    },
+  };
+  const res = await fetch(
+    `https://fcm.googleapis.com/v1/projects/${projectId}/messages:send`,
+    {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }
+  );
+  return { ok: res.ok, status: res.status };
+}

@@ -12,6 +12,9 @@
 /// jedem Screen liegt.
 library;
 
+import 'dart:async';
+import '../services/calls/call_controller.dart';
+import '../services/calls/livekit_call_media.dart' show callWorld;
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -95,6 +98,10 @@ class _MiniBarContent extends StatelessWidget {
     // dann stapeln sich Screens. Aber: wenn die Bar trotzdem sichtbar
     // ist (z.B. weil setVisible-flag stale war), trotzdem versuchen.
     if (LiveKitScreenVisibility.instance.visible) return;
+    if (svc.world == callWorld) {
+      unawaited(CallController.instance.open(const CallRequest.resume()));
+      return;
+    }
     final world = svc.world ?? 'materie';
     final roomName = svc.roomName ?? '';
     if (roomName.isEmpty) return;
@@ -119,7 +126,11 @@ class _MiniBarContent extends StatelessWidget {
     // ein Listener auf disconnect-Event reagiert mit pop, wuerden wir
     // ueber rootNavigator-pop unbeabsichtigt aus der App fliegen.
     // Daher: nur den Service leaveRoom rufen, keinen Navigator-Pop.
-    await svc.leaveRoom();
+    if (svc.world == callWorld) {
+      await CallController.instance.current?.hangUp();
+    } else {
+      await svc.leaveRoom();
+    }
   }
 
   @override
@@ -180,7 +191,7 @@ class _MiniBarContent extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          'Live · ${svc.totalParticipantCount} '
+                          '${svc.world == callWorld ? 'Anruf' : 'Live'} · ${svc.totalParticipantCount} '
                           '${svc.totalParticipantCount == 1 ? "Teilnehmer:in" : "Teilnehmer:innen"}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

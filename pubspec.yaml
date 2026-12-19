@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 5.79.0+20261215
+version: 5.80.0+20261219
 
 environment:
   sdk: '>=3.5.0 <4.0.0'
@@ -108,6 +108,7 @@ dependencies:
   # Server-URL kommt zur Build-Zeit über --dart-define=LIVEKIT_URL=...
   # Version-Constraint locker — Resolver darf neueste kompatible wählen.
   livekit_client: '>=2.4.0 <3.0.0'
+  flutter_callkit_incoming: ^3.1.6  # Klingel-Bildschirm fuer Anrufe (MIT)
   flutter_background: '>=1.3.0 <2.0.0'  # Foreground-Service für Screen-Share auf Android
   
   # 🔔 Firebase Cloud Messaging — reiner Push-Kanal.
@@ -165,6 +166,7 @@ flutter:
     - assets/icons/
     - assets/images/
     - assets/images/geheim/  # Fotos der Geheimnis-Stufen (lokal erzeugt)
+    - assets/images/anruf/  # Foto hinter Anrufen (lokal erzeugt)
     - assets/images/icons3d/  # Fotorealistische Blender-Icons statt Emoji (tools/blender/icons.py)
     - assets/images/spirit/  # Fotos der Spirit-Werkzeuge (tools/blender/spirit_scenes.py)
     - assets/images/tools/  # Fotos der Werkzeuge (tools/video/tool_photos.py)

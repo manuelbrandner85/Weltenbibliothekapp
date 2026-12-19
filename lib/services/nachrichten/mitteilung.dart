@@ -57,6 +57,7 @@ class Mitteilung {
 
   String get artName => switch (art) {
         'chat_message' || 'message' => 'Nachricht',
+        'call_incoming' || 'call_cancel' => 'Anruf',
         'mention' => 'Erwähnung',
         'reply' => 'Antwort',
         'comment' => 'Kommentar',
@@ -77,6 +78,7 @@ class Mitteilung {
 
   IconData get icon => switch (art) {
         'chat_message' || 'message' => Icons.chat_bubble_outline,
+        'call_incoming' || 'call_cancel' => Icons.phone_in_talk_rounded,
         'mention' => Icons.alternate_email_rounded,
         'reply' => Icons.forum_outlined,
         'comment' => Icons.forum_outlined,
@@ -145,6 +147,10 @@ Future<bool> oeffneMitteilung(
     case 'mention':
     case 'reply':
       return welt.isEmpty ? false : seite(chatDerWelt(welt));
+    case 'call_incoming':
+    case 'call_cancel':
+      await nav.pushNamed('/anrufe');
+      return true;
     case 'achievement':
       await nav.pushNamed('/achievements');
       return true;

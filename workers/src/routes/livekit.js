@@ -7,6 +7,7 @@ import {
   isStaffRole, pickLeader, roomAdminJwt, turnMetadata, verifyLiveToken, verifyWebhook,
 } from '../lib/live_lead.js';
 import { rateLimitKey } from '../../media.mjs';
+import { isCallRoom, mayJoinCall } from './calls.js';
 
 // A mute in a live room holds this long (also across leaving and joining).
 const MUTE_HOURS = 2;
@@ -382,6 +383,14 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
           // Derived on the server: only the device that keeps the guest key
           // gets this identity.
           identity = await guestIdentity(env.LIVEKIT_API_SECRET, guestId);
+        }
+        // A private call is only for the people in it (signed in, with
+        // their own profile).
+        if (isCallRoom(roomName)) {
+          const member = !isGuest && await mayJoinCall(env, accountIdOf(identity), roomName);
+          if (!member) {
+            return jsonResponse({ error: 'Dieser Anruf ist schon beendet.' }, 403);
+          }
         }
         const untrusted = isGuest || isAnonymous;
         if (untrusted) {

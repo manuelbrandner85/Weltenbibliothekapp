@@ -1038,6 +1038,12 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
         onTap: () => Navigator.pushNamed(context, '/leaderboard'),
       ),
       _QuickAccessItem(
+        icon: Icons.phone_in_talk_rounded,
+        label: 'Anrufe',
+        color: const Color(0xFF3DDC84),
+        onTap: () => Navigator.pushNamed(context, '/anrufe'),
+      ),
+      _QuickAccessItem(
         icon: Icons.notifications_none_rounded,
         label: 'Nachrichten',
         color: const Color(0xFF24FFCB),
@@ -1061,8 +1067,11 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children:
-            items.map((item) => _buildTopQuickAccessButton(item)).toList(),
+        // Eight round buttons share the width, also on small phones.
+        children: items
+            .map((item) =>
+                Flexible(child: Center(child: _buildTopQuickAccessButton(item))))
+            .toList(),
       ),
     );
   }

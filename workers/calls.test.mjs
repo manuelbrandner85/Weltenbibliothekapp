@@ -1,0 +1,113 @@
+// Run: node --test workers/calls.test.mjs
+import assert from 'node:assert/strict';
+import { afterEach, test } from 'node:test';
+import worker from './api-worker.js';
+import { cleanTargets, isCallRoom, ringData } from './src/routes/calls.js';
+
+const realFetch = globalThis.fetch;
+afterEach(() => { globalThis.fetch = realFetch; });
+
+const ME = '11111111-1111-4111-8111-111111111111';
+const YOU = '22222222-2222-4222-8222-222222222222';
+const CALL = '33333333-3333-4333-8333-333333333333';
+const ROOM = `call_${'a'.repeat(32)}`;
+const b64 = (s) => Buffer.from(s).toString('base64url');
+
+async function token(sub, secret = 'jwt-secret') {
+  const head = `${b64(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))}.${b64(JSON.stringify({ sub, exp: Date.now() / 1000 + 600 }))}`;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return `${head}.${Buffer.from(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(head))).toString('base64url')}`;
+}
+
+function env(extra = {}) {
+  return {
+    SUPABASE_SERVICE_ROLE_KEY: 'service-key',
+    SUPABASE_JWT_SECRET: 'jwt-secret',
+    LIVE_GUEST_LIMITER: { limit: async () => ({ success: true }) },
+    ...extra,
+  };
+}
+
+const ctx = { waitUntil: () => {} };
+
+function callView(states) {
+  return {
+    id: CALL, room_name: ROOM, video: false, status: 'ringing', created_by: ME,
+    members: [
+      { id: ME, state: 'calling', name: 'Anna', avatar: null },
+      { id: YOU, state: states, name: 'Ben', avatar: null },
+    ],
+  };
+}
+
+test('cleanTargets keeps only distinct profile ids', () => {
+  assert.deepEqual(cleanTargets([YOU, YOU, 'x', 42, ME]), [YOU, ME]);
+  assert.deepEqual(cleanTargets('nope'), []);
+  assert.equal(cleanTargets(Array.from({ length: 20 }, (_, i) =>
+    `${String(i).padStart(8, '0')}-1111-4111-8111-111111111111`)).length, 7);
+});
+
+test('isCallRoom only matches private call rooms', () => {
+  assert.equal(isCallRoom(ROOM), true);
+  assert.equal(isCallRoom('materie_live'), false);
+  assert.equal(isCallRoom('call_123'), false);
+});
+
+test('ringData names the caller and marks group calls', () => {
+  const view = callView('ringing');
+  const d = ringData(view, ME);
+  assert.equal(d.type, 'call_incoming');
+  assert.equal(d.caller_name, 'Anna');
+  assert.equal(d.room_name, ROOM);
+  assert.equal(d.group, '0');
+  view.members.push({ id: CALL, state: 'ringing', name: 'C' });
+  assert.equal(ringData(view, ME).group, '1');
+});
+
+test('calls need a signed-in person', async () => {
+  const res = await worker.fetch(new Request('https://w.test/api/call/history'), env(), ctx);
+  assert.equal(res.status, 401);
+});
+
+test('start asks the database and reports who rings', async () => {
+  const calls = [];
+  globalThis.fetch = async (url, init) => {
+    calls.push(String(url));
+    assert.ok(String(url).endsWith('/rest/v1/rpc/call_start'), String(url));
+    const args = JSON.parse(init.body);
+    assert.equal(args.p_me, ME);
+    assert.deepEqual(args.p_targets, [YOU]);
+    return new Response(JSON.stringify(callView('ringing')), { status: 200 });
+  };
+  const res = await worker.fetch(new Request('https://w.test/api/call/start', {
+    method: 'POST',
+    headers: { 'X-Supabase-Token': await token(ME), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ to: [YOU, 'bad'], video: false }),
+  }), env(), ctx);
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.rang, 1);
+  // Without the push secret nobody is reached, and nothing pretends so.
+  assert.equal(body.reached, 0);
+  assert.equal(calls.length, 1);
+});
+
+test('a refused start comes back as a clear message', async () => {
+  globalThis.fetch = async () => new Response(JSON.stringify({ error: 'Diese Person kann nicht angerufen werden.' }));
+  const res = await worker.fetch(new Request('https://w.test/api/call/start', {
+    method: 'POST',
+    headers: { 'X-Supabase-Token': await token(ME) },
+    body: JSON.stringify({ to: [YOU] }),
+  }), env(), ctx);
+  assert.equal(res.status, 409);
+  assert.match((await res.json()).error, /nicht angerufen/);
+});
+
+test('the voice room of a call refuses guests', async () => {
+  globalThis.fetch = async () => new Response('[]', { status: 200 });
+  const res = await worker.fetch(new Request('https://w.test/api/livekit/token', {
+    method: 'POST',
+    body: JSON.stringify({ roomName: ROOM, clientGuestId: 'guest-device-123456' }),
+  }), env({ LIVEKIT_API_KEY: 'k', LIVEKIT_API_SECRET: 's' }), ctx);
+  assert.equal(res.status, 403);
+});

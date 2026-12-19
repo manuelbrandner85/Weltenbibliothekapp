@@ -64,6 +64,7 @@ import { handleGamificationRoutes } from './src/routes/gamification.js';
 import { handleIntelRoutes } from './src/routes/intel.js';
 import { handleKaninchenbauRoutes } from './src/routes/kaninchenbau.js';
 import { handleLivekitRoutes } from './src/routes/livekit.js';
+import { handleCallRoutes } from './src/routes/calls.js';
 import { handleMediaRoutes } from './src/routes/media.js';
 import { handleMentorRoutes } from './src/routes/mentor.js';
 import { handleMiscRoutes } from './src/routes/misc.js';
@@ -131,6 +132,11 @@ export default {
 
     {
       const _r = await handlePushRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
+
+    {
+      const _r = await handleCallRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;
     }
 

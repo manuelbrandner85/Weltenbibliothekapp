@@ -73,6 +73,11 @@ import 'services/profile_migration_service.dart'; // 👻 GHOST-USER-MIGRATION (
 import 'services/profile_restore_service.dart'; // 🔄 PROFIL-WIEDERHERSTELLUNG
 import 'services/cloudflare_push_service.dart'; // 🧪 v103 Push-Test-Suite
 import 'services/admin_auth_service.dart';
+import 'screens/calls/anrufe_screen.dart';
+import 'screens/calls/call_screen.dart';
+import 'providers/livekit_call_provider.dart';
+import 'services/calls/call_controller.dart';
+import 'services/calls/livekit_call_media.dart' show callWorld;
 import 'services/push_notification_manager.dart'; // 🔔 PUSH NOTIFICATIONS (FCM + in-app)
 import 'config/api_config.dart'; // 🌐 Worker URL fuer Push-Test
 import 'package:shared_preferences/shared_preferences.dart'; // 🧪 v103 Test-Flag
@@ -169,6 +174,17 @@ Future<void> _startApp() async {
         }));
       },
     ));
+    // 📞 Calls: ringing screen buttons, call screen, "busy" while live.
+    unawaited(CallController.instance.init(
+      builder: (request) => CallScreen(request: request),
+    ));
+    CallController.instance.isTalking = () {
+      final ctx = appNavigatorKey.currentContext;
+      if (ctx == null) return false;
+      final svc = ProviderScope.containerOf(ctx, listen: false)
+          .read(livekitCallServiceProvider);
+      return svc.isConnected && svc.world != callWorld;
+    };
     unawaited(PrivacyModeService.instance.load());
     // After the first pages are up: has the library grown since last time?
     Timer(const Duration(seconds: 20), NeuesImBestand.instance.start);
@@ -533,6 +549,7 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
                 const GlobalBookmarksScreen(), // 📚 Welten-Lesezeichen
 
             '/notifications': (context) => const PushPreferencesScreen(),
+            '/anrufe': (context) => const AnrufeScreen(),
             '/notification_center': (context) =>
                 const NotificationCenterScreen(),
             'tarot_daily': (context) => const TarotDailyDrawScreen(),

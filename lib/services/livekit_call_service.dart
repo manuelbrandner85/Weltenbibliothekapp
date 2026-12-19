@@ -195,6 +195,22 @@ class LiveKitCallService extends ChangeNotifier {
   String? _localAvatarUrl;
   String? get localAvatarUrl => _localAvatarUrl;
 
+  /// Loudspeaker (true) or earpiece (false). Live rooms use the loudspeaker;
+  /// a voice call starts at the ear like a phone call.
+  bool _speakerOn = true;
+  bool get speakerOn => _speakerOn;
+
+  Future<void> setSpeaker(bool on) async {
+    _speakerOn = on;
+    notifyListeners();
+    if (!isConnected) return;
+    try {
+      await Hardware.instance.setPreferSpeakerOutput(on);
+    } catch (e) {
+      if (kDebugMode) debugPrint('⚠️ setSpeaker failed: $e');
+    }
+  }
+
   String? _localDisplayName;
 
   /// Gender from the profile. It never leaves the phone: only the chosen
@@ -369,7 +385,9 @@ class LiveKitCallService extends ChangeNotifier {
     String? avatarUrl,
     bool audioOnly = false,
     bool initialMicEnabled = true,
+    bool speaker = true,
   }) async {
+    _speakerOn = speaker;
     // Avatar-URL + Display-Name für später (Mini-Bar & Re-Open)
     _localAvatarUrl = avatarUrl;
     _localDisplayName = displayName;
@@ -739,7 +757,7 @@ class LiveKitCallService extends ChangeNotifier {
 
       // Speakerphone an — sonst hört User durch Hörmuschel statt Lautsprecher
       try {
-        await Hardware.instance.setPreferSpeakerOutput(true);
+        await Hardware.instance.setPreferSpeakerOutput(_speakerOn);
       } catch (e) {
         if (kDebugMode) debugPrint('⚠️ setPreferSpeakerOutput failed: $e');
       }
@@ -826,7 +844,9 @@ class LiveKitCallService extends ChangeNotifier {
     listener.on<RoomReconnectedEvent>((_) {
       _setState(LiveKitConnectionState.connected);
       // Speakerphone nach Reconnect wiederherstellen — sonst Audio über Hörmuschel
-      Hardware.instance.setPreferSpeakerOutput(true).catchError((_) => false);
+      Hardware.instance
+          .setPreferSpeakerOutput(_speakerOn)
+          .catchError((_) => false);
     });
     listener.on<RoomDisconnectedEvent>((event) {
       if (kDebugMode) {
