@@ -975,7 +975,8 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                 // Our Telegram channels.
                                 Center(
                                   child: ConstrainedBox(
-                                    constraints: const BoxConstraints(maxWidth: kWbColumn),
+                                    constraints: const BoxConstraints(
+                                        maxWidth: kWbColumn),
                                     child: const WbTelegramBanner(),
                                   ),
                                 ),
