@@ -1,0 +1,92 @@
+name: "Podcast erfundene Stimmen"
+
+# Designs the made-up podcast voices (Lena, Jonas, ...) and their mood
+# references once, one job per voice, and stores them on branch podcast-ref.
+# A voice is built again only when its description in sprecher.json changes.
+# The own voices are not touched here.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/podcast/sprecher.json, tools/podcast/gefuehle.json]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: podcast-erfundene-stimmen
+  cancel-in-progress: true
+
+env:
+  TTS_PIP: torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      namen: ${{ steps.p.outputs.namen }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        name: "Was fehlt"
+        run: |
+          mkdir -p ref
+          if git fetch -q origin podcast-ref 2>/dev/null; then git --work-tree=ref checkout FETCH_HEAD -- . 2>/dev/null || true; fi
+          namen=$(python tools/podcast/sprechen.py offen | python -c "import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))")
+          echo "fehlt: $namen"
+          echo "namen=$namen" >> "$GITHUB_OUTPUT"
+
+  bauen:
+    needs: plan
+    if: needs.plan.outputs.namen != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        name: ${{ fromJson(needs.plan.outputs.namen) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: "Werkzeuge"
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg sox
+          pip install -q $TTS_PIP && pip install -q qwen-tts==0.1.1 faster-whisper soundfile
+      - name: "Stimme bauen"
+        run: python tools/podcast/sprechen.py bauen "${{ matrix.name }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stimme-${{ matrix.name }}
+          path: |
+            ref/${{ matrix.name }}.wav
+            ref/${{ matrix.name }}-*.wav
+            ref/${{ matrix.name }}.kennung
+          retention-days: 1
+
+  ablegen:
+    needs: bauen
+    if: always() && needs.bauen.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: "Bisherige Stimmen holen"
+        run: |
+          mkdir -p ref
+          if git fetch -q origin podcast-ref 2>/dev/null; then git --work-tree=ref checkout FETCH_HEAD -- . 2>/dev/null || true; fi
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stimme-*
+          path: ref
+          merge-multiple: true
+      - name: "Auf podcast-ref ablegen"
+        run: |
+          cd ref
+          ls -la
+          git init -q -b podcast-ref
+          git add $(python -c "import json,glob; print(' '.join(f for s in json.load(open('../tools/podcast/sprecher.json')) if not s.get('eigen') for f in glob.glob(s['name']+'.wav') + glob.glob(s['name']+'-*.wav') + glob.glob(s['name']+'.kennung')))")
+          git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Podcast-Stimmen"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" podcast-ref

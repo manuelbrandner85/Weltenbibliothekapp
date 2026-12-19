@@ -4,6 +4,7 @@
 
 import 'dart:async';
 
+import 'package:dio/dio.dart' show DioException;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -37,10 +38,16 @@ const _statusNames = {
 };
 
 const _speakerInfo = {
-  'Lena': 'Frau, um die 35, warm und neugierig',
-  'Jonas': 'Mann, um die 40, ruhig und erklärend',
-  'Mira': 'Frau, um die 55, sanft und weise',
-  'Paul': 'Mann, um die 60, tief und geerdet',
+  'Lena': 'Frau, um die 35, warm, neugierig, lacht gern',
+  'Jonas': 'Mann, um die 40, ruhig, erklärt einfach, trockener Humor',
+  'Mira': 'Frau, um die 55, sanft, tief, weise',
+  'Paul': 'Mann, um die 60, tief, geerdet, erzählt gern',
+  'Sophie': 'Frau, um die 25, hell, lebhaft, spontan',
+  'Ben': 'Mann, um die 30, locker, lässig, freundlich',
+  'Clara': 'Frau, um die 45, klar, sachlich, mit Witz',
+  'Felix': 'Mann, um die 50, warm, rauchig, Erzähler',
+  'Hanna': 'Frau, um die 70, sanft, liebevoll, großmütterlich',
+  'Theo': 'Mann, um die 33, sanft, nachdenklich, sympathisch',
 };
 
 /// Episodes are made on Wondercraft by hand and uploaded here. The own
@@ -540,7 +547,20 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
   late final List<String> _speakers = [
     ...(widget.initialSpeakers ?? const ['Lena', 'Jonas'])
   ];
-  late final bool _own = _speakers.any(podcastOwnVoices.contains);
+  String? get _ownVoice {
+    for (final s in _speakers) {
+      if (podcastOwnVoices.contains(s)) return s;
+    }
+    return null;
+  }
+
+  /// Own voice first (or none); the other chosen voices stay.
+  void _setOwn(String? voice) {
+    _speakers.removeWhere(podcastOwnVoices.contains);
+    if (voice == null) return;
+    _speakers.insert(0, voice);
+    if (_speakers.length > 4) _speakers.removeLast();
+  }
   final List<PodcastSource> _sources = [];
   bool _busy = false;
   String? _error;
@@ -589,10 +609,8 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
       setState(() => _error = 'Bitte ein Thema angeben.');
       return;
     }
-    if (_speakers.length < (_own ? 1 : 2)) {
-      setState(() => _error = _own
-          ? 'Bitte mindestens eine Stimme wählen.'
-          : 'Bitte mindestens zwei Sprecher wählen.');
+    if (_speakers.isEmpty) {
+      setState(() => _error = 'Bitte mindestens eine Stimme wählen.');
       return;
     }
     setState(() {
@@ -690,85 +708,78 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
                 _choice(t[0].toUpperCase() + t.substring(1), _tone == t,
                     () => setState(() => _tone = t)),
             ]),
-            if (_own) ...[
-              _label('Deine Stimme (runder Knopf = anhören)'),
-              for (final s in podcastOwnVoices)
-                Row(children: [
-                  _SampleButton(voice: s, color: c),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: RadioListTile<String>(
-                      value: s,
-                      groupValue: _speakers.first,
-                      onChanged: (v) => setState(() => _speakers[0] = v!),
-                      activeColor: c,
-                      contentPadding: EdgeInsets.zero,
-                      title:
-                          Text(s, style: const TextStyle(color: Colors.white)),
-                      subtitle: Text(_ownVoiceInfo[s]!,
-                          style: const TextStyle(
-                              color: Colors.white54, fontSize: 12)),
-                    ),
+            _label('Deine Stimme (optional, runder Knopf = anhören)'),
+            RadioListTile<String?>(
+              value: null,
+              groupValue: _ownVoice,
+              onChanged: (_) => setState(() => _setOwn(null)),
+              activeColor: c,
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Ohne eigene Stimme',
+                  style: TextStyle(color: Colors.white)),
+              subtitle: const Text('Nur die weiteren Stimmen sprechen.',
+                  style: TextStyle(color: Colors.white54, fontSize: 12)),
+            ),
+            for (final s in podcastOwnVoices)
+              Row(children: [
+                _SampleButton(voice: s, color: c),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: RadioListTile<String?>(
+                    value: s,
+                    groupValue: _ownVoice,
+                    onChanged: (v) => setState(() => _setOwn(v)),
+                    activeColor: c,
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(s, style: const TextStyle(color: Colors.white)),
+                    subtitle: Text(_ownVoiceInfo[s]!,
+                        style: const TextStyle(
+                            color: Colors.white54, fontSize: 12)),
                   ),
-                ]),
-              _label('Weitere Stimmen (optional, bis zu 3)'),
-              for (final s in _speakerInfo.keys)
-                Row(children: [
-                  _SampleButton(voice: s, color: c, url: _madeUpSample(s)),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: CheckboxListTile(
-                      value: _speakers.contains(s),
-                      onChanged: (on) => setState(() {
-                        if (on == true && _speakers.length < 4) {
-                          _speakers.add(s);
-                        }
-                        if (on == false) _speakers.remove(s);
-                      }),
-                      activeColor: c,
-                      checkColor: Colors.black,
-                      contentPadding: EdgeInsets.zero,
-                      title:
-                          Text(s, style: const TextStyle(color: Colors.white)),
-                      subtitle: Text(_speakerInfo[s]!,
-                          style: const TextStyle(
-                              color: Colors.white54, fontSize: 12)),
-                    ),
-                  ),
-                ]),
-              Text(
-                  _speakers.length == 1
-                      ? '${_speakers.first} spricht allein.'
-                      : '${_speakers.first} spricht mit ${_speakers.skip(1).join(', ')}.',
-                  style: TextStyle(color: c, fontSize: 13)),
-              const SizedBox(height: 4),
-              const Text(
-                  'Manuel und Trendonix sind beide deine Stimme, darum nie '
-                  'zusammen in einer Folge. Die Stimmen sind künstlich erzeugt; '
-                  'das steht auch bei der Folge.',
-                  style: TextStyle(color: Colors.white38, fontSize: 12)),
-            ],
-            if (!_own) _label('Sprecher (2 bis 4, die Reihenfolge zählt)'),
-            if (!_own)
-              for (final s in _speakerInfo.keys)
-                CheckboxListTile(
-                  value: _speakers.contains(s),
-                  onChanged: (on) => setState(() {
-                    if (on == true && _speakers.length < 4) _speakers.add(s);
-                    if (on == false) _speakers.remove(s);
-                  }),
-                  activeColor: c,
-                  checkColor: Colors.black,
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(
-                      _speakers.contains(s)
-                          ? '$s  (${_speakers.indexOf(s) + 1}.)'
-                          : s,
-                      style: const TextStyle(color: Colors.white)),
-                  subtitle: Text(_speakerInfo[s]!,
-                      style:
-                          const TextStyle(color: Colors.white54, fontSize: 12)),
                 ),
+              ]),
+            _label('Weitere Stimmen (frei kombinierbar, zusammen bis zu 4)'),
+            for (final s in _speakerInfo.keys)
+              Row(children: [
+                _SampleButton(voice: s, color: c, url: _madeUpSample(s)),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: CheckboxListTile(
+                    value: _speakers.contains(s),
+                    onChanged: (on) => setState(() {
+                      if (on == true && _speakers.length < 4) {
+                        _speakers.add(s);
+                      }
+                      if (on == false) _speakers.remove(s);
+                    }),
+                    activeColor: c,
+                    checkColor: Colors.black,
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                        _speakers.contains(s)
+                            ? '$s  (${_speakers.indexOf(s) + 1}.)'
+                            : s,
+                        style: const TextStyle(color: Colors.white)),
+                    subtitle: Text(_speakerInfo[s]!,
+                        style: const TextStyle(
+                            color: Colors.white54, fontSize: 12)),
+                  ),
+                ),
+              ]),
+            Text(
+                _speakers.isEmpty
+                    ? 'Noch keine Stimme gewählt.'
+                    : _speakers.length == 1
+                        ? '${_speakers.first} spricht allein.'
+                        : '${_speakers.first} spricht mit ${_speakers.skip(1).join(', ')}.',
+                style: TextStyle(color: c, fontSize: 13)),
+            const SizedBox(height: 4),
+            const Text(
+                'Jede Stimme geht allein oder zusammen mit anderen. Manuel und '
+                'Trendonix sind beide deine Stimme, darum nie zusammen in einer '
+                'Folge. Die Stimmen sind künstlich erzeugt; das steht auch bei '
+                'der Folge.',
+                style: TextStyle(color: Colors.white38, fontSize: 12)),
             _label('Quellen'),
             const Text(
                 'Links zu Artikeln oder Texte aus der App einfügen. Die KI hält '
@@ -1847,10 +1858,36 @@ class _SampleButtonState extends State<_SampleButton> {
         _loading = false;
         _playing = false;
       });
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Hörprobe von ${widget.voice} lässt sich gerade nicht '
-              'abspielen. ${_reason(e)}')));
+      final missing = widget.url == null &&
+          e is DioException &&
+          e.response?.statusCode == 404;
+      ScaffoldMessenger.of(context).showSnackBar(missing
+          ? SnackBar(
+              duration: const Duration(seconds: 8),
+              content: Text('Für ${widget.voice} gibt es noch keine Hörprobe. '
+                  'GitHub spricht sie aus deiner Aufnahme, das dauert etwa '
+                  '15 Minuten.'),
+              action: SnackBarAction(
+                label: 'Jetzt erstellen',
+                onPressed: () {
+                  PodcastService.instance.adminMakeVoiceSamples().then(
+                      (_) => _info('Hörproben werden erstellt. Schau in etwa '
+                          '15 Minuten wieder rein.'),
+                      onError: (Object err) => _info(
+                          'Hörproben ließen sich nicht starten. ${_reason(err)}'));
+                },
+              ),
+            )
+          : SnackBar(
+              content: Text('Hörprobe von ${widget.voice} lässt sich gerade '
+                  'nicht abspielen. ${_reason(e)}')));
     }
+  }
+
+  void _info(String text) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(text)));
   }
 
   @override

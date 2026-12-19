@@ -58,7 +58,8 @@ test('first episode asks for an intro, later ones for a look back', () => {
 
 test('speakers: only known names, two to four, fallback to two', () => {
   assert.deepEqual(waehleSprecher(['Paul', 'Lena', 'Paul', 'Xaver']), ['Paul', 'Lena']);
-  assert.deepEqual(waehleSprecher(['Mira']), ['Lena', 'Jonas']);
+  assert.deepEqual(waehleSprecher(['Mira']), ['Mira']);
+  assert.deepEqual(waehleSprecher([]), ['Lena', 'Jonas']);
   assert.equal(waehleSprecher(SPRECHER.concat('Lena')).length, 4);
 });
 
@@ -129,10 +130,11 @@ test('picture check answer is read strictly', () => {
 
 import { EIGENE_STIMMEN, passendesFormat } from './src/lib/podcast.js';
 
-test('own voice may speak alone, made-up voices never', () => {
+test('every voice may speak alone or with others', () => {
   assert.deepEqual(waehleSprecher(['Manuel']), ['Manuel']);
   assert.deepEqual(waehleSprecher(['Trendonix']), ['Trendonix']);
-  assert.deepEqual(waehleSprecher(['Lena']), ['Lena', 'Jonas']);
+  assert.deepEqual(waehleSprecher(['Lena']), ['Lena']);
+  assert.deepEqual(waehleSprecher(['Sophie', 'Felix']), ['Sophie', 'Felix']);
   // Same voice under two names: never both in one episode.
   assert.deepEqual(waehleSprecher(['Manuel', 'Trendonix']), ['Manuel']);
   assert.deepEqual(waehleSprecher(['Trendonix', 'Lena', 'Manuel']), ['Trendonix', 'Lena']);

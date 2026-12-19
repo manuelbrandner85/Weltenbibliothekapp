@@ -1,7 +1,9 @@
 """Podcast voices with Qwen3-TTS on CPU: made-up people, and the owner's own
 voice ("eigen": true in sprecher.json, recording only in private storage).
 
-  python sprechen.py ref                 builds missing made-up voices in ref/
+  python sprechen.py ref                 builds missing or changed made-up voices in ref/
+  python sprechen.py offen               lists made-up voices that are missing or changed (one per line)
+  python sprechen.py bauen NAME          builds one made-up voice and its moods (ref/NAME*.wav)
   python sprechen.py eigen               cuts ref/eigen-quelle.wav into the own voices' reference
   python sprechen.py gefuehle NAME...    builds the mood references of these voices (ref/NAME-MOOD.wav)
   python sprechen.py stimmprobe          speaks the sample sentence of every own voice into probe-NAME.mp3
@@ -16,8 +18,10 @@ SPRECHER = {s['name']: s for s in json.load(open(os.path.join(ROOT, 'sprecher.js
 # lines with this mood, so laughter, joy or seriousness carry over while the voice stays the same.
 GEFUEHLE = json.load(open(os.path.join(ROOT, 'gefuehle.json'), encoding='utf8'))
 ENGLISCH = re.compile(r'«([^«»]{1,60})»')
-NATURAL = (' Native German speaker, standard German without accent. Sounds like a real person talking in a quiet '
-           'room, natural breaths and small pauses, uneven rhythm, not a narrator, not an announcer, no music.')
+NATURAL = (' Native German speaker, standard German without accent. A real person in a casual conversation, recorded '
+           'with a good microphone in a quiet living room: audible breaths, small hesitations, natural pitch changes, '
+           'uneven rhythm, real emotion and an audible smile where it fits. Not a narrator, not an announcer, not '
+           'reading aloud, not robotic, no music, no reverb.')
 letters = lambda t: re.sub(r'[^a-zäöüß]', '', t.lower())
 
 
@@ -78,21 +82,51 @@ def teile(text, grenze=220):
     return out
 
 
+def kennung(name):
+    """Fingerprint of a made-up voice: a new description or sample means a new voice."""
+    import hashlib
+    s = SPRECHER[name]
+    return hashlib.sha1((s['art'] + NATURAL + s['probe'] + json.dumps(GEFUEHLE, sort_keys=True)).encode()).hexdigest()[:16]
+
+
+def offen():
+    """Made-up voices whose files are missing or were built from an older description."""
+    out = []
+    for n, s in SPRECHER.items():
+        if s.get('eigen'):
+            continue
+        k = f'ref/{n}.kennung'
+        alt = open(k, encoding='utf8').read().strip() if os.path.exists(k) else ''
+        if alt != kennung(n) or not os.path.exists(f'ref/{n}.wav') or fehlende_gefuehle([n]):
+            out.append(n)
+    return out
+
+
+def bauen(name, model=None, ear=None):
+    """Designs one made-up voice from scratch, then its mood references."""
+    os.makedirs('ref', exist_ok=True)
+    for f in [f'ref/{name}.wav'] + [f'ref/{name}-{g}.wav' for g in GEFUEHLE]:
+        if os.path.exists(f):
+            os.remove(f)
+    s = SPRECHER[name]
+    ear = ear or ohr()
+    model = model or lade_tts('VoiceDesign')
+    beste(ear, lambda: model.generate_voice_design(text=s['probe'], language='German', instruct=s['art'] + NATURAL,
+                                                   max_new_tokens=400), s['probe'], f'ref/{name}.wav', 5)
+    del model
+    gefuehle([name], ear=ear)
+    open(f'ref/{name}.kennung', 'w', encoding='utf8').write(kennung(name))
+
+
 def ref():
     os.makedirs('ref', exist_ok=True)
-    erfunden = [n for n in SPRECHER if not SPRECHER[n].get('eigen')]
-    fehlt = [n for n in erfunden if not os.path.exists(f'ref/{n}.wav')]
+    fehlt = offen()
     if not fehlt:
-        gefuehle(erfunden)
         print('alle Stimmen vorhanden')
         return
-    model, ear = lade_tts('VoiceDesign'), ohr()
+    ear = ohr()
     for n in fehlt:
-        s = SPRECHER[n]
-        beste(ear, lambda: model.generate_voice_design(text=s['probe'], language='German', instruct=s['art'] + NATURAL,
-                                                       max_new_tokens=300), s['probe'], f'ref/{n}.wav', 4)
-    del model
-    gefuehle(erfunden, ear=ear)
+        bauen(n, ear=ear)
 
 
 def referenztext(name):
@@ -262,6 +296,10 @@ if __name__ == '__main__':
     art = sys.argv[1]
     if art == 'ref':
         ref()
+    elif art == 'offen':
+        print('\n'.join(offen()))
+    elif art == 'bauen':
+        bauen(sys.argv[2])
     elif art == 'eigen':
         eigen()
     elif art == 'gefuehle':
