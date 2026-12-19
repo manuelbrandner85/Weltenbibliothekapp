@@ -470,10 +470,10 @@ class _UserTile extends StatelessWidget {
                 _MiniPill(
                   // AUDIT-FIX C7: Symbol + Buchstabe statt nur color/letter
                   // damit Farbenblinde die Welt erkennen.
-                  label: user.world == 'materie' ? '🌍 M' : '✨ E',
-                  color: user.world == 'materie' ? Colors.orange : Colors.teal,
-                  tooltip:
-                      user.world == 'materie' ? 'Materie-Welt' : 'Energie-Welt',
+                  label:
+                      '${wbWorldEmoji(user.world)} ${wbWorldName(user.world).isEmpty ? '?' : wbWorldName(user.world)[0]}',
+                  color: wbWorldColor(user.world),
+                  tooltip: '${wbWorldName(user.world)}-Welt',
                 ),
               // v115: Gesperrt-Badge
               if (user.isSuspended)

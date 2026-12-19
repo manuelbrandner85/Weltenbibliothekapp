@@ -47,6 +47,7 @@ import 'admin/podcast_admin_section.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
+import '../../widgets/wb/wb_world_meta.dart';
 part 'world_admin_dashboard/overview_tab.dart';
 part 'world_admin_dashboard/users_tab.dart';
 part 'world_admin_dashboard/chat_moderation_tab.dart';

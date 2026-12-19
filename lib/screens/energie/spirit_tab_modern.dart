@@ -871,18 +871,20 @@ class _SpiritTabModernState extends State<SpiritTabModern>
 
     try {
       final profile = await _storage.loadEnergieProfile();
+      if (!mounted) return;
       setState(() {
         _profile = profile;
         _isLoading = false;
       });
     } catch (e) {
+      if (kDebugMode) {
+        debugPrint('❌ Fehler beim Laden des Profils: $e');
+      }
+      if (!mounted) return;
       setState(() {
         _error = 'Fehler beim Laden: ${wbErrorText(e)}';
         _isLoading = false;
       });
-      if (kDebugMode) {
-        debugPrint('❌ Fehler beim Laden des Profils: $e');
-      }
     }
   }
 

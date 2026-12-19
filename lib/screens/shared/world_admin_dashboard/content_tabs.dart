@@ -2383,7 +2383,7 @@ class _VideoPreviewDialogState extends State<_VideoPreviewDialog> {
               ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: const Text('Schliessen',
+                child: const Text('Schließen',
                     style: TextStyle(color: Colors.white54, fontSize: 12)),
               ),
             ]),

@@ -150,9 +150,11 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
         callback: (payload) {
           if (!mounted) return;
           final newRow = payload.newRecord;
-          if (newRow.isNotEmpty) {
-            setState(() => _notifs.insert(0, newRow));
-          }
+          if (newRow.isEmpty) return;
+          // Realtime can redeliver a row that a reload already fetched.
+          final newId = newRow['id'];
+          if (newId != null && _notifs.any((n) => n['id'] == newId)) return;
+          setState(() => _notifs.insert(0, newRow));
         },
       )
       ..onPostgresChanges(

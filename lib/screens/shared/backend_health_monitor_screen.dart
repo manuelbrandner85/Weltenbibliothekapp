@@ -46,12 +46,14 @@ class _BackendHealthMonitorScreenState
 
     try {
       final statuses = await BackendHealthService.checkAllServices();
+      if (!mounted) return;
       setState(() {
         _healthStatuses = statuses;
         _lastCheck = DateTime.now();
         _isLoading = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _isLoading = false;
       });

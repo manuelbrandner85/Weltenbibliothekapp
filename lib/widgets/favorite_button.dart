@@ -79,6 +79,24 @@ class _FavoriteButtonState extends State<FavoriteButton>
   }
 
   @override
+  void didUpdateWidget(covariant FavoriteButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Recycled list rows reuse this State for a different item.
+    if (oldWidget.itemId != widget.itemId ||
+        oldWidget.itemType != widget.itemType ||
+        oldWidget.itemTitle != widget.itemTitle) {
+      _isFavorite = _computeIsFavorite();
+    }
+  }
+
+  bool _computeIsFavorite() {
+    final favorites = FavoritesService.getAllFavorites();
+    return favorites.any((f) =>
+        f.id == widget.itemId ||
+        (f.type == widget.itemType && f.title == widget.itemTitle));
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     super.dispose();

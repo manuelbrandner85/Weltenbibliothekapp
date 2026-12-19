@@ -49,6 +49,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
   bool _isFavorite = false;
   bool _markedRead = false;
   String _userNote = '';
+  bool _savingNote = false;
   bool _showControls = true;
 
   @override
@@ -143,15 +144,28 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
   }
 
   Future<void> _saveNote() async {
-    await _knowledgeService.saveNote(widget.entry.id, _noteController.text);
-    if (!mounted) return;
-    setState(() => _userNote = _noteController.text);
-
-    if (mounted) {
+    // A double tap must not save twice or pop the reader screen as well.
+    if (_savingNote) return;
+    _savingNote = true;
+    try {
+      final text = _noteController.text;
+      await _knowledgeService.saveNote(widget.entry.id, text);
+      if (!mounted) return;
+      setState(() => _userNote = text);
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Notiz gespeichert')),
       );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+              'Die Notiz konnte nicht gespeichert werden. Bitte versuch es noch einmal.'),
+        ),
+      );
+    } finally {
+      _savingNote = false;
     }
   }
 
@@ -750,6 +764,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
   }
 
   void _showNoteDialog() {
+    _noteController.text = _userNote;
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -805,6 +820,9 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
           ),
         ),
       ),
-    );
+    ).whenComplete(() {
+      // Cancel / swipe-down discards unsaved typing; after a save both match.
+      if (mounted) _noteController.text = _userNote;
+    });
   }
 }

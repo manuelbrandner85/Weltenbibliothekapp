@@ -441,10 +441,16 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
 
   List<int> _moodChart30Days() {
     final map = <String, int>{};
+    final newest = <String, String>{};
     for (final e in _entries) {
+      if (e.createdAt.length < 10) continue;
       final d = e.createdAt.substring(0, 10);
-      // Letzten Eintrag des Tages
-      map[d] = e.mood;
+      // Use the newest entry of each day, independent of list order.
+      final seen = newest[d];
+      if (seen == null || e.createdAt.compareTo(seen) > 0) {
+        newest[d] = e.createdAt;
+        map[d] = e.mood;
+      }
     }
     final result = <int>[];
     for (int i = 29; i >= 0; i--) {

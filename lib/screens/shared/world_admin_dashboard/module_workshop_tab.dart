@@ -2649,7 +2649,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
             border: Border.all(color: Colors.amber.withValues(alpha: 0.25)),
           ),
           child: Text(
-            '${widget.world == 'energie' ? 'Energie' : 'Materie'} hat interaktive Funktionen/Tools (kein Quiz). '
+            '${widget.world == 'materie' || widget.world == 'energie' ? '${wbWorldName(widget.world)} hat interaktive Funktionen/Tools (kein Quiz). ' : '${wbWorldName(widget.world)} hat neben Lern-Modulen auch interaktive Funktionen/Tools. '}'
             'Beschreibe eine neue Funktion oder eine Erweiterung — die KI verfasst eine Spezifikation, '
             'erstellt ein GitHub-Issue und Claude Code baut sie und öffnet einen PR (du mergest, dann neues APK).',
             style:
@@ -2704,9 +2704,11 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
           TextField(
             controller: _fnTarget,
             style: const TextStyle(color: Colors.white),
-            decoration: _deco(widget.world == 'energie'
-                ? 'Welches Tool? (z.B. Numerologie, Tarot, Chakren)'
-                : 'Welches Tool? (z.B. Kaninchenbau, Krypto-Tracker)'),
+            decoration: _deco(switch (widget.world) {
+              'energie' => 'Welches Tool? (z.B. Numerologie, Tarot, Chakren)',
+              'materie' => 'Welches Tool? (z.B. Kaninchenbau, Krypto-Tracker)',
+              _ => 'Welches Tool? (Name des bestehenden Tools)',
+            }),
           ),
           const SizedBox(height: 10),
         ],

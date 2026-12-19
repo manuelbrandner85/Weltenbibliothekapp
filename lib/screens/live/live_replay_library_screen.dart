@@ -1478,13 +1478,14 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
       setState(() => _videoError = 'Zu dieser Aufzeichnung fehlt das Video.');
       return;
     }
+    VideoPlayerController? ctrl;
     try {
       final uri = Uri.tryParse(url);
       if (uri == null) {
         setState(() => _videoError = 'Die Adresse des Videos stimmt nicht.');
         return;
       }
-      final ctrl = VideoPlayerController.networkUrl(uri);
+      ctrl = VideoPlayerController.networkUrl(uri);
       await ctrl.initialize();
       if (!mounted) {
         await ctrl.dispose();
@@ -1492,18 +1493,33 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
       }
       if (widget.initialPositionSec > 0) {
         await ctrl.seekTo(Duration(seconds: widget.initialPositionSec));
+        // The screen may have been closed while seeking.
+        if (!mounted) {
+          await ctrl.dispose();
+          return;
+        }
       }
       if (widget.autoPlay) {
         await ctrl.play();
+        if (!mounted) {
+          await ctrl.dispose();
+          return;
+        }
       }
       ctrl.addListener(_onVideoTick);
+      final ready = ctrl;
       setState(() {
-        _videoCtrl = ctrl;
+        _videoCtrl = ready;
         _videoReady = true;
       });
       _positionTimer =
           Timer.periodic(const Duration(seconds: 5), (_) => _persistPosition());
     } catch (e) {
+      // Never leak a half-initialised controller.
+      if (ctrl != null && !identical(ctrl, _videoCtrl)) {
+        unawaited(ctrl.dispose().catchError((_) {}));
+      }
+      if (!mounted) return;
       setState(() =>
           _videoError = 'Prüf deine Verbindung und versuch es noch einmal.');
     }

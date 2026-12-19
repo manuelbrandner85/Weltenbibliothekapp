@@ -682,7 +682,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Schliessen'),
+            child: const Text('Schließen'),
           ),
           if (!alreadyRequested)
             TextButton(

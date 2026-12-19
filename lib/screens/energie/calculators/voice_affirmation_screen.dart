@@ -211,27 +211,53 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
   }
 
   Future<void> _play(_Affirmation a, {bool loop = false}) async {
-    if (_playingId == a.id) {
-      await _player.stop();
-      setState(() => _playingId = null);
-      return;
-    }
-    await _player.stop();
-    await _player.setReleaseMode(loop ? ReleaseMode.loop : ReleaseMode.release);
-    await _player.play(DeviceFileSource(a.path));
-    setState(() => _playingId = a.id);
-    if (!loop) {
-      _player.onPlayerComplete.first.then((_) {
+    try {
+      if (_playingId == a.id) {
+        await _player.stop();
         if (mounted) setState(() => _playingId = null);
-      });
+        return;
+      }
+      await _player.stop();
+      await _player
+          .setReleaseMode(loop ? ReleaseMode.loop : ReleaseMode.release);
+      await _player.play(DeviceFileSource(a.path));
+      if (!mounted) return;
+      setState(() => _playingId = a.id);
+      if (!loop) {
+        _player.onPlayerComplete.first.then((_) {
+          if (mounted && _playingId == a.id) {
+            setState(() => _playingId = null);
+          }
+        });
+      }
+    } catch (e) {
+      debugPrint('voice affirmation playback: $e');
+      if (!mounted) return;
+      setState(() => _playingId = null);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+              'Die Aufnahme lässt sich gerade nicht abspielen. Vielleicht wurde die Datei gelöscht – nimm sie bei Bedarf neu auf.'),
+        ),
+      );
     }
   }
 
   Future<void> _delete(_Affirmation a) async {
+    // Stop playback first so the file is not deleted while it is playing.
+    if (_playingId == a.id) {
+      try {
+        await _player.stop();
+      } catch (e) {
+        debugPrint('voice affirmation stop: $e');
+      }
+      _playingId = null;
+    }
     try {
       final f = File(a.path);
       if (await f.exists()) await f.delete();
     } catch (_) {}
+    if (!mounted) return;
     setState(() => _affirmations.removeWhere((e) => e.id == a.id));
     await _save();
   }

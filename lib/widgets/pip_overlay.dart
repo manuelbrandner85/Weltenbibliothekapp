@@ -10,6 +10,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../config/wb_design.dart';
 import '../services/livekit_call_service.dart';
 import '../utils/wb_network_image.dart';
+import 'wb/wb_world_meta.dart';
 
 class PipOverlay extends StatelessWidget {
   final String world;
@@ -96,7 +97,7 @@ class PipOverlay extends StatelessWidget {
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  world == 'materie' ? 'Materie' : 'Energie',
+                  wbWorldName(world),
                   style: TextStyle(
                     color: accent.withValues(alpha: 0.8),
                     fontSize: 12,

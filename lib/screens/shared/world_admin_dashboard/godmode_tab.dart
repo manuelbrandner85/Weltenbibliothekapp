@@ -1650,7 +1650,7 @@ class _GodModeTabState extends State<_GodModeTab>
       padding: const EdgeInsets.all(16),
       children: [
         _infoBox(
-          'Die KI analysiert die App und schlägt konkrete Massnahmen vor -- '
+          'Die KI analysiert die App und schlägt konkrete Maßnahmen vor -- '
           'jede markiert als Bug, Neuerung, Erweiterung, Verbesserung, Performance '
           'oder UX, immer mit einer Begründung WARUM.',
         ),

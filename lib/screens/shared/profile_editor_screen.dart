@@ -33,6 +33,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/profile/birth_place_autocomplete.dart'; // ✨ v93 Geocoding
 import '../../widgets/wb/wb_emoji_icon.dart';
 import '../../utils/wb_error_text.dart';
+import 'profile_editor_input.dart';
 
 /// Vollständiger Profil-Editor für Materie & Energie Welten
 /// Alle Felder bearbeitbar + neue Features (Avatar, Bio)
@@ -369,9 +370,10 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
       );
 
       if (pickedFile != null) {
+        // Keep the previous (remote) avatar URL until the upload succeeds;
+        // the picked file is only used as a local preview.
         setState(() {
           _selectedImageFile = File(pickedFile.path);
-          _avatarUrl = pickedFile.path; // Temporärer lokaler Pfad
         });
 
         if (kDebugMode) {
@@ -410,6 +412,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         profileType: widget.world,
       );
 
+      if (!mounted) return;
       setState(() {
         _avatarUrl = imageUrl; // CDN URL setzen
       });
@@ -429,16 +432,19 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
     } catch (e) {
       if (kDebugMode) debugPrint('❌ Upload Fehler: $e');
       if (mounted) {
+        // Drop the local preview; the previous avatar URL stays unchanged.
+        setState(() {
+          _selectedImageFile = null;
+        });
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-                'Upload fehlgeschlagen: ${wbErrorText(e)}\n💡 Bild wird lokal gespeichert'),
-            backgroundColor: Colors.orange,
+                'Profilbild konnte nicht hochgeladen werden: ${wbErrorText(e)}\nDein bisheriges Bild bleibt erhalten.'),
+            backgroundColor: Colors.red,
             duration: const Duration(seconds: 4),
           ),
         );
       }
-      // Behalte lokalen Pfad als Fallback
     }
   }
 
@@ -829,7 +835,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
               ? null
               : _bioController.text.trim(),
           avatarEmoji: _selectedEmoji,
-          avatarUrl: _avatarUrl,
+          avatarUrl: remoteAvatarUrlOrNull(_avatarUrl),
         );
 
         // 🔥 FIX: Backend-Sync + Get Updated Profile (mit userId & role)
@@ -925,7 +931,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
               ? null
               : _bioController.text.trim(),
           avatarEmoji: _selectedEmoji,
-          avatarUrl: _avatarUrl,
+          avatarUrl: remoteAvatarUrlOrNull(_avatarUrl),
           // ✨ v93: Spirit-Tools-Extras (Auto-Geocoding)
           birthLatitude: _birthLatitude,
           birthLongitude: _birthLongitude,
@@ -1764,10 +1770,11 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                               // Parse and validate date
                               try {
                                 final parts = value.split('.');
-                                final day = int.parse(parts[0]);
-                                final month = int.parse(parts[1]);
                                 final year = int.parse(parts[2]);
-                                final date = DateTime(year, month, day);
+                                final date = parseGermanDate(value);
+                                if (date == null) {
+                                  return 'Dieses Datum gibt es nicht (z.B. 31.02.). Bitte Tag und Monat prüfen.';
+                                }
                                 if (date.isAfter(DateTime.now())) {
                                   return 'Datum darf nicht in der Zukunft liegen';
                                 }
@@ -1785,12 +1792,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                               // Try to parse date on each change
                               if (value.length == 10) {
                                 try {
-                                  final parts = value.split('.');
-                                  final day = int.parse(parts[0]);
-                                  final month = int.parse(parts[1]);
-                                  final year = int.parse(parts[2]);
-                                  _selectedBirthDate =
-                                      DateTime(year, month, day);
+                                  _selectedBirthDate = parseGermanDate(value);
                                 } catch (e) {
                                   _selectedBirthDate = null;
                                 }

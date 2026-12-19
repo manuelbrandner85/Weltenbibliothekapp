@@ -357,7 +357,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
             'ARBEIT. Sie heißt klassisch: "Du hast in früheren Zyklen '
             'Abkürzungen gesucht -- in diesem Leben gehst du den langen Weg."\n\n'
             'WAS DAS PRAKTISCH HEISST:\n'
-            '• Dinge, die anderen leicht zufallen, kosten dich Schweiss. Das '
+            '• Dinge, die anderen leicht zufallen, kosten dich Schweiß. Das '
             'ist nicht Pech -- das ist deine Schule.\n'
             '• Bequemlichkeit und Schummeln werden dir dieses Leben hindurch '
             'teuer. Disziplin baut deine Substanz.\n'

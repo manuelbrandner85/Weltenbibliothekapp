@@ -98,7 +98,7 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
       final res = await Supabase.instance.client
           .from('profiles')
           .select('id,avatar_url,display_name,role,bio,xp,world,last_seen_at')
-          .ilike('username', widget.username)
+          .ilike('username', escapeLikePattern(widget.username))
           .limit(1)
           .maybeSingle()
           .timeout(const Duration(seconds: 4));
@@ -432,3 +432,11 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
     );
   }
 }
+
+/// Escapes `\`, `%` and `_` so a value can be used as a literal (still
+/// case-insensitive) ILIKE pattern; otherwise `_` and `%` in usernames act
+/// as wildcards and can match a different profile.
+String escapeLikePattern(String value) => value
+    .replaceAll(r'\', r'\\')
+    .replaceAll('%', r'\%')
+    .replaceAll('_', r'\_');

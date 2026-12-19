@@ -305,7 +305,7 @@ class _SystemTabState extends State<_SystemTab> {
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Schliessen'),
+            child: const Text('Schließen'),
           ),
         ],
       ),

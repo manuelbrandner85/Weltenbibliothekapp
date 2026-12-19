@@ -12,6 +12,7 @@ import 'knowledge_reader_mode.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../utils/wb_error_text.dart';
+import '../../widgets/wb/wb_world_meta.dart';
 
 /// 🔍 ERWEITERTE SUCHE MIT FILTER & SORTIERUNG
 ///
@@ -30,9 +31,13 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
   String _sortBy =
       'relevance'; // relevance, newest, oldest, popular, az, readtime
 
+  /// Categories/popular terms derived from this world's own entries
+  /// (Vorhang/Ursprung have no fixed category set).
+  Future<List<KnowledgeEntry>>? _worldEntries;
+
   AdvancedSearchDelegate({required this.world})
       : super(
-          searchFieldLabel: 'Suche in $world...',
+          searchFieldLabel: 'Suche in ${wbWorldName(world)}...',
           searchFieldStyle: const TextStyle(fontSize: 16),
         );
 
@@ -41,7 +46,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final worldColor =
-        world == 'materie' ? const Color(0xFF0086FC) : const Color(0xFF895AD9);
+        world == 'energie' ? const Color(0xFF895AD9) : wbWorldColor(world);
 
     return theme.copyWith(
       appBarTheme: AppBarTheme(
@@ -431,11 +436,43 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
     );
   }
 
-  Widget _buildQuickFilters(BuildContext context) {
-    final categories = world == 'materie'
-        ? ['conspiracy', 'research', 'forbiddenKnowledge', 'ancientWisdom']
-        : ['meditation', 'astrology', 'energyWork', 'consciousness'];
+  Future<List<KnowledgeEntry>> _loadWorldEntries() {
+    return _worldEntries ??= () async {
+      await _knowledgeService.init();
+      return _knowledgeService.getAllEntries(world: world);
+    }();
+  }
 
+  /// Filter categories offered for this world.
+  Future<List<String>> _categoriesForWorld() async {
+    final fixed = fixedSearchCategories(world);
+    if (fixed != null) return fixed;
+    final entries = await _loadWorldEntries();
+    return topSearchTerms(entries.map((e) => e.category), max: 8);
+  }
+
+  /// Popular search terms for this world.
+  Future<List<String>> _popularForWorld() async {
+    final fixed = fixedPopularSearches(world);
+    if (fixed != null) return fixed;
+    final entries = await _loadWorldEntries();
+    return topSearchTerms(entries.expand((e) => e.tags), max: 6);
+  }
+
+  Widget _buildQuickFilters(BuildContext context) {
+    final fixed = fixedSearchCategories(world);
+    if (fixed != null) return _buildQuickFilterChips(context, fixed);
+    return FutureBuilder<List<String>>(
+      future: _categoriesForWorld(),
+      builder: (context, snapshot) {
+        final categories = snapshot.data ?? const <String>[];
+        if (categories.isEmpty) return const SizedBox.shrink();
+        return _buildQuickFilterChips(context, categories);
+      },
+    );
+  }
+
+  Widget _buildQuickFilterChips(BuildContext context, List<String> categories) {
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -475,10 +512,19 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
   }
 
   Widget _buildPopularSearches(BuildContext context) {
-    final popular = world == 'materie'
-        ? ['MK-Ultra', '9/11', 'JFK', 'Fluorid', 'CIA']
-        : ['Meditation', 'Chakra', 'Astrologie', 'Kundalini', 'Reiki'];
+    final fixed = fixedPopularSearches(world);
+    if (fixed != null) return _buildPopularChips(context, fixed);
+    return FutureBuilder<List<String>>(
+      future: _popularForWorld(),
+      builder: (context, snapshot) {
+        final popular = snapshot.data ?? const <String>[];
+        if (popular.isEmpty) return const SizedBox.shrink();
+        return _buildPopularChips(context, popular);
+      },
+    );
+  }
 
+  Widget _buildPopularChips(BuildContext context, List<String> popular) {
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -533,9 +579,17 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
   }
 
   Future<void> _showFilterDialog(BuildContext context) async {
-    final categories = world == 'materie'
-        ? ['conspiracy', 'research', 'forbiddenKnowledge', 'ancientWisdom']
-        : ['meditation', 'astrology', 'energyWork', 'consciousness'];
+    final categories = await _categoriesForWorld();
+    if (!context.mounted) return;
+    if (categories.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+              'In ${wbWorldName(world)} gibt es noch keine Kategorien zum Filtern.'),
+        ),
+      );
+      return;
+    }
 
     await showDialog(
       context: context,
@@ -635,19 +689,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
     await prefs.setStringList(_historyKey, filtered);
   }
 
-  String _getCategoryLabel(String category) {
-    const labels = {
-      'conspiracy': 'Verschwörungen',
-      'research': 'Forschung',
-      'forbiddenKnowledge': 'Verbotenes Wissen',
-      'ancientWisdom': 'Alte Weisheit',
-      'meditation': 'Meditation',
-      'astrology': 'Astrologie',
-      'energyWork': 'Energie-Arbeit',
-      'consciousness': 'Bewusstsein',
-    };
-    return labels[category] ?? category;
-  }
+  String _getCategoryLabel(String category) => searchCategoryLabel(category);
 
   Color _getCategoryColor(String category) {
     const colors = {
@@ -660,7 +702,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
       'energyWork': Color(0xFF22BAAC),
       'consciousness': Color(0xFF29B6F6),
     };
-    return colors[category] ?? Colors.grey;
+    return colors[category] ?? wbWorldColor(world);
   }
 
   IconData _getCategoryIcon(String category) {
@@ -677,3 +719,77 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
     return icons[category] ?? Icons.article;
   }
 }
+
+/// Fixed filter categories of Materie/Energie; `null` means the categories
+/// are taken from the world's own entries (Vorhang, Ursprung).
+List<String>? fixedSearchCategories(String world) => switch (world) {
+      'materie' => const [
+          'conspiracy',
+          'research',
+          'forbiddenKnowledge',
+          'ancientWisdom'
+        ],
+      'energie' => const [
+          'meditation',
+          'astrology',
+          'energyWork',
+          'consciousness'
+        ],
+      _ => null,
+    };
+
+/// Fixed popular searches of Materie/Energie; `null` means the terms are
+/// taken from the most frequent tags of the world's entries.
+List<String>? fixedPopularSearches(String world) => switch (world) {
+      'materie' => const ['MK-Ultra', '9/11', 'JFK', 'Fluorid', 'CIA'],
+      'energie' => const [
+          'Meditation',
+          'Chakra',
+          'Astrologie',
+          'Kundalini',
+          'Reiki'
+        ],
+      _ => null,
+    };
+
+/// Most frequent non-empty values (case-insensitive dedupe, first spelling
+/// wins), ordered by count and then alphabetically.
+List<String> topSearchTerms(Iterable<String> values, {int max = 6}) {
+  final counts = <String, int>{};
+  final spelling = <String, String>{};
+  for (final raw in values) {
+    final v = raw.trim();
+    if (v.isEmpty) continue;
+    final key = v.toLowerCase();
+    spelling.putIfAbsent(key, () => v);
+    counts[key] = (counts[key] ?? 0) + 1;
+  }
+  final keys = counts.keys.toList()
+    ..sort((a, b) {
+      final n = counts[b]!.compareTo(counts[a]!);
+      return n != 0 ? n : a.compareTo(b);
+    });
+  return [for (final k in keys.take(max)) spelling[k]!];
+}
+
+/// German label of a knowledge category id (the data uses both spellings).
+String searchCategoryLabel(String category) => switch (category) {
+      'conspiracy' => 'Verschwörungen',
+      'research' => 'Forschung',
+      'forbiddenKnowledge' || 'forbidden_knowledge' => 'Verbotenes Wissen',
+      'ancientWisdom' || 'ancient_wisdom' => 'Alte Weisheit',
+      'meditation' => 'Meditation',
+      'astrology' => 'Astrologie',
+      'energyWork' || 'energy_work' => 'Energie-Arbeit',
+      'consciousness' => 'Bewusstsein',
+      'books' => 'Buchvorstellungen',
+      'crystals' => 'Kristalle',
+      'power' => 'Macht',
+      'secret' => 'Geheimwissen',
+      'strategy' => 'Strategie',
+      'shadow' => 'Schatten',
+      'indigenous' => 'Naturvölker',
+      'cosmology' => 'Kosmologie',
+      'ancient' => 'Urgeschichte',
+      _ => category,
+    };
