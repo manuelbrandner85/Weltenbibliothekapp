@@ -110,7 +110,7 @@ class _MessageSearchWidgetState extends State<MessageSearchWidget> {
                     style: const TextStyle(color: Colors.white),
                     decoration: const InputDecoration(
                       hintText: 'Nachrichten durchsuchen...',
-                      hintStyle: TextStyle(color: Colors.white38),
+                      hintStyle: TextStyle(color: Colors.white60),
                       border: InputBorder.none,
                     ),
                   ),
@@ -212,7 +212,7 @@ class _MessageSearchWidgetState extends State<MessageSearchWidget> {
                                     timestamp,
                                     style: TextStyle(
                                       color:
-                                          Colors.white.withValues(alpha: 0.4),
+                                          Colors.white.withValues(alpha: 0.6),
                                       fontSize: 14,
                                     ),
                                   ),

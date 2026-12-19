@@ -42,7 +42,7 @@ class CorpWatchCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text('Datenbanken zu Klagen, Strafen und Untersuchungen',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -62,7 +62,7 @@ class CorpWatchCard extends StatelessWidget {
                 child: WBEmptyText(
                     'Keine Unternehmens-Skandale zum Thema gefunden.',
                     style:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)))),
           ),
       ]),
     );
@@ -119,7 +119,7 @@ class CorpWatchCard extends StatelessWidget {
               if (a.date.isNotEmpty)
                 Text(a.date.length > 10 ? a.date.substring(0, 10) : a.date,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
               if (a.tone != 0)
                 Text('Tonalität ${a.tone.toStringAsFixed(1)}',

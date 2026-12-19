@@ -46,7 +46,7 @@ class SemanticPapersCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text('Semantic Scholar · 200M+ Paper · AI-Zitationsgraph',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                  color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
@@ -75,7 +75,7 @@ class SemanticPapersCard extends StatelessWidget {
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
         child: Text('Keine wissenschaftlichen Arbeiten gefunden.',
-            style: TextStyle(color: Colors.white.withValues(alpha: 0.4))),
+            style: TextStyle(color: Colors.white.withValues(alpha: 0.6))),
       );
 
   Widget _buildPaper(SemanticPaper p) {
@@ -132,7 +132,7 @@ class SemanticPapersCard extends StatelessWidget {
               Expanded(
                 child: Text(p.authors,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.45),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
               ),
               if (p.year != null) ...[
@@ -156,7 +156,7 @@ class SemanticPapersCard extends StatelessWidget {
               const SizedBox(height: 4),
               KbExpandableText(p.abstract_!,
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.45),
+                      color: Colors.white.withValues(alpha: 0.6),
                       fontSize: 12,
                       height: 1.4),
                   maxLines: 2),

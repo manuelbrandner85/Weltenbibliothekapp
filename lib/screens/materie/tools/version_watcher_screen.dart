@@ -322,7 +322,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                 decoration: InputDecoration(
                   hintText: 'URL eingeben (z.B. cdc.gov/covid)',
                   hintStyle:
-                      TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+                      TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.05),
                   prefixIcon:
@@ -435,7 +435,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
           const Text(
               'Zwei Snapshots auswählen und sehen, was geändert oder gelöscht wurde',
               style: TextStyle(
-                  color: Colors.white38,
+                  color: Colors.white60,
                   fontSize: 14,
                   fontStyle: FontStyle.italic),
               textAlign: TextAlign.center),
@@ -787,7 +787,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                         Text(
                             'Last digest: ${e.value.substring(0, math.min(12, e.value.length))}',
                             style: const TextStyle(
-                                color: Colors.white38, fontSize: 12)),
+                                color: Colors.white60, fontSize: 12)),
                       ]),
                 )),
           ],

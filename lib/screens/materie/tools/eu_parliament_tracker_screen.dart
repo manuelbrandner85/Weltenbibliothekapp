@@ -356,7 +356,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
           onSubmitted: (_) => _searchVotes(),
           decoration: InputDecoration(
             hintText: 'Titel auf Englisch suchen, z. B. climate, migration',
-            hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+            hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
             filled: true,
             fillColor: Colors.white.withValues(alpha: 0.05),
             prefixIcon: const Icon(Icons.search_rounded,
@@ -533,7 +533,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
             const Spacer(),
             IconButton(
               icon: const Icon(Icons.open_in_new_rounded,
-                  color: Colors.white38, size: 16),
+                  color: Colors.white60, size: 16),
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(),
               tooltip: 'Auf howtheyvote.eu öffnen',
@@ -547,9 +547,9 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
   }
 
   Widget _alignBtn(int voteId, int value, String emoji, bool selected) {
-    return GestureDetector(
+    return GestureDetector(behavior: HitTestBehavior.opaque, 
       onTap: () => _setAlignment(voteId, value),
-      child: AnimatedContainer(
+      child: Padding(padding: const EdgeInsets.symmetric(vertical: 13), child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: WBBoxDecoration(
@@ -566,7 +566,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
                   : Colors.white12),
         ),
         child: WBEmojiIcon(emoji, size: 14),
-      ),
+      )),
     );
   }
 
@@ -618,7 +618,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
       ),
       const SizedBox(height: 2),
       Text('$total Stimmen',
-          style: const TextStyle(color: Colors.white38, fontSize: 12)),
+          style: const TextStyle(color: Colors.white60, fontSize: 12)),
     ]);
   }
 
@@ -707,7 +707,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
                   IconButton(
                     tooltip: 'Öffnen',
                     icon: const Icon(Icons.open_in_new_rounded,
-                        color: Colors.white38, size: 16),
+                        color: Colors.white60, size: 16),
                     onPressed: () =>
                         _openExternal('https://howtheyvote.eu/members/${m.id}'),
                   ),

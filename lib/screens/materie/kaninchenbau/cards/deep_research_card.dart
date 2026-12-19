@@ -151,7 +151,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
           Text(
             'Wikipedia DE · arXiv · GDELT-News · Europeana',
             style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.45),
+              color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
             ),
           ),
@@ -500,7 +500,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
         padding: const EdgeInsets.all(16),
         child: WBEmptyText(
           text,
-          style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+          style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
         ),
       );
 }

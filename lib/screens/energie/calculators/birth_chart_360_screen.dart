@@ -834,7 +834,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
         child: InkWell(
           onTap: () => _openPlanet(p),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 44),
+            constraints: const BoxConstraints(minHeight: 48),
             child: Row(children: [
               WBRemotePicture(
                 wbPlanetAsset(p)!,

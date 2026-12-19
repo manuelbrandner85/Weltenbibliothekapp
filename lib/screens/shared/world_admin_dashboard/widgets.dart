@@ -87,7 +87,7 @@ class _ToggleChip extends StatelessWidget {
           label,
           style: TextStyle(
             color: selected ? accentBright : Colors.white54,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: selected ? FontWeight.bold : FontWeight.normal,
           ),
         ),
@@ -116,7 +116,7 @@ class _MiniPill extends StatelessWidget {
         label,
         style: TextStyle(
           color: color,
-          fontSize: 9,
+          fontSize: 12,
           fontWeight: FontWeight.bold,
           letterSpacing: 0.3,
         ),
@@ -317,10 +317,10 @@ class _ActivityTile extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                     fontSize: 13)),
             Text('${entry.adminUsername} → ${entry.targetUsername}',
-                style: const TextStyle(color: Colors.white54, fontSize: 11)),
+                style: const TextStyle(color: Colors.white54, fontSize: 12)),
           ]),
         ),
-        Text(ts, style: const TextStyle(color: Colors.white38, fontSize: 10)),
+        Text(ts, style: const TextStyle(color: Colors.white60, fontSize: 12)),
       ]),
     );
   }
@@ -465,7 +465,7 @@ class _UserTile extends StatelessWidget {
             children: [
               Text('@${user.username}',
                   style: TextStyle(
-                      color: accent.withValues(alpha: 0.7), fontSize: 11)),
+                      color: accent.withValues(alpha: 0.7), fontSize: 12)),
               if (user.world != null)
                 _MiniPill(
                   // AUDIT-FIX C7: Symbol + Buchstabe statt nur color/letter
@@ -534,7 +534,7 @@ class _UserTile extends StatelessWidget {
                     child: Row(children: [
                       Text(_roleMenuLabel(r),
                           style: TextStyle(
-                              color: isCurrent ? Colors.white38 : Colors.white,
+                              color: isCurrent ? Colors.white60 : Colors.white,
                               fontWeight:
                                   isCurrent ? FontWeight.w400 : FontWeight.w600,
                               fontSize: 13)),
@@ -559,7 +559,7 @@ class _UserTile extends StatelessWidget {
                     Text(_roleLabel,
                         style: TextStyle(
                             color: _roleColor,
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold)),
                     const SizedBox(width: 3),
                     Icon(Icons.arrow_drop_down_rounded,
@@ -578,7 +578,7 @@ class _UserTile extends StatelessWidget {
                 child: Text(_roleLabel,
                     style: TextStyle(
                         color: _roleColor,
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold)),
               ),
             const SizedBox(width: 6),
@@ -680,7 +680,7 @@ class _InfoRow extends StatelessWidget {
         const SizedBox(width: 6),
         Expanded(
             child: Text(text,
-                style: const TextStyle(color: Colors.white38, fontSize: 11),
+                style: const TextStyle(color: Colors.white60, fontSize: 12),
                 overflow: TextOverflow.ellipsis)),
       ]);
 }
@@ -796,7 +796,7 @@ class _BulkActionBar extends StatelessWidget {
                 icon: const Icon(Icons.select_all_rounded,
                     size: 16, color: Colors.white70),
                 label: const Text('Alle wählen',
-                    style: TextStyle(color: Colors.white70, fontSize: 11)),
+                    style: TextStyle(color: Colors.white70, fontSize: 12)),
                 style: TextButton.styleFrom(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -892,7 +892,7 @@ class _ChatMsgTile extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(ts,
-                  style: const TextStyle(color: Colors.white38, fontSize: 10)),
+                  style: const TextStyle(color: Colors.white60, fontSize: 12)),
             ]),
             const SizedBox(height: 4),
             Text(content,
@@ -980,14 +980,14 @@ class _ClickableServiceRow extends StatelessWidget {
               child: Text('${health.latencyMs} ms',
                   style: TextStyle(
                       color: statusColor.withValues(alpha: 0.8),
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600)),
             ),
             const SizedBox(width: 8),
             Text(health.statusText,
                 style: TextStyle(
                     color: statusColor,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold)),
             const SizedBox(width: 6),
             Icon(Icons.chevron_right_rounded, color: Colors.white24, size: 16),
@@ -1027,7 +1027,7 @@ class _ClickableMetricCard extends StatelessWidget {
                     color: color, fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 4),
             Text(label,
-                style: const TextStyle(color: Colors.white38, fontSize: 10),
+                style: const TextStyle(color: Colors.white60, fontSize: 12),
                 textAlign: TextAlign.center),
           ]),
         ),
@@ -1199,7 +1199,7 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
               const Spacer(),
               Text('< $_onlineCutoffMin min: ${online.length}',
                   style:
-                      const TextStyle(color: Color(0xFF4CAF50), fontSize: 11)),
+                      const TextStyle(color: Color(0xFF4CAF50), fontSize: 12)),
             ]),
             const SizedBox(height: 14),
             if (online.isEmpty)
@@ -1215,7 +1215,7 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
               Text(
                   'Vor $_onlineCutoffMin–$_recentCutoffMin min · ${recent.length}',
                   style: const TextStyle(
-                      color: Colors.white38, fontSize: 11, letterSpacing: 1)),
+                      color: Colors.white60, fontSize: 12, letterSpacing: 1)),
               const SizedBox(height: 6),
               ...recent.map((u) => _rosterTile(u, isOnline: false)),
             ],
@@ -1283,7 +1283,7 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
               Text('@${u.username}',
                   style: TextStyle(
                       color: widget.accent.withValues(alpha: 0.7),
-                      fontSize: 10),
+                      fontSize: 12),
                   overflow: TextOverflow.ellipsis),
             ],
           ),
@@ -1298,12 +1298,12 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
           ),
           child: Text(worldLabel,
               style: TextStyle(
-                  color: worldColor, fontSize: 9, fontWeight: FontWeight.bold)),
+                  color: worldColor, fontSize: 12, fontWeight: FontWeight.bold)),
         ),
         const SizedBox(width: 8),
         if (age != null)
           Text(age < 1 ? 'jetzt' : '${age}m',
-              style: const TextStyle(color: Colors.white54, fontSize: 11)),
+              style: const TextStyle(color: Colors.white54, fontSize: 12)),
       ]),
     );
   }
@@ -1388,7 +1388,7 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
                   style: TextStyle(color: Colors.white60, fontSize: 13)),
               const Spacer(),
               Text('E ${byWorld['energie']}  ·  M ${byWorld['materie']}',
-                  style: const TextStyle(color: Colors.white54, fontSize: 11)),
+                  style: const TextStyle(color: Colors.white54, fontSize: 12)),
               const SizedBox(width: 6),
               const Icon(Icons.chevron_right_rounded,
                   color: Colors.white38, size: 18),
@@ -1425,13 +1425,13 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
                                 ? u.avatarEmoji!
                                 : initial,
                             style: const TextStyle(
-                                fontSize: 9, color: Colors.white),
+                                fontSize: 12, color: Colors.white),
                           ),
                         ),
                         const SizedBox(width: 5),
                         Text(u.username,
                             style: const TextStyle(
-                                color: Colors.white70, fontSize: 11)),
+                                color: Colors.white70, fontSize: 12)),
                       ]),
                     ),
                   );
@@ -1441,7 +1441,7 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
               const SizedBox(height: 6),
               Text(
                   '+${onlineNow.length - preview.length} weitere · Tippen für Liste',
-                  style: TextStyle(color: widget.accent, fontSize: 11)),
+                  style: TextStyle(color: widget.accent, fontSize: 12)),
             ],
           ],
         ),
@@ -1522,7 +1522,7 @@ class _ActivityHeatmapBlockState extends State<_ActivityHeatmapBlock> {
                 '${data.totalMessages} Nachrichten · ${data.fromTime.day}.${data.fromTime.month}. bis heute',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),
-                  fontSize: 11,
+                  fontSize: 12,
                 ),
               ),
             ],
@@ -1538,8 +1538,8 @@ class _ActivityHeatmapBlockState extends State<_ActivityHeatmapBlock> {
                     h % 6 == 0 ? '$h' : '',
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                      color: Colors.white38,
-                      fontSize: 9,
+                      color: Colors.white60,
+                      fontSize: 12,
                     ),
                   ),
                 );
@@ -1570,7 +1570,7 @@ class _ActivityHeatmapBlockState extends State<_ActivityHeatmapBlock> {
                           w[0].toUpperCase() + w.substring(1, 3),
                           style: const TextStyle(
                             color: Colors.white70,
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 1,
                           ),

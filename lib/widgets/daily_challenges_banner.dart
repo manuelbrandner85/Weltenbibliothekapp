@@ -84,7 +84,7 @@ class _DailyChallengesBannerState extends State<DailyChallengesBanner> {
               child: InkWell(
                 onTap: () => Navigator.pushNamed(context, '/daily_challenges'),
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 44),
+                  constraints: const BoxConstraints(minHeight: 48),
                   child: Row(children: [
                     const Icon(Icons.checklist,
                         size: 16, color: Colors.white70),

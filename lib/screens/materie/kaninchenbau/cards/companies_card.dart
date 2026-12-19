@@ -47,7 +47,7 @@ class CompaniesCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text('GLEIF · weltweites Register der Firmenkennungen (LEI)',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                  color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
@@ -75,7 +75,7 @@ class CompaniesCard extends StatelessWidget {
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
         child: WBEmptyText('Keine Firmenregistrierung gefunden.',
-            style: TextStyle(color: Colors.white.withValues(alpha: 0.4))),
+            style: TextStyle(color: Colors.white.withValues(alpha: 0.6))),
       );
 
   Widget _buildEntry(CompanyEntry c) {
@@ -145,7 +145,7 @@ class CompaniesCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text('Gegründet: ${c.registered}',
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.4),
+                      color: Colors.white.withValues(alpha: 0.6),
                       fontSize: 12)),
             ],
           ]),

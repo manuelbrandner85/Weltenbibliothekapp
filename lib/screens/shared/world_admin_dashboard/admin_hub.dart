@@ -912,7 +912,7 @@ Future<String?> showAdminConfirm(
                   decoration: InputDecoration(
                     hintText: 'Begründung (Pflicht)…',
                     hintStyle:
-                        const TextStyle(color: Colors.white38, fontSize: 13),
+                        const TextStyle(color: Colors.white60, fontSize: 13),
                     filled: true,
                     fillColor: const Color(0x66000000),
                     border: WBInsetBorder(

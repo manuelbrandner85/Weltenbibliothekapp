@@ -694,7 +694,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
             'Hier steht, was in allen vier Welten für dich ankommt.',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.3),
+              color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
             ),
           ),

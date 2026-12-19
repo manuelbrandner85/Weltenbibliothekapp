@@ -422,7 +422,7 @@ class _KartenVorschlagBlattState extends State<KartenVorschlagBlatt> {
         labelText: label,
         hintText: hint,
         labelStyle: const TextStyle(color: Colors.white70),
-        hintStyle: const TextStyle(color: Colors.white38),
+        hintStyle: const TextStyle(color: Colors.white60),
       );
 
   @override

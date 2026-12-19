@@ -150,7 +150,7 @@ class _GlobalBookmarksScreenState extends State<GlobalBookmarksScreen>
               Text(
                 emptyText,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.white38, fontSize: 14),
+                style: const TextStyle(color: Colors.white60, fontSize: 14),
               ),
             ],
           ),
@@ -280,7 +280,7 @@ class _EntryCard extends StatelessWidget {
                         Text(
                           '${entry.readingTimeMinutes} Min',
                           style: const TextStyle(
-                            color: Colors.white38,
+                            color: Colors.white60,
                             fontSize: 14,
                           ),
                         ),

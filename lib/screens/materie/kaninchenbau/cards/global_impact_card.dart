@@ -52,7 +52,7 @@ class GlobalImpactCard extends StatelessWidget {
           Text(
             'Wo wird darüber geschrieben? Wie wird es bewertet?',
             style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.45),
+              color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
             ),
           ),
@@ -94,7 +94,7 @@ class GlobalImpactCard extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         child: WBEmptyText(
           'Keine internationalen Berichte zu diesem Thema gefunden.',
-          style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+          style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
         ),
       );
 

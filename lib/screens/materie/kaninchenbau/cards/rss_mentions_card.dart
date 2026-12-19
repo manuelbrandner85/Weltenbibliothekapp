@@ -49,7 +49,7 @@ class RssMentionsCard extends StatelessWidget {
                 Text(
                   '${kbCount(items)} Artikel',
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.4),
+                    color: Colors.white.withValues(alpha: 0.6),
                     fontSize: 14,
                   ),
                 ),
@@ -59,7 +59,7 @@ class RssMentionsCard extends StatelessWidget {
           Text(
             'Live-Nachrichten aus 11 Quellen, von Tagesschau bis NachDenkSeiten',
             style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.45),
+              color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
             ),
           ),
@@ -96,7 +96,7 @@ class RssMentionsCard extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         child: Text(
           'Keine aktuellen Mentions in den überwachten Feeds.',
-          style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+          style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
         ),
       );
 

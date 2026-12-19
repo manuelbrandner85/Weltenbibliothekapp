@@ -494,7 +494,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
   InputDecoration _inputDecoration(String hint) => InputDecoration(
         hintText: hint,
         hintStyle:
-            TextStyle(color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
+            TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
         filled: true,
         fillColor: _canvas,
         contentPadding:
@@ -980,7 +980,7 @@ class _ConnectionsPainter extends CustomPainter {
             text: c.label,
             style: const TextStyle(
               color: Color(0xFF18191C),
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
               backgroundColor: Color(0xFFE6DCC4),
             ),

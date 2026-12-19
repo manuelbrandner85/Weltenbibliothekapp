@@ -990,7 +990,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                     'Ein Satz über heute reicht schon.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: Colors.white30,
+                      color: Colors.white60,
                       fontSize: 14,
                     ),
                   ),
@@ -1082,7 +1082,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                                     tooltip: 'Löschen',
                                     icon: const Icon(Icons.delete_outline,
                                         size: 18),
-                                    color: Colors.white30,
+                                    color: Colors.white60,
                                     onPressed: () =>
                                         _deleteJournalEntry(entry['id']),
                                   ),

@@ -339,12 +339,12 @@ ThemeData wbPolishTheme(ThemeData base) {
       elevation: 0,
       height: 68,
       labelTextStyle: WidgetStatePropertyAll(
-        GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600),
+        GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600),
       ),
     ),
     badgeTheme: BadgeThemeData(
       backgroundColor: isDark ? WBSemantic.error : WBSemantic.errorOnLight,
-      textStyle: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700),
+      textStyle: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700),
     ),
     scrollbarTheme: ScrollbarThemeData(
       thumbColor: WidgetStatePropertyAll(onBg.withValues(alpha: 0.25)),

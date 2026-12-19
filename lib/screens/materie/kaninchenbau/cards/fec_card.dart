@@ -42,7 +42,7 @@ class FecCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text('FEC · US-Federal-Election-Commission',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -61,7 +61,7 @@ class FecCard extends StatelessWidget {
                 padding: const EdgeInsets.all(20),
                 child: WBEmptyText('Keine FEC-Kandidaten zum Thema gefunden.',
                     style:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)))),
           ),
       ]),
     );
@@ -124,7 +124,7 @@ class FecCard extends StatelessWidget {
                 Text(
                     c.state + (c.district.isNotEmpty ? ' · ${c.district}' : ''),
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
             ]),
           ]),

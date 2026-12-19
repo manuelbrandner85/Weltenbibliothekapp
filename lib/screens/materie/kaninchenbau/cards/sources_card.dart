@@ -109,7 +109,7 @@ class _SourcesCardState extends State<SourcesCard> {
                 style: TextStyle(
                   color: _bias < 0.5
                       ? KbDesign.lensOfficial
-                      : Colors.white.withValues(alpha: 0.4),
+                      : Colors.white.withValues(alpha: 0.6),
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
                 ),
@@ -120,7 +120,7 @@ class _SourcesCardState extends State<SourcesCard> {
                 style: TextStyle(
                   color: _bias > 0.5
                       ? KbDesign.lensCritical
-                      : Colors.white.withValues(alpha: 0.4),
+                      : Colors.white.withValues(alpha: 0.6),
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
                 ),

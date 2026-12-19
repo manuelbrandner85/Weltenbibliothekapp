@@ -107,7 +107,7 @@ class _NotesSheetState extends State<_NotesSheet> {
               ),
             ]),
             const Text('Nur für Admins sichtbar -- der Nutzer sieht das nie.',
-                style: TextStyle(color: Colors.white38, fontSize: 11)),
+                style: TextStyle(color: Colors.white60, fontSize: 12)),
             const SizedBox(height: 12),
             Flexible(
               child: _loading
@@ -119,7 +119,7 @@ class _NotesSheetState extends State<_NotesSheet> {
                       ? const Padding(
                           padding: EdgeInsets.symmetric(vertical: 24),
                           child: Text('Noch keine Notizen.',
-                              style: TextStyle(color: Colors.white38)),
+                              style: TextStyle(color: Colors.white60)),
                         )
                       : ListView.separated(
                           shrinkWrap: true,
@@ -149,15 +149,15 @@ class _NotesSheetState extends State<_NotesSheet> {
                                       child: Text(
                                         '${n['author_username'] ?? 'admin'} · ${_fmt(n['created_at']?.toString() ?? '')}',
                                         style: const TextStyle(
-                                            color: Colors.white38,
-                                            fontSize: 10),
+                                            color: Colors.white60,
+                                            fontSize: 12),
                                       ),
                                     ),
-                                    GestureDetector(
+                                    GestureDetector(behavior: HitTestBehavior.opaque, 
                                       onTap: () =>
                                           _delete(n['id']?.toString() ?? ''),
-                                      child: const Icon(Icons.delete_outline,
-                                          size: 16, color: Colors.white38),
+                                      child: Padding(padding: const EdgeInsets.all(16), child: const Icon(Icons.delete_outline,
+                                          size: 16, color: Colors.white38)),
                                     ),
                                   ]),
                                 ],
@@ -177,7 +177,7 @@ class _NotesSheetState extends State<_NotesSheet> {
                   style: const TextStyle(color: Colors.white, fontSize: 13),
                   decoration: InputDecoration(
                     hintText: 'Neue Notiz...',
-                    hintStyle: const TextStyle(color: Colors.white38),
+                    hintStyle: const TextStyle(color: Colors.white60),
                     counterText: '',
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.05),

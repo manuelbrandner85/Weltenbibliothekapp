@@ -959,7 +959,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                                 decoration: InputDecoration(
                                   hintText: 'Suche...',
                                   hintStyle:
-                                      const TextStyle(color: Colors.white38),
+                                      const TextStyle(color: Colors.white60),
                                   prefixIcon: const Icon(Icons.search,
                                       color: Colors.white54),
                                   filled: true,
@@ -1551,7 +1551,7 @@ class NetworkPainter extends CustomPainter {
           text: node.name,
           style: TextStyle(
             color: Colors.white,
-            fontSize: isSelected ? 13 : 11,
+            fontSize: isSelected ? 13 : 12,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
             shadows: const [Shadow(color: Colors.black, blurRadius: 3)],
           ),

@@ -645,7 +645,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
               fillColor: Colors.white.withValues(alpha: 0.05),
               border: WBInsetBorder(borderRadius: BorderRadius.circular(10)),
               helperText: '3-32 Zeichen, nur a-z A-Z 0-9 . _ -',
-              helperStyle: const TextStyle(color: Colors.white38, fontSize: 14),
+              helperStyle: const TextStyle(color: Colors.white60, fontSize: 14),
             ),
           ),
           const SizedBox(height: 12),
@@ -661,7 +661,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
               fillColor: Colors.white.withValues(alpha: 0.05),
               border: WBInsetBorder(borderRadius: BorderRadius.circular(10)),
               counterStyle:
-                  const TextStyle(color: Colors.white24, fontSize: 12),
+                  const TextStyle(color: Colors.white60, fontSize: 12),
             ),
           ),
           const SizedBox(height: 16),
@@ -1889,7 +1889,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                             subtitle: Text(
                               'Spirit-Tools nehmen 12:00 lokal als Annahme - keine Aszendent-Berechnung',
                               style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.4),
+                                  color: Colors.white.withValues(alpha: 0.6),
                                   fontSize: 14),
                             ),
                             controlAffinity: ListTileControlAffinity.leading,

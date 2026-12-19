@@ -288,13 +288,13 @@ class _PinCard extends StatelessWidget {
                           ),
                         ),
                         if (pin.onUnpin != null)
-                          GestureDetector(
+                          GestureDetector(behavior: HitTestBehavior.opaque, 
                             onTap: pin.onUnpin,
-                            child: Icon(
+                            child: Padding(padding: const EdgeInsets.all(16), child: Icon(
                               Icons.close_rounded,
                               size: 16,
                               color: Colors.white.withValues(alpha: 0.45),
-                            ),
+                            )),
                           ),
                       ],
                     ),

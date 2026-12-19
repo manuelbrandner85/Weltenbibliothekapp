@@ -382,7 +382,7 @@ class _BirthPlaceAutocompleteState extends State<BirthPlaceAutocomplete>
             decoration: InputDecoration(
               hintText: widget.hintText,
               hintStyle: TextStyle(
-                color: Colors.white.withValues(alpha: 0.35),
+                color: Colors.white.withValues(alpha: 0.6),
                 fontSize: 14,
               ),
               border: InputBorder.none,

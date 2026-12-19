@@ -375,7 +375,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
         style: const TextStyle(color: Colors.white),
         decoration: InputDecoration(
           hintText: 'Suche nach Frequenz, Nutzen oder Keyword...',
-          hintStyle: const TextStyle(color: Colors.white38),
+          hintStyle: const TextStyle(color: Colors.white60),
           prefixIcon: const Icon(Icons.search, color: Colors.white54),
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(

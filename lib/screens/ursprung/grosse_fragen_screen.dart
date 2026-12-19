@@ -356,7 +356,7 @@ class _NotizDialogState extends State<_NotizDialog> {
           style: const TextStyle(color: Colors.white, fontSize: 16),
           decoration: const InputDecoration(
             hintText: 'Was geht dir durch den Kopf?',
-            hintStyle: TextStyle(color: Colors.white38),
+            hintStyle: TextStyle(color: Colors.white60),
           ),
         ),
         actions: [

@@ -90,7 +90,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
           Text(
             'Anonyme Whistleblower-Beiträge möglich',
             style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.45),
+              color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
             ),
           ),
@@ -117,7 +117,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
           children: [
             WBEmptyText(
               'Noch keine Hinweise zu diesem Thema.',
-              style: TextStyle(color: Colors.white.withValues(alpha: 0.45)),
+              style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
             ),
             const SizedBox(height: 10),
             ElevatedButton.icon(
@@ -170,7 +170,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
               Text(
                 _relTime(a.createdAt),
                 style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.4),
+                  color: Colors.white.withValues(alpha: 0.6),
                   fontSize: 12,
                 ),
               ),
@@ -274,7 +274,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(6),
-      child: Container(
+      child: Padding(padding: const EdgeInsets.all(11), child: Container(
         padding: const EdgeInsets.all(6),
         decoration: WBBoxDecoration(
           world: WBWorld.materie,
@@ -282,7 +282,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
           color: Colors.white.withValues(alpha: 0.05),
         ),
         child: Icon(icon, size: 14, color: Colors.white70),
-      ),
+      )),
     );
   }
 
@@ -351,7 +351,7 @@ class _AddAnnotationDialogState extends State<_AddAnnotationDialog> {
               style: const TextStyle(color: Colors.white),
               decoration: const InputDecoration(
                 hintText: 'Was möchtest du dazu sagen?',
-                hintStyle: TextStyle(color: Colors.white38),
+                hintStyle: TextStyle(color: Colors.white60),
                 border: WBInsetBorder(),
               ),
             ),
@@ -361,7 +361,7 @@ class _AddAnnotationDialogState extends State<_AddAnnotationDialog> {
               style: const TextStyle(color: Colors.white),
               decoration: const InputDecoration(
                 hintText: 'Quelle/Beleg-URL (optional)',
-                hintStyle: TextStyle(color: Colors.white38),
+                hintStyle: TextStyle(color: Colors.white60),
                 prefixIcon: Icon(Icons.link, color: Colors.white38),
                 border: WBInsetBorder(),
               ),

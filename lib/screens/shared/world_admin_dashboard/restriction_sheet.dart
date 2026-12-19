@@ -193,7 +193,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
                     'Wähle einzelne Bereiche oder Vollsperrung. Bestehende '
                     'Sperren werden mit Ablauf angezeigt und können aufgehoben '
                     'werden.',
-                    style: TextStyle(color: Colors.white38, fontSize: 11),
+                    style: TextStyle(color: Colors.white60, fontSize: 12),
                   ),
                   const SizedBox(height: 16),
 
@@ -208,7 +208,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
                         child: Text(entry.key.toUpperCase(),
                             style: TextStyle(
                                 color: widget.accentBright,
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 0.5)),
                       ),
@@ -245,7 +245,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
                         for (int i = 0; i < _durLabels.length; i++)
                           ChoiceChip(
                             label: Text(_durLabels[i],
-                                style: const TextStyle(fontSize: 11)),
+                                style: const TextStyle(fontSize: 12)),
                             selected: _durationIdx == i,
                             onSelected: (_) => setState(() => _durationIdx = i),
                             selectedColor: widget.accent.withValues(alpha: 0.4),
@@ -314,7 +314,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
               ? 'Aktiv - ${_expiryLabel(_active['all']!)}'
               : 'Sperrt sämtliche Funktionen (klassischer Ban)',
           style: TextStyle(
-              color: active ? Colors.redAccent : Colors.white38, fontSize: 11),
+              color: active ? Colors.redAccent : Colors.white60, fontSize: 12),
         ),
       ),
     );
@@ -345,7 +345,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
         subtitle: active
             ? Text('Aktiv - ${_expiryLabel(_active[key]!)}',
                 style:
-                    const TextStyle(color: Colors.orangeAccent, fontSize: 10))
+                    const TextStyle(color: Colors.orangeAccent, fontSize: 12))
             : null,
         trailing: active
             ? TextButton(

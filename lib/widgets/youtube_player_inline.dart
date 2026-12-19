@@ -143,7 +143,9 @@ function onYouTubeIframeAPIReady() {
         children: [
           Container(
             color: const Color(0xFF0D0B0A),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            padding: widget.onClose != null
+                ? const EdgeInsets.only(left: 12)
+                : const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             child: Row(
               children: [
                 const Icon(Icons.play_circle_fill, color: Colors.red, size: 18),
@@ -162,10 +164,10 @@ function onYouTubeIframeAPIReady() {
                   ),
                 ),
                 if (widget.onClose != null)
-                  GestureDetector(
+                  GestureDetector(behavior: HitTestBehavior.opaque, 
                     onTap: widget.onClose,
-                    child: const Icon(Icons.close,
-                        color: Colors.white54, size: 18),
+                    child: Padding(padding: const EdgeInsets.all(15), child: const Icon(Icons.close,
+                        color: Colors.white54, size: 18)),
                   ),
               ],
             ),
@@ -195,7 +197,7 @@ function onYouTubeIframeAPIReady() {
                     widget.video.channel.isNotEmpty
                         ? widget.video.channel
                         : 'YouTube',
-                    style: const TextStyle(color: Colors.white38, fontSize: 14),
+                    style: const TextStyle(color: Colors.white60, fontSize: 14),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),

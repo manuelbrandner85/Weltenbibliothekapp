@@ -136,7 +136,7 @@ class _MessageEditWidgetState extends State<MessageEditWidget> {
             style: const TextStyle(color: Colors.white),
             decoration: InputDecoration(
               hintText: 'Nachricht eingeben...',
-              hintStyle: const TextStyle(color: Colors.white38),
+              hintStyle: const TextStyle(color: Colors.white60),
               filled: true,
               fillColor: Colors.black.withValues(alpha: 0.3),
               border: WBInsetBorder(

@@ -49,7 +49,7 @@ class AlephCard extends StatelessWidget {
           Text(
               'OCCRP Aleph · 300+ Leak-Sammlungen · FinCEN · LuxLeaks · Suisse Secrets',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                  color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
@@ -77,7 +77,7 @@ class AlephCard extends StatelessWidget {
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
         child: Text('Kein Eintrag in investigativen Dokument-Archiven.',
-            style: TextStyle(color: Colors.white.withValues(alpha: 0.4))),
+            style: TextStyle(color: Colors.white.withValues(alpha: 0.6))),
       );
 
   Widget _buildDoc(AlephDocument d) {
@@ -137,13 +137,13 @@ class AlephCard extends StatelessWidget {
               if (d.country.isNotEmpty)
                 Text(d.country,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
               if (d.date != null) ...[
                 const SizedBox(width: 8),
                 Text(d.date!.length > 10 ? d.date!.substring(0, 10) : d.date!,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.3),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
               ],
             ]),

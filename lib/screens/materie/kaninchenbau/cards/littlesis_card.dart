@@ -42,7 +42,7 @@ class LittleSisCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text('LittleSis · Wer-kennt-Wen unter Mächtigen',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -62,7 +62,7 @@ class LittleSisCard extends StatelessWidget {
                 child: WBEmptyText(
                     'Keine LittleSis-Einträge zum Thema gefunden.',
                     style:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)))),
           ),
       ]),
     );
@@ -105,7 +105,7 @@ class LittleSisCard extends StatelessWidget {
               if (e.type.isNotEmpty)
                 Text(e.type,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
             ]),
             if (e.summary.isNotEmpty) ...[

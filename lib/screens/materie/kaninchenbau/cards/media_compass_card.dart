@@ -52,7 +52,7 @@ class MediaCompassCard extends StatelessWidget {
           Text(
             'Wo stehen die Quellen?',
             style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.45),
+              color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
             ),
           ),
@@ -193,7 +193,7 @@ class _CompassPainter extends CustomPainter {
           text: p.name,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.85),
-            fontSize: 9.5,
+            fontSize: 12,
             fontWeight: FontWeight.w600,
           ),
         ),

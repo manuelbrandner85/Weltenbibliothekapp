@@ -438,13 +438,13 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: const [
               Text('vor 6T',
-                  style: TextStyle(color: Colors.white38, fontSize: 12)),
-              Text('5', style: TextStyle(color: Colors.white38, fontSize: 12)),
-              Text('4', style: TextStyle(color: Colors.white38, fontSize: 12)),
-              Text('3', style: TextStyle(color: Colors.white38, fontSize: 12)),
-              Text('2', style: TextStyle(color: Colors.white38, fontSize: 12)),
+                  style: TextStyle(color: Colors.white60, fontSize: 12)),
+              Text('5', style: TextStyle(color: Colors.white60, fontSize: 12)),
+              Text('4', style: TextStyle(color: Colors.white60, fontSize: 12)),
+              Text('3', style: TextStyle(color: Colors.white60, fontSize: 12)),
+              Text('2', style: TextStyle(color: Colors.white60, fontSize: 12)),
               Text('gestern',
-                  style: TextStyle(color: Colors.white38, fontSize: 12)),
+                  style: TextStyle(color: Colors.white60, fontSize: 12)),
               Text('heute',
                   style: TextStyle(
                       color: _accentLight,
@@ -571,9 +571,9 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
                     ],
                   ),
                 ),
-                GestureDetector(
+                GestureDetector(behavior: HitTestBehavior.opaque, 
                   onTap: () => _toggle(p.id),
-                  child: Container(
+                  child: Padding(padding: const EdgeInsets.all(2), child: Container(
                     width: 44,
                     height: 44,
                     decoration: BoxDecoration(
@@ -584,7 +584,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
                     child: done
                         ? const Icon(Icons.check, color: Colors.white, size: 20)
                         : null,
-                  ),
+                  )),
                 ),
               ],
             ),

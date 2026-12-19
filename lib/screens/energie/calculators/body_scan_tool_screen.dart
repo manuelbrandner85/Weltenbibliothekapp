@@ -284,7 +284,7 @@ class _ScanTabState extends State<_ScanTab> {
                           ),
                           Text('${items.length}',
                               style: const TextStyle(
-                                  color: Colors.white38, fontSize: 14)),
+                                  color: Colors.white60, fontSize: 14)),
                         ]),
                         children: items.map((s) {
                           final id = s['id'] as String;
@@ -306,7 +306,7 @@ class _ScanTabState extends State<_ScanTab> {
                                     color: Colors.white70, fontSize: 14)),
                             subtitle: Text(s['symptom_category'] as String,
                                 style: const TextStyle(
-                                    color: Colors.white38, fontSize: 12)),
+                                    color: Colors.white60, fontSize: 12)),
                           );
                         }).toList(),
                       ),
@@ -513,7 +513,7 @@ class _ScanTabState extends State<_ScanTab> {
                           ),
                           Text(score > 0 ? '$score' : '–',
                               style: TextStyle(
-                                  color: score > 0 ? color : Colors.white38,
+                                  color: score > 0 ? color : Colors.white60,
                                   fontWeight: FontWeight.w600,
                                   fontSize: 14)),
                         ]),
@@ -542,7 +542,7 @@ class _ScanTabState extends State<_ScanTab> {
                   decoration: InputDecoration(
                     hintText: 'Notiz dazu (freiwillig) …',
                     hintStyle:
-                        const TextStyle(color: Colors.white38, fontSize: 14),
+                        const TextStyle(color: Colors.white60, fontSize: 14),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.06),
                     border: WBInsetBorder(
@@ -873,7 +873,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                   IconButton(
                     tooltip: 'Löschen',
                     icon: const Icon(Icons.delete_outline,
-                        color: Colors.white38, size: 20),
+                        color: Colors.white60, size: 20),
                     onPressed: () => _deleteScan(r['id'] as String),
                   ),
                 ]),

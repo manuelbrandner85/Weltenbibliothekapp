@@ -490,11 +490,11 @@ class _ShamanicGuidedJourneyScreenState
                         hintText:
                             'Optional — was möchtest du auf der Reise erfahren?',
                         hintStyle: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.4)),
+                            color: Colors.white.withValues(alpha: 0.6)),
                         filled: true,
                         fillColor: Colors.white.withValues(alpha: 0.05),
                         counterStyle: const TextStyle(
-                            color: Colors.white24, fontSize: 14),
+                            color: Colors.white60, fontSize: 14),
                         border: WBInsetBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none),
@@ -911,7 +911,7 @@ class _ShamanicGuidedJourneyScreenState
                           const Spacer(),
                           Text(_fmt(h.createdAt),
                               style: const TextStyle(
-                                  color: Colors.white38, fontSize: 14)),
+                                  color: Colors.white60, fontSize: 14)),
                         ]),
                         if (h.question.isNotEmpty) ...[
                           const SizedBox(height: 4),

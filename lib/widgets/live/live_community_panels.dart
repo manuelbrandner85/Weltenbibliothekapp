@@ -75,7 +75,7 @@ class _LiveCommunityPanelState extends State<LiveCommunityPanel> {
                 style: const TextStyle(color: Colors.white, fontSize: 15),
                 decoration: InputDecoration(
                   hintText: 'z. B. Gemeinsam 100 Herzen für Göbekli Tepe',
-                  hintStyle: const TextStyle(color: Colors.white38),
+                  hintStyle: const TextStyle(color: Colors.white60),
                   counterText: '',
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.06),
@@ -227,7 +227,7 @@ class _LevelBadge extends StatelessWidget {
         ),
         child: Text(name,
             style: TextStyle(
-                color: accent, fontSize: 11, fontWeight: FontWeight.w600)),
+                color: accent, fontSize: 12, fontWeight: FontWeight.w600)),
       ),
     );
   }

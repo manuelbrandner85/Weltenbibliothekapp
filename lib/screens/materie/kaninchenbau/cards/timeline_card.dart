@@ -71,7 +71,7 @@ class TimelineCard extends StatelessWidget {
                   child: WBEmptyText(
                     'Keine Zeitstrahl-Einträge gefunden',
                     style:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                   ),
                 ),
               ),

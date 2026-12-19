@@ -243,7 +243,7 @@ class _MindmapWidgetState extends State<MindmapWidget> {
             textAlign: TextAlign.center,
             style: TextStyle(
               color: WBCoinDecoration.ink,
-              fontSize: knoten.tiefe == 0 ? 14 : 11,
+              fontSize: knoten.tiefe == 0 ? 14 : 12,
               fontWeight:
                   knoten.tiefe == 0 ? FontWeight.bold : FontWeight.normal,
             ),

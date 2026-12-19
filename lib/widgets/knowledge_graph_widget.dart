@@ -341,7 +341,7 @@ class _KnowledgeGraphWidgetState extends State<KnowledgeGraphWidget>
             'Füge Wissensknoten hinzu\num den Graph zu füllen',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.3),
+              color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
             ),
           ),

@@ -308,7 +308,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
               IconButton(
                 tooltip: 'Aus der Sammlung nehmen',
                 icon: const Icon(Icons.delete_outline_rounded,
-                    color: Colors.white38, size: 18),
+                    color: Colors.white60, size: 18),
                 onPressed: () => _set(c, false),
               ),
             ]),

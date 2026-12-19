@@ -48,7 +48,7 @@ class OpenSanctionsCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text('OpenSanctions · EU · UN · OFAC · Interpol · 100+ Quellen',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                  color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
@@ -76,7 +76,7 @@ class OpenSanctionsCard extends StatelessWidget {
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
         child: Text('Kein Eintrag in OpenSanctions-Datenbanken gefunden.',
-            style: TextStyle(color: Colors.white.withValues(alpha: 0.4))),
+            style: TextStyle(color: Colors.white.withValues(alpha: 0.6))),
       );
 
   Widget _buildResult(SanctionResult r) {
@@ -123,14 +123,14 @@ class OpenSanctionsCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text('*${r.birthDate}',
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.4),
+                      color: Colors.white.withValues(alpha: 0.6),
                       fontSize: 12)),
             ],
             if (r.datasets.isNotEmpty) ...[
               const SizedBox(height: 4),
               Text('Quellen: ${r.datasets.take(3).join(', ')}',
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.35),
+                      color: Colors.white.withValues(alpha: 0.6),
                       fontSize: 12)),
             ],
           ]),

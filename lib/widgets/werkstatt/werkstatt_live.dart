@@ -160,7 +160,7 @@ class _WerkstattTagebuchState extends State<WerkstattTagebuch> {
   }
 
   Widget _zeit(WerkstattEreignis e) => Text(werkstattUhr(e.wann),
-      style: const TextStyle(color: Colors.white54, fontSize: 11, height: 1.8));
+      style: const TextStyle(color: Colors.white54, fontSize: 12, height: 1.8));
 
   Widget _arbeit(List<WerkstattEreignis> g, {required bool jetzt}) {
     final id = g.first.id;
@@ -177,7 +177,7 @@ class _WerkstattTagebuchState extends State<WerkstattTagebuch> {
           onTap: () =>
               setState(() => offen ? _offen.remove(id) : _offen.add(id)),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 44),
+            constraints: const BoxConstraints(minHeight: 48),
             child: Row(children: [
               Icon(jetzt ? Icons.radio_button_checked : Icons.build_rounded,
                   size: 14, color: jetzt ? widget.accent : Colors.white38),
@@ -209,7 +209,7 @@ class _WerkstattTagebuchState extends State<WerkstattTagebuch> {
                     '${werkstattUhr(e.wann)}  ${e.text}'
                     '${e.detail.isEmpty ? '' : '\n${e.detail}'}',
                     style: const TextStyle(
-                        color: Colors.white54, fontSize: 11.5, height: 1.4)),
+                        color: Colors.white54, fontSize: 12, height: 1.4)),
               ),
           ]),
         ),
@@ -233,7 +233,7 @@ class _WerkstattTagebuchState extends State<WerkstattTagebuch> {
             ),
             const SizedBox(height: 3),
             Text(e.gelesen ? 'Gelesen' : 'Gesendet',
-                style: const TextStyle(color: Colors.white54, fontSize: 11)),
+                style: const TextStyle(color: Colors.white54, fontSize: 12)),
           ]),
         ),
       );

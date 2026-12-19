@@ -692,7 +692,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
               Text(
                 'Bildbearbeitung & Fälschungen erkennen',
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
+                    color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
               ),
             ],
           )),
@@ -803,9 +803,9 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
               ],
             ),
           ),
-          GestureDetector(
+          GestureDetector(behavior: HitTestBehavior.opaque, 
             onTap: _reset,
-            child: Container(
+            child: Padding(padding: const EdgeInsets.all(10), child: Container(
               padding: const EdgeInsets.all(6),
               decoration: WBBoxDecoration(
                 world: WBWorld.materie,
@@ -813,7 +813,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Icon(Icons.close, color: Colors.white54, size: 16),
-            ),
+            )),
           ),
         ],
       ),
@@ -883,7 +883,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                             ? 'Zuerst Bild auswählen'
                             : 'Manipulation prüfen',
                         style: TextStyle(
-                          color: canAnalyze ? Colors.white : Colors.white38,
+                          color: canAnalyze ? Colors.white : Colors.white60,
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
                         ),
@@ -995,7 +995,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                     Text(
                       r.analysisSource,
                       style: TextStyle(
-                        color: Colors.white38,
+                        color: Colors.white60,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
@@ -1070,7 +1070,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
             'Untersuchung. Technische Indikatoren können bei unbeschädigten '
             'Bildern auftreten. Kombinieren Sie mehrere Ergebnisse für ein '
             'belastbares Urteil.',
-            style: TextStyle(color: Colors.white38, fontSize: 12, height: 1.45),
+            style: TextStyle(color: Colors.white60, fontSize: 12, height: 1.45),
           ),
         ),
       ],
@@ -1237,7 +1237,7 @@ class _Chip extends StatelessWidget {
         ),
         const SizedBox(height: 2),
         Text(label,
-            style: const TextStyle(color: Colors.white38, fontSize: 12)),
+            style: const TextStyle(color: Colors.white60, fontSize: 12)),
       ],
     );
   }

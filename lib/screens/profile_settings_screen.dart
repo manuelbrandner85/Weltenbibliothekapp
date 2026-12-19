@@ -448,7 +448,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
           title: const Text('Erfolge',
               style: TextStyle(color: Colors.white, fontSize: 14)),
           subtitle: const Text('Alle Erfolge und wie weit du bist.',
-              style: TextStyle(color: Colors.white38, fontSize: 14)),
+              style: TextStyle(color: Colors.white60, fontSize: 14)),
           trailing: const Icon(Icons.chevron_right, color: Colors.white38),
           onTap: () => Navigator.push<void>(context,
               MaterialPageRoute(builder: (_) => const AchievementsScreen())),
@@ -461,7 +461,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
               style: TextStyle(color: Colors.white, fontSize: 14)),
           subtitle: const Text(
               'Deine Einträge in dieser App auf dem Gerät löschen.',
-              style: TextStyle(color: Colors.white38, fontSize: 14)),
+              style: TextStyle(color: Colors.white60, fontSize: 14)),
           trailing: const Icon(Icons.chevron_right, color: Colors.white38),
           onTap: () => Navigator.push<void>(
               context,
@@ -487,7 +487,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
               style: TextStyle(color: Colors.white, fontSize: 14)),
           subtitle: const Text(
               'Wenn du gesperrt wurdest, kannst du hier Einspruch einlegen.',
-              style: TextStyle(color: Colors.white38, fontSize: 14)),
+              style: TextStyle(color: Colors.white60, fontSize: 14)),
           trailing: const Icon(Icons.chevron_right, color: Colors.white38),
           onTap: _showAppealDialog,
         ),
@@ -499,7 +499,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
               style: TextStyle(color: Colors.white, fontSize: 14)),
           subtitle: const Text(
               'Ein Admin prüft und löscht dein Konto endgültig.',
-              style: TextStyle(color: Colors.white38, fontSize: 14)),
+              style: TextStyle(color: Colors.white60, fontSize: 14)),
           trailing: const Icon(Icons.chevron_right, color: Colors.white38),
           onTap: _showSelfDeleteDialog,
         ),
@@ -521,7 +521,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
           style: const TextStyle(color: Colors.white),
           decoration: const InputDecoration(
             hintText: 'Beschreibe, warum die Sperre aufgehoben werden soll...',
-            hintStyle: TextStyle(color: Colors.white30),
+            hintStyle: TextStyle(color: Colors.white60),
           ),
         ),
         actions: [
@@ -612,7 +612,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                 style: const TextStyle(color: Colors.white),
                 decoration: const InputDecoration(
                   hintText: 'Grund (optional)',
-                  hintStyle: TextStyle(color: Colors.white30),
+                  hintStyle: TextStyle(color: Colors.white60),
                 ),
               ),
             ],

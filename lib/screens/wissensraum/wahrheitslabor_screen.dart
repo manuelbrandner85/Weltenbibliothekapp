@@ -172,7 +172,7 @@ class _WahrheitslaborScreenState extends State<WahrheitslaborScreen> {
 
   InputDecoration _feld(String hint, IconData icon) => InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white38),
+        hintStyle: const TextStyle(color: Colors.white60),
         prefixIcon: Icon(icon, color: Colors.white54),
         filled: true,
         fillColor: const Color(0xFF15161A),

@@ -410,7 +410,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
         style: const TextStyle(color: Colors.white),
         decoration: InputDecoration(
           hintText: 'Wissensgraph durchsuchen…',
-          hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+          hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
           prefixIcon: Icon(Icons.search, color: _accent.withValues(alpha: 0.7)),
           suffixIcon: _searchQuery.isNotEmpty
               ? IconButton(
@@ -600,7 +600,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
                 style: const TextStyle(color: Colors.white),
                 decoration: const InputDecoration(
                   hintText: 'Bezeichnung',
-                  hintStyle: TextStyle(color: Colors.white38),
+                  hintStyle: TextStyle(color: Colors.white60),
                   enabledBorder: UnderlineInputBorder(
                     borderSide: BorderSide(color: Colors.white24),
                   ),
@@ -613,7 +613,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
                 maxLines: 3,
                 decoration: const InputDecoration(
                   hintText: 'Beschreibung (optional)',
-                  hintStyle: TextStyle(color: Colors.white38),
+                  hintStyle: TextStyle(color: Colors.white60),
                   enabledBorder: UnderlineInputBorder(
                     borderSide: BorderSide(color: Colors.white24),
                   ),

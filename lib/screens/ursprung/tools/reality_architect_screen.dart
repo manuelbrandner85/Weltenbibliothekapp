@@ -440,7 +440,7 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
       style: const TextStyle(color: Colors.white),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.35)),
+        hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.04),
         border: WBInsetBorder(

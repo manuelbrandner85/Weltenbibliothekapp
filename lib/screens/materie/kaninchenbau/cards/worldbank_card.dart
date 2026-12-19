@@ -42,7 +42,7 @@ class WorldBankCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text('World Bank · Entwicklungsprojekte weltweit',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -62,7 +62,7 @@ class WorldBankCard extends StatelessWidget {
                 child: WBEmptyText(
                     'Keine Weltbank-Projekte zum Thema gefunden.',
                     style:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)))),
           ),
       ]),
     );
@@ -131,7 +131,7 @@ class WorldBankCard extends StatelessWidget {
               if (p.status.isNotEmpty)
                 Text(p.status,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
               if (p.approved.isNotEmpty)
                 Text(
@@ -139,7 +139,7 @@ class WorldBankCard extends StatelessWidget {
                         ? p.approved.substring(0, 10)
                         : p.approved,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.3),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
             ]),
             if (p.sector.isNotEmpty) ...[

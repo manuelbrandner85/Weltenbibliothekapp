@@ -43,7 +43,7 @@ class OpenSpendingCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text('OpenSpending · weltweite Staatsausgaben',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -63,7 +63,7 @@ class OpenSpendingCard extends StatelessWidget {
                 child: WBEmptyText(
                     'Keine Haushaltsdatensätze zum Thema gefunden.',
                     style:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)))),
           ),
       ]),
     );
@@ -112,7 +112,7 @@ class OpenSpendingCard extends StatelessWidget {
               if (e.year.isNotEmpty)
                 Text(e.year,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
               if (e.amount > 0)
                 Container(

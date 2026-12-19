@@ -43,7 +43,7 @@ class CourtListenerCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text('CourtListener · Millionen US-Gerichtsentscheidungen',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -62,7 +62,7 @@ class CourtListenerCard extends StatelessWidget {
                 padding: const EdgeInsets.all(20),
                 child: WBEmptyText('Keine Gerichtsentscheidungen gefunden.',
                     style:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)))),
           ),
       ]),
     );
@@ -122,12 +122,12 @@ class CourtListenerCard extends StatelessWidget {
                         ? c.dateFiled.substring(0, 10)
                         : c.dateFiled,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
               if (c.citation.isNotEmpty)
                 Text(c.citation,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
             ]),
             if (c.snippet.isNotEmpty) ...[

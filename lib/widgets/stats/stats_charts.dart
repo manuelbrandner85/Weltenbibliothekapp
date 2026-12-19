@@ -358,7 +358,7 @@ class LineChartPainter extends CustomPainter {
         text: labels[i],
         style: TextStyle(
           color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.5),
-          fontSize: 10,
+          fontSize: 12,
         ),
       );
       textPainter.layout();

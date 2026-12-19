@@ -246,7 +246,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                 decoration: InputDecoration(
                   hintText: 'Optionale Notiz…',
                   hintStyle:
-                      TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+                      TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.05),
                   border: WBInsetBorder(
@@ -687,14 +687,14 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(8),
-      child: Container(
+      child: Padding(padding: const EdgeInsets.all(6), child: Container(
         padding: const EdgeInsets.all(8),
         decoration: WBBoxDecoration(
           color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Icon(icon, size: 20, color: color),
-      ),
+      )),
     );
   }
 

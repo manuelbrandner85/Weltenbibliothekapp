@@ -133,7 +133,7 @@ class _SpurensucheScreenState extends State<SpurensucheScreen> {
           style: const TextStyle(color: Colors.white, fontSize: 17),
           decoration: InputDecoration(
             hintText: 'Name, z. B. Olaf Scholz',
-            hintStyle: const TextStyle(color: Colors.white38),
+            hintStyle: const TextStyle(color: Colors.white60),
             prefixIcon: const Icon(Icons.person_search_rounded,
                 color: Colors.white54, size: 18),
             filled: true,

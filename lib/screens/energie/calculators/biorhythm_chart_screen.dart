@@ -565,7 +565,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                     Text(
                       '${c.length} Tage',
                       style: const TextStyle(
-                        color: Colors.white38,
+                        color: Colors.white60,
                         fontSize: 12,
                       ),
                     ),
@@ -670,7 +670,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
               Text(
                 'Wisch nach links oder rechts. In der Mitte ist heute.',
                 style: const TextStyle(
-                  color: Colors.white38,
+                  color: Colors.white60,
                   fontSize: 12,
                   fontStyle: FontStyle.italic,
                 ),

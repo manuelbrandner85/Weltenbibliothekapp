@@ -242,7 +242,7 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
                           : eintrag.name,
                       style: const TextStyle(
                         color: Colors.white70,
-                        fontSize: 10,
+                        fontSize: 12,
                       ),
                     ),
                   );

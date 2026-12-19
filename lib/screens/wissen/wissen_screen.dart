@@ -160,7 +160,7 @@ class _WissenScreenState extends State<WissenScreen> {
           style: const TextStyle(color: Colors.white, fontSize: 16),
           decoration: InputDecoration(
             hintText: 'Zum Beispiel: Was verbindet Hermetik und Alchemie?',
-            hintStyle: const TextStyle(color: Colors.white38),
+            hintStyle: const TextStyle(color: Colors.white60),
             filled: true,
             fillColor: const Color(0xFF15161A),
             border: OutlineInputBorder(

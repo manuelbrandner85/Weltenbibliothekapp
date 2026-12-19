@@ -48,7 +48,7 @@ class AcademicCard extends StatelessWidget {
                 Text(
                   '${kbCount(papers)} Publikationen',
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.4),
+                    color: Colors.white.withValues(alpha: 0.6),
                     fontSize: 14,
                   ),
                 ),
@@ -58,7 +58,7 @@ class AcademicCard extends StatelessWidget {
           Text(
             'Was sagt die Wissenschaft?',
             style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.45),
+              color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
             ),
           ),
@@ -94,7 +94,7 @@ class AcademicCard extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         child: Text(
           'Keine wissenschaftlichen Publikationen gefunden.',
-          style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+          style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
         ),
       );
 
@@ -199,7 +199,7 @@ class AcademicCard extends StatelessWidget {
                 Text(
                   p.source,
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.4),
+                    color: Colors.white.withValues(alpha: 0.6),
                     fontSize: 12,
                     letterSpacing: 0.5,
                   ),

@@ -214,11 +214,11 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
                                 hintText:
                                     'Was möchtest du dir selbst in der Zukunft sagen?',
                                 hintStyle:
-                                    const TextStyle(color: Colors.white38),
+                                    const TextStyle(color: Colors.white60),
                                 filled: true,
                                 fillColor: Colors.white.withValues(alpha: 0.04),
                                 counterStyle: const TextStyle(
-                                    color: Colors.white24, fontSize: 12),
+                                    color: Colors.white60, fontSize: 12),
                                 border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(10),
                                     borderSide: BorderSide.none),
@@ -312,7 +312,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
                 const SizedBox(height: 16),
                 Text('Geöffnet (${opened.length})',
                     style: const TextStyle(
-                        color: Colors.white38,
+                        color: Colors.white60,
                         fontSize: 12,
                         letterSpacing: 2,
                         fontWeight: FontWeight.w700)),
@@ -375,7 +375,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
                                     ? 'geöffnet am ${_fmt(c.openAt)}'
                                     : 'öffnet ${_tage(daysLeft, 'in', 'bald')} (${_fmt(c.openAt)})',
                             style: const TextStyle(
-                                color: Colors.white38, fontSize: 12)),
+                                color: Colors.white60, fontSize: 12)),
                       ]),
                 ),
               ]),

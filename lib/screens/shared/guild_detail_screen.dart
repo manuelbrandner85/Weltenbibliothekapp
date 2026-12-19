@@ -890,7 +890,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
             SizedBox(height: 12),
             WBEmptyText(
               'Noch keine Mitglieder',
-              style: TextStyle(color: Colors.white38),
+              style: TextStyle(color: Colors.white60),
             ),
           ],
         ),
@@ -970,7 +970,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                   const SizedBox(height: 2),
                   Text(
                     'Seit ${_formatDate(member['joined_at']?.toString())}',
-                    style: const TextStyle(color: Colors.white38, fontSize: 14),
+                    style: const TextStyle(color: Colors.white60, fontSize: 14),
                   ),
                 ],
               ],
@@ -1025,7 +1025,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
             const SizedBox(height: 12),
             const WBEmptyText(
               'Noch keine Challenges',
-              style: TextStyle(color: Colors.white38),
+              style: TextStyle(color: Colors.white60),
             ),
             if (_isLeader) ...[
               const SizedBox(height: 16),
@@ -1145,7 +1145,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                     isActive ? 'Aktiv' : 'Beendet',
                     style: TextStyle(
                       color:
-                          isActive ? const Color(0xFF4CAF50) : Colors.white38,
+                          isActive ? const Color(0xFF4CAF50) : Colors.white60,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
@@ -1197,7 +1197,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
               '${_formatDate(challenge['start_date']?.toString())} – '
               '${_formatDate(challenge['end_date']?.toString())}  '
               '· Ziel: $goalValue',
-              style: const TextStyle(color: Colors.white38, fontSize: 14),
+              style: const TextStyle(color: Colors.white60, fontSize: 14),
             ),
             const SizedBox(height: 10),
             // Fortschrittsbalken: Wie viele Mitglieder haben abgeschlossen?
@@ -1217,7 +1217,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                 const SizedBox(width: 10),
                 Text(
                   '$completions/$totalMembers abgeschlossen',
-                  style: const TextStyle(color: Colors.white38, fontSize: 12),
+                  style: const TextStyle(color: Colors.white60, fontSize: 12),
                 ),
               ],
             ),

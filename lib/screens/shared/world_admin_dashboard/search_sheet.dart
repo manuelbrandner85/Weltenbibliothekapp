@@ -274,7 +274,7 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
             onChanged: _onChanged,
             decoration: InputDecoration(
               hintText: 'Suche nach Nutzer, Artikel, Video, Audit…',
-              hintStyle: const TextStyle(color: Colors.white38, fontSize: 14),
+              hintStyle: const TextStyle(color: Colors.white60, fontSize: 14),
               prefixIcon:
                   Icon(Icons.search_rounded, color: widget.accentBright),
               suffixIcon: _loading
@@ -325,13 +325,13 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
               ? Center(
                   child: Text(
                     'Mindestens 2 Zeichen eingeben',
-                    style: TextStyle(color: Colors.white38, fontSize: 13),
+                    style: TextStyle(color: Colors.white60, fontSize: 13),
                   ),
                 )
               : _results.isEmpty && !_loading
                   ? const Center(
                       child: Text('Keine Treffer',
-                          style: TextStyle(color: Colors.white38)),
+                          style: TextStyle(color: Colors.white60)),
                     )
                   : ListView(
                       padding: const EdgeInsets.symmetric(vertical: 8),

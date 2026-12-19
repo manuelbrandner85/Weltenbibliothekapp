@@ -125,7 +125,7 @@ class _RatDerVierScreenState extends State<RatDerVierScreen> {
           style: const TextStyle(color: Colors.white, fontSize: 16),
           decoration: InputDecoration(
             hintText: 'Deine Frage an alle vier',
-            hintStyle: const TextStyle(color: Colors.white38),
+            hintStyle: const TextStyle(color: Colors.white60),
             filled: true,
             fillColor: const Color(0xFF15161A),
             suffixIcon: IconButton(

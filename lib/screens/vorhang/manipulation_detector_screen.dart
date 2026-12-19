@@ -239,10 +239,10 @@ class _ManipulationDetectorScreenState
               const TextStyle(color: Colors.white, fontSize: 16, height: 1.4),
           decoration: InputDecoration(
             hintText: 'Text hier einfügen …',
-            hintStyle: const TextStyle(color: Colors.white38),
+            hintStyle: const TextStyle(color: Colors.white60),
             filled: true,
             fillColor: const Color(0xFF15161A),
-            counterStyle: const TextStyle(color: Colors.white38),
+            counterStyle: const TextStyle(color: Colors.white60),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
               borderSide: const BorderSide(color: Colors.white12),
@@ -334,7 +334,7 @@ class _ManipulationDetectorScreenState
               'Für den Zweitblick geht der Text einmal an unseren Server bei '
               'Cloudflare. Vorher fragen wir dich.',
               style:
-                  TextStyle(color: Colors.white38, fontSize: 13, height: 1.4),
+                  TextStyle(color: Colors.white60, fontSize: 13, height: 1.4),
             ),
           ],
           const SizedBox(height: 14),

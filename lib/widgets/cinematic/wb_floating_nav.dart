@@ -172,7 +172,7 @@ class _NavTab extends StatelessWidget {
                     letterSpacing: active ? 0.5 : 0.3,
                     color: active
                         ? palette.label
-                        : Colors.white.withValues(alpha: 0.35),
+                        : Colors.white.withValues(alpha: 0.6),
                     height: 1.0,
                   ),
                   maxLines: 1,

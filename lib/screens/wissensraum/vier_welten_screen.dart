@@ -139,7 +139,7 @@ class _VierWeltenScreenState extends State<VierWeltenScreen> {
           style: const TextStyle(color: Colors.white, fontSize: 16),
           decoration: InputDecoration(
             hintText: 'Thema, zum Beispiel Mond oder Pyramiden',
-            hintStyle: const TextStyle(color: Colors.white38),
+            hintStyle: const TextStyle(color: Colors.white60),
             prefixIcon: const Icon(Icons.search_rounded, color: Colors.white54),
             suffixIcon: IconButton(
               tooltip: 'Ansehen',

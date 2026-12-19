@@ -117,7 +117,7 @@ class _UrsprungResearchTabState extends State<UrsprungResearchTab> {
               style: const TextStyle(color: Colors.white, fontSize: 16),
               decoration: InputDecoration(
                 hintText: 'Deine eigene Frage',
-                hintStyle: const TextStyle(color: Colors.white38),
+                hintStyle: const TextStyle(color: Colors.white60),
                 filled: true,
                 fillColor: const Color(0xFF15161A),
                 suffixIcon: IconButton(

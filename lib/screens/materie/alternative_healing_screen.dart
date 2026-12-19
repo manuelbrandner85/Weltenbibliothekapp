@@ -206,7 +206,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
                 style: TextStyle(color: Colors.white54)),
             const SizedBox(height: 8),
             const Text('Schau dir wissenschaftliche Studien im PubMed-Tab an!',
-                style: TextStyle(color: Colors.white38, fontSize: 14)),
+                style: TextStyle(color: Colors.white60, fontSize: 14)),
             const SizedBox(height: 24),
             ElevatedButton.icon(
               onPressed: _add,
@@ -239,7 +239,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
               maxLines: 2,
             ),
             trailing: IconButton(
-              icon: const Icon(Icons.search, color: Colors.white38, size: 18),
+              icon: const Icon(Icons.search, color: Colors.white60, size: 18),
               tooltip: 'PubMed-Studien dazu suchen',
               onPressed: () {
                 final name = item['method_name'] as String? ?? '';
@@ -304,7 +304,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
               style: const TextStyle(color: Colors.white),
               decoration: InputDecoration(
                 hintText: 'z.B. curcumin inflammation, meditation stress…',
-                hintStyle: const TextStyle(color: Colors.white38, fontSize: 14),
+                hintStyle: const TextStyle(color: Colors.white60, fontSize: 14),
                 filled: true,
                 fillColor: const Color(0x66000000),
                 border: WBInsetBorder(
@@ -375,7 +375,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
               style: TextStyle(color: Colors.white54)),
           const SizedBox(height: 6),
           const Text('Versuche einen anderen Suchbegriff',
-              style: TextStyle(color: Colors.white38, fontSize: 14)),
+              style: TextStyle(color: Colors.white60, fontSize: 14)),
         ],
       ),
     );
@@ -422,13 +422,13 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
                     const SizedBox(width: 4),
                     Text(study.source!,
                         style: const TextStyle(
-                            color: Colors.white38, fontSize: 14)),
+                            color: Colors.white60, fontSize: 14)),
                     const SizedBox(width: 10),
                   ],
                   if (study.pubDate != null)
                     Text(study.pubDate!,
                         style: const TextStyle(
-                            color: Colors.white38, fontSize: 14)),
+                            color: Colors.white60, fontSize: 14)),
                   const Spacer(),
                   const Icon(Icons.open_in_new, size: 14, color: Colors.teal),
                 ],

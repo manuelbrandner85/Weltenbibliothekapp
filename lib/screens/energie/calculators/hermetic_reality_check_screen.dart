@@ -242,7 +242,7 @@ class _HermeticRealityCheckScreenState
           decoration: InputDecoration(
             hintText:
                 'z.B. Konflikt mit Kollege, Geld-Sorgen, Beziehungs-Krise...',
-            hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.3)),
+            hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
             filled: true,
             fillColor: const Color(0x66000000),
             border: WBInsetBorder(

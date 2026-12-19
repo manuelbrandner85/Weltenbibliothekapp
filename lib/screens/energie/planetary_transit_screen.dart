@@ -404,9 +404,9 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
               child: Row(
                 children: [
-                  GestureDetector(
+                  GestureDetector(behavior: HitTestBehavior.opaque, 
                     onTap: () => Navigator.pop(context),
-                    child: Container(
+                    child: Padding(padding: const EdgeInsets.all(6), child: Container(
                       width: 36,
                       height: 36,
                       decoration: BoxDecoration(
@@ -421,7 +421,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                         color: Colors.white70,
                         size: 16,
                       ),
-                    ),
+                    )),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -970,7 +970,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                         Text(
                           meaning,
                           style: const TextStyle(
-                            color: Colors.white38,
+                            color: Colors.white60,
                             fontSize: 14,
                           ),
                           maxLines: 2,
@@ -1194,7 +1194,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
               ),
               const Text(
                 'exakt',
-                style: TextStyle(color: Colors.white38, fontSize: 12),
+                style: TextStyle(color: Colors.white60, fontSize: 12),
               ),
             ],
           ),
@@ -1284,7 +1284,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
           const SizedBox(width: 10),
           Text(
             message,
-            style: const TextStyle(color: Colors.white38, fontSize: 14),
+            style: const TextStyle(color: Colors.white60, fontSize: 14),
           ),
         ],
       ),

@@ -1140,7 +1140,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                   maxLines: 1,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     color: Colors.white.withValues(alpha: 0.72),
                     fontWeight: FontWeight.w500,
                   ),
@@ -1158,9 +1158,9 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
   // ── Design-bundle helpers ──
 
   Widget _buildIconBtn(IconData icon, VoidCallback? onTap) {
-    return GestureDetector(
+    return GestureDetector(behavior: HitTestBehavior.opaque, 
       onTap: onTap,
-      child: Container(
+      child: Padding(padding: const EdgeInsets.all(5), child: Container(
         width: 38,
         height: 38,
         decoration: BoxDecoration(
@@ -1173,7 +1173,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
           size: 16,
           color: Colors.white.withValues(alpha: 0.85),
         ),
-      ),
+      )),
     );
   }
 
@@ -1394,7 +1394,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 12,
-                              color: Colors.white.withValues(alpha: 0.48),
+                              color: Colors.white.withValues(alpha: 0.6),
                               letterSpacing: 0.3,
                             ),
                           ),

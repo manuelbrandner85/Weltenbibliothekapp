@@ -251,7 +251,7 @@ class WBTurntableStage extends StatelessWidget {
             style: TextStyle(
               fontSize: 14,
               letterSpacing: 0,
-              color: Colors.white.withValues(alpha: 0.45),
+              color: Colors.white.withValues(alpha: 0.6),
             ),
           ),
         ),

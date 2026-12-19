@@ -581,7 +581,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                     Text(
                       'Gesperrt',
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.3),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 14,
                       ),
                     ),

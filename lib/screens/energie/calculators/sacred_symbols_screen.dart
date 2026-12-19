@@ -314,7 +314,7 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
               decoration: InputDecoration(
                 hintText: 'Symbol/Tradition suchen…',
                 hintStyle: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
+                    color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
                 prefixIcon: Icon(Icons.search,
                     color: _accent.withValues(alpha: 0.8), size: 20),
                 isDense: true,
@@ -435,11 +435,11 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
               ),
             ),
             Positioned(
-              top: 2,
-              right: 2,
-              child: GestureDetector(
+              top: 0,
+              right: 0,
+              child: GestureDetector(behavior: HitTestBehavior.opaque, 
                 onTap: () => _toggleBookmark(s.name),
-                child: Container(
+                child: Padding(padding: const EdgeInsets.fromLTRB(24, 2, 2, 24), child: Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
@@ -450,7 +450,7 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
                     size: 14,
                     color: bookmarked ? _accent : Colors.white60,
                   ),
-                ),
+                )),
               ),
             ),
           ],

@@ -130,7 +130,7 @@ class _LehreBeispieleState extends State<LehreBeispiele> {
         const Text(
           'Die Beispiele sucht eine KI aus, geprüft wird jedes an einem '
           'Wikipedia-Artikel. Ohne passenden Artikel fällt es weg.',
-          style: TextStyle(color: Colors.white38, fontSize: 13, height: 1.4),
+          style: TextStyle(color: Colors.white60, fontSize: 13, height: 1.4),
         ),
       ],
     );

@@ -353,7 +353,7 @@ class _GuildListScreenState extends State<GuildListScreen>
             const SizedBox(height: 8),
             Text(
               _error!,
-              style: const TextStyle(color: Colors.white38, fontSize: 14),
+              style: const TextStyle(color: Colors.white60, fontSize: 14),
               textAlign: TextAlign.center,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
@@ -394,7 +394,7 @@ class _GuildListScreenState extends State<GuildListScreen>
             const SizedBox(height: 8),
             const WBEmptyText.hint(
               'Sei der Erste und gründe eine Gilde!',
-              style: TextStyle(color: Colors.white38, fontSize: 14),
+              style: TextStyle(color: Colors.white60, fontSize: 14),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
@@ -579,7 +579,7 @@ class _GuildCard extends StatelessWidget {
                                       color: wColor.withOpacity(0.4)),
                                 ),
                                 minimumSize: Size.zero,
-                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                tapTargetSize: MaterialTapTargetSize.padded,
                               ),
                               child: const Text(
                                 'Beitreten',
@@ -953,10 +953,10 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
                       children: const [
                         Text('6',
                             style:
-                                TextStyle(color: Colors.white38, fontSize: 14)),
+                                TextStyle(color: Colors.white60, fontSize: 14)),
                         Text('50',
                             style:
-                                TextStyle(color: Colors.white38, fontSize: 14)),
+                                TextStyle(color: Colors.white60, fontSize: 14)),
                       ],
                     ),
                     const SizedBox(height: 16),
@@ -1014,7 +1014,7 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
                             const Text(
                               'Jeder kann beitreten',
                               style: TextStyle(
-                                  color: Colors.white38, fontSize: 14),
+                                  color: Colors.white60, fontSize: 14),
                             ),
                           ],
                         ),
@@ -1085,7 +1085,7 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
   InputDecoration _inputDecoration(String hint) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: Colors.white38),
+      hintStyle: const TextStyle(color: Colors.white60),
       filled: true,
       fillColor: const Color(0x66000000),
       border: WBInsetBorder(

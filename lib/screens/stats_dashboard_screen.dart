@@ -237,7 +237,7 @@ class StatsDashboardScreen extends StatelessWidget {
                     Text('$currentCount / ${achievement.requiredCount}',
                         style: TextStyle(
                             fontSize: 12,
-                            color: Colors.white.withValues(alpha: 0.35))),
+                            color: Colors.white.withValues(alpha: 0.6))),
                   ] else
                     Text('Freigeschaltet!',
                         style: TextStyle(

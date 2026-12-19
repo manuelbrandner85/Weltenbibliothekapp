@@ -281,7 +281,7 @@ class _ResearchModuleState extends State<ResearchModule> {
         decoration: InputDecoration(
           hintText: widget.searchHint,
           hintStyle: TextStyle(
-              color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
+              color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
           prefixIcon: Icon(Icons.search, color: widget.accent, size: 20),
           suffixIcon: _query.isEmpty
               ? null

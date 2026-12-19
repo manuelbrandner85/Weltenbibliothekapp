@@ -49,7 +49,7 @@ class PowerRelationsCard extends StatelessWidget {
                 Text(
                   '${kbCount(relations)} Verbindungen',
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.4),
+                    color: Colors.white.withValues(alpha: 0.6),
                     fontSize: 14,
                   ),
                 ),
@@ -59,7 +59,7 @@ class PowerRelationsCard extends StatelessWidget {
           Text(
             'Aufsichtsräte · Spenden · Familie · Anstellungen',
             style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.45),
+              color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
             ),
           ),
@@ -97,7 +97,7 @@ class PowerRelationsCard extends StatelessWidget {
           'Keine LittleSis-Beziehungen gefunden.\n'
           'Tipp: funktioniert am besten bei US-Personen/Organisationen.',
           style: TextStyle(
-            color: Colors.white.withValues(alpha: 0.4),
+            color: Colors.white.withValues(alpha: 0.6),
             height: 1.4,
           ),
         ),

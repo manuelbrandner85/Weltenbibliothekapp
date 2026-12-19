@@ -244,9 +244,9 @@ class KnowledgeCardModern extends StatelessWidget {
   }
 
   Widget _buildFavoriteButton() {
-    return GestureDetector(
+    return GestureDetector(behavior: HitTestBehavior.opaque, 
       onTap: onFavoriteToggle,
-      child: AnimatedContainer(
+      child: Padding(padding: const EdgeInsets.all(6), child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
@@ -260,7 +260,7 @@ class KnowledgeCardModern extends StatelessWidget {
           color: isFavorite ? Colors.red : Colors.grey,
           size: 20,
         ),
-      ),
+      )),
     );
   }
 

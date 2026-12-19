@@ -209,7 +209,7 @@ class _AdminDashboardButtonState extends State<AdminDashboardButton> {
                         scheme.title,
                         style: TextStyle(
                           color: scheme.accentBright,
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0,
                         ),

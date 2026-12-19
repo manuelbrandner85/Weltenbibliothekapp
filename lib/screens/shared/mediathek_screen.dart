@@ -263,7 +263,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
           child: AnimatedDefaultTextStyle(
             duration: const Duration(milliseconds: 180),
             style: TextStyle(
-              color: on ? Colors.white : Colors.white38,
+              color: on ? Colors.white : Colors.white60,
               fontWeight: FontWeight.w300,
               fontSize: on ? 26 : 20,
               letterSpacing: 0,
@@ -298,7 +298,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
           decoration: InputDecoration(
             hintText: 'Videos durchsuchen …',
             hintStyle: TextStyle(
-                color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
             border: InputBorder.none,
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

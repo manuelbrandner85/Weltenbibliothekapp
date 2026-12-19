@@ -553,7 +553,7 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
                   height: 1.3)),
           const SizedBox(height: 4),
           Text(r.isTool ? 'Inhalt oder Werkzeug' : 'App-Änderung',
-              style: const TextStyle(color: Colors.white38, fontSize: 11.5)),
+              style: const TextStyle(color: Colors.white60, fontSize: 12)),
         ]),
       ),
       const SizedBox(width: 10),
@@ -568,7 +568,7 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
           ),
           child: Text(werkstattStatusLabel(r.status),
               style: TextStyle(
-                  color: col, fontSize: 11, fontWeight: FontWeight.w700)),
+                  color: col, fontSize: 12, fontWeight: FontWeight.w700)),
         ),
       ),
     ]);
@@ -630,7 +630,7 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
               'Du kannst die App schließen. Claude arbeitet weiter und '
               'schreibt dir aufs Handy, wenn er dich braucht.',
               style: TextStyle(
-                  color: Colors.white54, fontSize: 11.5, height: 1.4)),
+                  color: Colors.white54, fontSize: 12, height: 1.4)),
         ],
       ]),
     );
@@ -662,7 +662,7 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
                     'macht dann sofort weiter. Später antworten geht auch.'
                 : 'Sein Vorschlag ist schon ausgewählt. Du kannst ihn ändern.',
             style: const TextStyle(
-                color: Colors.white54, fontSize: 11.5, height: 1.4)),
+                color: Colors.white54, fontSize: 12, height: 1.4)),
         const SizedBox(height: 10),
         for (var i = 0; i < fragen.length && i < _antworten.length; i++)
           Padding(
@@ -804,7 +804,7 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
               if (vorschlag) ...[
                 const SizedBox(width: 8),
                 Text('Vorschlag',
-                    style: TextStyle(color: widget.accent, fontSize: 11)),
+                    style: TextStyle(color: widget.accent, fontSize: 12)),
               ],
             ]),
           ),
@@ -893,7 +893,7 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
       ]),
       const SizedBox(height: 4),
       Text(hinweis,
-          style: const TextStyle(color: Colors.white54, fontSize: 11.5)),
+          style: const TextStyle(color: Colors.white54, fontSize: 12)),
     ]);
   }
 
@@ -963,7 +963,7 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style:
-                          const TextStyle(color: Colors.white54, fontSize: 11)),
+                          const TextStyle(color: Colors.white54, fontSize: 12)),
                 ]),
               ),
             ),
@@ -1107,7 +1107,7 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
             'Bildschirm-Änderungen kommen beim nächsten App-Start an. '
             'Änderungen an Android selbst brauchen eine neue App-Version.',
             style:
-                TextStyle(color: Colors.white38, fontSize: 11.5, height: 1.4)),
+                TextStyle(color: Colors.white60, fontSize: 12, height: 1.4)),
       ],
     ];
   }
@@ -1222,7 +1222,7 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
   Widget _chip(String text, VoidCallback onTap) => InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(8),
-        child: Container(
+        child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Container(
           constraints: const BoxConstraints(minHeight: 36),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: WBBoxDecoration(
@@ -1236,13 +1236,13 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
             Text(text,
                 style: const TextStyle(color: Colors.white70, fontSize: 12)),
           ]),
-        ),
+        )),
       );
 
   Widget _abschnitt(String text) => Text(text,
       style: TextStyle(
           color: widget.accent,
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: FontWeight.w700,
           letterSpacing: 1.3));
 
@@ -1284,7 +1284,7 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
   InputDecoration _feld(String label) => InputDecoration(
         labelText: label,
         labelStyle: const TextStyle(color: Colors.white54, fontSize: 12.5),
-        counterStyle: const TextStyle(color: Colors.white24, fontSize: 10),
+        counterStyle: const TextStyle(color: Colors.white60, fontSize: 12),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
         border: OutlineInputBorder(

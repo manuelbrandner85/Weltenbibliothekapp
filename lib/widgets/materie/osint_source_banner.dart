@@ -100,7 +100,7 @@ class OsintSourceBanner extends StatelessWidget {
             'Öffentlich zugängliche Daten - bitte kritisch prüfen, '
             'ersetzt keine eigene Recherche.',
             style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.4),
+              color: Colors.white.withValues(alpha: 0.6),
               fontSize: 12,
               fontStyle: FontStyle.italic,
               height: 1.3,

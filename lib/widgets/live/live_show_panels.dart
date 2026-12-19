@@ -17,7 +17,7 @@ const _hint = TextStyle(color: Colors.white54, fontSize: 13, height: 1.35);
 
 InputDecoration _field(String world, String hint) => InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: Colors.white38),
+      hintStyle: const TextStyle(color: Colors.white60),
       filled: true,
       fillColor: Colors.white.withValues(alpha: 0.06),
       isDense: true,
@@ -763,7 +763,7 @@ class _Banner extends StatelessWidget {
                 if (onClose != null)
                   IconButton(
                     tooltip: 'Schließen',
-                    visualDensity: VisualDensity.compact,
+                    visualDensity: VisualDensity.standard,
                     icon: const Icon(Icons.close_rounded,
                         color: Colors.white60, size: 18),
                     onPressed: onClose,

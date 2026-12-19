@@ -498,7 +498,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
       child: Text('Q $percent%',
           style: TextStyle(
               color: color,
-              fontSize: big ? 14 : 10,
+              fontSize: big ? 14 : 12,
               fontWeight: FontWeight.bold)),
     );
   }
@@ -588,7 +588,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                 decoration: InputDecoration(
                   hintText: 'Thema oder Forschungsfrage…',
                   hintStyle:
-                      TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+                      TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.05),
                   prefixIcon:
@@ -598,7 +598,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                       : IconButton(
                           tooltip: 'Leeren',
                           icon: const Icon(Icons.clear_rounded,
-                              color: Colors.white38),
+                              color: Colors.white60),
                           onPressed: () {
                             _searchCtrl.clear();
                             setState(() {
@@ -750,7 +750,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
           const Text(
               'PubMed (35M Papers) + Semantic Scholar (200M Papers) parallel',
               style: TextStyle(
-                  color: Colors.white38,
+                  color: Colors.white60,
                   fontSize: 14,
                   fontStyle: FontStyle.italic),
               textAlign: TextAlign.center),

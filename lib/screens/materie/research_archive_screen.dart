@@ -240,7 +240,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
                       child: Text(
                         '${_works.length} Studien, Quelle: OpenAlex',
                         style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.4),
+                          color: Colors.white.withValues(alpha: 0.6),
                           fontSize: 14,
                         ),
                       ),
@@ -362,7 +362,7 @@ class _WorkCard extends StatelessWidget {
                       Text(
                         '${work.citedBy} Zitate',
                         style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.4),
+                          color: Colors.white.withValues(alpha: 0.6),
                           fontSize: 14,
                         ),
                       ),

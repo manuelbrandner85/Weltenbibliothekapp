@@ -591,11 +591,11 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                 decoration: InputDecoration(
                   hintText: 'Was passiert in deinem inneren Universum?',
                   hintStyle:
-                      TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+                      TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.04),
                   counterStyle:
-                      const TextStyle(color: Colors.white24, fontSize: 12),
+                      const TextStyle(color: Colors.white60, fontSize: 12),
                   border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide.none),
@@ -630,7 +630,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
       child: Row(children: [
         const Text('Filter',
             style: TextStyle(
-                color: Colors.white38, fontSize: 12, letterSpacing: 0)),
+                color: Colors.white60, fontSize: 12, letterSpacing: 0)),
         const SizedBox(width: 8),
         Expanded(
           child: SizedBox(
@@ -701,7 +701,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
         const SizedBox(height: 4),
         const Text('Schreibe deinen ersten Eintrag oben.',
             style: TextStyle(
-                color: Colors.white38,
+                color: Colors.white60,
                 fontSize: 14,
                 fontStyle: FontStyle.italic)),
       ]),
@@ -754,7 +754,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                 IconButton(
                   tooltip: 'Mehr Optionen',
                   icon: const Icon(Icons.more_horiz_rounded,
-                      color: Colors.white38, size: 18),
+                      color: Colors.white60, size: 18),
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
                   onPressed: () => _showEntryActions(entry),

@@ -144,7 +144,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
     if (_requests.isEmpty) {
       return const Center(
         child: Text('Keine offenen Anträge.',
-            style: TextStyle(color: Colors.white38)),
+            style: TextStyle(color: Colors.white60)),
       );
     }
     return ListView.builder(
@@ -174,13 +174,13 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
                 const Spacer(),
                 Text('@${r['username'] ?? r['user_id'] ?? '?'}',
                     style:
-                        const TextStyle(color: Colors.white54, fontSize: 11)),
+                        const TextStyle(color: Colors.white54, fontSize: 12)),
               ]),
               if (r['restriction_scope'] != null) ...[
                 const SizedBox(height: 3),
                 Text('Bereich: ${r['restriction_scope']}',
                     style:
-                        const TextStyle(color: Colors.white38, fontSize: 10)),
+                        const TextStyle(color: Colors.white60, fontSize: 12)),
               ],
               if (msg.isNotEmpty) ...[
                 const SizedBox(height: 6),
@@ -227,7 +227,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
     if (_blacklist.isEmpty) {
       return const Center(
         child: Text('Blacklist ist leer.',
-            style: TextStyle(color: Colors.white38)),
+            style: TextStyle(color: Colors.white60)),
       );
     }
     return ListView.builder(
@@ -270,7 +270,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
                   if (b['reason'] != null)
                     Text('Grund: ${b['reason']}',
                         style: const TextStyle(
-                            color: Colors.white38, fontSize: 10)),
+                            color: Colors.white60, fontSize: 12)),
                 ],
               ),
             ),

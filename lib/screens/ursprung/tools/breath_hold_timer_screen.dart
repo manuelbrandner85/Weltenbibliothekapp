@@ -296,7 +296,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
                         const Spacer(),
                         Text(_relTime(r.timestamp),
                             style: const TextStyle(
-                                color: Colors.white38, fontSize: 14)),
+                                color: Colors.white60, fontSize: 14)),
                       ],
                     ),
                   ),

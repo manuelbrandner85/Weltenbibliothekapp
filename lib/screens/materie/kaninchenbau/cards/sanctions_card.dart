@@ -49,7 +49,7 @@ class SanctionsCard extends StatelessWidget {
                 Text(
                   '${kbCount(entries)} Treffer',
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.4),
+                    color: Colors.white.withValues(alpha: 0.6),
                     fontSize: 14,
                   ),
                 ),
@@ -59,7 +59,7 @@ class SanctionsCard extends StatelessWidget {
           Text(
             'Sanktionsliste der Vereinten Nationen',
             style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.45),
+              color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
             ),
           ),
@@ -95,7 +95,7 @@ class SanctionsCard extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         child: WBEmptyText(
           'Kein Eintrag auf der UN-Liste. Andere Listen sind damit nicht geprüft.',
-          style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+          style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
         ),
       );
 

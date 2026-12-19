@@ -162,7 +162,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
             decoration: InputDecoration(
               hintText: 'Wort in den Dokumenten suchen',
               hintStyle: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
+                  color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
               prefixIcon:
                   const Icon(Icons.search, color: Color(0xFF1970FF), size: 20),
               filled: true,
@@ -771,7 +771,7 @@ class _UploadTabState extends State<_UploadTab> {
       decoration: InputDecoration(
         hintText: hint,
         hintStyle:
-            TextStyle(color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
+            TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
         filled: true,
         fillColor: const Color(0x66000000),
         contentPadding:

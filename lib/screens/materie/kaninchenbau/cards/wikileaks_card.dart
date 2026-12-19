@@ -42,7 +42,7 @@ class WikiLeaksCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text('Internet Archive · WikiLeaks-Sammlung',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -62,7 +62,7 @@ class WikiLeaksCard extends StatelessWidget {
                 child: WBEmptyText(
                     'Keine WikiLeaks-Treffer zum Thema gefunden.',
                     style:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)))),
           ),
       ]),
     );
@@ -103,7 +103,7 @@ class WikiLeaksCard extends StatelessWidget {
               if (d.date.isNotEmpty)
                 Text(d.date.length > 10 ? d.date.substring(0, 10) : d.date,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.3),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
             ]),
             if (d.description.isNotEmpty) ...[

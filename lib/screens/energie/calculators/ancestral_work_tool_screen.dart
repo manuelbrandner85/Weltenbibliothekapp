@@ -367,7 +367,7 @@ class _AncestorsTabState extends State<_AncestorsTab> {
                       IconButton(
                         tooltip: 'Löschen',
                         icon: const Icon(Icons.delete_outline,
-                            color: Colors.white38, size: 20),
+                            color: Colors.white60, size: 20),
                         onPressed: () => _delete(r['id'] as String),
                       ),
                     ]),
@@ -1153,7 +1153,7 @@ class _PatternsTabState extends State<_PatternsTab> {
                       IconButton(
                         tooltip: 'Löschen',
                         icon: const Icon(Icons.delete_outline,
-                            color: Colors.white38, size: 20),
+                            color: Colors.white60, size: 20),
                         onPressed: () => _delete(r['id'] as String),
                       ),
                     ]),

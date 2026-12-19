@@ -158,7 +158,7 @@ class _SpiritStatsTabState extends State<_SpiritStatsTab> {
           // Window-Switch
           Row(children: [
             const Text('Zeitraum:',
-                style: TextStyle(color: Colors.white54, fontSize: 11)),
+                style: TextStyle(color: Colors.white54, fontSize: 12)),
             const SizedBox(width: 10),
             ...[7, 30, 90].map((d) {
               final sel = d == _days;
@@ -184,7 +184,7 @@ class _SpiritStatsTabState extends State<_SpiritStatsTab> {
                     child: Text('${d}d',
                         style: TextStyle(
                           color: sel ? widget.accentBright : Colors.white60,
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                         )),
                   ),
@@ -210,7 +210,7 @@ class _SpiritStatsTabState extends State<_SpiritStatsTab> {
             child: daily.isEmpty
                 ? const Center(
                     child: Text('Keine Daten',
-                        style: TextStyle(color: Colors.white38)))
+                        style: TextStyle(color: Colors.white60)))
                 : Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: daily.map((d) {
@@ -303,7 +303,7 @@ class _MiniMetric extends StatelessWidget {
               const SizedBox(width: 6),
               Expanded(
                 child: Text(label,
-                    style: const TextStyle(color: Colors.white60, fontSize: 10),
+                    style: const TextStyle(color: Colors.white60, fontSize: 12),
                     overflow: TextOverflow.ellipsis),
               ),
             ]),
@@ -364,7 +364,7 @@ class _SpiritToolBar extends StatelessWidget {
               borderRadius: BorderRadius.circular(4),
             ),
             child: Text('$users user',
-                style: const TextStyle(color: Colors.white54, fontSize: 9)),
+                style: const TextStyle(color: Colors.white54, fontSize: 12)),
           ),
         ]),
         const SizedBox(height: 6),
@@ -575,7 +575,7 @@ class _ProgressBranch extends StatelessWidget {
                                       (b) => '${b['branch']} (${b['modules']})')
                                   .join(' · '),
                           style: const TextStyle(
-                              color: Colors.white54, fontSize: 11)),
+                              color: Colors.white54, fontSize: 12)),
                     ]),
               ),
             ]),
@@ -619,7 +619,7 @@ class _ProgressBranch extends StatelessWidget {
                           Text(
                               '$modules Module · $started gestartet · $completed komplett durch',
                               style: const TextStyle(
-                                  color: Colors.white54, fontSize: 11)),
+                                  color: Colors.white54, fontSize: 12)),
                         ]),
                   ),
                   const SizedBox(width: 8),
@@ -718,7 +718,7 @@ class _ModuleStatTile extends StatelessWidget {
             child: Text(code,
                 style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold)),
           ),
           const SizedBox(width: 6),
@@ -731,14 +731,14 @@ class _ModuleStatTile extends StatelessWidget {
             ),
             child: Text(branch,
                 style: const TextStyle(
-                    color: Colors.white60, fontSize: 9, letterSpacing: 1)),
+                    color: Colors.white60, fontSize: 12, letterSpacing: 1)),
           ),
           const Spacer(),
           if (xpReward > 0)
             Text('+$xpReward XP',
                 style: const TextStyle(
                     color: Color(0xFFFFC107),
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold)),
         ]),
         const SizedBox(height: 6),
@@ -758,7 +758,7 @@ class _ModuleStatTile extends StatelessWidget {
                       fontSize: 13,
                       fontWeight: FontWeight.bold)),
               const Text('komplett/gestartet',
-                  style: TextStyle(color: Colors.white38, fontSize: 9)),
+                  style: TextStyle(color: Colors.white60, fontSize: 12)),
             ]),
           ),
           Container(

@@ -371,7 +371,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                         const SizedBox(height: 2),
                         Text('Archetyp: ${info['arch']}',
                             style: TextStyle(
-                                color: Colors.white.withValues(alpha: 0.4),
+                                color: Colors.white.withValues(alpha: 0.6),
                                 fontSize: 14)),
                       ],
                     ),
@@ -453,7 +453,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                   decoration: InputDecoration(
                     hintText: 'Titel des Traums…',
                     hintStyle:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.07),
                     border: WBInsetBorder(
@@ -469,7 +469,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                   decoration: InputDecoration(
                     hintText: 'Was hast du geträumt?',
                     hintStyle:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.07),
                     border: WBInsetBorder(
@@ -483,7 +483,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                       style: TextStyle(color: Colors.white70)),
                   subtitle: Text('Ich war mir bewusst, dass ich träume',
                       style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.4),
+                          color: Colors.white.withValues(alpha: 0.6),
                           fontSize: 14)),
                   value: isLucid,
                   activeColor: accent,
@@ -739,7 +739,7 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
                 prefixIcon: const Icon(Icons.search, color: Color(0xFF9B78FF)),
                 hintText: 'Suchbegriff (min. 2 Zeichen)…',
                 hintStyle:
-                    TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+                    TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                 filled: true,
                 fillColor: Colors.white.withValues(alpha: 0.05),
                 border: WBInsetBorder(

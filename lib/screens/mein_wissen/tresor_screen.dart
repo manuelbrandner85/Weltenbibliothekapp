@@ -109,7 +109,7 @@ class _TresorScreenState extends State<TresorScreen> {
           style: const TextStyle(color: Colors.white),
           decoration: const InputDecoration(
               hintText: 'Was du festhalten willst',
-              hintStyle: TextStyle(color: Colors.white38)),
+              hintStyle: TextStyle(color: Colors.white60)),
         ),
         actions: [
           TextButton(
@@ -389,7 +389,7 @@ class _TresorScreenState extends State<TresorScreen> {
               children: [
                 Text(mwDatum(e.zeit),
                     style:
-                        const TextStyle(color: Colors.white38, fontSize: 12)),
+                        const TextStyle(color: Colors.white60, fontSize: 12)),
                 const Spacer(),
                 if (e.art == 'stelle')
                   IconButton(

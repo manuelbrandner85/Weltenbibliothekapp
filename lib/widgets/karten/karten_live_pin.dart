@@ -85,7 +85,7 @@ Future<void> kartenLivePinSenden(BuildContext context, LatLng latlng,
             decoration: InputDecoration(
               hintText: 'Was willst du markieren? (optional)',
               hintStyle: TextStyle(
-                color: Colors.white.withValues(alpha: 0.4),
+                color: Colors.white.withValues(alpha: 0.6),
                 fontSize: 14,
               ),
               filled: true,

@@ -379,7 +379,7 @@ class _RoleGuideCardState extends State<_RoleGuideCard> {
                       Text(
                         'Deine Rolle: ${current['emoji']} ${current['name']}',
                         style: const TextStyle(
-                            color: Colors.white70, fontSize: 11),
+                            color: Colors.white70, fontSize: 12),
                       ),
                     ],
                   ),
@@ -448,7 +448,7 @@ class _RoleGuideCardState extends State<_RoleGuideCard> {
                 child: Text('DU',
                     style: TextStyle(
                         color: widget.accentBright,
-                        fontSize: 9,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0.5)),
               ),
@@ -456,7 +456,7 @@ class _RoleGuideCardState extends State<_RoleGuideCard> {
           ]),
           const SizedBox(height: 3),
           Text(r['summary'] as String,
-              style: const TextStyle(color: Colors.white54, fontSize: 11)),
+              style: const TextStyle(color: Colors.white54, fontSize: 12)),
           const SizedBox(height: 8),
           ...can.map((c) => Padding(
                 padding: const EdgeInsets.only(bottom: 3),
@@ -470,7 +470,7 @@ class _RoleGuideCardState extends State<_RoleGuideCard> {
                         child: Text(c,
                             style: const TextStyle(
                                 color: Colors.white70,
-                                fontSize: 11.5,
+                                fontSize: 12,
                                 height: 1.3)),
                       ),
                     ]),
@@ -486,8 +486,8 @@ class _RoleGuideCardState extends State<_RoleGuideCard> {
                       Expanded(
                         child: Text(c,
                             style: TextStyle(
-                                color: Colors.white.withValues(alpha: 0.4),
-                                fontSize: 11.5,
+                                color: Colors.white.withValues(alpha: 0.6),
+                                fontSize: 12,
                                 height: 1.3)),
                       ),
                     ]),

@@ -525,7 +525,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
                 style: TextStyle(color: Colors.white70, fontSize: 15)),
             const SizedBox(height: 8),
             const Text('Bitte warten',
-                style: TextStyle(color: Colors.white38, fontSize: 12)),
+                style: TextStyle(color: Colors.white60, fontSize: 12)),
           ]),
         ),
       );

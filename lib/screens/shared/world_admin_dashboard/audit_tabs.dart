@@ -97,7 +97,7 @@ class _AuditReportsWrapperState extends State<_AuditReportsWrapper>
                       child: Text('$_openUsernameRequests',
                           style: const TextStyle(
                               color: Colors.black87,
-                              fontSize: 8,
+                              fontSize: 12,
                               fontWeight: FontWeight.bold)),
                     ),
                   ),
@@ -225,19 +225,19 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
             const SizedBox(width: 4),
             Text('KI: ${sev.toUpperCase()}',
                 style: TextStyle(
-                    color: c, fontSize: 10, fontWeight: FontWeight.bold)),
+                    color: c, fontSize: 12, fontWeight: FontWeight.bold)),
           ]),
           if (summary.isNotEmpty) ...[
             const SizedBox(height: 4),
             Text(summary,
-                style: const TextStyle(color: Colors.white70, fontSize: 11)),
+                style: const TextStyle(color: Colors.white70, fontSize: 12)),
           ],
           if (action.isNotEmpty) ...[
             const SizedBox(height: 4),
             Text('→ $action',
                 style: TextStyle(
                     color: c.withValues(alpha: 0.9),
-                    fontSize: 11,
+                    fontSize: 12,
                     fontStyle: FontStyle.italic)),
           ],
         ],
@@ -468,18 +468,18 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
               const SizedBox(height: 14),
               const Text('AUFLÖSUNG',
                   style: TextStyle(
-                      color: Colors.white38, fontSize: 10, letterSpacing: 2)),
+                      color: Colors.white60, fontSize: 12, letterSpacing: 2)),
               const SizedBox(height: 4),
               Text(r['resolution_note'].toString(),
                   style: const TextStyle(color: Colors.white70, fontSize: 13)),
               Text(
                   '— @${r['reviewed_by'] ?? '?'} · ${_fmt(r['reviewed_at'] as String? ?? '')}',
-                  style: const TextStyle(color: Colors.white38, fontSize: 10)),
+                  style: const TextStyle(color: Colors.white60, fontSize: 12)),
             ],
             const SizedBox(height: 22),
             const Text('Bearbeiten',
                 style: TextStyle(
-                    color: Colors.white54, fontSize: 11, letterSpacing: 1.5)),
+                    color: Colors.white54, fontSize: 12, letterSpacing: 1.5)),
             const SizedBox(height: 8),
             TextField(
               controller: noteCtrl,
@@ -488,7 +488,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
               style: const TextStyle(color: Colors.white),
               decoration: InputDecoration(
                 hintText: 'Notiz/Lösung (optional)',
-                hintStyle: const TextStyle(color: Colors.white38),
+                hintStyle: const TextStyle(color: Colors.white60),
                 filled: true,
                 fillColor: Colors.white.withValues(alpha: 0.04),
                 border: WBInsetBorder(
@@ -610,7 +610,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
       child: Text(label,
           style: TextStyle(
               color: color,
-              fontSize: big ? 12 : 10,
+              fontSize: big ? 13 : 12,
               fontWeight: FontWeight.bold)),
     );
   }
@@ -645,7 +645,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
       child: Text(label,
           style: TextStyle(
               color: color,
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.5)),
     );
@@ -682,7 +682,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
       child: Text(label,
           style: TextStyle(
               color: color,
-              fontSize: 9,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               letterSpacing: 1)),
     );
@@ -716,7 +716,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
           Text(label,
               style: TextStyle(
                   color: sel ? widget.accentBright : Colors.white70,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600)),
           if (count != null && count > 0) ...[
             const SizedBox(width: 6),
@@ -729,7 +729,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
               child: Text('$count',
                   style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 9,
+                      fontSize: 12,
                       fontWeight: FontWeight.bold)),
             ),
           ],
@@ -750,7 +750,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
           children: [
             const Text('STATUS',
                 style: TextStyle(
-                    color: Colors.white38, fontSize: 9, letterSpacing: 1.5)),
+                    color: Colors.white60, fontSize: 12, letterSpacing: 1.5)),
             const SizedBox(height: 4),
             SizedBox(
                 height: 30,
@@ -786,7 +786,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
             const SizedBox(height: 8),
             const Text('TYP',
                 style: TextStyle(
-                    color: Colors.white38, fontSize: 9, letterSpacing: 1.5)),
+                    color: Colors.white60, fontSize: 12, letterSpacing: 1.5)),
             const SizedBox(height: 4),
             SizedBox(
                 height: 30,
@@ -937,7 +937,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                                           Text(r['body'].toString(),
                                               style: const TextStyle(
                                                   color: Colors.white54,
-                                                  fontSize: 11,
+                                                  fontSize: 12,
                                                   height: 1.3),
                                               maxLines: 2,
                                               overflow: TextOverflow.ellipsis),
@@ -948,8 +948,8 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                                             child: Text(
                                                 '@${r['username'] ?? 'anonym'} · ${_fmt(r['created_at'] as String? ?? '')}',
                                                 style: const TextStyle(
-                                                    color: Colors.white38,
-                                                    fontSize: 10)),
+                                                    color: Colors.white60,
+                                                    fontSize: 12)),
                                           ),
                                           if (_triage[r['id']] == null)
                                             TextButton.icon(
@@ -969,7 +969,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                                                       size: 13),
                                               label: const Text('KI-Analyse',
                                                   style:
-                                                      TextStyle(fontSize: 11)),
+                                                      TextStyle(fontSize: 12)),
                                               style: TextButton.styleFrom(
                                                 foregroundColor:
                                                     widget.accentBright,
@@ -1304,7 +1304,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
             Text('${_filtered.length}/${_logs.length} EINTRÄGE',
                 style: TextStyle(
                     color: widget.accentBright,
-                    fontSize: 11,
+                    fontSize: 12,
                     letterSpacing: 2,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
@@ -1357,7 +1357,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
             onChanged: (v) => setState(() => _filterActor = v.trim()),
             decoration: InputDecoration(
               hintText: 'Nach Admin-ID filtern...',
-              hintStyle: const TextStyle(color: Colors.white30, fontSize: 12),
+              hintStyle: const TextStyle(color: Colors.white60, fontSize: 12),
               prefixIcon: const Icon(Icons.person_search_rounded,
                   color: Colors.white38, size: 16),
               isDense: true,
@@ -1387,7 +1387,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
                 'Aktionen pro Tag (letzte 7 Tage)',
                 style: TextStyle(
                     color: widget.accentBright,
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 1),
               ),
@@ -1417,7 +1417,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
                               Text(
                                 '${dayCounts[i]}',
                                 style: const TextStyle(
-                                    color: Colors.white60, fontSize: 8),
+                                    color: Colors.white60, fontSize: 12),
                               ),
                             ],
                           ),
@@ -1445,7 +1445,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
                 Padding(
                   padding: const EdgeInsets.only(right: 6),
                   child: ChoiceChip(
-                    label: Text(r.$2, style: const TextStyle(fontSize: 10)),
+                    label: Text(r.$2, style: const TextStyle(fontSize: 12)),
                     selected: _filterRange == r.$1,
                     onSelected: (_) => setState(() => _filterRange = r.$1),
                     selectedColor: widget.accentBright,
@@ -1474,7 +1474,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
                 Padding(
                   padding: const EdgeInsets.only(right: 6),
                   child: ChoiceChip(
-                    label: Text(c.$2, style: const TextStyle(fontSize: 10)),
+                    label: Text(c.$2, style: const TextStyle(fontSize: 12)),
                     selected: _filterAction == c.$1,
                     onSelected: (_) => setState(() => _filterAction = c.$1),
                     selectedColor: widget.accentBright,
@@ -1504,7 +1504,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
                     child: ChoiceChip(
                       label: Text(
                         a == 'all' ? 'Alle Aktionen' : a,
-                        style: const TextStyle(fontSize: 10),
+                        style: const TextStyle(fontSize: 12),
                       ),
                       selected: _filterAction == a,
                       onSelected: (_) => setState(() => _filterAction = a),
@@ -1584,7 +1584,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
                 Text(action,
                     style: TextStyle(
                         color: color,
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold)),
                 const Spacer(),
                 Text(
@@ -1592,13 +1592,13 @@ class _AuditLogTabState extends State<_AuditLogTab> {
                         .substring(0, ts.length >= 16 ? 16 : ts.length)
                         .replaceAll('T', ' '),
                     style:
-                        const TextStyle(color: Colors.white54, fontSize: 10)),
+                        const TextStyle(color: Colors.white54, fontSize: 12)),
               ]),
               Text('$admin → $target',
                   style: const TextStyle(color: Colors.white, fontSize: 12)),
               if (details.isNotEmpty)
                 Text(details,
-                    style: const TextStyle(color: Colors.white70, fontSize: 11),
+                    style: const TextStyle(color: Colors.white70, fontSize: 12),
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis),
             ],

@@ -700,7 +700,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
           child: Text(
             'Hier kannst du Text-Module (Theorie, Fallstudien, Übungen) erstellen. '
             'Neue interaktive Tools oder Rechner brauchen ein App-Update durch den Entwickler.',
-            style: TextStyle(color: Colors.amber, fontSize: 11),
+            style: TextStyle(color: Colors.amber, fontSize: 12),
           ),
         ),
       ]),
@@ -773,7 +773,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
               : 'Das Thema wird automatisch in den passenden bestehenden Bereich '
                   'einsortiert, zum Beispiel Machtpsychologie.',
           style:
-              const TextStyle(color: Colors.white38, fontSize: 11, height: 1.3),
+              const TextStyle(color: Colors.white60, fontSize: 12, height: 1.3),
         ),
         const SizedBox(height: 6),
         Row(children: [
@@ -806,7 +806,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                 .map((b) => ActionChip(
                       label: Text(b,
                           style: const TextStyle(
-                              color: Colors.white, fontSize: 11)),
+                              color: Colors.white, fontSize: 12)),
                       backgroundColor: widget.accent.withValues(alpha: 0.18),
                       side: BorderSide(
                           color: widget.accentBright.withValues(alpha: 0.3)),
@@ -996,7 +996,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
             Text('Quiz-Fragen (${questions.length})',
                 style: TextStyle(
                     color: widget.accentBright,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
             TextButton.icon(
@@ -1008,7 +1008,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                 });
               }),
               icon: const Icon(Icons.add, size: 14),
-              label: const Text('Frage', style: TextStyle(fontSize: 11)),
+              label: const Text('Frage', style: TextStyle(fontSize: 12)),
               style: TextButton.styleFrom(foregroundColor: widget.accentBright),
             ),
           ]),
@@ -1048,7 +1048,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
             ),
             IconButton(
               tooltip: 'Schließen',
-              icon: const Icon(Icons.close, size: 16, color: Colors.white38),
+              icon: const Icon(Icons.close, size: 16, color: Colors.white60),
               onPressed: () => setState(() => questions.removeAt(i)),
             ),
           ]),
@@ -1078,7 +1078,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
             alignment: Alignment.centerRight,
             child: Text('Grüner Punkt = richtige Antwort',
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.3), fontSize: 9)),
+                    color: Colors.white.withValues(alpha: 0.6), fontSize: 12)),
           ),
         ],
       ),
@@ -1110,14 +1110,14 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
             Text('Quellen (${sources.length})',
                 style: TextStyle(
                     color: widget.accentBright,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
             TextButton.icon(
               onPressed: () =>
                   setState(() => sources.add({'title': '', 'url': ''})),
               icon: const Icon(Icons.add, size: 14),
-              label: const Text('Quelle', style: TextStyle(fontSize: 11)),
+              label: const Text('Quelle', style: TextStyle(fontSize: 12)),
               style: TextButton.styleFrom(foregroundColor: widget.accentBright),
             ),
           ]),
@@ -1167,7 +1167,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
           Text(label,
               style: TextStyle(
                   color: widget.accentBright,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 4),
           TextFormField(
@@ -1200,7 +1200,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     if (_existingModules.isEmpty) {
       return const Center(
         child:
-            Text('Noch keine Module', style: TextStyle(color: Colors.white38)),
+            Text('Noch keine Module', style: TextStyle(color: Colors.white60)),
       );
     }
     final modules = List<Map<String, dynamic>>.from(_existingModules);
@@ -1260,7 +1260,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                   ),
                   subtitle: Text(
                     '$code - ${m['branch']}',
-                    style: const TextStyle(color: Colors.white54, fontSize: 11),
+                    style: const TextStyle(color: Colors.white54, fontSize: 12),
                   ),
                   trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                     IconButton(
@@ -1412,7 +1412,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                 const Expanded(
                   child: Text(
                     'KI prüft den Modul-Bestand und macht Vorschläge. Du bestätigst, was umgesetzt wird.',
-                    style: TextStyle(color: Colors.white60, fontSize: 11),
+                    style: TextStyle(color: Colors.white60, fontSize: 12),
                   ),
                 ),
               ]),
@@ -1505,7 +1505,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
           child: Text(
             'Noch keine Vorschläge.\nTippe oben auf einen Scan-Button.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white38),
+            style: TextStyle(color: Colors.white60),
           ),
         ),
       );
@@ -1563,13 +1563,13 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
             Text(badge,
                 style: TextStyle(
                     color: badgeColor,
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 1)),
             const Spacer(),
             if (s['target_module_code'] != null)
               Text('${s['target_module_code']}',
-                  style: const TextStyle(color: Colors.white38, fontSize: 10)),
+                  style: const TextStyle(color: Colors.white60, fontSize: 12)),
           ]),
           const SizedBox(height: 6),
           Text(
@@ -1599,7 +1599,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                   isNewTheme ? '🆕 Neues Thema: $branch' : 'Thema: $branch',
                   style: TextStyle(
                       color: isNewTheme ? Colors.purpleAccent : Colors.white60,
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight:
                           isNewTheme ? FontWeight.bold : FontWeight.normal),
                 ),
@@ -1705,7 +1705,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
           Text(label,
               style: TextStyle(
                   color: widget.accentBright,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 2),
           Text(text,
@@ -1735,7 +1735,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
               child: Text(
                 'Tools/Rechner/Spiele brauchen echten Code + App-Update. '
                 'Diese Anfrage erstellt ein GitHub-Issue für den Entwickler/Claude Code.',
-                style: TextStyle(color: Colors.amber, fontSize: 11),
+                style: TextStyle(color: Colors.amber, fontSize: 12),
               ),
             ),
             const SizedBox(height: 12),
@@ -1834,7 +1834,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
 
   InputDecoration _inputDeco(String? hint) => InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white24, fontSize: 12),
+        hintStyle: const TextStyle(color: Colors.white60, fontSize: 12),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
         border: WBInsetBorder(
@@ -1882,7 +1882,7 @@ class _ModulePreviewSheet extends StatelessWidget {
           Text(title.toUpperCase(),
               style: TextStyle(
                   color: accent,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1.5)),
           const SizedBox(height: 6),
@@ -1948,7 +1948,7 @@ class _ModulePreviewSheet extends StatelessWidget {
             Text('QUIZ (${tq.length})',
                 style: TextStyle(
                     color: accent,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 1.5)),
             for (var i = 0; i < tq.length; i++) _quizPreview(tq[i], i),
@@ -1959,7 +1959,7 @@ class _ModulePreviewSheet extends StatelessWidget {
             Text('QUELLEN',
                 style: TextStyle(
                     color: accent,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 1.5)),
             const SizedBox(height: 6),
@@ -1984,7 +1984,7 @@ class _ModulePreviewSheet extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: c.withValues(alpha: 0.4)),
         ),
-        child: Text(label, style: TextStyle(color: c, fontSize: 11)),
+        child: Text(label, style: TextStyle(color: c, fontSize: 12)),
       );
 
   Widget _quizPreview(Map<String, dynamic> q, int i) {
@@ -2430,7 +2430,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
                 child: Text(
                   'Alle Tools dieser Welt. "Ändern lassen" baut Claude um. '
                   '"Inhalte" öffnet die Daten des Tools.',
-                  style: TextStyle(color: Colors.white54, fontSize: 10.5),
+                  style: TextStyle(color: Colors.white54, fontSize: 12),
                 ),
               ),
             ]),
@@ -2461,7 +2461,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
             padding: EdgeInsets.all(20),
             child: Center(
               child: Text('Keine Treffer.',
-                  style: TextStyle(color: Colors.white38)),
+                  style: TextStyle(color: Colors.white60)),
             ),
           ),
         for (final entry in byCat.entries) ...[
@@ -2470,7 +2470,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
             child: Text(entry.key.toUpperCase(),
                 style: TextStyle(
                     color: widget.accentBright,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.8)),
           ),
@@ -2521,13 +2521,13 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Text(status,
-                  style: TextStyle(color: statusColor, fontSize: 9)),
+                  style: TextStyle(color: statusColor, fontSize: 12)),
             ),
           ]),
           if ((t['description'] as String?)?.isNotEmpty ?? false) ...[
             const SizedBox(height: 3),
             Text(t['description'].toString(),
-                style: const TextStyle(color: Colors.white54, fontSize: 11)),
+                style: const TextStyle(color: Colors.white54, fontSize: 12)),
           ],
           const SizedBox(height: 6),
           Row(children: [
@@ -2535,7 +2535,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
               onPressed: () => _extendTool(t),
               icon: const Icon(Icons.auto_fix_high, size: 14),
               label:
-                  const Text('Ändern lassen', style: TextStyle(fontSize: 11)),
+                  const Text('Ändern lassen', style: TextStyle(fontSize: 12)),
               style: TextButton.styleFrom(
                   foregroundColor: widget.accentBright,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -2548,7 +2548,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
                   _loadRows(t['content_table'] as String);
                 },
                 icon: const Icon(Icons.dataset_outlined, size: 14),
-                label: const Text('Inhalte', style: TextStyle(fontSize: 11)),
+                label: const Text('Inhalte', style: TextStyle(fontSize: 12)),
                 style: TextButton.styleFrom(
                     foregroundColor: Colors.white54,
                     padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -2556,7 +2556,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
               ),
             const Spacer(),
             IconButton(
-              icon: const Icon(Icons.edit, size: 15, color: Colors.white38),
+              icon: const Icon(Icons.edit, size: 15, color: Colors.white60),
               tooltip: 'Metadaten bearbeiten',
               onPressed: () => _editTool(t),
             ),
@@ -2653,7 +2653,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
             'Beschreibe eine neue Funktion oder eine Erweiterung — die KI verfasst eine Spezifikation, '
             'erstellt ein GitHub-Issue und Claude Code baut sie und öffnet einen PR (du mergest, dann neues APK).',
             style:
-                const TextStyle(color: Colors.amber, fontSize: 11, height: 1.4),
+                const TextStyle(color: Colors.amber, fontSize: 12, height: 1.4),
           ),
         ),
         const SizedBox(height: 14),
@@ -2676,7 +2676,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
         // Batch2b: Template-Bibliothek (nur fuer neue Funktionen).
         if (!_extend) ...[
           const Text('Vorlage (optional):',
-              style: TextStyle(color: Colors.white54, fontSize: 11)),
+              style: TextStyle(color: Colors.white54, fontSize: 12)),
           const SizedBox(height: 6),
           Wrap(spacing: 8, runSpacing: 6, children: [
             for (final tpl in const [
@@ -2687,7 +2687,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
               'Orakel'
             ])
               ChoiceChip(
-                label: Text(tpl, style: const TextStyle(fontSize: 11)),
+                label: Text(tpl, style: const TextStyle(fontSize: 12)),
                 selected: _selectedTemplate == tpl,
                 onSelected: (_) => _applyTemplate(tpl),
                 selectedColor: widget.accent,
@@ -2727,7 +2727,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
                     : const Icon(Icons.auto_awesome, size: 14),
                 label: Text(
                   _extend ? 'KI-Verbesserungsvorschlag' : 'KI-Idee',
-                  style: const TextStyle(fontSize: 11),
+                  style: const TextStyle(fontSize: 12),
                 ),
                 style:
                     TextButton.styleFrom(foregroundColor: widget.accentBright),
@@ -2741,7 +2741,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
                         child: CircularProgressIndicator(strokeWidth: 2))
                     : const Icon(Icons.article_rounded, size: 14),
                 label: const Text('KI-Komplett-Spezifikation',
-                    style: TextStyle(fontSize: 11)),
+                    style: TextStyle(fontSize: 12)),
                 style:
                     TextButton.styleFrom(foregroundColor: widget.accentBright),
               ),
@@ -2796,7 +2796,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
               if (_resultUrl != null) ...[
                 const SizedBox(height: 6),
                 SelectableText(_resultUrl!,
-                    style: TextStyle(color: widget.accentBright, fontSize: 11)),
+                    style: TextStyle(color: widget.accentBright, fontSize: 12)),
               ],
             ]),
           ),
@@ -2819,27 +2819,27 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
             Text('FREIGABEN (${_toolApprovals.length})',
                 style: const TextStyle(
                     color: Colors.amber,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.8)),
             const Spacer(),
             IconButton(
               tooltip: 'Aktualisieren',
-              icon: const Icon(Icons.refresh, size: 16, color: Colors.white38),
+              icon: const Icon(Icons.refresh, size: 16, color: Colors.white60),
               onPressed: _loadToolApprovals,
             ),
           ]),
           const Text(
             'Hier gibst du Tool-Anfragen von Admins frei (oder lehnst ab). '
             'Erst nach Freigabe wird gebaut.',
-            style: TextStyle(color: Colors.white38, fontSize: 11),
+            style: TextStyle(color: Colors.white60, fontSize: 12),
           ),
           const SizedBox(height: 8),
           if (_toolApprovals.isEmpty)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 8),
               child: Text('Keine offenen Freigaben.',
-                  style: TextStyle(color: Colors.white30, fontSize: 12)),
+                  style: TextStyle(color: Colors.white60, fontSize: 12)),
             )
           else
             for (final a in _toolApprovals) _buildApprovalCard(a),
@@ -2867,7 +2867,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
           Text('KI-VORSCHLÄGE (${_toolSuggestions.length})',
               style: TextStyle(
                   color: widget.accentBright,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.8)),
           const SizedBox(height: 6),
@@ -2878,13 +2878,13 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
           Text('ANFRAGEN-STATUS',
               style: TextStyle(
                   color: widget.accentBright,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.8)),
           const Spacer(),
           IconButton(
             tooltip: 'Aktualisieren',
-            icon: const Icon(Icons.refresh, size: 16, color: Colors.white38),
+            icon: const Icon(Icons.refresh, size: 16, color: Colors.white60),
             onPressed: _loadToolRequests,
           ),
         ]),
@@ -2893,7 +2893,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
           const Padding(
             padding: EdgeInsets.all(12),
             child: Text('Noch keine Anfragen.',
-                style: TextStyle(color: Colors.white38)),
+                style: TextStyle(color: Colors.white60)),
           )
         else
           for (final r in _toolRequests) _buildRequestStatusTile(r),
@@ -2927,7 +2927,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
             child: Text('👤 ADMIN-ANFRAGE - @$by',
                 style: const TextStyle(
                     color: Colors.amber,
-                    fontSize: 9,
+                    fontSize: 12,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.5)),
           ),
@@ -2943,7 +2943,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
             child: Text(mode,
                 style: const TextStyle(
                     color: Colors.amber,
-                    fontSize: 9,
+                    fontSize: 12,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.0)),
           ),
@@ -2957,7 +2957,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
             child: Text(((a['world'] as String?) ?? '').toUpperCase(),
                 style: const TextStyle(
                     color: Colors.white60,
-                    fontSize: 9,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.8)),
           ),
@@ -2973,7 +2973,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
         if (target.isNotEmpty) ...[
           const SizedBox(height: 3),
           Text('Tool: $target',
-              style: const TextStyle(color: Colors.white54, fontSize: 11)),
+              style: const TextStyle(color: Colors.white54, fontSize: 12)),
         ],
         const SizedBox(height: 4),
         Text((a['description'] as String?) ?? '',
@@ -3043,14 +3043,14 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
             child: const Text('🤖 KI-VORSCHLAG',
                 style: TextStyle(
                     color: Colors.greenAccent,
-                    fontSize: 9,
+                    fontSize: 12,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.8)),
           ),
           const Spacer(),
           if ((s['category'] as String?)?.isNotEmpty ?? false)
             Text(s['category'].toString(),
-                style: const TextStyle(color: Colors.white38, fontSize: 10)),
+                style: const TextStyle(color: Colors.white60, fontSize: 12)),
         ]),
         const SizedBox(height: 5),
         Text((s['name'] as String?) ?? '',
@@ -3061,14 +3061,14 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
         if ((s['description'] as String?)?.isNotEmpty ?? false) ...[
           const SizedBox(height: 3),
           Text(s['description'].toString(),
-              style: const TextStyle(color: Colors.white60, fontSize: 11)),
+              style: const TextStyle(color: Colors.white60, fontSize: 12)),
         ],
         if ((s['rationale'] as String?)?.isNotEmpty ?? false) ...[
           const SizedBox(height: 3),
           Text(s['rationale'].toString(),
               style: const TextStyle(
-                  color: Colors.white38,
-                  fontSize: 11,
+                  color: Colors.white60,
+                  fontSize: 12,
                   fontStyle: FontStyle.italic)),
         ],
         const SizedBox(height: 6),
@@ -3084,7 +3084,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
                           strokeWidth: 2, color: Colors.white))
                   : const Icon(Icons.check, size: 14),
               label: const Text('Annehmen & bauen',
-                  style: TextStyle(fontSize: 11)),
+                  style: TextStyle(fontSize: 12)),
               style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.green.shade700,
                   foregroundColor: Colors.white),
@@ -3096,7 +3096,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
             style: OutlinedButton.styleFrom(
                 foregroundColor: Colors.white54,
                 side: const BorderSide(color: Colors.white24)),
-            child: const Text('Ablehnen', style: TextStyle(fontSize: 11)),
+            child: const Text('Ablehnen', style: TextStyle(fontSize: 12)),
           ),
         ]),
       ]),
@@ -3143,7 +3143,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
                 style: const TextStyle(color: Colors.white, fontSize: 12)),
             if (prUrl != null)
               SelectableText(prUrl,
-                  style: TextStyle(color: widget.accentBright, fontSize: 10)),
+                  style: TextStyle(color: widget.accentBright, fontSize: 12)),
           ]),
         ),
         Container(
@@ -3153,7 +3153,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
               borderRadius: BorderRadius.circular(8)),
           child: Text(label,
               style: TextStyle(
-                  color: color, fontSize: 10, fontWeight: FontWeight.bold)),
+                  color: color, fontSize: 12, fontWeight: FontWeight.bold)),
         ),
       ]),
     );
@@ -3169,7 +3169,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
             'Für diese Welt gibt es aktuell keine direkt editierbaren Inhalte.\n'
             'Nutze die Funktions-Werkstatt, um neue Tools/Inhalte bauen zu lassen.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white38),
+            style: TextStyle(color: Colors.white60),
           ),
         ),
       );
@@ -3189,7 +3189,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
                   isExpanded: true,
                   dropdownColor: const Color(0xFF201B18),
                   hint: const Text('Auswählen …',
-                      style: TextStyle(color: Colors.white38)),
+                      style: TextStyle(color: Colors.white60)),
                   style: const TextStyle(color: Colors.white, fontSize: 13),
                   items: [
                     for (final t in _contentTables)
@@ -3218,13 +3218,13 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
           child: _activeTable == null
               ? const Center(
                   child: Text('Inhaltstyp wählen',
-                      style: TextStyle(color: Colors.white38)))
+                      style: TextStyle(color: Colors.white60)))
               : _contentLoading
                   ? const WBLoading()
                   : _rows.isEmpty
                       ? const Center(
                           child: Text('Keine Einträge',
-                              style: TextStyle(color: Colors.white38)))
+                              style: TextStyle(color: Colors.white60)))
                       : ListView.builder(
                           padding: const EdgeInsets.all(12),
                           itemCount: _rows.length,
@@ -3350,7 +3350,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
                 Text(e.key,
                     style: TextStyle(
                         color: widget.accentBright,
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 4),
                 TextField(
@@ -3406,7 +3406,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
 
   InputDecoration _deco(String? hint) => InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white24, fontSize: 12),
+        hintStyle: const TextStyle(color: Colors.white60, fontSize: 12),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
         border: WBInsetBorder(
@@ -3433,7 +3433,7 @@ class _StatusLegend extends StatelessWidget {
         decoration: BoxDecoration(color: color, shape: BoxShape.circle),
       ),
       const SizedBox(width: 4),
-      Text(label, style: const TextStyle(color: Colors.white38, fontSize: 9.5)),
+      Text(label, style: const TextStyle(color: Colors.white60, fontSize: 12)),
     ]);
   }
 }

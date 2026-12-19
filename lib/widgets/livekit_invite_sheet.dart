@@ -222,14 +222,14 @@ class _InviteSheetState extends State<_InviteSheet> {
                     decoration: InputDecoration(
                       hintText: 'Mitglied suchen...',
                       hintStyle:
-                          const TextStyle(color: Colors.white38, fontSize: 14),
+                          const TextStyle(color: Colors.white60, fontSize: 14),
                       prefixIcon:
                           Icon(Icons.search_rounded, color: accent, size: 20),
                       suffixIcon: _searchCtrl.text.isNotEmpty
                           ? IconButton(
                               tooltip: 'Leeren',
                               icon: const Icon(Icons.clear_rounded,
-                                  color: Colors.white38, size: 18),
+                                  color: Colors.white60, size: 18),
                               onPressed: () {
                                 _searchCtrl.clear();
                               },

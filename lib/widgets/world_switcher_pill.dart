@@ -160,10 +160,10 @@ class _WorldDot extends StatelessWidget {
               Text(
                 label,
                 style: GoogleFonts.inter(
-                  fontSize: 7.5,
+                  fontSize: 12,
                   fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w400,
                   color:
-                      isCurrent ? color : Colors.white.withValues(alpha: 0.38),
+                      isCurrent ? color : Colors.white.withValues(alpha: 0.6),
                   letterSpacing: 0.2,
                   height: 1.0,
                 ),

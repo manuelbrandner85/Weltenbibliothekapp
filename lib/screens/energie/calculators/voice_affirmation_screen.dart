@@ -191,7 +191,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
           style: const TextStyle(color: Colors.white),
           decoration: const InputDecoration(
             hintText: 'z.B. "Ich bin genug"',
-            hintStyle: TextStyle(color: Colors.white38),
+            hintStyle: TextStyle(color: Colors.white60),
           ),
         ),
         actions: [
@@ -357,7 +357,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
         ),
         IconButton(
           tooltip: 'Löschen',
-          icon: const Icon(Icons.delete_outline, color: Colors.white38),
+          icon: const Icon(Icons.delete_outline, color: Colors.white60),
           onPressed: () => _delete(a),
         ),
       ]),

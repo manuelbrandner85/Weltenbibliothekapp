@@ -1182,7 +1182,7 @@ class _PersonalTab extends StatelessWidget {
           const Text(
             'Tippe auf "Neu erstellen" um\ndeine eigene Meditation zu gestalten.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white38, fontSize: 14, height: 1.5),
+            style: TextStyle(color: Colors.white60, fontSize: 14, height: 1.5),
           ),
         ],
       ),
@@ -1267,7 +1267,7 @@ class _PersonalCard extends StatelessWidget {
               IconButton(
                 tooltip: 'Löschen',
                 icon: const Icon(Icons.delete_outline,
-                    color: Colors.white38, size: 20),
+                    color: Colors.white60, size: 20),
                 onPressed: () => showDialog(
                   context: context,
                   builder: (_) => WBAlertDialog(
@@ -1599,7 +1599,7 @@ class _CreatePersonalSheetState extends State<_CreatePersonalSheet> {
                 labelText: 'Absicht (freiwillig)',
                 labelStyle: const TextStyle(color: Colors.white54),
                 hintText: 'z.B. "Ich finde Frieden und Klarheit"',
-                hintStyle: const TextStyle(color: Colors.white24),
+                hintStyle: const TextStyle(color: Colors.white60),
                 filled: true,
                 fillColor: Colors.white.withValues(alpha: 0.06),
                 border: WBInsetBorder(
@@ -1730,7 +1730,7 @@ class _HistoryTab extends StatelessWidget {
                     SizedBox(height: 12),
                     Text(
                       'Noch keine Meditationen abgeschlossen.',
-                      style: TextStyle(color: Colors.white38, fontSize: 14),
+                      style: TextStyle(color: Colors.white60, fontSize: 14),
                     ),
                   ],
                 ),
@@ -1890,7 +1890,7 @@ class _SessionTile extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   dateStr,
-                  style: const TextStyle(color: Colors.white38, fontSize: 14),
+                  style: const TextStyle(color: Colors.white60, fontSize: 14),
                 ),
               ],
             ),

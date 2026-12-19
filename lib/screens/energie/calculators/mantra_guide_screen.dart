@@ -683,7 +683,7 @@ class _JournalTabState extends State<_JournalTab> {
               padding: EdgeInsets.symmetric(vertical: 30),
               child: Center(
                   child: Text('Noch keine Einträge.',
-                      style: TextStyle(color: Colors.white38))),
+                      style: TextStyle(color: Colors.white60))),
             )
           else
             ..._entries.reversed.map(_entryCard),
@@ -838,8 +838,8 @@ class _JournalTabState extends State<_JournalTab> {
                   maxLength: 100,
                   decoration: const InputDecoration(
                     hintText: '2-3 Worte: wie war es?',
-                    hintStyle: TextStyle(color: Colors.white38),
-                    counterStyle: TextStyle(color: Colors.white38),
+                    hintStyle: TextStyle(color: Colors.white60),
+                    counterStyle: TextStyle(color: Colors.white60),
                   ),
                 ),
                 const SizedBox(height: 14),

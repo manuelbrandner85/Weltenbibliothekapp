@@ -237,7 +237,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
               style: const TextStyle(color: Colors.white),
               decoration: InputDecoration(
                 hintText: 'Neuen Wert eingeben...',
-                hintStyle: const TextStyle(color: Colors.white38),
+                hintStyle: const TextStyle(color: Colors.white60),
                 filled: true,
                 fillColor: const Color(0x66000000),
                 border: WBInsetBorder(
@@ -603,7 +603,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                       Text(
                         ' / $goalValue',
                         style: const TextStyle(
-                            color: Colors.white38, fontSize: 16),
+                            color: Colors.white60, fontSize: 16),
                       ),
                     ],
                   ),
@@ -620,7 +620,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                   const SizedBox(height: 6),
                   Text(
                     '${(myProgressFraction * 100).toStringAsFixed(0)} % erreicht',
-                    style: const TextStyle(color: Colors.white38, fontSize: 14),
+                    style: const TextStyle(color: Colors.white60, fontSize: 14),
                   ),
                 ],
               ),
@@ -739,7 +739,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
           // Wert
           Text(
             '$currentValue/$goalValue',
-            style: const TextStyle(color: Colors.white38, fontSize: 14),
+            style: const TextStyle(color: Colors.white60, fontSize: 14),
           ),
         ],
       ),

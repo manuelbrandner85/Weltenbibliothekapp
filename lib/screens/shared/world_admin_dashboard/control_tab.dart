@@ -293,7 +293,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
 
   InputDecoration _inputDeco(String hint) => InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white30),
+        hintStyle: const TextStyle(color: Colors.white60),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
         border: WBInsetBorder(
@@ -392,15 +392,15 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
                       if (_flagMeaning(key) != null)
                         Text(_flagMeaning(key)!,
                             style: const TextStyle(
-                                color: Colors.white60, fontSize: 11)),
+                                color: Colors.white60, fontSize: 12)),
                       if (world != null)
                         Text('Welt: $world',
                             style: const TextStyle(
-                                color: Colors.white38, fontSize: 10)),
+                                color: Colors.white60, fontSize: 12)),
                       if (value != null && value.isNotEmpty)
                         Text(value,
                             style: const TextStyle(
-                                color: Colors.white54, fontSize: 11)),
+                                color: Colors.white54, fontSize: 12)),
                     ])),
                 if (isRoot && (isMaintenance || isBanner))
                   IconButton(
@@ -429,7 +429,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
                     child: Text(enabled ? 'An' : 'Aus',
                         style: TextStyle(
                           color: enabled ? Colors.greenAccent : Colors.white38,
-                          fontSize: 11,
+                          fontSize: 12,
                         )),
                   ),
               ]),
@@ -687,7 +687,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
 
   InputDecoration _inputDeco(String hint) => InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white30),
+        hintStyle: const TextStyle(color: Colors.white60),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
         border: WBInsetBorder(
@@ -743,7 +743,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
                               fontSize: 13)),
                       Text(body,
                           style: const TextStyle(
-                              color: Colors.white54, fontSize: 11),
+                              color: Colors.white54, fontSize: 12),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis),
                       const SizedBox(height: 4),
@@ -751,27 +751,27 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
                         if (runAt.isNotEmpty)
                           Text(_fmtTs(runAt),
                               style: const TextStyle(
-                                  color: Colors.white38, fontSize: 10)),
+                                  color: Colors.white60, fontSize: 12)),
                         if (world != null)
                           Text('[$world]',
                               style: const TextStyle(
-                                  color: Colors.white38, fontSize: 10)),
+                                  color: Colors.white60, fontSize: 12)),
                         if (push)
                           const Text('[Push]',
                               style: TextStyle(
-                                  color: Colors.orangeAccent, fontSize: 10)),
+                                  color: Colors.orangeAccent, fontSize: 12)),
                         Text(sent ? 'Gesendet' : 'Ausstehend',
                             style: TextStyle(
                                 color:
                                     sent ? Colors.white30 : Colors.greenAccent,
-                                fontSize: 10)),
+                                fontSize: 12)),
                       ]),
                     ])),
                 if (!sent)
                   IconButton(
                     tooltip: 'Löschen',
                     icon: const Icon(Icons.delete_outline_rounded,
-                        color: Colors.white30, size: 18),
+                        color: Colors.white60, size: 18),
                     onPressed: () => _delete(id),
                     padding: EdgeInsets.zero,
                     constraints:
@@ -785,7 +785,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
                 child: Padding(
               padding: EdgeInsets.all(24),
               child: Text('Keine Ankündigungen geplant',
-                  style: TextStyle(color: Colors.white38)),
+                  style: TextStyle(color: Colors.white60)),
             )),
           const SizedBox(height: 80),
         ],
@@ -969,11 +969,11 @@ class _ContentQueuePanelState extends State<_ContentQueuePanel> {
                   if (category != null)
                     Text('Kategorie: $category',
                         style: const TextStyle(
-                            color: Colors.white38, fontSize: 10)),
+                            color: Colors.white60, fontSize: 12)),
                   if (worlds.isNotEmpty)
                     Text('Welten: $worlds',
                         style: const TextStyle(
-                            color: Colors.white38, fontSize: 10)),
+                            color: Colors.white60, fontSize: 12)),
                   const SizedBox(height: 6),
                   Row(children: [
                     Expanded(
@@ -981,7 +981,7 @@ class _ContentQueuePanelState extends State<_ContentQueuePanel> {
                         onPressed: _processing ? null : () => _confirm(id),
                         icon: const Icon(Icons.check_rounded, size: 14),
                         label: const Text('Freischalten',
-                            style: TextStyle(fontSize: 11)),
+                            style: TextStyle(fontSize: 12)),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: Colors.greenAccent,
                           side: const BorderSide(color: Colors.green),
@@ -995,7 +995,7 @@ class _ContentQueuePanelState extends State<_ContentQueuePanel> {
                         onPressed: _processing ? null : () => _reject(id),
                         icon: const Icon(Icons.close_rounded, size: 14),
                         label: const Text('Ablehnen',
-                            style: TextStyle(fontSize: 11)),
+                            style: TextStyle(fontSize: 12)),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: Colors.redAccent,
                           side: const BorderSide(color: Colors.red),

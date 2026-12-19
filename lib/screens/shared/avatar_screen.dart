@@ -22,7 +22,7 @@ const Color _kVorhang = Color(0xFFEBBE3A);
 const Color _kUrsprung = Color(0xFF00E9BB);
 const Color _kBg = Color(0xFF100E0C);
 const Color _kSurface = Color(0xFF201B18);
-const Color _kTextMuted = Color(0xFF6B7280);
+const Color _kTextMuted = Color(0xFF9CA3AF);
 
 // ── EVOLUTIONSSTUFE ──────────────────────────────────────────────────────
 

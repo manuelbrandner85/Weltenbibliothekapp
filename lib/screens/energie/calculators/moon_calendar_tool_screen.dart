@@ -1129,7 +1129,7 @@ class _RitualsTabState extends State<_RitualsTab> {
                         Text(
                           wbErrorText(snap.error),
                           style: const TextStyle(
-                              color: Colors.white38, fontSize: 14),
+                              color: Colors.white60, fontSize: 14),
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 16),
@@ -1762,14 +1762,14 @@ class _NewEntrySheetState extends State<_NewEntrySheet> {
             decoration: InputDecoration(
               hintText:
                   'Was bewegt dich heute? Träume, Gedanken, Ritual-Erlebnisse…',
-              hintStyle: const TextStyle(color: Colors.white38),
+              hintStyle: const TextStyle(color: Colors.white60),
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.06),
               border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide.none,
               ),
-              counterStyle: const TextStyle(color: Colors.white38),
+              counterStyle: const TextStyle(color: Colors.white60),
             ),
           ),
           const SizedBox(height: 8),

@@ -157,7 +157,7 @@ class _UpdateHistoryScreenState extends State<UpdateHistoryScreen> {
                 'Releases und OTA-Patches erscheinen hier\nnach dem nächsten Workflow-Run.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.35),
+                  color: Colors.white.withValues(alpha: 0.6),
                   fontSize: 14,
                   height: 1.5,
                 ),
@@ -279,7 +279,7 @@ class _UpdateHistoryScreenState extends State<UpdateHistoryScreen> {
                 if (dateStr != null)
                   Text(dateStr,
                       style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.4),
+                          color: Colors.white.withValues(alpha: 0.6),
                           fontSize: 14)),
               ],
             ),
@@ -297,7 +297,7 @@ class _UpdateHistoryScreenState extends State<UpdateHistoryScreen> {
                   const SizedBox(width: 4),
                   Text('CI-Run',
                       style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.3),
+                          color: Colors.white.withValues(alpha: 0.6),
                           fontSize: 14)),
                 ],
               ),

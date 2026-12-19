@@ -120,7 +120,7 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
               ),
               IconButton(
                 tooltip: 'Schließen',
-                icon: const Icon(Icons.close_rounded, color: Colors.white38),
+                icon: const Icon(Icons.close_rounded, color: Colors.white60),
                 onPressed: () => Navigator.pop(ctx),
               ),
             ]),
@@ -226,7 +226,7 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
                     Text(
                       '${_fmtDate(wMap['created_at'])} · ${wMap['admin_username'] ?? 'Admin'}',
                       style:
-                          const TextStyle(color: Colors.white38, fontSize: 10),
+                          const TextStyle(color: Colors.white60, fontSize: 12),
                     ),
                   ]),
             );
@@ -249,7 +249,7 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
                 Expanded(
                   child: Text(
                     '${aMap['action'] ?? '–'} · ${aMap['admin_username'] ?? 'Admin'} · ${_fmtDate(aMap['created_at'])}',
-                    style: const TextStyle(color: Colors.white54, fontSize: 11),
+                    style: const TextStyle(color: Colors.white54, fontSize: 12),
                   ),
                 ),
               ]),
@@ -305,7 +305,7 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
           const SizedBox(height: 6),
           const Text(
             'Jeder Klick wird im Audit-Log erfasst. Snapshot ist schreibgeschützt.',
-            style: TextStyle(color: Colors.white38, fontSize: 10),
+            style: TextStyle(color: Colors.white60, fontSize: 12),
           ),
         ],
       ],
@@ -335,7 +335,7 @@ class _DetailStat extends StatelessWidget {
                 style: TextStyle(
                     color: color, fontWeight: FontWeight.bold, fontSize: 14)),
             Text(label,
-                style: const TextStyle(color: Colors.white38, fontSize: 10)),
+                style: const TextStyle(color: Colors.white60, fontSize: 12)),
           ]),
         ),
       );
@@ -353,10 +353,10 @@ class _DetailRow extends StatelessWidget {
           Icon(icon, size: 13, color: Colors.white24),
           const SizedBox(width: 6),
           Text('$label: ',
-              style: const TextStyle(color: Colors.white38, fontSize: 11)),
+              style: const TextStyle(color: Colors.white60, fontSize: 12)),
           Expanded(
             child: Text(value,
-                style: const TextStyle(color: Colors.white60, fontSize: 11),
+                style: const TextStyle(color: Colors.white60, fontSize: 12),
                 overflow: TextOverflow.ellipsis),
           ),
         ]),

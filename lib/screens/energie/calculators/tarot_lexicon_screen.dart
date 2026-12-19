@@ -126,13 +126,13 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
       style: const TextStyle(color: Colors.white, fontSize: 14),
       decoration: InputDecoration(
         hintText: 'Karte oder Stichwort suchen...',
-        hintStyle: const TextStyle(color: Colors.white38, fontSize: 14),
+        hintStyle: const TextStyle(color: Colors.white60, fontSize: 14),
         prefixIcon: const Icon(Icons.search_rounded, color: Colors.white38),
         suffixIcon: _search.isEmpty
             ? null
             : IconButton(
                 tooltip: 'Leeren',
-                icon: const Icon(Icons.clear_rounded, color: Colors.white38),
+                icon: const Icon(Icons.clear_rounded, color: Colors.white60),
                 onPressed: () {
                   _searchCtrl.clear();
                   setState(() => _search = '');
@@ -202,7 +202,7 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
     if (list.isEmpty) {
       return const Center(
         child: Text('Keine Treffer.',
-            style: TextStyle(color: Colors.white38, fontSize: 14)),
+            style: TextStyle(color: Colors.white60, fontSize: 14)),
       );
     }
     return ListView.builder(

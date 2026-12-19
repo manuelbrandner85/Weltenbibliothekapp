@@ -506,7 +506,7 @@ class _AdditionalSourcesScreenState extends State<AdditionalSourcesScreen> {
         decoration: InputDecoration(
           hintText: 'Archiv oder Quelle suchen',
           hintStyle: TextStyle(
-            color: Colors.white.withValues(alpha: 0.4),
+            color: Colors.white.withValues(alpha: 0.6),
             fontSize: 14,
           ),
           prefixIcon:

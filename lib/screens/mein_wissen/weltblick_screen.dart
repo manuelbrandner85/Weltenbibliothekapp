@@ -356,7 +356,7 @@ class _WeltblickScreenState extends State<WeltblickScreen> {
             ...inhalt(d),
           const SizedBox(height: 8),
           Text('Quelle: $quelle',
-              style: const TextStyle(color: Colors.white38, fontSize: 12)),
+              style: const TextStyle(color: Colors.white60, fontSize: 12)),
         ],
       ),
     );

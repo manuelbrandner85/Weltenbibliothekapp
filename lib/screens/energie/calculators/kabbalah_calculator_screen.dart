@@ -287,7 +287,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                   child: Text(
                     'Tippe auf einen Kreis, dann steht hier, was er bedeutet.',
                     style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.4),
+                      color: Colors.white.withValues(alpha: 0.6),
                       fontSize: 14,
                     ),
                     textAlign: TextAlign.center,
@@ -525,7 +525,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
             child: Text(
               label,
               style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.4),
+                color: Colors.white.withValues(alpha: 0.6),
                 fontSize: 14,
               ),
             ),

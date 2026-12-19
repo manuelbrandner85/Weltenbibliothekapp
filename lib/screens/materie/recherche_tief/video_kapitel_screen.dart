@@ -147,7 +147,7 @@ class _VideoKapitelScreenState extends State<VideoKapitelScreen> {
             style: const TextStyle(color: Colors.white, fontSize: 14),
             decoration: const InputDecoration(
               hintText: '0:00 Willkommen …\n0:42 Heute geht es um …',
-              hintStyle: TextStyle(color: Colors.white38),
+              hintStyle: TextStyle(color: Colors.white60),
               filled: true,
               fillColor: rtCard,
               border: OutlineInputBorder(),

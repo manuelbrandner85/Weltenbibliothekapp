@@ -775,7 +775,7 @@ class _GodModeTabState extends State<_GodModeTab>
                 eigeneWorte.isEmpty
                     ? 'Genau diese Worte bekommt Claude.'
                     : 'Claude bekommt deine eigenen Worte aus dem Gespräch und diese Zusammenfassung.',
-                style: const TextStyle(color: Colors.white38, fontSize: 11)),
+                style: const TextStyle(color: Colors.white60, fontSize: 12)),
             const SizedBox(height: 12),
             TextField(
               controller: titleCtrl,
@@ -808,7 +808,7 @@ class _GodModeTabState extends State<_GodModeTab>
                           ? 'Claude baut sofort. Du siehst danach die Vorschau.'
                           : 'Claude schreibt zuerst einen Plan und fragt nach.',
                       style: const TextStyle(
-                          color: Colors.white38, fontSize: 11.5)),
+                          color: Colors.white60, fontSize: 12)),
                 ),
                 Row(children: [
                   TextButton.icon(
@@ -922,7 +922,7 @@ class _GodModeTabState extends State<_GodModeTab>
                 ),
                 icon: const Icon(Icons.account_tree_outlined, size: 15),
                 label: const Text('Als Epic zerlegen',
-                    style: TextStyle(fontSize: 11.5)),
+                    style: TextStyle(fontSize: 12)),
                 style: TextButton.styleFrom(foregroundColor: _ab),
               ),
             ),
@@ -1017,7 +1017,7 @@ class _GodModeTabState extends State<_GodModeTab>
                             ? null
                             : Text(subs[i].description,
                                 style: const TextStyle(
-                                    color: Colors.white54, fontSize: 11.5)),
+                                    color: Colors.white54, fontSize: 12)),
                       ),
                     const SizedBox(height: 10),
                     SizedBox(
@@ -1079,7 +1079,7 @@ class _GodModeTabState extends State<_GodModeTab>
 
   InputDecoration _editDecoration(String hint) => InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white30, fontSize: 12),
+        hintStyle: const TextStyle(color: Colors.white60, fontSize: 12),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
         border: WBInsetBorder(
@@ -1278,7 +1278,7 @@ class _GodModeTabState extends State<_GodModeTab>
             ),
             Text(
               'Claude plant, fragt nach, baut und zeigt dir die Vorschau',
-              style: TextStyle(color: Colors.white54, fontSize: 11),
+              style: TextStyle(color: Colors.white54, fontSize: 12),
             ),
           ]),
         ),
@@ -1292,7 +1292,7 @@ class _GodModeTabState extends State<_GodModeTab>
             'ROOT ONLY',
             style: TextStyle(
                 color: _ab,
-                fontSize: 9.5,
+                fontSize: 12,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.2),
           ),
@@ -1311,7 +1311,7 @@ class _GodModeTabState extends State<_GodModeTab>
             onPressed: _clearChat,
             icon: const Icon(Icons.delete_outline_rounded, size: 15),
             label:
-                const Text('Verlauf löschen', style: TextStyle(fontSize: 11)),
+                const Text('Verlauf löschen', style: TextStyle(fontSize: 12)),
             style: TextButton.styleFrom(foregroundColor: Colors.white38),
           ),
         ),
@@ -1354,7 +1354,7 @@ class _GodModeTabState extends State<_GodModeTab>
             'oder "Der Login hängt manchmal -- bitte prüfen"',
             textAlign: TextAlign.center,
             style:
-                TextStyle(color: Colors.white38, fontSize: 12.5, height: 1.5),
+                TextStyle(color: Colors.white60, fontSize: 12.5, height: 1.5),
           ),
         ),
       ],
@@ -1393,7 +1393,7 @@ class _GodModeTabState extends State<_GodModeTab>
                   Text('Assistent',
                       style: TextStyle(
                           color: _ab,
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold)),
                 ]),
               ),
@@ -1424,7 +1424,7 @@ class _GodModeTabState extends State<_GodModeTab>
               child: CircularProgressIndicator(strokeWidth: 2, color: _ab)),
           const SizedBox(width: 10),
           const Text('denkt nach ...',
-              style: TextStyle(color: Colors.white38, fontSize: 12)),
+              style: TextStyle(color: Colors.white60, fontSize: 12)),
         ]),
       ),
     );
@@ -1516,7 +1516,7 @@ class _GodModeTabState extends State<_GodModeTab>
               style: const TextStyle(color: Colors.white, fontSize: 14),
               decoration: InputDecoration(
                 hintText: 'Auftrag beschreiben ...',
-                hintStyle: const TextStyle(color: Colors.white30, fontSize: 13),
+                hintStyle: const TextStyle(color: Colors.white60, fontSize: 13),
                 filled: true,
                 fillColor: Colors.white.withValues(alpha: 0.05),
                 contentPadding:
@@ -1529,9 +1529,9 @@ class _GodModeTabState extends State<_GodModeTab>
           ),
           const SizedBox(width: 6),
           // Batch2: Screenshot-zu-Auftrag
-          GestureDetector(
+          GestureDetector(behavior: HitTestBehavior.opaque, 
             onTap: _visionBusy ? null : _pickScreenshot,
-            child: Container(
+            child: Padding(padding: const EdgeInsets.all(2), child: Container(
               width: 44,
               height: 44,
               decoration: BoxDecoration(
@@ -1544,13 +1544,13 @@ class _GodModeTabState extends State<_GodModeTab>
                       child: CircularProgressIndicator(strokeWidth: 2))
                   : const Icon(Icons.image_search_rounded,
                       color: Colors.white60, size: 20),
-            ),
+            )),
           ),
           const SizedBox(width: 6),
           // C3: Voice-Input
-          GestureDetector(
+          GestureDetector(behavior: HitTestBehavior.opaque, 
             onTap: _toggleVoiceInput,
-            child: Container(
+            child: Padding(padding: const EdgeInsets.all(2), child: Container(
               width: 44,
               height: 44,
               decoration: BoxDecoration(
@@ -1564,12 +1564,12 @@ class _GodModeTabState extends State<_GodModeTab>
                 color: _isListening ? Colors.white : Colors.white60,
                 size: 20,
               ),
-            ),
+            )),
           ),
           const SizedBox(width: 8),
-          GestureDetector(
+          GestureDetector(behavior: HitTestBehavior.opaque, 
             onTap: _chatBusy ? null : _sendChat,
-            child: Container(
+            child: Padding(padding: const EdgeInsets.all(2), child: Container(
               width: 44,
               height: 44,
               decoration: BoxDecoration(
@@ -1582,7 +1582,7 @@ class _GodModeTabState extends State<_GodModeTab>
                       : Icons.send_rounded,
                   color: Colors.white,
                   size: 20),
-            ),
+            )),
           ),
         ]),
       ]),
@@ -1625,7 +1625,7 @@ class _GodModeTabState extends State<_GodModeTab>
                   ),
                   child: Text(p.$1,
                       style:
-                          const TextStyle(color: Colors.white60, fontSize: 11)),
+                          const TextStyle(color: Colors.white60, fontSize: 12)),
                 ),
               ),
             );
@@ -1664,7 +1664,7 @@ class _GodModeTabState extends State<_GodModeTab>
               child: Text(
                 'Multi-Modell-Voting (2 KIs + Judge, langsamer, bessere Auswahl)',
                 style: TextStyle(
-                    color: _vote ? _ab : Colors.white54, fontSize: 11.5),
+                    color: _vote ? _ab : Colors.white54, fontSize: 12),
               ),
             ),
             Switch(
@@ -1716,7 +1716,7 @@ class _GodModeTabState extends State<_GodModeTab>
             child: Center(
               child: Text(
                 'Noch keine Vorschläge -- oben "Generieren" tippen.',
-                style: TextStyle(color: Colors.white38, fontSize: 13),
+                style: TextStyle(color: Colors.white60, fontSize: 13),
               ),
             ),
           ),
@@ -1753,7 +1753,7 @@ class _GodModeTabState extends State<_GodModeTab>
       Expanded(
         child: Text(label,
             style: const TextStyle(
-                color: color, fontSize: 11, fontWeight: FontWeight.w500)),
+                color: color, fontSize: 12, fontWeight: FontWeight.w500)),
       ),
     ]);
   }
@@ -1787,7 +1787,7 @@ class _GodModeTabState extends State<_GodModeTab>
                 ),
                 child: Text(c.$2,
                     style: TextStyle(
-                        color: sel ? _ab : Colors.white54, fontSize: 11)),
+                        color: sel ? _ab : Colors.white54, fontSize: 12)),
               ),
             ),
           );
@@ -1829,7 +1829,7 @@ class _GodModeTabState extends State<_GodModeTab>
           const Text('NEU GELERNTE BEREICHE',
               style: TextStyle(
                   color: Colors.tealAccent,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1.2)),
         ]),
@@ -1846,7 +1846,7 @@ class _GodModeTabState extends State<_GodModeTab>
                 ),
                 child: Text(t,
                     style: const TextStyle(
-                        color: Colors.tealAccent, fontSize: 11)),
+                        color: Colors.tealAccent, fontSize: 12)),
               );
             }).toList()),
       ]),
@@ -1887,7 +1887,7 @@ class _GodModeTabState extends State<_GodModeTab>
                 ),
                 child: Text(e.$2,
                     style: TextStyle(
-                        color: sel ? _ab : Colors.white54, fontSize: 11.5)),
+                        color: sel ? _ab : Colors.white54, fontSize: 12)),
               ),
             ),
           );
@@ -1927,7 +1927,7 @@ class _GodModeTabState extends State<_GodModeTab>
                 ),
                 child: Text(e.$2,
                     style: TextStyle(
-                        color: sel ? _ab : Colors.white54, fontSize: 11.5)),
+                        color: sel ? _ab : Colors.white54, fontSize: 12)),
               ),
             ),
           );
@@ -1954,7 +1954,7 @@ class _GodModeTabState extends State<_GodModeTab>
           _miniBadge(s.categoryLabel, Colors.white24),
           const Spacer(),
           // I1: Mehrfachauswahl fuer Sammel-Bauen.
-          GestureDetector(
+          GestureDetector(behavior: HitTestBehavior.opaque, 
             onTap: () => setState(() {
               if (_selectedTitles.contains(s.title)) {
                 _selectedTitles.remove(s.title);
@@ -1962,22 +1962,22 @@ class _GodModeTabState extends State<_GodModeTab>
                 _selectedTitles.add(s.title);
               }
             }),
-            child: Icon(
+            child: Padding(padding: const EdgeInsets.all(15), child: Icon(
               _selectedTitles.contains(s.title)
                   ? Icons.check_box_rounded
                   : Icons.check_box_outline_blank_rounded,
               size: 18,
               color: _selectedTitles.contains(s.title) ? _ab : Colors.white30,
-            ),
+            )),
           ),
           const SizedBox(width: 8),
-          GestureDetector(
+          GestureDetector(behavior: HitTestBehavior.opaque, 
             onTap: () => _toggleSaved(s.title),
-            child: Icon(
+            child: Padding(padding: const EdgeInsets.all(15), child: Icon(
               saved ? Icons.star_rounded : Icons.star_outline_rounded,
               size: 18,
               color: saved ? Colors.amber : Colors.white30,
-            ),
+            )),
           ),
         ]),
         const SizedBox(height: 6),
@@ -2020,12 +2020,12 @@ class _GodModeTabState extends State<_GodModeTab>
                       text: 'Warum: ',
                       style: TextStyle(
                           color: Colors.amberAccent,
-                          fontSize: 11.5,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold)),
                   TextSpan(
                       text: s.reason,
                       style: const TextStyle(
-                          color: Colors.white54, fontSize: 11.5, height: 1.4)),
+                          color: Colors.white54, fontSize: 12, height: 1.4)),
                 ])),
               ),
             ]),
@@ -2037,12 +2037,12 @@ class _GodModeTabState extends State<_GodModeTab>
           child: TextButton.icon(
             onPressed: () => _showPlan(s),
             icon: const Icon(Icons.account_tree_outlined, size: 14),
-            label: const Text('Plan ansehen', style: TextStyle(fontSize: 11.5)),
+            label: const Text('Plan ansehen', style: TextStyle(fontSize: 12)),
             style: TextButton.styleFrom(
               foregroundColor: Colors.white54,
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               minimumSize: Size.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              tapTargetSize: MaterialTapTargetSize.padded,
             ),
           ),
         ),
@@ -2141,7 +2141,7 @@ class _GodModeTabState extends State<_GodModeTab>
                   'Noch keine Bereiche -- generiere KI-Ideen,\ndann lernt die KI automatisch dazu.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                      color: Colors.white38, fontSize: 12.5, height: 1.5),
+                      color: Colors.white60, fontSize: 12.5, height: 1.5),
                 ),
               ),
             )
@@ -2177,7 +2177,7 @@ class _GodModeTabState extends State<_GodModeTab>
               t.isAi
                   ? 'Selbst gelernt  ·  ${t.hitCount}x vorgeschlagen'
                   : 'Manuell angelegt',
-              style: const TextStyle(color: Colors.white38, fontSize: 10.5),
+              style: const TextStyle(color: Colors.white60, fontSize: 12),
             ),
           ]),
         ),
@@ -2193,14 +2193,14 @@ class _GodModeTabState extends State<_GodModeTab>
         IconButton(
           tooltip: 'Archivieren',
           icon: const Icon(Icons.archive_outlined,
-              size: 17, color: Colors.white30),
+              size: 17, color: Colors.white60),
           onPressed: () => _archiveTopic(t),
         ),
         // B1: umbenennen / zusammenfuehren.
         PopupMenuButton<String>(
           tooltip: 'Mehr',
           icon: const Icon(Icons.more_vert_rounded,
-              size: 17, color: Colors.white30),
+              size: 17, color: Colors.white60),
           color: const Color(0xFF201B18),
           onSelected: (v) {
             if (v == 'rename') {
@@ -2341,7 +2341,7 @@ class _GodModeTabState extends State<_GodModeTab>
               ? Center(
                   child: Text(
                     'Noch keine Aufträge.',
-                    style: TextStyle(color: Colors.white38, fontSize: 13),
+                    style: TextStyle(color: Colors.white60, fontSize: 13),
                   ),
                 )
               : Column(children: [
@@ -2355,7 +2355,7 @@ class _GodModeTabState extends State<_GodModeTab>
                         return Center(
                           child: Text('Kein Auftrag in diesem Filter.',
                               style: TextStyle(
-                                  color: Colors.white38, fontSize: 13)),
+                                  color: Colors.white60, fontSize: 13)),
                         );
                       }
                       return ListView.builder(
@@ -2413,7 +2413,7 @@ class _GodModeTabState extends State<_GodModeTab>
           Text('HÄUFIGE FEHLER (CRASH-GETRIEBEN)',
               style: TextStyle(
                   color: Colors.red.shade200,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1.2)),
         ]),
@@ -2440,7 +2440,7 @@ class _GodModeTabState extends State<_GodModeTab>
                 [c.library, c.context].where((s) => s.isNotEmpty).join(' · '),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Colors.white38, fontSize: 10.5),
+                style: const TextStyle(color: Colors.white60, fontSize: 12),
               ),
           ]),
         ),
@@ -2448,12 +2448,12 @@ class _GodModeTabState extends State<_GodModeTab>
         TextButton.icon(
           onPressed: _submitting ? null : () => _fixCrash(c),
           icon: const Icon(Icons.build_rounded, size: 13),
-          label: const Text('Fix', style: TextStyle(fontSize: 11)),
+          label: const Text('Fix', style: TextStyle(fontSize: 12)),
           style: TextButton.styleFrom(
             foregroundColor: Colors.amberAccent,
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             minimumSize: Size.zero,
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            tapTargetSize: MaterialTapTargetSize.padded,
           ),
         ),
       ]),
@@ -2494,7 +2494,7 @@ class _GodModeTabState extends State<_GodModeTab>
           const Text('APP-ABDECKUNG',
               style: TextStyle(
                   color: Colors.white,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1.4)),
         ]),
@@ -2527,19 +2527,19 @@ class _GodModeTabState extends State<_GodModeTab>
             const SizedBox(height: 2),
             Text(
               '${a.screens} Screens  ·  ${a.requests} Aufträge',
-              style: const TextStyle(color: Colors.white38, fontSize: 10.5),
+              style: const TextStyle(color: Colors.white60, fontSize: 12),
             ),
           ]),
         ),
         TextButton.icon(
           onPressed: () => _ideasForArea(a.key),
           icon: const Icon(Icons.auto_awesome_rounded, size: 13),
-          label: const Text('Ideen', style: TextStyle(fontSize: 11)),
+          label: const Text('Ideen', style: TextStyle(fontSize: 12)),
           style: TextButton.styleFrom(
             foregroundColor: _ab,
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             minimumSize: Size.zero,
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            tapTargetSize: MaterialTapTargetSize.padded,
           ),
         ),
       ]),
@@ -2584,7 +2584,7 @@ class _GodModeTabState extends State<_GodModeTab>
           const Text('PIPELINE',
               style: TextStyle(
                   color: Colors.white,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1.4)),
         ]),
@@ -2604,7 +2604,7 @@ class _GodModeTabState extends State<_GodModeTab>
           const SizedBox(height: 8),
           Text(_repo.modelNote,
               style: const TextStyle(
-                  color: Colors.white38, fontSize: 10, height: 1.4)),
+                  color: Colors.white60, fontSize: 12, height: 1.4)),
         ],
       ]),
     );
@@ -2652,8 +2652,8 @@ class _GodModeTabState extends State<_GodModeTab>
           const SizedBox(height: 8),
           const Text('KI-PROVIDER',
               style: TextStyle(
-                  color: Colors.white38,
-                  fontSize: 9,
+                  color: Colors.white60,
+                  fontSize: 12,
                   letterSpacing: 1.5,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
@@ -2672,8 +2672,8 @@ class _GodModeTabState extends State<_GodModeTab>
                 ),
                 child: Text('${on ? '●' : '○'} ${e.key}',
                     style: TextStyle(
-                        color: on ? Colors.greenAccent : Colors.white38,
-                        fontSize: 10.5)),
+                        color: on ? Colors.greenAccent : Colors.white60,
+                        fontSize: 12)),
               );
             }).toList(),
           ),
@@ -2698,7 +2698,7 @@ class _GodModeTabState extends State<_GodModeTab>
         const Padding(
           padding: EdgeInsets.only(bottom: 8),
           child:
-              Text('—', style: TextStyle(color: Colors.white24, fontSize: 12)),
+              Text('—', style: TextStyle(color: Colors.white60, fontSize: 12)),
         )
       else
         ...items.map((e) => InkWell(
@@ -2724,7 +2724,7 @@ class _GodModeTabState extends State<_GodModeTab>
                     Text(e.meta,
                         style: TextStyle(
                             color: accent.withValues(alpha: 0.8),
-                            fontSize: 10)),
+                            fontSize: 12)),
                   ],
                   if (e.url.isNotEmpty)
                     const Padding(
@@ -2787,7 +2787,7 @@ class _GodModeTabState extends State<_GodModeTab>
                 ),
                 child: Text(c.$2,
                     style: TextStyle(
-                        color: sel ? _ab : Colors.white54, fontSize: 11)),
+                        color: sel ? _ab : Colors.white54, fontSize: 12)),
               ),
             ),
           );
@@ -2806,7 +2806,7 @@ class _GodModeTabState extends State<_GodModeTab>
           onPressed: _showRoadmap,
           icon: const Icon(Icons.timeline_rounded, size: 15),
           label: const Text('Roadmap & Priorisierung',
-              style: TextStyle(fontSize: 11.5)),
+              style: TextStyle(fontSize: 12)),
           style: TextButton.styleFrom(foregroundColor: _ab),
         ),
       ),
@@ -2848,7 +2848,7 @@ class _GodModeTabState extends State<_GodModeTab>
                   const SizedBox(height: 4),
                   const Text(
                     'KI-Priorisierung der offenen Aufträge (Quick-Wins zuerst, Epics).',
-                    style: TextStyle(color: Colors.white38, fontSize: 11),
+                    style: TextStyle(color: Colors.white60, fontSize: 12),
                   ),
                   const SizedBox(height: 14),
                   if (snap.connectionState != ConnectionState.done)
@@ -2888,13 +2888,13 @@ class _GodModeTabState extends State<_GodModeTab>
       child: Row(children: [
         Text(
           '${_requests.length} Aufträge',
-          style: const TextStyle(color: Colors.white38, fontSize: 11.5),
+          style: const TextStyle(color: Colors.white60, fontSize: 12),
         ),
         const Spacer(),
         TextButton.icon(
           onPressed: _showRules,
           icon: const Icon(Icons.checklist, size: 15),
-          label: const Text('Regeln', style: TextStyle(fontSize: 11.5)),
+          label: const Text('Regeln', style: TextStyle(fontSize: 12)),
           style: TextButton.styleFrom(
             foregroundColor: Colors.white54,
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -2905,7 +2905,7 @@ class _GodModeTabState extends State<_GodModeTab>
             onPressed: _confirmClearDone,
             icon: const Icon(Icons.delete_sweep_outlined, size: 15),
             label: const Text('Erledigte löschen',
-                style: TextStyle(fontSize: 11.5)),
+                style: TextStyle(fontSize: 12)),
             style: TextButton.styleFrom(
               foregroundColor: Colors.white38,
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -3032,7 +3032,7 @@ class _GodModeTabState extends State<_GodModeTab>
               child: Text(st.label,
                   style: TextStyle(
                       color: st.color,
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.bold)),
             ),
           ]),
@@ -3044,7 +3044,7 @@ class _GodModeTabState extends State<_GodModeTab>
               child: Text(
                 '${r.isAi ? '🤖 KI' : (r.isChat ? '💬 Chat' : '👤 Manuell')}  ·  ${r.categoryLabel}',
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Colors.white38, fontSize: 11),
+                style: const TextStyle(color: Colors.white60, fontSize: 12),
               ),
             ),
             const Spacer(),
@@ -3071,7 +3071,7 @@ class _GodModeTabState extends State<_GodModeTab>
                 Expanded(
                   child: Text(_humanError(r.error!),
                       style:
-                          TextStyle(color: Colors.red.shade300, fontSize: 11)),
+                          TextStyle(color: Colors.red.shade300, fontSize: 12)),
                 ),
               ]),
             ),
@@ -3092,13 +3092,13 @@ class _GodModeTabState extends State<_GodModeTab>
                         ),
                 icon: const Icon(Icons.edit_rounded, size: 14),
                 label:
-                    const Text('Bearbeiten', style: TextStyle(fontSize: 11.5)),
+                    const Text('Bearbeiten', style: TextStyle(fontSize: 12)),
                 style: TextButton.styleFrom(
                   foregroundColor: _ab,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   minimumSize: Size.zero,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  tapTargetSize: MaterialTapTargetSize.padded,
                 ),
               ),
             if (isFailed) const SizedBox(width: 6),
@@ -3111,7 +3111,7 @@ class _GodModeTabState extends State<_GodModeTab>
                         height: 12,
                         child: CircularProgressIndicator(strokeWidth: 2))
                     : const Icon(Icons.refresh_rounded, size: 14),
-                label: const Text('Nochmal', style: TextStyle(fontSize: 11.5)),
+                label: const Text('Nochmal', style: TextStyle(fontSize: 12)),
                 style: TextButton.styleFrom(
                   foregroundColor: Colors.amberAccent,
                   padding:
@@ -3124,11 +3124,11 @@ class _GodModeTabState extends State<_GodModeTab>
             IconButton(
               tooltip: 'Löschen',
               icon: const Icon(Icons.delete_outline_rounded, size: 17),
-              color: Colors.white24,
+              color: Colors.white60,
               onPressed: () => _deleteRequest(r),
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-              visualDensity: VisualDensity.compact,
+              visualDensity: VisualDensity.standard,
             ),
           ]),
         ]),
@@ -3160,7 +3160,7 @@ class _GodModeTabState extends State<_GodModeTab>
         Text('$p %  ·  $step',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(color: Colors.white38, fontSize: 10.5)),
+            style: const TextStyle(color: Colors.white60, fontSize: 12)),
       ]),
     );
   }
@@ -3227,7 +3227,7 @@ class _GodModeTabState extends State<_GodModeTab>
               _sectionLabel(Icons.checklist, 'PROJEKTREGELN'),
               const SizedBox(height: 6),
               const Text('Claude hält sich bei jedem Auftrag an diese Regeln.',
-                  style: TextStyle(color: Colors.white38, fontSize: 11.5)),
+                  style: TextStyle(color: Colors.white60, fontSize: 12)),
               const SizedBox(height: 10),
               ConstrainedBox(
                 constraints: BoxConstraints(
@@ -3248,7 +3248,7 @@ class _GodModeTabState extends State<_GodModeTab>
                             trailing: IconButton(
                               tooltip: 'Regel entfernen',
                               icon: const Icon(Icons.delete_outline_rounded,
-                                  color: Colors.white38),
+                                  color: Colors.white60),
                               onPressed: busy
                                   ? null
                                   : () async {
@@ -3325,7 +3325,7 @@ class _GodModeTabState extends State<_GodModeTab>
       ),
       child: Text('${t.emoji} ${t.label}',
           style:
-              TextStyle(color: c, fontSize: 10, fontWeight: FontWeight.bold)),
+              TextStyle(color: c, fontSize: 12, fontWeight: FontWeight.bold)),
     );
   }
 
@@ -3339,7 +3339,7 @@ class _GodModeTabState extends State<_GodModeTab>
         child: Text(label,
             style: const TextStyle(
                 color: Colors.white54,
-                fontSize: 9.5,
+                fontSize: 12,
                 fontWeight: FontWeight.w600)),
       );
 
@@ -3355,7 +3355,7 @@ class _GodModeTabState extends State<_GodModeTab>
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(Icons.open_in_new_rounded, size: 11, color: _ab),
             const SizedBox(width: 4),
-            Text(label, style: TextStyle(color: _ab, fontSize: 10.5)),
+            Text(label, style: TextStyle(color: _ab, fontSize: 12)),
           ]),
         ),
       );
@@ -3396,7 +3396,7 @@ class _GodModeTabState extends State<_GodModeTab>
         Text(text,
             style: TextStyle(
                 color: _ab,
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.4)),
       ]);
@@ -3405,7 +3405,7 @@ class _GodModeTabState extends State<_GodModeTab>
         labelText: label,
         hintText: hint.isEmpty ? null : hint,
         labelStyle: const TextStyle(color: Colors.white54, fontSize: 13),
-        hintStyle: const TextStyle(color: Colors.white24, fontSize: 12.5),
+        hintStyle: const TextStyle(color: Colors.white60, fontSize: 12.5),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
         border: WBInsetBorder(

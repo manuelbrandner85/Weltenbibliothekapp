@@ -244,7 +244,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
                 decoration: InputDecoration(
                   hintText: 'Deine Frage ...',
                   hintStyle:
-                      TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+                      TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                   filled: true,
                   fillColor: const Color(0x66000000),
                   border: WBInsetBorder(

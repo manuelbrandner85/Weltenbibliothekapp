@@ -577,7 +577,7 @@ class _QuickActionButton extends StatelessWidget {
                     Text(
                       subtitle,
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.45),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12,
                       ),
                       maxLines: 1,

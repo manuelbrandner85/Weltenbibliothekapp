@@ -212,9 +212,9 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
             label: _isPlaying
                 ? 'Sprachnachricht anhalten'
                 : 'Sprachnachricht abspielen',
-            child: GestureDetector(
+            child: GestureDetector(behavior: HitTestBehavior.opaque, 
               onTap: _togglePlayPause,
-              child: Container(
+              child: Padding(padding: const EdgeInsets.all(4), child: Container(
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
@@ -234,7 +234,7 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
                         color: _onAccent,
                         size: 24,
                       ),
-              ),
+              )),
             ),
           ),
 
@@ -297,7 +297,7 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
             child: InkWell(
               onTap: _cycleSpeed,
               borderRadius: BorderRadius.circular(14),
-              child: Container(
+              child: Padding(padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 6), child: Container(
                 constraints: const BoxConstraints(minWidth: 44, minHeight: 36),
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -315,7 +315,7 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-              ),
+              )),
             ),
           ),
         ],

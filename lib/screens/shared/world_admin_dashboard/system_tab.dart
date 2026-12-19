@@ -153,7 +153,7 @@ class _SystemTabState extends State<_SystemTab> {
         labelText: label,
         labelStyle: const TextStyle(color: Colors.white54, fontSize: 12),
         hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white24),
+        hintStyle: const TextStyle(color: Colors.white60),
         prefixIcon: Icon(icon, color: Colors.white38, size: 16),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
@@ -285,7 +285,7 @@ class _SystemTabState extends State<_SystemTab> {
                   style: const TextStyle(
                     color: Colors.white,
                     fontFamily: 'monospace',
-                    fontSize: 11,
+                    fontSize: 12,
                     height: 1.4,
                   ),
                 ),
@@ -632,7 +632,7 @@ class _SystemTabState extends State<_SystemTab> {
             'Sync = fehlende Profile aus auth.users nachziehen. '
             'Diagnose = Worker-Erreichbarkeit + HMAC prüfen. '
             'Reparatur = Cache leeren + Rolle neu auflösen.',
-            style: TextStyle(color: Colors.white38, fontSize: 11),
+            style: TextStyle(color: Colors.white60, fontSize: 12),
           ),
 
           const SizedBox(height: 24),
@@ -706,7 +706,7 @@ class _SystemTabState extends State<_SystemTab> {
                             Text(
                               'Aktuell: $latest  |  Min: $minV  |  APK: ${url ? "gesetzt" : "fehlt"}',
                               style: const TextStyle(
-                                  color: Colors.white54, fontSize: 11),
+                                  color: Colors.white54, fontSize: 12),
                             ),
                           ],
                         ),

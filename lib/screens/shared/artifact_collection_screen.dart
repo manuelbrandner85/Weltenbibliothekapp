@@ -229,7 +229,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
       return Center(
         child: Text(
           'Keine Artefakte gefunden',
-          style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+          style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
         ),
       );
     }
@@ -276,13 +276,13 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
             const SizedBox(height: 12),
             Text(
               'Noch keine Artefakte gesammelt',
-              style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+              style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
             ),
             const SizedBox(height: 4),
             Text(
               'Erkunde die Bibliothek, um Artefakte zu finden!',
               style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.3),
+                color: Colors.white.withValues(alpha: 0.6),
                 fontSize: 14,
               ),
             ),
@@ -399,7 +399,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
                     Text(
                       '+${artifact.xpBonus} XP',
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 14,
                       ),
                     ),
@@ -604,7 +604,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
               Text(
                 'Noch nicht entdeckt',
                 style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.4),
+                  color: Colors.white.withValues(alpha: 0.6),
                   fontSize: 14,
                 ),
               ),

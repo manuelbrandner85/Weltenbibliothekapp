@@ -45,7 +45,7 @@ class MoneyFlowCard extends StatelessWidget {
                 Text(
                   '${kbCount(flows)} Verbindungen',
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.4),
+                    color: Colors.white.withValues(alpha: 0.6),
                     fontSize: 14,
                   ),
                 ),
@@ -84,7 +84,7 @@ class MoneyFlowCard extends StatelessWidget {
         child: WBEmptyText(
           'Keine belegten Zahlungen zu diesem Thema gefunden.',
           style: TextStyle(
-            color: Colors.white.withValues(alpha: 0.4),
+            color: Colors.white.withValues(alpha: 0.6),
             fontSize: 14,
             height: 1.4,
           ),
@@ -170,7 +170,7 @@ class MoneyFlowCard extends StatelessWidget {
                   Text(
                     '${f.year}',
                     style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.45),
+                      color: Colors.white.withValues(alpha: 0.6),
                       fontSize: 14,
                     ),
                   ),

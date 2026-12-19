@@ -614,9 +614,9 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
         child: Column(children: [
           Row(children: [
-            GestureDetector(
+            GestureDetector(behavior: HitTestBehavior.opaque, 
               onTap: () => Navigator.pop(context),
-              child: Container(
+              child: Padding(padding: const EdgeInsets.all(2), child: Container(
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
@@ -627,7 +627,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
                 ),
                 child: const Icon(Icons.arrow_back_ios_new,
                     color: Colors.white70, size: 16),
-              ),
+              )),
             ),
             const SizedBox(width: 12),
             const Expanded(
@@ -664,7 +664,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
                     style: const TextStyle(color: Colors.white, fontSize: 14),
                     decoration: const InputDecoration(
                       hintText: 'z.B. Meditation, Chakren, Mondenergie …',
-                      hintStyle: TextStyle(color: Colors.white38, fontSize: 14),
+                      hintStyle: TextStyle(color: Colors.white60, fontSize: 14),
                       border: InputBorder.none,
                       contentPadding: EdgeInsets.symmetric(vertical: 14),
                     ),
@@ -975,7 +975,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
             Text(
                 '${book.author}${book.year != null ? "  ·  ${book.year}" : ""}'
                 '${book.english ? "  ·  auf Englisch" : ""}',
-                style: const TextStyle(color: Colors.white38, fontSize: 14)),
+                style: const TextStyle(color: Colors.white60, fontSize: 14)),
           ]),
         ),
         if (book.openLibUrl.isNotEmpty)
@@ -1092,7 +1092,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
         padding: const EdgeInsets.only(bottom: 10),
         child: Text(title,
             style: const TextStyle(
-                color: Colors.white38,
+                color: Colors.white60,
                 fontSize: 14,
                 fontWeight: FontWeight.bold)),
       ),
@@ -1143,7 +1143,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
         SizedBox(height: 6),
         Text('Versuche einen anderen Begriff aus den Vorschlägen',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white38, fontSize: 14)),
+            style: TextStyle(color: Colors.white60, fontSize: 14)),
       ]),
     );
   }

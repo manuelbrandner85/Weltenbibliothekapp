@@ -227,7 +227,7 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 8),
             child: Text('Keine Aktivitäten.',
-                style: TextStyle(color: Colors.white38, fontSize: 12)),
+                style: TextStyle(color: Colors.white60, fontSize: 12)),
           )
         else
           ...activity.take(20).map((a) {
@@ -253,7 +253,7 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
                 const SizedBox(width: 6),
                 Text(_fmt(m['created_at']),
                     style:
-                        const TextStyle(color: Colors.white38, fontSize: 10)),
+                        const TextStyle(color: Colors.white60, fontSize: 12)),
               ]),
             );
           }),
@@ -277,7 +277,7 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 8),
             child: Text('Kein Fortschritt.',
-                style: TextStyle(color: Colors.white38, fontSize: 12)),
+                style: TextStyle(color: Colors.white60, fontSize: 12)),
           )
         else
           ...modules.take(10).map((m) {
@@ -300,7 +300,7 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
                       Text('$pct%',
                           style: TextStyle(
                               color: widget.accent,
-                              fontSize: 11,
+                              fontSize: 12,
                               fontWeight: FontWeight.w600)),
                     ]),
                     const SizedBox(height: 4),
@@ -447,7 +447,7 @@ class _LinkedAccountsViewState extends State<_LinkedAccountsView> {
               'Aufbewahrung 90 Tage. Jede Abfrage wird im Audit-Log protokolliert.',
               style: TextStyle(
                   color: Colors.amber.shade100,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600),
             ),
           ),
@@ -488,7 +488,7 @@ class _LinkedAccountsViewState extends State<_LinkedAccountsView> {
         child: Row(children: [
           Text(
             '$ownSessions eigene Sessions in 90d',
-            style: const TextStyle(color: Colors.white54, fontSize: 11),
+            style: const TextStyle(color: Colors.white54, fontSize: 12),
           ),
           const Spacer(),
           if (!_loading && _error == null)
@@ -496,7 +496,7 @@ class _LinkedAccountsViewState extends State<_LinkedAccountsView> {
               '${linked.length} Treffer',
               style: TextStyle(
                   color: widget.accentBright,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700),
             ),
         ]),
@@ -519,7 +519,7 @@ class _LinkedAccountsViewState extends State<_LinkedAccountsView> {
                     ? const Center(
                         child: Text(
                           'Keine weiteren Konten mit gleichem Geräte-Fingerprint.',
-                          style: TextStyle(color: Colors.white38, fontSize: 12),
+                          style: TextStyle(color: Colors.white60, fontSize: 12),
                           textAlign: TextAlign.center,
                         ),
                       )
@@ -602,7 +602,7 @@ class _LinkedTile extends StatelessWidget {
                       fontSize: 13)),
               Row(children: [
                 Text('@$username',
-                    style: TextStyle(color: accent, fontSize: 11)),
+                    style: TextStyle(color: accent, fontSize: 12)),
                 const SizedBox(width: 8),
                 Container(
                   padding:
@@ -614,7 +614,7 @@ class _LinkedTile extends StatelessWidget {
                   child: Text(role,
                       style: TextStyle(
                           color: accentBright,
-                          fontSize: 9,
+                          fontSize: 12,
                           fontWeight: FontWeight.w700)),
                 ),
               ]),
@@ -665,7 +665,7 @@ class _Pill extends StatelessWidget {
         const SizedBox(width: 4),
         Text(label,
             style: TextStyle(
-                color: color, fontSize: 10, fontWeight: FontWeight.w600)),
+                color: color, fontSize: 12, fontWeight: FontWeight.w600)),
       ]),
     );
   }

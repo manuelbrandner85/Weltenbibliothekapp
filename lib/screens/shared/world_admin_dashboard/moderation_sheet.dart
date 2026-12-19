@@ -104,7 +104,7 @@ class _ModerationSheetState extends State<_ModerationSheet> {
                   Padding(
                     padding: const EdgeInsets.only(right: 6),
                     child: ChoiceChip(
-                      label: Text(s.$2, style: const TextStyle(fontSize: 11)),
+                      label: Text(s.$2, style: const TextStyle(fontSize: 12)),
                       selected: _statusFilter == s.$1,
                       onSelected: (_) {
                         setState(() => _statusFilter = s.$1);
@@ -134,7 +134,7 @@ class _ModerationSheetState extends State<_ModerationSheet> {
                         padding: EdgeInsets.symmetric(vertical: 32),
                         child: Center(
                           child: Text('Keine Meldungen in dieser Kategorie.',
-                              style: TextStyle(color: Colors.white38)),
+                              style: TextStyle(color: Colors.white60)),
                         ),
                       )
                     : ListView.separated(
@@ -188,7 +188,7 @@ class _ModerationSheetState extends State<_ModerationSheet> {
                                 Text(
                                   'von @$reporter · ${_fmt(r['created_at']?.toString() ?? '')}',
                                   style: const TextStyle(
-                                      color: Colors.white38, fontSize: 10),
+                                      color: Colors.white60, fontSize: 12),
                                 ),
                                 if (status == 'open' ||
                                     status == 'reviewing') ...[

@@ -60,7 +60,7 @@ class SkandaleCard extends StatelessWidget {
           Text(
             'Berichte zu Vorwürfen, Skandalen und Ermittlungen',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
           ),
           const SizedBox(height: 14),
           if (loading)
@@ -91,7 +91,7 @@ class SkandaleCard extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         child: Text(
           'Keine kontroversen Berichte gefunden.',
-          style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+          style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
         ),
       );
 

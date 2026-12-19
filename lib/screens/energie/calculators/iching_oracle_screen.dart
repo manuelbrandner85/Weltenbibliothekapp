@@ -461,7 +461,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                     hintText:
                         'z. B. "Wie sollte ich mit dieser Veränderung umgehen?"',
                     hintStyle: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.35),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 14),
                     border: InputBorder.none,
                   ),

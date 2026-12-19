@@ -42,7 +42,7 @@ class HudocCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text('HUDOC · Europäischer Gerichtshof für Menschenrechte',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -61,7 +61,7 @@ class HudocCard extends StatelessWidget {
                 padding: const EdgeInsets.all(20),
                 child: WBEmptyText('Keine EGMR-Urteile zum Thema gefunden.',
                     style:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)))),
           ),
       ]),
     );
@@ -118,7 +118,7 @@ class HudocCard extends StatelessWidget {
               if (c.date.isNotEmpty)
                 Text(c.date.length > 10 ? c.date.substring(0, 10) : c.date,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
             ]),
           ]),

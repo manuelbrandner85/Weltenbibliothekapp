@@ -213,7 +213,7 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
           style: const TextStyle(color: Colors.white, fontSize: 17),
           decoration: InputDecoration(
             hintText: 'Thema, Person oder Behauptung',
-            hintStyle: const TextStyle(color: Colors.white38),
+            hintStyle: const TextStyle(color: Colors.white60),
             prefixIcon: const Icon(Icons.travel_explore,
                 color: Colors.white54, size: 18),
             filled: true,

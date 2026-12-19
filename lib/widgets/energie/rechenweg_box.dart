@@ -142,7 +142,7 @@ class _RechenwegBoxState extends State<RechenwegBox> {
               'Dieses Ergebnis steht jetzt auch in „Deine Muster“, gespeichert '
               'nur auf diesem Handy. In den Götter-Dialog geht es nur, wenn '
               'du das dort erlaubst.',
-              style: TextStyle(color: Colors.white38, fontSize: 13),
+              style: TextStyle(color: Colors.white60, fontSize: 13),
             ),
           ],
         ),

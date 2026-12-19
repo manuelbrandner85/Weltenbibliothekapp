@@ -1054,7 +1054,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
               : 'Dieses Update ist erforderlich, um die App weiter nutzen zu können.',
           textAlign: TextAlign.center,
           style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.45),
+              color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
               height: 1.4),
         ),

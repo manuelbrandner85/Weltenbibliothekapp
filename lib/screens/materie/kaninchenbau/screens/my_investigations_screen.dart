@@ -88,7 +88,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
               'Tippe in der Recherche auf das Lesezeichen.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.4),
+                color: Colors.white.withValues(alpha: 0.6),
                 fontSize: 14,
                 height: 1.4,
               ),
@@ -226,7 +226,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
             Text(
               df.format(t.createdAt),
               style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.4),
+                color: Colors.white.withValues(alpha: 0.6),
                 fontSize: 14,
               ),
             ),

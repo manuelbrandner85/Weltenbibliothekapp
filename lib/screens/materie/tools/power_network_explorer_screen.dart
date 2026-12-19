@@ -243,7 +243,7 @@ class _PowerNetworkExplorerScreenState
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(k,
               style: const TextStyle(
-                  color: Colors.white38, fontSize: 12, letterSpacing: 0)),
+                  color: Colors.white60, fontSize: 12, letterSpacing: 0)),
           const SizedBox(height: 1),
           SelectableText(v,
               style: const TextStyle(
@@ -359,7 +359,7 @@ class _PowerNetworkExplorerScreenState
                 decoration: InputDecoration(
                   hintText: 'Name einer Person oder Firma…',
                   hintStyle:
-                      TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+                      TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.05),
                   prefixIcon:
@@ -369,7 +369,7 @@ class _PowerNetworkExplorerScreenState
                       : IconButton(
                           tooltip: 'Leeren',
                           icon: const Icon(Icons.clear_rounded,
-                              color: Colors.white38),
+                              color: Colors.white60),
                           onPressed: () {
                             _searchCtrl.clear();
                             setState(() {
@@ -412,7 +412,7 @@ class _PowerNetworkExplorerScreenState
               const SizedBox(height: 4),
               const Text(
                 'UN-Sanktionsliste · ICIJ Offshore Leaks · LittleSis',
-                style: TextStyle(color: Colors.white38, fontSize: 12),
+                style: TextStyle(color: Colors.white60, fontSize: 12),
                 textAlign: TextAlign.center,
               ),
             ]),
@@ -527,7 +527,7 @@ class _PowerNetworkExplorerScreenState
           const Text(
               'UN-Sanktionsliste, ICIJ Offshore Leaks und LittleSis in einer Suche',
               style: TextStyle(
-                  color: Colors.white38,
+                  color: Colors.white60,
                   fontSize: 14,
                   fontStyle: FontStyle.italic),
               textAlign: TextAlign.center),

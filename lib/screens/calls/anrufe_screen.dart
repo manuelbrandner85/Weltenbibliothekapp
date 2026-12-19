@@ -302,7 +302,7 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
           padding: EdgeInsets.fromLTRB(16, 10, 16, 0),
           child: Text(
             'Zum Entfernen einen Anruf zur Seite wischen.',
-            style: TextStyle(color: Colors.white38, fontSize: 12),
+            style: TextStyle(color: Colors.white60, fontSize: 12),
           ),
         ),
       ),

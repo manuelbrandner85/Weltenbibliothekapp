@@ -63,7 +63,7 @@ class AppTextStyles {
 
   /// Chat Timestamp (11px, Normal)
   static const TextStyle chatTimestamp = TextStyle(
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: FontWeight.normal,
     color: Colors.white54,
   );

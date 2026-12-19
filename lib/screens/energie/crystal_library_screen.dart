@@ -425,7 +425,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                               const SizedBox(height: 8),
                               const WBEmptyText.hint(
                                 'Sei der Erste und füge einen Kristall hinzu!',
-                                style: TextStyle(color: Colors.white38),
+                                style: TextStyle(color: Colors.white60),
                               ),
                             ],
                           ),
@@ -487,12 +487,12 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
             style: const TextStyle(color: Colors.white),
             decoration: InputDecoration(
               hintText: 'Mineral suchen (Name, Formel, Farbe)…',
-              hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+              hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
               prefixIcon: const Icon(Icons.search, color: Color(0xFF9E38FF)),
               suffixIcon: _mineralSearchCtrl.text.isNotEmpty
                   ? IconButton(
                       tooltip: 'Leeren',
-                      icon: const Icon(Icons.clear, color: Colors.white38),
+                      icon: const Icon(Icons.clear, color: Colors.white60),
                       onPressed: () {
                         _mineralSearchCtrl.clear();
                         _filterMinerals('');
@@ -518,7 +518,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
               const SizedBox(width: 6),
               Text(
                 '${_filteredMinerals.length} Mineralien · Quellen: Mindat, IMA, mineralienatlas.de',
-                style: const TextStyle(color: Colors.white38, fontSize: 14),
+                style: const TextStyle(color: Colors.white60, fontSize: 14),
               ),
             ],
           ),
@@ -634,7 +634,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
           SizedBox(
             width: 110,
             child: Text(label,
-                style: const TextStyle(color: Colors.white38, fontSize: 14)),
+                style: const TextStyle(color: Colors.white60, fontSize: 14)),
           ),
           Expanded(
             child: Text(value,
@@ -807,7 +807,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                       Text(
                         username,
                         style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.45),
+                            color: Colors.white.withValues(alpha: 0.6),
                             fontSize: 14),
                       ),
                       const Spacer(),
@@ -1350,7 +1350,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                     labelStyle: const TextStyle(color: Colors.white70),
                     hintText: 'z.B. Amethyst',
                     hintStyle:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.3)),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.05),
                     border: WBInsetBorder(
@@ -1377,7 +1377,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                     labelStyle: const TextStyle(color: Colors.white70),
                     hintText: 'z.B. Quarz, Edelstein',
                     hintStyle:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.3)),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.05),
                     border: WBInsetBorder(
@@ -1404,7 +1404,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                         decoration: InputDecoration(
                           hintText: 'z.B. Beruhigend',
                           hintStyle: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.3)),
+                              color: Colors.white.withValues(alpha: 0.6)),
                           filled: true,
                           fillColor: Colors.white.withValues(alpha: 0.05),
                           border: WBInsetBorder(
@@ -1455,7 +1455,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                     labelStyle: const TextStyle(color: Colors.white70),
                     hintText: 'z.B. Meditation, Schlaf, Drittes Auge öffnen...',
                     hintStyle:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.3)),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.05),
                     border: WBInsetBorder(

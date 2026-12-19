@@ -1373,7 +1373,7 @@ class _GodChatViewState extends State<_GodChatView> {
             maxLines: 4,
             decoration: InputDecoration(
               hintText: 'Schreib etwas',
-              hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+              hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
               filled: true,
               fillColor: Colors.black.withValues(alpha: 0.4),
               border: WBInsetBorder(

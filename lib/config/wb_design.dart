@@ -349,13 +349,13 @@ class WbDesign {
 
   static TextStyle caption = TextStyle(
     color: textTertiary,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: FontWeight.w500,
   );
 
   static TextStyle labelMicro = TextStyle(
-    color: textDisabled,
-    fontSize: 9,
+    color: textTertiary,
+    fontSize: 12,
     fontWeight: FontWeight.w500,
     letterSpacing: 0.3,
   );

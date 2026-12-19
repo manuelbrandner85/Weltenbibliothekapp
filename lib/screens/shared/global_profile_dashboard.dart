@@ -196,7 +196,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
                     ),
                   ),
                   const Text('Gespeichert und Verlauf',
-                      style: TextStyle(color: Colors.white38, fontSize: 14)),
+                      style: TextStyle(color: Colors.white60, fontSize: 14)),
                   const SizedBox(width: 6),
                   const Icon(Icons.chevron_right_rounded,
                       color: Colors.white24),

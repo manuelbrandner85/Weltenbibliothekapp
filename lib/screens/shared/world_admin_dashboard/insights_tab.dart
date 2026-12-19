@@ -323,7 +323,7 @@ class _GrowthSection extends StatelessWidget {
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('Neue Nutzer (letzte 7 Tage)',
                 style: TextStyle(
-                    color: accent, fontSize: 11, fontWeight: FontWeight.w600)),
+                    color: accent, fontSize: 12, fontWeight: FontWeight.w600)),
             const SizedBox(height: 10),
             _MiniBarChart(items: dailyNew, accent: accent),
           ]),
@@ -350,7 +350,7 @@ class _HeatmapSection extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: const Text('Keine Heatmap-Daten verfügbar',
-            style: TextStyle(color: Colors.white38, fontSize: 12)),
+            style: TextStyle(color: Colors.white60, fontSize: 12)),
       );
     }
     // Build 7x24 grid from flat list [{weekday, hour, count}].
@@ -382,7 +382,7 @@ class _HeatmapSection extends StatelessWidget {
                 width: 36,
                 child: Text('$h Uhr',
                     style:
-                        const TextStyle(color: Colors.white70, fontSize: 10)),
+                        const TextStyle(color: Colors.white70, fontSize: 12)),
               ),
           ]),
           for (int wd = 1; wd <= 7; wd++)
@@ -391,7 +391,7 @@ class _HeatmapSection extends StatelessWidget {
                 width: 22,
                 child: Text(days[wd - 1],
                     style:
-                        const TextStyle(color: Colors.white70, fontSize: 10)),
+                        const TextStyle(color: Colors.white70, fontSize: 12)),
               ),
               for (int h = 0; h < 24; h++)
                 Builder(builder: (ctx) {
@@ -412,7 +412,7 @@ class _HeatmapSection extends StatelessWidget {
           Row(children: [
             const SizedBox(width: 22),
             const Text('wenig ',
-                style: TextStyle(color: Colors.white70, fontSize: 10)),
+                style: TextStyle(color: Colors.white70, fontSize: 12)),
             for (double a in [0.1, 0.3, 0.5, 0.75, 1.0])
               Container(
                 width: 10,
@@ -424,7 +424,7 @@ class _HeatmapSection extends StatelessWidget {
                 ),
               ),
             const Text(' viel  (deutsche Zeit, letzte 7 Tage)',
-                style: TextStyle(color: Colors.white70, fontSize: 10)),
+                style: TextStyle(color: Colors.white70, fontSize: 12)),
           ]),
         ]),
       ),
@@ -484,12 +484,12 @@ class _WorldComparisonSection extends StatelessWidget {
             if (topTool != '–') ...[
               const SizedBox(height: 6),
               Text('Top-Tool: $topTool',
-                  style: const TextStyle(color: Colors.white54, fontSize: 11)),
+                  style: const TextStyle(color: Colors.white54, fontSize: 12)),
             ],
             if (topModule != '–') ...[
               const SizedBox(height: 2),
               Text('Top-Modul: $topModule',
-                  style: const TextStyle(color: Colors.white38, fontSize: 10)),
+                  style: const TextStyle(color: Colors.white60, fontSize: 12)),
             ],
           ]),
         );
@@ -519,7 +519,7 @@ class _WorldComparisonSection extends StatelessWidget {
             color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(12)),
         child: Text(msg,
-            style: const TextStyle(color: Colors.white38, fontSize: 12)),
+            style: const TextStyle(color: Colors.white60, fontSize: 12)),
       );
 }
 
@@ -537,7 +537,7 @@ class _TopContentSection extends StatelessWidget {
       if (topArticles.isNotEmpty) ...[
         Text('Meist-gelesene Artikel',
             style: TextStyle(
-                color: accent, fontSize: 11, fontWeight: FontWeight.w600)),
+                color: accent, fontSize: 12, fontWeight: FontWeight.w600)),
         const SizedBox(height: 6),
         ...topArticles.take(5).map((a) {
           final m = a as Map;
@@ -553,7 +553,7 @@ class _TopContentSection extends StatelessWidget {
       if (topVideos.isNotEmpty) ...[
         Text('Zuletzt freigegebene Videos',
             style: TextStyle(
-                color: accent, fontSize: 11, fontWeight: FontWeight.w600)),
+                color: accent, fontSize: 12, fontWeight: FontWeight.w600)),
         const SizedBox(height: 6),
         ...topVideos.take(5).map((v) {
           final m = v as Map;
@@ -629,7 +629,7 @@ class _InsightCard extends StatelessWidget {
             const SizedBox(width: 5),
             Expanded(
                 child: Text(title,
-                    style: const TextStyle(color: Colors.white54, fontSize: 10),
+                    style: const TextStyle(color: Colors.white54, fontSize: 12),
                     overflow: TextOverflow.ellipsis)),
           ]),
           const SizedBox(height: 6),
@@ -641,7 +641,7 @@ class _InsightCard extends StatelessWidget {
           if (subtitle != null) ...[
             const SizedBox(height: 2),
             Text(subtitle!,
-                style: const TextStyle(color: Colors.white38, fontSize: 9),
+                style: const TextStyle(color: Colors.white60, fontSize: 12),
                 overflow: TextOverflow.ellipsis),
           ],
         ]),
@@ -675,7 +675,7 @@ class _TopItem extends StatelessWidget {
           if (count != null)
             Text('$count $unit',
                 style: TextStyle(
-                    color: accent, fontSize: 11, fontWeight: FontWeight.w600)),
+                    color: accent, fontSize: 12, fontWeight: FontWeight.w600)),
         ]),
       );
 }
@@ -714,7 +714,7 @@ class _MiniBarChart extends StatelessWidget {
               child:
                   Column(mainAxisAlignment: MainAxisAlignment.end, children: [
                 Text('$count',
-                    style: const TextStyle(color: Colors.white, fontSize: 10)),
+                    style: const TextStyle(color: Colors.white, fontSize: 12)),
                 const SizedBox(height: 2),
                 Container(
                   height: (40 * frac).clamp(2.0, 40.0),
@@ -725,7 +725,7 @@ class _MiniBarChart extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(label,
-                    style: const TextStyle(color: Colors.white70, fontSize: 9)),
+                    style: const TextStyle(color: Colors.white70, fontSize: 12)),
               ]),
             ),
           );

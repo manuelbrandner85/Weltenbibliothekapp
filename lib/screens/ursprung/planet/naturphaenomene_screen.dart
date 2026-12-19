@@ -1087,7 +1087,7 @@ class _SegmentToggle extends StatelessWidget {
               child: InkWell(
                 borderRadius: BorderRadius.circular(8),
                 onTap: () => onChanged(i),
-                child: AnimatedContainer(
+                child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: AnimatedContainer(
                   duration: const Duration(milliseconds: 160),
                   constraints: const BoxConstraints(minHeight: 36),
                   padding:
@@ -1112,7 +1112,7 @@ class _SegmentToggle extends StatelessWidget {
                                 ? FontWeight.w600
                                 : FontWeight.normal)),
                   ]),
-                ),
+                )),
               ),
             ),
         ],
@@ -1192,7 +1192,7 @@ class _FilterChipButton extends StatelessWidget {
                   customBorder: const CircleBorder(),
                   onTap: onInfo,
                   child: const Padding(
-                    padding: EdgeInsets.fromLTRB(4, 8, 10, 8),
+                    padding: EdgeInsets.fromLTRB(10, 15, 20, 15),
                     child: Icon(Icons.info_outline_rounded,
                         color: kNpMuted, size: 18),
                   ),

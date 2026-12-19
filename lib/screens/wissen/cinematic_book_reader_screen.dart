@@ -302,7 +302,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
                       decoration: InputDecoration(
                         hintText: 'Was nimmst du aus diesem Buch mit?',
                         hintStyle: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.4),
+                          color: Colors.white.withValues(alpha: 0.6),
                         ),
                         filled: true,
                         fillColor: Colors.white.withValues(alpha: 0.06),
@@ -904,7 +904,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
                     child: Text(
                       'Ende des Buches',
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 14,
                         letterSpacing: 0,
                       ),
@@ -1324,7 +1324,7 @@ class _GlassIconButton extends StatelessWidget {
             customBorder: const CircleBorder(),
             onTap: onPressed,
             child: Padding(
-              padding: const EdgeInsets.all(10),
+              padding: const EdgeInsets.all(13),
               child: Icon(icon, color: color, size: 22),
             ),
           ),

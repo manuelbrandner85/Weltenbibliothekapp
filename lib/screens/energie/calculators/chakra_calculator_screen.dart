@@ -413,7 +413,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                             chakra['sanskritName'] as String,
                             style: TextStyle(
                                 fontSize: 14,
-                                color: Colors.white.withValues(alpha: 0.45)),
+                                color: Colors.white.withValues(alpha: 0.6)),
                           ),
                         ],
                       ),
@@ -699,7 +699,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                               chakra['sanskritName'] as String,
                               style: TextStyle(
                                   fontSize: 14,
-                                  color: Colors.white.withValues(alpha: 0.45)),
+                                  color: Colors.white.withValues(alpha: 0.6)),
                             ),
                           ],
                         ),
@@ -802,7 +802,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               Text(
                 subtitle,
                 style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45),
+                  color: Colors.white.withValues(alpha: 0.6),
                   fontSize: 14,
                 ),
               ),
@@ -857,7 +857,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
             style: const TextStyle(color: Colors.white),
             decoration: InputDecoration(
               hintText: 'Was ist dir heute aufgefallen?',
-              hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.3)),
+              hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
               filled: true,
               fillColor: Colors.black.withValues(alpha: 0.25),
               border: WBInsetBorder(
@@ -985,7 +985,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
           Text(
             'Vergib oben Sterne oder schreib einen Satz.',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
             textAlign: TextAlign.center,
           ),
         ],
@@ -1071,7 +1071,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                     Text(
                       _formatShortDate(entry['date'] as DateTime),
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.45),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12,
                       ),
                     ),

@@ -201,7 +201,7 @@ class _NetworkCardState extends State<NetworkCard> {
               Text(
                 '${math.max(0, _effectiveNodes.length - 1)} Verbindungen',
                 style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.4),
+                  color: Colors.white.withValues(alpha: 0.6),
                   fontSize: 14,
                 ),
               ),
@@ -211,7 +211,7 @@ class _NetworkCardState extends State<NetworkCard> {
           Text(
             _sourceCaption(),
             style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.45),
+              color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
             ),
           ),
@@ -299,13 +299,13 @@ class _NetworkCardState extends State<NetworkCard> {
                   WBEmptyText(
                     'Keine Verbindungen gefunden',
                     style:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     'Vielleicht hilft ein genauerer Name',
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.25),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 14),
                   ),
                 ],
@@ -328,7 +328,7 @@ class _NetworkCardState extends State<NetworkCard> {
             Text(
               'Verbindungen werden geladen …',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
+                  color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
             ),
           ],
         ),

@@ -137,7 +137,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
         style: const TextStyle(color: Colors.white, fontSize: 16),
         decoration: const InputDecoration(
           hintText: 'Suchbegriff (z.B. Snowden, NSA, Watergate)...',
-          hintStyle: TextStyle(color: Colors.white38, fontSize: 14),
+          hintStyle: TextStyle(color: Colors.white60, fontSize: 14),
           prefixIcon:
               Icon(Icons.search_rounded, color: const Color(0xFF1970FF)),
           border: InputBorder.none,

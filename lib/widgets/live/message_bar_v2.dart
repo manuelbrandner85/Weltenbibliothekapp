@@ -308,7 +308,7 @@ class _MessageBarV2State extends State<MessageBarV2>
               isCollapsed: true,
               contentPadding: EdgeInsets.symmetric(vertical: 12),
               hintText: 'Nachricht...',
-              hintStyle: TextStyle(color: Colors.white38, fontSize: 16),
+              hintStyle: TextStyle(color: Colors.white60, fontSize: 16),
               border: InputBorder.none,
               enabledBorder: InputBorder.none,
               focusedBorder: InputBorder.none,

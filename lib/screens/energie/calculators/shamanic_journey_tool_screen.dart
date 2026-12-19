@@ -268,7 +268,7 @@ class _NewJourneyTabState extends State<_NewJourneyTab> {
             style: const TextStyle(color: Colors.white),
             decoration: InputDecoration(
               hintText: 'Was willst du in dieser Reise erfahren?',
-              hintStyle: const TextStyle(color: Colors.white38),
+              hintStyle: const TextStyle(color: Colors.white60),
               prefixIcon: const Icon(Icons.flag_outlined, color: _kDeep),
               filled: true,
               fillColor: const Color(0x66000000),
@@ -1041,7 +1041,7 @@ class _JourneysSubTabState extends State<_JourneysSubTab> {
                     IconButton(
                       tooltip: 'Löschen',
                       icon: const Icon(Icons.delete_outline,
-                          color: Colors.white38, size: 20),
+                          color: Colors.white60, size: 20),
                       onPressed: () => _delete(r['id'] as String),
                     ),
                   ]),
@@ -1262,14 +1262,14 @@ class _PowerAnimalsSubTabState extends State<_PowerAnimalsSubTab> {
                             if (!active)
                               const Text('(nicht mehr aktiv)',
                                   style: TextStyle(
-                                      color: Colors.white38, fontSize: 14)),
+                                      color: Colors.white60, fontSize: 14)),
                           ],
                         ),
                       ),
                       IconButton(
                         tooltip: 'Löschen',
                         icon: const Icon(Icons.delete_outline,
-                            color: Colors.white38, size: 20),
+                            color: Colors.white60, size: 20),
                         onPressed: () => _delete(r['id'] as String),
                       ),
                     ]),

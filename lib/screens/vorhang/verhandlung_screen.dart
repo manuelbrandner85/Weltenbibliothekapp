@@ -676,7 +676,7 @@ class _VerhandlungKiScreenState extends State<VerhandlungKiScreen> {
           onSubmitted: (_) => _senden(),
           decoration: InputDecoration(
             hintText: 'Was sagst du?',
-            hintStyle: const TextStyle(color: Colors.white38),
+            hintStyle: const TextStyle(color: Colors.white60),
             filled: true,
             fillColor: _karte,
             border: OutlineInputBorder(

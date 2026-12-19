@@ -68,7 +68,7 @@ class PropagandaCard extends StatelessWidget {
           Text(
             'KI-Einschätzung anhand der Schlagzeilen, keine geprüfte Analyse',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
           ),
           const SizedBox(height: 14),
           if (loading)
@@ -98,7 +98,7 @@ class PropagandaCard extends StatelessWidget {
               Text(
                 'KI vergleicht Berichterstattung …',
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
+                    color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
               ),
             ],
           ),
@@ -110,7 +110,7 @@ class PropagandaCard extends StatelessWidget {
         child: Text(
           'Keine Analyse verfügbar. Sie braucht aktuelle Schlagzeilen zum '
           'Thema und eine Antwort der KI.',
-          style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+          style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
         ),
       );
 

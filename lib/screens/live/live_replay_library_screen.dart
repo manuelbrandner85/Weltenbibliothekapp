@@ -612,7 +612,7 @@ class _LiveReplayLibraryScreenState extends State<LiveReplayLibraryScreen> {
               decoration: InputDecoration(
                 hintText: 'Nach Titel oder Person suchen',
                 hintStyle: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45),
+                  color: Colors.white.withValues(alpha: 0.6),
                   fontSize: 14,
                 ),
                 prefixIcon: Icon(
@@ -1999,7 +1999,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
                     ),
                     hintText: 'Im Text suchen',
                     hintStyle: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.45),
+                      color: Colors.white.withValues(alpha: 0.6),
                       fontSize: 14,
                     ),
                   ),

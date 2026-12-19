@@ -43,7 +43,7 @@ class RelatedPathsCard extends StatelessWidget {
               Text(
                 'tippen für neuen Faden',
                 style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.35),
+                  color: Colors.white.withValues(alpha: 0.6),
                   fontSize: 14,
                 ),
               ),
@@ -62,7 +62,7 @@ class RelatedPathsCard extends StatelessWidget {
               padding: const EdgeInsets.all(12),
               child: Text(
                 'Keine verwandten Pfade gefunden',
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+                style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
               ),
             )
           else

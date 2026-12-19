@@ -102,7 +102,7 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
                 style: TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   hintText: 'Kristall suchen...',
-                  hintStyle: TextStyle(color: Colors.white38),
+                  hintStyle: TextStyle(color: Colors.white60),
                   prefixIcon: Icon(Icons.search, color: Colors.white70),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.1),

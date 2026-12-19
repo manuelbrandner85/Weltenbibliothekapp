@@ -271,11 +271,11 @@ class _GlitchMatrixDetektorScreenState
                                 color: Colors.white, fontSize: 14),
                             decoration: InputDecoration(
                               hintText: 'Was war anders? Wo? Wann?',
-                              hintStyle: const TextStyle(color: Colors.white38),
+                              hintStyle: const TextStyle(color: Colors.white60),
                               filled: true,
                               fillColor: Colors.white.withValues(alpha: 0.04),
                               counterStyle: const TextStyle(
-                                  color: Colors.white24, fontSize: 12),
+                                  color: Colors.white60, fontSize: 12),
                               border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
                                   borderSide: BorderSide.none),
@@ -385,7 +385,7 @@ class _GlitchMatrixDetektorScreenState
                                     const Spacer(),
                                     Text(_fmt(g.createdAt),
                                         style: const TextStyle(
-                                            color: Colors.white38,
+                                            color: Colors.white60,
                                             fontSize: 12)),
                                   ]),
                                   const SizedBox(height: 2),

@@ -238,7 +238,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
           style: const TextStyle(color: Colors.white),
           decoration: InputDecoration(
             hintText: 'Behauptung eingeben...',
-            hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+            hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
             enabledBorder: WBInsetBorder(
               borderSide: BorderSide(
                 color: _primaryColor.withValues(alpha: 0.3),
@@ -344,7 +344,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
           style: const TextStyle(color: Colors.white),
           decoration: InputDecoration(
             hintText: 'Suchbegriff...',
-            hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+            hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
             enabledBorder: WBInsetBorder(
               borderSide: BorderSide(
                 color: _primaryColor.withValues(alpha: 0.3),
@@ -468,7 +468,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
                 decoration: InputDecoration(
                   hintText: 'Thema eingeben...',
                   hintStyle: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.4),
+                    color: Colors.white.withValues(alpha: 0.6),
                   ),
                   enabledBorder: WBInsetBorder(
                     borderSide: BorderSide(
@@ -801,7 +801,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
                     decoration: InputDecoration(
                       hintText: 'Nachricht an $mentorName...',
                       hintStyle: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.35),
+                        color: Colors.white.withValues(alpha: 0.6),
                       ),
                       filled: true,
                       fillColor: Colors.white.withValues(alpha: 0.06),

@@ -699,7 +699,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
                     ? 'Live-Verbindung aktiv'
                     : 'Verbinde ...',
                 style: const TextStyle(
-                  color: Colors.white38,
+                  color: Colors.white60,
                   fontSize: 14,
                   letterSpacing: 0.5,
                 ),
@@ -813,7 +813,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
       child: Text(
         'Sage etwas oder tippe eine Frage ...',
         style: TextStyle(
-          color: Colors.white.withValues(alpha: 0.3),
+          color: Colors.white.withValues(alpha: 0.6),
           fontSize: 14,
         ),
       ),
@@ -876,7 +876,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
               decoration: InputDecoration(
                 hintText: 'Frage eingeben ...',
                 hintStyle: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.3),
+                  color: Colors.white.withValues(alpha: 0.6),
                 ),
                 filled: true,
                 fillColor: Colors.white.withValues(alpha: 0.05),
@@ -943,7 +943,7 @@ class _CircleButton extends StatelessWidget {
         onTap: onTap,
         customBorder: const CircleBorder(),
         child: Padding(
-          padding: const EdgeInsets.all(11),
+          padding: const EdgeInsets.all(14),
           child: Icon(icon, color: iconColor, size: 20),
         ),
       ),

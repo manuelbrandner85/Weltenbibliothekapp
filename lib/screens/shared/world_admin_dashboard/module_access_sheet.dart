@@ -224,7 +224,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
         child: Padding(
           padding: EdgeInsets.all(32),
           child: Text('Keine Module gefunden',
-              style: TextStyle(color: Colors.white38)),
+              style: TextStyle(color: Colors.white60)),
         ),
       );
     }
@@ -246,7 +246,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
               entry.key,
               style: TextStyle(
                 color: widget.accent,
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 0.8,
               ),
@@ -319,7 +319,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
             child: Text(
               isBoss ? '⭐' : code.split('-').last,
               style: TextStyle(
-                fontSize: isBoss ? 14 : 10,
+                fontSize: isBoss ? 14 : 12,
                 color: Colors.white70,
                 fontWeight: FontWeight.bold,
               ),
@@ -340,13 +340,13 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
               Icon(statusIcon, size: 10, color: statusColor),
               const SizedBox(width: 4),
               Text(statusLabel,
-                  style: TextStyle(color: statusColor, fontSize: 10)),
+                  style: TextStyle(color: statusColor, fontSize: 12)),
             ]),
             if (storageHint != null) ...[
               const SizedBox(height: 2),
               Text(
                 storageHint.text,
-                style: TextStyle(color: storageHint.color, fontSize: 9.5),
+                style: TextStyle(color: storageHint.color, fontSize: 12),
               ),
             ],
           ],
@@ -474,7 +474,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
                       '${overrideCount > 0 ? ' · $overrideCount Override${overrideCount != 1 ? "s" : ""}' : ''}',
                       style: TextStyle(
                           color: widget.accent.withValues(alpha: 0.8),
-                          fontSize: 11),
+                          fontSize: 12),
                     ),
                   ],
                 ),
@@ -546,7 +546,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
             padding: EdgeInsets.symmetric(horizontal: 16),
             child: Text(
               'Gilt für Vorhang + Ursprung',
-              style: TextStyle(color: Colors.white30, fontSize: 10),
+              style: TextStyle(color: Colors.white60, fontSize: 12),
             ),
           ),
           const SizedBox(height: 4),
@@ -567,7 +567,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
                 Expanded(
                   child: Text(_loadError!,
                       style: const TextStyle(
-                          color: Colors.redAccent, fontSize: 11)),
+                          color: Colors.redAccent, fontSize: 12)),
                 ),
               ]),
             ),

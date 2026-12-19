@@ -42,7 +42,7 @@ class EuCuriaCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text('Gerichtshof der Europäischen Union · Entscheidungen',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -62,7 +62,7 @@ class EuCuriaCard extends StatelessWidget {
                 child: WBEmptyText(
                     'Keine EU-Entscheidungen zum Thema gefunden.',
                     style:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)))),
           ),
       ]),
     );
@@ -111,12 +111,12 @@ class EuCuriaCard extends StatelessWidget {
               if (c.journal.isNotEmpty)
                 Text(c.journal,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
               if (c.year.isNotEmpty)
                 Text(c.year,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.3),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
               if (c.doi.isNotEmpty)
                 Container(

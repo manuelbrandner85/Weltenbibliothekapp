@@ -46,7 +46,7 @@ class EuVotesCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text('HowTheyVote.eu · Europaparlament · Transparenz-Datenbank',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                  color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
@@ -75,7 +75,7 @@ class EuVotesCard extends StatelessWidget {
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
         child: WBEmptyText('Keine EU-Parlamentsabstimmungen gefunden.',
-            style: TextStyle(color: Colors.white.withValues(alpha: 0.4))),
+            style: TextStyle(color: Colors.white.withValues(alpha: 0.6))),
       );
 
   Widget _buildVote(EuVote v) {
@@ -153,7 +153,7 @@ class EuVotesCard extends StatelessWidget {
               ],
               Text(v.date.length > 10 ? v.date.substring(0, 10) : v.date,
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.35),
+                      color: Colors.white.withValues(alpha: 0.6),
                       fontSize: 12)),
             ]),
           ]),

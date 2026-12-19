@@ -415,11 +415,11 @@ class MultiImageGalleryWidget extends StatelessWidget {
                               ),
                       ),
                       Positioned(
-                        top: 4,
-                        right: 4,
+                        top: 0,
+                        right: 0,
                         child: InkWell(
                           onTap: () => onRemove(index),
-                          child: Container(
+                          child: Padding(padding: const EdgeInsets.fromLTRB(20, 4, 4, 20), child: Container(
                             padding: const EdgeInsets.all(4),
                             decoration: BoxDecoration(
                               color: Colors.black.withValues(alpha: 0.6),
@@ -430,7 +430,7 @@ class MultiImageGalleryWidget extends StatelessWidget {
                               color: Colors.white,
                               size: 16,
                             ),
-                          ),
+                          )),
                         ),
                       ),
                       Positioned(

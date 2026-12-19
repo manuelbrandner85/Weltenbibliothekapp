@@ -535,7 +535,7 @@ class _NewHdTabState extends State<_NewHdTab> {
       style: const TextStyle(color: Colors.white),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white38),
+        hintStyle: const TextStyle(color: Colors.white60),
         filled: true,
         fillColor: const Color(0x66000000),
         enabledBorder: WBInsetBorder(

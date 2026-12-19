@@ -356,15 +356,15 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
           ]),
           const SizedBox(height: 6),
           Text(detail,
-              style: const TextStyle(color: Colors.white70, fontSize: 11)),
+              style: const TextStyle(color: Colors.white70, fontSize: 12)),
           const SizedBox(height: 6),
           Text('Registrierte Geräte mit Token: $devices',
-              style: const TextStyle(color: Colors.white38, fontSize: 11)),
+              style: const TextStyle(color: Colors.white60, fontSize: 12)),
           if (error != null) ...[
             const SizedBox(height: 4),
             Text('Fehler: $error',
                 style: TextStyle(
-                    color: color.withValues(alpha: 0.8), fontSize: 10)),
+                    color: color.withValues(alpha: 0.8), fontSize: 12)),
           ],
         ],
       ),
@@ -516,7 +516,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                 const Text('MITTEILUNG AN ALLE',
                     style: TextStyle(
                         color: Colors.white70,
-                        fontSize: 11,
+                        fontSize: 12,
                         letterSpacing: 2,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 12),
@@ -534,7 +534,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                       padding: const EdgeInsets.only(right: 6),
                       child: ChoiceChip(
                         label: Text(t.toUpperCase(),
-                            style: const TextStyle(fontSize: 10)),
+                            style: const TextStyle(fontSize: 12)),
                         selected: _target == t,
                         onSelected: (_) => setState(() => _target = t),
                         selectedColor: widget.accent,
@@ -608,7 +608,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                   Text('DIREKTNACHRICHT',
                       style: TextStyle(
                           color: widget.accentBright,
-                          fontSize: 11,
+                          fontSize: 12,
                           letterSpacing: 2,
                           fontWeight: FontWeight.bold)),
                 ]),
@@ -663,7 +663,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
             Text('VERLAUF · ${_history.length} Mitteilungen',
                 style: TextStyle(
                     color: widget.accentBright,
-                    fontSize: 11,
+                    fontSize: 12,
                     letterSpacing: 2,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
@@ -671,7 +671,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
               TextButton.icon(
                 onPressed: _clearHistory,
                 icon: const Icon(Icons.delete_sweep_rounded, size: 14),
-                label: const Text('Leeren', style: TextStyle(fontSize: 11)),
+                label: const Text('Leeren', style: TextStyle(fontSize: 12)),
                 style:
                     TextButton.styleFrom(foregroundColor: Colors.red.shade300),
               ),
@@ -722,13 +722,13 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                   fontSize: 13,
                   fontWeight: FontWeight.bold)),
           Text((b['body'] as String?) ?? '',
-              style: const TextStyle(color: Colors.white70, fontSize: 11),
+              style: const TextStyle(color: Colors.white70, fontSize: 12),
               maxLines: 2,
               overflow: TextOverflow.ellipsis),
           const SizedBox(height: 6),
           Row(children: [
             Text((b['created_at'] as String?)?.substring(0, 16) ?? '',
-                style: const TextStyle(color: Colors.white54, fontSize: 10)),
+                style: const TextStyle(color: Colors.white54, fontSize: 12)),
             const Spacer(),
             _stat('✓', sent, Colors.green),
             const SizedBox(width: 6),
@@ -748,19 +748,19 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
             borderRadius: BorderRadius.circular(8)),
         child: Text('$icon $n',
             style:
-                TextStyle(color: c, fontSize: 10, fontWeight: FontWeight.bold)),
+                TextStyle(color: c, fontSize: 12, fontWeight: FontWeight.bold)),
       );
 
   InputDecoration _inputDeco(String hint) => InputDecoration(
         hintText: hint,
-        hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.35)),
+        hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
         isDense: true,
         filled: true,
         fillColor: Colors.black.withValues(alpha: 0.4),
         border: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide.none),
-        counterStyle: const TextStyle(color: Colors.white38, fontSize: 10),
+        counterStyle: const TextStyle(color: Colors.white60, fontSize: 12),
       );
 
   Widget _field(String label, {required List<Widget> children}) {
@@ -770,7 +770,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
         Text(label,
             style: TextStyle(
                 color: widget.accentBright,
-                fontSize: 10,
+                fontSize: 12,
                 letterSpacing: 1.5,
                 fontWeight: FontWeight.bold)),
         const SizedBox(height: 6),
@@ -803,7 +803,7 @@ class _PushStatCard extends StatelessWidget {
               style: TextStyle(
                   color: color, fontWeight: FontWeight.bold, fontSize: 16)),
           Text(label,
-              style: const TextStyle(color: Colors.white38, fontSize: 9),
+              style: const TextStyle(color: Colors.white60, fontSize: 12),
               textAlign: TextAlign.center),
         ]),
       );

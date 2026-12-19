@@ -911,7 +911,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
             const SizedBox(height: 4),
             Text(
               '${md.split('\n').length} Zeilen Markdown',
-              style: const TextStyle(color: Colors.white38, fontSize: 14),
+              style: const TextStyle(color: Colors.white60, fontSize: 14),
             ),
             const SizedBox(height: 16),
             Row(children: [
@@ -1377,7 +1377,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
             ),
             IconButton(
               icon: const Icon(Icons.copy_rounded,
-                  size: 16, color: Colors.white38),
+                  size: 16, color: Colors.white60),
               tooltip: 'Als Markdown kopieren',
               onPressed: () {
                 Clipboard.setData(ClipboardData(
@@ -2060,7 +2060,7 @@ class _ResearchLoadingOverlayState extends State<_ResearchLoadingOverlay>
                     Text(
                       '${widget.loadedCount} / ${widget.totalCount} Quellen',
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.3),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 14,
                         letterSpacing: 0,
                       ),

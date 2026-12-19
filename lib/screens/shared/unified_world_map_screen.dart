@@ -404,7 +404,7 @@ class _MarkerDetailSheet extends StatelessWidget {
             'dasselbe Gebiet aus mehreren Perspektiven sehen. Lang drücken '
             'auf die Karte zeigt alles zu jedem Ort.',
             style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.4),
+              color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
               height: 1.5,
             ),

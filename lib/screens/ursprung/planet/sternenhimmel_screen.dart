@@ -1171,7 +1171,7 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
           onTap: onTap,
           borderRadius: BorderRadius.circular(20),
           child: Container(
-            constraints: const BoxConstraints(minHeight: 44),
+            constraints: const BoxConstraints(minHeight: 48),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: WBBoxDecoration(
               borderRadius: BorderRadius.circular(20),
@@ -1242,7 +1242,7 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
         const SizedBox(width: 8),
         Text(badge,
             style: TextStyle(
-                color: up ? color : Colors.white38,
+                color: up ? color : Colors.white60,
                 fontSize: 14,
                 fontWeight: FontWeight.w600)),
       ]),

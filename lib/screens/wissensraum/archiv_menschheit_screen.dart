@@ -158,7 +158,7 @@ class _ArchivMenschheitScreenState extends State<ArchivMenschheitScreen> {
           style: const TextStyle(color: Colors.white, fontSize: 16),
           decoration: InputDecoration(
             hintText: 'Eingrenzen, zum Beispiel ein Ort (englisch)',
-            hintStyle: const TextStyle(color: Colors.white38),
+            hintStyle: const TextStyle(color: Colors.white60),
             prefixIcon: const Icon(Icons.search_rounded, color: Colors.white54),
             filled: true,
             fillColor: const Color(0xFF15161A),

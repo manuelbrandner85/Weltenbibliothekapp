@@ -103,7 +103,7 @@ class _YoutubeCardState extends State<YoutubeCard> {
                               fontWeight: FontWeight.w700)),
                       Text('Deutsche Quellen zum Thema',
                           style:
-                              TextStyle(color: Colors.white38, fontSize: 14)),
+                              TextStyle(color: Colors.white60, fontSize: 14)),
                     ],
                   ),
                 ),
@@ -161,7 +161,7 @@ class _YoutubeCardState extends State<YoutubeCard> {
               child: Text(
                 'Keine deutschen Videos gefunden. YouTube API Key nötig.',
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
+                    color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
               ),
             )
           else
@@ -281,7 +281,7 @@ class _VideoTile extends StatelessWidget {
                     Text(
                       video.channel,
                       style:
-                          const TextStyle(color: Colors.white38, fontSize: 12),
+                          const TextStyle(color: Colors.white60, fontSize: 12),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),

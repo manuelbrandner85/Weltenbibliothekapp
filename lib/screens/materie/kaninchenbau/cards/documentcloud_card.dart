@@ -43,7 +43,7 @@ class DocumentCloudCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text('DocumentCloud · Investigative PDFs aus Newsrooms weltweit',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -62,7 +62,7 @@ class DocumentCloudCard extends StatelessWidget {
                 padding: const EdgeInsets.all(20),
                 child: WBEmptyText('Keine Dokumente zum Thema gefunden.',
                     style:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)))),
           ),
       ]),
     );
@@ -119,7 +119,7 @@ class DocumentCloudCard extends StatelessWidget {
               if (d.pageCount > 0)
                 Text('${d.pageCount} S.',
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
               if (d.dateUploaded.isNotEmpty)
                 Text(
@@ -127,7 +127,7 @@ class DocumentCloudCard extends StatelessWidget {
                         ? d.dateUploaded.substring(0, 10)
                         : d.dateUploaded,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.3),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
             ]),
           ]),

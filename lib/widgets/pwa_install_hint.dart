@@ -194,10 +194,10 @@ class _PwaInstallHintState extends State<PwaInstallHint> {
             IconButton(
               tooltip: 'Schließen',
               padding: EdgeInsets.zero,
-              visualDensity: VisualDensity.compact,
+              visualDensity: VisualDensity.standard,
               constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
               icon: const Icon(Icons.close_rounded,
-                  size: 16, color: Colors.white38),
+                  size: 16, color: Colors.white60),
               onPressed: _dismiss,
             ),
           ],

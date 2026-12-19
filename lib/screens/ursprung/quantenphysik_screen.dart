@@ -1052,7 +1052,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
         child: Text(
           label,
           style: TextStyle(
-            color: selected ? _cyan : Colors.white38,
+            color: selected ? _cyan : Colors.white60,
             fontSize: 14,
             fontWeight: selected ? FontWeight.w700 : FontWeight.normal,
           ),
@@ -1152,7 +1152,7 @@ class _DoppelspaltPainter extends CustomPainter {
     final tp = TextPainter(
       text: wbSpan(
         text,
-        style: TextStyle(color: color.withValues(alpha: 0.6), fontSize: 10),
+        style: TextStyle(color: color.withValues(alpha: 0.6), fontSize: 12),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
@@ -1257,7 +1257,7 @@ class _WellenfunktionPainter extends CustomPainter {
         labelTxt,
         style: TextStyle(
           color: curveColor.withValues(alpha: 0.6),
-          fontSize: 10,
+          fontSize: 12,
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -1383,7 +1383,7 @@ class _TunnelingPainter extends CustomPainter {
     final tp = TextPainter(
       text: wbSpan(
         text,
-        style: TextStyle(color: color, fontSize: 10),
+        style: TextStyle(color: color, fontSize: 12),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
@@ -1495,7 +1495,7 @@ class _UnschaerfePainter extends CustomPainter {
     final tp = TextPainter(
       text: wbSpan(
         label,
-        style: TextStyle(color: color.withValues(alpha: 0.7), fontSize: 10),
+        style: TextStyle(color: color.withValues(alpha: 0.7), fontSize: 12),
       ),
       textDirection: TextDirection.ltr,
     )..layout();

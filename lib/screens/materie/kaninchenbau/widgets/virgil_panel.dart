@@ -498,7 +498,7 @@ class _VirgilPanelState extends State<VirgilPanel>
                 decoration: InputDecoration(
                   hintText: 'Frag Virgil…',
                   hintStyle: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.3),
+                    color: Colors.white.withValues(alpha: 0.6),
                     fontSize: 14,
                   ),
                   border: InputBorder.none,

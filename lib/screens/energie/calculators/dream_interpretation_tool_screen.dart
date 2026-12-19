@@ -624,9 +624,9 @@ class _NewDreamTabState extends State<_NewDreamTab>
       {String? helperText}) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: Colors.white38),
+      hintStyle: const TextStyle(color: Colors.white60),
       helperText: helperText,
-      helperStyle: const TextStyle(color: Colors.white38, fontSize: 14),
+      helperStyle: const TextStyle(color: Colors.white60, fontSize: 14),
       prefixIcon: Icon(icon, color: Colors.white38),
       filled: true,
       fillColor: Colors.white.withValues(alpha: 0.06),
@@ -718,7 +718,7 @@ class _LexiconTabState extends State<_LexiconTab> {
             }),
             decoration: InputDecoration(
               hintText: 'Symbol suchen…',
-              hintStyle: const TextStyle(color: Colors.white38),
+              hintStyle: const TextStyle(color: Colors.white60),
               prefixIcon: const Icon(Icons.search, color: Colors.white38),
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.07),
@@ -768,7 +768,7 @@ class _LexiconTabState extends State<_LexiconTab> {
               : _filtered.isEmpty
                   ? const Center(
                       child: Text('Keine Symbole gefunden',
-                          style: TextStyle(color: Colors.white38)))
+                          style: TextStyle(color: Colors.white60)))
                   : ListView.builder(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       itemCount: _filtered.length,
@@ -801,7 +801,7 @@ class _SymbolListTile extends StatelessWidget {
             style: const TextStyle(
                 color: Colors.white, fontWeight: FontWeight.w600)),
         subtitle: Text(_kategorien[symbol['category']] ?? '',
-            style: const TextStyle(color: Colors.white38, fontSize: 14)),
+            style: const TextStyle(color: Colors.white60, fontSize: 14)),
         trailing: const Icon(Icons.chevron_right, color: Colors.white38),
         onTap: () => showDetailFrom(context),
       ),
@@ -1076,7 +1076,7 @@ class _JournalTabState extends State<_JournalTab> {
                     icon: const Icon(Icons.delete_outline,
                         color: Colors.redAccent, size: 20),
                     onPressed: () => _delete(e['id'] as String),
-                    visualDensity: VisualDensity.compact,
+                    visualDensity: VisualDensity.standard,
                   ),
                 ]),
                 const SizedBox(height: 4),
@@ -1094,7 +1094,7 @@ class _JournalTabState extends State<_JournalTab> {
                   _pill(_moodEmoji(mood), Colors.white.withValues(alpha: 0.07)),
                   Text(e['dream_date'] as String? ?? '',
                       style:
-                          const TextStyle(color: Colors.white38, fontSize: 14)),
+                          const TextStyle(color: Colors.white60, fontSize: 14)),
                 ]),
                 if (tags.isNotEmpty) ...[
                   const SizedBox(height: 6),
@@ -1276,7 +1276,7 @@ class _TagBar extends StatelessWidget {
                     style:
                         const TextStyle(color: Colors.white70, fontSize: 14))),
             Text('${tag.count}×',
-                style: const TextStyle(color: Colors.white38, fontSize: 14)),
+                style: const TextStyle(color: Colors.white60, fontSize: 14)),
           ]),
           const SizedBox(height: 4),
           ClipRRect(

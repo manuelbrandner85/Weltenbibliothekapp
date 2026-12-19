@@ -267,11 +267,11 @@ class _SynchronizitaetenLoggerScreenState
                                 hintText:
                                     'z. B. "An Mutter gedacht, dann rief sie an"',
                                 hintStyle:
-                                    const TextStyle(color: Colors.white38),
+                                    const TextStyle(color: Colors.white60),
                                 filled: true,
                                 fillColor: Colors.white.withValues(alpha: 0.04),
                                 counterStyle: const TextStyle(
-                                    color: Colors.white24, fontSize: 12),
+                                    color: Colors.white60, fontSize: 12),
                                 border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(10),
                                     borderSide: BorderSide.none),
@@ -375,7 +375,7 @@ class _SynchronizitaetenLoggerScreenState
                             const Spacer(),
                             Text(_fmt(e.createdAt),
                                 style: const TextStyle(
-                                    color: Colors.white38, fontSize: 12)),
+                                    color: Colors.white60, fontSize: 12)),
                           ]),
                           const SizedBox(height: 4),
                           PlainText(e.note,

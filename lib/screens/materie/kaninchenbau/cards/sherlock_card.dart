@@ -95,7 +95,7 @@ class _SherlockCardState extends State<SherlockCard> {
                 Text(
                   '${found.length} / ${_hits.length} Treffer',
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.4),
+                    color: Colors.white.withValues(alpha: 0.6),
                     fontSize: 14,
                   ),
                 ),
@@ -105,7 +105,7 @@ class _SherlockCardState extends State<SherlockCard> {
           Text(
             'Username in 25 Netzwerken aufspüren',
             style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.45),
+              color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
             ),
           ),
@@ -128,7 +128,7 @@ class _SherlockCardState extends State<SherlockCard> {
                     style: const TextStyle(color: Colors.white, fontSize: 14),
                     decoration: const InputDecoration(
                       hintText: 'username',
-                      hintStyle: TextStyle(color: Colors.white38, fontSize: 14),
+                      hintStyle: TextStyle(color: Colors.white60, fontSize: 14),
                       prefixIcon: Icon(Icons.alternate_email,
                           color: Color(0xFF4CE8FC), size: 18),
                       border: InputBorder.none,

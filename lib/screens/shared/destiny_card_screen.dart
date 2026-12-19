@@ -411,7 +411,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
                   Text(
                     dateLabel,
                     style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.35),
+                      color: Colors.white.withValues(alpha: 0.6),
                       fontSize: 14,
                     ),
                   ),

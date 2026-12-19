@@ -407,7 +407,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
             },
             decoration: InputDecoration(
               hintText: 'Modul suchen (Code oder Stichwort)',
-              hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.35)),
+              hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
               prefixIcon:
                   Icon(Icons.search, color: _gold.withValues(alpha: 0.7)),
               suffixIcon: _searchQuery.isNotEmpty
@@ -695,7 +695,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                     Text(
                       subtitle,
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.45),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 14,
                       ),
                       maxLines: 1,

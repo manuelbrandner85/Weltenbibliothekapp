@@ -607,7 +607,7 @@ class _PodcastPlayerScreenState extends State<PodcastPlayerScreen> {
                 style: const TextStyle(color: Colors.white70, fontSize: 15)),
             const SizedBox(height: 4),
             const Text('Die Stimmen sind künstlich erzeugt.',
-                style: TextStyle(color: Colors.white38, fontSize: 12)),
+                style: TextStyle(color: Colors.white60, fontSize: 12)),
           ],
           if (_e.sources.isNotEmpty) ...[
             _heading('Quellen', p),

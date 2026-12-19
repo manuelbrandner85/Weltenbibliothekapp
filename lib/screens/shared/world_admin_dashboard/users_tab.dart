@@ -412,7 +412,7 @@ class _UsersTabState extends State<_UsersTab> {
               const SizedBox(height: 14),
               const Text('Dauer',
                   style: TextStyle(
-                      color: Colors.white54, fontSize: 11, letterSpacing: 1.2)),
+                      color: Colors.white54, fontSize: 12, letterSpacing: 1.2)),
               const SizedBox(height: 6),
               Wrap(
                 spacing: 6,
@@ -446,7 +446,7 @@ class _UsersTabState extends State<_UsersTab> {
                 style: const TextStyle(color: Colors.white, fontSize: 13),
                 decoration: InputDecoration(
                   hintText: 'Grund (optional)',
-                  hintStyle: const TextStyle(color: Colors.white30),
+                  hintStyle: const TextStyle(color: Colors.white60),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.05),
                   border: WBInsetBorder(
@@ -547,7 +547,7 @@ class _UsersTabState extends State<_UsersTab> {
                 const Text('Dauer',
                     style: TextStyle(
                         color: Colors.white54,
-                        fontSize: 11,
+                        fontSize: 12,
                         letterSpacing: 1.2)),
                 const SizedBox(height: 8),
                 Wrap(
@@ -600,7 +600,7 @@ class _UsersTabState extends State<_UsersTab> {
                     labelText: 'Grund (für Audit-Log + Push)',
                     labelStyle: const TextStyle(color: Colors.white54),
                     counterStyle:
-                        const TextStyle(color: Colors.white24, fontSize: 10),
+                        const TextStyle(color: Colors.white60, fontSize: 12),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.05),
                     border: WBInsetBorder(
@@ -621,7 +621,7 @@ class _UsersTabState extends State<_UsersTab> {
                 const SizedBox(height: 4),
                 const Text(
                   'Ban wird im Audit-Log protokolliert und an den Nutzer gesendet.',
-                  style: TextStyle(color: Colors.white38, fontSize: 11),
+                  style: TextStyle(color: Colors.white60, fontSize: 12),
                 ),
               ],
             ),
@@ -735,7 +735,7 @@ class _UsersTabState extends State<_UsersTab> {
                         labelText: 'Grund (Pflicht, min. 3 Zeichen)',
                         labelStyle: const TextStyle(color: Colors.white54),
                         errorText: errorText,
-                        counterStyle: const TextStyle(color: Colors.white38),
+                        counterStyle: const TextStyle(color: Colors.white60),
                       ),
                     ),
                   ],
@@ -1091,10 +1091,10 @@ class _UsersTabState extends State<_UsersTab> {
                     style: const TextStyle(color: Colors.white),
                     decoration: InputDecoration(
                       hintText: 'z.B. Account-Löschung auf Wunsch',
-                      hintStyle: const TextStyle(color: Colors.white24),
+                      hintStyle: const TextStyle(color: Colors.white60),
                       filled: true,
                       fillColor: const Color(0x66000000),
-                      counterStyle: const TextStyle(color: Colors.white38),
+                      counterStyle: const TextStyle(color: Colors.white60),
                       border: WBInsetBorder(
                         borderRadius: BorderRadius.circular(8),
                         borderSide: const BorderSide(color: Colors.white24),
@@ -1112,7 +1112,7 @@ class _UsersTabState extends State<_UsersTab> {
                     style: const TextStyle(color: Colors.white),
                     decoration: InputDecoration(
                       hintText: u.username,
-                      hintStyle: const TextStyle(color: Colors.white24),
+                      hintStyle: const TextStyle(color: Colors.white60),
                       filled: true,
                       fillColor: const Color(0x66000000),
                       border: WBInsetBorder(
@@ -1258,7 +1258,7 @@ class _UsersTabState extends State<_UsersTab> {
                 const Text('Schnell-Wahl',
                     style: TextStyle(
                         color: Colors.white54,
-                        fontSize: 11,
+                        fontSize: 12,
                         letterSpacing: 1.2)),
                 const SizedBox(height: 6),
                 Wrap(
@@ -1340,7 +1340,7 @@ class _UsersTabState extends State<_UsersTab> {
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.05),
                     counterStyle:
-                        const TextStyle(color: Colors.white24, fontSize: 10),
+                        const TextStyle(color: Colors.white60, fontSize: 12),
                     border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: const BorderSide(color: Colors.white12),
@@ -1357,7 +1357,7 @@ class _UsersTabState extends State<_UsersTab> {
                 ),
                 const SizedBox(height: 4),
                 const Text('Vergabe wird im Audit-Log protokolliert.',
-                    style: TextStyle(color: Colors.white38, fontSize: 11)),
+                    style: TextStyle(color: Colors.white60, fontSize: 12)),
               ],
             ),
           ),
@@ -1465,7 +1465,7 @@ class _UsersTabState extends State<_UsersTab> {
                       Text(
                         'Aktualisiert ${_formatRelative(_lastLoadedAt!)}',
                         style: const TextStyle(
-                            color: Colors.white38, fontSize: 10),
+                            color: Colors.white60, fontSize: 12),
                       ),
                     const SizedBox(width: 8),
                     // v115 (Feature D): CSV-Export der (gefilterten) Liste.
@@ -1477,7 +1477,7 @@ class _UsersTabState extends State<_UsersTab> {
                         const SizedBox(width: 3),
                         const Text('Export',
                             style:
-                                TextStyle(color: Colors.white54, fontSize: 11)),
+                                TextStyle(color: Colors.white54, fontSize: 12)),
                       ]),
                     ),
                     const SizedBox(width: 10),
@@ -1489,7 +1489,7 @@ class _UsersTabState extends State<_UsersTab> {
                         const SizedBox(width: 3),
                         const Text('Neu laden',
                             style:
-                                TextStyle(color: Colors.white54, fontSize: 11)),
+                                TextStyle(color: Colors.white54, fontSize: 12)),
                       ]),
                     ),
                   ]),
@@ -1504,14 +1504,14 @@ class _UsersTabState extends State<_UsersTab> {
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   hintText: 'Nutzer suchen…',
-                  hintStyle: const TextStyle(color: Colors.white38),
+                  hintStyle: const TextStyle(color: Colors.white60),
                   prefixIcon:
                       const Icon(Icons.search_rounded, color: Colors.white38),
                   suffixIcon: _search.isNotEmpty
                       ? IconButton(
                           tooltip: 'Leeren',
                           icon: const Icon(Icons.clear_rounded,
-                              color: Colors.white38),
+                              color: Colors.white60),
                           onPressed: () => setState(() {
                                 _search = '';
                                 _searchCtrl.clear();
@@ -1657,7 +1657,7 @@ class _UsersTabState extends State<_UsersTab> {
                           color: _hideGhosts
                               ? Colors.orange.shade200
                               : Colors.white54,
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: _hideGhosts
                               ? FontWeight.bold
                               : FontWeight.normal),
@@ -1678,7 +1678,7 @@ class _UsersTabState extends State<_UsersTab> {
                       value: _sortMode,
                       dropdownColor: const Color(0xFF201B18),
                       iconEnabledColor: Colors.white54,
-                      style: const TextStyle(color: Colors.white, fontSize: 11),
+                      style: const TextStyle(color: Colors.white, fontSize: 12),
                       isDense: true,
                       items: const [
                         DropdownMenuItem(value: 'role', child: Text('↕ Rolle')),
@@ -1732,12 +1732,12 @@ class _UsersTabState extends State<_UsersTab> {
                       '${ghosts.length} Ghost-Profile bereinigen',
                       style: const TextStyle(
                           color: Colors.redAccent,
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600),
                     ),
                     const Spacer(),
                     const Text('(Endgültig löschen)',
-                        style: TextStyle(color: Colors.red, fontSize: 10)),
+                        style: TextStyle(color: Colors.red, fontSize: 12)),
                   ]),
                 ),
               ),
@@ -1774,7 +1774,7 @@ class _UsersTabState extends State<_UsersTab> {
                     Text('Anträge (Reaktivierung / Einspruch / Löschung)',
                         style: TextStyle(
                             color: widget.accentBright,
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600)),
                     const Spacer(),
                     const Icon(Icons.chevron_right,
@@ -2012,7 +2012,7 @@ class _UsersTabState extends State<_UsersTab> {
           style: const TextStyle(color: Colors.white),
           decoration: InputDecoration(
             hintText: 'Grund',
-            hintStyle: const TextStyle(color: Colors.white30),
+            hintStyle: const TextStyle(color: Colors.white60),
             filled: true,
             fillColor: Colors.white.withValues(alpha: 0.05),
             border: WBInsetBorder(

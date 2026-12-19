@@ -58,7 +58,7 @@ class AbgeordneteCard extends StatelessWidget {
           Text(
             'abgeordnetenwatch.de · DE Politiker zum Thema',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
           ),
           const SizedBox(height: 14),
           if (loading)
@@ -89,7 +89,7 @@ class AbgeordneteCard extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         child: Text(
           'Keine deutschen Politiker zum Thema gefunden.',
-          style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+          style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
         ),
       );
 
@@ -180,7 +180,7 @@ class AbgeordneteCard extends StatelessWidget {
                           Text(
                             '*${p.birthYear}',
                             style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.4),
+                              color: Colors.white.withValues(alpha: 0.6),
                               fontSize: 12,
                             ),
                           ),

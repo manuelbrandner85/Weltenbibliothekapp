@@ -292,7 +292,7 @@ class _WBPhotoNetworkState extends State<WBPhotoNetwork> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.92),
-                    fontSize: 11 + n.weight.clamp(0.0, 1.0) * 1.5,
+                    fontSize: 12 + n.weight.clamp(0.0, 1.0) * 1.5,
                     height: 1.2,
                     fontWeight: FontWeight.w600,
                   ),

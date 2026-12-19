@@ -420,7 +420,7 @@ class _PodcastAdminSectionState extends State<PodcastAdminSection> {
                     '${_list.where((e) => e.topic == t && e.status == 'freigegeben').length} von '
                     '${_list.where((e) => e.topic == t).length} freigegeben',
                     style:
-                        const TextStyle(color: Colors.white38, fontSize: 12)),
+                        const TextStyle(color: Colors.white60, fontSize: 12)),
               ]),
             ),
             for (final e in _list.where((x) => x.topic == t))
@@ -678,7 +678,7 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
               const SizedBox(height: 4),
               const Text(
                   'Gleiches Thema = nächste Folge der Reihe (mit Rückblick).',
-                  style: TextStyle(color: Colors.white38, fontSize: 12)),
+                  style: TextStyle(color: Colors.white60, fontSize: 12)),
             ],
             _label('Format'),
             if (_speakers.length == 1)
@@ -780,7 +780,7 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
                 'Trendonix sind beide deine Stimme, darum nie zusammen in einer '
                 'Folge. Die Stimmen sind künstlich erzeugt; das steht auch bei '
                 'der Folge.',
-                style: TextStyle(color: Colors.white38, fontSize: 12)),
+                style: TextStyle(color: Colors.white60, fontSize: 12)),
             _label('Quellen'),
             const Text(
                 'Links zu Artikeln oder Texte aus der App einfügen. Die KI hält '
@@ -804,7 +804,7 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
                     style: const TextStyle(color: Colors.white70)),
                 trailing: IconButton(
                   tooltip: 'Quelle entfernen',
-                  icon: const Icon(Icons.close_rounded, color: Colors.white38),
+                  icon: const Icon(Icons.close_rounded, color: Colors.white60),
                   onPressed: () => setState(() => _sources.removeAt(i)),
                 ),
               ),
@@ -874,7 +874,7 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
         style: const TextStyle(color: Colors.white),
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: const TextStyle(color: Colors.white30),
+          hintStyle: const TextStyle(color: Colors.white60),
           filled: true,
           fillColor: _field,
           border: OutlineInputBorder(
@@ -1371,7 +1371,7 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
                   podcastLength(_e.durationSec),
                 'Stimmen: ${_e.speakers.join(', ')}',
               ].join(' · '),
-              style: const TextStyle(color: Colors.white38, fontSize: 12)),
+              style: const TextStyle(color: Colors.white60, fontSize: 12)),
         ],
       ),
     );
@@ -1430,9 +1430,9 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
             if (enabled)
               IconButton(
                 tooltip: 'Zeile löschen',
-                visualDensity: VisualDensity.compact,
+                visualDensity: VisualDensity.standard,
                 icon: const Icon(Icons.close_rounded,
-                    color: Colors.white30, size: 18),
+                    color: Colors.white60, size: 18),
                 onPressed: () => setState(() {
                   _lines.removeAt(i).text.dispose();
                   _dirty = true;
@@ -1663,7 +1663,7 @@ class _UploadPageState extends State<_UploadPage> {
                 prev == null
                     ? 'Wird Folge 1 dieses Themas.'
                     : 'Wird Folge $_nextNo der Reihe (davor: „${prev.displayTitle}“).',
-                style: const TextStyle(color: Colors.white38, fontSize: 12)),
+                style: const TextStyle(color: Colors.white60, fontSize: 12)),
             _step('2', 'Auf Wondercraft erstellen'),
             const Text(
                 'Die App kopiert einen fertigen Text (mit „Podcast der '
@@ -1768,7 +1768,7 @@ class _UploadPageState extends State<_UploadPage> {
         style: const TextStyle(color: Colors.white),
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: const TextStyle(color: Colors.white30),
+          hintStyle: const TextStyle(color: Colors.white60),
           filled: true,
           fillColor: _field,
           border: OutlineInputBorder(

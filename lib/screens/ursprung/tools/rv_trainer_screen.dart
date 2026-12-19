@@ -686,7 +686,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
             decoration: InputDecoration(
               hintText: stageInfo.hint,
               hintStyle: TextStyle(
-                color: Colors.white.withValues(alpha: 0.30),
+                color: Colors.white.withValues(alpha: 0.6),
               ),
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.04),

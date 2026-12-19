@@ -426,7 +426,7 @@ class _TransformationJourneyScreenState
                   style: TextStyle(color: Colors.white70, fontSize: 14)),
               const SizedBox(height: 2),
               const Text('Ab dem zweiten Tag erscheint deine Linie.',
-                  style: TextStyle(color: Colors.white38, fontSize: 14)),
+                  style: TextStyle(color: Colors.white60, fontSize: 14)),
             ]),
           ),
         ),

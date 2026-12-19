@@ -195,7 +195,7 @@ class _HistoryTabState extends State<_HistoryTab> with _SafeSetState {
             subtitle: Text(_day(e.timestamp), style: _note),
             trailing: IconButton(
               tooltip: 'Aus dem Verlauf löschen',
-              icon: const Icon(Icons.close, color: Colors.white38, size: 20),
+              icon: const Icon(Icons.close, color: Colors.white60, size: 20),
               onPressed: () => _delete(e),
             ),
             onTap: () => widget.onReplay(e.query),

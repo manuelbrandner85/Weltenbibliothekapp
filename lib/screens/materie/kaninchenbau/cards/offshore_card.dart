@@ -48,7 +48,7 @@ class OffshoreCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text('ICIJ · Panama Papers · Pandora Papers · Paradise Papers',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                  color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
@@ -76,7 +76,7 @@ class OffshoreCard extends StatelessWidget {
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
         child: Text('Kein Eintrag in den Offshore-Leaks-Datenbanken gefunden.',
-            style: TextStyle(color: Colors.white.withValues(alpha: 0.4))),
+            style: TextStyle(color: Colors.white.withValues(alpha: 0.6))),
       );
 
   Widget _buildEntity(OffshoreEntity e) {

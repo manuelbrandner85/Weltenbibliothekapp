@@ -270,7 +270,7 @@ class _Kopf extends StatelessWidget {
         const Text(
             'Punkte sammelst du überall in der App: lesen, recherchieren, '
             'Werkzeuge nutzen, chatten und Erfolge.',
-            style: TextStyle(color: Colors.white38, fontSize: 13, height: 1.4)),
+            style: TextStyle(color: Colors.white60, fontSize: 13, height: 1.4)),
       ]),
     );
   }
@@ -382,7 +382,7 @@ class _StufeKarte extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(14, 4, 14, 14),
               child: Text(
                   'Noch ${stufe.ab - total} Punkte, dann öffnet sich diese Stufe.',
-                  style: const TextStyle(color: Colors.white38, fontSize: 13)),
+                  style: const TextStyle(color: Colors.white60, fontSize: 13)),
             ),
           const SizedBox(height: 6),
         ]),

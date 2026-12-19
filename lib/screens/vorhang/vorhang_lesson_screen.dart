@@ -1462,7 +1462,7 @@ class _LessonNotesTabState extends State<_LessonNotesTab> {
                 hintText: 'Was nimmst du aus dieser Lektion mit? '
                     'Schreibe deine Gedanken, Fragen, Erkenntnisse …',
                 hintStyle: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.35),
+                  color: Colors.white.withValues(alpha: 0.6),
                 ),
                 filled: true,
                 fillColor: Colors.white.withValues(alpha: 0.04),
@@ -1688,7 +1688,7 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
                                 child: Text(
                                   'Tippe, um die Antwort aufzudecken',
                                   style: TextStyle(
-                                    color: Colors.white.withValues(alpha: 0.4),
+                                    color: Colors.white.withValues(alpha: 0.6),
                                     fontSize: 14,
                                     fontStyle: FontStyle.italic,
                                   ),
@@ -1808,7 +1808,7 @@ class _ModuleRatingCardState extends State<_ModuleRatingCard> {
             children: [
               for (var i = 1; i <= 5; i++)
                 IconButton(
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: VisualDensity.standard,
                   icon: Icon(
                     (_rating ?? 0) >= i
                         ? Icons.star_rounded

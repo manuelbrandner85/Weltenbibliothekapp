@@ -63,7 +63,7 @@ class KeyPersonsCard extends StatelessWidget {
           Text(
             'Wer steht hinter dieser Organisation?',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
           ),
           const SizedBox(height: 14),
           if (loading)
@@ -127,7 +127,7 @@ class KeyPersonsCard extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         child: WBEmptyText(
           'Keine Schlüsselpersonen in Wikidata erfasst.',
-          style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+          style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
         ),
       );
 }

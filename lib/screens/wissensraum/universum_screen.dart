@@ -129,7 +129,7 @@ class _UniversumScreenState extends State<UniversumScreen> {
               style: const TextStyle(color: Colors.white, fontSize: 16),
               decoration: InputDecoration(
                 hintText: 'Wo willst du anfangen?',
-                hintStyle: const TextStyle(color: Colors.white38),
+                hintStyle: const TextStyle(color: Colors.white60),
                 prefixIcon:
                     const Icon(Icons.search_rounded, color: Colors.white54),
                 filled: true,
@@ -356,7 +356,7 @@ class _Sternbild extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: klein ? Colors.white70 : Colors.white,
-                fontSize: klein ? 11.5 : 13.5,
+                fontSize: klein ? 12 : 13.5,
                 fontWeight: klein ? FontWeight.w400 : FontWeight.w600,
                 height: 1.2,
               ),

@@ -116,7 +116,7 @@ class WerkstattAenderungen extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(unter,
-                style: const TextStyle(color: Colors.white54, fontSize: 11.5)),
+                style: const TextStyle(color: Colors.white54, fontSize: 12)),
           ]),
         ),
       );

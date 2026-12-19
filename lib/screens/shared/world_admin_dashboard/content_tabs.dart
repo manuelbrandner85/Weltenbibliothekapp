@@ -65,7 +65,7 @@ class _ContentInsightsTabState extends State<_ContentInsightsTab>
           labelColor: widget.accentBright,
           unselectedLabelColor: Colors.white38,
           labelStyle:
-              const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+              const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
           tabs: const [
             Tab(icon: Icon(Icons.edit_note_rounded, size: 16), text: 'Editor'),
             Tab(icon: Icon(Icons.article_rounded, size: 16), text: 'Artikel'),
@@ -308,7 +308,7 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
               value: _worldFilter,
               dropdownColor: const Color(0xFF201B18),
               iconEnabledColor: Colors.white54,
-              style: const TextStyle(color: Colors.white, fontSize: 11),
+              style: const TextStyle(color: Colors.white, fontSize: 12),
               isDense: true,
               items: const [
                 DropdownMenuItem(value: 'all', child: Text('Alle Welten')),
@@ -330,7 +330,7 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
               value: _statusFilter,
               dropdownColor: const Color(0xFF201B18),
               iconEnabledColor: Colors.white54,
-              style: const TextStyle(color: Colors.white, fontSize: 11),
+              style: const TextStyle(color: Colors.white, fontSize: 12),
               isDense: true,
               items: const [
                 DropdownMenuItem(value: 'all', child: Text('Alle')),
@@ -345,7 +345,7 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
           ),
           const Spacer(),
           Text('${articles.length} Artikel',
-              style: const TextStyle(color: Colors.white38, fontSize: 11)),
+              style: const TextStyle(color: Colors.white60, fontSize: 12)),
           const SizedBox(width: 8),
           IconButton(
             icon: Icon(Icons.refresh_rounded, color: widget.accent, size: 18),
@@ -411,8 +411,8 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
                                     Text(
                                         '@$author · ${_fmtDate(a['created_at'])}',
                                         style: const TextStyle(
-                                            color: Colors.white38,
-                                            fontSize: 10)),
+                                            color: Colors.white60,
+                                            fontSize: 12)),
                                   ]),
                                 ),
                                 trailing: Row(
@@ -459,7 +459,7 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
                                       // Edit
                                       IconButton(
                                         icon: const Icon(Icons.edit_rounded,
-                                            color: Colors.white38, size: 16),
+                                            color: Colors.white60, size: 16),
                                         tooltip: 'Bearbeiten',
                                         onPressed: () => _editArticle(a),
                                         padding: EdgeInsets.zero,
@@ -642,7 +642,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                   child: Text(moduleCode,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold)),
                 ),
                 const SizedBox(width: 8),
@@ -656,7 +656,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                   child: Text(moduleType.toUpperCase(),
                       style: const TextStyle(
                           color: Colors.white70,
-                          fontSize: 10,
+                          fontSize: 12,
                           letterSpacing: 1)),
                 ),
               ]),
@@ -812,7 +812,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
           labelText: label,
           labelStyle: const TextStyle(color: Colors.white60, fontSize: 12),
           hintText: hint,
-          hintStyle: const TextStyle(color: Colors.white24, fontSize: 11),
+          hintStyle: const TextStyle(color: Colors.white60, fontSize: 12),
           isDense: true,
           filled: true,
           fillColor: Colors.white.withValues(alpha: 0.04),
@@ -890,7 +890,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
             style: const TextStyle(color: Colors.white, fontSize: 13),
             decoration: InputDecoration(
               hintText: 'Suche Code / Title / Branch',
-              hintStyle: const TextStyle(color: Colors.white38, fontSize: 13),
+              hintStyle: const TextStyle(color: Colors.white60, fontSize: 13),
               prefixIcon: const Icon(Icons.search_rounded,
                   color: Colors.white38, size: 18),
               isDense: true,
@@ -904,7 +904,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                   : IconButton(
                       tooltip: 'Leeren',
                       icon: const Icon(Icons.clear_rounded,
-                          color: Colors.white38, size: 16),
+                          color: Colors.white60, size: 16),
                       onPressed: () {
                         _searchCtrl.clear();
                         setState(() => _search = '');
@@ -938,7 +938,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                             : t[0].toUpperCase() + t.substring(1),
                         style: TextStyle(
                           color: sel ? widget.accentBright : Colors.white60,
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                         )),
                   ),
@@ -947,7 +947,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
             }),
             const Spacer(),
             Text('${filtered.length}/${all.length}',
-                style: const TextStyle(color: Colors.white38, fontSize: 11)),
+                style: const TextStyle(color: Colors.white60, fontSize: 12)),
           ]),
         ]),
       ),
@@ -1005,7 +1005,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                                 child: Text(code,
                                     style: const TextStyle(
                                         color: Colors.white,
-                                        fontSize: 9,
+                                        fontSize: 12,
                                         fontWeight: FontWeight.bold)),
                               ),
                               const SizedBox(width: 10),
@@ -1024,8 +1024,8 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                                       const SizedBox(height: 1),
                                       Text(branch,
                                           style: const TextStyle(
-                                              color: Colors.white38,
-                                              fontSize: 9,
+                                              color: Colors.white60,
+                                              fontSize: 12,
                                               letterSpacing: 0.6),
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis),
@@ -1035,7 +1035,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                                 Text('+$xpReward',
                                     style: const TextStyle(
                                         color: Color(0xFFFFC107),
-                                        fontSize: 11,
+                                        fontSize: 12,
                                         fontWeight: FontWeight.bold)),
                               const SizedBox(width: 6),
                               const Icon(Icons.edit_rounded,
@@ -1212,7 +1212,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                 const Text('Welten',
                     style: TextStyle(
                         color: Colors.white54,
-                        fontSize: 11,
+                        fontSize: 12,
                         letterSpacing: 1.2)),
                 const SizedBox(height: 6),
                 Wrap(
@@ -1274,7 +1274,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                 const Text('Modul-Verknüpfung (optional)',
                     style: TextStyle(
                         color: Colors.white54,
-                        fontSize: 11,
+                        fontSize: 12,
                         letterSpacing: 1.2)),
                 const SizedBox(height: 6),
                 Row(children: [
@@ -1310,7 +1310,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                       decoration: InputDecoration(
                         labelText: 'Modul-Code (z.B. V-03)',
                         labelStyle: const TextStyle(
-                            color: Colors.white38, fontSize: 11),
+                            color: Colors.white60, fontSize: 12),
                         filled: true,
                         fillColor: Colors.white.withValues(alpha: 0.05),
                         border: WBInsetBorder(
@@ -1323,7 +1323,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                 ]),
                 const SizedBox(height: 4),
                 const Text('Leer lassen = keine Verknüpfung',
-                    style: TextStyle(color: Colors.white30, fontSize: 10)),
+                    style: TextStyle(color: Colors.white60, fontSize: 12)),
               ],
             ),
           ),
@@ -1380,7 +1380,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
               value: _worldFilter,
               dropdownColor: const Color(0xFF201B18),
               iconEnabledColor: Colors.white54,
-              style: const TextStyle(color: Colors.white, fontSize: 11),
+              style: const TextStyle(color: Colors.white, fontSize: 12),
               isDense: true,
               items: const [
                 DropdownMenuItem(value: 'all', child: Text('Alle Welten')),
@@ -1401,7 +1401,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
               value: _statusFilter,
               dropdownColor: const Color(0xFF201B18),
               iconEnabledColor: Colors.white54,
-              style: const TextStyle(color: Colors.white, fontSize: 11),
+              style: const TextStyle(color: Colors.white, fontSize: 12),
               isDense: true,
               items: const [
                 DropdownMenuItem(value: 'all', child: Text('Alle')),
@@ -1417,7 +1417,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
           ),
           const Spacer(),
           Text('${videos.length}',
-              style: const TextStyle(color: Colors.white38, fontSize: 11)),
+              style: const TextStyle(color: Colors.white60, fontSize: 12)),
           const SizedBox(width: 8),
           IconButton(
             icon: Icon(Icons.refresh_rounded, color: widget.accent, size: 18),
@@ -1535,13 +1535,13 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                                             if (category != null)
                                               Text(category,
                                                   style: const TextStyle(
-                                                      color: Colors.white38,
-                                                      fontSize: 10)),
+                                                      color: Colors.white60,
+                                                      fontSize: 12)),
                                             Text(
                                                 '· ${_fmtDate(v['created_at'])}',
                                                 style: const TextStyle(
-                                                    color: Colors.white24,
-                                                    fontSize: 10)),
+                                                    color: Colors.white60,
+                                                    fontSize: 12)),
                                           ],
                                         ),
                                       ],
@@ -1570,7 +1570,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                                             IconButton(
                                               icon: const Icon(
                                                   Icons.visibility_off_rounded,
-                                                  color: Colors.white38,
+                                                  color: Colors.white60,
                                                   size: 18),
                                               tooltip: 'Ausblenden',
                                               onPressed: () => _reject(v),
@@ -2017,7 +2017,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
           labelText: 'YouTube-URL oder Suchbegriff',
           hintText: 'z.B. "Quantenbewusstsein" oder https://youtu.be/...',
           labelStyle: const TextStyle(color: Colors.white54),
-          hintStyle: const TextStyle(color: Colors.white24, fontSize: 12),
+          hintStyle: const TextStyle(color: Colors.white60, fontSize: 12),
           filled: true,
           fillColor: Colors.white.withValues(alpha: 0.05),
           border: WBInsetBorder(
@@ -2037,7 +2037,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
       const SizedBox(height: 8),
       const Text(
         'Tipp: Themennamen eingeben zum Suchen,\noder YouTube-URL direkt einfügen.',
-        style: TextStyle(color: Colors.white38, fontSize: 11),
+        style: TextStyle(color: Colors.white60, fontSize: 12),
       ),
     ]);
   }
@@ -2104,7 +2104,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
               if (sel.channelTitle?.isNotEmpty == true)
                 Text(sel.channelTitle!,
                     style:
-                        const TextStyle(color: Colors.white38, fontSize: 11)),
+                        const TextStyle(color: Colors.white60, fontSize: 12)),
               GestureDetector(
                 onTap: () => _showPreview(sel.videoId, displayTitle),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -2113,7 +2113,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
                   const SizedBox(width: 4),
                   Text('Vorschau',
                       style:
-                          TextStyle(color: widget.accentBright, fontSize: 11)),
+                          TextStyle(color: widget.accentBright, fontSize: 12)),
                 ]),
               ),
             ]),
@@ -2129,7 +2129,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
                 child: CircularProgressIndicator(strokeWidth: 2)),
             SizedBox(width: 8),
             Text('KI analysiert Video...',
-                style: TextStyle(color: Colors.white38, fontSize: 11)),
+                style: TextStyle(color: Colors.white60, fontSize: 12)),
           ])
         else if (_suggestSource != null)
           Align(
@@ -2138,7 +2138,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
               'Vorschlag via '
               '${_suggestSource == 'heuristic' ? 'Keywords' : 'KI'}'
               ' -- bitte prüfen',
-              style: TextStyle(color: widget.accentBright, fontSize: 11),
+              style: TextStyle(color: widget.accentBright, fontSize: 12),
             ),
           ),
         const SizedBox(height: 10),
@@ -2183,7 +2183,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
             labelText: 'Kategorie (optional)',
             hintText: 'z.B. Doku, Vortrag, Interview',
             labelStyle: const TextStyle(color: Colors.white54),
-            hintStyle: const TextStyle(color: Colors.white24),
+            hintStyle: const TextStyle(color: Colors.white60),
             filled: true,
             fillColor: Colors.white.withValues(alpha: 0.05),
             border: WBInsetBorder(
@@ -2306,7 +2306,7 @@ class _YoutubeResultCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis),
             if (result.channelTitle?.isNotEmpty == true)
               Text(result.channelTitle!,
-                  style: const TextStyle(color: Colors.white38, fontSize: 10)),
+                  style: const TextStyle(color: Colors.white60, fontSize: 12)),
           ]),
         ),
         const SizedBox(width: 6),
@@ -2316,10 +2316,10 @@ class _YoutubeResultCard extends StatelessWidget {
             backgroundColor: accent,
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             minimumSize: Size.zero,
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            tapTargetSize: MaterialTapTargetSize.padded,
           ),
           child: const Text('Auswählen',
-              style: TextStyle(color: Colors.white, fontSize: 11)),
+              style: TextStyle(color: Colors.white, fontSize: 12)),
         ),
       ]),
     );
@@ -2577,7 +2577,7 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
                 ['ursprung', 'Ursprung'],
               ])
                 ChoiceChip(
-                  label: Text(w[1], style: const TextStyle(fontSize: 11)),
+                  label: Text(w[1], style: const TextStyle(fontSize: 12)),
                   selected: _world == w[0],
                   onSelected: (_) => setState(() => _world = w[0]),
                   selectedColor: widget.accent,
@@ -2637,7 +2637,7 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
                       .map((t) => Chip(
                             label: Text(t,
                                 style: const TextStyle(
-                                    color: Colors.white70, fontSize: 10)),
+                                    color: Colors.white70, fontSize: 12)),
                             backgroundColor:
                                 Colors.white.withValues(alpha: 0.06),
                             materialTapTargetSize:
@@ -2858,11 +2858,11 @@ class _VideoSuggestionsSheetState extends State<_VideoSuggestionsSheet> {
                   if ((v['channel_title'] ?? '').toString().isNotEmpty)
                     Text(v['channel_title'].toString(),
                         style: const TextStyle(
-                            color: Colors.white38, fontSize: 10)),
+                            color: Colors.white60, fontSize: 12)),
                   if ((v['query'] ?? '').toString().isNotEmpty)
                     Text('🔎 ${v['query']}',
                         style: const TextStyle(
-                            color: Colors.white24, fontSize: 9)),
+                            color: Colors.white60, fontSize: 12)),
                 ],
               ),
             ),
@@ -2892,7 +2892,7 @@ class _VideoSuggestionsSheetState extends State<_VideoSuggestionsSheet> {
                           'Qualität: $score/100 · ${(q['verdict'] ?? '').toString()}',
                           style: TextStyle(
                               color: c,
-                              fontSize: 11,
+                              fontSize: 12,
                               fontWeight: FontWeight.bold)),
                     ]),
                     for (final r in reasons)
@@ -2900,7 +2900,7 @@ class _VideoSuggestionsSheetState extends State<_VideoSuggestionsSheet> {
                         padding: const EdgeInsets.only(top: 2),
                         child: Text('• $r',
                             style: const TextStyle(
-                                color: Colors.white60, fontSize: 10)),
+                                color: Colors.white60, fontSize: 12)),
                       ),
                   ],
                 ),
@@ -2919,7 +2919,7 @@ class _VideoSuggestionsSheetState extends State<_VideoSuggestionsSheet> {
                         height: 12,
                         child: CircularProgressIndicator(strokeWidth: 2))
                     : const Icon(Icons.fact_check, size: 14),
-                label: const Text('KI-Check', style: TextStyle(fontSize: 11)),
+                label: const Text('KI-Check', style: TextStyle(fontSize: 12)),
                 style:
                     TextButton.styleFrom(foregroundColor: widget.accentBright),
               ),
@@ -2927,7 +2927,7 @@ class _VideoSuggestionsSheetState extends State<_VideoSuggestionsSheet> {
             if (added)
               const Chip(
                 label: Text('Hinzugefügt',
-                    style: TextStyle(color: Colors.green, fontSize: 11)),
+                    style: TextStyle(color: Colors.green, fontSize: 12)),
                 backgroundColor: Color(0x1A4CAF50),
                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               )

@@ -435,7 +435,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: TextStyle(
-          color: Colors.white.withValues(alpha: 0.4),
+          color: Colors.white.withValues(alpha: 0.6),
         ),
         prefixIcon: Icon(
           icon,

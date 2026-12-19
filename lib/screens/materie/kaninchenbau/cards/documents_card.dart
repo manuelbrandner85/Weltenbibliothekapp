@@ -46,7 +46,7 @@ class DocumentsCard extends StatelessWidget {
                 Text(
                   '${kbCount(docs)} Quellen',
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.4),
+                    color: Colors.white.withValues(alpha: 0.6),
                     fontSize: 14,
                   ),
                 ),
@@ -56,7 +56,7 @@ class DocumentsCard extends StatelessWidget {
           Text(
             'Geleakte & freigegebene Akten',
             style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.45),
+              color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
             ),
           ),
@@ -92,7 +92,7 @@ class DocumentsCard extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         child: WBEmptyText(
           'Keine Dokumente gefunden.',
-          style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+          style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
         ),
       );
 
@@ -122,7 +122,7 @@ class DocumentsCard extends StatelessWidget {
                   Text(
                     d.date!,
                     style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.4),
+                      color: Colors.white.withValues(alpha: 0.6),
                       fontSize: 12,
                     ),
                   ),

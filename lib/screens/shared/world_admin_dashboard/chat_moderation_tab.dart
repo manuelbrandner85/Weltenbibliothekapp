@@ -149,7 +149,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
                   const SizedBox(height: 12),
                   const Text(
                       'Diese Aktion kann nicht rückgängig gemacht werden.',
-                      style: TextStyle(color: Colors.white38, fontSize: 12)),
+                      style: TextStyle(color: Colors.white60, fontSize: 12)),
                 ]),
             actions: [
               TextButton(
@@ -229,7 +229,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
                   decoration: const InputDecoration(
                     labelText: 'Grund (Pflicht)',
                     labelStyle: TextStyle(color: Colors.white54),
-                    counterStyle: TextStyle(color: Colors.white38),
+                    counterStyle: TextStyle(color: Colors.white60),
                   ),
                 ),
               ],
@@ -293,19 +293,19 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
           // Auto-refresh toggle
           Row(children: [
             const Text('Auto',
-                style: TextStyle(color: Colors.white38, fontSize: 11)),
+                style: TextStyle(color: Colors.white60, fontSize: 12)),
             const SizedBox(width: 4),
             Switch(
               value: _autoRefresh,
               onChanged: (v) => setState(() => _autoRefresh = v),
               activeColor: widget.accent,
-              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              materialTapTargetSize: MaterialTapTargetSize.padded,
             ),
           ]),
           const SizedBox(width: 4),
-          GestureDetector(
+          GestureDetector(behavior: HitTestBehavior.opaque, 
             onTap: _loadMessages,
-            child: Container(
+            child: Padding(padding: const EdgeInsets.all(10), child: Container(
               padding: const EdgeInsets.all(6),
               decoration: WBBoxDecoration(
                 color: widget.accent.withValues(alpha: 0.1),
@@ -313,7 +313,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
               ),
               child:
                   Icon(Icons.refresh_rounded, color: widget.accent, size: 16),
-            ),
+            )),
           ),
         ]),
       ),

@@ -134,7 +134,7 @@ class EnhancedAppThemes {
           labelMedium: TextStyle(
               fontSize: 12, fontWeight: FontWeight.w500, letterSpacing: 0.4),
           labelSmall: TextStyle(
-              fontSize: 11, fontWeight: FontWeight.w500, letterSpacing: 0.5),
+              fontSize: 12, fontWeight: FontWeight.w500, letterSpacing: 0.5),
         ),
       );
 
@@ -320,9 +320,9 @@ class EnhancedAppThemes {
         unselectedItemColor: Color(0xFF9E9E9E),
         type: BottomNavigationBarType.fixed,
         selectedLabelStyle:
-            TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+            TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
         unselectedLabelStyle:
-            TextStyle(fontSize: 11, fontWeight: FontWeight.w400),
+            TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
       ),
 
       // Floating Action Button
@@ -502,7 +502,7 @@ class EnhancedAppThemes {
           borderSide: const BorderSide(color: Color(0xFF222222), width: 1),
         ),
         hintStyle: const TextStyle(
-            color: Color(0xFF555566), fontWeight: FontWeight.w400),
+            color: Color(0xFF8E8E9E), fontWeight: FontWeight.w400),
         labelStyle: const TextStyle(color: Color(0xFF9E9E9E)),
         floatingLabelStyle: const TextStyle(color: darkPrimary),
         contentPadding:
@@ -524,9 +524,9 @@ class EnhancedAppThemes {
         unselectedItemColor: Color(0xFF666666),
         type: BottomNavigationBarType.fixed,
         selectedLabelStyle:
-            TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+            TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
         unselectedLabelStyle:
-            TextStyle(fontSize: 11, fontWeight: FontWeight.w400),
+            TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
       ),
 
       // Floating Action Button

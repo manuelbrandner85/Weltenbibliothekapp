@@ -606,7 +606,7 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                         : IconButton(
                             tooltip: 'Leeren',
                             icon: const Icon(Icons.clear,
-                                color: Colors.white38, size: 16),
+                                color: Colors.white60, size: 16),
                             onPressed: () => setState(() {
                               _ctrl.clear();
                               _results = null;

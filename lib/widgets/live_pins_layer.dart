@@ -227,7 +227,7 @@ class _LivePinMarkerState extends State<_LivePinMarker>
             Text(
               '${widget.pin.lat.toStringAsFixed(4)}°, ${widget.pin.lon.toStringAsFixed(4)}°',
               style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.4),
+                color: Colors.white.withValues(alpha: 0.6),
                 fontSize: 14,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),

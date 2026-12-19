@@ -524,7 +524,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                               archetype['englishName'] as String,
                               style: TextStyle(
                                   fontSize: 14,
-                                  color: Colors.white.withValues(alpha: 0.45)),
+                                  color: Colors.white.withValues(alpha: 0.6)),
                             ),
                           ],
                         ),

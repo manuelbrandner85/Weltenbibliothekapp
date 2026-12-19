@@ -441,7 +441,7 @@ class WBType {
 
   static TextStyle get eyebrow => GoogleFonts.inter(
         fontWeight: FontWeight.w600,
-        fontSize: 9,
+        fontSize: 12,
         letterSpacing: 0,
       );
 
@@ -450,13 +450,13 @@ class WBType {
         fontWeight: FontWeight.w300,
         fontSize: 13,
         letterSpacing: 0,
-        color: const Color(0x75FFFFFF),
+        color: const Color(0x99FFFFFF),
       );
 
   static TextStyle get micro => GoogleFonts.inter(
         fontWeight: FontWeight.w500,
-        fontSize: 10,
+        fontSize: 12,
         letterSpacing: 0,
-        color: const Color(0x6BFFFFFF),
+        color: const Color(0x99FFFFFF),
       );
 }

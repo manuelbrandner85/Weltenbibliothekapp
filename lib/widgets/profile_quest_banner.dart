@@ -121,9 +121,9 @@ class _ProfileQuestBannerState extends State<ProfileQuestBanner> {
                   padding: EdgeInsets.zero,
                   constraints:
                       const BoxConstraints(minWidth: 28, minHeight: 28),
-                  visualDensity: VisualDensity.compact,
+                  visualDensity: VisualDensity.standard,
                   icon: const Icon(Icons.close_rounded,
-                      color: Colors.white38, size: 16),
+                      color: Colors.white60, size: 16),
                   onPressed: () => setState(() => _dismissed = true),
                 ),
               ],

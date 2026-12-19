@@ -412,7 +412,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                               Text(
                                 'Kurze Sätze führen dich durch die Übung',
                                 style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.45),
+                                  color: Colors.white.withValues(alpha: 0.6),
                                   fontSize: 14,
                                 ),
                               ),

@@ -249,7 +249,7 @@ class _CommentSheetState extends State<_CommentSheet> {
                       ? const Center(
                           child: WBEmptyText('Noch keine Kommentare.',
                               textAlign: TextAlign.center,
-                              style: TextStyle(color: Colors.white38)))
+                              style: TextStyle(color: Colors.white60)))
                       : ListView.builder(
                           controller: scrollCtrl,
                           padding: const EdgeInsets.all(16),
@@ -293,7 +293,7 @@ class _CommentSheetState extends State<_CommentSheet> {
                       style: const TextStyle(color: Colors.white),
                       decoration: InputDecoration(
                         hintText: 'Kommentar schreiben...',
-                        hintStyle: const TextStyle(color: Colors.white38),
+                        hintStyle: const TextStyle(color: Colors.white60),
                         filled: true,
                         fillColor: Colors.white.withValues(alpha: 0.06),
                         border: WBInsetBorder(

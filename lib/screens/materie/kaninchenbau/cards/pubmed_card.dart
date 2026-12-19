@@ -45,7 +45,7 @@ class PubMedCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text('PubMed NCBI · 35M+ Studien · NIH · Peer-reviewed',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                  color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
@@ -74,7 +74,7 @@ class PubMedCard extends StatelessWidget {
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
         child: Text('Keine biomedizinischen Studien gefunden.',
-            style: TextStyle(color: Colors.white.withValues(alpha: 0.4))),
+            style: TextStyle(color: Colors.white.withValues(alpha: 0.6))),
       );
 
   Widget _buildPaper(PubMedPaper p) {
@@ -129,7 +129,7 @@ class PubMedCard extends StatelessWidget {
               Expanded(
                 child: Text(p.authors,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.45),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
               ),
             ]),
@@ -140,7 +140,7 @@ class PubMedCard extends StatelessWidget {
               Expanded(
                 child: Text(p.journal,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
               ),
               const SizedBox(width: 8),
@@ -154,7 +154,7 @@ class PubMedCard extends StatelessWidget {
               const SizedBox(height: 3),
               Text('DOI: ${p.doi}',
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.25),
+                      color: Colors.white.withValues(alpha: 0.6),
                       fontSize: 12)),
             ],
           ]),

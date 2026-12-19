@@ -203,7 +203,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
             style: const TextStyle(color: Colors.white, fontSize: 13),
             decoration: InputDecoration(
               hintText: 'Notiz (optional, sichtbar für den User)',
-              hintStyle: const TextStyle(color: Colors.white38, fontSize: 12),
+              hintStyle: const TextStyle(color: Colors.white60, fontSize: 12),
               filled: true,
               fillColor: const Color(0x66000000),
               border: WBInsetBorder(
@@ -312,7 +312,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
                 '${_requests.length}',
                 style: TextStyle(
                     color: widget.accentBright,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold),
               ),
             ),
@@ -442,7 +442,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
                           child: Text(role,
                               style: const TextStyle(
                                   color: Colors.amber,
-                                  fontSize: 9,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.bold)),
                         ),
                     ],
@@ -450,7 +450,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
                 ),
                 Text(_relativeTime(created),
                     style:
-                        const TextStyle(color: Colors.white38, fontSize: 11)),
+                        const TextStyle(color: Colors.white60, fontSize: 12)),
               ]),
               if (reason.isNotEmpty) ...[
                 const SizedBox(height: 8),

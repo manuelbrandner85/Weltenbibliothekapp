@@ -133,7 +133,7 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
         const SizedBox(height: 4),
         Text('LittleSis · Wer sitzt in welchem Vorstand?',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
         const SizedBox(height: 14),
         if (_mode == 'graph' && items.length > 1) ...[
           NetworkCard(
@@ -171,7 +171,7 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
                 child: WBEmptyText(
                     'Keine Vorstands-Verflechtungen zum Thema gefunden.',
                     style:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
+                        TextStyle(color: Colors.white.withValues(alpha: 0.6)))),
           ),
       ]),
     );
@@ -274,7 +274,7 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
                 Text(
                     'seit ${o.startDate.length > 10 ? o.startDate.substring(0, 10) : o.startDate}',
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.3),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12)),
             ]),
           ]),

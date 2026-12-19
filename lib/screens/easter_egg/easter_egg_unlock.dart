@@ -155,7 +155,7 @@ class _EasterEggRevealState extends State<EasterEggReveal>
                             'auf das Portal auf dem Startbildschirm tippen.',
                             textAlign: TextAlign.center,
                             style:
-                                TextStyle(color: Colors.white38, fontSize: 12)),
+                                TextStyle(color: Colors.white60, fontSize: 12)),
                         const SizedBox(height: 16),
                       ],
                     ),

@@ -322,7 +322,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
               style: const TextStyle(color: Colors.white),
               decoration: const InputDecoration(
                 hintText: 'Thema suchen ...',
-                hintStyle: TextStyle(color: Colors.white38),
+                hintStyle: TextStyle(color: Colors.white60),
                 prefixIcon: Icon(Icons.search, color: Colors.white54),
                 border: InputBorder.none,
                 contentPadding: EdgeInsets.all(14),
@@ -940,7 +940,7 @@ class _CommunityVotingTabState extends State<_CommunityVotingTab> {
                   const SizedBox(height: 6),
                   Text('Stimme im Klassik-Tab für eine Vorhersage ab.',
                       style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.4),
+                          color: Colors.white.withValues(alpha: 0.6),
                           fontSize: 14)),
                 ],
               ),
@@ -1282,7 +1282,7 @@ class _ResolveSheetState extends State<_ResolveSheet> {
         labelText: label,
         hintText: hint,
         labelStyle: const TextStyle(color: Colors.white70),
-        hintStyle: const TextStyle(color: Colors.white38),
+        hintStyle: const TextStyle(color: Colors.white60),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),

@@ -434,7 +434,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
       maxLength: 80,
       decoration: InputDecoration(
         hintText: 'Dein Wunsch (freiwillig, z. B. "Schutz auf Reisen")',
-        hintStyle: const TextStyle(color: Colors.white38, fontSize: 14),
+        hintStyle: const TextStyle(color: Colors.white60, fontSize: 14),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
         border: WBInsetBorder(

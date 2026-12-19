@@ -63,7 +63,7 @@ class RabbitHolePathsCard extends StatelessWidget {
               Text(
                 'KI · tippen gräbt tiefer',
                 style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.35),
+                  color: Colors.white.withValues(alpha: 0.6),
                   fontSize: 14,
                 ),
               ),
@@ -82,7 +82,7 @@ class RabbitHolePathsCard extends StatelessWidget {
               padding: const EdgeInsets.all(12),
               child: Text(
                 'Keine weiterführenden Pfade gefunden',
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+                style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
               ),
             )
           else
