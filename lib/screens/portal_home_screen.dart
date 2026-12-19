@@ -714,7 +714,11 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                 // Ambient-Loop). ──
                                 _buildTopQuickAccess(),
 
-                                const Spacer(),
+                                // Worlds first: wordmark and the four worlds
+                                // sit right below the quick access, so they
+                                // are reachable without scrolling. Daily cards
+                                // follow below the worlds.
+                                const SizedBox(height: 22),
 
                                 // ── Wordmark ──
                                 // Also the hidden easter-egg trigger now that
@@ -828,30 +832,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                   ),
                                 ),
 
-                                const Spacer(),
-
-                                // PWA-Tipp (nur Web, einmal pro User dismissbar).
-                                const PwaInstallHint(),
-                                // Profile-Quest-Banner — versteckt sich automatisch wenn
-                                // bereits ein Profil existiert (Materie/Energie).
-                                const ProfileQuestBanner(),
-                                // ⚔️ K2: Tages-Challenges (versteckt sich wenn keine
-                                // Challenges für heute angelegt).
-                                DailyChallengesBanner(
-                                  onWorldTap: _openWorld,
-                                ),
-
-                                // CINEMA-MODE v6: Heute entdecken — daily feature card.
-                                const TodayForYouPanel(),
-                                // Our Telegram channels, visible on the start screen.
-                                Center(
-                                  child: ConstrainedBox(
-                                    constraints: const BoxConstraints(
-                                        maxWidth: kWbColumn),
-                                    child: const WbTelegramBanner(),
-                                  ),
-                                ),
-                                const SizedBox(height: 12),
+                                const SizedBox(height: 20),
 
                                 // ── World cards (2×2 Quad-Portal Grid) ──
                                 // Auf PC: max 800px breit damit Kacheln nicht riesig werden.
@@ -979,6 +960,28 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                   ), // ConstrainedBox close
                                 ), // Center close
 
+                                // ── Below the worlds, in a calm order: today's
+                                // tasks and tip first, then profile, channels
+                                // and the web install hint. ──
+                                const SizedBox(height: 22),
+                                // Tages-Challenges (hide themselves when none exist today).
+                                DailyChallengesBanner(
+                                  onWorldTap: _openWorld,
+                                ),
+                                // Heute entdecken: daily feature card.
+                                const TodayForYouPanel(),
+                                // Profile quest (hides itself once a profile exists).
+                                const ProfileQuestBanner(),
+                                // Our Telegram channels.
+                                Center(
+                                  child: ConstrainedBox(
+                                    constraints: const BoxConstraints(maxWidth: kWbColumn),
+                                    child: const WbTelegramBanner(),
+                                  ),
+                                ),
+                                // Web install tip (web only, dismissable once).
+                                const PwaInstallHint(),
+                                const Spacer(),
                                 const SizedBox(height: 24),
                               ],
                             ),
