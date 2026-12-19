@@ -175,25 +175,38 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
     if (path === '/api/call/leave') {
       const call = await rpc(env, 'call_leave', { p_me: me, p_call: callId });
       if (!call || call.error) return errorResponse(call?.error || 'Kein Anruf.', 404);
-      let stop = Array.isArray(call.stop) ? call.stop.filter((id) => UUID_RE.test(id)) : [];
-      if (env.CALL_RING_LIMITER && stop.length) {
-        // "Missed call" notices are limited like rings, per person.
-        const allowed = [];
-        for (const id of stop) {
-          const ok = await env.CALL_RING_LIMITER.limit({ key: `missed:${id}` });
-          if (ok.success) allowed.push(id);
-        }
-        stop = allowed;
-      }
+      const stop = Array.isArray(call.stop) ? call.stop.filter((id) => UUID_RE.test(id)) : [];
       if (stop.length) {
+        // Ringing always stops. Only the visible "missed call" notice is
+        // limited per person; over the limit the stop is sent silently.
+        let loud = stop;
+        if (env.CALL_RING_LIMITER) {
+          loud = [];
+          for (const id of stop) {
+            const ok = await env.CALL_RING_LIMITER.limit({ key: `missed:${id}` });
+            if (ok.success) loud.push(id);
+          }
+        }
+        const quiet = stop.filter((id) => !loud.includes(id));
         const caller = (call.members || []).find((m) => m.id === me);
-        const send = sendDataToProfiles(env, pushAuthOf(env), stop, {
-          type: 'call_cancel', call_id: callId, reason: 'missed',
-          caller_id: me, caller_name: String(caller?.name || 'Mitglied').slice(0, 60),
-          video: call.video ? '1' : '0',
-          title: `Verpasster Anruf von ${String(caller?.name || 'Mitglied').slice(0, 60)}`,
-          body: 'Tippe, um die Weltenbibliothek zu öffnen.',
-        }, 60 * 60);
+        const name = String(caller?.name || 'Mitglied').slice(0, 60);
+        const sends = [];
+        if (loud.length) {
+          sends.push(sendDataToProfiles(env, pushAuthOf(env), loud, {
+            type: 'call_cancel', call_id: callId, reason: 'missed',
+            caller_id: me, caller_name: name,
+            video: call.video ? '1' : '0',
+            title: `Verpasster Anruf von ${name}`,
+            body: 'Tippe, um die Weltenbibliothek zu öffnen.',
+          }, 60 * 60));
+        }
+        if (quiet.length) {
+          sends.push(sendDataToProfiles(env, pushAuthOf(env), quiet,
+            // Text only for old app versions, which show every push.
+            { type: 'call_cancel', call_id: callId, reason: 'ended',
+              title: 'Anruf beendet', body: 'Der Anruf ist vorbei.' }, 60));
+        }
+        const send = Promise.all(sends);
         if (ctx?.waitUntil) ctx.waitUntil(send); else await send;
       }
       return jsonResponse({ call });
