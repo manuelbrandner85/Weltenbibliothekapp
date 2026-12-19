@@ -25,6 +25,8 @@ import 'package:weltenbibliothek/screens/materie/home_tab_v5.dart';
 import 'package:weltenbibliothek/screens/materie/recherche_screen.dart';
 import 'package:weltenbibliothek/screens/materie/tools/osint_tools_hub.dart';
 import 'package:weltenbibliothek/screens/portal_home_screen.dart';
+import 'package:weltenbibliothek/services/remote_switches.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_remote_notice.dart';
 import 'package:weltenbibliothek/screens/shared/livekit_group_call_screen.dart'
     show LiveControlBarPreview;
 import 'package:weltenbibliothek/screens/shared/unified_knowledge_tab.dart';
@@ -60,6 +62,19 @@ void main() {
     'horoskop': () => const NatalChartToolScreen(),
     'chakra': () => const ChakraCalculatorScreen(),
     'runen': () => const RunesOracleScreen(),
+    // Last on purpose: it switches the admin notice on for the picture.
+    'hinweis_welt': () {
+      RemoteSwitches.instance.debugSetRows([
+        {
+          'key': 'banner_materie',
+          'enabled': true,
+          'world': 'materie',
+          'value': 'Heute ab 20 Uhr Live-Fragestunde im Materie-Chat.',
+        },
+      ]);
+      return const WbRemoteNotice(
+          world: 'materie', child: MaterieHomeTabV5());
+    },
   };
 
   setUpAll(() async {

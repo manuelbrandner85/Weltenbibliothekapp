@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_remote_notice.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_wide.dart';
 import '../widgets/telegram/wb_telegram_channels.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -568,7 +569,9 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
     final wide = wbIsWide(context);
     Widget part(Widget row) => wide ? Expanded(child: row) : row;
 
-    return Stack(
+    // Admin maintenance notice on top of the start screen.
+    return WbRemoteNotice(
+        child: Stack(
       children: [
         Scaffold(
           body: Container(
@@ -1009,7 +1012,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
             },
           ),
       ],
-    );
+    ));
   }
 
   void _openWorld(String world) =>

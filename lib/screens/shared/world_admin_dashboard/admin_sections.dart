@@ -141,8 +141,8 @@ const List<_AdminGroupDef> _adminGroups = [
 
 bool _canModerate(String? r) =>
     AppRoles.canDeleteMessages(r) || AppRoles.canViewModTools(r);
-bool _canSeeAudit(String? r) =>
-    AppRoles.canViewAuditLog(r) || AppRoles.isAdmin(r);
+// Protocol and name requests: admins and root only, not moderators.
+bool _canSeeAudit(String? r) => AppRoles.canViewAuditLog(r);
 
 final List<_AdminSectionDef> _adminSectionRegistry = [
   // ── Inhalte ────────────────────────────────────────────────────────────
@@ -241,7 +241,8 @@ final List<_AdminSectionDef> _adminSectionRegistry = [
     icon: Icons.badge_rounded,
     title: 'Namens-Anträge',
     subtitle: 'Wünsche nach einem neuen Nutzernamen annehmen oder ablehnen',
-    visible: _canSeeAudit,
+    // Name requests stay with the whole team, as before.
+    visible: (r) => AppRoles.canViewAuditLog(r) || AppRoles.isAdmin(r),
     badge: (b) => b.pendingUsernameRequests,
     build: (c) => _UsernameRequestsTab(
         world: 'all',
@@ -336,7 +337,8 @@ final List<_AdminSectionDef> _adminSectionRegistry = [
     icon: Icons.monitor_heart_rounded,
     title: 'Zustand & Updates',
     subtitle: 'Server prüfen, Profile abgleichen, Update-Zentrale',
-    visible: AppRoles.isAdmin,
+    // Admin and root only (isAdmin also counts moderators and editors).
+    visible: AppRoles.canViewAuditLog,
     build: (c) => _SystemTab(
         accent: c.accent, accentBright: c.accentBright, admin: c.admin),
   ),

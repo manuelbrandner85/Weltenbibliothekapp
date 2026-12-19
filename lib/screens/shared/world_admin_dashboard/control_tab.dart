@@ -115,6 +115,8 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
       key: flag['key'] as String,
       enabled: enable,
       world: flag['world'] as String?,
+      // Keep the notice text; without it the server would clear it.
+      value: flag['value'] as String?,
       adminUsername: widget.admin.username,
     );
     if (!mounted) return;
@@ -133,6 +135,71 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
         backgroundColor: Colors.red,
       ));
     }
+  }
+
+  /// What a known switch does in the app, in plain words.
+  static String? _flagMeaning(String key) {
+    if (key == 'maintenance') {
+      return 'Wartungsarbeiten: Hinweis auf der Startseite und in allen Welten';
+    }
+    if (key.startsWith('banner_')) {
+      final w = key.substring(7);
+      final name = w.isEmpty ? w : '${w[0].toUpperCase()}${w.substring(1)}';
+      return 'Hinweis oben in der Welt $name (braucht einen Text)';
+    }
+    return null;
+  }
+
+  /// Changes the text a switch shows in the app.
+  Future<void> _editText(Map<String, dynamic> flag) async {
+    final ctrl = TextEditingController(text: flag['value']?.toString() ?? '');
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => WBAlertDialog(
+        backgroundColor: const Color(0xFF161311),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
+        title: const Text('Text des Hinweises',
+            style: TextStyle(color: Colors.white)),
+        content: TextField(
+          controller: ctrl,
+          maxLines: 4,
+          minLines: 2,
+          maxLength: 300,
+          style: const TextStyle(color: Colors.white),
+          decoration: _inputDeco('Was sollen alle lesen?'),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Abbrechen',
+                  style: TextStyle(color: Colors.white54))),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            style: ElevatedButton.styleFrom(backgroundColor: widget.accent),
+            child: const Text('Speichern'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || _processing) return;
+    setState(() => _processing = true);
+    final text = ctrl.text.trim();
+    final saved = await WorldAdminServiceV162.setFeatureFlag(
+      key: flag['key'] as String,
+      enabled: flag['enabled'] as bool? ?? false,
+      world: flag['world'] as String?,
+      value: text.isEmpty ? null : text,
+      adminUsername: widget.admin.username,
+    );
+    if (!mounted) return;
+    setState(() => _processing = false);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(saved
+          ? 'Text gespeichert'
+          : 'Text ließ sich nicht speichern: ${_lastAdminError()}'),
+      backgroundColor: saved ? const Color(0xFF201B18) : Colors.red,
+    ));
+    if (saved) _load();
   }
 
   Future<void> _addFlag() async {
@@ -322,6 +389,10 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
                               color: Colors.white,
                               fontWeight: FontWeight.w600,
                               fontSize: 13)),
+                      if (_flagMeaning(key) != null)
+                        Text(_flagMeaning(key)!,
+                            style: const TextStyle(
+                                color: Colors.white60, fontSize: 11)),
                       if (world != null)
                         Text('Welt: $world',
                             style: const TextStyle(
@@ -331,6 +402,13 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
                             style: const TextStyle(
                                 color: Colors.white54, fontSize: 11)),
                     ])),
+                if (isRoot && (isMaintenance || isBanner))
+                  IconButton(
+                    tooltip: 'Text ändern',
+                    onPressed: _processing ? null : () => _editText(flag),
+                    icon: const Icon(Icons.edit_rounded,
+                        color: Colors.white70, size: 20),
+                  ),
                 if (isRoot)
                   Switch(
                     value: enabled,

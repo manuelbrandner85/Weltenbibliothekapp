@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_remote_notice.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -88,6 +89,7 @@ class _MaterieWorldWrapperState extends State<MaterieWorldWrapper> {
     // Admin-Zugang läuft ausschließlich über das prominente Banner
     // (AdminDashboardButton) oben im World-Screen — kein FAB-Doppel.
     if (kDebugMode) debugPrint('👑 MATERIE → admin=$_isAdmin');
-    return const MaterieWorldScreen();
+    // Admin notice (maintenance or this world's banner) on top.
+    return const WbRemoteNotice(world: 'materie', child: MaterieWorldScreen());
   }
 }

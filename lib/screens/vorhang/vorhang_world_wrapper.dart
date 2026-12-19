@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_remote_notice.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -86,6 +87,7 @@ class _VorhangWorldWrapperState extends State<VorhangWorldWrapper> {
     // Admin-Zugang läuft ausschließlich über das prominente Banner
     // (AdminDashboardButton) oben im World-Screen — kein FAB-Doppel.
     if (kDebugMode) debugPrint('👑 VORHANG → admin=$_isAdmin');
-    return const VorhangWorldScreen();
+    // Admin notice (maintenance or this world's banner) on top.
+    return const WbRemoteNotice(world: 'vorhang', child: VorhangWorldScreen());
   }
 }
