@@ -56,7 +56,8 @@ class _EasterEggRevealState extends State<EasterEggReveal>
           final t = _open.value;
           final text =
               Curves.easeOut.transform(((t - 0.55) / 0.45).clamp(0.0, 1.0));
-          final photo = Curves.easeOut.transform(((t - 0.2) / 0.6).clamp(0.0, 1.0));
+          final photo =
+              Curves.easeOut.transform(((t - 0.2) / 0.6).clamp(0.0, 1.0));
           return Stack(fit: StackFit.expand, children: [
             Opacity(
               opacity: photo,
@@ -73,7 +74,11 @@ class _EasterEggRevealState extends State<EasterEggReveal>
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Color(0x66000000), Color(0x33000000), Color(0xF2000000)],
+                  colors: [
+                    Color(0x66000000),
+                    Color(0x33000000),
+                    Color(0xF2000000)
+                  ],
                   stops: [0, 0.35, 0.75],
                 ),
               ),

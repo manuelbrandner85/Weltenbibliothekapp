@@ -36,7 +36,8 @@ const geheimnisStufen = <GeheimnisStufe>[
     name: 'Die flüsternde Bibliothek',
     ab: 500,
     bild: 'assets/images/geheim/fluestern.jpg',
-    kurz: 'Wahre Kurzgeschichten, das Symbol des Tages und deine Zahlen von heute.',
+    kurz:
+        'Wahre Kurzgeschichten, das Symbol des Tages und deine Zahlen von heute.',
     enthuellung: 'Zwischen den Regalen flüstert es. Kurze wahre Geschichten '
         'und jeden Tag ein Symbol aus dem Lexikon warten auf dich.',
   ),
@@ -64,7 +65,8 @@ const geheimnisStufen = <GeheimnisStufe>[
     ab: 6000,
     bild: 'assets/images/geheim/archiv.jpg',
     kurz: 'Seltene gemeinfreie Originalschriften zum Durchblättern.',
-    enthuellung: 'Im Archiv liegen Originale aus vier Jahrhunderten: Weltkarten '
+    enthuellung:
+        'Im Archiv liegen Originale aus vier Jahrhunderten: Weltkarten '
         'von 1121, alchemistische Bildbücher und Kirchers Hieroglyphen.',
   ),
   GeheimnisStufe(

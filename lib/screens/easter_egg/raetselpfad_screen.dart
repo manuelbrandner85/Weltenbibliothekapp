@@ -189,12 +189,15 @@ class _RaetselpfadScreenState extends State<RaetselpfadScreen> {
             ),
           ),
       if (_falsch != null && !_gezeigt)
-        const Text('Nicht ganz. Lies die Frage noch einmal und versuch es weiter.',
+        const Text(
+            'Nicht ganz. Lies die Frage noch einmal und versuch es weiter.',
             style: TextStyle(color: Colors.white60, fontSize: 14)),
       if (_gezeigt && ort != null) ...[
         Text('Richtig: ${ort.name}, ${ort.land}',
             style: const TextStyle(
-                color: erklaertGold, fontSize: 17, fontWeight: FontWeight.bold)),
+                color: erklaertGold,
+                fontSize: 17,
+                fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
         Text(ort.text, style: erklaertText),
         const SizedBox(height: 16),
@@ -219,7 +222,9 @@ class _RaetselpfadScreenState extends State<RaetselpfadScreen> {
         const Text('Du hast den ganzen Pfad gelöst',
             textAlign: TextAlign.center,
             style: TextStyle(
-                color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
+                color: Colors.white,
+                fontSize: 22,
+                fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
         const Text(
             'Acht Orte, acht Rätsel. Dafür gab es einmalig 50 Punkte. Auf der '

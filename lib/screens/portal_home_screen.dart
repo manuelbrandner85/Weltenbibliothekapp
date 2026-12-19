@@ -77,7 +77,6 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
   double _gyroX = 0.0; // ignore: prefer_final_fields
   double _gyroY = 0.0; // ignore: prefer_final_fields
 
-
   // v5.40 - Easter Egg Improvements
   late AnimationController _tapPulseController;
   late AnimationController _progressRingController;
@@ -171,8 +170,8 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
       ),
     );
     if (open == true && mounted) {
-      Navigator.of(context).push(MaterialPageRoute<void>(
-          builder: (_) => const TimeCapsuleScreen()));
+      Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const TimeCapsuleScreen()));
     }
   }
 

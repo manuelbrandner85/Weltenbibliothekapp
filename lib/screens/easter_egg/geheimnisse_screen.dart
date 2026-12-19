@@ -81,41 +81,56 @@ class _GeheimnisseScreenState extends State<GeheimnisseScreen> {
                   symbolDesTagesIndex(DateTime.now(), alleSymbole.length)];
               _open(SymbolDetailScreen(symbol: s));
             }),
-            _Tuer('Heute in Zahlen', 'Datum und Uhrzeit, numerologisch erklärt',
+            _Tuer(
+                'Heute in Zahlen',
+                'Datum und Uhrzeit, numerologisch erklärt',
                 Icons.calculate_rounded,
                 () => _open(const NumerologieRealtimeScreen())),
           ],
         'portal' => [
-            _Tuer('Zeitkapsel', 'Ein Brief an dich, der später aufgeht',
+            _Tuer(
+                'Zeitkapsel',
+                'Ein Brief an dich, der später aufgeht',
                 Icons.hourglass_bottom_rounded,
                 () => _open(const TimeCapsuleScreen())),
-            _Tuer('Tagebuch der Zufälle', 'Zufälle und Déjà-vus festhalten',
+            _Tuer(
+                'Tagebuch der Zufälle',
+                'Zufälle und Déjà-vus festhalten',
                 Icons.edit_note_rounded,
                 () => _open(const ZufallsTagebuchScreen())),
-            _Tuer('Welt-Quiz', 'Welche der vier Welten passt zu dir?',
+            _Tuer(
+                'Welt-Quiz',
+                'Welche der vier Welten passt zu dir?',
                 Icons.public_rounded,
                 () => _open(const RealitaetsHopperScreen())),
-            _Tuer('Portal verteidigen', 'Ein Spiel mit Bestwert',
+            _Tuer(
+                'Portal verteidigen',
+                'Ein Spiel mit Bestwert',
                 Icons.shield_rounded,
                 () => _open(const PortalDefenseGameScreen())),
           ],
         'karte' => [
             _Tuer('Geheime Karte', '24 Orte mit Originalfotos',
                 Icons.map_rounded, () => _open(const GeheimeKarteScreen())),
-            _Tuer('Rätselpfad', 'Acht Rätsel, von Ort zu Ort',
+            _Tuer(
+                'Rätselpfad',
+                'Acht Rätsel, von Ort zu Ort',
                 Icons.psychology_rounded,
                 () => _open(const RaetselpfadScreen())),
           ],
         'archiv' => [
-            _Tuer('Originale ansehen',
+            _Tuer(
+                'Originale ansehen',
                 '${verborgenesArchiv.length} seltene Schriften',
                 Icons.inventory_2_outlined,
                 () => _open(const VerborgenesArchivScreen())),
           ],
         'hueter' => [
-            _Tuer('Dein Hüter-Abzeichen',
+            _Tuer(
+                'Dein Hüter-Abzeichen',
                 'Steht neben deinem Namen in der Bestenliste',
-                Icons.workspace_premium_rounded, _zeigeAbzeichen),
+                Icons.workspace_premium_rounded,
+                _zeigeAbzeichen),
           ],
         'sterne' => [
             _Tuer('Sternenkammer betreten', 'Jeder Erfolg ein Stern',
@@ -129,7 +144,8 @@ class _GeheimnisseScreenState extends State<GeheimnisseScreen> {
       context: context,
       builder: (_) => AlertDialog(
         backgroundColor: const Color(0xFF14110F),
-        icon: const Icon(Icons.workspace_premium_rounded, color: _gold, size: 48),
+        icon:
+            const Icon(Icons.workspace_premium_rounded, color: _gold, size: 48),
         title: const Text('Hüter der Weltenbibliothek',
             style: TextStyle(color: Colors.white)),
         content: Text(
@@ -187,10 +203,12 @@ class _GeheimnisseScreenState extends State<GeheimnisseScreen> {
                 ]),
               ),
               const SizedBox(height: 20),
-              const _Ueberschrift('Dein Portal', 'Was du am Portal erlebt hast.'),
+              const _Ueberschrift(
+                  'Dein Portal', 'Was du am Portal erlebt hast.'),
               _Zeile(Icons.emoji_events, 'Portal-Auszeichnungen',
                   widget.onPortalAchievements),
-              _Zeile(Icons.share_rounded, 'Deinen Weg teilen', widget.onSharePortal),
+              _Zeile(Icons.share_rounded, 'Deinen Weg teilen',
+                  widget.onSharePortal),
               _Zeile(Icons.info_outline, 'Über das Portal', widget.onAbout),
             ],
           ),
@@ -225,9 +243,12 @@ class _Kopf extends StatelessWidget {
         border: Border.all(color: _gold.withValues(alpha: 0.35)),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('$total Punkte · $offen von ${geheimnisStufen.length} Stufen offen',
+        Text(
+            '$total Punkte · $offen von ${geheimnisStufen.length} Stufen offen',
             style: const TextStyle(
-                color: Colors.white, fontSize: 17, fontWeight: FontWeight.bold)),
+                color: Colors.white,
+                fontSize: 17,
+                fontWeight: FontWeight.bold)),
         const SizedBox(height: 10),
         ClipRRect(
           borderRadius: BorderRadius.circular(6),
@@ -274,7 +295,8 @@ class _StufeKarte extends StatelessWidget {
               color: offen ? _gold.withValues(alpha: 0.5) : Colors.white12),
           borderRadius: BorderRadius.circular(18),
         ),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        child:
+            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           SizedBox(
             height: 150,
             child: Stack(fit: StackFit.expand, children: [
@@ -307,7 +329,8 @@ class _StufeKarte extends StatelessWidget {
                 left: 14,
                 right: 14,
                 bottom: 12,
-                child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                child:
+                    Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
                   Expanded(
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -345,7 +368,8 @@ class _StufeKarte extends StatelessWidget {
                 title: Text(t.titel,
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
                 subtitle: Text(t.unter,
-                    style: const TextStyle(color: Colors.white54, fontSize: 13)),
+                    style:
+                        const TextStyle(color: Colors.white54, fontSize: 13)),
                 trailing:
                     const Icon(Icons.chevron_right, color: Colors.white38),
                 onTap: t.onTap,
@@ -353,7 +377,8 @@ class _StufeKarte extends StatelessWidget {
           else
             Padding(
               padding: const EdgeInsets.fromLTRB(14, 4, 14, 14),
-              child: Text('Noch ${stufe.ab - total} Punkte, dann öffnet sich diese Stufe.',
+              child: Text(
+                  'Noch ${stufe.ab - total} Punkte, dann öffnet sich diese Stufe.',
                   style: const TextStyle(color: Colors.white38, fontSize: 13)),
             ),
           const SizedBox(height: 6),
@@ -425,9 +450,12 @@ class _Ueberschrift extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(titel,
               style: const TextStyle(
-                  color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold)),
           const SizedBox(height: 2),
-          Text(unter, style: const TextStyle(color: Colors.white54, fontSize: 13)),
+          Text(unter,
+              style: const TextStyle(color: Colors.white54, fontSize: 13)),
         ]),
       );
 }

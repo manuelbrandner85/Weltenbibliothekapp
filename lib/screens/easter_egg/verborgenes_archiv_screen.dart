@@ -47,13 +47,13 @@ class VerborgenesArchivScreen extends StatelessWidget {
                     color: Colors.white,
                     fontSize: 16,
                     fontWeight: FontWeight.w600)),
-            subtitle: Text(
-                '${o.item.sub}\n${o.item.seiten} Seiten · ${o.ort}',
+            subtitle: Text('${o.item.sub}\n${o.item.seiten} Seiten · ${o.ort}',
                 style: erklaertSub),
             trailing: const Icon(Icons.chevron_right, color: Colors.white54),
             onTap: () => Navigator.push<void>(
               context,
-              MaterialPageRoute(builder: (_) => ArchiveReadScreen(item: o.item)),
+              MaterialPageRoute(
+                  builder: (_) => ArchiveReadScreen(item: o.item)),
             ),
           ),
       ],

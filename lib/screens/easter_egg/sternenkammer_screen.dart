@@ -67,7 +67,11 @@ class _SternenkammerScreenState extends State<SternenkammerScreen>
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0x99000000), Color(0x33000000), Color(0xDD000000)],
+                colors: [
+                  Color(0x99000000),
+                  Color(0x33000000),
+                  Color(0xDD000000)
+                ],
                 stops: [0, 0.5, 1],
               ),
             ),

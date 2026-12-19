@@ -444,8 +444,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       ),
       child: Column(children: [
         ListTile(
-          leading:
-              const Icon(Icons.emoji_events, color: Color(0xFFE7C77A)),
+          leading: const Icon(Icons.emoji_events, color: Color(0xFFE7C77A)),
           title: const Text('Erfolge',
               style: TextStyle(color: Colors.white, fontSize: 14)),
           subtitle: const Text('Alle Erfolge und wie weit du bist.',
@@ -456,8 +455,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
         ),
         const Divider(height: 1, color: Colors.white10),
         ListTile(
-          leading: const Icon(Icons.restart_alt_rounded,
-              color: Colors.orangeAccent),
+          leading:
+              const Icon(Icons.restart_alt_rounded, color: Colors.orangeAccent),
           title: const Text('Neu beginnen',
               style: TextStyle(color: Colors.white, fontSize: 14)),
           subtitle: const Text(

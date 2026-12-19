@@ -977,6 +977,7 @@ class _ResultView extends StatelessWidget {
               QuizWorld.materie => const MaterieWorldWrapper(),
             }));
   }
+
   final AnimationController animation;
   final VoidCallback onShare;
   final VoidCallback onRetry;
