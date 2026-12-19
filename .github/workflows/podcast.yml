@@ -1,10 +1,13 @@
 name: "Podcast vertonen"
 
 # Started by the worker (admin "Vertonen" / "Hoerprobe"). Speaks the script of
-# one episode with made-up voices (Qwen3-TTS on CPU, 0 Euro), joins the parts
-# to one MP3 and puts it as asset on the pre-release "podcast" (never "latest",
-# so app updates ignore it). The row in podcast_episodes gets the link.
-# Voices live on branch podcast-ref and are built once, on the first run.
+# one episode (Qwen3-TTS on CPU, 0 Euro), joins the parts to one MP3 and puts
+# it into the storage bucket "podcast" under an unguessable name. The row in
+# podcast_episodes gets the link.
+# Made-up voices live on branch podcast-ref and are built once. The owner's own
+# voice (Manuel / Trendonix) is fetched from the private bucket "stimmen" on
+# every run and never stored in this public repository: everything passed
+# between jobs is encrypted with a key only the runners know, kept one day.
 # Secret: SUPABASE_SERVICE_ROLE_KEY (already set for the Werkstatt).
 
 on:
@@ -46,16 +49,27 @@ jobs:
             -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY" \
             | python -c "import json,sys; a=json.load(sys.stdin); assert a, 'Folge fehlt'; json.dump(a[0], open('ep.json','w'))"
           cd tools/podcast && python sprechen.py vorbereiten ../../ep.json "$PROBE" && mv zeilen.json ../../
+      - name: "Eigene Stimme holen"
+        run: |
+          eigen=$(python -c "import json; e={s['name'] for s in json.load(open('tools/podcast/sprecher.json')) if s.get('eigen')}; print(int(any(z['sprecher'] in e for z in json.load(open('zeilen.json')))))")
+          [ "$eigen" = "1" ] || exit 0
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+          pip install -q faster-whisper
+          mkdir -p ref
+          curl -fsS "$SB_URL/storage/v1/object/stimmen/eigen.wav" -H "apikey: $SB_KEY" \
+            -H "Authorization: Bearer $SB_KEY" -o ref/eigen-quelle.wav || { echo "::error::Eigene Aufnahme fehlt im Speicher"; exit 1; }
+          python tools/podcast/sprechen.py eigen
       - name: "Stimmen holen oder einmal bauen"
         run: |
           mkdir -p ref
           if git fetch -q origin podcast-ref 2>/dev/null; then git --work-tree=ref checkout FETCH_HEAD -- . 2>/dev/null || true; fi
-          fehlt=$(python -c "import json,os; print(sum(not os.path.exists('ref/'+s['name']+'.wav') for s in json.load(open('tools/podcast/sprecher.json'))))")
+          fehlt=$(python -c "import json,os; print(sum(not s.get('eigen') and not os.path.exists('ref/'+s['name']+'.wav') for s in json.load(open('tools/podcast/sprecher.json'))))")
           if [ "$fehlt" != "0" ]; then
             sudo apt-get update -q && sudo apt-get install -yq ffmpeg sox
             pip install -q $TTS_PIP && pip install -q qwen-tts==0.1.1 faster-whisper soundfile
             python tools/podcast/sprechen.py ref
-            cd ref && rm -f ../try.wav && git init -q -b podcast-ref && git add -A
+            cd ref && rm -f ../try.wav && git init -q -b podcast-ref
+            git add $(python -c "import json; print(' '.join(s['name']+'.wav' for s in json.load(open('../tools/podcast/sprecher.json')) if not s.get('eigen')))")
             git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Podcast-Stimmen"
             git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" podcast-ref
           fi
@@ -66,8 +80,11 @@ jobs:
           s=$(( (n + 9) / 10 )); [ $s -gt 8 ] && s=8; [ $s -lt 1 ] && s=1
           echo "shards=$(python -c "print(list(range($s)))")" >> "$GITHUB_OUTPUT"
           echo "$n Teile auf $s Rechner"
+      - name: "Verschluesseln"
+        run: |
+          tar czf - zeilen.json ref ep.json | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:SB_KEY -out grundlage.enc
       - uses: actions/upload-artifact@v4
-        with: {name: grundlage, path: "zeilen.json\nref/*.wav\nep.json"}
+        with: {name: grundlage, path: grundlage.enc, retention-days: 1}
 
   sprechen:
     needs: vorbereiten
@@ -88,9 +105,11 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg sox
           pip install -q $TTS_PIP && pip install -q qwen-tts==0.1.1 faster-whisper soundfile
       - run: |
-          cd work && python ../tools/podcast/sprechen.py zeilen ${{ matrix.shard }} ${{ strategy.job-total }}
+          cd work && openssl enc -d -aes-256-cbc -pbkdf2 -pass env:SB_KEY -in grundlage.enc | tar xzf -
+          python ../tools/podcast/sprechen.py zeilen ${{ matrix.shard }} ${{ strategy.job-total }}
+          if [ -d out ]; then tar czf - out | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:SB_KEY -out teile-${{ matrix.shard }}.enc; fi
       - uses: actions/upload-artifact@v4
-        with: {name: 'teile-${{ matrix.shard }}', path: work/out, if-no-files-found: ignore}
+        with: {name: 'teile-${{ matrix.shard }}', path: 'work/teile-*.enc', if-no-files-found: ignore, retention-days: 1}
 
   fertig:
     needs: [vorbereiten, sprechen]
@@ -106,47 +125,51 @@ jobs:
         with: {name: grundlage, path: work}
       - uses: actions/download-artifact@v4
         if: needs.sprechen.result == 'success'
-        with: {path: work/out, pattern: teile-*, merge-multiple: true}
+        with: {path: work, pattern: teile-*, merge-multiple: true}
       - name: "Zusammenfuegen und ablegen"
         if: needs.sprechen.result == 'success'
         run: |
           set -e
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg
           cd work
+          openssl enc -d -aes-256-cbc -pbkdf2 -pass env:SB_KEY -in grundlage.enc | tar xzf -
+          for f in teile-*.enc; do openssl enc -d -aes-256-cbc -pbkdf2 -pass env:SB_KEY -in "$f" | tar xzf -; done
           WELT=$(python -c "import json; print({'materie':'Materie','energie':'Energie','vorhang':'Vorhang','ursprung':'Ursprung'}[json.load(open('ep.json'))['world']])")
           TITEL=$(python -c "import json; e=json.load(open('ep.json')); print(e['title'] or e['topic'])")
-          if [ "$PROBE" = "ja" ]; then NAME="$EPISODE-probe-$GITHUB_RUN_ID.mp3"; else NAME="$EPISODE-$GITHUB_RUN_ID.mp3"; fi
+          if [ "$PROBE" = "ja" ]; then NAME="$EPISODE-p$GITHUB_RUN_ID.mp3"; else NAME="$EPISODE-$GITHUB_RUN_ID.mp3"; fi
           python ../tools/podcast/sprechen.py mischen "$NAME" "$TITEL" "Weltenbibliothek Podcast - $WELT"
-          gh release view podcast >/dev/null 2>&1 || gh release create podcast --prerelease --latest=false \
-            --title "Podcast-Audio" --notes "Audiodateien des Weltenbibliothek-Podcasts. Keine App-Version."
-          gh release upload podcast "$NAME" --clobber
-          ASSET=$(gh api "repos/${{ github.repository }}/releases/tags/podcast" --jq ".assets[] | select(.name==\"$NAME\") | .id")
-          URL="https://github.com/${{ github.repository }}/releases/download/podcast/$NAME"
+          curl -fsS -X POST "$SB_URL/storage/v1/object/podcast/$NAME" -H "apikey: $SB_KEY" \
+            -H "Authorization: Bearer $SB_KEY" -H "Content-Type: audio/mpeg" -H "x-upsert: true" --data-binary @"$NAME" >/dev/null
+          URL="$SB_URL/storage/v1/object/public/podcast/$NAME"
           DAUER=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$NAME" | cut -d. -f1)
           GROESSE=$(stat -c %s "$NAME")
-          python - "$ASSET" "$URL" "$DAUER" "$GROESSE" <<'PY'
-          import json, sys
-          asset, url, dauer, groesse = sys.argv[1:]
+          python - "$URL" "$DAUER" "$GROESSE" <<'PY'
+          import json, os, re, sys
+          url, dauer, groesse = sys.argv[1:]
           ep = json.load(open('ep.json'))
-          import os
           if os.environ['PROBE'] == 'ja':
-              p = {'probe_url': url, 'probe_asset_id': int(asset), 'status': 'fertig' if ep.get('audio_url') else 'skript'}
-              alt = ep.get('probe_asset_id')
+              p = {'probe_url': url, 'probe_asset_id': None, 'status': 'fertig' if ep.get('audio_url') else 'skript'}
+              alt, asset = ep.get('probe_url'), ep.get('probe_asset_id')
           else:
-              p = {'audio_url': url, 'audio_asset_id': int(asset), 'duration_sec': int(dauer), 'size_bytes': int(groesse), 'status': 'fertig'}
-              alt = ep.get('audio_asset_id')
+              p = {'audio_url': url, 'audio_asset_id': None, 'duration_sec': int(dauer), 'size_bytes': int(groesse), 'status': 'fertig'}
+              alt, asset = ep.get('audio_url'), ep.get('audio_asset_id')
           p['error'] = None
           json.dump(p, open('patch.json', 'w'))
-          open('alt.txt', 'w').write(str(alt or ''))
+          m = re.search(r'/storage/v1/object/public/podcast/([0-9a-f-]{36}-p?\d+\.mp3)$', alt or '')
+          open('alt.txt', 'w').write(m.group(1) if m else '')
+          open('asset.txt', 'w').write(str(asset or ''))
           PY
           curl -fsS -X PATCH "$SB_URL/rest/v1/podcast_episodes?id=eq.$EPISODE" -H "apikey: $SB_KEY" \
             -H "Authorization: Bearer $SB_KEY" -H "Content-Type: application/json" --data @patch.json
-          ALT=$(cat alt.txt); [ -n "$ALT" ] && gh api -X DELETE "repos/${{ github.repository }}/releases/assets/$ALT" || true
+          ALT=$(cat alt.txt); [ -n "$ALT" ] && [ "$ALT" != "$NAME" ] && curl -fsS -X DELETE "$SB_URL/storage/v1/object/podcast/$ALT" \
+            -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY" >/dev/null || true
+          ASSET=$(cat asset.txt); [ -n "$ASSET" ] && gh api -X DELETE "repos/${{ github.repository }}/releases/assets/$ASSET" || true
           echo "Fertig: $NAME (${DAUER}s)"
       - name: "Fehler melden"
         if: failure() || needs.sprechen.result != 'success'
         run: |
           cd work
+          openssl enc -d -aes-256-cbc -pbkdf2 -pass env:SB_KEY -in grundlage.enc | tar xzf - ep.json
           python -c "import json; e=json.load(open('ep.json')); print(json.dumps({'status': 'fertig' if e.get('audio_url') else 'skript', 'error': 'Vertonung fehlgeschlagen (Lauf ${{ github.run_id }}). Bitte erneut starten.'}))" > f.json
           curl -fsS -X PATCH "$SB_URL/rest/v1/podcast_episodes?id=eq.$EPISODE" -H "apikey: $SB_KEY" \
             -H "Authorization: Bearer $SB_KEY" -H "Content-Type: application/json" --data @f.json

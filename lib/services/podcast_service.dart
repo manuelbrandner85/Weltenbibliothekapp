@@ -12,6 +12,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../config/api_config.dart';
 import 'admin_api_client.dart';
 
 class PodcastLine {
@@ -154,7 +155,11 @@ const podcastFormatNames = {
   'interview': 'Interview',
   'pro_contra': 'Pro und Contra',
   'nachrichten': 'Nachrichten',
+  'erzaehlung': 'Erzählung',
 };
+
+/// The owner's own voice under two names (recording only in private storage).
+const podcastOwnVoices = ['Manuel', 'Trendonix'];
 
 const podcastWorldNames = {
   'materie': 'Materie',
@@ -162,6 +167,16 @@ const podcastWorldNames = {
   'vorhang': 'Vorhang',
   'ursprung': 'Ursprung',
 };
+
+/// Voice choice for new episodes.
+class PodcastVoices {
+  /// Own voice name -> sample available.
+  final Map<String, bool> own;
+
+  /// Audio of the newest Wondercraft episode, used as its sample.
+  final String? wondercraftSample;
+  const PodcastVoices(this.own, this.wondercraftSample);
+}
 
 class PodcastService {
   PodcastService._();
@@ -314,6 +329,37 @@ class PodcastService {
       if (script != null) 'script': script.map((l) => l.toJson()).toList(),
     });
     return PodcastEpisode.fromJson(Map<String, dynamic>.from(r['episode']));
+  }
+
+  /// Voices to choose from: own voices with sample state and the newest
+  /// Wondercraft episode as its sample.
+  Future<PodcastVoices> adminVoices() async {
+    final r = await _api.getJson('/api/admin/podcast/stimmen');
+    final own = <String, bool>{};
+    for (final v in (r['stimmen'] as List?) ?? const []) {
+      final m = Map<String, dynamic>.from(v as Map);
+      own[m['name'].toString()] = m['probe'] == true;
+    }
+    return PodcastVoices(own, r['wondercraft']?.toString());
+  }
+
+  /// Fetches the private sample of an own voice into a temp file.
+  Future<File> adminVoiceSample(String name) async {
+    final dir = await getTemporaryDirectory();
+    final f = File('${dir.path}/stimme_$name.mp3');
+    await _dio.download(
+      '${ApiConfig.workerUrl}/api/admin/podcast/stimmen/$name',
+      f.path,
+      options: Options(
+          headers: await _api.authHeaders(),
+          receiveTimeout: const Duration(seconds: 60)),
+    );
+    return f;
+  }
+
+  /// GitHub speaks the samples of the own voices again (about 15 minutes).
+  Future<void> adminMakeVoiceSamples() async {
+    await _api.postJson('/api/admin/podcast/stimmen', body: const {});
   }
 
   Future<PodcastEpisode> adminAction(String id, String action,

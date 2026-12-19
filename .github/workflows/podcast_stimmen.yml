@@ -1,0 +1,58 @@
+name: "Podcast Hoerproben eigene Stimme"
+
+# Speaks one sample sentence per own voice (Manuel, Trendonix) so the admin can
+# hear it before choosing. Recording and samples stay in the private storage
+# bucket "stimmen"; nothing of the voice is written to this public repository,
+# its logs or its artifacts. Runs when the voice list changes and when the
+# admin taps "Hoerproben erstellen".
+# Secret: SUPABASE_SERVICE_ROLE_KEY.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/podcast/sprecher.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: podcast-stimmen
+  cancel-in-progress: true
+
+env:
+  SB_URL: https://adtviduaftdquvfjpojb.supabase.co
+  SB_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+  TTS_PIP: torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+
+jobs:
+  proben:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: "Aufnahme holen"
+        run: |
+          mkdir -p work/ref
+          curl -fsS "$SB_URL/storage/v1/object/stimmen/eigen.wav" -H "apikey: $SB_KEY" \
+            -H "Authorization: Bearer $SB_KEY" -o work/ref/eigen-quelle.wav \
+            || { echo "::error::Eigene Aufnahme fehlt im Speicher (stimmen/eigen.wav)"; exit 1; }
+      - name: "Werkzeuge"
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg sox
+          pip install -q $TTS_PIP && pip install -q qwen-tts==0.1.1 faster-whisper soundfile
+      - name: "Sprechen und ablegen"
+        run: |
+          cd work
+          python ../tools/podcast/sprechen.py eigen
+          python ../tools/podcast/sprechen.py stimmprobe
+          for f in probe-*.mp3; do
+            curl -fsS -X POST "$SB_URL/storage/v1/object/stimmen/$f" -H "apikey: $SB_KEY" \
+              -H "Authorization: Bearer $SB_KEY" -H "Content-Type: audio/mpeg" -H "x-upsert: true" \
+              --data-binary @"$f" >/dev/null
+            echo "abgelegt: $f"
+          done
+          rm -rf ref probe-* try.wav

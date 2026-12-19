@@ -18,5 +18,15 @@
     "name": "Paul",
     "art": "Man around 60, deep quiet voice, a little grainy, friendly and grounded.",
     "probe": "Das klingt erst einmal unglaublich. Aber schauen wir uns an, was man wirklich weiß."
+  },
+  {
+    "name": "Manuel",
+    "eigen": true,
+    "probe": "Hallo, ich bin Manuel. Willkommen beim Podcast der Weltenbibliothek. Heute schauen wir uns gemeinsam ein spannendes Thema an."
+  },
+  {
+    "name": "Trendonix",
+    "eigen": true,
+    "probe": "Hallo, ich bin Trendonix. Schön, dass du beim Podcast der Weltenbibliothek dabei bist. Lass uns direkt loslegen."
   }
 ]

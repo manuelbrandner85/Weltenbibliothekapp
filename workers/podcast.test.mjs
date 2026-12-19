@@ -102,3 +102,32 @@ test('cover prompt names the topic and forbids text', () => {
   assert.match(p, /no text/);
   assert.match(p, /dark cinematic/);
 });
+
+import { EIGENE_STIMMEN, passendesFormat } from './src/lib/podcast.js';
+
+test('own voice may speak alone, made-up voices never', () => {
+  assert.deepEqual(waehleSprecher(['Manuel']), ['Manuel']);
+  assert.deepEqual(waehleSprecher(['Trendonix']), ['Trendonix']);
+  assert.deepEqual(waehleSprecher(['Lena']), ['Lena', 'Jonas']);
+  assert.deepEqual(waehleSprecher(['Manuel', 'Trendonix']), ['Manuel', 'Trendonix']);
+  for (const n of EIGENE_STIMMEN) assert.ok(SPRECHER.includes(n));
+});
+
+test('one speaker always tells, two never use the telling format', () => {
+  assert.equal(passendesFormat('interview', ['Manuel']), 'erzaehlung');
+  assert.equal(passendesFormat('erzaehlung', ['Manuel', 'Trendonix']), 'gespraech');
+  assert.equal(passendesFormat('pro_contra', ['Manuel', 'Trendonix']), 'pro_contra');
+});
+
+test('script request for one speaker has no empty second name', () => {
+  const [, user] = baueSkriptAnfrage({ welt: 'vorhang', thema: 'Test', folge: 1, format: 'erzaehlung', minuten: 5, sprecher: ['Manuel'] });
+  assert.ok(!user.content.includes('undefined'));
+  assert.match(user.content, /stellt sich mit Namen vor/);
+  const text = ['TITEL: T', 'SKRIPT:', 'Manuel: Eins.', 'Manuel: Zwei.', 'Manuel: Drei.'].join('\n');
+  assert.equal(leseSkript(text, ['Manuel']).zeilen.length, 3);
+});
+
+test('probe files in storage can be removed too', () => {
+  const u = 'https://x.supabase.co/storage/v1/object/public/podcast/0b7c1f8e-1111-2222-3333-444455556666-p123.mp3';
+  assert.equal(speicherPfad(u), '0b7c1f8e-1111-2222-3333-444455556666-p123.mp3');
+});

@@ -182,6 +182,9 @@ class AdminApiClient {
     return headers;
   }
 
+  /// Auth headers for requests that return no JSON (for example audio).
+  Future<Map<String, String>> authHeaders() => _buildHeaders();
+
   /// GET-Request gegen einen Pfad relativ zum Worker (z.B. '/api/admin/users').
   /// Wenn `path` mit 'http' beginnt, wird er als absolute URL behandelt.
   /// Liefert das geparste JSON als Map<String,dynamic> -- oder wirft

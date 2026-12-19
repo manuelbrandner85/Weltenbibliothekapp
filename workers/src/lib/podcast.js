@@ -5,22 +5,33 @@
 
 export const PODCAST_WELTEN = ['materie', 'energie', 'vorhang', 'ursprung'];
 export const WELT_NAME = { materie: 'Materie', energie: 'Energie', vorhang: 'Vorhang', ursprung: 'Ursprung' };
-export const SPRECHER = ['Lena', 'Jonas', 'Mira', 'Paul'];
+export const SPRECHER = ['Lena', 'Jonas', 'Mira', 'Paul', 'Manuel', 'Trendonix'];
+// The owner's own voice under two names. Its recording lives only in the
+// private storage bucket "stimmen", never in this public repository.
+export const EIGENE_STIMMEN = ['Manuel', 'Trendonix'];
 export const FORMATE = {
   gespraech: 'ein lockeres Zwiegespräch, in dem sich die Sprecher Fragen stellen und abwechselnd erklären',
   interview: 'ein Interview: die erste Person fragt, die anderen antworten als gut vorbereitete Kenner',
   pro_contra: 'ein faires Pro und Contra: eine Seite stellt die Behauptungen vor, die andere die Gegenbelege, am Ende eine ruhige Einordnung',
   nachrichten: 'eine ruhige Nachrichtensendung mit kurzen Meldungen und einer kurzen Einordnung je Meldung',
+  erzaehlung: 'eine ruhige Erzählung von einer einzigen Person, die die Hörer direkt anspricht und Schritt für Schritt erklärt',
 };
 export const WOERTER_JE_MINUTE = 130;
 const MARKE = /weltenbibliothek/i;
 
-/** Speaker names for an episode: 2 to 4 known names, in the given order. */
+/** Speaker names for an episode: 2 to 4 known names in the given order, or one own voice alone. */
 export function waehleSprecher(liste) {
   const namen = (Array.isArray(liste) ? liste : [])
     .map((s) => String((s && s.name) || s || '').trim())
     .filter((n, i, a) => SPRECHER.includes(n) && a.indexOf(n) === i);
+  if (namen.length === 1 && EIGENE_STIMMEN.includes(namen[0])) return namen;
   return namen.length >= 2 ? namen.slice(0, 4) : SPRECHER.slice(0, 2);
+}
+
+/** Format that fits the speakers: one voice alone always tells, never talks to itself. */
+export function passendesFormat(format, sprecher) {
+  if (sprecher.length === 1) return 'erzaehlung';
+  return FORMATE[format] && format !== 'erzaehlung' ? format : 'gespraech';
 }
 
 /** Cleans admin input for sources: links (http/https) and pasted texts. */
@@ -59,7 +70,8 @@ export function baueSkriptAnfrage({ welt, thema, folge, format, minuten, ton, sp
   const weltName = WELT_NAME[welt] || welt;
   const einstieg = folge <= 1
     ? `Das ist Folge 1 zum Thema "${thema}". Beginne mit einem typischen Podcast-Intro: ${sprecher[0]} begrüßt die Hörer ` +
-      `beim Podcast der Weltenbibliothek, Welt ${weltName}, stellt sich und die anderen Sprecher kurz vor und sagt, worum es geht.`
+      `beim Podcast der Weltenbibliothek, Welt ${weltName}, stellt sich mit Namen vor` +
+      (sprecher.length > 1 ? ', stellt die anderen Sprecher mit Namen vor' : '') + ' und sagt, worum es geht.'
     : `Das ist Folge ${folge} zum Thema "${thema}". ${sprecher[0]} begrüßt die Hörer beim Podcast der Weltenbibliothek, ` +
       `Welt ${weltName}, und gibt einen kurzen Rückblick auf die letzte Folge` +
       (vorher ? ` ("${vorher.titel}": ${vorher.zusammenfassung})` : '') + '.';
@@ -75,7 +87,8 @@ export function baueSkriptAnfrage({ welt, thema, folge, format, minuten, ton, sp
   const user = [
     `Format: ${FORMATE[format] || FORMATE.gespraech}.`,
     `Ton: ${ton || 'ruhig'}. Länge: etwa ${woerter} Wörter (rund ${minuten} Minuten).`,
-    `Sprecher: ${sprecher.join(', ')}. Jede Zeile beginnt mit dem Namen und einem Doppelpunkt, zum Beispiel "${sprecher[0]}: ...".`,
+    `Sprecher: ${sprecher.join(', ')}. Jede Zeile beginnt mit dem Namen und einem Doppelpunkt, zum Beispiel "${sprecher[0]}: ...".` +
+      (sprecher.length === 1 ? ' Schreib jeden Absatz als eigene Zeile mit dem Namen davor, mindestens acht Zeilen.' : ''),
     einstieg,
     schluss,
     'Antworte genau so:',
@@ -83,7 +96,7 @@ export function baueSkriptAnfrage({ welt, thema, folge, format, minuten, ton, sp
     'ZUSAMMENFASSUNG: <zwei bis drei Sätze für die Shownotes>',
     'SKRIPT:',
     `${sprecher[0]}: ...`,
-    `${sprecher[1]}: ...`,
+    `${sprecher[1] || sprecher[0]}: ...`,
     '',
     'Quellen:',
     quellenText || '(keine Quellen angegeben, bleib bei gesichertem Allgemeinwissen)',
@@ -122,7 +135,7 @@ export function leseSkript(text, sprecher) {
       if (satz) zeilen[zeilen.length - 1].text += ` ${satz}`;
     }
   }
-  if (zeilen.length < 6) return null;
+  if (zeilen.length < (sprecher.length === 1 ? 3 : 6)) return null;
   return { titel: titel.slice(0, 160), zusammenfassung: zusammenfassung.slice(0, 2000), zeilen: zeilen.slice(0, 400) };
 }
 
