@@ -27,6 +27,9 @@ const pointsQuizRight = 3;
 const pointsReaction = 1;
 const maxReactionPoints = 20;
 
+/// Asking, withdrawing and asking again earns nothing extra.
+const maxQuestionPoints = 6;
+
 class LoyaltyLevel {
   const LoyaltyLevel(this.rank, this.name, this.minutes);
   final int rank;
@@ -88,6 +91,7 @@ class LiveCommunityService extends ChangeNotifier {
   LiveGoal? _goal;
   final Map<String, int> _points = {};
   final Map<String, int> _reactionPoints = {};
+  final Map<String, int> _questionPoints = {};
   final Map<String, int> _levels = {};
   bool _goalCheered = false;
 
@@ -151,6 +155,7 @@ class LiveCommunityService extends ChangeNotifier {
     _goalCheered = false;
     _points.clear();
     _reactionPoints.clear();
+    _questionPoints.clear();
     _levels.clear();
     notifyListeners();
     if (s == null || world.isEmpty) return;
@@ -182,6 +187,9 @@ class LiveCommunityService extends ChangeNotifier {
   }
 
   void noteQuestion(String identity) {
+    final used = _questionPoints[identity] ?? 0;
+    if (used >= maxQuestionPoints) return;
+    _questionPoints[identity] = used + pointsQuestion;
     _add(identity, pointsQuestion);
     notifyListeners();
   }

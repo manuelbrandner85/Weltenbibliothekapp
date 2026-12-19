@@ -43,6 +43,15 @@ void main() {
     expect(b.last.value, pointsQuizAnswer);
   });
 
+  test('asking again and again earns nothing extra', () {
+    final c = LiveCommunityService.detached();
+    c.previewAs('me', 'materie');
+    for (var i = 0; i < 30; i++) {
+      c.noteQuestion('anna');
+    }
+    expect(c.leaderboard.first.value, maxQuestionPoints);
+  });
+
   test('levels told by others are only valid ranks', () {
     final c = LiveCommunityService.detached();
     c.previewAs('me', 'vorhang', minutes: 65);
