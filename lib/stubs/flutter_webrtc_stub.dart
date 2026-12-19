@@ -23,4 +23,7 @@ class Helper {
 
   /// The web build is only checked, never shipped: volume stays as it is.
   static Future<void> setVolume(double volume, Object? track) async {}
+
+  /// No camera zoom in the web check build.
+  static Future<void> setZoom(Object? track, double zoom) async {}
 }
