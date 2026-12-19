@@ -5,7 +5,7 @@
 
 export const PODCAST_WELTEN = ['materie', 'energie', 'vorhang', 'ursprung'];
 export const WELT_NAME = { materie: 'Materie', energie: 'Energie', vorhang: 'Vorhang', ursprung: 'Ursprung' };
-export const SPRECHER = ['Lena', 'Jonas', 'Mira', 'Paul', 'Manuel', 'Trendonix'];
+export const SPRECHER = ['Lena', 'Jonas', 'Mira', 'Paul', 'Sophie', 'Ben', 'Clara', 'Felix', 'Hanna', 'Theo', 'Manuel', 'Trendonix'];
 // The owner's own voice under two names. Its recording lives only in the
 // private storage bucket "stimmen", never in this public repository.
 export const EIGENE_STIMMEN = ['Manuel', 'Trendonix'];
@@ -23,7 +23,7 @@ const GEFUEHL_WORT = { 'überrascht': 'ueberrascht', 'lacht': 'lachend', 'schmun
 const ENGLISCH = /«([^«»]{1,60})»/g;
 const MARKE = /weltenbibliothek/i;
 
-/** Speaker names for an episode: 2 to 4 known names in the given order, or one own voice alone.
+/** Speaker names for an episode: 1 to 4 known names in the given order; any voice may speak alone.
  *  Manuel and Trendonix are the same voice, so an episode has at most one of them. */
 export function waehleSprecher(liste) {
   let eigen = false;
@@ -36,8 +36,7 @@ export function waehleSprecher(liste) {
       eigen = true;
       return true;
     });
-  if (namen.length === 1 && EIGENE_STIMMEN.includes(namen[0])) return namen;
-  return namen.length >= 2 ? namen.slice(0, 4) : SPRECHER.slice(0, 2);
+  return namen.length >= 1 ? namen.slice(0, 4) : SPRECHER.slice(0, 2);
 }
 
 /** Format that fits the speakers: one voice alone always tells, never talks to itself. */

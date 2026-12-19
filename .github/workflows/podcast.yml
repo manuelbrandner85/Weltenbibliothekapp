@@ -65,13 +65,13 @@ jobs:
         run: |
           mkdir -p ref
           if git fetch -q origin podcast-ref 2>/dev/null; then git --work-tree=ref checkout FETCH_HEAD -- . 2>/dev/null || true; fi
-          fehlt=$(python -c "import json,os; g=json.load(open('tools/podcast/gefuehle.json')); print(sum(not os.path.exists('ref/'+s['name']+x+'.wav') for s in json.load(open('tools/podcast/sprecher.json')) if not s.get('eigen') for x in [''] + ['-'+k for k in g]))")
+          fehlt=$(python tools/podcast/sprechen.py offen | grep -c . || true)
           if [ "$fehlt" != "0" ]; then
             sudo apt-get update -q && sudo apt-get install -yq ffmpeg sox
             pip install -q $TTS_PIP && pip install -q qwen-tts==0.1.1 faster-whisper soundfile
             python tools/podcast/sprechen.py ref
             cd ref && rm -f ../try.wav && git init -q -b podcast-ref
-            git add $(python -c "import json,glob; print(' '.join(f for s in json.load(open('../tools/podcast/sprecher.json')) if not s.get('eigen') for f in glob.glob(s['name']+'.wav') + glob.glob(s['name']+'-*.wav')))")
+            git add $(python -c "import json,glob; print(' '.join(f for s in json.load(open('../tools/podcast/sprecher.json')) if not s.get('eigen') for f in glob.glob(s['name']+'.wav') + glob.glob(s['name']+'-*.wav') + glob.glob(s['name']+'.kennung')))")
             git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Podcast-Stimmen"
             git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" podcast-ref
           fi

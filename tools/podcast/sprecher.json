@@ -1,23 +1,53 @@
 [
   {
     "name": "Lena",
-    "art": "Woman around 35, warm clear voice, curious and friendly, speaks like a good podcast host.",
-    "probe": "Hallo und schön, dass du da bist. Heute schauen wir uns etwas an, das mich selbst lange beschäftigt hat."
+    "art": "Woman around 35 with a warm, clear, slightly bright voice. Curious and friendly, smiles while talking, sometimes laughs softly, speaks like a good friend telling you something exciting over coffee.",
+    "probe": "Also, ganz ehrlich? Als ich das zum ersten Mal gelesen habe, musste ich echt schmunzeln. Aber dann wurde es richtig spannend."
   },
   {
     "name": "Jonas",
-    "art": "Man around 40, calm warm baritone, thoughtful, relaxed, likes to explain things simply.",
-    "probe": "Ich habe dazu einiges gelesen. Und ehrlich gesagt war ich am Ende überraschter als am Anfang."
+    "art": "Man around 40 with a calm, warm baritone. Thoughtful and relaxed, a little dry humour, explains things simply and takes his time, like someone talking late in the evening with friends.",
+    "probe": "Hm, ja. Ich hab dazu einiges gelesen. Und weißt du was? Am Ende war ich überraschter als am Anfang."
   },
   {
     "name": "Mira",
-    "art": "Woman around 55, soft low voice, wise and patient, speaks slowly and kindly.",
-    "probe": "Manchmal hilft es, einen Schritt zurückzugehen. Dann sieht man, wie alles zusammenhängt."
+    "art": "Woman around 55 with a soft, low, slightly husky voice. Wise, patient and kind, speaks slowly with gentle pauses, warm like someone who has seen a lot of life.",
+    "probe": "Weißt du, manchmal hilft es, einen Schritt zurückzugehen. Dann sieht man plötzlich, wie alles zusammenhängt."
   },
   {
     "name": "Paul",
-    "art": "Man around 60, deep quiet voice, a little grainy, friendly and grounded.",
-    "probe": "Das klingt erst einmal unglaublich. Aber schauen wir uns an, was man wirklich weiß."
+    "art": "Man around 60 with a deep, quiet, slightly grainy voice. Friendly and grounded, a hint of a smile, speaks calmly like a grandfather telling a true story by the fire.",
+    "probe": "Na ja, das klingt erst einmal unglaublich. Aber lass uns mal ganz in Ruhe schauen, was man wirklich weiß."
+  },
+  {
+    "name": "Sophie",
+    "art": "Young woman around 26 with a bright, lively, natural voice. Quick and enthusiastic, laughs easily, reacts spontaneously, sounds like a real student talking with friends, not polished.",
+    "probe": "Warte, warte, warte! Das heißt also, das hat wirklich niemand gewusst? Okay, das ist ja verrückt."
+  },
+  {
+    "name": "Ben",
+    "art": "Man around 30 with a relaxed, casual, friendly voice. Energetic but not loud, grins while he talks, easygoing everyday German, sounds like a buddy telling a story.",
+    "probe": "Okay, pass auf. Ich erzähl dir jetzt was, und du wirst mir das erst mal nicht glauben."
+  },
+  {
+    "name": "Clara",
+    "art": "Woman around 45 with a clear, confident, pleasant mid voice. Sharp and well informed like a good journalist, but personal and warm, with a dry sense of humour and small ironic smiles.",
+    "probe": "Gut, dann sortieren wir das mal. Was ist belegt, was ist Gerücht? Und genau da wird es interessant."
+  },
+  {
+    "name": "Felix",
+    "art": "Man around 50 with a warm, slightly husky, rich voice. A natural storyteller, changes pace and volume, builds suspense, sounds like he enjoys the story himself.",
+    "probe": "Stell dir vor, es ist tiefste Nacht. Kein Licht, nur Wind. Und plötzlich hört man Schritte."
+  },
+  {
+    "name": "Hanna",
+    "art": "Elderly woman around 70 with a gentle, soft, slightly fragile voice. Kind and loving like a grandmother, speaks slowly, smiles audibly, a little breathy.",
+    "probe": "Ach Kind, das hat mir meine Großmutter schon erzählt. Damals haben wir am Ofen gesessen und zugehört."
+  },
+  {
+    "name": "Theo",
+    "art": "Man around 33 with a soft, gentle, slightly higher voice. Curious and thoughtful, thinks out loud, speaks a little hesitantly, honest and likeable.",
+    "probe": "Also, ich frag mich ja schon länger, äh, ob wir das nicht ganz falsch verstehen. Vielleicht ist es viel einfacher."
   },
   {
     "name": "Manuel",
