@@ -13,6 +13,11 @@ library;
 
 import '../../services/live_community_service.dart';
 import '../../services/live_show_service.dart';
+import '../../services/live_stage_service.dart';
+import '../../widgets/live/live_assist_panel.dart';
+import '../../widgets/live/live_circle_stage.dart';
+import '../../widgets/live/live_stage_panels.dart';
+import '../../widgets/live/live_whiteboard.dart';
 import '../../widgets/live/live_community_panels.dart';
 import '../../widgets/live/live_show_panels.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
@@ -36,7 +41,6 @@ import '../../services/live_room.dart';
 import '../../services/live_tools_service.dart';
 import '../../services/livekit_moderation_service.dart';
 import '../../services/pip_service.dart';
-import '../../services/recording_service.dart';
 import '../../services/soundscape_service.dart';
 import '../../core/constants/roles.dart';
 import '../../services/storage_service.dart';
@@ -63,6 +67,7 @@ part 'livekit_group_call_screen/top_bar.dart';
 part 'livekit_group_call_screen/participants.dart';
 part 'livekit_group_call_screen/control_bar.dart';
 part 'livekit_group_call_screen/status.dart';
+part 'livekit_group_call_screen/circle.dart';
 
 // Per-Track-Info als Klasse statt Named-Record (dart2js-Bug-Workaround).
 class _StripEntry {
@@ -163,6 +168,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
     WidgetsBinding.instance.addObserver(this);
     _resolveModeratorRole();
     LiveToolsService.instance.isAdmin = _isModerator;
+    LiveStageService.instance.isAdmin = _isModerator;
     _bgController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 6),
@@ -181,6 +187,11 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
     _pipSub = PipService.instance.onPipModeChanged.listen((active) {
       if (!mounted) return;
       setState(() => _pipActive = active);
+      // The small picture shows the room: pictures must run.
+      if (active) {
+        unawaited(
+            ref.read(livekitCallServiceProvider).setBackgroundSaving(false));
+      }
     });
 
     // 📺 B10.4: CoWatch-Events vom Remote empfangen
@@ -214,7 +225,6 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
     LiveKitScreenVisibility.instance.setVisible(false);
     _bgController.dispose();
     SoundscapeService.instance.stopAll();
-    RecordingService.instance.reset();
     super.dispose();
   }
 
@@ -222,8 +232,13 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // Bei paused/hidden NICHT disconnecten — der Live-Dienst (LiveCallService) hält den Anruf.
     // Bei resumed: Hintergrund-Animationen wieder starten falls gestoppt.
+    final svc = ref.read(livekitCallServiceProvider);
     if (state == AppLifecycleState.resumed) {
       if (!_bgController.isAnimating) _bgController.repeat(reverse: true);
+      unawaited(svc.setBackgroundSaving(false));
+    } else if (state == AppLifecycleState.paused && !_pipActive) {
+      // Only the sound runs on: remote pictures pause until the app is seen.
+      unawaited(svc.setBackgroundSaving(true));
     }
   }
 
@@ -521,6 +536,17 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
                     world: widget.world,
                     onOpen: () => _openTool('mitmachen'),
                   ),
+                  LiveStageStrip(
+                    stage: LiveStageService.instance,
+                    world: widget.world,
+                    onOpen: () => _openTool('regie'),
+                  ),
+                  LiveStageCards(
+                    stage: LiveStageService.instance,
+                    world: widget.world,
+                    onFollow: _followTo,
+                    onOpenTour: () => _openTool('tour'),
+                  ),
                 ],
                 Expanded(child: _buildBody(state, svc, accent)),
                 _ControlBar(
@@ -550,7 +576,55 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
     );
   }
 
+  /// Leaves this live and opens the live of [world] (forward card).
+  Future<void> _followTo(String world) async {
+    final svc = ref.read(livekitCallServiceProvider);
+    LiveStageService.instance.dismissForward();
+    final nav = Navigator.of(context);
+    await SoundscapeService.instance.stopAll();
+    await svc.leaveRoom();
+    if (!mounted) return;
+    nav.pushReplacement(MaterialPageRoute<void>(
+      builder: (_) => LiveKitGroupCallScreen(
+        roomName: liveRoomName(world),
+        world: world,
+        displayName: widget.displayName,
+        avatarUrl: widget.avatarUrl,
+        audioOnly: widget.audioOnly,
+        initialMicEnabled: false,
+      ),
+    ));
+  }
+
+  LiveHealth _health(LiveKitCallService svc) {
+    final grade = svc.netWeak
+        ? 'schwach'
+        : svc.connectionState == LiveKitConnectionState.connected
+            ? 'gut'
+            : 'unbekannt';
+    var weak = 0;
+    for (final id in svc.remoteVideoTracks.keys) {
+      final q = svc.connectionQualityFor(id);
+      if (q == LiveKitParticipantQuality.poor ||
+          q == LiveKitParticipantQuality.lost) {
+        weak++;
+      }
+    }
+    return LiveHealth(
+      ownGrade: grade,
+      weakCount: weak,
+      people: svc.totalParticipantCount,
+      audioOnly: svc.audioOnlyMode,
+      reconnects: svc.reconnectCount,
+    );
+  }
+
   void _openTool(String tool) {
+    if (tool == 'kamera') {
+      _showCameraSheet(
+          context, ref.read(livekitCallServiceProvider), widget.world);
+      return;
+    }
     setState(() {
       _toolPanel = _toolPanel == tool ? null : tool;
       if (_toolPanel != null) {
@@ -604,7 +678,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
           icon: Icons.fact_check_rounded,
           title: 'Faktencheck',
           onClose: close,
-          child: const LiveFactPanel(),
+          child: LiveFactPanel(stage: LiveStageService.instance),
         ),
       'breath' => LivePanelFrame(
           world: widget.world,
@@ -639,6 +713,45 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
             transcript: LiveCaptionService.instance.transcript,
             localIdentity: LiveCaptionService.instance.localIdentity,
             canLead: tools.canLead,
+          ),
+        ),
+      'regie' => LivePanelFrame(
+          world: widget.world,
+          icon: Icons.tune_rounded,
+          title: 'Regieraum',
+          onClose: close,
+          child: LiveControlRoom(
+            stage: LiveStageService.instance,
+            world: widget.world,
+            people: tools.people,
+            health: _health(svc),
+            onOpenTool: _openTool,
+          ),
+        ),
+      'tour' => LivePanelFrame(
+          world: widget.world,
+          icon: Icons.map_rounded,
+          title: 'Rundgang',
+          onClose: close,
+          child: LiveTourPanel(
+              stage: LiveStageService.instance, world: widget.world),
+        ),
+      'tafel' => LivePanelFrame(
+          world: widget.world,
+          icon: Icons.draw,
+          title: 'Gemeinsame Tafel',
+          onClose: close,
+          child: LiveWhiteboard(
+              stage: LiveStageService.instance, world: widget.world),
+        ),
+      'ki' => LivePanelFrame(
+          world: widget.world,
+          icon: Icons.smart_toy_rounded,
+          title: 'KI-Hilfe',
+          onClose: close,
+          child: LiveAssistPanel(
+            transcript: LiveCaptionService.instance.transcript,
+            world: widget.world,
           ),
         ),
       'board' => LivePanelFrame(
@@ -756,6 +869,19 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
           child: ValueListenableBuilder<Set<String>>(
             valueListenable: svc.speakersNotifier,
             builder: (_, speakers, __) {
+              if (svc.viewMode == LiveKitViewMode.circle) {
+                return _CircleView(
+                  svc: svc,
+                  world: widget.world,
+                  localName: widget.displayName,
+                  localAvatarUrl: widget.avatarUrl,
+                  speakers: speakers,
+                  accent: accent,
+                  isModerator: _isModerator,
+                  moderatorUsername: _moderatorUsername,
+                  roomName: widget.roomName,
+                );
+              }
               if (svc.viewMode == LiveKitViewMode.speaker) {
                 return _SpeakerView(
                   world: widget.world,

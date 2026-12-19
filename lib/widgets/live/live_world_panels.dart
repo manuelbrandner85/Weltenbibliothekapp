@@ -8,7 +8,9 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../config/wb_design.dart';
 import '../../screens/materie/claim_check_screen.dart' show ClaimCheckView;
+import '../../services/claim_check.dart';
 import '../../services/live_room.dart' show liveRoomLabel;
+import '../../services/live_stage_service.dart';
 import '../../services/live_transcript.dart';
 import '../../services/soundscape_service.dart' show kHeilfrequenzen;
 import '../../services/world_today.dart' show two;
@@ -26,8 +28,34 @@ TextStyle _soft([double size = 14]) => TextStyle(
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Type what was just said, see what published fact checks say about it.
+/// Short line for the stage: how many published checks contradict,
+/// support or leave open the claim, and the first contradicting one.
+StageFact? stageFactFrom(ClaimCheck c) {
+  if (c.empty) return null;
+  final parts = <String>[
+    if (c.contra.isNotEmpty)
+      '${c.contra.length} ${c.contra.length == 1 ? 'Prüfung widerspricht' : 'Prüfungen widersprechen'}',
+    if (c.pro.isNotEmpty)
+      '${c.pro.length} ${c.pro.length == 1 ? 'stützt' : 'stützen'} die Aussage',
+    if (c.open.isNotEmpty) '${c.open.length} ohne klares Ergebnis',
+  ];
+  final top = c.contra.isNotEmpty
+      ? c.contra.first
+      : (c.pro.isNotEmpty ? c.pro.first : c.open.first);
+  return StageFact(
+    claim: c.claim,
+    summary: parts.join(', '),
+    publisher: top.publisher,
+    verdict: top.verdict,
+    url: top.url,
+  );
+}
+
 class LiveFactPanel extends StatefulWidget {
-  const LiveFactPanel({super.key});
+  const LiveFactPanel({super.key, this.stage});
+
+  /// When given and this phone leads, the result can be shown to everybody.
+  final LiveStageService? stage;
 
   @override
   State<LiveFactPanel> createState() => _LiveFactPanelState();
@@ -36,6 +64,27 @@ class LiveFactPanel extends StatefulWidget {
 class _LiveFactPanelState extends State<LiveFactPanel> {
   final _claim = TextEditingController();
   String? _asked;
+  bool _sharing = false;
+
+  Future<void> _share(String claim) async {
+    final stage = widget.stage;
+    if (stage == null || _sharing) return;
+    setState(() => _sharing = true);
+    String msg;
+    try {
+      final f = stageFactFrom(await checkClaim(claim));
+      msg = f == null
+          ? 'Dazu gibt es keine veröffentlichten Faktenchecks zum Einblenden.'
+          : (stage.showFact(f) ?? 'Für alle eingeblendet.');
+    } catch (_) {
+      msg = 'Die Faktenchecks ließen sich gerade nicht laden.';
+    }
+    if (!mounted) return;
+    setState(() => _sharing = false);
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(content: Text(msg), behavior: SnackBarBehavior.floating),
+    );
+  }
 
   @override
   void dispose() {
@@ -91,6 +140,19 @@ class _LiveFactPanelState extends State<LiveFactPanel> {
             label: const Text('Faktencheck suchen'),
           ),
         ),
+        if (asked != null && (widget.stage?.isLeader ?? false))
+          Align(
+            alignment: Alignment.centerLeft,
+            child: OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Colors.white,
+                minimumSize: const Size(48, 48),
+              ),
+              onPressed: _sharing ? null : () => _share(asked),
+              icon: const Icon(Icons.campaign, size: 18),
+              label: Text(_sharing ? 'Wird geladen …' : 'Allen einblenden'),
+            ),
+          ),
         if (asked != null) ClaimCheckView(asked, key: ValueKey(asked)),
       ],
     );
