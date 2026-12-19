@@ -118,8 +118,7 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
                 onPressed: () => Navigator.pop(ctx, false),
                 child: const Text('Abbrechen')),
             FilledButton(
-                onPressed: () => Navigator.pop(ctx, true),
-                child: Text(yes)),
+                onPressed: () => Navigator.pop(ctx, true), child: Text(yes)),
           ],
         ),
       ) ==
@@ -140,7 +139,8 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
     }
     try {
       final ok = await _api.forget(e.id);
-      if (!ok) _say('Ein laufender Anruf kann erst nach dem Ende entfernt werden.');
+      if (!ok)
+        _say('Ein laufender Anruf kann erst nach dem Ende entfernt werden.');
       return ok;
     } on CallError catch (err) {
       _say(err.message);
