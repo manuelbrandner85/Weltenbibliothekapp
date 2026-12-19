@@ -342,18 +342,18 @@ RESET ROLE;
 
 -- v208: the team links an older profile row to a sign-in, with all checks.
 INSERT INTO auth.users (id) VALUES
-  ('00000000-0000-0000-0000-0000000000c2'), ('00000000-0000-0000-0000-0000000000c3'),
-  ('00000000-0000-0000-0000-0000000000c5');
+  ('00000000-0000-0000-0000-0000000008c2'), ('00000000-0000-0000-0000-0000000008c3'),
+  ('00000000-0000-0000-0000-0000000008c5');
 INSERT INTO public.profiles (id, username, role, legacy_user_id) VALUES
-  ('00000000-0000-0000-0000-0000000000c1', 'Alt1', 'user', 'user_1_alt'),
-  ('00000000-0000-0000-0000-0000000000c2', 'Neu', 'user', NULL),
-  ('00000000-0000-0000-0000-0000000000c4', 'Alt2', 'user', 'user_2_alt');
+  ('00000000-0000-0000-0000-0000000008c1', 'Alt1', 'user', 'user_1_alt'),
+  ('00000000-0000-0000-0000-0000000008c2', 'Neu', 'user', NULL),
+  ('00000000-0000-0000-0000-0000000008c4', 'Alt2', 'user', 'user_2_alt');
 SET ROLE authenticated;
 DO $$
 BEGIN
   BEGIN
-    PERFORM public.link_profile_auth_uid('00000000-0000-0000-0000-0000000000c1',
-      '00000000-0000-0000-0000-0000000000c3');
+    PERFORM public.link_profile_auth_uid('00000000-0000-0000-0000-0000000008c1',
+      '00000000-0000-0000-0000-0000000008c3');
     RAISE EXCEPTION 'linking should be server only';
   EXCEPTION WHEN insufficient_privilege THEN NULL;
   END;
@@ -361,37 +361,37 @@ END $$;
 RESET ROLE;
 DO $$
 DECLARE
-  l1 uuid := '00000000-0000-0000-0000-0000000000c1';
-  l2 uuid := '00000000-0000-0000-0000-0000000000c4';
+  l1 uuid := '00000000-0000-0000-0000-0000000008c1';
+  l2 uuid := '00000000-0000-0000-0000-0000000008c4';
   r text;
 BEGIN
   ASSERT NOT has_function_privilege('anon', 'public.link_profile_auth_uid(uuid,uuid)', 'EXECUTE'), 'anon cannot link';
   ASSERT NOT has_function_privilege('authenticated', 'public.link_profile_auth_uid(uuid,uuid)', 'EXECUTE'), 'members cannot link';
-  r := public.link_profile_auth_uid(l1, '00000000-0000-0000-0000-0000000000c3');
+  r := public.link_profile_auth_uid(l1, '00000000-0000-0000-0000-0000000008c3');
   ASSERT r = 'linked', 'link: ' || r;
-  ASSERT (SELECT auth_uid FROM public.profiles WHERE id = l1) = '00000000-0000-0000-0000-0000000000c3', 'auth_uid set';
-  r := public.link_profile_auth_uid(l1, '00000000-0000-0000-0000-0000000000c5');
+  ASSERT (SELECT auth_uid FROM public.profiles WHERE id = l1) = '00000000-0000-0000-0000-0000000008c3', 'auth_uid set';
+  r := public.link_profile_auth_uid(l1, '00000000-0000-0000-0000-0000000008c5');
   ASSERT r = 'already_linked', 'no relink: ' || r;
-  ASSERT (SELECT auth_uid FROM public.profiles WHERE id = l1) = '00000000-0000-0000-0000-0000000000c3', 'first link kept';
-  r := public.link_profile_auth_uid(l2, '00000000-0000-0000-0000-0000000000c2');
+  ASSERT (SELECT auth_uid FROM public.profiles WHERE id = l1) = '00000000-0000-0000-0000-0000000008c3', 'first link kept';
+  r := public.link_profile_auth_uid(l2, '00000000-0000-0000-0000-0000000008c2');
   ASSERT r = 'uid_has_profile', 'sign-in with own row: ' || r;
-  r := public.link_profile_auth_uid(l2, '00000000-0000-0000-0000-0000000000c3');
+  r := public.link_profile_auth_uid(l2, '00000000-0000-0000-0000-0000000008c3');
   ASSERT r = 'uid_has_profile', 'sign-in already linked: ' || r;
-  r := public.link_profile_auth_uid('00000000-0000-0000-0000-0000000000c2',
-    '00000000-0000-0000-0000-0000000000c5');
+  r := public.link_profile_auth_uid('00000000-0000-0000-0000-0000000008c2',
+    '00000000-0000-0000-0000-0000000008c5');
   ASSERT r = 'not_legacy', 'only older rows: ' || r;
-  r := public.link_profile_auth_uid('00000000-0000-0000-0000-0000000000ff',
-    '00000000-0000-0000-0000-0000000000c5');
+  r := public.link_profile_auth_uid('00000000-0000-0000-0000-0000000008ff',
+    '00000000-0000-0000-0000-0000000008c5');
   ASSERT r = 'not_found', 'missing row: ' || r;
-  r := public.link_profile_auth_uid(l2, '00000000-0000-0000-0000-0000000000fe');
+  r := public.link_profile_auth_uid(l2, '00000000-0000-0000-0000-0000000008fe');
   ASSERT r = 'no_user', 'unknown sign-in: ' || r;
   ASSERT (SELECT auth_uid FROM public.profiles WHERE id = l2) IS NULL, 'refusals change nothing';
   -- Requests: the new type is allowed, one open request per sign-in and row.
   INSERT INTO public.account_requests (type, user_id, target_profile_id)
-    VALUES ('profile_link', '00000000-0000-0000-0000-0000000000c5', l2);
+    VALUES ('profile_link', '00000000-0000-0000-0000-0000000008c5', l2);
   BEGIN
     INSERT INTO public.account_requests (type, user_id, target_profile_id)
-      VALUES ('profile_link', '00000000-0000-0000-0000-0000000000c5', l2);
+      VALUES ('profile_link', '00000000-0000-0000-0000-0000000008c5', l2);
     RAISE EXCEPTION 'second open request should fail';
   EXCEPTION WHEN unique_violation THEN NULL;
   END;
