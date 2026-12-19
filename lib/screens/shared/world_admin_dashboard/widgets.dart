@@ -362,6 +362,7 @@ class _UserTile extends StatelessWidget {
   // v123: Shadow-ban (root_admin only) + Temp-Mute (admin+).
   final VoidCallback? onShadowBan;
   final VoidCallback? onTempMute;
+
   /// Further accounts with the same name; tapping the pill lists them.
   final int sameNameCount;
   final VoidCallback? onShowSameName;
