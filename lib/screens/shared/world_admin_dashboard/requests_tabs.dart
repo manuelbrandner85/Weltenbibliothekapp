@@ -28,6 +28,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
   List<Map<String, dynamic>> _requests = [];
   bool _loading = true;
   bool _processing = false;
+  String? _loadError;
 
   @override
   void initState() {
@@ -59,16 +60,24 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
           setState(() {
             _requests = list;
             _loading = false;
+            _loadError = null;
           });
         }
       } else {
-        if (mounted) setState(() => _loading = false);
-        _snack('Laden fehlgeschlagen: HTTP ${res.statusCode}',
-            color: Colors.orange);
+        if (mounted) {
+          setState(() {
+            _loading = false;
+            _loadError = _adminHttpErr(res.statusCode, res.body);
+          });
+        }
       }
     } catch (e) {
-      if (mounted) setState(() => _loading = false);
-      _snack('Fehler beim Laden: $e', color: Colors.orange);
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _loadError = _adminErr(e, what: 'Das Laden der Anträge');
+        });
+      }
     }
     widget.onChanged();
   }
@@ -149,11 +158,14 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
       if (res.statusCode == 200) {
         _snack('✅ @$cur ist jetzt @$neu', color: Colors.green);
       } else {
-        _snack('Genehmigen fehlgeschlagen: HTTP ${res.statusCode}',
-            color: Colors.orange);
+        _snack(
+            'Genehmigen hat nicht geklappt: '
+            '${_adminHttpErr(res.statusCode, res.body)}',
+            color: Colors.orange.shade800);
       }
     } catch (e) {
-      _snack('Genehmigen Fehler: $e', color: Colors.orange);
+      _snack(_adminErr(e, what: 'Das Genehmigen'),
+          color: Colors.orange.shade800);
     } finally {
       if (mounted) setState(() => _processing = false);
       await _load();
@@ -239,11 +251,13 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
       if (res.statusCode == 200) {
         _snack('Antrag von @$cur abgelehnt', color: Colors.orange);
       } else {
-        _snack('Ablehnen fehlgeschlagen: HTTP ${res.statusCode}',
-            color: Colors.orange);
+        _snack(
+            'Ablehnen hat nicht geklappt: '
+            '${_adminHttpErr(res.statusCode, res.body)}',
+            color: Colors.orange.shade800);
       }
     } catch (e) {
-      _snack('Ablehnen Fehler: $e', color: Colors.orange);
+      _snack(_adminErr(e, what: 'Das Ablehnen'), color: Colors.orange.shade800);
     } finally {
       if (mounted) setState(() => _processing = false);
       await _load();
@@ -314,28 +328,30 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
         Expanded(
           child: _loading
               ? const WBLoading()
-              : _requests.isEmpty
-                  ? Center(
-                      child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                          Icon(Icons.inbox_rounded,
-                              size: 56, color: Colors.white24),
-                          const SizedBox(height: 12),
-                          const Text('Keine offenen Anträge',
-                              style: TextStyle(
-                                  color: Colors.white54, fontSize: 14)),
-                        ]))
-                  : RefreshIndicator(
-                      color: widget.accent,
-                      onRefresh: _load,
-                      child: ListView.builder(
-                        padding: const EdgeInsets.fromLTRB(12, 10, 12, 24),
-                        itemCount: _requests.length,
-                        itemBuilder: (ctx, i) =>
-                            _buildRequestCard(_requests[i]),
-                      ),
-                    ),
+              : _loadError != null
+                  ? _AdminLoadError(message: _loadError!, onRetry: _load)
+                  : _requests.isEmpty
+                      ? Center(
+                          child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                              Icon(Icons.inbox_rounded,
+                                  size: 56, color: Colors.white24),
+                              const SizedBox(height: 12),
+                              const Text('Keine offenen Anträge',
+                                  style: TextStyle(
+                                      color: Colors.white54, fontSize: 14)),
+                            ]))
+                      : RefreshIndicator(
+                          color: widget.accent,
+                          onRefresh: _load,
+                          child: ListView.builder(
+                            padding: const EdgeInsets.fromLTRB(12, 10, 12, 24),
+                            itemCount: _requests.length,
+                            itemBuilder: (ctx, i) =>
+                                _buildRequestCard(_requests[i]),
+                          ),
+                        ),
         ),
       ]),
       if (_processing)

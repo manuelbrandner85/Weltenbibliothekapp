@@ -118,25 +118,23 @@ class _UsersTabState extends State<_UsersTab> {
                 .firstOrNull;
             if (lastCall != null && lastCall.statusCode >= 400) {
               _errorMessage = '${_httpLabel(lastCall.statusCode)}\n\n'
-                  'Tipp: Tap auf "Diagnose" in der Übersicht für Details.';
+                  'Tipp: Unter System > Zustand & Updates die Diagnose starten.';
             } else if (lastCall != null && lastCall.statusCode == 0) {
               _errorMessage = 'Verbindungsfehler - kein Netzwerk.\n\n'
-                  'Tipp: Internet prüfen + Diagnose-Button in der Übersicht.';
+                  'Tipp: Internet prüfen, dann unter System die Diagnose starten.';
             } else {
               _errorMessage = 'Keine Nutzer gefunden.\n\n'
-                  'Falls das nicht stimmt, tap auf "Diagnose" in der '
-                  'Übersicht um die Worker-Verbindung zu prüfen.';
+                  'Falls das nicht stimmt, unter System > Zustand & Updates '
+                  'die Diagnose starten.';
             }
           }
         });
       }
     } catch (e) {
       if (mounted) {
-        final msg = e.toString();
         setState(() {
           _loading = false;
-          _errorMessage =
-              'Laden fehlgeschlagen: ${msg.length > 120 ? '${msg.substring(0, 120)}...' : msg}';
+          _errorMessage = _adminErr(e, what: 'Das Laden der Nutzer');
         });
       }
     }
@@ -294,9 +292,7 @@ class _UsersTabState extends State<_UsersTab> {
       _snack('🚫 @${u.username} gesperrt ($label)', color: Colors.red.shade700);
       _load();
     } else {
-      final errMsg = AdminApiClient.instance.diagLog.isNotEmpty
-          ? AdminApiClient.instance.diagLog.last.message
-          : 'Unbekannter Fehler';
+      final errMsg = _lastAdminError();
       _snack('❌ Sperren fehlgeschlagen: $errMsg', color: Colors.orange);
     }
   }
@@ -687,9 +683,7 @@ class _UsersTabState extends State<_UsersTab> {
       _snack('✅ @${u.username} wurde entsperrt', color: Colors.teal);
       _load();
     } else {
-      final errMsg = AdminApiClient.instance.diagLog.isNotEmpty
-          ? AdminApiClient.instance.diagLog.last.message
-          : 'Unbekannter Fehler';
+      final errMsg = _lastAdminError();
       _snack('❌ Entsperren fehlgeschlagen: $errMsg', color: Colors.orange);
     }
   }
@@ -797,9 +791,7 @@ class _UsersTabState extends State<_UsersTab> {
       );
       _load();
     } else {
-      final errMsg = AdminApiClient.instance.diagLog.isNotEmpty
-          ? AdminApiClient.instance.diagLog.last.message
-          : 'Unbekannter Fehler';
+      final errMsg = _lastAdminError();
       _snack('❌ Verwarnung fehlgeschlagen: $errMsg', color: Colors.orange);
     }
   }
@@ -921,9 +913,7 @@ class _UsersTabState extends State<_UsersTab> {
       _snack('🛡️ @${u.username} ist jetzt $pretty', color: Colors.green);
       _load();
     } else {
-      final errMsg = AdminApiClient.instance.diagLog.isNotEmpty
-          ? AdminApiClient.instance.diagLog.last.message
-          : 'Unbekannter Fehler';
+      final errMsg = _lastAdminError();
       _snack('❌ Rollenwechsel fehlgeschlagen: $errMsg', color: Colors.orange);
     }
   }
@@ -1049,14 +1039,12 @@ class _UsersTabState extends State<_UsersTab> {
       _snack('⬇️ @${u.username} degradiert', color: Colors.orange);
       _load();
     } else {
-      final errMsg = AdminApiClient.instance.diagLog.isNotEmpty
-          ? AdminApiClient.instance.diagLog.last.message
-          : 'Unbekannter Fehler';
+      final errMsg = _lastAdminError();
       _snack('❌ Degradieren fehlgeschlagen: $errMsg', color: Colors.red);
     }
   }
 
-  // v98: Hard-Delete eines Users. Nur Root-Admin. Verlangt Eingabe des
+  // v98: Endgültig löschen eines Users. Nur Root-Admin. Verlangt Eingabe des
   // exakten Usernames zur Bestaetigung (Fat-Finger-Schutz).
   Future<void> _deleteUser(WorldUser u) async {
     if (!widget.admin.isRootAdmin) return;
@@ -1066,7 +1054,7 @@ class _UsersTabState extends State<_UsersTab> {
       return;
     }
     final confirmCtrl = TextEditingController();
-    // AUDIT-FIX B13: Reason-Feld bei Hard-Delete fuer Audit-Trail.
+    // AUDIT-FIX B13: Reason-Feld bei Endgültig löschen fuer Audit-Trail.
     final reasonCtrl = TextEditingController();
     final ok = await showDialog<bool>(
       context: context,
@@ -1078,7 +1066,7 @@ class _UsersTabState extends State<_UsersTab> {
             title: const Row(children: [
               Icon(Icons.delete_forever_rounded, color: Colors.redAccent),
               SizedBox(width: 8),
-              Text('Hard-Delete', style: TextStyle(color: Colors.white)),
+              Text('Endgültig löschen', style: TextStyle(color: Colors.white)),
             ]),
             content: SingleChildScrollView(
               child: Column(
@@ -1199,8 +1187,8 @@ class _UsersTabState extends State<_UsersTab> {
           .toList()
           .reversed
           .firstOrNull;
-      final errMsg = (last != null && last.message != 'ok')
-          ? last.message
+      final errMsg = (last != null && last.statusCode >= 400)
+          ? _adminHttpErr(last.statusCode, last.message)
           : 'Nutzer nicht gefunden oder Datenbankfehler';
       _snack('❌ Löschen fehlgeschlagen: $errMsg', color: Colors.orange);
     }
@@ -1748,7 +1736,7 @@ class _UsersTabState extends State<_UsersTab> {
                           fontWeight: FontWeight.w600),
                     ),
                     const Spacer(),
-                    const Text('(Hard-Delete)',
+                    const Text('(Endgültig löschen)',
                         style: TextStyle(color: Colors.red, fontSize: 10)),
                   ]),
                 ),
@@ -2122,7 +2110,7 @@ class _UsersTabState extends State<_UsersTab> {
     if (ok) _load();
   }
 
-  // Hard-Delete der aktuell ausgewaehlten Nutzer (root_admin only).
+  // Endgültig löschen der aktuell ausgewaehlten Nutzer (root_admin only).
   // Separate Methode statt _bulkApply weil Loeschen destruktiv ist und einen
   // roten Bestaetigungs-Dialog braucht.
   Future<void> _bulkDelete() async {
@@ -2168,7 +2156,7 @@ class _UsersTabState extends State<_UsersTab> {
     _load();
   }
 
-  // Hard-Delete aller uebergebenen Ghost-Profile nach Bestaetigungs-Dialog.
+  // Endgültig löschen aller uebergebenen Ghost-Profile nach Bestaetigungs-Dialog.
   Future<void> _bulkDeleteGhosts(List<WorldUser> ghosts) async {
     if (!widget.admin.isRootAdmin) return;
     final confirmed = await _confirm(

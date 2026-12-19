@@ -69,14 +69,29 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
     super.dispose();
   }
 
+  String? _msgError;
+
   Future<void> _loadMessages() async {
     if (!mounted) return;
     if (mounted) setState(() => _loadingMsgs = true);
     try {
       final msgs = await _api.getChatMessages(_selectedRoom, limit: 50);
-      if (mounted) setState(() => _messages = msgs);
+      if (mounted) {
+        setState(() {
+          _messages = msgs;
+          _msgError = null;
+        });
+      }
     } catch (e) {
       if (kDebugMode) debugPrint('❌ Chat laden: $e');
+      // Do not keep showing the previous room's messages as if they were
+      // this room's.
+      if (mounted) {
+        setState(() {
+          _messages = [];
+          _msgError = 'Die Nachrichten dieses Raums ließen sich nicht laden.';
+        });
+      }
     } finally {
       if (mounted) setState(() => _loadingMsgs = false);
     }
@@ -172,7 +187,8 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
           color: Colors.red.shade700);
       _loadMessages();
     } catch (e) {
-      _snack('❌ Löschen fehlgeschlagen: $e', color: Colors.orange);
+      _snack('Löschen hat nicht geklappt. Bitte nochmal versuchen.',
+          color: Colors.orange.shade800);
     }
   }
 
@@ -253,9 +269,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
     if (ok) {
       _snack('🚫 @$username gesperrt', color: Colors.red.shade700);
     } else {
-      final errMsg = AdminApiClient.instance.diagLog.isNotEmpty
-          ? AdminApiClient.instance.diagLog.last.message
-          : 'Unbekannter Fehler';
+      final errMsg = _lastAdminError();
       _snack('❌ Sperren fehlgeschlagen: $errMsg', color: Colors.orange);
     }
   }
@@ -356,8 +370,15 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
                 onRefresh: _loadMessages,
                 color: widget.accent,
                 child: _messages.isEmpty
-                    ? _EmptyHint(
-                        'Keine Nachrichten in diesem Raum.\nZiehe nach unten zum Aktualisieren.')
+                    // Scrollable so pull-to-refresh really works.
+                    ? ListView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        children: [
+                          const SizedBox(height: 80),
+                          _EmptyHint(_msgError ??
+                              'Keine Nachrichten in diesem Raum.\nZum Aktualisieren nach unten ziehen.'),
+                        ],
+                      )
                     : ListView.builder(
                         reverse: true,
                         itemCount: _messages.length,

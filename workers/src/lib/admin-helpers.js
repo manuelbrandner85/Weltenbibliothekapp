@@ -71,12 +71,17 @@ export async function resolveProfileUuid(userId, svcHeaders) {
  * Abgelaufene befristete Sperren (expires_at < now, !is_permanent) zaehlen NICHT.
  * Gibt ein Set-aehnliches Array eindeutiger scope-Strings zurueck.
  */
-export async function getActiveRestrictionScopes(svcHeaders, { userId, username } = {}) {
+export async function getActiveRestrictionScopes(svcHeaders, { userId, username, hideShadowFlag = false } = {}) {
   const quoted = (v) => encodeURIComponent(JSON.stringify(String(v)));
   const ors = [];
   if (userId) ors.push(`user_id.eq.${quoted(userId)}`);
   if (username) ors.push(`username.eq.${quoted(username)}`);
   if (ors.length === 0) return [];
+  // Admin quick actions (temp-mute, shadow-ban) write profile columns, not
+  // user_restrictions rows. Merge both so those actions really take effect.
+  // hideShadowFlag: user-facing callers must not reveal a shadow ban.
+  const fromProfile = (await profileFlagScopes(svcHeaders, { userId, username }))
+    .filter((sc) => !(hideShadowFlag && sc === 'shadow_mute'));
   try {
     const nowIso = new Date().toISOString();
     // expires_at IS NULL (permanent) ODER expires_at > now (noch aktiv).
@@ -89,7 +94,44 @@ export async function getActiveRestrictionScopes(svcHeaders, { userId, username 
     if (!res.ok) return [];
     const rows = await res.json().catch(() => []);
     if (!Array.isArray(rows)) return [];
-    return [...new Set(rows.map((r) => r.scope).filter(Boolean))];
+    return [...new Set([...rows.map((r) => r.scope).filter(Boolean), ...fromProfile])];
+  } catch (_) {
+    return fromProfile;
+  }
+}
+
+/**
+ * Scopes implied by a profile row: muted_until in the future -> 'chat',
+ * shadow_banned -> 'shadow_mute'. Pure, exported for tests.
+ */
+export function scopesFromProfileFlags(row, now = Date.now()) {
+  if (!row || typeof row !== 'object') return [];
+  const out = [];
+  const until = Date.parse(row.muted_until || '');
+  if (!Number.isNaN(until) && until > now) out.push('chat');
+  if (row.shadow_banned === true) out.push('shadow_mute');
+  return out;
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Reads muted_until/shadow_banned for a user (by UUID, legacy id or username). */
+async function profileFlagScopes(svcHeaders, { userId, username } = {}) {
+  const quoted = (v) => encodeURIComponent(JSON.stringify(String(v)));
+  const ors = [];
+  if (userId && UUID_RE.test(String(userId))) ors.push(`id.eq.${quoted(userId)}`);
+  else if (userId) ors.push(`legacy_user_id.eq.${quoted(userId)}`);
+  if (username) ors.push(`username.eq.${quoted(username)}`);
+  if (ors.length === 0) return [];
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/profiles?or=(${ors.join(',')})&select=muted_until,shadow_banned&limit=3`,
+      { headers: svcHeaders },
+    );
+    if (!res.ok) return [];
+    const rows = await res.json().catch(() => []);
+    if (!Array.isArray(rows)) return [];
+    return [...new Set(rows.flatMap((r) => scopesFromProfileFlags(r)))];
   } catch (_) {
     return [];
   }
@@ -206,7 +248,6 @@ export function callerLevel(caller) {
   return caller.isRootAdmin ? 3 : roleLevel(caller.role);
 }
 
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const LEGACY_ID_RE = /^user_[\w-]+$/;
 
 /**
