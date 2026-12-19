@@ -652,7 +652,8 @@ class _SystemTabState extends State<_SystemTab> {
               const WBLoading()
             else if (_appConfigRows == null)
               _AdminLoadError(
-                  message: 'Die Versions-Einstellungen ließen sich nicht laden.',
+                  message:
+                      'Die Versions-Einstellungen ließen sich nicht laden.',
                   onRetry: _loadAppConfig)
             else if (_appConfigRows!.isEmpty)
               _EmptyHint('Noch keine Versions-Einstellungen gespeichert.')

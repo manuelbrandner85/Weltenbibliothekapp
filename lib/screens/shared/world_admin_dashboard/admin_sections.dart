@@ -141,7 +141,8 @@ const List<_AdminGroupDef> _adminGroups = [
 
 bool _canModerate(String? r) =>
     AppRoles.canDeleteMessages(r) || AppRoles.canViewModTools(r);
-bool _canSeeAudit(String? r) => AppRoles.canViewAuditLog(r) || AppRoles.isAdmin(r);
+bool _canSeeAudit(String? r) =>
+    AppRoles.canViewAuditLog(r) || AppRoles.isAdmin(r);
 
 final List<_AdminSectionDef> _adminSectionRegistry = [
   // ── Inhalte ────────────────────────────────────────────────────────────
@@ -188,9 +189,7 @@ final List<_AdminSectionDef> _adminSectionRegistry = [
     build: (c) => c.admin.isRootAdmin
         ? _WerkstattTab(accent: c.accent, accentBright: c.accentBright)
         : _ModuleWorkshopTab(
-            accent: c.accent,
-            accentBright: c.accentBright,
-            isRootAdmin: false),
+            accent: c.accent, accentBright: c.accentBright, isRootAdmin: false),
   ),
   _AdminSectionDef(
     key: 'podcast',
@@ -329,8 +328,8 @@ final List<_AdminSectionDef> _adminSectionRegistry = [
     title: 'Zustand & Updates',
     subtitle: 'Server prüfen, Profile abgleichen, Update-Zentrale',
     visible: AppRoles.isAdmin,
-    build: (c) =>
-        _SystemTab(accent: c.accent, accentBright: c.accentBright, admin: c.admin),
+    build: (c) => _SystemTab(
+        accent: c.accent, accentBright: c.accentBright, admin: c.admin),
   ),
   _AdminSectionDef(
     key: 'flags',

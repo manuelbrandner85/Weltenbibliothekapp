@@ -1521,37 +1521,37 @@ class _AuditLogTabState extends State<_AuditLogTab> {
               : _logError != null
                   ? _AdminLoadError(message: _logError!, onRetry: _load)
                   : _filtered.isEmpty
-                  ? const Center(
-                      child: Text('Keine Einträge',
-                          style: TextStyle(color: Colors.white60)))
-                  : ListView.builder(
-                      padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
-                      itemCount: _filtered.length,
-                      itemBuilder: (_, i) {
-                        final l = _filtered[i];
-                        if (!widget.isRootAdmin) return _buildLogRow(l);
-                        // Root-Admin: per Swipe loeschbar (nur audit_-Eintraege).
-                        final logId = (l['log_id'] as String?) ?? '';
-                        final deletable = logId.startsWith('audit_');
-                        if (!deletable) return _buildLogRow(l);
-                        return Dismissible(
-                          key: ValueKey(logId),
-                          direction: DismissDirection.endToStart,
-                          background: Container(
-                            alignment: Alignment.centerRight,
-                            padding:
-                                const EdgeInsets.only(right: 20, bottom: 6),
-                            child: const Icon(Icons.delete_forever_rounded,
-                                color: Colors.redAccent),
-                          ),
-                          confirmDismiss: (_) async {
-                            await _deleteEntry(l);
-                            return false; // _deleteEntry pflegt die Liste selbst.
+                      ? const Center(
+                          child: Text('Keine Einträge',
+                              style: TextStyle(color: Colors.white60)))
+                      : ListView.builder(
+                          padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
+                          itemCount: _filtered.length,
+                          itemBuilder: (_, i) {
+                            final l = _filtered[i];
+                            if (!widget.isRootAdmin) return _buildLogRow(l);
+                            // Root-Admin: per Swipe loeschbar (nur audit_-Eintraege).
+                            final logId = (l['log_id'] as String?) ?? '';
+                            final deletable = logId.startsWith('audit_');
+                            if (!deletable) return _buildLogRow(l);
+                            return Dismissible(
+                              key: ValueKey(logId),
+                              direction: DismissDirection.endToStart,
+                              background: Container(
+                                alignment: Alignment.centerRight,
+                                padding:
+                                    const EdgeInsets.only(right: 20, bottom: 6),
+                                child: const Icon(Icons.delete_forever_rounded,
+                                    color: Colors.redAccent),
+                              ),
+                              confirmDismiss: (_) async {
+                                await _deleteEntry(l);
+                                return false; // _deleteEntry pflegt die Liste selbst.
+                              },
+                              child: _buildLogRow(l),
+                            );
                           },
-                          child: _buildLogRow(l),
-                        );
-                      },
-                    ),
+                        ),
         ),
       ],
     );

@@ -381,7 +381,8 @@ class _HeatmapSection extends StatelessWidget {
               SizedBox(
                 width: 36,
                 child: Text('$h Uhr',
-                    style: const TextStyle(color: Colors.white70, fontSize: 10)),
+                    style:
+                        const TextStyle(color: Colors.white70, fontSize: 10)),
               ),
           ]),
           for (int wd = 1; wd <= 7; wd++)
@@ -389,7 +390,8 @@ class _HeatmapSection extends StatelessWidget {
               SizedBox(
                 width: 22,
                 child: Text(days[wd - 1],
-                    style: const TextStyle(color: Colors.white70, fontSize: 10)),
+                    style:
+                        const TextStyle(color: Colors.white70, fontSize: 10)),
               ),
               for (int h = 0; h < 24; h++)
                 Builder(builder: (ctx) {

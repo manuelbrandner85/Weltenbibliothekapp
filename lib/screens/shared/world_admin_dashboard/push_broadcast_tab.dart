@@ -256,9 +256,9 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
             ));
           } else {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: Text(
-                  '$enq Empfänger eingeplant. Die Mitteilung kommt in den '
-                  'nächsten 5 Minuten an.'),
+              content:
+                  Text('$enq Empfänger eingeplant. Die Mitteilung kommt in den '
+                      'nächsten 5 Minuten an.'),
               backgroundColor: const Color(0xFF3A3220),
             ));
           }
@@ -411,8 +411,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                       'sind deshalb nicht echt.',
                       style: TextStyle(color: Colors.white, fontSize: 14)),
                 ),
-                TextButton(
-                    onPressed: _loadStats, child: const Text('Nochmal')),
+                TextButton(onPressed: _loadStats, child: const Text('Nochmal')),
               ]),
             ),
           Row(children: [
@@ -561,8 +560,8 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                 TextField(
                   controller: _deeplink,
                   style: const TextStyle(color: Colors.white),
-                  decoration:
-                      _inputDeco('Ziel in der App (freiwillig, z.B. /vorhang/module)'),
+                  decoration: _inputDeco(
+                      'Ziel in der App (freiwillig, z.B. /vorhang/module)'),
                 ),
                 const SizedBox(height: 14),
                 SizedBox(

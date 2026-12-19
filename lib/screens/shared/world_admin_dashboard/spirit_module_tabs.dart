@@ -68,8 +68,7 @@ class _SpiritStatsTabState extends State<_SpiritStatsTab> {
       } else {
         if (mounted) {
           setState(() {
-            _error =
-                _adminHttpErr(res.statusCode, res.body);
+            _error = _adminHttpErr(res.statusCode, res.body);
             _loading = false;
           });
         }
@@ -436,8 +435,7 @@ class _ModuleProgressTabState extends State<_ModuleProgressTab>
       } else {
         if (mounted) {
           setState(() {
-            _error =
-                _adminHttpErr(res.statusCode, res.body);
+            _error = _adminHttpErr(res.statusCode, res.body);
             _loading = false;
           });
         }

@@ -89,7 +89,8 @@ class _AdminHubState extends State<_AdminHub> {
     super.dispose();
   }
 
-  bool _has(String key) => _visibleSections(widget.role).any((s) => s.key == key);
+  bool _has(String key) =>
+      _visibleSections(widget.role).any((s) => s.key == key);
 
   List<_AdminTodo> _todos() {
     final b = widget.badges;
@@ -120,7 +121,9 @@ class _AdminHubState extends State<_AdminHub> {
           'push'));
     }
     final st = widget.status;
-    if (_has('system') && st.healthChecked && st.health == HealthStatus.unhealthy) {
+    if (_has('system') &&
+        st.healthChecked &&
+        st.health == HealthStatus.unhealthy) {
       out.add(const _AdminTodo(
           Icons.warning_amber_rounded, 'Ein Dienst antwortet nicht', 'system',
           warning: true));
@@ -199,7 +202,8 @@ class _AdminHubState extends State<_AdminHub> {
               fit: BoxFit.cover,
               alignment: const Alignment(0, -0.2),
               excludeFromSemantics: true,
-              errorBuilder: (_, __, ___) => const ColoredBox(color: _kAdminCard)),
+              errorBuilder: (_, __, ___) =>
+                  const ColoredBox(color: _kAdminCard)),
           const DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -418,7 +422,9 @@ class _AdminHubState extends State<_AdminHub> {
       updSub = '';
       updColor = Colors.white70;
     } else {
-      updText = st.latestVersion == null ? 'Keine Version' : 'Version ${st.latestVersion}';
+      updText = st.latestVersion == null
+          ? 'Keine Version'
+          : 'Version ${st.latestVersion}';
       updSub = st.rolloutPaused
           ? 'Verteilung angehalten'
           : 'An ${st.rolloutPercent ?? 100} % verteilt';
@@ -467,7 +473,8 @@ class _AdminHubState extends State<_AdminHub> {
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: _kAdminLine),
           ),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Icon(icon, size: 18, color: _kAdminGoldBright),
               const SizedBox(width: 6),
@@ -506,7 +513,8 @@ class _AdminHubState extends State<_AdminHub> {
       subtitle: g.subtitle,
       height: 116,
       badge: badge,
-      trailing: '${sections.length} ${_plural(sections.length, 'Bereich', 'Bereiche')}',
+      trailing:
+          '${sections.length} ${_plural(sections.length, 'Bereich', 'Bereiche')}',
       onTap: () => widget.onOpenGroup(g.key),
     );
   }
@@ -603,7 +611,8 @@ class _AdminPhotoBanner extends StatelessWidget {
         ),
       ]),
     );
-    final card = ClipRRect(borderRadius: BorderRadius.circular(16), child: body);
+    final card =
+        ClipRRect(borderRadius: BorderRadius.circular(16), child: body);
     if (onTap == null) return card;
     return Semantics(
       button: true,

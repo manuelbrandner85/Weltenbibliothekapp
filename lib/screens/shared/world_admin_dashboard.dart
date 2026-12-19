@@ -182,8 +182,8 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
     try {
       await health.checkAllServices();
     } catch (_) {/* overallStatus stays unknown */}
-    var next = _AdminStartStatus(
-        health: health.overallStatus, healthChecked: true);
+    var next =
+        _AdminStartStatus(health: health.overallStatus, healthChecked: true);
     if (mounted) setState(() => _status = next);
     try {
       final d = await AdminApiClient.instance.getJson('/api/admin/updates');
@@ -386,8 +386,8 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
                         : 'Admin-Bereich',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        fontSize: 12, color: _kAdminGoldBright),
+                    style:
+                        const TextStyle(fontSize: 12, color: _kAdminGoldBright),
                   ),
               ],
             ),
