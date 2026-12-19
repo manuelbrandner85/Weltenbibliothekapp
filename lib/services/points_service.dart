@@ -153,8 +153,9 @@ class PointsService {
     final db = Supabase.instance.client;
     if (db.auth.currentUser == null || progress.isEmpty) return;
     try {
-      await db.rpc('save_achievement_progress',
-          params: {'p_progress': progress}).timeout(const Duration(seconds: 10));
+      await db.rpc('save_achievement_progress', params: {
+        'p_progress': progress
+      }).timeout(const Duration(seconds: 10));
     } catch (e) {
       if (kDebugMode) debugPrint('points: progress not saved -> $e');
     }

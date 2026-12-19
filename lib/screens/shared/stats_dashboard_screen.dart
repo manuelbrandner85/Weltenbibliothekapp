@@ -32,13 +32,19 @@ class StatsKind {
 /// Kind of a point event, from the first part of its ref
 /// (visit_materie -> visit, search_14 -> search, energie_meditation -> world).
 StatsKind statsKind(String kind) => switch (kind) {
-      'visit' => const StatsKind('Besuche dieser Welt', Icons.travel_explore_rounded),
+      'visit' =>
+        const StatsKind('Besuche dieser Welt', Icons.travel_explore_rounded),
       'search' => const StatsKind('Recherchen', Icons.search_rounded),
-      'reading' => const StatsKind('Deutungen und Legungen', Icons.psychology_rounded),
+      'reading' =>
+        const StatsKind('Deutungen und Legungen', Icons.psychology_rounded),
       'chat' => const StatsKind('Stunden mit Chat', Icons.chat_bubble_outline),
       'challenge' => const StatsKind('Tagesaufgaben', Icons.stars_rounded),
-      'start' => const StatsKind('Mitgebrachte Punkte', Icons.inventory_2_outlined),
-      'materie' || 'energie' || 'vorhang' || 'ursprung' =>
+      'start' =>
+        const StatsKind('Mitgebrachte Punkte', Icons.inventory_2_outlined),
+      'materie' ||
+      'energie' ||
+      'vorhang' ||
+      'ursprung' =>
         const StatsKind('Lernen und Werkzeuge', Icons.school_rounded),
       _ => const StatsKind('Weiteres Mitmachen', Icons.more_horiz_rounded),
     };
@@ -92,8 +98,9 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
       return;
     }
     try {
-      final stats = await _db.rpc('my_world_stats',
-          params: {'p_world': widget.world}).timeout(const Duration(seconds: 12));
+      final stats = await _db.rpc('my_world_stats', params: {
+        'p_world': widget.world
+      }).timeout(const Duration(seconds: 12));
       final posts = await _db
           .from('community_posts')
           .select('likes_count')
@@ -209,12 +216,11 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
                           style: TextStyle(color: Colors.white60, height: 1.4))
                     else
                       for (final k in _kinds)
-                        _KindRow(
-                            kind: k.key, count: k.value, accent: accent),
+                        _KindRow(kind: k.key, count: k.value, accent: accent),
                     const SizedBox(height: 10),
                     _KindRow(
-                        kind: const StatsKind(
-                            'Eigene Beiträge', Icons.edit_note),
+                        kind:
+                            const StatsKind('Eigene Beiträge', Icons.edit_note),
                         count: _posts,
                         accent: accent,
                         extra: _likes > 0 ? '$_likes Likes' : null),
@@ -298,7 +304,10 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
 
 class _KindRow extends StatelessWidget {
   const _KindRow(
-      {required this.kind, required this.count, required this.accent, this.extra});
+      {required this.kind,
+      required this.count,
+      required this.accent,
+      this.extra});
   final StatsKind kind;
   final int count;
   final Color accent;

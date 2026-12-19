@@ -36,7 +36,8 @@ void main() {
     });
 
     test('kinds with the same name are added up, biggest first', () {
-      final g = groupKinds({'visit': 3, 'materie': 2, 'energie': 4, 'search': 1});
+      final g =
+          groupKinds({'visit': 3, 'materie': 2, 'energie': 4, 'search': 1});
       expect(g.first.key.label, 'Lernen und Werkzeuge');
       expect(g.first.value, 6);
       expect(g.map((e) => e.value).toList(), [6, 3, 1]);
@@ -61,7 +62,8 @@ void main() {
     });
 
     test('the period is said in words', () {
-      expect(boardPeriodLabel(LeaderboardType.weekly), 'in den letzten 7 Tagen');
+      expect(
+          boardPeriodLabel(LeaderboardType.weekly), 'in den letzten 7 Tagen');
       expect(boardPeriodLabel(LeaderboardType.allTime), 'insgesamt');
     });
 
@@ -69,13 +71,21 @@ void main() {
       final s = LeaderboardService();
       final all = [
         LeaderboardEntry(
-            userId: 'a', username: 'Anna', totalXp: 50, level: 2,
-            achievementCount: 1, rank: 1),
+            userId: 'a',
+            username: 'Anna',
+            totalXp: 50,
+            level: 2,
+            achievementCount: 1,
+            rank: 1),
       ];
       final materie = [
         LeaderboardEntry(
-            userId: 'b', username: 'Ben', totalXp: 20, level: 1,
-            achievementCount: 0, rank: 1),
+            userId: 'b',
+            username: 'Ben',
+            totalXp: 20,
+            level: 1,
+            achievementCount: 0,
+            rank: 1),
       ];
       s.showForTest(LeaderboardType.weekly, all);
       s.showForTest(LeaderboardType.weekly, materie, world: 'materie');

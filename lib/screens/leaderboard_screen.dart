@@ -84,7 +84,10 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
       if (!mounted || type != _type || world != _world) return;
       setState(() {
         _failed = false;
-        _entries = [for (final e in entries) if (!e.unplaced) e];
+        _entries = [
+          for (final e in entries)
+            if (!e.unplaced) e
+        ];
         _me = entries.where((e) => e.isCurrentUser).firstOrNull;
         _isLoading = false;
       });
@@ -169,7 +172,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
                     child: Text(
                       'Punkte ${boardPeriodLabel(_type)}'
                       '${_world.id == null ? '' : ' in ${_world.label}'}',
-                      style: const TextStyle(color: Colors.white54, fontSize: 13),
+                      style:
+                          const TextStyle(color: Colors.white54, fontSize: 13),
                     ),
                   ),
                 ),
@@ -191,8 +195,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
                         itemCount: _entries.length >= 3
                             ? _entries.length - 3
                             : _entries.length,
-                        itemBuilder: (context, i) => _row(
-                            _entries[_entries.length >= 3 ? i + 3 : i]),
+                        itemBuilder: (context, i) =>
+                            _row(_entries[_entries.length >= 3 ? i + 3 : i]),
                       ),
                     ),
                   ],
@@ -254,7 +258,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
             const SizedBox(height: 8),
             TextButton(
               onPressed: failed ? _load : _showHowItWorks,
-              child: Text(failed ? 'Noch einmal versuchen' : 'Wofür gibt es Punkte?'),
+              child: Text(
+                  failed ? 'Noch einmal versuchen' : 'Wofür gibt es Punkte?'),
             ),
           ]),
         ),
@@ -274,7 +279,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
         _RankBadge(rank: me.rank, size: 52),
         const SizedBox(width: 14),
         Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('Du',
                 style: TextStyle(
                     color: _gold, fontSize: 13, fontWeight: FontWeight.w600)),
@@ -284,7 +290,9 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
                   ? 'Platz ${me.rank} mit ${me.totalXp} Punkten'
                   : 'Noch ohne Platz: sammle Punkte, dann erscheinst du hier',
               style: const TextStyle(
-                  color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 4),
             Text(
@@ -316,7 +324,9 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: WBBoxDecoration(
-          color: e.isCurrentUser ? const Color(0xFF2A2219) : const Color(0xFF181412),
+          color: e.isCurrentUser
+              ? const Color(0xFF2A2219)
+              : const Color(0xFF181412),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
               color: e.isCurrentUser
@@ -329,7 +339,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
           _Avatar(entry: e, radius: 20),
           const SizedBox(width: 12),
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(e.isCurrentUser ? '${e.username} (du)' : e.username,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -360,13 +371,13 @@ class _Avatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final url = entry.avatarUrl;
-    final letter = entry.username.isEmpty ? '?' : entry.username[0].toUpperCase();
+    final letter =
+        entry.username.isEmpty ? '?' : entry.username[0].toUpperCase();
     return CircleAvatar(
       radius: radius,
       backgroundColor: Colors.white.withValues(alpha: 0.1),
-      foregroundImage: url != null && url.startsWith('https://')
-          ? NetworkImage(url)
-          : null,
+      foregroundImage:
+          url != null && url.startsWith('https://') ? NetworkImage(url) : null,
       child: Text(letter,
           style: TextStyle(
               color: Colors.white,
@@ -412,7 +423,10 @@ class _PodiumPlace extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [color.withValues(alpha: 0.55), color.withValues(alpha: 0.15)],
+            colors: [
+              color.withValues(alpha: 0.55),
+              color.withValues(alpha: 0.15)
+            ],
           ),
           borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
           border: Border.all(color: color.withValues(alpha: 0.6)),
@@ -461,7 +475,10 @@ class _HowPointsWork extends StatelessWidget {
     const rows = <List<String>>[
       ['Eine Welt besuchen', '2 Punkte, einmal am Tag je Welt'],
       ['Recherchieren', '3 Punkte je Stunde mit Recherche'],
-      ['Deutungen, Legungen, Werkzeuge', 'bis 10 Punkte, einmal am Tag je Werkzeug'],
+      [
+        'Deutungen, Legungen, Werkzeuge',
+        'bis 10 Punkte, einmal am Tag je Werkzeug'
+      ],
       ['Im Chat schreiben', 'Punkte je Stunde, in der du schreibst'],
       ['Tagesaufgaben', 'die Punkte der Aufgabe'],
       ['Erfolge freischalten', '10 bis 1000 Punkte je Erfolg'],
@@ -474,20 +491,25 @@ class _HowPointsWork extends StatelessWidget {
         children: [
           const Text('Wofür gibt es Punkte?',
               style: TextStyle(
-                  color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           for (final r in rows)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              child:
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Expanded(
                     flex: 5,
                     child: Text(r[0],
-                        style: const TextStyle(color: Colors.white, fontSize: 14))),
+                        style: const TextStyle(
+                            color: Colors.white, fontSize: 14))),
                 Expanded(
                     flex: 6,
                     child: Text(r[1],
-                        style: const TextStyle(color: Colors.white60, fontSize: 14))),
+                        style: const TextStyle(
+                            color: Colors.white60, fontSize: 14))),
               ]),
             ),
           const SizedBox(height: 12),
