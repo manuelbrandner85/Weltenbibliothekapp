@@ -2,10 +2,30 @@ import { handleUpload, rateLimitKey } from '../../media.mjs';
 import { checkPreviewUrl, fetchPreview } from '../lib/link-preview.js';
 import { getActiveRestrictionScopes } from '../lib/admin-helpers.js';
 import { chatMessageType } from '../lib/chat-media.js';
-import { verifyAnonJwt } from '../lib/auth.js';
+import { verifyAdminCaller, verifyAnonJwt } from '../lib/auth.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { CORS_HEADERS, SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { proxyToSupabase } from '../lib/supabase.js';
+
+/**
+ * Decides whether an edit/delete may skip the owner check. The body flag
+ * `isAdmin` alone is not trusted: the caller must also pass the signed admin
+ * headers (X-Admin-Username + X-Admin-Token), verified against profiles.role.
+ * Without it, an owner check by username is required (no username -> deny).
+ */
+export async function chatModerationAccess(request, env, body, existingUsername, verify = verifyAdminCaller) {
+  if (body && body.isAdmin === true) {
+    const caller = await verify(request, env).catch(() => null);
+    if (caller) return { allowed: true, asAdmin: true };
+    return { allowed: false, status: 403, message: 'Nur Moderatoren dürfen fremde Nachrichten ändern.' };
+  }
+  const username = String((body && body.username) || '').trim().toLowerCase();
+  if (!username) return { allowed: false, status: 403, message: 'Keine Berechtigung: Absender fehlt.' };
+  if (String(existingUsername || '').toLowerCase() !== username) {
+    return { allowed: false, status: 403, message: 'Keine Berechtigung für diese Nachricht.' };
+  }
+  return { allowed: true, asAdmin: false };
+}
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -177,10 +197,9 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
           return errorResponse('Nachricht nicht gefunden', 404);
         }
         const existingMsg = checkData[0];
-        // Sicherheitscheck: Username muss übereinstimmen (oder isAdmin) — case-insensitive
-        if (!isAdmin && username && existingMsg.username?.toLowerCase() !== username.toLowerCase()) {
-          return errorResponse('Keine Berechtigung zum Bearbeiten', 403);
-        }
+        // Owner check by username, or verified admin headers (not the body flag alone).
+        const access = await chatModerationAccess(request, env, body, existingMsg.username);
+        if (!access.allowed) return errorResponse(access.message, access.status);
 
         const updateRes = await fetch(
           `${SUPABASE_URL}/rest/v1/chat_messages?id=eq.${messageId}`,
@@ -223,9 +242,9 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
         const { userId, username, roomId, realm, isAdmin } = body;
         const svcKey = env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY || '';
 
-        // ✅ WICHTIG: user_id in DB ist NULL (InvisibleAuth). 
-        // Authentifizierung via username-Prüfung + Service-Role-Key.
-        if (!isAdmin) {
+        // user_id in DB is NULL (InvisibleAuth): owner check by username, or
+        // verified admin headers. The body flag isAdmin alone is not enough.
+        {
           // Prüfe ob Nachricht dem User gehört (via username)
           const checkRes = await fetch(
             `${SUPABASE_URL}/rest/v1/chat_messages?id=eq.${messageId}&select=id,username,user_id`,
@@ -243,9 +262,8 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
             return errorResponse('Nachricht nicht gefunden', 404);
           }
           const existingMsg = checkData[0];
-          if (username && existingMsg.username?.toLowerCase() !== username.toLowerCase()) {
-            return errorResponse('Keine Berechtigung zum Löschen', 403);
-          }
+          const access = await chatModerationAccess(request, env, body, existingMsg.username);
+          if (!access.allowed) return errorResponse(access.message, access.status);
         }
 
         // HARD-DELETE statt Soft-Delete:

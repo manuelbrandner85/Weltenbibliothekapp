@@ -95,8 +95,8 @@ class _OverviewTabState extends State<_OverviewTab> {
       if (mounted) {
         setState(() {
           _loading = false;
-          _loadError = 'Übersicht konnte nicht geladen werden.\n'
-              'Tipp: System > Wartung > Diagnose nutzen.';
+          _loadError = 'Die Übersicht ließ sich nicht laden. '
+              'Unter System > Zustand & Updates kannst du die Verbindung prüfen.';
         });
       }
       if (kDebugMode) debugPrint('❌ Overview load: $e');
@@ -149,28 +149,21 @@ class _OverviewTabState extends State<_OverviewTab> {
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Live-Übersicht · Alle Welten',
+                      Text('Wer ist gerade da?',
                           style: TextStyle(
                               color: widget.accentBright,
                               fontWeight: FontWeight.bold,
                               fontSize: 15)),
-                      const Text('Letzte 7 Tage · Automatische Aktualisierung',
+                      const Text('Alle Welten, aktualisiert sich selbst',
                           style:
-                              TextStyle(color: Colors.white38, fontSize: 11)),
+                              TextStyle(color: Colors.white70, fontSize: 13)),
                     ]),
               ),
               // 2026-06-07: Sync-Icon entfernt (Wartung lebt unter System).
-              GestureDetector(
-                onTap: _load,
-                child: Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: WBBoxDecoration(
-                    color: widget.accent.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Icon(Icons.refresh_rounded,
-                      color: widget.accent, size: 18),
-                ),
+              IconButton(
+                onPressed: _load,
+                tooltip: 'Neu laden',
+                icon: Icon(Icons.refresh_rounded, color: widget.accent),
               ),
             ]),
           ),
@@ -214,164 +207,11 @@ class _OverviewTabState extends State<_OverviewTab> {
           // interactions) leben jetzt unter Insights > Statistiken.
           // Uebersicht ist reine Startseite ohne analytische Cards.
 
-          // ── v115 (Feature E): Moderationsqueue ──────────────────────
-          _SectionLabel('Moderation', Icons.gpp_maybe_rounded, widget.accent),
-          const SizedBox(height: 10),
-          GestureDetector(
-            onTap: () => showModalBottomSheet<void>(
-              context: context,
-              backgroundColor: const Color(0xFF161311),
-              isScrollControlled: true,
-              shape: const WBSlabShape(
-                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-              ),
-              builder: (_) => _ModerationSheet(accent: widget.accent),
-            ).then((_) => _load()),
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              decoration: WBBoxDecoration(
-                gradient: LinearGradient(
-                  colors: _openReports > 0
-                      ? [
-                          Colors.red.withValues(alpha: 0.18),
-                          Colors.orange.withValues(alpha: 0.10),
-                        ]
-                      : [
-                          Colors.white.withValues(alpha: 0.05),
-                          Colors.white.withValues(alpha: 0.02),
-                        ],
-                ),
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: _openReports > 0
-                      ? Colors.redAccent.withValues(alpha: 0.4)
-                      : Colors.white.withValues(alpha: 0.08),
-                ),
-              ),
-              child: Row(children: [
-                Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: WBBoxDecoration(
-                    color: (_openReports > 0 ? Colors.redAccent : widget.accent)
-                        .withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(Icons.flag_rounded,
-                      color:
-                          _openReports > 0 ? Colors.redAccent : widget.accent,
-                      size: 22),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        _openReports > 0
-                            ? '$_openReports offene Meldung${_openReports == 1 ? '' : 'en'}'
-                            : 'Keine offenen Meldungen',
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(height: 2),
-                      const Text('User-Reports prüfen + bearbeiten',
-                          style:
-                              TextStyle(color: Colors.white54, fontSize: 12)),
-                    ],
-                  ),
-                ),
-                const Icon(Icons.chevron_right_rounded, color: Colors.white38),
-              ]),
-            ),
-          ),
-
-          const SizedBox(height: 24),
-
-          // ── Quick Actions ──────────────────────────────────────────
-          _SectionLabel(
-              'Schnellaktionen', Icons.flash_on_rounded, widget.accent),
-          const SizedBox(height: 10),
-          Row(children: [
-            Expanded(
-              child: _QuickActionBtn(
-                icon: Icons.people_rounded,
-                label: 'Nutzer verwalten',
-                color: const Color(0xFF0086FC),
-                onTap: () {
-                  // Navigate to Users tab
-                  final scaffold = context
-                      .findAncestorStateOfType<_WorldAdminDashboardState>();
-                  scaffold?._tabController?.animateTo(1);
-                },
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _QuickActionBtn(
-                icon: Icons.chat_rounded,
-                label: 'Chat moderieren',
-                color: const Color(0xFF9D1FBE),
-                onTap: () {
-                  final scaffold = context
-                      .findAncestorStateOfType<_WorldAdminDashboardState>();
-                  scaffold?._tabController?.animateTo(2);
-                },
-              ),
-            ),
-          ]),
-          const SizedBox(height: 10),
-          Row(children: [
-            Expanded(
-              child: _QuickActionBtn(
-                icon: Icons.monitor_heart_rounded,
-                label: 'System prüfen',
-                color: const Color(0xFF00897B),
-                onTap: () {
-                  final scaffold = context
-                      .findAncestorStateOfType<_WorldAdminDashboardState>();
-                  scaffold?._tabController?.animateTo(3);
-                },
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _QuickActionBtn(
-                icon: Icons.refresh_rounded,
-                label: 'Daten laden',
-                color: const Color(0xFFE65100),
-                onTap: _load,
-              ),
-            ),
-          ]),
-          const SizedBox(height: 10),
-          // 2026-06-07: Diagnose-Button raus -- lebt jetzt unter
-          // System > Wartung.
-          if (widget.admin.isAdmin) ...[
-            // 🚨 M3: Moderation-Queue
-            _QuickActionBtn(
-              icon: Icons.flag_rounded,
-              label: 'Moderation-Queue',
-              color: const Color(0xFFE53935),
-              onTap: () => Navigator.of(context)
-                  .push(
-                    MaterialPageRoute(
-                      builder: (_) => _ModerationQueueScreen(
-                        accent: widget.accent,
-                        isRootAdmin: widget.admin.isRootAdmin,
-                        canDelete: AppRoles.isAdmin(widget.admin.role),
-                      ),
-                    ),
-                  )
-                  .then((_) => _load()),
-            ),
-          ],
-
-          const SizedBox(height: 24),
-
-          // 2026-06-07: Aktivitaets-Heatmap raus -- lebt unter Insights.
-
+          // W2 admin rebuild: the report card, the dead quick actions
+          // (they drove a TabController that no longer exists) and the
+          // second report-queue button moved to the start page and the
+          // single "Meldungen" section. This page is now only about who is
+          // online and what each role may do.
           // ── 🟢 Live-Online-Roster ───────────────────────────────
           _SectionLabel('Aktuell online', Icons.bolt_rounded, widget.accent),
           const SizedBox(height: 10),

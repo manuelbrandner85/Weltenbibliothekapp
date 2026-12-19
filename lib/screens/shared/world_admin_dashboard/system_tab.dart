@@ -178,7 +178,7 @@ class _SystemTabState extends State<_SystemTab> {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: const Text('✅ System-Check abgeschlossen'),
-        backgroundColor: widget.accent,
+        backgroundColor: const Color(0xFF3A3220),
         duration: const Duration(seconds: 2),
       ));
     }
@@ -192,36 +192,34 @@ class _SystemTabState extends State<_SystemTab> {
   Future<void> _sysSync() async {
     final messenger = ScaffoldMessenger.of(context);
     messenger.showSnackBar(const SnackBar(
-      content: Text('🔄 Synchronisation gestartet...'),
+      content: Text('Profile werden abgeglichen …'),
       duration: Duration(seconds: 2),
     ));
-    int totalInserted = 0;
-    int totalAuthSeen = 0;
+    // One call: the worker syncs auth users into profiles. The former second
+    // "legacy" call repeated the same request and read a key the worker
+    // never sends, so it always showed 0. A failure is now reported instead
+    // of "all profiles are up to date".
+    Map<String, dynamic>? result;
     try {
-      final result = await WorldAdminServiceV162.syncUsers();
-      if (result != null) {
-        totalInserted += (result['profiles_inserted'] as int?) ?? 0;
-        totalAuthSeen += (result['auth_users_seen'] as int?) ?? 0;
-      }
+      result = await WorldAdminServiceV162.syncUsers();
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Auth-Sync: $e');
     }
-    int legacySynced = 0;
-    try {
-      final legacyResult =
-          await WorldAdminServiceV162.syncUsers(extraUsers: []);
-      if (legacyResult != null) {
-        legacySynced = (legacyResult['legacy_profiles_synced'] as int?) ?? 0;
-      }
-    } catch (e) {
-      if (kDebugMode) debugPrint('⚠️ Legacy-Sync: $e');
-    }
     if (!mounted) return;
-    final total = totalInserted + legacySynced;
+    if (result == null) {
+      messenger.showSnackBar(SnackBar(
+        content: Text('Abgleich hat nicht geklappt: ${_lastAdminError()}'),
+        backgroundColor: Colors.orange.shade800,
+        duration: const Duration(seconds: 4),
+      ));
+      return;
+    }
+    final inserted = (result['profiles_inserted'] as num?)?.toInt() ?? 0;
+    final seen = (result['auth_users_seen'] as num?)?.toInt() ?? 0;
     messenger.showSnackBar(SnackBar(
-      content: Text(total > 0
-          ? '✅ $total neue Profile synchronisiert (Auth: $totalInserted, Legacy: $legacySynced)'
-          : '✅ Alle Profile sind aktuell ($totalAuthSeen Auth-User geprüft)'),
+      content: Text(inserted > 0
+          ? '$inserted fehlende Profile angelegt ($seen Konten geprüft).'
+          : 'Alle Profile sind aktuell ($seen Konten geprüft).'),
       duration: const Duration(seconds: 3),
     ));
   }
@@ -376,7 +374,8 @@ class _SystemTabState extends State<_SystemTab> {
 
   double _calcUptime() {
     final svcs = _health.serviceHealth;
-    if (svcs.isEmpty) return 100;
+    // No check yet: no number instead of a fake green 100 %.
+    if (svcs.isEmpty) return -1;
     final healthy =
         svcs.values.where((s) => s.status == HealthStatus.healthy).length;
     return (healthy / svcs.length) * 100;
@@ -491,19 +490,21 @@ class _SystemTabState extends State<_SystemTab> {
                     color: errRate > 10 ? Colors.red : Colors.green,
                     onTap: () => _explainMetric(
                         'Fehlerrate',
-                        'Anteil der Dienste die aktuell nicht erreichbar '
-                            'sind. 0 % = alle gesund.'))),
+                        'Anteil der fehlgeschlagenen Prüfungen, seit der '
+                            'Admin-Bereich geöffnet ist. 0 % = keine Fehler.'))),
             const SizedBox(width: 10),
             Expanded(
                 child: _ClickableMetricCard(
-                    label: 'Uptime',
-                    value: '${uptime.toStringAsFixed(0)} %',
+                    label: 'Erreichbar',
+                    value: uptime < 0 ? '–' : '${uptime.toStringAsFixed(0)} %',
                     icon: Icons.power_rounded,
-                    color: uptime > 95 ? Colors.green : Colors.orange,
+                    color: uptime < 0
+                        ? Colors.grey
+                        : (uptime > 95 ? Colors.green : Colors.orange),
                     onTap: () => _explainMetric(
-                        'Uptime',
-                        'Anteil der erfolgreichen Health-Checks seit App-'
-                            'Start. Über 95 % = stabil.'))),
+                        'Erreichbar',
+                        'Anteil der Dienste, die bei der letzten Prüfung '
+                            'geantwortet haben. 100 % = alle erreichbar.'))),
           ]),
 
           const SizedBox(height: 20),
@@ -588,7 +589,7 @@ class _SystemTabState extends State<_SystemTab> {
               child: OutlinedButton.icon(
                 icon: Icon(Icons.sync_rounded,
                     size: 16, color: widget.accentBright),
-                label: const Text('Sync',
+                label: const Text('Profile abgleichen',
                     style: TextStyle(fontSize: 12, color: Colors.white)),
                 style: OutlinedButton.styleFrom(
                   side: BorderSide(color: widget.accent.withValues(alpha: 0.5)),
@@ -650,11 +651,12 @@ class _SystemTabState extends State<_SystemTab> {
             if (_appConfigLoading)
               const WBLoading()
             else if (_appConfigRows == null)
-              _EmptyHint(
-                  'Fehler beim Laden. Zum Aktualisieren nach unten ziehen.')
+              _AdminLoadError(
+                  message:
+                      'Die Versions-Einstellungen ließen sich nicht laden.',
+                  onRetry: _loadAppConfig)
             else if (_appConfigRows!.isEmpty)
-              _EmptyHint(
-                  'Keine app_config-Einträge gefunden.\nTabelle evtl. leer.')
+              _EmptyHint('Noch keine Versions-Einstellungen gespeichert.')
             else
               ..._appConfigRows!.map((row) {
                 final platform = row['platform'] as String? ?? '?';

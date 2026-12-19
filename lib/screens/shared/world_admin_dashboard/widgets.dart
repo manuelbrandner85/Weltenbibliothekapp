@@ -19,12 +19,16 @@ class _SectionLabel extends StatelessWidget {
           child: Icon(icon, color: accent, size: 14),
         ),
         const SizedBox(width: 8),
-        Text(text,
-            style: TextStyle(
-                color: accent,
-                fontWeight: FontWeight.bold,
-                fontSize: 13,
-                letterSpacing: 0.3)),
+        Flexible(
+          child: Text(text,
+              style: TextStyle(
+                  // Lightened so the label stays readable (WCAG AA) on the
+                  // dark background even with the bronze accent.
+                  color: Color.lerp(accent, Colors.white, 0.45),
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14,
+                  letterSpacing: 0.3)),
+        ),
       ]);
 }
 
@@ -35,12 +39,12 @@ class _EmptyHint extends StatelessWidget {
   Widget build(BuildContext context) => Center(
         child: Padding(
           padding: const EdgeInsets.all(32),
-          child: Column(children: [
-            Icon(Icons.inbox_rounded, color: Colors.white24, size: 48),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            const Icon(Icons.inbox_rounded, color: Colors.white54, size: 48),
             const SizedBox(height: 12),
             Text(text,
                 style: const TextStyle(
-                    color: Colors.white38, fontSize: 14, height: 1.5),
+                    color: Colors.white70, fontSize: 15, height: 1.5),
                 textAlign: TextAlign.center),
           ]),
         ),
@@ -1187,7 +1191,7 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
             Row(children: [
               Icon(Icons.bolt_rounded, color: widget.accent, size: 20),
               const SizedBox(width: 8),
-              Text('Live-Roster',
+              Text('Wer ist online',
                   style: TextStyle(
                       color: widget.accentBright,
                       fontWeight: FontWeight.bold,
@@ -1604,4 +1608,65 @@ class _ActivityHeatmapBlockState extends State<_ActivityHeatmapBlock> {
       ),
     );
   }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// ERROR TEXT HELPERS (W2 admin rebuild)
+// Every error shown in the admin area goes through these: plain German, never
+// raw exception text, HTTP bodies or bare status codes.
+// ═════════════════════════════════════════════════════════════════════════════
+
+/// Plain German text for an error thrown by an admin call.
+String _adminErr(Object e, {String what = 'Das'}) {
+  if (e is AdminApiException) return e.grund;
+  if (e is TimeoutException) {
+    return 'Der Server antwortet nicht. Bitte gleich nochmal versuchen.';
+  }
+  return '$what hat nicht geklappt. Bitte Verbindung prüfen und nochmal '
+      'versuchen.';
+}
+
+/// Plain German text for a failed HTTP answer (status code + body).
+String _adminHttpErr(int statusCode, [String body = '']) => AdminApiException(
+        statusCode: statusCode, bodySnippet: body, path: '', method: '')
+    .grund;
+
+/// Reason of the most recent failed admin call, in plain German.
+String _lastAdminError() {
+  final log = AdminApiClient.instance.diagLog;
+  if (log.isEmpty) return 'Unbekannter Fehler. Bitte nochmal versuchen.';
+  final last = log.last;
+  if (last.statusCode >= 200 && last.statusCode < 300) {
+    return 'Der Server hat die Aktion nicht ausgeführt.';
+  }
+  return _adminHttpErr(last.statusCode, last.message);
+}
+
+/// Error state with a retry button, for lists that failed to load (instead
+/// of an empty list that looks like "no data").
+class _AdminLoadError extends StatelessWidget {
+  final String message;
+  final VoidCallback onRetry;
+  const _AdminLoadError({required this.message, required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) => Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            const Icon(Icons.cloud_off_rounded,
+                color: Color(0xFFFF8A65), size: 40),
+            const SizedBox(height: 12),
+            Text(message,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white, fontSize: 15)),
+            const SizedBox(height: 16),
+            ElevatedButton.icon(
+              onPressed: onRetry,
+              icon: const Icon(Icons.refresh_rounded),
+              label: const Text('Nochmal versuchen'),
+            ),
+          ]),
+        ),
+      );
 }

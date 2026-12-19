@@ -44,6 +44,25 @@ export function moduleProgressRow(r) {
   };
 }
 
+const _BERLIN_PARTS = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', hourCycle: 'h23',
+});
+const _WEEKDAYS = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
+
+/**
+ * Weekday (1=Mon..7=Sun) and hour (0..23) of a timestamp in German time.
+ * The worker runs in UTC, so getHours() would shift the heatmap by 1-2 h.
+ */
+export function berlinWeekdayHour(iso) {
+  const ms = Date.parse(iso || '');
+  if (Number.isNaN(ms)) return null;
+  const parts = Object.fromEntries(_BERLIN_PARTS.formatToParts(new Date(ms)).map((p) => [p.type, p.value]));
+  const weekday = _WEEKDAYS[parts.weekday];
+  const hour = Number(parts.hour) % 24;
+  if (!weekday || !Number.isFinite(hour)) return null;
+  return { weekday, hour };
+}
+
 export async function handleAdminMisc(request, env, ctx, url, path, method, caller, svcKey, svcHeaders, pushNotif) {
 
       // ════════════════════════════════════════════════════════════════
@@ -393,13 +412,10 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
           const heatmap = [];
           const heatmapCells = {};
           for (const row of activityRows) {
-            try {
-              const dt = new Date(row.created_at);
-              const wd = dt.getDay() || 7; // 1=Mon, 7=Sun
-              const h = dt.getHours();
-              const k = `${wd}-${h}`;
-              heatmapCells[k] = (heatmapCells[k] || 0) + 1;
-            } catch (_) {}
+            const cell = berlinWeekdayHour(row.created_at);
+            if (!cell) continue;
+            const k = `${cell.weekday}-${cell.hour}`;
+            heatmapCells[k] = (heatmapCells[k] || 0) + 1;
           }
           for (const [k, count] of Object.entries(heatmapCells)) {
             const [wd, h] = k.split('-').map(Number);

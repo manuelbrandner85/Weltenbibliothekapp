@@ -14,6 +14,20 @@ import { handleAdminUsers } from './users.js';
 import { handleAdminUpdates } from './updates.js';
 import { handleAdminVideos } from './videos.js';
 
+/**
+ * Answer for an admin path no route group handled. Earlier this returned
+ * {success:true} for any POST, so a mistyped path looked like a working
+ * button. Now it is an honest 404 with a plain German message.
+ */
+export function unknownAdminRoute(method, path) {
+  console.log('[ADMIN_UNKNOWN]', method, path);
+  return jsonResponse({
+    success: false,
+    error: 'Diese Admin-Funktion gibt es auf dem Server nicht.',
+    code: 'admin_route_unknown',
+  }, 404);
+}
+
 // Body of the `if (path.startsWith('/api/admin/'))` block from api-worker.js.
 // Auth prelude and shared locals stay here; route groups are dispatched in
 // their original order.
@@ -124,11 +138,5 @@ export async function handleAdminRoutes(request, env, ctx, url, path, method) {
         if (_r !== NO_MATCH) return _r;
       }
 
-      // ── Fallback POST ────────────────────────────────────────
-      if (method === 'POST') {
-        console.log('[ADMIN_ACTION]', path);
-        return jsonResponse({ success: true, action: path });
-      }
-
-      return jsonResponse({ success: false, message: 'Methode nicht erlaubt' }, 405);
+      return unknownAdminRoute(method, path);
 }

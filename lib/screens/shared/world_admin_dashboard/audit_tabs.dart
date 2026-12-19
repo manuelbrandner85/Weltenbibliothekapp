@@ -276,15 +276,14 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
         });
       } else if (mounted) {
         setState(() {
-          _error =
-              'HTTP ${res.statusCode}: ${res.body.substring(0, res.body.length > 120 ? 120 : res.body.length)}';
+          _error = _adminHttpErr(res.statusCode, res.body);
           _loading = false;
         });
       }
     } catch (e) {
       if (mounted) {
         setState(() {
-          _error = 'Netzwerk: $e';
+          _error = _adminErr(e, what: 'Das Laden der Meldungen');
           _loading = false;
         });
       }
@@ -313,14 +312,21 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
       if (!mounted) return;
       if (res.statusCode == 200) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('✅ Status: $status'),
+          content: Text(const {
+                'reviewing': 'Meldung ist jetzt in Bearbeitung.',
+                'resolved': 'Meldung als erledigt markiert.',
+                'dismissed': 'Meldung verworfen.',
+                'open': 'Meldung wieder geöffnet.',
+              }[status] ??
+              'Status geändert.'),
           backgroundColor: widget.accent,
         ));
         _load();
         widget.onChanged();
       } else {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('❌ HTTP ${res.statusCode}'),
+          content: Text('Das hat nicht geklappt: '
+              '${_adminHttpErr(res.statusCode, res.body)}'),
           backgroundColor: Colors.redAccent,
         ));
       }
@@ -1033,6 +1039,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
   String _filterAction = 'all';
   // v103 Phase 4f: zusaetzlicher Zeitraum-Filter.
   String _filterRange = 'all'; // 'today' | '7d' | '30d' | 'all'
+  String? _logError;
   // v123: Actor filter + undo
   String _filterActor = ''; // empty = all actors
   Map<String, dynamic>? _lastUndoableEntry; // latest reversible action
@@ -1107,14 +1114,25 @@ class _AuditLogTabState extends State<_AuditLogTab> {
           setState(() {
             _logs = list.cast<Map<String, dynamic>>();
             _loading = false;
+            _logError = null;
             _lastUndoableEntry = undoable;
           });
         }
       } else {
-        if (mounted) setState(() => _loading = false);
+        if (mounted) {
+          setState(() {
+            _loading = false;
+            _logError = _adminHttpErr(res.statusCode, res.body);
+          });
+        }
       }
-    } catch (_) {
-      if (mounted) setState(() => _loading = false);
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _logError = _adminErr(e, what: 'Das Laden des Protokolls');
+        });
+      }
     }
   }
 
@@ -1500,38 +1518,40 @@ class _AuditLogTabState extends State<_AuditLogTab> {
         Expanded(
           child: _loading
               ? const WBLoading()
-              : _filtered.isEmpty
-                  ? const Center(
-                      child: Text('Keine Einträge',
-                          style: TextStyle(color: Colors.white60)))
-                  : ListView.builder(
-                      padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
-                      itemCount: _filtered.length,
-                      itemBuilder: (_, i) {
-                        final l = _filtered[i];
-                        if (!widget.isRootAdmin) return _buildLogRow(l);
-                        // Root-Admin: per Swipe loeschbar (nur audit_-Eintraege).
-                        final logId = (l['log_id'] as String?) ?? '';
-                        final deletable = logId.startsWith('audit_');
-                        if (!deletable) return _buildLogRow(l);
-                        return Dismissible(
-                          key: ValueKey(logId),
-                          direction: DismissDirection.endToStart,
-                          background: Container(
-                            alignment: Alignment.centerRight,
-                            padding:
-                                const EdgeInsets.only(right: 20, bottom: 6),
-                            child: const Icon(Icons.delete_forever_rounded,
-                                color: Colors.redAccent),
-                          ),
-                          confirmDismiss: (_) async {
-                            await _deleteEntry(l);
-                            return false; // _deleteEntry pflegt die Liste selbst.
+              : _logError != null
+                  ? _AdminLoadError(message: _logError!, onRetry: _load)
+                  : _filtered.isEmpty
+                      ? const Center(
+                          child: Text('Keine Einträge',
+                              style: TextStyle(color: Colors.white60)))
+                      : ListView.builder(
+                          padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
+                          itemCount: _filtered.length,
+                          itemBuilder: (_, i) {
+                            final l = _filtered[i];
+                            if (!widget.isRootAdmin) return _buildLogRow(l);
+                            // Root-Admin: per Swipe loeschbar (nur audit_-Eintraege).
+                            final logId = (l['log_id'] as String?) ?? '';
+                            final deletable = logId.startsWith('audit_');
+                            if (!deletable) return _buildLogRow(l);
+                            return Dismissible(
+                              key: ValueKey(logId),
+                              direction: DismissDirection.endToStart,
+                              background: Container(
+                                alignment: Alignment.centerRight,
+                                padding:
+                                    const EdgeInsets.only(right: 20, bottom: 6),
+                                child: const Icon(Icons.delete_forever_rounded,
+                                    color: Colors.redAccent),
+                              ),
+                              confirmDismiss: (_) async {
+                                await _deleteEntry(l);
+                                return false; // _deleteEntry pflegt die Liste selbst.
+                              },
+                              child: _buildLogRow(l),
+                            );
                           },
-                          child: _buildLogRow(l),
-                        );
-                      },
-                    ),
+                        ),
         ),
       ],
     );

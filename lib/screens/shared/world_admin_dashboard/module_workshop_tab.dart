@@ -124,7 +124,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _existingError = 'Fehler: $e';
+        _existingError = _adminErr(e, what: 'Das Laden der Module');
         _existingLoading = false;
       });
     }
@@ -146,7 +146,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _suggestionsError = 'Fehler: $e';
+        _suggestionsError = _adminErr(e, what: 'Das Laden der Vorschläge');
         _suggestionsLoading = false;
       });
     }
