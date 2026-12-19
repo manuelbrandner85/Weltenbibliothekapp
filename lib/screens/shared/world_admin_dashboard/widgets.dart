@@ -362,6 +362,9 @@ class _UserTile extends StatelessWidget {
   // v123: Shadow-ban (root_admin only) + Temp-Mute (admin+).
   final VoidCallback? onShadowBan;
   final VoidCallback? onTempMute;
+  /// Further accounts with the same name; tapping the pill lists them.
+  final int sameNameCount;
+  final VoidCallback? onShowSameName;
   const _UserTile({
     required this.user,
     required this.isRootAdmin,
@@ -382,6 +385,8 @@ class _UserTile extends StatelessWidget {
     this.onRestrict,
     this.onShadowBan,
     this.onTempMute,
+    this.sameNameCount = 0,
+    this.onShowSameName,
   });
 
   Color get _roleColor => switch (user.role) {
@@ -466,6 +471,22 @@ class _UserTile extends StatelessWidget {
               Text('@${user.username}',
                   style: TextStyle(
                       color: accent.withValues(alpha: 0.7), fontSize: 12)),
+              if (sameNameCount > 1)
+                InkWell(
+                  onTap: onShowSameName,
+                  borderRadius: BorderRadius.circular(6),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 32),
+                    child: Center(
+                      widthFactor: 1,
+                      child: _MiniPill(
+                        label: '$sameNameCount Konten',
+                        color: Colors.amber,
+                        tooltip: 'Gleicher Name bei mehreren Konten',
+                      ),
+                    ),
+                  ),
+                ),
               if (user.world != null)
                 _MiniPill(
                   // AUDIT-FIX C7: Symbol + Buchstabe statt nur color/letter

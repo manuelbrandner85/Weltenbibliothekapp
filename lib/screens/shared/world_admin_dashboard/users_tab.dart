@@ -185,7 +185,169 @@ class _UsersTabState extends State<_UsersTab> {
         // Default-Sortierung aus dem Service ist bereits Rollen-basiert.
         break;
     }
-    _filtered = sortable;
+    // One row per visible name: further accounts with the same name sit
+    // behind the "Konten" pill instead of showing up as duplicates.
+    final groups = <String, List<WorldUser>>{};
+    for (final u in sortable) {
+      groups.putIfAbsent(_nameKey(u), () => []).add(u);
+    }
+    _sameName = {
+      for (final e in groups.entries)
+        if (e.value.length > 1) e.key: e.value,
+    };
+    _filtered = [
+      for (final g in groups.values) g.first,
+    ];
+  }
+
+  /// Accounts that carry the same visible name, by that name.
+  Map<String, List<WorldUser>> _sameName = {};
+
+  static String _nameKey(WorldUser u) =>
+      (u.displayName ?? u.username).trim().toLowerCase();
+
+  Widget _userTile(WorldUser u) => _UserTile(
+      sameNameCount: _sameName[_nameKey(u)]?.length ?? 0,
+      onShowSameName: () => _showSameName(u),
+                                    user: u,
+                                    isRootAdmin: widget.admin.isRootAdmin,
+                                    actorRole: widget.admin.role,
+                                    accent: widget.accent,
+                                    accentBright: widget.accentBright,
+                                    onBan: () => _ban(u),
+                                    onUnban: () => _unban(u),
+                                    onPromote: () => _promote(u),
+                                    onDemote: () => _demote(u),
+                                    onGrantXp:
+                                        AppRoles.canGrantXp(widget.admin.role)
+                                            ? () => _grantXp(u)
+                                            : null,
+                                    onDelete: AppRoles.canDeleteUsers(
+                                            widget.admin.role)
+                                        ? () => _deleteUser(u)
+                                        : null,
+                                    onWarn: () => _warn(u),
+                                    onNotes: () => _showNotes(u),
+                                    onModuleAccess:
+                                        AppRoles.canBanUsers(widget.admin.role)
+                                            ? () => _showModuleAccess(u)
+                                            : null,
+                                    onChangeRole: AppRoles.canPromoteDemote(
+                                            widget.admin.role)
+                                        ? (newRole) => _changeRole(u, newRole)
+                                        : null,
+                                    onViewDetail: () => _viewDetail(u),
+                                    onRestrict:
+                                        AppRoles.canBanUsers(widget.admin.role)
+                                            ? () => _restrict(u)
+                                            : null,
+                                    onShadowBan: widget.admin.isRootAdmin
+                                        ? () => _shadowBan(u)
+                                        : null,
+                                    onTempMute:
+                                        AppRoles.canBanUsers(widget.admin.role)
+                                            ? () => _tempMute(u)
+                                            : null,
+                                  );
+
+  String _dateText(String iso) {
+    final d = DateTime.tryParse(iso)?.toLocal();
+    if (d == null) return 'unbekannt';
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${two(d.day)}.${two(d.month)}.${d.year}';
+  }
+
+  /// All accounts with this name, so the admin can compare and act on each.
+  Future<void> _showSameName(WorldUser u) async {
+    final group = _sameName[_nameKey(u)] ?? [u];
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: const Color(0xFF14141C),
+      builder: (ctx) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+              maxHeight: MediaQuery.of(ctx).size.height * 0.8),
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(8, 16, 8, 16),
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Text(
+                  '${group.length} Konten heißen \u201e${u.displayName ?? u.username}\u201c',
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700),
+                ),
+              ),
+              const Padding(
+                padding: EdgeInsets.fromLTRB(12, 6, 12, 10),
+                child: Text(
+                  'Oft dieselbe Person nach einer Neuinstallation oder auf einem zweiten Handy. '
+                  'Prüfe Erstelldatum und letzte Aktivität, bevor du ein Konto sperrst oder löschst.',
+                  style: TextStyle(color: Colors.white70, fontSize: 13),
+                ),
+              ),
+              for (final a in group) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: Text(
+                    'Erstellt am ${_dateText(a.createdAt)} \u00b7 zuletzt aktiv: '
+                    '${a.lastSeenAt == null ? 'nie' : _formatRelative(DateTime.tryParse(a.lastSeenAt!)?.toLocal() ?? DateTime.now())}',
+                    style: TextStyle(
+                        color: widget.accentBright.withValues(alpha: 0.85),
+                        fontSize: 12),
+                  ),
+                ),
+                _UserTile(
+                           user: a,
+                                    isRootAdmin: widget.admin.isRootAdmin,
+                                    actorRole: widget.admin.role,
+                                    accent: widget.accent,
+                                    accentBright: widget.accentBright,
+                                    onBan: () => _ban(a),
+                                    onUnban: () => _unban(a),
+                                    onPromote: () => _promote(a),
+                                    onDemote: () => _demote(a),
+                                    onGrantXp:
+                                        AppRoles.canGrantXp(widget.admin.role)
+                                            ? () => _grantXp(a)
+                                            : null,
+                                    onDelete: AppRoles.canDeleteUsers(
+                                            widget.admin.role)
+                                        ? () => _deleteUser(a)
+                                        : null,
+                                    onWarn: () => _warn(a),
+                                    onNotes: () => _showNotes(a),
+                                    onModuleAccess:
+                                        AppRoles.canBanUsers(widget.admin.role)
+                                            ? () => _showModuleAccess(a)
+                                            : null,
+                                    onChangeRole: AppRoles.canPromoteDemote(
+                                            widget.admin.role)
+                                        ? (newRole) => _changeRole(u, newRole)
+                                        : null,
+                                    onViewDetail: () => _viewDetail(a),
+                                    onRestrict:
+                                        AppRoles.canBanUsers(widget.admin.role)
+                                            ? () => _restrict(a)
+                                            : null,
+                                    onShadowBan: widget.admin.isRootAdmin
+                                        ? () => _shadowBan(a)
+                                        : null,
+                                    onTempMute:
+                                        AppRoles.canBanUsers(widget.admin.role)
+                                            ? () => _tempMute(a)
+                                            : null,
+                                  ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   String _formatRelative(DateTime ts) {
@@ -1824,47 +1986,7 @@ class _UsersTabState extends State<_UsersTab> {
                                   ),
                                 ),
                                 Expanded(
-                                  child: _UserTile(
-                                    user: u,
-                                    isRootAdmin: widget.admin.isRootAdmin,
-                                    actorRole: widget.admin.role,
-                                    accent: widget.accent,
-                                    accentBright: widget.accentBright,
-                                    onBan: () => _ban(u),
-                                    onUnban: () => _unban(u),
-                                    onPromote: () => _promote(u),
-                                    onDemote: () => _demote(u),
-                                    onGrantXp:
-                                        AppRoles.canGrantXp(widget.admin.role)
-                                            ? () => _grantXp(u)
-                                            : null,
-                                    onDelete: AppRoles.canDeleteUsers(
-                                            widget.admin.role)
-                                        ? () => _deleteUser(u)
-                                        : null,
-                                    onWarn: () => _warn(u),
-                                    onNotes: () => _showNotes(u),
-                                    onModuleAccess:
-                                        AppRoles.canBanUsers(widget.admin.role)
-                                            ? () => _showModuleAccess(u)
-                                            : null,
-                                    onChangeRole: AppRoles.canPromoteDemote(
-                                            widget.admin.role)
-                                        ? (newRole) => _changeRole(u, newRole)
-                                        : null,
-                                    onViewDetail: () => _viewDetail(u),
-                                    onRestrict:
-                                        AppRoles.canBanUsers(widget.admin.role)
-                                            ? () => _restrict(u)
-                                            : null,
-                                    onShadowBan: widget.admin.isRootAdmin
-                                        ? () => _shadowBan(u)
-                                        : null,
-                                    onTempMute:
-                                        AppRoles.canBanUsers(widget.admin.role)
-                                            ? () => _tempMute(u)
-                                            : null,
-                                  ),
+                                  child: _userTile(u),
                                 ),
                               ]);
                             },
