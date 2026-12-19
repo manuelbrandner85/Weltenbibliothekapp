@@ -786,19 +786,19 @@ extension _Widgets2 on _WeltLiveChatScreenState {
             '💎'
           ]
         : const [
-      '🎭',
-      '🛸',
-      '🔬',
-      '👁️',
-      '🏛️',
-      '💡',
-      '🌍',
-      '⚠️',
-      '🔴',
-      '💎',
-      '🔥',
-      '🧠'
-    ];
+            '🎭',
+            '🛸',
+            '🔬',
+            '👁️',
+            '🏛️',
+            '💡',
+            '🌍',
+            '⚠️',
+            '🔴',
+            '💎',
+            '🔥',
+            '🧠'
+          ];
     return Container(
       height: 44,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),

@@ -896,18 +896,18 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                           // 📌 PINNED MESSAGE BANNER (shrinkt selbst auf 0 wenn leer)
                           if (!_isPreview)
                             LiveDeferred(
-                            child: PinnedMessageBanner(
-                              room: _room,
-                              onRefresh: () {
-                                _loadMessages(silent: true);
-                              },
-                              onTap: () {
-                                // ✅ Scroll to bottom (pinned message visible)
-                                _scrollToBottom();
-                              },
-                              worldColor: _red,
+                              child: PinnedMessageBanner(
+                                room: _room,
+                                onRefresh: () {
+                                  _loadMessages(silent: true);
+                                },
+                                onTap: () {
+                                  // ✅ Scroll to bottom (pinned message visible)
+                                  _scrollToBottom();
+                                },
+                                worldColor: _red,
+                              ),
                             ),
-                          ),
                           // ✅ REMOVED: VoiceChatBanner (redundant - use VoiceParticipantHeaderBar instead)
                           // 🎥 Voice-Header-Bar entfernt — kommt im LiveKit-Folge-PR.
                           // ⌨️ TYPING INDICATORS
@@ -1176,22 +1176,22 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
             '🎨'
           ]
         : const [
-      '👤',
-      '🤓',
-      '🧙',
-      '🔮',
-      '📚',
-      '🎭',
-      '🎨',
-      '⚡',
-      '🔥',
-      '💀',
-      '👁️',
-      '🌙',
-      '⭐',
-      '💎',
-      '🗿'
-    ];
+            '👤',
+            '🤓',
+            '🧙',
+            '🔮',
+            '📚',
+            '🎭',
+            '🎨',
+            '⚡',
+            '🔥',
+            '💀',
+            '👁️',
+            '🌙',
+            '⭐',
+            '💎',
+            '🗿'
+          ];
 
     final selected = await showModalBottomSheet<String>(
       context: context,
@@ -1311,7 +1311,8 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
   }
 
   /// Energie keeps its avatar in the Energie profile (with backend sync).
-  Future<void> _saveEnergieAvatar(StorageService storage, String selected) async {
+  Future<void> _saveEnergieAvatar(
+      StorageService storage, String selected) async {
     final energieProfile = storage.getEnergieProfile();
     if (energieProfile == null) return;
     final updated = energieProfile.copyWith(avatarEmoji: selected);
@@ -1692,8 +1693,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
               if (!isOwnMessage)
                 ListTile(
                   leading: Icon(Icons.flag, color: _admin),
-                  title: Text('Inhalt melden',
-                      style: TextStyle(color: _admin)),
+                  title: Text('Inhalt melden', style: TextStyle(color: _admin)),
                   onTap: () {
                     Navigator.pop(context);
                     _showFlagDialog(msg);
@@ -1733,12 +1733,11 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                   if (!mounted) return;
                   messenger.showSnackBar(SnackBar(
                     content: Text(ok ? '📌 Angepinnt' : '❌ Pin fehlgeschlagen'),
-                    backgroundColor:
-                        ok
-                            ? (_isEnergie
-                                ? const Color(0xFF7C4DFF)
-                                : Colors.blue.shade700)
-                            : Colors.red.shade700,
+                    backgroundColor: ok
+                        ? (_isEnergie
+                            ? const Color(0xFF7C4DFF)
+                            : Colors.blue.shade700)
+                        : Colors.red.shade700,
                     duration: const Duration(seconds: 2),
                   ));
                 },
@@ -2591,8 +2590,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                 }
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor:
-                    muteType == 'permanent' ? Colors.red : _admin,
+                backgroundColor: muteType == 'permanent' ? Colors.red : _admin,
               ),
               child: const Text('Sperren'),
             ),
