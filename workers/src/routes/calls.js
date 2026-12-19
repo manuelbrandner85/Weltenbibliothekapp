@@ -120,11 +120,12 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
       const targets = cleanTargets(body?.to);
       if (targets.length === 0) return errorResponse('Wen möchtest du anrufen?', 400);
       if (env.LIVE_GUEST_LIMITER) {
-        // Per caller, per network and per person being rung (whoever rings),
-        // so nobody can be rung over and over, also not from many accounts.
+        // Per caller, per network and per caller+person, so nobody can ring
+        // someone over and over. How often a person rings in total is
+        // limited below, counted only for rings that really go out.
         const ip = request.headers.get('CF-Connecting-IP') || '';
         const keys = [`call:${me}`, ...(ip ? [`callip:${ip}`] : []),
-          ...targets.map((t) => `callto:${t}`)];
+          ...targets.map((t) => `callto:${me}:${t}`)];
         for (const key of keys) {
           const ok = await env.LIVE_GUEST_LIMITER.limit({ key });
           if (!ok.success) return errorResponse('Zu viele Anrufe in kurzer Zeit. Bitte warte eine Minute.', 429);
@@ -139,7 +140,17 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
       }
       if (!call || call.error) return errorResponse(call?.error || BUSY, 409);
       const added = Array.isArray(call.added) ? call.added : null;
-      const ring = ringingIds(call, added);
+      let ring = ringingIds(call, added);
+      if (env.CALL_RING_LIMITER && ring.length) {
+        // Whoever rings: a phone rings at most a few dozen times a minute.
+        // Over that, the call stays open and the person sees it as missed.
+        const allowed = [];
+        for (const id of ring) {
+          const ok = await env.CALL_RING_LIMITER.limit({ key: `ring:${id}` });
+          if (ok.success) allowed.push(id);
+        }
+        ring = allowed;
+      }
       const data = ringData(call, me);
       // The caller of an added person is whoever added them.
       const reached = ring.length

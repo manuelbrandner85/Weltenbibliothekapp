@@ -174,6 +174,10 @@ BEGIN
   IF v_state IS NULL OR v_state <> 'ringing' THEN
     RETURN jsonb_build_object('error', 'Der Anruf ist schon vorbei.');
   END IF;
+  -- A member who may not talk right now can still decline, never join.
+  IF p_action = 'accept' AND public.member_blocked(p_me, true) THEN
+    RETURN jsonb_build_object('error', 'Dein Profil kann gerade keine Anrufe annehmen.');
+  END IF;
   IF p_action = 'accept' THEN
     UPDATE call_members SET state = 'accepted', joined_at = now()
      WHERE call_id = p_call AND profile_id = p_me;
@@ -229,6 +233,7 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS
     SELECT 1 FROM calls c JOIN call_members m ON m.call_id = c.id
      WHERE c.room_name = p_room AND c.status <> 'ended'
        AND m.profile_id = p_me AND m.state IN ('calling', 'accepted'))
+     AND NOT public.member_blocked(p_me, true)
 $$;
 
 -- Call log: newest first, with the other people and how it went for me.
