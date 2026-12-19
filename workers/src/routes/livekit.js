@@ -4,9 +4,13 @@ import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { dispatchPushQueue } from '../lib/push.js';
 import {
   ANON_PREFIX, BAN_MINUTES, accountIdOf, JOIN_TOKEN_SECONDS, LEAD_ACTIONS, cleanText, guestIdentity, isGuestIdentity,
-  isStaffRole, pickLeader, roomAdminJwt, turnMetadata, verifyLiveToken, verifyWebhook,
+  isStaffRole, pickLeader, roomAdminJwt, verifyLiveToken, verifyWebhook,
 } from '../lib/live_lead.js';
 import { rateLimitKey } from '../../media.mjs';
+import {
+  changeStage, cleanMomentLabel, egressReady, highlightsFrom, maySpeakOnStage, recordingRowFromEgress,
+  stageOf, streamTarget, withStage, withTurn,
+} from '../lib/live_stage.js';
 import { isCallRoom, mayJoinCall } from './calls.js';
 
 // A mute in a live room holds this long (also across leaving and joining).
@@ -294,6 +298,120 @@ async function isBannedFromLive(env, roomName, identity, ipHash = '') {
   }
 }
 
+const EGRESS_MISSING =
+  'Aufnehmen und Mitsenden sind auf unserem Live-Server noch nicht eingerichtet.';
+
+/// Checks that the caller leads the room (or is from the team) with their
+/// own LiveKit token. Returns the context for server calls, or
+/// { error, status }.
+async function leadContext(request, env, token) {
+  const apiKey = env.LIVEKIT_API_KEY;
+  const apiSecret = env.LIVEKIT_API_SECRET;
+  const livekitUrl = (env.LIVEKIT_URL || '').replace(/^wss?:\/\//, 'https://');
+  if (!apiKey || !apiSecret || !livekitUrl) {
+    return { error: 'LiveKit serverseitig nicht konfiguriert', status: 503 };
+  }
+  const caller = await verifyLiveToken(token, apiSecret);
+  if (!caller) return { error: 'Bitte verlasse das Live und tritt neu bei.', status: 401 };
+  const roomName = caller.room;
+  if (isCallRoom(roomName)) return { error: 'Das geht nur im Live einer Welt.', status: 403 };
+  const adminJwt = await roomAdminJwt(apiKey, apiSecret, roomName, 'lead-service');
+  const headers = { 'Content-Type': 'application/json', 'Authorization': `Bearer ${adminJwt}` };
+  const room = (rpc, payload) => fetch(`${livekitUrl}/twirp/livekit.RoomService/${rpc}`, {
+    method: 'POST', headers, body: JSON.stringify(payload),
+  });
+  const egress = (rpc, payload) => fetch(`${livekitUrl}/twirp/livekit.Egress/${rpc}`, {
+    method: 'POST', headers, body: JSON.stringify(payload),
+  });
+  const listRes = await room('ListParticipants', { room: roomName });
+  if (!listRes.ok) {
+    return { error: 'Der Live-Server antwortet gerade nicht. Bitte gleich noch einmal.', status: 502 };
+  }
+  const participants = (await listRes.json().catch(() => ({}))).participants || [];
+  if (!participants.some((p) => p.identity === caller.identity)) {
+    return { error: 'Du bist nicht in diesem Live.', status: 403 };
+  }
+  const leader = pickLeader(participants);
+  const isLeader = !isGuestIdentity(caller.identity) && leader === caller.identity;
+  const mod = await verifyAdminCaller(request, env);
+  const isAdmin = !!mod && isStaffRole(mod.role);
+  if (!isLeader && !isAdmin) return { error: 'Das darf nur, wer das Live leitet.', status: 403 };
+  return { caller, roomName, participants, leader, isLeader, isAdmin, room, egress };
+}
+
+/// Metadata of a running room, '' when it has none or the call fails.
+async function roomMetadataOf(rpc, roomName) {
+  try {
+    const r = await rpc('ListRooms', { names: [roomName] });
+    if (!r.ok) return '';
+    const rooms = (await r.json().catch(() => ({}))).rooms || [];
+    return typeof rooms[0]?.metadata === 'string' ? rooms[0].metadata : '';
+  } catch (_) {
+    return '';
+  }
+}
+
+/// Gives or takes the right to speak after a stage change: only the
+/// leader and the guests speak in talk and event mode. Team members and
+/// people muted on purpose are left as they are.
+async function applyStageRights(env, rpc, roomName, stage, participants, leader) {
+  let failed = 0;
+  for (const p of participants) {
+    if (!p || typeof p.identity !== 'string' || p.permission?.hidden || p.permission?.recorder) continue;
+    const perm = p.permission || {};
+    const now = perm.can_publish ?? perm.canPublish ?? true;
+    let want = maySpeakOnStage(stage, p.identity, leader);
+    if (!want && isStaffRole(await profileRole(env, p.identity))) want = true;
+    if (want && await liveMuteOf(env, roomName, p.identity)) want = false;
+    if (want === now) continue;
+    const r = await rpc('UpdateParticipant', {
+      room: roomName, identity: p.identity, permission: publishPermission(perm, want),
+    });
+    if (!r.ok) failed++;
+  }
+  return failed;
+}
+
+/// Saves a finished recording (egress_ended webhook) for the replay list.
+async function storeRecording(env, ev, rpc) {
+  const svc = svcHeadersOf(env);
+  if (!svc) return false;
+  const row = recordingRowFromEgress(ev, { publicBase: env.LIVEKIT_RECORDINGS_PUBLIC_BASE || '' });
+  if (!row) return false;
+  // Title, host and audience while the room still runs.
+  try {
+    const stage = stageOf(await roomMetadataOf(rpc, row.room_name));
+    const list = await rpc('ListParticipants', { room: row.room_name });
+    const people = list.ok ? ((await list.json().catch(() => ({}))).participants || []) : [];
+    const leader = pickLeader(people);
+    const host = people.find((p) => p.identity === leader);
+    row.title = cleanText(stage.topic, 120);
+    row.host_name = cleanText(host?.name || '', 80);
+    row.participant_count = people.filter((p) => !p.permission?.hidden && !p.permission?.recorder).length;
+  } catch (_) { /* title stays empty, the app shows "Ohne Titel" */ }
+  if (!row.title) {
+    const w = row.world ? row.world[0].toUpperCase() + row.world.slice(1) : '';
+    row.title = w ? `Live in ${w}` : 'Live';
+  }
+  try {
+    const r = await fetch(
+      `${SUPABASE_URL}/rest/v1/live_moments?room_name=eq.${encodeURIComponent(row.room_name)}`
+        + `&at=gte.${encodeURIComponent(row.started_at)}&select=at,label&order=at.asc&limit=100`,
+      { headers: svc },
+    );
+    const moments = r.ok ? await r.json().catch(() => []) : [];
+    row.highlights = highlightsFrom(moments, row.started_at, row.duration_sec);
+  } catch (_) {
+    row.highlights = [];
+  }
+  const w = await fetch(`${SUPABASE_URL}/rest/v1/live_recordings?on_conflict=egress_id`, {
+    method: 'POST',
+    headers: { ...svc, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+    body: JSON.stringify(row),
+  });
+  return w.ok;
+}
+
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
 // with the next group in the original order.
@@ -497,8 +615,11 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
     }
 
     // ── LiveKit Recording (Egress) ────────────────────────────
-    // POST /api/livekit/recording/start   { roomName }
-    // POST /api/livekit/recording/stop    { egressId }
+    // POST /api/livekit/recording/start   { token }      (leader or team)
+    // POST /api/livekit/recording/stop    { token, egressId }
+    // POST /api/livekit/stream/start      { token, serverUrl, streamKey }
+    // GET  /api/livekit/egress/status     -> { ready }
+    // Everything needs LIVEKIT_EGRESS_READY=true, see docs/LIVEKIT_EGRESS.md.
     //
     // Benötigt LiveKit Egress Runner auf dem VPS + optional R2-Credentials:
     //   wrangler secret put LIVEKIT_EGRESS_S3_ENDPOINT   (z.B. https://<accountid>.r2.cloudflarestorage.com)
@@ -507,41 +628,19 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
     //   wrangler secret put LIVEKIT_EGRESS_S3_SECRET
     //
     // Ohne S3-Credentials → lokale Datei-Ausgabe (Pfad: /recordings/<room>-<ts>.mp4)
+    if (path === '/api/livekit/egress/status' && method === 'GET') {
+      return jsonResponse({ ready: egressReady(env) });
+    }
+
     if (path === '/api/livekit/recording/start' && method === 'POST') {
       try {
         const body = await request.json().catch(() => ({}));
-        const roomName = body.roomName;
-        if (!roomName) return jsonResponse({ error: 'roomName fehlt' }, 400);
+        if (!egressReady(env)) return jsonResponse({ error: EGRESS_MISSING }, 503);
+        const lead = await leadContext(request, env, body.token);
+        if (lead.error) return jsonResponse({ error: lead.error }, lead.status);
+        const roomName = lead.roomName;
 
-        const apiKey = env.LIVEKIT_API_KEY;
-        const apiSecret = env.LIVEKIT_API_SECRET;
-        const livekitUrl = (env.LIVEKIT_URL || '').replace(/^wss?:\/\//, 'https://');
-        if (!apiKey || !apiSecret || !livekitUrl) {
-          return jsonResponse({ error: 'LiveKit serverseitig nicht konfiguriert' }, 503);
-        }
-
-        // Admin-JWT für Egress API (roomAdmin-Grant)
-        const enc = new TextEncoder();
-        const b64urlBytes = (bytes) => btoa(String.fromCharCode(...bytes))
-          .replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
-        const b64url = (str) => b64urlBytes(enc.encode(str));
-        const now = Math.floor(Date.now() / 1000);
-        const header = b64url(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
-        const payload = b64url(JSON.stringify({
-          iss: apiKey,
-          sub: 'recording-service',
-          nbf: now,
-          exp: now + 3600,
-          video: { roomAdmin: true, room: roomName },
-        }));
-        const key = await crypto.subtle.importKey(
-          'raw', enc.encode(apiSecret),
-          { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'],
-        );
-        const sigBytes = await crypto.subtle.sign('HMAC', key, enc.encode(`${header}.${payload}`));
-        const adminJwt = `${header}.${payload}.${b64urlBytes(new Uint8Array(sigBytes))}`;
-
-        // Egress-Output: R2/S3 wenn konfiguriert, sonst lokale Datei
+        // Output: R2/S3 when configured, else a file on the LiveKit server.
         const ts = Date.now();
         const filepath = `${roomName}-${ts}.mp4`;
         let output;
@@ -558,96 +657,95 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
             },
           };
         } else {
-          // Lokale Datei auf dem LiveKit-Server (nur für Dev/Test)
           output = { file_type: 1, filepath: `/recordings/${filepath}` };
         }
 
-        const egressRes = await fetch(
-          `${livekitUrl}/twirp/livekit.Egress/StartRoomCompositeEgress`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${adminJwt}`,
-            },
-            body: JSON.stringify({ room_name: roomName, file: output }),
-          },
-        );
-
+        const egressRes = await lead.egress('StartRoomCompositeEgress', {
+          room_name: roomName, layout: 'speaker', file: output,
+        });
         const egressBody = await egressRes.json().catch(() => ({}));
         if (!egressRes.ok) {
-          return jsonResponse(
-            { error: egressBody.message || `Egress-Fehler ${egressRes.status}` },
-            502,
-          );
+          return jsonResponse({ error: 'Die Aufnahme ließ sich nicht starten. Bitte gleich noch einmal.' }, 502);
         }
-
-        return jsonResponse({
-          egressId: egressBody.egress_id,
-          status: egressBody.status,
-          filepath,
-        });
+        return jsonResponse({ egressId: egressBody.egress_id, status: egressBody.status });
       } catch (e) {
-        return errorResponse(`Recording-Start fehlgeschlagen: ${e.message}`);
+        return errorResponse('Die Aufnahme ließ sich nicht starten.');
       }
     }
 
-    if (path === '/api/livekit/recording/stop' && method === 'POST') {
+    // Sends the live room to an outside live server (for example TikTok
+    // LIVE with the person's own stream key). The key is passed on to
+    // LiveKit once and never stored or logged here.
+    if (path === '/api/livekit/stream/start' && method === 'POST') {
       try {
         const body = await request.json().catch(() => ({}));
-        const egressId = body.egressId;
+        if (!egressReady(env)) return jsonResponse({ error: EGRESS_MISSING }, 503);
+        const target = streamTarget(body.serverUrl, body.streamKey);
+        if (!target) {
+          return jsonResponse({ error: 'Bitte prüfe Server-Adresse (rtmp://...) und Stream-Schlüssel.' }, 400);
+        }
+        const lead = await leadContext(request, env, body.token);
+        if (lead.error) return jsonResponse({ error: lead.error }, lead.status);
+        const res = await lead.egress('StartRoomCompositeEgress', {
+          room_name: lead.roomName,
+          layout: 'speaker',
+          stream_outputs: [{ protocol: 1, urls: [target] }],
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          return jsonResponse({ error: 'Das Mitsenden ließ sich nicht starten. Bitte gleich noch einmal.' }, 502);
+        }
+        return jsonResponse({ egressId: out.egress_id, status: out.status });
+      } catch (_) {
+        return errorResponse('Das Mitsenden ließ sich nicht starten.');
+      }
+    }
+
+    // Stops a recording or a stream of the caller's own room.
+    if ((path === '/api/livekit/recording/stop' || path === '/api/livekit/stream/stop')
+        && method === 'POST') {
+      try {
+        const body = await request.json().catch(() => ({}));
+        const egressId = cleanText(body.egressId, 120);
         if (!egressId) return jsonResponse({ error: 'egressId fehlt' }, 400);
-
-        const apiKey = env.LIVEKIT_API_KEY;
-        const apiSecret = env.LIVEKIT_API_SECRET;
-        const livekitUrl = (env.LIVEKIT_URL || '').replace(/^wss?:\/\//, 'https://');
-        if (!apiKey || !apiSecret || !livekitUrl) {
-          return jsonResponse({ error: 'LiveKit serverseitig nicht konfiguriert' }, 503);
+        const lead = await leadContext(request, env, body.token);
+        if (lead.error) return jsonResponse({ error: lead.error }, lead.status);
+        // Only an egress of this room may be stopped from it.
+        const listRes = await lead.egress('ListEgress', { room_name: lead.roomName, egress_id: egressId });
+        const list = (await listRes.json().catch(() => ({}))).items || [];
+        if (!listRes.ok || !list.some((i) => i && i.egress_id === egressId && i.room_name === lead.roomName)) {
+          return jsonResponse({ error: 'Diese Aufnahme gehört nicht zu diesem Live.' }, 404);
         }
-
-        const enc = new TextEncoder();
-        const b64urlBytes = (bytes) => btoa(String.fromCharCode(...bytes))
-          .replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
-        const b64url = (str) => b64urlBytes(enc.encode(str));
-        const now = Math.floor(Date.now() / 1000);
-        const header = b64url(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
-        const payload = b64url(JSON.stringify({
-          iss: apiKey,
-          sub: 'recording-service',
-          nbf: now,
-          exp: now + 600,
-          video: { roomAdmin: true },
-        }));
-        const key = await crypto.subtle.importKey(
-          'raw', enc.encode(apiSecret),
-          { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'],
-        );
-        const sigBytes = await crypto.subtle.sign('HMAC', key, enc.encode(`${header}.${payload}`));
-        const adminJwt = `${header}.${payload}.${b64urlBytes(new Uint8Array(sigBytes))}`;
-
-        const stopRes = await fetch(
-          `${livekitUrl}/twirp/livekit.Egress/StopEgress`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${adminJwt}`,
-            },
-            body: JSON.stringify({ egress_id: egressId }),
-          },
-        );
-
+        const stopRes = await lead.egress('StopEgress', { egress_id: egressId });
         if (!stopRes.ok) {
-          const errBody = await stopRes.json().catch(() => ({}));
-          return jsonResponse(
-            { error: errBody.message || `Egress-Stop-Fehler ${stopRes.status}` },
-            502,
-          );
+          return jsonResponse({ error: 'Beenden hat nicht geklappt. Bitte noch einmal.' }, 502);
         }
-
         return jsonResponse({ status: 'stopped' });
       } catch (e) {
-        return errorResponse(`Recording-Stop fehlgeschlagen: ${e.message}`);
+        return errorResponse('Beenden hat nicht geklappt.');
+      }
+    }
+
+    // Marks a moment of the running live ("Moment merken"). Moments that
+    // fall into a recording become its highlights.
+    if (path === '/api/livekit/moment' && method === 'POST') {
+      try {
+        const body = await request.json().catch(() => ({}));
+        const label = cleanMomentLabel(body.label);
+        if (!label) return jsonResponse({ error: 'Bitte gib dem Moment einen kurzen Namen.' }, 400);
+        const svc = svcHeadersOf(env);
+        if (!svc) return jsonResponse({ error: 'Merken ist gerade nicht möglich.' }, 503);
+        const lead = await leadContext(request, env, body.token);
+        if (lead.error) return jsonResponse({ error: lead.error }, lead.status);
+        const r = await fetch(`${SUPABASE_URL}/rest/v1/live_moments`, {
+          method: 'POST',
+          headers: { ...svc, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify({ room_name: lead.roomName, label, by_identity: lead.caller.identity }),
+        });
+        if (!r.ok) return jsonResponse({ error: 'Der Moment wurde nicht gespeichert. Bitte noch einmal.' }, 502);
+        return jsonResponse({ success: true, label });
+      } catch (_) {
+        return errorResponse('Der Moment wurde nicht gespeichert.');
       }
     }
 
@@ -895,6 +993,20 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         const ok = await verifyWebhook(request.headers.get('Authorization'), raw, apiSecret);
         if (!ok) return jsonResponse({ error: 'unauthorized' }, 401);
         const ev = JSON.parse(raw);
+        // A finished recording: save it for the replay list.
+        if (ev?.event === 'egress_ended') {
+          const info = ev.egressInfo || ev.egress_info || {};
+          const eRoom = String(info.room_name || info.roomName || '');
+          if (!eRoom) return jsonResponse({ success: true, action: 'none' });
+          const eJwt = await roomAdminJwt(apiKey, apiSecret, eRoom, 'lead-service');
+          const eRpc = (name, payload) => fetch(`${livekitUrl}/twirp/livekit.RoomService/${name}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${eJwt}` },
+            body: JSON.stringify(payload),
+          });
+          const saved = await storeRecording(env, ev, eRpc);
+          return jsonResponse({ success: true, action: saved ? 'recorded' : 'none' });
+        }
         const roomName = typeof ev?.room?.name === 'string' ? ev.room.name : '';
         const identity = typeof ev?.participant?.identity === 'string' ? ev.participant.identity : '';
         if (ev?.event !== 'participant_joined' || !roomName || !identity) {
@@ -923,6 +1035,21 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
             permission: publishPermission(ev.participant.permission, false),
           });
           return jsonResponse({ success: r.ok, action: 'muted' }, r.ok ? 200 : 502);
+        }
+        // Talk show or event: newcomers listen until the leader asks them up.
+        const stage = stageOf(typeof ev?.room?.metadata === 'string' ? ev.room.metadata : '');
+        if (stage.mode !== 'open' && !stage.guests.includes(identity)) {
+          const list = await rpc('ListParticipants', { room: roomName });
+          const people = list.ok ? ((await list.json().catch(() => ({}))).participants || []) : [];
+          const leader = pickLeader(people);
+          if (!maySpeakOnStage(stage, identity, leader) && !isStaffRole(await profileRole(env, identity))) {
+            const r = await rpc('UpdateParticipant', {
+              room: roomName,
+              identity,
+              permission: publishPermission(ev.participant.permission, false),
+            });
+            return jsonResponse({ success: r.ok, action: 'audience' }, r.ok ? 200 : 502);
+          }
         }
         return jsonResponse({ success: true, action: 'none' });
       } catch (_) {
@@ -981,6 +1108,24 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         }
 
         const targetP = participants.find((p) => p.identity === target);
+        if (action === 'stage') {
+          const leader = pickLeader(participants);
+          const current = await roomMetadataOf(
+            (rpc, payload) => fetch(twirp(rpc), { method: 'POST', headers: lkHeaders, body: JSON.stringify(payload) }),
+            roomName);
+          const changed = changeStage(current, body.stage, participants.map((p) => p.identity));
+          if (changed.error) return jsonResponse({ error: changed.error }, 400);
+          const r = await fetch(twirp('UpdateRoomMetadata'), {
+            method: 'POST',
+            headers: lkHeaders,
+            body: JSON.stringify({ room: roomName, metadata: withStage(current, changed.stage) }),
+          });
+          if (!r.ok) return jsonResponse({ error: 'Das hat nicht geklappt. Bitte noch einmal.' }, 502);
+          const failed = await applyStageRights(env,
+            (rpc, payload) => fetch(twirp(rpc), { method: 'POST', headers: lkHeaders, body: JSON.stringify(payload) }),
+            roomName, changed.stage, participants, leader);
+          return jsonResponse({ success: true, action, stage: changed.stage, failed });
+        }
         if (action !== 'turn' || target) {
           if (!targetP) return jsonResponse({ error: 'Diese Person ist nicht mehr im Live.' }, 404);
           if (target === caller.identity && action !== 'turn') {
@@ -1031,10 +1176,13 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         };
 
         if (action === 'turn') {
+          const current = await roomMetadataOf(
+            (rpc, payload) => fetch(twirp(rpc), { method: 'POST', headers: lkHeaders, body: JSON.stringify(payload) }),
+            roomName);
           const r = await fetch(twirp('UpdateRoomMetadata'), {
             method: 'POST',
             headers: lkHeaders,
-            body: JSON.stringify({ room: roomName, metadata: turnMetadata(target) }),
+            body: JSON.stringify({ room: roomName, metadata: withTurn(current, target) }),
           });
           if (!r.ok) return jsonResponse({ error: 'Das hat nicht geklappt. Bitte noch einmal.' }, 502);
           return jsonResponse({ success: true, action, identity: target });
