@@ -1739,6 +1739,8 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
     if (!mounted) return;
     setState(() => _suggestBusy = false);
     if (candidates.isEmpty) {
+      // Say why nothing came back (all already in the archive, server
+      // unreachable ...) instead of a bare "nothing found".
       _snack(
           WorldAdminServiceV162.lastVideoSuggestNote ??
               'Keine Vorschläge gefunden',
