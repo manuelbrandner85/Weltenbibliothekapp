@@ -827,6 +827,10 @@ class _PortalDefenseGameScreenState extends State<PortalDefenseGameScreen>
                           ),
                           portalPulse: _portalPulseCtrl.value,
                           slowActive: _slowTimeRemaining > 0,
+                          // Intro and game over show text in the middle;
+                          // the portal and orbs stay hidden behind it.
+                          showField: _phase != _PhaseKind.intro &&
+                              _phase != _PhaseKind.gameOver,
                         ),
                         size: Size.infinite,
                       );
@@ -1780,6 +1784,7 @@ class _GamePainter extends CustomPainter {
   final Offset portalCenter;
   final double portalPulse;
   final bool slowActive;
+  final bool showField;
 
   _GamePainter({
     required this.orbs,
@@ -1788,10 +1793,12 @@ class _GamePainter extends CustomPainter {
     required this.portalCenter,
     required this.portalPulse,
     required this.slowActive,
+    required this.showField,
   });
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (!showField) return;
     // Slow-Time-Tönung.
     if (slowActive) {
       final overlay = Paint()..color = const Color(0x1A66E3B0);
