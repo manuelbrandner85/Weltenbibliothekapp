@@ -1128,16 +1128,20 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                 child: m.Icon(item.icon, color: item.color, size: 21),
               ),
               const SizedBox(height: 6),
-              Text(
+              // Long labels ("Mein Wissen", "Nachrichten") shrink a little
+              // instead of being cut off.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
                 item.label,
                 maxLines: 1,
-                overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 11,
                   color: Colors.white.withValues(alpha: 0.72),
                   fontWeight: FontWeight.w500,
                 ),
+              ),
               ),
             ],
           ),
