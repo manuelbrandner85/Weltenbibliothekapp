@@ -152,144 +152,147 @@ class _ModulIntroViewState extends State<ModulIntroView>
     return Material(
       type: MaterialType.transparency,
       child: Semantics(
-      button: true,
-      label: '${widget.intro.title}. ${widget.intro.sentence}',
-      hint: 'Tippen zum Überspringen',
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: _close,
-        child: ColoredBox(
-          color: Colors.black,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              AnimatedBuilder(
-                animation: _move,
-                builder: (context, child) {
-                  final t = Curves.easeOut.transform(_move.value);
-                  return Transform.scale(
-                    scale: still ? 1.0 : 1.0 + 0.08 * t,
-                    alignment: Alignment(0.3 - 0.6 * t, -0.2 + 0.3 * t),
-                    child: child,
-                  );
-                },
-                child: Image(
-                  image: widget.image,
-                  fit: BoxFit.cover,
-                  gaplessPlayback: true,
-                  frameBuilder: (context, child, frame, sync) {
-                    if (frame != null) {
-                      WidgetsBinding.instance.addPostFrameCallback((_) {
-                        if (mounted) _onFrame();
-                      });
-                    }
-                    return child;
+        button: true,
+        label: '${widget.intro.title}. ${widget.intro.sentence}',
+        hint: 'Tippen zum Überspringen',
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _close,
+          child: ColoredBox(
+            color: Colors.black,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                AnimatedBuilder(
+                  animation: _move,
+                  builder: (context, child) {
+                    final t = Curves.easeOut.transform(_move.value);
+                    return Transform.scale(
+                      scale: still ? 1.0 : 1.0 + 0.08 * t,
+                      alignment: Alignment(0.3 - 0.6 * t, -0.2 + 0.3 * t),
+                      child: child,
+                    );
                   },
-                  // A photo that went missing: leave quietly, not seen.
-                  errorBuilder: (context, error, stack) {
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      if (mounted) {
-                        _shown = true;
-                        _close();
+                  child: Image(
+                    image: widget.image,
+                    fit: BoxFit.cover,
+                    gaplessPlayback: true,
+                    frameBuilder: (context, child, frame, sync) {
+                      if (frame != null) {
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          if (mounted) _onFrame();
+                        });
                       }
-                    });
-                    return const SizedBox.shrink();
-                  },
+                      return child;
+                    },
+                    // A photo that went missing: leave quietly, not seen.
+                    errorBuilder: (context, error, stack) {
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        if (mounted) {
+                          _shown = true;
+                          _close();
+                        }
+                      });
+                      return const SizedBox.shrink();
+                    },
+                  ),
                 ),
-              ),
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    stops: [0, 0.45, 1],
-                    colors: [
-                      Color(0x33000000),
-                      Color(0x00000000),
-                      Color(0xE6000000),
+                const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      stops: [0, 0.45, 1],
+                      colors: [
+                        Color(0x33000000),
+                        Color(0x00000000),
+                        Color(0xE6000000),
+                      ],
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: 28,
+                  right: 28,
+                  bottom: 56 + pad.bottom,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        children: [
+                          Container(width: 22, height: 2, color: accent),
+                          const SizedBox(width: 10),
+                          Text(
+                            name.toUpperCase(),
+                            style: TextStyle(
+                              color: accent,
+                              fontSize: 13,
+                              letterSpacing: 3.2,
+                              fontWeight: FontWeight.w600,
+                              decoration: TextDecoration.none,
+                              shadows: const [
+                                Shadow(
+                                    blurRadius: 10, color: Color(0xCC000000)),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
+                      Text(
+                        widget.intro.title,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 36,
+                          height: 1.12,
+                          fontWeight: FontWeight.w300,
+                          letterSpacing: -0.3,
+                          decoration: TextDecoration.none,
+                          shadows: [
+                            Shadow(blurRadius: 24, color: Color(0xB3000000)),
+                            Shadow(blurRadius: 4, color: Color(0x80000000)),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        widget.intro.sentence,
+                        style: const TextStyle(
+                          color: Color(0xE6FFFFFF),
+                          fontSize: 17,
+                          height: 1.45,
+                          fontWeight: FontWeight.w400,
+                          letterSpacing: 0.1,
+                          decoration: TextDecoration.none,
+                          shadows: [
+                            Shadow(blurRadius: 14, color: Color(0xB3000000)),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),
-              ),
-              Positioned(
-                left: 28,
-                right: 28,
-                bottom: 56 + pad.bottom,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
-                      children: [
-                        Container(width: 22, height: 2, color: accent),
-                        const SizedBox(width: 10),
-                        Text(
-                          name.toUpperCase(),
-                          style: TextStyle(
-                            color: accent,
-                            fontSize: 13,
-                            letterSpacing: 3.2,
-                            fontWeight: FontWeight.w600,
-                            decoration: TextDecoration.none,
-                            shadows: const [
-                              Shadow(blurRadius: 10, color: Color(0xCC000000)),
-                            ],
-                          ),
-                        ),
+                Positioned(
+                  right: 20,
+                  top: 16 + pad.top,
+                  child: const Text(
+                    'Tippen zum Überspringen',
+                    style: TextStyle(
+                      color: Color(0xB3FFFFFF),
+                      fontSize: 13,
+                      letterSpacing: 0.4,
+                      decoration: TextDecoration.none,
+                      shadows: [
+                        Shadow(blurRadius: 10, color: Color(0xB3000000))
                       ],
                     ),
-                    const SizedBox(height: 14),
-                    Text(
-                      widget.intro.title,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 36,
-                        height: 1.12,
-                        fontWeight: FontWeight.w300,
-                        letterSpacing: -0.3,
-                        decoration: TextDecoration.none,
-                        shadows: [
-                          Shadow(blurRadius: 24, color: Color(0xB3000000)),
-                          Shadow(blurRadius: 4, color: Color(0x80000000)),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      widget.intro.sentence,
-                      style: const TextStyle(
-                        color: Color(0xE6FFFFFF),
-                        fontSize: 17,
-                        height: 1.45,
-                        fontWeight: FontWeight.w400,
-                        letterSpacing: 0.1,
-                        decoration: TextDecoration.none,
-                        shadows: [
-                          Shadow(blurRadius: 14, color: Color(0xB3000000)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Positioned(
-                right: 20,
-                top: 16 + pad.top,
-                child: const Text(
-                  'Tippen zum Überspringen',
-                  style: TextStyle(
-                    color: Color(0xB3FFFFFF),
-                    fontSize: 13,
-                    letterSpacing: 0.4,
-                    decoration: TextDecoration.none,
-                    shadows: [Shadow(blurRadius: 10, color: Color(0xB3000000))],
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
       ),
     );
   }
@@ -308,7 +311,8 @@ class ModulIntrosResetTile extends StatefulWidget {
 }
 
 class _ModulIntrosResetTileState extends State<ModulIntrosResetTile> {
-  ModulIntroService get _service => widget.service ?? ModulIntroService.instance;
+  ModulIntroService get _service =>
+      widget.service ?? ModulIntroService.instance;
   bool _on = true;
 
   @override
