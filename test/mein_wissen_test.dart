@@ -81,6 +81,7 @@ class _Raeume implements RaumSpeicher {
     gesetzt.add(e);
     erlaubt = e;
   }
+
   final gesperrt = <String>[];
   @override
   Future<void> sperren(String raumId) async => gesperrt.add(raumId);

@@ -295,8 +295,8 @@ class Forschungsraeume implements RaumSpeicher {
       });
 
   @override
-  Future<void> sperren(String raumId) => _mach(() async => _antwort(
-      await _db.rpc('research_room_block_inviter', params: {'p_room': raumId})));
+  Future<void> sperren(String raumId) => _mach(() async => _antwort(await _db
+      .rpc('research_room_block_inviter', params: {'p_room': raumId})));
 
   @override
   Future<int> gesperrte() => _mach(() async {
@@ -317,6 +317,7 @@ class Forschungsraeume implements RaumSpeicher {
       });
 
   @override
-  Future<void> setzeEinladungen(bool erlaubt) => _mach(() async => _antwort(
-      await _db.rpc('research_room_set_invites', params: {'p_allowed': erlaubt})));
+  Future<void> setzeEinladungen(bool erlaubt) =>
+      _mach(() async => _antwort(await _db
+          .rpc('research_room_set_invites', params: {'p_allowed': erlaubt})));
 }
