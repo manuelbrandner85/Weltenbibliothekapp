@@ -41,8 +41,8 @@ class IncomingCall {
     final id = '${data['call_id'] ?? ''}';
     if (id.isEmpty || '${data['type'] ?? ''}' != 'call_incoming') return null;
     final sent = int.tryParse('${data['sent_at'] ?? ''}');
-    final ring = int.tryParse('${data['ring_seconds'] ?? ''}') ??
-        CallRinger.ringSeconds;
+    final ring =
+        int.tryParse('${data['ring_seconds'] ?? ''}') ?? CallRinger.ringSeconds;
     final start =
         sent == null ? now : DateTime.fromMillisecondsSinceEpoch(sent);
     final avatar = '${data['caller_avatar'] ?? ''}';
@@ -83,8 +83,8 @@ class InAppRinging extends ChangeNotifier {
     _current = call;
     notifyListeners();
     _timeout?.cancel();
-    _timeout = Timer(call.ringUntil.difference(DateTime.now()),
-        () => dismiss(call.callId));
+    _timeout = Timer(
+        call.ringUntil.difference(DateTime.now()), () => dismiss(call.callId));
     final nav = appNavigatorKey.currentState;
     if (nav == null) return;
     unawaited(nav.push(PageRouteBuilder<void>(

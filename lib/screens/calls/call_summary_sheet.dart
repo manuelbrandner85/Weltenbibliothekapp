@@ -143,16 +143,16 @@ class _CallSummarySheetState extends State<CallSummarySheet> {
           padding: const EdgeInsets.symmetric(vertical: 16),
           child: SelectableText(
             text!,
-            style: const TextStyle(
-                color: _parchment, fontSize: 16, height: 1.5),
+            style:
+                const TextStyle(color: _parchment, fontSize: 16, height: 1.5),
           ),
         ),
       );
     }
     return SafeArea(
       child: ConstrainedBox(
-        constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height * 0.8),
+        constraints:
+            BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.8),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
           child: Column(
@@ -214,11 +214,10 @@ class _CallSummarySheetState extends State<CallSummarySheet> {
                         minimumSize: const Size(0, 44),
                       ),
                       icon: Icon(
-                          _saved
-                              ? Icons.check_rounded
-                              : Icons.bookmark_add,
+                          _saved ? Icons.check_rounded : Icons.bookmark_add,
                           size: 18),
-                      label: Text(_saved ? 'Gespeichert' : 'Als Notiz speichern'),
+                      label:
+                          Text(_saved ? 'Gespeichert' : 'Als Notiz speichern'),
                     ),
                   ],
                 ),

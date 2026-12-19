@@ -452,9 +452,9 @@ class CallExtras extends ChangeNotifier {
           final piece = text.length > callSignalMaxText
               ? text.substring(0, callSignalMaxText)
               : text;
-          await link.send(CallSignal(CallSignalKind.summaryText,
-                  text: piece, atMs: at)
-              .toJson());
+          await link.send(
+              CallSignal(CallSignalKind.summaryText, text: piece, atMs: at)
+                  .toJson());
         }
       } on CallError {
         // A piece less; the summary works with the rest.

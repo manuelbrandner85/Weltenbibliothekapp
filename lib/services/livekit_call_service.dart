@@ -1183,7 +1183,8 @@ class LiveKitCallService extends ChangeNotifier {
         if (type == callSignalType) {
           final from = event.participant?.identity;
           if (from == null) return;
-          _callSignalCtrl.add({...Map<String, dynamic>.from(data), 'from': from});
+          _callSignalCtrl
+              .add({...Map<String, dynamic>.from(data), 'from': from});
           return;
         }
 
@@ -1434,8 +1435,7 @@ class LiveKitCallService extends ChangeNotifier {
       bool timedOut = false;
       await lp
           .setMicrophoneEnabled(target,
-              audioCaptureOptions:
-                  _keepMicOpenOnMute ? _openMicOptions : null)
+              audioCaptureOptions: _keepMicOpenOnMute ? _openMicOptions : null)
           .timeout(
         const Duration(seconds: 5),
         onTimeout: () {

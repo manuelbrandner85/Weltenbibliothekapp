@@ -892,7 +892,9 @@ class _VideoHeader extends StatelessWidget {
                     color: CallInk.parchment,
                     fontSize: 22,
                     fontWeight: FontWeight.w500,
-                    shadows: [Shadow(blurRadius: 12, color: Color(0x99000000))])),
+                    shadows: [
+                      Shadow(blurRadius: 12, color: Color(0x99000000))
+                    ])),
             const SizedBox(height: 4),
             _StatusLine(
                 text: data.peerOnHold
@@ -1211,7 +1213,8 @@ class _LocalPicture extends StatelessWidget {
     final v = data.localVideo;
     if (v != null) {
       return lk.VideoTrackRenderer(v,
-          fit: lk.VideoViewFit.cover, mirrorMode: lk.VideoViewMirrorMode.mirror);
+          fit: lk.VideoViewFit.cover,
+          mirrorMode: lk.VideoViewMirrorMode.mirror);
     }
     final s = data.localVideoStandIn;
     if (s != null) return _picture(s, BoxFit.cover);
@@ -1253,7 +1256,8 @@ class _SelfTileState extends State<_SelfTile> {
     final pad = MediaQuery.paddingOf(context);
     final pos = _drag ?? _cornerPos(_corner, area, pad);
     return AnimatedPositioned(
-      duration: _drag == null ? const Duration(milliseconds: 260) : Duration.zero,
+      duration:
+          _drag == null ? const Duration(milliseconds: 260) : Duration.zero,
       curve: Curves.easeOutCubic,
       left: pos.dx,
       top: pos.dy,
@@ -1276,8 +1280,8 @@ class _SelfTileState extends State<_SelfTile> {
             final p = _drag ?? pos;
             final cx = p.dx + _w / 2;
             final cy = p.dy + _h / 2;
-            _corner = (cy > area.height / 2 ? 2 : 0) +
-                (cx > area.width / 2 ? 1 : 0);
+            _corner =
+                (cy > area.height / 2 ? 2 : 0) + (cx > area.width / 2 ? 1 : 0);
             _drag = null;
             HapticFeedback.selectionClick();
           }),
@@ -1502,8 +1506,8 @@ class _NoticeArea extends StatelessWidget {
       transitionBuilder: (child, a) => FadeTransition(
         opacity: a,
         child: SlideTransition(
-          position: Tween(begin: const Offset(0, 0.15), end: Offset.zero)
-              .animate(a),
+          position:
+              Tween(begin: const Offset(0, 0.15), end: Offset.zero).animate(a),
           child: child,
         ),
       ),
@@ -1698,9 +1702,8 @@ class _Controls extends StatelessWidget {
                         onTap: onCamera,
                       ),
                       CallRoundButton(
-                        icon: d.micOn
-                            ? Icons.mic_rounded
-                            : Icons.mic_off_rounded,
+                        icon:
+                            d.micOn ? Icons.mic_rounded : Icons.mic_off_rounded,
                         label: d.micOn ? 'Stumm' : 'Ton an',
                         on: !d.micOn,
                         enabled: !off && !held,

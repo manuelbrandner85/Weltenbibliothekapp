@@ -138,8 +138,8 @@ void main() {
       expect(back.text, 'Hallo');
       expect(back.atMs, 1200);
       expect(CallSignal.fromJson({'type': 'reaction', 'k': 'sum_ask'}), isNull);
-      expect(CallSignal.fromJson({'type': callSignalType, 'k': 'nope'}),
-          isNull);
+      expect(
+          CallSignal.fromJson({'type': callSignalType, 'k': 'nope'}), isNull);
       expect(
           CallSignal.fromJson(
               {'type': callSignalType, 'k': 'sum_text', 't': '  '}),
@@ -241,8 +241,7 @@ void main() {
       expect(shown, 1);
     });
 
-    test('silence, noise below the threshold or an open mic never show it',
-        () {
+    test('silence, noise below the threshold or an open mic never show it', () {
       final d = MuteHintDetector();
       for (var ms = 0; ms <= 3000; ms += 100) {
         expect(d.feed(0.01, at(ms), muted: true), isFalse);
@@ -339,7 +338,8 @@ void main() {
       final t = CallTranscript();
       expect(t.add(mine: true, atMs: 1, text: 'x', allowed: false), isFalse);
       t.add(mine: false, atMs: 3000, text: 'Ja, gern.', allowed: true);
-      t.add(mine: true, atMs: 1000, text: ' Kommst du   morgen? ', allowed: true);
+      t.add(
+          mine: true, atMs: 1000, text: ' Kommst du   morgen? ', allowed: true);
       expect(t.forSummary(myName: 'Ben', peerName: 'Anna'),
           'Ben: Kommst du morgen?\nAnna: Ja, gern.');
       t.clear();
@@ -401,4 +401,3 @@ void main() {
     expect(await api.transcribe('c1', Uint8List(0)), '');
   });
 }
-

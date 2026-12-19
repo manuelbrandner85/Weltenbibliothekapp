@@ -100,8 +100,7 @@ class CallSignal {
     if (kind == CallSignalKind.summaryText && text.trim().isEmpty) return null;
     final at = j['at'];
     return CallSignal(kind,
-        text: text,
-        atMs: at is num && at.isFinite && at > 0 ? at.toInt() : 0);
+        text: text, atMs: at is num && at.isFinite && at > 0 ? at.toInt() : 0);
   }
 }
 

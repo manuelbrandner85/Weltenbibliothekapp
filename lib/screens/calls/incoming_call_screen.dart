@@ -343,8 +343,7 @@ class _QuickReplySheetState extends State<QuickReplySheet> {
     final first = widget.callerName.trim().split(RegExp(r'\s+')).first;
     final canSend = cleanCallReply(_own.text) != null;
     return Padding(
-      padding:
-          EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(0, 12, 0, 12),

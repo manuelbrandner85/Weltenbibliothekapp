@@ -30,8 +30,7 @@ class CallAiApi {
   final http.Client _client;
   final Map<String, String> Function() _auth;
 
-  Uri _uri(String path) =>
-      Uri.parse('${ApiConfig.workerUrl}/api/call/$path');
+  Uri _uri(String path) => Uri.parse('${ApiConfig.workerUrl}/api/call/$path');
 
   Future<Map<String, dynamic>> _post(String path, Map<String, Object> body,
       {Duration timeout = const Duration(seconds: 20),
@@ -175,7 +174,8 @@ Future<CallReplyResult> deliverCallReply({
   if (peerId.isNotEmpty) {
     try {
       final room = roomOfTwo(await chat.rooms(), peerId) ??
-          await chat.create(roomNameForTwo(myName, peerName), 'materie', [peerId]);
+          await chat
+              .create(roomNameForTwo(myName, peerName), 'materie', [peerId]);
       await chat.send(room.id, clean);
       stored = true;
     } catch (_) {/* the push may have worked */}
