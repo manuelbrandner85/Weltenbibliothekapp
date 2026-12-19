@@ -61,7 +61,6 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
                             'avatar', p.avatar_url)
     FROM profiles p
    WHERE p.id = p_id AND NOT COALESCE(p.is_banned, false)
-     AND NOT public.member_blocked(p_id, true)
 $$;
 
 -- Everything the app shows about one call, for one of its members.
@@ -90,7 +89,9 @@ DECLARE
   v_call uuid;
   v_targets uuid[];
 BEGIN
-  IF call_person(p_me) IS NULL THEN
+  -- Moderation is checked for the caller only, so a call never tells
+  -- anyone how another member is moderated.
+  IF call_person(p_me) IS NULL OR public.member_blocked(p_me, true) THEN
     RETURN jsonb_build_object('error', 'Dein Profil kann gerade nicht anrufen.');
   END IF;
   SELECT array_agg(DISTINCT t) INTO v_targets
@@ -133,6 +134,9 @@ BEGIN
                   WHERE m.call_id = p_call AND m.profile_id = p_me
                     AND m.state IN ('calling', 'accepted') AND c.status <> 'ended') THEN
     RETURN jsonb_build_object('error', 'Der Anruf ist schon beendet.');
+  END IF;
+  IF public.member_blocked(p_me, true) THEN
+    RETURN jsonb_build_object('error', 'Dein Profil kann gerade nicht anrufen.');
   END IF;
   -- New people, and people who were in the call before but are not now.
   SELECT array_agg(DISTINCT t) INTO v_new
