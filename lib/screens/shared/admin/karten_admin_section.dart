@@ -86,8 +86,8 @@ class _KartenAdminSectionState extends State<KartenAdminSection> {
     });
     try {
       if (_reiter == 0) {
-        final j = await _api
-            .getJson('/api/admin/karten/vorschlaege?status=$_status');
+        final j =
+            await _api.getJson('/api/admin/karten/vorschlaege?status=$_status');
         _vorschlaege = [
           for (final r in (j['vorschlaege'] as List? ?? const []))
             KartenVorschlag.ausJson(Map<String, dynamic>.from(r as Map)),
@@ -121,7 +121,8 @@ class _KartenAdminSectionState extends State<KartenAdminSection> {
             controller: c,
             maxLength: 500,
             decoration: const InputDecoration(
-                labelText: 'Grund (sieht die Person, die ihn vorgeschlagen hat)'),
+                labelText:
+                    'Grund (sieht die Person, die ihn vorgeschlagen hat)'),
           ),
           actions: [
             TextButton(
@@ -184,8 +185,8 @@ class _KartenAdminSectionState extends State<KartenAdminSection> {
     }
   }
 
-  void _meldung(String t) =>
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(t)));
+  void _meldung(String t) => ScaffoldMessenger.maybeOf(context)
+      ?.showSnackBar(SnackBar(content: Text(t)));
 
   @override
   Widget build(BuildContext context) {
@@ -197,7 +198,9 @@ class _KartenAdminSectionState extends State<KartenAdminSection> {
         children: [
           const Text('Karten',
               style: TextStyle(
-                  color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold)),
           const SizedBox(height: 4),
           const Text(
               'Vorschläge der Nutzer prüfen und das Video eines Ortes tauschen.',
@@ -251,10 +254,13 @@ class _KartenAdminSectionState extends State<KartenAdminSection> {
         margin: const EdgeInsets.only(top: 10),
         child: Padding(
           padding: const EdgeInsets.all(14),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(v.name,
                 style: const TextStyle(
-                    color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold)),
             Text(
                 '${_welten[v.welt] ?? v.welt} · ${v.kategorie.isEmpty ? 'ohne Kategorie' : v.kategorie} · '
                 '${v.lat.toStringAsFixed(4)}°, ${v.lng.toStringAsFixed(4)}°',

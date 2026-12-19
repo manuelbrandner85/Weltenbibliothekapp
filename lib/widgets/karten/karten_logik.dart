@@ -7,7 +7,8 @@ import 'dart:math' as math;
 import '../../data/karten_modell.dart';
 
 final _vorChristus = RegExp(r'v\.\s?Chr\.|vor Christus|v\.Chr\.');
-final _vorJahren = RegExp(r'vor (?:etwa |rund |über |mehr als )?([\d.]+) Jahren');
+final _vorJahren =
+    RegExp(r'vor (?:etwa |rund |über |mehr als )?([\d.]+) Jahren');
 final _jahrhundert = RegExp(r'(\d{1,2})\. Jahrhundert');
 final _zahl = RegExp(r'(?<![\d.,])(\d{1,3}(?:\.\d{3})+|\d{1,5})(?![\d,])');
 
@@ -90,7 +91,9 @@ double kartenAbstandKm(double lat1, double lng1, double lat2, double lng2) {
   final dLat = rad(lat2 - lat1);
   final dLng = rad(lng2 - lng1);
   final a = math.pow(math.sin(dLat / 2), 2) +
-      math.cos(rad(lat1)) * math.cos(rad(lat2)) * math.pow(math.sin(dLng / 2), 2);
+      math.cos(rad(lat1)) *
+          math.cos(rad(lat2)) *
+          math.pow(math.sin(dLng / 2), 2);
   return 2 * r * math.asin(math.min(1, math.sqrt(a)));
 }
 
@@ -109,7 +112,8 @@ List<KartenNaehe> kartenNaechste(
   int anzahl = 10,
 }) {
   final liste = [
-    for (final o in orte) KartenNaehe(o, kartenAbstandKm(lat, lng, o.lat, o.lng)),
+    for (final o in orte)
+      KartenNaehe(o, kartenAbstandKm(lat, lng, o.lat, o.lng)),
   ]..sort((a, b) => a.km.compareTo(b.km));
   return liste.take(anzahl).toList();
 }
@@ -163,12 +167,61 @@ String kartenTourText(KartenOrt o, int nummer, int von) {
 }
 
 const _fuellwoerter = {
-  'der', 'die', 'das', 'und', 'oder', 'ein', 'eine', 'einen', 'wo', 'was',
-  'wie', 'wer', 'gibt', 'es', 'mit', 'von', 'zu', 'zum', 'zur', 'im', 'in',
-  'am', 'an', 'auf', 'aus', 'den', 'dem', 'des', 'ist', 'sind', 'mir',
-  'mich', 'ich', 'zeig', 'zeige', 'orte', 'ort', 'plätze', 'alle', 'welche',
-  'welcher', 'welches', 'bitte', 'karte', 'für', 'über', 'bei', 'nach',
-  'etwas', 'mehr', 'gerne', 'kann', 'man', 'sehen', 'besuchen',
+  'der',
+  'die',
+  'das',
+  'und',
+  'oder',
+  'ein',
+  'eine',
+  'einen',
+  'wo',
+  'was',
+  'wie',
+  'wer',
+  'gibt',
+  'es',
+  'mit',
+  'von',
+  'zu',
+  'zum',
+  'zur',
+  'im',
+  'in',
+  'am',
+  'an',
+  'auf',
+  'aus',
+  'den',
+  'dem',
+  'des',
+  'ist',
+  'sind',
+  'mir',
+  'mich',
+  'ich',
+  'zeig',
+  'zeige',
+  'orte',
+  'ort',
+  'plätze',
+  'alle',
+  'welche',
+  'welcher',
+  'welches',
+  'bitte',
+  'karte',
+  'für',
+  'über',
+  'bei',
+  'nach',
+  'etwas',
+  'mehr',
+  'gerne',
+  'kann',
+  'man',
+  'sehen',
+  'besuchen',
 };
 
 /// Words of a question that carry meaning, in lower case.
@@ -190,9 +243,14 @@ List<KartenOrt> kartenStichwortSuche(
   if (woerter.isEmpty) return const [];
   final treffer = <KartenOrt, int>{};
   for (final o in orte) {
-    final kopf = [o.name, o.badge, o.land, o.influence, ...o.stichworte, ...o.leute]
-        .join(' ')
-        .toLowerCase();
+    final kopf = [
+      o.name,
+      o.badge,
+      o.land,
+      o.influence,
+      ...o.stichworte,
+      ...o.leute
+    ].join(' ').toLowerCase();
     final text = '${o.founded} ${o.description}'.toLowerCase();
     var punkte = 0;
     for (final w in woerter) {

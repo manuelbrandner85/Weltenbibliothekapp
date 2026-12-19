@@ -29,9 +29,23 @@ List<String> kartenOrtWoerter(KartenOrt o) {
 }
 
 const _allgemein = {
-  'kloster', 'tempel', 'schrein', 'kirche', 'insel', 'stadt', 'berlin',
-  'zentrum', 'institut', 'stiftung', 'gesellschaft', 'universität',
-  'national', 'international', 'world', 'heute', 'damals',
+  'kloster',
+  'tempel',
+  'schrein',
+  'kirche',
+  'insel',
+  'stadt',
+  'berlin',
+  'zentrum',
+  'institut',
+  'stiftung',
+  'gesellschaft',
+  'universität',
+  'national',
+  'international',
+  'world',
+  'heute',
+  'damals',
 };
 
 /// Library entries of a world that belong to a place: the name of the place
@@ -65,8 +79,7 @@ List<PodcastEpisode> kartenFolgenZu(KartenOrt o, List<PodcastEpisode> alle,
   final woerter = kartenOrtWoerter(o);
   return [
     for (final e in alle)
-      if (woerter.any((w) =>
-          '${e.title} ${e.topic}'.toLowerCase().contains(w)))
+      if (woerter.any((w) => '${e.title} ${e.topic}'.toLowerCase().contains(w)))
         e,
   ].take(max).toList();
 }
@@ -168,7 +181,8 @@ class KartenZeitleiste extends StatelessWidget {
             ),
             if (!letzte)
               Expanded(
-                child: Container(width: 2, color: farbe.withValues(alpha: 0.35)),
+                child:
+                    Container(width: 2, color: farbe.withValues(alpha: 0.35)),
               ),
           ]),
         ),
@@ -181,8 +195,8 @@ class KartenZeitleiste extends StatelessWidget {
                 if (wann.isNotEmpty)
                   TextSpan(
                       text: '$wann  ',
-                      style: TextStyle(
-                          color: farbe, fontWeight: FontWeight.w600)),
+                      style:
+                          TextStyle(color: farbe, fontWeight: FontWeight.w600)),
                 TextSpan(text: was),
               ]),
               style: _text,
@@ -262,7 +276,9 @@ class _KartenMehrDazuState extends State<KartenMehrDazu> {
           KartenWeg(
             icon: e.type == 'book' ? Icons.menu_book : Icons.article_outlined,
             titel: e.title,
-            text: e.type == 'book' ? 'Buch in der Bibliothek' : 'Artikel in der Bibliothek',
+            text: e.type == 'book'
+                ? 'Buch in der Bibliothek'
+                : 'Artikel in der Bibliothek',
             farbe: widget.farbe,
             onTap: () => Navigator.of(context).push(MaterialPageRoute(
               builder: (_) => e.type == 'book'

@@ -21,7 +21,8 @@ Future<T?> _blatt<T>(BuildContext context, Color flaeche, Widget kind) =>
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => SafeArea(
         child: Padding(
-          padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
+          padding:
+              EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
           child: kind,
         ),
       ),
@@ -51,11 +52,13 @@ Future<String?> kartenStilWaehlen(BuildContext context,
       context,
       flaeche,
       Column(mainAxisSize: MainAxisSize.min, children: [
-        _kopf('Kartenansicht', 'Alle Karten stammen aus freien Quellen.', farbe),
+        _kopf(
+            'Kartenansicht', 'Alle Karten stammen aus freien Quellen.', farbe),
         for (final s in kartenStile)
           ListTile(
             minVerticalPadding: 12,
-            leading: Icon(s.icon, color: s.id == aktuell ? farbe : Colors.white70),
+            leading:
+                Icon(s.icon, color: s.id == aktuell ? farbe : Colors.white70),
             title: Text(s.label,
                 style: TextStyle(
                     color: Colors.white,
@@ -123,7 +126,8 @@ Future<KartenOrt?> kartenNaeheZeigen(BuildContext context,
             ListTile(
               minVerticalPadding: 10,
               leading: Icon(Icons.place, color: farbe),
-              title: Text(n.ort.name, style: const TextStyle(color: Colors.white)),
+              title:
+                  Text(n.ort.name, style: const TextStyle(color: Colors.white)),
               subtitle: Text(
                   [kartenKmText(n.km), if (n.ort.land.isNotEmpty) n.ort.land]
                       .join(' · '),
@@ -157,7 +161,8 @@ Future<KartenTour?> kartenTourWaehlen(BuildContext context,
               ListTile(
                 minVerticalPadding: 10,
                 leading: Icon(Icons.explore, color: farbe),
-                title: Text(t.titel, style: const TextStyle(color: Colors.white)),
+                title:
+                    Text(t.titel, style: const TextStyle(color: Colors.white)),
                 subtitle: Text(
                     '${kartenTourOrte(orte, t.orte).length} Stationen · ${t.text}',
                     style: const TextStyle(color: Colors.white60)),
@@ -245,8 +250,10 @@ class _KartenFuehrerBlattState extends State<KartenFuehrerBlatt> {
       constraints:
           BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.8),
       child: ListView(shrinkWrap: true, children: [
-        _kopf('Kartenführer',
-            'Frag nach einem Thema. Der Führer sucht passende Orte heraus.', farbe),
+        _kopf(
+            'Kartenführer',
+            'Frag nach einem Thema. Der Führer sucht passende Orte heraus.',
+            farbe),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Row(children: [
@@ -435,7 +442,8 @@ class _KartenVorschlagBlattState extends State<KartenVorschlagBlatt> {
               farbe),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
                 'Position: Mitte der Karte, '
                 '${widget.lat.toStringAsFixed(4)}°, ${widget.lng.toStringAsFixed(4)}°. '
@@ -446,7 +454,8 @@ class _KartenVorschlagBlattState extends State<KartenVorschlagBlatt> {
                 controller: _name,
                 maxLength: 120,
                 style: const TextStyle(color: Colors.white),
-                decoration: _feld('Name des Ortes', 'Zum Beispiel: Kloster Maulbronn'),
+                decoration:
+                    _feld('Name des Ortes', 'Zum Beispiel: Kloster Maulbronn'),
               ),
               TextField(
                 controller: _text,

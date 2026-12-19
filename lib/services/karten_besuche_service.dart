@@ -77,7 +77,8 @@ class KartenBesucheService {
     return punkte;
   }
 
-  Future<int> _belohnen(SharedPreferences prefs, String welt, String name) async {
+  Future<int> _belohnen(
+      SharedPreferences prefs, String welt, String name) async {
     final tagKey = _kTag(welt, _heute());
     final heute = prefs.getInt(tagKey) ?? 0;
     final punkte = kartenPunkteFuerBesuch(heute);
@@ -107,8 +108,8 @@ class KartenBesucheService {
   Future<void> _erfolg() async {
     final proWelt = {for (final w in _welten) w: anzahl(w)};
     try {
-      await AchievementService().setProgress(
-          'weltreisender', kartenReiseFortschritt(proWelt));
+      await AchievementService()
+          .setProgress('weltreisender', kartenReiseFortschritt(proWelt));
     } catch (e) {
       if (kDebugMode) debugPrint('Karten: Erfolg nicht gesetzt: $e');
     }

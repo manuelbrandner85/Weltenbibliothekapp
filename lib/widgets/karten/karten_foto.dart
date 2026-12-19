@@ -37,8 +37,10 @@ class KartenFoto extends StatelessWidget {
         width: width,
         height: height,
         fit: fit,
-        cacheWidth: width == null || width!.isInfinite ? null : (width! * 3).round(),
-        errorBuilder: (context, error, stack) => SizedBox(width: width, height: height),
+        cacheWidth:
+            width == null || width!.isInfinite ? null : (width! * 3).round(),
+        errorBuilder: (context, error, stack) =>
+            SizedBox(width: width, height: height),
       );
       return borderRadius == null
           ? bild
@@ -110,7 +112,9 @@ class KartenMarker extends StatelessWidget {
               border: Border.all(color: farbe, width: gewaehlt ? 3 : 2),
               boxShadow: const [
                 BoxShadow(
-                    color: Color(0x99000000), blurRadius: 6, offset: Offset(0, 2)),
+                    color: Color(0x99000000),
+                    blurRadius: 6,
+                    offset: Offset(0, 2)),
               ],
             ),
             child: ClipOval(
@@ -119,39 +123,42 @@ class KartenMarker extends StatelessWidget {
           );
     return Opacity(
       opacity: leise ? 0.35 : 1,
-      child: Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [
-        innen,
-        if (b != null)
-          Positioned(
-            right: 0,
-            bottom: 0,
-            child: Container(
-              width: 18,
-              height: 18,
-              decoration: BoxDecoration(
-                color: farbe,
-                shape: BoxShape.circle,
-                border: Border.all(color: Colors.black, width: 1.5),
+      child: Stack(
+          clipBehavior: Clip.none,
+          alignment: Alignment.center,
+          children: [
+            innen,
+            if (b != null)
+              Positioned(
+                right: 0,
+                bottom: 0,
+                child: Container(
+                  width: 18,
+                  height: 18,
+                  decoration: BoxDecoration(
+                    color: farbe,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.black, width: 1.5),
+                  ),
+                  child: Icon(icon, size: 11, color: Colors.black),
+                ),
               ),
-              child: Icon(icon, size: 11, color: Colors.black),
-            ),
-          ),
-        if (besucht)
-          Positioned(
-            left: 0,
-            top: 0,
-            child: Container(
-              width: 18,
-              height: 18,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                shape: BoxShape.circle,
-                border: Border.all(color: farbe, width: 1.5),
+            if (besucht)
+              Positioned(
+                left: 0,
+                top: 0,
+                child: Container(
+                  width: 18,
+                  height: 18,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: farbe, width: 1.5),
+                  ),
+                  child: Icon(Icons.check, size: 12, color: farbe),
+                ),
               ),
-              child: Icon(Icons.check, size: 12, color: farbe),
-            ),
-          ),
-      ]),
+          ]),
     );
   }
 }

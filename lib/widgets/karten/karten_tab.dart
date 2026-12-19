@@ -312,10 +312,7 @@ class _KartenTabState extends State<KartenTab>
 
   Future<void> _tourWaehlen() async {
     final t = await kartenTourWaehlen(context,
-        welt: _welt,
-        orte: _alle,
-        farbe: widget.farbe,
-        flaeche: widget.flaeche);
+        welt: _welt, orte: _alle, farbe: widget.farbe, flaeche: widget.flaeche);
     if (t == null || !mounted) return;
     final orte = kartenTourOrte(_alle, t.orte);
     if (orte.isEmpty) return;
@@ -374,7 +371,8 @@ class _KartenTabState extends State<KartenTab>
         farbe: widget.farbe,
         flaeche: widget.flaeche);
     if (ok == true && mounted) {
-      _meldung('Danke! Dein Vorschlag wird geprüft und erscheint danach auf der Karte.');
+      _meldung(
+          'Danke! Dein Vorschlag wird geprüft und erscheint danach auf der Karte.');
     }
   }
 
@@ -473,7 +471,10 @@ class _KartenTabState extends State<KartenTab>
                   polylines: [
                     for (final l in linien)
                       Polyline<KartenLinie>(
-                        points: [LatLng(l.a.lat, l.a.lng), LatLng(l.b.lat, l.b.lng)],
+                        points: [
+                          LatLng(l.a.lat, l.a.lng),
+                          LatLng(l.b.lat, l.b.lng)
+                        ],
                         strokeWidth: 2.5,
                         color: widget.farbe.withValues(alpha: 0.75),
                         pattern: StrokePattern.dashed(segments: const [10, 6]),
@@ -512,7 +513,8 @@ class _KartenTabState extends State<KartenTab>
               ],
               clusterColor: widget.farbe.withValues(alpha: 0.85),
               maxClusterRadius:
-                  MapClusteringHelper.calculateOptimalClusterRadius(orte.length),
+                  MapClusteringHelper.calculateOptimalClusterRadius(
+                      orte.length),
             ),
           ],
         ),
@@ -575,7 +577,8 @@ class _KartenTabState extends State<KartenTab>
     return Column(mainAxisSize: MainAxisSize.min, children: [
       knopf(stil.icon, 'Kartenansicht: ${stil.label}', _stilWaehlen),
       knopf(Icons.my_location, 'Orte in meiner Nähe', _naehe),
-      knopf(Icons.history, 'Zeitleiste', () => setState(() => _zeitAn = !_zeitAn),
+      knopf(
+          Icons.history, 'Zeitleiste', () => setState(() => _zeitAn = !_zeitAn),
           an: _zeitAn || _zeitFilter),
       knopf(Icons.hub, 'Verbindungen zeigen',
           () => setState(() => _linienAn = !_linienAn),
@@ -606,8 +609,8 @@ class _KartenTabState extends State<KartenTab>
             ),
             if (_zeitFilter)
               TextButton(
-                onPressed: () => setState(() =>
-                    _zeit = RangeValues(0, kartenEpochen.length - 1.0)),
+                onPressed: () => setState(
+                    () => _zeit = RangeValues(0, kartenEpochen.length - 1.0)),
                 child: const Text('Alle Zeiten'),
               ),
           ]),
@@ -685,54 +688,67 @@ class _KartenTabState extends State<KartenTab>
         top: false,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 10, 8, 8),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${t.titel} · Station ${_tourSchritt + 1} von ${_tourOrte.length}',
-                style: TextStyle(color: widget.farbe, fontSize: 14, fontWeight: FontWeight.w600)),
-            Text(o.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
-            Row(children: [
-              IconButton(
-                tooltip: 'Vorige Station',
-                onPressed: _tourSchritt == 0 ? null : () => _tourWeiter(_tourSchritt - 1),
-                icon: const Icon(Icons.chevron_left),
-                color: widget.farbe,
-              ),
-              IconButton(
-                tooltip: _liest ? 'Vorlesen aus' : 'Vorlesen',
-                onPressed: () {
-                  setState(() => _liest = !_liest);
-                  if (_liest) {
-                    _vorlesen();
-                  } else {
-                    _stimme?.stop();
-                  }
-                },
-                icon: Icon(_liest ? Icons.stop_circle : Icons.record_voice_over),
-                color: widget.farbe,
-              ),
-              TextButton(
-                onPressed: () => _waehlen(o, zoom: 6),
-                child: const Text('Ansehen'),
-              ),
-              const Spacer(),
-              IconButton(
-                tooltip: 'Nächste Station',
-                onPressed: _tourSchritt >= _tourOrte.length - 1
-                    ? null
-                    : () => _tourWeiter(_tourSchritt + 1),
-                icon: const Icon(Icons.skip_next),
-                color: widget.farbe,
-              ),
-              IconButton(
-                tooltip: 'Tour beenden',
-                onPressed: _tourEnde,
-                icon: const Icon(Icons.close),
-                color: Colors.white70,
-              ),
-            ]),
-          ]),
+          child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                    '${t.titel} · Station ${_tourSchritt + 1} von ${_tourOrte.length}',
+                    style: TextStyle(
+                        color: widget.farbe,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600)),
+                Text(o.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold)),
+                Row(children: [
+                  IconButton(
+                    tooltip: 'Vorige Station',
+                    onPressed: _tourSchritt == 0
+                        ? null
+                        : () => _tourWeiter(_tourSchritt - 1),
+                    icon: const Icon(Icons.chevron_left),
+                    color: widget.farbe,
+                  ),
+                  IconButton(
+                    tooltip: _liest ? 'Vorlesen aus' : 'Vorlesen',
+                    onPressed: () {
+                      setState(() => _liest = !_liest);
+                      if (_liest) {
+                        _vorlesen();
+                      } else {
+                        _stimme?.stop();
+                      }
+                    },
+                    icon: Icon(
+                        _liest ? Icons.stop_circle : Icons.record_voice_over),
+                    color: widget.farbe,
+                  ),
+                  TextButton(
+                    onPressed: () => _waehlen(o, zoom: 6),
+                    child: const Text('Ansehen'),
+                  ),
+                  const Spacer(),
+                  IconButton(
+                    tooltip: 'Nächste Station',
+                    onPressed: _tourSchritt >= _tourOrte.length - 1
+                        ? null
+                        : () => _tourWeiter(_tourSchritt + 1),
+                    icon: const Icon(Icons.skip_next),
+                    color: widget.farbe,
+                  ),
+                  IconButton(
+                    tooltip: 'Tour beenden',
+                    onPressed: _tourEnde,
+                    icon: const Icon(Icons.close),
+                    color: Colors.white70,
+                  ),
+                ]),
+              ]),
         ),
       ),
     );
@@ -871,7 +887,8 @@ class _KartenTabState extends State<KartenTab>
                 child: Row(children: [
                   _filter(null, 'Alle', Icons.public, widget.farbe),
                   for (final k in widget.kategorien)
-                    if (_anzahl(k.id) > 0) _filter(k.id, k.label, k.icon, k.farbe),
+                    if (_anzahl(k.id) > 0)
+                      _filter(k.id, k.label, k.icon, k.farbe),
                 ]),
               ),
               if (widget.kopfZusatz.isNotEmpty)
@@ -879,7 +896,8 @@ class _KartenTabState extends State<KartenTab>
                   scrollDirection: Axis.horizontal,
                   child: Row(children: [
                     for (final w in widget.kopfZusatz)
-                      Padding(padding: const EdgeInsets.only(right: 8), child: w),
+                      Padding(
+                          padding: const EdgeInsets.only(right: 8), child: w),
                   ]),
                 ),
             ],
@@ -947,8 +965,7 @@ class _KartenTabState extends State<KartenTab>
                           color: Colors.white,
                           fontSize: 17,
                           fontWeight: FontWeight.bold)),
-                  Text(
-                      [art.label, if (o.land.isNotEmpty) o.land].join(' · '),
+                  Text([art.label, if (o.land.isNotEmpty) o.land].join(' · '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(color: art.farbe, fontSize: 14)),

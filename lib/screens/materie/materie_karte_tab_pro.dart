@@ -44,7 +44,8 @@ class MaterieKarteTabPro extends StatelessWidget {
         alteMerkIds: (o) => ['map_${o.name}'],
         kopfZusatz: [
           ActionChip(
-            avatar: const Icon(Icons.folder_open, size: 18, color: Colors.white),
+            avatar:
+                const Icon(Icons.folder_open, size: 18, color: Colors.white),
             label: Text('Akten: ${geheimeOrteBereich.titel}'),
             onPressed: () => Navigator.push<void>(
               context,

@@ -315,14 +315,14 @@ class _KartenVideosState extends State<KartenVideos> {
       for (final id in widget.ids)
         if (id != wahlId)
           if (kartenVideos[id] case final KartenVideo v)
-          YoutubeVideo(
-            videoId: id,
-            title: v.titel,
-            channel: v.kanal,
-            thumbnail: '',
-            published: '',
-            description: '',
-          ),
+            YoutubeVideo(
+              videoId: id,
+              title: v.titel,
+              channel: v.kanal,
+              thumbnail: '',
+              published: '',
+              description: '',
+            ),
     ];
     _pruefen();
   }

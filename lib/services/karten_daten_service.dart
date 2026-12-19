@@ -219,7 +219,8 @@ String? kartenVideoId(String eingabe) {
     id = uri.pathSegments.first;
   } else if (host == 'youtube.com' || host == 'youtube-nocookie.com') {
     id = uri.queryParameters['v'];
-    if (id == null && uri.pathSegments.length >= 2 &&
+    if (id == null &&
+        uri.pathSegments.length >= 2 &&
         ['embed', 'shorts', 'live'].contains(uri.pathSegments.first)) {
       id = uri.pathSegments[1];
     }

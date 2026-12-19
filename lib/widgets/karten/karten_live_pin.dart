@@ -11,7 +11,9 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../services/live_map_pins_service.dart';
 
 Future<void> kartenLivePinSenden(BuildContext context, LatLng latlng,
-  {required WBWorld world, required Color accent, required Color flaeche}) async {
+    {required WBWorld world,
+    required Color accent,
+    required Color flaeche}) async {
   final controller = TextEditingController();
   final messenger = ScaffoldMessenger.of(context);
   final user = Supabase.instance.client.auth.currentUser;
@@ -160,4 +162,3 @@ Future<void> kartenLivePinSenden(BuildContext context, LatLng latlng,
     );
   }
 }
-
