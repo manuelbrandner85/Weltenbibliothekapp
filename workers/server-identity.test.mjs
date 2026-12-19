@@ -10,7 +10,7 @@ import { handleNotificationRoutes } from './src/routes/notifications.js';
 import { handleMediaRoutes, decodeBase64, imageTypeOf, AVATAR_MAX_BYTES } from './src/routes/media.js';
 import { redirectTarget } from './src/routes/misc.js';
 import { askMode } from './src/routes/ai.js';
-import { handleGifRoutes, slimTenorResults } from './src/routes/gif.js';
+import { handleGifRoutes, slimKlipyResults } from './src/routes/gif.js';
 import { handleLivekitRoutes } from './src/routes/livekit.js';
 import { handleGamificationRoutes } from './src/routes/gamification.js';
 import { handleProfileRoutes, publicProfile, ownsProfile } from './src/routes/profile.js';
@@ -284,18 +284,18 @@ test('GIF search without key answers 503', async () => {
 });
 
 test('GIF results are slimmed and the key stays on the server', async () => {
-  const tenor = { results: [{ id: '1', content_description: 'Katze', media_formats: { gif: { url: 'https://media.tenor.com/a.gif', dims: [100, 80] }, tinygif: { url: 'https://media.tenor.com/t.gif', dims: [50, 40] } } }] };
-  const f = stubFetch(() => new Response(JSON.stringify(tenor), { status: 200 }));
+  const klipy = { result: true, data: { data: [{ id: 1, title: 'Katze', file: { md: { gif: { url: 'https://static.klipy.com/a.gif', width: 100, height: 80 } }, sm: { gif: { url: 'https://static.klipy.com/t.gif', width: 50, height: 40 } } } }], current_page: 1, per_page: 50, has_next: false } };
+  const f = stubFetch(() => new Response(JSON.stringify(klipy), { status: 200 }));
   try {
-    const res = await call(handleGifRoutes, '/api/gif/search?q=katze&limit=500', 'GET', { signed: false, env: { ...ENV, TENOR_API_KEY: 'test-key' } });
+    const res = await call(handleGifRoutes, '/api/gif/search?q=katze&limit=500', 'GET', { signed: false, env: { ...ENV, KLIPY_API_KEY: 'test-key' } });
     assert.equal(res.status, 200);
     const data = await res.json();
     assert.equal(data.gifs.length, 1);
-    assert.equal(data.gifs[0].url, 'https://media.tenor.com/a.gif');
+    assert.equal(data.gifs[0].url, 'https://static.klipy.com/a.gif');
     assert.ok(!JSON.stringify(data).includes('test-key'));
-    assert.match(f.seen[0].url, /limit=50(&|$)/);
+    assert.match(f.seen[0].url, /per_page=50(&|$)/);
   } finally { f.restore(); }
-  assert.deepEqual(slimTenorResults(null), []);
+  assert.deepEqual(slimKlipyResults(null), []);
 });
 
 // ── Invitations ──────────────────────────────────────────────────────────

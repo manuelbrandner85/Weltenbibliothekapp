@@ -206,7 +206,7 @@ async function routeRequest(request, env, ctx) {
       if (_r !== NO_MATCH) return _r;
     }
 
-    // GIF search (Tenor) with the key kept on the server.
+    // GIF search (KLIPY) with the key kept on the server.
     {
       const _r = await handleGifRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;

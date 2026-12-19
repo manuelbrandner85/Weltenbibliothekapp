@@ -217,7 +217,8 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
             controller: _searchController,
             style: const TextStyle(color: Colors.white),
             decoration: InputDecoration(
-              hintText: 'GIF suchen...',
+              // KLIPY terms: the search field names KLIPY.
+              hintText: 'KLIPY durchsuchen',
               hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
               prefixIcon: const Icon(Icons.search, color: Colors.white),
               filled: true,
@@ -352,6 +353,17 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
                           );
                         },
                       ),
+          ),
+          // KLIPY attribution wherever its content is shown.
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              'GIFs bereitgestellt von KLIPY',
+              style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.6),
+                fontSize: 12,
+              ),
+            ),
           ),
         ],
       ),
