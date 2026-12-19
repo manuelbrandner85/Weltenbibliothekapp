@@ -498,6 +498,17 @@ class AchievementService {
       ),
 
       Achievement(
+        id: 'weltreisender',
+        name: 'Weltreisender',
+        description: 'Besuche je fünf Orte auf allen vier Weltkarten',
+        icon: '🧭',
+        category: AchievementCategory.explorer,
+        rarity: AchievementRarity.rare,
+        xpReward: 100,
+        maxProgress: 20,
+      ),
+
+      Achievement(
         id: 'golden_portal',
         name: 'Goldenes Portal',
         description: 'Tippe fünfzigmal auf das Portal',

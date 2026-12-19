@@ -35,7 +35,8 @@ class KartenQuelle {
   final String url;
 }
 
-/// A place of the Vorhang and Ursprung maps.
+/// A place of any world map. Vorhang and Ursprung keep their places in this
+/// form, Materie and Energie are read into it by kartenOrtFinden.
 class KartenOrt {
   const KartenOrt({
     required this.name,
@@ -56,6 +57,10 @@ class KartenOrt {
     this.alteNamen = const [],
     this.auch = const [],
     this.imageUrl,
+    this.jahr,
+    this.zeitleiste = const [],
+    this.stichworte = const [],
+    this.bilder = const [],
   });
 
   final String name;
@@ -93,10 +98,23 @@ class KartenOrt {
   final List<String> auch;
   final String? imageUrl;
 
+  /// Year it began or happened, negative before Christ. When null the year
+  /// is read from [founded], see kartenJahr in karten_logik.dart.
+  final int? jahr;
+
+  /// Short time line, each line "year: what happened".
+  final List<String> zeitleiste;
+
+  /// Extra search words.
+  final List<String> stichworte;
+
+  /// More checked pictures after [imageUrl].
+  final List<String> bilder;
+
   bool passt(String suche) {
     final s = suche.trim().toLowerCase();
     if (s.isEmpty) return true;
-    return [name, badge, land, influence, ...leute, ...alteNamen]
+    return [name, badge, land, influence, ...leute, ...alteNamen, ...stichworte]
         .any((t) => t.toLowerCase().contains(s));
   }
 }
