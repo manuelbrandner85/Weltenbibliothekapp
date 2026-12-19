@@ -75,8 +75,7 @@ void main() {
 
   group('ban check without network', () {
     final now = DateTime.utc(2026, 12, 19, 12);
-    UserBanInfo ban({DateTime? expires, bool permanent = false}) =>
-        UserBanInfo(
+    UserBanInfo ban({DateTime? expires, bool permanent = false}) => UserBanInfo(
           userId: 'u',
           username: 'u',
           adminId: 'a',
@@ -139,17 +138,16 @@ void main() {
     test('UTC server time is shown in local time', () {
       final local = DateTime(2026, 12, 17, 9, 5);
       final raw = local.toUtc().toIso8601String();
-      expect(formatChatTime(raw, now: DateTime(2026, 12, 19, 12)), '17.12. 9:05');
+      expect(
+          formatChatTime(raw, now: DateTime(2026, 12, 19, 12)), '17.12. 9:05');
       expect(parseChatTimestamp(raw)!.isUtc, isFalse);
       expect(parseChatTimestamp(raw)!.hour, 9);
     });
 
     test('recent messages show relative time', () {
       final now = DateTime(2026, 12, 19, 12);
-      final raw = now
-          .subtract(const Duration(minutes: 5))
-          .toUtc()
-          .toIso8601String();
+      final raw =
+          now.subtract(const Duration(minutes: 5)).toUtc().toIso8601String();
       expect(formatChatTime(raw, now: now), '5m');
       expect(formatChatTime(null), '');
       expect(formatChatTime('kaputt'), '');
