@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../../data/karten_modell.dart';
 import '../../../services/admin_api_client.dart';
 import '../../../services/karten_daten_service.dart';
+import '../../../widgets/karten/karten_tab.dart' show KartenKategorie;
 import '../../../widgets/karten/karten_welten.dart';
 
 const _bg = Color(0xFF0A0907);
@@ -262,7 +263,7 @@ class _KartenAdminSectionState extends State<KartenAdminSection> {
                     fontSize: 16,
                     fontWeight: FontWeight.bold)),
             Text(
-                '${_welten[v.welt] ?? v.welt} · ${v.kategorie.isEmpty ? 'ohne Kategorie' : v.kategorie} · '
+                '${_welten[v.welt] ?? v.welt} · ${_kategorieName(v)} · '
                 '${v.lat.toStringAsFixed(4)}°, ${v.lng.toStringAsFixed(4)}°',
                 style: TextStyle(color: a, fontSize: 13)),
             const SizedBox(height: 8),
@@ -396,4 +397,18 @@ class _KartenAdminSectionState extends State<KartenAdminSection> {
         ),
     ];
   }
+}
+
+/// Readable category name for Materie and Energie; other maps keep the id.
+String _kategorieName(KartenVorschlag v) {
+  if (v.kategorie.isEmpty) return 'ohne Kategorie';
+  final liste = v.welt == 'materie'
+      ? materieKategorien
+      : v.welt == 'energie'
+          ? energieKategorien
+          : const <KartenKategorie>[];
+  for (final k in liste) {
+    if (k.id == v.kategorie) return k.label;
+  }
+  return v.kategorie;
 }

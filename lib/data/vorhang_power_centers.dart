@@ -600,6 +600,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Atlantik-Brücke',
+    videos: [
+      'qeiCltdg8zU',
+    ],
     badge: 'Atlantik-Brücke',
     founded:
         '1952 in Hamburg, Eric M. Warburg, Marion Gräfin Dönhoff und andere',
@@ -1321,6 +1324,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'BlackRock',
+    videos: [
+      'Hnx5KYva8nQ',
+    ],
     badge: 'BLK',
     founded: '1988 in New York, Larry Fink und sieben Partner',
     influence: 'Geldanlage für Millionen Menschen',
@@ -1412,6 +1418,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Goldman Sachs',
+    videos: [
+      '3KNY_EAp3dU',
+    ],
     badge: 'GS',
     founded: '1869 in New York, Marcus Goldman',
     influence: 'Investmentbank mit Draht zur Politik',
@@ -1705,6 +1714,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'GCHQ',
+    videos: [
+      'ou41KovchUs',
+    ],
     badge: 'GCHQ',
     founded: '1. November 1919 als Government Code and Cypher School',
     influence: 'Britischer Abhördienst',
@@ -2822,6 +2834,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Royal Society',
+    videos: [
+      'LrfSHJiVrug',
+    ],
     badge: 'FRS',
     founded: '28. November 1660 in London',
     influence: 'Wissenschaft',
@@ -3349,6 +3364,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Schweizerische Nationalbank',
+    videos: [
+      'LkenNgjV8wA',
+    ],
     badge: 'SNB',
     founded: '1907 eröffnet, Sitze in Bern und Zürich',
     influence: 'Franken, Devisen, Aktien',
@@ -4027,6 +4045,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Massachusetts Institute of Technology',
+    videos: [
+      'TZgCC6SYh_o',
+    ],
     badge: 'MIT',
     founded: '1861 gegründet, Cambridge bei Boston',
     influence: 'Technik, Rüstung, Forschung',
@@ -4073,6 +4094,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Konrad-Adenauer-Stiftung',
+    videos: [
+      'cBvIZkk_1hg',
+    ],
     badge: 'KAS',
     founded: '1955 gegründet, Sitz in Sankt Augustin und Berlin',
     influence: 'Politische Bildung, Auslandsbüros',
@@ -4112,6 +4136,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Stiftung Wissenschaft und Politik',
+    videos: [
+      'O3oq9yQ3YrY',
+    ],
     badge: 'SWP',
     founded: '1962 gegründet, Sitz in Berlin',
     influence: 'Beratung von Bundestag und Regierung',
@@ -4277,6 +4304,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Ökumenischer Rat der Kirchen',
+    videos: [
+      'D7R_cjngFI4',
+    ],
     badge: 'ÖRK',
     founded: '1948 in Amsterdam gegründet, Sitz in Genf',
     influence: 'Kirchen, Frieden, Entwicklung',

@@ -4,6 +4,138 @@
 import 'karten_modell.dart';
 
 const kartenVideos = <String, KartenVideo>{
+  '2akshZ6gn34': KartenVideo(
+    'Bled und Bleder See mit dem Wohnmobil',
+    'womos',
+  ),
+  'nbeSLcjE_EU': KartenVideo(
+    'Die  berühmten Tempel von Khajuraho  -  Indien',
+    'RLFilm',
+  ),
+  'WnTEDg8UYUA': KartenVideo(
+    'Das größte Rätsel der Kirche: Die Erscheinungen von Fátima | Doku',
+    'Timeline Deutschland',
+  ),
+  'exyW4aRdqSk': KartenVideo(
+    'Schätze der Welt: Uluru, Ayers Rock – Kata Tjuta National Park (Australien) (2003)',
+    'Gandolf Parawang',
+  ),
+  'yT5xBewBuRU': KartenVideo(
+    'DER BERG DES TEUFELS? - Der Devils Tower und seine Geschichte',
+    'AlpenAcademy - Bergsport im Fokus!',
+  ),
+  'OA-q0oQqLow': KartenVideo(
+    'ACONCAGUA - Höhenbergsteigen für Einsteiger? | Berge im Porträt',
+    'AlpenAcademy - Bergsport im Fokus!',
+  ),
+  'gZK1DYwbQT4': KartenVideo(
+    'Ephesos - Weltstadt der Antike',
+    'dokutvnow',
+  ),
+  'T6e7mSDXthM': KartenVideo(
+    'Altötting - Deutschlands berühmtester Marienwallfahrtsort',
+    'M – Film und Medien | Reinhard Marscha Medienproduktion',
+  ),
+  'lrPGknOeghs': KartenVideo(
+    'Tschenstochau (Częstochowa) – Die Schwarze Madonna und das Kloster Jasna Góra',
+    'STIPPVISITEN',
+  ),
+  'Ys7jsKUyqKo': KartenVideo(
+    'Heilige Wunder der Welt | Folge 1: Der Meenakshi-Tempel in Indien | Slice Doku',
+    'Slice Doku',
+  ),
+  'WK0OIVpY7RU': KartenVideo(
+    'Heilige Wunder der Welt | Folge 2: Die Shwedagon-Pagode in Myanmar | Slice Doku',
+    'Slice Doku',
+  ),
+  'SC0Vc4sUnMU': KartenVideo(
+    'Camp Zeist: Der Lockerbie-Prozess | Crazy Borders | ARTE',
+    'ARTEde',
+  ),
+  'hbejJJLpxgU': KartenVideo(
+    'Reich, mächtig, skrupellos - Der Aufstieg Jeffrey Epsteins | auslandsjournal - die doku',
+    'ZDFheute Nachrichten',
+  ),
+  'HCeJfK2LCuc': KartenVideo(
+    'hitec: Was geschah in Tunguska?',
+    'Margaret Blair',
+  ),
+  'BsUR1lHoDNA': KartenVideo(
+    'GEO Reportage - 053 - Die Klinik der Schamanen',
+    '360° - GEO Reportage',
+  ),
+  'faZe1HNDk4I': KartenVideo(
+    'Die Ainu-Kultur in Hokkaido: Vom Upopoy-Museum und dem Marimo-Festival zu den Eingeborenenritualen',
+    'euronews (deutsch)',
+  ),
+  'zaLGonbE8aM': KartenVideo(
+    'Die Jagd nach der Himmelsscheibe: die Fundgeschichte',
+    'Landesmuseum für Vorgeschichte Halle',
+  ),
+  '5VON-fLkqq8': KartenVideo(
+    'Aksum - Vom Ruhm der Könige, Äthiopien | Schätze der Welt',
+    'wocomoDEUTSCH',
+  ),
+  'BzrMttxNTi0': KartenVideo(
+    'Mystisches Lalibela - Weltkulturerbe in Äthiopien (ATMS Vol. 62)',
+    'Auf Tour mit Steve - Reise-Fotografie',
+  ),
+  'endW91ElSsk': KartenVideo(
+    'DOKU Terra X - 48 - König Salomos Goldland - Das Rätsel von Simbabwe',
+    'David Page',
+  ),
+  'tyCnzqcrP08': KartenVideo(
+    'Neurobiologe Jürgen Kornmeier über "Grenzgebiete der Psychologie" - Jung & Naiv: Folge 838',
+    'Jung & Naiv',
+  ),
+  'S-525FiS5VM': KartenVideo(
+    'HeartMath Methode in der Arztpraxis - Erfahrungen aus erster Hand',
+    'HeartMath Deutschland',
+  ),
+  'GGGmypl6I7Y': KartenVideo(
+    'Project Stargate: Die CIA auf Astralreisen',
+    'Alle Zeit der Welt',
+  ),
+  'D7R_cjngFI4': KartenVideo(
+    'Ökumenische Impulse - Weltkirchenrat tagt in Karlsruhe',
+    'Evangelische Landeskirche in Baden',
+  ),
+  'O3oq9yQ3YrY': KartenVideo(
+    '50 Jahre Stiftung Wissenschaft und Politik (SWP)',
+    'SWP Berlin',
+  ),
+  'cBvIZkk_1hg': KartenVideo(
+    '"Inspirierend, persönlich, fördernd" - Einblicke in das Stipendium der Konrad-Adenauer-Stiftung',
+    'onlinekas',
+  ),
+  'TZgCC6SYh_o': KartenVideo(
+    'Das Massachusetts Institute of Technology (MIT)',
+    'erklaerung-und-mehr',
+  ),
+  'LkenNgjV8wA': KartenVideo(
+    'Die Schweizerische Nationalbank - was sie tut und wie sie handelt',
+    'Schweizerische Nationalbank – Banque nationale suisse – Swiss National Bank',
+  ),
+  'LrfSHJiVrug': KartenVideo(
+    'Die wissenschaftliche Revolution: Newton und die Royal Society | EINFACH ERKLÄRT',
+    'StudioEinfach - Wissen, das Klick macht! ',
+  ),
+  'ou41KovchUs': KartenVideo(
+    'ARD Doku: Die "Treasure Map" der NSA und des GCHQ - 29.6.2015',
+    'Rumfunk.Revival',
+  ),
+  '3KNY_EAp3dU': KartenVideo(
+    '[Doku] Goldman Sachs - Eine Bank lenkt die Welt',
+    'jmpout',
+  ),
+  'Hnx5KYva8nQ': KartenVideo(
+    'BlackRock - wie der Investorengigant die Finanzwelt lenkt | DW Nachrichten',
+    'DW Deutsch',
+  ),
+  'qeiCltdg8zU': KartenVideo(
+    'Sigmar Gabriel (Vorsitzender der Atlantik-Brücke e.V.) zur neuen Sicherheitsstrategie der USA',
+    'phoenix',
+  ),
   '-OJQ85v5Blo': KartenVideo(
     'Sagenumwoben: Das Geheimnis des Untersbergs',
     'Bayerischer Rundfunk',

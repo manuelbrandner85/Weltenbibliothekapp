@@ -137,6 +137,9 @@ const allUrsprungSites = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Project Stargate',
+    videos: [
+      'GGGmypl6I7Y',
+    ],
     badge: 'Stargate',
     founded: 'Einheit ab 1978 in Fort Meade, beendet 1995',
     influence: 'Fernwahrnehmung für den Geheimdienst',
@@ -218,6 +221,9 @@ const allUrsprungSites = <KartenOrt>[
   ),
   KartenOrt(
     name: 'HeartMath-Institut',
+    videos: [
+      'S-525FiS5VM',
+    ],
     badge: 'HeartMath',
     founded: '1991 in Boulder Creek, Doc Childre',
     influence: 'Herzschlag, Atem und Gefühl',
@@ -1909,6 +1915,9 @@ const allUrsprungSites = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Groß-Simbabwe',
+    videos: [
+      'endW91ElSsk',
+    ],
     badge: 'Great Zimbabwe',
     founded: 'etwa 1100 bis 1450, bei Masvingo',
     influence: 'Steinstadt im südlichen Afrika',
@@ -1950,6 +1959,9 @@ const allUrsprungSites = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Felsenkirchen von Lalibela',
+    videos: [
+      'BzrMttxNTi0',
+    ],
     badge: 'Lalibela',
     founded: 'um 1200 unter König Lalibela',
     influence: 'Kirchen aus dem Fels geschlagen',
@@ -1989,6 +2001,9 @@ const allUrsprungSites = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Aksum',
+    videos: [
+      '5VON-fLkqq8',
+    ],
     badge: 'Aksum',
     founded: 'ab etwa 100 n. Chr. Hauptstadt eines Reiches, Nordäthiopien',
     influence: 'Stelen, Bundeslade, frühes Christentum',
@@ -2578,6 +2593,9 @@ const allUrsprungSites = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Mittelberg und die Himmelsscheibe von Nebra',
+    videos: [
+      'zaLGonbE8aM',
+    ],
     badge: 'Nebra',
     founded: 'vergraben um 1600 v. Chr., Mittelberg bei Nebra',
     influence: 'Älteste konkrete Darstellung des Himmels',
@@ -2904,6 +2922,9 @@ const allUrsprungSites = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Upopoy der Ainu',
+    videos: [
+      'faZe1HNDk4I',
+    ],
     badge: 'Ainu',
     founded: '2020 eröffnet, am Poroto-See in Shiraoi auf Hokkaidō',
     influence: 'Kultur der Ainu',
@@ -2944,6 +2965,9 @@ const allUrsprungSites = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Schamanen in Tuwa',
+    videos: [
+      'BsUR1lHoDNA',
+    ],
     badge: 'Tuwa',
     founded: 'Gesellschaft Dungur 1993 in Kysyl gegründet',
     influence: 'Kehlgesang, Schamanentum',
@@ -3064,6 +3088,9 @@ const allUrsprungSites = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Institut für Grenzgebiete der Psychologie in Freiburg',
+    videos: [
+      'tyCnzqcrP08',
+    ],
     badge: 'IGPP',
     founded: '1950 von Hans Bender gegründet, Freiburg im Breisgau',
     influence: 'Spuk, Telepathie, Beratung',

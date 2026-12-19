@@ -813,6 +813,9 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Tunguska Explosion - Sibirien',
+    videoUrls: [
+      'HCeJfK2LCuc',
+    ],
     description:
         'Mysteriöse Explosion über Sibirien (30. Juni 1908) - 2.000 km² Wald zerstört, keine Krater',
     detailedInfo:
@@ -2766,6 +2769,9 @@ Worauf sich das stützt
   // Überwachung
   MaterieLocationDetail(
     name: 'NSA Hauptquartier - Fort Meade',
+    videoUrls: [
+      'OuO135_5Rxk',
+    ],
     verbindungen: [
       KartenVerbindung(
         'Golf von Tonkin - Zwischenfall 1964',
@@ -2832,6 +2838,9 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'GCHQ - Cheltenham',
+    videoUrls: [
+      'ou41KovchUs',
+    ],
     verbindungen: [
       KartenVerbindung(
         'Bletchley Park - Enigma-Entschlüsselung',
@@ -3587,6 +3596,9 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Zorro Ranch - Epsteins New Mexico Anwesen',
+    videoUrls: [
+      'hbejJJLpxgU',
+    ],
     description: 'Epsteins große Ranch in New Mexico, verkauft 2023',
     detailedInfo:
         '''Zorro Ranch war Jeffrey Epsteins riesiges Anwesen in New Mexico. Rund 3.000 Hektar gehörten ihm, weiteres Land pachtete er vom Bundesstaat. Die Ranch wurde selten erwähnt, aber Überlebende berichten, dass auch dort Missbrauch stattfand. Laut New York Times erzählte Epstein Bekannten, er wolle dort mit vielen Frauen Kinder zeugen. Dass es dazu kam, ist nicht bekannt.
@@ -4523,6 +4535,9 @@ Worauf sich das stützt
   ),
   MaterieLocationDetail(
     name: 'Lockerbie - Anschlag auf Pan Am 103',
+    videoUrls: [
+      'SC0Vc4sUnMU',
+    ],
     description:
         'Eine Bombe zerstörte am 21. Dezember 1988 ein Flugzeug über Schottland',
     detailedInfo:

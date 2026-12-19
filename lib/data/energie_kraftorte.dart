@@ -1157,6 +1157,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   ),
   EnergieLocationDetail(
     name: 'Aconcagua',
+    videoUrls: [
+      'OA-q0oQqLow',
+    ],
     description: 'Höchster Berg Amerikas und Opferplatz der Inka',
     detailedInfo:
         'Mit 6961 Metern ist er der höchste Berg außerhalb Asiens. Für die Inka waren solche Gipfel der Sitz mächtiger Berggeister. Je näher man ihnen kam, desto größer war die Gabe.\n\n1985 fanden Bergsteiger auf 5167 Metern eine Mauer aus Steinen. Darin lag ein etwa siebenjähriger Junge, in feine Stoffe gehüllt, mit kleinen Figuren aus Gold und Muschel. Er war vor etwa 500 Jahren geopfert worden. Für seine Familie war das nach damaligem Glauben eine Ehre, uns macht es heute traurig.\n\nDas Erbgut des Jungen erzählte Forschern viel darüber, wie die ersten Menschen nach Südamerika kamen. Wer hinaufwill, braucht eine Genehmigung, viel Zeit und gute Gesundheit. Jedes Jahr sterben dort Menschen an Höhe und Kälte.',
@@ -2051,6 +2054,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   ),
   EnergieLocationDetail(
     name: 'Fátima',
+    videoUrls: [
+      'WnTEDg8UYUA',
+    ],
     description: 'Marienwallfahrt seit den Erscheinungen von 1917',
     detailedInfo:
         'Drei Hirtenkinder sagten 1917, ihnen sei sechsmal eine leuchtende Frau erschienen. Am 13. Oktober versammelten sich rund 50.000 Menschen. Viele berichteten, die Sonne habe getanzt und sei auf die Erde zugestürzt, das „Sonnenwunder“.\n\nDie katholische Kirche erkannte die Erscheinungen 1930 an. Fachleute erklären das Sonnenwunder mit Wirkungen auf das Auge beim Blick in die Sonne, Zeugen blieben bei ihrer Schilderung. Heute kommen jedes Jahr Millionen Pilger, viele rutschen auf Knien über den Platz.',
@@ -2092,6 +2098,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   ),
   EnergieLocationDetail(
     name: 'Jasna Góra in Tschenstochau',
+    videoUrls: [
+      'lrPGknOeghs',
+    ],
     description: 'Kloster mit dem Bild der Schwarzen Madonna',
     detailedInfo:
         'Das Kloster der Pauliner bewahrt eine Ikone der Maria mit dunklem Gesicht und zwei Narben auf der Wange. Räuber sollen sie 1430 mit dem Schwert verletzt haben. Für viele Polen ist sie die Königin ihres Landes.\n\n1655 hielt das Kloster einer schwedischen Belagerung stand, was als Wunder galt. In der kommunistischen Zeit war Jasna Góra ein Ort des stillen Widerstands. Jedes Jahr pilgern Hunderttausende zu Fuß aus ganz Polen hierher, manche zwei Wochen lang.',
@@ -2211,6 +2220,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   ),
   EnergieLocationDetail(
     name: 'Shwedagon-Pagode',
+    videoUrls: [
+      'WK0OIVpY7RU',
+    ],
     description: 'Goldene Pagode in Rangun mit Reliquien Buddhas',
     detailedInfo:
         'Die Shwedagon ist fast 100 Meter hoch und mit Tonnen Gold bedeckt. An der Spitze sitzen Tausende Diamanten. Nach der Überlieferung liegen darin acht Haare Buddhas. Historiker setzen den Bau zwischen das 6. und 10. Jahrhundert.\n\nGläubige gehen im Uhrzeigersinn um die Pagode und gießen Wasser über die Figur ihres Wochentags. 1988 und 2007 sammelten sich hier Mönche und Menschen zu Protesten gegen die Militärregierung. Für Myanmar ist die Pagode Herz und Zeichen zugleich.',
@@ -2603,6 +2615,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   ),
   EnergieLocationDetail(
     name: 'Altötting',
+    videoUrls: [
+      'T6e7mSDXthM',
+    ],
     description: 'Gnadenkapelle mit der Schwarzen Madonna, Herz Bayerns',
     detailedInfo:
         'Die achteckige Gnadenkapelle ist eines der ältesten Gotteshäuser Bayerns. 1489 soll ein ertrunkenes Kind nach dem Gebet seiner Mutter vor dem Marienbild wieder lebendig geworden sein. Seitdem kommen Pilger, heute rund eine Million im Jahr.\n\nDie Wände der Kapelle sind mit Tausenden Votivtafeln bedeckt, gemalten Dankesbildern für Rettung aus Not. In silbernen Urnen liegen die Herzen bayerischer Könige. Papst Benedikt XVI. stammte aus der Gegend und kam als Kind oft hierher.',
@@ -2789,6 +2804,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   ),
   EnergieLocationDetail(
     name: 'Devils Tower',
+    videoUrls: [
+      'yT5xBewBuRU',
+    ],
     description: 'Felsturm in Wyoming, heilig für viele Völker der Prärie',
     detailedInfo:
         'Der Turm aus Säulen von Phonolith ragt 265 Meter über das Land. Die Lakota nennen ihn Bärenhütte. Ihre Erzählung sagt, ein Bär habe Mädchen gejagt, der Felsen sei mit ihnen in den Himmel gewachsen und die Kratzspuren des Bären seien die Rillen.\n\n1906 wurde er das erste Nationaldenkmal der USA. Im Juni klettern viele Menschen hinauf, obwohl der Park bittet, das in diesem Monat aus Achtung vor den Zeremonien der Ureinwohner zu lassen. Im Film „Unheimliche Begegnung der dritten Art“ landet hier ein Raumschiff.',
@@ -2928,6 +2946,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   ),
   EnergieLocationDetail(
     name: 'Kata Tjuta',
+    videoUrls: [
+      'exyW4aRdqSk',
+    ],
     description: 'Die vielen Köpfe neben dem Uluru',
     detailedInfo:
         'Kata Tjuta heißt „viele Köpfe“. 36 rote Kuppeln aus Konglomerat stehen nahe dem Uluru in der Wüste. Für die Anangu ist der Ort so heilig, dass vieles darüber nur eingeweihten Männern erzählt werden darf.\n\nDurch das „Tal der Winde“ führt ein Weg zwischen den Kuppeln. Bei Wind singen die Felsen manchmal. Der Ort gehört zum Welterbe Uluru-Kata Tjuta, das die Anangu seit 1985 wieder besitzen und gemeinsam mit dem Staat verwalten.',
@@ -2998,6 +3019,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   ),
   EnergieLocationDetail(
     name: 'Insel im Bleder See',
+    videoUrls: [
+      '2akshZ6gn34',
+    ],
     description: 'Kircheninsel mit Wunschglocke in den Julischen Alpen',
     detailedInfo:
         'Mitten im See liegt die einzige natürliche Insel Sloweniens. Schon vor dem Christentum stand hier ein Heiligtum der Göttin Živa. Heute führt eine Treppe mit 99 Stufen zur Marienkirche. Bräutigame tragen ihre Braut hinauf, so will es der Brauch.\n\nIm Turm hängt eine Wunschglocke. Wer sie läutet, dessen Wunsch soll sich erfüllen. Hinüber kommt man mit den Holzbooten der Pletna-Fahrer, deren Recht seit Kaiserin Maria Theresia an einige Familien vererbt wird.',
@@ -3600,6 +3624,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   ),
   EnergieLocationDetail(
     name: 'Tempel von Khajuraho',
+    videoUrls: [
+      'nbeSLcjE_EU',
+    ],
     description: 'Tempel der Chandella mit Figuren der Liebe',
     detailedInfo:
         'Die Herrscher der Chandella bauten zwischen 950 und 1050 über 80 Tempel, 25 sind erhalten. Die Wände sind voller Figuren: Götter, Tänzerinnen, Musiker und Paare in Umarmung. Die Liebesbilder machten den Ort im Westen berühmt.\n\nSie machen nur einen kleinen Teil der Figuren aus. Gelehrte deuten sie als Zeichen, dass das Weltliche zum Heiligen gehört, manche verbinden sie mit Lehren des Tantra. Ein britischer Offizier fand die überwucherten Tempel 1838 wieder.',
@@ -3635,6 +3662,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   ),
   EnergieLocationDetail(
     name: 'Meenakshi-Tempel',
+    videoUrls: [
+      'Ys7jsKUyqKo',
+    ],
     description: 'Tempelstadt in Madurai mit bunten Tortürmen',
     detailedInfo:
         'Der Tempel in Madurai ist der Göttin Meenakshi und ihrem Gatten Shiva geweiht. 14 Tortürme sind mit Tausenden bunten Figuren bedeckt, der höchste ist über 50 Meter hoch. Jeden Tag kommen bis zu 15.000 Menschen.\n\nJeden Abend tragen Priester Shiva in einer Sänfte zu Meenakshi, damit beide die Nacht zusammen verbringen. Im April feiert die Stadt ihre Hochzeit mit einem großen Fest. Der Tempel ist Mittelpunkt der Stadt, die Straßen sind in Ringen um ihn angelegt.',
@@ -3748,6 +3778,9 @@ final List<EnergieLocationDetail> allEnergieLocations = [
   ),
   EnergieLocationDetail(
     name: 'Ephesos',
+    videoUrls: [
+      'gZK1DYwbQT4',
+    ],
     description: 'Stadt des Artemistempels, eines der sieben Weltwunder',
     detailedInfo:
         'In Ephesos stand der Tempel der Artemis, eines der sieben Weltwunder der Antike. Heute ragt von ihm nur eine Säule aus einem Sumpf. Die Stadt selbst gehört zu den besten erhaltenen Städten der Römer, mit der Fassade der Celsus-Bibliothek und einem Theater für 25.000 Menschen.\n\nDer Apostel Paulus predigte hier, nach christlicher Überlieferung verbrachte Maria ihre letzten Jahre in einem Haus auf dem Berg in der Nähe. Seit 1895 graben österreichische Archäologen in Ephesos.',
