@@ -8,6 +8,8 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../utils/kaninchenbau_markdown_export.dart'; // 📄 C1
+import '../../../services/wissensraum/kb_spurbaum.dart';
+import '../../wissensraum/kb_spuren_screen.dart';
 import '../recherche_tief/tiefer_graben_screen.dart';
 import '../tools/gdelt_tone_screen.dart';
 import '../tools/osint_tools_hub.dart';
@@ -96,10 +98,14 @@ class KaninchenbauScreen extends StatefulWidget {
 
   /// Shown inside the research tab, not as a page of its own.
   final bool embedded;
+
+  /// Saved trail to dig on (item 30); [initialTopic] is a step of it.
+  final KbSpur? spur;
   const KaninchenbauScreen({
     super.key,
     this.initialTopic,
     this.embedded = false,
+    this.spur,
   });
 
   @override
@@ -123,9 +129,13 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
   final Set<String> _savedTopics = {};
   bool _virgilOpen = false;
 
+  // Item 30: every branch of the dig, with sources per step.
+  KbSpur? _spur;
+
   @override
   void initState() {
     super.initState();
+    _spur = widget.spur;
     KbCinemaSettings.instance.load(); // Cinema-Qualitaet laden (persistent)
     if (widget.initialTopic != null && widget.initialTopic!.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -146,6 +156,9 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
 
     // G — im Verlauf speichern
     KbHistoryService.addTopic(t);
+
+    // Item 30: remember the step in the trail tree.
+    _spurSchritt(t);
 
     final state = _ThreadState(topic: t);
     setState(() => _stack.add(state));
@@ -689,12 +702,118 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
 
   void _jumpToBreadcrumb(int index) {
     if (index >= _stack.length - 1) return;
+    _spurQuellen(_stack.last);
     setState(() {
       for (var i = _stack.length - 1; i > index; i--) {
         _stack[i].disposed = true;
         _stack.removeAt(i);
       }
     });
+    _spur?.oeffne(_stack.last.topic);
+    _spurSichern();
+  }
+
+  // ── Item 30: trail tree ────────────────────────────────────────────────
+
+  /// Why a topic was opened, from the cards of the step before.
+  String _grundFuer(String topic) {
+    if (_stack.isEmpty) return '';
+    final vorher = _stack.last;
+    final n = topic.trim().toLowerCase();
+    for (final p in vorher.rabbitPaths) {
+      if (p.query.trim().toLowerCase() == n ||
+          p.label.trim().toLowerCase() == n) {
+        return 'KI-Pfad: ${p.label}';
+      }
+    }
+    if (vorher.relatedTopics.any((r) => r.trim().toLowerCase() == n)) {
+      return 'Verwandtes Thema';
+    }
+    if (vorher.networkNodes.any((x) => x.label.trim().toLowerCase() == n)) {
+      return 'Aus dem Netzwerk';
+    }
+    return 'Eigene Suche';
+  }
+
+  void _spurSchritt(String topic) {
+    if (_stack.isNotEmpty) _spurQuellen(_stack.last);
+    final spur = _spur;
+    if (spur == null || _stack.isEmpty && widget.spur == null) {
+      _spur = KbSpur.neu(topic);
+    } else {
+      spur.oeffne(topic, grund: _grundFuer(topic));
+    }
+    _spurSichern();
+  }
+
+  /// Keeps the sources that were open at a step.
+  void _spurQuellen(_ThreadState s) {
+    final spur = _spur;
+    if (spur == null) return;
+    SpurKnoten? k;
+    for (final x in spur.pfad(spur.aktiv)) {
+      if (x.thema.toLowerCase() == s.topic.toLowerCase()) k = x;
+    }
+    if (k == null) return;
+    final neu = quellenListe([
+      ...k.quellen,
+      for (final q in s.sources) SpurQuelle(q.title, q.url),
+      for (final d in s.documents) SpurQuelle(d.title, d.url),
+      for (final a in s.academicPapers)
+        if (a.url != null) SpurQuelle(a.title, a.url!),
+      for (final f in s.factChecks)
+        if (f.url != null) SpurQuelle('${f.publisher}: ${f.claim}', f.url!),
+    ]);
+    if (neu.isNotEmpty) k.quellen = neu;
+  }
+
+  void _spurSichern() {
+    final spur = _spur;
+    if (spur != null) KbSpurSpeicher.sichern(spur);
+  }
+
+  Future<void> _meineSpuren() async {
+    final wahl = await Navigator.of(context).push<KbSpurWahl>(
+      MaterialPageRoute(builder: (_) => const KbSpurenScreen()),
+    );
+    if (wahl == null || !mounted) return;
+    _spur = wahl.spur..gehe(wahl.knoten.id);
+    final state = _ThreadState(topic: wahl.knoten.thema);
+    setState(() => _stack.add(state));
+    Future.delayed(const Duration(seconds: 3), () {
+      if (mounted && !state.disposed) {
+        setState(() => state.showLoadingOverlay = false);
+      }
+    });
+    _loadCards(state);
+  }
+
+  Future<void> _zeigeSpur() async {
+    final spur = _spur;
+    if (spur == null) return;
+    if (_stack.isNotEmpty) _spurQuellen(_stack.last);
+    _spurSichern();
+    final ziel = await Navigator.of(context).push<SpurKnoten>(
+      MaterialPageRoute(builder: (_) => KbSpurScreen(spur: spur, waehlen: true)),
+    );
+    if (ziel == null || !mounted) return;
+    // Dig on at the chosen step; the tree keeps its way from the start.
+    spur.gehe(ziel.id);
+    setState(() {
+      for (final s in _stack) {
+        s.disposed = true;
+      }
+      _stack.clear();
+    });
+    final state = _ThreadState(topic: ziel.thema);
+    setState(() => _stack.add(state));
+    Future.delayed(const Duration(seconds: 3), () {
+      if (mounted && !state.disposed) {
+        setState(() => state.showLoadingOverlay = false);
+      }
+    });
+    _loadCards(state);
+    _spurSichern();
   }
 
   void _close() {
@@ -702,10 +821,16 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
       Navigator.of(context).maybePop();
     } else {
       HapticFeedback.selectionClick();
+      _spurQuellen(_stack.last);
       setState(() {
         _stack.last.disposed = true;
         _stack.removeLast();
       });
+      if (_stack.isNotEmpty) {
+        _spur?.oeffne(_stack.last.topic);
+      }
+      _spurSichern();
+      if (_stack.isEmpty && widget.spur == null) _spur = null;
     }
   }
 
@@ -840,10 +965,26 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
         world: WBWorld.materie,
         backgroundColor: KbDesign.voidBlack,
         body: _stack.isEmpty
-            ? CinematicIntro(
-                onSubmit: _openThread,
-                showClose: !widget.embedded,
-              )
+            ? Stack(children: [
+                Positioned.fill(
+                  child: CinematicIntro(
+                    onSubmit: _openThread,
+                    showClose: !widget.embedded,
+                  ),
+                ),
+                // Item 30: saved trails with all their branches.
+                Positioned(
+                  top: MediaQuery.of(context).padding.top + 8,
+                  right: 8,
+                  child: TextButton.icon(
+                    onPressed: _meineSpuren,
+                    icon: const Icon(Icons.account_tree_rounded,
+                        color: Colors.white70, size: 20),
+                    label: const Text('Meine Spuren',
+                        style: TextStyle(color: Colors.white70, fontSize: 15)),
+                  ),
+                ),
+              ])
             : _buildThread(_stack.last),
       ),
     );
@@ -862,6 +1003,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
               saved: _savedTopics.contains(s.topic.toLowerCase()),
               onSave: () => _saveCurrentThread(s),
               onExport: () => _exportMarkdown(s),
+              onSpur: _spur == null ? null : _zeigeSpur,
             ),
             Expanded(
               // B — AnimatedSwitcher: Loading-Overlay → Karten

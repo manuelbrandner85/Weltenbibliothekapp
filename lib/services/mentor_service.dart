@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -9,6 +10,7 @@ import 'mentor_kontext.dart';
 import 'mentor_personas.dart'; // 🎭 L1: welt-spezifische Personas
 import 'sqlite_storage_service.dart';
 import 'wissen_service.dart';
+import 'wissensraum/mentor_weg.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 🧠 KI-MENTOR SERVICE — 4 Persönlichkeiten, Groq + Workers AI Fallback
@@ -288,6 +290,10 @@ class MentorService {
     required String world,
     MentorKontextDaten? kontext,
   }) async {
+    // The user's path so far (item 32), taken before this question is added.
+    await MentorWeg.laden();
+    final weg = MentorWeg.fuerMentor();
+    unawaited(MentorWeg.merken(welt: world, titel: message, art: 'gefragt'));
     try {
       final res = await _client
           .post(
@@ -315,6 +321,7 @@ class MentorService {
               // The page the mentor was opened from; the worker answers
               // about it and adds sources from the library memory.
               if (kontext != null) 'kontext': kontext.toJson(),
+              if (weg.isNotEmpty) 'weg': weg,
             }),
           )
           .timeout(const Duration(seconds: 30));
