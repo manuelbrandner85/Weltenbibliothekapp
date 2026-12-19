@@ -38,6 +38,9 @@ test('only own files from the upload route may be sent', () => {
   assert.equal(ownMediaUrl(`${pic}?x=1`, ORIGIN, ME, 'image'), null);
   assert.equal(ownMediaUrl(`${ORIGIN}/api/media/file/media/${ME}/../x.jpg`, ORIGIN, ME, 'image'), null);
   assert.equal(ownMediaUrl('javascript:1', ORIGIN, ME, 'image'), null);
+  // videos are not pictures
+  assert.equal(ownMediaUrl(pic.replace('.jpg', '.mp4'), ORIGIN, ME, 'image'), null);
+  assert.equal(ownMediaUrl(voice.replace('.m4a', '.mp4'), ORIGIN, ME, 'voice'), null);
 });
 
 test('other paths are not handled', async () => {

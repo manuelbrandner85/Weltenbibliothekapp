@@ -48,7 +48,10 @@ export function ownMediaUrl(raw, origin, userId, type) {
   const folder = type === 'voice' ? 'voice' : 'media';
   const prefix = `/api/media/file/${folder}/${userId}/`;
   if (!u.pathname.startsWith(prefix)) return null;
-  if (!/^[0-9a-f-]{36}\.\w{2,4}$/.test(u.pathname.slice(prefix.length))) return null;
+  // Pictures only (no video) and short voice: the extension is set by the
+  // upload route from the real file content.
+  const ext = type === 'voice' ? '(m4a|aac|mp3|ogg|wav|webm)' : '(jpg|png|gif|webp)';
+  if (!new RegExp(`^[0-9a-f-]{36}\\.${ext}$`).test(u.pathname.slice(prefix.length))) return null;
   return u.toString();
 }
 
