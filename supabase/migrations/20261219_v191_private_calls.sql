@@ -61,6 +61,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
                             'avatar', p.avatar_url)
     FROM profiles p
    WHERE p.id = p_id AND NOT COALESCE(p.is_banned, false)
+     AND NOT public.member_blocked(p_id, true)
 $$;
 
 -- Everything the app shows about one call, for one of its members.

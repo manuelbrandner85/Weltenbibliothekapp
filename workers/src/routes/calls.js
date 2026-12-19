@@ -117,12 +117,19 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
     const callId = String(body?.call_id || '');
 
     if (path === '/api/call/start' || path === '/api/call/invite') {
-      if (env.LIVE_GUEST_LIMITER) {
-        const ok = await env.LIVE_GUEST_LIMITER.limit({ key: `call:${me}` });
-        if (!ok.success) return errorResponse('Zu viele Anrufe in kurzer Zeit. Bitte warte eine Minute.', 429);
-      }
       const targets = cleanTargets(body?.to);
       if (targets.length === 0) return errorResponse('Wen möchtest du anrufen?', 400);
+      if (env.LIVE_GUEST_LIMITER) {
+        // Per caller, per network and per person being rung, so nobody can
+        // be rung over and over, also not from many accounts.
+        const ip = request.headers.get('CF-Connecting-IP') || '';
+        const keys = [`call:${me}`, ...(ip ? [`callip:${ip}`] : []),
+          ...targets.map((t) => `callto:${me}:${t}`)];
+        for (const key of keys) {
+          const ok = await env.LIVE_GUEST_LIMITER.limit({ key });
+          if (!ok.success) return errorResponse('Zu viele Anrufe in kurzer Zeit. Bitte warte eine Minute.', 429);
+        }
+      }
       let call;
       if (path === '/api/call/start') {
         call = await rpc(env, 'call_start', { p_me: me, p_targets: targets, p_video: body?.video === true });
