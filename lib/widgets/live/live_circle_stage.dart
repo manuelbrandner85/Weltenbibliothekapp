@@ -13,6 +13,7 @@ import 'dart:math' as math;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../config/wb_design.dart';
+import '../wb/wb_role_badge.dart';
 
 class StageSeat {
   const StageSeat({
@@ -387,6 +388,17 @@ class _Seat extends StatelessWidget {
               left: 0,
               top: 0,
               child: _Count(count: seat.thanks, accent: accent),
+            ),
+          // Role from profiles by the signed identity (crown, shield ...).
+          if (size >= 36)
+            Positioned(
+              left: size * 0.02,
+              bottom: size * 0.02,
+              child: WbUserRoleBadge(
+                identity: seat.identity,
+                size: WbRoleBadgeSize.icon,
+                iconSize: math.max(20, size * 0.2),
+              ),
             ),
         ],
       ),

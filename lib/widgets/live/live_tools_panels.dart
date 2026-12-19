@@ -18,6 +18,7 @@ import '../../services/live_tools.dart';
 import '../../services/live_tools_service.dart';
 import '../../services/manipulation_ai_service.dart';
 import '../../services/manipulation_detector.dart';
+import '../wb/wb_role_badge.dart';
 import '../../screens/shared/lehre_screens.dart' show ladeVolltext;
 
 const _gold = Color(0xFFEBBE3A);
@@ -434,11 +435,18 @@ class _HandRow extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: Text(
-              isMe ? '${person.name} (du)' : person.name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: _strong,
+            child: Row(
+              children: [
+                Flexible(
+                  child: Text(
+                    isMe ? '${person.name} (du)' : person.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: _strong,
+                  ),
+                ),
+                WbUserRoleBadge(identity: person.identity, padding: const EdgeInsets.only(left: 6),),
+              ],
             ),
           ),
           if (canGive && !hasTurn)
@@ -497,11 +505,19 @@ class _PersonRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      isMe ? '${person.name} (du)' : person.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: _strong,
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            isMe ? '${person.name} (du)' : person.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: _strong,
+                          ),
+                        ),
+                        WbUserRoleBadge(
+                            identity: person.identity, padding: const EdgeInsets.only(left: 6),),
+                      ],
                     ),
                     if (tags.isNotEmpty)
                       Text(

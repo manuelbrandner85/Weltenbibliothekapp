@@ -100,6 +100,7 @@ class _ParticipantGrid extends StatelessWidget {
           handRaised: info.hand,
           avatarUrl: info.avatar,
           avatarKey: id.isNotEmpty ? id : allNames[0],
+          identity: id,
           isActiveSpeaker: id.isNotEmpty && activeSpeakers.contains(id),
           quality:
               id.isEmpty ? LiveKitParticipantQuality.unknown : qualityFor(id),
@@ -164,6 +165,7 @@ class _ParticipantGrid extends StatelessWidget {
           handRaised: info.hand,
           avatarUrl: info.avatar,
           avatarKey: id.isNotEmpty ? id : name,
+          identity: id,
           isActiveSpeaker: id.isNotEmpty && activeSpeakers.contains(id),
           quality:
               id.isEmpty ? LiveKitParticipantQuality.unknown : qualityFor(id),
@@ -208,6 +210,9 @@ class _ParticipantTile extends StatefulWidget {
   final String? avatarUrl;
   // Who this is (identity, else name): picks the same figure every time.
   final String avatarKey;
+  // Server-signed LiveKit identity, '' when unknown. Only this picks the
+  // role badge -- never the name, which people choose themselves.
+  final String identity;
   // 📶 B2: Verbindungs-Qualität (für farbigen Punkt oben rechts)
   final LiveKitParticipantQuality quality;
   // 🌌 B3: aktiver Sprecher → animierte Aura um's Tile
@@ -228,6 +233,7 @@ class _ParticipantTile extends StatefulWidget {
     this.handRaised = false,
     this.avatarUrl,
     this.avatarKey = '',
+    this.identity = '',
     this.quality = LiveKitParticipantQuality.unknown,
     this.isActiveSpeaker = false,
     this.onLongPress,
@@ -581,22 +587,37 @@ class _ParticipantTileState extends State<_ParticipantTile>
                 // Name
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Text(
-                    () {
-                      final n = widget.name.trim();
-                      if (widget.isLocal) {
-                        return n.isEmpty ? 'Du' : '$n (Du)';
-                      }
-                      return n.isEmpty ? 'Mitglied' : n;
-                    }(),
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: widget.isSolo ? 16 : 12,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          () {
+                            final n = widget.name.trim();
+                            if (widget.isLocal) {
+                              return n.isEmpty ? 'Du' : '$n (Du)';
+                            }
+                            return n.isEmpty ? 'Mitglied' : n;
+                          }(),
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: widget.isSolo ? 16 : 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                      WbUserRoleBadge(
+                        identity: widget.identity,
+                        size: widget.isSolo
+                            ? WbRoleBadgeSize.compact
+                            : WbRoleBadgeSize.icon,
+                        iconSize: 18,
+                        padding: const EdgeInsets.only(left: 5),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -785,6 +806,14 @@ class _ParticipantTileState extends State<_ParticipantTile>
                         ],
                       ),
                     ),
+                  ),
+                  WbUserRoleBadge(
+                    identity: widget.identity,
+                    size: widget.isSolo
+                        ? WbRoleBadgeSize.compact
+                        : WbRoleBadgeSize.icon,
+                    iconSize: 18,
+                    padding: const EdgeInsets.only(left: 4),
                   ),
                   if (widget.handRaised)
                     const Padding(

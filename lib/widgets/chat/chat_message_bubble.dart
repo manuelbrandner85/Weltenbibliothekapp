@@ -8,6 +8,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../voice_message_player.dart' show ChatVoicePlayer;
+import '../wb/wb_role_badge.dart';
 import 'chat_avatar.dart';
 import 'chat_image_viewer.dart';
 import 'chat_markdown_text.dart';
@@ -197,6 +198,7 @@ class ChatMessageBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final name = msg['username']?.toString() ?? 'Unbekannt';
+    final senderId = (msg['user_id'] ?? msg['userId'])?.toString();
     final radius = style.bubbleRadius(own: own, grouped: grouped);
     final hasQuote = msg['reply_to_id']?.toString().isNotEmpty ?? false;
     final gap = compact ? 1.0 : 2.0;
@@ -245,16 +247,26 @@ class ChatMessageBubble extends StatelessWidget {
           if (!own && !grouped)
             Padding(
               padding: const EdgeInsets.only(bottom: 3),
-              child: Text(
-                name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: style.nameColor,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.2,
-                ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: Text(
+                      name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: style.nameColor,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.2,
+                      ),
+                    ),
+                  ),
+                  // Role from profiles by the sender's id, never from the
+                  // message itself.
+                  WbUserRoleBadge(identity: senderId, padding: const EdgeInsets.only(left: 6),),
+                ],
               ),
             ),
           if (hasQuote)

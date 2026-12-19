@@ -15,6 +15,7 @@ import '../../services/live_stage.dart';
 import '../../services/live_stage_service.dart';
 import '../../services/live_tools.dart' show LivePerson;
 import '../wb/wb_remote_picture.dart';
+import '../wb/wb_role_badge.dart';
 import '../wb/wb_wiki_picture.dart';
 
 const _gold = Color(0xFFEBBE3A);
@@ -842,6 +843,7 @@ class _LiveControlRoomState extends State<LiveControlRoom> {
                   for (final g in guests)
                     _PersonLine(
                       name: g.name,
+                      identity: g.identity,
                       hand: false,
                       action: 'Zurück ins Publikum',
                       icon: Icons.person_remove_rounded,
@@ -858,6 +860,7 @@ class _LiveControlRoomState extends State<LiveControlRoom> {
                     for (final p in candidates.take(12))
                       _PersonLine(
                         name: p.name,
+                        identity: p.identity,
                         hand: p.handUp,
                         action: 'Auf die Bühne',
                         icon: Icons.person_add_rounded,
@@ -1093,6 +1096,7 @@ Future<void> openTikTokLive(BuildContext context) async {
 class _PersonLine extends StatelessWidget {
   const _PersonLine({
     required this.name,
+    this.identity = '',
     required this.hand,
     required this.action,
     required this.icon,
@@ -1100,6 +1104,9 @@ class _PersonLine extends StatelessWidget {
   });
 
   final String name;
+
+  /// Signed LiveKit identity, for the role badge.
+  final String identity;
   final bool hand;
   final String action;
   final IconData icon;
@@ -1116,10 +1123,15 @@ class _PersonLine extends StatelessWidget {
                   size: 18, color: Color(0xFFFFB300)),
             ),
           Expanded(
-            child: PlainText(name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Colors.white, fontSize: 15)),
+            child: Row(children: [
+              Flexible(
+                child: PlainText(name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Colors.white, fontSize: 15)),
+              ),
+              WbUserRoleBadge(identity: identity, padding: const EdgeInsets.only(left: 6),),
+            ]),
           ),
           TextButton.icon(
             style: TextButton.styleFrom(minimumSize: const Size(48, 44)),

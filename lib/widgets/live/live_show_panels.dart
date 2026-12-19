@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../config/wb_design.dart';
 import '../../services/live_show_service.dart';
 import '../../services/live_tools_service.dart';
+import '../wb/wb_role_badge.dart';
 
 void _say(BuildContext context, String? msg) {
   if (msg == null) return;
@@ -284,8 +285,17 @@ class _QuestionRow extends StatelessWidget {
               Text(q.text,
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
               const SizedBox(height: 4),
-              Text(own ? 'Deine Frage' : q.byName,
-                  style: const TextStyle(color: Colors.white54, fontSize: 13)),
+              Row(children: [
+                Flexible(
+                  child: Text(own ? 'Deine Frage' : q.byName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style:
+                          const TextStyle(color: Colors.white54, fontSize: 13)),
+                ),
+                if (!own)
+                  WbUserRoleBadge(identity: q.byIdentity, padding: const EdgeInsets.only(left: 6),),
+              ]),
             ],
           ),
         ),

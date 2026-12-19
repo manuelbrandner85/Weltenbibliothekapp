@@ -17,8 +17,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../providers/livekit_call_provider.dart';
 import '../services/livestream_invite_service.dart';
+import '../services/role_lookup_service.dart';
 import '../services/user_service.dart';
 import 'xp_avatar_ring.dart';
+import 'wb/wb_role_badge.dart';
 import '../utils/wb_network_image.dart';
 import '../screens/shared/private_rooms_screen.dart';
 import '../services/chat/private_room_service.dart' show PrivateRoomMember;
@@ -113,6 +115,9 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
                 DateTime.now().toUtc().difference(dt.toUtc()).inMinutes < 15;
           }
         }
+        // Fresh from profiles: the chat and live badges can use it too.
+        RoleLookupService.instance
+            .seed({res['id']?.toString() ?? '': res['role'] as String?});
         setState(() {
           _userId = res['id']?.toString();
           _avatarUrl = (res['avatar_url'] as String?) ?? _avatarUrl;
@@ -140,21 +145,6 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
     final range = forNext - forLevel;
     if (range <= 0) return 1.0;
     return ((_xp - forLevel) / range).clamp(0.0, 1.0);
-  }
-
-  String _roleBadge(String? role) {
-    switch (role?.toLowerCase().replaceAll('-', '_')) {
-      case 'root_admin':
-        return '👑 Root-Admin';
-      case 'admin':
-        return '🛡️ Admin';
-      case 'moderator':
-        return '⚖️ Moderator';
-      case 'content_editor':
-        return '✏️ Editor';
-      default:
-        return '';
-    }
   }
 
   String _worldLabel(String world) {
@@ -203,7 +193,6 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
   Widget build(BuildContext context) {
     final name =
         (_displayName?.isNotEmpty ?? false) ? _displayName! : widget.username;
-    final badge = _roleBadge(_role);
 
     // Active LiveKit call (if any) -> enables "invite to call".
     final call = ProviderScope.containerOf(context, listen: false)
@@ -303,7 +292,8 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
               if (_xp > 0) _chip('Level $_level', widget.accent),
               if (_world != null && _world!.isNotEmpty)
                 _chip(_worldLabel(_world!), widget.accent),
-              if (badge.isNotEmpty) _chip(badge, widget.accent),
+              if (wbRoleOf(_role) != null)
+                WbRoleBadge(role: _role, size: WbRoleBadgeSize.labelled),
             ],
           ),
           if (_loading)

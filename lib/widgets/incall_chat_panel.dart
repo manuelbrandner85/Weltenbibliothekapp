@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 import '../config/wb_design.dart';
 import '../services/incall_chat_service.dart';
 import 'wb_empty_text.dart';
+import 'wb/wb_role_badge.dart';
 
 class InCallChatPanel extends StatefulWidget {
   final String world;
@@ -278,13 +279,24 @@ class _MessageBubble extends StatelessWidget {
           if (!isLocal)
             Padding(
               padding: const EdgeInsets.only(left: 4, bottom: 2),
-              child: Text(
-                msg.name,
-                style: TextStyle(
-                  color: accent,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: Text(
+                      msg.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: accent,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  // Sender identity comes from LiveKit, never the packet.
+                  WbUserRoleBadge(identity: msg.identity, padding: const EdgeInsets.only(left: 6),),
+                ],
               ),
             ),
           Container(

@@ -14,6 +14,7 @@ import '../../services/calls/livekit_call_media.dart';
 import '../../services/livekit_call_service.dart';
 import '../../services/storage_service.dart';
 import '../../widgets/livekit_mini_bar.dart';
+import '../../widgets/wb/wb_role_badge.dart';
 import 'call_people_sheet.dart';
 
 /// The photo behind every call.
@@ -47,6 +48,9 @@ String callStatusText(CallSession s, DateTime now) {
 /// One person on the screen of a group or video call.
 class CallTileData {
   final String name;
+
+  /// Profile id or LiveKit identity, only for the role badge.
+  final String? userId;
   final String? avatar;
   final lk.VideoTrack? video;
   final bool speaking;
@@ -55,6 +59,7 @@ class CallTileData {
   final String? note;
   const CallTileData({
     required this.name,
+    this.userId,
     this.avatar,
     this.video,
     this.speaking = false,
@@ -66,6 +71,10 @@ class CallTileData {
 /// draw the screen without a call.
 class CallStageData {
   final String title;
+
+  /// Profile id of the one other person in a two-person call, for the
+  /// role badge under the name.
+  final String? peerId;
   final String? avatar;
   final String status;
   final CallPhase phase;
@@ -80,6 +89,7 @@ class CallStageData {
     required this.title,
     required this.status,
     required this.phase,
+    this.peerId,
     this.avatar,
     this.video = false,
     this.micOn = true,
@@ -235,6 +245,7 @@ class _CallScreenState extends ConsumerState<CallScreen> {
       final m = byId[id];
       tiles.add(CallTileData(
         name: m?.name ?? (i < names.length ? names[i] : 'Mitglied'),
+        userId: identity,
         avatar: m?.avatar,
         video: tracks[identity],
         speaking: svc.activeSpeakers.contains(identity),
@@ -242,12 +253,13 @@ class _CallScreenState extends ConsumerState<CallScreen> {
       i++;
     }
     for (final m in others.where((m) => m.rings)) {
-      tiles.add(
-          CallTileData(name: m.name, avatar: m.avatar, note: 'Klingelt …'));
+      tiles.add(CallTileData(
+          name: m.name, userId: m.id, avatar: m.avatar, note: 'Klingelt …'));
     }
     final single = others.length == 1 ? others.first : null;
     return CallStageData(
       title: s.title,
+      peerId: single?.id,
       avatar:
           single?.avatar ?? (s.outgoing ? null : others.firstOrNull?.avatar),
       status: callStatusText(s, DateTime.now()),
@@ -501,6 +513,11 @@ class _Portrait extends StatelessWidget {
                     height: 1.15,
                   ),
                 ),
+              ),
+              WbUserRoleBadge(
+                identity: data.peerId,
+                size: WbRoleBadgeSize.labelled,
+                padding: const EdgeInsets.only(top: 10),
               ),
               const SizedBox(height: 10),
               _StatusLine(data: data),
@@ -772,6 +789,12 @@ class _Tile extends StatelessWidget {
                             shadows: [
                               Shadow(blurRadius: 6, color: Colors.black)
                             ])),
+                  ),
+                  WbUserRoleBadge(
+                    identity: tile.userId,
+                    size: WbRoleBadgeSize.icon,
+                    iconSize: 20,
+                    padding: const EdgeInsets.only(left: 6),
                   ),
                   if (tile.note != null) ...[
                     const SizedBox(width: 6),

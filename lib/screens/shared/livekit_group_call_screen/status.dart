@@ -412,12 +412,22 @@ void _showParticipantSheet(
             const SizedBox(height: 8),
             Padding(
               padding: const EdgeInsets.only(top: 8, bottom: 4),
-              child: Text(name,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  )),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: Text(name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        )),
+                  ),
+                  WbUserRoleBadge(identity: identity, padding: const EdgeInsets.only(left: 6),),
+                ],
+              ),
             ),
             const SizedBox(height: 8),
             // Volume of this voice, only on this phone.
@@ -620,6 +630,7 @@ class _SpeakerView extends StatelessWidget {
               handRaised: mainHand,
               avatarUrl: mainAvatar,
               avatarKey: mainId.isNotEmpty ? mainId : mainName,
+              identity: mainId,
               isActiveSpeaker:
                   mainId.isNotEmpty && activeSpeakers.contains(mainId),
               quality: mainId.isEmpty
@@ -686,6 +697,7 @@ class _SpeakerView extends StatelessWidget {
                       handRaised: hand,
                       avatarUrl: avatar,
                       avatarKey: id.isNotEmpty ? id : name,
+                      identity: id,
                       isActiveSpeaker:
                           id.isNotEmpty && activeSpeakers.contains(id),
                       quality: id.isEmpty
