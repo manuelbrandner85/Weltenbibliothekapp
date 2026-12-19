@@ -196,7 +196,8 @@ class _LiveCircleStageState extends State<LiveCircleStage>
         if (audience.isNotEmpty)
           Positioned.fill(
             child: IgnorePointer(
-              child: CustomPaint(painter: _FloorPainter(accent, size.height * 0.62)),
+              child: CustomPaint(
+                  painter: _FloorPainter(accent, size.height * 0.62)),
             ),
           ),
       ];
@@ -383,7 +384,8 @@ class _Seat extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: focus ? 16 : 14,
-                    fontWeight: seat.isLeader ? FontWeight.w600 : FontWeight.w400,
+                    fontWeight:
+                        seat.isLeader ? FontWeight.w600 : FontWeight.w400,
                     shadows: const [Shadow(color: Colors.black, blurRadius: 6)],
                   ),
                 ),
@@ -408,7 +410,8 @@ class _Badge extends StatelessWidget {
         decoration: BoxDecoration(
           color: color,
           shape: BoxShape.circle,
-          border: Border.all(color: Colors.white.withValues(alpha: 0.85), width: 1),
+          border:
+              Border.all(color: Colors.white.withValues(alpha: 0.85), width: 1),
         ),
         child: Icon(icon, size: size * 0.6, color: Colors.white),
       );
@@ -470,7 +473,8 @@ class _GlowRing extends CustomPainter {
     final glow = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = width * (1.2 + level * 1.6)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, width * (1.5 + level * 2.5))
+      ..maskFilter =
+          MaskFilter.blur(BlurStyle.normal, width * (1.5 + level * 2.5))
       ..color = color.withValues(alpha: 0.35 + 0.35 * level + 0.1 * breath);
     canvas.drawCircle(c, r, glow);
     final line = Paint()
@@ -526,7 +530,8 @@ class _FloorPainter extends CustomPainter {
         Colors.transparent,
       ]).createShader(Rect.fromLTWH(0, top, size.width, 1))
       ..strokeWidth = 1;
-    canvas.drawLine(Offset(size.width * 0.08, top), Offset(size.width * 0.92, top), edge);
+    canvas.drawLine(
+        Offset(size.width * 0.08, top), Offset(size.width * 0.92, top), edge);
   }
 
   @override

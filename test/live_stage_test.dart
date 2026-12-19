@@ -42,8 +42,10 @@ void main() {
     });
 
     test('an unknown mode falls back to open and drops guests', () {
-      final s = LiveStage.fromMetadata(
-          jsonEncode({'mode': 'battle', 'guests': ['a']}));
+      final s = LiveStage.fromMetadata(jsonEncode({
+        'mode': 'battle',
+        'guests': ['a']
+      }));
       expect(s.open, isTrue);
       expect(s.guests, isEmpty);
     });
@@ -118,8 +120,8 @@ void main() {
       expect(s.applyForTest({'kind': 'tour', 'tour': 'spuk', 'index': 0}, 'x'),
           isFalse);
       expect(
-          s.applyForTest({'kind': 'tour', 'tour': 'spuk', 'index': 99999},
-              'lead'),
+          s.applyForTest(
+              {'kind': 'tour', 'tour': 'spuk', 'index': 99999}, 'lead'),
           isFalse);
     });
 
@@ -154,8 +156,7 @@ void main() {
         'guests': ['gast']
       }));
       final line = BoardStroke(
-              id: 'a1', by: '', color: 0, width: 4, points: [0, 0, 1, 1])
-          .toWire();
+          id: 'a1', by: '', color: 0, width: 4, points: [0, 0, 1, 1]).toWire();
       expect(s.applyForTest(line, 'zuschauer'), isFalse);
       expect(s.applyForTest(line, 'gast'), isTrue);
       expect(s.applyForTest(line, 'gast'), isFalse, reason: 'no doubles');
@@ -247,8 +248,7 @@ void main() {
 
     test('summary needs some talk first and sends nothing before', () async {
       var calls = 0;
-      final ai = LiveAssistService(
-          client: MockClient((_) async {
+      final ai = LiveAssistService(client: MockClient((_) async {
         calls++;
         return http.Response('{}', 200);
       }));
@@ -259,8 +259,7 @@ void main() {
 
     test('summary sends the subtitles and returns the answer', () async {
       String? question;
-      final ai = LiveAssistService(
-          client: MockClient((req) async {
+      final ai = LiveAssistService(client: MockClient((req) async {
         question = (jsonDecode(req.body) as Map)['question'] as String;
         return http.Response(jsonEncode({'answer': '- Punkt'}), 200);
       }));
@@ -271,8 +270,7 @@ void main() {
 
     test('translation is cached per line and language', () async {
       var calls = 0;
-      final ai = LiveAssistService(
-          client: MockClient((_) async {
+      final ai = LiveAssistService(client: MockClient((_) async {
         calls++;
         return http.Response(jsonEncode({'translated': 'Hello'}), 200);
       }));

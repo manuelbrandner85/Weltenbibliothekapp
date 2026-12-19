@@ -96,8 +96,8 @@ class _LiveWhiteboardState extends State<LiveWhiteboard> {
                     IconButton(
                       tooltip: 'Letzte eigene Linie zurück',
                       onPressed: stage.undoStroke,
-                      icon: const Icon(Icons.undo_rounded,
-                          color: Colors.white70),
+                      icon:
+                          const Icon(Icons.undo_rounded, color: Colors.white70),
                     ),
                     if (stage.isLeader)
                       IconButton(
@@ -105,8 +105,8 @@ class _LiveWhiteboardState extends State<LiveWhiteboard> {
                         onPressed: () {
                           final m = stage.clearBoard();
                           if (m != null) {
-                            ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-                                SnackBar(content: Text(m)));
+                            ScaffoldMessenger.maybeOf(context)
+                                ?.showSnackBar(SnackBar(content: Text(m)));
                           }
                         },
                         icon: const Icon(Icons.delete_sweep_rounded,
@@ -173,6 +173,7 @@ class BoardPainter extends CustomPainter {
 
   final List<BoardStroke> strokes;
   final List<double> current;
+
   /// Index into [boardColors].
   final int color;
   final double width;

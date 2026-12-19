@@ -801,8 +801,7 @@ class LiveKitCallService extends ChangeNotifier {
         // Talk show / event stage, thanks, tours, board, moments.
         LiveStageService.instance
           ..isAdmin = LiveToolsService.instance.isAdmin
-          ..attachRoom(room, lp2.identity, world,
-              token: () => _currentToken);
+          ..attachRoom(room, lp2.identity, world, token: () => _currentToken);
         LiveShowService.instance
           ..onQuestion = community.noteQuestion
           ..onQuizResult =

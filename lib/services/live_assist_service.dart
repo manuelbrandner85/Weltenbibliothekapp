@@ -93,8 +93,8 @@ class LiveAssistService {
   Future<LiveAssistResult> ask(String question, List<TranscriptLine> lines) {
     final q = question.trim();
     if (q.length < 3) {
-      return Future.value(
-          const LiveAssistResult.fail('Bitte stell eine Frage in ein paar Worten.'));
+      return Future.value(const LiveAssistResult.fail(
+          'Bitte stell eine Frage in ein paar Worten.'));
     }
     final talk = transcriptTail(lines);
     final prompt = talk.isEmpty

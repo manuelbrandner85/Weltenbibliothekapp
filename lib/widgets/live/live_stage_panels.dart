@@ -153,7 +153,8 @@ class LiveStageCards extends StatelessWidget {
               accent: WbDesign.accent(fw),
               icon: Icons.travel_explore_rounded,
               title: 'Weiter in die Welt ${_worldName(fw)}',
-              body: '${stage.forwardByName.isEmpty ? 'Die Leitung' : stage.forwardByName} '
+              body:
+                  '${stage.forwardByName.isEmpty ? 'Die Leitung' : stage.forwardByName} '
                   'lädt alle in ${liveRoomLabel(fw)} ein.',
               actions: [
                 TextButton(
@@ -274,8 +275,8 @@ class _Card extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 4),
-            PlainText(body, maxLines: 4, overflow: TextOverflow.ellipsis,
-                style: _soft()),
+            PlainText(body,
+                maxLines: 4, overflow: TextOverflow.ellipsis, style: _soft()),
             if (actions.isNotEmpty)
               Align(
                 alignment: Alignment.centerRight,
@@ -301,7 +302,8 @@ class _ThanksLine extends StatelessWidget {
       curve: Curves.easeOutCubic,
       builder: (_, v, child) => Opacity(
         opacity: v,
-        child: Transform.translate(offset: Offset(0, 8 * (1 - v)), child: child),
+        child:
+            Transform.translate(offset: Offset(0, 8 * (1 - v)), child: child),
       ),
       child: Container(
         margin: const EdgeInsets.only(bottom: 4),
@@ -406,8 +408,8 @@ class WorldDotPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final r = RRect.fromRectAndRadius(
-        Offset.zero & size, const Radius.circular(6));
+    final r =
+        RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(6));
     canvas.drawRRect(r, Paint()..color = const Color(0xFF0E1A24));
     final grid = Paint()
       ..color = Colors.white.withValues(alpha: 0.12)
@@ -517,8 +519,7 @@ class _LiveTourPanelState extends State<LiveTourPanel> {
                       color: Colors.white,
                       fontSize: 20,
                       fontWeight: FontWeight.w600)),
-              Text(
-                  '${stop.place}${stop.year != null ? ' · ${stop.year}' : ''}',
+              Text('${stop.place}${stop.year != null ? ' · ${stop.year}' : ''}',
                   style: _soft()),
               const SizedBox(height: 10),
               if (stop.photo != null)
@@ -570,8 +571,8 @@ class _LiveTourPanelState extends State<LiveTourPanel> {
                         minimumSize: const Size(48, 48)),
                     onPressed: t.index == 0
                         ? null
-                        : () => _say(
-                            context, stage.showTour(t.tour, t.index - 1)),
+                        : () =>
+                            _say(context, stage.showTour(t.tour, t.index - 1)),
                     icon: const Icon(Icons.chevron_left),
                     label: const Text('Zurück'),
                   ),
@@ -583,8 +584,8 @@ class _LiveTourPanelState extends State<LiveTourPanel> {
                         minimumSize: const Size(48, 48)),
                     onPressed: t.index >= stops.length - 1
                         ? null
-                        : () => _say(
-                            context, stage.showTour(t.tour, t.index + 1)),
+                        : () =>
+                            _say(context, stage.showTour(t.tour, t.index + 1)),
                     icon: const Icon(Icons.chevron_right),
                     label: const Text('Weiter'),
                   ),
@@ -624,8 +625,10 @@ Future<void> showThanksSheet(BuildContext context,
           children: [
             Text('Danke an $name', style: _head),
             const SizedBox(height: 4),
-            Text('Eine Geste für alle sichtbar. Kostet nichts und bringt '
-                'niemandem Punkte.', style: _soft()),
+            Text(
+                'Eine Geste für alle sichtbar. Kostet nichts und bringt '
+                'niemandem Punkte.',
+                style: _soft()),
             const SizedBox(height: 12),
             Wrap(
               spacing: 8,
@@ -753,8 +756,8 @@ class _LiveControlRoomState extends State<LiveControlRoom> {
           final guests = [
             for (final g in s.guests)
               widget.people.firstWhere((p) => p.identity == g,
-                  orElse: () => LivePerson(
-                      identity: g, name: 'Mitglied', joinedAtMs: 0)),
+                  orElse: () =>
+                      LivePerson(identity: g, name: 'Mitglied', joinedAtMs: 0)),
           ];
           final candidates = widget.people
               .where((p) => p.identity != me && !s.guests.contains(p.identity))
@@ -817,8 +820,7 @@ class _LiveControlRoomState extends State<LiveControlRoom> {
                 ]),
               ]),
               if (!s.open)
-                _section(
-                    'Bühne (${s.guests.length}/$maxStageGuests Gäste)',
+                _section('Bühne (${s.guests.length}/$maxStageGuests Gäste)',
                     Icons.groups, [
                   if (guests.isEmpty)
                     Text('Noch niemand auf der Bühne.', style: _soft()),
@@ -880,8 +882,10 @@ class _LiveControlRoomState extends State<LiveControlRoom> {
               ]),
               if (lead)
                 _section('Alle mitnehmen', Icons.travel_explore_rounded, [
-                  Text('Schickt allen eine Einladung in das Live einer '
-                      'anderen Welt.', style: _soft(13)),
+                  Text(
+                      'Schickt allen eine Einladung in das Live einer '
+                      'anderen Welt.',
+                      style: _soft(13)),
                   const SizedBox(height: 6),
                   Wrap(spacing: 8, runSpacing: 8, children: [
                     for (final w in liveWorlds)
@@ -903,8 +907,10 @@ class _LiveControlRoomState extends State<LiveControlRoom> {
                 ]),
               if (lead)
                 _section('Moment merken', Icons.bookmark_add, [
-                  Text('Gemerkte Momente erscheinen in der Aufzeichnung als '
-                      'Sprungmarken.', style: _soft(13)),
+                  Text(
+                      'Gemerkte Momente erscheinen in der Aufzeichnung als '
+                      'Sprungmarken.',
+                      style: _soft(13)),
                   Row(children: [
                     Expanded(
                       child: TextField(
@@ -1020,9 +1026,12 @@ class _LiveControlRoomState extends State<LiveControlRoom> {
                     ),
                   ],
                 ]),
-              _section('Selbst bei TikTok live gehen', Icons.open_in_new_rounded, [
-                Text('Öffnet die TikTok-App (oder die Webseite). Dort startest '
-                    'du dein eigenes LIVE.', style: _soft(13)),
+              _section(
+                  'Selbst bei TikTok live gehen', Icons.open_in_new_rounded, [
+                Text(
+                    'Öffnet die TikTok-App (oder die Webseite). Dort startest '
+                    'du dein eigenes LIVE.',
+                    style: _soft(13)),
                 const SizedBox(height: 6),
                 OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(
@@ -1044,7 +1053,8 @@ class _LiveControlRoomState extends State<LiveControlRoom> {
                         : '${widget.health.weakCount} Leute',
                     warn: widget.health.weakCount > 0),
                 _HealthRow('Bild', widget.health.audioOnly ? 'nur Ton' : 'an'),
-                _HealthRow('Neu verbunden',
+                _HealthRow(
+                    'Neu verbunden',
                     widget.health.reconnects == 0
                         ? 'nein'
                         : '${widget.health.reconnects}-mal',

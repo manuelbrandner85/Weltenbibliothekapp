@@ -122,8 +122,8 @@ class _LiveAssistPanelState extends State<LiveAssistPanel> {
                   textInputAction: TextInputAction.send,
                   onSubmitted: (_) => _run('Antwort',
                       () => _ai.ask(_question.text, widget.transcript.lines)),
-                  decoration: const InputDecoration(
-                      labelText: 'Frage zum Gespräch'),
+                  decoration:
+                      const InputDecoration(labelText: 'Frage zum Gespräch'),
                 ),
               ),
               const SizedBox(width: 8),
@@ -188,7 +188,9 @@ class _LiveAssistPanelState extends State<LiveAssistPanel> {
                       ),
                       TextButton.icon(
                         onPressed: () {
-                          widget.transcript.add('ki', 'KI-Hilfe',
+                          widget.transcript.add(
+                              'ki',
+                              'KI-Hilfe',
                               '${_answerTitle ?? 'Antwort'}: $_answer',
                               DateTime.now());
                           _say('In die Mitschrift übernommen. Dort kannst du '

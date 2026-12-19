@@ -71,9 +71,8 @@ class _CircleViewState extends State<_CircleView> {
       return lk.VideoTrackRenderer(
         video,
         fit: lk.VideoViewFit.cover,
-        mirrorMode: local
-            ? lk.VideoViewMirrorMode.mirror
-            : lk.VideoViewMirrorMode.off,
+        mirrorMode:
+            local ? lk.VideoViewMirrorMode.mirror : lk.VideoViewMirrorMode.off,
       );
     }
     final n = widget.svc.figureOf(identity);
@@ -181,8 +180,8 @@ class _CircleViewState extends State<_CircleView> {
 }
 
 /// Camera zoom and light, for the person who sends a picture.
-Future<void> _showCameraSheet(BuildContext context, LiveKitCallService svc,
-    String world) {
+Future<void> _showCameraSheet(
+    BuildContext context, LiveKitCallService svc, String world) {
   final accent = WbDesign.accent(world);
   return showModalBottomSheet<void>(
     context: context,
@@ -245,8 +244,7 @@ Future<void> _showCameraSheet(BuildContext context, LiveKitCallService svc,
                   ),
                   OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(
-                        foregroundColor:
-                            svc.torchOn ? accent : Colors.white,
+                        foregroundColor: svc.torchOn ? accent : Colors.white,
                         minimumSize: const Size(48, 48)),
                     onPressed:
                         on ? () async => say(await svc.toggleTorch()) : null,

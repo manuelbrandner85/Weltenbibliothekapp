@@ -62,12 +62,16 @@ class LiveStage {
 
   static LiveStage fromMetadata(String? metadata) {
     final m = _decode(metadata);
-    final mode = stageModes.contains(m['mode']) ? m['mode'] as String : stageOpen;
+    final mode =
+        stageModes.contains(m['mode']) ? m['mode'] as String : stageOpen;
     final raw = m['guests'];
     final guests = <String>[];
     if (raw is List) {
       for (final g in raw) {
-        if (g is String && g.isNotEmpty && g.length <= 200 && !guests.contains(g)) {
+        if (g is String &&
+            g.isNotEmpty &&
+            g.length <= 200 &&
+            !guests.contains(g)) {
           guests.add(g);
         }
         if (guests.length >= maxStageGuests) break;
@@ -255,7 +259,9 @@ const liveTours = [
       'Echte Orte mit Spukgeschichten, mit Foto und Karte', 'vorhang'),
   LiveTour('mythen', 'Mythen-Karte',
       'Sagen und Legenden: was erzählt wird und was man weiß', 'ursprung'),
-  LiveTour('zeit', 'Mythen-Zeitstrahl',
+  LiveTour(
+      'zeit',
+      'Mythen-Zeitstrahl',
       'Dieselben Sagen nach Jahr geordnet, wo ein Jahr bekannt ist',
       'ursprung'),
 ];
@@ -269,7 +275,8 @@ LiveTour? tourById(Object? id) {
 
 /// First plausible year (500 to 2099) in [texts], or null.
 int? yearIn(Iterable<String> texts) {
-  final re = RegExp(r'(?<![\d.,])(\d{3,4})(?![\d.,]*\s*(?:Meter|m\b|km|Kilo|Prozent|%))');
+  final re = RegExp(
+      r'(?<![\d.,])(\d{3,4})(?![\d.,]*\s*(?:Meter|m\b|km|Kilo|Prozent|%))');
   for (final t in texts) {
     for (final m in re.allMatches(t)) {
       final y = int.tryParse(m.group(1)!);
@@ -393,7 +400,8 @@ class BoardStroke {
       if (d.isNaN || d < 0 || d > 1) return null;
       pts.add(d);
     }
-    return BoardStroke(id: id, by: by, color: c, width: w.toDouble(), points: pts);
+    return BoardStroke(
+        id: id, by: by, color: c, width: w.toDouble(), points: pts);
   }
 
   Map<String, Object> toWire() => {

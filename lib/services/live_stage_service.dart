@@ -126,6 +126,7 @@ class LiveStageService extends ChangeNotifier {
 
   /// May this phone speak now? Team members are allowed by the server.
   bool get maySpeak => _stage.maySpeak(_me, leaderOf(), staff: isAdmin);
+
   /// Drawing follows the stage rule exactly, so every phone keeps the line.
   bool get mayDraw => _stage.maySpeak(_me, leaderOf());
   bool isGuest(String identity) => _stage.guests.contains(identity);
@@ -287,10 +288,12 @@ class LiveStageService extends ChangeNotifier {
     if (_me == null || identity.isEmpty) return;
     final to = [identity];
     if (isLeader) {
-      if (_forward != null) _send({'kind': 'forward', 'world': _forward!}, to: to);
+      if (_forward != null)
+        _send({'kind': 'forward', 'world': _forward!}, to: to);
       if (_fact != null) _send(_fact!.toWire(), to: to);
       final t = _tour;
-      if (t != null) _send({'kind': 'tour', 'tour': t.tour, 'index': t.index}, to: to);
+      if (t != null)
+        _send({'kind': 'tour', 'tour': t.tour, 'index': t.index}, to: to);
       if (_boardOpen) _send({'kind': 'board', 'open': true}, to: to);
     }
     for (final s in _strokes.where((s) => s.by == _me)) {
@@ -444,7 +447,8 @@ class LiveStageService extends ChangeNotifier {
           .get(Uri.parse('${ApiConfig.workerUrl}/api/livekit/egress/status'))
           .timeout(const Duration(seconds: 8));
       final body = jsonDecode(utf8.decode(res.bodyBytes));
-      _egressReady = res.statusCode == 200 && body is Map && body['ready'] == true;
+      _egressReady =
+          res.statusCode == 200 && body is Map && body['ready'] == true;
     } catch (_) {
       _egressReady = false;
     } finally {
@@ -458,7 +462,8 @@ class LiveStageService extends ChangeNotifier {
     final r = await _post('/api/livekit/recording/start', const {});
     if (r.error != null) return r.error;
     final id = r.body['egressId'];
-    if (id is! String || id.isEmpty) return 'Die Aufnahme ließ sich nicht starten.';
+    if (id is! String || id.isEmpty)
+      return 'Die Aufnahme ließ sich nicht starten.';
     _recordingId = id;
     notifyListeners();
     return null;
@@ -484,7 +489,8 @@ class LiveStageService extends ChangeNotifier {
     });
     if (r.error != null) return r.error;
     final id = r.body['egressId'];
-    if (id is! String || id.isEmpty) return 'Das Mitsenden ließ sich nicht starten.';
+    if (id is! String || id.isEmpty)
+      return 'Das Mitsenden ließ sich nicht starten.';
     _streamId = id;
     notifyListeners();
     return null;
@@ -505,7 +511,8 @@ class LiveStageService extends ChangeNotifier {
 
   Future<_Reply> _post(String path, Map<String, Object> body) async {
     final token = _token?.call() ?? '';
-    if (token.isEmpty) return const _Reply.fail('Du bist gerade nicht im Live.');
+    if (token.isEmpty)
+      return const _Reply.fail('Du bist gerade nicht im Live.');
     if (_busy) return const _Reply.fail('Einen Moment, das Letzte läuft noch.');
     _busy = true;
     notifyListeners();
@@ -534,7 +541,8 @@ class LiveStageService extends ChangeNotifier {
           ? clipText(err, 200)
           : 'Das hat nicht geklappt. Bitte noch einmal.');
     } catch (_) {
-      return const _Reply.fail('Keine Verbindung zum Server. Bitte noch einmal.');
+      return const _Reply.fail(
+          'Keine Verbindung zum Server. Bitte noch einmal.');
     } finally {
       if (httpClient == null) c.close();
       _busy = false;
