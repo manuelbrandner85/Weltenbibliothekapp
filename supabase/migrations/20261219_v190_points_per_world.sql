@@ -61,7 +61,8 @@ BEGIN
   ELSIF p_kind IN ('activity', 'once') THEN
     worth := LEAST(worth, CASE p_kind WHEN 'once' THEN 100 ELSE 20 END,
       300 - COALESCE((SELECT sum(points) FROM public.point_events
-        WHERE profile_id = me AND day = on_day
+        -- The cap goes by the server day, whatever day the phone sends.
+        WHERE profile_id = me AND COALESCE(counted_on, day) = current_date
           AND (key LIKE 'activity:%' OR key LIKE 'once:%')), 0));
     IF p_kind = 'activity' THEN event_key := event_key || ':' || on_day; END IF;
   ELSE
