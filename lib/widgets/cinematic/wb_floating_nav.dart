@@ -7,6 +7,11 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../core/responsive.dart';
 
+/// Label sizes and the brightness of inactive labels in the tab bar.
+const double kNavLabelActiveFontSize = 11;
+const double kNavLabelFontSize = 10.5;
+const double kNavLabelAlpha = 0.75;
+
 @immutable
 class WBFloatingNavItem {
   final IconData icon;
@@ -19,7 +24,7 @@ class WBFloatingNavItem {
 ///
 /// • schwebt 16px über safe area, 20px Margin links/rechts
 /// • aktiver Tab: Pill-Background + Icon + Label-Text
-/// • inaktive Tabs: gedimmter Icon, kein Label (kompakt)
+/// • inaktive Tabs: gedimmter Icon, gut lesbares helles Label
 /// • Hoehe 68 — genug fuer Icon + Label
 /// • Genau ein BackdropFilter — keine zusaetzlichen GPU-Layer
 class WBFloatingNav extends StatelessWidget {
@@ -122,8 +127,10 @@ class _NavTab extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 240),
         curve: Curves.easeOutCubic,
-        margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-        padding: EdgeInsets.symmetric(horizontal: active ? 10 : 6, vertical: 6),
+        // Slim sides leave the label as much width as possible, so long
+        // names like "Community" are not shrunk below the others.
+        margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 4),
         decoration: WBBoxDecoration(
           color: active
               ? palette.primary.withValues(alpha: 0.18)
@@ -158,8 +165,8 @@ class _NavTab extends StatelessWidget {
                 ),
               ),
             ),
-            // Label always visible: active = bold+accent, inactive = small+dim.
-            // Helps users discover what each tab does without tapping.
+            // Label always visible: active = bold + accent, inactive = light
+            // and readable. Helps users see what each tab does without tapping.
             Padding(
               padding: const EdgeInsets.only(top: 3),
               child: FittedBox(
@@ -167,12 +174,14 @@ class _NavTab extends StatelessWidget {
                 child: Text(
                   item.label,
                   style: GoogleFonts.inter(
-                    fontSize: active ? context.rf(9) : context.rf(8),
-                    fontWeight: active ? FontWeight.w600 : FontWeight.w400,
-                    letterSpacing: active ? 0.5 : 0.3,
+                    fontSize: active
+                        ? context.rf(kNavLabelActiveFontSize)
+                        : context.rf(kNavLabelFontSize),
+                    fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                    letterSpacing: 0,
                     color: active
                         ? palette.label
-                        : Colors.white.withValues(alpha: 0.35),
+                        : Colors.white.withValues(alpha: kNavLabelAlpha),
                     height: 1.0,
                   ),
                   maxLines: 1,

@@ -1,8 +1,9 @@
 // 4-Quadrant World-Switcher-Pill für die AppBar in Welt-Screens.
 //
 // Erlaubt schnelles Springen zwischen Materie/Energie/Vorhang/Ursprung
-// ohne den Umweg übers Portal. Aktuelle Welt = großer farbiger Punkt,
-// andere drei = kleiner & gedimmt. Tap auf eine andere Welt =
+// ohne den Umweg übers Portal. Aktuelle Welt = großer farbiger Punkt mit
+// vollem Namen, andere drei = kleinerer Punkt mit gut lesbarem Kurznamen.
+// Tap auf eine andere Welt =
 // pushReplacement auf den entsprechenden Wrapper.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -67,7 +68,7 @@ class WorldSwitcherPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
       decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(20),
@@ -91,13 +92,25 @@ class WorldSwitcherPill extends StatelessWidget {
   }
 }
 
-// Short display names for the world pill labels.
+// Short display names for the other worlds in the pill.
 const Map<String, String> _worldShortNames = {
   'materie': 'Mat.',
   'energie': 'En.',
   'vorhang': 'Vor.',
   'ursprung': 'Ur.',
 };
+
+/// Label under a world dot: the world the user is in carries its full name,
+/// the other three a short one so the pill still fits the head bar.
+String worldPillLabel(String world, {required bool isCurrent}) {
+  if (world.isEmpty) return world;
+  if (isCurrent) return world[0].toUpperCase() + world.substring(1);
+  return _worldShortNames[world] ?? world;
+}
+
+/// Font size of the current world's name and of the other names.
+const double kWorldPillCurrentFontSize = 10.5;
+const double kWorldPillOtherFontSize = 10;
 
 class _WorldDot extends StatelessWidget {
   final String world;
@@ -116,28 +129,31 @@ class _WorldDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = _worldShortNames[world] ?? world;
+    final label = worldPillLabel(world, isCurrent: isCurrent);
+    // Lighter tint of the world color keeps the hue but reads clearly on the
+    // dark glass (the pure blue of Materie is too dim for small text).
+    final labelColor = Color.lerp(color, Colors.white, 0.3)!;
     return Tooltip(
       message: world[0].toUpperCase() + world.substring(1),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(20),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
-                width: isCurrent ? 26 : 18,
-                height: isCurrent ? 26 : 18,
+                width: isCurrent ? 26 : 22,
+                height: isCurrent ? 26 : 22,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: isCurrent
                       ? color.withValues(alpha: 0.85)
-                      : color.withValues(alpha: 0.18),
+                      : color.withValues(alpha: 0.22),
                   border: Border.all(
-                    color: isCurrent ? color : color.withValues(alpha: 0.4),
+                    color: isCurrent ? color : color.withValues(alpha: 0.6),
                     width: isCurrent ? 1.5 : 1,
                   ),
                   boxShadow: isCurrent
@@ -151,20 +167,25 @@ class _WorldDot extends StatelessWidget {
                 ),
                 child: Icon(
                   icon,
-                  size: isCurrent ? 14 : 0,
-                  color: Colors.white,
+                  size: isCurrent ? 14 : 12,
+                  color: isCurrent ? Colors.white : labelColor,
                 ),
               ),
               const SizedBox(height: 2),
               // World name label below the dot for discoverability.
               Text(
                 label,
+                maxLines: 1,
+                softWrap: false,
                 style: GoogleFonts.inter(
-                  fontSize: 7.5,
-                  fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w400,
-                  color:
-                      isCurrent ? color : Colors.white.withValues(alpha: 0.38),
-                  letterSpacing: 0.2,
+                  fontSize: isCurrent
+                      ? kWorldPillCurrentFontSize
+                      : kWorldPillOtherFontSize,
+                  fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w500,
+                  color: isCurrent
+                      ? labelColor
+                      : Colors.white.withValues(alpha: 0.78),
+                  letterSpacing: 0,
                   height: 1.0,
                 ),
               ),
