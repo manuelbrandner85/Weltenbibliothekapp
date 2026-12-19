@@ -1,6 +1,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:audioplayers/audioplayers.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -26,6 +27,12 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
   // Only one voice message plays at a time, as in common messengers.
   static _ChatVoicePlayerState? _active;
 
+  // Playback speed, the same for all voice messages, saved on the phone.
+  static const List<double> speeds = <double>[1.0, 1.5, 2.0];
+  static double _speed = 1.0;
+  static bool _speedLoaded = false;
+  static const String _speedKey = 'voice_speed_v1';
+
   final AudioPlayer _audioPlayer = AudioPlayer();
   bool _isPlaying = false;
   bool _isLoading = false;
@@ -40,6 +47,52 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
     super.initState();
     _totalDuration = widget.duration;
     _setupAudioPlayer();
+    if (!_speedLoaded) {
+      _speedLoaded = true;
+      SharedPreferences.getInstance().then((p) {
+        final v = p.getDouble(_speedKey);
+        if (v != null && speeds.contains(v)) _speed = v;
+        if (mounted) setState(() {});
+      }).catchError((Object _) {});
+    }
+  }
+
+  /// Icon colour on the accent button with enough contrast.
+  Color get _onAccent => widget.accentColor.computeLuminance() > 0.40
+      ? Colors.black
+      : Colors.white;
+
+  static String speedLabel(double v) =>
+      v == 1.0 ? '1×' : (v == 1.5 ? '1,5×' : '2×');
+
+  Future<void> _cycleSpeed() async {
+    final i = speeds.indexOf(_speed);
+    _speed = speeds[(i + 1) % speeds.length];
+    setState(() {});
+    try {
+      if (_isPlaying) await _audioPlayer.setPlaybackRate(_speed);
+      final p = await SharedPreferences.getInstance();
+      await p.setDouble(_speedKey, _speed);
+    } catch (_) {
+      // speed stays for this session
+    }
+  }
+
+  /// Jumps to [fraction] (0 to 1) of the message.
+  Future<void> _seekTo(double fraction) async {
+    final total = _totalDuration;
+    if (total.inMilliseconds <= 0) return;
+    final target = Duration(
+        milliseconds: (total.inMilliseconds * fraction.clamp(0.0, 1.0)).round());
+    try {
+      if (!_isPlaying && _currentPosition == Duration.zero) {
+        await _togglePlayPause();
+      }
+      await _audioPlayer.seek(target);
+      if (mounted) setState(() => _currentPosition = target);
+    } catch (_) {
+      // seeking is optional; playback keeps going
+    }
   }
 
   @override
@@ -108,6 +161,9 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
         } else {
           await _audioPlayer.resume().timeout(const Duration(seconds: 20));
         }
+        if (_speed != 1.0) {
+          await _audioPlayer.setPlaybackRate(_speed).catchError((Object _) {});
+        }
       }
     } catch (e) {
       _audioPlayer.stop().catchError((_) {});
@@ -150,7 +206,12 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
       child: Row(
         children: [
           // Play/Pause Button
-          GestureDetector(
+          Semantics(
+            button: true,
+            label: _isPlaying
+                ? 'Sprachnachricht anhalten'
+                : 'Sprachnachricht abspielen',
+            child: GestureDetector(
             onTap: _togglePlayPause,
             child: Container(
               width: 40,
@@ -160,19 +221,20 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
                 shape: BoxShape.circle,
               ),
               child: _isLoading
-                  ? const Padding(
-                      padding: EdgeInsets.all(10),
+                  ? Padding(
+                      padding: const EdgeInsets.all(10),
                       child: CircularProgressIndicator(
-                        color: Colors.white,
+                        color: _onAccent,
                         strokeWidth: 2,
                       ),
                     )
                   : Icon(
                       _isPlaying ? Icons.pause : Icons.play_arrow,
-                      color: Colors.white,
+                      color: _onAccent,
                       size: 24,
                     ),
             ),
+          ),
           ),
 
           const SizedBox(width: 12),
@@ -183,10 +245,20 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Feature #13: Waveform visualization
-                _WaveformBar(
-                  progress: progress.clamp(0.0, 1.0),
-                  isPlaying: _isPlaying,
-                  accentColor: widget.accentColor,
+                // Tap or drag on the wave to jump in the message.
+                LayoutBuilder(
+                  builder: (_, box) => GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTapDown: (d) =>
+                        _seekTo(d.localPosition.dx / box.maxWidth),
+                    onHorizontalDragUpdate: (d) =>
+                        _seekTo(d.localPosition.dx / box.maxWidth),
+                    child: _WaveformBar(
+                      progress: progress.clamp(0.0, 1.0),
+                      isPlaying: _isPlaying,
+                      accentColor: widget.accentColor,
+                    ),
+                  ),
                 ),
 
                 const SizedBox(height: 4),
@@ -197,16 +269,16 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
                   children: [
                     Text(
                       _formatDuration(_currentPosition),
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 14,
-                        color: Colors.grey.shade600,
+                        color: Colors.white70,
                       ),
                     ),
                     Text(
                       _formatDuration(_totalDuration),
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 14,
-                        color: Colors.grey.shade600,
+                        color: Colors.white70,
                       ),
                     ),
                   ],
@@ -217,11 +289,33 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
 
           const SizedBox(width: 8),
 
-          // Voice Icon
-          Icon(
-            Icons.graphic_eq,
-            color: widget.accentColor,
-            size: 20,
+          // Playback speed: 1x, 1.5x, 2x
+          Semantics(
+            button: true,
+            label: 'Tempo ${speedLabel(_speed)}, tippen zum Ändern',
+            child: InkWell(
+              onTap: _cycleSpeed,
+              borderRadius: BorderRadius.circular(14),
+              child: Container(
+                constraints: const BoxConstraints(minWidth: 44, minHeight: 36),
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                decoration: BoxDecoration(
+                  color: _speed == 1.0
+                      ? Colors.white.withValues(alpha: 0.08)
+                      : widget.accentColor.withValues(alpha: 0.35),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Text(
+                  speedLabel(_speed),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
           ),
         ],
       ),
@@ -260,8 +354,18 @@ class _WaveformBarState extends State<_WaveformBar>
   void initState() {
     super.initState();
     _ctrl = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 800))
-      ..repeat(reverse: true);
+        vsync: this, duration: const Duration(milliseconds: 800));
+    if (widget.isPlaying) _ctrl.repeat(reverse: true);
+  }
+
+  @override
+  void didUpdateWidget(_WaveformBar old) {
+    super.didUpdateWidget(old);
+    if (widget.isPlaying && !_ctrl.isAnimating) {
+      _ctrl.repeat(reverse: true);
+    } else if (!widget.isPlaying && _ctrl.isAnimating) {
+      _ctrl.stop();
+    }
   }
 
   @override
