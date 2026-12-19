@@ -350,10 +350,32 @@ jobs:
             echo " manuell shorebird_release.yml triggern mit entsprechender pubspec)"
           fi
           echo "================================================"
+          # Result per version on the run page, so it is visible without the log.
+          {
+            echo "### Patch je App-Version"
+            for v in $VERSIONS; do
+              case " $FAILED_VERSIONS " in
+                *" $v "*) echo "- ❌ $v" ;;
+                *) echo "- ✅ $v" ;;
+              esac
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
           if [ $SUCCESS_COUNT -eq 0 ]; then
             echo "❌ Kein einziger Patch erfolgreich"
             exit 1
           fi
+          # The newest release is what new installs and most users run. If its
+          # patch fails, the run must be red instead of hiding behind a success
+          # on an older version.
+          case " $FAILED_VERSIONS " in
+            *" $PUBSPEC_V "*)
+              echo "::error::Patch fuer die neueste App-Version $PUBSPEC_V fehlgeschlagen - Nutzer dieser Version bekommen das Update nicht"
+              exit 1 ;;
+          esac
+          # Older versions may fail on purpose after native changes; say so.
+          for v in $FAILED_VERSIONS; do
+            echo "::warning::Aeltere App-Version $v bekommt dieses Update nicht (neue Version installieren)"
+          done
 
       - name: 📝 Patch-Changelog in Supabase schreiben
         env:
