@@ -24,8 +24,8 @@ final t = 'Text mit // drin';''';
             reason: '$sp');
       }
       const html = '<a href="x">Hallo</a><!-- k -->';
-      expect(codeZerlegen(html, CodeSprache.html).map((t) => t.text).join(),
-          html);
+      expect(
+          codeZerlegen(html, CodeSprache.html).map((t) => t.text).join(), html);
     });
 
     test('kinds are recognised', () {
@@ -89,10 +89,24 @@ final t = 'Text mit // drin';''';
     ];
     expect(alle.toSet().length, alle.length, reason: 'ids must be unique');
     for (final id in [
-      'frei_artikel', 'frei_buecher', 'frei_studien', 'freie_studien',
-      'frei_pdf', 'archiv', 'hoerbuecher', 'filme', 'rechner',
-      'bild_bearbeiten', 'bild_verkleinern', 'freistellen', 'wegmalen',
-      'code_bild', 'mockup', 'freie_programme', 'passwort', 'email',
+      'frei_artikel',
+      'frei_buecher',
+      'frei_studien',
+      'freie_studien',
+      'frei_pdf',
+      'archiv',
+      'hoerbuecher',
+      'filme',
+      'rechner',
+      'bild_bearbeiten',
+      'bild_verkleinern',
+      'freistellen',
+      'wegmalen',
+      'code_bild',
+      'mockup',
+      'freie_programme',
+      'passwort',
+      'email',
     ]) {
       expect(alle, contains(id));
     }
@@ -115,8 +129,8 @@ final t = 'Text mit // drin';''';
     test('streaming numbers become links', () {
       final l = parseStreamLinks(
           '{"entities":{"Q1":{"claims":{'
-          '"P1874":[{"mainsnak":{"datavalue":{"value":"70011234"}}}],'
-          '"P6067":[{"mainsnak":{"datavalue":{"value":"das-boot/abc"}}}]}}}}',
+              '"P1874":[{"mainsnak":{"datavalue":{"value":"70011234"}}}],'
+              '"P6067":[{"mainsnak":{"datavalue":{"value":"das-boot/abc"}}}]}}}}',
           'Q1');
       expect(l.map((x) => x.anbieter), ['Netflix', 'ARD Mediathek']);
       expect(l.first.url, 'https://www.netflix.com/title/70011234');

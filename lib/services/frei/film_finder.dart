@@ -27,19 +27,21 @@ class Anbieter {
   /// checked 19.12.2026).
   final String muster;
 
-  String link(String nummer) =>
-      muster.replaceAll(r'$1', Uri.encodeComponent(nummer).replaceAll('%2F', '/'));
+  String link(String nummer) => muster.replaceAll(
+      r'$1', Uri.encodeComponent(nummer).replaceAll('%2F', '/'));
 }
 
 const kAnbieter = <Anbieter>[
   Anbieter('P1874', 'Netflix', r'https://www.netflix.com/title/$1'),
-  Anbieter('P8055', 'Prime Video', r'https://www.amazon.com/gp/video/detail/$1'),
+  Anbieter(
+      'P8055', 'Prime Video', r'https://www.amazon.com/gp/video/detail/$1'),
   Anbieter('P7595', 'Disney+', r'https://www.disneyplus.com/movies/wd/$1'),
   Anbieter('P7596', 'Disney+', r'https://www.disneyplus.com/series/wp/$1'),
   Anbieter('P9586', 'Apple TV', r'https://tv.apple.com/movie/$1'),
   Anbieter('P9751', 'Apple TV', r'https://tv.apple.com/show/$1'),
   Anbieter('P8298', 'HBO Max', r'https://www.hbomax.com/$1'),
-  Anbieter('P13147', 'Paramount+', r'https://www.paramountplus.com/shows/video/$1/'),
+  Anbieter(
+      'P13147', 'Paramount+', r'https://www.paramountplus.com/shows/video/$1/'),
   Anbieter('P7299', 'MUBI', r'https://mubi.com/films/$1'),
   Anbieter('P6466', 'Hulu', r'https://www.hulu.com/movie/$1'),
   Anbieter('P6067', 'ARD Mediathek', r'https://www.ardmediathek.de/video/$1'),
@@ -170,8 +172,8 @@ class FilmFinder {
     }
   }
 
-  Future<List<FilmTitel>> titel(String q) async => parseWikidataSuche(
-      await _hol(
+  Future<List<FilmTitel>> titel(String q) async =>
+      parseWikidataSuche(await _hol(
           'Wikidata',
           _client.get(
               Uri.https('www.wikidata.org', '/w/api.php', {

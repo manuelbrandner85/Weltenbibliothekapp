@@ -54,7 +54,9 @@ String zahlText(double v) {
   final gerundet = stellen > 0
       ? double.parse(v.toStringAsFixed(stellen.clamp(0, 20)))
       : v.roundToDouble();
-  var s = stellen > 0 ? gerundet.toStringAsFixed(stellen.clamp(0, 20)) : gerundet.toStringAsFixed(0);
+  var s = stellen > 0
+      ? gerundet.toStringAsFixed(stellen.clamp(0, 20))
+      : gerundet.toStringAsFixed(0);
   if (s.contains('.')) {
     s = s.replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '');
   }
@@ -143,8 +145,7 @@ final Map<String, Einheit> einheiten = () {
 
   add(['mm2', 'mm²'], const Einheit(_flaeche, 'mm²', 0.000001));
   add(['cm2', 'cm²'], const Einheit(_flaeche, 'cm²', 0.0001));
-  add(['m2', 'm²', 'quadratmeter', 'qm'],
-      const Einheit(_flaeche, 'm²', 1));
+  add(['m2', 'm²', 'quadratmeter', 'qm'], const Einheit(_flaeche, 'm²', 1));
   add(['ar'], const Einheit(_flaeche, 'Ar', 100));
   add(['ha', 'hektar'], const Einheit(_flaeche, 'ha', 10000));
   add(['km2', 'km²', 'quadratkilometer'],
@@ -155,12 +156,10 @@ final Map<String, Einheit> einheiten = () {
       const Einheit(_zeit, 'ms', 0.001));
   add(['s', 'sek', 'sekunde', 'sekunden'], const Einheit(_zeit, 's', 1));
   add(['min', 'minute', 'minuten'], const Einheit(_zeit, 'Minuten', 60));
-  add(['h', 'std', 'stunde', 'stunden'],
-      const Einheit(_zeit, 'Stunden', 3600));
+  add(['h', 'std', 'stunde', 'stunden'], const Einheit(_zeit, 'Stunden', 3600));
   add(['d', 'tag', 'tage', 'tagen'], const Einheit(_zeit, 'Tage', 86400));
   add(['woche', 'wochen'], const Einheit(_zeit, 'Wochen', 604800));
-  add(['monat', 'monate', 'monaten'],
-      const Einheit(_zeit, 'Monate', 2629746));
+  add(['monat', 'monate', 'monaten'], const Einheit(_zeit, 'Monate', 2629746));
   add(['jahr', 'jahre', 'jahren'], const Einheit(_zeit, 'Jahre', 31556952));
 
   add(['km/h', 'kmh', 'stundenkilometer'],
@@ -188,8 +187,7 @@ final Map<String, Einheit> einheiten = () {
   add(['kj', 'kilojoule'], const Einheit(_energie, 'kJ', 1000));
   add(['kcal', 'kalorien', 'kilokalorien'],
       const Einheit(_energie, 'kcal', 4184));
-  add(['wh', 'wattstunde', 'wattstunden'],
-      const Einheit(_energie, 'Wh', 3600));
+  add(['wh', 'wattstunde', 'wattstunden'], const Einheit(_energie, 'Wh', 3600));
   add(['kwh', 'kilowattstunde', 'kilowattstunden'],
       const Einheit(_energie, 'kWh', 3600000));
   return m;
@@ -269,7 +267,8 @@ class _Parser {
         links = _Zahl(links.wert * _potenz().wert);
       } else if (_ist('/') || _ist('÷') || _ist(':')) {
         final r = _potenz().wert;
-        if (r == 0) throw const RechenFehler('Durch null kann man nicht teilen.');
+        if (r == 0)
+          throw const RechenFehler('Durch null kann man nicht teilen.');
         links = _Zahl(links.wert / r);
       } else if (i < s.length && (s[i] == '(' || _buchstabe(s[i]))) {
         // "2(3+4)" or "2pi": implicit multiplication.
@@ -313,8 +312,7 @@ class _Parser {
     }
   }
 
-  static bool _buchstabe(String c) =>
-      RegExp(r'[a-zA-Zäöüπ√]').hasMatch(c);
+  static bool _buchstabe(String c) => RegExp(r'[a-zA-Zäöüπ√]').hasMatch(c);
 
   _Zahl _grund() {
     _leer();
@@ -366,7 +364,8 @@ class _Parser {
       t = t.replaceAll(',', '.');
     }
     final v = double.tryParse(t);
-    if (v == null) throw RechenFehler('„${s.substring(start, i)}“ ist keine Zahl.');
+    if (v == null)
+      throw RechenFehler('„${s.substring(start, i)}“ ist keine Zahl.');
     // Scientific notation "3e8".
     if (i < s.length &&
         (s[i] == 'e' || s[i] == 'E') &&

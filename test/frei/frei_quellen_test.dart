@@ -29,7 +29,8 @@ const _openAlex = '''{"results":[
 {"title":"","doi":"https://doi.org/10.1/y"}
 ]}''';
 
-const _doaj = '''{"results":[{"bibjson":{"title":"Offener Artikel","year":"2020",
+const _doaj =
+    '''{"results":[{"bibjson":{"title":"Offener Artikel","year":"2020",
  "journal":{"title":"Zeitschrift"},
  "author":[{"name":"Bea"}],
  "link":[{"url":"https://z.org/a","type":"fulltext","content_type":"HTML"},{"url":"https://z.org/a.pdf","type":"fulltext","content_type":"PDF"}],
@@ -50,7 +51,8 @@ const _archive = '''{"response":{"docs":[
 
 void main() {
   test('doiAus finds DOIs in links and text', () {
-    expect(doiAus('https://doi.org/10.1038/nature12373'), '10.1038/nature12373');
+    expect(
+        doiAus('https://doi.org/10.1038/nature12373'), '10.1038/nature12373');
     expect(doiAus('Siehe 10.1000/xyz123.'), '10.1000/xyz123');
     expect(doiAus('https://example.org/artikel'), isNull);
   });
@@ -62,7 +64,8 @@ void main() {
     expect(t.first.autor, 'Johann Wolfgang von Goethe');
     expect(t.first.lesen, 'https://www.gutenberg.org/ebooks/2229.html.images');
     expect(t.last.autor, '');
-    expect(() => parseGutenbergOpds('<kaputt'), throwsA(isA<FreiQuelleFehler>()));
+    expect(
+        () => parseGutenbergOpds('<kaputt'), throwsA(isA<FreiQuelleFehler>()));
   });
 
   test('Open Library: only free or borrowable books', () {
@@ -114,7 +117,8 @@ void main() {
     expect(f.pdf, 'https://r.org/p.pdf');
     expect(f.ort, 'in einer öffentlichen Sammlung');
     expect(f.fassung, startsWith('Angenommene'));
-    expect(parseUnpaywall('{"is_oa":false,"best_oa_location":null}').frei, isFalse);
+    expect(parseUnpaywall('{"is_oa":false,"best_oa_location":null}').frei,
+        isFalse);
 
     final k = parseWayback('{"archived_snapshots":{"closest":{"available":true,'
         '"url":"http://web.archive.org/web/20200102030405/https://x.org",'
@@ -133,7 +137,8 @@ void main() {
   });
 
   test('combined search keeps working when one source fails', () async {
-    final s = FreiQuellenService(client: MockClient((_) async => http.Response('', 500)));
+    final s = FreiQuellenService(
+        client: MockClient((_) async => http.Response('', 500)));
     const a = FreiTreffer(
         titel: 'A1', quelle: 'A', link: 'https://a/1', art: FreiArt.buch);
     const a2 = FreiTreffer(

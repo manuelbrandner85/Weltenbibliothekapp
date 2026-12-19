@@ -87,7 +87,8 @@ void main() {
   });
 
   test('tapping removes only the touched area', () {
-    final r = freistellen(FreistellAuftrag(_testBild(), 30, punktX: 20, punktY: 15));
+    final r =
+        freistellen(FreistellAuftrag(_testBild(), 30, punktX: 20, punktY: 15));
     expect(_px(r, 20, 15)[3], 0);
     expect(_px(r, 1, 1)[3], 255);
   });

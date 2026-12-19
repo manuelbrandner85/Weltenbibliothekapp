@@ -22,21 +22,25 @@ Future<Uint8List?> bildVonRahmen(GlobalKey key, {double pixelRatio = 3}) async {
   return data?.buffer.asUint8List();
 }
 
-Future<void> _exportieren(BuildContext context, GlobalKey key, String name) async {
+Future<void> _exportieren(
+    BuildContext context, GlobalKey key, String name) async {
   final messenger = ScaffoldMessenger.maybeOf(context);
   final png = await bildVonRahmen(key);
   if (!context.mounted) return;
   if (png == null) {
     messenger?.showSnackBar(const SnackBar(
-        content: Text('Das Bild ließ sich nicht erstellen. Bitte noch einmal.')));
+        content:
+            Text('Das Bild ließ sich nicht erstellen. Bitte noch einmal.')));
     return;
   }
-  await freiTeilen(context, png, '${name}_${DateTime.now().millisecondsSinceEpoch}.png');
+  await freiTeilen(
+      context, png, '${name}_${DateTime.now().millisecondsSinceEpoch}.png');
 }
 
 Widget _abschnitt(String text) => Padding(
       padding: const EdgeInsets.fromLTRB(2, 6, 2, 8),
-      child: Text(text, style: const TextStyle(color: kFreiLeise, fontSize: 14)),
+      child:
+          Text(text, style: const TextStyle(color: kFreiLeise, fontSize: 14)),
     );
 
 // ---------------------------------------------------------------------------
@@ -64,12 +68,12 @@ const _dunkleFarben = {
 };
 
 const kCodeStile = <CodeStil>[
-  CodeStil('Nacht', [Color(0xFF4C2A85), Color(0xFF1B6FD8)],
-      Color(0xF0151821), _dunkleFarben),
+  CodeStil('Nacht', [Color(0xFF4C2A85), Color(0xFF1B6FD8)], Color(0xF0151821),
+      _dunkleFarben),
   CodeStil('Abendrot', [Color(0xFFFF7A59), Color(0xFFD9327B)],
       Color(0xF0191317), _dunkleFarben),
-  CodeStil('Wald', [Color(0xFF1E5631), Color(0xFF6DB37E)],
-      Color(0xF0121A15), _dunkleFarben),
+  CodeStil('Wald', [Color(0xFF1E5631), Color(0xFF6DB37E)], Color(0xF0121A15),
+      _dunkleFarben),
   CodeStil('Schlicht', [Color(0xFF202124), Color(0xFF202124)],
       Color(0xFF111214), _dunkleFarben),
   CodeStil(
@@ -125,8 +129,8 @@ class CodeBild extends StatelessWidget {
   Widget build(BuildContext context) {
     final teile = codeZerlegen(code, sprache);
     final zeilen = '\n'.allMatches(code).length + 1;
-    final stilText = TextStyle(
-        fontFamily: 'monospace', fontSize: schrift, height: 1.5);
+    final stilText =
+        TextStyle(fontFamily: 'monospace', fontSize: schrift, height: 1.5);
     return Container(
       padding: EdgeInsets.all(abstand),
       decoration: BoxDecoration(
@@ -142,7 +146,9 @@ class CodeBild extends StatelessWidget {
           borderRadius: BorderRadius.circular(10),
           boxShadow: const [
             BoxShadow(
-                color: Color(0x66000000), blurRadius: 24, offset: Offset(0, 10)),
+                color: Color(0x66000000),
+                blurRadius: 24,
+                offset: Offset(0, 10)),
           ],
         ),
         padding: const EdgeInsets.fromLTRB(16, 14, 18, 18),
@@ -198,7 +204,8 @@ class CodeBild extends StatelessWidget {
                 Flexible(
                   child: Text.rich(
                     TextSpan(
-                      style: stilText.copyWith(color: stil.farben[CodeArt.normal]),
+                      style:
+                          stilText.copyWith(color: stil.farben[CodeArt.normal]),
                       children: [
                         for (final t in teile)
                           TextSpan(
@@ -356,8 +363,8 @@ class _CodeBildToolState extends State<CodeBildTool> {
                 value: _nummern,
                 onChanged: (v) => setState(() => _nummern = v),
               ),
-              _Schieber('Rand', _abstand, 8, 64,
-                  (v) => setState(() => _abstand = v)),
+              _Schieber(
+                  'Rand', _abstand, 8, 64, (v) => setState(() => _abstand = v)),
               _Schieber('Schrift', _schrift, 10, 22,
                   (v) => setState(() => _schrift = v)),
             ],
@@ -618,7 +625,10 @@ class MockupBild extends StatelessWidget {
                 child: _inhalt(BoxFit.cover),
               ),
               // Two strips of tape hold the poster on the wall.
-              for (final a in const [Alignment(-0.85, -1.02), Alignment(0.85, -1.02)])
+              for (final a in const [
+                Alignment(-0.85, -1.02),
+                Alignment(0.85, -1.02)
+              ])
                 Align(
                   alignment: a,
                   child: Transform.rotate(
@@ -638,7 +648,8 @@ class MockupBild extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final breit = rahmen == MockupRahmen.laptop || rahmen == MockupRahmen.browser;
+    final breit =
+        rahmen == MockupRahmen.laptop || rahmen == MockupRahmen.browser;
     return AspectRatio(
       aspectRatio: 1,
       child: Container(

@@ -102,12 +102,14 @@ class FreiErklaerung extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: Text(text,
-            style: const TextStyle(color: kFreiLeise, fontSize: 15, height: 1.45)),
+            style:
+                const TextStyle(color: kFreiLeise, fontSize: 15, height: 1.45)),
       );
 }
 
 class FreiMeldung extends StatelessWidget {
-  const FreiMeldung(this.text, {super.key, this.farbe = kFreiFehler, this.icon});
+  const FreiMeldung(this.text,
+      {super.key, this.farbe = kFreiFehler, this.icon});
   final String text;
   final Color farbe;
   final IconData? icon;
@@ -237,8 +239,8 @@ Future<void> freiExtern(BuildContext context, String url) async {
     }
   }
   if (!ok) {
-    messenger?.showSnackBar(const SnackBar(
-        content: Text('Die Seite ließ sich nicht öffnen.')));
+    messenger?.showSnackBar(
+        const SnackBar(content: Text('Die Seite ließ sich nicht öffnen.')));
   }
 }
 
@@ -359,7 +361,8 @@ Future<void> freiTeilen(BuildContext context, Uint8List bytes, String name,
   final messenger = ScaffoldMessenger.maybeOf(context);
   try {
     if (kIsWeb) {
-      await Share.shareXFiles([XFile.fromData(bytes, mimeType: mime, name: name)]);
+      await Share.shareXFiles(
+          [XFile.fromData(bytes, mimeType: mime, name: name)]);
       return;
     }
     final dir = await getTemporaryDirectory();
@@ -385,8 +388,7 @@ class FreiBildLeer extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20, 28, 20, 20),
         child: Column(
           children: [
-            const Icon(Icons.add_photo_alternate,
-                color: kFreiLeise, size: 44),
+            const Icon(Icons.add_photo_alternate, color: kFreiLeise, size: 44),
             const SizedBox(height: 12),
             Text(text,
                 textAlign: TextAlign.center,

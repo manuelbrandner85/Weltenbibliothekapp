@@ -47,8 +47,8 @@ void main() {
   });
 
   test('a password not in the list gives 0', () async {
-    final client = MockClient((_) async => http.Response(
-        '0018A45C4D1DEF81644B54AB7F969B88D65:10', 200));
+    final client = MockClient((_) async =>
+        http.Response('0018A45C4D1DEF81644B54AB7F969B88D65:10', 200));
     expect(await PasswortCheck(client: client).pruefen('x9!Lq#2vTz'), 0);
   });
 

@@ -4,7 +4,8 @@
 // marked, a free tool built into this app). Last checked 19.12.2026.
 
 class FreiesProgramm {
-  const FreiesProgramm(this.name, this.was, this.lizenz, this.geraete, this.url);
+  const FreiesProgramm(
+      this.name, this.was, this.lizenz, this.geraete, this.url);
   final String name;
 
   /// One simple sentence what it does better or differently.
@@ -65,65 +66,125 @@ const kFreieProgramme = <ProgrammEintrag>[
   ProgrammEintrag('Have I Been Pwned', 'In dieser App', [], inApp: 'passwort'),
 
   ProgrammEintrag('Microsoft Office', 'Büro', [
-    FreiesProgramm('LibreOffice', 'Texte, Tabellen und Präsentationen, öffnet '
-        'auch Word- und Excel-Dateien.', 'MPL', 'Windows, Mac, Linux',
+    FreiesProgramm(
+        'LibreOffice',
+        'Texte, Tabellen und Präsentationen, öffnet '
+            'auch Word- und Excel-Dateien.',
+        'MPL',
+        'Windows, Mac, Linux',
         'https://de.libreoffice.org'),
-    FreiesProgramm('ONLYOFFICE', 'Sieht aus wie Office und hält das Format '
-        'von Word-Dateien sehr genau.', 'AGPL', 'Windows, Mac, Linux, Android',
+    FreiesProgramm(
+        'ONLYOFFICE',
+        'Sieht aus wie Office und hält das Format '
+            'von Word-Dateien sehr genau.',
+        'AGPL',
+        'Windows, Mac, Linux, Android',
         'https://www.onlyoffice.com/de'),
   ]),
-  ProgrammEintrag('Adobe Photoshop', 'Bilder', [
-    FreiesProgramm('GIMP', 'Bildbearbeitung mit Ebenen, Masken und Filtern.',
-        'GPL', 'Windows, Mac, Linux', 'https://www.gimp.org'),
-    FreiesProgramm('Krita', 'Zum Malen und Zeichnen, mit vielen Pinseln.',
-        'GPL', 'Windows, Mac, Linux, Android-Tablets', 'https://krita.org/de/'),
-  ], inApp: 'bild_bearbeiten'),
+  ProgrammEintrag(
+      'Adobe Photoshop',
+      'Bilder',
+      [
+        FreiesProgramm(
+            'GIMP',
+            'Bildbearbeitung mit Ebenen, Masken und Filtern.',
+            'GPL',
+            'Windows, Mac, Linux',
+            'https://www.gimp.org'),
+        FreiesProgramm(
+            'Krita',
+            'Zum Malen und Zeichnen, mit vielen Pinseln.',
+            'GPL',
+            'Windows, Mac, Linux, Android-Tablets',
+            'https://krita.org/de/'),
+      ],
+      inApp: 'bild_bearbeiten'),
   ProgrammEintrag('Adobe Lightroom', 'Bilder', [
-    FreiesProgramm('darktable', 'Entwickelt Fotos aus dem RAW-Format der '
-        'Kamera, ohne das Original zu ändern.', 'GPL', 'Windows, Mac, Linux',
+    FreiesProgramm(
+        'darktable',
+        'Entwickelt Fotos aus dem RAW-Format der '
+            'Kamera, ohne das Original zu ändern.',
+        'GPL',
+        'Windows, Mac, Linux',
         'https://www.darktable.org'),
-    FreiesProgramm('RawTherapee', 'Ebenfalls für RAW-Fotos, sehr genaue '
-        'Farbsteuerung.', 'GPL', 'Windows, Mac, Linux',
+    FreiesProgramm(
+        'RawTherapee',
+        'Ebenfalls für RAW-Fotos, sehr genaue '
+            'Farbsteuerung.',
+        'GPL',
+        'Windows, Mac, Linux',
         'https://www.rawtherapee.com'),
   ]),
   ProgrammEintrag('Adobe Illustrator', 'Grafik', [
-    FreiesProgramm('Inkscape', 'Zeichnet Logos und Grafiken als Vektoren '
-        '(SVG), die beim Vergrößern scharf bleiben.', 'GPL',
-        'Windows, Mac, Linux', 'https://inkscape.org/de/'),
+    FreiesProgramm(
+        'Inkscape',
+        'Zeichnet Logos und Grafiken als Vektoren '
+            '(SVG), die beim Vergrößern scharf bleiben.',
+        'GPL',
+        'Windows, Mac, Linux',
+        'https://inkscape.org/de/'),
   ]),
   ProgrammEintrag('Figma und Canva', 'Grafik', [
-    FreiesProgramm('Penpot', 'Gestalten von Webseiten und Apps im Browser, '
-        'auch gemeinsam.', 'MPL', 'Browser, eigener Server möglich',
+    FreiesProgramm(
+        'Penpot',
+        'Gestalten von Webseiten und Apps im Browser, '
+            'auch gemeinsam.',
+        'MPL',
+        'Browser, eigener Server möglich',
         'https://penpot.app'),
   ]),
   ProgrammEintrag('Adobe InDesign', 'Grafik', [
-    FreiesProgramm('Scribus', 'Setzt Zeitungen, Flyer und Bücher für den '
-        'Druck.', 'GPL', 'Windows, Mac, Linux', 'https://www.scribus.net'),
+    FreiesProgramm(
+        'Scribus',
+        'Setzt Zeitungen, Flyer und Bücher für den '
+            'Druck.',
+        'GPL',
+        'Windows, Mac, Linux',
+        'https://www.scribus.net'),
   ]),
   ProgrammEintrag('Adobe Premiere', 'Video', [
     FreiesProgramm('Kdenlive', 'Videoschnitt mit vielen Spuren und Effekten.',
         'GPL', 'Windows, Mac, Linux', 'https://kdenlive.org/de/'),
-    FreiesProgramm('Shotcut', 'Einfacher Videoschnitt, kann fast jedes '
-        'Format.', 'GPL', 'Windows, Mac, Linux', 'https://shotcut.org'),
+    FreiesProgramm(
+        'Shotcut',
+        'Einfacher Videoschnitt, kann fast jedes '
+            'Format.',
+        'GPL',
+        'Windows, Mac, Linux',
+        'https://shotcut.org'),
   ]),
   ProgrammEintrag('Camtasia', 'Video', [
     FreiesProgramm('OBS Studio', 'Nimmt den Bildschirm auf und sendet live.',
         'GPL', 'Windows, Mac, Linux', 'https://obsproject.com/de'),
   ]),
   ProgrammEintrag('Adobe Audition', 'Ton', [
-    FreiesProgramm('Audacity', 'Nimmt Ton auf, schneidet ihn und entfernt '
-        'Rauschen.', 'GPL', 'Windows, Mac, Linux',
+    FreiesProgramm(
+        'Audacity',
+        'Nimmt Ton auf, schneidet ihn und entfernt '
+            'Rauschen.',
+        'GPL',
+        'Windows, Mac, Linux',
         'https://www.audacityteam.org'),
     FreiesProgramm('Ardour', 'Ein ganzes Tonstudio mit Mischpult.', 'GPL',
         'Windows, Mac, Linux', 'https://ardour.org'),
   ]),
   ProgrammEintrag('FL Studio und Ableton', 'Ton', [
-    FreiesProgramm('LMMS', 'Musik am Computer bauen, mit Klangerzeugern und '
-        'Schlagzeug.', 'GPL', 'Windows, Mac, Linux', 'https://lmms.io'),
+    FreiesProgramm(
+        'LMMS',
+        'Musik am Computer bauen, mit Klangerzeugern und '
+            'Schlagzeug.',
+        'GPL',
+        'Windows, Mac, Linux',
+        'https://lmms.io'),
   ]),
   ProgrammEintrag('Maya, 3ds Max und Cinema 4D', '3D', [
-    FreiesProgramm('Blender', 'Modellieren, Animieren und fotoechtes '
-        'Rendern.', 'GPL', 'Windows, Mac, Linux', 'https://www.blender.org'),
+    FreiesProgramm(
+        'Blender',
+        'Modellieren, Animieren und fotoechtes '
+            'Rendern.',
+        'GPL',
+        'Windows, Mac, Linux',
+        'https://www.blender.org'),
   ]),
   ProgrammEintrag('AutoCAD und SketchUp', '3D', [
     FreiesProgramm('FreeCAD', 'Bauteile und Gebäude genau konstruieren.',
@@ -134,8 +195,12 @@ const kFreieProgramme = <ProgrammEintrag>[
         'GPL', 'Windows, Mac, Linux', 'https://www.sweethome3d.com/de/'),
   ]),
   ProgrammEintrag('Google Chrome', 'Internet', [
-    FreiesProgramm('Firefox', 'Browser einer gemeinnützigen Stiftung, '
-        'Schutz vor Verfolgung eingebaut.', 'MPL', 'Alle Geräte',
+    FreiesProgramm(
+        'Firefox',
+        'Browser einer gemeinnützigen Stiftung, '
+            'Schutz vor Verfolgung eingebaut.',
+        'MPL',
+        'Alle Geräte',
         'https://www.mozilla.org/de/firefox/'),
   ]),
   ProgrammEintrag('Microsoft Outlook', 'Internet', [
@@ -143,74 +208,144 @@ const kFreieProgramme = <ProgrammEintrag>[
         'Windows, Mac, Linux, Android', 'https://www.thunderbird.net/de/'),
   ]),
   ProgrammEintrag('WhatsApp', 'Gespräche', [
-    FreiesProgramm('Signal', 'Nachrichten und Anrufe, durchgehend '
-        'verschlüsselt, gemeinnützig.', 'AGPL', 'Android, iPhone, Computer',
+    FreiesProgramm(
+        'Signal',
+        'Nachrichten und Anrufe, durchgehend '
+            'verschlüsselt, gemeinnützig.',
+        'AGPL',
+        'Android, iPhone, Computer',
         'https://signal.org/de/'),
-    FreiesProgramm('Element', 'Chat im offenen Matrix-Netz, auch mit '
-        'eigenem Server.', 'AGPL', 'Alle Geräte', 'https://element.io'),
+    FreiesProgramm(
+        'Element',
+        'Chat im offenen Matrix-Netz, auch mit '
+            'eigenem Server.',
+        'AGPL',
+        'Alle Geräte',
+        'https://element.io'),
   ]),
   ProgrammEintrag('Zoom und Teams', 'Gespräche', [
     FreiesProgramm('Jitsi Meet', 'Videotreffen im Browser, ohne Konto.',
         'Apache', 'Browser, Android, iPhone', 'https://jitsi.org/jitsi-meet/'),
-    FreiesProgramm('BigBlueButton', 'Online-Unterricht mit Tafel und '
-        'Gruppenräumen.', 'LGPL', 'Browser', 'https://bigbluebutton.org'),
+    FreiesProgramm(
+        'BigBlueButton',
+        'Online-Unterricht mit Tafel und '
+            'Gruppenräumen.',
+        'LGPL',
+        'Browser',
+        'https://bigbluebutton.org'),
   ]),
   ProgrammEintrag('Dropbox und Google Drive', 'Daten', [
-    FreiesProgramm('Nextcloud', 'Eigene Cloud für Dateien, Kalender und '
-        'Kontakte.', 'AGPL', 'Alle Geräte, eigener Server',
+    FreiesProgramm(
+        'Nextcloud',
+        'Eigene Cloud für Dateien, Kalender und '
+            'Kontakte.',
+        'AGPL',
+        'Alle Geräte, eigener Server',
         'https://nextcloud.com/de/'),
-    FreiesProgramm('Syncthing', 'Hält Ordner zwischen Geräten gleich, ganz '
-        'ohne Cloud.', 'MPL', 'Windows, Mac, Linux, Android',
+    FreiesProgramm(
+        'Syncthing',
+        'Hält Ordner zwischen Geräten gleich, ganz '
+            'ohne Cloud.',
+        'MPL',
+        'Windows, Mac, Linux, Android',
         'https://syncthing.net'),
   ]),
   ProgrammEintrag('Google Fotos', 'Daten', [
-    FreiesProgramm('Immich', 'Fotos vom Handy automatisch auf den eigenen '
-        'Server sichern.', 'AGPL', 'Android, iPhone, eigener Server',
+    FreiesProgramm(
+        'Immich',
+        'Fotos vom Handy automatisch auf den eigenen '
+            'Server sichern.',
+        'AGPL',
+        'Android, iPhone, eigener Server',
         'https://immich.app'),
   ]),
   ProgrammEintrag('Google Maps', 'Unterwegs', [
-    FreiesProgramm('Organic Maps', 'Karten ohne Netz, ohne Werbung, ohne '
-        'Verfolgung.', 'Apache', 'Android, iPhone', 'https://organicmaps.app'),
-    FreiesProgramm('OsmAnd', 'Wander- und Radkarten aus OpenStreetMap.',
-        'GPL', 'Android, iPhone', 'https://osmand.net'),
+    FreiesProgramm(
+        'Organic Maps',
+        'Karten ohne Netz, ohne Werbung, ohne '
+            'Verfolgung.',
+        'Apache',
+        'Android, iPhone',
+        'https://organicmaps.app'),
+    FreiesProgramm('OsmAnd', 'Wander- und Radkarten aus OpenStreetMap.', 'GPL',
+        'Android, iPhone', 'https://osmand.net'),
   ]),
-  ProgrammEintrag('LastPass und 1Password', 'Sicherheit', [
-    FreiesProgramm('Bitwarden', 'Passwörter sicher speichern und auf allen '
-        'Geräten nutzen.', 'GPL', 'Alle Geräte', 'https://bitwarden.com/de-de/'),
-    FreiesProgramm('KeePassXC', 'Passwort-Tresor als Datei auf dem eigenen '
-        'Rechner.', 'GPL', 'Windows, Mac, Linux', 'https://keepassxc.org'),
-  ], inApp: 'passwort'),
+  ProgrammEintrag(
+      'LastPass und 1Password',
+      'Sicherheit',
+      [
+        FreiesProgramm(
+            'Bitwarden',
+            'Passwörter sicher speichern und auf allen '
+                'Geräten nutzen.',
+            'GPL',
+            'Alle Geräte',
+            'https://bitwarden.com/de-de/'),
+        FreiesProgramm(
+            'KeePassXC',
+            'Passwort-Tresor als Datei auf dem eigenen '
+                'Rechner.',
+            'GPL',
+            'Windows, Mac, Linux',
+            'https://keepassxc.org'),
+      ],
+      inApp: 'passwort'),
   ProgrammEintrag('Google Authenticator', 'Sicherheit', [
-    FreiesProgramm('Aegis', 'Codes für die Anmeldung in zwei Schritten, mit '
-        'verschlüsselter Sicherung.', 'GPL', 'Android',
+    FreiesProgramm(
+        'Aegis',
+        'Codes für die Anmeldung in zwei Schritten, mit '
+            'verschlüsselter Sicherung.',
+        'GPL',
+        'Android',
         'https://getaegis.app'),
   ]),
   ProgrammEintrag('TeamViewer', 'Hilfe aus der Ferne', [
-    FreiesProgramm('RustDesk', 'Fernsteuerung eines anderen Rechners, auch '
-        'mit eigenem Server.', 'AGPL', 'Windows, Mac, Linux, Android',
+    FreiesProgramm(
+        'RustDesk',
+        'Fernsteuerung eines anderen Rechners, auch '
+            'mit eigenem Server.',
+        'AGPL',
+        'Windows, Mac, Linux, Android',
         'https://rustdesk.com/de/'),
   ]),
   ProgrammEintrag('Evernote und Notion', 'Notizen', [
-    FreiesProgramm('Joplin', 'Notizen mit Ordnern und Suche, verschlüsselt '
-        'abgleichbar.', 'AGPL', 'Alle Geräte', 'https://joplinapp.org'),
+    FreiesProgramm(
+        'Joplin',
+        'Notizen mit Ordnern und Suche, verschlüsselt '
+            'abgleichbar.',
+        'AGPL',
+        'Alle Geräte',
+        'https://joplinapp.org'),
     FreiesProgramm('Logseq', 'Gedanken verknüpfen wie in einem eigenen Wiki.',
         'AGPL', 'Windows, Mac, Linux, Android', 'https://logseq.com'),
   ]),
   ProgrammEintrag('Grammarly', 'Schreiben', [
-    FreiesProgramm('LanguageTool', 'Prüft Rechtschreibung und Grammatik, auch '
-        'auf Deutsch.', 'LGPL', 'Browser, Office, eigener Server',
+    FreiesProgramm(
+        'LanguageTool',
+        'Prüft Rechtschreibung und Grammatik, auch '
+            'auf Deutsch.',
+        'LGPL',
+        'Browser, Office, eigener Server',
         'https://languagetool.org/de'),
   ]),
   ProgrammEintrag('EndNote und Mendeley', 'Schreiben', [
-    FreiesProgramm('Zotero', 'Sammelt Quellen und setzt Literaturangaben '
-        'automatisch.', 'AGPL', 'Windows, Mac, Linux, Browser',
+    FreiesProgramm(
+        'Zotero',
+        'Sammelt Quellen und setzt Literaturangaben '
+            'automatisch.',
+        'AGPL',
+        'Windows, Mac, Linux, Browser',
         'https://www.zotero.org'),
   ]),
   ProgrammEintrag('Adobe Acrobat', 'Dokumente', [
     FreiesProgramm('Okular', 'Liest PDFs und lässt Notizen hineinschreiben.',
         'GPL', 'Windows, Linux, Android', 'https://okular.kde.org/de/'),
-    FreiesProgramm('PDF Arranger', 'Seiten von PDFs sortieren, drehen und '
-        'zusammenfügen.', 'GPL', 'Windows, Linux',
+    FreiesProgramm(
+        'PDF Arranger',
+        'Seiten von PDFs sortieren, drehen und '
+            'zusammenfügen.',
+        'GPL',
+        'Windows, Linux',
         'https://github.com/pdfarranger/pdfarranger'),
   ]),
   ProgrammEintrag('WinRAR und WinZip', 'Dokumente', [
@@ -219,13 +354,27 @@ const kFreieProgramme = <ProgrammEintrag>[
     FreiesProgramm('PeaZip', 'Wie 7-Zip, mit einfacher Oberfläche.', 'LGPL',
         'Windows, Linux, Mac', 'https://peazip.github.io'),
   ]),
-  ProgrammEintrag('Visual Studio Code', 'Programmieren', [
-    FreiesProgramm('VSCodium', 'Derselbe Editor ohne Datensammlung von '
-        'Microsoft.', 'MIT', 'Windows, Mac, Linux', 'https://vscodium.com'),
-  ], inApp: 'code_bild'),
+  ProgrammEintrag(
+      'Visual Studio Code',
+      'Programmieren',
+      [
+        FreiesProgramm(
+            'VSCodium',
+            'Derselbe Editor ohne Datensammlung von '
+                'Microsoft.',
+            'MIT',
+            'Windows, Mac, Linux',
+            'https://vscodium.com'),
+      ],
+      inApp: 'code_bild'),
   ProgrammEintrag('Windows', 'Betriebssystem', [
-    FreiesProgramm('Linux Mint', 'Ähnelt Windows, läuft auch auf älteren '
-        'Rechnern flott.', 'GPL', 'PC', 'https://linuxmint.com'),
+    FreiesProgramm(
+        'Linux Mint',
+        'Ähnelt Windows, läuft auch auf älteren '
+            'Rechnern flott.',
+        'GPL',
+        'PC',
+        'https://linuxmint.com'),
     FreiesProgramm('Ubuntu', 'Weit verbreitet, mit großer Hilfe-Gemeinschaft.',
         'GPL', 'PC', 'https://ubuntu.com'),
   ]),

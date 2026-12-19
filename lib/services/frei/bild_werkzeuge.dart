@@ -58,8 +58,10 @@ img.Image _decode(Uint8List bytes) {
 img.Image _verkleinert(img.Image i, int maxSeite) {
   if (i.width <= maxSeite && i.height <= maxSeite) return i;
   return i.width >= i.height
-      ? img.copyResize(i, width: maxSeite, interpolation: img.Interpolation.average)
-      : img.copyResize(i, height: maxSeite, interpolation: img.Interpolation.average);
+      ? img.copyResize(i,
+          width: maxSeite, interpolation: img.Interpolation.average)
+      : img.copyResize(i,
+          height: maxSeite, interpolation: img.Interpolation.average);
 }
 
 Rgba _ausImage(img.Image i) {
@@ -280,7 +282,8 @@ class Verkleinert {
 }
 
 class VerkleinerAuftrag {
-  const VerkleinerAuftrag(this.bytes, this.maxSeite, this.qualitaet, this.format);
+  const VerkleinerAuftrag(
+      this.bytes, this.maxSeite, this.qualitaet, this.format);
   final Uint8List bytes;
   final int maxSeite;
   final int qualitaet;
@@ -336,7 +339,9 @@ int _abstand(Uint8List d, int i, int r, int g, int b) {
 Uint8List _fluten(Rgba b, Iterable<int> start, int toleranz) {
   final w = b.breite, h = b.hoehe, d = b.daten;
   final drin = Uint8List(w * h);
-  final keimR = Int32List(w * h), keimG = Int32List(w * h), keimB = Int32List(w * h);
+  final keimR = Int32List(w * h),
+      keimG = Int32List(w * h),
+      keimB = Int32List(w * h);
   // 0..100 to a squared, weighted colour distance.
   final grenze = math.pow(toleranz * 2.2, 2) * 9;
   final schlange = Queue<int>();
@@ -532,8 +537,12 @@ Uint8List maskeAusPunkten(int breite, int hoehe, List<int> punkte, int radius) {
   final r2 = radius * radius;
   for (var k = 0; k + 1 < punkte.length; k += 2) {
     final cx = punkte[k], cy = punkte[k + 1];
-    for (var y = math.max(0, cy - radius); y <= math.min(hoehe - 1, cy + radius); y++) {
-      for (var x = math.max(0, cx - radius); x <= math.min(breite - 1, cx + radius); x++) {
+    for (var y = math.max(0, cy - radius);
+        y <= math.min(hoehe - 1, cy + radius);
+        y++) {
+      for (var x = math.max(0, cx - radius);
+          x <= math.min(breite - 1, cx + radius);
+          x++) {
         final dx = x - cx, dy = y - cy;
         if (dx * dx + dy * dy <= r2) m[y * breite + x] = 1;
       }

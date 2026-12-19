@@ -269,8 +269,8 @@ class _BildBearbeitenToolState extends State<BildBearbeitenTool> {
       final fertig = await compute(bearbeiten, BearbeitAuftrag(b, _a, _filter));
       final png = await compute(alsPngAuftrag, fertig);
       if (!mounted) return;
-      await freiTeilen(context, png,
-          'bild_${DateTime.now().millisecondsSinceEpoch}.png');
+      await freiTeilen(
+          context, png, 'bild_${DateTime.now().millisecondsSinceEpoch}.png');
     } catch (e) {
       if (mounted) setState(() => _fehler = _bildFehlerText(e));
     } finally {
@@ -325,7 +325,8 @@ class _BildBearbeitenToolState extends State<BildBearbeitenTool> {
               PopupMenuButton<(int, int)>(
                 tooltip: 'Zuschneiden',
                 icon: const Icon(Icons.crop_portrait_outlined),
-                onSelected: (r) => _geometrie((b) => zuschneiden(b, r.$1, r.$2)),
+                onSelected: (r) =>
+                    _geometrie((b) => zuschneiden(b, r.$1, r.$2)),
                 itemBuilder: (_) => const [
                   PopupMenuItem(value: (1, 1), child: Text('Quadrat 1:1')),
                   PopupMenuItem(value: (4, 5), child: Text('Hochformat 4:5')),
@@ -489,7 +490,8 @@ class _BildVerkleinernToolState extends State<BildVerkleinernTool> {
           'weniger Platz brauchen. Du siehst vorher, wie groß die Datei wird.',
         ),
         if (o == null)
-          FreiBildLeer(text: 'Wähle ein Foto aus deiner Galerie.', onWaehlen: _waehlen)
+          FreiBildLeer(
+              text: 'Wähle ein Foto aus deiner Galerie.', onWaehlen: _waehlen)
         else ...[
           if (r != null)
             ClipRRect(
@@ -507,7 +509,9 @@ class _BildVerkleinernToolState extends State<BildVerkleinernTool> {
                       : 'Vorher: ${groesseText(o.length)}   Nachher: '
                           '${groesseText(r.bytes.length)}',
                   style: const TextStyle(
-                      color: kFreiText, fontSize: 16, fontWeight: FontWeight.w600),
+                      color: kFreiText,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600),
                 ),
                 if (r != null)
                   Text(
@@ -576,10 +580,13 @@ class _BildVerkleinernToolState extends State<BildVerkleinernTool> {
                     r.bytes,
                     'klein_${DateTime.now().millisecondsSinceEpoch}.'
                     '${r.format == BildFormat.png ? 'png' : 'jpg'}',
-                    mime: r.format == BildFormat.png ? 'image/png' : 'image/jpeg'),
+                    mime: r.format == BildFormat.png
+                        ? 'image/png'
+                        : 'image/jpeg'),
           ),
           const SizedBox(height: 8),
-          TextButton(onPressed: _waehlen, child: const Text('Anderes Foto wählen')),
+          TextButton(
+              onPressed: _waehlen, child: const Text('Anderes Foto wählen')),
         ],
         if (_fehler != null) FreiMeldung(_fehler!),
       ],
@@ -641,7 +648,8 @@ class _FreistellenToolState extends State<FreistellenTool> {
     final o = _original;
     if (o == null) return;
     setState(() => _busy = true);
-    final r = await compute(freistellen, FreistellAuftrag(o, _toleranz.round()));
+    final r =
+        await compute(freistellen, FreistellAuftrag(o, _toleranz.round()));
     if (!mounted) return;
     setState(() {
       _schritte.clear();
@@ -661,8 +669,8 @@ class _FreistellenToolState extends State<FreistellenTool> {
     final b = _bild;
     if (b == null || _busy) return;
     setState(() => _busy = true);
-    final r = await compute(
-        freistellen, FreistellAuftrag(b, _toleranz.round(), punktX: x, punktY: y));
+    final r = await compute(freistellen,
+        FreistellAuftrag(b, _toleranz.round(), punktX: x, punktY: y));
     if (!mounted) return;
     setState(() {
       _schritte.add(b);
@@ -729,7 +737,8 @@ class _FreistellenToolState extends State<FreistellenTool> {
                     TextButton.icon(
                       onPressed: _schritte.isEmpty || _busy
                           ? null
-                          : () => setState(() => _bild = _schritte.removeLast()),
+                          : () =>
+                              setState(() => _bild = _schritte.removeLast()),
                       icon: const Icon(Icons.undo_rounded, size: 18),
                       label: const Text('Zurück'),
                     ),
@@ -786,8 +795,8 @@ class _Pinsel extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final p = Paint()..color = const Color(0x99EB6965);
     for (var k = 0; k + 1 < punkte.length; k += 2) {
-      canvas.drawCircle(Offset(punkte[k] * skala, punkte[k + 1] * skala),
-          radius * skala, p);
+      canvas.drawCircle(
+          Offset(punkte[k] * skala, punkte[k + 1] * skala), radius * skala, p);
     }
   }
 
@@ -845,9 +854,8 @@ class _WegmalenToolState extends State<WegmalenTool> {
     if (n >= 2) {
       final lx = _punkte[n - 2], ly = _punkte[n - 1];
       final dx = x - lx, dy = y - ly;
-      final schritte = ((dx.abs() > dy.abs() ? dx.abs() : dy.abs()) /
-              (_radius / 2))
-          .ceil();
+      final schritte =
+          ((dx.abs() > dy.abs() ? dx.abs() : dy.abs()) / (_radius / 2)).ceil();
       for (var s = 1; s < schritte; s++) {
         _punkte
           ..add(lx + dx * s ~/ schritte)
@@ -909,7 +917,8 @@ class _WegmalenToolState extends State<WegmalenTool> {
           'es bei kleinen Dingen auf ruhigem Grund.',
         ),
         if (b == null)
-          FreiBildLeer(text: 'Wähle ein Foto aus deiner Galerie.', onWaehlen: _waehlen)
+          FreiBildLeer(
+              text: 'Wähle ein Foto aus deiner Galerie.', onWaehlen: _waehlen)
         else ...[
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
@@ -938,7 +947,8 @@ class _WegmalenToolState extends State<WegmalenTool> {
                     TextButton.icon(
                       onPressed: _schritte.isEmpty || _busy
                           ? null
-                          : () => setState(() => _bild = _schritte.removeLast()),
+                          : () =>
+                              setState(() => _bild = _schritte.removeLast()),
                       icon: const Icon(Icons.undo_rounded, size: 18),
                       label: const Text('Zurück'),
                     ),

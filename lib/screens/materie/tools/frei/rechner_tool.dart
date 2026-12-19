@@ -79,8 +79,8 @@ class _RechnerToolState extends State<RechnerTool> {
         .take(20)
         .toList();
     final p = await SharedPreferences.getInstance();
-    await p.setStringList(
-        _speicher, [for (final z in _verlauf) '${z.eingabe}\u0000${z.ergebnis}']);
+    await p.setStringList(_speicher,
+        [for (final z in _verlauf) '${z.eingabe}\u0000${z.ergebnis}']);
   }
 
   /// Live result while typing, without errors popping up mid-word.
@@ -192,7 +192,8 @@ class _RechnerToolState extends State<RechnerTool> {
                 controller: _ctrl,
                 autofocus: widget.query == null,
                 style: const TextStyle(color: kFreiText, fontSize: 20),
-                decoration: freiFeld('z. B. 19 % von 249', icon: Icons.calculate_outlined),
+                decoration: freiFeld('z. B. 19 % von 249',
+                    icon: Icons.calculate_outlined),
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _rechnen(),
               ),

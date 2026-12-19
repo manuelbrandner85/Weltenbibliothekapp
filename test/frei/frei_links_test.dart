@@ -52,7 +52,8 @@ void main() {
     expect(doaj, hasLength(1));
     expect(doaj.single.link, 'https://z.org/a.pdf');
 
-    final lv = parseLibrivox('{"books":[{"title":"X","url_librivox":"javascript:x"}]}');
+    final lv = parseLibrivox(
+        '{"books":[{"title":"X","url_librivox":"javascript:x"}]}');
     expect(lv, isEmpty);
 
     final f = parseUnpaywall('{"is_oa":true,"best_oa_location":'
@@ -60,7 +61,8 @@ void main() {
     expect(f.pdf, isNull);
     expect(f.link, isNull);
 
-    final ia = parseArchive('{"response":{"docs":[{"identifier":"../evil","title":"x"},'
+    final ia = parseArchive(
+        '{"response":{"docs":[{"identifier":"../evil","title":"x"},'
         '{"identifier":"gut_1","title":"y"}]}}');
     expect(ia.map((t) => t.link), ['https://archive.org/details/gut_1']);
 
@@ -74,8 +76,10 @@ void main() {
         '"url_website":"javascript:alert(1)"}]}}');
     expect(m, isEmpty);
 
-    final s = parseStreamLinks('{"entities":{"Q1":{"claims":{"P6067":['
-        '{"mainsnak":{"datavalue":{"value":"../../evil"}}}]}}}}', 'Q1');
+    final s = parseStreamLinks(
+        '{"entities":{"Q1":{"claims":{"P6067":['
+            '{"mainsnak":{"datavalue":{"value":"../../evil"}}}]}}}}',
+        'Q1');
     expect(s, isEmpty);
   });
 }

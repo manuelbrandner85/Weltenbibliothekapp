@@ -86,8 +86,9 @@ class _FreiSuchWerkzeugState extends State<FreiSuchWerkzeug> {
     final quellen = widget.quellen(q, _art);
     final r = await FreiQuellenService.instance.zusammen(quellen);
     if (!mounted) return;
-    final liste =
-        widget.filter == null ? r.treffer : r.treffer.where(widget.filter!).toList();
+    final liste = widget.filter == null
+        ? r.treffer
+        : r.treffer.where(widget.filter!).toList();
     setState(() {
       _busy = false;
       if (r.ausgefallen.length == quellen.length) {
@@ -256,7 +257,8 @@ class FreiePdfTool extends StatelessWidget {
           ],
         ),
         quellen: (q, _) => {
-          'OpenAlex': () => FreiQuellenService.instance.openAlex(q, nurPdf: true),
+          'OpenAlex': () =>
+              FreiQuellenService.instance.openAlex(q, nurPdf: true),
           'arXiv': () => FreiQuellenService.instance.arxiv(q),
           'Open Library': () => FreiQuellenService.instance.openLibrary(q),
           'DOAJ': () => FreiQuellenService.instance.doaj(q),
@@ -317,7 +319,8 @@ class HoerbuecherTool extends StatelessWidget {
           accent: kFreiAkzent,
           sources: [
             OsintSource('LibriVox', 'https://librivox.org'),
-            OsintSource('Internet Archive', 'https://archive.org/details/librivoxaudio'),
+            OsintSource('Internet Archive',
+                'https://archive.org/details/librivoxaudio'),
           ],
         ),
         quellen: (q, _) => {
@@ -371,8 +374,8 @@ class _ArtikelFreiToolState extends State<ArtikelFreiTool> {
   Future<void> _pruefen() async {
     final q = _ctrl.text.trim();
     if (q.isEmpty) {
-      setState(() =>
-          _fehler = 'Füge den Link eines Artikels, eine DOI oder einen Titel ein.');
+      setState(() => _fehler =
+          'Füge den Link eines Artikels, eine DOI oder einen Titel ein.');
       return;
     }
     FocusScope.of(context).unfocus();

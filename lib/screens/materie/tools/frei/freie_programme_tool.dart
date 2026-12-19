@@ -93,7 +93,9 @@ class _FreieProgrammeToolState extends State<FreieProgrammeTool> {
                                   fontWeight: FontWeight.w600)),
                           Text(p.was,
                               style: const TextStyle(
-                                  color: kFreiText, fontSize: 14, height: 1.35)),
+                                  color: kFreiText,
+                                  fontSize: 14,
+                                  height: 1.35)),
                           Text('${p.geraete} · ${p.lizenz}',
                               style: const TextStyle(
                                   color: kFreiLeise, fontSize: 13)),

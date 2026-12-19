@@ -191,9 +191,8 @@ List<FreiTreffer> parseOpenAlexOa(String body) {
     final oaUrl = oa is Map ? _web(oa['oa_url']) : '';
     final pdf = best is Map ? _web(best['pdf_url']) : '';
     final landing = best is Map ? _web(best['landing_page_url']) : '';
-    final link =
-        [landing, oaUrl, _web(w['doi'])].firstWhere((s) => s.isNotEmpty,
-            orElse: () => '');
+    final link = [landing, oaUrl, _web(w['doi'])]
+        .firstWhere((s) => s.isNotEmpty, orElse: () => '');
     if (link.isEmpty) continue;
     final autoren = <String>[
       for (final a in (w['authorships'] as List? ?? const []).take(3))
@@ -249,10 +248,13 @@ List<FreiTreffer> parseDoaj(String body) {
       }
     }
     if (link.isEmpty && doi.isNotEmpty) {
-      link = sichereUrl('https://doi.org/${Uri.encodeComponent(doi).replaceAll('%2F', '/')}') ?? '';
+      link = sichereUrl(
+              'https://doi.org/${Uri.encodeComponent(doi).replaceAll('%2F', '/')}') ??
+          '';
     }
     if (link.isEmpty) continue;
-    final journal = b['journal'] is Map ? _text((b['journal'] as Map)['title']) : '';
+    final journal =
+        b['journal'] is Map ? _text((b['journal'] as Map)['title']) : '';
     out.add(FreiTreffer(
       titel: titel,
       autor: [
@@ -281,8 +283,9 @@ List<FreiTreffer> parseArxiv(String body) {
   final out = <FreiTreffer>[];
   for (final e in doc.findAllElements('entry')) {
     final id = e.getElement('id')?.innerText.trim() ?? '';
-    final titel =
-        (e.getElement('title')?.innerText ?? '').replaceAll(RegExp(r'\s+'), ' ').trim();
+    final titel = (e.getElement('title')?.innerText ?? '')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
     if (id.isEmpty || titel.isEmpty) continue;
     final nr = id.split('/abs/').last;
     if (!RegExp(r'^[A-Za-z0-9./-]+$').hasMatch(nr) || nr.contains('..')) {
@@ -332,7 +335,9 @@ List<FreiTreffer> parseArchive(String body) {
       autor: _text(d['creator']),
       jahr: _text(d['year']).isNotEmpty
           ? _text(d['year'])
-          : (_text(d['date']).length >= 4 ? _text(d['date']).substring(0, 4) : ''),
+          : (_text(d['date']).length >= 4
+              ? _text(d['date']).substring(0, 4)
+              : ''),
       quelle: 'Internet Archive',
       link: 'https://archive.org/details/$id',
       lesen: 'https://archive.org/details/$id',
@@ -364,7 +369,8 @@ List<FreiTreffer> parseLibrivox(String body) {
     if (titel.isEmpty || link.isEmpty) continue;
     final autoren = [
       for (final a in b['authors'] as List? ?? const [])
-        if (a is Map) '${_text(a['first_name'])} ${_text(a['last_name'])}'.trim(),
+        if (a is Map)
+          '${_text(a['first_name'])} ${_text(a['last_name'])}'.trim(),
     ];
     final sprache = _text(b['language']);
     final zeit = _text(b['totaltime']);
@@ -495,11 +501,11 @@ class FreiQuellenService {
     }
   }
 
-  Future<List<FreiTreffer>> gutenberg(String q) async => parseGutenbergOpds(
-      await _get(
+  Future<List<FreiTreffer>> gutenberg(String q) async =>
+      parseGutenbergOpds(await _get(
           'Project Gutenberg',
-          Uri.https('www.gutenberg.org', '/ebooks/search.opds/',
-              {'query': q})));
+          Uri.https(
+              'www.gutenberg.org', '/ebooks/search.opds/', {'query': q})));
 
   Future<List<FreiTreffer>> openLibrary(String q) async =>
       parseOpenLibrary(await _get(
@@ -507,7 +513,8 @@ class FreiQuellenService {
           Uri.https('openlibrary.org', '/search.json', {
             'q': q,
             'limit': '40',
-            'fields': 'key,title,author_name,first_publish_year,ebook_access,ia',
+            'fields':
+                'key,title,author_name,first_publish_year,ebook_access,ia',
           })));
 
   Future<List<FreiTreffer>> openAlex(String q, {bool nurPdf = false}) async =>
@@ -546,13 +553,20 @@ class FreiQuellenService {
     ];
     return parseArchive(await _get(
         'Internet Archive',
-        Uri.parse('https://archive.org/advancedsearch.php').replace(
-            queryParameters: {
-              'q': teile.join(' AND '),
-              'fl[]': ['identifier', 'title', 'creator', 'year', 'date', 'mediatype'],
-              'rows': '30',
-              'output': 'json',
-            })));
+        Uri.parse('https://archive.org/advancedsearch.php')
+            .replace(queryParameters: {
+          'q': teile.join(' AND '),
+          'fl[]': [
+            'identifier',
+            'title',
+            'creator',
+            'year',
+            'date',
+            'mediatype'
+          ],
+          'rows': '30',
+          'output': 'json',
+        })));
   }
 
   Future<List<FreiTreffer>> librivox(String q) async =>

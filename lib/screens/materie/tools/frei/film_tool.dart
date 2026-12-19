@@ -56,7 +56,8 @@ class _FilmFinderToolState extends State<FilmFinderTool> {
   Future<void> _suche() async {
     final q = _ctrl.text.trim();
     if (q.isEmpty) {
-      setState(() => _fehler = 'Gib den Titel eines Films oder einer Serie ein.');
+      setState(
+          () => _fehler = 'Gib den Titel eines Films oder einer Serie ein.');
       return;
     }
     FocusScope.of(context).unfocus();
@@ -81,7 +82,8 @@ class _FilmFinderToolState extends State<FilmFinderTool> {
 
     await Future.wait([
       versuch('Wikidata', () async => _titel = await _finder.titel(q)),
-      versuch('Mediatheken', () async => _mediathek = await _finder.mediathek(q)),
+      versuch(
+          'Mediatheken', () async => _mediathek = await _finder.mediathek(q)),
       versuch(
           'Internet Archive',
           () async => _archiv = await FreiQuellenService.instance
@@ -222,7 +224,8 @@ class _FilmFinderToolState extends State<FilmFinderTool> {
           sources: [
             OsintSource('Wikidata', 'https://www.wikidata.org'),
             OsintSource('MediathekViewWeb', 'https://mediathekviewweb.de'),
-            OsintSource('Internet Archive', 'https://archive.org/details/feature_films'),
+            OsintSource('Internet Archive',
+                'https://archive.org/details/feature_films'),
           ],
         ),
         if (_fehler != null) FreiMeldung(_fehler!),
@@ -232,9 +235,11 @@ class _FilmFinderToolState extends State<FilmFinderTool> {
         if (titel != null) ...[
           _ueberschrift('Streamingdienste'),
           if (titel.isEmpty)
-            const FreiMeldung('Keinen Film und keine Serie mit diesem Namen '
+            const FreiMeldung(
+                'Keinen Film und keine Serie mit diesem Namen '
                 'gefunden.',
-                farbe: kFreiLeise, icon: Icons.info_outline),
+                farbe: kFreiLeise,
+                icon: Icons.info_outline),
           for (final t in titel.take(6)) _titelKarte(t),
         ],
         if (med != null) ...[

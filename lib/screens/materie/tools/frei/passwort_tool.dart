@@ -92,8 +92,8 @@ class _PasswortToolState extends State<PasswortTool> {
                 enableSuggestions: false,
                 enableIMEPersonalizedLearning: false,
                 style: const TextStyle(color: kFreiText, fontSize: 16),
-                decoration: freiFeld('Passwort', icon: Icons.lock_outline)
-                    .copyWith(
+                decoration:
+                    freiFeld('Passwort', icon: Icons.lock_outline).copyWith(
                   suffixIcon: IconButton(
                     tooltip: _verdeckt ? 'Zeigen' : 'Verbergen',
                     icon: Icon(
@@ -138,7 +138,8 @@ class _PasswortToolState extends State<PasswortTool> {
               'wird nur ein Bereich von Prüfwerten (k-Anonymität).',
           accent: kFreiAkzent,
           sources: [
-            OsintSource('Pwned Passwords', 'https://haveibeenpwned.com/Passwords'),
+            OsintSource(
+                'Pwned Passwords', 'https://haveibeenpwned.com/Passwords'),
           ],
         ),
         if (_fehler != null) FreiMeldung(_fehler!),
