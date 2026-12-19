@@ -149,7 +149,11 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
           const ok = await env.CALL_RING_LIMITER.limit({ key: `ring:${id}` });
           if (ok.success) allowed.push(id);
         }
+        const skipped = ring.filter((id) => !allowed.includes(id));
         ring = allowed;
+        if (skipped.length) {
+          await rpc(env, 'call_mark_missed', { p_call: call.id, p_ids: skipped });
+        }
       }
       const data = ringData(call, me);
       // The caller of an added person is whoever added them.
@@ -187,8 +191,9 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
             if (ok.success) loud.push(id);
           }
         }
-        // Stops are never limited, so no phone keeps ringing. How many can
-        // arrive is bounded by the caller limits on starting calls.
+        // Stops are never limited, so no phone keeps ringing. Only people
+        // whose phone really rang are still 'ringing' here, so there are
+        // never more stops than rings.
         const quiet = stop.filter((id) => !loud.includes(id));
         const caller = (call.members || []).find((m) => m.id === me);
         const name = String(caller?.name || 'Mitglied').slice(0, 60);

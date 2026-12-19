@@ -276,6 +276,14 @@ BEGIN
   RETURN v_gone > 0;
 END $$;
 
+-- People whose phone was not rung (ring limit): missed right away, so
+-- nobody gets a "stop ringing" push for a ring that never came.
+CREATE OR REPLACE FUNCTION public.call_mark_missed(p_call uuid, p_ids uuid[])
+RETURNS void LANGUAGE sql SECURITY DEFINER SET search_path = public AS $$
+  UPDATE call_members SET state = 'missed', left_at = now()
+   WHERE call_id = p_call AND profile_id = ANY(COALESCE(p_ids, '{}')) AND state = 'ringing';
+$$;
+
 DO $$
 DECLARE f text;
 BEGIN
@@ -283,7 +291,8 @@ BEGIN
     'call_tidy(uuid)', 'call_person(uuid)', 'call_view(uuid, uuid)',
     'call_start(uuid, uuid[], boolean)', 'call_invite(uuid, uuid, uuid[])',
     'call_answer(uuid, uuid, text)', 'call_leave(uuid, uuid)', 'call_state(uuid, uuid)',
-    'call_may_join(uuid, text)', 'call_history(uuid, integer)', 'call_forget(uuid, uuid)'] LOOP
+    'call_may_join(uuid, text)', 'call_history(uuid, integer)', 'call_forget(uuid, uuid)',
+    'call_mark_missed(uuid, uuid[])'] LOOP
     EXECUTE format('REVOKE ALL ON FUNCTION public.%s FROM PUBLIC, anon, authenticated', f);
     EXECUTE format('GRANT EXECUTE ON FUNCTION public.%s TO service_role', f);
   END LOOP;
