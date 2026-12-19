@@ -241,7 +241,9 @@ class LiveCommunityService extends ChangeNotifier {
         'text': g.text,
         'target': g.target,
         'done': g.done,
-      }, to: [identity]);
+      }, to: [
+        identity
+      ]);
     }
   }
 
@@ -273,7 +275,10 @@ class LiveCommunityService extends ChangeNotifier {
   void clearGoal() {
     final me = _me;
     if (me == null) return;
-    final wire = <String, Object>{'type': liveCommunityType, 'kind': 'goal_clear'};
+    final wire = <String, Object>{
+      'type': liveCommunityType,
+      'kind': 'goal_clear'
+    };
     if (_apply(wire, me)) {
       _send(wire);
       notifyListeners();

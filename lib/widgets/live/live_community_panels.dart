@@ -104,10 +104,9 @@ class _LiveCommunityPanelState extends State<LiveCommunityPanel> {
                   onPressed: () {
                     final msg = c.setGoal(_goalText.text, _target);
                     if (msg != null) {
-                      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-                          SnackBar(
-                              content: Text(msg),
-                              behavior: SnackBarBehavior.floating));
+                      ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
+                          content: Text(msg),
+                          behavior: SnackBarBehavior.floating));
                     } else {
                       _goalText.clear();
                     }
@@ -115,7 +114,8 @@ class _LiveCommunityPanelState extends State<LiveCommunityPanel> {
                 ),
                 if (goal != null)
                   OutlinedButton(
-                      onPressed: c.clearGoal, child: const Text('Ziel beenden')),
+                      onPressed: c.clearGoal,
+                      child: const Text('Ziel beenden')),
               ]),
             ],
             const SizedBox(height: 22),
@@ -151,9 +151,9 @@ class _LiveCommunityPanelState extends State<LiveCommunityPanel> {
               ClipRRect(
                 borderRadius: BorderRadius.circular(6),
                 child: LinearProgressIndicator(
-                  value: ((mins - level.minutes) /
-                          (next.minutes - level.minutes))
-                      .clamp(0.0, 1.0),
+                  value:
+                      ((mins - level.minutes) / (next.minutes - level.minutes))
+                          .clamp(0.0, 1.0),
                   minHeight: 8,
                   color: accent,
                   backgroundColor: Colors.white12,
@@ -194,8 +194,7 @@ class _LiveCommunityPanelState extends State<LiveCommunityPanel> {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(color: Colors.white)),
                   ),
-                  _LevelBadge(
-                      rank: c.levelOf(board[i].key), accent: accent),
+                  _LevelBadge(rank: c.levelOf(board[i].key), accent: accent),
                   const SizedBox(width: 10),
                   Text('${board[i].value}',
                       style: const TextStyle(
