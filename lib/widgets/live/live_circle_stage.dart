@@ -48,6 +48,9 @@ class StageSeat {
   final int thanks;
 }
 
+/// Focus plus up to four guests.
+const maxStageSeats = 5;
+
 /// Where each seat goes. Pure, so it can be tested without pictures.
 class StageSlot {
   const StageSlot(this.center, this.size, this.depth);
@@ -68,22 +71,39 @@ List<StageSlot> layoutStage(Size size, int stage, int audience) {
   // Stage part: upper 62 % with audience, else the whole height.
   final stageH = hasAudience ? h * 0.62 : h;
   final focusD = math.min(w * 0.46, stageH * 0.56).clamp(60.0, 360.0);
-  final focusC = Offset(w / 2, stageH * (stage > 1 ? 0.40 : 0.5));
+  final others = math.min(stage - 1, 4);
+  // Guests sit beside the focus and in a row below its name, never on it.
+  final d = others <= 0
+      ? 0.0
+      : math
+          .min(focusD * 0.52, w / 2 - focusD / 2 - 10)
+          .clamp(36.0, 200.0)
+          .toDouble();
+  final lowRow = others == 1 || others >= 3;
+  final focusY = lowRow
+      ? math.max(focusD / 2 + 8, stageH * 0.30)
+      : stageH * (others > 0 ? 0.42 : 0.5);
+  final focusC = Offset(w / 2, focusY);
   if (stage > 0) out.add(StageSlot(focusC, focusD, 0));
-  final others = stage - 1;
   if (others > 0) {
-    final d = math.min(focusD * 0.52, w / (others + 1.4)).toDouble();
-    // An arc below the focus, like chairs around a speaker.
-    final r = focusD * 0.5 + d * 0.62;
-    for (var i = 0; i < others; i++) {
-      final t = others == 1 ? 0.5 : i / (others - 1);
-      final a = math.pi * (0.92 - 0.84 * t);
-      final c = Offset(
-        (focusC.dx + math.cos(a) * r * 1.35).clamp(d / 2, w - d / 2).toDouble(),
-        (focusC.dy + math.sin(a) * r * 0.62 + d * 0.15)
-            .clamp(d / 2, stageH - d / 2)
-            .toDouble(),
-      );
+    // Name under the focus takes about 30 px.
+    final lowY = math.min(focusC.dy + focusD / 2 + 36 + d / 2,
+        stageH - d / 2 - 30);
+    final sideX = math.min(focusD / 2 + d / 2 + 10, w / 2 - d / 2);
+    final sideY = focusC.dy + focusD * 0.12;
+    Offset side(int dir) => Offset(w / 2 + dir * sideX, sideY);
+    final spots = switch (others) {
+      1 => [Offset(w / 2, lowY)],
+      2 => [side(-1), side(1)],
+      3 => [side(-1), side(1), Offset(w / 2, lowY)],
+      _ => [
+          side(-1),
+          side(1),
+          Offset(w / 2 - d * 0.65, lowY),
+          Offset(w / 2 + d * 0.65, lowY),
+        ],
+    };
+    for (final c in spots) {
       out.add(StageSlot(c, d, 0));
     }
   }
@@ -169,13 +189,25 @@ class _LiveCircleStageState extends State<LiveCircleStage>
               .firstWhere((s) => s.isLeader, orElse: () => stage.first)
               .identity;
     }
+    int rank(StageSeat s) => s.speaking ? 0 : (s.hand ? 1 : (s.micOn ? 2 : 3));
     stage.sort((a, b) {
       if (a.identity == focusId) return -1;
       if (b.identity == focusId) return 1;
-      return 0;
+      if (a.isLeader != b.isLeader) return a.isLeader ? -1 : 1;
+      final r = rank(a).compareTo(rank(b));
+      return r != 0 ? r : a.identity.compareTo(b.identity);
     });
-    int rank(StageSeat s) => s.speaking ? 0 : (s.hand ? 1 : (s.micOn ? 2 : 3));
-    audience.sort((a, b) => rank(a).compareTo(rank(b)));
+    // The stage holds the focus and four more; in an open round the others
+    // sit in the front rows (they may still speak).
+    if (stage.length > maxStageSeats) {
+      audience = [...stage.sublist(maxStageSeats), ...audience];
+      stage = stage.sublist(0, maxStageSeats);
+    }
+    // Stable order (sort is not stable): rank, then identity.
+    audience.sort((a, b) {
+      final r = rank(a).compareTo(rank(b));
+      return r != 0 ? r : a.identity.compareTo(b.identity);
+    });
     return (stage, audience);
   }
 
@@ -515,8 +547,8 @@ class _FloorPainter extends CustomPainter {
         center: const Alignment(0, -0.6),
         radius: 0.9,
         colors: [
-          color.withValues(alpha: 0.18),
-          color.withValues(alpha: 0.05),
+          color.withValues(alpha: 0.10),
+          color.withValues(alpha: 0.03),
           Colors.transparent,
         ],
         stops: const [0, 0.55, 1],

@@ -221,7 +221,10 @@ class _LiveAssistPanelState extends State<LiveAssistPanel> {
                   value: _target,
                   isExpanded: true,
                   dropdownColor: WbDesign.surface(widget.world),
-                  style: const TextStyle(color: Colors.white, fontSize: 15),
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyLarge
+                      ?.copyWith(color: Colors.white, fontSize: 15),
                   items: [
                     for (final e in translateTargets.entries)
                       if (e.key != 'de')

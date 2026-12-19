@@ -544,12 +544,27 @@ class _LiveTourPanelState extends State<LiveTourPanel> {
                 ),
               if (stop.lat != null && stop.lon != null) ...[
                 const SizedBox(height: 10),
-                SizedBox(
-                  height: 92,
-                  child: CustomPaint(
-                    painter: WorldDotPainter(stop.lat!, stop.lon!, accent),
-                    size: Size.infinite,
+                Semantics(
+                  label: 'Lage auf der Weltkarte',
+                  child: SizedBox(
+                    height: 92,
+                    child: CustomPaint(
+                      painter: WorldDotPainter(stop.lat!, stop.lon!, accent),
+                      size: Size.infinite,
+                    ),
                   ),
+                ),
+                TextButton.icon(
+                  onPressed: () => launchUrl(
+                    Uri.https('www.openstreetmap.org', '/', {
+                      'mlat': stop.lat!.toStringAsFixed(4),
+                      'mlon': stop.lon!.toStringAsFixed(4),
+                      'zoom': '9',
+                    }),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                  icon: const Icon(Icons.place_rounded, size: 18),
+                  label: const Text('Auf der Karte ansehen (OpenStreetMap)'),
                 ),
               ],
               const SizedBox(height: 12),
