@@ -10,7 +10,8 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/device_location_service.dart';
 import '../../services/mein_wissen/weltblick.dart';
-import '../../services/world_today.dart' show EarthPicture, loadEarthPicture, dayAndTime;
+import '../../services/world_today.dart'
+    show EarthPicture, loadEarthPicture, dayAndTime;
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../materie/world_today_screen.dart';
@@ -59,7 +60,8 @@ class _WeltblickScreenState extends State<WeltblickScreen> {
     } on WeltblickFehler catch (e) {
       if (mounted) setState(() => t.fehler = e.text);
     } catch (_) {
-      if (mounted) setState(() => t.fehler = 'Das ließ sich gerade nicht laden.');
+      if (mounted)
+        setState(() => t.fehler = 'Das ließ sich gerade nicht laden.');
     }
   }
 
@@ -196,9 +198,10 @@ class _WeltblickScreenState extends State<WeltblickScreen> {
                   for (final e in n.take(5))
                     _zeile(
                       titel: e.titel,
-                      unter: [e.art, if (e.datum.length >= 10) e.datum.substring(0, 10)]
-                          .where((s) => s.isNotEmpty)
-                          .join(' · '),
+                      unter: [
+                        e.art,
+                        if (e.datum.length >= 10) e.datum.substring(0, 10)
+                      ].where((s) => s.isNotEmpty).join(' · '),
                       url: e.url,
                     ),
                 ],
@@ -210,7 +213,10 @@ class _WeltblickScreenState extends State<WeltblickScreen> {
           quelle: 'Wikipedia, heute',
           teil: _wiki,
           inhalt: (w) => w.nachrichten.isEmpty
-              ? [const Text('Wikipedia meldet heute nichts Neues.', style: mwText)]
+              ? [
+                  const Text('Wikipedia meldet heute nichts Neues.',
+                      style: mwText)
+                ]
               : [
                   for (final n in w.nachrichten.take(5))
                     _zeile(titel: n.text, url: n.url, zeilen: 4),

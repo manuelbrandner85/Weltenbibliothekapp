@@ -65,7 +65,8 @@ class _TresorScreenState extends State<TresorScreen> {
   void initState() {
     super.initState();
     _t = widget.start;
-    if (_t == null) WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
+    if (_t == null)
+      WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
   }
 
   @override
@@ -86,7 +87,8 @@ class _TresorScreenState extends State<TresorScreen> {
       }
     }
     if (mounted) {
-      setState(() => _t = TresorInhalt(eigene: eigene, gemerkt: gemerkt, marken: marken));
+      setState(() =>
+          _t = TresorInhalt(eigene: eigene, gemerkt: gemerkt, marken: marken));
     }
   }
 
@@ -110,9 +112,12 @@ class _TresorScreenState extends State<TresorScreen> {
               hintStyle: TextStyle(color: Colors.white38)),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Abbrechen')),
           TextButton(
-              onPressed: () => Navigator.pop(ctx, c.text), child: const Text('Speichern')),
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Abbrechen')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, c.text),
+              child: const Text('Speichern')),
         ],
       ),
     );
@@ -133,8 +138,8 @@ class _TresorScreenState extends State<TresorScreen> {
       final k = e.ref['kapitel'];
       final z = e.ref['zeichen'];
       await Navigator.of(context).push(MaterialPageRoute(
-          builder: (_) => Leser(b,
-              start: k is int && z is int ? BuchStelle(k, z) : null)));
+          builder: (_) =>
+              Leser(b, start: k is int && z is int ? BuchStelle(k, z) : null)));
     } else if (e.quelle.isNotEmpty && e.ref['id'] != null) {
       await MeinWissen.oeffne(context, e.quelle, '${e.ref['id']}');
     }
@@ -148,14 +153,18 @@ class _TresorScreenState extends State<TresorScreen> {
     }
     List<Forschungsraum> raeume;
     try {
-      raeume = [for (final x in await r.meine()) if (!x.eingeladen) x];
+      raeume = [
+        for (final x in await r.meine())
+          if (!x.eingeladen) x
+      ];
     } on RaumFehler catch (f) {
       if (mounted) mwMeldung(context, f.text);
       return;
     }
     if (!mounted) return;
     if (raeume.isEmpty) {
-      mwMeldung(context, 'Du hast noch keinen Forschungsraum. Lege einen unter „Forschungsräume“ an.');
+      mwMeldung(context,
+          'Du hast noch keinen Forschungsraum. Lege einen unter „Forschungsräume“ an.');
       return;
     }
     final ziel = await showModalBottomSheet<Forschungsraum>(
@@ -172,7 +181,8 @@ class _TresorScreenState extends State<TresorScreen> {
             const Text('Alle im Raum können sie dann lesen.', style: mwGrau),
             for (final x in raeume)
               ListTile(
-                title: Text(x.titel, style: const TextStyle(color: Colors.white)),
+                title:
+                    Text(x.titel, style: const TextStyle(color: Colors.white)),
                 subtitle: Text('${x.mitglieder} Personen', style: mwGrau),
                 onTap: () => Navigator.pop(ctx, x),
               ),
@@ -200,8 +210,7 @@ class _TresorScreenState extends State<TresorScreen> {
     final md = tresorAlsMarkdown(
       eigene: t.eigene,
       gemerkt: [
-        for (final (_, s) in t.gemerkt)
-          TresorZeile(s.titel, weltTitel(s.welt)),
+        for (final (_, s) in t.gemerkt) TresorZeile(s.titel, weltTitel(s.welt)),
       ],
       lesezeichen: [
         for (final m in t.marken) TresorZeile(m.buch.titel, m.marke.text),
@@ -211,7 +220,8 @@ class _TresorScreenState extends State<TresorScreen> {
   }
 
   Future<void> _eigeneLoeschen() async {
-    final ok = await mwFrageLoeschen(context,
+    final ok = await mwFrageLoeschen(
+        context,
         'Alle eigenen Stellen und Notizen löschen? Das lässt sich nicht rückgängig machen. '
         'Gemerktes und Lesezeichen bleiben.');
     if (!ok) return;
@@ -260,13 +270,16 @@ class _TresorScreenState extends State<TresorScreen> {
           spacing: 10,
           runSpacing: 10,
           children: [
-            MwKnopf('Neue Notiz', icon: Icons.note_add_outlined, onPressed: () => _notiz()),
-            MwKnopf('Als Text teilen', icon: Icons.ios_share_rounded, onPressed: _export),
+            MwKnopf('Neue Notiz',
+                icon: Icons.note_add_outlined, onPressed: () => _notiz()),
+            MwKnopf('Als Text teilen',
+                icon: Icons.ios_share_rounded, onPressed: _export),
           ],
         ),
         if (t == null)
           const Padding(
-              padding: EdgeInsets.only(top: 20), child: LinearProgressIndicator())
+              padding: EdgeInsets.only(top: 20),
+              child: LinearProgressIndicator())
         else ...[
           MwTitel('Meine Stellen und Notizen (${eigene.length})'),
           if (eigene.isEmpty)
@@ -301,12 +314,14 @@ class _TresorScreenState extends State<TresorScreen> {
                 oeffnen: () => Navigator.of(context).push(MaterialPageRoute(
                     builder: (_) => Leser(m.buch, start: m.marke.stelle))),
                 loeschen: () async {
-                  final rest = (await BuecherService.instance.lesezeichen(m.buch.id))
-                      .where((x) =>
-                          !(x.stelle.kapitel == m.marke.stelle.kapitel &&
-                              x.stelle.zeichen == m.marke.stelle.zeichen))
-                      .toList();
-                  await BuecherService.instance.speichereLesezeichen(m.buch.id, rest);
+                  final rest =
+                      (await BuecherService.instance.lesezeichen(m.buch.id))
+                          .where((x) =>
+                              !(x.stelle.kapitel == m.marke.stelle.kapitel &&
+                                  x.stelle.zeichen == m.marke.stelle.zeichen))
+                          .toList();
+                  await BuecherService.instance
+                      .speichereLesezeichen(m.buch.id, rest);
                   await _laden();
                 },
               ),
@@ -334,15 +349,22 @@ class _TresorScreenState extends State<TresorScreen> {
           children: [
             Row(
               children: [
-                Icon(e.art == 'notiz' ? Icons.sticky_note_2_outlined : Icons.format_quote_rounded,
-                    color: mwGold, size: 18),
+                Icon(
+                    e.art == 'notiz'
+                        ? Icons.sticky_note_2_outlined
+                        : Icons.format_quote_rounded,
+                    color: mwGold,
+                    size: 18),
                 const SizedBox(width: 8),
                 Expanded(
                   child: PlainText(
-                      e.titel.isEmpty ? 'Notiz vom ${mwDatum(e.zeit)}' : e.titel,
+                      e.titel.isEmpty
+                          ? 'Notiz vom ${mwDatum(e.zeit)}'
+                          : e.titel,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: Colors.white70, fontSize: 13)),
+                      style:
+                          const TextStyle(color: Colors.white70, fontSize: 13)),
                 ),
               ],
             ),
@@ -352,23 +374,29 @@ class _TresorScreenState extends State<TresorScreen> {
                   maxLines: 6,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                      color: Colors.white, fontSize: 15, height: 1.45,
+                      color: Colors.white,
+                      fontSize: 15,
+                      height: 1.45,
                       fontStyle: FontStyle.italic)),
             ],
             if (e.notiz.isNotEmpty) ...[
               const SizedBox(height: 8),
-              PlainText(e.notiz, style: const TextStyle(color: Color(0xFFE6DCC3), fontSize: 15)),
+              PlainText(e.notiz,
+                  style:
+                      const TextStyle(color: Color(0xFFE6DCC3), fontSize: 15)),
             ],
             Row(
               children: [
                 Text(mwDatum(e.zeit),
-                    style: const TextStyle(color: Colors.white38, fontSize: 12)),
+                    style:
+                        const TextStyle(color: Colors.white38, fontSize: 12)),
                 const Spacer(),
                 if (e.art == 'stelle')
                   IconButton(
                     tooltip: 'Eigene Notiz dazu',
                     onPressed: () => _notiz(zu: e),
-                    icon: const Icon(Icons.edit_note_rounded, color: Colors.white70),
+                    icon: const Icon(Icons.edit_note_rounded,
+                        color: Colors.white70),
                   ),
                 IconButton(
                   tooltip: 'In einen Forschungsraum legen',
@@ -381,7 +409,8 @@ class _TresorScreenState extends State<TresorScreen> {
                     await Tresor.entferne(e.id);
                     await _laden();
                   },
-                  icon: const Icon(Icons.delete_outline_rounded, color: Colors.white70),
+                  icon: const Icon(Icons.delete_outline_rounded,
+                      color: Colors.white70),
                 ),
               ],
             ),
@@ -402,7 +431,8 @@ class _TresorScreenState extends State<TresorScreen> {
               width: 4,
               height: 36,
               decoration: BoxDecoration(
-                  color: weltFarbe(welt), borderRadius: BorderRadius.circular(2))),
+                  color: weltFarbe(welt),
+                  borderRadius: BorderRadius.circular(2))),
           const SizedBox(width: 12),
           Expanded(
             child: InkWell(
@@ -412,12 +442,16 @@ class _TresorScreenState extends State<TresorScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    PlainText(titel, maxLines: 2, overflow: TextOverflow.ellipsis, style: mwText),
+                    PlainText(titel,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: mwText),
                     if (unter.isNotEmpty)
                       PlainText(unter,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: Colors.white54, fontSize: 13)),
+                          style: const TextStyle(
+                              color: Colors.white54, fontSize: 13)),
                   ],
                 ),
               ),
@@ -426,7 +460,8 @@ class _TresorScreenState extends State<TresorScreen> {
           IconButton(
             tooltip: 'Entfernen',
             onPressed: loeschen,
-            icon: const Icon(Icons.close_rounded, color: Colors.white54, size: 20),
+            icon: const Icon(Icons.close_rounded,
+                color: Colors.white54, size: 20),
           ),
         ],
       );

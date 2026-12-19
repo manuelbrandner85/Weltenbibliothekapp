@@ -71,9 +71,8 @@ class SpurEintrag {
 }
 
 /// Key words to keep from a text: at most twelve, as one line.
-String spurWorte(String text) => wichtigeWorte(text, hoechstens: 12)
-    .map((w) => w.anzeige)
-    .join(' ');
+String spurWorte(String text) =>
+    wichtigeWorte(text, hoechstens: 12).map((w) => w.anzeige).join(' ');
 
 class LeseSpur {
   LeseSpur._();
@@ -200,8 +199,7 @@ class Vorlieben {
 
   static Future<Map<String, double>> themen() async {
     try {
-      final raw =
-          (await SharedPreferences.getInstance()).getString(_themenKey);
+      final raw = (await SharedPreferences.getInstance()).getString(_themenKey);
       if (raw == null) return const {};
       final m = jsonDecode(raw);
       if (m is! Map) return const {};
@@ -216,7 +214,8 @@ class Vorlieben {
 
   static Future<Set<String>> abgelehnt() async {
     try {
-      return ((await SharedPreferences.getInstance()).getStringList(_ablehnKey) ??
+      return ((await SharedPreferences.getInstance())
+                  .getStringList(_ablehnKey) ??
               const <String>[])
           .toSet();
     } catch (_) {

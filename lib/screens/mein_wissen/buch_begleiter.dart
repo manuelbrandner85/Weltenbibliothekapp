@@ -134,8 +134,8 @@ class _BuchBegleiterState extends State<BuchBegleiter> {
       _fehler = null;
     });
     try {
-      final fragen = await WissenService.instance
-          .lernfragen(_titel, widget.kapitelText);
+      final fragen =
+          await WissenService.instance.lernfragen(_titel, widget.kapitelText);
       final n = await Lernkarten.hinzufuegen(fragen,
           titel: _titel,
           welt: widget.buch.welt,
@@ -192,7 +192,9 @@ class _BuchBegleiterState extends State<BuchBegleiter> {
         const SizedBox(height: 14),
         const Text('Lesebegleiter',
             style: TextStyle(
-                color: Colors.white, fontSize: 20, fontWeight: FontWeight.w600)),
+                color: Colors.white,
+                fontSize: 20,
+                fontWeight: FontWeight.w600)),
         const SizedBox(height: 2),
         PlainText(_titel, style: mwGrau),
         const MwTitel('Diese Seite einfach erklärt'),
@@ -207,7 +209,8 @@ class _BuchBegleiterState extends State<BuchBegleiter> {
         else ...[
           Text(e.einfach, style: mwText),
           const SizedBox(height: 4),
-          const Text('Von der KI aus dieser Seite erklärt. Im Zweifel gilt der Text.',
+          const Text(
+              'Von der KI aus dieser Seite erklärt. Im Zweifel gilt der Text.',
               style: TextStyle(color: Colors.white54, fontSize: 13)),
           if (e.worte.isNotEmpty) ...[
             const SizedBox(height: 12),

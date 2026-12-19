@@ -42,7 +42,8 @@ class _MeinWegScreenState extends State<MeinWegScreen> {
   void initState() {
     super.initState();
     _d = widget.daten;
-    if (_d == null) WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
+    if (_d == null)
+      WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
   }
 
   Future<void> _laden() async {
@@ -87,7 +88,8 @@ class _MeinWegScreenState extends State<MeinWegScreen> {
   }
 
   Future<void> _allesLoeschen() async {
-    final ok = await mwFrageLoeschen(context,
+    final ok = await mwFrageLoeschen(
+        context,
         'Deine ganze Lesespur und deine Rückmeldungen zu Vorschlägen löschen? '
         'Fertige Lektionen, Bücher und Gemerktes bleiben, sie haben eigene Knöpfe.');
     if (!ok) return;
@@ -114,7 +116,8 @@ class _MeinWegScreenState extends State<MeinWegScreen> {
           'Buch und allem, was du liest oder merkst.',
           style: mwGrau,
         ),
-        if (_fehler != null) MwHinweis(_fehler!, icon: Icons.error_outline_rounded),
+        if (_fehler != null)
+          MwHinweis(_fehler!, icon: Icons.error_outline_rounded),
         if (d == null && _fehler == null)
           const Padding(
               padding: EdgeInsets.only(top: 24),
@@ -127,7 +130,9 @@ class _MeinWegScreenState extends State<MeinWegScreen> {
             for (final s in d.schritte)
               MwKarte(
                 onTap: () => _schritt(s),
-                rand: s.welt.isEmpty ? null : weltFarbe(s.welt).withValues(alpha: 0.35),
+                rand: s.welt.isEmpty
+                    ? null
+                    : weltFarbe(s.welt).withValues(alpha: 0.35),
                 child: Row(
                   children: [
                     Icon(
@@ -154,7 +159,8 @@ class _MeinWegScreenState extends State<MeinWegScreen> {
                         ],
                       ),
                     ),
-                    const Icon(Icons.chevron_right_rounded, color: Colors.white38),
+                    const Icon(Icons.chevron_right_rounded,
+                        color: Colors.white38),
                   ],
                 ),
               ),
@@ -233,7 +239,8 @@ class _MeinWegScreenState extends State<MeinWegScreen> {
                 ),
               ),
             if (d.spur.length > 40)
-              Text('… und ${d.spur.length - 40} ältere Einträge.', style: mwGrau),
+              Text('… und ${d.spur.length - 40} ältere Einträge.',
+                  style: mwGrau),
           ],
           const SizedBox(height: 16),
           Align(
@@ -263,7 +270,8 @@ class _WeltKompass extends StatelessWidget {
           for (final w in kWelten)
             SizedBox(
               width: breite,
-              child: _WeltFeld(stand: profil.welten[w] ?? WeltStand(w, 0, null)),
+              child:
+                  _WeltFeld(stand: profil.welten[w] ?? WeltStand(w, 0, null)),
             ),
         ],
       );

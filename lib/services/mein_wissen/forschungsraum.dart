@@ -94,7 +94,9 @@ String? pruefeRaumTitel(String t) {
 
 String? pruefeLink(String url) {
   final u = Uri.tryParse(url.trim());
-  if (u == null || !(u.scheme == 'https' || u.scheme == 'http') || u.host.isEmpty) {
+  if (u == null ||
+      !(u.scheme == 'https' || u.scheme == 'http') ||
+      u.host.isEmpty) {
     return 'Bitte eine Adresse mit https:// eingeben.';
   }
   if (url.length > 1000) return 'Diese Adresse ist zu lang.';
@@ -139,7 +141,8 @@ class Forschungsraeume implements RaumSpeicher {
   static RaumFehler _fehler(Object e) {
     final t = e.toString();
     if (t.contains('too many rooms')) {
-      return const RaumFehler('Du hast schon 20 Räume. Lösche zuerst einen alten.');
+      return const RaumFehler(
+          'Du hast schon 20 Räume. Lösche zuerst einen alten.');
     }
     if (t.contains('room full')) {
       return const RaumFehler('Dieser Raum ist voll (500 Einträge).');
@@ -191,15 +194,16 @@ class Forschungsraeume implements RaumSpeicher {
   @override
   Future<void> einladen(String raumId, String name) => _mach(() async {
         if (name.trim().length < 2) {
-          throw const RaumFehler('Bitte den Namen eingeben, wie er im Profil steht.');
+          throw const RaumFehler(
+              'Bitte den Namen eingeben, wie er im Profil steht.');
         }
         await _antwort(await _db.rpc('research_room_invite',
             params: {'p_room': raumId, 'p_name': name.trim()}));
       });
 
   @override
-  Future<void> antworten(String raumId, bool annehmen) => _mach(() async =>
-      _antwort(await _db.rpc('research_room_answer',
+  Future<void> antworten(String raumId, bool annehmen) =>
+      _mach(() async => _antwort(await _db.rpc('research_room_answer',
           params: {'p_room': raumId, 'p_accept': annehmen})));
 
   @override
@@ -284,6 +288,7 @@ class Forschungsraeume implements RaumSpeicher {
       });
 
   @override
-  Future<void> setzeEinladungen(bool erlaubt) => _mach(() async => _antwort(
-      await _db.rpc('research_room_set_invites', params: {'p_allowed': erlaubt})));
+  Future<void> setzeEinladungen(bool erlaubt) =>
+      _mach(() async => _antwort(await _db
+          .rpc('research_room_set_invites', params: {'p_allowed': erlaubt})));
 }

@@ -42,7 +42,8 @@ class _OhneInternetScreenState extends State<OhneInternetScreen> {
   void initState() {
     super.initState();
     _da = widget.start;
-    if (_da == null) WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
+    if (_da == null)
+      WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
   }
 
   Future<void> _laden() async {
@@ -64,7 +65,8 @@ class _OhneInternetScreenState extends State<OhneInternetScreen> {
     } on BuchFehler catch (e) {
       if (mounted) setState(() => _fehler = '${b.titel}: ${e.meldung}');
     } catch (_) {
-      if (mounted) setState(() => _fehler = '${b.titel} ließ sich gerade nicht laden.');
+      if (mounted)
+        setState(() => _fehler = '${b.titel} ließ sich gerade nicht laden.');
     } finally {
       if (mounted) setState(() => _laedt.remove(b.id));
     }
@@ -74,12 +76,14 @@ class _OhneInternetScreenState extends State<OhneInternetScreen> {
     await _b.vomHandyEntfernen(b.id);
     await _laden();
     if (mounted) {
-      mwMeldung(context, '${b.titel} ist vom Handy entfernt. Lesestand und Lesezeichen bleiben.');
+      mwMeldung(context,
+          '${b.titel} ist vom Handy entfernt. Lesestand und Lesezeichen bleiben.');
     }
   }
 
   Future<void> _alleEntfernen() async {
-    final ok = await mwFrageLoeschen(context,
+    final ok = await mwFrageLoeschen(
+        context,
         'Alle Bücher vom Handy entfernen? Lesestand und Lesezeichen bleiben. '
         'Zum Lesen werden sie dann wieder geladen.',
         ja: 'Alle entfernen');
@@ -94,8 +98,14 @@ class _OhneInternetScreenState extends State<OhneInternetScreen> {
   Widget build(BuildContext context) {
     final da = _da;
     final summe = da?.values.fold<int>(0, (a, b) => a + b) ?? 0;
-    final aufHandy = [for (final b in buchKatalog) if (da?.containsKey(b.id) ?? false) b];
-    final nochNicht = [for (final b in buchKatalog) if (!(da?.containsKey(b.id) ?? false)) b];
+    final aufHandy = [
+      for (final b in buchKatalog)
+        if (da?.containsKey(b.id) ?? false) b
+    ];
+    final nochNicht = [
+      for (final b in buchKatalog)
+        if (!(da?.containsKey(b.id) ?? false)) b
+    ];
     return WBSubPage(
       world: WBWorld.neutral,
       title: 'Ohne Internet',
@@ -124,7 +134,8 @@ class _OhneInternetScreenState extends State<OhneInternetScreen> {
                 rechts: IconButton(
                   tooltip: '${b.titel} vom Handy entfernen',
                   onPressed: () => _entfernen(b),
-                  icon: const Icon(Icons.delete_outline_rounded, color: Colors.white70),
+                  icon: const Icon(Icons.delete_outline_rounded,
+                      color: Colors.white70),
                 ),
                 unter: '${b.autor} · ${speicherText(da[b.id] ?? 0)}'),
           if (aufHandy.length > 1)
@@ -136,10 +147,12 @@ class _OhneInternetScreenState extends State<OhneInternetScreen> {
                 label: const Text('Alle vom Handy entfernen'),
               ),
             ),
-          if (_fehler != null) MwHinweis(_fehler!, icon: Icons.error_outline_rounded),
+          if (_fehler != null)
+            MwHinweis(_fehler!, icon: Icons.error_outline_rounded),
           if (nochNicht.isNotEmpty) ...[
             const MwTitel('Für unterwegs laden',
-                unter: 'Lädt den ganzen Text einmal, dann liest er sich ohne Netz.'),
+                unter:
+                    'Lädt den ganzen Text einmal, dann liest er sich ohne Netz.'),
             for (final b in nochNicht)
               _zeile(b,
                   unter: '${b.autor}, ${b.jahr}',
@@ -153,7 +166,8 @@ class _OhneInternetScreenState extends State<OhneInternetScreen> {
                       : IconButton(
                           tooltip: '${b.titel} aufs Handy laden',
                           onPressed: () => _holen(b),
-                          icon: const Icon(Icons.download_rounded, color: mwGold),
+                          icon:
+                              const Icon(Icons.download_rounded, color: mwGold),
                         )),
           ],
         ],
@@ -167,7 +181,8 @@ class _OhneInternetScreenState extends State<OhneInternetScreen> {
               width: 4,
               height: 36,
               decoration: BoxDecoration(
-                  color: weltFarbe(b.welt), borderRadius: BorderRadius.circular(2))),
+                  color: weltFarbe(b.welt),
+                  borderRadius: BorderRadius.circular(2))),
           const SizedBox(width: 12),
           Expanded(
             child: Padding(
@@ -177,7 +192,8 @@ class _OhneInternetScreenState extends State<OhneInternetScreen> {
                 children: [
                   PlainText(b.titel, style: mwText),
                   Text(unter,
-                      style: const TextStyle(color: Colors.white54, fontSize: 13)),
+                      style:
+                          const TextStyle(color: Colors.white54, fontSize: 13)),
                 ],
               ),
             ),

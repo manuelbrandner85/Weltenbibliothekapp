@@ -1030,8 +1030,8 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
         icon: Icons.auto_stories_rounded,
         label: 'Mein Wissen',
         color: const Color(0xFFEBBE3A),
-        onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const MeinWissenScreen())),
+        onTap: () => Navigator.of(context)
+            .push(MaterialPageRoute(builder: (_) => const MeinWissenScreen())),
       ),
       _QuickAccessItem(
         icon: Icons.emoji_events_rounded,

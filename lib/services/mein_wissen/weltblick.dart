@@ -55,15 +55,18 @@ class Weltraumwetter {
 
   /// Plain words for the screen.
   String get bedeutung {
-    if (kp >= 7) return 'Starker geomagnetischer Sturm. Polarlichter bis weit in den Süden möglich.';
-    if (kp >= 5) return 'Geomagnetischer Sturm. Polarlichter im Norden Deutschlands möglich.';
+    if (kp >= 7)
+      return 'Starker geomagnetischer Sturm. Polarlichter bis weit in den Süden möglich.';
+    if (kp >= 5)
+      return 'Geomagnetischer Sturm. Polarlichter im Norden Deutschlands möglich.';
     if (kp >= 4) return 'Das Magnetfeld der Erde ist unruhig.';
     return 'Das Magnetfeld der Erde ist ruhig.';
   }
 }
 
 class IssPosition {
-  const IssPosition(this.lat, this.lon, this.hoeheKm, this.kmh, this.imSchatten);
+  const IssPosition(
+      this.lat, this.lon, this.hoeheKm, this.kmh, this.imSchatten);
 
   final double lat;
   final double lon;
@@ -156,7 +159,8 @@ String grobesGebiet(double lat, double lon) {
   return 'über dem Pazifik';
 }
 
-double? _d(Object? v) => v is num ? v.toDouble() : double.tryParse('${v ?? ''}');
+double? _d(Object? v) =>
+    v is num ? v.toDouble() : double.tryParse('${v ?? ''}');
 
 String _grad(double v, String plus, String minus) =>
     '${v.abs().toStringAsFixed(1).replaceAll('.', ',')}° ${v >= 0 ? plus : minus}';
@@ -239,7 +243,8 @@ Wetter? leseWetter(Map<String, dynamic> j) {
 
 WikiTagesblick leseWiki(Map<String, dynamic> j) => WikiTagesblick(
       [
-        for (final n in (j['nachrichten'] as List? ?? const []).whereType<Map>())
+        for (final n
+            in (j['nachrichten'] as List? ?? const []).whereType<Map>())
           if ('${n['text'] ?? ''}'.trim().isNotEmpty)
             WikiNachricht('${n['text']}'.trim(), '${n['url'] ?? ''}'),
       ],
@@ -270,7 +275,8 @@ class WeltblickService {
           '$name ist gerade nicht erreichbar. Bitte prüfe dein Internet.');
     }
     if (res.statusCode != 200) {
-      throw WeltblickFehler('$name antwortet gerade nicht (${res.statusCode}).');
+      throw WeltblickFehler(
+          '$name antwortet gerade nicht (${res.statusCode}).');
     }
     try {
       final d = jsonDecode(utf8.decode(res.bodyBytes));
@@ -296,25 +302,27 @@ class WeltblickService {
       _w('/api/planet/quakes?min=4.5&period=day'), 'Die Erdbebenwarte (USGS)'));
 
   Future<Weltraumwetter> weltraumwetter() async {
-    final w = leseKp(
-        await _json(_w('/api/intel/spaceweather'), 'Das Weltraumwetter (NOAA)'));
+    final w = leseKp(await _json(
+        _w('/api/intel/spaceweather'), 'Das Weltraumwetter (NOAA)'));
     if (w == null) {
-      throw const WeltblickFehler('Gerade gibt es keine Messung vom Weltraumwetter.');
+      throw const WeltblickFehler(
+          'Gerade gibt es keine Messung vom Weltraumwetter.');
     }
     return w;
   }
 
   Future<IssPosition> iss() async {
-    final p = leseIss(
-        await _json(_w('/api/planet/sky?lat=51.16&lon=10.45'), 'Die ISS-Ortung'));
+    final p = leseIss(await _json(
+        _w('/api/planet/sky?lat=51.16&lon=10.45'), 'Die ISS-Ortung'));
     if (p == null) {
-      throw const WeltblickFehler('Die Position der ISS ist gerade nicht bekannt.');
+      throw const WeltblickFehler(
+          'Die Position der ISS ist gerade nicht bekannt.');
     }
     return p;
   }
 
-  Future<List<Naturereignis>> ereignisse() async => leseEreignisse(
-      await _json(_w('/api/planet/events'), 'NASA EONET'));
+  Future<List<Naturereignis>> ereignisse() async =>
+      leseEreignisse(await _json(_w('/api/planet/events'), 'NASA EONET'));
 
   Future<Wetter> wetter(double lat, double lon) async {
     final w = leseWetter(await _json(

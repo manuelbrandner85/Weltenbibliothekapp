@@ -680,8 +680,8 @@ class _LeserState extends State<Leser> with SingleTickerProviderStateMixin {
                     _zeigeMarken,
                   ),
                   _knopf(Icons.text_fields, 'Ansicht', _zeigeAnsicht),
-                  _knopf(Icons.auto_stories_rounded, 'Begleiter',
-                      _zeigeBegleiter),
+                  _knopf(
+                      Icons.auto_stories_rounded, 'Begleiter', _zeigeBegleiter),
                 ],
               ),
             ],

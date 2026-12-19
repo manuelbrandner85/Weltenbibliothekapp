@@ -146,8 +146,12 @@ class Tresor {
     );
     final alt = await alle();
     final doppelt = alt.any((x) =>
-        x.art == e.art && x.text == e.text && x.titel == e.titel && e.text.isNotEmpty);
-    if (doppelt) return alt.firstWhere((x) => x.text == e.text && x.titel == e.titel);
+        x.art == e.art &&
+        x.text == e.text &&
+        x.titel == e.titel &&
+        e.text.isNotEmpty);
+    if (doppelt)
+      return alt.firstWhere((x) => x.text == e.text && x.titel == e.titel);
     await _speichern([e, ...alt]);
     return e;
   }
@@ -185,7 +189,8 @@ String tresorAlsMarkdown({
   final b = StringBuffer()
     ..writeln('# Mein Wissenstresor')
     ..writeln()
-    ..writeln('Aus der Weltenbibliothek, Stand ${_datum(stand ?? DateTime.now())}.')
+    ..writeln(
+        'Aus der Weltenbibliothek, Stand ${_datum(stand ?? DateTime.now())}.')
     ..writeln();
   final stellen = eigene.where((e) => e.art == 'stelle').toList();
   final notizen = eigene.where((e) => e.art == 'notiz').toList();
@@ -217,7 +222,8 @@ String tresorAlsMarkdown({
       ..writeln('## Notizen')
       ..writeln();
     for (final e in notizen) {
-      final kopf = e.titel.isEmpty ? _datum(e.zeit) : '${e.titel}, ${_datum(e.zeit)}';
+      final kopf =
+          e.titel.isEmpty ? _datum(e.zeit) : '${e.titel}, ${_datum(e.zeit)}';
       b
         ..writeln('### $kopf')
         ..writeln()
@@ -238,7 +244,10 @@ String tresorAlsMarkdown({
 
   liste('Gemerkt', gemerkt);
   liste('Lesezeichen in Büchern', lesezeichen);
-  if (stellen.isEmpty && notizen.isEmpty && gemerkt.isEmpty && lesezeichen.isEmpty) {
+  if (stellen.isEmpty &&
+      notizen.isEmpty &&
+      gemerkt.isEmpty &&
+      lesezeichen.isEmpty) {
     b.writeln('Noch leer.');
   }
   return b.toString().trimRight();

@@ -34,7 +34,8 @@ class _LesebegleiterScreenState extends State<LesebegleiterScreen> {
     super.initState();
     _stand = widget.start;
     _karten = widget.karten ?? 0;
-    if (_stand == null) WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
+    if (_stand == null)
+      WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
   }
 
   Future<void> _laden() async {
@@ -62,7 +63,8 @@ class _LesebegleiterScreenState extends State<LesebegleiterScreen> {
       onRefresh: _laden,
       children: [
         const MwTitel('So hilft der Begleiter'),
-        const MwHinweis('Erklärt die Seite, die du gerade liest, in einfachen Worten.',
+        const MwHinweis(
+            'Erklärt die Seite, die du gerade liest, in einfachen Worten.',
             icon: Icons.lightbulb_outline_rounded),
         const MwHinweis('Erklärt einzelne alte oder schwere Wörter.',
             icon: Icons.translate),
@@ -78,7 +80,8 @@ class _LesebegleiterScreenState extends State<LesebegleiterScreen> {
         if (s == null)
           const LinearProgressIndicator()
         else if (s.isEmpty)
-          const MwHinweis('Du hast noch kein Buch angefangen. Die Bücher findest du in jeder Welt unter „Bibliothek“.')
+          const MwHinweis(
+              'Du hast noch kein Buch angefangen. Die Bücher findest du in jeder Welt unter „Bibliothek“.')
         else
           for (final st in s.take(6))
             if (buchMitId(st.id) case final b?)
@@ -98,9 +101,11 @@ class _LesebegleiterScreenState extends State<LesebegleiterScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           PlainText(b.titel,
-                              style: const TextStyle(color: Colors.white, fontSize: 16)),
+                              style: const TextStyle(
+                                  color: Colors.white, fontSize: 16)),
                           Text('${b.autor} · ${st.prozent} gelesen',
-                              style: const TextStyle(color: Colors.white54, fontSize: 13)),
+                              style: const TextStyle(
+                                  color: Colors.white54, fontSize: 13)),
                           const SizedBox(height: 6),
                           ClipRRect(
                             borderRadius: BorderRadius.circular(3),
@@ -114,7 +119,8 @@ class _LesebegleiterScreenState extends State<LesebegleiterScreen> {
                         ],
                       ),
                     ),
-                    const Icon(Icons.chevron_right_rounded, color: Colors.white38),
+                    const Icon(Icons.chevron_right_rounded,
+                        color: Colors.white38),
                   ],
                 ),
               ),
@@ -127,7 +133,8 @@ class _LesebegleiterScreenState extends State<LesebegleiterScreen> {
                 : _karten == 1
                     ? 'Lernkarten: eine wartet'
                     : 'Lernkarten: $_karten warten',
-            sub: 'Fragen aus deinen Kapiteln, die zur richtigen Zeit wiederkommen.',
+            sub:
+                'Fragen aus deinen Kapiteln, die zur richtigen Zeit wiederkommen.',
             onTap: () => _seite(const LernkartenScreen()),
           ),
           accent: mwGold,

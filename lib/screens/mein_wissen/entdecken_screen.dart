@@ -30,7 +30,8 @@ class _EntdeckenScreenState extends State<EntdeckenScreen> {
   void initState() {
     super.initState();
     _paare = widget.paare;
-    if (_paare == null) WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
+    if (_paare == null)
+      WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
   }
 
   Future<void> _laden() async {
@@ -75,7 +76,8 @@ class _EntdeckenScreenState extends State<EntdeckenScreen> {
         if (paare == null)
           const LinearProgressIndicator()
         else if (paare.isEmpty)
-          const MwHinweis('Gerade fand sich kein passendes Paar. Bitte neu mischen.')
+          const MwHinweis(
+              'Gerade fand sich kein passendes Paar. Bitte neu mischen.')
         else
           for (final v in paare) _paar(v),
       ],
@@ -139,14 +141,18 @@ class _EntdeckenScreenState extends State<EntdeckenScreen> {
                     PlainText(k.titel,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: Colors.white, fontSize: 16)),
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 16)),
                     const SizedBox(height: 2),
                     Text(
-                        [weltTitel(k.welt), if (k.untertitel.isNotEmpty) k.untertitel]
-                            .join(' · '),
+                        [
+                          weltTitel(k.welt),
+                          if (k.untertitel.isNotEmpty) k.untertitel
+                        ].join(' · '),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: Colors.white54, fontSize: 13)),
+                        style: const TextStyle(
+                            color: Colors.white54, fontSize: 13)),
                   ],
                 ),
               ),

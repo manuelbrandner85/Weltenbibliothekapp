@@ -78,7 +78,8 @@ class _ZeitreiseScreenState extends State<ZeitreiseScreen> {
   void _springe() {
     final n = int.tryParse(_eingabe.text.trim());
     if (n == null || n < 0 || n > 10000) {
-      mwMeldung(context, 'Bitte ein Jahr als Zahl eingeben, zum Beispiel 1517.');
+      mwMeldung(
+          context, 'Bitte ein Jahr als Zahl eingeben, zum Beispiel 1517.');
       return;
     }
     setState(() => _jahr = _vChr ? -n : n);
@@ -192,7 +193,8 @@ class _ZeitreiseScreenState extends State<ZeitreiseScreen> {
               ),
             ),
         ] else if (_tagFehler != null)
-          MwHinweis('An diesem Tag: $_tagFehler', icon: Icons.cloud_off_rounded),
+          MwHinweis('An diesem Tag: $_tagFehler',
+              icon: Icons.cloud_off_rounded),
       ],
     );
   }
@@ -219,12 +221,14 @@ class _ZeitreiseScreenState extends State<ZeitreiseScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   PlainText(f.titel,
-                      style: const TextStyle(color: Colors.white, fontSize: 16)),
+                      style:
+                          const TextStyle(color: Colors.white, fontSize: 16)),
                   const SizedBox(height: 2),
                   Text(
                       [f.art, f.wann, if (f.reichtBisHeute) 'wirkt bis heute']
                           .join(' · '),
-                      style: const TextStyle(color: Colors.white54, fontSize: 13)),
+                      style:
+                          const TextStyle(color: Colors.white54, fontSize: 13)),
                   if (f.text.isNotEmpty) ...[
                     const SizedBox(height: 4),
                     PlainText(f.text,

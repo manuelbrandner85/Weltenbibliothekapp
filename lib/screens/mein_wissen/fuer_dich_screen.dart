@@ -36,7 +36,8 @@ class _FuerDichScreenState extends State<FuerDichScreen> {
     super.initState();
     _liste = widget.empfehlungen;
     _profil = widget.profil;
-    if (_liste == null) WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
+    if (_liste == null)
+      WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
   }
 
   Future<void> _laden() async {
@@ -93,7 +94,8 @@ class _FuerDichScreenState extends State<FuerDichScreen> {
           'tippst, desto besser wird es.',
           style: mwGrau,
         ),
-        if (_fehler != null) MwHinweis(_fehler!, icon: Icons.error_outline_rounded),
+        if (_fehler != null)
+          MwHinweis(_fehler!, icon: Icons.error_outline_rounded),
         const SizedBox(height: 12),
         if (liste == null)
           const LinearProgressIndicator()

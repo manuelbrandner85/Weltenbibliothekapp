@@ -40,7 +40,8 @@ class _ThemenWacheScreenState extends State<ThemenWacheScreen> {
   void initState() {
     super.initState();
     _liste = widget.start;
-    if (_liste == null) WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
+    if (_liste == null)
+      WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
   }
 
   @override
@@ -54,7 +55,8 @@ class _ThemenWacheScreenState extends State<ThemenWacheScreen> {
     if (!_s.angemeldet) {
       setState(() {
         _liste = const [];
-        _meldung = 'Zum Beobachten musst du angemeldet sein. Die Nachricht kommt dann auf dein Handy.';
+        _meldung =
+            'Zum Beobachten musst du angemeldet sein. Die Nachricht kommt dann auf dein Handy.';
       });
       return;
     }
@@ -65,7 +67,8 @@ class _ThemenWacheScreenState extends State<ThemenWacheScreen> {
       if (mounted) {
         setState(() {
           _liste ??= const [];
-          _meldung = 'Deine Themen ließen sich nicht laden. Zieh nach unten, um es noch einmal zu versuchen.';
+          _meldung =
+              'Deine Themen ließen sich nicht laden. Zieh nach unten, um es noch einmal zu versuchen.';
         });
       }
     }
@@ -74,7 +77,8 @@ class _ThemenWacheScreenState extends State<ThemenWacheScreen> {
   Future<void> _neu() async {
     final t = _eingabe.text.trim();
     if (t.length < 3 || t.length > 120) {
-      setState(() => _meldung = 'Bitte ein Thema mit 3 bis 120 Zeichen eingeben.');
+      setState(
+          () => _meldung = 'Bitte ein Thema mit 3 bis 120 Zeichen eingeben.');
       return;
     }
     setState(() {
@@ -98,9 +102,12 @@ class _ThemenWacheScreenState extends State<ThemenWacheScreen> {
   Future<void> _weg(ThemenWache w) async {
     try {
       await _s.entferne(w.id);
-      if (mounted) setState(() => _liste = [...?_liste]..removeWhere((x) => x.id == w.id));
+      if (mounted)
+        setState(() => _liste = [...?_liste]..removeWhere((x) => x.id == w.id));
     } catch (_) {
-      if (mounted) setState(() => _meldung = 'Löschen ging gerade nicht. Bitte noch einmal versuchen.');
+      if (mounted)
+        setState(() => _meldung =
+            'Löschen ging gerade nicht. Bitte noch einmal versuchen.');
     }
   }
 
@@ -112,7 +119,8 @@ class _ThemenWacheScreenState extends State<ThemenWacheScreen> {
     } on WissenFehler catch (e) {
       if (mounted) setState(() => _meldung = e.text);
     } catch (_) {
-      if (mounted) setState(() => _meldung = 'Die Bibliothek antwortet gerade nicht.');
+      if (mounted)
+        setState(() => _meldung = 'Die Bibliothek antwortet gerade nicht.');
     } finally {
       if (mounted) setState(() => _laedt.remove(w.id));
     }
@@ -154,7 +162,8 @@ class _ThemenWacheScreenState extends State<ThemenWacheScreen> {
         if (l == null)
           const LinearProgressIndicator()
         else if (l.isEmpty)
-          const Text('Du beobachtest noch kein Thema in der Bibliothek.', style: mwGrau)
+          const Text('Du beobachtest noch kein Thema in der Bibliothek.',
+              style: mwGrau)
         else
           for (final w in l) _karte(w),
         const SizedBox(height: 8),
@@ -194,16 +203,19 @@ class _ThemenWacheScreenState extends State<ThemenWacheScreen> {
                     Text(
                       [
                         'seit ${mwDatum(w.seit)}',
-                        if (w.zuletzt != null) 'zuletzt neu am ${mwDatum(w.zuletzt!)}',
+                        if (w.zuletzt != null)
+                          'zuletzt neu am ${mwDatum(w.zuletzt!)}',
                       ].join(' · '),
-                      style: const TextStyle(color: Colors.white54, fontSize: 13),
+                      style:
+                          const TextStyle(color: Colors.white54, fontSize: 13),
                     ),
                   ],
                 ),
               ),
               IconButton(
                 tooltip: 'Nicht mehr beobachten',
-                icon: const Icon(Icons.delete_outline_rounded, color: Colors.white70),
+                icon: const Icon(Icons.delete_outline_rounded,
+                    color: Colors.white70),
                 onPressed: () => _weg(w),
               ),
             ],

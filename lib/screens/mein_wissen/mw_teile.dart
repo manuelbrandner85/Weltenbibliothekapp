@@ -100,7 +100,8 @@ class MwWelt extends StatelessWidget {
 }
 
 class MwHinweis extends StatelessWidget {
-  const MwHinweis(this.text, {super.key, this.icon = Icons.info_outline_rounded});
+  const MwHinweis(this.text,
+      {super.key, this.icon = Icons.info_outline_rounded});
   final String text;
   final IconData icon;
 

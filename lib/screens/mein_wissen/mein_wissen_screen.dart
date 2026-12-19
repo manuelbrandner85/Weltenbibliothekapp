@@ -29,29 +29,54 @@ class MeinWissenTeil {
 }
 
 final meinWissenTeile = <MeinWissenTeil>[
-  MeinWissenTeil(wbToolPhoto('ursprung_entdecken'), Icons.explore,
-      'Mein Weg', 'Wo du in den vier Welten stehst', () => const MeinWegScreen()),
+  MeinWissenTeil(wbToolPhoto('ursprung_entdecken'), Icons.explore, 'Mein Weg',
+      'Wo du in den vier Welten stehst', () => const MeinWegScreen()),
   MeinWissenTeil(wbToolPhoto('ursprung_lernen'), Icons.auto_awesome_rounded,
       'Für dich', 'Vorschläge mit Begründung', () => const FuerDichScreen()),
   MeinWissenTeil(wbToolPhoto('ursprung_planet'), Icons.travel_explore_rounded,
       'Entdecken', 'Was zwei Welten verbindet', () => const EntdeckenScreen()),
-  MeinWissenTeil(wbToolPhoto('ursprung_zeitleiste'), Icons.history_edu,
-      'Zeitreise', 'Eine Zeit, alle vier Welten', () => const ZeitreiseScreen()),
-  MeinWissenTeil(wbToolPhoto('ursprung_sterne'), Icons.public_rounded,
-      'Weltblick', 'Erde und Himmel gerade jetzt', () => const WeltblickScreen()),
-  MeinWissenTeil(wbToolPhoto('materie_recherche'), Icons.visibility_rounded,
-      'Themen beobachten', 'Nachricht bei Neuem in der Bibliothek',
+  MeinWissenTeil(
+      wbToolPhoto('ursprung_zeitleiste'),
+      Icons.history_edu,
+      'Zeitreise',
+      'Eine Zeit, alle vier Welten',
+      () => const ZeitreiseScreen()),
+  MeinWissenTeil(
+      wbToolPhoto('ursprung_sterne'),
+      Icons.public_rounded,
+      'Weltblick',
+      'Erde und Himmel gerade jetzt',
+      () => const WeltblickScreen()),
+  MeinWissenTeil(
+      wbToolPhoto('materie_recherche'),
+      Icons.visibility_rounded,
+      'Themen beobachten',
+      'Nachricht bei Neuem in der Bibliothek',
       () => const ThemenWacheScreen()),
-  MeinWissenTeil(wbToolPhoto('materie_schreibtisch'), Icons.groups,
-      'Forschungsräume', 'Gemeinsam an einem Thema',
+  MeinWissenTeil(
+      wbToolPhoto('materie_schreibtisch'),
+      Icons.groups,
+      'Forschungsräume',
+      'Gemeinsam an einem Thema',
       () => const ForschungsraeumeScreen()),
-  MeinWissenTeil(wbToolPhoto('vorhang_lernen'), Icons.auto_stories_rounded,
-      'Lesebegleiter', 'Lesen mit Erklärung und Lernkarten',
+  MeinWissenTeil(
+      wbToolPhoto('vorhang_lernen'),
+      Icons.auto_stories_rounded,
+      'Lesebegleiter',
+      'Lesen mit Erklärung und Lernkarten',
       () => const LesebegleiterScreen()),
-  MeinWissenTeil(wbToolPhoto('materie_lesezeichen'), Icons.lock_outline_rounded,
-      'Wissenstresor', 'Stellen, Notizen, Gemerktes', () => const TresorScreen()),
-  MeinWissenTeil(wbToolPhoto('materie_frei_lesen'), Icons.cloud_off_rounded,
-      'Ohne Internet', 'Bücher auf dem Handy', () => const OhneInternetScreen()),
+  MeinWissenTeil(
+      wbToolPhoto('materie_lesezeichen'),
+      Icons.lock_outline_rounded,
+      'Wissenstresor',
+      'Stellen, Notizen, Gemerktes',
+      () => const TresorScreen()),
+  MeinWissenTeil(
+      wbToolPhoto('materie_frei_lesen'),
+      Icons.cloud_off_rounded,
+      'Ohne Internet',
+      'Bücher auf dem Handy',
+      () => const OhneInternetScreen()),
 ];
 
 class MeinWissenScreen extends StatelessWidget {
@@ -107,7 +132,9 @@ class MeinWissenScreen extends StatelessWidget {
                           'Was du liest, merkst und lernst, an einem Ort. '
                           'Es bleibt auf deinem Handy.',
                           style: TextStyle(
-                              color: Colors.white70, fontSize: 14, height: 1.4)),
+                              color: Colors.white70,
+                              fontSize: 14,
+                              height: 1.4)),
                     ],
                   ),
                 ),

@@ -36,7 +36,8 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
   void initState() {
     super.initState();
     _liste = widget.start;
-    if (_liste == null) WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
+    if (_liste == null)
+      WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
   }
 
   Future<void> _laden() async {
@@ -70,7 +71,8 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: const Color(0xFF1B1C21),
-        title: const Text('Neuer Forschungsraum', style: TextStyle(color: Colors.white)),
+        title: const Text('Neuer Forschungsraum',
+            style: TextStyle(color: Colors.white)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -79,7 +81,8 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
               autofocus: true,
               maxLength: 80,
               style: const TextStyle(color: Colors.white),
-              decoration: const InputDecoration(labelText: 'Name, zum Beispiel Die Templer'),
+              decoration: const InputDecoration(
+                  labelText: 'Name, zum Beispiel Die Templer'),
             ),
             TextField(
               controller: thema,
@@ -87,13 +90,18 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
               maxLines: 3,
               minLines: 1,
               style: const TextStyle(color: Colors.white),
-              decoration: const InputDecoration(labelText: 'Worum es geht (freiwillig)'),
+              decoration: const InputDecoration(
+                  labelText: 'Worum es geht (freiwillig)'),
             ),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Abbrechen')),
-          TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Anlegen')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Abbrechen')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Anlegen')),
         ],
       ),
     );
@@ -148,8 +156,14 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
   @override
   Widget build(BuildContext context) {
     final l = _liste;
-    final einladungen = [for (final r in l ?? const <Forschungsraum>[]) if (r.eingeladen) r];
-    final raeume = [for (final r in l ?? const <Forschungsraum>[]) if (!r.eingeladen) r];
+    final einladungen = [
+      for (final r in l ?? const <Forschungsraum>[])
+        if (r.eingeladen) r
+    ];
+    final raeume = [
+      for (final r in l ?? const <Forschungsraum>[])
+        if (!r.eingeladen) r
+    ];
     return WBSubPage(
       world: WBWorld.neutral,
       title: 'Forschungsräume',
@@ -163,15 +177,19 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
         const SizedBox(height: 12),
         Align(
           alignment: Alignment.centerLeft,
-          child: MwKnopf('Neuer Raum', icon: Icons.add_rounded, onPressed: _neu),
+          child:
+              MwKnopf('Neuer Raum', icon: Icons.add_rounded, onPressed: _neu),
         ),
         if (_meldung != null) MwHinweis(_meldung!),
         if (l == null)
-          const Padding(padding: EdgeInsets.only(top: 20), child: LinearProgressIndicator())
+          const Padding(
+              padding: EdgeInsets.only(top: 20),
+              child: LinearProgressIndicator())
         else ...[
           if (einladungen.isNotEmpty) ...[
             const MwTitel('Einladungen',
-                unter: 'Du entscheidest. Erst wenn du annimmst, siehst du den Inhalt. '
+                unter:
+                    'Du entscheidest. Erst wenn du annimmst, siehst du den Inhalt. '
                     'Lehnst du ab, kann dich diese Person 30 Tage lang nicht mehr einladen.'),
             for (final r in einladungen)
               MwKarte(
@@ -181,7 +199,9 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
                   children: [
                     PlainText(r.titel,
                         style: const TextStyle(
-                            color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600)),
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600)),
                     Text('${r.von} lädt dich ein', style: mwGrau),
                     const SizedBox(height: 8),
                     Wrap(spacing: 8, children: [
@@ -200,7 +220,8 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
           ],
           MwTitel('Meine Räume (${raeume.length})'),
           if (raeume.isEmpty)
-            const MwHinweis('Noch kein Raum. Lege einen an, zum Beispiel für ein Thema, das du gerade erforschst.')
+            const MwHinweis(
+                'Noch kein Raum. Lege einen an, zum Beispiel für ein Thema, das du gerade erforschst.')
           else
             for (final r in raeume)
               MwKarte(
@@ -215,18 +236,24 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
                         children: [
                           PlainText(r.titel,
                               style: const TextStyle(
-                                  color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600)),
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600)),
                           Text(
                               [
                                 r.meiner ? 'von dir' : 'von ${r.von}',
-                                r.mitglieder == 1 ? 'nur du' : '${r.mitglieder} Personen',
+                                r.mitglieder == 1
+                                    ? 'nur du'
+                                    : '${r.mitglieder} Personen',
                                 '${r.eintraege} Einträge',
                               ].join(' · '),
-                              style: const TextStyle(color: Colors.white54, fontSize: 13)),
+                              style: const TextStyle(
+                                  color: Colors.white54, fontSize: 13)),
                         ],
                       ),
                     ),
-                    const Icon(Icons.chevron_right_rounded, color: Colors.white38),
+                    const Icon(Icons.chevron_right_rounded,
+                        color: Colors.white38),
                   ],
                 ),
               ),
@@ -286,7 +313,8 @@ class _ForschungsraumScreenState extends State<ForschungsraumScreen> {
     super.initState();
     _eintraege = widget.start;
     _personen = widget.personenStart ?? const [];
-    if (_eintraege == null) WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
+    if (_eintraege == null)
+      WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
   }
 
   @override
@@ -340,7 +368,8 @@ class _ForschungsraumScreenState extends State<ForschungsraumScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: const Color(0xFF1B1C21),
-        title: const Text('Jemanden einladen', style: TextStyle(color: Colors.white)),
+        title: const Text('Jemanden einladen',
+            style: TextStyle(color: Colors.white)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -351,13 +380,18 @@ class _ForschungsraumScreenState extends State<ForschungsraumScreen> {
               controller: c,
               autofocus: true,
               style: const TextStyle(color: Colors.white),
-              decoration: const InputDecoration(labelText: 'Name wie im Profil'),
+              decoration:
+                  const InputDecoration(labelText: 'Name wie im Profil'),
             ),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Abbrechen')),
-          TextButton(onPressed: () => Navigator.pop(ctx, c.text), child: const Text('Einladen')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Abbrechen')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, c.text),
+              child: const Text('Einladen')),
         ],
       ),
     );
@@ -366,7 +400,9 @@ class _ForschungsraumScreenState extends State<ForschungsraumScreen> {
     try {
       await _s.einladen(_r.id, name);
       await _laden();
-      if (mounted) mwMeldung(context, 'Eingeladen. Sobald ${name.trim()} annimmt, ist sie oder er dabei.');
+      if (mounted)
+        mwMeldung(context,
+            'Eingeladen. Sobald ${name.trim()} annimmt, ist sie oder er dabei.');
     } on RaumFehler catch (f) {
       if (mounted) setState(() => _meldung = f.text);
     }
@@ -403,7 +439,8 @@ class _ForschungsraumScreenState extends State<ForschungsraumScreen> {
   }
 
   Future<void> _personWeg(RaumPerson p) async {
-    final ok = await mwFrageLoeschen(context, '${p.name} aus dem Raum nehmen?', ja: 'Herausnehmen');
+    final ok = await mwFrageLoeschen(context, '${p.name} aus dem Raum nehmen?',
+        ja: 'Herausnehmen');
     if (!ok) return;
     try {
       await _s.entferneMitglied(_r.id, p.id);
@@ -451,7 +488,11 @@ class _ForschungsraumScreenState extends State<ForschungsraumScreen> {
         Wrap(
           spacing: 8,
           children: [
-            for (final (k, n) in const [('notiz', 'Notiz'), ('link', 'Link'), ('quelle', 'Quelle')])
+            for (final (k, n) in const [
+              ('notiz', 'Notiz'),
+              ('link', 'Link'),
+              ('quelle', 'Quelle')
+            ])
               ChoiceChip(
                 label: Text(n),
                 selected: _art == k,
@@ -487,9 +528,11 @@ class _ForschungsraumScreenState extends State<ForschungsraumScreen> {
         const SizedBox(height: 8),
         Align(
           alignment: Alignment.centerLeft,
-          child: MwKnopf('Hineinlegen', icon: Icons.add_rounded, busy: _busy, onPressed: _legen),
+          child: MwKnopf('Hineinlegen',
+              icon: Icons.add_rounded, busy: _busy, onPressed: _legen),
         ),
-        if (_meldung != null) MwHinweis(_meldung!, icon: Icons.error_outline_rounded),
+        if (_meldung != null)
+          MwHinweis(_meldung!, icon: Icons.error_outline_rounded),
         MwTitel('Im Raum (${e?.length ?? 0})'),
         if (e == null)
           const LinearProgressIndicator()
@@ -502,7 +545,9 @@ class _ForschungsraumScreenState extends State<ForschungsraumScreen> {
           alignment: Alignment.centerLeft,
           child: TextButton.icon(
             onPressed: _verlassenOderLoeschen,
-            icon: Icon(_r.meiner ? Icons.delete_forever_rounded : Icons.close_rounded, size: 18),
+            icon: Icon(
+                _r.meiner ? Icons.delete_forever_rounded : Icons.close_rounded,
+                size: 18),
             label: Text(_r.meiner ? 'Raum löschen' : 'Raum verlassen'),
           ),
         ),
@@ -513,7 +558,8 @@ class _ForschungsraumScreenState extends State<ForschungsraumScreen> {
   Widget _eintrag(RaumEintrag x) => MwKarte(
         onTap: x.url == null
             ? null
-            : () => launchUrl(Uri.parse(x.url!), mode: LaunchMode.externalApplication),
+            : () => launchUrl(Uri.parse(x.url!),
+                mode: LaunchMode.externalApplication),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -531,13 +577,15 @@ class _ForschungsraumScreenState extends State<ForschungsraumScreen> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text('${x.vonMir ? 'Du' : x.von} · ${mwDatum(x.zeit)}',
-                      style: const TextStyle(color: Colors.white54, fontSize: 13)),
+                      style:
+                          const TextStyle(color: Colors.white54, fontSize: 13)),
                 ),
                 if (x.vonMir || _r.meiner)
                   IconButton(
                     tooltip: 'Löschen',
                     onPressed: () => _weg(x),
-                    icon: const Icon(Icons.delete_outline_rounded, color: Colors.white54, size: 20),
+                    icon: const Icon(Icons.delete_outline_rounded,
+                        color: Colors.white54, size: 20),
                   ),
               ],
             ),
@@ -547,7 +595,8 @@ class _ForschungsraumScreenState extends State<ForschungsraumScreen> {
               PlainText(x.url!,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: Color(0xFF8AB4F8), fontSize: 14)),
+                  style:
+                      const TextStyle(color: Color(0xFF8AB4F8), fontSize: 14)),
             ],
           ],
         ),

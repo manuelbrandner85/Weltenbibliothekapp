@@ -191,7 +191,8 @@ class _LeseBegleiterState extends State<LeseBegleiter> {
     // Private reading trace for "Mein Wissen"; on this phone only.
     LeseSpur.merke(
         quelle: 'ort',
-        id: '${widget.ort.art}:${widget.ort.id ?? widget.ort.code ?? widget.titel}',
+        id:
+            '${widget.ort.art}:${widget.ort.id ?? widget.ort.code ?? widget.titel}',
         titel: widget.titel,
         welt: widget.welt,
         text: widget.text.length > 1500

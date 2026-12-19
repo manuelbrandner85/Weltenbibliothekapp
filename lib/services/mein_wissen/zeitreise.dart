@@ -38,15 +38,15 @@ List<Epoche> epochen([int? heute]) {
   return [
     const Epoche('Urzeit', -14000000000, -3001,
         'Vom Urknall bis zu den ersten Schriften'),
-    const Epoche('Altertum', -3000, 499,
-        'Erste Städte, Pyramiden, Griechen und Römer'),
+    const Epoche(
+        'Altertum', -3000, 499, 'Erste Städte, Pyramiden, Griechen und Römer'),
     const Epoche('Mittelalter', 500, 1499, 'Klöster, Burgen, Kreuzzüge'),
-    const Epoche('Frühe Neuzeit', 1500, 1799,
-        'Buchdruck, Reformation, Aufklärung'),
+    const Epoche(
+        'Frühe Neuzeit', 1500, 1799, 'Buchdruck, Reformation, Aufklärung'),
     const Epoche('19. Jahrhundert', 1800, 1899,
         'Dampfmaschine, Revolutionen, Okkultismus'),
-    const Epoche('20. Jahrhundert', 1900, 1999,
-        'Weltkriege, Raumfahrt, Geheimdienste'),
+    const Epoche(
+        '20. Jahrhundert', 1900, 1999, 'Weltkriege, Raumfahrt, Geheimdienste'),
     Epoche('Gegenwart', 2000, jahr, 'Unsere Zeit'),
   ];
 }
@@ -63,7 +63,8 @@ Zeitspanne? leseZeit(String text, {int? heute}) {
   if (vor != null) {
     final n = int.tryParse(vor.group(2)!.replaceAll('.', ''));
     if (n == null) return null;
-    final bisHeute = s.contains('bis heute') || s.startsWith('über') ||
+    final bisHeute = s.contains('bis heute') ||
+        s.startsWith('über') ||
         s.startsWith('ueber');
     return Zeitspanne(jetzt - n, bisHeute ? jetzt : jetzt - n);
   }
@@ -114,10 +115,11 @@ _Seite? _seite(String raw, int jetzt) {
   final s = raw.trim();
   if (s.startsWith('heute')) return _Seite(jetzt, jetzt, 1, false, jetzt);
   final vChr = _vChr.hasMatch(s);
-  final ordnung = RegExp(
-          r'^(?:um\s+)?(\d+)\.\s*(jahrtausend|jt|jahrhundert|jh)?\.?')
-      .firstMatch(s);
-  if (ordnung != null && (ordnung.group(2) != null || RegExp(r'^\d+\.$').hasMatch(s))) {
+  final ordnung =
+      RegExp(r'^(?:um\s+)?(\d+)\.\s*(jahrtausend|jt|jahrhundert|jh)?\.?')
+          .firstMatch(s);
+  if (ordnung != null &&
+      (ordnung.group(2) != null || RegExp(r'^\d+\.$').hasMatch(s))) {
     final n = int.parse(ordnung.group(1)!);
     final einheit = switch (ordnung.group(2)) {
       'jahrtausend' || 'jt' => 1000,

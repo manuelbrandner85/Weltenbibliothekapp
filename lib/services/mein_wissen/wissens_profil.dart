@@ -297,7 +297,10 @@ List<Empfehlung> empfehle(
   // How rare a theme is among all candidates: rare themes say more.
   final df = <String, int>{};
   for (final w in worte) {
-    for (final n in {...w.titel.map((x) => x.norm), ...w.text.map((x) => x.norm)}) {
+    for (final n in {
+      ...w.titel.map((x) => x.norm),
+      ...w.text.map((x) => x.norm)
+    }) {
       df[n] = (df[n] ?? 0) + 1;
     }
   }
@@ -306,7 +309,8 @@ List<Empfehlung> empfehle(
 
   final leise = profil.leisesteWelt;
   final leiseAnzahl = profil.welten[leise]?.anzahl ?? 0;
-  final vielAnzahl = profil.welten.values.fold<int>(0, (m, w) => math.max(m, w.anzahl));
+  final vielAnzahl =
+      profil.welten.values.fold<int>(0, (m, w) => math.max(m, w.anzahl));
   final ausgleich = profil.anzahl >= 3 && vielAnzahl >= leiseAnzahl + 3;
 
   final roh = <Empfehlung>[];
@@ -397,7 +401,8 @@ List<Verbindung> verbindungen(
   for (var i = 0; i < kandidaten.length; i++) {
     final k = kandidaten[i];
     if (!kWelten.contains(k.welt)) continue;
-    final titelWorte = wichtigeWorte('${k.titel} ${k.untertitel}', hoechstens: 8);
+    final titelWorte =
+        wichtigeWorte('${k.titel} ${k.untertitel}', hoechstens: 8);
     final textWorte = wichtigeWorte(k.text, hoechstens: 15);
     for (final w in [...titelWorte, ...textWorte]) {
       final proWelt = index.putIfAbsent(w.norm, () => {});
@@ -417,8 +422,14 @@ List<Verbindung> verbindungen(
     return gesamt >= 2 && gesamt <= 40 && (imTitel[norm]?.isNotEmpty ?? false);
   }
 
-  final eigene = [for (final b in bevorzugt) if (geeignet(b)) b];
-  final andere = [for (final n in index.keys) if (geeignet(n)) n]..sort();
+  final eigene = [
+    for (final b in bevorzugt)
+      if (geeignet(b)) b
+  ];
+  final andere = [
+    for (final n in index.keys)
+      if (geeignet(n)) n
+  ]..sort();
   andere.shuffle(r);
   final reihe = <String>[
     ...eigene.take((anzahl / 2).ceil()),
@@ -433,9 +444,7 @@ List<Verbindung> verbindungen(
     final welten = proWelt.keys.toList()..sort();
     welten.shuffle(r);
     int? waehle(String welt) {
-      final liste = proWelt[welt]!
-          .where((i) => !benutzt.contains(i))
-          .toList();
+      final liste = proWelt[welt]!.where((i) => !benutzt.contains(i)).toList();
       if (liste.isEmpty) return null;
       final titel =
           liste.where((i) => imTitel[norm]?.contains(i) ?? false).toList();

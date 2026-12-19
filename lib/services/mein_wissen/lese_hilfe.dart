@@ -61,7 +61,8 @@ class LeseHilfe {
   Future<StelleErklaert> erklaere(String text, {String titel = ''}) async {
     final stelle = stelleFuerKi(text);
     if (stelle.length < 40) {
-      throw const LeseHilfeFehler('Auf dieser Seite steht zu wenig zum Erklären.');
+      throw const LeseHilfeFehler(
+          'Auf dieser Seite steht zu wenig zum Erklären.');
     }
     http.Response res;
     try {
@@ -81,7 +82,8 @@ class LeseHilfe {
       j = null;
     }
     if (res.statusCode == 429) {
-      throw const LeseHilfeFehler('Gerade zu viele Anfragen. Bitte warte eine Minute.');
+      throw const LeseHilfeFehler(
+          'Gerade zu viele Anfragen. Bitte warte eine Minute.');
     }
     if (res.statusCode != 200) {
       final msg = j is Map ? '${j['error'] ?? ''}' : '';

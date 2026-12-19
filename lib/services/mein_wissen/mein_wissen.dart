@@ -206,9 +206,10 @@ class MeinWissen {
     return out;
   }
 
-  static Future<WissensProfil> profil([List<Signal>? signale]) async =>
-      compute(_profilJob,
-          _ProfilAuftrag(signale ?? await MeinWissen.signale(), await Vorlieben.themen()));
+  static Future<WissensProfil> profil([List<Signal>? signale]) async => compute(
+      _profilJob,
+      _ProfilAuftrag(
+          signale ?? await MeinWissen.signale(), await Vorlieben.themen()));
 
   static Future<List<Empfehlung>> empfehlungen(
       {int anzahl = 12, String? nurWelt}) async {
@@ -244,8 +245,7 @@ class MeinWissen {
 
   /// Up to four next steps: continue a book, the next lesson of a started
   /// teaching, due cards, and something from the quietest world.
-  static Future<List<NaechsterSchritt>> naechsteSchritte(
-      WissensProfil profil,
+  static Future<List<NaechsterSchritt>> naechsteSchritte(WissensProfil profil,
       {int faelligeKarten = 0}) async {
     final out = <NaechsterSchritt>[];
     try {

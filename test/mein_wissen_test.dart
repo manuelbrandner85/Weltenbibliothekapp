@@ -23,7 +23,12 @@ import 'package:weltenbibliothek/services/mein_wissen/zeitreise.dart';
 
 Kandidat _k(String id, String titel, String welt, [String text = '']) =>
     Kandidat(
-        quelle: 'lehre', id: id, titel: titel, untertitel: '', welt: welt, text: text);
+        quelle: 'lehre',
+        id: id,
+        titel: titel,
+        untertitel: '',
+        welt: welt,
+        text: text);
 
 /// Rooms in memory: records the invitation switch and refuses invitations
 /// like the database does.
@@ -36,8 +41,14 @@ class _Raeume implements RaumSpeicher {
   @override
   Future<List<Forschungsraum>> meine() async => [
         Forschungsraum.aus({
-          'id': 'e', 'title': 'Die Katharer', 'owner_name': 'Anna', 'is_owner': false,
-          'state': 'invited', 'members': 0, 'items': 0, 'topic': '',
+          'id': 'e',
+          'title': 'Die Katharer',
+          'owner_name': 'Anna',
+          'is_owner': false,
+          'state': 'invited',
+          'members': 0,
+          'items': 0,
+          'topic': '',
         }),
       ];
   @override
@@ -46,7 +57,8 @@ class _Raeume implements RaumSpeicher {
   Future<void> loeschen(String raumId) async {}
   @override
   Future<void> einladen(String raumId, String name) async =>
-      throw const RaumFehler('Diese Person möchte keine Einladungen in Forschungsräume.');
+      throw const RaumFehler(
+          'Diese Person möchte keine Einladungen in Forschungsräume.');
   @override
   Future<void> antworten(String raumId, bool annehmen) async {}
   @override
@@ -58,7 +70,8 @@ class _Raeume implements RaumSpeicher {
   @override
   Future<List<RaumEintrag>> eintraege(String raumId) async => const [];
   @override
-  Future<void> lege(String raumId, String art, String text, {String? url}) async {}
+  Future<void> lege(String raumId, String art, String text,
+      {String? url}) async {}
   @override
   Future<void> entferneEintrag(String id) async {}
   @override
@@ -72,10 +85,12 @@ class _Raeume implements RaumSpeicher {
 
 void main() {
   group('Forschungsräume: Einladungen', () {
-    testWidgets('an invitation shows only title and inviter, the switch turns invitations off',
+    testWidgets(
+        'an invitation shows only title and inviter, the switch turns invitations off',
         (tester) async {
       final s = _Raeume();
-      await tester.pumpWidget(MaterialApp(home: ForschungsraeumeScreen(speicher: s)));
+      await tester
+          .pumpWidget(MaterialApp(home: ForschungsraeumeScreen(speicher: s)));
       for (var i = 0; i < 5; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
@@ -84,7 +99,8 @@ void main() {
       expect(t('Anna lädt dich ein'), findsWidgets);
       expect(t('30 Tage'), findsWidgets);
       expect(t('Was ist belegt'), findsNothing);
-      await tester.scrollUntilVisible(t('Andere dürfen mich einladen').first, 200,
+      await tester.scrollUntilVisible(
+          t('Andere dürfen mich einladen').first, 200,
           scrollable: find.byType(Scrollable).first);
       await tester.tap(t('Andere dürfen mich einladen').first);
       await tester.pump();
@@ -105,10 +121,30 @@ void main() {
   group('Wissensprofil', () {
     final jetzt = DateTime(2026, 12, 19);
     final signale = [
-      Signal(titel: 'Die Templer', welt: 'vorhang', quelle: 'akte', id: 'a/1', zeit: jetzt),
-      Signal(titel: 'Templer und Gral', welt: 'vorhang', quelle: 'akte', id: 'a/2', zeit: jetzt),
-      Signal(titel: 'Templer und Gral', welt: 'vorhang', quelle: 'akte', id: 'a/2', zeit: jetzt),
-      Signal(titel: 'Die Pyramiden', welt: 'materie', quelle: 'akte', id: 'a/3', zeit: jetzt),
+      Signal(
+          titel: 'Die Templer',
+          welt: 'vorhang',
+          quelle: 'akte',
+          id: 'a/1',
+          zeit: jetzt),
+      Signal(
+          titel: 'Templer und Gral',
+          welt: 'vorhang',
+          quelle: 'akte',
+          id: 'a/2',
+          zeit: jetzt),
+      Signal(
+          titel: 'Templer und Gral',
+          welt: 'vorhang',
+          quelle: 'akte',
+          id: 'a/2',
+          zeit: jetzt),
+      Signal(
+          titel: 'Die Pyramiden',
+          welt: 'materie',
+          quelle: 'akte',
+          id: 'a/3',
+          zeit: jetzt),
     ];
 
     test('counts every entry once and finds the quietest world', () {
@@ -172,7 +208,8 @@ void main() {
     test('reads German time spans', () {
       Zeitspanne z(String s) => leseZeit(s, heute: 2026)!;
       expect((z('1717 bis heute').von, z('1717 bis heute').bis), (1717, 2026));
-      expect((z('12. bis 14. Jahrhundert').von, z('12. bis 14. Jahrhundert').bis),
+      expect(
+          (z('12. bis 14. Jahrhundert').von, z('12. bis 14. Jahrhundert').bis),
           (1100, 1399));
       expect(z('3. Jh. v. Chr. bis heute').von, -300);
       expect(z('5. Jt. v. Chr. bis heute').von, -5000);
@@ -200,7 +237,8 @@ void main() {
         expect(f[i].jahr >= f[i - 1].jahr, isTrue);
       }
       expect(f.every((x) => x.jahr >= 1100 && x.jahr <= 1399), isTrue);
-      expect(zeitFunde(-14000000000, -3001).any((x) => x.art == 'Zeitleiste'), isTrue);
+      expect(zeitFunde(-14000000000, -3001).any((x) => x.art == 'Zeitleiste'),
+          isTrue);
     });
 
     test('years for the screen', () {
@@ -215,8 +253,10 @@ void main() {
     setUp(() => SharedPreferences.setMockInitialValues({}));
 
     test('keeps a passage once, edits, deletes', () async {
-      final a = await Tresor.lege(art: 'stelle', text: 'Am Anfang war das Wort.', titel: 'Buch');
-      await Tresor.lege(art: 'stelle', text: 'Am Anfang war das Wort.', titel: 'Buch');
+      final a = await Tresor.lege(
+          art: 'stelle', text: 'Am Anfang war das Wort.', titel: 'Buch');
+      await Tresor.lege(
+          art: 'stelle', text: 'Am Anfang war das Wort.', titel: 'Buch');
       expect(await Tresor.alle(), hasLength(1));
       await Tresor.aendere(a.mitNotiz('Schön'));
       expect((await Tresor.alle()).single.notiz, 'Schön');
@@ -234,7 +274,12 @@ void main() {
               zeit: DateTime(2026, 12, 19),
               titel: 'Faust',
               notiz: 'Merken'),
-          TresorEintrag(id: '2', art: 'notiz', text: '', notiz: 'Eigene Idee', zeit: DateTime(2026, 12, 18)),
+          TresorEintrag(
+              id: '2',
+              art: 'notiz',
+              text: '',
+              notiz: 'Eigene Idee',
+              zeit: DateTime(2026, 12, 18)),
         ],
         gemerkt: const [TresorZeile('Die Templer', 'Vorhang')],
         lesezeichen: const [TresorZeile('Faust', '')],
@@ -262,14 +307,24 @@ void main() {
 
     test('remembers, pauses, forgets a word, deletes', () async {
       await LeseSpur.merke(
-          quelle: 'buch', id: 'faust', titel: 'Faust', welt: 'vorhang', text: 'Mephisto und Gretchen');
+          quelle: 'buch',
+          id: 'faust',
+          titel: 'Faust',
+          welt: 'vorhang',
+          text: 'Mephisto und Gretchen');
       await LeseSpur.merke(
-          quelle: 'buch', id: 'faust', titel: 'Faust', welt: 'vorhang', text: 'Mephisto');
-      expect(await LeseSpur.alle(), hasLength(1), reason: 'same page within 30 minutes');
+          quelle: 'buch',
+          id: 'faust',
+          titel: 'Faust',
+          welt: 'vorhang',
+          text: 'Mephisto');
+      expect(await LeseSpur.alle(), hasLength(1),
+          reason: 'same page within 30 minutes');
       await LeseSpur.vergissWort(wortStamm('Mephisto'));
       expect((await LeseSpur.alle()).single.worte, isNot(contains('Mephisto')));
       await LeseSpur.setzePausiert(true);
-      await LeseSpur.merke(quelle: 'lehre', id: 'x', titel: 'Neu', welt: 'energie');
+      await LeseSpur.merke(
+          quelle: 'lehre', id: 'x', titel: 'Neu', welt: 'energie');
       expect(await LeseSpur.alle(), hasLength(1));
       await LeseSpur.loeschen();
       expect(await LeseSpur.alle(), isEmpty);
@@ -291,8 +346,18 @@ void main() {
     test('reads earthquakes, strongest first', () {
       final b = lesePlanetBeben({
         'items': [
-          {'mag': 4.6, 'placeDe': 'Ort A', 'time': '2026-12-19T06:00:00Z', 'depthKm': 10},
-          {'mag': 6.1, 'place': 'Place B', 'time': '2026-12-19T05:00:00Z', 'tsunami': true},
+          {
+            'mag': 4.6,
+            'placeDe': 'Ort A',
+            'time': '2026-12-19T06:00:00Z',
+            'depthKm': 10
+          },
+          {
+            'mag': 6.1,
+            'place': 'Place B',
+            'time': '2026-12-19T05:00:00Z',
+            'tsunami': true
+          },
           {'mag': 'x', 'time': 'kaputt'},
         ],
       });
@@ -314,7 +379,12 @@ void main() {
       expect(leseKp({'items': []}), isNull);
 
       final iss = leseIss({
-        'iss': {'lat': 50.0, 'lon': 10.0, 'altitudeKm': 420, 'visibility': 'eclipsed'},
+        'iss': {
+          'lat': 50.0,
+          'lon': 10.0,
+          'altitudeKm': 420,
+          'visibility': 'eclipsed'
+        },
       })!;
       expect(iss.gebiet, 'über Europa');
       expect(iss.imSchatten, isTrue);
@@ -323,7 +393,12 @@ void main() {
       expect(koordinaten(52.52, -13.4), '52,5° N, 13,4° W');
 
       final w = leseWetter({
-        'current': {'temperature_2m': 3.4, 'wind_speed_10m': 12, 'weather_code': 61, 'is_day': 0},
+        'current': {
+          'temperature_2m': 3.4,
+          'wind_speed_10m': 12,
+          'weather_code': 61,
+          'is_day': 0
+        },
       })!;
       expect(w.beschreibung, 'Regen');
       expect(w.tag, isFalse);
@@ -331,7 +406,10 @@ void main() {
 
       final wiki = leseWiki({
         'nachrichten': [
-          {'text': ' Etwas ist passiert. ', 'url': 'https://de.wikipedia.org/wiki/X'},
+          {
+            'text': ' Etwas ist passiert. ',
+            'url': 'https://de.wikipedia.org/wiki/X'
+          },
           {'text': ''},
         ],
         'tag': [
@@ -346,8 +424,14 @@ void main() {
     test('natural events keep only titled ones', () {
       final e = leseEreignisse({
         'items': [
-          {'titleDe': 'Waldbrand', 'categoryDe': 'Feuer', 'last': '2026-12-18T00:00:00Z',
-            'links': [{'url': 'https://eonet'}]},
+          {
+            'titleDe': 'Waldbrand',
+            'categoryDe': 'Feuer',
+            'last': '2026-12-18T00:00:00Z',
+            'links': [
+              {'url': 'https://eonet'}
+            ]
+          },
           {'title': ''},
         ],
       });
@@ -388,8 +472,14 @@ void main() {
       expect(pruefeLink('javascript:alert(1)'), isNotNull);
       expect(pruefeLink('https://de.wikipedia.org/wiki/Templer'), isNull);
       final r = Forschungsraum.aus({
-        'id': 'r1', 'title': 'Templer', 'owner_name': 'Anna', 'is_owner': false,
-        'state': 'invited', 'members': 2, 'items': 0, 'updated_at': '2026-12-19T10:00:00Z',
+        'id': 'r1',
+        'title': 'Templer',
+        'owner_name': 'Anna',
+        'is_owner': false,
+        'state': 'invited',
+        'members': 2,
+        'items': 0,
+        'updated_at': '2026-12-19T10:00:00Z',
       });
       expect(r.eingeladen, isTrue);
       expect(r.meiner, isFalse);
