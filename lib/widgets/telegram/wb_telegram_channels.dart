@@ -57,11 +57,12 @@ class WbTelegramChannelsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: const Color(0xFF14110F),
+    return Material(
+      color: const Color(0xFF14110F),
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: accent.withValues(alpha: 0.3)),
+        side: BorderSide(color: accent.withValues(alpha: 0.3)),
       ),
       child: Column(children: [
         const Padding(
