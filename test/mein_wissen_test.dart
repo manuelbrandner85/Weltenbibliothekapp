@@ -122,7 +122,7 @@ void main() {
       await tester.tap(t('Andere dürfen mich einladen').first);
       await tester.pump();
       expect(s.gesetzt, [false]);
-      await tester.tap(t('nicht mehr einladen').first);
+      await tester.tap(t('Von Anna nicht mehr einladen').first);
       for (var i = 0; i < 3; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }

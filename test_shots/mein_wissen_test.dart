@@ -400,28 +400,12 @@ void main() {
 }
 
 /// The companion with the simple explanation already asked for.
-class _BegleiterAuf extends StatefulWidget {
+class _BegleiterAuf extends StatelessWidget {
   const _BegleiterAuf({required this.hilfe});
   final LeseHilfe hilfe;
-  @override
-  State<_BegleiterAuf> createState() => _BegleiterAufState();
-}
-
-class _BegleiterAufState extends State<_BegleiterAuf> {
-  final _key = GlobalKey();
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final s = _key.currentState;
-      if (s != null) (s as dynamic).erklaereJetzt();
-    });
-  }
 
   @override
   Widget build(BuildContext context) => BuchBegleiter(
-        key: _key,
         buch: buchKatalog[3],
         kapitelTitel: 'Erstes Kapitel',
         kapitelText: 'Die Alchemie stammt aus Ägypten …',
@@ -429,7 +413,8 @@ class _BegleiterAufState extends State<_BegleiterAuf> {
             'Farben und Tinktur arbeiteten. Später machten griechische Gelehrte daraus eine Lehre.',
         kapitel: 0,
         zeichen: 0,
-        hilfe: widget.hilfe,
+        hilfe: hilfe,
+        sofortErklaeren: true,
       );
 }
 

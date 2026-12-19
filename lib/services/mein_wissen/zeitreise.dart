@@ -228,7 +228,9 @@ List<ZeitFund> zeitFunde(int von, int bis, {int? heute}) {
       welt: b.welt,
       art: 'Buch',
       jahr: z.von,
-      text: 'Buch von ${b.autor}',
+      text: b.autor.isEmpty || b.autor.toLowerCase().startsWith('überliefert')
+          ? 'Überliefertes Buch, Verfasser unbekannt'
+          : 'Buch von ${b.autor}',
       quelle: 'buch',
       id: b.id,
     ));

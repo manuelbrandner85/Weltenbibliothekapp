@@ -319,7 +319,7 @@ class _WeltFeld extends StatelessWidget {
             Text(
               rest <= 0
                   ? '${stand.anzahl} Schritte gegangen'
-                  : '${stand.anzahl} Schritte, noch $rest bis zur nächsten Stufe',
+                  : '${stand.anzahl} ${stand.anzahl == 1 ? 'Schritt' : 'Schritte'}, noch $rest bis zur nächsten Stufe',
               style: const TextStyle(color: Colors.white60, fontSize: 13),
             ),
           ],

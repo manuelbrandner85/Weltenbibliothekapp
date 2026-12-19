@@ -69,6 +69,7 @@ class BuchBegleiter extends StatefulWidget {
     required this.zeichen,
     this.scroll,
     this.hilfe,
+    this.sofortErklaeren = false,
   });
 
   final Buch buch;
@@ -79,6 +80,9 @@ class BuchBegleiter extends StatefulWidget {
   final int zeichen;
   final ScrollController? scroll;
   final LeseHilfe? hilfe;
+
+  /// Asks for the simple explanation right away (preview pictures).
+  final bool sofortErklaeren;
 
   @override
   State<BuchBegleiter> createState() => _BuchBegleiterState();
@@ -93,6 +97,16 @@ class _BuchBegleiterState extends State<BuchBegleiter> {
   bool _imTresor = false;
 
   String get _titel => '${widget.buch.titel}, ${widget.kapitelTitel}';
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.sofortErklaeren) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _einfach();
+      });
+    }
+  }
 
   @override
   void dispose() {
