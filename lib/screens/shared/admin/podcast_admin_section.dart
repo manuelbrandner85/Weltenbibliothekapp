@@ -123,8 +123,8 @@ class _CoverBox extends StatelessWidget {
       decoration: BoxDecoration(
         color: _card,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-            color: waiting ? color : color.withValues(alpha: 0.25)),
+        border:
+            Border.all(color: waiting ? color : color.withValues(alpha: 0.25)),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(
@@ -947,10 +947,8 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
     if (!mounted) return;
     final f = await _pickMp3(context);
     if (f == null) return;
-    await _run(
-        'MP3 wird hochgeladen',
-        () => _svc.adminReplaceAudio(_e.id, f.bytes,
-            durationSec: f.seconds),
+    await _run('MP3 wird hochgeladen',
+        () => _svc.adminReplaceAudio(_e.id, f.bytes, durationSec: f.seconds),
         done: 'MP3 gespeichert.');
   }
 
@@ -1031,7 +1029,9 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
               if (!speaking && st != 'freigegeben')
                 _action(
                     Icons.upload_file,
-                    (_e.audioUrl ?? '').isEmpty ? 'MP3 hochladen' : 'MP3 ersetzen',
+                    (_e.audioUrl ?? '').isEmpty
+                        ? 'MP3 hochladen'
+                        : 'MP3 ersetzen',
                     _replaceAudio),
               if (_githubVoicing &&
                   !speaking &&
@@ -1089,8 +1089,8 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
               episode: _e,
               color: c,
               busy: _busy != null,
-              onOk: () => _run('Bild bestätigen',
-                  () => _svc.adminAction(_e.id, 'bild-ok'),
+              onOk: () => _run(
+                  'Bild bestätigen', () => _svc.adminAction(_e.id, 'bild-ok'),
                   done: 'Bild bestätigt.'),
               onNew: () => _run('Neues Bild wird gemalt',
                   () => _svc.adminAction(_e.id, 'bild')),
@@ -1101,29 +1101,29 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
             _label('Zusammenfassung (Shownotes)'),
             _box(_summary, lines: 3, enabled: !speaking),
             if (_githubVoicing || _lines.isNotEmpty)
-            Row(children: [
-              Expanded(child: _label('Skript (${_lines.length} Zeilen)')),
-              if (!speaking && _githubVoicing)
-                TextButton.icon(
-                  onPressed: _busy != null
-                      ? null
-                      : () async {
-                          if (_lines.isNotEmpty &&
-                              !await _confirm(
-                                  'Skript neu schreiben?',
-                                  'Die KI schreibt ein neues Skript. Deine '
-                                      'Änderungen am jetzigen gehen verloren.',
-                                  'Neu schreiben')) {
-                            return;
-                          }
-                          await _run(
-                              'Neu schreiben', () => _svc.adminRewrite(_e.id),
-                              done: 'Neues Skript ist da.');
-                        },
-                  icon: Icon(Icons.auto_awesome_rounded, color: c, size: 18),
-                  label: Text('Neu schreiben', style: TextStyle(color: c)),
-                ),
-            ]),
+              Row(children: [
+                Expanded(child: _label('Skript (${_lines.length} Zeilen)')),
+                if (!speaking && _githubVoicing)
+                  TextButton.icon(
+                    onPressed: _busy != null
+                        ? null
+                        : () async {
+                            if (_lines.isNotEmpty &&
+                                !await _confirm(
+                                    'Skript neu schreiben?',
+                                    'Die KI schreibt ein neues Skript. Deine '
+                                        'Änderungen am jetzigen gehen verloren.',
+                                    'Neu schreiben')) {
+                              return;
+                            }
+                            await _run(
+                                'Neu schreiben', () => _svc.adminRewrite(_e.id),
+                                done: 'Neues Skript ist da.');
+                          },
+                    icon: Icon(Icons.auto_awesome_rounded, color: c, size: 18),
+                    label: Text('Neu schreiben', style: TextStyle(color: c)),
+                  ),
+              ]),
             if (_githubVoicing && _lines.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 12),
