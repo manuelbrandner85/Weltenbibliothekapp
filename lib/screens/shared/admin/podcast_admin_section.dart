@@ -710,8 +710,8 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
                       activeColor: c,
                       checkColor: Colors.black,
                       contentPadding: EdgeInsets.zero,
-                      title: Text(s,
-                          style: const TextStyle(color: Colors.white)),
+                      title:
+                          Text(s, style: const TextStyle(color: Colors.white)),
                       subtitle: Text(_ownVoiceInfo[s]!,
                           style: const TextStyle(
                               color: Colors.white54, fontSize: 12)),
@@ -725,25 +725,25 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
             ],
             if (!_own) _label('Sprecher (2 bis 4, die Reihenfolge zählt)'),
             if (!_own)
-            for (final s in _speakerInfo.keys)
-              CheckboxListTile(
-                value: _speakers.contains(s),
-                onChanged: (on) => setState(() {
-                  if (on == true && _speakers.length < 4) _speakers.add(s);
-                  if (on == false) _speakers.remove(s);
-                }),
-                activeColor: c,
-                checkColor: Colors.black,
-                contentPadding: EdgeInsets.zero,
-                title: Text(
-                    _speakers.contains(s)
-                        ? '$s  (${_speakers.indexOf(s) + 1}.)'
-                        : s,
-                    style: const TextStyle(color: Colors.white)),
-                subtitle: Text(_speakerInfo[s]!,
-                    style:
-                        const TextStyle(color: Colors.white54, fontSize: 12)),
-              ),
+              for (final s in _speakerInfo.keys)
+                CheckboxListTile(
+                  value: _speakers.contains(s),
+                  onChanged: (on) => setState(() {
+                    if (on == true && _speakers.length < 4) _speakers.add(s);
+                    if (on == false) _speakers.remove(s);
+                  }),
+                  activeColor: c,
+                  checkColor: Colors.black,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                      _speakers.contains(s)
+                          ? '$s  (${_speakers.indexOf(s) + 1}.)'
+                          : s,
+                      style: const TextStyle(color: Colors.white)),
+                  subtitle: Text(_speakerInfo[s]!,
+                      style:
+                          const TextStyle(color: Colors.white54, fontSize: 12)),
+                ),
             _label('Quellen'),
             const Text(
                 'Links zu Artikeln oder Texte aus der App einfügen. Die KI hält '
@@ -879,8 +879,7 @@ class _EpisodeEditor extends StatefulWidget {
 
 class _EpisodeEditorState extends State<_EpisodeEditor> {
   /// GitHub speaks episodes with the owner's own voice; made-up voices stay hidden.
-  bool get _gh =>
-      _githubVoicing || _e.speakers.any(podcastOwnVoices.contains);
+  bool get _gh => _githubVoicing || _e.speakers.any(podcastOwnVoices.contains);
 
   final _svc = PodcastService.instance;
   late PodcastEpisode _e;
@@ -1831,10 +1830,8 @@ class _SampleButtonState extends State<_SampleButton> {
                 ? SizedBox(
                     width: 18,
                     height: 18,
-                    child:
-                        CircularProgressIndicator(strokeWidth: 2, color: c))
-                : Icon(
-                    _playing ? Icons.stop_rounded : Icons.play_arrow_rounded,
+                    child: CircularProgressIndicator(strokeWidth: 2, color: c))
+                : Icon(_playing ? Icons.stop_rounded : Icons.play_arrow_rounded,
                     color: widget.available
                         ? (_playing ? Colors.black : c)
                         : Colors.white24),
@@ -1851,8 +1848,7 @@ class _VoiceChoicePage extends StatefulWidget {
   final String world;
   final Color color;
   final PodcastVoices? demo;
-  const _VoiceChoicePage(
-      {required this.world, required this.color, this.demo});
+  const _VoiceChoicePage({required this.world, required this.color, this.demo});
 
   @override
   State<_VoiceChoicePage> createState() => _VoiceChoicePageState();
@@ -1943,8 +1939,7 @@ class _VoiceChoicePageState extends State<_VoiceChoicePage> {
                       const SizedBox(height: 4),
                       Text(note,
                           style: TextStyle(
-                              color: c.withValues(alpha: 0.85),
-                              fontSize: 12)),
+                              color: c.withValues(alpha: 0.85), fontSize: 12)),
                     ],
                   ],
                 ),
@@ -2010,9 +2005,7 @@ class _VoiceChoicePageState extends State<_VoiceChoicePage> {
                             ? null
                             : 'Hörprobe wird noch erstellt.',
                         sample: _SampleButton(
-                            voice: n,
-                            color: c,
-                            available: v.own[n] == true),
+                            voice: n, color: c, available: v.own[n] == true),
                       ),
                     _tile(
                       title: 'Manuel und Trendonix',
