@@ -193,10 +193,12 @@ Widget podcastUploadPreview(String world, List<PodcastEpisode> existing) =>
         existing: existing);
 Widget podcastEditorPreview(PodcastEpisode e) =>
     _EpisodeEditor(episode: e, color: _worldColors[e.world] ?? Colors.amber);
-Widget podcastNewEpisodePreview(String world) => _NewEpisodePage(
-    world: world,
-    color: _worldColors[world] ?? Colors.amber,
-    knownTopics: const ['Spukorte', 'Rätsel der Welt']);
+Widget podcastNewEpisodePreview(String world, {List<String>? speakers}) =>
+    _NewEpisodePage(
+        world: world,
+        color: _worldColors[world] ?? Colors.amber,
+        knownTopics: const ['Spukorte', 'Rätsel der Welt'],
+        initialSpeakers: speakers);
 
 class PodcastAdminSection extends StatefulWidget {
   final Color accent;
@@ -267,7 +269,19 @@ class _PodcastAdminSectionState extends State<PodcastAdminSection> {
     }
   }
 
-  Future<void> _create() async {
+  /// New episode: first the voice, then Wondercraft upload or own voice.
+  Future<void> _newEpisode() async {
+    final choice = await Navigator.of(context).push<String>(MaterialPageRoute(
+        builder: (_) => _VoiceChoicePage(world: _world, color: _c)));
+    if (choice == null || !mounted) return;
+    if (choice == 'wondercraft') {
+      await _upload();
+    } else {
+      await _create(speakers: choice.split('+'));
+    }
+  }
+
+  Future<void> _create({List<String>? speakers}) async {
     final topics = <String>[];
     for (final e in _list) {
       if (!topics.contains(e.topic)) topics.add(e.topic);
@@ -275,7 +289,10 @@ class _PodcastAdminSectionState extends State<PodcastAdminSection> {
     final made = await Navigator.of(context).push<PodcastEpisode>(
         MaterialPageRoute(
             builder: (_) => _NewEpisodePage(
-                world: _world, color: _c, knownTopics: topics)));
+                world: _world,
+                color: _c,
+                knownTopics: topics,
+                initialSpeakers: speakers)));
     if (made == null || !mounted) return;
     await _load(quiet: true);
     if (mounted) _edit(made);
@@ -313,9 +330,10 @@ class _PodcastAdminSectionState extends State<PodcastAdminSection> {
                 fontWeight: FontWeight.w600)),
         const SizedBox(height: 4),
         const Text(
-            'Folgen entstehen auf Wondercraft: Thema eingeben, die App '
-            'kopiert den Text und öffnet die Seite. Dort erstellen, MP3 '
-            'herunterladen und hier hochladen. Die KI schlägt ein Bild vor, '
+            'Neue Folge: zuerst die Stimme wählen. Mit deiner Stimme '
+            '(Manuel oder Trendonix) schreibt die KI das Skript und GitHub '
+            'spricht es. Mit Wondercraft-Stimmen erstellst du die Folge auf '
+            'der Seite und lädst die MP3 hoch. Die KI schlägt ein Bild vor, '
             'du bestätigst es. Nutzer sehen eine Folge erst nach deiner '
             'Freigabe.',
             style: TextStyle(color: Colors.white60, fontSize: 13, height: 1.5)),
@@ -347,7 +365,7 @@ class _PodcastAdminSectionState extends State<PodcastAdminSection> {
         ),
         const SizedBox(height: 14),
         FilledButton.icon(
-          onPressed: _githubVoicing ? _create : _upload,
+          onPressed: _newEpisode,
           icon: const Icon(Icons.add_rounded),
           label: Text('Neue Folge in ${podcastWorldNames[_world]}'),
           style: FilledButton.styleFrom(
@@ -500,8 +518,12 @@ class _NewEpisodePage extends StatefulWidget {
   final String world;
   final Color color;
   final List<String> knownTopics;
+  final List<String>? initialSpeakers;
   const _NewEpisodePage(
-      {required this.world, required this.color, required this.knownTopics});
+      {required this.world,
+      required this.color,
+      required this.knownTopics,
+      this.initialSpeakers});
 
   @override
   State<_NewEpisodePage> createState() => _NewEpisodePageState();
@@ -515,7 +537,10 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
   String _format = 'gespraech';
   double _minutes = 10;
   String _tone = 'ruhig';
-  final List<String> _speakers = ['Lena', 'Jonas'];
+  late final List<String> _speakers = [
+    ...(widget.initialSpeakers ?? const ['Lena', 'Jonas'])
+  ];
+  late final bool _own = _speakers.any(podcastOwnVoices.contains);
   final List<PodcastSource> _sources = [];
   bool _busy = false;
   String? _error;
@@ -564,8 +589,10 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
       setState(() => _error = 'Bitte ein Thema angeben.');
       return;
     }
-    if (_speakers.length < 2) {
-      setState(() => _error = 'Bitte mindestens zwei Sprecher wählen.');
+    if (_speakers.length < (_own ? 1 : 2)) {
+      setState(() => _error = _own
+          ? 'Bitte mindestens eine Stimme wählen.'
+          : 'Bitte mindestens zwei Sprecher wählen.');
       return;
     }
     setState(() {
@@ -576,7 +603,7 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
       final r = await PodcastService.instance.adminCreate(
         world: widget.world,
         topic: t,
-        format: _format,
+        format: _speakers.length == 1 ? 'erzaehlung' : _format,
         minutes: _minutes.round(),
         tone: _tone,
         speakers: _speakers,
@@ -635,11 +662,18 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
                   style: TextStyle(color: Colors.white38, fontSize: 12)),
             ],
             _label('Format'),
-            Wrap(spacing: 8, runSpacing: 8, children: [
-              for (final f in podcastFormatNames.keys)
-                _choice(podcastFormatNames[f]!, _format == f,
-                    () => setState(() => _format = f)),
-            ]),
+            if (_speakers.length == 1)
+              Text(
+                  'Erzählung: ${_speakers.first} spricht allein und erklärt '
+                  'Schritt für Schritt.',
+                  style: const TextStyle(color: Colors.white60, fontSize: 13))
+            else
+              Wrap(spacing: 8, runSpacing: 8, children: [
+                for (final f in podcastFormatNames.keys)
+                  if (f != 'erzaehlung')
+                    _choice(podcastFormatNames[f]!, _format == f,
+                        () => setState(() => _format = f)),
+              ]),
             _label('Länge: etwa ${_minutes.round()} Minuten'),
             Slider(
               value: _minutes,
@@ -656,7 +690,41 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
                 _choice(t[0].toUpperCase() + t.substring(1), _tone == t,
                     () => setState(() => _tone = t)),
             ]),
-            _label('Sprecher (2 bis 4, die Reihenfolge zählt)'),
+            if (_own) ...[
+              _label('Stimme (deine eigene, mit ▶ anhören)'),
+              for (final s in podcastOwnVoices)
+                Row(children: [
+                  _SampleButton(voice: s, color: c),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: CheckboxListTile(
+                      value: _speakers.contains(s),
+                      onChanged: (on) => setState(() {
+                        if (on == true && !_speakers.contains(s)) {
+                          _speakers.add(s);
+                        }
+                        if (on == false && _speakers.length > 1) {
+                          _speakers.remove(s);
+                        }
+                      }),
+                      activeColor: c,
+                      checkColor: Colors.black,
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(s,
+                          style: const TextStyle(color: Colors.white)),
+                      subtitle: Text(_ownVoiceInfo[s]!,
+                          style: const TextStyle(
+                              color: Colors.white54, fontSize: 12)),
+                    ),
+                  ),
+                ]),
+              const Text(
+                  'Beide gewählt = Zwiegespräch. Die Stimme ist künstlich '
+                  'aus deiner Aufnahme erzeugt; das steht auch bei der Folge.',
+                  style: TextStyle(color: Colors.white38, fontSize: 12)),
+            ],
+            if (!_own) _label('Sprecher (2 bis 4, die Reihenfolge zählt)'),
+            if (!_own)
             for (final s in _speakerInfo.keys)
               CheckboxListTile(
                 value: _speakers.contains(s),
@@ -810,6 +878,10 @@ class _EpisodeEditor extends StatefulWidget {
 }
 
 class _EpisodeEditorState extends State<_EpisodeEditor> {
+  /// GitHub speaks episodes with the owner's own voice; made-up voices stay hidden.
+  bool get _gh =>
+      _githubVoicing || _e.speakers.any(podcastOwnVoices.contains);
+
   final _svc = PodcastService.instance;
   late PodcastEpisode _e;
   final _title = TextEditingController();
@@ -1033,7 +1105,7 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
                         ? 'MP3 hochladen'
                         : 'MP3 ersetzen',
                     _replaceAudio),
-              if (_githubVoicing &&
+              if (_gh &&
                   !speaking &&
                   st != 'freigegeben' &&
                   _lines.isNotEmpty) ...[
@@ -1100,10 +1172,10 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
             _box(_title, enabled: !speaking),
             _label('Zusammenfassung (Shownotes)'),
             _box(_summary, lines: 3, enabled: !speaking),
-            if (_githubVoicing || _lines.isNotEmpty)
+            if (_gh || _lines.isNotEmpty)
               Row(children: [
                 Expanded(child: _label('Skript (${_lines.length} Zeilen)')),
-                if (!speaking && _githubVoicing)
+                if (!speaking && _gh)
                   TextButton.icon(
                     onPressed: _busy != null
                         ? null
@@ -1124,7 +1196,7 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
                     label: Text('Neu schreiben', style: TextStyle(color: c)),
                   ),
               ]),
-            if (_githubVoicing && _lines.isEmpty)
+            if (_gh && _lines.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
@@ -1134,7 +1206,7 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
               ),
             for (var i = 0; i < _lines.length; i++)
               _lineEditor(i, speakers, c, !speaking),
-            if (!speaking && _githubVoicing)
+            if (!speaking && _gh)
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(
@@ -1255,7 +1327,7 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
           const SizedBox(height: 6),
           Text(
               [
-                if (_githubVoicing)
+                if (_gh)
                   'Format: ${podcastFormatNames[_e.format] ?? _e.format}',
                 if (podcastLength(_e.durationSec).isNotEmpty)
                   podcastLength(_e.durationSec),
@@ -1647,3 +1719,347 @@ class _UploadPageState extends State<_UploadPage> {
         ),
       );
 }
+
+// ═════════════════════════════════════════════════════════════════════════════
+// VOICE CHOICE
+// ═════════════════════════════════════════════════════════════════════════════
+
+const _ownVoiceInfo = {
+  'Manuel': 'Deine eigene Stimme. In der Folge stellst du dich als Manuel vor.',
+  'Trendonix':
+      'Deine eigene Stimme. In der Folge stellst du dich als Trendonix vor.',
+};
+
+/// Plays a voice sample; tap again to stop. Own voices load their private
+/// sample through the worker, Wondercraft plays its newest episode.
+class _SampleButton extends StatefulWidget {
+  final String voice;
+  final String? url;
+  final bool available;
+  final Color color;
+  const _SampleButton(
+      {required this.voice,
+      required this.color,
+      this.url,
+      this.available = true});
+
+  @override
+  State<_SampleButton> createState() => _SampleButtonState();
+}
+
+class _SampleButtonState extends State<_SampleButton> {
+  AudioPlayer? _player;
+  bool _loading = false;
+  bool _playing = false;
+
+  @override
+  void dispose() {
+    _player?.dispose();
+    super.dispose();
+  }
+
+  Future<void> _toggle() async {
+    if (_playing) {
+      await _player?.stop();
+      if (mounted) setState(() => _playing = false);
+      return;
+    }
+    setState(() => _loading = true);
+    try {
+      final p = _player ??= AudioPlayer();
+      if (widget.url != null) {
+        await p.setUrl(widget.url!);
+        // A whole episode is long: the first 25 seconds are enough to judge.
+        await p.setClip(end: const Duration(seconds: 25));
+      } else {
+        final f = await PodcastService.instance.adminVoiceSample(widget.voice);
+        await p.setFilePath(f.path);
+      }
+      p.playerStateStream.listen((s) {
+        if (s.processingState == ProcessingState.completed && mounted) {
+          setState(() => _playing = false);
+        }
+      });
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _playing = true;
+      });
+      await p.seek(Duration.zero);
+      unawaited(p.play());
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _playing = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('Hörprobe von ${widget.voice} lässt sich gerade nicht '
+              'abspielen. ${_reason(e)}')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.color;
+    final label = _playing
+        ? 'Hörprobe von ${widget.voice} stoppen'
+        : 'Hörprobe von ${widget.voice} abspielen';
+    return Semantics(
+      button: true,
+      label: label,
+      child: Tooltip(
+        message: label,
+        child: InkResponse(
+          onTap: widget.available && !_loading ? _toggle : null,
+          radius: 28,
+          child: Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: widget.available
+                  ? c.withValues(alpha: _playing ? 1 : 0.16)
+                  : Colors.white10,
+              border: Border.all(
+                  color: widget.available
+                      ? c.withValues(alpha: 0.6)
+                      : Colors.white12),
+            ),
+            alignment: Alignment.center,
+            child: _loading
+                ? SizedBox(
+                    width: 18,
+                    height: 18,
+                    child:
+                        CircularProgressIndicator(strokeWidth: 2, color: c))
+                : Icon(
+                    _playing ? Icons.stop_rounded : Icons.play_arrow_rounded,
+                    color: widget.available
+                        ? (_playing ? Colors.black : c)
+                        : Colors.white24),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// First step of a new episode: which voice speaks it. Returns
+/// 'wondercraft' or a list of own voice names joined by '+'.
+class _VoiceChoicePage extends StatefulWidget {
+  final String world;
+  final Color color;
+  final PodcastVoices? demo;
+  const _VoiceChoicePage(
+      {required this.world, required this.color, this.demo});
+
+  @override
+  State<_VoiceChoicePage> createState() => _VoiceChoicePageState();
+}
+
+class _VoiceChoicePageState extends State<_VoiceChoicePage> {
+  PodcastVoices? _voices;
+  String? _error;
+  bool _making = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.demo != null) {
+      _voices = widget.demo;
+    } else {
+      _load();
+    }
+  }
+
+  Future<void> _load() async {
+    setState(() => _error = null);
+    try {
+      final v = await PodcastService.instance.adminVoices();
+      if (mounted) setState(() => _voices = v);
+    } catch (e) {
+      if (mounted) setState(() => _error = _reason(e));
+    }
+  }
+
+  Future<void> _makeSamples() async {
+    setState(() => _making = true);
+    try {
+      await PodcastService.instance.adminMakeVoiceSamples();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Hörproben werden erstellt – in etwa 15 Minuten '
+              'hier abspielbar.')));
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(_reason(e))));
+      }
+    } finally {
+      if (mounted) setState(() => _making = false);
+    }
+  }
+
+  Widget _tile({
+    required String title,
+    required String text,
+    required Widget sample,
+    required String result,
+    String? note,
+  }) {
+    final c = widget.color;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+        color: _card,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: () => Navigator.of(context).pop(result),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(14, 14, 10, 14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: c.withValues(alpha: 0.22)),
+            ),
+            child: Row(children: [
+              sample,
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title,
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600)),
+                    const SizedBox(height: 3),
+                    Text(text,
+                        style: const TextStyle(
+                            color: Colors.white60, fontSize: 13, height: 1.4)),
+                    if (note != null) ...[
+                      const SizedBox(height: 4),
+                      Text(note,
+                          style: TextStyle(
+                              color: c.withValues(alpha: 0.85),
+                              fontSize: 12)),
+                    ],
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: c),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.color;
+    final v = _voices;
+    final missing =
+        v != null && v.own.values.any((has) => !has) && widget.demo == null;
+    return Scaffold(
+      backgroundColor: _bg,
+      appBar: AppBar(
+        backgroundColor: _bg,
+        foregroundColor: Colors.white,
+        title: Text('Neue Folge · ${podcastWorldNames[widget.world]}'),
+      ),
+      body: _error != null
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  Text(_error!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white70)),
+                  TextButton(
+                      onPressed: _load, child: const Text('Erneut laden')),
+                ]),
+              ),
+            )
+          : v == null
+              ? Center(
+                  child: CircularProgressIndicator(color: c, strokeWidth: 2))
+              : ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 60),
+                  children: [
+                    const Text('Welche Stimme spricht die Folge?',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600)),
+                    const SizedBox(height: 6),
+                    const Text(
+                        'Mit ▶ hörst du jede Stimme sofort an. Tippe dann '
+                        'auf die Karte, um sie zu wählen.',
+                        style: TextStyle(
+                            color: Colors.white60, fontSize: 13, height: 1.5)),
+                    const SizedBox(height: 16),
+                    for (final n in podcastOwnVoices)
+                      _tile(
+                        title: n,
+                        text: _ownVoiceInfo[n]!,
+                        result: n,
+                        note: v.own[n] == true
+                            ? null
+                            : 'Hörprobe wird noch erstellt.',
+                        sample: _SampleButton(
+                            voice: n,
+                            color: c,
+                            available: v.own[n] == true),
+                      ),
+                    _tile(
+                      title: 'Manuel und Trendonix',
+                      text: 'Zwiegespräch mit deiner Stimme: beide Namen '
+                          'sprechen abwechselnd.',
+                      result: podcastOwnVoices.join('+'),
+                      sample: _SampleButton(
+                          voice: 'Manuel',
+                          color: c,
+                          available: v.own['Manuel'] == true),
+                    ),
+                    _tile(
+                      title: 'Wondercraft-Stimmen',
+                      text: 'KI-Stimmen von der Wondercraft-Seite: dort '
+                          'erstellen, MP3 hier hochladen.',
+                      result: 'wondercraft',
+                      note: v.wondercraftSample == null
+                          ? 'Hörprobe nach der ersten hochgeladenen Folge.'
+                          : null,
+                      sample: _SampleButton(
+                          voice: 'Wondercraft',
+                          color: c,
+                          url: v.wondercraftSample,
+                          available: v.wondercraftSample != null),
+                    ),
+                    if (missing) ...[
+                      const SizedBox(height: 8),
+                      OutlinedButton.icon(
+                        onPressed: _making ? null : _makeSamples,
+                        icon: const Icon(Icons.record_voice_over_rounded),
+                        label: const Text('Hörproben erstellen'),
+                        style: OutlinedButton.styleFrom(
+                            foregroundColor: c,
+                            side: BorderSide(color: c.withValues(alpha: 0.5)),
+                            minimumSize: const Size.fromHeight(46)),
+                      ),
+                    ],
+                  ],
+                ),
+    );
+  }
+}
+
+/// Screenshot helper: the voice choice with demo data, no network.
+Widget podcastVoiceChoicePreview(String world) => _VoiceChoicePage(
+      world: world,
+      color: _worldColors[world]!,
+      demo: const PodcastVoices({'Manuel': true, 'Trendonix': true},
+          'https://example.invalid/wondercraft.mp3'),
+    );

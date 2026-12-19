@@ -1,6 +1,9 @@
-"""Podcast voices (made-up people, no real person) with Qwen3-TTS on CPU.
+"""Podcast voices with Qwen3-TTS on CPU: made-up people, and the owner's own
+voice ("eigen": true in sprecher.json, recording only in private storage).
 
-  python sprechen.py ref                 builds missing speaker voices in ref/
+  python sprechen.py ref                 builds missing made-up voices in ref/
+  python sprechen.py eigen               cuts ref/eigen-quelle.wav into the own voices' reference
+  python sprechen.py stimmprobe          speaks the sample sentence of every own voice into probe-NAME.mp3
   python sprechen.py zeilen SHARD SHARDS speaks this shard of zeilen.json into out/
   python sprechen.py mischen OUT.mp3 TITLE ALBUM   joins out/*.wav into one MP3
 """
@@ -72,7 +75,7 @@ def teile(text, grenze=220):
 
 def ref():
     os.makedirs('ref', exist_ok=True)
-    fehlt = [n for n in SPRECHER if not os.path.exists(f'ref/{n}.wav')]
+    fehlt = [n for n in SPRECHER if not SPRECHER[n].get('eigen') and not os.path.exists(f'ref/{n}.wav')]
     if not fehlt:
         print('alle Stimmen vorhanden')
         return
@@ -81,6 +84,50 @@ def ref():
         s = SPRECHER[n]
         beste(ear, lambda: model.generate_voice_design(text=s['probe'], language='German', instruct=s['art'] + NATURAL,
                                                        max_new_tokens=300), s['probe'], f'ref/{n}.wav', 4)
+
+
+def referenztext(name):
+    """What is said in ref/NAME.wav (own voices: transcribed, never logged)."""
+    t = f'ref/{name}.txt'
+    return open(t, encoding='utf8').read().strip() if os.path.exists(t) else SPRECHER[name]['probe']
+
+
+def eigen():
+    """Takes 8 to 16 seconds from the start of the own recording, at sentence
+    boundaries, and writes ref/NAME.wav + ref/NAME.txt for every own voice."""
+    import shutil
+    quelle = 'ref/eigen-quelle.wav'
+    if not os.path.exists(quelle):
+        sys.exit('eigene Aufnahme fehlt')
+    segmente, _ = ohr().transcribe(quelle, language='de')
+    ende, text = 0.0, []
+    for seg in segmente:
+        if seg.end > 16 and ende >= 8:
+            break
+        ende, text = seg.end, text + [seg.text.strip()]
+    if ende < 3 or not text:
+        sys.exit('eigene Aufnahme unverständlich')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', quelle, '-t', f'{ende + 0.2:.2f}', '-ac', '1',
+                    '-ar', '24000', 'ref/eigen.wav'], check=True)
+    for n, s in SPRECHER.items():
+        if s.get('eigen'):
+            shutil.copy('ref/eigen.wav', f'ref/{n}.wav')
+            open(f'ref/{n}.txt', 'w', encoding='utf8').write(' '.join(text))
+    os.remove(quelle)
+    print(f'eigene Stimme vorbereitet ({ende:.0f} s)')
+
+
+def stimmprobe():
+    model, ear = lade_tts('Base'), ohr()
+    for n, s in SPRECHER.items():
+        if not s.get('eigen'):
+            continue
+        prompt = model.create_voice_clone_prompt(ref_audio=f'ref/{n}.wav', ref_text=referenztext(n))
+        beste(ear, lambda: model.generate_voice_clone(text=s['probe'], language='German', voice_clone_prompt=prompt,
+                                                      max_new_tokens=500), s['probe'], f'probe-{n}.wav', 3)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'probe-{n}.wav', '-af',
+                        'highpass=f=60,loudnorm=I=-16:TP=-1.5:LRA=11', '-ac', '1', '-ar', '44100', '-c:a', 'libmp3lame',
+                        '-b:a', '96k', f'probe-{n}.mp3'], check=True)
 
 
 def zeilen(shard, shards):
@@ -94,7 +141,7 @@ def zeilen(shard, shards):
     for z in meine:
         v = z['sprecher']
         if v not in prompts:
-            prompts[v] = model.create_voice_clone_prompt(ref_audio=f'ref/{v}.wav', ref_text=SPRECHER[v]['probe'])
+            prompts[v] = model.create_voice_clone_prompt(ref_audio=f'ref/{v}.wav', ref_text=referenztext(v))
         beste(ear, lambda: model.generate_voice_clone(text=z['text'], language='German', voice_clone_prompt=prompts[v],
                                                       max_new_tokens=700), z['text'], f"out/{z['nr']:05d}.wav", 2)
 
@@ -139,6 +186,10 @@ if __name__ == '__main__':
     art = sys.argv[1]
     if art == 'ref':
         ref()
+    elif art == 'eigen':
+        eigen()
+    elif art == 'stimmprobe':
+        stimmprobe()
     elif art == 'vorbereiten':
         vorbereiten(sys.argv[2], sys.argv[3] == 'ja')
     elif art == 'zeilen':

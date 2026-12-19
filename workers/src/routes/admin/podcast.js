@@ -13,16 +13,21 @@
 //   POST   :id/bild                   the AI suggests a new cover picture
 //   POST   :id/bild-ok                confirms the suggested picture
 //   DELETE :id                        removes the episode and its audio files
+//   GET    stimmen                    voices to choose from, with sample state
+//   GET    stimmen/:name              plays the sample of an own voice (private)
+//   POST   stimmen                    GitHub makes the samples again
 // Users read released episodes straight from Supabase (RLS: status
-// 'freigegeben'). The audio lives as release asset in the public repo.
+// 'freigegeben'). The audio lives in the public storage bucket "podcast"
+// under unguessable names; the owner's voice recording and its samples only
+// in the private bucket "stimmen".
 import { publicMediaUrl } from '../../../media.mjs';
 import { logAudit } from '../../lib/admin-helpers.js';
 import { frageKis } from '../../lib/ki-kette.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 import {
-  FORMATE, PODCAST_WELTEN, SPRECHER, baueSkriptAnfrage, bereinigeQuellen, geschaetzteDauer,
-  htmlZuText, leseSkript, mitMarke, pruefeSkript, waehleSprecher,
+  EIGENE_STIMMEN, FORMATE, PODCAST_WELTEN, SPRECHER, baueSkriptAnfrage, bereinigeQuellen, geschaetzteDauer,
+  htmlZuText, leseSkript, mitMarke, passendesFormat, pruefeSkript, waehleSprecher,
 } from '../../lib/podcast.js';
 import { ghApi, ghConfig } from './werkstatt.js';
 
@@ -69,7 +74,7 @@ export function speicherPfad(url) {
   const i = String(url || '').indexOf(SPEICHER);
   if (i < 0) return null;
   const p = url.slice(i + SPEICHER.length).split('?')[0];
-  return /^[0-9a-f-]{36}-\d+\.mp3$/.test(p) ? p : null;
+  return /^[0-9a-f-]{36}-p?\d+\.mp3$/.test(p) ? p : null;
 }
 
 async function quellenText(quellen) {
@@ -194,7 +199,7 @@ export async function handleAdminPodcast(request, env, ctx, url, path, method, c
     const nrA = nrR.ok ? await nrR.json() : [];
     const zeile = {
       world: welt, topic: thema, episode_no: (nrA[0]?.episode_no || 0) + 1,
-      format: FORMATE[b.format] ? b.format : 'gespraech',
+      format: passendesFormat(b.format, waehleSprecher(b.speakers)),
       minutes: Math.max(3, Math.min(30, parseInt(b.minutes, 10) || 10)),
       tone: String(b.tone || 'ruhig').slice(0, 40),
       speakers: waehleSprecher(b.speakers), sources: quellen, status: 'entwurf', created_by: caller.username,
@@ -245,6 +250,37 @@ export async function handleAdminPodcast(request, env, ctx, url, path, method, c
     });
     logAudit(svcHeaders, { admin_username: caller.username, action: 'podcast_upload', details: { id: ep.id, world: welt, topic: thema } });
     return jsonResponse({ episode: neu });
+  }
+
+  // ── voices: own voice samples live in the private bucket "stimmen" ──
+  if (id === 'stimmen') {
+    const probePfad = (n) => `${SUPABASE_URL}/storage/v1/object/stimmen/probe-${n}.mp3`;
+    if (method === 'GET' && !aktion) {
+      const stimmen = [];
+      for (const n of EIGENE_STIMMEN) {
+        const r = await fetch(probePfad(n), { method: 'HEAD', headers: svcStorage }).catch(() => null);
+        stimmen.push({ name: n, probe: !!(r && r.ok) });
+      }
+      // The Wondercraft sample is the newest uploaded Wondercraft episode.
+      const w = await fetch(`${rest}?speakers=cs.${encodeURIComponent('{"KI-Stimmen von Wondercraft"}')}` +
+        '&audio_url=not.is.null&select=audio_url&order=created_at.desc&limit=1', { headers: svcHeaders });
+      const wa = w.ok ? await w.json() : [];
+      return jsonResponse({ stimmen, wondercraft: wa[0]?.audio_url || null });
+    }
+    if (method === 'GET' && EIGENE_STIMMEN.includes(aktion)) {
+      const r = await fetch(probePfad(aktion), { headers: svcStorage }).catch(() => null);
+      if (!r || !r.ok) return errorResponse('Für diese Stimme gibt es noch keine Hörprobe', 404, 'no_sample');
+      return new Response(r.body, { headers: { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'private, no-store' } });
+    }
+    if (method === 'POST' && !aktion) {
+      const { repo, pat } = ghConfig(env);
+      if (!pat) return errorResponse('GitHub-Zugang fehlt im Worker', 503);
+      const r = await ghApi(pat, 'POST', `/repos/${repo}/actions/workflows/podcast_stimmen.yml/dispatches`, { ref: 'main' });
+      if (!r.ok) return errorResponse('Hörproben konnten nicht gestartet werden', 502, null, String(r.status));
+      logAudit(svcHeaders, { admin_username: caller.username, action: 'podcast_voice_samples', details: {} });
+      return jsonResponse({ ok: true });
+    }
+    return errorResponse('Unbekannte Stimmen-Aktion', 404);
   }
 
   if (!id || !ID.test(id)) return errorResponse('Unbekannte Folge', 404);
@@ -359,6 +395,7 @@ export async function handleAdminPodcast(request, env, ctx, url, path, method, c
       if (asset && pat) await ghApi(pat, 'DELETE', `/repos/${repo}/releases/assets/${asset}`).catch(() => {});
     }
     await entferne(ep.audio_url);
+    await entferne(ep.probe_url);
     await bildWeg(ep.cover_url);
     await bildWeg(ep.cover_candidate);
     const r = await fetch(`${rest}?id=eq.${id}`, { method: 'DELETE', headers: svcHeaders });

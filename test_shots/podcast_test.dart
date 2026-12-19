@@ -96,4 +96,18 @@ void main() {
     await werkstattShot(tester, 'podcast_neu', podcastUploadPreview('vorhang', _list),
         height: 4200, folder: 'podcast');
   });
+
+  testWidgets('admin voice choice', (tester) async {
+    await werkstattShot(tester, 'podcast_stimmen', podcastVoiceChoicePreview('vorhang'),
+        height: 1800, folder: 'podcast');
+  });
+
+  testWidgets('admin new episode with own voice', (tester) async {
+    await werkstattShot(
+        tester,
+        'podcast_eigene_stimme',
+        podcastNewEpisodePreview('vorhang', speakers: const ['Manuel', 'Trendonix']),
+        height: 3400,
+        folder: 'podcast');
+  });
 }
