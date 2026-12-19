@@ -64,8 +64,9 @@ class _CacheStore implements ModulIntroStore {
 
   static Future<bool> _isWebp(File file) async {
     try {
-      final head = await file.openRead(0, 12).fold<List<int>>(
-          <int>[], (all, part) => all..addAll(part));
+      final head = await file
+          .openRead(0, 12)
+          .fold<List<int>>(<int>[], (all, part) => all..addAll(part));
       return isWebpHeader(head);
     } catch (_) {
       return false;
