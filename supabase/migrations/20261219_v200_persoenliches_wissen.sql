@@ -66,13 +66,35 @@ CREATE TABLE IF NOT EXISTS public.research_room_invite_log (
   inviter_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   target_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   declined boolean NOT NULL DEFAULT false,
+  accepted boolean NOT NULL DEFAULT false,
+  withdrawn boolean NOT NULL DEFAULT false,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE public.research_room_invite_log ADD COLUMN IF NOT EXISTS accepted boolean NOT NULL DEFAULT false;
+ALTER TABLE public.research_room_invite_log ADD COLUMN IF NOT EXISTS withdrawn boolean NOT NULL DEFAULT false;
 CREATE INDEX IF NOT EXISTS research_room_invite_log_inviter_idx ON public.research_room_invite_log (inviter_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS research_room_invite_log_target_idx ON public.research_room_invite_log (target_id, created_at DESC);
 ALTER TABLE public.research_room_invite_log ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.research_room_invite_log FROM anon, authenticated;
 GRANT ALL ON public.research_room_invite_log TO service_role;
+
+-- People I never want invitations from again. Own rows only.
+CREATE TABLE IF NOT EXISTS public.research_room_blocks (
+  user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  blocked_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, blocked_id)
+);
+ALTER TABLE public.research_room_blocks ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.research_room_blocks FROM anon, authenticated;
+GRANT SELECT, DELETE ON public.research_room_blocks TO authenticated;
+GRANT ALL ON public.research_room_blocks TO service_role;
+DROP POLICY IF EXISTS research_room_blocks_own ON public.research_room_blocks;
+CREATE POLICY research_room_blocks_own ON public.research_room_blocks FOR SELECT TO authenticated
+  USING (user_id = (SELECT auth.uid()));
+DROP POLICY IF EXISTS research_room_blocks_remove ON public.research_room_blocks;
+CREATE POLICY research_room_blocks_remove ON public.research_room_blocks FOR DELETE TO authenticated
+  USING (user_id = (SELECT auth.uid()));
 
 -- Own choice: may other members invite me? Default yes.
 CREATE TABLE IF NOT EXISTS public.research_room_settings (
@@ -170,21 +192,59 @@ DROP POLICY IF EXISTS research_room_items_remove ON public.research_room_items;
 CREATE POLICY research_room_items_remove ON public.research_room_items FOR DELETE TO authenticated
   USING (author_id = (SELECT auth.uid()) OR public.research_room_is_owner(room_id));
 
--- New room: limit per owner, the owner becomes its first member.
+-- New or edited room: banned or muted members change nothing, limit per
+-- owner on insert, the owner becomes its first member.
 CREATE OR REPLACE FUNCTION public.research_room_before_insert() RETURNS trigger
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 BEGIN
   IF public.research_room_blocked(auth.uid()) THEN
     RAISE EXCEPTION 'member is restricted' USING ERRCODE = '42501';
   END IF;
-  IF auth.uid() IS NOT NULL AND
+  IF TG_OP = 'INSERT' AND auth.uid() IS NOT NULL AND
      (SELECT count(*) FROM public.research_rooms r WHERE r.owner_id = auth.uid()) >= 20 THEN
     RAISE EXCEPTION 'too many rooms' USING ERRCODE = '54000';
   END IF;
   NEW.title := btrim(NEW.title);
   NEW.topic := btrim(COALESCE(NEW.topic, ''));
+  IF TG_OP = 'UPDATE' THEN
+    NEW.updated_at := now();
+  END IF;
   RETURN NEW;
 END $$;
+
+-- Open invitations of a deleted room count as taken back.
+CREATE OR REPLACE FUNCTION public.research_room_before_delete() RETURNS trigger
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+BEGIN
+  UPDATE public.research_room_invite_log l SET withdrawn = true
+   WHERE l.room_id = OLD.id AND NOT l.accepted AND NOT l.declined;
+  RETURN OLD;
+END $$;
+
+-- A removed open invitation: taken back by the owner, declined by the
+-- invited person.
+CREATE OR REPLACE FUNCTION public.research_room_member_removed() RETURNS trigger
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+BEGIN
+  IF OLD.state = 'invited' THEN
+    IF auth.uid() = OLD.user_id THEN
+      UPDATE public.research_room_invite_log l SET declined = true
+       WHERE l.room_id = OLD.room_id AND l.target_id = OLD.user_id;
+    ELSE
+      UPDATE public.research_room_invite_log l SET withdrawn = true
+       WHERE l.room_id = OLD.room_id AND l.target_id = OLD.user_id AND NOT l.declined;
+    END IF;
+  END IF;
+  RETURN OLD;
+END $$;
+REVOKE ALL ON FUNCTION public.research_room_before_delete() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.research_room_member_removed() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS research_rooms_before_delete ON public.research_rooms;
+CREATE TRIGGER research_rooms_before_delete BEFORE DELETE ON public.research_rooms
+  FOR EACH ROW EXECUTE FUNCTION public.research_room_before_delete();
+DROP TRIGGER IF EXISTS research_room_members_removed ON public.research_room_members;
+CREATE TRIGGER research_room_members_removed AFTER DELETE ON public.research_room_members
+  FOR EACH ROW EXECUTE FUNCTION public.research_room_member_removed();
 CREATE OR REPLACE FUNCTION public.research_room_after_insert() RETURNS trigger
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 BEGIN
@@ -196,7 +256,7 @@ END $$;
 REVOKE ALL ON FUNCTION public.research_room_before_insert() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.research_room_after_insert() FROM PUBLIC, anon, authenticated;
 DROP TRIGGER IF EXISTS research_rooms_before ON public.research_rooms;
-CREATE TRIGGER research_rooms_before BEFORE INSERT ON public.research_rooms
+CREATE TRIGGER research_rooms_before BEFORE INSERT OR UPDATE ON public.research_rooms
   FOR EACH ROW EXECUTE FUNCTION public.research_room_before_insert();
 DROP TRIGGER IF EXISTS research_rooms_after ON public.research_rooms;
 CREATE TRIGGER research_rooms_after AFTER INSERT ON public.research_rooms
@@ -294,6 +354,8 @@ BEGIN
   IF v_target IS NULL OR public.research_room_blocked(v_target) THEN
     RETURN jsonb_build_object('error', 'Diesen Namen gibt es nicht.');
   END IF;
+  -- Fixed order: inviter first (above), then the invited person.
+  PERFORM pg_advisory_xact_lock(hashtext('research_room_invite_target'), hashtext(v_target::text));
   IF v_target = v_me THEN
     RETURN jsonb_build_object('error', 'Du bist schon im Raum.');
   END IF;
@@ -307,9 +369,15 @@ BEGIN
                     WHERE s.user_id = v_target), true) THEN
     RETURN jsonb_build_object('error', 'Diese Person möchte keine Einladungen in Forschungsräume.');
   END IF;
+  IF EXISTS (SELECT 1 FROM public.research_room_blocks b
+              WHERE b.user_id = v_target AND b.blocked_id = v_me) THEN
+    RETURN jsonb_build_object('error', 'Diese Person möchte keine Einladungen von dir.');
+  END IF;
+  -- Any earlier invitation that was not accepted (declined, still open,
+  -- or removed by the owner) pauses new ones for 30 days.
   IF EXISTS (SELECT 1 FROM public.research_room_invite_log l
               WHERE l.target_id = v_target AND l.created_at > now() - interval '30 days'
-                AND (l.room_id = p_room OR (l.inviter_id = v_me AND l.declined))) THEN
+                AND (l.room_id = p_room OR (l.inviter_id = v_me AND NOT l.accepted))) THEN
     RETURN jsonb_build_object('error', 'Diese Person wurde in den letzten 30 Tagen schon eingeladen.');
   END IF;
   IF (SELECT count(*) FROM public.research_room_invite_log l
@@ -337,23 +405,66 @@ BEGIN
   RETURN jsonb_build_object('ok', true);
 END $$;
 
--- The invited person answers: join or decline.
+-- The invited person answers: join or decline. Declining also works when
+-- the owner already took the invitation back (room id from the message).
 CREATE OR REPLACE FUNCTION public.research_room_answer(p_room uuid, p_accept boolean)
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+  v_open boolean;
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM public.research_room_members m
-                  WHERE m.room_id = p_room AND m.user_id = auth.uid() AND m.state = 'invited') THEN
-    RETURN jsonb_build_object('error', 'Diese Einladung gibt es nicht mehr.');
+  IF auth.uid() IS NULL THEN
+    RETURN jsonb_build_object('error', 'Bitte melde dich zuerst an.');
   END IF;
+  v_open := EXISTS (SELECT 1 FROM public.research_room_members m
+                     WHERE m.room_id = p_room AND m.user_id = auth.uid() AND m.state = 'invited');
   IF p_accept THEN
+    IF NOT v_open THEN
+      RETURN jsonb_build_object('error', 'Diese Einladung gibt es nicht mehr.');
+    END IF;
     UPDATE public.research_room_members SET state = 'accepted', joined_at = now()
      WHERE room_id = p_room AND user_id = auth.uid();
-  ELSE
-    DELETE FROM public.research_room_members WHERE room_id = p_room AND user_id = auth.uid();
-    -- Remembered for 30 days: no new invitation from the same person.
-    UPDATE public.research_room_invite_log SET declined = true
+    UPDATE public.research_room_invite_log SET accepted = true
      WHERE room_id = p_room AND target_id = auth.uid();
+    RETURN jsonb_build_object('ok', true);
   END IF;
+  IF NOT v_open AND NOT EXISTS (SELECT 1 FROM public.research_room_invite_log l
+                                 WHERE l.room_id = p_room AND l.target_id = auth.uid()) THEN
+    RETURN jsonb_build_object('error', 'Diese Einladung gibt es nicht mehr.');
+  END IF;
+  DELETE FROM public.research_room_members
+   WHERE room_id = p_room AND user_id = auth.uid() AND state = 'invited';
+  -- Remembered for 30 days: no new invitation from the same person.
+  UPDATE public.research_room_invite_log SET declined = true, accepted = false
+   WHERE room_id = p_room AND target_id = auth.uid();
+  RETURN jsonb_build_object('ok', true);
+END $$;
+
+-- Never again from the person who invited me to this room (works also
+-- after the invitation is gone). Undo by deleting the own block rows.
+CREATE OR REPLACE FUNCTION public.research_room_block_inviter(p_room uuid)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+  v_inviter uuid;
+BEGIN
+  IF auth.uid() IS NULL THEN
+    RETURN jsonb_build_object('error', 'Bitte melde dich zuerst an.');
+  END IF;
+  SELECT l.inviter_id INTO v_inviter FROM public.research_room_invite_log l
+   WHERE l.room_id = p_room AND l.target_id = auth.uid()
+   ORDER BY l.created_at DESC LIMIT 1;
+  IF v_inviter IS NULL THEN
+    SELECT m.invited_by INTO v_inviter FROM public.research_room_members m
+     WHERE m.room_id = p_room AND m.user_id = auth.uid() AND m.state = 'invited';
+  END IF;
+  IF v_inviter IS NULL OR v_inviter = auth.uid() THEN
+    RETURN jsonb_build_object('error', 'Diese Einladung gibt es nicht mehr.');
+  END IF;
+  INSERT INTO public.research_room_blocks (user_id, blocked_id)
+    VALUES (auth.uid(), v_inviter) ON CONFLICT DO NOTHING;
+  DELETE FROM public.research_room_members
+   WHERE room_id = p_room AND user_id = auth.uid() AND state = 'invited';
+  UPDATE public.research_room_invite_log SET declined = true
+   WHERE room_id = p_room AND target_id = auth.uid();
   RETURN jsonb_build_object('ok', true);
 END $$;
 
@@ -376,6 +487,8 @@ REVOKE ALL ON FUNCTION public.research_room_entries(uuid) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.research_room_invite(uuid, text) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.research_room_answer(uuid, boolean) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.research_room_set_invites(boolean) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.research_room_block_inviter(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.research_room_block_inviter(uuid) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.research_room_set_invites(boolean) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.my_research_rooms() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.research_room_people(uuid) TO authenticated;

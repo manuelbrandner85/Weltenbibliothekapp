@@ -95,6 +95,12 @@ class _Raeume implements RaumSpeicher {
   Future<bool> einladungenErlaubt() async => true;
   @override
   Future<void> setzeEinladungen(bool erlaubt) async {}
+  @override
+  Future<void> sperren(String raumId) async {}
+  @override
+  Future<int> gesperrte() async => 0;
+  @override
+  Future<void> sperrenAufheben() async {}
 }
 
 Forschungsraum _raum(String id, String titel,

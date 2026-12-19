@@ -31,6 +31,7 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
 
   /// Null until known (not signed in or still loading).
   bool? _einladungen;
+  int _gesperrt = 0;
 
   @override
   void initState() {
@@ -53,7 +54,13 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
       final l = await _s.meine();
       if (mounted) setState(() => _liste = l);
       final erlaubt = await _s.einladungenErlaubt();
-      if (mounted) setState(() => _einladungen = erlaubt);
+      final gesperrt = await _s.gesperrte();
+      if (mounted) {
+        setState(() {
+          _einladungen = erlaubt;
+          _gesperrt = gesperrt;
+        });
+      }
     } on RaumFehler catch (e) {
       if (mounted) {
         setState(() {
@@ -147,6 +154,24 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
     }
   }
 
+  Future<void> _sperren(Forschungsraum r) async {
+    try {
+      await _s.sperren(r.id);
+      await _laden();
+    } on RaumFehler catch (e) {
+      if (mounted) setState(() => _meldung = e.text);
+    }
+  }
+
+  Future<void> _sperrenAufheben() async {
+    try {
+      await _s.sperrenAufheben();
+      await _laden();
+    } on RaumFehler catch (e) {
+      if (mounted) setState(() => _meldung = e.text);
+    }
+  }
+
   Future<void> _oeffne(Forschungsraum r) async {
     await Navigator.of(context).push(MaterialPageRoute(
         builder: (_) => ForschungsraumScreen(raum: r, speicher: _s)));
@@ -213,6 +238,10 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
                           onPressed: () => _antworten(r, false),
                           icon: const Icon(Icons.close_rounded, size: 18),
                           label: const Text('Ablehnen')),
+                      TextButton.icon(
+                          onPressed: () => _sperren(r),
+                          icon: const Icon(Icons.block, size: 18),
+                          label: Text('Von ${r.von} nicht mehr einladen')),
                     ]),
                   ],
                 ),
@@ -272,6 +301,16 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
                     style: mwGrau),
               ),
             ),
+            if (_gesperrt > 0)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: _sperrenAufheben,
+                  child: Text(_gesperrt == 1
+                      ? '1 Person darf dich nicht einladen. Wieder erlauben'
+                      : '$_gesperrt Personen dürfen dich nicht einladen. Wieder erlauben'),
+                ),
+              ),
           ],
         ],
       ],

@@ -81,6 +81,13 @@ class _Raeume implements RaumSpeicher {
     gesetzt.add(e);
     erlaubt = e;
   }
+  final gesperrt = <String>[];
+  @override
+  Future<void> sperren(String raumId) async => gesperrt.add(raumId);
+  @override
+  Future<int> gesperrte() async => gesperrt.length;
+  @override
+  Future<void> sperrenAufheben() async => gesperrt.clear();
 }
 
 void main() {
@@ -105,6 +112,13 @@ void main() {
       await tester.tap(t('Andere dürfen mich einladen').first);
       await tester.pump();
       expect(s.gesetzt, [false]);
+      await tester.scrollUntilVisible(t('nicht mehr einladen').first, -200,
+          scrollable: find.byType(Scrollable).first);
+      await tester.tap(t('nicht mehr einladen').first);
+      for (var i = 0; i < 3; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(s.gesperrt, ['e']);
     });
   });
 

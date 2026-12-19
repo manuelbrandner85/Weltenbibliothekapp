@@ -120,6 +120,13 @@ abstract class RaumSpeicher {
   /// Whether other members may invite me. True when never changed.
   Future<bool> einladungenErlaubt();
   Future<void> setzeEinladungen(bool erlaubt);
+
+  /// Never again invitations from the person who invited me to [raumId].
+  Future<void> sperren(String raumId);
+
+  /// How many people I blocked, and lifting all of these blocks.
+  Future<int> gesperrte();
+  Future<void> sperrenAufheben();
 }
 
 class Forschungsraeume implements RaumSpeicher {
@@ -288,7 +295,28 @@ class Forschungsraeume implements RaumSpeicher {
       });
 
   @override
-  Future<void> setzeEinladungen(bool erlaubt) =>
-      _mach(() async => _antwort(await _db
-          .rpc('research_room_set_invites', params: {'p_allowed': erlaubt})));
+  Future<void> sperren(String raumId) => _mach(() async => _antwort(
+      await _db.rpc('research_room_block_inviter', params: {'p_room': raumId})));
+
+  @override
+  Future<int> gesperrte() => _mach(() async {
+        final ich = _ich;
+        if (ich == null) return 0;
+        final rows = await _db
+            .from('research_room_blocks')
+            .select('blocked_id')
+            .eq('user_id', ich) as List;
+        return rows.length;
+      });
+
+  @override
+  Future<void> sperrenAufheben() => _mach(() async {
+        final ich = _ich;
+        if (ich == null) return;
+        await _db.from('research_room_blocks').delete().eq('user_id', ich);
+      });
+
+  @override
+  Future<void> setzeEinladungen(bool erlaubt) => _mach(() async => _antwort(
+      await _db.rpc('research_room_set_invites', params: {'p_allowed': erlaubt})));
 }

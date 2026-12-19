@@ -75,6 +75,40 @@ BEGIN
   ASSERT public.research_room_invite(a, 'u2') ->> 'error' LIKE '%30 Tagen%', 'same room after decline';
   ASSERT public.research_room_invite(b, 'u2') ->> 'error' LIKE '%30 Tagen%', 'same inviter after decline';
   ASSERT public.research_room_invite(a, 'u3') ? 'ok', 'invite u3';
+  -- Owner takes back an open invitation and tries again: still paused.
+  ASSERT public.research_room_invite(b, 'u9') ? 'ok', 'invite u9';
+  DELETE FROM public.research_room_members WHERE room_id = b AND user_id = '00000000-0000-0000-0000-000000000009';
+  ASSERT public.research_room_invite(b, 'u9') ->> 'error' LIKE '%30 Tagen%', 'no reset by removing';
+  ASSERT public.research_room_invite(a, 'u9') ->> 'error' LIKE '%30 Tagen%', 'nor through another room';
+END $$;
+
+-- u9 blocks the inviter although the invitation is gone.
+RESET ROLE;
+SELECT set_config('test.katharer', id::text, false) FROM public.research_rooms WHERE title = 'Die Katharer';
+DO $$ BEGIN
+  ASSERT (SELECT bool_and(withdrawn) FROM public.research_room_invite_log
+           WHERE target_id = '00000000-0000-0000-0000-000000000009'), 'removal counts as taken back';
+END $$;
+SET ROLE authenticated;
+SET test.uid = '00000000-0000-0000-0000-000000000009';
+DO $$
+DECLARE b uuid := current_setting('test.katharer')::uuid;
+BEGIN
+  ASSERT (SELECT count(*) FROM public.my_research_rooms()) = 0, 'invitation is gone';
+  ASSERT public.research_room_answer(b, false) ? 'ok', 'decline without the row';
+  ASSERT public.research_room_block_inviter(b) ? 'ok', 'block without the row';
+  ASSERT (SELECT blocked_id FROM public.research_room_blocks) = '00000000-0000-0000-0000-000000000001', 'own block';
+END $$;
+RESET ROLE;
+SET test.uid = '';
+UPDATE public.research_room_invite_log SET created_at = now() - interval '31 days'
+ WHERE target_id = '00000000-0000-0000-0000-000000000009';
+SET ROLE authenticated;
+SET test.uid = '00000000-0000-0000-0000-000000000001';
+DO $$ BEGIN
+  ASSERT public.research_room_invite((SELECT id FROM public.research_rooms WHERE title = 'Die Katharer'), 'u9')
+    ->> 'error' LIKE '%keine Einladungen von dir%', 'block lasts beyond 30 days';
+  ASSERT (SELECT count(*) FROM public.research_room_blocks) = 0, 'foreign blocks stay hidden';
 END $$;
 
 -- Opt-out.
@@ -104,6 +138,22 @@ END $$;
 DO $$ BEGIN
   PERFORM count(*) FROM public.research_room_invite_log;
   ASSERT false, 'log is for functions only';
+EXCEPTION WHEN insufficient_privilege THEN NULL; END $$;
+
+-- Editing trims; muted members edit nothing.
+SET test.uid = '00000000-0000-0000-0000-000000000001';
+UPDATE public.research_rooms SET topic = '  Belege und Gegenbelege  ' WHERE title = 'Die Katharer';
+DO $$ BEGIN
+  ASSERT (SELECT topic FROM public.research_rooms WHERE title = 'Die Katharer') = 'Belege und Gegenbelege', 'trimmed';
+END $$;
+RESET ROLE;
+SET test.uid = '';
+INSERT INTO public.research_rooms (owner_id, title) VALUES ('00000000-0000-0000-0000-000000000004', 'Alt');
+SET ROLE authenticated;
+SET test.uid = '00000000-0000-0000-0000-000000000004';
+DO $$ BEGIN
+  UPDATE public.research_rooms SET title = 'Werbung' WHERE title = 'Alt';
+  ASSERT false, 'muted cannot edit';
 EXCEPTION WHEN insufficient_privilege THEN NULL; END $$;
 
 -- Muted members create nothing.
@@ -156,5 +206,19 @@ DO $$ BEGIN
   ASSERT public.research_room_invite((SELECT id FROM public.research_rooms WHERE title = 'Die Templer'), 'u11') ? 'ok',
     'normal invitations still work';
 END $$;
+SET test.uid = '00000000-0000-0000-0000-000000000006';
+DO $$ BEGIN
+  ASSERT public.research_room_invite((SELECT id FROM public.research_rooms), 'u12') ->> 'error' IS NOT NULL, 'still limited';
+END $$;
+SET test.uid = '00000000-0000-0000-0000-000000000001';
+INSERT INTO public.research_rooms (title) VALUES ('Kurz');
+DO $$ BEGIN
+  ASSERT public.research_room_invite((SELECT id FROM public.research_rooms WHERE title = 'Kurz'), 'u12') ? 'ok', 'invite u12';
+  DELETE FROM public.research_rooms WHERE title = 'Kurz';
+END $$;
 RESET ROLE;
+DO $$ BEGIN
+  ASSERT (SELECT withdrawn FROM public.research_room_invite_log
+           WHERE target_id = '00000000-0000-0000-0000-000000000012'), 'deleted room takes invitations back';
+END $$;
 SELECT 'rooms ok';

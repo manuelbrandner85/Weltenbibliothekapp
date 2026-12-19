@@ -168,7 +168,7 @@ test('research rooms: consent, invitation limits and bans are in the migration',
   assert.match(policy, /research_room_state\(id\) = 'accepted'/);
   assert.doesNotMatch(policy, /IS NOT NULL/);
   for (const t of ['research_rooms', 'research_room_members', 'research_room_items',
-    'research_room_invite_log', 'research_room_settings']) {
+    'research_room_invite_log', 'research_room_settings', 'research_room_blocks']) {
     assert.match(sql, new RegExp(`ALTER TABLE public\\.${t} ENABLE ROW LEVEL SECURITY`), t);
   }
   assert.match(sql, /REVOKE ALL ON public\.research_room_invite_log FROM anon, authenticated/);
@@ -179,7 +179,15 @@ test('research rooms: consent, invitation limits and bans are in the migration',
   assert.match(invite, /interval '30 days'/);
   assert.match(invite, />= 20 THEN/);
   assert.match(invite, />= 5 THEN/);
-  assert.match(invite, /pg_advisory_xact_lock/);
+  const inviterLock = invite.indexOf("hashtext('research_room_invite')");
+  const targetLock = invite.indexOf("hashtext('research_room_invite_target')");
+  assert.ok(inviterLock > 0 && targetLock > inviterLock, 'inviter lock first, then target');
+  assert.ok(targetLock < invite.indexOf('>= 5 THEN'), 'target locked before the limits');
+  assert.match(invite, /NOT l\.accepted/);
+  assert.match(invite, /research_room_blocks b/);
+  assert.match(sql, /BEFORE INSERT OR UPDATE ON public\.research_rooms/);
+  assert.match(sql, /FUNCTION public\.research_room_block_inviter/);
+  assert.match(sql, /SET withdrawn = true/);
   for (const fn of ['research_room_before_insert', 'research_room_item_limit']) {
     const body = sql.match(new RegExp(`FUNCTION public\\.${fn}\\(\\)[\\s\\S]*?END \\$\\$;`))[0];
     assert.match(body, /research_room_blocked\(auth\.uid\(\)\)/, fn);
