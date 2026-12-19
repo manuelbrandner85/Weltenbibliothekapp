@@ -1081,7 +1081,10 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
               value: speakers.contains(l.speaker) ? l.speaker : speakers.first,
               dropdownColor: _card,
               underline: const SizedBox.shrink(),
-              style: TextStyle(color: c, fontWeight: FontWeight.w600),
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyMedium!
+                  .copyWith(color: c, fontWeight: FontWeight.w600),
               items: [
                 for (final s in speakers)
                   DropdownMenuItem(value: s, child: Text(s)),
