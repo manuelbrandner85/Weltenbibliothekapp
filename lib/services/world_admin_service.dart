@@ -287,29 +287,31 @@ class WorldAdminService {
           // nach role='system' weil das echte User mit administrativen Rollen
           // ausschloss (matched Worker-Verhalten seit v5.44.7).
           .where((u) {
-        final rawId =
-            (u['id'] as String?) ?? (u['profile_id'] as String?) ?? '';
-        return !rawId.startsWith('00000000-');
-      })
+            final rawId =
+                (u['id'] as String?) ?? (u['profile_id'] as String?) ?? '';
+            return !rawId.startsWith('00000000-');
+          })
           // One entry per profile, even if a row came twice.
-          .where((u) => seen.add(
-              (u['id'] as String?) ?? (u['profile_id'] as String?) ?? ''))
+          .where((u) => seen
+              .add((u['id'] as String?) ?? (u['profile_id'] as String?) ?? ''))
           .map((u) {
-        // A name the person chose comes before an automatic "user_..." one.
-        final names = [u['username'], u['display_name'], u['full_name']]
-            .whereType<String>()
-            .map((s) => s.trim())
-            .where((s) => s.isNotEmpty)
-            .toList();
-        final name = names.firstWhere((s) => !WorldUser._autoName.hasMatch(s),
-            orElse: () => names.isEmpty ? '(ohne Namen)' : names.first);
-        final shown = (u['display_name'] as String?)?.trim() ?? '';
-        return WorldUser.fromJson({
-          ...u,
-          'username': name,
-          'display_name': shown.isEmpty ? null : shown,
-        });
-      }).toList();
+            // A name the person chose comes before an automatic "user_..." one.
+            final names = [u['username'], u['display_name'], u['full_name']]
+                .whereType<String>()
+                .map((s) => s.trim())
+                .where((s) => s.isNotEmpty)
+                .toList();
+            final name = names.firstWhere(
+                (s) => !WorldUser._autoName.hasMatch(s),
+                orElse: () => names.isEmpty ? '(ohne Namen)' : names.first);
+            final shown = (u['display_name'] as String?)?.trim() ?? '';
+            return WorldUser.fromJson({
+              ...u,
+              'username': name,
+              'display_name': shown.isEmpty ? null : shown,
+            });
+          })
+          .toList();
 
       const order = {
         'root_admin': 0,
@@ -679,7 +681,8 @@ class WorldUser {
 
   // Automatic account names: "user_" plus a number, a code, or
   // number_number from the old device sign-in.
-  static final _autoName = RegExp(r'^user_[0-9a-f_]{8,}$', caseSensitive: false);
+  static final _autoName =
+      RegExp(r'^user_[0-9a-f_]{8,}$', caseSensitive: false);
 
   /// Old automatic name without any sign of a real person. Devices that are
   /// still waiting for their own name are never offered for deletion.

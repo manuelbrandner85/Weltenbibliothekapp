@@ -74,6 +74,7 @@ class LiveKitCallMedia implements CallMedia {
     }
     await svc.toggleCamera();
   }
+
   @override
   Future<void> setSpeaker(bool on) => svc.setSpeaker(on);
   @override
