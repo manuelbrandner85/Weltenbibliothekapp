@@ -33,7 +33,7 @@ void main() {
 
   testWidgets('admin header line per role', (tester) async {
     await werkstattShot(tester, 'zugang_kopfzeile', adminHeaderPreview(),
-        height: 900, folder: 'admin');
+        height: 1200, folder: 'admin');
   });
 
   testWidgets('admin start page header', (tester) async {

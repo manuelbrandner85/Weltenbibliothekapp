@@ -218,7 +218,8 @@ class _AdminHubState extends State<_AdminHub> {
                         fontSize: 24,
                         fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
-                AdminSignedInLine(username: widget.username, role: widget.role),
+                AdminSignedInLine(
+                    username: widget.username, role: widget.role),
                 const SizedBox(height: 10),
                 Container(
                   padding:
@@ -959,10 +960,11 @@ class AdminSignedInLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final owner = isAdminOwner(role);
     return Row(children: [
-      Icon(
-          owner ? Icons.workspace_premium_rounded : Icons.verified_user_rounded,
-          size: 16,
-          color: owner ? _kAdminGoldBright : Colors.white70),
+      if (owner)
+        const WBEmojiIcon('👑', size: 18)
+      else
+        const Icon(Icons.verified_user_rounded,
+            size: 16, color: Colors.white70),
       const SizedBox(width: 6),
       Expanded(
         child: Text(

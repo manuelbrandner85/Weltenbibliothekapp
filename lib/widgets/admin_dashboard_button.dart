@@ -27,6 +27,7 @@ import '../services/admin_access.dart';
 import '../services/admin_work_counter.dart';
 import '../services/haptic_service.dart';
 import '../services/storage_service.dart';
+import 'wb/wb_emoji_icon.dart';
 
 /// Where the crown sits: in a title bar, or on the start page.
 enum AdminCrownStyle { appBar, portal }
@@ -281,21 +282,7 @@ class AdminCrownIcon extends StatelessWidget {
     final colors = AdminRoleColors.of(role);
     final badge = adminBadgeLabel(count);
     final portal = style == AdminCrownStyle.portal;
-    final icon = Icon(Icons.workspace_premium_rounded,
-        size: portal ? 18 : 23, color: colors.bright);
-    final face = portal
-        ? Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: colors.accent.withValues(alpha: 0.16),
-              border: Border.all(color: colors.accent.withValues(alpha: 0.55)),
-            ),
-            alignment: Alignment.center,
-            child: icon,
-          )
-        : icon;
+    final face = AdminCrownFace(colors: colors, diameter: portal ? 38 : 36);
     return Semantics(
       button: true,
       label: badge == null
@@ -317,10 +304,11 @@ class AdminCrownIcon extends StatelessWidget {
               alignment: Alignment.center,
               children: [
                 face,
+                // Anchored on the left so "99+" grows away from the crown.
                 if (badge != null)
                   Positioned(
-                    top: portal ? 2 : 6,
-                    right: portal ? 0 : 2,
+                    top: portal ? 1 : 3,
+                    left: 28,
                     child: _CountBadge(label: badge),
                   ),
               ],
@@ -330,6 +318,27 @@ class AdminCrownIcon extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Real crown in a ring of the role colour.
+class AdminCrownFace extends StatelessWidget {
+  const AdminCrownFace({super.key, required this.colors, this.diameter = 36});
+  final AdminRoleColors colors;
+  final double diameter;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: diameter,
+        height: diameter,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: colors.accent.withValues(alpha: 0.16),
+          border: Border.all(
+              color: colors.bright.withValues(alpha: 0.75), width: 1.5),
+        ),
+        alignment: Alignment.center,
+        child: WBEmojiIcon('👑', size: diameter * 0.55),
+      );
 }
 
 class _CountBadge extends StatelessWidget {
@@ -423,8 +432,7 @@ class AdminProfileRow extends StatelessWidget {
             minVerticalPadding: 12,
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            leading:
-                Icon(Icons.workspace_premium_rounded, color: colors.bright),
+            leading: AdminCrownFace(colors: colors, diameter: 40),
             title: const Text('Admin-Bereich',
                 style: TextStyle(
                     color: Colors.white,
@@ -484,8 +492,8 @@ Widget adminCrownPortalPreview({String role = 'root_admin', int count = 7}) {
                   border:
                       Border.all(color: Colors.white.withValues(alpha: 0.10)),
                 ),
-                child:
-                    const Icon(Icons.settings, size: 16, color: Colors.white70),
+                child: const Icon(Icons.settings,
+                    size: 16, color: Colors.white70),
               ),
             ),
           ],
@@ -538,15 +546,15 @@ Widget adminCrownWorldBarPreview() {
 
 /// The "Admin-Bereich" row of the profile settings.
 Widget adminProfileEntryPreview() {
-  return const Scaffold(
-    backgroundColor: Color(0xFF080706),
+  return Scaffold(
+    backgroundColor: const Color(0xFF080706),
     body: SafeArea(
-      child: Padding(
-        padding: EdgeInsets.all(16),
-        child: Column(children: [
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: const [
           AdminProfileRow(role: AppRoles.rootAdmin, count: 7),
           AdminProfileRow(role: AppRoles.moderator, count: 0),
-        ]),
+        ],
       ),
     ),
   );
