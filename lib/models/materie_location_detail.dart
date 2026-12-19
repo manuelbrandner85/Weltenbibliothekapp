@@ -1,4 +1,5 @@
 import 'package:latlong2/latlong.dart';
+import '../data/karten_modell.dart';
 import 'location_category.dart';
 
 /// Detaillierte Location-Information für Materie-Weltkarte
@@ -26,6 +27,15 @@ class MaterieLocationDetail {
   /// The same place on another map: "world|name".
   final List<String> auch;
 
+  /// People who matter here.
+  final List<String> leute;
+
+  /// Links to other places of the Materie map, with year and source.
+  final List<KartenVerbindung> verbindungen;
+
+  /// Short time line, each line "year: what happened".
+  final List<String> zeitleiste;
+
   // 🔥 NEUE FELDER: Alternative Sichtweisen
   final String? officialNarrative; // Offizielle Version/Mainstream-Narrative
   final String?
@@ -45,6 +55,9 @@ class MaterieLocationDetail {
     this.sources = const [],
     this.akten = const [],
     this.auch = const [],
+    this.leute = const [],
+    this.verbindungen = const [],
+    this.zeitleiste = const [],
     this.officialNarrative,
     this.alternativeView,
     this.evidence,

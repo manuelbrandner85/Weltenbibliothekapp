@@ -274,11 +274,17 @@ class KartenVideos extends StatefulWidget {
     required this.ids,
     required this.suche,
     required this.farbe,
+    this.wahlId,
+    this.wahl,
   });
 
   final List<String> ids;
   final String suche;
   final Color farbe;
+
+  /// Video an admin chose for this place; it comes first.
+  final String? wahlId;
+  final KartenVideo? wahl;
 
   @override
   State<KartenVideos> createState() => _KartenVideosState();
@@ -294,17 +300,29 @@ class _KartenVideosState extends State<KartenVideos> {
   @override
   void initState() {
     super.initState();
+    final wahlId = widget.wahlId;
+    final wahl = widget.wahl;
     _fest = [
+      if (wahlId != null && wahl != null)
+        YoutubeVideo(
+          videoId: wahlId,
+          title: wahl.titel,
+          channel: wahl.kanal,
+          thumbnail: '',
+          published: '',
+          description: '',
+        ),
       for (final id in widget.ids)
-        if (kartenVideos[id] case final KartenVideo v)
-          YoutubeVideo(
-            videoId: id,
-            title: v.titel,
-            channel: v.kanal,
-            thumbnail: '',
-            published: '',
-            description: '',
-          ),
+        if (id != wahlId)
+          if (kartenVideos[id] case final KartenVideo v)
+            YoutubeVideo(
+              videoId: id,
+              title: v.titel,
+              channel: v.kanal,
+              thumbnail: '',
+              published: '',
+              description: '',
+            ),
     ];
     _pruefen();
   }

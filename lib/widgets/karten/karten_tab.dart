@@ -1,20 +1,33 @@
-// Map with search, filters and a detail panel. Used by Vorhang and Ursprung.
+// The world map of all four worlds: search, filters, photo markers with
+// clusters, map styles, time slider, connection lines, places nearby, the
+// AI guide, guided tours, suggestions and visited places. Each world brings
+// its places, colours and categories; Materie and Energie add their own
+// layers (ley lines, live pins) through the extension points below.
 
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
-import 'package:weltenbibliothek/widgets/wb/wb_satellite_map.dart';
 
 import '../../data/karten_modell.dart';
+import '../../data/karten_touren.dart';
 import '../../models/favorite.dart';
+import '../../services/karten_besuche_service.dart';
+import '../../services/karten_daten_service.dart';
+import '../../services/spirit_sound.dart';
 import '../../services/wikimedia_service.dart';
 import '../../utils/map_clustering_helper.dart';
-import '../wb/wb_picture_credit.dart';
-import '../wb_cached_image.dart';
+import '../live_pins_layer.dart';
 import '../welten/wissen_bausteine.dart';
 import 'karten_bausteine.dart';
+import 'karten_foto.dart';
+import 'karten_live_pin.dart';
+import 'karten_logik.dart';
 import 'karten_ort_seite.dart';
+import 'karten_profil.dart';
+import 'karten_stile.dart';
+import 'karten_werkzeuge.dart';
 
 /// One filter of the map.
 class KartenKategorie {
@@ -38,6 +51,15 @@ class KartenTab extends StatefulWidget {
     required this.leuteTitel,
     this.onNetz,
     this.start,
+    this.startMitte = const LatLng(47, 5),
+    this.startZoom = 3.2,
+    this.zusatzLagen = const [],
+    this.kopfZusatz = const [],
+    this.livePins = false,
+    this.alteMerkIds,
+    this.suchHinweis = 'Name oder Person',
+    this.netzLaden = true,
+    this.kacheln = true,
   });
 
   final WBWorld world;
@@ -54,6 +76,28 @@ class KartenTab extends StatefulWidget {
 
   /// Name of the place to open first.
   final String? start;
+  final LatLng startMitte;
+  final double startZoom;
+
+  /// Extra map layers below the markers, for example ley lines.
+  final List<Widget> zusatzLagen;
+
+  /// Extra buttons in the open header, below the category filters.
+  final List<Widget> kopfZusatz;
+
+  /// Shows live pins and lets a long press send one.
+  final bool livePins;
+
+  /// Earlier bookmark ids of a place, so old bookmarks still match.
+  final List<String> Function(KartenOrt o)? alteMerkIds;
+  final String suchHinweis;
+
+  /// Loads approved suggestions and chosen videos. Off in preview pictures.
+  final bool netzLaden;
+
+  /// Map pictures from the tile servers. Off only in preview tests,
+  /// which have no network.
+  final bool kacheln;
 
   @override
   State<KartenTab> createState() => _KartenTabState();
@@ -61,12 +105,14 @@ class KartenTab extends StatefulWidget {
 
 class _KartenTabState extends State<KartenTab>
     with SingleTickerProviderStateMixin {
+  static const _kStil = 'karten_stil';
+
   final _karte = MapController();
   final _suche = TextEditingController();
-  late final AnimationController _blatt = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 280),
-  );
+  final LayerHitNotifier<KartenLinie> _treffer = ValueNotifier(null);
+  // Created in initState: a lazy controller would first be built in
+  // dispose() and ask a deactivated element for its ticker.
+  late final AnimationController _blatt;
 
   KartenOrt? _ort;
   String? _kategorie;
@@ -74,25 +120,74 @@ class _KartenTabState extends State<KartenTab>
   bool _kopfZu = false;
   int _reiter = 0;
 
-  List<KartenOrt> get _sichtbar => [
-        for (final o in widget.orte)
-          if ((_kategorie == null || o.category == _kategorie) &&
-              (_land == null || o.land == _land) &&
-              o.passt(_suche.text))
-            o,
-      ];
+  String _stil = 'satellit';
+  bool _zeitAn = false;
+  RangeValues _zeit = RangeValues(0, kartenEpochen.length - 1.0);
+  bool _linienAn = false;
 
-  List<String> get _laender =>
-      ({for (final o in widget.orte) o.land}.toList()..sort());
+  /// Places picked by the guide or "nearby"; the others are shown faint.
+  List<KartenOrt>? _auswahl;
+  String _auswahlTitel = '';
+
+  KartenTour? _tour;
+  List<KartenOrt> _tourOrte = const [];
+  int _tourSchritt = 0;
+  bool _liest = false;
+  SpiritSound? _stimme;
+
+  List<KartenOrt> _dbOrte = const [];
+  Map<String, KartenVideoWahl> _videoWahl = const {};
+
+  String get _welt => widget.world.name;
+
+  List<KartenOrt> get _alle => [...widget.orte, ..._dbOrte];
+
+  bool get _zeitFilter =>
+      _zeit.start > 0 || _zeit.end < kartenEpochen.length - 1;
+
+  List<KartenOrt> get _sichtbar {
+    var liste = [
+      for (final o in _alle)
+        if ((_kategorie == null || o.category == _kategorie) &&
+            (_land == null || o.land == _land) &&
+            o.passt(_suche.text))
+          o,
+    ];
+    if (_zeitFilter) {
+      liste = kartenImZeitraum(
+        liste,
+        kartenEpochen[_zeit.start.round()].von,
+        kartenEpochen[_zeit.end.round()].bis,
+      );
+    }
+    return liste;
+  }
+
+  List<String> get _laender => ({
+        for (final o in _alle)
+          if (o.land.isNotEmpty) o.land
+      }.toList()
+        ..sort());
 
   KartenKategorie _art(KartenOrt o) => widget.kategorien.firstWhere(
         (k) => k.id == o.category,
         orElse: () => widget.kategorien.first,
       );
 
+  int _anzahl(String? kategorie) => kategorie == null
+      ? _alle.length
+      : _alle.where((o) => o.category == kategorie).length;
+
   @override
   void initState() {
     super.initState();
+    _blatt = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 280),
+    );
+    KartenBesucheService.instance.laden();
+    _stilLaden();
+    if (widget.netzLaden) _netzLaden();
     final start = widget.start;
     if (start != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -101,21 +196,44 @@ class _KartenTabState extends State<KartenTab>
     }
   }
 
+  Future<void> _stilLaden() async {
+    final prefs = await SharedPreferences.getInstance();
+    final s = prefs.getString(_kStil);
+    if (s != null && mounted) setState(() => _stil = kartenStil(s).id);
+  }
+
+  Future<void> _netzLaden() async {
+    final orte = await KartenDatenService.instance.freigegebeneOrte(_welt);
+    final videos = await KartenDatenService.instance.videoWahl(_welt);
+    if (!mounted) return;
+    final namen = {for (final o in widget.orte) o.name};
+    setState(() {
+      _dbOrte = [
+        for (final o in orte)
+          if (!namen.contains(o.name)) o,
+      ];
+      _videoWahl = videos;
+    });
+  }
+
   @override
   void dispose() {
+    _stimme?.stop();
+    _stimme?.dispose();
     _blatt.dispose();
     _suche.dispose();
     _karte.dispose();
+    _treffer.dispose();
     super.dispose();
   }
 
   void _oeffnen(String name) {
-    for (final o in widget.orte) {
-      if (o.name == name) return _waehlen(o);
+    for (final o in _alle) {
+      if (o.name == name || o.alteNamen.contains(name)) return _waehlen(o);
     }
   }
 
-  void _waehlen(KartenOrt o) {
+  void _waehlen(KartenOrt o, {double zoom = 5.5}) {
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       _ort = o;
@@ -123,7 +241,22 @@ class _KartenTabState extends State<KartenTab>
       _kopfZu = true;
     });
     _blatt.forward(from: 0);
-    _karte.move(LatLng(o.lat, o.lng), 5.5);
+    _karte.move(LatLng(o.lat, o.lng), zoom);
+    _besuchen(o);
+  }
+
+  Future<void> _besuchen(KartenOrt o) async {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final neu = !KartenBesucheService.instance.istBesucht(_welt, o.name);
+    final punkte = await KartenBesucheService.instance.besuchen(_welt, o.name);
+    if (!neu || messenger == null || !mounted) return;
+    messenger.showSnackBar(SnackBar(
+      duration: const Duration(seconds: 2),
+      content: Text(punkte > 0
+          ? 'Neuer Ort entdeckt: +$punkte Punkte'
+          : 'Neuer Ort entdeckt. Die Punkte für heute sind schon vergeben; '
+              'sie kommen an einem der nächsten Tage dazu.'),
+    ));
   }
 
   void _zu() {
@@ -132,58 +265,292 @@ class _KartenTabState extends State<KartenTab>
     });
   }
 
+  // ---------- tools ----------
+
+  Future<void> _stilWaehlen() async {
+    final s = await kartenStilWaehlen(context,
+        aktuell: _stil, farbe: widget.farbe, flaeche: widget.flaeche);
+    if (s == null || !mounted) return;
+    setState(() => _stil = s);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kStil, s);
+  }
+
+  void _meldung(String text) {
+    ScaffoldMessenger.maybeOf(context)
+        ?.showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  Future<void> _naehe() async {
+    final pos = await kartenPositionHolen(_meldung);
+    if (pos == null || !mounted) return;
+    final liste = kartenNaechste(_alle, pos.latitude, pos.longitude);
+    setState(() {
+      _auswahl = [for (final n in liste) n.ort];
+      _auswahlTitel = 'In deiner Nähe';
+    });
+    final o = await kartenNaeheZeigen(context,
+        liste: liste, farbe: widget.farbe, flaeche: widget.flaeche);
+    if (o != null && mounted) _waehlen(o);
+  }
+
+  Future<void> _fuehrer() async {
+    final a = await kartenFuehrerFragen(context,
+        orte: _alle, farbe: widget.farbe, flaeche: widget.flaeche);
+    if (a == null || a.orte.isEmpty || !mounted) return;
+    setState(() {
+      _auswahl = a.orte;
+      _auswahlTitel = 'Antwort des Kartenführers';
+    });
+    _zeigeAlle(a.orte);
+  }
+
+  void _zeigeAlle(List<KartenOrt> orte) {
+    if (orte.isEmpty) return;
+    if (orte.length == 1) {
+      _karte.move(LatLng(orte.first.lat, orte.first.lng), 6);
+      return;
+    }
+    _karte.fitCamera(CameraFit.coordinates(
+      coordinates: [for (final o in orte) LatLng(o.lat, o.lng)],
+      padding: const EdgeInsets.fromLTRB(48, 140, 48, 200),
+      maxZoom: 7,
+    ));
+  }
+
+  Future<void> _tourWaehlen() async {
+    final t = await kartenTourWaehlen(context,
+        welt: _welt, orte: _alle, farbe: widget.farbe, flaeche: widget.flaeche);
+    if (t == null || !mounted) return;
+    final orte = kartenTourOrte(_alle, t.orte);
+    if (orte.isEmpty) return;
+    setState(() {
+      _tour = t;
+      _tourOrte = orte;
+      _tourSchritt = 0;
+      _auswahl = orte;
+      _auswahlTitel = t.titel;
+    });
+    _tourZeigen();
+  }
+
+  void _tourZeigen() {
+    final o = _tourOrte[_tourSchritt];
+    _waehlen(o, zoom: 6);
+    if (_liest) _vorlesen();
+  }
+
+  Future<void> _vorlesen() async {
+    if (_tourOrte.isEmpty) return;
+    final o = _tourOrte[_tourSchritt];
+    _stimme ??= SpiritSound();
+    await _stimme!.stop();
+    final ok = await _stimme!
+        .speak(kartenTourText(o, _tourSchritt + 1, _tourOrte.length));
+    if (!ok && mounted) {
+      setState(() => _liest = false);
+      _meldung('Vorlesen geht auf diesem Gerät gerade nicht.');
+    }
+  }
+
+  void _tourWeiter(int schritt) {
+    if (schritt < 0 || schritt >= _tourOrte.length) return;
+    setState(() => _tourSchritt = schritt);
+    _tourZeigen();
+  }
+
+  void _tourEnde() {
+    _stimme?.stop();
+    setState(() {
+      _tour = null;
+      _tourOrte = const [];
+      _liest = false;
+      _auswahl = null;
+    });
+  }
+
+  Future<void> _vorschlagen() async {
+    final mitte = _karte.camera.center;
+    final ok = await kartenOrtVorschlagen(context,
+        welt: _welt,
+        lat: mitte.latitude,
+        lng: mitte.longitude,
+        kategorien: widget.kategorien,
+        farbe: widget.farbe,
+        flaeche: widget.flaeche);
+    if (ok == true && mounted) {
+      _meldung(
+          'Danke! Dein Vorschlag wird geprüft und erscheint danach auf der Karte.');
+    }
+  }
+
+  void _linieErklaeren() {
+    final hit = _treffer.value;
+    if (hit == null || hit.hitValues.isEmpty) return;
+    final l = hit.hitValues.first;
+    final q = KartenQuelle.lesen(l.verbindung.quelle);
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: widget.flaeche,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('${l.a.name}  ↔  ${l.b.name}',
+                  style: TextStyle(
+                      color: widget.farbe,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              Text(
+                  l.verbindung.jahr.isEmpty
+                      ? l.verbindung.was
+                      : '${l.verbindung.jahr}: ${l.verbindung.was}',
+                  style: const TextStyle(
+                      color: Colors.white, fontSize: 15, height: 1.5)),
+              if (q.url.isNotEmpty) QuelleLink(q.name, q.url),
+              const SizedBox(height: 8),
+              Row(children: [
+                for (final o in [l.a, l.b])
+                  Expanded(
+                    child: TextButton(
+                      onPressed: () {
+                        Navigator.pop(ctx);
+                        _waehlen(o);
+                      },
+                      child: Text(o.name,
+                          maxLines: 1, overflow: TextOverflow.ellipsis),
+                    ),
+                  ),
+              ]),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ---------- build ----------
+
   @override
   Widget build(BuildContext context) {
     final orte = _sichtbar;
     final o = _ort;
+    final auswahl = _auswahl;
+    final linien = <KartenLinie>[
+      if (_linienAn || o != null)
+        for (final l in kartenLinien(_alle))
+          if (_linienAn || l.a == o || l.b == o) l,
+    ];
     return Stack(children: [
-      FlutterMap(
-        mapController: _karte,
-        options: MapOptions(
-          initialCenter: const LatLng(47, 5),
-          initialZoom: 3.2,
-          minZoom: 2,
-          maxZoom: 14,
-          backgroundColor: Colors.black,
-          onPositionChanged: (_, geste) {
-            if (geste && !_kopfZu) setState(() => _kopfZu = true);
-          },
-        ),
-        children: [
-          ...wbSatelliteLayers(context),
-          MapClusteringHelper.createClusterLayer(
-            markers: [
-              for (final p in orte)
-                Marker(
-                  point: LatLng(p.lat, p.lng),
-                  width: 52,
-                  height: 52,
-                  child: Semantics(
-                    button: true,
-                    label: p.name,
-                    child: GestureDetector(
-                      onTap: () => _waehlen(p),
-                      child: WBMapPin(
-                        color: _art(p).farbe,
-                        icon: _art(p).icon,
-                        isSelected: o?.name == p.name,
+      ValueListenableBuilder<Set<String>>(
+        valueListenable: KartenBesucheService.instance.besucht,
+        builder: (context, besucht, _) => FlutterMap(
+          mapController: _karte,
+          options: MapOptions(
+            initialCenter: widget.startMitte,
+            initialZoom: widget.startZoom,
+            minZoom: 2,
+            maxZoom: 16,
+            backgroundColor: Colors.black,
+            onPositionChanged: (_, geste) {
+              if (geste && !_kopfZu) setState(() => _kopfZu = true);
+            },
+            onLongPress: widget.livePins
+                ? (_, latlng) => kartenLivePinSenden(context, latlng,
+                    world: widget.world,
+                    accent: widget.farbe,
+                    flaeche: widget.flaeche)
+                : null,
+          ),
+          children: [
+            if (widget.kacheln) ...kartenStilLagen(context, _stil),
+            if (widget.livePins)
+              LivePinsLayer(world: _welt, accent: widget.farbe),
+            ...widget.zusatzLagen,
+            if (linien.isNotEmpty)
+              GestureDetector(
+                onTap: _linieErklaeren,
+                child: PolylineLayer<KartenLinie>(
+                  hitNotifier: _treffer,
+                  polylines: [
+                    for (final l in linien)
+                      Polyline<KartenLinie>(
+                        points: [
+                          LatLng(l.a.lat, l.a.lng),
+                          LatLng(l.b.lat, l.b.lng)
+                        ],
+                        strokeWidth: 2.5,
+                        color: widget.farbe.withValues(alpha: 0.75),
+                        pattern: StrokePattern.dashed(segments: const [10, 6]),
+                        hitValue: l,
+                      ),
+                  ],
+                ),
+              ),
+            MapClusteringHelper.createClusterLayer(
+              markers: [
+                for (final p in orte)
+                  Marker(
+                    point: LatLng(p.lat, p.lng),
+                    width: 56,
+                    height: 56,
+                    child: Semantics(
+                      button: true,
+                      label: besucht.contains(
+                              KartenBesucheService.schluessel(_welt, p.name))
+                          ? '${p.name}, schon besucht'
+                          : p.name,
+                      child: GestureDetector(
+                        onTap: () => _waehlen(p),
+                        child: KartenMarker(
+                          farbe: _art(p).farbe,
+                          icon: _art(p).icon,
+                          bild: p.imageUrl,
+                          gewaehlt: o?.name == p.name,
+                          besucht: besucht.contains(
+                              KartenBesucheService.schluessel(_welt, p.name)),
+                          leise: auswahl != null && !auswahl.contains(p),
+                        ),
                       ),
                     ),
                   ),
-                ),
-            ],
-            clusterColor: widget.farbe.withValues(alpha: 0.85),
-            maxClusterRadius:
-                MapClusteringHelper.calculateOptimalClusterRadius(orte.length),
-          ),
-        ],
+              ],
+              clusterColor: widget.farbe.withValues(alpha: 0.85),
+              maxClusterRadius:
+                  MapClusteringHelper.calculateOptimalClusterRadius(
+                      orte.length),
+            ),
+          ],
+        ),
       ),
       Positioned(
         top: 0,
         left: 0,
         right: 0,
-        child: _kopfZu ? _kopfKlein(orte) : _kopf(orte),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          _kopfZu ? _kopfKlein(orte) : _kopf(orte),
+          if (_zeitAn) _zeitLeiste(orte),
+          if (auswahl != null && _tour == null) _auswahlLeiste(auswahl),
+        ]),
       ),
+      Positioned(
+        right: 8,
+        top: _kopfZu ? 64 : 230,
+        child: _werkzeuge(),
+      ),
+      if (orte.isEmpty)
+        Positioned(
+          left: 24,
+          right: 24,
+          top: 260,
+          child: _leer(),
+        ),
+      if (_tour != null && o == null)
+        Positioned(left: 0, right: 0, bottom: 0, child: _tourLeiste()),
       if (o != null)
         Positioned(
           bottom: 0,
@@ -197,6 +564,202 @@ class _KartenTabState extends State<KartenTab>
           ),
         ),
     ]);
+  }
+
+  Widget _werkzeuge() {
+    Widget knopf(IconData icon, String hilfe, VoidCallback tap,
+            {bool an = false}) =>
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Material(
+            color: an ? widget.farbe : Colors.black.withValues(alpha: 0.75),
+            shape: const CircleBorder(),
+            child: IconButton(
+              tooltip: hilfe,
+              onPressed: tap,
+              icon: Icon(icon, color: an ? Colors.black : widget.farbe),
+            ),
+          ),
+        );
+    final stil = kartenStil(_stil);
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      knopf(stil.icon, 'Kartenansicht: ${stil.label}', _stilWaehlen),
+      knopf(Icons.my_location, 'Orte in meiner Nähe', _naehe),
+      knopf(
+          Icons.history, 'Zeitleiste', () => setState(() => _zeitAn = !_zeitAn),
+          an: _zeitAn || _zeitFilter),
+      knopf(Icons.hub, 'Verbindungen zeigen',
+          () => setState(() => _linienAn = !_linienAn),
+          an: _linienAn),
+      knopf(Icons.smart_toy_rounded, 'Kartenführer fragen', _fuehrer),
+      knopf(Icons.explore, 'Geführte Touren', _tourWaehlen, an: _tour != null),
+      knopf(Icons.place, 'Ort vorschlagen', _vorschlagen),
+    ]);
+  }
+
+  Widget _zeitLeiste(List<KartenOrt> orte) {
+    final von = kartenEpochen[_zeit.start.round()];
+    final bis = kartenEpochen[_zeit.end.round()];
+    return Material(
+      color: Colors.black.withValues(alpha: 0.82),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Expanded(
+              child: Text(
+                von == bis ? von.label : '${von.label} bis ${bis.label}',
+                style: TextStyle(
+                    color: widget.farbe,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600),
+              ),
+            ),
+            if (_zeitFilter)
+              TextButton(
+                onPressed: () => setState(
+                    () => _zeit = RangeValues(0, kartenEpochen.length - 1.0)),
+                child: const Text('Alle Zeiten'),
+              ),
+          ]),
+          RangeSlider(
+            values: _zeit,
+            min: 0,
+            max: kartenEpochen.length - 1.0,
+            divisions: kartenEpochen.length - 1,
+            activeColor: widget.farbe,
+            labels: RangeLabels(von.label, bis.label),
+            onChanged: (v) => setState(() => _zeit = v),
+          ),
+          if (_zeitFilter)
+            Text(
+              '${orte.length} Orte in dieser Zeit. Orte ohne bekanntes Jahr '
+              'sind ausgeblendet.',
+              style: const TextStyle(color: Colors.white60, fontSize: 13),
+            ),
+        ]),
+      ),
+    );
+  }
+
+  Widget _auswahlLeiste(List<KartenOrt> auswahl) => Material(
+        color: widget.farbe.withValues(alpha: 0.92),
+        child: Padding(
+          padding: const EdgeInsets.only(left: 16),
+          child: Row(children: [
+            Expanded(
+              child: Text('$_auswahlTitel: ${auswahl.length} Orte',
+                  style: const TextStyle(
+                      color: Colors.black,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600)),
+            ),
+            IconButton(
+              tooltip: 'Auswahl aufheben',
+              icon: const Icon(Icons.close, color: Colors.black),
+              onPressed: () => setState(() => _auswahl = null),
+            ),
+          ]),
+        ),
+      );
+
+  Widget _leer() => Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: widget.flaeche.withValues(alpha: 0.94),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: widget.farbe.withValues(alpha: 0.4)),
+        ),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          const Text('Mit diesen Filtern steht kein Ort auf der Karte.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.white, fontSize: 15)),
+          TextButton(
+            onPressed: () => setState(() {
+              _suche.clear();
+              _kategorie = null;
+              _land = null;
+              _zeit = RangeValues(0, kartenEpochen.length - 1.0);
+            }),
+            child: const Text('Filter zurücksetzen'),
+          ),
+        ]),
+      );
+
+  Widget _tourLeiste() {
+    final t = _tour!;
+    final o = _tourOrte[_tourSchritt];
+    return Material(
+      color: widget.flaeche,
+      elevation: 8,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 10, 8, 8),
+          child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                    '${t.titel} · Station ${_tourSchritt + 1} von ${_tourOrte.length}',
+                    style: TextStyle(
+                        color: widget.farbe,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600)),
+                Text(o.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold)),
+                Row(children: [
+                  IconButton(
+                    tooltip: 'Vorige Station',
+                    onPressed: _tourSchritt == 0
+                        ? null
+                        : () => _tourWeiter(_tourSchritt - 1),
+                    icon: const Icon(Icons.chevron_left),
+                    color: widget.farbe,
+                  ),
+                  IconButton(
+                    tooltip: _liest ? 'Vorlesen aus' : 'Vorlesen',
+                    onPressed: () {
+                      setState(() => _liest = !_liest);
+                      if (_liest) {
+                        _vorlesen();
+                      } else {
+                        _stimme?.stop();
+                      }
+                    },
+                    icon: Icon(
+                        _liest ? Icons.stop_circle : Icons.record_voice_over),
+                    color: widget.farbe,
+                  ),
+                  TextButton(
+                    onPressed: () => _waehlen(o, zoom: 6),
+                    child: const Text('Ansehen'),
+                  ),
+                  const Spacer(),
+                  IconButton(
+                    tooltip: 'Nächste Station',
+                    onPressed: _tourSchritt >= _tourOrte.length - 1
+                        ? null
+                        : () => _tourWeiter(_tourSchritt + 1),
+                    icon: const Icon(Icons.skip_next),
+                    color: widget.farbe,
+                  ),
+                  IconButton(
+                    tooltip: 'Tour beenden',
+                    onPressed: _tourEnde,
+                    icon: const Icon(Icons.close),
+                    color: Colors.white70,
+                  ),
+                ]),
+              ]),
+        ),
+      ),
+    );
   }
 
   Widget _kopfKlein(List<KartenOrt> orte) => Material(
@@ -228,6 +791,7 @@ class _KartenTabState extends State<KartenTab>
 
   Widget _kopf(List<KartenOrt> orte) {
     final sucht = _suche.text.trim().isNotEmpty;
+    final besucht = KartenBesucheService.instance.anzahl(_welt);
     return Material(
       color: Colors.black.withValues(alpha: 0.86),
       child: Padding(
@@ -242,7 +806,7 @@ class _KartenTabState extends State<KartenTab>
                     fontSize: 16,
                     fontWeight: FontWeight.bold)),
             Text(
-              '${orte.length} von ${widget.orte.length} Orten',
+              '${orte.length} von ${_alle.length} Orten · $besucht besucht',
               style: const TextStyle(color: Colors.white60, fontSize: 14),
             ),
             const SizedBox(height: 8),
@@ -255,7 +819,7 @@ class _KartenTabState extends State<KartenTab>
                   style: const TextStyle(color: Colors.white, fontSize: 15),
                   decoration: InputDecoration(
                     isDense: true,
-                    hintText: 'Name oder Person',
+                    hintText: widget.suchHinweis,
                     hintStyle: const TextStyle(color: Colors.white54),
                     prefixIcon: const Icon(Icons.search, size: 20),
                     suffixIcon: sucht
@@ -269,32 +833,35 @@ class _KartenTabState extends State<KartenTab>
                 ),
               ),
               const SizedBox(width: 8),
-              PopupMenuButton<String>(
-                tooltip: 'Nach Land filtern',
-                initialValue: _land ?? '',
-                color: widget.flaeche,
-                onSelected: (l) => setState(() => _land = l.isEmpty ? null : l),
-                itemBuilder: (_) => [
-                  const PopupMenuItem(value: '', child: Text('Alle Länder')),
-                  for (final l in _laender)
-                    PopupMenuItem(value: l, child: Text(l)),
-                ],
-                child: Container(
-                  constraints:
-                      const BoxConstraints(minHeight: 48, maxWidth: 120),
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    Flexible(
-                      child: Text(_land ?? 'Land',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(color: widget.farbe, fontSize: 14)),
-                    ),
-                    Icon(Icons.expand_more, color: widget.farbe),
-                  ]),
+              if (_laender.isNotEmpty)
+                PopupMenuButton<String>(
+                  tooltip: 'Nach Land filtern',
+                  initialValue: _land ?? '',
+                  color: widget.flaeche,
+                  onSelected: (l) =>
+                      setState(() => _land = l.isEmpty ? null : l),
+                  itemBuilder: (_) => [
+                    const PopupMenuItem(value: '', child: Text('Alle Länder')),
+                    for (final l in _laender)
+                      PopupMenuItem(value: l, child: Text(l)),
+                  ],
+                  child: Container(
+                    constraints:
+                        const BoxConstraints(minHeight: 48, maxWidth: 120),
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Flexible(
+                        child: Text(_land ?? 'Land',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style:
+                                TextStyle(color: widget.farbe, fontSize: 14)),
+                      ),
+                      Icon(Icons.expand_more, color: widget.farbe),
+                    ]),
+                  ),
                 ),
-              ),
             ]),
             if (sucht)
               ConstrainedBox(
@@ -314,7 +881,7 @@ class _KartenTabState extends State<KartenTab>
                       KartenWeg(
                         icon: _art(o).icon,
                         titel: o.name,
-                        text: o.land,
+                        text: o.land.isEmpty ? _art(o).label : o.land,
                         farbe: _art(o).farbe,
                         onTap: () => _waehlen(o),
                       ),
@@ -328,9 +895,19 @@ class _KartenTabState extends State<KartenTab>
                 child: Row(children: [
                   _filter(null, 'Alle', Icons.public, widget.farbe),
                   for (final k in widget.kategorien)
-                    _filter(k.id, k.label, k.icon, k.farbe),
+                    if (_anzahl(k.id) > 0)
+                      _filter(k.id, k.label, k.icon, k.farbe),
                 ]),
               ),
+              if (widget.kopfZusatz.isNotEmpty)
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(children: [
+                    for (final w in widget.kopfZusatz)
+                      Padding(
+                          padding: const EdgeInsets.only(right: 8), child: w),
+                  ]),
+                ),
             ],
           ],
         ),
@@ -357,7 +934,7 @@ class _KartenTabState extends State<KartenTab>
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(icon, size: 16, color: an ? farbe : Colors.white60),
             const SizedBox(width: 6),
-            Text(label,
+            Text('$label (${_anzahl(id)})',
                 style: TextStyle(
                   color: an ? Colors.white : Colors.white70,
                   fontSize: 14,
@@ -371,6 +948,7 @@ class _KartenTabState extends State<KartenTab>
 
   Widget _detail(KartenOrt o) {
     final art = _art(o);
+    final wahl = _videoWahl[o.name];
     return Container(
       height: MediaQuery.sizeOf(context).height * 0.62,
       decoration: WBBoxDecoration(
@@ -395,7 +973,7 @@ class _KartenTabState extends State<KartenTab>
                           color: Colors.white,
                           fontSize: 17,
                           fontWeight: FontWeight.bold)),
-                  Text('${art.label} · ${o.land}',
+                  Text([art.label, if (o.land.isNotEmpty) o.land].join(' · '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(color: art.farbe, fontSize: 14)),
@@ -406,10 +984,11 @@ class _KartenTabState extends State<KartenTab>
               key: ValueKey('merken_${o.name}'),
               farbe: art.farbe,
               alteIds: [
-                for (final n in o.alteNamen) 'map_${widget.world.name}_$n',
+                for (final n in o.alteNamen) 'map_${_welt}_$n',
+                ...?widget.alteMerkIds?.call(o),
               ],
               favorit: Favorite(
-                id: 'map_${widget.world.name}_${o.name}',
+                id: 'map_${_welt}_${o.name}',
                 type: FavoriteType.source,
                 title: o.name,
                 description: o.description,
@@ -419,7 +998,7 @@ class _KartenTabState extends State<KartenTab>
                   'lat': o.lat,
                   'lng': o.lng,
                   'category': o.category,
-                  'world': widget.world.name,
+                  'world': _welt,
                 },
               ),
             ),
@@ -445,7 +1024,7 @@ class _KartenTabState extends State<KartenTab>
             child: switch (_reiter) {
               1 => KartenBilder(
                   key: ValueKey('bilder_${o.name}'),
-                  fest: [if (o.imageUrl != null) o.imageUrl!],
+                  fest: [if (o.imageUrl != null) o.imageUrl!, ...o.bilder],
                   suche: o.name,
                   farbe: art.farbe,
                 ),
@@ -454,11 +1033,14 @@ class _KartenTabState extends State<KartenTab>
                   ids: o.videos,
                   suche: o.name,
                   farbe: art.farbe,
+                  wahlId: wahl?.videoId,
+                  wahl: wahl?.video,
                 ),
               _ => KartenOrtText(
                   ort: o,
                   world: widget.world,
                   farbe: art.farbe,
+                  kategorie: art.label,
                   punkteTitel: widget.punkteTitel,
                   leuteTitel: widget.leuteTitel,
                   onZiel: _oeffnen,
@@ -507,6 +1089,7 @@ class KartenOrtText extends StatelessWidget {
     required this.farbe,
     required this.punkteTitel,
     required this.leuteTitel,
+    this.kategorie = '',
     this.onZiel,
     this.onNetz,
   });
@@ -516,6 +1099,9 @@ class KartenOrtText extends StatelessWidget {
   final Color farbe;
   final String punkteTitel;
   final String leuteTitel;
+
+  /// Label of the category, shown in the short profile.
+  final String kategorie;
 
   /// Goes to another place of the same map.
   final void Function(String name)? onZiel;
@@ -530,24 +1116,20 @@ class KartenOrtText extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (ort.imageUrl case final String bild) ...[
-          WbCachedImage(
+          KartenFoto(
             bild,
             height: 170,
             width: double.infinity,
-            fit: BoxFit.cover,
             borderRadius: BorderRadius.circular(12),
-            errorWidget: const SizedBox.shrink(),
           ),
-          WbPictureCredit(bild),
+          KartenFotoNachweis(bild),
         ],
         Text(ort.founded,
             style: TextStyle(color: farbe, fontSize: 14, height: 1.4)),
-        if (ort.influence.isNotEmpty)
-          Text(ort.influence,
-              style: const TextStyle(
-                  color: Colors.white60, fontSize: 14, height: 1.4)),
         const SizedBox(height: 10),
+        KartenProfil(ort: ort, kategorie: kategorie, farbe: farbe),
         KartenFliesstext(ort.description, style: _text),
+        KartenZeitleiste(ort.zeitleiste, farbe: farbe),
         if (ort.punkte.isNotEmpty) ...[
           WissenTitel(punkteTitel),
           for (final p in ort.punkte)
@@ -586,6 +1168,11 @@ class KartenOrtText extends StatelessWidget {
           ),
         ],
         KartenAkten(ort.akten, world: world, farbe: farbe),
+        KartenMehrDazu(
+            key: ValueKey('mehr_${ort.name}'),
+            ort: ort,
+            welt: world.name,
+            farbe: farbe),
         KartenAuch(ort.auch, farbe: farbe),
         KartenQuellen(ort.quellen),
       ],
@@ -690,14 +1277,13 @@ class _KartenBilderState extends State<KartenBilder> {
   Widget _bild(String u) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          WbCachedImage(
+          KartenFoto(
             u,
             width: double.infinity,
             fit: BoxFit.contain,
             borderRadius: BorderRadius.circular(12),
-            errorWidget: const SizedBox.shrink(),
           ),
-          WbPictureCredit(u),
+          KartenFotoNachweis(u),
         ],
       );
 }

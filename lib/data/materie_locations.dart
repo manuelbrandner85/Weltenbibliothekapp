@@ -1,5 +1,6 @@
 import 'package:latlong2/latlong.dart';
 import '../models/materie_location_detail.dart';
+import 'karten_modell.dart';
 import '../models/location_category.dart';
 
 /// Materie Location Data
@@ -267,6 +268,9 @@ Torah/Altes Testament (Exodus-Buch); keine ägyptischen Quellen; archäologische
 
   MaterieLocationDetail(
     name: 'Geburt Buddha - Lumbini',
+    videoUrls: [
+      'FXrvnMa0qNg',
+    ],
     description:
         'Geburt von Siddhartha Gautama, Begründer des Buddhismus (ca. 563 v.Chr.)',
     detailedInfo: '''Was Forschung und Behörden sagen
@@ -527,6 +531,14 @@ Attentat Sarajevo 28. Juni 1914; Österreichisches Ultimatum 23. Juli; Kriegserk
 
   MaterieLocationDetail(
     name: 'Hiroshima Atombombe',
+    verbindungen: [
+      KartenVerbindung(
+        'Los Alamos - Manhattan-Projekt',
+        'Die Bombe „Little Boy“, die Hiroshima zerstörte, wurde in Los Alamos gebaut.',
+        '1945',
+        'Wikipedia: Los Alamos National Laboratory | https://de.wikipedia.org/wiki/Los_Alamos_National_Laboratory',
+      ),
+    ],
     description: 'Erster Atombombenabwurf auf Hiroshima (6. August 1945)',
     detailedInfo: '''Was Forschung und Behörden sagen
 Am 6. August 1945 warf die USA die Atombombe "Little Boy" über Hiroshima ab. 70.000-80.000 Tote sofort. Bis Ende 1945: 140.000 Tote. Zweite Bombe auf Nagasaki am 9. August (70.000 Tote). Japan kapituliert am 15. August 1945. Ende des Zweiten Weltkriegs.
@@ -801,6 +813,9 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Tunguska Explosion - Sibirien',
+    videoUrls: [
+      'HCeJfK2LCuc',
+    ],
     description:
         'Mysteriöse Explosion über Sibirien (30. Juni 1908) - 2.000 km² Wald zerstört, keine Krater',
     detailedInfo:
@@ -950,6 +965,20 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Tschernobyl Reaktor-Katastrophe - Ukraine',
+    verbindungen: [
+      KartenVerbindung(
+        'Bhopal - Giftgas-Katastrophe 1984',
+        'Bhopal und Tschernobyl gelten als die schwersten Industrieunfälle der 1980er-Jahre.',
+        '1986',
+        'Wikipedia: Katastrophe von Bhopal | https://de.wikipedia.org/wiki/Katastrophe_von_Bhopal',
+      ),
+      KartenVerbindung(
+        'Three Mile Island - Reaktorunfall 1979',
+        'Sieben Jahre nach Three Mile Island geschah in Tschernobyl der schwerste Atomunfall.',
+        '1986',
+        'Wikipedia: Kernkraftwerk Three Mile Island | https://de.wikipedia.org/wiki/Kernkraftwerk_Three_Mile_Island',
+      ),
+    ],
     description:
         'Reaktor 4 explodiert (26. April 1986) - Größte nukleare Katastrophe der Geschichte, radioaktive Wolke über Europa',
     detailedInfo:
@@ -1000,6 +1029,14 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Fukushima Nuklearkatastrophe - Japan',
+    verbindungen: [
+      KartenVerbindung(
+        'Three Mile Island - Reaktorunfall 1979',
+        'Three Mile Island, Tschernobyl und Fukushima sind die drei großen Reaktorunfälle.',
+        '2011',
+        'Wikipedia: Kernkraftwerk Three Mile Island | https://de.wikipedia.org/wiki/Kernkraftwerk_Three_Mile_Island',
+      ),
+    ],
     description:
         'Tōhoku Erdbeben und Tsunami zerstören Fukushima Dai-ichi Kraftwerk (11. März 2011) - Dreifach-Kernschmelze',
     detailedInfo:
@@ -1139,6 +1176,9 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Betty & Barney Hill UFO-Entführung - New Hampshire',
+    videoUrls: [
+      'Ai9b-WhJ1rk',
+    ],
     description:
         'Erste dokumentierte Alien-Entführung (19. September 1961) - Star Map, verlorene Zeit, Hypnose-Rückführung',
     detailedInfo:
@@ -1327,6 +1367,14 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Kalter Krieg Beginn - Berlin',
+    verbindungen: [
+      KartenVerbindung(
+        'Kubakrise - Raketenstellungen bei San Cristóbal',
+        'Die Krisen um Berlin und Kuba waren die gefährlichsten des Kalten Krieges.',
+        '1962',
+        'Wikipedia: Kubakrise | https://de.wikipedia.org/wiki/Kubakrise',
+      ),
+    ],
     description:
         'Eiserner Vorhang fällt (1947) - USA vs UdSSR, Nukleares Wettrüsten, Spionage-Ära beginnt',
     detailedInfo:
@@ -1383,6 +1431,20 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Berliner Mauerfall',
+    verbindungen: [
+      KartenVerbindung(
+        'Reichstagsbrand - Berlin 1933',
+        'Das Reichstagsgebäude stand direkt an der Mauer, nach 1990 zog der Bundestag ein.',
+        '1999',
+        'Wikipedia: Reichstagsbrand | https://de.wikipedia.org/wiki/Reichstagsbrand',
+      ),
+      KartenVerbindung(
+        'Platz des Himmlischen Friedens - 1989',
+        'Im selben Jahr endeten in Europa die Diktaturen des Ostblocks friedlich, in China nicht.',
+        '1989',
+        'Wikipedia: Tian’anmen-Massaker | https://de.wikipedia.org/wiki/Tian%E2%80%99anmen-Massaker',
+      ),
+    ],
     description:
         'Fall der Berliner Mauer (9. November 1989) - Ende des Kalten Krieges, Deutsche Wiedervereinigung',
     detailedInfo:
@@ -1643,6 +1705,9 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Edward Snowden NSA-Leaks',
+    videoUrls: [
+      'Yi7LcBC1rd0',
+    ],
     description:
         'Whistleblower enthüllt globale Massenüberwachung (Juni 2013) - PRISM, XKeyscore, NSA spioniert Welt aus',
     detailedInfo:
@@ -1795,6 +1860,14 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'QAnon: Wie die Bewegung entstand',
+    verbindungen: [
+      KartenVerbindung(
+        'Sturm auf das Kapitol - Washington 2021',
+        'Viele Teilnehmer trugen Zeichen von QAnon, der Mann mit den Hörnern war ein bekannter Anhänger.',
+        '2021',
+        'Wikipedia: Sturm auf das Kapitol in Washington 2021 | https://de.wikipedia.org/wiki/Sturm_auf_das_Kapitol_in_Washington_2021',
+      ),
+    ],
     description:
         '4chan-Post startet Massenbewegung (Oktober 2017) - "Deep State", "Sturm", Trump-Kult, Capitol-Sturm',
     detailedInfo:
@@ -2154,6 +2227,14 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'JFK Attentat - Dallas',
+    verbindungen: [
+      KartenVerbindung(
+        'Kubakrise - Raketenstellungen bei San Cristóbal',
+        'Ein Jahr nach der Kubakrise wurde Kennedy in Dallas erschossen.',
+        '1963',
+        'Wikipedia: Kubakrise | https://de.wikipedia.org/wiki/Kubakrise',
+      ),
+    ],
     description:
         'Ermordung von Präsident John F. Kennedy am 22. November 1963 in Dallas, Texas',
     detailedInfo:
@@ -2244,6 +2325,9 @@ Worauf sich das stützt
   // Weitere Attentate
   MaterieLocationDetail(
     name: 'MLK Attentat - Memphis',
+    videoUrls: [
+      'EmIFG75KmGw',
+    ],
     description: 'Der Mord an Martin Luther King am 4. April 1968',
     detailedInfo:
         'Martin Luther King war nach Memphis gekommen, um streikende Müllarbeiter zu unterstützen. Am Abend des 4. April 1968 stand er auf dem Balkon des Lorraine Motels, als ihn ein Schuss traf. Er wurde 39 Jahre alt. In vielen Städten brachen Unruhen aus.\n\nJames Earl Ray wurde zwei Monate später in London gefasst. Er gestand, zog das Geständnis aber nach wenigen Tagen zurück. Bis zu seinem Tod 1998 verlangte er einen richtigen Prozess, den er nie bekam.\n\nDas FBI hatte King jahrelang abgehört. Im geheimen Programm COINTELPRO schickte man ihm anonyme Briefe, die ihn zermürben sollten. Deshalb fragen viele, ob staatliche Stellen auch mit dem Mord zu tun hatten.\n\nEin Ausschuss des US-Parlaments kam 1979 zu dem Schluss, dass Ray geschossen hat, dass es aber wahrscheinlich Mitwisser gab. 1999 sprach eine Jury in Memphis in einem Zivilprozess der Familie King von einer Verschwörung, an der auch Behörden beteiligt gewesen seien. Das Justizministerium prüfte die Aussagen und hielt sie im Jahr 2000 für nicht glaubwürdig. Kings Familie ist bis heute überzeugt, dass Ray nicht der Mörder war.\n\nDas Motel ist heute ein Museum der Bürgerrechtsbewegung.',
@@ -2271,6 +2355,14 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: '9/11 - World Trade Center',
+    verbindungen: [
+      KartenVerbindung(
+        'Lockerbie - Anschlag auf Pan Am 103',
+        'Vor dem 11. September 2001 war Lockerbie der schwerste Terroranschlag auf Amerikaner.',
+        '2001',
+        'Wikipedia: Lockerbie-Anschlag | https://de.wikipedia.org/wiki/Lockerbie-Anschlag',
+      ),
+    ],
     description:
         'Terroranschläge vom 11. September 2001 auf das World Trade Center, New York',
     detailedInfo:
@@ -2358,6 +2450,14 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Vietnam-Krieg - Saigon',
+    verbindungen: [
+      KartenVerbindung(
+        'Golf von Tonkin - Zwischenfall 1964',
+        'Die Tonkin-Resolution machte den großen Einsatz der USA in Vietnam möglich.',
+        '1964',
+        'Wikipedia: Tonkin-Zwischenfall | https://de.wikipedia.org/wiki/Tonkin-Zwischenfall',
+      ),
+    ],
     description: 'Ein Krieg, der mit einem Angriff begann, den es so nicht gab',
     detailedInfo:
         'Am 4. August 1964 meldete die US-Marine einen zweiten Angriff nordvietnamesischer Boote im Golf von Tonkin. Der Kongress gab Präsident Lyndon B. Johnson daraufhin freie Hand für den Krieg. Heute weiß man, dass dieser zweite Angriff nie stattgefunden hat. Das steht inzwischen auch in einer freigegebenen Studie des Geheimdienstes NSA.\n\n1965 begannen die Bombardierung Nordvietnams und der Einsatz großer Bodentruppen. Das Mittel Agent Orange entlaubte ganze Wälder. Es enthielt giftiges Dioxin, unter dem viele Vietnamesen und auch US-Soldaten noch Jahrzehnte später litten. 1968 ermordeten US-Soldaten im Dorf My Lai mehrere Hundert Menschen, die sich nicht wehrten.\n\n1971 veröffentlichte die New York Times die Pentagon-Papiere. Daniel Ellsberg hatte die geheime Studie kopiert. Sie zeigte, dass mehrere Regierungen die Öffentlichkeit über den Krieg getäuscht hatten.\n\nAm 30. April 1975 fiel Saigon. Schätzungen sprechen von 1,3 bis über drei Millionen vietnamesischen Opfern. Auf der Gegenseite starben 58.220 US-Soldaten. Die Stadt heißt heute Ho-Chi-Minh-Stadt.',
@@ -2669,6 +2769,17 @@ Worauf sich das stützt
   // Überwachung
   MaterieLocationDetail(
     name: 'NSA Hauptquartier - Fort Meade',
+    videoUrls: [
+      'OuO135_5Rxk',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Golf von Tonkin - Zwischenfall 1964',
+        'Die NSA veröffentlichte 2005 die Studie, die den zweiten Angriff als Irrtum zeigt.',
+        '2005',
+        'Wikipedia: Tonkin-Zwischenfall | https://de.wikipedia.org/wiki/Tonkin-Zwischenfall',
+      ),
+    ],
     description:
         'National Security Agency - Globales Überwachungszentrum und größte Spionageorganisation',
     detailedInfo:
@@ -2727,6 +2838,17 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'GCHQ - Cheltenham',
+    videoUrls: [
+      'ou41KovchUs',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Bletchley Park - Enigma-Entschlüsselung',
+        'Aus der Gruppe in Bletchley Park ging nach dem Krieg der Geheimdienst GCHQ hervor.',
+        '1946',
+        'Wikipedia: Bletchley Park | https://de.wikipedia.org/wiki/Bletchley_Park',
+      ),
+    ],
     description: 'Britischer Abhördienst im runden Gebäude',
     detailedInfo:
         'Das Haus sieht aus wie ein riesiger Ring, deshalb nennen es alle „The Doughnut“. Seit 2003 arbeitet hier der britische Dienst, der Nachrichten abfängt und Geheimschriften knackt. Seine Vorläufer entzifferten im Zweiten Weltkrieg in Bletchley Park die deutsche Enigma.\n\n2013 zeigten die Unterlagen von Edward Snowden, was der Dienst heute kann. Unter dem Namen Tempora zapfte er Glasfaserkabel an, durch die Telefonate und Internetdaten vieler Länder laufen. Den Meldungen zufolge hatte er Zugang zu mehr als 200 Kabeln, darunter auch zu einem, das von Norden in Ostfriesland über England in die USA führte. Die Daten teilte er mit der amerikanischen NSA. Beide gehören zum Bündnis der „Five Eyes“.\n\nDie Zeitung Guardian musste Festplatten mit den Dateien unter Aufsicht zerstören, um einer Klage zu entgehen.\n\nAm 25. Mai 2021 urteilte der Europäische Gerichtshof für Menschenrechte, dass die frühere Praxis gegen das Recht auf Privatleben verstieß. Es fehlten Regeln, die Bürger und Journalisten schützen. Grundsätzlich verboten hat das Gericht das massenhafte Abfangen nicht.',
@@ -2759,6 +2881,14 @@ Worauf sich das stützt
   // Biotech & Pharma
   MaterieLocationDetail(
     name: 'CDC - Atlanta',
+    verbindungen: [
+      KartenVerbindung(
+        'Tuskegee - Syphilis-Studie',
+        'Die Gesundheitsbehörde CDC führte die Studie in ihren letzten Jahren weiter.',
+        '1972',
+        'Wikipedia: Tuskegee-Syphilis-Studie | https://de.wikipedia.org/wiki/Tuskegee-Syphilis-Studie',
+      ),
+    ],
     description: 'Die Seuchenbehörde der USA',
     detailedInfo:
         'Die Behörde entstand 1946, um in den Südstaaten die Malaria zu bekämpfen. Heute sammelt sie Daten über Krankheiten, untersucht Ausbrüche und gibt Empfehlungen, an denen sich viele Länder orientieren.\n\nZu ihrer Geschichte gehört ein schweres Verbrechen an Patienten. In Tuskegee beobachteten Ärzte des Gesundheitsdienstes von 1932 bis 1972, wie Syphilis bei 399 schwarzen Männern verlief. Man sagte ihnen nicht, woran sie litten, und behandelte sie auch dann nicht, als es Penicillin gab. Die CDC übernahm die Studie 1957 und führte sie weiter, bis eine Zeitung darüber schrieb.\n\nIn der Corona-Zeit änderte die Behörde mehrmals ihre Empfehlungen, vor allem zu Masken. Das verwirrte viele Menschen und kostete Vertrauen.\n\n2025 wurde die Behörde stark umgebaut. Hunderte Mitarbeiter verloren ihre Stelle, und die Direktorin Susan Monarez musste nach weniger als einem Monat im bestätigten Amt gehen. Fachverbände warnten vor politischem Druck auf die Wissenschaft. Befürworter des Gesundheitsministers hielten den Umbau für überfällig.',
@@ -3149,6 +3279,9 @@ Der Versicherer Lloyd's of London sah dort kein höheres Risiko als anderswo, de
 
   MaterieLocationDetail(
     name: 'Dyatlov-Pass-Vorfall - Ural',
+    videoUrls: [
+      'HlOns9ww0NY',
+    ],
     description:
         '9 erfahrene Bergsteiger mysteriös gestorben 1959 - Radioaktivität, UFO, Lawine?',
     detailedInfo:
@@ -3188,6 +3321,9 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Philadelphia-Experiment - Naval Yard',
+    videoUrls: [
+      'QVoZDqq6u48',
+    ],
     description:
         'USS Eldridge Teleportations-Experiment 1943 - Schiff verschwand, Besatzung fusionierte mit Stahl?',
     detailedInfo:
@@ -3460,6 +3596,9 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Zorro Ranch - Epsteins New Mexico Anwesen',
+    videoUrls: [
+      'hbejJJLpxgU',
+    ],
     description: 'Epsteins große Ranch in New Mexico, verkauft 2023',
     detailedInfo:
         '''Zorro Ranch war Jeffrey Epsteins riesiges Anwesen in New Mexico. Rund 3.000 Hektar gehörten ihm, weiteres Land pachtete er vom Bundesstaat. Die Ranch wurde selten erwähnt, aber Überlebende berichten, dass auch dort Missbrauch stattfand. Laut New York Times erzählte Epstein Bekannten, er wolle dort mit vielen Frauen Kinder zeugen. Dass es dazu kam, ist nicht bekannt.
@@ -3884,6 +4023,9 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'HAARP - Gakona in Alaska',
+    videoUrls: [
+      'IgQzAjd_JHU',
+    ],
     description: '180 Antennen, die zum Himmel senden',
     detailedInfo:
         'In der Wildnis Alaskas stehen 180 Antennenmasten in einem dichten Raster. Die Anlage schickt Kurzwellen mit 3,6 Megawatt in die Ionosphäre, die weit über dem Wetter liegt. Dort erwärmt sie für kurze Zeit ein kleines Gebiet. Bezahlt haben das zuerst Luftwaffe und Marine, auch um die Verbindung zu U-Booten zu erforschen. Seit August 2015 gehört die Anlage der Universität von Alaska.\n\nViele sind überzeugt, dass HAARP Unwetter und Erdbeben auslöst. Das Wetter entsteht aber in der untersten Luftschicht, und die nimmt diese Wellen kaum auf.\n\nDass Staaten trotzdem versucht haben, Wetter als Waffe zu nutzen, ist eine andere Geschichte. Sie steht in der Akte.',
@@ -3906,6 +4048,627 @@ Worauf sich das stützt
     ],
     akten: [
       'geheime_orte_wetterwaffe',
+    ],
+  ),
+  MaterieLocationDetail(
+    name: 'Bletchley Park - Enigma-Entschlüsselung',
+    description:
+        'Hier wurde im Zweiten Weltkrieg der Code der deutschen Enigma geknackt (1939-1945)',
+    detailedInfo:
+        'Was geschah\nIn einem Landhaus nördlich von London arbeiteten im Zweiten Weltkrieg bis zu 10.000 Menschen, die meisten davon Frauen, an der Entschlüsselung deutscher Funksprüche. Alan Turing baute mit anderen die Maschine „Bombe“, die die täglichen Schlüssel der Enigma fand. Mit Colossus entstand hier einer der ersten elektronischen Rechner.\n\nWas man heute weiß\nAlles blieb bis in die 1970er-Jahre geheim, die Beteiligten durften nicht einmal ihren Familien davon erzählen. Historiker schätzen, dass die Arbeit den Krieg um Monate verkürzt hat. Turing wurde 1952 wegen seiner Homosexualität verurteilt und starb 1954. 2013 wurde er begnadigt.',
+    position: const LatLng(51.9969, -0.7419),
+    category: LocationCategory.technology,
+    keywords: const [
+      'Enigma',
+      'Alan Turing',
+      'Codeknacker',
+      'Zweiter Weltkrieg',
+      'Computer',
+    ],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Bletchley_Park_Mansion.jpg/960px-Bletchley_Park_Mansion.jpg'
+    ],
+    videoUrls: const ['5j09jnWQZqw'],
+    sources: const [
+      'Wikipedia: Bletchley Park | https://de.wikipedia.org/wiki/Bletchley_Park',
+      'Bletchley Park, eigene Seite | https://bletchleypark.org.uk/',
+    ],
+    date: DateTime(1939),
+    leute: const [
+      'Alan Turing (Mathematiker)',
+      'Joan Clarke (Kryptologin)',
+      'Tommy Flowers (baute Colossus)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'GCHQ - Cheltenham',
+        'Aus der Gruppe in Bletchley Park ging nach dem Krieg der Geheimdienst GCHQ hervor.',
+        '1946',
+        'Wikipedia: Bletchley Park | https://de.wikipedia.org/wiki/Bletchley_Park',
+      ),
+    ],
+    zeitleiste: [
+      '1939: Beginn der Arbeit',
+      '1940: Erste „Bombe“ läuft',
+      '1944: Colossus',
+      '1974: Geheimnis wird gelüftet',
+      '2013: Begnadigung Turings',
+    ],
+  ),
+  MaterieLocationDetail(
+    name: 'Los Alamos - Manhattan-Projekt',
+    description:
+        'Geheimes Labor, in dem die ersten Atombomben gebaut wurden (ab 1943)',
+    detailedInfo:
+        'Was geschah\nAuf einer abgelegenen Hochebene in New Mexico ließ die US-Armee 1943 eine geheime Stadt bauen. Unter Robert Oppenheimer entwickelten hier Physiker aus vielen Ländern die Atombombe, aus Angst, Deutschland könnte schneller sein. Am 16. Juli 1945 explodierte beim Trinity-Test die erste Bombe.\n\nWas man heute weiß\nDrei Wochen später fielen die Bomben auf Hiroshima und Nagasaki. Mit Klaus Fuchs arbeitete ein Spion der Sowjetunion im Labor, er gab die Baupläne weiter. Das Labor forscht bis heute an Atomwaffen. Viele Beteiligte setzten sich später gegen das Wettrüsten ein.',
+    position: const LatLng(35.8758, -106.3228),
+    category: LocationCategory.science,
+    keywords: const [
+      'Atombombe',
+      'Oppenheimer',
+      'Manhattan-Projekt',
+      'Kernforschung',
+      'New Mexico',
+    ],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/0/0b/Los_Alamos_Tech_Area_annotated.jpg'
+    ],
+    videoUrls: const ['A9eyn6_sFm4'],
+    sources: const [
+      'Wikipedia: Los Alamos National Laboratory | https://de.wikipedia.org/wiki/Los_Alamos_National_Laboratory',
+      'Los Alamos National Laboratory, Geschichte | https://www.lanl.gov/about/history-innovation',
+    ],
+    date: DateTime(1943),
+    leute: const [
+      'J. Robert Oppenheimer (wissenschaftlicher Leiter)',
+      'Leslie Groves (General)',
+      'Klaus Fuchs (Spion)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Hiroshima Atombombe',
+        'Die Bombe „Little Boy“, die Hiroshima zerstörte, wurde in Los Alamos gebaut.',
+        '1945',
+        'Wikipedia: Los Alamos National Laboratory | https://de.wikipedia.org/wiki/Los_Alamos_National_Laboratory',
+      ),
+    ],
+    zeitleiste: [
+      '1943: Gründung',
+      '1945: Trinity-Test',
+      '1950: Klaus Fuchs gesteht',
+    ],
+  ),
+  MaterieLocationDetail(
+    name: 'Villa der Wannsee-Konferenz - Berlin',
+    description:
+        'Hier planten Spitzenbeamte am 20. Januar 1942 den Mord an den Juden Europas',
+    detailedInfo:
+        'Was geschah\nAm 20. Januar 1942 lud Reinhard Heydrich 15 hohe Beamte aus Ministerien, Partei und SS in diese Villa am Wannsee. In knapp zwei Stunden besprachen sie, wie die Ermordung von elf Millionen Juden in Europa organisiert werden sollte. Adolf Eichmann schrieb das Protokoll.\n\nWas man heute weiß\nEine einzige Abschrift des Protokolls überstand den Krieg. Ein amerikanischer Ermittler fand sie 1947 in Akten des Auswärtigen Amtes. Sie ist eines der wichtigsten Dokumente über den Holocaust. Seit 1992 ist die Villa eine Gedenkstätte mit freiem Eintritt.',
+    position: const LatLng(52.4329, 13.1655),
+    category: LocationCategory.wars,
+    keywords: const [
+      'Holocaust',
+      'Heydrich',
+      'Eichmann',
+      'Nationalsozialismus',
+      'Protokoll',
+    ],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Haus_der_Wannsee-Konferenz_02-2014.jpg/960px-Haus_der_Wannsee-Konferenz_02-2014.jpg'
+    ],
+    videoUrls: const ['YEF9Mccrsrg'],
+    sources: const [
+      'Wikipedia: Wannseekonferenz | https://de.wikipedia.org/wiki/Wannseekonferenz',
+      'Gedenkstätte Haus der Wannsee-Konferenz | https://www.ghwk.de/',
+    ],
+    date: DateTime(1942),
+    leute: const [
+      'Reinhard Heydrich (lud ein)',
+      'Adolf Eichmann (schrieb das Protokoll)',
+      'Robert Kempner (fand das Protokoll)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Justizpalast Nürnberg - Prozesse 1945',
+        'Das Protokoll der Konferenz wurde in den Nürnberger Folgeprozessen als Beweis verwendet.',
+        '1947',
+        'Wikipedia: Wannseekonferenz | https://de.wikipedia.org/wiki/Wannseekonferenz',
+      ),
+    ],
+    zeitleiste: [
+      '1942: Konferenz',
+      '1947: Protokoll gefunden',
+      '1992: Gedenkstätte eröffnet',
+    ],
+  ),
+  MaterieLocationDetail(
+    name: 'Justizpalast Nürnberg - Prozesse 1945',
+    description:
+        'Im Saal 600 standen ab 1945 die Hauptkriegsverbrecher vor Gericht',
+    detailedInfo:
+        'Was geschah\nVom 20. November 1945 bis zum 1. Oktober 1946 verhandelten Richter aus den USA, Großbritannien, Frankreich und der Sowjetunion gegen 24 Männer der NS-Führung. Erstmals wurden Führer eines Staates für Angriffskrieg und Verbrechen gegen die Menschlichkeit verurteilt. Zwölf erhielten die Todesstrafe.\n\nWas man heute weiß\nDie Prozesse schufen Grundsätze, auf denen heute der Internationale Strafgerichtshof in Den Haag steht. Kritiker sprachen damals von Siegerjustiz, weil Taten der Alliierten nicht verhandelt wurden. Der Saal 600 ist heute ein Museum und war bis 2020 noch ein Gerichtssaal.',
+    position: const LatLng(49.4547, 11.0464),
+    category: LocationCategory.wars,
+    keywords: const [
+      'Nürnberger Prozesse',
+      'Kriegsverbrechen',
+      'Völkerrecht',
+      'Göring',
+      'Saal 600',
+    ],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Nuremberg_Aerial_Justizpalast.JPG/960px-Nuremberg_Aerial_Justizpalast.JPG'
+    ],
+    videoUrls: const ['mu3sZtjPmfE'],
+    sources: const [
+      'Wikipedia: Justizpalast (Nürnberg) | https://de.wikipedia.org/wiki/Justizpalast_(N%C3%BCrnberg)',
+      'Memorium Nürnberger Prozesse | https://museums.nuernberg.de/memorium-nuernberger-prozesse/',
+    ],
+    date: DateTime(1945),
+    leute: const [
+      'Robert H. Jackson (Hauptankläger der USA)',
+      'Hermann Göring (Angeklagter)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Villa der Wannsee-Konferenz - Berlin',
+        'Das Protokoll von Wannsee wurde 1947 im Wilhelmstraßen-Prozess in Nürnberg vorgelegt.',
+        '1947',
+        'Wikipedia: Justizpalast (Nürnberg) | https://de.wikipedia.org/wiki/Justizpalast_(N%C3%BCrnberg)',
+      ),
+    ],
+    zeitleiste: [
+      '1945: Prozessbeginn',
+      '1946: Urteile',
+      '1946 bis 1949: Zwölf Folgeprozesse',
+      '2002: Internationaler Strafgerichtshof',
+    ],
+  ),
+  MaterieLocationDetail(
+    name: 'Sender Gleiwitz - Überfall 1939',
+    description:
+        'Ein von der SS vorgetäuschter Angriff diente als Vorwand für den Zweiten Weltkrieg',
+    detailedInfo:
+        'Was geschah\nAm Abend des 31. August 1939 überfielen SS-Männer in polnischer Kleidung den deutschen Radiosender in Gleiwitz und sendeten einen kurzen Aufruf auf Polnisch. Sie ließen einen ermordeten Häftling als angeblichen Angreifer zurück. Am nächsten Morgen behauptete Hitler, Polen habe Deutschland angegriffen.\n\nWas man heute weiß\nDer Überfall ist eines der bekanntesten Beispiele für eine Aktion unter falscher Flagge. Der Leiter, Alfred Naujocks, beschrieb sie nach dem Krieg vor Gericht. Der Holzturm des Senders steht noch, er ist der höchste Holzturm Europas.',
+    position: const LatLng(50.3133, 18.6888),
+    category: LocationCategory.falseFlags,
+    keywords: const [
+      'Falsche Flagge',
+      'Zweiter Weltkrieg',
+      'SS',
+      'Polen',
+      'Propaganda',
+    ],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Radiostacja-gliwicka-2012.jpg/960px-Radiostacja-gliwicka-2012.jpg'
+    ],
+    videoUrls: const ['51Ccoe8FEf8'],
+    sources: const [
+      'Wikipedia: Sender Gleiwitz | https://de.wikipedia.org/wiki/Sender_Gleiwitz',
+      'Wikipedia: Überfall auf den Sender Gleiwitz | https://de.wikipedia.org/wiki/%C3%9Cberfall_auf_den_Sender_Gleiwitz',
+    ],
+    date: DateTime(1939),
+    leute: const [
+      'Alfred Naujocks (leitete den Überfall)',
+      'Franciszek Honiok (ermordet, als Angreifer ausgegeben)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Reichstagsbrand - Berlin 1933',
+        'Beide Ereignisse nutzte die NS-Führung als Vorwand, das eine für Notverordnungen, das andere für den Krieg.',
+        '1939',
+        'Wikipedia: Sender Gleiwitz | https://de.wikipedia.org/wiki/Sender_Gleiwitz',
+      ),
+    ],
+    zeitleiste: [
+      '31. August 1939: Überfall',
+      '1. September 1939: Angriff auf Polen',
+      '1945: Naujocks sagt in Nürnberg aus',
+    ],
+  ),
+  MaterieLocationDetail(
+    name: 'Reichstagsbrand - Berlin 1933',
+    description:
+        'Der Brand des Parlaments diente den Nationalsozialisten zur Abschaffung der Grundrechte',
+    detailedInfo:
+        'Was geschah\nAm Abend des 27. Februar 1933 brannte der Plenarsaal des Reichstags. Die Polizei fand den Niederländer Marinus van der Lubbe im Gebäude. Schon am nächsten Tag setzte die Regierung Hitler mit der Reichstagsbrandverordnung die Grundrechte außer Kraft. Tausende Kommunisten und Sozialdemokraten wurden verhaftet.\n\nWas man heute weiß\nOb van der Lubbe allein handelte oder die SA beteiligt war, streiten Historiker bis heute. Die These vom Einzeltäter vertrat vor allem Fritz Tobias. Andere Forscher halten den Brand für zu groß für einen Einzelnen. Sicher ist, dass die Nazis ihn sofort für ihre Diktatur nutzten. Van der Lubbe wurde 2007 nachträglich freigesprochen.',
+    position: const LatLng(52.5186, 13.3761),
+    category: LocationCategory.revolution,
+    keywords: const [
+      'Reichstag',
+      'Notverordnung',
+      'Marinus van der Lubbe',
+      'Nationalsozialismus',
+    ],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Reichstagsbrand.jpg/960px-Reichstagsbrand.jpg'
+    ],
+    videoUrls: const ['Segmz0KJPqc'],
+    sources: const [
+      'Wikipedia: Reichstagsbrand | https://de.wikipedia.org/wiki/Reichstagsbrand',
+      'Deutscher Bundestag: Der Reichstagsbrand | https://www.bundestag.de/besuche/architektur/reichstag/geschichte/brand',
+    ],
+    date: DateTime(1933),
+    leute: const [
+      'Marinus van der Lubbe (verurteilt, 1934 hingerichtet)',
+      'Fritz Tobias (Historiker)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Sender Gleiwitz - Überfall 1939',
+        'Beide Ereignisse dienten der NS-Führung als Vorwand.',
+        '1939',
+        'Wikipedia: Reichstagsbrand | https://de.wikipedia.org/wiki/Reichstagsbrand',
+      ),
+      KartenVerbindung(
+        'Berliner Mauerfall',
+        'Das Reichstagsgebäude stand direkt an der Mauer, nach 1990 zog der Bundestag ein.',
+        '1999',
+        'Wikipedia: Reichstagsbrand | https://de.wikipedia.org/wiki/Reichstagsbrand',
+      ),
+    ],
+    zeitleiste: [
+      '1933: Brand und Verordnung',
+      '1934: Hinrichtung van der Lubbes',
+      '2007: Urteil aufgehoben',
+    ],
+  ),
+  MaterieLocationDetail(
+    name: 'Golf von Tonkin - Zwischenfall 1964',
+    description:
+        'Ein zweiter Angriff, den es so nicht gab, führte die USA in den Vietnamkrieg',
+    detailedInfo:
+        'Was geschah\nAm 2. August 1964 lieferte sich der Zerstörer USS Maddox ein Gefecht mit nordvietnamesischen Booten. Am 4. August meldete die Besatzung einen zweiten Angriff. Präsident Johnson ließ Ziele bombardieren, der Kongress gab ihm mit der Tonkin-Resolution fast freie Hand für den Krieg.\n\nWas man heute weiß\nEine Studie der NSA, freigegeben 2005, zeigt, dass es den zweiten Angriff nicht gab. Funksprüche wurden falsch gedeutet und weitergegeben. Schon damals zweifelte der Kapitän an den Meldungen. Der Fall gilt als Beispiel, wie ein Krieg auf falschen Angaben begann.',
+    position: const LatLng(19.7833, 106.5183),
+    category: LocationCategory.falseFlags,
+    keywords: const [
+      'Vietnamkrieg',
+      'USS Maddox',
+      'Tonkin-Resolution',
+      'NSA',
+      'Kriegsgrund',
+    ],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/b/b4/USS_Maddox_%28DD-731%29_is_refueled_in_the_South_China_Sea_in_1964.jpg'
+    ],
+    sources: const [
+      'Wikipedia: Tonkin-Zwischenfall | https://de.wikipedia.org/wiki/Tonkin-Zwischenfall',
+      'NSA: Skunks, Bogies, Silent Hounds and the Flying Fish (2005) | https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/gulf-of-tonkin/articles/release-1/rel1_skunks_bogies.pdf',
+    ],
+    date: DateTime(1964),
+    leute: const [
+      'Lyndon B. Johnson (Präsident)',
+      'John J. Herrick (Kommandant)',
+      'Robert McNamara (Verteidigungsminister)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Vietnam-Krieg - Saigon',
+        'Die Tonkin-Resolution machte den großen Einsatz der USA in Vietnam möglich.',
+        '1964',
+        'Wikipedia: Tonkin-Zwischenfall | https://de.wikipedia.org/wiki/Tonkin-Zwischenfall',
+      ),
+      KartenVerbindung(
+        'NSA Hauptquartier - Fort Meade',
+        'Die NSA veröffentlichte 2005 die Studie, die den zweiten Angriff als Irrtum zeigt.',
+        '2005',
+        'Wikipedia: Tonkin-Zwischenfall | https://de.wikipedia.org/wiki/Tonkin-Zwischenfall',
+      ),
+    ],
+    zeitleiste: [
+      '2. August 1964: Erstes Gefecht',
+      '4. August 1964: Angeblicher zweiter Angriff',
+      '7. August 1964: Tonkin-Resolution',
+      '2005: NSA-Studie freigegeben',
+    ],
+  ),
+  MaterieLocationDetail(
+    name: 'Platz des Himmlischen Friedens - 1989',
+    description:
+        'Die Armee schlug am 4. Juni 1989 die Demokratiebewegung in Peking nieder',
+    detailedInfo:
+        'Was geschah\nIm Frühjahr 1989 versammelten sich Hunderttausende Studenten und Arbeiter auf dem Platz in Peking. Sie forderten Meinungsfreiheit und ein Ende der Korruption. In der Nacht zum 4. Juni rückte die Armee mit Panzern ein und schoss auf Menschen in den Straßen rund um den Platz.\n\nWas man heute weiß\nWie viele starben, ist bis heute nicht bekannt, Schätzungen reichen von mehreren Hundert bis zu Tausenden. Das Bild eines Mannes, der sich allein vor eine Kolonne Panzer stellt, ging um die Welt. In China ist das Thema zensiert, viele junge Menschen kennen das Bild nicht.',
+    position: const LatLng(39.9033, 116.3917),
+    category: LocationCategory.revolution,
+    keywords: const [
+      'Tian’anmen',
+      'Studenten',
+      'Panzermann',
+      'Zensur',
+      'China',
+    ],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/e/e7/Ud%C3%A1losti_na_n%C3%A1m%C4%9Bst%C3%AD_Tian_an_men%2C_%C4%8C%C3%ADna_1989%2C_foto_Ji%C5%99%C3%AD_Tondl.jpg'
+    ],
+    videoUrls: const ['2Gpod1FBwcU'],
+    sources: const [
+      'Wikipedia: Tian’anmen-Massaker | https://de.wikipedia.org/wiki/Tian%E2%80%99anmen-Massaker',
+      'Amnesty International: Tiananmen | https://www.amnesty.org/en/latest/news/2019/06/china-tiananmen-crackdown-30-years/',
+    ],
+    date: DateTime(1989),
+    leute: const [
+      'Zhao Ziyang (Parteichef, besuchte die Studenten und wurde abgesetzt)',
+      'Li Peng (Ministerpräsident)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Berliner Mauerfall',
+        'Im selben Jahr endeten in Europa die Diktaturen des Ostblocks friedlich, in China nicht.',
+        '1989',
+        'Wikipedia: Tian’anmen-Massaker | https://de.wikipedia.org/wiki/Tian%E2%80%99anmen-Massaker',
+      ),
+    ],
+    zeitleiste: [
+      'April 1989: Beginn der Proteste',
+      '20. Mai 1989: Kriegsrecht',
+      '4. Juni 1989: Niederschlagung',
+    ],
+  ),
+  MaterieLocationDetail(
+    name: 'Bhopal - Giftgas-Katastrophe 1984',
+    description:
+        'Aus einer Fabrik strömte giftiges Gas und tötete Tausende Menschen (1984)',
+    detailedInfo:
+        'Was geschah\nIn der Nacht zum 3. Dezember 1984 traten aus einem Tank der Pestizidfabrik von Union Carbide rund 40 Tonnen Methylisocyanat aus. Die Wolke zog über die schlafende Stadt. Tausende Menschen starben in wenigen Tagen, Hunderttausende wurden verletzt.\n\nWas man heute weiß\nSicherheitsanlagen waren abgeschaltet oder kaputt, um Kosten zu sparen. Union Carbide zahlte 1989 rund 470 Millionen Dollar, nach Ansicht der Opfer viel zu wenig. Der Chef der Firma, Warren Anderson, kam nie vor ein indisches Gericht. Der Boden um die Fabrik ist bis heute vergiftet.',
+    position: const LatLng(23.2808, 77.4106),
+    category: LocationCategory.disasters,
+    keywords: const [
+      'Union Carbide',
+      'Methylisocyanat',
+      'Industrieunfall',
+      'Indien',
+    ],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Bhopal-Union_Carbide_1.jpg/960px-Bhopal-Union_Carbide_1.jpg'
+    ],
+    videoUrls: const ['d2oq9lgBp_A'],
+    sources: const [
+      'Wikipedia: Katastrophe von Bhopal | https://de.wikipedia.org/wiki/Katastrophe_von_Bhopal',
+      'Amnesty International: Clouds of Injustice (2004) | https://www.amnesty.org/en/documents/asa20/015/2004/en/',
+    ],
+    date: DateTime(1984),
+    leute: const [
+      'Warren Anderson (Chef von Union Carbide)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Tschernobyl Reaktor-Katastrophe - Ukraine',
+        'Bhopal und Tschernobyl gelten als die schwersten Industrieunfälle der 1980er-Jahre.',
+        '1986',
+        'Wikipedia: Katastrophe von Bhopal | https://de.wikipedia.org/wiki/Katastrophe_von_Bhopal',
+      ),
+    ],
+    zeitleiste: [
+      '1984: Gasaustritt',
+      '1989: Vergleich mit Union Carbide',
+      '2010: Urteil gegen indische Manager',
+    ],
+  ),
+  MaterieLocationDetail(
+    name: 'Three Mile Island - Reaktorunfall 1979',
+    description:
+        'Teilweise Kernschmelze in Pennsylvania, der schwerste Atomunfall der USA (1979)',
+    detailedInfo:
+        'Was geschah\nAm 28. März 1979 fiel in Block 2 die Kühlung aus, ein Ventil blieb offen, und die Mannschaft deutete die Anzeigen falsch. Etwa die Hälfte des Reaktorkerns schmolz. Radioaktives Gas wurde abgelassen, Schwangere und Kinder im Umkreis sollten die Gegend verlassen.\n\nWas man heute weiß\nDie Untersuchungen fanden keine messbare Zunahme von Krebs in der Umgebung, einige Bewohner bezweifeln das. Der Unfall stoppte in den USA für Jahrzehnte den Bau neuer Reaktoren. Zwölf Tage vorher war der Film „Das China-Syndrom“ über einen solchen Unfall ins Kino gekommen.',
+    position: const LatLng(40.1547, -76.725),
+    category: LocationCategory.disasters,
+    keywords: const [
+      'Kernschmelze',
+      'Atomkraft',
+      'Pennsylvania',
+      'Reaktor',
+    ],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/7/7e/Three_Mile_Island_%28color%29-2.jpg'
+    ],
+    videoUrls: const ['i6I1XVwlvXc'],
+    sources: const [
+      'Wikipedia: Kernkraftwerk Three Mile Island | https://de.wikipedia.org/wiki/Kernkraftwerk_Three_Mile_Island',
+      'U.S. NRC: Backgrounder on the Three Mile Island Accident | https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/3mile-isle.html',
+    ],
+    date: DateTime(1979),
+    leute: const [
+      'Jimmy Carter (Präsident, besuchte das Kraftwerk)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Tschernobyl Reaktor-Katastrophe - Ukraine',
+        'Sieben Jahre nach Three Mile Island geschah in Tschernobyl der schwerste Atomunfall.',
+        '1986',
+        'Wikipedia: Kernkraftwerk Three Mile Island | https://de.wikipedia.org/wiki/Kernkraftwerk_Three_Mile_Island',
+      ),
+      KartenVerbindung(
+        'Fukushima Nuklearkatastrophe - Japan',
+        'Three Mile Island, Tschernobyl und Fukushima sind die drei großen Reaktorunfälle.',
+        '2011',
+        'Wikipedia: Kernkraftwerk Three Mile Island | https://de.wikipedia.org/wiki/Kernkraftwerk_Three_Mile_Island',
+      ),
+    ],
+    zeitleiste: [
+      '1979: Unfall',
+      '1993: Aufräumen abgeschlossen',
+      '2019: Block 1 abgeschaltet',
+    ],
+  ),
+  MaterieLocationDetail(
+    name: 'Sturm auf das Kapitol - Washington 2021',
+    description:
+        'Anhänger Donald Trumps stürmten am 6. Januar 2021 das Parlament der USA',
+    detailedInfo:
+        'Was geschah\nAm 6. Januar 2021 sollte der Kongress den Wahlsieg von Joe Biden bestätigen. Nach einer Rede Donald Trumps zogen Tausende zum Kapitol, viele drangen ein. Abgeordnete flohen, fünf Menschen starben im Umfeld, über 140 Polizisten wurden verletzt.\n\nWas man heute weiß\nTrump hatte behauptet, die Wahl sei gestohlen. Über 60 Gerichte fanden dafür keine Belege. Mehr als 1.500 Menschen wurden angeklagt. Ein Ausschuss des Kongresses untersuchte den Tag ausführlich. Nach seiner Rückkehr ins Amt 2025 begnadigte Trump fast alle Verurteilten.',
+    position: const LatLng(38.8897, -77.0092),
+    category: LocationCategory.geopolitics,
+    keywords: const [
+      'Kapitol',
+      'Donald Trump',
+      'Wahl 2020',
+      '6. Januar',
+      'Demokratie',
+    ],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/2021_storming_of_the_United_States_Capitol_09.jpg/960px-2021_storming_of_the_United_States_Capitol_09.jpg'
+    ],
+    videoUrls: const ['MXLEhAx3GQY'],
+    sources: const [
+      'Wikipedia: Sturm auf das Kapitol in Washington 2021 | https://de.wikipedia.org/wiki/Sturm_auf_das_Kapitol_in_Washington_2021',
+      'Bericht des Untersuchungsausschusses (2022) | https://www.govinfo.gov/app/details/GPO-J6-REPORT',
+    ],
+    date: DateTime(2021),
+    leute: const [
+      'Donald Trump (Präsident bis Januar 2021)',
+      'Mike Pence (Vizepräsident)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'QAnon: Wie die Bewegung entstand',
+        'Viele Teilnehmer trugen Zeichen von QAnon, der Mann mit den Hörnern war ein bekannter Anhänger.',
+        '2021',
+        'Wikipedia: Sturm auf das Kapitol in Washington 2021 | https://de.wikipedia.org/wiki/Sturm_auf_das_Kapitol_in_Washington_2021',
+      ),
+    ],
+    zeitleiste: [
+      '3. November 2020: Wahl',
+      '6. Januar 2021: Sturm auf das Kapitol',
+      'Dezember 2022: Bericht des Ausschusses',
+      'Januar 2025: Begnadigungen',
+    ],
+  ),
+  MaterieLocationDetail(
+    name: 'Lockerbie - Anschlag auf Pan Am 103',
+    videoUrls: [
+      'SC0Vc4sUnMU',
+    ],
+    description:
+        'Eine Bombe zerstörte am 21. Dezember 1988 ein Flugzeug über Schottland',
+    detailedInfo:
+        'Was geschah\nAm 21. Dezember 1988 explodierte eine Bombe im Gepäckraum des Pan-Am-Flugs 103 von London nach New York. Alle 259 Menschen an Bord und elf Bewohner von Lockerbie starben, als Teile des Flugzeugs auf die Stadt fielen.\n\nWas man heute weiß\n2001 wurde der libysche Agent Abdelbaset al-Megrahi verurteilt. Libyen übernahm 2003 die Verantwortung und zahlte Entschädigung. Angehörige zweifeln bis heute, ob al-Megrahi wirklich der Täter war, eine Prüfkommission ließ 2020 eine neue Berufung zu, die scheiterte. Seit 2022 steht ein weiterer Libyer in den USA vor Gericht.',
+    position: const LatLng(55.1156, -3.3586),
+    category: LocationCategory.disasters,
+    keywords: const [
+      'Pan Am 103',
+      'Libyen',
+      'Terror',
+      'Gaddafi',
+      'Flugzeug',
+    ],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Pan_American_World_Airways_-_Pan_Am_Boeing_747-121_N739PA_%22Clipper_Maid_of_the_Seas%22_%2825017912834%29.jpg/960px-Pan_American_World_Airways_-_Pan_Am_Boeing_747-121_N739PA_%22Clipper_Maid_of_the_Seas%22_%2825017912834%29.jpg'
+    ],
+    sources: const [
+      'Wikipedia: Lockerbie-Anschlag | https://de.wikipedia.org/wiki/Lockerbie-Anschlag',
+      'BBC: Lockerbie bombing timeline | https://www.bbc.com/news/uk-scotland-south-scotland-11935295',
+    ],
+    date: DateTime(1988),
+    leute: const [
+      'Abdelbaset al-Megrahi (verurteilt)',
+      'Jim Swire (Vater eines Opfers)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        '9/11 - World Trade Center',
+        'Vor dem 11. September 2001 war Lockerbie der schwerste Terroranschlag auf Amerikaner.',
+        '2001',
+        'Wikipedia: Lockerbie-Anschlag | https://de.wikipedia.org/wiki/Lockerbie-Anschlag',
+      ),
+    ],
+    zeitleiste: [
+      '1988: Anschlag',
+      '2001: Urteil',
+      '2003: Libyen übernimmt Verantwortung',
+      '2022: Anklage in den USA',
+    ],
+  ),
+  MaterieLocationDetail(
+    name: 'Tuskegee - Syphilis-Studie',
+    description:
+        'Kranken schwarzen Männern wurde 40 Jahre lang eine Behandlung verweigert (1932-1972)',
+    detailedInfo:
+        'Was geschah\nVon 1932 bis 1972 beobachtete der Gesundheitsdienst der USA in Alabama 399 schwarze Männer mit Syphilis, ohne sie zu behandeln. Man sagte ihnen, sie hätten „schlechtes Blut“. Selbst als ab 1947 Penicillin als Heilmittel bereitstand, bekamen sie es nicht.\n\nWas man heute weiß\nEin Mitarbeiter, Peter Buxtun, machte die Studie 1972 öffentlich. Viele der Männer waren gestorben, Frauen und Kinder angesteckt. Präsident Clinton entschuldigte sich 1997. Der Fall führte zu strengen Regeln für Versuche an Menschen und erklärt bis heute das Misstrauen vieler schwarzer Amerikaner gegenüber der Medizin.',
+    position: const LatLng(32.4303, -85.7078),
+    category: LocationCategory.medicine,
+    keywords: const [
+      'Menschenversuche',
+      'Syphilis',
+      'Rassismus',
+      'Ethik',
+      'Medizin',
+    ],
+    imageUrls: const [
+      'https://upload.wikimedia.org/wikipedia/commons/e/ef/Tuskegee_study.jpg'
+    ],
+    videoUrls: const ['TfqSi1FoK-U'],
+    sources: const [
+      'Wikipedia: Tuskegee-Syphilis-Studie | https://de.wikipedia.org/wiki/Tuskegee-Syphilis-Studie',
+      'CDC: The U.S. Public Health Service Untreated Syphilis Study at Tuskegee | https://www.cdc.gov/tuskegee/about/index.html',
+    ],
+    date: DateTime(1932),
+    leute: const [
+      'Peter Buxtun (deckte die Studie auf)',
+      'Bill Clinton (entschuldigte sich 1997)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'CDC - Atlanta',
+        'Die Gesundheitsbehörde CDC führte die Studie in ihren letzten Jahren weiter.',
+        '1972',
+        'Wikipedia: Tuskegee-Syphilis-Studie | https://de.wikipedia.org/wiki/Tuskegee-Syphilis-Studie',
+      ),
+    ],
+    zeitleiste: [
+      '1932: Beginn',
+      '1947: Penicillin verfügbar',
+      '1972: Aufgedeckt',
+      '1997: Entschuldigung des Präsidenten',
+    ],
+  ),
+  MaterieLocationDetail(
+    name: 'Kubakrise - Raketenstellungen bei San Cristóbal',
+    description:
+        'Sowjetische Atomraketen auf Kuba brachten die Welt an den Rand eines Atomkriegs (1962)',
+    detailedInfo:
+        'Was geschah\nAm 14. Oktober 1962 fotografierte ein Aufklärungsflugzeug der USA bei San Cristóbal Stellungen für sowjetische Atomraketen. Präsident Kennedy ließ Kuba mit Schiffen absperren. Dreizehn Tage lang drohte ein Atomkrieg.\n\nWas man heute weiß\nErst Jahrzehnte später wurde bekannt, wie knapp es war: Am 27. Oktober wollte die Besatzung eines sowjetischen U-Boots einen Atomtorpedo abfeuern. Der Offizier Wassili Archipow stimmte dagegen. Die Krise endete mit dem Abzug der Raketen und, geheim, dem Abzug amerikanischer Raketen aus der Türkei.',
+    position: const LatLng(23.1166, -82.3885),
+    category: LocationCategory.geopolitics,
+    keywords: const [
+      'Kubakrise',
+      'Kennedy',
+      'Chruschtschow',
+      'Atomraketen',
+      'Kalter Krieg',
+    ],
+    imageUrls: const [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Cuban_missiles.jpg/960px-Cuban_missiles.jpg'
+    ],
+    videoUrls: const ['oTxSomaC-j8'],
+    sources: const [
+      'Wikipedia: Kubakrise | https://de.wikipedia.org/wiki/Kubakrise',
+      'JFK Library: The Cuban Missile Crisis | https://www.jfklibrary.org/learn/about-jfk/jfk-in-history/cuban-missile-crisis',
+    ],
+    date: DateTime(1962),
+    leute: const [
+      'John F. Kennedy (Präsident)',
+      'Nikita Chruschtschow (Staatschef)',
+      'Wassili Archipow (verhinderte den Abschuss)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Kalter Krieg Beginn - Berlin',
+        'Die Krisen um Berlin und Kuba waren die gefährlichsten des Kalten Krieges.',
+        '1962',
+        'Wikipedia: Kubakrise | https://de.wikipedia.org/wiki/Kubakrise',
+      ),
+      KartenVerbindung(
+        'JFK Attentat - Dallas',
+        'Ein Jahr nach der Kubakrise wurde Kennedy in Dallas erschossen.',
+        '1963',
+        'Wikipedia: Kubakrise | https://de.wikipedia.org/wiki/Kubakrise',
+      ),
+    ],
+    zeitleiste: [
+      '14. Oktober 1962: Luftbilder',
+      '22. Oktober 1962: Seeblockade',
+      '27. Oktober 1962: Gefahr im U-Boot',
+      '28. Oktober 1962: Einigung',
     ],
   ),
 ];

@@ -98,7 +98,7 @@ const List<_AdminGroupDef> _adminGroups = [
   _AdminGroupDef(
     key: 'inhalte',
     title: 'Inhalte',
-    subtitle: 'Module, Artikel, Videos, Podcast und Werkstatt',
+    subtitle: 'Module, Artikel, Videos, Podcast, Karten und Werkstatt',
     icon: Icons.menu_book_rounded,
     image: 'assets/images/geheim/archiv.jpg',
   ),
@@ -199,6 +199,15 @@ final List<_AdminSectionDef> _adminSectionRegistry = [
     subtitle: 'Folgen je Welt erstellen und freigeben',
     visible: AppRoles.canEditContent,
     build: (c) => PodcastAdminSection(accent: c.accentBright),
+  ),
+  _AdminSectionDef(
+    key: 'karten',
+    group: 'inhalte',
+    icon: Icons.map,
+    title: 'Karten',
+    subtitle: 'Vorschläge prüfen, Videos tauschen',
+    visible: AppRoles.canEditContent,
+    build: (c) => KartenAdminSection(accent: c.accentBright),
   ),
   _AdminSectionDef(
     key: 'wissen_luecken',

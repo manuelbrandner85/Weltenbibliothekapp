@@ -507,6 +507,12 @@ const allVorhangCenters = <KartenOrt>[
     ],
     verbindungen: [
       KartenVerbindung(
+        'Stanford University',
+        'Die Hoover Institution ist Teil der Stanford University und hat ihren Turm auf dem Gelände.',
+        '1919',
+        'Wikipedia: Stanford University | https://de.wikipedia.org/wiki/Stanford_University',
+      ),
+      KartenVerbindung(
         'Federal Reserve System',
         'Kevin Warsh, seit 2026 Chef der US-Notenbank, war Forscher an der Hoover Institution.',
         '2026',
@@ -594,6 +600,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Atlantik-Brücke',
+    videos: [
+      'qeiCltdg8zU',
+    ],
     badge: 'Atlantik-Brücke',
     founded:
         '1952 in Hamburg, Eric M. Warburg, Marion Gräfin Dönhoff und andere',
@@ -615,6 +624,12 @@ const allVorhangCenters = <KartenOrt>[
       'Sigmar Gabriel (Vorsitz seit 2019)',
     ],
     verbindungen: [
+      KartenVerbindung(
+        'Konrad-Adenauer-Stiftung',
+        'Mehrere Vorsitzende der Atlantik-Brücke kamen aus der CDU und dem Umfeld der Stiftung.',
+        '2009',
+        'Wikipedia: Konrad-Adenauer-Stiftung | https://de.wikipedia.org/wiki/Konrad-Adenauer-Stiftung',
+      ),
       KartenVerbindung(
         'Trilaterale Kommission',
         'Sigmar Gabriel leitet die Atlantik-Brücke und gehört der Trilateralen Kommission an.',
@@ -735,6 +750,18 @@ const allVorhangCenters = <KartenOrt>[
       'Herzog von Kent (Großmeister seit 1967)',
     ],
     verbindungen: [
+      KartenVerbindung(
+        'Grand Orient de France',
+        'Die englische Großloge brach 1877 die Beziehungen ab, weil der Grand Orient den Gottesglauben nicht mehr verlangte.',
+        '1877',
+        'Wikipedia: Grand Orient de France | https://de.wikipedia.org/wiki/Grand_Orient_de_France',
+      ),
+      KartenVerbindung(
+        'Haus des Tempels in Washington',
+        'Der Schottische Ritus baut auf den drei Graden auf, die alle regulären Logen in der Tradition der englischen Großloge vergeben.',
+        '1801',
+        'Wikipedia: House of the Temple | https://en.wikipedia.org/wiki/House_of_the_Temple',
+      ),
       KartenVerbindung(
         'Royal Society',
         'John Theophilus Desaguliers war Forscher der Royal Society und einer der ersten Großmeister.',
@@ -869,6 +896,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Souveräner Malteserorden',
+    videos: [
+      'NYSXxBH4-do',
+    ],
     badge: 'SMOM',
     founded: 'im 11. Jahrhundert in Jerusalem, Sitz in Rom',
     influence: 'Diplomatie und Hilfsdienste',
@@ -946,6 +976,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Jesuiten',
+    videos: [
+      '1f1JuVyoHYk',
+    ],
     badge: 'SJ',
     founded: '1540 vom Papst bestätigt, Ignatius von Loyola',
     influence: 'Bildung und Mission',
@@ -1020,6 +1053,12 @@ const allVorhangCenters = <KartenOrt>[
     ],
     verbindungen: [
       KartenVerbindung(
+        'Schweizerische Nationalbank',
+        'Die Nationalbank gehört zu den Gründern der BIZ in Basel und sitzt in ihrem Verwaltungsrat.',
+        '1930',
+        'Wikipedia: Schweizerische Nationalbank | https://de.wikipedia.org/wiki/Schweizerische_Nationalbank',
+      ),
+      KartenVerbindung(
         'Federal Reserve System',
         'Die US-Notenbank ist Mitglied und sitzt im Verwaltungsrat.',
         'Stand 2026',
@@ -1070,6 +1109,12 @@ const allVorhangCenters = <KartenOrt>[
     ],
     verbindungen: [
       KartenVerbindung(
+        'JPMorgan Chase',
+        'Die Bankenpanik von 1907, die J.P. Morgan stoppte, war der Anlass für die Gründung der Notenbank 1913.',
+        '1913',
+        'Wikipedia: JPMorgan Chase | https://de.wikipedia.org/wiki/JPMorgan_Chase',
+      ),
+      KartenVerbindung(
         'Hoover Institution',
         'Kevin Warsh, seit 2026 Chef der US-Notenbank, war Forscher an der Hoover Institution.',
         '2026',
@@ -1118,6 +1163,12 @@ const allVorhangCenters = <KartenOrt>[
       'Christine Lagarde (Präsidentin seit November 2019)',
     ],
     verbindungen: [
+      KartenVerbindung(
+        'Deutsche Bundesbank',
+        'Der Präsident der Bundesbank sitzt im Rat der EZB und stimmt über die Zinsen mit ab.',
+        '1999',
+        'Wikipedia: Deutsche Bundesbank | https://de.wikipedia.org/wiki/Deutsche_Bundesbank',
+      ),
       KartenVerbindung(
         'Goldman Sachs',
         'Mario Draghi arbeitete von 2002 bis 2005 für Goldman Sachs International.',
@@ -1181,6 +1232,18 @@ const allVorhangCenters = <KartenOrt>[
     ],
     verbindungen: [
       KartenVerbindung(
+        'Chinesische Volksbank',
+        'Seit 2016 gehört der Renminbi zum Währungskorb der Sonderziehungsrechte des IWF.',
+        '2016',
+        'Wikipedia: Chinesische Volksbank | https://de.wikipedia.org/wiki/Chinesische_Volksbank',
+      ),
+      KartenVerbindung(
+        'OECD',
+        'IWF und OECD arbeiten bei Wirtschaftszahlen und Steuerfragen zusammen.',
+        '1961',
+        'Wikipedia: Organisation für wirtschaftliche Zusammenarbeit und Entwicklung | https://de.wikipedia.org/wiki/Organisation_f%C3%BCr_wirtschaftliche_Zusammenarbeit_und_Entwicklung',
+      ),
+      KartenVerbindung(
         'Weltbank',
         'Beide wurden auf derselben Konferenz beschlossen und liegen in Washington nebeneinander.',
         '1944',
@@ -1215,6 +1278,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Weltbank',
+    videos: [
+      'dW-jN546HBs',
+    ],
     badge: 'Weltbank',
     founded: '1944 auf der Konferenz von Bretton Woods',
     influence: 'Entwicklung und Großprojekte',
@@ -1230,6 +1296,12 @@ const allVorhangCenters = <KartenOrt>[
       'Robert McNamara (Präsident 1968 bis 1981)',
     ],
     verbindungen: [
+      KartenVerbindung(
+        'Welthandelsorganisation',
+        'WTO, Weltbank und IWF stimmen sich seit 1996 in Handelsfragen ab.',
+        '1996',
+        'Wikipedia: Welthandelsorganisation | https://de.wikipedia.org/wiki/Welthandelsorganisation',
+      ),
       KartenVerbindung(
         'Pentagon',
         'Robert McNamara wechselte als Verteidigungsminister direkt an die Spitze der Weltbank.',
@@ -1252,6 +1324,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'BlackRock',
+    videos: [
+      'Hnx5KYva8nQ',
+    ],
     badge: 'BLK',
     founded: '1988 in New York, Larry Fink und sieben Partner',
     influence: 'Geldanlage für Millionen Menschen',
@@ -1269,6 +1344,12 @@ const allVorhangCenters = <KartenOrt>[
       'Friedrich Merz (Aufsichtsrat der deutschen Tochter 2016 bis 2020)',
     ],
     verbindungen: [
+      KartenVerbindung(
+        'State Street',
+        'BlackRock, Vanguard und State Street halten zusammen in neun von zehn großen US-Firmen die größten Anteile.',
+        '2017',
+        'Wikipedia: State Street Corporation | https://en.wikipedia.org/wiki/State_Street_Corporation',
+      ),
       KartenVerbindung(
         'Federal Reserve System',
         'Die Fed beauftragte BlackRock in zwei Krisen damit, Wertpapiere für sie zu kaufen und zu verwalten.',
@@ -1313,6 +1394,12 @@ const allVorhangCenters = <KartenOrt>[
     ],
     verbindungen: [
       KartenVerbindung(
+        'State Street',
+        'Vanguard, BlackRock und State Street werden in der Forschung als die drei großen Fondsanbieter zusammen untersucht.',
+        '2017',
+        'Wikipedia: State Street Corporation | https://en.wikipedia.org/wiki/State_Street_Corporation',
+      ),
+      KartenVerbindung(
         'BlackRock',
         'Die beiden größten Vermögensverwalter halten oft Anteile an denselben Firmen. Vanguard-Chef Salim Ramji kam von BlackRock.',
         '2024',
@@ -1327,9 +1414,13 @@ const allVorhangCenters = <KartenOrt>[
     alteNamen: [
       'Vanguard Group',
     ],
+    imageUrl: 'assets/images/karten/vorhang_vanguard.jpg',
   ),
   KartenOrt(
     name: 'Goldman Sachs',
+    videos: [
+      '3KNY_EAp3dU',
+    ],
     badge: 'GS',
     founded: '1869 in New York, Marcus Goldman',
     influence: 'Investmentbank mit Draht zur Politik',
@@ -1457,6 +1548,18 @@ const allVorhangCenters = <KartenOrt>[
     ],
     verbindungen: [
       KartenVerbindung(
+        'Amazon',
+        'Die CIA ließ ab 2013 eine eigene Cloud von Amazon Web Services bauen.',
+        '2013',
+        'Wikipedia: Amazon | https://de.wikipedia.org/wiki/Amazon',
+      ),
+      KartenVerbindung(
+        'Palantir',
+        'In-Q-Tel, die Kapitalfirma der CIA, gehörte zu den ersten Geldgebern von Palantir.',
+        '2005',
+        'Wikipedia: Palantir Technologies | https://de.wikipedia.org/wiki/Palantir_Technologies',
+      ),
+      KartenVerbindung(
         'BND',
         'CIA und BND kauften heimlich die Schweizer Firma Crypto AG und lasen jahrzehntelang verschlüsselte Nachrichten anderer Staaten mit.',
         '1970 bis 1993',
@@ -1510,6 +1613,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'NSA-Zentrale',
+    videos: [
+      'OuO135_5Rxk',
+    ],
     badge: 'Fort Meade',
     founded: '4. November 1952, geheime Anordnung von Präsident Truman',
     influence: 'Abhören und Entschlüsseln',
@@ -1581,6 +1687,12 @@ const allVorhangCenters = <KartenOrt>[
     ],
     verbindungen: [
       KartenVerbindung(
+        'DGSE',
+        'MI6 und DGSE arbeiten als Auslandsdienste zweier Atommächte im Rahmen der NATO zusammen.',
+        '2010',
+        'Wikipedia: Direction générale de la Sécurité extérieure | https://fr.wikipedia.org/wiki/Direction_g%C3%A9n%C3%A9rale_de_la_S%C3%A9curit%C3%A9_ext%C3%A9rieure',
+      ),
+      KartenVerbindung(
         'CIA-Zentrale',
         'Beide Dienste planten gemeinsam den Sturz des iranischen Regierungschefs Mossadegh.',
         '1953',
@@ -1602,6 +1714,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'GCHQ',
+    videos: [
+      'ou41KovchUs',
+    ],
     badge: 'GCHQ',
     founded: '1. November 1919 als Government Code and Cypher School',
     influence: 'Britischer Abhördienst',
@@ -1667,6 +1782,7 @@ const allVorhangCenters = <KartenOrt>[
     alteNamen: [
       'Mossad / Glilot',
     ],
+    imageUrl: 'assets/images/karten/vorhang_mossad.jpg',
   ),
   KartenOrt(
     name: 'BND',
@@ -1688,6 +1804,18 @@ const allVorhangCenters = <KartenOrt>[
       'Martin Jäger (Präsident seit 2025)',
     ],
     verbindungen: [
+      KartenVerbindung(
+        'Bundesamt für Verfassungsschutz',
+        'Der Verfassungsschutz arbeitet im Inland, der BND im Ausland. Beide tauschen Erkenntnisse im Gemeinsamen Terrorismusabwehrzentrum aus.',
+        '2004',
+        'Wikipedia: Bundesamt für Verfassungsschutz | https://de.wikipedia.org/wiki/Bundesamt_f%C3%BCr_Verfassungsschutz',
+      ),
+      KartenVerbindung(
+        'Stiftung Wissenschaft und Politik',
+        'Die Gründung der SWP 1962 wurde vom BND unterstützt, ihr erster Direktor kam aus seinem Umfeld.',
+        '1962',
+        'Wikipedia: Stiftung Wissenschaft und Politik | https://de.wikipedia.org/wiki/Stiftung_Wissenschaft_und_Politik',
+      ),
       KartenVerbindung(
         'CIA-Zentrale',
         'CIA und BND kauften heimlich die Schweizer Firma Crypto AG und lasen jahrzehntelang verschlüsselte Nachrichten anderer Staaten mit.',
@@ -1829,6 +1957,12 @@ const allVorhangCenters = <KartenOrt>[
     lng: -77.108,
     verbindungen: [
       KartenVerbindung(
+        'Massachusetts Institute of Technology',
+        'Viele Forschungsprojekte des MIT werden seit den 1960er-Jahren von der DARPA bezahlt.',
+        '1963',
+        'Wikipedia: Massachusetts Institute of Technology | https://de.wikipedia.org/wiki/Massachusetts_Institute_of_Technology',
+      ),
+      KartenVerbindung(
         'Pentagon',
         'Die DARPA ist die Forschungsabteilung des Ministeriums.',
         'seit 1958',
@@ -1863,6 +1997,12 @@ const allVorhangCenters = <KartenOrt>[
       'Sundar Pichai (Chef seit 2015, von Alphabet seit 2019)',
     ],
     verbindungen: [
+      KartenVerbindung(
+        'Stanford University',
+        'Google entstand aus dem Forschungsprojekt zweier Doktoranden in Stanford.',
+        '1998',
+        'Wikipedia: Stanford University | https://de.wikipedia.org/wiki/Stanford_University',
+      ),
       KartenVerbindung(
         'Bilderberg-Konferenz',
         'Eric Schmidt, lange Chef von Google, nahm mehrfach teil.',
@@ -1963,6 +2103,12 @@ const allVorhangCenters = <KartenOrt>[
       'Satya Nadella (Chef seit 2014)',
     ],
     verbindungen: [
+      KartenVerbindung(
+        'OpenAI',
+        'Microsoft investierte ab 2019 mehr als zehn Milliarden Dollar in OpenAI.',
+        '2019',
+        'Wikipedia: OpenAI | https://de.wikipedia.org/wiki/OpenAI',
+      ),
       KartenVerbindung(
         'Gates Foundation',
         'Das Geld der Stiftung stammt zum großen Teil aus dem Vermögen, das Bill Gates mit Microsoft verdiente.',
@@ -2212,6 +2358,18 @@ const allVorhangCenters = <KartenOrt>[
     ],
     verbindungen: [
       KartenVerbindung(
+        'Ökumenischer Rat der Kirchen',
+        'Der Vatikan ist nicht Mitglied, entsendet aber seit 1968 Theologen in die Kommission für Glauben und Kirchenverfassung.',
+        '1968',
+        'Wikipedia: Ökumenischer Rat der Kirchen | https://de.wikipedia.org/wiki/%C3%96kumenischer_Rat_der_Kirchen',
+      ),
+      KartenVerbindung(
+        'Al-Azhar',
+        'Großscheich al-Tayyeb und Papst Franziskus unterzeichneten 2019 gemeinsam das Dokument über die Brüderlichkeit.',
+        '2019',
+        'Wikipedia: Azhar (Ägypten) | https://de.wikipedia.org/wiki/Azhar_(%C3%84gypten)',
+      ),
+      KartenVerbindung(
         'Vereinte Nationen',
         'Der Heilige Stuhl ist Beobachterstaat. Er darf mitreden, aber nicht abstimmen.',
         'seit 1964',
@@ -2252,6 +2410,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'EU-Kommission',
+    videos: [
+      '-NLbbW-WHmU',
+    ],
     badge: 'EU',
     founded: '1958, Sitz im Berlaymont-Gebäude in Brüssel',
     influence: 'Vorschläge für Gesetze der EU',
@@ -2266,6 +2427,18 @@ const allVorhangCenters = <KartenOrt>[
       'Ursula von der Leyen (Präsidentin seit 2019)',
     ],
     verbindungen: [
+      KartenVerbindung(
+        'Europol',
+        'Europol ist eine Agentur der EU, ihr Haushalt wird mit der Kommission und dem Parlament festgelegt.',
+        '2017',
+        'Wikipedia: Europol | https://de.wikipedia.org/wiki/Europol',
+      ),
+      KartenVerbindung(
+        'Apple Park',
+        'Die Kommission verhängte 2024 eine Strafe von 1,8 Milliarden Euro wegen der Regeln im App Store.',
+        '2024',
+        'Wikipedia: Apple Park | https://de.wikipedia.org/wiki/Apple_Park',
+      ),
       KartenVerbindung(
         'Europäische Zentralbank',
         'Kommission, EZB und IWF überwachten gemeinsam als „Troika“ die Kredite für Griechenland.',
@@ -2302,6 +2475,12 @@ const allVorhangCenters = <KartenOrt>[
       'Jens Stoltenberg (Generalsekretär 2014 bis 2024)',
     ],
     verbindungen: [
+      KartenVerbindung(
+        'Münchner Sicherheitskonferenz',
+        'Der Generalsekretär der NATO spricht fast jedes Jahr auf der Konferenz.',
+        '1963',
+        'Wikipedia: Münchner Sicherheitskonferenz | https://de.wikipedia.org/wiki/M%C3%BCnchner_Sicherheitskonferenz',
+      ),
       KartenVerbindung(
         'Atlantic Council',
         'Die Denkfabrik wurde gegründet, um in den USA für das Bündnis zu werben.',
@@ -2450,6 +2629,12 @@ const allVorhangCenters = <KartenOrt>[
       'Ban Ki-moon (Absolvent, später UN-Generalsekretär)',
     ],
     verbindungen: [
+      KartenVerbindung(
+        'Massachusetts Institute of Technology',
+        'MIT und Harvard liegen in Cambridge nur zwei Kilometer auseinander und forschen oft gemeinsam.',
+        '1861',
+        'Wikipedia: Massachusetts Institute of Technology | https://de.wikipedia.org/wiki/Massachusetts_Institute_of_Technology',
+      ),
       KartenVerbindung(
         'Trilaterale Kommission',
         'Graham Allison und Joseph Nye von der Kennedy School gehörten zu den Mitgliedern, Nye leitete die nordamerikanische Gruppe.',
@@ -2649,6 +2834,9 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'Royal Society',
+    videos: [
+      'LrfSHJiVrug',
+    ],
     badge: 'FRS',
     founded: '28. November 1660 in London',
     influence: 'Wissenschaft',
@@ -2697,6 +2885,12 @@ const allVorhangCenters = <KartenOrt>[
     ],
     verbindungen: [
       KartenVerbindung(
+        'Agence France-Presse',
+        'Reuters, AP und AFP liefern gemeinsam den größten Teil der Auslandsmeldungen in den Zeitungen der Welt.',
+        '1944',
+        'Wikipedia: Agence France-Presse | https://de.wikipedia.org/wiki/Agence_France-Presse',
+      ),
+      KartenVerbindung(
         'Associated Press',
         'Die beiden Agenturen und die französische AFP liefern einen großen Teil der Auslandsnachrichten in aller Welt.',
         'Stand 2026',
@@ -2726,6 +2920,12 @@ const allVorhangCenters = <KartenOrt>[
     lng: -74.0155,
     verbindungen: [
       KartenVerbindung(
+        'Agence France-Presse',
+        'AP, Reuters und AFP gelten als die drei Weltagenturen.',
+        '1944',
+        'Wikipedia: Agence France-Presse | https://de.wikipedia.org/wiki/Agence_France-Presse',
+      ),
+      KartenVerbindung(
         'Reuters',
         'Die beiden Agenturen und die französische AFP liefern einen großen Teil der Auslandsnachrichten in aller Welt.',
         'Stand 2026',
@@ -2736,6 +2936,7 @@ const allVorhangCenters = <KartenOrt>[
       'Wikipedia: Associated Press | https://de.wikipedia.org/wiki/Associated_Press',
       'AP, eigene Seite | https://www.ap.org/about/',
     ],
+    imageUrl: 'assets/images/karten/vorhang_associated_press.jpg',
   ),
   KartenOrt(
     name: 'Deutsche Presse-Agentur',
@@ -2924,6 +3125,14 @@ const allVorhangCenters = <KartenOrt>[
   ),
   KartenOrt(
     name: 'BBC',
+    verbindungen: [
+      KartenVerbindung(
+        'Al Jazeera',
+        'Viele der ersten Mitarbeiter kamen 1996 vom eingestellten arabischen Fernsehen der BBC.',
+        '1996',
+        'Wikipedia: Al Jazeera | https://de.wikipedia.org/wiki/Al_Jazeera',
+      ),
+    ],
     badge: 'BBC',
     founded: 'Oktober 1922 in London',
     influence: 'Britischer Rundfunk, Nachrichten in 43 Sprachen',
@@ -3031,5 +3240,1148 @@ const allVorhangCenters = <KartenOrt>[
     ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/TikTok_Headquarters.jpg/960px-TikTok_Headquarters.jpg',
+  ),
+  KartenOrt(
+    name: 'Grand Orient de France',
+    badge: 'GODF',
+    founded: '1773 in Paris gegründet, Sitz in der Rue Cadet',
+    influence: 'Freimaurerei, Laizität, Debatten',
+    description:
+        'Der Grand Orient de France ist der größte Freimaurerbund Frankreichs mit rund 50.000 Mitgliedern. Anders als die englische Großloge verlangt er seit 1877 keinen Glauben an Gott mehr. Damit trennten sich die Wege der beiden großen Richtungen der Freimaurerei.\n\nIm 19. Jahrhundert setzten sich viele seiner Mitglieder für die Schule ohne Kirche und die Trennung von Staat und Religion ein, die 1905 Gesetz wurde. Daraus entstand die Erzählung von einer geheimen Logenherrschaft. Die Logen sind aber eingetragene Vereine, die Zentrale in der Rue Cadet hat ein öffentliches Museum. Historiker beschreiben den Einfluss als den eines politischen Debattierclubs, nicht als Steuerung des Staates.',
+    category: 'secret',
+    land: 'Frankreich',
+    lat: 48.8748,
+    lng: 2.3435,
+    jahr: 1773,
+    punkte: [
+      'Das Museum der Freimaurerei in der Rue Cadet steht allen offen.',
+      'Seit 2010 dürfen Logen des Grand Orient auch Frauen aufnehmen.',
+    ],
+    leute: [
+      'Victor Schœlcher (Gegner der Sklaverei, Mitglied)',
+      'Léon Gambetta (Politiker, Mitglied)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Vereinigte Großloge von England',
+        'Die englische Großloge brach 1877 die Beziehungen ab, weil der Grand Orient den Gottesglauben nicht mehr verlangte.',
+        '1877',
+        'Wikipedia: Grand Orient de France | https://de.wikipedia.org/wiki/Grand_Orient_de_France',
+      ),
+    ],
+    zeitleiste: [
+      '1773: Gründung in Paris',
+      '1877: Pflicht zum Gottesglauben gestrichen',
+      '2010: Frauen dürfen aufgenommen werden',
+    ],
+    quellen: [
+      'Wikipedia: Grand Orient de France | https://de.wikipedia.org/wiki/Grand_Orient_de_France',
+      'Musée de la franc-maçonnerie | https://www.museefm.org/',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Grand_Orient_de_France_2.jpg/960px-Grand_Orient_de_France_2.jpg',
+  ),
+  KartenOrt(
+    name: 'Haus des Tempels in Washington',
+    badge: 'Schottischer Ritus',
+    founded: '1915 fertig, Sitz des Obersten Rates des Schottischen Ritus',
+    influence: 'Freimaurerei, Bibliothek, Architektur',
+    description:
+        'Das Haus des Tempels ist ein Bau nach dem Vorbild des Mausoleums von Halikarnassos, entworfen von John Russell Pope. Hier sitzt der Oberste Rat des Schottischen Ritus für den Süden der USA, eine Gemeinschaft innerhalb der Freimaurerei mit Graden bis zum 33.\n\nDurch Romane wie „Das verlorene Symbol“ gilt das Haus vielen als geheimer Ort. Tatsächlich bietet es kostenlose Führungen an, und seine Bibliothek gehört zu den ältesten öffentlichen Bibliotheken Washingtons. Der 33. Grad ist eine Ehrung für Verdienste, keine Befehlsstufe. Dass Freimaurer von hier aus die Regierung lenken, lässt sich mit keinem Dokument zeigen.',
+    category: 'secret',
+    land: 'USA',
+    lat: 38.9138,
+    lng: -77.0359,
+    jahr: 1915,
+    punkte: [
+      'Führungen sind kostenlos und für alle offen.',
+      'Im Haus liegt Albert Pike begraben, der den Ritus im 19. Jahrhundert prägte.',
+    ],
+    leute: [
+      'John Russell Pope (Architekt)',
+      'Albert Pike (Großkommandeur bis 1891)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Vereinigte Großloge von England',
+        'Der Schottische Ritus baut auf den drei Graden auf, die alle regulären Logen in der Tradition der englischen Großloge vergeben.',
+        '1801',
+        'Wikipedia: House of the Temple | https://en.wikipedia.org/wiki/House_of_the_Temple',
+      ),
+    ],
+    zeitleiste: [
+      '1911: Baubeginn',
+      '1915: Einweihung',
+      '2009: Roman von Dan Brown macht das Haus bekannt',
+    ],
+    quellen: [
+      'Wikipedia: House of the Temple | https://en.wikipedia.org/wiki/House_of_the_Temple',
+      'Scottish Rite NMJ, Erklärung der Grade | https://scottishrite.org/',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/House_of_the_Temple.JPG/960px-House_of_the_Temple.JPG',
+  ),
+  KartenOrt(
+    name: 'Deutsche Bundesbank',
+    badge: 'Bundesbank',
+    founded: '1957 gegründet, Sitz in Frankfurt am Main',
+    influence: 'Geld, Bankenaufsicht, Goldreserven',
+    description:
+        'Bis 1999 bestimmte die Bundesbank allein, wie viel die D-Mark kostet. Heute ist sie Teil des Eurosystems: Ihr Präsident stimmt im Rat der Europäischen Zentralbank mit. Sie prüft Banken, bringt Bargeld in Umlauf und verwaltet die zweitgrößten Goldreserven der Welt.\n\nUm das Gold gab es lange Streit. Ein Teil lag in New York, London und Paris. Viele vermuteten, es sei längst verliehen oder verschwunden. Zwischen 2013 und 2017 holte die Bundesbank 674 Tonnen nach Frankfurt und veröffentlichte eine Liste aller Barren.',
+    category: 'finance',
+    land: 'Deutschland',
+    lat: 50.1339,
+    lng: 8.6597,
+    jahr: 1957,
+    punkte: [
+      'Rund 3.350 Tonnen Gold gehören der Bundesbank.',
+      'Etwa die Hälfte davon liegt seit 2017 in Frankfurt.',
+    ],
+    leute: [
+      'Joachim Nagel (Präsident seit 2022)',
+      'Karl Otto Pöhl (Präsident 1980 bis 1991)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Europäische Zentralbank',
+        'Der Präsident der Bundesbank sitzt im Rat der EZB und stimmt über die Zinsen mit ab.',
+        '1999',
+        'Wikipedia: Deutsche Bundesbank | https://de.wikipedia.org/wiki/Deutsche_Bundesbank',
+      ),
+    ],
+    zeitleiste: [
+      '1957: Gründung',
+      '1999: Der Euro kommt, die Bundesbank geht ins Eurosystem',
+      '2017: Verlagerung des Goldes abgeschlossen',
+    ],
+    quellen: [
+      'Wikipedia: Deutsche Bundesbank | https://de.wikipedia.org/wiki/Deutsche_Bundesbank',
+      'Bundesbank: Die Goldreserven | https://www.bundesbank.de/de/aufgaben/themen/goldreserven',
+    ],
+    videos: ['YVhFJmIjLPM'],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Deutsche_Bundesbank_03.jpg/960px-Deutsche_Bundesbank_03.jpg',
+  ),
+  KartenOrt(
+    name: 'Schweizerische Nationalbank',
+    videos: [
+      'LkenNgjV8wA',
+    ],
+    badge: 'SNB',
+    founded: '1907 eröffnet, Sitze in Bern und Zürich',
+    influence: 'Franken, Devisen, Aktien',
+    description:
+        'Die Nationalbank sorgt dafür, dass der Franken stabil bleibt. Weil viele Anleger in Krisen Franken kaufen, druckte sie über Jahre Geld und tauschte es in Euro und Dollar. So wurde sie zu einem der größten Aktienbesitzer der Welt, auch an Apple oder Microsoft.\n\nUngewöhnlich ist, dass die Nationalbank an der Börse gehandelt wird. Die Mehrheit der Aktien gehört aber den Kantonen und Kantonalbanken, private Aktionäre haben kaum Stimmrecht. Im Januar 2015 gab sie überraschend den festen Mindestkurs zum Euro auf. Der Franken stieg an einem Tag um rund 20 Prozent.',
+    category: 'finance',
+    land: 'Schweiz',
+    lat: 46.9471,
+    lng: 7.4449,
+    jahr: 1907,
+    punkte: [
+      'Die Bilanz lag zeitweise über dem Wert der gesamten Schweizer Wirtschaftsleistung eines Jahres.',
+      'Private Aktionäre dürfen höchstens 100 Stimmen abgeben, egal wie viele Aktien sie haben.',
+    ],
+    leute: [
+      'Thomas Jordan (Präsident 2012 bis 2024)',
+      'Martin Schlegel (Präsident seit Oktober 2024)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Bank für Internationalen Zahlungsausgleich',
+        'Die Nationalbank gehört zu den Gründern der BIZ in Basel und sitzt in ihrem Verwaltungsrat.',
+        '1930',
+        'Wikipedia: Schweizerische Nationalbank | https://de.wikipedia.org/wiki/Schweizerische_Nationalbank',
+      ),
+    ],
+    zeitleiste: [
+      '1907: Eröffnung',
+      '2011: Mindestkurs zum Euro',
+      '2015: Mindestkurs aufgehoben',
+    ],
+    quellen: [
+      'Wikipedia: Schweizerische Nationalbank | https://de.wikipedia.org/wiki/Schweizerische_Nationalbank',
+      'Schweizerische Nationalbank, eigene Seite | https://www.snb.ch/',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Schweizerische_Nationalbank_Swiss_National_Bank_in_Bern_by_Robbie_Conceptuel.png/960px-Schweizerische_Nationalbank_Swiss_National_Bank_in_Bern_by_Robbie_Conceptuel.png',
+  ),
+  KartenOrt(
+    name: 'Chinesische Volksbank',
+    badge: 'PBoC',
+    founded: '1948 gegründet, Sitz in Peking',
+    influence: 'Renminbi, digitales Geld, Kredit',
+    description:
+        'Die Volksbank ist die Zentralbank Chinas. Anders als die EZB oder die amerikanische Notenbank ist sie nicht unabhängig: Sie untersteht dem Staatsrat, also der Regierung. Entscheidungen über Zinsen und Kredit folgen den Plänen der Kommunistischen Partei.\n\nSeit 2020 testet sie den digitalen Yuan, eines der ersten Zentralbankgelder für das Handy. Fachleute sehen darin eine Chance für schnelles Bezahlen, aber auch ein Werkzeug, mit dem der Staat jede Zahlung sehen kann. China verwaltet über die Volksbank die größten Devisenreserven der Welt.',
+    category: 'finance',
+    land: 'China',
+    lat: 39.9067,
+    lng: 116.3539,
+    jahr: 1948,
+    punkte: [
+      'Die Devisenreserven Chinas liegen bei rund 3.000 Milliarden Dollar.',
+      'Der digitale Yuan heißt offiziell e-CNY.',
+    ],
+    leute: [
+      'Pan Gongsheng (Gouverneur seit 2023)',
+      'Zhou Xiaochuan (Gouverneur 2002 bis 2018)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Internationaler Währungsfonds',
+        'Seit 2016 gehört der Renminbi zum Währungskorb der Sonderziehungsrechte des IWF.',
+        '2016',
+        'Wikipedia: Chinesische Volksbank | https://de.wikipedia.org/wiki/Chinesische_Volksbank',
+      ),
+    ],
+    zeitleiste: [
+      '1948: Gründung',
+      '1983: Wird zur reinen Zentralbank',
+      '2020: Erste Tests des digitalen Yuan',
+    ],
+    quellen: [
+      'Wikipedia: Chinesische Volksbank | https://de.wikipedia.org/wiki/Chinesische_Volksbank',
+      'People’s Bank of China, englische Seite | https://www.pbc.gov.cn/en/3688006/index.html',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/People%27s_Bank_of_China_Headquarter%2C_Beijing.jpg/960px-People%27s_Bank_of_China_Headquarter%2C_Beijing.jpg',
+  ),
+  KartenOrt(
+    name: 'JPMorgan Chase',
+    badge: 'JPMorgan',
+    founded:
+        '2000 aus J.P. Morgan und Chase Manhattan entstanden, Sitz in New York',
+    influence: 'Banken, Anleihen, Krisenrettung',
+    description:
+        'JPMorgan Chase ist die größte Bank der USA. Ihre Wurzeln reichen zu John Pierpont Morgan, der 1907 eine Bankenpanik stoppte, indem er die Chefs der großen Banken in seiner Bibliothek festhielt, bis sie Geld zusagten. Aus diesem Schock entstand 1913 die amerikanische Notenbank.\n\nIn der Finanzkrise 2008 übernahm JPMorgan Bear Stearns und Washington Mutual, mit Hilfe des Staates. Seit 2023 gehört ihr auch die zusammengebrochene First Republic Bank. Die Bank zahlte in den letzten zwanzig Jahren Milliarden an Strafen, unter anderem für Geschäfte mit Hypotheken und für die Beziehungen zu Jeffrey Epstein.',
+    category: 'finance',
+    land: 'USA',
+    lat: 40.7558,
+    lng: -73.9754,
+    jahr: 2000,
+    punkte: [
+      '2023 zahlte die Bank 290 Millionen Dollar an Opfer von Jeffrey Epstein.',
+      'Seit 2025 hat die Bank ihren Sitz im neuen Turm 270 Park Avenue.',
+    ],
+    leute: [
+      'Jamie Dimon (Chef seit 2005)',
+      'John Pierpont Morgan (Gründer der Vorläuferbank)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Federal Reserve System',
+        'Die Bankenpanik von 1907, die J.P. Morgan stoppte, war der Anlass für die Gründung der Notenbank 1913.',
+        '1913',
+        'Wikipedia: JPMorgan Chase | https://de.wikipedia.org/wiki/JPMorgan_Chase',
+      ),
+    ],
+    zeitleiste: [
+      '1907: Morgan beendet die Bankenpanik',
+      '2000: Fusion zu JPMorgan Chase',
+      '2008: Übernahme von Bear Stearns',
+      '2023: Vergleich mit Opfern Epsteins',
+    ],
+    quellen: [
+      'Wikipedia: JPMorgan Chase | https://de.wikipedia.org/wiki/JPMorgan_Chase',
+      'Reuters: JPMorgan settles with Epstein victims | https://www.reuters.com/legal/jpmorgan-reaches-settlement-with-epstein-victims-2023-06-12/',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/25_Bank_Street_2012.JPG/960px-25_Bank_Street_2012.JPG',
+  ),
+  KartenOrt(
+    name: 'State Street',
+    badge: 'State Street',
+    founded: '1792 als Union Bank in Boston gegründet',
+    influence: 'Fonds, Verwahrung, Stimmrechte',
+    description:
+        'State Street ist nach BlackRock und Vanguard der dritte der großen Fondsanbieter, die gemeinsam in fast jedem großen Unternehmen der USA größter Aktionär sind. Dazu verwahrt die Bank Wertpapiere von mehr als 40.000 Milliarden Dollar für andere.\n\nForscher der Universität Amsterdam zeigten 2017, dass diese drei zusammen in neun von zehn Firmen des S&P-500 die größten Anteile halten. Die Anbieter sagen, das Geld gehöre ihren Kunden. Kritiker fragen, wer bei Hauptversammlungen über so viele Stimmen entscheidet.',
+    category: 'finance',
+    land: 'USA',
+    lat: 42.3525,
+    lng: -71.0581,
+    jahr: 1792,
+    punkte: [
+      'Der Fonds SPY von State Street war 1993 der erste börsengehandelte Indexfonds der USA.',
+      'Die Statue „Fearless Girl“ an der Wall Street wurde 2017 von State Street aufgestellt.',
+    ],
+    leute: [
+      'Ron O’Hanley (Chef seit 2019)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'BlackRock',
+        'BlackRock, Vanguard und State Street halten zusammen in neun von zehn großen US-Firmen die größten Anteile.',
+        '2017',
+        'Wikipedia: State Street Corporation | https://en.wikipedia.org/wiki/State_Street_Corporation',
+      ),
+      KartenVerbindung(
+        'Vanguard',
+        'Vanguard, BlackRock und State Street werden in der Forschung als die drei großen Fondsanbieter zusammen untersucht.',
+        '2017',
+        'Wikipedia: State Street Corporation | https://en.wikipedia.org/wiki/State_Street_Corporation',
+      ),
+    ],
+    zeitleiste: [
+      '1792: Gründung in Boston',
+      '1993: Erster Indexfonds SPY',
+      '2017: Studie zu den drei großen Fondsanbietern',
+    ],
+    quellen: [
+      'Wikipedia: State Street Corporation | https://en.wikipedia.org/wiki/State_Street_Corporation',
+      'Fichtner, Heemskerk, Garcia-Bernardo: Hidden power of the Big Three | https://doi.org/10.1017/bap.2017.6',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/State_Street_Bank_-_One_Congress%2C_Boston%2C_MA.jpg/960px-State_Street_Bank_-_One_Congress%2C_Boston%2C_MA.jpg',
+  ),
+  KartenOrt(
+    name: 'Interpol',
+    badge: 'Interpol',
+    founded: '1923 in Wien gegründet, seit 1989 Sitz in Lyon',
+    influence: 'Polizei, Fahndung, Datenbanken',
+    description:
+        'Interpol ist keine Polizei mit eigenen Ermittlern. Sie verbindet die Polizeien von 196 Ländern und betreibt Datenbanken, etwa zu gestohlenen Pässen, Fingerabdrücken und gesuchten Personen. Bekannt ist die „Rote Ausschreibung“, mit der ein Land weltweit um die Festnahme eines Gesuchten bittet.\n\nGenau das wird kritisiert. Staaten wie Russland, China oder die Türkei nutzten Ausschreibungen, um Oppositionelle im Ausland verfolgen zu lassen. Interpol hat deshalb eine eigene Prüfstelle eingerichtet. Ihr Statut verbietet Fälle mit politischem, militärischem oder religiösem Hintergrund.',
+    category: 'intel',
+    land: 'Frankreich',
+    lat: 45.7828,
+    lng: 4.8484,
+    jahr: 1923,
+    punkte: [
+      'Während der Nazizeit kontrollierte die SS die Organisation, der Sitz lag in Berlin.',
+      'Ein früherer Präsident aus China, Meng Hongwei, wurde 2018 in seiner Heimat festgenommen.',
+    ],
+    leute: [
+      'Valdecy Urquiza (Generalsekretär seit 2024)',
+      'Meng Hongwei (Präsident bis 2018)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Europol',
+        'Interpol und Europol tauschen seit 2001 auf Grund eines Abkommens Daten aus.',
+        '2001',
+        'Wikipedia: Interpol | https://de.wikipedia.org/wiki/Interpol',
+      ),
+    ],
+    zeitleiste: [
+      '1923: Gründung in Wien',
+      '1938: Unter Kontrolle der SS',
+      '1956: Neugründung als Interpol',
+      '1989: Umzug nach Lyon',
+    ],
+    quellen: [
+      'Wikipedia: Interpol | https://de.wikipedia.org/wiki/Interpol',
+      'Interpol: Red Notices | https://www.interpol.int/How-we-work/Notices/Red-Notices',
+    ],
+    videos: ['mX4NC24bn8g'],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/ICPO-Interpol_Lione.JPG/960px-ICPO-Interpol_Lione.JPG',
+  ),
+  KartenOrt(
+    name: 'Europol',
+    badge: 'Europol',
+    founded: '1999 eröffnet, Sitz in Den Haag',
+    influence: 'Polizei der EU, Daten, Cyberkriminalität',
+    description:
+        'Europol hilft den Polizeien der EU-Länder bei schweren Fällen, die über Grenzen gehen: Drogenhandel, Menschenhandel, Terror und Betrug im Netz. Festnahmen machen die Länder selbst. Europol sammelt Daten, wertet sie aus und bringt Ermittler zusammen.\n\n2022 stellte der Europäische Datenschutzbeauftragte fest, dass Europol jahrelang riesige Datenmengen auch über Unbeteiligte gespeichert hatte. Statt die Daten zu löschen, änderte die EU das Gesetz und erlaubte die Speicherung nachträglich. Datenschützer kritisieren das bis heute.',
+    category: 'intel',
+    land: 'Niederlande',
+    lat: 52.0925,
+    lng: 4.2811,
+    jahr: 1999,
+    punkte: [
+      'Rund 1.700 Menschen arbeiten in Den Haag.',
+      'Europol koordinierte 2021 das Knacken des Kryptohandys EncroChat mit.',
+    ],
+    leute: [
+      'Catherine De Bolle (Direktorin seit 2018)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Interpol',
+        'Europol und Interpol tauschen seit 2001 Daten aus und arbeiten in Fällen zusammen.',
+        '2001',
+        'Wikipedia: Europol | https://de.wikipedia.org/wiki/Europol',
+      ),
+      KartenVerbindung(
+        'EU-Kommission',
+        'Europol ist eine Agentur der EU, ihr Haushalt wird mit der Kommission und dem Parlament festgelegt.',
+        '2017',
+        'Wikipedia: Europol | https://de.wikipedia.org/wiki/Europol',
+      ),
+    ],
+    zeitleiste: [
+      '1999: Beginn der Arbeit',
+      '2017: Europol wird Agentur der EU',
+      '2022: Anordnung zum Löschen von Daten',
+    ],
+    quellen: [
+      'Wikipedia: Europol | https://de.wikipedia.org/wiki/Europol',
+      'Europäischer Datenschutzbeauftragter zu Europol 2022 | https://www.edps.europa.eu/press-publications/press-news/press-releases/2022/edps-orders-europol-erase-data-concerning_en',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Europol_building%2C_The_Hague%2C_the_Netherlands_-_931.jpg/960px-Europol_building%2C_The_Hague%2C_the_Netherlands_-_931.jpg',
+  ),
+  KartenOrt(
+    name: 'DGSE',
+    badge: 'DGSE',
+    founded: '1982 gegründet, Sitz am Boulevard Mortier in Paris',
+    influence: 'Auslandsgeheimdienst Frankreichs',
+    description:
+        'Die DGSE ist der Auslandsgeheimdienst Frankreichs. Wegen des Schwimmbads, das früher neben ihrem Sitz lag, nennen Pariser ihn „la piscine“. Sie spioniert im Ausland, wehrt Angriffe im Netz ab und führt verdeckte Einsätze durch.\n\nAm bekanntesten wurde ein Anschlag: 1985 versenkten Taucher der DGSE im Hafen von Auckland das Schiff „Rainbow Warrior“ von Greenpeace, das gegen Atomtests protestieren wollte. Ein Fotograf starb. Frankreich leugnete zuerst und gab die Tat dann zu. Der Verteidigungsminister trat zurück.',
+    category: 'intel',
+    land: 'Frankreich',
+    lat: 48.8745,
+    lng: 2.4071,
+    jahr: 1982,
+    punkte: [
+      'Rund 7.000 Menschen arbeiten für die DGSE.',
+      'Nach dem Anschlag 1985 zahlte Frankreich Neuseeland eine Entschädigung.',
+    ],
+    leute: [
+      'Nicolas Lerner (Direktor seit 2024)',
+      'Fernando Pereira (Fotograf, starb 1985)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'MI6',
+        'MI6 und DGSE arbeiten als Auslandsdienste zweier Atommächte im Rahmen der NATO zusammen.',
+        '2010',
+        'Wikipedia: Direction générale de la Sécurité extérieure | https://fr.wikipedia.org/wiki/Direction_g%C3%A9n%C3%A9rale_de_la_S%C3%A9curit%C3%A9_ext%C3%A9rieure',
+      ),
+    ],
+    zeitleiste: [
+      '1982: Gründung',
+      '1985: Anschlag auf die Rainbow Warrior',
+      '1985: Rücktritt des Verteidigungsministers',
+    ],
+    quellen: [
+      'Wikipedia: Direction générale de la Sécurité extérieure | https://fr.wikipedia.org/wiki/Direction_g%C3%A9n%C3%A9rale_de_la_S%C3%A9curit%C3%A9_ext%C3%A9rieure',
+      'Wikipedia: Versenkung der Rainbow Warrior | https://de.wikipedia.org/wiki/Versenkung_der_Rainbow_Warrior',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Caserne_Mortier_Paris_1900.jpg/960px-Caserne_Mortier_Paris_1900.jpg',
+  ),
+  KartenOrt(
+    name: 'Bundesamt für Verfassungsschutz',
+    badge: 'BfV',
+    founded: '1950 gegründet, Sitz in Köln',
+    influence: 'Inlandsgeheimdienst, Extremismus, Spionageabwehr',
+    description:
+        'Der Verfassungsschutz beobachtet Gruppen, die die Demokratie abschaffen wollen, und wehrt Spionage fremder Staaten ab. Festnehmen darf er niemanden. Er sammelt Wissen, auch mit V-Leuten, und berichtet jedes Jahr öffentlich, welche Gruppen er beobachtet.\n\nSchwer wog der Fall NSU: Eine rechte Terrorgruppe ermordete zwischen 2000 und 2007 zehn Menschen, obwohl Verfassungsschützer Informanten in ihrem Umfeld hatten. Kurz nach dem Auffliegen 2011 ließ ein Referatsleiter Akten vernichten. Der Präsident trat 2012 zurück, mehrere Untersuchungsausschüsse folgten.',
+    category: 'intel',
+    land: 'Deutschland',
+    lat: 51.0194,
+    lng: 6.8914,
+    jahr: 1950,
+    punkte: [
+      'Der jährliche Verfassungsschutzbericht ist frei im Netz lesbar.',
+      'Kontrolliert wird das Amt vom Parlamentarischen Kontrollgremium des Bundestags.',
+    ],
+    leute: [
+      'Heinz Fromm (Präsident bis 2012)',
+      'Hans-Georg Maaßen (Präsident 2012 bis 2018)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'BND',
+        'Der Verfassungsschutz arbeitet im Inland, der BND im Ausland. Beide tauschen Erkenntnisse im Gemeinsamen Terrorismusabwehrzentrum aus.',
+        '2004',
+        'Wikipedia: Bundesamt für Verfassungsschutz | https://de.wikipedia.org/wiki/Bundesamt_f%C3%BCr_Verfassungsschutz',
+      ),
+    ],
+    zeitleiste: [
+      '1950: Gründung',
+      '2011: Der NSU fliegt auf, Akten werden vernichtet',
+      '2012: Rücktritt des Präsidenten',
+    ],
+    quellen: [
+      'Wikipedia: Bundesamt für Verfassungsschutz | https://de.wikipedia.org/wiki/Bundesamt_f%C3%BCr_Verfassungsschutz',
+      'Verfassungsschutz, eigene Seite | https://www.verfassungsschutz.de/',
+      'Wikipedia: Nationalsozialistischer Untergrund | https://de.wikipedia.org/wiki/Nationalsozialistischer_Untergrund',
+    ],
+    videos: ['mq6PYubNbG0'],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Bundesamt_fuer_Verfassungsschutz.jpg/960px-Bundesamt_fuer_Verfassungsschutz.jpg',
+  ),
+  KartenOrt(
+    name: 'Amazon',
+    badge: 'Amazon',
+    founded: '1994 von Jeff Bezos gegründet, Sitz in Seattle',
+    influence: 'Handel, Cloud, Daten',
+    description:
+        'Amazon begann als Buchhandel in einer Garage. Heute verkauft es fast alles und betreibt mit Amazon Web Services die größte Cloud der Welt. Ein großer Teil des Internets läuft auf ihren Rechnern, auch Dienste von Behörden und Geheimdiensten.\n\n2013 erhielt Amazon einen Auftrag der CIA über 600 Millionen Dollar für eine eigene Cloud. Die EU verhängte Strafen wegen Steuern und wegen der Art, wie Amazon Daten der Händler auf seiner Seite nutzt. Gewerkschaften kritisieren die Arbeitsbedingungen in den Lagern.',
+    category: 'tech',
+    land: 'USA',
+    lat: 47.6227,
+    lng: -122.3362,
+    jahr: 1994,
+    punkte: [
+      'Amazon Web Services erzielt den größten Teil des Gewinns.',
+      'Seit 2013 gehört Jeff Bezos auch die Zeitung „Washington Post“.',
+    ],
+    leute: [
+      'Jeff Bezos (Gründer)',
+      'Andy Jassy (Chef seit 2021)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'CIA-Zentrale',
+        'Die CIA ließ ab 2013 eine eigene Cloud von Amazon Web Services bauen.',
+        '2013',
+        'Wikipedia: Amazon | https://de.wikipedia.org/wiki/Amazon',
+      ),
+    ],
+    zeitleiste: [
+      '1994: Gründung',
+      '2006: Start von Amazon Web Services',
+      '2013: Cloud-Auftrag der CIA',
+    ],
+    quellen: [
+      'Wikipedia: Amazon | https://de.wikipedia.org/wiki/Amazon',
+      'The Atlantic: The Details About the CIA’s Deal With Amazon | https://www.theatlantic.com/technology/archive/2014/07/the-details-about-the-cias-deal-with-amazon/374632/',
+    ],
+    videos: ['JzvSQZKFHOc'],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Amazon_spheres_W.jpg/960px-Amazon_spheres_W.jpg',
+  ),
+  KartenOrt(
+    name: 'Apple Park',
+    badge: 'Apple',
+    founded: '2017 eröffnet, Sitz von Apple in Cupertino',
+    influence: 'Handys, Software, Datenschutz',
+    description:
+        'Der runde Bau in Cupertino ist der Sitz von Apple, eines der wertvollsten Unternehmen der Welt. Über das iPhone und den App Store entscheidet Apple, welche Programme Milliarden Menschen nutzen können und welchen Anteil die Entwickler abgeben müssen.\n\n2016 weigerte sich Apple, dem FBI eine Hintertür in das iPhone eines Attentäters zu bauen. Das FBI ließ das Handy dann von einer Firma knacken. Gleichzeitig zeigte sich, dass Apple in China Daten seiner Kunden auf Rechnern eines staatlichen Partners speichert. Die EU zwang Apple 2024, andere App-Läden zuzulassen.',
+    category: 'tech',
+    land: 'USA',
+    lat: 37.3356,
+    lng: -122.0092,
+    jahr: 2017,
+    punkte: [
+      'Der Ring ist rund 1,6 Kilometer lang.',
+      'Die EU-Kommission verhängte 2024 eine Strafe von 1,8 Milliarden Euro wegen Musikstreamings.',
+    ],
+    leute: [
+      'Tim Cook (Chef seit 2011)',
+      'Steve Jobs (Mitgründer, plante den Bau)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'EU-Kommission',
+        'Die Kommission verhängte 2024 eine Strafe von 1,8 Milliarden Euro wegen der Regeln im App Store.',
+        '2024',
+        'Wikipedia: Apple Park | https://de.wikipedia.org/wiki/Apple_Park',
+      ),
+    ],
+    zeitleiste: [
+      '1976: Gründung von Apple',
+      '2016: Streit mit dem FBI',
+      '2017: Einzug in den Apple Park',
+    ],
+    quellen: [
+      'Wikipedia: Apple Park | https://de.wikipedia.org/wiki/Apple_Park',
+      'EU-Kommission: Strafe gegen Apple 2024 | https://ec.europa.eu/commission/presscorner/detail/de/ip_24_1161',
+    ],
+    videos: ['2TeaEFEIYHY'],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Apple_park_cupertino_2019.jpg/960px-Apple_park_cupertino_2019.jpg',
+  ),
+  KartenOrt(
+    name: 'Palantir',
+    badge: 'Palantir',
+    founded:
+        '2003 von Peter Thiel, Alex Karp und anderen gegründet, Sitz in Denver',
+    influence: 'Datenauswertung für Polizei, Militär, Geheimdienste',
+    description:
+        'Palantir baut Programme, die riesige Datenmengen verknüpfen und durchsuchbar machen. Das erste Geld kam von In-Q-Tel, der Risikokapitalfirma der CIA. Kunden sind Armeen, Geheimdienste, Polizeien und große Konzerne.\n\nIn Deutschland nutzen Hessen, Nordrhein-Westfalen und Bayern Palantir für die Polizei. 2023 entschied das Bundesverfassungsgericht, dass die Regeln in Hessen und Hamburg zu weit gingen, weil auch Unbeteiligte erfasst werden. Die Länder mussten ihre Gesetze ändern.',
+    category: 'tech',
+    land: 'USA',
+    lat: 39.7505,
+    lng: -104.9997,
+    jahr: 2003,
+    punkte: [
+      'Der Name kommt von den sehenden Steinen aus „Der Herr der Ringe“.',
+      'Palantir lieferte der Ukraine Software für die Zielauswahl.',
+    ],
+    leute: [
+      'Peter Thiel (Mitgründer)',
+      'Alex Karp (Chef)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'CIA-Zentrale',
+        'In-Q-Tel, die Kapitalfirma der CIA, gehörte zu den ersten Geldgebern von Palantir.',
+        '2005',
+        'Wikipedia: Palantir Technologies | https://de.wikipedia.org/wiki/Palantir_Technologies',
+      ),
+    ],
+    zeitleiste: [
+      '2003: Gründung',
+      '2005: Geld von In-Q-Tel',
+      '2023: Urteil des Bundesverfassungsgerichts',
+    ],
+    quellen: [
+      'Wikipedia: Palantir Technologies | https://de.wikipedia.org/wiki/Palantir_Technologies',
+      'Bundesverfassungsgericht, Urteil vom 16. Februar 2023 | https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2023/bvg23-018.html',
+    ],
+    videos: ['vT1aw9fkd3Y'],
+    imageUrl: 'assets/images/karten/vorhang_palantir.jpg',
+  ),
+  KartenOrt(
+    name: 'OpenAI',
+    badge: 'OpenAI',
+    founded: '2015 in San Francisco gegründet',
+    influence: 'Künstliche Intelligenz',
+    description:
+        'OpenAI wurde 2015 als gemeinnützige Forschungsgruppe gegründet, unter anderem mit Geld von Elon Musk. Mit ChatGPT brachte sie 2022 die Sprach-KI zu Hunderten Millionen Menschen. Microsoft steckte mehr als zehn Milliarden Dollar in das Unternehmen.\n\nIm November 2023 setzte der Vorstand den Chef Sam Altman ab, weil er ihm nicht mehr traute. Nach fünf Tagen und dem Druck fast aller Mitarbeiter war er zurück, der Vorstand wurde ausgetauscht. Seitdem wird gestritten, ob die gemeinnützige Idee noch gilt. 2025 wurde der Geschäftsteil in eine gewinnorientierte Firma umgebaut.',
+    category: 'tech',
+    land: 'USA',
+    lat: 37.7622,
+    lng: -122.4147,
+    jahr: 2015,
+    punkte: [
+      'ChatGPT erreichte zwei Monate nach dem Start rund 100 Millionen Nutzer.',
+      'Elon Musk klagte 2024 gegen OpenAI.',
+    ],
+    leute: [
+      'Sam Altman (Chef)',
+      'Ilya Sutskever (Mitgründer, ging 2024)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Microsoft',
+        'Microsoft investierte ab 2019 mehr als zehn Milliarden Dollar in OpenAI.',
+        '2019',
+        'Wikipedia: OpenAI | https://de.wikipedia.org/wiki/OpenAI',
+      ),
+      KartenVerbindung(
+        'The New York Times',
+        'Die Zeitung verklagte OpenAI 2023 wegen der Nutzung ihrer Artikel zum Training.',
+        '2023',
+        'Wikipedia: The New York Times | https://de.wikipedia.org/wiki/The_New_York_Times',
+      ),
+    ],
+    zeitleiste: [
+      '2015: Gründung',
+      '2022: Start von ChatGPT',
+      '2023: Altman fünf Tage abgesetzt',
+    ],
+    quellen: [
+      'Wikipedia: OpenAI | https://de.wikipedia.org/wiki/OpenAI',
+      'Reuters: OpenAI’s board ousts Altman | https://www.reuters.com/technology/openai-ceo-sam-altman-step-down-2023-11-17/',
+    ],
+    videos: ['lC86fyXgQxQ'],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Pioneer_Building%2C_San_Francisco_%282019%29_-1.jpg/960px-Pioneer_Building%2C_San_Francisco_%282019%29_-1.jpg',
+  ),
+  KartenOrt(
+    name: 'The New York Times',
+    badge: 'NYT',
+    founded: '1851 in New York gegründet',
+    influence: 'Zeitung, Recherche, Meinung',
+    description:
+        'Die New York Times gilt als einflussreichste Zeitung der USA. Seit 1896 gehört sie der Familie Ochs-Sulzberger, die über besondere Aktien die Kontrolle behält. Rund zehn Millionen Menschen bezahlen für sie, die meisten im Netz.\n\n1971 druckte sie die Pentagon-Papiere, geheime Akten über den Vietnamkrieg. Die Regierung zog vor Gericht und verlor. 2003 aber berichtete sie über angebliche Massenvernichtungswaffen im Irak, die es nicht gab, und entschuldigte sich später bei ihren Lesern. Beides gehört zur Geschichte der Zeitung.',
+    category: 'media',
+    land: 'USA',
+    lat: 40.7561,
+    lng: -73.99,
+    jahr: 1851,
+    punkte: [
+      'Die Zeitung hat mehr als 130 Pulitzer-Preise gewonnen.',
+      'Sie verklagte 2023 OpenAI und Microsoft wegen der Nutzung ihrer Texte für KI.',
+    ],
+    leute: [
+      'A. G. Sulzberger (Herausgeber seit 2018)',
+      'Judith Miller (Reporterin der Irak-Berichte)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'OpenAI',
+        'Die Zeitung verklagte OpenAI 2023 wegen der Nutzung ihrer Artikel zum Training.',
+        '2023',
+        'Wikipedia: The New York Times | https://de.wikipedia.org/wiki/The_New_York_Times',
+      ),
+    ],
+    zeitleiste: [
+      '1851: Gründung',
+      '1971: Pentagon-Papiere',
+      '2004: Entschuldigung wegen der Irak-Berichte',
+    ],
+    quellen: [
+      'Wikipedia: The New York Times | https://de.wikipedia.org/wiki/The_New_York_Times',
+      'NYT: From the Editors, The Times and Iraq (2004) | https://www.nytimes.com/2004/05/26/world/from-the-editors-the-times-and-iraq.html',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/The_New_York_Times_building_2.jpg/960px-The_New_York_Times_building_2.jpg',
+  ),
+  KartenOrt(
+    name: 'Al Jazeera',
+    badge: 'Al Jazeera',
+    founded: '1996 in Doha gegründet',
+    influence: 'Fernsehen, arabische Welt',
+    description:
+        'Al Jazeera war der erste arabische Nachrichtensender, der offen über Regierungen der Region berichtete. Bezahlt wird er vom Emir von Katar. Weltweit bekannt wurde er nach 2001 durch Videos von Osama bin Laden und durch Bilder aus dem Irakkrieg.\n\nNachbarländer wie Saudi-Arabien forderten 2017 die Schließung des Senders. Kritiker sagen, er berichte hart über andere, aber nicht über Katar selbst. Israel verbot den Sender 2024. Journalistenverbände verurteilten das Verbot und zählten mehrere getötete Reporter des Senders in Gaza.',
+    category: 'media',
+    land: 'Katar',
+    lat: 25.2819,
+    lng: 51.5175,
+    jahr: 1996,
+    punkte: [
+      'Der Sender sendet auf Arabisch und Englisch.',
+      'Katar ist Eigentümer, die Redaktion nennt sich unabhängig.',
+    ],
+    leute: [
+      'Hamad bin Chalifa Al Thani (Emir, gründete den Sender)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'BBC',
+        'Viele der ersten Mitarbeiter kamen 1996 vom eingestellten arabischen Fernsehen der BBC.',
+        '1996',
+        'Wikipedia: Al Jazeera | https://de.wikipedia.org/wiki/Al_Jazeera',
+      ),
+    ],
+    zeitleiste: [
+      '1996: Sendestart',
+      '2006: Englischer Kanal',
+      '2017: Nachbarländer fordern die Schließung',
+      '2024: Verbot in Israel',
+    ],
+    quellen: [
+      'Wikipedia: Al Jazeera | https://de.wikipedia.org/wiki/Al_Jazeera',
+      'Reporter ohne Grenzen zu Al Jazeera | https://rsf.org/en/',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Al_Jazeera_English_Newsdesk.jpg/960px-Al_Jazeera_English_Newsdesk.jpg',
+  ),
+  KartenOrt(
+    name: 'Agence France-Presse',
+    badge: 'AFP',
+    founded: '1835 als Agentur Havas in Paris gegründet',
+    influence: 'Nachrichten, Fotos, Faktencheck',
+    description:
+        'Die AFP ist nach Reuters und AP die dritte große Nachrichtenagentur der Welt. Ihre Meldungen und Fotos erscheinen täglich in Tausenden Zeitungen. Sie geht auf Charles-Louis Havas zurück, der 1835 die erste Agentur der Welt gründete.\n\nNach einem Gesetz von 1957 darf der Staat die AFP nicht lenken, er bezahlt aber einen großen Teil ihrer Kosten. Die Agentur betreibt eines der größten Faktencheck-Teams der Welt. Wer ihr folgt, sollte wissen, dass Faktenchecks dort von Journalisten kommen, die selbst Fehler machen können.',
+    category: 'media',
+    land: 'Frankreich',
+    lat: 48.8686,
+    lng: 2.3417,
+    jahr: 1835,
+    punkte: [
+      'Die AFP hat Büros in rund 150 Ländern.',
+      'Der deutsche Dienst sitzt in Berlin.',
+    ],
+    leute: [
+      'Charles-Louis Havas (Gründer)',
+      'Fabrice Fries (Präsident seit 2018)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Reuters',
+        'Reuters, AP und AFP liefern gemeinsam den größten Teil der Auslandsmeldungen in den Zeitungen der Welt.',
+        '1944',
+        'Wikipedia: Agence France-Presse | https://de.wikipedia.org/wiki/Agence_France-Presse',
+      ),
+      KartenVerbindung(
+        'Associated Press',
+        'AP, Reuters und AFP gelten als die drei Weltagenturen.',
+        '1944',
+        'Wikipedia: Agence France-Presse | https://de.wikipedia.org/wiki/Agence_France-Presse',
+      ),
+    ],
+    zeitleiste: [
+      '1835: Agentur Havas',
+      '1944: Neugründung als AFP',
+      '1957: Gesetz zur Unabhängigkeit',
+    ],
+    quellen: [
+      'Wikipedia: Agence France-Presse | https://de.wikipedia.org/wiki/Agence_France-Presse',
+      'AFP: Statut von 1957 | https://www.afp.com/de/die-agentur/ueber-afp',
+    ],
+    imageUrl: 'assets/images/karten/vorhang_agence_france_presse.jpg',
+  ),
+  KartenOrt(
+    name: 'Stanford University',
+    badge: 'Stanford',
+    founded: '1891 von Leland und Jane Stanford eröffnet',
+    influence: 'Technik, Silicon Valley, Gründer',
+    description:
+        'Stanford ist die Hochschule des Silicon Valley. Aus ihr gingen Google, Hewlett-Packard, Yahoo und Instagram hervor. Viele Risikokapitalgeber sitzen in der Sand Hill Road gleich neben dem Gelände.\n\nZur Stanford gehört auch die Hoover Institution, eine einflussreiche Denkfabrik. Das Stanford Research Institute forschte im Kalten Krieg für das Militär, auch zur Fernwahrnehmung. Es trennte sich 1970 nach Protesten gegen den Vietnamkrieg von der Universität.',
+    category: 'edu',
+    land: 'USA',
+    lat: 37.4289,
+    lng: -122.1694,
+    jahr: 1891,
+    punkte: [
+      'Google entstand 1998 aus einem Forschungsprojekt von zwei Doktoranden in Stanford.',
+      'Die Hochschule besitzt ein Stiftungsvermögen von über 35 Milliarden Dollar.',
+    ],
+    leute: [
+      'Larry Page und Sergey Brin (Doktoranden, gründeten Google)',
+      'Frederick Terman (Professor, Vater des Silicon Valley)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Hoover Institution',
+        'Die Hoover Institution ist Teil der Stanford University und hat ihren Turm auf dem Gelände.',
+        '1919',
+        'Wikipedia: Stanford University | https://de.wikipedia.org/wiki/Stanford_University',
+      ),
+      KartenVerbindung(
+        'Googleplex',
+        'Google entstand aus dem Forschungsprojekt zweier Doktoranden in Stanford.',
+        '1998',
+        'Wikipedia: Stanford University | https://de.wikipedia.org/wiki/Stanford_University',
+      ),
+    ],
+    zeitleiste: [
+      '1891: Eröffnung',
+      '1939: Hewlett-Packard entsteht in einer Garage in Palo Alto',
+      '1998: Google wird gegründet',
+    ],
+    quellen: [
+      'Wikipedia: Stanford University | https://de.wikipedia.org/wiki/Stanford_University',
+      'Stanford University, Geschichte | https://www.stanford.edu/about/history/',
+    ],
+    videos: ['u3y9s1IJ0eE'],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Les-bourgeois-de-Calais.jpg/960px-Les-bourgeois-de-Calais.jpg',
+  ),
+  KartenOrt(
+    name: 'Massachusetts Institute of Technology',
+    videos: [
+      'TZgCC6SYh_o',
+    ],
+    badge: 'MIT',
+    founded: '1861 gegründet, Cambridge bei Boston',
+    influence: 'Technik, Rüstung, Forschung',
+    description:
+        'Das MIT gilt als eine der besten technischen Hochschulen der Welt. Im Zweiten Weltkrieg entwickelte das Radiation Laboratory dort das Radar, später entstanden hier wichtige Teile der Computer- und Raketentechnik. Das Lincoln Laboratory forscht bis heute für das Pentagon.\n\n2019 wurde bekannt, dass das Media Lab Geld von Jeffrey Epstein angenommen und verschleiert hatte, auch nach seiner ersten Verurteilung. Der Leiter Joi Ito trat zurück. Eine Untersuchung der Hochschule bestätigte die Spenden.',
+    category: 'edu',
+    land: 'USA',
+    lat: 42.3589,
+    lng: -71.0928,
+    jahr: 1861,
+    punkte: [
+      'Das MIT hat mehr als 100 Nobelpreisträger hervorgebracht oder beschäftigt.',
+      'Die Untersuchung zu Epstein wurde 2020 veröffentlicht.',
+    ],
+    leute: [
+      'Joi Ito (Leiter des Media Lab, trat 2019 zurück)',
+      'Vannevar Bush (Professor, plante die Kriegsforschung)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'DARPA',
+        'Viele Forschungsprojekte des MIT werden seit den 1960er-Jahren von der DARPA bezahlt.',
+        '1963',
+        'Wikipedia: Massachusetts Institute of Technology | https://de.wikipedia.org/wiki/Massachusetts_Institute_of_Technology',
+      ),
+      KartenVerbindung(
+        'Harvard Kennedy School',
+        'MIT und Harvard liegen in Cambridge nur zwei Kilometer auseinander und forschen oft gemeinsam.',
+        '1861',
+        'Wikipedia: Massachusetts Institute of Technology | https://de.wikipedia.org/wiki/Massachusetts_Institute_of_Technology',
+      ),
+    ],
+    zeitleiste: [
+      '1861: Gründung',
+      '1940: Radiation Laboratory',
+      '2019: Spenden Epsteins werden bekannt',
+    ],
+    quellen: [
+      'Wikipedia: Massachusetts Institute of Technology | https://de.wikipedia.org/wiki/Massachusetts_Institute_of_Technology',
+      'MIT: Bericht zu den Epstein-Spenden 2020 | https://news.mit.edu/2020/goodwin-procter-report-mit-epstein-0110',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/MIT_Dome_night1_Edit.jpg/960px-MIT_Dome_night1_Edit.jpg',
+  ),
+  KartenOrt(
+    name: 'Konrad-Adenauer-Stiftung',
+    videos: [
+      'cBvIZkk_1hg',
+    ],
+    badge: 'KAS',
+    founded: '1955 gegründet, Sitz in Sankt Augustin und Berlin',
+    influence: 'Politische Bildung, Auslandsbüros',
+    description:
+        'Die Konrad-Adenauer-Stiftung steht der CDU nahe. Wie die anderen Parteistiftungen bekommt sie fast ihr ganzes Geld vom Bund, zusammen mehr als 600 Millionen Euro im Jahr. Sie bietet Seminare an, vergibt Stipendien und unterhält Büros in rund 100 Ländern.\n\nWeil die Stiftungen so viel Steuergeld erhalten, entschied das Bundesverfassungsgericht 2023, dass dafür ein eigenes Gesetz nötig ist. Kritiker sehen in den Auslandsbüros eine Art zweite Außenpolitik der Parteien. Die Stiftungen sagen, sie stärkten Demokratie und Rechtsstaat.',
+    category: 'thinktank',
+    land: 'Deutschland',
+    lat: 50.77,
+    lng: 7.1867,
+    jahr: 1955,
+    punkte: [
+      'Die Stiftung betreibt das Archiv für Christlich-Demokratische Politik.',
+      'Ihr Nachbar in Berlin ist die Friedrich-Ebert-Stiftung der SPD.',
+    ],
+    leute: [
+      'Norbert Lammert (Vorsitzender seit 2018)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Atlantik-Brücke',
+        'Mehrere Vorsitzende der Atlantik-Brücke kamen aus der CDU und dem Umfeld der Stiftung.',
+        '2009',
+        'Wikipedia: Konrad-Adenauer-Stiftung | https://de.wikipedia.org/wiki/Konrad-Adenauer-Stiftung',
+      ),
+    ],
+    zeitleiste: [
+      '1955: Gründung',
+      '1964: Name Konrad-Adenauer-Stiftung',
+      '2023: Urteil zur Finanzierung',
+    ],
+    quellen: [
+      'Wikipedia: Konrad-Adenauer-Stiftung | https://de.wikipedia.org/wiki/Konrad-Adenauer-Stiftung',
+      'Bundesverfassungsgericht zu den Parteistiftungen 2023 | https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2023/bvg23-018.html',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Konrad-Adenauer-Stiftung_Ostseite.jpg/960px-Konrad-Adenauer-Stiftung_Ostseite.jpg',
+  ),
+  KartenOrt(
+    name: 'Stiftung Wissenschaft und Politik',
+    videos: [
+      'O3oq9yQ3YrY',
+    ],
+    badge: 'SWP',
+    founded: '1962 gegründet, Sitz in Berlin',
+    influence: 'Beratung von Bundestag und Regierung',
+    description:
+        'Die SWP ist die größte außenpolitische Denkfabrik Deutschlands. Sie wird fast ganz vom Kanzleramt bezahlt und berät Bundestag und Ministerien. Ihre Studien zu Russland, China oder dem Nahen Osten sind frei im Netz lesbar.\n\nGegründet wurde sie 1962 mit Unterstützung des Bundesnachrichtendienstes, was lange kaum bekannt war. Heute arbeiten rund 200 Menschen für sie. Kritiker sagen, eine vom Staat bezahlte Denkfabrik könne der Regierung kaum widersprechen. Die SWP verweist auf ihre wissenschaftliche Freiheit.',
+    category: 'thinktank',
+    land: 'Deutschland',
+    lat: 52.4982,
+    lng: 13.3215,
+    jahr: 1962,
+    punkte: [
+      'Bis 2001 saß die Stiftung in Ebenhausen bei München.',
+      'Ihre Studien erscheinen auf Deutsch und Englisch.',
+    ],
+    leute: [
+      'Klaus Ritter (Gründungsdirektor)',
+      'Stefan Mair (Direktor seit 2020)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'BND',
+        'Die Gründung der SWP 1962 wurde vom BND unterstützt, ihr erster Direktor kam aus seinem Umfeld.',
+        '1962',
+        'Wikipedia: Stiftung Wissenschaft und Politik | https://de.wikipedia.org/wiki/Stiftung_Wissenschaft_und_Politik',
+      ),
+    ],
+    zeitleiste: [
+      '1962: Gründung',
+      '2001: Umzug nach Berlin',
+    ],
+    quellen: [
+      'Wikipedia: Stiftung Wissenschaft und Politik | https://de.wikipedia.org/wiki/Stiftung_Wissenschaft_und_Politik',
+      'SWP, eigene Seite | https://www.swp-berlin.org/',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Stiftung_Wissenschaft_und_Politik_Berlin.jpg/960px-Stiftung_Wissenschaft_und_Politik_Berlin.jpg',
+  ),
+  KartenOrt(
+    name: 'Münchner Sicherheitskonferenz',
+    badge: 'MSC',
+    founded:
+        '1963 von Ewald-Heinrich von Kleist gegründet, Hotel Bayerischer Hof',
+    influence: 'Sicherheit, Militär, Diplomatie',
+    description:
+        'Jeden Februar treffen sich im Hotel Bayerischer Hof Staatschefs, Minister, Militärs und Fachleute. Die Konferenz fasst keine Beschlüsse, aber dort werden Reden gehalten, die die Welt aufhorchen lassen.\n\n2007 warf Wladimir Putin dem Westen in München vor, die Welt allein bestimmen zu wollen. Die Rede gilt rückblickend als Wendepunkt. 2025 kritisierte der US-Vizepräsident J. D. Vance an gleicher Stelle die Europäer. Vor dem Hotel demonstrieren jedes Jahr Tausende gegen die Konferenz.',
+    category: 'thinktank',
+    land: 'Deutschland',
+    lat: 48.1446,
+    lng: 11.5678,
+    jahr: 1963,
+    punkte: [
+      'Rund 450 Gäste nehmen teil.',
+      'Die Konferenz wird zum großen Teil von Firmen und dem Bund bezahlt.',
+    ],
+    leute: [
+      'Ewald-Heinrich von Kleist (Gründer)',
+      'Wolfgang Ischinger (Leiter 2008 bis 2022)',
+      'Christoph Heusgen (Leiter seit 2022)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'NATO-Hauptquartier',
+        'Der Generalsekretär der NATO spricht fast jedes Jahr auf der Konferenz.',
+        '1963',
+        'Wikipedia: Münchner Sicherheitskonferenz | https://de.wikipedia.org/wiki/M%C3%BCnchner_Sicherheitskonferenz',
+      ),
+    ],
+    zeitleiste: [
+      '1963: Erste Wehrkundetagung',
+      '2007: Rede Putins',
+      '2025: Rede von J. D. Vance',
+    ],
+    quellen: [
+      'Wikipedia: Münchner Sicherheitskonferenz | https://de.wikipedia.org/wiki/M%C3%BCnchner_Sicherheitskonferenz',
+      'MSC, eigene Seite | https://securityconference.org/',
+    ],
+    videos: ['27aA5WaLEl8'],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/MSC_Hotel_Bayerischer_Hof_2010.jpg/960px-MSC_Hotel_Bayerischer_Hof_2010.jpg',
+  ),
+  KartenOrt(
+    name: 'OECD',
+    badge: 'OECD',
+    founded: '1961 gegründet, Sitz im Château de la Muette in Paris',
+    influence: 'Wirtschaft, Bildung, Steuern',
+    description:
+        'Die OECD ist ein Zusammenschluss von 38 meist reichen Ländern. Sie sammelt Zahlen, vergleicht und gibt Empfehlungen, die die Länder oft übernehmen. Bekannt ist sie vielen durch PISA, den Test, der seit 2000 die Leistungen von Schülern vergleicht.\n\nDer „PISA-Schock“ 2001 veränderte die deutsche Schulpolitik. Ein anderes großes Projekt ist die weltweite Mindeststeuer für Konzerne von 15 Prozent, auf die sich 2021 rund 140 Länder einigten. Kritiker sagen, eine Organisation ohne Wähler bestimme so über Schulen und Steuern mit.',
+    category: 'thinktank',
+    land: 'Frankreich',
+    lat: 48.8619,
+    lng: 2.2696,
+    jahr: 1961,
+    punkte: [
+      'Die OECD ging aus der Organisation für den Marshallplan hervor.',
+      'Deutschland ist seit 1961 Mitglied.',
+    ],
+    leute: [
+      'Mathias Cormann (Generalsekretär seit 2021)',
+      'Andreas Schleicher (Leiter von PISA)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Internationaler Währungsfonds',
+        'IWF und OECD arbeiten bei Wirtschaftszahlen und Steuerfragen zusammen.',
+        '1961',
+        'Wikipedia: Organisation für wirtschaftliche Zusammenarbeit und Entwicklung | https://de.wikipedia.org/wiki/Organisation_f%C3%BCr_wirtschaftliche_Zusammenarbeit_und_Entwicklung',
+      ),
+    ],
+    zeitleiste: [
+      '1948: Vorläufer für den Marshallplan',
+      '1961: Gründung',
+      '2001: Erste PISA-Ergebnisse',
+      '2021: Einigung auf die Mindeststeuer',
+    ],
+    quellen: [
+      'Wikipedia: Organisation für wirtschaftliche Zusammenarbeit und Entwicklung | https://de.wikipedia.org/wiki/Organisation_f%C3%BCr_wirtschaftliche_Zusammenarbeit_und_Entwicklung',
+      'OECD: Mindeststeuer | https://www.oecd.org/tax/beps/',
+    ],
+    videos: ['gag0KWrlRy4'],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Ch%C3%A2teau_de_la_Muette%2C_Paris_2012.jpg/960px-Ch%C3%A2teau_de_la_Muette%2C_Paris_2012.jpg',
+  ),
+  KartenOrt(
+    name: 'Welthandelsorganisation',
+    badge: 'WTO',
+    founded: '1995 gegründet, Sitz im Centre William Rappard in Genf',
+    influence: 'Handel, Zölle, Streitschlichtung',
+    description:
+        'Die WTO legt die Regeln für den Welthandel fest und schlichtet Streit zwischen Ländern. 166 Länder sind Mitglied. Beschlüsse brauchen die Zustimmung aller, deshalb geht es oft nur langsam voran.\n\n1999 legten Proteste in Seattle eine Konferenz lahm, sie gelten als Beginn der Bewegung gegen die Globalisierung. Seit 2019 ist das Berufungsgericht der WTO nicht mehr arbeitsfähig, weil die USA keine neuen Richter zulassen. Damit fehlt dem Welthandel die letzte Instanz.',
+    category: 'finance',
+    land: 'Schweiz',
+    lat: 46.2242,
+    lng: 6.1494,
+    jahr: 1995,
+    punkte: [
+      'China trat 2001 bei.',
+      'Das Gebäude in Genf beherbergte früher das Internationale Arbeitsamt.',
+    ],
+    leute: [
+      'Ngozi Okonjo-Iweala (Generaldirektorin seit 2021)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Weltbank',
+        'WTO, Weltbank und IWF stimmen sich seit 1996 in Handelsfragen ab.',
+        '1996',
+        'Wikipedia: Welthandelsorganisation | https://de.wikipedia.org/wiki/Welthandelsorganisation',
+      ),
+    ],
+    zeitleiste: [
+      '1947: Vorläufer GATT',
+      '1995: Gründung',
+      '1999: Proteste in Seattle',
+      '2019: Berufungsgericht steht still',
+    ],
+    quellen: [
+      'Wikipedia: Welthandelsorganisation | https://de.wikipedia.org/wiki/Welthandelsorganisation',
+      'WTO, eigene Seite | https://www.wto.org/',
+    ],
+    videos: ['YQ3QE1hcAHM'],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Centre_William-Rappard_1.jpg/960px-Centre_William-Rappard_1.jpg',
+  ),
+  KartenOrt(
+    name: 'Ökumenischer Rat der Kirchen',
+    videos: [
+      'D7R_cjngFI4',
+    ],
+    badge: 'ÖRK',
+    founded: '1948 in Amsterdam gegründet, Sitz in Genf',
+    influence: 'Kirchen, Frieden, Entwicklung',
+    description:
+        'Im Ökumenischen Rat sind rund 350 Kirchen verbunden, darunter Protestanten, Orthodoxe und Anglikaner. Zusammen vertreten sie mehr als 580 Millionen Christen. Die katholische Kirche ist nicht Mitglied, arbeitet aber in Ausschüssen mit.\n\nIm Kalten Krieg geriet der Rat in Streit, weil er mit seinem Programm gegen Rassismus auch Befreiungsbewegungen im südlichen Afrika unterstützte. Kritiker warfen ihm vor, Gewalt zu fördern. Der Rat sagte, das Geld sei für Schulen und Krankenhäuser bestimmt gewesen.',
+    category: 'religion',
+    land: 'Schweiz',
+    lat: 46.2297,
+    lng: 6.1283,
+    jahr: 1948,
+    punkte: [
+      'Die Vollversammlung tritt etwa alle acht Jahre zusammen, 2022 war sie in Karlsruhe.',
+      'Die russisch-orthodoxe Kirche ist trotz des Krieges weiter Mitglied.',
+    ],
+    leute: [
+      'Jerry Pillay (Generalsekretär seit 2023)',
+      'Willem Visser ’t Hooft (erster Generalsekretär)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Vatikan',
+        'Der Vatikan ist nicht Mitglied, entsendet aber seit 1968 Theologen in die Kommission für Glauben und Kirchenverfassung.',
+        '1968',
+        'Wikipedia: Ökumenischer Rat der Kirchen | https://de.wikipedia.org/wiki/%C3%96kumenischer_Rat_der_Kirchen',
+      ),
+    ],
+    zeitleiste: [
+      '1948: Gründung in Amsterdam',
+      '1969: Programm gegen Rassismus',
+      '2022: Vollversammlung in Karlsruhe',
+    ],
+    quellen: [
+      'Wikipedia: Ökumenischer Rat der Kirchen | https://de.wikipedia.org/wiki/%C3%96kumenischer_Rat_der_Kirchen',
+      'ÖRK, eigene Seite | https://www.oikoumene.org/de',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/World_Council_of_Churches_Headquarters-05.jpg/960px-World_Council_of_Churches_Headquarters-05.jpg',
+  ),
+  KartenOrt(
+    name: 'Al-Azhar',
+    badge: 'Al-Azhar',
+    founded: '972 als Moschee in Kairo gegründet',
+    influence: 'Sunnitische Lehre, Rechtsgutachten',
+    description:
+        'Die Al-Azhar ist eine der ältesten Hochschulen der Welt und die wichtigste Lehrstätte des sunnitischen Islam. Ihre Gelehrten geben Rechtsgutachten, die von Marokko bis Indonesien gelesen werden. Studenten aus mehr als hundert Ländern lernen hier.\n\nDer Großscheich wird vom ägyptischen Präsidenten ernannt. Deshalb fragen Beobachter, wie frei die Al-Azhar vom Staat ist. 2019 unterzeichnete Großscheich Ahmad al-Tayyeb mit Papst Franziskus in Abu Dhabi ein Dokument über die Brüderlichkeit aller Menschen.',
+    category: 'religion',
+    land: 'Ägypten',
+    lat: 30.0458,
+    lng: 31.2625,
+    jahr: 972,
+    punkte: [
+      'Rund 300.000 Menschen studieren an der Universität.',
+      'Die Moschee wurde von den Fatimiden gebaut.',
+    ],
+    leute: [
+      'Ahmad al-Tayyeb (Großscheich seit 2010)',
+    ],
+    verbindungen: [
+      KartenVerbindung(
+        'Vatikan',
+        'Großscheich al-Tayyeb und Papst Franziskus unterzeichneten 2019 gemeinsam das Dokument über die Brüderlichkeit.',
+        '2019',
+        'Wikipedia: Azhar (Ägypten) | https://de.wikipedia.org/wiki/Azhar_(%C3%84gypten)',
+      ),
+    ],
+    zeitleiste: [
+      '972: Gründung der Moschee',
+      '1961: Umbau zur staatlichen Universität',
+      '2019: Erklärung mit Papst Franziskus',
+    ],
+    quellen: [
+      'Wikipedia: Azhar (Ägypten) | https://de.wikipedia.org/wiki/Azhar_(%C3%84gypten)',
+      'Vatikan: Dokument über die Brüderlichkeit 2019 | https://www.vatican.va/content/francesco/de/travels/2019/outside/documents/papa-francesco_20190204_documento-fratellanza-umana.html',
+    ],
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/AlAzhar_Mosque.jpg/960px-AlAzhar_Mosque.jpg',
   ),
 ];
