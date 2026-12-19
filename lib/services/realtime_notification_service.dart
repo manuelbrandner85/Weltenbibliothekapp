@@ -19,6 +19,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../models/energie_profile.dart';
 import 'activity_log_service.dart';
 import 'supabase_service.dart';
 import 'unified_profile_service.dart';
@@ -47,6 +48,11 @@ class RealtimeNotificationService {
   final _controller = StreamController<InAppNotification>.broadcast();
   StreamSubscription<ActivityEvent>? _activitySub;
   RealtimeChannel? _channel;
+  StreamSubscription<EnergieProfile?>? _profileSub;
+
+  /// Identity the current channel is subscribed for (null = none).
+  String? _subscribedUserId;
+  Future<void> _resubscribe = Future<void>.value();
 
   Stream<InAppNotification> get stream => _controller.stream;
 
@@ -61,6 +67,15 @@ class RealtimeNotificationService {
 
     // 2) Supabase Realtime fuer notification_queue (server-getriggert).
     await _subscribeQueue();
+
+    // 3) The profile is often not loaded yet at start (or the id changes
+    //    after login/restore): (re)subscribe whenever the identity changes.
+    _profileSub = UnifiedProfileService.instance.stream.listen((profile) {
+      final id = profile?.userId;
+      if (id == _subscribedUserId) return;
+      // Serialise resubscribes so two quick profile events cannot race.
+      _resubscribe = _resubscribe.then((_) => _subscribeQueue());
+    });
   }
 
   void _onActivity(ActivityEvent evt) {
@@ -118,12 +133,27 @@ class RealtimeNotificationService {
     // legacy_user_id (InvisibleAuth, beginnt mit 'user_'). UnifiedProfile.userId
     // enthaelt eines von beiden.
     final userId = UnifiedProfileService.instance.userId;
+    if (userId == _subscribedUserId && _channel != null) return;
+
+    // Identity changed (or gone): drop the old channel first.
+    final old = _channel;
+    _channel = null;
+    _subscribedUserId = null;
+    if (old != null) {
+      try {
+        await old.unsubscribe();
+      } catch (e) {
+        if (kDebugMode) debugPrint('⚠️ Realtime-Queue unsubscribe: $e');
+      }
+    }
+
     if (userId == null || userId.isEmpty) {
       if (kDebugMode) {
-        debugPrint('🔔 Realtime-Queue: keine Identität -- skip subscribe');
+        debugPrint('🔔 Realtime-Queue: keine Identität -- warte auf Profil');
       }
       return;
     }
+    _subscribedUserId = userId;
 
     // Heuristik: InvisibleAuth-IDs starten mit 'user_<ts>_<rand>'.
     // Echte UUIDs haben Bindestriche (8-4-4-4-12).
@@ -162,6 +192,7 @@ class RealtimeNotificationService {
         debugPrint('🔔 Realtime-Queue subscribed via $filterColumn=$keyValue');
       }
     } catch (e) {
+      _subscribedUserId = null;
       if (kDebugMode) debugPrint('⚠️ Realtime-Queue subscribe failed: $e');
     }
   }
@@ -188,6 +219,7 @@ class RealtimeNotificationService {
 
   void dispose() {
     _activitySub?.cancel();
+    _profileSub?.cancel();
     _channel?.unsubscribe();
     _controller.close();
   }

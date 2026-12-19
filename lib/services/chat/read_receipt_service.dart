@@ -53,12 +53,20 @@ class ReadReceiptService extends ChangeNotifier {
     }
   }
 
+  /// Bumped on every room switch / leave. Async work started for an older
+  /// generation must not touch the state of the current room.
+  int _generation = 0;
+
   /// Aktiven Raum wechseln. Lädt den initialen Snapshot, abonniert
   /// Realtime-Inserts/Updates.
   Future<void> watchRoom(String roomId) async {
     if (_roomId == roomId && _channel != null) return;
-    await _disposeChannel();
+    final gen = ++_generation;
     _roomId = roomId;
+    _byUser.clear();
+    notifyListeners();
+    await _disposeChannel();
+    if (gen != _generation) return; // switched again meanwhile
 
     // Initial-Snapshot
     try {
@@ -66,6 +74,7 @@ class ReadReceiptService extends ChangeNotifier {
           .from('chat_read_receipts')
           .select('user_id,last_read_at')
           .eq('room_id', roomId);
+      if (gen != _generation || _roomId != roomId) return;
       _byUser.clear();
       for (final r in List<Map<String, dynamic>>.from(rows)) {
         final uid = r['user_id']?.toString();
@@ -76,6 +85,7 @@ class ReadReceiptService extends ChangeNotifier {
     } catch (e) {
       if (kDebugMode) debugPrint('[ReadReceipt] initial load error: $e');
     }
+    if (gen != _generation || _roomId != roomId) return;
 
     // Realtime-Stream
     final ch = _client.channel('chat_read_receipts_$roomId');
@@ -89,7 +99,12 @@ class ReadReceiptService extends ChangeNotifier {
         value: roomId,
       ),
       callback: (payload) {
+        // Late events of an old channel must not leak into the new room.
+        if (gen != _generation || _roomId != roomId) return;
         final rec = payload.newRecord;
+        if (rec['room_id'] != null && rec['room_id'].toString() != roomId) {
+          return;
+        }
         final uid = rec['user_id']?.toString();
         final ts = DateTime.tryParse(rec['last_read_at']?.toString() ?? '');
         if (uid != null && ts != null) _apply(uid, ts);
@@ -107,8 +122,9 @@ class ReadReceiptService extends ChangeNotifier {
     DateTime? at,
   }) async {
     final ts = (at ?? DateTime.now().toUtc()).toUtc();
-    // Lokal sofort reflektieren, damit eigene UI nicht auf Roundtrip wartet.
-    _apply(userId, ts);
+    // Lokal sofort reflektieren, damit eigene UI nicht auf Roundtrip wartet
+    // (only for the room that is shown right now).
+    if (roomId == _roomId) _apply(userId, ts);
     try {
       await _client.from('chat_read_receipts').upsert(
         <String, dynamic>{
@@ -138,8 +154,9 @@ class ReadReceiptService extends ChangeNotifier {
   }
 
   Future<void> leave() async {
-    await _disposeChannel();
+    _generation++;
     _roomId = null;
+    await _disposeChannel();
     _byUser.clear();
     notifyListeners();
   }

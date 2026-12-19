@@ -3,6 +3,7 @@
 library;
 
 import 'dart:async';
+import 'dart:math' show Random;
 import '../config/api_config.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -115,13 +116,18 @@ class AnonymousCloudSyncService {
     }
   }
 
-  /// Generate random string
-  String _generateRandomString(int length) {
+  static final Random _secureRandom = Random.secure();
+
+  /// Generate random string (same alphabet and length as before, so existing
+  /// device ids and backup codes keep their format).
+  String _generateRandomString(int length) =>
+      generateRandomString(length, _secureRandom);
+
+  @visibleForTesting
+  static String generateRandomString(int length, Random random) {
     const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
-    return List.generate(
-        length,
-        (index) => chars[(DateTime.now().millisecondsSinceEpoch + index) %
-            chars.length]).join();
+    return List.generate(length, (_) => chars[random.nextInt(chars.length)])
+        .join();
   }
 
   /// Load last sync time from storage

@@ -61,6 +61,14 @@ class ServiceManager {
   final StreamController<ServiceInitEvent> _eventController =
       StreamController<ServiceInitEvent>.broadcast();
 
+  final Set<String> _degradedServices = <String>{};
+
+  /// Critical services that failed or timed out at start (app runs degraded).
+  Set<String> get degradedServices => Set.unmodifiable(_degradedServices);
+
+  /// True when the app had to start without a fully ready local storage.
+  bool get isDegraded => _degradedServices.isNotEmpty;
+
   /// Get service initialization state
   bool get criticalServicesReady => _criticalServicesInitialized;
   bool get backgroundServicesInitializing => _backgroundServicesInitializing;
@@ -90,24 +98,24 @@ class ServiceManager {
     try {
       // StorageService - Required for all data persistence
       // ✅ ANDROID FIX: Reduzierter Timeout für schnelleren Start
-      await _initializeService(
+      // Slow devices (first start, storage migration) can need more than a
+      // few seconds. A failure or timeout no longer aborts the app start:
+      // the app continues in degraded mode and the UI shows a hint.
+      await _initializeCriticalOrDegrade(
         'StorageService',
         () async {
           await StorageService().init();
         },
-        critical: true,
-        timeout:
-            const Duration(seconds: 5), // ✅ Erhöht von 2s auf 5s für Android
+        timeout: const Duration(seconds: 15),
       );
 
       // 💬 LocalChatStorageService - Offline-First Chat (NEW)
-      await _initializeService(
+      await _initializeCriticalOrDegrade(
         'LocalChatStorageService',
         () async {
           await LocalChatStorageService().initialize();
         },
-        critical: true,
-        timeout: const Duration(seconds: 2),
+        timeout: const Duration(seconds: 8),
       );
 
       // 🪪 UnifiedProfileService - One profile fuer alle Welten (v95)
@@ -168,7 +176,40 @@ class ServiceManager {
       if (kDebugMode) {
         debugPrint('StackTrace: $stackTrace');
       }
-      rethrow; // Critical services MUST succeed or app cannot start
+      // Never block the app start: continue in degraded mode.
+      _degradedServices.add('CriticalServices');
+      _criticalServicesInitialized = true;
+    }
+  }
+
+  /// Runs a critical service init. On failure/timeout the service is marked
+  /// as degraded instead of aborting the start, and one background retry is
+  /// scheduled (a timed-out init keeps running on its own anyway).
+  Future<void> _initializeCriticalOrDegrade(
+    String serviceName,
+    Future<void> Function() initializer, {
+    required Duration timeout,
+  }) async {
+    try {
+      await _initializeService(serviceName, initializer,
+          critical: true, timeout: timeout);
+    } catch (e) {
+      _degradedServices.add(serviceName);
+      debugPrint('  ⚠️ $serviceName degraded - app starts anyway: $e');
+      if (e is! TimeoutException) {
+        unawaited(Future<void>.delayed(const Duration(seconds: 3), () async {
+          try {
+            await initializer().timeout(timeout);
+            _degradedServices.remove(serviceName);
+            _serviceStates[serviceName] = ServiceInitState.ready;
+            _eventController
+                .add(ServiceInitEvent(serviceName, ServiceInitState.ready));
+            debugPrint('  ✅ $serviceName recovered on retry');
+          } catch (e2) {
+            debugPrint('  ❌ $serviceName retry failed: $e2');
+          }
+        }));
+      }
     }
   }
 

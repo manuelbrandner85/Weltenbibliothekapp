@@ -100,6 +100,7 @@ import '../../services/chat/link_preview_service.dart';
 import '../../services/chat/chat_rate_limit_service.dart';
 import '../../services/haptic_feedback_service.dart';
 import '../../services/offline_sync_service.dart';
+import '../../core/chat_time_format.dart';
 import '../../services/chat/chat_word_filter_service.dart';
 import '../../services/chat/chat_draft_service.dart';
 import '../../services/chat/mention_notification_service.dart';
@@ -276,6 +277,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
   bool _profileDialogShown = false; // 🚨 Flag: Verhindert mehrfaches Popup
   Timer? _refreshTimer;
   StreamSubscription<int>? _pendingSub;
+  StreamSubscription<OfflineActionResolved>? _resolvedSub;
 
   // 🆕 ENHANCED FEATURES
   List<String> _mentionSuggestions = []; // @ Auto-Complete
@@ -419,6 +421,28 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
           });
           _loadMessages(silent: true);
         }
+      }
+    });
+
+    // Each queued message resolves on its own: drop its placeholder as soon
+    // as it was delivered (or given up), not only when the whole queue is
+    // empty -- otherwise one stuck action keeps every bubble "pending".
+    _resolvedSub = OfflineSyncService().resolvedActions.listen((r) {
+      if (!mounted) return;
+      final pendingId = 'pending_${r.actionId}';
+      final had = _messages.any((m) => m['id']?.toString() == pendingId);
+      if (!had) return;
+      setState(() {
+        _messages.removeWhere((m) => m['id']?.toString() == pendingId);
+      });
+      if (r.sent) {
+        _loadMessages(silent: true);
+      } else {
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(const SnackBar(
+          content: Text('Eine Nachricht konnte nicht gesendet werden. '
+              'Bitte schreibe sie erneut.'),
+          duration: Duration(seconds: 4),
+        ));
       }
     });
 
@@ -571,6 +595,8 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
     _refreshTimer = null;
     _pendingSub?.cancel();
     _pendingSub = null;
+    _resolvedSub?.cancel();
+    _resolvedSub = null;
     _realtimeChannel?.unsubscribe();
     _realtimeChannel = null;
     _realtimeRetryTimer?.cancel();
@@ -2294,35 +2320,13 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
     );
   }
 
-  // Feature #11: parse message timestamp from any format
-  static DateTime? _parseMessageTimestamp(dynamic raw) {
-    if (raw == null) return null;
-    if (raw is DateTime) return raw;
-    if (raw is String && raw.isNotEmpty) return DateTime.tryParse(raw);
-    if (raw is int) return DateTime.fromMillisecondsSinceEpoch(raw);
-    return null;
-  }
+  // Feature #11: parse message timestamp from any format (local time).
+  static DateTime? _parseMessageTimestamp(dynamic raw) =>
+      parseChatTimestamp(raw);
 
   String _formatTime(dynamic timestamp) {
     try {
-      if (timestamp == null) return '';
-
-      DateTime dt;
-      if (timestamp is int) {
-        dt = DateTime.fromMillisecondsSinceEpoch(timestamp);
-      } else if (timestamp is String) {
-        dt = DateTime.parse(timestamp);
-      } else {
-        return '';
-      }
-
-      final now = DateTime.now();
-      final diff = now.difference(dt);
-
-      if (diff.inMinutes < 1) return 'Jetzt';
-      if (diff.inHours < 1) return '${diff.inMinutes}m';
-      if (diff.inDays < 1) return '${diff.inHours}h';
-      return '${dt.day}.${dt.month}. ${dt.hour}:${dt.minute.toString().padLeft(2, '0')}';
+      return formatChatTime(timestamp);
     } catch (e) {
       return '';
     }

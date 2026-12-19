@@ -261,16 +261,18 @@ Future<void> _startApp() async {
   // Hard-Timeout 10s: wenn auf Web ein Service hängt (z.B. SharedPreferences
   // bei IndexedDB-Block, Supabase-Lookup ohne Antwort), läuft die App
   // trotzdem an statt im Ladezustand zu erfrieren.
+  // Never block runApp: on error/timeout the app starts in degraded mode and
+  // shows a friendly hint instead of hanging on the splash screen.
+  var startDegraded = false;
   try {
     await ServiceManager()
         .initializeCriticalServices()
-        .timeout(const Duration(seconds: 10));
+        .timeout(const Duration(seconds: 30));
+    startDegraded = ServiceManager().isDegraded;
     debugPrint('✅ Critical services ready (Storage + Theme + Auth)');
   } catch (e) {
     debugPrint('⚠️ Critical service init error / timeout: $e');
-    // App-Start auf Mobile NICHT möglich ohne critical services.
-    // Web: critical-services-failure ist non-fatal (Stubs greifen meist).
-    if (!kIsWeb) rethrow;
+    startDegraded = true;
   }
 
   // 🔄 PROFIL-WIEDERHERSTELLUNG (Mobile only — Cloud-Sync schreibt in Hive)
@@ -317,6 +319,8 @@ Future<void> _startApp() async {
     ),
   );
 
+  if (startDegraded) _showDegradedStartHint();
+
   // ═══════════════════════════════════════════════════════════
   // NICHT-KRITISCHE SERVICES (ASYNC - IM HINTERGRUND)
   // Managed by ServiceManager - Priority-based loading
@@ -325,6 +329,27 @@ Future<void> _startApp() async {
   if (!kIsWeb) {
     ServiceManager().initializeBackgroundServices();
   }
+}
+
+/// Shows a friendly hint once the first screen is up when local storage could
+/// not be prepared in time. Retries a few times until a navigator exists.
+void _showDegradedStartHint([int attempt = 0]) {
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    final ctx = appNavigatorKey.currentContext;
+    final messenger = ctx == null ? null : ScaffoldMessenger.maybeOf(ctx);
+    if (messenger == null) {
+      if (attempt < 10) {
+        Future<void>.delayed(const Duration(seconds: 1),
+            () => _showDegradedStartHint(attempt + 1));
+      }
+      return;
+    }
+    messenger.showSnackBar(const SnackBar(
+      duration: Duration(seconds: 8),
+      content: Text('Der lokale Speicher ist noch nicht bereit. '
+          'Einige Daten werden eventuell erst nach einem Neustart angezeigt.'),
+    ));
+  });
 }
 
 /// ScrollBehavior für Web: ermöglicht Touch- und Maus-Drag zum Scrollen.
@@ -649,9 +674,10 @@ class _EntryGateState extends State<_EntryGate> {
 /// 18 Test-Pushes nacheinander via FCM. Die App kann waehrend dessen
 /// geschlossen werden, der Worker arbeitet selbststaendig durch.
 ///
+/// Nur fuer Admins (ohne Admin-Header wird nichts gesendet).
 /// Flag 'push_test_suite_v1_done' in SharedPreferences verhindert dass
-/// der Trigger jemals wieder feuert. Bei HTTP-Fehlern wird das Flag
-/// NICHT gesetzt -- der naechste App-Start versucht es erneut.
+/// der Trigger jemals wieder feuert. Bei 4xx wird das Flag ebenfalls
+/// gesetzt; nur bei Serverfehlern (5xx) / Netzfehlern wird erneut versucht.
 Future<void> _triggerPushTestSuiteOnce() async {
   try {
     final prefs = await SharedPreferences.getInstance();
@@ -668,12 +694,16 @@ Future<void> _triggerPushTestSuiteOnce() async {
       return;
     }
 
+    // Admin-only endpoint: regular users have no admin headers, so the
+    // request would always be rejected. Skip it entirely for them.
+    final adminHeaders = await AdminAuthService.instance.headers();
+    if (adminHeaders.isEmpty) return;
+
     debugPrint(
         '🧪 Push-Test-Suite: Triggere 18 serverseitige Tests für $userId...');
     debugPrint(
         '🧪 App kann jetzt geschlossen werden — Worker sendet eigenständig!');
 
-    final adminHeaders = await AdminAuthService.instance.headers();
     final response = await http
         .post(
           Uri.parse('${ApiConfig.workerUrl}/api/push/test-suite'),
@@ -698,7 +728,11 @@ Future<void> _triggerPushTestSuiteOnce() async {
     } else {
       debugPrint(
           '❌ Push-Test-Suite: HTTP ${response.statusCode} — ${response.body}');
-      // Kein Flag-Set → nächster App-Start versucht erneut
+      // 4xx (rejected / not allowed / unknown route) will never succeed on
+      // retry -> mark as done. Only server errors are retried next start.
+      if (response.statusCode >= 400 && response.statusCode < 500) {
+        await prefs.setBool('push_test_suite_v1_done', true);
+      }
     }
   } catch (e) {
     debugPrint('❌ Push-Test-Suite Fehler: $e');

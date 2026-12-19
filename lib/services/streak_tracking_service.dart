@@ -4,6 +4,8 @@ import 'achievement_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async';
 
+import '../utils/calendar_days.dart';
+
 /// Automatisches Streak-Tracking Service
 /// Trackt tägliche Logins und Tool-Nutzung
 class StreakTrackingService {
@@ -79,8 +81,9 @@ class StreakTrackingService {
     final today = _normalizeDate(DateTime.now());
     final lastLogin = _normalizeDate(_loginHistory.first);
 
-    // Check if streak is broken
-    final daysSinceLastLogin = today.difference(lastLogin).inDays;
+    // Calendar days (UTC dates) -- Duration.inDays breaks on days with a
+    // daylight-saving switch (23 or 25 hours).
+    final daysSinceLastLogin = calendarDaysBetween(lastLogin, today);
 
     if (daysSinceLastLogin > 1) {
       // Streak broken
@@ -89,28 +92,8 @@ class StreakTrackingService {
       return;
     }
 
-    // Count consecutive days
-    int streak = 0;
-    DateTime checkDate = today;
-
-    for (final loginDate in _loginHistory) {
-      final normalizedLogin = _normalizeDate(loginDate);
-      final diff = checkDate.difference(normalizedLogin).inDays;
-
-      if (diff == 0) {
-        // Same day
-        streak++;
-        checkDate = checkDate.subtract(const Duration(days: 1));
-      } else if (diff == 1) {
-        // Previous day found
-        streak++;
-        checkDate = normalizedLogin.subtract(const Duration(days: 1));
-      } else {
-        // Gap found, streak ends
-        break;
-      }
-    }
-
+    // Count consecutive calendar days ending today (or yesterday).
+    final streak = runOfDays(_loginHistory, today);
     _currentStreak = streak;
     await _saveStreakData();
   }

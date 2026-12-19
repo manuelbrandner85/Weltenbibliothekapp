@@ -152,6 +152,8 @@ class AdminActionService {
         'reason': reason,
         'is_permanent': isPermanent,
         'expires_at': expires?.toIso8601String(),
+        // A re-ban is a new ban: its start time must move too.
+        'created_at': now.toIso8601String(),
       }, onConflict: 'user_id');
 
       final ok = await _logAction(
@@ -176,6 +178,7 @@ class AdminActionService {
         expiresAt: expires,
         isPermanent: isPermanent,
       );
+      _lastKnownBanned[targetUserId] = true;
       _bannedUsersController.add(Map.unmodifiable(_bansCache));
 
       // v103 (4.1): Push an den gebannten User. Fire-and-forget.
@@ -212,6 +215,7 @@ class AdminActionService {
     try {
       await supabase.from('admin_bans').delete().eq('user_id', targetUserId);
       _bansCache.remove(targetUserId);
+      _lastKnownBanned[targetUserId] = false;
       _bannedUsersController.add(Map.unmodifiable(_bansCache));
       final ok = await _logAction(
         adminId: adminId,
@@ -300,8 +304,15 @@ class AdminActionService {
     }
   }
 
+  /// Last ban state the server confirmed per user (true = banned).
+  final Map<String, bool> _lastKnownBanned = {};
+
   /// Pruefe Ban-Status. Nutzt Cache, faellt bei Miss zu Supabase zurueck.
-  Future<bool> isUserBanned(String userId) async {
+  ///
+  /// On a network error the answer is never a blind "not banned": the last
+  /// state the server confirmed is used, and without one the result is
+  /// [failClosed] (default true, so write guards stay closed).
+  Future<bool> isUserBanned(String userId, {bool failClosed = true}) async {
     if (_bansCachePopulated) {
       final cached = _bansCache[userId];
       if (cached == null) return false;
@@ -320,19 +331,48 @@ class AdminActionService {
           .select()
           .eq('user_id', userId)
           .maybeSingle();
-      if (res == null) return false;
+      if (res == null) {
+        _lastKnownBanned[userId] = false;
+        return false;
+      }
       final ban = _rowToBan(res);
       if (!ban.isPermanent &&
           ban.expiresAt != null &&
           DateTime.now().toUtc().isAfter(ban.expiresAt!.toUtc())) {
-        await supabase.from('admin_bans').delete().eq('user_id', userId);
+        _lastKnownBanned[userId] = false;
+        try {
+          await supabase.from('admin_bans').delete().eq('user_id', userId);
+        } catch (e) {
+          if (kDebugMode) debugPrint('AdminAction: expired ban cleanup: $e');
+        }
         return false;
       }
+      _lastKnownBanned[userId] = true;
       return true;
     } catch (e) {
       if (kDebugMode) debugPrint('❌ AdminAction.isUserBanned: $e');
-      return false;
+      return banStateOnError(
+        cachedBan: _bansCache[userId],
+        lastKnownBanned: _lastKnownBanned[userId],
+        failClosed: failClosed,
+        now: DateTime.now().toUtc(),
+      );
     }
+  }
+
+  /// Ban answer when the server cannot be asked.
+  @visibleForTesting
+  static bool banStateOnError({
+    required UserBanInfo? cachedBan,
+    required bool? lastKnownBanned,
+    required bool failClosed,
+    required DateTime now,
+  }) {
+    if (cachedBan != null) {
+      if (cachedBan.isPermanent || cachedBan.expiresAt == null) return true;
+      return !now.isAfter(cachedBan.expiresAt!.toUtc());
+    }
+    return lastKnownBanned ?? failClosed;
   }
 
   Future<UserBanInfo?> getBanInfo(String userId) async {

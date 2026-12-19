@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import '../utils/calendar_days.dart';
 
 /// Daily Knowledge Drop Service
 /// Manages daily featured narratives and user engagement streaks
@@ -112,7 +113,8 @@ class DailyKnowledgeService {
     final lastVisitDay =
         DateTime(lastVisit.year, lastVisit.month, lastVisit.day);
 
-    final daysDifference = today.difference(lastVisitDay).inDays;
+    // Calendar days, safe across daylight-saving switches.
+    final daysDifference = calendarDaysBetween(lastVisitDay, today);
 
     if (daysDifference == 0) {
       // Same day - no change

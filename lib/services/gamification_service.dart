@@ -933,7 +933,23 @@ class GamificationService {
     );
     await SqliteStorageService.instance
         .put(_boxProgress, world, updated.toJson());
+    await _grantLevelRewards(world, current.level, updated.level);
   }
+
+  /// Every level between [oldLevel] (exclusive) and [newLevel] (inclusive)
+  /// gets its reward, so jumping several levels at once skips none.
+  Future<void> _grantLevelRewards(
+      String world, int oldLevel, int newLevel) async {
+    for (final level in levelsCrossed(oldLevel, newLevel)) {
+      await _checkLevelRewards(world, level);
+    }
+  }
+
+  /// Levels reached when going from [oldLevel] to [newLevel].
+  @visibleForTesting
+  static List<int> levelsCrossed(int oldLevel, int newLevel) => [
+        for (var l = oldLevel + 1; l <= newLevel; l++) l,
+      ];
 
   /// XP hinzufügen (lokal + optional Server-Sync).
   Future<PlayerProgress> addXp(String world, int amount,
@@ -943,7 +959,7 @@ class GamificationService {
 
     final updated = PlayerProgress(
       world: world,
-      totalXp: current.totalXp + amount,
+      totalXp: max(0, current.totalXp + amount),
       streakDays: current.streakDays,
       // The streak day moves only with a finished lesson or practice.
       lastActiveDate: current.lastActiveDate,
@@ -965,7 +981,7 @@ class GamificationService {
         debugPrint('🎮 LEVEL UP! $world: $oldLevel → ${updated.level}');
       }
       HapticService.mediumImpact();
-      await _checkLevelRewards(world, updated.level);
+      await _grantLevelRewards(world, oldLevel, updated.level);
     }
 
     // Server-Sync (fire & forget). Counts once a day per reason, in this
@@ -996,15 +1012,21 @@ class GamificationService {
     }
   }
 
-  String _levelTitle(String world, int level) {
-    final worldNames = {
-      'materie': 'Materie',
-      'energie': 'Energie',
-      'noir': 'Noir',
-      'genesis': 'Genesis',
+  String _levelTitle(String world, int level) => levelTitle(world, level);
+
+  /// Title text for a level reward, with the world in proper German genitive.
+  @visibleForTesting
+  static String levelTitle(String world, int level) {
+    const worldNames = {
+      'materie': 'der Materie',
+      'energie': 'der Energie',
+      'vorhang': 'des Vorhangs',
+      'ursprung': 'des Ursprungs',
     };
-    final ranks = {5: 'Adept', 10: 'Experte', 20: 'Meister', 50: 'Großmeister'};
-    return '${ranks[level] ?? "Stufe $level"} der ${worldNames[world] ?? world}';
+    const ranks = {5: 'Adept', 10: 'Experte', 20: 'Meister', 50: 'Großmeister'};
+    final name = worldNames[world] ??
+        (world.isEmpty ? '' : world[0].toUpperCase() + world.substring(1));
+    return '${ranks[level] ?? "Stufe $level"} $name'.trim();
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -1361,7 +1383,9 @@ class GamificationService {
     if (xpMatch != null) {
       final xp = int.tryParse(xpMatch.group(1)!) ?? 0;
       if (xp > 0) {
-        addXp('materie', xp, reason: 'destiny_card_boost', syncServer: false);
+        // Goes through PointsService so the boost also counts on the server
+        // (and in the ranking) instead of only on this phone.
+        addXp('materie', xp, reason: 'destiny_card_boost');
       }
     }
   }

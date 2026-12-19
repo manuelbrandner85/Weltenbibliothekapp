@@ -11,6 +11,20 @@ import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 import '../core/db/app_database.dart';
 import '../services/error_reporting_service.dart';
 import '../services/cloudflare_api_service.dart';
+import 'invisible_auth_service.dart';
+
+/// Result of one queued action after a sync attempt.
+class OfflineActionResolved {
+  const OfflineActionResolved(this.actionId, {required this.sent});
+
+  /// The id returned by [OfflineSyncService.queueAction].
+  final String actionId;
+
+  /// true = delivered, false = given up (dropped after retries).
+  final bool sent;
+}
+
+enum _ExecResult { done, dropped, retry, defer }
 
 /// Offline Action Type
 enum OfflineActionType {
@@ -92,6 +106,13 @@ class OfflineSyncService extends ChangeNotifier {
   final _networkStateController = StreamController<NetworkState>.broadcast();
   final _syncStatusController = StreamController<bool>.broadcast();
   final _pendingActionsController = StreamController<int>.broadcast();
+  final _resolvedController =
+      StreamController<OfflineActionResolved>.broadcast();
+
+  /// Fires once per queued action when it was delivered or given up, so the
+  /// UI can replace or remove its "pending" placeholder.
+  Stream<OfflineActionResolved> get resolvedActions =>
+      _resolvedController.stream;
 
   Stream<NetworkState> get networkStateStream => _networkStateController.stream;
   Stream<bool> get syncStatusStream => _syncStatusController.stream;
@@ -187,12 +208,20 @@ class OfflineSyncService extends ChangeNotifier {
     String? userId,
   }) async {
     try {
+      // Owner = the Supabase auth uid when signed in (that is what the sync
+      // compares against later); otherwise the given app identity.
+      String? authUid;
+      try {
+        authUid = Supabase.instance.client.auth.currentUser?.id;
+      } catch (_) {
+        authUid = null;
+      }
       final action = OfflineAction(
         id: DateTime.now().millisecondsSinceEpoch.toString(),
         type: type,
         data: data,
         timestamp: DateTime.now(),
-        userId: userId,
+        userId: (authUid != null && authUid.isNotEmpty) ? authUid : userId,
       );
       final db = await AppDatabase.instance.db;
       await db.insert('offline_actions', {
@@ -245,17 +274,23 @@ class OfflineSyncService extends ChangeNotifier {
             'retryCount': row['retry_count'],
             'userId': row['user_id'],
           });
-          final success = await _executeAction(action);
-          if (success) {
+          final result = await _executeAction(action);
+          if (result == _ExecResult.done || result == _ExecResult.dropped) {
             await db.delete('offline_actions',
                 where: 'id = ?', whereArgs: [action.id]);
             ok++;
+            _resolvedController.add(OfflineActionResolved(action.id,
+                sent: result == _ExecResult.done));
+          } else if (result == _ExecResult.defer) {
+            // Nobody signed in yet: keep it without burning a retry.
           } else {
             final retries = action.retryCount + 1;
             if (retries >= _maxRetryAttempts) {
               await db.delete('offline_actions',
                   where: 'id = ?', whereArgs: [action.id]);
               fail++;
+              _resolvedController
+                  .add(OfflineActionResolved(action.id, sent: false));
               ErrorReportingService().reportError(
                 error: 'Offline action max retries exceeded',
                 context: 'Offline Sync - Max Retries',
@@ -305,7 +340,23 @@ class OfflineSyncService extends ChangeNotifier {
   // EXECUTE ACTION
   // ──────────────────────────────────────────────────────
 
-  Future<bool> _executeAction(OfflineAction action) async {
+  /// Whether a queued action belongs to the identity that is active now.
+  /// The owner may be stored as Supabase auth uid (new entries) or as the
+  /// InvisibleAuth app id (older entries) -- both are accepted.
+  @visibleForTesting
+  static bool ownerMatches({
+    required String owner,
+    required String? authUid,
+    required String? appUserId,
+  }) {
+    if (owner.isEmpty) return false;
+    if (authUid != null && authUid.isNotEmpty && owner == authUid) {
+      return true;
+    }
+    return appUserId != null && appUserId.isNotEmpty && owner == appUserId;
+  }
+
+  Future<_ExecResult> _executeAction(OfflineAction action) async {
     final api = CloudflareApiService();
     // User-Revalidation: queued actions belong to the user who was logged in when
     // the action was queued. If a different user is logged in now, skip the action
@@ -314,22 +365,26 @@ class OfflineSyncService extends ChangeNotifier {
     // Wichtig: Wenn aktuell KEIN User eingeloggt ist (currentUserId == null),
     // queued action aufschieben statt durchführen — sonst geht sie unter falschem
     // (anonymem) Identitäts-Kontext raus oder schlägt mit RLS-Deny silent fail.
-    final queuedUserId = action.data['userId']?.toString() ?? action.userId;
+    final queuedUserId = (action.userId != null && action.userId!.isNotEmpty)
+        ? action.userId
+        : action.data['userId']?.toString();
     final currentUserId = Supabase.instance.client.auth.currentUser?.id;
+    final appUserId = InvisibleAuthService().userId;
 
     if (queuedUserId == null || queuedUserId.isEmpty) {
       // Action hat keinen Owner — drop (broken queue entry).
       if (kDebugMode) {
         debugPrint('⚠️  OfflineSync: queued action ohne userId — drop');
       }
-      return true;
+      return _ExecResult.dropped;
     }
     if (currentUserId == null) {
-      // Niemand eingeloggt → noch nicht ausführen, bei nächstem Versuch retry.
+      // Niemand eingeloggt → noch nicht ausführen, spaeter erneut.
       if (kDebugMode) debugPrint('⏸  OfflineSync: kein currentUser → defer');
-      return false;
+      return _ExecResult.defer;
     }
-    if (currentUserId != queuedUserId) {
+    if (!ownerMatches(
+        owner: queuedUserId, authUid: currentUserId, appUserId: appUserId)) {
       // Bundle 4.4: Vorher hart-droppen — riskant wenn User kurz in
       // anonymer Session ist (z.B. zwischen Logout-Trigger und Re-Login).
       // Jetzt: erst nach 5 Versuchen mit fremdem User droppen, sonst
@@ -340,13 +395,13 @@ class OfflineSyncService extends ChangeNotifier {
           debugPrint('⚠️  OfflineSync: $queuedUserId ≠ $currentUserId nach '
               '5 Versuchen → drop');
         }
-        return true;
+        return _ExecResult.dropped;
       }
       if (kDebugMode) {
         debugPrint('⏸  OfflineSync: $queuedUserId ≠ $currentUserId '
             '(${action.retryCount}/5) → defer');
       }
-      return false;
+      return _ExecResult.retry;
     }
     try {
       switch (action.type) {
@@ -360,7 +415,7 @@ class OfflineSyncService extends ChangeNotifier {
             avatarEmoji: action.data['avatarEmoji'],
             avatarUrl: action.data['avatarUrl'],
           );
-          return true;
+          return _ExecResult.done;
         case OfflineActionType.editMessage:
           await api.editChatMessage(
             messageId: action.data['messageId'] ?? '',
@@ -371,7 +426,7 @@ class OfflineSyncService extends ChangeNotifier {
             username: action.data['username'] ?? 'Anonym',
             realm: action.data['realm'],
           );
-          return true;
+          return _ExecResult.done;
         case OfflineActionType.deleteMessage:
           await api.deleteChatMessage(
             messageId: action.data['messageId'] ?? '',
@@ -380,16 +435,16 @@ class OfflineSyncService extends ChangeNotifier {
             username: action.data['username'] ?? 'Anonym',
             realm: action.data['realm'],
           );
-          return true;
+          return _ExecResult.done;
         case OfflineActionType.uploadFile:
           if (kDebugMode) debugPrint('📁 OfflineSync: File upload skipped');
-          return true;
+          return _ExecResult.done;
         case OfflineActionType.updateProfile:
           if (kDebugMode) {
             debugPrint(
                 '👤 OfflineSync: Profile update – use ProfileSyncService');
           }
-          return true;
+          return _ExecResult.done;
         case OfflineActionType.createPost:
           await api.sendChatMessage(
             roomId: action.data['roomId'] ?? 'general',
@@ -398,17 +453,17 @@ class OfflineSyncService extends ChangeNotifier {
             username: action.data['username'] ?? 'Anonym',
             message: action.data['content'] ?? action.data['message'] ?? '',
           );
-          return true;
+          return _ExecResult.done;
         case OfflineActionType.updatePost:
         case OfflineActionType.deletePost:
           if (kDebugMode) {
             debugPrint('📝 OfflineSync: Post op – no offline support');
           }
-          return true;
+          return _ExecResult.done;
       }
     } catch (e) {
       if (kDebugMode) debugPrint('❌ OfflineSync: execute failed - $e');
-      return false;
+      return _ExecResult.retry;
     }
   }
 
@@ -539,6 +594,7 @@ class OfflineSyncService extends ChangeNotifier {
     }
     try {
       await _pendingActionsController.close();
+      await _resolvedController.close();
     } catch (e) {
       if (kDebugMode) {
         debugPrint('⚠️ pendingActionsController close failed: $e');

@@ -17,6 +17,7 @@ import '../core/exceptions/exception_guard.dart';
 import 'cloud_tool_data_service.dart';
 import 'sqlite_storage_service.dart';
 import 'points_service.dart';
+import '../utils/calendar_days.dart';
 
 /// Lokaler Storage Service (SQLite via SqliteStorageService)
 /// Für offline-first Funktionalität
@@ -590,13 +591,17 @@ class StorageService {
     newActivityCounts[activity] = (newActivityCounts[activity] ?? 0) + 1;
     final now = DateTime.now();
     final lastActivity = progress.lastActivityDate;
-    final daysSinceLastActivity = now.difference(lastActivity).inDays;
+    // Calendar dates, not 24-hour blocks: 23:00 -> 08:00 next day is the
+    // next day, and 08:00 -> 23:00 the day after is not two days.
+    final daysSinceLastActivity = calendarDaysBetween(lastActivity, now);
     int newStreak = progress.currentStreak;
     if (daysSinceLastActivity == 1) {
       newStreak = progress.currentStreak + 1;
     } else if (daysSinceLastActivity > 1) {
       newStreak = 1;
     }
+    // An activity today always counts as at least one day.
+    if (newStreak < 1) newStreak = 1;
     final newLongestStreak =
         newStreak > progress.longestStreak ? newStreak : progress.longestStreak;
     await saveSpiritProgress(SpiritProgress(

@@ -241,7 +241,7 @@ class SupabaseProfileService {
     if (userId == null) throw Exception('Nicht eingeloggt');
 
     final updates = <String, dynamic>{
-      'updated_at': DateTime.now().toIso8601String(),
+      'updated_at': DateTime.now().toUtc().toIso8601String(),
     };
     if (username != null) updates['username'] = username;
     if (displayName != null) updates['display_name'] = displayName;
@@ -1130,7 +1130,7 @@ class SupabaseNotificationService {
     // Beide Gelesen-Spalten setzen (Konsistenz zwischen Screen + Badge).
     await supabase.from('notifications').update({
       'is_read': true,
-      'read_at': DateTime.now().toIso8601String(),
+      'read_at': DateTime.now().toUtc().toIso8601String(),
     }).eq('id', notificationId);
   }
 
@@ -1147,7 +1147,7 @@ class SupabaseNotificationService {
         .from('notifications')
         .update({
           'is_read': true,
-          'read_at': DateTime.now().toIso8601String(),
+          'read_at': DateTime.now().toUtc().toIso8601String(),
         })
         .eq(id.$1, id.$2)
         .eq('is_read', false);

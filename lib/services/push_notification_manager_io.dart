@@ -259,6 +259,11 @@ NotificationDetails _notifDetailsForType(String type, String body) {
 
 // ── PushNotificationManager ──────────────────────────────────────────────────
 
+/// Auth events after which the device/session must be registered again.
+/// tokenRefreshed and initialSession repeat without a new user.
+bool shouldRegisterOnAuthEvent(AuthChangeEvent event) =>
+    event == AuthChangeEvent.signedIn || event == AuthChangeEvent.userUpdated;
+
 class PushNotificationManager with WidgetsBindingObserver {
   PushNotificationManager._();
   static final PushNotificationManager instance = PushNotificationManager._();
@@ -352,6 +357,14 @@ class PushNotificationManager with WidgetsBindingObserver {
     }
     _authSub = client.auth.onAuthStateChange.listen((state) {
       final user = state.session?.user;
+      if (state.event == AuthChangeEvent.signedOut) {
+        _stopPolling();
+        return;
+      }
+      // Only a real sign-in / user change registers again. tokenRefreshed
+      // (hourly) and initialSession (already handled above) would otherwise
+      // re-register the device and the session over and over.
+      if (!shouldRegisterOnAuthEvent(state.event)) return;
       if (user != null) {
         _legacyUserId = null;
         unawaited(_registerSubscription(user.id));

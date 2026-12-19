@@ -100,9 +100,24 @@ class PointsService {
           world,
           alreadyLocal,
         ]);
-        if (queue.contains(event)) return;
+        if (queue.contains(event)) {
+          // The server would count this event 0 times again, but the caller
+          // already added it to the local world level -> take it back.
+          if (alreadyLocal && GamificationService.allWorlds.contains(world)) {
+            await GamificationService()
+                .addXp(world, -points, syncServer: false);
+          }
+          return;
+        }
         await prefs.setStringList(_kQueue, [...queue, event]);
       });
+
+  /// How much the local world level must change after the server answered
+  /// an event that was already added locally: the server may count fewer
+  /// points (once a day per reason, daily cap). Never positive.
+  @visibleForTesting
+  static int localCorrection({required int sent, required int added}) =>
+      added < sent ? added - sent : 0;
 
   Future<void> flush() => _next(() async {
         final db = Supabase.instance.client;
@@ -124,11 +139,20 @@ class PointsService {
           queue.removeAt(0);
           await prefs.setStringList(_kQueue, queue);
           await _setTotal(result['total'] as int);
-          final added = result['added'] as int;
-          if (added > 0 &&
-              !local &&
-              GamificationService.allWorlds.contains(world)) {
-            await GamificationService().addXp(world, added, syncServer: false);
+          final added = (result['added'] as num?)?.toInt() ?? 0;
+          final sent = (event[2] as num).toInt();
+          if (GamificationService.allWorlds.contains(world)) {
+            if (!local && added > 0) {
+              await GamificationService()
+                  .addXp(world, added, syncServer: false);
+            } else if (local) {
+              // Keep the local world level equal to what the server counted.
+              final fix = localCorrection(sent: sent, added: added);
+              if (fix != 0) {
+                await GamificationService()
+                    .addXp(world, fix, syncServer: false);
+              }
+            }
           }
         }
       });

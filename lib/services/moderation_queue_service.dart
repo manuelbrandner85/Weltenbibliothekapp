@@ -111,7 +111,7 @@ class ModerationQueueService {
       await _s.from('reported_messages').update({
         'status': status,
         'reviewed_by': reviewedBy,
-        'reviewed_at': DateTime.now().toIso8601String(),
+        'reviewed_at': DateTime.now().toUtc().toIso8601String(),
       }).eq('id', reportId);
       return true;
     } catch (e) {
@@ -174,7 +174,7 @@ class ModerationQueueService {
       await _s.from('reported_posts').update({
         'status': status,
         'reviewed_by': reviewedBy,
-        'reviewed_at': DateTime.now().toIso8601String(),
+        'reviewed_at': DateTime.now().toUtc().toIso8601String(),
       }).eq('id', reportId);
       return true;
     } catch (e) {

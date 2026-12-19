@@ -162,7 +162,7 @@ class AmbientService {
 
   /// Wählt die dominante Welt mit der höchsten XP.
   String _dominantWorld(GamificationService g) {
-    const worlds = ['materie', 'energie', 'noir', 'genesis'];
+    const worlds = GamificationService.allWorlds;
     String best = 'materie';
     int bestXp = -1;
     for (final w in worlds) {
@@ -176,7 +176,7 @@ class AmbientService {
   }
 
   int _maxStreak(GamificationService g) {
-    const worlds = ['materie', 'energie', 'noir', 'genesis'];
+    const worlds = GamificationService.allWorlds;
     int s = 0;
     for (final w in worlds) {
       final cur = g.getProgress(w).liveStreakDays;

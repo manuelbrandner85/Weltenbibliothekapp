@@ -129,6 +129,11 @@ class BackendHealthService {
     });
   }
 
+  /// A probe answer that counts as "service works": any status below 500.
+  /// Server errors (5xx) are reported as down.
+  @visibleForTesting
+  static bool isReachableStatus(int status) => status >= 200 && status < 500;
+
   /// Recherche Worker Health-Check (FALLBACK - kein /health vorhanden)
   static Future<HealthStatus> _checkRechercheWorker() async {
     return _checkWithCache('worker', () async {
@@ -138,8 +143,8 @@ class BackendHealthService {
             .get(Uri.parse('$rechercheWorkerUrl?q=test'))
             .timeout(const Duration(seconds: 5));
 
-        // Jede Antwort (auch 404/500) bedeutet: Worker läuft
-        if (response.statusCode >= 200 && response.statusCode < 600) {
+        // 2xx-4xx: worker answers. 5xx means it is up but broken -> down.
+        if (isReachableStatus(response.statusCode)) {
           return HealthStatus(
             isHealthy: true,
             version: 'unknown',
