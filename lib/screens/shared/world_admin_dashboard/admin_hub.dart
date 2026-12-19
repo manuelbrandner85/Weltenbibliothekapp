@@ -218,8 +218,7 @@ class _AdminHubState extends State<_AdminHub> {
                         fontSize: 24,
                         fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
-                AdminSignedInLine(
-                    username: widget.username, role: widget.role),
+                AdminSignedInLine(username: widget.username, role: widget.role),
                 const SizedBox(height: 10),
                 Container(
                   padding:

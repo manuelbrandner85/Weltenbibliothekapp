@@ -492,8 +492,8 @@ Widget adminCrownPortalPreview({String role = 'root_admin', int count = 7}) {
                   border:
                       Border.all(color: Colors.white.withValues(alpha: 0.10)),
                 ),
-                child: const Icon(Icons.settings,
-                    size: 16, color: Colors.white70),
+                child:
+                    const Icon(Icons.settings, size: 16, color: Colors.white70),
               ),
             ),
           ],
