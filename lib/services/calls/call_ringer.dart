@@ -40,8 +40,6 @@ class CallRinger {
       handle: '${kindOf(data)} · Weltenbibliothek',
       type: '${data['video']}' == '1' ? 1 : 0,
       duration: ringMillis ?? ringSeconds * 1000,
-      textAccept: 'Annehmen',
-      textDecline: 'Ablehnen',
       missedCallNotification: const NotificationParams(
         showNotification: true,
         isShowCallback: true,
@@ -56,6 +54,8 @@ class CallRinger {
       ),
       extra: Map<String, dynamic>.from(data),
       android: const AndroidParams(
+        textAccept: 'Annehmen',
+        textDecline: 'Ablehnen',
         isCustomNotification: true,
         isShowLogo: false,
         ringtonePath: 'system_ringtone_default',
