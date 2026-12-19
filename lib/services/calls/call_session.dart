@@ -108,9 +108,11 @@ class CallSession extends ChangeNotifier {
   /// Who is shown at the top: one name, or "Anna, Ben und 2 weitere".
   String get title {
     final people = others
-        .where((m) => m.inCall || m.rings || _phase.index < CallPhase.talking.index)
+        .where((m) =>
+            m.inCall || m.rings || _phase.index < CallPhase.talking.index)
         .toList();
-    final names = (people.isEmpty ? others : people).map((m) => m.name).toList();
+    final names =
+        (people.isEmpty ? others : people).map((m) => m.name).toList();
     if (names.isEmpty) return 'Anruf';
     if (names.length == 1) return names.first;
     if (names.length == 2) return '${names[0]} und ${names[1]}';
@@ -120,13 +122,15 @@ class CallSession extends ChangeNotifier {
   bool get isGroup => others.length > 1;
 
   /// Start a call to [people].
-  Future<void> startOutgoing(List<CallMember> people, {required bool video}) async {
+  Future<void> startOutgoing(List<CallMember> people,
+      {required bool video}) async {
     _outgoing = true;
     _video = video;
     _peers = people;
     _set(CallPhase.starting);
     try {
-      final started = await api.start(people.map((p) => p.id).toList(), video: video);
+      final started =
+          await api.start(people.map((p) => p.id).toList(), video: video);
       _call = started.call;
       if (_finishIfOver()) return;
       if (started.reached == 0) {
@@ -153,7 +157,10 @@ class CallSession extends ChangeNotifier {
     _video = video;
     _peers = [
       CallMember(
-          id: '', name: peerName ?? 'Anruf', avatar: peerAvatar, state: 'calling'),
+          id: '',
+          name: peerName ?? 'Anruf',
+          avatar: peerAvatar,
+          state: 'calling'),
     ];
     _set(CallPhase.connecting);
     try {
@@ -200,11 +207,13 @@ class CallSession extends ChangeNotifier {
     final c = _call;
     if (c == null || _left) return;
     try {
-      await media.join(room: c.roomName, video: _video, name: myName, avatar: myAvatar);
+      await media.join(
+          room: c.roomName, video: _video, name: myName, avatar: myAvatar);
     } on CallError catch (e) {
       await _end(e.message);
     } catch (_) {
-      await _end('Die Verbindung hat nicht geklappt. Bitte versuche es noch einmal.');
+      await _end(
+          'Die Verbindung hat nicht geklappt. Bitte versuche es noch einmal.');
     }
   }
 
@@ -237,7 +246,8 @@ class CallSession extends ChangeNotifier {
     }
     if (_finishIfOver()) return;
     final others = _call!.others(me);
-    if (_phase == CallPhase.ringing && others.any((m) => m.state == 'accepted')) {
+    if (_phase == CallPhase.ringing &&
+        others.any((m) => m.state == 'accepted')) {
       _set(CallPhase.connecting);
       return;
     }

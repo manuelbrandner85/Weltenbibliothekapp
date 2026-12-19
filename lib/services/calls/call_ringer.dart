@@ -28,8 +28,7 @@ class CallRinger {
     return video ? 'Videoanruf' : 'Sprachanruf';
   }
 
-  static CallKitParams paramsFor(Map<String, dynamic> data,
-      {int? ringMillis}) {
+  static CallKitParams paramsFor(Map<String, dynamic> data, {int? ringMillis}) {
     final callId = '${data['call_id'] ?? ''}';
     final name = '${data['caller_name'] ?? 'Mitglied'}';
     final avatar = '${data['caller_avatar'] ?? ''}';

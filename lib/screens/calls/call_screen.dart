@@ -91,8 +91,7 @@ class CallStageData {
   });
 
   bool get ended => phase == CallPhase.ended;
-  bool get waiting =>
-      phase == CallPhase.starting || phase == CallPhase.ringing;
+  bool get waiting => phase == CallPhase.starting || phase == CallPhase.ringing;
 }
 
 /// Opens, runs and shows one call.
@@ -231,7 +230,8 @@ class _CallScreenState extends ConsumerState<CallScreen> {
     final names = svc.remoteParticipantNames;
     var i = 0;
     for (final identity in tracks.keys) {
-      final id = identity.startsWith('anon-') ? identity.substring(5) : identity;
+      final id =
+          identity.startsWith('anon-') ? identity.substring(5) : identity;
       final m = byId[id];
       tiles.add(CallTileData(
         name: m?.name ?? (i < names.length ? names[i] : 'Mitglied'),
@@ -242,15 +242,18 @@ class _CallScreenState extends ConsumerState<CallScreen> {
       i++;
     }
     for (final m in others.where((m) => m.rings)) {
-      tiles.add(CallTileData(name: m.name, avatar: m.avatar, note: 'Klingelt …'));
+      tiles.add(
+          CallTileData(name: m.name, avatar: m.avatar, note: 'Klingelt …'));
     }
     final single = others.length == 1 ? others.first : null;
     return CallStageData(
       title: s.title,
-      avatar: single?.avatar ?? (s.outgoing ? null : others.firstOrNull?.avatar),
+      avatar:
+          single?.avatar ?? (s.outgoing ? null : others.firstOrNull?.avatar),
       status: callStatusText(s, DateTime.now()),
       phase: s.phase,
-      video: s.video || svc.cameraEnabled || tracks.values.any((t) => t != null),
+      video:
+          s.video || svc.cameraEnabled || tracks.values.any((t) => t != null),
       micOn: s.media.micOn,
       speakerOn: s.media.speakerOn,
       cameraOn: s.media.cameraOn,
@@ -479,7 +482,10 @@ class _Portrait extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               _PulsingAvatar(
-                  name: data.title, url: data.avatar, pulse: data.waiting, size: 148),
+                  name: data.title,
+                  url: data.avatar,
+                  pulse: data.waiting,
+                  size: 148),
               const SizedBox(height: 28),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -544,7 +550,9 @@ class _StatusLine extends StatelessWidget {
             data.status,
             textAlign: alignStart ? TextAlign.start : TextAlign.center,
             style: TextStyle(
-              color: data.ended ? const Color(0xFFFFB4A8) : const Color(0xE6FFFFFF),
+              color: data.ended
+                  ? const Color(0xFFFFB4A8)
+                  : const Color(0xE6FFFFFF),
               fontSize: 17,
               fontFeatures: const [FontFeature.tabularFigures()],
               letterSpacing: 0.3,
@@ -556,7 +564,10 @@ class _StatusLine extends StatelessWidget {
 
 class _PulsingAvatar extends StatefulWidget {
   const _PulsingAvatar(
-      {required this.name, required this.url, required this.pulse, required this.size});
+      {required this.name,
+      required this.url,
+      required this.pulse,
+      required this.size});
   final String name;
   final String? url;
   final bool pulse;
@@ -611,7 +622,8 @@ class _PulsingAvatarState extends State<_PulsingAvatar>
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: CallStageView._gold.withValues(alpha: 0.55 * (1 - t)),
+                        color: CallStageView._gold
+                            .withValues(alpha: 0.55 * (1 - t)),
                         width: 2,
                       ),
                     ),
@@ -659,7 +671,8 @@ class CallAvatar extends StatelessWidget {
         shape: BoxShape.circle,
         border: Border.all(color: const Color(0x66E8C98A), width: 1.5),
         boxShadow: const [
-          BoxShadow(color: Color(0x80000000), blurRadius: 24, offset: Offset(0, 10)),
+          BoxShadow(
+              color: Color(0x80000000), blurRadius: 24, offset: Offset(0, 10)),
         ],
       ),
       child: ClipOval(
@@ -723,7 +736,9 @@ class _Tile extends StatelessWidget {
           color: const Color(0x991A1424),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: tile.speaking ? const Color(0xFF3DDC84) : const Color(0x33E8C98A),
+            color: tile.speaking
+                ? const Color(0xFF3DDC84)
+                : const Color(0x33E8C98A),
             width: tile.speaking ? 2.5 : 1,
           ),
         ),
@@ -737,7 +752,8 @@ class _Tile extends StatelessWidget {
               Center(
                 child: Opacity(
                   opacity: tile.note == null ? 1 : 0.6,
-                  child: CallAvatar(name: tile.name, url: tile.avatar, size: 76),
+                  child:
+                      CallAvatar(name: tile.name, url: tile.avatar, size: 76),
                 ),
               ),
             Positioned(
@@ -753,12 +769,15 @@ class _Tile extends StatelessWidget {
                         style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w600,
-                            shadows: [Shadow(blurRadius: 6, color: Colors.black)])),
+                            shadows: [
+                              Shadow(blurRadius: 6, color: Colors.black)
+                            ])),
                   ),
                   if (tile.note != null) ...[
                     const SizedBox(width: 6),
                     Text(tile.note!,
-                        style: const TextStyle(color: Color(0xFFE8C98A), fontSize: 12)),
+                        style: const TextStyle(
+                            color: Color(0xFFE8C98A), fontSize: 12)),
                   ],
                 ],
               ),
@@ -823,7 +842,9 @@ class _Controls extends StatelessWidget {
                       onTap: off ? null : onCamera,
                     ),
                     _RoundButton(
-                      icon: data.micOn ? Icons.mic_rounded : Icons.mic_off_rounded,
+                      icon: data.micOn
+                          ? Icons.mic_rounded
+                          : Icons.mic_off_rounded,
                       label: data.micOn ? 'Stumm' : 'Ton an',
                       on: !data.micOn,
                       onTap: off ? null : onMic,
@@ -921,7 +942,8 @@ class _RoundButton extends StatelessWidget {
                     color: on ? Colors.white : const Color(0x33FFFFFF),
                   ),
                   child: Icon(icon,
-                      color: on ? const Color(0xFF1A1424) : Colors.white, size: 26),
+                      color: on ? const Color(0xFF1A1424) : Colors.white,
+                      size: 26),
                 ),
                 const SizedBox(height: 6),
                 Text(label,

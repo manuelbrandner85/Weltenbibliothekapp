@@ -60,8 +60,8 @@ class RecentCallers {
     try {
       final raw = json.decode(prefs.getString(_key) ?? '{}');
       if (raw is! Map) return {};
-      return raw.map((k, v) => MapEntry('$k',
-          v is Map ? Map<String, dynamic>.from(v) : <String, dynamic>{}));
+      return raw.map((k, v) => MapEntry(
+          '$k', v is Map ? Map<String, dynamic>.from(v) : <String, dynamic>{}));
     } catch (_) {
       return {};
     }
@@ -77,8 +77,8 @@ Future<bool> handleCallPush(Map<String, dynamic> data,
     await RecentCallers.remember(data);
     if (foreground && CallController.instance.busy) {
       // Already talking: the caller hears "busy", like on a phone.
-      unawaited(CallController.instance
-          .answerQuietly('${data['call_id']}', 'busy'));
+      unawaited(
+          CallController.instance.answerQuietly('${data['call_id']}', 'busy'));
       await FlutterCallkitIncoming.showMissCallNotification(
           CallRinger.paramsFor(data));
       return true;

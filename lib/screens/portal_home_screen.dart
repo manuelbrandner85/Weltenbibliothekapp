@@ -1069,8 +1069,8 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         // Eight round buttons share the width, also on small phones.
         children: items
-            .map((item) =>
-                Flexible(child: Center(child: _buildTopQuickAccessButton(item))))
+            .map((item) => Flexible(
+                child: Center(child: _buildTopQuickAccessButton(item))))
             .toList(),
       ),
     );

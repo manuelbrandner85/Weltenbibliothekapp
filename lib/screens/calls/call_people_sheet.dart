@@ -92,7 +92,10 @@ class _CallPeopleSheetState extends State<CallPeopleSheet> {
 
   void _done(List<InviteUser> users) => Navigator.of(context).pop(users
       .map((u) => CallMember(
-          id: u.userId, name: u.username, avatar: u.avatarUrl, state: 'ringing'))
+          id: u.userId,
+          name: u.username,
+          avatar: u.avatarUrl,
+          state: 'ringing'))
       .toList());
 
   @override
@@ -110,7 +113,8 @@ class _CallPeopleSheetState extends State<CallPeopleSheet> {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                  color: Colors.white24, borderRadius: BorderRadius.circular(2)),
+                  color: Colors.white24,
+                  borderRadius: BorderRadius.circular(2)),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 14, 12, 6),
@@ -126,7 +130,8 @@ class _CallPeopleSheetState extends State<CallPeopleSheet> {
                   IconButton(
                     tooltip: 'Schließen',
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close_rounded, color: Colors.white70),
+                    icon:
+                        const Icon(Icons.close_rounded, color: Colors.white70),
                   ),
                 ],
               ),
@@ -144,7 +149,8 @@ class _CallPeopleSheetState extends State<CallPeopleSheet> {
                 decoration: InputDecoration(
                   hintText: 'Name suchen',
                   hintStyle: const TextStyle(color: Colors.white54),
-                  prefixIcon: const Icon(Icons.search_rounded, color: Colors.white54),
+                  prefixIcon:
+                      const Icon(Icons.search_rounded, color: Colors.white54),
                   filled: true,
                   fillColor: const Color(0x14FFFFFF),
                   border: OutlineInputBorder(
@@ -196,7 +202,8 @@ class _CallPeopleSheetState extends State<CallPeopleSheet> {
 
   Widget _body(bool searching) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: Color(0xFFE8C98A)));
+      return const Center(
+          child: CircularProgressIndicator(color: Color(0xFFE8C98A)));
     }
     if (_list.isEmpty) {
       return Center(
@@ -234,15 +241,18 @@ class _CallPeopleSheetState extends State<CallPeopleSheet> {
                     decoration: BoxDecoration(
                       color: const Color(0xFF3DDC84),
                       shape: BoxShape.circle,
-                      border: Border.all(color: const Color(0xFF15111D), width: 2),
+                      border:
+                          Border.all(color: const Color(0xFF15111D), width: 2),
                     ),
                   ),
                 ),
             ],
           ),
           title: Text(u.username,
-              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
-          subtitle: Text(u.isOnline ? 'Gerade online' : 'Bekommt den Anruf aufs Handy',
+              style: const TextStyle(
+                  color: Colors.white, fontWeight: FontWeight.w600)),
+          subtitle: Text(
+              u.isOnline ? 'Gerade online' : 'Bekommt den Anruf aufs Handy',
               style: const TextStyle(color: Colors.white54, fontSize: 12)),
           trailing: widget.multiple
               ? Checkbox(
@@ -250,7 +260,8 @@ class _CallPeopleSheetState extends State<CallPeopleSheet> {
                   activeColor: const Color(0xFF3DDC84),
                   onChanged: (_) => _toggle(u),
                 )
-              : const Icon(Icons.phone_in_talk_rounded, color: Color(0xFF3DDC84)),
+              : const Icon(Icons.phone_in_talk_rounded,
+                  color: Color(0xFF3DDC84)),
           onTap: () => widget.multiple ? _toggle(u) : _done([u]),
         );
       },

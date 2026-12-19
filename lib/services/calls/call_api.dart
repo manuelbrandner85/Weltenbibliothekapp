@@ -98,8 +98,7 @@ class CallLogEntry {
   });
 
   /// Somebody called me and I did not talk.
-  bool get missed =>
-      !outgoing && (myState == 'missed' || myState == 'ringing');
+  bool get missed => !outgoing && (myState == 'missed' || myState == 'ringing');
 
   /// I called and nobody talked to me.
   bool get unanswered => outgoing && seconds == 0;
@@ -176,13 +175,15 @@ class CallApi {
   Future<CallStarted> start(List<String> to, {required bool video}) async {
     final body = await _send(() => _client.post(_uri('start'),
         headers: _headers, body: json.encode({'to': to, 'video': video})));
-    return CallStarted(_call(body), _count(body['rang']), _count(body['reached']));
+    return CallStarted(
+        _call(body), _count(body['rang']), _count(body['reached']));
   }
 
   Future<CallStarted> invite(String callId, List<String> to) async {
     final body = await _send(() => _client.post(_uri('invite'),
         headers: _headers, body: json.encode({'call_id': callId, 'to': to})));
-    return CallStarted(_call(body), _count(body['rang']), _count(body['reached']));
+    return CallStarted(
+        _call(body), _count(body['rang']), _count(body['reached']));
   }
 
   static int _count(Object? v) => v is num ? v.toInt() : 0;

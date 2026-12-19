@@ -103,7 +103,9 @@ CallSession session(FakeServer s, FakeMedia m) => CallSession(
 
 Future<void> settle() => Future<void>.delayed(const Duration(milliseconds: 80));
 
-final ben0 = [const CallMember(id: ben, name: 'Ben', avatar: null, state: 'ringing')];
+final ben0 = [
+  const CallMember(id: ben, name: 'Ben', avatar: null, state: 'ringing')
+];
 
 void main() {
   test('outgoing call: rings, gets answered, talks, hangs up', () async {
@@ -180,7 +182,10 @@ void main() {
     final server = FakeServer()..state = view('accepted', status: 'active');
     final media = FakeMedia()..remote = 1;
     final s = CallSession(
-        api: server.api(), media: media, me: ben, myName: 'Ben',
+        api: server.api(),
+        media: media,
+        me: ben,
+        myName: 'Ben',
         pollEvery: const Duration(milliseconds: 20));
     await s.answerIncoming(callId, video: false, peerName: 'Anna');
     expect(server.paths.first, endsWith('/answer'));
@@ -209,11 +214,13 @@ void main() {
   test('ringing pushes that come too late only count as missed', () {
     final now = DateTime(2026, 12, 19, 12);
     final fresh = {
-      'sent_at': '${now.subtract(const Duration(seconds: 5)).millisecondsSinceEpoch}',
+      'sent_at':
+          '${now.subtract(const Duration(seconds: 5)).millisecondsSinceEpoch}',
       'ring_seconds': '45',
     };
     final late = {
-      'sent_at': '${now.subtract(const Duration(seconds: 60)).millisecondsSinceEpoch}',
+      'sent_at':
+          '${now.subtract(const Duration(seconds: 60)).millisecondsSinceEpoch}',
       'ring_seconds': '45',
     };
     expect(CallRinger.isStale(fresh, now), isFalse);
@@ -224,7 +231,8 @@ void main() {
 
   test('call log lines read like a phone', () {
     final now = DateTime(2026, 12, 19, 15);
-    CallLogEntry e(bool out, String my, int sec, {String other = 'left', bool video = false}) =>
+    CallLogEntry e(bool out, String my, int sec,
+            {String other = 'left', bool video = false}) =>
         CallLogEntry(
             id: 'x',
             video: video,
@@ -232,23 +240,26 @@ void main() {
             myState: my,
             seconds: sec,
             when: now,
-            others: [CallMember(id: ben, name: 'Ben', avatar: null, state: other)]);
+            others: [
+              CallMember(id: ben, name: 'Ben', avatar: null, state: other)
+            ]);
     expect(callLine(e(false, 'missed', 0)), 'Verpasst');
     expect(callLine(e(true, 'left', 0, other: 'busy')), 'Besetzt');
     expect(callLine(e(true, 'left', 0, other: 'declined')), 'Abgelehnt');
     expect(callLine(e(true, 'left', 192)), 'Ausgehend · 03:12');
-    expect(callLine(e(false, 'left', 3725, video: true)), 'Video · Eingehend · 1:02:05');
+    expect(callLine(e(false, 'left', 3725, video: true)),
+        'Video · Eingehend · 1:02:05');
     expect(callWhen(DateTime(2026, 12, 19, 9, 5), now), 'Heute, 09:05');
     expect(callWhen(DateTime(2026, 12, 18, 21, 40), now), 'Gestern, 21:40');
     expect(callWhen(DateTime(2026, 11, 2, 8, 0), now), '2.11., 08:00');
   });
 
   test('server errors become readable messages', () async {
-    final api = CallApi(
-        client: MockClient((_) async => http.Response('kaputt', 500)));
+    final api =
+        CallApi(client: MockClient((_) async => http.Response('kaputt', 500)));
     await expectLater(
         api.history(),
-        throwsA(isA<CallError>().having((e) => e.message, 'message',
-            contains('nicht geklappt'))));
+        throwsA(isA<CallError>()
+            .having((e) => e.message, 'message', contains('nicht geklappt'))));
   });
 }

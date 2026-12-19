@@ -152,7 +152,8 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
               backgroundColor: const Color(0xFF0E0B16),
               foregroundColor: Colors.white,
               flexibleSpace: FlexibleSpaceBar(
-                titlePadding: const EdgeInsetsDirectional.only(start: 56, bottom: 14),
+                titlePadding:
+                    const EdgeInsetsDirectional.only(start: 56, bottom: 14),
                 title: const Text('Anrufe',
                     style: TextStyle(fontWeight: FontWeight.w700)),
                 background: Stack(
@@ -242,7 +243,8 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
         SliverFillRemaining(
           hasScrollBody: false,
           child: _Message(
-            text: 'Noch keine Anrufe.\n\nRufe jemanden aus der Weltenbibliothek an – '
+            text:
+                'Noch keine Anrufe.\n\nRufe jemanden aus der Weltenbibliothek an – '
                 'das Handy klingelt auch, wenn die App geschlossen ist. '
                 'Während des Gesprächs kannst du weitere Personen dazuholen.',
           ),
@@ -265,7 +267,8 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
                     : '${names.take(2).join(', ')} und ${names.length - 2} weitere';
             final bad = e.missed;
             return ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
               leading: CallAvatar(
                   name: title,
                   url: e.others.length == 1 ? e.others.first.avatar : null,
@@ -279,16 +282,20 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
               subtitle: Row(
                 children: [
                   Icon(
-                    e.outgoing ? Icons.north_east_rounded : Icons.south_west_rounded,
+                    e.outgoing
+                        ? Icons.north_east_rounded
+                        : Icons.south_west_rounded,
                     size: 14,
-                    color: bad ? const Color(0xFFFF8A7A) : const Color(0xFF3DDC84),
+                    color:
+                        bad ? const Color(0xFFFF8A7A) : const Color(0xFF3DDC84),
                   ),
                   const SizedBox(width: 4),
                   Flexible(
                     child: Text('${callLine(e)} · ${callWhen(e.when, now)}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: Colors.white60, fontSize: 13)),
+                        style: const TextStyle(
+                            color: Colors.white60, fontSize: 13)),
                   ),
                 ],
               ),
@@ -296,7 +303,9 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
                 tooltip: e.video ? 'Videoanruf' : 'Anrufen',
                 onPressed: () => _callAgain(e, video: e.video),
                 icon: Icon(
-                    e.video ? Icons.videocam_rounded : Icons.phone_in_talk_rounded,
+                    e.video
+                        ? Icons.videocam_rounded
+                        : Icons.phone_in_talk_rounded,
                     color: const Color(0xFF3DDC84)),
               ),
               onTap: () => _callAgain(e, video: false),
@@ -310,7 +319,8 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
 }
 
 class _BigAction extends StatelessWidget {
-  const _BigAction({required this.icon, required this.label, required this.onTap});
+  const _BigAction(
+      {required this.icon, required this.label, required this.onTap});
   final IconData icon;
   final String label;
   final VoidCallback onTap;
