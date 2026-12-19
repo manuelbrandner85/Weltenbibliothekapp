@@ -171,6 +171,8 @@ void main() {
             unreadSince: _today(19, 45),
           ),
         ),
+        // Tall enough for the whole evening without scrolling.
+        height: 4300,
         folder: 'chat_design',
       );
     });

@@ -384,35 +384,12 @@ class ChatMessageBubble extends StatelessWidget {
         top: grouped ? 2 : groupGap,
       ),
       child: LayoutBuilder(builder: (context, box) {
-        final maxW = maxBubbleWidth(box.maxWidth);
-        return Row(
+        final maxW =
+            maxBubbleWidth(box.maxWidth - (own ? 0 : avatarSlot + 4));
+        final row = Row(
           mainAxisAlignment:
               own ? MainAxisAlignment.end : MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            if (!own) ...[
-              SizedBox(
-                width: avatarSlot,
-                child: showAvatar
-                    ? Center(
-                        child: ChatAvatar(
-                          name: name,
-                          style: style,
-                          size: avatarSize,
-                          imageUrl: (msg['avatar_url'] ?? msg['avatarUrl'])
-                              ?.toString(),
-                          emoji: (msg['avatar_emoji'] ??
-                                  msg['avatarEmoji'] ??
-                                  msg['avatar'])
-                              ?.toString(),
-                          online: online,
-                          onTap: onAvatarTap,
-                        ),
-                      )
-                    : null,
-              ),
-              const SizedBox(width: 4),
-            ],
             Flexible(
               child: ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: maxW),
@@ -427,6 +404,37 @@ class ChatMessageBubble extends StatelessWidget {
                 ),
               ),
             ),
+          ],
+        );
+        if (own) return row;
+        // The avatar hangs next to the bottom of the bubble and never makes
+        // a short bubble taller; its touch area reaches a little beyond.
+        final pad = avatarSlot > avatarSize ? (avatarSlot - avatarSize) / 2 : 0.0;
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(left: avatarSlot + 4),
+              child: row,
+            ),
+            if (showAvatar)
+              Positioned(
+                left: onAvatarTap == null ? pad : 0,
+                bottom: onAvatarTap == null ? 0 : -pad,
+                child: ChatAvatar(
+                  name: name,
+                  style: style,
+                  size: avatarSize,
+                  imageUrl:
+                      (msg['avatar_url'] ?? msg['avatarUrl'])?.toString(),
+                  emoji: (msg['avatar_emoji'] ??
+                          msg['avatarEmoji'] ??
+                          msg['avatar'])
+                      ?.toString(),
+                  online: online,
+                  onTap: onAvatarTap,
+                ),
+              ),
           ],
         );
       }),
