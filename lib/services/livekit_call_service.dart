@@ -32,6 +32,7 @@ import 'offline_sync_service.dart' show OfflineSyncService, NetworkState;
 
 import '../config/api_config.dart';
 import 'audio_feedback_service.dart';
+import 'calls/call_extras.dart' show callSignalType;
 import 'cowatch_service.dart';
 import 'incall_chat_service.dart';
 import 'live_caption_service.dart';
@@ -251,6 +252,120 @@ class LiveKitCallService extends ChangeNotifier {
   final StreamController<ReactionEvent> _reactionsCtrl =
       StreamController<ReactionEvent>.broadcast();
   Stream<ReactionEvent> get reactionsStream => _reactionsCtrl.stream;
+
+  // Private calls: hold, summary consent and transcript pieces travel as
+  // data messages of [callSignalType]. Old app versions ignore the type.
+  final StreamController<Map<String, dynamic>> _callSignalCtrl =
+      StreamController<Map<String, dynamic>>.broadcast();
+
+  /// Call signals from the other phones (raw JSON, with 'from' = identity).
+  Stream<Map<String, dynamic>> get callSignals => _callSignalCtrl.stream;
+
+  /// Sends one call signal to everybody in the room. Returns false when it
+  /// could not be sent.
+  Future<bool> sendCallSignal(Map<String, Object> data) async {
+    final lp = _room?.localParticipant;
+    if (lp == null) return false;
+    try {
+      await lp.publishData(utf8.encode(jsonEncode(data)), reliable: true);
+      return true;
+    } catch (e) {
+      if (kDebugMode) debugPrint('⚠️ call signal failed: $e');
+      return false;
+    }
+  }
+
+  /// Sets (or with an empty [value] clears) one own participant attribute.
+  Future<bool> setOwnAttribute(String key, String value) async {
+    final lp = _room?.localParticipant;
+    if (lp == null) return false;
+    try {
+      final next = Map<String, String>.from(lp.attributes);
+      if (value.isEmpty) {
+        next[key] = '';
+      } else {
+        next[key] = value;
+      }
+      lp.setAttributes(next);
+      return true;
+    } catch (e) {
+      if (kDebugMode) debugPrint('⚠️ attribute $key failed: $e');
+      return false;
+    }
+  }
+
+  /// Attributes of a remote participant (empty when unknown).
+  Map<String, String> remoteAttributesOf(String identity) {
+    final r = _room;
+    if (r == null) return const {};
+    for (final p in r.remoteParticipants.values) {
+      if (p.identity == identity) return p.attributes;
+    }
+    return const {};
+  }
+
+  /// Own connection quality as LiveKit grades it.
+  ConnectionQuality get localConnectionQuality =>
+      _room?.localParticipant?.connectionQuality ?? ConnectionQuality.unknown;
+
+  /// Private calls keep the microphone open while muted (nothing is sent),
+  /// so the call screen can notice speaking while muted. Live rooms keep
+  /// the old behaviour: muting stops the microphone.
+  bool _keepMicOpenOnMute = false;
+  bool get keepMicOpenOnMute => _keepMicOpenOnMute;
+  set keepMicOpenOnMute(bool v) {
+    // Only before joining: muting and unmuting must use the same way.
+    if (_room == null) _keepMicOpenOnMute = v;
+  }
+
+  static const AudioCaptureOptions _openMicOptions = AudioCaptureOptions(
+    noiseSuppression: true,
+    echoCancellation: true,
+    autoGainControl: true,
+    highPassFilter: true,
+    typingNoiseDetection: true,
+    stopAudioCaptureOnMute: false,
+  );
+
+  /// Loudness 0..1 of the own microphone as WebRTC measures it before
+  /// sending, also while muted (only with [keepMicOpenOnMute]). Null when
+  /// the phone reports no level.
+  Future<double?> localMicSourceLevel() async {
+    final lp = _room?.localParticipant;
+    if (lp == null) return null;
+    try {
+      for (final pub in lp.audioTrackPublications) {
+        if (pub.source != TrackSource.microphone) continue;
+        final t = pub.track;
+        if (t == null) continue;
+        final stats = await t.getSenderStats();
+        final level = stats?.audioSourceStats?.audioLevel;
+        if (level == null) return null;
+        return level.toDouble().clamp(0.0, 1.0);
+      }
+    } catch (e) {
+      if (kDebugMode) debugPrint('⚠️ mic level: $e');
+    }
+    return null;
+  }
+
+  /// True when a Bluetooth or wired headset can play the call.
+  Future<bool> headsetConnected() async {
+    if (kIsWeb) return false;
+    try {
+      final outs = await Hardware.instance.audioOutputs();
+      return outs.any((d) =>
+          d.deviceId == 'bluetooth' ||
+          d.deviceId == 'wired-headset' ||
+          d.label.toLowerCase().contains('bluetooth'));
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Changes of the audio devices (a headset comes or goes).
+  Stream<List<MediaDevice>> get audioDeviceChanges =>
+      Hardware.instance.onDeviceChange.stream;
 
   /// 💖 Bundle 4: Reaction senden — broadcastet via LiveKit DataChannel
   /// an alle Teilnehmer im Raum. Selbst-Echo: das Event wird auch lokal
@@ -1065,6 +1180,13 @@ class LiveKitCallService extends ChangeNotifier {
           return;
         }
 
+        if (type == callSignalType) {
+          final from = event.participant?.identity;
+          if (from == null) return;
+          _callSignalCtrl.add({...Map<String, dynamic>.from(data), 'from': from});
+          return;
+        }
+
         if (type != 'reaction') return;
         final emoji = data['emoji'];
         if (emoji is! String || emoji.isEmpty) return;
@@ -1230,6 +1352,7 @@ class LiveKitCallService extends ChangeNotifier {
     _screenShareEnabled = false;
     _handRaised = false;
     _audioOnlyMode = false; // Reset für nächsten Join
+    _keepMicOpenOnMute = false;
     _autoAudioOnly = false;
     _netRecovered = false;
     _netWatch.reset();
@@ -1309,7 +1432,11 @@ class LiveKitCallService extends ChangeNotifier {
         }
       }
       bool timedOut = false;
-      await lp.setMicrophoneEnabled(target).timeout(
+      await lp
+          .setMicrophoneEnabled(target,
+              audioCaptureOptions:
+                  _keepMicOpenOnMute ? _openMicOptions : null)
+          .timeout(
         const Duration(seconds: 5),
         onTimeout: () {
           timedOut = true;
@@ -2033,6 +2160,8 @@ class LiveKitCallService extends ChangeNotifier {
           avatarUrl: _localAvatarUrl,
           audioOnly: useAudioOnly,
           initialMicEnabled: _micEnabled,
+          // Keep the chosen output: a voice call stays at the ear.
+          speaker: _speakerOn,
         );
         // Erfolg → Counter zurücksetzen
         _reconnectAttempt = 0;
@@ -2268,6 +2397,9 @@ class LiveKitCallService extends ChangeNotifier {
       if (kDebugMode) debugPrint('⚠️ [LiveKit] dispose room: $e');
     }
     _room = null;
+    try {
+      _callSignalCtrl.close();
+    } catch (_) {/* already closed */}
     try {
       _reactionsCtrl.close();
     } catch (e) {

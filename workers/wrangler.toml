@@ -97,6 +97,13 @@ type         = "ratelimit"
 namespace_id = "1007"
 simple       = { limit = 10, period = 60 }
 
+# Call summary: transcribing pieces and summarising, per person per minute.
+[[unsafe.bindings]]
+name         = "CALL_AI_LIMITER"
+type         = "ratelimit"
+namespace_id = "1061"
+simple       = { limit = 8, period = 60 }
+
 # Chat link previews per IP address (/64 for IPv6) and minute.
 [[unsafe.bindings]]
 name         = "CHAT_LINK_LIMITER"

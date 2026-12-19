@@ -25,6 +25,9 @@ class LiveKitCallMedia implements CallMedia {
     required String name,
     String? avatar,
   }) async {
+    // Muting keeps the microphone open (nothing is sent), so the call
+    // screen can say "Du bist stumm" when the person speaks while muted.
+    svc.keepMicOpenOnMute = true;
     try {
       await svc.joinRoom(
         roomName: room,

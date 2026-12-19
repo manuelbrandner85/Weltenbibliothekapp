@@ -77,6 +77,8 @@ import 'screens/calls/anrufe_screen.dart';
 import 'screens/calls/call_screen.dart';
 import 'providers/livekit_call_provider.dart';
 import 'services/calls/call_controller.dart';
+import 'services/calls/in_app_ringing.dart';
+import 'screens/calls/incoming_call_screen.dart';
 import 'services/calls/livekit_call_media.dart' show callWorld;
 import 'services/push_notification_manager.dart'; // 🔔 PUSH NOTIFICATIONS (FCM + in-app)
 import 'config/api_config.dart'; // 🌐 Worker URL fuer Push-Test
@@ -178,6 +180,7 @@ Future<void> _startApp() async {
     unawaited(CallController.instance.init(
       builder: (request) => CallScreen(request: request),
     ));
+    InAppRinging.instance.builder = (call) => IncomingCallScreen(call: call);
     CallController.instance.isTalking = () {
       final ctx = appNavigatorKey.currentContext;
       if (ctx == null) return false;

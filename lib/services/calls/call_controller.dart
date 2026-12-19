@@ -14,6 +14,7 @@ import 'call_api.dart';
 import 'call_reminders.dart';
 import 'call_ringer.dart';
 import 'call_session.dart';
+import 'in_app_ringing.dart';
 
 /// Who rang lately, so "Zurückrufen" in a missed-call notice knows whom.
 class RecentCallers {
@@ -85,9 +86,12 @@ Future<bool> handleCallPush(Map<String, dynamic> data,
       return true;
     }
     await CallRinger.ring(data);
+    // App open: also the big ringing screen of the app.
+    if (foreground) unawaited(InAppRinging.instance.offer(data));
     return true;
   }
   if (type == 'call_cancel') {
+    InAppRinging.instance.dismiss('${data['call_id'] ?? ''}');
     if (foreground &&
         CallController.instance.activeCallId == '${data['call_id']}') {
       return true;
@@ -220,8 +224,10 @@ class CallController {
   void _onEvent(CallEvent? event) {
     switch (event) {
       case CallEventActionCallAccept(:final callKitParams):
+        InAppRinging.instance.dismiss(callKitParams.id);
         unawaited(_accepted(callKitParams));
       case CallEventActionCallDecline(:final callKitParams):
+        InAppRinging.instance.dismiss(callKitParams.id);
         unawaited(answerQuietly(callKitParams.id, 'decline'));
       case CallEventActionCallCallback(:final id):
         unawaited(callBack(id));
@@ -249,6 +255,14 @@ class CallController {
       peerName: p.nameCaller,
       peerAvatar: p.avatar,
     ));
+  }
+
+  /// "Annehmen" on the ringing screen of the app.
+  Future<void> acceptHere(String callId,
+      {required bool video, String? peerName, String? peerAvatar}) async {
+    if (callId.isEmpty || !_opened.add(callId)) return;
+    await open(CallRequest.incoming(callId,
+        video: video, peerName: peerName, peerAvatar: peerAvatar));
   }
 
   /// "Zurückrufen" in a missed-call notice.
