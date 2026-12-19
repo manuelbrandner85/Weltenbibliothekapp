@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/screens/mein_wissen/buch_begleiter.dart'
     show kapitelFuerKi;
@@ -20,6 +21,8 @@ import 'package:weltenbibliothek/services/mein_wissen/weltblick.dart';
 import 'package:weltenbibliothek/services/mein_wissen/wissen_worte.dart';
 import 'package:weltenbibliothek/services/mein_wissen/wissens_profil.dart';
 import 'package:weltenbibliothek/services/mein_wissen/zeitreise.dart';
+
+import '../test_shots/werkstatt/inter_asset.dart';
 
 Kandidat _k(String id, String titel, String welt, [String text = '']) =>
     Kandidat(
@@ -93,9 +96,18 @@ class _Raeume implements RaumSpeicher {
 
 void main() {
   group('Forschungsräume: Einladungen', () {
+    setUpAll(() async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      GoogleFonts.config.allowRuntimeFetching = false;
+      await interAlsAsset();
+    });
     testWidgets(
         'an invitation shows only title and inviter, the switch turns invitations off',
         (tester) async {
+      GoogleFonts.config.allowRuntimeFetching = false;
+      tester.view.physicalSize = const Size(1200, 8000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       final s = _Raeume();
       await tester
           .pumpWidget(MaterialApp(home: ForschungsraeumeScreen(speicher: s)));
@@ -107,14 +119,9 @@ void main() {
       expect(t('Anna lädt dich ein'), findsWidgets);
       expect(t('30 Tage'), findsWidgets);
       expect(t('Was ist belegt'), findsNothing);
-      await tester.scrollUntilVisible(
-          t('Andere dürfen mich einladen').first, 200,
-          scrollable: find.byType(Scrollable).first);
       await tester.tap(t('Andere dürfen mich einladen').first);
       await tester.pump();
       expect(s.gesetzt, [false]);
-      await tester.scrollUntilVisible(t('nicht mehr einladen').first, -200,
-          scrollable: find.byType(Scrollable).first);
       await tester.tap(t('nicht mehr einladen').first);
       for (var i = 0; i < 3; i++) {
         await tester.pump(const Duration(milliseconds: 100));

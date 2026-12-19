@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:weltenbibliothek/data/buecher/buch_katalog.dart';
@@ -33,6 +34,7 @@ import 'package:weltenbibliothek/services/mein_wissen/weltblick.dart';
 import 'package:weltenbibliothek/services/mein_wissen/wissens_profil.dart';
 import 'package:weltenbibliothek/services/mein_wissen/zeitreise.dart';
 
+import 'werkstatt/inter_asset.dart';
 import 'werkstatt/shot.dart';
 
 const _ordner = 'mein_wissen';
@@ -160,7 +162,11 @@ http.Client _netz() => MockClient((r) async {
     });
 
 void main() {
-  setUpAll(werkstattSetUp);
+  setUpAll(() async {
+    GoogleFonts.config.allowRuntimeFetching = false;
+    await werkstattSetUp();
+    await interAlsAsset();
+  });
 
   testWidgets('hub', (tester) async {
     await werkstattShot(tester, 'mein_wissen_start', const MeinWissenScreen(),
