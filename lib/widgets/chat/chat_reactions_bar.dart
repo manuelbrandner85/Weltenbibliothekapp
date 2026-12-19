@@ -1,5 +1,5 @@
 // Reactions under a chat message: one chip per emoji with the number of
-// people. Own reactions glow in the colour of the world. Tap toggles the
+// people. Own reactions are tinted in the colour of the world. Tap toggles the
 // reaction, a long press shows who reacted.
 
 import 'package:flutter/material.dart';
@@ -97,8 +97,8 @@ class ChatReactionsBar extends StatelessWidget {
     final reactions = sortedOf(message);
     if (reactions.isEmpty) return const SizedBox.shrink();
     return Wrap(
-      spacing: 6,
-      runSpacing: 6,
+      spacing: 4,
+      runSpacing: 4,
       children: [
         for (final r in reactions)
           _Chip(
@@ -146,31 +146,26 @@ class _Chip extends StatelessWidget {
           // Small chip, finger-sized touch target.
           constraints: const BoxConstraints(minHeight: 32, minWidth: 44),
           child: AnimatedContainer(
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOutBack,
-            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOutCubic,
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
               color: mine
-                  ? style.accent.withValues(alpha: 0.30)
-                  : Colors.black.withValues(alpha: 0.45),
+                  ? Color.alphaBlend(
+                      style.accent.withValues(alpha: 0.24), style.pageTone)
+                  : style.pageTone.withValues(alpha: 0.82),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color:
-                    mine ? style.accent : Colors.white.withValues(alpha: 0.18),
+                color: mine
+                    ? style.accent.withValues(alpha: 0.7)
+                    : Colors.white.withValues(alpha: 0.12),
               ),
-              boxShadow: mine
-                  ? [
-                      BoxShadow(
-                          color: style.accent.withValues(alpha: 0.35),
-                          blurRadius: 10),
-                    ]
-                  : null,
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(emoji, style: const TextStyle(fontSize: 15)),
-                const SizedBox(width: 5),
+                Text(emoji, style: const TextStyle(fontSize: 14, height: 1.2)),
+                const SizedBox(width: 4),
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 200),
                   transitionBuilder: (c, a) =>
@@ -179,9 +174,11 @@ class _Chip extends StatelessWidget {
                     '$count',
                     key: ValueKey<int>(count),
                     style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: mine ? FontWeight.w700 : FontWeight.w500,
+                      color: mine ? Colors.white : const Color(0xD9FFFFFF),
+                      fontSize: 13,
+                      height: 1.2,
+                      fontWeight: FontWeight.w600,
+                      fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
                 ),

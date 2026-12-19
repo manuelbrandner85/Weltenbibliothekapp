@@ -101,7 +101,8 @@ class _ChatAtmosphereBackgroundState extends State<ChatAtmosphereBackground>
     final now = widget.now ?? DateTime.now();
     final dim = (widget.theme.dim + ChatAtmosphereBackground.timeShade(now))
         .clamp(0.45, 0.92);
-    final glow = ChatAtmosphereBackground.glowStrength(widget.activity);
+    // The light stays a hint, so the messages keep the eye.
+    final glow = ChatAtmosphereBackground.glowStrength(widget.activity) * 0.7;
     final tint = ChatAtmosphereBackground.timeTint(now);
     final light = Color.lerp(s.glowColor, tint, 0.25)!;
     final asset = widget.theme.assetFor(s.roomAsset);
@@ -149,12 +150,12 @@ class _ChatAtmosphereBackgroundState extends State<ChatAtmosphereBackground>
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  s.pageTone.withValues(alpha: 0.55),
-                  Colors.transparent,
-                  Colors.transparent,
-                  s.pageTone.withValues(alpha: 0.75),
+                  s.pageTone.withValues(alpha: 0.6),
+                  s.pageTone.withValues(alpha: 0.12),
+                  s.pageTone.withValues(alpha: 0.12),
+                  s.pageTone.withValues(alpha: 0.85),
                 ],
-                stops: const [0.0, 0.18, 0.72, 1.0],
+                stops: const [0.0, 0.2, 0.66, 1.0],
               ),
             ),
           ),

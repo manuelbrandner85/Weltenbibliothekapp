@@ -93,6 +93,8 @@ import '../../widgets/chat/chat_unread_badge.dart';
 import '../../widgets/chat/chat_room_info_sheet.dart';
 import '../../widgets/chat/chat_read_receipt_indicator.dart';
 import '../../widgets/chat/chat_link_preview_card.dart';
+import '../../widgets/chat/chat_icon_button.dart';
+import '../../widgets/chat/chat_avatar.dart';
 import '../../widgets/chat/bouncing_dots_bubble.dart';
 import '../../services/chat/presence_service.dart';
 import '../../services/chat/read_receipt_service.dart';
@@ -123,6 +125,9 @@ class WeltLiveChatPreview {
     required this.username,
     this.userId = 'preview_user',
     this.avatar = '',
+    this.unreadSince,
+    this.typing = const [],
+    this.draft = '',
   });
 
   final List<Map<String, dynamic>> messages;
@@ -131,6 +136,16 @@ class WeltLiveChatPreview {
 
   /// Own avatar emoji; empty = default of the world.
   final String avatar;
+
+  /// Messages after this time count as new (shows the "Neue Nachrichten"
+  /// line); null = none.
+  final DateTime? unreadSince;
+
+  /// Names of people shown as typing.
+  final List<String> typing;
+
+  /// Text already in the message field.
+  final String draft;
 }
 
 /// One live chat for every world (Materie, Energie, Vorhang, Ursprung).
@@ -373,6 +388,11 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
       _username = preview.username;
       if (preview.avatar.isNotEmpty) _avatar = preview.avatar;
       _messages = List<Map<String, dynamic>>.from(preview.messages);
+      _typingUsers.addAll(preview.typing);
+      if (preview.draft.isNotEmpty) {
+        _messageController.text = preview.draft;
+        _hasText = true;
+      }
       return;
     }
 
@@ -797,9 +817,10 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
               Text(
                 _label,
                 overflow: TextOverflow.ellipsis,
-                style:
-                    const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+                style: const TextStyle(
+                    fontSize: 19, height: 1.25, fontWeight: FontWeight.w600),
               ),
+              const SizedBox(height: 2),
               ListenableBuilder(
                 listenable: Listenable.merge(
                     [PresenceService.instance, OfflineSyncService()]),
@@ -819,29 +840,23 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
           // LiveChatHero (single entry point). Doppelter AppBar-Kamera-Button
           // entfernt, um den Live-Einstieg eindeutig zu machen.
           if (_username.isNotEmpty)
-            CompactIconButton(
+            ChatIconButton(
               icon: Icons.alternate_email_rounded,
-              world: _w,
-              iconColor: Colors.white,
               tooltip: 'Erwähnungen von dir ansehen',
               onPressed: _showMentionsInbox,
             ),
-          CompactIconButton(
+          ChatIconButton(
             icon: Icons.explore,
-            world: _w,
-            iconColor: Colors.white,
             tooltip: 'Chat-Kompass: springen, Bilder, Sprache, Links',
             onPressed: _openChatCompass,
           ),
-          CompactIconButton(
+          ChatIconButton(
             icon: _showSearch ? Icons.close_rounded : Icons.search_rounded,
-            world: _w,
-            iconColor: _showSearch ? null : Colors.white,
+            color: _showSearch ? _chatStyle.nameColor : null,
             tooltip:
                 _showSearch ? 'Suche schließen' : 'Nachrichten durchsuchen',
             onPressed: _toggleSearch,
           ),
-          const SizedBox(width: 6),
         ],
       ),
       body: SafeArea(
@@ -936,8 +951,6 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                             ),
                           // ✅ REMOVED: VoiceChatBanner (redundant - use VoiceParticipantHeaderBar instead)
                           // 🎥 Voice-Header-Bar entfernt — kommt im LiveKit-Folge-PR.
-                          // ⌨️ TYPING INDICATORS
-                          if (_typingUsers.isNotEmpty) _buildTypingIndicators(),
                           // ✨ ROOM VIBE BANNER
                           _buildRoomVibeBanner(),
                           // ✨ v5.44 Phase 2: AI-Catchup wenn User > 24h weg war
@@ -960,6 +973,14 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                         Expanded(
                           child: _buildMessageList(),
                         ),
+                        // ⌨️ TYPING INDICATORS: right above the input, where
+                        // the next message will appear (inside the bar while
+                        // the keyboard is open).
+                        if (!hideHeaders && _typingUsers.isNotEmpty)
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: _buildTypingIndicators(),
+                          ),
                         // 🗳️ ACTIVE POLLS
                         if (_polls.isNotEmpty)
                           Container(
@@ -1026,7 +1047,9 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                 visible: !_isAtBottom && _newMessagesCount > 0,
                 count: _newMessagesCount,
                 onTap: _scrollToBottom,
-                color: _isEnergie ? const Color(0xFF7C4DFF) : Colors.red,
+                color: Color.alphaBlend(
+                    _chatStyle.ownBubble.first.withValues(alpha: 0.92),
+                    _chatStyle.pageTone),
               ),
             ),
           ],
@@ -1053,7 +1076,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
 
     // 🎨 EMPTY STATE (NEW)
     if (_messages.isEmpty) {
-      return const _EmptyChat();
+      return _EmptyChat(world: _label, style: _chatStyle);
     }
 
     return AnimatedBuilder(
@@ -1064,10 +1087,11 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
             .toList(growable: false);
         // Feature #10/#11: pre-compute flat items with grouping + separators
         final chatItems = <Map<String, dynamic>>[];
-        final lastSeen =
-            UnreadTrackerService.instance.countForSync(_fullRoomId) > 0
+        final lastSeen = _isPreview
+            ? widget.preview!.unreadSince
+            : (UnreadTrackerService.instance.countForSync(_fullRoomId) > 0
                 ? _unreadSeparatorTime
-                : null;
+                : null);
         bool unreadSeparatorInserted = false;
         {
           DateTime? prevDate;
@@ -1101,6 +1125,11 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                 ts != null &&
                 prevTs != null &&
                 ts.difference(prevTs).inSeconds.abs() <= 120;
+            // The message before waits with its avatar for this one.
+            if (isGrouped && chatItems.last['type'] == 'message') {
+              (chatItems.last['msg'] as Map<String, dynamic>)['_groupedNext'] =
+                  true;
+            }
             chatItems.add({
               'type': 'message',
               'msg': Map<String, dynamic>.from(msg)..['_isGrouped'] = isGrouped
@@ -1111,7 +1140,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
         }
         return ListView.builder(
           controller: _scrollController,
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(4, 8, 4, 16),
           reverse: false,
           itemCount: chatItems.length + (_loadingOlder ? 1 : 0),
           cacheExtent: 500,
@@ -1135,33 +1164,10 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
             }
             final item = chatItems[index - (_loadingOlder ? 1 : 0)];
             if (item['type'] == 'separator') {
-              return _buildDateSeparator(item['date'] as DateTime, _red);
+              return _buildDateSeparator(item['date'] as DateTime);
             }
             if (item['type'] == 'unread_separator') {
-              return Container(
-                margin: const EdgeInsets.symmetric(vertical: 8),
-                child: Row(children: [
-                  Expanded(child: Divider(color: _red, thickness: 0.5)),
-                  const SizedBox(width: 8),
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                    decoration: WBBoxDecoration(
-                      world: widget.world,
-                      color: _red.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: _red, width: 0.5),
-                    ),
-                    child: Text('Neue Nachrichten',
-                        style: TextStyle(
-                            color: _red,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600)),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(child: Divider(color: _red, thickness: 0.5)),
-                ]),
-              );
+              return _buildUnreadSeparator();
             }
             final message = item['msg'] as Map<String, dynamic>;
             return RepaintBoundary(
@@ -1384,31 +1390,36 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
   Widget _buildTypingIndicators() {
     if (_typingUsers.isEmpty) return const SizedBox.shrink();
     final users = _typingUsers.take(3).toList();
+    final s = _chatStyle;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      padding: const EdgeInsets.fromLTRB(12, 6, 16, 6),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          // Avatar stack
+          // Faces of the people typing, slightly overlapping.
           SizedBox(
-            width: 28.0 + (users.length - 1) * 14.0,
-            height: 28,
+            width: 24.0 + (users.length - 1) * 14.0,
+            height: 24,
             child: Stack(
               children: [
                 for (int i = 0; i < users.length; i++)
                   Positioned(
                     left: i * 14.0,
-                    child: CircleAvatar(
-                      radius: 14,
-                      backgroundColor: _isEnergie
-                          ? _energiePurple.withValues(alpha: 0.25)
-                          : Colors.red.withValues(alpha: 0.2),
+                    child: Container(
+                      width: 24,
+                      height: 24,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: ChatAvatar.toneOf(users[i], s.accent),
+                        border: Border.all(color: s.pageTone, width: 1.5),
+                      ),
                       child: Text(
-                        users[i].isNotEmpty ? users[i][0].toUpperCase() : '?',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: _isEnergie ? _energiePurple : Colors.redAccent,
-                          fontWeight: FontWeight.bold,
+                        ChatAvatar.initialsOf(users[i]).characters.first,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
@@ -1417,25 +1428,22 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
             ),
           ),
           const SizedBox(width: 8),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              BouncingDotsBubble(
-                  color: _isEnergie ? _energiePurple : Colors.redAccent),
-              const SizedBox(height: 3),
-              Text(
-                users.length == 1
-                    ? '${users[0]} tippt...'
-                    : users.length == 2
-                        ? '${users[0]} & ${users[1]} tippen...'
-                        : '${_typingUsers.length} Personen tippen...',
-                style: TextStyle(
-                    color: Colors.grey[500],
-                    fontSize: 14,
-                    fontStyle: FontStyle.italic),
-              ),
-            ],
+          BouncingDotsBubble(
+            color: s.nameColor,
+            bgColor: Color.alphaBlend(s.otherBubble, s.pageTone),
+          ),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              users.length == 1
+                  ? '${users[0]} tippt'
+                  : users.length == 2
+                      ? '${users[0]} und ${users[1]} tippen'
+                      : '${_typingUsers.length} Personen tippen',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: Color(0xB3FFFFFF), fontSize: 13),
+            ),
           ),
         ],
       ),
@@ -1779,9 +1787,15 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
     final messageId =
         msg['id']?.toString() ?? msg['timestamp']?.toString() ?? '';
     final isEditing = _editingMessageId == messageId;
+    final own = _isOwn(msg);
+    // Reactions and link cards line up with the bubble they belong to.
+    final under = own
+        ? const EdgeInsets.only(left: 64, right: ChatMessageBubble.ownInset)
+        : const EdgeInsets.only(left: ChatMessageBubble.otherInset, right: 40);
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment:
+          own ? CrossAxisAlignment.end : CrossAxisAlignment.start,
       children: [
         if (isEditing)
           Padding(
@@ -1799,9 +1813,10 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
             child: _buildEnhancedMessageBubble(msg),
           ),
 
-        if (!isEditing)
+        if (!isEditing &&
+            ChatReactionsBar.sortedOf(msg).isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(left: 52, right: 12, top: 2),
+            padding: under.copyWith(top: 4),
             child: ChatReactionsBar(
               message: msg,
               currentUsername: _username,
@@ -1810,20 +1825,20 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
             ),
           ),
         // ✨ Batch-3.1: Link-Preview-Karte unter Nachrichten mit URL.
-        if (!isEditing) _buildLinkPreviewRow(msg),
+        if (!isEditing) _buildLinkPreviewRow(msg, under),
         // ✨ Batch-2.3: „Gelesen von N" Haken nur für eigene Nachrichten.
         if (!isEditing) _buildReadReceiptRow(msg),
       ],
     );
   }
 
-  Widget _buildLinkPreviewRow(Map<String, dynamic> msg) {
+  Widget _buildLinkPreviewRow(Map<String, dynamic> msg, EdgeInsets under) {
     final text = (msg['message'] ?? msg['content'] ?? '').toString();
     if (text.isEmpty) return const SizedBox.shrink();
     final url = LinkPreviewService.firstUrl(text);
     if (url == null) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(left: 52, right: 16, top: 4),
+      padding: under.copyWith(top: 4),
       child: ChatLinkPreviewCard(
         url: url,
         accent: _chatStyle.accent,
@@ -1831,23 +1846,28 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
     );
   }
 
-  Widget _buildReadReceiptRow(Map<String, dynamic> msg) {
+  /// The message was sent from this account.
+  bool _isOwn(Map<String, dynamic> msg) {
     final msgUserId =
         msg['userId']?.toString() ?? msg['user_id']?.toString() ?? '';
-    final isOwn = (msgUserId.isNotEmpty && msgUserId == _userId) ||
+    return (msgUserId.isNotEmpty && msgUserId == _userId) ||
         (msg['username']?.toString() == _username && _username.isNotEmpty);
-    if (!isOwn) return const SizedBox.shrink();
+  }
+
+  Widget _buildReadReceiptRow(Map<String, dynamic> msg) {
+    if (!_isOwn(msg)) return const SizedBox.shrink();
     final ts = DateTime.tryParse(
           (msg['created_at'] ?? msg['timestamp'] ?? '').toString(),
         ) ??
         DateTime.now().toUtc();
     return Padding(
-      padding: const EdgeInsets.only(right: 16, top: 2),
+      padding: const EdgeInsets.only(right: ChatMessageBubble.ownInset + 4),
       child: Align(
         alignment: Alignment.centerRight,
         child: ChatReadReceiptIndicator(
           messageCreatedAt: ts.toUtc(),
           ownUserId: _userId,
+          readColor: _chatStyle.nameColor,
         ),
       ),
     );
@@ -2242,13 +2262,20 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
   }
 
   Widget _buildSwipeableMessage(Map<String, dynamic> msg) {
+    // Only messages that just arrived rise in, and only when the phone
+    // allows motion; older ones simply stand there when scrolled to.
+    final ts = _parseMessageTimestamp(msg['timestamp'] ?? msg['created_at']);
+    final fresh = msg['is_pending'] == true ||
+        (ts != null && DateTime.now().difference(ts).inSeconds.abs() < 20);
+    final animate = fresh && !MediaQuery.of(context).disableAnimations;
     return TweenAnimationBuilder<double>(
-      duration: const Duration(milliseconds: 300),
-      tween: Tween(begin: 0.0, end: 1.0),
+      duration: Duration(milliseconds: animate ? 260 : 0),
+      tween: Tween(begin: animate ? 0.0 : 1.0, end: 1.0),
       curve: Curves.easeOutCubic,
       builder: (context, value, child) {
+        if (value >= 1.0) return child!;
         return Transform.translate(
-          offset: Offset(0, 20 * (1 - value)),
+          offset: Offset(0, 8 * (1 - value)),
           child: Opacity(
             opacity: value,
             child: child,
@@ -2268,10 +2295,10 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
           alignment: Alignment.centerRight,
           padding: const EdgeInsets.only(right: 20),
           color: Colors.transparent,
-          child: const Icon(
+          child: Icon(
             Icons.reply,
-            color: Colors.grey,
-            size: 28,
+            color: _chatStyle.nameColor,
+            size: 24,
           ),
         ),
         child: _buildMessageWithReactions(msg),
@@ -2297,12 +2324,15 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
           msg: msg,
           own: isOwn,
           grouped: msg['_isGrouped'] == true,
+          groupedNext: msg['_groupedNext'] == true,
           style: _chatStyle,
           ownUserId: _userId,
           textScale: theme.textScale,
           compact: theme.compact,
           highlighted: _jump.highlighted == id,
-          timeText: _formatTime(msg['timestamp'] ?? msg['created_at']),
+          // Clock time in the bubble; the day stands in the separator.
+          timeText: ChatMessageBubble.clock(
+              _parseMessageTimestamp(msg['timestamp'] ?? msg['created_at'])),
           onLongPress: () => _showMessageOptions(context, msg),
           onAvatarTap: isOwn ? null : () => _openQuickProfile(msg),
           onQuoteTap: () {
@@ -2606,16 +2636,59 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
 }
 
 class _EmptyChat extends StatelessWidget {
-  const _EmptyChat();
+  const _EmptyChat({required this.world, required this.style});
+
+  final String world;
+  final ChatWorldStyle style;
 
   @override
-  Widget build(BuildContext context) => const Center(
-        child: Padding(
-          padding: EdgeInsets.all(32),
-          child: Text(
-            'Noch keine Nachrichten.\nSchreib die erste.',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white70, fontSize: 16, height: 1.5),
+  Widget build(BuildContext context) => Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 320),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 64,
+                  height: 64,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Color.alphaBlend(
+                        style.accent.withValues(alpha: 0.16),
+                        style.pageTone.withValues(alpha: 0.85)),
+                    border: Border.all(
+                        color: style.accent.withValues(alpha: 0.45)),
+                  ),
+                  child: Icon(Icons.forum_outlined,
+                      size: 28, color: style.nameColor),
+                ),
+                const SizedBox(height: 20),
+                const Text(
+                  'Noch ist es still hier',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    height: 1.3,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Schreib die erste Nachricht im Chat von $world. '
+                  'Alle in dieser Welt lesen mit.',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Color(0xB8FFFFFF),
+                    fontSize: 15,
+                    height: 1.45,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       );

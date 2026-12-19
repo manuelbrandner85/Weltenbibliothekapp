@@ -1,4 +1,5 @@
-// Round profile picture for the chat with a ring in the colour of the world.
+// Round profile picture for the chat with a thin ring in the colour of the
+// world.
 //
 // Shows the uploaded photo, else the chosen emoji, else the first letters of
 // the name. A small dot shows who is online.
@@ -62,7 +63,8 @@ class ChatAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ring = size * 0.075;
+    // Thin ring in the world colour, no glow: the face carries the colour.
+    final ring = size < 40 ? 1.5 : 2.0;
     final inner = size - ring * 2;
     final url = imageUrl?.trim() ?? '';
     final tone = toneOf(name, style.accent);
@@ -78,8 +80,7 @@ class ChatAvatar extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: inner * 0.38,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.5,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
         );
@@ -112,20 +113,7 @@ class ChatAvatar extends StatelessWidget {
             padding: EdgeInsets.all(ring),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: SweepGradient(
-                colors: [
-                  style.accent,
-                  style.nameColor,
-                  style.accent.withValues(alpha: 0.55),
-                  style.accent,
-                ],
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: style.accent.withValues(alpha: 0.35),
-                  blurRadius: size * 0.22,
-                ),
-              ],
+              color: style.accent.withValues(alpha: 0.55),
             ),
             child: face,
           ),

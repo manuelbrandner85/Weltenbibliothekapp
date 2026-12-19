@@ -80,39 +80,25 @@ extension _Widgets2 on _WeltLiveChatScreenState {
     final others = _typingUsers.where((u) => u != _username).toList();
     if (others.isEmpty) return const SizedBox.shrink();
     final text = others.length == 1
-        ? '${others[0]} tippt...'
+        ? '${others[0]} tippt'
         : others.length == 2
-            ? '${others[0]} und ${others[1]} tippen...'
-            : '${others.length} Personen tippen...';
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      margin: const EdgeInsets.only(bottom: 8),
-      decoration: WBBoxDecoration(
-        world: widget.world,
-        color: Colors.black.withValues(alpha: 0.3),
-        borderRadius: BorderRadius.circular(12),
-      ),
+            ? '${others[0]} und ${others[1]} tippen'
+            : '${others.length} Personen tippen';
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 2, 8, 4),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SizedBox(
-            width: 20,
-            height: 20,
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-              valueColor: AlwaysStoppedAnimation<Color>(_blue),
-            ),
+          BouncingDotsBubble(
+            color: _chatStyle.nameColor,
+            bgColor: Colors.white.withValues(alpha: 0.06),
           ),
           const SizedBox(width: 8),
           Flexible(
             child: Text(
               text,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: Colors.white70,
-                fontSize: 14,
-                fontStyle: FontStyle.italic,
-              ),
+              style: const TextStyle(color: Color(0xB3FFFFFF), fontSize: 13),
             ),
           ),
         ],
@@ -123,7 +109,7 @@ extension _Widgets2 on _WeltLiveChatScreenState {
   Widget _buildMessageInput(bool headersHidden) {
     // Sits inside ChatFloatingBar (glass, rounded, world accent).
     return Padding(
-      padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
+      padding: const EdgeInsets.fromLTRB(2, 2, 2, 2),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -132,7 +118,7 @@ extension _Widgets2 on _WeltLiveChatScreenState {
           // ✨ MOOD PICKER
           if (_showMoodPicker) _buildMoodPickerRow(),
           // Feature #17: Smart replies
-          _buildSmartRepliesRow(_red),
+          _buildSmartRepliesRow(_chatStyle.nameColor),
           // 🆕 REPLY PREVIEW
           _buildReplyPreview(),
           // 🆕 MENTION AUTO-COMPLETE
@@ -170,80 +156,81 @@ extension _Widgets2 on _WeltLiveChatScreenState {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 // ➕ ATTACH-BUTTON (öffnet BottomSheet mit Bild/Mood/Avatar)
-                CompactIconButton(
+                ChatIconButton(
                   icon: Icons.add_rounded,
-                  world: _w,
-                  color: _blue,
+                  size: 26,
                   tooltip: 'Bild, Foto, Stimmung oder Avatar',
                   onPressed: _showAttachmentSheet,
                 ),
-                CompactIconButton(
+                ChatIconButton(
                   icon: Icons.build_rounded,
-                  world: _w,
-                  color: _blue,
-                  outlined: false,
-                  background: Colors.transparent,
+                  size: 20,
                   tooltip: 'Werkzeuge: Würfel, Umfrage und mehr',
                   onPressed: _useTool,
                 ),
 
-                // ✨ EMOJI-PICKER (inline)
-                ChatEmojiPickerButton(
-                  onSelected: _insertEmoji,
-                  color: _isEnergie ? const Color(0xFFBB86FC) : _red,
-                ),
-
                 // ✍️ TEXT-INPUT (kompakt: startet einzeilig, wächst max. 5 Zeilen)
+                // The emoji picker sits inside the field, at its end.
                 Expanded(
-                  child: TextField(
-                    controller: _messageController,
-                    focusNode: _inputFocusNode,
-                    onTap: () {
-                      if (!_isInputFocused && mounted) {
-                        setState(() => _isInputFocused = true);
-                      }
-                    },
-                    style: const TextStyle(color: Colors.white),
-                    minLines: 1,
-                    maxLines: 5,
-                    maxLength: 2000,
-                    textInputAction: TextInputAction.newline,
-                    decoration: InputDecoration(
-                      hintText: 'Nachricht',
-                      hintStyle: TextStyle(
-                          color:
-                              _isEnergie ? Colors.white38 : Colors.grey[600]),
-                      filled: true,
-                      fillColor: _isEnergie
-                          ? Colors.white.withValues(alpha: 0.13)
-                          : const Color(0x66000000),
-                      border: WBInsetBorder(
-                        borderRadius: BorderRadius.circular(20),
-                        borderSide: BorderSide.none,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: TextField(
+                      controller: _messageController,
+                      focusNode: _inputFocusNode,
+                      onTap: () {
+                        if (!_isInputFocused && mounted) {
+                          setState(() => _isInputFocused = true);
+                        }
+                      },
+                      style: const TextStyle(
+                          color: Colors.white, fontSize: 16, height: 1.35),
+                      cursorColor: _chatStyle.nameColor,
+                      minLines: 1,
+                      maxLines: 5,
+                      maxLength: 2000,
+                      textInputAction: TextInputAction.newline,
+                      decoration: InputDecoration(
+                        hintText: 'Nachricht',
+                        hintStyle: const TextStyle(color: Color(0x99FFFFFF)),
+                        filled: true,
+                        fillColor: Colors.white.withValues(alpha: 0.07),
+                        border: WBInsetBorder(
+                          borderRadius: BorderRadius.circular(20),
+                          borderSide: BorderSide.none,
+                        ),
+                        contentPadding:
+                            const EdgeInsets.fromLTRB(16, 10, 4, 10),
+                        isDense: true,
+                        suffixIcon: ChatEmojiPickerButton(
+                          onSelected: _insertEmoji,
+                          color: ChatIconButton.secondary,
+                        ),
+                        suffixIconConstraints:
+                            const BoxConstraints(minWidth: 44, minHeight: 40),
+                        // Zeichenzähler nur wenn User näher ans Limit kommt
+                        counterText: _messageController.text.length > 1800
+                            ? '${_messageController.text.length}/2000'
+                            : '',
+                        counterStyle:
+                            const TextStyle(color: Colors.orange, fontSize: 12),
                       ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 10,
-                      ),
-                      isDense: true,
-                      // Zeichenzähler nur wenn User näher ans Limit kommt
-                      counterText: _messageController.text.length > 1800
-                          ? '${_messageController.text.length}/2000'
-                          : '',
-                      counterStyle:
-                          const TextStyle(color: Colors.orange, fontSize: 12),
                     ),
                   ),
                 ),
-                const SizedBox(width: 4),
+                const SizedBox(width: 2),
 
                 // ➤ SEND / MIC BUTTON (swap bei Text-Eingabe)
-                CompactIconButton(
+                ChatIconButton(
                   icon: _hasText ? Icons.send_rounded : Icons.mic_none_rounded,
-                  world: _w,
-                  color: _hasText ? _red : _blue,
-                  filled: true,
-                  outlined: false,
+                  fill: _hasText
+                      ? _chatStyle.accent
+                      : Colors.white.withValues(alpha: 0.10),
+                  color: _hasText
+                      ? (_chatStyle.accent.computeLuminance() > 0.4
+                          ? Colors.black
+                          : Colors.white)
+                      : Colors.white,
+                  size: 20,
                   tooltip: _hasText
                       ? 'Senden (lange drücken: später senden)'
                       : 'Sprachnachricht aufnehmen',
@@ -253,11 +240,14 @@ extension _Widgets2 on _WeltLiveChatScreenState {
                   onLongPress: _hasText ? _showScheduleMessageDialog : null,
                   child: _isSending
                       ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(
-                            color: Colors.white,
-                            strokeWidth: 2,
+                          width: 40,
+                          height: 40,
+                          child: Padding(
+                            padding: EdgeInsets.all(11),
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
                           ),
                         )
                       : null,
@@ -606,7 +596,7 @@ extension _Widgets2 on _WeltLiveChatScreenState {
   }
 
   // Feature #11: date separator chip between days
-  Widget _buildDateSeparator(DateTime date, Color color) {
+  Widget _buildDateSeparator(DateTime date) {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final yesterday = today.subtract(const Duration(days: 1));
@@ -634,32 +624,59 @@ extension _Widgets2 on _WeltLiveChatScreenState {
       ];
       label = '${wd[date.weekday - 1]}, ${date.day}. ${mo[date.month - 1]}.';
     }
+    // A calm pill on the room, no lines: the day reads at a glance.
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      child: Row(
-        children: [
-          Expanded(child: Divider(color: Colors.white.withValues(alpha: 0.1))),
-          const SizedBox(width: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            decoration: WBBoxDecoration(
-              world: widget.world,
-              color: color.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: color.withValues(alpha: 0.3)),
-            ),
-            child: Text(
-              label,
-              style: TextStyle(
-                  color: color,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.4),
+      padding: const EdgeInsets.fromLTRB(0, 16, 0, 6),
+      child: Center(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+          decoration: BoxDecoration(
+            color: _chatStyle.pageTone.withValues(alpha: 0.78),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+          ),
+          child: Text(
+            label,
+            style: const TextStyle(
+              color: Color(0xD9FFFFFF),
+              fontSize: 12.5,
+              height: 1.2,
+              fontWeight: FontWeight.w500,
             ),
           ),
-          const SizedBox(width: 8),
-          Expanded(child: Divider(color: Colors.white.withValues(alpha: 0.1))),
-        ],
+        ),
+      ),
+    );
+  }
+
+  /// Line above the first message that came while the person was away.
+  Widget _buildUnreadSeparator() {
+    final c = _chatStyle.nameColor;
+    return Semantics(
+      header: true,
+      label: 'Neue Nachrichten',
+      child: ExcludeSemantics(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 14, 12, 4),
+          child: Row(children: [
+            Expanded(
+                child: Container(height: 1, color: c.withValues(alpha: 0.35))),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Text(
+                'Neue Nachrichten',
+                style: TextStyle(
+                  color: c,
+                  fontSize: 12.5,
+                  height: 1.2,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            Expanded(
+                child: Container(height: 1, color: c.withValues(alpha: 0.35))),
+          ]),
+        ),
       ),
     );
   }

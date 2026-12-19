@@ -1,6 +1,6 @@
 // Floating glass shell for the chat input: it hovers over the room photo
-// with rounded corners, a soft shadow and a fine line in the world colour,
-// instead of a flat bar glued to the bottom edge.
+// with rounded corners, a soft neutral shadow and a quiet hairline, instead
+// of a flat bar glued to the bottom edge.
 
 import 'dart:ui' as ui;
 
@@ -24,7 +24,7 @@ class ChatFloatingBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(26);
+    final radius = BorderRadius.circular(28);
     return SafeArea(
       top: false,
       child: Center(
@@ -32,19 +32,15 @@ class ChatFloatingBar extends StatelessWidget {
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: maxWidth),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(10, 4, 10, 10),
+            padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
             child: DecoratedBox(
               decoration: BoxDecoration(
                 borderRadius: radius,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.45),
-                    blurRadius: 22,
-                    offset: const Offset(0, 8),
-                  ),
-                  BoxShadow(
-                    color: style.accent.withValues(alpha: 0.14),
+                    color: Colors.black.withValues(alpha: 0.4),
                     blurRadius: 18,
+                    offset: const Offset(0, 6),
                   ),
                 ],
               ),
@@ -53,12 +49,12 @@ class ChatFloatingBar extends StatelessWidget {
                 child: BackdropFilter(
                   filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
                   child: Container(
-                    padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+                    padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
                       color: style.barTone,
                       borderRadius: radius,
                       border: Border.all(
-                        color: style.accent.withValues(alpha: 0.35),
+                        color: Colors.white.withValues(alpha: 0.09),
                       ),
                     ),
                     child: child,

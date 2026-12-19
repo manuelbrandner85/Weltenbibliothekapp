@@ -45,34 +45,30 @@ class ChatReplyQuote extends StatelessWidget {
     final quote = Container(
       margin: EdgeInsets.only(bottom: onClose == null ? 6 : 8),
       decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.32),
-        borderRadius: BorderRadius.circular(10),
+        color: Colors.black.withValues(alpha: 0.26),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
-              width: 4,
+              width: 3,
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [style.nameColor, style.accent],
-                ),
+                color: style.nameColor,
                 borderRadius:
-                    const BorderRadius.horizontal(left: Radius.circular(10)),
+                    const BorderRadius.horizontal(left: Radius.circular(8)),
               ),
             ),
             Flexible(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(9, 6, 10, 7),
+                padding: const EdgeInsets.fromLTRB(9, 5, 10, 6),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Row(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(Icons.reply, size: 15, color: style.nameColor),
+                      Icon(Icons.reply, size: 14, color: style.nameColor),
                       const SizedBox(width: 4),
                       Flexible(
                         child: Text(
@@ -80,8 +76,9 @@ class ChatReplyQuote extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
+                            fontSize: 13,
+                            height: 1.3,
+                            fontWeight: FontWeight.w600,
                             color: style.nameColor,
                           ),
                         ),
@@ -94,8 +91,8 @@ class ChatReplyQuote extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            fontSize: 14,
-                            color: Color(0xCCFFFFFF),
+                            fontSize: 13.5,
+                            color: Color(0xC7FFFFFF),
                             height: 1.3),
                       ),
                     ],

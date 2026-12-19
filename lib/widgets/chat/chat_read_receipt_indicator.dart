@@ -2,11 +2,11 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/chat/read_receipt_service.dart';
 
-/// Kleiner „Gelesen von N"-Haken, der nur auf EIGENEN Nachrichten
-/// gerendert wird. Rechnet live mit [ReadReceiptService].
+/// Small "read by N" mark under OWN messages, live from
+/// [ReadReceiptService].
 ///
-/// - 0 Leser  → grauer Einzelhaken
-/// - ≥1 Leser → farbiger Doppelhaken + Zahl
+/// - 0 readers: nothing; the bubble already shows the sent tick
+/// - 1+ readers: double tick in [readColor] and the number of readers
 class ChatReadReceiptIndicator extends StatelessWidget {
   const ChatReadReceiptIndicator({
     super.key,
@@ -19,6 +19,8 @@ class ChatReadReceiptIndicator extends StatelessWidget {
   final DateTime messageCreatedAt;
   final String ownUserId;
   final Color readColor;
+
+  /// Kept for callers; unread messages no longer draw a line.
   final Color pendingColor;
 
   @override
@@ -30,28 +32,25 @@ class ChatReadReceiptIndicator extends StatelessWidget {
           messageCreatedAt: messageCreatedAt,
           ownUserId: ownUserId,
         );
-        final hasReaders = readers > 0;
-        final color = hasReaders ? readColor : pendingColor;
-        return Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              hasReaders ? Icons.done_all : Icons.done,
-              size: 14,
-              color: color,
-            ),
-            if (hasReaders) ...[
-              const SizedBox(width: 3),
+        if (readers <= 0) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(top: 3),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.done_all, size: 13, color: readColor),
+              const SizedBox(width: 4),
               Text(
                 '$readers',
-                style: TextStyle(
-                  color: color,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
+                semanticsLabel: 'Gelesen von $readers',
+                style: const TextStyle(
+                  color: Color(0xB3FFFFFF),
+                  fontSize: 12,
+                  height: 1.2,
                 ),
               ),
             ],
-          ],
+          ),
         );
       },
     );

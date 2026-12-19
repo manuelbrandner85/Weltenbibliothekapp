@@ -3,6 +3,12 @@
 //
 // Shared by the live chats of all four worlds, so every feature (tools,
 // voice, pictures, answers, read state) works the same everywhere.
+//
+// Look: own messages sit on the right in the tint of the world, others on
+// the left on a dark neutral card. Messages of one sender in a row form a
+// group: the name shows on the first, the avatar next to the last, with
+// tight spacing inside the group. Time and read state sit inside the
+// bubble, bottom right, on the last line of the text when there is room.
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +30,7 @@ class ChatMessageBubble extends StatelessWidget {
     required this.style,
     required this.ownUserId,
     this.grouped = false,
+    this.groupedNext,
     this.textScale = 1.0,
     this.compact = false,
     this.highlighted = false,
@@ -36,7 +43,13 @@ class ChatMessageBubble extends StatelessWidget {
 
   final Map<String, dynamic> msg;
   final bool own;
+
+  /// The message before is from the same sender (no name line).
   final bool grouped;
+
+  /// The message after is from the same sender: the avatar waits for the
+  /// last message of the group. Null = avatar on the first message.
+  final bool? groupedNext;
   final ChatWorldStyle style;
   final String ownUserId;
   final double textScale;
@@ -52,7 +65,24 @@ class ChatMessageBubble extends StatelessWidget {
   /// Formatted time; null = HH:MM of the message.
   final String? timeText;
 
-  static const double avatarSize = 38;
+  static const double avatarSize = 32;
+
+  /// Space for the avatar column left of the bubbles of others.
+  static const double avatarSlot = 44;
+
+  /// Left edge of the bubbles of others; reactions and link cards under a
+  /// message line up with it.
+  static const double otherInset = 6 + avatarSlot + 4;
+
+  /// Right edge of own bubbles.
+  static const double ownInset = 10;
+
+  /// Text colour of the message body.
+  static const Color bodyColor = Color(0xFFF6F5F3);
+
+  /// Picture tests only: draws a picture message without the network.
+  @visibleForTesting
+  static Widget Function(String url)? previewImage;
 
   /// Widest bubble on this screen width: most of a phone, never wider than
   /// a comfortable line on tablets and in landscape.
@@ -96,104 +126,129 @@ class ChatMessageBubble extends StatelessWidget {
         '${l.minute.toString().padLeft(2, '0')}';
   }
 
-  Widget _content(BuildContext context) {
-    final type = mediaTypeOf(msg);
-    final url = mediaUrlOf(msg);
-    final text = (msg['message'] ?? msg['content'] ?? '').toString();
-    if (type == 'voice' && url != null) {
-      return ChatVoicePlayer(
-        audioUrl: url,
-        duration: Duration(seconds: voiceSecondsOf(msg)),
-        accentColor: style.accent,
-      );
-    }
-    if (type == 'image' && url != null) {
-      final tag = 'chat-img-${msg['id'] ?? msg['timestamp']}';
-      return Semantics(
-        image: true,
-        button: true,
-        label: 'Bild öffnen',
-        child: GestureDetector(
-          onTap: () => ChatImageViewer.open(context,
-              imageUrl: url, heroTag: tag, accentColor: style.accent),
-          child: Hero(
-            tag: tag,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(style.corner * 0.6),
-              child: ConstrainedBox(
-                constraints:
-                    const BoxConstraints(maxWidth: 260, maxHeight: 300),
-                child: CachedNetworkImage(
-                  imageUrl: url,
-                  fit: BoxFit.cover,
-                  memCacheWidth: 780,
-                  placeholder: (_, __) => Container(
-                    width: 220,
-                    height: 180,
-                    color: Colors.white.withValues(alpha: 0.06),
-                  ),
-                  errorWidget: (_, __, ___) => Container(
-                    width: 220,
-                    height: 150,
-                    color: Colors.white.withValues(alpha: 0.06),
-                    alignment: Alignment.center,
-                    child: const Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.broken_image,
-                            size: 40, color: Colors.white54),
-                        SizedBox(height: 6),
-                        Text('Bild nicht mehr da',
-                            style:
-                                TextStyle(color: Colors.white70, fontSize: 14)),
-                      ],
-                    ),
-                  ),
-                ),
+  Widget _image(BuildContext context, String url) {
+    final tag = 'chat-img-${msg['id'] ?? msg['timestamp']}';
+    final preview = previewImage;
+    final picture = preview != null
+        ? preview(url)
+        : CachedNetworkImage(
+            imageUrl: url,
+            fit: BoxFit.cover,
+            memCacheWidth: 780,
+            placeholder: (_, __) => Container(
+              width: 240,
+              height: 180,
+              color: Colors.white.withValues(alpha: 0.06),
+            ),
+            errorWidget: (_, __, ___) => Container(
+              width: 240,
+              height: 150,
+              color: Colors.white.withValues(alpha: 0.06),
+              alignment: Alignment.center,
+              child: const Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.broken_image, size: 32, color: Colors.white54),
+                  SizedBox(height: 8),
+                  Text('Bild nicht mehr da',
+                      style: TextStyle(color: Colors.white70, fontSize: 14)),
+                ],
               ),
+            ),
+          );
+    return Semantics(
+      image: true,
+      button: true,
+      label: 'Bild öffnen',
+      child: GestureDetector(
+        onTap: () => ChatImageViewer.open(context,
+            imageUrl: url, heroTag: tag, accentColor: style.accent),
+        child: Hero(
+          tag: tag,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(
+                (style.corner - 4).clamp(6.0, 18.0).toDouble()),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 260, maxHeight: 300),
+              child: picture,
             ),
           ),
         ),
-      );
-    }
-    return chatToolCard(msg, style.key, style.accent) ??
-        ChatMarkdownText(
-          text,
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 16 * textScale,
-            height: 1.38,
-          ),
-        );
+      ),
+    );
   }
 
-  Widget _status() {
+  /// Time, "bearbeitet" and, on own messages, the send / read state.
+  Widget _status({bool onPicture = false}) {
+    final muted = onPicture
+        ? Colors.white
+        : (own ? const Color(0xE0FFFFFF) : const Color(0xA8FFFFFF));
     final children = <Widget>[];
     if (msg['edited'] == true || msg['edited_at'] != null) {
-      children.add(const Text('bearbeitet · ',
-          style: TextStyle(color: Color(0xE0FFFFFF), fontSize: 12)));
+      children.add(Text('bearbeitet  ',
+          style: TextStyle(color: muted, fontSize: 11.5, height: 1.2)));
     }
     children.add(Text(
       timeText ?? clock(msg['timestamp'] ?? msg['created_at']),
-      style: const TextStyle(color: Color(0xE0FFFFFF), fontSize: 13),
+      style: TextStyle(
+        color: muted,
+        fontSize: 11.5,
+        height: 1.2,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      ),
     ));
     if (own) {
       children.add(const SizedBox(width: 4));
       if (msg['is_pending'] == true) {
-        children.add(const Icon(Icons.access_time_rounded,
-            size: 14,
-            color: Color(0xE0FFFFFF),
-            semanticLabel: 'wird gesendet'));
+        children.add(Icon(Icons.access_time_rounded,
+            size: 13, color: muted, semanticLabel: 'wird gesendet'));
       } else {
         final read = readersOf(msg, ownUserId) > 0;
         children.add(Icon(Icons.done_all,
             size: 15,
-            color: read ? const Color(0xFF7DD3FC) : const Color(0xE0FFFFFF),
+            color: read ? style.nameColor : muted,
             semanticLabel: read ? 'gelesen' : 'gesendet'));
       }
     }
-    return Row(mainAxisSize: MainAxisSize.min, children: children);
+    final row = Row(mainAxisSize: MainAxisSize.min, children: children);
+    if (!onPicture) return row;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.5),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: row,
+    );
   }
+
+  Widget _nameLine(String name, String? senderId) => Padding(
+        padding: const EdgeInsets.only(bottom: 3),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: style.nameColor,
+                  fontSize: 13.5,
+                  height: 1.3,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            // Role from profiles by the sender's id, never from the
+            // message itself.
+            WbUserRoleBadge(
+              identity: senderId,
+              padding: const EdgeInsets.only(left: 6),
+            ),
+          ],
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -201,97 +256,133 @@ class ChatMessageBubble extends StatelessWidget {
     final senderId = (msg['user_id'] ?? msg['userId'])?.toString();
     final radius = style.bubbleRadius(own: own, grouped: grouped);
     final hasQuote = msg['reply_to_id']?.toString().isNotEmpty ?? false;
-    final gap = compact ? 1.0 : 2.0;
-    final avatarSlot =
-        onAvatarTap != null && avatarSize < 44 ? 44.0 : avatarSize;
+    final showAvatar = groupedNext == null ? !grouped : !groupedNext!;
+
+    final type = mediaTypeOf(msg);
+    final url = mediaUrlOf(msg);
+    final text = (msg['message'] ?? msg['content'] ?? '').toString();
+    final isVoice = type == 'voice' && url != null;
+    final isImage = type == 'image' && url != null;
+    final tool =
+        isVoice || isImage ? null : chatToolCard(msg, style.key, style.accent);
+    final isText = !isVoice && !isImage && tool == null;
+    final status = _status();
+
+    // Inside a picture bubble the name and the quote keep the text inset.
+    final inset = isImage
+        ? const EdgeInsets.fromLTRB(8, 4, 8, 0)
+        : EdgeInsets.zero;
+    final children = <Widget>[
+      if (!own && !grouped)
+        Padding(padding: inset, child: _nameLine(name, senderId)),
+      if (hasQuote)
+        Padding(
+          padding: inset,
+          child: ChatReplyQuote(
+            style: style,
+            senderName: msg['reply_to_sender_name']?.toString(),
+            content: msg['reply_to_content']?.toString(),
+            onTap: onQuoteTap,
+          ),
+        ),
+    ];
+    Widget? overlayStatus;
+    if (isText) {
+      final base = TextStyle(
+        color: bodyColor,
+        fontSize: 16 * textScale,
+        height: 1.38,
+      );
+      // An invisible copy of the status keeps room at the end of the last
+      // line; the visible status is laid over it, bottom right.
+      children.add(Text.rich(TextSpan(children: [
+        ...ChatMarkdownText.buildSpans(text, base),
+        WidgetSpan(
+          alignment: PlaceholderAlignment.bottom,
+          child: ExcludeSemantics(
+            child: Opacity(
+              opacity: 0,
+              child: Padding(
+                padding: const EdgeInsets.only(left: 10),
+                child: status,
+              ),
+            ),
+          ),
+        ),
+      ])));
+      overlayStatus = status;
+    } else if (isImage) {
+      children.add(Stack(children: [
+        _image(context, url),
+        Positioned(right: 6, bottom: 6, child: _status(onPicture: true)),
+      ]));
+    } else {
+      children.add(isVoice
+          ? ChatVoicePlayer(
+              audioUrl: url,
+              duration: Duration(seconds: voiceSecondsOf(msg)),
+              // On the tinted own bubble the light name colour stands out.
+              accentColor: own ? style.nameColor : style.accent,
+            )
+          : tool!);
+      children.add(const SizedBox(height: 4));
+      children.add(Align(alignment: Alignment.bottomRight, child: status));
+    }
+
+    Widget body = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: children,
+    );
+    if (overlayStatus != null) {
+      body = Stack(children: [
+        body,
+        Positioned(right: 0, bottom: 1, child: overlayStatus),
+      ]);
+    }
+
+    final borderColor = highlighted
+        ? style.nameColor
+        : (own
+            ? (style.ownBorder?.withValues(alpha: 0.45) ??
+                Colors.white.withValues(alpha: 0.10))
+            : Colors.white.withValues(alpha: 0.08));
 
     final bubble = AnimatedContainer(
       duration: const Duration(milliseconds: 380),
-      padding: EdgeInsets.fromLTRB(12, compact ? 8 : 10, 12, compact ? 6 : 8),
+      curve: Curves.easeOutCubic,
+      // Pictures fill the bubble up to a thin frame.
+      padding: isImage
+          ? const EdgeInsets.all(4)
+          : EdgeInsets.fromLTRB(12, compact ? 6 : 8, 12, compact ? 5 : 7),
       decoration: BoxDecoration(
         gradient: own
             ? LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
                 colors: style.ownBubble,
               )
             : null,
         color: own ? null : style.otherBubble,
         borderRadius: radius,
-        border: Border.all(
-          color: highlighted
-              ? style.nameColor
-              : (own
-                  ? (style.ownBorder ?? Colors.transparent)
-                  : style.otherBorder),
-          width: highlighted ? 2 : (own && style.ownBorder != null ? 1 : 0.8),
-        ),
-        boxShadow: [
+        border: Border.all(color: borderColor, width: highlighted ? 1.5 : 1),
+        boxShadow: const [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.38),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
+            color: Color(0x47000000),
+            blurRadius: 8,
+            offset: Offset(0, 2),
           ),
-          if (own || highlighted)
-            BoxShadow(
-              color: style.accent.withValues(alpha: highlighted ? 0.55 : 0.26),
-              blurRadius: highlighted ? 24 : 16,
-              offset: const Offset(0, 5),
-            ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (!own && !grouped)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 3),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(
-                    child: Text(
-                      name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: style.nameColor,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.2,
-                      ),
-                    ),
-                  ),
-                  // Role from profiles by the sender's id, never from the
-                  // message itself.
-                  WbUserRoleBadge(
-                    identity: senderId,
-                    padding: const EdgeInsets.only(left: 6),
-                  ),
-                ],
-              ),
-            ),
-          if (hasQuote)
-            ChatReplyQuote(
-              style: style,
-              senderName: msg['reply_to_sender_name']?.toString(),
-              content: msg['reply_to_content']?.toString(),
-              onTap: onQuoteTap,
-            ),
-          _content(context),
-          const SizedBox(height: 4),
-          Align(alignment: Alignment.bottomRight, child: _status()),
-        ],
-      ),
+      child: body,
     );
 
+    final groupGap = compact ? 6.0 : 10.0;
     return Padding(
       padding: EdgeInsets.only(
         left: own ? 48 : 6,
-        right: own ? 8 : 40,
-        bottom: grouped ? gap : (compact ? 5 : 9),
-        top: grouped ? 0 : gap,
+        right: own ? ownInset : 40,
+        top: grouped ? 2 : groupGap,
       ),
       child: LayoutBuilder(builder: (context, box) {
         final maxW = maxBubbleWidth(box.maxWidth);
@@ -301,21 +392,26 @@ class ChatMessageBubble extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             if (!own) ...[
-              if (!grouped)
-                ChatAvatar(
-                  name: name,
-                  style: style,
-                  size: avatarSize,
-                  imageUrl: (msg['avatar_url'] ?? msg['avatarUrl'])?.toString(),
-                  emoji: (msg['avatar_emoji'] ??
-                          msg['avatarEmoji'] ??
-                          msg['avatar'])
-                      ?.toString(),
-                  online: online,
-                  onTap: onAvatarTap,
-                )
-              else
-                SizedBox(width: avatarSlot),
+              SizedBox(
+                width: avatarSlot,
+                child: showAvatar
+                    ? Center(
+                        child: ChatAvatar(
+                          name: name,
+                          style: style,
+                          size: avatarSize,
+                          imageUrl: (msg['avatar_url'] ?? msg['avatarUrl'])
+                              ?.toString(),
+                          emoji: (msg['avatar_emoji'] ??
+                                  msg['avatarEmoji'] ??
+                                  msg['avatar'])
+                              ?.toString(),
+                          online: online,
+                          onTap: onAvatarTap,
+                        ),
+                      )
+                    : null,
+              ),
               const SizedBox(width: 4),
             ],
             Flexible(

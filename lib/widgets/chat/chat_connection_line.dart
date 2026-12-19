@@ -59,9 +59,6 @@ class ChatConnectionLine extends StatelessWidget {
             decoration: BoxDecoration(
               color: c,
               shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(color: c.withValues(alpha: 0.6), blurRadius: 6)
-              ],
             ),
           ),
           const SizedBox(width: 6),
@@ -70,7 +67,8 @@ class ChatConnectionLine extends StatelessWidget {
               text,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 14, color: Colors.white70),
+              style: const TextStyle(
+                  fontSize: 13, height: 1.3, color: Color(0xB3FFFFFF)),
             ),
           ),
         ]),

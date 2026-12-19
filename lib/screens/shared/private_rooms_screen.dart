@@ -970,6 +970,7 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
       itemBuilder: (_, i) {
         final m = _messages[i];
         final prev = i > 0 ? _messages[i - 1] : null;
+        final next = i + 1 < _messages.length ? _messages[i + 1] : null;
         final grouped = prev != null &&
             prev['user_id']?.toString() == m['user_id']?.toString();
         return ChatMessageBubble(
@@ -977,6 +978,8 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
           msg: m,
           own: m['user_id']?.toString() == me,
           grouped: grouped,
+          groupedNext: next != null &&
+              next['user_id']?.toString() == m['user_id']?.toString(),
           style: s,
           ownUserId: me,
           textScale: theme.textScale,
