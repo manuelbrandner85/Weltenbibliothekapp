@@ -63,148 +63,145 @@ class _ControlBar extends StatelessWidget {
                   // Six equal slots: every button keeps its own column, so
                   // labels like "Mikrofon an" never run into the neighbour.
                   Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // ── Chat (mit Unread-Badge) ──
-                          ValueListenableBuilder<int>(
-                            valueListenable:
-                                InCallChatService.instance.unreadNotifier,
-                            builder: (_, unread, __) => Stack(
-                              clipBehavior: Clip.none,
-                              children: [
-                                _CtrlBtn(
-                                  icon: chatVisible
-                                      ? Icons.chat_bubble_rounded
-                                      : Icons.chat_bubble_outline_rounded,
-                                  label: 'Chat',
-                                  semanticLabel: chatVisible
-                                      ? 'Live-Chat schließen'
-                                      : unread > 0
-                                          ? 'Live-Chat öffnen, $unread neu'
-                                          : 'Live-Chat öffnen',
-                                  active: chatVisible,
-                                  activeColor: accent,
-                                  enabled: isConnected,
-                                  onTap: onToggleChat,
-                                ),
-                                if (!chatVisible && unread > 0)
-                                  Positioned(
-                                    top: -2,
-                                    right: -2,
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 6,
-                                        vertical: 2,
-                                      ),
-                                      constraints: const BoxConstraints(
-                                        minWidth: 18,
-                                        minHeight: 18,
-                                      ),
-                                      decoration: WBBoxDecoration(
-                                        color: const Color(0xFFFF1744),
-                                        borderRadius: BorderRadius.circular(9),
-                                        border: Border.all(
-                                          color: WbDesign.surfaceAlt(world),
-                                          width: 1.5,
-                                        ),
-                                      ),
-                                      child: Text(
-                                        unread > 99 ? '99+' : '$unread',
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                        textAlign: TextAlign.center,
-                                      ),
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // ── Chat (mit Unread-Badge) ──
+                      ValueListenableBuilder<int>(
+                        valueListenable:
+                            InCallChatService.instance.unreadNotifier,
+                        builder: (_, unread, __) => Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            _CtrlBtn(
+                              icon: chatVisible
+                                  ? Icons.chat_bubble_rounded
+                                  : Icons.chat_bubble_outline_rounded,
+                              label: 'Chat',
+                              semanticLabel: chatVisible
+                                  ? 'Live-Chat schließen'
+                                  : unread > 0
+                                      ? 'Live-Chat öffnen, $unread neu'
+                                      : 'Live-Chat öffnen',
+                              active: chatVisible,
+                              activeColor: accent,
+                              enabled: isConnected,
+                              onTap: onToggleChat,
+                            ),
+                            if (!chatVisible && unread > 0)
+                              Positioned(
+                                top: -2,
+                                right: -2,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                    vertical: 2,
+                                  ),
+                                  constraints: const BoxConstraints(
+                                    minWidth: 18,
+                                    minHeight: 18,
+                                  ),
+                                  decoration: WBBoxDecoration(
+                                    color: const Color(0xFFFF1744),
+                                    borderRadius: BorderRadius.circular(9),
+                                    border: Border.all(
+                                      color: WbDesign.surfaceAlt(world),
+                                      width: 1.5,
                                     ),
                                   ),
-                              ],
-                            ),
-                          ),
-                          // ── Umfrage (alle Welten) ──
-                          _CtrlBtn(
-                            icon: Icons.how_to_vote_outlined,
-                            label: 'Umfrage',
-                            semanticLabel: 'Umfrage beantworten',
-                            active: pollsVisible,
-                            activeColor: accent,
-                            enabled: isConnected,
-                            onTap: onPolls,
-                          ),
-                          // ── Mikrofon (Tap = Toggle, Long-Press = PTT) ──
-                          _CtrlBtn(
-                            icon: service.micEnabled
-                                ? Icons.mic_rounded
-                                : Icons.mic_off_rounded,
-                            label: service.pttActive
-                                ? 'Sprechtaste'
-                                : (service.micEnabled
-                                    ? 'Mikrofon an'
-                                    : 'Mikrofon aus'),
-                            active: service.micEnabled || service.pttActive,
-                            activeColor: service.pttActive
-                                ? const Color(0xFF00E676)
-                                : accent,
-                            enabled: isConnected,
-                            onTap: () => service.toggleMicrophone(),
-                            onLongPressStart: () => service.pttPress(),
-                            onLongPressEnd: () => service.pttRelease(),
-                          ),
-                          // ── Kamera (Tap = an/aus, Lang druecken = drehen) ──
-                          _CtrlBtn(
-                            icon: service.cameraEnabled
-                                ? Icons.videocam_rounded
-                                : Icons.videocam_off_rounded,
-                            label: service.cameraEnabled
-                                ? 'Kamera an'
-                                : 'Kamera aus',
-                            semanticHint: 'Lang drücken: drehen',
-                            active: service.cameraEnabled,
-                            activeColor: accent,
-                            enabled: isConnected,
-                            onTap: () => service.toggleCamera(),
-                            // Long-press: rotate camera when on; otherwise toggle it on.
-                            onLongPress: () async {
-                              if (!service.cameraEnabled) {
-                                await service.toggleCamera();
-                                return;
-                              }
-                              await service.switchCamera();
-                              if (!context.mounted) return;
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Kamera gedreht'),
-                                  duration: Duration(seconds: 1),
-                                  behavior: SnackBarBehavior.floating,
+                                  child: Text(
+                                    unread > 99 ? '99+' : '$unread',
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
                                 ),
-                              );
-                            },
-                          ),
-                          // ── Hand heben (Tap = melden/zurueckziehen) ──
-                          _CtrlBtn(
-                            icon: service.handRaised
-                                ? Icons.front_hand_rounded
-                                : Icons.front_hand_outlined,
-                            label: service.handRaised
-                                ? 'Hand unten'
-                                : 'Hand heben',
-                            active: service.handRaised,
-                            activeColor: const Color(0xFFFFB300),
-                            enabled: isConnected,
-                            onTap: () => service.toggleHandRaised(),
-                          ),
-                          // ── Auflegen (immer sichtbar, prominent) ──
-                          _CtrlBtn(
-                            icon: Icons.call_end_rounded,
-                            label: 'Auflegen',
-                            active: false,
-                            enabled: true,
-                            isDanger: true,
-                            isLarge: true,
-                            onTap: onLeave,
-                          ),
-                        ].map((b) => Expanded(child: Center(child: b))).toList(),
+                              ),
+                          ],
+                        ),
+                      ),
+                      // ── Umfrage (alle Welten) ──
+                      _CtrlBtn(
+                        icon: Icons.how_to_vote_outlined,
+                        label: 'Umfrage',
+                        semanticLabel: 'Umfrage beantworten',
+                        active: pollsVisible,
+                        activeColor: accent,
+                        enabled: isConnected,
+                        onTap: onPolls,
+                      ),
+                      // ── Mikrofon (Tap = Toggle, Long-Press = PTT) ──
+                      _CtrlBtn(
+                        icon: service.micEnabled
+                            ? Icons.mic_rounded
+                            : Icons.mic_off_rounded,
+                        label: service.pttActive
+                            ? 'Sprechtaste'
+                            : (service.micEnabled
+                                ? 'Mikrofon an'
+                                : 'Mikrofon aus'),
+                        active: service.micEnabled || service.pttActive,
+                        activeColor: service.pttActive
+                            ? const Color(0xFF00E676)
+                            : accent,
+                        enabled: isConnected,
+                        onTap: () => service.toggleMicrophone(),
+                        onLongPressStart: () => service.pttPress(),
+                        onLongPressEnd: () => service.pttRelease(),
+                      ),
+                      // ── Kamera (Tap = an/aus, Lang druecken = drehen) ──
+                      _CtrlBtn(
+                        icon: service.cameraEnabled
+                            ? Icons.videocam_rounded
+                            : Icons.videocam_off_rounded,
+                        label:
+                            service.cameraEnabled ? 'Kamera an' : 'Kamera aus',
+                        semanticHint: 'Lang drücken: drehen',
+                        active: service.cameraEnabled,
+                        activeColor: accent,
+                        enabled: isConnected,
+                        onTap: () => service.toggleCamera(),
+                        // Long-press: rotate camera when on; otherwise toggle it on.
+                        onLongPress: () async {
+                          if (!service.cameraEnabled) {
+                            await service.toggleCamera();
+                            return;
+                          }
+                          await service.switchCamera();
+                          if (!context.mounted) return;
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Kamera gedreht'),
+                              duration: Duration(seconds: 1),
+                              behavior: SnackBarBehavior.floating,
+                            ),
+                          );
+                        },
+                      ),
+                      // ── Hand heben (Tap = melden/zurueckziehen) ──
+                      _CtrlBtn(
+                        icon: service.handRaised
+                            ? Icons.front_hand_rounded
+                            : Icons.front_hand_outlined,
+                        label: service.handRaised ? 'Hand unten' : 'Hand heben',
+                        active: service.handRaised,
+                        activeColor: const Color(0xFFFFB300),
+                        enabled: isConnected,
+                        onTap: () => service.toggleHandRaised(),
+                      ),
+                      // ── Auflegen (immer sichtbar, prominent) ──
+                      _CtrlBtn(
+                        icon: Icons.call_end_rounded,
+                        label: 'Auflegen',
+                        active: false,
+                        enabled: true,
+                        isDanger: true,
+                        isLarge: true,
+                        onTap: onLeave,
+                      ),
+                    ].map((b) => Expanded(child: Center(child: b))).toList(),
                   ),
                 ],
               ),
@@ -509,16 +506,16 @@ class _CtrlBtn extends StatelessWidget {
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-              label,
-              style: TextStyle(
-                color: isDanger ? const Color(0xFFFF6B6B) : labelColor,
-                fontSize: labelSize,
-                fontWeight:
-                    (active || isDanger) ? FontWeight.w700 : FontWeight.w400,
+                label,
+                style: TextStyle(
+                  color: isDanger ? const Color(0xFFFF6B6B) : labelColor,
+                  fontSize: labelSize,
+                  fontWeight:
+                      (active || isDanger) ? FontWeight.w700 : FontWeight.w400,
+                ),
+                textAlign: TextAlign.center,
+                maxLines: 1,
               ),
-              textAlign: TextAlign.center,
-              maxLines: 1,
-            ),
             ),
           ],
         ),
