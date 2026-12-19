@@ -23,7 +23,7 @@ INSERT INTO auth.users VALUES
 DO $$ BEGIN
   ASSERT (SELECT count(*) FROM profiles) = 6, 'jede Anmeldung hat ein Profil';
   ASSERT (SELECT count(*) FROM profiles WHERE role <> 'user') = 1, 'nur ein Hauptkonto';
-  ASSERT (SELECT username FROM profiles WHERE id::text LIKE '%a3') = 'anna', 'Name aus E-Mail';
+  ASSERT (SELECT username FROM profiles WHERE id = '00000000-0000-0000-0000-0000000000a3') = 'anna', 'Name aus E-Mail';
 END $$;
 
 -- Pflichtfeld oder fehlende Tabelle: Anmeldung klappt trotzdem
@@ -31,7 +31,7 @@ UPDATE profiles SET username = id::text WHERE username IS NULL;
 ALTER TABLE profiles ALTER COLUMN username SET NOT NULL;
 INSERT INTO auth.users VALUES ('00000000-0000-0000-0000-0000000000b1', NULL, '{}');
 DO $$ BEGIN
-  ASSERT (SELECT username FROM profiles WHERE id::text LIKE '%b1') LIKE 'user_%', 'Ersatzname';
+  ASSERT (SELECT username FROM profiles WHERE id = '00000000-0000-0000-0000-0000000000b1') LIKE 'user_%', 'Ersatzname';
 END $$;
 
 -- Eigener Name ersetzt den Ersatznamen, danach ist er fest
@@ -41,9 +41,9 @@ CREATE TABLE public.username_change_requests (
 \ir ../migrations/20261208_v147_replace_automatic_name.sql
 CREATE TRIGGER profiles_username_immutable BEFORE UPDATE OF username ON public.profiles
   FOR EACH ROW EXECUTE FUNCTION public.enforce_username_immutability();
-UPDATE profiles SET username = 'clara' WHERE id::text LIKE '%b1';
+UPDATE profiles SET username = 'clara' WHERE id = '00000000-0000-0000-0000-0000000000b1';
 DO $$ BEGIN
-  ASSERT (SELECT username FROM profiles WHERE id::text LIKE '%b1') = 'clara', 'eigener Name';
+  ASSERT (SELECT username FROM profiles WHERE id = '00000000-0000-0000-0000-0000000000b1') = 'clara', 'eigener Name';
   BEGIN
     UPDATE profiles SET username = 'dora' WHERE username = 'clara';
     RAISE EXCEPTION 'Name war aenderbar' USING ERRCODE = 'XX000';
