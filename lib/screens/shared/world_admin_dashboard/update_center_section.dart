@@ -414,9 +414,7 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
     return [
       _card([
         Text(
-          running == 1
-              ? '1 Gerät lädt gerade'
-              : '$running Geräte laden gerade',
+          running == 1 ? '1 Gerät lädt gerade' : '$running Geräte laden gerade',
           style: TextStyle(
               color: widget.accentBright,
               fontWeight: FontWeight.bold,
@@ -453,8 +451,7 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Expanded(
-            child: Text(
-                '${r['fromVersion'] ?? '?'} → ${r['toVersion'] ?? '?'}',
+            child: Text('${r['fromVersion'] ?? '?'} → ${r['toVersion'] ?? '?'}',
                 style: const TextStyle(color: Colors.white, fontSize: 12)),
           ),
           Text(

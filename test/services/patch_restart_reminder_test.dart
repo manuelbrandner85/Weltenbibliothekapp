@@ -11,8 +11,7 @@ void main() {
         DateTime(2026, 12, 19, 10, 30));
     expect(PatchRestartReminder.dueAt(PatchReminderChoice.tonight, morning),
         DateTime(2026, 12, 19, 20));
-    expect(
-        PatchRestartReminder.dueAt(PatchReminderChoice.nextStart, morning),
+    expect(PatchRestartReminder.dueAt(PatchReminderChoice.nextStart, morning),
         isNull);
     // Late in the evening "tonight" is not offered; if used, one hour later.
     final late = DateTime(2026, 12, 19, 21, 15);
@@ -48,7 +47,8 @@ void main() {
   });
 
   test('broken stored value never blocks the dialog', () async {
-    SharedPreferences.setMockInitialValues({'patch_restart_reminder': 'kaputt'});
+    SharedPreferences.setMockInitialValues(
+        {'patch_restart_reminder': 'kaputt'});
     expect((await PatchRestartReminder.instance.load()).mayShow(DateTime.now()),
         isTrue);
   });

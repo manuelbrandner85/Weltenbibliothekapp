@@ -29,7 +29,9 @@ class PatchRestartReminder {
         return now.add(const Duration(hours: 1));
       case PatchReminderChoice.tonight:
         final evening = DateTime(now.year, now.month, now.day, eveningHour);
-        return evening.isAfter(now) ? evening : now.add(const Duration(hours: 1));
+        return evening.isAfter(now)
+            ? evening
+            : now.add(const Duration(hours: 1));
       case PatchReminderChoice.nextStart:
         return null;
     }

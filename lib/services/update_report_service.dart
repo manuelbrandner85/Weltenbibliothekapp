@@ -128,10 +128,8 @@ class UpdateReportService {
     const from = UpdateService.currentAppVersion;
     if (from == '0.0.0') return;
     try {
-      await Supabase.instance.client
-          .from('update_reports')
-          .insert({'from_version': from, ...row}).timeout(
-              const Duration(seconds: 8));
+      await Supabase.instance.client.from('update_reports').insert(
+          {'from_version': from, ...row}).timeout(const Duration(seconds: 8));
     } catch (e) {
       if (kDebugMode) debugPrint('[UpdateReport] nicht gesendet: $e');
     }

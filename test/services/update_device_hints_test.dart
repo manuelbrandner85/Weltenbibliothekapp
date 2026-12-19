@@ -7,8 +7,10 @@ void main() {
   test('permission path depends on the manufacturer', () {
     expect(UpdateDeviceHints.permissionPath('samsung'),
         contains('Apps › Weltenbibliothek'));
-    expect(UpdateDeviceHints.permissionPath('Xiaomi'), contains('Berechtigungen'));
-    expect(UpdateDeviceHints.permissionPath('HUAWEI'), contains('Spezieller Zugriff'));
+    expect(
+        UpdateDeviceHints.permissionPath('Xiaomi'), contains('Berechtigungen'));
+    expect(UpdateDeviceHints.permissionPath('HUAWEI'),
+        contains('Spezieller Zugriff'));
     // Unknown or missing (old app version): the plain Android path.
     expect(UpdateDeviceHints.permissionPath(null),
         contains('Spezieller App-Zugriff'));
@@ -21,8 +23,7 @@ void main() {
   test('storage warning only when it really is too little', () {
     const apk = 230 * mb;
     expect(UpdateDeviceHints.neededBytes(apk), 2 * apk + 150 * mb);
-    expect(
-        UpdateDeviceHints.storageWarning(freeBytes: 4000 * mb, apkSize: apk),
+    expect(UpdateDeviceHints.storageWarning(freeBytes: 4000 * mb, apkSize: apk),
         isNull);
     final w =
         UpdateDeviceHints.storageWarning(freeBytes: 300 * mb, apkSize: apk)!;
@@ -31,8 +32,8 @@ void main() {
     // Without values there is no warning.
     expect(UpdateDeviceHints.storageWarning(freeBytes: null, apkSize: apk),
         isNull);
-    expect(UpdateDeviceHints.storageWarning(freeBytes: 1, apkSize: null),
-        isNull);
+    expect(
+        UpdateDeviceHints.storageWarning(freeBytes: 1, apkSize: null), isNull);
     expect(
         UpdateDeviceHints.storageWarning(freeBytes: 2 * mb, apkSize: 1500 * mb),
         contains('2 MB'));

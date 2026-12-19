@@ -73,232 +73,233 @@ class _PatchReadyDialogState extends State<PatchReadyDialog> {
       ),
       child: SingleChildScrollView(
         child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Hero-Icon in Cyan/Lila-Gradient
-            Center(
-              child: Container(
-                width: 84,
-                height: 84,
-                decoration: WBBoxDecoration(
-                  gradient: const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [Color(0xFF00E5FF), Color(0xFF7C4DFF)],
-                  ),
-                  borderRadius: BorderRadius.circular(24),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF00E5FF).withValues(alpha: 0.35),
-                      blurRadius: 28,
-                      spreadRadius: 1,
-                    ),
-                  ],
-                ),
-                child: const Icon(
-                  Icons.system_update_rounded,
-                  color: Colors.white,
-                  size: 44,
-                ),
-              ),
-            ),
-            const SizedBox(height: 22),
-            const Text(
-              'Update bereit!',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 0.2,
-              ),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              'Ein neues Update ist startklar — beim Neustart aktivieren wir '
-              'die Verbesserungen und Fehler-Fixes.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.78),
-                fontSize: 14,
-                height: 1.5,
-              ),
-            ),
-            // Friendly-Changelog: Kategorisierte, übersetzte Liste
-            FutureBuilder<String?>(
-              future: _changelogFuture,
-              builder: (context, snap) {
-                if (snap.connectionState == ConnectionState.waiting) {
-                  return const Padding(
-                    padding: EdgeInsets.only(top: 16),
-                    child: _ChangelogSkeleton(),
-                  );
-                }
-                if (!snap.hasData ||
-                    snap.data == null ||
-                    snap.data!.trim().isEmpty) {
-                  return const SizedBox.shrink();
-                }
-                final news = newsFromChangelog(snap.data);
-                if (news != null) {
-                  return Padding(
-                    padding: const EdgeInsets.only(top: 18),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Das bringt das Update',
-                            style: TextStyle(
-                                color: Colors.white.withValues(alpha: 0.95),
-                                fontSize: 15,
-                                fontWeight: FontWeight.w700)),
-                        const SizedBox(height: 10),
-                        ConstrainedBox(
-                          constraints: const BoxConstraints(maxHeight: 320),
-                          child: SingleChildScrollView(
-                            child: Column(
-                              children: [
-                                for (final item in news.items)
-                                  NewsItemCard(item: item, compact: true),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                }
-                final friendly =
-                    parseFriendlyChangelog(withoutNewsLine(snap.data!));
-                if (friendly.isEmpty) return const SizedBox.shrink();
-
-                return Padding(
-                  padding: const EdgeInsets.only(top: 18),
-                  child: Container(
-                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-                    decoration: WBBoxDecoration(
-                      color: const Color(0xFF00E5FF).withValues(alpha: 0.06),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: const Color(0xFF00E5FF).withValues(alpha: 0.22),
-                      ),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Header
-                        Row(
-                          children: [
-                            const Icon(Icons.auto_awesome_rounded,
-                                color: Color(0xFF00E5FF), size: 16),
-                            const SizedBox(width: 6),
-                            Text(
-                              'Was ist neu',
-                              style: TextStyle(
-                                color: const Color(0xFF00E5FF)
-                                    .withValues(alpha: 0.95),
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 0.2,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        // Kategorien
-                        ConstrainedBox(
-                          constraints: const BoxConstraints(maxHeight: 240),
-                          child: SingleChildScrollView(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: friendly.categories
-                                  .where((c) => !c.isEmpty)
-                                  .map((c) => _CategoryBlock(category: c))
-                                  .toList(),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
-            if (widget.result.nextPatchNumber != null) ...[
-              const SizedBox(height: 16),
+          padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Hero-Icon in Cyan/Lila-Gradient
               Center(
                 child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  width: 84,
+                  height: 84,
                   decoration: WBBoxDecoration(
-                    color: const Color(0xFF00E5FF).withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: const Color(0xFF00E5FF).withValues(alpha: 0.35),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xFF00E5FF), Color(0xFF7C4DFF)],
                     ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.auto_awesome,
-                        color: Color(0xFF00E5FF),
-                        size: 14,
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        'Patch ${widget.result.nextPatchNumber} wartet',
-                        style: const TextStyle(
-                          color: Color(0xFF00E5FF),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
+                    borderRadius: BorderRadius.circular(24),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF00E5FF).withValues(alpha: 0.35),
+                        blurRadius: 28,
+                        spreadRadius: 1,
                       ),
                     ],
                   ),
-                ),
-              ),
-            ],
-            const SizedBox(height: 26),
-            SizedBox(
-              height: 54,
-              child: ElevatedButton.icon(
-                onPressed: () => _closeApp(context),
-                icon: const Icon(Icons.power_settings_new_rounded, size: 22),
-                label: const Text(
-                  'App neu starten',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF00E5FF),
-                  foregroundColor: const Color(0xFF090706),
-                  elevation: 0,
-                  shape: WBSlabShape(
-                    borderRadius: BorderRadius.circular(14),
+                  child: const Icon(
+                    Icons.system_update_rounded,
+                    color: Colors.white,
+                    size: 44,
                   ),
                 ),
               ),
-            ),
-            const SizedBox(height: 8),
-            if (!_chooseLater)
-              TextButton(
-                onPressed: () => setState(() => _chooseLater = true),
-                style: TextButton.styleFrom(
-                  foregroundColor: Colors.white.withValues(alpha: 0.6),
-                  minimumSize: const Size(0, 42),
+              const SizedBox(height: 22),
+              const Text(
+                'Update bereit!',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 0.2,
                 ),
-                child: const Text(
-                  'Später',
-                  style: TextStyle(fontSize: 14),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                'Ein neues Update ist startklar — beim Neustart aktivieren wir '
+                'die Verbesserungen und Fehler-Fixes.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.78),
+                  fontSize: 14,
+                  height: 1.5,
                 ),
-              )
-            else
-              ..._laterChoices(context),
-          ],
+              ),
+              // Friendly-Changelog: Kategorisierte, übersetzte Liste
+              FutureBuilder<String?>(
+                future: _changelogFuture,
+                builder: (context, snap) {
+                  if (snap.connectionState == ConnectionState.waiting) {
+                    return const Padding(
+                      padding: EdgeInsets.only(top: 16),
+                      child: _ChangelogSkeleton(),
+                    );
+                  }
+                  if (!snap.hasData ||
+                      snap.data == null ||
+                      snap.data!.trim().isEmpty) {
+                    return const SizedBox.shrink();
+                  }
+                  final news = newsFromChangelog(snap.data);
+                  if (news != null) {
+                    return Padding(
+                      padding: const EdgeInsets.only(top: 18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Das bringt das Update',
+                              style: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.95),
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700)),
+                          const SizedBox(height: 10),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxHeight: 320),
+                            child: SingleChildScrollView(
+                              child: Column(
+                                children: [
+                                  for (final item in news.items)
+                                    NewsItemCard(item: item, compact: true),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+                  final friendly =
+                      parseFriendlyChangelog(withoutNewsLine(snap.data!));
+                  if (friendly.isEmpty) return const SizedBox.shrink();
+
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 18),
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                      decoration: WBBoxDecoration(
+                        color: const Color(0xFF00E5FF).withValues(alpha: 0.06),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color:
+                              const Color(0xFF00E5FF).withValues(alpha: 0.22),
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Header
+                          Row(
+                            children: [
+                              const Icon(Icons.auto_awesome_rounded,
+                                  color: Color(0xFF00E5FF), size: 16),
+                              const SizedBox(width: 6),
+                              Text(
+                                'Was ist neu',
+                                style: TextStyle(
+                                  color: const Color(0xFF00E5FF)
+                                      .withValues(alpha: 0.95),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 0.2,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          // Kategorien
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxHeight: 240),
+                            child: SingleChildScrollView(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: friendly.categories
+                                    .where((c) => !c.isEmpty)
+                                    .map((c) => _CategoryBlock(category: c))
+                                    .toList(),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+              if (widget.result.nextPatchNumber != null) ...[
+                const SizedBox(height: 16),
+                Center(
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                    decoration: WBBoxDecoration(
+                      color: const Color(0xFF00E5FF).withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: const Color(0xFF00E5FF).withValues(alpha: 0.35),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.auto_awesome,
+                          color: Color(0xFF00E5FF),
+                          size: 14,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          'Patch ${widget.result.nextPatchNumber} wartet',
+                          style: const TextStyle(
+                            color: Color(0xFF00E5FF),
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+              const SizedBox(height: 26),
+              SizedBox(
+                height: 54,
+                child: ElevatedButton.icon(
+                  onPressed: () => _closeApp(context),
+                  icon: const Icon(Icons.power_settings_new_rounded, size: 22),
+                  label: const Text(
+                    'App neu starten',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF00E5FF),
+                    foregroundColor: const Color(0xFF090706),
+                    elevation: 0,
+                    shape: WBSlabShape(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              if (!_chooseLater)
+                TextButton(
+                  onPressed: () => setState(() => _chooseLater = true),
+                  style: TextButton.styleFrom(
+                    foregroundColor: Colors.white.withValues(alpha: 0.6),
+                    minimumSize: const Size(0, 42),
+                  ),
+                  child: const Text(
+                    'Später',
+                    style: TextStyle(fontSize: 14),
+                  ),
+                )
+              else
+                ..._laterChoices(context),
+            ],
+          ),
         ),
-      ),
       ),
     );
   }

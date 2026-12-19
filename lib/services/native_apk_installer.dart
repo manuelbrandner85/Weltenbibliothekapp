@@ -278,8 +278,8 @@ class NativeApkInstaller {
               'Sie wurde nicht installiert.');
     }
     if (i.signerKnown && !i.sameSigner) {
-      return InspectionProblem('signer_mismatch',
-          messageFor(InstallStatus.conflict),
+      return InspectionProblem(
+          'signer_mismatch', messageFor(InstallStatus.conflict),
           needsUninstall: true);
     }
     return null;

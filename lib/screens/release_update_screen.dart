@@ -118,8 +118,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
     NativeApkInstaller.instance.deviceInfo().then((d) {
       if (mounted && d != null) setState(() => _device = d);
     });
-    _installSub =
-        NativeApkInstaller.instance.statuses.listen(_onInstallStatus);
+    _installSub = NativeApkInstaller.instance.statuses.listen(_onInstallStatus);
     // Network back after an error: try again at once.
     _netSub = Connectivity().onConnectivityChanged.listen((r) {
       final online = r.any((x) => x != ConnectivityResult.none);

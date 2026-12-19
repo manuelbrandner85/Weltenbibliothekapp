@@ -32,8 +32,8 @@ void main() {
 
   group('check of the APK before installing', () {
     test('a fitting APK may be installed', () {
-      expect(NativeApkInstaller.check(insp(), expectedVersion: '5.81.0'),
-          isNull);
+      expect(
+          NativeApkInstaller.check(insp(), expectedVersion: '5.81.0'), isNull);
       // Build number in the expected version is ignored.
       expect(
           NativeApkInstaller.check(insp(), expectedVersion: '5.81.0+20261220'),
@@ -143,8 +143,8 @@ void main() {
     final got = n.statuses.first;
     await messenger.handlePlatformMessage(
         channel.name,
-        const StandardMethodCodec().encodeMethodCall(const MethodCall(
-            'onStatus', {'status': 3, 'message': 'aborted'})),
+        const StandardMethodCodec().encodeMethodCall(
+            const MethodCall('onStatus', {'status': 3, 'message': 'aborted'})),
         (_) {});
     final s = await got;
     expect(s.isCancelled, isTrue);

@@ -143,7 +143,8 @@ class _UpdateGateState extends State<UpdateGate> with WidgetsBindingObserver {
     }
     final choice = await PatchReadyDialog.show(context, result);
     if (!mounted || choice == null) return;
-    final due = await PatchRestartReminder.instance.choose(choice, DateTime.now());
+    final due =
+        await PatchRestartReminder.instance.choose(choice, DateTime.now());
     if (due == null) return; // next start: no reminder in this session
     _patchDialogShown = false;
     _planReminder(due.difference(DateTime.now()), result);
