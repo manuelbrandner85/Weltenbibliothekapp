@@ -21,9 +21,8 @@ String wbCanonicalRole(String? raw) =>
     (raw ?? '').trim().toLowerCase().replaceAll(RegExp(r'[\s-]+'), '_');
 
 /// Role from a profiles.role value; null for members and unknown values.
-/// Only the canonical staff roles get a badge. The server does not look at
-/// the role at all: it keeps a chat user_id only with the sender's own
-/// session (v207), so any badge belongs to a proven sender.
+/// Only the canonical staff roles get a badge, the same set and spelling
+/// rule as badge_roles() in the database (v207).
 WbRole? wbRoleOf(String? raw) {
   switch (wbCanonicalRole(raw)) {
     case 'root_admin':

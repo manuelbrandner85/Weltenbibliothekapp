@@ -3,9 +3,11 @@
 // The role is never taken from a chat message or LiveKit metadata the
 // sender wrote. It is read from profiles.role, which only the server may
 // change (trigger keep_managed_profile_columns, v145). The key is a proven
-// profile id: chat_messages.user_id (the worker and the database keep it
-// only when the sender's own session proves it, else NULL -- v207) or the
-// LiveKit identity the worker signed into the token.
+// sign-in id: chat_messages.user_id (set by the worker from the caller's
+// token, direct inserts only as oneself -- v205) or the LiveKit identity the
+// worker signed into the token. Older profiles are bound to that id through
+// the private column profiles.auth_uid, so the lookup goes through the
+// function badge_roles() (v207), which answers only team roles.
 //
 // Lookups are batched (one query per frame for all new ids) and cached for
 // ten minutes, so a long chat costs a handful of small queries.
@@ -162,13 +164,23 @@ class RoleLookupService extends ChangeNotifier {
       // Supabase is not initialised (unit tests): nobody gets a badge.
       return const {};
     }
-    final rows = await client
-        .from('profiles')
-        .select('id,role')
-        .inFilter('id', ids)
-        .timeout(const Duration(seconds: 8));
+    List<dynamic> rows;
+    try {
+      // Team roles by profile id or bound sign-in (auth_uid is private).
+      rows = await client.rpc('badge_roles', params: {'p_ids': ids}).timeout(
+          const Duration(seconds: 8)) as List<dynamic>;
+    } on PostgrestException catch (e) {
+      // Before migration v207: profile ids only.
+      if (kDebugMode) debugPrint('[RoleLookup] badge_roles: ${e.message}');
+      rows = await client
+          .from('profiles')
+          .select('id,role')
+          .inFilter('id', ids)
+          .timeout(const Duration(seconds: 8));
+    }
     final out = <String, String>{};
     for (final r in rows) {
+      if (r is! Map) continue;
       final id = r['id']?.toString();
       final role = r['role']?.toString();
       if (id != null && role != null) out[id] = role;
