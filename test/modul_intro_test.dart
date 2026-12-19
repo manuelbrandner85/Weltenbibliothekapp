@@ -1,4 +1,4 @@
-// Module intros: seen state, missing photos, reset and the inventory.
+// Module intros: showing, on/off switch, missing photos and the inventory.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -47,32 +47,39 @@ void main() {
   });
 
   group('seen state', () {
-    test('first open shows, second does not', () async {
+    test('the intro shows on every opening, not only the first', () async {
       store.files[_url(_id)] = '/cache/bibliothek.webp';
       await service.prepare(_id);
       expect(service.pathToShow(_id), '/cache/bibliothek.webp');
 
       await service.markSeen(_id);
-      expect(service.pathToShow(_id), isNull);
+      expect(service.pathToShow(_id), '/cache/bibliothek.webp');
 
-      // A new start of the app reads the seen list back.
+      // A new start of the app shows it again as well.
       final again = ModulIntroService(store: store, enabled: true);
       await again.prepare(_id);
-      expect(again.isSeen(_id), isTrue);
-      expect(again.pathToShow(_id), isNull);
+      expect(again.pathToShow(_id), '/cache/bibliothek.webp');
     });
 
-    test('reset shows the intros again', () async {
+    test('switched off in the settings, no intro until switched on', () async {
       store.files[_url(_id)] = '/cache/bibliothek.webp';
       await service.prepare(_id);
-      await service.markSeen(_id);
-      expect(service.pathToShow(_id), isNull);
+      expect(service.showIntros, isTrue);
 
-      await service.reset();
-      expect(service.isSeen(_id), isFalse);
-      expect(service.pathToShow(_id), '/cache/bibliothek.webp');
+      await service.setShowIntros(false);
+      expect(service.pathToShow(_id), isNull);
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getStringList(ModulIntroService.prefsKey), isNull);
+      expect(prefs.getBool(ModulIntroService.offKey), isTrue);
+
+      // Remembered across a new start.
+      final again = ModulIntroService(store: store, enabled: true);
+      await again.prepare(_id);
+      expect(again.showIntros, isFalse);
+      expect(again.pathToShow(_id), isNull);
+
+      await again.setShowIntros(true);
+      expect(again.pathToShow(_id), '/cache/bibliothek.webp');
+      expect(prefs.getBool(ModulIntroService.offKey), isNull);
     });
 
     test('a missing photo skips the intro and does not mark it', () async {

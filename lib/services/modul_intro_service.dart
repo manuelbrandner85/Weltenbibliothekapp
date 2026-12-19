@@ -110,6 +110,9 @@ class ModulIntroService {
 
   static const prefsKey = 'modul_intros_gesehen';
 
+  /// Set when the user switched the intros off in the settings.
+  static const offKey = 'modul_intros_aus';
+
   final ModulIntroStore _store;
 
   /// Off on the web (there is no web app any more and no file cache) and
@@ -117,6 +120,7 @@ class ModulIntroService {
   final bool enabled;
 
   Set<String>? _seen;
+  bool _off = false;
   Future<void>? _loading;
   final Map<String, String> _ready = {};
   final Set<String> _fetching = {};
@@ -127,6 +131,7 @@ class ModulIntroService {
         try {
           final p = await SharedPreferences.getInstance();
           _seen = (p.getStringList(prefsKey) ?? const <String>[]).toSet();
+          _off = p.getBool(offKey) ?? false;
         } catch (_) {
           _seen = <String>{};
         }
@@ -134,13 +139,28 @@ class ModulIntroService {
 
   bool isSeen(String id) => _seen?.contains(id) ?? false;
 
+  /// Whether the intros show at all (on unless switched off in the settings).
+  bool get showIntros => !_off;
+
+  /// Switches the intros on or off and remembers it.
+  Future<void> setShowIntros(bool on) async {
+    await load();
+    _off = !on;
+    final p = await SharedPreferences.getInstance();
+    if (on) {
+      await p.remove(offKey);
+    } else {
+      await p.setBool(offKey, true);
+    }
+  }
+
   /// Local photo to show now for [id], or null when the intro must be
-  /// skipped: unknown module, not loaded yet, already seen or photo missing.
+  /// skipped: unknown module, not loaded yet, switched off or photo missing.
+  /// The intro shows on every opening of a module, not only the first.
   /// Synchronous, so the intro can open in the same frame as the module.
   String? pathToShow(String id) {
     if (!enabled || modulIntroById(id) == null) return null;
-    final seen = _seen;
-    if (seen == null || seen.contains(id)) return null;
+    if (_seen == null || _off) return null;
     return _ready[id];
   }
 
@@ -150,7 +170,7 @@ class ModulIntroService {
     final intro = modulIntroById(id);
     if (!enabled || intro == null) return;
     await load();
-    if (isSeen(id) || _ready.containsKey(id) || !_fetching.add(id)) return;
+    if (_ready.containsKey(id) || !_fetching.add(id)) return;
     try {
       final url = modulIntroUrl(intro);
       final path = await _store.cached(url) ?? await _store.download(url);
@@ -169,7 +189,7 @@ class ModulIntroService {
     await load();
     final open = [
       for (final m in kModulIntros)
-        if (m.world == world && !isSeen(m.id) && !_ready.containsKey(m.id)) m,
+        if (m.world == world && !_ready.containsKey(m.id)) m,
     ];
     final missing = <ModulIntro>[];
     for (final m in open) {
@@ -190,7 +210,7 @@ class ModulIntroService {
     }
   }
 
-  /// Called once the photo of [id] is on screen.
+  /// Called once the photo of [id] is on screen (kept as a count only).
   Future<void> markSeen(String id) async {
     await load();
     final seen = _seen!..add(id);

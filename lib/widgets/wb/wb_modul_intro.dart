@@ -1,4 +1,4 @@
-// Short intro the first time a module is opened: a photo with a slow camera
+// Short intro on every opening of a module: a photo with a slow camera
 // move, the name of the module and one sentence. Tap to skip.
 
 import 'dart:async';
@@ -20,8 +20,8 @@ class WbModulIntro {
 
   static bool _open = false;
 
-  /// Shows the intro of [id] over the screen that was just opened, if it was
-  /// not seen yet and its photo is on the device. Otherwise it only gets the
+  /// Shows the intro of [id] over the screen that was just opened, if the
+  /// intros are on and its photo is on the device. Otherwise it only gets the
   /// photo ready for the next time. Safe to call for any id.
   static void show(BuildContext context, String id) {
     final intro = modulIntroById(id);
@@ -147,7 +147,11 @@ class _ModulIntroViewState extends State<ModulIntroView>
     final accent = context.wb.palette(_world).primary;
     final pad = MediaQuery.paddingOf(context);
     final name = widget.intro.world;
-    return Semantics(
+    // The intro is its own route without a Scaffold: a transparent Material
+    // gives the texts a real text style (no yellow debug underline).
+    return Material(
+      type: MaterialType.transparency,
+      child: Semantics(
       button: true,
       label: '${widget.intro.title}. ${widget.intro.sentence}',
       hint: 'Tippen zum Überspringen',
@@ -220,12 +224,16 @@ class _ModulIntroViewState extends State<ModulIntroView>
                         Container(width: 22, height: 2, color: accent),
                         const SizedBox(width: 10),
                         Text(
-                          name[0].toUpperCase() + name.substring(1),
+                          name.toUpperCase(),
                           style: TextStyle(
                             color: accent,
-                            fontSize: 14,
-                            letterSpacing: 2.2,
+                            fontSize: 13,
+                            letterSpacing: 3.2,
                             fontWeight: FontWeight.w600,
+                            decoration: TextDecoration.none,
+                            shadows: const [
+                              Shadow(blurRadius: 10, color: Color(0xCC000000)),
+                            ],
                           ),
                         ),
                       ],
@@ -235,10 +243,15 @@ class _ModulIntroViewState extends State<ModulIntroView>
                       widget.intro.title,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 34,
-                        height: 1.1,
+                        fontSize: 36,
+                        height: 1.12,
                         fontWeight: FontWeight.w300,
-                        shadows: [Shadow(blurRadius: 18)],
+                        letterSpacing: -0.3,
+                        decoration: TextDecoration.none,
+                        shadows: [
+                          Shadow(blurRadius: 24, color: Color(0xB3000000)),
+                          Shadow(blurRadius: 4, color: Color(0x80000000)),
+                        ],
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -247,8 +260,13 @@ class _ModulIntroViewState extends State<ModulIntroView>
                       style: const TextStyle(
                         color: Color(0xE6FFFFFF),
                         fontSize: 17,
-                        height: 1.4,
-                        shadows: [Shadow(blurRadius: 12)],
+                        height: 1.45,
+                        fontWeight: FontWeight.w400,
+                        letterSpacing: 0.1,
+                        decoration: TextDecoration.none,
+                        shadows: [
+                          Shadow(blurRadius: 14, color: Color(0xB3000000)),
+                        ],
                       ),
                     ),
                   ],
@@ -261,8 +279,10 @@ class _ModulIntroViewState extends State<ModulIntroView>
                   'Tippen zum Überspringen',
                   style: TextStyle(
                     color: Color(0xB3FFFFFF),
-                    fontSize: 14,
-                    shadows: [Shadow(blurRadius: 10)],
+                    fontSize: 13,
+                    letterSpacing: 0.4,
+                    decoration: TextDecoration.none,
+                    shadows: [Shadow(blurRadius: 10, color: Color(0xB3000000))],
                   ),
                 ),
               ),
@@ -270,24 +290,42 @@ class _ModulIntroViewState extends State<ModulIntroView>
           ),
         ),
       ),
+      ),
     );
   }
 }
 
-/// Entry in the settings: shows every module intro again.
-class ModulIntrosResetTile extends StatelessWidget {
+/// Entry in the settings: switches the module intros on or off (on by
+/// default, they show on every opening of a module).
+class ModulIntrosResetTile extends StatefulWidget {
   const ModulIntrosResetTile({super.key, this.service});
 
   /// For tests; the app uses [ModulIntroService.instance].
   final ModulIntroService? service;
 
-  Future<void> _reset(BuildContext context) async {
+  @override
+  State<ModulIntrosResetTile> createState() => _ModulIntrosResetTileState();
+}
+
+class _ModulIntrosResetTileState extends State<ModulIntrosResetTile> {
+  ModulIntroService get _service => widget.service ?? ModulIntroService.instance;
+  bool _on = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _service.load().then((_) {
+      if (mounted) setState(() => _on = _service.showIntros);
+    });
+  }
+
+  Future<void> _set(bool on) async {
+    setState(() => _on = on);
     final messenger = ScaffoldMessenger.maybeOf(context);
     try {
-      await (service ?? ModulIntroService.instance).reset();
-      messenger?.showSnackBar(const SnackBar(
-          content: Text('Die Intros erscheinen beim nächsten Öffnen wieder.')));
+      await _service.setShowIntros(on);
     } catch (_) {
+      if (mounted) setState(() => _on = !on);
       messenger?.showSnackBar(const SnackBar(
           content: Text('Das hat nicht geklappt. Bitte erneut versuchen.')));
     }
@@ -298,15 +336,16 @@ class ModulIntrosResetTile extends StatelessWidget {
     // Own transparent Material so the ink splash shows inside decorated cards.
     return Material(
       type: MaterialType.transparency,
-      child: ListTile(
-        leading: const Icon(Icons.movie_filter, color: Color(0xFFE7C77A)),
-        title: const Text('Modul-Intros erneut zeigen',
+      child: SwitchListTile(
+        secondary: const Icon(Icons.movie_filter, color: Color(0xFFE7C77A)),
+        title: const Text('Modul-Intros zeigen',
             style: TextStyle(color: Colors.white, fontSize: 14)),
         subtitle: const Text(
-            'Die kurzen Bilder beim ersten Öffnen eines Bereichs noch einmal sehen.',
+            'Kurzes Foto mit Titel bei jedem Öffnen eines Bereichs.',
             style: TextStyle(color: Colors.white60, fontSize: 14)),
-        trailing: const Icon(Icons.chevron_right, color: Colors.white38),
-        onTap: () => _reset(context),
+        value: _on,
+        activeThumbColor: const Color(0xFFE7C77A),
+        onChanged: _set,
       ),
     );
   }
