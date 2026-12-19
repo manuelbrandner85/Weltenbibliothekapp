@@ -120,9 +120,10 @@ void main() {
           now: now,
           onJoin: () {},
           onDates: () {},
-          onReplays: () {},
         ),
       );
+      // No recordings yet: the link is hidden instead of leading nowhere.
+      expect(find.text('Aufzeichnungen ansehen'), findsNothing);
       expect(find.text('LIVE'), findsOneWidget);
       expect(find.text('Live: Anna, Ben'), findsOneWidget);
       expect(find.textContaining('Beginnt in'), findsNothing);

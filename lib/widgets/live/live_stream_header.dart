@@ -37,7 +37,7 @@ class LiveStreamHeader extends StatelessWidget {
     required this.now,
     required this.onJoin,
     required this.onDates,
-    required this.onReplays,
+    this.onReplays,
   });
 
   final String world;
@@ -51,7 +51,9 @@ class LiveStreamHeader extends StatelessWidget {
   final DateTime now;
   final VoidCallback onJoin;
   final VoidCallback onDates;
-  final VoidCallback onReplays;
+  /// Opens the recordings. Null hides the link: there is nothing to show
+  /// until real recordings exist for this world.
+  final VoidCallback? onReplays;
 
   bool get live => present.isNotEmpty;
 
@@ -213,7 +215,8 @@ class LiveStreamHeader extends StatelessWidget {
                         ),
                       ),
                     ),
-                    LiveTooltip(
+                    if (onReplays != null)
+                      LiveTooltip(
                       world: world,
                       excludeFromSemantics: true,
                       message: 'Frühere Gespräche nachschauen',

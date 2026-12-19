@@ -169,7 +169,7 @@ class OpenClawDashboardService {
       final articles = await supabase
           .from('articles')
           .select(
-              'id, title, category, like_count, view_count, comments_count, created_at')
+              'id, title, category, like_count, view_count, comment_count, created_at')
           .eq('world', realm)
           .eq('is_published', true)
           .order('created_at', ascending: false)
@@ -179,9 +179,10 @@ class OpenClawDashboardService {
 
       // Engagement-Score berechnen: likes*3 + comments*2 + views*1 + recency bonus
       final scored = safeArticles.map((a) {
-        final likes = (a['like_count'] ?? a['likes_count'] ?? 0) as int;
-        final comments = (a['comments_count'] ?? 0) as int;
-        final views = (a['view_count'] ?? 0) as int;
+        // Column names as in the articles table (v10 schema).
+        final likes = (a['like_count'] as num?)?.toInt() ?? 0;
+        final comments = (a['comment_count'] as num?)?.toInt() ?? 0;
+        final views = (a['view_count'] as num?)?.toInt() ?? 0;
         final createdAt = DateTime.tryParse(a['created_at'] ?? '') ?? now;
         final hoursAgo = now.difference(createdAt).inHours;
         final recencyBonus = hoursAgo < 24 ? 50 : (hoursAgo < 72 ? 20 : 0);
@@ -206,6 +207,7 @@ class OpenClawDashboardService {
 
       return scored.take(limit).toList();
     } catch (e) {
+      if (kDebugMode) debugPrint('[Dashboard] Trending articles error: $e');
       return [];
     }
   }

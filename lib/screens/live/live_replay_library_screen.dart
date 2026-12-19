@@ -2,9 +2,10 @@
 // =========================================================================
 // Browse and play back archived LiveKit recordings ("Live · Archiv").
 //
-// Data source: Supabase table `live_recordings` (schema described in CLAUDE.md
-// task brief). Falls back to an empty state when the table is missing or empty
-// -- never crashes, never injects mock data.
+// Data source: Supabase table `live_recordings`. As of v193 nothing writes
+// this table yet (the LiveKit egress runner is not deployed, see CLAUDE.md),
+// so LiveCard only shows the entry once [liveRecordingsExist] finds a row.
+// Load errors are shown to the user, never hidden behind the empty state.
 //
 // The screen is intentionally self-contained: detail screen, skeleton loaders
 // and a stub video player live in this same file to keep the live archive a
@@ -261,6 +262,46 @@ class LiveReplayLibraryScreen extends StatefulWidget {
       _LiveReplayLibraryScreenState();
 }
 
+/// True when at least one recording exists for [world].
+///
+/// Used to hide the "Aufzeichnungen" entry until real recordings exist.
+/// Any failure (table missing, offline) counts as "none" -- the entry then
+/// simply stays hidden; the cause is logged for debugging.
+Future<bool> liveRecordingsExist(String world) async {
+  try {
+    final worldFilter = world == 'neutral' ? '' : world;
+    final dynamic res = await Supabase.instance.client
+        .from('live_recordings')
+        .select('id')
+        .eq('world', worldFilter)
+        .limit(1);
+    return res is List && res.isNotEmpty;
+  } catch (e) {
+    debugPrint('live recordings check: $e');
+    return false;
+  }
+}
+
+/// Plain-German message for a failed recordings load.
+@visibleForTesting
+String replayLoadErrorText(Object e) {
+  final msg = e.toString().toLowerCase();
+  if (msg.contains('does not exist') ||
+      msg.contains('pgrst205') ||
+      msg.contains('could not find the table')) {
+    return 'Aufzeichnungen gibt es hier noch nicht. '
+        'Sobald ein Livestream aufgenommen wird, erscheint er hier.';
+  }
+  if (msg.contains('socket') ||
+      msg.contains('timeout') ||
+      msg.contains('network') ||
+      msg.contains('failed host lookup')) {
+    return 'Keine Verbindung. Bitte prüfe dein Internet und lade neu.';
+  }
+  return 'Die Aufzeichnungen konnten nicht geladen werden. '
+      'Bitte später noch einmal versuchen.';
+}
+
 class _LiveReplayLibraryScreenState extends State<LiveReplayLibraryScreen> {
   static const String _watchedKey = 'replay_watched_v1';
   static const String _posKeyPrefix = 'replay_pos_';
@@ -403,15 +444,8 @@ class _LiveReplayLibraryScreenState extends State<LiveReplayLibraryScreen> {
   }
 
   String _humanizeError(Object e) {
-    final msg = e.toString();
-    // Treat "missing table" responses as an empty state instead of an error.
-    if (msg.contains('PGRST') ||
-        msg.toLowerCase().contains('does not exist') ||
-        msg.contains('relation') ||
-        msg.contains('404')) {
-      return ''; // empty -> render empty state without an error banner
-    }
-    return msg;
+    debugPrint('live recordings load: $e');
+    return replayLoadErrorText(e);
   }
 
   // ----------------------------------------------------------------------
