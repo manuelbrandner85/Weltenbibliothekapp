@@ -107,32 +107,68 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
     if (mounted) _load();
   }
 
-  Future<void> _forget(CallLogEntry e) async {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Aus der Liste entfernen?'),
-        content: const Text(
-            'Der Anruf verschwindet nur aus deiner Liste. Die anderen sehen ihn weiter.'),
-        actions: [
-          TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Abbrechen')),
-          FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Entfernen')),
-        ],
-      ),
-    );
-    if (ok != true) return;
+  Future<bool> _ask(String title, String text, String yes) async =>
+      await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(title),
+          content: Text(text),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const Text('Abbrechen')),
+            FilledButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: Text(yes)),
+          ],
+        ),
+      ) ==
+      true;
+
+  void _say(String text) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  /// Asks, then removes one call from my log on the server. True = gone.
+  Future<bool> _forgetOnServer(CallLogEntry e) async {
+    if (!await _ask(
+        'Aus der Liste entfernen?',
+        'Der Anruf verschwindet nur aus deiner Liste. Die anderen sehen ihn weiter.',
+        'Entfernen')) {
+      return false;
+    }
     try {
-      await _api.forget(e.id);
-      if (mounted) setState(() => _list?.removeWhere((x) => x.id == e.id));
+      final ok = await _api.forget(e.id);
+      if (!ok) _say('Ein laufender Anruf kann erst nach dem Ende entfernt werden.');
+      return ok;
     } on CallError catch (err) {
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(err.message)));
-      }
+      _say(err.message);
+      return false;
+    }
+  }
+
+  Future<void> _forget(CallLogEntry e) async {
+    if (await _forgetOnServer(e) && mounted) {
+      setState(() => _list?.removeWhere((x) => x.id == e.id));
+    }
+  }
+
+  /// Empties my whole call log (finished calls; the others keep theirs).
+  Future<void> _forgetAll() async {
+    if (!await _ask(
+        'Ganze Anrufliste löschen?',
+        'Alle beendeten Anrufe verschwinden aus deiner Liste. Das lässt sich '
+            'nicht rückgängig machen. Die anderen sehen ihre Anrufe weiter.',
+        'Alles löschen')) {
+      return;
+    }
+    try {
+      final n = await _api.forgetAll();
+      _say(n == 1 ? '1 Anruf gelöscht.' : '$n Anrufe gelöscht.');
+      await _load();
+    } on CallError catch (err) {
+      _say(err.message);
     }
   }
 
@@ -151,6 +187,14 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
               expandedHeight: 210,
               backgroundColor: const Color(0xFF0E0B16),
               foregroundColor: Colors.white,
+              actions: [
+                if (_list?.isNotEmpty ?? false)
+                  IconButton(
+                    tooltip: 'Anrufliste löschen',
+                    onPressed: _forgetAll,
+                    icon: const Icon(Icons.delete_sweep_rounded),
+                  ),
+              ],
               flexibleSpace: FlexibleSpaceBar(
                 titlePadding:
                     const EdgeInsetsDirectional.only(start: 56, bottom: 14),
@@ -253,8 +297,17 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
     }
     final now = DateTime.now();
     return [
+      const SliverToBoxAdapter(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(16, 10, 16, 0),
+          child: Text(
+            'Zum Entfernen einen Anruf zur Seite wischen.',
+            style: TextStyle(color: Colors.white38, fontSize: 12),
+          ),
+        ),
+      ),
       SliverPadding(
-        padding: const EdgeInsets.only(top: 8, bottom: 32),
+        padding: const EdgeInsets.only(top: 4, bottom: 32),
         sliver: SliverList.builder(
           itemCount: list.length,
           itemBuilder: (_, i) {
@@ -266,7 +319,7 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
                     ? names.join(' und ')
                     : '${names.take(2).join(', ')} und ${names.length - 2} weitere';
             final bad = e.missed;
-            return ListTile(
+            final tile = ListTile(
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
               leading: CallAvatar(
@@ -311,11 +364,44 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
               onTap: () => _callAgain(e, video: false),
               onLongPress: () => _forget(e),
             );
+            // Swipe sideways to remove one call from my list.
+            return Dismissible(
+              key: ValueKey('call-${e.id}'),
+              background: const _SwipeDelete(alignment: Alignment.centerLeft),
+              secondaryBackground:
+                  const _SwipeDelete(alignment: Alignment.centerRight),
+              confirmDismiss: (_) => _forgetOnServer(e),
+              onDismissed: (_) =>
+                  setState(() => _list?.removeWhere((x) => x.id == e.id)),
+              child: tile,
+            );
           },
         ),
       ),
     ];
   }
+}
+
+/// Red strip with a bin that shows while a call is swiped away.
+class _SwipeDelete extends StatelessWidget {
+  const _SwipeDelete({required this.alignment});
+  final Alignment alignment;
+  @override
+  Widget build(BuildContext context) => Container(
+        color: const Color(0xFF7A1F1F),
+        alignment: alignment,
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.delete_outline_rounded, color: Colors.white, size: 22),
+            SizedBox(width: 8),
+            Text('Entfernen',
+                style: TextStyle(
+                    color: Colors.white, fontWeight: FontWeight.w600)),
+          ],
+        ),
+      );
 }
 
 class _BigAction extends StatelessWidget {

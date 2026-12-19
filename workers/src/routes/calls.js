@@ -13,7 +13,7 @@ const BUSY = 'Anrufe sind gerade nicht möglich. Bitte gleich noch einmal.';
 
 export const CALL_PATHS = [
   '/api/call/start', '/api/call/invite', '/api/call/answer', '/api/call/leave',
-  '/api/call/state', '/api/call/history', '/api/call/forget',
+  '/api/call/state', '/api/call/history', '/api/call/forget', '/api/call/forget-all',
 ];
 
 /// Up to [max] distinct profile ids from a request body.
@@ -111,6 +111,12 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
       const call = await rpc(env, 'call_state', { p_me: me, p_call: id });
       if (!call) return errorResponse('Kein Anruf.', 404);
       return jsonResponse({ call });
+    }
+
+    // Needs no call id: empties my whole log.
+    if (path === '/api/call/forget-all') {
+      const n = await rpc(env, 'call_forget_all', { p_me: me });
+      return jsonResponse({ removed: Number.isInteger(n) ? n : 0 });
     }
 
     const body = await request.json().catch(() => ({}));

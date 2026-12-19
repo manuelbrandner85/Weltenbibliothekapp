@@ -111,3 +111,23 @@ test('the voice room of a call refuses guests', async () => {
   }), env({ LIVEKIT_API_KEY: 'k', LIVEKIT_API_SECRET: 's' }), ctx);
   assert.equal(res.status, 403);
 });
+
+test('the whole call log can be emptied, only for me', async () => {
+  globalThis.fetch = async (url, init) => {
+    assert.ok(String(url).endsWith('/rest/v1/rpc/call_forget_all'), String(url));
+    assert.deepEqual(JSON.parse(init.body), { p_me: ME });
+    return new Response('4', { status: 200 });
+  };
+  const res = await worker.fetch(new Request('https://w.test/api/call/forget-all', {
+    method: 'POST',
+    headers: { 'X-Supabase-Token': await token(ME) },
+    body: '{}',
+  }), env(), ctx);
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).removed, 4);
+});
+
+test('emptying the call log needs a signed-in person', async () => {
+  const res = await worker.fetch(new Request('https://w.test/api/call/forget-all', { method: 'POST' }), env(), ctx);
+  assert.equal(res.status, 401);
+});

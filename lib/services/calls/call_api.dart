@@ -215,4 +215,12 @@ class CallApi {
         headers: _headers, body: json.encode({'call_id': callId})));
     return body['removed'] == true;
   }
+
+  /// Empties my own call log (finished calls); returns how many left it.
+  Future<int> forgetAll() async {
+    final body = await _send(() => _client.post(_uri('forget-all'),
+        headers: _headers, body: json.encode(const <String, dynamic>{})));
+    final n = body['removed'];
+    return n is int ? n : 0;
+  }
 }
