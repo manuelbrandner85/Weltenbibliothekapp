@@ -118,7 +118,7 @@ test('flag-content route stores the report; admin views need admin auth', async 
     assert.equal(inserted[0].content_snapshot, 'Kauf jetzt');
     assert.equal(inserted[0].reporter_id, 'user_1_ab');
 
-    for (const [p, m] of [['/api/moderation/flagged-content/materie', 'GET'], ['/api/moderation/resolve-flag', 'POST'], ['/api/moderation/dismiss-flag', 'POST']]) {
+    for (const [p, m] of [['/api/moderation/flagged-content/materie', 'GET'], ['/api/moderation/resolve-flag', 'POST'], ['/api/moderation/dismiss-flag', 'POST'], ['/api/moderation/mute-user', 'POST'], ['/api/moderation/unmute-user', 'POST']]) {
       const r = new Request(`https://w.example${p}`, { method: m, body: m === 'POST' ? '{}' : undefined });
       const out = await handleMiscRoutes(r, env, {}, new URL(r.url), p, m);
       assert.equal(out.status, 403, p);

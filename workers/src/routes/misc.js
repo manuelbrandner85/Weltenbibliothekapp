@@ -134,6 +134,8 @@ export async function handleMiscRoutes(request, env, ctx, url, path, method) {
         }
         // POST /api/moderation/mute-user
         if (method === 'POST' && path.includes('/mute-user')) {
+          const auth = await requireAdmin(request, env);
+          if (auth.response) return auth.response;
           const body = await request.json().catch(() => ({}));
           const userId = body.user_id || body.userId;
           if (userId) {
@@ -146,6 +148,8 @@ export async function handleMiscRoutes(request, env, ctx, url, path, method) {
         }
         // POST /api/moderation/unmute-user
         if (method === 'POST' && path.includes('/unmute-user')) {
+          const auth = await requireAdmin(request, env);
+          if (auth.response) return auth.response;
           const body = await request.json().catch(() => ({}));
           const userId = body.user_id || body.userId;
           if (userId) {

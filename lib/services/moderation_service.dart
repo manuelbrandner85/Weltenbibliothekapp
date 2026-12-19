@@ -2,6 +2,7 @@ import '../config/api_config.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import '../core/network/http_helper.dart';
+import 'admin_api_client.dart';
 import 'upload_auth.dart';
 
 /// Moderation Service für Admin Content Moderation
@@ -234,14 +235,10 @@ class ModerationService {
     required String adminToken,
   }) async {
     try {
-      final url = Uri.parse('$_baseUrl/api/moderation/mute-user');
-
-      return await HttpHelper.post<Map<String, dynamic>>(
-        uri: url,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $adminToken',
-        },
+      // Admin headers (X-Admin-Username/Token) come from AdminApiClient;
+      // the worker refuses mute calls without them.
+      final data = await AdminApiClient.instance.postJson(
+        '/api/moderation/mute-user',
         body: {
           'world': world,
           'user_id': userId,
@@ -249,26 +246,16 @@ class ModerationService {
           'mute_type': muteType,
           'reason': reason,
         },
-        parseResponse: (body) {
-          final data = jsonDecode(body) as Map<String, dynamic>;
-          if (data['success'] == true) {
-            if (kDebugMode) {
-              debugPrint('✅ User muted: $username ($muteType)');
-              if (data['expires_at'] != null) {
-                debugPrint('   Expires: ${data['expires_at']}');
-              }
-            }
-            return {
-              'success': true,
-              'mute_id': data['mute_id'],
-              'mute_type': data['mute_type'],
-              'expires_at': data['expires_at'],
-            };
-          } else {
-            throw Exception(data['error'] ?? 'Unknown error');
-          }
-        },
       );
+      if (data['success'] != true) {
+        throw Exception(data['error'] ?? 'Unknown error');
+      }
+      return {
+        'success': true,
+        'mute_id': data['mute_id'],
+        'mute_type': data['mute_type'],
+        'expires_at': data['expires_at'],
+      };
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Network error muting user: $e');
@@ -284,30 +271,14 @@ class ModerationService {
     required String adminToken,
   }) async {
     try {
-      final url = Uri.parse('$_baseUrl/api/moderation/unmute-user');
-
-      return await HttpHelper.post<Map<String, dynamic>>(
-        uri: url,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $adminToken',
-        },
-        body: {
-          'world': world,
-          'user_id': userId,
-        },
-        parseResponse: (body) {
-          final data = jsonDecode(body) as Map<String, dynamic>;
-          if (data['success'] == true) {
-            if (kDebugMode) {
-              debugPrint('✅ User unmuted: $userId');
-            }
-            return {'success': true};
-          } else {
-            throw Exception(data['error'] ?? 'Unknown error');
-          }
-        },
+      final data = await AdminApiClient.instance.postJson(
+        '/api/moderation/unmute-user',
+        body: {'world': world, 'user_id': userId},
       );
+      if (data['success'] != true) {
+        throw Exception(data['error'] ?? 'Unknown error');
+      }
+      return {'success': true};
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Network error unmuting user: $e');
