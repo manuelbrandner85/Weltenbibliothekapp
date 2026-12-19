@@ -1,4 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_wide.dart';
+import '../widgets/telegram/wb_telegram_channels.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 // OpenClaw v2.0
@@ -934,6 +935,14 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
 
                                 // CINEMA-MODE v6: Heute entdecken — daily feature card.
                                 const TodayForYouPanel(),
+                                // Our Telegram channels, visible on the start screen.
+                                const Center(
+                                  child: ConstrainedBox(
+                                    constraints:
+                                        BoxConstraints(maxWidth: kWbColumn),
+                                    child: WbTelegramBanner(),
+                                  ),
+                                ),
                                 const SizedBox(height: 12),
 
                                 // ── World cards (2×2 Quad-Portal Grid) ──
