@@ -161,7 +161,8 @@ class Setup {
       client: MockClient((req) async {
         final body = json.decode(req.body) as Map<String, dynamic>;
         if (req.url.path.endsWith('/transcribe')) {
-          return http.Response(json.encode({'text': 'Ich bringe Kuchen.'}), 200);
+          return http.Response(
+              json.encode({'text': 'Ich bringe Kuchen.'}), 200);
         }
         summarized.add('${body['transcript']}');
         return http.Response(
@@ -177,9 +178,9 @@ class Setup {
       pollEvery: const Duration(milliseconds: 20),
       giveUpAfter: const Duration(seconds: 5),
     );
-    await s.startOutgoing(
-        [const CallMember(id: ben, name: 'Ben', avatar: null, state: 'ringing')],
-        video: false);
+    await s.startOutgoing([
+      const CallMember(id: ben, name: 'Ben', avatar: null, state: 'ringing')
+    ], video: false);
     state = view('accepted');
     media.someoneJoins();
     await settle();
@@ -239,8 +240,7 @@ void main() {
     t.dispose();
   });
 
-  test('the other person takes it back: no summary, transcript gone',
-      () async {
+  test('the other person takes it back: no summary, transcript gone', () async {
     final t = await Setup.talking();
     await t.bothAgree();
     t.pieces.say();

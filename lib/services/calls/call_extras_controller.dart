@@ -18,6 +18,7 @@ import 'call_session.dart';
 /// What the extras need from the room (LiveKit in the app, a fake in tests).
 abstract class CallLink {
   Stream<Map<String, dynamic>> get signals;
+
   /// Sends a call signal only to [to] (a LiveKit identity), never to the
   /// whole room.
   Future<bool> send(Map<String, Object> data, {required String to});
@@ -56,6 +57,7 @@ class LiveKitCallLink implements CallLink {
     if (r == null) return const [];
     return [for (final p in r.remoteParticipants.values) p.identity];
   }
+
   @override
   Future<bool> setHold(bool on) =>
       svc.setOwnAttribute(callHoldAttribute, on ? '1' : '');
