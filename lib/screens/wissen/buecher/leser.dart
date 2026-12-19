@@ -14,6 +14,8 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/buecher/buch_katalog.dart';
 import '../../../services/buecher_service.dart';
+import '../../../services/mein_wissen/lese_spur.dart';
+import '../../mein_wissen/buch_begleiter.dart';
 import 'blaettern.dart';
 import 'buch_schrift.dart';
 import 'einband.dart';
@@ -98,6 +100,13 @@ class _LeserState extends State<Leser> with SingleTickerProviderStateMixin {
       final stelle = widget.start ?? (await _svc.stand(_buch.id))?.stelle;
       final gewaehlt = await schrift;
       if (!mounted) return;
+      // Personal reading trace on this phone (Mein Wissen); never throws.
+      unawaited(LeseSpur.merke(
+          quelle: 'buch',
+          id: _buch.id,
+          titel: _buch.titel,
+          welt: _buch.welt,
+          text: '${_buch.autor} ${_buch.einordnung}'));
       setState(() {
         _inhalt = inhalt;
         _look = look;
@@ -408,6 +417,37 @@ class _LeserState extends State<Leser> with SingleTickerProviderStateMixin {
     if (ziel != null && mounted) _springe(ziel);
   }
 
+  /// Reading companion (Weltenbibliothek 7.0, point 43).
+  Future<void> _zeigeBegleiter() async {
+    final inhalt = _inhalt;
+    if (inhalt == null || inhalt.kapitel.isEmpty) return;
+    final (k, s) = _ort;
+    if (k < 0) {
+      // Still on the title page: the first chapter.
+      return _begleiterFuer(inhalt, 0, null, 0);
+    }
+    final satz = _satz[k];
+    return _begleiterFuer(inhalt, k, satz?.seitentext(s),
+        satz == null ? _anker : satz.seiten[s].start);
+  }
+
+  Future<void> _begleiterFuer(
+      BuchInhalt inhalt, int k, String? seite, int zeichen) {
+    final kapitel = inhalt.kapitel[k];
+    final absaetze = [for (final b in kapitel.bloecke) b.text];
+    return zeigeBuchBegleiter(
+      context,
+      buch: _buch,
+      kapitelTitel: kapitel.titel,
+      kapitelAbsaetze: absaetze,
+      seitenText: (seite ?? kapitelFuerKi(absaetze, max: 2800))
+          .replaceAll(RegExp(r'\s+'), ' ')
+          .trim(),
+      kapitel: k,
+      zeichen: zeichen,
+    );
+  }
+
   Future<void> _zeigeAnsicht() => showModalBottomSheet<void>(
         context: context,
         backgroundColor: const Color(0xFF1C1814),
@@ -640,6 +680,8 @@ class _LeserState extends State<Leser> with SingleTickerProviderStateMixin {
                     _zeigeMarken,
                   ),
                   _knopf(Icons.text_fields, 'Ansicht', _zeigeAnsicht),
+                  _knopf(
+                      Icons.auto_stories_rounded, 'Begleiter', _zeigeBegleiter),
                 ],
               ),
             ],

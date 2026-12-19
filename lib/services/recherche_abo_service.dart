@@ -65,6 +65,8 @@ class RechercheAboService implements RechercheAboStore {
     final rows = await _db
         .from('research_watches')
         .select('id,kind,topic,last_hit_at,created_at')
+        // Library watches (v200) have their own screen in "Mein Wissen".
+        .neq('kind', 'bibliothek')
         .order('created_at', ascending: false);
     return [
       for (final r in rows)

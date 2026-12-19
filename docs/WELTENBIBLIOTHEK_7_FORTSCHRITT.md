@@ -62,16 +62,16 @@ Reihenfolge: Phase 1 Analyse - 2 Update-Engine - 3 LiveKit - 4 Live 3.0 -
 | 35 | Symbol-Dna | Getestet | Familie eines Zeichens aus dem Symbol-Lexikon (Verwandte in beide Richtungen), Zeitlinie mit geschätztem Alter, Bedeutungen je Kultur; Knopf in der Symbol-Seite. |
 | 36 | Medien-Wahrheitslabor | Getestet | Behauptung in fünf Schritten: Wer steckt dahinter (Wikidata), Archivkopie, veröffentlichte Prüfungen, Manipulationsmuster, Forschung + Bibliothek, KI-Einordnung über den Worker. Keine neuen Abzeichen (Punkt 31 bleibt aus). |
 | 37 | Spirituelle Weltbibliothek | Getestet | 14 Traditionen mit Einführung, Hinweis und freien Originalen (eigene Bibliothek, alte Texte der App, Gutenberg, Wikisource). |
-| 38 | Persönlicher Bewusstseinsweg | Nicht begonnen |  |
-| 39 | Interaktives Weltobservatorium | Nicht begonnen |  |
-| 40 | Intelligente Themenbeobachtung | Nicht begonnen |  |
-| 41 | Forschungsräume | Nicht begonnen |  |
-| 42 | Bibliothek Ohne Internet | Nicht begonnen |  |
-| 43 | Intelligenter Lese- Und Lernbegleiter | Nicht begonnen |  |
-| 44 | Persönlicher Wissenstresor | Nicht begonnen |  |
-| 45 | Selbstlernende Bibliothek | Nicht begonnen |  |
-| 46 | Zeitreise-Modus | Nicht begonnen |  |
-| 47 | Intelligenter Entdeckungsmodus | Nicht begonnen |  |
+| 38 | Persönlicher Bewusstseinsweg | Getestet | Startseite > Mein Wissen > Mein Weg: Stufe je Welt aus eigener Lesespur, Lektionen, Merkliste und Buchstand, naechste Schritte (weiterlesen, Lernkarten, leise Welt). Lesespur nur auf dem Handy, pausierbar, alles loeschbar. `services/mein_wissen/wissens_profil.dart`, `lese_spur.dart`, `screens/mein_wissen/mein_weg_screen.dart` |
+| 39 | Interaktives Weltobservatorium | Getestet | Mein Wissen > Weltblick: Erdbeben, Weltraumwetter (Kp), ISS, Naturereignisse (vorhandene Worker-Routen), Wetter am eigenen Ort erst nach Tippen, Wikipedia-Nachrichten des Tages (neu `/api/weltblick/wikipedia`). Jede Tafel mit Quelle. Verweis auf vorhandenes Welt heute. `weltblick.dart`, `workers/src/routes/weltblick.js` |
+| 40 | Intelligente Themenbeobachtung | Getestet | Mein Wissen > Themen beobachten: neue Art 'bibliothek' in research_watches, Cron meldet neue Buecher/Akten/Quellen der Bibliothek zum Thema, hoechstens 3 Mitteilungen pro Tag. Recherche-Beobachten bleibt unveraendert daneben. `themen_wache.dart`, `cron/watch.js`, Migration v200 |
+| 41 | Forschungsräume | Getestet | Mein Wissen > Forschungsräume: Raum je Thema mit Notizen, Links, Quellen; Einladung per Name mit Zustimmung (Eingeladene sehen nur Titel + Namen), 20 Einladungen/Tag je Person, 5/Tag je Empfaenger, 30 Tage Sperre nach Ablehnen, Einladungen abschaltbar, gesperrte/stumme Mitglieder koennen nichts anlegen. RLS, SQL-Test `supabase/tests/rooms.sql`. Migration v200 |
+| 42 | Bibliothek Ohne Internet | Getestet | Mein Wissen > Ohne Internet: alle aufs Handy geladenen Buecher mit Groesse, Gesamtspeicher, einzeln entfernen; verweist auf vorhandene Buch-Downloads. `ohne_internet_screen.dart`, `BuecherService.groesseAufDemHandy` |
+| 43 | Intelligenter Lese- Und Lernbegleiter | Getestet | Im Buch-Leser neuer Knopf Begleiter: Seite einfach erklaeren + schwere Woerter (neu `/api/lesen/stelle`, nur Woerter aus der Stelle), Kernaussagen, Lernfragen -> Lernkarten, Seite in den Tresor. Mein Wissen > Lesebegleiter: offene Buecher + faellige Karten. `buch_begleiter.dart`, `lese_hilfe.dart` |
+| 44 | Persönlicher Wissenstresor | Getestet | Mein Wissen > Wissenstresor: markierte Stellen, eigene Notizen, Merkliste, Lesezeichen an einem Ort, Suche, Export als Markdown (Teilen), in Forschungsraum legen, alles loeschbar. Nur auf dem Handy. `tresor.dart`, `tresor_screen.dart` |
+| 45 | Selbstlernende Bibliothek | Getestet | Mein Wissen > Fuer dich: Empfehlungen aus eigenen Themen (seltene Woerter zaehlen mehr, leise Welt bekommt Vorrang) mit Begruendung, Passt / Nicht fuer mich lernt mit, Liste was die Bibliothek ueber dich weiss mit Vergessen. Nur auf dem Handy. `wissens_profil.dart`, `fuer_dich_screen.dart` |
+| 46 | Zeitreise-Modus | Getestet | Mein Wissen > Zeitreise: Epochen von Urzeit bis Gegenwart, Jahr frei waehlbar (auch v. Chr.), zeigt Zeitleiste, Akten und Buecher der App aus dieser Zeit nach Welt, dazu Wikipedia 'An diesem Tag'. Zeitangaben der Akten werden gelesen (Jh., Jt., v. Chr., vor N Jahren). `zeitreise.dart` |
+| 47 | Intelligenter Entdeckungsmodus | Getestet | Mein Wissen > Entdecken: ueberraschende Paare aus zwei Welten mit gemeinsamem Thema, eigene Themen zuerst, gleiche Auswahl pro Tag, Neu mischen. `wissens_profil.dart` (verbindungen), `entdecken_screen.dart` |
 | 48 | Vier Individuelle Live-Designs | Implementiert | Vorhanden: eigenes Raumfoto und Weltfarbe je Welt (assets/live/room_*.webp, WbDesign.accent). Neu: Kreisbuehne in Weltfarbe, Tafel, Einblendungen |
 | 49 | Komplett Neue Livestream-Oberfläche | Implementiert | Kreisbuehne als Standardansicht (live_circle_stage.dart), Buehnenleiste und Einblendungen; Sprecher- und Rasteransicht bleiben |
 | 50 | Intelligent Speaker View | Implementiert | Vorhanden; neu ruhiger Fokus mit Haltezeit (SpeakerFocus 0,9 s / 2,5 s) statt Springen bei jedem Geraeusch |
