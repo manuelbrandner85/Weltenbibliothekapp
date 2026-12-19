@@ -34,6 +34,7 @@ String reachTitle(ReachKind kind, String name) => switch (kind) {
 
 String reachText(ReachKind kind, String name) => switch (kind) {
       ReachKind.dnd => 'Der Anruf kommt durch, stört aber vielleicht gerade.',
-      ReachKind.live => 'Ein Anruf holt ${firstName(name)} mitten aus dem Live.',
+      ReachKind.live =>
+        'Ein Anruf holt ${firstName(name)} mitten aus dem Live.',
       ReachKind.free => '',
     };
