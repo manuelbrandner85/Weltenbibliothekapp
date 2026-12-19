@@ -38,9 +38,9 @@ class _EasterEggRevealState extends State<EasterEggReveal>
   late final AnimationController _open = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 3200))
     ..forward();
-  late final AnimationController _loop = AnimationController(
-      vsync: this, duration: const Duration(seconds: 6))
-    ..repeat();
+  late final AnimationController _loop =
+      AnimationController(vsync: this, duration: const Duration(seconds: 6))
+        ..repeat();
 
   @override
   void didChangeDependencies() {
@@ -68,8 +68,8 @@ class _EasterEggRevealState extends State<EasterEggReveal>
         animation: Listenable.merge([_open, _loop]),
         builder: (context, _) {
           final t = _open.value;
-          final text = Curves.easeOut
-              .transform(((t - 0.55) / 0.45).clamp(0.0, 1.0));
+          final text =
+              Curves.easeOut.transform(((t - 0.55) / 0.45).clamp(0.0, 1.0));
           return Stack(fit: StackFit.expand, children: [
             CustomPaint(
                 painter: _RiftPainter(open: t, spin: reduce ? 0 : _loop.value)),
@@ -176,8 +176,12 @@ class _RiftPainter extends CustomPainter {
           const Color(0xFFFFB347).withValues(alpha: 0.45 * burst),
           const Color(0xFF6B2FD9).withValues(alpha: 0.18 * burst),
           Colors.transparent,
-        ], stops: const [0, 0.25, 0.6, 1])
-            .createShader(Rect.fromCircle(center: c, radius: glowR)),
+        ], stops: const [
+          0,
+          0.25,
+          0.6,
+          1
+        ]).createShader(Rect.fromCircle(center: c, radius: glowR)),
     );
 
     // Expanding rings.
@@ -207,14 +211,13 @@ class _RiftPainter extends CustomPainter {
         pos,
         0.8 + rnd.nextDouble() * 1.8,
         Paint()
-          ..color = Color.lerp(const Color(0xFFFFF1C9),
-                  const Color(0xFFB98CFF), rnd.nextDouble())!
+          ..color = Color.lerp(const Color(0xFFFFF1C9), const Color(0xFFB98CFF),
+                  rnd.nextDouble())!
               .withValues(alpha: a),
       );
     }
   }
 
   @override
-  bool shouldRepaint(_RiftPainter old) =>
-      old.open != open || old.spin != spin;
+  bool shouldRepaint(_RiftPainter old) => old.open != open || old.spin != spin;
 }
