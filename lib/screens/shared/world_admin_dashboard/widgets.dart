@@ -438,140 +438,166 @@ class _UserTile extends StatelessWidget {
         child: Material(
           type: MaterialType.transparency,
           child: ExpansionTile(
-          tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-          leading: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              CircleAvatar(
-                radius: 20,
-                backgroundColor: _roleColor.withValues(alpha: 0.15),
-                child: Text(
-                  user.avatarEmoji?.isNotEmpty == true
-                      ? user.avatarEmoji!
-                      : (user.username.isEmpty
-                          ? '?'
-                          : user.username[0].toUpperCase()),
-                  style: const TextStyle(fontSize: 18),
+            tilePadding:
+                const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+            leading: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                CircleAvatar(
+                  radius: 20,
+                  backgroundColor: _roleColor.withValues(alpha: 0.15),
+                  child: Text(
+                    user.avatarEmoji?.isNotEmpty == true
+                        ? user.avatarEmoji!
+                        : (user.username.isEmpty
+                            ? '?'
+                            : user.username[0].toUpperCase()),
+                    style: const TextStyle(fontSize: 18),
+                  ),
                 ),
-              ),
-              // 🟢 Online-Status-Dot rechts unten am Avatar
-              Positioned(
-                right: -2,
-                bottom: -2,
-                child: _OnlineDot(lastSeenAtIso: user.lastSeenAt),
-              ),
-            ],
-          ),
-          title: Text(user.displayName ?? user.username,
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 14)),
-          subtitle: Wrap(
-            spacing: 6,
-            runSpacing: 4,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Text('@${user.username}',
-                  style: TextStyle(
-                      color: accent.withValues(alpha: 0.7), fontSize: 12)),
-              if (sameNameCount > 1)
-                InkWell(
-                  onTap: onShowSameName,
-                  borderRadius: BorderRadius.circular(6),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 32),
-                    child: Center(
-                      widthFactor: 1,
-                      child: _MiniPill(
-                        label: '$sameNameCount Konten',
-                        color: Colors.amber,
-                        tooltip: 'Gleicher Name bei mehreren Konten',
+                // 🟢 Online-Status-Dot rechts unten am Avatar
+                Positioned(
+                  right: -2,
+                  bottom: -2,
+                  child: _OnlineDot(lastSeenAtIso: user.lastSeenAt),
+                ),
+              ],
+            ),
+            title: Text(user.displayName ?? user.username,
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14)),
+            subtitle: Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text('@${user.username}',
+                    style: TextStyle(
+                        color: accent.withValues(alpha: 0.7), fontSize: 12)),
+                if (sameNameCount > 1)
+                  InkWell(
+                    onTap: onShowSameName,
+                    borderRadius: BorderRadius.circular(6),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 32),
+                      child: Center(
+                        widthFactor: 1,
+                        child: _MiniPill(
+                          label: '$sameNameCount Konten',
+                          color: Colors.amber,
+                          tooltip: 'Gleicher Name bei mehreren Konten',
+                        ),
                       ),
                     ),
                   ),
-                ),
-              if (user.world != null)
-                _MiniPill(
-                  // AUDIT-FIX C7: Symbol + Buchstabe statt nur color/letter
-                  // damit Farbenblinde die Welt erkennen.
-                  label:
-                      '${wbWorldEmoji(user.world)} ${wbWorldName(user.world).isEmpty ? '?' : wbWorldName(user.world)[0]}',
-                  color: wbWorldColor(user.world),
-                  tooltip: '${wbWorldName(user.world)}-Welt',
-                ),
-              // v115: Gesperrt-Badge
-              if (user.isSuspended)
-                const _MiniPill(
-                  label: '🚫 Gesperrt',
-                  color: Colors.redAccent,
-                  tooltip: 'Dieser Nutzer ist aktuell gesperrt',
-                ),
-              // v123: Shadow-ban Badge
-              if (user.isShadowBanned)
-                const _MiniPill(
-                  label: '👻 Shadow',
-                  color: Color(0xFFAD22C5),
-                  tooltip:
-                      'Shadow-gesperrt: Nutzer sieht eigene Posts, andere nicht',
-                ),
-              // v123: Mute Badge
-              if (user.isMuted)
-                _MiniPill(
-                  label: '🔇 Stumm',
-                  color: Colors.blueGrey,
-                  tooltip:
-                      'Stumm bis ${user.mutedUntil?.toLocal().toString().substring(0, 16) ?? '?'}',
-                ),
-              // v123: Bot-Verdacht Badge
-              if (user.isBotSuspect)
-                const _MiniPill(
-                  label: '🤖 Bot?',
-                  color: Color(0xFFFF6F00),
-                  tooltip: 'Konto < 24h alt mit hoher Post-Frequenz',
-                ),
-              // v115 (Feature B): Verwarnungs-Badge mit Count
-              if (user.warningCount > 0)
-                _MiniPill(
-                  label: '⚠️ ${user.warningCount}/3',
-                  color:
-                      user.warningCount >= 3 ? Colors.red : Colors.orangeAccent,
-                  tooltip: '${user.warningCount} Verwarnung(en)',
-                ),
-            ],
-          ),
-          trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-            if (onChangeRole != null)
-              PopupMenuButton<String>(
-                tooltip: 'Rolle ändern',
-                color: const Color(0xFF161311),
-                shape: WBSlabShape(
-                  borderRadius: BorderRadius.circular(12),
-                  side: BorderSide(color: accent.withValues(alpha: 0.25)),
-                ),
-                position: PopupMenuPosition.under,
-                onSelected: (r) => onChangeRole!(r),
-                itemBuilder: (ctx) => _availableRoles.map((r) {
-                  final isCurrent = r == user.role;
-                  return PopupMenuItem<String>(
-                    value: r,
-                    enabled: !isCurrent,
-                    child: Row(children: [
-                      Text(_roleMenuLabel(r),
+                if (user.world != null)
+                  _MiniPill(
+                    // AUDIT-FIX C7: Symbol + Buchstabe statt nur color/letter
+                    // damit Farbenblinde die Welt erkennen.
+                    label:
+                        '${wbWorldEmoji(user.world)} ${wbWorldName(user.world).isEmpty ? '?' : wbWorldName(user.world)[0]}',
+                    color: wbWorldColor(user.world),
+                    tooltip: '${wbWorldName(user.world)}-Welt',
+                  ),
+                // v115: Gesperrt-Badge
+                if (user.isSuspended)
+                  const _MiniPill(
+                    label: '🚫 Gesperrt',
+                    color: Colors.redAccent,
+                    tooltip: 'Dieser Nutzer ist aktuell gesperrt',
+                  ),
+                // v123: Shadow-ban Badge
+                if (user.isShadowBanned)
+                  const _MiniPill(
+                    label: '👻 Shadow',
+                    color: Color(0xFFAD22C5),
+                    tooltip:
+                        'Shadow-gesperrt: Nutzer sieht eigene Posts, andere nicht',
+                  ),
+                // v123: Mute Badge
+                if (user.isMuted)
+                  _MiniPill(
+                    label: '🔇 Stumm',
+                    color: Colors.blueGrey,
+                    tooltip:
+                        'Stumm bis ${user.mutedUntil?.toLocal().toString().substring(0, 16) ?? '?'}',
+                  ),
+                // v123: Bot-Verdacht Badge
+                if (user.isBotSuspect)
+                  const _MiniPill(
+                    label: '🤖 Bot?',
+                    color: Color(0xFFFF6F00),
+                    tooltip: 'Konto < 24h alt mit hoher Post-Frequenz',
+                  ),
+                // v115 (Feature B): Verwarnungs-Badge mit Count
+                if (user.warningCount > 0)
+                  _MiniPill(
+                    label: '⚠️ ${user.warningCount}/3',
+                    color: user.warningCount >= 3
+                        ? Colors.red
+                        : Colors.orangeAccent,
+                    tooltip: '${user.warningCount} Verwarnung(en)',
+                  ),
+              ],
+            ),
+            trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+              if (onChangeRole != null)
+                PopupMenuButton<String>(
+                  tooltip: 'Rolle ändern',
+                  color: const Color(0xFF161311),
+                  shape: WBSlabShape(
+                    borderRadius: BorderRadius.circular(12),
+                    side: BorderSide(color: accent.withValues(alpha: 0.25)),
+                  ),
+                  position: PopupMenuPosition.under,
+                  onSelected: (r) => onChangeRole!(r),
+                  itemBuilder: (ctx) => _availableRoles.map((r) {
+                    final isCurrent = r == user.role;
+                    return PopupMenuItem<String>(
+                      value: r,
+                      enabled: !isCurrent,
+                      child: Row(children: [
+                        Text(_roleMenuLabel(r),
+                            style: TextStyle(
+                                color:
+                                    isCurrent ? Colors.white60 : Colors.white,
+                                fontWeight: isCurrent
+                                    ? FontWeight.w400
+                                    : FontWeight.w600,
+                                fontSize: 13)),
+                        if (isCurrent) ...[
+                          const Spacer(),
+                          const Icon(Icons.check_rounded,
+                              size: 14, color: Colors.white38),
+                        ],
+                      ]),
+                    );
+                  }).toList(),
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: WBBoxDecoration(
+                      color: _roleColor.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(10),
+                      border:
+                          Border.all(color: _roleColor.withValues(alpha: 0.3)),
+                    ),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Text(_roleLabel,
                           style: TextStyle(
-                              color: isCurrent ? Colors.white60 : Colors.white,
-                              fontWeight:
-                                  isCurrent ? FontWeight.w400 : FontWeight.w600,
-                              fontSize: 13)),
-                      if (isCurrent) ...[
-                        const Spacer(),
-                        const Icon(Icons.check_rounded,
-                            size: 14, color: Colors.white38),
-                      ],
+                              color: _roleColor,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold)),
+                      const SizedBox(width: 3),
+                      Icon(Icons.arrow_drop_down_rounded,
+                          size: 14, color: _roleColor),
                     ]),
-                  );
-                }).toList(),
-                child: Container(
+                  ),
+                )
+              else
+                Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: WBBoxDecoration(
@@ -580,109 +606,90 @@ class _UserTile extends StatelessWidget {
                     border:
                         Border.all(color: _roleColor.withValues(alpha: 0.3)),
                   ),
-                  child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    Text(_roleLabel,
-                        style: TextStyle(
-                            color: _roleColor,
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold)),
-                    const SizedBox(width: 3),
-                    Icon(Icons.arrow_drop_down_rounded,
-                        size: 14, color: _roleColor),
+                  child: Text(_roleLabel,
+                      style: TextStyle(
+                          color: _roleColor,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold)),
+                ),
+              const SizedBox(width: 6),
+              const Icon(Icons.expand_more_rounded,
+                  color: Colors.white38, size: 18),
+            ]),
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+                child: Column(children: [
+                  const Divider(color: Colors.white10, height: 16),
+                  _InfoRow(Icons.access_time_rounded,
+                      'Erstellt: ${_fmtDate(user.createdAt)}'),
+                  const SizedBox(height: 4),
+                  _InfoRow(Icons.fingerprint_rounded,
+                      'ID: ${user.userId.isEmpty ? "Unbekannt" : user.userId}'),
+                  const SizedBox(height: 12),
+                  Wrap(spacing: 8, runSpacing: 8, children: [
+                    // v100: Promote/Demote nur fuer Admin+ (canPromoteDemote).
+                    if (AppRoles.canPromoteDemote(actorRole) && !user.isAdmin)
+                      _ActionBtn(Icons.arrow_upward_rounded, 'Befördern',
+                          Colors.green, onPromote),
+                    if (AppRoles.canPromoteDemote(actorRole) &&
+                        user.isAdmin &&
+                        !user.isRootAdmin)
+                      _ActionBtn(Icons.arrow_downward_rounded, 'Degradieren',
+                          Colors.orange, onDemote),
+                    // Ban/Unban fuer Moderator+.
+                    if (AppRoles.canBanUsers(actorRole))
+                      _ActionBtn(
+                          Icons.block_rounded, 'Sperren', Colors.red, onBan),
+                    if (AppRoles.canBanUsers(actorRole))
+                      _ActionBtn(Icons.check_circle_outline_rounded,
+                          'Entsperren', Colors.teal, onUnban),
+                    // v117: Granulare Bereichs-Sperren (Chat/Live/XP ...).
+                    if (onRestrict != null && AppRoles.canBanUsers(actorRole))
+                      _ActionBtn(Icons.tune_rounded, 'Bereiche',
+                          const Color(0xFFEF6C9A), onRestrict!),
+                    // v115 (Feature B): Verwarnen -- Moderator+.
+                    if (onWarn != null && AppRoles.canBanUsers(actorRole))
+                      _ActionBtn(Icons.warning_amber_rounded, 'Verwarnen',
+                          Colors.orangeAccent, onWarn!),
+                    // v115 (Feature C): Interne Notizen -- Moderator+.
+                    if (onNotes != null && AppRoles.canViewUserList(actorRole))
+                      _ActionBtn(Icons.sticky_note_2_rounded, 'Notizen',
+                          const Color(0xFF9575CD), onNotes!),
+                    if (onModuleAccess != null &&
+                        AppRoles.canBanUsers(actorRole))
+                      _ActionBtn(Icons.school_rounded, 'Module',
+                          const Color(0xFF1EDCF4), onModuleAccess!),
+                    if (onGrantXp != null)
+                      _ActionBtn(Icons.auto_awesome_rounded, 'XP vergeben',
+                          const Color(0xFFFFC107), onGrantXp!),
+                    if (onViewDetail != null)
+                      _ActionBtn(Icons.person_search_rounded, 'Detail',
+                          const Color(0xFF42A5F5), onViewDetail!),
+                    // v123: Shadow-ban (root_admin only)
+                    if (onShadowBan != null)
+                      _ActionBtn(
+                        Icons.visibility_off_rounded,
+                        user.isShadowBanned ? 'Shadow auf' : 'Shadow-Ban',
+                        const Color(0xFFAD22C5),
+                        onShadowBan!,
+                      ),
+                    // v123: Temp-Mute (admin+)
+                    if (onTempMute != null)
+                      _ActionBtn(
+                        Icons.volume_off_rounded,
+                        user.isMuted ? 'Entmuten' : 'Stumm',
+                        Colors.blueGrey,
+                        onTempMute!,
+                      ),
+                    if (onDelete != null)
+                      _ActionBtn(Icons.delete_forever_rounded, 'Löschen',
+                          Colors.redAccent, onDelete!),
                   ]),
-                ),
-              )
-            else
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: WBBoxDecoration(
-                  color: _roleColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: _roleColor.withValues(alpha: 0.3)),
-                ),
-                child: Text(_roleLabel,
-                    style: TextStyle(
-                        color: _roleColor,
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold)),
-              ),
-            const SizedBox(width: 6),
-            const Icon(Icons.expand_more_rounded,
-                color: Colors.white38, size: 18),
-          ]),
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-              child: Column(children: [
-                const Divider(color: Colors.white10, height: 16),
-                _InfoRow(Icons.access_time_rounded,
-                    'Erstellt: ${_fmtDate(user.createdAt)}'),
-                const SizedBox(height: 4),
-                _InfoRow(Icons.fingerprint_rounded,
-                    'ID: ${user.userId.isEmpty ? "Unbekannt" : user.userId}'),
-                const SizedBox(height: 12),
-                Wrap(spacing: 8, runSpacing: 8, children: [
-                  // v100: Promote/Demote nur fuer Admin+ (canPromoteDemote).
-                  if (AppRoles.canPromoteDemote(actorRole) && !user.isAdmin)
-                    _ActionBtn(Icons.arrow_upward_rounded, 'Befördern',
-                        Colors.green, onPromote),
-                  if (AppRoles.canPromoteDemote(actorRole) &&
-                      user.isAdmin &&
-                      !user.isRootAdmin)
-                    _ActionBtn(Icons.arrow_downward_rounded, 'Degradieren',
-                        Colors.orange, onDemote),
-                  // Ban/Unban fuer Moderator+.
-                  if (AppRoles.canBanUsers(actorRole))
-                    _ActionBtn(
-                        Icons.block_rounded, 'Sperren', Colors.red, onBan),
-                  if (AppRoles.canBanUsers(actorRole))
-                    _ActionBtn(Icons.check_circle_outline_rounded, 'Entsperren',
-                        Colors.teal, onUnban),
-                  // v117: Granulare Bereichs-Sperren (Chat/Live/XP ...).
-                  if (onRestrict != null && AppRoles.canBanUsers(actorRole))
-                    _ActionBtn(Icons.tune_rounded, 'Bereiche',
-                        const Color(0xFFEF6C9A), onRestrict!),
-                  // v115 (Feature B): Verwarnen -- Moderator+.
-                  if (onWarn != null && AppRoles.canBanUsers(actorRole))
-                    _ActionBtn(Icons.warning_amber_rounded, 'Verwarnen',
-                        Colors.orangeAccent, onWarn!),
-                  // v115 (Feature C): Interne Notizen -- Moderator+.
-                  if (onNotes != null && AppRoles.canViewUserList(actorRole))
-                    _ActionBtn(Icons.sticky_note_2_rounded, 'Notizen',
-                        const Color(0xFF9575CD), onNotes!),
-                  if (onModuleAccess != null && AppRoles.canBanUsers(actorRole))
-                    _ActionBtn(Icons.school_rounded, 'Module',
-                        const Color(0xFF1EDCF4), onModuleAccess!),
-                  if (onGrantXp != null)
-                    _ActionBtn(Icons.auto_awesome_rounded, 'XP vergeben',
-                        const Color(0xFFFFC107), onGrantXp!),
-                  if (onViewDetail != null)
-                    _ActionBtn(Icons.person_search_rounded, 'Detail',
-                        const Color(0xFF42A5F5), onViewDetail!),
-                  // v123: Shadow-ban (root_admin only)
-                  if (onShadowBan != null)
-                    _ActionBtn(
-                      Icons.visibility_off_rounded,
-                      user.isShadowBanned ? 'Shadow auf' : 'Shadow-Ban',
-                      const Color(0xFFAD22C5),
-                      onShadowBan!,
-                    ),
-                  // v123: Temp-Mute (admin+)
-                  if (onTempMute != null)
-                    _ActionBtn(
-                      Icons.volume_off_rounded,
-                      user.isMuted ? 'Entmuten' : 'Stumm',
-                      Colors.blueGrey,
-                      onTempMute!,
-                    ),
-                  if (onDelete != null)
-                    _ActionBtn(Icons.delete_forever_rounded, 'Löschen',
-                        Colors.redAccent, onDelete!),
                 ]),
-              ]),
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
         ),
       );
 
