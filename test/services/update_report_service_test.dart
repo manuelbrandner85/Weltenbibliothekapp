@@ -30,4 +30,18 @@ void main() {
     await UpdateReportService.instance
         .report(toVersion: '9.9.9', outcome: 'something_else');
   });
+
+  test('only results go out as reports of the signed-in account', () {
+    expect(UpdateReportService.verifiedOutcomes,
+        {'installed', 'download_failed', 'verify_failed', 'install_failed'});
+    expect(
+        UpdateReportService.verifiedOutcomes
+            .every(UpdateReportService.outcomes.contains),
+        isTrue);
+  });
+
+  test('a valid report without Supabase fails quietly', () async {
+    await UpdateReportService.instance
+        .report(toVersion: '9.9.9', outcome: 'install_failed');
+  });
 }

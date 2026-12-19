@@ -272,6 +272,10 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
   List<Widget> _content(Map<String, dynamic> d) {
     final cfg = Map<String, dynamic>.from(d['config'] as Map? ?? const {});
     final paused = cfg['rolloutPaused'] == true;
+    final pausedAuto = paused && cfg['rolloutPausedAuto'] == true;
+    final verified = d['verified'] is Map
+        ? Map<String, dynamic>.from(d['verified'] as Map)
+        : null;
     final cap = (cfg['rolloutPercent'] as num?)?.toInt() ?? 100;
     final released = DateTime.tryParse('${cfg['releasedAt'] ?? ''}');
     final stage = released == null
@@ -301,6 +305,23 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
         _line('Veröffentlicht', _date(cfg['releasedAt'])),
       ]),
       _card([
+        if (pausedAuto) ...[
+          Row(children: [
+            const Icon(Icons.smart_toy_rounded,
+                size: 16, color: Colors.orangeAccent),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                'Automatisch angehalten · ${_date(cfg['rolloutPausedAt'])}',
+                style: const TextStyle(
+                    color: Colors.orangeAccent,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 12),
+              ),
+            ),
+          ]),
+          const SizedBox(height: 6),
+        ],
         Text(
           paused
               ? 'Verteilung angehalten'
@@ -320,6 +341,30 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
                   '50 % bis 48 Stunden, danach alle. Höchstanteil: $cap %.',
           style: const TextStyle(color: Colors.white54, fontSize: 11),
         ),
+        if (pausedAuto) ...[
+          const SizedBox(height: 4),
+          const Text(
+            'Prüfe die Gründe unten. „Fortsetzen“ gibt das Release wieder '
+            'frei; danach zählen nur neue Meldungen. Mindestversion und '
+            'Release bleiben unverändert.',
+            style: TextStyle(color: Colors.white54, fontSize: 11),
+          ),
+        ],
+        if (verified != null) ...[
+          const SizedBox(height: 8),
+          _line(
+              'Konten ${cfg['latestVersion'] ?? ''}',
+              '${verified['failed'] ?? 0} Probleme · '
+                  '${verified['installed'] ?? 0} installiert'),
+          Text(
+            'Automatischer Stopp ab ${verified['minFails'] ?? 5} Konten mit '
+            'Problemen und mindestens ${verified['minRate'] ?? 20} % der '
+            'Meldungen. Es zählen nur Konten, die älter als '
+            '${verified['minAccountDays'] ?? 7} Tage und nicht gesperrt '
+            'sind, je Konto eine Meldung.',
+            style: const TextStyle(color: Colors.white38, fontSize: 11),
+          ),
+        ],
         const SizedBox(height: 10),
         Row(children: [
           Expanded(
@@ -373,7 +418,8 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
         padding: EdgeInsets.only(bottom: 12),
         child: Text(
           'Anonym: nur Version und Ergebnis, ohne Nutzer- oder Gerätekennung. '
-          'Die Zahlen ändern die Verteilung nicht von selbst.',
+          'Diese Zahlen ändern die Verteilung nicht von selbst; anhalten '
+          'können nur Meldungen angemeldeter Konten (siehe oben).',
           style: TextStyle(color: Colors.white38, fontSize: 11),
         ),
       ),

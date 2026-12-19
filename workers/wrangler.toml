@@ -111,6 +111,13 @@ type         = "ratelimit"
 namespace_id = "1022"
 simple       = { limit = 40, period = 60 }
 
+# Update reports of signed-in accounts per account and minute.
+[[unsafe.bindings]]
+name         = "UPDATE_REPORT_LIMITER"
+type         = "ratelimit"
+namespace_id = "1023"
+simple       = { limit = 5, period = 60 }
+
 # ⏰ Cron Trigger — Dispatcher drained notification_queue alle 5 Min an FCM.
 # Frequenz: */5 statt jede Minute → 288/Tag statt 1440/Tag, schont Workers
 # Free-Plan-Quota (100k/Tag). Notification-Latenz: Worst Case 5 Min,

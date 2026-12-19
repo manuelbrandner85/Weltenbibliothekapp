@@ -1,6 +1,7 @@
 import { logAudit } from '../../lib/admin-helpers.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
+import { AUTO_PAUSE, shouldAutoPause } from '../update_reports.js';
 
 // Update control centre (Weltenbibliothek 7.0, item 25).
 //   GET  /api/admin/updates          current release, rollout, reports
@@ -8,6 +9,8 @@ import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 //   POST /api/admin/updates/rollout  { paused?: bool, percent?: 0..100 }
 // Reports in update_reports are anonymous (versions + outcome only; live
 // steps carry a random run id that is made new for every update).
+// Item 26: reports of signed-in accounts (update_verified_reports, v203) can
+// pause the rollout by themselves; GET shows their counts and who paused.
 
 const FAILS = ['download_failed', 'verify_failed', 'install_failed'];
 // Steps of a running download; not results, so not counted as such.
@@ -102,6 +105,38 @@ function cmpVersion(a, b) {
   return 0;
 }
 
+/**
+ * Counts of verified reports for the version being rolled out, after the
+ * last resume, and whether the auto-pause rule is met.
+ */
+export function summarizeVerified(rows, resumedAt) {
+  const since = resumedAt ? Date.parse(resumedAt) : NaN;
+  let failed = 0, installed = 0;
+  for (const r of rows || []) {
+    if (Number.isFinite(since) && !(Date.parse(r.created_at) > since)) continue;
+    if (r.outcome === 'failed') failed++;
+    else if (r.outcome === 'installed') installed++;
+  }
+  const total = failed + installed;
+  return {
+    failed,
+    installed,
+    failRate: total > 0 ? Math.round((failed / total) * 100) : 0,
+    ruleMet: shouldAutoPause(failed, total),
+    minFails: AUTO_PAUSE.MIN_FAILS,
+    minRate: AUTO_PAUSE.MIN_RATE,
+    minAccountDays: AUTO_PAUSE.MIN_ACCOUNT_DAYS,
+  };
+}
+
+/** Who/when fields for a pause or resume by an admin (columns of v203). */
+export function rolloutAudit(patch, username, nowIso = new Date().toISOString()) {
+  if (!('rollout_paused' in patch)) return {};
+  return patch.rollout_paused
+    ? { rollout_paused_by: String(username || 'admin').slice(0, 60), rollout_paused_at: nowIso }
+    : { rollout_paused_by: null, rollout_paused_at: null, rollout_resumed_at: nowIso };
+}
+
 /** Validates the rollout change; returns { patch } or { error }. */
 export function rolloutPatch(body) {
   const patch = {};
@@ -138,7 +173,7 @@ export async function handleAdminUpdates(request, env, ctx, url, path, method, c
     try {
       const since = new Date(Date.now() - 14 * 864e5).toISOString();
       const [cfgR, repR, histR] = await Promise.all([
-        fetch(`${SUPABASE_URL}/rest/v1/app_config?platform=eq.android&select=latest_version,min_version,apk_size,apk_sha256,update_manifest,update_signature,rollout_percent,rollout_paused,rollout_paused_reason,patch_changelog,updated_at`, { headers: svcHeaders }),
+        fetch(`${SUPABASE_URL}/rest/v1/app_config?platform=eq.android&select=*`, { headers: svcHeaders }),
         fetch(`${SUPABASE_URL}/rest/v1/update_reports?created_at=gte.${encodeURIComponent(since)}&select=to_version,outcome,reason,created_at&order=created_at.desc&limit=5000`, { headers: svcHeaders }),
         fetch(`${SUPABASE_URL}/rest/v1/update_history?select=type,version,patch_number,published_at&order=published_at.desc&limit=12`, { headers: svcHeaders }),
       ]);
@@ -146,6 +181,11 @@ export async function handleAdminUpdates(request, env, ctx, url, path, method, c
       const cfg = (await cfgR.json())[0] || {};
       const reports = repR.ok ? await repR.json() : [];
       const history = histR.ok ? await histR.json() : [];
+      let verified = null;
+      if (cfg.latest_version) {
+        const vR = await fetch(`${SUPABASE_URL}/rest/v1/update_verified_reports?to_version=eq.${encodeURIComponent(cfg.latest_version)}&select=outcome,created_at&limit=10000`, { headers: svcHeaders }).catch(() => null);
+        if (vR && vR.ok) verified = summarizeVerified(await vR.json(), cfg.rollout_resumed_at || null);
+      }
       let releasedAt = null;
       try { releasedAt = cfg.update_manifest ? JSON.parse(cfg.update_manifest).releasedAt || null : null; } catch (_) {}
       return jsonResponse({
@@ -160,11 +200,15 @@ export async function handleAdminUpdates(request, env, ctx, url, path, method, c
           rolloutPercent: cfg.rollout_percent ?? 100,
           rolloutPaused: cfg.rollout_paused === true,
           rolloutPausedReason: cfg.rollout_paused_reason || null,
+          rolloutPausedAuto: cfg.rollout_paused === true && cfg.rollout_paused_by === 'auto',
+          rolloutPausedBy: cfg.rollout_paused_by || null,
+          rolloutPausedAt: cfg.rollout_paused_at || null,
           patchChangelog: cfg.patch_changelog || null,
           updatedAt: cfg.updated_at || null,
         },
         reportsAvailable: repR.ok,
         versions: summarizeReports(reports),
+        verified,
         history,
         actionsUrl: 'https://github.com/manuelbrandner85/Weltenbibliothekapp/actions',
       });
@@ -178,11 +222,15 @@ export async function handleAdminUpdates(request, env, ctx, url, path, method, c
     const body = await request.json().catch(() => ({}));
     const { patch, error } = rolloutPatch(body);
     if (error) return errorResponse(error, 400);
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/app_config?platform=eq.android`, {
+    const send = (b) => fetch(`${SUPABASE_URL}/rest/v1/app_config?platform=eq.android`, {
       method: 'PATCH',
       headers: { ...svcHeaders, 'Prefer': 'return=representation' },
-      body: JSON.stringify(patch),
+      body: JSON.stringify(b),
     });
+    const extra = rolloutAudit(patch, caller.username);
+    let r = await send({ ...patch, ...extra });
+    // Before migration v203 the who/when columns do not exist yet.
+    if (!r.ok && r.status === 400 && Object.keys(extra).length) r = await send(patch);
     if (!r.ok) return errorResponse(`Supabase ${r.status}`, 502);
     logAudit(svcHeaders, {
       admin_username: caller.username,

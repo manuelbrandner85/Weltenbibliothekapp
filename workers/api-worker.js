@@ -68,6 +68,7 @@ import { handleKaninchenbauRoutes } from './src/routes/kaninchenbau.js';
 import { handleLivekitRoutes } from './src/routes/livekit.js';
 import { handleCallRoutes } from './src/routes/calls.js';
 import { handlePrivateRoomRoutes } from './src/routes/private_rooms.js';
+import { handleUpdateReportRoutes } from './src/routes/update_reports.js';
 import { handleMediaRoutes } from './src/routes/media.js';
 import { handleMentorRoutes } from './src/routes/mentor.js';
 import { handleMiscRoutes } from './src/routes/misc.js';
@@ -148,6 +149,12 @@ export default {
     // Private chat rooms: only invited members.
     {
       const _r = await handlePrivateRoomRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
+
+    // Update reports of signed-in accounts (automatic rollout pause).
+    {
+      const _r = await handleUpdateReportRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;
     }
 

@@ -6,6 +6,10 @@
 // - Sends short anonymous reports (versions + outcome, no user id, no
 //   device id) to update_reports, as statistics for the admin. They never
 //   change the rollout by themselves: anonymous reports could be faked.
+// - Item 26: the result (installed or failed) also goes to the worker once
+//   with the token of the signed-in account (not for anonymous device
+//   sign-ins). The worker checks the token; only such reports of accounts
+//   older than 7 days can pause a rollout automatically.
 // - Live view (item 25): a running download sends "download_started" and a
 //   few progress steps (20/40/60/80 %). They carry a random run id that only
 //   ties the steps of this one update together; it is made new for every
@@ -15,9 +19,11 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../config/api_config.dart';
 import 'update_service.dart';
 
 /// States of the APK update, stored on the device.
@@ -62,6 +68,14 @@ class UpdateReportService {
     'install_failed',
     'permission_missing',
     'manifest_invalid',
+  };
+
+  /// Outcomes that are also sent as a report of the signed-in account.
+  static const verifiedOutcomes = {
+    'installed',
+    'download_failed',
+    'verify_failed',
+    'install_failed',
   };
 
   /// The next step to send for [percent], or null when nothing is new.
@@ -236,6 +250,37 @@ class UpdateReportService {
       await p.setString(_keySent, jsonEncode(sent));
     } catch (e) {
       if (kDebugMode) debugPrint('[UpdateReport] nicht gesendet: $e');
+    }
+    await _sendVerified(toVersion, outcome);
+  }
+
+  /// Sends the result bound to the signed-in account. Nothing is sent
+  /// without a session or for an anonymous device sign-in. The server keeps
+  /// one report per account and version.
+  Future<void> _sendVerified(String toVersion, String outcome) async {
+    if (!verifiedOutcomes.contains(outcome)) return;
+    try {
+      final auth = Supabase.instance.client.auth;
+      final user = auth.currentUser;
+      final token = auth.currentSession?.accessToken;
+      if (user == null || user.isAnonymous || token == null) return;
+      final res = await http
+          .post(
+            Uri.parse('${ApiConfig.workerUrl}/api/updates/report'),
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Supabase-Token': token,
+            },
+            body: jsonEncode({'to_version': toVersion, 'outcome': outcome}),
+          )
+          .timeout(const Duration(seconds: 8));
+      if (kDebugMode && res.statusCode != 200) {
+        debugPrint('[UpdateReport] Konto-Meldung: ${res.statusCode}');
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        debugPrint('[UpdateReport] Konto-Meldung nicht gesendet: $e');
+      }
     }
   }
 
