@@ -25,6 +25,13 @@ class LeaderboardEntry {
   final String? avatarUrl;
   final bool isCurrentUser;
 
+  /// All points ever, whatever period or world the list shows. The level
+  /// comes from these.
+  final int allTimeXp;
+
+  /// Not placed yet: no points in this period or world.
+  bool get unplaced => rank <= 0;
+
   LeaderboardEntry({
     required this.userId,
     required this.username,
@@ -34,7 +41,8 @@ class LeaderboardEntry {
     required this.rank,
     this.avatarUrl,
     this.isCurrentUser = false,
-  });
+    int? allTimeXp,
+  }) : allTimeXp = allTimeXp ?? totalXp;
 
   Map<String, dynamic> toJson() => {
         'userId': userId,
@@ -63,12 +71,13 @@ class LeaderboardEntry {
       LeaderboardEntry(
         userId: row['id'] as String,
         username: row['name'] as String,
-        totalXp: row['points'] as int,
-        level: UserLevel.of(row['total'] as int).level,
-        achievementCount: row['achievements'] as int,
-        rank: row['place'] as int,
+        totalXp: (row['points'] as num?)?.toInt() ?? 0,
+        allTimeXp: (row['total'] as num?)?.toInt() ?? 0,
+        level: UserLevel.of((row['total'] as num?)?.toInt() ?? 0).level,
+        achievementCount: (row['achievements'] as num?)?.toInt() ?? 0,
+        rank: (row['place'] as num?)?.toInt() ?? 0,
         avatarUrl: row['avatar_url'] as String?,
-        isCurrentUser: row['me'] as bool,
+        isCurrentUser: row['me'] as bool? ?? false,
       );
 }
 
@@ -120,8 +129,11 @@ class LeaderboardService {
   factory LeaderboardService() => _instance;
   LeaderboardService._internal();
 
-  final Map<LeaderboardType, List<LeaderboardEntry>> _cachedLeaderboards = {};
-  final Map<LeaderboardType, DateTime> _cacheTime = {};
+  final Map<String, List<LeaderboardEntry>> _cachedLeaderboards = {};
+  final Map<String, DateTime> _cacheTime = {};
+
+  static String _key(LeaderboardType type, String? world) =>
+      '${type.name}|${world ?? ''}';
   static const _cacheDuration = Duration(minutes: 1);
 
   // =====================================================================
@@ -149,6 +161,7 @@ class LeaderboardService {
   /// Errors reach the screen, so that it can offer to try again.
   Future<List<LeaderboardEntry>> _fetchFromSupabase(
     LeaderboardType type,
+    String? world,
   ) async {
     final rows = await supabase.rpc('points_board', params: {
       'p_days': switch (type) {
@@ -157,6 +170,7 @@ class LeaderboardService {
         _ => null,
       },
       'p_followed': type == LeaderboardType.friends,
+      if (world != null) 'p_world': world,
     }).timeout(const Duration(seconds: 15));
     return [
       for (final row in rows as List)
@@ -164,8 +178,8 @@ class LeaderboardService {
     ];
   }
 
-  bool _isCacheValid(LeaderboardType type) {
-    final time = _cacheTime[type];
+  bool _isCacheValid(String key) {
+    final time = _cacheTime[key];
     if (time == null) return false;
     return DateTime.now().difference(time) < _cacheDuration;
   }
@@ -174,21 +188,25 @@ class LeaderboardService {
   // PUBLIC API
   // =====================================================================
 
-  Future<List<LeaderboardEntry>> getLeaderboard(LeaderboardType type) async {
-    if (_isCacheValid(type) && _cachedLeaderboards.containsKey(type)) {
-      return _cachedLeaderboards[type]!;
+  /// [world] null = all worlds together.
+  Future<List<LeaderboardEntry>> getLeaderboard(LeaderboardType type,
+      {String? world}) async {
+    final key = _key(type, world);
+    if (_isCacheValid(key) && _cachedLeaderboards.containsKey(key)) {
+      return _cachedLeaderboards[key]!;
     }
 
-    final entries = await _fetchFromSupabase(type);
+    final entries = await _fetchFromSupabase(type, world);
     if (entries.isNotEmpty) {
-      _cachedLeaderboards[type] = entries;
-      _cacheTime[type] = DateTime.now();
+      _cachedLeaderboards[key] = entries;
+      _cacheTime[key] = DateTime.now();
     }
     return entries;
   }
 
-  Future<LeaderboardEntry?> getCurrentUserEntry(LeaderboardType type) async {
-    final leaderboard = await getLeaderboard(type);
+  Future<LeaderboardEntry?> getCurrentUserEntry(LeaderboardType type,
+      {String? world}) async {
+    final leaderboard = await getLeaderboard(type, world: world);
     try {
       return leaderboard.firstWhere((entry) => entry.isCurrentUser);
     } catch (e) {
@@ -210,9 +228,10 @@ class LeaderboardService {
   }
 
   @visibleForTesting
-  void showForTest(LeaderboardType type, List<LeaderboardEntry> entries) {
-    _cachedLeaderboards[type] = entries;
-    _cacheTime[type] = DateTime.now();
+  void showForTest(LeaderboardType type, List<LeaderboardEntry> entries,
+      {String? world}) {
+    _cachedLeaderboards[_key(type, world)] = entries;
+    _cacheTime[_key(type, world)] = DateTime.now();
   }
 
   /// Force refresh cache

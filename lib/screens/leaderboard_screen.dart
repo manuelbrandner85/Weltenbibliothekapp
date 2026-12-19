@@ -1,23 +1,37 @@
-// =====================================================================
-// LEADERBOARD SCREEN v1.0
-// =====================================================================
-// UI für Bestenlisten und Rankings
-// Features:
-// - Tabbed Interface (All-Time/Weekly/Monthly/Friends)
-// - Top 10 Highlights
-// - Current User Position
-// - Rank Badges
-// - Smooth Animations
-// =====================================================================
+// Bestenliste: wer in einem Zeitraum (und auf Wunsch in einer Welt) die
+// meisten Punkte gesammelt hat. Zeitraum-Punkte und Gesamtpunkte stehen
+// getrennt da, die eigene Zeile ist immer zu sehen, auch mit 0 Punkten.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
-// OpenClaw v2.0
 import '../services/leaderboard_service.dart';
 import '../widgets/cinematic/wb_glass_app_bar.dart';
 import '../widgets/cinematic/wb_vignette.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
+/// A world the list can be narrowed to (null id = all worlds).
+class BoardWorld {
+  const BoardWorld(this.id, this.label);
+  final String? id;
+  final String label;
+}
+
+const boardWorlds = [
+  BoardWorld(null, 'Alle Welten'),
+  BoardWorld('materie', 'Materie'),
+  BoardWorld('energie', 'Energie'),
+  BoardWorld('vorhang', 'Vorhang'),
+  BoardWorld('ursprung', 'Ursprung'),
+];
+
+/// What the points in the list mean, in words.
+String boardPeriodLabel(LeaderboardType type) => switch (type) {
+      LeaderboardType.allTime => 'insgesamt',
+      LeaderboardType.weekly => 'in den letzten 7 Tagen',
+      LeaderboardType.monthly => 'in den letzten 30 Tagen',
+      LeaderboardType.friends => 'insgesamt, unter denen, denen du folgst',
+    };
 
 class LeaderboardScreen extends StatefulWidget {
   const LeaderboardScreen({super.key});
@@ -28,21 +42,24 @@ class LeaderboardScreen extends StatefulWidget {
 
 class _LeaderboardScreenState extends State<LeaderboardScreen>
     with SingleTickerProviderStateMixin {
-  final _leaderboardService = LeaderboardService();
+  final _service = LeaderboardService();
   late TabController _tabController;
 
-  LeaderboardType _currentType = LeaderboardType.allTime;
+  LeaderboardType _type = LeaderboardType.allTime;
+  BoardWorld _world = boardWorlds.first;
   List<LeaderboardEntry> _entries = [];
-  LeaderboardEntry? _currentUserEntry;
+  LeaderboardEntry? _me;
   bool _isLoading = true;
   bool _failed = false;
+
+  static const _gold = Color(0xFFE7C77A);
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 4, vsync: this);
     _tabController.addListener(_onTabChanged);
-    _loadLeaderboard();
+    _load();
   }
 
   @override
@@ -52,35 +69,41 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
   }
 
   void _onTabChanged() {
-    if (!_tabController.indexIsChanging) {
-      setState(() {
-        _currentType = LeaderboardType.values[_tabController.index];
-        _isLoading = true;
-      });
-      _loadLeaderboard();
-    }
+    if (_tabController.indexIsChanging) return;
+    setState(() => _type = LeaderboardType.values[_tabController.index]);
+    _load();
   }
 
-  Future<void> _loadLeaderboard() async {
-    // A slow answer for an old tab must not overwrite the current tab.
-    final type = _currentType;
+  Future<void> _load() async {
+    // A slow answer for an old choice must not overwrite the current one.
+    final type = _type;
+    final world = _world;
+    setState(() => _isLoading = true);
     try {
-      final entries = await _leaderboardService.getLeaderboard(type);
-      final currentUser = await _leaderboardService.getCurrentUserEntry(type);
-      if (!mounted || type != _currentType) return;
+      final entries = await _service.getLeaderboard(type, world: world.id);
+      if (!mounted || type != _type || world != _world) return;
       setState(() {
         _failed = false;
-        _entries = entries;
-        _currentUserEntry = currentUser;
+        _entries = [for (final e in entries) if (!e.unplaced) e];
+        _me = entries.where((e) => e.isCurrentUser).firstOrNull;
         _isLoading = false;
       });
-    } catch (e) {
-      if (!mounted || type != _currentType) return;
+    } catch (_) {
+      if (!mounted || type != _type || world != _world) return;
       setState(() {
         _isLoading = false;
         _failed = true;
       });
     }
+  }
+
+  void _showHowItWorks() {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: const Color(0xFF14110F),
+      showDragHandle: true,
+      builder: (_) => const _HowPointsWork(),
+    );
   }
 
   @override
@@ -91,20 +114,25 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
         title: 'Bestenliste',
         world: WBWorld.neutral,
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline_rounded, color: Colors.white),
+            tooltip: 'Wofür gibt es Punkte?',
+            onPressed: _showHowItWorks,
+          ),
+        ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(46),
           child: TabBar(
             controller: _tabController,
             isScrollable: true,
             tabAlignment: TabAlignment.center,
-            indicatorColor: Colors.amber,
+            indicatorColor: _gold,
             indicatorWeight: 3,
-            labelColor: Colors.amber,
+            labelColor: _gold,
             unselectedLabelColor: Colors.white.withValues(alpha: 0.6),
             labelStyle: const TextStyle(fontWeight: FontWeight.bold),
-            tabs: LeaderboardType.values.map((type) {
-              return Tab(text: type.label);
-            }).toList(),
+            tabs: [for (final t in LeaderboardType.values) Tab(text: t.label)],
           ),
         ),
       ),
@@ -126,139 +154,49 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
             ),
           ),
           const Positioned.fill(child: IgnorePointer(child: WBVignette())),
-          _isLoading
-              ? const WBLoading()
-              : _failed || _entries.isEmpty
-                  ? _buildNothing()
-                  : _buildLeaderboardView(),
-        ],
-      ),
-    );
-  }
-
-  // =====================================================================
-  // LEADERBOARD VIEW
-  // =====================================================================
-
-  Widget _buildNothing() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              _failed
-                  ? 'Die Bestenliste ist gerade nicht erreichbar.'
-                  : _currentType == LeaderboardType.friends
-                      ? 'Folge anderen Mitgliedern, dann siehst du sie hier.'
-                      : 'Noch keine Punkte in diesem Zeitraum. '
-                          'Punkte gibt es fürs Lesen, Üben und Mitreden.',
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.white70, fontSize: 16),
-            ),
-            if (_failed)
-              TextButton(
-                onPressed: () {
-                  setState(() => _isLoading = true);
-                  _loadLeaderboard();
-                },
-                child: const Text('Noch einmal versuchen'),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildLeaderboardView() {
-    return CustomScrollView(
-      slivers: [
-        // CURRENT USER CARD
-        if (_currentUserEntry != null)
-          SliverToBoxAdapter(
-            child: _buildCurrentUserCard(_currentUserEntry!),
-          ),
-
-        // TOP 3 PODIUM
-        SliverToBoxAdapter(
-          child: _buildPodium(),
-        ),
-
-        // LEADERBOARD LIST
-        SliverPadding(
-          padding: const EdgeInsets.all(16),
-          sliver: SliverList(
-            delegate: SliverChildBuilderDelegate(
-              (context, index) {
-                // The first three stand on the podium, if there are three.
-                if (index < 3 && _entries.length >= 3) {
-                  return const SizedBox.shrink();
-                }
-                return _buildLeaderboardTile(_entries[index], index);
-              },
-              childCount: _entries.length,
-            ),
-          ),
-        ),
-
-        const SliverToBoxAdapter(child: SizedBox(height: 80)),
-      ],
-    );
-  }
-
-  // =====================================================================
-  // CURRENT USER CARD
-  // =====================================================================
-
-  Widget _buildCurrentUserCard(LeaderboardEntry entry) {
-    return Container(
-      margin: const EdgeInsets.all(16),
-      padding: const EdgeInsets.all(20),
-      decoration: WBBoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            Colors.purple.shade700,
-            Colors.purple.shade900,
-          ],
-        ),
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.purple.withValues(alpha: 0.3),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          // Rank Badge
-          _buildRankBadge(entry.rank, size: 50),
-
-          const SizedBox(width: 16),
-
-          // User Info
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  entry.username,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
+          RefreshIndicator(
+            onRefresh: () async {
+              await _service.refresh();
+              await _load();
+            },
+            child: CustomScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              slivers: [
+                SliverToBoxAdapter(child: _worldChips()),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+                    child: Text(
+                      'Punkte ${boardPeriodLabel(_type)}'
+                      '${_world.id == null ? '' : ' in ${_world.label}'}',
+                      style: const TextStyle(color: Colors.white54, fontSize: 13),
+                    ),
                   ),
                 ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    _buildStatChip('Level ${entry.level}', Icons.military_tech),
-                    const SizedBox(width: 8),
-                    _buildStatChip('${entry.totalXp} Punkte', Icons.stars),
+                if (_isLoading)
+                  const SliverFillRemaining(child: WBLoading())
+                else if (_failed)
+                  SliverFillRemaining(child: _message(failed: true))
+                else ...[
+                  if (_me != null) SliverToBoxAdapter(child: _meCard(_me!)),
+                  if (_entries.isEmpty)
+                    SliverFillRemaining(
+                        hasScrollBody: false, child: _message(failed: false))
+                  else ...[
+                    if (_entries.length >= 3)
+                      SliverToBoxAdapter(child: _podium()),
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 80),
+                      sliver: SliverList.builder(
+                        itemCount: _entries.length >= 3
+                            ? _entries.length - 3
+                            : _entries.length,
+                        itemBuilder: (context, i) => _row(
+                            _entries[_entries.length >= 3 ? i + 3 : i]),
+                      ),
+                    ),
                   ],
-                ),
+                ],
               ],
             ),
           ),
@@ -267,310 +205,297 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
     );
   }
 
-  // =====================================================================
-  // PODIUM (TOP 3)
-  // =====================================================================
-
-  Widget _buildPodium() {
-    if (_entries.length < 3) return const SizedBox.shrink();
-
-    final top3 = _entries.take(3).toList();
-
-    return Container(
-      height: 280,
-      margin: const EdgeInsets.symmetric(horizontal: 16),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          // 2nd Place
-          Expanded(child: _buildPodiumPlace(top3[1], 2, 200)),
-          const SizedBox(width: 8),
-          // 1st Place
-          Expanded(child: _buildPodiumPlace(top3[0], 1, 250)),
-          const SizedBox(width: 8),
-          // 3rd Place
-          Expanded(child: _buildPodiumPlace(top3[2], 3, 160)),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPodiumPlace(LeaderboardEntry entry, int rank, double height) {
-    Color color;
-    String medal;
-
-    switch (rank) {
-      case 1:
-        color = Colors.amber;
-        medal = '🥇';
-        break;
-      case 2:
-        color = Colors.grey.shade400;
-        medal = '🥈';
-        break;
-      case 3:
-        color = Colors.brown.shade300;
-        medal = '🥉';
-        break;
-      default:
-        color = Colors.grey;
-        medal = '🏅';
-    }
-
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0.0, end: 1.0),
-      duration: Duration(milliseconds: 500 + (rank * 100)),
-      curve: Curves.easeOutBack,
-      builder: (context, value, child) {
-        return Transform.scale(
-          scale: value,
-          child: child,
-        );
-      },
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          // Medal
-          Text(medal, style: const TextStyle(fontSize: 40)),
-
-          const SizedBox(height: 8),
-
-          // Avatar
-          CircleAvatar(
-            radius: 30,
-            backgroundColor: color.withValues(alpha: 0.3),
-            child: Text(
-              entry.username[0].toUpperCase(),
-              style: TextStyle(
-                color: color,
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-
-          const SizedBox(height: 8),
-
-          // Username
-          Text(
-            entry.username,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-          ),
-
-          const SizedBox(height: 4),
-
-          // XP
-          Text(
-            '${entry.totalXp} Punkte',
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.7),
-              fontSize: 14,
-            ),
-          ),
-
-          const SizedBox(height: 12),
-
-          // Podium
-          Container(
-            height: height,
-            decoration: WBBoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  color.withValues(alpha: 0.6),
-                  color.withValues(alpha: 0.3),
-                ],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(16),
-              ),
-              border: Border.all(color: color.withValues(alpha: 0.5), width: 2),
-            ),
-            child: Center(
-              child: Text(
-                '#$rank',
-                style: TextStyle(
-                  color: color,
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // =====================================================================
-  // LEADERBOARD TILE
-  // =====================================================================
-
-  Widget _buildLeaderboardTile(LeaderboardEntry entry, int index) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0.0, end: 1.0),
-      duration: Duration(milliseconds: 300 + (index * 50)),
-      curve: Curves.easeOut,
-      builder: (context, value, child) {
-        return Opacity(
-          opacity: value,
-          child: Transform.translate(
-            offset: Offset(0, 20 * (1 - value)),
-            child: child,
-          ),
-        );
-      },
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 8),
-        padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(
-          color: entry.isCurrentUser
-              ? Colors.purple.shade900.withValues(alpha: 0.3)
-              : const Color(0xFF241F1B),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: entry.isCurrentUser
-                ? Colors.purple.withValues(alpha: 0.5)
-                : Colors.white.withValues(alpha: 0.1),
-            width: entry.isCurrentUser ? 2 : 1,
-          ),
-        ),
-        child: Row(
+  Widget _worldChips() => SizedBox(
+        height: 52,
+        child: ListView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
           children: [
-            // Rank
-            _buildRankBadge(entry.rank),
-
-            const SizedBox(width: 16),
-
-            // Avatar
-            CircleAvatar(
-              radius: 24,
-              backgroundColor: Colors.white.withValues(alpha: 0.1),
-              child: Text(
-                entry.username[0].toUpperCase(),
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
+            for (final w in boardWorlds)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: ChoiceChip(
+                  label: Text(w.label),
+                  selected: w == _world,
+                  selectedColor: _gold.withValues(alpha: 0.25),
+                  backgroundColor: const Color(0xFF1A1613),
+                  labelStyle: TextStyle(
+                      color: w == _world ? _gold : Colors.white70,
+                      fontWeight: FontWeight.w600),
+                  side: BorderSide(
+                      color: w == _world
+                          ? _gold.withValues(alpha: 0.6)
+                          : Colors.white12),
+                  onSelected: (_) {
+                    if (w == _world) return;
+                    setState(() => _world = w);
+                    _load();
+                  },
                 ),
               ),
-            ),
-
-            const SizedBox(width: 12),
-
-            // User Info
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    entry.username,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Level ${entry.level} • ${entry.achievementCount} Erfolge',
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.6),
-                      fontSize: 14,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            // XP
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: WBBoxDecoration(
-                color: Colors.amber.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(
-                '${entry.totalXp} Punkte',
-                style: const TextStyle(
-                  color: Colors.amber,
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
           ],
         ),
+      );
+
+  Widget _message({required bool failed}) => Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Text(
+              failed
+                  ? 'Die Bestenliste lässt sich gerade nicht laden. '
+                      'Prüfe die Verbindung.'
+                  : _type == LeaderboardType.friends
+                      ? 'Folge anderen Mitgliedern, dann siehst du sie hier.'
+                      : 'In diesem Zeitraum hat noch niemand Punkte gesammelt.',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white70, fontSize: 16),
+            ),
+            const SizedBox(height: 8),
+            TextButton(
+              onPressed: failed ? _load : _showHowItWorks,
+              child: Text(failed ? 'Noch einmal versuchen' : 'Wofür gibt es Punkte?'),
+            ),
+          ]),
+        ),
+      );
+
+  Widget _meCard(LeaderboardEntry me) {
+    final placed = !me.unplaced;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+      padding: const EdgeInsets.all(16),
+      decoration: WBBoxDecoration(
+        color: const Color(0xFF1E1914),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _gold.withValues(alpha: 0.45)),
       ),
+      child: Row(children: [
+        _RankBadge(rank: me.rank, size: 52),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('Du',
+                style: TextStyle(
+                    color: _gold, fontSize: 13, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 2),
+            Text(
+              placed
+                  ? 'Platz ${me.rank} mit ${me.totalXp} Punkten'
+                  : 'Noch ohne Platz: sammle Punkte, dann erscheinst du hier',
+              style: const TextStyle(
+                  color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Stufe ${me.level} · ${me.allTimeXp} Punkte gesamt · '
+              '${me.achievementCount} Erfolge',
+              style: const TextStyle(color: Colors.white60, fontSize: 13),
+            ),
+          ]),
+        ),
+      ]),
     );
   }
 
-  // =====================================================================
-  // HELPERS
-  // =====================================================================
+  Widget _podium() {
+    final top = _entries.take(3).toList();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+        Expanded(child: _PodiumPlace(entry: top[1], height: 96)),
+        const SizedBox(width: 8),
+        Expanded(child: _PodiumPlace(entry: top[0], height: 132)),
+        const SizedBox(width: 8),
+        Expanded(child: _PodiumPlace(entry: top[2], height: 72)),
+      ]),
+    );
+  }
 
-  Widget _buildRankBadge(int rank, {double size = 40}) {
+  Widget _row(LeaderboardEntry e) => Container(
+        margin: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: WBBoxDecoration(
+          color: e.isCurrentUser ? const Color(0xFF2A2219) : const Color(0xFF181412),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+              color: e.isCurrentUser
+                  ? _gold.withValues(alpha: 0.55)
+                  : Colors.white.withValues(alpha: 0.08)),
+        ),
+        child: Row(children: [
+          _RankBadge(rank: e.rank),
+          const SizedBox(width: 12),
+          _Avatar(entry: e, radius: 20),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(e.isCurrentUser ? '${e.username} (du)' : e.username,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold)),
+              const SizedBox(height: 2),
+              Text('Stufe ${e.level} · ${e.achievementCount} Erfolge',
+                  style: const TextStyle(color: Colors.white54, fontSize: 13)),
+            ]),
+          ),
+          Text('${e.totalXp}',
+              style: const TextStyle(
+                  color: _gold, fontSize: 17, fontWeight: FontWeight.bold)),
+          const SizedBox(width: 4),
+          const Text('Pkt.',
+              style: TextStyle(color: Colors.white54, fontSize: 12)),
+        ]),
+      );
+}
+
+class _Avatar extends StatelessWidget {
+  const _Avatar({required this.entry, required this.radius});
+  final LeaderboardEntry entry;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final url = entry.avatarUrl;
+    final letter = entry.username.isEmpty ? '?' : entry.username[0].toUpperCase();
+    return CircleAvatar(
+      radius: radius,
+      backgroundColor: Colors.white.withValues(alpha: 0.1),
+      foregroundImage: url != null && url.startsWith('https://')
+          ? NetworkImage(url)
+          : null,
+      child: Text(letter,
+          style: TextStyle(
+              color: Colors.white,
+              fontSize: radius * 0.8,
+              fontWeight: FontWeight.bold)),
+    );
+  }
+}
+
+class _PodiumPlace extends StatelessWidget {
+  const _PodiumPlace({required this.entry, required this.height});
+  final LeaderboardEntry entry;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = switch (entry.rank) {
+      1 => const Color(0xFFE7C77A),
+      2 => const Color(0xFFC9CDD2),
+      _ => const Color(0xFFC08A5B),
+    };
+    return Column(mainAxisAlignment: MainAxisAlignment.end, children: [
+      Container(
+        padding: const EdgeInsets.all(2),
+        decoration: BoxDecoration(
+            shape: BoxShape.circle, border: Border.all(color: color, width: 2)),
+        child: _Avatar(entry: entry, radius: entry.rank == 1 ? 30 : 24),
+      ),
+      const SizedBox(height: 6),
+      Text(entry.username,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+              color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold)),
+      Text('${entry.totalXp} Punkte',
+          style: const TextStyle(color: Colors.white70, fontSize: 13)),
+      const SizedBox(height: 8),
+      Container(
+        height: height,
+        width: double.infinity,
+        decoration: WBBoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [color.withValues(alpha: 0.55), color.withValues(alpha: 0.15)],
+          ),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+          border: Border.all(color: color.withValues(alpha: 0.6)),
+        ),
+        alignment: Alignment.center,
+        child: Text('${entry.rank}',
+            style: TextStyle(
+                color: color, fontSize: 30, fontWeight: FontWeight.w800)),
+      ),
+    ]);
+  }
+}
+
+class _RankBadge extends StatelessWidget {
+  const _RankBadge({required this.rank, this.size = 38});
+  final int rank;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final top = rank > 0 && rank <= 3;
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: rank <= 10
-              ? [Colors.amber, Colors.orange]
-              : [Colors.blue.shade700, Colors.blue.shade900],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
         shape: BoxShape.circle,
-        boxShadow: [
-          BoxShadow(
-            color: (rank <= 10 ? Colors.amber : Colors.blue)
-                .withValues(alpha: 0.3),
-            blurRadius: 8,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        color: top ? const Color(0xFF3A2E1C) : const Color(0xFF24201C),
+        border: Border.all(
+            color: top ? const Color(0xFFE7C77A) : Colors.white24, width: 1.5),
       ),
-      child: Center(
-        child: Text(
-          '#$rank',
+      alignment: Alignment.center,
+      child: Text(rank > 0 ? '$rank' : '–',
           style: TextStyle(
-            color: Colors.white,
-            fontSize: size * 0.35,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
+              color: top ? const Color(0xFFE7C77A) : Colors.white,
+              fontSize: size * 0.38,
+              fontWeight: FontWeight.bold)),
     );
   }
+}
 
-  Widget _buildStatChip(String label, IconData icon) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: WBBoxDecoration(
-        color: Colors.white.withValues(alpha: 0.2),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+class _HowPointsWork extends StatelessWidget {
+  const _HowPointsWork();
+
+  @override
+  Widget build(BuildContext context) {
+    const rows = <List<String>>[
+      ['Eine Welt besuchen', '2 Punkte, einmal am Tag je Welt'],
+      ['Recherchieren', '3 Punkte je Stunde mit Recherche'],
+      ['Deutungen, Legungen, Werkzeuge', 'bis 10 Punkte, einmal am Tag je Werkzeug'],
+      ['Im Chat schreiben', 'Punkte je Stunde, in der du schreibst'],
+      ['Tagesaufgaben', 'die Punkte der Aufgabe'],
+      ['Erfolge freischalten', '10 bis 1000 Punkte je Erfolg'],
+      ['Live mitmachen', 'Fragen, Quiz und Reaktionen'],
+    ];
+    return SafeArea(
+      child: ListView(
+        shrinkWrap: true,
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
         children: [
-          Icon(icon, color: Colors.amber, size: 14),
-          const SizedBox(width: 4),
-          Text(
-            label,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
+          const Text('Wofür gibt es Punkte?',
+              style: TextStyle(
+                  color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 12),
+          for (final r in rows)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Expanded(
+                    flex: 5,
+                    child: Text(r[0],
+                        style: const TextStyle(color: Colors.white, fontSize: 14))),
+                Expanded(
+                    flex: 6,
+                    child: Text(r[1],
+                        style: const TextStyle(color: Colors.white60, fontSize: 14))),
+              ]),
             ),
+          const SizedBox(height: 12),
+          const Text(
+            'Am Tag zählen höchstens 300 Punkte aus Aktivitäten, Erfolge kommen dazu. '
+            'Die Stufe richtet sich nach allen Punkten, die du je gesammelt hast. '
+            'Woche und Monat zählen nur die Punkte dieses Zeitraums.',
+            style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.4),
           ),
         ],
       ),

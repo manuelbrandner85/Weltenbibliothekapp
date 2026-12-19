@@ -1,5 +1,3 @@
-import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'dart:async';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -11,13 +9,9 @@ import '../../widgets/world_xp_header.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
-/// 📊 Stats Dashboard – Echtzeit aus Supabase
-///
-/// Daten kommen direkt aus community_posts und chat_messages:
-/// - Beiträge = eigene Posts in dieser Welt
-/// - Likes    = Likes die eigene Posts erhalten haben
-/// - Chat     = Chat-Nachrichten in Räumen dieser Welt
-/// - Streak   = Aufeinanderfolgende Aktivitätstage (Chat + Posts)
+/// Numbers of one world, from what the server keeps for good:
+/// points per world and day (point_events, see migration v190) and the own
+/// posts. Chat messages are not used: they are deleted after a few hours.
 class StatsDashboardScreen extends StatefulWidget {
   /// Id of one of the four worlds.
   final String world;
@@ -28,252 +22,149 @@ class StatsDashboardScreen extends StatefulWidget {
   State<StatsDashboardScreen> createState() => _StatsDashboardScreenState();
 }
 
+/// What a kind of point event means, in plain words.
+class StatsKind {
+  const StatsKind(this.label, this.icon);
+  final String label;
+  final IconData icon;
+}
+
+/// Kind of a point event, from the first part of its ref
+/// (visit_materie -> visit, search_14 -> search, energie_meditation -> world).
+StatsKind statsKind(String kind) => switch (kind) {
+      'visit' => const StatsKind('Besuche dieser Welt', Icons.travel_explore_rounded),
+      'search' => const StatsKind('Recherchen', Icons.search_rounded),
+      'reading' => const StatsKind('Deutungen und Legungen', Icons.psychology_rounded),
+      'chat' => const StatsKind('Stunden mit Chat', Icons.chat_bubble_outline),
+      'challenge' => const StatsKind('Tagesaufgaben', Icons.stars_rounded),
+      'start' => const StatsKind('Mitgebrachte Punkte', Icons.inventory_2_outlined),
+      'materie' || 'energie' || 'vorhang' || 'ursprung' =>
+        const StatsKind('Lernen und Werkzeuge', Icons.school_rounded),
+      _ => const StatsKind('Weiteres Mitmachen', Icons.more_horiz_rounded),
+    };
+
+/// Groups the server's kinds by their label, biggest first.
+List<MapEntry<StatsKind, int>> groupKinds(Map<String, int> kinds) {
+  final byLabel = <String, MapEntry<StatsKind, int>>{};
+  kinds.forEach((k, n) {
+    final s = statsKind(k);
+    final old = byLabel[s.label];
+    byLabel[s.label] = MapEntry(s, (old?.value ?? 0) + n);
+  });
+  return byLabel.values.toList()..sort((a, b) => b.value.compareTo(a.value));
+}
+
 class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
   final _db = Supabase.instance.client;
 
-  Map<String, int> _stats = {
-    'posts': 0,
-    'likes': 0,
-    'messages': 0,
-    'currentStreak': 0,
-  };
-  List<Map<String, dynamic>> _categoryDistribution = [];
-  List<Map<String, dynamic>> _progressHistory = [];
-  Map<String, int> _streakData = {};
+  int _points = 0;
+  int _week = 0;
+  int _streak = 0;
+  int _activeDays = 0;
+  int _posts = 0;
+  int _likes = 0;
+  List<MapEntry<StatsKind, int>> _kinds = [];
+  List<Map<String, dynamic>> _history = [];
+  Map<String, int> _heat = {};
   bool _isLoading = true;
-
-  RealtimeChannel? _postsChannel;
-  RealtimeChannel? _chatChannel;
-  Timer? _debounceTimer;
-
-  String? get _uid => _db.auth.currentUser?.id;
+  String? _error;
 
   @override
   void initState() {
     super.initState();
     _loadAll();
-    _subscribeRealtime();
   }
 
-  @override
-  void dispose() {
-    _debounceTimer?.cancel();
-    _postsChannel?.unsubscribe();
-    _chatChannel?.unsubscribe();
-    super.dispose();
-  }
-
-  void _subscribeRealtime() {
-    final uid = _uid;
-    if (uid == null) return;
-
-    void scheduleReload() {
-      _debounceTimer?.cancel();
-      _debounceTimer = Timer(const Duration(milliseconds: 400), () {
-        if (mounted) _loadAll(silent: true);
+  Future<void> _loadAll() async {
+    if (mounted) {
+      setState(() {
+        _isLoading = true;
+        _error = null;
       });
     }
-
-    _postsChannel = _db.channel('stats_posts_${widget.world}')
-      ..onPostgresChanges(
-        event: PostgresChangeEvent.all,
-        schema: 'public',
-        table: 'community_posts',
-        filter: PostgresChangeFilter(
-          type: PostgresChangeFilterType.eq,
-          column: 'user_id',
-          value: uid,
-        ),
-        callback: (_) => scheduleReload(),
-      )
-      ..subscribe();
-
-    _chatChannel = _db.channel('stats_chat_${widget.world}')
-      ..onPostgresChanges(
-        event: PostgresChangeEvent.insert,
-        schema: 'public',
-        table: 'chat_messages',
-        filter: PostgresChangeFilter(
-          type: PostgresChangeFilterType.eq,
-          column: 'user_id',
-          value: uid,
-        ),
-        callback: (_) => scheduleReload(),
-      )
-      ..subscribe();
-  }
-
-  Future<void> _loadAll({bool silent = false}) async {
-    if (!silent && mounted) setState(() => _isLoading = true);
-
-    final uid = _uid;
-    if (uid == null) {
-      if (mounted) setState(() => _isLoading = false);
-      return;
-    }
-
-    try {
-      final results = await Future.wait([
-        _fetchUserPosts(uid),
-        _fetchChatDates(uid),
-      ]);
-
-      final posts = results[0] as List<Map<String, dynamic>>;
-      final chatDates = results[1] as List<DateTime>;
-
-      final postCount = posts.length;
-      final likesReceived = posts.fold<int>(
-          0, (s, p) => s + ((p['likes_count'] as num?)?.toInt() ?? 0));
-      final chatCount = chatDates.length;
-      final streak = _calcCurrentStreak(chatDates);
-
-      // Kategorieverteilung aus Posts
-      final categoryDist = _groupByCategory(posts);
-
-      // Lesefortschritt: kumulierte Posts pro Tag (30 Tage)
-      final progressHist = _buildProgressHistory(posts);
-
-      // Streak-Heatmap aus Chat-Aktivität
-      final streakData = _buildStreakHeatmap(chatDates);
-
+    if (_db.auth.currentUser == null) {
       if (mounted) {
         setState(() {
-          _stats = {
-            'posts': postCount,
-            'likes': likesReceived,
-            'messages': chatCount,
-            'currentStreak': streak,
-          };
-          _categoryDistribution = categoryDist;
-          _progressHistory = progressHist;
-          _streakData = streakData;
           _isLoading = false;
+          _error = 'Melde dich an, dann zählen deine Punkte in jeder Welt.';
         });
       }
-    } catch (e) {
-      if (kDebugMode) debugPrint('❌ Stats load error: $e');
-      if (mounted) setState(() => _isLoading = false);
+      return;
     }
-  }
-
-  // ── Supabase-Queries ──────────────────────────────────────────────────
-
-  Future<List<Map<String, dynamic>>> _fetchUserPosts(String uid) async {
     try {
-      final res = await _db
+      final stats = await _db.rpc('my_world_stats',
+          params: {'p_world': widget.world}).timeout(const Duration(seconds: 12));
+      final posts = await _db
           .from('community_posts')
-          .select('id, created_at, likes_count, content')
-          .eq('user_id', uid)
+          .select('likes_count')
+          .eq('user_id', _db.auth.currentUser!.id)
           .eq('world', widget.world)
-          .order('created_at', ascending: false)
-          .limit(500);
-      return List<Map<String, dynamic>>.from(res as List);
+          .limit(500)
+          .timeout(const Duration(seconds: 12));
+      final m = stats is Map ? stats : const {};
+      Map<String, int> ints(Object? raw) => raw is Map
+          ? {
+              for (final e in raw.entries)
+                if (e.value is num) '${e.key}': (e.value as num).toInt()
+            }
+          : {};
+      final byDay = ints(m['by_day']);
+      if (!mounted) return;
+      setState(() {
+        _points = (m['points'] as num?)?.toInt() ?? 0;
+        _week = (m['week'] as num?)?.toInt() ?? 0;
+        _streak = (m['streak'] as num?)?.toInt() ?? 0;
+        _activeDays = (m['active_days'] as num?)?.toInt() ?? 0;
+        _kinds = groupKinds(ints(m['kinds']));
+        _posts = (posts as List).length;
+        _likes = posts.fold<int>(
+            0, (s, p) => s + ((p['likes_count'] as num?)?.toInt() ?? 0));
+        _history = _buildHistory(byDay);
+        _heat = _buildHeat(byDay);
+        _isLoading = false;
+      });
     } catch (e) {
-      if (kDebugMode) debugPrint('⚠️ community_posts query: $e');
-      return [];
-    }
-  }
-
-  Future<List<DateTime>> _fetchChatDates(String uid) async {
-    try {
-      final res = await _db
-          .from('chat_messages')
-          .select('created_at')
-          .eq('user_id', uid)
-          .like('room_id', '${widget.world}%')
-          .order('created_at', ascending: false)
-          .limit(1000);
-      return (res as List)
-          .map((r) => DateTime.tryParse(r['created_at'] as String? ?? ''))
-          .whereType<DateTime>()
-          .toList();
-    } catch (e) {
-      if (kDebugMode) debugPrint('⚠️ chat_messages query: $e');
-      return [];
-    }
-  }
-
-  // ── Aggregations ──────────────────────────────────────────────────────
-
-  int _calcCurrentStreak(List<DateTime> dates) {
-    if (dates.isEmpty) return 0;
-    final daySet = dates.map((d) => DateTime(d.year, d.month, d.day)).toSet();
-    int streak = 0;
-    var cursor = DateTime.now();
-    cursor = DateTime(cursor.year, cursor.month, cursor.day);
-    if (!daySet.contains(cursor)) {
-      cursor = cursor.subtract(const Duration(days: 1));
-    }
-    while (daySet.contains(cursor)) {
-      streak++;
-      cursor = cursor.subtract(const Duration(days: 1));
-    }
-    return streak;
-  }
-
-  List<Map<String, dynamic>> _groupByCategory(
-      List<Map<String, dynamic>> posts) {
-    // Wörter im Post-Content als Proxy für Kategorie
-    if (posts.isEmpty) return [];
-    return [
-      {
-        'category': 'Deine Beiträge',
-        'count': posts.length,
-        'color': WBCinematic.dark
-            .palette(WBWorld.values.byName(widget.world))
-            .primary,
+      if (kDebugMode) debugPrint('stats: $e');
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+          _error = 'Deine Zahlen lassen sich gerade nicht laden. '
+              'Prüfe die Verbindung und versuche es noch einmal.';
+        });
       }
+    }
+  }
+
+  static String _dayKey(DateTime d) =>
+      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+  List<Map<String, dynamic>> _buildHistory(Map<String, int> byDay) {
+    final now = DateTime.now();
+    var sum = 0;
+    return [
+      for (var i = 30; i >= 0; i--)
+        () {
+          final date = now.subtract(Duration(days: i));
+          final day = byDay[_dayKey(date)] ?? 0;
+          sum += day;
+          return {'date': date, 'progress': sum, 'dailyCount': day};
+        }()
     ];
   }
 
-  List<Map<String, dynamic>> _buildProgressHistory(
-      List<Map<String, dynamic>> posts) {
-    final Map<String, int> daily = {};
-    for (final row in posts) {
-      final ts = DateTime.tryParse(row['created_at'] as String? ?? '');
-      if (ts == null) continue;
-      final key = _dayKey(ts);
-      daily[key] = (daily[key] ?? 0) + 1;
-    }
+  Map<String, int> _buildHeat(Map<String, int> byDay) {
     final now = DateTime.now();
-    final history = <Map<String, dynamic>>[];
-    int cumulative = 0;
-    for (int i = 30; i >= 0; i--) {
-      final date = now.subtract(Duration(days: i));
-      final key = _dayKey(date);
-      final dailyCount = daily[key] ?? 0;
-      cumulative += dailyCount;
-      history.add({
-        'date': date,
-        'progress': cumulative,
-        'dailyCount': dailyCount,
-      });
-    }
-    return history;
+    return {
+      for (var i = 90; i >= 0; i--)
+        _dayKey(now.subtract(Duration(days: i))):
+            byDay[_dayKey(now.subtract(Duration(days: i)))] ?? 0
+    };
   }
-
-  Map<String, int> _buildStreakHeatmap(List<DateTime> dates) {
-    final Map<String, int> heatmap = {};
-    for (final d in dates) {
-      final key = _dayKey(d);
-      heatmap[key] = (heatmap[key] ?? 0) + 1;
-    }
-    final now = DateTime.now();
-    for (int i = 90; i >= 0; i--) {
-      final key = _dayKey(now.subtract(Duration(days: i)));
-      heatmap.putIfAbsent(key, () => 0);
-    }
-    return heatmap;
-  }
-
-  String _dayKey(DateTime d) =>
-      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
-
-  // ── BUILD ─────────────────────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
     final world = WBWorld.values.byName(widget.world);
+    final accent = context.wb.palette(world).primary;
 
     return WBScaffold(
       world: world,
@@ -284,145 +175,183 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh, color: Colors.white),
-            onPressed: () => _loadAll(),
-            tooltip: 'Statistiken aktualisieren',
+            onPressed: _loadAll,
+            tooltip: 'Neu laden',
           ),
         ],
       ),
       body: Stack(
         children: [
           const Positioned.fill(child: IgnorePointer(child: WBVignette())),
-          _isLoading
-              ? const WBLoading()
-              : RefreshIndicator(
-                  onRefresh: _loadAll,
-                  child: SingleChildScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        WorldXpHeader(
-                          world: widget.world,
-                          accent: context.wb.palette(world).primary,
-                        ),
-                        const SizedBox(height: 14),
-                        _buildCounterSection(),
-                        const SizedBox(height: 24),
-                        if (_categoryDistribution.isNotEmpty) ...[
-                          _buildSectionHeader(
-                              'Aktivitätsübersicht', 'Deine Beiträge'),
-                          const SizedBox(height: 16),
-                          CategoryPieChart(
-                            data: _categoryDistribution,
-                            world: widget.world,
-                          ),
-                          const SizedBox(height: 24),
-                        ],
-                        _buildSectionHeader(
-                            'Beitragsfortschritt', 'Letzte 30 Tage'),
-                        const SizedBox(height: 16),
-                        ReadingProgressChart(
-                          data: _progressHistory,
-                          world: widget.world,
-                        ),
-                        const SizedBox(height: 24),
-                        _buildSectionHeader(
-                            'Chat-Aktivitätsverlauf', 'Letzte 90 Tage'),
-                        const SizedBox(height: 16),
-                        StreakHeatmap(
-                          data: _streakData,
-                          world: widget.world,
-                        ),
-                        const SizedBox(height: 24),
-                        Center(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 24),
-                            child: Text(
-                              'Wer jeden Tag schreibt oder chattet, sammelt Tage in Folge.',
-                              style: TextStyle(
-                                color: Colors.grey[600],
-                                fontSize: 14,
-                                fontStyle: FontStyle.italic,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+          if (_isLoading)
+            const WBLoading()
+          else
+            RefreshIndicator(
+              onRefresh: _loadAll,
+              child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.all(16),
+                children: [
+                  WorldXpHeader(world: widget.world, accent: accent),
+                  const SizedBox(height: 14),
+                  if (_error != null)
+                    _ErrorBox(text: _error!, onRetry: _loadAll)
+                  else ...[
+                    _counters(),
+                    const SizedBox(height: 24),
+                    _header('Was du hier gemacht hast',
+                        'Jede Aktion zählt einmal am Tag'),
+                    const SizedBox(height: 10),
+                    if (_kinds.isEmpty)
+                      const Text(
+                          'Noch nichts gezählt. Lies, recherchiere oder probiere '
+                          'ein Werkzeug dieser Welt aus, dann erscheint es hier.',
+                          style: TextStyle(color: Colors.white60, height: 1.4))
+                    else
+                      for (final k in _kinds)
+                        _KindRow(
+                            kind: k.key, count: k.value, accent: accent),
+                    const SizedBox(height: 10),
+                    _KindRow(
+                        kind: const StatsKind(
+                            'Eigene Beiträge', Icons.edit_note),
+                        count: _posts,
+                        accent: accent,
+                        extra: _likes > 0 ? '$_likes Likes' : null),
+                    const SizedBox(height: 24),
+                    _header('Punkte-Verlauf', 'Letzte 30 Tage, aufsummiert'),
+                    const SizedBox(height: 16),
+                    ReadingProgressChart(data: _history, world: widget.world),
+                    const SizedBox(height: 24),
+                    _header('Aktive Tage', 'Letzte 90 Tage'),
+                    const SizedBox(height: 16),
+                    StreakHeatmap(data: _heat, world: widget.world),
+                    const SizedBox(height: 24),
+                    const Text(
+                        'Punkte gibt es fürs Lesen, Recherchieren, die Werkzeuge, '
+                        'Chats und Tagesaufgaben. Wer jeden Tag etwas in dieser '
+                        'Welt macht, sammelt Tage in Folge.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: Colors.white54, fontSize: 13, height: 1.4)),
+                    const SizedBox(height: 24),
+                  ],
+                ],
+              ),
+            ),
         ],
       ),
     );
   }
 
-  Widget _buildCounterSection() {
-    return Column(
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: AnimatedCounterCard(
-                title: 'Beiträge',
-                value: _stats['posts'] ?? 0,
-                icon: Icons.edit_note,
-                color: Colors.blue,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: AnimatedCounterCard(
-                title: 'Likes erhalten',
-                value: _stats['likes'] ?? 0,
-                icon: Icons.favorite,
-                color: Colors.red,
-              ),
-            ),
-          ],
-        ),
+  Widget _counters() => Column(children: [
+        Row(children: [
+          Expanded(
+            child: AnimatedCounterCard(
+                title: 'Punkte in dieser Welt',
+                value: _points,
+                icon: Icons.stars_rounded,
+                color: Colors.amber),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: AnimatedCounterCard(
+                title: 'Diese Woche',
+                value: _week,
+                icon: Icons.trending_up_rounded,
+                color: Colors.teal),
+          ),
+        ]),
         const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: AnimatedCounterCard(
-                title: 'Nachrichten',
-                value: _stats['messages'] ?? 0,
-                icon: Icons.chat_bubble_outline,
-                color: Colors.teal,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: AnimatedCounterCard(
+        Row(children: [
+          Expanded(
+            child: AnimatedCounterCard(
                 title: 'Tage in Folge',
-                value: _stats['currentStreak'] ?? 0,
+                value: _streak,
                 icon: Icons.local_fire_department,
                 color: Colors.deepOrange,
-                suffix: ' Tage',
-              ),
-            ),
-          ],
-        ),
-      ],
+                suffix: _streak == 1 ? ' Tag' : ' Tage'),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: AnimatedCounterCard(
+                title: 'Aktive Tage gesamt',
+                value: _activeDays,
+                icon: Icons.calendar_month_rounded,
+                color: Colors.blue),
+          ),
+        ]),
+      ]);
+
+  Widget _header(String title, String subtitle) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title,
+              style:
+                  const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 4),
+          Text(subtitle,
+              style: const TextStyle(fontSize: 14, color: Colors.white54)),
+        ],
+      );
+}
+
+class _KindRow extends StatelessWidget {
+  const _KindRow(
+      {required this.kind, required this.count, required this.accent, this.extra});
+  final StatsKind kind;
+  final int count;
+  final Color accent;
+  final String? extra;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(children: [
+        Icon(kind.icon, color: accent, size: 22),
+        const SizedBox(width: 12),
+        Expanded(
+            child: Text(kind.label,
+                style: const TextStyle(color: Colors.white, fontSize: 15))),
+        if (extra != null)
+          Padding(
+            padding: const EdgeInsets.only(right: 10),
+            child: Text(extra!,
+                style: const TextStyle(color: Colors.white54, fontSize: 13)),
+          ),
+        Text('$count',
+            style: const TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.bold)),
+      ]),
     );
   }
+}
 
-  Widget _buildSectionHeader(String title, String subtitle) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          subtitle,
-          style: TextStyle(fontSize: 14, color: Colors.grey[600]),
-        ),
-      ],
+class _ErrorBox extends StatelessWidget {
+  const _ErrorBox({required this.text, required this.onRetry});
+  final String text;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(children: [
+        const Icon(Icons.cloud_off_rounded, color: Colors.white54, size: 32),
+        const SizedBox(height: 8),
+        Text(text,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Colors.white70, height: 1.4)),
+        const SizedBox(height: 10),
+        OutlinedButton(onPressed: onRetry, child: const Text('Noch einmal')),
+      ]),
     );
   }
 }

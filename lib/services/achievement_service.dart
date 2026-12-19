@@ -8,6 +8,7 @@ import 'gamification_service.dart';
 import 'points_service.dart';
 import 'storage_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'dart:async';
 import 'dart:convert';
 
 /// Achievement Category Types
@@ -210,6 +211,8 @@ class AchievementService {
       'app': StorageService().getSpiritProgress().totalPoints,
       'materie': GamificationService().getProgress('materie').totalXp,
       'energie': GamificationService().getProgress('energie').totalXp,
+      'vorhang': GamificationService().getProgress('vorhang').totalXp,
+      'ursprung': GamificationService().getProgress('ursprung').totalXp,
     });
     _userLevel = UserLevel.of(points.total.value);
     points.total.addListener(_onPoints);
@@ -218,8 +221,18 @@ class AchievementService {
 
   Future<void> _syncPoints() async {
     final points = PointsService.instance;
-    final known = await points.restore();
-    if (known == null) return;
+    final snap = await points.restore();
+    if (snap == null) return;
+    final known = snap.achievements;
+    // Progress from another phone: the higher value wins.
+    snap.progress.forEach((id, value) {
+      final a = _achievements[id];
+      final p = _progress[id];
+      if (a == null || p == null || p.isUnlocked) return;
+      if (value > p.currentProgress) {
+        p.currentProgress = value.clamp(0, a.maxProgress).toInt();
+      }
+    });
     for (final a in unlockedAchievements) {
       if (!known.contains(a.id)) {
         await points.add('achievement', a.id, a.xpReward);
@@ -235,6 +248,20 @@ class AchievementService {
     }
     await _saveProgress();
     await points.flush();
+  }
+
+  Timer? _uploadTimer;
+
+  /// Progress goes to the server a few seconds after it changed.
+  void _scheduleUpload() {
+    _uploadTimer?.cancel();
+    _uploadTimer = Timer(const Duration(seconds: 5), () {
+      final map = <String, int>{
+        for (final e in _progress.entries)
+          if (e.value.currentProgress > 0) e.key: e.value.currentProgress
+      };
+      PointsService.instance.saveProgress(map).ignore();
+    });
   }
 
   void _onPoints() {
@@ -769,6 +796,7 @@ class AchievementService {
       final prefs = await SharedPreferences.getInstance();
       final progressList = _progress.values.map((p) => p.toJson()).toList();
       await prefs.setString(_kProgress, jsonEncode(progressList));
+      _scheduleUpload();
     } catch (e) {
       if (kDebugMode) debugPrint('❌ Error saving progress: $e');
     }

@@ -909,6 +909,22 @@ class GamificationService {
     }
   }
 
+  /// Brings the local world XP up to what the server counted (never down:
+  /// points made offline may not be on the server yet).
+  Future<void> raiseXpTo(String world, int serverXp) async {
+    final current = getProgress(world);
+    if (serverXp <= current.totalXp) return;
+    final updated = PlayerProgress(
+      world: world,
+      totalXp: serverXp,
+      streakDays: current.streakDays,
+      lastActiveDate: current.lastActiveDate,
+      freezesRemaining: current.freezesRemaining,
+    );
+    await SqliteStorageService.instance
+        .put(_boxProgress, world, updated.toJson());
+  }
+
   /// XP hinzufügen (lokal + optional Server-Sync).
   Future<PlayerProgress> addXp(String world, int amount,
       {String? reason, bool syncServer = true}) async {
@@ -941,10 +957,12 @@ class GamificationService {
       await _checkLevelRewards(world, updated.level);
     }
 
-    // Server-Sync (fire & forget)
+    // Server-Sync (fire & forget). Counts once a day per reason, in this
+    // world; the server caps points per day.
     if (syncServer) {
       PointsService.instance
-          .add('once', '${world}_${reason ?? 'activity'}', amount)
+          .add('activity', '${world}_${reason ?? 'activity'}', amount,
+              world: world, alreadyLocal: true)
           .ignore();
     }
 

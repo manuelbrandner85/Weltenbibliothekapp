@@ -6,6 +6,42 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'gamification_service.dart';
 
+/// What the server knows about the caller's points.
+class PointsSnapshot {
+  const PointsSnapshot({
+    required this.total,
+    required this.achievements,
+    required this.progress,
+    required this.worlds,
+  });
+
+  final int total;
+  final List<String> achievements;
+
+  /// Progress towards achievements, as last saved from any phone.
+  final Map<String, int> progress;
+
+  /// Points per world.
+  final Map<String, int> worlds;
+
+  static Map<String, int> _ints(Object? raw) => raw is Map
+      ? {
+          for (final e in raw.entries)
+            if (e.value is num) '${e.key}': (e.value as num).toInt()
+        }
+      : const {};
+
+  static PointsSnapshot fromJson(Map raw) => PointsSnapshot(
+        total: (raw['total'] as num?)?.toInt() ?? 0,
+        achievements: [
+          for (final a in (raw['achievements'] as List? ?? const []))
+            if (a is String) a
+        ],
+        progress: _ints(raw['progress']),
+        worlds: _ints(raw['worlds']),
+      );
+}
+
 /// The one points total behind progress, achievements and the ranking.
 ///
 /// The server decides what counts and counts everything only once, so events
@@ -39,12 +75,17 @@ class PointsService {
     await prefs.setBool(_kCarriedOver, true);
   }
 
-  Future<void> add(String kind, String ref, int points, {String world = ''}) {
+  /// [alreadyLocal]: the caller has already added the points to the local
+  /// world level, so the answer of the server must not add them again.
+  Future<void> add(String kind, String ref, int points,
+      {String world = '', bool alreadyLocal = false}) {
     // Not awaited by callers on purpose: the network may take its time.
-    return _enqueue(kind, ref, points, world).then((_) => flush());
+    return _enqueue(kind, ref, points, world, alreadyLocal)
+        .then((_) => flush());
   }
 
-  Future<void> _enqueue(String kind, String ref, int points, String world) =>
+  Future<void> _enqueue(String kind, String ref, int points, String world,
+          [bool alreadyLocal = false]) =>
       _next(() async {
         final prefs = await SharedPreferences.getInstance();
         final queue = prefs.getStringList(_kQueue) ?? [];
@@ -54,6 +95,7 @@ class PointsService {
           points,
           DateTime.now().toIso8601String().substring(0, 10),
           world,
+          alreadyLocal,
         ]);
         if (queue.contains(event)) return;
         await prefs.setStringList(_kQueue, [...queue, event]);
@@ -66,32 +108,56 @@ class PointsService {
         final queue = [...?prefs.getStringList(_kQueue)];
         while (queue.isNotEmpty) {
           final event = jsonDecode(queue.first) as List;
+          final world = event.length > 4 ? event[4] as String : '';
+          final local = event.length > 5 && event[5] == true;
           final result = await db.rpc('add_points', params: {
             'p_kind': event[0],
             'p_ref': event[1],
             'p_points': event[2],
             'p_day': event[3],
+            if (world.isNotEmpty) 'p_world': world,
           }).timeout(const Duration(seconds: 10));
           if (result is! Map) return; // no profile yet, try again later
           queue.removeAt(0);
           await prefs.setStringList(_kQueue, queue);
           await _setTotal(result['total'] as int);
           final added = result['added'] as int;
-          final world = event[4] as String;
-          if (added > 0 && GamificationService.allWorlds.contains(world)) {
+          if (added > 0 &&
+              !local &&
+              GamificationService.allWorlds.contains(world)) {
             await GamificationService().addXp(world, added, syncServer: false);
           }
         }
       });
 
-  /// Total and unlocked achievements as the server knows them, or null.
-  Future<List<String>?> restore() async {
+  /// Total, achievements and points per world as the server knows them,
+  /// or null. World points the server has counted are brought to this
+  /// phone, so a new phone starts with the right levels.
+  Future<PointsSnapshot?> restore() async {
     final db = Supabase.instance.client;
     if (db.auth.currentUser == null) return null;
     final mine = await db.rpc('my_points').timeout(const Duration(seconds: 10));
     if (mine is! Map) return null;
-    await _setTotal(mine['total'] as int);
-    return List<String>.from(mine['achievements'] as List);
+    final snap = PointsSnapshot.fromJson(mine);
+    await _setTotal(snap.total);
+    for (final e in snap.worlds.entries) {
+      if (GamificationService.allWorlds.contains(e.key)) {
+        await GamificationService().raiseXpTo(e.key, e.value);
+      }
+    }
+    return snap;
+  }
+
+  /// Saves achievement progress on the server (it keeps the higher value).
+  Future<void> saveProgress(Map<String, int> progress) async {
+    final db = Supabase.instance.client;
+    if (db.auth.currentUser == null || progress.isEmpty) return;
+    try {
+      await db.rpc('save_achievement_progress',
+          params: {'p_progress': progress}).timeout(const Duration(seconds: 10));
+    } catch (e) {
+      if (kDebugMode) debugPrint('points: progress not saved -> $e');
+    }
   }
 
   Future<void> _setTotal(int value) async {
