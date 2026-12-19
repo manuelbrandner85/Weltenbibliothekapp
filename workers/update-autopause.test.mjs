@@ -2,9 +2,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { handleAdminUpdates, rolloutAudit, summarizeVerified } from './src/routes/admin/updates.js';
+import { countFromRange, handleAdminUpdates, rolloutAudit, summarizeVerified } from './src/routes/admin/updates.js';
 import {
-  AUTO_PAUSE, UPDATE_REPORT_PATH, cleanReport, handleUpdateReportRoutes, reporterId, shouldAutoPause,
+  AUTO_PAUSE, UPDATE_OFFER_PATH, UPDATE_REPORT_PATH, cleanOffer, cleanReport, handleUpdateReportRoutes,
+  neededFails, reporterId, shouldAutoPause,
 } from './src/routes/update_reports.js';
 import { NO_MATCH } from './src/lib/dispatch.js';
 
@@ -13,11 +14,11 @@ const MIGRATION = '../supabase/migrations/20261219_v203_update_auto_pause.sql';
 const UID = '11111111-2222-4333-8444-555555555555';
 const okUser = { sub: UID, role: 'authenticated' };
 
-function call(body, { user = okUser, env = { SUPABASE_SERVICE_ROLE_KEY: 'k' }, fetchFn, method = 'POST' } = {}) {
-  const req = new Request(`https://x${UPDATE_REPORT_PATH}`, {
+function call(body, { user = okUser, env = { SUPABASE_SERVICE_ROLE_KEY: 'k' }, fetchFn, method = 'POST', path = UPDATE_REPORT_PATH } = {}) {
+  const req = new Request(`https://x${path}`, {
     method, body: method === 'POST' ? (typeof body === 'string' ? body : JSON.stringify(body)) : undefined,
   });
-  return handleUpdateReportRoutes(req, env, {}, new URL(req.url), UPDATE_REPORT_PATH, method, {
+  return handleUpdateReportRoutes(req, env, {}, new URL(req.url), path, method, {
     verify: async () => user,
     fetch: fetchFn || (async () => Response.json({ counted: true, paused: false })),
   });
@@ -25,6 +26,7 @@ function call(body, { user = okUser, env = { SUPABASE_SERVICE_ROLE_KEY: 'k' }, f
 
 test('auto-pause rule: at least 5 failures and at least 20 percent', () => {
   assert.equal(AUTO_PAUSE.MIN_FAILS, 5);
+  assert.equal(AUTO_PAUSE.COHORT_PCT, 2);
   assert.equal(AUTO_PAUSE.MIN_RATE, 20);
   assert.equal(AUTO_PAUSE.MIN_ACCOUNT_DAYS, 7);
   assert.equal(shouldAutoPause(4, 4), false, '4 failures are not enough');
@@ -34,12 +36,32 @@ test('auto-pause rule: at least 5 failures and at least 20 percent', () => {
   assert.equal(shouldAutoPause(0, 0), false);
 });
 
+test('the needed failures grow with the accounts offered', () => {
+  assert.equal(neededFails(0), 5);
+  assert.equal(neededFails(250), 5);
+  assert.equal(neededFails(251), 6);
+  assert.equal(neededFails(300), 6);
+  assert.equal(neededFails(10000), 200);
+  assert.equal(shouldAutoPause(5, 5, 300), false);
+  assert.equal(shouldAutoPause(6, 6, 300), true);
+});
+
 test('the SQL function uses the same numbers and only pauses', () => {
   const sql = read(MIGRATION);
   assert.match(sql, /c_min_fails\s+CONSTANT int := 5;/);
+  assert.match(sql, /c_cohort_pct\s+CONSTANT int := 2;/);
   assert.match(sql, /c_min_rate\s+CONSTANT int := 20;/);
-  assert.match(sql, /c_min_age\s+CONSTANT interval := interval '7 days';/);
-  assert.match(sql, /v_fails >= c_min_fails AND v_fails \* 100 >= c_min_rate \* v_total/);
+  assert.match(sql, /c_min_age CONSTANT interval := interval '7 days';/);
+  assert.match(sql, /v_need := greatest\(c_min_fails, ceil\(v_offered \* c_cohort_pct \/ 100\.0\)::int\);/);
+  assert.match(sql, /v_fails >= v_need AND v_fails \* 100 >= c_min_rate \* v_total/);
+  // Age from auth.users, not from the profile; an earlier offer is needed.
+  assert.match(sql, /FROM auth\.users x WHERE x\.id = p_user/);
+  assert.match(sql, /NEW\.created_at := OLD\.created_at;/);
+  assert.match(sql, /FROM public\.update_offers o[\s\S]*?o\.created_at < now\(\)/);
+  assert.match(sql, /INSERT INTO public\.admin_audit_log/);
+  // Forced offers (device names its old version) never count.
+  assert.match(sql, /AND NOT o\.forced AND o\.created_at < now\(\)/);
+  assert.match(sql, /WHERE to_version = p_to_version AND NOT forced;/);
   assert.match(sql, /SECURITY DEFINER\s+SET search_path = public, pg_temp/);
   assert.match(sql, /ENABLE ROW LEVEL SECURITY/);
   assert.match(sql, /PRIMARY KEY \(user_id, to_version\)/);
@@ -69,6 +91,30 @@ test('only real signed-in accounts can report', () => {
   assert.equal(reporterId({ sub: UID, role: 'anon' }), null);
   assert.equal(reporterId({ sub: UID, role: 'authenticated', is_anonymous: true }), null);
   assert.equal(reporterId({ sub: 'user_123', role: 'authenticated' }), null);
+});
+
+test('offers are validated', () => {
+  assert.deepEqual(cleanOffer({ from_version: '5.80.0', to_version: '5.81.1' }), { from: '5.80.0', version: '5.81.1' });
+  assert.equal(cleanOffer({ from_version: '5.80', to_version: '5.81.1' }), null);
+  assert.equal(cleanOffer({ to_version: '5.81.1' }), null);
+  assert.equal(cleanOffer(null), null);
+});
+
+test('offer route: token required, account id from the token', async () => {
+  assert.equal((await call({ from_version: '5.80.0', to_version: '5.81.1' }, { path: UPDATE_OFFER_PATH, user: null })).status, 401);
+  assert.equal((await call({ from_version: 'x', to_version: '5.81.1' }, { path: UPDATE_OFFER_PATH })).status, 400);
+  let sent;
+  const keys = [];
+  const env = { SUPABASE_SERVICE_ROLE_KEY: 'k', UPDATE_REPORT_LIMITER: { limit: async ({ key }) => { keys.push(key); return { success: true }; } } };
+  const r = await call({ from_version: '5.80.0', to_version: '5.81.1', user_id: 'x' }, {
+    path: UPDATE_OFFER_PATH, env,
+    fetchFn: async (u, init) => { sent = { u, body: JSON.parse(init.body) }; return Response.json({ offered: true }); },
+  });
+  assert.equal(r.status, 200);
+  assert.deepEqual(await r.json(), { ok: true, offered: true });
+  assert.match(sent.u, /\/rest\/v1\/rpc\/update_offer_verified$/);
+  assert.deepEqual(sent.body, { p_user: UID, p_from_version: '5.80.0', p_to_version: '5.81.1' });
+  assert.deepEqual(keys, [`offer:${UID}`]);
 });
 
 test('reports are validated', () => {
@@ -136,6 +182,12 @@ test('verified counts start after the last resume', () => {
   assert.equal(all.failRate, 50);
   assert.equal(all.ruleMet, false);
   assert.equal(all.minFails, 5);
+  const big = summarizeVerified(rows, null, 300);
+  assert.equal(big.offered, 300);
+  assert.equal(big.neededFails, 6);
+  assert.equal(countFromRange('0-0/42'), 42);
+  assert.equal(countFromRange('*/0'), 0);
+  assert.equal(countFromRange(null), 0);
   const after = summarizeVerified(rows, '2026-12-19T09:00:00Z');
   assert.equal(after.failed, 1);
   assert.equal(after.installed, 1);
@@ -160,6 +212,9 @@ test('update centre shows an automatic pause and the verified counts', async () 
         rollout_paused_reason: 'Automatisch angehalten: 6 Geräte melden Probleme mit 5.81.1',
         rollout_paused_at: '2026-12-19T10:00:00Z', rollout_resumed_at: null }]);
     }
+    if (s.includes('/update_offers')) {
+      return new Response('[]', { status: 200, headers: { 'Content-Range': '0-0/40' } });
+    }
     if (s.includes('/update_verified_reports')) {
       assert.match(s, /to_version=eq\.5\.81\.1/);
       return Response.json([...Array(6)].map(() => ({ outcome: 'failed', created_at: '2026-12-19T09:00:00Z' })));
@@ -174,6 +229,7 @@ test('update centre shows an automatic pause and the verified counts', async () 
     assert.equal(j.config.rolloutPausedAt, '2026-12-19T10:00:00Z');
     assert.equal(j.verified.failed, 6);
     assert.equal(j.verified.ruleMet, true);
+    assert.equal(j.verified.offered, 40);
   } finally {
     globalThis.fetch = orig;
   }

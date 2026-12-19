@@ -218,6 +218,9 @@ class UpdateService {
       );
       if (!allowed) return UpdateCheckResult.empty;
 
+      // Signed-in accounts: the server records the offer (item 26).
+      unawaited(UpdateReportService.instance.offer(latest));
+
       return UpdateCheckResult(
         releaseUpdateAvailable: true,
         isForced: forced,

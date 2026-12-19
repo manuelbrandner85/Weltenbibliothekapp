@@ -6,7 +6,9 @@
 // - Sends short anonymous reports (versions + outcome, no user id, no
 //   device id) to update_reports, as statistics for the admin. They never
 //   change the rollout by themselves: anonymous reports could be faked.
-// - Item 26: the result (installed or failed) also goes to the worker once
+// - Item 26: when an update is offered, the worker records it for the
+//   account (it checks the rollout stage itself). The result (installed or
+//   failed) also goes to the worker once
 //   with the token of the signed-in account (not for anonymous device
 //   sign-ins). The worker checks the token; only such reports of accounts
 //   older than 7 days can pause a rollout automatically.
@@ -254,11 +256,30 @@ class UpdateReportService {
     await _sendVerified(toVersion, outcome);
   }
 
+  /// Tells the server that [version] is offered on this device. The server
+  /// decides itself whether this account is in the rollout stage; only such
+  /// accounts can count for the automatic pause later. Signed-in accounts
+  /// only, once per version and app start.
+  Future<void> offer(String version) async {
+    if (_offered.contains(version)) return;
+    const from = UpdateService.currentAppVersion;
+    if (from == '0.0.0') return;
+    _offered.add(version);
+    await _postVerified('offer', {'from_version': from, 'to_version': version});
+  }
+
+  final Set<String> _offered = {};
+
   /// Sends the result bound to the signed-in account. Nothing is sent
   /// without a session or for an anonymous device sign-in. The server keeps
   /// one report per account and version.
   Future<void> _sendVerified(String toVersion, String outcome) async {
     if (!verifiedOutcomes.contains(outcome)) return;
+    await _postVerified(
+        'report', {'to_version': toVersion, 'outcome': outcome});
+  }
+
+  Future<void> _postVerified(String kind, Map<String, String> body) async {
     try {
       final auth = Supabase.instance.client.auth;
       final user = auth.currentUser;
@@ -266,16 +287,16 @@ class UpdateReportService {
       if (user == null || user.isAnonymous || token == null) return;
       final res = await http
           .post(
-            Uri.parse('${ApiConfig.workerUrl}/api/updates/report'),
+            Uri.parse('${ApiConfig.workerUrl}/api/updates/$kind'),
             headers: {
               'Content-Type': 'application/json',
               'X-Supabase-Token': token,
             },
-            body: jsonEncode({'to_version': toVersion, 'outcome': outcome}),
+            body: jsonEncode(body),
           )
           .timeout(const Duration(seconds: 8));
       if (kDebugMode && res.statusCode != 200) {
-        debugPrint('[UpdateReport] Konto-Meldung: ${res.statusCode}');
+        debugPrint('[UpdateReport] Konto-Meldung $kind: ${res.statusCode}');
       }
     } catch (e) {
       if (kDebugMode) {

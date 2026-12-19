@@ -357,11 +357,14 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
               '${verified['failed'] ?? 0} Probleme · '
                   '${verified['installed'] ?? 0} installiert'),
           Text(
-            'Automatischer Stopp ab ${verified['minFails'] ?? 5} Konten mit '
-            'Problemen und mindestens ${verified['minRate'] ?? 20} % der '
-            'Meldungen. Es zählen nur Konten, die älter als '
-            '${verified['minAccountDays'] ?? 7} Tage und nicht gesperrt '
-            'sind, je Konto eine Meldung.',
+            'Automatischer Stopp ab ${verified['neededFails'] ?? 5} Konten mit '
+            'Problemen (mindestens ${verified['minFails'] ?? 5}, sonst '
+            '${verified['cohortPct'] ?? 2} % der ${verified['offered'] ?? 0} '
+            'Konten, denen das Update angeboten wurde) und mindestens '
+            '${verified['minRate'] ?? 20} % der Meldungen. Es zählen nur '
+            'bestätigte Konten, älter als ${verified['minAccountDays'] ?? 7} '
+            'Tage, nicht gesperrt, mit Angebot in ihrer Rollout-Stufe, je '
+            'Konto eine Meldung.',
             style: const TextStyle(color: Colors.white38, fontSize: 11),
           ),
         ],

@@ -1,7 +1,7 @@
 import { logAudit } from '../../lib/admin-helpers.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
-import { AUTO_PAUSE, shouldAutoPause } from '../update_reports.js';
+import { AUTO_PAUSE, neededFails, shouldAutoPause } from '../update_reports.js';
 
 // Update control centre (Weltenbibliothek 7.0, item 25).
 //   GET  /api/admin/updates          current release, rollout, reports
@@ -109,7 +109,7 @@ function cmpVersion(a, b) {
  * Counts of verified reports for the version being rolled out, after the
  * last resume, and whether the auto-pause rule is met.
  */
-export function summarizeVerified(rows, resumedAt) {
+export function summarizeVerified(rows, resumedAt, offered = 0) {
   const since = resumedAt ? Date.parse(resumedAt) : NaN;
   let failed = 0, installed = 0;
   for (const r of rows || []) {
@@ -122,11 +122,20 @@ export function summarizeVerified(rows, resumedAt) {
     failed,
     installed,
     failRate: total > 0 ? Math.round((failed / total) * 100) : 0,
-    ruleMet: shouldAutoPause(failed, total),
+    offered: Math.max(0, Number(offered) || 0),
+    neededFails: neededFails(offered),
+    ruleMet: shouldAutoPause(failed, total, offered),
     minFails: AUTO_PAUSE.MIN_FAILS,
+    cohortPct: AUTO_PAUSE.COHORT_PCT,
     minRate: AUTO_PAUSE.MIN_RATE,
     minAccountDays: AUTO_PAUSE.MIN_ACCOUNT_DAYS,
   };
+}
+
+/** Total from a PostgREST Content-Range header such as "0-0/42". */
+export function countFromRange(h) {
+  const m = /\/(\d+)$/.exec(String(h || ''));
+  return m ? parseInt(m[1], 10) : 0;
 }
 
 /** Who/when fields for a pause or resume by an admin (columns of v203). */
@@ -183,8 +192,13 @@ export async function handleAdminUpdates(request, env, ctx, url, path, method, c
       const history = histR.ok ? await histR.json() : [];
       let verified = null;
       if (cfg.latest_version) {
-        const vR = await fetch(`${SUPABASE_URL}/rest/v1/update_verified_reports?to_version=eq.${encodeURIComponent(cfg.latest_version)}&select=outcome,created_at&limit=10000`, { headers: svcHeaders }).catch(() => null);
-        if (vR && vR.ok) verified = summarizeVerified(await vR.json(), cfg.rollout_resumed_at || null);
+        const v = encodeURIComponent(cfg.latest_version);
+        const [vR, oR] = await Promise.all([
+          fetch(`${SUPABASE_URL}/rest/v1/update_verified_reports?to_version=eq.${v}&select=outcome,created_at&limit=10000`, { headers: svcHeaders }).catch(() => null),
+          fetch(`${SUPABASE_URL}/rest/v1/update_offers?to_version=eq.${v}&select=user_id`, { headers: { ...svcHeaders, Prefer: 'count=exact', Range: '0-0' } }).catch(() => null),
+        ]);
+        const offered = oR && oR.ok ? countFromRange(oR.headers.get('Content-Range')) : 0;
+        if (vR && vR.ok) verified = summarizeVerified(await vR.json(), cfg.rollout_resumed_at || null, offered);
       }
       let releasedAt = null;
       try { releasedAt = cfg.update_manifest ? JSON.parse(cfg.update_manifest).releasedAt || null : null; } catch (_) {}
