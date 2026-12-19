@@ -1133,15 +1133,15 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
-                item.label,
-                maxLines: 1,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 11,
-                  color: Colors.white.withValues(alpha: 0.72),
-                  fontWeight: FontWeight.w500,
+                  item.label,
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: Colors.white.withValues(alpha: 0.72),
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
-              ),
               ),
             ],
           ),
