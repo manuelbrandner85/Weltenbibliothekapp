@@ -30,7 +30,11 @@ import 'package:weltenbibliothek/widgets/wb/wb_remote_notice.dart';
 import 'package:weltenbibliothek/screens/shared/livekit_group_call_screen.dart'
     show LiveControlBarPreview;
 import 'package:weltenbibliothek/screens/shared/unified_knowledge_tab.dart';
+import 'package:weltenbibliothek/screens/ursprung/tools/ursprung_tools.dart';
 import 'package:weltenbibliothek/screens/ursprung/ursprung_home_tab.dart';
+import 'package:weltenbibliothek/screens/ursprung/ursprung_map_tab.dart';
+import 'package:weltenbibliothek/screens/ursprung/ursprung_research_tab.dart';
+import 'package:weltenbibliothek/screens/vorhang/tools/vorhang_tools.dart';
 import 'package:weltenbibliothek/screens/vorhang/vorhang_home_tab.dart';
 
 import 'memory_database.dart';
@@ -52,6 +56,11 @@ void main() {
     'spirit': () => const SpiritTabModern(),
     'vorhang': () => const VorhangHomeTab(),
     'ursprung': () => const UrsprungHomeTab(),
+    'vorhang_werkzeuge': () => const VorhangToolsScreen(),
+    'ursprung_werkzeuge': () => const UrsprungToolsScreen(),
+    'ursprung_recherche': () =>
+        UrsprungResearchTab(zusatz: () async => const []),
+    'ursprung_karte': () => const UrsprungMapTab(vorschau: true),
     'recherche': () => const RechercheScreen(),
     'osint': () => const OsintToolsHub(),
     'community': () => const EnergieCommunityTabModern(),

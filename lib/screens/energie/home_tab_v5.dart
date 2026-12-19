@@ -46,7 +46,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5> {
     final advice = moonDayAdvice(moon.phaseAngle);
     return WBWorldHome(
       world: WBWorld.energie,
-      searchHint: 'Was möchtest du nachschlagen?',
+      searchHint: 'Chakra, Kristall oder Übung',
       onRefresh: () async => setState(() {}),
       todayTitle: advice.theme,
       todayText: '${moon.phaseLabel}. ${advice.hint}',

@@ -6,15 +6,15 @@ import '../../widgets/daily_revelation_card.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import '../materie/claim_check_screen.dart';
 import '../shared/akten/akten_screen.dart';
 import '../shared/world_learn_home.dart';
+import '../shared/world_news_screen.dart';
 import '../shared/world_saved_screen.dart';
 import 'botschaften/botschaften_screen.dart';
-import 'tools/koerpersprache_decoder_screen.dart';
+import 'tools/vorhang_tools.dart';
+import 'vorhang_research_tab.dart';
 import 'vorhang_symbol_decoder_screen.dart';
-import 'see_through_screen.dart';
-import 'manipulation_detector_screen.dart';
-import 'quellen_muster_screen.dart';
 import 'unseen/unseen_screen.dart';
 import '../shared/lehre_screens.dart';
 
@@ -30,74 +30,61 @@ class VorhangHomeTab extends StatelessWidget {
           context,
           MaterialPageRoute(builder: (_) => screen),
         );
+    void research() {
+      final switchTab = onSwitchTab;
+      switchTab == null
+          ? go(const WorldTabPage(
+              world: WBWorld.vorhang,
+              title: 'Recherche',
+              child: VorhangResearchTab(),
+            ))
+          : switchTab(1);
+    }
+
     return WorldLearnHome(
       world: WBWorld.vorhang,
+      searchHint: 'Symbol, Trick oder Geheimbund',
       today: DailyRevelationCard.today(DailyRevelationCard.vorhangPrinciples),
       practices: DailyPracticeCard.vorhangPractices,
       learnPhoto: wbToolPhoto('vorhang_lernen'),
       learnSub: 'Macht und Manipulation verstehen',
-      ways: [
+      links: [
+        WBTodayLink(
+          icon: Icons.fact_check,
+          label: 'Stimmt das?',
+          sub: 'Eine Behauptung prüfen',
+          onTap: () => go(const ClaimCheckScreen(world: WBWorld.vorhang)),
+        ),
+        WBTodayLink(
+          icon: Icons.article_outlined,
+          label: 'Neues',
+          sub: 'Artikel, Themen und Gespräche',
+          onTap: () => go(const WorldNewsScreen(world: WBWorld.vorhang)),
+        ),
+      ],
+      leadWays: [
         WBWay(
           photo: 'assets/hall/wide.webp',
           icon: Icons.menu_book_rounded,
           label: 'Bibliothek',
           sub: 'Verborgenes Wissen als Lehre',
-          onTap: () => Navigator.push<void>(
-            context,
-            MaterialPageRoute(
-              builder: (_) =>
-                  const LehreBibliothekScreen(world: WBWorld.vorhang),
-            ),
-          ),
+          onTap: () => go(const LehreBibliothekScreen(world: WBWorld.vorhang)),
         ),
         WBWay(
-          photo: wbToolPhoto('vorhang_detektor'),
-          icon: Icons.manage_search_rounded,
-          label: 'Manipulations-Detektor',
-          sub: 'Text prüfen, Druckmittel erkennen',
-          onTap: () => go(const ManipulationDetectorScreen()),
+          photo: wbToolPhoto('vorhang_netzwerke'),
+          icon: Icons.search,
+          label: 'Recherche',
+          sub: 'Suchen, Themenmappen, kurz erklärt',
+          onTap: research,
         ),
+      ],
+      ways: [
         WBWay(
           photo: wbToolPhoto('vorhang_decoder'),
           icon: Icons.visibility_outlined,
           label: 'Symbole',
           sub: 'Lexikon mit Herkunft und Bedeutung',
           onTap: () => go(const VorhangSymbolDecoderScreen()),
-        ),
-        WBWay(
-          photo: wbToolPhoto('vorhang_koerpersprache'),
-          icon: Icons.accessibility_new_rounded,
-          label: 'Körpersprache',
-          sub: 'Was Zeichen bedeuten können',
-          onTap: () => go(const KoerperspracheDecoderScreen()),
-        ),
-        WBWay(
-          photo: wbToolPhoto('vorhang_werkzeuge'),
-          icon: Icons.manage_search_rounded,
-          label: 'Werkzeuge',
-          sub: 'Tricks und Druckmittel erkennen',
-          onTap: () => go(
-            WBWayList(
-              world: WBWorld.vorhang,
-              title: 'Werkzeuge',
-              ways: (_) => [
-                WBWay(
-                  photo: 'assets/live/scene_zeitdruck.webp',
-                  icon: Icons.quiz,
-                  label: 'Durchschaut?',
-                  sub: 'Tricks aus dem Alltag erkennen',
-                  onTap: () => go(const SeeThroughScreen()),
-                ),
-                WBWay(
-                  photo: wbToolPhoto('vorhang_detektor'),
-                  icon: Icons.bar_chart_rounded,
-                  label: 'Muster der Quellen',
-                  sub: 'Welche Druckmittel eine Quelle oft nutzt',
-                  onTap: () => go(const QuellenMusterScreen()),
-                ),
-              ],
-            ),
-          ),
         ),
         WBWay(
           photo: 'assets/ghosts/oben.webp',
@@ -112,6 +99,13 @@ class VorhangHomeTab extends StatelessWidget {
           label: 'Versteckte Botschaften',
           sub: 'Disney: Filme, Logen, Club 33, Propaganda',
           onTap: () => go(const BotschaftenScreen()),
+        ),
+        WBWay(
+          photo: wbToolPhoto('vorhang_werkzeuge'),
+          icon: Icons.manage_search_rounded,
+          label: 'Werkzeuge',
+          sub: 'Detektor, Körpersprache, Gespräche üben',
+          onTap: () => go(const VorhangToolsScreen()),
         ),
         WBWay(
           photo: wbToolPhoto('materie_propaganda'),

@@ -611,9 +611,19 @@ void openMaterieTool(BuildContext context, String id, {String? query}) {
 
 /// Frame around an opened tool: tabs for related tools and "So geht's".
 class MaterieToolHost extends StatefulWidget {
-  const MaterieToolHost({super.key, required this.tile, this.tool, this.query});
+  const MaterieToolHost({
+    super.key,
+    required this.tile,
+    this.tool,
+    this.query,
+    this.world = WBWorld.materie,
+  });
 
   final MaterieToolTile tile;
+
+  /// World whose colours the tabs use; the tool pages of Vorhang and
+  /// Ursprung open in the same frame.
+  final WBWorld world;
   final String? tool;
   final String? query;
 
@@ -697,7 +707,7 @@ class _MaterieToolHostState extends State<MaterieToolHost> {
                       child: widget.tile.tools.length < 2
                           ? const SizedBox()
                           : WBTabs(
-                              world: WBWorld.materie,
+                              world: widget.world,
                               labels: [
                                 for (final t in widget.tile.tools) t.name,
                               ],

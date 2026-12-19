@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/daily_path_widget.dart';
 import '../../widgets/daily_practice_card.dart';
 import '../../widgets/daily_revelation_card.dart';
@@ -18,6 +19,9 @@ class WorldLearnHome extends StatefulWidget {
     required this.learnPhoto,
     required this.learnSub,
     required this.ways,
+    this.searchHint = 'Was möchtest du nachschlagen?',
+    this.links = const [],
+    this.leadWays = const [],
     this.learnFooter,
   });
 
@@ -27,7 +31,16 @@ class WorldLearnHome extends StatefulWidget {
   final String learnPhoto;
   final String learnSub;
 
-  /// The three ways after "Lernen".
+  /// Hint in the search field at the top.
+  final String searchHint;
+
+  /// Links under "Heute" after "Dein Tag".
+  final List<WBTodayLink> links;
+
+  /// Ways before "Lernen", for example Bibliothek and Recherche.
+  final List<WBWay> leadWays;
+
+  /// The ways after "Lernen".
   final List<WBWay> ways;
   final Widget? learnFooter;
 
@@ -71,7 +84,7 @@ class _WorldLearnHomeState extends State<WorldLearnHome> {
     final next = _next;
     return WBWorldHome(
       world: widget.world,
-      searchHint: 'Was möchtest du nachschlagen?',
+      searchHint: widget.searchHint,
       onRefresh: _load,
       todayTitle: widget.today.title,
       todayText: widget.today.body,
@@ -98,6 +111,7 @@ class _WorldLearnHomeState extends State<WorldLearnHome> {
             ),
           ),
         ),
+        ...widget.links,
         if (next != null)
           WBTodayLink(
             icon: Icons.play_circle_outline_rounded,
@@ -107,6 +121,7 @@ class _WorldLearnHomeState extends State<WorldLearnHome> {
           ),
       ],
       ways: [
+        ...widget.leadWays,
         WBWay(
           photo: widget.learnPhoto,
           icon: Icons.menu_book_rounded,
@@ -118,4 +133,26 @@ class _WorldLearnHomeState extends State<WorldLearnHome> {
       ],
     );
   }
+}
+
+/// A tab of a world as a page of its own, for a start page shown without
+/// its world screen (search results, preview pictures).
+class WorldTabPage extends StatelessWidget {
+  const WorldTabPage({
+    super.key,
+    required this.world,
+    required this.title,
+    required this.child,
+  });
+
+  final WBWorld world;
+  final String title;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => WBScaffold(
+        world: world,
+        appBar: WBGlassAppBar(world: world, title: title),
+        body: child,
+      );
 }

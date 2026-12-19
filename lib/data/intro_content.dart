@@ -130,7 +130,7 @@ const worldIntros = {
           'Was heute Nacht über dir zu sehen ist.'),
     ],
     mentor: 'Der Alchemist verbindet altes Wissen mit Wissenschaft.',
-    secondTab: ('Große Fragen', 'Fünf Ebenen tief, und du wählst den Weg'),
+    secondTab: ('Recherche', 'Große Fragen und deine eigene Frage'),
   ),
 };
 

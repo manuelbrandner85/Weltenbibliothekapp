@@ -10,7 +10,9 @@ import '../../widgets/favorite_button.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb_section_header.dart';
+import '../../widgets/global_search_sheet.dart';
 import '../materie/kaninchenbau/kaninchenbau_screen.dart';
+import '../wissen/wissen_screen.dart';
 import 'welt_live_chat_screen.dart';
 
 // Shown while nothing was read much: whole questions, so a tap leads to
@@ -30,12 +32,30 @@ const _topics = {
     'Warum träumen wir?',
     'Woher kommt die Numerologie?',
   ],
+  WBWorld.vorhang: [
+    'Wie arbeitet Propaganda?',
+    'Was bedeutet das Auge in der Pyramide?',
+    'Was zeigte das Milgram-Experiment?',
+    'Wie erkennt man ein gefälschtes Foto?',
+    'Welche Tricks nutzt Werbung?',
+  ],
+  WBWorld.ursprung: [
+    'Wer baute Göbekli Tepe?',
+    'Woher kommt die Sprache?',
+    'Was wissen Naturvölker über Heilpflanzen?',
+    'Was ist Bewusstsein?',
+    'Wie alt sind die ältesten Höhlenbilder?',
+  ],
 };
+
+/// Worlds whose new articles can be announced; the server keeps the
+/// subscriptions only for these.
+const _alerts = {WBWorld.materie, WBWorld.energie};
 
 class WorldNewsScreen extends StatefulWidget {
   const WorldNewsScreen({super.key, required this.world});
 
-  /// Materie or Energie.
+  /// World whose articles, topics and chat are shown.
   final WBWorld world;
 
   @override
@@ -57,6 +77,7 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
   void initState() {
     super.initState();
     _load();
+    if (!_alerts.contains(widget.world)) return;
     _subscriptions.isSubscribed(_realm).then((v) {
       if (mounted) setState(() => _subscribed = v);
     });
@@ -95,15 +116,20 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
   void _go(Widget screen) =>
       Navigator.push<void>(context, MaterialPageRoute(builder: (_) => screen));
 
-  void _openChat() => _go(
-        WeltLiveChatScreen(
-          world: widget.world == WBWorld.materie
-              ? WBWorld.materie
-              : WBWorld.energie,
-        ),
-      );
+  void _openChat() => _go(WeltLiveChatScreen(world: widget.world));
 
-  void _openTopic(String topic) => _go(KaninchenbauScreen(initialTopic: topic));
+  /// Each world researches in its own way: Vorhang searches the whole app,
+  /// Ursprung asks the library, Materie and Energie dig in the research.
+  void _openTopic(String topic) {
+    switch (widget.world) {
+      case WBWorld.vorhang:
+        GlobalSearchSheet.open(context, frage: topic);
+      case WBWorld.ursprung:
+        _go(WissenScreen(welt: 'ursprung', frage: topic));
+      default:
+        _go(KaninchenbauScreen(initialTopic: topic));
+    }
+  }
 
   Future<void> _openArticle(Map<String, dynamic> a) async {
     final uri = Uri.tryParse('${a['url'] ?? ''}');
@@ -182,7 +208,8 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
   @override
   Widget build(BuildContext context) {
     final accent = context.wb.palette(widget.world).primary;
-    final topics = _trending.isEmpty ? _topics[widget.world]! : _trending;
+    final topics = _trending.isEmpty ? (_topics[widget.world] ?? const <String>[])
+        : _trending;
     return WBSubPage(
       world: widget.world,
       title: 'Neues',
@@ -191,7 +218,8 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
         Row(
           children: [
             const Expanded(child: WbSectionHeader(label: 'Artikel')),
-            IconButton(
+            if (_alerts.contains(widget.world))
+              IconButton(
               tooltip: _subscribed
                   ? 'Nicht mehr benachrichtigen'
                   : 'Bei neuen Artikeln benachrichtigen',

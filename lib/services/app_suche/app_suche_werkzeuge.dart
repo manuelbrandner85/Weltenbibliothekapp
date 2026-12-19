@@ -60,6 +60,7 @@ import '../../screens/ursprung/tools/breathmaster_screen.dart';
 import '../../screens/ursprung/tools/gateway_room_screen.dart';
 import '../../screens/ursprung/tools/reality_architect_screen.dart';
 import '../../screens/ursprung/tools/rv_trainer_screen.dart';
+import '../../screens/ursprung/tools/ursprung_tools.dart';
 import '../../screens/ursprung/ursprung_research_tab.dart';
 import '../../screens/ursprung/ursprung_timeline_screen.dart';
 import '../../screens/ursprung/wortlinie_screen.dart';
@@ -74,6 +75,7 @@ import '../../screens/vorhang/see_through_screen.dart';
 import '../../screens/vorhang/tools/koerpersprache_decoder_screen.dart';
 import '../../screens/research/timeline_screen.dart';
 import '../../screens/vorhang/tools/power_tools.dart';
+import '../../screens/vorhang/tools/vorhang_tools.dart';
 import '../../screens/vorhang/unseen/unseen_screen.dart';
 import '../../screens/vorhang/vorhang_map_tab.dart';
 import '../../screens/vorhang/vorhang_symbol_decoder_screen.dart';
@@ -302,6 +304,10 @@ List<SuchTreffer> _vorhang() => [
           'Muster der Quellen',
           'Welche Druckmittel eine Quelle oft nutzt',
           () => const QuellenMusterScreen()),
+      _w('vorhang', 'Werkzeuge', 'Detektor, Körpersprache, Gespräche üben',
+          () => const VorhangToolsScreen(), 'Übungen'),
+      _w('vorhang', 'Neues in Vorhang', 'Artikel, Themen und Gespräche',
+          () => const WorldNewsScreen(world: WBWorld.vorhang), 'Neuigkeiten'),
       _w('vorhang', 'Übernatürliches', 'Spukorte, Nahtod, Geister der Völker',
           () => const UnseenScreen(), 'Gespenster'),
       _w('vorhang', 'Versteckte Botschaften', 'Filme, Logen, Propaganda',
@@ -325,6 +331,10 @@ List<SuchTreffer> _ursprung() => [
           'Geheimakten'),
       _w('ursprung', 'Große Fragen', 'Fünf Ebenen, und du wählst den Weg',
           () => const _FragenSeite(), 'Kaninchenbau Bewusstseins-Atlas Rätsel'),
+      _w('ursprung', 'Werkzeuge', 'Atem, Klang, Wahrnehmung, Wörter',
+          () => const UrsprungToolsScreen(), 'Übungen'),
+      _w('ursprung', 'Neues in Ursprung', 'Artikel, Themen und Gespräche',
+          () => const WorldNewsScreen(world: WBWorld.ursprung), 'Neuigkeiten'),
       _w('ursprung', 'Deine Spurenkarte', 'Dein Weg durch die großen Fragen',
           () => const SpurenkarteScreen(), 'Notizen'),
       _w('ursprung', 'Muster der Planeten', 'Der Fünfstern der Venus',

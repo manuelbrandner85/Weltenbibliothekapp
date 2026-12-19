@@ -136,14 +136,6 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
           onTap: () => _go(const VerstehenScreen()),
         ),
         WBWay(
-          photo: wbToolPhoto('materie_faelle'),
-          icon: Icons.article_outlined,
-          label: 'Akten',
-          sub: 'Geheime Orte, Medizin, Tesla, Deutschland',
-          onTap: () => _go(const AktenUebersichtScreen(
-              world: WBWorld.materie, title: 'Akten', bereiche: aktenMaterie)),
-        ),
-        WBWay(
           photo: wbToolPhoto('materie_netz'),
           icon: Icons.hub_rounded,
           label: 'Verflechtungen',
@@ -199,6 +191,14 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
           label: 'Werkzeuge',
           sub: 'Eine Sache selbst prüfen',
           onTap: () => _go(const OsintToolsHub()),
+        ),
+        WBWay(
+          photo: wbToolPhoto('materie_faelle'),
+          icon: Icons.article_outlined,
+          label: 'Akten',
+          sub: 'Geheime Orte, Medizin, Tesla, Deutschland',
+          onTap: () => _go(const AktenUebersichtScreen(
+              world: WBWorld.materie, title: 'Akten', bereiche: aktenMaterie)),
         ),
         WBWay(
           photo: wbToolPhoto('materie_lesezeichen'),

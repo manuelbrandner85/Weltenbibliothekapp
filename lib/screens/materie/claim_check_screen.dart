@@ -238,7 +238,20 @@ class _OriginalSourcesViewState extends State<OriginalSourcesView> {
 }
 
 /// Claims to tap on an empty page.
-const claimExamples = [
+const claimExamples = <WBWorld, List<String>>{
+  WBWorld.materie: _materieExamples,
+  WBWorld.vorhang: _vorhangExamples,
+};
+
+const _vorhangExamples = [
+  'Unterschwellige Werbung steuert, was wir kaufen',
+  'Das Milgram-Experiment wurde gefälscht',
+  'Disney versteckt Botschaften in Filmen',
+  'Die Mondlandung wurde im Studio gedreht',
+  'Wir nutzen nur zehn Prozent unseres Gehirns',
+];
+
+const _materieExamples = [
   'Handystrahlung macht Krebs',
   'Alles gehört BlackRock',
   'Agenda 2030 schafft das Eigentum ab',
@@ -247,7 +260,10 @@ const claimExamples = [
 ];
 
 class ClaimCheckScreen extends StatefulWidget {
-  const ClaimCheckScreen({super.key});
+  const ClaimCheckScreen({super.key, this.world = WBWorld.materie});
+
+  /// World whose colours and examples the page uses.
+  final WBWorld world;
 
   @override
   State<ClaimCheckScreen> createState() => _ClaimCheckScreenState();
@@ -267,7 +283,7 @@ class _ClaimCheckScreenState extends State<ClaimCheckScreen> {
 
   @override
   Widget build(BuildContext context) => WBSubPage(
-        world: WBWorld.materie,
+        world: widget.world,
         title: 'Stimmt das?',
         children: [
           TextField(
@@ -297,7 +313,7 @@ class _ClaimCheckScreenState extends State<ClaimCheckScreen> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final b in claimExamples)
+                for (final b in claimExamples[widget.world] ?? _materieExamples)
                   ActionChip(
                     label: Text(b),
                     labelStyle: const TextStyle(color: Colors.white70),

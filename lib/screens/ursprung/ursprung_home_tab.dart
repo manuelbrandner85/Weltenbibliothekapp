@@ -11,20 +11,15 @@ import '../../widgets/wb/wb_world_home.dart';
 import '../shared/akten/akten_screen.dart';
 import '../shared/erklaert/erklaert_screen.dart';
 import '../shared/world_learn_home.dart';
+import '../shared/world_news_screen.dart';
 import '../shared/world_saved_screen.dart';
-import 'quantenphysik_screen.dart';
-import 'tools/breath_hold_timer_screen.dart';
-import 'tools/breathmaster_screen.dart';
-import 'tools/gateway_room_screen.dart';
 import 'tools/origin_tools.dart';
-import 'tools/reality_architect_screen.dart';
-import 'tools/rv_trainer_screen.dart';
+import 'tools/ursprung_tools.dart';
+import 'ursprung_research_tab.dart';
 import 'ursprung_timeline_screen.dart';
-import 'nature_place_screen.dart';
 import 'alte_texte_screen.dart';
 import 'heilkunde/heilkunde_screen.dart';
 import 'draussen_screen.dart';
-import 'wortlinie_screen.dart';
 import '../shared/lehre_screens.dart';
 
 /// Start page of the world Ursprung.
@@ -42,6 +37,17 @@ class UrsprungHomeTab extends StatelessWidget {
     void list(String title, List<WBWay> ways) => go(
           WBWayList(world: WBWorld.ursprung, title: title, ways: (_) => ways),
         );
+    void research() {
+      final switchTab = onSwitchTab;
+      switchTab == null
+          ? go(const WorldTabPage(
+              world: WBWorld.ursprung,
+              title: 'Recherche',
+              child: UrsprungResearchTab(),
+            ))
+          : switchTab(1);
+    }
+
     WBWay erklaert(ErklaertBereich b, String photo, IconData icon) => WBWay(
           photo: photo,
           icon: icon,
@@ -52,82 +58,44 @@ class UrsprungHomeTab extends StatelessWidget {
         );
     return WorldLearnHome(
       world: WBWorld.ursprung,
+      searchHint: 'Kultur, Ort oder große Frage',
       today: DailyRevelationCard.today(DailyRevelationCard.ursprungInsights),
       practices: DailyPracticeCard.ursprungPractices,
       learnPhoto: wbToolPhoto('ursprung_lernen'),
       learnSub: 'Alle Module, frei zu öffnen',
       learnFooter: const _Sources(),
-      ways: [
+      links: [
+        WBTodayLink(
+          icon: Icons.place_outlined,
+          label: 'Draußen, jetzt',
+          sub: 'Wetter, Himmel und Arten bei dir',
+          onTap: () => go(const DraussenScreen()),
+        ),
+        WBTodayLink(
+          icon: Icons.article_outlined,
+          label: 'Neues',
+          sub: 'Artikel, Themen und Gespräche',
+          onTap: () => go(const WorldNewsScreen(world: WBWorld.ursprung)),
+        ),
+      ],
+      leadWays: [
         WBWay(
           photo: 'assets/hall/wide.webp',
           icon: Icons.menu_book_rounded,
           label: 'Bibliothek',
           sub: 'Verborgenes Wissen als Lehre',
-          onTap: () => Navigator.push<void>(
-            context,
-            MaterialPageRoute(
-              builder: (_) =>
-                  const LehreBibliothekScreen(world: WBWorld.ursprung),
-            ),
-          ),
+          onTap: () =>
+              go(const LehreBibliothekScreen(world: WBWorld.ursprung)),
         ),
         WBWay(
-          photo: wbToolPhoto('ursprung_uebungen'),
-          icon: Icons.self_improvement_rounded,
-          label: 'Übungen',
-          sub: 'Atem, Klang, Wahrnehmung',
-          onTap: () => list('Übungen', [
-            WBWay(
-              photo: 'assets/live/nature_wald.webp',
-              icon: Icons.forest,
-              label: 'Naturorte',
-              sub: 'Wald, Meer, Moor und Höhle hören',
-              onTap: () => go(const NaturePlacesScreen()),
-            ),
-            WBWay(
-              photo: 'assets/live/nature_bergsee.webp',
-              icon: Icons.place_outlined,
-              label: 'Draußen, jetzt',
-              sub: 'Wetter, Himmel und Arten bei dir',
-              onTap: () => go(const DraussenScreen()),
-            ),
-            WBWay(
-              photo: wbToolPhoto('ursprung_gateway'),
-              icon: Icons.door_sliding_outlined,
-              label: 'Gateway-Kammer',
-              sub: 'Geführte Meditation mit zwei Tönen',
-              onTap: () => go(const GatewayRoomScreen()),
-            ),
-            WBWay(
-              photo: wbToolPhoto('ursprung_atem'),
-              icon: Icons.air_rounded,
-              label: 'Atemmeister',
-              sub: 'Vier Atemübungen mit Anleitung',
-              onTap: () => go(const BreathmasterScreen()),
-            ),
-            WBWay(
-              photo: wbToolPhoto('ursprung_co2'),
-              icon: Icons.timer_outlined,
-              label: 'Atem anhalten',
-              sub: 'Training mit Bestzeit und Verlauf',
-              onTap: () => go(const BreathHoldTimerScreen()),
-            ),
-            WBWay(
-              photo: wbToolPhoto('ursprung_realitaet'),
-              icon: Icons.architecture,
-              label: 'Realitäts-Architekt',
-              sub: 'Ein Ziel in sechs Schritten vorstellen',
-              onTap: () => go(const RealityArchitectScreen()),
-            ),
-            WBWay(
-              photo: wbToolPhoto('ursprung_rv'),
-              icon: Icons.visibility_outlined,
-              label: 'Fernwahrnehmung',
-              sub: 'Verborgene Bilder erspüren und auflösen',
-              onTap: () => go(const RvTrainerScreen()),
-            ),
-          ]),
+          photo: wbToolPhoto('ursprung_entdecken'),
+          icon: Icons.search,
+          label: 'Recherche',
+          sub: 'Große Fragen und deine eigene Frage',
+          onTap: research,
         ),
+      ],
+      ways: [
         WBWay(
           photo: wbToolPhoto('ursprung_planet'),
           icon: Icons.public_rounded,
@@ -177,19 +145,9 @@ class UrsprungHomeTab extends StatelessWidget {
         ),
         WBWay(
           photo: wbToolPhoto('ursprung_zeitleiste'),
-          icon: Icons.article_outlined,
-          label: 'Akten',
-          sub: 'Versunkene Welten, verborgene Religion, Vorsorge',
-          onTap: () => go(const AktenUebersichtScreen(
-              world: WBWorld.ursprung,
-              title: 'Akten',
-              bereiche: aktenUrsprung)),
-        ),
-        WBWay(
-          photo: wbToolPhoto('ursprung_entdecken'),
           icon: Icons.explore_outlined,
           label: 'Entdecken',
-          sub: 'Zeitleiste und Physik',
+          sub: 'Zeitleiste und alte Texte',
           onTap: () => list('Entdecken', [
             WBWay(
               photo: wbToolPhoto('ursprung_zeitleiste'),
@@ -205,21 +163,24 @@ class UrsprungHomeTab extends StatelessWidget {
               sub: 'Urtext und Übersetzung, Wort für Wort',
               onTap: () => go(const AlteTexteScreen()),
             ),
-            WBWay(
-              photo: wbToolPhoto('ursprung_sprachen'),
-              icon: Icons.account_tree_outlined,
-              label: 'Ursprungs-Linie',
-              sub: 'Woher ein Wort kommt',
-              onTap: () => go(const WortlinieScreen()),
-            ),
-            WBWay(
-              photo: wbToolPhoto('ursprung_quanten'),
-              icon: Icons.blur_on_rounded,
-              label: 'Quantenphysik',
-              sub: 'Doppelspalt, Tunneln und Unschärfe ausprobieren',
-              onTap: () => go(const QuantenphysikScreen()),
-            ),
           ]),
+        ),
+        WBWay(
+          photo: wbToolPhoto('ursprung_uebungen'),
+          icon: Icons.self_improvement_rounded,
+          label: 'Werkzeuge',
+          sub: 'Atem, Klang, Wahrnehmung, Wörter',
+          onTap: () => go(const UrsprungToolsScreen()),
+        ),
+        WBWay(
+          photo: wbToolPhoto('ursprung_rv'),
+          icon: Icons.article_outlined,
+          label: 'Akten',
+          sub: 'Versunkene Welten, verborgene Religion, Vorsorge',
+          onTap: () => go(const AktenUebersichtScreen(
+              world: WBWorld.ursprung,
+              title: 'Akten',
+              bereiche: aktenUrsprung)),
         ),
         WBWay(
           photo: wbToolPhoto('energie_gespeichert'),

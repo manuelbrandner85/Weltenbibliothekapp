@@ -1,6 +1,6 @@
-// "Große Fragen", the second tab of Ursprung. The questions are part of the
-// app, so they are the same with and without a connection; topics an admin
-// added in ursprung_topics follow below them.
+// "Recherche", the second tab of Ursprung: your own question, the
+// "Große Fragen" and topics an admin added in ursprung_topics. The questions
+// are part of the app, so they are the same with and without a connection.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -89,7 +89,7 @@ class _UrsprungResearchTabState extends State<UrsprungResearchTab> {
     final anderswo = fragenAnderswo.where(verweisGibtEs).toList();
     return RestrictionGate(
       scope: 'research_tools',
-      toolLabel: 'Große Fragen',
+      toolLabel: 'Recherche',
       child: RefreshIndicator(
         onRefresh: _lade,
         child: ListView(
@@ -97,15 +97,15 @@ class _UrsprungResearchTabState extends State<UrsprungResearchTab> {
           padding: EdgeInsets.fromLTRB(kWBMargin, 16, kWBMargin,
               110 + MediaQuery.paddingOf(context).bottom),
           children: [
-            const Text('Große Fragen',
+            const Text('Recherche',
                 style: TextStyle(
                     color: Colors.white,
                     fontSize: 24,
                     fontWeight: FontWeight.w600)),
             const SizedBox(height: 6),
             const Text(
-                'Jede Frage hat fünf Ebenen. Nach jeder entscheidest du, wohin '
-                'du weitergehst.',
+                'Stell deine eigene Frage oder geh einer der großen Fragen '
+                'nach.',
                 style: erklaertText),
             const SizedBox(height: 14),
             TextField(
@@ -146,6 +146,11 @@ class _UrsprungResearchTabState extends State<UrsprungResearchTab> {
               icon: Icons.timeline_rounded,
               onTap: () => _auf(const SpurenkarteScreen()),
             ),
+            const WissenTitel('Große Fragen'),
+            const Text(
+                'Jede Frage hat fünf Ebenen. Nach jeder entscheidest du, wohin '
+                'du weitergehst.',
+                style: erklaertSub),
             for (final f in grosseFragen)
               BildZeile(
                 titel: f.titel,

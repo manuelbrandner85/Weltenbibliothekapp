@@ -14,6 +14,7 @@ import 'package:weltenbibliothek/services/karten_daten_service.dart';
 import 'package:weltenbibliothek/widgets/karten/karten_tab.dart';
 import 'package:weltenbibliothek/widgets/karten/karten_welten.dart';
 import 'package:weltenbibliothek/data/vorhang_power_centers.dart';
+import 'package:weltenbibliothek/screens/ursprung/ursprung_map_tab.dart';
 import 'package:weltenbibliothek/theme/wb_cinematic_tokens.dart';
 
 import 'werkstatt/shot.dart';
@@ -124,6 +125,16 @@ void main() {
         vorher: (t) async {
       await t.tap(find.byTooltip('Verbindungen zeigen'));
     });
+  });
+
+  testWidgets('Ursprung map with filters and files', (tester) async {
+    await _shot(
+        tester,
+        'karte_ursprung',
+        const Scaffold(
+          backgroundColor: Color(0xFF070606),
+          body: UrsprungMapTab(vorschau: true),
+        ));
   });
 
   testWidgets('time slider', (tester) async {
