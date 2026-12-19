@@ -1,15 +1,281 @@
 // setState is called from an extension of the same State class.
 // ignore_for_file: invalid_use_of_protected_member
-part of '../energie_live_chat_screen.dart';
+part of '../welt_live_chat_screen.dart';
 
-extension _Widgets2 on _EnergieLiveChatScreenState {
+extension _Widgets2 on _WeltLiveChatScreenState {
+  // 🆕 SELECT MENTION
+  void _selectMention(String username) {
+    final text = _messageController.text;
+    final cursorPos = _messageController.selection.baseOffset;
+    final beforeCursor = text.substring(0, cursorPos);
+    final afterCursor = text.substring(cursorPos);
+
+    final words = beforeCursor.split(' ');
+    if (words.isNotEmpty) {
+      words[words.length - 1] = '@$username ';
+      final newText = words.join(' ') + afterCursor;
+      _messageController.text = newText;
+      _messageController.selection = TextSelection.fromPosition(
+        TextPosition(offset: words.join(' ').length),
+      );
+    }
+
+    if (mounted) {
+      setState(() {
+        _showMentionPicker = false;
+        _mentionSuggestions = [];
+      });
+    }
+  }
+
+  // ✅ SYNC REACTION via Cloudflare API (called after local state update)
+  Future<void> _syncReactionToApi(
+      String messageId, String emoji, bool isAdding) async {
+    if (_isPreview) return;
+    try {
+      if (isAdding) {
+        await _api.addReaction(
+          messageId: messageId,
+          emoji: emoji,
+          username: _username,
+          userId: _userId,
+        );
+      } else {
+        await _api.removeReaction(
+          messageId: messageId,
+          emoji: emoji,
+          username: _username,
+          userId: _userId,
+        );
+      }
+    } catch (e) {
+      if (kDebugMode) debugPrint('❌ syncReaction API error: $e');
+    }
+  }
+
+  void _scrollToBottom() {
+    // Wait for the next frame so the ListView has measured the new items
+    // before jumping — avoids a race where maxScrollExtent is still stale.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_scrollController.hasClients) return;
+      _scrollController.animateTo(
+        _scrollController.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    });
+    if (mounted) {
+      setState(() {
+        _isAtBottom = true;
+        _newMessagesCount = 0;
+      });
+    }
+    // ✨ Batch-2.3: User sieht das Ende → Receipt bumpen.
+    _markRoomRead();
+  }
+
+  /// Who is typing, as one line in the input bar. Shown while the keyboard
+  /// hides the header with the typing bubbles.
+  Widget _buildInlineTypingLine() {
+    final others = _typingUsers.where((u) => u != _username).toList();
+    if (others.isEmpty) return const SizedBox.shrink();
+    final text = others.length == 1
+        ? '${others[0]} tippt...'
+        : others.length == 2
+            ? '${others[0]} und ${others[1]} tippen...'
+            : '${others.length} Personen tippen...';
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      margin: const EdgeInsets.only(bottom: 8),
+      decoration: WBBoxDecoration(
+        world: widget.world,
+        color: Colors.black.withValues(alpha: 0.3),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: 20,
+            height: 20,
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+              valueColor: AlwaysStoppedAnimation<Color>(_blue),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              text,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: Colors.white70,
+                fontSize: 14,
+                fontStyle: FontStyle.italic,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMessageInput(bool headersHidden) {
+    // Sits inside ChatFloatingBar (glass, rounded, world accent).
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // ⌨️ TYPING INDICATOR (header is hidden while typing)
+          if (headersHidden) _buildInlineTypingLine(),
+          // ✨ MOOD PICKER
+          if (_showMoodPicker) _buildMoodPickerRow(),
+          // Feature #17: Smart replies
+          _buildSmartRepliesRow(_red),
+          // 🆕 REPLY PREVIEW
+          _buildReplyPreview(),
+          // 🆕 MENTION AUTO-COMPLETE
+          if (_showMentionPicker)
+            MentionAutoComplete(
+              suggestions: _mentionSuggestions,
+              onSelectUser: _selectMention,
+              accentColor: _blue,
+            ),
+
+          // 🎤 Voice message on its way: progress or "Nochmal senden".
+          VoiceSendStatusBar(sender: _voiceSender),
+          // 🚩 v5.44.4 Phase 2: MessageBarV2 hinter FeatureFlag (default OFF)
+          if (FeatureFlags.instance.getSync(FeatureFlag.newMessageBar))
+            MessageBarV2(
+              world: _w,
+              controller: _messageController,
+              focusNode: _inputFocusNode,
+              onSendText: _sendMessage,
+              onAttachImage: _showAttachmentSheet,
+              onAttachVoice: _openVoiceRecorder,
+              isRecordingVoice: false,
+              // ✨ v5.44.7: Smart-Reply-Vorschlaege aus letzter Fremd-Nachricht
+              smartReplySuggestions: _computeSmartReplies(),
+              onSmartReplyTap: (text) {
+                _messageController.text = text;
+                _messageController.selection = TextSelection.fromPosition(
+                  TextPosition(offset: text.length),
+                );
+              },
+            )
+          else
+            // ─── MESSAGE INPUT ROW (Telegram-Style: kompakt, "+" öffnet Anhänge) ───
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                // ➕ ATTACH-BUTTON (öffnet BottomSheet mit Bild/Mood/Avatar)
+                CompactIconButton(
+                  icon: Icons.add_rounded,
+                  world: _w,
+                  color: _blue,
+                  tooltip: 'Bild, Foto, Stimmung oder Avatar',
+                  onPressed: _showAttachmentSheet,
+                ),
+                CompactIconButton(
+                  icon: Icons.build_rounded,
+                  world: _w,
+                  color: _blue,
+                  outlined: false,
+                  background: Colors.transparent,
+                  tooltip: 'Werkzeuge: Würfel, Umfrage und mehr',
+                  onPressed: _useTool,
+                ),
+
+                // ✨ EMOJI-PICKER (inline)
+                ChatEmojiPickerButton(
+                  onSelected: _insertEmoji,
+                  color: _isEnergie ? const Color(0xFFBB86FC) : _red,
+                ),
+
+                // ✍️ TEXT-INPUT (kompakt: startet einzeilig, wächst max. 5 Zeilen)
+                Expanded(
+                  child: TextField(
+                    controller: _messageController,
+                    focusNode: _inputFocusNode,
+                    onTap: () {
+                      if (!_isInputFocused && mounted) {
+                        setState(() => _isInputFocused = true);
+                      }
+                    },
+                    style: const TextStyle(color: Colors.white),
+                    minLines: 1,
+                    maxLines: 5,
+                    maxLength: 2000,
+                    textInputAction: TextInputAction.newline,
+                    decoration: InputDecoration(
+                      hintText: 'Nachricht',
+                      hintStyle: TextStyle(
+                          color:
+                              _isEnergie ? Colors.white38 : Colors.grey[600]),
+                      filled: true,
+                      fillColor: _isEnergie
+                          ? Colors.white.withValues(alpha: 0.13)
+                          : const Color(0x66000000),
+                      border: WBInsetBorder(
+                        borderRadius: BorderRadius.circular(20),
+                        borderSide: BorderSide.none,
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 10,
+                      ),
+                      isDense: true,
+                      // Zeichenzähler nur wenn User näher ans Limit kommt
+                      counterText: _messageController.text.length > 1800
+                          ? '${_messageController.text.length}/2000'
+                          : '',
+                      counterStyle:
+                          const TextStyle(color: Colors.orange, fontSize: 12),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 4),
+
+                // ➤ SEND / MIC BUTTON (swap bei Text-Eingabe)
+                CompactIconButton(
+                  icon: _hasText ? Icons.send_rounded : Icons.mic_none_rounded,
+                  world: _w,
+                  color: _hasText ? _red : _blue,
+                  filled: true,
+                  outlined: false,
+                  tooltip: _hasText
+                      ? 'Senden (lange drücken: später senden)'
+                      : 'Sprachnachricht aufnehmen',
+                  onPressed: _isSending
+                      ? null
+                      : (_hasText ? _sendMessage : _openVoiceRecorder),
+                  onLongPress: _hasText ? _showScheduleMessageDialog : null,
+                  child: _isSending
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2,
+                          ),
+                        )
+                      : null,
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+
   /// Telegram-Style Attach-Menü: Bild / Mood / Avatar hinter "+"-Button.
   /// Spart horizontal Platz im Input, damit der Hint-Text nicht mehr umbricht.
   void _showAttachmentSheet() {
     FocusScope.of(context).unfocus();
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF161319),
+      backgroundColor: _panelBg,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -25,7 +291,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                   _attachOption(
                     icon: Icons.image,
                     label: 'Bild',
-                    color: const Color(0xFFA951FB),
+                    color: _blue,
                     onTap: () {
                       Navigator.pop(ctx);
                       _pickAndUploadImage();
@@ -34,7 +300,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                   _attachOption(
                     icon: Icons.photo_camera,
                     label: 'Kamera',
-                    color: const Color(0xFFA951FB),
+                    color: _blue,
                     onTap: () {
                       Navigator.pop(ctx);
                       _pickAndUploadImage(source: ImageSource.camera);
@@ -43,7 +309,9 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                   _attachOption(
                     icon: Icons.mood,
                     label: 'Stimmung',
-                    color: const Color(0xFFBB86FC),
+                    color: _isEnergie
+                        ? const Color(0xFFBB86FC)
+                        : const Color(0xFFFFB300),
                     onTap: () {
                       Navigator.pop(ctx);
                       if (mounted) {
@@ -54,7 +322,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                   _attachOption(
                     icon: Icons.face,
                     label: 'Avatar',
-                    color: const Color(0xFF6A5ACD),
+                    color: _isEnergie ? const Color(0xFF6A5ACD) : _red,
                     onTap: () {
                       Navigator.pop(ctx);
                       _showAvatarPicker();
@@ -107,206 +375,8 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
     );
   }
 
-  // ✨ Batch-1: Emoji-Insert an aktueller Caret-Position.
-  void _insertEmoji(String emoji) {
-    final text = _messageController.text;
-    final sel = _messageController.selection;
-    final insertAt = sel.isValid ? sel.start : text.length;
-    final newText =
-        text.replaceRange(insertAt, sel.isValid ? sel.end : text.length, emoji);
-    _messageController.value = TextEditingValue(
-      text: newText,
-      selection: TextSelection.collapsed(offset: insertAt + emoji.length),
-    );
-  }
-
-  // 📜 Scroll to bottom helper (unconditional — für Send-Action & Room-Wechsel)
-  void _scrollToBottom() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !_scrollController.hasClients) return;
-      _scrollController.animateTo(
-        _scrollController.position.maxScrollExtent,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeOut,
-      );
-    });
-    if (mounted) {
-      setState(() {
-        _isAtBottom = true;
-        _newMessagesCount = 0;
-      });
-    }
-    // ✨ Batch-2.3: User sieht das Ende → Receipt bumpen.
-    _markRoomRead();
-  }
-
-  // ✨ Batch-1: Nur scrollen wenn User ohnehin am Ende ist, sonst Counter erhöhen.
-  void _scrollToBottomIfAtEnd() {
-    if (_isAtBottom) {
-      _scrollToBottom();
-    }
-  }
-
-  // ✨ Batch-1: Scroll-Listener — trackt at-bottom + triggert Pagination oben.
-  void _onScroll() {
-    if (!_scrollController.hasClients) return;
-    final pos = _scrollController.position;
-    final distFromBottom = pos.maxScrollExtent - pos.pixels;
-    final nowAtBottom = distFromBottom < 80;
-    if (nowAtBottom != _isAtBottom) {
-      setState(() {
-        _isAtBottom = nowAtBottom;
-        if (nowAtBottom) _newMessagesCount = 0;
-      });
-    }
-    // Am oberen Ende → ältere Nachrichten laden (Pagination).
-    if (pos.pixels <= 120 &&
-        _hasMoreOlder &&
-        !_loadingOlder &&
-        _messages.isNotEmpty) {
-      _loadOlderMessages();
-    }
-  }
-
-  // 🔴 SUPABASE REALTIME: Subscribe to live chat updates
-  void _subscribeToRoom(String roomId) {
-    _realtimeChannel?.unsubscribe();
-    _reconnecting = true;
-    _realtimeChannel = SupabaseChatService.instance.subscribeToRoom(
-      roomId,
-      onMessage: (newMsg) {
-        if (!mounted) return;
-        // Raum-Wechsel-Guard: Events die noch vom alten Raum kommen ignorieren
-        final msgRoom = newMsg['room_id']?.toString();
-        if (msgRoom != null && msgRoom != _fullRoomId) return;
-        if (_reconnecting) {
-          setState(() => _reconnecting = false);
-        }
-        // Primärer Check via ID; sekundärer Check via username+content+Zeit
-        // fängt den Race-Condition-Fall ab wo Realtime vor Server-Antwort ankommt.
-        final newId = newMsg['id']?.toString();
-        final newContent =
-            (newMsg['message'] ?? newMsg['content'] ?? '').toString();
-        final newUser = newMsg['username']?.toString() ?? '';
-        final newCreated = newMsg['created_at']?.toString() ?? '';
-        final exists = _messages.any((m) {
-          if (newId != null && m['id']?.toString() == newId) return true;
-          final mContent = (m['message'] ?? m['content'] ?? '').toString();
-          final mUser = m['username']?.toString() ?? '';
-          final mCreated = m['created_at']?.toString() ?? '';
-          return mUser == newUser &&
-              mContent == newContent &&
-              mCreated.isNotEmpty &&
-              newCreated.isNotEmpty &&
-              (mCreated == newCreated ||
-                  (DateTime.tryParse(mCreated) != null &&
-                      DateTime.tryParse(newCreated) != null &&
-                      DateTime.parse(mCreated)
-                              .difference(DateTime.parse(newCreated))
-                              .inSeconds
-                              .abs() <
-                          2));
-        });
-        if (!exists) {
-          final isOwn = (newMsg['username']?.toString() == _username) ||
-              (newMsg['user_id']?.toString() == _userId);
-          setState(() {
-            _messages.add(newMsg);
-            if (!_isAtBottom && !isOwn) _newMessagesCount++;
-          });
-          if (!isOwn) {
-            HapticFeedbackService().messageReceived();
-            final text =
-                (newMsg['message'] ?? newMsg['content'] ?? '').toString();
-            if (_username.isNotEmpty &&
-                MentionNotificationService.containsMention(text, _username)) {
-              MentionNotificationService.instance.notifyMention(
-                fromUsername: (newMsg['username'] ?? 'Unbekannt').toString(),
-                roomLabel: 'Energie',
-                snippet: text.length > 80 ? '${text.substring(0, 77)}…' : text,
-              );
-            }
-            // Feature #17: Smart-Replies nur regenerieren wenn der User sie
-            // GERADE NICHT angetippt hat — flackerten vorher pro Fremd-Msg.
-            // Bundle 5.6: Lass die alte Liste stehen wenn _replyingTo aktiv
-            // ist oder Input-Feld fokussiert.
-            if (mounted && _replyingTo == null && !_inputFocusNode.hasFocus) {
-              setState(() => _smartReplies =
-                  _EnergieLiveChatScreenState._generateSmartReplies(text));
-            }
-          }
-          _scrollToBottomIfAtEnd();
-        }
-      },
-      onUpdate: (updatedMsg) {
-        if (!mounted) return;
-        final id = updatedMsg['id']?.toString();
-        if (id == null) return;
-        // Soft-Delete: is_deleted=true → aus lokaler Liste entfernen
-        if (updatedMsg['is_deleted'] == true) {
-          setState(
-              () => _messages.removeWhere((m) => m['id']?.toString() == id));
-          return;
-        }
-        final idx = _messages.indexWhere((m) => m['id']?.toString() == id);
-        if (idx >= 0) {
-          setState(() {
-            _messages[idx] = {..._messages[idx], ...updatedMsg};
-          });
-        }
-      },
-      onDelete: (messageId) {
-        if (!mounted) return;
-        setState(() {
-          _messages.removeWhere((m) => m['id']?.toString() == messageId);
-        });
-      },
-      onSubscribed: () {
-        _realtimeRetryCount = 0;
-        _realtimeRetryTimer?.cancel();
-        if (mounted && _reconnecting) {
-          setState(() => _reconnecting = false);
-        }
-      },
-      onError: (e) {
-        if (kDebugMode) debugPrint('⚠️ Realtime error: $e');
-        if (mounted && !_reconnecting) {
-          setState(() => _reconnecting = true);
-        }
-        _scheduleRealtimeReconnect(roomId);
-      },
-      onTyping: (userId, username, isTyping) {
-        if (!mounted || userId == _userId) return;
-        if (isTyping) {
-          _typingService.startTyping(_room, username);
-        } else {
-          _typingService.stopTyping(_room, username);
-        }
-      },
-    );
-    if (kDebugMode) {
-      debugPrint('🔴 [Energie Realtime] Subscribed to room: $roomId');
-    }
-  }
-
-  void _scheduleRealtimeReconnect(String roomId) {
-    if (!mounted || roomId != _fullRoomId) return;
-    if (_realtimeRetryCount >= 6) return;
-    _realtimeRetryTimer?.cancel();
-    final delays = [2, 5, 10, 20, 40, 60];
-    final delaySec = delays[_realtimeRetryCount.clamp(0, delays.length - 1)];
-    _realtimeRetryCount++;
-    if (kDebugMode) {
-      debugPrint('🔁 [Realtime] Retry $_realtimeRetryCount in ${delaySec}s');
-    }
-    _realtimeRetryTimer = Timer(Duration(seconds: delaySec), () {
-      if (!mounted || roomId != _fullRoomId) return;
-      _subscribeToRoom(roomId);
-    });
-  }
-
-  // ✅ PROFIL-WARNUNG als Popup mit Navigation
-  void _showProfileRequiredDialog() {
+  void _showUsernameDialog() {
+    // ✅ NEU: Profil-Popup statt Username-Dialog
     showDialog(
       context: context,
       builder: (BuildContext dialogContext) => WBAlertDialog(
@@ -317,10 +387,10 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
             Text('Profil benötigt'),
           ],
         ),
-        content: const Text(
+        content: Text(
           'Um den Chat nutzen zu können, musst du zuerst ein Profil erstellen.\n\n'
-          'Erstelle dein Profil in der Energie- oder Materie-Welt.',
-          style: TextStyle(fontSize: 16),
+          '${_isEnergie ? 'Erstelle dein Profil in der Energie- oder Materie-Welt.' : 'Erstelle dein Profil in der Materie-Welt.'}',
+          style: const TextStyle(fontSize: 16),
         ),
         actions: [
           TextButton(
@@ -334,17 +404,17 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
               await Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) =>
-                      const ProfileEditorScreen(world: 'energie'),
+                  builder: (context) => ProfileEditorScreen(
+                      world: _isEnergie ? 'energie' : 'materie'),
                 ),
               );
               // Profil neu laden nachdem User zurückkehrt
-              if (mounted) _loadUserData();
+              if (mounted) _loadUsernameFromProfile();
             },
             icon: const Icon(Icons.person_add),
             label: const Text('Profil erstellen'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF895AD9), // Energie purple
+              backgroundColor: _isEnergie ? const Color(0xFF895AD9) : _blue,
             ),
           ),
         ],
@@ -352,42 +422,22 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
     );
   }
 
-  void _sendTypingIndicator() {
-    _typingTimer?.cancel();
-
-    // C3: Debounce — Broadcast nur alle 1.5s, nicht pro Tastenanschlag.
-    // Spart 80%+ Realtime-Broadcasts ohne UX-Verlust (Indicator hält 3s).
-    final now = DateTime.now();
-    if (_lastTypingBroadcast == null ||
-        now.difference(_lastTypingBroadcast!) >
-            const Duration(milliseconds: 1500)) {
-      _typingService.startTyping(_room, _username);
-      SupabaseChatService.instance.sendTypingIndicator(
-        roomId: _fullRoomId,
-        userId: _userId,
-        username: _username,
-        isTyping: true,
-      );
-      _lastTypingBroadcast = now;
-    }
-
-    // Stop nach 3s — bleibt unverändert
-    _typingTimer = Timer(const Duration(seconds: 3), () {
-      _typingService.stopTyping(_room, _username);
-      SupabaseChatService.instance.sendTypingIndicator(
-        roomId: _fullRoomId,
-        userId: _userId,
-        username: _username,
-        isTyping: false,
-      );
-      _lastTypingBroadcast = null;
-    });
-  }
-
   void _cancelEditingMessage() {
     if (mounted) {
       setState(() {
         _editingMessageId = null;
+      });
+    }
+  }
+
+  // 🗑️ MESSAGE DELETE
+  // 🔍 MESSAGE SEARCH
+  void _toggleSearch() {
+    if (mounted) {
+      setState(() {
+        _showSearch = !_showSearch;
+        // Closing the search also closes the keyboard.
+        if (!_showSearch) FocusScope.of(context).unfocus();
       });
     }
   }
@@ -400,7 +450,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
     }).toList();
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1E1922),
+      backgroundColor: _isEnergie ? _dialogBg : _panelBg,
       isScrollControlled: true,
       shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
@@ -416,7 +466,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                 width: 40,
                 height: 4,
                 decoration: WBBoxDecoration(
-                    world: WBWorld.energie,
+                    world: widget.world,
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2))),
             const SizedBox(height: 12),
@@ -424,8 +474,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
                 children: [
-                  const Icon(Icons.alternate_email,
-                      color: Color(0xFFA951FB), size: 20),
+                  Icon(Icons.alternate_email, color: _red, size: 20),
                   const SizedBox(width: 8),
                   Text('Erwähnungen (${mentions.length})',
                       style: const TextStyle(
@@ -447,8 +496,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                       padding: const EdgeInsets.all(12),
                       itemCount: mentions.length,
                       itemBuilder: (_, i) {
-                        final m =
-                            mentions[mentions.length - 1 - i]; // newest first
+                        final m = mentions[mentions.length - 1 - i];
                         final text =
                             (m['message'] ?? m['content'] ?? '').toString();
                         final sender = m['username']?.toString() ?? '?';
@@ -458,21 +506,19 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                           margin: const EdgeInsets.only(bottom: 8),
                           padding: const EdgeInsets.all(12),
                           decoration: WBBoxDecoration(
-                            world: WBWorld.energie,
-                            color:
-                                const Color(0xFFA951FB).withValues(alpha: 0.1),
+                            world: widget.world,
+                            color: _red.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                                color: const Color(0xFFA951FB)
-                                    .withValues(alpha: 0.3)),
+                            border:
+                                Border.all(color: _red.withValues(alpha: 0.3)),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(children: [
                                 PlainText(sender,
-                                    style: const TextStyle(
-                                        color: Color(0xFFA951FB),
+                                    style: TextStyle(
+                                        color: _red,
                                         fontWeight: FontWeight.bold,
                                         fontSize: 14)),
                                 const Spacer(),
@@ -521,7 +567,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 7),
                         decoration: WBBoxDecoration(
-                          world: WBWorld.energie,
+                          world: widget.world,
                           color: accentColor.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
@@ -544,7 +590,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
   Widget _buildReplyPreview() {
     if (_replyingTo == null) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.fromLTRB(6, 0, 6, 6),
       child: ChatReplyQuote(
         style: _chatStyle,
         label: 'Antwort an',
@@ -597,7 +643,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             decoration: WBBoxDecoration(
-              world: WBWorld.energie,
+              world: widget.world,
               color: color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: color.withValues(alpha: 0.3)),
@@ -629,7 +675,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
     );
   }
 
-  // ✨ STORIES BAR — Online-User als glühende Avatar-Kreise
+  // ✨ STORIES BAR — Online-User als glühende Avatar-Kreise (Weltfarbe)
   Widget _buildStoriesBar() {
     return ListenableBuilder(
       listenable: PresenceService.instance,
@@ -638,7 +684,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
         if (members.isEmpty) return const SizedBox.shrink();
         return Container(
           height: 52,
-          color: const Color(0xFF0C0A0D),
+          color: _isEnergie ? const Color(0xFF0C0A0D) : const Color(0xFF070808),
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -659,19 +705,20 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: RadialGradient(colors: [
-                            const Color(0xFFA951FB)
-                                .withValues(alpha: isMe ? 0.9 : 0.5),
-                            const Color(0xFF4A148C)
+                            _blue.withValues(alpha: isMe ? 0.9 : 0.5),
+                            (_isEnergie
+                                    ? const Color(0xFF4A148C)
+                                    : Color.lerp(_blue, Colors.black, 0.4)!)
                                 .withValues(alpha: isMe ? 0.7 : 0.3),
                           ]),
                           border: Border.all(
-                            color: const Color(0xFFA951FB).withValues(
+                            color: _blue.withValues(
                                 alpha: 0.5 + _headerAuraCtrl.value * 0.4),
                             width: isMe ? 2.0 : 1.5,
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFFA951FB).withValues(
+                              color: _blue.withValues(
                                   alpha: 0.3 + _headerAuraCtrl.value * 0.2),
                               blurRadius: 6,
                             )
@@ -691,8 +738,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                               ? '${m.username.substring(0, 5)}…'
                               : m.username,
                       style: TextStyle(
-                        color:
-                            isMe ? const Color(0xFFA951FB) : Colors.grey[400],
+                        color: isMe ? _blue : Colors.grey[400],
                         fontSize: 12,
                         fontWeight: isMe ? FontWeight.bold : FontWeight.normal,
                       ),
@@ -707,7 +753,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
     );
   }
 
-  // ✨ ROOM VIBE BANNER — Raumstimmung als kompakte Mood-Anzeige
+  // ✨ ROOM VIBE BANNER
   Widget _buildRoomVibeBanner() {
     if (_myMood.isEmpty) return const SizedBox.shrink();
     return Padding(
@@ -718,6 +764,94 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
           'Deine Stimmung: $_myMood',
           style: const TextStyle(color: Colors.white60, fontSize: 14),
         ),
+      ),
+    );
+  }
+
+  // ✨ MOOD PICKER ROW
+  Widget _buildMoodPickerRow() {
+    final moods = _isEnergie
+        ? const [
+            '🧘',
+            '💫',
+            '🔮',
+            '✨',
+            '🌙',
+            '💜',
+            '🌟',
+            '🕊️',
+            '🌺',
+            '⚡',
+            '🔥',
+            '💎'
+          ]
+        : const [
+      '🎭',
+      '🛸',
+      '🔬',
+      '👁️',
+      '🏛️',
+      '💡',
+      '🌍',
+      '⚠️',
+      '🔴',
+      '💎',
+      '🔥',
+      '🧠'
+    ];
+    return Container(
+      height: 44,
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        children: [
+          GestureDetector(
+            onTap: () => setState(() {
+              _myMood = '';
+              _showMoodPicker = false;
+            }),
+            child: Container(
+              width: 32,
+              height: 32,
+              margin: const EdgeInsets.only(right: 6),
+              decoration: WBBoxDecoration(
+                world: widget.world,
+                color: _panelBg,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
+              ),
+              child: const Icon(Icons.close, size: 14, color: Colors.grey),
+            ),
+          ),
+          ...moods.map((e) => GestureDetector(
+                onTap: () => setState(() {
+                  _myMood = e;
+                  _showMoodPicker = false;
+                }),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 150),
+                  width: 32,
+                  height: 32,
+                  margin: const EdgeInsets.only(right: 6),
+                  decoration: WBBoxDecoration(
+                    world: widget.world,
+                    color: _myMood == e
+                        ? (_isEnergie
+                            ? const Color(0xFF4A148C)
+                            : Color.lerp(_blue, Colors.black, 0.75)!)
+                        : _panelBg,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: _myMood == e
+                          ? _blue
+                          : Colors.grey.withValues(alpha: 0.2),
+                    ),
+                  ),
+                  child: Center(
+                      child: Text(e, style: const TextStyle(fontSize: 16))),
+                ),
+              )),
+        ],
       ),
     );
   }

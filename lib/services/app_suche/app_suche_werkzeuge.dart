@@ -13,7 +13,6 @@ import '../../screens/daily_challenges_screen.dart';
 import '../../screens/energie/calculators/audio_meditation_screen.dart';
 import '../../screens/energie/chakra_hub_screen.dart';
 import '../../screens/energie/energie_day_screen.dart';
-import '../../screens/energie/energie_live_chat_screen.dart';
 import '../../screens/energie/jahreslauf/jahreslauf_screen.dart';
 import '../../screens/energie/jahreslauf/raunaechte_screen.dart';
 import '../../screens/energie/jahreslauf/sternnamen_screen.dart';
@@ -35,6 +34,7 @@ import '../../screens/shared/lehre_screens.dart';
 import '../../screens/shared/mediathek_screen.dart';
 import '../../screens/shared/notification_center_screen.dart';
 import '../../screens/shared/unified_world_map_screen.dart';
+import '../../screens/shared/welt_live_chat_screen.dart';
 import '../../screens/shared/world_news_screen.dart';
 import '../../screens/shared/world_posts_screen.dart';
 import '../../screens/shared/world_saved_screen.dart';
@@ -225,7 +225,7 @@ List<SuchTreffer> _energie() => [
       _w('energie', 'Meditation', 'Geführt zur Ruhe kommen',
           () => const AudioMeditationScreen()),
       _w('energie', 'Zusammen meditieren', 'Im Chat mit anderen still werden',
-          () => const EnergieLiveChatScreen(), 'Gruppe'),
+          () => const WeltLiveChatScreen(world: WBWorld.energie), 'Gruppe'),
       _w(
           'energie',
           'Raunächte und Jahresfeste',

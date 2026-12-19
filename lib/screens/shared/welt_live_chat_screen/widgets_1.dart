@@ -1,11 +1,11 @@
 // setState is called from an extension of the same State class.
 // ignore_for_file: invalid_use_of_protected_member
-part of '../materie_live_chat_screen.dart';
+part of '../welt_live_chat_screen.dart';
 
-extension _Widgets1 on _MaterieLiveChatScreenState {
+extension _Widgets1 on _WeltLiveChatScreenState {
   // ✨ Batch-2.3: Eigenen Receipt für aktuellen Raum bumpen.
   Future<void> _markRoomRead() async {
-    if (_userId.isEmpty) return;
+    if (_userId.isEmpty || _isPreview) return;
     await ReadReceiptService.instance.markRead(
       roomId: _fullRoomId,
       userId: _userId,
@@ -19,7 +19,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
       roomId: _fullRoomId,
       userId: _userId,
       username: _username,
-      avatar: _avatar.isNotEmpty ? _avatar : '🔴',
+      avatar: _avatar.isNotEmpty ? _avatar : (_isEnergie ? '🔮' : '🔴'),
     );
   }
 
@@ -128,10 +128,11 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
                 snippet: text.length > 80 ? '${text.substring(0, 77)}…' : text,
               );
             }
-            // Feature #17: generate smart reply suggestions
-            if (mounted) {
+            // Feature #17: generate smart reply suggestions — but keep the
+            // current ones while the user answers or types (no flicker).
+            if (mounted && _replyingTo == null && !_inputFocusNode.hasFocus) {
               setState(() => _smartReplies =
-                  _MaterieLiveChatScreenState._generateSmartReplies(text));
+                  _WeltLiveChatScreenState._generateSmartReplies(text));
             }
           }
           _scrollToBottomIfAtEnd();
@@ -183,16 +184,19 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
             _typingUsers.remove(username);
           }
         });
-        // Automatisch nach 5s entfernen falls kein Stop-Event kommt
+        // Automatisch nach 5s entfernen falls kein Stop-Event kommt; jedes
+        // neue Tipp-Signal verlängert die Anzeige.
+        _typingExpiry.remove(username)?.cancel();
         if (isTyping) {
-          Future.delayed(const Duration(seconds: 5), () {
+          _typingExpiry[username] = Timer(const Duration(seconds: 5), () {
+            _typingExpiry.remove(username);
             if (mounted) setState(() => _typingUsers.remove(username));
           });
         }
       },
     );
     if (kDebugMode) {
-      debugPrint('🔴 [Materie Realtime] Subscribed to room: $roomId');
+      debugPrint('🔴 [$_label Realtime] Subscribed to room: $roomId');
     }
   }
 
@@ -229,8 +233,9 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
 
     // 🚨 USERNAME-CHECK: Verhindere Senden ohne Profil
     if (_username.isEmpty) {
-      if (mounted && !_profileDialogShown) {
-        _profileDialogShown = true; // ✅ Setze Flag sofort
+      // User tapped send: always tell why it does not go out.
+      if (mounted) {
+        _profileDialogShown = true;
         _showUsernameDialog();
       }
       return;
@@ -245,7 +250,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
             content: Text(
               'Nachricht enthält ein blockiertes Wort: "${badWord.trim()}"',
             ),
-            backgroundColor: _red,
+            backgroundColor: _note,
             duration: const Duration(seconds: 3),
           ),
         );
@@ -261,7 +266,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
             content: Text(
               ChatRateLimitService.instance.cooldownMessage(_fullRoomId),
             ),
-            backgroundColor: _red,
+            backgroundColor: _note,
             duration: const Duration(seconds: 2),
           ),
         );
@@ -270,7 +275,8 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
     }
     ChatRateLimitService.instance.recordSend(_fullRoomId);
     HapticFeedbackService().messageSent();
-    _isSending = true; // 🛑 Bundle 4.8: Lock vor I/O
+    // 🛑 Bundle 4.8: Lock vor I/O; the send button shows a spinner.
+    setState(() => _isSending = true);
 
     // v95 Activity-Log fuer Echtzeit-XP + UI-Stream.
     ActivityLogService.instance.logChatMessage(
@@ -291,7 +297,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
           'userId': _userId,
           'username': _username,
           'message': text,
-          'avatarEmoji': _avatarEmoji,
+          'avatarEmoji': _sendAvatarEmoji,
           'avatarUrl': _avatarUrl,
         },
         userId: _userId,
@@ -303,7 +309,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
         'username': _username,
         'message': text,
         'content': text,
-        'avatar_emoji': _avatarEmoji,
+        'avatar_emoji': _sendAvatarEmoji,
         'avatar_url': _avatarUrl,
         'timestamp': DateTime.now().toIso8601String(),
         'created_at': DateTime.now().toIso8601String(),
@@ -318,7 +324,8 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
       }
       _messageController.clear();
       ChatDraftService.instance.clear(_fullRoomId);
-      _isSending = false; // 🔓 Offline-Pfad: Lock direkt freigeben
+      // 🔓 Offline-Pfad: Lock direkt freigeben
+      if (mounted) setState(() => _isSending = false);
       return;
     }
 
@@ -331,7 +338,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
         userId: _userId,
         username: _username,
         message: text,
-        avatarEmoji: _avatarEmoji,
+        avatarEmoji: _sendAvatarEmoji,
         avatarUrl: _avatarUrl,
         replyToId: replyData?['id']?.toString(),
         replyToContent: replyData?['message']?.toString() ??
@@ -353,7 +360,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
         WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom());
       }
     } catch (e) {
-      if (kDebugMode) debugPrint('❌ [Materie Chat] Senden fehlgeschlagen: $e');
+      if (kDebugMode) debugPrint('❌ [$_label Chat] Senden fehlgeschlagen: $e');
       if (mounted) {
         String msg;
         final err = e.toString();
@@ -372,9 +379,8 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
             err.contains('TimeoutException')) {
           msg = 'Keine Verbindung. Bitte Netzwerk prüfen.';
         } else {
-          // Echten Fehler (gekürzt) zeigen damit Probleme diagnostiziert werden können
-          final short = err.length > 80 ? '${err.substring(0, 80)}…' : err;
-          msg = 'Senden fehlgeschlagen: $short';
+          // No raw exception text on screen; the debug log has the details.
+          msg = 'Senden fehlgeschlagen. ${wbErrorText(e)}';
         }
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -385,7 +391,12 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
         );
       }
     } finally {
-      _isSending = false; // 🔓 Bundle 4.8: Lock immer wieder freigeben
+      // 🔓 Bundle 4.8: Lock immer wieder freigeben
+      if (mounted) {
+        setState(() => _isSending = false);
+      } else {
+        _isSending = false;
+      }
     }
   }
 
@@ -398,7 +409,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
       userId: _userId,
       username: _username,
       message: '🎤 Sprachnachricht (${duration.inSeconds}s)',
-      avatarEmoji: _avatarEmoji,
+      avatarEmoji: _sendAvatarEmoji,
       avatarUrl: _avatarUrl,
       mediaType: 'voice',
       mediaUrl: audioUrl,
@@ -443,7 +454,8 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
         final shouldUpload = await showDialog<bool>(
           context: context,
           builder: (context) => WBAlertDialog(
-            backgroundColor: const Color(0xFF121212),
+            backgroundColor:
+                _isEnergie ? const Color(0xFF0F0D11) : const Color(0xFF121212),
             title: const Text(
               'Bild senden?',
               style: TextStyle(color: Colors.white),
@@ -477,7 +489,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
               ElevatedButton(
                 onPressed: () => Navigator.of(context).pop(true),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red,
+                  backgroundColor: _hot,
                 ),
                 child: const Text('Senden'),
               ),
@@ -553,12 +565,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(() {
-              // Bundle 4.7: substring(0, 50) crasht wenn Error kürzer.
-              final s = e.toString();
-              return '❌ Upload fehlgeschlagen: '
-                  '${s.length > 50 ? '${s.substring(0, 50)}…' : s}';
-            }()),
+            content: Text('❌ Upload fehlgeschlagen. ${wbErrorText(e)}'),
             backgroundColor: Colors.red,
             duration: const Duration(seconds: 3),
           ),
@@ -582,10 +589,16 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
       });
     }
 
-    // Typing-Broadcast: senden wenn User tippt, stoppen nach 3s Pause
+    // Typing-Broadcast: senden wenn User tippt (höchstens alle 1,5 s, damit
+    // die Anzeige bei den anderen nicht abläuft), stoppen nach 3s Pause.
     if (text.trim().isNotEmpty) {
-      if (!_isCurrentlyTyping) {
+      final now = DateTime.now();
+      if (!_isCurrentlyTyping ||
+          _lastTypingBroadcast == null ||
+          now.difference(_lastTypingBroadcast!) >
+              const Duration(milliseconds: 1500)) {
         _isCurrentlyTyping = true;
+        _lastTypingBroadcast = now;
         SupabaseChatService.instance.sendTypingIndicator(
           roomId: _fullRoomId,
           userId: _userId,
@@ -597,6 +610,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
       _typingStopTimer = Timer(const Duration(seconds: 3), () {
         if (mounted && _isCurrentlyTyping) {
           _isCurrentlyTyping = false;
+          _lastTypingBroadcast = null;
           SupabaseChatService.instance.sendTypingIndicator(
             roomId: _fullRoomId,
             userId: _userId,
@@ -607,6 +621,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
       });
     } else if (_isCurrentlyTyping) {
       _isCurrentlyTyping = false;
+      _lastTypingBroadcast = null;
       _typingStopTimer?.cancel();
       SupabaseChatService.instance.sendTypingIndicator(
         roomId: _fullRoomId,

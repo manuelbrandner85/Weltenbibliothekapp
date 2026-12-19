@@ -10,9 +10,8 @@ import '../../widgets/favorite_button.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb_section_header.dart';
-import '../energie/energie_live_chat_screen.dart';
 import '../materie/kaninchenbau/kaninchenbau_screen.dart';
-import '../materie/materie_live_chat_screen.dart';
+import 'welt_live_chat_screen.dart';
 
 // Shown while nothing was read much: whole questions, so a tap leads to
 // useful results.
@@ -97,9 +96,11 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
       Navigator.push<void>(context, MaterialPageRoute(builder: (_) => screen));
 
   void _openChat() => _go(
-        widget.world == WBWorld.materie
-            ? const MaterieLiveChatScreen()
-            : const EnergieLiveChatScreen(),
+        WeltLiveChatScreen(
+          world: widget.world == WBWorld.materie
+              ? WBWorld.materie
+              : WBWorld.energie,
+        ),
       );
 
   void _openTopic(String topic) => _go(KaninchenbauScreen(initialTopic: topic));

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_tabs.dart';
 import '../shared/world_posts_screen.dart';
-import 'energie_live_chat_screen.dart';
+import '../shared/welt_live_chat_screen.dart';
 
 /// Chat and posts of the world Energie.
 class EnergieCommunityTabModern extends StatelessWidget {
@@ -14,7 +14,7 @@ class EnergieCommunityTabModern extends StatelessWidget {
         world: WBWorld.energie,
         labels: ['Chat', 'Beiträge'],
         pages: [
-          EnergieLiveChatScreen(),
+          WeltLiveChatScreen(world: WBWorld.energie),
           WorldPostsScreen(world: WBWorld.energie),
         ],
       );

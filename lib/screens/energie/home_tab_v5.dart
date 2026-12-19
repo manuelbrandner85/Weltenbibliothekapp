@@ -8,11 +8,11 @@ import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../shared/akten/akten_screen.dart';
+import '../shared/welt_live_chat_screen.dart';
 import '../shared/world_news_screen.dart';
 import '../shared/world_saved_screen.dart';
 import 'calculators/audio_meditation_screen.dart';
 import 'chakra_hub_screen.dart';
-import 'energie_live_chat_screen.dart';
 import 'energie_day_screen.dart';
 import 'jahreslauf/jahreslauf_screen.dart';
 import 'spirit_tab_modern.dart';
@@ -73,7 +73,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5> {
           icon: Icons.self_improvement_rounded,
           label: 'Zusammen meditieren',
           sub: 'Im Chat starten, andere machen mit',
-          onTap: () => _go(const EnergieLiveChatScreen()),
+          onTap: () => _go(const WeltLiveChatScreen(world: WBWorld.energie)),
         ),
       ],
       ways: [

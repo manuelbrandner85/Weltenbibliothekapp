@@ -27,6 +27,7 @@ import 'package:image_picker/image_picker.dart'; // 📷 Image Picker
 import '../../services/storage_service.dart'; // StorageService for profile access
 import '../../core/storage/unified_storage_service.dart'; // UnifiedStorageService sync
 import '../../config/wb_design.dart';
+import '../../models/energie_profile.dart';
 import '../../models/materie_profile.dart'; // MaterieProfile model
 import '../../services/profile_sync_service.dart'; // ProfileSyncService
 // Riverpod
@@ -37,7 +38,7 @@ import '../../services/profile_sync_service.dart'; // ProfileSyncService
 // voice_participant_header_bar entfernt — UI kommt im LiveKit-Folge-PR
 import '../../widgets/offline_indicator.dart'; // 📡 OFFLINE INDICATOR (NEW Phase 3)
 // 👤 MATERIE PROFIL MODEL
-import '../shared/profile_editor_screen.dart'; // ✅ Profile Editor
+import 'profile_editor_screen.dart'; // ✅ Profile Editor
 import '../../services/moderation_service.dart'; // 🔧 ADMIN MODERATION
 import '../../core/constants/roles.dart'; // 🔐 ADMIN SYSTEM (v103)
 import '../../widgets/error_display_widget.dart'; // 🎨 ERROR DISPLAY (NEW)
@@ -71,7 +72,7 @@ import '../../widgets/chat/voice_send_status_bar.dart';
 // 💊 Kritische Gesundheitsforschung
 // ✨ Batch-1 Chat-Erweiterungen
 import '../../widgets/chat/chat_emoji_picker_button.dart';
-import 'recherche_tief/live_rueckblick_screen.dart';
+import '../materie/recherche_tief/live_rueckblick_screen.dart';
 import '../../widgets/chat/chat_status_banner.dart';
 import '../../widgets/chat/chat_new_messages_fab.dart';
 import '../../widgets/chat/chat_world_style.dart';
@@ -87,7 +88,7 @@ import '../../widgets/chat/chat_connection_line.dart';
 import '../../services/chat/chat_theme_service.dart';
 import '../../services/chat/chat_navigator.dart';
 import '../../services/chat/chat_image_pick.dart';
-import '../shared/private_rooms_screen.dart';
+import 'private_rooms_screen.dart';
 import '../../widgets/chat/chat_unread_badge.dart';
 import '../../widgets/chat/chat_room_info_sheet.dart';
 import '../../widgets/chat/chat_read_receipt_indicator.dart';
@@ -109,21 +110,48 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
 import '../../utils/wb_error_text.dart';
 
-part 'materie_live_chat_screen/widgets_1.dart';
-part 'materie_live_chat_screen/widgets_2.dart';
+part 'welt_live_chat_screen/widgets_1.dart';
+part 'welt_live_chat_screen/widgets_2.dart';
 
-/// MATERIE-WELT LIVE-CHAT - Cloudflare Edition
-class MaterieLiveChatScreen extends StatefulWidget {
-  const MaterieLiveChatScreen({super.key, this.world = WBWorld.materie});
+/// Preview data for [WeltLiveChatScreen]: the screen shows these messages
+/// and does not touch the backend (no loading, no realtime, no presence).
+/// Used by the picture tests in test_shots/.
+class WeltLiveChatPreview {
+  const WeltLiveChatPreview({
+    required this.messages,
+    required this.username,
+    this.userId = 'preview_user',
+    this.avatar = '',
+  });
 
-  /// Ursprung and Vorhang use the same chat in their own colours.
-  final WBWorld world;
+  final List<Map<String, dynamic>> messages;
+  final String username;
+  final String userId;
 
-  @override
-  State<MaterieLiveChatScreen> createState() => _MaterieLiveChatScreenState();
+  /// Own avatar emoji; empty = default of the world.
+  final String avatar;
 }
 
-class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
+/// One live chat for every world (Materie, Energie, Vorhang, Ursprung).
+/// Room, colours, texts and the profile it reads come from [world].
+class WeltLiveChatScreen extends StatefulWidget {
+  const WeltLiveChatScreen({
+    super.key,
+    this.world = WBWorld.materie,
+    this.preview,
+  });
+
+  /// World of the chat: decides room id, realm, colours and profile.
+  final WBWorld world;
+
+  /// Shows fixed messages without backend (picture tests only).
+  final WeltLiveChatPreview? preview;
+
+  @override
+  State<WeltLiveChatScreen> createState() => _WeltLiveChatScreenState();
+}
+
+class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
     with TickerProviderStateMixin {
   final TextEditingController _messageController = TextEditingController();
   final CloudflareApiService _api = CloudflareApiService();
@@ -147,8 +175,41 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
   String get _w => widget.world.name;
   String get _label => '${_w[0].toUpperCase()}${_w.substring(1)}';
   bool get _isMaterie => widget.world == WBWorld.materie;
-  Color get _blue => _isMaterie ? const Color(0xFF2979FF) : WbDesign.accent(_w);
-  Color get _red => _isMaterie ? const Color(0xFFE53935) : WbDesign.accent(_w);
+  bool get _isEnergie => widget.world == WBWorld.energie;
+  bool get _isPreview => widget.preview != null;
+
+  // World palette. Materie keeps blue/red, Energie its purple, Vorhang and
+  // Ursprung use the accent of their world.
+  static const Color _energiePurple = Color(0xFFA951FB);
+  Color get _blue => _isMaterie
+      ? const Color(0xFF2979FF)
+      : (_isEnergie ? _energiePurple : WbDesign.accent(_w));
+  Color get _red => _isMaterie
+      ? const Color(0xFFE53935)
+      : (_isEnergie ? _energiePurple : WbDesign.accent(_w));
+
+  /// Strong accent for icons, spinners and buttons (red outside Energie).
+  Color get _hot => _isEnergie ? _energiePurple : Colors.red;
+
+  /// Accent of the moderation entries (orange outside Energie).
+  Color get _admin => _isEnergie ? _energiePurple : Colors.orange;
+
+  /// Snackbar colour for hints and confirmations.
+  Color get _note => _isEnergie ? const Color(0xFF7C4DFF) : _red;
+
+  /// Background of dialogs and sheets.
+  Color get _dialogBg =>
+      _isEnergie ? const Color(0xFF1E1922) : const Color(0xFF1A1C1F);
+
+  /// Background of small panels (attachments, mood row, schedule).
+  Color get _panelBg =>
+      _isEnergie ? const Color(0xFF161319) : const Color(0xFF0F1011);
+
+  /// Default avatar emoji of the world.
+  String get _defaultAvatar => _isEnergie ? '🔮' : '👤';
+
+  /// Avatar emoji sent with a message (Energie always sends its emoji).
+  String? get _sendAvatarEmoji => _isEnergie ? _avatar : _avatarEmoji;
 
   /// Every world has one room.
   final String _room = 'allgemein';
@@ -157,7 +218,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       ''; // ✅ Leer bis Profil geladen – isOwn-Check + Profil-Dialog funktionieren korrekt
   late String
       _userId; // 🔥 Real User ID from UserService (initialized in initState)
-  String _avatar = '👤'; // 🆕 Avatar Emoji (default)
+  String _avatar = '👤'; // Avatar emoji (default, set per world in initState)
   String? _avatarEmoji; // 🆕 Avatar Emoji aus Profil
   String? _avatarUrl; // 🆕 Avatar URL aus Profil
 
@@ -187,9 +248,9 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
   }
 
   // 🚩 v5.44.2 Phase 2: Adapter fuer neuen PinsPollsHeader (siehe Energie).
-  List<PinnedMessageEntry> get _pinsForNewHeaderMaterie =>
+  List<PinnedMessageEntry> get _pinsForNewHeader =>
       const <PinnedMessageEntry>[];
-  List<ActivePollEntry> get _pollsForNewHeaderMaterie {
+  List<ActivePollEntry> get _pollsForNewHeader {
     if (_polls.isEmpty) return const <ActivePollEntry>[];
     return _polls.map((p) {
       final opts = (p['options'] as List?) ?? const [];
@@ -238,14 +299,19 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
   // 🆕 FEATURE 2: TYPING INDICATORS (live via Supabase Broadcast)
   final Set<String> _typingUsers = {};
+  // Per person: hides the typing hint 5 s after their last signal.
+  final Map<String, Timer> _typingExpiry = {};
   Timer? _typingStopTimer;
   bool _isCurrentlyTyping = false;
+  // Last "is typing" broadcast; repeated every 1.5 s while typing so the
+  // others keep seeing it (their bubble expires after 5 s).
+  DateTime? _lastTypingBroadcast;
 
   // Feature #17: Smart replies
   List<String> _smartReplies = [];
 
   // Feature #16: Message scheduler
-  final List<(DateTime, String)> _scheduledMessages = [];
+  final List<_ScheduledChatMessage> _scheduledMessages = [];
   final List<Timer> _scheduledTimers = [];
 
   // 🆕 FEATURE 3: SWIPE TO REPLY
@@ -296,6 +362,18 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     // Bundle 4.3: Vorher wurde _userId zwischen initState und Profil-Load
     // umgeschrieben — Race-Window in dem Realtime-INSERTs eigene Messages
     // als "von anderen" zählten. Jetzt synchron mit Supabase-Session.
+    _avatar = _defaultAvatar;
+
+    // Preview (picture tests): fixed messages, no backend at all.
+    final preview = widget.preview;
+    if (preview != null) {
+      _userId = preview.userId;
+      _username = preview.username;
+      if (preview.avatar.isNotEmpty) _avatar = preview.avatar;
+      _messages = List<Map<String, dynamic>>.from(preview.messages);
+      return;
+    }
+
     _userId = supabase.auth.currentUser?.id ?? UserService.getCurrentUserId();
 
     // 🎥 Voice-Service: WebRTC → LiveKit Migration läuft. Init geschieht
@@ -309,7 +387,6 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       if (mounted) {
         setState(() {
           _isInputFocused = _inputFocusNode.hasFocus;
-          debugPrint('🎯 [MATERIE INPUT] focused: $_isInputFocused');
         });
       }
     });
@@ -371,24 +448,43 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
   // didChangeDependencies removed – profile loading happens once in initState.
 
+  /// Reads the own profile of this world. Energie uses the Energie profile;
+  /// Materie the Materie profile; Vorhang and Ursprung the Materie profile
+  /// and fall back to the Energie profile.
+  MaterieProfile? _readWorldProfile(StorageService storage) {
+    if (_isEnergie) {
+      final EnergieProfile? e = storage.getEnergieProfile();
+      if (e == null) return null;
+      return MaterieProfile(
+        username: e.username,
+        avatarEmoji: e.avatarEmoji,
+        avatarUrl: e.avatarUrl,
+        userId: e.userId,
+        role: e.role,
+      );
+    }
+    MaterieProfile? profile = storage.getMaterieProfile();
+    final other = storage.getEnergieProfile();
+    if (!_isMaterie && other != null && (profile?.username ?? '').isEmpty) {
+      profile = MaterieProfile(
+        username: other.username,
+        avatarEmoji: other.avatarEmoji,
+        avatarUrl: other.avatarUrl,
+        userId: other.userId,
+        role: other.role,
+      );
+    }
+    return profile;
+  }
+
   Future<void> _loadUsernameFromProfile() async {
+    if (_isPreview) return;
     MaterieProfile? profile;
     try {
-      final storage = StorageService();
-      profile = storage.getMaterieProfile();
-      final other = storage.getEnergieProfile();
-      if (!_isMaterie && other != null && (profile?.username ?? '').isEmpty) {
-        profile = MaterieProfile(
-          username: other.username,
-          avatarEmoji: other.avatarEmoji,
-          avatarUrl: other.avatarUrl,
-          userId: other.userId,
-          role: other.role,
-        );
-      }
+      profile = _readWorldProfile(StorageService());
     } catch (e) {
       if (kDebugMode) {
-        debugPrint('❌ Fehler beim Laden des Materie-Profils: $e');
+        debugPrint('❌ Fehler beim Laden des $_label-Profils: $e');
       }
       // Fall through – profile stays null → dialog will be shown
     }
@@ -403,7 +499,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
           setState(() {
             _username = webName;
             _userId = UserService.getCurrentUserId();
-            _avatar = '👤';
+            _avatar = _defaultAvatar;
             _avatarEmoji = null;
             _avatarUrl = null;
           });
@@ -419,7 +515,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
         setState(() {
           _username = profile!.username;
           _userId = supabase.auth.currentUser?.id ?? '';
-          _avatar = profile.avatarEmoji ?? '👤';
+          _avatar = profile.avatarEmoji ?? _defaultAvatar;
           _avatarEmoji = profile.avatarEmoji;
           _avatarUrl = profile.avatarUrl;
         });
@@ -427,28 +523,29 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       // Sync into user_data box so AdminStateNotifier can find it
       try {
         final unified = UnifiedStorageService();
-        if (_isMaterie)
-          await unified.saveProfile('materie', {
+        // Materie and Energie own their profile; Vorhang/Ursprung borrow it.
+        if (_isMaterie || _isEnergie) {
+          await unified.saveProfile(_w, {
             'username': profile.username,
             'role': profile.role ?? 'user',
             'avatar_emoji': profile.avatarEmoji,
             'avatar_url': profile.avatarUrl,
           });
+        }
       } catch (e) {
-        if (kDebugMode)
-          debugPrint('materie_live_chat_screen: silent catch -> $e');
+        if (kDebugMode) debugPrint('welt_live_chat_screen: silent catch -> $e');
       }
       _notificationService.setCurrentUsername(_username);
       if (kDebugMode) {
         debugPrint(
-            '✅ Username aus Materie-Profil geladen: $_username (role: ${profile.role})');
+            '✅ Username aus $_label-Profil geladen: $_username (role: ${profile.role})');
       }
       // ✅ Flag NICHT zurücksetzen – verhindert erneutes Popup nach
       // Rückkehr aus ProfileEditorScreen wenn Profil schon existiert
     } else {
       // Kein Profil → Dialog einmalig zeigen
       if (kDebugMode) {
-        debugPrint('⚠️ Kein Materie-Profil gefunden – zeige Profil-Dialog');
+        debugPrint('⚠️ Kein $_label-Profil gefunden – zeige Profil-Dialog');
       }
       if (!_profileDialogShown) {
         _profileDialogShown = true;
@@ -480,8 +577,14 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     _realtimeRetryTimer = null;
     _typingStopTimer?.cancel();
     _typingStopTimer = null;
-    PresenceService.instance.leave();
-    ReadReceiptService.instance.leave();
+    for (final t in _typingExpiry.values) {
+      t.cancel();
+    }
+    _typingExpiry.clear();
+    if (!_isPreview) {
+      PresenceService.instance.leave();
+      ReadReceiptService.instance.leave();
+    }
     for (final t in _scheduledTimers) {
       t.cancel();
     }
@@ -491,7 +594,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
   // ✨ Batch-1: Pagination — ältere Nachrichten laden.
   Future<void> _loadOlderMessages() async {
-    if (_loadingOlder) return;
+    if (_loadingOlder || _isPreview) return;
     setState(() => _loadingOlder = true);
     try {
       final oldest = _messages.first;
@@ -527,7 +630,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
         _scrollController.jumpTo(priorOffset + delta);
       });
     } catch (e) {
-      if (kDebugMode) debugPrint('⚠️ Materie loadOlder failed: $e');
+      if (kDebugMode) debugPrint('⚠️ $_label loadOlder failed: $e');
     } finally {
       if (mounted) setState(() => _loadingOlder = false);
     }
@@ -538,6 +641,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
   int _realtimeRetryCount = 0;
 
   Future<void> _loadMessages({bool silent = false}) async {
+    if (_isPreview) return;
     if (!silent) {
       setState(() {
         _isLoading = true;
@@ -549,7 +653,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       // 🔧 Lade echte Chat-Nachrichten von Cloudflare API
       final messages = await _api
           .getChatMessages(
-            _fullRoomId, // 'materie-politik' etc.
+            _fullRoomId, // 'materie-allgemein', 'energie-allgemein' …
             realm: _w,
             limit: 50,
           )
@@ -558,7 +662,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       // 🔧 DEBUG: Log message count
       if (kDebugMode) {
         debugPrint(
-            '✅ MATERIE Chat geladen: ${messages.length} Nachrichten von Cloudflare');
+            '✅ $_label Chat geladen: ${messages.length} Nachrichten von Cloudflare');
         if (messages.isNotEmpty) {
           debugPrint(
               '🔍 Erste Nachricht keys: ${messages.first.keys.toList()}');
@@ -589,7 +693,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       });
     } catch (e) {
       if (kDebugMode) {
-        debugPrint('❌ MATERIE Chat Load Error: $e');
+        debugPrint('❌ $_label Chat Load Error: $e');
         debugPrint('❌ Error type: ${e.runtimeType}');
       }
 
@@ -629,6 +733,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
   // 🗳️ LOAD POLLS
   Future<void> _loadPolls({bool silent = false}) async {
+    if (_isPreview) return;
     try {
       final polls = await _api.getPolls(_fullRoomId);
       if (mounted) {
@@ -644,7 +749,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     }
   }
 
-  /// Bundle 4.8: Doppel-Tap-Schutz analog zu Energie-Screen.
+  /// Bundle 4.8: Doppel-Tap-Schutz; the send button shows a spinner meanwhile.
   bool _isSending = false;
 
   @override
@@ -652,7 +757,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     return WBScaffold(
       world: widget.world,
       resizeToAvoidBottomInset: true, // 📱 Mobile: Keyboard doesn't cover input
-      backgroundColor: const Color(0xFF070808),
+      backgroundColor:
+          _isEnergie ? const Color(0xFF070608) : const Color(0xFF070808),
       appBar: WBGlassAppBar(
         world: widget.world,
         titleWidget: GestureDetector(
@@ -752,18 +858,19 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                         reconnecting: _reconnecting,
                         worldColor: _red,
                       ),
-                      if (!hideHeaders) LiveCard(world: _w, accent: _blue),
-                      if (!hideHeaders)
+                      if (!hideHeaders && !_isPreview)
+                        LiveCard(world: _w, accent: _blue),
+                      if (!hideHeaders && !_isPreview)
                         LiveRueckblickLink(world: _w, accent: _blue),
                       // 🚩 v5.44.2 Phase 2 (Beta): neuer PinsPollsHeader hinter Flag.
                       if (FeatureFlags.instance
                           .getSync(FeatureFlag.newPinsHeader))
                         PinsPollsHeader(
                           world: _w,
-                          pins: _pinsForNewHeaderMaterie,
-                          polls: _pollsForNewHeaderMaterie,
+                          pins: _pinsForNewHeader,
+                          polls: _pollsForNewHeader,
                         )
-                      else
+                      else if (!_isPreview)
                         // 📌 Legacy Sticky-Banner für angepinnte Nachrichten (E2)
                         // Lazy: built after the first frame (loads pins on its own).
                         LiveDeferred(
@@ -787,17 +894,18 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                           // ✨ STORIES BAR — Online-User als glühende Avatar-Kreise
                           _buildStoriesBar(),
                           // 📌 PINNED MESSAGE BANNER (shrinkt selbst auf 0 wenn leer)
-                          LiveDeferred(
+                          if (!_isPreview)
+                            LiveDeferred(
                             child: PinnedMessageBanner(
                               room: _room,
                               onRefresh: () {
-                                _loadMessages();
+                                _loadMessages(silent: true);
                               },
                               onTap: () {
                                 // ✅ Scroll to bottom (pinned message visible)
                                 _scrollToBottom();
                               },
-                              worldColor: _red, // MATERIE Red
+                              worldColor: _red,
                             ),
                           ),
                           // ✅ REMOVED: VoiceChatBanner (redundant - use VoiceParticipantHeaderBar instead)
@@ -830,8 +938,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                         if (_polls.isNotEmpty)
                           Container(
                             height: 180,
-                            color:
-                                const Color(0xFF1A1C1F).withValues(alpha: 0.5),
+                            color: _dialogBg.withValues(alpha: 0.5),
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               padding: const EdgeInsets.all(12),
@@ -848,7 +955,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                                         poll: poll,
                                         currentUserId: _userId,
                                         currentUsername: _username,
-                                        worldColor: _red, // MATERIE Red
+                                        worldColor: _red,
                                         onVote: (pollId, optionIndex) async {
                                           await _api.voteOnPoll(
                                             pollId: pollId,
@@ -869,7 +976,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                       if (!_showSearch) // Hide input when searching
                         ChatFloatingBar(
                           style: _chatStyle,
-                          child: _buildMessageInput(),
+                          child: _buildMessageInput(hideHeaders),
                         ),
                     ], // End Column children
                   ), // End Column
@@ -893,7 +1000,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                 visible: !_isAtBottom && _newMessagesCount > 0,
                 count: _newMessagesCount,
                 onTap: _scrollToBottom,
-                color: Colors.red,
+                color: _isEnergie ? const Color(0xFF7C4DFF) : Colors.red,
               ),
             ),
           ],
@@ -986,15 +1093,15 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
           addRepaintBoundaries: true,
           itemBuilder: (context, index) {
             if (_loadingOlder && index == 0) {
-              return const Padding(
-                padding: EdgeInsets.all(12),
+              return Padding(
+                padding: const EdgeInsets.all(12),
                 child: Center(
                   child: SizedBox(
                     height: 20,
                     width: 20,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: Colors.red,
+                      color: _hot,
                     ),
                   ),
                 ),
@@ -1048,9 +1155,27 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
   // EDIT/DELETE FUNCTIONS
   // ═══════════════════════════════════════════════════════════
 
-  // 🎨 AVATAR PICKER - Wie in ENERGIE
+  // 🎨 AVATAR PICKER (own emoji set per world)
   Future<void> _showAvatarPicker() async {
-    final avatars = [
+    final avatars = _isEnergie
+        ? const [
+            '🔮',
+            '💎',
+            '🧘',
+            '🌙',
+            '✨',
+            '⚡',
+            '🌈',
+            '🔥',
+            '💫',
+            '🌟',
+            '🦋',
+            '🐉',
+            '👤',
+            '🎭',
+            '🎨'
+          ]
+        : const [
       '👤',
       '🤓',
       '🧙',
@@ -1070,7 +1195,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
     final selected = await showModalBottomSheet<String>(
       context: context,
-      backgroundColor: const Color(0xFF1A1A1A),
+      backgroundColor:
+          _isEnergie ? const Color(0xFF1E1922) : const Color(0xFF1A1A1A),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -1105,7 +1231,9 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                       decoration: WBBoxDecoration(
                         world: widget.world,
                         gradient: LinearGradient(
-                          colors: [Colors.red, _red],
+                          colors: _isEnergie
+                              ? const [Color(0xFFA951FB), Color(0xFF6A5ACD)]
+                              : [Colors.red, _red],
                         ),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
@@ -1147,6 +1275,10 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
       // 💾 Speichere in Profil
       final storage = StorageService();
+      if (_isEnergie) {
+        await _saveEnergieAvatar(storage, selected);
+        return;
+      }
       final profile = storage.getMaterieProfile();
       if (profile != null) {
         final updated = MaterieProfile(
@@ -1175,6 +1307,34 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
           await storage.saveMaterieProfile(updated);
         }
       }
+    }
+  }
+
+  /// Energie keeps its avatar in the Energie profile (with backend sync).
+  Future<void> _saveEnergieAvatar(StorageService storage, String selected) async {
+    final energieProfile = storage.getEnergieProfile();
+    if (energieProfile == null) return;
+    final updated = energieProfile.copyWith(avatarEmoji: selected);
+    final syncService = ProfileSyncService();
+    final syncedProfile =
+        await syncService.saveEnergieProfileAndGetUpdated(updated);
+    if (syncedProfile != null) {
+      await storage.saveEnergieProfile(syncedProfile);
+      if (kDebugMode) {
+        debugPrint('✅ Avatar-Emoji gespeichert mit Backend-Sync');
+      }
+    } else {
+      // Fallback: Lokales Profil speichern
+      await storage.saveEnergieProfile(updated);
+    }
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Avatar geändert: $selected'),
+          backgroundColor: Colors.green,
+          duration: const Duration(seconds: 1),
+        ),
+      );
     }
   }
 
@@ -1213,12 +1373,14 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                     left: i * 14.0,
                     child: CircleAvatar(
                       radius: 14,
-                      backgroundColor: Colors.red.withValues(alpha: 0.2),
+                      backgroundColor: _isEnergie
+                          ? _energiePurple.withValues(alpha: 0.25)
+                          : Colors.red.withValues(alpha: 0.2),
                       child: Text(
                         users[i].isNotEmpty ? users[i][0].toUpperCase() : '?',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 14,
-                          color: Colors.redAccent,
+                          color: _isEnergie ? _energiePurple : Colors.redAccent,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -1232,7 +1394,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              const BouncingDotsBubble(color: Colors.redAccent),
+              BouncingDotsBubble(
+                  color: _isEnergie ? _energiePurple : Colors.redAccent),
               const SizedBox(height: 3),
               Text(
                 users.length == 1
@@ -1310,18 +1473,36 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     }
   }
 
-  void _saveEditedMessage(Map<String, dynamic> msg, String newContent) {
+  Future<void> _saveEditedMessage(
+      Map<String, dynamic> msg, String newContent) async {
     if (mounted) {
       setState(() {
         msg['message'] = newContent;
+        msg['content'] = newContent;
         msg['edited'] = true;
         msg['editedAt'] = DateTime.now().toIso8601String();
         _editingMessageId = null;
       });
     }
 
-    if (kDebugMode) {
-      debugPrint('✏️ Materie: Message edited');
+    // Server update in the background; the optimistic text stays on error.
+    final messageId =
+        msg['id']?.toString() ?? msg['message_id']?.toString() ?? '';
+    if (messageId.isEmpty || _isPreview) return;
+    try {
+      await _api.editChatMessage(
+        roomId: _fullRoomId,
+        messageId: messageId,
+        userId: _userId,
+        username: _username,
+        newMessage: newContent,
+        realm: _w,
+      );
+      if (kDebugMode) debugPrint('✅ $_label Edit gespeichert');
+    } catch (e) {
+      if (kDebugMode) {
+        debugPrint('⚠️ $_label Edit server error (optimistic bleibt): $e');
+      }
     }
   }
 
@@ -1392,8 +1573,9 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
     // ✅ SECURE: Check admin status from Backend Role (EXACT Dashboard Match!)
     final storage = StorageService();
-    final profile = storage.getMaterieProfile();
-    final backendRole = profile?.role; // 'root_admin', 'admin', or 'user'
+    final backendRole = _isEnergie
+        ? storage.getEnergieProfile()?.role
+        : storage.getMaterieProfile()?.role; // 'root_admin', 'admin', 'user'
 
     // v103: Migration weg von AdminPermissions zu AppRoles (Single
     // Source of Truth in lib/core/constants/roles.dart).
@@ -1404,7 +1586,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
     await showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF070708),
+      backgroundColor: _isEnergie ? _dialogBg : const Color(0xFF070708),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -1425,7 +1607,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
             ),
             if (isOwnMessage) ...[
               ListTile(
-                leading: const Icon(Icons.edit, color: Colors.red),
+                leading: Icon(Icons.edit, color: _hot),
                 title: const Text('Bearbeiten',
                     style: TextStyle(color: Colors.white)),
                 onTap: () {
@@ -1444,7 +1626,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
               ),
             ],
             ListTile(
-              leading: const Icon(Icons.reply, color: Colors.red),
+              leading: Icon(Icons.reply, color: _hot),
               title: const Text('Antworten',
                   style: TextStyle(color: Colors.white)),
               onTap: () {
@@ -1453,7 +1635,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
               },
             ),
             ListTile(
-              leading: const Icon(Icons.fact_check, color: Colors.red),
+              leading: Icon(Icons.fact_check, color: _hot),
               title: const Text('Quellenlage anhängen',
                   style: TextStyle(color: Colors.white)),
               subtitle: const Text(
@@ -1465,9 +1647,9 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
               },
             ),
             ListTile(
-              leading: const Icon(Icons.add_reaction, color: Colors.red),
-              title:
-                  const Text('Reaktion', style: TextStyle(color: Colors.white)),
+              leading: Icon(Icons.add_reaction, color: _hot),
+              title: const Text('Reaktion hinzufügen',
+                  style: TextStyle(color: Colors.white)),
               onTap: () {
                 Navigator.pop(context);
                 _showReactionPicker(msg);
@@ -1492,7 +1674,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
             // 🔧 ADMIN MODERATION OPTIONS (Secure check via AdminPermissions)
             if (isAdmin) ...[
-              const Divider(color: Colors.orange),
+              Divider(color: _admin),
 
               // ADMIN: Delete any message (if has permission)
               if (canDeleteAny && !isOwnMessage)
@@ -1509,9 +1691,9 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
               // ADMIN: Flag Content
               if (!isOwnMessage)
                 ListTile(
-                  leading: const Icon(Icons.flag, color: Colors.orange),
-                  title: const Text('Inhalt melden',
-                      style: TextStyle(color: Colors.orange)),
+                  leading: Icon(Icons.flag, color: _admin),
+                  title: Text('Inhalt melden',
+                      style: TextStyle(color: _admin)),
                   onTap: () {
                     Navigator.pop(context);
                     _showFlagDialog(msg);
@@ -1521,9 +1703,9 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
               // ADMIN: Ban/Mute User
               if (canBan && !isOwnMessage)
                 ListTile(
-                  leading: const Icon(Icons.volume_off, color: Colors.orange),
+                  leading: Icon(Icons.volume_off, color: _admin),
                   title: Text('Person sperren $adminBadge',
-                      style: const TextStyle(color: Colors.orange)),
+                      style: TextStyle(color: _admin)),
                   onTap: () {
                     Navigator.pop(context);
                     _showMuteDialog(msg, canBan);
@@ -1552,7 +1734,11 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                   messenger.showSnackBar(SnackBar(
                     content: Text(ok ? '📌 Angepinnt' : '❌ Pin fehlgeschlagen'),
                     backgroundColor:
-                        ok ? Colors.blue.shade700 : Colors.red.shade700,
+                        ok
+                            ? (_isEnergie
+                                ? const Color(0xFF7C4DFF)
+                                : Colors.blue.shade700)
+                            : Colors.red.shade700,
                     duration: const Duration(seconds: 2),
                   ));
                 },
@@ -1669,7 +1855,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
   void _showMessageActions(Map<String, dynamic> msg) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1A1C1F),
+      backgroundColor: _dialogBg,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -1720,7 +1906,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     final newText = await showDialog<String>(
       context: context,
       builder: (context) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1C1F),
+        backgroundColor: _dialogBg,
         title: const Text('Nachricht bearbeiten',
             style: TextStyle(color: Colors.white)),
         content: TextField(
@@ -1732,8 +1918,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
             hintText: 'Nachricht eingeben...',
             hintStyle: TextStyle(color: Colors.grey[600]),
             border: const WBInsetBorder(),
-            focusedBorder: const WBInsetBorder(
-              borderSide: BorderSide(color: Colors.red, width: 2),
+            focusedBorder: WBInsetBorder(
+              borderSide: BorderSide(color: _hot, width: 2),
             ),
           ),
         ),
@@ -1744,7 +1930,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                 const Text('Abbrechen', style: TextStyle(color: Colors.grey)),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+            style: ElevatedButton.styleFrom(backgroundColor: _hot),
             onPressed: () => Navigator.pop(context, controller.text),
             child: const Text('Speichern'),
           ),
@@ -1756,29 +1942,24 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
         newText.trim().isNotEmpty &&
         newText != msg['message']) {
       final trimmed = newText.trim();
-      final msgId = msg['message_id'] ?? msg['id'] ?? '';
+      final msgId = (msg['message_id'] ?? msg['id'] ?? '').toString();
+      final original = Map<String, dynamic>.from(msg);
+      bool sameId(Map<String, dynamic> m) =>
+          (m['message_id'] ?? m['id'])?.toString() == msgId;
 
       // ✅ OPTIMISTIC UPDATE: Sofort lokal aktualisieren
       if (mounted) {
         setState(() {
-          final idx = _messages
-              .indexWhere((m) => (m['message_id'] ?? m['id']) == msgId);
+          final idx = _messages.indexWhere(sameId);
           if (idx != -1) {
             _messages[idx] = {
               ..._messages[idx],
               'message': trimmed,
               'content': trimmed,
-              'edited_at': DateTime.now().toIso8601String(),
+              'edited_at': DateTime.now().toUtc().toIso8601String(),
             };
           }
         });
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Nachricht bearbeitet'),
-            backgroundColor: Colors.green,
-            duration: Duration(seconds: 2),
-          ),
-        );
       }
 
       try {
@@ -1790,9 +1971,23 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
           newMessage: trimmed,
           realm: _w,
         );
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Nachricht bearbeitet'),
+              backgroundColor: Colors.green,
+              duration: Duration(seconds: 2),
+            ),
+          );
+        }
       } catch (e) {
         if (kDebugMode) debugPrint('❌ Edit fehlgeschlagen: $e');
+        // Rollback: alter Text kommt zurück.
         if (mounted) {
+          setState(() {
+            final idx = _messages.indexWhere(sameId);
+            if (idx != -1) _messages[idx] = original;
+          });
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Bearbeitung konnte nicht gespeichert werden'),
@@ -1811,7 +2006,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1C1F),
+        backgroundColor: _dialogBg,
         title: const Text('Nachricht löschen?',
             style: TextStyle(color: Colors.white)),
         content: const Text(
@@ -1864,8 +2059,9 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
             );
           }
         } catch (e) {
-          if (kDebugMode)
-            debugPrint('materie_live_chat_screen: silent catch -> $e');
+          if (kDebugMode) {
+            debugPrint('welt_live_chat_screen: silent catch -> $e');
+          }
         }
         return;
       }
@@ -1925,7 +2121,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     final labels = ['5 Min', '15 Min', '30 Min', '1 Std', '2 Std'];
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0F1011),
+      backgroundColor: _isEnergie ? _dialogBg : _panelBg,
       shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => SafeArea(
@@ -1953,8 +2149,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                           onTap: () {
                             Navigator.pop(context);
                             setState(() {
-                              _scheduledMessages
-                                  .add((DateTime.now().add(delays[i]), text));
+                              _scheduledMessages.add(_ScheduledChatMessage(
+                                  DateTime.now().add(delays[i]), text));
                               _messageController.clear();
                             });
                             final t = Timer(delays[i], () {
@@ -1966,7 +2162,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                             _scheduledTimers.add(t);
                             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                               content: Text('Geplant für ${labels[i]}'),
-                              backgroundColor: Colors.red,
+                              backgroundColor: _hot,
                               duration: const Duration(seconds: 2),
                             ));
                           },
@@ -2142,9 +2338,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     showDialog(
       context: context,
       builder: (context) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1C1F),
-        title:
-            const Text('Inhalt melden', style: TextStyle(color: Colors.orange)),
+        backgroundColor: _dialogBg,
+        title: Text('Inhalt melden', style: TextStyle(color: _admin)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -2212,7 +2407,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                 }
               }
             },
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
+            style: ElevatedButton.styleFrom(backgroundColor: _admin),
             child: const Text('Melden'),
           ),
         ],
@@ -2226,7 +2421,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1C1F),
+        backgroundColor: _dialogBg,
         title: const Text('Nachricht löschen (Admin)',
             style: TextStyle(color: Colors.red)),
         content: PlainText(
@@ -2274,10 +2469,10 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
           isAdmin: true,
         )
             .then((_) {
-          if (kDebugMode) debugPrint('✅ Materie Admin-Delete gespeichert');
+          if (kDebugMode) debugPrint('✅ $_label Admin-Delete gespeichert');
         }).catchError((e) {
           if (kDebugMode) {
-            debugPrint('⚠️ Materie Admin-Delete server error: $e');
+            debugPrint('⚠️ $_label Admin-Delete server error: $e');
           }
         });
       }
@@ -2293,9 +2488,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => WBAlertDialog(
-          backgroundColor: const Color(0xFF1A1C1F),
-          title: const Text('Person sperren',
-              style: TextStyle(color: Colors.orange)),
+          backgroundColor: _dialogBg,
+          title: Text('Person sperren', style: TextStyle(color: _admin)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2323,7 +2517,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                           setState(() => muteType = value);
                         }
                       },
-                      activeColor: Colors.orange,
+                      activeColor: _admin,
                     ),
                   ),
                   if (isRootAdmin)
@@ -2398,7 +2592,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor:
-                    muteType == 'permanent' ? Colors.red : Colors.orange,
+                    muteType == 'permanent' ? Colors.red : _admin,
               ),
               child: const Text('Sperren'),
             ),
@@ -2423,4 +2617,12 @@ class _EmptyChat extends StatelessWidget {
           ),
         ),
       );
+}
+
+/// A message the user planned for later (long press on send).
+class _ScheduledChatMessage {
+  const _ScheduledChatMessage(this.sendAt, this.text);
+
+  final DateTime sendAt;
+  final String text;
 }

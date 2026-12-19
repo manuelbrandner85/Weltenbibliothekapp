@@ -4,12 +4,11 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
-import '../../screens/energie/energie_live_chat_screen.dart';
-import '../../screens/materie/materie_live_chat_screen.dart';
 import '../../screens/shared/book_detail_screen.dart';
 import '../../screens/shared/knowledge_reader_mode.dart';
 import '../../screens/shared/mediathek_screen.dart';
 import '../../screens/shared/vier_linsen_screen.dart';
+import '../../screens/shared/welt_live_chat_screen.dart';
 import '../../screens/shared/world_posts_screen.dart';
 import '../../screens/ursprung/ursprung_lesson_screen.dart';
 import '../../screens/ursprung/ursprung_timeline_screen.dart';
@@ -117,10 +116,10 @@ List<SuchQuelle> netzQuellen() => [
 
 /// Chat of one world.
 Widget chatDerWelt(String welt) => switch (welt) {
-      'energie' => const EnergieLiveChatScreen(),
-      'vorhang' => const MaterieLiveChatScreen(world: WBWorld.vorhang),
-      'ursprung' => const MaterieLiveChatScreen(world: WBWorld.ursprung),
-      _ => const MaterieLiveChatScreen(),
+      'energie' => const WeltLiveChatScreen(world: WBWorld.energie),
+      'vorhang' => const WeltLiveChatScreen(world: WBWorld.vorhang),
+      'ursprung' => const WeltLiveChatScreen(world: WBWorld.ursprung),
+      _ => const WeltLiveChatScreen(world: WBWorld.materie),
     };
 
 SupabaseClient get _db => Supabase.instance.client;

@@ -17,13 +17,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 enum FeatureFlag {
   newPinsHeader, // Phase 2 Live-Chat: PinsPollsHeader statt Legacy-Banner
   newMessageBar, // Phase 2 Live-Chat: MessageBarV2 statt inline TextField
-  sharedWeltLiveChat, // Phase 2 Live-Chat: shared WeltLiveChatScreen statt Energie+Materie-Duplikate
+  // sharedWeltLiveChat removed: WeltLiveChatScreen is the only live chat now.
 }
 
 const Map<FeatureFlag, bool> _kDefaults = <FeatureFlag, bool>{
   FeatureFlag.newPinsHeader: false,
   FeatureFlag.newMessageBar: false,
-  FeatureFlag.sharedWeltLiveChat: false,
 };
 
 String _keyFor(FeatureFlag f) => 'feature_flag_${f.name}_v1';
