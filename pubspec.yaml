@@ -164,6 +164,7 @@ flutter:
     - shorebird.yaml  # Shorebird OTA code push config
     - assets/icons/
     - assets/images/
+    - assets/images/geheim/  # Fotos der Geheimnis-Stufen (lokal erzeugt)
     - assets/images/icons3d/  # Fotorealistische Blender-Icons statt Emoji (tools/blender/icons.py)
     - assets/images/spirit/  # Fotos der Spirit-Werkzeuge (tools/blender/spirit_scenes.py)
     - assets/images/tools/  # Fotos der Werkzeuge (tools/video/tool_photos.py)

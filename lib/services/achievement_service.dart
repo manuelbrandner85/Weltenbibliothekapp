@@ -488,16 +488,6 @@ class AchievementService {
       ),
 
       Achievement(
-        id: 'farb_meister',
-        name: 'Farb-Meister',
-        description: 'Probiere alle Portalfarben aus',
-        icon: '🎨',
-        category: AchievementCategory.master,
-        rarity: AchievementRarity.uncommon,
-        xpReward: 25,
-      ),
-
-      Achievement(
         id: 'welten_reisender',
         name: 'Welten-Reisender',
         description: 'Wechsle zehnmal die Welt',

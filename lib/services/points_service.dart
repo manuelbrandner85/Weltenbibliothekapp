@@ -55,6 +55,9 @@ class PointsService {
   static const _kCarriedOver = 'points_carried_over';
 
   final ValueNotifier<int> total = ValueNotifier(0);
+
+  /// Points per world as the server last told them (see [restore]).
+  final ValueNotifier<Map<String, int>> worlds = ValueNotifier(const {});
   Future<void> _work = Future.value();
 
   /// One after the other, so that no event is lost or sent in parallel.
@@ -140,6 +143,7 @@ class PointsService {
     if (mine is! Map) return null;
     final snap = PointsSnapshot.fromJson(mine);
     await _setTotal(snap.total);
+    worlds.value = snap.worlds;
     for (final e in snap.worlds.entries) {
       if (GamificationService.allWorlds.contains(e.key)) {
         await GamificationService().raiseXpTo(e.key, e.value);

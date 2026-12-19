@@ -5,6 +5,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../services/leaderboard_service.dart';
+import 'easter_egg/geheimnis_stufen.dart';
 import '../widgets/cinematic/wb_glass_app_bar.dart';
 import '../widgets/cinematic/wb_vignette.dart';
 
@@ -281,9 +282,12 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
         Expanded(
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Du',
-                style: TextStyle(
-                    color: _gold, fontSize: 13, fontWeight: FontWeight.w600)),
+            Row(children: [
+              const Text('Du',
+                  style: TextStyle(
+                      color: _gold, fontSize: 13, fontWeight: FontWeight.w600)),
+              if (istHueter(me)) const HueterAbzeichen(),
+            ]),
             const SizedBox(height: 2),
             Text(
               placed
@@ -341,13 +345,19 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
           Expanded(
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(e.isCurrentUser ? '${e.username} (du)' : e.username,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold)),
+              Row(children: [
+                Flexible(
+                  child: Text(
+                      e.isCurrentUser ? '${e.username} (du)' : e.username,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold)),
+                ),
+                if (istHueter(e)) const HueterAbzeichen(),
+              ]),
               const SizedBox(height: 2),
               Text('Stufe ${e.level} · ${e.achievementCount} Erfolge',
                   style: const TextStyle(color: Colors.white54, fontSize: 13)),
@@ -407,6 +417,7 @@ class _PodiumPlace extends StatelessWidget {
         child: _Avatar(entry: entry, radius: entry.rank == 1 ? 30 : 24),
       ),
       const SizedBox(height: 6),
+      if (istHueter(entry)) const HueterAbzeichen(),
       Text(entry.username,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
@@ -523,4 +534,22 @@ class _HowPointsWork extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Guardian of the library: points total (all worlds, all time) at the stage
+/// "hueter" of the hidden area.
+bool istHueter(LeaderboardEntry e) => e.allTimeXp >= hueterPunkte;
+
+class HueterAbzeichen extends StatelessWidget {
+  const HueterAbzeichen({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Tooltip(
+        message: 'Hüter der Weltenbibliothek',
+        child: Padding(
+          padding: EdgeInsets.only(left: 6),
+          child: Icon(Icons.workspace_premium_rounded,
+              color: Color(0xFFE7C77A), size: 18),
+        ),
+      );
 }

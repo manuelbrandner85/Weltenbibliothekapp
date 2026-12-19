@@ -34,7 +34,9 @@ import 'profile_settings_screen.dart';
 import '../widgets/tutorial_overlay.dart';
 import '../data/achievement_data.dart';
 import '../services/achievement_service.dart';
-import 'easter_egg/easter_egg_sheet.dart';
+import 'easter_egg/geheimnis_stufen.dart';
+import 'easter_egg/geheimnisse_screen.dart';
+import 'easter_egg/time_capsule_screen.dart';
 import 'easter_egg/easter_egg_unlock.dart';
 import 'easter_egg/hidden_facts_screen.dart';
 
@@ -75,10 +77,6 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
   double _gyroX = 0.0; // ignore: prefer_final_fields
   double _gyroY = 0.0; // ignore: prefer_final_fields
 
-  // Portal Color Scheme (v5.39) — only the scheme name is tracked now (drives
-  // the 'farb_meister' achievement); the portal visual that consumed the
-  // colors was removed in favor of the ambient video loop.
-  String _currentColorScheme = 'Standard';
 
   // v5.40 - Easter Egg Improvements
   late AnimationController _tapPulseController;
@@ -88,7 +86,6 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
   // Achievement System (v5.40 - 2.3)
   int _totalPortalTaps = 0;
   final Set<String> _unlockedAchievements = {};
-  final Set<String> _triedColorSchemes = {};
   int _worldSwitchCount = 0;
 
   // Secret Portal Variant (v5.40 - 3.2)
@@ -133,26 +130,69 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
       MentorTour.maybeShow(context);
       WorldTransitionVideo.prefetch('portal');
       _checkEasterEggUnlock();
+      Future<void>.delayed(const Duration(seconds: 3), _checkTimeCapsules);
     });
     PointsService.instance.total.addListener(_checkEasterEggUnlock);
   }
 
   bool _revealRunning = false;
 
-  /// Enough points: the hidden portal opens by itself, once, with a reveal.
+  /// A time capsule whose day has come opens with a note at the start, once.
+  Future<void> _checkTimeCapsules() async {
+    if (!mounted || _revealRunning) return;
+    final n = await neueReifeKapseln();
+    if (n == 0 || !mounted) return;
+    HapticService.mediumImpact();
+    final open = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF14110F),
+        icon: const Icon(Icons.hourglass_bottom_rounded,
+            color: Color(0xFFE7C77A), size: 44),
+        title: Text(
+            n == 1
+                ? 'Deine Zeitkapsel ist aufgegangen'
+                : '$n Zeitkapseln sind aufgegangen',
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Colors.white)),
+        content: const Text(
+            'Du hast dir selbst einen Brief geschrieben. Heute ist der Tag, '
+            'an dem du ihn lesen kannst.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.white70, height: 1.4)),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Später')),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Jetzt lesen')),
+        ],
+      ),
+    );
+    if (open == true && mounted) {
+      Navigator.of(context).push(MaterialPageRoute<void>(
+          builder: (_) => const TimeCapsuleScreen()));
+    }
+  }
+
+  /// Enough points: the next stage of the hidden area opens by itself,
+  /// once, with its own reveal.
   Future<void> _checkEasterEggUnlock() async {
     final total = PointsService.instance.total.value;
-    if (_revealRunning || !mounted || total < easterEggPoints) return;
+    if (_revealRunning || !mounted || total < geheimnisStufen.first.ab) return;
     _revealRunning = true;
     try {
-      if (!await claimEasterEggReveal(total) || !mounted) return;
+      final stufe = await naechsteEnthuellung(total);
+      if (stufe == null || !mounted) return;
       HapticService.heavyImpact();
       SoundService.playUnlockSound();
-      _unlockAchievement('portal_entdecker');
+      if (stufe.ab >= 1500) _unlockAchievement('portal_entdecker');
       final enter = await Navigator.of(context).push<bool>(PageRouteBuilder(
         opaque: true,
         transitionDuration: const Duration(milliseconds: 600),
-        pageBuilder: (_, __, ___) => EasterEggReveal(points: total),
+        pageBuilder: (_, __, ___) =>
+            EasterEggReveal(points: total, stufe: stufe),
         transitionsBuilder: (_, anim, __, child) =>
             FadeTransition(opacity: anim, child: child),
       ));
@@ -307,184 +347,22 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
 
   void _showEasterEgg() {
     Navigator.of(context).push(
-      PageRouteBuilder(
-        opaque: false,
-        barrierColor: Colors.black.withValues(alpha: 0.6),
+      PageRouteBuilder<void>(
         transitionDuration: const Duration(milliseconds: 500),
-        pageBuilder: (_, __, ___) => EasterEggSheet(
-          onColorPicker: _showPortalColorPicker,
+        pageBuilder: (_, __, ___) => GeheimnisseScreen(
           onHiddenFacts: _showHiddenFacts,
-          onAchievements: _showAchievements,
-          onSharePortalStats: _sharePortalStats,
+          onPortalAchievements: _showAchievements,
+          onSharePortal: _sharePortalStats,
           onAbout: _showAboutPortal,
         ),
-        transitionsBuilder: (_, anim, __, child) {
-          // Tunnel-Zoom-In von 0.8 zu 1.0 + Fade
-          return FadeTransition(
-            opacity: anim,
-            child: ScaleTransition(
-              scale: Tween<double>(begin: 0.85, end: 1.0).animate(
-                CurvedAnimation(parent: anim, curve: Curves.easeOutCubic),
-              ),
-              child: child,
+        transitionsBuilder: (_, anim, __, child) => FadeTransition(
+          opacity: anim,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.92, end: 1.0).animate(
+              CurvedAnimation(parent: anim, curve: Curves.easeOutCubic),
             ),
-          );
-        },
-      ),
-    );
-  }
-
-  // Portal Color Picker (v5.38 - Vollständig)
-  void _showPortalColorPicker() {
-    showDialog(
-      context: context,
-      builder: (context) => WBAlertDialog(
-        backgroundColor: Colors.black.withValues(alpha: 0.95),
-        shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
-        title: const Row(
-          children: [
-            Icon(Icons.palette, color: Color(0xFFFFD700)),
-            SizedBox(width: 10),
-            Text('Portal-Farben', style: TextStyle(color: Colors.white)),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _buildColorSchemeOption(
-              'Standard (Blau/Lila)',
-              '🌀',
-              const Color(0xFF2196F3),
-              const Color(0xFFAD22C5),
-            ),
-            _buildColorSchemeOption(
-              'Feuer (Rot/Orange)',
-              '🔥',
-              const Color(0xFFFF5722),
-              const Color(0xFFFF9800),
-            ),
-            _buildColorSchemeOption(
-              'Natur (Grün/Türkis)',
-              '🌿',
-              const Color(0xFF4CAF50),
-              const Color(0xFF00D3ED),
-            ),
-            _buildColorSchemeOption(
-              'Mystisch (Lila/Pink)',
-              '✨',
-              const Color(0xFFAD22C5),
-              const Color(0xFFE91E63),
-            ),
-            _buildColorSchemeOption(
-              'Cyber (Cyan/Magenta)',
-              '⚡',
-              const Color(0xFF00E5FF),
-              const Color(0xFFFF00FF),
-            ),
-          ],
-        ),
-        actions: [
-          // v5.41 - FIX 2: Zurück zum Easter Egg (Color Picker)
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              _showEasterEgg();
-            },
-            child: const Text(
-              'Zurück zum versteckten Menü',
-              style: TextStyle(color: Color(0xFFFFD700)),
-            ),
+            child: child,
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildColorSchemeOption(
-    String name,
-    String emoji,
-    Color color1,
-    Color color2,
-  ) {
-    final isActive =
-        _currentColorScheme == name.split(' ')[0]; // Extract first word
-
-    return InkWell(
-      onTap: () {
-        Navigator.pop(context);
-        // APPLY COLOR SCHEME (v5.39)
-        setState(() {
-          _currentColorScheme = name.split(' ')[0];
-
-          // v5.40 - Track for achievements
-          _triedColorSchemes.add(name.split(' ')[0]);
-          if (_triedColorSchemes.length >= 5) {
-            _unlockAchievement('farb_meister');
-          }
-        });
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('$emoji ${name.split(" ")[0]}-Farbschema aktiviert'),
-            backgroundColor: color1,
-            duration: const Duration(seconds: 2),
-          ),
-        );
-      },
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 8),
-        padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          gradient: LinearGradient(
-            colors: [
-              color1.withValues(alpha: 0.3),
-              color2.withValues(alpha: 0.3),
-            ],
-          ),
-          border: Border.all(
-            color: isActive
-                ? Colors.white.withValues(alpha: 0.6)
-                : Colors.white.withValues(alpha: 0.2),
-            width: isActive ? 2 : 1,
-          ),
-        ),
-        child: Row(
-          children: [
-            WBEmojiIcon(emoji, size: 24),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    name,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  if (isActive)
-                    const Text(
-                      'Aktiv',
-                      style: TextStyle(color: Colors.white70, fontSize: 14),
-                    ),
-                ],
-              ),
-            ),
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(colors: [color1, color2]),
-                border:
-                    isActive ? Border.all(color: Colors.white, width: 2) : null,
-              ),
-              child: isActive
-                  ? const Icon(Icons.check, color: Colors.white, size: 20)
-                  : null,
-            ),
-          ],
         ),
       ),
     );
@@ -1784,7 +1662,6 @@ Mein Weg durch die Weltenbibliothek
 Portal berührt: $_totalPortalTaps
 Welt gewechselt: $_worldSwitchCount
 Auszeichnungen: ${_unlockedAchievements.length}/${AchievementData.getAllAchievements().length}
-Farbe des Portals: $_currentColorScheme
 ${_goldenPortalUnlocked ? 'Das goldene Portal ist offen.' : ''}
 ''';
 

@@ -1,5 +1,5 @@
-// Welt-Quiz: 7-question personality quiz that maps the user to one of four
-// symbolic "worlds" (Glitch, Mars, Spiegel, Quanten). Replaces the previous
+// Welt-Quiz: 7 questions that map the user to one of the app's four real
+// worlds (Materie, Energie, Vorhang, Ursprung); the result opens that world. Replaces the previous
 // 60-second glitch effect which lacked clear user intent. Cinematic styling
 // stays consistent with WBGlassAppBar / WBAmbientParticles / WBVignette.
 
@@ -20,13 +20,17 @@ import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
+import '../energie_world_wrapper.dart';
+import '../materie_world_wrapper.dart';
+import '../ursprung/ursprung_world_wrapper.dart';
+import '../vorhang/vorhang_world_wrapper.dart';
 
 // ---------------------------------------------------------------------------
 // Domain models
 // ---------------------------------------------------------------------------
 
 /// The four symbolic worlds that a user can land in.
-enum QuizWorld { glitch, mars, spiegel, quanten }
+enum QuizWorld { materie, energie, vorhang, ursprung }
 
 /// Static metadata for a [QuizWorld]. Plain class instead of records to keep
 /// dart2js compilation safe and readable.
@@ -94,7 +98,7 @@ class QuizResult {
       }
       final world = QuizWorld.values.firstWhere(
         (w) => w.name == worldName,
-        orElse: () => QuizWorld.glitch,
+        orElse: () => QuizWorld.materie,
       );
       final scores = <QuizWorld, int>{
         for (final w in QuizWorld.values)
@@ -116,199 +120,189 @@ class QuizResult {
 // ---------------------------------------------------------------------------
 
 const Map<QuizWorld, QuizWorldInfo> _kWorldInfo = <QuizWorld, QuizWorldInfo>{
-  QuizWorld.glitch: QuizWorldInfo(
-    world: QuizWorld.glitch,
-    name: 'Welt der Risse',
-    emoji: '🌀',
-    color: Color(0xFF00D3ED),
+  QuizWorld.materie: QuizWorldInfo(
+    world: QuizWorld.materie,
+    name: 'Materie',
+    emoji: '📜',
+    color: Color(0xFF4FC3F7),
     description:
-        'Du erkennst Risse im Alltag. Realität ist für dich Verhandlungssache.',
+        'Du willst wissen, was wirklich war: Quellen, Akten und Belege. In der Materie recherchierst du Geschichte und Gegenwart.',
   ),
-  QuizWorld.mars: QuizWorldInfo(
-    world: QuizWorld.mars,
-    name: 'Mars-Welt',
-    emoji: '🪐',
-    color: Color(0xFFE53935),
+  QuizWorld.energie: QuizWorldInfo(
+    world: QuizWorld.energie,
+    name: 'Energie',
+    emoji: '🧘',
+    color: Color(0xFFB388FF),
     description:
-        'Du suchst das Neue, das Pionierhafte. Hier ist nichts vorbestimmt.',
+        'Du suchst Sinn und innere Kraft. In der Energie findest du Meditation, Symbole und spirituelle Werkzeuge.',
   ),
-  QuizWorld.spiegel: QuizWorldInfo(
-    world: QuizWorld.spiegel,
-    name: 'Spiegel-Welt',
-    emoji: '🪞',
-    color: Color(0xFF7C4DFF),
+  QuizWorld.vorhang: QuizWorldInfo(
+    world: QuizWorld.vorhang,
+    name: 'Vorhang',
+    emoji: '🕯️',
+    color: Color(0xFFE57373),
     description:
-        'Du findest Wahrheit über Selbstreflexion. Was du außen siehst, zeigt dir dein Inneres.',
+        'Dich ziehen Rätsel und Unerklärtes an. Hinter dem Vorhang warten Mythen, Geister und Übernatürliches mit Fakten dazu.',
   ),
-  QuizWorld.quanten: QuizWorldInfo(
-    world: QuizWorld.quanten,
-    name: 'Quanten-Welt',
-    emoji: '⚛️',
-    color: Color(0xFFFFD700),
+  QuizWorld.ursprung: QuizWorldInfo(
+    world: QuizWorld.ursprung,
+    name: 'Ursprung',
+    emoji: '🌌',
+    color: Color(0xFFFFD54F),
     description:
-        'Du lebst in Möglichkeiten. Jede Entscheidung schafft eine neue Realität.',
+        'Du fragst, woher alles kommt. Im Ursprung erkundest du Kosmos, Planet Erde und die Physik dahinter.',
   ),
 };
 
 const List<QuizQuestion> _kQuestions = <QuizQuestion>[
   QuizQuestion(
-    prompt: 'Du wachst um 3:33 Uhr auf. Was denkst du?',
+    prompt: 'Du hast einen freien Abend. Was reizt dich am meisten?',
     options: <QuizOption>[
       QuizOption(
-        label: 'Schon wieder dieselbe Zahl. Die Simulation flackert.',
-        world: QuizWorld.glitch,
+        label: 'Einer Sache auf den Grund gehen, bis ich die Belege kenne.',
+        world: QuizWorld.materie,
       ),
       QuizOption(
-        label: 'Perfekte Zeit, um etwas zu beginnen, das niemand erwartet.',
-        world: QuizWorld.mars,
+        label: 'Meditieren oder in mich hineinhören.',
+        world: QuizWorld.energie,
       ),
       QuizOption(
-        label: 'Etwas in mir wollte gerade gesehen werden.',
-        world: QuizWorld.spiegel,
+        label: 'Eine alte Spukgeschichte lesen und prüfen, was dran ist.',
+        world: QuizWorld.vorhang,
       ),
       QuizOption(
-        label: 'Irgendwo entstehen jetzt drei Versionen dieser Nacht.',
-        world: QuizWorld.quanten,
+        label: 'Unter freiem Himmel die Sterne anschauen.',
+        world: QuizWorld.ursprung,
       ),
     ],
   ),
   QuizQuestion(
-    prompt: 'Du triffst eine wichtige Entscheidung. Worauf hörst du?',
+    prompt: 'Eine Nachricht klingt unglaublich. Was tust du?',
     options: <QuizOption>[
       QuizOption(
-        label: 'Auf das, was hartnäckig in mir bleibt, wenn alles still wird.',
-        world: QuizWorld.spiegel,
+        label: 'Ich suche die Originalquelle und Gegenbelege.',
+        world: QuizWorld.materie,
       ),
       QuizOption(
-        label: 'Auf die Option, die niemand sonst gewählt hätte.',
-        world: QuizWorld.mars,
+        label: 'Ich achte darauf, wie sie sich für mich anfühlt.',
+        world: QuizWorld.energie,
       ),
       QuizOption(
-        label: 'Auf die Variante, die noch die meisten Türen offen lässt.',
-        world: QuizWorld.quanten,
+        label: 'Ich frage mich, was hinter dem Vorhang verborgen bleibt.',
+        world: QuizWorld.vorhang,
       ),
       QuizOption(
-        label: 'Auf das seltsame Gefühl, dass eigentlich keine echt ist.',
-        world: QuizWorld.glitch,
+        label: 'Ich frage, was die Naturgesetze dazu sagen.',
+        world: QuizWorld.ursprung,
       ),
     ],
   ),
   QuizQuestion(
-    prompt: 'Beim Spazieren siehst du dieselbe Zahl dreimal hintereinander. '
-        'Reaktion?',
+    prompt: 'Welche Frage lässt dich nicht los?',
     options: <QuizOption>[
       QuizOption(
-        label: 'Da stimmt etwas nicht, und ich sehe es gerade.',
-        world: QuizWorld.glitch,
+        label: 'Wer hat in der Geschichte wirklich entschieden?',
+        world: QuizWorld.materie,
       ),
       QuizOption(
-        label: 'Das Universum stupst mich an. Ich frage zurück.',
-        world: QuizWorld.quanten,
+        label: 'Was gibt meinem Leben Sinn und Kraft?',
+        world: QuizWorld.energie,
       ),
       QuizOption(
-        label: 'Spiegelt mir, woran ich gerade nicht denken will.',
-        world: QuizWorld.spiegel,
+        label: 'Gibt es Dinge, die wir uns nicht erklären können?',
+        world: QuizWorld.vorhang,
       ),
       QuizOption(
-        label: 'Zufall. Ich gehe weiter und entdecke etwas Neues.',
-        world: QuizWorld.mars,
+        label: 'Woher kommt alles, was es gibt?',
+        world: QuizWorld.ursprung,
       ),
     ],
   ),
   QuizQuestion(
-    prompt: 'Was bedeutet "Heimat" für dich?',
+    prompt: 'Welches Buch würdest du zuerst aufschlagen?',
     options: <QuizOption>[
       QuizOption(
-        label: 'Ein Ort, den ich noch nicht erreicht habe.',
-        world: QuizWorld.mars,
+        label: 'Ein Archiv mit Akten und Dokumenten.',
+        world: QuizWorld.materie,
       ),
       QuizOption(
-        label: 'Die Stille zwischen meinen eigenen Gedanken.',
-        world: QuizWorld.spiegel,
+        label: 'Ein Buch über Symbole, Chakren und Meditation.',
+        world: QuizWorld.energie,
       ),
       QuizOption(
-        label: 'Jede mögliche Version meines Lebens gleichzeitig.',
-        world: QuizWorld.quanten,
+        label: 'Eine Sammlung von Mythen und Legenden.',
+        world: QuizWorld.vorhang,
       ),
       QuizOption(
-        label:
-            'Ein Gefühl, das jeden Moment zerbrechen könnte und trotzdem schön ist.',
-        world: QuizWorld.glitch,
+        label: 'Ein Buch über Kosmos, Erde und Leben.',
+        world: QuizWorld.ursprung,
       ),
     ],
   ),
   QuizQuestion(
-    prompt: 'Ein Fremder sagt dir etwas seltsam Wichtiges. Was tust du?',
+    prompt: 'Was ist für dich ein guter Beweis?',
     options: <QuizOption>[
       QuizOption(
-        label: 'Ich höre genau hin. Das war kein Zufall.',
-        world: QuizWorld.quanten,
+        label: 'Ein Dokument, das man nachprüfen kann.',
+        world: QuizWorld.materie,
       ),
       QuizOption(
-        label: 'Ich frage mich, welcher Teil von mir gerade angesprochen wird.',
-        world: QuizWorld.spiegel,
+        label: 'Eine Erfahrung, die mich verändert.',
+        world: QuizWorld.energie,
       ),
       QuizOption(
-        label: 'Ich notiere es. Vielleicht ist es ein Hinweis im System.',
-        world: QuizWorld.glitch,
+        label: 'Viele Zeugen, die unabhängig dasselbe berichten.',
+        world: QuizWorld.vorhang,
       ),
       QuizOption(
-        label: 'Ich frage zurück und gehe mit ihm einen Schritt weiter.',
-        world: QuizWorld.mars,
+        label: 'Eine Messung, die jeder wiederholen kann.',
+        world: QuizWorld.ursprung,
       ),
     ],
   ),
   QuizQuestion(
-    prompt: 'Wie sieht für dich das Universum aus?',
+    prompt: 'Wo fühlst du dich am wohlsten?',
     options: <QuizOption>[
       QuizOption(
-        label: 'Wie ein riesiges, leicht fehlerhaftes Bild aus dem Computer.',
-        world: QuizWorld.glitch,
+        label: 'In einer Bibliothek voller Fakten.',
+        world: QuizWorld.materie,
       ),
       QuizOption(
-        label: 'Wie ein leeres Notizbuch, das ich beschreiben darf.',
-        world: QuizWorld.mars,
+        label: 'In der Stille eines Waldes.',
+        world: QuizWorld.energie,
       ),
       QuizOption(
-        label: 'Wie ein Spiegel, der mir mein eigenes Bewusstsein zeigt.',
-        world: QuizWorld.spiegel,
+        label: 'In einer alten Burg mit Geschichten.',
+        world: QuizWorld.vorhang,
       ),
       QuizOption(
-        label: 'Wie ein Akkord aus Möglichkeiten, der nie ganz auflöst.',
-        world: QuizWorld.quanten,
+        label: 'Auf einem Berg unter dem Nachthimmel.',
+        world: QuizWorld.ursprung,
       ),
     ],
   ),
   QuizQuestion(
-    prompt: 'Welcher Satz beschreibt dich am besten?',
+    prompt: 'Welcher Satz passt am besten zu dir?',
     options: <QuizOption>[
       QuizOption(
-        label:
-            '"Ich glaube nicht alles, was ich sehe, nicht einmal mir selbst."',
-        world: QuizWorld.glitch,
+        label: 'Ich glaube, was ich prüfen kann.',
+        world: QuizWorld.materie,
       ),
       QuizOption(
-        label: '"Wo niemand vorher war, atme ich am leichtesten."',
-        world: QuizWorld.mars,
+        label: 'Ich vertraue meiner inneren Stimme.',
+        world: QuizWorld.energie,
       ),
       QuizOption(
-        label:
-            '"Jede Person, die mich nervt, kennt mich besser als ich denke."',
-        world: QuizWorld.spiegel,
+        label: 'Die Welt ist geheimnisvoller, als sie scheint.',
+        world: QuizWorld.vorhang,
       ),
       QuizOption(
-        label: '"Ich entscheide mich selten endgültig. Das ist Methode."',
-        world: QuizWorld.quanten,
+        label: 'Alles hängt mit allem zusammen, vom Atom bis zur Galaxie.',
+        world: QuizWorld.ursprung,
       ),
     ],
   ),
 ];
-
-// ---------------------------------------------------------------------------
-// Widget
-// ---------------------------------------------------------------------------
-
-enum _ScreenPhase { intro, quiz, result }
 
 class RealitaetsHopperScreen extends StatefulWidget {
   const RealitaetsHopperScreen({super.key});
@@ -424,7 +418,7 @@ class _RealitaetsHopperScreenState extends State<RealitaetsHopperScreen>
 
   Future<void> _finishQuiz() async {
     // Determine winning world. On ties, prefer order in enum to stay stable.
-    QuizWorld winner = QuizWorld.glitch;
+    QuizWorld winner = QuizWorld.materie;
     int best = -1;
     for (final w in QuizWorld.values) {
       final score = _scores[w] ?? 0;
@@ -973,6 +967,16 @@ class _ResultView extends StatelessWidget {
   });
 
   final QuizResult result;
+
+  void _openWorld(BuildContext context) {
+    Navigator.of(context).push(MaterialPageRoute<void>(
+        builder: (_) => switch (result.world) {
+              QuizWorld.energie => const EnergieWorldWrapper(),
+              QuizWorld.vorhang => const VorhangWorldWrapper(),
+              QuizWorld.ursprung => const UrsprungWorldWrapper(),
+              QuizWorld.materie => const MaterieWorldWrapper(),
+            }));
+  }
   final AnimationController animation;
   final VoidCallback onShare;
   final VoidCallback onRetry;
@@ -1084,6 +1088,15 @@ class _ResultView extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 26),
+          FadeTransition(
+            opacity: fade,
+            child: _GlassPrimaryButton(
+              label: '${info.name.toUpperCase()} BETRETEN',
+              onTap: () => _openWorld(context),
+              accent: info.color,
+            ),
+          ),
+          const SizedBox(height: 12),
           FadeTransition(
             opacity: fade,
             child: _GlassPrimaryButton(

@@ -12,14 +12,6 @@ class AchievementData {
       'points': 10,
       'rarity': 'common',
     },
-    'farb_meister': {
-      'id': 'farb_meister',
-      'title': '🎨 Farb-Meister',
-      'description': 'Alle fünf Farben des Portals ausprobiert',
-      'icon': '🎨',
-      'points': 25,
-      'rarity': 'rare',
-    },
     'welten_reisender': {
       'id': 'welten_reisender',
       'title': '🌍 Welten-Reisender',

@@ -1,33 +1,19 @@
-// Automatic unlock of the hidden portal (easter egg) for people who use the
-// app a lot: once the points total (counted by the server, see
-// PointsService) reaches [easterEggPoints], a full-screen reveal plays once
-// and opens the hidden menu. The 10-tap way into the menu stays as it is.
+// Reveal of a stage of the hidden area (see geheimnis_stufen.dart): the
+// photo of the stage comes out of the dark while light tears open over it,
+// then the message and the points needed for the next stage. Plays once per
+// stage; the 10-tap way into the area stays as it is.
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-/// Points needed (level 6 in UserLevel: 100 + 200 + 300 + 400 + 500).
-const easterEggPoints = 1500;
-const _kShown = 'easter_egg_auto_unlocked';
-
-/// True when the reveal should play now.
-bool easterEggDue(int total, bool alreadyShown) =>
-    !alreadyShown && total >= easterEggPoints;
-
-/// Remembers the reveal; returns true only the first time.
-Future<bool> claimEasterEggReveal(int total) async {
-  final prefs = await SharedPreferences.getInstance();
-  if (!easterEggDue(total, prefs.getBool(_kShown) ?? false)) return false;
-  await prefs.setBool(_kShown, true);
-  return true;
-}
+import 'geheimnis_stufen.dart';
 
 /// Full-screen reveal: darkness, a breathing light that tears open into
 /// rings of light, sparks, then the message. Pops with true on "enter".
 class EasterEggReveal extends StatefulWidget {
-  const EasterEggReveal({super.key, required this.points});
+  const EasterEggReveal({super.key, required this.points, required this.stufe});
   final int points;
+  final GeheimnisStufe stufe;
 
   @override
   State<EasterEggReveal> createState() => _EasterEggRevealState();
@@ -70,9 +56,34 @@ class _EasterEggRevealState extends State<EasterEggReveal>
           final t = _open.value;
           final text =
               Curves.easeOut.transform(((t - 0.55) / 0.45).clamp(0.0, 1.0));
+          final photo = Curves.easeOut.transform(((t - 0.2) / 0.6).clamp(0.0, 1.0));
           return Stack(fit: StackFit.expand, children: [
-            CustomPaint(
-                painter: _RiftPainter(open: t, spin: reduce ? 0 : _loop.value)),
+            Opacity(
+              opacity: photo,
+              child: Transform.scale(
+                scale: 1.25 - 0.25 * photo,
+                child: Image.asset(widget.stufe.bild,
+                    fit: BoxFit.cover,
+                    excludeFromSemantics: true,
+                    errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+              ),
+            ),
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0x66000000), Color(0x33000000), Color(0xF2000000)],
+                  stops: [0, 0.35, 0.75],
+                ),
+              ),
+            ),
+            Opacity(
+              opacity: 1 - 0.65 * photo,
+              child: CustomPaint(
+                  painter:
+                      _RiftPainter(open: t, spin: reduce ? 0 : _loop.value)),
+            ),
             SafeArea(
               child: Opacity(
                 opacity: text,
@@ -83,7 +94,7 @@ class _EasterEggRevealState extends State<EasterEggReveal>
                     child: Column(
                       children: [
                         const Spacer(flex: 5),
-                        const Text('DAS GEHEIME PORTAL',
+                        Text('NEUE STUFE · AB ${widget.stufe.ab} PUNKTEN',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                                 color: Color(0xFFFFE3A3),
@@ -91,7 +102,7 @@ class _EasterEggRevealState extends State<EasterEggReveal>
                                 letterSpacing: 4,
                                 fontWeight: FontWeight.w600)),
                         const SizedBox(height: 10),
-                        const Text('hat sich für dich geöffnet',
+                        Text(widget.stufe.name,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                                 color: Colors.white,
@@ -100,15 +111,18 @@ class _EasterEggRevealState extends State<EasterEggReveal>
                                 fontWeight: FontWeight.bold)),
                         const SizedBox(height: 16),
                         Text(
-                            'Du hast ${widget.points} Punkte gesammelt und '
-                            'gehörst zu den Neugierigsten der Weltenbibliothek. '
-                            'Dafür steht dir ab jetzt der verborgene Bereich '
-                            'offen.',
+                            'Du hast ${widget.points} Punkte gesammelt. '
+                            '${widget.stufe.enthuellung}',
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                                 color: Colors.white70,
                                 fontSize: 16,
                                 height: 1.45)),
+                        const SizedBox(height: 10),
+                        Text(_naechste(widget.points),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                                color: Color(0xFFFFE3A3), fontSize: 14)),
                         const Spacer(flex: 2),
                         SizedBox(
                           width: double.infinity,
@@ -119,7 +133,7 @@ class _EasterEggRevealState extends State<EasterEggReveal>
                               minimumSize: const Size.fromHeight(54),
                             ),
                             icon: const Icon(Icons.lock_open_rounded),
-                            label: const Text('Portal betreten',
+                            label: const Text('Jetzt ansehen',
                                 style: TextStyle(
                                     fontSize: 17, fontWeight: FontWeight.bold)),
                             onPressed: () => Navigator.of(context).pop(true),
@@ -132,7 +146,7 @@ class _EasterEggRevealState extends State<EasterEggReveal>
                         ),
                         const SizedBox(height: 4),
                         const Text(
-                            'Du findest den Bereich jederzeit wieder: zehnmal '
+                            'Du findest alle Stufen jederzeit wieder: zehnmal '
                             'auf das Portal auf dem Startbildschirm tippen.',
                             textAlign: TextAlign.center,
                             style:
@@ -149,6 +163,13 @@ class _EasterEggRevealState extends State<EasterEggReveal>
       ),
     );
   }
+}
+
+String _naechste(int points) {
+  final next = naechsteStufe(points);
+  return next == null
+      ? 'Damit sind alle Stufen offen.'
+      : 'Nächste Stufe: ${next.name}, noch ${next.ab - points} Punkte.';
 }
 
 /// Light tearing open in the dark: a warm core, rings of light and sparks

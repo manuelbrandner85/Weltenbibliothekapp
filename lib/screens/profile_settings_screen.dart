@@ -10,6 +10,8 @@ import '../widgets/cinematic/wb_vignette.dart';
 import '../widgets/responsive_web_container.dart';
 import '../data/datenschutz.dart';
 import '../services/storage_service.dart';
+import 'achievements_screen.dart';
+import 'easter_egg/cosmic_reset_ritual_screen.dart';
 import 'package:intl/intl.dart';
 import 'package:image_picker/image_picker.dart'; // 📸 Image Picker
 import '../models/materie_profile.dart';
@@ -411,6 +413,15 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
                         const SizedBox(height: 32),
 
+                        // Achievements and a fresh start, moved here from
+                        // the hidden portal menu: they are about the user.
+                        _buildSectionHeader(
+                            'Deine Weltenbibliothek', const Color(0xFFE7C77A)),
+                        const SizedBox(height: 12),
+                        _buildJourneyCard(),
+
+                        const SizedBox(height: 32),
+
                         // ⚠️ KONTO — Einspruch + Selbst-Loeschung (v117)
                         _buildSectionHeader('Konto', Colors.redAccent),
                         const SizedBox(height: 12),
@@ -421,6 +432,44 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                 ),
         ],
       ),
+    );
+  }
+
+  Widget _buildJourneyCard() {
+    return Container(
+      decoration: WBBoxDecoration(
+        color: const Color(0xFF14110F),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0x40E7C77A)),
+      ),
+      child: Column(children: [
+        ListTile(
+          leading:
+              const Icon(Icons.emoji_events, color: Color(0xFFE7C77A)),
+          title: const Text('Erfolge',
+              style: TextStyle(color: Colors.white, fontSize: 14)),
+          subtitle: const Text('Alle Erfolge und wie weit du bist.',
+              style: TextStyle(color: Colors.white38, fontSize: 14)),
+          trailing: const Icon(Icons.chevron_right, color: Colors.white38),
+          onTap: () => Navigator.push<void>(context,
+              MaterialPageRoute(builder: (_) => const AchievementsScreen())),
+        ),
+        const Divider(height: 1, color: Colors.white10),
+        ListTile(
+          leading: const Icon(Icons.restart_alt_rounded,
+              color: Colors.orangeAccent),
+          title: const Text('Neu beginnen',
+              style: TextStyle(color: Colors.white, fontSize: 14)),
+          subtitle: const Text(
+              'Deine Einträge in dieser App auf dem Gerät löschen.',
+              style: TextStyle(color: Colors.white38, fontSize: 14)),
+          trailing: const Icon(Icons.chevron_right, color: Colors.white38),
+          onTap: () => Navigator.push<void>(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => const CosmicResetRitualScreen())),
+        ),
+      ]),
     );
   }
 

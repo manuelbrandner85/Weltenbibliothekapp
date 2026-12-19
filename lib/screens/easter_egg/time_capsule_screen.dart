@@ -26,7 +26,7 @@ class TimeCapsuleScreen extends StatefulWidget {
 }
 
 class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
-  static const _kKey = 'time_capsules_v1';
+  static const _kKey = TimeCapsuleScreenKeys.kapseln;
   static const Color _bgDark = Color(0xFF0E0C0B);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
@@ -420,4 +420,37 @@ class _Capsule {
         openAt: DateTime.tryParse(j['open'] as String? ?? '') ?? DateTime.now(),
         opened: (j['opened'] as bool?) ?? false,
       );
+}
+
+const _kGemeldet = 'time_capsules_announced_v1';
+
+/// Ids of capsules whose day has come and that are not opened yet.
+List<String> reifeKapseln(List<String> stored, DateTime now) => [
+      for (final s in stored)
+        () {
+          try {
+            final c = _Capsule.fromJson(jsonDecode(s) as Map<String, dynamic>);
+            return !c.opened && !now.isBefore(c.openAt) ? c.id : null;
+          } catch (_) {
+            return null;
+          }
+        }(),
+    ].whereType<String>().toList();
+
+/// Number of ripe capsules not announced yet; marks them as announced, so
+/// the start of the app tells about each capsule once.
+Future<int> neueReifeKapseln() async {
+  final prefs = await SharedPreferences.getInstance();
+  final ripe = reifeKapseln(
+      prefs.getStringList(TimeCapsuleScreenKeys.kapseln) ?? const [],
+      DateTime.now());
+  final told = (prefs.getStringList(_kGemeldet) ?? const []).toSet();
+  final neu = ripe.where((id) => !told.contains(id)).toList();
+  if (neu.isEmpty) return 0;
+  await prefs.setStringList(_kGemeldet, [...told, ...neu]);
+  return neu.length;
+}
+
+class TimeCapsuleScreenKeys {
+  static const kapseln = 'time_capsules_v1';
 }
