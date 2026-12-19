@@ -2,6 +2,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_wide.dart';
 import '../widgets/telegram/wb_telegram_channels.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+import 'package:flutter/material.dart' as m show Icon;
 // OpenClaw v2.0
 import 'dart:ui';
 import 'dart:async';
@@ -1075,39 +1076,71 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
       ),
     ];
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
+    // One calm row: equal slots with a short label under each round button,
+    // one glyph style for all (no mix of photos and flat icons). On narrow
+    // phones the row scrolls sideways instead of squeezing the buttons.
+    // SingleChildScrollView (not ListView): the page sits in an
+    // IntrinsicHeight, which a lazy list cannot report.
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 18),
+      physics: const BouncingScrollPhysics(),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        // Eight round buttons share the width, also on small phones.
-        children: items
-            .map((item) => Flexible(
-                child: Center(child: _buildTopQuickAccessButton(item))))
-            .toList(),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final item in items)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2),
+              child: _buildTopQuickAccessButton(item),
+            ),
+        ],
       ),
     );
   }
 
   Widget _buildTopQuickAccessButton(_QuickAccessItem item) {
-    return GestureDetector(
-      onTap: () {
-        HapticService.selectionClick();
-        item.onTap();
-      },
-      child: Tooltip(
-        message: item.label,
-        child: Container(
-          width: 42,
-          height: 42,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: item.color.withValues(alpha: 0.12),
-            border: Border.all(
-              color: item.color.withValues(alpha: 0.28),
-              width: 1,
-            ),
+    return Semantics(
+      button: true,
+      label: item.label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          HapticService.selectionClick();
+          item.onTap();
+        },
+        child: SizedBox(
+          width: 64,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: item.color.withValues(alpha: 0.14),
+                  border: Border.all(
+                    color: item.color.withValues(alpha: 0.32),
+                    width: 1,
+                  ),
+                ),
+                child: m.Icon(item.icon, color: item.color, size: 21),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                item.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 11,
+                  color: Colors.white.withValues(alpha: 0.72),
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
           ),
-          child: Icon(item.icon, color: item.color, size: 20),
         ),
       ),
     );

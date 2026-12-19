@@ -27,6 +27,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+import 'package:flutter/material.dart' as m show Icon;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:livekit_client/livekit_client.dart' as lk;
 

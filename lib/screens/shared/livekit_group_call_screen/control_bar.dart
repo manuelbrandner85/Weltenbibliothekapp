@@ -60,11 +60,10 @@ class _ControlBar extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (isConnected) _ReactionRow(world: world, service: service),
-                  LayoutBuilder(
-                    builder: (context, constraints) {
-                      final row = Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        mainAxisSize: MainAxisSize.min,
+                  // Six equal slots: every button keeps its own column, so
+                  // labels like "Mikrofon an" never run into the neighbour.
+                  Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // ── Chat (mit Unread-Badge) ──
                           ValueListenableBuilder<int>(
@@ -205,22 +204,7 @@ class _ControlBar extends StatelessWidget {
                             isLarge: true,
                             onTap: onLeave,
                           ),
-                        ],
-                      );
-                      // Passt die Reihe in die verfuegbare Breite -> volle Breite
-                      // mit spaceEvenly. Andernfalls horizontal scrollbar machen,
-                      // damit nichts abgeschnitten wird.
-                      return SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        physics: const ClampingScrollPhysics(),
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(
-                            minWidth: constraints.maxWidth,
-                          ),
-                          child: row,
-                        ),
-                      );
-                    },
+                        ].map((b) => Expanded(child: Center(child: b))).toList(),
                   ),
                 ],
               ),
@@ -444,8 +428,9 @@ class _CtrlBtn extends StatelessWidget {
     // gesamte Control-Bar-Reihe in die Breite passt (kein Overflow). Tablets
     // skalieren leicht hoch. rw/rf sind geclamped -> nie zu klein/gross.
     // Never below 48 px, the smallest comfortable touch target.
-    final double btnSize = math.max(48, context.rw(isLarge ? 64 : 54));
-    final double iconSize = context.rw(isLarge ? 26 : 22);
+    // One clear glyph style for every control (no mix of photos and glyphs).
+    final double btnSize = isLarge ? 56 : 48;
+    final double iconSize = isLarge ? 26 : 22;
     final double labelSize = context.rf(9.5);
 
     final Color bg = isDanger
@@ -518,10 +503,12 @@ class _CtrlBtn extends StatelessWidget {
                           ]
                         : null),
               ),
-              child: Icon(icon, color: iconColor, size: iconSize),
+              child: m.Icon(icon, color: iconColor, size: iconSize),
             ),
-            const SizedBox(height: 5),
-            Text(
+            const SizedBox(height: 6),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
               label,
               style: TextStyle(
                 color: isDanger ? const Color(0xFFFF6B6B) : labelColor,
@@ -531,7 +518,7 @@ class _CtrlBtn extends StatelessWidget {
               ),
               textAlign: TextAlign.center,
               maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+            ),
             ),
           ],
         ),
