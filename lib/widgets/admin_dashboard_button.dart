@@ -337,7 +337,7 @@ class AdminCrownFace extends StatelessWidget {
               color: colors.bright.withValues(alpha: 0.75), width: 1.5),
         ),
         alignment: Alignment.center,
-        child: WBEmojiIcon('👑', size: diameter * 0.55),
+        child: WBEmojiIcon('👑', size: diameter * 0.72),
       );
 }
 
