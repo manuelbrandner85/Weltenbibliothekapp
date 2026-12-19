@@ -844,4 +844,396 @@ const kartenVideos = <String, KartenVideo>{
     'Viren aus dem Labor: Gain-of-function Forschung erklärt',
     'DW Deutsch',
   ),
+  '1f1JuVyoHYk': KartenVideo(
+    'Die Jesuiten in Europa während des 16. und 17. Jahrhunderts',
+    'joggler66',
+  ),
+  'dW-jN546HBs': KartenVideo(
+    'Journal Interview | Robert Zoellick, Präsident der Weltbank',
+    'DW Deutsch',
+  ),
+  'OuO135_5Rxk': KartenVideo(
+    'Galileo bei der NSA-Zentrale | Galileo | ProSieben',
+    'Galileo',
+  ),
+  '-NLbbW-WHmU': KartenVideo(
+    'Die Exekutive der Europäischen Union: Wie arbeitet die EU-Kommission?',
+    'Galileo',
+  ),
+  'NYSXxBH4-do': KartenVideo(
+    'Aufgekreuzt: Ein Riese gerät ins Wanken: Der Malteserorden',
+    'katholisch.de',
+  ),
+  'YVhFJmIjLPM': KartenVideo(
+    'Als erstes TV-Team im geheimen Tresor-Bereich! Hinter den Kulissen der Deutschen Bundesbank',
+    'Galileo',
+  ),
+  'mX4NC24bn8g': KartenVideo(
+    'Interpol: Die unbekannte Geschichte hinter der Weltpolizei | Slice Doku',
+    'Slice Doku',
+  ),
+  'mq6PYubNbG0': KartenVideo(
+    'Sie schützen die Demokratie in Deutschland - Wie arbeitet der Verfassungsschutz?',
+    'Galileo',
+  ),
+  'JzvSQZKFHOc': KartenVideo(
+    'Amazon: So arbeitet der Logistik-Gigant in der Weihnachtszeit | Die Nordreportage | NDR Doku',
+    'NDR Doku',
+  ),
+  '2TeaEFEIYHY': KartenVideo(
+    'Apple: Was steckt hinter dem Erfolg des Marktführers? | Galileo | ProSieben',
+    'Galileo',
+  ),
+  'vT1aw9fkd3Y': KartenVideo(
+    'Palantir: Wie die Polizei die Software nutzen will und warum die Kritik so groß ist | ZDFheute live',
+    'ZDFheute Nachrichten',
+  ),
+  'lC86fyXgQxQ': KartenVideo(
+    'Die OpenAI Story (1/6): Der große Verkäufer',
+    'Deutschlandfunk',
+  ),
+  'u3y9s1IJ0eE': KartenVideo(
+    'Stanford: Die Universität, die das Silicon Valley geprägt hat | Universitäten der Welt | ARTE',
+    'Irgendwas mit ARTE und Kultur',
+  ),
+  '27aA5WaLEl8': KartenVideo(
+    'Ukraine, USA und Europas Verteidigung – Merz bei der Münchner Sicherheitskonferenz | ZDFheute live',
+    'ZDFheute Nachrichten',
+  ),
+  'gag0KWrlRy4': KartenVideo(
+    'OECD-Studie: Lob für berufliche Bildung in Deutschland - Mängel bei Digitalisierung',
+    'tagesschau',
+  ),
+  'YQ3QE1hcAHM': KartenVideo(
+    'WTO - Welthandelsorganisation - Merkmale, Mitglieder, Prinzipien, Aufgaben - WTO einfach erklärt!',
+    'EinfachSchule',
+  ),
+  'Mra5yXwZ86s': KartenVideo(
+    'Karahan Tepe über 11.000 Jahre alt',
+    'Science Uncovered',
+  ),
+  '4uWlO7Jx5yY': KartenVideo(
+    'Knowth, Newgrange: IRLAND – Perle der Natur und des Menschseins, Teil 4',
+    'wimmer-kommunikation',
+  ),
+  'V97tf-x3bFE': KartenVideo(
+    'Was ist Schamanismus in den Anden',
+    'Munayleben',
+  ),
+  'fnc2JZzcNUI': KartenVideo(
+    'Schamanen in der Mongolei',
+    'IG Wild beim Wild',
+  ),
+  '9Sc5kP1-GKM': KartenVideo(
+    'Documentary:50 Years of Life at Esalen, A Journey through the Archives 1962-2012',
+    'KenVal12',
+  ),
+  'irL3gTsjaiY': KartenVideo(
+    'Eileen Caddy, die Geschichte von Findhorn ( Deutsche Version)',
+    'Olina Lorencova',
+  ),
+  'mrxh2H7JlP8': KartenVideo(
+    'Çatalhöyük (Catal Huyuk) and the Dawn of Civilization',
+    'History with Cy',
+  ),
+  '4e4EOB2rB4Q': KartenVideo(
+    'GEHEIMNISSE der Bibel enthüllt! Der Fall von Jericho & die 10 Plagen | XL Doku',
+    'History Hit Deutschland',
+  ),
+  '01Bd-JD_lc8': KartenVideo(
+    'Geheimnis am Indus-Die antike Stadt Mohenjo Daro',
+    'Henning Papendorf',
+  ),
+  'm2gMo7Q61Rk': KartenVideo(
+    'ORKNEYINSELN Ring of Brodgar & Stones of Stenness. Kreuzfahrt Großbritannien',
+    'Silvia Sonntag',
+  ),
+  'GGEimzf1Ppg': KartenVideo(
+    'Auf den Spuren prähistorischer Künstler: Die Chauvet-Höhle | Doku Hd Reupload | ARTE',
+    'Irgendwas mit ARTE und Kultur',
+  ),
+  'GSHMLy8kAJA': KartenVideo(
+    'Lascaux-Höhlenmalereien in neuer Kopie | Euromaxx',
+    'DW Deutsch',
+  ),
+  'dChXZMloYKk': KartenVideo(
+    'UNESCO Erbe Höhle von Altamira in Kantabrien',
+    'PermaTogo früher Mb407',
+  ),
+  '8i3CZW7RIyc': KartenVideo(
+    '3000 Jahre verschollen - Das Geheimnis der Sanxingdui: Chinas verlorene Zivilisation!',
+    'Baozi in China (GER)',
+  ),
+  'YVjCUXDGkTU': KartenVideo(
+    'Knossos,der Palast der Minoa ',
+    'the Handsome Man',
+  ),
+  'iL3Y81HPh3I': KartenVideo(
+    'Caral: Die 5.000 Jahre alte Stadt, die Geschichte neu schreibt',
+    'Grenzen der Unendlichkeit | Frontiers of Infinity',
+  ),
+  'UwFPCbIZUdA': KartenVideo(
+    'Cahokia: Die vergessene Stadt am Mississippi – und ihr Berg aus Körben',
+    'Altamerika',
+  ),
+  'Qc5B7mq5EcE': KartenVideo(
+    'Geheimnisvolle Orte - wie entstanden die unterirdischen Städte in der Türkei? | Terra X',
+    'Terra X History',
+  ),
+  'nq7mU2K7HQE': KartenVideo(
+    'Goseck in 360° - History 360° | ZDF',
+    'ZDF',
+  ),
+  'd8pelF6kT0k': KartenVideo(
+    'The Underground Temple That Sings — Secrets of Malta’s Hypogeum',
+    'Ancient World Files',
+  ),
+  'cqWARAmwO2U': KartenVideo(
+    'Weltkulturerbe der Dogon - Zum ersten Mal in Deutschland zu sehen | Kultur 21',
+    'DW Deutsch',
+  ),
+  'BTZ9Fwu-l00': KartenVideo(
+    'Haida Gwaii\'s Islands Of The People: Unearthing Canada\'s NORTHERNMOST Wonders',
+    'Nature Vault',
+  ),
+  '21heuqJG3vY': KartenVideo(
+    'Auroville – Die Utopie-Stadt in Indien wird 50 | Reportage | SRF',
+    'SRF Dokus & Reportagen',
+  ),
+  'aCjMV7VC2zU': KartenVideo(
+    'Ariel School Vorfall: Was 62 Kinder wirklich sahen',
+    'Bildlauf Akten',
+  ),
+  'H0G0YGZfnDM': KartenVideo(
+    'Feuerball von Kecksburg und die Phoenix-Lichter | Close Encounters S1',
+    'Cosmic+ auf Deutsch',
+  ),
+  'MUztj1zorQg': KartenVideo(
+    'Socorro: Polizist sieht gelandetes UFO mit Insassen | Unbekannte UFO-Fälle',
+    'JWR Exposed',
+  ),
+  'UZaMbXghrpM': KartenVideo(
+    'The Shag Harbour UFO Event',
+    'Decoding the Unknown',
+  ),
+  'Ai9b-WhJ1rk': KartenVideo(
+    '#7 Die Entführung von Betty und Barney Hill',
+    'UNIDENTIFYD - Wahre UFO & UAP Fälle ohne Esoterik',
+  ),
+  'EmIFG75KmGw': KartenVideo(
+    'Das Attentat auf Martin Luther King',
+    'Doku Channel',
+  ),
+  'HlOns9ww0NY': KartenVideo(
+    'Der Dyatlov-Pass: Warum 9 erfahrene Bergsteiger 1959 starben',
+    'Chroniken des Unbekannten',
+  ),
+  'QVoZDqq6u48': KartenVideo(
+    'Das Philadelphia Experiment: Die grauenhafte Wahrheit über Projekt Regenbogen',
+    'Cryptid & Killer',
+  ),
+  'IgQzAjd_JHU': KartenVideo(
+    'HAARP enttarnt: Was steckt hinter den Antennen in Alaska?',
+    'Mythenjonny',
+  ),
+  'FXrvnMa0qNg': KartenVideo(
+    'Die Geschichte von Buddha – Prinz Siddhartha Gautama – Komplett Video',
+    'Geschichte und Mythologie Illustriert',
+  ),
+  'Yi7LcBC1rd0': KartenVideo(
+    'Julian Assange: Staatsfeind oder Held? (mit Edward Snowden-Interview) | STRG_F',
+    'STRG_F',
+  ),
+  '5j09jnWQZqw': KartenVideo(
+    'Enigma – Die legendäre Chiffriermaschine der Deutschen | Terra X',
+    'Terra X History',
+  ),
+  'A9eyn6_sFm4': KartenVideo(
+    'Der Weg ins Atomzeitalter  Das Manhattan Projekt Doku',
+    'Martin szaba',
+  ),
+  'YEF9Mccrsrg': KartenVideo(
+    'Auftakt zum systematischen Massenmord - Die Wannseekonferenz | Terra X',
+    'Terra X History',
+  ),
+  'mu3sZtjPmfE': KartenVideo(
+    'Die Nürnberger Prozesse (1/3): Das Dritte Reich vor Gericht | SPIEGEL TV',
+    'SPIEGEL TV & DER SPIEGEL',
+  ),
+  '51Ccoe8FEf8': KartenVideo(
+    '1. September 1939: Hitlers Angriff auf die Welt | SPIEGEL TV',
+    'SPIEGEL TV & DER SPIEGEL',
+  ),
+  'Segmz0KJPqc': KartenVideo(
+    'Reichstagsbrand 1933 einfach erklärt - Ursache, Reichstagsbrand, Folgen - Reichstagsbrand erklärt!',
+    'EinfachSchule',
+  ),
+  '2Gpod1FBwcU': KartenVideo(
+    'Vor 30 Jahren: Massaker am Tian\'anmen-Platz in Peking',
+    'tagesschau',
+  ),
+  'd2oq9lgBp_A': KartenVideo(
+    'Bhopal: Chemieunfall ohne Ende | DW Reporter',
+    'DW Deutsch',
+  ),
+  'i6I1XVwlvXc': KartenVideo(
+    '28.3.1979: Reaktorunglück in Harrisburg',
+    'Kalenderblatt',
+  ),
+  'MXLEhAx3GQY': KartenVideo(
+    'Sturm auf das Kapitol - Der Angriff auf die US-Demokratie | SWR Doku',
+    'SWR Doku',
+  ),
+  'TfqSi1FoK-U': KartenVideo(
+    'Klinische Studien: Tuskegee - das 40-Jahre-Experiment',
+    'OncoEducation',
+  ),
+  'oTxSomaC-j8': KartenVideo(
+    'Kubakrise oder wie verhindert man einen Atomkrieg | Terra X',
+    'Terra X History',
+  ),
+  'shEaw24pj_4': KartenVideo(
+    'Roadtrip Arizona - 🌄 Sedona: Magische Felsen 🪨, spektakuläre Trails 🏞️... und eine Klapperschlange 😱',
+    'Carpe Diem Travelers',
+  ),
+  'TB7lGCCvPdw': KartenVideo(
+    'Warum wir die Kristallhöhle von Naica nicht betreten können',
+    'Verborgene Welten der Erde',
+  ),
+  'lV4PkHxIO6A': KartenVideo(
+    'Doku - Das Orakel von Delphi',
+    'De Goya',
+  ),
+  'Nx8v5cMDNfo': KartenVideo(
+    'Skellig Michael: IRLAND – Perle der Natur und des Menschseins, Teil 2',
+    'wimmer-kommunikation',
+  ),
+  'SGDJmB9u5d8': KartenVideo(
+    'Newgrange. Der uralte Hügel, in dem die Sonne aufgeht. 3200 v. Chr.',
+    'Travel life  and Roads views. ',
+  ),
+  'ZaSwMndMWiY': KartenVideo(
+    'Von Mystik zu Wissen: Eine Reise durch Avebury und Oxford im Süden Englands!',
+    'STIPPVISITEN',
+  ),
+  '3dUVQVGdE2s': KartenVideo(
+    'So lebt man auf dem Dach der Welt: Lhasa hautnah',
+    'Max und Noelia',
+  ),
+  'MGbSMDQstJk': KartenVideo(
+    'SACRA di San MICHELE Arcangelo, la storia di un SANTUARIO Millenario!',
+    'Arcanova',
+  ),
+  'x1yyqaVbR00': KartenVideo(
+    'ELLORA CAVES - KAILASA TEMPLE',
+    'Stew The Wanderer',
+  ),
+  'h0r2V2t7SH8': KartenVideo(
+    'The Sanctuary of Saint Michael the Archangel shrine on Mount Gargano, Italy',
+    'Fr. Mulligan',
+  ),
+  'S6_ngfjqXhc': KartenVideo(
+    'Zwischen Traumstrand und mystischen Steinen | Lewis & Harris | Vanlife Schottland',
+    'Our Life In Tales',
+  ),
+  '3ZGOE3P0kvQ': KartenVideo(
+    'Mein härtester Weg - Pilgern nach Santiago de Compostela | ZDF',
+    'Bares für Rares',
+  ),
+  'gzvmagM9-ME': KartenVideo(
+    'Die Felsenklöster von Meteora, Griechenland | Schätze der Welt',
+    'wocomoDEUTSCH',
+  ),
+  't1UmtBd9TCI': KartenVideo(
+    'Sarnath, India: The Quiet Place Where Buddhism Began',
+    'SightseeingSprints',
+  ),
+  'HoW7Je6Liwg': KartenVideo(
+    'Arunachala Shiva • Ramana Maharshi Leben und Lehre [Ganzer Film]',
+    'John David • Spiritueller Lehrer',
+  ),
+  'fnxwLMaZ34I': KartenVideo(
+    'Fushimi-Inari Taisha 1000 toriis【Sehenswürdigkeiten in der Japan】',
+    'Ich liebe Kyoto',
+  ),
+  'Wxype_PzoBg': KartenVideo(
+    'Die Sinai-Halbinsel: zwischen Afrika und Asien | Mit offenen Karten | ARTE',
+    'ARTEde',
+  ),
+  'bak9toPu8cA': KartenVideo(
+    '1975: The CROAGH PATRICK Pilgrimage | Nationwide | BBC Archive',
+    'BBC Archive',
+  ),
+  'Slfr0ORJhfk': KartenVideo(
+    'Kraftort Odilienberg: Die Heidenmauer',
+    'INANA - Schule für Geomantie & Schamanismus',
+  ),
+  'yYDhq79j_TQ': KartenVideo(
+    'Hawaii: Vom Haleakalā in die Tiefen des Pazifiks',
+    'Abenteuer Tierwelt',
+  ),
+  'FF2kfmw9Zc0': KartenVideo(
+    'Der Blautopf: Deutschlands größter unterirdischer See | Wasserparadiese in Europa | ARTE Fernweh',
+    'ARTE Fernweh',
+  ),
+  'MjiXSMzteAs': KartenVideo(
+    'Doku: Größte Eishöhle der Welt mit über 40 km Länge! Eisriesenwelt Werfen',
+    'BeWe',
+  ),
+  '2tCC7HABCbo': KartenVideo(
+    'Verborgene Welten - Die Höhlen der Toten (Komplette DOKU über das Tor zur Unterwelt | Cenoten HD)',
+    'Terragonia - Das Tier- & Naturkino',
+  ),
+  'MmTit3KI71A': KartenVideo(
+    'Wir erkunden Glühwürmchenhöhlen | NEUSEELAND - Weltentdecken Vlog 22',
+    'Weltentdecken Reiseblog',
+  ),
+  'XzIZw0P4Bgg': KartenVideo(
+    'Willkommen in den Grotten von Jeita, Libanon, von Hans Münch (Deutsch)',
+    'Hans Münch',
+  ),
+  'i3uyxDWewOU': KartenVideo(
+    'Die Höhle von Postojna - spektakulärer Ausflug in eine der größten Höhlen der Welt - WoMo-Tour SL',
+    'Find the Silence - Camping, Wandern & Natur',
+  ),
+  'psvW8NgtTb4': KartenVideo(
+    'Rishikesh: Beatles-Ashram, Yoga-Hauptstadt der Welt und ein Bad im Ganges',
+    'RutisReisen',
+  ),
+  'kNRBcReXWLg': KartenVideo(
+    'Die geheime Kraft der Shaolin',
+    'Terra X History',
+  ),
+  '-QMcjjLjbZw': KartenVideo(
+    'sonntags: Tage in Taizé - Die Jugend der Welt an einem Ort Doku (2019)',
+    'Onko Blondeyk',
+  ),
+  '_2KGxE4rrwY': KartenVideo(
+    '(Doku in HD) Abu Simbel - Ein Tempel bewegt die Welt',
+    'DokuHeld2016',
+  ),
+  'rzjypDLjTgo': KartenVideo(
+    'Prambanan Tempel: Geschichte, Fakten & Wissenswertes über das Meisterwerk aus Stein (Java 4K)',
+    'Online Travel Reports',
+  ),
+  'YnQqbWYZFyE': KartenVideo(
+    'Athen: Günstiger Städtetrip durch Griechenlands Hauptstadt | 2für300 | ARD Reisen',
+    'ARD Reisen',
+  ),
+  'dcjY3FAcE_M': KartenVideo(
+    'PEKING an 1 TAG: Die wichtigsten Sehenswürdigkeiten | Beijing Reisevlog',
+    'Jacqueline & Hilmar',
+  ),
+  '8ETJc13-gis': KartenVideo(
+    'UXMAL RUINEN und CHOCOLATE Museum 🍫 | Mexiko',
+    'Weltreisezeit',
+  ),
+  'qCVNgXSYn4M': KartenVideo(
+    'Tempel der Menschenopfer: Chavín de Huántar Doku (2016)',
+    'Billie Dixon',
+  ),
+  '2NB1vnLL_10': KartenVideo(
+    'Ich hatte ein Weltwunder für mich allein - Bagan, Myanmar 🇲🇲',
+    'kevinundanna',
+  ),
 };

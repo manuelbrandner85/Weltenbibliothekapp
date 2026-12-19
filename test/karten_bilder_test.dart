@@ -54,6 +54,12 @@ void main() {
     for (final e in bilder.entries) {
       expect(e.value.toSet().length, e.value.length, reason: e.key);
       for (final url in e.value) {
+        if (url.startsWith('assets/')) {
+          // Local AI pictures: listed as KI-Bild and shipped with the app.
+          expect(kartenKiBilder.containsKey(url), isTrue, reason: url);
+          expect(File(url).existsSync(), isTrue, reason: url);
+          continue;
+        }
         final n = kartenBildnachweis(url);
         expect(n, isNotNull, reason: '${e.key}: $url');
         expect(n!.urheber.trim(), isNotEmpty, reason: url);
@@ -69,6 +75,22 @@ void main() {
         for (final u in urls) commonsDatei(u),
     };
     expect(kartenBildnachweise.keys.toSet().difference(benutzt), isEmpty);
+    final ki = {
+      for (final urls in bilder.values)
+        for (final u in urls)
+          if (u.startsWith('assets/')) u,
+    };
+    expect(kartenKiBilder.keys.toSet().difference(ki), isEmpty);
+  });
+
+  test('local AI pictures stay small', () {
+    var summe = 0;
+    for (final pfad in kartenKiBilder.keys) {
+      expect(pfad, startsWith('assets/images/karten/'));
+      expect(pfad, endsWith('.jpg'));
+      summe += File(pfad).lengthSync();
+    }
+    expect(summe, lessThan(15 * 1024 * 1024));
   });
 
   test('file name is read from preview and original addresses', () {

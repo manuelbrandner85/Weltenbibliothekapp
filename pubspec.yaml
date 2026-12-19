@@ -166,6 +166,7 @@ flutter:
     - assets/icons/
     - assets/images/
     - assets/images/geheim/  # Fotos der Geheimnis-Stufen (lokal erzeugt)
+    - assets/images/karten/  # KI-Bilder fuer Kartenorte ohne freies Foto (lokal erzeugt)
     - assets/images/anruf/  # Foto hinter Anrufen (lokal erzeugt)
     - assets/images/icons3d/  # Fotorealistische Blender-Icons statt Emoji (tools/blender/icons.py)
     - assets/images/spirit/  # Fotos der Spirit-Werkzeuge (tools/blender/spirit_scenes.py)
