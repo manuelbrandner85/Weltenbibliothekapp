@@ -87,8 +87,8 @@ List<StageSlot> layoutStage(Size size, int stage, int audience) {
   if (stage > 0) out.add(StageSlot(focusC, focusD, 0));
   if (others > 0) {
     // Name under the focus takes about 30 px.
-    final lowY = math.min(focusC.dy + focusD / 2 + 36 + d / 2,
-        stageH - d / 2 - 30);
+    final lowY =
+        math.min(focusC.dy + focusD / 2 + 36 + d / 2, stageH - d / 2 - 30);
     final sideX = math.min(focusD / 2 + d / 2 + 10, w / 2 - d / 2);
     final sideY = focusC.dy + focusD * 0.12;
     Offset side(int dir) => Offset(w / 2 + dir * sideX, sideY);
