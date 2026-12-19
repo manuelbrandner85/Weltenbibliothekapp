@@ -30,6 +30,16 @@ void main() {
     expect(e.script.length, 1);
     expect(e.sources.single.isLink, isTrue);
     expect(e.speakers, ['Lena', 'Paul']);
-    expect(e.script.first.toJson(), {'sprecher': 'Lena', 'text': 'Hallo'});
+    expect(e.script.first.toJson(),
+        {'sprecher': 'Lena', 'text': 'Hallo', 'gefuehl': 'neutral'});
+  });
+
+  test('line keeps its mood and hides the English marks for listeners', () {
+    final l = PodcastLine.listFrom([
+      {'sprecher': 'Lena', 'text': 'Der «Deep State» ist ...', 'gefuehl': 'ernst'},
+    ]).single;
+    expect(l.mood, 'ernst');
+    expect(l.readable, 'Der Deep State ist ...');
+    expect(podcastMoods['ueberrascht'], 'überrascht');
   });
 }
