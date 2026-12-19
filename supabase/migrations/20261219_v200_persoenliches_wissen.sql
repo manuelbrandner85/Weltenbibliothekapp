@@ -6,9 +6,18 @@
 --    policies and the limit of 20 per member stay as in v154.
 -- 2. Forschungsraeume: a workspace for one topic with notes, links and
 --    sources. Private for its owner until the owner invites someone; an
---    invited member sees only the title and the inviting name until they
---    accept (consent). Members read and add; authors and the owner delete.
---    Only the owner invites, at most 12 people per room, 20 rooms per owner.
+--    invited member sees only the title and the inviting name (through
+--    my_research_rooms) until they accept (consent). Only the owner and
+--    accepted members read the room, its people and its entries. Members
+--    add; authors and the owner delete. Only the owner invites, at most 12
+--    people per room, 20 rooms per owner.
+-- 3. Protection against invitation floods: 20 invitations per inviter and
+--    5 per invited person in 24 hours, one open invitation per room and
+--    person, no new invitation to the same room within 30 days, none from
+--    an inviter the person declined within 30 days, none to people who
+--    turned invitations off (research_room_settings), none from or to
+--    banned or muted members. Banned or muted members also cannot create
+--    rooms or write entries.
 
 -- ── 1. Watch kind 'bibliothek' ───────────────────────────────────────────
 ALTER TABLE public.research_watches DROP CONSTRAINT IF EXISTS research_watches_kind_check;
@@ -50,6 +59,38 @@ CREATE TABLE IF NOT EXISTS public.research_room_items (
 );
 CREATE INDEX IF NOT EXISTS research_room_items_room_idx ON public.research_room_items (room_id, created_at DESC);
 
+-- Every invitation sent, for the limits above. Worker and functions only.
+CREATE TABLE IF NOT EXISTS public.research_room_invite_log (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  room_id uuid REFERENCES public.research_rooms(id) ON DELETE SET NULL,
+  inviter_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  target_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  declined boolean NOT NULL DEFAULT false,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS research_room_invite_log_inviter_idx ON public.research_room_invite_log (inviter_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS research_room_invite_log_target_idx ON public.research_room_invite_log (target_id, created_at DESC);
+ALTER TABLE public.research_room_invite_log ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.research_room_invite_log FROM anon, authenticated;
+GRANT ALL ON public.research_room_invite_log TO service_role;
+
+-- Own choice: may other members invite me? Default yes.
+CREATE TABLE IF NOT EXISTS public.research_room_settings (
+  user_id uuid PRIMARY KEY DEFAULT auth.uid() REFERENCES auth.users(id) ON DELETE CASCADE,
+  invites_allowed boolean NOT NULL DEFAULT true,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE public.research_room_settings ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.research_room_settings FROM anon, authenticated;
+GRANT SELECT, DELETE ON public.research_room_settings TO authenticated;
+GRANT ALL ON public.research_room_settings TO service_role;
+DROP POLICY IF EXISTS research_room_settings_own ON public.research_room_settings;
+CREATE POLICY research_room_settings_own ON public.research_room_settings FOR SELECT TO authenticated
+  USING (user_id = (SELECT auth.uid()));
+DROP POLICY IF EXISTS research_room_settings_remove ON public.research_room_settings;
+CREATE POLICY research_room_settings_remove ON public.research_room_settings FOR DELETE TO authenticated
+  USING (user_id = (SELECT auth.uid()));
+
 ALTER TABLE public.research_rooms ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.research_room_members ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.research_room_items ENABLE ROW LEVEL SECURITY;
@@ -71,6 +112,28 @@ CREATE OR REPLACE FUNCTION public.research_room_is_owner(p_room uuid) RETURNS bo
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
   SELECT EXISTS (SELECT 1 FROM public.research_rooms r WHERE r.id = p_room AND r.owner_id = auth.uid())
 $$;
+-- Banned or muted: member_blocked from v144 when it exists, else the
+-- ban flag of the profile.
+CREATE OR REPLACE FUNCTION public.research_room_blocked(p_user uuid) RETURNS boolean
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+  v boolean := false;
+BEGIN
+  IF p_user IS NULL THEN
+    RETURN false;
+  END IF;
+  IF to_regprocedure('public.member_blocked(uuid,boolean)') IS NOT NULL THEN
+    EXECUTE 'SELECT public.member_blocked($1, false)' INTO v USING p_user;
+    IF COALESCE(v, false) THEN
+      RETURN true;
+    END IF;
+  END IF;
+  SELECT COALESCE(p.is_banned, false) INTO v FROM public.profiles p WHERE p.id = p_user;
+  RETURN COALESCE(v, false);
+END $$;
+REVOKE ALL ON FUNCTION public.research_room_blocked(uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.research_room_blocked(uuid) TO service_role;
+
 REVOKE ALL ON FUNCTION public.research_room_state(uuid) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.research_room_is_owner(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.research_room_state(uuid) TO authenticated;
@@ -78,7 +141,7 @@ GRANT EXECUTE ON FUNCTION public.research_room_is_owner(uuid) TO authenticated;
 
 DROP POLICY IF EXISTS research_rooms_read ON public.research_rooms;
 CREATE POLICY research_rooms_read ON public.research_rooms FOR SELECT TO authenticated
-  USING (owner_id = (SELECT auth.uid()) OR public.research_room_state(id) IS NOT NULL);
+  USING (owner_id = (SELECT auth.uid()) OR public.research_room_state(id) = 'accepted');
 DROP POLICY IF EXISTS research_rooms_add ON public.research_rooms;
 CREATE POLICY research_rooms_add ON public.research_rooms FOR INSERT TO authenticated
   WITH CHECK (owner_id = (SELECT auth.uid()));
@@ -111,6 +174,9 @@ CREATE POLICY research_room_items_remove ON public.research_room_items FOR DELET
 CREATE OR REPLACE FUNCTION public.research_room_before_insert() RETURNS trigger
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 BEGIN
+  IF public.research_room_blocked(auth.uid()) THEN
+    RAISE EXCEPTION 'member is restricted' USING ERRCODE = '42501';
+  END IF;
   IF auth.uid() IS NOT NULL AND
      (SELECT count(*) FROM public.research_rooms r WHERE r.owner_id = auth.uid()) >= 20 THEN
     RAISE EXCEPTION 'too many rooms' USING ERRCODE = '54000';
@@ -136,10 +202,13 @@ DROP TRIGGER IF EXISTS research_rooms_after ON public.research_rooms;
 CREATE TRIGGER research_rooms_after AFTER INSERT ON public.research_rooms
   FOR EACH ROW EXECUTE FUNCTION public.research_room_after_insert();
 
--- At most 500 entries per room.
+-- At most 500 entries per room; banned or muted members write nothing.
 CREATE OR REPLACE FUNCTION public.research_room_item_limit() RETURNS trigger
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 BEGIN
+  IF public.research_room_blocked(auth.uid()) THEN
+    RAISE EXCEPTION 'member is restricted' USING ERRCODE = '42501';
+  END IF;
   IF (SELECT count(*) FROM public.research_room_items i WHERE i.room_id = NEW.room_id) >= 500 THEN
     RAISE EXCEPTION 'room full' USING ERRCODE = '54000';
   END IF;
@@ -160,7 +229,9 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
          CASE WHEN m.state = 'accepted' THEN r.topic ELSE '' END,
          COALESCE(NULLIF(p.username, ''), 'Mitglied'),
          r.owner_id = auth.uid(), m.state,
-         (SELECT count(*)::int FROM public.research_room_members x WHERE x.room_id = r.id AND x.state = 'accepted'),
+         CASE WHEN m.state = 'accepted'
+              THEN (SELECT count(*)::int FROM public.research_room_members x
+                     WHERE x.room_id = r.id AND x.state = 'accepted') ELSE 0 END,
          CASE WHEN m.state = 'accepted'
               THEN (SELECT count(*)::int FROM public.research_room_items i WHERE i.room_id = r.id) ELSE 0 END,
          GREATEST(r.updated_at, COALESCE((SELECT max(i.created_at) FROM public.research_room_items i
@@ -208,15 +279,19 @@ BEGIN
   IF v_me IS NULL THEN
     RETURN jsonb_build_object('error', 'Bitte melde dich zuerst an.');
   END IF;
+  IF public.research_room_blocked(v_me) THEN
+    RETURN jsonb_build_object('error', 'Dein Konto darf gerade niemanden einladen.');
+  END IF;
+  -- One invitation of this member at a time, so the limits hold.
+  PERFORM pg_advisory_xact_lock(hashtext('research_room_invite'), hashtext(v_me::text));
   SELECT r.title INTO v_title FROM public.research_rooms r WHERE r.id = p_room AND r.owner_id = v_me;
   IF v_title IS NULL THEN
     RETURN jsonb_build_object('error', 'Nur wer den Raum angelegt hat, kann einladen.');
   END IF;
   SELECT p.id INTO v_target FROM public.profiles p
    WHERE lower(p.username) = lower(btrim(COALESCE(p_name, '')))
-     AND NOT COALESCE(p.is_banned, false)
    LIMIT 1;
-  IF v_target IS NULL THEN
+  IF v_target IS NULL OR public.research_room_blocked(v_target) THEN
     RETURN jsonb_build_object('error', 'Diesen Namen gibt es nicht.');
   END IF;
   IF v_target = v_me THEN
@@ -228,6 +303,26 @@ BEGIN
   IF (SELECT count(*) FROM public.research_room_members m WHERE m.room_id = p_room) >= 12 THEN
     RETURN jsonb_build_object('error', 'Höchstens 12 Personen in einem Raum.');
   END IF;
+  IF NOT COALESCE((SELECT s.invites_allowed FROM public.research_room_settings s
+                    WHERE s.user_id = v_target), true) THEN
+    RETURN jsonb_build_object('error', 'Diese Person möchte keine Einladungen in Forschungsräume.');
+  END IF;
+  IF EXISTS (SELECT 1 FROM public.research_room_invite_log l
+              WHERE l.target_id = v_target AND l.created_at > now() - interval '30 days'
+                AND (l.room_id = p_room OR (l.inviter_id = v_me AND l.declined))) THEN
+    RETURN jsonb_build_object('error', 'Diese Person wurde in den letzten 30 Tagen schon eingeladen.');
+  END IF;
+  IF (SELECT count(*) FROM public.research_room_invite_log l
+       WHERE l.inviter_id = v_me AND l.created_at > now() - interval '1 day') >= 20 THEN
+    RETURN jsonb_build_object('error', 'Du hast heute schon 20 Einladungen verschickt. Morgen geht es wieder.');
+  END IF;
+  IF (SELECT count(*) FROM public.research_room_invite_log l
+       WHERE l.target_id = v_target AND l.created_at > now() - interval '1 day') >= 5 THEN
+    RETURN jsonb_build_object('error', 'Diese Person hat heute schon viele Einladungen bekommen. Versuche es morgen.');
+  END IF;
+  DELETE FROM public.research_room_invite_log WHERE created_at < now() - interval '60 days';
+  INSERT INTO public.research_room_invite_log (room_id, inviter_id, target_id)
+    VALUES (p_room, v_me, v_target);
   INSERT INTO public.research_room_members (room_id, user_id, role, state, invited_by)
     VALUES (p_room, v_target, 'member', 'invited', v_me);
   SELECT COALESCE(NULLIF(p.username, ''), 'Jemand') INTO v_my_name FROM public.profiles p WHERE p.id = v_me;
@@ -255,7 +350,23 @@ BEGIN
      WHERE room_id = p_room AND user_id = auth.uid();
   ELSE
     DELETE FROM public.research_room_members WHERE room_id = p_room AND user_id = auth.uid();
+    -- Remembered for 30 days: no new invitation from the same person.
+    UPDATE public.research_room_invite_log SET declined = true
+     WHERE room_id = p_room AND target_id = auth.uid();
   END IF;
+  RETURN jsonb_build_object('ok', true);
+END $$;
+
+-- Turn invitations on or off for oneself.
+CREATE OR REPLACE FUNCTION public.research_room_set_invites(p_allowed boolean)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+BEGIN
+  IF auth.uid() IS NULL THEN
+    RETURN jsonb_build_object('error', 'Bitte melde dich zuerst an.');
+  END IF;
+  INSERT INTO public.research_room_settings (user_id, invites_allowed, updated_at)
+    VALUES (auth.uid(), COALESCE(p_allowed, true), now())
+    ON CONFLICT (user_id) DO UPDATE SET invites_allowed = EXCLUDED.invites_allowed, updated_at = now();
   RETURN jsonb_build_object('ok', true);
 END $$;
 
@@ -264,6 +375,8 @@ REVOKE ALL ON FUNCTION public.research_room_people(uuid) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.research_room_entries(uuid) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.research_room_invite(uuid, text) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.research_room_answer(uuid, boolean) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.research_room_set_invites(boolean) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.research_room_set_invites(boolean) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.my_research_rooms() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.research_room_people(uuid) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.research_room_entries(uuid) TO authenticated;

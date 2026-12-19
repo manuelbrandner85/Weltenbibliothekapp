@@ -2,10 +2,12 @@
 // logic behind "Mein Weg", "Für dich", "Entdecken", "Zeitreise",
 // "Wissenstresor", "Weltblick" and the reading trace.
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/screens/mein_wissen/buch_begleiter.dart'
     show kapitelFuerKi;
+import 'package:weltenbibliothek/screens/mein_wissen/forschungsraeume_screen.dart';
 import 'package:weltenbibliothek/screens/mein_wissen/ohne_internet_screen.dart'
     show speicherText;
 import 'package:weltenbibliothek/screens/mein_wissen/tresor_screen.dart'
@@ -23,7 +25,73 @@ Kandidat _k(String id, String titel, String welt, [String text = '']) =>
     Kandidat(
         quelle: 'lehre', id: id, titel: titel, untertitel: '', welt: welt, text: text);
 
+/// Rooms in memory: records the invitation switch and refuses invitations
+/// like the database does.
+class _Raeume implements RaumSpeicher {
+  bool erlaubt = true;
+  final gesetzt = <bool>[];
+
+  @override
+  bool get angemeldet => true;
+  @override
+  Future<List<Forschungsraum>> meine() async => [
+        Forschungsraum.aus({
+          'id': 'e', 'title': 'Die Katharer', 'owner_name': 'Anna', 'is_owner': false,
+          'state': 'invited', 'members': 0, 'items': 0, 'topic': '',
+        }),
+      ];
+  @override
+  Future<String> neu(String titel, String thema) async => 'x';
+  @override
+  Future<void> loeschen(String raumId) async {}
+  @override
+  Future<void> einladen(String raumId, String name) async =>
+      throw const RaumFehler('Diese Person möchte keine Einladungen in Forschungsräume.');
+  @override
+  Future<void> antworten(String raumId, bool annehmen) async {}
+  @override
+  Future<void> verlassen(String raumId) async {}
+  @override
+  Future<void> entferneMitglied(String raumId, String userId) async {}
+  @override
+  Future<List<RaumPerson>> personen(String raumId) async => const [];
+  @override
+  Future<List<RaumEintrag>> eintraege(String raumId) async => const [];
+  @override
+  Future<void> lege(String raumId, String art, String text, {String? url}) async {}
+  @override
+  Future<void> entferneEintrag(String id) async {}
+  @override
+  Future<bool> einladungenErlaubt() async => erlaubt;
+  @override
+  Future<void> setzeEinladungen(bool e) async {
+    gesetzt.add(e);
+    erlaubt = e;
+  }
+}
+
 void main() {
+  group('Forschungsräume: Einladungen', () {
+    testWidgets('an invitation shows only title and inviter, the switch turns invitations off',
+        (tester) async {
+      final s = _Raeume();
+      await tester.pumpWidget(MaterialApp(home: ForschungsraeumeScreen(speicher: s)));
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      Finder t(String s) => find.textContaining(s, findRichText: true);
+      expect(t('Die Katharer'), findsWidgets);
+      expect(t('Anna lädt dich ein'), findsWidgets);
+      expect(t('30 Tage'), findsWidgets);
+      expect(t('Was ist belegt'), findsNothing);
+      await tester.scrollUntilVisible(t('Andere dürfen mich einladen').first, 200,
+          scrollable: find.byType(Scrollable).first);
+      await tester.tap(t('Andere dürfen mich einladen').first);
+      await tester.pump();
+      expect(s.gesetzt, [false]);
+    });
+  });
+
   group('Wichtige Worte', () {
     test('capitalised words once, endings cut, fillers out', () {
       final w = wichtigeWorte(

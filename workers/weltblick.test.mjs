@@ -2,6 +2,7 @@
 // Personal library (7.0 part B): Wikipedia day view, reading companion and
 // the library kind of "Beobachten".
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { afterEach, test } from 'node:test';
 import worker from './api-worker.js';
 import { klarText, leseFeed, pruefeStelle } from './src/routes/weltblick.js';
@@ -158,4 +159,30 @@ test('pushesToday counts queued watch pushes and stays quiet when unsure', async
   assert.equal(n, 1);
   assert.match(url, /notification_queue\?user_id=eq\.u1&data->>type=eq\.research_watch&created_at=gte\.2026-12-18T10:00:00\.000Z/);
   assert.equal(await pushesToday('u1', 0, { http: async () => ({ ok: false }) }), MAX_PER_DAY);
+});
+
+test('research rooms: consent, invitation limits and bans are in the migration', () => {
+  const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+  const sql = read('../supabase/migrations/20261219_v200_persoenliches_wissen.sql');
+  const policy = sql.match(/CREATE POLICY research_rooms_read[\s\S]*?;/)[0];
+  assert.match(policy, /research_room_state\(id\) = 'accepted'/);
+  assert.doesNotMatch(policy, /IS NOT NULL/);
+  for (const t of ['research_rooms', 'research_room_members', 'research_room_items',
+    'research_room_invite_log', 'research_room_settings']) {
+    assert.match(sql, new RegExp(`ALTER TABLE public\\.${t} ENABLE ROW LEVEL SECURITY`), t);
+  }
+  assert.match(sql, /REVOKE ALL ON public\.research_room_invite_log FROM anon, authenticated/);
+  const invite = sql.match(/FUNCTION public\.research_room_invite[\s\S]*?END \$\$;/)[0];
+  assert.match(invite, /research_room_blocked\(v_me\)/);
+  assert.match(invite, /research_room_blocked\(v_target\)/);
+  assert.match(invite, /invites_allowed/);
+  assert.match(invite, /interval '30 days'/);
+  assert.match(invite, />= 20 THEN/);
+  assert.match(invite, />= 5 THEN/);
+  assert.match(invite, /pg_advisory_xact_lock/);
+  for (const fn of ['research_room_before_insert', 'research_room_item_limit']) {
+    const body = sql.match(new RegExp(`FUNCTION public\\.${fn}\\(\\)[\\s\\S]*?END \\$\\$;`))[0];
+    assert.match(body, /research_room_blocked\(auth\.uid\(\)\)/, fn);
+  }
+  assert.ok(read('../.github/workflows/test_signup_sql.yml').includes(' rooms;'));
 });

@@ -29,6 +29,9 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
   List<Forschungsraum>? _liste;
   String? _meldung;
 
+  /// Null until known (not signed in or still loading).
+  bool? _einladungen;
+
   @override
   void initState() {
     super.initState();
@@ -48,6 +51,8 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
     try {
       final l = await _s.meine();
       if (mounted) setState(() => _liste = l);
+      final erlaubt = await _s.einladungenErlaubt();
+      if (mounted) setState(() => _einladungen = erlaubt);
     } on RaumFehler catch (e) {
       if (mounted) {
         setState(() {
@@ -119,6 +124,21 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
     }
   }
 
+  Future<void> _einladungenAendern(bool erlaubt) async {
+    final vorher = _einladungen;
+    setState(() => _einladungen = erlaubt);
+    try {
+      await _s.setzeEinladungen(erlaubt);
+    } on RaumFehler catch (e) {
+      if (mounted) {
+        setState(() {
+          _einladungen = vorher;
+          _meldung = e.text;
+        });
+      }
+    }
+  }
+
   Future<void> _oeffne(Forschungsraum r) async {
     await Navigator.of(context).push(MaterialPageRoute(
         builder: (_) => ForschungsraumScreen(raum: r, speicher: _s)));
@@ -151,7 +171,8 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
         else ...[
           if (einladungen.isNotEmpty) ...[
             const MwTitel('Einladungen',
-                unter: 'Du entscheidest. Erst wenn du annimmst, siehst du den Inhalt.'),
+                unter: 'Du entscheidest. Erst wenn du annimmst, siehst du den Inhalt. '
+                    'Lehnst du ab, kann dich diese Person 30 Tage lang nicht mehr einladen.'),
             for (final r in einladungen)
               MwKarte(
                 rand: mwGold.withValues(alpha: 0.5),
@@ -209,6 +230,22 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
                   ],
                 ),
               ),
+          if (_einladungen != null) ...[
+            const MwTitel('Einladungen von anderen'),
+            MwKarte(
+              child: SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                value: _einladungen!,
+                onChanged: _einladungenAendern,
+                title: const Text('Andere dürfen mich einladen',
+                    style: TextStyle(color: Colors.white)),
+                subtitle: const Text(
+                    'Aus: niemand kann dich in einen Forschungsraum einladen, '
+                    'und du bekommst dazu keine Mitteilung.',
+                    style: mwGrau),
+              ),
+            ),
+          ],
         ],
       ],
     );

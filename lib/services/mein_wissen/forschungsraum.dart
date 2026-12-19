@@ -114,6 +114,10 @@ abstract class RaumSpeicher {
   Future<List<RaumEintrag>> eintraege(String raumId);
   Future<void> lege(String raumId, String art, String text, {String? url});
   Future<void> entferneEintrag(String id);
+
+  /// Whether other members may invite me. True when never changed.
+  Future<bool> einladungenErlaubt();
+  Future<void> setzeEinladungen(bool erlaubt);
 }
 
 class Forschungsraeume implements RaumSpeicher {
@@ -139,6 +143,10 @@ class Forschungsraeume implements RaumSpeicher {
     }
     if (t.contains('room full')) {
       return const RaumFehler('Dieser Raum ist voll (500 Einträge).');
+    }
+    if (t.contains('member is restricted')) {
+      return const RaumFehler(
+          'Dein Konto ist gerade gesperrt oder stummgeschaltet. Darum geht das nicht.');
     }
     return const RaumFehler(
         'Das ging gerade nicht. Bitte prüfe dein Internet und versuche es noch einmal.');
@@ -262,4 +270,20 @@ class Forschungsraeume implements RaumSpeicher {
   @override
   Future<void> entferneEintrag(String id) =>
       _mach(() => _db.from('research_room_items').delete().eq('id', id));
+
+  @override
+  Future<bool> einladungenErlaubt() => _mach(() async {
+        final ich = _ich;
+        if (ich == null) return true;
+        final row = await _db
+            .from('research_room_settings')
+            .select('invites_allowed')
+            .eq('user_id', ich)
+            .maybeSingle();
+        return row == null || row['invites_allowed'] != false;
+      });
+
+  @override
+  Future<void> setzeEinladungen(bool erlaubt) => _mach(() async => _antwort(
+      await _db.rpc('research_room_set_invites', params: {'p_allowed': erlaubt})));
 }
