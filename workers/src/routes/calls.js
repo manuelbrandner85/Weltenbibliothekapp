@@ -175,7 +175,16 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
     if (path === '/api/call/leave') {
       const call = await rpc(env, 'call_leave', { p_me: me, p_call: callId });
       if (!call || call.error) return errorResponse(call?.error || 'Kein Anruf.', 404);
-      const stop = Array.isArray(call.stop) ? call.stop.filter((id) => UUID_RE.test(id)) : [];
+      let stop = Array.isArray(call.stop) ? call.stop.filter((id) => UUID_RE.test(id)) : [];
+      if (env.CALL_RING_LIMITER && stop.length) {
+        // "Missed call" notices are limited like rings, per person.
+        const allowed = [];
+        for (const id of stop) {
+          const ok = await env.CALL_RING_LIMITER.limit({ key: `missed:${id}` });
+          if (ok.success) allowed.push(id);
+        }
+        stop = allowed;
+      }
       if (stop.length) {
         const caller = (call.members || []).find((m) => m.id === me);
         const send = sendDataToProfiles(env, pushAuthOf(env), stop, {
