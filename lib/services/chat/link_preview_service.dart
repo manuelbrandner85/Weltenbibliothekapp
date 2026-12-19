@@ -93,9 +93,8 @@ class LinkPreviewService {
       }
       final body = json.decode(res.body);
       final p = body is Map ? body['preview'] : null;
-      final preview = p is Map
-          ? LinkPreview.fromJson(Map<String, dynamic>.from(p))
-          : null;
+      final preview =
+          p is Map ? LinkPreview.fromJson(Map<String, dynamic>.from(p)) : null;
       final result = (preview != null && preview.hasContent) ? preview : null;
       _cache[url] = result;
       return result;

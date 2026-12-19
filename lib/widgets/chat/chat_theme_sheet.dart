@@ -141,8 +141,7 @@ class _ChatThemeSheetState extends State<ChatThemeSheet> {
             for (final v in ChatPersonalTheme.textScales)
               ChoiceChip(
                 label: Text(_sizeLabels[v] ?? '$v',
-                    style: TextStyle(
-                        color: Colors.white, fontSize: 14 * v)),
+                    style: TextStyle(color: Colors.white, fontSize: 14 * v)),
                 selected: t.textScale == v,
                 selectedColor: s.accent.withValues(alpha: 0.35),
                 backgroundColor: Colors.white.withValues(alpha: 0.06),
@@ -162,9 +161,8 @@ class _ChatThemeSheetState extends State<ChatThemeSheet> {
               max: 0.9,
               divisions: 8,
               activeColor: s.accent,
-              label: t.dim <= 0.6
-                  ? 'hell'
-                  : (t.dim >= 0.8 ? 'dunkel' : 'mittel'),
+              label:
+                  t.dim <= 0.6 ? 'hell' : (t.dim >= 0.8 ? 'dunkel' : 'mittel'),
               semanticFormatterCallback: (v) =>
                   v <= 0.6 ? 'hell' : (v >= 0.8 ? 'dunkel' : 'mittel'),
               onChanged: (v) => _set(t.copyWith(dim: v)),

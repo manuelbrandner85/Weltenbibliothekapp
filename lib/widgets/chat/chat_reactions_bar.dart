@@ -45,8 +45,8 @@ class ChatReactionsBar extends StatelessWidget {
           borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
       builder: (ctx) => SafeArea(
         child: ConstrainedBox(
-          constraints: BoxConstraints(
-              maxHeight: MediaQuery.of(ctx).size.height * 0.6),
+          constraints:
+              BoxConstraints(maxHeight: MediaQuery.of(ctx).size.height * 0.6),
           child: ListView(
             shrinkWrap: true,
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
@@ -104,8 +104,8 @@ class ChatReactionsBar extends StatelessWidget {
           _Chip(
             emoji: r.key,
             count: r.value.length,
-            mine: currentUsername.isNotEmpty &&
-                r.value.contains(currentUsername),
+            mine:
+                currentUsername.isNotEmpty && r.value.contains(currentUsername),
             style: style,
             onTap: () => onReact(r.key),
             onLongPress: () => showWho(context, style, reactions),
@@ -155,9 +155,8 @@ class _Chip extends StatelessWidget {
                   : Colors.black.withValues(alpha: 0.45),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: mine
-                    ? style.accent
-                    : Colors.white.withValues(alpha: 0.18),
+                color:
+                    mine ? style.accent : Colors.white.withValues(alpha: 0.18),
               ),
               boxShadow: mine
                   ? [

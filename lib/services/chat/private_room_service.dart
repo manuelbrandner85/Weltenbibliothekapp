@@ -143,7 +143,8 @@ class PrivateRoomPage {
 }
 
 class PrivateRoomService {
-  PrivateRoomService({http.Client? client, Map<String, String> Function()? auth})
+  PrivateRoomService(
+      {http.Client? client, Map<String, String> Function()? auth})
       : _client = client ?? http.Client(),
         _auth = auth ?? uploadAuthHeaders;
 
@@ -183,17 +184,19 @@ class PrivateRoomService {
   }
 
   Future<Map<String, dynamic>> _post(String path, Map<String, dynamic> body) =>
-      _send(() => _client.post(_uri(path),
-          headers: _headers, body: json.encode(body)));
+      _send(() =>
+          _client.post(_uri(path), headers: _headers, body: json.encode(body)));
 
   PrivateRoom _room(Map<String, dynamic> body) {
     final r = body['room'];
-    if (r is! Map) throw const PrivateRoomError('Diesen Raum gibt es nicht mehr.');
+    if (r is! Map)
+      throw const PrivateRoomError('Diesen Raum gibt es nicht mehr.');
     return PrivateRoom.fromJson(Map<String, dynamic>.from(r));
   }
 
   Future<List<PrivateRoom>> rooms() async {
-    final body = await _send(() => _client.get(_uri('rooms'), headers: _headers));
+    final body =
+        await _send(() => _client.get(_uri('rooms'), headers: _headers));
     return ((body['rooms'] as List?) ?? const [])
         .whereType<Map>()
         .map((m) => PrivateRoom.fromJson(Map<String, dynamic>.from(m)))
@@ -205,8 +208,8 @@ class PrivateRoomService {
         await _send(() => _client.get(_uri('invitations'), headers: _headers));
     return ((body['invitations'] as List?) ?? const [])
         .whereType<Map>()
-        .map((m) =>
-            PrivateRoomInvitation.fromJson(Map<String, dynamic>.from(m)))
+        .map(
+            (m) => PrivateRoomInvitation.fromJson(Map<String, dynamic>.from(m)))
         .toList();
   }
 
@@ -217,9 +220,10 @@ class PrivateRoomService {
     return r is Map ? PrivateRoom.fromJson(Map<String, dynamic>.from(r)) : null;
   }
 
-  Future<PrivateRoom> create(String name, String world, List<String> members) async =>
-      _room(await _post('create',
-          {'name': name.trim(), 'world': world, 'members': members}));
+  Future<PrivateRoom> create(
+          String name, String world, List<String> members) async =>
+      _room(await _post(
+          'create', {'name': name.trim(), 'world': world, 'members': members}));
 
   Future<PrivateRoom> invite(String roomId, List<String> members) async =>
       _room(await _post('invite', {'room_id': roomId, 'members': members}));

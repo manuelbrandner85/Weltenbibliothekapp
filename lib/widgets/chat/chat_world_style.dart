@@ -187,18 +187,26 @@ class ChatWorldStyle {
       final b = Radius.circular(corner - 6);
       return own
           ? BorderRadius.only(
-              topLeft: a, topRight: grouped ? tail : b, bottomLeft: b,
+              topLeft: a,
+              topRight: grouped ? tail : b,
+              bottomLeft: b,
               bottomRight: tail)
           : BorderRadius.only(
-              topLeft: grouped ? tail : b, topRight: a, bottomLeft: tail,
+              topLeft: grouped ? tail : b,
+              topRight: a,
+              bottomLeft: tail,
               bottomRight: b);
     }
     return own
         ? BorderRadius.only(
-            topLeft: big, topRight: grouped ? tail : big, bottomLeft: big,
+            topLeft: big,
+            topRight: grouped ? tail : big,
+            bottomLeft: big,
             bottomRight: tail)
         : BorderRadius.only(
-            topLeft: grouped ? tail : big, topRight: big, bottomLeft: tail,
+            topLeft: grouped ? tail : big,
+            topRight: big,
+            bottomLeft: tail,
             bottomRight: big);
   }
 }

@@ -83,7 +83,8 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
     final total = _totalDuration;
     if (total.inMilliseconds <= 0) return;
     final target = Duration(
-        milliseconds: (total.inMilliseconds * fraction.clamp(0.0, 1.0)).round());
+        milliseconds:
+            (total.inMilliseconds * fraction.clamp(0.0, 1.0)).round());
     try {
       if (!_isPlaying && _currentPosition == Duration.zero) {
         await _togglePlayPause();
@@ -212,29 +213,29 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
                 ? 'Sprachnachricht anhalten'
                 : 'Sprachnachricht abspielen',
             child: GestureDetector(
-            onTap: _togglePlayPause,
-            child: Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: widget.accentColor,
-                shape: BoxShape.circle,
-              ),
-              child: _isLoading
-                  ? Padding(
-                      padding: const EdgeInsets.all(10),
-                      child: CircularProgressIndicator(
+              onTap: _togglePlayPause,
+              child: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: widget.accentColor,
+                  shape: BoxShape.circle,
+                ),
+                child: _isLoading
+                    ? Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: CircularProgressIndicator(
+                          color: _onAccent,
+                          strokeWidth: 2,
+                        ),
+                      )
+                    : Icon(
+                        _isPlaying ? Icons.pause : Icons.play_arrow,
                         color: _onAccent,
-                        strokeWidth: 2,
+                        size: 24,
                       ),
-                    )
-                  : Icon(
-                      _isPlaying ? Icons.pause : Icons.play_arrow,
-                      color: _onAccent,
-                      size: 24,
-                    ),
+              ),
             ),
-          ),
           ),
 
           const SizedBox(width: 12),

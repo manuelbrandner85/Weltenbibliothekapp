@@ -165,7 +165,8 @@ class ChatCompassSheet extends StatelessWidget {
         _jumpChip('Erste neue', Icons.mark_email_unread_rounded,
             () => onJump(ChatNavigator.firstAfter(messages, lastSeen!)!)),
       for (final h in const [1, 3, 5])
-        if (ChatNavigator.firstAfter(messages, t.subtract(Duration(hours: h))) !=
+        if (ChatNavigator.firstAfter(
+                messages, t.subtract(Duration(hours: h))) !=
             null)
           _jumpChip('Vor $h Std.', Icons.schedule_rounded, () {
             onJump(ChatNavigator.firstAfter(
@@ -361,8 +362,7 @@ class ChatCompassSheet extends StatelessWidget {
             ]),
             ChatVoicePlayer(
               audioUrl: (m['mediaUrl'] ?? m['media_url']).toString(),
-              duration:
-                  Duration(seconds: ChatMessageBubble.voiceSecondsOf(m)),
+              duration: Duration(seconds: ChatMessageBubble.voiceSecondsOf(m)),
               accentColor: style.accent,
             ),
           ],

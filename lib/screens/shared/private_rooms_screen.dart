@@ -196,8 +196,8 @@ class _PrivateRoomsScreenState extends State<PrivateRoomsScreen> {
       return;
     }
     try {
-      final room =
-          await _svc.create(name, widget.world, people.map((p) => p.id).toList());
+      final room = await _svc.create(
+          name, widget.world, people.map((p) => p.id).toList());
       if (!mounted) return;
       await _open(room);
     } on PrivateRoomError catch (e) {
@@ -210,8 +210,8 @@ class _PrivateRoomsScreenState extends State<PrivateRoomsScreen> {
     try {
       final room = await _svc.respond(inv.roomId, accept: accept);
       if (!mounted) return;
-      setState(() => _invites =
-          _invites.where((i) => i.roomId != inv.roomId).toList());
+      setState(() =>
+          _invites = _invites.where((i) => i.roomId != inv.roomId).toList());
       if (accept && room != null) {
         await _open(room);
       } else {
@@ -243,7 +243,8 @@ class _PrivateRoomsScreenState extends State<PrivateRoomsScreen> {
               size: 42),
           const SizedBox(width: 12),
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(inv.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -403,8 +404,8 @@ class _PrivateRoomsScreenState extends State<PrivateRoomsScreen> {
                             style: const TextStyle(
                                 color: Colors.white70, fontSize: 14)),
                         Text('${r.joined.length} Mitglieder',
-                            style: TextStyle(
-                                color: rs.nameColor, fontSize: 13)),
+                            style:
+                                TextStyle(color: rs.nameColor, fontSize: 13)),
                       ],
                     ),
                   ),
@@ -514,7 +515,8 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
     _load();
     _subscribe();
     // Safety net for missed live events and deleted messages.
-    _poll = Timer.periodic(const Duration(seconds: 20), (_) => _load(quiet: true));
+    _poll =
+        Timer.periodic(const Duration(seconds: 20), (_) => _load(quiet: true));
   }
 
   @override
@@ -654,7 +656,8 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
       );
       final url = (res['url'] ?? res['media_url'])?.toString();
       if (url == null) throw const PrivateRoomError('Upload fehlgeschlagen');
-      final m = await _svc.send(_room.id, text: '📷 Bild', type: 'image', mediaUrl: url);
+      final m = await _svc.send(_room.id,
+          text: '📷 Bild', type: 'image', mediaUrl: url);
       _add(m);
       if (mounted) ScaffoldMessenger.of(context).hideCurrentSnackBar();
     } on PrivateRoomError catch (e) {
@@ -711,7 +714,8 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           ListTile(
             leading: Icon(Icons.reply, color: _style.nameColor),
-            title: const Text('Antworten', style: TextStyle(color: Colors.white)),
+            title:
+                const Text('Antworten', style: TextStyle(color: Colors.white)),
             onTap: () => Navigator.pop(ctx, 'reply'),
           ),
           ListTile(
@@ -724,7 +728,8 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
             ListTile(
               leading: const Icon(Icons.delete_outline_rounded,
                   color: Color(0xFFFF8A80)),
-              title: const Text('Löschen', style: TextStyle(color: Colors.white)),
+              title:
+                  const Text('Löschen', style: TextStyle(color: Colors.white)),
               onTap: () => Navigator.pop(ctx, 'delete'),
             ),
         ]),
@@ -741,8 +746,8 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
       try {
         await _svc.deleteMessage(_room.id, m['id'].toString());
         if (mounted) {
-          setState(() => _messages =
-              _messages.where((x) => x['id'] != m['id']).toList());
+          setState(() =>
+              _messages = _messages.where((x) => x['id'] != m['id']).toList());
         }
       } on PrivateRoomError catch (e) {
         if (mounted) _toast(context, e.message);
@@ -759,7 +764,8 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
       final r = await _svc.invite(_room.id, picked.map((m) => m.id).toList());
       if (mounted) {
         setState(() => _room = r);
-        _toast(context,
+        _toast(
+            context,
             'Einladung geschickt an ${picked.map((m) => m.name).join(', ')}. '
             'Sie treten bei, wenn sie annehmen.');
       }
@@ -860,7 +866,8 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
         foregroundColor: Colors.white,
         title: GestureDetector(
           onTap: _members,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(_room.name, overflow: TextOverflow.ellipsis),
             Text('${_room.joined.length} Mitglieder · privat',
                 style: const TextStyle(fontSize: 13, color: Colors.white70)),
@@ -953,8 +960,7 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
       return _Notice(_error!, onRetry: _load);
     }
     if (_messages.isEmpty) {
-      return const _Notice(
-          'Hier ist es noch still. Nur Mitglieder lesen mit, '
+      return const _Notice('Hier ist es noch still. Nur Mitglieder lesen mit, '
           'Nachrichten verschwinden nach 6 Stunden.');
     }
     return ListView.builder(
@@ -964,8 +970,8 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
       itemBuilder: (_, i) {
         final m = _messages[i];
         final prev = i > 0 ? _messages[i - 1] : null;
-        final grouped =
-            prev != null && prev['user_id']?.toString() == m['user_id']?.toString();
+        final grouped = prev != null &&
+            prev['user_id']?.toString() == m['user_id']?.toString();
         return ChatMessageBubble(
           key: ValueKey(m['id']),
           msg: m,

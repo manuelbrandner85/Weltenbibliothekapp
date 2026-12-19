@@ -139,12 +139,12 @@ class ChatMessageBubble extends StatelessWidget {
                     child: const Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.broken_image, size: 40,
-                            color: Colors.white54),
+                        Icon(Icons.broken_image,
+                            size: 40, color: Colors.white54),
                         SizedBox(height: 6),
                         Text('Bild nicht mehr da',
-                            style: TextStyle(
-                                color: Colors.white70, fontSize: 14)),
+                            style:
+                                TextStyle(color: Colors.white70, fontSize: 14)),
                       ],
                     ),
                   ),
@@ -180,7 +180,8 @@ class ChatMessageBubble extends StatelessWidget {
       children.add(const SizedBox(width: 4));
       if (msg['is_pending'] == true) {
         children.add(const Icon(Icons.access_time_rounded,
-            size: 14, color: Color(0xE0FFFFFF),
+            size: 14,
+            color: Color(0xE0FFFFFF),
             semanticLabel: 'wird gesendet'));
       } else {
         final read = readersOf(msg, ownUserId) > 0;
@@ -218,7 +219,9 @@ class ChatMessageBubble extends StatelessWidget {
         border: Border.all(
           color: highlighted
               ? style.nameColor
-              : (own ? (style.ownBorder ?? Colors.transparent) : style.otherBorder),
+              : (own
+                  ? (style.ownBorder ?? Colors.transparent)
+                  : style.otherBorder),
           width: highlighted ? 2 : (own && style.ownBorder != null ? 1 : 0.8),
         ),
         boxShadow: [
@@ -278,7 +281,8 @@ class ChatMessageBubble extends StatelessWidget {
       child: LayoutBuilder(builder: (context, box) {
         final maxW = maxBubbleWidth(box.maxWidth);
         return Row(
-          mainAxisAlignment: own ? MainAxisAlignment.end : MainAxisAlignment.start,
+          mainAxisAlignment:
+              own ? MainAxisAlignment.end : MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             if (!own) ...[

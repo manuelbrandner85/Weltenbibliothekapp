@@ -39,9 +39,8 @@ class ChatReplyQuote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = (senderName ?? '').trim().isEmpty
-        ? 'Nachricht'
-        : senderName!.trim();
+    final name =
+        (senderName ?? '').trim().isEmpty ? 'Nachricht' : senderName!.trim();
     final snippet = snippetOf(content);
     final quote = Container(
       margin: EdgeInsets.only(bottom: onClose == null ? 6 : 8),
@@ -73,8 +72,7 @@ class ChatReplyQuote extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Row(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(Icons.reply,
-                          size: 15, color: style.nameColor),
+                      Icon(Icons.reply, size: 15, color: style.nameColor),
                       const SizedBox(width: 4),
                       Flexible(
                         child: Text(
@@ -96,7 +94,9 @@ class ChatReplyQuote extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            fontSize: 14, color: Color(0xCCFFFFFF), height: 1.3),
+                            fontSize: 14,
+                            color: Color(0xCCFFFFFF),
+                            height: 1.3),
                       ),
                     ],
                   ],

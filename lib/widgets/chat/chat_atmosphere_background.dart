@@ -210,21 +210,23 @@ class _MotesPainter extends CustomPainter {
           break;
         case ChatMotes.sparks:
           // Rising around the middle like an aura.
-          x = (0.5 + (s[0] - 0.5) * 0.9 +
+          x = (0.5 +
+                  (s[0] - 0.5) * 0.9 +
                   0.04 * math.sin((v * 2 + s[2]) * 2 * math.pi)) *
               size.width;
           y = ((s[1] - v * (0.2 + 0.15 * s[3])) % 1.0) * size.height;
           r = 1.0 + 1.8 * s[2];
-          a = 0.12 + 0.22 * (0.5 + 0.5 * math.sin((v * 3 + s[3]) * 2 * math.pi));
+          a = 0.12 +
+              0.22 * (0.5 + 0.5 * math.sin((v * 3 + s[3]) * 2 * math.pi));
           break;
         case ChatMotes.embers:
           // Warm specks near the lamps on the walls.
           final side = i.isEven ? 0.08 : 0.92;
           x = (side + (s[0] - 0.5) * 0.3) * size.width;
-          y = ((0.25 + s[1] * 0.4 - v * 0.08 * (1 + s[3])) % 1.0) *
-              size.height;
+          y = ((0.25 + s[1] * 0.4 - v * 0.08 * (1 + s[3])) % 1.0) * size.height;
           r = 0.7 + 1.2 * s[2];
-          a = 0.10 + 0.20 * (0.5 + 0.5 * math.sin((v * 4 + s[2]) * 2 * math.pi));
+          a = 0.10 +
+              0.20 * (0.5 + 0.5 * math.sin((v * 4 + s[2]) * 2 * math.pi));
           break;
         case ChatMotes.mist:
           // Wide soft veils drifting sideways.

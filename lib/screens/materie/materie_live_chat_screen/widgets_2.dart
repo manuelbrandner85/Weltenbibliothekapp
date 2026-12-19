@@ -526,8 +526,8 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
         style: _chatStyle,
         label: 'Antwort an',
         senderName: _replyingTo!['username']?.toString(),
-        content: (_replyingTo!['message'] ?? _replyingTo!['content'])
-            ?.toString(),
+        content:
+            (_replyingTo!['message'] ?? _replyingTo!['content'])?.toString(),
         onTap: () => _jumpToMessage(_replyingTo!),
         onClose: () {
           if (mounted) setState(() => _replyingTo = null);
@@ -535,7 +535,6 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
       ),
     );
   }
-
 
   // Feature #11: date separator chip between days
   Widget _buildDateSeparator(DateTime date, Color color) {

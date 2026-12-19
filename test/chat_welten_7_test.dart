@@ -104,11 +104,40 @@ void main() {
   group('ChatNavigator', () {
     final now = DateTime.utc(2026, 12, 19, 12);
     final msgs = <Map<String, dynamic>>[
-      {'id': '1', 'username': 'anna', 'message': 'Hallo', 'created_at': now.subtract(const Duration(hours: 4)).toIso8601String()},
-      {'id': '2', 'username': 'ben', 'message': 'Hi @Anna schau https://example.org/a', 'created_at': now.subtract(const Duration(hours: 2)).toIso8601String()},
-      {'id': '3', 'username': 'ben', 'message': 'Antwort', 'reply_to_id': '1', 'reply_to_sender_name': 'anna', 'created_at': now.subtract(const Duration(hours: 1)).toIso8601String()},
-      {'id': '4', 'username': 'cara', 'message': '📷 Bild', 'message_type': 'image', 'media_url': 'https://x/api/media/file/media/u/a.jpg', 'created_at': now.toIso8601String()},
-      {'id': '5', 'username': 'cara', 'message': '@annabell nicht gemeint', 'created_at': now.toIso8601String()},
+      {
+        'id': '1',
+        'username': 'anna',
+        'message': 'Hallo',
+        'created_at': now.subtract(const Duration(hours: 4)).toIso8601String()
+      },
+      {
+        'id': '2',
+        'username': 'ben',
+        'message': 'Hi @Anna schau https://example.org/a',
+        'created_at': now.subtract(const Duration(hours: 2)).toIso8601String()
+      },
+      {
+        'id': '3',
+        'username': 'ben',
+        'message': 'Antwort',
+        'reply_to_id': '1',
+        'reply_to_sender_name': 'anna',
+        'created_at': now.subtract(const Duration(hours: 1)).toIso8601String()
+      },
+      {
+        'id': '4',
+        'username': 'cara',
+        'message': '📷 Bild',
+        'message_type': 'image',
+        'media_url': 'https://x/api/media/file/media/u/a.jpg',
+        'created_at': now.toIso8601String()
+      },
+      {
+        'id': '5',
+        'username': 'cara',
+        'message': '@annabell nicht gemeint',
+        'created_at': now.toIso8601String()
+      },
     ];
 
     test('mentions, answers, times, media and links', () {
@@ -117,7 +146,8 @@ void main() {
       expect(ChatNavigator.originalOf(msgs, msgs[2])?['id'], '1');
       expect(ChatNavigator.originalOf(msgs, msgs[0]), isNull);
       expect(
-          ChatNavigator.firstAfter(msgs, now.subtract(const Duration(hours: 3)))?['id'],
+          ChatNavigator.firstAfter(
+              msgs, now.subtract(const Duration(hours: 3)))?['id'],
           '2');
       expect(ChatNavigator.imagesOf(msgs).single['id'], '4');
       expect(ChatNavigator.linksOf(msgs).single.url, 'https://example.org/a');
@@ -159,9 +189,11 @@ void main() {
 
     test('kinds of links get a badge', () {
       expect(ChatLinkPreviewCard.kindOf('https://youtu.be/abc'), 'video');
-      expect(ChatLinkPreviewCard.kindOf('https://www.youtube.com/watch?v=1'), 'video');
+      expect(ChatLinkPreviewCard.kindOf('https://www.youtube.com/watch?v=1'),
+          'video');
       expect(ChatLinkPreviewCard.kindOf('https://x.org/a.pdf'), 'pdf');
-      expect(ChatLinkPreviewCard.kindOf('https://de.wikipedia.org/wiki/X'), 'lexikon');
+      expect(ChatLinkPreviewCard.kindOf('https://de.wikipedia.org/wiki/X'),
+          'lexikon');
       expect(ChatLinkPreviewCard.kindOf('https://example.org/'), 'seite');
     });
   });
@@ -175,7 +207,11 @@ void main() {
           'world': 'vorhang',
           'my_role': 'owner',
           'unread': 2,
-          'last': {'text': 'Hallo', 'type': 'text', 'at': '2026-12-19T10:00:00Z'},
+          'last': {
+            'text': 'Hallo',
+            'type': 'text',
+            'at': '2026-12-19T10:00:00Z'
+          },
           'members': [
             {'id': me, 'name': 'Anna', 'role': 'owner', 'status': 'accepted'},
             {'id': 'b', 'name': 'Ben', 'role': 'member', 'status': 'invited'},
@@ -191,19 +227,31 @@ void main() {
           expect(req.headers['X-Supabase-Token'], 't');
           switch (req.url.path) {
             case '/api/private/rooms':
-              return http.Response(jsonEncode({'rooms': [roomJson()]}), 200);
+              return http.Response(
+                  jsonEncode({
+                    'rooms': [roomJson()]
+                  }),
+                  200);
             case '/api/private/invitations':
               return http.Response(
                   jsonEncode({
                     'invitations': [
-                      {'room_id': room, 'name': 'Lesekreis', 'world': 'vorhang', 'invited_by': 'Anna', 'members': 1}
+                      {
+                        'room_id': room,
+                        'name': 'Lesekreis',
+                        'world': 'vorhang',
+                        'invited_by': 'Anna',
+                        'members': 1
+                      }
                     ]
                   }),
                   200);
             case '/api/private/respond':
               final b = jsonDecode(req.body) as Map;
               return http.Response(
-                  jsonEncode(b['accept'] == true ? {'room': roomJson(), 'ok': true} : {'room': null, 'ok': true}),
+                  jsonEncode(b['accept'] == true
+                      ? {'room': roomJson(), 'ok': true}
+                      : {'room': null, 'ok': true}),
                   200);
           }
           return http.Response('{"error":"nein"}', 404);
@@ -226,12 +274,14 @@ void main() {
       final svc = PrivateRoomService(
         auth: () => const {},
         client: MockClient((req) async => http.Response(
-            jsonEncode({'error': 'Nur wer den Raum angelegt hat, kann einladen.'}), 409)),
+            jsonEncode(
+                {'error': 'Nur wer den Raum angelegt hat, kann einladen.'}),
+            409)),
       );
       expect(
         () => svc.invite(room, ['x']),
-        throwsA(isA<PrivateRoomError>().having(
-            (e) => e.message, 'message', contains('angelegt'))),
+        throwsA(isA<PrivateRoomError>()
+            .having((e) => e.message, 'message', contains('angelegt'))),
       );
     });
 
@@ -250,20 +300,32 @@ void main() {
 
   group('small helpers', () {
     test('atmosphere follows time of day and activity', () {
-      expect(ChatAtmosphereBackground.timeShade(DateTime(2026, 1, 1, 2)),
-          greaterThan(ChatAtmosphereBackground.timeShade(DateTime(2026, 1, 1, 9))));
-      expect(ChatAtmosphereBackground.glowStrength(0), lessThan(ChatAtmosphereBackground.glowStrength(40)));
-      expect(ChatAtmosphereBackground.glowStrength(1000), lessThanOrEqualTo(0.42));
+      expect(
+          ChatAtmosphereBackground.timeShade(DateTime(2026, 1, 1, 2)),
+          greaterThan(
+              ChatAtmosphereBackground.timeShade(DateTime(2026, 1, 1, 9))));
+      expect(ChatAtmosphereBackground.glowStrength(0),
+          lessThan(ChatAtmosphereBackground.glowStrength(40)));
+      expect(
+          ChatAtmosphereBackground.glowStrength(1000), lessThanOrEqualTo(0.42));
     });
 
     test('avatar initials, quote snippets, bubble values', () {
       expect(ChatAvatar.initialsOf('anna_maria'), 'AM');
       expect(ChatAvatar.initialsOf(''), '?');
-      expect(ChatReplyQuote.snippetOf('🎤 Sprachnachricht (12s)'), 'Sprachnachricht');
+      expect(ChatReplyQuote.snippetOf('🎤 Sprachnachricht (12s)'),
+          'Sprachnachricht');
       expect(ChatReplyQuote.snippetOf('📷 Bild'), 'Bild');
       expect(ChatReplyQuote.snippetOf('x' * 300).length, 140);
-      expect(ChatMessageBubble.voiceSecondsOf({'message': '🎤 Sprachnachricht (12s)'}), 12);
-      expect(ChatMessageBubble.readersOf({'read_by': ['me', 'du']}, 'me'), 1);
+      expect(
+          ChatMessageBubble.voiceSecondsOf(
+              {'message': '🎤 Sprachnachricht (12s)'}),
+          12);
+      expect(
+          ChatMessageBubble.readersOf({
+            'read_by': ['me', 'du']
+          }, 'me'),
+          1);
       expect(ChatMessageBubble.readersOf({'read': true}, 'me'), 1);
       expect(ChatMessageBubble.maxBubbleWidth(400), 320);
       expect(ChatMessageBubble.maxBubbleWidth(2000), 560);
@@ -280,8 +342,10 @@ void main() {
     });
 
     test('connection line words', () {
-      expect(ChatConnectionLine.linkOf(reconnecting: true, offline: false), ChatLink.reconnecting);
-      expect(ChatConnectionLine.linkOf(reconnecting: true, offline: true), ChatLink.offline);
+      expect(ChatConnectionLine.linkOf(reconnecting: true, offline: false),
+          ChatLink.reconnecting);
+      expect(ChatConnectionLine.linkOf(reconnecting: true, offline: true),
+          ChatLink.offline);
       expect(ChatConnectionLine.textOf(ChatLink.live, 3), 'Live · 3 online');
     });
 

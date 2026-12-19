@@ -59,7 +59,9 @@ class ChatConnectionLine extends StatelessWidget {
             decoration: BoxDecoration(
               color: c,
               shape: BoxShape.circle,
-              boxShadow: [BoxShadow(color: c.withValues(alpha: 0.6), blurRadius: 6)],
+              boxShadow: [
+                BoxShadow(color: c.withValues(alpha: 0.6), blurRadius: 6)
+              ],
             ),
           ),
           const SizedBox(width: 6),

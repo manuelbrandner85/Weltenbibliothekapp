@@ -1104,8 +1104,8 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                                           msg['id']),
                                                   child: KeyedSubtree(
                                                     key: _jump.keyFor(
-                                                        ChatJumpController
-                                                            .idOf(msg)),
+                                                        ChatJumpController.idOf(
+                                                            msg)),
                                                     child:
                                                         _buildSwipeableMessage(
                                                             msg),
@@ -1164,213 +1164,215 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                         ChatFloatingBar(
                           style: _chatStyle,
                           child: Padding(
-                          padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              // ⌨️ TYPING INDICATOR
-                              StreamBuilder<Map<String, Set<String>>>(
-                                stream: _typingService.typingStream,
-                                builder: (context, snapshot) {
-                                  final typingText = _typingService
-                                      .getTypingText(_room, _username);
-                                  if (typingText.isEmpty) {
-                                    return const SizedBox.shrink();
-                                  }
+                            padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                // ⌨️ TYPING INDICATOR
+                                StreamBuilder<Map<String, Set<String>>>(
+                                  stream: _typingService.typingStream,
+                                  builder: (context, snapshot) {
+                                    final typingText = _typingService
+                                        .getTypingText(_room, _username);
+                                    if (typingText.isEmpty) {
+                                      return const SizedBox.shrink();
+                                    }
 
-                                  return Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 12, vertical: 8),
-                                    margin: const EdgeInsets.only(bottom: 8),
-                                    decoration: WBBoxDecoration(
-                                      world: WBWorld.energie,
-                                      color:
-                                          Colors.black.withValues(alpha: 0.3),
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        const SizedBox(
-                                          width: 20,
-                                          height: 20,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2,
-                                            valueColor:
-                                                AlwaysStoppedAnimation<Color>(
-                                                    Color(0xFFA951FB)),
+                                    return Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 12, vertical: 8),
+                                      margin: const EdgeInsets.only(bottom: 8),
+                                      decoration: WBBoxDecoration(
+                                        world: WBWorld.energie,
+                                        color:
+                                            Colors.black.withValues(alpha: 0.3),
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          const SizedBox(
+                                            width: 20,
+                                            height: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              valueColor:
+                                                  AlwaysStoppedAnimation<Color>(
+                                                      Color(0xFFA951FB)),
+                                            ),
                                           ),
-                                        ),
-                                        const SizedBox(width: 8),
-                                        Text(
-                                          typingText,
-                                          style: const TextStyle(
-                                            color: Colors.white70,
-                                            fontSize: 14,
-                                            fontStyle: FontStyle.italic,
+                                          const SizedBox(width: 8),
+                                          Text(
+                                            typingText,
+                                            style: const TextStyle(
+                                              color: Colors.white70,
+                                              fontSize: 14,
+                                              fontStyle: FontStyle.italic,
+                                            ),
                                           ),
-                                        ),
-                                      ],
-                                    ),
-                                  );
-                                },
-                              ),
-                              // ✨ MOOD PICKER
-                              if (_showMoodPicker) _buildMoodPickerRow(),
-                              // Feature #17: Smart replies
-                              _buildSmartRepliesRow(const Color(0xFFA951FB)),
-                              // 🆕 REPLY PREVIEW
-                              _buildReplyPreview(),
-                              // 🆕 MENTION AUTOCOMPLETE
-                              if (_showMentionPicker)
-                                MentionAutoComplete(
-                                  suggestions: _mentionSuggestions,
-                                  onSelectUser: _selectMention,
-                                  accentColor: const Color(0xFFA951FB),
-                                ),
-
-                              // 🎤 Voice message on its way: progress or "Nochmal senden".
-                              VoiceSendStatusBar(sender: _voiceSender),
-                              // 🚩 v5.44.4 Phase 2: MessageBarV2 hinter FeatureFlag (default OFF)
-                              // Wenn FeatureFlag.newMessageBar=true (per SharedPrefs gesetzt),
-                              // ersetzt die schlanke 3-Element-Bar die alte Telegram-Style-Row.
-                              // Default OFF -> nichts aendert sich fuer normale User.
-                              if (FeatureFlags.instance
-                                  .getSync(FeatureFlag.newMessageBar))
-                                MessageBarV2(
-                                  world: 'energie',
-                                  controller: _messageController,
-                                  focusNode: _inputFocusNode,
-                                  onSendText: _sendMessage,
-                                  onAttachImage: _showAttachmentSheet,
-                                  onAttachVoice: _openVoiceRecorder,
-                                  isRecordingVoice: false,
-                                  // ✨ v5.44.7: Smart-Reply-Suggestions aus letzter Fremd-Nachricht
-                                  smartReplySuggestions: _computeSmartReplies(),
-                                  onSmartReplyTap: (text) {
-                                    _messageController.text = text;
-                                    _messageController.selection =
-                                        TextSelection.fromPosition(
-                                      TextPosition(offset: text.length),
+                                        ],
+                                      ),
                                     );
                                   },
-                                )
-                              else
-                                // ─── MESSAGE INPUT ROW (Telegram-Style: kompakt, "+" öffnet Anhänge) ───
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                  children: [
-                                    // ➕ ATTACH-BUTTON (Bild / Mood / Avatar hinter "+"-Menü)
-                                    CompactIconButton(
-                                      icon: Icons.add_rounded,
-                                      world: 'energie',
-                                      color: const Color(0xFFA951FB),
-                                      tooltip: 'Bild, Stimmung oder Avatar',
-                                      onPressed: _showAttachmentSheet,
-                                    ),
-                                    CompactIconButton(
-                                      icon: Icons.build_rounded,
-                                      world: 'energie',
-                                      color: const Color(0xFFA951FB),
-                                      outlined: false,
-                                      background: Colors.transparent,
-                                      tooltip:
-                                          'Werkzeuge: Würfel, Umfrage und mehr',
-                                      onPressed: _useTool,
-                                    ),
+                                ),
+                                // ✨ MOOD PICKER
+                                if (_showMoodPicker) _buildMoodPickerRow(),
+                                // Feature #17: Smart replies
+                                _buildSmartRepliesRow(const Color(0xFFA951FB)),
+                                // 🆕 REPLY PREVIEW
+                                _buildReplyPreview(),
+                                // 🆕 MENTION AUTOCOMPLETE
+                                if (_showMentionPicker)
+                                  MentionAutoComplete(
+                                    suggestions: _mentionSuggestions,
+                                    onSelectUser: _selectMention,
+                                    accentColor: const Color(0xFFA951FB),
+                                  ),
 
-                                    // ✨ EMOJI-PICKER (inline)
-                                    ChatEmojiPickerButton(
-                                      onSelected: _insertEmoji,
-                                      color: const Color(0xFFBB86FC),
-                                    ),
-
-                                    // ✍️ TEXT-INPUT (kompakt)
-                                    Expanded(
-                                      child: TextField(
-                                        controller: _messageController,
-                                        focusNode: _inputFocusNode,
-                                        enabled: true,
-                                        onTap: () {
-                                          if (!_isInputFocused && mounted) {
-                                            setState(
-                                                () => _isInputFocused = true);
-                                          }
-                                        },
-                                        style: const TextStyle(
-                                            color: Colors.white),
-                                        maxLength: 2000,
-                                        decoration: InputDecoration(
-                                          hintText: 'Nachricht',
-                                          hintStyle: const TextStyle(
-                                              color: Colors.white38),
-                                          filled: true,
-                                          fillColor: Colors.white
-                                              .withValues(alpha: 0.13),
-                                          border: WBInsetBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(20),
-                                            borderSide: BorderSide.none,
-                                          ),
-                                          contentPadding:
-                                              const EdgeInsets.symmetric(
-                                            horizontal: 16,
-                                            vertical: 10,
-                                          ),
-                                          isDense: true,
-                                          counterText: _messageController
-                                                      .text.length >
-                                                  1800
-                                              ? '${_messageController.text.length}/2000'
-                                              : '',
-                                          counterStyle: const TextStyle(
-                                              color: Colors.orange,
-                                              fontSize: 12),
-                                        ),
-                                        minLines: 1,
-                                        maxLines: 5,
-                                        textInputAction:
-                                            TextInputAction.newline,
+                                // 🎤 Voice message on its way: progress or "Nochmal senden".
+                                VoiceSendStatusBar(sender: _voiceSender),
+                                // 🚩 v5.44.4 Phase 2: MessageBarV2 hinter FeatureFlag (default OFF)
+                                // Wenn FeatureFlag.newMessageBar=true (per SharedPrefs gesetzt),
+                                // ersetzt die schlanke 3-Element-Bar die alte Telegram-Style-Row.
+                                // Default OFF -> nichts aendert sich fuer normale User.
+                                if (FeatureFlags.instance
+                                    .getSync(FeatureFlag.newMessageBar))
+                                  MessageBarV2(
+                                    world: 'energie',
+                                    controller: _messageController,
+                                    focusNode: _inputFocusNode,
+                                    onSendText: _sendMessage,
+                                    onAttachImage: _showAttachmentSheet,
+                                    onAttachVoice: _openVoiceRecorder,
+                                    isRecordingVoice: false,
+                                    // ✨ v5.44.7: Smart-Reply-Suggestions aus letzter Fremd-Nachricht
+                                    smartReplySuggestions:
+                                        _computeSmartReplies(),
+                                    onSmartReplyTap: (text) {
+                                      _messageController.text = text;
+                                      _messageController.selection =
+                                          TextSelection.fromPosition(
+                                        TextPosition(offset: text.length),
+                                      );
+                                    },
+                                  )
+                                else
+                                  // ─── MESSAGE INPUT ROW (Telegram-Style: kompakt, "+" öffnet Anhänge) ───
+                                  Row(
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      // ➕ ATTACH-BUTTON (Bild / Mood / Avatar hinter "+"-Menü)
+                                      CompactIconButton(
+                                        icon: Icons.add_rounded,
+                                        world: 'energie',
+                                        color: const Color(0xFFA951FB),
+                                        tooltip: 'Bild, Stimmung oder Avatar',
+                                        onPressed: _showAttachmentSheet,
                                       ),
-                                    ),
-                                    const SizedBox(width: 4),
+                                      CompactIconButton(
+                                        icon: Icons.build_rounded,
+                                        world: 'energie',
+                                        color: const Color(0xFFA951FB),
+                                        outlined: false,
+                                        background: Colors.transparent,
+                                        tooltip:
+                                            'Werkzeuge: Würfel, Umfrage und mehr',
+                                        onPressed: _useTool,
+                                      ),
 
-                                    // ➤ SEND / MIC BUTTON (swap bei Text-Eingabe)
-                                    CompactIconButton(
-                                      icon: _hasText
-                                          ? Icons.send_rounded
-                                          : Icons.mic_none_rounded,
-                                      world: 'energie',
-                                      color: const Color(0xFFA951FB),
-                                      filled: true,
-                                      outlined: false,
-                                      tooltip: _hasText
-                                          ? 'Senden (lange drücken: später senden)'
-                                          : 'Sprachnachricht aufnehmen',
-                                      onPressed: _isSending
-                                          ? null
-                                          : (_hasText
-                                              ? _sendMessage
-                                              : _openVoiceRecorder),
-                                      onLongPress: _hasText
-                                          ? _showScheduleMessageDialog
-                                          : null,
-                                      child: _isSending
-                                          ? const SizedBox(
-                                              width: 18,
-                                              height: 18,
-                                              child: CircularProgressIndicator(
-                                                color: Colors.white,
-                                                strokeWidth: 2,
-                                              ),
-                                            )
-                                          : null,
-                                    ),
-                                  ],
-                                ), // Row Ende
-                            ],
-                          ), // Column (Input Area) Ende
-                        ), // Padding (Input Area) Ende
+                                      // ✨ EMOJI-PICKER (inline)
+                                      ChatEmojiPickerButton(
+                                        onSelected: _insertEmoji,
+                                        color: const Color(0xFFBB86FC),
+                                      ),
+
+                                      // ✍️ TEXT-INPUT (kompakt)
+                                      Expanded(
+                                        child: TextField(
+                                          controller: _messageController,
+                                          focusNode: _inputFocusNode,
+                                          enabled: true,
+                                          onTap: () {
+                                            if (!_isInputFocused && mounted) {
+                                              setState(
+                                                  () => _isInputFocused = true);
+                                            }
+                                          },
+                                          style: const TextStyle(
+                                              color: Colors.white),
+                                          maxLength: 2000,
+                                          decoration: InputDecoration(
+                                            hintText: 'Nachricht',
+                                            hintStyle: const TextStyle(
+                                                color: Colors.white38),
+                                            filled: true,
+                                            fillColor: Colors.white
+                                                .withValues(alpha: 0.13),
+                                            border: WBInsetBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(20),
+                                              borderSide: BorderSide.none,
+                                            ),
+                                            contentPadding:
+                                                const EdgeInsets.symmetric(
+                                              horizontal: 16,
+                                              vertical: 10,
+                                            ),
+                                            isDense: true,
+                                            counterText: _messageController
+                                                        .text.length >
+                                                    1800
+                                                ? '${_messageController.text.length}/2000'
+                                                : '',
+                                            counterStyle: const TextStyle(
+                                                color: Colors.orange,
+                                                fontSize: 12),
+                                          ),
+                                          minLines: 1,
+                                          maxLines: 5,
+                                          textInputAction:
+                                              TextInputAction.newline,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 4),
+
+                                      // ➤ SEND / MIC BUTTON (swap bei Text-Eingabe)
+                                      CompactIconButton(
+                                        icon: _hasText
+                                            ? Icons.send_rounded
+                                            : Icons.mic_none_rounded,
+                                        world: 'energie',
+                                        color: const Color(0xFFA951FB),
+                                        filled: true,
+                                        outlined: false,
+                                        tooltip: _hasText
+                                            ? 'Senden (lange drücken: später senden)'
+                                            : 'Sprachnachricht aufnehmen',
+                                        onPressed: _isSending
+                                            ? null
+                                            : (_hasText
+                                                ? _sendMessage
+                                                : _openVoiceRecorder),
+                                        onLongPress: _hasText
+                                            ? _showScheduleMessageDialog
+                                            : null,
+                                        child: _isSending
+                                            ? const SizedBox(
+                                                width: 18,
+                                                height: 18,
+                                                child:
+                                                    CircularProgressIndicator(
+                                                  color: Colors.white,
+                                                  strokeWidth: 2,
+                                                ),
+                                              )
+                                            : null,
+                                      ),
+                                    ],
+                                  ), // Row Ende
+                              ],
+                            ), // Column (Input Area) Ende
+                          ), // Padding (Input Area) Ende
                         ), // ChatFloatingBar (Input Area) Ende
                     ], // End Column children
                   ), // End Column
