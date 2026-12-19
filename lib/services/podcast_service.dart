@@ -245,10 +245,9 @@ class PodcastService {
     );
   }
 
-  String _safeName(PodcastEpisode e) =>
-      'Weltenbibliothek - ${e.displayTitle}'
-          .replaceAll(RegExp(r'[\\/:*?"<>|]'), '')
-          .trim();
+  String _safeName(PodcastEpisode e) => 'Weltenbibliothek - ${e.displayTitle}'
+      .replaceAll(RegExp(r'[\\/:*?"<>|]'), '')
+      .trim();
 
   // ── admin (worker) ──────────────────────────────────────────────────────
   Future<List<PodcastEpisode>> adminList(String world) async {

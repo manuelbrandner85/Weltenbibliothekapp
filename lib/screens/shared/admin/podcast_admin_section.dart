@@ -279,9 +279,7 @@ class _AdminTile extends StatelessWidget {
             child: Row(children: [
               Text('${e.episodeNo}',
                   style: TextStyle(
-                      color: color,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w300)),
+                      color: color, fontSize: 20, fontWeight: FontWeight.w300)),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -376,7 +374,8 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
   void _addLink() {
     final v = _link.text.trim();
     if (!RegExp(r'^https?://\S{3,}$').hasMatch(v)) {
-      setState(() => _error = 'Bitte einen vollständigen Link mit https:// eingeben.');
+      setState(() =>
+          _error = 'Bitte einen vollständigen Link mit https:// eingeben.');
       return;
     }
     setState(() {
@@ -394,8 +393,8 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
     }
     final first = v.split('\n').first;
     setState(() {
-      _sources.add(PodcastSource(
-          'text', v, first.length > 80 ? '${first.substring(0, 80)} …' : first));
+      _sources.add(PodcastSource('text', v,
+          first.length > 80 ? '${first.substring(0, 80)} …' : first));
       _text.clear();
       _error = null;
     });
@@ -523,7 +522,8 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
             const Text(
                 'Links zu Artikeln oder Texte aus der App einfügen. Die KI hält '
                 'sich an diese Quellen; sie erscheinen in den Shownotes.',
-                style: TextStyle(color: Colors.white54, fontSize: 12, height: 1.4)),
+                style: TextStyle(
+                    color: Colors.white54, fontSize: 12, height: 1.4)),
             const SizedBox(height: 8),
             for (var i = 0; i < _sources.length; i++)
               ListTile(
@@ -777,8 +777,7 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
             'Vertonen')) {
       return;
     }
-    await _run(
-        probe ? 'Hörprobe' : 'Vertonen',
+    await _run(probe ? 'Hörprobe' : 'Vertonen',
         () => _svc.adminAction(_e.id, 'vertonen', body: {'probe': probe}),
         done: probe
             ? 'Hörprobe gestartet – in etwa 10 bis 20 Minuten anhörbar.'
@@ -802,8 +801,10 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
       canPop: !_dirty,
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
-        final leave = await _confirm('Änderungen verwerfen?',
-            'Du hast das Skript geändert und noch nicht gespeichert.', 'Verwerfen');
+        final leave = await _confirm(
+            'Änderungen verwerfen?',
+            'Du hast das Skript geändert und noch nicht gespeichert.',
+            'Verwerfen');
         if (leave && mounted) {
           _dirty = false;
           Navigator.of(context).pop();
@@ -860,12 +861,15 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
               if (!speaking && st != 'freigegeben' && _lines.isNotEmpty) ...[
                 _action(Icons.record_voice_over_rounded, 'Hörprobe erstellen',
                     () => _voice(true)),
-                _action(Icons.graphic_eq_rounded,
+                _action(
+                    Icons.graphic_eq_rounded,
                     (_e.audioUrl ?? '').isEmpty ? 'Vertonen' : 'Neu vertonen',
                     () => _voice(false)),
               ],
               if (speaking)
-                _action(Icons.stop_circle_outlined, 'Vertonung abbrechen',
+                _action(
+                    Icons.stop_circle_outlined,
+                    'Vertonung abbrechen',
                     () => _run('Abbrechen',
                         () => _svc.adminAction(_e.id, 'abbrechen'))),
               if (!speaking &&
@@ -880,13 +884,12 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
                       'Freigeben')) {
                     return;
                   }
-                  await _run('Freigeben',
-                      () => _svc.adminAction(_e.id, 'freigeben'),
+                  await _run(
+                      'Freigeben', () => _svc.adminAction(_e.id, 'freigeben'),
                       done: 'Freigegeben – Nutzer sehen die Folge jetzt.');
                 }, filled: true),
               if (st == 'freigegeben')
-                _action(Icons.visibility_off_rounded, 'Zurückziehen',
-                    () async {
+                _action(Icons.visibility_off_rounded, 'Zurückziehen', () async {
                   if (!await _confirm(
                       'Folge zurückziehen?',
                       'Nutzer sehen die Folge dann nicht mehr. Du kannst sie '
@@ -919,8 +922,8 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
                                   'Neu schreiben')) {
                             return;
                           }
-                          await _run('Neu schreiben',
-                              () => _svc.adminRewrite(_e.id),
+                          await _run(
+                              'Neu schreiben', () => _svc.adminRewrite(_e.id),
                               done: 'Neues Skript ist da.');
                         },
                   icon: Icon(Icons.auto_awesome_rounded, color: c, size: 18),
@@ -945,9 +948,9 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
                     final l = _EditLine(
                         _lines.isEmpty
                             ? speakers.first
-                            : speakers[(speakers.indexOf(_lines.last.speaker) +
-                                    1) %
-                                speakers.length],
+                            : speakers[
+                                (speakers.indexOf(_lines.last.speaker) + 1) %
+                                    speakers.length],
                         '');
                     l.text.addListener(() => _dirty = true);
                     _lines.add(l);
@@ -963,8 +966,8 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 4),
                   child: Text('• ${s.isLink ? s.value : s.title}',
-                      style: const TextStyle(
-                          color: Colors.white54, fontSize: 13)),
+                      style:
+                          const TextStyle(color: Colors.white54, fontSize: 13)),
                 ),
             ],
           ],
@@ -1039,8 +1042,7 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
                 child: SizedBox(
                     width: 14,
                     height: 14,
-                    child: CircularProgressIndicator(
-                        strokeWidth: 2, color: c)),
+                    child: CircularProgressIndicator(strokeWidth: 2, color: c)),
               ),
             Text(_busy ?? (_statusNames[st] ?? st),
                 style: TextStyle(
@@ -1110,8 +1112,8 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
             minLines: 1,
             maxLines: 12,
             style: const TextStyle(color: Colors.white, height: 1.45),
-            decoration: const InputDecoration(
-                isDense: true, border: InputBorder.none),
+            decoration:
+                const InputDecoration(isDense: true, border: InputBorder.none),
           ),
         ]),
       ),
@@ -1135,8 +1137,8 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
               label: Text(label),
               style: OutlinedButton.styleFrom(
                   foregroundColor: widget.color,
-                  side: BorderSide(
-                      color: widget.color.withValues(alpha: 0.45))),
+                  side:
+                      BorderSide(color: widget.color.withValues(alpha: 0.45))),
             );
 
   Widget _label(String t) => Padding(

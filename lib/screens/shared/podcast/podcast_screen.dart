@@ -634,14 +634,15 @@ class _PodcastPlayerScreenState extends State<PodcastPlayerScreen> {
               for (final l in _e.script)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
-                  child: Text.rich(TextSpan(children: [
-                    TextSpan(
-                        text: '${l.speaker}: ',
-                        style: TextStyle(
-                            color: p.withValues(alpha: 0.9),
-                            fontWeight: FontWeight.w600)),
-                    TextSpan(text: l.text),
-                  ]),
+                  child: Text.rich(
+                      TextSpan(children: [
+                        TextSpan(
+                            text: '${l.speaker}: ',
+                            style: TextStyle(
+                                color: p.withValues(alpha: 0.9),
+                                fontWeight: FontWeight.w600)),
+                        TextSpan(text: l.text),
+                      ]),
                       style: const TextStyle(
                           color: Colors.white70, fontSize: 14, height: 1.5)),
                 ),
@@ -688,8 +689,7 @@ class _PodcastPlayerScreenState extends State<PodcastPlayerScreen> {
                             () => _pos = Duration(milliseconds: v.round()))
                         : null,
                     onChangeEnd: _ready && !widget.demo
-                        ? (v) =>
-                            _player.seek(Duration(milliseconds: v.round()))
+                        ? (v) => _player.seek(Duration(milliseconds: v.round()))
                         : null,
                   ),
                 ),
@@ -778,8 +778,7 @@ class _PodcastPlayerScreenState extends State<PodcastPlayerScreen> {
     }
     return OutlinedButton.icon(
       onPressed: widget.demo ? null : _download,
-      icon: Icon(
-          _offline ? Icons.offline_pin_rounded : Icons.download_rounded,
+      icon: Icon(_offline ? Icons.offline_pin_rounded : Icons.download_rounded,
           size: 18),
       label: Text(_offline ? 'Gespeichert' : 'Herunterladen'),
       style: _outline(p),
@@ -813,8 +812,8 @@ class _PodcastPlayerScreenState extends State<PodcastPlayerScreen> {
       );
     }
     return InkWell(
-      onTap: () => launchUrl(Uri.parse(s.value),
-          mode: LaunchMode.externalApplication),
+      onTap: () =>
+          launchUrl(Uri.parse(s.value), mode: LaunchMode.externalApplication),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(children: [

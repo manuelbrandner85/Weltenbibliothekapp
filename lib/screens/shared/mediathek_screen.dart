@@ -160,7 +160,8 @@ class _MediathekScreenState extends State<MediathekScreen> {
         children: [
           _buildEmbeddedHeader(),
           if (_podcast)
-            Expanded(child: PodcastListe(world: widget.world, primary: _primary))
+            Expanded(
+                child: PodcastListe(world: widget.world, primary: _primary))
           else ...[
             _buildSearchBar(),
             if (_chips.isNotEmpty) _buildCategoryChips(),
@@ -236,9 +237,11 @@ class _MediathekScreenState extends State<MediathekScreen> {
             ),
           ),
           const SizedBox(width: 10),
-          _headerSwitch('Videos', !_podcast, () => setState(() => _podcast = false)),
+          _headerSwitch(
+              'Videos', !_podcast, () => setState(() => _podcast = false)),
           const SizedBox(width: 18),
-          _headerSwitch('Podcast', _podcast, () => setState(() => _podcast = true)),
+          _headerSwitch(
+              'Podcast', _podcast, () => setState(() => _podcast = true)),
           const Spacer(),
           Icon(
               _podcast
