@@ -91,12 +91,13 @@ void main() {
           'Angemeldet als Bibliothekar · Root-Admin (Inhaber)');
       expect(adminSignedInLine('mara', 'admin'), 'Angemeldet als mara · Admin');
       expect(adminSignedInLine('', 'moderator'), 'Angemeldet · Moderation');
-      expect(adminSignedInLine(null, 'content_editor'),
-          'Angemeldet · Redaktion');
+      expect(
+          adminSignedInLine(null, 'content_editor'), 'Angemeldet · Redaktion');
     });
 
     test('registry keeps only root_admin accounts, exact names', () {
-      AdminOwnerRegistry.note(username: 'Chef', userId: 'u1', role: 'root_admin');
+      AdminOwnerRegistry.note(
+          username: 'Chef', userId: 'u1', role: 'root_admin');
       AdminOwnerRegistry.note(username: 'Helfer', userId: 'u2', role: 'admin');
       expect(AdminOwnerRegistry.isOwnerName('Chef'), isTrue);
       expect(AdminOwnerRegistry.isOwnerName('chef'), isFalse);

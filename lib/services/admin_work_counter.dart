@@ -85,9 +85,9 @@ class AdminWorkCounter extends ChangeNotifier {
       }(),
       () async {
         try {
-          videos = (await WorldAdminServiceV162.getPendingVideos(
-                  throwOnError: true))
-              .length;
+          videos =
+              (await WorldAdminServiceV162.getPendingVideos(throwOnError: true))
+                  .length;
           anyOk = true;
         } catch (_) {/* offline: keep the last number */}
       }(),

@@ -423,8 +423,8 @@ class AdminProfileRow extends StatelessWidget {
             minVerticalPadding: 12,
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            leading: Icon(Icons.workspace_premium_rounded,
-                color: colors.bright),
+            leading:
+                Icon(Icons.workspace_premium_rounded, color: colors.bright),
             title: const Text('Admin-Bereich',
                 style: TextStyle(
                     color: Colors.white,
@@ -484,8 +484,8 @@ Widget adminCrownPortalPreview({String role = 'root_admin', int count = 7}) {
                   border:
                       Border.all(color: Colors.white.withValues(alpha: 0.10)),
                 ),
-                child: const Icon(Icons.settings,
-                    size: 16, color: Colors.white70),
+                child:
+                    const Icon(Icons.settings, size: 16, color: Colors.white70),
               ),
             ),
           ],

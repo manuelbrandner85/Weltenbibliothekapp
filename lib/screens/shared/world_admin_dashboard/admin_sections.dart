@@ -403,7 +403,8 @@ bool adminSectionAllowed(String key, String? role) {
   if (def == null) return false;
   if (def.visible(role)) return true;
   const twin = {'videos': 'content', 'content': 'videos'};
-  final other = twin[def.key] == null ? null : _findAdminSection(twin[def.key]!);
+  final other =
+      twin[def.key] == null ? null : _findAdminSection(twin[def.key]!);
   return other != null && other.visible(role);
 }
 
