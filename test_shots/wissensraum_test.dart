@@ -189,7 +189,8 @@ void main() {
     await werkstattShot(
         tester,
         'tradition_buddhismus',
-        TraditionScreen(tradition: traditionMitId('buddhismus')!),
+        TraditionScreen(
+            tradition: traditionMitId('buddhismus')!, suche: (_) async => const []),
         height: 2800,
         folder: _ordner);
   });
