@@ -52,14 +52,12 @@ class UrsprungService {
 
     // Admin overrides may be stored under the id of the saved profile,
     // which differs from the device session.
-    if (legacy != null && legacy.isNotEmpty) {
+    // The own profile row (also an older one linked to this sign-in);
+    // the old device id itself is not readable by the app.
+    if (supaId != null && supaId.isNotEmpty) {
       try {
-        final row = await supa
-            .from('profiles')
-            .select('id')
-            .eq('legacy_user_id', legacy)
-            .maybeSingle();
-        final profileId = row?['id'] as String?;
+        final row = await supa.rpc('my_profile');
+        final profileId = row is Map ? row['id'] as String? : null;
         if (profileId != null && profileId.isNotEmpty) {
           candidateIds.add(profileId);
         }

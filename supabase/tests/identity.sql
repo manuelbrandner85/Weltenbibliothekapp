@@ -1,4 +1,4 @@
--- Server identity (v204): own chat messages, XP once, private profile fields.
+-- Server identity (v205): own chat messages, XP once, private profile fields.
 -- Runs in GitHub Actions against an empty test database.
 \set ON_ERROR_STOP on
 DO $$ BEGIN CREATE ROLE anon; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
@@ -30,6 +30,12 @@ CREATE TABLE public.prediction_votes (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(), prediction_id text, user_id uuid,
   legacy_user_id text, vote smallint DEFAULT 1);
 ALTER TABLE public.prediction_votes ENABLE ROW LEVEL SECURITY;
+CREATE TABLE public.notification_queue (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid, legacy_user_id text, title text);
+ALTER TABLE public.notification_queue ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "notif_select_own_invisible" ON public.notification_queue FOR SELECT
+  USING (auth.uid() = user_id OR (legacy_user_id IS NOT NULL AND legacy_user_id IN (
+    SELECT legacy_user_id FROM public.profiles WHERE auth.uid() = id)));
 CREATE POLICY prediction_votes_select_all ON public.prediction_votes FOR SELECT USING (true);
 CREATE POLICY prediction_votes_insert_any ON public.prediction_votes FOR INSERT WITH CHECK (true);
 CREATE POLICY prediction_votes_update_own ON public.prediction_votes FOR UPDATE USING (true) WITH CHECK (true);
@@ -54,8 +60,8 @@ CREATE POLICY profiles_own ON public.profiles FOR UPDATE USING (id = auth.uid())
 \ir ../migrations/20261208_v148_points.sql
 \ir ../migrations/20261219_v190_points_per_world.sql
 -- Every step runs twice, as on each release.
-\ir ../migrations/20261219_v204_server_identity.sql
-\ir ../migrations/20261219_v204_server_identity.sql
+\ir ../migrations/20261219_v205_server_identity.sql
+\ir ../migrations/20261219_v205_server_identity.sql
 
 INSERT INTO public.profiles (id, username, role, full_name, birth_date, legacy_user_id) VALUES
   ('00000000-0000-0000-0000-0000000000a1', 'Anna', 'user', 'Anna Beispiel', '1990-01-02', NULL),
@@ -203,6 +209,30 @@ BEGIN
 END $$;
 RESET ROLE;
 
+-- ── Old device ids stay private, own old rows stay readable ──
+INSERT INTO public.notification_queue (user_id, legacy_user_id, title) VALUES
+  (NULL, 'user_1700000000000_42', 'fuer Ben'),
+  (NULL, 'user_9_other', 'fremd');
+SET ROLE authenticated;
+SET test.uid = '00000000-0000-0000-0000-0000000000b2';
+DO $$
+BEGIN
+  BEGIN
+    PERFORM legacy_user_id FROM public.profiles;
+    RAISE EXCEPTION 'old device ids should be hidden';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  BEGIN
+    PERFORM auth_uid FROM public.profiles;
+    RAISE EXCEPTION 'bound sign-ins should be hidden';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  ASSERT public.my_legacy_user_id() = 'user_1700000000000_42', 'own old id';
+  ASSERT (SELECT count(*) FROM public.notification_queue) = 1, 'own old notifications only';
+  ASSERT (SELECT title FROM public.notification_queue) = 'fuer Ben', 'the right one';
+END $$;
+RESET ROLE;
+
 -- ── Votes and achievements ──
 SET ROLE authenticated;
 SET test.uid = '00000000-0000-0000-0000-0000000000a1';
@@ -240,7 +270,7 @@ BEGIN
     '00000000-0000-0000-0000-0000000000b2', 'vorhang', 'V1', 50) = 0, 'second award is 0';
   ASSERT (SELECT xp FROM public.profiles WHERE id = '00000000-0000-0000-0000-0000000000b2') = before + 50, 'paid once';
   ASSERT public.award_module_xp_once('00000000-0000-0000-0000-0000000000a1',
-    '00000000-0000-0000-0000-0000000000a1', 'vorhang', 'V-OLD', 50) = 0, 'finished before v204';
+    '00000000-0000-0000-0000-0000000000a1', 'vorhang', 'V-OLD', 50) = 0, 'finished before v205';
   PERFORM public.add_skill_xp('00000000-0000-0000-0000-0000000000a1', 'materie', 'recherche', 80);
   PERFORM public.add_skill_xp('00000000-0000-0000-0000-0000000000a1', 'materie', 'recherche', 5000);
   ASSERT (SELECT xp FROM public.user_skill_tree WHERE skill_key = 'recherche') = 180, 'adds up, capped per call';

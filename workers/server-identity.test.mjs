@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { handleChatRoutes, cleanChatText, CHAT_MAX_CHARS, chatModerationAccess } from './src/routes/chat.js';
+import { handleChatRoutes, cleanChatText, CHAT_MAX_CHARS, chatModerationAccess, reservedName } from './src/routes/chat.js';
 import { handlePushRoutes } from './src/routes/push.js';
 import { handleNotificationRoutes } from './src/routes/notifications.js';
 import { handleMediaRoutes, decodeBase64, imageTypeOf, AVATAR_MAX_BYTES } from './src/routes/media.js';
@@ -127,6 +127,27 @@ test('editing someone else\'s message is refused', async () => {
   // The admin flag alone is not enough.
   const flag = await chatModerationAccess(req, ENV, { isAdmin: true }, { user_id: OTHER }, actor, async () => null);
   assert.equal(flag.status, 403);
+});
+
+test('the bot name is not for members', async () => {
+  const f = stubFetch((url, init) => {
+    if (url.includes('/rest/v1/chat_messages') && init.method === 'POST') {
+      return new Response(JSON.stringify([{ id: 'm2', ...JSON.parse(init.body) }]), { status: 201 });
+    }
+    return new Response('[]', { status: 200 });
+  });
+  try {
+    await call(handleChatRoutes, '/api/chat/messages', 'POST', { body: { roomId: 'r', message: 'x nutzt y', userId: 'tool_bot', username: '🤖 Tool-Bot' } });
+    const insert = f.seen.find((s) => s.url.includes('/rest/v1/chat_messages') && s.init.method === 'POST');
+    assert.ok(insert, 'insert sent');
+    const row = JSON.parse(insert.init.body);
+    const r = Array.isArray(row) ? row[0] : row;
+    assert.equal(r.username, 'Anna');
+    assert.equal(r.user_id, ME);
+  } finally { f.restore(); }
+  assert.ok(reservedName('🤖 Tool-Bot'));
+  assert.ok(reservedName('Welten Bibliothek'.replace(' ', '')));
+  assert.ok(!reservedName('Robert'));
 });
 
 // ── Push ─────────────────────────────────────────────────────────────────
@@ -313,6 +334,19 @@ test('profile by name returns private fields only to the owner', async () => {
     const data = await res.json();
     assert.equal(data[0].full_name, 'Anna Muster');
   } finally { g.restore(); }
+});
+
+test('an old profile is not taken over by its device id', async () => {
+  const f = stubFetch((url) => {
+    if (url.includes('legacy_user_id=eq.')) return new Response(JSON.stringify([{ id: OTHER }]), { status: 200 });
+    return new Response('[]', { status: 200 });
+  }, null);
+  try {
+    const res = await call(handleProfileRoutes, '/api/profile/energie', 'POST', { body: { username: 'Ben', legacy_user_id: 'user_1700000000000_42', bio: 'neu' } });
+    assert.equal(res.status, 409);
+    assert.ok(!f.seen.some((s) => s.init.method === 'PATCH'), 'no change to the old row');
+    assert.ok(!f.seen.some((s) => s.init.method === 'POST' && s.url.includes('/rest/v1/profiles')), 'no copy made');
+  } finally { f.restore(); }
 });
 
 test('username change is asked for the own profile only', async () => {

@@ -1,4 +1,4 @@
--- v204: The acting person comes from the sign-in, not from what the phone sends.
+-- v205: The acting person comes from the sign-in, not from what the phone sends.
 -- Idempotent: safe to run several times. No data is deleted.
 --
 --  1. profiles.auth_uid: binds an older profile row (random id) to a sign-in.
@@ -117,9 +117,11 @@ BEGIN
   IF current_user NOT IN ('anon', 'authenticated') THEN
     RETURN NEW;
   END IF;
-  SELECT p.username INTO own FROM public.profiles p
-   WHERE p.id = auth.uid() OR p.auth_uid = auth.uid()
-   ORDER BY (p.id = auth.uid()) DESC LIMIT 1;
+  -- The own row is read through my_profile() (definer), so the private
+  -- columns stay closed to the writer.
+  IF current_user = 'authenticated' THEN
+    own := public.my_profile() ->> 'username';
+  END IF;
   IF own IS NOT NULL AND own !~ '^user_([0-9]+|[0-9a-f]{32})' THEN
     NEW.username := own;
   ELSIF EXISTS (SELECT 1 FROM public.profiles p
@@ -406,8 +408,63 @@ LANGUAGE sql IMMUTABLE SET search_path = '' AS $$
   SELECT ARRAY['full_name', 'first_name', 'last_name', 'birth_date', 'birth_time',
     'birth_place', 'birth_latitude', 'birth_longitude', 'birth_time_unknown',
     'birth_first_name', 'birth_middle_names', 'birth_last_name', 'gender',
-    'timezone_offset_hours', 'email', 'phone']
+    'timezone_offset_hours', 'email', 'phone', 'legacy_user_id', 'auth_uid']
 $$;
+
+-- The own old device id, for policies of other tables that used to read
+-- profiles.legacy_user_id directly (that column is private now).
+CREATE OR REPLACE FUNCTION public.my_legacy_user_id() RETURNS text
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+  SELECT p.legacy_user_id FROM public.profiles p
+  WHERE auth.uid() IS NOT NULL AND (p.id = auth.uid() OR p.auth_uid = auth.uid())
+    AND p.legacy_user_id IS NOT NULL
+  ORDER BY (p.id = auth.uid()) DESC
+  LIMIT 1
+$$;
+REVOKE ALL ON FUNCTION public.my_legacy_user_id() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.my_legacy_user_id() TO authenticated, service_role;
+
+-- Same rules as before (v96, v97), now through the helper.
+DO $$
+BEGIN
+  IF to_regclass('public.notification_queue') IS NOT NULL THEN
+    DROP POLICY IF EXISTS "notif_select_own_invisible" ON public.notification_queue;
+    CREATE POLICY "notif_select_own_invisible" ON public.notification_queue
+      FOR SELECT USING (
+        auth.uid() = user_id
+        OR (legacy_user_id IS NOT NULL AND legacy_user_id = public.my_legacy_user_id()));
+  END IF;
+  IF to_regclass('public.research_documents') IS NOT NULL THEN
+    DROP POLICY IF EXISTS "documents_select_own" ON public.research_documents;
+    CREATE POLICY "documents_select_own" ON public.research_documents
+      FOR SELECT USING (
+        auth.uid() = user_id
+        OR (legacy_user_id IS NOT NULL AND legacy_user_id = public.my_legacy_user_id()));
+  END IF;
+  IF to_regclass('public.investigation_boards') IS NOT NULL THEN
+    DROP POLICY IF EXISTS "boards_select_own" ON public.investigation_boards;
+    CREATE POLICY "boards_select_own" ON public.investigation_boards
+      FOR SELECT USING (
+        auth.uid() = user_id
+        OR (legacy_user_id IS NOT NULL AND legacy_user_id = public.my_legacy_user_id()));
+  END IF;
+END $$;
+
+-- Any other rule that still reads the private columns of profiles directly
+-- is named in the log, so it can be moved to the helpers.
+DO $$
+DECLARE r record;
+BEGIN
+  FOR r IN
+    SELECT schemaname, tablename, policyname FROM pg_policies
+    WHERE schemaname = 'public' AND tablename <> 'profiles'
+      AND (COALESCE(qual, '') || COALESCE(with_check, '')) ~* 'profiles'
+      AND (COALESCE(qual, '') || COALESCE(with_check, '')) ~* '(legacy_user_id|auth_uid|full_name|birth_)'
+      AND (COALESCE(qual, '') || COALESCE(with_check, '')) !~* 'my_legacy_user_id'
+  LOOP
+    RAISE NOTICE 'policy %.% % reads private profile columns', r.schemaname, r.tablename, r.policyname;
+  END LOOP;
+END $$;
 
 -- Run again after adding a column to profiles, so it becomes readable.
 CREATE OR REPLACE FUNCTION public.apply_profile_column_grants() RETURNS void

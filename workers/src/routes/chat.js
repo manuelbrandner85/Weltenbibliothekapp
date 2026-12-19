@@ -44,10 +44,18 @@ export function cleanChatText(raw) {
 }
 
 /** Name a sender may show: the own profile name, or a free name nobody owns. */
+// Names only the server or the team may use (normalised: lower case,
+// letters and digits only).
+const RESERVED_NAME_RE = /(toolbot|weltenbibliothek|admin|moderator|system)/;
+export function reservedName(name) {
+  const plain = String(name || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
+  return plain === 'bot' || RESERVED_NAME_RE.test(plain);
+}
+
 export async function senderName(env, actor, wanted, headers) {
   if (actor.username && !/^user_([0-9]+|[0-9a-f]{32})/.test(actor.username)) return { name: actor.username };
   const name = String(wanted || '').trim().slice(0, 40);
-  if (!name) return { name: actor.username || 'Mitglied' };
+  if (!name || reservedName(name)) return { name: actor.username || 'Mitglied' };
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?username=ilike.${pgValue(name.replace(/[%_*\\]/g, ''))}&select=id&limit=3`, { headers });
     const rows = r.ok ? await r.json().catch(() => []) : null;
@@ -139,8 +147,10 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
           const mediaUrl = typeof rawMedia === 'string' && /^https:\/\//.test(rawMedia) && rawMedia.length <= 600 ? rawMedia : null;
           if (!cleaned.text && !mediaUrl) return errorResponse('Die Nachricht ist leer.', 400);
 
-          // Tool posts keep their fixed bot name, but carry the real sender id.
-          const isToolBot = body.userId === 'tool_bot' || body.user_id === 'tool_bot';
+          // The bot name is only for the team (verified admin headers). For
+          // everybody else a tool post shows the own name.
+          const wantsBot = body.userId === 'tool_bot' || body.user_id === 'tool_bot';
+          const isToolBot = wantsBot && !!(await verifyAdminCaller(request, env).catch(() => null));
           let uname;
           if (isToolBot) {
             uname = '🤖 Tool-Bot';

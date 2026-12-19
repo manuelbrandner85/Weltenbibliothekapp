@@ -8,7 +8,7 @@ import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 export const PUBLIC_PROFILE_COLUMNS = 'id,username,display_name,avatar_url,avatar_emoji,bio,world,role,xp,created_at,last_seen_at,is_banned';
 
 // Fields only the owner sees (B24), the same list as private_profile_columns()
-// in migration v204, plus the internal ids.
+// in migration v205, plus the internal ids.
 export const PRIVATE_PROFILE_FIELDS = [
   'full_name', 'first_name', 'last_name', 'birth_date', 'birth_time', 'birth_place',
   'birth_latitude', 'birth_longitude', 'birth_time_unknown', 'birth_first_name',
@@ -119,8 +119,8 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
           // v5.44.3: InvisibleAuth-User schicken ihre client-generierte ID
           // im Feld 'userId'. Mappe auf profiles.legacy_user_id.
           // A UUID in the body is never trusted: the own profile is found by
-          // the token. A legacy id ('user_<ts>_<rand>') may name the old row
-          // of this device, which is then bound to the token (auth_uid).
+          // the token. A legacy id ('user_<ts>_<rand>') only tells that an
+          // older row exists; it is not taken over (see below).
           const LEGACY_RE = /^user_[0-9a-z_]{4,80}$/i;
           const legacyCandidates = [body.legacy_user_id, body.userId, body.user_id, body.id];
           const legacyUserId = legacyCandidates.find((v) => typeof v === 'string' && LEGACY_RE.test(v)) || null;
@@ -182,25 +182,19 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
           let existing = actor.profile
             ? { id: actor.profile.id, username: actor.profile.username, role: actor.profile.role, legacy_user_id: actor.profile.legacy_user_id }
             : null;
-          let bindLegacy = false;
+          // An old profile row (made before sign-ins, found only by its
+          // device id) is never taken over on the id alone: the id is no
+          // proof. Such a row is linked to the sign-in by the team.
           if (!existing && legacyUserId) {
-            const byLegacy = (cols) => fetch(
-              `${SUPABASE_URL}/rest/v1/profiles?select=${cols}&legacy_user_id=eq.${encodeURIComponent(legacyUserId)}&limit=1`,
+            const lookup = await fetch(
+              `${SUPABASE_URL}/rest/v1/profiles?select=id&legacy_user_id=eq.${encodeURIComponent(legacyUserId)}&limit=1`,
               { headers: { 'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}` } }
-            );
-            let lookup = await byLegacy('id,username,role,legacy_user_id,auth_uid');
-            let canBind = lookup.ok;
-            // Before migration v204 there is no auth_uid column yet.
-            if (!lookup.ok) lookup = await byLegacy('id,username,role,legacy_user_id');
+            ).catch(() => null);
+            if (!lookup || !lookup.ok) return jsonResponse({ success: false, error: 'Speichern ist gerade nicht möglich. Bitte gleich noch einmal.' }, 503);
             const arr = await lookup.json().catch(() => []);
             if (Array.isArray(arr) && arr.length > 0) {
-              // A row already bound to another sign-in is not this caller's.
-              if (arr[0].auth_uid && String(arr[0].auth_uid) !== actor.uid) {
-                return jsonResponse({ success: false, code: 'not_owner',
-                  error: 'Dieses Profil gehört zu einem anderen Gerät.' }, 403);
-              }
-              existing = arr[0];
-              bindLegacy = canBind && !arr[0].auth_uid;
+              return jsonResponse({ success: false, code: 'link_required',
+                error: 'Dein älteres Profil muss einmal vom Team mit diesem Gerät verbunden werden. Bitte melde dich beim Team.' }, 409);
             }
           }
 
@@ -252,7 +246,6 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
             const patchBody = { ...body };
             if (!unnamed || !patchBody.username) delete patchBody.username;
             delete patchBody.legacy_user_id; // legacy_user_id ist auch immutable
-            if (bindLegacy) patchBody.auth_uid = actor.uid;
             const patch = () => fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(existing.id)}`, {
               method: 'PATCH',
               headers: {
@@ -273,7 +266,6 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
           } else {
             // INSERT: neuer User, alles inkl. username erlaubt.
             const insertBody = { ...body, id: actor.uid };
-            if (legacyUserId) insertBody.legacy_user_id = legacyUserId;
             // Neue Profile bekommen explizit role='user'.
             insertBody.role = 'user';
             res = await fetch(`${SUPABASE_URL}/rest/v1/profiles`, {
@@ -462,7 +454,7 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
               'Content-Type': 'application/json',
               'apikey': anonKey,
               'Authorization': authHeader,
-              // Private columns are not readable by app keys (v204).
+              // Private columns are not readable by app keys (v205).
               'Prefer': 'return=minimal,resolution=merge-duplicates',
             },
             body: JSON.stringify(body),

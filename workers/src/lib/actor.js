@@ -14,7 +14,7 @@ function svcHeaders(env) {
 
 /**
  * Profile of a token subject: the row whose id is the subject, otherwise the
- * row bound to it (profiles.auth_uid, migration v204). Null when none.
+ * row bound to it (profiles.auth_uid, migration v205). Null when none.
  */
 export async function profileForUid(env, uid) {
   if (!env.SUPABASE_SERVICE_ROLE_KEY || !UUID_RE.test(String(uid || ''))) return null;
@@ -27,7 +27,7 @@ export async function profileForUid(env, uid) {
   };
   try {
     let rows = await get(`or=(id.eq.${uid},auth_uid.eq.${uid})`, `${PROFILE_COLS},auth_uid`);
-    // Before migration v204 the column auth_uid does not exist yet.
+    // Before migration v205 the column auth_uid does not exist yet.
     if (rows === null) rows = await get(`id=eq.${uid}`, PROFILE_COLS);
     if (!rows || rows.length === 0) return null;
     return rows.find((p) => String(p.id) === uid) || rows[0];
