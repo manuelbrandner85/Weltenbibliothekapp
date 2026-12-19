@@ -34,6 +34,7 @@ import '../services/wb_gender_store.dart';
 import '../widgets/live/wb_call_avatar.dart';
 import '../widgets/wb/wb_remote_picture.dart';
 import '../widgets/admin_dashboard_button.dart';
+import '../widgets/wb/wb_modul_intro.dart';
 
 /// **PROFIL-EINSTELLUNGEN**
 ///
@@ -472,6 +473,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
               MaterialPageRoute(
                   builder: (_) => const CosmicResetRitualScreen())),
         ),
+        const Divider(height: 1, color: Colors.white10),
+        const ModulIntrosResetTile(),
       ]),
     );
   }

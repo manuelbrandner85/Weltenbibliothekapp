@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../core/responsive.dart';
+import '../../data/modul_intros.dart';
+import '../wb/wb_modul_intro.dart';
 
 @immutable
 class WBFloatingNavItem {
@@ -88,6 +90,11 @@ class WBFloatingNav extends StatelessWidget {
                           if (i == activeIndex) return;
                           HapticFeedback.selectionClick();
                           onChanged(i);
+                          // The first tab is the start page, it has no intro.
+                          if (i > 0) {
+                            WbModulIntro.show(context,
+                                modulIntroWayId(world.name, items[i].label));
+                          }
                         },
                       ),
                     ),

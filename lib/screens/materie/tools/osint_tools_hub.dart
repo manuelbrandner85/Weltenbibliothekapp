@@ -6,11 +6,13 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../../data/erklaert/erklaert_modell.dart';
+import '../../../data/modul_intros.dart';
 import '../../../services/frei/frei_links.dart';
 import '../../../services/osint_history_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';
+import '../../../widgets/wb/wb_modul_intro.dart';
 import '../../../widgets/wb/wb_photo_tile.dart';
 import '../../../widgets/wb/wb_tabs.dart';
 import '../../research/document_archive_screen.dart';
@@ -637,6 +639,15 @@ class _MaterieToolHostState extends State<MaterieToolHost> {
     orElse: () => widget.tile.tools.first,
   );
   late Widget _screen = _tool.build(widget.query);
+
+  @override
+  void initState() {
+    super.initState();
+    WbModulIntro.showAfterFrame(
+      context,
+      modulIntroToolId(widget.world.name, widget.tile.tools.first.id),
+    );
+  }
 
   void _select(MaterieTool tool) {
     if (tool == _tool) return;

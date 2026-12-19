@@ -4,12 +4,15 @@
 import 'package:weltenbibliothek/widgets/wb/wb_wide.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../data/modul_intros.dart';
 import '../../screens/materie/kaninchenbau/kaninchenbau_screen.dart';
+import '../../services/modul_intro_service.dart';
 import '../../services/storage_service.dart';
 import '../cinematic/wb_adaptive_backdrop.dart';
 import '../cinematic/wb_glass_app_bar.dart';
 import '../wissen/mentor_begleiter.dart';
 import 'wb_box_decoration.dart';
+import 'wb_modul_intro.dart';
 import 'wb_panel.dart';
 import 'wb_photo_tile.dart';
 
@@ -94,6 +97,13 @@ class _WBWorldHomeState extends State<WBWorldHome> {
   void initState() {
     super.initState();
     _loadName();
+    ModulIntroService.instance.precacheWorld(widget.world.name);
+  }
+
+  /// Opens a way or link, then its intro on top the first time.
+  void _open(String label, VoidCallback onTap) {
+    onTap();
+    WbModulIntro.show(context, modulIntroWayId(widget.world.name, label));
   }
 
   @override
@@ -203,7 +213,7 @@ class _WBWorldHomeState extends State<WBWorldHome> {
           icon: w.icon,
           label: w.label,
           sub: w.sub,
-          onTap: w.onTap,
+          onTap: () => _open(w.label, w.onTap),
         ),
       );
 
@@ -328,7 +338,15 @@ class _WBWorldHomeState extends State<WBWorldHome> {
           const SizedBox(height: 10),
           for (final l in widget.links) ...[
             const Divider(height: 1, color: Color(0x14FFFFFF)),
-            WBLinkRow(link: l, accent: accent),
+            WBLinkRow(
+              link: WBTodayLink(
+                icon: l.icon,
+                label: l.label,
+                sub: l.sub,
+                onTap: () => _open(l.label, l.onTap),
+              ),
+              accent: accent,
+            ),
           ],
         ],
       ),
@@ -444,7 +462,11 @@ class WBWayList extends StatelessWidget {
               icon: w.icon,
               label: w.label,
               sub: w.sub,
-              onTap: w.onTap,
+              onTap: () {
+                w.onTap();
+                WbModulIntro.show(
+                    context, modulIntroWayId(world.name, w.label));
+              },
             ),
         ],
       );

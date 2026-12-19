@@ -2,7 +2,9 @@
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../data/modul_intros.dart';
 import '../../widgets/wb/wb_material_surface.dart';
+import '../../widgets/wb/wb_modul_intro.dart';
 import '../../services/spirit_share.dart';
 import '../../widgets/energie/herkunft_karte.dart';
 import 'spirit_diary_screen.dart';
@@ -35,6 +37,13 @@ class _SpiritToolHostState extends State<SpiritToolHost> {
   final _picture = GlobalKey();
 
   String get _name => kSpiritToolInfo[_title]?.name ?? _title;
+
+  @override
+  void initState() {
+    super.initState();
+    WbModulIntro.showAfterFrame(
+        context, modulIntroSpiritId(spiritToolLeader(widget.title)));
+  }
 
   void _select(String title) {
     if (title == _title) return;
