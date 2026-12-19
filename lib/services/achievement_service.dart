@@ -211,8 +211,6 @@ class AchievementService {
       'app': StorageService().getSpiritProgress().totalPoints,
       'materie': GamificationService().getProgress('materie').totalXp,
       'energie': GamificationService().getProgress('energie').totalXp,
-      'vorhang': GamificationService().getProgress('vorhang').totalXp,
-      'ursprung': GamificationService().getProgress('ursprung').totalXp,
     });
     _userLevel = UserLevel.of(points.total.value);
     points.total.addListener(_onPoints);

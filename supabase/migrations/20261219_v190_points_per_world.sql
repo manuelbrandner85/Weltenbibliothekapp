@@ -3,8 +3,13 @@
 
 -- Which world an event belongs to (NULL = app-wide).
 ALTER TABLE public.point_events ADD COLUMN IF NOT EXISTS world text;
+-- The day the server counted the event. Periods use this, never the day the
+-- phone sent along.
+ALTER TABLE public.point_events ADD COLUMN IF NOT EXISTS counted_on date;
+ALTER TABLE public.point_events ALTER COLUMN counted_on SET DEFAULT current_date;
+UPDATE public.point_events SET counted_on = day WHERE counted_on IS NULL;
 CREATE INDEX IF NOT EXISTS point_events_world_idx
-  ON public.point_events (profile_id, world, day);
+  ON public.point_events (profile_id, world, counted_on);
 
 -- Progress towards achievements, so it survives a new phone.
 CREATE TABLE IF NOT EXISTS public.achievement_progress (
@@ -50,9 +55,9 @@ BEGIN
       "mini_game_champion":30}'::jsonb ->> p_ref)::integer, 0);
     in_world := NULL;
   ELSIF p_kind = 'start' THEN
-    worth := CASE WHEN p_ref IN ('app', 'materie', 'energie', 'vorhang', 'ursprung')
+    worth := CASE WHEN p_ref IN ('app', 'materie', 'energie')
       THEN LEAST(worth, 2000) ELSE 0 END;
-    in_world := CASE WHEN p_ref IN ('materie', 'energie', 'vorhang', 'ursprung') THEN p_ref END;
+    in_world := CASE WHEN p_ref IN ('materie', 'energie') THEN p_ref END;
   ELSIF p_kind IN ('activity', 'once') THEN
     worth := LEAST(worth, CASE p_kind WHEN 'once' THEN 100 ELSE 20 END,
       300 - COALESCE((SELECT sum(points) FROM public.point_events
@@ -63,8 +68,8 @@ BEGIN
     worth := 0;
   END IF;
   IF worth > 0 THEN
-    INSERT INTO public.point_events (profile_id, key, day, points, world)
-    VALUES (me, event_key, on_day, worth, in_world)
+    INSERT INTO public.point_events (profile_id, key, day, points, world, counted_on)
+    VALUES (me, event_key, on_day, worth, in_world, current_date)
     ON CONFLICT DO NOTHING;
     IF NOT FOUND THEN worth := 0; END IF;
   END IF;
@@ -121,10 +126,11 @@ CREATE OR REPLACE FUNCTION public.my_world_stats(p_world text)
 RETURNS jsonb
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
   WITH mine AS (
-    SELECT e.key, e.day, e.points FROM public.point_events e
+    SELECT e.key, COALESCE(e.counted_on, e.day) AS day, e.points,
+      e.key LIKE 'start:%' AS carried FROM public.point_events e
     WHERE e.profile_id = auth.uid() AND e.world = p_world
   ), days AS (
-    SELECT DISTINCT day FROM mine
+    SELECT DISTINCT day FROM mine WHERE NOT carried
   ), run AS (
     -- Days in a row up to today (or yesterday).
     SELECT count(*)::integer AS n FROM (
@@ -136,7 +142,8 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
   )
   SELECT jsonb_build_object(
     'points', COALESCE((SELECT sum(points) FROM mine), 0),
-    'week', COALESCE((SELECT sum(points) FROM mine WHERE day > current_date - 7), 0),
+    'week', COALESCE((SELECT sum(points) FROM mine
+      WHERE NOT carried AND day > current_date - 7), 0),
     'active_days', (SELECT count(*) FROM days),
     'streak', COALESCE((SELECT n FROM run), 0),
     'kinds', COALESCE((
@@ -146,7 +153,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
     'by_day', COALESCE((
       SELECT jsonb_object_agg(day::text, pts) FROM (
         SELECT day, sum(points)::integer AS pts FROM mine
-        WHERE day > current_date - 90 GROUP BY day) d), '{}'::jsonb))
+        WHERE NOT carried AND day > current_date - 90 GROUP BY day) d), '{}'::jsonb))
   WHERE auth.uid() IS NOT NULL
     AND p_world IN ('materie', 'energie', 'vorhang', 'ursprung')
 $$;
@@ -166,7 +173,8 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
         WHEN p_world IS NOT NULL THEN COALESCE((
           SELECT sum(e.points) FROM public.point_events e
           WHERE e.profile_id = p.id AND e.world = p_world
-            AND (p_days IS NULL OR e.day > current_date - p_days)), 0)
+            AND (p_days IS NULL OR (e.key NOT LIKE 'start:%'
+              AND COALESCE(e.counted_on, e.day) > current_date - p_days))), 0)
         WHEN p_days IS NULL THEN COALESCE(p.xp, 0)
         ELSE COALESCE((
           SELECT sum(d.points) FROM public.points_by_day d
