@@ -36,7 +36,11 @@ void main() {
 
   test('line keeps its mood and hides the English marks for listeners', () {
     final l = PodcastLine.listFrom([
-      {'sprecher': 'Lena', 'text': 'Der «Deep State» ist ...', 'gefuehl': 'ernst'},
+      {
+        'sprecher': 'Lena',
+        'text': 'Der «Deep State» ist ...',
+        'gefuehl': 'ernst'
+      },
     ]).single;
     expect(l.mood, 'ernst');
     expect(l.readable, 'Der Deep State ist ...');
