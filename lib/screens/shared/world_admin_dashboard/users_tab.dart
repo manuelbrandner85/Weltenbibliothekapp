@@ -2326,7 +2326,7 @@ Widget adminSameNamePreview() {
   final rows = [
     user('1', 'Lena', 'lena_licht', '2026-12-18T10:00:00Z',
         '2026-12-19T18:00:00Z'),
-    user('3', 'Tom', 'tom_r', '2026-11-02T10:00:00Z', null)),
+    user('3', 'Tom', 'tom_r', '2026-11-02T10:00:00Z', null),
   ];
   return Scaffold(
     backgroundColor: _kAdminBg,
