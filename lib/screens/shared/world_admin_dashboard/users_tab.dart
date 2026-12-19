@@ -2308,3 +2308,45 @@ class _UsersTabState extends State<_UsersTab> {
     );
   }
 }
+
+/// Preview picture of the user list with two accounts sharing one name.
+Widget adminSameNamePreview() {
+  WorldUser user(String id, String name, String handle, String created,
+          String? seen) =>
+      WorldUser(
+        profileId: id,
+        userId: id,
+        username: handle,
+        role: 'user',
+        displayName: name,
+        createdAt: created,
+        world: 'energie',
+        lastSeenAt: seen,
+      );
+  final rows = [
+    user('1', 'Lena', 'lena_licht', '2026-12-18T10:00:00Z',
+        '2026-12-19T18:00:00Z'),
+    user('3', 'Tom', 'tom_r', '2026-11-02T10:00:00Z', null)),
+  ];
+  return Scaffold(
+    backgroundColor: _kAdminBg,
+    body: SafeArea(
+      child: ListView(children: [
+        for (var i = 0; i < rows.length; i++)
+          _UserTile(
+            user: rows[i],
+            isRootAdmin: true,
+            actorRole: 'root_admin',
+            accent: const Color(0xFFD4AF37),
+            accentBright: const Color(0xFFFFE08A),
+            onBan: () {},
+            onUnban: () {},
+            onPromote: () {},
+            onDemote: () {},
+            sameNameCount: i == 0 ? 2 : 0,
+            onShowSameName: () {},
+          ),
+      ]),
+    ),
+  );
+}
