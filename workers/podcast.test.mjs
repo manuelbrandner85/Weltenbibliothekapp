@@ -94,13 +94,33 @@ test('only own storage files are deleted', () => {
   assert.equal(speicherPfad('https://x.supabase.co/storage/v1/object/public/podcast/../avatars/x.mp3'), null);
 });
 
-import { bildAnfrage } from './src/routes/admin/podcast.js';
+import { bildAnfrage, lesePruefung, leseSzene, szenenAnfrage } from './src/routes/admin/podcast.js';
 
-test('cover prompt names the topic and forbids text', () => {
-  const p = bildAnfrage({ world: 'vorhang', topic: 'Poveglia', title: 'Die Insel', summary: 'Spuk' });
-  assert.match(p, /Poveglia/);
-  assert.match(p, /no text/);
-  assert.match(p, /dark cinematic/);
+test('cover prompt never carries the episode title, forbids any writing', () => {
+  const ep = { world: 'vorhang', topic: 'Poveglia', title: 'Die verfluchte Insel', summary: 'Spuk' };
+  const ohne = bildAnfrage(ep);
+  assert.match(ohne, /Poveglia/);
+  assert.ok(!ohne.includes('Die verfluchte Insel'));
+  assert.match(ohne, /no letters/);
+  assert.match(ohne, /dark cinematic/);
+  const mit = bildAnfrage(ep, 'An abandoned island hospital at dusk seen from a small boat, fog over the lagoon.');
+  assert.match(mit, /abandoned island hospital/);
+  assert.match(szenenAnfrage(ep)[1].content, /Die verfluchte Insel/);
+});
+
+test('scene answer loses sentences that ask for writing', () => {
+  const s = leseSzene('"An old stone tower on a cliff above a stormy sea, seen from below at dusk, wet rocks. ' +
+    'A sign with the title of the episode hangs on the door."');
+  assert.match(s, /stone tower/);
+  assert.ok(!/sign|title/i.test(s));
+  assert.equal(leseSzene('Too short.'), null);
+});
+
+test('picture check answer is read strictly', () => {
+  assert.deepEqual(lesePruefung('Sure: {"text": false, "fits": true}'), { schrift: false, passt: true });
+  assert.deepEqual(lesePruefung('{"text": true, "fits": true}'), { schrift: true, passt: true });
+  assert.equal(lesePruefung('yes'), null);
+  assert.equal(lesePruefung('{"text": "no"}'), null);
 });
 
 import { EIGENE_STIMMEN, passendesFormat } from './src/lib/podcast.js';
