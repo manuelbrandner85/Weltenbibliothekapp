@@ -115,7 +115,9 @@ class KapitelScreen extends StatelessWidget {
         WrKopf(foto: e.foto, text: e.einleitung, hoehe: 150),
         Text(e.titel,
             style: const TextStyle(
-                color: Colors.white, fontSize: 24, fontWeight: FontWeight.w600)),
+                color: Colors.white,
+                fontSize: 24,
+                fontWeight: FontWeight.w600)),
         Text(e.zeitraum, style: wrLeise),
         const SizedBox(height: 16),
         for (final z in zeilen)
@@ -136,7 +138,8 @@ class KapitelScreen extends StatelessWidget {
               child: TextButton.icon(
                 onPressed: () => Navigator.of(context).pushReplacement(
                     MaterialPageRoute<void>(
-                        builder: (_) => KapitelScreen(index: index - 1, bilder: bilder))),
+                        builder: (_) =>
+                            KapitelScreen(index: index - 1, bilder: bilder))),
                 icon: const Icon(Icons.arrow_back_rounded),
                 label: Text(epochen[index - 1].titel,
                     maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -147,7 +150,8 @@ class KapitelScreen extends StatelessWidget {
               child: TextButton.icon(
                 onPressed: () => Navigator.of(context).pushReplacement(
                     MaterialPageRoute<void>(
-                        builder: (_) => KapitelScreen(index: index + 1, bilder: bilder))),
+                        builder: (_) =>
+                            KapitelScreen(index: index + 1, bilder: bilder))),
                 icon: const Icon(Icons.arrow_forward_rounded),
                 label: Text(epochen[index + 1].titel,
                     maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -218,7 +222,8 @@ class _EintragKarte extends StatelessWidget {
               const SizedBox(height: 4),
               Text(eintrag.kurz, style: wrText),
               const SizedBox(height: 4),
-              const Text('Aus der Zeitleiste der Welt Ursprung', style: wrLeise),
+              const Text('Aus der Zeitleiste der Welt Ursprung',
+                  style: wrLeise),
             ]),
           ),
           const Icon(Icons.chevron_right_rounded, color: Colors.white38),
@@ -260,7 +265,8 @@ class _OriginalBildAnsichtState extends State<OriginalBildAnsicht> {
 }
 
 class OriginalBildMitNachweis extends StatelessWidget {
-  const OriginalBildMitNachweis({super.key, required this.bild, this.hoehe = 220});
+  const OriginalBildMitNachweis(
+      {super.key, required this.bild, this.hoehe = 220});
   final OriginalBild bild;
   final double hoehe;
 

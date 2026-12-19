@@ -30,7 +30,8 @@ List<SuchTreffer> wissensraumTreffer() => [
         SuchTreffer(
           id: 'kapitel/${epochen[i].id}',
           titel: epochen[i].titel,
-          untertitel: 'Geschichtsbuch · Kapitel ${i + 1} · ${epochen[i].zeitraum}',
+          untertitel:
+              'Geschichtsbuch · Kapitel ${i + 1} · ${epochen[i].zeitraum}',
           welt: 'ursprung',
           worte: epochen[i].einleitung,
           oeffnen: _seite(() => KapitelScreen(index: i)),
@@ -49,7 +50,8 @@ List<SuchTreffer> wissensraumTreffer() => [
         SuchTreffer(
           id: 'tradition/${t.id}',
           titel: t.name,
-          untertitel: 'Spirituelle Weltbibliothek · ${t.werke.length} Schriften',
+          untertitel:
+              'Spirituelle Weltbibliothek · ${t.werke.length} Schriften',
           welt: t.welt,
           worte: '${t.einfuehrung} ${t.werke.map((w) => w.titel).join(' ')}',
           oeffnen: _seite(() => TraditionScreen(tradition: t)),

@@ -35,7 +35,10 @@ Color wrHell(String welt) =>
 const wrText = TextStyle(color: Colors.white70, fontSize: 15.5, height: 1.5);
 const wrLeise = TextStyle(color: Colors.white54, fontSize: 13.5, height: 1.4);
 const wrTitel = TextStyle(
-    color: Colors.white, fontSize: 17, fontWeight: FontWeight.w600, height: 1.3);
+    color: Colors.white,
+    fontSize: 17,
+    fontWeight: FontWeight.w600,
+    height: 1.3);
 
 /// Photo at the top of a room with a short line under it.
 class WrKopf extends StatelessWidget {

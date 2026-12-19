@@ -482,8 +482,11 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
               context,
               MaterialPageRoute(
                 builder: (_) => RatDerVierScreen(
-                  frage: _messages.lastWhere((m) => m.role == 'user',
-                      orElse: () => MentorChatMessage(role: 'user', content: '')).content,
+                  frage: _messages
+                      .lastWhere((m) => m.role == 'user',
+                          orElse: () =>
+                              MentorChatMessage(role: 'user', content: ''))
+                      .content,
                 ),
               ),
             ),

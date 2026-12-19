@@ -38,10 +38,14 @@ AppSuche _suche() => AppSuche([
         name: 'Test',
         icon: Icons.search,
         eintraege: () => [
-          _t('a', 'Pyramiden von Gizeh', 'materie', 'Grabmal Pharao Cheops Kalkstein'),
-          _t('b', 'Pyramidentexte', 'ursprung', 'Sprueche Pharao Unas Grabkammer Kalkstein'),
-          _t('c', 'Energie der Pyramiden', 'energie', 'Pyramidenform Meditation Cheops'),
-          _t('d', 'Freimaurer und Pyramide', 'vorhang', 'Dollarschein Auge Pyramide Cheops'),
+          _t('a', 'Pyramiden von Gizeh', 'materie',
+              'Grabmal Pharao Cheops Kalkstein'),
+          _t('b', 'Pyramidentexte', 'ursprung',
+              'Sprueche Pharao Unas Grabkammer Kalkstein'),
+          _t('c', 'Energie der Pyramiden', 'energie',
+              'Pyramidenform Meditation Cheops'),
+          _t('d', 'Freimaurer und Pyramide', 'vorhang',
+              'Dollarschein Auge Pyramide Cheops'),
           _t('e', 'Meditation im Alltag', 'energie', 'Atmung Ruhe Achtsamkeit'),
           _t('f', 'Mondlandung', 'materie', 'Apollo Raumfahrt Armstrong'),
           _t('g', 'Ohne Welt', '', 'Pyramiden Cheops'),
@@ -112,7 +116,8 @@ void main() {
       // Opening a branch tried before goes there again.
       s.oeffne('Larry Fink');
       expect(s.knoten, hasLength(4));
-      expect(s.kinder(s.start.id).map((k) => k.thema), ['Larry Fink', 'Vanguard']);
+      expect(
+          s.kinder(s.start.id).map((k) => k.thema), ['Larry Fink', 'Vanguard']);
     });
 
     test('sources: web pages only, no duplicates, limited', () {
@@ -130,11 +135,14 @@ void main() {
       expect(q, hasLength(12));
     });
 
-    test('a trail survives saving and loading, notes and sources included', () async {
+    test('a trail survives saving and loading, notes and sources included',
+        () async {
       SharedPreferences.setMockInitialValues({});
       final s = KbSpur.neu('MK Ultra');
       final k = s.oeffne('CIA', grund: 'Aus dem Netzwerk');
-      k.quellen = [const SpurQuelle('Akte', 'https://www.cia.gov/readingroom/')];
+      k.quellen = [
+        const SpurQuelle('Akte', 'https://www.cia.gov/readingroom/')
+      ];
       k.notiz = 'Freigegebene Akten von 1977';
       expect(await KbSpurSpeicher.sichern(s), isTrue);
       final alle = await KbSpurSpeicher.alle();
@@ -144,7 +152,8 @@ void main() {
       expect(l.aktuell.thema, 'CIA');
       expect(l.aktuell.quellen.single.url, 'https://www.cia.gov/readingroom/');
       expect(l.aktuell.notiz, 'Freigegebene Akten von 1977');
-      expect(l.alsText(), contains('Quelle: Akte https://www.cia.gov/readingroom/'));
+      expect(l.alsText(),
+          contains('Quelle: Akte https://www.cia.gov/readingroom/'));
       await KbSpurSpeicher.loeschen(l.id);
       expect(await KbSpurSpeicher.alle(), isEmpty);
     });
@@ -156,7 +165,8 @@ void main() {
 
     test('broken stored data is ignored', () {
       expect(KbSpur.fromJson({'knoten': 'kaputt'}), isNull);
-      expect(SpurQuelle.fromJson({'t': 'x', 'u': 'file:///etc/passwd'}), isNull);
+      expect(
+          SpurQuelle.fromJson({'t': 'x', 'u': 'file:///etc/passwd'}), isNull);
     });
   });
 
@@ -170,7 +180,8 @@ void main() {
       for (var i = 0; i < MentorWeg.grenze + 5; i++) {
         await MentorWeg.merken(welt: 'materie', titel: 'Seite $i');
       }
-      await MentorWeg.merken(welt: 'ursprung', titel: 'Seite 3', art: 'gefragt');
+      await MentorWeg.merken(
+          welt: 'ursprung', titel: 'Seite 3', art: 'gefragt');
       final l = MentorWeg.schritte.value;
       expect(l, hasLength(MentorWeg.grenze));
       expect(l.first.titel, 'Seite 3');
@@ -184,7 +195,8 @@ void main() {
       await MentorWeg.merken(welt: 'mars', titel: 'Unbekannte Welt');
       expect(MentorWeg.schritte.value.first.welt, '');
       await MentorWeg.entfernen(MentorWeg.schritte.value.first);
-      expect(MentorWeg.schritte.value.map((s) => s.titel), ['Symbol-Lexikon: Auge']);
+      expect(MentorWeg.schritte.value.map((s) => s.titel),
+          ['Symbol-Lexikon: Auge']);
       await MentorWeg.setzeAn(false);
       expect(MentorWeg.schritte.value, isEmpty);
       await MentorWeg.merken(welt: 'vorhang', titel: 'Wird nicht gemerkt');
@@ -255,7 +267,8 @@ void main() {
               'imageinfo': [
                 {
                   'thumburl': 'https://upload.wikimedia.org/zwei.jpg',
-                  'descriptionurl': 'https://commons.wikimedia.org/wiki/File:Zwei.jpg',
+                  'descriptionurl':
+                      'https://commons.wikimedia.org/wiki/File:Zwei.jpg',
                   'extmetadata': {
                     'Artist': {'value': '<a href="x">Unbekannt</a>'},
                     'LicenseShortName': {'value': 'CC BY-SA 4.0'},
@@ -294,14 +307,18 @@ void main() {
     test('ages are read from the origin texts', () {
       int? j(String s) => alterAus(s)?.jahr;
       expect(j('Altes Ägypten, seit etwa 3000 v. Chr.'), -3000);
-      expect(j('Ägypten, Große Sphinx von Gizeh, 26. Jahrhundert v. Chr.'), -2550);
+      expect(
+          j('Ägypten, Große Sphinx von Gizeh, 26. Jahrhundert v. Chr.'), -2550);
       expect(j('Westeuropa, 12. Jahrhundert'), 1150);
       expect(j('Kongo, etwa 20.000 Jahre alt'), -18000);
       expect(j('Mesopotamien, 3. Jahrtausend v. Chr.'), -2500);
-      expect(j('Altes Ägypten, Amulette seit dem späten 3. Jahrtausend v. Chr.'), -2200);
+      expect(
+          j('Altes Ägypten, Amulette seit dem späten 3. Jahrtausend v. Chr.'),
+          -2200);
       expect(j('Japan, Shogune der Edo-Zeit, 1603 bis 1868'), 1603);
       expect(j('Griechische Planetenzeichen der Spätantike'), 400);
-      expect(alterAus('Griechische Planetenzeichen der Spätantike')!.genau, isFalse);
+      expect(alterAus('Griechische Planetenzeichen der Spätantike')!.genau,
+          isFalse);
       expect(j('Ghana, Akan'), isNull);
       expect(const SymbolAlter(-3000, true).text, 'um 3000 v. Chr.');
       expect(const SymbolAlter(-18000, true).text, 'um 18.000 v. Chr.');
@@ -309,18 +326,35 @@ void main() {
 
     test('a family follows links both ways, oldest member is the root', () {
       const a = Symbolzeichen(
-          id: 'a', name: 'Kreuz', gruppe: 'g', kultur: SymbolKultur.christentum,
-          herkunft: 'Christentum, seit dem 4. Jahrhundert', bedeutung: 'Glaube',
+          id: 'a',
+          name: 'Kreuz',
+          gruppe: 'g',
+          kultur: SymbolKultur.christentum,
+          herkunft: 'Christentum, seit dem 4. Jahrhundert',
+          bedeutung: 'Glaube',
           aehnlich: ['b']);
       const b = Symbolzeichen(
-          id: 'b', name: 'Anch', gruppe: 'g', kultur: SymbolKultur.aegypten,
-          herkunft: 'Altes Ägypten, seit etwa 3000 v. Chr.', bedeutung: 'Leben');
+          id: 'b',
+          name: 'Anch',
+          gruppe: 'g',
+          kultur: SymbolKultur.aegypten,
+          herkunft: 'Altes Ägypten, seit etwa 3000 v. Chr.',
+          bedeutung: 'Leben');
       const c = Symbolzeichen(
-          id: 'c', name: 'Sonnenrad', gruppe: 'g', kultur: SymbolKultur.nordeuropa,
-          herkunft: 'Bronzezeit', bedeutung: 'Sonne', aehnlich: ['a']);
+          id: 'c',
+          name: 'Sonnenrad',
+          gruppe: 'g',
+          kultur: SymbolKultur.nordeuropa,
+          herkunft: 'Bronzezeit',
+          bedeutung: 'Sonne',
+          aehnlich: ['a']);
       const d = Symbolzeichen(
-          id: 'd', name: 'Fremd', gruppe: 'g', kultur: SymbolKultur.china,
-          herkunft: 'China', bedeutung: 'x');
+          id: 'd',
+          name: 'Fremd',
+          gruppe: 'g',
+          kultur: SymbolKultur.china,
+          herkunft: 'China',
+          bedeutung: 'x');
       final dna = SymbolDna.von(b, lexikon: const [a, b, c, d]);
       expect(dna.glieder.map((g) => g.symbol.id), ['b', 'a', 'c']);
       expect(dna.glieder[2].ueber?.id, 'a');
@@ -397,8 +431,10 @@ void main() {
         for (final w in t.werke) {
           final ziele = [w.buch, w.alt, w.nr, w.url].where((x) => x != null);
           expect(ziele, hasLength(1), reason: w.titel);
-          if (w.buch != null) expect(buchMitId(w.buch!), isNotNull, reason: w.buch);
-          if (w.alt != null) expect(altesWerk(w.alt!), isNotNull, reason: w.alt);
+          if (w.buch != null)
+            expect(buchMitId(w.buch!), isNotNull, reason: w.buch);
+          if (w.alt != null)
+            expect(altesWerk(w.alt!), isNotNull, reason: w.alt);
           if (w.nr != null) {
             expect(_verifiziertGutenberg, contains(w.nr), reason: w.titel);
             expect(w.sprache, isNotEmpty);
@@ -416,7 +452,8 @@ void main() {
       final t = wissensraumTreffer();
       final ids = t.map((x) => x.id).toList();
       expect(ids.toSet(), hasLength(ids.length));
-      expect(ids.where((i) => i.startsWith('raum/')), hasLength(wissensRaeume.length));
+      expect(ids.where((i) => i.startsWith('raum/')),
+          hasLength(wissensRaeume.length));
       expect(ids, contains('kapitel/antike'));
       expect(ids, contains('tradition/buddhismus'));
       expect(raeumeFuer('energie').first.welten, contains('energie'));

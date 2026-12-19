@@ -238,7 +238,8 @@ class _UniversumScreenState extends State<UniversumScreen> {
       padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
       child: Row(children: [
         Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(e.treffer.titel,
                 style: const TextStyle(color: Colors.white, fontSize: 15.5)),
             const SizedBox(height: 2),

@@ -38,7 +38,8 @@ class WeltbibliothekScreen extends StatelessWidget {
           for (final t in spirituelleTraditionen)
             WrKarte(
               welt: t.welt,
-              onTap: () => wrOeffne<void>(context, TraditionScreen(tradition: t)),
+              onTap: () =>
+                  wrOeffne<void>(context, TraditionScreen(tradition: t)),
               child: Row(children: [
                 Expanded(
                   child: Column(
@@ -46,7 +47,8 @@ class WeltbibliothekScreen extends StatelessWidget {
                       children: [
                         Text(t.name, style: wrTitel),
                         const SizedBox(height: 2),
-                        Text('${t.wo} · ${t.werke.length} '
+                        Text(
+                            '${t.wo} · ${t.werke.length} '
                             '${t.werke.length == 1 ? 'Werk' : 'Werke'}',
                             style: wrLeise),
                       ]),
@@ -108,7 +110,9 @@ class _TraditionScreenState extends State<TraditionScreen> {
       children: [
         Text(_t.name,
             style: const TextStyle(
-                color: Colors.white, fontSize: 26, fontWeight: FontWeight.w600)),
+                color: Colors.white,
+                fontSize: 26,
+                fontWeight: FontWeight.w600)),
         Text(_t.wo, style: wrLeise),
         const SizedBox(height: 10),
         Text(_t.einfuehrung, style: wrText),
@@ -128,10 +132,13 @@ class _TraditionScreenState extends State<TraditionScreen> {
           WrKarte(
             welt: _t.welt,
             onTap: () => _oeffne(w),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(w.titel,
                   style: const TextStyle(
-                      color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600)),
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600)),
               const SizedBox(height: 4),
               Text(w.text, style: wrText),
               const SizedBox(height: 6),
@@ -154,15 +161,16 @@ class _TraditionScreenState extends State<TraditionScreen> {
           WrWeiter(
             icon: Icons.search_rounded,
             text: 'Mehr freie Bücher bei Project Gutenberg suchen',
-            onTap: () => setState(() =>
-                _mehr = (widget.suche ?? FreiQuellenService.instance.gutenberg)(_t.suche)),
+            onTap: () => setState(() => _mehr = (widget.suche ??
+                FreiQuellenService.instance.gutenberg)(_t.suche)),
           )
         else
           FutureBuilder<List<FreiTreffer>>(
             future: _mehr,
             builder: (context, s) {
               if (s.connectionState != ConnectionState.done) {
-                return const Text('Project Gutenberg wird gefragt ...', style: wrLeise);
+                return const Text('Project Gutenberg wird gefragt ...',
+                    style: wrLeise);
               }
               if (s.hasError) {
                 return const WrHinweis('Project Gutenberg antwortet gerade '

@@ -31,7 +31,9 @@ class SpurQuelle {
 /// Only web pages are kept as sources.
 bool erlaubteUrl(String url) {
   final u = Uri.tryParse(url.trim());
-  return u != null && (u.scheme == 'https' || u.scheme == 'http') && u.host.isNotEmpty;
+  return u != null &&
+      (u.scheme == 'https' || u.scheme == 'http') &&
+      u.host.isNotEmpty;
 }
 
 /// Sources of one step: web pages only, no duplicates, at most [hoechstens].
@@ -42,7 +44,8 @@ List<SpurQuelle> quellenListe(Iterable<SpurQuelle> roh, {int hoechstens = 12}) {
     final url = q.url.trim();
     if (!erlaubteUrl(url) || !gesehen.add(url)) continue;
     final titel = q.titel.trim().isEmpty ? Uri.parse(url).host : q.titel.trim();
-    out.add(SpurQuelle(titel.length > 140 ? titel.substring(0, 140) : titel, url));
+    out.add(
+        SpurQuelle(titel.length > 140 ? titel.substring(0, 140) : titel, url));
     if (out.length >= hoechstens) break;
   }
   return out;
@@ -77,7 +80,8 @@ class SpurKnoten {
         if (eltern != null) 'eltern': eltern,
         'zeit': zeit.toIso8601String(),
         if (grund.isNotEmpty) 'grund': grund,
-        if (quellen.isNotEmpty) 'quellen': [for (final q in quellen) q.toJson()],
+        if (quellen.isNotEmpty)
+          'quellen': [for (final q in quellen) q.toJson()],
         if (notiz.isNotEmpty) 'notiz': notiz,
       };
 

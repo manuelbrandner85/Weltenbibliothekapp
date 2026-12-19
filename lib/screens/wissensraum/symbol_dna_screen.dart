@@ -42,13 +42,16 @@ class SymbolDnaScreen extends StatelessWidget {
         ),
         Text(symbol.name,
             style: const TextStyle(
-                color: Colors.white, fontSize: 26, fontWeight: FontWeight.w600)),
+                color: Colors.white,
+                fontSize: 26,
+                fontWeight: FontWeight.w600)),
         const SizedBox(height: 4),
         Text('${symbol.kultur.label} · ${symbol.herkunft}', style: wrLeise),
         const SizedBox(height: 14),
         Row(children: [
           _Zahl('${dna.glieder.length}', 'Zeichen in der Familie'),
-          _Zahl('${kulturen.length}', kulturen.length == 1 ? 'Kultur' : 'Kulturen'),
+          _Zahl('${kulturen.length}',
+              kulturen.length == 1 ? 'Kultur' : 'Kulturen'),
           _Zahl(wurzel?.alter?.text ?? 'unbekannt', 'älteste Spur'),
         ]),
         const SizedBox(height: 16),
@@ -66,29 +69,33 @@ class SymbolDnaScreen extends StatelessWidget {
           const SizedBox(height: 8),
           for (var i = 0; i < linie.length; i++)
             IntrinsicHeight(
-              child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                SizedBox(
-                  width: 92,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 14, right: 8),
-                    child: Text(linie[i].alter!.text,
-                        textAlign: TextAlign.right,
-                        style: TextStyle(
-                            color: gold, fontSize: 12.5, fontWeight: FontWeight.w600)),
-                  ),
-                ),
-                SizedBox(
-                  width: 18,
-                  child: CustomPaint(
-                    painter: _Strich(
-                      farbe: gold,
-                      oben: i > 0,
-                      unten: i < linie.length - 1,
+              child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(
+                      width: 92,
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 14, right: 8),
+                        child: Text(linie[i].alter!.text,
+                            textAlign: TextAlign.right,
+                            style: TextStyle(
+                                color: gold,
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600)),
+                      ),
                     ),
-                  ),
-                ),
-                Expanded(child: _GliedKarte(glied: linie[i])),
-              ]),
+                    SizedBox(
+                      width: 18,
+                      child: CustomPaint(
+                        painter: _Strich(
+                          farbe: gold,
+                          oben: i > 0,
+                          unten: i < linie.length - 1,
+                        ),
+                      ),
+                    ),
+                    Expanded(child: _GliedKarte(glied: linie[i])),
+                  ]),
             ),
         ],
         const SizedBox(height: 12),
@@ -98,32 +105,40 @@ class SymbolDnaScreen extends StatelessWidget {
           for (final e in kulturen.entries)
             WrKarte(
               welt: 'vorhang',
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(e.key.label,
-                    style: TextStyle(
-                        color: gold, fontSize: 15.5, fontWeight: FontWeight.w600)),
-                for (final g in e.value)
-                  InkWell(
-                    onTap: () => _detail(context, g.symbol),
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Text.rich(TextSpan(children: [
-                        TextSpan(
-                            text: '${g.symbol.name}: ',
-                            style: const TextStyle(
-                                color: Colors.white, fontWeight: FontWeight.w600)),
-                        TextSpan(text: g.symbol.bedeutung),
-                      ]), style: wrText),
-                    ),
-                  ),
-              ]),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(e.key.label,
+                        style: TextStyle(
+                            color: gold,
+                            fontSize: 15.5,
+                            fontWeight: FontWeight.w600)),
+                    for (final g in e.value)
+                      InkWell(
+                        onTap: () => _detail(context, g.symbol),
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text.rich(
+                              TextSpan(children: [
+                                TextSpan(
+                                    text: '${g.symbol.name}: ',
+                                    style: const TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w600)),
+                                TextSpan(text: g.symbol.bedeutung),
+                              ]),
+                              style: wrText),
+                        ),
+                      ),
+                  ]),
             ),
         ],
         if (dna.glieder.length > 1) ...[
           const SizedBox(height: 12),
           const Text('Stammbaum der Verwandtschaft', style: wrTitel),
           const SizedBox(height: 4),
-          const Text('Welches Zeichen über welches verwandt ist', style: wrLeise),
+          const Text('Welches Zeichen über welches verwandt ist',
+              style: wrLeise),
           const SizedBox(height: 8),
           for (final g in dna.glieder)
             Padding(
@@ -131,8 +146,12 @@ class SymbolDnaScreen extends StatelessWidget {
               child: InkWell(
                 onTap: () => _detail(context, g.symbol),
                 child: Row(children: [
-                  Icon(g.tiefe == 0 ? Icons.hub_rounded : Icons.chevron_right_rounded,
-                      size: 18, color: g.tiefe == 0 ? gold : Colors.white38),
+                  Icon(
+                      g.tiefe == 0
+                          ? Icons.hub_rounded
+                          : Icons.chevron_right_rounded,
+                      size: 18,
+                      color: g.tiefe == 0 ? gold : Colors.white38),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -156,8 +175,8 @@ class SymbolDnaScreen extends StatelessWidget {
         WrWeiter(
           icon: Icons.account_tree_rounded,
           text: 'Ursprung mit Bildern aus Wikidata ansehen',
-          onTap: () =>
-              wrOeffne<void>(context, SymbolUrsprungScreen(symbol: symbol.name)),
+          onTap: () => wrOeffne<void>(
+              context, SymbolUrsprungScreen(symbol: symbol.name)),
         ),
       ],
     );
@@ -177,7 +196,9 @@ class _Zahl extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(wert,
               style: const TextStyle(
-                  color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600)),
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600)),
           Text(text, style: wrLeise),
         ]),
       );

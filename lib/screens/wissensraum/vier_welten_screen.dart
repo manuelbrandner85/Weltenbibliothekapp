@@ -222,7 +222,8 @@ class _VierWeltenScreenState extends State<VierWeltenScreen> {
           const Icon(Icons.hub_rounded, color: Colors.white70),
           const SizedBox(width: 12),
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('„${l.titel}“ mit vier Blicken', style: wrTitel),
               const SizedBox(height: 2),
               const Text('Von der Redaktion geschrieben, je Welt ein Text',
@@ -262,8 +263,8 @@ class _VierWeltenScreenState extends State<VierWeltenScreen> {
               width: 7,
               height: 7,
               margin: const EdgeInsets.only(right: 1),
-              decoration: BoxDecoration(
-                  color: wrWeltFarben[w], shape: BoxShape.circle),
+              decoration:
+                  BoxDecoration(color: wrWeltFarben[w], shape: BoxShape.circle),
             ),
         ]),
       );
@@ -281,13 +282,12 @@ class _VierWeltenScreenState extends State<VierWeltenScreen> {
         const SizedBox(height: 6),
         if (eigene.isEmpty)
           const Text('In dieser Welt steht dazu noch nichts.', style: wrLeise),
-        for (final e in eigene)
-          _EintragZeile(e),
+        for (final e in eigene) _EintragZeile(e),
         if (bib == null && !_bibFehler.contains(w))
           const Padding(
             padding: EdgeInsets.only(top: 6),
-            child: Text('Die Bibliothek sucht nach Bedeutung ...',
-                style: wrLeise),
+            child:
+                Text('Die Bibliothek sucht nach Bedeutung ...', style: wrLeise),
           ),
         if (_bibFehler.contains(w))
           const WrHinweis('Die Bibliothek antwortet gerade nicht. Oben steht '

@@ -18,20 +18,74 @@ const weltenReihe = ['materie', 'energie', 'vorhang', 'ursprung'];
 
 /// Words that say where something stands, not what it is about.
 const _ortWorte = {
-  'materie', 'energie', 'vorhang', 'ursprung', 'lektion', 'lektionen',
-  'lehre', 'symbol', 'symbole', 'zeitleiste', 'akte', 'akten', 'buch',
-  'band', 'kapitel', 'werkzeug', 'seite', 'thema', 'erklaert', 'wissen',
-  'heute', 'immer', 'viele', 'einen', 'einem', 'einer', 'seine', 'ihre',
-  'ihren', 'seinen', 'diesem', 'dieses', 'jahr', 'jahre', 'jahren', 'gibt',
-  'wurde', 'werden', 'wird', 'sein', 'sind', 'auch', 'noch', 'schon', 'nur',
-  'sehr', 'kann', 'koennen', 'zwei', 'drei', 'erste', 'ersten', 'ohne',
-  'dann', 'denn', 'weil', 'wenn', 'also', 'doch', 'heisst', 'steht', 'zeigt',
+  'materie',
+  'energie',
+  'vorhang',
+  'ursprung',
+  'lektion',
+  'lektionen',
+  'lehre',
+  'symbol',
+  'symbole',
+  'zeitleiste',
+  'akte',
+  'akten',
+  'buch',
+  'band',
+  'kapitel',
+  'werkzeug',
+  'seite',
+  'thema',
+  'erklaert',
+  'wissen',
+  'heute',
+  'immer',
+  'viele',
+  'einen',
+  'einem',
+  'einer',
+  'seine',
+  'ihre',
+  'ihren',
+  'seinen',
+  'diesem',
+  'dieses',
+  'jahr',
+  'jahre',
+  'jahren',
+  'gibt',
+  'wurde',
+  'werden',
+  'wird',
+  'sein',
+  'sind',
+  'auch',
+  'noch',
+  'schon',
+  'nur',
+  'sehr',
+  'kann',
+  'koennen',
+  'zwei',
+  'drei',
+  'erste',
+  'ersten',
+  'ohne',
+  'dann',
+  'denn',
+  'weil',
+  'wenn',
+  'also',
+  'doch',
+  'heisst',
+  'steht',
+  'zeigt',
 };
 
 /// One entry of the app with the words that describe it.
 class IndexEintrag {
-  IndexEintrag(this.quelle, this.quelleName, this.treffer, this.worte,
-      this.titelWorte);
+  IndexEintrag(
+      this.quelle, this.quelleName, this.treffer, this.worte, this.titelWorte);
 
   /// Id of the search source, together with [treffer].id the address that
   /// opens the entry again (see AppSuche.oeffne).
@@ -248,8 +302,10 @@ class WeltenIndex {
     final liste = [
       for (final p in wo.entries)
         if (p.value.length >= 2)
-          Bruecke(p.key,
-              [for (final w in weltenReihe) if (p.value.contains(w)) w]),
+          Bruecke(p.key, [
+            for (final w in weltenReihe)
+              if (p.value.contains(w)) w
+          ]),
     ]..sort((a, b) {
         final c = b.welten.length.compareTo(a.welten.length);
         return c != 0 ? c : gewicht(b.wort).compareTo(gewicht(a.wort));

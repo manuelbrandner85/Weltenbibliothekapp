@@ -794,7 +794,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
     if (_stack.isNotEmpty) _spurQuellen(_stack.last);
     _spurSichern();
     final ziel = await Navigator.of(context).push<SpurKnoten>(
-      MaterialPageRoute(builder: (_) => KbSpurScreen(spur: spur, waehlen: true)),
+      MaterialPageRoute(
+          builder: (_) => KbSpurScreen(spur: spur, waehlen: true)),
     );
     if (ziel == null || !mounted) return;
     // Dig on at the chosen step; the tree keeps its way from the start.

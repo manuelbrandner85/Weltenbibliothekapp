@@ -62,8 +62,7 @@ String sparqlFuerHost(String host) {
   final seiten = [
     for (final s in ['https', 'http'])
       for (final w in ['www.', ''])
-        for (final ende in ['/', ''])
-          '<$s://$w$h$ende>',
+        for (final ende in ['/', '']) '<$s://$w$h$ende>',
   ].join(' ');
   return 'SELECT ?item ?itemLabel ?itemDescription ?ownerLabel ?countryLabel '
       '?inception WHERE { VALUES ?site { $seiten } ?item wdt:P856 ?site . '
@@ -115,7 +114,8 @@ List<Herausgeber> herausgeberAusSparql(Object? json) {
         id: id,
         name: '${daten[id]!['name']}'.isEmpty ? id : '${daten[id]!['name']}',
         beschreibung: '${daten[id]!['beschreibung']}',
-        eigentuemer: List.unmodifiable(daten[id]!['eigentuemer'] as List<String>),
+        eigentuemer:
+            List.unmodifiable(daten[id]!['eigentuemer'] as List<String>),
         land: '${daten[id]!['land']}',
         gegruendet: '${daten[id]!['gegruendet']}',
       ),
@@ -138,7 +138,8 @@ List<Herausgeber> herausgeberAusSuche(Object? json) {
 }
 
 class WahrheitslaborService {
-  WahrheitslaborService({http.Client? client}) : _client = client ?? http.Client();
+  WahrheitslaborService({http.Client? client})
+      : _client = client ?? http.Client();
   static final instance = WahrheitslaborService();
 
   final http.Client _client;
@@ -148,7 +149,9 @@ class WahrheitslaborService {
   };
 
   Future<Object?> _json(Uri u) async {
-    final r = await _client.get(u, headers: _kopf).timeout(const Duration(seconds: 20));
+    final r = await _client
+        .get(u, headers: _kopf)
+        .timeout(const Duration(seconds: 20));
     if (r.statusCode != 200) throw Exception('HTTP ${r.statusCode}');
     return jsonDecode(utf8.decode(r.bodyBytes));
   }
@@ -170,13 +173,14 @@ class WahrheitslaborService {
     return _suche(q);
   }
 
-  Future<List<Herausgeber>> _suche(String name) async =>
-      herausgeberAusSuche(await _json(Uri.https('www.wikidata.org', '/w/api.php', {
+  Future<List<Herausgeber>> _suche(String name) async => herausgeberAusSuche(
+              await _json(Uri.https('www.wikidata.org', '/w/api.php', {
         'action': 'wbsearchentities',
         'search': name,
         'language': 'de',
         'uselang': 'de',
         'limit': '3',
         'format': 'json',
-      }))).toList();
+      })))
+          .toList();
 }

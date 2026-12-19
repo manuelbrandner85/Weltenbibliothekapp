@@ -32,12 +32,13 @@ class SymbolAlter {
 int _zahl(String s) => int.parse(s.replaceAll('.', ''));
 
 final _jahreAlt = RegExp(r'(\d{1,3}(?:\.\d{3})+|\d+)\s+Jahre alt');
-final _jahrtausend =
-    RegExp(r'(früh\w*|spät\w*|frühe\w*|späte\w*)?\s*(\d{1,2})\.\s*Jahrtausend\w*(\s*v\.\s*Chr\.)?');
-final _jahrhundert =
-    RegExp(r'(\d{1,2})\.\s*(?:bis\s*\d{1,2}\.\s*)?Jahrhundert\w*(\s*v\.\s*Chr\.)?');
+final _jahrtausend = RegExp(
+    r'(früh\w*|spät\w*|frühe\w*|späte\w*)?\s*(\d{1,2})\.\s*Jahrtausend\w*(\s*v\.\s*Chr\.)?');
+final _jahrhundert = RegExp(
+    r'(\d{1,2})\.\s*(?:bis\s*\d{1,2}\.\s*)?Jahrhundert\w*(\s*v\.\s*Chr\.)?');
 final _vorChr = RegExp(r'(\d{1,3}(?:\.\d{3})+|\d{2,5})\s*v\.\s*Chr\.');
-final _nachChr = RegExp(r'(?<![\d.])(1\d{3}|20[0-2]\d|[3-9]\d{2})(?![\d.]|\s*v\.)');
+final _nachChr =
+    RegExp(r'(?<![\d.])(1\d{3}|20[0-2]\d|[3-9]\d{2})(?![\d.]|\s*v\.)');
 
 const _woerter = <String, int>{
   'altsteinzeit': -30000,
@@ -79,7 +80,11 @@ SymbolAlter? alterAus(String text) {
     final vor = m.group(3) != null;
     final art = (m.group(1) ?? '').toLowerCase();
     // Start, middle or end of the millennium.
-    final anteil = art.startsWith('früh') ? 0.0 : art.startsWith('spät') ? 0.8 : 0.5;
+    final anteil = art.startsWith('früh')
+        ? 0.0
+        : art.startsWith('spät')
+            ? 0.8
+            : 0.5;
     final jahr = vor
         ? -((n * 1000) - (anteil * 1000)).round()
         : ((n - 1) * 1000 + anteil * 1000).round();

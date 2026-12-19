@@ -58,8 +58,11 @@ const _kopf = {'User-Agent': 'Weltenbibliothek-App/7 (Bildungs-App)'};
 @visibleForTesting
 String ohneHtml(String s) {
   var t = s
-      .replaceAll(RegExp(r'<span style="display: ?none;?">.*?</span>', dotAll: true), '')
-      .replaceAll(RegExp(r'<div style="display: ?none;?">.*?</div>', dotAll: true), '')
+      .replaceAll(
+          RegExp(r'<span style="display: ?none;?">.*?</span>', dotAll: true),
+          '')
+      .replaceAll(
+          RegExp(r'<div style="display: ?none;?">.*?</div>', dotAll: true), '')
       .replaceAll(RegExp(r'<[^>]+>'), ' ')
       .replaceAll('&amp;', '&')
       .replaceAll('&quot;', '"')
@@ -96,21 +99,25 @@ List<OriginalBild> bilderAusAntwort(Object? json) {
   final seiten = (json['query'] as Map?)?['pages'];
   if (seiten is! Map) return const [];
   final liste = seiten.values.whereType<Map>().toList()
-    ..sort((a, b) => ((a['index'] as num?) ?? 0).compareTo((b['index'] as num?) ?? 0));
+    ..sort((a, b) =>
+        ((a['index'] as num?) ?? 0).compareTo((b['index'] as num?) ?? 0));
   final out = <OriginalBild>[];
   for (final p in liste) {
     final info = (p['imageinfo'] as List?)?.whereType<Map>().firstOrNull;
     if (info == null) continue;
     final bild = '${info['thumburl'] ?? info['url'] ?? ''}';
     if (!bild.startsWith('https://')) continue;
-    final meta = info['extmetadata'] is Map ? info['extmetadata'] as Map : const {};
+    final meta =
+        info['extmetadata'] is Map ? info['extmetadata'] as Map : const {};
     String wert(String k) =>
         ohneHtml('${(meta[k] is Map ? (meta[k] as Map)['value'] : '') ?? ''}');
-    final datei = '${p['title'] ?? ''}'.replaceFirst(RegExp('^(File|Datei):'), '');
+    final datei =
+        '${p['title'] ?? ''}'.replaceFirst(RegExp('^(File|Datei):'), '');
     out.add(OriginalBild(
       datei: datei,
       bild: bild,
-      seite: '${info['descriptionurl'] ?? 'https://commons.wikimedia.org/wiki/File:${Uri.encodeComponent(datei)}'}',
+      seite:
+          '${info['descriptionurl'] ?? 'https://commons.wikimedia.org/wiki/File:${Uri.encodeComponent(datei)}'}',
       titel: wert('ObjectName').isEmpty
           ? datei.replaceAll(RegExp(r'\.[a-zA-Z]+$'), '').replaceAll('_', ' ')
           : wert('ObjectName'),
@@ -125,7 +132,8 @@ List<OriginalBild> bilderAusAntwort(Object? json) {
 const _metaFelder = 'Artist|LicenseShortName|ObjectName|DateTimeOriginal';
 
 class OriginalBildService {
-  OriginalBildService._({http.Client? client}) : _client = client ?? http.Client();
+  OriginalBildService._({http.Client? client})
+      : _client = client ?? http.Client();
   static final instance = OriginalBildService._();
 
   @visibleForTesting
@@ -137,7 +145,9 @@ class OriginalBildService {
   final _suchen = <String, Future<List<OriginalBild>>>{};
 
   Future<Object?> _json(Uri u) async {
-    final r = await _client.get(u, headers: _kopf).timeout(const Duration(seconds: 15));
+    final r = await _client
+        .get(u, headers: _kopf)
+        .timeout(const Duration(seconds: 15));
     if (r.statusCode != 200) throw Exception('HTTP ${r.statusCode}');
     return jsonDecode(utf8.decode(r.bodyBytes));
   }
@@ -176,10 +186,12 @@ class OriginalBildService {
       });
 
   /// Public-domain pictures on Commons for an English search.
-  Future<List<OriginalBild>> gemeinfreieBilder(String suche, {int anzahl = 12}) =>
+  Future<List<OriginalBild>> gemeinfreieBilder(String suche,
+          {int anzahl = 12}) =>
       _suchen.putIfAbsent('$suche|$anzahl', () async {
         try {
-          final j = await _json(Uri.https('commons.wikimedia.org', '/w/api.php', {
+          final j =
+              await _json(Uri.https('commons.wikimedia.org', '/w/api.php', {
             'action': 'query',
             'generator': 'search',
             'gsrsearch': '$suche haswbstatement:P6216=Q19652',

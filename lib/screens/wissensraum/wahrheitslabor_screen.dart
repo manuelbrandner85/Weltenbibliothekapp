@@ -66,7 +66,8 @@ class _Schritt<T> {
 }
 
 class WahrheitslaborScreen extends StatefulWidget {
-  const WahrheitslaborScreen({super.key, this.aussage, this.quelle, this.dienste});
+  const WahrheitslaborScreen(
+      {super.key, this.aussage, this.quelle, this.dienste});
 
   final String? aussage;
   final String? quelle;
@@ -273,7 +274,8 @@ class _WahrheitslaborScreenState extends State<WahrheitslaborScreen> {
             const SizedBox(width: 8),
             Expanded(
                 child: Text(text,
-                    style: const TextStyle(color: Colors.white70, fontSize: 14))),
+                    style:
+                        const TextStyle(color: Colors.white70, fontSize: 14))),
           ]),
         ),
       );
@@ -281,8 +283,10 @@ class _WahrheitslaborScreenState extends State<WahrheitslaborScreen> {
   List<Widget> _werInhalt() {
     if (_gepruefteQuelle.isEmpty) {
       return const [
-        Text('Keine Quelle angegeben. Trage oben einen Link oder einen Namen '
-            'ein, um zu sehen, wer dahintersteht.', style: wrLeise),
+        Text(
+            'Keine Quelle angegeben. Trage oben einen Link oder einen Namen '
+            'ein, um zu sehen, wer dahintersteht.',
+            style: wrLeise),
       ];
     }
     final liste = _wer.daten;
@@ -290,22 +294,28 @@ class _WahrheitslaborScreenState extends State<WahrheitslaborScreen> {
     return [
       ..._laeuft(_wer),
       if (liste != null && liste.isEmpty)
-        const Text('Zu dieser Quelle gibt es keinen Eintrag bei Wikidata. Das '
+        const Text(
+            'Zu dieser Quelle gibt es keinen Eintrag bei Wikidata. Das '
             'heißt nicht, dass sie unseriös ist, nur dass sie dort nicht '
-            'beschrieben ist.', style: wrText),
+            'beschrieben ist.',
+            style: wrText),
       for (final h in liste ?? const <Herausgeber>[])
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(h.name,
                 style: const TextStyle(
-                    color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600)),
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600)),
             if (h.beschreibung.isNotEmpty) Text(h.beschreibung, style: wrText),
             Text(
               [
                 if (h.land.isNotEmpty) 'Land: ${h.land}',
                 if (h.gegruendet.isNotEmpty) 'gegründet ${h.gegruendet}',
-                if (h.eigentuemer.isNotEmpty) 'gehört: ${h.eigentuemer.join(', ')}',
+                if (h.eigentuemer.isNotEmpty)
+                  'gehört: ${h.eigentuemer.join(', ')}',
               ].join(' · '),
               style: wrLeise,
             ),
@@ -316,8 +326,12 @@ class _WahrheitslaborScreenState extends State<WahrheitslaborScreen> {
         _link(
             'Archivkopie der Seite${kopie.zeit == null ? '' : ' vom ${kopie.zeit!.day}.${kopie.zeit!.month}.${kopie.zeit!.year}'} (Wayback Machine)',
             kopie.url),
-      if (_kopie.fertig && kopie == null && _kopie.fehler == null && hostAus(_gepruefteQuelle) != null)
-        const Text('Von dieser Seite gibt es noch keine Archivkopie.', style: wrLeise),
+      if (_kopie.fertig &&
+          kopie == null &&
+          _kopie.fehler == null &&
+          hostAus(_gepruefteQuelle) != null)
+        const Text('Von dieser Seite gibt es noch keine Archivkopie.',
+            style: wrLeise),
       if (_kopie.fehler != null) WrHinweis(_kopie.fehler!),
     ];
   }
@@ -325,7 +339,8 @@ class _WahrheitslaborScreenState extends State<WahrheitslaborScreen> {
   Widget _check(FactCheck c) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(c.claim, style: wrText, maxLines: 3, overflow: TextOverflow.ellipsis),
+          Text(c.claim,
+              style: wrText, maxLines: 3, overflow: TextOverflow.ellipsis),
           Text(
               '${c.publisher}: ${c.verdict}${c.date == null ? '' : ' · ${c.date}'}',
               style: wrLeise),
@@ -338,21 +353,26 @@ class _WahrheitslaborScreenState extends State<WahrheitslaborScreen> {
     return [
       ..._laeuft(_pruef),
       if (p != null && p.pro.isEmpty && p.contra.isEmpty && p.open.isEmpty)
-        const Text('Dazu gibt es noch keine veröffentlichte Prüfung. Das ist '
-            'kein Beleg, weder dafür noch dagegen.', style: wrText),
+        const Text(
+            'Dazu gibt es noch keine veröffentlichte Prüfung. Das ist '
+            'kein Beleg, weder dafür noch dagegen.',
+            style: wrText),
       if (p != null && p.contra.isNotEmpty) ...[
         Text('Spricht dagegen (${p.contra.length})',
-            style: TextStyle(color: wrHell('vorhang'), fontWeight: FontWeight.w600)),
+            style: TextStyle(
+                color: wrHell('vorhang'), fontWeight: FontWeight.w600)),
         for (final c in p.contra) _check(c),
       ],
       if (p != null && p.pro.isNotEmpty) ...[
         Text('Spricht dafür (${p.pro.length})',
-            style: TextStyle(color: wrHell('ursprung'), fontWeight: FontWeight.w600)),
+            style: TextStyle(
+                color: wrHell('ursprung'), fontWeight: FontWeight.w600)),
         for (final c in p.pro) _check(c),
       ],
       if (p != null && p.open.isNotEmpty) ...[
         const Text('Teils, unklar oder ohne Kontext',
-            style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w600)),
+            style:
+                TextStyle(color: Colors.white70, fontWeight: FontWeight.w600)),
         for (final c in p.open) _check(c),
       ],
     ];
@@ -381,7 +401,8 @@ class _WahrheitslaborScreenState extends State<WahrheitslaborScreen> {
     final f = _techniken?.findings ?? const <Finding>[];
     if (f.isEmpty) {
       return const [
-        Text('Im Wortlaut fallen keine typischen Mittel der Beeinflussung '
+        Text(
+            'Im Wortlaut fallen keine typischen Mittel der Beeinflussung '
             'auf. Das sagt nichts darüber, ob der Inhalt stimmt.',
             style: wrText),
       ];
@@ -390,10 +411,13 @@ class _WahrheitslaborScreenState extends State<WahrheitslaborScreen> {
       for (final x in f)
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('${x.technique.name} (${x.hits.length}× im Text)',
                 style: const TextStyle(
-                    color: Colors.white, fontSize: 15.5, fontWeight: FontWeight.w600)),
+                    color: Colors.white,
+                    fontSize: 15.5,
+                    fontWeight: FontWeight.w600)),
             Text(x.technique.explain, style: wrText),
             Text('So schützt du dich: ${x.technique.protect}', style: wrLeise),
           ]),
@@ -410,8 +434,10 @@ class _WahrheitslaborScreenState extends State<WahrheitslaborScreen> {
       if (e != null && e.isNotEmpty) ...[
         SelectableText(e, style: wrText),
         const SizedBox(height: 4),
-        const Text('Einschätzung der KI der Weltenbibliothek anhand der '
-            'Bibliothek. Prüfe sie an den Quellen oben.', style: wrLeise),
+        const Text(
+            'Einschätzung der KI der Weltenbibliothek anhand der '
+            'Bibliothek. Prüfe sie an den Quellen oben.',
+            style: wrLeise),
       ],
     ];
   }

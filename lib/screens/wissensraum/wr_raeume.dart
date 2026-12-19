@@ -67,7 +67,15 @@ final wissensRaeume = <WissensRaum>[
     foto: 'assets/images/tools/intro_neu.webp',
     welten: const [],
     seite: () => const RatDerVierScreen(),
-    worte: const ['mentor', 'ki', 'frage', 'forscher', 'heiler', 'stratege', 'alchemist'],
+    worte: const [
+      'mentor',
+      'ki',
+      'frage',
+      'forscher',
+      'heiler',
+      'stratege',
+      'alchemist'
+    ],
   ),
   WissensRaum(
     id: 'spuren',
@@ -94,7 +102,13 @@ final wissensRaeume = <WissensRaum>[
     foto: 'assets/images/tools/ursprung_zeitleiste.webp',
     welten: const ['ursprung', 'materie'],
     seite: () => const GeschichtsbuchScreen(),
-    worte: const ['geschichte', 'epochen', 'antike', 'mittelalter', 'zeitalter'],
+    worte: const [
+      'geschichte',
+      'epochen',
+      'antike',
+      'mittelalter',
+      'zeitalter'
+    ],
   ),
   WissensRaum(
     id: 'archiv',
@@ -103,7 +117,13 @@ final wissensRaeume = <WissensRaum>[
     foto: 'assets/images/tools/materie_freie_kultur.webp',
     welten: const ['ursprung', 'materie'],
     seite: () => const ArchivMenschheitScreen(),
-    worte: const ['gemeinfrei', 'original', 'commons', 'internet archive', 'gutenberg'],
+    worte: const [
+      'gemeinfrei',
+      'original',
+      'commons',
+      'internet archive',
+      'gutenberg'
+    ],
   ),
   WissensRaum(
     id: 'weltbibliothek',
@@ -112,7 +132,15 @@ final wissensRaeume = <WissensRaum>[
     foto: 'assets/images/tools/vorhang_lernen.webp',
     welten: const ['energie', 'ursprung'],
     seite: () => const WeltbibliothekScreen(),
-    worte: const ['heilige schriften', 'religion', 'veden', 'koran', 'bibel', 'tao', 'buddha'],
+    worte: const [
+      'heilige schriften',
+      'religion',
+      'veden',
+      'koran',
+      'bibel',
+      'tao',
+      'buddha'
+    ],
   ),
 ];
 

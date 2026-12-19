@@ -19,7 +19,8 @@ import '../../data/wissensraum/epochen.dart';
 import '../../services/frei/frei_quellen.dart';
 import '../../services/wissensraum/original_bild.dart';
 import '../../widgets/wb/wb_world_home.dart';
-import '../materie/tools/frei/frei_ui.dart' show FreiTrefferKarte, freiAusfallText;
+import '../materie/tools/frei/frei_ui.dart'
+    show FreiTrefferKarte, freiAusfallText;
 import 'geschichtsbuch_screen.dart';
 import 'wr_stil.dart';
 
@@ -158,8 +159,7 @@ class _ArchivMenschheitScreenState extends State<ArchivMenschheitScreen> {
           decoration: InputDecoration(
             hintText: 'Eingrenzen, zum Beispiel ein Ort (englisch)',
             hintStyle: const TextStyle(color: Colors.white38),
-            prefixIcon:
-                const Icon(Icons.search_rounded, color: Colors.white54),
+            prefixIcon: const Icon(Icons.search_rounded, color: Colors.white54),
             filled: true,
             fillColor: const Color(0xFF15161A),
             border: OutlineInputBorder(
@@ -183,7 +183,8 @@ class _ArchivMenschheitScreenState extends State<ArchivMenschheitScreen> {
         const Text('Wikimedia Commons, nur Dateien mit dem Vermerk gemeinfrei',
             style: wrLeise),
         const SizedBox(height: 8),
-        if (bilder == null) const Text('Bilder werden gesucht ...', style: wrLeise),
+        if (bilder == null)
+          const Text('Bilder werden gesucht ...', style: wrLeise),
         if (_bilderFehler)
           const WrHinweis('Wikimedia Commons antwortet gerade nicht. Bitte '
               'später noch einmal versuchen.'),
@@ -200,7 +201,8 @@ class _ArchivMenschheitScreenState extends State<ArchivMenschheitScreen> {
                   Text(b.titel,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: Colors.white, fontSize: 15)),
+                      style:
+                          const TextStyle(color: Colors.white, fontSize: 15)),
                   const SizedBox(height: 8),
                   OriginalBildMitNachweis(bild: b, hoehe: 200),
                 ],
@@ -211,7 +213,8 @@ class _ArchivMenschheitScreenState extends State<ArchivMenschheitScreen> {
         const Text('Internet Archive und Project Gutenberg, frei zu lesen',
             style: wrLeise),
         const SizedBox(height: 8),
-        if (texte == null) const Text('Schriften werden gesucht ...', style: wrLeise),
+        if (texte == null)
+          const Text('Schriften werden gesucht ...', style: wrLeise),
         if (ausfall != null) WrHinweis(ausfall),
         if (texte != null && texte.treffer.isEmpty && ausfall == null)
           const WrHinweis('Keine freien Schriften zu dieser Suche.'),
