@@ -581,8 +581,8 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
           icon: Icons.emoji_events_rounded,
           title: 'Live-Quiz',
           onClose: close,
-          child:
-              LiveQuizPanel(show: LiveShowService.instance, world: widget.world),
+          child: LiveQuizPanel(
+              show: LiveShowService.instance, world: widget.world),
         ),
       'fakten' => LivePanelFrame(
           world: widget.world,
