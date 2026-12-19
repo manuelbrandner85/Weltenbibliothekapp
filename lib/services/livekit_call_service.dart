@@ -40,6 +40,7 @@ import 'voice_session_service.dart';
 import 'live_audio_state.dart';
 import 'live_foreground.dart';
 import 'live_tools.dart';
+import 'live_show_service.dart';
 import 'live_tools_service.dart';
 
 /// Verbindungs-Phasen — granular damit die UI passende Indicator zeigen kann.
@@ -767,6 +768,8 @@ class LiveKitCallService extends ChangeNotifier {
           lp2.identity,
           token: () => _currentToken,
         );
+        // Questions, question of the show, pin, quiz and welcome.
+        LiveShowService.instance.attachRoom(room, lp2.identity, world);
       }
 
       // 🔁 Bundle 3.1: Token-Refresh-Loop starten — verhindert Auth-Verlust
@@ -860,6 +863,8 @@ class LiveKitCallService extends ChangeNotifier {
             '${event.participant.identity} (${event.participant.name})');
       }
       LiveToolsService.instance.onParticipantJoined(event.participant.identity);
+      LiveShowService.instance.onParticipantJoined(
+          event.participant.identity, event.participant.name);
       notifyListeners();
     });
     listener.on<ParticipantDisconnectedEvent>((event) {
@@ -868,6 +873,7 @@ class LiveKitCallService extends ChangeNotifier {
             '👤 LiveKit: participant left — ${event.participant.identity}');
       }
       LiveToolsService.instance.onParticipantLeft(event.participant.identity);
+      LiveShowService.instance.onParticipantLeft(event.participant.identity);
       notifyListeners();
     });
     // Track-Events damit UI auf Cam-On/Off + Audio reagiert
@@ -985,6 +991,10 @@ class LiveKitCallService extends ChangeNotifier {
         // Hand queue, board, votes, checking and reading together.
         if (type == liveToolType) {
           LiveToolsService.instance.handleIncomingData(data, event.participant);
+          return;
+        }
+        if (type == liveShowType) {
+          LiveShowService.instance.handleIncomingData(data, event.participant);
           return;
         }
         // 💬 In-Call-Chat-Event
@@ -1123,6 +1133,7 @@ class LiveKitCallService extends ChangeNotifier {
     // 💬 In-Call-Chat vom Raum trennen
     InCallChatService.instance.detachRoom();
     LiveToolsService.instance.detachRoom();
+    LiveShowService.instance.detachRoom();
     // 🔊 B10.8: AudioFeedback-Service trennen
     AudioFeedbackService.instance.detachRoom();
     // 🎤 Voice-Session beenden (Live-Banner + Push)

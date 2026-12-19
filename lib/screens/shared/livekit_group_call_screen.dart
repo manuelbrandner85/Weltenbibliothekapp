@@ -11,6 +11,8 @@
 ///   - `_StatusView` — Connecting / Error / Disconnected State
 library;
 
+import '../../services/live_show_service.dart';
+import '../../widgets/live/live_show_panels.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
@@ -507,6 +509,11 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
                     tools: LiveToolsService.instance,
                     onOpen: () => _openTool('people'),
                   ),
+                  LiveShowOverlay(
+                    show: LiveShowService.instance,
+                    world: widget.world,
+                    onOpenQuiz: () => _openTool('quiz'),
+                  ),
                 ],
                 Expanded(child: _buildBody(state, svc, accent)),
                 _ControlBar(
@@ -560,6 +567,22 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
             world: widget.world,
             sources: false,
           ),
+        ),
+      'fragen' => LivePanelFrame(
+          world: widget.world,
+          icon: Icons.forum_rounded,
+          title: 'Fragerunde',
+          onClose: close,
+          child: LiveQuestionsPanel(
+              show: LiveShowService.instance, world: widget.world),
+        ),
+      'quiz' => LivePanelFrame(
+          world: widget.world,
+          icon: Icons.emoji_events_rounded,
+          title: 'Live-Quiz',
+          onClose: close,
+          child:
+              LiveQuizPanel(show: LiveShowService.instance, world: widget.world),
         ),
       'fakten' => LivePanelFrame(
           world: widget.world,
