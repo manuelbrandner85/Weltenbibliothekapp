@@ -1298,7 +1298,9 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
           ),
           child: Text(worldLabel,
               style: TextStyle(
-                  color: worldColor, fontSize: 12, fontWeight: FontWeight.bold)),
+                  color: worldColor,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold)),
         ),
         const SizedBox(width: 8),
         if (age != null)

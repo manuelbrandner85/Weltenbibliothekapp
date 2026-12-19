@@ -614,20 +614,23 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
         child: Column(children: [
           Row(children: [
-            GestureDetector(behavior: HitTestBehavior.opaque, 
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
               onTap: () => Navigator.pop(context),
-              child: Padding(padding: const EdgeInsets.all(2), child: Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.white.withValues(alpha: 0.08),
-                  border:
-                      Border.all(color: Colors.white.withValues(alpha: 0.15)),
-                ),
-                child: const Icon(Icons.arrow_back_ios_new,
-                    color: Colors.white70, size: 16),
-              )),
+              child: Padding(
+                  padding: const EdgeInsets.all(2),
+                  child: Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.white.withValues(alpha: 0.08),
+                      border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.15)),
+                    ),
+                    child: const Icon(Icons.arrow_back_ios_new,
+                        color: Colors.white70, size: 16),
+                  )),
             ),
             const SizedBox(width: 12),
             const Expanded(

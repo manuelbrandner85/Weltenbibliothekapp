@@ -571,20 +571,24 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
                     ],
                   ),
                 ),
-                GestureDetector(behavior: HitTestBehavior.opaque, 
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
                   onTap: () => _toggle(p.id),
-                  child: Padding(padding: const EdgeInsets.all(2), child: Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: done ? _accentLight : Colors.transparent,
-                      border: Border.all(color: _accentLight, width: 2),
-                    ),
-                    child: done
-                        ? const Icon(Icons.check, color: Colors.white, size: 20)
-                        : null,
-                  )),
+                  child: Padding(
+                      padding: const EdgeInsets.all(2),
+                      child: Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: done ? _accentLight : Colors.transparent,
+                          border: Border.all(color: _accentLight, width: 2),
+                        ),
+                        child: done
+                            ? const Icon(Icons.check,
+                                color: Colors.white, size: 20)
+                            : null,
+                      )),
                 ),
               ],
             ),

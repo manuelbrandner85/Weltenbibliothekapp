@@ -164,10 +164,13 @@ function onYouTubeIframeAPIReady() {
                   ),
                 ),
                 if (widget.onClose != null)
-                  GestureDetector(behavior: HitTestBehavior.opaque, 
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
                     onTap: widget.onClose,
-                    child: Padding(padding: const EdgeInsets.all(15), child: const Icon(Icons.close,
-                        color: Colors.white54, size: 18)),
+                    child: Padding(
+                        padding: const EdgeInsets.all(15),
+                        child: const Icon(Icons.close,
+                            color: Colors.white54, size: 18)),
                   ),
               ],
             ),

@@ -629,8 +629,8 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
           const Text(
               'Du kannst die App schließen. Claude arbeitet weiter und '
               'schreibt dir aufs Handy, wenn er dich braucht.',
-              style: TextStyle(
-                  color: Colors.white54, fontSize: 12, height: 1.4)),
+              style:
+                  TextStyle(color: Colors.white54, fontSize: 12, height: 1.4)),
         ],
       ]),
     );
@@ -1106,8 +1106,7 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
         const Text(
             'Bildschirm-Änderungen kommen beim nächsten App-Start an. '
             'Änderungen an Android selbst brauchen eine neue App-Version.',
-            style:
-                TextStyle(color: Colors.white60, fontSize: 12, height: 1.4)),
+            style: TextStyle(color: Colors.white60, fontSize: 12, height: 1.4)),
       ],
     ];
   }
@@ -1222,21 +1221,24 @@ class _WerkstattAuftragAnsichtState extends State<WerkstattAuftragAnsicht> {
   Widget _chip(String text, VoidCallback onTap) => InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(8),
-        child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Container(
-          constraints: const BoxConstraints(minHeight: 36),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: WBBoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: Colors.white12),
-          ),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            const Icon(Icons.open_in_new_rounded,
-                size: 13, color: Colors.white54),
-            const SizedBox(width: 6),
-            Text(text,
-                style: const TextStyle(color: Colors.white70, fontSize: 12)),
-          ]),
-        )),
+        child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 36),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: WBBoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: Colors.white12),
+              ),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                const Icon(Icons.open_in_new_rounded,
+                    size: 13, color: Colors.white54),
+                const SizedBox(width: 6),
+                Text(text,
+                    style:
+                        const TextStyle(color: Colors.white70, fontSize: 12)),
+              ]),
+            )),
       );
 
   Widget _abschnitt(String text) => Text(text,

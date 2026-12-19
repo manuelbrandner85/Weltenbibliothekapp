@@ -687,14 +687,16 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(8),
-      child: Padding(padding: const EdgeInsets.all(6), child: Container(
-        padding: const EdgeInsets.all(8),
-        decoration: WBBoxDecoration(
-          color: color.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Icon(icon, size: 20, color: color),
-      )),
+      child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: Container(
+            padding: const EdgeInsets.all(8),
+            decoration: WBBoxDecoration(
+              color: color.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(icon, size: 20, color: color),
+          )),
     );
   }
 

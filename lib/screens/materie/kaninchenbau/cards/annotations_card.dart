@@ -274,15 +274,17 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(6),
-      child: Padding(padding: const EdgeInsets.all(11), child: Container(
-        padding: const EdgeInsets.all(6),
-        decoration: WBBoxDecoration(
-          world: WBWorld.materie,
-          borderRadius: BorderRadius.circular(6),
-          color: Colors.white.withValues(alpha: 0.05),
-        ),
-        child: Icon(icon, size: 14, color: Colors.white70),
-      )),
+      child: Padding(
+          padding: const EdgeInsets.all(11),
+          child: Container(
+            padding: const EdgeInsets.all(6),
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
+              borderRadius: BorderRadius.circular(6),
+              color: Colors.white.withValues(alpha: 0.05),
+            ),
+            child: Icon(icon, size: 14, color: Colors.white70),
+          )),
     );
   }
 

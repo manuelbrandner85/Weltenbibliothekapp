@@ -547,26 +547,29 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
   }
 
   Widget _alignBtn(int voteId, int value, String emoji, bool selected) {
-    return GestureDetector(behavior: HitTestBehavior.opaque, 
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: () => _setAlignment(voteId, value),
-      child: Padding(padding: const EdgeInsets.symmetric(vertical: 13), child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: WBBoxDecoration(
-          world: WBWorld.materie,
-          color: selected
-              ? (value > 0
-                  ? Colors.green.withValues(alpha: 0.3)
-                  : Colors.red.withValues(alpha: 0.3))
-              : Colors.white.withValues(alpha: 0.04),
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(
+      child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 13),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: selected
-                  ? (value > 0 ? Colors.green : Colors.red)
-                  : Colors.white12),
-        ),
-        child: WBEmojiIcon(emoji, size: 14),
-      )),
+                  ? (value > 0
+                      ? Colors.green.withValues(alpha: 0.3)
+                      : Colors.red.withValues(alpha: 0.3))
+                  : Colors.white.withValues(alpha: 0.04),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                  color: selected
+                      ? (value > 0 ? Colors.green : Colors.red)
+                      : Colors.white12),
+            ),
+            child: WBEmojiIcon(emoji, size: 14),
+          )),
     );
   }
 

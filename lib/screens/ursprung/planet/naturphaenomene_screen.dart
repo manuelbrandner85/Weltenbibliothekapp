@@ -1087,32 +1087,35 @@ class _SegmentToggle extends StatelessWidget {
               child: InkWell(
                 borderRadius: BorderRadius.circular(8),
                 onTap: () => onChanged(i),
-                child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 160),
-                  constraints: const BoxConstraints(minHeight: 36),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                  decoration: BoxDecoration(
-                    color: i == selected
-                        ? kNpCyan.withValues(alpha: 0.18)
-                        : Colors.transparent,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    if (i < icons.length) ...[
-                      Icon(icons[i],
-                          color: i == selected ? kNpCyan : kNpMuted, size: 16),
-                      const SizedBox(width: 6),
-                    ],
-                    Text(labels[i],
-                        style: TextStyle(
-                            color: i == selected ? kNpCyan : kNpMuted,
-                            fontSize: 14,
-                            fontWeight: i == selected
-                                ? FontWeight.w600
-                                : FontWeight.normal)),
-                  ]),
-                )),
+                child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 160),
+                      constraints: const BoxConstraints(minHeight: 36),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 7),
+                      decoration: BoxDecoration(
+                        color: i == selected
+                            ? kNpCyan.withValues(alpha: 0.18)
+                            : Colors.transparent,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        if (i < icons.length) ...[
+                          Icon(icons[i],
+                              color: i == selected ? kNpCyan : kNpMuted,
+                              size: 16),
+                          const SizedBox(width: 6),
+                        ],
+                        Text(labels[i],
+                            style: TextStyle(
+                                color: i == selected ? kNpCyan : kNpMuted,
+                                fontSize: 14,
+                                fontWeight: i == selected
+                                    ? FontWeight.w600
+                                    : FontWeight.normal)),
+                      ]),
+                    )),
               ),
             ),
         ],

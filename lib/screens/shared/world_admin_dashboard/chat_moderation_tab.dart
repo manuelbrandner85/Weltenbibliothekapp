@@ -303,17 +303,20 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
             ),
           ]),
           const SizedBox(width: 4),
-          GestureDetector(behavior: HitTestBehavior.opaque, 
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: _loadMessages,
-            child: Padding(padding: const EdgeInsets.all(10), child: Container(
-              padding: const EdgeInsets.all(6),
-              decoration: WBBoxDecoration(
-                color: widget.accent.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child:
-                  Icon(Icons.refresh_rounded, color: widget.accent, size: 16),
-            )),
+            child: Padding(
+                padding: const EdgeInsets.all(10),
+                child: Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: WBBoxDecoration(
+                    color: widget.accent.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Icon(Icons.refresh_rounded,
+                      color: widget.accent, size: 16),
+                )),
           ),
         ]),
       ),

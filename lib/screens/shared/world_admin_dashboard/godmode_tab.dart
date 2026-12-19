@@ -807,8 +807,8 @@ class _GodModeTabState extends State<_GodModeTab>
                       skipPlan
                           ? 'Claude baut sofort. Du siehst danach die Vorschau.'
                           : 'Claude schreibt zuerst einen Plan und fragt nach.',
-                      style: const TextStyle(
-                          color: Colors.white60, fontSize: 12)),
+                      style:
+                          const TextStyle(color: Colors.white60, fontSize: 12)),
                 ),
                 Row(children: [
                   TextButton.icon(
@@ -1529,60 +1529,69 @@ class _GodModeTabState extends State<_GodModeTab>
           ),
           const SizedBox(width: 6),
           // Batch2: Screenshot-zu-Auftrag
-          GestureDetector(behavior: HitTestBehavior.opaque, 
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: _visionBusy ? null : _pickScreenshot,
-            child: Padding(padding: const EdgeInsets.all(2), child: Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.08),
-                shape: BoxShape.circle,
-              ),
-              child: _visionBusy
-                  ? const Padding(
-                      padding: EdgeInsets.all(12),
-                      child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Icon(Icons.image_search_rounded,
-                      color: Colors.white60, size: 20),
-            )),
+            child: Padding(
+                padding: const EdgeInsets.all(2),
+                child: Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.08),
+                    shape: BoxShape.circle,
+                  ),
+                  child: _visionBusy
+                      ? const Padding(
+                          padding: EdgeInsets.all(12),
+                          child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Icon(Icons.image_search_rounded,
+                          color: Colors.white60, size: 20),
+                )),
           ),
           const SizedBox(width: 6),
           // C3: Voice-Input
-          GestureDetector(behavior: HitTestBehavior.opaque, 
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: _toggleVoiceInput,
-            child: Padding(padding: const EdgeInsets.all(2), child: Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: _isListening
-                    ? Colors.redAccent.withValues(alpha: 0.85)
-                    : Colors.white.withValues(alpha: 0.08),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                _isListening ? Icons.mic : Icons.mic_none_rounded,
-                color: _isListening ? Colors.white : Colors.white60,
-                size: 20,
-              ),
-            )),
+            child: Padding(
+                padding: const EdgeInsets.all(2),
+                child: Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: _isListening
+                        ? Colors.redAccent.withValues(alpha: 0.85)
+                        : Colors.white.withValues(alpha: 0.08),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    _isListening ? Icons.mic : Icons.mic_none_rounded,
+                    color: _isListening ? Colors.white : Colors.white60,
+                    size: 20,
+                  ),
+                )),
           ),
           const SizedBox(width: 8),
-          GestureDetector(behavior: HitTestBehavior.opaque, 
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: _chatBusy ? null : _sendChat,
-            child: Padding(padding: const EdgeInsets.all(2), child: Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: _chatBusy ? Colors.white12 : _a,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                  _chatBusy
-                      ? Icons.hourglass_empty_rounded
-                      : Icons.send_rounded,
-                  color: Colors.white,
-                  size: 20),
-            )),
+            child: Padding(
+                padding: const EdgeInsets.all(2),
+                child: Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: _chatBusy ? Colors.white12 : _a,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                      _chatBusy
+                          ? Icons.hourglass_empty_rounded
+                          : Icons.send_rounded,
+                      color: Colors.white,
+                      size: 20),
+                )),
           ),
         ]),
       ]),
@@ -1954,7 +1963,8 @@ class _GodModeTabState extends State<_GodModeTab>
           _miniBadge(s.categoryLabel, Colors.white24),
           const Spacer(),
           // I1: Mehrfachauswahl fuer Sammel-Bauen.
-          GestureDetector(behavior: HitTestBehavior.opaque, 
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: () => setState(() {
               if (_selectedTitles.contains(s.title)) {
                 _selectedTitles.remove(s.title);
@@ -1962,22 +1972,28 @@ class _GodModeTabState extends State<_GodModeTab>
                 _selectedTitles.add(s.title);
               }
             }),
-            child: Padding(padding: const EdgeInsets.all(15), child: Icon(
-              _selectedTitles.contains(s.title)
-                  ? Icons.check_box_rounded
-                  : Icons.check_box_outline_blank_rounded,
-              size: 18,
-              color: _selectedTitles.contains(s.title) ? _ab : Colors.white30,
-            )),
+            child: Padding(
+                padding: const EdgeInsets.all(15),
+                child: Icon(
+                  _selectedTitles.contains(s.title)
+                      ? Icons.check_box_rounded
+                      : Icons.check_box_outline_blank_rounded,
+                  size: 18,
+                  color:
+                      _selectedTitles.contains(s.title) ? _ab : Colors.white30,
+                )),
           ),
           const SizedBox(width: 8),
-          GestureDetector(behavior: HitTestBehavior.opaque, 
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: () => _toggleSaved(s.title),
-            child: Padding(padding: const EdgeInsets.all(15), child: Icon(
-              saved ? Icons.star_rounded : Icons.star_outline_rounded,
-              size: 18,
-              color: saved ? Colors.amber : Colors.white30,
-            )),
+            child: Padding(
+                padding: const EdgeInsets.all(15),
+                child: Icon(
+                  saved ? Icons.star_rounded : Icons.star_outline_rounded,
+                  size: 18,
+                  color: saved ? Colors.amber : Colors.white30,
+                )),
           ),
         ]),
         const SizedBox(height: 6),
@@ -2904,8 +2920,8 @@ class _GodModeTabState extends State<_GodModeTab>
           TextButton.icon(
             onPressed: _confirmClearDone,
             icon: const Icon(Icons.delete_sweep_outlined, size: 15),
-            label: const Text('Erledigte löschen',
-                style: TextStyle(fontSize: 12)),
+            label:
+                const Text('Erledigte löschen', style: TextStyle(fontSize: 12)),
             style: TextButton.styleFrom(
               foregroundColor: Colors.white38,
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -3091,8 +3107,7 @@ class _GodModeTabState extends State<_GodModeTab>
                           source: 'manual',
                         ),
                 icon: const Icon(Icons.edit_rounded, size: 14),
-                label:
-                    const Text('Bearbeiten', style: TextStyle(fontSize: 12)),
+                label: const Text('Bearbeiten', style: TextStyle(fontSize: 12)),
                 style: TextButton.styleFrom(
                   foregroundColor: _ab,
                   padding:

@@ -442,18 +442,21 @@ class _FdaTab extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                GestureDetector(behavior: HitTestBehavior.opaque, 
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
                   onTap: () => onSearch(searchCtrl.text.trim()),
-                  child: Padding(padding: const EdgeInsets.all(4), child: Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: WBBoxDecoration(
-                      world: WBWorld.materie,
-                      color: accent,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child:
-                        const Icon(Icons.search, color: Colors.white, size: 20),
-                  )),
+                  child: Padding(
+                      padding: const EdgeInsets.all(4),
+                      child: Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.materie,
+                          color: accent,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: const Icon(Icons.search,
+                            color: Colors.white, size: 20),
+                      )),
                 ),
               ],
             ),
@@ -766,18 +769,21 @@ class _RetractTab extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                GestureDetector(behavior: HitTestBehavior.opaque, 
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
                   onTap: () => onSearch(searchCtrl.text.trim()),
-                  child: Padding(padding: const EdgeInsets.all(4), child: Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: WBBoxDecoration(
-                      world: WBWorld.materie,
-                      color: accent,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child:
-                        const Icon(Icons.search, color: Colors.white, size: 20),
-                  )),
+                  child: Padding(
+                      padding: const EdgeInsets.all(4),
+                      child: Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.materie,
+                          color: accent,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: const Icon(Icons.search,
+                            color: Colors.white, size: 20),
+                      )),
                 ),
               ],
             ),

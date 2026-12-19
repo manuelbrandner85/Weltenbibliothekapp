@@ -437,20 +437,23 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
             Positioned(
               top: 0,
               right: 0,
-              child: GestureDetector(behavior: HitTestBehavior.opaque, 
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
                 onTap: () => _toggleBookmark(s.name),
-                child: Padding(padding: const EdgeInsets.fromLTRB(24, 2, 2, 24), child: Container(
-                  padding: const EdgeInsets.all(4),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.black.withValues(alpha: 0.45),
-                  ),
-                  child: Icon(
-                    bookmarked ? Icons.favorite : Icons.favorite_border,
-                    size: 14,
-                    color: bookmarked ? _accent : Colors.white60,
-                  ),
-                )),
+                child: Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 2, 2, 24),
+                    child: Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.black.withValues(alpha: 0.45),
+                      ),
+                      child: Icon(
+                        bookmarked ? Icons.favorite : Icons.favorite_border,
+                        size: 14,
+                        color: bookmarked ? _accent : Colors.white60,
+                      ),
+                    )),
               ),
             ),
           ],

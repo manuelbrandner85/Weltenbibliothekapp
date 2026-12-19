@@ -1158,22 +1158,25 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
   // ── Design-bundle helpers ──
 
   Widget _buildIconBtn(IconData icon, VoidCallback? onTap) {
-    return GestureDetector(behavior: HitTestBehavior.opaque, 
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      child: Padding(padding: const EdgeInsets.all(5), child: Container(
-        width: 38,
-        height: 38,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: Colors.white.withValues(alpha: 0.06),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
-        ),
-        child: Icon(
-          icon,
-          size: 16,
-          color: Colors.white.withValues(alpha: 0.85),
-        ),
-      )),
+      child: Padding(
+          padding: const EdgeInsets.all(5),
+          child: Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.white.withValues(alpha: 0.06),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
+            ),
+            child: Icon(
+              icon,
+              size: 16,
+              color: Colors.white.withValues(alpha: 0.85),
+            ),
+          )),
     );
   }
 

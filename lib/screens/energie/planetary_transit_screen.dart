@@ -404,24 +404,27 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
               child: Row(
                 children: [
-                  GestureDetector(behavior: HitTestBehavior.opaque, 
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
                     onTap: () => Navigator.pop(context),
-                    child: Padding(padding: const EdgeInsets.all(6), child: Container(
-                      width: 36,
-                      height: 36,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white.withValues(alpha: 0.08),
-                        border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.15),
-                        ),
-                      ),
-                      child: const Icon(
-                        Icons.arrow_back_ios_new,
-                        color: Colors.white70,
-                        size: 16,
-                      ),
-                    )),
+                    child: Padding(
+                        padding: const EdgeInsets.all(6),
+                        child: Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.white.withValues(alpha: 0.08),
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: 0.15),
+                            ),
+                          ),
+                          child: const Icon(
+                            Icons.arrow_back_ios_new,
+                            color: Colors.white70,
+                            size: 16,
+                          ),
+                        )),
                   ),
                   const SizedBox(width: 12),
                   Expanded(

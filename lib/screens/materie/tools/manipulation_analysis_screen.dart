@@ -803,17 +803,21 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
               ],
             ),
           ),
-          GestureDetector(behavior: HitTestBehavior.opaque, 
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: _reset,
-            child: Padding(padding: const EdgeInsets.all(10), child: Container(
-              padding: const EdgeInsets.all(6),
-              decoration: WBBoxDecoration(
-                world: WBWorld.materie,
-                color: Colors.white.withValues(alpha: 0.06),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Icon(Icons.close, color: Colors.white54, size: 16),
-            )),
+            child: Padding(
+                padding: const EdgeInsets.all(10),
+                child: Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
+                    color: Colors.white.withValues(alpha: 0.06),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child:
+                      const Icon(Icons.close, color: Colors.white54, size: 16),
+                )),
           ),
         ],
       ),

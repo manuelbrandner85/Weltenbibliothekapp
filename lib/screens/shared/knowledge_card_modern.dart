@@ -244,23 +244,26 @@ class KnowledgeCardModern extends StatelessWidget {
   }
 
   Widget _buildFavoriteButton() {
-    return GestureDetector(behavior: HitTestBehavior.opaque, 
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: onFavoriteToggle,
-      child: Padding(padding: const EdgeInsets.all(6), child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: isFavorite
-              ? Colors.red.withValues(alpha: 0.2)
-              : Colors.white.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: Icon(
-          isFavorite ? Icons.favorite : Icons.favorite_border,
-          color: isFavorite ? Colors.red : Colors.grey,
-          size: 20,
-        ),
-      )),
+      child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: isFavorite
+                  ? Colors.red.withValues(alpha: 0.2)
+                  : Colors.white.withValues(alpha: 0.1),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              isFavorite ? Icons.favorite : Icons.favorite_border,
+              color: isFavorite ? Colors.red : Colors.grey,
+              size: 20,
+            ),
+          )),
     );
   }
 

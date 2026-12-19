@@ -153,11 +153,16 @@ class _NotesSheetState extends State<_NotesSheet> {
                                             fontSize: 12),
                                       ),
                                     ),
-                                    GestureDetector(behavior: HitTestBehavior.opaque, 
+                                    GestureDetector(
+                                      behavior: HitTestBehavior.opaque,
                                       onTap: () =>
                                           _delete(n['id']?.toString() ?? ''),
-                                      child: Padding(padding: const EdgeInsets.all(16), child: const Icon(Icons.delete_outline,
-                                          size: 16, color: Colors.white38)),
+                                      child: Padding(
+                                          padding: const EdgeInsets.all(16),
+                                          child: const Icon(
+                                              Icons.delete_outline,
+                                              size: 16,
+                                              color: Colors.white38)),
                                     ),
                                   ]),
                                 ],

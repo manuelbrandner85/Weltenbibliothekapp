@@ -212,29 +212,32 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
             label: _isPlaying
                 ? 'Sprachnachricht anhalten'
                 : 'Sprachnachricht abspielen',
-            child: GestureDetector(behavior: HitTestBehavior.opaque, 
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
               onTap: _togglePlayPause,
-              child: Padding(padding: const EdgeInsets.all(4), child: Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: widget.accentColor,
-                  shape: BoxShape.circle,
-                ),
-                child: _isLoading
-                    ? Padding(
-                        padding: const EdgeInsets.all(10),
-                        child: CircularProgressIndicator(
-                          color: _onAccent,
-                          strokeWidth: 2,
-                        ),
-                      )
-                    : Icon(
-                        _isPlaying ? Icons.pause : Icons.play_arrow,
-                        color: _onAccent,
-                        size: 24,
-                      ),
-              )),
+              child: Padding(
+                  padding: const EdgeInsets.all(4),
+                  child: Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: widget.accentColor,
+                      shape: BoxShape.circle,
+                    ),
+                    child: _isLoading
+                        ? Padding(
+                            padding: const EdgeInsets.all(10),
+                            child: CircularProgressIndicator(
+                              color: _onAccent,
+                              strokeWidth: 2,
+                            ),
+                          )
+                        : Icon(
+                            _isPlaying ? Icons.pause : Icons.play_arrow,
+                            color: _onAccent,
+                            size: 24,
+                          ),
+                  )),
             ),
           ),
 
@@ -297,25 +300,29 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
             child: InkWell(
               onTap: _cycleSpeed,
               borderRadius: BorderRadius.circular(14),
-              child: Padding(padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 6), child: Container(
-                constraints: const BoxConstraints(minWidth: 44, minHeight: 36),
-                alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                decoration: BoxDecoration(
-                  color: _speed == 1.0
-                      ? Colors.white.withValues(alpha: 0.08)
-                      : widget.accentColor.withValues(alpha: 0.35),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Text(
-                  speedLabel(_speed),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              )),
+              child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
+                  child: Container(
+                    constraints:
+                        const BoxConstraints(minWidth: 44, minHeight: 36),
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    decoration: BoxDecoration(
+                      color: _speed == 1.0
+                          ? Colors.white.withValues(alpha: 0.08)
+                          : widget.accentColor.withValues(alpha: 0.35),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Text(
+                      speedLabel(_speed),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  )),
             ),
           ),
         ],
