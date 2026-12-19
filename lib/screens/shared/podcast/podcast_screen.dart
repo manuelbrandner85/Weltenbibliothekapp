@@ -116,7 +116,7 @@ class _PodcastListeState extends State<PodcastListe> {
     }
     if (_all.isEmpty) {
       return _Message(
-          icon: Icons.podcasts_rounded,
+          icon: Icons.mic_rounded,
           text: 'Hier erscheinen die Podcast-Folgen dieser Welt, '
               'sobald sie freigegeben sind.',
           primary: p);
@@ -269,7 +269,7 @@ class _EpisodeTile extends StatelessWidget {
                     padding: const EdgeInsets.only(left: 8, top: 2),
                     child: Tooltip(
                       message: 'Auf dem Gerät gespeichert',
-                      child: Icon(Icons.offline_pin_rounded,
+                      child: Icon(Icons.check_circle_rounded,
                           color: primary.withValues(alpha: 0.8), size: 20),
                     ),
                   ),
@@ -719,7 +719,7 @@ class _PodcastPlayerScreenState extends State<PodcastPlayerScreen> {
                     IconButton(
                       tooltip: '10 Sekunden zurück',
                       onPressed: _ready ? () => _skip(-10) : null,
-                      icon: const Icon(Icons.replay_10_rounded),
+                      icon: const Icon(Icons.replay_rounded),
                       color: Colors.white,
                       iconSize: 30,
                     ),
@@ -751,7 +751,8 @@ class _PodcastPlayerScreenState extends State<PodcastPlayerScreen> {
                     IconButton(
                       tooltip: '30 Sekunden vor',
                       onPressed: _ready ? () => _skip(30) : null,
-                      icon: const Icon(Icons.forward_30_rounded),
+                      icon: Transform.flip(
+                          flipX: true, child: const Icon(Icons.replay_rounded)),
                       color: Colors.white,
                       iconSize: 30,
                     ),
@@ -778,7 +779,7 @@ class _PodcastPlayerScreenState extends State<PodcastPlayerScreen> {
     }
     return OutlinedButton.icon(
       onPressed: widget.demo ? null : _download,
-      icon: Icon(_offline ? Icons.offline_pin_rounded : Icons.download_rounded,
+      icon: Icon(_offline ? Icons.check_circle_rounded : Icons.download_rounded,
           size: 18),
       label: Text(_offline ? 'Gespeichert' : 'Herunterladen'),
       style: _outline(p),

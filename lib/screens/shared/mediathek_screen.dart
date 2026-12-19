@@ -184,7 +184,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
         actions: [
           IconButton(
             tooltip: 'Podcast',
-            icon: Icon(Icons.podcasts_rounded, color: _primary),
+            icon: Icon(Icons.mic_rounded, color: _primary),
             onPressed: () => Navigator.of(context).push(MaterialPageRoute(
               builder: (_) => Scaffold(
                 backgroundColor: const Color(0xFF0A0A0A),
@@ -245,7 +245,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
           const Spacer(),
           Icon(
               _podcast
-                  ? Icons.podcasts_rounded
+                  ? Icons.mic_rounded
                   : Icons.play_circle_outline_rounded,
               color: _primary.withValues(alpha: 0.6),
               size: 22),

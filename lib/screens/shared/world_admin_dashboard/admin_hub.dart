@@ -114,7 +114,7 @@ class _AdminHubState extends State<_AdminHub> {
         section: 'content',
       ));
       areas.add(const _AdminAreaDef(
-        icon: Icons.podcasts_rounded,
+        icon: Icons.mic_rounded,
         title: 'Podcast',
         subtitle: 'Folgen je Welt erstellen und freigeben',
         section: 'podcast',

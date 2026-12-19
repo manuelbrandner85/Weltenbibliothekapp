@@ -34,7 +34,7 @@ async function quellenText(quellen) {
         redirect: 'follow', signal: AbortSignal.timeout(8000),
       });
       const typ = r.headers.get('content-type') || '';
-      if (r.ok && /text|html|json/.test(typ)) text = htmlZuText((await r.text()).slice(0, 600_000)).slice(0, 5000);
+      if (r.ok && /text|html|json/.test(typ)) text = htmlZuText((await r.text()).slice(0, 250_000)).slice(0, 5000);
     } catch (_) { /* source not reachable, the link alone is still listed */ }
     teile.push(`[${q.titel || q.wert}] ${q.wert}\n${text || '(Seite nicht lesbar, nur als Hinweis verwenden)'}`);
   }
@@ -75,8 +75,8 @@ export async function handleAdminPodcast(request, env, ctx, url, path, method, c
       vorher: ep.episode_no > 1 ? await vorherige(ep.world, ep.topic, ep.episode_no) : null, naechstes,
     });
     const ki = await frageKis(env, nachrichten, {
-      maxTokens: Math.min(8000, 400 + ep.minutes * 260), temperature: 0.7, ms: 100_000, gesamt: 115_000,
-      staffel: 30_000, offen: true, pruefe: (t) => leseSkript(t, sprecher),
+      maxTokens: Math.min(8000, 400 + ep.minutes * 260), temperature: 0.7, ms: 85_000, gesamt: 95_000,
+      staffel: 25_000, offen: true, pruefe: (t) => leseSkript(t, sprecher),
     });
     if (!ki.wert) {
       await speichere(ep.id, { status: ep.script?.length ? ep.status : 'entwurf', error: 'Skript: ' + (ki.gruende || []).slice(0, 3).join('; ') });

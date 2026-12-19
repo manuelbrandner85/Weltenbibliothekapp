@@ -550,7 +550,7 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
               IconButton(
                   tooltip: 'Link hinzufügen',
                   onPressed: _addLink,
-                  icon: Icon(Icons.add_link_rounded, color: c)),
+                  icon: Icon(Icons.link_rounded, color: c)),
             ]),
             const SizedBox(height: 8),
             _input(_text, 'oder Text einfügen …', lines: 4),
@@ -853,7 +853,7 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
             const SizedBox(height: 14),
             Wrap(spacing: 8, runSpacing: 8, children: [
               if ((_e.probeUrl ?? '').isNotEmpty)
-                _action(Icons.headphones_rounded, 'Hörprobe anhören',
+                _action(Icons.headset_rounded, 'Hörprobe anhören',
                     () => _listen(_e.probeUrl!)),
               if ((_e.audioUrl ?? '').isNotEmpty)
                 _action(Icons.play_circle_outline_rounded, 'Folge anhören',
