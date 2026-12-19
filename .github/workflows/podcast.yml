@@ -35,7 +35,7 @@ env:
 jobs:
   vorbereiten:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     outputs:
       shards: ${{ steps.plan.outputs.shards }}
     steps:
@@ -53,23 +53,25 @@ jobs:
         run: |
           eigen=$(python -c "import json; e={s['name'] for s in json.load(open('tools/podcast/sprecher.json')) if s.get('eigen')}; print(int(any(z['sprecher'] in e for z in json.load(open('zeilen.json')))))")
           [ "$eigen" = "1" ] || exit 0
-          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
-          pip install -q faster-whisper
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg sox
+          pip install -q $TTS_PIP && pip install -q qwen-tts==0.1.1 faster-whisper soundfile
           mkdir -p ref
           curl -fsS "$SB_URL/storage/v1/object/stimmen/eigen.wav" -H "apikey: $SB_KEY" \
             -H "Authorization: Bearer $SB_KEY" -o ref/eigen-quelle.wav || { echo "::error::Eigene Aufnahme fehlt im Speicher"; exit 1; }
           python tools/podcast/sprechen.py eigen
+          # Mood references in the own voice, built fresh each run (never stored in the repository).
+          python tools/podcast/sprechen.py gefuehle $(python -c "import json; e={s['name'] for s in json.load(open('tools/podcast/sprecher.json')) if s.get('eigen')}; print(' '.join(sorted({z['sprecher'] for z in json.load(open('zeilen.json'))} & e)))")
       - name: "Stimmen holen oder einmal bauen"
         run: |
           mkdir -p ref
           if git fetch -q origin podcast-ref 2>/dev/null; then git --work-tree=ref checkout FETCH_HEAD -- . 2>/dev/null || true; fi
-          fehlt=$(python -c "import json,os; print(sum(not s.get('eigen') and not os.path.exists('ref/'+s['name']+'.wav') for s in json.load(open('tools/podcast/sprecher.json'))))")
+          fehlt=$(python -c "import json,os; g=json.load(open('tools/podcast/gefuehle.json')); print(sum(not os.path.exists('ref/'+s['name']+x+'.wav') for s in json.load(open('tools/podcast/sprecher.json')) if not s.get('eigen') for x in [''] + ['-'+k for k in g]))")
           if [ "$fehlt" != "0" ]; then
             sudo apt-get update -q && sudo apt-get install -yq ffmpeg sox
             pip install -q $TTS_PIP && pip install -q qwen-tts==0.1.1 faster-whisper soundfile
             python tools/podcast/sprechen.py ref
             cd ref && rm -f ../try.wav && git init -q -b podcast-ref
-            git add $(python -c "import json; print(' '.join(s['name']+'.wav' for s in json.load(open('../tools/podcast/sprecher.json')) if not s.get('eigen')))")
+            git add $(python -c "import json,glob; print(' '.join(f for s in json.load(open('../tools/podcast/sprecher.json')) if not s.get('eigen') for f in glob.glob(s['name']+'.wav') + glob.glob(s['name']+'-*.wav')))")
             git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Podcast-Stimmen"
             git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" podcast-ref
           fi

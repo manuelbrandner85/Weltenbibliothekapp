@@ -17,20 +17,43 @@ import 'admin_api_client.dart';
 
 class PodcastLine {
   final String speaker;
-  final String text;
-  const PodcastLine(this.speaker, this.text);
 
-  Map<String, dynamic> toJson() => {'sprecher': speaker, 'text': text};
+  /// Raw text; English terms are marked «like this» for the voice.
+  final String text;
+
+  /// Mood of the line (see [podcastMoods]); the voice speaks it that way.
+  final String mood;
+  const PodcastLine(this.speaker, this.text, [this.mood = 'neutral']);
+
+  /// Text as listeners read it, without the «» marks.
+  String get readable => text.replaceAll(RegExp('[«»]'), '');
+
+  Map<String, dynamic> toJson() =>
+      {'sprecher': speaker, 'text': text, 'gefuehl': mood};
 
   static List<PodcastLine> listFrom(dynamic raw) => raw is List
       ? raw
           .whereType<Map>()
           .map((m) => PodcastLine(
-              m['sprecher']?.toString() ?? '', m['text']?.toString() ?? ''))
+              m['sprecher']?.toString() ?? '',
+              m['text']?.toString() ?? '',
+              m['gefuehl']?.toString() ?? 'neutral'))
           .where((l) => l.speaker.isNotEmpty && l.text.isNotEmpty)
           .toList()
       : const <PodcastLine>[];
 }
+
+/// Moods a script line can have, with their German names.
+const podcastMoods = {
+  'neutral': 'neutral',
+  'freudig': 'freudig',
+  'lachend': 'lachend',
+  'schmunzelnd': 'schmunzelnd',
+  'ernst': 'ernst',
+  'nachdenklich': 'nachdenklich',
+  'ueberrascht': 'überrascht',
+  'ruhig': 'ruhig',
+};
 
 class PodcastSource {
   final String kind; // 'link' | 'text'

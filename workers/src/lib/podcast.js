@@ -17,6 +17,10 @@ export const FORMATE = {
   erzaehlung: 'eine ruhige Erzählung von einer einzigen Person, die die Hörer direkt anspricht und Schritt für Schritt erklärt',
 };
 export const WOERTER_JE_MINUTE = 130;
+// Mood of a line; the voice uses a reference spoken in that mood (same timbre).
+export const GEFUEHLE = ['neutral', 'freudig', 'lachend', 'schmunzelnd', 'ernst', 'nachdenklich', 'ueberrascht', 'ruhig'];
+const GEFUEHL_WORT = { 'überrascht': 'ueberrascht', 'lacht': 'lachend', 'schmunzelt': 'schmunzelnd', 'froh': 'freudig', 'fröhlich': 'freudig' };
+const ENGLISCH = /«([^«»]{1,60})»/g;
 const MARKE = /weltenbibliothek/i;
 
 /** Speaker names for an episode: 2 to 4 known names in the given order, or one own voice alone.
@@ -99,13 +103,17 @@ export function baueSkriptAnfrage({ welt, thema, folge, format, minuten, ton, sp
     'natürlich gesprochen, kurze Sätze, wie echte Menschen reden, mit kleinen Rückfragen, Reaktionen und Übergängen',
     'zwischen den Abschnitten; ein roter Faden von Anfang bis Ende. Keine Regieanweisungen, keine Geräusche, keine Musik,',
     'keine Klammern, keine Emojis, kein Markdown. Zahlen und Jahreszahlen so, wie man sie spricht.',
+    'Die Sprecher klingen wie echte Menschen mit Gefühl: sie freuen sich, lachen kurz („Haha, ja genau!“), schmunzeln,',
+    'staunen („Oh, wirklich?“), werden ernst oder nachdenklich („Hm, das ist schwierig.“), wenn es passt; nicht übertrieben.',
+    'Schreib hinter den Namen in eckigen Klammern das Gefühl der Zeile, eines von: ' + GEFUEHLE.join(', ') + '.',
+    'Setz jedes englische Wort und jeden englischen Namen in «» (zum Beispiel «Deep State», «Area 51»), deutsche Wörter nie.',
     'Halte dich an die Quellen. Erfinde keine Zitate, Zahlen oder Namen. Was unsicher oder umstritten ist, sag ehrlich so.',
     'Stelle Behauptungen als Behauptungen dar und nenne, was dafür und was dagegen spricht. Keine Urteile über Gruppen von Menschen.',
   ].join(' ');
   const user = [
     `Format: ${FORMATE[format] || FORMATE.gespraech}.`,
     `Ton: ${ton || 'ruhig'}. Länge: etwa ${woerter} Wörter (rund ${minuten} Minuten).`,
-    `Sprecher: ${sprecher.join(', ')}. Jede Zeile beginnt mit dem Namen und einem Doppelpunkt, zum Beispiel "${sprecher[0]}: ...".` +
+    `Sprecher: ${sprecher.join(', ')}. Jede Zeile beginnt mit dem Namen, dem Gefühl und einem Doppelpunkt, zum Beispiel "${sprecher[0]} [freudig]: ...".` +
       (sprecher.length === 1 ? ' Schreib jeden Absatz als eigene Zeile mit dem Namen davor, mindestens acht Zeilen.' : ''),
     einstieg,
     schluss,
@@ -113,8 +121,8 @@ export function baueSkriptAnfrage({ welt, thema, folge, format, minuten, ton, sp
     'TITEL: <kurzer Titel der Folge>',
     'ZUSAMMENFASSUNG: <zwei bis drei Sätze für die Shownotes>',
     'SKRIPT:',
-    `${sprecher[0]}: ...`,
-    `${sprecher[1] || sprecher[0]}: ...`,
+    `${sprecher[0]} [freudig]: ...`,
+    `${sprecher[1] || sprecher[0]} [neutral]: ...`,
     '',
     'Quellen:',
     quellenText || '(keine Quellen angegeben, bleib bei gesichertem Allgemeinwissen)',
@@ -141,11 +149,11 @@ export function leseSkript(text, sprecher) {
     const s = z.match(/^zusammenfassung\s*:\s*(.+)$/i);
     if (s) { zusammenfassung = ohneZierrat(s[1]); continue; }
     if (/^skript\s*:?\s*$/i.test(z)) continue;
-    const m = z.match(/^\**([A-Za-zÄÖÜäöüß]+)\**\s*:\s*(.*)$/);
+    const m = z.match(/^\**([A-Za-zÄÖÜäöüß]+)\**\s*(?:[[(]\s*([A-Za-zÄÖÜäöüß]+)\s*[\])])?\s*:\s*(.*)$/);
     if (m && namen.includes(m[1].toLowerCase())) {
       const wer = sprecher[namen.indexOf(m[1].toLowerCase())];
-      const satz = ohneZierrat(m[2]);
-      if (satz) zeilen.push({ sprecher: wer, text: satz });
+      const satz = ohneZierrat(m[3]);
+      if (satz) zeilen.push({ sprecher: wer, text: satz, gefuehl: gefuehl(m[2]) });
       continue;
     }
     if (zeilen.length) {
@@ -155,6 +163,60 @@ export function leseSkript(text, sprecher) {
   }
   if (zeilen.length < (sprecher.length === 1 ? 3 : 6)) return null;
   return { titel: titel.slice(0, 160), zusammenfassung: zusammenfassung.slice(0, 2000), zeilen: zeilen.slice(0, 400) };
+}
+
+/** Known mood or 'neutral'. */
+export function gefuehl(wort) {
+  const w = String(wort || '').trim().toLowerCase();
+  const g = GEFUEHL_WORT[w] || w.replace('ü', 'ue');
+  return GEFUEHLE.includes(g) ? g : 'neutral';
+}
+
+/** English terms marked with «» in the script lines, each once. */
+export function englischeBegriffe(zeilen) {
+  const set = new Set();
+  for (const z of zeilen || []) for (const m of String(z.text || '').matchAll(ENGLISCH)) set.add(m[1].trim());
+  return [...set];
+}
+
+/** Asks an AI how a German speaker writes the correct English pronunciation of each term. */
+export function ausspracheAnfrage(begriffe) {
+  return [
+    { role: 'system', content: 'Du hilfst einer deutschen Sprachausgabe. Für jeden englischen Begriff schreibst du, wie man ' +
+      'ihn mit deutschen Buchstaben schreiben muss, damit ein deutscher Sprecher ihn korrekt englisch ausspricht ' +
+      '(zum Beispiel "Deep State" -> "Diep Steit", "Area 51" -> "Äria fifti-wan", "Mind Control" -> "Maind Kontroul"). ' +
+      'Zahlen in einem englischen Begriff ebenfalls englisch. ' +
+      'Antworte nur mit JSON: {"Begriff": "Lautschrift"}.' },
+    { role: 'user', content: JSON.stringify(begriffe) },
+  ];
+}
+
+/** Reads the pronunciation answer; keeps only asked terms with a plain spelling. */
+export function leseAussprache(text, begriffe) {
+  const s = String(text || '');
+  const a = s.indexOf('{'), b = s.lastIndexOf('}');
+  if (a < 0 || b <= a) return null;
+  let j;
+  try { j = JSON.parse(s.slice(a, b + 1)); } catch (_) { return null; }
+  const out = {};
+  for (const t of begriffe) {
+    const v = String(j[t] || '').trim();
+    if (v && v.length <= 120 && /^[\p{L}\p{N} .,'-]+$/u.test(v)) out[t] = v;
+  }
+  return Object.keys(out).length ? out : null;
+}
+
+/** Puts the spoken form of the marked English terms on each line ("aussprache"). */
+export function mitAussprache(zeilen, karte) {
+  return (zeilen || []).map((z) => {
+    const eigene = {};
+    for (const m of String(z.text || '').matchAll(ENGLISCH)) {
+      const t = m[1].trim();
+      if (karte && karte[t]) eigene[t] = karte[t];
+    }
+    const { aussprache, ...rest } = z;
+    return Object.keys(eigene).length ? { ...rest, aussprache: eigene } : rest;
+  });
 }
 
 /** Guarantees that intro and outro name the Weltenbibliothek. */
@@ -178,7 +240,7 @@ export function pruefeSkript(zeilen, sprecher) {
     const wer = String((z && z.sprecher) || '').trim();
     const text = ohneZierrat(z && z.text).slice(0, 1500);
     if (!sprecher.includes(wer) || !text) return null;
-    out.push({ sprecher: wer, text });
+    out.push({ sprecher: wer, text, gefuehl: gefuehl(z && z.gefuehl) });
   }
   return out;
 }
