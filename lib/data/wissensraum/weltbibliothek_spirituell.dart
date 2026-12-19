@@ -146,8 +146,9 @@ const spirituelleTraditionen = <Tradition>[
         sprache: 'Englisch',
       ),
       HeiligesWerk(
-        titel: 'Der Pfad der Tugend',
-        text: 'Eine zweite Übersetzung des Dhammapada zum Vergleichen.',
+        titel: "The Buddha's Path of Virtue",
+        text: 'Eine zweite Übersetzung des Dhammapada von F. L. Woodward, '
+            'zum Vergleichen.',
         nr: 35185,
         sprache: 'Englisch',
       ),

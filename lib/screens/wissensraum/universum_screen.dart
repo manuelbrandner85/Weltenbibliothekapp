@@ -342,16 +342,24 @@ class _Sternbild extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Text(
-            e.treffer.titel,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: klein ? Colors.white70 : Colors.white,
-              fontSize: klein ? 11.5 : 13.5,
-              fontWeight: klein ? FontWeight.w400 : FontWeight.w600,
-              height: 1.2,
+          // A dark plate keeps the name readable where a line runs below.
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: BoxDecoration(
+              color: const Color(0xE6101318),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Text(
+              e.treffer.titel,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: klein ? Colors.white70 : Colors.white,
+                fontSize: klein ? 11.5 : 13.5,
+                fontWeight: klein ? FontWeight.w400 : FontWeight.w600,
+                height: 1.2,
+              ),
             ),
           ),
         ]),

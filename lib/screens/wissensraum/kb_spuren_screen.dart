@@ -109,8 +109,7 @@ class _KbSpurenScreenState extends State<KbSpurenScreen> {
               'Abzweigungen, Gründen und Quellen. Sie liegt nur auf diesem '
               'Handy. Öffne eine Spur und grabe an jeder Stelle weiter.',
         ),
-        if (spuren == null)
-          const Text('Spuren werden geladen ...', style: wrLeise),
+        if (spuren == null) const Text('Spuren werden geladen ...', style: wrLeise),
         if (spuren != null && spuren.isEmpty)
           const WrHinweis('Noch keine Spur. Sobald du im Kaninchenbau von '
               'einem Thema zum nächsten gehst, entsteht hier deine erste.'),
@@ -119,8 +118,7 @@ class _KbSpurenScreenState extends State<KbSpurenScreen> {
             icon: Icons.travel_explore,
             text: 'Neue Recherche im Kaninchenbau beginnen',
             onTap: () => Navigator.of(context).pushReplacement(
-              MaterialPageRoute<void>(
-                  builder: (_) => const KaninchenbauScreen()),
+              MaterialPageRoute<void>(builder: (_) => const KaninchenbauScreen()),
             ),
           ),
         for (final s in spuren ?? const <KbSpur>[])
@@ -137,8 +135,8 @@ class _KbSpurenScreenState extends State<KbSpurenScreen> {
                       Text(
                         '${s.knoten.length} Schritte · ${s.aeste} '
                         '${s.aeste == 1 ? 'Weg' : 'Wege'} · '
-                        '${s.knoten.fold<int>(0, (n, k) => n + k.quellen.length)} '
-                        'Quellen · ${_datum(s.geaendert)}',
+                        '${_quellen(s.knoten.fold<int>(0, (n, k) => n + k.quellen.length))} · '
+                        '${_datum(s.geaendert)}',
                         style: wrLeise,
                       ),
                     ]),
@@ -190,8 +188,7 @@ class _KbSpurScreenState extends State<KbSpurScreen> {
           maxLines: 4,
           maxLength: 500,
           autofocus: true,
-          decoration:
-              const InputDecoration(hintText: 'Was hast du hier gefunden?'),
+          decoration: const InputDecoration(hintText: 'Was hast du hier gefunden?'),
         ),
         actions: [
           TextButton(
@@ -226,9 +223,7 @@ class _KbSpurScreenState extends State<KbSpurScreen> {
       children: [
         Text(_spur.titel,
             style: const TextStyle(
-                color: Colors.white,
-                fontSize: 22,
-                fontWeight: FontWeight.w600)),
+                color: Colors.white, fontSize: 22, fontWeight: FontWeight.w600)),
         const SizedBox(height: 4),
         Text(
           '${_spur.knoten.length} Schritte · ${_spur.aeste} '
@@ -308,9 +303,9 @@ class _KbSpurScreenState extends State<KbSpurScreen> {
                 ),
                 if (k.quellen.isNotEmpty)
                   TextButton(
-                    onPressed: () => setState(
-                        () => offen ? _offen.remove(k.id) : _offen.add(k.id)),
-                    child: Text('${k.quellen.length} Quellen',
+                    onPressed: () => setState(() =>
+                        offen ? _offen.remove(k.id) : _offen.add(k.id)),
+                    child: Text(_quellen(k.quellen.length),
                         style: const TextStyle(color: farbe, fontSize: 13)),
                   ),
               ]),
@@ -348,3 +343,5 @@ class _KbSpurScreenState extends State<KbSpurScreen> {
     );
   }
 }
+
+String _quellen(int n) => n == 1 ? '1 Quelle' : '$n Quellen';
