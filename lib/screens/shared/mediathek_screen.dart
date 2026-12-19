@@ -243,12 +243,8 @@ class _MediathekScreenState extends State<MediathekScreen> {
           _headerSwitch(
               'Podcast', _podcast, () => setState(() => _podcast = true)),
           const Spacer(),
-          Icon(
-              _podcast
-                  ? Icons.mic_rounded
-                  : Icons.play_circle_outline_rounded,
-              color: _primary.withValues(alpha: 0.6),
-              size: 22),
+          Icon(_podcast ? Icons.mic_rounded : Icons.play_circle_outline_rounded,
+              color: _primary.withValues(alpha: 0.6), size: 22),
         ],
       ),
     );
