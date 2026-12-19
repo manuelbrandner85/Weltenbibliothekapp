@@ -121,6 +121,11 @@
                 android:resource="@xml/provider_paths" />
         </provider>
 
+        <!-- Result of the native APK update (ApkInstaller.kt, PackageInstaller session) -->
+        <receiver
+            android:name=".ApkInstallReceiver"
+            android:exported="false" />
+
         <!-- Shows planned notifications of flutter_local_notifications -->
         <receiver
             android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"

@@ -8,7 +8,8 @@
 //   - Fullscreen-Dialog mit Cyan-Akzent (Home-Dashboard-Stil)
 //   - Patch-Changelog aus Supabase app_config.patch_changelog (FutureBuilder)
 //   - Großer "App jetzt schließen"-Button → SystemNavigator.pop() + exit(0) Fallback
-//   - "Später"-TextButton erlaubt Schließen ohne Restart
+//   - "Später" opens the choice of the restart time (7.0, item 21): in one
+//     hour, this evening, or at the next start. The dialog returns it.
 //   - barrierDismissible:false + PopScope canPop:false → User muss aktiv entscheiden
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -18,6 +19,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
+import '../services/patch_restart_reminder.dart';
 import '../services/restart_service.dart';
 import '../services/update_service.dart';
 import '../utils/changelog_translator.dart';
@@ -32,8 +34,10 @@ class PatchReadyDialog extends StatefulWidget {
 
   /// Zeigt den prominenten Patch-Ready-Dialog.
   /// Nicht via Barrier schließbar — User muss "App schließen" oder "Später" tippen.
-  static Future<void> show(BuildContext context, PatchCheckResult result) {
-    return showDialog<void>(
+  /// Returns the chosen reminder, or null when the app restarts now.
+  static Future<PatchReminderChoice?> show(
+      BuildContext context, PatchCheckResult result) {
+    return showDialog<PatchReminderChoice>(
       context: context,
       barrierDismissible: false,
       useRootNavigator: true,
@@ -50,6 +54,7 @@ class PatchReadyDialog extends StatefulWidget {
 
 class _PatchReadyDialogState extends State<PatchReadyDialog> {
   late final Future<String?> _changelogFuture;
+  bool _chooseLater = false;
 
   @override
   void initState() {
@@ -66,7 +71,8 @@ class _PatchReadyDialogState extends State<PatchReadyDialog> {
         borderRadius: BorderRadius.circular(24),
         side: const BorderSide(color: Color(0xFF00E5FF), width: 1.5),
       ),
-      child: Padding(
+      child: SingleChildScrollView(
+        child: Padding(
         padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -276,21 +282,66 @@ class _PatchReadyDialogState extends State<PatchReadyDialog> {
               ),
             ),
             const SizedBox(height: 8),
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              style: TextButton.styleFrom(
-                foregroundColor: Colors.white.withValues(alpha: 0.6),
-                minimumSize: const Size(0, 42),
-              ),
-              child: const Text(
-                'Später',
-                style: TextStyle(fontSize: 14),
-              ),
-            ),
+            if (!_chooseLater)
+              TextButton(
+                onPressed: () => setState(() => _chooseLater = true),
+                style: TextButton.styleFrom(
+                  foregroundColor: Colors.white.withValues(alpha: 0.6),
+                  minimumSize: const Size(0, 42),
+                ),
+                child: const Text(
+                  'Später',
+                  style: TextStyle(fontSize: 14),
+                ),
+              )
+            else
+              ..._laterChoices(context),
           ],
         ),
       ),
+      ),
     );
+  }
+
+  /// The restart times the user can pick instead of "now".
+  List<Widget> _laterChoices(BuildContext context) {
+    final now = DateTime.now();
+    final choices = [
+      PatchReminderChoice.inOneHour,
+      if (PatchRestartReminder.eveningAvailable(now))
+        PatchReminderChoice.tonight,
+      PatchReminderChoice.nextStart,
+    ];
+    return [
+      Padding(
+        padding: const EdgeInsets.only(top: 4, bottom: 6),
+        child: Text(
+          'Wann soll die App neu starten? Das Update wird spätestens beim '
+          'nächsten Öffnen der App von selbst aktiv.',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: Colors.white.withValues(alpha: 0.7),
+            fontSize: 14,
+            height: 1.4,
+          ),
+        ),
+      ),
+      for (final c in choices)
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: OutlinedButton(
+            onPressed: () => Navigator.of(context).pop(c),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: Colors.white.withValues(alpha: 0.85),
+              side: BorderSide(
+                  color: const Color(0xFF00E5FF).withValues(alpha: 0.35)),
+              minimumSize: const Size(0, 46),
+            ),
+            child: Text(PatchRestartReminder.label(c),
+                style: const TextStyle(fontSize: 14)),
+          ),
+        ),
+    ];
   }
 
   Future<void> _closeApp(BuildContext context) async {

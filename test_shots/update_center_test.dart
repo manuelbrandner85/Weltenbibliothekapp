@@ -23,6 +23,40 @@ Map<String, dynamic> _sample({bool paused = false}) {
       'rolloutPausedReason': paused ? 'vom Admin angehalten' : null,
     },
     'reportsAvailable': true,
+    'live': {
+      'available': true,
+      'counts': {'running': 2, 'stalled': 1, 'waiting': 0, 'done': 3, 'failed': 1},
+      'runs': [
+        {
+          'fromVersion': '5.79.0',
+          'toVersion': '5.80.0',
+          'progress': 60,
+          'state': 'running',
+          'lastAt': now.subtract(const Duration(minutes: 1)).toIso8601String(),
+        },
+        {
+          'fromVersion': '5.78.0',
+          'toVersion': '5.80.0',
+          'progress': 20,
+          'state': 'running',
+          'lastAt': now.subtract(const Duration(minutes: 2)).toIso8601String(),
+        },
+        {
+          'fromVersion': '5.79.0',
+          'toVersion': '5.80.0',
+          'progress': 100,
+          'state': 'done',
+          'lastAt': now.subtract(const Duration(minutes: 7)).toIso8601String(),
+        },
+        {
+          'fromVersion': '5.79.0',
+          'toVersion': '5.80.0',
+          'progress': 80,
+          'state': 'failed',
+          'lastAt': now.subtract(const Duration(minutes: 20)).toIso8601String(),
+        },
+      ],
+    },
     'versions': [
       {
         'version': '5.80.0',

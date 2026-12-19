@@ -332,9 +332,21 @@ jobs:
         # standalone ist nach setup-shorebird NICHT im PATH.
         run: |
           set +e
+          # App size (7.0, item 27): only arm64 + arm32. Without this flag the
+          # APK also carried lib/x86_64 (v5.80.0: about 64 of 294 MB) although
+          # abiFilters in build.gradle.kts were meant to leave it out. Real
+          # phones are ARM; Shorebird reads only the built architectures and
+          # patches only those the release has. Flag only if this CLI knows it.
+          ARCH_FLAG=""
+          if shorebird release android --help 2>/dev/null | grep -q -- '--target-platform'; then
+            ARCH_FLAG="--target-platform=android-arm,android-arm64"
+          else
+            echo "::warning::shorebird kennt --target-platform nicht, APK enthaelt weiter x86_64"
+          fi
           shorebird release android \
             --artifact=apk \
             --no-confirm \
+            $ARCH_FLAG \
             "--dart-define=APP_VERSION=${{ steps.version.outputs.version }}" \
             "--dart-define=SUPABASE_URL=$SUPABASE_URL" \
             "--dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY" \
@@ -372,6 +384,7 @@ jobs:
             echo "Flutter binary: $FLUTTER_BIN"
             set -e
             "$FLUTTER_BIN" build apk --release \
+              --target-platform android-arm,android-arm64 \
               "--dart-define=APP_VERSION=${{ steps.version.outputs.version }}" \
               "--dart-define=SUPABASE_URL=$SUPABASE_URL" \
               "--dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY" \
@@ -399,6 +412,28 @@ jobs:
           echo "APK gefunden: $APK_SRC"
           mkdir -p build/app/outputs/flutter-apk
           mv "$APK_SRC" "build/app/outputs/flutter-apk/${{ steps.version.outputs.apk_name }}"
+
+      - name: 📏 APK-Groesse messen (was macht die Datei gross)
+        continue-on-error: true
+        # Read-only: lists the biggest parts of the finished APK in the run
+        # summary, so every release shows its size breakdown.
+        run: |
+          APK="build/app/outputs/flutter-apk/${{ steps.version.outputs.apk_name }}"
+          {
+            echo "### APK-Groesse"
+            echo ""
+            echo "Gesamt: $(du -h "$APK" | cut -f1)"
+            echo ""
+            echo '```'
+            unzip -lv "$APK" | awk 'NR>3 && $1 ~ /^[0-9]+$/ {
+              n=$8; split(n, p, "/");
+              k = (p[1]=="lib") ? p[1]"/"p[2] : (p[1]=="assets" && p[3]=="assets") ? "assets/"p[4] : p[1];
+              s[k]+=$3 } END { for (k in s) printf "%8.1f MB  %s\n", s[k]/1048576, k }' | sort -rn | head -25
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if unzip -l "$APK" | grep -q ' lib/x86_64/'; then
+            echo "::warning::APK enthaelt noch lib/x86_64"
+          fi
 
       - name: 📤 APK Artefakt
         uses: actions/upload-artifact@v4

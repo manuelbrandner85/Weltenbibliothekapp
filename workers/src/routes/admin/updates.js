@@ -4,10 +4,50 @@ import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 
 // Update control centre (Weltenbibliothek 7.0, item 25).
 //   GET  /api/admin/updates          current release, rollout, reports
+//   GET  /api/admin/updates/live     downloads running right now
 //   POST /api/admin/updates/rollout  { paused?: bool, percent?: 0..100 }
-// Reports in update_reports are anonymous (versions + outcome only).
+// Reports in update_reports are anonymous (versions + outcome only; live
+// steps carry a random run id that is made new for every update).
 
 const FAILS = ['download_failed', 'verify_failed', 'install_failed'];
+// Steps of a running download; not results, so not counted as such.
+const STEPS = ['download_started', 'download_progress'];
+const ENDS = { installed: 'done', permission_missing: 'waiting', manifest_invalid: 'failed' };
+for (const k of FAILS) ENDS[k] = 'failed';
+
+/** A run without news for this long counts as stalled (app closed, no net). */
+export const LIVE_STALE_MS = 15 * 60 * 1000;
+
+/**
+ * Groups live rows by run id. Each run gets its state (running, stalled,
+ * waiting, done, failed), the highest progress step and the last time.
+ * The run id itself is not returned.
+ */
+export function summarizeLive(rows, nowMs = Date.now()) {
+  const runs = new Map();
+  for (const r of rows || []) {
+    const id = String(r.run_id || '');
+    if (!id) continue;
+    const t = String(r.created_at || '');
+    if (!runs.has(id)) runs.set(id, { from: r.from_version || null, to: r.to_version || null, progress: 0, first: t, last: '', lastOutcome: null });
+    const x = runs.get(id);
+    if (Number.isFinite(r.progress) && r.progress > x.progress) x.progress = r.progress;
+    if (t && t < x.first) x.first = t;
+    if (t >= x.last) { x.last = t; x.lastOutcome = r.outcome; }
+  }
+  const list = [...runs.values()].map((x) => {
+    let state = ENDS[x.lastOutcome] || null;
+    if (!state) {
+      const age = nowMs - Date.parse(x.last || 0);
+      state = Number.isFinite(age) && age <= LIVE_STALE_MS ? 'running' : 'stalled';
+    }
+    return { fromVersion: x.from, toVersion: x.to, progress: state === 'done' ? 100 : x.progress, state, startedAt: x.first || null, lastAt: x.last || null };
+  });
+  list.sort((a, b) => String(b.lastAt).localeCompare(String(a.lastAt)));
+  const counts = { running: 0, stalled: 0, waiting: 0, done: 0, failed: 0 };
+  for (const x of list) counts[x.state]++;
+  return { counts, runs: list.slice(0, 30) };
+}
 
 /** Groups report rows by target version: counts per outcome, top reasons. */
 export function summarizeReports(rows) {
@@ -15,7 +55,15 @@ export function summarizeReports(rows) {
   for (const r of rows || []) {
     const v = String(r.to_version || '');
     if (!v) continue;
-    if (!by.has(v)) by.set(v, { version: v, total: 0, outcomes: {}, reasons: {}, last: null });
+    if (STEPS.includes(r.outcome)) {
+      // Only "started" is counted, as how many downloads began.
+      if (r.outcome === 'download_started') {
+        if (!by.has(v)) by.set(v, { version: v, total: 0, started: 0, outcomes: {}, reasons: {}, last: null });
+        by.get(v).started = (by.get(v).started || 0) + 1;
+      }
+      continue;
+    }
+    if (!by.has(v)) by.set(v, { version: v, total: 0, started: 0, outcomes: {}, reasons: {}, last: null });
     const s = by.get(v);
     s.total++;
     s.outcomes[r.outcome] = (s.outcomes[r.outcome] || 0) + 1;
@@ -32,6 +80,7 @@ export function summarizeReports(rows) {
       return {
         version: s.version,
         total: s.total,
+        started: s.started || 0,
         installed: ok,
         failed: fails,
         failRate: ok + fails > 0 ? Math.round((fails / (ok + fails)) * 100) : 0,
@@ -73,6 +122,18 @@ export function rolloutPatch(body) {
 }
 
 export async function handleAdminUpdates(request, env, ctx, url, path, method, caller, svcKey, svcHeaders) {
+  if (method === 'GET' && path === '/api/admin/updates/live') {
+    try {
+      const since = new Date(Date.now() - 6 * 3600e3).toISOString();
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/update_reports?run_id=not.is.null&created_at=gte.${encodeURIComponent(since)}&select=run_id,from_version,to_version,outcome,progress,created_at&order=created_at.asc&limit=3000`, { headers: svcHeaders });
+      if (!r.ok) return jsonResponse({ success: true, available: false, counts: {}, runs: [] });
+      const live = summarizeLive(await r.json(), Date.now());
+      return jsonResponse({ success: true, available: true, ...live, at: new Date().toISOString() });
+    } catch (e) {
+      return errorResponse(`Live-Daten nicht lesbar: ${e.message}`);
+    }
+  }
+
   if (method === 'GET' && path === '/api/admin/updates') {
     try {
       const since = new Date(Date.now() - 14 * 864e5).toISOString();
