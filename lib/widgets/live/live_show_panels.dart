@@ -36,7 +36,8 @@ InputDecoration _field(String world, String hint) => InputDecoration(
 // ═══════════════════════════════════════════════════════════════════════════
 
 class LiveQuestionsPanel extends StatefulWidget {
-  const LiveQuestionsPanel({super.key, required this.show, required this.world});
+  const LiveQuestionsPanel(
+      {super.key, required this.show, required this.world});
 
   final LiveShowService show;
   final String world;
@@ -111,8 +112,7 @@ class _LiveQuestionsPanelState extends State<LiveQuestionsPanel> {
               IconButton.filled(
                 tooltip: 'Frage senden',
                 style: IconButton.styleFrom(
-                    backgroundColor: accent,
-                    minimumSize: const Size(48, 48)),
+                    backgroundColor: accent, minimumSize: const Size(48, 48)),
                 icon: const Icon(Icons.send_rounded, color: Colors.white),
                 onPressed: _send,
               ),
@@ -157,8 +157,8 @@ class _LiveQuestionsPanelState extends State<LiveQuestionsPanel> {
                 controller: _pin,
                 maxLength: maxPinText,
                 style: const TextStyle(color: Colors.white, fontSize: 15),
-                decoration: _field(widget.world, 'Hinweis …')
-                    .copyWith(counterText: ''),
+                decoration:
+                    _field(widget.world, 'Hinweis …').copyWith(counterText: ''),
               ),
               const SizedBox(height: 8),
               Wrap(spacing: 8, children: [
@@ -185,7 +185,8 @@ class _LiveQuestionsPanelState extends State<LiveQuestionsPanel> {
                   style: TextStyle(
                       color: Colors.white, fontWeight: FontWeight.w600)),
               const SizedBox(height: 4),
-              Text('Leer lassen für den Standard: „${defaultWelcome(widget.world)}“',
+              Text(
+                  'Leer lassen für den Standard: „${defaultWelcome(widget.world)}“',
                   style: _hint),
               const SizedBox(height: 8),
               TextField(
@@ -385,8 +386,11 @@ class _LiveQuizPanelState extends State<LiveQuizPanel> {
                         maxLength: maxQuizOption,
                         style:
                             const TextStyle(color: Colors.white, fontSize: 15),
-                        decoration: _field(widget.world,
-                                i < 2 ? 'Antwort ${i + 1}' : 'Antwort ${i + 1} (frei)')
+                        decoration: _field(
+                                widget.world,
+                                i < 2
+                                    ? 'Antwort ${i + 1}'
+                                    : 'Antwort ${i + 1} (frei)')
                             .copyWith(counterText: ''),
                       ),
                     ),

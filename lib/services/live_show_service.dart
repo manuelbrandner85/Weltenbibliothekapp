@@ -467,8 +467,8 @@ class LiveShowService extends ChangeNotifier {
   }
 
   /// Null when it worked, else a message for the person.
-  String? startQuiz(String question, List<String> options, int correct,
-      int seconds) {
+  String? startQuiz(
+      String question, List<String> options, int correct, int seconds) {
     if (!isLeader) return 'Nur wer das Live leitet, kann ein Quiz starten.';
     final q = clipText(question, maxQuizQuestion);
     final opts = [for (final o in options) clipText(o, maxQuizOption)]
