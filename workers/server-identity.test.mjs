@@ -17,7 +17,8 @@ import { handleProfileRoutes, publicProfile, ownsProfile } from './src/routes/pr
 import { clampInt, berlinDate, berlinHour, pgValue } from './src/lib/actor.js';
 import { unhandledErrorResponse } from './api-worker.js';
 import { senderName } from './src/routes/chat.js';
-import { nameSkeleton, newUsernameProblem } from './src/lib/names.js';
+import { nameSkeleton, newUsernameProblem, freeNameAllowed, FOLD_FROM, FOLD_TO } from './src/lib/names.js';
+import { readFileSync } from 'node:fs';
 
 const ORIGIN = 'https://api.example.test';
 const ME = '11111111-1111-4111-8111-111111111111';
@@ -165,6 +166,19 @@ test('team names stay with the team', async () => {
   assert.equal(newUsernameProblem('Systembot', 'admin'), null);
   assert.ok(newUsernameProblem('Ann\u0430', 'user'), 'mixed script refused');
   assert.equal(newUsernameProblem('Jürgen B.', 'user'), null);
+  for (const n of ['\u{1D400}dmin', 'Adm\u0131n', '\u0102dmin', 'W\u0435ltenbibliothek']) {
+    assert.ok(reservedName(n), `reserved: ${n}`);
+    assert.equal(freeNameAllowed(n, 'user'), false);
+    assert.equal(freeNameAllowed(n, 'root_admin'), true, 'team stays exempt');
+  }
+  assert.equal(freeNameAllowed('Anna \u{1F600}', 'user'), false, 'unfoldable sign');
+  assert.equal(freeNameAllowed('Zoë', 'user'), true);
+});
+
+test('the SQL folding table is the same as in the worker', () => {
+  const sql = readFileSync(new URL('../supabase/migrations/20261219_v205_server_identity.sql', import.meta.url), 'utf8');
+  assert.ok(sql.includes(`'${FOLD_FROM}'`), 'from string');
+  assert.ok(sql.includes(`'${FOLD_TO}'`), 'to string');
 });
 
 // ── Push ─────────────────────────────────────────────────────────────────

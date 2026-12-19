@@ -1,6 +1,6 @@
 import { findBlacklistedIdentity } from '../lib/admin-helpers.js';
 import { UUID_RE, pgValue, resolveActor } from '../lib/actor.js';
-import { isStaffRole, newUsernameProblem, reservedName } from '../lib/names.js';
+import { freeNameAllowed, newUsernameProblem } from '../lib/names.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 
@@ -241,12 +241,11 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
 
           // A newly chosen name: plain letters, and no team or bot name
           // (team roles come from the database row, never the request).
-          const staff = isStaffRole(existing?.role);
           if ((!existing || unnamed) && body.username) {
             const problem = newUsernameProblem(body.username, existing?.role);
             if (problem) return jsonResponse({ success: false, code: 'name_not_allowed', error: problem }, 400);
           }
-          if (!staff && body.display_name && reservedName(body.display_name)) delete body.display_name;
+          if (body.display_name && !freeNameAllowed(body.display_name, existing?.role)) delete body.display_name;
 
           let res;
           if (existing) {
@@ -327,7 +326,7 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
           if (!requested || requested.length < 3 || requested.length > 32) {
             return errorResponse('requested_username muss 3-32 Zeichen sein', 400);
           }
-          if (!isStaffRole(actor.profile.role) && reservedName(requested)) {
+          if (!freeNameAllowed(requested, actor.profile.role)) {
             return errorResponse('Dieser Name ist für das Team reserviert. Bitte wähle einen anderen.', 400);
           }
           if (!/^[a-zA-Z0-9_.\-]+$/.test(requested)) {

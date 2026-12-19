@@ -106,15 +106,26 @@ BEGIN
   REVOKE INSERT ON public.chat_messages FROM anon;
 END $$;
 
--- Names only the team may carry (same rules as workers/src/lib/names.js):
--- look-alike letters folded to Latin, then a-z only.
+-- Names only the team may carry (same rules and folding table as
+-- workers/src/lib/names.js): NFKC, lower case, NFKC, then look-alike and
+-- accented letters folded to a-z.
+CREATE OR REPLACE FUNCTION public.name_fold(p_name text) RETURNS text
+LANGUAGE sql IMMUTABLE SET search_path = '' AS $fn$
+  SELECT translate(normalize(lower(normalize(COALESCE(p_name, ''), NFKC)), NFKC),
+    'àáâãäåçèéêëìíîïñòóôõöùúûüýÿāăąćĉċčďēĕėęěĝğġģĥĩīĭįĵķĺļľńņňōŏőŕŗřśŝşšţťũūŭůűųŵŷźżžſơưǎǐǒǔǖǘǚǜǟǡǧǩǫǭǰǵǹǻȁȃȅȇȉȋȍȏȑȓȕȗșțȟȧȩȫȭȯȱȳßøæœđłıħŧðþŋĸƀɨаеорсухіјѕкмнтвԁӏёїгпьԛԝαοεικνρτυχβμηάέίόύήω0134578@$|!l',
+    'aaaaaaceeeeiiiinooooouuuuyyaaaccccdeeeeegggghiiiijkiiinnnooorrrssssttuuuuuuwyzzzsouaiouuuuuaagkoojgnaaaeeiioorruusthaeooooysoaodiihtdpnkbiaeopcyxijskmhtbdieirnbqwaoeikvptuxbmnaeiounwoieastbasiii')
+$fn$;
+
+-- Folded a-z form without separators (space . _ -) or unfoldable signs.
 CREATE OR REPLACE FUNCTION public.name_skeleton(p_name text) RETURNS text
 LANGUAGE sql IMMUTABLE SET search_path = '' AS $fn$
-  SELECT regexp_replace(
-    translate(normalize(lower(COALESCE(p_name, '')), NFKC),
-      'аеорсухіјѕкмнтвԁӏαοεικνρτυχβμηäöüß0134578@$l|!àáâãåāèéêëēìíîïīòóôõøōùúûūýÿñç',
-      'aeopcyxijskmhtbdiaoeikvptuxbmnaousoieastbasiiiaaaaaaeeeeeiiiiioooooouuuuyync'),
-    '[^a-z]', '', 'g')
+  SELECT regexp_replace(public.name_fold(p_name), '[^a-z]', '', 'g')
+$fn$;
+
+-- True when every character could be folded (fit as a new name).
+CREATE OR REPLACE FUNCTION public.name_clean(p_name text) RETURNS boolean
+LANGUAGE sql IMMUTABLE SET search_path = '' AS $fn$
+  SELECT public.name_fold(p_name) ~ '^[a-z ._-]*$'
 $fn$;
 
 CREATE OR REPLACE FUNCTION public.reserved_name(p_name text) RETURNS boolean
@@ -159,6 +170,8 @@ BEGIN
      AND (staff OR NOT public.reserved_name(own)) THEN
     NEW.username := own;
   ELSIF public.reserved_name(NEW.username)
+     OR NOT public.name_clean(NEW.username)
+     OR length(COALESCE(NEW.username, '')) > 40
      OR (own IS NOT NULL AND own !~ '^user_([0-9]+|[0-9a-f]{32})')
      OR EXISTS (SELECT 1 FROM public.profiles p
                 WHERE lower(p.username) = lower(COALESCE(NEW.username, ''))) THEN

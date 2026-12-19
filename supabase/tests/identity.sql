@@ -169,6 +169,12 @@ BEGIN
   ASSERT NOT public.reserved_name('Badminton'), 'Badminton';
   ASSERT NOT public.reserved_name('Mitglied'), 'Mitglied';
   ASSERT public.name_skeleton('Ölbär 7') = 'oibart', 'skeleton';
+  ASSERT public.reserved_name(U&'\+01D400dmin'), 'bold A';
+  ASSERT public.reserved_name(U&'Adm\0131n'), 'dotless i';
+  ASSERT public.reserved_name(U&'\0102dmin'), 'A with breve';
+  ASSERT public.reserved_name(U&'W\0435ltenbibliothek'), 'Cyrillic e';
+  ASSERT NOT public.name_clean(U&'Anna \+01F600'), 'emoji is not foldable';
+  ASSERT public.name_clean('Jürgen B.'), 'German name';
 END $$;
 
 -- ── Chat as moderator ──

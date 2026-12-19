@@ -4,7 +4,7 @@ import { getActiveRestrictionScopes } from '../lib/admin-helpers.js';
 import { chatMessageType } from '../lib/chat-media.js';
 import { verifyAdminCaller, verifyAnonJwt } from '../lib/auth.js';
 import { allowed, clampInt, pgValue, resolveActor } from '../lib/actor.js';
-import { isStaffRole, reservedName } from '../lib/names.js';
+import { freeNameAllowed, isStaffRole, reservedName } from '../lib/names.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { CORS_HEADERS, SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { proxyToSupabase } from '../lib/supabase.js';
@@ -54,7 +54,7 @@ export async function senderName(env, actor, wanted, headers) {
     return { name: actor.username };
   }
   const name = String(wanted || '').trim().slice(0, 40);
-  if (!name || reservedName(name)) return { name: actor.username || 'Mitglied' };
+  if (!name || !freeNameAllowed(name, actor.profile?.role)) return { name: actor.username || 'Mitglied' };
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?username=ilike.${pgValue(name.replace(/[%_*\\]/g, ''))}&select=id&limit=3`, { headers });
     const rows = r.ok ? await r.json().catch(() => []) : null;
