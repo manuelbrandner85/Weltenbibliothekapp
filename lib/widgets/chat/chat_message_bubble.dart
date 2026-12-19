@@ -384,8 +384,7 @@ class ChatMessageBubble extends StatelessWidget {
         top: grouped ? 2 : groupGap,
       ),
       child: LayoutBuilder(builder: (context, box) {
-        final maxW =
-            maxBubbleWidth(box.maxWidth - (own ? 0 : avatarSlot + 4));
+        final maxW = maxBubbleWidth(box.maxWidth - (own ? 0 : avatarSlot + 4));
         final row = Row(
           mainAxisAlignment:
               own ? MainAxisAlignment.end : MainAxisAlignment.start,
@@ -409,7 +408,8 @@ class ChatMessageBubble extends StatelessWidget {
         if (own) return row;
         // The avatar hangs next to the bottom of the bubble and never makes
         // a short bubble taller; its touch area reaches a little beyond.
-        final pad = avatarSlot > avatarSize ? (avatarSlot - avatarSize) / 2 : 0.0;
+        final pad =
+            avatarSlot > avatarSize ? (avatarSlot - avatarSize) / 2 : 0.0;
         return Stack(
           clipBehavior: Clip.none,
           children: [
@@ -425,8 +425,7 @@ class ChatMessageBubble extends StatelessWidget {
                   name: name,
                   style: style,
                   size: avatarSize,
-                  imageUrl:
-                      (msg['avatar_url'] ?? msg['avatarUrl'])?.toString(),
+                  imageUrl: (msg['avatar_url'] ?? msg['avatarUrl'])?.toString(),
                   emoji: (msg['avatar_emoji'] ??
                           msg['avatarEmoji'] ??
                           msg['avatar'])
