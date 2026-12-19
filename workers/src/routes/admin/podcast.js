@@ -60,13 +60,49 @@ const BILDSTIL = {
   ursprung: 'ancient history photograph, archaeological site, golden hour, sense of deep time',
 };
 
-/** Prompt for a cover picture that fits the episode. */
-export function bildAnfrage(ep) {
-  const worum = [ep.topic, ep.title, String(ep.summary || '').slice(0, 300)].filter(Boolean).join('. ');
-  return `Square podcast cover picture about: ${worum}. ` +
-    `Style: ${BILDSTIL[ep.world] || BILDSTIL.vorhang}. Photorealistic, one clear subject, ` +
-    'everything rests naturally on the ground or its support, correct anatomy if people appear, ' +
-    'no text, no letters, no logos, no watermark, high detail.';
+const OHNE_SCHRIFT = 'The picture contains no text at all: no letters, no words, no numbers, no signs, ' +
+  'no book titles, no posters, no logos, no watermark, no captions.';
+
+/** Chat messages that turn the episode into one concrete picture scene (English, wordless). */
+export function szenenAnfrage(ep) {
+  const worum = [ep.topic, ep.title, String(ep.summary || '').slice(0, 400)].filter(Boolean).join(' – ');
+  return [
+    { role: 'system', content: 'You describe one photograph for a podcast cover. Answer with one English paragraph of ' +
+      '40 to 80 words and nothing else. Describe only what is visible: the main subject, the place, the light and the ' +
+      'camera view. The subject must show the topic directly and recognisably. Never mention text, titles, letters, ' +
+      'signs, books with titles, screens, posters or logos. No people unless the topic needs them.' },
+    { role: 'user', content: `Podcast episode: ${worum}` },
+  ];
+}
+
+/** Cleans the scene answer; null when unusable. Drops sentences that ask for writing. */
+export function leseSzene(t) {
+  const roh = String(t || '').replace(/^[\s"'„*]+|[\s"'“*]+$/g, '').replace(/\s+/g, ' ').trim();
+  const saetze = roh.split(/(?<=[.!?])\s+/)
+    .filter((x) => !/\b(text|title|letter|word|caption|sign|logo|poster|label|inscription|writing)s?\b/i.test(x));
+  const szene = saetze.join(' ').slice(0, 700);
+  return szene.split(' ').length >= 12 ? szene : null;
+}
+
+/** Prompt for a cover picture; scene from the text AI, else a plain fallback without the title. */
+export function bildAnfrage(ep, szene) {
+  const motiv = szene || `A photograph that shows ${ep.topic} directly and recognisably.`;
+  return `${motiv} Style: ${BILDSTIL[ep.world] || BILDSTIL.vorhang}. Photorealistic square image, one clear subject, ` +
+    'everything rests naturally on the ground or its support, correct anatomy if people appear, high detail. ' +
+    OHNE_SCHRIFT;
+}
+
+/** Reads the picture check answer: {schrift, passt}; null when not understood. */
+export function lesePruefung(t) {
+  const s = String(t || '');
+  const a = s.indexOf('{'), b = s.lastIndexOf('}');
+  if (a >= 0 && b > a) {
+    try {
+      const j = JSON.parse(s.slice(a, b + 1));
+      if (typeof j.text === 'boolean' && typeof j.fits === 'boolean') return { schrift: j.text, passt: j.fits };
+    } catch (_) { /* fall through */ }
+  }
+  return null;
 }
 
 /** Storage path of an uploaded file, or null for GitHub assets. */
@@ -156,12 +192,58 @@ export async function handleAdminPodcast(request, env, ctx, url, path, method, c
     const p = speicherPfad(audioUrl);
     if (p) await fetch(`${SUPABASE_URL}/storage/v1/object/podcast/${p}`, { method: 'DELETE', headers: svcStorage }).catch(() => {});
   };
+  // Looks at a picture: any writing in it, and does it show the scene?
+  const pruefeBild = async (b64, szene) => {
+    const frage = 'Look at this picture. Answer only with JSON {"text": true|false, "fits": true|false}. ' +
+      '"text" is true if any letters, words, numbers, signs, logos or writing are visible anywhere. ' +
+      `"fits" is true if the picture clearly shows: ${szene.slice(0, 400)}`;
+    if (env.GEMINI_API_KEY) {
+      try {
+        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent' +
+          `?key=${env.GEMINI_API_KEY}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: frage }, { inline_data: { mime_type: 'image/png', data: b64 } }] }],
+            generationConfig: { temperature: 0 } }),
+          signal: AbortSignal.timeout(25_000),
+        });
+        if (r.ok) {
+          const j = await r.json();
+          const p = lesePruefung(j?.candidates?.[0]?.content?.parts?.map((x) => x.text || '').join(''));
+          if (p) return p;
+        }
+      } catch (_) { /* next checker */ }
+    }
+    try {
+      const bin = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+      const r = await env.AI.run('@cf/llava-hf/llava-1.5-7b-hf', { image: [...bin], prompt: frage, max_tokens: 60 });
+      return lesePruefung(r?.description);
+    } catch (_) { return null; }
+  };
+  // Draws up to three pictures and keeps the first one without writing that fits the topic.
   const malen = async (ep) => {
     if (!env.AI || !env.R2_BUCKET) return null;
+    const ki = await frageKis(env, szenenAnfrage(ep), {
+      maxTokens: 220, temperature: 0.8, ms: 20_000, gesamt: 25_000, staffel: 8_000, offen: true, pruefe: leseSzene,
+    }).catch(() => ({}));
+    const szene = ki.wert || null;
+    let beste = null;
+    for (let versuch = 0; versuch < 3; versuch++) {
+      let b64;
+      try {
+        const r = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', {
+          prompt: bildAnfrage(ep, szene).slice(0, 2000), steps: 8, seed: Math.floor(Math.random() * 1e9),
+        });
+        b64 = r?.image;
+      } catch (_) { b64 = null; }
+      if (!b64) continue;
+      const p = await pruefeBild(b64, szene || ep.topic);
+      if (!p) { beste = beste || b64; break; }
+      if (!p.schrift && p.passt) { beste = b64; break; }
+      if (!p.schrift && !beste) beste = b64;
+    }
+    if (!beste) return null;
     try {
-      const r = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', { prompt: bildAnfrage(ep).slice(0, 2000), steps: 8 });
-      if (!r?.image) return null;
-      const bin = Uint8Array.from(atob(r.image), (c) => c.charCodeAt(0));
+      const bin = Uint8Array.from(atob(beste), (c) => c.charCodeAt(0));
       const key = `podcast-covers/${ep.id}-${Date.now()}.png`;
       await env.R2_BUCKET.put(key, bin, { httpMetadata: { contentType: 'image/png' } });
       return publicMediaUrl(request, key);
