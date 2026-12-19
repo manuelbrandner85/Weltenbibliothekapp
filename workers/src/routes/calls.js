@@ -142,7 +142,7 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
       const added = Array.isArray(call.added) ? call.added : null;
       let ring = ringingIds(call, added);
       if (env.CALL_RING_LIMITER && ring.length) {
-        // Whoever rings: a phone rings at most a few dozen times a minute.
+        // Whoever rings: a phone rings at most ten times a minute.
         // Over that, the call stays open and the person sees it as missed.
         const allowed = [];
         for (const id of ring) {
