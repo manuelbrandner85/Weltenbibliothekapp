@@ -1,6 +1,7 @@
 import { checkOutranks, identityHash, logAudit, resolveProfileUuid } from '../../lib/admin-helpers.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
+import { linkProfile } from '../../lib/profile-link.js';
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -198,6 +199,17 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
           const reqRows = getRes.ok ? await getRes.json().catch(() => []) : [];
           if (reqRows.length === 0) return errorResponse('Antrag nicht gefunden', 404);
           const req = reqRows[0];
+
+          if (action === 'approve' && req.type === 'profile_link') {
+            // Same checks as POST /api/admin/profiles/:id/link.
+            if (!caller.isHighPrivilege) return errorResponse('Admin oder Root-Admin erforderlich', 403, 'high_privilege_required');
+            const done = await linkProfile(svcHeaders, req.target_profile_id, req.user_id);
+            logAudit(svcHeaders, {
+              admin_username: caller.username, action: 'profile_link', target_id: req.target_profile_id,
+              details: { auth_uid: req.user_id, result: done.result, request_id: reqId },
+            });
+            if (done.result !== 'linked') return errorResponse(done.text, done.status, done.result);
+          }
 
           if (action === 'approve') {
             if (req.type === 'reactivation') {

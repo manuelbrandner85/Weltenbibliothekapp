@@ -26,6 +26,9 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
   Map<String, dynamic>? _detail;
   bool _loading = true;
   String? _error;
+  // Open requests to link this older profile to a sign-in.
+  List<Map<String, dynamic>> _linkRequests = const [];
+  bool _linking = false;
 
   @override
   void initState() {
@@ -50,7 +53,208 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
         _detail = data;
         _loading = false;
       });
+      if (_needsLink(data['profile'])) unawaited(_loadLinkRequests());
     }
+  }
+
+  /// Older profile (only an old device id) that has no sign-in yet.
+  static bool _needsLink(dynamic profile) {
+    if (profile is! Map) return false;
+    final legacy = (profile['legacy_user_id'] ?? '').toString();
+    final uid = profile['auth_uid'];
+    return legacy.isNotEmpty && (uid == null || uid.toString().isEmpty);
+  }
+
+  String get _profileId =>
+      ((_detail?['profile'] as Map?)?['id'] ?? widget.user.userId).toString();
+
+  Future<void> _loadLinkRequests() async {
+    try {
+      final res = await AdminApiClient.instance
+          .getJson('/api/admin/account-requests?status=pending');
+      final rows = (res['requests'] as List?) ?? const [];
+      final mine = rows
+          .whereType<Map>()
+          .map((r) => Map<String, dynamic>.from(r))
+          .where((r) =>
+              r['type'] == 'profile_link' &&
+              r['target_profile_id']?.toString() == _profileId)
+          .toList();
+      if (mounted) setState(() => _linkRequests = mine);
+    } catch (_) {
+      if (mounted) setState(() => _linkRequests = const []);
+    }
+  }
+
+  static String _serverText(Object e) {
+    if (e is AdminApiException) {
+      try {
+        final body = jsonDecode(e.bodySnippet);
+        if (body is Map && body['error'] != null) {
+          return body['error'].toString();
+        }
+      } catch (_) {}
+      if (e.statusCode == 403) return 'Dafür fehlen dir die Rechte.';
+    }
+    return 'Verknüpfen hat nicht geklappt. Bitte gleich noch einmal.';
+  }
+
+  Future<void> _link(String authUid, {String? requestId}) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => WBAlertDialog(
+        backgroundColor: const Color(0xFF14110F),
+        title: const Text('Konto verknüpfen?',
+            style: TextStyle(color: Colors.white)),
+        content: Text(
+          'Das alte Profil @${widget.user.username} gehört danach zu der '
+          'Anmeldung $authUid. Das lässt sich nicht selbst rückgängig '
+          'machen. Nur verknüpfen, wenn du sicher bist, dass es dieselbe '
+          'Person ist.',
+          style: const TextStyle(color: Colors.white70),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Abbrechen',
+                style: TextStyle(color: Colors.white54)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text('Verknüpfen',
+                style: TextStyle(color: widget.accentBright)),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() => _linking = true);
+    String message;
+    try {
+      await AdminApiClient.instance.postJson(
+        '/api/admin/profiles/${Uri.encodeComponent(_profileId)}/link',
+        body: {
+          'auth_uid': authUid,
+          if (requestId != null) 'request_id': requestId,
+        },
+      );
+      message = 'Konto verknüpft.';
+    } catch (e) {
+      message = _serverText(e);
+    }
+    if (!mounted) return;
+    setState(() => _linking = false);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    await _load();
+  }
+
+  Future<void> _linkByHand() async {
+    final ctrl = TextEditingController();
+    final uid = await showDialog<String>(
+      context: context,
+      builder: (ctx) => WBAlertDialog(
+        backgroundColor: const Color(0xFF14110F),
+        title: const Text('Anmeldung angeben',
+            style: TextStyle(color: Colors.white)),
+        content: TextField(
+          controller: ctrl,
+          autofocus: true,
+          style: const TextStyle(color: Colors.white),
+          decoration: const InputDecoration(
+            labelText: 'Anmelde-ID (UUID)',
+            labelStyle: TextStyle(color: Colors.white60),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Abbrechen',
+                style: TextStyle(color: Colors.white54)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
+            child: Text('Weiter', style: TextStyle(color: widget.accentBright)),
+          ),
+        ],
+      ),
+    );
+    ctrl.dispose();
+    if (uid == null || uid.isEmpty || !mounted) return;
+    final valid = RegExp(
+            r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
+            caseSensitive: false)
+        .hasMatch(uid);
+    if (!valid) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Das ist keine gültige Anmelde-ID.')));
+      return;
+    }
+    await _link(uid);
+  }
+
+  Widget _buildLinkSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 16),
+        _SectionLabel('Altes Profil verknüpfen', Icons.link_rounded,
+            widget.accentBright),
+        const SizedBox(height: 6),
+        const Text(
+          'Dieses Profil stammt aus der Zeit vor der Anmeldung und gehört '
+          'noch zu keinem Konto.',
+          style: TextStyle(color: Colors.white60, fontSize: 12),
+        ),
+        const SizedBox(height: 8),
+        if (_linkRequests.isEmpty)
+          const Text('Keine offene Anfrage.',
+              style: TextStyle(color: Colors.white54, fontSize: 12)),
+        ..._linkRequests.map((r) {
+          final uid = (r['user_id'] ?? '').toString();
+          return Container(
+            margin: const EdgeInsets.only(bottom: 6),
+            padding: const EdgeInsets.all(10),
+            decoration: WBBoxDecoration(
+              color: widget.accent.withValues(alpha: 0.07),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: widget.accent.withValues(alpha: 0.2)),
+            ),
+            child: Row(children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Anfrage vom ${_fmtDate(r['created_at'])}',
+                        style: const TextStyle(
+                            color: Colors.white70, fontSize: 12)),
+                    Text(uid,
+                        style: const TextStyle(
+                            color: Colors.white54, fontSize: 12),
+                        overflow: TextOverflow.ellipsis),
+                  ],
+                ),
+              ),
+              TextButton(
+                onPressed: _linking || uid.isEmpty
+                    ? null
+                    : () => _link(uid, requestId: r['id']?.toString()),
+                child: Text('Konto verknüpfen',
+                    style: TextStyle(color: widget.accentBright)),
+              ),
+            ]),
+          );
+        }),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            onPressed: _linking ? null : _linkByHand,
+            icon: Icon(Icons.link_rounded, color: widget.accent, size: 16),
+            label: Text('Konto verknüpfen (Anmelde-ID eingeben)',
+                style: TextStyle(color: widget.accent, fontSize: 12)),
+          ),
+        ),
+      ],
+    );
   }
 
   String _fmtDate(dynamic v) {
@@ -198,6 +402,8 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
             Icons.access_time_rounded),
         if ((profile['bio'] as String? ?? '').isNotEmpty)
           _DetailRow('Bio', profile['bio'] as String, Icons.info_rounded),
+
+        if (_needsLink(profile)) _buildLinkSection(),
 
         if (warnings.isNotEmpty) ...[
           const SizedBox(height: 16),

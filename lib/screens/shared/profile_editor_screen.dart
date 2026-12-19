@@ -902,7 +902,17 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
             debugPrint('⚠️ Admin-Status erfordert Backend-Verbindung');
           }
 
-          // Kein Warning-Banner für normale User – nur stiller Fallback
+          // Kein Warning-Banner für normale User – nur stiller Fallback,
+          // außer das alte Profil muss erst vom Team verknüpft werden.
+          final notice = ProfileSyncService.lastSyncNotice;
+          if (notice != null && mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(notice),
+                duration: const Duration(seconds: 6),
+              ),
+            );
+          }
         }
       } else {
         // energie, vorhang, ursprung: all use the unified EnergieProfile (birth data)
@@ -1045,7 +1055,17 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
             debugPrint('⚠️ Admin-Status erfordert Backend-Verbindung');
           }
 
-          // Kein Warning-Banner für normale User – nur stiller Fallback
+          // Kein Warning-Banner für normale User – nur stiller Fallback,
+          // außer das alte Profil muss erst vom Team verknüpft werden.
+          final notice = ProfileSyncService.lastSyncNotice;
+          if (notice != null && mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(notice),
+                duration: const Duration(seconds: 6),
+              ),
+            );
+          }
         }
       }
 

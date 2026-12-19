@@ -1,6 +1,7 @@
 import { findBlacklistedIdentity } from '../lib/admin-helpers.js';
 import { UUID_RE, pgValue, resolveActor } from '../lib/actor.js';
 import { freeNameAllowed, newUsernameProblem } from '../lib/names.js';
+import { fileLinkRequest } from '../lib/profile-link.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 
@@ -188,14 +189,16 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
           // proof. Such a row is linked to the sign-in by the team.
           if (!existing && legacyUserId) {
             const lookup = await fetch(
-              `${SUPABASE_URL}/rest/v1/profiles?select=id&legacy_user_id=eq.${encodeURIComponent(legacyUserId)}&limit=1`,
+              `${SUPABASE_URL}/rest/v1/profiles?select=id,username&legacy_user_id=eq.${encodeURIComponent(legacyUserId)}&limit=1`,
               { headers: { 'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}` } }
             ).catch(() => null);
             if (!lookup || !lookup.ok) return jsonResponse({ success: false, error: 'Speichern ist gerade nicht möglich. Bitte gleich noch einmal.' }, 503);
             const arr = await lookup.json().catch(() => []);
             if (Array.isArray(arr) && arr.length > 0) {
+              // The team sees the request in the admin inbox and links it.
+              await fileLinkRequest({ 'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}` }, actor, arr[0]);
               return jsonResponse({ success: false, code: 'link_required',
-                error: 'Dein älteres Profil muss einmal vom Team mit diesem Gerät verbunden werden. Bitte melde dich beim Team.' }, 409);
+                error: 'Dein altes Profil muss einmalig verknüpft werden. Das Team wurde benachrichtigt.' }, 409);
             }
           }
 

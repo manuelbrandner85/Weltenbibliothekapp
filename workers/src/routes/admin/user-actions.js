@@ -1,5 +1,7 @@
 import { checkOutranks, identityHash, logAudit, resolveProfileUuid } from '../../lib/admin-helpers.js';
 import { checkAdminRateLimit } from '../../lib/auth.js';
+import { UUID_RE, allowed, pgValue } from '../../lib/actor.js';
+import { linkProfile } from '../../lib/profile-link.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 
@@ -7,6 +9,33 @@ import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 // Returns NO_MATCH when none of its routes matched so the caller continues
 // with the next group in the original order.
 export async function handleAdminUserActions(request, env, ctx, url, path, method, caller, svcKey, svcHeaders, pushNotif) {
+
+      // ── POST /api/admin/profiles/:id/link ───────────────────
+      // Links an older profile row (old device id, no sign-in yet) to a
+      // sign-in. Body: { auth_uid, request_id? }. Admin or root admin only.
+      if (method === 'POST' && /^\/api\/admin\/profiles\/[^/]+\/link\/?$/.test(path)) {
+        if (!caller.isHighPrivilege) return errorResponse('Admin oder Root-Admin erforderlich', 403, 'high_privilege_required');
+        if (!svcKey || svcKey === env.SUPABASE_ANON_KEY) return errorResponse('Verknüpfen ist gerade nicht möglich.', 503);
+        if (!(await allowed(env.PROFILE_LINK_LIMITER, `link:${caller.username}`))) {
+          return errorResponse('Zu viele Verknüpfungen in kurzer Zeit. Bitte kurz warten.', 429, 'RATE_LIMITED');
+        }
+        const profileId = decodeURIComponent(path.split('/')[4] || '');
+        const body = await request.clone().json().catch(() => ({}));
+        const authUid = String(body?.auth_uid || '').trim();
+        const requestId = typeof body?.request_id === 'string' && UUID_RE.test(body.request_id) ? body.request_id : null;
+        const done = await linkProfile(svcHeaders, profileId, authUid);
+        logAudit(svcHeaders, {
+          admin_username: caller.username, action: 'profile_link', target_id: profileId,
+          details: { auth_uid: authUid, result: done.result, request_id: requestId },
+        });
+        if (done.result !== 'linked') return errorResponse(done.text, done.status, done.result);
+        // Close the open requests for this row and sign-in.
+        await fetch(`${SUPABASE_URL}/rest/v1/account_requests?type=eq.profile_link&status=eq.pending&target_profile_id=eq.${pgValue(profileId)}&user_id=eq.${pgValue(authUid)}`, {
+          method: 'PATCH', headers: svcHeaders,
+          body: JSON.stringify({ status: 'approved', handled_by: caller.username, handled_at: new Date().toISOString() }),
+        }).catch(() => {});
+        return jsonResponse({ success: true, result: 'linked', profile_id: profileId, auth_uid: authUid });
+      }
 
       // ── GET /api/admin/users/:userId/detail ─────────────────
       // Aggregiert Profil, Modul-Fortschritt, Warnungen, Admin-Aktionen.

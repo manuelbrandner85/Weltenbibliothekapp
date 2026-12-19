@@ -37,6 +37,22 @@ class ProfileSyncService {
   // MATERIE PROFILE
   // ════════════════════════════════════════════════════════════
 
+  /// Shown when an older profile row must first be linked by the team.
+  static const linkRequiredText =
+      'Dein altes Profil muss einmalig verknüpft werden. '
+      'Das Team wurde benachrichtigt.';
+
+  /// Notice from the last save, for the screen to show (null when none).
+  static String? lastSyncNotice;
+
+  static void _noteSaveError(Object e) {
+    final text = e.toString();
+    lastSyncNotice = text.contains('einmalig verknüpft') ||
+            text.contains('link_required')
+        ? linkRequiredText
+        : null;
+  }
+
   /// The old client-made device id (`user_<ts>_<rand>`), or null.
   String? _legacyId() {
     try {
@@ -56,6 +72,7 @@ class ProfileSyncService {
       {String? password} // ✅ NEU: Optional Root-Admin Passwort
       ) async {
     try {
+      lastSyncNotice = null;
       final url = Uri.parse('$_baseUrl/api/profile/materie');
 
       // v5.44.3: legacy_user_id mitschicken damit Worker InvisibleAuth-IDs
@@ -116,6 +133,7 @@ class ProfileSyncService {
         },
       );
     } catch (e) {
+      _noteSaveError(e);
       if (kDebugMode) {
         debugPrint('❌ Netzwerk-Fehler beim Speichern: $e');
       }
@@ -236,6 +254,7 @@ class ProfileSyncService {
       {String? password} // ✅ NEU: Optional Root-Admin Passwort
       ) async {
     try {
+      lastSyncNotice = null;
       final url = Uri.parse('$_baseUrl/api/profile/energie');
 
       // v5.44.3: legacy_user_id mitschicken (siehe Materie)
@@ -313,6 +332,7 @@ class ProfileSyncService {
         },
       );
     } catch (e) {
+      _noteSaveError(e);
       if (kDebugMode) {
         debugPrint('❌ Netzwerk-Fehler beim Speichern: $e');
       }

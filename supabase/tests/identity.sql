@@ -51,6 +51,12 @@ CREATE TABLE public.user_skill_tree (
 CREATE TABLE public.user_vorhang_progress (user_id uuid, module_code text, completed_at timestamptz);
 INSERT INTO public.user_vorhang_progress VALUES
   ('00000000-0000-0000-0000-0000000000a1', 'V-OLD', now());
+CREATE TABLE public.account_requests (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), type text NOT NULL, user_id text, username text,
+  message text, status text NOT NULL DEFAULT 'pending', handled_by text,
+  created_at timestamptz NOT NULL DEFAULT now(), handled_at timestamptz,
+  CONSTRAINT account_requests_type_chk CHECK (type IN ('reactivation','appeal','self_deletion')));
+ALTER TABLE public.account_requests ENABLE ROW LEVEL SECURITY;
 -- Supabase gives the client roles everything on new tables.
 GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated, service_role;
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
@@ -62,6 +68,8 @@ CREATE POLICY profiles_own ON public.profiles FOR UPDATE USING (id = auth.uid())
 -- Every step runs twice, as on each release.
 \ir ../migrations/20261219_v205_server_identity.sql
 \ir ../migrations/20261219_v205_server_identity.sql
+\ir ../migrations/20261219_v208_profile_link_requests.sql
+\ir ../migrations/20261219_v208_profile_link_requests.sql
 
 INSERT INTO public.profiles (id, username, role, full_name, birth_date, legacy_user_id) VALUES
   ('00000000-0000-0000-0000-0000000000a1', 'Anna', 'user', 'Anna Beispiel', '1990-01-02', NULL),
@@ -331,3 +339,58 @@ BEGIN
   RAISE NOTICE 'identity ok';
 END $$;
 RESET ROLE;
+
+-- v208: the team links an older profile row to a sign-in, with all checks.
+INSERT INTO auth.users (id) VALUES
+  ('00000000-0000-0000-0000-0000000000c2'), ('00000000-0000-0000-0000-0000000000c3'),
+  ('00000000-0000-0000-0000-0000000000c5');
+INSERT INTO public.profiles (id, username, role, legacy_user_id) VALUES
+  ('00000000-0000-0000-0000-0000000000c1', 'Alt1', 'user', 'user_1_alt'),
+  ('00000000-0000-0000-0000-0000000000c2', 'Neu', 'user', NULL),
+  ('00000000-0000-0000-0000-0000000000c4', 'Alt2', 'user', 'user_2_alt');
+SET ROLE authenticated;
+DO $$
+BEGIN
+  BEGIN
+    PERFORM public.link_profile_auth_uid('00000000-0000-0000-0000-0000000000c1',
+      '00000000-0000-0000-0000-0000000000c3');
+    RAISE EXCEPTION 'linking should be server only';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+END $$;
+RESET ROLE;
+DO $$
+DECLARE
+  l1 uuid := '00000000-0000-0000-0000-0000000000c1';
+  l2 uuid := '00000000-0000-0000-0000-0000000000c4';
+BEGIN
+  ASSERT NOT has_function_privilege('anon', 'public.link_profile_auth_uid(uuid,uuid)', 'EXECUTE'), 'anon cannot link';
+  ASSERT NOT has_function_privilege('authenticated', 'public.link_profile_auth_uid(uuid,uuid)', 'EXECUTE'), 'members cannot link';
+  ASSERT public.link_profile_auth_uid(l1, '00000000-0000-0000-0000-0000000000c3') = 'linked', 'link';
+  ASSERT (SELECT auth_uid FROM public.profiles WHERE id = l1) = '00000000-0000-0000-0000-0000000000c3', 'auth_uid set';
+  ASSERT public.link_profile_auth_uid(l1, '00000000-0000-0000-0000-0000000000c5') = 'already_linked', 'no relink';
+  ASSERT (SELECT auth_uid FROM public.profiles WHERE id = l1) = '00000000-0000-0000-0000-0000000000c3', 'first link kept';
+  ASSERT public.link_profile_auth_uid(l2, '00000000-0000-0000-0000-0000000000c2') = 'uid_has_profile', 'sign-in with own row';
+  ASSERT public.link_profile_auth_uid(l2, '00000000-0000-0000-0000-0000000000c3') = 'uid_has_profile', 'sign-in already linked';
+  ASSERT public.link_profile_auth_uid('00000000-0000-0000-0000-0000000000c2',
+    '00000000-0000-0000-0000-0000000000c5') = 'not_legacy', 'only older rows';
+  ASSERT public.link_profile_auth_uid('00000000-0000-0000-0000-0000000000ff',
+    '00000000-0000-0000-0000-0000000000c5') = 'not_found', 'missing row';
+  ASSERT public.link_profile_auth_uid(l2, '00000000-0000-0000-0000-0000000000fe') = 'no_user', 'unknown sign-in';
+  ASSERT (SELECT auth_uid FROM public.profiles WHERE id = l2) IS NULL, 'refusals change nothing';
+  -- Requests: the new type is allowed, one open request per sign-in and row.
+  INSERT INTO public.account_requests (type, user_id, target_profile_id)
+    VALUES ('profile_link', '00000000-0000-0000-0000-0000000000c5', l2);
+  BEGIN
+    INSERT INTO public.account_requests (type, user_id, target_profile_id)
+      VALUES ('profile_link', '00000000-0000-0000-0000-0000000000c5', l2);
+    RAISE EXCEPTION 'second open request should fail';
+  EXCEPTION WHEN unique_violation THEN NULL;
+  END;
+  BEGIN
+    INSERT INTO public.account_requests (type) VALUES ('sonstwas');
+    RAISE EXCEPTION 'unknown type should fail';
+  EXCEPTION WHEN check_violation THEN NULL;
+  END;
+  RAISE NOTICE 'profile link ok';
+END $$;

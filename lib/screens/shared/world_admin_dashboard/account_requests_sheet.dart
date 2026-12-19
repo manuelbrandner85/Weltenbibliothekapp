@@ -81,6 +81,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
         'reactivation' => '🔓 Reaktivierung',
         'appeal' => '⚖️ Einspruch',
         'self_deletion' => '🗑️ Selbst-Löschung',
+        'profile_link' => '🔗 Konto verknüpfen',
         _ => t ?? '?',
       };
 

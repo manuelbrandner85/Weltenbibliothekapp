@@ -868,7 +868,16 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
       // v118: Wenn das Profil NICHT in der Cloud landete, klar warnen und
       // Erneut-Versuch anbieten statt den User mit einem reinen Offline-
       // Profil weiterzuschicken (genau das fuehrte zu "fehlenden" Profilen).
-      if (!backendOk && mounted) {
+      final linkNotice = ProfileSyncService.lastSyncNotice;
+      if (!backendOk && linkNotice != null && mounted) {
+        // The older profile waits for the team; retrying would not help.
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(linkNotice),
+            duration: const Duration(seconds: 6),
+          ),
+        );
+      } else if (!backendOk && mounted) {
         final retry = await showDialog<bool>(
           context: context,
           builder: (ctx) => WBAlertDialog(
