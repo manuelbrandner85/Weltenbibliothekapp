@@ -1,0 +1,158 @@
+// Private chat rooms (migration v197): only invited members read and write.
+// The worker checks who asks (Supabase token) and calls the database
+// functions with the service role; the tables are closed for direct writes.
+import { verifyAnonJwt } from '../lib/auth.js';
+import { NO_MATCH } from '../lib/dispatch.js';
+import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
+import { cleanTargets } from './calls.js';
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const BUSY = 'Private Räume sind gerade nicht erreichbar. Bitte gleich noch einmal.';
+const WORLDS = ['materie', 'energie', 'vorhang', 'ursprung'];
+
+export const PRIVATE_PATHS = [
+  '/api/private/rooms', '/api/private/create', '/api/private/invite',
+  '/api/private/leave', '/api/private/remove', '/api/private/messages',
+  '/api/private/send', '/api/private/delete',
+];
+
+/** Room name: trimmed, no control characters, 1 to 60 characters. */
+export function cleanRoomName(raw) {
+  const s = String(raw ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!s) return null;
+  return [...s].slice(0, 60).join('');
+}
+
+/** Text of a message: at most 2000 characters, no control characters. */
+export function cleanMessageText(raw) {
+  return [...String(raw ?? '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '')]
+    .slice(0, 2000).join('').trim();
+}
+
+/**
+ * Only files stored by this worker's upload route may be sent: pictures from
+ * /api/media/file/media/<own user>/... and voice from .../voice/<own user>/...
+ */
+export function ownMediaUrl(raw, origin, userId, type) {
+  if (typeof raw !== 'string' || raw.length > 400) return null;
+  let u;
+  try {
+    u = new URL(raw);
+  } catch (_) {
+    return null;
+  }
+  if (u.origin !== origin || u.protocol !== 'https:' || u.search || u.hash) return null;
+  const folder = type === 'voice' ? 'voice' : 'media';
+  const prefix = `/api/media/file/${folder}/${userId}/`;
+  if (!u.pathname.startsWith(prefix)) return null;
+  if (!/^[0-9a-f-]{36}\.\w{2,4}$/.test(u.pathname.slice(prefix.length))) return null;
+  return u.toString();
+}
+
+async function rpc(env, name, args) {
+  const key = env.SUPABASE_SERVICE_ROLE_KEY;
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+    method: 'POST',
+    headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(args),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!r.ok) throw new Error(`supabase ${r.status}`);
+  return r.json();
+}
+
+function answer(result, status = 409) {
+  if (result && typeof result === 'object' && !Array.isArray(result) && result.error) {
+    return errorResponse(String(result.error), status);
+  }
+  return null;
+}
+
+export async function handlePrivateRoomRoutes(request, env, ctx, url, path, method) {
+  if (!PRIVATE_PATHS.includes(path)) return NO_MATCH;
+  const isGet = path === '/api/private/rooms' || path === '/api/private/messages';
+  if (method !== (isGet ? 'GET' : 'POST')) return errorResponse('Methode nicht erlaubt', 405);
+  if (!env.SUPABASE_SERVICE_ROLE_KEY) return errorResponse(BUSY, 503);
+
+  const user = await verifyAnonJwt(request, env);
+  const me = user?.role === 'authenticated' ? user?.sub : null;
+  if (!me || !UUID_RE.test(me)) {
+    return errorResponse('Bitte melde dich neu an, dann klappen private Räume.', 401);
+  }
+  if (!isGet && env.PRIVATE_CHAT_LIMITER) {
+    const ok = await env.PRIVATE_CHAT_LIMITER.limit({ key: `pr:${me}` });
+    if (!ok.success) return errorResponse('Zu viele Nachrichten in kurzer Zeit. Bitte kurz warten.', 429);
+  }
+
+  try {
+    if (path === '/api/private/rooms') {
+      const rooms = await rpc(env, 'private_room_list', { p_me: me });
+      return jsonResponse({ rooms: Array.isArray(rooms) ? rooms : [] });
+    }
+    if (path === '/api/private/messages') {
+      const room = url.searchParams.get('room') || '';
+      if (!UUID_RE.test(room)) return errorResponse('Kein Raum.', 400);
+      const lim = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '150', 10) || 150, 1), 300);
+      const res = await rpc(env, 'private_room_messages_of', { p_me: me, p_room: room, p_limit: lim });
+      return answer(res, 404) || jsonResponse({ room: res.room, messages: Array.isArray(res.messages) ? res.messages : [] });
+    }
+
+    const body = await request.json().catch(() => ({}));
+    const room = String(body?.room_id || '');
+
+    if (path === '/api/private/create') {
+      const name = cleanRoomName(body?.name);
+      if (!name) return errorResponse('Bitte gib dem Raum einen Namen.', 400);
+      const world = WORLDS.includes(body?.world) ? body.world : 'materie';
+      const res = await rpc(env, 'private_room_create', {
+        p_me: me, p_name: name, p_world: world, p_members: cleanTargets(body?.members, 19),
+      });
+      return answer(res) || jsonResponse({ room: res.room });
+    }
+
+    if (!UUID_RE.test(room)) return errorResponse('Kein Raum.', 400);
+
+    if (path === '/api/private/invite') {
+      const members = cleanTargets(body?.members, 19);
+      if (members.length === 0) return errorResponse('Wen möchtest du einladen?', 400);
+      const res = await rpc(env, 'private_room_invite', { p_me: me, p_room: room, p_members: members });
+      return answer(res) || jsonResponse({ room: res.room });
+    }
+    if (path === '/api/private/leave') {
+      await rpc(env, 'private_room_leave', { p_me: me, p_room: room });
+      return jsonResponse({ ok: true });
+    }
+    if (path === '/api/private/remove') {
+      const member = String(body?.member_id || '');
+      if (!UUID_RE.test(member)) return errorResponse('Keine Person.', 400);
+      const res = await rpc(env, 'private_room_remove', { p_me: me, p_room: room, p_member: member });
+      return answer(res, 403) || jsonResponse({ room: res.room });
+    }
+    if (path === '/api/private/delete') {
+      const id = String(body?.message_id || '');
+      if (!UUID_RE.test(id)) return errorResponse('Keine Nachricht.', 400);
+      const res = await rpc(env, 'private_room_delete_message', { p_me: me, p_message: id });
+      return answer(res, 403) || jsonResponse({ ok: true });
+    }
+    if (path === '/api/private/send') {
+      const type = body?.type === 'image' || body?.type === 'voice' ? body.type : 'text';
+      const text = cleanMessageText(body?.text);
+      let media = null;
+      if (type !== 'text') {
+        media = ownMediaUrl(body?.media_url, url.origin, me, type);
+        if (!media) return errorResponse('Diese Datei kann nicht gesendet werden.', 400);
+      } else if (!text) {
+        return errorResponse('Die Nachricht ist leer.', 400);
+      }
+      const reply = UUID_RE.test(String(body?.reply_to || '')) ? body.reply_to : null;
+      const res = await rpc(env, 'private_room_send', {
+        p_me: me, p_room: room, p_content: text, p_type: type, p_media_url: media, p_reply_to: reply,
+      });
+      return answer(res) || jsonResponse({ message: res.message });
+    }
+  } catch (e) {
+    console.error('private rooms failed:', e.message);
+    return errorResponse(BUSY, 503);
+  }
+  return NO_MATCH;
+}

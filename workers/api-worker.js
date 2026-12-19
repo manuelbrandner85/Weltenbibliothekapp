@@ -42,6 +42,8 @@
  *   GET/POST /api/recherche-tief/*  → Tiefer graben (Belege, Widersprueche, Geldgeber, Video, Live-Rueckblick)
  *   GET  /go/* | /out               → Short-URL-Redirect
  *   GET/POST /api/wissen/*          → Gedaechtnis der Bibliothek (src/routes/wissen.js)
+ *   GET/POST /api/private/*         → Private Chat-Raeume (src/routes/private_rooms.js)
+ *   GET /api/chat/link-preview      → Link-Vorschau mit SSRF-Schutz (src/lib/link-preview.js)
  */
 
 // Module layout (bundled by wrangler/esbuild):
@@ -65,6 +67,7 @@ import { handleIntelRoutes } from './src/routes/intel.js';
 import { handleKaninchenbauRoutes } from './src/routes/kaninchenbau.js';
 import { handleLivekitRoutes } from './src/routes/livekit.js';
 import { handleCallRoutes } from './src/routes/calls.js';
+import { handlePrivateRoomRoutes } from './src/routes/private_rooms.js';
 import { handleMediaRoutes } from './src/routes/media.js';
 import { handleMentorRoutes } from './src/routes/mentor.js';
 import { handleMiscRoutes } from './src/routes/misc.js';
@@ -138,6 +141,12 @@ export default {
 
     {
       const _r = await handleCallRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
+
+    // Private chat rooms: only invited members.
+    {
+      const _r = await handlePrivateRoomRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;
     }
 

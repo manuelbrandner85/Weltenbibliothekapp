@@ -1,9 +1,10 @@
-import { handleUpload } from '../../media.mjs';
+import { handleUpload, rateLimitKey } from '../../media.mjs';
+import { checkPreviewUrl, fetchPreview } from '../lib/link-preview.js';
 import { getActiveRestrictionScopes } from '../lib/admin-helpers.js';
 import { chatMessageType } from '../lib/chat-media.js';
 import { verifyAnonJwt } from '../lib/auth.js';
 import { NO_MATCH } from '../lib/dispatch.js';
-import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
+import { CORS_HEADERS, SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { proxyToSupabase } from '../lib/supabase.js';
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
@@ -284,6 +285,34 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
       return result.status === 200
         ? jsonResponse(result.body)
         : errorResponse(result.body, result.status);
+    }
+
+    // ── Link preview (fetched here, never by the app) ─────────
+    if (path === '/api/chat/link-preview' && method === 'GET') {
+      const target = url.searchParams.get('url') || '';
+      if (!checkPreviewUrl(target)) return errorResponse('Dieser Link kann nicht angezeigt werden.', 400);
+      const cache = typeof caches !== 'undefined' ? caches.default : null;
+      const cacheKey = new Request(`https://link-preview.cache/${encodeURIComponent(target)}`);
+      if (cache) {
+        const hit = await cache.match(cacheKey).catch(() => null);
+        if (hit) return new Response(hit.body, { status: hit.status, headers: CORS_HEADERS });
+      }
+      if (env.CHAT_LINK_LIMITER) {
+        const key = `lp:${rateLimitKey(request.headers.get('CF-Connecting-IP') || 'unknown')}`;
+        const ok = await env.CHAT_LINK_LIMITER.limit({ key });
+        if (!ok.success) return errorResponse('Zu viele Vorschauen. Bitte kurz warten.', 429);
+      }
+      const result = await fetchPreview(target);
+      const res = result.preview
+        ? jsonResponse({ preview: result.preview })
+        : jsonResponse({ preview: null, reason: result.error });
+      if (cache) {
+        const stored = new Response(res.clone().body, {
+          headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${result.preview ? 86400 : 3600}` },
+        });
+        ctx?.waitUntil?.(cache.put(cacheKey, stored).catch(() => {}));
+      }
+      return res;
     }
 
     // ── Chat Räume ────────────────────────────────────────────
