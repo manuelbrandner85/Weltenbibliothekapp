@@ -48,8 +48,8 @@ class RoleLookupService extends ChangeNotifier {
   final Set<String> _inFlight = {};
   bool _scheduled = false;
 
-  static final RegExp _uuid = RegExp(
-      r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$');
+  static final RegExp _uuid =
+      RegExp(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$');
 
   /// Profile id behind a chat user id or LiveKit identity, or null when it
   /// cannot be mapped (guests, anonymous accounts, legacy device ids, names).

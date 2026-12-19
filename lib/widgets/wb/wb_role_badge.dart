@@ -129,48 +129,48 @@ class WbRoleBadge extends StatelessWidget {
     if (size == WbRoleBadgeSize.icon) {
       final d = iconSize ?? 22;
       body = Container(
-          width: d,
-          height: d,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: const Color(0xE6101014),
-            border: Border.all(color: look.color, width: 1.4),
-            boxShadow: const [
-              BoxShadow(color: Color(0x99000000), blurRadius: 4),
-            ],
-          ),
-          child: WBEmojiIcon(look.emoji, art: look.art, size: d * 0.56),
-        );
+        width: d,
+        height: d,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: const Color(0xE6101014),
+          border: Border.all(color: look.color, width: 1.4),
+          boxShadow: const [
+            BoxShadow(color: Color(0x99000000), blurRadius: 4),
+          ],
+        ),
+        child: WBEmojiIcon(look.emoji, art: look.art, size: d * 0.56),
+      );
     } else {
-        final big = size == WbRoleBadgeSize.labelled;
-        body = Container(
-          padding: EdgeInsets.symmetric(
-              horizontal: big ? 10 : 6, vertical: big ? 4 : 1.5),
-          decoration: BoxDecoration(
-            color: look.color.withValues(alpha: 0.16),
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: look.color.withValues(alpha: 0.65)),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              WBEmojiIcon(look.emoji, art: look.art, size: big ? 14 : 11),
-              SizedBox(width: big ? 6 : 4),
-              Text(
-                big ? look.longLabel : look.label,
-                maxLines: 1,
-                style: TextStyle(
-                  color: look.color,
-                  fontSize: big ? 13 : 11.5,
-                  height: 1.2,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.2,
-                ),
+      final big = size == WbRoleBadgeSize.labelled;
+      body = Container(
+        padding: EdgeInsets.symmetric(
+            horizontal: big ? 10 : 6, vertical: big ? 4 : 1.5),
+        decoration: BoxDecoration(
+          color: look.color.withValues(alpha: 0.16),
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: look.color.withValues(alpha: 0.65)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            WBEmojiIcon(look.emoji, art: look.art, size: big ? 14 : 11),
+            SizedBox(width: big ? 6 : 4),
+            Text(
+              big ? look.longLabel : look.label,
+              maxLines: 1,
+              style: TextStyle(
+                color: look.color,
+                fontSize: big ? 13 : 11.5,
+                height: 1.2,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.2,
               ),
-            ],
-          ),
-        );
+            ),
+          ],
+        ),
+      );
     }
     return Semantics(
       label: 'Rolle: ${look.longLabel}',

@@ -445,7 +445,10 @@ class _HandRow extends StatelessWidget {
                     style: _strong,
                   ),
                 ),
-                WbUserRoleBadge(identity: person.identity, padding: const EdgeInsets.only(left: 6),),
+                WbUserRoleBadge(
+                  identity: person.identity,
+                  padding: const EdgeInsets.only(left: 6),
+                ),
               ],
             ),
           ),
@@ -516,7 +519,9 @@ class _PersonRow extends StatelessWidget {
                           ),
                         ),
                         WbUserRoleBadge(
-                            identity: person.identity, padding: const EdgeInsets.only(left: 6),),
+                          identity: person.identity,
+                          padding: const EdgeInsets.only(left: 6),
+                        ),
                       ],
                     ),
                     if (tags.isNotEmpty)

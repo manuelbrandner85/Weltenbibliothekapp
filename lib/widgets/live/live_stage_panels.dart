@@ -1130,7 +1130,10 @@ class _PersonLine extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
               ),
-              WbUserRoleBadge(identity: identity, padding: const EdgeInsets.only(left: 6),),
+              WbUserRoleBadge(
+                identity: identity,
+                padding: const EdgeInsets.only(left: 6),
+              ),
             ]),
           ),
           TextButton.icon(

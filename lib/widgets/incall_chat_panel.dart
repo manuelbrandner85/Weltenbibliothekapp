@@ -295,7 +295,10 @@ class _MessageBubble extends StatelessWidget {
                     ),
                   ),
                   // Sender identity comes from LiveKit, never the packet.
-                  WbUserRoleBadge(identity: msg.identity, padding: const EdgeInsets.only(left: 6),),
+                  WbUserRoleBadge(
+                    identity: msg.identity,
+                    padding: const EdgeInsets.only(left: 6),
+                  ),
                 ],
               ),
             ),

@@ -265,7 +265,10 @@ class ChatMessageBubble extends StatelessWidget {
                   ),
                   // Role from profiles by the sender's id, never from the
                   // message itself.
-                  WbUserRoleBadge(identity: senderId, padding: const EdgeInsets.only(left: 6),),
+                  WbUserRoleBadge(
+                    identity: senderId,
+                    padding: const EdgeInsets.only(left: 6),
+                  ),
                 ],
               ),
             ),

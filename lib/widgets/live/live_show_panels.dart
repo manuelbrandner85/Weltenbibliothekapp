@@ -294,7 +294,10 @@ class _QuestionRow extends StatelessWidget {
                           const TextStyle(color: Colors.white54, fontSize: 13)),
                 ),
                 if (!own)
-                  WbUserRoleBadge(identity: q.byIdentity, padding: const EdgeInsets.only(left: 6),),
+                  WbUserRoleBadge(
+                    identity: q.byIdentity,
+                    padding: const EdgeInsets.only(left: 6),
+                  ),
               ]),
             ],
           ),

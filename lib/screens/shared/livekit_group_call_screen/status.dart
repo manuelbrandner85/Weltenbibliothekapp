@@ -425,7 +425,10 @@ void _showParticipantSheet(
                           fontWeight: FontWeight.w600,
                         )),
                   ),
-                  WbUserRoleBadge(identity: identity, padding: const EdgeInsets.only(left: 6),),
+                  WbUserRoleBadge(
+                    identity: identity,
+                    padding: const EdgeInsets.only(left: 6),
+                  ),
                 ],
               ),
             ),

@@ -33,8 +33,7 @@ void main() {
       expect(wbCanonicalRole(null), '');
     });
 
-    test('non-canonical aliases get no badge',
-        () {
+    test('non-canonical aliases get no badge', () {
       for (final r in ['administrator', 'mod', 'editor', 'rootadmin', 'root']) {
         expect(wbRoleOf(r), isNull, reason: r);
       }
@@ -215,14 +214,14 @@ void main() {
       await tester.pump();
       expect(find.text('Inhaber'), findsOneWidget);
       expect(find.text('Admin'), findsOneWidget);
-      expect(find.bySemanticsLabel('Rolle: Inhaber · Root-Admin'),
-          findsOneWidget);
+      expect(
+          find.bySemanticsLabel('Rolle: Inhaber · Root-Admin'), findsOneWidget);
     });
 
     testWidgets('WbUserRoleBadge appears once profiles answers',
         (tester) async {
-      final svc = RoleLookupService(
-          fetcher: (ids) async => {owner: 'moderator'});
+      final svc =
+          RoleLookupService(fetcher: (ids) async => {owner: 'moderator'});
       await tester.pumpWidget(MaterialApp(
         home: Scaffold(
           body: Column(children: [
