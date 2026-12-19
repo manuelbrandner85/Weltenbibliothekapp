@@ -50,6 +50,8 @@ final _incoming = IncomingCall(
   ringUntil: DateTime(2030),
 );
 
+void _no() {}
+
 void main() {
   setUpAll(() async {
     GoogleFonts.config.allowRuntimeFetching = false;
@@ -59,7 +61,20 @@ void main() {
 
   testWidgets('voice call, the other person speaks', (tester) async {
     await werkstattShot(tester, 'neu_sprechen',
-        CallStageView(data: _talk(level: 0.32)),
+        CallStageView(
+            onHangUp: _no,
+            onMic: _no,
+            onSpeaker: _no,
+            onCamera: _no,
+            onAdd: _no,
+            onHold: _no,
+            onSummary: _no,
+            onAcceptSummary: _no,
+            onDeclineSummary: _no,
+            onUnmuteHint: _no,
+            onVideoBack: _no,
+            onDismissNotice: _no,
+            data: _talk(level: 0.32)),
         folder: 'anruf');
   });
 
@@ -85,7 +100,8 @@ void main() {
 
   testWidgets('ringing inside the app', (tester) async {
     await werkstattShot(
-        tester, 'neu_klingelt', IncomingCallView(call: _incoming),
+        tester, 'neu_klingelt', IncomingCallView(
+                call: _incoming, onAccept: _no, onDecline: _no, onMessage: _no),
         folder: 'anruf');
   });
 
@@ -95,7 +111,8 @@ void main() {
         'neu_nachricht',
         Stack(
           children: [
-            IncomingCallView(call: _incoming),
+            IncomingCallView(
+                call: _incoming, onAccept: _no, onDecline: _no, onMessage: _no),
             const ModalBarrier(color: Color(0x8C000000), dismissible: false),
             Align(
               alignment: Alignment.bottomCenter,
@@ -115,19 +132,58 @@ void main() {
 
   testWidgets('on hold', (tester) async {
     await werkstattShot(
-        tester, 'neu_halten', CallStageView(data: _talk(onHold: true, micOn: false)),
+        tester, 'neu_halten', CallStageView(
+            onHangUp: _no,
+            onMic: _no,
+            onSpeaker: _no,
+            onCamera: _no,
+            onAdd: _no,
+            onHold: _no,
+            onSummary: _no,
+            onAcceptSummary: _no,
+            onDeclineSummary: _no,
+            onUnmuteHint: _no,
+            onVideoBack: _no,
+            onDismissNotice: _no,
+            data: _talk(onHold: true, micOn: false)),
         folder: 'anruf');
   });
 
   testWidgets('held by the other person', (tester) async {
     await werkstattShot(tester, 'neu_gehalten',
-        CallStageView(data: _talk(peerOnHold: true)),
+        CallStageView(
+            onHangUp: _no,
+            onMic: _no,
+            onSpeaker: _no,
+            onCamera: _no,
+            onAdd: _no,
+            onHold: _no,
+            onSummary: _no,
+            onAcceptSummary: _no,
+            onDeclineSummary: _no,
+            onUnmuteHint: _no,
+            onVideoBack: _no,
+            onDismissNotice: _no,
+            data: _talk(peerOnHold: true)),
         folder: 'anruf');
   });
 
   testWidgets('speaking while muted', (tester) async {
     await werkstattShot(tester, 'neu_stumm',
-        CallStageView(data: _talk(micOn: false, notice: CallNotice.muted)),
+        CallStageView(
+            onHangUp: _no,
+            onMic: _no,
+            onSpeaker: _no,
+            onCamera: _no,
+            onAdd: _no,
+            onHold: _no,
+            onSummary: _no,
+            onAcceptSummary: _no,
+            onDeclineSummary: _no,
+            onUnmuteHint: _no,
+            onVideoBack: _no,
+            onDismissNotice: _no,
+            data: _talk(micOn: false, notice: CallNotice.muted)),
         folder: 'anruf');
   });
 
@@ -135,7 +191,20 @@ void main() {
     await werkstattShot(
         tester,
         'neu_netz',
-        CallStageView(data: _talk(notice: CallNotice.netVideoOff, bars: 1)),
+        CallStageView(
+            onHangUp: _no,
+            onMic: _no,
+            onSpeaker: _no,
+            onCamera: _no,
+            onAdd: _no,
+            onHold: _no,
+            onSummary: _no,
+            onAcceptSummary: _no,
+            onDeclineSummary: _no,
+            onUnmuteHint: _no,
+            onVideoBack: _no,
+            onDismissNotice: _no,
+            data: _talk(notice: CallNotice.netVideoOff, bars: 1)),
         folder: 'anruf');
   });
 

@@ -1029,19 +1029,22 @@ class _CallHaloState extends State<CallHalo>
       builder: (_, v, __) => Stack(
         alignment: Alignment.center,
         children: [
-          // Soft light around the picture.
+          // Soft light only outside the picture: a radial fade that starts
+          // at its edge, so nothing muddy shows behind it.
           Container(
-            width: s * (1.0 + 0.16 * v),
-            height: s * (1.0 + 0.16 * v),
+            width: s * 1.6,
+            height: s * 1.6,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: CallInk.gold.withValues(alpha: 0.10 + 0.32 * v),
-                  blurRadius: 18 + 30 * v,
-                  spreadRadius: 2 + 10 * v,
-                ),
-              ],
+              gradient: RadialGradient(
+                colors: [
+                  CallInk.gold.withValues(alpha: 0),
+                  CallInk.gold.withValues(alpha: 0),
+                  CallInk.gold.withValues(alpha: 0.05 + 0.30 * v),
+                  CallInk.gold.withValues(alpha: 0),
+                ],
+                stops: [0, 0.6, 0.66 + 0.04 * v, 1],
+              ),
             ),
           ),
           // The ring itself.
@@ -1564,8 +1567,6 @@ class CallNoticeCard extends StatelessWidget {
             foregroundColor: CallInk.night,
             minimumSize: const Size(0, 40),
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            textStyle:
-                const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
           ),
           child: Text(action!),
         ),
