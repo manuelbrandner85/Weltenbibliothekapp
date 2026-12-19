@@ -187,17 +187,9 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
             if (ok.success) loud.push(id);
           }
         }
-        // A ring only went out within the ring limit, so silent stops are
-        // capped the same way: nobody gets more stops than rings.
-        let quiet = stop.filter((id) => !loud.includes(id));
-        if (env.CALL_RING_LIMITER && quiet.length) {
-          const capped = [];
-          for (const id of quiet) {
-            const ok = await env.CALL_RING_LIMITER.limit({ key: `cancel:${id}` });
-            if (ok.success) capped.push(id);
-          }
-          quiet = capped;
-        }
+        // Stops are never limited, so no phone keeps ringing. How many can
+        // arrive is bounded by the caller limits on starting calls.
+        const quiet = stop.filter((id) => !loud.includes(id));
         const caller = (call.members || []).find((m) => m.id === me);
         const name = String(caller?.name || 'Mitglied').slice(0, 60);
         const sends = [];
