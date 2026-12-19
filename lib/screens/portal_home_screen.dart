@@ -13,6 +13,7 @@ import 'energie_world_wrapper.dart';
 import 'vorhang/vorhang_world_wrapper.dart';
 import 'ursprung/ursprung_world_wrapper.dart';
 import '../animations/world_transition_video.dart';
+import '../services/points_service.dart';
 import '../services/sound_service.dart';
 import '../services/haptic_service.dart';
 import '../utils/responsive_helper.dart';
@@ -34,6 +35,7 @@ import '../widgets/tutorial_overlay.dart';
 import '../data/achievement_data.dart';
 import '../services/achievement_service.dart';
 import 'easter_egg/easter_egg_sheet.dart';
+import 'easter_egg/easter_egg_unlock.dart';
 import 'easter_egg/hidden_facts_screen.dart';
 
 import '../services/storage_service.dart';
@@ -130,7 +132,34 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
       // wiederholtes Pop-Up nach dem ersten Durchlauf.
       MentorTour.maybeShow(context);
       WorldTransitionVideo.prefetch('portal');
+      _checkEasterEggUnlock();
     });
+    PointsService.instance.total.addListener(_checkEasterEggUnlock);
+  }
+
+  bool _revealRunning = false;
+
+  /// Enough points: the hidden portal opens by itself, once, with a reveal.
+  Future<void> _checkEasterEggUnlock() async {
+    final total = PointsService.instance.total.value;
+    if (_revealRunning || !mounted || total < easterEggPoints) return;
+    _revealRunning = true;
+    try {
+      if (!await claimEasterEggReveal(total) || !mounted) return;
+      HapticService.heavyImpact();
+      SoundService.playUnlockSound();
+      _unlockAchievement('portal_entdecker');
+      final enter = await Navigator.of(context).push<bool>(PageRouteBuilder(
+        opaque: true,
+        transitionDuration: const Duration(milliseconds: 600),
+        pageBuilder: (_, __, ___) => EasterEggReveal(points: total),
+        transitionsBuilder: (_, anim, __, child) =>
+            FadeTransition(opacity: anim, child: child),
+      ));
+      if (enter == true && mounted) _showEasterEgg();
+    } finally {
+      _revealRunning = false;
+    }
   }
 
   Future<void> _loadName() async {
@@ -209,6 +238,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
 
   @override
   void dispose() {
+    PointsService.instance.total.removeListener(_checkEasterEggUnlock);
     _tapPulseController.dispose();
     _progressRingController.dispose();
     _wordmarkController.dispose();
