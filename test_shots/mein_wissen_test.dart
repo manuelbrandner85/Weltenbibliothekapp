@@ -114,7 +114,7 @@ Forschungsraum _raum(String id, String titel,
       eingeladen: eingeladen,
       mitglieder: leute,
       eintraege: n,
-      zeitletzt: _jetzt,
+      zuletzt: _jetzt,
     );
 
 http.Client _netz() => MockClient((r) async {

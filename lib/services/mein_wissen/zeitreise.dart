@@ -73,7 +73,7 @@ Zeitspanne? leseZeit(String text, {int? heute}) {
   final links = _seite(teile.first, jetzt);
   final rechts = teile.length > 1 ? _seite(teile[1], jetzt) : null;
   if (links == null && rechts == null) return null;
-  if (links == null) return rechts;
+  if (links == null) return Zeitspanne(rechts!.von, rechts.bis);
 
   // "1. bis 4. Jahrhundert": the left side takes the unit of the right.
   var l = links;
