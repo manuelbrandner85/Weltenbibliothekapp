@@ -226,14 +226,14 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
             ),
           ),
           const SizedBox(height: 4),
-          if (_progress.streakDays > 0)
+          if (_progress.liveStreakDays > 0)
             Row(
               children: [
                 const Icon(Icons.local_fire_department,
                     color: Color(0xFFFF7043), size: 14),
                 const SizedBox(width: 4),
                 Text(
-                  '${_progress.streakDays} Tage in Folge',
+                  '${_progress.liveStreakDays} Tage in Folge',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5),
                     fontSize: 14,

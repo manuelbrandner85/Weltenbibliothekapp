@@ -37,10 +37,19 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
       vsync: this,
       duration: const Duration(milliseconds: 500),
     );
+    // Redraw when progress moves (also from other screens) and after the
+    // challenges of today are loaded.
+    _challengesService.changes.addListener(_changed);
+    _challengesService.ready().then((_) => _changed(), onError: (_) {});
+  }
+
+  void _changed() {
+    if (mounted) setState(() {});
   }
 
   @override
   void dispose() {
+    _challengesService.changes.removeListener(_changed);
     _animationController.dispose();
     super.dispose();
   }

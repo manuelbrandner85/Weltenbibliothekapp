@@ -2,7 +2,6 @@
 
 import 'package:flutter/material.dart';
 
-import '../../services/gamification_service.dart';
 import '../../widgets/daily_path_widget.dart';
 import '../../widgets/daily_practice_card.dart';
 import '../../widgets/daily_revelation_card.dart';
@@ -42,16 +41,9 @@ class _WorldLearnHomeState extends State<WorldLearnHome> {
   @override
   void initState() {
     super.initState();
+    // The run of days counts only finished lessons and practices (see
+    // GamificationService.checkAndUpdateStreak), not opening this page.
     _load();
-    _countDay();
-  }
-
-  Future<void> _countDay() async {
-    try {
-      await GamificationService().checkAndUpdateStreak(widget.world.name);
-    } catch (_) {
-      // Counted again at the next visit.
-    }
   }
 
   Future<void> _load() async {

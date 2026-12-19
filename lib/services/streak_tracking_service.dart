@@ -195,14 +195,36 @@ class StreakTrackingService {
     }
   }
 
-  /// Tool-Nutzung tracken
+  static const String _keyToolPointsDay = 'tool_points_day';
+  static const String _keyToolPointsTools = 'tool_points_tools';
+
+  /// True the first time [toolName] asks today, false after that. Remembers
+  /// the tools of the current day only, so the list never grows.
+  static Future<bool> claimToolPointsToday(String toolName,
+      {DateTime? now}) async {
+    final t = now ?? DateTime.now();
+    final day = '${t.year}-${t.month}-${t.day}';
+    final prefs = await SharedPreferences.getInstance();
+    final tools = prefs.getString(_keyToolPointsDay) == day
+        ? (prefs.getStringList(_keyToolPointsTools) ?? const <String>[])
+        : const <String>[];
+    if (tools.contains(toolName)) return false;
+    await prefs.setString(_keyToolPointsDay, day);
+    await prefs.setStringList(_keyToolPointsTools, [...tools, toolName]);
+    return true;
+  }
+
+  /// Tool-Nutzung tracken. Usage counts every time (achievement "tool_master"
+  /// counts different tools); the 5 points come once per tool and day, so
+  /// opening a tool again and again does not farm points.
   Future<void> trackToolUsage(String toolName) async {
-    // Tool-Nutzung = 5 Punkte
-    await StorageService().addPoints(5, 'tool_$toolName');
+    final points = await claimToolPointsToday(toolName);
+    if (points) await StorageService().addPoints(5, 'tool_$toolName');
     await AchievementService().countDifferent('tool_master', toolName);
 
     if (kDebugMode) {
-      debugPrint('🔥 Streak: Tool-Nutzung getrackt: $toolName (+5 Punkte)');
+      debugPrint('🔥 Streak: Tool-Nutzung getrackt: $toolName'
+          '${points ? ' (+5 Punkte)' : ' (heute schon gezaehlt)'}');
     }
   }
 

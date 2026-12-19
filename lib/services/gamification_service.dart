@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config/api_config.dart';
+import '../utils/calendar_days.dart';
 import 'haptic_service.dart';
 import 'sqlite_storage_service.dart';
 import 'points_service.dart';
@@ -52,6 +53,15 @@ class PlayerProgress {
 
   /// XP benötigt um ein bestimmtes Level zu erreichen.
   static int _xpForLevel(int lvl) => lvl * lvl * 100;
+
+  /// Days in a row as they stand today: 0 once a day without a lesson or
+  /// practice has passed (one missed day is bridged by a freeze).
+  int get liveStreakDays => liveStreak(
+        days: streakDays,
+        lastDay: lastActiveDate,
+        today: DateTime.now(),
+        freezes: freezesRemaining,
+      );
 
   double get progressToNext {
     final range = xpForNextLevel - xpForCurrentLevel;
@@ -935,7 +945,8 @@ class GamificationService {
       world: world,
       totalXp: current.totalXp + amount,
       streakDays: current.streakDays,
-      lastActiveDate: DateTime.now(),
+      // The streak day moves only with a finished lesson or practice.
+      lastActiveDate: current.lastActiveDate,
       freezesRemaining: current.freezesRemaining,
     );
 
@@ -1000,38 +1011,20 @@ class GamificationService {
   // STREAK SYSTEM
   // ═══════════════════════════════════════════════════════════
 
-  /// Streak prüfen und aktualisieren.
+  /// Counts today for the run of days of [world]. Call this only when
+  /// someone finished a lesson or a practice, never when a screen opens.
   Future<PlayerProgress> checkAndUpdateStreak(String world) async {
     final current = getProgress(world);
     final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-
-    if (current.lastActiveDate == null) {
-      // Erster Tag
-      return _saveProgress(current, streakDays: 1, lastActive: now);
-    }
-
-    final lastActive = current.lastActiveDate!;
-    final lastDay = DateTime(lastActive.year, lastActive.month, lastActive.day);
-    final diff = today.difference(lastDay).inDays;
-
-    if (diff == 0) {
-      // Bereits heute aktiv gewesen
-      return current;
-    } else if (diff == 1) {
-      // Streak fortsetzen!
-      return _saveProgress(current,
-          streakDays: current.streakDays + 1, lastActive: now);
-    } else if (diff == 2 && current.freezesRemaining > 0) {
-      // Freeze einsetzen (1 Tag verpasst)
-      return _saveProgress(current,
-          streakDays: current.streakDays,
-          lastActive: now,
-          freezesRemaining: current.freezesRemaining - 1);
-    } else {
-      // Streak gebrochen
-      return _saveProgress(current, streakDays: 1, lastActive: now);
-    }
+    final step = advanceStreak(
+      current: current.streakDays,
+      lastDay: current.lastActiveDate,
+      today: now,
+      freezes: current.freezesRemaining,
+    );
+    if (!step.changed) return current;
+    return _saveProgress(current,
+        streakDays: step.days, lastActive: now, freezesRemaining: step.freezes);
   }
 
   /// Streak-Freeze gewähren (1 pro Woche).

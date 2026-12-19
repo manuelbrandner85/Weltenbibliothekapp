@@ -6,6 +6,8 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'daily_challenges_service.dart';
+
 /// Community Interaction Service
 /// Handles Likes, Comments, Shares with Cloudflare D1 Backend + Local Cache
 class CommunityInteractionService {
@@ -82,6 +84,13 @@ class CommunityInteractionService {
       if (response.statusCode == 200) {
         if (kDebugMode) debugPrint('✅ Like toggled: $postId (${!isLiked})');
         await _updateLikeCountCache(postId, !isLiked);
+        if (!isLiked) {
+          // One like per post and day counts for the daily challenge.
+          DailyChallengesService()
+              .incrementProgress(ChallengeCategory.community,
+                  distinctKey: 'like:$postId')
+              .ignore();
+        }
         return !isLiked;
       } else {
         await prefs.setBool(likeKey, isLiked);
@@ -266,6 +275,9 @@ class CommunityInteractionService {
           'text': text,
           'timestamp': DateTime.now().toIso8601String(),
         });
+        DailyChallengesService()
+            .incrementProgress(ChallengeCategory.community)
+            .ignore();
 
         return true;
       } else {

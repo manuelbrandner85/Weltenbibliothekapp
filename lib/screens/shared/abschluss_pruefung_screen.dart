@@ -186,6 +186,7 @@ class _AbschlussPruefungScreenState extends State<AbschlussPruefungScreen> {
     }
     if (!ergebnis.passed) return;
     final welt = widget.world.name;
+    GamificationService().checkAndUpdateStreak(welt).ignore();
     final grund = 'boss_test_${_test.branch}';
     try {
       await GamificationService().addXp(welt, _test.xpReward, reason: grund);

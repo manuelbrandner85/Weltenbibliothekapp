@@ -27,16 +27,13 @@ class _WorldXpHeaderState extends State<WorldXpHeader> {
   @override
   void initState() {
     super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
+    // Only reads: the run of days moves with finished lessons and
+    // practices, not with opening this header.
     try {
-      // Streak beim Oeffnen pruefen/aktualisieren, dann Progress lesen.
-      await _gam.checkAndUpdateStreak(widget.world);
-    } catch (_) {/* best-effort */}
-    if (!mounted) return;
-    setState(() => _progress = _gam.getProgress(widget.world));
+      _progress = _gam.getProgress(widget.world);
+    } catch (_) {
+      _progress = PlayerProgress.empty(widget.world);
+    }
   }
 
   @override
@@ -67,7 +64,7 @@ class _WorldXpHeaderState extends State<WorldXpHeader> {
           Text(
             [
               '${p.totalXp} Punkte',
-              if (p.streakDays > 1) '${p.streakDays} Tage in Folge',
+              if (p.liveStreakDays > 1) '${p.liveStreakDays} Tage in Folge',
             ].join(', '),
             style: const TextStyle(color: Colors.white70, fontSize: 14),
           ),

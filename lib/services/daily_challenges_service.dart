@@ -128,98 +128,133 @@ class DailyChallengesService {
   static const String _challengesKey = 'daily_challenges';
   static const String _lastResetKey = 'daily_challenges_last_reset';
   static const String _completedTodayKey = 'daily_challenges_completed_today';
+  static const String _seenKey = 'daily_challenges_seen_today';
+
+  /// Clock of the service; tests set their own.
+  @visibleForTesting
+  static DateTime Function() clock = DateTime.now;
 
   SharedPreferences? _prefs;
   List<DailyChallenge> _todaysChallenges = [];
   int _completedToday = 0;
+  bool _loaded = false;
+
+  /// Goes up with every change, so screens can listen and redraw.
+  final ValueNotifier<int> changes = ValueNotifier(0);
+
+  /// One step after the other, so two quick events never lose progress.
+  Future<void> _work = Future.value();
+
+  Future<void> _serial(Future<void> Function() step) {
+    final next = _work.then((_) => step());
+    _work = next.catchError((Object e) {
+      if (kDebugMode) debugPrint('❌ DailyChallengesService: $e');
+    });
+    return _work;
+  }
 
   // =====================================================================
   // INITIALIZATION
   // =====================================================================
 
+  /// Loads today's challenges and counts the app start for "Jeden Tag da"
+  /// (once per day: the challenge needs one visit and stays done).
   Future<void> init() async {
-    try {
-      _prefs = await SharedPreferences.getInstance();
-      await _checkAndResetIfNeeded();
-      await _loadChallenges();
-
-      if (kDebugMode) {
-        debugPrint('✅ DailyChallengesService initialized');
-        debugPrint('   📋 Challenges today: ${_todaysChallenges.length}');
-        debugPrint('   ✓ Completed: $_completedToday');
-      }
-    } catch (e) {
-      if (kDebugMode) {
-        debugPrint('❌ DailyChallengesService init error: $e');
-      }
+    await ready();
+    await incrementProgress(ChallengeCategory.streak);
+    if (kDebugMode) {
+      debugPrint('✅ DailyChallengesService initialized');
+      debugPrint('   📋 Challenges today: ${_todaysChallenges.length}');
+      debugPrint('   ✓ Completed: $_completedToday');
     }
+  }
+
+  /// Makes sure the challenges of today are loaded (new ones after
+  /// midnight), without counting anything.
+  Future<void> ready() => _serial(_ensureToday);
+
+  Future<void> _ensureToday() async {
+    _prefs ??= await SharedPreferences.getInstance();
+    final today = _getTodayString();
+    if (_prefs!.getString(_lastResetKey) != today) {
+      // New day: fresh challenges, nothing counted yet.
+      await _generateDailyChallenges();
+      await _prefs!.setString(_lastResetKey, today);
+      await _prefs!.setInt(_completedTodayKey, 0);
+      await _prefs!.remove(_seenKey);
+      _completedToday = 0;
+      _loaded = true;
+      changes.value++;
+      if (kDebugMode) debugPrint('🔄 Daily challenges reset for $today');
+      return;
+    }
+    if (!_loaded) {
+      await _loadChallenges();
+      _loaded = true;
+      changes.value++;
+    }
+  }
+
+  /// Forgets what is in memory (tests start from the saved state).
+  @visibleForTesting
+  void resetForTest() {
+    _prefs = null;
+    _todaysChallenges = [];
+    _completedToday = 0;
+    _loaded = false;
+    _work = Future.value();
   }
 
   // =====================================================================
   // CHALLENGE GENERATION
   // =====================================================================
 
-  Future<void> _checkAndResetIfNeeded() async {
-    final lastReset = _prefs?.getString(_lastResetKey);
-    final today = _getTodayString();
-
-    if (lastReset != today) {
-      // Neuer Tag - Challenges zurücksetzen
-      await _generateDailyChallenges();
-      await _prefs?.setString(_lastResetKey, today);
-      await _prefs?.setInt(_completedTodayKey, 0);
-      _completedToday = 0;
-
-      if (kDebugMode) {
-        debugPrint('🔄 Daily challenges reset for $today');
-      }
-    }
-  }
-
   Future<void> _generateDailyChallenges() async {
+    final now = clock();
+    final stamp = now.millisecondsSinceEpoch;
     _todaysChallenges = [
       // SEARCH CHALLENGE
       DailyChallenge(
-        id: 'search_${DateTime.now().millisecondsSinceEpoch}',
+        id: 'search_$stamp',
         category: ChallengeCategory.search,
         title: 'Wissensdurst',
         description: 'Führe 5 Recherchen durch',
         targetValue: 5,
         bonusXp: 50,
-        date: DateTime.now(),
+        date: now,
       ),
 
       // READ CHALLENGE
       DailyChallenge(
-        id: 'read_${DateTime.now().millisecondsSinceEpoch}',
+        id: 'read_$stamp',
         category: ChallengeCategory.read,
         title: 'Vielleser',
-        description: 'Lies 3 verschiedene Narratives',
+        description: 'Lies 3 verschiedene Artikel zu Ende',
         targetValue: 3,
         bonusXp: 40,
-        date: DateTime.now(),
+        date: now,
       ),
 
       // COMMUNITY CHALLENGE
       DailyChallenge(
-        id: 'community_${DateTime.now().millisecondsSinceEpoch}',
+        id: 'community_$stamp',
         category: ChallengeCategory.community,
         title: 'Aktiv dabei',
-        description: 'Interagiere 10x (Likes/Comments)',
+        description: 'Like, kommentiere oder schreib 10-mal etwas',
         targetValue: 10,
         bonusXp: 60,
-        date: DateTime.now(),
+        date: now,
       ),
 
       // STREAK CHALLENGE
       DailyChallenge(
-        id: 'streak_${DateTime.now().millisecondsSinceEpoch}',
+        id: 'streak_$stamp',
         category: ChallengeCategory.streak,
         title: 'Jeden Tag da',
         description: 'Schau heute vorbei, dann zählen deine Tage weiter',
         targetValue: 1,
         bonusXp: 30,
-        date: DateTime.now(),
+        date: now,
       ),
     ];
 
@@ -235,8 +270,9 @@ class DailyChallengesService {
       final challengesJson = _prefs?.getString(_challengesKey);
       if (challengesJson != null) {
         final List<dynamic> decoded = json.decode(challengesJson);
-        _todaysChallenges =
-            decoded.map((json) => DailyChallenge.fromJson(json)).toList();
+        _todaysChallenges = decoded
+            .map((j) => DailyChallenge.fromJson(j as Map<String, dynamic>))
+            .toList();
       } else {
         // Keine Challenges vorhanden - generieren
         await _generateDailyChallenges();
@@ -268,48 +304,55 @@ class DailyChallengesService {
   // PROGRESS TRACKING
   // =====================================================================
 
+  /// Counts [amount] for the open challenge of [category] and saves at once,
+  /// so partial progress survives a restart. With [distinctKey] the same
+  /// thing (one article, one post) counts only once per day.
   Future<void> incrementProgress(ChallengeCategory category,
-      {int amount = 1}) async {
-    try {
-      bool anyCompleted = false;
+      {int amount = 1, String? distinctKey}) {
+    return _serial(() async {
+      await _ensureToday();
+      if (distinctKey != null) {
+        final seenKey = '${category.name}:$distinctKey';
+        final seen = _prefs!.getStringList(_seenKey) ?? const <String>[];
+        if (seen.contains(seenKey)) return;
+        await _prefs!.setStringList(_seenKey, [...seen, seenKey]);
+      }
 
+      var changed = false;
       for (int i = 0; i < _todaysChallenges.length; i++) {
         final challenge = _todaysChallenges[i];
+        if (challenge.category != category || challenge.isCompleted) {
+          continue;
+        }
+        final newProgress = (challenge.currentProgress + amount)
+            .clamp(0, challenge.targetValue)
+            .toInt();
+        _todaysChallenges[i] = challenge.copyWith(currentProgress: newProgress);
+        changed = true;
 
-        if (challenge.category == category && !challenge.isCompleted) {
-          final newProgress = challenge.currentProgress + amount;
-          _todaysChallenges[i] =
-              challenge.copyWith(currentProgress: newProgress);
+        // Challenge gerade abgeschlossen?
+        if (_todaysChallenges[i].isCompleted) {
+          _completedToday++;
+          await _prefs!.setInt(_completedTodayKey, _completedToday);
 
-          // Challenge gerade abgeschlossen?
-          if (!challenge.isCompleted && _todaysChallenges[i].isCompleted) {
-            anyCompleted = true;
-            _completedToday++;
-            await _prefs?.setInt(_completedTodayKey, _completedToday);
+          // Bonus points through the one points path (server counts once).
+          PointsService.instance
+              .add('activity', 'challenge_${_todaysChallenges[i].id}',
+                  _todaysChallenges[i].bonusXp)
+              .ignore();
 
-            // Bonus XP vergeben
-            PointsService.instance
-                .add('activity', 'challenge_${_todaysChallenges[i].id}',
-                    _todaysChallenges[i].bonusXp)
-                .ignore();
-
-            if (kDebugMode) {
-              debugPrint(
-                  '🎉 Challenge completed: ${_todaysChallenges[i].title}');
-              debugPrint('   🎁 Bonus XP: +${_todaysChallenges[i].bonusXp}');
-            }
+          if (kDebugMode) {
+            debugPrint('🎉 Challenge completed: ${_todaysChallenges[i].title}');
+            debugPrint('   🎁 Bonus XP: +${_todaysChallenges[i].bonusXp}');
           }
         }
       }
 
-      if (anyCompleted) {
+      if (changed) {
         await _saveChallenges();
+        changes.value++;
       }
-    } catch (e) {
-      if (kDebugMode) {
-        debugPrint('❌ Error incrementing challenge progress: $e');
-      }
-    }
+    });
   }
 
   // =====================================================================
@@ -326,11 +369,10 @@ class DailyChallengesService {
       totalChallenges > 0 ? (_completedToday / totalChallenges * 100) : 0;
 
   DailyChallenge? getChallengeByCategory(ChallengeCategory category) {
-    try {
-      return _todaysChallenges.firstWhere((c) => c.category == category);
-    } catch (e) {
-      return null;
+    for (final c in _todaysChallenges) {
+      if (c.category == category) return c;
     }
+    return null;
   }
 
   // =====================================================================
@@ -338,7 +380,7 @@ class DailyChallengesService {
   // =====================================================================
 
   String _getTodayString() {
-    final now = DateTime.now();
+    final now = clock();
     return '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
   }
 }

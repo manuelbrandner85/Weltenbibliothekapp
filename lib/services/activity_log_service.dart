@@ -19,6 +19,7 @@ import 'package:http/http.dart' as http;
 
 import '../config/api_config.dart';
 import 'achievement_service.dart';
+import 'daily_challenges_service.dart';
 import 'streak_tracking_service.dart';
 import 'unified_profile_service.dart';
 import 'points_service.dart';
@@ -101,6 +102,9 @@ class ActivityLogService {
     );
     await _dispatch(evt,
         xp: 3, achievementsToBump: const ['first_post', 'commenter']);
+    DailyChallengesService()
+        .incrementProgress(ChallengeCategory.community)
+        .ignore();
   }
 
   /// Profil-Edit -- +10 XP, Achievement.
@@ -128,6 +132,10 @@ class ActivityLogService {
     await _dispatch(evt,
         xp: 3,
         achievementsToBump: const ['first_read', 'reader_25', 'reader_100']);
+    // Each article counts once for the daily reading challenge.
+    DailyChallengesService()
+        .incrementProgress(ChallengeCategory.read, distinctKey: articleId)
+        .ignore();
   }
 
   /// Quiz-Frage richtig beantwortet.

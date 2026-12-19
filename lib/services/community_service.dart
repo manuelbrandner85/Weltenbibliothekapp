@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/community_post.dart';
+import 'daily_challenges_service.dart';
 
 /// Posts, likes and comments of the four worlds.
 class CommunityService {
@@ -88,6 +89,9 @@ class CommunityService {
       'comments_count': 0,
       'shares_count': 0,
     });
+    DailyChallengesService()
+        .incrementProgress(ChallengeCategory.community)
+        .ignore();
     if (kDebugMode) debugPrint('✅ Post erstellt');
   }
 
@@ -101,6 +105,11 @@ class CommunityService {
         onConflict: 'post_id,user_id',
         ignoreDuplicates: true,
       ).timeout(_timeout);
+      // One like per post and day counts for the daily challenge.
+      DailyChallengesService()
+          .incrementProgress(ChallengeCategory.community,
+              distinctKey: 'like:$postId')
+          .ignore();
     } else {
       await likes
           .delete()
@@ -121,6 +130,9 @@ class CommunityService {
       'user_id': user,
       'content': comment,
     }).timeout(_timeout);
+    DailyChallengesService()
+        .incrementProgress(ChallengeCategory.community)
+        .ignore();
   }
 
   /// Delete a post — nur eigene (RLS stellt das sicher)
