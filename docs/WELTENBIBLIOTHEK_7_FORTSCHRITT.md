@@ -72,42 +72,42 @@ Reihenfolge: Phase 1 Analyse - 2 Update-Engine - 3 LiveKit - 4 Live 3.0 -
 | 45 | Selbstlernende Bibliothek | Nicht begonnen |  |
 | 46 | Zeitreise-Modus | Nicht begonnen |  |
 | 47 | Intelligenter Entdeckungsmodus | Nicht begonnen |  |
-| 48 | Vier Individuelle Live-Designs | Nicht begonnen |  |
-| 49 | Komplett Neue Livestream-Oberfläche | Nicht begonnen |  |
-| 50 | Intelligent Speaker View | Nicht begonnen |  |
-| 51 | Master Audio Engine | Nicht begonnen |  |
-| 52 | Adaptive Video Engine | Nicht begonnen |  |
-| 53 | Smart Reconnect | Nicht begonnen |  |
-| 54 | Talkshow-Modus | Nicht begonnen |  |
-| 55 | Veranstaltungsmodus | Nicht begonnen |  |
-| 56 | Themenräume | Nicht begonnen |  |
-| 57 | Regieraum | Nicht begonnen |  |
-| 58 | Digitales Wartezimmer | Nicht begonnen |  |
-| 59 | Zuschauer-Modus | Nicht begonnen |  |
-| 60 | Live Whiteboard | Nicht begonnen |  |
-| 61 | Live-Recherche | Nicht begonnen |  |
-| 62 | Live-Übersetzung | Nicht begonnen |  |
-| 63 | Ki-Live-Assistent | Nicht begonnen |  |
-| 64 | Intelligente Fragerunde | Nicht begonnen |  |
-| 65 | Moderation 2.0 | Nicht begonnen |  |
-| 66 | Live-Aufzeichnungen 2.0 | Nicht begonnen |  |
-| 67 | Replay Intelligence | Nicht begonnen |  |
-| 68 | Veranstaltungsplanung | Nicht begonnen |  |
-| 69 | Smart Picture-In-Picture | Nicht begonnen |  |
-| 70 | Live Studio | Nicht begonnen |  |
-| 71 | Gemeinsames Medienerlebnis | Nicht begonnen |  |
-| 72 | Technischer Live-Gesundheitsmonitor | Nicht begonnen |  |
-| 73 | Neue Teilnehmerdarstellung | Nicht begonnen |  |
-| 74 | Professioneller Regieraum | Nicht begonnen |  |
-| 75 | Persönlicher Live-Sendeplan | Nicht begonnen |  |
-| 76 | Ki-Livestream-Archiv | Nicht begonnen |  |
-| 77 | Technische Generalüberholung Livekit | Nicht begonnen |  |
-| 78 | Intelligenter Live-Hintergrundmodus | Nicht begonnen |  |
-| 79 | Circular Premium Design | Nicht begonnen |  |
-| 80 | Dynamische Leuchtringe | Nicht begonnen |  |
-| 81 | Dynamische Teilnehmeranordnung | Nicht begonnen |  |
-| 82 | Premium-3D-Oberfläche | Nicht begonnen |  |
-| 83 | Intelligent Camera Control | Nicht begonnen |  |
+| 48 | Vier Individuelle Live-Designs | Implementiert | Vorhanden: eigenes Raumfoto und Weltfarbe je Welt (assets/live/room_*.webp, WbDesign.accent). Neu: Kreisbuehne in Weltfarbe, Tafel, Einblendungen |
+| 49 | Komplett Neue Livestream-Oberfläche | Implementiert | Kreisbuehne als Standardansicht (live_circle_stage.dart), Buehnenleiste und Einblendungen; Sprecher- und Rasteransicht bleiben |
+| 50 | Intelligent Speaker View | Implementiert | Vorhanden; neu ruhiger Fokus mit Haltezeit (SpeakerFocus 0,9 s / 2,5 s) statt Springen bei jedem Geraeusch |
+| 51 | Master Audio Engine | Implementiert | Vorhanden: Rauschunterdrueckung, Echo, AGC, Lautstaerke je Person. Nichts neu gebaut |
+| 52 | Adaptive Video Engine | Implementiert | Vorhanden: adaptiveStream, dynacast, simulcast, automatisch nur Ton bei schwachem Netz. Nichts neu gebaut |
+| 53 | Smart Reconnect | Implementiert | Vorhanden: 5 Versuche, ab Versuch 3 nur Ton; neu Zaehler im Regieraum |
+| 54 | Talkshow-Modus | Implementiert | Leitung + bis 4 Gaeste sprechen, Rechte setzt der Worker (lead action stage, can_publish), live_stage.js + live-stage.test.mjs |
+| 55 | Veranstaltungsmodus | Implementiert | Buehne spricht, Publikum per Fragerunde; neue Beitretende ohne Sprechrecht (Webhook participant_joined) |
+| 56 | Themenräume | Implementiert | Ein Live je Welt (Entscheidung 08.12.2026): Thema des Raums statt neuer Raeume, steht oben in der Buehnenleiste |
+| 57 | Regieraum | Implementiert | Regieraum-Panel (LiveControlRoom): Art, Thema, Gaeste, Rundgang, Tafel, Faktencheck, Weiterleiten, Momente, Aufnahme, Mitsenden, Technik |
+| 58 | Digitales Wartezimmer | Implementiert | Vorhanden: Vorraum vor dem Beitritt (Pre-Join, Kamera/Mikro testen, stumm beitreten). Nichts neu gebaut |
+| 59 | Zuschauer-Modus | Implementiert | Vorhanden: stumm beitreten; neu im Talkshow-Modus echtes Nur-Zuhoeren mit Hinweis am Mikrofon |
+| 60 | Live Whiteboard | Implementiert | Gemeinsame Tafel (live_whiteboard.dart), Linien 0..1, wer sprechen darf zeichnet, Leitung leert |
+| 61 | Live-Recherche | Implementiert | Vorhanden: Recherche-Tafel mit Quellen und Abstimmung (Materie). Nichts neu gebaut |
+| 62 | Live-Übersetzung | Implementiert | Untertitel uebersetzen ueber kostenlosen Worker /api/translate (Workers AI m2m100), 8 Sprachen, Zwischenspeicher |
+| 63 | Ki-Live-Assistent | Implementiert | KI-Hilfe-Panel: Fragen zum Gespraech und Zusammenfassung aus den Untertiteln ueber /api/ai/ask (kostenlos), nur auf Tippen |
+| 64 | Intelligente Fragerunde | Implementiert | Vorhanden (Fragerunde mit Einblenden/Anpinnen); neu Wortfilter fuer Fragen |
+| 65 | Moderation 2.0 | Implementiert | Wortfilter im Live-Chat und in der Fragerunde (Absender und Empfaenger); Absender jetzt aus LiveKit statt aus dem Paket (Faelschung behoben) |
+| 66 | Live-Aufzeichnungen 2.0 | Blockiert | Code fertig: Start/Stopp nur Leitung mit Token-Pruefung, live_recordings-Zeile per Webhook, Migration v196. Egress-Dienst auf dem VPS fehlt, Schritte in docs/LIVEKIT_EGRESS.md |
+| 67 | Replay Intelligence | Blockiert | Momente merken (live_moments) werden Sprungmarken der Aufnahme; wartet auf Egress wie Nr. 66 |
+| 68 | Veranstaltungsplanung | Implementiert | Vorhanden: Termine je Welt, Erinnern, Countdown, Push 10 Min vorher (live_schedules + Cron). Nichts neu gebaut |
+| 69 | Smart Picture-In-Picture | Implementiert | Vorhanden: Bild-in-Bild; neu laeuft das Bild im PiP weiter, nur im Hintergrund ohne PiP pausiert |
+| 70 | Live Studio | Implementiert | Vorhanden: Vorraum, Kamera, Bildschirm teilen; neu Kamera-Zoom und Licht (Nr. 83) |
+| 71 | Gemeinsames Medienerlebnis | Implementiert | Vorhanden: zusammen YouTube schauen (CoWatch); neu gemeinsamer Rundgang. Nichts doppelt |
+| 72 | Technischer Live-Gesundheitsmonitor | Implementiert | Technik-Teil im Regieraum: eigene Verbindung, schwache Verbindungen, nur Ton, Neuverbindungen |
+| 73 | Neue Teilnehmerdarstellung | Implementiert | Kreise mit Statue oder Profilbild, Hand, Mikro aus, Dank-Zaehler, Name nur auf der Buehne |
+| 74 | Professioneller Regieraum | Implementiert | Zusammengelegt mit Nr. 57 (ein Regieraum, keine zwei) |
+| 75 | Persönlicher Live-Sendeplan | Implementiert | Vorhanden ueber Nr. 68 (Erinnern je Termin). Kein zweiter Sendeplan gebaut |
+| 76 | Ki-Livestream-Archiv | Implementiert | KI-Zusammenfassung in die Mitschrift uebernehmen und wie bisher ins Archiv (live_transcripts) teilen |
+| 77 | Technische Generalüberholung Livekit | Implementiert | Aufnahme-Route abgesichert (vorher ohne Anmeldung startbar), Metadaten werden zusammengefuehrt statt ueberschrieben, Fokus ohne Flackern |
+| 78 | Intelligenter Live-Hintergrundmodus | Implementiert | Vorhanden: Vordergrunddienst haelt den Ton; neu pausieren fremde Bilder im Hintergrund |
+| 79 | Circular Premium Design | Implementiert | Kreisbuehne: Fokus gross in der Mitte, Gaeste im Bogen, Publikum auf Reihen davor |
+| 80 | Dynamische Leuchtringe | Implementiert | Leuchtring je Kreis, waechst mit der Lautstaerke (audioLevel), ruhiges Atmen, Gold fuer die Leitung |
+| 81 | Dynamische Teilnehmeranordnung | Implementiert | Platzwechsel gleitet (650 ms), Sprechende und Handzeichen ruecken nach vorn |
+| 82 | Premium-3D-Oberfläche | Implementiert | Raumtiefe: hintere Reihen kleiner und dunkler, Kontaktschatten, Lichtkante der Buehne (2D, kein 3D-Modell) |
+| 83 | Intelligent Camera Control | Implementiert | Kamera-Zoom 1-4x und Licht der Rueckkamera ueber flutter_webrtc (kein neues Paket) |
 | 84 | Vier Individuelle Chat-Designs | Nicht begonnen |  |
 | 85 | Premium-Chat-Oberfläche | Nicht begonnen |  |
 | 86 | Circular Avatar Design | Nicht begonnen |  |
@@ -128,3 +128,36 @@ Reihenfolge: Phase 1 Analyse - 2 Update-Engine - 3 LiveKit - 4 Live 3.0 -
 | 101 | Einheitliches Chat-System | Nicht begonnen |  |
 | 102 | Responsive Chat Engine | Nicht begonnen |  |
 | 103 | Atmosphärische Chat-Hintergründe | Nicht begonnen |  |
+
+## Live nach TikTok-Vorbild (19.12.2026, 26 Ja, ohne Geld, ohne Battles)
+
+| Nr | Funktion | Status | Wo |
+|---|---|---|---|
+| 1 | Fragerunde | Vorhanden | live_show_service, neu mit Wortfilter |
+| 2 | Umfrage mit Balken | Vorhanden | Recherche-Tafel/Umfragen |
+| 3 | Bis 4 Gaeste auf der Buehne | Neu | Talkshow-Modus, Regieraum |
+| 4 | Danke-Gesten ohne Geldwert | Neu | Tippen auf einen Kreis, 4 Gesten, 3 s Abstand |
+| 5 | Moderatoren und Wortfilter | Vorhanden + neu | Moderation vorhanden, Wortfilter in Chat und Fragen neu |
+| 6 | Geplante Sendungen, Erinnerung, Countdown | Vorhanden | live_schedules, Cron-Push |
+| 7 | Gemeinschaftsziel | Vorhanden | LiveGoalBar |
+| 8 | Treue-Stufen | Vorhanden | live_community_service |
+| 9 | Bestenliste nach Beteiligung | Vorhanden | live_community_service |
+| 10 | Faktencheck-Einblendung | Neu | Leitung blendet Ergebnis fuer alle ein, mit Gegenbelegen |
+| 11 | Live-Quiz | Vorhanden | LiveQuizPanel |
+| 12 | Gemeinsame Meditation | Vorhanden | Gemeinsam atmen (Energie, uhrsynchron) |
+| 13 | Spukort-Rundgang | Neu | Rundgang "spuk" aus hauntedPins mit Karte |
+| 14 | Mythen-Karte und Zeitstrahl | Neu | Rundgaenge "mythen" und "zeit" |
+| 15 | Kommentar anpinnen | Vorhanden | live_show_service |
+| 16 | Willkommensgruss | Vorhanden | live_show_service |
+| 17 | Weiterleitung in andere Welt | Neu | Regieraum "Alle mitnehmen", Karte "Mitkommen" |
+| 18 | Live-Untertitel (kostenlos) | Vorhanden + neu | auf dem Geraet; neu Uebersetzung |
+| 19 | Aufzeichnung + KI-Zusammenfassung | Teilweise | Zusammenfassung fertig; Aufzeichnung wartet auf Egress |
+| 20 | Kurzclips | Blockiert | Momente werden gemerkt, Schneiden braucht Egress-Aufnahme |
+| 21 | Bild-in-Bild | Vorhanden | pip_service |
+| 22 | Herzen und Zuschauerzahl | Vorhanden | Doppeltippen, Zaehler oben |
+| 23 | Battles | Ausgeschlossen | nicht gewuenscht |
+| 24 | Ruhige Licht-Effekte | Neu | atmende Leuchtringe, Lichtkante |
+| 25 | "In TikTok live gehen" | Neu | Knopf im Regieraum oeffnet TikTok |
+| 26 | Mitsenden zu TikTok per Stream-Schluessel | Blockiert | Code fertig (stream/start, nur rtmp/rtmps), wartet auf Egress |
+
+Altersgrenze und Geld-Geschenke: bewusst nicht gebaut.
