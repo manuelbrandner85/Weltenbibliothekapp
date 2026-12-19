@@ -295,15 +295,19 @@ class ModulIntrosResetTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      leading: const Icon(Icons.movie_filter, color: Color(0xFFE7C77A)),
-      title: const Text('Modul-Intros erneut zeigen',
-          style: TextStyle(color: Colors.white, fontSize: 14)),
-      subtitle: const Text(
-          'Die kurzen Bilder beim ersten Öffnen eines Bereichs noch einmal sehen.',
-          style: TextStyle(color: Colors.white60, fontSize: 14)),
-      trailing: const Icon(Icons.chevron_right, color: Colors.white38),
-      onTap: () => _reset(context),
+    // Own transparent Material so the ink splash shows inside decorated cards.
+    return Material(
+      type: MaterialType.transparency,
+      child: ListTile(
+        leading: const Icon(Icons.movie_filter, color: Color(0xFFE7C77A)),
+        title: const Text('Modul-Intros erneut zeigen',
+            style: TextStyle(color: Colors.white, fontSize: 14)),
+        subtitle: const Text(
+            'Die kurzen Bilder beim ersten Öffnen eines Bereichs noch einmal sehen.',
+            style: TextStyle(color: Colors.white60, fontSize: 14)),
+        trailing: const Icon(Icons.chevron_right, color: Colors.white38),
+        onTap: () => _reset(context),
+      ),
     );
   }
 }
