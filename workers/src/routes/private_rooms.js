@@ -1,4 +1,6 @@
-// Private chat rooms (migration v197): only invited members read and write.
+// Private chat rooms (migration v197): only members who accepted an
+// invitation read and write. Only the owner invites; nobody is added
+// without saying yes.
 // The worker checks who asks (Supabase token) and calls the database
 // functions with the service role; the tables are closed for direct writes.
 import { verifyAnonJwt } from '../lib/auth.js';
@@ -14,6 +16,7 @@ export const PRIVATE_PATHS = [
   '/api/private/rooms', '/api/private/create', '/api/private/invite',
   '/api/private/leave', '/api/private/remove', '/api/private/messages',
   '/api/private/send', '/api/private/delete',
+  '/api/private/invitations', '/api/private/respond',
 ];
 
 /** Room name: trimmed, no control characters, 1 to 60 characters. */
@@ -70,7 +73,8 @@ function answer(result, status = 409) {
 
 export async function handlePrivateRoomRoutes(request, env, ctx, url, path, method) {
   if (!PRIVATE_PATHS.includes(path)) return NO_MATCH;
-  const isGet = path === '/api/private/rooms' || path === '/api/private/messages';
+  const isGet = path === '/api/private/rooms' || path === '/api/private/messages'
+    || path === '/api/private/invitations';
   if (method !== (isGet ? 'GET' : 'POST')) return errorResponse('Methode nicht erlaubt', 405);
   if (!env.SUPABASE_SERVICE_ROLE_KEY) return errorResponse(BUSY, 503);
 
@@ -88,6 +92,10 @@ export async function handlePrivateRoomRoutes(request, env, ctx, url, path, meth
     if (path === '/api/private/rooms') {
       const rooms = await rpc(env, 'private_room_list', { p_me: me });
       return jsonResponse({ rooms: Array.isArray(rooms) ? rooms : [] });
+    }
+    if (path === '/api/private/invitations') {
+      const list = await rpc(env, 'private_room_invitations', { p_me: me });
+      return jsonResponse({ invitations: Array.isArray(list) ? list : [] });
     }
     if (path === '/api/private/messages') {
       const room = url.searchParams.get('room') || '';
@@ -117,6 +125,10 @@ export async function handlePrivateRoomRoutes(request, env, ctx, url, path, meth
       if (members.length === 0) return errorResponse('Wen möchtest du einladen?', 400);
       const res = await rpc(env, 'private_room_invite', { p_me: me, p_room: room, p_members: members });
       return answer(res) || jsonResponse({ room: res.room });
+    }
+    if (path === '/api/private/respond') {
+      const res = await rpc(env, 'private_room_respond', { p_me: me, p_room: room, p_accept: body?.accept === true });
+      return answer(res, 404) || jsonResponse({ room: res.room || null, ok: true });
     }
     if (path === '/api/private/leave') {
       await rpc(env, 'private_room_leave', { p_me: me, p_room: room });

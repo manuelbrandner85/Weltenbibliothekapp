@@ -1,5 +1,13 @@
 // Link previews for chat messages, fetched by the worker instead of the app.
 //
+// Note on DNS rebinding: a Cloudflare Worker cannot pin the IP address that
+// fetch() connects to, so the DNS check below and the real connection can in
+// theory see different answers. This is acceptable because Workers egress
+// runs on Cloudflare's public network and cannot reach private ranges, our
+// own infrastructure or cloud metadata endpoints anyway. The checks are a
+// second line: every hop (start URL, each manual redirect, max 3, and the
+// preview image) is checked again, with strict time and size limits.
+//
 // The app never contacts the linked site itself (no IP leak, no CORS). The
 // worker only fetches public http(s) pages: private, loopback, link-local and
 // metadata addresses are refused, also when a host name resolves to them or a
@@ -66,19 +74,20 @@ export function parseIPv6(host) {
   return out;
 }
 
+/**
+ * Only global unicast (2000::/3) is allowed. Everything else is refused as a
+ * whole: ::/128, ::1, ::ffff:0:0/96 (mapped), ::/96 (IPv4-compatible),
+ * 64:ff9b::/96 and 64:ff9b:1::/48 (NAT64), 100::/64 (discard), fc00::/7,
+ * fe80::/10, ff00::/8 and all other reserved space lie outside 2000::/3.
+ * Inside 2000::/3 the special ranges are refused too.
+ */
 export function isPrivateIPv6(g) {
-  if (g.every((x) => x === 0)) return true; // ::
-  if (g.slice(0, 7).every((x) => x === 0) && g[7] === 1) return true; // ::1
-  // IPv4-mapped / -compatible: judge the IPv4 part
-  if (g.slice(0, 5).every((x) => x === 0) && (g[5] === 0xffff || g[5] === 0)) {
-    return isPrivateIPv4([g[6] >> 8, g[6] & 255, g[7] >> 8, g[7] & 255]);
-  }
-  if ((g[0] & 0xfe00) === 0xfc00) return true; // fc00::/7 unique local
-  if ((g[0] & 0xffc0) === 0xfe80) return true; // fe80::/10 link-local
-  if ((g[0] & 0xff00) === 0xff00) return true; // multicast
-  if (g[0] === 0x2001 && g[1] === 0x0db8) return true; // documentation
-  if (g[0] === 0x0064 && g[1] === 0xff9b) return true; // NAT64 can reach IPv4
-  if (g[0] === 0x2002) return true; // 6to4 can embed private IPv4
+  if ((g[0] & 0xe000) !== 0x2000) return true; // not 2000::/3
+  if (g[0] === 0x2001 && g[1] < 0x0200) return true; // 2001::/23 IETF (Teredo, ORCHID, ...)
+  if (g[0] === 0x2001 && g[1] === 0x0db8) return true; // 2001:db8::/32 documentation
+  if (g[0] === 0x2002) return true; // 2002::/16 6to4 can embed any IPv4
+  if (g[0] === 0x3ffe) return true; // 3ffe::/16 old 6bone
+  if (g[0] === 0x3fff && g[1] < 0x1000) return true; // 3fff::/20 documentation
   return false;
 }
 
@@ -290,6 +299,17 @@ export async function fetchPreview(rawUrl, { fetchImpl = fetch, resolveHost = ho
     }
     const html = await readLimited(res);
     const preview = parsePreview(html, url.toString());
+    // The image URL goes to the app, which loads it directly: its host must
+    // pass the same public-address check, otherwise it is dropped.
+    if (preview.image_url) {
+      let ok = false;
+      try {
+        ok = await resolveHost(new URL(preview.image_url).hostname, fetchImpl);
+      } catch (_) {
+        ok = false;
+      }
+      if (!ok) preview.image_url = null;
+    }
     if (!preview.title && !preview.description && !preview.image_url) return { error: 'empty' };
     return { preview };
   }

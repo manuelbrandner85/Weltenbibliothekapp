@@ -133,3 +133,48 @@ test('a host that resolves inside stops the fetch before any request', async () 
   assert.equal(r.error, 'url_not_allowed');
   assert.equal(fetched, false);
 });
+
+test('IPv6: only global unicast outside special ranges is public', () => {
+  const priv = [
+    '::', '::1', '::ffff:8.8.8.8', '::ffff:127.0.0.1', '::ffff:0:0', '::0808:0808', '::8.8.8.8',
+    '64:ff9b::808:808', '64:ff9b:1::1', '100::1', 'fc00::1', 'fd12:3456::1', 'fe80::1', 'febf::1',
+    'ff02::1', '2001:db8::1', '2002:c0a8:0101::1', '2002:0808:0808::1', '2001::1', '2001:0:4136::1',
+    '2001:10::1', '2001:20::1', '3ffe::1', '3fff::1', '4000::1', 'e000::1',
+  ];
+  for (const ip of priv) assert.equal(isPrivateAddress(ip), true, ip);
+  const pub = ['2a00:1450:4001::200e', '2606:4700:4700::1111', '2001:4860:4860::8888', '3fff:1000::1'];
+  for (const ip of pub) assert.equal(isPrivateAddress(ip), false, ip);
+});
+
+test('IPv6 literals in URLs follow the same rule', () => {
+  assert.equal(checkPreviewUrl('http://[::ffff:8.8.8.8]/'), null);
+  assert.equal(checkPreviewUrl('http://[64:ff9b::a00:1]/'), null);
+  assert.equal(checkPreviewUrl('http://[2002:a00:1::1]/'), null);
+  assert.ok(checkPreviewUrl('https://[2606:4700:4700::1111]/'));
+});
+
+test('every redirect hop gets the host check again', async () => {
+  const asked = [];
+  const resolveHost = async (h) => {
+    asked.push(h);
+    return h !== 'rebind.example';
+  };
+  const fetchImpl = async () => new Response(null, { status: 302, headers: { location: 'https://rebind.example/x' } });
+  const r = await fetchPreview('https://example.org/', { fetchImpl, resolveHost });
+  assert.equal(r.error, 'url_not_allowed');
+  assert.deepEqual(asked, ['example.org', 'rebind.example']);
+});
+
+test('the preview image is dropped when its host is not public', async () => {
+  const page = (img) => new Response(`<head><meta property="og:title" content="T"><meta property="og:image" content="${img}"></head>`, {
+    status: 200, headers: { 'content-type': 'text/html' },
+  });
+  const resolveHost = async (h) => h !== 'intern-bild.example';
+  let r = await fetchPreview('https://example.org/', { fetchImpl: async () => page('https://intern-bild.example/a.jpg'), resolveHost });
+  assert.equal(r.preview.title, 'T');
+  assert.equal(r.preview.image_url, null);
+  r = await fetchPreview('https://example.org/', { fetchImpl: async () => page('https://cdn.example.org/a.jpg'), resolveHost });
+  assert.equal(r.preview.image_url, 'https://cdn.example.org/a.jpg');
+  r = await fetchPreview('https://example.org/', { fetchImpl: async () => page('http://10.0.0.1/a.jpg'), resolveHost: async () => true });
+  assert.equal(r.preview.image_url, null);
+});

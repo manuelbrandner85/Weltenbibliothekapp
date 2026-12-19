@@ -1,6 +1,8 @@
 -- v197: Private chat rooms (Weltenbibliothek 7.0, point 100).
--- Small rooms only for invited members. Only members can read a room, its
--- member list and its messages (RLS with auth.uid()). Writing goes through
+-- Small rooms only for invited members. Nobody is added without consent:
+-- the owner invites, the invited person accepts or declines. Only members
+-- who accepted can read a room, its member list and its messages (RLS with
+-- auth.uid()). Moderation (is_banned, member_blocked) is respected. Writing goes through
 -- the worker, which checks the person and calls the functions below with
 -- the service role. Like the live chat, messages disappear after 6 hours.
 -- Idempotent.
@@ -18,6 +20,8 @@ CREATE TABLE IF NOT EXISTS public.private_room_members (
   room_id uuid NOT NULL REFERENCES public.private_rooms(id) ON DELETE CASCADE,
   profile_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
   role text NOT NULL DEFAULT 'member' CHECK (role IN ('owner', 'member')),
+  -- 'invited' until the person accepts; only 'accepted' members read.
+  status text NOT NULL DEFAULT 'invited' CHECK (status IN ('invited', 'accepted')),
   added_by uuid REFERENCES public.profiles(id) ON DELETE SET NULL,
   joined_at timestamptz NOT NULL DEFAULT now(),
   last_read_at timestamptz NOT NULL DEFAULT now(),
@@ -56,7 +60,8 @@ GRANT SELECT ON public.private_room_messages TO authenticated;
 CREATE OR REPLACE FUNCTION public.private_room_is_member(p_room uuid, p_profile uuid)
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
   SELECT p_profile IS NOT NULL AND EXISTS (
-    SELECT 1 FROM private_room_members m WHERE m.room_id = p_room AND m.profile_id = p_profile)
+    SELECT 1 FROM private_room_members m
+     WHERE m.room_id = p_room AND m.profile_id = p_profile AND m.status = 'accepted')
 $$;
 REVOKE ALL ON FUNCTION public.private_room_is_member(uuid, uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.private_room_is_member(uuid, uuid) TO authenticated, service_role;
@@ -91,13 +96,15 @@ CREATE OR REPLACE FUNCTION public.private_rooms_tidy() RETURNS void
 LANGUAGE sql SECURITY DEFINER SET search_path = public AS $$
   DELETE FROM private_room_messages WHERE created_at < now() - interval '6 hours';
   DELETE FROM private_rooms r
-   WHERE NOT EXISTS (SELECT 1 FROM private_room_members m WHERE m.room_id = r.id);
+   WHERE NOT EXISTS (SELECT 1 FROM private_room_members m
+                      WHERE m.room_id = r.id AND m.status = 'accepted');
 $$;
 
--- Who may be in a room: an existing profile that is not banned.
+-- Who may be invited: an existing profile that is not banned or blocked.
 CREATE OR REPLACE FUNCTION public.private_room_person_ok(p_id uuid) RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
   SELECT EXISTS (SELECT 1 FROM profiles p WHERE p.id = p_id AND NOT COALESCE(p.is_banned, false))
+     AND NOT public.member_blocked(p_id, false)
 $$;
 
 CREATE OR REPLACE FUNCTION public.private_room_view(p_me uuid, p_room uuid) RETURNS jsonb
@@ -107,7 +114,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
     'my_role', (SELECT m.role FROM private_room_members m WHERE m.room_id = r.id AND m.profile_id = p_me),
     'members', COALESCE((
       SELECT jsonb_agg(jsonb_build_object(
-               'id', m.profile_id, 'role', m.role,
+               'id', m.profile_id, 'role', m.role, 'status', m.status,
                'name', COALESCE(NULLIF(p.username, ''), 'Mitglied'), 'avatar', p.avatar_url)
              ORDER BY m.joined_at)
         FROM private_room_members m JOIN profiles p ON p.id = m.profile_id
@@ -130,7 +137,8 @@ BEGIN
   RETURN COALESCE((
     SELECT jsonb_agg(v ORDER BY COALESCE((v->'last'->>'at')::timestamptz, (v->>'created_at')::timestamptz) DESC)
       FROM (SELECT private_room_view(p_me, m.room_id) AS v
-              FROM private_room_members m WHERE m.profile_id = p_me) s
+              FROM private_room_members m
+             WHERE m.profile_id = p_me AND m.status = 'accepted') s
      WHERE v IS NOT NULL), '[]'::jsonb);
 END $$;
 
@@ -141,7 +149,7 @@ DECLARE
   v_members uuid[];
   v_name text := btrim(COALESCE(p_name, ''));
 BEGIN
-  IF NOT private_room_person_ok(p_me) OR public.member_blocked(p_me, false) THEN
+  IF NOT private_room_person_ok(p_me) THEN
     RETURN jsonb_build_object('error', 'Dein Profil kann gerade keine Räume anlegen.');
   END IF;
   IF char_length(v_name) < 1 OR char_length(v_name) > 60 THEN
@@ -159,11 +167,13 @@ BEGIN
   INSERT INTO private_rooms (name, world, created_by)
     VALUES (v_name, CASE WHEN p_world IN ('materie', 'energie', 'vorhang', 'ursprung') THEN p_world ELSE 'materie' END, p_me)
     RETURNING id INTO v_room;
-  INSERT INTO private_room_members (room_id, profile_id, role, added_by) VALUES (v_room, p_me, 'owner', NULL);
-  INSERT INTO private_room_members (room_id, profile_id, role, added_by)
-    SELECT v_room, t, 'member', p_me FROM unnest(COALESCE(v_members, '{}')) t
+  INSERT INTO private_room_members (room_id, profile_id, role, status, added_by)
+    VALUES (v_room, p_me, 'owner', 'accepted', NULL);
+  -- Everybody else only gets an invitation.
+  INSERT INTO private_room_members (room_id, profile_id, role, status, added_by)
+    SELECT v_room, t, 'member', 'invited', p_me FROM unnest(COALESCE(v_members, '{}')) t
     ON CONFLICT DO NOTHING;
-  RETURN jsonb_build_object('room', private_room_view(p_me, v_room), 'added', to_jsonb(COALESCE(v_members, '{}')));
+  RETURN jsonb_build_object('room', private_room_view(p_me, v_room), 'invited', to_jsonb(COALESCE(v_members, '{}')));
 END $$;
 
 CREATE OR REPLACE FUNCTION public.private_room_invite(p_me uuid, p_room uuid, p_members uuid[])
@@ -172,25 +182,28 @@ DECLARE
   v_new uuid[];
   v_count integer;
 BEGIN
-  IF NOT private_room_is_member(p_room, p_me) THEN
-    RETURN jsonb_build_object('error', 'Diesen Raum gibt es nicht mehr.');
+  IF NOT EXISTS (SELECT 1 FROM private_room_members
+                  WHERE room_id = p_room AND profile_id = p_me
+                    AND role = 'owner' AND status = 'accepted') THEN
+    RETURN jsonb_build_object('error', 'Nur wer den Raum angelegt hat, kann einladen.');
   END IF;
-  IF public.member_blocked(p_me, false) THEN
+  IF NOT private_room_person_ok(p_me) THEN
     RETURN jsonb_build_object('error', 'Dein Profil kann gerade niemanden einladen.');
   END IF;
   SELECT array_agg(DISTINCT t) INTO v_new
     FROM unnest(COALESCE(p_members, '{}')) t
-   WHERE t <> p_me AND private_room_person_ok(t) AND NOT private_room_is_member(p_room, t);
+   WHERE t <> p_me AND private_room_person_ok(t)
+     AND NOT EXISTS (SELECT 1 FROM private_room_members m WHERE m.room_id = p_room AND m.profile_id = t);
   IF COALESCE(array_length(v_new, 1), 0) = 0 THEN
-    RETURN jsonb_build_object('error', 'Diese Person ist schon im Raum oder nicht erreichbar.');
+    RETURN jsonb_build_object('error', 'Diese Person ist schon eingeladen oder nicht erreichbar.');
   END IF;
   SELECT count(*) INTO v_count FROM private_room_members WHERE room_id = p_room;
   IF v_count + array_length(v_new, 1) > 20 THEN
     RETURN jsonb_build_object('error', 'Höchstens 20 Personen in einem Raum.');
   END IF;
-  INSERT INTO private_room_members (room_id, profile_id, role, added_by)
-    SELECT p_room, t, 'member', p_me FROM unnest(v_new) t ON CONFLICT DO NOTHING;
-  RETURN jsonb_build_object('room', private_room_view(p_me, p_room), 'added', to_jsonb(v_new));
+  INSERT INTO private_room_members (room_id, profile_id, role, status, added_by)
+    SELECT p_room, t, 'member', 'invited', p_me FROM unnest(v_new) t ON CONFLICT DO NOTHING;
+  RETURN jsonb_build_object('room', private_room_view(p_me, p_room), 'invited', to_jsonb(v_new));
 END $$;
 
 CREATE OR REPLACE FUNCTION public.private_room_leave(p_me uuid, p_room uuid)
@@ -208,10 +221,11 @@ BEGIN
     UPDATE private_room_members SET role = 'owner'
      WHERE (room_id, profile_id) = (
        SELECT room_id, profile_id FROM private_room_members
-        WHERE room_id = p_room ORDER BY joined_at LIMIT 1);
+        WHERE room_id = p_room AND status = 'accepted' ORDER BY joined_at LIMIT 1);
   END IF;
   DELETE FROM private_rooms r WHERE r.id = p_room
-    AND NOT EXISTS (SELECT 1 FROM private_room_members m WHERE m.room_id = r.id);
+    AND NOT EXISTS (SELECT 1 FROM private_room_members m
+                     WHERE m.room_id = r.id AND m.status = 'accepted');
   RETURN jsonb_build_object('ok', true);
 END $$;
 
@@ -220,13 +234,49 @@ CREATE OR REPLACE FUNCTION public.private_room_remove(p_me uuid, p_room uuid, p_
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM private_room_members
-                  WHERE room_id = p_room AND profile_id = p_me AND role = 'owner') THEN
+                  WHERE room_id = p_room AND profile_id = p_me AND role = 'owner'
+                    AND status = 'accepted') THEN
     RETURN jsonb_build_object('error', 'Nur wer den Raum angelegt hat, kann Personen entfernen.');
   END IF;
   IF p_member = p_me THEN
     RETURN jsonb_build_object('error', 'Verlasse den Raum stattdessen.');
   END IF;
   DELETE FROM private_room_members WHERE room_id = p_room AND profile_id = p_member;
+  RETURN jsonb_build_object('room', private_room_view(p_me, p_room));
+END $$;
+
+-- Open invitations for me: room, who invited, how many are in it.
+CREATE OR REPLACE FUNCTION public.private_room_invitations(p_me uuid) RETURNS jsonb
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT COALESCE(jsonb_agg(jsonb_build_object(
+           'room_id', r.id, 'name', r.name, 'world', r.world, 'invited_at', m.joined_at,
+           'invited_by', COALESCE(NULLIF(p.username, ''), 'Mitglied'), 'invited_by_avatar', p.avatar_url,
+           'members', (SELECT count(*) FROM private_room_members x
+                        WHERE x.room_id = r.id AND x.status = 'accepted'))
+           ORDER BY m.joined_at DESC), '[]'::jsonb)
+    FROM private_room_members m
+    JOIN private_rooms r ON r.id = m.room_id
+    LEFT JOIN profiles p ON p.id = m.added_by
+   WHERE m.profile_id = p_me AND m.status = 'invited'
+$$;
+
+-- Accept or decline an invitation. Declining removes it.
+CREATE OR REPLACE FUNCTION public.private_room_respond(p_me uuid, p_room uuid, p_accept boolean)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM private_room_members
+                  WHERE room_id = p_room AND profile_id = p_me AND status = 'invited') THEN
+    RETURN jsonb_build_object('error', 'Diese Einladung gibt es nicht mehr.');
+  END IF;
+  IF NOT COALESCE(p_accept, false) THEN
+    DELETE FROM private_room_members WHERE room_id = p_room AND profile_id = p_me;
+    RETURN jsonb_build_object('ok', true);
+  END IF;
+  IF NOT private_room_person_ok(p_me) THEN
+    RETURN jsonb_build_object('error', 'Dein Profil kann gerade keinem Raum beitreten.');
+  END IF;
+  UPDATE private_room_members SET status = 'accepted', joined_at = now(), last_read_at = now()
+   WHERE room_id = p_room AND profile_id = p_me;
   RETURN jsonb_build_object('room', private_room_view(p_me, p_room));
 END $$;
 
@@ -320,6 +370,8 @@ BEGIN
     'private_room_invite(uuid, uuid, uuid[])',
     'private_room_leave(uuid, uuid)',
     'private_room_remove(uuid, uuid, uuid)',
+    'private_room_invitations(uuid)',
+    'private_room_respond(uuid, uuid, boolean)',
     'private_room_message_json(uuid)',
     'private_room_messages_of(uuid, uuid, integer)',
     'private_room_send(uuid, uuid, text, text, text, uuid)',
