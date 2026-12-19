@@ -215,6 +215,7 @@ void main() {
                 others: [_m('a', 'Mira Sonnfeld', 'left')]),
           ],
         ),
+        height: 3600,
         folder: 'anruf');
   });
 

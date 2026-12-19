@@ -9,6 +9,12 @@ GRANT USAGE ON SCHEMA auth TO anon, authenticated;
 CREATE TABLE auth.users (id uuid PRIMARY KEY);
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS
   $$ SELECT NULLIF(current_setting('test.uid', true), '')::uuid $$;
+-- Stand-ins for profiles, call_person (v191/v202), member_blocked (v144).
+CREATE TABLE public.profiles (id uuid PRIMARY KEY, username text, is_banned boolean DEFAULT false, muted boolean DEFAULT false);
+CREATE FUNCTION public.call_person(p_id uuid) RETURNS jsonb LANGUAGE sql STABLE AS
+  $$ SELECT jsonb_build_object('id', p.id) FROM public.profiles p WHERE p.id = p_id AND NOT COALESCE(p.is_banned, false) $$;
+CREATE FUNCTION public.member_blocked(member uuid, live boolean) RETURNS boolean LANGUAGE sql STABLE AS
+  $$ SELECT COALESCE((SELECT p.muted FROM public.profiles p WHERE p.id = member), false) $$;
 -- Stand-ins for the tables of v87 / v106.
 CREATE TABLE public.user_push_preferences (
   user_id uuid UNIQUE, legacy_user_id text UNIQUE, disabled_types text[] NOT NULL DEFAULT '{}',
@@ -83,37 +89,60 @@ DO $$ BEGIN
   ASSERT false, 'limit of 60';
 EXCEPTION WHEN check_violation THEN NULL; END $$;
 
--- The quiet check is for the server key only.
+-- The reach check is for the server key only.
+DO $$ BEGIN
+  PERFORM public.call_reach_state('00000000-0000-0000-0000-000000000003', '00000000-0000-0000-0000-000000000002');
+  ASSERT false, 'members cannot ask directly';
+EXCEPTION WHEN insufficient_privilege THEN NULL; END $$;
 DO $$ BEGIN
   PERFORM public.call_target_quiet('00000000-0000-0000-0000-000000000002');
-  ASSERT false, 'members cannot ask directly';
+  ASSERT false, 'the helper is not callable';
 EXCEPTION WHEN insufficient_privilege THEN NULL; END $$;
 RESET ROLE;
 SET test.uid = '';
 
+INSERT INTO public.profiles (id, username) VALUES
+  ('00000000-0000-0000-0000-000000000001', 'u1'),
+  ('00000000-0000-0000-0000-000000000002', 'u2'),
+  ('00000000-0000-0000-0000-000000000003', 'u3'),
+  ('00000000-0000-0000-0000-000000000004', 'muted'),
+  ('00000000-0000-0000-0000-000000000005', 'banned');
+UPDATE public.profiles SET muted = true WHERE username = 'muted';
+UPDATE public.profiles SET is_banned = true WHERE username = 'banned';
 INSERT INTO public.user_push_preferences (user_id, dnd_until)
   VALUES ('00000000-0000-0000-0000-000000000002', now() + interval '1 hour');
 INSERT INTO public.user_notification_prefs (user_id, quiet_hours_enabled, quiet_start_hour, quiet_end_hour)
   VALUES ('00000000-0000-0000-0000-000000000003', true, 22, 7);
 
 SET ROLE service_role;
-DO $$ BEGIN
-  ASSERT public.call_target_quiet('00000000-0000-0000-0000-000000000002'), 'Nicht stoeren on';
-  ASSERT NOT public.call_target_quiet('00000000-0000-0000-0000-000000000002', now() + interval '2 hours'), 'Nicht stoeren over';
-  ASSERT NOT public.call_target_quiet('00000000-0000-0000-0000-000000000001'), 'nothing set';
-  ASSERT NOT public.call_target_quiet(NULL), 'no person';
+DO $$
+DECLARE
+  me uuid := '00000000-0000-0000-0000-000000000001';
+  dnd uuid := '00000000-0000-0000-0000-000000000002';
+  night uuid := '00000000-0000-0000-0000-000000000003';
+BEGIN
+  ASSERT public.call_reach_state(me, dnd) = 'dnd', 'Nicht stoeren on';
+  ASSERT public.call_reach_state(me, dnd, now() + interval '2 hours') = 'ok', 'Nicht stoeren over';
+  ASSERT public.call_reach_state(dnd, me) = 'ok', 'nothing set';
+  -- Who may not call learns nothing.
+  ASSERT public.call_reach_state('00000000-0000-0000-0000-000000000004', dnd) = 'no', 'muted caller';
+  ASSERT public.call_reach_state('00000000-0000-0000-0000-000000000005', dnd) = 'no', 'banned caller';
+  ASSERT public.call_reach_state('00000000-0000-0000-0000-000000000009', dnd) = 'no', 'caller without profile';
+  ASSERT public.call_reach_state(me, '00000000-0000-0000-0000-000000000005') = 'no', 'banned target';
+  ASSERT public.call_reach_state(me, me) = 'no', 'oneself';
+  ASSERT public.call_reach_state(NULL, dnd) = 'no', 'no caller';
   -- Quiet hours 22 to 7, German time (winter: UTC+1).
-  ASSERT public.call_target_quiet('00000000-0000-0000-0000-000000000003', '2026-12-20 22:30:00+00'), 'night';
-  ASSERT public.call_target_quiet('00000000-0000-0000-0000-000000000003', '2026-12-20 05:30:00+00'), 'early morning';
-  ASSERT NOT public.call_target_quiet('00000000-0000-0000-0000-000000000003', '2026-12-20 06:30:00+00'), 'after 7 German time';
-  ASSERT NOT public.call_target_quiet('00000000-0000-0000-0000-000000000003', '2026-12-20 12:00:00+00'), 'noon';
+  ASSERT public.call_reach_state(me, night, '2026-12-20 22:30:00+00') = 'dnd', 'night';
+  ASSERT public.call_reach_state(me, night, '2026-12-20 05:30:00+00') = 'dnd', 'early morning';
+  ASSERT public.call_reach_state(me, night, '2026-12-20 06:30:00+00') = 'ok', 'after 7 German time';
+  ASSERT public.call_reach_state(me, night, '2026-12-20 12:00:00+00') = 'ok', 'noon';
 END $$;
 RESET ROLE;
 UPDATE public.user_notification_prefs SET quiet_start_hour = 13, quiet_end_hour = 15;
 SET ROLE service_role;
 DO $$ BEGIN
-  ASSERT public.call_target_quiet('00000000-0000-0000-0000-000000000003', '2026-12-20 12:30:00+00'), 'midday nap';
-  ASSERT NOT public.call_target_quiet('00000000-0000-0000-0000-000000000003', '2026-12-20 14:30:00+00'), 'after the nap';
+  ASSERT public.call_reach_state('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000003', '2026-12-20 12:30:00+00') = 'dnd', 'midday nap';
+  ASSERT public.call_reach_state('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000003', '2026-12-20 14:30:00+00') = 'ok', 'after the nap';
 END $$;
 RESET ROLE;
 \echo 'call_favourites ok'

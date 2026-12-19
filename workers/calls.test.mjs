@@ -132,65 +132,109 @@ test('emptying the call log needs a signed-in person', async () => {
   assert.equal(res.status, 401);
 });
 
-test('reachState: Nicht stoeren first, then live, else free', () => {
-  assert.equal(reachState({ quiet: true, live: true }), 'dnd');
-  assert.equal(reachState({ quiet: false, live: true }), 'live');
-  assert.equal(reachState({ quiet: false, live: false }), 'free');
+const LK = { LIVEKIT_API_KEY: 'k', LIVEKIT_API_SECRET: 's', LIVEKIT_URL: 'wss://lk.test' };
+
+async function token2(claims, secret = 'jwt-secret') {
+  const head = `${b64(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))}.${b64(JSON.stringify({ exp: Date.now() / 1000 + 600, ...claims }))}`;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return `${head}.${Buffer.from(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(head))).toString('base64url')}`;
+}
+
+function reachReq(tok, id = YOU) {
+  return new Request(`https://w.test/api/call/reach?id=${id}`, { headers: { 'X-Supabase-Token': tok } });
+}
+
+/// Fake backend: [db] is the answer of call_reach_state, [inRoom] the
+/// identities in wb-energie-live.
+function backend(db, inRoom = [], seen = []) {
+  return async (url, init) => {
+    seen.push(String(url));
+    if (String(url).endsWith('/rest/v1/rpc/call_reach_state')) {
+      assert.deepEqual(JSON.parse(init.body), { p_me: ME, p_target: YOU });
+      return new Response(JSON.stringify(db), { status: 200 });
+    }
+    if (String(url).includes('ListParticipants')) {
+      const room = JSON.parse(init.body).room;
+      const people = room === 'wb-energie-live' ? inRoom.map((identity) => ({ identity })) : [];
+      return new Response(JSON.stringify({ participants: people }), { status: 200 });
+    }
+    throw new Error(`unexpected ${url}`);
+  };
+}
+
+test('reachState: only for allowed callers, Nicht stoeren first, then live', () => {
+  assert.equal(reachState({ db: 'dnd', live: true }), 'dnd');
+  assert.equal(reachState({ db: 'ok', live: true }), 'live');
+  assert.equal(reachState({ db: 'ok', live: false }), 'free');
+  assert.equal(reachState({ db: 'no', live: true }), 'free');
   assert.equal(reachState({}), 'free');
 });
 
-test('inLive finds the person, also signed in anonymously, never hidden ones', () => {
+test('inLive finds the signed-in person only, never anon or hidden ones', () => {
   assert.equal(inLive([{ identity: YOU }], YOU), true);
-  assert.equal(inLive([{ identity: `anon-${YOU}` }], YOU), true);
+  assert.equal(inLive([{ identity: `anon-${YOU}` }], YOU), false);
   assert.equal(inLive([{ identity: YOU, permission: { hidden: true } }], YOU), false);
   assert.equal(inLive([{ identity: ME }], YOU), false);
   assert.equal(inLive(null, YOU), false);
 });
 
-test('reach returns only a state and asks the database for Nicht stoeren', async () => {
+test('reach: Nicht stoeren comes back as a bare state, without asking LiveKit', async () => {
   const seen = [];
-  globalThis.fetch = async (url, init) => {
-    seen.push(String(url));
-    if (String(url).endsWith('/rest/v1/rpc/call_target_quiet')) {
-      assert.deepEqual(JSON.parse(init.body), { p_target: YOU });
-      return new Response('true', { status: 200 });
-    }
-    if (String(url).includes('ListParticipants')) {
-      return new Response(JSON.stringify({ participants: [{ identity: YOU }] }), { status: 200 });
-    }
-    throw new Error(`unexpected ${url}`);
-  };
-  const res = await worker.fetch(new Request(`https://w.test/api/call/reach?id=${YOU}`, {
-    headers: { 'X-Supabase-Token': await token(ME) },
-  }), env({ LIVEKIT_API_KEY: 'k', LIVEKIT_API_SECRET: 's', LIVEKIT_URL: 'wss://lk.test' }), ctx);
+  globalThis.fetch = backend('dnd', [YOU], seen);
+  const res = await worker.fetch(reachReq(await token(ME)), env(LK), ctx);
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { state: 'dnd' });
+  assert.equal(seen.filter((u) => u.includes('ListParticipants')).length, 0);
+});
+
+test('reach: live when the person is in a world live room', async () => {
+  const seen = [];
+  globalThis.fetch = backend('ok', [YOU], seen);
+  const res = await worker.fetch(reachReq(await token(ME)), env(LK), ctx);
+  const body = await res.json();
+  assert.deepEqual(body, { state: 'live' });
+  assert.deepEqual(Object.keys(body), ['state']);
   assert.equal(seen.filter((u) => u.includes('ListParticipants')).length, 4);
 });
 
-test('reach says live when only the live room matches', async () => {
-  globalThis.fetch = async (url, init) => {
-    if (String(url).endsWith('/rest/v1/rpc/call_target_quiet')) return new Response('false', { status: 200 });
-    const room = JSON.parse(init.body).room;
-    const people = room === 'wb-energie-live' ? [{ identity: YOU }] : [];
-    return new Response(JSON.stringify({ participants: people }), { status: 200 });
-  };
-  const res = await worker.fetch(new Request(`https://w.test/api/call/reach?id=${YOU}`, {
-    headers: { 'X-Supabase-Token': await token(ME) },
-  }), env({ LIVEKIT_API_KEY: 'k', LIVEKIT_API_SECRET: 's', LIVEKIT_URL: 'wss://lk.test' }), ctx);
-  assert.deepEqual(await res.json(), { state: 'live' });
+test('reach: an anonymous identity in the live room does not count', async () => {
+  globalThis.fetch = backend('ok', [`anon-${YOU}`]);
+  const res = await worker.fetch(reachReq(await token(ME)), env(LK), ctx);
+  assert.deepEqual(await res.json(), { state: 'free' });
 });
 
-test('reach never blocks a call: limits and failures read as free', async () => {
+test('reach: a caller who may not ring learns nothing', async () => {
+  const seen = [];
+  globalThis.fetch = backend('no', [YOU], seen);
+  const res = await worker.fetch(reachReq(await token(ME)), env(LK), ctx);
+  assert.deepEqual(await res.json(), { state: 'free' });
+  assert.equal(seen.filter((u) => u.includes('ListParticipants')).length, 0);
+});
+
+test('reach: anonymous accounts are refused', async () => {
+  globalThis.fetch = backend('dnd', [YOU]);
+  const res = await worker.fetch(reachReq(await token2({ sub: ME, is_anonymous: true })), env(LK), ctx);
+  assert.equal(res.status, 403);
+  assert.equal((await res.json()).state, undefined);
+});
+
+test('reach: limited per caller, per pair and per person', async () => {
+  globalThis.fetch = backend('dnd', [YOU]);
+  const keys = [];
+  const limiter = (blocked) => ({ limit: async ({ key }) => { keys.push(key); return { success: key !== blocked }; } });
+  let res = await worker.fetch(reachReq(await token(ME)), env({ ...LK, LIVE_GUEST_LIMITER: limiter('') }), ctx);
+  assert.deepEqual(await res.json(), { state: 'dnd' });
+  assert.deepEqual(keys, [`reach:${ME}`, `reach:${ME}:${YOU}`, `reachto:${YOU}`]);
+  res = await worker.fetch(reachReq(await token(ME)), env({ ...LK, LIVE_GUEST_LIMITER: limiter(`reachto:${YOU}`) }), ctx);
+  assert.deepEqual(await res.json(), { state: 'free' });
+  res = await worker.fetch(reachReq(await token(ME)), env({ ...LK, LIVE_GUEST_LIMITER: limiter(`reach:${ME}:${YOU}`) }), ctx);
+  assert.deepEqual(await res.json(), { state: 'free' });
+});
+
+test('reach never blocks a call: failures read as free', async () => {
   globalThis.fetch = async () => { throw new Error('down'); };
-  const ok = await worker.fetch(new Request(`https://w.test/api/call/reach?id=${YOU}`, {
-    headers: { 'X-Supabase-Token': await token(ME) },
-  }), env(), ctx);
-  assert.deepEqual(await ok.json(), { state: 'free' });
-  const limited = await worker.fetch(new Request(`https://w.test/api/call/reach?id=${YOU}`, {
-    headers: { 'X-Supabase-Token': await token(ME) },
-  }), env({ LIVE_GUEST_LIMITER: { limit: async () => ({ success: false }) } }), ctx);
-  assert.deepEqual(await limited.json(), { state: 'free' });
+  const res = await worker.fetch(reachReq(await token(ME)), env(), ctx);
+  assert.deepEqual(await res.json(), { state: 'free' });
 });
 
 test('reach needs a signed-in person', async () => {

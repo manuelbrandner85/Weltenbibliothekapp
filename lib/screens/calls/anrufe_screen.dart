@@ -85,6 +85,15 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
   String? _error;
   bool _canRingFull = true;
 
+  /// Text of the reminder link on an open missed call.
+  String _remindLabel(String personId) {
+    final r = _reminders.of(personId);
+    if (r == null) return 'Später erinnern';
+    return r.dueAt(_now)
+        ? 'Erinnerung fällig'
+        : 'Erinnerung um ${reminderTime(r.at, _now)} Uhr';
+  }
+
   DateTime get _now => widget.now ?? DateTime.now();
 
   @override
@@ -590,12 +599,13 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
       secondaryBackground: const _SwipeDelete(alignment: Alignment.centerRight),
       confirmDismiss: (_) => _forgetOnServer(row),
       onDismissed: (_) => _drop(row),
-      child: ValueListenableBuilder<List<FavouritePerson>>(
-        valueListenable: _favs.people,
-        builder: (_, favs, __) => _CallRow(
+      child: AnimatedBuilder(
+        animation: Listenable.merge([_favs.people, _reminders.list]),
+        builder: (_, __) => _CallRow(
           row: row,
           open: open,
-          favourite: one != null && favs.any((f) => f.id == one.id),
+          remindLabel: one == null ? null : _remindLabel(one.id),
+          favourite: one != null && _favs.isFavourite(one.id),
           canStar: one != null,
           onTap: () => _call(people, video: false),
           onCall: () => _call(people, video: e.video),
@@ -636,9 +646,11 @@ class _CallRow extends StatelessWidget {
     required this.onLongPress,
     this.onStar,
     this.onRemind,
+    this.remindLabel,
   });
   final CallLogRow row;
   final bool open;
+  final String? remindLabel;
   final bool favourite;
   final bool canStar;
   final VoidCallback onTap;
@@ -653,9 +665,11 @@ class _CallRow extends StatelessWidget {
     final title = callTitle(e);
     final missed = e.missed;
     final dirColor = missed ? CallInk.missed : CallInk.text3;
-    final times = row.entries.length == 1
-        ? _hm(e.when)
-        : '${_hm(e.when)} und ${row.count - 1} weitere';
+    final times = switch (row.count) {
+      1 => _hm(e.when),
+      2 => '${_hm(e.when)}, ${_hm(row.entries[1].when)}',
+      _ => 'zuletzt ${_hm(e.when)}',
+    };
     return Material(
       type: MaterialType.transparency,
       child: InkWell(
@@ -724,10 +738,10 @@ class _CallRow extends StatelessWidget {
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: onRemind,
-                          child: const Padding(
-                            padding: EdgeInsets.symmetric(vertical: 4),
-                            child: Text('Später erinnern',
-                                style: TextStyle(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 4),
+                            child: Text(remindLabel ?? 'Später erinnern',
+                                style: const TextStyle(
                                     color: CallInk.gold,
                                     fontSize: 13,
                                     fontWeight: FontWeight.w500)),

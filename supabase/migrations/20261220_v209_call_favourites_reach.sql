@@ -3,10 +3,13 @@
 -- 1. call_favourites: the people a member marked with a star in the call
 --    list or the people picker. Owner only (RLS), so favourites follow the
 --    member to every phone and nobody else sees them. At most 60 each.
--- 2. call_target_quiet(): true while a person has "Nicht stoeren" on
---    (user_push_preferences.dnd_until) or inside their quiet hours
---    (user_notification_prefs, German time). Server key only; the worker
---    passes on just the state, never the times.
+-- 2. call_reach_state(me, target): before ringing one person. 'no' when
+--    the caller could not ring the target right now (same checks as
+--    call_start), 'dnd' while the target has "Nicht stoeren" on
+--    (user_push_preferences.dnd_until) or is inside their quiet hours
+--    (user_notification_prefs, German time), else 'ok'. Server key only;
+--    the worker turns 'no' into the neutral 'free' and passes on just the
+--    state, never times or details.
 
 CREATE TABLE IF NOT EXISTS public.call_favourites (
   owner_id   uuid        NOT NULL DEFAULT auth.uid() REFERENCES auth.users(id) ON DELETE CASCADE,
@@ -53,7 +56,7 @@ CREATE TRIGGER call_favourites_limit BEFORE INSERT ON public.call_favourites
   FOR EACH ROW EXECUTE FUNCTION public.call_favourites_limit();
 
 -- Hours are counted in German time: the app speaks German and quiet hours
--- are stored without a zone.
+-- are stored without a zone. Internal helper, no grants.
 CREATE OR REPLACE FUNCTION public.call_target_quiet(p_target uuid, p_now timestamptz DEFAULT now())
 RETURNS boolean
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = '' AS $$
@@ -74,6 +77,19 @@ BEGIN
   IF q.s < q.e THEN RETURN h >= q.s AND h < q.e; END IF;
   RETURN h >= q.s OR h < q.e;
 END $$;
+REVOKE ALL ON FUNCTION public.call_target_quiet(uuid, timestamptz) FROM PUBLIC, anon, authenticated, service_role;
 
-REVOKE EXECUTE ON FUNCTION public.call_target_quiet(uuid, timestamptz) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.call_target_quiet(uuid, timestamptz) TO service_role;
+-- Only somebody who could ring the target right now learns anything.
+CREATE OR REPLACE FUNCTION public.call_reach_state(p_me uuid, p_target uuid, p_now timestamptz DEFAULT now())
+RETURNS text
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public AS $$
+BEGIN
+  IF p_me IS NULL OR p_target IS NULL OR p_me = p_target THEN RETURN 'no'; END IF;
+  -- The same checks as call_start (v191).
+  IF call_person(p_me) IS NULL OR public.member_blocked(p_me, true) THEN RETURN 'no'; END IF;
+  IF call_person(p_target) IS NULL THEN RETURN 'no'; END IF;
+  IF public.call_target_quiet(p_target, p_now) THEN RETURN 'dnd'; END IF;
+  RETURN 'ok';
+END $$;
+REVOKE ALL ON FUNCTION public.call_reach_state(uuid, uuid, timestamptz) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.call_reach_state(uuid, uuid, timestamptz) TO service_role;

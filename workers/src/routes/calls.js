@@ -6,7 +6,7 @@ import { verifyAnonJwt } from '../lib/auth.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { sendDataToProfiles } from '../lib/push.js';
-import { accountIdOf, roomAdminJwt } from '../lib/live_lead.js';
+import { roomAdminJwt } from '../lib/live_lead.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const RING_SECONDS = 45;
@@ -21,17 +21,22 @@ export const CALL_PATHS = [
 /// The live room of every world (lib/services/live_room.dart).
 export const LIVE_ROOMS = ['materie', 'energie', 'ursprung', 'vorhang'].map((w) => `wb-${w}-live`);
 
-/// True when [target] is a visible participant of a live room.
+/// True when [target] is a visible participant of a live room under their
+/// own signed-in identity. Anonymous ('anon-...') and guest identities
+/// never count: they are not the account that would be called.
 export function inLive(participants, target) {
   return (Array.isArray(participants) ? participants : []).some((p) =>
     p && typeof p.identity === 'string' && !p.permission?.hidden && !p.permission?.recorder
-      && accountIdOf(p.identity) === target);
+      && p.identity === target);
 }
 
 /// What the caller is told before ringing: only a state, never details.
+/// [db] is the answer of call_reach_state: 'no' (the caller could not
+/// ring this person now) gives the neutral 'free' and nothing else.
 /// "Nicht stören" wins over the live room: it is what the person chose.
-export function reachState({ quiet, live }) {
-  if (quiet === true) return 'dnd';
+export function reachState({ db, live }) {
+  if (db !== 'dnd' && db !== 'ok') return 'free';
+  if (db === 'dnd') return 'dnd';
   if (live === true) return 'live';
   return 'free';
 }
@@ -153,18 +158,25 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
     }
     if (path === '/api/call/reach') {
       // Before ringing: "Nicht stören" or in a live room. Only the state
-      // goes back. Limited per caller so nobody can watch someone.
-      const target = url.searchParams.get('id') || '';
-      if (!UUID_RE.test(target) || target === me) return jsonResponse({ state: 'free' });
-      if (env.LIVE_GUEST_LIMITER) {
-        const ok = await env.LIVE_GUEST_LIMITER.limit({ key: `reach:${me}` });
-        if (!ok.success) return jsonResponse({ state: 'free' });
+      // goes back, and only to a real account that could ring the person
+      // right now; everybody else gets the neutral 'free'.
+      if (user?.is_anonymous === true) {
+        return errorResponse('Bitte melde dich mit deinem Konto an.', 403);
       }
-      const [quiet, live] = await Promise.all([
-        rpc(env, 'call_target_quiet', { p_target: target }).catch(() => false),
-        targetInLive(env, target),
-      ]);
-      return jsonResponse({ state: reachState({ quiet: quiet === true, live }) });
+      const free = () => jsonResponse({ state: 'free' });
+      const target = url.searchParams.get('id') || '';
+      if (!UUID_RE.test(target) || target === me) return free();
+      // Per caller, per caller and person, per person: nobody can watch
+      // someone, alone or with many accounts.
+      if (!env.LIVE_GUEST_LIMITER) return free();
+      for (const key of [`reach:${me}`, `reach:${me}:${target}`, `reachto:${target}`]) {
+        const ok = await env.LIVE_GUEST_LIMITER.limit({ key });
+        if (!ok.success) return free();
+      }
+      const db = await rpc(env, 'call_reach_state', { p_me: me, p_target: target }).catch(() => 'no');
+      if (db !== 'dnd' && db !== 'ok') return free();
+      const live = db === 'ok' ? await targetInLive(env, target) : false;
+      return jsonResponse({ state: reachState({ db, live }) });
     }
     if (path === '/api/call/state') {
       const id = url.searchParams.get('id') || '';
