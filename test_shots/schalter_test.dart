@@ -71,6 +71,33 @@ void main() {
         height: 3400, folder: 'admin');
   });
 
+  testWidgets('admin schalter editor with AI suggestions', (tester) async {
+    await werkstattShot(
+        tester,
+        'admin_schalter_ki',
+        adminFlagEditorPreview(suggestions: const [
+          'Die Karte lädt gerade etwas langsamer. Wir kümmern uns darum, '
+              'danke für deine Geduld.',
+          'Achtung: Die Karte in Materie braucht im Moment länger zum Laden. '
+              'Bitte kurz warten.',
+          'Kleine Verzögerung: Kartenbilder erscheinen gerade langsamer als '
+              'gewohnt.',
+        ]),
+        height: 4000,
+        folder: 'admin');
+  });
+
+  testWidgets('admin schalter editor, AI not reachable', (tester) async {
+    await werkstattShot(
+        tester,
+        'admin_schalter_ki_fehler',
+        adminFlagEditorPreview(
+            aiError: 'Keine Verbindung. Du kannst den Text trotzdem selbst '
+                'schreiben.'),
+        height: 3400,
+        folder: 'admin');
+  });
+
   testWidgets('user notice cards of each kind', (tester) async {
     await werkstattShot(tester, 'hinweis_arten', _cards(),
         height: 1800, folder: 'admin');

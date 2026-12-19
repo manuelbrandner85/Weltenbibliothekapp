@@ -254,6 +254,8 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
         maintenance: key == 'maintenance',
         accent: widget.accent,
         saveLabel: saveLabel ?? 'Speichern',
+        world: key == 'banner_all' ? 'alle' : _worldOf(key),
+        suggest: _fetchNoticeSuggestions,
       ),
     );
   }
@@ -667,12 +669,26 @@ class _NoticeEditorDialog extends StatefulWidget {
     required this.maintenance,
     required this.accent,
     required this.saveLabel,
+    this.world,
+    this.suggest,
+    this.initialSuggestions = const [],
+    this.initialAiError,
   });
   final String title;
   final NoticeValue initial;
   final bool maintenance;
   final Color accent;
   final String saveLabel;
+
+  /// World key, 'alle' for all worlds, null for maintenance.
+  final String? world;
+
+  /// Optional AI suggestions; null hides the button.
+  final _NoticeSuggester? suggest;
+
+  /// Screenshot tests only.
+  final List<String> initialSuggestions;
+  final String? initialAiError;
 
   @override
   State<_NoticeEditorDialog> createState() => _NoticeEditorDialogState();
@@ -684,6 +700,110 @@ class _NoticeEditorDialogState extends State<_NoticeEditorDialog> {
   late String _kind = widget.initial.kind;
   late DateTime? _until = widget.initial.until;
   late DateTime? _end = widget.initial.end;
+  late List<String> _suggestions = widget.initialSuggestions;
+  late String? _aiError = widget.initialAiError;
+  bool _thinking = false;
+
+  String get _aiKind => widget.maintenance ? NoticeKind.maintenance : _kind;
+
+  Future<void> _askAi() async {
+    final suggest = widget.suggest;
+    if (suggest == null || _thinking) return;
+    setState(() {
+      _thinking = true;
+      _aiError = null;
+    });
+    try {
+      final list = await suggest(_aiKind, widget.world, _text.text.trim());
+      if (!mounted) return;
+      setState(() {
+        _suggestions = list;
+        _aiError = list.isEmpty
+            ? 'Die KI hatte gerade keine Idee. Bitte nochmal versuchen.'
+            : null;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _aiError = e is _NoticeAiError
+          ? e.message
+          : 'Die KI ist gerade nicht erreichbar. Du kannst den Text '
+              'trotzdem selbst schreiben.');
+    } finally {
+      if (mounted) setState(() => _thinking = false);
+    }
+  }
+
+  void _useSuggestion(String s) {
+    final t = s.length > NoticeValue.maxText
+        ? s.substring(0, NoticeValue.maxText)
+        : s;
+    _text.value = TextEditingValue(
+        text: t, selection: TextSelection.collapsed(offset: t.length));
+  }
+
+  Widget _aiSection() {
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      _label('KI-Vorschläge (optional)'),
+      OutlinedButton.icon(
+        onPressed: _thinking ? null : _askAi,
+        icon: _thinking
+            ? const SizedBox(
+                width: 16,
+                height: 16,
+                child: CircularProgressIndicator(strokeWidth: 2))
+            : const Icon(Icons.auto_awesome_rounded, size: 18),
+        label: Text(_thinking
+            ? 'KI denkt nach …'
+            : _text.text.trim().isEmpty
+                ? 'Vorschläge'
+                : 'Vorschläge (Text verbessern)'),
+        style: OutlinedButton.styleFrom(
+          foregroundColor: const Color(0xFFF2D27A),
+          side: BorderSide(color: widget.accent.withValues(alpha: 0.6)),
+          minimumSize: const Size(48, 48),
+        ),
+      ),
+      if (_aiError != null)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: _FlagWarning(_aiError!),
+        ),
+      if (_suggestions.isNotEmpty) ...[
+        const Padding(
+          padding: EdgeInsets.only(top: 8, bottom: 4),
+          child: Text('Antippen zum Übernehmen, danach frei änderbar:',
+              style: TextStyle(color: Colors.white60, fontSize: 13)),
+        ),
+        for (final s in _suggestions)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Material(
+              color: Colors.white.withValues(alpha: 0.05),
+              borderRadius: BorderRadius.circular(10),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: () => _useSuggestion(s),
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 12, vertical: 10),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                        color: _text.text.trim() == s
+                            ? widget.accent
+                            : Colors.white12),
+                  ),
+                  child: Text(s,
+                      style: const TextStyle(
+                          color: Colors.white, fontSize: 14, height: 1.35)),
+                ),
+              ),
+            ),
+          ),
+      ],
+    ]);
+  }
 
   @override
   void initState() {
@@ -762,6 +882,7 @@ class _NoticeEditorDialogState extends State<_NoticeEditorDialog> {
                     ),
                 ]),
               ],
+              if (widget.suggest != null) _aiSection(),
               if (widget.maintenance) ...[
                 _label('Voraussichtlich fertig'),
                 _NoticeTimeChoice(
@@ -799,6 +920,50 @@ class _NoticeEditorDialogState extends State<_NoticeEditorDialog> {
         ),
       ],
     );
+  }
+}
+
+/// Asks for AI suggestions: kind, world ('alle' or null), current text.
+typedef _NoticeSuggester = Future<List<String>> Function(
+    String kind, String? world, String text);
+
+/// A friendly German reason why there are no AI suggestions.
+class _NoticeAiError implements Exception {
+  const _NoticeAiError(this.message);
+  final String message;
+}
+
+/// Three AI suggestions from the worker (free AI chain, nothing stored).
+Future<List<String>> _fetchNoticeSuggestions(
+    String kind, String? world, String text) async {
+  try {
+    final data = await AdminApiClient.instance.postJson(
+      '/api/admin/notice-suggestions',
+      body: {
+        'kind': kind,
+        if (world != null) 'world': world,
+        'text': text,
+      },
+      timeout: const Duration(seconds: 40),
+    );
+    final list = data['suggestions'] as List? ?? const [];
+    return list
+        .whereType<String>()
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty)
+        .take(3)
+        .toList();
+  } on AdminApiException catch (e) {
+    if (kDebugMode) debugPrint('notice suggestions: ${e.statusCode}');
+    if (e.statusCode == 0) {
+      throw const _NoticeAiError('Keine Verbindung. Du kannst den Text '
+          'trotzdem selbst schreiben.');
+    }
+    throw _NoticeAiError(e.grund);
+  } catch (e) {
+    if (kDebugMode) debugPrint('notice suggestions: $e');
+    throw const _NoticeAiError('Die KI ist gerade nicht erreichbar. Du '
+        'kannst den Text trotzdem selbst schreiben.');
   }
 }
 
@@ -1441,7 +1606,10 @@ class _ContentQueuePanelState extends State<_ContentQueuePanel> {
 }
 
 /// The notice editor as a page (screenshot tests only).
-Widget adminFlagEditorPreview({bool maintenance = false}) {
+Widget adminFlagEditorPreview(
+    {bool maintenance = false,
+    List<String> suggestions = const [],
+    String? aiError}) {
   final now = DateTime.now();
   return Scaffold(
     backgroundColor: _kAdminBg,
@@ -1459,6 +1627,11 @@ Widget adminFlagEditorPreview({bool maintenance = false}) {
         maintenance: maintenance,
         accent: const Color(0xFFD4AF37),
         saveLabel: 'Speichern',
+        world: maintenance ? null : 'materie',
+        // No network in previews: the button is shown, nothing is asked.
+        suggest: (kind, world, text) async => suggestions,
+        initialSuggestions: suggestions,
+        initialAiError: aiError,
       ),
     ),
   );

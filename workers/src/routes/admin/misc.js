@@ -3,6 +3,7 @@ import { berlinDay, fetchNamedProfiles, joinedWithinDays } from '../../lib/admin
 import { recordProfileSession } from '../../lib/auth.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
+import { parseSuggestRequest, suggestNoticeTexts } from '../../lib/schalter-ki.js';
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -224,6 +225,25 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
           const flags = res.ok ? await res.json() : [];
           return jsonResponse({ success: true, flags });
         } catch (e) { return errorResponse(`Feature-flags Fehler: ${e.message}`); }
+      }
+
+      // ── POST /api/admin/notice-suggestions ────────────────────────
+      // Three AI suggestions for a Schalter notice text. Nothing is stored.
+      if (method === 'POST' && path === '/api/admin/notice-suggestions') {
+        if (!caller.isRootAdmin) return errorResponse('Root-Admin erforderlich', 403);
+        // Shares the AI limiter binding with its own key prefix.
+        const limiter = env.DETECTOR_LIMITER;
+        if (limiter && !(await limiter.limit({ key: `schalter-ki:${caller.username || 'root'}` })).success) {
+          return errorResponse('Zu viele Anfragen in kurzer Zeit. Bitte warte eine Minute.', 429, 'RATE_LIMITED');
+        }
+        const req = parseSuggestRequest(await request.json().catch(() => ({})));
+        if (!req.ok) return errorResponse(req.error, 400);
+        try {
+          const suggestions = await suggestNoticeTexts(env, req);
+          return jsonResponse({ success: true, suggestions });
+        } catch (e) {
+          return errorResponse(e.message || 'Die KI ist gerade nicht erreichbar.', 503);
+        }
       }
 
       // ── POST /api/admin/feature-flags/:key ────────────────────────
