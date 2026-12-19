@@ -25,26 +25,26 @@ Reihenfolge: Phase 1 Analyse - 2 Update-Engine - 3 LiveKit - 4 Live 3.0 -
 
 | Nr. | Punkt | Status | Stand / Blockade |
 |---|---|---|---|
-| 1 | 12Ft-Alternative | Nicht begonnen |  |
-| 2 | Libgen-Alternative | Nicht begonnen |  |
-| 3 | Sci-Hub-Alternative | Nicht begonnen |  |
-| 4 | Alternativeto | Nicht begonnen |  |
-| 5 | Justwatch | Nicht begonnen | JustWatch hat keine freie offizielle Schnittstelle: Freigabe/Alternative nötig |
-| 6 | Internet Archive | Nicht begonnen |  |
-| 7 | Project Gutenberg | Nicht begonnen |  |
-| 8 | Pdfdrive-Alternative | Nicht begonnen |  |
-| 9 | Open Culture | Nicht begonnen |  |
-| 10 | Wolframalpha | Nicht begonnen | WolframAlpha braucht einen Zugangsschlüssel: nur mit Freigabe |
-| 11 | Photopea | Nicht begonnen |  |
-| 12 | Squoosh | Nicht begonnen |  |
-| 13 | Remove.Bg | Nicht begonnen | remove.bg ist kostenpflichtig: nur freie Alternative ohne Freigabe |
-| 14 | Cleanup.Pictures | Nicht begonnen |  |
-| 15 | Unscreen-Alternative | Nicht begonnen |  |
-| 16 | Carbon | Nicht begonnen |  |
-| 17 | Ray.So | Nicht begonnen |  |
-| 18 | Shots.So | Nicht begonnen |  |
-| 19 | Smartmockups-Alternative | Nicht begonnen |  |
-| 20 | Have I Been Pwned | Nicht begonnen | E-Mail-Prüfung braucht bezahlten Schlüssel: nur freie Passwort-Bereichsprüfung, Passwort verlässt das Gerät nie |
+| 1 | 12Ft-Alternative | Implementiert | Materie > Werkzeuge > Frei lesen > Artikel frei: DOI/Link -> freie Fassung (Unpaywall), vorhandene Archiv-Kopie (Wayback), Titelsuche (OpenAlex). Keine Umgehung von Bezahlschranken. `frei_lesen_screens.dart`, `services/frei/frei_quellen.dart` |
+| 2 | Libgen-Alternative | Implementiert | Frei lesen > Buecher: Project Gutenberg (OPDS), Open Library (nur frei/ausleihbar), Internet Archive Texte. Keine Schattenbibliotheken |
+| 3 | Sci-Hub-Alternative | Implementiert | Wiederverwendet: Studien > Ganz lesbar (OpenAlex). Neu daneben: Offene Zeitschriften (DOAJ + arXiv). Nur Open Access |
+| 4 | Alternativeto | Implementiert | Werkzeuge > Freie Programme: gepruefte Liste (Stand 19.12.2026) freier Open-Source-Alternativen + Verweise auf die freien Werkzeuge der App. `data/freie_programme.dart` |
+| 5 | Justwatch | Implementiert | JustWatch hat keine freie Schnittstelle, daher Ersatz: Freie Kultur > Wo laeuft das? Streaming-Links aus Wikidata-Katalognummern (Netflix, Prime, Disney+, Apple TV, HBO Max, ARD ...), Mediatheken ueber MediathekViewWeb, gemeinfreie Filme im Internet Archive. Ob ein Titel im eigenen Land gerade laeuft, zeigt nur der Dienst selbst. `film_finder.dart` |
+| 6 | Internet Archive | Implementiert | Freie Kultur > Internet Archive: Suche in Texten, Filmen, Ton (advancedsearch). Webseiten-Fassungen: vorhandenes Werkzeug Fruehere Fassungen + Artikel frei |
+| 7 | Project Gutenberg | Implementiert | In Frei lesen > Buecher enthalten (OPDS-Feed, Lesen in der App). Bestehende Buecher-Bibliothek bleibt unveraendert |
+| 8 | Pdfdrive-Alternative | Implementiert | Frei lesen > PDFs: nur Treffer mit erlaubtem direktem PDF (OpenAlex, arXiv, Open Library/Internet Archive, DOAJ) |
+| 9 | Open Culture | Implementiert | Freie Kultur > Hoerbuecher (LibriVox + Internet Archive librivoxaudio) und gemeinfreie Filme unter Wo laeuft das? |
+| 10 | Wolframalpha | Implementiert | Kein Schluessel: eigener Rechner auf dem Geraet (Rechnen > Rechner): Grundrechnen, Prozent, Wurzel, Winkel, Log, Fakultaet, Einheiten in 9 Arten. `services/frei/rechner.dart` |
+| 11 | Photopea | Implementiert | Bildwerkstatt > Bearbeiten: Helligkeit, Kontrast, Farbe, Waerme, 6 Filter, Drehen, Spiegeln, Zuschneiden, Teilen als PNG. Alles auf dem Geraet. `services/frei/bild_werkzeuge.dart` |
+| 12 | Squoosh | Implementiert | Bildwerkstatt > Verkleinern: JPG/PNG, Qualitaet, laengste Seite, Groesse vorher/nachher |
+| 13 | Remove.Bg | Implementiert | Bildwerkstatt > Freistellen: farbbasiert auf dem Geraet (ruhiger Hintergrund vom Rand + Tippen auf Reste). Ein KI-Modell braeuchte ein natives Plugin (neues Release) oder einen Bezahldienst: nicht gebaut |
+| 14 | Cleanup.Pictures | Implementiert | Bildwerkstatt > Wegmalen: Pinsel-Markierung, Auffuellen aus der Umgebung (von aussen nach innen + Glaetten), Zurueck. Ohne KI-Modell, gut fuer kleine Stellen |
+| 15 | Unscreen-Alternative | Blockiert | Hintergrund aus Videos entfernen braucht Video-Dekodierung + Segmentierungsmodell als natives Plugin (neues Release, grosse App). Mit Pure-Dart nicht sinnvoll machbar; kein Bezahldienst ohne Freigabe |
+| 16 | Carbon | Implementiert | Gestalten > Code als Bild: Farben je Sprache (8 Sprachen + automatisch), 5 Stile, Fensterknoepfe, Zeilennummern, Rand, Schrift, Teilen als PNG. `gestalten_tools.dart`, `services/frei/code_farben.dart` |
+| 17 | Ray.So | Implementiert | Zusammen mit 16 (Verlaufs-Hintergruende, Fensterstil) |
+| 18 | Shots.So | Implementiert | Gestalten > Mockup: Handy, Tablet, Laptop, Browser mit Verlaufs-Hintergrund und Schatten, Teilen als PNG |
+| 19 | Smartmockups-Alternative | Implementiert | Zusammen mit 18: zusaetzlich Bilderrahmen und Poster an der Wand |
+| 20 | Have I Been Pwned | Implementiert | Internet & Sicherheit > Passwort: k-Anonymitaet, nur 5 Zeichen des SHA-1 verlassen das Geraet, Add-Padding. E-Mail-Pruefung: vorhandenes Werkzeug E-Mail (XposedOrNot, frei) wiederverwendet und verlinkt |
 | 21 | Automatische Kleinere Updates | In Entwicklung | Shorebird-Patches laden im Hintergrund; Update-Bildschirm und Neustart-Hinweis warten, solange ein Live-Raum oder Anruf läuft, und erscheinen danach von selbst. Offen: Neustart-Zeitpunkt wählbar ("später") |
 | 22 | Intelligente Apk-Installation | In Entwicklung | Geprüfte APK geht an den Android-Installer, Fortsetzen nach Rückkehr. Offen: nativer PackageInstaller-Session-Dienst (braucht neues Release) |
 | 23 | Intelligenter Berechtigungsassistent | Getestet | Prüft canRequestPackageInstalls (permission_handler), öffnet die passende Einstellung, macht nach Rückkehr ohne neuen Download weiter. Offen: Gerätedaten (Hersteller, Speicher) für Hinweise |
