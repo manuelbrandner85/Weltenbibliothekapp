@@ -42,16 +42,23 @@ test('chat edit/delete: isAdmin body flag needs verified admin headers', async (
   const noAdmin = async () => null;
   const admin = async () => ({ role: 'moderator' });
   // Body flag alone is no longer enough.
-  let r = await chatModerationAccess(req, {}, { isAdmin: true }, 'bob', noAdmin);
+  const msg = { username: 'bob', user_id: null };
+  let r = await chatModerationAccess(req, {}, { isAdmin: true }, msg, null, noAdmin);
   assert.equal(r.allowed, false);
   assert.equal(r.status, 403);
-  r = await chatModerationAccess(req, {}, { isAdmin: true }, 'bob', admin);
+  r = await chatModerationAccess(req, {}, { isAdmin: true }, msg, null, admin);
   assert.equal(r.allowed, true);
   assert.equal(r.asAdmin, true);
-  // Owner check: missing username is denied, mismatch denied, match allowed.
-  assert.equal((await chatModerationAccess(req, {}, {}, 'bob', admin)).allowed, false);
-  assert.equal((await chatModerationAccess(req, {}, { username: 'eve' }, 'bob', admin)).allowed, false);
-  assert.equal((await chatModerationAccess(req, {}, { username: 'BOB' }, 'bob', admin)).allowed, true);
+  // Owner check comes from the verified caller, never from the body.
+  const bob = { uid: '00000000-0000-4000-8000-0000000000b0', profileId: null, username: 'Bob' };
+  const eve = { uid: '00000000-0000-4000-8000-0000000000e0', profileId: null, username: 'eve' };
+  assert.equal((await chatModerationAccess(req, {}, { username: 'bob' }, msg, null, admin)).status, 401);
+  assert.equal((await chatModerationAccess(req, {}, { username: 'bob' }, msg, eve, admin)).allowed, false);
+  assert.equal((await chatModerationAccess(req, {}, {}, msg, bob, admin)).allowed, true);
+  // Messages with a sender id need the same sign-in.
+  const owned = { username: 'bob', user_id: bob.uid };
+  assert.equal((await chatModerationAccess(req, {}, {}, owned, bob, admin)).allowed, true);
+  assert.equal((await chatModerationAccess(req, {}, {}, owned, { ...eve, username: 'bob' }, admin)).allowed, false);
 });
 
 test('heatmap uses German time, not worker UTC', () => {

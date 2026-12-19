@@ -1,8 +1,34 @@
 import { MEDIA_ROUTE, handleUpload, serveMedia } from '../../media.mjs';
 import { verifyAnonJwt } from '../lib/auth.js';
+import { pgValue, resolveActor } from '../lib/actor.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { proxyToSupabase } from '../lib/supabase.js';
+
+export const AVATAR_MAX_BYTES = 5 * 1024 * 1024;
+
+/** Base64 to bytes, null when it is not valid base64. */
+export function decodeBase64(b64) {
+  if (!/^[A-Za-z0-9+/_-]*={0,2}$/.test(b64) || b64.length % 4 === 1) return null;
+  try {
+    const bin = atob(b64.replace(/-/g, '+').replace(/_/g, '/'));
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  } catch (_) {
+    return null;
+  }
+}
+
+/** Picture type from the first bytes: JPEG, PNG or WebP, else null. */
+export function imageTypeOf(b) {
+  if (!b || b.length < 12) return null;
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image/jpeg';
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return 'image/png';
+  if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 &&
+      b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return 'image/webp';
+  return null;
+}
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -15,70 +41,65 @@ export async function handleMediaRoutes(request, env, ctx, url, path, method) {
     //   2. application/json     mit { user_id, image_data: base64 }  ← Flutter-Client
     if (path === '/api/avatar/upload' && method === 'POST') {
       try {
-        const anonKey = env.SUPABASE_ANON_KEY || '';
-        const authHeader = request.headers.get('Authorization') || `Bearer ${anonKey}`;
+        const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY || '';
+        if (!serviceKey) return errorResponse('Hochladen ist gerade nicht möglich.', 503);
+        // The picture belongs to the verified caller, never to a user_id from the body.
+        const actor = await resolveActor(request, env);
+        if (!actor) return errorResponse('Bitte melde dich neu an, dann klappt das Hochladen.', 401, 'auth_required');
         const contentType = request.headers.get('Content-Type') || '';
 
         let fileBytes;
-        let userId;
-        let mimeType = 'image/jpeg';
-
         if (contentType.includes('application/json')) {
-          // Flutter-Client sendet JSON mit base64-encodiertem Bild
-          const body = await request.json();
-          userId = body.user_id || body.userId || 'unknown';
-          const b64 = body.image_data || body.imageData || '';
-          if (!b64) return errorResponse('Kein Bild-Daten im JSON', 400);
-          // base64 → Uint8Array
-          const binaryStr = atob(b64);
-          fileBytes = new Uint8Array(binaryStr.length);
-          for (let i = 0; i < binaryStr.length; i++) fileBytes[i] = binaryStr.charCodeAt(i);
-          // Bildformat aus ersten Bytes erkennen (JPEG / PNG / WebP)
-          if (fileBytes[0] === 0x89 && fileBytes[1] === 0x50) mimeType = 'image/png';
-          else if (fileBytes[0] === 0x52 && fileBytes[1] === 0x49) mimeType = 'image/webp';
+          const body = await request.json().catch(() => null);
+          const b64 = String(body?.image_data || body?.imageData || '').replace(/^data:[^,]*,/, '').replace(/\s+/g, '');
+          if (!b64) return errorResponse('Kein Bild in der Anfrage.', 400);
+          if (b64.length > Math.ceil(AVATAR_MAX_BYTES * 4 / 3) + 4) return errorResponse('Das Bild ist zu groß (höchstens 5 MB).', 413);
+          fileBytes = decodeBase64(b64);
+          if (!fileBytes) return errorResponse('Das Bild ist beschädigt.', 400);
         } else {
-          // multipart/form-data
-          const formData = await request.formData();
-          const file = formData.get('file') || formData.get('avatar');
-          userId = formData.get('userId') || formData.get('user_id') || 'unknown';
-          if (!file) return errorResponse('Keine Datei', 400);
+          const formData = await request.formData().catch(() => null);
+          const file = formData && (formData.get('file') || formData.get('avatar'));
+          if (!file || typeof file.arrayBuffer !== 'function') return errorResponse('Keine Datei', 400);
+          if (file.size > AVATAR_MAX_BYTES) return errorResponse('Das Bild ist zu groß (höchstens 5 MB).', 413);
           fileBytes = new Uint8Array(await file.arrayBuffer());
-          mimeType = file.type || 'image/jpeg';
         }
+        if (fileBytes.length > AVATAR_MAX_BYTES) return errorResponse('Das Bild ist zu groß (höchstens 5 MB).', 413);
+        // The type comes from the file content, not from the client.
+        const mimeType = imageTypeOf(fileBytes);
+        if (!mimeType) return errorResponse('Nur JPG-, PNG- oder WebP-Bilder.', 415);
 
+        const ownerId = actor.profileId || actor.uid;
         const ext = mimeType === 'image/png' ? 'png' : mimeType === 'image/webp' ? 'webp' : 'jpg';
-        const fileName = `${userId}/avatar.${ext}`;
+        const fileName = `${ownerId}/avatar.${ext}`;
 
-        // In Supabase Storage hochladen (upsert → überschreibt altes Bild)
         const uploadRes = await fetch(
           `${SUPABASE_URL}/storage/v1/object/avatars/${fileName}`,
           {
             method: 'POST',
             headers: {
-              'apikey': anonKey,
-              'Authorization': authHeader,
+              'apikey': serviceKey,
+              'Authorization': `Bearer ${serviceKey}`,
               'Content-Type': mimeType,
               'x-upsert': 'true',
             },
             body: fileBytes,
           }
         );
+        if (!uploadRes.ok) {
+          console.error('avatar upload failed', uploadRes.status);
+          return errorResponse('Das Bild konnte nicht gespeichert werden. Bitte gleich noch einmal.', 502);
+        }
         const data = await uploadRes.json().catch(() => ({}));
         const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/avatars/${fileName}`;
 
-        // Avatar-URL auch in profiles.avatar_url speichern
-        // v5.44.7: InvisibleAuth-User haben TEXT-id (user_<ts>_<rand>),
-        // nicht UUID - patche dann via legacy_user_id statt id.
-        if (userId && userId !== 'unknown') {
-          const looksLikeUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId);
-          const lookupCol = looksLikeUuid ? 'id' : 'legacy_user_id';
+        if (actor.profileId) {
           await fetch(
-            `${SUPABASE_URL}/rest/v1/profiles?${lookupCol}=eq.${encodeURIComponent(userId)}`,
+            `${SUPABASE_URL}/rest/v1/profiles?id=eq.${pgValue(actor.profileId)}`,
             {
               method: 'PATCH',
               headers: {
-                'apikey': anonKey,
-                'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY || anonKey}`,
+                'apikey': serviceKey,
+                'Authorization': `Bearer ${serviceKey}`,
                 'Content-Type': 'application/json',
                 'Prefer': 'return=minimal',
               },
@@ -91,14 +112,15 @@ export async function handleMediaRoutes(request, env, ctx, url, path, method) {
         // siehe image_upload_service.dart Zeile 81). avatar_url + url
         // bleiben fuer Rueckwaertskompatibilitaet.
         return jsonResponse({
+          ...data,
           media_url: publicUrl,
           avatar_url: publicUrl,
           url: publicUrl,
           path: fileName,
-          ...data,
         });
       } catch (e) {
-        return errorResponse(`Avatar-Upload-Fehler: ${e.message}`);
+        console.error('avatar upload error', e?.message);
+        return errorResponse('Das Bild konnte nicht hochgeladen werden.', 500);
       }
     }
 
@@ -106,7 +128,7 @@ export async function handleMediaRoutes(request, env, ctx, url, path, method) {
     if (path.startsWith('/api/avatar/') && !path.includes('upload')) {
       const userId = path.replace('/api/avatar/', '');
       if (userId) {
-        const supaPath = `/rest/v1/profiles?select=avatar_url,username&id=eq.${userId}&limit=1`;
+        const supaPath = `/rest/v1/profiles?select=avatar_url,username&id=eq.${pgValue(userId)}&limit=1`;
         return proxyToSupabase(request, env, supaPath, 'GET');
       }
     }

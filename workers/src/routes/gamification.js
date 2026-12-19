@@ -1,9 +1,39 @@
 import { extractJson } from '../lib/ai.js';
 import { frageKis } from '../lib/ki-kette.js';
+import { berlinDate, berlinHour, pgValue, resolveActor } from '../lib/actor.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 
 import { searchYouTube } from '../lib/youtube_search.js';
+// Skill XP per call.
+export const SKILL_XP_MAX = 100;
+
+/**
+ * Pays module XP once per person and module through award_module_xp_once
+ * (a unique record in the database). Returns the XP really paid, 0 when it
+ * was paid before or the database refused.
+ */
+export async function awardModuleXpOnce(headers, actor, kind, moduleCode, xp) {
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/award_module_xp_once`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        p_user_id: actor.uid,
+        p_profile_id: actor.profileId || actor.uid,
+        p_kind: kind,
+        p_module_code: String(moduleCode),
+        p_amount: Number(xp) || 0,
+      }),
+    });
+    if (!r.ok) return 0;
+    const n = await r.json().catch(() => 0);
+    return Number.isFinite(Number(n)) ? Number(n) : 0;
+  } catch (_) {
+    return 0;
+  }
+}
+
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
 // with the next group in the original order.
@@ -16,51 +46,44 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
     // ── POST /api/gamification/add-xp ────────────────────────────
     if (path === '/api/gamification/add-xp' && method === 'POST') {
       try {
-        const body = await request.json();
-        const { world, amount, reason, userId } = body;
+        // XP go to the verified caller, at most 100 per call, added in one
+        // database step (no lost updates when two requests overlap).
+        const actor = await resolveActor(request, env);
+        if (!actor) return errorResponse('Bitte melde dich neu an.', 401, 'auth_required');
+        const body = await request.json().catch(() => null);
+        if (!body || typeof body !== 'object') return errorResponse('Ungültige Anfrage.', 400);
+        const { world, amount, reason } = body;
 
-        if (!world || !amount || !userId) {
-          return errorResponse('world, amount und userId erforderlich', 400, 'MISSING_PARAM');
+        if (!world || !amount) {
+          return errorResponse('world und amount erforderlich', 400, 'MISSING_PARAM');
         }
         if (!['materie', 'energie', 'noir', 'genesis'].includes(world)) {
           return errorResponse('Ungültige Welt', 400, 'INVALID_PARAM');
         }
-        if (typeof amount !== 'number' || amount <= 0 || amount > 1000) {
-          return errorResponse('amount muss zwischen 1 und 1000 liegen', 400, 'INVALID_PARAM');
+        if (typeof amount !== 'number' || !Number.isFinite(amount) || amount <= 0 || amount > SKILL_XP_MAX) {
+          return errorResponse(`amount muss zwischen 1 und ${SKILL_XP_MAX} liegen`, 400, 'INVALID_PARAM');
         }
-
-        // Supabase: skill_tree XP aktualisieren (upsert)
-        const sbKey = env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY;
-        const upsertRes = await fetch(`${SUPABASE_URL}/rest/v1/user_skill_tree`, {
+        const skillKey = typeof reason === 'string' && /^[a-z0-9_]{1,60}$/i.test(reason) ? reason : 'general_activity';
+        const sbKey = env.SUPABASE_SERVICE_ROLE_KEY || '';
+        if (!sbKey) return errorResponse('XP sind gerade nicht möglich.', 503);
+        const rpcRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/add_skill_xp`, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': sbKey,
-            'Authorization': `Bearer ${sbKey}`,
-            'Prefer': 'resolution=merge-duplicates,return=representation',
-          },
-          body: JSON.stringify({
-            user_id: userId,
-            world,
-            skill_key: reason || 'general_activity',
-            xp: amount,
-            level: Math.max(1, Math.floor(Math.sqrt(amount / 100))),
-          }),
+          headers: { 'Content-Type': 'application/json', 'apikey': sbKey, 'Authorization': `Bearer ${sbKey}` },
+          body: JSON.stringify({ p_user_id: actor.uid, p_world: world, p_skill_key: skillKey, p_amount: Math.floor(amount) }),
         });
-
-        const upsertOk = upsertRes.ok;
-        let record = null;
-        try { record = await upsertRes.json(); } catch (_) {}
+        const record = await rpcRes.json().catch(() => null);
+        if (!rpcRes.ok) return errorResponse('XP konnten nicht gespeichert werden.', 502);
 
         return jsonResponse({
-          success: upsertOk,
+          success: true,
           world,
-          xp_added: amount,
-          reason: reason || 'activity',
-          record: Array.isArray(record) ? record[0] : record,
+          xp_added: Math.floor(amount),
+          reason: skillKey,
+          record,
         });
       } catch (e) {
-        return errorResponse(`XP-Fehler: ${e.message}`);
+        console.error('add-xp', e?.message);
+        return errorResponse('XP konnten nicht gespeichert werden.', 500);
       }
     }
 
@@ -71,7 +94,7 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
         const worldFilter = url.searchParams.get('world');
         let query = `${SUPABASE_URL}/rest/v1/artifacts?select=*&order=rarity.desc,world.asc`;
         if (worldFilter) {
-          query += `&or=(world.eq.${worldFilter},world.eq.universal)`;
+          query += `&or=(world.eq.${pgValue(worldFilter)},world.eq.universal)`;
         }
 
         const res = await fetch(query, {
@@ -95,39 +118,31 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
     // ── POST /api/gamification/draw-card ──────────────────────────
     if (path === '/api/gamification/draw-card' && method === 'POST') {
       try {
-        const body = await request.json();
-        const { userId, cardType, cardIndex, titleDe, messageDe } = body;
+        const actor = await resolveActor(request, env);
+        if (!actor) return errorResponse('Bitte melde dich neu an.', 401, 'auth_required');
+        const body = await request.json().catch(() => null);
+        if (!body || typeof body !== 'object') return errorResponse('Ungültige Anfrage.', 400);
+        const { cardType, cardIndex, titleDe, messageDe } = body;
 
-        if (!userId || cardType === undefined || cardIndex === undefined) {
-          return errorResponse('userId, cardType und cardIndex erforderlich', 400, 'MISSING_PARAM');
+        if (cardType === undefined || cardIndex === undefined) {
+          return errorResponse('cardType und cardIndex erforderlich', 400, 'MISSING_PARAM');
         }
         if (!['wisdom', 'challenge', 'boost', 'mystery'].includes(cardType)) {
           return errorResponse('Ungültiger cardType', 400, 'INVALID_PARAM');
         }
-
-        const sbKey = env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY;
-        const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
-
-        // Prüfen ob heute bereits gezogen wurde
-        const checkRes = await fetch(
-          `${SUPABASE_URL}/rest/v1/daily_destiny_cards?user_id=eq.${userId}&drawn_at=eq.${today}&select=id`,
-          {
-            headers: {
-              'apikey': sbKey,
-              'Authorization': `Bearer ${sbKey}`,
-            },
-          }
-        );
-        const existing = await checkRes.json();
-        if (Array.isArray(existing) && existing.length > 0) {
-          return jsonResponse({
-            success: false,
-            message: 'Heute wurde bereits eine Karte gezogen',
-            already_drawn: true,
-          });
+        const index = Number(cardIndex);
+        if (!Number.isInteger(index) || index < 0 || index > 999) {
+          return errorResponse('Ungültiger cardIndex', 400, 'INVALID_PARAM');
         }
 
-        // Karte speichern
+        const sbKey = env.SUPABASE_SERVICE_ROLE_KEY || '';
+        if (!sbKey) return errorResponse('Karten sind gerade nicht möglich.', 503);
+        // One card per day in Germany, not per UTC day.
+        const today = berlinDate();
+
+        // One row per person and day (UNIQUE(user_id, drawn_at)): a second
+        // card the same day is refused by the database, also when two
+        // requests arrive together.
         const insertRes = await fetch(`${SUPABASE_URL}/rest/v1/daily_destiny_cards`, {
           method: 'POST',
           headers: {
@@ -137,26 +152,33 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
             'Prefer': 'return=representation',
           },
           body: JSON.stringify({
-            user_id: userId,
+            user_id: actor.uid,
             card_type: cardType,
-            card_index: cardIndex,
-            title_de: titleDe || '',
-            message_de: messageDe || '',
+            card_index: index,
+            title_de: String(titleDe || '').slice(0, 200),
+            message_de: String(messageDe || '').slice(0, 2000),
             drawn_at: today,
           }),
         });
-
-        const insertOk = insertRes.ok;
+        if (insertRes.status === 409) {
+          return jsonResponse({
+            success: false,
+            message: 'Heute wurde bereits eine Karte gezogen',
+            already_drawn: true,
+          });
+        }
+        if (!insertRes.ok) return errorResponse('Die Karte konnte nicht gespeichert werden.', 502);
         let card = null;
         try { card = await insertRes.json(); } catch (_) {}
 
         return jsonResponse({
-          success: insertOk,
+          success: true,
           card: Array.isArray(card) ? card[0] : card,
           drawn_at: today,
         });
       } catch (e) {
-        return errorResponse(`Schicksalskarten-Fehler: ${e.message}`);
+        console.error('draw-card', e?.message);
+        return errorResponse('Die Karte konnte nicht gespeichert werden.', 500);
       }
     }
 
@@ -301,10 +323,13 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
       if (path === '/api/vorhang/progress' && method === 'POST') {
         try {
           const body = await request.json().catch(() => ({}));
-          const userId = body.user_id || body.userId;
+          // Progress and XP belong to the verified caller.
+          const actor = await resolveActor(request, env);
+          if (!actor) return errorResponse('Bitte melde dich neu an, dann wird dein Fortschritt gespeichert.', 401, 'auth_required');
+          const userId = actor.uid;
           const moduleCode = body.module_code || body.moduleCode;
-          if (!userId || !moduleCode) {
-            return errorResponse('user_id und module_code sind Pflichtfelder', 400, 'MISSING_PARAMS');
+          if (!moduleCode) {
+            return errorResponse('module_code ist ein Pflichtfeld', 400, 'MISSING_PARAMS');
           }
 
           // Fetch module to know xp_reward
@@ -364,19 +389,10 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
           const upsertData = await upsertRes.json().catch(() => null);
           const progressRow = Array.isArray(upsertData) ? upsertData[0] : upsertData;
 
-          // XP award only on first-time completion
+          // XP only once per person and module (the database keeps the record).
           let xpAwarded = 0;
           if (!alreadyCompleted && shouldComplete) {
-            xpAwarded = xpReward;
-            try {
-              await fetch(`${SUPABASE_URL}/rest/v1/rpc/add_user_xp`, {
-                method: 'POST',
-                headers: sbHeaders,
-                body: JSON.stringify({ p_user_id: userId, p_amount: xpReward, p_reason: `vorhang_module:${moduleCode}` }),
-              });
-            } catch (_) {
-              // RPC may not exist – ignore silently, client-side GamificationService handles fallback
-            }
+            xpAwarded = await awardModuleXpOnce(sbHeaders, actor, 'vorhang', moduleCode, xpReward);
           }
 
           return jsonResponse({
@@ -574,11 +590,11 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
       if (path === '/api/ursprung/progress' && method === 'POST') {
         try {
           const body = await request.json().catch(() => ({}));
-          // BUGFIX: Client sends snake_case (user_id, module_code, test_*). Accept
-          // both naming conventions, identical to the working Vorhang endpoint.
-          // Previously only camelCase was read -> userId/moduleCode were undefined
-          // -> 400 -> completed_at never written -> next module never unlocked.
-          const userId = body.user_id || body.userId;
+          // Progress and XP belong to the verified caller; module fields are
+          // read in snake_case and camelCase.
+          const actor = await resolveActor(request, env);
+          if (!actor) return errorResponse('Bitte melde dich neu an, dann wird dein Fortschritt gespeichert.', 401, 'auth_required');
+          const userId = actor.uid;
           const moduleCode = body.module_code || body.moduleCode;
           const theoryRead = body.theory_read ?? body.theoryRead;
           const caseStudyRead = body.case_study_read ?? body.caseStudyRead;
@@ -586,7 +602,7 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
           const exerciseNotes = body.exercise_notes ?? body.exerciseNotes;
           const testScore = body.test_score ?? body.testScore;
           const testPassed = body.test_passed ?? body.testPassed;
-          if (!userId || !moduleCode) return errorResponse('user_id und module_code sind Pflichtfelder', 400, 'MISSING_PARAMS');
+          if (!moduleCode) return errorResponse('module_code ist ein Pflichtfeld', 400, 'MISSING_PARAMS');
 
           const modRes = await fetch(
             `${SUPABASE_URL}/rest/v1/ursprung_modules?module_code=eq.${encodeURIComponent(moduleCode)}&select=id,xp_reward,is_boss_module&limit=1`,
@@ -643,16 +659,7 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
 
           let xpAwarded = 0;
           if (shouldComplete) {
-            xpAwarded = xpReward;
-            // BUGFIX: RPC is add_user_xp (add_xp_to_user does not exist). Same
-            // signature the Vorhang endpoint uses.
-            try {
-              await fetch(`${SUPABASE_URL}/rest/v1/rpc/add_user_xp`, {
-                method: 'POST',
-                headers: sbHeaders,
-                body: JSON.stringify({ p_user_id: userId, p_amount: xpReward, p_reason: `ursprung_module:${moduleCode}` }),
-              });
-            } catch (_) { /* non-fatal */ }
+            xpAwarded = await awardModuleXpOnce(sbHeaders, actor, 'ursprung', moduleCode, xpReward);
           }
           // BUGFIX: return xp_awarded + already_completed (snake_case) which the
           // client reads (ursprung_lesson_screen.dart).
@@ -943,7 +950,7 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
 
         // 2. Tageszeit ableiten falls nicht gegeben
         const tod = timeOfDay || (() => {
-          const h = new Date().getHours();
+          const h = berlinHour();
           if (h < 6) return 'night';
           if (h < 12) return 'morning';
           if (h < 18) return 'afternoon';

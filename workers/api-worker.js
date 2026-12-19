@@ -58,6 +58,7 @@ import { runScheduled } from './src/cron/scheduled.js';
 import { NO_MATCH } from './src/lib/dispatch.js';
 import { CORS_HEADERS, errorResponse } from './src/lib/http.js';
 import { handleAdminRoutes } from './src/routes/admin/index.js';
+import { handleGifRoutes } from './src/routes/gif.js';
 import { handleAiRoutes } from './src/routes/ai.js';
 import { handleChatRoutes } from './src/routes/chat.js';
 import { handleContentRoutes } from './src/routes/content.js';
@@ -90,6 +91,19 @@ import { handleWeltblickRoutes } from './src/routes/weltblick.js';
 import { handleWeltenWissenRoutes } from './src/routes/welten_wissen.js';
 import { handlePredictionRoutes } from './src/routes/predictions.js';
 
+/**
+ * Last line of defence: an error no route caught becomes a JSON answer with
+ * CORS headers instead of a bare Cloudflare error page. Broken JSON in the
+ * request body is the caller's mistake (400), everything else is ours (500).
+ */
+export function unhandledErrorResponse(e) {
+  if (e instanceof SyntaxError) {
+    return errorResponse('Ungültige Anfrage (JSON).', 400, 'BAD_JSON');
+  }
+  console.error('unhandled', e?.message || e);
+  return errorResponse('Interner Fehler. Bitte gleich noch einmal.', 500, 'INTERNAL');
+}
+
 export default {
   // ⏰ Cron-Trigger — ruft den Dispatcher einmal pro Minute auf.
   async scheduled(event, env, ctx) {
@@ -97,6 +111,15 @@ export default {
   },
 
   async fetch(request, env, ctx) {
+    try {
+      return await routeRequest(request, env, ctx);
+    } catch (e) {
+      return unhandledErrorResponse(e);
+    }
+  },
+};
+
+async function routeRequest(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
     const method = request.method;
@@ -180,6 +203,12 @@ export default {
 
     if (OSINT_TOOL_PATHS.has(path)) {
       const _r = await handleOsintToolRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
+
+    // GIF search (Tenor) with the key kept on the server.
+    {
+      const _r = await handleGifRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;
     }
 
@@ -277,5 +306,4 @@ export default {
 
     // ── 404 ───────────────────────────────────────────────────
     return errorResponse(`Endpoint '${path}' nicht gefunden`, 404);
-  },
-};
+}

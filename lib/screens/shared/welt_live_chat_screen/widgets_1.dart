@@ -364,7 +364,9 @@ extension _Widgets1 on _WeltLiveChatScreenState {
       if (mounted) {
         String msg;
         final err = e.toString();
-        if (err.contains('Nicht eingeloggt')) {
+        if (e is ChatSendRefused) {
+          msg = e.message;
+        } else if (err.contains('Nicht eingeloggt')) {
           msg = 'Bitte Profil anlegen oder erneut versuchen.';
         } else if (err.contains('permission denied') ||
             err.contains('42501') ||

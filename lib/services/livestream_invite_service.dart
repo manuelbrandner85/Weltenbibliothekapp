@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../config/api_config.dart';
+import 'upload_auth.dart';
 
 /// A user that can be invited to a livestream.
 class InviteUser {
@@ -94,19 +95,29 @@ class LivestreamInviteService {
   }) async {
     if (userIds.isEmpty) return false;
     try {
-      final res = await http
-          .post(
-            Uri.parse('${ApiConfig.workerUrl}/api/livekit/invite'),
-            headers: {'Content-Type': 'application/json'},
-            body: json.encode({
-              'from_name': fromName,
-              'room_name': roomName,
-              'world': world,
-              'target_user_ids': userIds,
-            }),
-          )
-          .timeout(const Duration(seconds: 12));
-      return res.statusCode == 200;
+      final headers = {
+        'Content-Type': 'application/json',
+        ...await identityHeaders(),
+      };
+      // The server takes at most 20 people per request.
+      var allSent = true;
+      for (var i = 0; i < userIds.length; i += 20) {
+        final end = i + 20 < userIds.length ? i + 20 : userIds.length;
+        final res = await http
+            .post(
+              Uri.parse('${ApiConfig.workerUrl}/api/livekit/invite'),
+              headers: headers,
+              body: json.encode({
+                'from_name': fromName,
+                'room_name': roomName,
+                'world': world,
+                'target_user_ids': userIds.sublist(i, end),
+              }),
+            )
+            .timeout(const Duration(seconds: 12));
+        if (res.statusCode != 200) allSent = false;
+      }
+      return allSent;
     } catch (_) {
       return false;
     }

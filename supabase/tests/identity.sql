@@ -1,0 +1,265 @@
+-- Server identity (v204): own chat messages, XP once, private profile fields.
+-- Runs in GitHub Actions against an empty test database.
+\set ON_ERROR_STOP on
+DO $$ BEGIN CREATE ROLE anon; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN CREATE ROLE authenticated; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN CREATE ROLE service_role; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+CREATE SCHEMA auth;
+GRANT USAGE ON SCHEMA auth TO anon, authenticated, service_role;
+CREATE TABLE auth.users (id uuid PRIMARY KEY);
+CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS
+  $$ SELECT NULLIF(current_setting('test.uid', true), '')::uuid $$;
+GRANT EXECUTE ON FUNCTION auth.uid() TO anon, authenticated, service_role;
+
+-- Stand-ins for the production tables this migration touches.
+CREATE TABLE public.profiles (
+  id uuid PRIMARY KEY, username text, display_name text, avatar_url text, role text,
+  xp integer NOT NULL DEFAULT 0, is_banned boolean DEFAULT false, shadow_banned boolean DEFAULT false,
+  legacy_user_id text, full_name text, birth_date date, birth_place text, world text);
+CREATE TABLE public.followers (follower_id uuid, following_id uuid);
+CREATE TABLE public.chat_messages (
+  id uuid PRIMARY KEY, room_id text, user_id uuid, username text, content text, message text,
+  edited boolean DEFAULT false, is_edited boolean DEFAULT false, edited_at timestamptz,
+  is_deleted boolean DEFAULT false, deleted_at timestamptz);
+ALTER TABLE public.chat_messages ENABLE ROW LEVEL SECURITY;
+CREATE POLICY chat_messages_select_all ON public.chat_messages FOR SELECT USING (true);
+-- An old rule by name that must not survive.
+CREATE POLICY chat_messages_update_own ON public.chat_messages FOR UPDATE USING (true);
+CREATE POLICY prediction_votes_dummy_name ON public.chat_messages FOR DELETE USING (true);
+CREATE TABLE public.prediction_votes (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), prediction_id text, user_id uuid,
+  legacy_user_id text, vote smallint DEFAULT 1);
+ALTER TABLE public.prediction_votes ENABLE ROW LEVEL SECURITY;
+CREATE POLICY prediction_votes_select_all ON public.prediction_votes FOR SELECT USING (true);
+CREATE POLICY prediction_votes_insert_any ON public.prediction_votes FOR INSERT WITH CHECK (true);
+CREATE POLICY prediction_votes_update_own ON public.prediction_votes FOR UPDATE USING (true) WITH CHECK (true);
+CREATE TABLE public.user_achievements (user_id uuid, achievement_id text, UNIQUE (user_id, achievement_id));
+CREATE TABLE public.notifications (user_id uuid, type text, title text, body text, data jsonb);
+CREATE FUNCTION public.fn_insert_notification_both(p_user_id uuid, p_type text, p_title text,
+  p_body text, p_data jsonb) RETURNS void LANGUAGE sql SECURITY DEFINER AS
+  $$ INSERT INTO public.notifications VALUES (p_user_id, p_type, p_title, p_body, p_data) $$;
+CREATE TABLE public.user_skill_tree (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, world text NOT NULL,
+  skill_key text NOT NULL, level int NOT NULL DEFAULT 1 CHECK (level BETWEEN 1 AND 10),
+  xp int NOT NULL DEFAULT 0 CHECK (xp >= 0), UNIQUE (user_id, world, skill_key));
+CREATE TABLE public.user_vorhang_progress (user_id uuid, module_code text, completed_at timestamptz);
+INSERT INTO public.user_vorhang_progress VALUES
+  ('00000000-0000-0000-0000-0000000000a1', 'V-OLD', now());
+-- Supabase gives the client roles everything on new tables.
+GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated, service_role;
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY profiles_read ON public.profiles FOR SELECT USING (true);
+CREATE POLICY profiles_own ON public.profiles FOR UPDATE USING (id = auth.uid());
+
+\ir ../migrations/20261208_v148_points.sql
+\ir ../migrations/20261219_v190_points_per_world.sql
+-- Every step runs twice, as on each release.
+\ir ../migrations/20261219_v204_server_identity.sql
+\ir ../migrations/20261219_v204_server_identity.sql
+
+INSERT INTO public.profiles (id, username, role, full_name, birth_date, legacy_user_id) VALUES
+  ('00000000-0000-0000-0000-0000000000a1', 'Anna', 'user', 'Anna Beispiel', '1990-01-02', NULL),
+  ('00000000-0000-0000-0000-0000000000b2', 'Ben', 'user', 'Ben Beispiel', '1985-03-04', 'user_1700000000000_42'),
+  ('00000000-0000-0000-0000-0000000000c3', 'Mod', 'moderator', NULL, NULL, NULL);
+INSERT INTO public.chat_messages (id, room_id, user_id, username, content, message) VALUES
+  ('00000000-0000-0000-0000-00000000e001', 'r', '00000000-0000-0000-0000-0000000000a1', 'Anna', 'hallo', 'hallo'),
+  ('00000000-0000-0000-0000-00000000e002', 'r', '00000000-0000-0000-0000-0000000000b2', 'Ben', 'hi', 'hi');
+
+DO $$
+BEGIN
+  ASSERT NOT EXISTS (SELECT 1 FROM pg_policies WHERE tablename = 'chat_messages'
+    AND policyname = 'prediction_votes_dummy_name'), 'old delete rule removed';
+  ASSERT (SELECT count(*) FROM pg_policies WHERE tablename = 'chat_messages'
+    AND cmd IN ('UPDATE', 'DELETE')) = 4, 'four chat rules';
+  ASSERT NOT EXISTS (SELECT 1 FROM pg_policies WHERE tablename = 'prediction_votes'
+    AND policyname = 'prediction_votes_insert_any'), 'open vote rule removed';
+  ASSERT NOT has_function_privilege('authenticated',
+    'public.fn_insert_notification_both(uuid,text,text,text,jsonb)', 'EXECUTE'), 'helper closed';
+  ASSERT NOT has_function_privilege('anon',
+    'public.fn_insert_notification_both(uuid,text,text,text,jsonb)', 'EXECUTE'), 'helper closed for anon';
+  ASSERT NOT has_function_privilege('anon', 'public.delete_chat_message(uuid,uuid)', 'EXECUTE'), 'delete rpc closed for anon';
+  ASSERT NOT has_function_privilege('authenticated', 'public.add_skill_xp(uuid,text,text,integer)', 'EXECUTE'), 'skill xp server only';
+  ASSERT EXISTS (SELECT 1 FROM public.module_xp_awards WHERE module_code = 'V-OLD'), 'old module counted';
+  ASSERT public.berlin_today() = (now() AT TIME ZONE 'Europe/Berlin')::date, 'German day';
+  ASSERT NOT public.caller_is_service(), 'no claims, no server';
+  PERFORM set_config('request.jwt.claims', '{"role":"service_role"}', true);
+  ASSERT public.caller_is_service(), 'claims JSON';
+  PERFORM set_config('request.jwt.claims', 'kaputt', true);
+  ASSERT NOT public.caller_is_service(), 'broken claims';
+  RAISE NOTICE 'setup ok';
+END $$;
+
+-- ── Chat as Anna ──
+SET ROLE authenticated;
+SET test.uid = '00000000-0000-0000-0000-0000000000a1';
+UPDATE public.chat_messages SET content = 'geaendert' WHERE id = '00000000-0000-0000-0000-00000000e001';
+UPDATE public.chat_messages SET content = 'fremd' WHERE id = '00000000-0000-0000-0000-00000000e002';
+DELETE FROM public.chat_messages WHERE id = '00000000-0000-0000-0000-00000000e002';
+-- The parameter names Ben, the sign-in is Anna: nothing happens.
+SELECT public.edit_chat_message('00000000-0000-0000-0000-00000000e002', 'rpc', '00000000-0000-0000-0000-0000000000b2');
+SELECT public.delete_chat_message('00000000-0000-0000-0000-00000000e002', '00000000-0000-0000-0000-0000000000b2');
+RESET ROLE;
+DO $$
+BEGIN
+  ASSERT (SELECT content FROM public.chat_messages WHERE id = '00000000-0000-0000-0000-00000000e001') = 'geaendert', 'own edit';
+  ASSERT (SELECT content FROM public.chat_messages WHERE id = '00000000-0000-0000-0000-00000000e002') = 'hi', 'no foreign edit';
+  ASSERT NOT (SELECT is_deleted FROM public.chat_messages WHERE id = '00000000-0000-0000-0000-00000000e002'), 'no foreign delete';
+END $$;
+
+-- ── Direct writes: only as oneself, with the own name ──
+SET ROLE authenticated;
+SET test.uid = '00000000-0000-0000-0000-0000000000a1';
+INSERT INTO public.chat_messages (id, room_id, user_id, username, content, message) VALUES
+  ('00000000-0000-0000-0000-00000000e003', 'r', '00000000-0000-0000-0000-0000000000a1', 'Ben', 'x', 'x');
+DO $$
+BEGIN
+  BEGIN
+    INSERT INTO public.chat_messages (id, room_id, user_id, username, content, message) VALUES
+      ('00000000-0000-0000-0000-00000000e004', 'r', '00000000-0000-0000-0000-0000000000b2', 'Ben', 'x', 'x');
+    RAISE EXCEPTION 'writing as someone else should fail';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+END $$;
+RESET ROLE;
+DO $$
+BEGIN
+  ASSERT (SELECT username FROM public.chat_messages WHERE id = '00000000-0000-0000-0000-00000000e003') = 'Anna', 'own name, not Ben';
+END $$;
+-- The server key writes as it likes (tool bot, worker).
+INSERT INTO public.chat_messages (id, room_id, user_id, username, content, message) VALUES
+  ('00000000-0000-0000-0000-00000000e005', 'r', NULL, '🤖 Tool-Bot', 'x', 'x');
+DO $$
+BEGIN
+  ASSERT (SELECT username FROM public.chat_messages WHERE id = '00000000-0000-0000-0000-00000000e005') = '🤖 Tool-Bot', 'server name kept';
+END $$;
+
+-- ── Chat as moderator ──
+SET ROLE authenticated;
+SET test.uid = '00000000-0000-0000-0000-0000000000c3';
+SELECT public.delete_chat_message('00000000-0000-0000-0000-00000000e002', NULL);
+RESET ROLE;
+DO $$
+BEGIN
+  ASSERT (SELECT is_deleted FROM public.chat_messages WHERE id = '00000000-0000-0000-0000-00000000e002'), 'moderator deletes';
+END $$;
+
+-- ── Anonymous may not change messages ──
+SET ROLE anon;
+SET test.uid = '';
+DO $$
+BEGIN
+  BEGIN
+    UPDATE public.chat_messages SET content = 'x';
+    RAISE EXCEPTION 'anon update should fail';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  BEGIN
+    INSERT INTO public.chat_messages (id, room_id, username, content, message) VALUES
+      ('00000000-0000-0000-0000-00000000e006', 'r', 'Anna', 'x', 'x');
+    RAISE EXCEPTION 'anon insert should fail';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+END $$;
+RESET ROLE;
+
+-- ── Profiles: binding and private fields ──
+SET ROLE authenticated;
+SET test.uid = '00000000-0000-0000-0000-0000000000a1';
+UPDATE public.profiles SET auth_uid = '00000000-0000-0000-0000-0000000000b2' WHERE id = '00000000-0000-0000-0000-0000000000a1';
+DO $$
+DECLARE me jsonb;
+BEGIN
+  ASSERT (SELECT username FROM public.profiles WHERE id = '00000000-0000-0000-0000-0000000000b2') = 'Ben', 'public name readable';
+  BEGIN
+    PERFORM full_name FROM public.profiles WHERE id = '00000000-0000-0000-0000-0000000000b2';
+    RAISE EXCEPTION 'real name of others should be hidden';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  BEGIN
+    PERFORM * FROM public.profiles;
+    RAISE EXCEPTION 'select star should need the owner path';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  me := public.my_profile();
+  ASSERT me ->> 'full_name' = 'Anna Beispiel', 'own real name via my_profile';
+  ASSERT me ->> 'birth_date' = '1990-01-02', 'own birth date via my_profile';
+END $$;
+-- The owner can still change the own private fields.
+UPDATE public.profiles SET birth_place = 'Wien' WHERE id = '00000000-0000-0000-0000-0000000000a1';
+RESET ROLE;
+DO $$
+BEGIN
+  ASSERT (SELECT auth_uid FROM public.profiles WHERE id = '00000000-0000-0000-0000-0000000000a1') IS NULL, 'client cannot bind';
+  ASSERT (SELECT birth_place FROM public.profiles WHERE id = '00000000-0000-0000-0000-0000000000a1') = 'Wien', 'own update';
+END $$;
+-- The server binds Ben's old row to a new sign-in; my_profile finds it.
+INSERT INTO auth.users VALUES ('00000000-0000-0000-0000-0000000000d4');
+UPDATE public.profiles SET auth_uid = '00000000-0000-0000-0000-0000000000d4' WHERE id = '00000000-0000-0000-0000-0000000000b2';
+SET ROLE authenticated;
+SET test.uid = '00000000-0000-0000-0000-0000000000d4';
+DO $$
+BEGIN
+  ASSERT public.my_profile() ->> 'username' = 'Ben', 'bound row';
+END $$;
+RESET ROLE;
+
+-- ── Votes and achievements ──
+SET ROLE authenticated;
+SET test.uid = '00000000-0000-0000-0000-0000000000a1';
+INSERT INTO public.prediction_votes (prediction_id, user_id) VALUES ('p1', '00000000-0000-0000-0000-0000000000a1');
+DO $$
+BEGIN
+  BEGIN
+    INSERT INTO public.prediction_votes (prediction_id, user_id) VALUES ('p1', '00000000-0000-0000-0000-0000000000b2');
+    RAISE EXCEPTION 'vote for someone else should fail';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  ASSERT public.fn_unlock_achievement('00000000-0000-0000-0000-0000000000a1', 'first_read', 'Leser', '📖'), 'own achievement';
+  ASSERT NOT public.fn_unlock_achievement('00000000-0000-0000-0000-0000000000b2', 'first_read', 'Leser', '📖'), 'not for others';
+  BEGIN
+    PERFORM public.add_user_xp('00000000-0000-0000-0000-0000000000a1', 500, 'zu viel');
+    RAISE EXCEPTION 'self xp over 100 should fail';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM LIKE 'self xp%' THEN RAISE; END IF;
+  END;
+  ASSERT (public.add_points('activity', 'daily_login', 10) ->> 'added') = '10', 'points still work';
+END $$;
+RESET ROLE;
+
+-- ── Server key: XP once, skill XP adds up ──
+SET ROLE service_role;
+SET test.uid = '';
+SELECT set_config('request.jwt.claims', '{"role":"service_role"}', false);
+DO $$
+DECLARE before integer;
+BEGIN
+  before := (SELECT xp FROM public.profiles WHERE id = '00000000-0000-0000-0000-0000000000b2');
+  ASSERT public.award_module_xp_once('00000000-0000-0000-0000-0000000000d4',
+    '00000000-0000-0000-0000-0000000000b2', 'vorhang', 'V1', 50) = 50, 'first award';
+  ASSERT public.award_module_xp_once('00000000-0000-0000-0000-0000000000d4',
+    '00000000-0000-0000-0000-0000000000b2', 'vorhang', 'V1', 50) = 0, 'second award is 0';
+  ASSERT (SELECT xp FROM public.profiles WHERE id = '00000000-0000-0000-0000-0000000000b2') = before + 50, 'paid once';
+  ASSERT public.award_module_xp_once('00000000-0000-0000-0000-0000000000a1',
+    '00000000-0000-0000-0000-0000000000a1', 'vorhang', 'V-OLD', 50) = 0, 'finished before v204';
+  PERFORM public.add_skill_xp('00000000-0000-0000-0000-0000000000a1', 'materie', 'recherche', 80);
+  PERFORM public.add_skill_xp('00000000-0000-0000-0000-0000000000a1', 'materie', 'recherche', 5000);
+  ASSERT (SELECT xp FROM public.user_skill_tree WHERE skill_key = 'recherche') = 180, 'adds up, capped per call';
+  ASSERT public.add_user_xp('00000000-0000-0000-0000-0000000000a1', 300, 'server') > 300, 'server xp works';
+END $$;
+SELECT set_config('request.jwt.claims', '', false);
+RESET ROLE;
+
+-- Without the server key the server-only steps refuse.
+SET ROLE authenticated;
+SET test.uid = '00000000-0000-0000-0000-0000000000a1';
+DO $$
+BEGIN
+  BEGIN
+    PERFORM public.award_module_xp_once('00000000-0000-0000-0000-0000000000a1',
+      '00000000-0000-0000-0000-0000000000a1', 'vorhang', 'V9', 50);
+    RAISE EXCEPTION 'award should be server only';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  RAISE NOTICE 'identity ok';
+END $$;
+RESET ROLE;

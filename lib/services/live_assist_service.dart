@@ -67,6 +67,7 @@ class LiveAssistService {
             body: jsonEncode({
               'question': question,
               'system': _system,
+              'mode': 'live',
               'max_tokens': maxTokens,
             }),
           )

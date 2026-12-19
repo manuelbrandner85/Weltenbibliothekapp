@@ -135,8 +135,24 @@ export async function _getSupabaseJwks() {
  * (Vorbereitung) wird das Ergebnis nur geloggt -- spaeter gated es
  * user-scoped Endpoints gegen Impersonation.
  */
+/**
+ * The Supabase access token of a request. The app sends it as
+ * X-Supabase-Token; older chat calls used X-Supabase-Auth ("Bearer <jwt>").
+ * Authorization is used only when it carries a JWT (the app also sends a
+ * plain API token there).
+ */
+export function supabaseTokenOf(request) {
+  const strip = (v) => String(v || '').trim().replace(/^Bearer\s+/i, '').trim();
+  const looksJwt = (v) => /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(v);
+  for (const name of ['X-Supabase-Token', 'X-Supabase-Auth', 'Authorization']) {
+    const v = strip(request.headers.get(name));
+    if (v && looksJwt(v)) return v;
+  }
+  return '';
+}
+
 export async function verifyAnonJwt(request, env) {
-  const token = (request.headers.get('X-Supabase-Token') || '').trim();
+  const token = supabaseTokenOf(request);
   if (!token) return null;
   const parts = token.split('.');
   if (parts.length !== 3) return null;

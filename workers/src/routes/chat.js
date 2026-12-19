@@ -3,28 +3,62 @@ import { checkPreviewUrl, fetchPreview } from '../lib/link-preview.js';
 import { getActiveRestrictionScopes } from '../lib/admin-helpers.js';
 import { chatMessageType } from '../lib/chat-media.js';
 import { verifyAdminCaller, verifyAnonJwt } from '../lib/auth.js';
+import { allowed, clampInt, pgValue, resolveActor } from '../lib/actor.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { CORS_HEADERS, SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { proxyToSupabase } from '../lib/supabase.js';
+
+export const CHAT_MAX_CHARS = 4000;
+const LOGIN_AGAIN = 'Bitte melde dich neu an, dann klappt der Chat wieder.';
 
 /**
  * Decides whether an edit/delete may skip the owner check. The body flag
  * `isAdmin` alone is not trusted: the caller must also pass the signed admin
  * headers (X-Admin-Username + X-Admin-Token), verified against profiles.role.
- * Without it, an owner check by username is required (no username -> deny).
+ * Otherwise the verified caller (Supabase token) must own the message: same
+ * user_id, or for old rows without user_id the caller's profile name.
  */
-export async function chatModerationAccess(request, env, body, existingUsername, verify = verifyAdminCaller) {
+export async function chatModerationAccess(request, env, body, existing, actor, verify = verifyAdminCaller) {
   if (body && body.isAdmin === true) {
     const caller = await verify(request, env).catch(() => null);
     if (caller) return { allowed: true, asAdmin: true };
     return { allowed: false, status: 403, message: 'Nur Moderatoren dürfen fremde Nachrichten ändern.' };
   }
-  const username = String((body && body.username) || '').trim().toLowerCase();
-  if (!username) return { allowed: false, status: 403, message: 'Keine Berechtigung: Absender fehlt.' };
-  if (String(existingUsername || '').toLowerCase() !== username) {
+  if (!actor || !actor.uid) return { allowed: false, status: 401, message: LOGIN_AGAIN };
+  const msg = existing || {};
+  const owner = String(msg.user_id || '');
+  if (owner) {
+    if (owner === actor.uid || (actor.profileId && owner === actor.profileId)) return { allowed: true, asAdmin: false };
     return { allowed: false, status: 403, message: 'Keine Berechtigung für diese Nachricht.' };
   }
-  return { allowed: true, asAdmin: false };
+  const mine = String(actor.username || '').trim().toLowerCase();
+  if (mine && String(msg.username || '').trim().toLowerCase() === mine) return { allowed: true, asAdmin: false };
+  return { allowed: false, status: 403, message: 'Keine Berechtigung für diese Nachricht.' };
+}
+
+/** Message text: control characters removed, empty or too long is null. */
+export function cleanChatText(raw) {
+  const s = String(raw ?? '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim();
+  if ([...s].length > CHAT_MAX_CHARS) return { error: `Die Nachricht ist zu lang (höchstens ${CHAT_MAX_CHARS} Zeichen).` };
+  return { text: s };
+}
+
+/** Name a sender may show: the own profile name, or a free name nobody owns. */
+export async function senderName(env, actor, wanted, headers) {
+  if (actor.username && !/^user_([0-9]+|[0-9a-f]{32})/.test(actor.username)) return { name: actor.username };
+  const name = String(wanted || '').trim().slice(0, 40);
+  if (!name) return { name: actor.username || 'Mitglied' };
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?username=ilike.${pgValue(name.replace(/[%_*\\]/g, ''))}&select=id&limit=3`, { headers });
+    const rows = r.ok ? await r.json().catch(() => []) : null;
+    if (!Array.isArray(rows)) return { error: 'Der Chat ist gerade nicht erreichbar. Bitte gleich noch einmal.', status: 503 };
+    if (rows.some((p) => String(p.id) !== actor.profileId && String(p.id) !== actor.uid)) {
+      return { error: 'Dieser Name gehört jemand anderem. Bitte speichere dein Profil einmal, dann klappt der Chat.', status: 403 };
+    }
+  } catch (_) {
+    return { error: 'Der Chat ist gerade nicht erreichbar. Bitte gleich noch einmal.', status: 503 };
+  }
+  return { name };
 }
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
@@ -35,14 +69,14 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
     // ── Chat Nachrichten ──────────────────────────────────────
     if (path === '/api/chat/messages') {
       const roomId = url.searchParams.get('room') || url.searchParams.get('room_id');
-      const limitParam = parseInt(url.searchParams.get('limit') || '50', 10);
+      const limitParam = clampInt(url.searchParams.get('limit'), 50, 1, 200);
 
       if (method === 'GET' && roomId) {
         const anonKey = env.SUPABASE_ANON_KEY || '';
         const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY || anonKey;
         // FIX: Explicit column list with avatar_emoji (added via migration v14/v15)
         const selectCols = 'id,room_id,user_id,username,avatar_url,avatar_emoji,message,content,message_type,created_at,edited_at,deleted_at,is_deleted,read_by';
-        const supaPath = `/rest/v1/chat_messages?select=${selectCols}&room_id=eq.${encodeURIComponent(roomId)}&is_deleted=eq.false&order=created_at.desc&limit=${limitParam}`;
+        const supaPath = `/rest/v1/chat_messages?select=${selectCols}&room_id=eq.${pgValue(roomId)}&is_deleted=eq.false&order=created_at.desc&limit=${limitParam}`;
         const res = await fetch(`${SUPABASE_URL}${supaPath}`, {
           method: 'GET',
           headers: {
@@ -78,74 +112,87 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
 
       if (method === 'POST') {
         try {
-          const body = await request.json();
-          const anonKey = env.SUPABASE_ANON_KEY || '';
-          // Use service role key so non-UUID user_ids and anonymous inserts work
-          const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY || anonKey;
+          const body = await request.json().catch(() => null);
+          if (!body || typeof body !== 'object') return errorResponse('Ungültige Anfrage.', 400);
+          const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY || '';
+          if (!serviceKey) return errorResponse('Der Chat ist gerade nicht erreichbar. Bitte gleich noch einmal.', 503);
+          const svc = {
+            'Content-Type': 'application/json',
+            'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}`,
+          };
 
-          // Sanitize userId: only keep valid UUIDs (must exist in auth.users due to FK)
-          const rawUserId = body.userId || body.user_id || null;
-          const isUUID = rawUserId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(rawUserId);
-          // Only use UUID if it's a valid format; null is allowed (user_id is nullable in DB)
-          const finalUserId = isUUID ? rawUserId : null;
+          // The sender is the verified caller, never userId/username from the body.
+          const actor = await resolveActor(request, env);
+          if (!actor) return jsonResponse({ success: false, error: LOGIN_AGAIN, code: 'auth_required' }, 401);
+          if (actor.profile?.is_banned === true) {
+            return jsonResponse({ success: false, error: 'Du bist aktuell vom Chat gesperrt.', code: 'chat_restricted' }, 403);
+          }
+          if (!(await allowed(env.CHAT_SEND_LIMITER, `chat:${actor.uid}`))) {
+            return jsonResponse({ success: false, error: 'Zu viele Nachrichten in kurzer Zeit. Bitte kurz warten.', code: 'RATE_LIMITED' }, 429);
+          }
+
+          const roomId = String(body.roomId || body.room_id || '').trim().slice(0, 120);
+          if (!roomId) return errorResponse('Kein Raum angegeben.', 400);
+          const cleaned = cleanChatText(body.message ?? body.content);
+          if (cleaned.error) return errorResponse(cleaned.error, 400);
+          const rawMedia = body.mediaUrl || body.media_url || null;
+          const mediaUrl = typeof rawMedia === 'string' && /^https:\/\//.test(rawMedia) && rawMedia.length <= 600 ? rawMedia : null;
+          if (!cleaned.text && !mediaUrl) return errorResponse('Die Nachricht ist leer.', 400);
+
+          // Tool posts keep their fixed bot name, but carry the real sender id.
+          const isToolBot = body.userId === 'tool_bot' || body.user_id === 'tool_bot';
+          let uname;
+          if (isToolBot) {
+            uname = '🤖 Tool-Bot';
+          } else {
+            const who = await senderName(env, actor, body.username, svc);
+            if (who.error) return jsonResponse({ success: false, error: who.error }, who.status);
+            uname = who.name;
+          }
 
           // v117: Chat-Sperren durchsetzen. Scopes 'chat'/'all' -> ablehnen.
-          // 'shadow_mute' -> Erfolg vortaeuschen, aber NICHT speichern (nur der
-          // Sender glaubt er postet; niemand sonst sieht die Nachricht).
-          {
-            const chatSvcKey = env.SUPABASE_SERVICE_ROLE_KEY || anonKey;
-            const chatHeaders = {
-              'Content-Type': 'application/json',
-              'apikey': chatSvcKey, 'Authorization': `Bearer ${chatSvcKey}`,
-            };
-            const uname = body.username || null;
-            const scopes = await getActiveRestrictionScopes(chatHeaders, { userId: rawUserId, username: uname });
-            if (scopes.includes('all') || scopes.includes('chat')) {
-              return jsonResponse(
-                { success: false, error: 'Du bist aktuell vom Chat gesperrt.', code: 'chat_restricted' },
-                403);
-            }
-            if (scopes.includes('shadow_mute')) {
-              // Optimistisches Echo zurueckgeben, aber nichts persistieren.
-              return jsonResponse({ success: true, message: {
-                id: `shadow-${Date.now()}`,
-                room_id: body.roomId || body.room_id || '',
-                user_id: finalUserId, username: uname || 'Anonym',
-                content: body.message || body.content || '',
-                message: body.message || body.content || '',
-                created_at: new Date().toISOString(),
-              } });
-            }
+          // 'shadow_mute' -> Erfolg vortaeuschen, aber NICHT speichern.
+          const scopes = await getActiveRestrictionScopes(svc, { userId: actor.profileId || actor.uid, username: actor.username || uname });
+          if (scopes.includes('all') || scopes.includes('chat')) {
+            return jsonResponse(
+              { success: false, error: 'Du bist aktuell vom Chat gesperrt.', code: 'chat_restricted' },
+              403);
+          }
+          if (scopes.includes('shadow_mute')) {
+            return jsonResponse({ success: true, message: {
+              id: `shadow-${Date.now()}`,
+              room_id: roomId,
+              user_id: actor.uid, username: uname,
+              content: cleaned.text,
+              message: cleaned.text,
+              created_at: new Date().toISOString(),
+            } });
           }
 
           const replyToId      = body.replyToId || body.reply_to_id || null;
           const replyToContent = body.replyToContent || body.reply_to_content || null;
           const replyToSender  = body.replyToSenderName || body.reply_to_sender_name || null;
-          const mediaUrl       = body.mediaUrl || body.media_url || null;
+          const avatarUrl = actor.profile?.avatar_url || (typeof (body.avatarUrl || body.avatar_url) === 'string' ? String(body.avatarUrl || body.avatar_url).slice(0, 600) : null);
+          const avatarEmoji = actor.profile?.avatar_emoji || (typeof (body.avatarEmoji || body.avatar_emoji) === 'string' ? String(body.avatarEmoji || body.avatar_emoji).slice(0, 16) : null);
 
           const insertBody = {
-            room_id:      body.roomId || body.room_id || '',
-            user_id:      finalUserId,
-            username:     body.username || 'Anonym',
-            avatar_url:   body.avatarUrl || body.avatar_url || null,
-            avatar_emoji: body.avatarEmoji || body.avatar_emoji || null,
-            content:      body.message || body.content || '',
-            message:      body.message || body.content || '',
+            room_id:      roomId,
+            user_id:      actor.uid,
+            username:     uname,
+            avatar_url:   avatarUrl,
+            avatar_emoji: avatarEmoji,
+            content:      cleaned.text,
+            message:      cleaned.text,
             message_type: chatMessageType(body.mediaType || body.media_type),
             ...(mediaUrl       ? { media_url: mediaUrl }                  : {}),
-            ...(replyToId      ? { reply_to_id: replyToId }               : {}),
-            ...(replyToContent ? { reply_to_content: replyToContent.substring(0, 280) } : {}),
-            ...(replyToSender  ? { reply_to_sender_name: replyToSender }  : {}),
+            ...(replyToId      ? { reply_to_id: String(replyToId).slice(0, 80) } : {}),
+            ...(replyToContent ? { reply_to_content: String(replyToContent).substring(0, 280) } : {}),
+            ...(replyToSender  ? { reply_to_sender_name: String(replyToSender).slice(0, 80) }  : {}),
           };
 
           const res = await fetch(`${SUPABASE_URL}/rest/v1/chat_messages`, {
             method: 'POST',
-            headers: {
-              'Content-Type':  'application/json',
-              'apikey':        serviceKey,
-              'Authorization': `Bearer ${serviceKey}`,
-              'Prefer':        'return=representation',
-            },
+            headers: { ...svc, 'Prefer': 'return=representation' },
             body: JSON.stringify(insertBody),
           });
 
@@ -155,13 +202,14 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
           if (res.ok && saved) {
             return jsonResponse({ success: true, message: saved });
           }
-          // Surface Supabase error for debugging
+          console.error('chat send failed', res.status, saved?.message || '');
           return jsonResponse(
-            { success: false, error: saved?.message || `Supabase ${res.status}` },
-            res.status
+            { success: false, error: 'Die Nachricht konnte nicht gespeichert werden. Bitte gleich noch einmal.' },
+            res.status >= 400 && res.status < 500 ? 400 : 502
           );
         } catch (e) {
-          return errorResponse(`Chat-Send-Fehler: ${e.message}`);
+          console.error('chat send error', e?.message);
+          return errorResponse('Die Nachricht konnte nicht gesendet werden. Bitte gleich noch einmal.', 500);
         }
       }
     }
@@ -172,8 +220,12 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
       if (!messageId) return errorResponse('Nachrichten-ID fehlt', 400);
       try {
         const body = await request.json().catch(() => ({}));
-        const { roomId, userId, username, message, realm, isAdmin } = body;
-        const svcKey = env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY || '';
+        const svcKey = env.SUPABASE_SERVICE_ROLE_KEY || '';
+        if (!svcKey) return errorResponse('Der Chat ist gerade nicht erreichbar. Bitte gleich noch einmal.', 503);
+        const actor = await resolveActor(request, env);
+        const cleaned = cleanChatText(body.message);
+        if (cleaned.error) return errorResponse(cleaned.error, 400);
+        if (!cleaned.text) return errorResponse('Die Nachricht ist leer.', 400);
 
         // ✅ WICHTIG: App nutzt InvisibleAuth (custom IDs), NICHT Supabase Auth.
         // user_id in der DB ist daher NULL. Wir identifizieren die Nachricht
@@ -182,7 +234,7 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
 
         // Erst prüfen ob die Nachricht dem User gehört (via username oder isAdmin)
         const checkRes = await fetch(
-          `${SUPABASE_URL}/rest/v1/chat_messages?id=eq.${messageId}&select=id,username,user_id`,
+          `${SUPABASE_URL}/rest/v1/chat_messages?id=eq.${pgValue(messageId)}&select=id,username,user_id`,
           {
             method: 'GET',
             headers: {
@@ -197,12 +249,12 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
           return errorResponse('Nachricht nicht gefunden', 404);
         }
         const existingMsg = checkData[0];
-        // Owner check by username, or verified admin headers (not the body flag alone).
-        const access = await chatModerationAccess(request, env, body, existingMsg.username);
+        // Owner check by verified identity, or verified admin headers (not the body flag alone).
+        const access = await chatModerationAccess(request, env, body, existingMsg, actor);
         if (!access.allowed) return errorResponse(access.message, access.status);
 
         const updateRes = await fetch(
-          `${SUPABASE_URL}/rest/v1/chat_messages?id=eq.${messageId}`,
+          `${SUPABASE_URL}/rest/v1/chat_messages?id=eq.${pgValue(messageId)}`,
           {
             method: 'PATCH',
             headers: {
@@ -212,8 +264,8 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
               'Prefer': 'return=representation',
             },
             body: JSON.stringify({
-              message: message || '',
-              content: message || '',
+              message: cleaned.text,
+              content: cleaned.text,
               edited_at: new Date().toISOString(),
             }),
           }
@@ -221,7 +273,7 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
         if (!updateRes.ok) {
           const errText = await updateRes.text().catch(() => '');
           console.error('Edit Supabase error:', updateRes.status, errText);
-          return errorResponse(`Supabase Fehler beim Bearbeiten: ${updateRes.status}`, updateRes.status);
+          return errorResponse('Die Nachricht konnte nicht bearbeitet werden.', 502);
         }
         const updated = await updateRes.json().catch(() => []);
         if (!Array.isArray(updated) || updated.length === 0) {
@@ -229,7 +281,8 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
         }
         return jsonResponse({ success: true, message: 'Nachricht bearbeitet', data: updated });
       } catch (e) {
-        return errorResponse(`Edit-Fehler: ${e.message}`);
+        console.error('chat edit error', e?.message);
+        return errorResponse('Die Nachricht konnte nicht bearbeitet werden.', 500);
       }
     }
 
@@ -239,15 +292,16 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
       if (!messageId) return errorResponse('Nachrichten-ID fehlt', 400);
       try {
         const body = await request.json().catch(() => ({}));
-        const { userId, username, roomId, realm, isAdmin } = body;
-        const svcKey = env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY || '';
+        const svcKey = env.SUPABASE_SERVICE_ROLE_KEY || '';
+        if (!svcKey) return errorResponse('Der Chat ist gerade nicht erreichbar. Bitte gleich noch einmal.', 503);
+        const actor = await resolveActor(request, env);
 
-        // user_id in DB is NULL (InvisibleAuth): owner check by username, or
-        // verified admin headers. The body flag isAdmin alone is not enough.
+        // Owner check by verified identity, or verified admin headers.
+        // The body flag isAdmin alone is not enough.
         {
           // Prüfe ob Nachricht dem User gehört (via username)
           const checkRes = await fetch(
-            `${SUPABASE_URL}/rest/v1/chat_messages?id=eq.${messageId}&select=id,username,user_id`,
+            `${SUPABASE_URL}/rest/v1/chat_messages?id=eq.${pgValue(messageId)}&select=id,username,user_id`,
             {
               method: 'GET',
               headers: {
@@ -262,7 +316,7 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
             return errorResponse('Nachricht nicht gefunden', 404);
           }
           const existingMsg = checkData[0];
-          const access = await chatModerationAccess(request, env, body, existingMsg.username);
+          const access = await chatModerationAccess(request, env, body, existingMsg, actor);
           if (!access.allowed) return errorResponse(access.message, access.status);
         }
 
@@ -274,7 +328,7 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
         // 2. Hard-DELETE feuert ein DELETE-Event → alle Clients entfernen die Message
         //    sofort aus der Liste. Persistenz + UI-Konsistenz in einem Schritt.
         const deleteRes = await fetch(
-          `${SUPABASE_URL}/rest/v1/chat_messages?id=eq.${messageId}`,
+          `${SUPABASE_URL}/rest/v1/chat_messages?id=eq.${pgValue(messageId)}`,
           {
             method: 'DELETE',
             headers: {
@@ -287,12 +341,13 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
         if (!deleteRes.ok) {
           const errText = await deleteRes.text().catch(() => '');
           console.error('Delete Supabase error:', deleteRes.status, errText);
-          return errorResponse(`Supabase Fehler beim Löschen: ${deleteRes.status}`, deleteRes.status);
+          return errorResponse('Die Nachricht konnte nicht gelöscht werden.', 502);
         }
         // Idempotent: auch wenn 0 Rows betroffen (schon gelöscht), gilt als Erfolg
         return jsonResponse({ success: true, message: 'Nachricht gelöscht' });
       } catch (e) {
-        return errorResponse(`Delete-Fehler: ${e.message}`);
+        console.error('chat delete error', e?.message);
+        return errorResponse('Die Nachricht konnte nicht gelöscht werden.', 500);
       }
     }
 
@@ -337,7 +392,7 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
     if (path === '/voice/rooms' || path === '/api/chat/rooms') {
       const world = url.searchParams.get('realm') || url.searchParams.get('world');
       let supaPath = '/rest/v1/chat_rooms?select=*&is_active=eq.true&order=name.asc';
-      if (world) supaPath += `&world=eq.${world}`;
+      if (world) supaPath += `&world=eq.${pgValue(world)}`;
       // v5.44.2: 60s Edge-Cache - Raum-Liste aendert sich selten.
       return proxyToSupabase(request, env, supaPath, 'GET', null, null, 60);
     }
@@ -345,9 +400,9 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
     // ── UFO-Sichtungen ────────────────────────────────────────
     if (path === '/materie/ufos' || path.startsWith('/materie/ufos')) {
       const roomId = url.searchParams.get('room_id');
-      const limit = url.searchParams.get('limit') || '50';
+      const limit = clampInt(url.searchParams.get('limit'), 50, 1, 200);
       let supaPath = `/rest/v1/tool_ufo_sightings?select=*&order=created_at.desc&limit=${limit}`;
-      if (roomId) supaPath += `&room_id=eq.${roomId}`;
+      if (roomId) supaPath += `&room_id=eq.${pgValue(roomId)}`;
       return proxyToSupabase(request, env, supaPath, 'GET');
     }
     return NO_MATCH;

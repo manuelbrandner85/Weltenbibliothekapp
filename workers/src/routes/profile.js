@@ -1,7 +1,64 @@
 import { findBlacklistedIdentity } from '../lib/admin-helpers.js';
+import { UUID_RE, pgValue, resolveActor } from '../lib/actor.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
-import { proxyToSupabase } from '../lib/supabase.js';
+
+// What other members may read of a profile (B24). Real name, birth data,
+// birth place and coordinates stay with the owner.
+export const PUBLIC_PROFILE_COLUMNS = 'id,username,display_name,avatar_url,avatar_emoji,bio,world,role,xp,created_at,last_seen_at,is_banned';
+
+// Fields only the owner sees (B24), the same list as private_profile_columns()
+// in migration v204, plus the internal ids.
+export const PRIVATE_PROFILE_FIELDS = [
+  'full_name', 'first_name', 'last_name', 'birth_date', 'birth_time', 'birth_place',
+  'birth_latitude', 'birth_longitude', 'birth_time_unknown', 'birth_first_name',
+  'birth_middle_names', 'birth_last_name', 'gender', 'timezone_offset_hours',
+  'email', 'phone', 'legacy_user_id', 'auth_uid',
+];
+
+/** A profile row as others may see it. */
+export function publicProfile(row) {
+  if (!row || typeof row !== 'object') return row;
+  const out = { ...row };
+  for (const k of PRIVATE_PROFILE_FIELDS) delete out[k];
+  return out;
+}
+
+/** True when the verified caller owns this profile row. */
+export function ownsProfile(actor, row) {
+  if (!actor || !row) return false;
+  const id = String(row.id || '');
+  return id === actor.uid || (!!actor.profileId && id === actor.profileId) ||
+    String(row.auth_uid || '') === actor.uid;
+}
+
+/**
+ * Reads profiles with the server key and returns the owner's own row in
+ * full, every other row without the private fields. Same array shape as
+ * the former PostgREST pass-through.
+ */
+export async function readProfiles(request, env, query, cacheSeconds = 0) {
+  const key = env.SUPABASE_SERVICE_ROLE_KEY || '';
+  if (!key) {
+    // Without the server key only the public columns can be read.
+    const anonKey = env.SUPABASE_ANON_KEY || '';
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?select=${PUBLIC_PROFILE_COLUMNS}&${query}`,
+      { headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` } }).catch(() => null);
+    const rows = r && r.ok ? await r.json().catch(() => []) : [];
+    return jsonResponse(Array.isArray(rows) ? rows : [], r && r.ok ? 200 : 502);
+  }
+  const [r, actor] = await Promise.all([
+    fetch(`${SUPABASE_URL}/rest/v1/profiles?select=*&${query}`,
+      { headers: { apikey: key, Authorization: `Bearer ${key}` } }).catch(() => null),
+    resolveActor(request, env),
+  ]);
+  if (!r || !r.ok) return jsonResponse([], 502);
+  const rows = await r.json().catch(() => []);
+  const list = (Array.isArray(rows) ? rows : []).map((row) => (ownsProfile(actor, row) ? row : publicProfile(row)));
+  // Rows with private data are never cached at the edge.
+  const mine = list.some((row) => ownsProfile(actor, row));
+  return jsonResponse(list, 200, mine ? 0 : cacheSeconds);
+}
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -12,11 +69,11 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
     // ── Profil per userId Query (/api/profile/get?userId=xxx) ──
     if (path === '/api/profile/get' && method === 'GET') {
       const userId = url.searchParams.get('userId');
-      if (userId) {
-        const supaPath = `/rest/v1/profiles?select=*&id=eq.${encodeURIComponent(userId)}&limit=1`;
-        return proxyToSupabase(request, env, supaPath, 'GET');
-      }
-      return errorResponse('userId parameter required');
+      if (!userId) return errorResponse('userId parameter required', 400);
+      // The owner gets the whole row; everybody else only what a profile
+      // page shows (no real name, birth data or place).
+      const filter = UUID_RE.test(userId) ? `id=eq.${pgValue(userId)}` : `username=eq.${pgValue(userId)}`;
+      return readProfiles(request, env, `${filter}&limit=1`);
     }
 
     if (path.startsWith('/api/profile/')) {
@@ -25,9 +82,16 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
       // POST: Profil speichern (username-based auth, kein Supabase Auth nötig)
       if (method === 'POST' && (parts[3] === 'materie' || parts[3] === 'energie') && parts.length === 4) {
         try {
-          const body = await request.json();
+          const body = await request.json().catch(() => null);
+          if (!body || typeof body !== 'object') return errorResponse('Ungültige Anfrage.', 400);
           const world = parts[3];
           if (!body.world) body.world = world;
+          // Whose profile this is comes from the verified Supabase token.
+          const actor = await resolveActor(request, env);
+          if (!actor) {
+            return jsonResponse({ success: false, code: 'auth_required',
+              error: 'Bitte melde dich neu an, dann wird dein Profil gespeichert.' }, 401);
+          }
 
           // Admin-Passwort-Prüfung — env.ROOT_ADMIN_PASSWORD via
           // `wrangler secret put ROOT_ADMIN_PASSWORD`. Fallback auf alten
@@ -54,14 +118,13 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
 
           // v5.44.3: InvisibleAuth-User schicken ihre client-generierte ID
           // im Feld 'userId'. Mappe auf profiles.legacy_user_id.
-          const incomingUserId = body.userId || body.user_id || body.id;
-          let legacyUserId = null;
-          let knownUuid = null;
-          if (incomingUserId && typeof incomingUserId === 'string') {
-            const looksLikeUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(incomingUserId);
-            if (looksLikeUuid) knownUuid = incomingUserId;
-            else legacyUserId = incomingUserId;
-          }
+          // A UUID in the body is never trusted: the own profile is found by
+          // the token. A legacy id ('user_<ts>_<rand>') may name the old row
+          // of this device, which is then bound to the token (auth_uid).
+          const LEGACY_RE = /^user_[0-9a-z_]{4,80}$/i;
+          const legacyCandidates = [body.legacy_user_id, body.userId, body.user_id, body.id];
+          const legacyUserId = legacyCandidates.find((v) => typeof v === 'string' && LEGACY_RE.test(v)) || null;
+          delete body.legacy_user_id;
           // ID-Felder vom Client immer entfernen damit profiles.id auto-generiert
           // wird (gen_random_uuid()) - vermeidet UUID-Validierungsfehler.
           delete body.userId;
@@ -116,25 +179,33 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
           //   2. Wenn gefunden -> PATCH ohne username-Feld
           //      (Trigger enforce_username_immutability haut sonst zurueck)
           //   3. Wenn nicht gefunden -> INSERT mit allen Feldern inkl. username
-          let existing = null;
-          if (knownUuid) {
-            const lookup = await fetch(
-              `${SUPABASE_URL}/rest/v1/profiles?select=id,username,role,legacy_user_id&id=eq.${knownUuid}&limit=1`,
-              { headers: { 'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}` } }
-            );
-            const arr = await lookup.json().catch(() => []);
-            if (Array.isArray(arr) && arr.length > 0) existing = arr[0];
-          }
+          let existing = actor.profile
+            ? { id: actor.profile.id, username: actor.profile.username, role: actor.profile.role, legacy_user_id: actor.profile.legacy_user_id }
+            : null;
+          let bindLegacy = false;
           if (!existing && legacyUserId) {
-            const lookup = await fetch(
-              `${SUPABASE_URL}/rest/v1/profiles?select=id,username,role,legacy_user_id&legacy_user_id=eq.${encodeURIComponent(legacyUserId)}&limit=1`,
+            const byLegacy = (cols) => fetch(
+              `${SUPABASE_URL}/rest/v1/profiles?select=${cols}&legacy_user_id=eq.${encodeURIComponent(legacyUserId)}&limit=1`,
               { headers: { 'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}` } }
             );
+            let lookup = await byLegacy('id,username,role,legacy_user_id,auth_uid');
+            let canBind = lookup.ok;
+            // Before migration v204 there is no auth_uid column yet.
+            if (!lookup.ok) lookup = await byLegacy('id,username,role,legacy_user_id');
             const arr = await lookup.json().catch(() => []);
-            if (Array.isArray(arr) && arr.length > 0) existing = arr[0];
+            if (Array.isArray(arr) && arr.length > 0) {
+              // A row already bound to another sign-in is not this caller's.
+              if (arr[0].auth_uid && String(arr[0].auth_uid) !== actor.uid) {
+                return jsonResponse({ success: false, code: 'not_owner',
+                  error: 'Dieses Profil gehört zu einem anderen Gerät.' }, 403);
+              }
+              existing = arr[0];
+              bindLegacy = canBind && !arr[0].auth_uid;
+            }
           }
 
-          // The main account signs in without an id. Its password is checked above.
+          // The main account signs in without an id. Its password is checked
+          // above. Its name is never changed here (see the PATCH below).
           if (!existing && body.username && body.username.toLowerCase() === ADMIN_USERNAME) {
             const lookup = await fetch(
               `${SUPABASE_URL}/rest/v1/profiles?select=id,username,role,legacy_user_id&username=ilike.${ADMIN_USERNAME}&limit=10`,
@@ -178,13 +249,11 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
             // UPDATE: username NIE veraendern (immutable). Root-Admin-Sonderfall
             // wird durch DB-Trigger gehandled - wir lassen username sicherheits-
             // halber im PATCH-Body komplett raus.
-            const isRootAdmin = (existing.role || '').toLowerCase().replace('-', '_') === 'root_admin';
             const patchBody = { ...body };
-            if (!isRootAdmin) {
-              if (!unnamed || !patchBody.username) delete patchBody.username;
-              delete patchBody.legacy_user_id; // legacy_user_id ist auch immutable
-            }
-            const patch = () => fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${existing.id}`, {
+            if (!unnamed || !patchBody.username) delete patchBody.username;
+            delete patchBody.legacy_user_id; // legacy_user_id ist auch immutable
+            if (bindLegacy) patchBody.auth_uid = actor.uid;
+            const patch = () => fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(existing.id)}`, {
               method: 'PATCH',
               headers: {
                 'Content-Type': 'application/json',
@@ -203,7 +272,7 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
             }
           } else {
             // INSERT: neuer User, alles inkl. username erlaubt.
-            const insertBody = { ...body };
+            const insertBody = { ...body, id: actor.uid };
             if (legacyUserId) insertBody.legacy_user_id = legacyUserId;
             // Neue Profile bekommen explizit role='user'.
             insertBody.role = 'user';
@@ -234,7 +303,8 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
           }
           return jsonResponse(data, res.status < 300 ? 200 : res.status);
         } catch (e) {
-          return errorResponse(`Profil-Speicher-Fehler: ${e.message}`);
+          console.error('profile save error', e?.message);
+          return errorResponse('Das Profil konnte nicht gespeichert werden. Bitte gleich noch einmal.', 500);
         }
       }
 
@@ -245,11 +315,13 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
       if (method === 'POST' && parts[3] === 'username-change-request' && parts.length === 4) {
         try {
           const body = await request.json().catch(() => ({}));
-          const incomingUserId = body.userId || body.user_id;
           const requested = String(body.requested_username || '').trim();
           const reason = String(body.reason || '').slice(0, 500);
 
-          if (!incomingUserId) return errorResponse('userId fehlt', 400);
+          // The request is always for the signed-in person's own profile.
+          const actor = await resolveActor(request, env);
+          if (!actor) return jsonResponse({ success: false, error: 'Bitte melde dich erneut an.', code: 'auth_required' }, 401);
+          if (!actor.profile) return errorResponse('Profil nicht gefunden', 404);
           if (!requested || requested.length < 3 || requested.length > 32) {
             return errorResponse('requested_username muss 3-32 Zeichen sein', 400);
           }
@@ -262,16 +334,7 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
           const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY;
           const svcH = { 'Content-Type': 'application/json', 'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}` };
 
-          // Lookup Profil
-          const looksLikeUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(incomingUserId);
-          const lookupCol = looksLikeUuid ? 'id' : 'legacy_user_id';
-          const lookup = await fetch(
-            `${SUPABASE_URL}/rest/v1/profiles?select=id,username,legacy_user_id,role&${lookupCol}=eq.${encodeURIComponent(incomingUserId)}&limit=1`,
-            { headers: svcH }
-          );
-          const arr = await lookup.json().catch(() => []);
-          const profile = Array.isArray(arr) && arr.length > 0 ? arr[0] : null;
-          if (!profile) return errorResponse('Profil nicht gefunden', 404);
+          const profile = actor.profile;
 
           // Prefer: Username schon frei? Wenn ja, bei root_admin DIREKT anwenden
           // sonst Antrag stellen.
@@ -340,13 +403,12 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
       // Liefert aktuellen pending Request (oder null) fuer einen User.
       if (method === 'GET' && parts[3] === 'my-username-request') {
         try {
-          const incomingUserId = url.searchParams.get('userId');
-          if (!incomingUserId) return errorResponse('userId fehlt', 400);
+          // Only the signed-in person's own request.
+          const actor = await resolveActor(request, env);
+          if (!actor || !actor.profile) return jsonResponse({ request: null }, actor ? 200 : 401);
           const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY;
-          const looksLikeUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(incomingUserId);
-          const lookupCol = looksLikeUuid ? 'profile_id' : 'legacy_user_id';
           const r = await fetch(
-            `${SUPABASE_URL}/rest/v1/username_change_requests?select=*&${lookupCol}=eq.${encodeURIComponent(incomingUserId)}&status=eq.pending&limit=1`,
+            `${SUPABASE_URL}/rest/v1/username_change_requests?select=*&profile_id=eq.${pgValue(actor.profile.id)}&status=eq.pending&limit=1`,
             { headers: { 'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}` } }
           );
           const arr = await r.json().catch(() => []);
@@ -362,15 +424,13 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
       // unvollstaendig (ohne Geburtsdaten) abgerufen.
       const username = parts[4];
       if (username) {
-        const supaPath = `/rest/v1/profiles?select=*&username=eq.${encodeURIComponent(username)}&limit=1`;
-        return proxyToSupabase(request, env, supaPath, 'GET');
+        return readProfiles(request, env, `username=eq.${encodeURIComponent(username)}&limit=1`);
       }
 
       // GET: /api/profile/{world} → eigenes Profil
       if (parts[3] && !parts[4]) {
         const world = parts[3];
-        const supaPath = `/rest/v1/profiles?select=*&world=eq.${world}&order=created_at.desc&limit=50`;
-        return proxyToSupabase(request, env, supaPath, 'GET');
+        return readProfiles(request, env, `world=eq.${pgValue(world)}&order=created_at.desc&limit=50`);
       }
     }
 
@@ -378,9 +438,9 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
     if (path.startsWith('/api/profiles/')) {
       const world = path.split('/')[3];
       const username = url.searchParams.get('username');
-      let supaPath = `/rest/v1/profiles?select=*&world=eq.${world}&order=created_at.desc&limit=50`;
-      if (username) supaPath += `&username=eq.${encodeURIComponent(username)}`;
-      return proxyToSupabase(request, env, supaPath, 'GET');
+      let query = `world=eq.${pgValue(world)}&order=created_at.desc&limit=50`;
+      if (username) query += `&username=eq.${encodeURIComponent(username)}`;
+      return readProfiles(request, env, query);
     }
 
     // ── Profil-Sync (/api/sync/*) ─────────────────────────────
@@ -388,8 +448,8 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
       if (method === 'GET') {
         const userId = url.searchParams.get('userId');
         if (!userId) return jsonResponse({ profile: null });
-        const supaPath = `/rest/v1/profiles?select=*&id=eq.${userId}&limit=1`;
-        return proxyToSupabase(request, env, supaPath, 'GET');
+        if (!UUID_RE.test(userId)) return jsonResponse([]);
+        return readProfiles(request, env, `id=eq.${pgValue(userId)}&limit=1`);
       }
       if (method === 'POST') {
         try {
@@ -402,12 +462,12 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
               'Content-Type': 'application/json',
               'apikey': anonKey,
               'Authorization': authHeader,
-              'Prefer': 'return=representation,resolution=merge-duplicates',
+              // Private columns are not readable by app keys (v204).
+              'Prefer': 'return=minimal,resolution=merge-duplicates',
             },
             body: JSON.stringify(body),
           });
-          const data = await res.json().catch(() => ({}));
-          return jsonResponse({ success: res.ok, profile: Array.isArray(data) ? data[0] : data });
+          return jsonResponse({ success: res.ok, profile: null });
         } catch (e) {
           return errorResponse(`Sync-Fehler: ${e.message}`);
         }

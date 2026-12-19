@@ -32,6 +32,7 @@ import '../../widgets/wb/wb_world_home.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb_empty_text.dart';
+import '../../services/upload_auth.dart';
 
 /// 🎭 VORHANG Lesson Screen
 ///
@@ -214,6 +215,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
             headers: {
               'Content-Type': 'application/json',
               'Accept': 'application/json',
+              ...await identityHeaders(),
             },
             body: jsonEncode({
               'user_id': user.id,

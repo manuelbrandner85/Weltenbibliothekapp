@@ -3,6 +3,7 @@ import 'dart:async' show Timer, unawaited;
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../services/activity_log_service.dart';
+import '../../services/upload_auth.dart';
 import '../../services/spirit_profile_service.dart';
 import '../../services/storage_service.dart';
 import '../../services/unified_profile_service.dart';
@@ -582,6 +583,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           .get(
             Uri.parse(
                 '${ApiConfig.workerUrl}/api/profile/my-username-request?userId=$userId'),
+            headers: await identityHeaders(),
           )
           .timeout(const Duration(seconds: 6));
       if (res.statusCode != 200 || !mounted) return;
@@ -705,7 +707,10 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           .post(
             Uri.parse(
                 '${ApiConfig.workerUrl}/api/profile/username-change-request'),
-            headers: {'Content-Type': 'application/json'},
+            headers: {
+              'Content-Type': 'application/json',
+              ...await identityHeaders(),
+            },
             body: jsonEncode({
               'userId': userId,
               'requested_username': requested,

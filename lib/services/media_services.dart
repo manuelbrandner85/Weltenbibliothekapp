@@ -3,6 +3,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
+import '../config/api_config.dart';
+
 /// 🎬 VIDEO SERVICE - Video Upload mit Kompression
 class VideoService {
   static const int maxDurationSeconds = 120; // 2 Minuten
@@ -83,78 +85,83 @@ class VideoService {
   }
 }
 
-/// 🎥 GIF SERVICE - GIF-Suche mit Tenor API
-class GifService {
-  static const String tenorApiKey =
-      'AIzaSyAyimkuYQYF_FXVALexPuGQctUWRURdCYQ'; // Demo Key
-  static const String baseUrl = 'https://tenor.googleapis.com/v2';
+/// The GIF search is not reachable right now (server without GIF access,
+/// or the GIF provider does not answer). [message] is ready to show.
+class GifUnavailableException implements Exception {
+  const GifUnavailableException(
+      [this.message = 'Die GIF-Suche ist gerade nicht verfügbar. '
+          'Bitte versuche es später noch einmal.']);
 
-  /// Trending GIFs laden
+  final String message;
+
+  @override
+  String toString() => message;
+}
+
+/// 🎥 GIF SERVICE - GIF search through the worker (/api/gif/*). The worker
+/// holds the provider key; the app never ships one.
+class GifService {
+  static String get baseUrl => '${ApiConfig.workerUrl}/api/gif';
+
+  static List<Map<String, dynamic>> _parse(http.Response response) {
+    if (response.statusCode == 503 || response.statusCode == 502) {
+      throw const GifUnavailableException();
+    }
+    if (response.statusCode == 429) {
+      throw const GifUnavailableException(
+          'Zu viele Suchen auf einmal. Bitte warte einen Moment.');
+    }
+    if (response.statusCode != 200) {
+      throw const GifUnavailableException();
+    }
+    final data = json.decode(response.body);
+    final list = data is Map ? data['gifs'] : null;
+    if (list is! List) return const [];
+    return list
+        .whereType<Map>()
+        .map((g) => Map<String, dynamic>.from(g))
+        .where((g) => g['url'] is String)
+        .toList();
+  }
+
+  /// Trending GIFs laden. Throws [GifUnavailableException] when the
+  /// search is not reachable.
   static Future<List<Map<String, dynamic>>> getTrendingGifs(
       {int limit = 20}) async {
     try {
-      final url =
-          '$baseUrl/featured?key=$tenorApiKey&limit=$limit&media_filter=gif';
-      final response = await http.get(Uri.parse(url));
-
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        final results = data['results'] as List;
-
-        return results.map((gif) {
-          final media = gif['media_formats']['gif'];
-          return {
-            'id': gif['id'],
-            'title': gif['content_description'] ?? 'GIF',
-            'url': media['url'],
-            'preview': media['url'],
-            'width': media['dims'][0],
-            'height': media['dims'][1],
-          };
-        }).toList();
-      }
+      final response = await http
+          .get(Uri.parse('$baseUrl/trending?limit=$limit'))
+          .timeout(const Duration(seconds: 12));
+      return _parse(response);
+    } on GifUnavailableException {
+      rethrow;
     } catch (e) {
-      if (kDebugMode) {
-        debugPrint('❌ Trending GIFs Fehler: $e');
-      }
+      if (kDebugMode) debugPrint('❌ Trending GIFs Fehler: $e');
+      throw const GifUnavailableException(
+          'Keine Verbindung. Bitte Netzwerk prüfen.');
     }
-
-    return [];
   }
 
-  /// GIFs nach Query suchen
+  /// GIFs nach Query suchen. Throws [GifUnavailableException] when the
+  /// search is not reachable.
   static Future<List<Map<String, dynamic>>> searchGifs(String query,
       {int limit = 20}) async {
-    if (query.isEmpty) return getTrendingGifs(limit: limit);
-
+    if (query.trim().isEmpty) return getTrendingGifs(limit: limit);
     try {
-      final url =
-          '$baseUrl/search?key=$tenorApiKey&q=$query&limit=$limit&media_filter=gif';
-      final response = await http.get(Uri.parse(url));
-
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        final results = data['results'] as List;
-
-        return results.map((gif) {
-          final media = gif['media_formats']['gif'];
-          return {
-            'id': gif['id'],
-            'title': gif['content_description'] ?? query,
-            'url': media['url'],
-            'preview': media['url'],
-            'width': media['dims'][0],
-            'height': media['dims'][1],
-          };
-        }).toList();
-      }
+      final uri = Uri.parse('$baseUrl/search').replace(queryParameters: {
+        'q': query.trim(),
+        'limit': '$limit',
+      });
+      final response =
+          await http.get(uri).timeout(const Duration(seconds: 12));
+      return _parse(response);
+    } on GifUnavailableException {
+      rethrow;
     } catch (e) {
-      if (kDebugMode) {
-        debugPrint('❌ GIF-Suche Fehler: $e');
-      }
+      if (kDebugMode) debugPrint('❌ GIF-Suche Fehler: $e');
+      throw const GifUnavailableException(
+          'Keine Verbindung. Bitte Netzwerk prüfen.');
     }
-
-    return [];
   }
 
   /// GIF-Kategorien

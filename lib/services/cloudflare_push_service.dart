@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'admin_auth_service.dart';
+import 'upload_auth.dart';
 
 /// Cloudflare-basierte Push-Benachrichtigungen
 /// Ersetzt Firebase Cloud Messaging
@@ -50,7 +51,10 @@ class CloudflarePushService {
       final response = await http
           .post(
         Uri.parse('$baseUrl/api/push/subscribe'),
-        headers: {'Content-Type': 'application/json'},
+        headers: {
+          'Content-Type': 'application/json',
+          ...await identityHeaders(),
+        },
         body: json.encode({
           'user_id': _userId,
           'endpoint': 'cloudflare-push',
@@ -87,6 +91,7 @@ class CloudflarePushService {
       await http
           .delete(
         Uri.parse('$baseUrl/api/push/unsubscribe/$_userId'),
+        headers: await identityHeaders(),
       )
           .timeout(
         const Duration(seconds: 10),

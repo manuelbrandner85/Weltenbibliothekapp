@@ -1,3 +1,4 @@
+import { clampInt, pgValue } from '../lib/actor.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { proxyToSupabase } from '../lib/supabase.js';
@@ -11,11 +12,11 @@ export async function handleContentRoutes(request, env, ctx, url, path, method) 
     if (path === '/api/articles') {
       const params = url.searchParams;
       let supaPath = '/rest/v1/articles?select=*&is_published=eq.true&order=created_at.desc';
-      if (params.get('world')) supaPath += `&world=eq.${params.get('world')}`;
-      if (params.get('realm')) supaPath += `&world=eq.${params.get('realm')}`;
-      if (params.get('category')) supaPath += `&category=eq.${params.get('category')}`;
-      const limit = params.get('limit') || '50';
-      const offset = params.get('offset') || '0';
+      if (params.get('world')) supaPath += `&world=eq.${pgValue(params.get('world'))}`;
+      if (params.get('realm')) supaPath += `&world=eq.${pgValue(params.get('realm'))}`;
+      if (params.get('category')) supaPath += `&category=eq.${pgValue(params.get('category'))}`;
+      const limit = clampInt(params.get('limit'), 50, 1, 200);
+      const offset = clampInt(params.get('offset'), 0, 0, 100000);
       supaPath += `&limit=${limit}&offset=${offset}`;
       // v5.44.2: 120s Edge-Cache - Artikel-Liste ist semi-statisch.
       return proxyToSupabase(request, env, supaPath, 'GET', null, null, 120);
@@ -24,7 +25,7 @@ export async function handleContentRoutes(request, env, ctx, url, path, method) 
     // ── Tages-Featured ────────────────────────────────────────
     if (path === '/api/daily-featured') {
       const world = url.searchParams.get('world') || 'materie';
-      const supaPath = `/rest/v1/articles?select=*&is_published=eq.true&world=eq.${world}&order=created_at.desc&limit=1`;
+      const supaPath = `/rest/v1/articles?select=*&is_published=eq.true&world=eq.${pgValue(world)}&order=created_at.desc&limit=1`;
       // v5.44.2: 600s Edge-Cache - Tages-Featured aendert sich nur taeglich.
       return proxyToSupabase(request, env, supaPath, 'GET', null, null, 600);
     }

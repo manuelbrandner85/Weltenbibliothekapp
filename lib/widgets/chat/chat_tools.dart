@@ -688,6 +688,7 @@ Future<(List<String>, bool)> _calmAnswers(String situation) async {
   try {
     final text = await FreeApiService.instance
         .fetchWorkersAI(
+          mode: 'ruhig',
           question: situation,
           systemPrompt:
               'Jemand beschreibt eine schwierige Situation im Alltag. Gib genau '

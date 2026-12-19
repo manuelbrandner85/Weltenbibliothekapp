@@ -190,6 +190,7 @@ export async function dispatchPushQueue(env, pushAuth) {
     const pushType = (row.data && (row.data.type || row.data.kind)) || 'generic';
     let prefAllow = true;
     let dndActive = false;
+    let dndUntil = null;
     try {
       const prefRes = await fetch(
         `${SUPABASE_URL}/rest/v1/user_push_preferences?${lookupColumn === 'profile_id' ? 'user_id' : 'legacy_user_id'}=eq.${encodeURIComponent(lookupValue)}&select=disabled_types,dnd_until&limit=1`,
@@ -201,13 +202,29 @@ export async function dispatchPushQueue(env, pushAuth) {
         if (pref) {
           const disabled = Array.isArray(pref.disabled_types) ? pref.disabled_types : [];
           if (disabled.includes(pushType)) prefAllow = false;
-          if (pref.dnd_until && new Date(pref.dnd_until) > new Date()) dndActive = true;
+          if (pref.dnd_until && new Date(pref.dnd_until) > new Date()) {
+            dndActive = true;
+            dndUntil = new Date(pref.dnd_until).toISOString();
+          }
         }
       }
     } catch (_) { /* best-effort */ }
 
-    if (!prefAllow || dndActive) {
-      console.log(`push skip pref/dnd: type=${pushType} user=${lookupValue}`);
+    if (prefAllow && dndActive) {
+      // Do not disturb: deliver when the quiet time ends instead of dropping it.
+      await fetch(
+        `${SUPABASE_URL}/rest/v1/notification_queue?id=eq.${row.id}`,
+        {
+          method: 'PATCH',
+          headers: { ...pushAuth, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: 'pending', scheduled_at: dndUntil, attempts: row.attempts || 0 }),
+        }
+      );
+      continue;
+    }
+
+    if (!prefAllow) {
+      console.log(`push skip pref: type=${pushType} user=${lookupValue}`);
       // Markiere als 'sent' (kein Retry) und gehe zur naechsten Row.
       await fetch(
         `${SUPABASE_URL}/rest/v1/notification_queue?id=eq.${row.id}`,

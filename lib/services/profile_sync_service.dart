@@ -7,6 +7,8 @@ import '../models/materie_profile.dart';
 import '../models/energie_profile.dart';
 import '../core/network/http_helper.dart';
 import '../core/storage/unified_storage_service.dart';
+import 'invisible_auth_service.dart';
+import 'upload_auth.dart';
 
 /// Cloudflare Profile Service
 /// Synchronisiert Profile-Daten mit Cloudflare D1 Backend
@@ -35,6 +37,16 @@ class ProfileSyncService {
   // MATERIE PROFILE
   // ════════════════════════════════════════════════════════════
 
+  /// The old client-made device id (`user_<ts>_<rand>`), or null.
+  String? _legacyId() {
+    try {
+      final id = InvisibleAuthService().legacyUserId;
+      return id != null && id.startsWith('user_') ? id : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Save Materie Profile to Cloud
   ///
   /// ✅ FAIL-SAFE: Optional password parameter for Root Admin validation
@@ -62,6 +74,9 @@ class ProfileSyncService {
         'bio': profile.bio,
         if (invisibleId != null && invisibleId.isNotEmpty)
           'userId': invisibleId,
+        // The old device id names an older profile row; the server binds
+        // it to this sign-in once.
+        if (_legacyId() != null) 'legacy_user_id': _legacyId(),
       };
 
       // ✅ NEU: Passwort nur hinzufügen wenn vorhanden
@@ -74,7 +89,10 @@ class ProfileSyncService {
 
       return await HttpHelper.post<bool>(
         uri: url,
-        headers: {'Content-Type': 'application/json'},
+        headers: {
+          'Content-Type': 'application/json',
+          ...await identityHeaders(),
+        },
         body: body,
         parseResponse: (responseBody) {
           final data = jsonDecode(responseBody) as Map<String, dynamic>;
@@ -132,7 +150,8 @@ class ProfileSyncService {
 
       return await HttpHelper.get<MaterieProfile?>(
         uri: url,
-        headers: {},
+        // With the sign-in the own profile comes back in full.
+        headers: await identityHeaders(),
         parseResponse: (body) {
           // v118: Der Worker proxied roh zu Supabase -> Antwort ist ein ARRAY
           // [{...}] (nicht {success, profile}). Beide Formen tolerieren.
@@ -176,7 +195,8 @@ class ProfileSyncService {
 
       return await HttpHelper.get<List<MaterieProfile>>(
         uri: url,
-        headers: {},
+        // With the sign-in the own profile comes back in full.
+        headers: await identityHeaders(),
         parseResponse: (body) {
           final data = jsonDecode(body);
           if (data['success'] == true && data['profiles'] != null) {
@@ -251,6 +271,9 @@ class ProfileSyncService {
         if (profile.gender != null) 'gender': profile.gender,
         if (invisibleId != null && invisibleId.isNotEmpty)
           'userId': invisibleId,
+        // The old device id names an older profile row; the server binds
+        // it to this sign-in once.
+        if (_legacyId() != null) 'legacy_user_id': _legacyId(),
       };
 
       // ✅ NEU: Passwort nur hinzufügen wenn vorhanden
@@ -263,7 +286,10 @@ class ProfileSyncService {
 
       return await HttpHelper.post<bool>(
         uri: url,
-        headers: {'Content-Type': 'application/json'},
+        headers: {
+          'Content-Type': 'application/json',
+          ...await identityHeaders(),
+        },
         body: body,
         parseResponse: (responseBody) {
           final data = jsonDecode(responseBody) as Map<String, dynamic>;
@@ -321,7 +347,8 @@ class ProfileSyncService {
 
       return await HttpHelper.get<EnergieProfile?>(
         uri: url,
-        headers: {},
+        // With the sign-in the own profile comes back in full.
+        headers: await identityHeaders(),
         parseResponse: (body) {
           // v118: Worker proxied roh zu Supabase -> Antwort ist ein ARRAY.
           final decoded = jsonDecode(body);
@@ -382,7 +409,8 @@ class ProfileSyncService {
 
       return await HttpHelper.get<List<EnergieProfile>>(
         uri: url,
-        headers: {},
+        // With the sign-in the own profile comes back in full.
+        headers: await identityHeaders(),
         parseResponse: (body) {
           final data = jsonDecode(body);
           if (data['success'] == true && data['profiles'] != null) {

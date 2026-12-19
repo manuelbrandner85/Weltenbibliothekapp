@@ -112,6 +112,8 @@ class CloudflareApiService {
   /// admin headers -- the worker no longer trusts the body flag alone.
   Future<Map<String, String>> _moderationHeaders(bool asAdmin) async {
     final headers = _authedHeaders;
+    // The worker checks ownership against this sign-in.
+    headers.addAll(await identityHeaders());
     if (!asAdmin) return headers;
     try {
       headers.addAll(await AdminAuthService.instance.headers());
@@ -363,7 +365,11 @@ class CloudflareApiService {
       final response = await http
           .post(
             uri,
-            headers: {..._headers, 'Content-Type': 'application/json'},
+            headers: {
+              ..._headers,
+              'Content-Type': 'application/json',
+              ...await identityHeaders(),
+            },
             body: jsonEncode(body),
           )
           .timeout(const Duration(seconds: 15));
@@ -373,6 +379,19 @@ class CloudflareApiService {
         final msg = data['message'] as Map<String, dynamic>? ?? data;
         if (kDebugMode) debugPrint('✅ [Chat] Worker insert OK: ${msg['id']}');
         return msg;
+      }
+
+      // A refusal (too long, blocked, too fast, not signed in) is final:
+      // the message must not slip in through the direct path.
+      if (response.statusCode >= 400 && response.statusCode < 500) {
+        String text = 'Die Nachricht konnte nicht gesendet werden.';
+        try {
+          final data = jsonDecode(response.body);
+          if (data is Map && data['error'] is String) {
+            text = data['error'] as String;
+          }
+        } catch (_) {}
+        throw ChatSendRefused(text, response.statusCode);
       }
 
       // Worker-Fehler: Fallback auf direkten Supabase-Insert
@@ -1837,4 +1856,17 @@ class CloudflareApiService {
       return false;
     }
   }
+}
+
+/// The worker refused a chat message for a reason the person can fix or
+/// has to wait for (too long, blocked, too many at once, sign-in missing).
+/// [message] is the German text from the worker, ready to show.
+class ChatSendRefused implements Exception {
+  ChatSendRefused(this.message, this.statusCode);
+
+  final String message;
+  final int statusCode;
+
+  @override
+  String toString() => message;
 }

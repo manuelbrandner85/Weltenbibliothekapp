@@ -7,7 +7,7 @@ import 'glassmorphism_card.dart';
 import 'premium_icons.dart';
 import 'wb_cached_image.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
-import '../services/media_services.dart'; // Real Tenor API
+import '../services/media_services.dart'; // GIF search via the worker
 
 /// 🎬 VIDEO PREVIEW WIDGET - Video-Vorschau mit Thumbnail
 class VideoPreviewWidget extends StatelessWidget {
@@ -109,6 +109,7 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
   final TextEditingController _searchController = TextEditingController();
   List<Map<String, dynamic>> _gifs = [];
   bool _isLoading = false;
+  String? _error;
   String _selectedCategory = 'Trending';
 
   final List<String> _categories = [
@@ -135,12 +136,17 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
       if (mounted) {
         setState(() {
           _gifs = results;
+          _error = results.isEmpty ? 'Keine GIFs gefunden.' : null;
           _isLoading = false;
         });
       }
-    } catch (e) {
+    } on GifUnavailableException catch (e) {
       if (mounted) {
-        setState(() => _isLoading = false);
+        setState(() {
+          _gifs = [];
+          _error = e.message;
+          _isLoading = false;
+        });
       }
     }
   }
@@ -157,12 +163,17 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
       if (mounted) {
         setState(() {
           _gifs = results;
+          _error = results.isEmpty ? 'Keine GIFs gefunden.' : null;
           _isLoading = false;
         });
       }
-    } catch (e) {
+    } on GifUnavailableException catch (e) {
       if (mounted) {
-        setState(() => _isLoading = false);
+        setState(() {
+          _gifs = [];
+          _error = e.message;
+          _isLoading = false;
+        });
       }
     }
   }
@@ -272,7 +283,20 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
           Expanded(
             child: _isLoading
                 ? const WBLoading()
-                : GridView.builder(
+                : _error != null
+                    ? Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Text(
+                            _error!,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                color: Colors.white.withValues(alpha: 0.8),
+                                fontSize: 15),
+                          ),
+                        ),
+                      )
+                    : GridView.builder(
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 3,

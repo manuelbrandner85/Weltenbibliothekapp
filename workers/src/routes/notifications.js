@@ -1,4 +1,6 @@
 import { findBlacklistedIdentity, getActiveRestrictionScopes, notifyAdmins, resolveProfileUuid } from '../lib/admin-helpers.js';
+import { actorIds, allowed, clampInt, resolveActor } from '../lib/actor.js';
+import { rateLimitKey } from '../../media.mjs';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 
@@ -21,68 +23,67 @@ export async function handleNotificationRoutes(request, env, ctx, url, path, met
         'Authorization': `Bearer ${pubKey}`,
       };
 
-      // Helper: notifications-Filter fuer eine (Invisible)Auth-Identitaet.
-      const notifIdentityFilter = (uid) => String(uid).startsWith('user_')
-        ? `legacy_user_id=eq.${encodeURIComponent(uid)}`
-        : `user_id=eq.${encodeURIComponent(uid)}`;
-
-      // ── DELETE /api/notifications/all?userId=X  (alle loeschen) ──────
-      if (method === 'DELETE' && path === '/api/notifications/all') {
-        const uid = url.searchParams.get('userId');
-        if (!uid) return errorResponse('userId fehlt', 400);
-        await fetch(`${SUPABASE_URL}/rest/v1/notifications?${notifIdentityFilter(uid)}`,
-          { method: 'DELETE', headers: pubHeaders }).catch(() => {});
-        return jsonResponse({ success: true });
+      // The notifications of the verified caller: stored under the profile id,
+      // the token subject or the legacy id bound to the profile. A userId in
+      // the query or body is ignored.
+      const mineFilter = (actor) => {
+        const ors = actorIds(actor).map((id) => `user_id.eq.${id}`);
+        const legacy = actor.profile?.legacy_user_id;
+        if (legacy) ors.push(`legacy_user_id.eq.${encodeURIComponent(JSON.stringify(String(legacy)))}`);
+        return `or=(${ors.join(',')})`;
+      };
+      const handled = (method === 'DELETE' && /^\/api\/notifications\/[^/]+\/?$/.test(path)) ||
+        (method === 'GET' && path === '/api/notifications') ||
+        (method === 'POST' && path === '/api/notifications/mark-read');
+      let actor = null;
+      if (handled) {
+        actor = await resolveActor(request, env);
+        if (!actor) return errorResponse('Bitte melde dich neu an, dann siehst du deine Mitteilungen.', 401, 'auth_required');
       }
 
-      // ── DELETE /api/notifications/:id?userId=X  (eine loeschen) ──────
+      // ── DELETE /api/notifications/all  (alle loeschen) ──────
+      if (method === 'DELETE' && path === '/api/notifications/all') {
+        const r = await fetch(`${SUPABASE_URL}/rest/v1/notifications?${mineFilter(actor)}`,
+          { method: 'DELETE', headers: { ...pubHeaders, 'Prefer': 'return=minimal' } }).catch(() => null);
+        return jsonResponse({ success: !!r?.ok });
+      }
+
+      // ── DELETE /api/notifications/:id  (eine loeschen) ──────
       if (method === 'DELETE' && /^\/api\/notifications\/[^/]+\/?$/.test(path) &&
           path !== '/api/notifications/mark-read') {
         const id = path.split('/')[3];
-        const uid = url.searchParams.get('userId');
-        if (!id || !uid) return errorResponse('id/userId fehlt', 400);
-        // Nur loeschen wenn die Notification der mitgelieferten Identitaet gehoert.
+        if (!id) return errorResponse('id fehlt', 400);
+        // Only deleted when it belongs to the caller.
         const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/notifications?id=eq.${encodeURIComponent(id)}&${notifIdentityFilter(uid)}`,
+          `${SUPABASE_URL}/rest/v1/notifications?id=eq.${encodeURIComponent(id)}&${mineFilter(actor)}`,
           { method: 'DELETE', headers: { ...pubHeaders, 'Prefer': 'return=minimal' } });
         return jsonResponse({ success: res.ok });
       }
 
-      // ── GET /api/notifications?userId=X&unreadOnly=&limit= ───────────
-      // Liest die In-App-Notifications via service_role (umgeht RLS).
-      // KRITISCH fuer InvisibleAuth-User: die haben kein auth.uid(), koennen
-      // die notifications-Tabelle also NICHT direkt via Supabase lesen
-      // (RLS-Policy auth.uid()=user_id schlaegt fehl). Der Worker liefert
-      // die Daten identitaetsgefiltert (user_id ODER legacy_user_id).
+      // ── GET /api/notifications?unreadOnly=&limit= ───────────
       if (method === 'GET' && path === '/api/notifications') {
-        const uid = url.searchParams.get('userId');
-        if (!uid) return errorResponse('userId fehlt', 400);
         const unreadOnly = url.searchParams.get('unreadOnly') === 'true';
-        const limit = Math.min(
-          parseInt(url.searchParams.get('limit') || '100', 10) || 100, 200);
-        let q = `${SUPABASE_URL}/rest/v1/notifications?${notifIdentityFilter(uid)}&order=created_at.desc&limit=${limit}`;
-        if (unreadOnly) q += `&or=(is_read.is.false,is_read.is.null)`;
+        const limit = clampInt(url.searchParams.get('limit'), 100, 1, 200);
+        let q = `${SUPABASE_URL}/rest/v1/notifications?${mineFilter(actor)}&order=created_at.desc&limit=${limit}`;
+        if (unreadOnly) q += `&and=(or(is_read.is.false,is_read.is.null))`;
         const r = await fetch(q, { headers: pubHeaders });
         const rows = r.ok ? await r.json().catch(() => []) : [];
         return jsonResponse({
-          success: true,
+          success: r.ok,
           notifications: Array.isArray(rows) ? rows : [],
         });
       }
 
-      // ── POST /api/notifications/mark-read  { userId, id? } ───────────
+      // ── POST /api/notifications/mark-read  { id? } ───────────
       // id gesetzt -> diese eine; sonst ALLE ungelesenen des Users.
-      // Setzt beide Gelesen-Spalten (is_read + read_at) konsistent.
       if (method === 'POST' && path === '/api/notifications/mark-read') {
         const body = await request.json().catch(() => ({}));
-        const uid = body.userId;
-        if (!uid) return errorResponse('userId fehlt', 400);
         const patch = { is_read: true, read_at: new Date().toISOString() };
-        let target = `${SUPABASE_URL}/rest/v1/notifications?${notifIdentityFilter(uid)}`;
-        if (body.id) {
+        let target = `${SUPABASE_URL}/rest/v1/notifications?${mineFilter(actor)}`;
+        if (body?.id) {
           target += `&id=eq.${encodeURIComponent(body.id)}`;
         } else {
-          target += `&or=(is_read.is.false,is_read.is.null)`;
+          target += `&and=(or(is_read.is.false,is_read.is.null))`;
         }
         const r = await fetch(target, {
           method: 'PATCH',
@@ -97,39 +98,24 @@ export async function handleNotificationRoutes(request, env, ctx, url, path, met
       // Zusaetzlich Blacklist-Vorabpruefung fuer die Registrierung.
       // Query: firstName, lastName [, username, birthDate, birthPlace]
       if (method === 'GET' && path === '/api/account/identity-lookup') {
-        const firstName = (url.searchParams.get('firstName') || '').trim();
-        const lastName = (url.searchParams.get('lastName') || '').trim();
-        const username = (url.searchParams.get('username') || '').trim();
-        const birthDate = (url.searchParams.get('birthDate') || '').trim();
-        const birthPlace = (url.searchParams.get('birthPlace') || '').trim();
+        const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+        if (!(await allowed(env.IDENTITY_LOOKUP_LIMITER, `idl:${rateLimitKey(ip)}`))) {
+          return errorResponse('Zu viele Anfragen. Bitte kurz warten.', 429);
+        }
+        const firstName = (url.searchParams.get('firstName') || '').trim().slice(0, 80);
+        const lastName = (url.searchParams.get('lastName') || '').trim().slice(0, 80);
+        const username = (url.searchParams.get('username') || '').trim().slice(0, 40);
+        const birthDate = (url.searchParams.get('birthDate') || '').trim().slice(0, 20);
+        const birthPlace = (url.searchParams.get('birthPlace') || '').trim().slice(0, 120);
         const fullName = [firstName, lastName].filter(Boolean).join(' ').trim();
 
-        let matchedUsername = null;
-        let matchedWorld = null;
-        if (fullName.length >= 3) {
-          try {
-            // Case-insensitive Exakt-Match auf full_name.
-            const r = await fetch(
-              `${SUPABASE_URL}/rest/v1/profiles?full_name=ilike.${encodeURIComponent(fullName)}` +
-                `&select=username,world&limit=1`,
-              { headers: pubHeaders });
-            if (r.ok) {
-              const rows = await r.json().catch(() => []);
-              if (Array.isArray(rows) && rows.length > 0) {
-                matchedUsername = rows[0].username || null;
-                matchedWorld = rows[0].world || null;
-              }
-            }
-          } catch (_) {}
-        }
-
-        // Blacklist-Check (geloeschte Identitaet).
+        // Only says whether these details belong to a deleted account. It no
+        // longer tells which name or world belongs to a real name.
         let blacklisted = false;
         let reactivationStatus = null;
         if (fullName.length >= 3 || username.length >= 3) {
           const hit = await findBlacklistedIdentity(pubHeaders, {
-            username: username || matchedUsername,
-            fullName, birthDate, birthPlace,
+            username, fullName, birthDate, birthPlace,
           });
           if (hit) {
             blacklisted = true;
@@ -139,8 +125,8 @@ export async function handleNotificationRoutes(request, env, ctx, url, path, met
 
         return jsonResponse({
           success: true,
-          matched_username: matchedUsername,
-          matched_world: matchedWorld,
+          matched_username: null,
+          matched_world: null,
           blacklisted,
           reactivation_status: reactivationStatus,
         });

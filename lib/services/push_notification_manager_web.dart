@@ -28,6 +28,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:web/web.dart' as web;
 
 import '../config/api_config.dart';
+import 'upload_auth.dart';
 
 typedef DeepLinkHandler = void Function(Map<String, dynamic> data);
 
@@ -111,7 +112,10 @@ class PushNotificationManager {
       await http
           .post(
             Uri.parse('${ApiConfig.workerUrl}/api/push/subscribe'),
-            headers: {'Content-Type': 'application/json'},
+            headers: {
+              'Content-Type': 'application/json',
+              ...await identityHeaders(),
+            },
             body: jsonEncode({
               'user_id': uid,
               'platform': 'web',
@@ -225,7 +229,10 @@ class PushNotificationManager {
       await http
           .post(
             Uri.parse('${ApiConfig.workerUrl}/api/push/unsubscribe'),
-            headers: {'Content-Type': 'application/json'},
+            headers: {
+              'Content-Type': 'application/json',
+              ...await identityHeaders(),
+            },
             body: jsonEncode({'user_id': uid}),
           )
           .timeout(const Duration(seconds: 8));

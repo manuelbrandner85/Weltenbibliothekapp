@@ -23,6 +23,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../config/api_config.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import 'upload_auth.dart';
 
 /// Exception mit nutzerlesbarer deutscher Fehlermeldung. Wird von
 /// [AvatarUploadService.uploadAvatarOrThrow] geworfen — Caller kann den Text
@@ -176,6 +177,8 @@ class AvatarUploadService {
           ['jpg', 'jpeg', 'png', 'webp'].contains(ext) ? ext : 'jpg';
       final uri = Uri.parse('${ApiConfig.workerUrl}/api/avatar/upload');
       final request = http.MultipartRequest('POST', uri);
+      // The worker saves the picture for this sign-in only.
+      request.headers.addAll(await identityHeaders());
       request.fields['userId'] = userId;
       request.files.add(http.MultipartFile.fromBytes(
         'file',

@@ -4,9 +4,9 @@
 //   - Antraege stellen: Reaktivierung (nach Loeschung), Einspruch gegen
 //     Sperre, Selbst-Loeschung des eigenen Kontos
 //
-// Alle Endpoints sind oeffentlich (InvisibleAuth-tauglich) und identifizieren
-// den User ueber die mitgelieferte userId/username. Schreiben passiert
-// serverseitig via service_role, streng auf die Identitaet beschraenkt.
+// The notification calls carry the Supabase sign-in (identityHeaders); the
+// worker takes the person only from it and ignores the userId parameter,
+// which stays for older workers. Writing happens on the server.
 
 import 'dart:convert';
 
@@ -14,6 +14,7 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../config/api_config.dart';
+import 'upload_auth.dart';
 
 class AccountService {
   AccountService._();
@@ -30,8 +31,9 @@ class AccountService {
       {required String id, required String userId}) async {
     try {
       final res = await http
-          .delete(_u(
-              '/api/notifications/$id?userId=${Uri.encodeQueryComponent(userId)}'))
+          .delete(
+              _u('/api/notifications/$id?userId=${Uri.encodeQueryComponent(userId)}'),
+              headers: await identityHeaders())
           .timeout(_timeout);
       return res.statusCode >= 200 && res.statusCode < 300;
     } catch (e) {
@@ -44,8 +46,9 @@ class AccountService {
   Future<bool> deleteAllNotifications({required String userId}) async {
     try {
       final res = await http
-          .delete(_u(
-              '/api/notifications/all?userId=${Uri.encodeQueryComponent(userId)}'))
+          .delete(
+              _u('/api/notifications/all?userId=${Uri.encodeQueryComponent(userId)}'),
+              headers: await identityHeaders())
           .timeout(_timeout);
       return res.statusCode >= 200 && res.statusCode < 300;
     } catch (e) {
@@ -67,7 +70,8 @@ class AccountService {
       final res = await http
           .get(
               _u('/api/notifications?userId=${Uri.encodeQueryComponent(userId)}'
-                  '&unreadOnly=$unreadOnly&limit=$limit'))
+                  '&unreadOnly=$unreadOnly&limit=$limit'),
+              headers: await identityHeaders())
           .timeout(_timeout);
       if (res.statusCode < 200 || res.statusCode >= 300) {
         throw Exception('notifications: ${res.statusCode}');
@@ -91,7 +95,10 @@ class AccountService {
       final res = await http
           .post(
             _u('/api/notifications/mark-read'),
-            headers: const {'Content-Type': 'application/json'},
+            headers: {
+              'Content-Type': 'application/json',
+              ...await identityHeaders(),
+            },
             body: jsonEncode({
               'userId': userId,
               if (id != null) 'id': id,
@@ -107,9 +114,9 @@ class AccountService {
 
   // ── Identitaets-Lookup (Auto-Fill Username + Blacklist-Vorabpruefung) ───
 
-  /// Findet zu Vor+Nachname den hinterlegten Username und prueft die
-  /// Loesch-Blacklist. Returns z.B.
-  /// { matched_username, matched_world, blacklisted, reactivation_status }.
+  /// Prueft die Loesch-Blacklist fuer diese Angaben. Returns z.B.
+  /// { blacklisted, reactivation_status }; matched_username/matched_world
+  /// sind immer null (der Server verraet keine Namen zu Klarnamen).
   Future<Map<String, dynamic>> identityLookup({
     required String firstName,
     required String lastName,

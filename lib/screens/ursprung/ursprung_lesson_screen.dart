@@ -32,6 +32,7 @@ import '../../widgets/wb_empty_text.dart';
 import '../../data/ursprung/lektion_videos.dart';
 import '../../data/ursprung/originalakten.dart';
 import '../../widgets/ursprung/original_seiten.dart';
+import '../../services/upload_auth.dart';
 
 /// 🌀 URSPRUNG Lesson Screen
 ///
@@ -186,6 +187,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
             headers: {
               'Content-Type': 'application/json',
               'Accept': 'application/json',
+              ...await identityHeaders(),
             },
             body: jsonEncode({
               'user_id': user.id,

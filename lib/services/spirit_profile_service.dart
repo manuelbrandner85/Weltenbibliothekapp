@@ -23,15 +23,10 @@ class SpiritProfileService {
     if (userId == null) return null;
 
     try {
-      final row = await _db
-          .from('profiles')
-          .select(
-              'full_name, birth_date, birth_time, birth_place, username, avatar_url')
-          .eq('id', userId)
-          .maybeSingle();
-
-      if (row == null) return null;
-      return SpiritProfileData.fromMap(row);
+      // Birth data is readable only through my_profile() (own row).
+      final row = await _db.rpc('my_profile');
+      if (row is! Map) return null;
+      return SpiritProfileData.fromMap(Map<String, dynamic>.from(row));
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ [SpiritProfile] load error: $e');
       return null;
@@ -39,12 +34,14 @@ class SpiritProfileService {
   }
 
   /// Lädt Spirit-Felder eines beliebigen Users (z.B. für Gilden-Mitgliederliste).
+  /// Birth data and real name of other members stay private, so for them
+  /// only the name and picture come back.
   Future<SpiritProfileData?> loadForUser(String userId) async {
+    if (userId == _db.auth.currentUser?.id) return load();
     try {
       final row = await _db
           .from('profiles')
-          .select(
-              'full_name, birth_date, birth_time, birth_place, username, avatar_url')
+          .select('username, avatar_url')
           .eq('id', userId)
           .maybeSingle();
 

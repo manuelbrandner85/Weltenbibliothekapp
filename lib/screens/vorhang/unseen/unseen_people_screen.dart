@@ -501,6 +501,7 @@ class _AskArchiveScreenState extends State<AskArchiveScreen> {
     });
     if (found.isEmpty) return;
     final answer = await FreeApiService.instance.fetchWorkersAI(
+      mode: 'archiv',
       question: 'Frage: $question\n\nEinträge:\n${[
         for (final e in found)
           '${e.title} (${e.sub}): ${e.told} '

@@ -1,4 +1,5 @@
 import { verifyAdminCaller } from '../lib/auth.js';
+import { allowed, clampInt, resolveActor } from '../lib/actor.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { dispatchPushQueue } from '../lib/push.js';
@@ -1372,6 +1373,7 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
     }
 
     // ── LiveKit invite: push notification to selected users ────
+    const INVITE_MAX_TARGETS = 20;
     // POST /api/livekit/invite
     // Body: { from_name, room_name, world, target_user_ids: [...] }
     if (path === '/api/livekit/invite' && method === 'POST') {
@@ -1382,26 +1384,36 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         : { 'apikey': anonKey, 'Authorization': `Bearer ${anonKey}` };
       if (!serviceKey) return errorResponse('SERVICE_ROLE_KEY required', 500);
       try {
-        const body = await request.json().catch(() => ({}));
-        const fromName = (body?.from_name || '').toString();
-        const roomName = (body?.room_name || '').toString().trim();
-        const world = (body?.world || '').toString();
-        const targetIds = Array.isArray(body?.target_user_ids)
-          ? body.target_user_ids
-          : [];
+        // The sender is the verified caller; the shown name comes from the profile.
+        const actor = await resolveActor(request, env);
+        if (!actor) return errorResponse('Bitte melde dich neu an.', 401, 'auth_required');
+        if (!(await allowed(env.INVITE_LIMITER, `inv:${actor.uid}`))) {
+          return errorResponse('Zu viele Einladungen. Bitte kurz warten.', 429);
+        }
+        const body = await request.json().catch(() => null);
+        if (!body || typeof body !== 'object') return errorResponse('Ungültige Anfrage.', 400);
+        const fromName = String(actor.profile?.display_name || actor.username || 'Jemand').slice(0, 60);
+        const roomName = (body?.room_name || '').toString().trim().slice(0, 120);
+        const world = ['materie', 'energie', 'vorhang', 'ursprung'].includes(body?.world) ? body.world : '';
+        const targetIds = [...new Set((Array.isArray(body?.target_user_ids) ? body.target_user_ids : [])
+          .map((id) => String(id || '').trim())
+          .filter((id) => UUID_RE.test(id) || /^user_[0-9a-z_]{4,80}$/i.test(id)))];
         if (!roomName || targetIds.length === 0) {
           return errorResponse('room_name and target_user_ids required', 400);
+        }
+        if (targetIds.length > INVITE_MAX_TARGETS) {
+          return errorResponse(`Höchstens ${INVITE_MAX_TARGETS} Personen auf einmal einladen.`, 400);
         }
         // Build one notification_queue row per target. Mirror send-to-user:
         // legacy 'user_' ids use legacy_user_id, UUIDs use user_id.
         const rows = targetIds.map((id) => {
           const base = {
             title: '🎙️ Live-Einladung',
-            body: `${fromName || 'Jemand'} lädt dich in einen Live-Call ein`,
-            data: { type: 'livekit_invite', room_name: roomName, world, from_name: fromName },
+            body: `${fromName} lädt dich in einen Live-Call ein`,
+            data: { type: 'livekit_invite', room_name: roomName, world, from_name: fromName, from_user_id: actor.uid },
             status: 'pending',
           };
-          return String(id).startsWith('user_')
+          return id.startsWith('user_')
             ? { legacy_user_id: id, ...base }
             : { user_id: id, ...base };
         });
@@ -1414,8 +1426,8 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
           }
         );
         if (!ins.ok) {
-          const txt = await ins.text().catch(() => '');
-          return errorResponse(`Enqueue ${ins.status}: ${txt.slice(0, 200)}`);
+          console.error('livekit invite enqueue', ins.status);
+          return errorResponse('Die Einladung konnte nicht verschickt werden.', 502);
         }
         // Immediate dispatch.
         try {
@@ -1423,7 +1435,8 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         } catch (_) {}
         return jsonResponse({ success: true, invited: targetIds.length });
       } catch (e) {
-        return errorResponse(`livekit invite failed: ${e.message}`);
+        console.error('livekit invite', e?.message);
+        return errorResponse('Die Einladung konnte nicht verschickt werden.', 500);
       }
     }
 
@@ -1433,7 +1446,7 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
     if (path === '/api/users/search' && method === 'GET') {
       try {
         const q = (url.searchParams.get('q') || '').trim();
-        const lim = Math.min(parseInt(url.searchParams.get('limit') || '20', 10), 50);
+        const lim = clampInt(url.searchParams.get('limit'), 20, 1, 50);
         const anonKey = env.SUPABASE_ANON_KEY || '';
         // Search the chosen name too, not only the account name. Characters
         // that PostgREST reads as syntax are dropped from the query.

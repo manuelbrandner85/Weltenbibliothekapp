@@ -27,6 +27,7 @@ import '../config/api_config.dart';
 import 'push_preferences_service.dart';
 import 'raunacht_tagebuch.dart';
 import 'storage_service.dart';
+import 'upload_auth.dart';
 
 typedef DeepLinkHandler = void Function(Map<String, dynamic> data);
 
@@ -454,7 +455,10 @@ class PushNotificationManager with WidgetsBindingObserver {
       final res = await http
           .post(
             Uri.parse('${ApiConfig.workerUrl}/api/push/subscribe'),
-            headers: const {'Content-Type': 'application/json'},
+            headers: {
+              'Content-Type': 'application/json',
+              ...await identityHeaders(),
+            },
             body: json.encode(payload),
           )
           .timeout(const Duration(seconds: 10));
@@ -606,6 +610,7 @@ class PushNotificationManager with WidgetsBindingObserver {
           .get(
             Uri.parse(
                 '${ApiConfig.workerUrl}/api/push/pending?user_id=$userId'),
+            headers: await identityHeaders(),
           )
           .timeout(const Duration(seconds: 10));
       if (res.statusCode != 200) return;
@@ -972,6 +977,7 @@ class PushNotificationManager with WidgetsBindingObserver {
             headers: {
               'Content-Type': 'application/json',
               'Authorization': 'Bearer ${ApiConfig.supabaseAnonKey}',
+              ...await identityHeaders(),
             },
             body: jsonEncode({
               'userId': uid,

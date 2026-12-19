@@ -334,33 +334,21 @@ class ModerationService {
     required String adminToken,
   }) async {
     try {
-      final url = Uri.parse('$_baseUrl/api/moderation/log/$world?limit=$limit');
-
-      return await HttpHelper.get<Map<String, dynamic>>(
-        uri: url,
-        headers: {
-          'Authorization': 'Bearer $adminToken',
-        },
-        parseResponse: (body) {
-          final data = jsonDecode(body) as Map<String, dynamic>;
-          if (data['success'] == true) {
-            if (kDebugMode) {
-              debugPrint('✅ Loaded moderation log: ${data['count']} entries');
-              if (data['is_filtered'] == true) {
-                debugPrint('   (Filtered: Only own actions)');
-              }
-            }
-            return {
-              'success': true,
-              'logs': data['logs'] as List<dynamic>,
-              'count': data['count'],
-              'is_filtered': data['is_filtered'],
-            };
-          } else {
-            throw Exception(data['error'] ?? 'Unknown error');
-          }
-        },
-      );
+      // The worker answers only with admin headers (AdminApiClient).
+      final data = await AdminApiClient.instance.getJson(
+          '/api/moderation/log/${Uri.encodeComponent(world)}?limit=$limit');
+      if (data['success'] != true) {
+        throw Exception(data['error'] ?? 'Unknown error');
+      }
+      if (kDebugMode) {
+        debugPrint('✅ Loaded moderation log: ${data['count']} entries');
+      }
+      return {
+        'success': true,
+        'logs': (data['logs'] as List<dynamic>?) ?? const [],
+        'count': data['count'],
+        'is_filtered': data['is_filtered'],
+      };
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Network error loading moderation log: $e');

@@ -9,44 +9,50 @@ export async function handleStatisticsRoutes(request, env, ctx, url, path, metho
 
     // ── Statistiken ───────────────────────────────────────────
     if (path === '/api/statistics' || path.startsWith('/api/statistics')) {
+      // Real counts from the database. A number that cannot be counted is
+      // null, never an estimate.
+      const realmRaw = url.searchParams.get('realm') || url.searchParams.get('world') || 'materie';
+      const realm = ['materie', 'energie', 'vorhang', 'ursprung'].includes(realmRaw) ? realmRaw : 'materie';
+      const key = env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY || '';
+      const headers = { 'apikey': key, 'Authorization': `Bearer ${key}`, 'Prefer': 'count=exact' };
+      const dayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      const count = async (table, filters) => {
+        try {
+          const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=id${filters}&limit=1`, { headers });
+          if (!r.ok) return null;
+          const total = Number((r.headers.get('content-range') || '').split('/')[1]);
+          return Number.isFinite(total) ? total : null;
+        } catch (_) {
+          return null;
+        }
+      };
       try {
-        const realm = url.searchParams.get('realm') || url.searchParams.get('world') || 'materie';
-        const anonKey = env.SUPABASE_ANON_KEY || '';
-
-        // Artikel zählen
-        const articlesRes = await fetch(
-          `${SUPABASE_URL}/rest/v1/articles?select=id,category&is_published=eq.true&world=eq.${realm}&limit=1000`,
-          { headers: { 'apikey': anonKey, 'Authorization': `Bearer ${anonKey}` } }
-        );
-        const articles = await articlesRes.json().catch(() => []);
-        const safeArticles = Array.isArray(articles) ? articles : [];
-
-        // Kategorien zählen
+        const [totalArticles, newToday, researchSessions, bookmarkedTopics, sharedFindings, activeUsers, catRes] =
+          await Promise.all([
+            count('articles', `&is_published=eq.true&world=eq.${realm}`),
+            count('articles', `&is_published=eq.true&world=eq.${realm}&created_at=gte.${dayAgo}`),
+            count('research_documents', ''),
+            count('bookmarks', ''),
+            count('shared_investigations', ''),
+            count('profiles', `&last_seen_at=gte.${dayAgo}`),
+            fetch(`${SUPABASE_URL}/rest/v1/articles?select=category&is_published=eq.true&world=eq.${realm}&limit=1000`,
+              { headers: { 'apikey': key, 'Authorization': `Bearer ${key}` } }).catch(() => null),
+          ]);
         const categoryCounts = {};
-        safeArticles.forEach(a => {
+        const cats = catRes && catRes.ok ? await catRes.json().catch(() => []) : [];
+        for (const a of Array.isArray(cats) ? cats : []) {
           const cat = a.category || 'allgemein';
           categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
-        });
-
-        const now = new Date();
-        const dayAgo = new Date(now - 24 * 60 * 60 * 1000).toISOString();
-        const newToday = safeArticles.filter(a => a.created_at && a.created_at > dayAgo).length;
-
+        }
         return jsonResponse({
           statistics: {
-            totalArticles: safeArticles.length,
-            researchSessions: Math.floor(safeArticles.length / 2),
-            bookmarkedTopics: Math.floor(safeArticles.length / 3),
-            sharedFindings: Math.floor(safeArticles.length / 4),
-            activeUsers: Math.floor(safeArticles.length * 1.5),
-            newToday,
+            totalArticles, researchSessions, bookmarkedTopics, sharedFindings, activeUsers, newToday,
             categoryCounts,
           },
         });
       } catch (e) {
-        return jsonResponse({
-          statistics: { totalArticles: 0, researchSessions: 0, bookmarkedTopics: 0, sharedFindings: 0, activeUsers: 0, newToday: 0 },
-        });
+        console.error('statistics', e?.message);
+        return errorResponse('Die Zahlen sind gerade nicht abrufbar.', 503);
       }
     }
 

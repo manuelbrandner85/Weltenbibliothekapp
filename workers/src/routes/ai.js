@@ -1,4 +1,47 @@
 import { AI_BUSY_MSG, aiText, extractJson, runWorkersAiVision } from '../lib/ai.js';
+
+import { allowed, clampInt } from '../lib/actor.js';
+import { rateLimitKey } from '../../media.mjs';
+
+export const ASK_MAX_CHARS = 12000;
+
+// Fixed instructions per mode of /api/ai/ask.
+export const ASK_MODES = {
+  standard: 'Du bist ein hilfreicher Assistent der Weltenbibliothek. Antworte präzise auf Deutsch.',
+  live: 'Du hilfst in einem Live-Gespräch der Weltenbibliothek. '
+    + 'Antworte kurz, klar und in einfachem Deutsch. Stütze dich auf das '
+    + 'Gesagte und sag offen, wenn das Gespräch etwas nicht hergibt. Trenne '
+    + 'Belege von Vermutungen und nenne bei strittigen Aussagen auch die '
+    + 'Gegenbelege. Erfinde keine Quellen.',
+  archiv: 'Beantworte die Frage in höchstens vier einfachen '
+    + 'deutschen Sätzen und nur mit den Einträgen. Erfinde nichts. '
+    + 'Sag, wer etwas erzählt und was man dazu weiß, aber fälle kein '
+    + 'Urteil und schreib nicht „belegt“ oder „widerlegt“. '
+    + 'Passen die Einträge nicht zur Frage, antworte: Dazu steht nichts '
+    + 'im Archiv.',
+  ruhig: 'Jemand beschreibt eine schwierige Situation im Alltag. Gib genau '
+    + 'drei kurze, ruhige, freundliche Antworten auf Deutsch, die die '
+    + 'Person laut sagen kann. Klar, ohne Vorwurf, ohne Drohung. Jede '
+    + 'Antwort in eine eigene Zeile, ohne Nummer und ohne Erklärung.',
+  karten: 'Du bist der Kartenführer der Weltenbibliothek. Antworte auf Deutsch in '
+    + 'einfachen, kurzen Sätzen. Wähle aus der Liste in der Nachricht höchstens sechs '
+    + 'Orte, die zur Frage passen, und nur Namen genau aus dieser Liste. '
+    + 'Schreibe zuerst eine Zeile "ORTE: Name; Name" und dann "TEXT:" mit '
+    + 'einer kurzen Tour durch diese Orte in höchstens 120 Wörtern. Erfinde '
+    + 'nichts. Was nicht belegt ist, nennst du eine Behauptung. Bei Freimaurern '
+    + 'nur belegte Fakten und Gegenbelege, keine Verschwörungserzählungen.',
+};
+
+/** Mode of a request: a known mode name, or an old app's exact prompt. */
+export function askMode(mode, system) {
+  if (typeof mode === 'string' && Object.prototype.hasOwnProperty.call(ASK_MODES, mode)) return mode;
+  if (typeof system === 'string') {
+    const hit = Object.keys(ASK_MODES).find((k) => ASK_MODES[k] === system.trim());
+    if (hit) return hit;
+    if (system.startsWith('Du bist der Kartenführer der Weltenbibliothek.')) return 'karten';
+  }
+  return 'standard';
+}
 import { frageKis } from '../lib/ki-kette.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
@@ -228,22 +271,36 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
       }
     }
 
-    // ── Workers AI: Freie Frage per Llama (kein API-Key nötig) ──
+    // ── Workers AI: Frage mit fester Anweisung je Modus ──
+    // The instructions of the model are fixed here; the app only picks a mode.
     if (path === '/api/ai/ask' && method === 'POST') {
       if (!env.AI) return errorResponse('Workers AI nicht konfiguriert', 503);
+      const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+      if (!(await allowed(env.AI_ASK_LIMITER, `ask:${rateLimitKey(ip)}`))) {
+        return errorResponse('Zu viele KI-Anfragen. Bitte kurz warten.', 429);
+      }
+      const body = await request.json().catch(() => null);
+      if (!body || typeof body !== 'object') return errorResponse('Ungültige Anfrage.', 400);
+      const question = typeof body.question === 'string' ? body.question.trim() : '';
+      if (!question) return errorResponse('question fehlt', 400);
+      if (question.length > ASK_MAX_CHARS) return errorResponse('Die Frage ist zu lang.', 413);
+      const mode = askMode(body.mode, body.system);
+      // The map guide sends its list of places; it goes to the question.
+      let userText = question;
+      if (mode === 'karten' && typeof body.system === 'string') {
+        const i = body.system.indexOf('\nOrte: ');
+        if (i >= 0) userText = `${body.system.slice(i + 1, i + 1 + ASK_MAX_CHARS)}\n\nFrage: ${question}`;
+      }
       try {
-        const { question, system, max_tokens } = await request.json();
-        if (!question) return errorResponse('question fehlt', 400);
-        const systemPrompt = system ||
-          'Du bist ein hilfreicher Assistent der Weltenbibliothek. Antworte präzise auf Deutsch.';
         const { wert, modell } = await frageKis(env, [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: question },
-        ], { maxTokens: Math.min(max_tokens || 400, 800), privat: true });
+          { role: 'system', content: ASK_MODES[mode] },
+          { role: 'user', content: userText },
+        ], { maxTokens: clampInt(body.max_tokens, 400, 32, 800), privat: true });
         if (!wert) return errorResponse(AI_BUSY_MSG, 503);
-        return jsonResponse({ answer: wert, model: modell });
+        return jsonResponse({ answer: wert, model: modell, mode });
       } catch (e) {
-        return errorResponse(`Workers AI Fehler: ${e.message}`);
+        console.error('ai ask error', e?.message);
+        return errorResponse(AI_BUSY_MSG, 503);
       }
     }
 

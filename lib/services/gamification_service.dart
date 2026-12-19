@@ -10,6 +10,7 @@ import '../utils/calendar_days.dart';
 import 'haptic_service.dart';
 import 'sqlite_storage_service.dart';
 import 'points_service.dart';
+import 'upload_auth.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 🎮 OCTALYSIS GAMIFICATION SERVICE
@@ -1396,7 +1397,7 @@ class GamificationService {
         await _client
             .post(
               Uri.parse('$_baseUrl/api/gamification/draw-card'),
-              headers: _headers,
+              headers: {..._headers, ...await identityHeaders()},
               body: jsonEncode({
                 'userId': _userId,
                 'cardType': card.type.name,

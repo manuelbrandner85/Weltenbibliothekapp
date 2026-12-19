@@ -228,7 +228,11 @@ class _KartenFuehrerBlattState extends State<KartenFuehrerBlatt> {
     try {
       roh = await (widget.ki ??
           (f, a) => FreeApiService.instance
-              .fetchWorkersAI(question: f, systemPrompt: a, maxTokens: 500))(
+              .fetchWorkersAI(
+                  question: f,
+                  systemPrompt: a,
+                  maxTokens: 500,
+                  mode: 'karten'))(
         frage,
         anweisung,
       );

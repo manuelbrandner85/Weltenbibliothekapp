@@ -214,17 +214,25 @@ class SupabaseProfileService {
     final userId = supabase.auth.currentUser?.id;
     if (userId == null) return null;
 
-    final response =
-        await supabase.from('profiles').select().eq('id', userId).maybeSingle();
-
-    return response;
+    // Private columns (real name, birth data) are readable only through
+    // my_profile(), which returns the caller's own row.
+    final response = await supabase.rpc('my_profile');
+    if (response is Map) return Map<String, dynamic>.from(response);
+    return null;
   }
 
-  /// Profil nach ID laden.
+  /// Columns of another member's profile that may be shown to everyone.
+  static const publicProfileColumns =
+      'id,username,display_name,avatar_url,avatar_emoji,bio,world,role,xp,'
+      'created_at,last_seen_at,is_banned';
+
+  /// Profil nach ID laden (only the public columns; the own profile in full
+  /// via [getMyProfile]).
   Future<Map<String, dynamic>?> getProfile(String userId) async {
+    if (userId == supabase.auth.currentUser?.id) return getMyProfile();
     return await supabase
         .from('profiles')
-        .select()
+        .select(publicProfileColumns)
         .eq('id', userId)
         .maybeSingle();
   }

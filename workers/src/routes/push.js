@@ -1,5 +1,6 @@
 import { logAudit } from '../lib/admin-helpers.js';
 import { requireAdmin } from '../lib/auth.js';
+import { actorIds, resolveActor } from '../lib/actor.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { dispatchPushQueue } from '../lib/push.js';
@@ -53,18 +54,21 @@ export async function handlePushRoutes(request, env, ctx, url, path, method) {
         ? await request.json().catch(() => ({}))
         : {};
 
-      // POST /api/push/subscribe
+      // POST /api/push/subscribe -- the subscription belongs to the verified caller.
       if (method === 'POST' && (path.endsWith('/subscribe') || path.endsWith('/register'))) {
-        const userId = body?.user_id || body?.userId;
-        if (!userId) return errorResponse('user_id required', 400);
+        const actor = await resolveActor(request, env);
+        if (!actor) return errorResponse('Bitte melde dich neu an, dann klappen Benachrichtigungen.', 401, 'auth_required');
+        const userId = actor.profileId || actor.uid;
+        const str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+        const fcmToken = str(body?.fcm_token, 4096) || null;
         const row = {
           user_id: userId,
-          endpoint: body?.endpoint || body?.fcm_token || `local-${userId}`,
-          p256dh: body?.keys?.p256dh || '',
-          auth_key: body?.keys?.auth || '',
-          platform: body?.platform || 'android',
-          fcm_token: body?.fcm_token || null,
-          device_info: body?.device_info || {},
+          endpoint: str(body?.endpoint, 2048) || fcmToken || `local-${userId}`,
+          p256dh: str(body?.keys?.p256dh, 512),
+          auth_key: str(body?.keys?.auth, 512),
+          platform: ['android', 'ios', 'web'].includes(body?.platform) ? body.platform : 'android',
+          fcm_token: fcmToken,
+          device_info: body?.device_info && typeof body.device_info === 'object' ? body.device_info : {},
           is_active: true,
           updated_at: new Date().toISOString(),
         };
@@ -82,20 +86,23 @@ export async function handlePushRoutes(request, env, ctx, url, path, method) {
             }
           );
           const data = await res.json().catch(() => ({}));
-          return jsonResponse({ success: res.ok, subscription: Array.isArray(data) ? data[0] : data }, res.ok ? 201 : 500);
+          return jsonResponse({ success: res.ok, subscription: Array.isArray(data) ? data[0] : data }, res.ok ? 201 : 502);
         } catch (e) {
-          return errorResponse(`Subscribe failed: ${e.message}`);
+          console.error('push subscribe', e?.message);
+          return errorResponse('Benachrichtigungen konnten nicht eingeschaltet werden.', 502);
         }
       }
 
       // POST /api/push/unsubscribe  oder  DELETE /api/push/unsubscribe/:userId
+      // Only the caller's own subscriptions are switched off.
       if ((method === 'POST' && path.endsWith('/unsubscribe')) ||
           (method === 'DELETE' && path.includes('/unsubscribe/'))) {
-        const userId = body?.user_id || body?.userId || path.split('/').pop();
-        if (!userId) return errorResponse('user_id required', 400);
+        const actor = await resolveActor(request, env);
+        if (!actor) return errorResponse('Bitte melde dich neu an.', 401, 'auth_required');
+        const ids = actorIds(actor);
         try {
           const res = await fetch(
-            `${SUPABASE_URL}/rest/v1/push_subscriptions?user_id=eq.${encodeURIComponent(userId)}`,
+            `${SUPABASE_URL}/rest/v1/push_subscriptions?user_id=in.(${ids.join(',')})`,
             {
               method: 'PATCH',
               headers: { ...pushAuth, 'Content-Type': 'application/json' },
@@ -104,25 +111,24 @@ export async function handlePushRoutes(request, env, ctx, url, path, method) {
           );
           return jsonResponse({ success: res.ok });
         } catch (e) {
-          return errorResponse(`Unsubscribe failed: ${e.message}`);
+          console.error('push unsubscribe', e?.message);
+          return errorResponse('Benachrichtigungen konnten nicht ausgeschaltet werden.', 502);
         }
       }
 
-      // GET /api/push/pending?user_id=UUID_or_legacy_id
-      // Supports both UUID users and InvisibleAuth legacy_user_id ("user_<ts>_<rand>").
+      // GET /api/push/pending -- pending notifications of the verified caller
+      // (profile id, token subject or the bound legacy id), only those due now.
       if (method === 'GET' && path.includes('/pending')) {
-        const userId = url.searchParams.get('user_id') || path.split('/').pop();
-        if (!userId || userId === 'pending') {
-          return jsonResponse({ notifications: [], count: 0 });
-        }
+        const actor = await resolveActor(request, env);
+        if (!actor) return jsonResponse({ notifications: [], count: 0 }, 401);
         try {
-          // Legacy IDs start with "user_" and go in the legacy_user_id column.
-          const isLegacy = String(userId).startsWith('user_');
-          const filter = isLegacy
-            ? `legacy_user_id=eq.${encodeURIComponent(userId)}`
-            : `user_id=eq.${encodeURIComponent(userId)}`;
+          const ors = actorIds(actor).map((id) => `user_id.eq.${id}`);
+          const legacy = actor.profile?.legacy_user_id;
+          if (legacy) ors.push(`legacy_user_id.eq.${encodeURIComponent(JSON.stringify(String(legacy)))}`);
+          const nowIso = new Date().toISOString();
           const fetchRes = await fetch(
-            `${SUPABASE_URL}/rest/v1/notification_queue?${filter}&status=eq.pending&select=*&order=created_at.asc&limit=50`,
+            `${SUPABASE_URL}/rest/v1/notification_queue?or=(${ors.join(',')})&status=eq.pending` +
+              `&and=(or(scheduled_at.is.null,scheduled_at.lte.${nowIso}))&select=*&order=created_at.asc&limit=50`,
             { headers: pushAuth }
           );
           const rows = await fetchRes.json().catch(() => []);
@@ -140,7 +146,8 @@ export async function handlePushRoutes(request, env, ctx, url, path, method) {
           }
           return jsonResponse({ notifications: list, count: list.length });
         } catch (e) {
-          return errorResponse(`Pending fetch failed: ${e.message}`);
+          console.error('push pending', e?.message);
+          return jsonResponse({ notifications: [], count: 0 }, 502);
         }
       }
 

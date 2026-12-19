@@ -579,7 +579,10 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
         try {
           const rawUserId = path.split('/')[4];
           if (!rawUserId) return errorResponse('userId fehlt', 400);
-          const userId = await resolveProfileUuid(rawUserId, svcHeaders) ?? rawUserId;
+          // Only for people of a lower rank, as for the ban itself.
+          const target = await checkOutranks(caller, rawUserId, svcHeaders);
+          if (target.error) return errorResponse(target.error.message, target.error.status, 'insufficient_privilege');
+          const userId = target.profileId;
           const res = await fetch(
             `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`,
             {
@@ -632,7 +635,17 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
           const durationH = Math.max(1, Math.min(8760, Number(body?.duration_h) || 24));
           const expiresAt = new Date(Date.now() + durationH * 3600 * 1000).toISOString();
 
-          fetch(`${SUPABASE_URL}/rest/v1/admin_mutes`, {
+          // The chat reads profiles.muted_until; without it the mute had no effect.
+          const muteRes = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`, {
+            method: 'PATCH',
+            headers: { ...svcHeaders, 'Prefer': 'return=representation' },
+            body: JSON.stringify({ muted_until: expiresAt }),
+          }).catch(() => null);
+          const muted = muteRes && muteRes.ok ? await muteRes.json().catch(() => []) : null;
+          if (!muted) return errorResponse('Stummschalten hat nicht geklappt.', 502);
+          if (muted.length === 0) return errorResponse('User nicht gefunden', 404);
+
+          await fetch(`${SUPABASE_URL}/rest/v1/admin_mutes`, {
             method: 'POST',
             headers: { ...svcHeaders, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
             body: JSON.stringify({
@@ -664,8 +677,16 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
         try {
           const rawUserId = path.split('/')[4];
           if (!rawUserId) return errorResponse('userId fehlt', 400);
-          const userId = await resolveProfileUuid(rawUserId, svcHeaders) ?? rawUserId;
-          fetch(`${SUPABASE_URL}/rest/v1/admin_mutes?user_id=eq.${encodeURIComponent(userId)}`, {
+          const target = await checkOutranks(caller, rawUserId, svcHeaders);
+          if (target.error) return errorResponse(target.error.message, target.error.status, 'insufficient_privilege');
+          const userId = target.profileId;
+          const unmuteRes = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`, {
+            method: 'PATCH',
+            headers: svcHeaders,
+            body: JSON.stringify({ muted_until: null }),
+          }).catch(() => null);
+          if (!unmuteRes || !unmuteRes.ok) return errorResponse('Stummschaltung aufheben hat nicht geklappt.', 502);
+          await fetch(`${SUPABASE_URL}/rest/v1/admin_mutes?user_id=eq.${encodeURIComponent(userId)}`, {
             method: 'DELETE',
             headers: svcHeaders,
           }).catch(() => {});

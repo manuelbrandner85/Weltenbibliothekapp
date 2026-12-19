@@ -118,6 +118,48 @@ type         = "ratelimit"
 namespace_id = "1023"
 simple       = { limit = 5, period = 60 }
 
+# Chat messages per signed-in person and minute.
+[[unsafe.bindings]]
+name         = "CHAT_SEND_LIMITER"
+type         = "ratelimit"
+namespace_id = "1041"
+simple       = { limit = 30, period = 60 }
+
+# AI questions (/api/ai/ask and the AI gateway) per IP address and minute.
+[[unsafe.bindings]]
+name         = "AI_ASK_LIMITER"
+type         = "ratelimit"
+namespace_id = "1042"
+simple       = { limit = 12, period = 60 }
+
+# Identity look-up before sign-up per IP address and minute.
+[[unsafe.bindings]]
+name         = "IDENTITY_LOOKUP_LIMITER"
+type         = "ratelimit"
+namespace_id = "1043"
+simple       = { limit = 10, period = 60 }
+
+# Voice room joins per signed-in person and minute.
+[[unsafe.bindings]]
+name         = "VOICE_JOIN_LIMITER"
+type         = "ratelimit"
+namespace_id = "1044"
+simple       = { limit = 10, period = 60 }
+
+# Live call invitations per signed-in person and minute.
+[[unsafe.bindings]]
+name         = "INVITE_LIMITER"
+type         = "ratelimit"
+namespace_id = "1045"
+simple       = { limit = 10, period = 60 }
+
+# GIF searches per IP address and minute.
+[[unsafe.bindings]]
+name         = "GIF_LIMITER"
+type         = "ratelimit"
+namespace_id = "1046"
+simple       = { limit = 60, period = 60 }
+
 # ⏰ Cron Trigger — Dispatcher drained notification_queue alle 5 Min an FCM.
 # Frequenz: */5 statt jede Minute → 288/Tag statt 1440/Tag, schont Workers
 # Free-Plan-Quota (100k/Tag). Notification-Latenz: Worst Case 5 Min,

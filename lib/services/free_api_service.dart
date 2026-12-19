@@ -748,6 +748,10 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
     required String question,
     String? systemPrompt,
     int maxTokens = 400,
+    // Fixed server instruction set: standard, live, archiv, ruhig, karten.
+    // The server uses its own instructions for the mode; [systemPrompt]
+    // only helps older servers.
+    String? mode,
   }) async {
     final uri = Uri.parse('$_workerBase/api/ai/ask');
     try {
@@ -758,6 +762,7 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
             body: jsonEncode({
               'question': question,
               if (systemPrompt != null) 'system': systemPrompt,
+              if (mode != null) 'mode': mode,
               'max_tokens': maxTokens,
             }),
           )
