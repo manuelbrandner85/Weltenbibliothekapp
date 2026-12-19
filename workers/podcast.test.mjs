@@ -129,14 +129,17 @@ test('own voice may speak alone, made-up voices never', () => {
   assert.deepEqual(waehleSprecher(['Manuel']), ['Manuel']);
   assert.deepEqual(waehleSprecher(['Trendonix']), ['Trendonix']);
   assert.deepEqual(waehleSprecher(['Lena']), ['Lena', 'Jonas']);
-  assert.deepEqual(waehleSprecher(['Manuel', 'Trendonix']), ['Manuel', 'Trendonix']);
+  // Same voice under two names: never both in one episode.
+  assert.deepEqual(waehleSprecher(['Manuel', 'Trendonix']), ['Manuel']);
+  assert.deepEqual(waehleSprecher(['Trendonix', 'Lena', 'Manuel']), ['Trendonix', 'Lena']);
+  assert.deepEqual(waehleSprecher(['Manuel', 'Jonas', 'Mira']), ['Manuel', 'Jonas', 'Mira']);
   for (const n of EIGENE_STIMMEN) assert.ok(SPRECHER.includes(n));
 });
 
 test('one speaker always tells, two never use the telling format', () => {
   assert.equal(passendesFormat('interview', ['Manuel']), 'erzaehlung');
-  assert.equal(passendesFormat('erzaehlung', ['Manuel', 'Trendonix']), 'gespraech');
-  assert.equal(passendesFormat('pro_contra', ['Manuel', 'Trendonix']), 'pro_contra');
+  assert.equal(passendesFormat('erzaehlung', ['Manuel', 'Lena']), 'gespraech');
+  assert.equal(passendesFormat('pro_contra', ['Trendonix', 'Paul']), 'pro_contra');
 });
 
 test('script request for one speaker has no empty second name', () => {
