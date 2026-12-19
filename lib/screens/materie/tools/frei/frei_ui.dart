@@ -89,7 +89,8 @@ class FreiKarte extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: rand ?? kFreiRand),
         ),
-        child: child,
+        // Own Material so list tiles and buttons show their ink on the card.
+        child: Material(type: MaterialType.transparency, child: child),
       );
 }
 

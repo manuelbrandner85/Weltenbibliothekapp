@@ -23,26 +23,30 @@ void main() {
 
   test('only the prefix is sent, never the password or the full hash',
       () async {
+    const pw = 'Mondlicht-Kater-77';
+    const hash = 'EE0EFFC2DBAC3A93B77438E06CAFF3A8D388EB88';
     final gesendet = <http.Request>[];
     final client = MockClient((r) async {
       gesendet.add(r);
       return http.Response(
-          '1E4C9B93F3F0682250B6CF8331B7EE68FD8:42\r\n'
+          '${hash.substring(5)}:42\r\n'
           '0000000000000000000000000000000000A:0',
           200);
     });
-    final n = await PasswortCheck(client: client).pruefen('password');
+    expect(sha1Hex(pw), hash);
+    final n = await PasswortCheck(client: client).pruefen(pw);
     expect(n, 42);
     expect(gesendet, hasLength(1));
     final r = gesendet.single;
     expect(r.method, 'GET');
     expect(r.url.host, 'api.pwnedpasswords.com');
-    expect(r.url.path, '/range/5BAA6');
+    expect(r.url.path, '/range/EE0EF');
     expect(r.url.query, isEmpty);
     expect(r.body, isEmpty);
     final alles = '${r.url} ${r.headers}';
-    expect(alles.contains('password'), isFalse);
-    expect(alles.contains('1E4C9B93F3F0682250B6CF8331B7EE68FD8'), isFalse);
+    expect(alles.contains(pw), isFalse);
+    expect(alles.contains(hash.substring(5)), isFalse);
+    expect(alles.contains(hash), isFalse);
     expect(r.headers['Add-Padding'], 'true');
   });
 

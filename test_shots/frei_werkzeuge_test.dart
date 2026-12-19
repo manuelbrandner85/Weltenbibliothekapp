@@ -4,6 +4,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:weltenbibliothek/screens/materie/tools/frei/bildwerkstatt_tools.dart';
 import 'package:weltenbibliothek/screens/materie/tools/frei/film_tool.dart';
 import 'package:weltenbibliothek/screens/materie/tools/frei/frei_lesen_screens.dart';
@@ -14,6 +15,7 @@ import 'package:weltenbibliothek/screens/materie/tools/frei/rechner_tool.dart';
 import 'package:weltenbibliothek/screens/materie/tools/osint_tools_hub.dart';
 import 'package:weltenbibliothek/services/frei/bild_werkzeuge.dart';
 
+import 'werkstatt/inter_asset.dart';
 import 'werkstatt/shot.dart';
 
 /// A calm sky with a dark round stone on a bar, drawn in code.
@@ -43,7 +45,11 @@ Rgba _beispielFoto() {
 }
 
 void main() {
-  setUpAll(werkstattSetUp);
+  setUpAll(() async {
+    GoogleFonts.config.allowRuntimeFetching = false;
+    await werkstattSetUp();
+    await interAlsAsset();
+  });
 
   testWidgets('hub with the new tiles', (tester) async {
     await werkstattShot(tester, 'werkzeuge_hub', const OsintToolsHub(),
