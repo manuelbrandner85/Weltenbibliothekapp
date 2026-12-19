@@ -208,6 +208,18 @@ class _TopBar extends StatelessWidget {
                         // ── Teilen ────────────────────────────────────────
                         // ── Gemeinsam (per world) ─────────────────────────
                         const _MoreSectionHeader('Gemeinsam'),
+                        for (final tool in _showTools)
+                          _MoreOptionTile(
+                            icon: tool.$2,
+                            title: tool.$3,
+                            subtitle: tool.$4,
+                            active: false,
+                            accent: accent,
+                            onTap: () {
+                              Navigator.pop(ctx);
+                              onTool(tool.$1);
+                            },
+                          ),
                         for (final tool in _worldTools())
                           _MoreOptionTile(
                             icon: tool.$2,
@@ -458,6 +470,22 @@ class _TopBar extends StatelessWidget {
       ),
     );
   }
+
+  /// Show tools of every world (questions and quiz).
+  static const _showTools = [
+    (
+      'fragen',
+      Icons.forum_rounded,
+      'Fragerunde',
+      'Fragen stellen; wer leitet, blendet sie für alle ein',
+    ),
+    (
+      'quiz',
+      Icons.emoji_events_rounded,
+      'Live-Quiz',
+      'Quizfrage mit Zeitlimit und Punkten',
+    ),
+  ];
 
   /// (tool, icon, title, subtitle) of the shared tools of this world.
   List<(String, IconData, String, String)> _worldTools() => switch (world) {
