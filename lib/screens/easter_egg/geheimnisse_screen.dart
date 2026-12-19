@@ -363,17 +363,20 @@ class _StufeKarte extends StatelessWidget {
           ),
           if (offen)
             for (final t in tueren)
-              Material(type: MaterialType.transparency, child: ListTile(
-                leading: Icon(t.icon, color: _gold),
-                title: Text(t.titel,
-                    style: const TextStyle(color: Colors.white, fontSize: 15)),
-                subtitle: Text(t.unter,
-                    style:
-                        const TextStyle(color: Colors.white54, fontSize: 13)),
-                trailing:
-                    const Icon(Icons.chevron_right, color: Colors.white38),
-                onTap: t.onTap,
-              ))
+              Material(
+                  type: MaterialType.transparency,
+                  child: ListTile(
+                    leading: Icon(t.icon, color: _gold),
+                    title: Text(t.titel,
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 15)),
+                    subtitle: Text(t.unter,
+                        style: const TextStyle(
+                            color: Colors.white54, fontSize: 13)),
+                    trailing:
+                        const Icon(Icons.chevron_right, color: Colors.white38),
+                    onTap: t.onTap,
+                  ))
           else
             Padding(
               padding: const EdgeInsets.fromLTRB(14, 4, 14, 14),
@@ -419,22 +422,24 @@ class _WeltGeheimnis extends StatelessWidget {
         border: Border.all(
             color: offen ? _gold.withValues(alpha: 0.4) : Colors.white10),
       ),
-      child: Material(type: MaterialType.transparency, child: ListTile(
-        leading: Icon(offen ? Icons.lock_open_rounded : Icons.lock_rounded,
-            color: offen ? _gold : Colors.white38),
-        title: Text(offen ? original.item.title : 'Siegel der $welt',
-            style: const TextStyle(color: Colors.white, fontSize: 15)),
-        subtitle: Text(
-          offen
-              ? '$welt · ${original.jahr}'
-              : '$punkte von $weltGeheimnisPunkte Punkten in $welt',
-          style: const TextStyle(color: Colors.white54, fontSize: 13),
-        ),
-        trailing: offen
-            ? const Icon(Icons.chevron_right, color: Colors.white38)
-            : null,
-        onTap: offen ? onOpen : null,
-      )),
+      child: Material(
+          type: MaterialType.transparency,
+          child: ListTile(
+            leading: Icon(offen ? Icons.lock_open_rounded : Icons.lock_rounded,
+                color: offen ? _gold : Colors.white38),
+            title: Text(offen ? original.item.title : 'Siegel der $welt',
+                style: const TextStyle(color: Colors.white, fontSize: 15)),
+            subtitle: Text(
+              offen
+                  ? '$welt · ${original.jahr}'
+                  : '$punkte von $weltGeheimnisPunkte Punkten in $welt',
+              style: const TextStyle(color: Colors.white54, fontSize: 13),
+            ),
+            trailing: offen
+                ? const Icon(Icons.chevron_right, color: Colors.white38)
+                : null,
+            onTap: offen ? onOpen : null,
+          )),
     );
   }
 }
