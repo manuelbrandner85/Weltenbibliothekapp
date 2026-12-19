@@ -269,9 +269,8 @@ class ChatMessageBubble extends StatelessWidget {
     final status = _status();
 
     // Inside a picture bubble the name and the quote keep the text inset.
-    final inset = isImage
-        ? const EdgeInsets.fromLTRB(8, 4, 8, 0)
-        : EdgeInsets.zero;
+    final inset =
+        isImage ? const EdgeInsets.fromLTRB(8, 4, 8, 0) : EdgeInsets.zero;
     final children = <Widget>[
       if (!own && !grouped)
         Padding(padding: inset, child: _nameLine(name, senderId)),

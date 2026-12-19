@@ -49,8 +49,7 @@ class ChatIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null;
-    final glyph = child ??
-        Icon(icon, size: size, color: color ?? secondary);
+    final glyph = child ?? Icon(icon, size: size, color: color ?? secondary);
     final visual = fill == null
         ? glyph
         : AnimatedContainer(

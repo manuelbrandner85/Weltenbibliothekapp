@@ -1813,8 +1813,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
             child: _buildEnhancedMessageBubble(msg),
           ),
 
-        if (!isEditing &&
-            ChatReactionsBar.sortedOf(msg).isNotEmpty)
+        if (!isEditing && ChatReactionsBar.sortedOf(msg).isNotEmpty)
           Padding(
             padding: under.copyWith(top: 4),
             child: ChatReactionsBar(
@@ -2659,8 +2658,8 @@ class _EmptyChat extends StatelessWidget {
                     color: Color.alphaBlend(
                         style.accent.withValues(alpha: 0.16),
                         style.pageTone.withValues(alpha: 0.85)),
-                    border: Border.all(
-                        color: style.accent.withValues(alpha: 0.45)),
+                    border:
+                        Border.all(color: style.accent.withValues(alpha: 0.45)),
                   ),
                   child: Icon(Icons.forum_outlined,
                       size: 28, color: style.nameColor),
