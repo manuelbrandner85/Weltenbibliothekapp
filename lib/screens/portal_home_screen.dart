@@ -39,6 +39,7 @@ import 'easter_egg/geheimnisse_screen.dart';
 import 'easter_egg/time_capsule_screen.dart';
 import 'easter_egg/easter_egg_unlock.dart';
 import 'easter_egg/hidden_facts_screen.dart';
+import 'mein_wissen/mein_wissen_screen.dart';
 
 import '../services/storage_service.dart';
 import '../widgets/global_search_sheet.dart';
@@ -1024,6 +1025,13 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
         label: 'Suche',
         color: const Color(0xFF6395FF),
         onTap: () => GlobalSearchSheet.open(context),
+      ),
+      _QuickAccessItem(
+        icon: Icons.auto_stories_rounded,
+        label: 'Mein Wissen',
+        color: const Color(0xFFEBBE3A),
+        onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const MeinWissenScreen())),
       ),
       _QuickAccessItem(
         icon: Icons.emoji_events_rounded,

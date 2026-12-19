@@ -369,6 +369,17 @@ class BuecherService {
     return ids;
   }
 
+  /// Bytes the stored text of one book takes on this phone; 0 when not there.
+  Future<int> groesseAufDemHandy(String id) async {
+    try {
+      final datei = await _datei('$id.json');
+      if (datei == null || !await datei.exists()) return 0;
+      return await datei.length();
+    } catch (_) {
+      return 0;
+    }
+  }
+
   /// Frees the space; place and bookmarks are kept.
   Future<void> vomHandyEntfernen(String id) async {
     _offen.remove(id);

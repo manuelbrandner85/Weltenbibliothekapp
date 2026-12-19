@@ -16,6 +16,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../screens/wissen/begriff_screen.dart';
 import '../../screens/wissen/lernkarten_screen.dart';
 import '../../screens/wissen/wissen_ort.dart';
+import '../../services/mein_wissen/lese_spur.dart';
 import '../../services/mentor_kontext.dart';
 import '../../services/wissen_service.dart';
 
@@ -187,6 +188,16 @@ class _LeseBegleiterState extends State<LeseBegleiter> {
   void initState() {
     super.initState();
     WissenVerlauf.merken(widget.welt, widget.titel, widget.ort);
+    // Private reading trace for "Mein Wissen"; on this phone only.
+    LeseSpur.merke(
+        quelle: 'ort',
+        id: '${widget.ort.art}:${widget.ort.id ?? widget.ort.code ?? widget.titel}',
+        titel: widget.titel,
+        welt: widget.welt,
+        text: widget.text.length > 1500
+            ? widget.text.substring(0, 1500)
+            : widget.text,
+        ort: widget.ort.toJson());
     MentorKontext.setzen(
         welt: widget.welt, titel: widget.titel, text: widget.text);
     _ladeBegriffe();

@@ -82,6 +82,7 @@ import { handleVorhangDetectorRoutes } from './src/routes/vorhang_detector.js';
 import { handleVorhangVerhandlungRoutes } from './src/routes/vorhang_verhandlung.js';
 import { handleSpurensucheRoutes } from './src/routes/spurensuche.js';
 import { handleWissenRoutes } from './src/routes/wissen.js';
+import { handleWeltblickRoutes } from './src/routes/weltblick.js';
 import { handleWeltenWissenRoutes } from './src/routes/welten_wissen.js';
 import { handlePredictionRoutes } from './src/routes/predictions.js';
 
@@ -199,6 +200,12 @@ export default {
 
     {
       const _r = await handleKaninchenbauRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
+
+    // Personal library (7.0 part B): Wikipedia day view, reading companion.
+    {
+      const _r = await handleWeltblickRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;
     }
 

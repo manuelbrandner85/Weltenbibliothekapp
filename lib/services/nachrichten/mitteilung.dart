@@ -6,6 +6,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../screens/materie/recherche_tief/beobachten_screen.dart';
+import '../../screens/mein_wissen/forschungsraeume_screen.dart';
+import '../../screens/mein_wissen/themen_wache_screen.dart';
 import '../../screens/shared/world_posts_screen.dart';
 import '../../screens/wissen/wissen_ort.dart';
 import '../../widgets/user_quick_profile_sheet.dart';
@@ -66,6 +68,7 @@ class Mitteilung {
         'achievement' || 'xp' => 'Erfolg',
         'new_article' => 'Neuer Artikel',
         'research_watch' => 'Beobachtetes Thema',
+        'research_room' => 'Forschungsraum',
         'livekit_invite' || 'voice_join' || 'voice_started' => 'Livestream',
         'live_reminder' => 'Termin',
         'werkstatt' => 'Werkstatt',
@@ -87,6 +90,7 @@ class Mitteilung {
         'achievement' || 'xp' => Icons.emoji_events_rounded,
         'new_article' => Icons.article_outlined,
         'research_watch' => Icons.search_rounded,
+        'research_room' => Icons.groups,
         'livekit_invite' ||
         'voice_join' ||
         'voice_started' ||
@@ -155,7 +159,11 @@ Future<bool> oeffneMitteilung(
       await nav.pushNamed('/achievements');
       return true;
     case 'research_watch':
-      return seite(const BeobachtenScreen());
+      return seite(data['kind'] == 'bibliothek'
+          ? const ThemenWacheScreen()
+          : const BeobachtenScreen());
+    case 'research_room':
+      return seite(const ForschungsraeumeScreen());
     case 'werkstatt':
       final id = '${data['request_id'] ?? ''}';
       return id.isEmpty ? false : seite(WerkstattAuftragScreen(id: id));
