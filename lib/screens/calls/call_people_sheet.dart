@@ -271,7 +271,8 @@ class _CallPeopleSheetState extends State<CallPeopleSheet> {
         else if (empty != null)
           empty
         else
-          for (final u in rest) _person(u, widget.favourites.isFavourite(u.userId)),
+          for (final u in rest)
+            _person(u, widget.favourites.isFavourite(u.userId)),
       ],
     );
   }
@@ -308,7 +309,8 @@ class _CallPeopleSheetState extends State<CallPeopleSheet> {
         mainAxisSize: MainAxisSize.min,
         children: [
           IconButton(
-            tooltip: favourite ? 'Aus den Favoriten nehmen' : 'Zu den Favoriten',
+            tooltip:
+                favourite ? 'Aus den Favoriten nehmen' : 'Zu den Favoriten',
             onPressed: () => _star(u),
             icon: Icon(
                 favourite ? Icons.star_rounded : Icons.star_border_rounded,
@@ -327,8 +329,8 @@ class _CallPeopleSheetState extends State<CallPeopleSheet> {
           else
             const Padding(
               padding: EdgeInsets.only(right: 8),
-              child: Icon(Icons.phone_in_talk_rounded,
-                  color: Color(0xFFE8C98A)),
+              child:
+                  Icon(Icons.phone_in_talk_rounded, color: Color(0xFFE8C98A)),
             ),
         ],
       ),

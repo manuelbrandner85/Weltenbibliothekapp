@@ -207,7 +207,8 @@ class CallReminders {
     final notifies = await _scheduler.schedule(
       id: id,
       title: '${person.name} zurückrufen',
-      body: 'Du wolltest $first zurückrufen. Tippe, um die Anrufliste zu öffnen.',
+      body:
+          'Du wolltest $first zurückrufen. Tippe, um die Anrufliste zu öffnen.',
       when: at,
     );
     final r = CallReminder(

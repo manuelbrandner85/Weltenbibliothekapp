@@ -157,7 +157,9 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
   /// Asks, then removes the calls of one line from my log. True = gone.
   Future<bool> _forgetOnServer(CallLogRow row) async {
     if (!await _ask(
-        row.count == 1 ? 'Aus der Liste entfernen?' : '${row.count} Anrufe entfernen?',
+        row.count == 1
+            ? 'Aus der Liste entfernen?'
+            : '${row.count} Anrufe entfernen?',
         'Der Anruf verschwindet nur aus deiner Liste. Die anderen sehen ihn weiter.',
         'Entfernen')) {
       return false;
@@ -206,8 +208,8 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
 
   Future<void> _toggleFavourite(CallMember m) async {
     try {
-      final now = await _favs.toggle(
-          FavouritePerson(id: m.id, name: m.name, avatar: m.avatar));
+      final now = await _favs
+          .toggle(FavouritePerson(id: m.id, name: m.name, avatar: m.avatar));
       _say(now
           ? '${m.name} ist jetzt ein Favorit.'
           : '${m.name} ist kein Favorit mehr.');
@@ -439,8 +441,7 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
         },
       );
 
-  Widget _favouritesSection() =>
-      ValueListenableBuilder<List<FavouritePerson>>(
+  Widget _favouritesSection() => ValueListenableBuilder<List<FavouritePerson>>(
         valueListenable: _favs.people,
         builder: (_, favs, __) {
           if (favs.isEmpty) return const SizedBox.shrink();
@@ -600,9 +601,8 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
           onCall: () => _call(people, video: e.video),
           onLongPress: () => _options(row),
           onStar: one == null ? null : () => _toggleFavourite(one),
-          onRemind: open && one != null
-              ? () => _remind(one, video: e.video)
-              : null,
+          onRemind:
+              open && one != null ? () => _remind(one, video: e.video) : null,
         ),
       ),
     );
@@ -688,8 +688,7 @@ class _CallRow extends StatelessWidget {
                         if (row.count > 1)
                           Text(' (${row.count})',
                               style: TextStyle(
-                                  color:
-                                      open ? CallInk.missed : CallInk.text2,
+                                  color: open ? CallInk.missed : CallInk.text2,
                                   fontSize: 16,
                                   fontFeatures: const [
                                     FontFeature.tabularFigures()
@@ -745,7 +744,9 @@ class _CallRow extends StatelessWidget {
                       : 'Zu den Favoriten',
                   onPressed: onStar,
                   icon: Icon(
-                      favourite ? Icons.star_rounded : Icons.star_border_rounded,
+                      favourite
+                          ? Icons.star_rounded
+                          : Icons.star_border_rounded,
                       size: 22,
                       color: favourite ? CallInk.gold : CallInk.text3),
                 ),
@@ -775,10 +776,8 @@ class _CallButton extends StatelessWidget {
             child: SizedBox(
               width: 44,
               height: 44,
-              child: Icon(
-                  video ? Icons.videocam_rounded : Icons.phone_rounded,
-                  size: 20,
-                  color: CallInk.gold),
+              child: Icon(video ? Icons.videocam_rounded : Icons.phone_rounded,
+                  size: 20, color: CallInk.gold),
             ),
           ),
         ),
@@ -810,8 +809,8 @@ class _SpeedDial extends StatelessWidget {
                   Text(person.name.split(' ').first,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          color: CallInk.text2, fontSize: 13)),
+                      style:
+                          const TextStyle(color: CallInk.text2, fontSize: 13)),
                 ],
               ),
             ),
@@ -847,8 +846,7 @@ class _ReminderRow extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
             child: Row(
               children: [
-                CallAvatar(
-                    name: reminder.name, url: reminder.avatar, size: 40),
+                CallAvatar(name: reminder.name, url: reminder.avatar, size: 40),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -927,8 +925,8 @@ class _BigAction extends StatelessWidget {
           side: const BorderSide(color: CallInk.line),
         ),
         child: InkWell(
-          customBorder: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14)),
+          customBorder:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
           onTap: onTap,
           child: SizedBox(
             height: 52,

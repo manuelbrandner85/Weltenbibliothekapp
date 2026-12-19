@@ -107,16 +107,16 @@ void main() {
     });
 
     test('a missed call stays open until the person was called back', () {
-      final missed =
-          _e('m', now.subtract(const Duration(hours: 2)), state: 'missed', seconds: 0);
+      final missed = _e('m', now.subtract(const Duration(hours: 2)),
+          state: 'missed', seconds: 0);
       final other = _e('x', now, outgoing: true, others: [_m('b', 'Jonas')]);
       expect(openMissedCount([missed, other]), 1);
       final back = _e('back', now.subtract(const Duration(hours: 1)),
           outgoing: true, seconds: 0);
       expect(missedIsOpen(missed, [missed, back]), isFalse);
       // An earlier call does not settle a later missed one.
-      final before = _e('before', now.subtract(const Duration(hours: 3)),
-          outgoing: true);
+      final before =
+          _e('before', now.subtract(const Duration(hours: 3)), outgoing: true);
       expect(missedIsOpen(missed, [missed, before]), isTrue);
     });
 
@@ -143,8 +143,10 @@ void main() {
           await r.remind(_m('a', 'Mira Sonnfeld'), ReminderDelay.tenMinutes);
       expect(rem.at, now.add(const Duration(minutes: 10)));
       expect(s.planned[rem.id], rem.at);
-      expect(rem.id, inInclusiveRange(CallReminders.firstId,
-          CallReminders.firstId + CallReminders.slots - 1));
+      expect(
+          rem.id,
+          inInclusiveRange(CallReminders.firstId,
+              CallReminders.firstId + CallReminders.slots - 1));
       expect(r.of('a'), isNotNull);
 
       await r.doneWith(['a']);
@@ -197,8 +199,8 @@ void main() {
     test('star and unstar go to the server', () async {
       final store = _FakeStore();
       final f = CallFavourites(store: store);
-      expect(await f.toggle(const FavouritePerson(id: 'a', name: 'Mira')),
-          isTrue);
+      expect(
+          await f.toggle(const FavouritePerson(id: 'a', name: 'Mira')), isTrue);
       expect(store.rows.keys, ['a']);
       expect(f.isFavourite('a'), isTrue);
       expect(await f.toggle(const FavouritePerson(id: 'a', name: 'Mira')),
