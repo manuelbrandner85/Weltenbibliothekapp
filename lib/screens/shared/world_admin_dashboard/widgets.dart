@@ -434,7 +434,10 @@ class _UserTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Colors.white.withValues(alpha: 0.07)),
         ),
-        child: ExpansionTile(
+        // Own transparent Material so taps and splashes show above the card.
+        child: Material(
+          type: MaterialType.transparency,
+          child: ExpansionTile(
           tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
           leading: Stack(
             clipBehavior: Clip.none,
@@ -679,6 +682,7 @@ class _UserTile extends StatelessWidget {
               ]),
             ),
           ],
+        ),
         ),
       );
 
