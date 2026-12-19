@@ -12,6 +12,7 @@ import {
   stageOf, streamTarget, withStage, withTurn,
 } from '../lib/live_stage.js';
 import { isCallRoom, mayJoinCall } from './calls.js';
+import { hasOwnName, personLabel } from '../lib/person-name.js';
 
 // A mute in a live room holds this long (also across leaving and joining).
 const MUTE_HOURS = 2;
@@ -1345,19 +1346,22 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         const excludeId = url.searchParams.get('exclude') || '';
         const cutoff = new Date(Date.now() - 15 * 60 * 1000).toISOString();
         const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/profiles?select=id,username,avatar_url,last_seen_at` +
+          `${SUPABASE_URL}/rest/v1/profiles?select=id,username,display_name,avatar_url,last_seen_at` +
             `&last_seen_at=gte.${encodeURIComponent(cutoff)}` +
-            `&username=not.is.null` +
-            `&order=last_seen_at.desc&limit=50`,
+            `&order=last_seen_at.desc&limit=80`,
           { headers: { 'apikey': anonKey, 'Authorization': `Bearer ${anonKey}` } }
         );
         const rows = await res.json().catch(() => []);
         const safe = Array.isArray(rows) ? rows : [];
+        // One row per person, only people with a name of their own.
+        const seen = new Set();
         const users = safe
-          .filter((p) => String(p.id) !== excludeId)
+          .filter((p) => String(p.id) !== excludeId && hasOwnName(p.username, p.display_name))
+          .filter((p) => !seen.has(p.id) && seen.add(p.id))
+          .slice(0, 50)
           .map((p) => ({
             user_id: p.id,
-            username: p.username,
+            username: personLabel(p.username, p.display_name),
             avatar_url: p.avatar_url || null,
             last_seen: p.last_seen_at || null,
           }));
@@ -1431,19 +1435,27 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         const q = (url.searchParams.get('q') || '').trim();
         const lim = Math.min(parseInt(url.searchParams.get('limit') || '20', 10), 50);
         const anonKey = env.SUPABASE_ANON_KEY || '';
-        const filter = q.length >= 1
-          ? `&username=ilike.${encodeURIComponent(q + '*')}`
+        // Search the chosen name too, not only the account name. Characters
+        // that PostgREST reads as syntax are dropped from the query.
+        const term = q.replace(/[,()*\\:."']/g, ' ').trim().slice(0, 40);
+        const filter = term.length >= 1
+          ? `&or=${encodeURIComponent(`(username.ilike.${term}*,display_name.ilike.${term}*)`)}`
           : '';
         const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/profiles?select=id,username,avatar_url,last_seen_at&username=not.is.null${filter}&order=username.asc&limit=${lim}`,
+          `${SUPABASE_URL}/rest/v1/profiles?select=id,username,display_name,avatar_url,last_seen_at${filter}&order=username.asc&limit=${Math.min(lim * 2, 100)}`,
           { headers: { 'apikey': anonKey, 'Authorization': `Bearer ${anonKey}` } }
         );
         const rows = await res.json().catch(() => []);
         const safe = Array.isArray(rows) ? rows : [];
         const now = Date.now();
-        const users = safe.map(p => ({
+        const seen = new Set();
+        const users = safe
+          .filter((p) => hasOwnName(p.username, p.display_name))
+          .filter((p) => !seen.has(p.id) && seen.add(p.id))
+          .slice(0, lim)
+          .map(p => ({
           user_id: p.id,
-          username: p.username,
+          username: personLabel(p.username, p.display_name),
           avatar_url: p.avatar_url || null,
           is_online: p.last_seen_at
             ? (now - new Date(p.last_seen_at).getTime()) < 15 * 60 * 1000

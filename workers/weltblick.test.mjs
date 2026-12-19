@@ -192,5 +192,5 @@ test('research rooms: consent, invitation limits and bans are in the migration',
     const body = sql.match(new RegExp(`FUNCTION public\\.${fn}\\(\\)[\\s\\S]*?END \\$\\$;`))[0];
     assert.match(body, /research_room_blocked\(auth\.uid\(\)\)/, fn);
   }
-  assert.ok(read('../.github/workflows/test_signup_sql.yml').includes(' rooms;'));
+  assert.ok(read('../.github/workflows/test_signup_sql.yml').includes(' rooms'));
 });

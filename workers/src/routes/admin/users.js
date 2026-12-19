@@ -105,7 +105,11 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
           // v5.44.7 KEINE Filterung mehr nach role='system' weil das echte
           // User mit administrativen Rollen ausschloss. NUR System-Profile
           // (id 00000000-...) bleiben gefiltert.
+          // Pages are read by offset; a sign-up during the read shifts rows,
+          // so the same person could come twice. One row per profile id.
+          const seenIds = new Set();
           const filtered = list
+            .filter(u => !seenIds.has(u.id) && seenIds.add(u.id))
             .filter(u => !(u.id || '').startsWith('00000000-'))
             // Angemeldete Geraete ohne eigenes Profil sind keine Nutzer.
             .filter(u => u.username || u.display_name || u.legacy_user_id)

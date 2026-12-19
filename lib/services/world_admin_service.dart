@@ -280,6 +280,7 @@ class WorldAdminService {
     final rows = (data['users'] as List?) ?? const [];
 
     try {
+      final seen = <String>{};
       final users = rows
           .map((u) => Map<String, dynamic>.from(u as Map))
           // System-Profile (00000000-...) ausfiltern. KEINE Filterung mehr
@@ -289,11 +290,19 @@ class WorldAdminService {
         final rawId =
             (u['id'] as String?) ?? (u['profile_id'] as String?) ?? '';
         return !rawId.startsWith('00000000-');
-      }).map((u) {
-        final name = [u['username'], u['display_name'], u['full_name']]
+      })
+          // One entry per profile, even if a row came twice.
+          .where((u) => seen.add(
+              (u['id'] as String?) ?? (u['profile_id'] as String?) ?? ''))
+          .map((u) {
+        // A name the person chose comes before an automatic "user_..." one.
+        final names = [u['username'], u['display_name'], u['full_name']]
             .whereType<String>()
             .map((s) => s.trim())
-            .firstWhere((s) => s.isNotEmpty, orElse: () => '(ohne Namen)');
+            .where((s) => s.isNotEmpty)
+            .toList();
+        final name = names.firstWhere((s) => !WorldUser._autoName.hasMatch(s),
+            orElse: () => names.isEmpty ? '(ohne Namen)' : names.first);
         final shown = (u['display_name'] as String?)?.trim() ?? '';
         return WorldUser.fromJson({
           ...u,
@@ -668,12 +677,14 @@ class WorldUser {
       ((displayName ?? '').trim().isEmpty ||
           _autoName.hasMatch(displayName!.trim()));
 
-  static final _autoName = RegExp(r'^user_(\d+|[0-9a-f]{32})$');
+  // Automatic account names: "user_" plus a number, a code, or
+  // number_number from the old device sign-in.
+  static final _autoName = RegExp(r'^user_[0-9a-f_]{8,}$', caseSensitive: false);
 
   /// Old automatic name without any sign of a real person. Devices that are
   /// still waiting for their own name are never offered for deletion.
   bool get isAbandoned =>
-      isGhostUser && RegExp(r'^user_\d+$').hasMatch(username);
+      isGhostUser && RegExp(r'^user_\d+(_\d+)?$').hasMatch(username);
 
   /// World label for display (v103: alle 4 Welten unterstuetzt).
   String get worldLabel {

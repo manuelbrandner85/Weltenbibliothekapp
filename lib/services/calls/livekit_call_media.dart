@@ -31,7 +31,10 @@ class LiveKitCallMedia implements CallMedia {
         world: callWorld,
         displayName: name,
         avatarUrl: avatar,
-        audioOnly: !video,
+        // Never "sound only": a voice call may turn into a video call at
+        // any moment (camera button), and the other side's picture must
+        // come through then. The camera simply stays off at the start.
+        audioOnly: false,
         // A voice call starts at the ear, a video call on the loudspeaker.
         speaker: video,
       );
@@ -63,7 +66,14 @@ class LiveKitCallMedia implements CallMedia {
   @override
   Future<void> toggleMic() => svc.toggleMicrophone();
   @override
-  Future<void> toggleCamera() => svc.toggleCamera();
+  Future<void> toggleCamera() async {
+    // A weak network may have switched to sound only; turning the camera
+    // on is a clear wish for pictures again.
+    if (!svc.cameraEnabled && svc.audioOnlyMode) {
+      await svc.toggleAudioOnlyMode();
+    }
+    await svc.toggleCamera();
+  }
   @override
   Future<void> setSpeaker(bool on) => svc.setSpeaker(on);
   @override
