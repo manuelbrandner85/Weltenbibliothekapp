@@ -63,8 +63,8 @@ class PortalSpielLohn {
     await prefs.setInt(_kRunden, runden + 1);
     // One key per paid round, so the server counts each of them once. Not
     // awaited: the event waits on the phone until the network is there.
-    unawaited(senden('portal_spiel_${runden + 1}', punkte)
-        .catchError((Object _) {}));
+    unawaited(
+        senden('portal_spiel_${runden + 1}', punkte).catchError((Object _) {}));
     return punkte;
   }
 

@@ -17,9 +17,10 @@ void main() {
     });
 
     test('a daylight-saving switch does not lose a day', () {
-      expect(calendarDaysBetween(DateTime(2026, 3, 28), DateTime(2026, 3, 29)),
-          1);
-      expect(calendarDaysBetween(DateTime(2026, 10, 24), DateTime(2026, 10, 26)),
+      expect(
+          calendarDaysBetween(DateTime(2026, 3, 28), DateTime(2026, 3, 29)), 1);
+      expect(
+          calendarDaysBetween(DateTime(2026, 10, 24), DateTime(2026, 10, 26)),
           2);
     });
 
@@ -38,7 +39,8 @@ void main() {
     test('run still counts when nothing was written today yet', () {
       final today = DateTime(2026, 12, 19, 10);
       expect(
-          runOfDays([DateTime(2026, 12, 18, 23), DateTime(2026, 12, 17)], today),
+          runOfDays(
+              [DateTime(2026, 12, 18, 23), DateTime(2026, 12, 17)], today),
           2);
     });
 
@@ -216,9 +218,11 @@ void main() {
 
     test('once per tool and day', () async {
       final day = DateTime(2026, 12, 19, 9);
-      expect(await StreakTrackingService.claimToolPointsToday('tarot', now: day),
+      expect(
+          await StreakTrackingService.claimToolPointsToday('tarot', now: day),
           isTrue);
-      expect(await StreakTrackingService.claimToolPointsToday('tarot', now: day),
+      expect(
+          await StreakTrackingService.claimToolPointsToday('tarot', now: day),
           isFalse);
       expect(
           await StreakTrackingService.claimToolPointsToday('crystal', now: day),

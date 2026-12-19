@@ -784,7 +784,11 @@ class _PortalDefenseGameScreenState extends State<PortalDefenseGameScreen>
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0xCC030212), Color(0x66030212), Color(0xDD030212)],
+                colors: [
+                  Color(0xCC030212),
+                  Color(0x66030212),
+                  Color(0xDD030212)
+                ],
                 stops: [0, 0.5, 1],
               ),
             ),
@@ -1560,8 +1564,7 @@ class _GameOverOverlayState extends State<_GameOverOverlay>
                     ),
                     const SizedBox(height: 8),
                     _LohnZeile(
-                        lohn: widget.lohn,
-                        rundenHeute: widget.lohnRundenHeute),
+                        lohn: widget.lohn, rundenHeute: widget.lohnRundenHeute),
                     const SizedBox(height: 36),
                     _GoldButton(
                       label: 'NOCHMAL',

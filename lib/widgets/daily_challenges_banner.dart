@@ -86,7 +86,8 @@ class _DailyChallengesBannerState extends State<DailyChallengesBanner> {
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(minHeight: 44),
                   child: Row(children: [
-                    const Icon(Icons.checklist, size: 16, color: Colors.white70),
+                    const Icon(Icons.checklist,
+                        size: 16, color: Colors.white70),
                     const SizedBox(width: 6),
                     Text(
                       'Aufgaben für heute',

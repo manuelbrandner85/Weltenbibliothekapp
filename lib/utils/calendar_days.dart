@@ -9,10 +9,10 @@ DateTime calendarDay(DateTime t) => DateTime(t.year, t.month, t.day);
 
 /// Calendar days from [from] to [to] (negative if [to] is earlier).
 /// Uses UTC dates so a daylight-saving switch does not change the result.
-int calendarDaysBetween(DateTime from, DateTime to) => DateTime.utc(
-        to.year, to.month, to.day)
-    .difference(DateTime.utc(from.year, from.month, from.day))
-    .inDays;
+int calendarDaysBetween(DateTime from, DateTime to) =>
+    DateTime.utc(to.year, to.month, to.day)
+        .difference(DateTime.utc(from.year, from.month, from.day))
+        .inDays;
 
 /// Days in a row up to [today]. A run whose last day is yesterday still
 /// counts (today is not over yet); an older last day means the run is over.
@@ -64,7 +64,9 @@ StreakStep advanceStreak({
   if (gap <= 0) {
     // Already counted today (or a clock that went back).
     return StreakStep(
-        days: current < 1 ? 1 : current, changed: current < 1, freezes: freezes);
+        days: current < 1 ? 1 : current,
+        changed: current < 1,
+        freezes: freezes);
   }
   if (gap == 1) {
     return StreakStep(days: current + 1, changed: true, freezes: freezes);
