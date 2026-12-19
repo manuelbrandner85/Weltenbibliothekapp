@@ -137,7 +137,8 @@ jobs:
           WELT=$(python -c "import json; print({'materie':'Materie','energie':'Energie','vorhang':'Vorhang','ursprung':'Ursprung'}[json.load(open('ep.json'))['world']])")
           TITEL=$(python -c "import json; e=json.load(open('ep.json')); print(e['title'] or e['topic'])")
           if [ "$PROBE" = "ja" ]; then NAME="$EPISODE-p$GITHUB_RUN_ID.mp3"; else NAME="$EPISODE-$GITHUB_RUN_ID.mp3"; fi
-          python ../tools/podcast/sprechen.py mischen "$NAME" "$TITEL" "Weltenbibliothek Podcast - $WELT"
+          WID=$(python -c "import json; print(json.load(open('ep.json'))['world'])")
+          python ../tools/podcast/sprechen.py mischen "$NAME" "$TITEL" "Weltenbibliothek Podcast - $WELT" "../tools/podcast/musik/$WID.mp3"
           curl -fsS -X POST "$SB_URL/storage/v1/object/podcast/$NAME" -H "apikey: $SB_KEY" \
             -H "Authorization: Bearer $SB_KEY" -H "Content-Type: audio/mpeg" -H "x-upsert: true" --data-binary @"$NAME" >/dev/null
           URL="$SB_URL/storage/v1/object/public/podcast/$NAME"

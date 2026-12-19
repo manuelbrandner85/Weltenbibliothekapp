@@ -76,18 +76,28 @@ export function htmlZuText(html) {
 export function baueSkriptAnfrage({ welt, thema, folge, format, minuten, ton, sprecher, quellenText, vorher, naechstes }) {
   const woerter = Math.round(minuten * WOERTER_JE_MINUTE);
   const weltName = WELT_NAME[welt] || welt;
+  const sendung = `Podcast der Weltenbibliothek, Welt ${weltName}`;
+  const vorstellen = sprecher.length > 1
+    ? 'die Sprecher stellen sich mit Namen vor'
+    : `${sprecher[0]} stellt sich mit Namen vor`;
+  // Like a professional show: a hook before the greeting, then the intro.
+  const haken = 'Beginne mit einem Aufhänger: ein bis zwei Sätze mit einer überraschenden Frage oder Tatsache ' +
+    'zum Thema, noch vor der Begrüßung. Danach ';
   const einstieg = folge <= 1
-    ? `Das ist Folge 1 zum Thema "${thema}". Beginne mit einem typischen Podcast-Intro: ${sprecher[0]} begrüßt die Hörer ` +
-      `beim Podcast der Weltenbibliothek, Welt ${weltName}, stellt sich mit Namen vor` +
-      (sprecher.length > 1 ? ', stellt die anderen Sprecher mit Namen vor' : '') + ' und sagt, worum es geht.'
-    : `Das ist Folge ${folge} zum Thema "${thema}". ${sprecher[0]} begrüßt die Hörer beim Podcast der Weltenbibliothek, ` +
-      `Welt ${weltName}, und gibt einen kurzen Rückblick auf die letzte Folge` +
-      (vorher ? ` ("${vorher.titel}": ${vorher.zusammenfassung})` : '') + '.';
-  const schluss = `Zum Schluss ein kurzer Ausblick` + (naechstes ? ` auf die nächste Folge: ${naechstes}` : ' darauf, wie es in der Reihe weitergeht') +
-    `. Die letzte Zeile sagt ausdrücklich, dass das ein Podcast der Weltenbibliothek war, und verabschiedet sich.`;
+    ? `Das ist Folge 1 zum Thema "${thema}". ${haken}das Intro wie bei einem typischen Podcast: ${sprecher[0]} ` +
+      `begrüßt die Hörer herzlich beim ${sendung}, ${vorstellen}, dann ein kurzer Überblick, worum es geht. ` +
+      'Es ist die erste Folge: sag nie „weitere Folge“, „neue Folge“, „willkommen zurück“ oder „wie letztes Mal“.'
+    : `Das ist Folge ${folge} zum Thema "${thema}". ${haken}„Willkommen zurück beim ${sendung}“, Folge ${folge}; ` +
+      'die Sprecher begrüßen sich und die Hörer kurz, ohne sich lange vorzustellen. Dann ein Rückblick auf die letzte ' +
+      'Folge in zwei bis drei Sätzen' + (vorher ? ` ("${vorher.titel}": ${vorher.zusammenfassung})` : '') +
+      '. Danach ein Überblick, worum es in dieser Folge geht.';
+  const schluss = 'Zum Schluss eine kurze Zusammenfassung der wichtigsten Punkte, dann ein Ausblick' +
+    (naechstes ? ` auf die nächste Folge: ${naechstes}` : ' darauf, wie es in der Reihe weitergeht') +
+    '. Die letzte Zeile sagt ausdrücklich, dass das ein Podcast der Weltenbibliothek war, und verabschiedet sich herzlich.';
   const system = [
-    'Du schreibst Skripte für den Podcast der Weltenbibliothek. Sprache: Deutsch, natürlich gesprochen, kurze Sätze,',
-    'wie echte Menschen reden, mit kleinen Rückfragen und Reaktionen. Keine Regieanweisungen, keine Geräusche, keine Musik,',
+    'Du schreibst Skripte für den Podcast der Weltenbibliothek wie ein erfahrener Podcast-Autor. Sprache: Deutsch,',
+    'natürlich gesprochen, kurze Sätze, wie echte Menschen reden, mit kleinen Rückfragen, Reaktionen und Übergängen',
+    'zwischen den Abschnitten; ein roter Faden von Anfang bis Ende. Keine Regieanweisungen, keine Geräusche, keine Musik,',
     'keine Klammern, keine Emojis, kein Markdown. Zahlen und Jahreszahlen so, wie man sie spricht.',
     'Halte dich an die Quellen. Erfinde keine Zitate, Zahlen oder Namen. Was unsicher oder umstritten ist, sag ehrlich so.',
     'Stelle Behauptungen als Behauptungen dar und nenne, was dafür und was dagegen spricht. Keine Urteile über Gruppen von Menschen.',

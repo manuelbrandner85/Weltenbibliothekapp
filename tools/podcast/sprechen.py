@@ -5,7 +5,7 @@ voice ("eigen": true in sprecher.json, recording only in private storage).
   python sprechen.py eigen               cuts ref/eigen-quelle.wav into the own voices' reference
   python sprechen.py stimmprobe          speaks the sample sentence of every own voice into probe-NAME.mp3
   python sprechen.py zeilen SHARD SHARDS speaks this shard of zeilen.json into out/
-  python sprechen.py mischen OUT.mp3 TITLE ALBUM   joins out/*.wav into one MP3
+  python sprechen.py mischen OUT.mp3 TITLE ALBUM [MUSIK]   joins out/*.wav into one MP3, with intro/outro melody
 """
 import difflib, json, os, re, subprocess, sys, time
 
@@ -146,7 +146,7 @@ def zeilen(shard, shards):
                                                       max_new_tokens=700), z['text'], f"out/{z['nr']:05d}.wav", 2)
 
 
-def mischen(ziel, titel, album):
+def mischen(ziel, titel, album, musik=None):
     """Joins the parts in order: short pause inside a turn, longer at a speaker change."""
     alle = json.load(open('zeilen.json', encoding='utf8'))
     with open('liste.txt', 'w') as f:
@@ -164,9 +164,39 @@ def mischen(ziel, titel, album):
                                     '-t', str(pause), name], check=True)
                 f.write(f"file '{name}'\n")
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', 'liste.txt',
-                    '-af', 'highpass=f=60,loudnorm=I=-16:TP=-1.5:LRA=11', '-ac', '1', '-ar', '44100',
-                    '-c:a', 'libmp3lame', '-b:a', '80k', '-metadata', f'title={titel}', '-metadata', 'artist=Weltenbibliothek',
-                    '-metadata', f'album={album}', '-metadata', 'comment=Ein Podcast der Weltenbibliothek', ziel], check=True)
+                    '-af', 'highpass=f=60,loudnorm=I=-16:TP=-1.5:LRA=11', '-ac', '1', '-ar', '44100', 'sprache.wav'],
+                   check=True)
+    tags = ['-c:a', 'libmp3lame', '-b:a', '96k', '-metadata', f'title={titel}', '-metadata', 'artist=Weltenbibliothek',
+            '-metadata', f'album={album}', '-metadata', 'comment=Ein Podcast der Weltenbibliothek', ziel]
+    if musik and os.path.exists(musik):
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'sprache.wav', '-i', musik,
+                        '-filter_complex', musikgraph(dauer('sprache.wav')), '-map', '[a]'] + tags, check=True)
+    else:
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'sprache.wav'] + tags, check=True)
+
+
+# Like a professional show (same as TRENDO AI): the melody plays alone, the voice starts while it fades,
+# and the melody comes back after the goodbye.
+MUSIK_VOR_S, MUSIK_INTRO_S, MUSIK_OUTRO_ABSTAND_S, MUSIK_OUTRO_S = 7.0, 10.0, 0.8, 12.0
+
+
+def dauer(datei):
+    out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', datei],
+                         capture_output=True, text=True, check=True).stdout
+    return float(out.strip())
+
+
+def musikgraph(sprache_s):
+    vor = int(MUSIK_VOR_S * 1000)
+    nach = int((MUSIK_VOR_S + sprache_s + MUSIK_OUTRO_ABSTAND_S) * 1000)
+    ton = 'aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono'
+    return (f'[0:a]{ton},adelay={vor}:all=1[s];'
+            f'[1:a]{ton},asplit=2[m1][m2];'
+            f'[m1]atrim=0:{MUSIK_INTRO_S},asetpts=PTS-STARTPTS,afade=t=in:d=0.3,'
+            f'afade=t=out:st={MUSIK_INTRO_S - 4}:d=4,loudnorm=I=-20:TP=-3,{ton}[intro];'
+            f'[m2]atrim=0:{MUSIK_OUTRO_S},asetpts=PTS-STARTPTS,afade=t=in:d=1,'
+            f'afade=t=out:st={MUSIK_OUTRO_S - 5}:d=5,loudnorm=I=-20:TP=-3,{ton},adelay={nach}:all=1[outro];'
+            f'[s][intro][outro]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.84,{ton}[a]')
 
 
 def vorbereiten(ep_json, probe):
@@ -195,4 +225,4 @@ if __name__ == '__main__':
     elif art == 'zeilen':
         zeilen(int(sys.argv[2]), int(sys.argv[3]))
     elif art == 'mischen':
-        mischen(sys.argv[2], sys.argv[3], sys.argv[4])
+        mischen(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5] if len(sys.argv) > 5 else None)

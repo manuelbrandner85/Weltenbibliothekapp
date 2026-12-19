@@ -46,9 +46,13 @@ test('every episode names the Weltenbibliothek at start and end', () => {
 
 test('first episode asks for an intro, later ones for a look back', () => {
   const basis = { welt: 'vorhang', thema: 'Spukorte', format: 'gespraech', minuten: 10, ton: 'ruhig', sprecher: ['Lena', 'Jonas'] };
-  assert.match(baueSkriptAnfrage({ ...basis, folge: 1 })[1].content, /typischen Podcast-Intro/);
+  const eins = baueSkriptAnfrage({ ...basis, folge: 1 })[1].content;
+  assert.match(eins, /Intro wie bei einem typischen Podcast/);
+  assert.match(eins, /Aufhänger/);
+  assert.match(eins, /nie „weitere Folge“/);
   const zwei = baueSkriptAnfrage({ ...basis, folge: 2, vorher: { titel: 'Poveglia', zusammenfassung: 'Die Insel.' } })[1].content;
-  assert.match(zwei, /Rückblick auf die letzte Folge \("Poveglia"/);
+  assert.match(zwei, /Willkommen zurück/);
+  assert.match(zwei, /Rückblick auf die letzte Folge in zwei bis drei Sätzen \("Poveglia"/);
   assert.match(zwei, /etwa 1300 Wörter/);
 });
 
