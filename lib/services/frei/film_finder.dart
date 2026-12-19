@@ -13,6 +13,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import 'frei_links.dart';
 import 'frei_quellen.dart';
 
 class Anbieter {
@@ -113,7 +114,8 @@ List<StreamLink> parseStreamLinks(String body, String id) {
           ? ((c['mainsnak'] as Map)['datavalue'] as Map?)?['value']
           : null;
       if (wert is! String || wert.isEmpty) continue;
-      final url = a.link(wert);
+      final url = sichereUrl(a.link(wert));
+      if (url == null || !url.startsWith(a.muster.split(r'$1').first)) break;
       if (schon.add(url)) out.add(StreamLink(a.name, url));
       break;
     }
@@ -130,12 +132,12 @@ List<MediathekSendung> parseMediathek(String body) {
   if (res is! List) throw const FreiQuelleFehler('MediathekViewWeb');
   return [
     for (final r in res)
-      if (r is Map && '${r['url_website'] ?? ''}'.startsWith('http'))
+      if (r is Map && sichereUrl('${r['url_website'] ?? ''}') != null)
         MediathekSendung(
           sender: '${r['channel'] ?? ''}',
           thema: '${r['topic'] ?? ''}',
           titel: '${r['title'] ?? ''}',
-          url: '${r['url_website']}',
+          url: sichereUrl('${r['url_website']}')!,
           minuten: r['duration'] is num
               ? ((r['duration'] as num) / 60).round()
               : null,

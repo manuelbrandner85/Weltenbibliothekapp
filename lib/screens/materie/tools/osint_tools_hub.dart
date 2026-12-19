@@ -2,9 +2,11 @@
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../../data/erklaert/erklaert_modell.dart';
+import '../../../services/frei/frei_links.dart';
 import '../../../services/osint_history_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -912,9 +914,14 @@ class _MaterieToolHistoryScreenState extends State<MaterieToolHistoryScreen> {
 
 /// A public web page shown inside the app.
 class MaterieWebSeite extends StatefulWidget {
-  const MaterieWebSeite(this.title, this.url, {super.key});
+  const MaterieWebSeite(this.title, this.url, {super.key, this.nurHosts});
   final String title;
   final String url;
+
+  /// When set, only https pages of these hosts (and their subdomains) open
+  /// here; other links go to the system browser. Used for links that come
+  /// from third-party answers.
+  final Set<String>? nurHosts;
 
   @override
   State<MaterieWebSeite> createState() => _MaterieWebSeiteState();
@@ -931,6 +938,23 @@ class _MaterieWebSeiteState extends State<MaterieWebSeite> {
     _ctrl = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(NavigationDelegate(
+        onNavigationRequest: (r) {
+          final hosts = widget.nurHosts;
+          if (hosts == null) return NavigationDecision.navigate;
+          if (hostErlaubt(r.url, hosts)) return NavigationDecision.navigate;
+          // Frames of other sites may load only over https; main pages of
+          // other sites open outside, other schemes never.
+          if (!r.isMainFrame) {
+            return r.url.startsWith('https://')
+                ? NavigationDecision.navigate
+                : NavigationDecision.prevent;
+          }
+          if (externErlaubt(r.url)) {
+            launchUrl(Uri.parse(r.url), mode: LaunchMode.externalApplication)
+                .catchError((Object _) => false);
+          }
+          return NavigationDecision.prevent;
+        },
         onPageFinished: (_) {
           if (mounted) setState(() => _loading = false);
         },

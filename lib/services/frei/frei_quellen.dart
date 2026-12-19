@@ -13,6 +13,8 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:xml/xml.dart';
 
+import 'frei_links.dart';
+
 /// What a hit is, for the label in the list.
 enum FreiArt { buch, studie, artikel, archiv, hoerbuch, film, audio }
 
@@ -74,6 +76,14 @@ String _text(Object? v) {
   if (v is List) return v.isEmpty ? '' : _text(v.first);
   return v.toString().trim();
 }
+
+/// https link or '' (see frei_links.dart).
+String _web(Object? v) => sichereUrl(_text(v)) ?? '';
+
+/// https link or null.
+String? _webOder(Object? v) => sichereUrl(_text(v));
+
+final _sichereId = RegExp(r'^[A-Za-z0-9._-]+$');
 
 String _ohneHtml(String s) => s
     .replaceAll(RegExp(r'<[^>]+>'), ' ')
@@ -142,9 +152,10 @@ List<FreiTreffer> parseOpenLibrary(String body) {
     if (d is! Map) continue;
     final zugang = _text(d['ebook_access']);
     if (zugang != 'public' && zugang != 'borrowable') continue;
-    final ia = _text(d['ia']);
+    final iaRoh = _text(d['ia']);
+    final ia = _sichereId.hasMatch(iaRoh) ? iaRoh : '';
     final key = _text(d['key']);
-    if (key.isEmpty) continue;
+    if (!RegExp(r'^/(works|books)/[A-Za-z0-9]+$').hasMatch(key)) continue;
     final frei = zugang == 'public';
     out.add(FreiTreffer(
       titel: _text(d['title']),
@@ -177,11 +188,11 @@ List<FreiTreffer> parseOpenAlexOa(String body) {
     if (w is! Map) continue;
     final oa = w['open_access'];
     final best = w['best_oa_location'];
-    final oaUrl = oa is Map ? _text(oa['oa_url']) : '';
-    final pdf = best is Map ? _text(best['pdf_url']) : '';
-    final landing = best is Map ? _text(best['landing_page_url']) : '';
+    final oaUrl = oa is Map ? _web(oa['oa_url']) : '';
+    final pdf = best is Map ? _web(best['pdf_url']) : '';
+    final landing = best is Map ? _web(best['landing_page_url']) : '';
     final link =
-        [landing, oaUrl, _text(w['doi'])].firstWhere((s) => s.isNotEmpty,
+        [landing, oaUrl, _web(w['doi'])].firstWhere((s) => s.isNotEmpty,
             orElse: () => '');
     if (link.isEmpty) continue;
     final autoren = <String>[
@@ -223,7 +234,7 @@ List<FreiTreffer> parseDoaj(String body) {
     String? pdf;
     for (final l in b['link'] as List? ?? const []) {
       if (l is! Map) continue;
-      final url = _text(l['url']);
+      final url = _web(l['url']);
       if (url.isEmpty) continue;
       if (link.isEmpty) link = url;
       if (_text(l['content_type']).toLowerCase() == 'pdf' ||
@@ -237,7 +248,9 @@ List<FreiTreffer> parseDoaj(String body) {
         doi = _text(i['id']);
       }
     }
-    if (link.isEmpty && doi.isNotEmpty) link = 'https://doi.org/$doi';
+    if (link.isEmpty && doi.isNotEmpty) {
+      link = sichereUrl('https://doi.org/${Uri.encodeComponent(doi).replaceAll('%2F', '/')}') ?? '';
+    }
     if (link.isEmpty) continue;
     final journal = b['journal'] is Map ? _text((b['journal'] as Map)['title']) : '';
     out.add(FreiTreffer(
@@ -272,6 +285,9 @@ List<FreiTreffer> parseArxiv(String body) {
         (e.getElement('title')?.innerText ?? '').replaceAll(RegExp(r'\s+'), ' ').trim();
     if (id.isEmpty || titel.isEmpty) continue;
     final nr = id.split('/abs/').last;
+    if (!RegExp(r'^[A-Za-z0-9./-]+$').hasMatch(nr) || nr.contains('..')) {
+      continue;
+    }
     final autoren = [
       for (final a in e.findElements('author').take(3))
         a.getElement('name')?.innerText.trim() ?? '',
@@ -303,7 +319,7 @@ List<FreiTreffer> parseArchive(String body) {
     if (d is! Map) continue;
     final id = _text(d['identifier']);
     final titel = _text(d['title']);
-    if (id.isEmpty || titel.isEmpty) continue;
+    if (!_sichereId.hasMatch(id) || titel.isEmpty) continue;
     final typ = _text(d['mediatype']);
     final art = switch (typ) {
       'texts' => FreiArt.buch,
@@ -344,7 +360,7 @@ List<FreiTreffer> parseLibrivox(String body) {
   for (final b in data['books'] as List) {
     if (b is! Map) continue;
     final titel = _text(b['title']);
-    final link = _text(b['url_librivox']);
+    final link = _web(b['url_librivox']);
     if (titel.isEmpty || link.isEmpty) continue;
     final autoren = [
       for (final a in b['authors'] as List? ?? const [])
@@ -406,8 +422,10 @@ FreieFassung parseUnpaywall(String body) {
   return FreieFassung(
     titel: _text(data['title']),
     frei: data['is_oa'] == true && best is Map,
-    link: best is Map ? s(best['url_for_landing_page']) ?? s(best['url']) : null,
-    pdf: best is Map ? s(best['url_for_pdf']) : null,
+    link: best is Map
+        ? _webOder(best['url_for_landing_page']) ?? _webOder(best['url'])
+        : null,
+    pdf: best is Map ? _webOder(best['url_for_pdf']) : null,
     ort: switch (host) {
       'publisher' => 'beim Verlag',
       'repository' => best is Map && s(best['repository_institution']) != null
@@ -438,7 +456,7 @@ ArchivKopie? parseWayback(String body) {
   final snap = data['archived_snapshots'];
   final c = snap is Map ? snap['closest'] : null;
   if (c is! Map || c['available'] != true) return null;
-  final url = _text(c['url']).replaceFirst('http://', 'https://');
+  final url = _web(c['url']);
   if (url.isEmpty) return null;
   final ts = _text(c['timestamp']);
   DateTime? zeit;

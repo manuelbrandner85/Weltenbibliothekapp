@@ -13,6 +13,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../../../services/frei/frei_links.dart';
 import '../../../../services/frei/frei_quellen.dart';
 import '../../../../theme/wb_cinematic_tokens.dart';
 import '../../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -225,9 +226,10 @@ class FreiSuche extends StatelessWidget {
 /// Opens [url] in the browser of the phone.
 Future<void> freiExtern(BuildContext context, String url) async {
   final messenger = ScaffoldMessenger.maybeOf(context);
-  final uri = Uri.tryParse(url);
+  // Links come from third-party answers: only web pages, no other schemes.
+  final uri = externErlaubt(url) ? Uri.tryParse(url.trim()) : null;
   var ok = false;
-  if (uri != null && uri.hasScheme) {
+  if (uri != null) {
     try {
       ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
     } catch (e) {
@@ -240,14 +242,15 @@ Future<void> freiExtern(BuildContext context, String url) async {
   }
 }
 
-/// Opens [url] inside the app.
+/// Opens [url] inside the app if it is an https page of a known source
+/// (kFreiImAppHosts), otherwise in the system browser.
 void freiImApp(BuildContext context, String titel, String url) {
-  if (kIsWeb) {
+  if (kIsWeb || !hostErlaubt(url)) {
     freiExtern(context, url);
     return;
   }
   Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => MaterieWebSeite(titel, url)));
+      builder: (_) => MaterieWebSeite(titel, url, nurHosts: kFreiImAppHosts)));
 }
 
 String freiArtName(FreiArt a) => switch (a) {
