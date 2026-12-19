@@ -110,9 +110,9 @@ List<StreamLink> parseStreamLinks(String body, String id) {
     final liste = claims[a.eigenschaft];
     if (liste is! List) continue;
     for (final c in liste) {
-      final wert = c is Map && c['mainsnak'] is Map
-          ? ((c['mainsnak'] as Map)['datavalue'] as Map?)?['value']
-          : null;
+      final snak = c is Map ? c['mainsnak'] : null;
+      final daten = snak is Map ? snak['datavalue'] : null;
+      final wert = daten is Map ? daten['value'] : null;
       if (wert is! String || wert.isEmpty) continue;
       final url = sichereUrl(a.link(wert));
       if (url == null || !url.startsWith(a.muster.split(r'$1').first)) break;

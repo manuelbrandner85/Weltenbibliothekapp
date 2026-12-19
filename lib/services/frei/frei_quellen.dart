@@ -121,7 +121,7 @@ List<FreiTreffer> parseGutenbergOpds(String body) {
   final out = <FreiTreffer>[];
   for (final e in doc.findAllElements('entry')) {
     final id = e.getElement('id')?.innerText.trim() ?? '';
-    final nr = buch.firstMatch(id)?[1];
+    final nr = buch.firstMatch(id)?.group(1);
     if (nr == null) continue;
     final titel = e.getElement('title')?.innerText.trim() ?? '';
     if (titel.isEmpty) continue;
