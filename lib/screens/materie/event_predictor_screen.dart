@@ -9,6 +9,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../services/free_api_service.dart';
+import '../../services/prediction_outcome_service.dart';
 import '../../services/supabase_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
@@ -35,6 +36,12 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
   List<Map<String, dynamic>>? _predictions;
   List<Map<String, dynamic>>? _filteredPredictions;
   bool _isLoading = false;
+
+  /// Admins (admin/root_admin) can record what became of a prediction.
+  bool _canResolve = false;
+
+  /// Bumped after a saved verdict so the archive reloads.
+  final _archiveVersion = ValueNotifier<int>(0);
 
   // Hardcoded fallback predictions (gekuerzt vs Original).
   final Map<String, List<Map<String, dynamic>>> _predictionDatabase = {
@@ -166,10 +173,43 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
     super.initState();
     _tab = TabController(length: 4, vsync: this);
     _loadAllPredictions();
+    PredictionOutcomeService().currentUserCanResolve().then((can) {
+      if (mounted && can) setState(() => _canResolve = true);
+    }).catchError((Object e) {
+      if (kDebugMode) debugPrint('predictor admin check: $e');
+    });
+  }
+
+  /// Prediction id -> title, so the archive shows names instead of ids.
+  Map<String, String> get _titles => {
+        for (final list in _predictionDatabase.values)
+          for (final p in list) p['id'] as String: p['title'] as String,
+      };
+
+  Future<void> _showResolveSheet(Map<String, dynamic> pred) async {
+    final saved = await showModalBottomSheet<bool>(
+      context: context,
+      backgroundColor: const Color(0xFF1A1A1A),
+      isScrollControlled: true,
+      shape: const WBSlabShape(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
+      builder: (_) => _ResolveSheet(
+        predictionId: pred['id'] as String,
+        title: pred['title'] as String,
+        timeframe: pred['timeframe'] as String,
+      ),
+    );
+    if (saved != true || !mounted) return;
+    _archiveVersion.value++;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+          content: Text('Ausgang gespeichert. Steht jetzt im Archiv.')),
+    );
   }
 
   @override
   void dispose() {
+    _archiveVersion.dispose();
     _tab.dispose();
     _searchController.dispose();
     super.dispose();
@@ -258,7 +298,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
             _buildKlassikTab(),
             const _LiveIndicatorsTab(),
             const _CommunityVotingTab(),
-            const _ArchivTab(),
+            _ArchivTab(titles: _titles, version: _archiveVersion),
           ],
         ),
       ),
@@ -489,6 +529,18 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
               ),
             ],
           ),
+          if (_canResolve)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                icon: const Icon(Icons.edit_note, size: 14),
+                label: const Text('Ausgang eintragen (Admin)'),
+                style: TextButton.styleFrom(
+                    foregroundColor: Colors.amber,
+                    padding: const EdgeInsets.symmetric(horizontal: 8)),
+                onPressed: () => _showResolveSheet(pred),
+              ),
+            ),
         ],
       ),
     );
@@ -960,7 +1012,13 @@ class _CommunityVotingTabState extends State<_CommunityVotingTab> {
 // ─── ARCHIV-TAB ──────────────────────────────────────────────────────────────
 
 class _ArchivTab extends StatefulWidget {
-  const _ArchivTab();
+  const _ArchivTab({required this.titles, required this.version});
+
+  /// Prediction id -> title of the predictions shown in "Klassik".
+  final Map<String, String> titles;
+
+  /// Changes after an admin saved a verdict.
+  final ValueListenable<int> version;
 
   @override
   State<_ArchivTab> createState() => _ArchivTabState();
@@ -969,15 +1027,26 @@ class _ArchivTab extends StatefulWidget {
 class _ArchivTabState extends State<_ArchivTab> {
   List<Map<String, dynamic>> _outcomes = [];
   bool _loading = true;
+  String? _error;
 
   @override
   void initState() {
     super.initState();
+    widget.version.addListener(_load);
     _load();
   }
 
+  @override
+  void dispose() {
+    widget.version.removeListener(_load);
+    super.dispose();
+  }
+
   Future<void> _load() async {
-    setState(() => _loading = true);
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
     try {
       final client = supabase;
       final res = await client
@@ -994,11 +1063,14 @@ class _ArchivTabState extends State<_ArchivTab> {
             .toList();
         _loading = false;
       });
-    } catch (_) {
+    } catch (e) {
+      if (kDebugMode) debugPrint('prediction outcomes: $e');
       if (!mounted) return;
       setState(() {
         _outcomes = [];
         _loading = false;
+        _error = 'Das Archiv konnte nicht geladen werden. '
+            'Zum Neuladen nach unten ziehen.';
       });
     }
   }
@@ -1021,7 +1093,12 @@ class _ArchivTabState extends State<_ArchivTab> {
                   Icon(Icons.archive_outlined,
                       color: Colors.white.withValues(alpha: 0.3), size: 64),
                   const SizedBox(height: 12),
-                  WBEmptyText('Noch keine aufgelöste Vorhersagen.',
+                  WBEmptyText(
+                      _error ??
+                          'Noch keine aufgelösten Vorhersagen. '
+                              'Sobald ein Admin den Ausgang einer Vorhersage '
+                              'einträgt, steht sie hier.',
+                      textAlign: TextAlign.center,
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.5),
                           fontSize: 14)),
@@ -1079,7 +1156,9 @@ class _ArchivTabState extends State<_ArchivTab> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        o['prediction_id'] as String? ?? '',
+                        widget.titles[o['prediction_id']] ??
+                            o['prediction_id'] as String? ??
+                            '',
                         style: const TextStyle(
                             color: Colors.white,
                             fontSize: 14,
@@ -1132,6 +1211,146 @@ class _ArchivTabState extends State<_ArchivTab> {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+// ─── ADMIN: AUSGANG EINTRAGEN ────────────────────────────────────────────────
+
+/// Admin sheet: pick what became of a prediction, give a reason or source,
+/// save through the worker. Pops `true` once saved.
+class _ResolveSheet extends StatefulWidget {
+  const _ResolveSheet({
+    required this.predictionId,
+    required this.title,
+    required this.timeframe,
+  });
+
+  final String predictionId;
+  final String title;
+  final String timeframe;
+
+  @override
+  State<_ResolveSheet> createState() => _ResolveSheetState();
+}
+
+class _ResolveSheetState extends State<_ResolveSheet> {
+  final _text = TextEditingController();
+  final _url = TextEditingController();
+  String _outcome = 'eingetreten';
+  bool _busy = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _text.dispose();
+    _url.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (_outcome != 'offen' &&
+        _text.text.trim().isEmpty &&
+        _url.text.trim().isEmpty) {
+      setState(() => _error = 'Bitte nenne eine Begründung oder eine Quelle.');
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await PredictionOutcomeService().save(
+        predictionId: widget.predictionId,
+        outcome: _outcome,
+        evidenceText: _text.text,
+        evidenceUrl: _url.text,
+      );
+      if (mounted) Navigator.of(context).pop(true);
+    } on PredictionOutcomeException catch (e) {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _error = e.message;
+        });
+      }
+    }
+  }
+
+  InputDecoration _field(String label, String hint) => InputDecoration(
+        labelText: label,
+        hintText: hint,
+        labelStyle: const TextStyle(color: Colors.white70),
+        hintStyle: const TextStyle(color: Colors.white38),
+        filled: true,
+        fillColor: Colors.white.withValues(alpha: 0.05),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+            20, 20, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Text('Ausgang eintragen',
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold)),
+            const SizedBox(height: 6),
+            Text('${widget.title} (${widget.timeframe})',
+                style: const TextStyle(color: Colors.white70, fontSize: 14)),
+            const SizedBox(height: 14),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final e in predictionOutcomeLabels.entries)
+                  ChoiceChip(
+                    label: Text(e.value),
+                    selected: _outcome == e.key,
+                    onSelected:
+                        _busy ? null : (_) => setState(() => _outcome = e.key),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            TextField(
+              controller: _text,
+              enabled: !_busy,
+              maxLines: 3,
+              maxLength: 1000,
+              style: const TextStyle(color: Colors.white),
+              decoration: _field('Begründung',
+                  'Was ist tatsächlich passiert? Kurz und belegbar.'),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _url,
+              enabled: !_busy,
+              keyboardType: TextInputType.url,
+              style: const TextStyle(color: Colors.white),
+              decoration: _field('Quelle (Link)', 'https://...'),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 10),
+              Text(_error!,
+                  style: const TextStyle(color: Colors.amber, fontSize: 14)),
+            ],
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: _busy ? null : _save,
+              icon: const Icon(Icons.save_outlined),
+              label: Text(_busy ? 'Speichert ...' : 'Speichern'),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -29,10 +29,16 @@ class _LiveCardState extends State<LiveCard> {
   RealtimeChannel? _channel;
   Timer? _refresh;
 
+  /// Recordings are only offered once one really exists for this world.
+  bool _hasReplays = false;
+
   @override
   void initState() {
     super.initState();
     _load();
+    liveRecordingsExist(widget.world).then((has) {
+      if (mounted && has) setState(() => _hasReplays = true);
+    });
     _refresh = Timer.periodic(const Duration(seconds: 60), (_) => _load());
     try {
       _channel = Supabase.instance.client
@@ -109,11 +115,14 @@ class _LiveCardState extends State<LiveCard> {
         now: DateTime.now(),
         onJoin: () => openLive(context, widget.world),
         onDates: _openDates,
-        onReplays: () => Navigator.of(context).push<void>(
-          MaterialPageRoute(
-            builder: (_) => LiveReplayLibraryScreen(world: widget.world),
-          ),
-        ),
+        onReplays: !_hasReplays
+            ? null
+            : () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        LiveReplayLibraryScreen(world: widget.world),
+                  ),
+                ),
       );
 }
 

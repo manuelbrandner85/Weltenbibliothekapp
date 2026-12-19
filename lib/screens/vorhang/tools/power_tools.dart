@@ -6,8 +6,10 @@ import '../../../widgets/intel/intel_list_screen.dart';
 import '../../../widgets/materie/osint_source_banner.dart' show OsintSource;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Tools for Materie and Vorhang. Lobby radar & leaks search (open feeds,
-// key-free).
+// Lobby radar & leaks search (open feeds, key-free). Despite the folder
+// these are Materie tools: every entry point (Materie home "Verflechtungen",
+// Materie app search, research timeline) lives in Materie, so they keep the
+// Materie world and palette on purpose.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const Color _kBlue = Color(0xFF7FB0FF);

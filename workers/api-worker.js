@@ -83,6 +83,7 @@ import { handleVorhangVerhandlungRoutes } from './src/routes/vorhang_verhandlung
 import { handleSpurensucheRoutes } from './src/routes/spurensuche.js';
 import { handleWissenRoutes } from './src/routes/wissen.js';
 import { handleWeltenWissenRoutes } from './src/routes/welten_wissen.js';
+import { handlePredictionRoutes } from './src/routes/predictions.js';
 
 export default {
   // ⏰ Cron-Trigger — ruft den Dispatcher einmal pro Minute auf.
@@ -185,6 +186,10 @@ export default {
     }
     {
       const _r = await handleWeltenWissenRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
+    {
+      const _r = await handlePredictionRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;
     }
     {

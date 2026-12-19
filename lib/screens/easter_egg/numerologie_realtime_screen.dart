@@ -1,7 +1,9 @@
-// 🔢 NUMEROLOGIE-REALTIME - Live-Anzeige der aktuellen Tages/Stunden/Minuten-Zahl
+// "Heute in Zahlen": day, hour, minute and "now" number (1 Hz update).
 //
-// Zeigt durchgehend (1Hz-Update): Tages-Quersumme, Stunden-Zahl, Minuten-Zahl,
-// kombinierte Master-Zahl, plus AI-Deutung der aktuellen Konstellation.
+// Every number shows how it is computed (written-out digit sums) and, on tap,
+// a plain-German explanation. The arithmetic lives in
+// services/heute_in_zahlen.dart (tested); the meanings are the traditional
+// numerology ones and are labelled as such, not as facts.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
@@ -9,6 +11,7 @@ import 'dart:ui';
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../services/heute_in_zahlen.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -40,20 +43,8 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
   DateTime _now = DateTime.now();
   late final AnimationController _glowCtrl;
 
-  static const _meanings = {
-    1: 'Aufbruch · Pionier · Wille',
-    2: 'Dualität · Wahl · Spiegel',
-    3: 'Ausdruck · Schöpfung · Trinität',
-    4: 'Struktur · Fundament · Erde',
-    5: 'Wandel · Freiheit · Pulse',
-    6: 'Harmonie · Pflege · Liebe',
-    7: 'Mystik · Innenschau · Geheimnis',
-    8: 'Macht · Manifestation · Karma',
-    9: 'Vollendung · Loslassen · Universum',
-    11: 'Meister-Inspiration · Tor zwischen Welten',
-    22: 'Meister-Bauer · Vision wird konkret',
-    33: 'Meister-Lehrer · Mitgefühls-Avatar',
-  };
+  /// Which explanations are open (tap on a number).
+  final Set<String> _open = <String>{};
 
   @override
   void initState() {
@@ -73,22 +64,15 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
     super.dispose();
   }
 
-  int _digitSum(int n) {
-    int s = n.abs();
-    while (s > 9 && s != 11 && s != 22 && s != 33) {
-      s = s.toString().split('').map(int.parse).reduce((a, b) => a + b);
-    }
-    return s;
-  }
-
-  String _meaning(int n) => _meanings[n] ?? '—';
+  void _toggle(String key) =>
+      setState(() => _open.contains(key) ? _open.remove(key) : _open.add(key));
 
   @override
   Widget build(BuildContext context) {
-    final dateNum = _digitSum(_now.year + _now.month + _now.day);
-    final hourNum = _digitSum(_now.hour == 0 ? 24 : _now.hour);
-    final minuteNum = _digitSum(_now.minute == 0 ? 60 : _now.minute);
-    final masterNum = _digitSum(dateNum + hourNum + minuteNum);
+    final dateNum = dayNumber(_now);
+    final hourNum = hourNumber(_now);
+    final minuteNum = minuteNumber(_now);
+    final masterNum = nowNumber(_now);
 
     return WBScaffold(
       backgroundColor: _bg(context),
@@ -153,23 +137,58 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
                       letterSpacing: 4,
                       fontWeight: FontWeight.w700)),
               const SizedBox(height: 6),
-              Text(_meaning(masterNum),
+              Text(meaningOf(masterNum),
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 16,
                       fontWeight: FontWeight.w600),
                   textAlign: TextAlign.center),
+              const SizedBox(height: 6),
+              Text(nowPath(_now),
+                  style: const TextStyle(color: Colors.white70, fontSize: 14),
+                  textAlign: TextAlign.center),
+              TextButton.icon(
+                onPressed: () => _toggle('now'),
+                icon: Icon(
+                    _open.contains('now')
+                        ? Icons.expand_less_rounded
+                        : Icons.info_outline_rounded,
+                    size: 18),
+                label: const Text('Was ist die Jetzt-Zahl?'),
+                style: TextButton.styleFrom(foregroundColor: _gold),
+              ),
+              if (_open.contains('now'))
+                const Text(nowExplanation,
+                    style: TextStyle(
+                        color: Colors.white70, fontSize: 14, height: 1.5),
+                    textAlign: TextAlign.center),
 
               const SizedBox(height: 26),
               // Drei Komponenten
               _component(
-                  '📅 TAG', dateNum, '${_now.day}.${_now.month}.${_now.year}'),
+                  'day',
+                  '📅 TAG',
+                  dateNum,
+                  '${_now.day.toString().padLeft(2, '0')}.'
+                      '${_now.month.toString().padLeft(2, '0')}.${_now.year}',
+                  dayPath(_now),
+                  dayExplanation),
               const SizedBox(height: 8),
-              _component('🕐 STUNDE', hourNum,
-                  '${_now.hour.toString().padLeft(2, '0')} Uhr'),
+              _component(
+                  'hour',
+                  '🕐 STUNDE',
+                  hourNum,
+                  '${_now.hour.toString().padLeft(2, '0')} Uhr',
+                  hourPath(_now),
+                  hourExplanation),
               const SizedBox(height: 8),
-              _component('⏱️ MINUTE', minuteNum,
-                  '${_now.minute.toString().padLeft(2, '0')}\''),
+              _component(
+                  'minute',
+                  '⏱️ MINUTE',
+                  minuteNum,
+                  'Minute ${_now.minute.toString().padLeft(2, '0')}',
+                  minutePath(_now),
+                  minuteExplanation),
 
               const SizedBox(height: 18),
               ClipRRect(
@@ -187,7 +206,7 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('ENERGIE-DEUTUNG',
+                          const Text('ÜBERLIEFERTE DEUTUNG',
                               style: TextStyle(
                                   color: _gold,
                                   fontSize: 12,
@@ -201,6 +220,12 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
                                   color: Colors.white,
                                   fontSize: 14,
                                   height: 1.6)),
+                          const SizedBox(height: 10),
+                          const Text(numerologyNote,
+                              style: TextStyle(
+                                  color: Colors.white60,
+                                  fontSize: 13,
+                                  height: 1.5)),
                         ]),
                   ),
                 ),
@@ -213,70 +238,97 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
     );
   }
 
-  Widget _component(String label, int num, String detail) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: WBBoxDecoration(
-            color: Colors.white.withValues(alpha: 0.04),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.white12),
-          ),
-          child: Row(children: [
-            Container(
-              width: 50,
-              height: 50,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: _primary.withValues(alpha: 0.25),
-                border: Border.all(color: _primary.withValues(alpha: 0.6)),
+  Widget _component(String key, String label, int num, String detail,
+      String path, String explanation) {
+    final open = _open.contains(key);
+    return Semantics(
+      button: true,
+      label: '$label $num. $path. '
+          '${open ? explanation : 'Antippen für die Erklärung.'}',
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _toggle(key),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+            child: Container(
+              padding: const EdgeInsets.all(12),
+              decoration: WBBoxDecoration(
+                color: Colors.white.withValues(alpha: 0.04),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.white12),
               ),
-              child: Center(
-                child: Text('$num',
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold)),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(label,
-                        style: const TextStyle(
-                            color: _gold,
-                            fontSize: 12,
-                            letterSpacing: 2,
-                            fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 2),
-                    Text(detail,
-                        style: const TextStyle(
-                            color: Colors.white60, fontSize: 14)),
-                    Text(_meaning(num),
+              child: Row(children: [
+                Container(
+                  width: 50,
+                  height: 50,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: _primary.withValues(alpha: 0.25),
+                    border: Border.all(color: _primary.withValues(alpha: 0.6)),
+                  ),
+                  child: Center(
+                    child: Text('$num',
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600)),
-                  ]),
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold)),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(label,
+                            style: const TextStyle(
+                                color: _gold,
+                                fontSize: 12,
+                                letterSpacing: 2,
+                                fontWeight: FontWeight.w700)),
+                        const SizedBox(height: 2),
+                        Text(detail,
+                            style: const TextStyle(
+                                color: Colors.white60, fontSize: 14)),
+                        Text(meaningOf(num),
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600)),
+                        const SizedBox(height: 4),
+                        Text('So gerechnet: $path',
+                            style: const TextStyle(
+                                color: Colors.white70, fontSize: 13)),
+                        if (open) ...[
+                          const SizedBox(height: 6),
+                          Text(explanation,
+                              style: const TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 14,
+                                  height: 1.5)),
+                        ],
+                      ]),
+                ),
+                Icon(
+                    open
+                        ? Icons.expand_less_rounded
+                        : Icons.info_outline_rounded,
+                    color: Colors.white54,
+                    size: 20),
+              ]),
             ),
-          ]),
+          ),
         ),
       ),
     );
   }
 
   String _interpretation(int day, int hour, int min, int master) {
-    final dayE = _meaning(day);
-    final hourE = _meaning(hour);
-    final masterE = _meaning(master);
-    return 'Das Energiefeld dieses Augenblicks vibriert auf der Master-Zahl $master '
-        '($masterE). Über die Stunde wirkt $hourE, der Tag trägt die Schwingung von $dayE. '
-        'Auch die Minute $min steuert subtil bei. '
-        'Nutze diesen Moment bewusst — die Konstellation kehrt nicht identisch zurück.';
+    return 'In der Zahlenlehre steht die Jetzt-Zahl $master für '
+        '${meaningOf(master)}. Die Tageszahl $day steht für ${meaningOf(day)}, '
+        'die Stundenzahl $hour für ${meaningOf(hour)} und die Minutenzahl '
+        '$min für ${meaningOf(min)}.';
   }
 }
