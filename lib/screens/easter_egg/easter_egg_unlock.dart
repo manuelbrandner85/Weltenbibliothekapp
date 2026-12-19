@@ -117,11 +117,11 @@ class _EasterEggRevealState extends State<EasterEggReveal>
                               backgroundColor: const Color(0xFFFFD27A),
                               foregroundColor: Colors.black,
                               minimumSize: const Size.fromHeight(54),
-                              textStyle: const TextStyle(
-                                  fontSize: 17, fontWeight: FontWeight.bold),
                             ),
                             icon: const Icon(Icons.lock_open_rounded),
-                            label: const Text('Portal betreten'),
+                            label: const Text('Portal betreten',
+                                style: TextStyle(
+                                    fontSize: 17, fontWeight: FontWeight.bold)),
                             onPressed: () => Navigator.of(context).pop(true),
                           ),
                         ),
