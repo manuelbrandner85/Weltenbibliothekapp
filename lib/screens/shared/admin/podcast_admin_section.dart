@@ -561,6 +561,7 @@ class _NewEpisodePageState extends State<_NewEpisodePage> {
     _speakers.insert(0, voice);
     if (_speakers.length > 4) _speakers.removeLast();
   }
+
   final List<PodcastSource> _sources = [];
   bool _busy = false;
   String? _error;
@@ -1886,8 +1887,7 @@ class _SampleButtonState extends State<_SampleButton> {
 
   void _info(String text) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(text)));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
   }
 
   @override
