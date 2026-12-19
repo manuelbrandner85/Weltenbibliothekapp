@@ -32,8 +32,7 @@ class FakeChat implements CallReplyChat {
           for (final m in members)
             PrivateRoomMember(id: m, name: 'x', status: 'invited')
         ],
-        myRole: 'owner',
-        joined: true);
+        myRole: 'owner');
   }
 
   @override
@@ -49,8 +48,7 @@ PrivateRoom room(String id, List<String> members) => PrivateRoom(
       for (final m in members)
         PrivateRoomMember(id: m, name: m, status: 'joined')
     ],
-    myRole: 'member',
-    joined: true);
+    myRole: 'member');
 
 void main() {
   final t0 = DateTime(2026, 12, 20, 12);

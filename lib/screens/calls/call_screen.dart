@@ -992,12 +992,14 @@ class CallHalo extends StatefulWidget {
 
 class _CallHaloState extends State<CallHalo>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 2400));
+  late final AnimationController _c;
 
   @override
   void initState() {
     super.initState();
+    // Created here, never lazily: a first use in dispose() would fail.
+    _c = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 2400));
     if (widget.pulse) _c.repeat();
   }
 

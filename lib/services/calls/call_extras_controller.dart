@@ -18,7 +18,12 @@ import 'call_session.dart';
 /// What the extras need from the room (LiveKit in the app, a fake in tests).
 abstract class CallLink {
   Stream<Map<String, dynamic>> get signals;
-  Future<bool> send(Map<String, Object> data);
+  /// Sends a call signal only to [to] (a LiveKit identity), never to the
+  /// whole room.
+  Future<bool> send(Map<String, Object> data, {required String to});
+
+  /// Identities of the other people in the room right now.
+  List<String> get remoteIdentities;
   Future<bool> setHold(bool on);
 
   /// True when one of the others holds the call.
@@ -42,7 +47,15 @@ class LiveKitCallLink implements CallLink {
   @override
   Stream<Map<String, dynamic>> get signals => svc.callSignals;
   @override
-  Future<bool> send(Map<String, Object> data) => svc.sendCallSignal(data);
+  Future<bool> send(Map<String, Object> data, {required String to}) =>
+      svc.sendCallSignal(data, to: [to]);
+
+  @override
+  List<String> get remoteIdentities {
+    final r = svc.room;
+    if (r == null) return const [];
+    return [for (final p in r.remoteParticipants.values) p.identity];
+  }
   @override
   Future<bool> setHold(bool on) =>
       svc.setOwnAttribute(callHoldAttribute, on ? '1' : '');
@@ -157,12 +170,23 @@ class CallExtras extends ChangeNotifier {
   /// A headset plays the call.
   bool get headset => _headset;
 
-  /// Summary was agreed at some point of this call.
-  bool _summaryWanted = false;
-  bool get summaryWanted => _summaryWanted;
+  /// Both still agreed when the call ended (only then a summary).
+  bool _wantedAtEnd = false;
+  bool get summaryWanted => _ended ? _wantedAtEnd : consent.active;
 
   /// Summary only works in a call of two.
-  bool get summaryPossible => !session.isGroup;
+  bool get summaryPossible => !session.isGroup && session.others.length == 1;
+
+  /// LiveKit identity of the one other person, when exactly that person is
+  /// in the room. Summary signals are only taken from and sent to it.
+  String? get peerIdentity {
+    if (!summaryPossible) return null;
+    final peer = session.others.first.id;
+    final ids = link.remoteIdentities;
+    if (ids.length != 1) return null;
+    final id = ids.first;
+    return id == peer || id == 'anon-$peer' ? id : null;
+  }
 
   int get netBars => callNetBars(net.quality);
 
@@ -191,6 +215,8 @@ class CallExtras extends ChangeNotifier {
       return;
     }
     _ended = true;
+    _wantedAtEnd = consent.active && summaryPossible;
+    if (!_wantedAtEnd) transcript.clear();
     _tick?.cancel();
     _level?.cancel();
     _signalSub?.cancel();
@@ -320,6 +346,11 @@ class CallExtras extends ChangeNotifier {
       if (changed) _notify();
       return;
     }
+    // A third person joined or the other one is gone: the summary ends.
+    if (consent.state != SummaryConsentState.off && peerIdentity == null) {
+      _endSummary();
+      changed = true;
+    }
     final before = netBars;
     switch (net.tick(now, cameraOn: session.media.cameraOn)) {
       case CallNetAction.videoOff:
@@ -352,20 +383,33 @@ class CallExtras extends ChangeNotifier {
   // ── Summary ──────────────────────────────────────────────────────────────
 
   Future<void> _sendKind(CallSignalKind? k) async {
-    if (k == null) return;
-    await link.send(CallSignal(k).toJson());
+    final to = peerIdentity;
+    if (k == null || to == null) return;
+    await link.send(CallSignal(k).toJson(), to: to);
+  }
+
+  /// Consent is gone (taken back, declined, a third person, the other one
+  /// left): nothing is recorded any more and what was written is dropped.
+  void _endSummary() {
+    // Both sides see the same room, so the other phone ends it too.
+    consent.peerGone();
+    if (consent.state == SummaryConsentState.on) consent.stop();
+    transcript.clear();
+    if (_notice == CallNotice.summaryAsk) _notice = CallNotice.none;
+    unawaited(_stopPieces());
   }
 
   /// The switch "Zusammenfassung nach dem Anruf".
   Future<void> toggleSummary() async {
-    if (!summaryPossible) return;
+    if (!summaryPossible || peerIdentity == null) return;
     if (consent.state == SummaryConsentState.on ||
         consent.state == SummaryConsentState.waitingForPeer) {
-      await _sendKind(consent.stop());
+      final k = consent.stop();
+      transcript.clear();
       await _stopPieces();
+      await _sendKind(k);
     } else {
       final k = consent.request();
-      if (consent.active) _summaryWanted = true;
       if (_notice == CallNotice.summaryAsk) _notice = CallNotice.none;
       await _sendKind(k);
     }
@@ -374,8 +418,12 @@ class CallExtras extends ChangeNotifier {
   }
 
   Future<void> acceptSummary() async {
+    if (!summaryPossible || peerIdentity == null) {
+      _endSummary();
+      _notify();
+      return;
+    }
     final k = consent.accept();
-    if (consent.active) _summaryWanted = true;
     _set(CallNotice.none);
     await _sendKind(k);
     _syncPieces();
@@ -386,10 +434,16 @@ class CallExtras extends ChangeNotifier {
     final k = consent.decline();
     _set(CallNotice.none);
     await _sendKind(k);
+    transcript.clear();
     _notify();
   }
 
   void _onSignal(Map<String, dynamic> raw) {
+    // Only the one other person of a call of two; who sent it comes from
+    // LiveKit, not from the message.
+    final from = raw['from'];
+    final peer = peerIdentity;
+    if (peer == null || from != peer) return;
     final s = CallSignal.fromJson(raw);
     if (s == null) return;
     if (s.kind == CallSignalKind.summaryText) {
@@ -398,13 +452,15 @@ class CallExtras extends ChangeNotifier {
       return;
     }
     final changed = consent.onRemote(s.kind);
-    if (consent.active) _summaryWanted = true;
     if (consent.state == SummaryConsentState.peerAsks) {
       _set(CallNotice.summaryAsk);
     } else if (_notice == CallNotice.summaryAsk) {
       _set(CallNotice.none);
     }
-    if (!consent.active) unawaited(_stopPieces());
+    if (!consent.active) {
+      transcript.clear();
+      unawaited(_stopPieces());
+    }
     _syncPieces();
     if (changed) _notify();
   }
@@ -415,6 +471,7 @@ class CallExtras extends ChangeNotifier {
     final p = pieces;
     if (p == null || ai == null) return;
     final want = consent.active &&
+        summaryPossible &&
         _talking &&
         session.media.micOn &&
         !hold.on &&
@@ -447,14 +504,17 @@ class CallExtras extends ChangeNotifier {
     unawaited(() async {
       try {
         final text = await api.transcribe(id, bytes);
-        if (text.isEmpty || !consent.active) return;
+        final to = peerIdentity;
+        if (text.isEmpty || !consent.active || to == null) return;
         if (transcript.add(mine: true, atMs: at, text: text, allowed: true)) {
           final piece = text.length > callSignalMaxText
               ? text.substring(0, callSignalMaxText)
               : text;
+          // Only to the other person, never to the whole room.
           await link.send(
               CallSignal(CallSignalKind.summaryText, text: piece, atMs: at)
-                  .toJson());
+                  .toJson(),
+              to: to);
         }
       } on CallError {
         // A piece less; the summary works with the rest.
@@ -470,7 +530,10 @@ class CallExtras extends ChangeNotifier {
     required String myName,
     required String peerName,
   }) async {
-    if (!_summaryWanted) return null;
+    if (!summaryWanted) {
+      transcript.clear();
+      return null;
+    }
     await _stopPieces();
     // Wait briefly for pieces still on their way to the AI.
     for (var i = 0; i < 50 && _pending > 0; i++) {

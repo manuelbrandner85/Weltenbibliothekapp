@@ -261,13 +261,15 @@ class LiveKitCallService extends ChangeNotifier {
   /// Call signals from the other phones (raw JSON, with 'from' = identity).
   Stream<Map<String, dynamic>> get callSignals => _callSignalCtrl.stream;
 
-  /// Sends one call signal to everybody in the room. Returns false when it
-  /// could not be sent.
-  Future<bool> sendCallSignal(Map<String, Object> data) async {
+  /// Sends one call signal to [to] (identities), or to everybody in the
+  /// room. Returns false when it could not be sent.
+  Future<bool> sendCallSignal(Map<String, Object> data,
+      {List<String>? to}) async {
     final lp = _room?.localParticipant;
     if (lp == null) return false;
     try {
-      await lp.publishData(utf8.encode(jsonEncode(data)), reliable: true);
+      await lp.publishData(utf8.encode(jsonEncode(data)),
+          reliable: true, destinationIdentities: to);
       return true;
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ call signal failed: $e');

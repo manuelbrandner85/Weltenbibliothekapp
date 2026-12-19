@@ -30,10 +30,11 @@ function env(extra = {}) {
 const ctx = { waitUntil: () => {} };
 
 /** A call Anna (YOU) started to Ben (ME). */
-function view({ mine = 'accepted', status = 'active', createdBy = YOU, ago = 60_000 } = {}) {
+function view({ mine = 'accepted', status = 'active', createdBy = YOU, ago = 60_000, answered = true } = {}) {
   return {
     id: CALL, room_name: `call_${'a'.repeat(32)}`, video: false, status, created_by: createdBy,
     created_at: new Date(Date.now() - ago).toISOString(),
+    answered_at: answered ? new Date(Date.now() - ago + 5000).toISOString() : null,
     members: [
       { id: YOU, state: 'calling', name: 'Anna', avatar: null },
       { id: ME, state: mine, name: 'Ben', avatar: null },
@@ -41,13 +42,16 @@ function view({ mine = 'accepted', status = 'active', createdBy = YOU, ago = 60_
   };
 }
 
-/** Database stub: answers call_state, records every request. */
-function database(answer) {
+/** Database stub: answers call_state and call_ai_take, records every request. */
+function database(answer, take = 'ok') {
   const seen = [];
   globalThis.fetch = async (url, init) => {
     seen.push({ url: String(url), body: init?.body ? JSON.parse(init.body) : null });
     if (String(url).endsWith('/rest/v1/rpc/call_state')) {
       return new Response(JSON.stringify(answer), { status: 200 });
+    }
+    if (String(url).endsWith('/rest/v1/rpc/call_ai_take')) {
+      return new Response(JSON.stringify(take), { status: 200 });
     }
     return new Response('[]', { status: 200 });
   };
@@ -133,7 +137,61 @@ test('transcribing sends the piece to whisper in German and stores nothing', asy
   assert.equal((await res.json()).text, 'Wir treffen uns morgen.');
   assert.equal(calls[0].model, WHISPER_MODEL);
   assert.equal(calls[0].input.language, 'de');
-  assert.equal(seen.length, 1);
+  // Membership read and one piece counted; nothing else written.
+  assert.deepEqual(seen.map((s) => s.url.replace(/^.*\/rest\/v1\//, '')), ['rpc/call_state', 'rpc/call_ai_take']);
+  assert.equal(seen[1].body.p_kind, 'piece');
+});
+
+test('a call that never connected gets no transcription or summary', async () => {
+  const AI = { called: 0, run: async () => { AI.called++; return { text: 'x', response: 'x' }; } };
+  database(view({ answered: false, mine: 'calling', createdBy: ME, status: 'ringing' }));
+  assert.equal((await post('/api/call/transcribe', { call_id: CALL, audio: 'QUJD' }, env({ AI }))).status, 403);
+  database(view({ answered: false, mine: 'left', status: 'ended' }));
+  assert.equal((await post('/api/call/summary', { call_id: CALL, transcript: 'Anna: Hallo' }, env({ AI }))).status, 403);
+  // The database says the other person never joined.
+  database(view({ status: 'ended', mine: 'left' }), 'forbidden');
+  assert.equal((await post('/api/call/summary', { call_id: CALL, transcript: 'Anna: Hallo' }, env({ AI }))).status, 403);
+  assert.equal(AI.called, 0);
+});
+
+test('group calls get no summary', async () => {
+  const v = view({ status: 'ended', mine: 'left' });
+  v.members.push({ id: '44444444-4444-4444-8444-444444444444', state: 'left', name: 'C' });
+  database(v);
+  const AI = { called: 0, run: async () => { AI.called++; return { response: 'x' }; } };
+  assert.equal((await post('/api/call/summary', { call_id: CALL, transcript: 'Anna: Hallo' }, env({ AI }))).status, 403);
+  assert.equal(AI.called, 0);
+});
+
+test('the summary only shortly after the end, transcription only while it runs', async () => {
+  const AI = { called: 0, run: async () => { AI.called++; return { response: 'x', text: 'x' }; } };
+  database(view({ status: 'ended', mine: 'left' }), 'window');
+  const late = await post('/api/call/summary', { call_id: CALL, transcript: 'Anna: Hallo' }, env({ AI }));
+  assert.equal(late.status, 403);
+  assert.match((await late.json()).error, /kurz nach dem Anruf/);
+  database(view());
+  assert.equal((await post('/api/call/summary', { call_id: CALL, transcript: 'Anna: Hallo' }, env({ AI }))).status, 403);
+  database(view(), 'window');
+  assert.equal((await post('/api/call/transcribe', { call_id: CALL, audio: 'QUJD' }, env({ AI }))).status, 403);
+  assert.equal(AI.called, 0);
+});
+
+test('summaries and pieces per call are capped', async () => {
+  const AI = { called: 0, run: async () => { AI.called++; return { response: 'x', text: 'x' }; } };
+  database(view({ status: 'ended', mine: 'left' }), 'limit');
+  assert.equal((await post('/api/call/summary', { call_id: CALL, transcript: 'Anna: Hallo' }, env({ AI }))).status, 429);
+  database(view(), 'limit');
+  assert.equal((await post('/api/call/transcribe', { call_id: CALL, audio: 'QUJD' }, env({ AI }))).status, 429);
+  assert.equal(AI.called, 0);
+});
+
+test('without the usage check nothing goes to the AI', async () => {
+  const AI = { called: 0, run: async () => { AI.called++; return { text: 'x' }; } };
+  globalThis.fetch = async (url) => String(url).endsWith('/rpc/call_state')
+    ? new Response(JSON.stringify(view()), { status: 200 })
+    : new Response('nope', { status: 500 });
+  assert.equal((await post('/api/call/transcribe', { call_id: CALL, audio: 'QUJD' }, env({ AI }))).status, 503);
+  assert.equal(AI.called, 0);
 });
 
 test('transcribing needs a running call and the person in it', async () => {

@@ -22,6 +22,10 @@ export const REPLY_MAX = 160;
 export const AUDIO_MAX_B64 = 560_000;
 /** Longest transcript for one summary. */
 export const TRANSCRIPT_MAX = 24_000;
+/** Pieces one person may have transcribed per call (15 s each, ~50 min). */
+export const PIECES_PER_CALL = 200;
+/** Summaries one person may ask for per call (one retry). */
+export const SUMMARIES_PER_CALL = 2;
 /** A quick reply only shortly after the call rang. */
 const REPLY_WINDOW_MS = 15 * 60 * 1000;
 
@@ -130,11 +134,30 @@ export async function handleCallExtraRoutes(request, env, ctx, url, path, method
       return jsonResponse({ ok: true, reached });
     }
 
-    // Transcribing and summarising: only people who are or were in the call.
-    if (!['accepted', 'calling', 'left'].includes(mine.state)) {
-      return errorResponse('Nur im Gespräch möglich.', 403);
+    // Transcribing and summarising: only a call of two that really
+    // connected. The database checks it again (both joined, the phase, the
+    // window after the end) and counts the uses per person and call.
+    const members = Array.isArray(call.members) ? call.members : [];
+    if (members.length !== 2 || !call.answered_at || !['accepted', 'calling', 'left'].includes(mine.state)) {
+      return errorResponse('Nur in einem Gespräch zu zweit möglich.', 403);
     }
     if (!env.AI) return errorResponse(AI_FREE_BUSY, 503);
+    const take = async (kind, max) => {
+      let r;
+      try {
+        r = await rpc(env, 'call_ai_take', { p_me: me, p_call: callId, p_kind: kind, p_max: max });
+      } catch (_) {
+        return errorResponse(AI_FREE_BUSY, 503);
+      }
+      if (r === 'ok') return null;
+      if (r === 'limit') return errorResponse(kind === 'summary'
+        ? 'Für diesen Anruf gibt es schon eine Zusammenfassung.'
+        : 'Für diesen Anruf ist die Mitschrift voll.', 429);
+      if (r === 'window') return errorResponse(kind === 'summary'
+        ? 'Die Zusammenfassung geht nur kurz nach dem Anruf.'
+        : 'Nur während des Gesprächs möglich.', 403);
+      return errorResponse('Nur in einem Gespräch zu zweit möglich.', 403);
+    };
 
     if (path === '/api/call/transcribe') {
       if (call.status !== 'active') return errorResponse('Der Anruf ist vorbei.', 409);
@@ -142,6 +165,8 @@ export async function handleCallExtraRoutes(request, env, ctx, url, path, method
       if (!isBase64(audio)) return errorResponse('Kein Ton.', 400);
       if (audio.length > AUDIO_MAX_B64) return errorResponse('Das Stück ist zu groß.', 413);
       if (await limited(env, `tr:${me}`)) return errorResponse(AI_FREE_BUSY, 429);
+      const refused = await take('piece', PIECES_PER_CALL);
+      if (refused) return refused;
       try {
         const res = await env.AI.run(WHISPER_MODEL, { audio, language: 'de', vad_filter: true });
         const text = String(res?.text || '').replace(/\s+/g, ' ').trim().slice(0, 2000);
@@ -155,7 +180,10 @@ export async function handleCallExtraRoutes(request, env, ctx, url, path, method
     const transcript = String(body?.transcript || '').trim();
     if (!transcript) return errorResponse('Im Gespräch wurde nichts erkannt.', 400);
     if (transcript.length > TRANSCRIPT_MAX) return errorResponse('Das Gespräch ist zu lang für eine Zusammenfassung.', 413);
+    if (call.status !== 'ended') return errorResponse('Die Zusammenfassung geht erst nach dem Anruf.', 403);
     if (await limited(env, `sum:${me}`)) return errorResponse(AI_FREE_BUSY, 429);
+    const refused = await take('summary', SUMMARIES_PER_CALL);
+    if (refused) return refused;
     const messages = [
       { role: 'system', content: SUMMARY_PROMPT },
       { role: 'user', content: `Mitschrift:\n${transcript}` },
