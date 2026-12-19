@@ -14,6 +14,9 @@ class BreadcrumbBar extends StatelessWidget {
   final bool saved;
   final VoidCallback? onExport;
 
+  /// Opens the trail tree with every branch of the dig (item 30).
+  final VoidCallback? onSpur;
+
   const BreadcrumbBar({
     super.key,
     required this.path,
@@ -22,6 +25,7 @@ class BreadcrumbBar extends StatelessWidget {
     this.onSave,
     this.saved = false,
     this.onExport,
+    this.onSpur,
   });
 
   @override
@@ -104,6 +108,13 @@ class BreadcrumbBar extends StatelessWidget {
               ),
             ),
           ),
+          if (onSpur != null)
+            IconButton(
+              icon: const Icon(Icons.account_tree_rounded,
+                  color: Colors.white70, size: 20),
+              tooltip: 'Spurbaum: alle Wege dieser Recherche',
+              onPressed: onSpur,
+            ),
           if (onExport != null)
             IconButton(
               icon:

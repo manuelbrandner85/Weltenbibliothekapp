@@ -26,6 +26,8 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 import '../../models/mentor_session_model.dart';
 import '../../services/mentor_livekit_service.dart';
 import '../../services/mentor_kontext.dart';
+import '../../services/wissensraum/mentor_weg.dart';
+import '../wissensraum/rat_der_vier_screen.dart';
 import '../../services/mentor_service.dart';
 import '../../services/wissen_service.dart';
 import '../../widgets/wissen/lese_begleiter.dart' show WissenTrefferZeile;
@@ -111,6 +113,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
   @override
   void initState() {
     super.initState();
+    unawaited(MentorWeg.laden());
     _session = MentorSessionModel(
       world: widget.world,
       personality: widget.personality,
@@ -447,18 +450,51 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
 
   // What the mentor knows: the open page and the conversation, which is kept
   // only on this phone and can be deleted with the bin above.
+  // Item 32: he also knows the user's path (MentorWeg), which can be seen,
+  // deleted and switched off; and the same question can go to all four.
   Widget _buildMemoryNote() {
     final k = widget.kontext;
+    const leise = TextStyle(color: Colors.white54, fontSize: 13, height: 1.35);
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
-      child: Text(
-        k == null
-            ? 'Er erinnert sich an eure Gespräche. Sie liegen nur auf diesem Handy.'
-            : 'Er kennt die Seite „${k.titel}“. Eure Gespräche liegen nur auf diesem Handy.',
-        textAlign: TextAlign.center,
-        style:
-            const TextStyle(color: Colors.white54, fontSize: 13, height: 1.35),
-      ),
+      child: Column(children: [
+        ValueListenableBuilder<List<WegSchritt>>(
+          valueListenable: MentorWeg.schritte,
+          builder: (context, weg, _) => Text(
+            [
+              if (k != null) 'Er kennt die Seite „${k.titel}“.',
+              if (MentorWeg.an.value && weg.isNotEmpty)
+                'Er kennt deinen Weg durch die Bibliothek.',
+              'Eure Gespräche liegen nur auf diesem Handy.',
+            ].join(' '),
+            textAlign: TextAlign.center,
+            style: leise,
+          ),
+        ),
+        Wrap(alignment: WrapAlignment.center, spacing: 4, children: [
+          TextButton(
+            onPressed: () => zeigeMentorGedaechtnis(context),
+            child: Text('Was er sich merkt',
+                style: TextStyle(color: _accent, fontSize: 13)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.push<void>(
+              context,
+              MaterialPageRoute(
+                builder: (_) => RatDerVierScreen(
+                  frage: _messages
+                      .lastWhere((m) => m.role == 'user',
+                          orElse: () =>
+                              MentorChatMessage(role: 'user', content: ''))
+                      .content,
+                ),
+              ),
+            ),
+            child: Text('Alle vier Mentoren fragen',
+                style: TextStyle(color: _accent, fontSize: 13)),
+          ),
+        ]),
+      ]),
     );
   }
 

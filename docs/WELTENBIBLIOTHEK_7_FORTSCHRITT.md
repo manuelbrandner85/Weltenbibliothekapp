@@ -52,16 +52,16 @@ Reihenfolge: Phase 1 Analyse - 2 Update-Engine - 3 LiveKit - 4 Live 3.0 -
 | 25 | Live Update Control Center | In Entwicklung | Update-Zentrale in der Verwaltung (System, nur Root-Admin): Release, Mindestversion, Größe, Prüfsumme, Unterschrift, aktuelle Rollout-Stufe, Anhalten/Fortsetzen, Höchstanteil, Rückmeldungen je Version mit Fehlerquote und Gründen, letzte Releases/Patches; Änderungen im Admin-Protokoll. Offen: Live-Ansicht laufender Downloads |
 | 26 | Intelligenter Release-Manager | In Entwicklung | SHA-256, Größe, signiertes Manifest beim Release; Bekanntgabe erst nach Prüfung der veröffentlichten APK; Mindestversion bleibt (auch im Sync); Stufen-Rollout 5/25/50/100 % + Pause/Deckel in app_config. Kein automatischer Stopp aus anonymen Meldungen (fälschbar), Stopp setzt der Admin. Offen: automatischer Stopp nach Anmelde-Umbau |
 | 27 | App-Grössenoptimierung | Nicht begonnen |  |
-| 28 | Vier-Welten-Intelligenz | Nicht begonnen |  |
-| 29 | Lebendiges Wissensuniversum | Nicht begonnen |  |
-| 30 | Kaninchenbau 3.0 | Nicht begonnen |  |
+| 28 | Vier-Welten-Intelligenz | Getestet | Wissensraum "Vier Welten": ein Thema, Treffer je Welt aus App-Suche und Bibliothek, Brücken-Worte zwischen den Welten (lib/screens/wissensraum/vier_welten_screen.dart, services/wissensraum/welten_index.dart). |
+| 29 | Lebendiges Wissensuniversum | Getestet | Sternbild aller App-Einträge: Nachbarn über gemeinsame seltene Worte, Pfad, Zufallsstern (universum_screen.dart). |
+| 30 | Kaninchenbau 3.0 | Getestet | Spurbaum im Kaninchenbau: jeder Schritt mit Grund, Quellen, Notiz; Äste, Zurückspringen, "Meine Spuren", Teilen als Text (kb_spurbaum.dart, kb_spuren_screen.dart). Lokal auf dem Gerät. |
 | 31 | Ausdrücklich Nicht Freigegeben | Ausgeschlossen | Ausdrücklich nicht freigegeben (Quellenkompass). Vorhandene Quellenangaben bleiben. |
-| 32 | Vier Ki-Mentoren 2.0 | Nicht begonnen |  |
-| 33 | Lebendiges Geschichtsbuch | Nicht begonnen |  |
-| 34 | Archiv Der Menschheit | Nicht begonnen |  |
-| 35 | Symbol-Dna | Nicht begonnen |  |
-| 36 | Medien-Wahrheitslabor | Nicht begonnen |  |
-| 37 | Spirituelle Weltbibliothek | Nicht begonnen |  |
+| 32 | Vier Ki-Mentoren 2.0 | Getestet | Mentor-Gedächtnis (zuletzt gelesen/gefragt, sichtbar, einzeln löschbar, abschaltbar) geht an den Worker (/api/mentor/chat, Feld weg, dann kein Cache); "Rat der Vier" fragt alle vier Mentoren mit Fundstellen. |
+| 33 | Lebendiges Geschichtsbuch | Getestet | Neun Kapitel mit eigenen Stationen plus Ursprung-Zeitleiste, Originalbild je Station aus Wikipedia/Commons mit Urheber und Lizenz. |
+| 34 | Archiv Der Menschheit | Getestet | Je Zeitalter gemeinfreie Commons-Bilder (P6216), Schriften (Internet Archive) und Bücher (Gutenberg), mit ehrlichem Hinweis bei Ausfall. |
+| 35 | Symbol-Dna | Getestet | Familie eines Zeichens aus dem Symbol-Lexikon (Verwandte in beide Richtungen), Zeitlinie mit geschätztem Alter, Bedeutungen je Kultur; Knopf in der Symbol-Seite. |
+| 36 | Medien-Wahrheitslabor | Getestet | Behauptung in fünf Schritten: Wer steckt dahinter (Wikidata), Archivkopie, veröffentlichte Prüfungen, Manipulationsmuster, Forschung + Bibliothek, KI-Einordnung über den Worker. Keine neuen Abzeichen (Punkt 31 bleibt aus). |
+| 37 | Spirituelle Weltbibliothek | Getestet | 14 Traditionen mit Einführung, Hinweis und freien Originalen (eigene Bibliothek, alte Texte der App, Gutenberg, Wikisource). |
 | 38 | Persönlicher Bewusstseinsweg | Nicht begonnen |  |
 | 39 | Interaktives Weltobservatorium | Nicht begonnen |  |
 | 40 | Intelligente Themenbeobachtung | Nicht begonnen |  |

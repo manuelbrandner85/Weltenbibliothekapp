@@ -1,5 +1,6 @@
 import { frageKis } from '../lib/ki-kette.js';
 import { fundstellenBlock, wissenKontext } from '../lib/wissen.js';
+import { wegAusBody, wegBlock } from '../lib/mentor-weg.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 
@@ -63,7 +64,9 @@ export async function handleMentorRoutes(request, env, ctx, url, path, method) {
               text: String(body.kontext.text || '').slice(0, 1500),
             }
           : null;
-        const cacheable = !kontext && (!conversationHistory ||
+        // The user's path (item 32): answers that use it are never cached.
+        const weg = wegAusBody(body.weg);
+        const cacheable = !kontext && !weg.length && (!conversationHistory ||
             (Array.isArray(conversationHistory) && conversationHistory.length === 0));
         let cacheKey = null;
         if (cacheable && env.MENTOR_CACHE) {
@@ -159,6 +162,7 @@ Empfehle immer weiterführende Quellen und Bücher.`,
             (kontext.text ? `\nInhalt der Seite:\n${kontext.text}` : '') +
             '\nBeziehe dich darauf, wenn die Frage dazu passt.';
         }
+        systemFull += wegBlock(weg);
         if (fundstellen.length) {
           systemFull += `\n\nFundstellen aus der Weltenbibliothek:\n${fundstellenBlock(fundstellen, 500)}` +
             '\nWenn du etwas aus einer Fundstelle nutzt, setze ihre Nummer in eckigen Klammern dahinter, zum Beispiel [2].' +

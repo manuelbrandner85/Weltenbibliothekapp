@@ -5,9 +5,15 @@
 // when its content is loaded and MentorKontext.loesen(titel) in dispose().
 // The mentor button in the world's top bar opens the mentor with this
 // context; the worker then answers about the page and names sources.
-// Kept in memory only, nothing is stored.
+// The context itself is kept in memory only. The title of the page is also
+// added to the user's path (MentorWeg, item 32): on this phone only, visible,
+// deletable and switchable off in the mentor's memory sheet.
+
+import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+
+import 'wissensraum/mentor_weg.dart';
 
 class MentorKontextDaten {
   const MentorKontextDaten(this.welt, this.titel, this.text);
@@ -34,6 +40,7 @@ class MentorKontext {
   }) {
     if (titel.trim().isEmpty) return;
     aktuell.value = MentorKontextDaten(welt, titel.trim(), text.trim());
+    unawaited(MentorWeg.merken(welt: welt, titel: titel));
   }
 
   /// Clears the context, but only if it is still the one of [titel].
