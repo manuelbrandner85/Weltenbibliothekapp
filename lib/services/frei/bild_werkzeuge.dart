@@ -343,7 +343,7 @@ Uint8List _fluten(Rgba b, Iterable<int> start, int toleranz) {
       keimG = Int32List(w * h),
       keimB = Int32List(w * h);
   // 0..100 to a squared, weighted colour distance.
-  final grenze = math.pow(toleranz * 2.2, 2) * 9;
+  final grenze = math.pow(toleranz * 1.5, 2) * 9;
   final schlange = Queue<int>();
   for (final p in start) {
     if (drin[p] == 1 || d[p * 4 + 3] == 0) {

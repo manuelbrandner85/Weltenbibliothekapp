@@ -610,7 +610,7 @@ class _FreistellenToolState extends State<FreistellenTool> {
   Rgba? _original;
   Rgba? _bild;
   final List<Rgba> _schritte = [];
-  double _toleranz = 30;
+  double _toleranz = 20;
   bool _busy = false;
   String? _fehler;
 
@@ -657,10 +657,10 @@ class _FreistellenToolState extends State<FreistellenTool> {
       _busy = false;
       final anteil = durchsichtigAnteil(r);
       _fehler = anteil < 0.02
-          ? 'Ich habe keinen gleichmäßigen Hintergrund gefunden. Stell die '
-              'Genauigkeit höher oder tippe auf den Hintergrund.'
+          ? 'Ich habe keinen gleichmäßigen Hintergrund gefunden. Stell den '
+              'Spielraum höher oder tippe auf den Hintergrund.'
           : anteil > 0.97
-              ? 'Fast alles wurde entfernt. Stell die Genauigkeit niedriger.'
+              ? 'Fast alles wurde entfernt. Stell den Spielraum niedriger.'
               : null;
     });
   }
@@ -728,7 +728,7 @@ class _FreistellenToolState extends State<FreistellenTool> {
           FreiKarte(
             child: Column(
               children: [
-                _regler('Genauigkeit', _toleranz,
+                _regler('Spielraum', _toleranz,
                     (x) => setState(() => _toleranz = x),
                     fertig: (_) => _automatisch(), min: 5, max: 80),
                 Row(

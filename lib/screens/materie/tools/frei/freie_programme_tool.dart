@@ -33,7 +33,7 @@ class _FreieProgrammeToolState extends State<FreieProgrammeTool> {
   }
 
   Widget _eintrag(ProgrammEintrag e) {
-    if (e.inApp != null) {
+    if (e.inApp != null && e.frei.isEmpty) {
       return FreiKarte(
         padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
         child: Row(
@@ -109,6 +109,16 @@ class _FreieProgrammeToolState extends State<FreieProgrammeTool> {
                     ),
                   ],
                 ),
+              ),
+            ),
+          if (e.inApp != null)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => openMaterieTool(context, e.inApp!),
+                icon: const Icon(Icons.check_circle_outline,
+                    color: kFreiGut, size: 18),
+                label: const Text('Ohne Installieren: hier in der App'),
               ),
             ),
         ],
