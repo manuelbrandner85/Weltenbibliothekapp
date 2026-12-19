@@ -14,21 +14,25 @@ class WbTelegramChannel {
 }
 
 const wbTelegramChannels = <WbTelegramChannel>[
-  WbTelegramChannel('Weltenbibliothek', 'Weltenbibliothek',
+  WbTelegramChannel(
+      'Weltenbibliothek',
+      'Weltenbibliothek',
       'Der Hauptkanal: Neuigkeiten, Videos und Beiträge aus allen Welten.',
       Icons.auto_stories_rounded),
-  WbTelegramChannel('ArchivWeltenBibliothek', 'Video-Archiv',
+  WbTelegramChannel(
+      'ArchivWeltenBibliothek',
+      'Video-Archiv',
       'Die große Sammlung an Dokumentationen und Vorträgen.',
       Icons.play_circle_rounded),
-  WbTelegramChannel('weltenbibliothekbilder', 'Bilder',
+  WbTelegramChannel(
+      'weltenbibliothekbilder',
+      'Bilder',
       'Bilder, Grafiken und Fundstücke zu den Themen der Welten.',
       Icons.image_outlined),
   WbTelegramChannel('weltenbibliothekpdf', 'PDF',
-      'Bücher, Studien und Dokumente zum Lesen.',
-      Icons.picture_as_pdf_rounded),
+      'Bücher, Studien und Dokumente zum Lesen.', Icons.picture_as_pdf_rounded),
   WbTelegramChannel('pdfarchivweltenbibliothek', 'PDF-Archiv',
-      'Das Archiv mit älteren und seltenen Schriften.',
-      Icons.archive_rounded),
+      'Das Archiv mit älteren und seltenen Schriften.', Icons.archive_rounded),
   WbTelegramChannel('weltenbibliothekhoerbuch', 'Hörbücher',
       'Hörbücher und Vorträge zum Anhören.', Icons.headset_rounded),
   WbTelegramChannel('weltenbibliothekchat', 'Chat und Diskussion',
@@ -65,7 +69,8 @@ class WbTelegramChannelsCard extends StatelessWidget {
           child: Text(
               'Alle Kanäle der Weltenbibliothek auf Telegram. Tippe auf einen '
               'Kanal, um ihn in Telegram zu öffnen und beizutreten.',
-              style: TextStyle(color: Colors.white60, fontSize: 14, height: 1.4)),
+              style:
+                  TextStyle(color: Colors.white60, fontSize: 14, height: 1.4)),
         ),
         for (var i = 0; i < wbTelegramChannels.length; i++) ...[
           if (i > 0) const Divider(height: 1, color: Colors.white10),
@@ -115,8 +120,7 @@ Future<void> showWbTelegramChannels(BuildContext context) {
                 child: DecoratedBox(
                     decoration: BoxDecoration(
                         color: Colors.white24,
-                        borderRadius:
-                            BorderRadius.all(Radius.circular(2))))),
+                        borderRadius: BorderRadius.all(Radius.circular(2))))),
           ),
           SizedBox(height: 16),
           Text('Unsere Telegram-Kanäle',
