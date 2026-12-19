@@ -97,6 +97,18 @@ class _ToggleChip extends StatelessWidget {
 }
 
 // ── Wiederverwendbare Mini-Pille fuer Welt/Quelle/Status-Badges ──────────
+/// Gold "Inhaber" pill for the root_admin account in admin lists.
+class _OwnerPill extends StatelessWidget {
+  const _OwnerPill();
+
+  @override
+  Widget build(BuildContext context) => const _MiniPill(
+        label: 'Inhaber',
+        color: Color(0xFFFFDE66),
+        tooltip: 'Root-Admin und Inhaber der App',
+      );
+}
+
 class _MiniPill extends StatelessWidget {
   final String label;
   final Color color;
@@ -476,6 +488,8 @@ class _UserTile extends StatelessWidget {
                 Text('@${user.username}',
                     style: TextStyle(
                         color: accent.withValues(alpha: 0.7), fontSize: 12)),
+                // The owner of the app is the root_admin account.
+                if (isAdminOwner(user.role)) const _OwnerPill(),
                 if (sameNameCount > 1)
                   InkWell(
                     onTap: onShowSameName,
@@ -914,7 +928,7 @@ class _ChatMsgTile extends StatelessWidget {
             Row(children: [
               // FIX (#9): langer Username darf den Timestamp nicht
               // rausdruecken / Overflow verursachen -> Expanded + ellipsis.
-              Expanded(
+              Flexible(
                 child: Text(username,
                     style: TextStyle(
                         color: accentBright,
@@ -923,6 +937,12 @@ class _ChatMsgTile extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis),
               ),
+              if (AdminOwnerRegistry.isOwnerId(
+                  (msg['user_id'] ?? msg['userId'])?.toString())) ...[
+                const SizedBox(width: 6),
+                const _OwnerPill(),
+              ],
+              const Spacer(),
               const SizedBox(width: 8),
               Text(ts,
                   style: const TextStyle(color: Colors.white60, fontSize: 12)),

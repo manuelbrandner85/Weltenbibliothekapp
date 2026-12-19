@@ -30,6 +30,8 @@ import '../../core/auth/admin_resolver.dart';
 import '../../services/admin_api_client.dart';
 import '../../services/admin_auth_service.dart';
 import '../../services/activity_heatmap_service.dart'; // 🔥 M2
+import '../../services/admin_access.dart';
+import '../../services/admin_work_counter.dart';
 import '../../services/cloudflare_api_service.dart';
 import '../../services/health_check_service.dart';
 import '../../services/push_notification_helper.dart';
@@ -84,7 +86,12 @@ part 'world_admin_dashboard/update_center_section.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 class WorldAdminDashboard extends ConsumerStatefulWidget {
   final String world;
-  const WorldAdminDashboard({super.key, required this.world});
+
+  /// Long press on an admin entry: last used section key, or "g:<group>".
+  /// Checked against the role once it is known; unknown = start page.
+  final String? initialTarget;
+  const WorldAdminDashboard(
+      {super.key, required this.world, this.initialTarget});
 
   @override
   ConsumerState<WorldAdminDashboard> createState() =>
@@ -103,6 +110,9 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
 
   _AdminBadges _badges = const _AdminBadges();
   _AdminStartStatus _status = const _AdminStartStatus();
+
+  // Long-press target, applied once in build when the role is known.
+  late String? _pendingTarget = widget.initialTarget;
 
   // v103: the dashboard is one global tool for ALL worlds. widget.world only
   // keys adminStateProvider so the role from the world wrapper is reused.
@@ -170,6 +180,12 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
         } catch (_) {/* stays as before */}
       }(),
     ]);
+    // Same numbers for the crown badge on every admin entry point.
+    AdminWorkCounter.instance.setCounts(
+      openReports: reports,
+      pendingUsernameRequests: names,
+      pendingVideos: videos,
+    );
     if (!mounted) return;
     setState(() => _badges = _AdminBadges(
           openReports: reports,
@@ -215,6 +231,44 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
       // Keep the group when coming from its page, otherwise back -> start.
       if (_activeGroup != def.group) _activeGroup = null;
     });
+    _rememberTarget(def.key);
+  }
+
+  void _openGroup(String g) {
+    setState(() {
+      _activeGroup = g;
+      _activeSection = null;
+    });
+    _rememberTarget('g:$g');
+  }
+
+  /// Last used area for the long press on the admin entry points.
+  Future<void> _rememberTarget(String target) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(kAdminLastTargetKey, target);
+    } catch (_) {/* only a shortcut, nothing to tell the admin */}
+  }
+
+  /// Opens the long-press target once the role is known. Not allowed or
+  /// unknown -> stays on the start page.
+  void _applyPendingTarget(String? role) {
+    final stored = _pendingTarget;
+    if (stored == null) return;
+    _pendingTarget = null;
+    final t = resolveLastAdminTarget(
+      stored,
+      sectionAllowed: (k) => adminSectionAllowed(k, role),
+      groupAllowed: (g) => adminGroupAllowed(g, role),
+    );
+    if (t == null) return;
+    if (t.startsWith('g:')) {
+      _activeGroup = t.substring(2);
+      _activeSection = null;
+    } else {
+      _activeSection = _findAdminSection(t)?.key;
+      _activeGroup = null;
+    }
   }
 
   void _goBack() {
@@ -326,6 +380,8 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
         admin.isModerator ||
         AppRoles.canAccessAdminDashboard(admin.role ?? '');
     if (!hasAccess) return _accessDeniedScaffold();
+    AdminOwnerRegistry.note(username: admin.username, role: admin.role);
+    _applyPendingTarget(admin.role);
 
     var section =
         _activeSection == null ? null : _findAdminSection(_activeSection!);
@@ -482,10 +538,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
       badges: _badges,
       status: _status,
       onOpen: _openSection,
-      onOpenGroup: (g) => setState(() {
-        _activeGroup = g;
-        _activeSection = null;
-      }),
+      onOpenGroup: _openGroup,
       onSearch: (query) {
         _pendingUserSearch = query;
         _openSection('users');

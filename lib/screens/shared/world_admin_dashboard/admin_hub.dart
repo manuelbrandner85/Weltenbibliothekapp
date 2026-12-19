@@ -186,14 +186,6 @@ class _AdminHubState extends State<_AdminHub> {
 
   Widget _hero() {
     final ok = widget.serverAnswers;
-    // AppRoles.isAdmin is true for every staff role, so name roles exactly.
-    final roleLabel = AppRoles.isRootAdmin(widget.role)
-        ? 'Haupt-Admin'
-        : widget.role == AppRoles.admin
-            ? 'Admin'
-            : widget.role == AppRoles.contentEditor
-                ? 'Redaktion'
-                : 'Moderation';
     return ClipRRect(
       borderRadius: BorderRadius.circular(18),
       child: SizedBox(
@@ -226,12 +218,8 @@ class _AdminHubState extends State<_AdminHub> {
                         fontSize: 24,
                         fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
-                Text(
-                  'Hallo ${widget.username ?? ''} · $roleLabel',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: Colors.white, fontSize: 14),
-                ),
+                AdminSignedInLine(
+                    username: widget.username, role: widget.role),
                 const SizedBox(height: 10),
                 Container(
                   padding:
@@ -959,4 +947,69 @@ Future<String?> showAdminConfirm(
   );
   reasonCtrl.dispose();
   return result;
+}
+
+/// "Angemeldet als <name> · <Rolle>"; the owner (root_admin) also gets the
+/// gold "Inhaber" look.
+class AdminSignedInLine extends StatelessWidget {
+  final String? username;
+  final String? role;
+  const AdminSignedInLine({super.key, this.username, this.role});
+
+  @override
+  Widget build(BuildContext context) {
+    final owner = isAdminOwner(role);
+    return Row(children: [
+      Icon(
+          owner
+              ? Icons.workspace_premium_rounded
+              : Icons.verified_user_rounded,
+          size: 16,
+          color: owner ? _kAdminGoldBright : Colors.white70),
+      const SizedBox(width: 6),
+      Expanded(
+        child: Text(
+          adminSignedInLine(username, role),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+              color: Colors.white,
+              fontSize: 14,
+              fontWeight: owner ? FontWeight.w600 : FontWeight.w400),
+        ),
+      ),
+    ]);
+  }
+}
+
+/// Preview picture: the "Angemeldet als ..." line for each role.
+Widget adminHeaderPreview() {
+  return Scaffold(
+    backgroundColor: _kAdminBg,
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          for (final r in const [
+            'root_admin',
+            'admin',
+            'moderator',
+            'content_editor'
+          ])
+            Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: _kAdminCard,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: _kAdminLine),
+              ),
+              child: AdminSignedInLine(
+                  username: r == 'root_admin' ? 'Bibliothekar' : 'mara_$r',
+                  role: r),
+            ),
+        ],
+      ),
+    ),
+  );
 }

@@ -123,13 +123,11 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
               child: WBAmbientParticles(world: WBWorld.ursprung, count: 35),
             ),
 
-            // Tab-Content + Admin-Button (über Tabs, nur wenn isAdmin)
+            // Tab content (admin crown sits in the title bar)
             Padding(
               padding: const EdgeInsets.only(bottom: 80),
               child: Column(
                 children: [
-                  AdminDashboardButton(
-                      adminState: adminState, world: 'ursprung'),
                   // Responsive: keep tab content centered + width-bounded on
                   // tablet/desktop; phones (<= 600 px) render unchanged.
                   Expanded(
@@ -194,7 +192,8 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
       const NotificationCenterButton(accent: Color(0xFF00E9BB)),
       // Debug-Indikator (nur Debug-Build)
       if (kDebugMode) _DebugAdminBadge(adminState: adminState),
-      // (Admin-Dashboard-Zugang ist jetzt prominenter Banner unter AppBar.)
+      // Admin area: small crown with open-work badge (staff only).
+      AdminCrownButton(adminState: adminState, world: 'ursprung'),
       // Profil-Einstellungen
       IconButton(
         icon: const Icon(Icons.settings_outlined, color: Colors.white),

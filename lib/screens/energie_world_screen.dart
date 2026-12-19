@@ -147,15 +147,11 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
               child: WBAmbientParticles(world: WBWorld.energie, count: 35),
             ),
 
-            // Tab-Content + Admin-Button (über Tabs, nur wenn isAdmin)
+            // Tab content (admin crown sits in the title bar)
             Padding(
               padding: const EdgeInsets.only(bottom: 80),
               child: Column(
                 children: [
-                  AdminDashboardButton(
-                    adminState: adminState,
-                    world: 'energie',
-                  ),
                   Expanded(
                     child: WBTabSwitcher(
                       index: activeIndex,
@@ -210,7 +206,8 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
       ),
       const NotificationCenterButton(accent: Color(0xFF9E38FF)),
       if (kDebugMode) _DebugAdminBadge(adminState: adminState),
-      // (Admin-Dashboard-Zugang ist jetzt prominenter Banner unter AppBar.)
+      // Admin area: small crown with open-work badge (staff only).
+      AdminCrownButton(adminState: adminState, world: 'energie'),
       IconButton(
         icon: const Icon(Icons.settings_outlined, color: Colors.white),
         iconSize: 22,

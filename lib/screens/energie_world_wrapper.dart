@@ -86,7 +86,7 @@ class _EnergieWorldWrapperState extends State<EnergieWorldWrapper> {
     }
 
     // Admin-Zugang läuft ausschließlich über das prominente Banner
-    // (AdminDashboardButton) oben im World-Screen — kein FAB-Doppel.
+    // (AdminCrownButton) in der Titelleiste — kein FAB-Doppel.
     if (kDebugMode) debugPrint('👑 ENERGIE → admin=$_isAdmin');
     // Admin notice (maintenance or this world's banner) on top.
     return const WbRemoteNotice(world: 'energie', child: EnergieWorldScreen());

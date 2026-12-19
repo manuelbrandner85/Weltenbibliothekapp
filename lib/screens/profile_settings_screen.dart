@@ -33,6 +33,7 @@ import '../widgets/wb/wb_emoji_icon.dart';
 import '../services/wb_gender_store.dart';
 import '../widgets/live/wb_call_avatar.dart';
 import '../widgets/wb/wb_remote_picture.dart';
+import '../widgets/admin_dashboard_button.dart';
 
 /// **PROFIL-EINSTELLUNGEN**
 ///
@@ -294,6 +295,9 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        // Staff only: entry to the admin area.
+                        const AdminProfileEntry(),
+
                         // UNIFIED PROFIL SEKTION (eine Karte für alle 4 Welten)
                         _buildSectionHeader(
                             'Mein Profil', const Color(0xFF7C4DFF)),

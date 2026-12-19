@@ -395,3 +395,19 @@ _AdminGroupDef? _findAdminGroup(String key) {
   }
   return null;
 }
+
+/// True when [role] may open section [key] (or its twin: 'videos' and
+/// 'content' show the same list for moderators and editors).
+bool adminSectionAllowed(String key, String? role) {
+  final def = _findAdminSection(key);
+  if (def == null) return false;
+  if (def.visible(role)) return true;
+  const twin = {'videos': 'content', 'content': 'videos'};
+  final other = twin[def.key] == null ? null : _findAdminSection(twin[def.key]!);
+  return other != null && other.visible(role);
+}
+
+/// True when [role] sees at least one section of group [key].
+bool adminGroupAllowed(String key, String? role) =>
+    _findAdminGroup(key) != null &&
+    _visibleSections(role, group: key).isNotEmpty;

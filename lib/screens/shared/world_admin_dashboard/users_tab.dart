@@ -102,6 +102,11 @@ class _UsersTabState extends State<_UsersTab> {
     }
     try {
       final users = await WorldAdminService.getAllUsers();
+      // Remember owner accounts for lists that only carry a name or id.
+      for (final u in users) {
+        AdminOwnerRegistry.note(
+            username: u.username, userId: u.userId, role: u.role);
+      }
       if (mounted) {
         setState(() {
           _all = users;
@@ -2345,6 +2350,45 @@ Widget adminSameNamePreview() {
             onDemote: () {},
             sameNameCount: i == 0 ? 2 : 0,
             onShowSameName: () {},
+          ),
+      ]),
+    ),
+  );
+}
+
+/// Preview picture: the owner account (root_admin) with its "Inhaber" pill
+/// next to an admin and a normal user.
+Widget adminOwnerTilePreview() {
+  WorldUser user(String id, String handle, String role) => WorldUser(
+        profileId: id,
+        userId: id,
+        username: handle,
+        role: role,
+        displayName: handle,
+        createdAt: '2026-01-10T10:00:00Z',
+        world: 'materie',
+        lastSeenAt: '2026-12-19T18:00:00Z',
+      );
+  final rows = [
+    user('1', 'Bibliothekar', 'root_admin'),
+    user('2', 'mara_admin', 'admin'),
+    user('3', 'tom_r', 'user'),
+  ];
+  return Scaffold(
+    backgroundColor: _kAdminBg,
+    body: SafeArea(
+      child: ListView(children: [
+        for (final u in rows)
+          _UserTile(
+            user: u,
+            isRootAdmin: true,
+            actorRole: 'root_admin',
+            accent: const Color(0xFFD4AF37),
+            accentBright: const Color(0xFFFFE08A),
+            onBan: () {},
+            onUnban: () {},
+            onPromote: () {},
+            onDemote: () {},
           ),
       ]),
     ),

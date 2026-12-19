@@ -85,7 +85,7 @@ class _VorhangWorldWrapperState extends State<VorhangWorldWrapper> {
     }
 
     // Admin-Zugang läuft ausschließlich über das prominente Banner
-    // (AdminDashboardButton) oben im World-Screen — kein FAB-Doppel.
+    // (AdminCrownButton) in der Titelleiste — kein FAB-Doppel.
     if (kDebugMode) debugPrint('👑 VORHANG → admin=$_isAdmin');
     // Admin notice (maintenance or this world's banner) on top.
     return const WbRemoteNotice(world: 'vorhang', child: VorhangWorldScreen());

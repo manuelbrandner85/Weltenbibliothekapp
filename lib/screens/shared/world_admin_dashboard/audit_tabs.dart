@@ -1594,8 +1594,24 @@ class _AuditLogTabState extends State<_AuditLogTab> {
                     style:
                         const TextStyle(color: Colors.white54, fontSize: 12)),
               ]),
-              Text('$admin → $target',
-                  style: const TextStyle(color: Colors.white, fontSize: 12)),
+              Wrap(
+                spacing: 6,
+                runSpacing: 2,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(admin,
+                      style:
+                          const TextStyle(color: Colors.white, fontSize: 12)),
+                  if (AdminOwnerRegistry.isOwnerName(admin)) const _OwnerPill(),
+                  const Text('→',
+                      style: TextStyle(color: Colors.white70, fontSize: 12)),
+                  Text(target,
+                      style:
+                          const TextStyle(color: Colors.white, fontSize: 12)),
+                  if (AdminOwnerRegistry.isOwnerName(target))
+                    const _OwnerPill(),
+                ],
+              ),
               if (details.isNotEmpty)
                 Text(details,
                     style: const TextStyle(color: Colors.white70, fontSize: 12),

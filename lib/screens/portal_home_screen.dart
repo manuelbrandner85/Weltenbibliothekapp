@@ -31,6 +31,7 @@ import '../widgets/profile_quest_banner.dart';
 import '../widgets/pwa_install_hint.dart';
 import 'mentor_tour_screen.dart';
 import 'profile_settings_screen.dart';
+import '../widgets/admin_dashboard_button.dart';
 // 🎨 NEW: Animation System
 // 🎨 NEW: Enhanced Themes
 import '../widgets/tutorial_overlay.dart';
@@ -696,6 +697,13 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                       Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
+                                          // Staff only: straight into the
+                                          // admin area (long press = last
+                                          // used section).
+                                          const AdminCrownButton(
+                                            world: 'materie',
+                                            style: AdminCrownStyle.portal,
+                                          ),
                                           const DailyStreakIndicator(),
                                           _buildIconBtn(Icons.settings, () {
                                             HapticService.lightImpact();
