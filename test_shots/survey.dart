@@ -25,6 +25,8 @@ import 'package:weltenbibliothek/screens/materie/home_tab_v5.dart';
 import 'package:weltenbibliothek/screens/materie/recherche_screen.dart';
 import 'package:weltenbibliothek/screens/materie/tools/osint_tools_hub.dart';
 import 'package:weltenbibliothek/screens/portal_home_screen.dart';
+import 'package:weltenbibliothek/screens/shared/livekit_group_call_screen.dart'
+    show LiveControlBarPreview;
 import 'package:weltenbibliothek/screens/shared/unified_knowledge_tab.dart';
 import 'package:weltenbibliothek/screens/ursprung/ursprung_home_tab.dart';
 import 'package:weltenbibliothek/screens/vorhang/vorhang_home_tab.dart';
@@ -42,6 +44,7 @@ Future<void> _font(String family, String file) async {
 void main() {
   final screens = <String, Widget Function()>{
     'portal': () => const PortalHomeScreen(),
+    'live_leiste': () => const LiveControlBarPreview(),
     'materie': () => const MaterieHomeTabV5(),
     'energie': () => const EnergieHomeTabV5(),
     'spirit': () => const SpiritTabModern(),

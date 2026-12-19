@@ -940,3 +940,26 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
 // ═══════════════════════════════════════════════════════════════════════════
 // ANIMATED BACKGROUND — Welt-spezifisches Pattern
 // ═══════════════════════════════════════════════════════════════════════════
+
+/// Control bar alone, for the preview pictures in test_shots (no room, so
+/// every button shows its "not connected" state).
+@visibleForTesting
+class LiveControlBarPreview extends StatelessWidget {
+  const LiveControlBarPreview({super.key, this.world = 'energie'});
+  final String world;
+
+  @override
+  Widget build(BuildContext context) => Align(
+        alignment: Alignment.bottomCenter,
+        child: _ControlBar(
+          world: world,
+          roomName: 'Vorschau',
+          service: LiveKitCallService(),
+          onToggleChat: () {},
+          chatVisible: false,
+          onPolls: () {},
+          pollsVisible: false,
+          onLeave: () {},
+        ),
+      );
+}
