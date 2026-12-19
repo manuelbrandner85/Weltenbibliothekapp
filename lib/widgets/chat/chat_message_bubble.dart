@@ -312,13 +312,13 @@ class ChatMessageBubble extends StatelessWidget {
       overlayStatus = status;
     } else if (isImage) {
       children.add(Stack(children: [
-        _image(context, url),
+        _image(context, url!),
         Positioned(right: 6, bottom: 6, child: _status(onPicture: true)),
       ]));
     } else {
       children.add(isVoice
           ? ChatVoicePlayer(
-              audioUrl: url,
+              audioUrl: url!,
               duration: Duration(seconds: voiceSecondsOf(msg)),
               // On the tinted own bubble the light name colour stands out.
               accentColor: own ? style.nameColor : style.accent,

@@ -104,16 +104,26 @@ void _seed() => RoleLookupService.instance.seed({
     });
 
 /// The voice player talks to the audio plugin; in the picture test every
-/// call to it simply succeeds.
+/// call to it simply succeeds. Each player gets its own event channel,
+/// named after the id it is created with.
 void _quietAudioPlugin() {
-  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-      .allMessagesHandler = (channel, handler, message) {
-    if (channel.startsWith('xyz.luan/audioplayers')) {
-      return Future<ByteData?>.value(
-          const StandardMethodCodec().encodeSuccessEnvelope(null));
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  Future<Object?> ok(MethodCall _) async => null;
+  messenger.setMockMethodCallHandler(
+      const MethodChannel('xyz.luan/audioplayers'), (call) async {
+    final args = call.arguments;
+    if (call.method == 'create' && args is Map) {
+      messenger.setMockMethodCallHandler(
+          MethodChannel('xyz.luan/audioplayers/events/${args['playerId']}'),
+          ok);
     }
-    return handler?.call(message);
-  };
+    return null;
+  });
+  messenger.setMockMethodCallHandler(
+      const MethodChannel('xyz.luan/audioplayers.global'), ok);
+  messenger.setMockMethodCallHandler(
+      const MethodChannel('xyz.luan/audioplayers.global/events'), ok);
 }
 
 Widget _chat(WBWorld world, WeltLiveChatPreview preview) =>
@@ -143,8 +153,6 @@ void main() {
 
   tearDownAll(() {
     ChatMessageBubble.previewImage = null;
-    TestDefaultBinaryMessengerBinding
-        .instance.defaultBinaryMessenger.allMessagesHandler = null;
   });
 
   setUp(_seed);
