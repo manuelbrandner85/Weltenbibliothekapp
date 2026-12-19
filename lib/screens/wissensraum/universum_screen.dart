@@ -10,6 +10,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/wissensraum/welten_index.dart';

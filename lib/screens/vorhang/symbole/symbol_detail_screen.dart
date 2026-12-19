@@ -13,6 +13,7 @@ import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/wb/wb_world_home.dart' show kWBMargin;
 import '../../../widgets/welten/wissen_bausteine.dart';
+import '../../wissensraum/symbol_dna_screen.dart';
 import '../symbol_ursprung_screen.dart';
 import 'symbol_bausteine.dart';
 import 'symbol_bild.dart';
@@ -147,6 +148,22 @@ class SymbolDetailScreen extends StatelessWidget {
           if (!s.ohneBild && !s.rechtshinweis) ...[
             const SizedBox(height: 14),
             SymbolUrsprungKnopf(s.name),
+          ],
+          // Item 35: the family of the sign through time and cultures.
+          if (s.aehnlich.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: symbolGold,
+                side: const BorderSide(color: symbolGold),
+                minimumSize: const Size.fromHeight(48),
+              ),
+              onPressed: () =>
+                  unawaited(symbolGeh(context, SymbolDnaScreen(symbol: s))),
+              icon: const Icon(Icons.hub_rounded, size: 19),
+              label: const Text('Symbol-DNA: Herkunft und Verwandte',
+                  style: TextStyle(fontSize: 16)),
+            ),
           ],
           if (s.wiki.isNotEmpty || s.wikidata.isNotEmpty) ...[
             const WissenTitel('Quellen'),

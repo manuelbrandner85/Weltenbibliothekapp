@@ -10,9 +10,11 @@
 import 'dart:async';
 
 import 'package:share_plus/share_plus.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/wissensraum/kb_spurbaum.dart';
+import '../materie/kaninchenbau/kaninchenbau_screen.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../../widgets/welten/wissen_bausteine.dart' show oeffneQuelle;
 import 'wr_stil.dart';
@@ -28,10 +30,14 @@ String _datum(DateTime t) =>
     '${t.day.toString().padLeft(2, '0')}.${t.month.toString().padLeft(2, '0')}.${t.year}';
 
 class KbSpurenScreen extends StatefulWidget {
-  const KbSpurenScreen({super.key, this.laden});
+  const KbSpurenScreen({super.key, this.laden, this.graben});
 
   /// Source of the trails; the phone's store by default (tests replace it).
   final Future<List<KbSpur>> Function()? laden;
+
+  /// Opened outside the rabbit hole: digs on at the chosen step itself
+  /// instead of returning it.
+  final void Function(KbSpurWahl wahl)? graben;
 
   @override
   State<KbSpurenScreen> createState() => _KbSpurenScreenState();
@@ -78,7 +84,13 @@ class _KbSpurenScreenState extends State<KbSpurenScreen> {
       MaterialPageRoute(builder: (_) => KbSpurScreen(spur: s, waehlen: true)),
     );
     if (knoten != null && mounted) {
-      Navigator.of(context).pop(KbSpurWahl(s, knoten));
+      final wahl = KbSpurWahl(s, knoten);
+      final graben = widget.graben;
+      if (graben != null) {
+        graben(wahl);
+      } else {
+        Navigator.of(context).pop(wahl);
+      }
     } else {
       await _neu();
     }
@@ -101,6 +113,14 @@ class _KbSpurenScreenState extends State<KbSpurenScreen> {
         if (spuren != null && spuren.isEmpty)
           const WrHinweis('Noch keine Spur. Sobald du im Kaninchenbau von '
               'einem Thema zum nächsten gehst, entsteht hier deine erste.'),
+        if (widget.graben != null)
+          WrWeiter(
+            icon: Icons.travel_explore,
+            text: 'Neue Recherche im Kaninchenbau beginnen',
+            onTap: () => Navigator.of(context).pushReplacement(
+              MaterialPageRoute<void>(builder: (_) => const KaninchenbauScreen()),
+            ),
+          ),
         for (final s in spuren ?? const <KbSpur>[])
           WrKarte(
             welt: 'materie',

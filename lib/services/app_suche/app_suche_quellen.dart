@@ -56,6 +56,7 @@ import 'app_suche_netz.dart';
 import 'app_suche_ursprung.dart';
 import 'app_suche_vorhang.dart';
 import 'app_suche_werkzeuge.dart';
+import '../wissensraum/wissensraum_suche.dart';
 
 /// The search of the app. Lists are built on the first search.
 final AppSuche appSuche = AppSuche(List.unmodifiable(_baueQuellen()));
@@ -185,6 +186,13 @@ List<SuchQuelle> _baueQuellen() => [
         name: 'Steine, Karten und Reihen',
         icon: Icons.diamond_outlined,
         eintraege: _spiritInhalte,
+      ),
+      // Weltenbibliothek 7.0: knowledge rooms, history book, world library.
+      LokaleQuelle(
+        id: 'wissensraum',
+        name: 'Wissensräume',
+        icon: Icons.hub_rounded,
+        eintraege: wissensraumTreffer,
       ),
       ...netzQuellen(),
     ];

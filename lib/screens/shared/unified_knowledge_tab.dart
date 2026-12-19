@@ -29,6 +29,7 @@ import 'akten/akten_screen.dart';
 import 'knowledge_reader_mode.dart';
 import 'mediathek_screen.dart';
 import 'vier_linsen_screen.dart';
+import '../wissensraum/wr_raeume.dart';
 
 const _heading = TextStyle(
   color: Colors.white,
@@ -433,6 +434,12 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
           if (start && _topics.isNotEmpty) ...[
             SliverToBoxAdapter(child: _section('Vier Blickwinkel')),
             SliverToBoxAdapter(child: _topicRow()),
+          ],
+          // Weltenbibliothek 7.0: the knowledge rooms across all worlds.
+          if (start) ...[
+            SliverToBoxAdapter(child: _section('Wissensräume')),
+            SliverToBoxAdapter(
+                child: WrRaeumeReihe(welt: widget.world, world: _world)),
           ],
           if (start && _videos.isNotEmpty) ...[
             SliverToBoxAdapter(
