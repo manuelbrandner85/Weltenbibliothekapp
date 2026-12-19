@@ -753,6 +753,8 @@ class _NoticeEditorDialogState extends State<_NoticeEditorDialog> {
                   for (final k in NoticeKind.worldKinds)
                     ChoiceChip(
                       selected: _kind == k,
+                      // The kind icon stays visible when selected.
+                      showCheckmark: false,
                       onSelected: (_) => setState(() => _kind = k),
                       avatar: Icon(WbRemoteNoticeCard.iconFor(k),
                           size: 18, color: WbRemoteNoticeCard.colorFor(k)),
@@ -791,7 +793,8 @@ class _NoticeEditorDialogState extends State<_NoticeEditorDialog> {
                 style: TextStyle(color: Colors.white70))),
         ElevatedButton(
           onPressed: () => Navigator.pop(context, _value),
-          style: ElevatedButton.styleFrom(backgroundColor: widget.accent),
+          style: ElevatedButton.styleFrom(
+              backgroundColor: widget.accent, foregroundColor: Colors.black),
           child: Text(widget.saveLabel),
         ),
       ],
