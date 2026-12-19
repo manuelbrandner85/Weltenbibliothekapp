@@ -384,7 +384,8 @@ class ChatMessageBubble extends StatelessWidget {
         top: grouped ? 2 : groupGap,
       ),
       child: LayoutBuilder(builder: (context, box) {
-        final maxW = maxBubbleWidth(box.maxWidth - (own ? 0 : avatarSlot + 4));
+        // Same width as before the avatar moved: measured on the whole row.
+        final maxW = maxBubbleWidth(box.maxWidth);
         final row = Row(
           mainAxisAlignment:
               own ? MainAxisAlignment.end : MainAxisAlignment.start,
